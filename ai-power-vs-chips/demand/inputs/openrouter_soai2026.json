@@ -1,0 +1,48 @@
+{
+ "source": "OpenRouter, State of AI 2026, data through 2026-11-30. Report text received 2026-12-09. Chart data: https://openrouter.ai/state-of-ai-2026.json (our network blocks openrouter.ai, so not checked). Figures under 'report' are as stated in the text [F, secondary]; 'assumptions' are ours [E].",
+ "report": {
+  "weekly_tokens_last_full_week_nov_2026": 250e12,
+  "weekly_tokens_week_of_2025_12_01": 5.4e12,
+  "yearly_tokens": {"dec2024_nov2025": 127e12, "dec2025_nov2026": 3.13e15},
+  "paid_index_note": "Weekly paid tokens and paid spend, week of Jan 5 = 1 (Fig. V.11)",
+  "paid_index": {
+   "jan5":  {"tokens": 1,  "spend": 1},
+   "oct5":  {"tokens": 31, "spend": 8.2},
+   "nov16": {"tokens": 44, "spend": 7.6},
+   "nov23": {"tokens": 52, "spend": 8.4}
+  },
+  "price_per_1m_paid_usd": {"jan5": 0.88, "nov23": 0.14},
+  "price_decline_points": {"caching": 33, "open_weight_mix": 28, "input_heavy_mix": 16, "newer_models": 3},
+  "paid_input_output_ratio": {"jan": 11.5, "late_nov": 45.7},
+  "paid_cached_share_of_input": {"jan": 0.28, "late_nov": 0.85},
+  "agentic_input_output_ratio": {"jan": 61, "nov": 94},
+  "agentic_cache_rate": {"week_2025_12_01": 0.55, "week_2026_11_09": 0.91},
+  "past_spend_stalls": "Weekly spend stalled about 6 weeks in Oct-Nov 2025 and about 7 weeks at end-2024; both times it roughly quadrupled over the next four months (Fig. V.11 text)",
+  "past_stall_recovery_multiple_4m": 4.0,
+  "price_ratio_vs_cached_input": {"uncached_input": 8, "output": 28, "note": "uncached input nearly 8x, output 28x a cached input token, average end-user price"},
+  "agentic_share": {"tokens_nov": 0.79, "spend_nov": 0.54, "generations_nov": 0.21},
+  "open_weight_share_of_tokens_week_nov23": 0.78,
+  "closed_share_of_spend_approx": 0.75,
+  "china_labs_share_of_open_weight_tokens": {"full_period": 0.83, "last_8_weeks": 0.87},
+  "providers_serving_traffic": {"dec2025": 65, "nov2026": 108},
+  "deepseek_v41_flash_1017": {"providers": 50, "price_min": 0.0064, "price_max": 0.107, "price_token_weighted": 0.019},
+  "frontier_lab_spend_share": {"anthropic_weekly_since_oct": [0.42, 0.54], "openai_wk_nov2": 0.36, "openai_wk_nov23": 0.22, "google_wk_nov9": 0.19, "google_wk_nov23": 0.34}
+ },
+ "assumptions": {
+  "note": "Each list is [low, mid, high] in the GPUs or growth it gives.",
+  "paid_share_of_tokens": [0.6, 0.75, 0.9],
+  "provider_gross_margin": [0.6, 0.45, 0.3],
+  "usd_per_h100e_hour": [2.5, 2.0, 1.5],
+  "it_kw_per_h100e": [0.72, 1.0, 1.4],
+  "pue": 1.2,
+  "active_params_b": [20, 40, 60],
+  "prefill_attention_multiplier": 2.0,
+  "h100e_fp8_dense_flops": 1.979e15,
+  "prefill_mfu": 0.4,
+  "decode_tokens_per_h100e_s": [1500, 1000, 500],
+  "avg_utilization": [0.5, 0.45, 0.4],
+  "gpu_hour_cost_change_jan_nov": [0.1, -0.1, -0.3],
+  "cost_share_of_spend_change_factor": [0.8, 1.0, 1.0],
+  "us_new_ai_capacity_2026_gw": 20
+ }
+}

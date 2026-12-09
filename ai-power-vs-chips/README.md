@@ -36,6 +36,25 @@ far. Model v3 keeps the v2 base and adds two cases:
 EIA-860M firm plants (gas and nuclear), EIA-861M meters and PJM's large-load
 adjustments, by grid region.
 
+## What the OpenRouter data adds (2026-12-09)
+
+OpenRouter's "State of AI 2026" (data through 2026-11-30) is a demand check. It
+changes no model input. `demand/openrouter_bridge.py` turns the report's
+figures into a rough bridge from tokens to dollars, GPUs and megawatts:
+
+| Measure | Result [E] |
+|---|---|
+| Growth, week of Jan 5 to week of Nov 23 | paid tokens 52×, paid spend 8.4× (report); compute about 6–12× (ours) |
+| Late-November run-rate | $1.1–1.6B a year of spend; 20,000–90,000 H100e; 17–150 MW (central about 54 MW) |
+| Size against new US AI capacity in 2026 (about 20 GW) | 0.1–0.8% (central about 0.3%) |
+| Price elasticity of paid tokens | about −2.2 (Jan–Nov); about −1.0 (Oct 5 to Nov 23, the spend pause) |
+| One agentic token, in cached-input units | 4.5 (Dec–Jan) to 1.9 (Nov); re-reading cached context is now 47% of the cost |
+
+The report's figures come from its text only: openrouter.ai was not reachable
+from our network, so they are not checked against its chart data. They carry
+the label F, secondary. The assumptions (paid share, margins, GPU-hour prices,
+active parameters, kW per GPU) are ours and sit in the inputs file.
+
 ## Files
 
 | Path | What it is |
@@ -61,6 +80,9 @@ adjustments, by grid region.
 | `gov/eia_peek.py`, `gov/pjm_ll.py`, `gov/pjm_mid.py` | Helpers that print a quick look at a file |
 | `gov/inputs/manual_facts.json` | Facts read by hand from PDFs and filings, each with its source and a label (F fact, F2 secondary, E estimate) |
 | `gov/out/` | Outputs of the scripts above (data downloaded on 2026-12-09) |
+| `demand/openrouter_bridge.py` | OpenRouter State of AI 2026: tokens to dollars, GPUs and MW; agentic token cost; price elasticity; spend-pause thresholds |
+| `demand/inputs/openrouter_soai2026.json` | The report's figures as stated in its text (F, secondary) and our assumptions (E), each as a low/mid/high list |
+| `demand/out/openrouter_bridge.json` | Output of the bridge script |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -81,6 +103,8 @@ python3 -I gov/steo_sales.py data/gov/steo/STEO_m.xlsx gov/out/steo_sales.json
 python3 -I gov/census_dc.py data/gov/census/privsatime.xlsx gov/out/census_dc.json
 python3 -I gov/pjm_b9b.py data/gov/pjm_zone/total-load-adjustments-breakdown.xlsx gov/out/pjm_b9b.json
 python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json
+
+python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json
 ```
 
 Epoch and the agencies update their data often, so a new download can give
@@ -100,3 +124,7 @@ US Energy Information Administration (EIA-860M, EIA-861M, Short-Term Energy
 Outlook) and US Census Bureau (construction spending): US government data.
 PJM, MISO, ERCOT and the Public Utility Commission of Texas: their published
 forecasts and filings, linked in `gov/fetch_gov.sh`.
+OpenRouter, "State of AI 2026" (December 2026): figures as stated in the report
+text. Patel et al., "POLCA: Power Oversubscription in LLM Cloud Providers"
+(Microsoft, https://arxiv.org/abs/2308.12908): inference clusters draw at most
+about 80% of their provisioned power.

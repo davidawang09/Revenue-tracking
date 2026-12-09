@@ -1,0 +1,101 @@
+{
+ "source": "OpenRouter, State of AI 2026, data through 2026-11-30. Report text received 2026-12-09. Chart data: https://openrouter.ai/state-of-ai-2026.json (our network blocks openrouter.ai, so not checked). Figures under 'report' are as stated in the text [F, secondary]; 'assumptions' are ours [E].",
+ "growth_jan5_to_nov23": {
+  "paid_tokens": 52,
+  "paid_spend": 8.4,
+  "price_per_token": 0.162
+ },
+ "elasticity": {
+  "jan5_to_nov23": -2.17,
+  "oct5_to_nov16_stall": -0.82,
+  "oct5_to_nov23": -1.05
+ },
+ "oct5_to_nov23_change": {
+  "paid_tokens": 0.677,
+  "paid_spend": 0.024
+ },
+ "spend_signposts": {
+  "jan_oct_weekly_growth": 0.0554,
+  "jan_oct_pace_over_4_months": 2.55,
+  "past_stall_recovery_over_4_months": 4.0,
+  "power_side_index_by_late_march_2027": 33.6,
+  "money_side_index_band": [
+   7.1,
+   10.5
+  ]
+ },
+ "weekly_tokens_growth_dec1_2025_to_late_nov_2026": 46.3,
+ "agent_token_cost": {
+  "dec_jan": {
+   "cost_units": 4.535,
+   "shares": {
+    "cached_reads": 0.119,
+    "uncached_input": 0.781,
+    "output": 0.1
+   }
+  },
+  "nov": {
+   "cost_units": 1.908,
+   "shares": {
+    "cached_reads": 0.472,
+    "uncached_input": 0.373,
+    "output": 0.155
+   }
+  },
+  "change": -0.579
+ },
+ "spend_per_year_busd": {
+  "low": 1.09,
+  "mid": 1.37,
+  "high": 1.64
+ },
+ "provider_gpu_cost_per_year_busd": {
+  "low": 0.44,
+  "mid": 0.75,
+  "high": 1.15
+ },
+ "h100e_from_spend": {
+  "low": 19945,
+  "mid": 42851,
+  "high": 87260
+ },
+ "token_mix_late_nov": {
+  "tokens_per_s": 413359788,
+  "uncached_input_share": 0.147,
+  "output_share": 0.0214
+ },
+ "h100e_from_compute": {
+  "low": {
+   "busy": 12033,
+   "installed": 24066
+  },
+  "mid": {
+   "busy": 21115,
+   "installed": 46923
+  },
+  "high": {
+   "busy": 36099,
+   "installed": 90247
+  }
+ },
+ "h100e_range": {
+  "low": 19945,
+  "mid": 44887,
+  "high": 90247
+ },
+ "facility_mw": {
+  "low": 17.2,
+  "mid": 53.9,
+  "high": 151.6
+ },
+ "share_of_new_us_ai_capacity_2026": {
+  "low": 0.0009,
+  "mid": 0.0027,
+  "high": 0.0076
+ },
+ "compute_growth_jan5_to_nov23": {
+  "low": 6.1,
+  "mid": 9.3,
+  "high": 12.0
+ }
+}
