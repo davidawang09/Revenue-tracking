@@ -1,0 +1,1396 @@
+{
+ "source": "EIA-861M sales_revenue.xlsx (Monthly-States), latest month 2026-09 (preliminary)",
+ "windows": {
+  "TTM-2": [
+   [
+    2023,
+    10
+   ],
+   [
+    2024,
+    9
+   ]
+  ],
+  "TTM-1": [
+   [
+    2024,
+    10
+   ],
+   [
+    2025,
+    9
+   ]
+  ],
+  "TTM": [
+   [
+    2025,
+    10
+   ],
+   [
+    2026,
+    9
+   ]
+  ]
+ },
+ "us_com_avg_mw": [
+  163967,
+  169909,
+  176864
+ ],
+ "us_ind_avg_mw": [
+  116872,
+  119756,
+  120245
+ ],
+ "states": {
+  "AK": {
+   "com_avg_mw": [
+    296,
+    296,
+    305
+   ],
+   "ind_avg_mw": [
+    156,
+    158,
+    169
+   ],
+   "tot_avg_mw": [
+    687,
+    685,
+    720
+   ],
+   "d_com_mw_last": 9,
+   "d_com_mw_prev": 0,
+   "d_ind_mw_last": 11,
+   "d_ind_mw_prev": 2
+  },
+  "AL": {
+   "com_avg_mw": [
+    2583,
+    2606,
+    2670
+   ],
+   "ind_avg_mw": [
+    3593,
+    3708,
+    3848
+   ],
+   "tot_avg_mw": [
+    9899,
+    10096,
+    10399
+   ],
+   "d_com_mw_last": 64,
+   "d_com_mw_prev": 23,
+   "d_ind_mw_last": 141,
+   "d_ind_mw_prev": 115
+  },
+  "AR": {
+   "com_avg_mw": [
+    1342,
+    1359,
+    1385
+   ],
+   "ind_avg_mw": [
+    2197,
+    2412,
+    2611
+   ],
+   "tot_avg_mw": [
+    5659,
+    5945,
+    6234
+   ],
+   "d_com_mw_last": 26,
+   "d_com_mw_prev": 17,
+   "d_ind_mw_last": 199,
+   "d_ind_mw_prev": 214
+  },
+  "AZ": {
+   "com_avg_mw": [
+    4022,
+    4230,
+    4749
+   ],
+   "ind_avg_mw": [
+    1633,
+    1667,
+    1763
+   ],
+   "tot_avg_mw": [
+    10227,
+    10467,
+    11180
+   ],
+   "d_com_mw_last": 519,
+   "d_com_mw_prev": 208,
+   "d_ind_mw_last": 97,
+   "d_ind_mw_prev": 34
+  },
+  "CA": {
+   "com_avg_mw": [
+    12994,
+    13032,
+    13043
+   ],
+   "ind_avg_mw": [
+    4978,
+    4961,
+    4840
+   ],
+   "tot_avg_mw": [
+    27659,
+    27883,
+    27940
+   ],
+   "d_com_mw_last": 11,
+   "d_com_mw_prev": 38,
+   "d_ind_mw_last": -121,
+   "d_ind_mw_prev": -17
+  },
+  "CO": {
+   "com_avg_mw": [
+    2396,
+    2392,
+    2453
+   ],
+   "ind_avg_mw": [
+    1692,
+    1737,
+    1745
+   ],
+   "tot_avg_mw": [
+    6434,
+    6498,
+    6611
+   ],
+   "d_com_mw_last": 61,
+   "d_com_mw_prev": -4,
+   "d_ind_mw_last": 8,
+   "d_ind_mw_prev": 45
+  },
+  "CT": {
+   "com_avg_mw": [
+    1327,
+    1322,
+    1331
+   ],
+   "ind_avg_mw": [
+    290,
+    291,
+    288
+   ],
+   "tot_avg_mw": [
+    3109,
+    3135,
+    3186
+   ],
+   "d_com_mw_last": 9,
+   "d_com_mw_prev": -5,
+   "d_ind_mw_last": -2,
+   "d_ind_mw_prev": 0
+  },
+  "DC": {
+   "com_avg_mw": [
+    814,
+    823,
+    814
+   ],
+   "ind_avg_mw": [
+    21,
+    22,
+    22
+   ],
+   "tot_avg_mw": [
+    1146,
+    1164,
+    1164
+   ],
+   "d_com_mw_last": -9,
+   "d_com_mw_prev": 9,
+   "d_ind_mw_last": 0,
+   "d_ind_mw_prev": 1
+  },
+  "DE": {
+   "com_avg_mw": [
+    482,
+    489,
+    487
+   ],
+   "ind_avg_mw": [
+    217,
+    226,
+    218
+   ],
+   "tot_avg_mw": [
+    1285,
+    1312,
+    1328
+   ],
+   "d_com_mw_last": -2,
+   "d_com_mw_prev": 7,
+   "d_ind_mw_last": -9,
+   "d_ind_mw_prev": 9
+  },
+  "FL": {
+   "com_avg_mw": [
+    11251,
+    11395,
+    11657
+   ],
+   "ind_avg_mw": [
+    2005,
+    1974,
+    1931
+   ],
+   "tot_avg_mw": [
+    28865,
+    29535,
+    29900
+   ],
+   "d_com_mw_last": 262,
+   "d_com_mw_prev": 144,
+   "d_ind_mw_last": -42,
+   "d_ind_mw_prev": -32
+  },
+  "GA": {
+   "com_avg_mw": [
+    6172,
+    6458,
+    6890
+   ],
+   "ind_avg_mw": [
+    3690,
+    3757,
+    3775
+   ],
+   "tot_avg_mw": [
+    16872,
+    17403,
+    18054
+   ],
+   "d_com_mw_last": 431,
+   "d_com_mw_prev": 287,
+   "d_ind_mw_last": 18,
+   "d_ind_mw_prev": 67
+  },
+  "HI": {
+   "com_avg_mw": [
+    320,
+    324,
+    316
+   ],
+   "ind_avg_mw": [
+    393,
+    406,
+    408
+   ],
+   "tot_avg_mw": [
+    1017,
+    1043,
+    1043
+   ],
+   "d_com_mw_last": -8,
+   "d_com_mw_prev": 4,
+   "d_ind_mw_last": 2,
+   "d_ind_mw_prev": 14
+  },
+  "IA": {
+   "com_avg_mw": [
+    1450,
+    1539,
+    1561
+   ],
+   "ind_avg_mw": [
+    3122,
+    3372,
+    3632
+   ],
+   "tot_avg_mw": [
+    6212,
+    6622,
+    6929
+   ],
+   "d_com_mw_last": 22,
+   "d_com_mw_prev": 88,
+   "d_ind_mw_last": 260,
+   "d_ind_mw_prev": 250
+  },
+  "ID": {
+   "com_avg_mw": [
+    791,
+    807,
+    827
+   ],
+   "ind_avg_mw": [
+    1068,
+    1126,
+    1116
+   ],
+   "tot_avg_mw": [
+    2973,
+    3080,
+    3056
+   ],
+   "d_com_mw_last": 20,
+   "d_com_mw_prev": 16,
+   "d_ind_mw_last": -9,
+   "d_ind_mw_prev": 58
+  },
+  "IL": {
+   "com_avg_mw": [
+    5151,
+    5247,
+    5308
+   ],
+   "ind_avg_mw": [
+    4773,
+    4918,
+    4867
+   ],
+   "tot_avg_mw": [
+    15098,
+    15450,
+    15552
+   ],
+   "d_com_mw_last": 62,
+   "d_com_mw_prev": 96,
+   "d_ind_mw_last": -51,
+   "d_ind_mw_prev": 145
+  },
+  "IN": {
+   "com_avg_mw": [
+    2691,
+    2817,
+    3240
+   ],
+   "ind_avg_mw": [
+    4792,
+    4913,
+    5048
+   ],
+   "tot_avg_mw": [
+    11240,
+    11631,
+    12237
+   ],
+   "d_com_mw_last": 423,
+   "d_com_mw_prev": 125,
+   "d_ind_mw_last": 134,
+   "d_ind_mw_prev": 121
+  },
+  "KS": {
+   "com_avg_mw": [
+    1791,
+    1839,
+    1930
+   ],
+   "ind_avg_mw": [
+    1323,
+    1302,
+    1339
+   ],
+   "tot_avg_mw": [
+    4684,
+    4727,
+    4954
+   ],
+   "d_com_mw_last": 91,
+   "d_com_mw_prev": 48,
+   "d_ind_mw_last": 38,
+   "d_ind_mw_prev": -21
+  },
+  "KY": {
+   "com_avg_mw": [
+    2292,
+    2362,
+    2382
+   ],
+   "ind_avg_mw": [
+    3178,
+    3191,
+    3197
+   ],
+   "tot_avg_mw": [
+    8433,
+    8627,
+    8732
+   ],
+   "d_com_mw_last": 20,
+   "d_com_mw_prev": 70,
+   "d_ind_mw_last": 7,
+   "d_ind_mw_prev": 13
+  },
+  "LA": {
+   "com_avg_mw": [
+    2678,
+    2738,
+    2760
+   ],
+   "ind_avg_mw": [
+    4529,
+    4793,
+    4905
+   ],
+   "tot_avg_mw": [
+    10730,
+    11139,
+    11332
+   ],
+   "d_com_mw_last": 22,
+   "d_com_mw_prev": 60,
+   "d_ind_mw_last": 112,
+   "d_ind_mw_prev": 264
+  },
+  "MA": {
+   "com_avg_mw": [
+    2683,
+    2777,
+    2791
+   ],
+   "ind_avg_mw": [
+    647,
+    678,
+    709
+   ],
+   "tot_avg_mw": [
+    5608,
+    5861,
+    5988
+   ],
+   "d_com_mw_last": 14,
+   "d_com_mw_prev": 93,
+   "d_ind_mw_last": 31,
+   "d_ind_mw_prev": 31
+  },
+  "MD": {
+   "com_avg_mw": [
+    3143,
+    3167,
+    3174
+   ],
+   "ind_avg_mw": [
+    395,
+    402,
+    401
+   ],
+   "tot_avg_mw": [
+    6679,
+    6779,
+    6888
+   ],
+   "d_com_mw_last": 7,
+   "d_com_mw_prev": 24,
+   "d_ind_mw_last": -1,
+   "d_ind_mw_prev": 7
+  },
+  "ME": {
+   "com_avg_mw": [
+    470,
+    465,
+    459
+   ],
+   "ind_avg_mw": [
+    265,
+    269,
+    270
+   ],
+   "tot_avg_mw": [
+    1299,
+    1280,
+    1270
+   ],
+   "d_com_mw_last": -6,
+   "d_com_mw_prev": -5,
+   "d_ind_mw_last": 1,
+   "d_ind_mw_prev": 4
+  },
+  "MI": {
+   "com_avg_mw": [
+    4234,
+    4248,
+    4275
+   ],
+   "ind_avg_mw": [
+    3240,
+    3231,
+    3261
+   ],
+   "tot_avg_mw": [
+    11296,
+    11382,
+    11491
+   ],
+   "d_com_mw_last": 27,
+   "d_com_mw_prev": 14,
+   "d_ind_mw_last": 31,
+   "d_ind_mw_prev": -10
+  },
+  "MN": {
+   "com_avg_mw": [
+    2547,
+    2592,
+    2697
+   ],
+   "ind_avg_mw": [
+    2299,
+    2195,
+    2243
+   ],
+   "tot_avg_mw": [
+    7356,
+    7418,
+    7636
+   ],
+   "d_com_mw_last": 105,
+   "d_com_mw_prev": 45,
+   "d_ind_mw_last": 47,
+   "d_ind_mw_prev": -104
+  },
+  "MO": {
+   "com_avg_mw": [
+    3348,
+    3444,
+    3601
+   ],
+   "ind_avg_mw": [
+    1471,
+    1469,
+    1505
+   ],
+   "tot_avg_mw": [
+    8833,
+    9059,
+    9358
+   ],
+   "d_com_mw_last": 157,
+   "d_com_mw_prev": 96,
+   "d_ind_mw_last": 36,
+   "d_ind_mw_prev": -3
+  },
+  "MS": {
+   "com_avg_mw": [
+    1614,
+    1637,
+    1666
+   ],
+   "ind_avg_mw": [
+    1796,
+    1827,
+    1958
+   ],
+   "tot_avg_mw": [
+    5525,
+    5633,
+    5842
+   ],
+   "d_com_mw_last": 28,
+   "d_com_mw_prev": 23,
+   "d_ind_mw_last": 132,
+   "d_ind_mw_prev": 31
+  },
+  "MT": {
+   "com_avg_mw": [
+    575,
+    585,
+    585
+   ],
+   "ind_avg_mw": [
+    559,
+    509,
+    501
+   ],
+   "tot_avg_mw": [
+    1784,
+    1756,
+    1731
+   ],
+   "d_com_mw_last": 1,
+   "d_com_mw_prev": 10,
+   "d_ind_mw_last": -8,
+   "d_ind_mw_prev": -50
+  },
+  "NC": {
+   "com_avg_mw": [
+    5625,
+    5722,
+    5886
+   ],
+   "ind_avg_mw": [
+    2911,
+    2914,
+    2927
+   ],
+   "tot_avg_mw": [
+    15541,
+    15926,
+    16419
+   ],
+   "d_com_mw_last": 164,
+   "d_com_mw_prev": 97,
+   "d_ind_mw_last": 13,
+   "d_ind_mw_prev": 3
+  },
+  "ND": {
+   "com_avg_mw": [
+    1287,
+    1316,
+    1313
+   ],
+   "ind_avg_mw": [
+    1524,
+    1555,
+    1568
+   ],
+   "tot_avg_mw": [
+    3366,
+    3451,
+    3472
+   ],
+   "d_com_mw_last": -3,
+   "d_com_mw_prev": 29,
+   "d_ind_mw_last": 13,
+   "d_ind_mw_prev": 31
+  },
+  "NE": {
+   "com_avg_mw": [
+    1402,
+    1643,
+    1961
+   ],
+   "ind_avg_mw": [
+    1349,
+    1349,
+    1398
+   ],
+   "tot_avg_mw": [
+    3932,
+    4209,
+    4586
+   ],
+   "d_com_mw_last": 318,
+   "d_com_mw_prev": 241,
+   "d_ind_mw_last": 49,
+   "d_ind_mw_prev": 1
+  },
+  "NH": {
+   "com_avg_mw": [
+    465,
+    477,
+    492
+   ],
+   "ind_avg_mw": [
+    223,
+    210,
+    207
+   ],
+   "tot_avg_mw": [
+    1236,
+    1254,
+    1287
+   ],
+   "d_com_mw_last": 15,
+   "d_com_mw_prev": 12,
+   "d_ind_mw_last": -3,
+   "d_ind_mw_prev": -12
+  },
+  "NJ": {
+   "com_avg_mw": [
+    4196,
+    4218,
+    4253
+   ],
+   "ind_avg_mw": [
+    715,
+    715,
+    692
+   ],
+   "tot_avg_mw": [
+    8347,
+    8395,
+    8532
+   ],
+   "d_com_mw_last": 35,
+   "d_com_mw_prev": 22,
+   "d_ind_mw_last": -23,
+   "d_ind_mw_prev": 0
+  },
+  "NM": {
+   "com_avg_mw": [
+    1084,
+    1081,
+    1065
+   ],
+   "ind_avg_mw": [
+    1446,
+    1663,
+    1880
+   ],
+   "tot_avg_mw": [
+    3363,
+    3579,
+    3793
+   ],
+   "d_com_mw_last": -16,
+   "d_com_mw_prev": -3,
+   "d_ind_mw_last": 218,
+   "d_ind_mw_prev": 216
+  },
+  "NV": {
+   "com_avg_mw": [
+    1570,
+    1625,
+    1723
+   ],
+   "ind_avg_mw": [
+    1366,
+    1340,
+    1355
+   ],
+   "tot_avg_mw": [
+    4578,
+    4580,
+    4769
+   ],
+   "d_com_mw_last": 98,
+   "d_com_mw_prev": 55,
+   "d_ind_mw_last": 15,
+   "d_ind_mw_prev": -26
+  },
+  "NY": {
+   "com_avg_mw": [
+    8128,
+    8224,
+    8258
+   ],
+   "ind_avg_mw": [
+    1781,
+    1835,
+    1701
+   ],
+   "tot_avg_mw": [
+    16045,
+    16331,
+    16350
+   ],
+   "d_com_mw_last": 34,
+   "d_com_mw_prev": 96,
+   "d_ind_mw_last": -134,
+   "d_ind_mw_prev": 53
+  },
+  "OH": {
+   "com_avg_mw": [
+    5682,
+    6306,
+    7311
+   ],
+   "ind_avg_mw": [
+    5793,
+    5738,
+    5802
+   ],
+   "tot_avg_mw": [
+    17403,
+    18131,
+    19277
+   ],
+   "d_com_mw_last": 1004,
+   "d_com_mw_prev": 624,
+   "d_ind_mw_last": 64,
+   "d_ind_mw_prev": -55
+  },
+  "OK": {
+   "com_avg_mw": [
+    2812,
+    3067,
+    3248
+   ],
+   "ind_avg_mw": [
+    2525,
+    2597,
+    2559
+   ],
+   "tot_avg_mw": [
+    8105,
+    8414,
+    8716
+   ],
+   "d_com_mw_last": 181,
+   "d_com_mw_prev": 255,
+   "d_ind_mw_last": -38,
+   "d_ind_mw_prev": 72
+  },
+  "OR": {
+   "com_avg_mw": [
+    2756,
+    3267,
+    3302
+   ],
+   "ind_avg_mw": [
+    1704,
+    1476,
+    1696
+   ],
+   "tot_avg_mw": [
+    6708,
+    7015,
+    7184
+   ],
+   "d_com_mw_last": 35,
+   "d_com_mw_prev": 510,
+   "d_ind_mw_last": 220,
+   "d_ind_mw_prev": -228
+  },
+  "PA": {
+   "com_avg_mw": [
+    4296,
+    4581,
+    4619
+   ],
+   "ind_avg_mw": [
+    5615,
+    5376,
+    5280
+   ],
+   "tot_avg_mw": [
+    16150,
+    16309,
+    16395
+   ],
+   "d_com_mw_last": 38,
+   "d_com_mw_prev": 285,
+   "d_ind_mw_last": -96,
+   "d_ind_mw_prev": -238
+  },
+  "RI": {
+   "com_avg_mw": [
+    426,
+    409,
+    416
+   ],
+   "ind_avg_mw": [
+    72,
+    71,
+    69
+   ],
+   "tot_avg_mw": [
+    854,
+    839,
+    853
+   ],
+   "d_com_mw_last": 7,
+   "d_com_mw_prev": -16,
+   "d_ind_mw_last": -1,
+   "d_ind_mw_prev": -1
+  },
+  "SC": {
+   "com_avg_mw": [
+    2998,
+    3012,
+    3156
+   ],
+   "ind_avg_mw": [
+    2823,
+    2883,
+    2887
+   ],
+   "tot_avg_mw": [
+    9509,
+    9708,
+    10006
+   ],
+   "d_com_mw_last": 144,
+   "d_com_mw_prev": 14,
+   "d_ind_mw_last": 4,
+   "d_ind_mw_prev": 59
+  },
+  "SD": {
+   "com_avg_mw": [
+    577,
+    615,
+    626
+   ],
+   "ind_avg_mw": [
+    382,
+    360,
+    376
+   ],
+   "tot_avg_mw": [
+    1543,
+    1575,
+    1608
+   ],
+   "d_com_mw_last": 11,
+   "d_com_mw_prev": 38,
+   "d_ind_mw_last": 16,
+   "d_ind_mw_prev": -23
+  },
+  "TN": {
+   "com_avg_mw": [
+    4091,
+    4154,
+    4233
+   ],
+   "ind_avg_mw": [
+    2590,
+    2824,
+    2976
+   ],
+   "tot_avg_mw": [
+    11653,
+    12085,
+    12478
+   ],
+   "d_com_mw_last": 80,
+   "d_com_mw_prev": 63,
+   "d_ind_mw_last": 152,
+   "d_ind_mw_prev": 234
+  },
+  "TX": {
+   "com_avg_mw": [
+    18643,
+    19605,
+    21203
+   ],
+   "ind_avg_mw": [
+    19478,
+    21310,
+    20181
+   ],
+   "tot_avg_mw": [
+    56836,
+    60225,
+    61397
+   ],
+   "d_com_mw_last": 1598,
+   "d_com_mw_prev": 961,
+   "d_ind_mw_last": -1129,
+   "d_ind_mw_prev": 1833
+  },
+  "UT": {
+   "com_avg_mw": [
+    1579,
+    1676,
+    1789
+   ],
+   "ind_avg_mw": [
+    994,
+    980,
+    979
+   ],
+   "tot_avg_mw": [
+    3914,
+    4031,
+    4175
+   ],
+   "d_com_mw_last": 113,
+   "d_com_mw_prev": 97,
+   "d_ind_mw_last": -1,
+   "d_ind_mw_prev": -14
+  },
+  "VA": {
+   "com_avg_mw": [
+    8884,
+    9654,
+    10166
+   ],
+   "ind_avg_mw": [
+    1633,
+    1549,
+    1521
+   ],
+   "tot_avg_mw": [
+    15688,
+    16550,
+    17210
+   ],
+   "d_com_mw_last": 512,
+   "d_com_mw_prev": 771,
+   "d_ind_mw_last": -27,
+   "d_ind_mw_prev": -84
+  },
+  "VT": {
+   "com_avg_mw": [
+    222,
+    225,
+    227
+   ],
+   "ind_avg_mw": [
+    146,
+    144,
+    146
+   ],
+   "tot_avg_mw": [
+    623,
+    621,
+    627
+   ],
+   "d_com_mw_last": 1,
+   "d_com_mw_prev": 4,
+   "d_ind_mw_last": 2,
+   "d_ind_mw_prev": -2
+  },
+  "WA": {
+   "com_avg_mw": [
+    3666,
+    3825,
+    3875
+   ],
+   "ind_avg_mw": [
+    2143,
+    2052,
+    2041
+   ],
+   "tot_avg_mw": [
+    10212,
+    10331,
+    10275
+   ],
+   "d_com_mw_last": 50,
+   "d_com_mw_prev": 159,
+   "d_ind_mw_last": -11,
+   "d_ind_mw_prev": -91
+  },
+  "WI": {
+   "com_avg_mw": [
+    2646,
+    2692,
+    2763
+   ],
+   "ind_avg_mw": [
+    2625,
+    2640,
+    2778
+   ],
+   "tot_avg_mw": [
+    7776,
+    7924,
+    8184
+   ],
+   "d_com_mw_last": 71,
+   "d_com_mw_prev": 46,
+   "d_ind_mw_last": 138,
+   "d_ind_mw_prev": 15
+  },
+  "WV": {
+   "com_avg_mw": [
+    867,
+    897,
+    944
+   ],
+   "ind_avg_mw": [
+    1675,
+    1662,
+    1648
+   ],
+   "tot_avg_mw": [
+    3759,
+    3813,
+    3865
+   ],
+   "d_com_mw_last": 47,
+   "d_com_mw_prev": 30,
+   "d_ind_mw_last": -14,
+   "d_ind_mw_prev": -13
+  },
+  "WY": {
+   "com_avg_mw": [
+    608,
+    628,
+    679
+   ],
+   "ind_avg_mw": [
+    1037,
+    999,
+    1008
+   ],
+   "tot_avg_mw": [
+    1982,
+    1965,
+    2017
+   ],
+   "d_com_mw_last": 52,
+   "d_com_mw_prev": 20,
+   "d_ind_mw_last": 9,
+   "d_ind_mw_prev": -37
+  }
+ },
+ "latest_quarter": {
+  "months": [
+   [
+    2026,
+    9
+   ],
+   [
+    2026,
+    8
+   ],
+   [
+    2026,
+    7
+   ]
+  ],
+  "com_avg_mw_by_state": {
+   "AK": [
+    284,
+    283,
+    289
+   ],
+   "AL": [
+    3018,
+    2988,
+    3179
+   ],
+   "AR": [
+    1596,
+    1634,
+    1734
+   ],
+   "AZ": [
+    5108,
+    5216,
+    5895
+   ],
+   "CA": [
+    14590,
+    14187,
+    14988
+   ],
+   "CO": [
+    2672,
+    2581,
+    2778
+   ],
+   "CT": [
+    1483,
+    1426,
+    1434
+   ],
+   "DC": [
+    921,
+    886,
+    881
+   ],
+   "DE": [
+    546,
+    532,
+    540
+   ],
+   "FL": [
+    13010,
+    12955,
+    13381
+   ],
+   "GA": [
+    7118,
+    7339,
+    8097
+   ],
+   "HI": [
+    344,
+    340,
+    337
+   ],
+   "IA": [
+    1539,
+    1646,
+    1706
+   ],
+   "ID": [
+    844,
+    867,
+    912
+   ],
+   "IL": [
+    5695,
+    5750,
+    5851
+   ],
+   "IN": [
+    3032,
+    3296,
+    3731
+   ],
+   "KS": [
+    2058,
+    2121,
+    2327
+   ],
+   "KY": [
+    2588,
+    2655,
+    2735
+   ],
+   "LA": [
+    3163,
+    3190,
+    3321
+   ],
+   "MA": [
+    2673,
+    3005,
+    2994
+   ],
+   "MD": [
+    3480,
+    3438,
+    3512
+   ],
+   "ME": [
+    514,
+    489,
+    490
+   ],
+   "MI": [
+    4669,
+    4718,
+    4740
+   ],
+   "MN": [
+    2739,
+    2769,
+    2938
+   ],
+   "MO": [
+    3710,
+    3906,
+    4247
+   ],
+   "MS": [
+    1926,
+    1948,
+    2051
+   ],
+   "MT": [
+    582,
+    595,
+    610
+   ],
+   "NC": [
+    6294,
+    6421,
+    6866
+   ],
+   "ND": [
+    1276,
+    1255,
+    1285
+   ],
+   "NE": [
+    1595,
+    1825,
+    2260
+   ],
+   "NH": [
+    506,
+    494,
+    524
+   ],
+   "NJ": [
+    4670,
+    4593,
+    4619
+   ],
+   "NM": [
+    1275,
+    1197,
+    1227
+   ],
+   "NV": [
+    1917,
+    1847,
+    2029
+   ],
+   "NY": [
+    9103,
+    9041,
+    9104
+   ],
+   "OH": [
+    6296,
+    7283,
+    8207
+   ],
+   "OK": [
+    3435,
+    3564,
+    3799
+   ],
+   "OR": [
+    2929,
+    3543,
+    3895
+   ],
+   "PA": [
+    4940,
+    4932,
+    4972
+   ],
+   "RI": [
+    486,
+    502,
+    452
+   ],
+   "SC": [
+    3420,
+    3446,
+    3717
+   ],
+   "SD": [
+    619,
+    660,
+    678
+   ],
+   "TN": [
+    4769,
+    4834,
+    4989
+   ],
+   "TX": [
+    20952,
+    22536,
+    24360
+   ],
+   "UT": [
+    1743,
+    1864,
+    2119
+   ],
+   "VA": [
+    9871,
+    10734,
+    11485
+   ],
+   "VT": [
+    240,
+    242,
+    239
+   ],
+   "WA": [
+    3883,
+    3854,
+    3961
+   ],
+   "WI": [
+    2878,
+    2909,
+    3046
+   ],
+   "WV": [
+    936,
+    955,
+    999
+   ],
+   "WY": [
+    591,
+    627,
+    696
+   ]
+  },
+  "us_com_avg_mw": [
+   184526,
+   189918,
+   201226
+  ]
+ }
+}

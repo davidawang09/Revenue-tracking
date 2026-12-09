@@ -1,0 +1,984 @@
+{
+ "source": "US Census Bureau, Value of Construction Put in Place (C30), privsatime.xlsx, Private SA, 'Data center' column",
+ "units": "SAAR, millions of USD; annual = mean of monthly SAAR (approx calendar-year spend)",
+ "annual": {
+  "2014": {
+   "mean_saar_busd": 1.8,
+   "months": 12
+  },
+  "2015": {
+   "mean_saar_busd": 2.7,
+   "months": 12
+  },
+  "2016": {
+   "mean_saar_busd": 4.1,
+   "months": 12
+  },
+  "2017": {
+   "mean_saar_busd": 4.7,
+   "months": 12
+  },
+  "2018": {
+   "mean_saar_busd": 6.9,
+   "months": 12
+  },
+  "2019": {
+   "mean_saar_busd": 8.5,
+   "months": 12
+  },
+  "2020": {
+   "mean_saar_busd": 9.2,
+   "months": 12
+  },
+  "2021": {
+   "mean_saar_busd": 9.9,
+   "months": 12
+  },
+  "2022": {
+   "mean_saar_busd": 12.6,
+   "months": 12
+  },
+  "2023": {
+   "mean_saar_busd": 20.0,
+   "months": 12
+  },
+  "2024": {
+   "mean_saar_busd": 34.7,
+   "months": 12
+  },
+  "2025": {
+   "mean_saar_busd": 49.7,
+   "months": 12
+  },
+  "2026": {
+   "mean_saar_busd": 74.5,
+   "months": 10
+  }
+ },
+ "monthly": [
+  {
+   "year": 2014,
+   "month": 1,
+   "saar_musd": 1637,
+   "flag": ""
+  },
+  {
+   "year": 2014,
+   "month": 2,
+   "saar_musd": 1740,
+   "flag": ""
+  },
+  {
+   "year": 2014,
+   "month": 3,
+   "saar_musd": 1680,
+   "flag": ""
+  },
+  {
+   "year": 2014,
+   "month": 4,
+   "saar_musd": 1802,
+   "flag": ""
+  },
+  {
+   "year": 2014,
+   "month": 5,
+   "saar_musd": 1814,
+   "flag": ""
+  },
+  {
+   "year": 2014,
+   "month": 6,
+   "saar_musd": 1747,
+   "flag": ""
+  },
+  {
+   "year": 2014,
+   "month": 7,
+   "saar_musd": 1786,
+   "flag": ""
+  },
+  {
+   "year": 2014,
+   "month": 8,
+   "saar_musd": 1962,
+   "flag": ""
+  },
+  {
+   "year": 2014,
+   "month": 9,
+   "saar_musd": 1922,
+   "flag": ""
+  },
+  {
+   "year": 2014,
+   "month": 10,
+   "saar_musd": 1826,
+   "flag": ""
+  },
+  {
+   "year": 2014,
+   "month": 11,
+   "saar_musd": 1952,
+   "flag": ""
+  },
+  {
+   "year": 2014,
+   "month": 12,
+   "saar_musd": 1659,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 1,
+   "saar_musd": 1921,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 2,
+   "saar_musd": 1934,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 3,
+   "saar_musd": 2136,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 4,
+   "saar_musd": 2308,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 5,
+   "saar_musd": 3343,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 6,
+   "saar_musd": 3930,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 7,
+   "saar_musd": 2684,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 8,
+   "saar_musd": 2837,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 9,
+   "saar_musd": 2800,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 10,
+   "saar_musd": 2754,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 11,
+   "saar_musd": 2975,
+   "flag": ""
+  },
+  {
+   "year": 2015,
+   "month": 12,
+   "saar_musd": 3094,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 1,
+   "saar_musd": 3155,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 2,
+   "saar_musd": 3798,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 3,
+   "saar_musd": 4118,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 4,
+   "saar_musd": 4415,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 5,
+   "saar_musd": 4150,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 6,
+   "saar_musd": 4555,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 7,
+   "saar_musd": 4247,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 8,
+   "saar_musd": 4581,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 9,
+   "saar_musd": 4220,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 10,
+   "saar_musd": 3703,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 11,
+   "saar_musd": 3956,
+   "flag": ""
+  },
+  {
+   "year": 2016,
+   "month": 12,
+   "saar_musd": 4464,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 1,
+   "saar_musd": 3988,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 2,
+   "saar_musd": 4216,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 3,
+   "saar_musd": 3990,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 4,
+   "saar_musd": 4233,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 5,
+   "saar_musd": 5032,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 6,
+   "saar_musd": 4577,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 7,
+   "saar_musd": 4665,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 8,
+   "saar_musd": 4393,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 9,
+   "saar_musd": 4686,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 10,
+   "saar_musd": 4963,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 11,
+   "saar_musd": 5460,
+   "flag": ""
+  },
+  {
+   "year": 2017,
+   "month": 12,
+   "saar_musd": 5739,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 1,
+   "saar_musd": 6078,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 2,
+   "saar_musd": 6236,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 3,
+   "saar_musd": 6469,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 4,
+   "saar_musd": 6562,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 5,
+   "saar_musd": 6987,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 6,
+   "saar_musd": 7055,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 7,
+   "saar_musd": 7452,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 8,
+   "saar_musd": 7004,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 9,
+   "saar_musd": 6287,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 10,
+   "saar_musd": 7864,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 11,
+   "saar_musd": 7103,
+   "flag": ""
+  },
+  {
+   "year": 2018,
+   "month": 12,
+   "saar_musd": 8048,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 1,
+   "saar_musd": 8116,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 2,
+   "saar_musd": 8034,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 3,
+   "saar_musd": 7640,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 4,
+   "saar_musd": 7849,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 5,
+   "saar_musd": 8740,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 6,
+   "saar_musd": 8885,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 7,
+   "saar_musd": 8826,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 8,
+   "saar_musd": 8829,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 9,
+   "saar_musd": 8120,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 10,
+   "saar_musd": 9123,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 11,
+   "saar_musd": 9609,
+   "flag": ""
+  },
+  {
+   "year": 2019,
+   "month": 12,
+   "saar_musd": 7920,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 1,
+   "saar_musd": 9443,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 2,
+   "saar_musd": 9696,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 3,
+   "saar_musd": 9445,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 4,
+   "saar_musd": 8932,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 5,
+   "saar_musd": 8695,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 6,
+   "saar_musd": 8973,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 7,
+   "saar_musd": 8750,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 8,
+   "saar_musd": 9102,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 9,
+   "saar_musd": 10101,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 10,
+   "saar_musd": 9290,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 11,
+   "saar_musd": 9229,
+   "flag": ""
+  },
+  {
+   "year": 2020,
+   "month": 12,
+   "saar_musd": 9199,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 1,
+   "saar_musd": 9257,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 2,
+   "saar_musd": 9061,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 3,
+   "saar_musd": 10274,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 4,
+   "saar_musd": 9401,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 5,
+   "saar_musd": 9326,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 6,
+   "saar_musd": 9312,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 7,
+   "saar_musd": 9752,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 8,
+   "saar_musd": 10495,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 9,
+   "saar_musd": 10834,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 10,
+   "saar_musd": 9686,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 11,
+   "saar_musd": 10578,
+   "flag": ""
+  },
+  {
+   "year": 2021,
+   "month": 12,
+   "saar_musd": 11324,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 1,
+   "saar_musd": 10959,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 2,
+   "saar_musd": 10564,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 3,
+   "saar_musd": 11307,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 4,
+   "saar_musd": 12160,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 5,
+   "saar_musd": 12126,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 6,
+   "saar_musd": 12190,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 7,
+   "saar_musd": 12751,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 8,
+   "saar_musd": 13142,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 9,
+   "saar_musd": 14571,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 10,
+   "saar_musd": 12816,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 11,
+   "saar_musd": 13855,
+   "flag": ""
+  },
+  {
+   "year": 2022,
+   "month": 12,
+   "saar_musd": 14244,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 1,
+   "saar_musd": 15589,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 2,
+   "saar_musd": 17920,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 3,
+   "saar_musd": 18015,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 4,
+   "saar_musd": 17943,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 5,
+   "saar_musd": 18232,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 6,
+   "saar_musd": 18735,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 7,
+   "saar_musd": 19641,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 8,
+   "saar_musd": 20498,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 9,
+   "saar_musd": 21285,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 10,
+   "saar_musd": 23720,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 11,
+   "saar_musd": 23864,
+   "flag": ""
+  },
+  {
+   "year": 2023,
+   "month": 12,
+   "saar_musd": 24238,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 1,
+   "saar_musd": 26412,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 2,
+   "saar_musd": 28319,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 3,
+   "saar_musd": 30172,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 4,
+   "saar_musd": 28069,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 5,
+   "saar_musd": 32271,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 6,
+   "saar_musd": 35304,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 7,
+   "saar_musd": 36124,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 8,
+   "saar_musd": 36668,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 9,
+   "saar_musd": 37576,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 10,
+   "saar_musd": 40048,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 11,
+   "saar_musd": 40951,
+   "flag": ""
+  },
+  {
+   "year": 2024,
+   "month": 12,
+   "saar_musd": 44703,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 1,
+   "saar_musd": 45341,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "saar_musd": 46409,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "saar_musd": 46593,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "saar_musd": 52818,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "saar_musd": 48210,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "saar_musd": 46850,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 7,
+   "saar_musd": 47810,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 8,
+   "saar_musd": 49052,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 9,
+   "saar_musd": 50700,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 10,
+   "saar_musd": 54260,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "saar_musd": 53043,
+   "flag": ""
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "saar_musd": 55461,
+   "flag": ""
+  },
+  {
+   "year": 2026,
+   "month": 1,
+   "saar_musd": 56211,
+   "flag": ""
+  },
+  {
+   "year": 2026,
+   "month": 2,
+   "saar_musd": 57361,
+   "flag": ""
+  },
+  {
+   "year": 2026,
+   "month": 3,
+   "saar_musd": 58121,
+   "flag": ""
+  },
+  {
+   "year": 2026,
+   "month": 4,
+   "saar_musd": 61859,
+   "flag": ""
+  },
+  {
+   "year": 2026,
+   "month": 5,
+   "saar_musd": 65688,
+   "flag": ""
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "saar_musd": 72695,
+   "flag": ""
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "saar_musd": 80718,
+   "flag": ""
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "saar_musd": 89744,
+   "flag": "r"
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "saar_musd": 97392,
+   "flag": "r"
+  },
+  {
+   "year": 2026,
+   "month": 10,
+   "saar_musd": 105186,
+   "flag": "p"
+  }
+ ]
+}

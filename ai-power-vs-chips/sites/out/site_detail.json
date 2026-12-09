@@ -51,7 +51,7 @@
   {
    "name": "Anthropic-Amazon New Carlisle",
    "state": "IN",
-   "iso": "PJM",
+   "iso": "MISO",
    "group": "Anthropic (Amazon, Google, Fluidstack)",
    "owner": "Amazon",
    "users": "Anthropic",
@@ -1267,12 +1267,12 @@
  ],
  "region": {
   "MISO": {
-   "e26": 2966.0,
+   "e26": 4210.0,
    "add27": 2693.0,
-   "add28": 7029.0,
-   "e28": 12688.0,
-   "covered": 6821.775076500002,
-   "unmatched": 5866.224923499998,
+   "add28": 8095.0,
+   "e28": 14998.0,
+   "covered": 7814.506076500002,
+   "unmatched": 7183.493923499998,
    "add28_openai": 2683.0
   },
   "WECC (off-grid)": {
@@ -1293,15 +1293,6 @@
    "unmatched": 572.59456,
    "add28_openai": 0.0
   },
-  "PJM": {
-   "e26": 5119.0,
-   "add27": 1848.0,
-   "add28": 2399.0,
-   "e28": 9366.0,
-   "covered": 4493.551034,
-   "unmatched": 4872.448966,
-   "add28_openai": 0.0
-  },
   "Texas off-grid": {
    "e26": 240.0,
    "add27": 1882.0,
@@ -1310,6 +1301,15 @@
    "covered": 1449.090822,
    "unmatched": 2044.909178,
    "add28_openai": 1372.0
+  },
+  "PJM": {
+   "e26": 3875.0,
+   "add27": 1848.0,
+   "add28": 1333.0,
+   "e28": 7056.0,
+   "covered": 3500.8200340000003,
+   "unmatched": 3555.179966,
+   "add28_openai": 0.0
   },
   "ERCOT": {
    "e26": 2721.0,

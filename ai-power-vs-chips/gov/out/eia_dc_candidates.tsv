@@ -1,0 +1,94 @@
+sheet	Entity Name	Plant Name	Plant State	County	Balancing Authority Code	Sector	Technology	Status	MW	units	y0	y1	kw
+planned	Fermi America	Project Matador Gas Plant (PMG)	TX	Carson	ERCO	IPP Non-CHP	Natural Gas Fired Combined Cycle	(P) Planned for installation, but regulatory approvals not initiated	11127.0	141	2027.0	2030.0	True
+planned	Fermi Nuclear	Project Matador Nuclear	TX	Carson	ERCO	IPP Non-CHP	Nuclear	(P) Planned for installation, but regulatory approvals not initiated	4468.0	4	2031.0	2032.0	True
+planned	Homer City Generation, L.P.	Homer City Generating Station	PA	Indiana	PJM	IPP Non-CHP	Natural Gas Fired Combined Cycle	(P) Planned for installation, but regulatory approvals not initiated	4396.0	14	2028.0	2029.0	True
+operating	Vineyard Wind 1 LLC	Vineyard Wind 1	MA	Dukes	ISNE	IPP Non-CHP	Offshore Wind Turbine	(OP) Operating	800.0	1	2026.0	2026.0	True
+planned	White Cloud Generating, LLC	White Cloud Generating	MO	Nodaway	SWPP	IPP Non-CHP	Natural Gas Fired Combustion Turbine	(P) Planned for installation, but regulatory approvals not initiated	602.4000000000001	12	2028.0	2028.0	True
+operating	PacifiCorp	Rock Creek Wind	WY	Carbon	PACE	Electric Utility	Onshore Wind Turbine	(OP) Operating	590.0	2	2025.0	2025.0	True
+planned	Public Service Co of Colorado	Cheyenne Ridge II	CO	Cheyenne	PSCO	Electric Utility	Onshore Wind Turbine	(U) Under construction, less than or equal to 50 percent complete	438.0	1	2027.0	2027.0	True
+planned	PacifiCorp	Arco Wind and Solar Project	ID	Bonneville	PACE	Electric Utility	Onshore Wind Turbine	(T) Regulatory approvals received. Not under construction	359.0	2	2027.0	2028.0	True
+operating	Excel Advantage Services, LLC	Fagus Solar Park	TX	Childress	ERCO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	331.6	1	2025.0	2025.0	True
+planned	Fermi America	Project Matador Gas Plant (PMG)	TX	Carson	ERCO	IPP Non-CHP	Natural Gas Fired Combined Cycle	(U) Under construction, less than or equal to 50 percent complete	300.0	6	2027.0	2027.0	True
+operating	Ben Milam Solar 3 LLC	Orion III Solar Project	TX	Milam	ERCO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	250.0	1	2024.0	2024.0	True
+operating	Ben Milam Solar 2 LLC	Orion II Solar Project	TX	Milam	ERCO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	250.0	1	2024.0	2024.0	True
+planned	Consumers Energy Co - (MI)	Liberty Solar Energy Center	MI	Kalamazoo	MISO	Electric Utility	Solar Photovoltaic	(U) Under construction, less than or equal to 50 percent complete	220.0	1	2027.0	2027.0	True
+planned	East Kentucky Power Coop, Inc	Liberty Station	KY	Casey	PJM	Electric Utility	Natural Gas Internal Combustion Engine	(P) Planned for installation, but regulatory approvals not initiated	217.20000000000002	12	2028.0	2028.0	True
+operating	Ben Milam Solar 1 LLC	Orion I Solar Project	TX	Milam	ERCO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	200.0	1	2024.0	2024.0	True
+operating	Prairie Switch Wind LLC	Prairie Switch Wind LLC	TX	Wharton	ERCO	IPP Non-CHP	Onshore Wind Turbine	(OP) Operating	163.2	1	2025.0	2025.0	True
+operating	RE Desert Bloom LLC	Desert Bloom	AZ	Maricopa	DOPD	IPP Non-CHP	Batteries	(OP) Operating	150.0	1	2026.0	2026.0	True
+operating	Southern Power Co	South Cheyenne Solar	WY	Laramie	WACM	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	150.0	1	2024.0	2024.0	True
+operating	PacifiCorp	Foote Creek Rim	WY	Carbon	PACE	Electric Utility	Onshore Wind Turbine	(OP) Operating	134.8	1	2024.0	2024.0	True
+planned	Fermi America	Project Matador Gas Plant (PMG)	TX	Carson	ERCO	IPP Non-CHP	Natural Gas Fired Combustion Turbine	(P) Planned for installation, but regulatory approvals not initiated	132.29999999999998	7	2027.0	2027.0	True
+planned	Black Hills Service Company LLC	Cheyenne Prairie Generating Station	WY	Laramie	WACM	Electric Utility	Natural Gas Fired Combustion Turbine	(P) Planned for installation, but regulatory approvals not initiated	120.0	3	2028.0	2028.0	True
+planned	Fermi America	Project Matador Gas Plant (PMG)	TX	Carson	ERCO	IPP Non-CHP	Natural Gas Fired Combustion Turbine	(T) Regulatory approvals received. Not under construction	120.0	3	2027.0	2027.0	True
+planned	FRON bn, LLC	Frontier Solar	KY	Washington	LGEE	IPP Non-CHP	Solar Photovoltaic	(U) Under construction, less than or equal to 50 percent complete	120.0	1	2027.0	2027.0	True
+operating	Liberty County Solar Project, LLC	Liberty County Solar Project	TX	Liberty	MISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	109.9	1	2024.0	2024.0	True
+planned	Liberty Renewables Incorporated	Hoffman Falls Wind 2	NY	Madison	NYIS	IPP Non-CHP	Onshore Wind Turbine	(P) Planned for installation, but regulatory approvals not initiated	103.5	1	2029.0	2029.0	True
+planned	Switchgrass Plains Solar, LLC	Switchgrass Plains Solar, LLC	IL	Fayette	MISO	IPP Non-CHP	Solar Photovoltaic	(V) Under construction, more than 50 percent complete	100.0	1	2026.0	2026.0	True
+planned	Clover Creek Solar Project LLC d/b/a New Frontiers Solar Park	New Frontiers Solar	KY	Breckinridge	MISO	IPP Non-CHP	Solar Photovoltaic	(L) Regulatory approvals pending. Not under construction	100.0	1	2027.0	2027.0	True
+planned	Liberty Renewables Incorporated	Agricola Wind	NY	Cayuga	NYIS	IPP Non-CHP	Onshore Wind Turbine	(P) Planned for installation, but regulatory approvals not initiated	99.0	1	2029.0	2029.0	True
+operating	Dow Chemical Co	Plaquemine Cogeneration Plant	LA	Iberville	MISO	Industrial CHP	Natural Gas Fired Combined Cycle	(OP) Operating	97.8	2	2024.0	2024.0	False
+planned	RWE Americas, LLC	Switchgrass Solar, LLC	VA	Suffolk City	PJM	IPP Non-CHP	Solar Photovoltaic	(P) Planned for installation, but regulatory approvals not initiated	70.0	1	2028.0	2028.0	True
+operating	Liberty 1 Solar LLC	Liberty Hybrid Solar and Storage Project	TX	Harris	ERCO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	67.2	1	2025.0	2025.0	True
+operating	Liberty 1 Solar LLC	Liberty Hybrid Solar and Storage Project	TX	Harris	ERCO	IPP Non-CHP	Batteries	(OP) Operating	65.0	1	2026.0	2026.0	True
+operating	Texas Medical Center Central	TECO CHP-1	TX	Harris	ERCO	Commercial CHP	Natural Gas Fired Combustion Turbine	(OP) Operating	50.0	1	2024.0	2024.0	False
+planned	Graphic Packaging International - WACO	GPI WACO Power	TX	McLennan	ERCO	Industrial Non-CHP	Natural Gas Fired Combustion Turbine	(U) Under construction, less than or equal to 50 percent complete	43.4	1	2027.0	2027.0	False
+operating	RED-Rochester, LLC	RED-Rochester, LLC	NY	Monroe	NYIS	Industrial CHP	Natural Gas Fired Combustion Turbine	(OP) Operating	42.0	1	2025.0	2025.0	False
+operating	University of California-LA	UCLA So Campus Cogen Project	CA	Los Angeles	LDWP	Commercial CHP	Natural Gas Fired Combined Cycle	(OP) Operating	32.8	2	2025.0	2025.0	False
+operating	Birch Creek Development	FR_Williamsport LLC	PA	Franklin	PJM	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	20.0	1	2026.0	2026.0	True
+planned	Ergon Refining Inc	Ergon Refining Vicksburg	MS	Warren	MISO	Industrial CHP	Natural Gas Fired Combustion Turbine	(U) Under construction, less than or equal to 50 percent complete	15.8	2	2027.0	2027.0	False
+planned	Michigan State University	T B Simon Power Plant	MI	Ingham	MISO	Commercial CHP	Natural Gas Fired Combustion Turbine	(U) Under construction, less than or equal to 50 percent complete	15.0	1	2028.0	2028.0	False
+operating	Prologis Logistics Services Incorporated BESS	Liggett Switch	TX	Tarrant	ERCO	IPP Non-CHP	Batteries	(OP) Operating	10.0	1	2024.0	2024.0	True
+operating	HEN Infrastructure, L.L.C.	Weil Tract BESS	TX	Nueces	ERCO	IPP Non-CHP	Batteries	(OP) Operating	9.9	1	2024.0	2024.0	True
+planned	Curators of the University of Missouri	MU Combined Heat and Power Plant	MO	Boone	MISO	Commercial CHP	Natural Gas Steam Turbine	(V) Under construction, more than 50 percent complete	9.0	1	2027.0	2027.0	False
+planned	ITT Energy Tech Partners, LLC	ITT Cogen Facility	IL	Cook	PJM	Commercial CHP	Natural Gas Internal Combustion Engine	(V) Under construction, more than 50 percent complete	8.2	2	2027.0	2027.0	False
+planned	Franklin Heating Station	Franklin Heating Station	MN	Olmsted	MISO	Commercial CHP	Natural Gas Fired Combined Cycle	(V) Under construction, more than 50 percent complete	7.5	1	2027.0	2027.0	False
+planned	City of Omaha - (NE)	Papillion Creek Wastewater	NE	Sarpy	SWPP	Commercial CHP	Natural Gas Internal Combustion Engine	(V) Under construction, more than 50 percent complete	7.5	3	2026.0	2026.0	False
+operating	Pacifico Power Lancaster 01 LLC	Pacifico Power Lancaster 01	CA	Los Angeles	CISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	5.9	1	2026.0	2026.0	True
+planned	Temple University	Temple SEGF	PA	Philadelphia	PJM	Commercial Non-CHP	Natural Gas Fired Combustion Turbine	(V) Under construction, more than 50 percent complete	5.8	1	2027.0	2027.0	False
+operating	Merck & Co Inc-West Point	West Point (PA)	PA	Montgomery	PJM	Industrial CHP	Natural Gas Internal Combustion Engine	(SB) Standby/Backup: available for service but not normally used	5.5	3	2024.0	2024.0	False
+operating	Onyx Asset Services Group	Marathon Petroleum - Robinson Refinery	IL	Crawford	MISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	5.0	1	2025.0	2025.0	True
+planned	Bloomfield Solar, LLC	Bloomfield Solar	NY	Saratoga	NYIS	IPP Non-CHP	Solar Photovoltaic	(U) Under construction, less than or equal to 50 percent complete	5.0	1	2027.0	2027.0	True
+operating	SolRiver Capital LLC	Williams Solar LLC	NC	Johnston	DUK	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	5.0	1	2025.0	2025.0	True
+planned	SV CSG Bloomington, LLC	SV CSG Bloomington	IL	McLean	MISO	IPP Non-CHP	Solar Photovoltaic	(T) Regulatory approvals received. Not under construction	5.0	1	2027.0	2027.0	True
+planned	SV CSG Bloomington, LLC	SV CSG Bloomington	IL	McLean	MISO	IPP Non-CHP	Batteries	(T) Regulatory approvals received. Not under construction	5.0	1	2027.0	2027.0	True
+planned	Texas A&M, Utilities & Energy Services	Central Utility Plant - Texas A&M	TX	Brazos	ERCO	Commercial CHP	Natural Gas Fired Combined Cycle	(P) Planned for installation, but regulatory approvals not initiated	5.0	1	2027.0	2027.0	False
+operating	EnLink Processing Services, LLC	Eunice LA Plant	LA	Acadia	MISO	Industrial CHP	Natural Gas Steam Turbine	(OP) Operating	4.7	1	2024.0	2024.0	False
+operating	Solar Star Prime 4 LLC	Amazon SAN3 Solar Project	CA	San Diego	CISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	4.6	1	2024.0	2024.0	True
+operating	Solar Star Prime 3, LLC	Amazon Bakersfield 1 Solar Project	CA	Kern	CISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	4.3	1	2024.0	2024.0	True
+operating	Albany Medical Center	Albany Medical Ctr Cogen Plant	NY	Albany	NYIS	Commercial Non-CHP	Natural Gas Fired Combustion Turbine	(OP) Operating	4.1	1	2024.0	2024.0	False
+operating	Merck & Co Inc	Elkton	VA	Rockingham	PJM	Industrial CHP	Natural Gas Internal Combustion Engine	(OP) Operating	4.0	2	2024.0	2025.0	False
+operating	Telyon AMZ Windsor LLC	Amazon BDL4	CT	Hartford	ISNE	Commercial Non-CHP	Solar Photovoltaic	(OP) Operating	3.9	1	2025.0	2025.0	True
+operating	Pacifico Power Palmdale 01 LLC	Pacifico Power Palmdale 01	CA	Los Angeles	CISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	3.3	1	2026.0	2026.0	True
+operating	Bloom Energy	AbbieVie, Inc. - Worcester, MA	MA	Worcester	ISNE	IPP Non-CHP	Other Natural Gas	(OP) Operating	3.0	1	2026.0	2026.0	True
+planned	Dimension Energy LLC	Liberty Keefer Mill Road Solar LLC	PA	Montour	PJM	IPP Non-CHP	Solar Photovoltaic	(T) Regulatory approvals received. Not under construction	3.0	1	2028.0	2028.0	True
+operating	Onyx Asset Services Group	Amazon - SAN5	CA	San Diego	CISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	2.9	1	2025.0	2025.0	True
+operating	NY 262 Libertyville LLC	NY 262 Libertyville LLC	NY	Ulster	NYIS	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	2.9	1	2025.0	2025.0	True
+planned	New York University	New York University Central Plant	NY	New York	NYIS	Commercial Non-CHP	Natural Gas Fired Combined Cycle	(P) Planned for installation, but regulatory approvals not initiated	2.9	1	2027.0	2027.0	False
+operating	Atlantic Health System	Overlook Medical Center	NJ	Union	PJM	Commercial CHP	Natural Gas Internal Combustion Engine	(OP) Operating	2.6	1	2025.0	2025.0	False
+planned	Prologis Logistics Services Incorporated	Redlands DC 9 - sline609	CA	San Bernardino	CISO	IPP Non-CHP	Solar Photovoltaic	(U) Under construction, less than or equal to 50 percent complete	2.6	1	2027.0	2027.0	True
+operating	Google, Inc.	Google Bayhill Solar PV and Microgrid	CA	San Mateo	CISO	IPP Non-CHP	Batteries	(OP) Operating	2.6	1	2024.0	2024.0	True
+operating	Forefront Power, LLC	CA - Amazon - SMF6	CA	Sacramento	CISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	2.6	1	2025.0	2025.0	True
+planned	New York University	New York University Central Plant	NY	New York	NYIS	Commercial Non-CHP	Natural Gas Internal Combustion Engine	(V) Under construction, more than 50 percent complete	2.6	1	2026.0	2026.0	False
+operating	The Amalgamated Sugar Co	Amalgamated Sugar Twin Falls	ID	Twin Falls	IPCO	Industrial CHP	Natural Gas Steam Turbine	(OP) Operating	2.5	1	2025.0	2025.0	False
+planned	Merck & Co Inc-West Point	West Point (PA)	PA	Montgomery	PJM	Industrial CHP	Natural Gas Internal Combustion Engine	(V) Under construction, more than 50 percent complete	2.5	1	2027.0	2027.0	False
+planned	Prologis Logistics Services Incorporated	Redlands DC 9 - sline609	CA	San Bernardino	CISO	IPP Non-CHP	Batteries	(U) Under construction, less than or equal to 50 percent complete	2.4	1	2027.0	2027.0	True
+operating	Solar Star Prime 4 LLC	Amazon SAN3 Solar Project	CA	San Diego	CISO	IPP Non-CHP	Batteries	(OP) Operating	2.4	1	2024.0	2024.0	True
+operating	HF Sinclair Parco Refining LLC	Sinclair Oil Refinery	WY	Carbon	PACE	Industrial CHP	Natural Gas Internal Combustion Engine	(OP) Operating	2.2	1	2024.0	2024.0	False
+operating	Prologis Logistics Services Incorporated	Mid Counties DC 45 - sllax345	CA	Los Angeles	CISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	2.2	1	2026.0	2026.0	True
+operating	SMS DC CS01B, LLC	Gallaudet Uni Community Solar	DC	District of Columbia	PJM	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	2.0	1	2025.0	2025.0	True
+operating	Aligned Digesters Co., LLC	Godinho Dairy Digester	CA	Merced	CISO	IPP Non-CHP	Other Waste Biomass	(OP) Operating	2.0	2	2026.0	2026.0	True
+planned	PacifiCorp	OIT BESS	OR	Klamath	PACW	Electric Utility	Batteries	(U) Under construction, less than or equal to 50 percent complete	2.0	1	2027.0	2027.0	True
+operating	Caterpillar Inc	Caterpillar	IN	Tippecanoe	MISO	Industrial Non-CHP	Natural Gas Internal Combustion Engine	(OA) Out of service but expected to return to service in next calendar year	1.8	1	2024.0	2024.0	False
+operating	KP Ontario Vineyard O.P. Surgicenter B Solar LLC	KP Ontario Vineyard Solar	CA	San Bernardino	CISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	1.7	1	2024.0	2024.0	True
+operating	Prologis Logistics Services Incorporated	Perris DC 5 - sline015	CA	Riverside	CISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	1.6	1	2026.0	2026.0	True
+operating	Solar Star Prime 3, LLC	Amazon Bakersfield 1 Solar Project	CA	Kern	CISO	IPP Non-CHP	Batteries	(OP) Operating	1.6	1	2024.0	2024.0	True
+operating	SoCore Energy LLC	TJX 2021 DG El Paso DC	TX	El Paso	EPE	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	1.5	1	2024.0	2024.0	True
+operating	Pacifico Tracy Linne LLC	Tracy Linne	CA	San Joaquin	CISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	1.4	1	2026.0	2026.0	True
+operating	Pacifico Tracy Linne LLC	Tracy Linne	CA	San Joaquin	CISO	IPP Non-CHP	Batteries	(OP) Operating	1.3	1	2026.0	2026.0	True
+operating	Azimuth 180 Solar Electric, LLC	DC Water	DC	District of Columbia	PJM	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	1.3	1	2025.0	2025.0	True
+operating	Google, Inc.	Google Bayhill Solar PV and Microgrid	CA	San Mateo	CISO	IPP Non-CHP	Solar Photovoltaic	(OP) Operating	1.2	1	2024.0	2024.0	True
+operating	Bos Dairy, LLC	Bos Dairy, LLC	IN	Jasper	MISO	Industrial Non-CHP	Natural Gas Internal Combustion Engine	(OP) Operating	1.0	1	2026.0	2026.0	False
+planned	Catalyze Bloomington 2551 S Lilac Avenue Microgrid LLC	CA Bloomington 2551 S Lilac Avenue Micro	CA	San Bernardino	CISO	IPP Non-CHP	Solar Photovoltaic	(V) Under construction, more than 50 percent complete	1.0	1	2027.0	2027.0	True
+operating	Pacifico Power Lancaster 01 LLC	Pacifico Power Lancaster 01	CA	Los Angeles	CISO	IPP Non-CHP	Batteries	(OP) Operating	0.5	1	2026.0	2026.0	True
+operating	Pacifico Power Palmdale 01 LLC	Pacifico Power Palmdale 01	CA	Los Angeles	CISO	IPP Non-CHP	Batteries	(OP) Operating	0.5	1	2026.0	2026.0	True

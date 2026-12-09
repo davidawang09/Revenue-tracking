@@ -1,0 +1,310 @@
+{
+ "regions": {
+  "PJM": {
+   "sites": 18,
+   "campus_gw": [
+    3.9,
+    1.8,
+    1.3,
+    7.1
+   ],
+   "offgrid_gw_2028": 0.0,
+   "h100e_m": [
+    3.35,
+    6.17,
+    8.73
+   ],
+   "firm_planned_gw": {
+    "2027": 0.0,
+    "2028": 3.3
+   },
+   "firm_uc_gw": {
+    "2027": 0.0,
+    "2028": 0.0
+   },
+   "firm_added_gw": {
+    "2024": 0.0,
+    "2025": 0.0,
+    "2026": 1.0
+   },
+   "meters_gw": {
+    "ttm": 1.69,
+    "ttm_prev": 1.87,
+    "q3_yoy": 1.96
+   },
+   "iso_ll_increment_gw": {
+    "2027": 4.4,
+    "2028": 5.4,
+    "2029": 6.1,
+    "2030": 11.4
+   }
+  },
+  "ERCOT": {
+   "sites": 15,
+   "campus_gw": [
+    3.0,
+    3.0,
+    3.0,
+    9.0
+   ],
+   "offgrid_gw_2028": 3.5,
+   "h100e_m": [
+    2.2,
+    7.92,
+    14.23
+   ],
+   "firm_planned_gw": {
+    "2027": 2.4,
+    "2028": 4.8
+   },
+   "firm_uc_gw": {
+    "2027": 1.3,
+    "2028": 1.2
+   },
+   "firm_added_gw": {
+    "2024": 0.7,
+    "2025": 0.2,
+    "2026": 1.2
+   },
+   "meters_gw": {
+    "ttm": 1.6,
+    "ttm_prev": 0.96,
+    "q3_yoy": 1.82
+   }
+  },
+  "MISO": {
+   "sites": 15,
+   "campus_gw": [
+    4.2,
+    2.7,
+    8.1,
+    15.0
+   ],
+   "offgrid_gw_2028": 0.0,
+   "h100e_m": [
+    2.57,
+    7.52,
+    21.22
+   ],
+   "firm_planned_gw": {
+    "2027": 1.2,
+    "2028": 6.9
+   },
+   "firm_uc_gw": {
+    "2027": 0.0,
+    "2028": 1.7
+   },
+   "firm_added_gw": {
+    "2024": 0.2,
+    "2025": 1.3,
+    "2026": 1.6
+   },
+   "meters_gw": {
+    "ttm": 0.73,
+    "ttm_prev": 0.48,
+    "q3_yoy": 1.21
+   }
+  },
+  "SERC": {
+   "sites": 10,
+   "campus_gw": [
+    3.8,
+    1.0,
+    0.0,
+    4.8
+   ],
+   "offgrid_gw_2028": 0.0,
+   "h100e_m": [
+    3.23,
+    4.11,
+    4.11
+   ],
+   "firm_planned_gw": {
+    "2027": 4.9,
+    "2028": 0.5
+   },
+   "firm_uc_gw": {
+    "2027": 2.1,
+    "2028": 0.0
+   },
+   "firm_added_gw": {
+    "2024": 1.6,
+    "2025": 0.9,
+    "2026": 0.0
+   },
+   "meters_gw": {
+    "ttm": 1.17,
+    "ttm_prev": 0.7,
+    "q3_yoy": 2.33
+   }
+  },
+  "SPP": {
+   "sites": 7,
+   "campus_gw": [
+    1.5,
+    0.3,
+    0.2,
+    2.0
+   ],
+   "offgrid_gw_2028": 0.0,
+   "h100e_m": [
+    1.43,
+    2.1,
+    2.81
+   ],
+   "firm_planned_gw": {
+    "2027": 0.8,
+    "2028": 1.9
+   },
+   "firm_uc_gw": {
+    "2027": 0.4,
+    "2028": 0.0
+   },
+   "firm_added_gw": {
+    "2024": 0.0,
+    "2025": 1.3,
+    "2026": 0.8
+   },
+   "meters_gw": {
+    "ttm": 0.75,
+    "ttm_prev": 0.64,
+    "q3_yoy": 1.22
+   }
+  },
+  "WECC": {
+   "sites": 12,
+   "campus_gw": [
+    2.2,
+    0.4,
+    2.6,
+    5.2
+   ],
+   "offgrid_gw_2028": 2.5,
+   "h100e_m": [
+    1.61,
+    2.42,
+    8.26
+   ],
+   "firm_planned_gw": {
+    "2027": 1.4,
+    "2028": 2.3
+   },
+   "firm_uc_gw": {
+    "2027": 1.2,
+    "2028": 0.4
+   },
+   "firm_added_gw": {
+    "2024": 0.9,
+    "2025": 1.5,
+    "2026": 0.6
+   },
+   "meters_gw": {
+    "ttm": 0.94,
+    "ttm_prev": 1.11,
+    "q3_yoy": 2.73
+   }
+  },
+  "NY/NE": {
+   "sites": 2,
+   "campus_gw": [
+    0.3,
+    0.2,
+    0.0,
+    0.5
+   ],
+   "offgrid_gw_2028": 0.0,
+   "h100e_m": [
+    0.36,
+    0.6,
+    0.6
+   ],
+   "firm_planned_gw": {
+    "2027": 0.0,
+    "2028": 0.0
+   },
+   "firm_uc_gw": {
+    "2027": 0.0,
+    "2028": 0.0
+   },
+   "firm_added_gw": {
+    "2024": 0.1,
+    "2025": 0.0,
+    "2026": 0.0
+   },
+   "meters_gw": {
+    "ttm": 0.07,
+    "ttm_prev": 0.18,
+    "q3_yoy": 0.04
+   }
+  }
+ },
+ "notes": {
+  "state_map": {
+   "VA": "PJM",
+   "OH": "PJM",
+   "PA": "PJM",
+   "NJ": "PJM",
+   "MD": "PJM",
+   "DE": "PJM",
+   "DC": "PJM",
+   "WV": "PJM",
+   "IL": "PJM",
+   "TX": "ERCOT",
+   "MN": "MISO",
+   "IA": "MISO",
+   "WI": "MISO",
+   "MI": "MISO",
+   "IN": "MISO",
+   "AR": "MISO",
+   "LA": "MISO",
+   "MS": "MISO",
+   "ND": "MISO",
+   "SD": "MISO",
+   "GA": "SERC",
+   "AL": "SERC",
+   "TN": "SERC",
+   "NC": "SERC",
+   "SC": "SERC",
+   "FL": "SERC",
+   "KY": "SERC",
+   "OK": "SPP",
+   "KS": "SPP",
+   "NE": "SPP",
+   "MO": "SPP",
+   "AZ": "WECC",
+   "NV": "WECC",
+   "OR": "WECC",
+   "WA": "WECC",
+   "UT": "WECC",
+   "CO": "WECC",
+   "NM": "WECC",
+   "ID": "WECC",
+   "MT": "WECC",
+   "WY": "WECC",
+   "CA": "WECC",
+   "NY": "NY/NE",
+   "CT": "NY/NE",
+   "MA": "NY/NE",
+   "ME": "NY/NE",
+   "NH": "NY/NE",
+   "RI": "NY/NE",
+   "VT": "NY/NE"
+  },
+  "epoch_map": {
+   "PJM": "PJM",
+   "ERCOT": "ERCOT",
+   "Texas off-grid": "ERCOT",
+   "MISO": "MISO",
+   "SERC/TVA": "SERC",
+   "SPP": "SPP",
+   "WECC": "WECC",
+   "WECC (off-grid)": "WECC",
+   "NYISO": "NY/NE"
+  },
+  "firm_techs": [
+   "gas CC",
+   "gas CT/IC",
+   "nuclear"
+  ]
+ }
+}

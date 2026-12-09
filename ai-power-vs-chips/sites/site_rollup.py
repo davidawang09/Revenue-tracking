@@ -2,7 +2,7 @@
 import sys, csv, collections, json
 rows = list(csv.DictReader(open(sys.argv[1]), delimiter="\t"))
 ISO = {
- "Microsoft Fairwater Wisconsin":"MISO","OpenAI Stargate New Mexico":"WECC (off-grid)","Colossus 2":"SERC/TVA","Anthropic-Amazon New Carlisle":"PJM",
+ "Microsoft Fairwater Wisconsin":"MISO","OpenAI Stargate New Mexico":"WECC (off-grid)","Colossus 2":"SERC/TVA","Anthropic-Amazon New Carlisle":"MISO",
  "OpenAI Stargate Shackelford":"Texas off-grid","QTS Cedar Rapids":"MISO","Meta Hyperion":"MISO","OpenAI Stargate Michigan":"MISO","Meta Prometheus":"PJM",
  "OpenAI Stargate Wisconsin":"MISO","Goodnight":"Texas off-grid","OpenAI Stargate Milam":"ERCOT","OpenAI Stargate Abilene":"ERCOT","Google Fort Wayne":"PJM",
  "Amazon Ridgeland":"MISO","Crusoe Abilene Expansion":"ERCOT","Microsoft Fairwater Atlanta":"SERC/TVA","Amazon Madison Mega Site":"MISO","Coreweave Helios":"ERCOT",

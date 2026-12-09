@@ -1,0 +1,712 @@
+{
+ "operating_added": {
+  "2024|CAISO": {
+   "batteries": 3639,
+   "gas CT/IC": 48,
+   "other": 18,
+   "solar": 2688,
+   "wind": 139
+  },
+  "2024|ERCOT": {
+   "batteries": 4120,
+   "gas CT/IC": 700,
+   "solar": 7287,
+   "wind": 1735
+  },
+  "2024|Florida": {
+   "batteries": 15,
+   "gas CT/IC": 61,
+   "solar": 3154
+  },
+  "2024|ISO-NE": {
+   "batteries": 29,
+   "gas CT/IC": 66,
+   "other": 14,
+   "solar": 478
+  },
+  "2024|MISO": {
+   "batteries": 54,
+   "gas CC": 98,
+   "gas CT/IC": 98,
+   "other": 10,
+   "solar": 6224,
+   "wind": 625
+  },
+  "2024|NYISO": {
+   "batteries": 20,
+   "gas CT/IC": 4,
+   "other": 0,
+   "solar": 927,
+   "wind": 130
+  },
+  "2024|PJM": {
+   "batteries": 54,
+   "gas CT/IC": 9,
+   "other": 11,
+   "solar": 3939,
+   "wind": 189
+  },
+  "2024|SERC-Carolinas": {
+   "batteries": 154,
+   "gas CT/IC": 467,
+   "other": 40,
+   "solar": 186
+  },
+  "2024|SERC-Southeast": {
+   "batteries": 65,
+   "nuclear": 1114,
+   "other": 0,
+   "solar": 795
+  },
+  "2024|SERC-TVA": {
+   "batteries": 50,
+   "solar": 389
+  },
+  "2024|SPP": {
+   "gas CT/IC": 4,
+   "other": 11,
+   "solar": 233,
+   "wind": 902
+  },
+  "2024|Unassigned": {
+   "other": 3,
+   "solar": 2
+  },
+  "2024|WECC/other": {
+   "batteries": 2865,
+   "gas CT/IC": 868,
+   "other": 32,
+   "solar": 4865,
+   "wind": 1436
+  },
+  "2025|CAISO": {
+   "batteries": 4336,
+   "gas CT/IC": 2,
+   "other": 30,
+   "solar": 1844,
+   "wind": 38
+  },
+  "2025|ERCOT": {
+   "batteries": 5616,
+   "gas CT/IC": 188,
+   "other": 65,
+   "solar": 7818,
+   "wind": 1667
+  },
+  "2025|Florida": {
+   "batteries": 606,
+   "gas CT/IC": 135,
+   "other": 1,
+   "solar": 1343
+  },
+  "2025|ISO-NE": {
+   "batteries": 353,
+   "gas CT/IC": 1,
+   "solar": 289,
+   "wind": 185
+  },
+  "2025|MISO": {
+   "batteries": 662,
+   "gas CC": 723,
+   "gas CT/IC": 551,
+   "solar": 7224,
+   "wind": 1082
+  },
+  "2025|NYISO": {
+   "batteries": 34,
+   "gas CT/IC": 42,
+   "other": 21,
+   "solar": 375
+  },
+  "2025|PJM": {
+   "batteries": 101,
+   "gas CT/IC": 6,
+   "other": 3,
+   "solar": 3040,
+   "wind": 259
+  },
+  "2025|SERC-Carolinas": {
+   "batteries": 150,
+   "gas CT/IC": 131,
+   "other": 8,
+   "solar": 418
+  },
+  "2025|SERC-Other": {
+   "solar": 100
+  },
+  "2025|SERC-Southeast": {
+   "other": 4,
+   "solar": 730
+  },
+  "2025|SERC-TVA": {
+   "batteries": 50,
+   "gas CT/IC": 658,
+   "solar": 431
+  },
+  "2025|SPP": {
+   "batteries": 422,
+   "gas CT/IC": 1295,
+   "other": 12,
+   "solar": 658,
+   "wind": 1613
+  },
+  "2025|Unassigned": {
+   "other": 14
+  },
+  "2025|WECC/other": {
+   "batteries": 4048,
+   "gas CC": 1126,
+   "gas CT/IC": 401,
+   "other": 26,
+   "solar": 5440,
+   "wind": 1428
+  },
+  "2026|CAISO": {
+   "batteries": 1488,
+   "other": 2,
+   "solar": 1770,
+   "wind": 3783
+  },
+  "2026|ERCOT": {
+   "batteries": 5696,
+   "gas CT/IC": 1173,
+   "other": 10,
+   "solar": 3862,
+   "wind": 485
+  },
+  "2026|Florida": {
+   "batteries": 20,
+   "solar": 1194
+  },
+  "2026|ISO-NE": {
+   "batteries": 250,
+   "other": 3,
+   "solar": 31,
+   "wind": 1515
+  },
+  "2026|MISO": {
+   "batteries": 372,
+   "gas CC": 1306,
+   "gas CT/IC": 258,
+   "other": 4,
+   "solar": 4540,
+   "wind": 633
+  },
+  "2026|NYISO": {
+   "batteries": 14,
+   "solar": 91,
+   "wind": 113
+  },
+  "2026|PJM": {
+   "batteries": 189,
+   "gas CC": 977,
+   "other": 3,
+   "solar": 1653,
+   "wind": 332
+  },
+  "2026|SERC-Carolinas": {
+   "batteries": 82,
+   "solar": 273
+  },
+  "2026|SERC-Other": {
+   "solar": 86
+  },
+  "2026|SERC-Southeast": {
+   "batteries": 775,
+   "solar": 322
+  },
+  "2026|SERC-TVA": {
+   "batteries": 50,
+   "solar": 629
+  },
+  "2026|SPP": {
+   "batteries": 39,
+   "gas CT/IC": 761,
+   "other": 16,
+   "solar": 1809,
+   "wind": 412
+  },
+  "2026|Unassigned": {
+   "other": 0
+  },
+  "2026|WECC/other": {
+   "batteries": 4125,
+   "gas CT/IC": 552,
+   "other": 46,
+   "solar": 4278,
+   "wind": 1002
+  }
+ },
+ "planned_all": {
+  "2026|CAISO": {
+   "batteries": 1905,
+   "other": 3,
+   "solar": 1563,
+   "wind": 80
+  },
+  "2026|ERCOT": {
+   "batteries": 3007,
+   "gas CT/IC": 10,
+   "other": 10,
+   "solar": 9191,
+   "wind": 923
+  },
+  "2026|Florida": {
+   "batteries": 50,
+   "gas CC": 612,
+   "solar": 291
+  },
+  "2026|ISO-NE": {
+   "batteries": 48,
+   "solar": 141
+  },
+  "2026|MISO": {
+   "batteries": 180,
+   "solar": 2737
+  },
+  "2026|NYISO": {
+   "batteries": 22,
+   "gas CT/IC": 3,
+   "other": 1,
+   "solar": 928,
+   "wind": 340
+  },
+  "2026|PJM": {
+   "batteries": 150,
+   "gas CT/IC": 6,
+   "other": 3,
+   "solar": 2104,
+   "wind": 773
+  },
+  "2026|SERC-Carolinas": {
+   "batteries": 19,
+   "solar": 207
+  },
+  "2026|SERC-Other": {
+   "solar": 120
+  },
+  "2026|SERC-Southeast": {
+   "solar": 335
+  },
+  "2026|SERC-TVA": {
+   "solar": 42
+  },
+  "2026|SPP": {
+   "batteries": 450,
+   "gas CT/IC": 630,
+   "other": 16,
+   "solar": 722
+  },
+  "2026|WECC/other": {
+   "batteries": 2076,
+   "gas CT/IC": 100,
+   "solar": 2011
+  },
+  "2027|CAISO": {
+   "batteries": 4536,
+   "other": 619,
+   "solar": 3904,
+   "wind": 132
+  },
+  "2027|ERCOT": {
+   "batteries": 8910,
+   "gas CC": 1040,
+   "gas CT/IC": 1328,
+   "other": 10,
+   "solar": 12546,
+   "wind": 1373
+  },
+  "2027|Florida": {
+   "batteries": 120,
+   "other": 17,
+   "solar": 1417
+  },
+  "2027|ISO-NE": {
+   "batteries": 791,
+   "solar": 149
+  },
+  "2027|MISO": {
+   "batteries": 2930,
+   "gas CC": 24,
+   "gas CT/IC": 1173,
+   "other": 32,
+   "solar": 7205,
+   "wind": 1200
+  },
+  "2027|NYISO": {
+   "batteries": 156,
+   "gas CC": 3,
+   "other": 3,
+   "solar": 1061,
+   "wind": 1837
+  },
+  "2027|PJM": {
+   "batteries": 505,
+   "gas CT/IC": 16,
+   "other": 8,
+   "solar": 4448,
+   "wind": 3410
+  },
+  "2027|SERC-Carolinas": {
+   "batteries": 648,
+   "other": 114,
+   "solar": 1340
+  },
+  "2027|SERC-Other": {
+   "batteries": 125,
+   "gas CC": 740,
+   "gas CT/IC": 913,
+   "solar": 260
+  },
+  "2027|SERC-Southeast": {
+   "batteries": 76,
+   "gas CT/IC": 1454,
+   "solar": 918
+  },
+  "2027|SERC-TVA": {
+   "batteries": 20,
+   "gas CC": 778,
+   "gas CT/IC": 1053,
+   "solar": 1360
+  },
+  "2027|SPP": {
+   "batteries": 686,
+   "gas CT/IC": 812,
+   "other": 7,
+   "solar": 1890,
+   "wind": 454
+  },
+  "2027|Unassigned": {
+   "batteries": 24,
+   "other": 10
+  },
+  "2027|WECC/other": {
+   "batteries": 7866,
+   "gas CT/IC": 1409,
+   "other": 160,
+   "solar": 8769,
+   "wind": 1494
+  },
+  "2028|CAISO": {
+   "batteries": 3448,
+   "other": 4,
+   "solar": 3121
+  },
+  "2028|ERCOT": {
+   "batteries": 6697,
+   "gas CC": 4325,
+   "gas CT/IC": 447,
+   "other": 29,
+   "solar": 11921,
+   "wind": 1634
+  },
+  "2028|Florida": {
+   "batteries": 75
+  },
+  "2028|ISO-NE": {
+   "batteries": 168,
+   "solar": 432
+  },
+  "2028|MISO": {
+   "batteries": 950,
+   "gas CC": 4018,
+   "gas CT/IC": 2875,
+   "other": 52,
+   "solar": 6137,
+   "wind": 626
+  },
+  "2028|NYISO": {
+   "batteries": 472,
+   "solar": 1620,
+   "wind": 126
+  },
+  "2028|PJM": {
+   "batteries": 50,
+   "gas CC": 3091,
+   "gas CT/IC": 217,
+   "other": 72,
+   "solar": 3724,
+   "wind": 616
+  },
+  "2028|SERC-Carolinas": {
+   "batteries": 106,
+   "solar": 994
+  },
+  "2028|SERC-Southeast": {
+   "solar": 150
+  },
+  "2028|SERC-TVA": {
+   "gas CT/IC": 504,
+   "other": 35,
+   "solar": 209
+  },
+  "2028|SPP": {
+   "batteries": 382,
+   "gas CT/IC": 1886,
+   "other": 3,
+   "solar": 900,
+   "wind": 252
+  },
+  "2028|Unassigned": {
+   "other": 20
+  },
+  "2028|WECC/other": {
+   "batteries": 4018,
+   "gas CT/IC": 2336,
+   "other": 2055,
+   "solar": 4926,
+   "wind": 402
+  },
+  "2029|CAISO": {
+   "batteries": 725,
+   "solar": 425
+  },
+  "2029|ERCOT": {
+   "batteries": 2951,
+   "gas CC": 1445,
+   "solar": 2899,
+   "wind": 476
+  },
+  "2029|Florida": {
+   "solar": 75
+  },
+  "2029|ISO-NE": {
+   "solar": 318
+  },
+  "2029|MISO": {
+   "batteries": 980,
+   "gas CC": 1640,
+   "gas CT/IC": 1431,
+   "solar": 2491,
+   "wind": 378
+  },
+  "2029|NYISO": {
+   "solar": 475,
+   "wind": 281
+  },
+  "2029|PJM": {
+   "batteries": 80,
+   "gas CC": 1884,
+   "gas CT/IC": 1964,
+   "other": 102,
+   "solar": 2373
+  },
+  "2029|SERC-Carolinas": {
+   "batteries": 32,
+   "solar": 249
+  },
+  "2029|SERC-Other": {
+   "solar": 400,
+   "wind": 247
+  },
+  "2029|SERC-Southeast": {
+   "batteries": 600,
+   "gas CC": 804,
+   "gas CT/IC": 700,
+   "solar": 2600
+  },
+  "2029|SERC-TVA": {
+   "batteries": 250,
+   "gas CC": 778
+  },
+  "2029|SPP": {
+   "batteries": 467,
+   "gas CC": 2897,
+   "gas CT/IC": 2092,
+   "solar": 430,
+   "wind": 75
+  },
+  "2029|WECC/other": {
+   "batteries": 3316,
+   "gas CT/IC": 113,
+   "other": 157,
+   "solar": 3756,
+   "wind": 710
+  }
+ },
+ "planned_uc": {
+  "2026|CAISO": {
+   "batteries": 1835,
+   "other": 3,
+   "solar": 1563,
+   "wind": 80
+  },
+  "2026|ERCOT": {
+   "batteries": 3007,
+   "gas CT/IC": 10,
+   "other": 10,
+   "solar": 9191,
+   "wind": 923
+  },
+  "2026|Florida": {
+   "batteries": 50,
+   "gas CC": 612,
+   "solar": 291
+  },
+  "2026|ISO-NE": {
+   "batteries": 48,
+   "solar": 141
+  },
+  "2026|MISO": {
+   "batteries": 180,
+   "solar": 2685
+  },
+  "2026|NYISO": {
+   "batteries": 22,
+   "gas CT/IC": 3,
+   "other": 1,
+   "solar": 928,
+   "wind": 340
+  },
+  "2026|PJM": {
+   "batteries": 150,
+   "gas CT/IC": 6,
+   "other": 3,
+   "solar": 2104,
+   "wind": 773
+  },
+  "2026|SERC-Carolinas": {
+   "batteries": 19,
+   "solar": 207
+  },
+  "2026|SERC-Other": {
+   "solar": 120
+  },
+  "2026|SERC-Southeast": {
+   "solar": 335
+  },
+  "2026|SERC-TVA": {
+   "solar": 42
+  },
+  "2026|SPP": {
+   "batteries": 450,
+   "gas CT/IC": 630,
+   "other": 16,
+   "solar": 722
+  },
+  "2026|WECC/other": {
+   "batteries": 1976,
+   "gas CT/IC": 100,
+   "solar": 1911
+  },
+  "2027|CAISO": {
+   "batteries": 3224,
+   "other": 9,
+   "solar": 1546
+  },
+  "2027|ERCOT": {
+   "batteries": 4096,
+   "gas CC": 300,
+   "gas CT/IC": 953,
+   "solar": 4948,
+   "wind": 875
+  },
+  "2027|Florida": {
+   "batteries": 120,
+   "other": 17,
+   "solar": 1342
+  },
+  "2027|ISO-NE": {
+   "batteries": 246,
+   "solar": 103
+  },
+  "2027|MISO": {
+   "batteries": 2292,
+   "gas CC": 8,
+   "gas CT/IC": 25,
+   "other": 30,
+   "solar": 4607,
+   "wind": 300
+  },
+  "2027|NYISO": {
+   "batteries": 136,
+   "other": 3,
+   "solar": 157,
+   "wind": 1734
+  },
+  "2027|PJM": {
+   "batteries": 204,
+   "gas CT/IC": 16,
+   "solar": 1801,
+   "wind": 3410
+  },
+  "2027|SERC-Carolinas": {
+   "batteries": 406,
+   "solar": 344
+  },
+  "2027|SERC-Other": {
+   "batteries": 125,
+   "gas CC": 740,
+   "gas CT/IC": 913,
+   "solar": 240
+  },
+  "2027|SERC-Southeast": {
+   "gas CT/IC": 489
+  },
+  "2027|SERC-TVA": {
+   "batteries": 20,
+   "solar": 550
+  },
+  "2027|SPP": {
+   "batteries": 181,
+   "gas CT/IC": 362,
+   "other": 7,
+   "solar": 1183,
+   "wind": 252
+  },
+  "2027|WECC/other": {
+   "batteries": 4637,
+   "gas CT/IC": 1167,
+   "other": 134,
+   "solar": 4545,
+   "wind": 1041
+  },
+  "2028|CAISO": {
+   "batteries": 400
+  },
+  "2028|ERCOT": {
+   "batteries": 125,
+   "gas CC": 721,
+   "gas CT/IC": 447,
+   "other": 29,
+   "solar": 1134
+  },
+  "2028|MISO": {
+   "batteries": 250,
+   "gas CC": 1639,
+   "gas CT/IC": 15,
+   "solar": 1566
+  },
+  "2028|PJM": {
+   "solar": 378
+  },
+  "2028|SERC-Carolinas": {
+   "solar": 10
+  },
+  "2028|SPP": {
+   "gas CT/IC": 44,
+   "solar": 900
+  },
+  "2028|WECC/other": {
+   "batteries": 516,
+   "gas CT/IC": 424,
+   "other": 2,
+   "solar": 458
+  },
+  "2029|ERCOT": {
+   "gas CC": 1445
+  },
+  "2029|MISO": {
+   "batteries": 250,
+   "solar": 700
+  },
+  "2029|NYISO": {
+   "wind": 7
+  },
+  "2029|WECC/other": {
+   "batteries": 100,
+   "solar": 200,
+   "wind": 80
+  }
+ }
+}

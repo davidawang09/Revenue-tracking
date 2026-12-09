@@ -1,0 +1,50 @@
+{
+ "_note": "Facts read from government and grid-operator documents (and a few marked secondary sources). Labels: F = fact from the named document; F2 = fact from a secondary source that cites the primary; E = our estimate.",
+ "ERCOT": {
+  "pause": {"text": "Aug 3, 2026: approvals to energize data centers and crypto facilities of 75 MW or more paused; Batch Zero study paused", "src": "ERCOT Board item 14, Batch Zero Update, 2026-09-11; PUCT Project 59142 filing, 2026-08-20", "label": "F"},
+  "finished_waiting_mw": {"value": 6608, "text": "17 large loads (data centers and crypto) finished all ERCOT steps but lack approval to energize (5-year peak)", "src": "PUCT Project 59142 filing, 2026-08-20", "label": "F"},
+  "qsa_aug1_mw": {"value": 1959, "text": "6 loads, projected energization Q1 2027", "src": "PUCT Project 59142 filing, 2026-08-20", "label": "F"},
+  "qsa_nov1_mw": {"value": 6874, "text": "17 loads potentially eligible, projected Q2 2027", "src": "PUCT Project 59142 filing, 2026-08-20", "label": "F"},
+  "q4_2026_expected_pre_pause_mw": {"value": 3900, "text": "large load expected to energize in Q4 2026 (before the pause)", "src": "ERCOT Board item 8, 2026-06-01/02 (posted 2026-05-24)", "label": "F"},
+  "batch_zero": {"base_mw_2032": 66400, "base_projects": 204, "studied_mw_2032": 125400, "studied_projects": 158, "excluded_mw": 302200, "excluded_projects": 373,
+                 "by_region_base_studied_mw": {"North": [14222, 24309], "North Central": [14559, 25807], "East": [1110, 6625], "Far West": [8493, 10539], "West": [5986, 16395], "South Central": [6747, 14772], "Coast": [10976, 6497], "South": [4266, 20447]},
+                 "top_base_counties_mw": {"Dallas": 5713, "Harris": 5672, "Haskell": 2689, "Brazoria": 2357, "Ellis": 2330},
+                 "top_base_plus_studied_counties_mw": {"Cameron": 12235, "Dallas": 7637, "Jones": 7000, "Harris": 6899, "Childress": 6750},
+                 "src": "ERCOT Board item 14, Batch Zero Update, 2026-09-11 (all large loads of 75 MW or more, not only data centers)", "label": "F"},
+  "approved_feb2026_mw": {"value": 8876, "src": "ERCOT Large Load Interconnection Status Update, February 2026 TAC report", "label": "F2"},
+  "approved_oct2026_gw": {"value": 9.5, "drawing_gw": 5.1, "src": "gridtochip.site, citing ERCOT October 2026 large-load report", "label": "F2"},
+  "mora_feb2027_new_ll_mw": {"value": 1800, "text": "expected new energized large loads rise about 1,800 MW vs the January MORA", "src": "ERCOT MORA for February 2027, published 2026-11-06", "label": "F"},
+  "queue_gw": {"value": 474, "text": "large loads seeking interconnection, about 90% data centers (June 2026)", "src": "ERCOT Senate Business and Commerce briefing, 2026-07-29", "label": "F2"},
+  "dates": {"verification_report": "2026-12-10", "puct_open_meeting": "2026-12-17", "batch_zero_study_deadline_original": "2027-04-09", "src": "ERCOT Board 2026-09-11; PUCT 59142", "label": "F"}
+ },
+ "PJM": {
+  "dominion": {"dc_coincident_peak_2025_gw": 4.0, "contracts_jul2025_gw": {"ESA": 9.8, "CLOA": 7.1, "ELOA": 30.1, "total": 47.0}, "dc_demand_2046_gw": 16.6,
+               "src": "Dominion letter to PJM Load Analysis, 2026-01-06 (PJM 2026 forecast documentation)", "label": "F"},
+  "dominion_sep2026": {"contracts_gw": {"ESA": 12.2, "CLOA": 9.8, "ELOA": 32.8, "total": 54.9}, "billed_dc_peak_aug2026_gw": 4.8,
+                       "src": "Dominion Q3 2026 results and 10-Q (via Investing.com, voltgridnews, The Capital Atlas)", "label": "F2"},
+  "aep": {"requested_by_2030_mw": 11182, "esa_signed_gw": 8.6, "requested_by_2036_mw": 26105, "central_ohio_queue_gw": 13, "central_ohio_in_forecast_gw": 11.1,
+          "load_factor_note": "data centers run at load factors above 80% on average", "src": "AEP large-load adjustment request, PJM 2026 forecast documentation", "label": "F"},
+  "exelon": {"requested_total_gw": 65, "high_probability_gw": {"ComEd": 15.7, "PECO": 2.4, "PEPCO": 1.1, "BGE": 0.5}, "peak_request_gw": {"2026": 0.9, "2030": 6.2, "2040": 13.9}, "ramp_years": "5-8",
+             "src": "Exelon large-load adjustment methodology, PJM 2026 forecast documentation", "label": "F"},
+  "ppl": {"esa_mw_sep2025": 4000, "requested_capacity_mw": {"2026": 310, "2027": 3115, "2028": 8398, "2029": 13411, "2030": 16679},
+          "requested_demand_mw": {"2026": 248, "2027": 2492, "2028": 6718, "2029": 10729, "2030": 13343}, "demand_share_of_capacity": 0.8,
+          "src": "PPL Electric Utilities large-load adjustment request, PJM 2026 forecast documentation", "label": "F"}
+ },
+ "MISO": {
+  "ltlf_dc_growth_2026_27_gw": {"value": [8, 14], "text": "MISO's expected 8-14 GW of data center growth in 2026-2027", "src": "MISO 2026 Long-Term Load Forecast summary, 2026-04-13", "label": "F"},
+  "ltlf_dc_load_factor": {"value": 0.93, "text": "about 90% of new capacity is hyperscale at about 95% load factor", "src": "MISO 2026 LTLF summary", "label": "F"},
+  "eras": {"text": "about 11 GW with completed interconnection agreements and about 8 GW nearing completion after Cycle 4; capped at 68 projects; sunsets 2027", "src": "MISO news releases 2026 (via search)", "label": "F2"}
+ },
+ "SERC": {
+  "georgia_q1_2026": {"near_term_pipeline_gw": 23.6, "text": "near-term (winter 2028/29) large-load pipeline up 2.1 GW to 23.6 GW", "src": "Georgia Power large-load economic development report, Q1 2026 (Georgia PSC, filed 2026-05-15)", "label": "F2"},
+  "georgia_q3_2026": {"requested_gw": 89.9, "committed_gw": 16.1, "broken_ground_gw": 10.6, "projects": 32, "src": "Georgia PSC Docket 55378, Q3 2026 report filed 2026-11-16 (figures via kadoa.com and theloadatlas.com; PSC file not reachable from here)", "label": "F2"}
+ },
+ "SPP": {
+  "hill": {"text": "FERC accepted SPP's High Impact Large Load process on 2026-01-14", "src": "FERC order, Docket ER26-247 (via search)", "label": "F2"},
+  "itp_peak": {"text": "summer peak 56 GW (record) to 91 GW by 2035 in the 2026 ITP Future 1", "src": "SPP 2026 ITP (via Modo Energy)", "label": "F2"}
+ },
+ "NATIONAL": {
+  "nerc_ltra_2025": {"text": "45 GW of large loads by 2030, of which 23 GW data centers", "src": "NERC 2025 LTRA, published January 2026 (via Utility Dive, POWER)", "label": "F2"},
+  "lbnl_2024": {"text": "US data centers used 176 TWh in 2023 (4.4% of US power); 325-580 TWh by 2028 (6.7-12%)", "src": "LBNL, 2024 United States Data Center Energy Usage Report, December 2024", "label": "F"}
+ }
+}
