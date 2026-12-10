@@ -1,0 +1,787 @@
+{
+ "monthly": [
+  {
+   "month": "2022-01",
+   "ict_imports": 28.44,
+   "ict_exports": 12.5,
+   "ict_net": 15.94,
+   "power_gear_imports": 11.76,
+   "ict_index_2023": 1.114,
+   "power_index_2023": 0.847
+  },
+  {
+   "month": "2022-02",
+   "ict_imports": 27.81,
+   "ict_exports": 12.43,
+   "ict_net": 15.38,
+   "power_gear_imports": 12.23,
+   "ict_index_2023": 1.089,
+   "power_index_2023": 0.881
+  },
+  {
+   "month": "2022-03",
+   "ict_imports": 30.83,
+   "ict_exports": 12.46,
+   "ict_net": 18.37,
+   "power_gear_imports": 12.7,
+   "ict_index_2023": 1.207,
+   "power_index_2023": 0.914
+  },
+  {
+   "month": "2022-04",
+   "ict_imports": 28.86,
+   "ict_exports": 12.45,
+   "ict_net": 16.42,
+   "power_gear_imports": 12.45,
+   "ict_index_2023": 1.13,
+   "power_index_2023": 0.896
+  },
+  {
+   "month": "2022-05",
+   "ict_imports": 26.82,
+   "ict_exports": 12.3,
+   "ict_net": 14.52,
+   "power_gear_imports": 13.5,
+   "ict_index_2023": 1.05,
+   "power_index_2023": 0.972
+  },
+  {
+   "month": "2022-06",
+   "ict_imports": 28.66,
+   "ict_exports": 11.83,
+   "ict_net": 16.82,
+   "power_gear_imports": 12.86,
+   "ict_index_2023": 1.122,
+   "power_index_2023": 0.926
+  },
+  {
+   "month": "2022-07",
+   "ict_imports": 28.96,
+   "ict_exports": 12.83,
+   "ict_net": 16.13,
+   "power_gear_imports": 13.15,
+   "ict_index_2023": 1.134,
+   "power_index_2023": 0.947
+  },
+  {
+   "month": "2022-08",
+   "ict_imports": 28.37,
+   "ict_exports": 12.01,
+   "ict_net": 16.36,
+   "power_gear_imports": 13.09,
+   "ict_index_2023": 1.111,
+   "power_index_2023": 0.943
+  },
+  {
+   "month": "2022-09",
+   "ict_imports": 29.14,
+   "ict_exports": 13.27,
+   "ict_net": 15.87,
+   "power_gear_imports": 13.62,
+   "ict_index_2023": 1.141,
+   "power_index_2023": 0.981
+  },
+  {
+   "month": "2022-10",
+   "ict_imports": 28.51,
+   "ict_exports": 13.4,
+   "ict_net": 15.11,
+   "power_gear_imports": 13.52,
+   "ict_index_2023": 1.117,
+   "power_index_2023": 0.974
+  },
+  {
+   "month": "2022-11",
+   "ict_imports": 26.38,
+   "ict_exports": 12.84,
+   "ict_net": 13.54,
+   "power_gear_imports": 13.62,
+   "ict_index_2023": 1.033,
+   "power_index_2023": 0.981
+  },
+  {
+   "month": "2022-12",
+   "ict_imports": 25.31,
+   "ict_exports": 12.42,
+   "ict_net": 12.88,
+   "power_gear_imports": 13.99,
+   "ict_index_2023": 0.991,
+   "power_index_2023": 1.007
+  },
+  {
+   "month": "2023-01",
+   "ict_imports": 25.35,
+   "ict_exports": 12.69,
+   "ict_net": 12.66,
+   "power_gear_imports": 15.01,
+   "ict_index_2023": 0.993,
+   "power_index_2023": 1.081
+  },
+  {
+   "month": "2023-02",
+   "ict_imports": 26.94,
+   "ict_exports": 12.14,
+   "ict_net": 14.79,
+   "power_gear_imports": 14.49,
+   "ict_index_2023": 1.055,
+   "power_index_2023": 1.043
+  },
+  {
+   "month": "2023-03",
+   "ict_imports": 25.78,
+   "ict_exports": 12.33,
+   "ict_net": 13.45,
+   "power_gear_imports": 13.44,
+   "ict_index_2023": 1.01,
+   "power_index_2023": 0.968
+  },
+  {
+   "month": "2023-04",
+   "ict_imports": 24.7,
+   "ict_exports": 11.58,
+   "ict_net": 13.12,
+   "power_gear_imports": 13.82,
+   "ict_index_2023": 0.967,
+   "power_index_2023": 0.995
+  },
+  {
+   "month": "2023-05",
+   "ict_imports": 25.98,
+   "ict_exports": 11.54,
+   "ict_net": 14.44,
+   "power_gear_imports": 13.62,
+   "ict_index_2023": 1.017,
+   "power_index_2023": 0.981
+  },
+  {
+   "month": "2023-06",
+   "ict_imports": 24.21,
+   "ict_exports": 12.0,
+   "ict_net": 12.21,
+   "power_gear_imports": 13.77,
+   "ict_index_2023": 0.948,
+   "power_index_2023": 0.992
+  },
+  {
+   "month": "2023-07",
+   "ict_imports": 25.27,
+   "ict_exports": 11.94,
+   "ict_net": 13.33,
+   "power_gear_imports": 14.03,
+   "ict_index_2023": 0.99,
+   "power_index_2023": 1.01
+  },
+  {
+   "month": "2023-08",
+   "ict_imports": 24.79,
+   "ict_exports": 12.36,
+   "ict_net": 12.43,
+   "power_gear_imports": 13.37,
+   "ict_index_2023": 0.971,
+   "power_index_2023": 0.963
+  },
+  {
+   "month": "2023-09",
+   "ict_imports": 25.46,
+   "ict_exports": 12.05,
+   "ict_net": 13.41,
+   "power_gear_imports": 13.39,
+   "ict_index_2023": 0.997,
+   "power_index_2023": 0.964
+  },
+  {
+   "month": "2023-10",
+   "ict_imports": 26.48,
+   "ict_exports": 12.41,
+   "ict_net": 14.07,
+   "power_gear_imports": 13.79,
+   "ict_index_2023": 1.037,
+   "power_index_2023": 0.993
+  },
+  {
+   "month": "2023-11",
+   "ict_imports": 26.25,
+   "ict_exports": 11.85,
+   "ict_net": 14.4,
+   "power_gear_imports": 13.8,
+   "ict_index_2023": 1.028,
+   "power_index_2023": 0.994
+  },
+  {
+   "month": "2023-12",
+   "ict_imports": 25.19,
+   "ict_exports": 12.47,
+   "ict_net": 12.72,
+   "power_gear_imports": 14.12,
+   "ict_index_2023": 0.987,
+   "power_index_2023": 1.017
+  },
+  {
+   "month": "2024-01",
+   "ict_imports": 27.44,
+   "ict_exports": 12.59,
+   "ict_net": 14.85,
+   "power_gear_imports": 14.15,
+   "ict_index_2023": 1.075,
+   "power_index_2023": 1.019
+  },
+  {
+   "month": "2024-02",
+   "ict_imports": 28.37,
+   "ict_exports": 12.77,
+   "ict_net": 15.6,
+   "power_gear_imports": 14.07,
+   "ict_index_2023": 1.111,
+   "power_index_2023": 1.013
+  },
+  {
+   "month": "2024-03",
+   "ict_imports": 28.46,
+   "ict_exports": 12.95,
+   "ict_net": 15.5,
+   "power_gear_imports": 14.1,
+   "ict_index_2023": 1.115,
+   "power_index_2023": 1.015
+  },
+  {
+   "month": "2024-04",
+   "ict_imports": 31.25,
+   "ict_exports": 13.51,
+   "ict_net": 17.74,
+   "power_gear_imports": 13.97,
+   "ict_index_2023": 1.224,
+   "power_index_2023": 1.006
+  },
+  {
+   "month": "2024-05",
+   "ict_imports": 31.22,
+   "ict_exports": 13.93,
+   "ict_net": 17.29,
+   "power_gear_imports": 13.81,
+   "ict_index_2023": 1.223,
+   "power_index_2023": 0.994
+  },
+  {
+   "month": "2024-06",
+   "ict_imports": 32.89,
+   "ict_exports": 14.94,
+   "ict_net": 17.95,
+   "power_gear_imports": 14.42,
+   "ict_index_2023": 1.288,
+   "power_index_2023": 1.038
+  },
+  {
+   "month": "2024-07",
+   "ict_imports": 34.99,
+   "ict_exports": 16.54,
+   "ict_net": 18.45,
+   "power_gear_imports": 14.77,
+   "ict_index_2023": 1.37,
+   "power_index_2023": 1.064
+  },
+  {
+   "month": "2024-08",
+   "ict_imports": 34.16,
+   "ict_exports": 16.91,
+   "ict_net": 17.25,
+   "power_gear_imports": 15.45,
+   "ict_index_2023": 1.338,
+   "power_index_2023": 1.113
+  },
+  {
+   "month": "2024-09",
+   "ict_imports": 36.05,
+   "ict_exports": 15.93,
+   "ict_net": 20.13,
+   "power_gear_imports": 16.01,
+   "ict_index_2023": 1.412,
+   "power_index_2023": 1.153
+  },
+  {
+   "month": "2024-10",
+   "ict_imports": 31.44,
+   "ict_exports": 14.73,
+   "ict_net": 16.71,
+   "power_gear_imports": 15.19,
+   "ict_index_2023": 1.231,
+   "power_index_2023": 1.094
+  },
+  {
+   "month": "2024-11",
+   "ict_imports": 32.3,
+   "ict_exports": 15.28,
+   "ict_net": 17.01,
+   "power_gear_imports": 16.35,
+   "ict_index_2023": 1.265,
+   "power_index_2023": 1.177
+  },
+  {
+   "month": "2024-12",
+   "ict_imports": 34.28,
+   "ict_exports": 14.11,
+   "ict_net": 20.17,
+   "power_gear_imports": 16.22,
+   "ict_index_2023": 1.343,
+   "power_index_2023": 1.168
+  },
+  {
+   "month": "2025-01",
+   "ict_imports": 38.75,
+   "ict_exports": 15.62,
+   "ict_net": 23.12,
+   "power_gear_imports": 15.36,
+   "ict_index_2023": 1.518,
+   "power_index_2023": 1.106
+  },
+  {
+   "month": "2025-02",
+   "ict_imports": 39.43,
+   "ict_exports": 16.29,
+   "ict_net": 23.14,
+   "power_gear_imports": 15.66,
+   "ict_index_2023": 1.544,
+   "power_index_2023": 1.128
+  },
+  {
+   "month": "2025-03",
+   "ict_imports": 42.65,
+   "ict_exports": 16.86,
+   "ict_net": 25.79,
+   "power_gear_imports": 16.42,
+   "ict_index_2023": 1.67,
+   "power_index_2023": 1.182
+  },
+  {
+   "month": "2025-04",
+   "ict_imports": 42.19,
+   "ict_exports": 18.25,
+   "ict_net": 23.94,
+   "power_gear_imports": 16.24,
+   "ict_index_2023": 1.652,
+   "power_index_2023": 1.169
+  },
+  {
+   "month": "2025-05",
+   "ict_imports": 44.18,
+   "ict_exports": 18.4,
+   "ict_net": 25.78,
+   "power_gear_imports": 15.85,
+   "ict_index_2023": 1.73,
+   "power_index_2023": 1.141
+  },
+  {
+   "month": "2025-06",
+   "ict_imports": 44.32,
+   "ict_exports": 17.41,
+   "ict_net": 26.91,
+   "power_gear_imports": 16.24,
+   "ict_index_2023": 1.736,
+   "power_index_2023": 1.169
+  },
+  {
+   "month": "2025-07",
+   "ict_imports": 46.02,
+   "ict_exports": 18.18,
+   "ict_net": 27.84,
+   "power_gear_imports": 16.69,
+   "ict_index_2023": 1.802,
+   "power_index_2023": 1.202
+  },
+  {
+   "month": "2025-08",
+   "ict_imports": 45.53,
+   "ict_exports": 20.15,
+   "ict_net": 25.38,
+   "power_gear_imports": 16.32,
+   "ict_index_2023": 1.783,
+   "power_index_2023": 1.175
+  },
+  {
+   "month": "2025-09",
+   "ict_imports": 42.79,
+   "ict_exports": 17.68,
+   "ict_net": 25.11,
+   "power_gear_imports": 14.87,
+   "ict_index_2023": 1.676,
+   "power_index_2023": 1.071
+  },
+  {
+   "month": "2025-10",
+   "ict_imports": 49.57,
+   "ict_exports": 16.88,
+   "ict_net": 32.69,
+   "power_gear_imports": 14.85,
+   "ict_index_2023": 1.941,
+   "power_index_2023": 1.069
+  },
+  {
+   "month": "2025-11",
+   "ict_imports": 54.55,
+   "ict_exports": 19.18,
+   "ict_net": 35.37,
+   "power_gear_imports": 15.2,
+   "ict_index_2023": 2.136,
+   "power_index_2023": 1.095
+  },
+  {
+   "month": "2025-12",
+   "ict_imports": 59.11,
+   "ict_exports": 20.48,
+   "ict_net": 38.64,
+   "power_gear_imports": 15.83,
+   "ict_index_2023": 2.315,
+   "power_index_2023": 1.14
+  },
+  {
+   "month": "2026-01",
+   "ict_imports": 64.08,
+   "ict_exports": 24.95,
+   "ict_net": 39.14,
+   "power_gear_imports": 15.1,
+   "ict_index_2023": 2.51,
+   "power_index_2023": 1.087
+  },
+  {
+   "month": "2026-02",
+   "ict_imports": 71.55,
+   "ict_exports": 23.29,
+   "ict_net": 48.26,
+   "power_gear_imports": 14.77,
+   "ict_index_2023": 2.802,
+   "power_index_2023": 1.064
+  },
+  {
+   "month": "2026-03",
+   "ict_imports": 71.34,
+   "ict_exports": 23.42,
+   "ict_net": 47.93,
+   "power_gear_imports": 15.59,
+   "ict_index_2023": 2.794,
+   "power_index_2023": 1.123
+  },
+  {
+   "month": "2026-04",
+   "ict_imports": 77.45,
+   "ict_exports": 26.34,
+   "ict_net": 51.11,
+   "power_gear_imports": 16.15,
+   "ict_index_2023": 3.033,
+   "power_index_2023": 1.163
+  },
+  {
+   "month": "2026-05",
+   "ict_imports": 75.92,
+   "ict_exports": 22.39,
+   "ict_net": 53.53,
+   "power_gear_imports": 17.06,
+   "ict_index_2023": 2.973,
+   "power_index_2023": 1.228
+  },
+  {
+   "month": "2026-06",
+   "ict_imports": 74.66,
+   "ict_exports": 21.65,
+   "ict_net": 53.01,
+   "power_gear_imports": 16.88,
+   "ict_index_2023": 2.924,
+   "power_index_2023": 1.215
+  },
+  {
+   "month": "2026-07",
+   "ict_imports": 89.76,
+   "ict_exports": 22.27,
+   "ict_net": 67.49,
+   "power_gear_imports": 16.59,
+   "ict_index_2023": 3.515,
+   "power_index_2023": 1.195
+  },
+  {
+   "month": "2026-08",
+   "ict_imports": 90.78,
+   "ict_exports": 25.19,
+   "ict_net": 65.58,
+   "power_gear_imports": 17.54,
+   "ict_index_2023": 3.555,
+   "power_index_2023": 1.263
+  },
+  {
+   "month": "2026-09",
+   "ict_imports": 103.07,
+   "ict_exports": 27.79,
+   "ict_net": 75.28,
+   "power_gear_imports": 17.18,
+   "ict_index_2023": 4.037,
+   "power_index_2023": 1.237
+  },
+  {
+   "month": "2026-10",
+   "ict_imports": 114.82,
+   "ict_exports": 29.25,
+   "ict_net": 85.57,
+   "power_gear_imports": 19.62,
+   "ict_index_2023": 4.497,
+   "power_index_2023": 1.413
+  }
+ ],
+ "years": {
+  "2024": {
+   "months": 12,
+   "ict_imports": 382.9,
+   "ict_exports": 174.2,
+   "ict_net": 208.7
+  },
+  "2025": {
+   "months": 12,
+   "ict_imports": 549.1,
+   "ict_exports": 215.4,
+   "ict_net": 333.7
+  },
+  "2026": {
+   "months": 10,
+   "ict_imports": 833.4,
+   "ict_exports": 246.5,
+   "ict_net": 586.9
+  }
+ },
+ "bridge_gw": {
+  "2025": {
+   "low": {
+    "ict_net_full_year": 333.7,
+    "baseline": 187.2,
+    "ai_net": 146.5,
+    "accelerator_net": 95.2,
+    "busd_per_gw": 23.0,
+    "gw": 4.1
+   },
+   "central": {
+    "ict_net_full_year": 333.7,
+    "baseline": 174.0,
+    "ai_net": 159.7,
+    "accelerator_net": 127.8,
+    "busd_per_gw": 20.0,
+    "gw": 6.4
+   },
+   "high": {
+    "ict_net_full_year": 333.7,
+    "baseline": 160.8,
+    "ai_net": 172.9,
+    "accelerator_net": 159.1,
+    "busd_per_gw": 17.0,
+    "gw": 9.4
+   }
+  },
+  "2026": {
+   "low": {
+    "ict_net_full_year": 725.9,
+    "baseline": 187.2,
+    "ai_net": 538.7,
+    "accelerator_net": 350.2,
+    "busd_per_gw": 28.0,
+    "gw": 12.5
+   },
+   "central": {
+    "ict_net_full_year": 758.1,
+    "baseline": 174.0,
+    "ai_net": 584.1,
+    "accelerator_net": 467.3,
+    "busd_per_gw": 23.0,
+    "gw": 20.3
+   },
+   "high": {
+    "ict_net_full_year": 775.3,
+    "baseline": 160.8,
+    "ai_net": 614.5,
+    "accelerator_net": 565.3,
+    "busd_per_gw": 19.0,
+    "gw": 29.8
+   }
+  }
+ },
+ "run_rates": {
+  "2025Q1": {
+   "net_per_month": 24.0,
+   "low_gw_per_year": 2.9,
+   "central_gw_per_year": 4.6,
+   "high_gw_per_year": 6.9
+  },
+  "2025Q2": {
+   "net_per_month": 25.5,
+   "low_gw_per_year": 3.4,
+   "central_gw_per_year": 5.3,
+   "high_gw_per_year": 7.9
+  },
+  "2025Q3": {
+   "net_per_month": 26.1,
+   "low_gw_per_year": 3.6,
+   "central_gw_per_year": 5.6,
+   "high_gw_per_year": 8.3
+  },
+  "2025Q4": {
+   "net_per_month": 35.6,
+   "low_gw_per_year": 6.8,
+   "central_gw_per_year": 10.1,
+   "high_gw_per_year": 14.4
+  },
+  "2026Q1": {
+   "net_per_month": 45.1,
+   "low_gw_per_year": 8.2,
+   "low_gw_per_year_2027usd": 6.8,
+   "central_gw_per_year": 12.8,
+   "central_gw_per_year_2027usd": 10.9,
+   "high_gw_per_year": 18.4,
+   "high_gw_per_year_2027usd": 15.2
+  },
+  "2026Q2": {
+   "net_per_month": 52.6,
+   "low_gw_per_year": 10.3,
+   "low_gw_per_year_2027usd": 8.5,
+   "central_gw_per_year": 15.9,
+   "central_gw_per_year_2027usd": 13.5,
+   "high_gw_per_year": 22.7,
+   "high_gw_per_year_2027usd": 18.8
+  },
+  "2026Q3": {
+   "net_per_month": 69.5,
+   "low_gw_per_year": 15.0,
+   "low_gw_per_year_2027usd": 12.4,
+   "central_gw_per_year": 22.9,
+   "central_gw_per_year_2027usd": 19.5,
+   "high_gw_per_year": 32.6,
+   "high_gw_per_year_2027usd": 26.9
+  },
+  "2026-10": {
+   "net_per_month": 85.6,
+   "low_gw_per_year": 19.5,
+   "low_gw_per_year_2027usd": 16.1,
+   "central_gw_per_year": 29.7,
+   "central_gw_per_year_2027usd": 25.3,
+   "high_gw_per_year": 41.9,
+   "high_gw_per_year_2027usd": 34.6
+  }
+ },
+ "atp_by_country": {
+  "Taiwan": {
+   "2023": 50.9,
+   "2025": 163.0,
+   "2026_jan_oct": 214.5,
+   "2026_10_x12": 351.7
+  },
+  "Mexico": {
+   "2023": 75.9,
+   "2025": 149.4,
+   "2026_jan_oct": 210.8,
+   "2026_10_x12": 379.3
+  },
+  "Thailand": {
+   "2023": 22.9,
+   "2025": 47.6,
+   "2026_jan_oct": 80.8,
+   "2026_10_x12": 122.5
+  },
+  "Korea, South": {
+   "2023": 22.7,
+   "2025": 27.0,
+   "2026_jan_oct": 65.6,
+   "2026_10_x12": 136.8
+  },
+  "Malaysia": {
+   "2023": 26.5,
+   "2025": 33.9,
+   "2026_jan_oct": 51.3,
+   "2026_10_x12": 82.3
+  },
+  "Philippines": {
+   "2023": 4.6,
+   "2025": 6.5,
+   "2026_jan_oct": 16.7,
+   "2026_10_x12": 45.9
+  },
+  "China": {
+   "2023": 119.2,
+   "2025": 61.7,
+   "2026_jan_oct": 48.5,
+   "2026_10_x12": 104.5
+  }
+ },
+ "duty": {
+  "2023": {
+   "naics334": {
+    "imports": 457.8,
+    "duty_pct": 1.0
+   },
+   "naics335": {
+    "imports": 189.4,
+    "duty_pct": 4.3
+   },
+   "naics333": {
+    "imports": 241.4,
+    "duty_pct": 2.6
+   }
+  },
+  "2025": {
+   "naics334": {
+    "imports": 708.9,
+    "duty_pct": 3.4
+   },
+   "naics335": {
+    "imports": 192.6,
+    "duty_pct": 14.0
+   },
+   "naics333": {
+    "imports": 234.0,
+    "duty_pct": 12.1
+   }
+  },
+  "2026": {
+   "naics334": {
+    "imports": 946.2,
+    "duty_pct": 1.6
+   },
+   "naics335": {
+    "imports": 170.1,
+    "duty_pct": 13.8
+   },
+   "naics333": {
+    "imports": 213.9,
+    "duty_pct": 12.6
+   }
+  }
+ },
+ "power_gear_imports": {
+  "2023": 166.7,
+  "2024": 178.5,
+  "2025": 189.5,
+  "2026": 166.5
+ },
+ "base_2023": {
+  "ict_gross_per_month": 25.53,
+  "power_gear_per_month": 13.89
+ },
+ "model_v3_base": {
+  "_source": "model/results/gap_results_v3.json, base case p10/p50/p90",
+  "2026": {
+   "chip_us": [
+    17.6,
+    20.8,
+    24.4
+   ],
+   "power_ai": [
+    16.1,
+    18.7,
+    21.9
+   ]
+  },
+  "2027": {
+   "chip_us": [
+    24.6,
+    30.0,
+    36.9
+   ],
+   "power_ai": [
+    24.2,
+    32.8,
+    43.3
+   ]
+  }
+ }
+}

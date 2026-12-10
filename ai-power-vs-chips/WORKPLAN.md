@@ -31,7 +31,7 @@ the work to continue after usage caps reset.
 
 | # | Workstream | Pending block (tab body 6a03d22f-e028) | Status |
 |---|---|---|---|
-| 1 | US arrivals: Census imports of servers and parts (HS 8471, 8473), by month and country | m3xvjp5kpc2.311 | open |
+| 1 | US arrivals: Census imports of servers and parts (HS 8471, 8473), by month and country | m3xvjp5kpc2.311 | done 2026-12-10: FT-900 end-use, ATP by country, NAICS duty; about 20 GW (13-30) arrives in 2026 |
 | 2 | Accelerators by product: CoWoS wafers by customer, packages per wafer, units, power, IT GW | m3xvjp5kpc2.312 | open |
 | 3 | HBM by maker: wafers, bits, HBM4 qualification, stacks per accelerator | m3xvjp5kpc2.313 | open |
 | 4 | Substrates and T-glass by maker | m3xvjp5kpc2.314 | open |
@@ -45,6 +45,18 @@ the work to continue after usage caps reset.
 
 After 0-10: deepen where a number in the doc is weakest (one source, or wide
 range), and fold changed inputs into a model v4.
+
+## Notes for later workstreams
+
+- api.census.gov is allowed but now needs an API key in a `key` query
+  parameter, which the network-secret form cannot add. We use the keyless FT-900
+  Excel releases on www.census.gov instead (`supply/census_imports/fetch_ft900.sh`).
+  HS6-by-country detail needs the key: the user would add CENSUS_API_KEY as an
+  environment variable, and a new session picks it up.
+- News sites outside the allowlist cannot be opened (WebFetch fails too). Prefer
+  allowed hosts: www.tomshardware.com, www.trendforce.com, www.sec.gov,
+  investor.nvidia.com, investor.tsmc.com, newsletter.semianalysis.com,
+  www.datacenterdynamics.com, www.utilitydive.com.
 
 ## Resume
 

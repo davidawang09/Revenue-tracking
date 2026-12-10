@@ -55,6 +55,19 @@ from our network, so they are not checked against its chart data. They carry
 the label F, secondary. The assumptions (paid share, margins, GPU-hour prices,
 active parameters, kW per GPU) are ours and sit in the inputs file.
 
+## What the Census import data add (2026-12-10)
+
+Supply-chain workstream 1. Census FT-900 releases, January 2022 to October 2026.
+
+| Result | Value |
+|---|---|
+| Net imports of computers, parts, chips and telecom gear, October 2026 | $85.6B a month, 6.4x the 2023 average [F] |
+| AI hardware arriving in the US in 2026 | about 20 GW (range 13-30) [E]; model: chips 20.8, power 18.7 |
+| Arrival pace, October 2026 | about 30 GW a year at 2026 prices, 25 at Vera Rubin prices [E] |
+| Power gear imports, October 2026 vs 2023 | 1.4x, against 4.5x for AI hardware [F] |
+| Duty paid in 2026 | computers and electronics 1.6%; electrical equipment 13.8%; machinery 12.6% [F] |
+| Taiwan plus Mexico share of advanced-technology imports, Jan-Oct 2026 | 38% ($425B of $1,115B) [F] |
+
 ## Files
 
 | Path | What it is |
@@ -83,6 +96,11 @@ active parameters, kW per GPU) are ours and sit in the inputs file.
 | `demand/openrouter_bridge.py` | OpenRouter State of AI 2026: tokens to dollars, GPUs and MW; agentic token cost; price elasticity; spend-pause thresholds |
 | `demand/inputs/openrouter_soai2026.json` | The report's figures as stated in its text (F, secondary) and our assumptions (E), each as a low/mid/high list |
 | `demand/out/openrouter_bridge.json` | Output of the bridge script |
+| `supply/census_imports/fetch_ft900.sh` | Downloads Census FT-900 monthly Excel releases and keeps exhibits 7, 8, 14, 16a and the NAICS exhibit 1 |
+| `supply/census_imports/build_series.py` | Monthly series 2022-2026: imports and exports by end-use line, advanced-technology imports by country, NAICS imports and duty |
+| `supply/census_imports/arrivals_to_gw.py` | Turns net imports of computers, parts, chips and telecom gear into GW of AI hardware arriving in the US (low/central/high) |
+| `supply/census_imports/inputs/arrivals_assumptions.json` | Baseline, accelerator share and $ per GW assumptions (E), with their basis |
+| `supply/census_imports/out/` | Monthly series (CSV, JSON) and the GW bridge (Census data through October 2026) |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -102,6 +120,11 @@ python3 -I gov/eia861m_states.py data/gov/eia861m/sales_revenue.xlsx gov/out/eia
 python3 -I gov/steo_sales.py data/gov/steo/STEO_m.xlsx gov/out/steo_sales.json
 python3 -I gov/census_dc.py data/gov/census/privsatime.xlsx gov/out/census_dc.json
 python3 -I gov/pjm_b9b.py data/gov/pjm_zone/total-load-adjustments-breakdown.xlsx gov/out/pjm_b9b.json
+
+# Census imports (supply chain, workstream 1)
+supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610
+python3 -I supply/census_imports/build_series.py data/census_ft900 supply/census_imports/out
+python3 -I supply/census_imports/arrivals_to_gw.py supply/census_imports/out/census_imports_monthly.json supply/census_imports/inputs/arrivals_assumptions.json supply/census_imports/out/arrivals_gw.json
 python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json
 
 python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json

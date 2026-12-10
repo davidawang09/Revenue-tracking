@@ -1,0 +1,77 @@
+{
+  "_note": "Assumptions to turn Census import dollars into facility GW of AI hardware. [E] unless marked. Low/central/high are ordered from fewest to most GW.",
+  "ict_lines": [
+    "Computers",
+    "Computer accessories",
+    "Semiconductors",
+    "Telecommunications equipment"
+  ],
+  "power_lines": [
+    "Generators, accessories",
+    "Electric apparatus",
+    "Industrial engines"
+  ],
+  "non_ai_baseline_net_busd_per_month": {
+    "low": 15.6,
+    "central": 14.5,
+    "high": 13.4,
+    "_basis": "Net imports (imports less exports) of the four ICT end-use lines: 2022 average 15.6, 2022-23 average 14.5, 2023 average 13.4 [F, Census FT-900]. Held flat in nominal terms."
+  },
+  "nov_dec_2026_net_busd_per_month": {
+    "low": 69.5,
+    "central": 85.6,
+    "high": 94.2,
+    "_basis": "Low: Q3 2026 average. Central: October 2026 level. High: October plus 10% (September to October was +14%)."
+  },
+  "accelerator_share_of_ai_net": {
+    "low": 0.65,
+    "central": 0.8,
+    "high": 0.92,
+    "_basis": "Share of the excess over baseline that is accelerator clusters (racks, network, storage for them). The rest is CPU servers, memory price inflation and stock building. FT via Tom's Hardware (2026-11-23): GPU servers up 20-30% in price, memory-heavy CPU nodes up 2-3x [F, secondary]."
+  },
+  "busd_per_facility_gw": {
+    "2025": {
+      "low": 23.0,
+      "central": 20.0,
+      "high": 17.0
+    },
+    "2026": {
+      "low": 28.0,
+      "central": 23.0,
+      "high": 19.0
+    },
+    "2027": {
+      "low": 34.0,
+      "central": 27.0,
+      "high": 23.0
+    },
+    "_basis": "Import value per facility GW. Tom's Hardware (2026-03-24): GB200 NVL72 $2.8-3.4M per rack, inference-optimized GB300 NVL72 $6-6.5M, VR200 NVL72 $5-7M (includes about $1M of NAND) [F, secondary]. FT via Tom's Hardware (2026-11-23): GPU servers up 20-30% in late 2026. Our blend: Nvidia GB300 all-in $25-31B/GW; custom accelerators $12-15B/GW; central 2026 = 65% Nvidia, 35% custom. Vera Rubin $32-34B/GW (doc CIO key)."
+  },
+  "model_v3_base": {
+    "_source": "model/results/gap_results_v3.json, base case p10/p50/p90",
+    "2026": {
+      "chip_us": [
+        17.6,
+        20.8,
+        24.4
+      ],
+      "power_ai": [
+        16.1,
+        18.7,
+        21.9
+      ]
+    },
+    "2027": {
+      "chip_us": [
+        24.6,
+        30.0,
+        36.9
+      ],
+      "power_ai": [
+        24.2,
+        32.8,
+        43.3
+      ]
+    }
+  }
+}
