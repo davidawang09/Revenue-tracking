@@ -1,0 +1,28 @@
+{
+  "_about": "WS4 (2026-12-10): facts on ABF film, T-glass and FC-BGA substrate capacity, as read from the pages below. Labels: F2 = fact from press or a company statement relayed by press; E = our estimate. The model ranges built on them sit in model/inputs/chip_inputs_v4.json (block 'substrate').",
+  "materials": [
+    {"item": "ABF film (Ajinomoto)", "fact": "~95% share; capacity ~2M m2 a month, at full load in Q2 2026; prices +~30% from Q3 2026; shipments to China cut 30%; >50% more capacity by 2030; third varnish base from 2032", "label": "F2", "source": "tom_abf", "date": "2026-09-10"},
+    {"item": "T-glass (Nittobo)", "fact": "~90% of T-glass, 60-70% of NER-glass; no new capacity until mid-2027 at the earliest", "label": "F2", "source": "tf_rp_tglass", "date": "2026-03"},
+    {"item": "T-glass (Nittobo)", "fact": "capacity in FY ending March 2029 = 3x FY ended March 2026; president: 'even this expansion will not be enough'; JPY 80B for Japan and Taiwan; Taiwan yarn 2x 2025 by March 2028; no further T-glass price hikes after ~30% in 2026", "label": "F2", "source": "tf_nittobo_fy27", "date": "2026-08-06"},
+    {"item": "T-glass (Nittobo)", "fact": "Fukushima: JPY 15B for up to 3x, new facilities in 2027; next-gen T-glass (CTE 2.0 ppm vs 2.8) from 2028", "label": "F2", "source": "tf_nittobo_2028", "date": "2026-02-04"},
+    {"item": "T-glass (Nan Ya Plastics)", "fact": "to weave ~20% of Nittobo's specialty glass cloth by 2027", "label": "F2", "source": "tf_nittobo_nanya; tom_nittobo_triple", "date": "2025-11-28"},
+    {"item": "T-glass allocation", "fact": "Nvidia, Microsoft, Google and Amazon booked most of Nittobo's premium cloth for 2026; AI GPU and ASIC substrates get priority, BT substrates face double-digit shortages (Goldman Sachs)", "label": "F2", "source": "tf_nittobo_fy27; tf_tglass_deep", "date": "2026-08-06; 2025-11-24"},
+    {"item": "T-glass lead times", "fact": "suppliers no longer quote lead times; prices +20-30%; CCL lead times 8-10 weeks -> 20+; imbalance resolved H2 2027 at the earliest (Yole)", "label": "F2", "source": "tom_nittobo_triple", "date": "2026"},
+    {"item": "Material gap", "fact": "low-CTE glass cloth, CCL and ABF could be ~20% short in 2027 (Unimicron chairman, TPCA, Oct 20)", "label": "F2", "source": "tf_unimicron_crunch", "date": "2026-10-20"},
+    {"item": "ABF shortfall estimates", "fact": "~10% short in H2 2026, ~21% in 2027, >40% possible in 2028; substrate-area demand ~39% a year 2025-2028 (several supply-chain analyses)", "label": "F2", "source": "tom_abf", "date": "2026-09-10"}
+  ],
+  "makers": [
+    {"maker": "Ibiden", "fact": "JPY 500B capex FY2026-28; 2.8x its 2024 AI/ASIC-server substrate capacity by 2028; Nvidia advance for Ono plant to 3x; roadmap 90x90 mm / 10-X-10 (2026), 110x110 / 12-X-12 (2028); SAP load per AI substrate 1.8x 2024 in 2026, 2.5x in 2028", "label": "F2", "source": "tom_abf; tom_nv_bankroll", "date": "2026"},
+    {"maker": "Unimicron", "fact": "record NT$34B capex 2026; Nvidia capacity reservation: new capacity from Q2 2027, full by mid-2028; EMIB-T substrates in mass production 2027, yields targeted 50% at start", "label": "F2", "source": "tom_abf; tom_nv_bankroll; tf_tsmc_kinsus", "date": "2026"},
+    {"maker": "Samsung Electro-Mechanics", "fact": "$1.2B ABF expansion, volume by Q3 2027; KRW 6.78T plan: Sejong mass production Sep 2028, Vietnam Jun 2030, still short of demand; substrate ASP +28.1% YoY (9M 2026); H1 2026 utilization near 90%", "label": "F2", "source": "tom_abf; tf_fcbga_30mo; tf_lginnotek; tf_semco_lgi_util", "date": "2026"},
+    {"maker": "Kinsus", "fact": "NT$23.5B ABF equipment over three years; Taoyuan output +~25% by 2027; dedicated Nvidia capacity >3.5x, lines H2 2027 and Q3 2028", "label": "F2", "source": "tom_abf; tf_nv_nohuang", "date": "2026-11"},
+    {"maker": "Nan Ya PCB", "fact": "24 layers in 2026, >24 in H1 2027; line/space 8/8 then 6/7 um by early 2027; >150 mm bodies planned", "label": "F2", "source": "tom_abf", "date": "2026-09-10"},
+    {"maker": "LG Innotek", "fact": "PC CPU FC-BGA mass production from Q3 2026; AI-server substrates from 2027", "label": "F2", "source": "tf_lginnotek", "date": "2026-12-09"},
+    {"maker": "Nvidia (buyer)", "fact": "deals with Ibiden, Unimicron, Samsung Electro-Mechanics for 2.5x dedicated substrate capacity over three years (GTC Berlin, Oct 21); Kinsus and SPIL deals (Nov); CFO: memory and advanced packaging secured", "label": "F2", "source": "tom_nv_bankroll; tf_nv_nohuang", "date": "2026-10/11"},
+    {"maker": "Industry", "fact": "FC-BGA tool lead times ~6 -> ~30 months; IC substrate capacity ~2x 2024-2028 vs CoWoS 6.8x and hyperscaler capex 6.3x (Unimicron chairman); substrate size 3x reticle (2025), 5x (2026), 5-9x (2027-2028)", "label": "F2", "source": "tf_fcbga_30mo; tf_unimicron_crunch", "date": "2026-10/11"}
+  ],
+  "our_estimates": [
+    {"item": "Substrate cost per facility GW", "value": "about $0.1-0.2B, under 1% of IT cost", "label": "E", "basis": "a few hundred dollars per accelerator substrate x ~250,000-450,000 packages per facility GW; buyers pay any price, so the limit is physical (tools, glass furnaces), not price"},
+    {"item": "AI-accelerator share of high-end FC-BGA capacity, 2026", "value": "30-40%", "label": "E", "basis": "substrate-area demand +39% a year 2025-2028 is mostly AI; AI share must rise for AI substrates to grow 1.5-2x while the industry grows ~20% a year"}
+  ]
+}

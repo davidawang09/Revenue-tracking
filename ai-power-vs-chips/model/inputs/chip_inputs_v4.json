@@ -1,0 +1,163 @@
+{
+  "_about": "Chip-side inputs for gap model v4 (2026-12-10). Low/mid/high lists are triangular draws unless noted. Labels: F fact, F2 fact from press or extracts, E estimate, I inference.",
+  "draws": 50000,
+  "seed": 20261212,
+  "chip26": {
+    "count_facility_gw": 27.93,
+    "count_sd_share": 0.035,
+    "count_basis": "WS2: Epoch AI chip sales for 2026, late months filled from stated trends (E). Nvidia 6.51M packages; Nvidia said at GTC DC (Oct 2025) it expects 20M Blackwell and Rubin GPU dies through CY2026, about 10M packages over 2025-26 (F2), which fits the count.",
+    "nvidia_count_gw": 17.63,
+    "nvidia_fy27_dc_revenue_b": 392.7,
+    "cy_over_fy_factor": [
+      0.93,
+      0.95,
+      0.97
+    ],
+    "cy_basis": "FY27 runs Feb 2026 to Jan 2027. In a ramp the calendar year is a few percent smaller (E).",
+    "nvidia_rev_per_facility_gw_b": [
+      18.5,
+      21.0,
+      23.0
+    ],
+    "rev_per_gw_basis": "Units-based: $393B / 17.6 GW = $22B per facility GW. Built up: GB300 NVL72 ~$3.9M per rack, ~158 kW facility per rack, Nvidia ~77% of the rack plus ~half of scale-out networking = ~$21B (E). WS2 used $18.5B (17-20), which overstated GW.",
+    "hbm_residual_eb": [
+      0.24,
+      0.48,
+      0.73
+    ],
+    "hbm_residual_basis": "WS3 bridge: 2026 HBM shipped minus counted chips, pipeline, loss, China and stock (E).",
+    "nvidia_eb_per_facility_gw_2026": 0.11,
+    "non_nvidia_eb_per_facility_gw_2026": 0.107,
+    "residual_share_in_uncounted_chips": [
+      0.0,
+      0.25,
+      0.6
+    ],
+    "residual_share_basis": "Most of the residual is more likely HBM4 build-ahead for the 2027 Rubin ramp and stock at packagers than chips that Epoch missed (I)."
+  },
+  "chip27": {
+    "plan_source": "supply/accelerators/out/plan_2027.json (WS2), by vendor, p10/p50/p90 facility GW",
+    "vendor_common_rho": 0.6,
+    "execution": {
+      "Nvidia": [
+        0.9,
+        0.97,
+        1.02
+      ],
+      "Google": [
+        0.92,
+        1.0,
+        1.06
+      ],
+      "Amazon": [
+        0.85,
+        0.95,
+        1.02
+      ],
+      "AMD": [
+        0.65,
+        0.85,
+        1.0
+      ],
+      "Other ASICs": [
+        0.55,
+        0.8,
+        1.0
+      ]
+    },
+    "execution_basis": "Share of the 2027 vendor plan that ships in 2027 (E). Nvidia: B300 is mature; Rubin is new (HBM4 at high pin speed, N3P, Vera); Blackwell racks slipped about a quarter in 2024-25. Google: TPU volumes beat plans in 2025-26. Amazon: Trainium3 ramp, Trainium4 start. AMD: first rack-scale system (Helios, MI450). Other ASICs: first-generation parts (OpenAI XPU, Maia, MTIA) slip often.",
+    "demand_shock_prob": 0.1,
+    "demand_shock_mult": [
+      0.8,
+      0.86,
+      0.92
+    ],
+    "demand_basis": "2027 orders are mostly placed (CoWoS and HBM booked). A financing shock at one large buyer (SemiAnalysis Nov 13: OpenAI is 47% of its 2028 cut) is the main 2027 demand risk (E).",
+    "hbm_ceiling_12hi": [
+      47.89,
+      53.1,
+      58.48
+    ],
+    "hbm_ceiling_8hi": [
+      53.18,
+      59.12,
+      65.39
+    ],
+    "eight_hi_lever_used": [
+      0.3,
+      0.7,
+      1.0
+    ],
+    "hbm_basis": "WS3 (supply/hbm/out/hbm_balance.json): facility GW that 2027 HBM can carry at plan specs, and with a shift to 8-high stacks. The lever takes time, so only part of it is used in 2027 (E).",
+    "cowos_ceiling": [
+      54.18,
+      60.68,
+      67.2
+    ]
+  },
+  "growth": {
+    "2028": [
+      1.05,
+      0.88,
+      1.25
+    ],
+    "2029": [
+      1.08,
+      0.9,
+      1.28
+    ],
+    "2030": [
+      1.08,
+      0.9,
+      1.28
+    ],
+    "format": "median, p10, p90 (two-piece lognormal, as in v3)",
+    "basis_2028": "2028 is a purchases question, not a supply one: substrates carry ~65 GW (WS4), HBM ~74 GW (WS3) and packaging ~83 GW (WS2), but SemiAnalysis's Nov 13 update has 2028 deployments at 38 GW IT (45.6 facility). v3 growth kept (1.05): with 2027 at ~44 GW the 2028 median stays near 46 GW (E).",
+    "basis_2029_2030": "Unchanged from v3 (E)."
+  },
+  "substrate": {
+    "_about": "WS4: substrates and T-glass. Ceiling in facility GW = 2026 chip GW x 2026 slack x min(substrate SAP growth, T-glass growth) / change in SAP load per GW. Growth = calendar-year average 2027 over 2026, for AI accelerators (E).",
+    "slack_2026": [
+      1.0,
+      1.03,
+      1.08
+    ],
+    "slack_basis": "2026 output used nearly all AI-grade substrate supply: ABF short ~10% in H2 2026 (Tom's Hardware, 2026-09-10); T-glass gap peaks in 2026 (industry estimates via secondary); Samsung Electro-Mechanics and LG Innotek ran near 90% in H1 2026 (TrendForce, 2026-08-27) (F2). Slack (E).",
+    "sap_growth_2027": [
+      1.4,
+      1.75,
+      2.1
+    ],
+    "sap_basis": "AI-accelerator share of high-end FC-BGA capacity (E: 30-40% in 2026) grows as total capacity rises 15-30% and AI takes priority over PC and BT. Adds: Ibiden 2.8x its 2024 AI/ASIC capacity by 2028 and Ono plant 3x; Unimicron new capacity from Q2 2027; Samsung Electro-Mechanics volume from Q3 2027; Kinsus +25% by 2027 and Nvidia lines from H2 2027; Nvidia 2.5x dedicated capacity over three years (F2). Limits: FC-BGA tool lead times up to 30 months; industry substrate capacity only ~2x 2024-2028 (Unimicron chairman) (F2).",
+    "tglass_growth_2027": [
+      1.35,
+      1.7,
+      2.1
+    ],
+    "tglass_basis": "Nittobo (~90% of T-glass): 3x capacity by FY ending March 2029 vs FY ended March 2026; new Fukushima output mid-2027 at the earliest; Nan Ya to weave ~20% of Nittobo's cloth by 2027; Taiwan yarn 2x by March 2028 (F2). AI gets priority: hyperscalers booked most premium cloth; BT substrates take double-digit shortages (Goldman via TrendForce) (F2). AI share of T-glass rises (E).",
+    "load_per_gw_2027": [
+      1.0,
+      1.1,
+      1.22
+    ],
+    "load_basis": "Rubin substrate area +50-71% vs Blackwell (interposer 5.5 vs 3.3 reticles; TrendForce via secondary), power per package +53% (WS2), build-up layers 10-X-10 toward 12-X-12 (Ibiden) and >24 layers (Nan Ya PCB, H1 2027) (F2). CoWoS wafers per GW stay flat in WS2. Fleet mix: Rubin ~60% of Nvidia 2027 GW (E).",
+    "rho_with_plan": 0.5,
+    "rho_basis": "Vendor plans are built on booked substrates, so a high plan comes with more secured substrate supply (E).",
+    "sap_growth_2028": [
+      1.35,
+      1.6,
+      1.9
+    ],
+    "tglass_growth_2028": [
+      1.5,
+      1.85,
+      2.3
+    ],
+    "load_per_gw_2028": [
+      1.0,
+      1.12,
+      1.25
+    ],
+    "basis_2028": "Kinsus >3.5x dedicated Nvidia capacity (lines H2 2027, Q3 2028); Unimicron full capacity mid-2028; Samsung Electro-Mechanics Sejong mass production Sep 2028; Ibiden 2.8x; Nittobo 3x by March 2029 (F2). Rubin Ultra and TPU v9: 110 x 110 mm, 12-X-12 (Ibiden) (F2)."
+  }
+}

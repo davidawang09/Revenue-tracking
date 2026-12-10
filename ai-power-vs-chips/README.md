@@ -103,7 +103,45 @@ China, stock). 20,000 draws. 1 EB = 1 billion GB.
 
 The 0.48 EB that the 2026 bridge does not explain is about 17% of our count. If
 it sits in chips that Epoch does not list, 2026 chips were about 32 GW (30-34),
-not 28. The Nvidia FY27 revenue check (21 vs 17.6 GW) points the same way.
+not 28. Model v4 puts only about a quarter of it in chips (+1.1 GW): the rest is
+more likely HBM4 build-ahead and stock. The WS2 Nvidia revenue check (21 vs 17.6
+GW) used $18.5B of Nvidia revenue per GW; on units, Nvidia earns about $21-22B
+per GW, and then revenue fits the count.
+
+## What the substrate check adds (2026-12-10)
+
+Supply-chain workstream 4. ABF film, T-glass and FC-BGA substrate capacity by
+maker; facts in `supply/substrates/inputs/substrate_facts.json`, model ranges in
+`model/inputs/chip_inputs_v4.json` (block `substrate`).
+
+| Result | Value |
+|---|---|
+| 2027 substrate and T-glass ceiling | 45.8 GW (40.1-52.2) of facility power, worldwide [E] |
+| Against other 2027 limits | purchases after execution 46.7; HBM 57 (with part of the 8-high lever); CoWoS 61; vendor plans 50 [E] |
+| Which limit sets 2027 | substrates 55% of runs, purchases 43%, HBM 1%, CoWoS under 1% [E] |
+| P(substrates below vendor plans) | 79% [E] |
+| Tighter of the two | T-glass in 59% of runs: Nittobo (about 90% share) adds capacity only from mid-2027 [F2] |
+| 2028 substrate ceiling | 65.5 GW (55.4-77.5), above the ~46 GW that buyers fund [E] |
+| 2027 chips across input cases | 41.0 (T-glass slow) to 45.9 (substrates and T-glass both fast) [E] |
+
+## Model v4: the chip side, counted bottom-up (2026-12-10)
+
+`model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
+`model/gap_model_v4.py` runs them with the v3 power side and the same seed, so
+the change from v3 comes from the inputs, not from noise. The case
+`v3_chip_inputs` reproduces v3.
+
+| Year | Global chips, GW (v3 → v4) | US chips, GW | Gap, GW | P(chips bind) | Weighted (30% government pace) |
+|---|---|---|---|---|---|
+| 2026 | 28.0 → 29.3 | 20.8 → 21.7 | +2.0 → +3.0 | 24% → 11% | 17% → 8% |
+| 2027 | 44.0 → 44.1 | 30.0 → 30.0 | −2.6 → −2.9 | 64% → 66% | 52% → 53% |
+| 2028 | 46.3 → 46.1 | 29.3 → 29.2 | −9.6 → −9.8 | 83% → 85% | 79% → 81% |
+
+2027: vendor plans of 50 GW, less execution slips by vendor (Nvidia 96%,
+Google 99%, Amazon 94%, AMD 84%, other ASICs 79% at the median) and a 10%
+chance of a demand shock, give 46.7 GW of purchases; the substrate ceiling cuts
+that to 44.1 (39.1-49.1). 2028: supply could carry 65-83 GW, so money sets the
+level; v3's growth is kept and the median stays near SemiAnalysis's 45.6 GW.
 
 ## Files
 
@@ -112,6 +150,9 @@ not 28. The Nvidia FY27 revenue check (21 vs 17.6 GW) points the same way.
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
+| `model/gap_model_v4.py` | Version 4 (2026-12-10): v3 power side; chip inputs from the supply-chain workstreams; new cases `v3_chip_inputs` and `chips_at_capacity_2028` |
+| `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution x demand shock, capped by HBM, CoWoS and substrate ceilings, 2028 substrate ceiling |
+| `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
 | `model/results/` | Model outputs (JSON) |
 | `sites/fetch_epoch.sh` | Downloads Epoch AI's data-center data (CC BY 4.0) |
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
@@ -147,6 +188,7 @@ not 28. The Nvidia FY27 revenue check (21 vs 17.6 GW) points the same way.
 | `supply/hbm/build_hbm.py` | HBM by maker (Monte Carlo): 2026 anchors and bridge, 2027 supply vs need on a shipment basis, responses (pro rata, 8-high, Nvidia first), GW ceilings vs CoWoS, GB per kW, price and cost per GW, 2028 caps |
 | `supply/hbm/inputs/hbm_inputs.json` | TrendForce and SemiAnalysis anchors, maker shares, wafers and bits per wafer, 8-high switch, prices, 2028 growth, each with its source and label |
 | `supply/hbm/out/hbm_balance.json` | Output of the HBM script |
+| `supply/substrates/inputs/substrate_facts.json` | ABF film, T-glass and substrate-maker facts with sources and dates (workstream 4) |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -177,6 +219,9 @@ python3 -I supply/accelerators/epoch_units.py data/epoch_chips supply/accelerato
 python3 -I supply/accelerators/build_2027.py supply/accelerators/out/epoch_rollup.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/plan_2027.json
 # HBM by maker (supply chain, workstream 3)
 python3 -I supply/hbm/build_hbm.py supply/accelerators/out/plan_2027.json supply/hbm/inputs/hbm_inputs.json supply/hbm/out/hbm_balance.json
+# Model v4: chip inputs from workstreams 2-4 (substrate ceiling inside), then the gap model
+python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json
+python3 -I model/gap_model_v4.py
 python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json
 
 python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json

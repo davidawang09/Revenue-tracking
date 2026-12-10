@@ -34,8 +34,10 @@ the work to continue after usage caps reset.
 | 1 | US arrivals: Census imports of servers and parts (HS 8471, 8473), by month and country | m3xvjp5kpc2.311 | done 2026-12-10: FT-900 end-use, ATP by country, NAICS duty; about 20 GW (13-30) arrives in 2026 |
 | 2 | Accelerators by product: CoWoS wafers by customer, packages per wafer, units, power, IT GW | m3xvjp5kpc2.312 | done 2026-12-10: 2027 plan 50 GW (46-55) vs model 44; CoWoS 83% used; HBM +71% needed; 2028 capacity ~1.8x demand forecasts |
 | 3 | HBM by maker: wafers, bits, HBM4 qualification, stacks per accelerator | m3xvjp5kpc2.313 | done 2026-12-10: HBM 6.6 EB in 2027 (+55%) vs need 6.3 on a shipment basis; ceiling 53 GW vs plan 50 and CoWoS 61; P(short) 0.25; 8-high lifts it to 59; price $15 to $31.5/GB; 2026 residual 0.48 EB hints chips ~32 GW |
-| 3b | Model v4: fold WS2-3 into the chip path (2027 toward 49-50 GW; test 2026 at 30-32 GW); update main-tab numbers | main tab | open |
-| 4 | Substrates and T-glass by maker | m3xvjp5kpc2.314 | open |
+| 3b | Model v4: fold WS2-4 into the chip path; update main-tab numbers | main tab | model done 2026-12-10: 2026 29.3 GW (P chips 11%), 2027 44.1 (39-49; P 66%), 2028 46.1 (P 85%); main tab pending |
+| 4 | Substrates and T-glass by maker | m3xvjp5kpc2.314 | model done 2026-12-10: 2027 ceiling 45.8 GW (40-52), sets the level in 55% of runs; T-glass the tighter part; 2028 ceiling ~65 GW; doc block pending |
+| 4b | N3 front-end wafers: AI share of N3 (SemiAnalysis: 86% in 2027), dies per wafer, GW ceiling | new block | open |
+| 4c | Dollar ceiling: 2027-2028 capex by buyer / IT cost per GW (HBM and substrate prices included) | new block | open |
 | 5 | Optics and networking: transceivers per GPU, lasers, switch chips | m3xvjp5kpc2.315 | open |
 | 6 | Racks: ODM output (Foxconn, Quanta, Wistron, Wiwynn), liquid cooling | m3xvjp5kpc2.316 | open |
 | 7 | Gas turbines, engines and fuel cells by maker | m3xvjp5kpc2.317 | open |
