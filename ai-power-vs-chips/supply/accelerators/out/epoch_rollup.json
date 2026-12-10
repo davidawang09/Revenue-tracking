@@ -1,0 +1,1043 @@
+{
+ "by_year_vendor": {
+  "2024": {
+   "Google": {
+    "units_m": 2.185,
+    "units_m_p5": 1.416,
+    "units_m_p95": 3.131,
+    "chip_gw": 0.689,
+    "h100e_m": 0.729,
+    "cost_busd": 7.928,
+    "facility_gw_ours": 1.31,
+    "facility_gw_epoch": 1.72
+   },
+   "Nvidia": {
+    "units_m": 3.831,
+    "units_m_p5": 3.157,
+    "units_m_p95": 4.63,
+    "chip_gw": 2.499,
+    "h100e_m": 3.334,
+    "cost_busd": 85.899,
+    "facility_gw_ours": 4.75,
+    "facility_gw_epoch": 6.25
+   },
+   "AMD": {
+    "units_m": 0.481,
+    "units_m_p5": 0.357,
+    "units_m_p95": 0.624,
+    "chip_gw": 0.351,
+    "h100e_m": 0.548,
+    "cost_busd": 5.261,
+    "facility_gw_ours": 0.67,
+    "facility_gw_epoch": 0.88
+   },
+   "Huawei": {
+    "units_m": 0.45,
+    "units_m_p5": 0.375,
+    "units_m_p95": 0.6,
+    "chip_gw": 0.195,
+    "h100e_m": 0.18,
+    "cost_busd": 7.0,
+    "facility_gw_ours": 0.37,
+    "facility_gw_epoch": 0.49
+   },
+   "Amazon": {
+    "units_m": 0.755,
+    "units_m_p5": 0.4,
+    "units_m_p95": 1.445,
+    "chip_gw": 0.289,
+    "h100e_m": 0.3,
+    "cost_busd": 1.26,
+    "facility_gw_ours": 0.55,
+    "facility_gw_epoch": 0.72
+   },
+   "Cambricon": {
+    "units_m": 0.025,
+    "units_m_p5": 0.024,
+    "units_m_p95": 0.027,
+    "chip_gw": 0.005,
+    "h100e_m": 0.006,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.01,
+    "facility_gw_epoch": 0.01
+   }
+  },
+  "2025": {
+   "Google": {
+    "units_m": 2.699,
+    "units_m_p5": 1.883,
+    "units_m_p95": 3.588,
+    "chip_gw": 1.184,
+    "h100e_m": 2.746,
+    "cost_busd": 13.102,
+    "facility_gw_ours": 2.25,
+    "facility_gw_epoch": 2.96
+   },
+   "Nvidia": {
+    "units_m": 4.484,
+    "units_m_p5": 3.758,
+    "units_m_p95": 5.34,
+    "chip_gw": 4.877,
+    "h100e_m": 8.911,
+    "cost_busd": 152.282,
+    "facility_gw_ours": 9.27,
+    "facility_gw_epoch": 12.19
+   },
+   "AMD": {
+    "units_m": 0.441,
+    "units_m_p5": 0.296,
+    "units_m_p95": 0.631,
+    "chip_gw": 0.405,
+    "h100e_m": 0.686,
+    "cost_busd": 7.273,
+    "facility_gw_ours": 0.77,
+    "facility_gw_epoch": 1.01
+   },
+   "Huawei": {
+    "units_m": 0.8,
+    "units_m_p5": 0.65,
+    "units_m_p95": 0.966,
+    "chip_gw": 0.5,
+    "h100e_m": 0.528,
+    "cost_busd": 15.0,
+    "facility_gw_ours": 0.95,
+    "facility_gw_epoch": 1.25
+   },
+   "Amazon": {
+    "units_m": 1.075,
+    "units_m_p5": 0.93,
+    "units_m_p95": 1.255,
+    "chip_gw": 0.537,
+    "h100e_m": 0.706,
+    "cost_busd": 4.3,
+    "facility_gw_ours": 1.02,
+    "facility_gw_epoch": 1.34
+   },
+   "Cambricon": {
+    "units_m": 0.11,
+    "units_m_p5": 0.1,
+    "units_m_p95": 0.15,
+    "chip_gw": 0.022,
+    "h100e_m": 0.028,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.04,
+    "facility_gw_epoch": 0.05
+   }
+  },
+  "2026": {
+   "Google": {
+    "units_m": 3.204,
+    "units_m_p5": 2.176,
+    "units_m_p95": 4.274,
+    "chip_gw": 2.975,
+    "h100e_m": 7.689,
+    "cost_busd": 37.019,
+    "facility_gw_ours": 5.65,
+    "facility_gw_epoch": 7.44
+   },
+   "Nvidia": {
+    "units_m": 6.507,
+    "units_m_p5": 5.501,
+    "units_m_p95": 7.655,
+    "chip_gw": 9.278,
+    "h100e_m": 19.299,
+    "cost_busd": 287.833,
+    "facility_gw_ours": 17.63,
+    "facility_gw_epoch": 23.2
+   },
+   "AMD": {
+    "units_m": 0.635,
+    "units_m_p5": 0.43,
+    "units_m_p95": 0.884,
+    "chip_gw": 0.936,
+    "h100e_m": 1.012,
+    "cost_busd": 10.697,
+    "facility_gw_ours": 1.78,
+    "facility_gw_epoch": 2.34
+   },
+   "Huawei": {
+    "units_m": 1.184,
+    "units_m_p5": 0.572,
+    "units_m_p95": 1.904,
+    "chip_gw": 0.788,
+    "h100e_m": 0.816,
+    "cost_busd": 15.407,
+    "facility_gw_ours": 1.5,
+    "facility_gw_epoch": 1.97
+   },
+   "Amazon": {
+    "units_m": 1.808,
+    "units_m_p5": 0.897,
+    "units_m_p95": 4.02,
+    "chip_gw": 1.062,
+    "h100e_m": 1.673,
+    "cost_busd": 4.073,
+    "facility_gw_ours": 2.02,
+    "facility_gw_epoch": 2.66
+   },
+   "Cambricon": {
+    "units_m": 0.191,
+    "units_m_p5": 0.172,
+    "units_m_p95": 0.213,
+    "chip_gw": 0.038,
+    "h100e_m": 0.049,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.07,
+    "facility_gw_epoch": 0.1
+   }
+  }
+ },
+ "by_year_product": {
+  "2024": {
+   "Google TPU v5e": {
+    "units_m": 1.449,
+    "units_m_p5": 0.946,
+    "units_m_p95": 2.073,
+    "chip_gw": 0.326,
+    "h100e_m": 0.288,
+    "cost_busd": 3.918,
+    "facility_gw_ours": 0.62,
+    "facility_gw_epoch": 0.82
+   },
+   "Google TPU v5p": {
+    "units_m": 0.521,
+    "units_m_p5": 0.337,
+    "units_m_p95": 0.742,
+    "chip_gw": 0.281,
+    "h100e_m": 0.242,
+    "cost_busd": 3.139,
+    "facility_gw_ours": 0.53,
+    "facility_gw_epoch": 0.7
+   },
+   "Nvidia H100/H200": {
+    "units_m": 2.685,
+    "units_m_p5": 2.256,
+    "units_m_p95": 3.164,
+    "chip_gw": 1.88,
+    "h100e_m": 2.685,
+    "cost_busd": 67.125,
+    "facility_gw_ours": 3.57,
+    "facility_gw_epoch": 4.7
+   },
+   "Nvidia H20": {
+    "units_m": 0.945,
+    "units_m_p5": 0.729,
+    "units_m_p95": 1.231,
+    "chip_gw": 0.378,
+    "h100e_m": 0.141,
+    "cost_busd": 11.341,
+    "facility_gw_ours": 0.72,
+    "facility_gw_epoch": 0.95
+   },
+   "AMD MI250X": {
+    "units_m": 0.045,
+    "units_m_p5": 0.025,
+    "units_m_p95": 0.069,
+    "chip_gw": 0.022,
+    "h100e_m": 0.009,
+    "cost_busd": 0.449,
+    "facility_gw_ours": 0.04,
+    "facility_gw_epoch": 0.05
+   },
+   "AMD MI300X": {
+    "units_m": 0.326,
+    "units_m_p5": 0.255,
+    "units_m_p95": 0.411,
+    "chip_gw": 0.245,
+    "h100e_m": 0.431,
+    "cost_busd": 4.077,
+    "facility_gw_ours": 0.47,
+    "facility_gw_epoch": 0.61
+   },
+   "AMD MI300A": {
+    "units_m": 0.11,
+    "units_m_p5": 0.077,
+    "units_m_p95": 0.145,
+    "chip_gw": 0.083,
+    "h100e_m": 0.109,
+    "cost_busd": 0.736,
+    "facility_gw_ours": 0.16,
+    "facility_gw_epoch": 0.21
+   },
+   "Huawei Ascend 910B": {
+    "units_m": 0.4,
+    "units_m_p5": 0.35,
+    "units_m_p95": 0.5,
+    "chip_gw": 0.16,
+    "h100e_m": 0.142,
+    "cost_busd": 6.0,
+    "facility_gw_ours": 0.3,
+    "facility_gw_epoch": 0.4
+   },
+   "Huawei Ascend 910C": {
+    "units_m": 0.05,
+    "units_m_p5": 0.025,
+    "units_m_p95": 0.1,
+    "chip_gw": 0.035,
+    "h100e_m": 0.039,
+    "cost_busd": 1.0,
+    "facility_gw_ours": 0.07,
+    "facility_gw_epoch": 0.09
+   },
+   "Amazon Trainium1": {
+    "units_m": 0.44,
+    "units_m_p5": 0.2,
+    "units_m_p95": 1.0,
+    "chip_gw": 0.132,
+    "h100e_m": 0.093,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.25,
+    "facility_gw_epoch": 0.33
+   },
+   "Amazon Trainium2": {
+    "units_m": 0.315,
+    "units_m_p5": 0.2,
+    "units_m_p95": 0.445,
+    "chip_gw": 0.158,
+    "h100e_m": 0.207,
+    "cost_busd": 1.26,
+    "facility_gw_ours": 0.3,
+    "facility_gw_epoch": 0.4
+   },
+   "Cambricon Siyuan 590": {
+    "units_m": 0.025,
+    "units_m_p5": 0.024,
+    "units_m_p95": 0.027,
+    "chip_gw": 0.005,
+    "h100e_m": 0.006,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.01,
+    "facility_gw_epoch": 0.01
+   },
+   "Google TPU v6e": {
+    "units_m": 0.215,
+    "units_m_p5": 0.133,
+    "units_m_p95": 0.316,
+    "chip_gw": 0.082,
+    "h100e_m": 0.199,
+    "cost_busd": 0.872,
+    "facility_gw_ours": 0.16,
+    "facility_gw_epoch": 0.21
+   },
+   "Nvidia B200": {
+    "units_m": 0.201,
+    "units_m_p5": 0.171,
+    "units_m_p95": 0.236,
+    "chip_gw": 0.241,
+    "h100e_m": 0.508,
+    "cost_busd": 7.433,
+    "facility_gw_ours": 0.46,
+    "facility_gw_epoch": 0.6
+   }
+  },
+  "2025": {
+   "Google TPU v5e": {
+    "units_m": 0.096,
+    "units_m_p5": 0.062,
+    "units_m_p95": 0.141,
+    "chip_gw": 0.022,
+    "h100e_m": 0.019,
+    "cost_busd": 0.259,
+    "facility_gw_ours": 0.04,
+    "facility_gw_epoch": 0.05
+   },
+   "Google TPU v5p": {
+    "units_m": 0.126,
+    "units_m_p5": 0.052,
+    "units_m_p95": 0.202,
+    "chip_gw": 0.068,
+    "h100e_m": 0.059,
+    "cost_busd": 0.761,
+    "facility_gw_ours": 0.13,
+    "facility_gw_epoch": 0.17
+   },
+   "Google TPU v6e": {
+    "units_m": 2.213,
+    "units_m_p5": 1.598,
+    "units_m_p95": 2.879,
+    "chip_gw": 0.841,
+    "h100e_m": 2.053,
+    "cost_busd": 8.982,
+    "facility_gw_ours": 1.6,
+    "facility_gw_epoch": 2.1
+   },
+   "Nvidia H100/H200": {
+    "units_m": 0.689,
+    "units_m_p5": 0.579,
+    "units_m_p95": 0.812,
+    "chip_gw": 0.482,
+    "h100e_m": 0.689,
+    "cost_busd": 17.23,
+    "facility_gw_ours": 0.92,
+    "facility_gw_epoch": 1.21
+   },
+   "Nvidia H20": {
+    "units_m": 0.575,
+    "units_m_p5": 0.444,
+    "units_m_p95": 0.749,
+    "chip_gw": 0.23,
+    "h100e_m": 0.086,
+    "cost_busd": 6.901,
+    "facility_gw_ours": 0.44,
+    "facility_gw_epoch": 0.58
+   },
+   "Nvidia B200": {
+    "units_m": 1.719,
+    "units_m_p5": 1.465,
+    "units_m_p95": 2.017,
+    "chip_gw": 2.063,
+    "h100e_m": 4.343,
+    "cost_busd": 63.605,
+    "facility_gw_ours": 3.92,
+    "facility_gw_epoch": 5.16
+   },
+   "AMD MI300X": {
+    "units_m": 0.189,
+    "units_m_p5": 0.13,
+    "units_m_p95": 0.262,
+    "chip_gw": 0.141,
+    "h100e_m": 0.249,
+    "cost_busd": 2.357,
+    "facility_gw_ours": 0.27,
+    "facility_gw_epoch": 0.35
+   },
+   "AMD MI300A": {
+    "units_m": 0.005,
+    "units_m_p5": 0.002,
+    "units_m_p95": 0.008,
+    "chip_gw": 0.004,
+    "h100e_m": 0.005,
+    "cost_busd": 0.031,
+    "facility_gw_ours": 0.01,
+    "facility_gw_epoch": 0.01
+   },
+   "AMD MI325X": {
+    "units_m": 0.091,
+    "units_m_p5": 0.05,
+    "units_m_p95": 0.154,
+    "chip_gw": 0.091,
+    "h100e_m": 0.12,
+    "cost_busd": 1.37,
+    "facility_gw_ours": 0.17,
+    "facility_gw_epoch": 0.23
+   },
+   "Huawei Ascend 910B": {
+    "units_m": 0.2,
+    "units_m_p5": 0.15,
+    "units_m_p95": 0.266,
+    "chip_gw": 0.08,
+    "h100e_m": 0.067,
+    "cost_busd": 3.0,
+    "facility_gw_ours": 0.15,
+    "facility_gw_epoch": 0.2
+   },
+   "Huawei Ascend 910C": {
+    "units_m": 0.6,
+    "units_m_p5": 0.5,
+    "units_m_p95": 0.7,
+    "chip_gw": 0.42,
+    "h100e_m": 0.461,
+    "cost_busd": 12.0,
+    "facility_gw_ours": 0.8,
+    "facility_gw_epoch": 1.05
+   },
+   "Amazon Trainium2": {
+    "units_m": 1.075,
+    "units_m_p5": 0.93,
+    "units_m_p95": 1.255,
+    "chip_gw": 0.537,
+    "h100e_m": 0.706,
+    "cost_busd": 4.3,
+    "facility_gw_ours": 1.02,
+    "facility_gw_epoch": 1.34
+   },
+   "Cambricon Siyuan 590": {
+    "units_m": 0.11,
+    "units_m_p5": 0.1,
+    "units_m_p95": 0.15,
+    "chip_gw": 0.022,
+    "h100e_m": 0.028,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.04,
+    "facility_gw_epoch": 0.05
+   },
+   "Nvidia B300": {
+    "units_m": 1.501,
+    "units_m_p5": 1.27,
+    "units_m_p95": 1.762,
+    "chip_gw": 2.102,
+    "h100e_m": 3.793,
+    "cost_busd": 64.547,
+    "facility_gw_ours": 3.99,
+    "facility_gw_epoch": 5.25
+   },
+   "AMD MI350X": {
+    "units_m": 0.075,
+    "units_m_p5": 0.053,
+    "units_m_p95": 0.101,
+    "chip_gw": 0.075,
+    "h100e_m": 0.176,
+    "cost_busd": 1.773,
+    "facility_gw_ours": 0.14,
+    "facility_gw_epoch": 0.19
+   },
+   "Google TPU v7": {
+    "units_m": 0.264,
+    "units_m_p5": 0.171,
+    "units_m_p95": 0.365,
+    "chip_gw": 0.254,
+    "h100e_m": 0.616,
+    "cost_busd": 3.1,
+    "facility_gw_ours": 0.48,
+    "facility_gw_epoch": 0.64
+   },
+   "AMD MI355X": {
+    "units_m": 0.049,
+    "units_m_p5": 0.035,
+    "units_m_p95": 0.066,
+    "chip_gw": 0.069,
+    "h100e_m": 0.126,
+    "cost_busd": 1.361,
+    "facility_gw_ours": 0.13,
+    "facility_gw_epoch": 0.17
+   },
+   "AMD MI308X": {
+    "units_m": 0.032,
+    "units_m_p5": 0.026,
+    "units_m_p95": 0.039,
+    "chip_gw": 0.024,
+    "h100e_m": 0.01,
+    "cost_busd": 0.381,
+    "facility_gw_ours": 0.05,
+    "facility_gw_epoch": 0.06
+   }
+  },
+  "2026": {
+   "Google TPU v6e": {
+    "units_m": 0.22,
+    "units_m_p5": 0.022,
+    "units_m_p95": 0.406,
+    "chip_gw": 0.083,
+    "h100e_m": 0.204,
+    "cost_busd": 0.891,
+    "facility_gw_ours": 0.16,
+    "facility_gw_epoch": 0.21
+   },
+   "Google TPU v7": {
+    "units_m": 2.795,
+    "units_m_p5": 2.1,
+    "units_m_p95": 3.527,
+    "chip_gw": 2.683,
+    "h100e_m": 6.516,
+    "cost_busd": 32.803,
+    "facility_gw_ours": 5.1,
+    "facility_gw_epoch": 6.71
+   },
+   "Nvidia B200": {
+    "units_m": 0.779,
+    "units_m_p5": 0.664,
+    "units_m_p95": 0.914,
+    "chip_gw": 0.934,
+    "h100e_m": 1.967,
+    "cost_busd": 28.812,
+    "facility_gw_ours": 1.77,
+    "facility_gw_epoch": 2.33
+   },
+   "Nvidia B300": {
+    "units_m": 5.06,
+    "units_m_p5": 4.281,
+    "units_m_p95": 5.941,
+    "chip_gw": 7.084,
+    "h100e_m": 12.784,
+    "cost_busd": 217.584,
+    "facility_gw_ours": 13.46,
+    "facility_gw_epoch": 17.71
+   },
+   "AMD MI300X": {
+    "units_m": 0.066,
+    "units_m_p5": 0.041,
+    "units_m_p95": 0.099,
+    "chip_gw": 0.049,
+    "h100e_m": 0.087,
+    "cost_busd": 0.825,
+    "facility_gw_ours": 0.09,
+    "facility_gw_epoch": 0.12
+   },
+   "AMD MI325X": {
+    "units_m": 0.056,
+    "units_m_p5": 0.033,
+    "units_m_p95": 0.093,
+    "chip_gw": 0.056,
+    "h100e_m": 0.073,
+    "cost_busd": 0.837,
+    "facility_gw_ours": 0.11,
+    "facility_gw_epoch": 0.14
+   },
+   "AMD MI350X": {
+    "units_m": 0.102,
+    "units_m_p5": 0.061,
+    "units_m_p95": 0.145,
+    "chip_gw": 0.102,
+    "h100e_m": 0.238,
+    "cost_busd": 2.403,
+    "facility_gw_ours": 0.19,
+    "facility_gw_epoch": 0.26
+   },
+   "AMD MI355X": {
+    "units_m": 0.241,
+    "units_m_p5": 0.193,
+    "units_m_p95": 0.292,
+    "chip_gw": 0.338,
+    "h100e_m": 0.613,
+    "cost_busd": 6.633,
+    "facility_gw_ours": 0.64,
+    "facility_gw_epoch": 0.85
+   },
+   "Huawei Ascend 910C": {
+    "units_m": 0.77,
+    "units_m_p5": 0.248,
+    "units_m_p95": 1.4,
+    "chip_gw": 0.539,
+    "h100e_m": 0.607,
+    "cost_busd": 15.407,
+    "facility_gw_ours": 1.02,
+    "facility_gw_epoch": 1.35
+   },
+   "Amazon Trainium2": {
+    "units_m": 1.018,
+    "units_m_p5": 0.647,
+    "units_m_p95": 1.568,
+    "chip_gw": 0.509,
+    "h100e_m": 0.668,
+    "cost_busd": 4.073,
+    "facility_gw_ours": 0.97,
+    "facility_gw_epoch": 1.27
+   },
+   "Cambricon Siyuan 590": {
+    "units_m": 0.191,
+    "units_m_p5": 0.172,
+    "units_m_p95": 0.213,
+    "chip_gw": 0.038,
+    "h100e_m": 0.049,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.07,
+    "facility_gw_epoch": 0.1
+   },
+   "Nvidia H100/H200": {
+    "units_m": 0.174,
+    "units_m_p5": 0.146,
+    "units_m_p95": 0.205,
+    "chip_gw": 0.122,
+    "h100e_m": 0.174,
+    "cost_busd": 4.348,
+    "facility_gw_ours": 0.23,
+    "facility_gw_epoch": 0.3
+   },
+   "Google TPU v8i": {
+    "units_m": 0.19,
+    "units_m_p5": 0.054,
+    "units_m_p95": 0.341,
+    "chip_gw": 0.209,
+    "h100e_m": 0.97,
+    "cost_busd": 3.325,
+    "facility_gw_ours": 0.4,
+    "facility_gw_epoch": 0.52
+   },
+   "Huawei Ascend 950PR": {
+    "units_m": 0.414,
+    "units_m_p5": 0.324,
+    "units_m_p95": 0.504,
+    "chip_gw": 0.248,
+    "h100e_m": 0.209,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.47,
+    "facility_gw_epoch": 0.62
+   },
+   "Amazon Trainium3": {
+    "units_m": 0.79,
+    "units_m_p5": 0.249,
+    "units_m_p95": 2.452,
+    "chip_gw": 0.553,
+    "h100e_m": 1.004,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 1.05,
+    "facility_gw_epoch": 1.38
+   },
+   "Nvidia R200": {
+    "units_m": 0.495,
+    "units_m_p5": 0.41,
+    "units_m_p95": 0.596,
+    "chip_gw": 1.137,
+    "h100e_m": 4.373,
+    "cost_busd": 37.088,
+    "facility_gw_ours": 2.16,
+    "facility_gw_epoch": 2.84
+   },
+   "AMD Instinct MI450": {
+    "units_m": 0.17,
+    "units_m_p5": 0.102,
+    "units_m_p95": 0.255,
+    "chip_gw": 0.391,
+    "h100e_m": 0.0,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.74,
+    "facility_gw_epoch": 0.98
+   }
+  }
+ },
+ "totals": {
+  "2024": {
+   "Non-China vendors": {
+    "units_m": 7.252,
+    "units_m_p5": 5.33,
+    "units_m_p95": 9.831,
+    "chip_gw": 3.828,
+    "h100e_m": 4.911,
+    "cost_busd": 100.348,
+    "facility_gw_ours": 7.27,
+    "facility_gw_epoch": 9.57
+   },
+   "China vendors": {
+    "units_m": 0.475,
+    "units_m_p5": 0.399,
+    "units_m_p95": 0.627,
+    "chip_gw": 0.2,
+    "h100e_m": 0.187,
+    "cost_busd": 7.0,
+    "facility_gw_ours": 0.38,
+    "facility_gw_epoch": 0.5
+   }
+  },
+  "2025": {
+   "Non-China vendors": {
+    "units_m": 8.7,
+    "units_m_p5": 6.867,
+    "units_m_p95": 10.814,
+    "chip_gw": 7.003,
+    "h100e_m": 13.049,
+    "cost_busd": 176.958,
+    "facility_gw_ours": 13.31,
+    "facility_gw_epoch": 17.51
+   },
+   "China vendors": {
+    "units_m": 0.91,
+    "units_m_p5": 0.75,
+    "units_m_p95": 1.116,
+    "chip_gw": 0.522,
+    "h100e_m": 0.556,
+    "cost_busd": 15.0,
+    "facility_gw_ours": 0.99,
+    "facility_gw_epoch": 1.31
+   }
+  },
+  "2026": {
+   "Non-China vendors": {
+    "units_m": 12.155,
+    "units_m_p5": 9.005,
+    "units_m_p95": 16.833,
+    "chip_gw": 14.251,
+    "h100e_m": 29.673,
+    "cost_busd": 339.622,
+    "facility_gw_ours": 27.08,
+    "facility_gw_epoch": 35.63
+   },
+   "China vendors": {
+    "units_m": 1.376,
+    "units_m_p5": 0.744,
+    "units_m_p95": 2.117,
+    "chip_gw": 0.826,
+    "h100e_m": 0.866,
+    "cost_busd": 15.407,
+    "facility_gw_ours": 1.57,
+    "facility_gw_epoch": 2.06
+   }
+  }
+ },
+ "quarterly_2026": {
+  "Q1": {
+   "Google": {
+    "units_m": 0.489,
+    "units_m_p5": 0.268,
+    "units_m_p95": 0.714,
+    "chip_gw": 0.38,
+    "h100e_m": 0.923,
+    "cost_busd": 4.554,
+    "facility_gw_ours": 0.72,
+    "facility_gw_epoch": 0.95
+   },
+   "Nvidia": {
+    "units_m": 1.341,
+    "units_m_p5": 1.136,
+    "units_m_p95": 1.574,
+    "chip_gw": 1.807,
+    "h100e_m": 3.387,
+    "cost_busd": 55.564,
+    "facility_gw_ours": 3.43,
+    "facility_gw_epoch": 4.52
+   },
+   "AMD": {
+    "units_m": 0.107,
+    "units_m_p5": 0.073,
+    "units_m_p95": 0.147,
+    "chip_gw": 0.121,
+    "h100e_m": 0.23,
+    "cost_busd": 2.41,
+    "facility_gw_ours": 0.23,
+    "facility_gw_epoch": 0.3
+   },
+   "Huawei": {
+    "units_m": 0.257,
+    "units_m_p5": 0.083,
+    "units_m_p95": 0.467,
+    "chip_gw": 0.18,
+    "h100e_m": 0.202,
+    "cost_busd": 5.136,
+    "facility_gw_ours": 0.34,
+    "facility_gw_epoch": 0.45
+   },
+   "Amazon": {
+    "units_m": 0.345,
+    "units_m_p5": 0.225,
+    "units_m_p95": 0.525,
+    "chip_gw": 0.172,
+    "h100e_m": 0.226,
+    "cost_busd": 1.38,
+    "facility_gw_ours": 0.33,
+    "facility_gw_epoch": 0.43
+   },
+   "Cambricon": {
+    "units_m": 0.048,
+    "units_m_p5": 0.043,
+    "units_m_p95": 0.053,
+    "chip_gw": 0.01,
+    "h100e_m": 0.012,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.02,
+    "facility_gw_epoch": 0.03
+   }
+  },
+  "Q2": {
+   "Google": {
+    "units_m": 0.684,
+    "units_m_p5": 0.472,
+    "units_m_p95": 0.903,
+    "chip_gw": 0.636,
+    "h100e_m": 1.607,
+    "cost_busd": 7.856,
+    "facility_gw_ours": 1.21,
+    "facility_gw_epoch": 1.59
+   },
+   "Nvidia": {
+    "units_m": 1.577,
+    "units_m_p5": 1.336,
+    "units_m_p95": 1.851,
+    "chip_gw": 2.15,
+    "h100e_m": 3.955,
+    "cost_busd": 66.128,
+    "facility_gw_ours": 4.08,
+    "facility_gw_epoch": 5.38
+   },
+   "AMD": {
+    "units_m": 0.12,
+    "units_m_p5": 0.085,
+    "units_m_p95": 0.161,
+    "chip_gw": 0.141,
+    "h100e_m": 0.261,
+    "cost_busd": 2.762,
+    "facility_gw_ours": 0.27,
+    "facility_gw_epoch": 0.35
+   },
+   "Huawei": {
+    "units_m": 0.309,
+    "units_m_p5": 0.163,
+    "units_m_p95": 0.479,
+    "chip_gw": 0.203,
+    "h100e_m": 0.205,
+    "cost_busd": 3.424,
+    "facility_gw_ours": 0.39,
+    "facility_gw_epoch": 0.51
+   },
+   "Amazon": {
+    "units_m": 0.35,
+    "units_m_p5": 0.19,
+    "units_m_p95": 0.69,
+    "chip_gw": 0.194,
+    "h100e_m": 0.288,
+    "cost_busd": 1.02,
+    "facility_gw_ours": 0.37,
+    "facility_gw_epoch": 0.48
+   },
+   "Cambricon": {
+    "units_m": 0.048,
+    "units_m_p5": 0.043,
+    "units_m_p95": 0.053,
+    "chip_gw": 0.01,
+    "h100e_m": 0.012,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.02,
+    "facility_gw_epoch": 0.03
+   }
+  },
+  "Q3": {
+   "Nvidia": {
+    "units_m": 1.78,
+    "units_m_p5": 1.504,
+    "units_m_p95": 2.095,
+    "chip_gw": 2.545,
+    "h100e_m": 5.31,
+    "cost_busd": 79.098,
+    "facility_gw_ours": 4.84,
+    "facility_gw_epoch": 6.36
+   },
+   "AMD": {
+    "units_m": 0.17,
+    "units_m_p5": 0.115,
+    "units_m_p95": 0.236,
+    "chip_gw": 0.256,
+    "h100e_m": 0.261,
+    "cost_busd": 2.762,
+    "facility_gw_ours": 0.49,
+    "facility_gw_epoch": 0.64
+   },
+   "Amazon": {
+    "units_m": 0.437,
+    "units_m_p5": 0.208,
+    "units_m_p95": 1.009,
+    "chip_gw": 0.261,
+    "h100e_m": 0.418,
+    "cost_busd": 0.892,
+    "facility_gw_ours": 0.5,
+    "facility_gw_epoch": 0.65
+   },
+   "Cambricon": {
+    "units_m": 0.048,
+    "units_m_p5": 0.043,
+    "units_m_p95": 0.053,
+    "chip_gw": 0.01,
+    "h100e_m": 0.012,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.02,
+    "facility_gw_epoch": 0.03
+   },
+   "Google": {
+    "units_m": 0.871,
+    "units_m_p5": 0.619,
+    "units_m_p95": 1.135,
+    "chip_gw": 0.834,
+    "h100e_m": 2.156,
+    "cost_busd": 10.409,
+    "facility_gw_ours": 1.58,
+    "facility_gw_epoch": 2.08
+   },
+   "Huawei": {
+    "units_m": 0.309,
+    "units_m_p5": 0.163,
+    "units_m_p95": 0.479,
+    "chip_gw": 0.203,
+    "h100e_m": 0.205,
+    "cost_busd": 3.424,
+    "facility_gw_ours": 0.39,
+    "facility_gw_epoch": 0.51
+   }
+  },
+  "Q4": {
+   "AMD": {
+    "units_m": 0.24,
+    "units_m_p5": 0.157,
+    "units_m_p95": 0.341,
+    "chip_gw": 0.417,
+    "h100e_m": 0.261,
+    "cost_busd": 2.762,
+    "facility_gw_ours": 0.79,
+    "facility_gw_epoch": 1.04
+   },
+   "Amazon": {
+    "units_m": 0.676,
+    "units_m_p5": 0.274,
+    "units_m_p95": 1.796,
+    "chip_gw": 0.434,
+    "h100e_m": 0.74,
+    "cost_busd": 0.781,
+    "facility_gw_ours": 0.82,
+    "facility_gw_epoch": 1.08
+   },
+   "Cambricon": {
+    "units_m": 0.048,
+    "units_m_p5": 0.043,
+    "units_m_p95": 0.053,
+    "chip_gw": 0.01,
+    "h100e_m": 0.012,
+    "cost_busd": 0.0,
+    "facility_gw_ours": 0.02,
+    "facility_gw_epoch": 0.03
+   },
+   "Google": {
+    "units_m": 1.159,
+    "units_m_p5": 0.817,
+    "units_m_p95": 1.521,
+    "chip_gw": 1.125,
+    "h100e_m": 3.002,
+    "cost_busd": 14.2,
+    "facility_gw_ours": 2.14,
+    "facility_gw_epoch": 2.81
+   },
+   "Huawei": {
+    "units_m": 0.309,
+    "units_m_p5": 0.163,
+    "units_m_p95": 0.479,
+    "chip_gw": 0.203,
+    "h100e_m": 0.205,
+    "cost_busd": 3.424,
+    "facility_gw_ours": 0.39,
+    "facility_gw_epoch": 0.51
+   },
+   "Nvidia": {
+    "units_m": 1.809,
+    "units_m_p5": 1.525,
+    "units_m_p95": 2.135,
+    "chip_gw": 2.775,
+    "h100e_m": 6.646,
+    "cost_busd": 87.043,
+    "facility_gw_ours": 5.27,
+    "facility_gw_epoch": 6.94
+   }
+  }
+ },
+ "filled_cells_2026": [
+  "Q3 AMD Instinct MI450",
+  "Q3 AMD MI300X",
+  "Q3 AMD MI325X",
+  "Q3 AMD MI350X",
+  "Q3 AMD MI355X",
+  "Q3 Amazon Trainium2",
+  "Q3 Amazon Trainium3",
+  "Q3 Cambricon Siyuan 590",
+  "Q3 Google TPU v6e",
+  "Q3 Google TPU v7",
+  "Q3 Google TPU v8i",
+  "Q3 Huawei Ascend 910C",
+  "Q3 Huawei Ascend 950PR",
+  "Q4 AMD Instinct MI450",
+  "Q4 AMD MI300X",
+  "Q4 AMD MI325X",
+  "Q4 AMD MI350X",
+  "Q4 AMD MI355X",
+  "Q4 Amazon Trainium2",
+  "Q4 Amazon Trainium3",
+  "Q4 Cambricon Siyuan 590",
+  "Q4 Google TPU v6e",
+  "Q4 Google TPU v7",
+  "Q4 Google TPU v8i",
+  "Q4 Huawei Ascend 910C",
+  "Q4 Huawei Ascend 950PR",
+  "Q4 Nvidia B200",
+  "Q4 Nvidia B300",
+  "Q4 Nvidia H100/H200",
+  "Q4 Nvidia R200"
+ ],
+ "tdp_filled_by_us": [
+  "Ascend 950PR",
+  "Instinct MI450",
+  "TPU v8i"
+ ]
+}

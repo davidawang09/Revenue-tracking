@@ -32,7 +32,7 @@ the work to continue after usage caps reset.
 | # | Workstream | Pending block (tab body 6a03d22f-e028) | Status |
 |---|---|---|---|
 | 1 | US arrivals: Census imports of servers and parts (HS 8471, 8473), by month and country | m3xvjp5kpc2.311 | done 2026-12-10: FT-900 end-use, ATP by country, NAICS duty; about 20 GW (13-30) arrives in 2026 |
-| 2 | Accelerators by product: CoWoS wafers by customer, packages per wafer, units, power, IT GW | m3xvjp5kpc2.312 | open |
+| 2 | Accelerators by product: CoWoS wafers by customer, packages per wafer, units, power, IT GW | m3xvjp5kpc2.312 | done 2026-12-10: 2027 plan 50 GW (46-55) vs model 44; CoWoS 83% used; HBM +71% needed; 2028 capacity ~1.8x demand forecasts |
 | 3 | HBM by maker: wafers, bits, HBM4 qualification, stacks per accelerator | m3xvjp5kpc2.313 | open |
 | 4 | Substrates and T-glass by maker | m3xvjp5kpc2.314 | open |
 | 5 | Optics and networking: transceivers per GPU, lasers, switch chips | m3xvjp5kpc2.315 | open |

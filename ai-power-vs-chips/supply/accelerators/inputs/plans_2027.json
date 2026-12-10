@@ -1,0 +1,518 @@
+{
+  "_about": "2027 accelerator plan by vendor and product, plus CoWoS and Nvidia revenue cross-checks. Ranges are [low, mode, high] for triangular draws. Labels: F = fact from an opened page, Fs = fact reported second-hand (press citing analysts), E = our estimate.",
+  "_sources": {
+    "epoch": "Epoch AI, Data on AI chip sales (CC BY 4.0), https://epoch.ai/data/ai-chip-sales -- 2026 base via out/epoch_rollup.json",
+    "tf_nvl72": "TrendForce 2026-08-28, NVL72 output value > US$710B in 2027 (+214%); NVL72 racks +50% in 2027; VR ASP ~2x GB300; VR200 largest share of 2027, VR300 small. https://www.trendforce.com/presscenter/news/20260828-13204.html",
+    "tom_q2fy27": "Tom's Hardware, Nvidia Q2 FY27: revenue $96.2B; customer forecasts point to doubling demand next year, supply chain supports about 70% growth. https://www.tomshardware.com/tech-industry/big-tech/nvidia-revenue-tops-usd96-billion-as-memory-commitments-soar-to-usd160-billion-ceo-jensen-huang-says-ai-has-reached-its-inflection-point",
+    "tom_q3fy27": "Tom's Hardware, Nvidia Q3 FY27: revenue $115.8B, DC $107.6B, Vera Rubin ~$20B, Q4 guide ~$130B, FY28 growth forecast raised to ~75%. https://www.tomshardware.com/pc-components/gpus/nvidias-revenue-hits-usd115-8-billion-as-vera-rubin-generates-usd20-billion-in-another-record-setting-quarter-commitments-increase-to-usd390-billion-fy28-forecast-raised",
+    "nv_q1fy27": "Nvidia Q1 FY27 press release (search result summary; page refused automated fetch): revenue $81.6B, DC $75.2B. https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/default.aspx",
+    "tom_q2_dc": "Tom's Hardware Q2 FY27: data center $89.0B.",
+    "tom_fubon": "Tom's Hardware citing Fubon Research: Nvidia 8.2M DC GPUs in 2026 -> 12.4M in 2028; Google plans 12-15M TPU v9 in 2028. https://www.tomshardware.com/tech-industry/artificial-intelligence/google-could-build-more-ai-accelerators-than-nvidia-sells-in-2028-analyst-claims-could-push-the-company-to-use-intel-foundry-to-meet-its-goals",
+    "tom_bankroll": "Tom's Hardware: Nvidia expects test capacity to double from CY2026 to 2027 (KYEC, $1.1B); Amkor interposer capacity +300% by end-2028; 2.5x substrate capacity in 3 years. https://www.tomshardware.com/tech-industry/semiconductors/nvidia-is-bankrolling-ai-accelerator-supply-chain-buildout-to-reserve-production-capacity-announces-billion-dollar-deals-with-six-major-suppliers-across-substrates-advanced-packaging-semiconductor-testing-and-optical-engines",
+    "tom_cowos_price": "Tom's Hardware citing TrendForce: Blackwell takes 3-4x Hopper test time, Rubin up to 7x; TSMC CoWoS >106k wafers/month in 2026, target 227k in 2027; tool lead times up to 8 months. https://www.tomshardware.com/tech-industry/semiconductors/tsmc-reportedly-weighs-20-percent-cowos-price-increase-as-nvidia-blackwell-and-rubin-chips-put-pressure-on-packaging-capacity-equipment-lead-times-stretch-to-eight-months",
+    "tf_tsmc3q26": "TrendForce 2026-10-16: Goldman Sachs sees TSMC CoWoS 1.275M wafers in 2026 (106k/month), 2.73M in 2027 (+114%), 3.48M in 2028. https://www.trendforce.com/news/2026/10/16/news-after-tsmcs-3q26-earnings-key-brokerage-takeaways-as-2028-capex-forecasts-reach-us105b/",
+    "tf_cowos_jun15": "TrendForce 2026-06-15: TSMC CoWoS 120-140k wafers/month in 2026, >60% more by 2027; gap 20% -> 10% by end-2026. https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands",
+    "tf_cowos_sep14": "TrendForce 2026-09-14: CoWoS ~130k/month end-2026 -> 260k end-2028; Intel EMIB-T 15-20k CoWoS-equivalent wafers/month in 2027, 40-45k in 2028. https://www.trendforce.com/news/2026/09/14/news-tsmc-reportedly-targets-22-2nm-16-3nm-capacity-boost-by-mid-2027-cowos-to-double-by-2028",
+    "tom_asic_state": "Tom's Hardware May 2026: 2026 CoWoS allocation Nvidia ~60% (~595k wafers), Broadcom ~15% (~150k), AMD ~11% (~105k); MTIA 400 1,200 W 288GB; MTIA 500 1,700 W up to 512GB, 2027 mass deployment; Maia 200 750 W 216GB; Trainium3 144GB. https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia",
+    "tf_tpu_5m": "TrendForce 2026-01-05 citing Commercial Times: TPU volume ~5M in 2027, ~7M in 2028. https://www.trendforce.com/news/2026/01/05/news-google-led-tpu-innovation-with-patent-spike-broadcom-mediatek-reportedly-boost-reserved-wafers/",
+    "tf_maia300": "TrendForce 2026-08-11: Microsoft seeks capacity for >300k Maia 300 for 2027; Morgan Stanley via Commercial Times: Google >3M TPUs in 2026, up to 5M in 2027; TPU 8t on N3P with CoWoS-S. https://www.trendforce.com/news/2026/08/11/news-microsoft-eyes-maia-300-launch-in-sep-reportedly-seeks-300k-tsmc-capacity-as-google-aws-race-ahead/",
+    "tom_tpu_v8": "Tom's Hardware: TPU 8t 216GB HBM3E, TPU 8i 288GB HBM3E; MediaTek booked 20k CoWoS wafers, could scale to 150k by 2027; Meta 500-800k TPUs by 2027. https://www.tomshardware.com/tech-industry/semiconductors/google-splits-its-tpu-into-two-chips-for-the-first-time-with-training-and-inference-variants",
+    "tf_broadcom": "TrendForce 2026-06-04: Broadcom plans to ship 10 GW of compute capacity in 2027; Anthropic +5 GW of TPU compute from 2027; Meta MTIA 3 GW by end-2028; OpenAI production late 2026. https://www.trendforce.com/news/2026/06/04/news-broadcom-stops-short-of-raising-fy2027-us100b-ai-chip-sales-target-despite-google-meta-commitments/",
+    "tf_asic_14m": "TrendForce 2026-10-19 citing Commercial Times: global AI ASIC shipments 14.1M units in 2027 (+69%). https://www.trendforce.com/news/2026/10/19/news-mediateks-google-tpu-v9-shipments-may-slip-to-1q28-asic-race-heats-up-as-taiwan-firms-eye-new-opportunities/",
+    "tf_amazon": "TrendForce 2026-11-30 citing Bloomberg: Amazon chip business growing >100% YoY; external Trainium systems from late 2027. https://www.trendforce.com/news/2026/11/30/news-amazon-reportedly-pushes-direct-ai-chip-sales-to-rival-nvidia-tsmc-3nm-capacity-could-pose-a-challenge/",
+    "tf_trn4": "TrendForce 2026-12-02 citing Reuters: Trainium4 in 2H27, 2x Trainium3 memory capacity. https://www.trendforce.com/news/2026/12/02/news-aws-unveils-sram-based-trainium3sr-deepening-competition-with-cerebras-as-nvidia-expands-ties",
+    "tf_mi455x": "TrendForce 2026-07-24: MI455X 12 HBM4 stacks, 432GB, CoWoS-L; Anthropic MI450 first 1 GW in 1H27; some EPYC Venice on CoWoS-L. https://www.trendforce.com/news/2026/07/24/news-amd-unveils-mi455x-targeting-nvidia-rubin-tsmc-2nm-cowos-l-demand-seen-rising/",
+    "tom_vr_depth": "Tom's Hardware: R200 = two near-reticle compute tiles + two I/O dies + 8 HBM4 stacks, 288GB; early guidance ~1.8 kW; Rubin Ultra 4 tiles, 16 HBM4E, ~3.6 kW. https://www.tomshardware.com/pc-components/gpus/nvidias-vera-rubin-platform-in-depth-inside-nvidias-most-complex-ai-and-hpc-platform-to-date",
+    "tf_rubinultra": "TrendForce 2026-04-01: Rubin Ultra trending to a dual-die design; a 4-die package would be 7.5-8x reticle. https://www.trendforce.com/news/2026/04/01/news-nvidias-rubin-ultra-seen-sticking-to-dual-die-design-on-packaging-constraints-tsmc-3nm-demand-intact/"
+  },
+  "multiplier_chip_to_facility": {
+    "range": [
+      1.75,
+      1.9,
+      1.95
+    ],
+    "label": "E",
+    "note": "Same basis as the model (1.9x chip TDP = IT all-in x PUE 1.2). ASIC hosts may be lighter, so the low end is 1.75."
+  },
+  "yield_factor": {
+    "range": [
+      0.72,
+      0.785,
+      0.88
+    ],
+    "label": "E",
+    "note": "Good packages per gross package site. Mode calibrated so that Epoch's 2026 Nvidia units (6.51M) need ~595k CoWoS wafers (tom_asic_state)."
+  },
+  "vendors": {
+    "Nvidia": {
+      "units_m": [
+        7.0,
+        7.7,
+        9.0
+      ],
+      "label": "E",
+      "basis": "Three checks: (1) FY28 revenue +75% (tom_q3fy27) less ~15-25% price and memory pass-through -> ~7.5-8.4M; (2) test capacity 2x (tom_bankroll) with Rubin ~2x Blackwell test time (tom_cowos_price) -> ~+20% units; (3) NVL72 racks +50% (tf_nvl72) as the high end. Fubon 8.2M->12.4M (2026->2028) maps to ~8.0M on Epoch's basis.",
+      "products": {
+        "B300": {
+          "share": [
+            0.3,
+            0.35,
+            0.4
+          ],
+          "tdp_w": [
+            1400,
+            1400,
+            1400
+          ],
+          "hbm_gb": 288,
+          "ppw": [
+            13,
+            14,
+            16
+          ]
+        },
+        "VR300 (Rubin Ultra)": {
+          "share": [
+            0.03,
+            0.05,
+            0.08
+          ],
+          "tdp_w": [
+            2300,
+            2800,
+            3600
+          ],
+          "hbm_gb": 384,
+          "ppw": [
+            5,
+            7,
+            9
+          ]
+        },
+        "R200": {
+          "share": "rest",
+          "tdp_w": [
+            1800,
+            2300,
+            2300
+          ],
+          "hbm_gb": 288,
+          "ppw": [
+            9,
+            10.5,
+            12
+          ]
+        }
+      }
+    },
+    "Google": {
+      "units_m": [
+        4.2,
+        5.0,
+        6.0
+      ],
+      "label": "Fs/E",
+      "basis": "TPU ~5M in 2027 (tf_tpu_5m; Morgan Stanley via tf_maia300). TPU 8 TDP is not public: 0.8-1.3 kW is our estimate.",
+      "products": {
+        "TPU 8t": {
+          "share": [
+            0.4,
+            0.45,
+            0.5
+          ],
+          "tdp_w": [
+            900,
+            1100,
+            1300
+          ],
+          "hbm_gb": 216,
+          "ppw": [
+            12,
+            14,
+            16
+          ]
+        },
+        "TPU v7 (tail)": {
+          "share": [
+            0.1,
+            0.15,
+            0.2
+          ],
+          "tdp_w": [
+            960,
+            960,
+            960
+          ],
+          "hbm_gb": 192,
+          "ppw": [
+            14,
+            16,
+            18
+          ]
+        },
+        "TPU 8i": {
+          "share": "rest",
+          "tdp_w": [
+            800,
+            1000,
+            1200
+          ],
+          "hbm_gb": 288,
+          "ppw": [
+            12,
+            14,
+            16
+          ]
+        }
+      }
+    },
+    "Amazon": {
+      "units_m": [
+        2.4,
+        3.0,
+        4.0
+      ],
+      "label": "E",
+      "basis": "Chip business >100% YoY in $ (tf_amazon); Trainium3 volume plus Trainium4 from 2H27 (tf_trn4). 2026 Epoch base 1.81M.",
+      "products": {
+        "Trainium4": {
+          "share": [
+            0.08,
+            0.15,
+            0.25
+          ],
+          "tdp_w": [
+            1000,
+            1200,
+            1500
+          ],
+          "hbm_gb": 288,
+          "ppw": [
+            9,
+            11,
+            13
+          ]
+        },
+        "Trainium3": {
+          "share": "rest",
+          "tdp_w": [
+            600,
+            700,
+            900
+          ],
+          "hbm_gb": 144,
+          "ppw": [
+            15,
+            18,
+            21
+          ]
+        }
+      }
+    },
+    "AMD": {
+      "units_m": [
+        0.65,
+        0.9,
+        1.3
+      ],
+      "label": "E",
+      "basis": "MI450-series for OpenAI (6 GW deal, first 1 GW 2H26) and Anthropic (first 1 GW 1H27, tf_mi455x), plus MI355X tail. ~3 GW facility of MI450 in 2027 at 2.3 kW is ~0.7M packages.",
+      "products": {
+        "MI355X (tail)": {
+          "share": [
+            0.15,
+            0.22,
+            0.3
+          ],
+          "tdp_w": [
+            1400,
+            1400,
+            1400
+          ],
+          "hbm_gb": 288,
+          "ppw": [
+            12,
+            14,
+            16
+          ]
+        },
+        "MI450-series": {
+          "share": "rest",
+          "tdp_w": [
+            2000,
+            2300,
+            2500
+          ],
+          "hbm_gb": 432,
+          "ppw": [
+            6,
+            7.5,
+            9
+          ]
+        }
+      }
+    },
+    "Other ASICs": {
+      "units_m": [
+        1.0,
+        1.6,
+        2.5
+      ],
+      "label": "E",
+      "basis": "Meta MTIA (3 GW by end-2028 via Broadcom), Microsoft Maia 300 (>300k sought for 2027) plus Maia 200, OpenAI-Broadcom (production late 2026), two more Broadcom XPU customers (tf_broadcom). China ASICs excluded.",
+      "products": {
+        "MTIA 400/500": {
+          "share": [
+            0.3,
+            0.4,
+            0.5
+          ],
+          "tdp_w": [
+            1200,
+            1450,
+            1700
+          ],
+          "hbm_gb": 400,
+          "ppw": [
+            7,
+            9,
+            12
+          ]
+        },
+        "Maia 200/300": {
+          "share": [
+            0.2,
+            0.25,
+            0.3
+          ],
+          "tdp_w": [
+            750,
+            900,
+            1100
+          ],
+          "hbm_gb": 250,
+          "ppw": [
+            10,
+            12,
+            14
+          ]
+        },
+        "OpenAI and other XPUs": {
+          "share": "rest",
+          "tdp_w": [
+            700,
+            1000,
+            1300
+          ],
+          "hbm_gb": 216,
+          "ppw": [
+            9,
+            12,
+            15
+          ]
+        }
+      }
+    }
+  },
+  "others_2026": {
+    "units_m": [
+      0.3,
+      0.5,
+      0.8
+    ],
+    "tdp_w": [
+      750,
+      900,
+      1200
+    ],
+    "hbm_gb": 216,
+    "ppw": [
+      9,
+      11,
+      13
+    ],
+    "label": "E",
+    "note": "MTIA, Maia 200 and early OpenAI XPUs are not in Epoch's 2026 data; added so 2026 and 2027 cover the same vendors."
+  },
+  "hbm_gb_2026_by_product": {
+    "Nvidia B300": 288,
+    "Nvidia B200": 192,
+    "Nvidia R200": 288,
+    "Nvidia H100/H200": 120,
+    "Google TPU v7": 192,
+    "Google TPU v6e": 32,
+    "Google TPU v8i": 288,
+    "Google TPU v5p": 95,
+    "Google TPU v5e": 16,
+    "Amazon Trainium2": 96,
+    "Amazon Trainium3": 144,
+    "AMD MI355X": 288,
+    "AMD MI350X": 288,
+    "AMD MI325X": 256,
+    "AMD MI300X": 192,
+    "AMD Instinct MI450": 432,
+    "AMD MI308X": 192
+  },
+  "ppw_2026_by_product": {
+    "Nvidia B300": 14,
+    "Nvidia B200": 15,
+    "Nvidia R200": 10.5,
+    "Nvidia H100/H200": 26,
+    "Google TPU v7": 16,
+    "Google TPU v6e": 40,
+    "Google TPU v8i": 14,
+    "Google TPU v5p": 20,
+    "Google TPU v5e": 40,
+    "Amazon Trainium2": 20,
+    "Amazon Trainium3": 18,
+    "AMD MI355X": 14,
+    "AMD MI350X": 14,
+    "AMD MI325X": 16,
+    "AMD MI300X": 16,
+    "AMD Instinct MI450": 7.5,
+    "AMD MI308X": 16
+  },
+  "cowos_supply": {
+    "tsmc_2026_m_wafers": 1.275,
+    "tsmc_2027_m_wafers": [
+      2.04,
+      2.4,
+      2.73
+    ],
+    "emib_t_2027_m_wafers": [
+      0.12,
+      0.18,
+      0.24
+    ],
+    "non_accelerator_share": [
+      0.06,
+      0.1,
+      0.15
+    ],
+    "alloc_2026_k_wafers": {
+      "Nvidia": 595,
+      "Broadcom": 150,
+      "AMD": 105
+    },
+    "basis": "2026: Goldman via tf_tsmc3q26. 2027 low = +60% (tf_cowos_jun15), high = Goldman 2.73M. EMIB-T 15-20k/month CoWoS-equivalent (tf_cowos_sep14), ramping. Non-accelerator share covers CPUs on CoWoS-L (EPYC Venice), networking, FPGA and HPC (E)."
+  },
+  "nvidia_dollar_check": {
+    "fy27_dc_revenue_b": {
+      "Q1": 75.2,
+      "Q2": 89.0,
+      "Q3": 107.6,
+      "Q4_guide_total": 130.0,
+      "dc_share": 0.93
+    },
+    "fy28_growth": [
+      0.7,
+      0.75,
+      0.85
+    ],
+    "nvidia_rev_per_facility_gw_b": {
+      "fy27": [
+        17.0,
+        18.5,
+        20.0
+      ],
+      "fy28": [
+        22.0,
+        24.5,
+        27.0
+      ]
+    },
+    "basis": "Nvidia captures ~70% of IT all-in cost (E). IT all-in per facility GW: GB300 ~$25B, Vera Rubin $32-34B (main tab, CIO key); FY28 adds >15% server price hikes and HBM pass-through."
+  },
+  "model_v3_chip_global": {
+    "2026": [
+      24.0,
+      28.0,
+      32.5
+    ],
+    "2027": [
+      37.0,
+      44.0,
+      53.0
+    ],
+    "2027_split_note": "model v1 comment: Nvidia ~25, ASIC ~16, AMD ~3"
+  },
+  "check_2028": {
+    "tsmc_cowos_m_wafers": [
+      2.8,
+      3.1,
+      3.48
+    ],
+    "emib_t_m_wafers": [
+      0.36,
+      0.45,
+      0.54
+    ],
+    "non_accelerator_share": [
+      0.08,
+      0.12,
+      0.18
+    ],
+    "facility_kw_per_wafer": [
+      22,
+      26,
+      30
+    ],
+    "basis": "TSMC 2028: TrendForce path (130k/month end-2026 -> 260k end-2028, avg ~235k) to Goldman 3.48M (tf_tsmc3q26). EMIB-T 40-45k/month in 2028 (tf_cowos_sep14). kW per wafer: the 2027 plan gives ~26 (E); bigger 2028 packages (TPU v9 four compute dies, Rubin Ultra) can move it either way.",
+    "plans_2028": {
+      "Nvidia": {
+        "units_m": [
+          6.2,
+          9.8
+        ],
+        "avg_tdp_kw": 2.5,
+        "basis": "Fubon 12.4M 'GPUs' in 2028 (tom_fubon). From Rubin on, Nvidia counts dies, not packages (tom_vr_depth). If Fubon counts dies: 12.4/2 = 6.2M packages; if packages: x0.79 (Epoch/Fubon 2026 ratio) = 9.8M. TDP per package (E)."
+      },
+      "Google (TrendForce path)": {
+        "units_m": [
+          7.0,
+          7.0
+        ],
+        "avg_tdp_kw": 1.4,
+        "basis": "tf_tpu_5m: ~7M in 2028 (Fs); TDP (E)"
+      },
+      "Google (Fubon path)": {
+        "units_m": [
+          13.5,
+          13.5
+        ],
+        "avg_tdp_kw": 1.6,
+        "basis": "tom_fubon: Google plans 12-15M TPU v9 in 2028 (Fs); TDP (E)"
+      },
+      "Amazon": {
+        "units_m": [
+          5.0,
+          5.0
+        ],
+        "avg_tdp_kw": 1.2,
+        "basis": "Trainium4 ramp (E)"
+      },
+      "AMD": {
+        "units_m": [
+          2.0,
+          2.0
+        ],
+        "avg_tdp_kw": 2.5,
+        "basis": "MI500-series (E)"
+      },
+      "Other ASICs": {
+        "units_m": [
+          3.0,
+          3.0
+        ],
+        "avg_tdp_kw": 1.3,
+        "basis": "MTIA (3 GW by end-2028), OpenAI, Maia (E)"
+      }
+    },
+    "model_v3_chip_global_2028": [
+      34.4,
+      46.3,
+      62.6
+    ],
+    "semianalysis_2028_post_cut_facility": 45.6
+  }
+}

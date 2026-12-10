@@ -1,0 +1,31 @@
+{
+  "_note": "Our assumptions [E] on top of Epoch AI's chip-sales estimates (downloaded 2026-12-10). Epoch covers Nvidia to its fiscal Q3 (Oct 25, 2026), Google to Broadcom's fiscal Q3 (Aug 2, 2026), and AMD, Amazon, Huawei and Cambricon to Q2 2026.",
+  "tdp_fill_w": {
+    "TPU v8i": 1100,
+    "Ascend 950PR": 600,
+    "Instinct MI450": 2300,
+    "_basis": "Epoch lists no TDP for these. TPU v8i: between TPU v7 (960 W) and B300 (1,400 W). Ascend 950PR: below Ascend 910C (700 W). MI450: Rubin-class (R200 2,300 W)."
+  },
+  "q_fill_2026": {
+    "Nvidia": {"base_quarter": 3, "fill_quarters": [4], "growth_per_quarter": 1.08,
+               "mix_shift": {"B300": 0.85, "R200": 2.2, "B200": 0.5, "H100/H200": 1.0},
+               "_basis": "Nvidia guided fiscal Q4 revenue of about $130B, +12% on fiscal Q3 (Tom's Hardware, 2026-11-18). Vera Rubin takes a larger share. Result: chip value about +10% on Q3."},
+    "Google": {"base_quarter": 2, "fill_quarters": [3, 4], "growth_per_quarter": 1.3,
+               "mix_shift": {"TPU v6e": 0.3, "TPU v7": 1.0, "TPU v8i": 1.6},
+               "_basis": "Broadcom TPU units rose about 65% in fiscal Q3 (Epoch). We use +30% a quarter for calendar Q3 and Q4, and a shift from v6e to v7 and v8i."},
+    "AMD": {"base_quarter": 2, "fill_quarters": [3, 4], "growth_per_quarter": 1.0,
+            "new_chips": {"Instinct MI450": {"3": 50000, "4": 120000}},
+            "_basis": "MI300/MI350 family flat; MI450 (Helios) starts in H2 2026 for OpenAI's first GW."},
+    "Amazon": {"base_quarter": 2, "fill_quarters": [3, 4], "growth_per_quarter": 1.25,
+               "mix_shift": {"Trainium2": 0.7, "Trainium3": 1.8},
+               "_basis": "Trainium3 ramps in H2 2026 (volume production, ramp into early 2027)."},
+    "Huawei": {"base_quarter": 2, "fill_quarters": [3, 4], "growth_per_quarter": 1.0},
+    "Cambricon": {"base_quarter": 2, "fill_quarters": [3, 4], "growth_per_quarter": 1.0}
+  },
+  "chip_to_facility_multiplier": {
+    "ours": 1.9,
+    "epoch": 2.5,
+    "_basis": "Facility W per W of chip TDP. Ours: hosts, network, storage, cooling and PUE 1.2 (doc CIO key). Epoch: about 2x for server and cluster overhead, before facility overhead."
+  },
+  "china_vendors": ["Huawei", "Cambricon"]
+}

@@ -68,6 +68,21 @@ Supply-chain workstream 1. Census FT-900 releases, January 2022 to October 2026.
 | Duty paid in 2026 | computers and electronics 1.6%; electrical equipment 13.8%; machinery 12.6% [F] |
 | Taiwan plus Mexico share of advanced-technology imports, Jan-Oct 2026 | 38% ($425B of $1,115B) [F] |
 
+## What the accelerator count adds (2026-12-10)
+
+Supply-chain workstream 2. Epoch AI chip-sales data (CC BY 4.0) for 2024-2026, vendor plans for 2027.
+Facility GW = chip power x 1.9, the model's basis. Non-China vendors.
+
+| Result | Value |
+|---|---|
+| 2026 shipped | 12.7M accelerators, 27.9 GW (model: 28) [E] |
+| 2027 plan | 18.7M accelerators, 50.1 GW (46.0-54.6) [E]; model: 44 (37-53) |
+| 2027 by vendor | Nvidia 28.2, Google TPU 9.8, Amazon 4.7, AMD 3.6, other ASICs 3.6 GW [E] |
+| Nvidia check | FY28 data-center revenue ~$693B / $22-27B per GW = 28 GW (27-30) [E] |
+| CoWoS use | 95% in 2026; 83% (73-94%) in 2027; P(CoWoS binds 2027) ~2% [E] |
+| HBM needed | 2.9 EB (2026) -> 4.9 EB (2027), +71% [E]; tested in workstream 3 |
+| 2028 | packaging capacity ~83 GW (75-91) and vendor plans 76-116 GW, against ~46 GW in the model and SemiAnalysis [E] |
+
 ## Files
 
 | Path | What it is |
@@ -101,6 +116,12 @@ Supply-chain workstream 1. Census FT-900 releases, January 2022 to October 2026.
 | `supply/census_imports/arrivals_to_gw.py` | Turns net imports of computers, parts, chips and telecom gear into GW of AI hardware arriving in the US (low/central/high) |
 | `supply/census_imports/inputs/arrivals_assumptions.json` | Baseline, accelerator share and $ per GW assumptions (E), with their basis |
 | `supply/census_imports/out/` | Monthly series (CSV, JSON) and the GW bridge (Census data through October 2026) |
+| `supply/accelerators/fetch_epoch_chips.sh` | Downloads Epoch AI's chip-sales data (CC BY 4.0) |
+| `supply/accelerators/epoch_units.py` | Units, chip GW, H100e and cost by product, vendor and year from Epoch; fills late 2026 from stated trends |
+| `supply/accelerators/inputs/epoch_fill_assumptions.json` | Late-2026 fill and missing TDPs (E) |
+| `supply/accelerators/build_2027.py` | 2027 plan by vendor and product (Monte Carlo), CoWoS wafers needed vs supply, HBM exabytes, Nvidia revenue check, 2028 capacity check |
+| `supply/accelerators/inputs/plans_2027.json` | Vendor plans, product mix, chip power, HBM per unit, packages per wafer, with sources and labels |
+| `supply/accelerators/out/` | epoch_rollup.json and plan_2027.json |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -125,6 +146,10 @@ python3 -I gov/pjm_b9b.py data/gov/pjm_zone/total-load-adjustments-breakdown.xls
 supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610
 python3 -I supply/census_imports/build_series.py data/census_ft900 supply/census_imports/out
 python3 -I supply/census_imports/arrivals_to_gw.py supply/census_imports/out/census_imports_monthly.json supply/census_imports/inputs/arrivals_assumptions.json supply/census_imports/out/arrivals_gw.json
+# Accelerators by product (supply chain, workstream 2)
+bash supply/accelerators/fetch_epoch_chips.sh data/epoch_chips
+python3 -I supply/accelerators/epoch_units.py data/epoch_chips supply/accelerators/inputs/epoch_fill_assumptions.json supply/accelerators/out/epoch_rollup.json
+python3 -I supply/accelerators/build_2027.py supply/accelerators/out/epoch_rollup.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/plan_2027.json
 python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json
 
 python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json
