@@ -83,6 +83,28 @@ Facility GW = chip power x 1.9, the model's basis. Non-China vendors.
 | HBM needed | 2.9 EB (2026) -> 4.9 EB (2027), +71% [E]; tested in workstream 3 |
 | 2028 | packaging capacity ~83 GW (75-91) and vendor plans 76-116 GW, against ~46 GW in the model and SemiAnalysis [E] |
 
+## What the HBM count adds (2026-12-10)
+
+Supply-chain workstream 3. HBM supply by maker (wafers x bits per wafer) against
+the workstream-2 product plan, on a shipment basis (pipeline, assembly loss,
+China, stock). 20,000 draws. 1 EB = 1 billion GB.
+
+| Result | Value |
+|---|---|
+| 2026 HBM shipped | 4.27 EB (4.14-4.41): TrendForce supply and SemiAnalysis demand, blended [E] |
+| 2026 bridge | 2.89 EB in the chips we count; 0.62 pipeline and loss; 0.11 China; 0.16 stock; 0.48 (0.24-0.73) not explained [E] |
+| 2027 supply | 6.63 EB (6.17-7.11), +55%: SK hynix 3.12, Samsung 2.20, Micron 1.28 [E] |
+| 2027 need, shipment basis | 6.27 EB (5.76-6.82), +47%; content in chips 4.86 EB, +68% [E] |
+| 2027 balance | surplus of 5.5% of need at the median (p10-p90: 17% surplus to 5% short); P(short) 0.25; P(short > 10%) 0.02 [E] |
+| 2027 ceilings, facility GW | HBM at plan specs 53 (48-58); with an 8-high shift 59 (53-65); CoWoS 61 (54-67); plan 50 [E] |
+| Price | $15/GB in 2026 to $31.5/GB in 2027; HBM revenue $64B to $208B; about $80B more spend from price alone [E] |
+| Who pays | HBM cost per facility GW: Rubin $1.1B to $2.3B (+4% on IT cost); custom ASICs $1.9B to $4.4B (+21%) [E] |
+| 2028 | supply 9.3 EB (8.5-10.1); GW cap 74 (65-84) with 12-high, 106 (90-125) with 8-high, against ~46 in the model [E] |
+
+The 0.48 EB that the 2026 bridge does not explain is about 17% of our count. If
+it sits in chips that Epoch does not list, 2026 chips were about 32 GW (30-34),
+not 28. The Nvidia FY27 revenue check (21 vs 17.6 GW) points the same way.
+
 ## Files
 
 | Path | What it is |
@@ -122,6 +144,9 @@ Facility GW = chip power x 1.9, the model's basis. Non-China vendors.
 | `supply/accelerators/build_2027.py` | 2027 plan by vendor and product (Monte Carlo), CoWoS wafers needed vs supply, HBM exabytes, Nvidia revenue check, 2028 capacity check |
 | `supply/accelerators/inputs/plans_2027.json` | Vendor plans, product mix, chip power, HBM per unit, packages per wafer, with sources and labels |
 | `supply/accelerators/out/` | epoch_rollup.json and plan_2027.json |
+| `supply/hbm/build_hbm.py` | HBM by maker (Monte Carlo): 2026 anchors and bridge, 2027 supply vs need on a shipment basis, responses (pro rata, 8-high, Nvidia first), GW ceilings vs CoWoS, GB per kW, price and cost per GW, 2028 caps |
+| `supply/hbm/inputs/hbm_inputs.json` | TrendForce and SemiAnalysis anchors, maker shares, wafers and bits per wafer, 8-high switch, prices, 2028 growth, each with its source and label |
+| `supply/hbm/out/hbm_balance.json` | Output of the HBM script |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -150,6 +175,8 @@ python3 -I supply/census_imports/arrivals_to_gw.py supply/census_imports/out/cen
 bash supply/accelerators/fetch_epoch_chips.sh data/epoch_chips
 python3 -I supply/accelerators/epoch_units.py data/epoch_chips supply/accelerators/inputs/epoch_fill_assumptions.json supply/accelerators/out/epoch_rollup.json
 python3 -I supply/accelerators/build_2027.py supply/accelerators/out/epoch_rollup.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/plan_2027.json
+# HBM by maker (supply chain, workstream 3)
+python3 -I supply/hbm/build_hbm.py supply/accelerators/out/plan_2027.json supply/hbm/inputs/hbm_inputs.json supply/hbm/out/hbm_balance.json
 python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json
 
 python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json

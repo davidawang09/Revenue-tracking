@@ -1,0 +1,121 @@
+{
+  "_about": "WS3 inputs: HBM supply by maker vs the HBM that the WS2 accelerator plan needs. Ranges are [low, mode, high] for triangular draws. EB = exabytes = 1e9 GB. Labels: F = fact from an opened page, F2 = fact seen only in a search summary, E = our estimate.",
+  "_sources": {
+    "tf_bits_2027": "https://www.trendforce.com/presscenter/news/20260804-13166.html",
+    "tf_wafer_bit_share": "https://www.trendforce.com/presscenter/news/20260602-13074.html",
+    "tf_asp_2027": "https://www.trendforce.com/presscenter/news/20260929-13255.html",
+    "tf_micron_wafers": "https://www.trendforce.com/news/2026/09/04/news-micron-reportedly-to-add-60k-hbm-wafersm-reaching-100k-by-year-end-to-narrow-gap-with-samsung-sk-hynix/",
+    "tf_samsung_wafers": "https://www.trendforce.com/news/2026/09/29/news-samsung-sees-hbm-taking-nearly-30-of-industry-dram-capacity-in-2027-up-from-20-currently/",
+    "tf_skh_m15x": "https://www.trendforce.com/news/2026/06/05/news-sk-hynix-reportedly-to-double-dram-capacity-to-1m-monthly-wafers-by-2030-speeds-yongin-expansion/",
+    "tf_hbm_bulletin_jun": "https://www.trendforce.com/research/download/RP260623IP3",
+    "tf_hbm_4q26": "https://www.trendforce.com/research/download/RP261105SQ3",
+    "tf_nvidia_two_thirds": "https://www.trendforce.com/news/2026/01/28/news-sk-hynix-reportedly-to-supply-about-two-thirds-of-nvidia-hbm4-samsung-targets-early-delivery/",
+    "tf_samsung_yield_80": "https://www.trendforce.com/news/2026/08/10/news-samsungs-hbm4-yield-reportedly-hits-80-as-race-to-supply-vera-rubin-heats-up-sk-hynix-labor-talks-add-a-twist/",
+    "tf_fubon_price": "https://www.trendforce.com/news/2026/08/13/news-samsung-sk-hynixs-hbm4-push-puts-hbm-general-memory-pricing-in-the-spotlight-for-2h-earnings/",
+    "tf_rubin_8hi": "https://www.trendforce.com/news/2026/10/27/news-nvidias-memory-shake-up-rubin-ultra-rethinks-12-hi-hbm4e-for-8-hi-hbm4-rubin-gpu-bandwidth-cut-13/",
+    "tf_tc_bonder_asmpt": "https://www.trendforce.com/news/2025/12/12/news-sk-hynix-reportedly-places-hbm4-tc-bonder-order-with-asmpt-as-hanmi-hanwha-patent-clash-heats-up/",
+    "tf_tc_bonder_hanmi": "https://www.trendforce.com/news/2026/06/09/news-sk-hynix-reportedly-places-44-2bn-won-tc-bonder-order-with-hanmi-accelerating-hbm4-ramp-up/",
+    "tf_micron_fabs": "https://www.trendforce.com/news/2026/05/27/news-inside-microns-1-trillion-market-cap-leap-a-global-fab-expansion-overview-across-the-u-s-and-asia/",
+    "tf_skh_pt7": "https://www.trendforce.com/news/2026/01/13/news-sk-hynix-to-build-cheongju-advanced-packaging-fab-boosting-hbm-output-by-2027/",
+    "tf_skh_hbm4e": "https://www.trendforce.com/news/2026/06/18/news-sk-hynix-ships-12-high-hbm4e-samples-boosts-bandwidth-to-16gbps-and-power-efficiency-by-over-20/",
+    "tom_micron_3x": "https://www.tomshardware.com/tech-industry/semiconductors/micron-says-the-silicon-gap-between-hbm-and-ddr5-is-widening-with-every-generation",
+    "tom_skh_q2": "https://www.tomshardware.com/tech-industry/sk-hynix-operating-profit-rises-557-percent",
+    "sa_4hi_2026_09_13": "https://newsletter.semianalysis.com/p/long-live-the-short-king-why-4-hi",
+    "sa_silicon_shortage_2026_03_12": "https://newsletter.semianalysis.com/p/the-great-ai-silicon-shortage",
+    "sa_cxmt_2026_06_23": "https://newsletter.semianalysis.com/p/chinas-cxmt-is-set-to-challenge-dram"
+  },
+
+  "anchors_2026": {
+    "_note": "Two independent ways to size 2026 HBM output of the three makers (SK hynix, Samsung, Micron).",
+    "sa_freed_gb_25pct_cut_million_gb": 27690,
+    "sa_freed_share_of_hbm_demand": [0.76, 0.78, 0.80],
+    "sa_freed_share_of_dram_demand": 0.07,
+    "_sa_note": "F (sa_silicon_shortage): a 25% consumer cut frees ~27,690 million Gb, ~7% of 2026 DRAM demand and 'nearly 80%' of 2026 HBM demand.",
+    "tf_hbm_share_of_dram_bits_2026": 0.09,
+    "tf_hbm_share_of_dram_bits_2027": 0.13,
+    "tf_hbm_share_of_dram_wafers_end": {"2025": 0.18, "2026": 0.22, "2027": 0.30},
+    "sa_dram_undersupply_2026": [0.06, 0.08, 0.09],
+    "_undersupply_note": "F (sa_cxmt): DRAM undersupplied by a high-single-digit % in 2026, widening to low-to-mid teens in 2027. Supply = demand x (1 - undersupply)."
+  },
+
+  "reconcile_2026": {
+    "_note": "E: bridge from the HBM inside 2026 accelerators (WS2 count, 2.89 EB) to what the makers shipped.",
+    "lead_years": [0.17, 0.25, 0.33],
+    "_lead_note": "HBM ships 2-4 months before the finished accelerator ships, so a year's HBM output feeds part of next year's growth.",
+    "assembly_loss": [0.04, 0.06, 0.09],
+    "_loss_note": "Stacks lost when a CoWoS/EMIB package fails final test.",
+    "china_and_other_eb": [0.03, 0.10, 0.20],
+    "_china_note": "H200-class exports to China plus Gaudi, FPGAs and network switches that carry HBM. Huawei uses CXMT or stockpiled HBM, so it is not in this supply.",
+    "inventory_build_eb": [0.0, 0.15, 0.35],
+    "_inventory_note": "Buyers bought ahead of the 2027 price reset (Nvidia purchase commitments reached $390B, mostly memory, per WS2 sources)."
+  },
+
+  "makers": {
+    "_note": "2026 bit share (F2 Counterpoint: Q1 SKH 58/Samsung 21/Micron 21; Q2 SKH 50/Samsung 33/Micron 18; F Samsung targets ~38% by end-2026). Wafers = average HBM (TSV) wafer starts per month, thousands. bpw = change in good bits per wafer 2027 vs 2026 (die size, node, yield, stack height).",
+    "SK hynix": {
+      "share_2026": [0.48, 0.52, 0.57],
+      "wafers_k_2026": [150, 165, 185],
+      "wafers_k_2027": [195, 220, 250],
+      "bpw_2027": [0.95, 1.05, 1.15],
+      "_why": "F: ~150k end-2025 and 150-200k in 2026 (ETNews via TrendForce); M15X 40k in 2H26 rising to ~80k in 2027; HBM4 on 1b (larger die), HBM4E on 1c from 2027; HBM4 delays in 2026 moved some capacity to DDR5/LPDDR5."
+    },
+    "Samsung": {
+      "share_2026": [0.25, 0.30, 0.35],
+      "wafers_k_2026": [150, 170, 185],
+      "wafers_k_2027": [220, 245, 260],
+      "bpw_2027": [1.05, 1.20, 1.35],
+      "_why": "F: ~150k/month with 75k on HBM4 (Sep 2026); ~180k average 2026 to ~250k in 2027 (+~40%); HBM4 yield <60% in Feb to ~80% in Aug; 1c DRAM base; targets doubling 2027 HBM shipments (TrendForce Jun bulletin)."
+    },
+    "Micron": {
+      "share_2026": null,
+      "wafers_k_2026": [60, 72, 85],
+      "wafers_k_2027": [100, 118, 140],
+      "bpw_2027": [0.92, 1.03, 1.15],
+      "_why": "F: 40-50k in 2025 to ~100k/month by end-2026; Singapore HBM packaging contributes from 2027; Idaho 1 wafers pulled to mid-2027; >75% of 2027 output already committed. Share = 1 - SK hynix - Samsung."
+    }
+  },
+
+  "check_tf_growth_2027": [0.50, 0.55, 0.60],
+
+  "need_2027": {
+    "_note": "E: shipment-basis need = accelerator content / (1 - loss) x lead factor + China/other + inventory change + recurring part of the 2026 residual.",
+    "vr300_hbm_gb_override": 192,
+    "_vr300_note": "F (sa_4hi, 2026-09-13): Rubin Ultra moves to 8-Hi, 192 GB per GPU vs 288 GB on Rubin. WS2 carried 384 GB.",
+    "content_growth_2028": [1.25, 1.40, 1.60],
+    "assembly_loss": [0.05, 0.07, 0.10],
+    "china_and_other_eb": [0.05, 0.12, 0.25],
+    "inventory_change_eb": [-0.10, 0.0, 0.15],
+    "residual_recur_share": [0.0, 0.5, 1.0],
+    "_residual_note": "Share of the unexplained 2026 gap that is real recurring demand (for example units our count misses). 0 = one-off, 1 = recurs in full."
+  },
+
+  "eight_hi": {
+    "_note": "Products on 12-Hi stacks in the 2027 plan that could move to 8-Hi (1/3 fewer DRAM dies per stack). B300 (HBM3E), Trainium3 (144 GB) and TPU v7 (already 8-Hi) are left out.",
+    "switchable_products": ["R200", "TPU 8t", "TPU 8i", "Trainium4", "MI450-series", "MTIA 400/500", "Maia 200/300", "OpenAI and other XPUs"],
+    "max_share_switched_2027": [0.25, 0.40, 0.60],
+    "_max_note": "F: 8-Hi HBM4 adoption expected to rise sharply from mid-2027 (ZDNet via TrendForce); 8-Hi is 'a priority option' (TrendForce). E: at most half the year's output can switch.",
+    "stack_yield_gain": [0.01, 0.025, 0.04],
+    "_yield_note": "E: 4 fewer bond steps per stack; SemiAnalysis example: 99% per layer gives 92% for 8 layers vs 87% for 12."
+  },
+
+  "prices": {
+    "_note": "Blended contract price, $ per GB. F: SK hynix HBM4 to Nvidia 'mid-$500s' then '>$600' per 36 GB stack (2026); Fubon: HBM4 $31-32/GB for Nvidia and $35-36/GB for other GPUs and ASICs, vs HBM3E $17-18/GB; TrendForce: 2027 blended ASP +121%. F2: TrendForce HBM4 >= $2.05/Gb in 2026 and $3.00-5.50/Gb in 2027; contract prices +70-140% in 2027.",
+    "blended_2026_usd_gb": [12, 15, 18],
+    "mult_2027": [1.70, 2.21, 2.40],
+    "nvidia_2027_usd_gb": [30, 31.5, 33],
+    "asic_2027_usd_gb": [34, 35.5, 38],
+    "it_cost_busd_per_facility_gw": {"Vera Rubin": [32, 33, 34], "Custom ASIC": [11, 12, 13]},
+    "_it_note": "From WS2/model inputs: all-in IT cost per facility GW at 2026 component prices."
+  },
+
+  "outlook_2028": {
+    "_note": "E: HBM bit supply growth in 2028 and HBM per facility kW, to test whether HBM caps 2028.",
+    "supply_growth_2028": [1.25, 1.40, 1.55],
+    "_supply_note": "F (sa_cxmt): DRAM wafer adds in 2028: Samsung +110k, SK hynix +90k, Micron +115k (CXMT +80k, China only). Big-3 HBM wafers ~570k end-2027 (TrendForce 30% x ~1.9M).",
+    "gb_per_kw_factor_12hi_kept": [0.90, 1.00, 1.10],
+    "gb_per_kw_factor_8hi_standard": [0.55, 0.70, 0.85],
+    "_kw_note": "8-Hi standard: Rubin Ultra at 192 GB on ~5.3 facility kW (36 GB/kW) vs R200 at 66 GB/kW; labs push 4-Hi for inference ASICs (sa_4hi).",
+    "content_share_of_supply": null,
+    "_content_share_note": "Computed from the 2027 balance (accelerator content / shipment-basis need)."
+  }
+}

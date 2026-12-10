@@ -1,0 +1,485 @@
+{
+ "basis": {
+  "draws": 20000,
+  "seed": 20261211,
+  "eb": "1e9 GB",
+  "ws2_plan": "supply/accelerators/out/plan_2027.json",
+  "vr300_spec_change_eb_removed_p50": 0.081
+ },
+ "anchors_2026": {
+  "sa_hbm_demand_eb_p10_p50_p90": [
+   4.37,
+   4.44,
+   4.5
+  ],
+  "dram_demand_eb_2026": 49.4,
+  "tf_hbm_supply_eb_p10_p50_p90": [
+   4.07,
+   4.11,
+   4.15
+  ],
+  "supply_2026_eb_p10_p50_p90": [
+   4.14,
+   4.27,
+   4.41
+  ],
+  "trade_ratio_wafer_per_bit_vs_dram_2026": 2.85,
+  "trade_ratio_wafer_per_bit_vs_dram_2027": 2.87
+ },
+ "bridge_2026": {
+  "inside_counted_accelerators_eb_p10_p50_p90": [
+   2.73,
+   2.89,
+   3.05
+  ],
+  "pipeline_and_assembly_loss_eb_p10_p50_p90": [
+   0.51,
+   0.62,
+   0.74
+  ],
+  "china_and_other_eb_p10_p50_p90": [
+   0.06,
+   0.11,
+   0.16
+  ],
+  "inventory_build_eb_p10_p50_p90": [
+   0.07,
+   0.16,
+   0.27
+  ],
+  "residual_eb_p10_p50_p90": [
+   0.24,
+   0.48,
+   0.73
+  ],
+  "residual_as_share_of_counted_p10_p50_p90": [
+   0.08,
+   0.17,
+   0.26
+  ],
+  "counted_share_of_shipments_p50": 0.677
+ },
+ "supply_2027": {
+  "by_maker": {
+   "SK hynix": {
+    "share_2026_p50": 0.523,
+    "eb_2026_p10_p50_p90": [
+     2.11,
+     2.23,
+     2.36
+    ],
+    "wafers_k_2026_p50": 166.0,
+    "wafers_k_2027_p50": 221.0,
+    "bits_per_wafer_change_p50": 1.05,
+    "bit_growth_p10_p50_p90": [
+     1.26,
+     1.4,
+     1.54
+    ],
+    "eb_2027_p10_p50_p90": [
+     2.78,
+     3.12,
+     3.49
+    ],
+    "share_2027_p50": 0.472
+   },
+   "Samsung": {
+    "share_2026_p50": 0.3,
+    "eb_2026_p10_p50_p90": [
+     1.16,
+     1.28,
+     1.41
+    ],
+    "wafers_k_2026_p50": 169.0,
+    "wafers_k_2027_p50": 242.0,
+    "bits_per_wafer_change_p50": 1.199,
+    "bit_growth_p10_p50_p90": [
+     1.56,
+     1.72,
+     1.9
+    ],
+    "eb_2027_p10_p50_p90": [
+     1.92,
+     2.2,
+     2.52
+    ],
+    "share_2027_p50": 0.333
+   },
+   "Micron": {
+    "share_2026_p50": 0.177,
+    "eb_2026_p10_p50_p90": [
+     0.6,
+     0.75,
+     0.91
+    ],
+    "wafers_k_2026_p50": 72.0,
+    "wafers_k_2027_p50": 119.0,
+    "bits_per_wafer_change_p50": 1.032,
+    "bit_growth_p10_p50_p90": [
+     1.48,
+     1.7,
+     1.95
+    ],
+    "eb_2027_p10_p50_p90": [
+     0.98,
+     1.28,
+     1.62
+    ],
+    "share_2027_p50": 0.193
+   }
+  },
+  "total_eb_p10_p50_p90": [
+   6.17,
+   6.63,
+   7.11
+  ],
+  "growth_p10_p50_p90": [
+   1.45,
+   1.55,
+   1.65
+  ],
+  "trendforce_check_growth": [
+   0.5,
+   0.55,
+   0.6
+  ],
+  "p_growth_within_trendforce_range": 0.486,
+  "implied_dram_bit_growth_from_tf_shares_p50": 0.074
+ },
+ "need_2027": {
+  "accelerator_content_eb_p10_p50_p90": [
+   4.49,
+   4.86,
+   5.23
+  ],
+  "shipment_basis_need_eb_p10_p50_p90": [
+   5.76,
+   6.27,
+   6.82
+  ],
+  "need_growth_vs_2026_shipments_p10_p50_p90": [
+   1.35,
+   1.47,
+   1.59
+  ],
+  "content_growth_vs_2026_count_p10_p50_p90": [
+   1.53,
+   1.68,
+   1.84
+  ]
+ },
+ "balance_2027": {
+  "gap_eb_p10_p50_p90": [
+   -1.03,
+   -0.35,
+   0.33
+  ],
+  "short_share_of_need_p10_p50_p90": [
+   -0.174,
+   -0.055,
+   0.05
+  ],
+  "p_short": 0.252,
+  "p_short_over_5pct": 0.099,
+  "p_short_over_10pct": 0.023,
+  "content_met_share_p10_p50_p90": [
+   0.945,
+   1.0,
+   1.0
+  ],
+  "shortfall_content_eb_p10_p50_p90": [
+   0.0,
+   0.0,
+   0.28
+  ]
+ },
+ "responses_2027_facility_gw": {
+  "plan_ws2_p10_p50_p90": [
+   45.82,
+   50.07,
+   54.34
+  ],
+  "keep_spec_pro_rata_p10_p50_p90": [
+   45.34,
+   49.39,
+   53.36
+  ],
+  "move_to_8hi_p10_p50_p90": [
+   45.79,
+   50.01,
+   54.21
+  ],
+  "nvidia_first_p10_p50_p90": [
+   45.5,
+   49.52,
+   53.49
+  ],
+  "switchable_share_of_content": 0.699,
+  "share_of_switchable_moved_to_8hi_p50_p90": [
+   0.0,
+   0.225
+  ],
+  "p_8hi_covers_gap": 0.965,
+  "non_nvidia_content_cut_share_if_nvidia_first_p50_p90": [
+   0.0,
+   0.102
+  ],
+  "model_v3_chip_global_2027": [
+   37.0,
+   44.0,
+   53.0
+  ]
+ },
+ "ceilings_2027_facility_gw": {
+  "plan_ws2_p10_p50_p90": [
+   45.82,
+   50.07,
+   54.34
+  ],
+  "hbm_at_plan_specs_p10_p50_p90": [
+   47.89,
+   53.1,
+   58.48
+  ],
+  "hbm_with_8hi_switch_p10_p50_p90": [
+   53.18,
+   59.12,
+   65.39
+  ],
+  "cowos_p10_p50_p90": [
+   54.18,
+   60.68,
+   67.2
+  ],
+  "p_hbm_ceiling_below_plan": 0.252,
+  "p_hbm_ceiling_below_cowos": 0.877,
+  "p_hbm_8hi_ceiling_below_cowos": 0.587,
+  "max_8hi_saving_share_of_content_p50": 0.101
+ },
+ "need_by_buyer_2027_eb_p50": {
+  "Nvidia": 2.226,
+  "Google": 1.216,
+  "Amazon": 0.517,
+  "Other ASICs": 0.498,
+  "AMD": 0.376
+ },
+ "intensity_and_cost": {
+  "by_product": [
+   {
+    "product": "R200",
+    "vendor": "Nvidia",
+    "units_m": 4.69,
+    "hbm_gb": 288,
+    "content_eb": 1.351,
+    "facility_gw": 18.75,
+    "gb_per_facility_kw": 72.0,
+    "switchable_to_8hi": true
+   },
+   {
+    "product": "B300",
+    "vendor": "Nvidia",
+    "units_m": 2.76,
+    "hbm_gb": 288,
+    "content_eb": 0.795,
+    "facility_gw": 7.21,
+    "gb_per_facility_kw": 110.2,
+    "switchable_to_8hi": false
+   },
+   {
+    "product": "TPU 8i",
+    "vendor": "Google",
+    "units_m": 2.02,
+    "hbm_gb": 288,
+    "content_eb": 0.582,
+    "facility_gw": 3.75,
+    "gb_per_facility_kw": 155.1,
+    "switchable_to_8hi": true
+   },
+   {
+    "product": "TPU 8t",
+    "vendor": "Google",
+    "units_m": 2.27,
+    "hbm_gb": 216,
+    "content_eb": 0.49,
+    "facility_gw": 4.65,
+    "gb_per_facility_kw": 105.4,
+    "switchable_to_8hi": true
+   },
+   {
+    "product": "Trainium3",
+    "vendor": "Amazon",
+    "units_m": 2.61,
+    "hbm_gb": 144,
+    "content_eb": 0.376,
+    "facility_gw": 3.57,
+    "gb_per_facility_kw": 105.3,
+    "switchable_to_8hi": false
+   },
+   {
+    "product": "MI450-series",
+    "vendor": "AMD",
+    "units_m": 0.73,
+    "hbm_gb": 432,
+    "content_eb": 0.315,
+    "facility_gw": 3.08,
+    "gb_per_facility_kw": 102.4,
+    "switchable_to_8hi": true
+   },
+   {
+    "product": "MTIA 400/500",
+    "vendor": "Other ASICs",
+    "units_m": 0.67,
+    "hbm_gb": 400,
+    "content_eb": 0.268,
+    "facility_gw": 1.81,
+    "gb_per_facility_kw": 148.1,
+    "switchable_to_8hi": true
+   },
+   {
+    "product": "TPU v7 (tail)",
+    "vendor": "Google",
+    "units_m": 0.75,
+    "hbm_gb": 192,
+    "content_eb": 0.144,
+    "facility_gw": 1.35,
+    "gb_per_facility_kw": 106.7,
+    "switchable_to_8hi": false
+   },
+   {
+    "product": "Trainium4",
+    "vendor": "Amazon",
+    "units_m": 0.49,
+    "hbm_gb": 288,
+    "content_eb": 0.141,
+    "facility_gw": 1.12,
+    "gb_per_facility_kw": 126.0,
+    "switchable_to_8hi": true
+   },
+   {
+    "product": "OpenAI and other XPUs",
+    "vendor": "Other ASICs",
+    "units_m": 0.58,
+    "hbm_gb": 216,
+    "content_eb": 0.125,
+    "facility_gw": 1.08,
+    "gb_per_facility_kw": 116.0,
+    "switchable_to_8hi": true
+   },
+   {
+    "product": "Maia 200/300",
+    "vendor": "Other ASICs",
+    "units_m": 0.42,
+    "hbm_gb": 250,
+    "content_eb": 0.105,
+    "facility_gw": 0.72,
+    "gb_per_facility_kw": 145.8,
+    "switchable_to_8hi": true
+   },
+   {
+    "product": "VR300 (Rubin Ultra)",
+    "vendor": "Nvidia",
+    "units_m": 0.42,
+    "hbm_gb": 192,
+    "content_eb": 0.081,
+    "facility_gw": 2.24,
+    "gb_per_facility_kw": 36.0,
+    "switchable_to_8hi": false,
+    "hbm_gb_ws2": 384
+   },
+   {
+    "product": "MI355X (tail)",
+    "vendor": "AMD",
+    "units_m": 0.21,
+    "hbm_gb": 288,
+    "content_eb": 0.06,
+    "facility_gw": 0.55,
+    "gb_per_facility_kw": 110.0,
+    "switchable_to_8hi": false
+   }
+  ],
+  "nvidia_gb_per_kw": 78.9,
+  "rubin_gb_per_kw": 72.0,
+  "custom_asic_gb_per_kw": 123.6,
+  "non_nvidia_gb_per_kw": 120.3,
+  "plan_avg_gb_per_kw_2027_p50": 97.1,
+  "avg_gb_per_kw_2026": 103.5,
+  "price_2026_usd_gb_p10_p50_p90": [
+   13.35,
+   15.01,
+   16.65
+  ],
+  "price_2027_usd_gb_p10_p50_p90": [
+   27.08,
+   31.51,
+   36.06
+  ],
+  "hbm_revenue_2026_busd_p10_p50_p90": [
+   57.0,
+   64.0,
+   71.0
+  ],
+  "hbm_revenue_2027_busd_p10_p50_p90": [
+   177.0,
+   208.0,
+   243.0
+  ],
+  "hbm_cost_per_facility_gw_2026_busd_p10_p50_p90": [
+   1.37,
+   1.55,
+   1.74
+  ],
+  "hbm_cost_per_facility_gw_2027_busd_p10_p50_p90": [
+   2.61,
+   3.06,
+   3.53
+  ],
+  "extra_2027_spend_from_price_busd_p10_p50_p90": [
+   62.0,
+   81.0,
+   98.0
+  ],
+  "rubin_hbm_cost_per_gw_2026_2027_busd_p50": [
+   1.08,
+   2.27
+  ],
+  "asic_hbm_cost_per_gw_2026_2027_busd_p50": [
+   1.86,
+   4.42
+  ],
+  "rubin_hbm_share_of_it_cost_2027_p50": 0.069,
+  "asic_hbm_share_of_it_cost_2027_p50": 0.369,
+  "asic_it_cost_rise_from_hbm_price_p50": 0.215,
+  "rubin_it_cost_rise_from_hbm_price_p50": 0.036
+ },
+ "check_2028": {
+  "supply_2028_eb_p10_p50_p90": [
+   8.45,
+   9.27,
+   10.13
+  ],
+  "gw_cap_if_12hi_kept_p10_p50_p90": [
+   65.29,
+   74.29,
+   84.08
+  ],
+  "gw_cap_if_8hi_standard_p10_p50_p90": [
+   90.41,
+   106.08,
+   124.93
+  ],
+  "packaging_capacity_gw_p10_p50_p90": [
+   74.6,
+   82.54,
+   91.11
+  ],
+  "vendor_plans_gw_low_high": [
+   76.4,
+   115.9
+  ],
+  "model_v3_chip_global_2028": [
+   34.4,
+   46.3,
+   62.6
+  ]
+ }
+}
