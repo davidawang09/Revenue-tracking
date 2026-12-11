@@ -423,6 +423,70 @@ generators, transformers and parts $30.3B (2021) to $49.3B (2025). The pool
 grows 5-7% a year in dollars while data-center need for MV gear grows 50%+ in
 2027, so data centers take share from other buyers.
 
+## What the electrician check adds (2026-12-11)
+
+Supply-chain workstream 9. Do electricians cap the power path that the gap
+model assumes? Need, per draw: electrician hours for the campuses that power on
+in a year = craft hours per facility MW (all trades, 11,000; 6,500-18,000) x
+electrician share (45%; 36-54%) x (1 - prefab)^(year - 2026) x MW, spread over
+the year of power-on (55%; 45-65%), the year before and the year before that
+(5%). On-site gas plants add 1,200 electrician hours per MW of nameplate (WS7
+blend). FTE = hours / 2,300. Supply: OEWS electricians at electrical
+contractors (548,159, May 2025, via the IEC) plus 10% self-employed, growing 3%
+a year (1.5-4.5%). Data-center sites can take at most 20% of that pool (15-28%)
+[S] before work slips; after a year that binds, that share rises by up to 6
+points (wages, overtime, travelers, prefab) [S]. We keep the draws where 2026
+does not bind (94%), because 2026 power-on came in. Inputs with sources in
+`supply/labor/inputs/labor_inputs.json`; state shares in
+`supply/labor/inputs/state_customers.json` (from
+`supply/labor/extract_state_customers.py` and EIA-861M); model
+`supply/labor/build_labor.py` (50,000 draws, seed 20261218); output
+`supply/labor/out/labor_balance.json`.
+
+| Result | 2026 | 2027 | 2028 |
+|---|---|---|---|
+| Electrician FTE on data-center sites (thousand) | 56.1 (32.7-91.1) | 79.9 (46.6-130.8) | 94.2 (54.5-154.5) |
+| of which at on-site gas plants | 3.7 | 8.2 | 11.9 |
+| Construction electricians, the pool (thousand) | 620 | 637 | 656 |
+| Need as a share of the pool | 9.1% (5.3-14.8%) | 12.6% (7.3-20.6%) | 14.4% (8.3-23.6%) |
+| Growth in need vs growth in the pool (thousand FTE) | +23.0 vs +18.0 | +23.5 vs +18.5 | +13.5 vs +19.1 |
+| P(need > cap), after the 2026 fit | - | 13.3% | 19.9% |
+| Power-on GW that slips in a year that binds, median (P10-P90) | - | 4.5 (0.9-10.0) | 6.4 (1.0-21.6) |
+
+Electrician hours per facility MW: 4,723 (2,724-7,674) in 2026 and 4,333 in
+2028; all trades 10,665 (6,405-16,790). Site checks (all trades, per MW):
+Stargate Abilene 12,000-17,500, Meta Hyperion 9,000-13,000, CSIS about 10,400,
+Apollo tracker 5,400-13,000, Microsoft Fairwater 4,500-27,000 (its 12.1 million
+hours do not name the MW). P(bind in 2027 or 2028) is 21.7%. By hours per MW:
+top third 46.5%, bottom third 2.9%. By pool growth: 0-2% a year 24.2%, 3.5-7%
+19.9%. At a fixed cap share of 15% / 20% / 25% / 30%: 27% / 13% / 6% / 3% in
+2027 and 41% / 22% / 11% / 5% in 2028.
+
+Census check (a floor, because C30 may miss part of the build): about $80B of
+data-center construction put in place in 2026 x 45% electrical x 30% field
+labor / ($125 an hour x 2,300 hours) = 36.9k FTE (22.9-57.4), against the
+model's 56.1k. If the 2026 FTE must be at most 1.0x / 1.5x / 2.0x the Census
+figure, P(bind) is 3.4% / 8.1% / 12.9%.
+
+Cost: electrician labor is $0.57M per MW (0.31-0.98), 5.0% of JLL's 2026
+shell-and-core cost ($11.3M/MW); a 30% pay premium adds $0.17M per MW; a
+quarter of delay costs $1.25-2.19M per MW. So builders outbid other work
+(housing, LNG, fabs, utility T&D).
+
+States (named campuses only, 28% of the model's 2027 power-on and 37% of 2028):
+need as a share of the state's electricians (OEWS x EIA-861M share of
+residential customers; Texas 66.7k against 71k reported), 2027 / 2028: NM 41% /
+56%, WI 19% / 22%, ND 21% / 0%, IA 19% / 1%, LA 14% / 18%, MS 14% / 15%, IN 10%
+/ 10%, TX 8% / 5%.
+
+Gap-model case (base unchanged, checked row by row): labor_binds takes the
+21.7% of draws where need passes the cap in 2027 or 2028 and cuts power-on
+(grid and on-site load) by the median loss in those draws (4.5% in 2027, 9.2%
+in 2028, 3% in 2029 after part of it comes back). P(chips bind) is 68% in 2027
+and 77% in 2028 (base 75% and 87%); gap -3.1 and -6.3 GW; cumulative gap by
+end-2028 -6.7 GW (base -12.1). The mean over all draws is 1.8% / 2.4% / 1.9%
+less power-on in 2027-2029. Not a cap; a slip risk at remote mega-sites.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -546,7 +610,7 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.2 (2026-12-11; v4.1 and v4.0 earlier): v3 power side; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, and (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json` |
+| `model/gap_model_v4.py` | Version 4.2 (2026-12-11; v4.1 and v4.0 earlier): v3 power side; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, and (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json` |
 | `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
 | `model/results/` | Model outputs (JSON) |
@@ -606,6 +670,11 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `supply/transformers/build_transformers.py` | Workstream 8 (Monte Carlo): data-center need for large power transformers, GSUs, HV breakers, MV unit substations, MV breakers and LV line-ups from the model's grid path, WS7 on-site nameplate and EIA-860M grid gas; US LPT supply with new plants and an EO 14421 cut; P(bind) after the 2026 fit; order-by dates; gap-model cases |
 | `supply/transformers/inputs/transformers_inputs.json` | Drivers, bill of materials per GW, LPT supply anchors (DOE, Wood Mackenzie), EO 14421 settings, the max data-center share, lead times by class, prices, supplier signals and US plant additions, each with its source and label |
 | `supply/transformers/out/transformers_balance.json` | Output of the transformers script; `gap_model_cases` feeds the hv_gear_binds case in `model/gap_model_v4.py` |
+| `supply/labor/extract_state_customers.py` | Workstream 9: EIA-861M residential electricity customers by state (latest month) to counts and shares |
+| `supply/labor/inputs/state_customers.json` | Output of the EIA-861M extract (September 2026): customers and shares by state, the proxy for each state's electricians |
+| `supply/labor/build_labor.py` | Workstream 9 (Monte Carlo): electrician FTE for data-center campuses and on-site gas plants from the model's power-on path, against construction electricians (OEWS at electrical contractors plus self-employed); P(bind) after the 2026 fit; slips and recovery; Census-dollar check; cost per MW; named campuses by state; gap-model cases |
+| `supply/labor/inputs/labor_inputs.json` | Drivers, hours per MW, site evidence (Abilene, Fairwater, Hyperion, CSIS, Apollo), the pool, the max share and flex, cost, the Census check and market signals, each with its source and label |
+| `supply/labor/out/labor_balance.json` | Output of the labor script; `gap_model_cases` feeds the labor_binds case in `model/gap_model_v4.py` |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -651,6 +720,10 @@ mkdir -p data/m3_ws8 && for s in vsp nop uop; do curl -sS -f -o data/m3_ws8/naic
 supply/census_imports/fetch_ft900.sh data/ft900_ws8 2212 2610
 python3 -I supply/transformers/extract_census.py data/m3_ws8 data/ft900_ws8 supply/transformers/inputs/census_extract.json
 python3 -I supply/transformers/build_transformers.py supply/transformers/inputs/transformers_inputs.json supply/transformers/out/transformers_balance.json
+# Electricians (workstream 9): reads the base total_on in model/results/gap_results_v4.json (the labor case does not change it),
+# the WS7 output and the site list, and feeds the gap model's labor_binds case; EIA-861M comes from gov/fetch_gov.sh
+python3 -I supply/labor/extract_state_customers.py data/gov/eia861m/sales_revenue.xlsx supply/labor/inputs/state_customers.json
+python3 -I supply/labor/build_labor.py supply/labor/inputs/labor_inputs.json supply/labor/out/labor_balance.json
 python3 -I model/gap_model_v4.py
 # Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
 python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json

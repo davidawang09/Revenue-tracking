@@ -1,0 +1,529 @@
+{
+ "_about": "WS9: electricians for the US AI data-center build, 2026-2028 (2026-12-11).",
+ "draws": 50000,
+ "seed": 20261218,
+ "fit_2026_kept_share": 0.94,
+ "electrician_hours_per_facility_mw": {
+  "_note": "p10/p50/p90 over the fitted draws. All-trade craft hours x electrician share; prefab lowers later cohorts.",
+  "craft_all_trades_2026": [
+   6405.0,
+   10665.0,
+   16790.0
+  ],
+  "electricians_2026": [
+   2724.0,
+   4723.0,
+   7674.0
+  ],
+  "electricians_2028": [
+   2488.0,
+   4333.0,
+   7073.0
+  ],
+  "electrician_fte_years_per_mw_2026": [
+   1.17,
+   2.04,
+   3.34
+  ]
+ },
+ "demand_fte": {
+  "2025": {
+   "total": [
+    18.8,
+    32.9,
+    54.1
+   ],
+   "campuses": [
+    17.4,
+    31.4,
+    52.6
+   ],
+   "onsite_plants": [
+    0.6,
+    1.3,
+    2.7
+   ],
+   "share_of_pool_pct": [
+    3.1,
+    5.5,
+    9.0
+   ],
+   "pool_thousand": [
+    576.0,
+    603.0,
+    620.0
+   ],
+   "cap_thousand": [
+    91.9,
+    122.2,
+    169.4
+   ]
+  },
+  "2026": {
+   "total": [
+    32.7,
+    56.1,
+    91.1
+   ],
+   "campuses": [
+    28.6,
+    51.6,
+    86.5
+   ],
+   "onsite_plants": [
+    1.8,
+    3.7,
+    8.0
+   ],
+   "share_of_pool_pct": [
+    5.3,
+    9.1,
+    14.8
+   ],
+   "pool_thousand": [
+    592.0,
+    620.0,
+    641.0
+   ],
+   "cap_thousand": [
+    94.6,
+    126.0,
+    174.4
+   ]
+  },
+  "2027": {
+   "total": [
+    46.6,
+    79.9,
+    130.8
+   ],
+   "campuses": [
+    37.7,
+    69.9,
+    120.0
+   ],
+   "onsite_plants": [
+    3.8,
+    8.2,
+    17.9
+   ],
+   "share_of_pool_pct": [
+    7.3,
+    12.6,
+    20.6
+   ],
+   "pool_thousand": [
+    606.0,
+    637.0,
+    665.0
+   ],
+   "cap_thousand": [
+    97.4,
+    129.8,
+    179.8
+   ]
+  },
+  "2028": {
+   "total": [
+    54.5,
+    94.2,
+    154.5
+   ],
+   "campuses": [
+    41.9,
+    79.0,
+    138.4
+   ],
+   "onsite_plants": [
+    5.3,
+    11.9,
+    27.0
+   ],
+   "share_of_pool_pct": [
+    8.3,
+    14.4,
+    23.6
+   ],
+   "pool_thousand": [
+    618.0,
+    656.0,
+    693.0
+   ],
+   "cap_thousand": [
+    100.1,
+    133.8,
+    185.5
+   ]
+  },
+  "_note": "Thousand electrician FTE working on US data-center campuses and on-site gas plants, before any slip; pool = construction electricians (OEWS at contractors + self-employed)."
+ },
+ "need_growth_thousand_fte": {
+  "2026": {
+   "change": [
+    13.3,
+    23.0,
+    38.0
+   ],
+   "pct_change": [
+    54.0,
+    71.0,
+    89.0
+   ],
+   "pool_change": [
+    8.9,
+    18.0,
+    27.0
+   ]
+  },
+  "2027": {
+   "change": [
+    12.2,
+    23.5,
+    41.9
+   ],
+   "pct_change": [
+    28.0,
+    43.0,
+    58.0
+   ],
+   "pool_change": [
+    9.0,
+    18.5,
+    28.2
+   ]
+  },
+  "2028": {
+   "change": [
+    3.6,
+    13.5,
+    29.5
+   ],
+   "pct_change": [
+    5.0,
+    18.0,
+    32.0
+   ],
+   "pool_change": [
+    9.2,
+    19.1,
+    29.5
+   ]
+  }
+ },
+ "balance": {
+  "_note": "Probabilities over the fitted draws. Slip = facility GW of power-on moved out of the year (before recovery); net = power-on change in the year after recovery of last year's slip.",
+  "p_bind": {
+   "2027": 0.133,
+   "2028": 0.199,
+   "2027_or_2028": 0.217
+  },
+  "slip_gw_if_binds": {
+   "2027": [
+    0.89,
+    4.53,
+    10.01
+   ],
+   "2028": [
+    0.99,
+    6.36,
+    21.64
+   ]
+  },
+  "net_power_on_change_gw_mean": {
+   "2027": -0.67,
+   "2028": -1.15,
+   "2029": -1.12
+  },
+  "net_power_on_change_gw_p10": {
+   "2027": -2.15,
+   "2028": -4.56,
+   "2029": -4.27
+  }
+ },
+ "gap_model_cases": {
+  "_note": "power_mult for gap model v4.2 (2026-2030), draws fitted on 2026. labor_binds: the world where data-center electrician hours pass the max share of the construction-electrician pool in 2027 or 2028 (probability below); power-on cut by the median share lost in those draws, with 2029 recovery. labor_mean: mean over all draws.",
+  "p_binds_2027_or_2028": 0.217,
+  "labor_binds": {
+   "power_mult": [
+    1.0,
+    0.955,
+    0.908,
+    0.97,
+    1.0
+   ]
+  },
+  "labor_mean": {
+   "power_mult": [
+    1.0,
+    0.982,
+    0.976,
+    0.981,
+    1.0
+   ]
+  }
+ },
+ "sensitivity_p_bind_at_fixed_max_share": {
+  "max_share_0.15": {
+   "kept_2026": 0.863,
+   "2027": 0.27,
+   "2028": 0.409
+  },
+  "max_share_0.20": {
+   "kept_2026": 0.961,
+   "2027": 0.127,
+   "2028": 0.216
+  },
+  "max_share_0.25": {
+   "kept_2026": 0.989,
+   "2027": 0.057,
+   "2028": 0.106
+  },
+  "max_share_0.30": {
+   "kept_2026": 0.997,
+   "2027": 0.025,
+   "2028": 0.052
+  }
+ },
+ "sensitivity_by_pool_growth": {
+  "growth_0_2pct": {
+   "share": 0.197,
+   "p_bind_2027_or_2028": 0.242
+  },
+  "growth_2_3.5pct": {
+   "share": 0.469,
+   "p_bind_2027_or_2028": 0.22
+  },
+  "growth_3.5_7pct": {
+   "share": 0.334,
+   "p_bind_2027_or_2028": 0.199
+  }
+ },
+ "sensitivity_by_hours_per_mw": {
+  "top_third": 0.465,
+  "bottom_third": 0.029
+ },
+ "census_check_2026": {
+  "_note": "Cross-check of 2026 FTE from Census dollars: put-in-place $ x electrical share x field-labor share of electrical work / (loaded cost per hour x hours per FTE). Floor, since C30 may miss part of the build.",
+  "fte_thousand": [
+   22.9,
+   36.9,
+   57.4
+  ],
+  "model_fte_thousand": [
+   32.7,
+   56.1,
+   91.1
+  ],
+  "p_bind_if_2026_fte_at_most_census_x": {
+   "census_x1.0": {
+    "kept": 0.214,
+    "p_bind_2027_or_2028": 0.034
+   },
+   "census_x1.5": {
+    "kept": 0.488,
+    "p_bind_2027_or_2028": 0.081
+   },
+   "census_x2.0": {
+    "kept": 0.701,
+    "p_bind_2027_or_2028": 0.129
+   }
+  }
+ },
+ "cost": {
+  "_note": "E. Electrician labor per facility MW (2027 cohort) at a loaded hourly cost; share of JLL's 2026 shell and core cost; extra cost of a 30% data-center pay premium. Compare: one quarter of delay on ~$20-25M of IT per MW at a 25-35% annual carry (depreciation plus cost of capital) is ~$1.3-2.2M per MW.",
+  "electrician_labor_musd_per_mw": [
+   0.31,
+   0.57,
+   0.98
+  ],
+  "share_of_shell_core_pct": [
+   2.8,
+   5.0,
+   8.6
+  ],
+  "premium_30pct_musd_per_mw": [
+   0.09,
+   0.17,
+   0.29
+  ],
+  "quarter_delay_cost_musd_per_mw": [
+   1.25,
+   1.69,
+   2.19
+  ]
+ },
+ "hot_spots": {
+  "_note": "Named campuses only (Epoch site list, power-on adds by year; 2029 = half of 2028-2030 adds), at median parameters. State electricians = OEWS May 2025 (749,545) x the state's share of US residential electricity customers (EIA-861M) [E]; check: Texas 66.7k vs 71k reported. Named sites cover only part of the national build, so state shares are lower bounds.",
+  "named_site_share_of_model_power_on": {
+   "2027": 0.28,
+   "2028": 0.37
+  },
+  "texas_check": {
+   "est": 66710,
+   "reported": 71000
+  },
+  "states": [
+   {
+    "state": "NM",
+    "sites": 2,
+    "adds_mw_2027": 0,
+    "adds_mw_2028": 2576,
+    "named_site_fte_2027": 1968,
+    "named_site_fte_2028": 2706,
+    "state_electricians_est": 4790,
+    "share_2027_pct": 41.1,
+    "share_2028_pct": 56.5
+   },
+   {
+    "state": "WI",
+    "sites": 2,
+    "adds_mw_2027": 443,
+    "adds_mw_2028": 3130,
+    "named_site_fte_2027": 2876,
+    "named_site_fte_2028": 3288,
+    "state_electricians_est": 14938,
+    "share_2027_pct": 19.3,
+    "share_2028_pct": 22.0
+   },
+   {
+    "state": "ND",
+    "sites": 1,
+    "adds_mw_2027": 406,
+    "adds_mw_2028": 0,
+    "named_site_fte_2027": 444,
+    "named_site_fte_2028": 0,
+    "state_electricians_est": 2076,
+    "share_2027_pct": 21.4,
+    "share_2028_pct": 0.0
+   },
+   {
+    "state": "IA",
+    "sites": 4,
+    "adds_mw_2027": 1309,
+    "adds_mw_2028": 0,
+    "named_site_fte_2027": 1440,
+    "named_site_fte_2028": 64,
+    "state_electricians_est": 7660,
+    "share_2027_pct": 18.8,
+    "share_2028_pct": 0.8
+   },
+   {
+    "state": "LA",
+    "sites": 2,
+    "adds_mw_2027": 330,
+    "adds_mw_2028": 1508,
+    "named_site_fte_2027": 1572,
+    "named_site_fte_2028": 2053,
+    "state_electricians_est": 11213,
+    "share_2027_pct": 14.0,
+    "share_2028_pct": 18.3
+   },
+   {
+    "state": "MS",
+    "sites": 2,
+    "adds_mw_2027": 205,
+    "adds_mw_2028": 1008,
+    "named_site_fte_2027": 995,
+    "named_site_fte_2028": 1059,
+    "state_electricians_est": 6986,
+    "share_2027_pct": 14.2,
+    "share_2028_pct": 15.2
+   },
+   {
+    "state": "IN",
+    "sites": 3,
+    "adds_mw_2027": 414,
+    "adds_mw_2028": 1480,
+    "named_site_fte_2027": 1584,
+    "named_site_fte_2028": 1555,
+    "state_electricians_est": 15695,
+    "share_2027_pct": 10.1,
+    "share_2028_pct": 9.9
+   },
+   {
+    "state": "TX",
+    "sites": 15,
+    "adds_mw_2027": 3041,
+    "adds_mw_2028": 2972,
+    "named_site_fte_2027": 5607,
+    "named_site_fte_2028": 3195,
+    "state_electricians_est": 66710,
+    "share_2027_pct": 8.4,
+    "share_2028_pct": 4.8
+   },
+   {
+    "state": "NE",
+    "sites": 4,
+    "adds_mw_2027": 169,
+    "adds_mw_2028": 190,
+    "named_site_fte_2027": 330,
+    "named_site_fte_2028": 200,
+    "state_electricians_est": 4827,
+    "share_2027_pct": 6.8,
+    "share_2028_pct": 4.1
+   },
+   {
+    "state": "MI",
+    "sites": 1,
+    "adds_mw_2027": 0,
+    "adds_mw_2028": 1383,
+    "named_site_fte_2027": 1057,
+    "named_site_fte_2028": 1453,
+    "state_electricians_est": 23513,
+    "share_2027_pct": 4.5,
+    "share_2028_pct": 6.2
+   },
+   {
+    "state": "OH",
+    "sites": 7,
+    "adds_mw_2027": 1020,
+    "adds_mw_2028": 550,
+    "named_site_fte_2027": 1536,
+    "named_site_fte_2028": 578,
+    "state_electricians_est": 26451,
+    "share_2027_pct": 5.8,
+    "share_2028_pct": 2.2
+   },
+   {
+    "state": "TN",
+    "sites": 3,
+    "adds_mw_2027": 715,
+    "adds_mw_2028": 0,
+    "named_site_fte_2027": 782,
+    "named_site_fte_2028": 0,
+    "state_electricians_est": 16273,
+    "share_2027_pct": 4.8,
+    "share_2028_pct": 0.0
+   },
+   {
+    "state": "VA",
+    "sites": 7,
+    "adds_mw_2027": 217,
+    "adds_mw_2028": 369,
+    "named_site_fte_2027": 519,
+    "named_site_fte_2028": 388,
+    "state_electricians_est": 19188,
+    "share_2027_pct": 2.7,
+    "share_2028_pct": 2.0
+   },
+   {
+    "state": "AL",
+    "sites": 2,
+    "adds_mw_2027": 266,
+    "adds_mw_2028": 0,
+    "named_site_fte_2027": 291,
+    "named_site_fte_2028": 0,
+    "state_electricians_est": 12622,
+    "share_2027_pct": 2.3,
+    "share_2028_pct": 0.0
+   }
+  ]
+ },
+ "median_parameters": {
+  "craft": 10664.979,
+  "s_e": 0.448,
+  "prefab": 0.04,
+  "H": 2303.871,
+  "w0": 0.55
+ }
+}

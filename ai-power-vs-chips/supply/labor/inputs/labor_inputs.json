@@ -1,0 +1,298 @@
+{
+ "_about": "WS9 inputs: electricians and construction labor for the US AI data-center build, 2026-2028 (2026-12-11). Labels: F = fact from a page we opened; F, secondary = fact from a press summary or a search result we could not open (bls.gov, csis.org, agc.org and most news hosts are outside this session's network allowlist); E = our estimate; S = speculation. Ranges are [p50, p10, p90].",
+ "seed": 20261218,
+ "draws": 50000,
+ "drivers": {
+  "_note": "Facility GW switched on per year (grid + on-site load) = gap model v4.2 base total_on (model/results/gap_results_v4.json, read by the script). On-site nameplate energized = WS7 blend (supply/turbines/out/turbines_balance.json) for 2026-2028. 2025 and the later years are E.",
+  "completions_2025_gw": [
+   11.0,
+   8.0,
+   14.0
+  ],
+  "btm_nameplate_gw": {
+   "2025": [
+    1.5,
+    1.0,
+    2.0
+   ],
+   "2029": [
+    26.0,
+    14.0,
+    40.0
+   ]
+  },
+  "year_to_year_correlation": 0.8,
+  "_labels": "completions_2025_gw: E (EIA-861M commercial sales grew ~5.9-7.0 average GW a year to Sep 2026, ~8-10 GW of facility capacity at a 0.7-0.8 load factor, plus ramping campuses). btm 2025: E. btm 2029: E (same as WS8)."
+ },
+ "labor_per_mw": {
+  "_note": "All-trade craft hours per MW of facility power, for one campus from site work to power-on, then the electrician share. One draw per Monte Carlo path.",
+  "craft_hours_per_mw_all_trades": [
+   11000,
+   6500,
+   18000
+  ],
+  "electrician_share_of_craft_hours": [
+   0.45,
+   0.36,
+   0.54
+  ],
+  "prefab_decline_per_year_from_2026": [
+   0.04,
+   0.0,
+   0.08
+  ],
+  "hours_per_fte_year": [
+   2300,
+   2100,
+   2550
+  ],
+  "timing_share_in_power_on_year": [
+   0.55,
+   0.45,
+   0.65
+  ],
+  "timing_share_two_years_before": 0.05,
+  "plant_electrician_hours_per_mw_nameplate": [
+   1200,
+   600,
+   2500
+  ],
+  "plant_timing_share_in_energize_year": 0.6,
+  "_labels": "All E. craft hours: triangulated from the site evidence below (Abilene ~12-17k, Microsoft Wisconsin 4.5-27k depending on the MW covered, Meta Hyperion ~11k, CSIS ~10k, Apollo peaks 1.7-4.1 workers per MW). Electrician share: ABC's chief executive says electrical work is about half of all labor on data-center jobs; IBEW says 45-70% of the budget goes to the electrical subcontractor (cost, not hours). Prefab: skid-mounted power blocks, e-houses and busway move hours to factories. Hours per FTE: 50-60 hour weeks are common on these sites. Timing: electrical work is back-loaded (fit-out and commissioning). Plant hours: gas engine and turbine farms with switchgear and controls."
+ },
+ "site_evidence": [
+  {
+   "site": "OpenAI Stargate Abilene (Crusoe), TX",
+   "mw": 1200,
+   "facts": "More than 5,600 construction workers on site every day (Crusoe blog); 8,000+ construction jobs (Crusoe community page); 7,000 electricians, construction pros and skilled tradespeople credited (Crusoe post, per W.Media); 2,785 crew on site in late July 2025 (ENR). Work from mid-2024 to 2026.",
+   "label": "F, secondary",
+   "derived_hours_per_mw": [
+    12000,
+    17500
+   ],
+   "derived_label": "E: average 3,000-4,000 on site for ~2 years at ~2,500 hours each / 1,200 MW",
+   "urls": [
+    "https://www.crusoe.ai/blog/an-inside-look-at-the-abilene-ai-data-center",
+    "https://www.crusoe.ai/about/communities/abilene",
+    "https://w.media/crusoe-tops-off-final-ai-data-center-in-abilene-texas/",
+    "https://www.enr.com/articles/61133-project-team-pushes-limits-on-abilene-data-center-job"
+   ]
+  },
+  {
+   "site": "Microsoft Fairwater, Mount Pleasant, WI",
+   "mw": "442 (end-2026) to 2,715 (end-2028), Epoch site list",
+   "facts": "Approximately 12.1 million work hours and more than 2,960 jobs at peak for the new datacenters (Oct 2025 fact sheet; the April 2024 version said 3.4 million hours and 833 at peak). More than 3,000 construction workers at daily peak; nearly 10,000 construction workers over roughly two years for the first facility, finished June 2026.",
+   "label": "F, secondary",
+   "derived_hours_per_mw": [
+    4500,
+    27000
+   ],
+   "derived_label": "E: 12.1M hours over 442-2,715 MW; the fact sheet does not say which MW the hours cover",
+   "urls": [
+    "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Wisconsin.pdf",
+    "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
+    "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/"
+   ]
+  },
+  {
+   "site": "Meta Hyperion, Richland Parish, LA",
+   "mw": "~2,000 first phase; 5 GW plan",
+   "facts": "3,700 construction workers to date and a peak of 5,000 expected by June 2026 (Meta, Dec 2025); 7,500 at peak for the expanded campus.",
+   "label": "F, secondary",
+   "derived_hours_per_mw": [
+    9000,
+    13000
+   ],
+   "derived_label": "E: 2.5 peak workers per MW x 0.6 average-to-peak x ~3 years x 2,400 hours",
+   "urls": [
+    "https://about.fb.com/news/2025/12/metas-richland-parish-data-center-supports-louisiana-economy-875-million-in-contracts/",
+    "https://news.constructconnect.com/meta-expands-louisiana-data-center-to-5gw-lifts-richland-parish-investment-above-50-billion"
+   ]
+  },
+  {
+   "site": "CSIS model (all AI data centers)",
+   "facts": "Craft-hour coefficients of about 5 person-years per MW of new capacity; 140,000 more electricians, HVAC pipefitters, heavy-equipment operators, welders and laborers needed by 2030; apprenticeships must grow 50%.",
+   "label": "F, secondary",
+   "derived_hours_per_mw": [
+    10400,
+    10400
+   ],
+   "derived_label": "E: 5 x 2,080 hours",
+   "urls": [
+    "https://www.csis.org/analysis/genais-human-infrastructure-challenge-can-united-states-meet-skilled-trade-labor-demand"
+   ]
+  },
+  {
+   "site": "Apollo Technical campus tracker",
+   "facts": "Median peak of about 4.1 construction workers per MW for campuses under 1.5 GW; about 1.7 per MW for larger phased campuses (Meta El Paso ~4, Stargate Abilene ~5.3).",
+   "label": "F, secondary",
+   "derived_hours_per_mw": [
+    5400,
+    13000
+   ],
+   "derived_label": "E: peak x 0.6 x ~2.2 years x 2,400 hours",
+   "urls": [
+    "https://www.apollotechnical.com/data-center-workforce-report/"
+   ]
+  },
+  {
+   "site": "Conventional 40 MW build (opinion piece)",
+   "facts": "400-500 electricians on site for months for a 40 MW project built the conventional way.",
+   "label": "F, secondary",
+   "derived_hours_per_mw": [
+    15000,
+    25000
+   ],
+   "derived_label": "E: electrician hours only; small sites and stick-built work sit at the top of the range",
+   "urls": [
+    "https://www.datacenterdynamics.com/en/opinions/the-ai-buildout-has-hit-a-labor-wall/"
+   ]
+  }
+ ],
+ "supply": {
+  "_note": "The pool is electricians who work in construction: wage-and-salary electricians at electrical contractors (OEWS) plus self-employed electricians.",
+  "oews_electricians_2025": 749545,
+  "oews_electricians_at_electrical_contractors_2025": 548159,
+  "ep_electrician_jobs_2025": 821000,
+  "self_employed_uplift": [
+   0.1,
+   0.05,
+   0.13
+  ],
+  "pool_growth_per_year": [
+   0.03,
+   0.015,
+   0.045
+  ],
+  "dc_max_share_of_pool": [
+   0.2,
+   0.15,
+   0.28
+  ],
+  "_labels": "OEWS May 2025 counts: F, secondary (IEC study deck citing BLS OEWS: 548,159 in NAICS 238210 = 73.1% of 749,545; 238210 grew 7.5% in 2023-2025 vs 4.8% for all electricians). EP 821,000 jobs in 2025 incl. self-employed: F, secondary (BLS OOH). Self-employed uplift: E (821k - 749.5k = ~71k, mostly in construction, ~13% of the contractor count). Growth: E (QCEW electrical-contractor jobs +3.6% y/y in 2026-Q1; nonresidential specialty trades +2.8% y/y to Nov 2026; BLS projects electricians +9% over 2025-35). Max data-center share: S (no hard data; see sensitivity). Flex after a year that binds: S (overtime, travelers, entrants from other trades and faster prefab raise the share data-center sites can take, by this many points for each year that bound).",
+  "flex_after_bind_year": [
+   0.03,
+   0.0,
+   0.06
+  ]
+ },
+ "cost": {
+  "loaded_cost_per_electrician_hour_usd": [
+   125,
+   100,
+   160
+  ],
+  "shell_core_cost_per_mw_musd_2026": 11.3,
+  "_labels": "Loaded cost: E (journeyman wage $35-60/h, fringe ~30%, per diem $100-210/day, overtime, contractor markup). Shell and core cost: F (JLL 2026 Global Data Center Outlook, global average forecast for 2026, +6%; excludes the tech fit-out of up to $25M/MW)."
+ },
+ "state_mapping_for_sites_without_state": {
+  "OpenAI Stargate New Mexico": "NM",
+  "OpenAI Stargate Michigan": "MI",
+  "OpenAI Stargate Wisconsin": "WI",
+  "OpenAI Stargate Milam": "TX",
+  "Amazon Ridgeland": "MS",
+  "Amazon Madison Mega Site": "MS",
+  "AWS New Albany": "OH",
+  "Google Storey County": "NV",
+  "Anthropic Barber Lake": "TX",
+  "Google Papillion": "NE",
+  "Google Mesa": "AZ",
+  "Meta Kuna": "ID",
+  "Google Kansas City East": "MO",
+  "Stream Phoenix": "AZ",
+  "Microsoft-Nebius New Jersey": "NJ",
+  "_label": "E: from the site names and public siting (Saline Township MI, Port Washington WI, Dona Ana County NM, Milam County TX, Madison County MS, Colorado City TX)."
+ },
+ "texas_check": {
+  "electricians": 71000,
+  "label": "F (Texas Tribune via Tom's Hardware, federal labor data)",
+  "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/exploding-ai-data-center-build-outs-delay-texas-housing-projects-data-centers-high-demand-for-electricians-prices-out-contractors-homes-now-take-two-months-longer-to-complete"
+ },
+ "market_signals": [
+  {
+   "item": "Census C30 private data-center construction put in place",
+   "value": "$105.2B SAAR in Oct 2026 (preliminary) vs $54.3B in Oct 2025; mean of monthly SAAR $49.7B in 2025 and $74.5B in Jan-Oct 2026",
+   "label": "F",
+   "source": "gov/out/census_dc.json (Census privsatime.xlsx)"
+  },
+  {
+   "item": "JLL North America, mid-2026",
+   "value": "66 GW under construction, 95% pre-committed; Texas 26 GW existing and under construction; frontier markets 77% of capacity under development; 28 GW owner-occupied under construction",
+   "label": "F",
+   "url": "https://www.jll.com/en-us/newsroom/data-center-demand-exceeds-expectations-in-h1-2026"
+  },
+  {
+   "item": "JLL construction cost",
+   "value": "Shell and core $10.7M/MW in 2025, $11.3M/MW forecast for 2026 (+6%); 7% CAGR 2020-2025; 'limited availability of skilled trades'",
+   "label": "F",
+   "url": "https://www.jll.com/en-us/insights/market-outlook/data-center-outlook"
+  },
+  {
+   "item": "DOE 2026 USEER",
+   "value": "22% of construction employers in transmission, distribution and storage name electricians/construction workers as the hardest occupation to hire; electricians earn a 13% premium in T&D and generation; NCCER: ~41% of the construction workforce expected to retire by 2031; data centers compete with energy employers for electricians",
+   "label": "F",
+   "url": "https://www.energy.gov/documents/2026-useer-national-report"
+  },
+  {
+   "item": "AGC/NCCER 2026 workforce survey (Sep 3, 2026)",
+   "value": "28% of firms did data-center work in the past 12 months; of those, 58% say it raised competition for skilled workers, 49% wage pressure, 36% harder to fill openings, 30% higher turnover; 42% of all firms report project delays from worker shortages",
+   "label": "F, secondary",
+   "url": "https://www.agc.org/news/2026/09/03/construction-workforce-shortages-remain-acute-despite-soft-market-conditions-data-centers-strain"
+  },
+  {
+   "item": "AGC 2026 outlook (Jan 2026)",
+   "value": "82% of firms have trouble filling hourly craft jobs; ~33% affected by immigration enforcement in the past six months; 65% expect the data-center market to grow",
+   "label": "F",
+   "url": "https://www.utilitydive.com/news/labor-tariffs-collide-with-data-center-boom/810004/"
+  },
+  {
+   "item": "BLS jobs report, Nov 2026 (via AGC)",
+   "value": "Construction +8,000 in Nov; nonresidential specialty trades +80,600 (+2.8%) y/y; residential specialty trades about -35,300 y/y; construction unemployment 3.2%; specialty-trade hourly earnings about +5.4% y/y (unconfirmed)",
+   "label": "F, secondary",
+   "url": "https://www.agc.org/news/2026/12/04/contractors-add-8000-jobs-november-industry-unemployment-rate-falls-record-november-low-32-politics"
+  },
+  {
+   "item": "JOLTS construction openings",
+   "value": "259,000 in Oct 2026 (rate 3.0%), down from 310,000 in Sep, +32% y/y",
+   "label": "F, secondary",
+   "url": "https://eyeonhousing.org/2026/12/construction-job-openings-higher-than-a-year-ago/"
+  },
+  {
+   "item": "Apprentices",
+   "value": "132,022 electrician apprentices in DOL's Winter 2026 quarterly data; IEC ~22,000; Google-funded etA goal of 100,000 electrical workers trained and 30,000 new apprentices by 2030",
+   "label": "F, secondary",
+   "url": "https://www.publicpower.org/periodical/article/google-unveils-support-effort-train-100000-electrical-workers-and-30000-new-apprentices"
+  },
+  {
+   "item": "Pay",
+   "value": "Abilene contractor pays $20/h vs data centers up to $35/h plus overtime; homes take up to two months longer; data-center jobs pay ~32% more than other construction (Skillit); per diem $100-210 a day",
+   "label": "F, secondary",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/exploding-ai-data-center-build-outs-delay-texas-housing-projects-data-centers-high-demand-for-electricians-prices-out-contractors-homes-now-take-two-months-longer-to-complete"
+  },
+  {
+   "item": "Contractor backlogs",
+   "value": "EMCOR RPOs $18.57B at Sep 30, 2026 (+$5.96B y/y), network and communications (mainly data centers) $8.74B, more than double; Comfort Systems backlog $17.8B (+90% y/y), technology 59% of 9M revenue",
+   "label": "F, secondary",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000105634/000010563426000130/eme-20260930.htm"
+  }
+ ],
+ "census_check": {
+  "_note": "Cross-check of 2026 FTE from Census dollars: put-in-place $ x electrical share x field-labor share of electrical work / (loaded cost per hour x hours per FTE).",
+  "vip_2026_busd": [
+   80.0,
+   77.0,
+   84.0
+  ],
+  "electrical_share_of_vip": [
+   0.45,
+   0.35,
+   0.55
+  ],
+  "field_labor_share_of_electrical": [
+   0.3,
+   0.22,
+   0.4
+  ],
+  "_labels": "VIP 2026: E (Jan-Oct mean of SAAR $74.5B, Oct $105.2B; full year ~$80B). Shares: E (IBEW: 45-70% of the budget to the electrical subcontractor; equipment is most of the rest of that contract). C30 may miss part of the build, so this check is a floor."
+ }
+}

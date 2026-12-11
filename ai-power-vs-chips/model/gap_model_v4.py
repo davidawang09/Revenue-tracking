@@ -1,4 +1,7 @@
-"""WS8 case (2026-12-11, base unchanged): hv_gear_binds = grid adds cut in the world where data-center need for large
+"""WS9 case (2026-12-11, base unchanged): labor_binds = power-on (grid and on-site load) cut in the world where
+data-center electrician hours pass the max share of construction electricians (supply/labor/build_labor.py; ~22% of
+runs, ~8% if the 2026 hours must agree with Census construction dollars); slips recover in part in 2029.
+WS8 case (2026-12-11, base unchanged): hv_gear_binds = grid adds cut in the world where data-center need for large
 power transformers passes the max share of US supply (supply/transformers/build_transformers.py; ~17% of runs).
 WS7 cases (2026-12-11, base unchanged): onsite_ws7 = new US on-site nameplate from supply/turbines/build_turbines.py
 (maker output x US data-center share with a delivery-to-power lag calibrated on 2026, blended 50/50 with named projects);
@@ -177,6 +180,8 @@ trk_np = [tuple(x) for x in BASE["btm_np"]]
 trk_np[1], trk_np[2] = tuple(TB["onsite_tracker_pace"]["2027"]), tuple(TB["onsite_tracker_pace"]["2028"])
 # 10) WS8 case: large power transformers bind (grid adds only); grid_mult from the transformer balance
 TX = json.load(open(os.path.join(HERE, "..", "supply", "transformers", "out", "transformers_balance.json")))["gap_model_cases"]
+# 11) WS9 case: electricians bind (grid and on-site load); power_mult from the labor balance
+LB = json.load(open(os.path.join(HERE, "..", "supply", "labor", "out", "labor_balance.json")))["gap_model_cases"]
 scen = {
     "sa_precut_chips": variant(growth=g_pre, chip28=None),
     "texas_freeze": variant(power_mult=[1, 1, 0.85, 1.05, 1]),
@@ -200,10 +205,12 @@ scen = {
     "onsite_tracker_pace": variant(btm_np=trk_np),
     # 10) WS8 (supply/transformers): HV transformers bind in 2027 or 2028 (~17% of runs); grid power-on cut 2.5% / 8.6%
     "hv_gear_binds": variant(grid_mult=TX["hv_gear_binds"]["grid_mult"]),
+    # 11) WS9 (supply/labor): electricians bind in 2027 or 2028 (~22% of runs); power-on cut 4.5% / 9.2%, 2029 -3%
+    "labor_binds": variant(power_mult=LB["labor_binds"]["power_mult"]),
 }
 for name, p in scen.items():
     rows = summarize(simulate(p))
-    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind") + (("btm_load", "total_on") if name.startswith("onsite_") else ()) + (("grid",) if name.startswith("hv_gear") else ())
+    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind") + (("btm_load", "total_on") if name.startswith("onsite_") else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ())
     out["scenarios"][name] = [{k: r[k] for k in keys} for r in rows]
 
 # point checks against published numbers (deterministic, at model medians)
