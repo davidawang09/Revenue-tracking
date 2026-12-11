@@ -1,0 +1,379 @@
+{
+ "_about": "WS10 (2026-12-11): the series that move a number in the doc, with their next release dates and the levels that would change our view. build_trackers.py fills 'latest' from the repo outputs where it can; the rest is entered here with a label. Dates: F = set by the agency or company (page opened), F2 = from search results, E = our estimate from past timing.",
+ "as_of": "2026-12-11",
+ "calendar_end": "2027-03-12",
+ "groups": {
+  "chips": "Chips and money",
+  "power": "Power",
+  "build": "Construction and labor"
+ },
+ "trackers": [
+  {
+   "id": "ft900",
+   "group": "chips",
+   "row": "Census FT-900: server and part imports",
+   "name": "US imports of computers and parts, net of exports (Census FT-900)",
+   "frequency": "monthly",
+   "url": "https://www.census.gov/foreign-trade/Press-Release/ft900_index.html",
+   "latest_from": "ft900",
+   "releases": [
+    {
+     "date": "2027-01-07",
+     "covers": "November 2026",
+     "label": "F"
+    },
+    {
+     "date": "2027-02-04",
+     "covers": "December 2026",
+     "label": "F"
+    },
+    {
+     "date": "2027-03-09",
+     "covers": "January 2027",
+     "label": "F"
+    }
+   ],
+   "toward_power": "2027 net imports average above about $107B a month (about 33 GW a year at 2027 prices), the 32.8 GW of usable power in model v4.2: chips stop binding",
+   "toward_chips": "Net imports stay near October's $85.6B a month (about 25 GW a year at 2027 prices), under the 28.1 GW of 2027 US chips in model v4.2, which needs about $94B a month",
+   "feeds": "WS1; chip_us",
+   "label": "F; GW conversion E",
+   "threshold_note": "[E] GW a year = 12 x (net imports - $14.5B non-AI baseline) x 0.8 accelerator share / $27B per facility GW (2027 central; supply/census_imports/inputs/arrivals_assumptions.json)"
+  },
+  {
+   "id": "tsmc_rev",
+   "group": "chips",
+   "row": "TSMC monthly revenue",
+   "name": "TSMC monthly revenue",
+   "frequency": "monthly, by the 10th",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000870/tsm-revenue20261210.htm",
+   "latest_text": "November 2026: NT$561.9B, -4.3% m/m, +63.5% y/y; January-November NT$5,047.5B, +45.3%",
+   "latest_label": "F2",
+   "releases": [
+    {
+     "date": "2027-01-10",
+     "covers": "December 2026",
+     "label": "E"
+    },
+    {
+     "date": "2027-02-10",
+     "covers": "January 2027",
+     "label": "E"
+    },
+    {
+     "date": "2027-03-10",
+     "covers": "February 2027",
+     "label": "E"
+    }
+   ],
+   "toward_power": "Growth stays above about 50% y/y into 2027: N3 and CoWoS ramp at or above our ceilings",
+   "toward_chips": "Growth falls below about 30% y/y: buyers' budgets bite before the fabs do [S]",
+   "feeds": "WS2, WS4b",
+   "label": "F2; thresholds S"
+  },
+  {
+   "id": "micron_tsmc",
+   "group": "chips",
+   "row": "Micron and TSMC quarterly results",
+   "name": "Micron fiscal Q1 2027 (HBM); TSMC Q4 2026 and its 2027 capex",
+   "frequency": "quarterly",
+   "url": "https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026",
+   "latest_text": "HBM: 6.6 EB of 2027 supply against 6.3 EB of need in our count (WS3); TSMC N3 and substrates cap 2027 near 46 GW (WS4, WS4b)",
+   "latest_label": "E",
+   "releases": [
+    {
+     "date": "2026-12-17",
+     "covers": "Micron fiscal Q1 2027",
+     "label": "F2"
+    },
+    {
+     "date": "2027-01-14",
+     "covers": "TSMC Q4 2026 and 2027 guide",
+     "label": "E"
+    }
+   ],
+   "toward_power": "Micron lifts 2027 HBM bit growth, or TSMC lifts 2027 CoWoS and N3 capacity above our inputs",
+   "toward_chips": "HBM4 qualification slips, or TSMC holds 2027 capex flat",
+   "feeds": "WS3, WS4, WS4b; chip ceilings",
+   "label": "F2; E"
+  },
+  {
+   "id": "hyperscalers",
+   "group": "chips",
+   "row": "Hyperscaler results: 2027 capex guides",
+   "name": "Microsoft, Meta, Alphabet and Amazon Q4 2026 results: 2027 capex guides",
+   "frequency": "quarterly",
+   "url": "https://www.cmcmarkets.com/en/optox/magnificent-7-earnings-part-2-massive-ai-capex",
+   "latest_text": "Our 2027 capex for the four: about $1,055B (roughly $910-1,225B); 2026 guides about $735B",
+   "latest_label": "E",
+   "releases": [
+    {
+     "date": "2027-01-28",
+     "covers": "Microsoft and Meta Q4 2026",
+     "label": "E"
+    },
+    {
+     "date": "2027-02-04",
+     "covers": "Alphabet and Amazon Q4 2026",
+     "label": "E"
+    }
+   ],
+   "toward_power": "The four guide above about $1,150B for 2027: the money ceiling (about 43 GW in 2027) rises",
+   "toward_chips": "The four guide below about $950B: chips bind harder in 2027-2028",
+   "feeds": "WS4c; money ceiling in model v4.2",
+   "label": "E"
+  },
+  {
+   "id": "nvidia",
+   "group": "chips",
+   "row": "Nvidia results and FY2028 outlook",
+   "name": "Nvidia Q4 FY2027 results and FY2028 outlook",
+   "frequency": "quarterly",
+   "url": "https://investor.nvidia.com/",
+   "latest_text": "FY2028 outlook about $693B of data-center revenue against about $576B that buyers fund in our count",
+   "latest_label": "F2; E",
+   "releases": [
+    {
+     "date": "2027-02-24",
+     "covers": "Q4 FY2027",
+     "label": "E"
+    }
+   ],
+   "toward_power": "Nvidia holds the outlook and names the buyers that fund it",
+   "toward_chips": "The outlook moves toward about $576B",
+   "feeds": "WS4c",
+   "label": "E"
+  },
+  {
+   "id": "grid_rules",
+   "group": "power",
+   "row": "Grid rules: Texas PUC, ERCOT, PJM, DOE",
+   "name": "Texas PUC draft large-load contract; ERCOT data-center RFI report; PJM 2029/30 capacity auction; DOE rules under EO 14421",
+   "frequency": "events",
+   "url": "https://www.ercot.com/files/docs/2026/11/05/Community-Impact-RFI-PUC-Update.pdf",
+   "latest_text": "ERCOT RFI (preliminary, 5 November): 433 of 465 loads answered, about 177 GW requested, 166 GW from loads of 75 MW and more, 33 projects above 1 GW (36% of the GW), West Texas 73 GW. PJM 2028/29 cleared at the $325/MW-day cap, 6,831 MW short; the 2029/30 auction opened 9 December",
+   "latest_label": "F",
+   "releases": [
+    {
+     "date": "2026-12-14",
+     "covers": "Texas PUC: comments due on the draft large-load contract",
+     "label": "F2"
+    },
+    {
+     "date": "2026-12-17",
+     "covers": "ERCOT RFI report at the PUC open meeting (target was 10 December)",
+     "label": "F2"
+    },
+    {
+     "date": "2026-12-22",
+     "covers": "PJM 2029/30 auction results (window closes 15 December)",
+     "label": "E"
+    },
+    {
+     "date": "2026-12-24",
+     "covers": "DOE rules under EO 14421 (120 days from 26 August)",
+     "label": "F"
+    }
+   ],
+   "toward_power": "PJM clears at the cap with a larger shortfall; Texas freezes new hookups or on-site gas permits; DOE blocks imports broadly",
+   "toward_chips": "PJM draws more than about 2 GW of new supply; ERCOT restarts batch studies; DOE exempts units already on order",
+   "feeds": "Grid path; cases tx_freeze, ercot_pause, hv_gear_binds",
+   "label": "F; F2; E"
+  },
+  {
+   "id": "eia860m",
+   "group": "power",
+   "row": "EIA-860M and Electric Power Monthly",
+   "name": "EIA-860M generator inventory; Electric Power Monthly (state sales by sector)",
+   "frequency": "monthly",
+   "url": "https://www.eia.gov/electricity/data/eia860m/",
+   "latest_from": "eia860m",
+   "releases": [
+    {
+     "date": "2026-12-23",
+     "covers": "November 2026 inventory; October 2026 sales",
+     "label": "F"
+    },
+    {
+     "date": "2027-01-26",
+     "covers": "December 2026 inventory; November 2026 sales",
+     "label": "E"
+    },
+    {
+     "date": "2027-02-24",
+     "covers": "January 2027 inventory; December 2026 sales",
+     "label": "E"
+    }
+   ],
+   "toward_power": "Commercial load from meters keeps growing by less than about 7 GW a year into mid-2027; 2027 gas plants slip into 2028",
+   "toward_chips": "Meter growth passes about 10 GW a year, so the energized-but-idle capacity fills (our base holds); more 2027 gas moves to 'under construction'",
+   "feeds": "Gov ledger; WS7; power_at_gov_pace",
+   "label": "F; thresholds E"
+  },
+  {
+   "id": "steo",
+   "group": "power",
+   "row": "EIA Short-Term Energy Outlook",
+   "name": "EIA Short-Term Energy Outlook: commercial electricity sales",
+   "frequency": "monthly",
+   "url": "https://www.eia.gov/outlooks/steo/",
+   "latest_from": "steo",
+   "releases": [
+    {
+     "date": "2027-01-12",
+     "covers": "January 2027 STEO",
+     "label": "F"
+    },
+    {
+     "date": "2027-02-09",
+     "covers": "February 2027 STEO",
+     "label": "F"
+    },
+    {
+     "date": "2027-03-09",
+     "covers": "March 2027 STEO",
+     "label": "F"
+    }
+   ],
+   "toward_power": "EIA keeps 2027 commercial growth near +4 GW (power at the government pace, 30% weight)",
+   "toward_chips": "EIA lifts 2027 commercial growth toward +8 GW, closer to the grid operators",
+   "feeds": "power_at_gov_pace; weighted view",
+   "label": "F"
+  },
+  {
+   "id": "m3",
+   "group": "power",
+   "row": "Census M3: electrical-gear backlog",
+   "name": "Census M3 full report: electrical equipment (NAICS 3353) orders and backlog",
+   "frequency": "monthly",
+   "url": "https://www.census.gov/manufacturing/m3/index.html",
+   "latest_from": "m3",
+   "releases": [
+    {
+     "date": "2027-01-07",
+     "covers": "November 2026",
+     "label": "F"
+    },
+    {
+     "date": "2027-02-03",
+     "covers": "December 2026",
+     "label": "F"
+    },
+    {
+     "date": "2027-03-04",
+     "covers": "January 2027",
+     "label": "F"
+    }
+   ],
+   "toward_power": "Backlog above about 6.5 months of shipments: the squeeze spreads",
+   "toward_chips": "Backlog below about 5 months",
+   "feeds": "WS8; hv_gear_binds",
+   "label": "F; thresholds E"
+  },
+  {
+   "id": "gev",
+   "group": "power",
+   "row": "GE Vernova orders (turbines, grid gear)",
+   "name": "GE Vernova Q4 2026 orders: gas turbines and electrification",
+   "frequency": "quarterly",
+   "url": "https://www.gevernova.com/investors",
+   "latest_text": "Makers deliver 8.9 / 15.4 / 19.5 GW of on-site nameplate to US data-center sites in 2026-2028 in our count (WS7)",
+   "latest_label": "E",
+   "releases": [
+    {
+     "date": "2027-01-28",
+     "covers": "Q4 2026",
+     "label": "E"
+    }
+   ],
+   "toward_power": "Slot reservations for 2028 fill and prices rise again; aeroderivative deliveries slip",
+   "toward_chips": "New capacity (aeroderivatives, engines) arrives on time",
+   "feeds": "WS7, WS8; onsite_ws7",
+   "label": "E"
+  },
+  {
+   "id": "c30",
+   "group": "build",
+   "row": "Census C30: data-center construction",
+   "name": "Census C30: private data-center construction put in place",
+   "frequency": "monthly",
+   "url": "https://www.census.gov/construction/c30/data/index.html",
+   "latest_from": "c30",
+   "releases": [
+    {
+     "date": "2027-01-04",
+     "covers": "November 2026",
+     "label": "F"
+    },
+    {
+     "date": "2027-02-01",
+     "covers": "December 2026",
+     "label": "F"
+    },
+    {
+     "date": "2027-03-01",
+     "covers": "January 2027",
+     "label": "F"
+    }
+   ],
+   "toward_power": "Spending flattens or falls for three months: 2028 power-on is at risk",
+   "toward_chips": "Spending keeps rising above about $100B a year; above about $120B our electrician need rises too",
+   "feeds": "Gov ledger; WS9",
+   "label": "F; thresholds E"
+  },
+  {
+   "id": "bls",
+   "group": "build",
+   "row": "BLS jobs report and JOLTS",
+   "name": "BLS Employment Situation (nonresidential specialty trades, pay) and JOLTS (construction openings)",
+   "frequency": "monthly",
+   "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "latest_from": "bls",
+   "releases": [
+    {
+     "date": "2027-01-05",
+     "covers": "JOLTS, November 2026",
+     "label": "E"
+    },
+    {
+     "date": "2027-01-08",
+     "covers": "Jobs report, December 2026",
+     "label": "F2"
+    },
+    {
+     "date": "2027-02-02",
+     "covers": "JOLTS, December 2026",
+     "label": "E"
+    },
+    {
+     "date": "2027-02-05",
+     "covers": "Jobs report, January 2027",
+     "label": "F2"
+    },
+    {
+     "date": "2027-03-05",
+     "covers": "Jobs report, February 2027",
+     "label": "E"
+    }
+   ],
+   "toward_power": "Specialty-trade pay growth above about 6% a year, or openings above about 300,000",
+   "toward_chips": "Jobs keep growing about 3% a year with pay growth below about 5%",
+   "feeds": "WS9; labor_binds",
+   "label": "F2; thresholds E"
+  },
+  {
+   "id": "openrouter",
+   "group": "chips",
+   "row": null,
+   "name": "OpenRouter paid tokens and spend",
+   "frequency": "weekly",
+   "url": "https://openrouter.ai/rankings",
+   "latest_text": "Paid spend paused in October-November 2026 after rising 8.4x in a year; paid tokens rose 52x",
+   "latest_label": "F",
+   "releases": [],
+   "toward_power": "Paid spend about quadruples by late March 2027, as after the pauses of late 2024 and late 2025: more money for chips",
+   "toward_chips": "Spend stays flat into 2027: money, not fabs, sets the pace",
+   "feeds": "Demand check",
+   "label": "F; E"
+  }
+ ]
+}

@@ -487,6 +487,49 @@ and 77% in 2028 (base 75% and 87%); gap -3.1 and -6.3 GW; cumulative gap by
 end-2028 -6.7 GW (base -12.1). The mean over all draws is 1.8% / 2.4% / 1.9%
 less power-on in 2027-2029. Not a cap; a slip risk at remote mega-sites.
 
+## What the monthly trackers add (2026-12-11)
+
+Supply-chain workstream 10. Thirteen series that move a number in the doc, each
+with its latest value, its next release date and the level that would move the
+weighted view toward power binding or toward chips binding. Inputs and dates,
+each with a label, in `supply/trackers/inputs/trackers_inputs.json`; script
+`supply/trackers/build_trackers.py`; outputs `supply/trackers/out/trackers.json`
+(chart rows, a 33-release calendar from 11 December 2026 to 12 March 2027, and
+the tracker values) and `supply/trackers/out/trackers_table.md` (the doc
+table). The script takes latest values from the repo outputs where we have
+them (FT-900 from WS1, EIA-860M gas from WS7, EIA-861M meters, the STEO, M3 from
+WS8, C30, BLS from WS9), so a re-run after each data pull refreshes the table.
+Date labels: F = set by the agency or company on a page we opened (Census, EIA,
+DOE, PJM); F2 = set, but seen only in search results (Micron, the BLS jobs
+report, the ERCOT report, the Texas PUC comment date); E = our estimate from
+past timing.
+
+- First window, 14-24 December: Texas PUC comments on the draft large-load
+  contract (14th, F2); ERCOT's data-center RFI report at the PUC, and Micron
+  fiscal Q1 (17th, F2); PJM 2029/30 auction results (about the 22nd, E; the
+  auction opened on 9 December); EIA-860M and the Electric Power Monthly (23rd,
+  F); DOE rules under EO 14421 (due the 24th, F).
+- FT-900, October 2026: net imports $85.6B, +162% y/y, = 29.7 GW a year at 2026
+  $/GW but 25.3 GW (16.1-34.6) at 2027 $/GW, when Rubin racks cost more per GW.
+  Model v4.2 has 28.1 GW of 2027 US chips, which needs about $94B a month; about
+  $107B a month (33 GW a year) would fill the 32.8 GW of usable power. GW a year
+  = 12 x (net imports - $14.5B non-AI baseline) x 0.8 accelerator share / $27B
+  per facility GW (2027, central).
+- Meters (EIA-861M): US commercial load +7.0 GW in the 12 months to September
+  2026 (+5.9 GW the year before), raw. The December STEO has +4.1 GW for 2027
+  with normal weather, so the weather-adjusted pace is likely under the 7 GW
+  line.
+- ERCOT data-center RFI (preliminary, 5 November): 433 of 465 loads answered,
+  about 177 GW; 166 GW from loads of 75 MW or more; 33 projects above 1 GW hold
+  36%; West 73 GW, South 49, North 45, Houston 10; 169 facilities ask for power
+  before 2028 and 260 from 2028.
+- Rule: a monthly series changes a model input only after two releases past its
+  line; an event (PJM, ERCOT, DOE, capex guides, Nvidia's outlook) triggers a
+  re-run of the workstream and the gap model in the same week.
+
+No model number changes in WS10. The doc's WS1 paragraph now compares the
+import pace at 2027 prices with model v4.2.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -675,6 +718,10 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `supply/labor/build_labor.py` | Workstream 9 (Monte Carlo): electrician FTE for data-center campuses and on-site gas plants from the model's power-on path, against construction electricians (OEWS at electrical contractors plus self-employed); P(bind) after the 2026 fit; slips and recovery; Census-dollar check; cost per MW; named campuses by state; gap-model cases |
 | `supply/labor/inputs/labor_inputs.json` | Drivers, hours per MW, site evidence (Abilene, Fairwater, Hyperion, CSIS, Apollo), the pool, the max share and flex, cost, the Census check and market signals, each with its source and label |
 | `supply/labor/out/labor_balance.json` | Output of the labor script; `gap_model_cases` feeds the labor_binds case in `model/gap_model_v4.py` |
+| `supply/trackers/build_trackers.py` | Workstream 10: monthly trackers. Latest values from the repo outputs (WS1, WS7, WS8, WS9, EIA-861M, STEO, C30) or from the inputs; next release dates and the lines that would move the view; writes the release calendar and the doc table |
+| `supply/trackers/inputs/trackers_inputs.json` | The 13 trackers: name, chart row, how often, source URL, release dates with labels (F, F2, E), the lines toward power or chips binding, and what each feeds |
+| `supply/trackers/out/trackers.json` | Output of the tracker script: chart rows, the 33-release calendar (2026-12-11 to 2027-03-12) and the tracker values |
+| `supply/trackers/out/trackers_table.md` | Output of the tracker script: the tracker table in the doc |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -731,6 +778,8 @@ python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.json mod
 # Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
 python3 -I supply/substrates/run_sensitivity.py
 python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json
+# Monthly trackers (workstream 10): reads the WS1, WS7, WS8 (M3), WS9 and government outputs above, so run it last
+python3 -I supply/trackers/build_trackers.py supply/trackers/inputs/trackers_inputs.json supply/trackers/out
 
 python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json
 ```
