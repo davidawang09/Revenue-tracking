@@ -3,8 +3,10 @@
 2026: the WS2 count (Epoch units), plus half the gap to a units-consistent Nvidia revenue check, plus the
       share of the WS3 HBM residual that may sit in chips Epoch did not count.
 2027: the WS2 vendor plan by vendor x an execution factor by vendor x a rare demand shock, capped by the
-      WS3 HBM ceiling (part of the 8-high lever used), the WS2 CoWoS ceiling and the WS4 substrate and
-      T-glass ceiling (2026 output x growth of AI-grade substrate supply / change in substrate load per GW).
+      WS3 HBM ceiling (part of the 8-high lever used), the WS2 CoWoS ceiling, the WS4 substrate and
+      T-glass ceiling (2026 output x growth of AI-grade substrate supply / change in substrate load per GW)
+      and (v4.1, 2026-12-11) the WS4b TSMC N3/N2 logic ceiling (supply/logic_wafers/build_logic.py).
+2028 capacity: the lower of the 2028 substrate and logic ceilings (used by the capacity scenarios only).
 Writes model/results/chip_inputs_v4.json: (p50, p10, p90) triples that gap_model_v4.py reads.
 
 Usage: python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json \
@@ -113,12 +115,27 @@ tg28 = tri(s["tglass_growth_2028"])
 load28 = tri(s["load_per_gw_2028"])
 sub_cap28 = sub_cap * np.minimum(sap28, tg28) / load28
 
-chip27 = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap])
-chip27_no_sub = np.minimum.reduce([purchases, hbm_cap, cowos_cap])
-plan_capped = np.minimum.reduce([plan_tot, hbm_cap, cowos_cap, sub_cap])
-plan_no_sub = np.minimum.reduce([plan_tot, hbm_cap, cowos_cap])
+# ---------------- TSMC N3/N2 front-end logic (WS4b, v4.1) ----------------
+lg = P["logic"]
+rl = lg["rho_with_plan"]
+zl = rl * z0 + math.sqrt(1 - rl**2) * rng.standard_normal(N)
+logic_cap = two_piece(zl, *lg["ceiling_2027"])
+r28 = lg["rho_2027_2028"]
+zl28 = r28 * zl + math.sqrt(1 - r28**2) * rng.standard_normal(N)
+logic_cap28 = two_piece(zl28, *lg["ceiling_2028"])
+cap28 = np.minimum(sub_cap28, logic_cap28)
 
-binding = np.select([chip27 == purchases, chip27 == sub_cap, chip27 == hbm_cap], ["purchases", "substrates", "hbm"], "cowos")
+chip27 = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap, logic_cap])
+chip27_no_logic = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap])
+chip27_no_sub = np.minimum.reduce([purchases, hbm_cap, cowos_cap, logic_cap])
+chip27_no_sub_no_logic = np.minimum.reduce([purchases, hbm_cap, cowos_cap])
+plan_capped = np.minimum.reduce([plan_tot, hbm_cap, cowos_cap, sub_cap, logic_cap])
+plan_no_sub = np.minimum.reduce([plan_tot, hbm_cap, cowos_cap, logic_cap])
+plan_no_sub_no_logic = np.minimum.reduce([plan_tot, hbm_cap, cowos_cap])
+
+binding = np.select([chip27 == purchases, chip27 == sub_cap, chip27 == logic_cap, chip27 == hbm_cap],
+                    ["purchases", "substrates", "logic", "hbm"], "cowos")
+phys = np.minimum.reduce([hbm_cap, cowos_cap, sub_cap, logic_cap])
 out = {
     "basis": {"draws": N, "seed": P["seed"], "unit": "global facility GW of new accelerators (chip TDP x 1.9)",
               "inputs": inp_path, "plan": plan_path, "hbm": hbm_path},
@@ -145,16 +162,34 @@ out = {
         "p_substrate_below_purchases": round(float((sub_cap < purchases).mean()), 3),
         "p_substrate_below_plan": round(float((sub_cap < plan_tot).mean()), 3),
         "p_substrate_below_hbm_ceiling": round(float((sub_cap < hbm_cap).mean()), 3),
+        "logic_ceiling_gw_p10_p50_p90": pct(logic_cap),
+        "p_logic_below_purchases": round(float((logic_cap < purchases).mean()), 3),
+        "p_logic_below_plan": round(float((logic_cap < plan_tot).mean()), 3),
+        "p_logic_below_substrates": round(float((logic_cap < sub_cap).mean()), 3),
+        "lowest_physical_ceiling_gw_p10_p50_p90": pct(phys),
+        "p_physical_below_purchases": round(float((phys < purchases).mean()), 3),
+        "chip27_without_logic_cap_p10_p50_p90": pct(chip27_no_logic),
         "chip27_without_substrate_cap_p10_p50_p90": pct(chip27_no_sub),
-        "share_binding": {b: round(float((binding == b).mean()), 3) for b in ("purchases", "substrates", "hbm", "cowos")},
+        "chip27_without_substrate_or_logic_cap_p10_p50_p90": pct(chip27_no_sub_no_logic),
+        "share_binding": {b: round(float((binding == b).mean()), 3) for b in ("purchases", "substrates", "logic", "hbm", "cowos")},
         "by_vendor": by_vendor,
     },
     "substrate_2028": {
         "ceiling_gw_p10_p50_p90": pct(sub_cap28),
         "basis": "2027 substrate ceiling x min(substrate, T-glass growth in 2028) / change in load per GW",
     },
+    "logic_2028": {
+        "ceiling_gw_p10_p50_p90": pct(logic_cap28),
+        "basis": "WS4b: AI N3 + N2 starts for 2028 shipments x facility kW per wafer (2027 mix, x change in 2028) + Blackwell on 4nm",
+    },
+    "capacity_2028": {
+        "ceiling_gw_p10_p50_p90": pct(cap28),
+        "p_logic_tighter": round(float((logic_cap28 < sub_cap28).mean()), 3),
+        "basis": "lower of the 2028 substrate and logic ceilings, per draw",
+    },
     "chip27_plan_capped": triple(plan_capped),
     "chip27_plan_without_substrate_cap": triple(plan_no_sub),
+    "chip27_plan_without_substrate_or_logic_cap": triple(plan_no_sub_no_logic),
     "growth": {y: P["growth"][y] for y in ("2028", "2029", "2030")},
 }
 with open(out_path, "w") as f:
@@ -163,5 +198,7 @@ print("chip26 (p50, p10, p90):", out["chip26"], out["chip26_parts"])
 print("chip27 (p50, p10, p90):", out["chip27"])
 for kk, vv in out["chip27_parts"].items():
     print(" ", kk, vv)
-print("chip27 at full plan, capped:", out["chip27_plan_capped"], "| without substrate cap:", out["chip27_plan_without_substrate_cap"])
-print("substrate ceiling 2028:", out["substrate_2028"]["ceiling_gw_p10_p50_p90"])
+print("chip27 at full plan, capped:", out["chip27_plan_capped"], "| without substrate cap:", out["chip27_plan_without_substrate_cap"],
+      "| without substrate or logic cap:", out["chip27_plan_without_substrate_or_logic_cap"])
+print("substrate ceiling 2028:", out["substrate_2028"]["ceiling_gw_p10_p50_p90"], "| logic 2028:", out["logic_2028"]["ceiling_gw_p10_p50_p90"],
+      "| capacity 2028:", out["capacity_2028"])

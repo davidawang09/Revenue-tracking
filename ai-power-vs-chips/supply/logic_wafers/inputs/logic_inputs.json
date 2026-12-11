@@ -1,0 +1,529 @@
+{
+  "_about": "WS4b inputs: TSMC N3 and N2 logic wafers for AI, 2025-2028, and the logic wafers each accelerator needs. Ranges are [low, mode, high] for triangular draws. Labels: F = fact from an opened page, Fs = fact from a search summary or reported second-hand, E = our estimate. Wafer counts are 300 mm wafer starts.",
+  "draws": 50000,
+  "seed": 20261211,
+  "_sources": {
+    "tf_n3_aug3": "TrendForce 2026-08-03 citing Economic Daily News (opened): N3 starts near 150k/month in 1H26, 180k by early 4Q26; N2 50-60k/month in 1H26, over 80k by early 4Q26, near 100k by end-2026; three more N3 fabs (Taiwan, Arizona, Japan); N5 tools converted to N3; N2 capacity CAGR 70% 2026-2028. https://www.trendforce.com/news/2026/08/03/news-tsmc-3nm-monthly-wafer-starts-to-hit-180k-by-early-4q26-on-strong-demand-2-3-months-ahead-of-expectations",
+    "tf_n3n2_sep14": "TrendForce 2026-09-14 citing Economic Daily News (search summary): N3 from over 180k/month at end-2026 to 210k by mid-2027 (+16%); N2 from about 90k to 110k (+22%); CoWoS 130k/month end-2026 to 260k end-2028. https://www.trendforce.com/news/2026-09-14/news-tsmc-reportedly-targets-22-2nm-16-3nm-capacity-boost-by-mid-2027-cowos-to-double-by-2028/",
+    "tf_tsmc3q26": "TrendForce 2026-10-16, brokers after TSMC 3Q26 results (opened): N2 capacity to 'more than double in 2027'; four new N3 fabs planned; N2 8% of 3Q26 revenue. https://www.trendforce.com/news/2026/10/16/news-after-tsmcs-3q26-earnings-key-brokerage-takeaways-as-2028-capex-forecasts-reach-us105b/",
+    "dqi_n3_tight": "DQIndia (search summary): new N3 fab in Tainan in volume 1H27; Arizona fab 2 N3 volume 2H27; Kumamoto 2028; Tainan N3 output 170-180k in 4Q26 and over 200k by end-2027. https://www.dqindia.com/esdm/tsmc-n3-tightens-on-ai-demand-arizona-second-fab-3nm-volume-production-in-2h27-kumamoto-in-2028-11745505",
+    "sa_silicon": "SemiAnalysis, The Great AI Silicon Shortage, 2026 (opened, free part): AI (accelerators, host CPUs, networking) just under 60% of N3 output in 2026 and 86% in 2027; 437k smartphone N3 wafers in 2026; 5% of them = ~0.1M Rubin or ~0.3M TPU v7, 25% = ~0.7M Rubin or ~1.5M TPU v7; effective N3 utilization over 100% in 2H26; TSMC cannot add enough N3 for two years; Vera CPU all N3P; NVLink 6, Tomahawk 6, Spectrum 6 and 200G optical DSPs on N3; MI400 AID and MID on N3, XCD on N2; front-end now the dominant bottleneck. https://newsletter.semianalysis.com/p/the-great-ai-silicon-shortage",
+    "tf_rubinultra": "TrendForce 2026-04-01 citing Commercial Times and Next Apple (opened): Rubin Ultra stays dual-die on N3P with CoWoS-L; Nvidia shifted wafer starts toward Blackwell; AI to take 36% of 3nm capacity in 2026, from 5% in 2025, 'and potentially more'. https://www.trendforce.com/news/2026/04/01/news-nvidias-rubin-ultra-seen-sticking-to-dual-die-design-on-packaging-constraints-tsmc-3nm-demand-intact/",
+    "tom_77pct": "Tom's Hardware 2025-02 citing Morgan Stanley (opened): AI wafers 688k in 2025; Nvidia 535k; B200 220k; TPU v6 85k; Trainium2 30k; Trainium3 16k; Blackwell-class compute dies 814-850 mm2 on 4nm. https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-to-consume-77-percent-of-wafers-used-for-ai-processors-in-2025-report",
+    "tom_arms_race": "Tom's Hardware (opened): R200 = two reticle-sized GPU dies and two I/O chiplets, all on TSMC 3nm-class. https://www.tomshardware.com/tech-industry/artificial-intelligence/inside-the-ai-accelerator-arms-race-amd-nvidia-and-hyperscalers-commit-to-annual-releases-through-the-decade",
+    "sa_annapurna": "SemiAnalysis, AWS re:Invent 2026 wrap (opened, free part): Graviton5 has 4 compute dies, almost 2 reticles of N3 per package. https://newsletter.semianalysis.com/p/the-everything-store-now-sells-annapurna",
+    "tom_tsmc_fabroad": "Tom's Hardware (opened): N3 plus N5 capacity CAGR 25% 2022-2027; N5 converted to N3 (85-90% tool reuse); Arizona Fab 21 phase 2 starts N3 in 3Q27; Kumamoto phase 2 moves to N3. https://www.tomshardware.com/tech-industry/semiconductors/analyzing-tsmcs-fab-expansion-roadmap-multi-fab-n2-ramp-cowos-soic-and-uncorking-bottlenecks"
+  },
+  "n3_kwpm_anchors": {
+    "_note": "N3-family wafer starts per month (k). Anchors are drawn with a shared factor (rho 0.7) and joined by straight lines.",
+    "2025-06": {
+      "range": [
+        100,
+        108,
+        115
+      ],
+      "label": "E",
+      "basis": "Tainan N3 about 100k/month in 2025, before the plan to reach 160k (Wccftech, search summary); no N3 outside Taiwan yet"
+    },
+    "2025-12": {
+      "range": [
+        120,
+        125,
+        130
+      ],
+      "label": "Fs",
+      "basis": "TrendForce April 2026: 120-130k at end-2025"
+    },
+    "2026-06": {
+      "range": [
+        145,
+        150,
+        152
+      ],
+      "label": "F",
+      "basis": "tf_n3_aug3: nearly 150k in 1H26"
+    },
+    "2026-10": {
+      "range": [
+        175,
+        180,
+        183
+      ],
+      "label": "F",
+      "basis": "tf_n3_aug3: 180k by early 4Q26"
+    },
+    "2026-12": {
+      "range": [
+        180,
+        184,
+        190
+      ],
+      "label": "Fs",
+      "basis": "tf_n3n2_sep14: over 180k at end-2026"
+    },
+    "2027-06": {
+      "range": [
+        200,
+        210,
+        215
+      ],
+      "label": "Fs",
+      "basis": "tf_n3n2_sep14: 210k by mid-2027 (+16%)"
+    },
+    "2027-12": {
+      "range": [
+        205,
+        222,
+        240
+      ],
+      "label": "E",
+      "basis": "dqi_n3_tight: Tainan over 200k by end-2027, new Tainan fab in volume 1H27, Arizona fab 2 in 2H27"
+    },
+    "2028-12": {
+      "range": [
+        225,
+        250,
+        280
+      ],
+      "label": "E",
+      "basis": "tf_tsmc3q26: four N3 fabs planned; Kumamoto N3 in 2028 (dqi_n3_tight)"
+    }
+  },
+  "n2_kwpm_anchors": {
+    "_note": "N2-family wafer starts per month (k), same method.",
+    "2025-12": {
+      "range": [
+        30,
+        40,
+        50
+      ],
+      "label": "E",
+      "basis": "N2 high-volume production began 4Q25 (TSMC via TrendForce)"
+    },
+    "2026-06": {
+      "range": [
+        50,
+        55,
+        60
+      ],
+      "label": "F",
+      "basis": "tf_n3_aug3: 50-60k in 1H26"
+    },
+    "2026-10": {
+      "range": [
+        80,
+        82,
+        88
+      ],
+      "label": "F",
+      "basis": "tf_n3_aug3: over 80k by early 4Q26"
+    },
+    "2026-12": {
+      "range": [
+        88,
+        95,
+        100
+      ],
+      "label": "Fs",
+      "basis": "about 90k (tf_n3n2_sep14) to about 100k (tf_n3_aug3) at end-2026"
+    },
+    "2027-06": {
+      "range": [
+        105,
+        110,
+        115
+      ],
+      "label": "Fs",
+      "basis": "tf_n3n2_sep14: 110k by mid-2027 (+22%)"
+    },
+    "2027-12": {
+      "range": [
+        150,
+        185,
+        205
+      ],
+      "label": "Fs/E",
+      "basis": "tf_tsmc3q26: capacity to more than double in 2027; low end allows a slower ramp"
+    },
+    "2028-12": {
+      "range": [
+        210,
+        260,
+        310
+      ],
+      "label": "E",
+      "basis": "tf_n3_aug3: 70% CAGR 2026-2028; SemiWiki about 200k by 2028 as the low end"
+    },
+    "2025-09": {
+      "range": [
+        0,
+        2,
+        5
+      ],
+      "label": "E",
+      "basis": "N2 risk production only before high-volume production in 4Q25"
+    }
+  },
+  "ai_share_n3_midyear": {
+    "_note": "Share of N3 starts for AI accelerators, their host CPUs and networking, at mid-year; straight lines between mid-years.",
+    "2025": {
+      "range": [
+        0.1,
+        0.15,
+        0.22
+      ],
+      "label": "E",
+      "basis": "accelerators 5% of 2025 N3 (tf_rubinultra), plus TPU v7 and Trainium3 pilot wafers, host CPUs and switches"
+    },
+    "2026": {
+      "range": [
+        0.55,
+        0.58,
+        0.6
+      ],
+      "label": "F",
+      "basis": "sa_silicon: just under 60%"
+    },
+    "2027": {
+      "range": [
+        0.8,
+        0.86,
+        0.9
+      ],
+      "label": "F/E",
+      "basis": "sa_silicon: 86%; range ours"
+    },
+    "2028": {
+      "range": [
+        0.82,
+        0.88,
+        0.93
+      ],
+      "label": "E",
+      "basis": "phones and PCs move on to N2; AI keeps N3 until its own N2 parts ramp"
+    }
+  },
+  "accelerator_share_n3_2026": {
+    "range": [
+      0.34,
+      0.36,
+      0.42
+    ],
+    "label": "Fs",
+    "basis": "tf_rubinultra: AI 36% of 2026 3nm capacity 'and potentially more' (accelerators only, we read)"
+  },
+  "ai_share_n2_midyear": {
+    "2026": {
+      "range": [
+        0.0,
+        0.01,
+        0.03
+      ],
+      "label": "E",
+      "basis": "first AI XCDs only"
+    },
+    "2027": {
+      "range": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "label": "E",
+      "basis": "MI450 XCDs, EPYC Venice hosts, early ASICs"
+    },
+    "2028": {
+      "range": [
+        0.1,
+        0.2,
+        0.35
+      ],
+      "label": "E",
+      "basis": "MI500, later TPUs and Trainium, MTIA on N2 (MediaTek); phones still most of N2"
+    }
+  },
+  "lag_months": {
+    "range": [
+      3,
+      4,
+      6
+    ],
+    "label": "E",
+    "basis": "N3 wafer start to a counted accelerator shipment: fab cycle about 3 months, then CoWoS, test and assembly"
+  },
+  "packages_per_logic_wafer": {
+    "_note": "Accelerator packages per logic wafer start, as the trackers count them (they run well below textbook die yields: about 8 Blackwell packages per 4nm wafer, against about 20 from die area alone).",
+    "B200/B300": {
+      "node": "N4",
+      "range": [
+        7.0,
+        8.0,
+        9.5
+      ],
+      "label": "Fs",
+      "basis": "tom_77pct: Morgan Stanley 220k wafers for B200 in 2025; Epoch counts 1.72M B200 in 2025 -> 7.8"
+    },
+    "R200": {
+      "node": "N3",
+      "range": [
+        5.5,
+        6.4,
+        7.5
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~0.7M Rubin from 25% of 437k wafers"
+    },
+    "VR300 (Rubin Ultra)": {
+      "node": "N3",
+      "range": [
+        3.2,
+        6.0,
+        7.0
+      ],
+      "label": "Fs/E",
+      "basis": "tf_rubinultra: dual-die like R200; four dies would halve it"
+    },
+    "TPU v7": {
+      "node": "N3",
+      "range": [
+        12.5,
+        13.7,
+        15.0
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~1.5M TPU v7 from 25% of 437k wafers"
+    },
+    "TPU 8t": {
+      "node": "N3",
+      "range": [
+        10.0,
+        12.5,
+        15.0
+      ],
+      "label": "E",
+      "basis": "TPU v7 as the anchor; larger dies"
+    },
+    "TPU 8i": {
+      "node": "N3",
+      "range": [
+        10.0,
+        12.5,
+        15.0
+      ],
+      "label": "E",
+      "basis": "as TPU 8t"
+    },
+    "Trainium3": {
+      "node": "N3",
+      "range": [
+        15.0,
+        20.0,
+        28.0
+      ],
+      "label": "E",
+      "basis": "Trainium2 ~36 per N5 wafer (Morgan Stanley 30k wafers, Epoch 1.08M units in 2025); Trainium3 has larger dies"
+    },
+    "Trainium4": {
+      "node": "N3 or N2",
+      "range": [
+        8.0,
+        11.0,
+        15.0
+      ],
+      "label": "E",
+      "basis": "288GB HBM, 1.2 kW: a TPU 8 class package; node not public (half the draws on N2)"
+    },
+    "MI355X": {
+      "node": "N3",
+      "range": [
+        40.0,
+        50.0,
+        60.0
+      ],
+      "label": "E",
+      "basis": "only the eight ~110 mm2 XCDs are N3; IODs on N6"
+    },
+    "MI450-series N3 part": {
+      "node": "N3",
+      "range": [
+        25.0,
+        32.0,
+        40.0
+      ],
+      "label": "E",
+      "basis": "AID and MID tiles on N3 (sa_silicon)"
+    },
+    "MI450-series N2 part": {
+      "node": "N2",
+      "range": [
+        22.0,
+        28.0,
+        35.0
+      ],
+      "label": "E",
+      "basis": "XCDs on N2 (sa_silicon)"
+    },
+    "MTIA 400/500": {
+      "node": "N3",
+      "range": [
+        8.0,
+        11.0,
+        15.0
+      ],
+      "label": "E",
+      "basis": "1.2-1.7 kW packages, two large dies"
+    },
+    "Maia 200/300": {
+      "node": "N3",
+      "range": [
+        12.0,
+        16.0,
+        22.0
+      ],
+      "label": "E",
+      "basis": "one large N3 die"
+    },
+    "OpenAI and other XPUs": {
+      "node": "N3",
+      "range": [
+        9.0,
+        12.0,
+        16.0
+      ],
+      "label": "E",
+      "basis": "Broadcom XPUs on N3"
+    },
+    "Other ASICs 2026": {
+      "node": "N3",
+      "range": [
+        9.0,
+        13.0,
+        18.0
+      ],
+      "label": "E",
+      "basis": "MTIA, Maia 200, early OpenAI XPUs (WS2 others_2026)"
+    }
+  },
+  "attach_n3_wafers_per_package": {
+    "_note": "N3 wafers for the system silicon around each accelerator package: host CPUs, scale-up switches, NICs, scale-out switches, optical DSPs.",
+    "Nvidia Rubin": {
+      "range": [
+        0.035,
+        0.05,
+        0.07
+      ],
+      "label": "E",
+      "basis": "Vera (all N3P) one per two packages; NVLink 6 switch 0.25-0.5 per package; ConnectX-9 one per package; BlueField-4; 200G DSPs; Spectrum-6 (sa_silicon)"
+    },
+    "Nvidia Blackwell": {
+      "range": [
+        0.0,
+        0.004,
+        0.01
+      ],
+      "label": "E",
+      "basis": "Grace and NVLink 5 on 4nm; some NICs and DSPs on N3"
+    },
+    "Google TPU": {
+      "range": [
+        0.004,
+        0.008,
+        0.015
+      ],
+      "label": "E",
+      "basis": "N3 host CPUs about one per four TPUs, DSPs; ICI and optical switches need no N3"
+    },
+    "Amazon Trainium": {
+      "range": [
+        0.008,
+        0.015,
+        0.03
+      ],
+      "label": "E",
+      "basis": "Graviton5 holds almost 2 reticles of N3 (sa_annapurna), one per 4-16 Trainiums; switches; DSPs"
+    },
+    "AMD": {
+      "range": [
+        0.003,
+        0.008,
+        0.015
+      ],
+      "label": "E",
+      "basis": "NICs and switches; EPYC Venice hosts are on N2"
+    },
+    "Other ASICs": {
+      "range": [
+        0.004,
+        0.01,
+        0.02
+      ],
+      "label": "E",
+      "basis": "host CPUs, switches, DSPs"
+    }
+  },
+  "attach_n2_wafers_per_package": {
+    "AMD": {
+      "range": [
+        0.003,
+        0.006,
+        0.01
+      ],
+      "label": "E",
+      "basis": "EPYC Venice (N2 CCDs) about one per four GPUs"
+    }
+  },
+  "calibration_weight": {
+    "range": [
+      0.0,
+      0.3,
+      0.8
+    ],
+    "label": "E",
+    "basis": "Share of the 2026 excess of AI N3 starts over the trackers' need that is real extra wafer need per package (the rest is dies banked for 2027). CoWoS was the 2026 limit (WS2: 95% used; TrendForce: 20% CoWoS gap narrowing to 10% by end-2026), so dies waiting for packaging are the likelier reading; TrendForce's accelerator-only share gives a smaller excess (x1.10) than SemiAnalysis's AI share (x1.38)"
+  },
+  "kw_per_wafer_growth_2028": {
+    "range": [
+      0.95,
+      1.08,
+      1.2
+    ],
+    "label": "E",
+    "basis": "N2 is ~15% denser than N3; 2028 packages carry more watts per mm2; bigger packages lower yields"
+  },
+  "n4_gw_2028": {
+    "range": [
+      0.5,
+      1.5,
+      3.0
+    ],
+    "label": "E",
+    "basis": "Blackwell tail on 4nm in 2028"
+  },
+  "trainium4_on_n2_prob": 0.5,
+  "yield_gain_2027": {
+    "range": [
+      1.0,
+      1.08,
+      1.2
+    ],
+    "label": "E",
+    "basis": "More good dies per N3 wafer in 2027 than in the 2026 tracker figures: N3P defect density keeps falling and Rubin, the first reticle-size N3P die, is in its second year"
+  },
+  "blackwell_valve_gw": {
+    "range": [
+      0.0,
+      1.0,
+      3.0
+    ],
+    "label": "Fs/E",
+    "basis": "If N3 is short, Nvidia can ship more B300 on 4nm, which N3 does not cap; TrendForce (tf_rubinultra) reports Nvidia already shifted wafer starts toward Blackwell. The WS2 plan already holds B300 at 30-40% of Nvidia units, so the extra room is small (E)"
+  },
+  "die_bank_carry": {
+    "range": [
+      0.3,
+      0.6,
+      0.9
+    ],
+    "label": "E",
+    "basis": "Share of the banked 2026 excess that ships as 2027 chips (rest: scrap, uncounted chips, stock held past 2027)"
+  }
+}

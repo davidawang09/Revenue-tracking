@@ -1,4 +1,9 @@
-"""v4 (2026-12-10): v3 power side unchanged; chip side rebuilt from the supply-chain workstreams.
+"""v4.1 (2026-12-11): adds the WS4b TSMC N3/N2 logic ceiling to the chip side (model/chip_inputs_v4.py).
+2027 chips = min(purchases, HBM, CoWoS, substrates, N3/N2 logic); logic and substrates co-bind near 46 GW.
+The capacity scenarios use the lower of the 2028 substrate and logic ceilings (~60 GW, logic tighter in ~64% of
+draws). substrates_deliver now keeps the logic cap; the new supply_delivers lifts both (the old upper bound).
+v4.0 results are kept in results/gap_results_v4_0.json; out["vs_v4_0"] holds the deltas.
+v4 (2026-12-10): v3 power side unchanged; chip side rebuilt from the supply-chain workstreams.
 chip26, chip27 and growth come from model/results/chip_inputs_v4.json (model/chip_inputs_v4.py):
 2026 = WS2 Epoch count + units-consistent Nvidia revenue check + part of the WS3 HBM residual;
 2027 = WS2 vendor plan x execution by vendor x rare demand shock, capped by WS3 HBM, WS2 CoWoS and WS4 substrate
@@ -122,15 +127,21 @@ def variant(**kw):
 # 1) SA pre-cut chips: 2028 global 50.5 GW IT x 1.2 = 60.6 facility; growth re-anchored to the v4 2027 median
 c27 = BASE["chip27"][0]
 g_pre = dict(BASE["growth"]); g_pre[2] = (round(60.6 / c27, 3), round(0.855 * 60.6 / c27, 3), round(1.145 * 60.6 / c27, 3))
-# chips at capacity: buyers fund all that supply can make. 2027 = vendor plan capped by HBM, CoWoS and substrates;
-# 2028 = the substrate ceiling, the lowest of the 2028 supply ceilings (substrates ~65 GW, WS4; HBM 12-high ~74, WS3;
-# packaging ~83, WS2).
+# chips at capacity: buyers fund all that supply can make. 2027 = vendor plan capped by HBM, CoWoS, substrates and
+# N3/N2 logic; 2028 = the lower of the substrate (~65 GW, WS4) and logic (~62 GW, WS4b) ceilings per draw, ~60 GW
+# (HBM 12-high ~74, WS3, and packaging ~83, WS2, sit above).
 cap27 = tuple(CI["chip27_plan_capped"])
-s28 = CI["substrate_2028"]["ceiling_gw_p10_p50_p90"]
+s28 = CI["capacity_2028"]["ceiling_gw_p10_p50_p90"]
 g_cap = dict(BASE["growth"]); g_cap[2] = (round(s28[1] / cap27[0], 3), round(s28[0] / cap27[0], 3), round(s28[2] / cap27[0], 3))
-# substrates deliver: upper bound. 2027 = vendor plan with HBM and CoWoS caps only; 2028 at the HBM 12-high cap (~74 GW).
+# substrates deliver (v4.1): substrates and T-glass stop binding, N3/N2 logic still caps. 2027 = vendor plan with HBM,
+# CoWoS and logic caps; 2028 at the logic ceiling (~62 GW, below HBM 12-high ~74).
 free27 = tuple(CI["chip27_plan_without_substrate_cap"])
-g_free = dict(BASE["growth"]); g_free[2] = (round(74.3 / free27[0], 3), round(0.88 * 74.3 / free27[0], 3), round(1.12 * 74.3 / free27[0], 3))
+l28 = CI["logic_2028"]["ceiling_gw_p10_p50_p90"]
+g_free = dict(BASE["growth"]); g_free[2] = (round(l28[1] / free27[0], 3), round(l28[0] / free27[0], 3), round(l28[2] / free27[0], 3))
+# supply delivers: upper bound (the v4.0 substrates_deliver). 2027 = vendor plan with HBM and CoWoS caps only;
+# 2028 at the HBM 12-high cap (~74 GW).
+all27 = tuple(CI["chip27_plan_without_substrate_or_logic_cap"])
+g_all = dict(BASE["growth"]); g_all[2] = (round(74.3 / all27[0], 3), round(0.88 * 74.3 / all27[0], 3), round(1.12 * 74.3 / all27[0], 3))
 # 2) Texas freeze: TX ~30% of US 2028 adds (SA); assume half of that slips a year -> 2028 power x0.85, 2029 x1.05
 # 3) SA-like power: haircut removed (2027 36 GW IT, 2028 62.2 GW IT, x1.2, split grid/BTM as SA, BTM >50% from 2028)
 # 4) Gerstner-like build: 2027 power x0.75
@@ -144,6 +155,7 @@ scen = {
     "chips_up": variant(chip27=cap27, growth={2: (1.15, 0.97, 1.35), 3: tuple(G["2029"]), 4: tuple(G["2030"])}),
     "chips_at_capacity_2028": variant(chip27=cap27, growth=g_cap),
     "substrates_deliver": variant(chip27=free27, growth=g_free),
+    "supply_delivers": variant(chip27=all27, growth=g_all),
     "v3_chip_inputs": variant(chip26=V3_CHIPS["chip26"], chip27=V3_CHIPS["chip27"], growth=V3_CHIPS["growth"]),
     # 6) ERCOT pause to mid-2027 (PUCT 59142, ERCOT board 2026-09-11): ~3.9 GW expected in Q4 2026 and 6.6 GW of finished
     #    loads wait; assume ~2 GW of 2026 and ~3 GW of 2027 US grid adds slip, with ~2 GW catch-up in 2028.
@@ -176,6 +188,14 @@ out["vs_v3"] = [{"year": a["year"], "chip_us_p50": [b3["chip_us"][1], a["chip_us
                  "gap_p50": [b3["gap"][1], a["gap"][1]], "cum_gap_p50": [b3["cum_gap"][1], a["cum_gap"][1]],
                  "p_chips_bind": [b3["p_chips_bind"], a["p_chips_bind"]]} for a, b3 in zip(out["base"], v3["base"])]
 out["weighted_v3"] = v3.get("weighted")
+v40_path = os.path.join(HERE, "results", "gap_results_v4_0.json")
+if os.path.exists(v40_path):
+    v40 = json.load(open(v40_path))
+    out["vs_v4_0"] = [{"year": a["year"], "chip_global_p50": [b0["chip_global"][1], a["chip_global"][1]],
+                       "chip_us_p50": [b0["chip_us"][1], a["chip_us"][1]], "gap_p50": [b0["gap"][1], a["gap"][1]],
+                       "cum_gap_p50": [b0["cum_gap"][1], a["cum_gap"][1]], "p_chips_bind": [b0["p_chips_bind"], a["p_chips_bind"]]}
+                      for a, b0 in zip(out["base"], v40["base"])]
+    out["weighted_v4_0"] = v40.get("weighted")
 with open(os.path.join(HERE, "results", "gap_results_v4.json"), "w") as f:
     json.dump(out, f, indent=1)
 
@@ -190,3 +210,7 @@ print("weighted P(chips bind):", out["weighted"], "| v3:", out["weighted_v3"])
 print("v3 -> v4 (chip_us p50, gap p50, cum gap p50, P(chips bind)):")
 for r in out["vs_v3"]:
     print(" ", r)
+if "vs_v4_0" in out:
+    print("v4.0 -> v4.1:", "weighted", out["weighted_v4_0"], "->", out["weighted"])
+    for r in out["vs_v4_0"]:
+        print(" ", r)

@@ -10,12 +10,12 @@
     52.18
    ],
    "chip27_p50_p10_p90": [
-    44.06,
-    39.06,
-    49.06
+    43.1,
+    38.81,
+    47.2
    ],
    "p_substrate_below_purchases": 0.559,
-   "share_substrates_bind": 0.551
+   "share_substrates_bind": 0.395
   },
   {
    "case": "sap_high (1.55,1.90,2.25)",
@@ -32,12 +32,12 @@
     53.57
    ],
    "chip27_p50_p10_p90": [
-    44.46,
-    39.32,
-    49.4
+    43.36,
+    39.01,
+    47.42
    ],
    "p_substrate_below_purchases": 0.487,
-   "share_substrates_bind": 0.479
+   "share_substrates_bind": 0.332
   },
   {
    "case": "sap_low (1.30,1.60,1.90)",
@@ -54,12 +54,12 @@
     49.17
    ],
    "chip27_p50_p10_p90": [
-    42.6,
-    37.76,
-    47.62
+    42.08,
+    37.69,
+    46.32
    ],
    "p_substrate_below_purchases": 0.738,
-   "share_substrates_bind": 0.732
+   "share_substrates_bind": 0.587
   },
   {
    "case": "tglass_high (1.5,1.9,2.3)",
@@ -76,12 +76,12 @@
     54.11
    ],
    "chip27_p50_p10_p90": [
-    44.98,
-    39.95,
-    49.98
+    43.7,
+    39.51,
+    47.76
    ],
    "p_substrate_below_purchases": 0.435,
-   "share_substrates_bind": 0.424
+   "share_substrates_bind": 0.27
   },
   {
    "case": "tglass_low (1.2,1.5,1.85)",
@@ -98,12 +98,12 @@
     47.51
    ],
    "chip27_p50_p10_p90": [
-    41.01,
-    35.87,
-    46.21
+    40.75,
+    35.86,
+    45.24
    ],
    "p_substrate_below_purchases": 0.814,
-   "share_substrates_bind": 0.812
+   "share_substrates_bind": 0.709
   },
   {
    "case": "load_flat (0.95,1.0,1.1)",
@@ -120,12 +120,12 @@
     56.55
    ],
    "chip27_p50_p10_p90": [
-    45.71,
-    40.69,
-    50.56
+    44.14,
+    39.97,
+    48.11
    ],
    "p_substrate_below_purchases": 0.285,
-   "share_substrates_bind": 0.274
+   "share_substrates_bind": 0.152
   },
   {
    "case": "load_heavy (1.1,1.2,1.3)",
@@ -142,12 +142,12 @@
     47.97
    ],
    "chip27_p50_p10_p90": [
-    41.64,
-    36.79,
-    46.75
+    41.31,
+    36.76,
+    45.7
    ],
    "p_substrate_below_purchases": 0.796,
-   "share_substrates_bind": 0.792
+   "share_substrates_bind": 0.671
   },
   {
    "case": "rho_0.8",
@@ -160,12 +160,12 @@
     52.2
    ],
    "chip27_p50_p10_p90": [
-    44.26,
-    39.07,
-    49.44
+    43.24,
+    38.83,
+    47.42
    ],
    "p_substrate_below_purchases": 0.566,
-   "share_substrates_bind": 0.556
+   "share_substrates_bind": 0.387
   },
   {
    "case": "rho_0",
@@ -178,12 +178,12 @@
     52.21
    ],
    "chip27_p50_p10_p90": [
-    43.79,
-    39.01,
-    48.41
+    42.91,
+    38.78,
+    46.83
    ],
    "p_substrate_below_purchases": 0.551,
-   "share_substrates_bind": 0.546
+   "share_substrates_bind": 0.407
   },
   {
    "case": "no_slack_2026",
@@ -200,12 +200,12 @@
     50.29
    ],
    "chip27_p50_p10_p90": [
-    43.07,
-    38.11,
-    48.16
+    42.43,
+    38.02,
+    46.64
    ],
    "p_substrate_below_purchases": 0.673,
-   "share_substrates_bind": 0.667
+   "share_substrates_bind": 0.518
   },
   {
    "case": "both_supply_high",
@@ -227,12 +227,12 @@
     57.07
    ],
    "chip27_p50_p10_p90": [
-    45.85,
-    40.78,
-    50.69
+    44.22,
+    40.01,
+    48.19
    ],
    "p_substrate_below_purchases": 0.254,
-   "share_substrates_bind": 0.243
+   "share_substrates_bind": 0.131
   }
  ]
 }

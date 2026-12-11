@@ -1,0 +1,1256 @@
+{
+ "basis": "build_logic.py, one change per case",
+ "cases": [
+  {
+   "case": "base",
+   "overrides": {},
+   "ceiling_2027_gw_p10_p50_p90": [
+    41.77,
+    46.08,
+    50.59
+   ],
+   "p_below_plan": 0.848,
+   "n3_supply_over_need_p50": 0.89,
+   "ceiling_2028_gw_p10_p50_p90": [
+    54.14,
+    61.92,
+    70.31
+   ]
+  },
+  {
+   "case": "no calibration (all 2026 excess is banked dies)",
+   "overrides": {
+    "calibration_weight": {
+     "range": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    47.24,
+    51.5,
+    56.05
+   ],
+   "p_below_plan": 0.327,
+   "n3_supply_over_need_p50": 1.04,
+   "ceiling_2028_gw_p10_p50_p90": [
+    62.69,
+    70.13,
+    78.33
+   ]
+  },
+  {
+   "case": "full calibration (all 2026 excess is real need)",
+   "overrides": {
+    "calibration_weight": {
+     "range": [
+      1,
+      1,
+      1
+     ]
+    },
+    "die_bank_carry": {
+     "range": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    35.06,
+    38.4,
+    42.06
+   ],
+   "p_below_plan": 1.0,
+   "n3_supply_over_need_p50": 0.7,
+   "ceiling_2028_gw_p10_p50_p90": [
+    44.69,
+    51.26,
+    58.91
+   ]
+  },
+  {
+   "case": "no die bank carried into 2027",
+   "overrides": {
+    "die_bank_carry": {
+     "range": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    40.75,
+    44.73,
+    48.82
+   ],
+   "p_below_plan": 0.935,
+   "n3_supply_over_need_p50": 0.86,
+   "ceiling_2028_gw_p10_p50_p90": [
+    54.14,
+    61.92,
+    70.31
+   ]
+  },
+  {
+   "case": "no yield gain in 2027",
+   "overrides": {
+    "yield_gain_2027": {
+     "range": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    39.68,
+    43.65,
+    47.86
+   ],
+   "p_below_plan": 0.961,
+   "n3_supply_over_need_p50": 0.83,
+   "ceiling_2028_gw_p10_p50_p90": [
+    50.84,
+    57.91,
+    65.35
+   ]
+  },
+  {
+   "case": "no Blackwell valve",
+   "overrides": {
+    "blackwell_valve_gw": {
+     "range": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    40.49,
+    44.86,
+    49.72
+   ],
+   "p_below_plan": 0.898,
+   "n3_supply_over_need_p50": 0.89,
+   "ceiling_2028_gw_p10_p50_p90": [
+    54.14,
+    61.92,
+    70.31
+   ]
+  },
+  {
+   "case": "lag 3 months",
+   "overrides": {
+    "lag_months": {
+     "range": [
+      3,
+      3,
+      3
+     ]
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    41.4,
+    46.81,
+    52.24
+   ],
+   "p_below_plan": 0.759,
+   "n3_supply_over_need_p50": 0.9,
+   "ceiling_2028_gw_p10_p50_p90": [
+    51.6,
+    60.11,
+    69.64
+   ]
+  },
+  {
+   "case": "lag 6 months",
+   "overrides": {
+    "lag_months": {
+     "range": [
+      6,
+      6,
+      6
+     ]
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    41.58,
+    44.91,
+    48.36
+   ],
+   "p_below_plan": 0.955,
+   "n3_supply_over_need_p50": 0.86,
+   "ceiling_2028_gw_p10_p50_p90": [
+    57.26,
+    64.07,
+    71.38
+   ]
+  },
+  {
+   "case": "AI share of N3 2027 = 80%",
+   "overrides": {
+    "ai_share_n3_midyear": {
+     "_note": "Share of N3 starts for AI accelerators, their host CPUs and networking, at mid-year; straight lines between mid-years.",
+     "2025": {
+      "range": [
+       0.1,
+       0.15,
+       0.22
+      ],
+      "label": "E",
+      "basis": "accelerators 5% of 2025 N3 (tf_rubinultra), plus TPU v7 and Trainium3 pilot wafers, host CPUs and switches"
+     },
+     "2026": {
+      "range": [
+       0.55,
+       0.58,
+       0.6
+      ],
+      "label": "F",
+      "basis": "sa_silicon: just under 60%"
+     },
+     "2027": {
+      "range": [
+       0.79,
+       0.8,
+       0.81
+      ],
+      "label": "F/E",
+      "basis": "sa_silicon: 86%; range ours"
+     },
+     "2028": {
+      "range": [
+       0.82,
+       0.88,
+       0.93
+      ],
+      "label": "E",
+      "basis": "phones and PCs move on to N2; AI keeps N3 until its own N2 parts ramp"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    40.43,
+    44.63,
+    49.05
+   ],
+   "p_below_plan": 0.926,
+   "n3_supply_over_need_p50": 0.85,
+   "ceiling_2028_gw_p10_p50_p90": [
+    53.18,
+    60.79,
+    69.0
+   ]
+  },
+  {
+   "case": "AI share of N3 2027 = 90%",
+   "overrides": {
+    "ai_share_n3_midyear": {
+     "_note": "Share of N3 starts for AI accelerators, their host CPUs and networking, at mid-year; straight lines between mid-years.",
+     "2025": {
+      "range": [
+       0.1,
+       0.15,
+       0.22
+      ],
+      "label": "E",
+      "basis": "accelerators 5% of 2025 N3 (tf_rubinultra), plus TPU v7 and Trainium3 pilot wafers, host CPUs and switches"
+     },
+     "2026": {
+      "range": [
+       0.55,
+       0.58,
+       0.6
+      ],
+      "label": "F",
+      "basis": "sa_silicon: just under 60%"
+     },
+     "2027": {
+      "range": [
+       0.89,
+       0.9,
+       0.91
+      ],
+      "label": "F/E",
+      "basis": "sa_silicon: 86%; range ours"
+     },
+     "2028": {
+      "range": [
+       0.82,
+       0.88,
+       0.93
+      ],
+      "label": "E",
+      "basis": "phones and PCs move on to N2; AI keeps N3 until its own N2 parts ramp"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    42.98,
+    47.31,
+    51.84
+   ],
+   "p_below_plan": 0.759,
+   "n3_supply_over_need_p50": 0.92,
+   "ceiling_2028_gw_p10_p50_p90": [
+    54.95,
+    62.91,
+    71.41
+   ]
+  },
+  {
+   "case": "N3 slow (195k mid-27, 205k end-27)",
+   "overrides": {
+    "n3_kwpm_anchors": {
+     "_note": "N3-family wafer starts per month (k). Anchors are drawn with a shared factor (rho 0.7) and joined by straight lines.",
+     "2025-06": {
+      "range": [
+       100,
+       108,
+       115
+      ],
+      "label": "E",
+      "basis": "Tainan N3 about 100k/month in 2025, before the plan to reach 160k (Wccftech, search summary); no N3 outside Taiwan yet"
+     },
+     "2025-12": {
+      "range": [
+       120,
+       125,
+       130
+      ],
+      "label": "Fs",
+      "basis": "TrendForce April 2026: 120-130k at end-2025"
+     },
+     "2026-06": {
+      "range": [
+       145,
+       150,
+       152
+      ],
+      "label": "F",
+      "basis": "tf_n3_aug3: nearly 150k in 1H26"
+     },
+     "2026-10": {
+      "range": [
+       175,
+       180,
+       183
+      ],
+      "label": "F",
+      "basis": "tf_n3_aug3: 180k by early 4Q26"
+     },
+     "2026-12": {
+      "range": [
+       180,
+       184,
+       190
+      ],
+      "label": "Fs",
+      "basis": "tf_n3n2_sep14: over 180k at end-2026"
+     },
+     "2027-06": {
+      "range": [
+       200,
+       210,
+       215
+      ],
+      "label": "Fs",
+      "basis": "tf_n3n2_sep14: 210k by mid-2027 (+16%)"
+     },
+     "2027-12": {
+      "range": [
+       198,
+       205,
+       212
+      ],
+      "label": "E",
+      "basis": "dqi_n3_tight: Tainan over 200k by end-2027, new Tainan fab in volume 1H27, Arizona fab 2 in 2H27"
+     },
+     "2028-12": {
+      "range": [
+       225,
+       250,
+       280
+      ],
+      "label": "E",
+      "basis": "tf_tsmc3q26: four N3 fabs planned; Kumamoto N3 in 2028 (dqi_n3_tight)"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    41.68,
+    45.99,
+    50.49
+   ],
+   "p_below_plan": 0.854,
+   "n3_supply_over_need_p50": 0.89,
+   "ceiling_2028_gw_p10_p50_p90": [
+    52.39,
+    59.86,
+    67.82
+   ]
+  },
+  {
+   "case": "N3 fast (215k mid-27, 245k end-27)",
+   "overrides": {
+    "n3_kwpm_anchors": {
+     "_note": "N3-family wafer starts per month (k). Anchors are drawn with a shared factor (rho 0.7) and joined by straight lines.",
+     "2025-06": {
+      "range": [
+       100,
+       108,
+       115
+      ],
+      "label": "E",
+      "basis": "Tainan N3 about 100k/month in 2025, before the plan to reach 160k (Wccftech, search summary); no N3 outside Taiwan yet"
+     },
+     "2025-12": {
+      "range": [
+       120,
+       125,
+       130
+      ],
+      "label": "Fs",
+      "basis": "TrendForce April 2026: 120-130k at end-2025"
+     },
+     "2026-06": {
+      "range": [
+       145,
+       150,
+       152
+      ],
+      "label": "F",
+      "basis": "tf_n3_aug3: nearly 150k in 1H26"
+     },
+     "2026-10": {
+      "range": [
+       175,
+       180,
+       183
+      ],
+      "label": "F",
+      "basis": "tf_n3_aug3: 180k by early 4Q26"
+     },
+     "2026-12": {
+      "range": [
+       180,
+       184,
+       190
+      ],
+      "label": "Fs",
+      "basis": "tf_n3n2_sep14: over 180k at end-2026"
+     },
+     "2027-06": {
+      "range": [
+       200,
+       210,
+       215
+      ],
+      "label": "Fs",
+      "basis": "tf_n3n2_sep14: 210k by mid-2027 (+16%)"
+     },
+     "2027-12": {
+      "range": [
+       235,
+       245,
+       255
+      ],
+      "label": "E",
+      "basis": "dqi_n3_tight: Tainan over 200k by end-2027, new Tainan fab in volume 1H27, Arizona fab 2 in 2H27"
+     },
+     "2028-12": {
+      "range": [
+       225,
+       250,
+       280
+      ],
+      "label": "E",
+      "basis": "tf_tsmc3q26: four N3 fabs planned; Kumamoto N3 in 2028 (dqi_n3_tight)"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    41.9,
+    46.22,
+    50.76
+   ],
+   "p_below_plan": 0.839,
+   "n3_supply_over_need_p50": 0.89,
+   "ceiling_2028_gw_p10_p50_p90": [
+    57.31,
+    65.47,
+    74.14
+   ]
+  },
+  {
+   "case": "Rubin 10 per wafer (closer to die physics)",
+   "overrides": {
+    "packages_per_logic_wafer": {
+     "_note": "Accelerator packages per logic wafer start, as the trackers count them (they run well below textbook die yields: about 8 Blackwell packages per 4nm wafer, against about 20 from die area alone).",
+     "B200/B300": {
+      "node": "N4",
+      "range": [
+       7.0,
+       8.0,
+       9.5
+      ],
+      "label": "Fs",
+      "basis": "tom_77pct: Morgan Stanley 220k wafers for B200 in 2025; Epoch counts 1.72M B200 in 2025 -> 7.8"
+     },
+     "R200": {
+      "node": "N3",
+      "range": [
+       8.5,
+       10,
+       11.5
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~0.7M Rubin from 25% of 437k wafers"
+     },
+     "VR300 (Rubin Ultra)": {
+      "node": "N3",
+      "range": [
+       3.2,
+       6.0,
+       7.0
+      ],
+      "label": "Fs/E",
+      "basis": "tf_rubinultra: dual-die like R200; four dies would halve it"
+     },
+     "TPU v7": {
+      "node": "N3",
+      "range": [
+       12.5,
+       13.7,
+       15.0
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~1.5M TPU v7 from 25% of 437k wafers"
+     },
+     "TPU 8t": {
+      "node": "N3",
+      "range": [
+       10.0,
+       12.5,
+       15.0
+      ],
+      "label": "E",
+      "basis": "TPU v7 as the anchor; larger dies"
+     },
+     "TPU 8i": {
+      "node": "N3",
+      "range": [
+       10.0,
+       12.5,
+       15.0
+      ],
+      "label": "E",
+      "basis": "as TPU 8t"
+     },
+     "Trainium3": {
+      "node": "N3",
+      "range": [
+       15.0,
+       20.0,
+       28.0
+      ],
+      "label": "E",
+      "basis": "Trainium2 ~36 per N5 wafer (Morgan Stanley 30k wafers, Epoch 1.08M units in 2025); Trainium3 has larger dies"
+     },
+     "Trainium4": {
+      "node": "N3 or N2",
+      "range": [
+       8.0,
+       11.0,
+       15.0
+      ],
+      "label": "E",
+      "basis": "288GB HBM, 1.2 kW: a TPU 8 class package; node not public (half the draws on N2)"
+     },
+     "MI355X": {
+      "node": "N3",
+      "range": [
+       40.0,
+       50.0,
+       60.0
+      ],
+      "label": "E",
+      "basis": "only the eight ~110 mm2 XCDs are N3; IODs on N6"
+     },
+     "MI450-series N3 part": {
+      "node": "N3",
+      "range": [
+       25.0,
+       32.0,
+       40.0
+      ],
+      "label": "E",
+      "basis": "AID and MID tiles on N3 (sa_silicon)"
+     },
+     "MI450-series N2 part": {
+      "node": "N2",
+      "range": [
+       22.0,
+       28.0,
+       35.0
+      ],
+      "label": "E",
+      "basis": "XCDs on N2 (sa_silicon)"
+     },
+     "MTIA 400/500": {
+      "node": "N3",
+      "range": [
+       8.0,
+       11.0,
+       15.0
+      ],
+      "label": "E",
+      "basis": "1.2-1.7 kW packages, two large dies"
+     },
+     "Maia 200/300": {
+      "node": "N3",
+      "range": [
+       12.0,
+       16.0,
+       22.0
+      ],
+      "label": "E",
+      "basis": "one large N3 die"
+     },
+     "OpenAI and other XPUs": {
+      "node": "N3",
+      "range": [
+       9.0,
+       12.0,
+       16.0
+      ],
+      "label": "E",
+      "basis": "Broadcom XPUs on N3"
+     },
+     "Other ASICs 2026": {
+      "node": "N3",
+      "range": [
+       9.0,
+       13.0,
+       18.0
+      ],
+      "label": "E",
+      "basis": "MTIA, Maia 200, early OpenAI XPUs (WS2 others_2026)"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    45.39,
+    50.22,
+    55.56
+   ],
+   "p_below_plan": 0.469,
+   "n3_supply_over_need_p50": 1.01,
+   "ceiling_2028_gw_p10_p50_p90": [
+    59.97,
+    69.13,
+    78.94
+   ]
+  },
+  {
+   "case": "all packages per wafer x1.5",
+   "overrides": {
+    "packages_per_logic_wafer": {
+     "_note": "Accelerator packages per logic wafer start, as the trackers count them (they run well below textbook die yields: about 8 Blackwell packages per 4nm wafer, against about 20 from die area alone).",
+     "B200/B300": {
+      "node": "N4",
+      "range": [
+       10.5,
+       12.0,
+       14.25
+      ],
+      "label": "Fs",
+      "basis": "tom_77pct: Morgan Stanley 220k wafers for B200 in 2025; Epoch counts 1.72M B200 in 2025 -> 7.8"
+     },
+     "R200": {
+      "node": "N3",
+      "range": [
+       8.25,
+       9.6,
+       11.25
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~0.7M Rubin from 25% of 437k wafers"
+     },
+     "VR300 (Rubin Ultra)": {
+      "node": "N3",
+      "range": [
+       4.8,
+       9.0,
+       10.5
+      ],
+      "label": "Fs/E",
+      "basis": "tf_rubinultra: dual-die like R200; four dies would halve it"
+     },
+     "TPU v7": {
+      "node": "N3",
+      "range": [
+       18.75,
+       20.55,
+       22.5
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~1.5M TPU v7 from 25% of 437k wafers"
+     },
+     "TPU 8t": {
+      "node": "N3",
+      "range": [
+       15.0,
+       18.75,
+       22.5
+      ],
+      "label": "E",
+      "basis": "TPU v7 as the anchor; larger dies"
+     },
+     "TPU 8i": {
+      "node": "N3",
+      "range": [
+       15.0,
+       18.75,
+       22.5
+      ],
+      "label": "E",
+      "basis": "as TPU 8t"
+     },
+     "Trainium3": {
+      "node": "N3",
+      "range": [
+       22.5,
+       30.0,
+       42.0
+      ],
+      "label": "E",
+      "basis": "Trainium2 ~36 per N5 wafer (Morgan Stanley 30k wafers, Epoch 1.08M units in 2025); Trainium3 has larger dies"
+     },
+     "Trainium4": {
+      "node": "N3 or N2",
+      "range": [
+       12.0,
+       16.5,
+       22.5
+      ],
+      "label": "E",
+      "basis": "288GB HBM, 1.2 kW: a TPU 8 class package; node not public (half the draws on N2)"
+     },
+     "MI355X": {
+      "node": "N3",
+      "range": [
+       60.0,
+       75.0,
+       90.0
+      ],
+      "label": "E",
+      "basis": "only the eight ~110 mm2 XCDs are N3; IODs on N6"
+     },
+     "MI450-series N3 part": {
+      "node": "N3",
+      "range": [
+       37.5,
+       48.0,
+       60.0
+      ],
+      "label": "E",
+      "basis": "AID and MID tiles on N3 (sa_silicon)"
+     },
+     "MI450-series N2 part": {
+      "node": "N2",
+      "range": [
+       33.0,
+       42.0,
+       52.5
+      ],
+      "label": "E",
+      "basis": "XCDs on N2 (sa_silicon)"
+     },
+     "MTIA 400/500": {
+      "node": "N3",
+      "range": [
+       12.0,
+       16.5,
+       22.5
+      ],
+      "label": "E",
+      "basis": "1.2-1.7 kW packages, two large dies"
+     },
+     "Maia 200/300": {
+      "node": "N3",
+      "range": [
+       18.0,
+       24.0,
+       33.0
+      ],
+      "label": "E",
+      "basis": "one large N3 die"
+     },
+     "OpenAI and other XPUs": {
+      "node": "N3",
+      "range": [
+       13.5,
+       18.0,
+       24.0
+      ],
+      "label": "E",
+      "basis": "Broadcom XPUs on N3"
+     },
+     "Other ASICs 2026": {
+      "node": "N3",
+      "range": [
+       13.5,
+       19.5,
+       27.0
+      ],
+      "label": "E",
+      "basis": "MTIA, Maia 200, early OpenAI XPUs (WS2 others_2026)"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    46.1,
+    53.12,
+    61.82
+   ],
+   "p_below_plan": 0.291,
+   "n3_supply_over_need_p50": 1.08,
+   "ceiling_2028_gw_p10_p50_p90": [
+    60.68,
+    72.82,
+    86.39
+   ]
+  },
+  {
+   "case": "Rubin Ultra 4-die (3.2 per wafer)",
+   "overrides": {
+    "packages_per_logic_wafer": {
+     "_note": "Accelerator packages per logic wafer start, as the trackers count them (they run well below textbook die yields: about 8 Blackwell packages per 4nm wafer, against about 20 from die area alone).",
+     "B200/B300": {
+      "node": "N4",
+      "range": [
+       7.0,
+       8.0,
+       9.5
+      ],
+      "label": "Fs",
+      "basis": "tom_77pct: Morgan Stanley 220k wafers for B200 in 2025; Epoch counts 1.72M B200 in 2025 -> 7.8"
+     },
+     "R200": {
+      "node": "N3",
+      "range": [
+       5.5,
+       6.4,
+       7.5
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~0.7M Rubin from 25% of 437k wafers"
+     },
+     "VR300 (Rubin Ultra)": {
+      "node": "N3",
+      "range": [
+       3.0,
+       3.2,
+       3.4
+      ],
+      "label": "Fs/E",
+      "basis": "tf_rubinultra: dual-die like R200; four dies would halve it"
+     },
+     "TPU v7": {
+      "node": "N3",
+      "range": [
+       12.5,
+       13.7,
+       15.0
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~1.5M TPU v7 from 25% of 437k wafers"
+     },
+     "TPU 8t": {
+      "node": "N3",
+      "range": [
+       10.0,
+       12.5,
+       15.0
+      ],
+      "label": "E",
+      "basis": "TPU v7 as the anchor; larger dies"
+     },
+     "TPU 8i": {
+      "node": "N3",
+      "range": [
+       10.0,
+       12.5,
+       15.0
+      ],
+      "label": "E",
+      "basis": "as TPU 8t"
+     },
+     "Trainium3": {
+      "node": "N3",
+      "range": [
+       15.0,
+       20.0,
+       28.0
+      ],
+      "label": "E",
+      "basis": "Trainium2 ~36 per N5 wafer (Morgan Stanley 30k wafers, Epoch 1.08M units in 2025); Trainium3 has larger dies"
+     },
+     "Trainium4": {
+      "node": "N3 or N2",
+      "range": [
+       8.0,
+       11.0,
+       15.0
+      ],
+      "label": "E",
+      "basis": "288GB HBM, 1.2 kW: a TPU 8 class package; node not public (half the draws on N2)"
+     },
+     "MI355X": {
+      "node": "N3",
+      "range": [
+       40.0,
+       50.0,
+       60.0
+      ],
+      "label": "E",
+      "basis": "only the eight ~110 mm2 XCDs are N3; IODs on N6"
+     },
+     "MI450-series N3 part": {
+      "node": "N3",
+      "range": [
+       25.0,
+       32.0,
+       40.0
+      ],
+      "label": "E",
+      "basis": "AID and MID tiles on N3 (sa_silicon)"
+     },
+     "MI450-series N2 part": {
+      "node": "N2",
+      "range": [
+       22.0,
+       28.0,
+       35.0
+      ],
+      "label": "E",
+      "basis": "XCDs on N2 (sa_silicon)"
+     },
+     "MTIA 400/500": {
+      "node": "N3",
+      "range": [
+       8.0,
+       11.0,
+       15.0
+      ],
+      "label": "E",
+      "basis": "1.2-1.7 kW packages, two large dies"
+     },
+     "Maia 200/300": {
+      "node": "N3",
+      "range": [
+       12.0,
+       16.0,
+       22.0
+      ],
+      "label": "E",
+      "basis": "one large N3 die"
+     },
+     "OpenAI and other XPUs": {
+      "node": "N3",
+      "range": [
+       9.0,
+       12.0,
+       16.0
+      ],
+      "label": "E",
+      "basis": "Broadcom XPUs on N3"
+     },
+     "Other ASICs 2026": {
+      "node": "N3",
+      "range": [
+       9.0,
+       13.0,
+       18.0
+      ],
+      "label": "E",
+      "basis": "MTIA, Maia 200, early OpenAI XPUs (WS2 others_2026)"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    40.94,
+    45.19,
+    49.67
+   ],
+   "p_below_plan": 0.899,
+   "n3_supply_over_need_p50": 0.87,
+   "ceiling_2028_gw_p10_p50_p90": [
+    52.83,
+    60.43,
+    68.58
+   ]
+  },
+  {
+   "case": "system silicon x1.5",
+   "overrides": {
+    "attach_n3_wafers_per_package": {
+     "_note": "N3 wafers for the system silicon around each accelerator package: host CPUs, scale-up switches, NICs, scale-out switches, optical DSPs.",
+     "Nvidia Rubin": {
+      "range": [
+       0.0525,
+       0.075,
+       0.105
+      ],
+      "label": "E",
+      "basis": "Vera (all N3P) one per two packages; NVLink 6 switch 0.25-0.5 per package; ConnectX-9 one per package; BlueField-4; 200G DSPs; Spectrum-6 (sa_silicon)"
+     },
+     "Nvidia Blackwell": {
+      "range": [
+       0.0,
+       0.006,
+       0.015
+      ],
+      "label": "E",
+      "basis": "Grace and NVLink 5 on 4nm; some NICs and DSPs on N3"
+     },
+     "Google TPU": {
+      "range": [
+       0.006,
+       0.012,
+       0.0225
+      ],
+      "label": "E",
+      "basis": "N3 host CPUs about one per four TPUs, DSPs; ICI and optical switches need no N3"
+     },
+     "Amazon Trainium": {
+      "range": [
+       0.012,
+       0.0225,
+       0.045
+      ],
+      "label": "E",
+      "basis": "Graviton5 holds almost 2 reticles of N3 (sa_annapurna), one per 4-16 Trainiums; switches; DSPs"
+     },
+     "AMD": {
+      "range": [
+       0.0045,
+       0.012,
+       0.0225
+      ],
+      "label": "E",
+      "basis": "NICs and switches; EPYC Venice hosts are on N2"
+     },
+     "Other ASICs": {
+      "range": [
+       0.006,
+       0.015,
+       0.03
+      ],
+      "label": "E",
+      "basis": "host CPUs, switches, DSPs"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    40.13,
+    43.7,
+    47.6
+   ],
+   "p_below_plan": 0.97,
+   "n3_supply_over_need_p50": 0.83,
+   "ceiling_2028_gw_p10_p50_p90": [
+    51.89,
+    58.63,
+    65.87
+   ]
+  },
+  {
+   "case": "system silicon x0.5",
+   "overrides": {
+    "attach_n3_wafers_per_package": {
+     "_note": "N3 wafers for the system silicon around each accelerator package: host CPUs, scale-up switches, NICs, scale-out switches, optical DSPs.",
+     "Nvidia Rubin": {
+      "range": [
+       0.0175,
+       0.025,
+       0.035
+      ],
+      "label": "E",
+      "basis": "Vera (all N3P) one per two packages; NVLink 6 switch 0.25-0.5 per package; ConnectX-9 one per package; BlueField-4; 200G DSPs; Spectrum-6 (sa_silicon)"
+     },
+     "Nvidia Blackwell": {
+      "range": [
+       0.0,
+       0.002,
+       0.005
+      ],
+      "label": "E",
+      "basis": "Grace and NVLink 5 on 4nm; some NICs and DSPs on N3"
+     },
+     "Google TPU": {
+      "range": [
+       0.002,
+       0.004,
+       0.0075
+      ],
+      "label": "E",
+      "basis": "N3 host CPUs about one per four TPUs, DSPs; ICI and optical switches need no N3"
+     },
+     "Amazon Trainium": {
+      "range": [
+       0.004,
+       0.0075,
+       0.015
+      ],
+      "label": "E",
+      "basis": "Graviton5 holds almost 2 reticles of N3 (sa_annapurna), one per 4-16 Trainiums; switches; DSPs"
+     },
+     "AMD": {
+      "range": [
+       0.0015,
+       0.004,
+       0.0075
+      ],
+      "label": "E",
+      "basis": "NICs and switches; EPYC Venice hosts are on N2"
+     },
+     "Other ASICs": {
+      "range": [
+       0.002,
+       0.005,
+       0.01
+      ],
+      "label": "E",
+      "basis": "host CPUs, switches, DSPs"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    43.2,
+    48.54,
+    54.22
+   ],
+   "p_below_plan": 0.619,
+   "n3_supply_over_need_p50": 0.96,
+   "ceiling_2028_gw_p10_p50_p90": [
+    56.15,
+    65.53,
+    75.72
+   ]
+  },
+  {
+   "case": "Trainium4 all on N3",
+   "overrides": {
+    "trainium4_on_n2_prob": 0.0
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    41.85,
+    46.15,
+    50.65
+   ],
+   "p_below_plan": 0.846,
+   "n3_supply_over_need_p50": 0.88,
+   "ceiling_2028_gw_p10_p50_p90": [
+    54.14,
+    61.92,
+    70.31
+   ]
+  },
+  {
+   "case": "Trainium4 all on N2",
+   "overrides": {
+    "trainium4_on_n2_prob": 1.0
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    41.67,
+    46.01,
+    50.54
+   ],
+   "p_below_plan": 0.85,
+   "n3_supply_over_need_p50": 0.9,
+   "ceiling_2028_gw_p10_p50_p90": [
+    54.14,
+    61.92,
+    70.31
+   ]
+  },
+  {
+   "case": "AI share of N2 2028 = 35%",
+   "overrides": {
+    "ai_share_n2_midyear": {
+     "2026": {
+      "range": [
+       0.0,
+       0.01,
+       0.03
+      ],
+      "label": "E",
+      "basis": "first AI XCDs only"
+     },
+     "2027": {
+      "range": [
+       0.02,
+       0.05,
+       0.1
+      ],
+      "label": "E",
+      "basis": "MI450 XCDs, EPYC Venice hosts, early ASICs"
+     },
+     "2028": {
+      "range": [
+       0.33,
+       0.35,
+       0.37
+      ],
+      "label": "E",
+      "basis": "MI500, later TPUs and Trainium, MTIA on N2 (MediaTek); phones still most of N2"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    41.81,
+    46.13,
+    50.65
+   ],
+   "p_below_plan": 0.845,
+   "n3_supply_over_need_p50": 0.89,
+   "ceiling_2028_gw_p10_p50_p90": [
+    58.37,
+    66.42,
+    75.01
+   ]
+  },
+  {
+   "case": "kW per wafer flat in 2028",
+   "overrides": {
+    "kw_per_wafer_growth_2028": {
+     "range": [
+      0.98,
+      1.0,
+      1.02
+     ]
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    41.77,
+    46.08,
+    50.59
+   ],
+   "p_below_plan": 0.848,
+   "n3_supply_over_need_p50": 0.89,
+   "ceiling_2028_gw_p10_p50_p90": [
+    51.16,
+    57.71,
+    64.55
+   ]
+  }
+ ]
+}

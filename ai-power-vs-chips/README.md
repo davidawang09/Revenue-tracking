@@ -124,6 +124,39 @@ maker; facts in `supply/substrates/inputs/substrate_facts.json`, model ranges in
 | 2028 substrate ceiling | 65.5 GW (55.4-77.5), above the ~46 GW that buyers fund [E] |
 | 2027 chips across input cases | 41.0 (T-glass slow) to 45.9 (substrates and T-glass both fast) [E] |
 
+With the N3 logic cap in the model (v4.1, below), substrates set the 2027 level
+in 40% of runs, and the input cases give 40.8 (T-glass slow) to 44.2 (both fast):
+when substrates deliver, N3 logic caps 2027 instead.
+
+## What the N3 logic check adds (2026-12-11)
+
+Supply-chain workstream 4b. TSMC N3 and N2 wafer starts by month, the AI share
+of them, and the logic wafers that each accelerator and its system silicon
+(host CPUs, switches, NICs, optical DSPs) need. Inputs with sources in
+`supply/logic_wafers/inputs/logic_inputs.json`; model
+`supply/logic_wafers/build_logic.py`; output `supply/logic_wafers/out/logic_balance.json`.
+
+| Result | Value |
+|---|---|
+| N3 wafer starts | 1.87M in 2026, 2.49M in 2027, 2.86M in 2028; about 185k a month at end-2026 and 222k at end-2027 (TrendForce anchors) [F/E] |
+| AI share of N3 | 58% in 2026 and 86% in 2027 (SemiAnalysis) [F] |
+| AI N3 starts for 2027 shipments | 1.75M (1.67-1.83) with a 4-month lag, plus about 0.07M dies banked in 2026 [E] |
+| N3 that the 50 GW plan needs | 1.93M at the trackers' per-wafer figures: 1.52M for accelerators, 0.40M for system silicon. 42.9 GW of the plan is on N3 or N2; 7.2 GW is B300 on 4nm [E] |
+| Why it is tight | N3-dependent GW grows 4.2x (10.3 GW in 2026 to 42.9 in the plan) while AI N3 starts for shipments grow 2.5x: Nvidia moves from Blackwell on 4nm to Rubin on N3 [E] |
+| 2027 logic ceiling | 46.1 GW (41.8-50.6) of facility power, worldwide; below the 50 GW plan in 85% of runs [E] |
+| Cases | trackers' figures only 45.7; all of the 2026 excess counted as need 35.1 (too low against TSMC's CoWoS plan); none of it, with the 2027 yield gain, 50.6 [E] |
+| What moves it | wafers per GW, not TSMC capacity: Rubin at 10 per wafer 50.2; all per-wafer figures x1.5 53.1; system silicon x1.5 43.7, x0.5 48.5; N3 slow or fast 46.0-46.2; lag 3-6 months 44.9-46.8 [E] |
+| 2028 logic ceiling | 61.9 GW (54.1-70.3); below the 65.5 GW substrate ceiling in 64% of runs [E] |
+
+The 2026 calibration is the open question. On the trackers' per-wafer figures,
+the chips Epoch counts in 2026 needed about 0.51M N3 wafers, but about 0.71M AI
+N3 wafers were started for them (SemiAnalysis's share). If all of that excess
+is real need per chip, 2027 logic carries only 35 GW. In 2026, CoWoS was the
+limit (95% used, WS2), so most of the excess is more likely dies that waited
+for packaging; the model counts 0-80% of it as need (mode 30%) and carries part
+of the rest into 2027 as a die bank. Textbook die yields give two to three times
+more packages per wafer than the trackers; the model keeps the trackers' figures.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -155,7 +188,42 @@ Chip cases (US gap p50, GW, and P(chips bind); 2027 / 2028):
 So even if buyers fund all that supply can make, 2028 is near balance (+2 GW),
 because substrates cap it near 65 GW. Power binds hard again only if substrates
 also deliver. (Until 2026-12-11 `chips_at_capacity_2028` held what is now
-`substrates_deliver`.)
+`substrates_deliver`.) These are v4.0 numbers; v4.1 follows.
+
+## Model v4.1: N3 logic inside the chip model (2026-12-11)
+
+`model/chip_inputs_v4.py` now caps 2027 chips at the lowest of purchases, HBM,
+CoWoS, substrates and N3/N2 logic, and the capacity cases use the lower of the
+2028 substrate and logic ceilings. The v4.0 outputs are kept in
+`model/results/chip_inputs_v4_0.json` and `model/results/gap_results_v4_0.json`.
+
+| Year | Global chips, GW (v4.0 → v4.1) | US chips, GW | Gap, GW | P(chips bind) | Weighted (30% government pace) |
+|---|---|---|---|---|---|
+| 2026 | 29.3 → 29.3 | 21.7 → 21.7 | +3.0 → +3.0 | 11% → 11% | 8% → 8% |
+| 2027 | 44.1 → 43.1 | 30.0 → 29.3 | −2.9 → −3.5 | 66% → 69% | 53% → 57% |
+| 2028 | 46.1 → 45.1 | 29.2 → 28.5 | −9.8 → −10.5 | 85% → 87% | 81% → 84% |
+| 2029 | 49.7 → 48.6 | 29.9 → 29.2 | −13.6 → −14.2 | 85% → 87% | 84% → 85% |
+| 2030 | 53.6 → 52.4 | 30.9 → 30.2 | −16.6 → −17.3 | 84% → 86% | 83% → 84% |
+
+Which limit sets 2027: substrates in 40% of runs, N3 logic 34%, purchases 26%,
+HBM and CoWoS under 1%. The lowest physical ceiling is 43.8 GW (39.6-48.1) and
+sits below purchases (46.7) in 74% of runs. Substrates and logic bind at about
+the same level, so lifting one of them adds little: 2027 is 44.5 GW without the
+substrate cap, 44.1 without the logic cap and 46.6 without both.
+
+Chip cases (US gap p50, GW, and P(chips bind); 2027 / 2028):
+
+| Case | What changes | 2027 | 2028 | Cumulative to end-2028 |
+|---|---|---|---|---|
+| Base | — | −3.5 (69%) | −10.5 (87%) | −11.3 |
+| `chips_up` | buyers take all that supply allows in 2027 (43.7 GW); 2028 growth 1.15 | −3.1 (67%) | −7.4 (78%) | −7.7 |
+| `chips_at_capacity_2028` | as `chips_up` in 2027; 2028 at the lower of the substrate and logic ceilings (59.6 GW, 52-67) | −3.1 (67%) | −1.7 (56%) | −2.0 |
+| `substrates_deliver` | substrates stop binding, N3 logic still caps: 2027 45.7 GW; 2028 at the logic ceiling (62 GW) | −1.7 (60%) | −0.1 (50%) | +0.9 |
+| `supply_delivers` | upper bound (the v4.0 `substrates_deliver`): no substrate or logic cap; 2027 49.7 GW; 2028 at the HBM 12-high ceiling (74.3 GW) | +1.0 (45%) | +7.6 (25%) | +11.3 |
+
+So if buyers fund all that supply can make, 2028 is now a coin flip (−1.7 GW,
+chips short in 56% of runs), not +2.2 GW. Power binds clearly in 2028 only if
+substrates and N3 both deliver.
 
 ## Files
 
@@ -164,8 +232,8 @@ also deliver. (Until 2026-12-11 `chips_at_capacity_2028` held what is now
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4 (2026-12-10): v3 power side; chip inputs from the supply-chain workstreams; new cases `v3_chip_inputs`, `chips_at_capacity_2028` and `substrates_deliver` |
-| `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution x demand shock, capped by HBM, CoWoS and substrate ceilings, 2028 substrate ceiling |
+| `model/gap_model_v4.py` | Version 4.1 (2026-12-11; v4.0 2026-12-10): v3 power side; chip inputs from the supply-chain workstreams; cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver` and (v4.1) `supply_delivers` |
+| `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution x demand shock, capped by HBM, CoWoS, substrate and (v4.1) N3/N2 logic ceilings; 2028 substrate, logic and capacity ceilings |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
 | `model/results/` | Model outputs (JSON) |
 | `sites/fetch_epoch.sh` | Downloads Epoch AI's data-center data (CC BY 4.0) |
@@ -204,6 +272,9 @@ also deliver. (Until 2026-12-11 `chips_at_capacity_2028` held what is now
 | `supply/hbm/out/hbm_balance.json` | Output of the HBM script |
 | `supply/substrates/inputs/substrate_facts.json` | ABF film, T-glass and substrate-maker facts with sources and dates (workstream 4) |
 | `supply/substrates/run_sensitivity.py` | Workstream 4 sensitivity: 2027 chips under each substrate input change; output `supply/substrates/out/sensitivity.txt` |
+| `supply/logic_wafers/build_logic.py` | Workstream 4b (Monte Carlo): TSMC N3 and N2 starts by month, AI share, lag to shipments, 2026 calibration, 2027 ceiling at the WS2 plan's mix, 2028 ceiling |
+| `supply/logic_wafers/inputs/logic_inputs.json` | N3/N2 capacity anchors, AI shares, packages per wafer, system silicon per package, calibration, each with its source and label |
+| `supply/logic_wafers/run_sensitivity.py` | Workstream 4b sensitivity: 2027 and 2028 logic ceilings under one input change at a time; output `supply/logic_wafers/out/sensitivity.txt` |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -234,7 +305,10 @@ python3 -I supply/accelerators/epoch_units.py data/epoch_chips supply/accelerato
 python3 -I supply/accelerators/build_2027.py supply/accelerators/out/epoch_rollup.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/plan_2027.json
 # HBM by maker (supply chain, workstream 3)
 python3 -I supply/hbm/build_hbm.py supply/accelerators/out/plan_2027.json supply/hbm/inputs/hbm_inputs.json supply/hbm/out/hbm_balance.json
-# Model v4: chip inputs from workstreams 2-4 (substrate ceiling inside), then the gap model
+# N3/N2 logic wafers (supply chain, workstream 4b); copy the ceilings into the 'logic' block of model/inputs/chip_inputs_v4.json
+python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/epoch_rollup.json supply/logic_wafers/out/logic_balance.json
+python3 -I supply/logic_wafers/run_sensitivity.py
+# Model v4.1: chip inputs from workstreams 2-4b (substrate and logic ceilings inside), then the gap model
 python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json
 python3 -I model/gap_model_v4.py
 # Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
