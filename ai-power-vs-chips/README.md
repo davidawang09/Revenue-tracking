@@ -157,6 +157,57 @@ for packaging; the model counts 0-80% of it as need (mode 30%) and carries part
 of the rest into 2027 as a die bank. Textbook die yields give two to three times
 more packages per wafer than the trackers; the model keeps the trackers' figures.
 
+## What the money check adds (2026-12-11)
+
+Supply-chain workstream 4c. Can buyers pay for what supply can make? Per draw:
+buyer capex x AI-IT share x platform mix (Nvidia, custom, AMD) / IT price per
+facility GW, calibrated so that 2026 spend reproduces 2026 shipments (29.3 GW).
+Eleven buyers: the four big hyperscalers, Oracle, neoclouds, SpaceX/xAI,
+OpenAI and Anthropic direct, sovereign and other, China. Inputs with sources in
+`supply/money/inputs/money_inputs.json`; model `supply/money/build_money.py`;
+output `supply/money/out/money_balance.json`.
+
+| Result | Value |
+|---|---|
+| 2026 calibration | buyers' AI-IT spend $587B before calibration; it implies $359B of Nvidia revenue vs about $370B actual for CY2026; k = 1.08 (0.98-1.18) [E] |
+| IT price per facility GW, $B (2026 / 2027 / 2028) | Nvidia 26.7 / 31.4 / 33.7; custom 12.0 / 13.9 / 14.8; AMD 16.0 / 19.0 / 20.2; blended 21.6 / 23.8 / 24.5 [E] |
+| AI-IT spend, calibrated | $631B in 2026, $1,030B (886-1,196) in 2027, $1,136B (925-1,371) in 2028 [E] |
+| 2027 money ceiling | 43.3 GW (37.5-50.0) vs the lowest physical ceiling 43.8 (39.6-48.1); money is lower in 53% of runs; v4.1 chips with the money cap 40.9 [E] |
+| 2028 money ceiling | 46.3 GW (37.8-55.7) vs 2028 capacity 59.6; money is lower in 93% of runs; SemiAnalysis post-cut 45.6 [E] |
+| By platform, 2027 | Nvidia 23.5 GW, custom 16.5, AMD 3.2 (physical allocation: Nvidia 27.1, custom 13.6, AMD 2.4); 2028: Nvidia 22.8, custom 20.0, AMD 3.4 [E] |
+| Nvidia check | buyers fund $576B (491-675) of Nvidia DC revenue in CY2027 vs an FY28 guide of about $693B; gap $118B (17-205); guide above funded in 93% of runs [E] |
+| What funds the guide | every buyer's 2027 capex x1.21 (AI-IT spend $1,241B), or levered and equity-funded buyers at the top of their ranges ($712B funded); Big-4 at Morgan Stanley's numbers alone funds $617B [E] |
+| Funding of 2027 GW | Big-4 IG 57%, Oracle 6%, neoclouds and SpaceX/xAI (levered) 17%, OpenAI and Anthropic direct (equity) 12%, sovereign, other and China 8% [E] |
+
+2026 to 2027 waterfall (means, GW): 29.3 shipped in 2026, +17.5 from capex
+growth, +2.0 from a higher AI-IT share, +2.2 from the shift to custom chips and
+AMD, -7.4 from the higher price per GW (Rubin, HBM, wafers, DRAM) = 43.6.
+
+Tornado on the 2027 money ceiling (p50 43.3 GW; swing in GW between the p10
+and p90 of each input): AI-IT share 5.7, hyperscaler capex 4.9, SpaceX/xAI
+capex 3.0, OpenAI and Anthropic direct 2.7, Nvidia revenue per GW 2.7, custom
+and AMD share 2.2, neocloud capex 1.4, sovereign and other 1.1, HBM cost for
+custom chips 0.8, Nvidia share of cluster IT 0.3.
+
+Capex cases (money ceiling p50, GW, 2027 / 2028; chips with the money cap):
+
+| Case | 2027 money | 2028 money | P(money < physical), 2027 | Chips 2027 / 2028 | Nvidia revenue funded, 2027 |
+|---|---|---|---|---|---|
+| Base | 43.3 | 46.3 | 53% | 40.9 / 46.3 | $576B |
+| Big-4 at top of range (= Morgan Stanley Nov-2026) | 47.2 | 51.5 | 26% | 42.3 / 51.0 | $617B |
+| Big-4 at bottom of range | 39.8 | 40.4 | 77% | 39.1 / 40.4 | $538B |
+| Levered and equity-funded buyers at top | 51.5 | 59.6 | 6% | 42.8 / 56.7 | $712B |
+| All buyers at top | 56.5 | 66.4 | 1% | 42.9 / 59.1 | $778B |
+| 2027 capex flat on 2026 (all buyers) | 27.5 | — | 100% | 27.5 / — | $375B |
+
+Correction to workstream 3: WS3 priced all 2027 ASIC HBM at the HBM4 rate
+($35.5/GB), +$2.56B per GW. Most 2027 ASICs (TPU 8t/8i, Trainium3, Maia 200)
+use HBM3E, which is still about 56% of ASIC HBM bits in 2028 (Counterpoint).
+WS4c uses a 75/25 HBM3E/HBM4 blend (about $23.5/GB): +$1.05B per GW
+(0.55-1.75). So WS3's ASIC dollar figures are too high: the ASIC IT cost rise
+from HBM price is about 9%, not 21.5%, and the extra 2027 spend from HBM price
+is about $55B, not $81B [E]. WS3's GB and GW ceilings do not change.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -225,6 +276,53 @@ So if buyers fund all that supply can make, 2028 is now a coin flip (−1.7 GW,
 chips short in 57% of runs), not +2.2 GW. Power binds clearly in 2028 only if
 substrates and N3 both deliver.
 
+## Model v4.2: money inside the chip model (2026-12-11)
+
+`model/chip_inputs_v4.py` now caps 2027 chips at the lowest of purchases, HBM,
+CoWoS, substrates, N3/N2 logic and money (WS4c), and 2028 chips at the lower of
+2028 capacity and 2028 money, per draw. The two money ceilings are joint
+(rank correlation 0.66) and linked to purchases (0.3). The v3 demand shock (10%
+chance of -10%) is off: the money ceiling now carries demand-side risk.
+`model/gap_model_v4.py` draws 2028 global chips from that triple, linked to
+2027 (rank correlation 0.52), not as 2027 x growth. The v4.1 outputs are kept
+in `model/results/chip_inputs_v4_1.json` and `model/results/gap_results_v4_1.json`.
+
+| Year | Global chips, GW (v4.1 → v4.2) | US chips, GW | Gap, GW | P(chips bind) | Weighted (30% government pace) |
+|---|---|---|---|---|---|
+| 2026 | 29.3 → 29.3 | 21.7 → 21.7 | +3.0 → +3.0 | 11% → 11% | 8% → 8% |
+| 2027 | 43.1 → 41.4 (37.0-45.6) | 29.3 → 28.1 | −3.5 → −4.7 | 69% → 75% | 57% → 63% |
+| 2028 | 45.1 → 46.3 (37.9-54.8) | 28.5 → 29.1 | −10.5 → −10.1 | 87% → 87% | 84% → 83% |
+| 2029 | 48.6 → 49.7 | 29.2 → 29.8 | −14.2 → −13.8 | 87% → 87% | 85% → 86% |
+| 2030 | 52.4 → 53.4 | 30.2 → 30.8 | −17.3 → −16.8 | 86% → 86% | 84% → 84% |
+
+Which limit sets 2027: money in 50% of runs, substrates 25%, N3 logic 17%,
+purchases 8%, HBM and CoWoS under 1%. Without the money cap 2027 is 43.4 GW
+(39.4-47.4). Money sits at par with the physical ceilings in 2027, so lifting
+one physical limit adds little: 2027 is 41.7 GW without the logic cap, 42.2
+without the substrate cap and 42.8 without both. The substrate sensitivity
+range for 2027 chips narrows from 40.8-44.2 GW (v4.1) to 39.7-42.1.
+In 2028 money is below capacity in 93% of runs: 2028 chips 46.3 GW (37.8-54.8),
+growth on 2027 1.12 (0.95-1.30).
+
+Chip cases (US gap p50, GW, and P(chips bind); 2027 / 2028). The capacity
+cases are "buyers fund all that supply can make", so they have no money cap.
+
+| Case | What changes | 2027 | 2028 | Cumulative to end-2028 |
+|---|---|---|---|---|
+| Base (v4.2) | — | −4.7 (75%) | −10.1 (87%) | −12.1 |
+| `no_money_cap` | v4.1 chips without the money cap or the demand shock: 2027 43.4 GW; 2028 growth 1.05 | −3.3 (68%) | −10.3 (86%) | −10.9 |
+| `chips_up` | buyers take all that supply allows in 2027 (43.7 GW); 2028 growth 1.15 | −3.1 (67%) | −7.4 (78%) | −7.7 |
+| `chips_at_capacity_2028` | as `chips_up` in 2027; 2028 at the lower of the substrate and logic ceilings (59.6 GW) | −3.1 (67%) | −1.7 (57%) | −2.0 |
+| `substrates_deliver` | substrates stop binding, N3 logic still caps: 2027 45.7 GW; 2028 at the logic ceiling (62 GW) | −1.7 (60%) | −0.1 (50%) | +0.9 |
+| `supply_delivers` | no substrate or logic cap; 2027 49.7 GW; 2028 at the HBM 12-high ceiling (74.3 GW) | +1.0 (45%) | +7.6 (25%) | +11.3 |
+| `power_at_gov_pace` | power side at the government-data pace | +2.5 (34%) | −5.8 (75%) | +4.0 |
+
+So the money check moves 2027 about 1.7 GW lower (worldwide) and leaves 2028
+where SemiAnalysis's post-cut number is (46.3 vs 45.6 GW). For the US the gap
+is about 1.2 GW deeper in 2027 and about the same in 2028. The capacity cases
+show what happens if buyers fund more than their p50 budgets: each needs
+2027-2028 capex near the top of every range (see the capex cases above).
+
 ## Files
 
 | Path | What it is |
@@ -232,8 +330,8 @@ substrates and N3 both deliver.
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.1 (2026-12-11; v4.0 2026-12-10): v3 power side; chip inputs from the supply-chain workstreams; cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver` and (v4.1) `supply_delivers` |
-| `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution x demand shock, capped by HBM, CoWoS, substrate and (v4.1) N3/N2 logic ceilings; 2028 substrate, logic and capacity ceilings |
+| `model/gap_model_v4.py` | Version 4.2 (2026-12-11; v4.1 and v4.0 earlier): v3 power side; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers` and (v4.2) `no_money_cap` |
+| `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
 | `model/results/` | Model outputs (JSON) |
 | `sites/fetch_epoch.sh` | Downloads Epoch AI's data-center data (CC BY 4.0) |
@@ -275,6 +373,9 @@ substrates and N3 both deliver.
 | `supply/logic_wafers/build_logic.py` | Workstream 4b (Monte Carlo): TSMC N3 and N2 starts by month, AI share, lag to shipments, 2026 calibration, 2027 ceiling at the WS2 plan's mix, 2028 ceiling |
 | `supply/logic_wafers/inputs/logic_inputs.json` | N3/N2 capacity anchors, AI shares, packages per wafer, system silicon per package, calibration, each with its source and label |
 | `supply/logic_wafers/run_sensitivity.py` | Workstream 4b sensitivity: 2027 and 2028 logic ceilings under one input change at a time; output `supply/logic_wafers/out/sensitivity.txt` |
+| `supply/money/build_money.py` | Workstream 4c (Monte Carlo): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated to 2026 shipments; physical comparison, Nvidia guide check, funding split, tornado, waterfall, capex cases |
+| `supply/money/inputs/money_inputs.json` | Capex by buyer 2026-2028, AI-IT shares, platform mix, prices per GW (Nvidia revenue per GW, custom and AMD cost build-up), each with its source and label |
+| `supply/money/out/money_balance.json` | Output of the money script; `for_chip_model` goes into the 'money' block of `model/inputs/chip_inputs_v4.json` |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -308,7 +409,10 @@ python3 -I supply/hbm/build_hbm.py supply/accelerators/out/plan_2027.json supply
 # N3/N2 logic wafers (supply chain, workstream 4b); copy the ceilings into the 'logic' block of model/inputs/chip_inputs_v4.json
 python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/epoch_rollup.json supply/logic_wafers/out/logic_balance.json
 python3 -I supply/logic_wafers/run_sensitivity.py
-# Model v4.1: chip inputs from workstreams 2-4b (substrate and logic ceilings inside), then the gap model
+# Dollar ceiling (supply chain, workstream 4c); needs the physical-only (v4.1) chip inputs;
+# copy 'for_chip_model' into the 'money' block of model/inputs/chip_inputs_v4.json
+python3 -I supply/money/build_money.py supply/money/inputs/money_inputs.json model/results/chip_inputs_v4_1.json supply/hbm/out/hbm_balance.json supply/money/out/money_balance.json
+# Model v4.2: chip inputs from workstreams 2-4c (substrate, logic and money ceilings inside), then the gap model
 python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json
 python3 -I model/gap_model_v4.py
 # Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)

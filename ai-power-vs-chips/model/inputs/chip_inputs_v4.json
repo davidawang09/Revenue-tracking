@@ -66,7 +66,7 @@
    ]
   },
   "execution_basis": "Share of the 2027 vendor plan that ships in 2027 (E). Nvidia: B300 is mature; Rubin is new (HBM4 at high pin speed, N3P, Vera); Blackwell racks slipped about a quarter in 2024-25. Google: TPU volumes beat plans in 2025-26. Amazon: Trainium3 ramp, Trainium4 start. AMD: first rack-scale system (Helios, MI450). Other ASICs: first-generation parts (OpenAI XPU, Maia, MTIA) slip often.",
-  "demand_shock_prob": 0.1,
+  "demand_shock_prob": 0.0,
   "demand_shock_mult": [
    0.8,
    0.86,
@@ -93,7 +93,9 @@
    54.18,
    60.68,
    67.2
-  ]
+  ],
+  "demand_shock_prob_v41": 0.1,
+  "demand_shock_note": "v4.2: set to 0; the WS4c money ceiling now carries the demand-side risk (v4.1 used 0.1)."
  },
  "growth": {
   "2028": [
@@ -113,7 +115,13 @@
   ],
   "format": "median, p10, p90 (two-piece lognormal, as in v3)",
   "basis_2028": "2028 is a purchases question, not a supply one: substrates carry ~65 GW (WS4), HBM ~74 GW (WS3) and packaging ~83 GW (WS2), but SemiAnalysis's Nov 13 update has 2028 deployments at 38 GW IT (45.6 facility). v3 growth kept (1.05): with 2027 at ~44 GW the 2028 median stays near 46 GW (E).",
-  "basis_2029_2030": "Unchanged from v3 (E)."
+  "basis_2029_2030": "Unchanged from v3 (E).",
+  "2028_v41": [
+   1.05,
+   0.88,
+   1.25
+  ],
+  "basis_2028_v42": "v4.2: 2028 chips = the lower of the 2028 capacity ceiling (substrates, N3/N2 logic) and the WS4c money ceiling, per draw; the 2028 growth triple written to the results is chips 2028 / chips 2027. The v4.1 growth (1.05) is kept as 2028_v41 for the no_money_cap case."
  },
  "substrate": {
   "_about": "WS4: substrates and T-glass. Ceiling in facility GW = 2026 chip GW x 2026 slack x min(substrate SAP growth, T-glass growth) / change in SAP load per GW. Growth = calendar-year average 2027 over 2026, for AI accelerators (E).",
@@ -179,5 +187,21 @@
   "rho_2027_2028_basis": "Rank correlation of the 2027 and 2028 ceilings inside build_logic.py (shared kW per wafer and N3 path).",
   "basis_2027": "AI N3 starts for 2027 shipments ~1.75M (SemiAnalysis: AI 86% of N3 in 2027; TrendForce: N3 >180k/month at end-2026, 210k by mid-2027) plus ~0.07M banked 2026 dies, against ~1.93M needed at the trackers' figures for the 50 GW plan (42.9 GW of it on N3 or N2) (F/E).",
   "basis_2028": "AI N3 + N2 starts for 2028 shipments ~2.74M at ~20.5 kW of facility power per wafer x a 2028 change in kW per wafer (0.95-1.2), plus 0.5-3 GW of Blackwell on 4nm (E)."
+ },
+ "money": {
+  "ceiling_2027": [
+   37.45,
+   43.3,
+   50.04
+  ],
+  "ceiling_2028": [
+   37.82,
+   46.3,
+   55.71
+  ],
+  "rho_2027_2028": 0.662,
+  "rho_with_plan": 0.3,
+  "source": "supply/money/out/money_balance.json (WS4c, 2026-12-11): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated on 2026 shipments",
+  "basis": "p10, p50, p90 of the facility GW buyers can pay for. Money and vendor plans move together a little (rho 0.3 with the plan factor): plans follow orders."
  }
 }

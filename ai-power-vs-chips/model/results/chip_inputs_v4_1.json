@@ -1,0 +1,280 @@
+{
+ "basis": {
+  "draws": 50000,
+  "seed": 20261212,
+  "unit": "global facility GW of new accelerators (chip TDP x 1.9)",
+  "inputs": "model/inputs/chip_inputs_v4.json",
+  "plan": "supply/accelerators/out/plan_2027.json",
+  "hbm": "supply/hbm/out/hbm_balance.json"
+ },
+ "chip26": [
+  29.26,
+  27.71,
+  30.97
+ ],
+ "chip26_parts": {
+  "count_p10_p50_p90": [
+   26.7,
+   27.94,
+   29.2
+  ],
+  "nvidia_revenue_check_cy2026_gw_p10_p50_p90": [
+   16.91,
+   17.88,
+   19.08
+  ],
+  "nvidia_uplift_gw_p10_p50_p90": [
+   -0.36,
+   0.13,
+   0.73
+  ],
+  "hbm_residual_in_chips_gw_p10_p50_p90": [
+   0.33,
+   1.08,
+   2.26
+  ]
+ },
+ "chip27": [
+  43.1,
+  38.81,
+  47.2
+ ],
+ "chip27_parts": {
+  "vendor_plan_gw_p10_p50_p90": [
+   45.11,
+   50.0,
+   55.54
+  ],
+  "after_execution_gw_p10_p50_p90": [
+   42.43,
+   47.19,
+   52.59
+  ],
+  "purchases_after_demand_shock_gw_p10_p50_p90": [
+   41.13,
+   46.69,
+   52.33
+  ],
+  "hbm_ceiling_with_part_of_8hi_lever_gw_p10_p50_p90": [
+   51.3,
+   57.07,
+   63.17
+  ],
+  "cowos_ceiling_gw_p10_p50_p90": [
+   54.32,
+   60.69,
+   67.22
+  ],
+  "substrate_ceiling_gw_p10_p50_p90": [
+   40.06,
+   45.76,
+   52.18
+  ],
+  "substrate_parts": {
+   "sap_growth_p10_p50_p90": [
+    1.56,
+    1.75,
+    1.94
+   ],
+   "tglass_growth_p10_p50_p90": [
+    1.51,
+    1.71,
+    1.93
+   ],
+   "tglass_is_tighter_share": 0.587,
+   "load_per_gw_p10_p50_p90": [
+    1.05,
+    1.1,
+    1.17
+   ],
+   "slack_2026_p10_p50_p90": [
+    1.02,
+    1.04,
+    1.06
+   ]
+  },
+  "p_substrate_below_purchases": 0.559,
+  "p_substrate_below_plan": 0.788,
+  "p_substrate_below_hbm_ceiling": 0.953,
+  "logic_ceiling_gw_p10_p50_p90": [
+   41.77,
+   46.07,
+   50.6
+  ],
+  "p_logic_below_purchases": 0.556,
+  "p_logic_below_plan": 0.819,
+  "p_logic_below_substrates": 0.481,
+  "lowest_physical_ceiling_gw_p10_p50_p90": [
+   39.56,
+   43.84,
+   48.08
+  ],
+  "p_physical_below_purchases": 0.736,
+  "chip27_without_logic_cap_p10_p50_p90": [
+   39.06,
+   44.06,
+   49.06
+  ],
+  "chip27_without_substrate_cap_p10_p50_p90": [
+   40.15,
+   44.53,
+   48.69
+  ],
+  "chip27_without_substrate_or_logic_cap_p10_p50_p90": [
+   41.13,
+   46.64,
+   51.88
+  ],
+  "share_binding": {
+   "purchases": 0.264,
+   "substrates": 0.395,
+   "logic": 0.335,
+   "hbm": 0.004,
+   "cowos": 0.001
+  },
+  "by_vendor": {
+   "Nvidia": {
+    "plan_gw_p10_p50_p90": [
+     25.75,
+     28.18,
+     30.9
+    ],
+    "execution_p10_p50_p90": [
+     0.93,
+     0.96,
+     1.0
+    ],
+    "after_execution_gw_p10_p50_p90": [
+     24.66,
+     27.14,
+     29.94
+    ]
+   },
+   "Google": {
+    "plan_gw_p10_p50_p90": [
+     8.67,
+     9.77,
+     11.0
+    ],
+    "execution_p10_p50_p90": [
+     0.95,
+     0.99,
+     1.03
+    ],
+    "after_execution_gw_p10_p50_p90": [
+     8.57,
+     9.71,
+     10.98
+    ]
+   },
+   "Amazon": {
+    "plan_gw_p10_p50_p90": [
+     3.99,
+     4.72,
+     5.59
+    ],
+    "execution_p10_p50_p90": [
+     0.89,
+     0.94,
+     0.99
+    ],
+    "after_execution_gw_p10_p50_p90": [
+     3.73,
+     4.43,
+     5.28
+    ]
+   },
+   "AMD": {
+    "plan_gw_p10_p50_p90": [
+     2.96,
+     3.63,
+     4.44
+    ],
+    "execution_p10_p50_p90": [
+     0.73,
+     0.84,
+     0.93
+    ],
+    "after_execution_gw_p10_p50_p90": [
+     2.39,
+     3.02,
+     3.78
+    ]
+   },
+   "Other ASICs": {
+    "plan_gw_p10_p50_p90": [
+     2.77,
+     3.62,
+     4.66
+    ],
+    "execution_p10_p50_p90": [
+     0.66,
+     0.79,
+     0.9
+    ],
+    "after_execution_gw_p10_p50_p90": [
+     2.07,
+     2.82,
+     3.78
+    ]
+   }
+  }
+ },
+ "substrate_2028": {
+  "ceiling_gw_p10_p50_p90": [
+   55.41,
+   65.49,
+   77.48
+  ],
+  "basis": "2027 substrate ceiling x min(substrate, T-glass growth in 2028) / change in load per GW"
+ },
+ "logic_2028": {
+  "ceiling_gw_p10_p50_p90": [
+   54.15,
+   61.95,
+   70.34
+  ],
+  "basis": "WS4b: AI N3 + N2 starts for 2028 shipments x facility kW per wafer (2027 mix, x change in 2028) + Blackwell on 4nm"
+ },
+ "capacity_2028": {
+  "ceiling_gw_p10_p50_p90": [
+   52.49,
+   59.55,
+   66.98
+  ],
+  "p_logic_tighter": 0.64,
+  "basis": "lower of the 2028 substrate and logic ceilings, per draw"
+ },
+ "chip27_plan_capped": [
+  43.74,
+  39.54,
+  47.87
+ ],
+ "chip27_plan_without_substrate_cap": [
+  45.66,
+  41.61,
+  49.72
+ ],
+ "chip27_plan_without_substrate_or_logic_cap": [
+  49.68,
+  45.07,
+  54.36
+ ],
+ "growth": {
+  "2028": [
+   1.05,
+   0.88,
+   1.25
+  ],
+  "2029": [
+   1.08,
+   0.9,
+   1.28
+  ],
+  "2030": [
+   1.08,
+   0.9,
+   1.28
+  ]
+ }
+}

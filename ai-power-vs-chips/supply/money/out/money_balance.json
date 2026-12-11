@@ -1,0 +1,747 @@
+{
+ "basis": {
+  "draws": 50000,
+  "seed": 20261213,
+  "unit": "global facility GW of new accelerators (chip TDP x 1.9), $B nominal",
+  "inputs": "supply/money/inputs/money_inputs.json",
+  "chip_inputs": "model/results/chip_inputs_v4_1.json",
+  "hbm": "supply/hbm/out/hbm_balance.json",
+  "method": "buyer capex x AI-IT share x platform mix / IT price per facility GW; calibrated per draw so 2026 spend reproduces 2026 shipments (chip26)"
+ },
+ "calibration_2026": {
+  "raw_buyer_gw_p10_p50_p90": [
+   25.2,
+   27.2,
+   29.3
+  ],
+  "chip26_p10_p50_p90": [
+   27.7,
+   29.3,
+   31.0
+  ],
+  "k_p10_p50_p90": [
+   0.981,
+   1.077,
+   1.183
+  ],
+  "ai_it_spend_2026_raw_b_p10_p50_p90": [
+   552.0,
+   587.0,
+   621.0
+  ],
+  "nvidia_cluster_spend_2026_raw_b_p10_p50_p90": [
+   433.0,
+   461.0,
+   489.0
+  ],
+  "implied_nvidia_revenue_2026_raw_b_p10_p50_p90": [
+   334.0,
+   359.0,
+   386.0
+  ],
+  "check": "Nvidia CY2026 DC revenue is about $370B (Q1-Q3 FY27 $271.8B + 2/3 of the Q4 guide + Jan 2026)",
+  "gw_by_platform_raw_2026": {
+   "nvidia": [
+    15.7,
+    17.2,
+    18.9
+   ],
+   "custom": [
+    7.5,
+    8.3,
+    9.1
+   ],
+   "amd": [
+    1.4,
+    1.7,
+    1.9
+   ]
+  },
+  "ws2_2026_count_by_vendor_facility_gw": {
+   "Nvidia": 17.63,
+   "Google": 5.65,
+   "Amazon": 2.02,
+   "AMD": 1.78,
+   "Other ASICs": 0.85
+  }
+ },
+ "price_per_facility_gw_b": {
+  "nvidia_2026": [
+   24.8,
+   26.7,
+   28.6
+  ],
+  "nvidia_2027": [
+   29.3,
+   31.4,
+   33.6
+  ],
+  "nvidia_2028": [
+   31.1,
+   33.7,
+   36.6
+  ],
+  "custom_2026": [
+   11.4,
+   12.0,
+   12.6
+  ],
+  "custom_2027": [
+   13.2,
+   13.9,
+   14.7
+  ],
+  "custom_2028": [
+   13.9,
+   14.8,
+   15.8
+  ],
+  "amd_2026": [
+   14.9,
+   16.0,
+   17.1
+  ],
+  "amd_2027": [
+   17.9,
+   19.0,
+   20.2
+  ],
+  "amd_2028": [
+   18.8,
+   20.2,
+   21.7
+  ]
+ },
+ "custom_hbm_cost_per_gw_b": {
+  "2026": [
+   1.86,
+   1.86,
+   1.86
+  ],
+  "2027": [
+   2.66,
+   2.96,
+   3.32
+  ],
+  "2028": [
+   3.07,
+   3.68,
+   4.4
+  ]
+ },
+ "blended_price_per_gw_b": {
+  "2026": [
+   20.5,
+   21.6,
+   22.6
+  ],
+  "2027": [
+   22.8,
+   23.8,
+   24.9
+  ],
+  "2028": [
+   23.3,
+   24.5,
+   25.9
+  ]
+ },
+ "ai_it_spend_b": {
+  "2026": {
+   "raw": [
+    552.0,
+    587.0,
+    621.0
+   ],
+   "calibrated": [
+    587.0,
+    631.0,
+    679.0
+   ]
+  },
+  "2027": {
+   "raw": [
+    837.0,
+    957.0,
+    1093.0
+   ],
+   "calibrated": [
+    886.0,
+    1030.0,
+    1196.0
+   ]
+  },
+  "2028": {
+   "raw": [
+    870.0,
+    1056.0,
+    1257.0
+   ],
+   "calibrated": [
+    925.0,
+    1136.0,
+    1371.0
+   ]
+  }
+ },
+ "ai_it_spend_by_buyer_p50_b": {
+  "2026": {
+   "Alphabet": 90.0,
+   "Amazon": 89.6,
+   "Microsoft": 77.5,
+   "Meta": 70.0,
+   "Oracle": 52.9,
+   "Neoclouds": 78.0,
+   "SpaceX/xAI": 34.2,
+   "Anthropic (direct)": 18.7,
+   "OpenAI (direct)": 9.6,
+   "Sovereign, enterprise, other": 60.0,
+   "China (US chips)": 5.6
+  },
+  "2027": {
+   "Alphabet": 154.0,
+   "Amazon": 133.4,
+   "Microsoft": 112.6,
+   "Meta": 105.9,
+   "Oracle": 64.9,
+   "Neoclouds": 119.0,
+   "SpaceX/xAI": 93.0,
+   "Anthropic (direct)": 41.3,
+   "OpenAI (direct)": 31.0,
+   "Sovereign, enterprise, other": 88.7,
+   "China (US chips)": 8.2
+  },
+  "2028": {
+   "Alphabet": 161.9,
+   "Amazon": 139.3,
+   "Microsoft": 126.9,
+   "Meta": 111.8,
+   "Oracle": 64.8,
+   "Neoclouds": 126.7,
+   "SpaceX/xAI": 102.3,
+   "Anthropic (direct)": 68.4,
+   "OpenAI (direct)": 37.1,
+   "Sovereign, enterprise, other": 101.1,
+   "China (US chips)": 9.6
+  }
+ },
+ "money_gw": {
+  "2026": [
+   27.7,
+   29.3,
+   31.0
+  ],
+  "2027": [
+   37.5,
+   43.3,
+   50.0
+  ],
+  "2028": [
+   37.8,
+   46.3,
+   55.7
+  ]
+ },
+ "money_gw_by_platform": {
+  "2026": {
+   "nvidia": [
+    17.4,
+    18.6,
+    19.9
+   ],
+   "custom": [
+    8.1,
+    8.9,
+    9.7
+   ],
+   "amd": [
+    1.5,
+    1.8,
+    2.0
+   ]
+  },
+  "2027": {
+   "nvidia": [
+    19.9,
+    23.5,
+    27.8
+   ],
+   "custom": [
+    14.3,
+    16.5,
+    19.0
+   ],
+   "amd": [
+    2.6,
+    3.2,
+    3.9
+   ]
+  },
+  "2028": {
+   "nvidia": [
+    18.1,
+    22.8,
+    28.2
+   ],
+   "custom": [
+    16.4,
+    20.0,
+    24.1
+   ],
+   "amd": [
+    2.6,
+    3.4,
+    4.4
+   ]
+  }
+ },
+ "money_gw_by_buyer_p50": {
+  "2026": {
+   "Alphabet": 5.85,
+   "Amazon": 4.8,
+   "Microsoft": 3.34,
+   "Meta": 3.36,
+   "Oracle": 2.28,
+   "Neoclouds": 3.21,
+   "SpaceX/xAI": 1.38,
+   "Anthropic (direct)": 1.68,
+   "OpenAI (direct)": 0.58,
+   "Sovereign, enterprise, other": 2.53,
+   "China (US chips)": 0.23
+  },
+  "2027": {
+   "Alphabet": 9.13,
+   "Amazon": 6.58,
+   "Microsoft": 4.28,
+   "Meta": 4.82,
+   "Oracle": 2.48,
+   "Neoclouds": 4.2,
+   "SpaceX/xAI": 3.19,
+   "Anthropic (direct)": 3.2,
+   "OpenAI (direct)": 1.74,
+   "Sovereign, enterprise, other": 3.18,
+   "China (US chips)": 0.28
+  },
+  "2028": {
+   "Alphabet": 9.19,
+   "Amazon": 6.67,
+   "Microsoft": 4.64,
+   "Meta": 4.98,
+   "Oracle": 2.35,
+   "Neoclouds": 4.19,
+   "SpaceX/xAI": 3.27,
+   "Anthropic (direct)": 4.96,
+   "OpenAI (direct)": 2.06,
+   "Sovereign, enterprise, other": 3.38,
+   "China (US chips)": 0.31
+  }
+ },
+ "funding_split_of_gw": {
+  "2026": {
+   "Microsoft, Alphabet, Amazon, Meta (IG, cash-rich)": 0.593,
+   "Oracle (BBB-)": 0.078,
+   "Neoclouds and SpaceX/xAI (levered)": 0.157,
+   "OpenAI and Anthropic direct (equity-funded)": 0.077,
+   "Sovereign, enterprise, other, China": 0.094
+  },
+  "2027": {
+   "Microsoft, Alphabet, Amazon, Meta (IG, cash-rich)": 0.574,
+   "Oracle (BBB-)": 0.057,
+   "Neoclouds and SpaceX/xAI (levered)": 0.172,
+   "OpenAI and Anthropic direct (equity-funded)": 0.115,
+   "Sovereign, enterprise, other, China": 0.081
+  },
+  "2028": {
+   "Microsoft, Alphabet, Amazon, Meta (IG, cash-rich)": 0.55,
+   "Oracle (BBB-)": 0.051,
+   "Neoclouds and SpaceX/xAI (levered)": 0.163,
+   "OpenAI and Anthropic direct (equity-funded)": 0.154,
+   "Sovereign, enterprise, other, China": 0.08
+  }
+ },
+ "y2027": {
+  "money_gw_p10_p50_p90": [
+   37.5,
+   43.3,
+   50.0
+  ],
+  "lowest_physical_ceiling_p10_p50_p90": [
+   39.6,
+   43.8,
+   48.1
+  ],
+  "chips_v41_p10_p50_p90": [
+   38.7,
+   42.9,
+   47.0
+  ],
+  "p_money_below_physical": 0.528,
+  "p_money_below_chips_v41": 0.464,
+  "chips_with_money_cap_p10_p50_p90": [
+   36.8,
+   40.9,
+   44.9
+  ],
+  "spend_needed_for_physical_ceiling_b_p10_p50_p90": [
+   984.0,
+   1102.0,
+   1229.0
+  ],
+  "spend_needed_for_v41_chips_b_p10_p50_p90": [
+   963.0,
+   1079.0,
+   1201.0
+  ],
+  "spend_buyers_fund_calibrated_b_p10_p50_p90": [
+   886.0,
+   1030.0,
+   1196.0
+  ],
+  "spend_growth_needed_vs_2026_p10_p50_p90": [
+   0.5,
+   0.71,
+   0.93
+  ],
+  "spend_growth_funded_vs_2026_p10_p50_p90": [
+   0.43,
+   0.63,
+   0.86
+  ],
+  "shortfall_vs_v41_chips_b_p10_p50_p90": [
+   -149.0,
+   48.0,
+   232.0
+  ],
+  "nvidia_fy28_guide_dc_b_p10_p50_p90": [
+   678.0,
+   693.0,
+   712.0
+  ],
+  "nvidia_revenue_buyers_fund_b_p10_p50_p90": [
+   491.0,
+   576.0,
+   675.0
+  ],
+  "nvidia_guide_minus_funded_b_p10_p50_p90": [
+   17.0,
+   118.0,
+   205.0
+  ],
+  "p_nvidia_guide_above_funded": 0.933,
+  "waterfall_means": [
+   {
+    "step": "2026 shipments (calibration)",
+    "gw": 29.3
+   },
+   {
+    "step": "Capex growth 2026 -> 2027",
+    "delta_gw": 17.5
+   },
+   {
+    "step": "Change in AI-IT share of capex",
+    "delta_gw": 2.0
+   },
+   {
+    "step": "Shift to custom chips and AMD",
+    "delta_gw": 2.2
+   },
+   {
+    "step": "Higher price per GW (Rubin, HBM, wafers, DRAM)",
+    "delta_gw": -7.4
+   },
+   {
+    "step": "2027 money ceiling (mean)",
+    "gw": 43.6
+   }
+  ],
+  "tornado_p50": {
+   "base_p50": 43.3,
+   "rows": [
+    {
+     "input": "AI-IT share of 2027 capex, all buyers (p10 / p90)",
+     "at_low": 40.5,
+     "at_high": 46.2,
+     "swing": 5.7
+    },
+    {
+     "input": "Hyperscaler 2027 capex (all five at p10 / p90 of range)",
+     "at_low": 40.9,
+     "at_high": 45.9,
+     "swing": 4.9
+    },
+    {
+     "input": "SpaceX/xAI 2027 capex (p10 / p90)",
+     "at_low": 42.0,
+     "at_high": 45.0,
+     "swing": 3.0
+    },
+    {
+     "input": "OpenAI + Anthropic direct 2027 (p10 / p90)",
+     "at_low": 42.1,
+     "at_high": 44.8,
+     "swing": 2.7
+    },
+    {
+     "input": "Nvidia revenue per GW in 2027 ($24.5B mode; p90 / p10)",
+     "at_low": 42.0,
+     "at_high": 44.7,
+     "swing": 2.7
+    },
+    {
+     "input": "Custom and AMD share of 2027 spend (p10 / p90)",
+     "at_low": 42.2,
+     "at_high": 44.4,
+     "swing": 2.2
+    },
+    {
+     "input": "Neocloud 2027 capex (p10 / p90)",
+     "at_low": 42.6,
+     "at_high": 44.0,
+     "swing": 1.4
+    },
+    {
+     "input": "Sovereign, enterprise, other 2027 (p10 / p90)",
+     "at_low": 42.8,
+     "at_high": 43.9,
+     "swing": 1.1
+    },
+    {
+     "input": "HBM cost rise for custom chips in 2027 (p90 / p10)",
+     "at_low": 42.9,
+     "at_high": 43.7,
+     "swing": 0.8
+    },
+    {
+     "input": "Nvidia share of cluster IT (p10 / p90)",
+     "at_low": 43.5,
+     "at_high": 43.1,
+     "swing": 0.3
+    }
+   ]
+  }
+ },
+ "y2028": {
+  "money_gw_p10_p50_p90": [
+   37.8,
+   46.3,
+   55.7
+  ],
+  "capacity_ceiling_p10_p50_p90": [
+   52.5,
+   59.6,
+   67.0
+  ],
+  "p_money_below_capacity": 0.927,
+  "chips_with_money_cap_p10_p50_p90": [
+   37.8,
+   46.3,
+   54.7
+  ],
+  "model_v41_2028_p10_p50_p90": [
+   36.7,
+   44.8,
+   54.7
+  ],
+  "money_growth_2028_over_2027_p10_p50_p90": [
+   0.919,
+   1.067,
+   1.228
+  ],
+  "chips28_over_chips27_with_money_p10_p50_p90": [
+   0.954,
+   1.126,
+   1.324
+  ],
+  "sa_post_cut_facility_gw": 45.6,
+  "nvidia_revenue_buyers_fund_2028_b_p10_p50_p90": [
+   483.0,
+   601.0,
+   732.0
+  ]
+ },
+ "cases": {
+  "base": {
+   "ai_it_spend_2027_calibrated_b_p10_p50_p90": [
+    886.0,
+    1030.0,
+    1196.0
+   ],
+   "money_2027_gw_p10_p50_p90": [
+    37.5,
+    43.3,
+    50.0
+   ],
+   "money_2028_gw_p10_p50_p90": [
+    37.8,
+    46.3,
+    55.7
+   ],
+   "p_money_below_physical_2027": 0.528,
+   "p_money_below_capacity_2028": 0.927,
+   "chips_2027_with_money_cap_p50": 40.9,
+   "chips_2028_with_money_cap_p50": 46.3,
+   "nvidia_revenue_buyers_fund_2027_b_p10_p50_p90": [
+    491.0,
+    576.0,
+    675.0
+   ],
+   "p_nvidia_guide_above_funded": 0.933
+  },
+  "big4_top_of_range_2027_2028 (= Morgan Stanley Nov-2026, within $10B)": {
+   "ai_it_spend_2027_calibrated_b_p10_p50_p90": [
+    985.0,
+    1114.0,
+    1262.0
+   ],
+   "money_2027_gw_p10_p50_p90": [
+    42.0,
+    47.2,
+    53.1
+   ],
+   "money_2028_gw_p10_p50_p90": [
+    44.5,
+    51.5,
+    59.5
+   ],
+   "p_money_below_physical_2027": 0.259,
+   "p_money_below_capacity_2028": 0.834,
+   "chips_2027_with_money_cap_p50": 42.3,
+   "chips_2028_with_money_cap_p50": 51.0,
+   "nvidia_revenue_buyers_fund_2027_b_p10_p50_p90": [
+    541.0,
+    617.0,
+    706.0
+   ],
+   "p_nvidia_guide_above_funded": 0.862
+  },
+  "big4_bottom_of_range_2027_2028": {
+   "ai_it_spend_2027_calibrated_b_p10_p50_p90": [
+    834.0,
+    953.0,
+    1090.0
+   ],
+   "money_2027_gw_p10_p50_p90": [
+    35.1,
+    39.8,
+    45.2
+   ],
+   "money_2028_gw_p10_p50_p90": [
+    34.0,
+    40.4,
+    47.7
+   ],
+   "p_money_below_physical_2027": 0.774,
+   "p_money_below_capacity_2028": 0.993,
+   "chips_2027_with_money_cap_p50": 39.1,
+   "chips_2028_with_money_cap_p50": 40.4,
+   "nvidia_revenue_buyers_fund_2027_b_p10_p50_p90": [
+    466.0,
+    538.0,
+    623.0
+   ],
+   "p_nvidia_guide_above_funded": 0.989
+  },
+  "levered_and_equity_funded_buyers_at_top_2027_2028": {
+   "ai_it_spend_2027_calibrated_b_p10_p50_p90": [
+    1131.0,
+    1246.0,
+    1372.0
+   ],
+   "money_2027_gw_p10_p50_p90": [
+    46.7,
+    51.5,
+    56.9
+   ],
+   "money_2028_gw_p10_p50_p90": [
+    53.5,
+    59.6,
+    66.2
+   ],
+   "p_money_below_physical_2027": 0.063,
+   "p_money_below_capacity_2028": 0.495,
+   "chips_2027_with_money_cap_p50": 42.8,
+   "chips_2028_with_money_cap_p50": 56.7,
+   "nvidia_revenue_buyers_fund_2027_b_p10_p50_p90": [
+    649.0,
+    712.0,
+    784.0
+   ],
+   "p_nvidia_guide_above_funded": 0.363
+  },
+  "all_buyers_top_of_range_2027_2028": {
+   "ai_it_spend_2027_calibrated_b_p10_p50_p90": [
+    1248.0,
+    1364.0,
+    1492.0
+   ],
+   "money_2027_gw_p10_p50_p90": [
+    51.6,
+    56.5,
+    62.0
+   ],
+   "money_2028_gw_p10_p50_p90": [
+    60.4,
+    66.4,
+    73.1
+   ],
+   "p_money_below_physical_2027": 0.006,
+   "p_money_below_capacity_2028": 0.177,
+   "chips_2027_with_money_cap_p50": 42.9,
+   "chips_2028_with_money_cap_p50": 59.1,
+   "nvidia_revenue_buyers_fund_2027_b_p10_p50_p90": [
+    714.0,
+    778.0,
+    850.0
+   ],
+   "p_nvidia_guide_above_funded": 0.052
+  },
+  "capex_2027_flat_on_2026 (all buyers)": {
+   "ai_it_spend_2027_calibrated_b_p10_p50_p90": [
+    575.0,
+    661.0,
+    758.0
+   ],
+   "money_2027_gw_p10_p50_p90": [
+    24.0,
+    27.5,
+    31.4
+   ],
+   "money_2028_gw_p10_p50_p90": [
+    37.8,
+    46.3,
+    55.7
+   ],
+   "p_money_below_physical_2027": 1.0,
+   "p_money_below_capacity_2028": 0.927,
+   "chips_2027_with_money_cap_p50": 27.5,
+   "chips_2028_with_money_cap_p50": 46.3,
+   "nvidia_revenue_buyers_fund_2027_b_p10_p50_p90": [
+    325.0,
+    375.0,
+    432.0
+   ],
+   "p_nvidia_guide_above_funded": 1.0
+  }
+ },
+ "capex_needed_to_fund_nvidia_fy28_guide": {
+  "capex_scale_on_all_2027_buyers": 1.205,
+  "ai_it_spend_2027_calibrated_b_p50": 1241.0,
+  "money_2027_gw_p50": 52.2,
+  "p_money_below_physical_2027": 0.097,
+  "note": "every buyer's 2027 capex scaled by this factor at unchanged shares, mix and prices"
+ },
+ "for_chip_model": {
+  "ceiling_2027": [
+   37.45,
+   43.3,
+   50.04
+  ],
+  "ceiling_2028": [
+   37.82,
+   46.3,
+   55.71
+  ],
+  "rho_2027_2028": 0.662,
+  "note": "copy into the 'money' block of model/inputs/chip_inputs_v4.json (p10, p50, p90; rho = Gaussian-copula correlation from the Spearman rank correlation)"
+ }
+}

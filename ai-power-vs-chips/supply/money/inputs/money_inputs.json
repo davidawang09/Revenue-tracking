@@ -1,0 +1,961 @@
+{
+  "_about": "WS4c dollar ceiling. Buyer capex (calendar year, $B) x share of capex spent on AI accelerator clusters (compute, hosts, networking, optics, storage) / IT price per facility GW by platform = the facility GW of new accelerators buyers can pay for. Calibrated on 2026, where both spend and shipments are known. Ranges are [low, mode, high] for triangular draws. Labels: F = fact from a company release or call (via the cited report), Fs = fact reported second-hand (analyst figure or leak), E = our estimate.",
+  "_sources": {
+    "goog_q3": "Alphabet Q3 2026 (2026-10-28): 2026 capex $195-205B kept; 2027 capex to 'increase significantly'; Q3 capex $51.4B, FCF -$9.1B. https://9to5google.com/2026/10/28/alphabet-q3-2026-earnings/ ; https://www.neoteo.com/en/alphabets-q3-2026-results-search-and-cloud-grow-free-cash-flow-is-negative",
+    "amzn_q3": "Amazon Q3 2026 (2026-10-29): ~$220B cash capex in 2026; 2027 'meaningfully more'; Q3 capex $77.3B; AWS +39%, backlog $578B; TTM FCF -$42.4B. https://www.constellationr.com/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow",
+    "msft_q1fy27": "Microsoft FQ1 2027 (2026-10-28): capex $45.2B incl. finance leases, below plan as third-party capacity slipped; FQ2 >$50B; ~$170B for the year; FCF positive in FY27. https://www.zacks.com/stock/news/3018768/microsoft-q1-earnings-beat-estimates-as-cloud-accelerates ; https://fortune.com/2026/10/28/microsofts-cloud-growth-accelerates-and-so-too-does-the-spending/",
+    "meta_q3": "Meta Q3 2026 (2026-10-21): 2026 capex incl. finance-lease principal $135-145B; Q3 capex $34.9B; FCF -$2.1B; no 2027 capex figure. https://letsdatascience.com/news/meta-narrowed-2026-capital-spending-range-to-135-billion-145-46f12e07",
+    "orcl_fy27": "Oracle: FY27 (Jun 2026-May 2027) gross capex ~$90-95B, ~$70B net of customer prepayments; Q1 FY27 capex $28.5B, FCF -$5B, $20B ATM equity sold; RPO $664B; S&P cut to BBB- on 2026-07-09. https://www.thestar.com.my/tech/tech-news/2026/06/11/oracle-beats-fourth-quarter-revenue-estimates-amid-ai-spending-worries ; https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/default.aspx",
+    "ms_capex": "Morgan Stanley (Nov 8 note, via FourWeekMBA): hyperscaler capex $1.6T in 2027 and $1.8T in 2028; Google $375B/$400B, Amazon $355B/$365B, Microsoft $269B/$323B, Meta $225B/$250B (2027/2028). https://fourweekmba.com/ai-morgan-stanley-pegs-google-2027-capex-at-375b-in-1-6t-call/",
+    "consensus": "2027 hyperscaler capex consensus ~$1.1T vs ~$800B in 2026 (Stifel; Vanguard consensus chart $1.08T 2027, $1.2T 2028); Goldman $1.2T, $130B above consensus. https://cryptobriefing.com/stifel-hyperscaler-capex-1-1-trillion-2027/ ; https://cryptobriefing.com/goldman-sachs-ai-infrastructure-capex-2027/ ; https://corporate.vanguard.com/etc.clientlibs/corporatesite/clientlibs/clientlib-site/resources/dwcharts/2dC6s.htm",
+    "financing": "FactSet (2026-07-23): debt = 32% of hyper-5 capex LTM; FY26 FCF near zero or negative except Alphabet and Microsoft. S&P Ratings: AI infrastructure investment >$1.3T by 2027; six hyperscalers negative free operating cash flow in 2026 and 2027. Morgan Stanley: hyperscaler + neocloud cash burn peaks near $600B in 2027; $1.58T of 2027 AI spend counting leases. https://insight.factset.com/hyperscalers-tap-external-financing-as-ai-capex-outruns-cash-flow ; https://press.spglobal.com/2026-08-27-AI-Infrastructure-Investment-To-Exceed-1-3-Trillion-By-2027,-S-P-Global-Ratings-Says ; https://cryptobriefing.com/morgan-stanley-hyperscaler-cash-burn-2027/",
+    "coreweave_q3": "CoreWeave Q3 2026: 2026 capex $37-39B; backlog $132.5B; 4.6 GW contracted power; ~$47B debt. https://fourweekmba.com/ai-coreweave-tops-its-q3-guide-backlog-jumps-27-to-132-5b/",
+    "nebius_q3": "Nebius Q3 2026 (2026-11-12): 2026 capex ~$27B (was $20-25B); 2027 capex $40-45B for >1 GW; prepayments and financing on investment-grade contracts to cover 75-85% of 2027 capex. https://fourweekmba.com/ai-nebius-guides-2027-capex-at-40b-45b-3-4x-its-revenue/ ; https://www.constellationr.com/insights/news/nebius-ups-capex-2027-revenue-slips-q4",
+    "spacex": "SpaceX/xAI: AI capex $12.7B in 2025, $7.7B in Q1 2026, $15.8B in Q2 2026 (IPO filing); IPO ~$75B; Anthropic rents xAI data-center space at $1.25B a month. SemiAnalysis: +6-8 GW in 2027 (target later 13 GW), $300-500B of 2027 capex at ~$50B per GW, Nvidia only, Vera Rubin. https://techcrunch.com/2026/05/20/xai-burned-6-4b-last-year-spacexs-ipo-filing-shows-why-the-spending-is-far-from-over/ ; https://newsletter.semianalysis.com/p/spacex-10gw-in-2027-why-its-real ; https://aiweekly.co/alerts/spacex-pushes-13gw-data-center-target-by-2027-semianalysis-says",
+    "anthropic": "Anthropic: $30B Series G (2026-02) and $65B Series H at $965B post-money (2026-05), run-rate revenue >$47B; Broadcom to supply ~3.5 GW of TPU capacity from 2027 (up to ~5 GW); Mizuho estimates Broadcom AI revenue from Anthropic at $21B (2026) and $42B (2027). https://www.anthropic.com/news/series-h ; https://www.tomshardware.com/tech-industry/broadcom-expands-anthropic-deal-to-3-5gw-of-google-tpu-capacity-from-2027 ; https://finance.yahoo.com/sectors/technology/articles/anthropic-google-broadcom-tpu-deal-113234906.html",
+    "openai": "OpenAI: $122B round closed 2026-03-31 at $852B (Amazon $50B of which $35B conditional, Nvidia $30B, SoftBank $30B); 3 GW inference + 2 GW training on Vera Rubin; cash burn ~$45B in 2026 and ~$40B in 2027 (The Information, Dec 2026); $278B cumulative burn and $856B compute 2026-2030 (FT). https://finance.yahoo.com/markets/stocks/articles/openai-closes-122bn-funding-round-093126735.html ; https://thenextweb.com/news/openai-cash-burn-45-billion-2026-the-information ; https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-projections-point-to-a-massive-usd278-billion-cash-burn-through-2030-that-exceeds-the-national-budgets-of-indonesia-and-norway-usd856-billion-compute-tab-outpaces-tenfold-revenue-surge",
+    "nvidia_q3fy27": "Nvidia Q3 FY27 (2026-11-17): DC $107.6B = Hyperscale $60.1B (+71% y/y) + AI Clouds, Industrial & Enterprise $47.5B (+195% y/y); FY28 revenue growth ~75%; supply commitments $390B; China Hopper $2.4B, Q4 assumes no China DC compute; Jensen Huang resigned as CEO on 2026-11-11, CFO Colette Kress is interim CEO. https://fourweekmba.com/ai-hyperscalers-took-61-of-nvidias-18-6b-data-center-jump/ ; https://www.credenceresearch.com/news/nvidia-q3-fiscal-2027-revenue-115-8-billion-vera-rubin-interim-ceo-kress",
+    "nvidia_sovereign": "Nvidia sovereign AI revenue more than tripled to >$30B in FY26. https://cryptobriefing.com/nvidia-cfo-sovereign-ai-business-doubles-yoy/",
+    "broadcom_q4fy26": "Broadcom Q4 FY26: AI semiconductor revenue $22.3B; Q1 FY27 guide $26.0B; ~$115B of FY27 AI supply secured, $230B projected for FY28. https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm ; https://www.fierce-network.com/broadband/broadcom-predicts-ai-chip-revenue-double-2027",
+    "amd_q3": "AMD Q3 2026: revenue $13.4B, data center ~$8.5B (+97%), MI450 ramp; Q4 guide ~$17B; Helios racks with HPE and Dell from Q4. https://www.constellationr.com/insights/news/amd-q3-shines-data-center-revenue-nearly-doubles",
+    "rack_prices": "Vera Rubin NVL72 racks up to $8.8M (Tom's Hardware); Rubin Ultra rack ~$21M with ~$1.5M of HBM4E (Wccftech). https://www.tomshardware.com/tech-industry/artificial-intelligence/price-of-nvidias-vera-rubin-nvl72-racks-skyrockets-to-as-much-as-usd8-8-million-apiece-but-server-makers-margins-will-be-tight-nvidia-is-moving-closer-to-shipping-entire-full-scale-systems ; https://wccftech.com/nvidia-rubin-ultra-rack-estimated-to-cost-21-million-hbm4e-swelling-to-1-5m-per-unit/",
+    "foundry_prices": "TrendForce 2026-11-17: notices of 10% to >20% foundry hikes from Q1 2027; TSMC 3nm up to +15% in 2H26 and +5-10% in 2027; 2nm +6-8% in Q1 2027. https://www.trendforce.com/news/2026-11-17/news-foundry-price-hikes-of-10-to-over-20-reportedly-loom-in-2027-asic-firms-face-margin-pressure/ ; https://www.trendforce.com/news/2026/05/27/news-tsmc-reportedly-eyes-up-to-15-3nm-price-hike-in-2h26-further-5-10-seen-in-2027-amid-ai-asic-demand/",
+    "hbm_prices": "TrendForce 2026-09-29: 2027 blended HBM ASP +121% y/y (WS3 inputs and output hbm_balance.json carry the $/GB and cost per GW). https://www.trendforce.com/presscenter/news/20260929-13255.html",
+    "abf_prices": "Ajinomoto ABF film +30% or more; finished ABF substrates +3-6% from film, +5-10% in 2H26; supply gap through 2027. https://wccftech.com/msg-maker-ajinomoto-to-raise-prices-as-abf-substrate-supply-demand-gap-extends-to-2027/ ; https://trendforce.com/news/2026/10/20/news-unimicron-warns-of-ic-substrate-crunch-up-to-30-month-equipment-lead-times-2",
+    "hbm_mix": "Counterpoint: HBM3E ~56% of ASIC HBM bit demand in 2028. https://counterpointresearch.com/jp/insights/HBM-Demand-for-AI-Server-Compute-ASICs-to-Grow-35x-by-2028 ; TrendForce 2026-12-08: Maia 300 moves to eight HBM4 stacks (288 GB) from six HBM3E (216 GB). https://www.trendforce.com/presscenter/news/20261208-13345.html ; TrendForce 2026-08-25: HBM prices potentially +50% in 2027 (earlier view). https://www.trendforce.com/news/2026/08/25/news-nvidias-reported-15-server-hike-boosts-samsung-sk-hynix-with-hbm-prices-potentially-up-50-in-2027/"
+  },
+  "draws": 50000,
+  "seed": 20261213,
+  "cycle_rho": 0.5,
+  "cycle_note": "Buyer capex draws share one capex-cycle factor per year (Gaussian copula); the 2028 factor carries 60% of the 2027 one. AI-IT shares share their own common factor (rho 0.5), so a bias in all shares moves together.",
+  "year_rho": 0.6,
+  "buyers": {
+    "Alphabet": {
+      "funding": "IG, cash flow plus bonds",
+      "capex_b": {
+        "2026": [
+          195,
+          200,
+          205
+        ],
+        "2027": [
+          270,
+          315,
+          375
+        ],
+        "2028": [
+          250,
+          340,
+          400
+        ]
+      },
+      "capex_label": "2026 F (guide); 2027-28 E: 'increase significantly'; Morgan Stanley $375B/$400B as the high end",
+      "ai_it_share": {
+        "2026": [
+          0.4,
+          0.45,
+          0.5
+        ],
+        "2027": [
+          0.42,
+          0.48,
+          0.55
+        ],
+        "2028": [
+          0.42,
+          0.49,
+          0.56
+        ]
+      },
+      "custom_share": {
+        "2026": [
+          0.42,
+          0.5,
+          0.58
+        ],
+        "2027": [
+          0.5,
+          0.58,
+          0.66
+        ],
+        "2028": [
+          0.52,
+          0.62,
+          0.7
+        ]
+      },
+      "amd_share": {
+        "2026": [
+          0,
+          0,
+          0
+        ],
+        "2027": [
+          0,
+          0,
+          0
+        ],
+        "2028": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mix_note": "Custom = TPUs Google owns (incl. capacity rented to Anthropic and Meta); TPU racks Anthropic buys from Broadcom are under Anthropic. Rest is Nvidia for Google Cloud (E)."
+    },
+    "Amazon": {
+      "funding": "IG, cash flow plus bonds",
+      "capex_b": {
+        "2026": [
+          215,
+          222,
+          235
+        ],
+        "2027": [
+          265,
+          305,
+          355
+        ],
+        "2028": [
+          250,
+          325,
+          375
+        ]
+      },
+      "capex_label": "2026 F (~$220B); 2027-28 E: 'meaningfully more'; Morgan Stanley $355B/$365B as the high end",
+      "ai_it_share": {
+        "2026": [
+          0.35,
+          0.4,
+          0.45
+        ],
+        "2027": [
+          0.38,
+          0.43,
+          0.49
+        ],
+        "2028": [
+          0.38,
+          0.44,
+          0.5
+        ]
+      },
+      "custom_share": {
+        "2026": [
+          0.2,
+          0.27,
+          0.34
+        ],
+        "2027": [
+          0.28,
+          0.35,
+          0.42
+        ],
+        "2028": [
+          0.3,
+          0.4,
+          0.48
+        ]
+      },
+      "amd_share": {
+        "2026": [
+          0,
+          0,
+          0
+        ],
+        "2027": [
+          0,
+          0,
+          0
+        ],
+        "2028": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mix_note": "Lower AI-IT share: retail and logistics capex, non-AI AWS. Custom = Trainium (E)."
+    },
+    "Microsoft": {
+      "funding": "IG, cash flow",
+      "capex_b": {
+        "2026": [
+          165,
+          172,
+          180
+        ],
+        "2027": [
+          200,
+          235,
+          270
+        ],
+        "2028": [
+          200,
+          270,
+          323
+        ]
+      },
+      "capex_label": "Calendar year incl. finance leases. 2026 F (~$170B); 2027-28 E; Morgan Stanley $269B/$323B as the high end",
+      "ai_it_share": {
+        "2026": [
+          0.4,
+          0.45,
+          0.5
+        ],
+        "2027": [
+          0.42,
+          0.48,
+          0.54
+        ],
+        "2028": [
+          0.42,
+          0.48,
+          0.54
+        ]
+      },
+      "custom_share": {
+        "2026": [
+          0.01,
+          0.03,
+          0.05
+        ],
+        "2027": [
+          0.02,
+          0.05,
+          0.08
+        ],
+        "2028": [
+          0.03,
+          0.07,
+          0.12
+        ]
+      },
+      "amd_share": {
+        "2026": [
+          0.03,
+          0.05,
+          0.07
+        ],
+        "2027": [
+          0.04,
+          0.07,
+          0.1
+        ],
+        "2028": [
+          0.04,
+          0.08,
+          0.12
+        ]
+      },
+      "mix_note": "About half of capex is long-lived (shells, finance leases). Custom = Maia (E)."
+    },
+    "Meta": {
+      "funding": "IG, cash flow plus bonds and JV debt",
+      "capex_b": {
+        "2026": [
+          135,
+          140,
+          145
+        ],
+        "2027": [
+          175,
+          200,
+          225
+        ],
+        "2028": [
+          160,
+          220,
+          250
+        ]
+      },
+      "capex_label": "2026 F ($135-145B); 2027-28 E; Morgan Stanley $225B/$250B as the high end",
+      "ai_it_share": {
+        "2026": [
+          0.45,
+          0.5,
+          0.55
+        ],
+        "2027": [
+          0.47,
+          0.53,
+          0.59
+        ],
+        "2028": [
+          0.47,
+          0.53,
+          0.59
+        ]
+      },
+      "custom_share": {
+        "2026": [
+          0.06,
+          0.1,
+          0.14
+        ],
+        "2027": [
+          0.14,
+          0.2,
+          0.26
+        ],
+        "2028": [
+          0.18,
+          0.25,
+          0.32
+        ]
+      },
+      "amd_share": {
+        "2026": [
+          0.06,
+          0.1,
+          0.14
+        ],
+        "2027": [
+          0.08,
+          0.12,
+          0.16
+        ],
+        "2028": [
+          0.08,
+          0.12,
+          0.16
+        ]
+      },
+      "mix_note": "Custom = MTIA plus TPUs bought for Meta's own sites (E). Hyperion shell sits in an off-balance-sheet JV, so Meta's own capex skews to servers."
+    },
+    "Oracle": {
+      "funding": "IG at BBB-, cash flow plus bonds, ATM equity and customer prepayments",
+      "capex_b": {
+        "2026": [
+          75,
+          85,
+          95
+        ],
+        "2027": [
+          70,
+          100,
+          130
+        ],
+        "2028": [
+          50,
+          100,
+          150
+        ]
+      },
+      "capex_label": "Calendar year, gross. 2026 E from FY27 ~$90-95B and Q1 FY27 $28.5B (F); 2027-28 E, limited by funding",
+      "ai_it_share": {
+        "2026": [
+          0.55,
+          0.62,
+          0.7
+        ],
+        "2027": [
+          0.58,
+          0.65,
+          0.72
+        ],
+        "2028": [
+          0.58,
+          0.65,
+          0.72
+        ]
+      },
+      "custom_share": {
+        "2026": [
+          0,
+          0,
+          0
+        ],
+        "2027": [
+          0,
+          0,
+          0
+        ],
+        "2028": [
+          0,
+          0,
+          0
+        ]
+      },
+      "amd_share": {
+        "2026": [
+          0.05,
+          0.1,
+          0.15
+        ],
+        "2027": [
+          0.1,
+          0.18,
+          0.25
+        ],
+        "2028": [
+          0.1,
+          0.2,
+          0.3
+        ]
+      },
+      "mix_note": "Most shells are leased from developers (Crusoe, Vantage, Related), so capex skews to GPUs (E)."
+    },
+    "Neoclouds": {
+      "funding": "Levered: project debt, GPU-backed loans, convertibles, customer prepayments",
+      "capex_b": {
+        "2026": [
+          90,
+          100,
+          110
+        ],
+        "2027": [
+          110,
+          150,
+          200
+        ],
+        "2028": [
+          80,
+          160,
+          250
+        ]
+      },
+      "capex_label": "CoreWeave $37-39B and Nebius ~$27B in 2026 (F), plus Lambda, Crusoe, Nscale, Fluidstack, Together, IREN and others (E); Nebius 2027 $40-45B (F)",
+      "ai_it_share": {
+        "2026": [
+          0.7,
+          0.78,
+          0.86
+        ],
+        "2027": [
+          0.7,
+          0.78,
+          0.86
+        ],
+        "2028": [
+          0.7,
+          0.78,
+          0.86
+        ]
+      },
+      "custom_share": {
+        "2026": [
+          0,
+          0,
+          0
+        ],
+        "2027": [
+          0,
+          0,
+          0
+        ],
+        "2028": [
+          0,
+          0,
+          0
+        ]
+      },
+      "amd_share": {
+        "2026": [
+          0.01,
+          0.03,
+          0.05
+        ],
+        "2027": [
+          0.02,
+          0.04,
+          0.08
+        ],
+        "2028": [
+          0.02,
+          0.05,
+          0.1
+        ]
+      },
+      "mix_note": "Shells mostly leased (E)."
+    },
+    "SpaceX/xAI": {
+      "funding": "Levered: IPO cash, Starlink cash flow, debt, vendor financing, Anthropic rent",
+      "capex_b": {
+        "2026": [
+          45,
+          55,
+          65
+        ],
+        "2027": [
+          50,
+          120,
+          300
+        ],
+        "2028": [
+          40,
+          130,
+          350
+        ]
+      },
+      "capex_label": "2026 E from Q1 $7.7B and Q2 $15.8B (F); 2027 E: mode ~2-3 GW added; SemiAnalysis's $300-500B (6-8 GW) case sits at and above the high end",
+      "ai_it_share": {
+        "2026": [
+          0.55,
+          0.62,
+          0.7
+        ],
+        "2027": [
+          0.55,
+          0.62,
+          0.7
+        ],
+        "2028": [
+          0.55,
+          0.62,
+          0.7
+        ]
+      },
+      "custom_share": {
+        "2026": [
+          0,
+          0,
+          0
+        ],
+        "2027": [
+          0,
+          0,
+          0
+        ],
+        "2028": [
+          0,
+          0,
+          0
+        ]
+      },
+      "amd_share": {
+        "2026": [
+          0,
+          0,
+          0
+        ],
+        "2027": [
+          0,
+          0,
+          0
+        ],
+        "2028": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mix_note": "Builds its own shells and gas plants, so a lower IT share; Nvidia only (Fs)."
+    },
+    "Anthropic (direct)": {
+      "funding": "Private equity rounds plus revenue",
+      "capex_b": {
+        "2026": [
+          15,
+          21,
+          27
+        ],
+        "2027": [
+          30,
+          45,
+          65
+        ],
+        "2028": [
+          35,
+          70,
+          130
+        ]
+      },
+      "capex_label": "TPU racks bought from Broadcom; Mizuho $21B (2026) and $42B (2027) (Fs); 2028 E",
+      "ai_it_share": {
+        "2026": [
+          0.82,
+          0.9,
+          0.96
+        ],
+        "2027": [
+          0.82,
+          0.9,
+          0.96
+        ],
+        "2028": [
+          0.82,
+          0.9,
+          0.96
+        ]
+      },
+      "custom_share": {
+        "2026": [
+          1,
+          1,
+          1
+        ],
+        "2027": [
+          1,
+          1,
+          1
+        ],
+        "2028": [
+          1,
+          1,
+          1
+        ]
+      },
+      "amd_share": {
+        "2026": [
+          0,
+          0,
+          0
+        ],
+        "2027": [
+          0,
+          0,
+          0
+        ],
+        "2028": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mix_note": "Compute rented from Google, Amazon, Microsoft and SpaceX is the lessor's capex, not counted here."
+    },
+    "OpenAI (direct)": {
+      "funding": "Private equity rounds, partner financing (SPVs, vendor equity)",
+      "capex_b": {
+        "2026": [
+          6,
+          12,
+          18
+        ],
+        "2027": [
+          15,
+          35,
+          70
+        ],
+        "2028": [
+          5,
+          40,
+          100
+        ]
+      },
+      "capex_label": "Chips OpenAI buys itself: AMD MI450, Broadcom XPUs, Cerebras, own Stargate GPU SPVs (E). Cloud contracts (Oracle, Microsoft, CoreWeave, AWS) are the lessor's capex",
+      "ai_it_share": {
+        "2026": [
+          0.7,
+          0.8,
+          0.9
+        ],
+        "2027": [
+          0.7,
+          0.8,
+          0.9
+        ],
+        "2028": [
+          0.7,
+          0.8,
+          0.9
+        ]
+      },
+      "custom_share": {
+        "2026": [
+          0.1,
+          0.2,
+          0.3
+        ],
+        "2027": [
+          0.2,
+          0.3,
+          0.4
+        ],
+        "2028": [
+          0.3,
+          0.4,
+          0.5
+        ]
+      },
+      "amd_share": {
+        "2026": [
+          0.3,
+          0.4,
+          0.5
+        ],
+        "2027": [
+          0.3,
+          0.4,
+          0.5
+        ],
+        "2028": [
+          0.25,
+          0.35,
+          0.45
+        ]
+      },
+      "mix_note": "E."
+    },
+    "Sovereign, enterprise, other": {
+      "funding": "Mixed: states, sovereign funds, enterprise cash, other clouds",
+      "capex_b": {
+        "2026": [
+          80,
+          95,
+          110
+        ],
+        "2027": [
+          100,
+          135,
+          190
+        ],
+        "2028": [
+          90,
+          155,
+          240
+        ]
+      },
+      "capex_label": "E. Anchors: Nvidia sovereign revenue >$30B in FY26 (F); ACIE segment +195% y/y in Q3 FY27 (F)",
+      "ai_it_share": {
+        "2026": [
+          0.55,
+          0.63,
+          0.72
+        ],
+        "2027": [
+          0.55,
+          0.63,
+          0.72
+        ],
+        "2028": [
+          0.55,
+          0.63,
+          0.72
+        ]
+      },
+      "custom_share": {
+        "2026": [
+          0,
+          0,
+          0
+        ],
+        "2027": [
+          0,
+          0,
+          0
+        ],
+        "2028": [
+          0,
+          0,
+          0
+        ]
+      },
+      "amd_share": {
+        "2026": [
+          0.04,
+          0.07,
+          0.1
+        ],
+        "2027": [
+          0.04,
+          0.07,
+          0.1
+        ],
+        "2028": [
+          0.04,
+          0.07,
+          0.1
+        ]
+      },
+      "mix_note": "E."
+    },
+    "China (US chips)": {
+      "funding": "Export licences",
+      "capex_b": {
+        "2026": [
+          3,
+          6,
+          10
+        ],
+        "2027": [
+          0,
+          5,
+          25
+        ],
+        "2028": [
+          0,
+          5,
+          30
+        ]
+      },
+      "capex_label": "Hopper $2.4B in Q3 FY27 and none assumed in Q4 (F); 2027-28 E",
+      "ai_it_share": {
+        "2026": [
+          0.85,
+          0.9,
+          0.95
+        ],
+        "2027": [
+          0.85,
+          0.9,
+          0.95
+        ],
+        "2028": [
+          0.85,
+          0.9,
+          0.95
+        ]
+      },
+      "custom_share": {
+        "2026": [
+          0,
+          0,
+          0
+        ],
+        "2027": [
+          0,
+          0,
+          0
+        ],
+        "2028": [
+          0,
+          0,
+          0
+        ]
+      },
+      "amd_share": {
+        "2026": [
+          0,
+          0,
+          0
+        ],
+        "2027": [
+          0,
+          0,
+          0
+        ],
+        "2028": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mix_note": "E."
+    }
+  },
+  "price_per_facility_gw": {
+    "_note": "IT price paid by the buyer per facility GW (chip TDP x 1.9, the model basis), $B. Nvidia clusters = Nvidia revenue per facility GW / Nvidia's share of cluster IT. Custom and AMD = 2026 price + 2027 component deltas (HBM from WS3; logic wafers, CoWoS and ABF, host DRAM from price reports) x other factor.",
+    "nvidia": {
+      "rev_per_gw": {
+        "2026": [
+          18.5,
+          21.0,
+          23.0
+        ],
+        "2027": [
+          22.0,
+          24.5,
+          27.0
+        ],
+        "2028": [
+          23.0,
+          26.0,
+          30.0
+        ]
+      },
+      "rev_basis": "2026: chip model v4 units check ($393B / 17.6 GW). 2027: WS2 FY28 basis (Rubin, HBM pass-through, server price rises). 2028: Rubin Ultra share rises; HBM4E (E)",
+      "share_of_cluster_it": [
+        0.72,
+        0.78,
+        0.84
+      ],
+      "share_basis": "Nvidia sells the compute trays, NVLink switches, NICs and much of the scale-out network; ODM margin, optics, storage and front-end network make up the rest (E; CIO key 70%, rack share 85-90%)"
+    },
+    "custom": {
+      "base_2026": [
+        11.0,
+        12.0,
+        13.0
+      ],
+      "base_basis": "CIO key / WS3 it_cost (E); Broadcom: ~$115B for ~10 GW in FY27 incl. networking (Fs) fits",
+      "hbm_delta_2027": [
+        0.55,
+        1.05,
+        1.75
+      ],
+      "hbm_basis": "2026: WS3 ASIC HBM cost $1.86B per facility GW (123.6 GB per facility kW x ~$15/GB). 2027: most ASIC bits stay on HBM3E (TPU 8t/8i, Trainium3, Maia 200; Counterpoint: HBM3E still ~56% of ASIC HBM bits in 2028), so ASICs pay a blend: 75% HBM3E at ~$19.5/GB (+20-60%) and 25% HBM4 at ~$35.5/GB (Fubon) = ~$23.5/GB -> ~$2.9B per GW, +$1.05B (low: 15% HBM4, HBM3E $17; high: 40% HBM4, HBM3E $25). WS3 priced all ASIC bits at the HBM4 rate (+$2.56B), which overstates the ASIC cost rise (E)",
+      "logic_delta_2027": [
+        0.1,
+        0.25,
+        0.45
+      ],
+      "logic_basis": "~35-45k N3 wafers per facility GW (WS4b) x +$2-3.5k per wafer (+8-15%) x ASIC-vendor markup (E)",
+      "pkg_substrate_delta_2027": [
+        0.03,
+        0.08,
+        0.15
+      ],
+      "pkg_basis": "~38k CoWoS wafers per GW x +10-20%; ~0.5M ABF substrates per GW x $150-300 x +5-10% (E). Small: substrates bind on quantity, not price",
+      "host_dram_delta_2027": [
+        0.1,
+        0.3,
+        0.6
+      ],
+      "dram_basis": "~100 PB of host DDR5 per GW at +$2-5/GB (E)",
+      "other_mult_2027": [
+        0.97,
+        1.0,
+        1.06
+      ],
+      "other_basis": "networking, optics and vendor margin (E)",
+      "hbm_price_mult_2028": [
+        0.85,
+        1.1,
+        1.4
+      ],
+      "hbm_gb_per_kw_mult_2028": [
+        1.0,
+        1.1,
+        1.25
+      ],
+      "logic_delta_2028": [
+        0.0,
+        0.15,
+        0.35
+      ],
+      "other_mult_2028": [
+        0.97,
+        1.0,
+        1.06
+      ],
+      "hbm_price_basis_2028": "Mix shifts toward HBM4/HBM4E (TPU v9, Trainium4, Maia 300 on HBM4) while new HBM supply (Samsung, Micron, CXMT) eases prices (E)"
+    },
+    "amd": {
+      "base_2026": [
+        14.0,
+        16.0,
+        18.0
+      ],
+      "base_basis": "E; calibrated to AMD DC GPU revenue and the WS2 2026 count",
+      "hbm_delta_2027": [
+        1.8,
+        2.5,
+        3.2
+      ],
+      "hbm_basis": "MI450/MI455X 432 GB at ~114 GB per facility kW x $33-38/GB vs MI355X 288 GB at $15/GB (E, WS3 prices)",
+      "other_delta_2027": [
+        0.2,
+        0.5,
+        0.9
+      ],
+      "mult_2028": [
+        0.98,
+        1.06,
+        1.15
+      ]
+    }
+  },
+  "nvidia_fy28_dc_revenue_b_p10_p50_p90": [
+    678.17,
+    692.76,
+    711.74
+  ],
+  "nvidia_fy28_basis": "WS2 nvidia_revenue_check (FY27 DC $392.7B x 1.70-1.85); FY28 = Feb 2027-Jan 2028, about calendar 2027",
+  "vendor_split_2027_after_caps_gw": {
+    "nvidia": 27.1,
+    "custom": 13.6,
+    "amd": 2.4
+  },
+  "vendor_split_basis": "Model v4.1: Nvidia first after both caps; the rest pro rata (main tab, 2026-12-11)"
+}

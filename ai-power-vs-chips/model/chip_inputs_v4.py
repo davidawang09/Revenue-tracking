@@ -6,7 +6,10 @@
       WS3 HBM ceiling (part of the 8-high lever used), the WS2 CoWoS ceiling, the WS4 substrate and
       T-glass ceiling (2026 output x growth of AI-grade substrate supply / change in substrate load per GW)
       and (v4.1, 2026-12-11) the WS4b TSMC N3/N2 logic ceiling (supply/logic_wafers/build_logic.py).
-2028 capacity: the lower of the 2028 substrate and logic ceilings (used by the capacity scenarios only).
+      (v4.2, 2026-12-11) the WS4c money ceiling: the facility GW buyers can pay for (supply/money/build_money.py).
+2028 capacity: the lower of the 2028 substrate and logic ceilings.
+2028 chips (v4.2): the lower of 2028 capacity and the 2028 money ceiling, per draw; the 2028 growth written out is
+      chips 2028 / chips 2027. The v4.1 growth (1.05) stays in the inputs as growth.2028_v41.
 Writes model/results/chip_inputs_v4.json: (p50, p10, p90) triples that gap_model_v4.py reads.
 
 Usage: python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json \
@@ -125,16 +128,37 @@ zl28 = r28 * zl + math.sqrt(1 - r28**2) * rng.standard_normal(N)
 logic_cap28 = two_piece(zl28, *lg["ceiling_2028"])
 cap28 = np.minimum(sub_cap28, logic_cap28)
 
-chip27 = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap, logic_cap])
-chip27_no_logic = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap])
-chip27_no_sub = np.minimum.reduce([purchases, hbm_cap, cowos_cap, logic_cap])
-chip27_no_sub_no_logic = np.minimum.reduce([purchases, hbm_cap, cowos_cap])
+# ---------------- money: what buyers can pay for (WS4c, v4.2) ----------------
+mo = P.get("money")
+if mo:
+    rm = mo["rho_with_plan"]
+    zm = rm * z0 + math.sqrt(1 - rm**2) * rng.standard_normal(N)
+    money27 = two_piece(zm, *mo["ceiling_2027"])
+    r2 = mo["rho_2027_2028"]
+    money28 = two_piece(r2 * zm + math.sqrt(1 - r2**2) * rng.standard_normal(N), *mo["ceiling_2028"])
+else:
+    money27 = np.full(N, np.inf)
+    money28 = np.full(N, np.inf)
+
+chip27 = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap, logic_cap, money27])
+chip27_no_money = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap, logic_cap])
+chip27_no_logic = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap, money27])
+chip27_no_sub = np.minimum.reduce([purchases, hbm_cap, cowos_cap, logic_cap, money27])
+chip27_no_sub_no_logic = np.minimum.reduce([purchases, hbm_cap, cowos_cap, money27])
+chip28 = np.minimum(cap28, money28)
+growth28 = chip28 / chip27
+
+
+def gauss_rho(a, b):
+    ra = np.argsort(np.argsort(a))
+    rb = np.argsort(np.argsort(b))
+    return 2 * math.sin(math.pi * float(np.corrcoef(ra, rb)[0, 1]) / 6)
 plan_capped = np.minimum.reduce([plan_tot, hbm_cap, cowos_cap, sub_cap, logic_cap])
 plan_no_sub = np.minimum.reduce([plan_tot, hbm_cap, cowos_cap, logic_cap])
 plan_no_sub_no_logic = np.minimum.reduce([plan_tot, hbm_cap, cowos_cap])
 
-binding = np.select([chip27 == purchases, chip27 == sub_cap, chip27 == logic_cap, chip27 == hbm_cap],
-                    ["purchases", "substrates", "logic", "hbm"], "cowos")
+binding = np.select([chip27 == purchases, chip27 == money27, chip27 == sub_cap, chip27 == logic_cap, chip27 == hbm_cap],
+                    ["purchases", "money", "substrates", "logic", "hbm"], "cowos")
 phys = np.minimum.reduce([hbm_cap, cowos_cap, sub_cap, logic_cap])
 out = {
     "basis": {"draws": N, "seed": P["seed"], "unit": "global facility GW of new accelerators (chip TDP x 1.9)",
@@ -171,7 +195,11 @@ out = {
         "chip27_without_logic_cap_p10_p50_p90": pct(chip27_no_logic),
         "chip27_without_substrate_cap_p10_p50_p90": pct(chip27_no_sub),
         "chip27_without_substrate_or_logic_cap_p10_p50_p90": pct(chip27_no_sub_no_logic),
-        "share_binding": {b: round(float((binding == b).mean()), 3) for b in ("purchases", "substrates", "logic", "hbm", "cowos")},
+        "money_ceiling_gw_p10_p50_p90": pct(money27),
+        "p_money_below_physical": round(float((money27 < phys).mean()), 3),
+        "p_money_below_purchases": round(float((money27 < purchases).mean()), 3),
+        "chip27_without_money_cap_p10_p50_p90": pct(chip27_no_money),
+        "share_binding": {b: round(float((binding == b).mean()), 3) for b in ("purchases", "money", "substrates", "logic", "hbm", "cowos")},
         "by_vendor": by_vendor,
     },
     "substrate_2028": {
@@ -187,10 +215,21 @@ out = {
         "p_logic_tighter": round(float((logic_cap28 < sub_cap28).mean()), 3),
         "basis": "lower of the 2028 substrate and logic ceilings, per draw",
     },
+    "money_2028": {
+        "ceiling_gw_p10_p50_p90": pct(money28),
+        "p_money_below_capacity": round(float((money28 < cap28).mean()), 3),
+        "basis": "WS4c money ceiling for 2028 (supply/money/out/money_balance.json), joint with 2027 (rho from WS4c)",
+    },
+    "chip28": triple(chip28),
+    "chip28_basis": "lower of the 2028 capacity ceiling and the 2028 money ceiling, per draw (v4.2)",
+    "rho_chip27_chip28": round(gauss_rho(chip27, chip28), 3),
+    "growth28_p50_p10_p90": triple(growth28, 3),
+    "chip27_without_money_cap": triple(chip27_no_money),
     "chip27_plan_capped": triple(plan_capped),
     "chip27_plan_without_substrate_cap": triple(plan_no_sub),
     "chip27_plan_without_substrate_or_logic_cap": triple(plan_no_sub_no_logic),
-    "growth": {y: P["growth"][y] for y in ("2028", "2029", "2030")},
+    "growth": {"2028": triple(growth28, 3), "2029": P["growth"]["2029"], "2030": P["growth"]["2030"],
+               "2028_v41": P["growth"].get("2028_v41", P["growth"]["2028"])},
 }
 with open(out_path, "w") as f:
     json.dump(out, f, indent=1)
@@ -200,5 +239,7 @@ for kk, vv in out["chip27_parts"].items():
     print(" ", kk, vv)
 print("chip27 at full plan, capped:", out["chip27_plan_capped"], "| without substrate cap:", out["chip27_plan_without_substrate_cap"],
       "| without substrate or logic cap:", out["chip27_plan_without_substrate_or_logic_cap"])
+print("money 2027:", pct(money27), "| 2028:", pct(money28), "| chip28:", triple(chip28), "| growth28:", triple(growth28, 3),
+      "| rho chip27-chip28:", round(gauss_rho(chip27, chip28), 3))
 print("substrate ceiling 2028:", out["substrate_2028"]["ceiling_gw_p10_p50_p90"], "| logic 2028:", out["logic_2028"]["ceiling_gw_p10_p50_p90"],
       "| capacity 2028:", out["capacity_2028"])
