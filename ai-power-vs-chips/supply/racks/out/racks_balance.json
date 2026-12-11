@@ -1,0 +1,609 @@
+{
+ "basis": {
+  "draws": 50000,
+  "seed": 20261215,
+  "unit": "global facility GW of new accelerators (chip TDP x 1.9); racks; $B nominal",
+  "inputs": "supply/racks/inputs/racks_inputs.json",
+  "chips": "model/results/chip_inputs_v4.json (v4.2)",
+  "method": "racks = GW x rack-scale share / (packages per rack x facility kW per package) + server racks; ODM slots (GB300 rack = 1) vs exit-2026 capacity x ramp; liquid GW = rack-scale GW + server GW x liquid share"
+ },
+ "by_year": {
+  "2026": {
+   "chips_gw_p10_p50_p90": [
+    27.7,
+    29.3,
+    31.0
+   ],
+   "nvidia_rack_scale_gw_p10_p50_p90": [
+    12.2,
+    13.5,
+    14.9
+   ],
+   "nvidia_rack_scale_racks_k_p10_p50_p90": [
+    62.3,
+    68.9,
+    76.3
+   ],
+   "racks_by_type_k_p50": {
+    "gb": 68.9,
+    "vr": 0.0,
+    "vr300": 0.0,
+    "kyber": 0.0,
+    "helios": 0.0
+   },
+   "other_racks_k_p10_p50_p90": [
+    172.7,
+    197.0,
+    225.9
+   ],
+   "all_ai_racks_k_p10_p50_p90": [
+    243.5,
+    266.1,
+    293.9
+   ],
+   "units_m_p50": 13.27,
+   "liquid_gw_p10_p50_p90": [
+    20.1,
+    21.6,
+    23.2
+   ],
+   "liquid_share_of_gw_p50": 0.737,
+   "liquid_share_of_units_p50": 0.694,
+   "nvl72_value_b_p10_p50_p90": [
+    249.0,
+    286.0,
+    330.0
+   ],
+   "rack_cooling_bom_b_p10_p50_p90": [
+    5.59,
+    6.2,
+    6.85
+   ],
+   "quick_disconnects_m_p10_p50_p90": [
+    26.4,
+    31.0,
+    36.1
+   ],
+   "cold_plates_m_p10_p50_p90": [
+    13.0,
+    14.0,
+    15.1
+   ],
+   "nv_rack_it_gw_p50": 9.8
+  },
+  "2027": {
+   "chips_gw_p10_p50_p90": [
+    37.0,
+    41.4,
+    45.5
+   ],
+   "nvidia_rack_scale_gw_p10_p50_p90": [
+    16.9,
+    19.0,
+    21.1
+   ],
+   "nvidia_rack_scale_racks_k_p10_p50_p90": [
+    63.7,
+    71.6,
+    79.8
+   ],
+   "racks_by_type_k_p50": {
+    "gb": 20.6,
+    "vr": 46.2,
+    "vr300": 4.8,
+    "kyber": 0.0,
+    "helios": 7.5
+   },
+   "other_racks_k_p10_p50_p90": [
+    181.9,
+    207.5,
+    235.6
+   ],
+   "all_ai_racks_k_p10_p50_p90": [
+    254.8,
+    287.0,
+    320.8
+   ],
+   "units_m_p50": 15.45,
+   "liquid_gw_p10_p50_p90": [
+    32.0,
+    35.8,
+    39.5
+   ],
+   "liquid_share_of_gw_p50": 0.865,
+   "liquid_share_of_units_p50": 0.831,
+   "nvl72_value_b_p10_p50_p90": [
+    409.0,
+    469.0,
+    536.0
+   ],
+   "rack_cooling_bom_b_p10_p50_p90": [
+    7.66,
+    8.85,
+    10.14
+   ],
+   "quick_disconnects_m_p10_p50_p90": [
+    27.1,
+    32.1,
+    37.7
+   ],
+   "cold_plates_m_p10_p50_p90": [
+    16.7,
+    18.7,
+    20.7
+   ],
+   "nv_rack_it_gw_p50": 13.9,
+   "odm": {
+    "slots_needed_k_p10_p50_p90": [
+     69.8,
+     81.2,
+     94.3
+    ],
+    "slots_supply_k_p10_p50_p90": [
+     108.4,
+     134.1,
+     160.5
+    ],
+    "supply_over_need_p10_p50_p90": [
+     1.28,
+     1.64,
+     2.09
+    ],
+    "p_odm_short": 0.005,
+    "gw_short_p50_p90": [
+     0.0,
+     0.0
+    ],
+    "odm_ceiling_gw_p10_p50_p90": [
+     46.7,
+     53.6,
+     61.2
+    ],
+    "slots_per_month_needed_k_p10_p50_p90": [
+     5.82,
+     6.77,
+     7.86
+    ]
+   }
+  },
+  "2028": {
+   "chips_gw_p10_p50_p90": [
+    37.9,
+    46.3,
+    54.9
+   ],
+   "nvidia_rack_scale_gw_p10_p50_p90": [
+    19.0,
+    23.2,
+    27.7
+   ],
+   "nvidia_rack_scale_racks_k_p10_p50_p90": [
+    56.8,
+    69.5,
+    82.9
+   ],
+   "racks_by_type_k_p50": {
+    "gb": 4.7,
+    "vr": 46.0,
+    "vr300": 13.7,
+    "kyber": 4.9,
+    "helios": 10.8
+   },
+   "other_racks_k_p10_p50_p90": [
+    143.7,
+    176.1,
+    211.5
+   ],
+   "all_ai_racks_k_p10_p50_p90": [
+    210.2,
+    256.7,
+    306.1
+   ],
+   "units_m_p50": 15.27,
+   "liquid_gw_p10_p50_p90": [
+    34.8,
+    42.4,
+    50.5
+   ],
+   "liquid_share_of_gw_p50": 0.918,
+   "liquid_share_of_units_p50": 0.895,
+   "nvl72_value_b_p10_p50_p90": [
+    461.0,
+    569.0,
+    688.0
+   ],
+   "rack_cooling_bom_b_p10_p50_p90": [
+    7.76,
+    9.62,
+    11.75
+   ],
+   "quick_disconnects_m_p10_p50_p90": [
+    26.4,
+    33.2,
+    41.2
+   ],
+   "cold_plates_m_p10_p50_p90": [
+    16.3,
+    19.9,
+    23.6
+   ],
+   "nv_rack_it_gw_p50": 16.9,
+   "odm": {
+    "slots_needed_k_p10_p50_p90": [
+     70.0,
+     87.8,
+     108.4
+    ],
+    "slots_supply_k_p10_p50_p90": [
+     128.9,
+     162.3,
+     199.3
+    ],
+    "supply_over_need_p10_p50_p90": [
+     1.35,
+     1.85,
+     2.5
+    ],
+    "p_odm_short": 0.005,
+    "gw_short_p50_p90": [
+     0.0,
+     0.0
+    ],
+    "odm_ceiling_gw_p10_p50_p90": [
+     55.3,
+     65.8,
+     77.9
+    ],
+    "slots_per_month_needed_k_p10_p50_p90": [
+     5.84,
+     7.32,
+     9.03
+    ]
+   }
+  }
+ },
+ "check_2026": {
+  "nvl72_racks_k_p10_p50_p90": [
+   62.3,
+   68.9,
+   76.3
+  ],
+  "forecasts_k": {
+   "KeyBanc": 60,
+   "Nomura": 60,
+   "Morgan Stanley": [
+    70,
+    80
+   ],
+   "KGI (Aug 2025)": [
+    50,
+    60
+   ]
+  },
+  "nvl72_value_b_p10_p50_p90": [
+   249.0,
+   286.0,
+   330.0
+  ],
+  "trendforce_value_b": 226,
+  "jun2026_run_rate_x12_k": 96.0
+ },
+ "plan_2027": {
+  "plan_gw_p10_p50_p90": [
+   46.0,
+   50.0,
+   54.6
+  ],
+  "nvl72_racks_k_p10_p50_p90": [
+   78.8,
+   86.8,
+   95.8
+  ],
+  "nvl72_value_b_p10_p50_p90": [
+   504.0,
+   570.0,
+   643.0
+  ],
+  "trendforce_value_b": 710,
+  "odm": {
+   "slots_needed_k_p10_p50_p90": [
+    85.7,
+    98.7,
+    113.5
+   ],
+   "slots_supply_k_p10_p50_p90": [
+    108.4,
+    134.1,
+    160.5
+   ],
+   "supply_over_need_p10_p50_p90": [
+    1.06,
+    1.35,
+    1.71
+   ],
+   "p_odm_short": 0.06,
+   "gw_short_p50_p90": [
+    0.0,
+    0.0
+   ],
+   "odm_ceiling_gw_p10_p50_p90": [
+    51.4,
+    58.3,
+    66.0
+   ],
+   "slots_per_month_needed_k_p10_p50_p90": [
+    7.14,
+    8.22,
+    9.46
+   ]
+  },
+  "racks_growth_vs_2026_p50": 1.26,
+  "trendforce_growth": "+50% y/y (NVL72 racks, GB+VR)"
+ },
+ "trendforce_2027_value_implies": {
+  "value_b_per_nvidia_rack_scale_gw_p10_p50_p90": [
+   22.8,
+   24.7,
+   26.7
+  ],
+  "nvidia_rack_scale_gw_at_our_prices_p10_p50_p90": [
+   26.6,
+   28.8,
+   31.1
+  ],
+  "v42_nvidia_rack_scale_gw_p50": 19.0,
+  "plan_nvidia_rack_scale_gw_p50": 23.1,
+  "price_uplift_needed_at_plan_volume_p50": 1.25,
+  "note": "TrendForce's > $710B 2027 NVL72 value (F) at our rack prices; read as volume or price above v4.2"
+ },
+ "v42_2027_rack_growth_vs_2026_p50": 1.04,
+ "v42_2027_value_growth_vs_2026_p50": 1.64,
+ "per_gw_by_rack_type": {
+  "GB300 NVL72": {
+   "racks_per_gw": 5321,
+   "rack_facility_kw": 188,
+   "rack_it_kw_at_0.73": 137,
+   "rack_cooling_musd_per_gw": 265,
+   "qd_m_per_gw_at_450": 2.39
+  },
+  "VR200 NVL72": {
+   "racks_per_gw": 3472,
+   "rack_facility_kw": 288,
+   "rack_it_kw_at_0.73": 210,
+   "rack_cooling_musd_per_gw": 193,
+   "qd_m_per_gw_at_450": 1.56
+  },
+  "Rubin Ultra NVL72 (Oberon)": {
+   "racks_per_gw": 2606,
+   "rack_facility_kw": 384,
+   "rack_it_kw_at_0.73": 280,
+   "rack_cooling_musd_per_gw": 160,
+   "qd_m_per_gw_at_450": 1.17
+  },
+  "Kyber NVL144": {
+   "racks_per_gw": 1303,
+   "rack_facility_kw": 768,
+   "rack_it_kw_at_0.73": 560,
+   "rack_cooling_musd_per_gw": 167,
+   "qd_m_per_gw_at_450": 0.59
+  },
+  "MI450 Helios": {
+   "racks_per_gw": 3291,
+   "rack_facility_kw": 304,
+   "rack_it_kw_at_0.73": 222,
+   "rack_cooling_musd_per_gw": 154,
+   "qd_m_per_gw_at_450": 1.48
+  },
+  "TPU 8t rack (64)": {
+   "racks_per_gw": 7622,
+   "rack_facility_kw": 131,
+   "rack_it_kw_at_0.73": 96,
+   "rack_cooling_musd_per_gw": 317,
+   "qd_m_per_gw_at_450": 3.43
+  },
+  "Trainium 3 rack (48)": {
+   "racks_per_gw": 15207,
+   "rack_facility_kw": 66,
+   "rack_it_kw_at_0.73": 48,
+   "rack_cooling_musd_per_gw": 474,
+   "qd_m_per_gw_at_450": 6.84
+  },
+  "HGX B300 (24 per rack)": {
+   "racks_per_gw": 15964,
+   "rack_facility_kw": 63,
+   "rack_it_kw_at_0.73": 46,
+   "rack_cooling_musd_per_gw": 249,
+   "qd_m_per_gw_at_450": 7.18
+  }
+ },
+ "odm_test_power_2027": {
+  "racks_per_month_k_p10_p50_p90": [
+   5.31,
+   5.97,
+   6.65
+  ],
+  "rack_it_kw_p50": 194.0,
+  "mw_under_test_p10_p50_p90": [
+   95.0,
+   126.0,
+   166.0
+  ],
+  "note": "E: racks in burn-in at any time x rack IT power; ODM sites need this much liquid-cooled test power"
+ },
+ "liquid_cooling": {
+  "liquid_gw_2026_2027_2028_p50": [
+   21.6,
+   35.8,
+   42.4
+  ],
+  "liquid_growth_2027_p10_p50_p90": [
+   1.49,
+   1.66,
+   1.83
+  ],
+  "liquid_growth_2028_p10_p50_p90": [
+   1.0,
+   1.19,
+   1.38
+  ],
+  "cdu_rated_gw_needed_p50": [
+   17.8,
+   29.5,
+   34.9
+  ],
+  "cooling_supply_2027_gw_p10_p50_p90": [
+   34.0,
+   39.3,
+   45.3
+  ],
+  "p_cooling_short_2027": 0.216,
+  "short_2027_gw_p50_p90_if_short": [
+   2.03,
+   5.4
+  ],
+  "us_short_2027_gw_p90": 1.51,
+  "p_us_short_above_power_headroom_2027": 0.008,
+  "us_power_headroom_2027_gw_p50": 4.7,
+  "delloro_2026_market_b": 12.0,
+  "delloro_implied_usd_b_per_liquid_gw_2026_p10_p50_p90": [
+   0.52,
+   0.56,
+   0.6
+  ],
+  "liquid_market_2027_at_2026_usd_per_gw_b_p10_p50_p90": [
+   17.9,
+   19.9,
+   21.9
+  ],
+  "liquid_market_2027_growth_needed_p50": 1.66,
+  "delloro_cagr_path_2027_b": 15.1,
+  "trendforce_unit_share": {
+   "2025": 0.33,
+   "2026": 0.53,
+   "2027": 0.6,
+   "_note": "share of AI chips (units) with liquid cooling, TrendForce 2026-08-17 (F)"
+  },
+  "note": "a cooling squeeze delays halls (power side), not chip output: racks wait for CDUs. 2027 US power headroom in v4.2 is the buffer."
+ },
+ "parts_per_gw": {
+  "2026": {
+   "nvl_racks_per_nvl_gw": 5125.0,
+   "qd_m_per_nvl_gw": 2.31,
+   "rack_cooling_bom_b_per_liquid_gw": 0.288
+  },
+  "2027": {
+   "nvl_racks_per_nvl_gw": 3765.0,
+   "qd_m_per_nvl_gw": 1.69,
+   "rack_cooling_bom_b_per_liquid_gw": 0.248
+  },
+  "2028": {
+   "nvl_racks_per_nvl_gw": 2992.0,
+   "qd_m_per_nvl_gw": 1.44,
+   "rack_cooling_bom_b_per_liquid_gw": 0.228
+  }
+ },
+ "parts_growth_2027_vs_2026_p50": {
+  "facility_gw": 1.41,
+  "nvl72_racks": 1.04,
+  "quick_disconnects": 1.04,
+  "cold_plates": 1.33,
+  "liquid_gw": 1.66
+ },
+ "dollars": {
+  "2026": {
+   "nvl72_value_b_p10_p50_p90": [
+    249.0,
+    286.0,
+    330.0
+   ],
+   "rack_cooling_bom_b_p10_p50_p90": [
+    5.59,
+    6.2,
+    6.85
+   ],
+   "rack_cooling_b_per_facility_gw_p50": 0.212,
+   "liquid_cooling_market_b_at_delloro_2026_usd_per_gw_p50": 12.0,
+   "power_thermal_gear_b_per_facility_gw_p50": 2.32,
+   "power_thermal_gear_b_global_p10_p50_p90": [
+    61.0,
+    68.0,
+    74.0
+   ],
+   "share_of_it_price_per_gw": 0.107
+  },
+  "2027": {
+   "nvl72_value_b_p10_p50_p90": [
+    409.0,
+    469.0,
+    536.0
+   ],
+   "rack_cooling_bom_b_p10_p50_p90": [
+    7.66,
+    8.85,
+    10.14
+   ],
+   "rack_cooling_b_per_facility_gw_p50": 0.215,
+   "liquid_cooling_market_b_at_delloro_2026_usd_per_gw_p50": 19.9,
+   "power_thermal_gear_b_per_facility_gw_p50": 2.32,
+   "power_thermal_gear_b_global_p10_p50_p90": [
+    84.0,
+    95.0,
+    108.0
+   ],
+   "share_of_it_price_per_gw": 0.097
+  },
+  "2028": {
+   "nvl72_value_b_p10_p50_p90": [
+    461.0,
+    569.0,
+    688.0
+   ],
+   "rack_cooling_bom_b_p10_p50_p90": [
+    7.76,
+    9.62,
+    11.75
+   ],
+   "rack_cooling_b_per_facility_gw_p50": 0.209,
+   "liquid_cooling_market_b_at_delloro_2026_usd_per_gw_p50": 23.6,
+   "power_thermal_gear_b_per_facility_gw_p50": 2.32,
+   "power_thermal_gear_b_global_p10_p50_p90": [
+    86.0,
+    107.0,
+    129.0
+   ],
+   "share_of_it_price_per_gw": 0.095
+  }
+ },
+ "vr_slip_2027": {
+  "vr_gw_2027_p10_p50_p90": [
+   15.6,
+   17.4,
+   19.2
+  ],
+  "p_slip_quarters": {
+   "0": 0.55,
+   "1": 0.35,
+   "2": 0.1
+  },
+  "gw_moved_to_2028_all_draws_p50_p90_mean": [
+   0.0,
+   3.94,
+   1.53
+  ],
+  "gw_moved_if_1q_p10_p50_p90": [
+   2.19,
+   2.86,
+   3.56
+  ],
+  "gw_moved_if_2q_p10_p50_p90": [
+   4.04,
+   5.28,
+   6.61
+  ],
+  "vr_part_of_v42_execution_haircut_gw": 1.18,
+  "gw_moved_beyond_v42_haircut_if_1q_p50": 1.68,
+  "gw_moved_beyond_v42_haircut_if_2q_p50": 4.1,
+  "us_gw_moved_if_2q_p50": 2.78,
+  "note": "a slip lowers 2027 chips (more chip-bound) and moves GW into 2028, where v4.2 is money-bound in 93% of draws"
+ }
+}

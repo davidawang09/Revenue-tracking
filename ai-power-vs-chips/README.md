@@ -255,6 +255,64 @@ Optics spend for our chips $27.8B in 2026 (TrendForce: $26B AI transceiver
 market), $40.8B in 2027, $42.6B in 2028; about $0.95-1.0B per facility GW, 4%
 of the IT price per GW. The model does not change: optics is not a cap in v4.2.
 
+## What the rack and liquid-cooling check adds (2026-12-11)
+
+Supply-chain workstream 6. Can rack builders (Foxconn, Quanta, Wistron and the
+other ODMs) and liquid cooling serve the chips that the other limits let
+through? Per draw: chips (model v4.2) x product mix (WS2) / (packages per rack x
+facility kW per package) = racks; Nvidia rack-scale racks x ODM slots per rack
+(GB300 rack = 1; VR200 0.9-1.5; Kyber 1.8-3.5) = slots needed; end-2026 slots per
+month x 12 x ramp = slots available; liquid-cooled GW = rack-scale GW + server
+GW x liquid share, against 2026 liquid GW x slack x cooling-maker capacity
+growth. Inputs with sources in `supply/racks/inputs/racks_inputs.json`; model
+`supply/racks/build_racks.py` (50,000 draws, seed 20261215); output
+`supply/racks/out/racks_balance.json`.
+
+| Result | 2026 | 2027 | 2028 |
+|---|---|---|---|
+| Chips, GW (v4.2) | 29.3 | 41.4 | 46.3 |
+| Nvidia rack-scale GW | 13.5 (12.2-14.9) | 19.0 (16.9-21.1) | 23.2 (19.0-27.7) |
+| Nvidia rack-scale racks, thousands | 68.9 (62.3-76.3) | 71.6 (63.7-79.8) | 69.5 (56.8-82.9) |
+| Mix GB300 / VR200 / Rubin Ultra / Kyber, thousands | 68.9 GB-class | 20.6 / 46.2 / 4.8 / 0 | 4.7 / 46.0 / 13.7 / 4.9 |
+| ODM slots needed / available, thousands | - | 81 (70-94) / 134 (108-161) | 88 (70-108) / 162 (129-199) |
+| P(rack builders short) | - | 0.5% (6% at the 50 GW plan) | 0.5% |
+| GW rack builders can serve | - | 53.6 (46.7-61.2) | 65.8 (55.3-77.9) |
+| Liquid-cooled GW | 21.6 (20.1-23.2) | 35.8 (32.0-39.5) | 42.4 (34.8-50.5) |
+| Liquid share of GW / of packages | 74% / 69% | 87% / 83% | 92% / 90% |
+| NVL72 output value, $B | 286 (249-330) | 469 (409-536) | 569 (461-688) |
+
+Forecast checks: 2026 NVL72 racks 60k (KeyBanc, Nomura) to 70-80k (Morgan
+Stanley); June 2026 output about 8,000 racks (Morgan Stanley via Taiwan press);
+2027 75k (Nomura) to +50% (TrendForce). Racks per facility GW: GB300 NVL72
+5,321; VR200 NVL72 3,472; Rubin Ultra NVL72 2,606; Kyber NVL144 1,303; MI450
+Helios 3,291; TPU 8t 7,622; HGX B300 (24 per rack) 15,964. Rubin needs about 35%
+fewer racks, quick disconnects and rack-cooling dollars per GW than GB300, so in
+2027 racks grow 4% and quick disconnects 4% while GW grows 41% and liquid-cooled
+GW 66%.
+
+TrendForce's > $710B 2027 NVL72 value is about 29 GW (27-31) of Nvidia
+rack-scale accelerators at our rack prices, against 19.0 in v4.2 and 23.1 at the
+vendor plan: it needs the plan's volume and about 25% higher prices.
+
+Liquid cooling, 2027: supply (2026 x 1.0-1.15 x 1.35-2.1) 39.3 GW (34.0-45.3)
+against need 35.8; short in 21.6% of runs, by about 2.0 GW (P90 5.4); US part
+above the 4.7 GW 2027 power headroom in 0.8% of runs. CDU capacity needed 17.8 /
+29.5 / 34.9 rated GW. Dell'Oro's > $12B 2026 market is about $0.56B per
+liquid-cooled GW; at that rate 2027 needs about $20B, against about $15B on a
+straight path to Dell'Oro's $30B in 2030.
+
+Vera Rubin slip (case): Rubin GW in 2027 17.4 (15.6-19.2). A one-quarter slip
+beyond plan (35% [E]) moves 2.9 GW (2.2-3.6) into 2028, 1.7 beyond v4.2's
+execution cut (1.1 GW US); two quarters (10% [E]) moves 5.3 GW (4.0-6.6), 4.1
+beyond the cut (2.8 GW US). ODM burn-in power in 2027: about 126 MW (95-166) of
+racks under test at any time.
+
+Dollars: rack-level cooling $6.2B / $8.9B / $9.6B, about $0.21B per facility GW
+(0.9% of the IT price); power and thermal gear for halls about $2.3B per facility
+GW at Vertiv's $2.75-3.5M per MW of IT (about 10% of the IT price), about $95B
+for 2027's new AI GW. The model does not change: racks and cooling are not a cap
+in v4.2; a Rubin slip and a cooling squeeze are timing cases.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -427,6 +485,9 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `supply/optics/build_optics.py` | Workstream 5 (Monte Carlo): 800G-eq optical port-ends per facility GW by product (AEC and CPO netted, spares), need vs module supply, GW optics can serve, 2027 plan check, 200G EML and CW lasers, dollars, cases (ports at top, no substitution, supply at bottom, US ban on Chinese modules), module and switch-chip counts |
 | `supply/optics/inputs/optics_inputs.json` | Ports per accelerator, product GW mix, AEC/CPO shares, module forecasts by source, AI share, Chinese AI demand, prices, laser supply, ban-case shares, each with its source and label |
 | `supply/optics/out/optics_balance.json` | Output of the optics script |
+| `supply/racks/build_racks.py` | Workstream 6 (Monte Carlo): racks by product and form (NVL72, Kyber, Helios, servers), ODM slots needed vs end-2026 capacity and ramp, GW rack builders can serve, liquid-cooled GW vs cooling-maker growth, CDU GW, parts per GW, NVL72 value vs TrendForce, rack-cooling and hall power/thermal dollars, ODM burn-in power, Vera Rubin slip case |
+| `supply/racks/inputs/racks_inputs.json` | Packages per rack, rack-scale and liquid shares by product, ODM output and ramp, slots per rack, rack values, cooling BOM, quick disconnects, cooling-maker capacity, slip-case odds, each with its source and label |
+| `supply/racks/out/racks_balance.json` | Output of the racks script |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -468,6 +529,7 @@ python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply
 python3 -I model/gap_model_v4.py
 # Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
 python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json
+python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/racks/out/racks_balance.json
 # Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
 python3 -I supply/substrates/run_sensitivity.py
 python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json

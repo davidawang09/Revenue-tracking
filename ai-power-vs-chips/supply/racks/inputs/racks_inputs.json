@@ -1,0 +1,669 @@
+{
+ "_about": "WS6 inputs: rack integration (L10/L11) and liquid cooling, 2026-2028. Labels: F = fact from the cited source; Fs = fact from a secondary report of the source; E = our estimate; I = inference. Triangles are [low, mode, high]. Facility GW = chip TDP x 1.9 (model basis). kW per unit = facility kW per accelerator package from WS2.",
+ "draws": 50000,
+ "seed": 20261215,
+ "unit": "global facility GW of new accelerators (chip TDP x 1.9); racks; $B nominal",
+ "chip_file": "model/results/chip_inputs_v4.json (v4.2)",
+ "us_share_of_global_chips_p50": {
+  "2026": 0.741,
+  "2027": 0.679,
+  "2028": 0.629,
+  "_basis": "model v4.2 medians: US chips 21.7 / 28.1 / 29.1 over global 29.3 / 41.4 / 46.3"
+ },
+ "us_power_headroom_gw_p50": {
+  "2026": -3.0,
+  "2027": 4.7,
+  "2028": 10.1,
+  "_basis": "model v4.2: US AI-usable power minus US chips (18.7-21.7, 32.8-28.1, 39.3-29.1). Negative = power binds."
+ },
+ "products": {
+  "_basis": "kw = facility kW per package (WS2). rs = share of the product's GW that ships in rack-scale form (NVL72-class for Nvidia, Helios for MI450); the rest ships as 8-way servers (HGX/MGX, MI355 nodes) or as the vendor's own racks (ASICs). per_rack = packages per rack. liq = liquid-cooled share of the non-rack-scale part (rack-scale is all liquid). pool: nv = the Nvidia rack-scale ODM pool tested here; other = ODM pools we do not cap (I). slots = ODM integration slots one rack uses, in GB300-rack equivalents (see odm).",
+  "blackwell_2026": {
+   "vendor": "Nvidia",
+   "kw": 2.71,
+   "rs": [
+    0.62,
+    0.72,
+    0.85
+   ],
+   "per_rack_rs": 72,
+   "rack_type": "gb",
+   "per_rack_srv": [
+    16,
+    24,
+    32
+   ],
+   "liq": [
+    0.15,
+    0.3,
+    0.45
+   ],
+   "pool": "nv",
+   "note": "GB200/GB300 NVL72 plus some VR200 from August; rest HGX B200/B300. rs: KeyBanc and Nomura ~60k NVL72 racks in 2026 (Fs), Morgan Stanley 70-80k (Fs); 60-80k x 72 / 6.51M units (WS2) = 0.66-0.88 (I)"
+  },
+  "b300": {
+   "vendor": "Nvidia",
+   "kw": 2.61,
+   "rs": [
+    0.5,
+    0.65,
+    0.8
+   ],
+   "per_rack_rs": 72,
+   "rack_type": "gb",
+   "per_rack_srv": [
+    16,
+    24,
+    32
+   ],
+   "liq": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "pool": "nv",
+   "note": "GB300 NVL72 'robust through 1H27' (TrendForce, F); HGX B300 to neoclouds and enterprise (E)"
+  },
+  "r200": {
+   "vendor": "Nvidia",
+   "kw": 4.0,
+   "rs": [
+    0.78,
+    0.86,
+    0.93
+   ],
+   "per_rack_rs": 72,
+   "rack_type": "vr",
+   "per_rack_srv": [
+    16,
+    24,
+    32
+   ],
+   "liq": [
+    0.4,
+    0.6,
+    0.8
+   ],
+   "pool": "nv",
+   "note": "VR200 NVL72 is the volume product in 2027 (TrendForce, F); HGX Rubin NVL8 the rest (E)"
+  },
+  "vr300": {
+   "vendor": "Nvidia",
+   "kw": 5.33,
+   "rs": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_rack_rs": 72,
+   "rack_type": "vr",
+   "per_rack_srv": [
+    8,
+    8,
+    8
+   ],
+   "liq": [
+    1,
+    1,
+    1
+   ],
+   "pool": "nv",
+   "note": "2027: Rubin Ultra in 72-package Oberon racks only (Kyber NVL144 slipped to 2028: SemiAnalysis via Tom's Hardware, Fs). 2028: kyber_share of vr300 GW in 144-package Kyber racks"
+  },
+  "tpu_2026": {
+   "vendor": "Google",
+   "kw": 1.76,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 64,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    64,
+    64,
+    64
+   ],
+   "liq": [
+    0.75,
+    0.85,
+    0.95
+   ],
+   "pool": "other",
+   "note": "64 TPUs per rack (Ironwood); Google >80% liquid (TrendForce, F)"
+  },
+  "tpu8t": {
+   "vendor": "Google",
+   "kw": 2.05,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 64,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    64,
+    64,
+    64
+   ],
+   "liq": [
+    0.85,
+    0.95,
+    1.0
+   ],
+   "pool": "other"
+  },
+  "tpu8i": {
+   "vendor": "Google",
+   "kw": 1.86,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 64,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    64,
+    64,
+    64
+   ],
+   "liq": [
+    0.85,
+    0.95,
+    1.0
+   ],
+   "pool": "other"
+  },
+  "tpu7": {
+   "vendor": "Google",
+   "kw": 1.8,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 64,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    64,
+    64,
+    64
+   ],
+   "liq": [
+    0.75,
+    0.85,
+    0.95
+   ],
+   "pool": "other"
+  },
+  "trn_2026": {
+   "vendor": "Amazon",
+   "kw": 1.12,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 64,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    32,
+    48,
+    64
+   ],
+   "liq": [
+    0.05,
+    0.15,
+    0.3
+   ],
+   "pool": "other",
+   "note": "Trn2 mostly air-cooled (E)"
+  },
+  "trn3": {
+   "vendor": "Amazon",
+   "kw": 1.37,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 64,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    32,
+    48,
+    72
+   ],
+   "liq": [
+    0.3,
+    0.55,
+    0.8
+   ],
+   "pool": "other"
+  },
+  "trn4": {
+   "vendor": "Amazon",
+   "kw": 2.29,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 64,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    48,
+    64,
+    72
+   ],
+   "liq": [
+    0.7,
+    0.9,
+    1.0
+   ],
+   "pool": "other"
+  },
+  "amd_2026": {
+   "vendor": "AMD",
+   "kw": 2.78,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 72,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    24,
+    40,
+    64
+   ],
+   "liq": [
+    0.3,
+    0.45,
+    0.6
+   ],
+   "pool": "other",
+   "note": "MI300/MI325/MI355 8-way nodes; DLC racks hold up to 128 (E)"
+  },
+  "mi355": {
+   "vendor": "AMD",
+   "kw": 2.62,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 72,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    24,
+    40,
+    64
+   ],
+   "liq": [
+    0.35,
+    0.5,
+    0.65
+   ],
+   "pool": "other"
+  },
+  "mi450": {
+   "vendor": "AMD",
+   "kw": 4.22,
+   "rs": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "per_rack_rs": 72,
+   "rack_type": "helios",
+   "per_rack_srv": [
+    16,
+    24,
+    32
+   ],
+   "liq": [
+    0.5,
+    0.7,
+    0.9
+   ],
+   "pool": "other",
+   "note": "Helios 72-GPU rack, volume in 2027 (TrendForce, F); built by Sanmina (ex-ZT) and Taiwan ODMs (E)"
+  },
+  "other_2026": {
+   "vendor": "Other ASICs",
+   "kw": 1.7,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 64,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    32,
+    48,
+    72
+   ],
+   "liq": [
+    0.2,
+    0.4,
+    0.6
+   ],
+   "pool": "other"
+  },
+  "mtia": {
+   "vendor": "Other ASICs",
+   "kw": 2.7,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 64,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    36,
+    54,
+    72
+   ],
+   "liq": [
+    0.3,
+    0.55,
+    0.8
+   ],
+   "pool": "other"
+  },
+  "maia": {
+   "vendor": "Other ASICs",
+   "kw": 1.71,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 64,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    24,
+    36,
+    48
+   ],
+   "liq": [
+    0.8,
+    0.95,
+    1.0
+   ],
+   "pool": "other"
+  },
+  "openai_xpu": {
+   "vendor": "Other ASICs",
+   "kw": 1.86,
+   "rs": [
+    0,
+    0,
+    0
+   ],
+   "per_rack_rs": 64,
+   "rack_type": "asic",
+   "per_rack_srv": [
+    48,
+    64,
+    72
+   ],
+   "liq": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "pool": "other"
+  }
+ },
+ "gw_mix": {
+  "_basis": "same product mix as WS5 (optics_inputs.json): 2026 and 2027 from WS2 (2026 by vendor; 2027 plan by product, p50); 2028 E. Shares are scaled to the v4.2 chip GW of each draw.",
+  "2026": {
+   "blackwell_2026": 17.63,
+   "tpu_2026": 5.65,
+   "trn_2026": 2.02,
+   "amd_2026": 1.78,
+   "other_2026": 0.85
+  },
+  "2027": {
+   "b300": 7.21,
+   "r200": 18.75,
+   "vr300": 2.24,
+   "tpu8t": 4.65,
+   "tpu8i": 3.75,
+   "tpu7": 1.35,
+   "trn3": 3.57,
+   "trn4": 1.12,
+   "mi355": 0.55,
+   "mi450": 3.08,
+   "mtia": 1.81,
+   "maia": 0.72,
+   "openai_xpu": 1.08
+  },
+  "2028": {
+   "b300": 1.5,
+   "r200": 17.0,
+   "vr300": 10.0,
+   "tpu8t": 5.5,
+   "tpu8i": 4.5,
+   "trn3": 1.0,
+   "trn4": 3.7,
+   "mi450": 4.0,
+   "mtia": 1.8,
+   "maia": 0.8,
+   "openai_xpu": 1.0
+  }
+ },
+ "kyber_share_of_vr300_2028": [
+  0.2,
+  0.4,
+  0.65
+ ],
+ "kyber_note": "Kyber NVL144 (144 packages, ~600-660 kW per rack: TrendForce 2026-06-25, F) slipped from 2027 to 2028 because of its 78-layer PCB midplane (SemiAnalysis via Tom's Hardware, Fs); NVL72x2 stopgap cancelled. E for the 2028 share.",
+ "odm": {
+  "_basis": "Nvidia rack-scale integration (L10/L11) at Foxconn, Quanta, Wistron, Wiwynn, Inventec, Dell, Supermicro, HPE and others, in GB300-rack slots per month.",
+  "jun2026_racks_per_month": 8000,
+  "jun2026_note": "Morgan Stanley: ~8,000 GB200+GB300 racks produced in June 2026; Hon Hai ~3,300, Quanta ~2,300-2,400, Wistron ~1,200-1,300 (Fs, via Taiwan press). February 2026: Foxconn ~2,400, Wistron ~1,400-1,500 (Fs). Foxconn ~1,000 racks a week in Nov 2025 (TrendForce, F).",
+  "exit2026_slots_per_month": [
+   6000,
+   9000,
+   11500
+  ],
+  "exit2026_note": "E. Low end: KeyBanc and Nomura's ~60k NVL72 racks for 2026 imply ~5-7k a month by year-end if the June count overstates finished racks; high end: Morgan Stanley's ~8,000 in June plus Foxconn Q4 2026 'high double-digit' growth q/q and November sales +49% y/y with AI pull-ins (Fs); Quanta to at least double AI capacity by end-2026 (Fs); Wistron Fort Worth D1 open (July 2026, F); Supermicro up to 3,000 racks a month incl. 2,000 liquid-cooled (F, 2026-07-30).",
+  "avg2027_over_exit2026": [
+   1.05,
+   1.25,
+   1.5
+  ],
+  "avg2027_note": "E. Foxconn guides 2027 rack revenue up 'high double digits' (Fs); Wiwynn Socorro building 2 in Q2 2027, Wistron D2 2027, Compal Texas mass production Q1 2027, Pegatron Texas (TrendForce 2026-11-05, F).",
+  "avg2028_over_avg2027": [
+   1.0,
+   1.2,
+   1.45
+  ],
+  "slots_per_rack": {
+   "gb": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "vr": [
+    0.9,
+    1.15,
+    1.5
+   ],
+   "kyber": [
+    1.8,
+    2.5,
+    3.5
+   ],
+   "_note": "E. VR200: ~225 kW per rack vs ~150 kW for GB300 (TrendForce, F), so burn-in power per rack is 1.5x; but Nvidia ships L10 compute trays (~90% of rack cost) and the tray is cableless, so tray assembly falls from ~100 to ~5.5 minutes (Fs). Kyber: 144 packages, ~660 kW, new midplane and power sidecar (E)."
+  },
+  "test_days": [
+   2,
+   3,
+   5
+  ],
+  "test_note": "E: rack-level burn-in at full power, liquid-cooled"
+ },
+ "rack_value_musd": {
+  "gb": [
+   3.5,
+   4.0,
+   5.0
+  ],
+  "vr": [
+   6.0,
+   7.3,
+   8.8
+  ],
+  "vr300": [
+   7.5,
+   9.0,
+   11.0
+  ],
+  "kyber": [
+   14.0,
+   17.0,
+   21.0
+  ],
+  "_note": "GB300 NVL72: TrendForce's 2026 NVL72 value ($226B = $710B / 3.14) over 55-65k racks gives $3.5-4.1M (I); Tom's Hardware source $6-6.5M for an inference GB300 config (Fs, high end). VR200 NVL72: ~2x GB300 (TrendForce, F); $5-7M quotes incl. ~$1M NAND, $7-8.8M other reports (Tom's Hardware, Fs); Morgan Stanley BOM ~$7.8M (Fs); Nvidia's >15% price rise on 2027 shipments (Bloomberg via Tom's Hardware, Fs). Kyber E."
+ },
+ "trendforce_nvl72_value_b": {
+  "2026": 226,
+  "2027": 710,
+  "_note": "2027 > $710B, +214% y/y (F, TrendForce 2026-08-28); 2026 = 710 / 3.14 (I)"
+ },
+ "rack_count_forecasts": {
+  "2026": {
+   "KeyBanc": 60000,
+   "Nomura": 60000,
+   "Morgan Stanley": [
+    70000,
+    80000
+   ],
+   "KGI (2025)": [
+    50000,
+    60000
+   ]
+  },
+  "2027": {
+   "Nomura": 75000,
+   "TrendForce growth": "+50% y/y"
+  },
+  "2025": {
+   "Morgan Stanley": 29000,
+   "DigiTimes (Jan 2025, GB200)": [
+    25000,
+    35000
+   ]
+  },
+  "_note": "Fs: KeyBanc via X/@jukan05; Nomura via Longbridge and BigGo; Morgan Stanley via BigGo and Taiwan press; KGI report Aug 2025; DigiTimes via Tom's Hardware."
+ },
+ "vr_slip_case": {
+  "p_quarters": {
+   "0": 0.55,
+   "1": 0.35,
+   "2": 0.1
+  },
+  "vr_2027_quarter_shares": [
+   0.16,
+   0.23,
+   0.28,
+   0.33
+  ],
+  "backfill_share": [
+   0.3,
+   0.5,
+   0.7
+  ],
+  "already_in_v42_execution_haircut_gw": 2.81,
+  "_note": "E. Evidence: VR200 first revenue racks in August 2026, ~20% of Q3 FY27 data-center revenue (~$20B) (F, Nvidia CFO via Tom's Hardware); Economic Daily News: volume ramp slips to 1H27 on HBM4 (Fs); TrendForce cut Rubin to 22% of 2026 Nvidia high-end GPUs from 29% (F, 2026-04-08). Precedent: 2025 GB200 forecasts cut from 50-80k to 25-35k racks on overheating, leaks and cable faults (Fs). A 1-quarter slip moves the last quarter of planned 2027 VR output into 2028; GB300/B300 backfill part of it. v4.2 already cuts 2027 vendor plans by 5.6% (50.0 to 47.2 GW) for execution."
+ },
+ "cooling": {
+  "rack_bom_usd": {
+   "gb": 49860,
+   "vr": 55710,
+   "_note": "Morgan Stanley via Tom's Hardware (Fs): GB300 NVL72 compute trays $40,680 + switch trays $9,180; Vera Rubin NVL72 $55,710 (+17%)"
+  },
+  "bom_per_liquid_package_usd_other": [
+   450,
+   650,
+   850
+  ],
+  "bom_note": "E for non-NVL72 liquid-cooled accelerators (cold plate, manifold share, QDs): NVL72 is $692 (GB300) to $774 (VR) per GPU",
+  "qd_per_nvl72_rack": [
+   350,
+   450,
+   550
+  ],
+  "qd_note": "~450 quick disconnects per GB300 NVL72 and per VR NVL72 rack (industry blog, Fs, weak); Rubin moves to larger UQD08 couplings",
+  "liquid_share_trendforce": {
+   "2025": 0.33,
+   "2026": 0.53,
+   "2027": 0.6,
+   "_note": "share of AI chips (units) with liquid cooling, TrendForce 2026-08-17 (F)"
+  },
+  "it_over_facility": [
+   0.68,
+   0.73,
+   0.78
+  ],
+  "it_note": "rack IT power / (chip TDP x 1.9): GB300 rack ~135-150 kW on 100.8 kW of GPU TDP; VR200 ~190-225 kW on 130-166 kW (E)",
+  "liquid_heat_fraction": [
+   0.85,
+   0.9,
+   0.97
+  ],
+  "cdu_margin": [
+   1.1,
+   1.25,
+   1.4
+  ],
+  "cdu_note": "CDU rated MW per MW of liquid heat: N+1 and approach-temperature derating (E)",
+  "delloro_liquid_market_b": {
+   "2026": 12.0,
+   "2030": 30.0,
+   "_note": "Dell'Oro (2026-12-08): data-center liquid cooling manufacturer revenue > $12B in 2026, near $30B by 2030, > 30% CAGR 2025-30 (Fs, press release in search results)"
+  },
+  "cdu_capacity_growth_2027": [
+   1.35,
+   1.7,
+   2.1
+  ],
+  "cdu_capacity_note": "E. Schneider (Motivair) doubles CDU output at Conselve from January 2027 and big chillers +50% by end-2026 (F, 2026-11-26 release); Vertiv liquid-cooling capacity +40-50% (Fs), new Johor CDU plant (Fs), Q3 2026 orders ~2x (Fs); nVent third expansion in three years (Fs); ~100 CDU vendors (Dell'Oro, Fs); CDU constraints seen easing late 2027 to early 2028 (Dell'Oro via secondary, Fs).",
+  "slack_2026": [
+   1.0,
+   1.05,
+   1.15
+  ],
+  "slack_note": "E: 2026 liquid-cooling supply over 2026 liquid-cooled GW"
+ },
+ "infra_content": {
+  "vertiv_power_thermal_musd_per_mw": [
+   2.75,
+   3.25,
+   3.5
+  ],
+  "_note": "Vertiv's power + thermal content per MW of IT (Fs: $3.0-3.5M per MW framework, $2.75-3.5M in another account)"
+ },
+ "capex_cross_check": {
+  "trendforce_top9_capex_b": {
+   "2026": 957,
+   "2027": 1500,
+   "_note": "TrendForce 2026-10-14 (F): nine CSPs +106% to $957B in 2026, > $1.5T (+60%) in 2027, raised from +50% on server prices, component quotes and prepayments; AI server revenue ~$479B (2026) and ~$920B (2027, > +90%); AI server units +32.2% (2026) and ~+36% (2027)"
+  },
+  "ws4c_us5_capex_p50_b": {
+   "2026": 819,
+   "2027": 1155
+  }
+ },
+ "_industry_structure": "Foxconn (~41% of June 2026 NVL72 output), Quanta (~29%), Wistron (~15%) and others (~15%: Dell, Supermicro, HPE, Inventec, Wiwynn) (Fs, Morgan Stanley). Nvidia's move to ship L10 VR200 compute trays (~90% of rack cost) leaves ODMs with rack integration and test (TrendForce 2025-11-17, F). US rack plants: Foxconn six Houston factories (L11/L12), Wistron Fort Worth D1 (July 2026) and D2 (2027), Wiwynn Socorro (opened Sept 2026, building 2 Q2 2027), Pegatron Texas (GB200/GB300), Compal (mass production Q1 2027); > $7B committed; Texas governor-elect pledged to halt new data-center approvals (TrendForce 2026-11-05, F). Cooling: cold plates Cooler Master, AVC, Boyd (Eaton), Auras; Jentech sole Rubin heat spreader; CDUs Vertiv, Schneider/Motivair, Delta (sidecar lead), Boyd, nVent, CoolIT, LiquidStack; QDs CPC, Parker, Danfoss, Staubli (TrendForce 2025-08-21 and 2026-08-17, F)."
+}
