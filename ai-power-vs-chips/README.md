@@ -143,6 +143,20 @@ chance of a demand shock, give 46.7 GW of purchases; the substrate ceiling cuts
 that to 44.1 (39.1-49.1). 2028: supply could carry 65-83 GW, so money sets the
 level; v3's growth is kept and the median stays near SemiAnalysis's 45.6 GW.
 
+Chip cases (US gap p50, GW, and P(chips bind); 2027 / 2028):
+
+| Case | What changes | 2027 | 2028 | Cumulative to end-2028 |
+|---|---|---|---|---|
+| Base | — | −2.9 (66%) | −9.8 (85%) | −10.0 |
+| `chips_up` | buyers take all that HBM, CoWoS and substrates allow in 2027 (45.3 GW); 2028 growth 1.15 | −2.1 (61%) | −6.3 (74%) | −5.6 |
+| `chips_at_capacity_2028` | as `chips_up` in 2027; 2028 at the substrate ceiling, the lowest supply ceiling (65.5 GW, 55-77) | −2.1 (61%) | +2.2 (42%) | +2.9 |
+| `substrates_deliver` | upper bound: no substrate cap in 2027 (49.7 GW); 2028 at the HBM 12-high ceiling (74.3 GW) | +1.0 (45%) | +7.6 (25%) | +11.3 |
+
+So even if buyers fund all that supply can make, 2028 is near balance (+2 GW),
+because substrates cap it near 65 GW. Power binds hard again only if substrates
+also deliver. (Until 2026-12-11 `chips_at_capacity_2028` held what is now
+`substrates_deliver`.)
+
 ## Files
 
 | Path | What it is |
@@ -150,7 +164,7 @@ level; v3's growth is kept and the median stays near SemiAnalysis's 45.6 GW.
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4 (2026-12-10): v3 power side; chip inputs from the supply-chain workstreams; new cases `v3_chip_inputs` and `chips_at_capacity_2028` |
+| `model/gap_model_v4.py` | Version 4 (2026-12-10): v3 power side; chip inputs from the supply-chain workstreams; new cases `v3_chip_inputs`, `chips_at_capacity_2028` and `substrates_deliver` |
 | `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution x demand shock, capped by HBM, CoWoS and substrate ceilings, 2028 substrate ceiling |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
 | `model/results/` | Model outputs (JSON) |
@@ -189,6 +203,7 @@ level; v3's growth is kept and the median stays near SemiAnalysis's 45.6 GW.
 | `supply/hbm/inputs/hbm_inputs.json` | TrendForce and SemiAnalysis anchors, maker shares, wafers and bits per wafer, 8-high switch, prices, 2028 growth, each with its source and label |
 | `supply/hbm/out/hbm_balance.json` | Output of the HBM script |
 | `supply/substrates/inputs/substrate_facts.json` | ABF film, T-glass and substrate-maker facts with sources and dates (workstream 4) |
+| `supply/substrates/run_sensitivity.py` | Workstream 4 sensitivity: 2027 chips under each substrate input change; output `supply/substrates/out/sensitivity.txt` |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -222,6 +237,8 @@ python3 -I supply/hbm/build_hbm.py supply/accelerators/out/plan_2027.json supply
 # Model v4: chip inputs from workstreams 2-4 (substrate ceiling inside), then the gap model
 python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json
 python3 -I model/gap_model_v4.py
+# Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
+python3 -I supply/substrates/run_sensitivity.py
 python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json
 
 python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json

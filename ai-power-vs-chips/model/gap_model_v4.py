@@ -5,7 +5,7 @@ chip26, chip27 and growth come from model/results/chip_inputs_v4.json (model/chi
        and T-glass ceilings (substrates set the level in about 55% of draws);
 2028 = a purchases question (supply carries ~74-83 GW), median kept near SemiAnalysis's post-cut 45.6 GW.
 Same seed and draws as v3 (common random numbers), so v4 - v3 deltas come from the inputs, not noise.
-New scenarios: v3_chip_inputs, chips_at_capacity_2028; chips_up and sa_precut_chips re-anchored.
+New scenarios: v3_chip_inputs, chips_at_capacity_2028, substrates_deliver; chips_up and sa_precut_chips re-anchored.
 v3 notes follow.
 v3 (2026-12-09): v2 base unchanged, plus scenarios from government and grid-operator data.
 New: grid_mult (scales grid-connected power only, not BTM); scenarios 'ercot_pause_mid2027' (ERCOT/PUCT filings)
@@ -122,14 +122,19 @@ def variant(**kw):
 # 1) SA pre-cut chips: 2028 global 50.5 GW IT x 1.2 = 60.6 facility; growth re-anchored to the v4 2027 median
 c27 = BASE["chip27"][0]
 g_pre = dict(BASE["growth"]); g_pre[2] = (round(60.6 / c27, 3), round(0.855 * 60.6 / c27, 3), round(1.145 * 60.6 / c27, 3))
-# chips at capacity: 2027 vendor plan in full (HBM and CoWoS caps only: substrates deliver), 2028 at the HBM 12-high
-# cap of ~74 GW (WS3; packaging ~83; substrates ~65, WS4)
-cap27 = tuple(CI["chip27_plan_without_substrate_cap"])
-g_cap = dict(BASE["growth"]); g_cap[2] = (round(74.3 / cap27[0], 3), round(0.88 * 74.3 / cap27[0], 3), round(1.12 * 74.3 / cap27[0], 3))
+# chips at capacity: buyers fund all that supply can make. 2027 = vendor plan capped by HBM, CoWoS and substrates;
+# 2028 = the substrate ceiling, the lowest of the 2028 supply ceilings (substrates ~65 GW, WS4; HBM 12-high ~74, WS3;
+# packaging ~83, WS2).
+cap27 = tuple(CI["chip27_plan_capped"])
+s28 = CI["substrate_2028"]["ceiling_gw_p10_p50_p90"]
+g_cap = dict(BASE["growth"]); g_cap[2] = (round(s28[1] / cap27[0], 3), round(s28[0] / cap27[0], 3), round(s28[2] / cap27[0], 3))
+# substrates deliver: upper bound. 2027 = vendor plan with HBM and CoWoS caps only; 2028 at the HBM 12-high cap (~74 GW).
+free27 = tuple(CI["chip27_plan_without_substrate_cap"])
+g_free = dict(BASE["growth"]); g_free[2] = (round(74.3 / free27[0], 3), round(0.88 * 74.3 / free27[0], 3), round(1.12 * 74.3 / free27[0], 3))
 # 2) Texas freeze: TX ~30% of US 2028 adds (SA); assume half of that slips a year -> 2028 power x0.85, 2029 x1.05
 # 3) SA-like power: haircut removed (2027 36 GW IT, 2028 62.2 GW IT, x1.2, split grid/BTM as SA, BTM >50% from 2028)
 # 4) Gerstner-like build: 2027 power x0.75
-# 5) Chips up: Nvidia/ASIC beat (2027 +10%, 2028 growth 1.15)
+# 5) Chips up: buyers take all that HBM, CoWoS and substrates allow in 2027; 2028 growth 1.15
 scen = {
     "sa_precut_chips": variant(growth=g_pre),
     "texas_freeze": variant(power_mult=[1, 1, 0.85, 1.05, 1]),
@@ -138,6 +143,7 @@ scen = {
     "gerstner_like_build": variant(power_mult=[1, 0.75, 0.9, 1, 1]),
     "chips_up": variant(chip27=cap27, growth={2: (1.15, 0.97, 1.35), 3: tuple(G["2029"]), 4: tuple(G["2030"])}),
     "chips_at_capacity_2028": variant(chip27=cap27, growth=g_cap),
+    "substrates_deliver": variant(chip27=free27, growth=g_free),
     "v3_chip_inputs": variant(chip26=V3_CHIPS["chip26"], chip27=V3_CHIPS["chip27"], growth=V3_CHIPS["growth"]),
     # 6) ERCOT pause to mid-2027 (PUCT 59142, ERCOT board 2026-09-11): ~3.9 GW expected in Q4 2026 and 6.6 GW of finished
     #    loads wait; assume ~2 GW of 2026 and ~3 GW of 2027 US grid adds slip, with ~2 GW catch-up in 2028.
