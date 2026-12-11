@@ -367,6 +367,62 @@ Dollars: all-in $1,500-2,000/kW for engines and turbines and $3,000-4,000/kW for
 fuel cells (SemiAnalysis); at ~$1,800/kW and 1.5x overbuild, about $2.7B per GW
 of facility load, about 11% of the ~$24B per GW blended accelerator price (WS4c).
 
+## What the transformer and switchgear check adds (2026-12-11)
+
+Supply-chain workstream 8. Do transformers and switchgear cap the power path
+that the gap model assumes? Need, per draw: the model's grid adds (HV units
+serve a mix of this year's and next year's adds, because they arrive before
+power-on), the WS7 on-site nameplate by type, and EIA-860M grid gas, times a
+bill of materials per GW: main transformers at the campus substation, utility
+network units, step-up transformers (GSUs) for gas, MV unit substations, MV and
+HV breakers and LV line-ups. Supply: US large power transformers (LPTs, about
+100 MVA and up) from DOE's 2019 count (754 units) grown by Wood Mackenzie's
+demand growth, less the shortfall (1,300 units in 2026, 1,050-1,600), plus
+10-12% a year from new plants, less an EO 14421 cut. Other buyers take what the
+2026 shortfall implies (+5% a year); data-center buyers can take up to 35% of
+supply (25-45%) [S]. We keep the draws where 2026 does not bind (87%), because
+2026 grid adds came in. Inputs with sources in
+`supply/transformers/inputs/transformers_inputs.json`; Census pool in
+`supply/transformers/inputs/census_extract.json` (from
+`supply/transformers/extract_census.py`); model
+`supply/transformers/build_transformers.py` (50,000 draws, seed 20261217);
+output `supply/transformers/out/transformers_balance.json`.
+
+| Result | 2026 | 2027 | 2028 |
+|---|---|---|---|
+| Large transformers, data-center-driven (units) | 264 (171-420) | 329 (207-535) | 375 (237-607) |
+| US LPT supply (units) | 1,300 (1,047-1,599) | 1,400 (1,114-1,748) | 1,547 (1,215-1,958) |
+| Data-center share of supply | 20% (13-34%) | 24% (14-40%) | 24% (15-42%) |
+| P(data-center need > max share), after the 2026 fit | - | 10.3% | 13.1% |
+| Grid GW lost in a year that binds, median (P90) | - | 1.4 (4.5) | 3.1 (9.4) |
+| HV breakers | 451 | 562 | 636 |
+| GSUs for aeroderivatives and engines | 60 | 174 | 261 |
+| MV unit substations (3 MVA) | 11,250 | 17,141 (11,502-25,237) | 20,792 (13,749-30,992) |
+| MV breakers | 13,725 | 21,341 | 26,187 |
+
+LPTs per GW of grid load: 11.0 (7.1-17.2). Latest order date at the median lead
+time plus install, for power-on in December 2027 / December 2028: large
+transformers and GSUs 2025-Q1 / 2026-Q1; HV breakers and 5-50 MVA substation
+units 2025-Q4 / 2026-Q4; MV switchgear 38 kV 2026-Q1 / 2027-Q1, 15 kV 2026-Q3 /
+2027-Q3; pad-mounts 2026-Q4 / 2027-Q4. So the 2028 grid path rests on orders
+already placed.
+
+Gap-model case (base unchanged, checked row by row): hv_gear_binds takes the
+17.1% of draws where data-center need passes the max share in 2027 or 2028 and
+cuts grid adds by the median loss in those draws (2.5% in 2027, 8.6% in 2028).
+P(chips bind) is 72% in 2027 and 81% in 2028 (base 75% and 87%); gap -4.0 and
+-7.7 GW; cumulative gap by end-2028 -9.0 GW (base -12.1). P(bind) before the
+2026 fit at a fixed max share: 25% gives 45% / 47% (2027 / 2028); 30% gives
+28% / 31%; 35% gives 17% / 19%; 45% gives 6% / 7%. EO 14421 adds about 2-4
+points.
+
+Census pool: M3 electrical equipment (NAICS 3353) shipments $42.7B (2019) to
+$56.4B (2025), +6.6% in January-October 2026; unfilled orders $28.8B (October
+2026), 5.8 months of shipments (3.9 in 2019, 6.7 at end-2022). FT-900 imports of
+generators, transformers and parts $30.3B (2021) to $49.3B (2025). The pool
+grows 5-7% a year in dollars while data-center need for MV gear grows 50%+ in
+2027, so data centers take share from other buyers.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -490,7 +546,7 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.2 (2026-12-11; v4.1 and v4.0 earlier): v3 power side; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap` and (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json` |
+| `model/gap_model_v4.py` | Version 4.2 (2026-12-11; v4.1 and v4.0 earlier): v3 power side; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, and (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json` |
 | `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
 | `model/results/` | Model outputs (JSON) |
@@ -545,6 +601,11 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `supply/turbines/build_turbines.py` | Workstream 7 (Monte Carlo): US on-site nameplate for AI data centers from maker output x US data-center share with a delivery-to-power lag fitted to 2026 (supply lens), named projects and heavy-duty frames (project lens), the blend against the gap model's btm_np, the EIA-860M grid-gas check and US turbine arrivals |
 | `supply/turbines/inputs/turbines_inputs.json` | Maker output and US data-center shares (Bloom, INNIO, Caterpillar, Wartsila, Bergen, GE Vernova, ProEnergy, FTAI, Boom, Siemens Energy, Solar Turbines, Baker Hughes and others), frames and named projects by year, 2026 actual adds, trackers, turbine-market data and EIA-860M gas, each with its source and label |
 | `supply/turbines/out/turbines_balance.json` | Output of the turbines script; `gap_model_cases` feeds the onsite_ws7 and onsite_tracker_pace cases in `model/gap_model_v4.py` |
+| `supply/transformers/extract_census.py` | Workstream 8: Census M3 (NAICS 3353 shipments, new and unfilled orders) and FT-900 exhibit 8 (imports of generators, transformers and parts; electric apparatus) to a small JSON |
+| `supply/transformers/inputs/census_extract.json` | Output of the Census extract: annual sums, January-October growth, backlog in months, import totals |
+| `supply/transformers/build_transformers.py` | Workstream 8 (Monte Carlo): data-center need for large power transformers, GSUs, HV breakers, MV unit substations, MV breakers and LV line-ups from the model's grid path, WS7 on-site nameplate and EIA-860M grid gas; US LPT supply with new plants and an EO 14421 cut; P(bind) after the 2026 fit; order-by dates; gap-model cases |
+| `supply/transformers/inputs/transformers_inputs.json` | Drivers, bill of materials per GW, LPT supply anchors (DOE, Wood Mackenzie), EO 14421 settings, the max data-center share, lead times by class, prices, supplier signals and US plant additions, each with its source and label |
+| `supply/transformers/out/transformers_balance.json` | Output of the transformers script; `gap_model_cases` feeds the hv_gear_binds case in `model/gap_model_v4.py` |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -585,6 +646,11 @@ python3 -I supply/money/build_money.py supply/money/inputs/money_inputs.json mod
 python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json
 # On-site power equipment (workstream 7): feeds the gap model's onsite_ws7 and onsite_tracker_pace cases, so run it first
 python3 -I supply/turbines/build_turbines.py supply/turbines/inputs/turbines_inputs.json supply/turbines/out/turbines_balance.json
+# Transformers and switchgear (workstream 8): reads the WS7 output and feeds the gap model's hv_gear_binds case, so run it after WS7 and before the gap model
+mkdir -p data/m3_ws8 && for s in vsp nop uop; do curl -sS -f -o data/m3_ws8/naics$s.xlsx https://www.census.gov/manufacturing/m3/prel/historical_data/histshts/naics/naics$s.xlsx; done
+supply/census_imports/fetch_ft900.sh data/ft900_ws8 2212 2610
+python3 -I supply/transformers/extract_census.py data/m3_ws8 data/ft900_ws8 supply/transformers/inputs/census_extract.json
+python3 -I supply/transformers/build_transformers.py supply/transformers/inputs/transformers_inputs.json supply/transformers/out/transformers_balance.json
 python3 -I model/gap_model_v4.py
 # Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
 python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json

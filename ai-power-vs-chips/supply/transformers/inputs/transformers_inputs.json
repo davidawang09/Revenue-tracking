@@ -1,0 +1,109 @@
+{
+ "_about": "WS8 inputs: transformers and switchgear for US data-center power, 2026-2028. Ranges are [p50, p10, p90] unless a key says otherwise. Labels: F fact, Fs fact from a secondary source, E estimate, S speculation. Written 2026-12-11.",
+ "draws": 50000,
+ "seed": 20261217,
+ "years": [2026, 2027, 2028],
+
+ "drivers": {
+  "_note": "Demand drivers. Grid-connected data-center facility GW energized per year: gap model v4.2 base (model/results/gap_results_v4.json, [p50, p10, p90]). On-site (BTM) nameplate energized: WS7 blend (supply/turbines/out/turbines_balance.json), read by the script. Grid gas: WS7 EIA-860M realistic case; 2026 is EIA-860M operating Jan-Oct (5.0 GW) plus planned rest of year; 2029 is E.",
+  "grid_gw": {"2026": [17, 15, 19.5], "2027": [25, 18, 33], "2028": [27, 18, 37], "2029": [29.1, 19.0, 41.1]},
+  "btm_np_2029_gw": [26, 14, 40],
+  "btm_overbuild": [1.5, 1.35, 1.65],
+  "grid_gas_gw": {"2026": [6.2, 5.6, 6.8], "2027": [6.6, 5.43, 7.75], "2028": [10.44, 7.76, 13.07], "2029": [10.5, 7.5, 13.5]},
+  "year_to_year_correlation": 0.8,
+  "_labels": "grid_gw and btm: model outputs (E). grid_gas 2026: F (EIA-860M) + E; 2027-2028: E (WS7); 2029: E."
+ },
+
+ "ratios": {
+  "_note": "Equipment per unit of driver (E). Sources: SemiAnalysis Datacenter Anatomy Part 1 (150 MW campus on three 80 MVA HV transformers in N+1 = 1.6 MVA/MW; 3 MVA MV transformers per 3 MW pod; hyperscalers use 4N3R or N+2C); DOE LPT report (LPT = 100 MVA or more); EPRI/Eradeh (small generating units can connect at medium voltage without an HV step-up).",
+  "mpt_mva_per_mw_grid": [1.5, 1.25, 1.8],
+  "mpt_unit_mva": [160, 100, 250],
+  "network_mva_per_mw_grid": [0.4, 0.1, 0.8],
+  "network_unit_mva": [300, 200, 450],
+  "gsu_mva_per_mw": [1.15, 1.1, 1.25],
+  "grid_gas_gsu_unit_mva": [250, 150, 450],
+  "frame_gsu_unit_mva": [350, 250, 500],
+  "aero_share_needing_gsu": [0.8, 0.6, 1.0],
+  "aero_gsu_unit_mva": [50, 30, 70],
+  "recip_share_needing_gsu": [0.4, 0.15, 0.7],
+  "recip_gsu_unit_mva": [25, 15, 40],
+  "unit_sub_mva_per_mw_facility": [1.45, 1.25, 1.9],
+  "unit_sub_mva": [3.0, 2.5, 4.0],
+  "fuel_cell_padmount_mva_per_mw": [1.1, 1.0, 1.25],
+  "fuel_cell_padmount_unit_mva": [2.5, 2.0, 3.0],
+  "mv_breakers_per_unit_sub": [1.15, 1.0, 1.4],
+  "recip_unit_mw": [7, 4, 11],
+  "turbine_unit_mw": [40, 25, 60],
+  "hv_breakers_per_mpt": [1.75, 1.25, 2.5],
+  "hv_breakers_per_network_or_gsu": [1.5, 1.0, 2.0],
+  "lv_lineups_per_unit_sub": 1.0,
+  "timing": {
+   "_note": "Share of next year's energized load that this year's deliveries serve. HV units arrive 6-12 months before power-on; unit substations and switchgear 2-6 months. On-site GSUs and pad-mounts: same year.",
+   "hv_next_year_share": 0.5,
+   "grid_gas_next_year_share": 0.5,
+   "mv_next_year_share": 0.25
+  }
+ },
+
+ "lpt_supply": {
+  "_note": "US supply of large power transformers (60-100 MVA and up), units per year. Anchors: DOC via DOE (2019: 137 made in the US for US use + 617 imported = 754; US plants ~343/yr at full use, ~40% used; 122-153 made per year 2015-2019) [F]; Wood Mackenzie (power-transformer demand +116% to +119% from 2019 to 2025; supply short 30% in 2025; 15% in 2026; imports ~80% of supply) [Fs]. 754 x 2.16 = ~1,630 unit-equivalents of 2025 demand; 70% met = ~1,140; 2026 at 15% short with demand +5-10% = ~1,450. We take 1,300 (1,050-1,600) for 2026 to allow for different class limits in the sources [E].",
+  "units_2019_consumption": 754,
+  "units_2019_domestic": 137,
+  "domestic_capacity_2019": 343,
+  "demand_multiple_2025_vs_2019": [2.16, 1.9, 2.4],
+  "supply_2026_units": [1300, 1050, 1600],
+  "supply_growth": {"2027": [0.10, 0.03, 0.18], "2028": [0.12, 0.05, 0.20]},
+  "supply_growth_note": "E. Adds: HD Hyundai Montgomery second plant (+50% EHV, up to 765 kV, ~Apr 2027); Siemens Energy Charlotte ramp (24 to 57 LPT/yr, first units early 2026); Hyosung Memphis ($300M total); Hitachi South Boston new LPT plant (2028); GE Vernova/Prolec global factories ($900M of US transformer orders booked in 2026 for non-US plants); Korean and Mexican exports. Less: China under EO 14421.",
+  "shortage_2026": [0.15, 0.10, 0.22],
+  "non_dc_demand_growth": [0.05, 0.0, 0.10],
+  "eo14421": {
+   "_note": "Executive Order 14421 (2026-08-26): DOE may block foreign bulk-power equipment (focus 69 kV and up: transformers, HV breakers, inverters, storage). DOE rules due 2026-12-24 [Fs]. China's direct share of US transformer imports fell from 27% to ~10% (Prosperous America) [Fs]; WoodMac: data centers used Chinese units to cut lead times [Fs].",
+   "p_block": 0.5,
+   "china_share_of_lpt_supply": [0.08, 0.03, 0.15],
+   "share_lost_if_blocked": {"2027": 0.5, "2028": 0.8}
+  },
+  "dc_max_share_of_lpt_supply": [0.35, 0.25, 0.45],
+  "dc_max_share_note": "S. The highest share of US LPT supply that data-center-driven buyers (campus substations, BTM frame GSUs, utility upgrades and grid gas for them) can take in a year. Anchor: GE Vernova Electrification data-center orders were ~$6.5B of ~$18-19B 2026 orders to Q3 (~35%, all products, global) [Fs/E]; Siemens Energy data-center backlog ~EUR 15B of EUR 164B group backlog [Fs]."
+ },
+
+ "lead_times_weeks": {
+  "_note": "Order-to-delivery, weeks. Fs: WoodMac Q2 2025 (power transformers 128, GSU 144, distribution 30); GSU >160 by Q1 2026 (trade press); Terrapin June 2026 via trade press (MV switchgear 15 kV 52-80, 38 kV 78-104; pad-mount 0-5 MVA 40-65; substation 5-50 MVA 75-110; GSU >50 MVA 100-150+); Hut 8 via Utility Dive (MV switchgear 40-60+); HV breakers ~100 (older industry report via Utility Dive); DOE 2024 (LPT 36 months common, up to 60). Install and test after delivery: E.",
+  "classes": [
+   {"class": "Large power transformer / GSU (>50-100 MVA)", "lead": [128, 100, 160], "install": 26},
+   {"class": "HV circuit breakers (69 kV+)", "lead": [100, 80, 150], "install": 16},
+   {"class": "Substation transformer 5-50 MVA", "lead": [90, 75, 110], "install": 16},
+   {"class": "MV switchgear 38 kV class", "lead": [90, 78, 104], "install": 12},
+   {"class": "MV switchgear 15 kV class", "lead": [64, 52, 80], "install": 12},
+   {"class": "Pad-mount / unit-substation transformer 0-5 MVA", "lead": [52, 40, 65], "install": 8}
+  ]
+ },
+
+ "price_and_market": {
+  "_note": "Fs unless marked. WoodMac: unit prices +77% (power transformers) and +45% (GSU) since 2019; BNEF: US transformer prices +79%; Rystad 2026: prices and lead times have stopped rising. DOE 2022: US LPT market ~$2.6B (2020). RMI/BNEF: US grid-equipment imports >$30B in 2025 (China $3.5B). WoodMac: >$22B of bulk-power equipment imported since 2025; >10 MVA market +~300% since 2020.",
+  "lpt_price_musd_2026": [5.0, 3.5, 8.0],
+  "lpt_price_label": "E: ~$25-35 per kVA for a 160 MVA unit (DOE 2014 $2-7.5M per unit, +77% since 2019)."
+ },
+
+ "supplier_signals": {
+  "_note": "Fs (company releases and calls, via search results; GE Vernova transcript read on gevernova.com: F).",
+  "ge_vernova_electrification": {"orders_2026_q1_busd": 7.1, "orders_2026_q3_busd": 5.4, "dc_orders_2026_q1_busd": 2.4, "dc_orders_2026_q2_busd": 2.7, "dc_orders_2026_q3_busd": 1.4, "equipment_backlog_q3_busd": 42.2, "backlog_growth_yoy": 0.60, "ebitda_margin_q3": 0.191, "us_transformer_orders_from_global_factories_2026_busd": 0.9},
+  "siemens_energy_fy2026": {"grid_orders_beur": 24.0, "grid_orders_growth": 0.145, "grid_revenue_beur": 14.1, "group_backlog_beur": 164, "dc_backlog_beur": 15},
+  "eaton_q3_2026": {"electrical_americas_sales_busd": 4.2, "organic_growth": 0.22, "electrical_americas_backlog_busd": 15.99, "ea_backlog_growth": 0.33, "electrical_backlog_growth": 0.46, "dc_revenue_growth": 0.65, "dc_orders_r12m_growth": "more than 100%"},
+  "hitachi_energy": {"backlog_busd_mid_2025": 47.6, "ceo": "with current capacity we cannot fulfil all of our order backlog"}
+ },
+
+ "plant_additions": [
+  {"maker": "Siemens Energy", "site": "Charlotte, NC", "class": "LPT", "capex_musd": 150, "start": "early 2026", "capacity": "24 LPT/yr at start, 57 at full rate", "label": "Fs"},
+  {"maker": "HD Hyundai Electric", "site": "Montgomery, AL (second plant)", "class": "LPT/EHV to 765 kV", "capex_musd": 200, "start": "~Apr 2027", "capacity": "+50% EHV", "label": "Fs"},
+  {"maker": "Hyosung HICO", "site": "Memphis, TN", "class": "LPT/EHV", "capex_musd": 300, "start": "2026-2028", "capacity": "n/d", "label": "Fs"},
+  {"maker": "Hitachi Energy", "site": "South Boston, VA (new plant)", "class": "LPT", "capex_musd": 457, "start": "2028", "capacity": "n/d (largest US LPT site)", "label": "F (Utility Dive)"},
+  {"maker": "Hitachi Energy", "site": "Gallman, MS", "class": "10-160 MVA power transformers", "capex_musd": 528, "start": "2029", "capacity": "more than doubles Hitachi US small/medium power transformer output", "label": "F (Utility Dive)"},
+  {"maker": "Prolec GE (GE Vernova)", "site": "Goldsboro, NC", "class": "medium power transformers", "capex_musd": 140, "start": "2027-2030", "capacity": "220 to 420 units/yr", "label": "Fs"},
+  {"maker": "Eaton", "site": "Jonesville, SC", "class": "three-phase transformers, regulators", "capex_musd": 340, "start": "2027", "capacity": "more than doubles Eaton US output", "label": "Fs"},
+  {"maker": "Eaton", "site": "Omaha area, NE", "class": "MV switchgear", "capex_musd": 30, "start": "2027", "capacity": "n/d", "label": "Fs"},
+  {"maker": "Siemens with Jabil", "site": "Prince George, VA", "class": "MV switchgear, power distribution", "capex_musd": 30, "start": "fall 2026", "capacity": "n/d", "label": "Fs"},
+  {"maker": "Siemens Energy", "site": "Richland, MS", "class": "HV switchgear", "capex_musd": null, "start": "n/d", "capacity": "n/d", "label": "Fs"},
+  {"maker": "GE Vernova", "site": "Charleroi, PA", "class": "HV breakers, switchgear", "capex_musd": 138, "start": "n/d", "capacity": "n/d", "label": "Fs"},
+  {"maker": "Hyosung with Quanta", "site": "US (JV)", "class": "EHV circuit breakers", "capex_musd": null, "start": "JV formed Jun 2026", "capacity": "n/d", "label": "Fs"}
+ ]
+}

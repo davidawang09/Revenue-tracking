@@ -1,0 +1,1017 @@
+{
+ "_about": "WS8: transformers and switchgear for US data-center power, 2026-2028 (2026-12-11).",
+ "draws": 50000,
+ "seed": 20261217,
+ "_units": "units per year (delivered), MVA or GVA as named; GW of facility load; [p10, p50, p90]",
+ "drivers": {
+  "2026": {
+   "grid_gw": [
+    15.0,
+    17.0,
+    19.5
+   ],
+   "btm_np_gw": [
+    3.2,
+    3.9,
+    4.6
+   ],
+   "frames_gw": [
+    0.01,
+    0.19,
+    0.59
+   ],
+   "engines_gw": [
+    1.5,
+    1.8,
+    2.2
+   ],
+   "turbines_gw": [
+    1.1,
+    1.4,
+    1.8
+   ],
+   "fuel_cells_gw": [
+    0.28,
+    0.37,
+    0.48
+   ],
+   "grid_gas_gw": [
+    5.6,
+    6.2,
+    6.8
+   ],
+   "grid_load_served_by_hv_deliveries_gw": [
+    16.6,
+    20.9,
+    26.9
+   ],
+   "facility_load_served_by_mv_deliveries_gw": [
+    19.8,
+    23.0,
+    26.9
+   ]
+  },
+  "2027": {
+   "grid_gw": [
+    18.0,
+    25.0,
+    33.0
+   ],
+   "btm_np_gw": [
+    8.9,
+    12.2,
+    15.9
+   ],
+   "frames_gw": [
+    0.45,
+    1.29,
+    2.5
+   ],
+   "engines_gw": [
+    3.9,
+    5.4,
+    7.3
+   ],
+   "turbines_gw": [
+    2.9,
+    4.0,
+    5.5
+   ],
+   "fuel_cells_gw": [
+    0.84,
+    1.2,
+    1.69
+   ],
+   "grid_gas_gw": [
+    5.4,
+    6.6,
+    7.7
+   ],
+   "grid_load_served_by_hv_deliveries_gw": [
+    18.4,
+    25.9,
+    34.7
+   ],
+   "facility_load_served_by_mv_deliveries_gw": [
+    27.7,
+    35.3,
+    44.1
+   ]
+  },
+  "2028": {
+   "grid_gw": [
+    18.1,
+    27.0,
+    36.9
+   ],
+   "btm_np_gw": [
+    15.7,
+    21.8,
+    28.8
+   ],
+   "frames_gw": [
+    2.8,
+    5.24,
+    8.0
+   ],
+   "engines_gw": [
+    5.5,
+    8.0,
+    11.1
+   ],
+   "turbines_gw": [
+    4.3,
+    6.3,
+    8.8
+   ],
+   "fuel_cells_gw": [
+    1.32,
+    1.99,
+    2.88
+   ],
+   "grid_gas_gw": [
+    7.8,
+    10.4,
+    13.1
+   ],
+   "grid_load_served_by_hv_deliveries_gw": [
+    19.0,
+    28.0,
+    38.7
+   ],
+   "facility_load_served_by_mv_deliveries_gw": [
+    32.8,
+    42.9,
+    54.7
+   ]
+  }
+ },
+ "need": {
+  "2026": {
+   "gva": {
+    "mpt": [
+     23.4,
+     31.5,
+     42.8
+    ],
+    "network": [
+     2.0,
+     8.4,
+     17.5
+    ],
+    "grid_gas_gsu": [
+     6.4,
+     7.4,
+     8.5
+    ],
+    "frame_gsu": [
+     0.0,
+     0.2,
+     0.7
+    ],
+    "aero_gsu": [
+     0.9,
+     1.3,
+     1.8
+    ],
+    "recip_gsu": [
+     0.3,
+     0.8,
+     1.5
+    ],
+    "unit_sub": [
+     27.1,
+     34.3,
+     45.7
+    ],
+    "fuel_cell_padmount": [
+     0.3,
+     0.4,
+     0.5
+    ]
+   },
+   "units": {
+    "mpt": [
+     116.0,
+     198.0,
+     345.0
+    ],
+    "network": [
+     6.0,
+     28.0,
+     65.0
+    ],
+    "grid_gas_gsu": [
+     16.0,
+     29.0,
+     50.0
+    ],
+    "frame_gsu": [
+     0.0,
+     1.0,
+     2.0
+    ],
+    "aero_gsu": [
+     16.0,
+     27.0,
+     47.0
+    ],
+    "recip_gsu": [
+     11.0,
+     33.0,
+     74.0
+    ],
+    "unit_sub": [
+     7871.0,
+     11250.0,
+     15910.0
+    ],
+    "fuel_cell_padmount": [
+     116.0,
+     165.0,
+     235.0
+    ]
+   },
+   "lpt_units_dc_procured": [
+    116.0,
+    199.0,
+    346.0
+   ],
+   "lpt_units_utility_procured": [
+    33.0,
+    60.0,
+    102.0
+   ],
+   "lpt_units_total": [
+    171.0,
+    264.0,
+    420.0
+   ],
+   "lpt_units_per_grid_gw": [
+    7.1,
+    11.0,
+    17.2
+   ],
+   "mv_breakers": [
+    9444.0,
+    13725.0,
+    19948.0
+   ],
+   "lv_lineups": [
+    7871.0,
+    11250.0,
+    15910.0
+   ],
+   "hv_breakers": [
+    270.0,
+    451.0,
+    785.0
+   ]
+  },
+  "2027": {
+   "gva": {
+    "mpt": [
+     26.4,
+     38.7,
+     54.8
+    ],
+    "network": [
+     2.4,
+     10.3,
+     21.9
+    ],
+    "grid_gas_gsu": [
+     7.7,
+     9.9,
+     12.1
+    ],
+    "frame_gsu": [
+     0.5,
+     1.5,
+     2.9
+    ],
+    "aero_gsu": [
+     2.4,
+     3.7,
+     5.4
+    ],
+    "recip_gsu": [
+     0.9,
+     2.5,
+     4.8
+    ],
+    "unit_sub": [
+     38.9,
+     52.6,
+     72.8
+    ],
+    "fuel_cell_padmount": [
+     0.9,
+     1.3,
+     1.9
+    ]
+   },
+   "units": {
+    "mpt": [
+     134.0,
+     242.0,
+     434.0
+    ],
+    "network": [
+     7.0,
+     33.0,
+     80.0
+    ],
+    "grid_gas_gsu": [
+     21.0,
+     39.0,
+     68.0
+    ],
+    "frame_gsu": [
+     1.0,
+     4.0,
+     9.0
+    ],
+    "aero_gsu": [
+     43.0,
+     76.0,
+     139.0
+    ],
+    "recip_gsu": [
+     31.0,
+     98.0,
+     226.0
+    ],
+    "unit_sub": [
+     11502.0,
+     17141.0,
+     25237.0
+    ],
+    "fuel_cell_padmount": [
+     354.0,
+     538.0,
+     816.0
+    ]
+   },
+   "lpt_units_dc_procured": [
+    139.0,
+    246.0,
+    439.0
+   ],
+   "lpt_units_utility_procured": [
+    41.0,
+    76.0,
+    131.0
+   ],
+   "lpt_units_total": [
+    207.0,
+    329.0,
+    535.0
+   ],
+   "lpt_units_per_grid_gw": [
+    7.1,
+    11.0,
+    17.2
+   ],
+   "mv_breakers": [
+    14220.0,
+    21341.0,
+    31977.0
+   ],
+   "lv_lineups": [
+    11502.0,
+    17141.0,
+    25237.0
+   ],
+   "hv_breakers": [
+    328.0,
+    562.0,
+    992.0
+   ]
+  },
+  "2028": {
+   "gva": {
+    "mpt": [
+     27.3,
+     41.7,
+     60.8
+    ],
+    "network": [
+     2.6,
+     11.0,
+     23.9
+    ],
+    "grid_gas_gsu": [
+     9.1,
+     12.1,
+     15.3
+    ],
+    "frame_gsu": [
+     3.2,
+     6.1,
+     9.3
+    ],
+    "aero_gsu": [
+     3.5,
+     5.7,
+     8.7
+    ],
+    "recip_gsu": [
+     1.3,
+     3.7,
+     7.1
+    ],
+    "unit_sub": [
+     46.2,
+     63.9,
+     89.4
+    ],
+    "fuel_cell_padmount": [
+     1.4,
+     2.2,
+     3.3
+    ]
+   },
+   "units": {
+    "mpt": [
+     141.0,
+     261.0,
+     475.0
+    ],
+    "network": [
+     8.0,
+     36.0,
+     88.0
+    ],
+    "grid_gas_gsu": [
+     25.0,
+     47.0,
+     85.0
+    ],
+    "frame_gsu": [
+     8.0,
+     17.0,
+     30.0
+    ],
+    "aero_gsu": [
+     64.0,
+     117.0,
+     221.0
+    ],
+    "recip_gsu": [
+     45.0,
+     144.0,
+     338.0
+    ],
+    "unit_sub": [
+     13749.0,
+     20792.0,
+     30992.0
+    ],
+    "fuel_cell_padmount": [
+     560.0,
+     893.0,
+     1392.0
+    ]
+   },
+   "lpt_units_dc_procured": [
+    159.0,
+    279.0,
+    493.0
+   ],
+   "lpt_units_utility_procured": [
+    48.0,
+    89.0,
+    151.0
+   ],
+   "lpt_units_total": [
+    237.0,
+    375.0,
+    607.0
+   ],
+   "lpt_units_per_grid_gw": [
+    7.1,
+    11.0,
+    17.2
+   ],
+   "mv_breakers": [
+    17197.0,
+    26187.0,
+    39565.0
+   ],
+   "lv_lineups": [
+    13749.0,
+    20792.0,
+    30992.0
+   ],
+   "hv_breakers": [
+    375.0,
+    636.0,
+    1117.0
+   ]
+  }
+ },
+ "lpt_balance": {
+  "2026": {
+   "lpt_supply_units": [
+    1047.0,
+    1300.0,
+    1599.0
+   ],
+   "lpt_supply_units_without_eo14421": [
+    1047.0,
+    1300.0,
+    1599.0
+   ],
+   "non_dc_lpt_demand_units": [
+    920.0,
+    1262.0,
+    1657.0
+   ],
+   "dc_driven_need_units": [
+    171.0,
+    264.0,
+    420.0
+   ],
+   "dc_driven_share_of_supply": [
+    0.126,
+    0.204,
+    0.339
+   ],
+   "overall_shortage_share": [
+    0.1,
+    0.15,
+    0.22
+   ],
+   "p_dc_need_above_max_share": 0.133,
+   "grid_load_lpt_can_serve_gw": [
+    20.1,
+    37.5,
+    66.6
+   ],
+   "grid_load_served_by_deliveries_gw": [
+    16.6,
+    20.9,
+    26.9
+   ],
+   "grid_gw_without_hv_units_if_binding": [
+    0.8,
+    4.6,
+    12.1
+   ],
+   "grid_gw_without_hv_units_mean": 0.75,
+   "p_eo14421_cuts_supply": 0.0
+  },
+  "2027": {
+   "lpt_supply_units": [
+    1114.0,
+    1400.0,
+    1748.0
+   ],
+   "lpt_supply_units_without_eo14421": [
+    1143.0,
+    1432.0,
+    1783.0
+   ],
+   "non_dc_lpt_demand_units": [
+    962.0,
+    1323.0,
+    1745.0
+   ],
+   "dc_driven_need_units": [
+    207.0,
+    329.0,
+    535.0
+   ],
+   "dc_driven_share_of_supply": [
+    0.141,
+    0.237,
+    0.402
+   ],
+   "overall_shortage_share": [
+    0.063,
+    0.162,
+    0.257
+   ],
+   "p_dc_need_above_max_share": 0.218,
+   "grid_load_lpt_can_serve_gw": [
+    20.7,
+    39.3,
+    70.6
+   ],
+   "grid_load_served_by_deliveries_gw": [
+    18.4,
+    25.9,
+    34.7
+   ],
+   "grid_gw_without_hv_units_if_binding": [
+    1.2,
+    6.6,
+    16.8
+   ],
+   "grid_gw_without_hv_units_mean": 1.74,
+   "p_eo14421_cuts_supply": 0.503
+  },
+  "2028": {
+   "lpt_supply_units": [
+    1215.0,
+    1547.0,
+    1958.0
+   ],
+   "lpt_supply_units_without_eo14421": [
+    1270.0,
+    1606.0,
+    2018.0
+   ],
+   "non_dc_lpt_demand_units": [
+    997.0,
+    1388.0,
+    1854.0
+   ],
+   "dc_driven_need_units": [
+    237.0,
+    375.0,
+    607.0
+   ],
+   "dc_driven_share_of_supply": [
+    0.145,
+    0.243,
+    0.416
+   ],
+   "overall_shortage_share": [
+    -0.014,
+    0.133,
+    0.264
+   ],
+   "p_dc_need_above_max_share": 0.237,
+   "grid_load_lpt_can_serve_gw": [
+    21.4,
+    41.9,
+    76.3
+   ],
+   "grid_load_served_by_deliveries_gw": [
+    19.0,
+    28.0,
+    38.7
+   ],
+   "grid_gw_without_hv_units_if_binding": [
+    1.4,
+    7.7,
+    19.6
+   ],
+   "grid_gw_without_hv_units_mean": 2.24,
+   "p_eo14421_cuts_supply": 0.503
+  }
+ },
+ "lpt_balance_given_2026": {
+  "_note": "Draws where 2026 deliveries fit (2026 grid adds are taken as observed).",
+  "share_of_draws_kept": 0.867,
+  "2027": {
+   "p_dc_need_above_max_share": 0.103,
+   "dc_driven_share_of_supply": [
+    0.137,
+    0.222,
+    0.346
+   ],
+   "grid_gw_lost_in_power_on_year_mean": 0.2,
+   "grid_gw_lost_in_power_on_year_p90": 0.04,
+   "grid_share_lost_mean": 0.007,
+   "grid_share_lost_p90": 0.001,
+   "grid_share_lost_p95": 0.053,
+   "p_bind_if_eo14421_blocks": 0.116,
+   "p_bind_if_not_blocked": 0.09,
+   "grid_share_lost_if_binding": [
+    0.008,
+    0.051,
+    0.15
+   ],
+   "grid_gw_lost_if_binding": [
+    0.21,
+    1.42,
+    4.5
+   ]
+  },
+  "2028": {
+   "p_dc_need_above_max_share": 0.131,
+   "dc_driven_share_of_supply": [
+    0.14,
+    0.229,
+    0.363
+   ],
+   "grid_gw_lost_in_power_on_year_mean": 0.56,
+   "grid_gw_lost_in_power_on_year_p90": 1.33,
+   "grid_share_lost_mean": 0.017,
+   "grid_share_lost_p90": 0.045,
+   "grid_share_lost_p95": 0.135,
+   "p_bind_if_eo14421_blocks": 0.153,
+   "p_bind_if_not_blocked": 0.108,
+   "grid_share_lost_if_binding": [
+    0.015,
+    0.101,
+    0.263
+   ],
+   "grid_gw_lost_if_binding": [
+    0.42,
+    3.14,
+    9.38
+   ]
+  }
+ },
+ "lpt_balance_unconditional_power_on_loss": {
+  "2026": {
+   "mean_gw": 0.3,
+   "p90_gw": 0.66
+  },
+  "2027": {
+   "mean_gw": 1.25,
+   "p90_gw": 4.82
+  },
+  "2028": {
+   "mean_gw": 1.97,
+   "p90_gw": 8.08
+  }
+ },
+ "gap_model_cases": {
+  "_note": "grid_mult for gap model v4.2 (2026-2030), draws calibrated on 2026. hv_gear_binds: the world where data-center need for large transformers passes the max share of US supply in 2027 or 2028 (probability below); grid adds cut by the median share of grid power-on lost in those draws. hv_gear_mean: mean loss over all draws.",
+  "p_binds_2027_or_2028": 0.171,
+  "hv_gear_binds": {
+   "grid_mult": [
+    1.0,
+    0.975,
+    0.914,
+    1.0,
+    1.0
+   ]
+  },
+  "hv_gear_mean": {
+   "grid_mult": [
+    1.0,
+    0.993,
+    0.983,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "lpt_balance_sensitivity": {
+  "p_bind_at_max_share_0.25": {
+   "2026": 0.302,
+   "2027": 0.445,
+   "2028": 0.474
+  },
+  "p_bind_at_max_share_0.30": {
+   "2026": 0.165,
+   "2027": 0.282,
+   "2028": 0.306
+  },
+  "p_bind_at_max_share_0.35": {
+   "2026": 0.087,
+   "2027": 0.172,
+   "2028": 0.192
+  },
+  "p_bind_at_max_share_0.45": {
+   "2026": 0.024,
+   "2027": 0.061,
+   "2028": 0.071
+  },
+  "p_bind_no_eo14421": {
+   "2026": 0.133,
+   "2027": 0.205,
+   "2028": 0.214
+  }
+ },
+ "need_growth": {
+  "2027": {
+   "lpt_units": [
+    0.075,
+    0.254,
+    0.426
+   ],
+   "unit_sub_gva": [
+    0.366,
+    0.529,
+    0.686
+   ],
+   "mv_breakers": [
+    0.398,
+    0.561,
+    0.719
+   ],
+   "medium_gsu_units": [
+    1.335,
+    1.916,
+    2.598
+   ]
+  },
+  "2028": {
+   "lpt_units": [
+    -0.011,
+    0.14,
+    0.308
+   ],
+   "unit_sub_gva": [
+    0.069,
+    0.216,
+    0.373
+   ],
+   "mv_breakers": [
+    0.081,
+    0.226,
+    0.383
+   ],
+   "medium_gsu_units": [
+    0.171,
+    0.516,
+    0.929
+   ]
+  }
+ },
+ "census_pool": {
+  "_note": "US$ nominal, seasonally adjusted. M3 35C = domestic output of electrical equipment (NAICS 3353). FT-900 end-use imports.",
+  "m3_shipments_growth_jan_oct_2026": 0.0662,
+  "m3_new_orders_growth_jan_oct_2026": 0.0874,
+  "m3_unfilled_orders_oct_2026_musd": 28844,
+  "m3_unfilled_orders_growth_yoy": 0.0702,
+  "m3_unfilled_orders_dec_2019_musd": 14197,
+  "m3_backlog_months_2019": 3.93,
+  "m3_backlog_months_oct_2026": 5.78,
+  "m3_shipments_2019_musd": 42733,
+  "m3_shipments_2025_musd": 56377,
+  "imports_generators_transformers_annual_musd": {
+   "2021": 30327,
+   "2022": 36856,
+   "2023": 40503,
+   "2024": 43106,
+   "2025": 49339
+  },
+  "imports_electric_apparatus_annual_musd": {
+   "2021": 69130,
+   "2022": 89121,
+   "2023": 97002,
+   "2024": 102686,
+   "2025": 106906
+  },
+  "imports_ytd_growth_oct_2026": {
+   "Electric apparatus": 0.0397,
+   "Generators, accessories": 0.0473
+  }
+ },
+ "order_by": [
+  {
+   "cls": "Large power transformer / GSU (>50-100 MVA)",
+   "lead_weeks_p50_p10_p90": [
+    128,
+    100,
+    160
+   ],
+   "install_weeks": 26,
+   "power_on_2027_12": {
+    "order_by_short_lead": "2025-Q3",
+    "order_by_median_lead": "2025-Q1",
+    "order_by_long_lead": "2024-Q2"
+   },
+   "power_on_2028_06": {
+    "order_by_short_lead": "2026-Q1",
+    "order_by_median_lead": "2025-Q3",
+    "order_by_long_lead": "2024-Q4"
+   },
+   "power_on_2028_12": {
+    "order_by_short_lead": "2026-Q3",
+    "order_by_median_lead": "2026-Q1",
+    "order_by_long_lead": "2025-Q2"
+   }
+  },
+  {
+   "cls": "HV circuit breakers (69 kV+)",
+   "lead_weeks_p50_p10_p90": [
+    100,
+    80,
+    150
+   ],
+   "install_weeks": 16,
+   "power_on_2027_12": {
+    "order_by_short_lead": "2026-Q1",
+    "order_by_median_lead": "2025-Q4",
+    "order_by_long_lead": "2024-Q4"
+   },
+   "power_on_2028_06": {
+    "order_by_short_lead": "2026-Q3",
+    "order_by_median_lead": "2026-Q2",
+    "order_by_long_lead": "2025-Q2"
+   },
+   "power_on_2028_12": {
+    "order_by_short_lead": "2027-Q1",
+    "order_by_median_lead": "2026-Q4",
+    "order_by_long_lead": "2025-Q4"
+   }
+  },
+  {
+   "cls": "Substation transformer 5-50 MVA",
+   "lead_weeks_p50_p10_p90": [
+    90,
+    75,
+    110
+   ],
+   "install_weeks": 16,
+   "power_on_2027_12": {
+    "order_by_short_lead": "2026-Q2",
+    "order_by_median_lead": "2025-Q4",
+    "order_by_long_lead": "2025-Q3"
+   },
+   "power_on_2028_06": {
+    "order_by_short_lead": "2026-Q4",
+    "order_by_median_lead": "2026-Q2",
+    "order_by_long_lead": "2026-Q1"
+   },
+   "power_on_2028_12": {
+    "order_by_short_lead": "2027-Q2",
+    "order_by_median_lead": "2026-Q4",
+    "order_by_long_lead": "2026-Q3"
+   }
+  },
+  {
+   "cls": "MV switchgear 38 kV class",
+   "lead_weeks_p50_p10_p90": [
+    90,
+    78,
+    104
+   ],
+   "install_weeks": 12,
+   "power_on_2027_12": {
+    "order_by_short_lead": "2026-Q2",
+    "order_by_median_lead": "2026-Q1",
+    "order_by_long_lead": "2025-Q4"
+   },
+   "power_on_2028_06": {
+    "order_by_short_lead": "2026-Q4",
+    "order_by_median_lead": "2026-Q3",
+    "order_by_long_lead": "2026-Q2"
+   },
+   "power_on_2028_12": {
+    "order_by_short_lead": "2027-Q2",
+    "order_by_median_lead": "2027-Q1",
+    "order_by_long_lead": "2026-Q4"
+   }
+  },
+  {
+   "cls": "MV switchgear 15 kV class",
+   "lead_weeks_p50_p10_p90": [
+    64,
+    52,
+    80
+   ],
+   "install_weeks": 12,
+   "power_on_2027_12": {
+    "order_by_short_lead": "2026-Q4",
+    "order_by_median_lead": "2026-Q3",
+    "order_by_long_lead": "2026-Q1"
+   },
+   "power_on_2028_06": {
+    "order_by_short_lead": "2027-Q2",
+    "order_by_median_lead": "2027-Q1",
+    "order_by_long_lead": "2026-Q3"
+   },
+   "power_on_2028_12": {
+    "order_by_short_lead": "2027-Q4",
+    "order_by_median_lead": "2027-Q3",
+    "order_by_long_lead": "2027-Q1"
+   }
+  },
+  {
+   "cls": "Pad-mount / unit-substation transformer 0-5 MVA",
+   "lead_weeks_p50_p10_p90": [
+    52,
+    40,
+    65
+   ],
+   "install_weeks": 8,
+   "power_on_2027_12": {
+    "order_by_short_lead": "2027-Q1",
+    "order_by_median_lead": "2026-Q4",
+    "order_by_long_lead": "2026-Q3"
+   },
+   "power_on_2028_06": {
+    "order_by_short_lead": "2027-Q3",
+    "order_by_median_lead": "2027-Q2",
+    "order_by_long_lead": "2027-Q1"
+   },
+   "power_on_2028_12": {
+    "order_by_short_lead": "2028-Q1",
+    "order_by_median_lead": "2027-Q4",
+    "order_by_long_lead": "2027-Q3"
+   }
+  }
+ ],
+ "headline": {
+  "lpt_need_2026_vs_all_us_lpt_demand_2019": [
+   0.23,
+   0.35,
+   0.56
+  ],
+  "lpt_need_2027_vs_us_domestic_capacity_2019": [
+   0.6,
+   0.96,
+   1.56
+  ]
+ }
+}
