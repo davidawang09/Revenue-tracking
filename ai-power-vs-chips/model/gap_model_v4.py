@@ -1,4 +1,7 @@
-"""v4.2 (2026-12-11): adds the WS4c money ceiling (supply/money/build_money.py) to the chip side.
+"""WS7 cases (2026-12-11, base unchanged): onsite_ws7 = new US on-site nameplate from supply/turbines/build_turbines.py
+(maker output x US data-center share with a delivery-to-power lag calibrated on 2026, blended 50/50 with named projects);
+onsite_tracker_pace = on-site build at the pace of the project trackers (Cleanview, Open Factory). 2029-2030 unchanged.
+v4.2 (2026-12-11): adds the WS4c money ceiling (supply/money/build_money.py) to the chip side.
 2027 chips = min(purchases, HBM, CoWoS, substrates, N3/N2 logic, money); money sets the level in ~50% of draws.
 2028 chips = min(2028 capacity, 2028 money) per draw in model/chip_inputs_v4.py; here 2028 is drawn from that
 triple, linked to 2027 by the rank correlation chip_inputs reports (rho28), not as 2027 x growth. The v3 demand
@@ -163,6 +166,13 @@ g_all = dict(BASE["growth"]); g_all[2] = (round(74.3 / all27[0], 3), round(0.88 
 # 8) No money cap (v4.1 chip inputs): 2027 without the WS4c money ceiling; 2028 = 2027 x the v4.1 growth (1.05)
 nm27 = tuple(CI["chip27_without_money_cap"])
 g_v41 = dict(BASE["growth"]); g_v41[2] = tuple(G.get("2028_v41", G["2028"]))
+# 9) WS7 on-site cases: new on-site nameplate from the turbines/engines/fuel-cell balance (2026-2028), rest unchanged
+TB = json.load(open(os.path.join(HERE, "..", "supply", "turbines", "out", "turbines_balance.json")))["gap_model_cases"]
+ws7_np = [tuple(x) for x in BASE["btm_np"]]
+for t, y in enumerate(("2026", "2027", "2028")):
+    ws7_np[t] = tuple(TB["onsite_ws7"]["btm_np"][y])
+trk_np = [tuple(x) for x in BASE["btm_np"]]
+trk_np[1], trk_np[2] = tuple(TB["onsite_tracker_pace"]["2027"]), tuple(TB["onsite_tracker_pace"]["2028"])
 scen = {
     "sa_precut_chips": variant(growth=g_pre, chip28=None),
     "texas_freeze": variant(power_mult=[1, 1, 0.85, 1.05, 1]),
@@ -181,10 +191,14 @@ scen = {
     # 7) Power at the government pace: grid adds 25-30% below base in 2026-27 and 15-20% below after. Anchors: EIA-861M
     #    commercial load +7.0 GW avg in the year to Sep 2026; EIA STEO Dec 2026 +6.7 GW (2026) and +4.1 GW (2027).
     "power_at_gov_pace": variant(grid_mult=[0.75, 0.70, 0.80, 0.85, 0.85]),
+    # 9) WS7 (supply/turbines): on-site nameplate 2026-2028 from maker output and named projects; tracker pace = downside
+    "onsite_ws7": variant(btm_np=ws7_np),
+    "onsite_tracker_pace": variant(btm_np=trk_np),
 }
 for name, p in scen.items():
     rows = summarize(simulate(p))
-    out["scenarios"][name] = [{k: r[k] for k in ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind")} for r in rows]
+    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind") + (("btm_load", "total_on") if name.startswith("onsite_") else ())
+    out["scenarios"][name] = [{k: r[k] for k in keys} for r in rows]
 
 # point checks against published numbers (deterministic, at model medians)
 b = out["base"]

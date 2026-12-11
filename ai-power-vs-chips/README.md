@@ -313,6 +313,60 @@ GW at Vertiv's $2.75-3.5M per MW of IT (about 10% of the IT price), about $95B
 for 2027's new AI GW. The model does not change: racks and cooling are not a cap
 in v4.2; a Rubin slip and a cooling squeeze are timing cases.
 
+## What the turbine, engine and fuel-cell check adds (2026-12-11)
+
+Supply-chain workstream 7. Can the makers of on-site power equipment deliver the
+on-site (behind-the-meter, BTM) nameplate that the gap model assumes for US AI
+data centers (new nameplate 3.75 / 12 / 21 GW at p50 in 2026-2028)? Two lenses,
+per draw. Supply lens: each maker's output x the share that goes to US
+data-center sites = deliveries; deliveries (spread evenly in a year) switch on
+after a lag of lambda years (0-2), solved in each draw so that 2026 matches the
+actual 2026 adds (3.9 GW, 3.2-4.6, from Cleanview and SemiAnalysis counts); plus
+heavy-duty frames inside the fence. Project lens: named projects + frames + a
+long tail, with one common execution factor (loading 0.6). The WS7 blend is half
+of each. Inputs with sources in `supply/turbines/inputs/turbines_inputs.json`;
+model `supply/turbines/build_turbines.py` (50,000 draws, seed 20261216); output
+`supply/turbines/out/turbines_balance.json`.
+
+| Result, GW of nameplate | 2026 | 2027 | 2028 |
+|---|---|---|---|
+| Delivered to US data-center sites | 8.9 (6.7-11.4) | 15.4 (12.0-19.2) | 19.5 (15.1-24.5) |
+| of which gas engines / turbines / fuel cells | 4.5 / 3.5 / 0.9 | 7.8 / 5.8 / 1.7 | 9.5 / 7.5 / 2.4 |
+| Heavy-duty frames switched on | 0.2 (0.0-0.6) | 1.3 (0.5-2.5) | 5.2 (2.8-8.0) |
+| Supply lens, switched on | 3.9 (3.2-4.6) | 10.7 (8.5-13.0) | 20.8 (16.4-25.6) |
+| Project lens, switched on | - | 13.6 (8.3-19.7) | 22.9 (13.8-32.9) |
+| WS7 blend (case onsite_ws7) | 3.9 (3.2-4.6) | 12.2 (8.9-15.8) | 21.8 (15.7-28.7) |
+| Model v4.2 btm_np (base) | 3.75 (2.8-5.0) | 12 (7-18) | 21 (12-32) |
+| Trackers' pace (case onsite_tracker_pace) | - | 6 (3-9) | 10 (5-16) |
+
+Lag: 11.2 months at p50 (8.2-15.6), more than 12 months in 34% of draws. 2026
+deliveries were 2.4 times (1.7-3.5) the GW that switched on; about 8.3 GW
+(4.8-12.0) of delivered machines waited for gas, permits or gear at end-2026.
+Largest makers for US data-center sites in 2027: INNIO 2.4 GW, GE Vernova
+aeroderivatives 2.1, Bloom 1.7, Caterpillar gensets 1.7, Wartsila 1.4; no maker
+above 16% of the total.
+
+Gap-model cases (base unchanged, checked row by row): onsite_ws7 puts P(chips
+bind) at 77% in 2027 (base 75%) and 90% in 2028 (base 87%), gap -4.7 and -10.5
+GW; onsite_tracker_pace puts it at 51% and 64%, gap -0.1 and -2.9 GW, and the
+cumulative gap by end-2028 at -0.2 GW (base -12.1). Outside counts: Cleanview
+4.9 GW running and 15.8 GW under construction (November 2026), 5-13 GW running at
+end-2027 (our base about 17.5); SemiAnalysis 75 GW of firm orders and a path to
+40 GW or more by 2028.
+
+Grid side, EIA-860M (October 2026): planned gas 10.7 GW (2027) and 19.7 GW
+(2028), of which 5.0 and 3.3 GW are under construction. With 24-36 months to
+build a combined-cycle plant and 12-18 for simple-cycle and engine plants, about
+6.6 GW (5.4-7.8) can come on line in 2027 and 10.4 GW (7.8-13.1) in 2028. Large
+and medium gas turbines that reach the US: about 25 / 27 / 29 GW a year
+(2026-2028) [E]. Turbines do not cap the grid side; construction, permits and
+interconnection do. This supports the 30% weight on power_at_gov_pace; it
+changes no model input.
+
+Dollars: all-in $1,500-2,000/kW for engines and turbines and $3,000-4,000/kW for
+fuel cells (SemiAnalysis); at ~$1,800/kW and 1.5x overbuild, about $2.7B per GW
+of facility load, about 11% of the ~$24B per GW blended accelerator price (WS4c).
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -436,7 +490,7 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.2 (2026-12-11; v4.1 and v4.0 earlier): v3 power side; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers` and (v4.2) `no_money_cap` |
+| `model/gap_model_v4.py` | Version 4.2 (2026-12-11; v4.1 and v4.0 earlier): v3 power side; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap` and (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json` |
 | `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
 | `model/results/` | Model outputs (JSON) |
@@ -488,6 +542,9 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `supply/racks/build_racks.py` | Workstream 6 (Monte Carlo): racks by product and form (NVL72, Kyber, Helios, servers), ODM slots needed vs end-2026 capacity and ramp, GW rack builders can serve, liquid-cooled GW vs cooling-maker growth, CDU GW, parts per GW, NVL72 value vs TrendForce, rack-cooling and hall power/thermal dollars, ODM burn-in power, Vera Rubin slip case |
 | `supply/racks/inputs/racks_inputs.json` | Packages per rack, rack-scale and liquid shares by product, ODM output and ramp, slots per rack, rack values, cooling BOM, quick disconnects, cooling-maker capacity, slip-case odds, each with its source and label |
 | `supply/racks/out/racks_balance.json` | Output of the racks script |
+| `supply/turbines/build_turbines.py` | Workstream 7 (Monte Carlo): US on-site nameplate for AI data centers from maker output x US data-center share with a delivery-to-power lag fitted to 2026 (supply lens), named projects and heavy-duty frames (project lens), the blend against the gap model's btm_np, the EIA-860M grid-gas check and US turbine arrivals |
+| `supply/turbines/inputs/turbines_inputs.json` | Maker output and US data-center shares (Bloom, INNIO, Caterpillar, Wartsila, Bergen, GE Vernova, ProEnergy, FTAI, Boom, Siemens Energy, Solar Turbines, Baker Hughes and others), frames and named projects by year, 2026 actual adds, trackers, turbine-market data and EIA-860M gas, each with its source and label |
+| `supply/turbines/out/turbines_balance.json` | Output of the turbines script; `gap_model_cases` feeds the onsite_ws7 and onsite_tracker_pace cases in `model/gap_model_v4.py` |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -526,6 +583,8 @@ python3 -I supply/logic_wafers/run_sensitivity.py
 python3 -I supply/money/build_money.py supply/money/inputs/money_inputs.json model/results/chip_inputs_v4_1.json supply/hbm/out/hbm_balance.json supply/money/out/money_balance.json
 # Model v4.2: chip inputs from workstreams 2-4c (substrate, logic and money ceilings inside), then the gap model
 python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json
+# On-site power equipment (workstream 7): feeds the gap model's onsite_ws7 and onsite_tracker_pace cases, so run it first
+python3 -I supply/turbines/build_turbines.py supply/turbines/inputs/turbines_inputs.json supply/turbines/out/turbines_balance.json
 python3 -I model/gap_model_v4.py
 # Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
 python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json

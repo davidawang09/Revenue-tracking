@@ -1,0 +1,1456 @@
+{
+ "_about": "WS7 (2026-12-11): gas turbines, engines and fuel cells by maker. Tests the gap model's on-site (behind-the-meter, BTM) nameplate path for US AI data centers against (1) maker output x the share that goes to US data-center sites, turned into energized nameplate with a delivery-to-power lag that is calibrated on 2026, and (2) named projects plus a long tail. Ranges are [p50, p10, p90] unless noted. Labels: F = fact from a cited source, F2 = fact from a secondary source, E = analyst estimate, I = inference. Units: GW of nameplate (generator rating), not facility load; the gap model divides nameplate by the overbuild ratio.",
+ "draws": 50000,
+ "seed": 20261216,
+ "years": [
+  2026,
+  2027,
+  2028
+ ],
+ "model_btm_np": {
+  "2026": [
+   3.75,
+   2.8,
+   5.0
+  ],
+  "2027": [
+   12,
+   7,
+   18
+  ],
+  "2028": [
+   21,
+   12,
+   32
+  ],
+  "2029": [
+   26,
+   14,
+   40
+  ],
+  "2030": [
+   30,
+   15,
+   46
+  ],
+  "source": "model/gap_model_v4.py BASE btm_np (new US AI on-site nameplate per year, GW)"
+ },
+ "overbuild": {
+  "value": [
+   1.5,
+   1.35,
+   1.65
+  ],
+  "anchors": [
+   "F: Vantage Frontier, Shackelford County TX: 1.4 GW IT served by 2.3 GW of VoltaGrid Jenbacher systems (SemiAnalysis); Texas air permit 2,582 MW full build. 2.3 / (1.4 x 1.2) = 1.37; 2.58 / 1.68 = 1.54.",
+   "F: Meta New Albany (Williams): 306 MW nameplate for 200 MW of load = 1.53 (SemiAnalysis).",
+   "F2: SemiAnalysis: peak-PUE over-provisioning 1.4-1.5x on IT plus 10-17% for redundancy."
+  ]
+ },
+ "actual_2026_adds_gw": {
+  "value": [
+   3.9,
+   3.2,
+   4.6
+  ],
+  "label": "I",
+  "anchors": [
+   "F: Cleanview via MIT Technology Review (2026-11-24): 4.9 GW of BTM gas tied to data centers operating, 15.8 GW under construction.",
+   "F: SemiAnalysis (Sep 2026): about 3 GW of US data-center IT capacity will run behind the meter by end-2026 (= ~5.4 GW nameplate at PUE 1.2 x overbuild 1.5).",
+   "E: end-2025 base about 1.2-1.5 GW (xAI Memphis and Southaven ~0.5, Crusoe Abilene 0.36, Bloom data-center sites ~0.3, VoltaGrid and others ~0.2). 2026 adds = ~5.3 - ~1.4."
+  ]
+ },
+ "deliveries_2024_us_dc_total": {
+  "value": [
+   0.9,
+   0.6,
+   1.4
+  ],
+  "label": "E",
+  "anchors": [
+   "E: xAI Memphis mobile turbines (~0.4 GW on site in 2024), Bloom data-center product (~0.15 GW), VoltaGrid and recip packs (~0.2 GW), other aeros (~0.15 GW)."
+  ]
+ },
+ "classes": {
+  "fuel_cells": {
+   "label": "Solid-oxide fuel cells",
+   "deliveries_2025_us_dc": [
+    0.3,
+    0.2,
+    0.4
+   ],
+   "makers": {
+    "Bloom Energy": {
+     "output_gw": {
+      "2026": [
+       1.2,
+       1.0,
+       1.5
+      ],
+      "2027": [
+       2.2,
+       1.6,
+       3.0
+      ],
+      "2028": [
+       3.0,
+       2.0,
+       4.5
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.75,
+       0.6,
+       0.9
+      ],
+      "2027": [
+       0.8,
+       0.65,
+       0.9
+      ],
+      "2028": [
+       0.8,
+       0.65,
+       0.9
+      ]
+     },
+     "anchors": [
+      "F: capacity 1 GW/yr (2025) to 2 GW/yr by end-2026 (Utility Dive); Q1 2026 call: current footprint can make up to 5 GW of product a year, capacity added every quarter.",
+      "F: revenue $2.02B (2025); 2026 guide $4.4-4.6B; Q3 2026 product revenue $1,073.6M (Bloom release, 2026-10-22).",
+      "E: 2026 product revenue ~$3.8B at ~$3,000/kW = ~1.2 GW shipped (SemiAnalysis puts all-in capex at $3,000-4,000/kW).",
+      "F: Oracle framework up to 2.8 GW (1.2 GW firm); Project Jupiter NM redesigned around 2.45 GW of Bloom; AEP 700 MW for Google; Nebius NJ 328 MW; SemiAnalysis tracker: 3.8 GW of fuel-cell bookings for BTM AI."
+     ]
+    }
+   }
+  },
+  "hs_recips": {
+   "label": "High-speed gas engines (0.5-4.5 MW)",
+   "deliveries_2025_us_dc": [
+    1.2,
+    0.8,
+    1.6
+   ],
+   "makers": {
+    "INNIO Jenbacher": {
+     "output_gw": {
+      "2026": [
+       4.5,
+       4.0,
+       5.5
+      ],
+      "2027": [
+       6.0,
+       5.0,
+       7.0
+      ],
+      "2028": [
+       7.0,
+       6.0,
+       8.5
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.35,
+       0.25,
+       0.45
+      ],
+      "2027": [
+       0.4,
+       0.3,
+       0.5
+      ],
+      "2028": [
+       0.4,
+       0.3,
+       0.5
+      ]
+     },
+     "anchors": [
+      "F2: total capacity ~3.5 GW/yr in 2025, ~10 GW/yr by 2030 (SemiAnalysis); Hall in Tirol line fully running from Feb 2026; Waukesha expansion >$300M (Aug 2026).",
+      "F: VoltaGrid orders 2.3 GW (Oct 2025, 92 x 25 MW packs) and 1.5 GW (Feb 2026, 300 J624/J620, delivery by 2028); 1.1 GW data-center order and follow-on to 1.72 GW; Rehlko framework 1.25 GW over 3 years; equipment backlog $6.6B (Q2 2026)."
+     ]
+    },
+    "Caterpillar gas gensets (G3500 and others)": {
+     "output_gw": {
+      "2026": [
+       3.0,
+       2.0,
+       4.5
+      ],
+      "2027": [
+       4.0,
+       3.0,
+       6.0
+      ],
+      "2028": [
+       5.0,
+       3.5,
+       7.5
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.35,
+       0.25,
+       0.5
+      ],
+      "2027": [
+       0.4,
+       0.3,
+       0.55
+      ],
+      "2028": [
+       0.4,
+       0.3,
+       0.55
+      ]
+     },
+     "anchors": [
+      "F: large reciprocating engine capacity to nearly 3x 2024 by 2030; power-generation sales >$10B in 2025 (+30%), Q3 2026 external power-generation sales $3.4B (+30%).",
+      "F: sixth >=1 GW prime-power deal in Q1 2026 (ProPetro ProPWR up to 2.1 GW over 5 years); Joule (Utah) 4 GW plan on G3520K; AIP Monarch (WV) 2 GW.",
+      "E: output in GW is not disclosed; range set from sales growth and the deal list."
+     ]
+    },
+    "Cummins, Rolls-Royce mtu, ERock and others": {
+     "output_gw": {
+      "2026": [
+       1.5,
+       1.0,
+       2.5
+      ],
+      "2027": [
+       2.0,
+       1.3,
+       3.0
+      ],
+      "2028": [
+       2.5,
+       1.5,
+       4.0
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.25,
+       0.15,
+       0.4
+      ],
+      "2027": [
+       0.3,
+       0.2,
+       0.45
+      ],
+      "2028": [
+       0.3,
+       0.2,
+       0.45
+      ]
+     },
+     "anchors": [
+      "F: ERock: Anthropic 470 MW (production into 2028), Meta El Paso 366 MW (mid-2027); Cummins: Circe Energy West Texas microgrid, deliveries 2026-2030; mtu 20V4000 L64 fast-start gas gensets from 2026.",
+      "E: output not disclosed in GW."
+     ]
+    }
+   }
+  },
+  "ms_recips": {
+   "label": "Medium-speed gas engines (5-20 MW)",
+   "deliveries_2025_us_dc": [
+    0.2,
+    0.1,
+    0.4
+   ],
+   "makers": {
+    "Wartsila": {
+     "output_gw": {
+      "2026": [
+       4.0,
+       3.0,
+       5.5
+      ],
+      "2027": [
+       4.5,
+       3.5,
+       6.0
+      ],
+      "2028": [
+       5.0,
+       4.0,
+       6.5
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.2,
+       0.1,
+       0.3
+      ],
+      "2027": [
+       0.3,
+       0.2,
+       0.4
+      ],
+      "2028": [
+       0.3,
+       0.2,
+       0.45
+      ]
+     },
+     "anchors": [
+      "F: more than 3 GW sold for US data-center use across 7 orders by Oct 2026 (412 MW 34SG Ohio, 429 MW 50SG utility plant, 282 MW 50SG for delivery in 2028); 1.2 GW of firm data-center orders in Q2 2026; data centers are less than half of the Energy equipment backlog.",
+      "E: global engine power-plant output ~4 GW/yr, not disclosed in GW."
+     ]
+    },
+    "Bergen Engines": {
+     "output_gw": {
+      "2026": [
+       0.6,
+       0.4,
+       0.9
+      ],
+      "2027": [
+       1.2,
+       0.8,
+       1.6
+      ],
+      "2028": [
+       1.4,
+       1.0,
+       1.8
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.5,
+       0.3,
+       0.7
+      ],
+      "2027": [
+       0.75,
+       0.6,
+       0.9
+      ],
+      "2028": [
+       0.7,
+       0.5,
+       0.85
+      ]
+     },
+     "anchors": [
+      "F: E-Finity 400 MW (36 engines, Q1 2027); Crusoe ~750 MW (438 MW firm: 27 x 12.5 MW + 20 x 5 MW, phased through 2027; 310 MW LOI); Liberty Energy >500 MW (45 x 11.2 MW, deliveries from 2H 2027)."
+     ]
+    },
+    "Everllence (MAN) and others": {
+     "output_gw": {
+      "2026": [
+       1.2,
+       0.8,
+       1.6
+      ],
+      "2027": [
+       1.4,
+       1.0,
+       1.9
+      ],
+      "2028": [
+       1.6,
+       1.1,
+       2.2
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.1,
+       0.05,
+       0.2
+      ],
+      "2027": [
+       0.25,
+       0.1,
+       0.4
+      ],
+      "2028": [
+       0.25,
+       0.1,
+       0.4
+      ]
+     },
+     "anchors": [
+      "F: Nexus Data Center air-permit filing for 30 Everllence 18V51/60G (20.4 MW each, 613 MW) (SemiAnalysis)."
+     ]
+    },
+    "Caterpillar MaK 10 MW gas engine": {
+     "output_gw": {
+      "2026": [
+       0.05,
+       0.02,
+       0.1
+      ],
+      "2027": [
+       0.6,
+       0.3,
+       1.0
+      ],
+      "2028": [
+       1.3,
+       0.8,
+       1.6
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.6,
+       0.4,
+       0.8
+      ],
+      "2027": [
+       0.6,
+       0.4,
+       0.8
+      ],
+      "2028": [
+       0.6,
+       0.4,
+       0.8
+      ]
+     },
+     "anchors": [
+      "F: restarted 10 MW MaK medium-speed gas engine; first units ship Q4 2026, ramp over ~18 months to ~1.5 GW/yr (Caterpillar, Q3 2026)."
+     ]
+    }
+   }
+  },
+  "aeros": {
+   "label": "Aeroderivative gas turbines (25-60 MW)",
+   "deliveries_2025_us_dc": [
+    1.0,
+    0.7,
+    1.4
+   ],
+   "makers": {
+    "GE Vernova aero (LM2500XPRESS, LM6000, TM2500)": {
+     "output_gw": {
+      "2026": [
+       2.2,
+       1.6,
+       2.8
+      ],
+      "2027": [
+       3.6,
+       2.6,
+       4.8
+      ],
+      "2028": [
+       4.8,
+       3.2,
+       6.0
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.55,
+       0.4,
+       0.7
+      ],
+      "2027": [
+       0.6,
+       0.45,
+       0.75
+      ],
+      "2028": [
+       0.55,
+       0.4,
+       0.7
+      ]
+     },
+     "anchors": [
+      "F: aero orders 18 (Q4 2025), 61 (Q2 2026), 57 (Q3 2026, vs 9 a year earlier, from the 10-Q via a secondary report); Q3 2026 shipped 32 gas turbines incl. 13 aeros (5 GW in total).",
+      "F: Crusoe 29 LM2500XPRESS (~1 GW); Google 930 MW of off-grid aeros in Armstrong County (SemiAnalysis); Crusoe Abilene permit for 933 MW gross incl. ~19 LM2500.",
+      "E: ~35-50 MW per unit; ~55 units in 2026 rising to ~120 in 2028."
+     ]
+    },
+    "ProEnergy PE6000 (refurbished CF6-80C2)": {
+     "output_gw": {
+      "2026": [
+       0.8,
+       0.5,
+       1.2
+      ],
+      "2027": [
+       1.0,
+       0.6,
+       1.4
+      ],
+      "2028": [
+       1.1,
+       0.7,
+       1.5
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.8,
+       0.6,
+       0.95
+      ],
+      "2027": [
+       0.8,
+       0.6,
+       0.95
+      ],
+      "2028": [
+       0.8,
+       0.6,
+       0.95
+      ]
+     },
+     "anchors": [
+      "F: more than 1 GW of PE6000 delivered to two data-center clients (Tom's Hardware); Crusoe 13 units, 650 MW, delivery by summer 2027."
+     ]
+    },
+    "FTAI Power (CFM56 Mod-1, 25 MW)": {
+     "output_gw": {
+      "2026": [
+       0.3,
+       0.1,
+       0.6
+      ],
+      "2027": [
+       1.8,
+       1.0,
+       2.5
+      ],
+      "2028": [
+       2.5,
+       1.5,
+       3.5
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.2,
+       0.05,
+       0.4
+      ],
+      "2027": [
+       0.3,
+       0.1,
+       0.5
+      ],
+      "2028": [
+       0.4,
+       0.2,
+       0.6
+      ]
+     },
+     "anchors": [
+      "F: J&F Power Systems (FTAI-Jereh JV) $1.465B order from an international cloud provider, deliveries through Nov 2027, a substantial part of 2027 output; target ~100 units in 2027 (Aviation Week)."
+     ]
+    },
+    "Boom Superpower (42 MW)": {
+     "output_gw": {
+      "2026": [
+       0.01,
+       0.0,
+       0.03
+      ],
+      "2027": [
+       0.15,
+       0.05,
+       0.25
+      ],
+      "2028": [
+       0.6,
+       0.2,
+       1.0
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.8,
+       0.6,
+       0.95
+      ],
+      "2027": [
+       0.8,
+       0.6,
+       0.95
+      ],
+      "2028": [
+       0.8,
+       0.6,
+       0.95
+      ]
+     },
+     "anchors": [
+      "F: Crusoe ended the 29-unit (1.21 GW) launch order in Sep 2026; Boom expects ~250 MW of deliveries in 2027 and targets 1 GW in 2028 (company projection)."
+     ]
+    },
+    "Mitsubishi Power aero (FT8) and Siemens Energy aero": {
+     "output_gw": {
+      "2026": [
+       0.8,
+       0.5,
+       1.1
+      ],
+      "2027": [
+       1.0,
+       0.7,
+       1.4
+      ],
+      "2028": [
+       1.2,
+       0.8,
+       1.6
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.35,
+       0.2,
+       0.5
+      ],
+      "2027": [
+       0.35,
+       0.2,
+       0.5
+      ],
+      "2028": [
+       0.35,
+       0.2,
+       0.5
+      ]
+     },
+     "anchors": [
+      "F: Project Jupiter's first design used 34 GE TM2500 and 20 Mitsubishi FT8 (West microgrid, ~1.7 GW) before the switch to fuel cells (SemiAnalysis). E: output not disclosed."
+     ]
+    }
+   }
+  },
+  "igts": {
+   "label": "Industrial gas turbines (5-65 MW)",
+   "deliveries_2025_us_dc": [
+    0.5,
+    0.3,
+    0.8
+   ],
+   "makers": {
+    "Solar Turbines (Caterpillar)": {
+     "output_gw": {
+      "2026": [
+       1.1,
+       0.8,
+       1.5
+      ],
+      "2027": [
+       1.4,
+       1.0,
+       1.9
+      ],
+      "2028": [
+       1.7,
+       1.2,
+       2.3
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.35,
+       0.2,
+       0.5
+      ],
+      "2027": [
+       0.35,
+       0.2,
+       0.5
+      ],
+      "2028": [
+       0.35,
+       0.2,
+       0.5
+      ]
+     },
+     "anchors": [
+      "F2: Solar output averaged ~0.6 GW/yr in 2020-2024, peak 1.2 GW in 2022 (SemiAnalysis); Caterpillar turbine capacity to 2.5x 2024 by 2030.",
+      "F: xAI (SMT-130, Titan 350), Crusoe Abilene (5 Titan 350), Chevron/Microsoft Project Kilby (part of the 2.67 GW) use Solar units."
+     ]
+    },
+    "Siemens Energy medium units (SGT-800 class)": {
+     "output_gw": {
+      "2026": [
+       3.6,
+       3.0,
+       4.2
+      ],
+      "2027": [
+       4.1,
+       3.4,
+       4.7
+      ],
+      "2028": [
+       4.5,
+       3.8,
+       5.2
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.1,
+       0.05,
+       0.2
+      ],
+      "2027": [
+       0.12,
+       0.06,
+       0.22
+      ],
+      "2028": [
+       0.12,
+       0.06,
+       0.22
+      ]
+     },
+     "anchors": [
+      "F: ~80 medium units of capacity now, ~100 by 2028; ~35 large units, +15 in 2027; can deliver 15-16 GW of gas turbines in FY2026 (Utility Dive, Aug 2026).",
+      "I: 35 large x ~350 MW = ~12 GW plus 80 medium x ~45 MW = ~3.6 GW matches the 15-16 GW total."
+     ]
+    },
+    "Baker Hughes NovaLT": {
+     "output_gw": {
+      "2026": [
+       0.8,
+       0.5,
+       1.1
+      ],
+      "2027": [
+       1.4,
+       1.0,
+       1.9
+      ],
+      "2028": [
+       1.8,
+       1.3,
+       2.4
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.5,
+       0.35,
+       0.65
+      ],
+      "2027": [
+       0.5,
+       0.35,
+       0.65
+      ],
+      "2028": [
+       0.5,
+       0.35,
+       0.65
+      ]
+     },
+     "anchors": [
+      "F: Dynamis 76 NovaLT16 (~1.3 GW, data centers and oil and gas, Jul 2026); unnamed US tech company ~1.1 GW; NovaLT capacity to double by 1H 2027; ~$3B of data-center orders targeted for 2025-2027 (Bloomberg)."
+     ]
+    },
+    "Others (Kawasaki, Everllence THM, GE 6B)": {
+     "output_gw": {
+      "2026": [
+       0.6,
+       0.4,
+       0.9
+      ],
+      "2027": [
+       0.6,
+       0.4,
+       0.9
+      ],
+      "2028": [
+       0.6,
+       0.4,
+       0.9
+      ]
+     },
+     "us_dc_share": {
+      "2026": [
+       0.15,
+       0.05,
+       0.25
+      ],
+      "2027": [
+       0.15,
+       0.05,
+       0.25
+      ],
+      "2028": [
+       0.15,
+       0.05,
+       0.25
+      ]
+     },
+     "anchors": [
+      "E: small volumes; not disclosed."
+     ]
+    }
+   }
+  }
+ },
+ "heavy_duty_btm_energized_gw": {
+  "_note": "Large frame turbines (~380-430 MW each) built inside the fence of a data-center campus. Energized nameplate in the year, from project dates; a frame needs 24-30 months to build and test after delivery (SemiAnalysis).",
+  "projects": {
+   "xAI Southaven (Doosan 380 MW x 5)": {
+    "2026": [
+     0.0,
+     0.0,
+     0.38
+    ],
+    "2027": [
+     0.4,
+     0.0,
+     0.76
+    ],
+    "2028": [
+     0.8,
+     0.38,
+     1.14
+    ],
+    "anchors": [
+     "F: Musk confirmed five 380 MW-class Doosan turbines, first two due by end-2026; first unit shipped (Turbomachinery, Oct 2026); a further seven-unit US order delivers from May 2029."
+    ]
+   },
+   "Chevron / Microsoft Project Kilby, West Texas (2.67 GW)": {
+    "2026": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2027": [
+     0.3,
+     0.0,
+     1.0
+    ],
+    "2028": [
+     1.5,
+     0.5,
+     2.4
+    ],
+    "anchors": [
+     "F: 2.67 GW co-located plant for a Microsoft data center, 20-year PPA, GE Vernova 7HA plus Solar units; Chevron targets power in late 2027."
+    ]
+   },
+   "Homer City, Pennsylvania (4.4 GW, 7 x GE 7HA.02)": {
+    "2026": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2027": [
+     0.0,
+     0.0,
+     0.3
+    ],
+    "2028": [
+     1.5,
+     0.6,
+     2.8
+    ],
+    "anchors": [
+     "F: first two of seven 7HA.02 set in late Sep 2026; first power early 2028 (slipped from 2027)."
+    ]
+   },
+   "Google Wyoming (Mitsubishi J-class, >1 GW, with 900 MW of Bloom)": {
+    "2026": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2027": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2028": [
+     0.2,
+     0.0,
+     0.8
+    ],
+    "anchors": [
+     "F: SemiAnalysis: Google to deploy 900 MW of Bloom fuel cells in Wyoming paired with >1 GW of Mitsubishi J-class turbines."
+    ]
+   },
+   "Others (Pacifico GW Ranch, Fermi America, Crusoe/Tallgrass Wyoming, others)": {
+    "2026": [
+     0.1,
+     0.0,
+     0.3
+    ],
+    "2027": [
+     0.4,
+     0.1,
+     0.9
+    ],
+    "2028": [
+     1.0,
+     0.3,
+     2.0
+    ],
+    "anchors": [
+     "F: Texas air permit for 7.65 GW at one project (Earthjustice); Fermi America buys used or refurbished frames (SemiAnalysis). E: timing."
+    ]
+   }
+  }
+ },
+ "lag": {
+  "_note": "Delivered equipment becomes energized nameplate after a lag of lambda years (0-2), with deliveries spread evenly in each year: for lambda <= 1, energized[y] = (1 - lambda) x D[y] + lambda x D[y-1]; for lambda in 1-2, (2 - lambda) x D[y-1] + (lambda - 1) x D[y-2]. Each draw solves lambda so that the 2026 result equals actual_2026_adds_gw minus heavy-duty frames, and keeps it for 2027-2028.",
+  "clip_years": [
+   0.0,
+   2.0
+  ]
+ },
+ "execution_shock": {
+  "_note": "One common execution factor (permits, gas pipelines, electrical gear, labor) moves all named projects together; loading 0.6 on the common factor, 0.8 on each project's own factor.",
+  "loading": 0.6
+ },
+ "projects_2027_2028": {
+  "_note": "Named US on-site projects for AI data centers: nameplate energized in 2027 and in 2028 (GW). E unless noted; dates from the cited filings and releases.",
+  "rows": {
+   "OpenAI/Oracle/Vantage Frontier, Shackelford TX (VoltaGrid, 2.3-2.58 GW)": {
+    "2027": [
+     1.4,
+     0.8,
+     1.9
+    ],
+    "2028": [
+     0.3,
+     0.0,
+     0.8
+    ],
+    "anchors": [
+     "F: 115 MW online by Jun 2026 (Oracle); permit for 210 generators (700 MW); full build 2,582 MW; first customer delivery 1H 2027; more than 500 J624 engines (SemiAnalysis)."
+    ]
+   },
+   "Oracle/OpenAI Project Jupiter NM (Bloom 2.45 GW)": {
+    "2027": [
+     0.8,
+     0.2,
+     1.4
+    ],
+    "2028": [
+     1.4,
+     0.6,
+     2.0
+    ],
+    "anchors": [
+     "F: SemiAnalysis: first gas April-May 2027, full 2.45 GW mid-2028; NM Supreme Court stay of the air permit (Aug 2026); Green Chile pipeline in-service date moved to 2027-02-01."
+    ]
+   },
+   "Crusoe Abilene expansion (~19 LM2500, 933 MW permit)": {
+    "2027": [
+     0.5,
+     0.3,
+     0.7
+    ],
+    "2028": [
+     0.2,
+     0.0,
+     0.4
+    ],
+    "anchors": [
+     "F: TCEQ filing for up to 933 MW of gross gas generation (SemiAnalysis)."
+    ]
+   },
+   "Crusoe / Bergen (438 MW firm + 310 MW LOI)": {
+    "2027": [
+     0.35,
+     0.2,
+     0.6
+    ],
+    "2028": [
+     0.2,
+     0.0,
+     0.4
+    ],
+    "anchors": [
+     "F: phased through 2027."
+    ]
+   },
+   "E-Finity / Bergen (400 MW)": {
+    "2027": [
+     0.3,
+     0.13,
+     0.4
+    ],
+    "2028": [
+     0.1,
+     0.0,
+     0.27
+    ],
+    "anchors": [
+     "F: up to 400 MW gross BTM power in Q1 2027."
+    ]
+   },
+   "Liberty / PowerBridge West Texas (Bergen 500 MW)": {
+    "2027": [
+     0.15,
+     0.0,
+     0.3
+    ],
+    "2028": [
+     0.4,
+     0.2,
+     0.6
+    ],
+    "anchors": [
+     "F: >300 MW first phase targeted Q4 2027; engine deliveries from 2H 2027."
+    ]
+   },
+   "Meta El Paso (ERock 366 MW)": {
+    "2027": [
+     0.3,
+     0.15,
+     0.37
+    ],
+    "2028": [
+     0.05,
+     0.0,
+     0.2
+    ],
+    "anchors": [
+     "F: initial commercial operation targeted mid-2027."
+    ]
+   },
+   "Anthropic (ERock 470 MW and the >1.5 GW Texas flagship)": {
+    "2027": [
+     0.75,
+     0.3,
+     1.3
+    ],
+    "2028": [
+     1.0,
+     0.5,
+     1.6
+    ],
+    "anchors": [
+     "F: SemiAnalysis: flagship Texas campus will deploy >1.5 GW of off-grid generation; ERock 470 MW order."
+    ]
+   },
+   "Microsoft other BTM (Crusoe leases and others, >2 GW signed)": {
+    "2027": [
+     0.4,
+     0.1,
+     0.8
+    ],
+    "2028": [
+     1.0,
+     0.4,
+     1.6
+    ],
+    "anchors": [
+     "F: Microsoft signed >5 GW of BTM nameplate in 2026, incl. 2.7 GW with Chevron and >2 GW through leases (SemiAnalysis)."
+    ]
+   },
+   "Google Armstrong County aeros (930 MW) and Wyoming Bloom (900 MW)": {
+    "2027": [
+     0.7,
+     0.2,
+     1.2
+    ],
+    "2028": [
+     0.8,
+     0.3,
+     1.3
+    ],
+    "anchors": [
+     "F: SemiAnalysis; AEP 700 MW of Bloom for Google."
+    ]
+   },
+   "xAI Mississippi (41-turbine 1.2 GW plant made permanent; new campuses)": {
+    "2027": [
+     0.8,
+     0.3,
+     1.4
+    ],
+    "2028": [
+     1.0,
+     0.4,
+     1.8
+    ],
+    "anchors": [
+     "F: Mississippi Permit Board approved the 41-turbine, 1.2 GW plant in Mar 2026; ~1.3 GW of mobile turbines on site by May 2026 (Cleanview). Doosan frames are in the heavy-duty list."
+    ]
+   },
+   "Meta and Williams (Socrates follow-ons, Aquila Utah)": {
+    "2027": [
+     0.6,
+     0.3,
+     1.0
+    ],
+    "2028": [
+     0.6,
+     0.2,
+     1.0
+    ],
+    "anchors": [
+     "F: Cleanview lists Williams' Project Aquila (Utah) under construction, online 2027."
+    ]
+   },
+   "Joule Utah (Caterpillar G3520K, 4 GW plan)": {
+    "2027": [
+     0.4,
+     0.1,
+     0.8
+    ],
+    "2028": [
+     0.8,
+     0.3,
+     1.3
+    ],
+    "anchors": [
+     "F: Aug 2025 agreement; G3520K fleet with 1.1 GWh of batteries."
+    ]
+   },
+   "AIP Monarch WV (Caterpillar 2 GW)": {
+    "2027": [
+     0.3,
+     0.0,
+     0.6
+    ],
+    "2028": [
+     0.7,
+     0.2,
+     1.2
+    ],
+    "anchors": [
+     "F: Jan 2026 agreement for 2 GW of gas gensets."
+    ]
+   },
+   "Wartsila US data-center plants (BTM part)": {
+    "2027": [
+     0.8,
+     0.4,
+     1.2
+    ],
+    "2028": [
+     0.9,
+     0.5,
+     1.4
+    ],
+    "anchors": [
+     "F: >3 GW sold for US data centers (part is utility-owned and counts on the grid side)."
+    ]
+   },
+   "Nexus Hubbard TX (~750 MW of engines ordered)": {
+    "2027": [
+     0.3,
+     0.0,
+     0.6
+    ],
+    "2028": [
+     0.4,
+     0.1,
+     0.7
+    ],
+    "anchors": [
+     "F: 150 MMcf/d contracted, enough for ~750 MW (SemiAnalysis)."
+    ]
+   },
+   "Bloom sites outside Jupiter (Oracle firm 1.2 GW, AEP, Nebius 328 MW, Equinix, others)": {
+    "2027": [
+     1.1,
+     0.6,
+     1.6
+    ],
+    "2028": [
+     1.1,
+     0.6,
+     1.7
+    ],
+    "anchors": [
+     "F: Bloom releases; Nebius 328 MW 10-year agreement."
+    ]
+   },
+   "Fermi America, Pacifico, Dynamis fleets, Crusoe Wyoming and other named sites": {
+    "2027": [
+     0.6,
+     0.2,
+     1.2
+    ],
+    "2028": [
+     1.2,
+     0.5,
+     2.2
+    ],
+    "anchors": [
+     "E: timing uncertain; several sites lack tenants or gas contracts."
+    ]
+   },
+   "Long tail (22 makers with multi-hundred-MW data-center orders)": {
+    "2027": [
+     1.5,
+     0.5,
+     3.0
+    ],
+    "2028": [
+     5.0,
+     2.0,
+     9.0
+    ],
+    "anchors": [
+     "F: SemiAnalysis: 75 GW of firm, binding orders for BTM AI compute (~20 GW in Q2 2026 alone); 22 makers with multi-hundred-MW orders.",
+     "E: share that energizes in each year."
+    ]
+   }
+  }
+ },
+ "trackers": {
+  "_note": "Outside views of US on-site nameplate for data centers, for comparison.",
+  "cleanview": {
+   "operating_gw_2026_11": 4.9,
+   "under_construction_gw": 15.8,
+   "cum_end_2027_gw": {
+    "low": 5,
+    "high": 13
+   },
+   "announced_gw": 115,
+   "source": "Cleanview via MIT Technology Review, 2026-11-24; Cleanview report (low case if permitting delays spread; high case if all projects with signed tenants keep their dates)"
+  },
+  "gridglasses": {
+   "operating_gw": 12.9,
+   "under_construction_gw": 24.7,
+   "announced_gw": 105.6,
+   "source": "GridGlasses brief (secondary; wider definition)"
+  },
+  "semianalysis": {
+   "it_gw_end_2026": 3.0,
+   "firm_orders_gw": 75,
+   "q2_2026_orders_gw": 20,
+   "headline": "Towards 40 GW+ of behind-the-meter data centers by 2028? BTM >50% of new US data centers from 2028; BTM equipment market >50 GW/yr by 2029",
+   "source": "newsletter.semianalysis.com: What is so hard about behind-the-meter (Part 1); US grid constraints: towards 40 GW+"
+  },
+  "open_factory": {
+   "running_end_2028_gw": 15,
+   "source": "open-factory.com (base case)"
+  },
+  "janus_henderson": {
+   "btm_2027_gw": ">10",
+   "btm_2028_gw": 3.7,
+   "source": "Janus Henderson ledger (secondary summary)"
+  },
+  "jefferies": {
+   "available_equipment_capacity_gw": {
+    "2028": 19,
+    "2029": 49,
+    "2030": 76
+   },
+   "btm_growth_to_2030_gw": 25,
+   "booked": "large-frame OEMs >90% booked for 2028, >70% for 2029; BTM OEMs ~65% and ~33%",
+   "source": "Utility Dive, Jefferies note"
+  }
+ },
+ "tracker_pace_case": {
+  "_note": "Gap-model downside case: on-site build at the pace of the project trackers (Cleanview 5-13 GW cumulative by end-2027; Open Factory 15 GW running by end-2028).",
+  "btm_np": {
+   "2027": [
+    6,
+    3,
+    9
+   ],
+   "2028": [
+    10,
+    5,
+    16
+   ]
+  }
+ },
+ "heavy_duty_market": {
+  "_note": "Context for the grid side. Large and medium gas turbines, all uses.",
+  "orders_2025": {
+   "global_gw": 100.3,
+   "global_units": 846,
+   "us_gw": 43.1,
+   "us_units": 427,
+   "share_units_below_100mw": 0.7,
+   "source": "EPRI via Utility Dive"
+  },
+  "orders_2024": {
+   "global_gw": 58.2,
+   "global_units": 399
+  },
+  "us_hd_orders_2025_gw_cera": 51,
+  "us_hd_orders_q1_2026_gw_cera": 18,
+  "ge_vernova": {
+   "under_contract_gw_q3_2026": 122,
+   "firm_backlog_gw": 64,
+   "slot_reservations_gw": 58,
+   "year_end_2026_target_gw": 130,
+   "shipped_q3_2026_gw": 5,
+   "ship_2026_gw": "high teens",
+   "data_center_share_of_order_book": 0.2,
+   "capacity_gw_per_year": {
+    "2H2026": 20,
+    "2028": 24
+   },
+   "reservations_out_to": 2032,
+   "price_change_2026_orders": 0.5,
+   "source": "GE Vernova Q3 2026 release and call (Utility Dive 2026-10-28); Q4 2025 call; capacity path from GE Vernova releases and SemiAnalysis"
+  },
+  "siemens_energy": {
+   "fy2026_delivery_gw": [
+    15,
+    16
+   ],
+   "q3_fy26_shipped_gw": 6,
+   "backlog_gw_fy26_q3": 69,
+   "commitments_gw_fy26_end": 104,
+   "slot_reservations_gw": 39,
+   "data_center_share_of_backlog": "<10% (EUR 15B of EUR 164B)",
+   "large_unit_slots": {
+    "now": 35,
+    "2027": 50
+   },
+   "medium_unit_slots": {
+    "now": 80,
+    "2028": 100
+   },
+   "source": "Utility Dive (Aug and Nov 2026)"
+  },
+  "mhi": {
+   "fy2025_large_units": 35,
+   "fy2025_gw": 16,
+   "backlog_gw": 35,
+   "orders_h1_fy2026_gw": 8,
+   "utility_ipp_share_of_orders_2024_25": 0.94,
+   "market_view_gw_per_year": {
+    "2026": 100,
+    "next_5y_avg": 70
+   },
+   "capacity_plan": "double vs 2024 by 2030, mostly by process and automation",
+   "source": "Utility Dive (Aug and Nov 2026)"
+  },
+  "lead_times": {
+   "large_frame_years": ">5 (EPRI); ~3 for new GE Vernova orders (directional)",
+   "small_turbines_months": "18-36 (EPRI)",
+   "aeros_months": "18-36 (SemiAnalysis); ~40 (Enverus)",
+   "recips_months": "15-24 (SemiAnalysis); manufacturing 12-18",
+   "fuel_cells": "weeks to install; supply from Bloom's 2 GW/yr line"
+  },
+  "prices": {
+   "epri_usd_per_kw": "~2,000 to ~3,000 in six months",
+   "aero_all_in_usd_per_kw": [
+    1700,
+    2000
+   ],
+   "igt_all_in_usd_per_kw": [
+    1500,
+    1800
+   ],
+   "recip_all_in_usd_per_kw": [
+    1700,
+    2000
+   ],
+   "fuel_cell_capex_usd_per_kw": [
+    3000,
+    4000
+   ],
+   "secondary_slot_premium": "16% over the fixed price, 46% with all costs (SemiAnalysis)"
+  }
+ },
+ "us_grid_gas_eia860m": {
+  "_note": "EIA-860M, October 2026 edition (gov/out/eia_region.json). Grid-connected utility-scale units; off-grid plants are mostly not in it. GW.",
+  "operating_added": {
+   "2025": {
+    "cc": 1.85,
+    "ct_ic": 3.41
+   },
+   "2026_jan_oct": {
+    "cc": 2.28,
+    "ct_ic": 2.74
+   }
+  },
+  "planned_all": {
+   "2026_rest": {
+    "cc": 0.61,
+    "ct_ic": 0.75
+   },
+   "2027": {
+    "cc": 2.58,
+    "ct_ic": 8.16
+   },
+   "2028": {
+    "cc": 11.43,
+    "ct_ic": 8.27
+   },
+   "2029": {
+    "cc": 9.45,
+    "ct_ic": 6.3
+   }
+  },
+  "planned_under_construction": {
+   "2027": {
+    "cc": 1.05,
+    "ct_ic": 3.92
+   },
+   "2028": {
+    "cc": 2.36,
+    "ct_ic": 0.93
+   },
+   "2029": {
+    "cc": 1.45,
+    "ct_ic": 0.0
+   }
+  },
+  "share_not_yet_started_that_can_still_make_the_year": {
+   "_note": "E: a combined-cycle plant needs ~24-36 months from construction start; simple-cycle and engine plants 12-18 months. As of Oct 2026.",
+   "2027": {
+    "cc": [
+     0.15,
+     0.05,
+     0.3
+    ],
+    "ct_ic": [
+     0.45,
+     0.3,
+     0.6
+    ]
+   },
+   "2028": {
+    "cc": [
+     0.3,
+     0.15,
+     0.45
+    ],
+    "ct_ic": [
+     0.65,
+     0.5,
+     0.8
+    ]
+   }
+  },
+  "us_share_of_hd_shipments": [
+   0.45,
+   0.35,
+   0.55
+  ],
+  "global_hd_and_medium_shipments_gw": {
+   "2026": [
+    55,
+    50,
+    60
+   ],
+   "2027": [
+    60,
+    54,
+    66
+   ],
+   "2028": [
+    65,
+    58,
+    72
+   ]
+  },
+  "shipments_note": "E: GE Vernova high teens GW in 2026 to ~24 GW/yr by 2028; Siemens Energy 15-16 GW in FY2026 to ~20+ by 2028; MHI ~16-18 GW; Ansaldo, Doosan, Baker Hughes and others ~6-8 GW."
+ }
+}
