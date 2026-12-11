@@ -129,16 +129,44 @@ def pct(x):
 
 def summarize(r):
     cum = np.cumsum(r["gap"], axis=1)
+    # WS0 (2026-12-11, outputs only, no new draws): energized with carry-over. Chips that find no power wait, and
+    # power that finds no chips stays ready, so the US AI load switched on by year end = min(cum chips, cum power)
+    # from a zero start at 1 Jan 2026 [E]. energized = that year's step; idle_* = the stock left waiting at year end.
+    cum_on = np.minimum(np.cumsum(r["chip_us"], axis=1), np.cumsum(r["power_ai"], axis=1))
+    en = np.diff(cum_on, axis=1, prepend=0.0)
     rows = []
     for t, y in enumerate(YEARS):
         rows.append(dict(year=y, chip_global=pct(r["chip_global"][:, t]), chip_us=pct(r["chip_us"][:, t]),
                          grid=pct(r["grid"][:, t]), btm_load=pct(r["btm"][:, t]), total_on=pct(r["total_on"][:, t]),
                          power_ai=pct(r["power_ai"][:, t]), gap=pct(r["gap"][:, t]), cum_gap=pct(cum[:, t]),
                          p_chips_bind=round(float((r["gap"][:, t] < 0).mean()), 3),
-                         btm_share_of_new=round(float(np.median(r["btm"][:, t] / r["total_on"][:, t])), 2)))
+                         btm_share_of_new=round(float(np.median(r["btm"][:, t] / r["total_on"][:, t])), 2),
+                         energized=pct(en[:, t]), cum_energized=pct(cum_on[:, t]),
+                         idle_chips_end=pct(np.maximum(cum[:, t], 0)), idle_power_end=pct(np.maximum(-cum[:, t], 0)),
+                         p_idle_power_end=round(float((cum[:, t] < 0).mean()), 3)))
     return rows
 
-out = {"years": YEARS, "base": summarize(simulate(BASE)), "scenarios": {}}
+def who_binds(r):
+    """WS0: which link sets each year's US AI additions, per draw. Power binds when US chips >= usable power; else the
+    chip link that set the global chip level, read from chip_inputs_v4 by the rank of this draw's chip level (5% bins).
+    Valid for cases that keep the base chip draws (base, power cases); 2026 chips are a count, not a min of ceilings."""
+    rbin = CI["binding_by_rank_bin"]
+    res = []
+    for t, y in enumerate(YEARS[:3]):
+        chips = r["gap"][:, t] < 0
+        d = {"power": float((~chips).mean())}
+        if t == 0:
+            d["chips_2026_supply"] = float(chips.mean())
+        else:
+            bins = rbin[str(y)]
+            rk = np.argsort(np.argsort(r["chip_global"][:, t])) * len(bins) // N
+            for name in bins[0]:
+                d[name] = float((chips * np.array([b[name] for b in bins])[rk]).mean())
+        res.append({"year": y, **{k: round(v, 3) for k, v in d.items()}})
+    return res
+
+R_BASE = simulate(BASE)
+out = {"years": YEARS, "base": summarize(R_BASE), "scenarios": {}}
 
 def variant(**kw):
     p = json.loads(json.dumps({k: v for k, v in BASE.items() if k != "growth"}))
@@ -210,7 +238,7 @@ scen = {
 }
 for name, p in scen.items():
     rows = summarize(simulate(p))
-    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind") + (("btm_load", "total_on") if name.startswith("onsite_") else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ())
+    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ())
     out["scenarios"][name] = [{k: r[k] for k in keys} for r in rows]
 
 # point checks against published numbers (deterministic, at model medians)
@@ -226,6 +254,14 @@ w = {"base": 0.7, "power_at_gov_pace": 0.3}
 gp = {r["year"]: r for r in out["scenarios"]["power_at_gov_pace"]}
 out["weighted"] = {str(r["year"]): round(w["base"] * r["p_chips_bind"] + w["power_at_gov_pace"] * gp[r["year"]]["p_chips_bind"], 3) for r in out["base"]}
 out["weights"] = w
+# WS0: who binds (flow) and what waits at year end (stock), base, power at the government pace, and the 70/30 view
+wb = {"base": who_binds(R_BASE), "power_at_gov_pace": who_binds(simulate(scen["power_at_gov_pace"]))}
+wb["weighted"] = [{k: (a[k] if k == "year" else round(w["base"] * a[k] + w["power_at_gov_pace"] * g[k], 3)) for k in a}
+                  for a, g in zip(wb["base"], wb["power_at_gov_pace"])]
+out["who_binds"] = {"basis": "share of draws where each link sets that year's US AI additions (flow); chip links joined "
+                             "by rank from model/results/chip_inputs_v4.json binding_by_rank_bin", **wb}
+out["idle_power_end_weighted"] = {str(r["year"]): round(w["base"] * r["p_idle_power_end"] + w["power_at_gov_pace"] *
+                                                        gp[r["year"]]["p_idle_power_end"], 3) for r in out["base"]}
 out["chip_inputs"] = {"source": "model/results/chip_inputs_v4.json", "chip26": BASE["chip26"], "chip27": BASE["chip27"],
                       "chip28": BASE["chip28"], "rho28": BASE["rho28"],
                       "growth": {str(2026 + t): BASE["growth"][t] for t in (2, 3, 4)}}

@@ -530,6 +530,37 @@ past timing.
 No model number changes in WS10. The doc's WS1 paragraph now compares the
 import pace at 2027 prices with model v4.2.
 
+## What the binding map adds (2026-12-11)
+
+Supply-chain workstream 0. Every link from wafers to energized US sites on one
+scale, 2026-2028: the link's ceiling divided by the flow it must carry (1.0 =
+the link binds), and, per year, the share of model runs in which each link sets
+US AI additions. Script `supply/binding_map/build_binding_map.py` reads the
+chip model, the gap model and the WS1-WS9 outputs (no new draws) and writes
+`supply/binding_map/out/binding_map.json` and `binding_map_table.md`.
+
+- Who binds (70% base, 30% government pace): 2026 power 92%; 2027 power 37%,
+  money 32%, substrates 15%, N3 logic 11%, other chip links 5% (HBM and CoWoS
+  under 1%); 2028 money 78%, power 17%, N3 logic 3%, substrates 2%. Base case:
+  2027 money 38%, power 25%, substrates 18%, logic 13%; 2028 money 81%.
+- Headroom at the median flow (ceiling / flow): 2027 money 1.05, substrates
+  1.11, N3 1.11, liquid cooling 1.10, vendor plans 1.21, racks 1.29, HBM 1.38,
+  CoWoS 1.47, optics 1.61; usable power / US chips 1.17; transformers 1.57;
+  electricians 1.62. 2028: money 1.00, N3 1.34, substrates 1.41, HBM 1.60,
+  CoWoS 1.78, optics 2.58; vendor plans 1.65-2.50.
+- Energized with carry-over (base medians): 18.7 / 28.8 / 29.7 GW (77 GW over
+  2026-2028). Idle chips at year end 3.0 / 0 / 0 GW; idle power 0 / 1.8 / 12.1 GW
+  (P10-P90 at end-2028: 0-35). Runs with idle power at year end: base 11% / 58%
+  / 77%, 70/30 view 8% / 43% / 66%. At the government pace, chips wait (7.5 GW
+  at end-2026, 9.9 at end-2027, 4.0 at end-2028).
+- Method: the gap model draws 2027 and 2028 chips from the chip model's results,
+  so the two are joined by rank. `model/chip_inputs_v4.py` writes
+  `binding_by_rank_bin` (the share of draws where each link sets the chip level,
+  by 5% rank bin); `model/gap_model_v4.py` reads it and writes `who_binds`, plus
+  `energized`, `cum_energized`, `idle_chips_end`, `idle_power_end` and
+  `p_idle_power_end` per year. Outputs only: every earlier number in both
+  results files is unchanged (checked key by key).
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -653,8 +684,8 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.2 (2026-12-11; v4.1 and v4.0 earlier): v3 power side; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, and (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json` |
-| `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money |
+| `model/gap_model_v4.py` | Version 4.2 (2026-12-11; v4.1 and v4.0 earlier): v3 power side; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, and (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
+| `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money; (WS0) `binding_by_rank_bin`, the link that sets the chip level by 5% rank bin |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
 | `model/results/` | Model outputs (JSON) |
 | `sites/fetch_epoch.sh` | Downloads Epoch AI's data-center data (CC BY 4.0) |
@@ -722,6 +753,9 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `supply/trackers/inputs/trackers_inputs.json` | The 13 trackers: name, chart row, how often, source URL, release dates with labels (F, F2, E), the lines toward power or chips binding, and what each feeds |
 | `supply/trackers/out/trackers.json` | Output of the tracker script: chart rows, the 33-release calendar (2026-12-11 to 2027-03-12) and the tracker values |
 | `supply/trackers/out/trackers_table.md` | Output of the tracker script: the tracker table in the doc |
+| `supply/binding_map/build_binding_map.py` | Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws |
+| `supply/binding_map/out/binding_map.json` | Output of the binding-map script: the chain (links, owners, ceilings, ratios, binding shares), results by year and the who-binds shares (base, 70/30, government pace) |
+| `supply/binding_map/out/binding_map_table.md` | Output of the binding-map script: the link table by year |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -780,6 +814,8 @@ python3 -I supply/substrates/run_sensitivity.py
 python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json
 # Monthly trackers (workstream 10): reads the WS1, WS7, WS8 (M3), WS9 and government outputs above, so run it last
 python3 -I supply/trackers/build_trackers.py supply/trackers/inputs/trackers_inputs.json supply/trackers/out
+# Binding map (workstream 0): reads the chip model, the gap model and the WS1-WS9 outputs; run after them
+python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out
 
 python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json
 ```

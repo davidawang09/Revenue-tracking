@@ -160,6 +160,16 @@ plan_no_sub_no_logic = np.minimum.reduce([plan_tot, hbm_cap, cowos_cap])
 binding = np.select([chip27 == purchases, chip27 == money27, chip27 == sub_cap, chip27 == logic_cap, chip27 == hbm_cap],
                     ["purchases", "money", "substrates", "logic", "hbm"], "cowos")
 phys = np.minimum.reduce([hbm_cap, cowos_cap, sub_cap, logic_cap])
+# WS0 (2026-12-11, outputs only, no new draws): which link sets the chip level, by rank bin of that level, so the gap
+# model can join it to its own chip draws by rank (its chip27 and chip28 are fitted to these draws, so ranks match)
+binding28 = np.select([chip28 == money28, chip28 == logic_cap28], ["money", "logic"], "substrates")
+
+
+def by_rank_bin(level, lab, names, nb=20):
+    rb = np.argsort(np.argsort(level)) * nb // len(level)
+    return [{n: round(float((lab[rb == b] == n).mean()), 4) for n in names} for b in range(nb)]
+
+
 out = {
     "basis": {"draws": N, "seed": P["seed"], "unit": "global facility GW of new accelerators (chip TDP x 1.9)",
               "inputs": inp_path, "plan": plan_path, "hbm": hbm_path},
@@ -221,6 +231,11 @@ out = {
         "basis": "WS4c money ceiling for 2028 (supply/money/out/money_balance.json), joint with 2027 (rho from WS4c)",
     },
     "chip28": triple(chip28),
+    "binding_by_rank_bin": {
+        "bins": 20, "basis": "share of draws in each 5% rank bin of the chip level (lowest first) where each link sets it",
+        "2027": by_rank_bin(chip27, binding, ("purchases", "money", "substrates", "logic", "hbm", "cowos")),
+        "2028": by_rank_bin(chip28, binding28, ("money", "logic", "substrates")),
+    },
     "chip28_basis": "lower of the 2028 capacity ceiling and the 2028 money ceiling, per draw (v4.2)",
     "rho_chip27_chip28": round(gauss_rho(chip27, chip28), 3),
     "growth28_p50_p10_p90": triple(growth28, 3),

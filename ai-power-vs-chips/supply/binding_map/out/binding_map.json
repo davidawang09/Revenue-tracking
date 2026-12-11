@@ -1,0 +1,877 @@
+{
+ "_about": "WS0 binding map (2026-12-11): each link's ceiling over the flow it must carry, 2026-2028, and which link sets US AI additions. Chip links in global facility GW of new accelerators; power links in US facility GW.",
+ "label_note": "Ceilings and ratios are estimates [E] built from the workstream outputs named in each note; binding shares are model results [E]; the 70/30 weights are ours.",
+ "sources": [
+  "model/results/chip_inputs_v4.json",
+  "model/results/gap_results_v4.json",
+  "supply/optics/out/optics_balance.json",
+  "supply/racks/out/racks_balance.json",
+  "supply/hbm/out/hbm_balance.json",
+  "supply/accelerators/out/plan_2027.json",
+  "supply/transformers/out/transformers_balance.json",
+  "supply/labor/out/labor_balance.json",
+  "supply/turbines/out/turbines_balance.json",
+  "supply/money/out/money_balance.json"
+ ],
+ "chain": [
+  {
+   "id": "logic",
+   "side": "chips",
+   "name": "N3/N2 logic wafers",
+   "who": "TSMC",
+   "unit": "global facility GW",
+   "label": "E",
+   "note": "WS4b: AI N3/N2 wafer starts x facility kW per wafer; 2026 chips are a count, so no 2026 ceiling",
+   "by_year": {
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      41.8,
+      46.1,
+      50.6
+     ],
+     "flow_p50": 41.4,
+     "ratio_p10_p50_p90": [
+      1.01,
+      1.11,
+      1.22
+     ],
+     "p_sets_us_additions": {
+      "base": 0.13,
+      "weighted_70_30": 0.108
+     },
+     "p_below_flow": 0.608
+    },
+    "2028": {
+     "ceiling_p10_p50_p90": [
+      54.1,
+      62.0,
+      70.3
+     ],
+     "flow_p50": 46.3,
+     "ratio_p10_p50_p90": [
+      1.17,
+      1.34,
+      1.52
+     ],
+     "p_sets_us_additions": {
+      "base": 0.033,
+      "weighted_70_30": 0.031
+     }
+    }
+   }
+  },
+  {
+   "id": "cowos",
+   "side": "chips",
+   "name": "CoWoS packaging",
+   "who": "TSMC, OSATs",
+   "unit": "global facility GW",
+   "label": "E",
+   "note": "WS2: CoWoS + EMIB wafers for accelerators x GW per wafer",
+   "by_year": {
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      54.3,
+      60.7,
+      67.2
+     ],
+     "flow_p50": 41.4,
+     "ratio_p10_p50_p90": [
+      1.31,
+      1.47,
+      1.62
+     ],
+     "p_sets_us_additions": {
+      "base": 0.0,
+      "weighted_70_30": 0.0
+     }
+    },
+    "2028": {
+     "ceiling_p10_p50_p90": [
+      74.6,
+      82.5,
+      91.1
+     ],
+     "flow_p50": 46.3,
+     "ratio_p10_p50_p90": [
+      1.61,
+      1.78,
+      1.97
+     ]
+    }
+   }
+  },
+  {
+   "id": "hbm",
+   "side": "chips",
+   "name": "HBM memory",
+   "who": "SK hynix, Samsung, Micron",
+   "unit": "global facility GW",
+   "label": "E",
+   "note": "WS3: bits by maker / content per GW; 2027 with part of the 8-high lever, 2028 with 12-high kept",
+   "by_year": {
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      51.3,
+      57.1,
+      63.2
+     ],
+     "flow_p50": 41.4,
+     "ratio_p10_p50_p90": [
+      1.24,
+      1.38,
+      1.53
+     ],
+     "p_sets_us_additions": {
+      "base": 0.001,
+      "weighted_70_30": 0.001
+     }
+    },
+    "2028": {
+     "ceiling_p10_p50_p90": [
+      65.3,
+      74.3,
+      84.1
+     ],
+     "flow_p50": 46.3,
+     "ratio_p10_p50_p90": [
+      1.41,
+      1.6,
+      1.82
+     ]
+    }
+   }
+  },
+  {
+   "id": "substrates",
+   "side": "chips",
+   "name": "ABF substrates, T-glass",
+   "who": "Ibiden, Unimicron, Nittobo",
+   "unit": "global facility GW",
+   "label": "E",
+   "note": "WS4: 2026 output x growth of AI-grade substrate and T-glass supply / change in substrate load per GW",
+   "by_year": {
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      40.1,
+      45.8,
+      52.2
+     ],
+     "flow_p50": 41.4,
+     "ratio_p10_p50_p90": [
+      0.97,
+      1.11,
+      1.26
+     ],
+     "p_sets_us_additions": {
+      "base": 0.184,
+      "weighted_70_30": 0.153
+     },
+     "p_below_flow": 0.606
+    },
+    "2028": {
+     "ceiling_p10_p50_p90": [
+      55.4,
+      65.5,
+      77.5
+     ],
+     "flow_p50": 46.3,
+     "ratio_p10_p50_p90": [
+      1.2,
+      1.41,
+      1.67
+     ],
+     "p_sets_us_additions": {
+      "base": 0.022,
+      "weighted_70_30": 0.021
+     }
+    }
+   }
+  },
+  {
+   "id": "optics",
+   "side": "chips",
+   "name": "Optics (800G-equivalent)",
+   "who": "Innolight, Eoptolink, Coherent, Lumentum",
+   "unit": "global facility GW",
+   "label": "E",
+   "note": "WS5: module forecasts x AI share / ports per GW; side check, not in the min()",
+   "by_year": {
+    "2026": {
+     "ceiling_p10_p50_p90": [
+      29.4,
+      37.0,
+      46.4
+     ],
+     "flow_p50": 29.3,
+     "ratio_p10_p50_p90": [
+      1.0,
+      1.26,
+      1.58
+     ],
+     "p_below_flow": 0.103
+    },
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      51.6,
+      66.8,
+      87.7
+     ],
+     "flow_p50": 41.4,
+     "ratio_p10_p50_p90": [
+      1.25,
+      1.61,
+      2.12
+     ],
+     "p_below_flow": 0.009
+    },
+    "2028": {
+     "ceiling_p10_p50_p90": [
+      89.7,
+      119.6,
+      157.9
+     ],
+     "flow_p50": 46.3,
+     "ratio_p10_p50_p90": [
+      1.94,
+      2.58,
+      3.41
+     ],
+     "p_below_flow": 0.0
+    }
+   }
+  },
+  {
+   "id": "racks",
+   "side": "chips",
+   "name": "Rack assembly (ODM slots)",
+   "who": "Foxconn, Quanta, Wistron",
+   "unit": "global facility GW",
+   "label": "E",
+   "note": "WS6: ODM rack slots vs racks needed; side check, not in the min()",
+   "by_year": {
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      46.7,
+      53.6,
+      61.2
+     ],
+     "flow_p50": 41.4,
+     "ratio_p10_p50_p90": [
+      1.13,
+      1.29,
+      1.48
+     ],
+     "p_below_flow": 0.005
+    },
+    "2028": {
+     "ceiling_p10_p50_p90": [
+      55.3,
+      65.8,
+      77.9
+     ],
+     "flow_p50": 46.3,
+     "ratio_p10_p50_p90": [
+      1.19,
+      1.42,
+      1.68
+     ],
+     "p_below_flow": 0.005
+    }
+   }
+  },
+  {
+   "id": "cooling",
+   "side": "chips",
+   "name": "Liquid cooling (CDUs, cold plates)",
+   "who": "Vertiv, Schneider, CoolIT",
+   "unit": "global liquid-cooled GW",
+   "label": "E",
+   "note": "WS6: a cooling squeeze delays halls (power side), not chip output; flow = liquid-cooled GW needed",
+   "by_year": {
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      34.0,
+      39.3,
+      45.3
+     ],
+     "flow_p50": 35.8,
+     "ratio_p10_p50_p90": [
+      0.95,
+      1.1,
+      1.27
+     ],
+     "p_below_flow": 0.216,
+     "short_gw_p50_p90_if_short": [
+      2.03,
+      5.4
+     ],
+     "us_power_headroom_gw_p50": 4.7
+    }
+   }
+  },
+  {
+   "id": "plans",
+   "side": "chips",
+   "name": "Vendor build plans",
+   "who": "Nvidia, Google, Amazon, AMD",
+   "unit": "global facility GW",
+   "label": "E",
+   "note": "WS2: plans by vendor; 2027 'binds' share = purchases (plan x execution x demand shock) set the level",
+   "by_year": {
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      45.1,
+      50.0,
+      55.5
+     ],
+     "flow_p50": 41.4,
+     "ratio_p10_p50_p90": [
+      1.09,
+      1.21,
+      1.34
+     ],
+     "p_sets_us_additions": {
+      "base": 0.059,
+      "weighted_70_30": 0.049
+     },
+     "after_execution_p10_p50_p90": [
+      42.43,
+      47.19,
+      52.59
+     ]
+    },
+    "2028": {
+     "range_low_high": [
+      76.4,
+      115.9
+     ],
+     "flow_p50": 46.3,
+     "ratio_low_high": [
+      1.65,
+      2.5
+     ]
+    }
+   }
+  },
+  {
+   "id": "money",
+   "side": "chips",
+   "name": "Money (what buyers can pay for)",
+   "who": "Hyperscalers, Oracle, neoclouds, labs; their lenders",
+   "unit": "global facility GW",
+   "label": "E",
+   "note": "WS4c: buyer capex x AI IT share x platform mix / IT price per facility GW, calibrated on 2026",
+   "by_year": {
+    "2026": {
+     "ceiling_p10_p50_p90": [
+      27.7,
+      29.3,
+      31.0
+     ],
+     "flow_p50": 29.3,
+     "ratio_p10_p50_p90": [
+      0.95,
+      1.0,
+      1.06
+     ],
+     "calibrated_to_2026_shipments": true
+    },
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      37.5,
+      43.3,
+      50.0
+     ],
+     "flow_p50": 41.4,
+     "ratio_p10_p50_p90": [
+      0.91,
+      1.05,
+      1.21
+     ],
+     "p_sets_us_additions": {
+      "base": 0.378,
+      "weighted_70_30": 0.315
+     },
+     "p_below_flow": 0.766
+    },
+    "2028": {
+     "ceiling_p10_p50_p90": [
+      37.8,
+      46.3,
+      55.7
+     ],
+     "flow_p50": 46.3,
+     "ratio_p10_p50_p90": [
+      0.82,
+      1.0,
+      1.2
+     ],
+     "p_sets_us_additions": {
+      "base": 0.811,
+      "weighted_70_30": 0.78
+     },
+     "p_below_flow": 0.927
+    }
+   }
+  },
+  {
+   "id": "grid",
+   "side": "power",
+   "name": "Grid connections (utility adds)",
+   "who": "Utilities, ISOs (PJM, ERCOT, MISO, SPP)",
+   "unit": "US facility GW",
+   "label": "E",
+   "note": "Gap model v4.2 grid adds (grid-operator, utility and EIA anchors)",
+   "by_year": {
+    "2026": {
+     "supply_p10_p50_p90": [
+      15.0,
+      17.0,
+      19.5
+     ]
+    },
+    "2027": {
+     "supply_p10_p50_p90": [
+      18.0,
+      25.0,
+      33.0
+     ]
+    },
+    "2028": {
+     "supply_p10_p50_p90": [
+      18.0,
+      27.0,
+      37.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "onsite",
+   "side": "power",
+   "name": "On-site plants (load served)",
+   "who": "GE Vernova, Caterpillar, Bloom, Wartsila",
+   "unit": "US facility GW",
+   "label": "E",
+   "note": "Gap model on-site load (nameplate / 1.5 overbuild); WS7 maker-output and project check",
+   "by_year": {
+    "2026": {
+     "supply_p10_p50_p90": [
+      1.8,
+      2.5,
+      3.4
+     ],
+     "ws7_check_load_p10_p50_p90": [
+      2.1,
+      2.6,
+      3.16
+     ]
+    },
+    "2027": {
+     "supply_p10_p50_p90": [
+      4.6,
+      8.0,
+      12.2
+     ],
+     "ws7_check_load_p10_p50_p90": [
+      5.86,
+      8.11,
+      10.76
+     ]
+    },
+    "2028": {
+     "supply_p10_p50_p90": [
+      8.0,
+      13.9,
+      21.6
+     ],
+     "ws7_check_load_p10_p50_p90": [
+      10.34,
+      14.57,
+      19.46
+     ]
+    }
+   }
+  },
+  {
+   "id": "transformers",
+   "side": "power",
+   "name": "HV transformers and switchgear",
+   "who": "Hitachi Energy, Siemens Energy, GE Vernova, HD Hyundai",
+   "unit": "US facility GW of grid load",
+   "label": "E",
+   "note": "WS8: grid load the data-center share of large-transformer supply can serve; side check (hv_gear_binds case); 2026 taken as observed, P(binds) for 2027-2028 given 2026",
+   "by_year": {
+    "2026": {
+     "ceiling_p10_p50_p90": [
+      20.1,
+      37.5,
+      66.6
+     ],
+     "flow_p50": 17.0,
+     "ratio_p10_p50_p90": [
+      1.18,
+      2.21,
+      3.92
+     ],
+     "p_binds": null,
+     "p_binds_given_2026": null
+    },
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      20.7,
+      39.3,
+      70.6
+     ],
+     "flow_p50": 25.0,
+     "ratio_p10_p50_p90": [
+      0.83,
+      1.57,
+      2.82
+     ],
+     "p_binds": 0.218,
+     "p_binds_given_2026": 0.103
+    },
+    "2028": {
+     "ceiling_p10_p50_p90": [
+      21.4,
+      41.9,
+      76.3
+     ],
+     "flow_p50": 27.0,
+     "ratio_p10_p50_p90": [
+      0.79,
+      1.55,
+      2.83
+     ],
+     "p_binds": 0.237,
+     "p_binds_given_2026": 0.131
+    }
+   }
+  },
+  {
+   "id": "labor",
+   "side": "power",
+   "name": "Electricians",
+   "who": "Contractors (Quanta, MYR, EMCOR, Rosendin)",
+   "unit": "US facility GW of power-on",
+   "label": "E",
+   "note": "WS9: max share of construction electricians / data-center need; side check (labor_binds case)",
+   "by_year": {
+    "2026": {
+     "cap_thousand_fte_p50": 126.0,
+     "need_thousand_fte_p10_p50_p90": [
+      32.7,
+      56.1,
+      91.1
+     ],
+     "ratio_p10_p50_p90": [
+      1.38,
+      2.25,
+      3.85
+     ],
+     "power_on_gw_pool_can_carry_p50": 44.1,
+     "flow_p50": 19.6,
+     "p_binds": null
+    },
+    "2027": {
+     "cap_thousand_fte_p50": 129.8,
+     "need_thousand_fte_p10_p50_p90": [
+      46.6,
+      79.9,
+      130.8
+     ],
+     "ratio_p10_p50_p90": [
+      0.99,
+      1.62,
+      2.79
+     ],
+     "power_on_gw_pool_can_carry_p50": 53.6,
+     "flow_p50": 33.1,
+     "p_binds": 0.133
+    },
+    "2028": {
+     "cap_thousand_fte_p50": 133.8,
+     "need_thousand_fte_p10_p50_p90": [
+      54.5,
+      94.2,
+      154.5
+     ],
+     "ratio_p10_p50_p90": [
+      0.87,
+      1.42,
+      2.46
+     ],
+     "power_on_gw_pool_can_carry_p50": 58.4,
+     "flow_p50": 41.1,
+     "p_binds": 0.199
+    }
+   }
+  }
+ ],
+ "result": {
+  "2026": {
+   "chips_global_p10_p50_p90": [
+    27.7,
+    29.3,
+    31.0
+   ],
+   "us_chips_p10_p50_p90": [
+    20.1,
+    21.7,
+    23.5
+   ],
+   "usable_power_for_ai_p10_p50_p90": [
+    16.1,
+    18.7,
+    21.9
+   ],
+   "power_over_us_chips_p50": 0.86,
+   "p_chips_bind": 0.112,
+   "p_chips_bind_weighted": 0.078,
+   "energized_p10_p50_p90": [
+    16.1,
+    18.7,
+    21.4
+   ],
+   "cum_energized_p10_p50_p90": [
+    16.1,
+    18.7,
+    21.4
+   ],
+   "idle_chips_end_p10_p50_p90": [
+    0.0,
+    3.0,
+    5.8
+   ],
+   "idle_power_end_p10_p50_p90": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "p_idle_power_end": 0.112,
+   "p_idle_power_end_weighted": 0.078,
+   "gov_pace": {
+    "energized_p10_p50_p90": [
+     12.3,
+     14.3,
+     16.7
+    ],
+    "cum_gap_p10_p50_p90": [
+     4.9,
+     7.5,
+     9.8
+    ],
+    "p_idle_power_end": 0.0
+   }
+  },
+  "2027": {
+   "chips_global_p10_p50_p90": [
+    37.0,
+    41.4,
+    45.6
+   ],
+   "us_chips_p10_p50_p90": [
+    24.3,
+    28.1,
+    32.1
+   ],
+   "usable_power_for_ai_p10_p50_p90": [
+    24.2,
+    32.8,
+    43.3
+   ],
+   "power_over_us_chips_p50": 1.17,
+   "p_chips_bind": 0.753,
+   "p_chips_bind_weighted": 0.628,
+   "energized_p10_p50_p90": [
+    23.5,
+    28.8,
+    34.0
+   ],
+   "cum_energized_p10_p50_p90": [
+    40.7,
+    47.8,
+    53.8
+   ],
+   "idle_chips_end_p10_p50_p90": [
+    0.0,
+    0.0,
+    8.8
+   ],
+   "idle_power_end_p10_p50_p90": [
+    0.0,
+    1.8,
+    14.1
+   ],
+   "p_idle_power_end": 0.579,
+   "p_idle_power_end_weighted": 0.434,
+   "gov_pace": {
+    "energized_p10_p50_p90": [
+     18.9,
+     25.6,
+     32.6
+    ],
+    "cum_gap_p10_p50_p90": [
+     0.2,
+     9.9,
+     18.4
+    ],
+    "p_idle_power_end": 0.096
+   }
+  },
+  "2028": {
+   "chips_global_p10_p50_p90": [
+    37.9,
+    46.3,
+    54.8
+   ],
+   "us_chips_p10_p50_p90": [
+    23.1,
+    29.1,
+    36.0
+   ],
+   "usable_power_for_ai_p10_p50_p90": [
+    28.1,
+    39.3,
+    52.9
+   ],
+   "power_over_us_chips_p50": 1.35,
+   "p_chips_bind": 0.866,
+   "p_chips_bind_weighted": 0.832,
+   "energized_p10_p50_p90": [
+    23.2,
+    29.7,
+    37.1
+   ],
+   "cum_energized_p10_p50_p90": [
+    66.7,
+    77.4,
+    88.4
+   ],
+   "idle_chips_end_p10_p50_p90": [
+    0.0,
+    0.0,
+    7.9
+   ],
+   "idle_power_end_p10_p50_p90": [
+    0.0,
+    12.1,
+    35.0
+   ],
+   "p_idle_power_end": 0.773,
+   "p_idle_power_end_weighted": 0.659,
+   "gov_pace": {
+    "energized_p10_p50_p90": [
+     23.8,
+     31.5,
+     39.9
+    ],
+    "cum_gap_p10_p50_p90": [
+     -15.6,
+     4.0,
+     21.2
+    ],
+    "p_idle_power_end": 0.392
+   }
+  }
+ },
+ "who_binds": {
+  "base": {
+   "2026": {
+    "power": 0.888,
+    "money": 0,
+    "substrates": 0,
+    "logic": 0,
+    "chip supply 2026 (count)": 0.112,
+    "purchases, HBM, CoWoS": 0
+   },
+   "2027": {
+    "power": 0.247,
+    "money": 0.378,
+    "substrates": 0.184,
+    "logic": 0.13,
+    "chip supply 2026 (count)": 0,
+    "purchases, HBM, CoWoS": 0.06
+   },
+   "2028": {
+    "power": 0.134,
+    "money": 0.811,
+    "substrates": 0.022,
+    "logic": 0.033,
+    "chip supply 2026 (count)": 0,
+    "purchases, HBM, CoWoS": 0
+   }
+  },
+  "weighted_70_30": {
+   "2026": {
+    "power": 0.922,
+    "money": 0,
+    "substrates": 0,
+    "logic": 0,
+    "chip supply 2026 (count)": 0.078,
+    "purchases, HBM, CoWoS": 0
+   },
+   "2027": {
+    "power": 0.372,
+    "money": 0.315,
+    "substrates": 0.153,
+    "logic": 0.108,
+    "chip supply 2026 (count)": 0,
+    "purchases, HBM, CoWoS": 0.05
+   },
+   "2028": {
+    "power": 0.168,
+    "money": 0.78,
+    "substrates": 0.021,
+    "logic": 0.031,
+    "chip supply 2026 (count)": 0,
+    "purchases, HBM, CoWoS": 0
+   }
+  },
+  "power_at_gov_pace": {
+   "2026": {
+    "power": 1.0,
+    "money": 0,
+    "substrates": 0,
+    "logic": 0,
+    "chip supply 2026 (count)": 0,
+    "purchases, HBM, CoWoS": 0
+   },
+   "2027": {
+    "power": 0.665,
+    "money": 0.168,
+    "substrates": 0.082,
+    "logic": 0.058,
+    "chip supply 2026 (count)": 0,
+    "purchases, HBM, CoWoS": 0.027
+   },
+   "2028": {
+    "power": 0.247,
+    "money": 0.708,
+    "substrates": 0.018,
+    "logic": 0.027,
+    "chip supply 2026 (count)": 0,
+    "purchases, HBM, CoWoS": 0
+   }
+  }
+ },
+ "top_binding_link": {
+  "base": {
+   "2026": "power",
+   "2027": "money",
+   "2028": "money"
+  },
+  "weighted_70_30": {
+   "2026": "power",
+   "2027": "power",
+   "2028": "money"
+  },
+  "power_at_gov_pace": {
+   "2026": "power",
+   "2027": "power",
+   "2028": "money"
+  }
+ }
+}

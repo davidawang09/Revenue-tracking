@@ -272,6 +272,274 @@
   37.83,
   54.83
  ],
+ "binding_by_rank_bin": {
+  "bins": 20,
+  "basis": "share of draws in each 5% rank bin of the chip level (lowest first) where each link sets it",
+  "2027": [
+   {
+    "purchases": 0.0048,
+    "money": 0.8824,
+    "substrates": 0.1048,
+    "logic": 0.008,
+    "hbm": 0.0,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0208,
+    "money": 0.7408,
+    "substrates": 0.2092,
+    "logic": 0.0292,
+    "hbm": 0.0,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.028,
+    "money": 0.7004,
+    "substrates": 0.2256,
+    "logic": 0.046,
+    "hbm": 0.0,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0396,
+    "money": 0.6232,
+    "substrates": 0.2584,
+    "logic": 0.0788,
+    "hbm": 0.0,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0396,
+    "money": 0.596,
+    "substrates": 0.2712,
+    "logic": 0.0932,
+    "hbm": 0.0,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0512,
+    "money": 0.574,
+    "substrates": 0.2748,
+    "logic": 0.1,
+    "hbm": 0.0,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0644,
+    "money": 0.546,
+    "substrates": 0.2644,
+    "logic": 0.1248,
+    "hbm": 0.0004,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0656,
+    "money": 0.532,
+    "substrates": 0.2656,
+    "logic": 0.1368,
+    "hbm": 0.0,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0744,
+    "money": 0.4876,
+    "substrates": 0.2756,
+    "logic": 0.1624,
+    "hbm": 0.0,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0844,
+    "money": 0.474,
+    "substrates": 0.2752,
+    "logic": 0.166,
+    "hbm": 0.0004,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0952,
+    "money": 0.4648,
+    "substrates": 0.264,
+    "logic": 0.176,
+    "hbm": 0.0,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0912,
+    "money": 0.4632,
+    "substrates": 0.2572,
+    "logic": 0.188,
+    "hbm": 0.0004,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0908,
+    "money": 0.4316,
+    "substrates": 0.2544,
+    "logic": 0.2224,
+    "hbm": 0.0008,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.0896,
+    "money": 0.4296,
+    "substrates": 0.2528,
+    "logic": 0.2276,
+    "hbm": 0.0,
+    "cowos": 0.0004
+   },
+   {
+    "purchases": 0.1012,
+    "money": 0.4088,
+    "substrates": 0.2636,
+    "logic": 0.2264,
+    "hbm": 0.0,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.1012,
+    "money": 0.3912,
+    "substrates": 0.2556,
+    "logic": 0.2512,
+    "hbm": 0.0008,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.11,
+    "money": 0.3712,
+    "substrates": 0.246,
+    "logic": 0.2712,
+    "hbm": 0.0016,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.1288,
+    "money": 0.3404,
+    "substrates": 0.2372,
+    "logic": 0.2904,
+    "hbm": 0.0032,
+    "cowos": 0.0
+   },
+   {
+    "purchases": 0.1316,
+    "money": 0.3356,
+    "substrates": 0.2208,
+    "logic": 0.3036,
+    "hbm": 0.0052,
+    "cowos": 0.0032
+   },
+   {
+    "purchases": 0.1372,
+    "money": 0.292,
+    "substrates": 0.2212,
+    "logic": 0.328,
+    "hbm": 0.0184,
+    "cowos": 0.0032
+   }
+  ],
+  "2028": [
+   {
+    "money": 1.0,
+    "logic": 0.0,
+    "substrates": 0.0
+   },
+   {
+    "money": 1.0,
+    "logic": 0.0,
+    "substrates": 0.0
+   },
+   {
+    "money": 0.9992,
+    "logic": 0.0004,
+    "substrates": 0.0004
+   },
+   {
+    "money": 0.9992,
+    "logic": 0.0004,
+    "substrates": 0.0004
+   },
+   {
+    "money": 0.9992,
+    "logic": 0.0004,
+    "substrates": 0.0004
+   },
+   {
+    "money": 0.9952,
+    "logic": 0.0028,
+    "substrates": 0.002
+   },
+   {
+    "money": 0.9944,
+    "logic": 0.002,
+    "substrates": 0.0036
+   },
+   {
+    "money": 0.9908,
+    "logic": 0.0032,
+    "substrates": 0.006
+   },
+   {
+    "money": 0.9804,
+    "logic": 0.0096,
+    "substrates": 0.01
+   },
+   {
+    "money": 0.978,
+    "logic": 0.0104,
+    "substrates": 0.0116
+   },
+   {
+    "money": 0.9712,
+    "logic": 0.0148,
+    "substrates": 0.014
+   },
+   {
+    "money": 0.9612,
+    "logic": 0.0212,
+    "substrates": 0.0176
+   },
+   {
+    "money": 0.9396,
+    "logic": 0.0304,
+    "substrates": 0.03
+   },
+   {
+    "money": 0.9328,
+    "logic": 0.0412,
+    "substrates": 0.026
+   },
+   {
+    "money": 0.914,
+    "logic": 0.0468,
+    "substrates": 0.0392
+   },
+   {
+    "money": 0.8808,
+    "logic": 0.074,
+    "substrates": 0.0452
+   },
+   {
+    "money": 0.8644,
+    "logic": 0.0804,
+    "substrates": 0.0552
+   },
+   {
+    "money": 0.8072,
+    "logic": 0.1264,
+    "substrates": 0.0664
+   },
+   {
+    "money": 0.7696,
+    "logic": 0.136,
+    "substrates": 0.0944
+   },
+   {
+    "money": 0.652,
+    "logic": 0.2184,
+    "substrates": 0.1296
+   }
+  ]
+ },
  "chip28_basis": "lower of the 2028 capacity ceiling and the 2028 money ceiling, per draw (v4.2)",
  "rho_chip27_chip28": 0.517,
  "growth28_p50_p10_p90": [

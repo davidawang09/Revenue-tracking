@@ -50,7 +50,28 @@
     5.8
    ],
    "p_chips_bind": 0.112,
-   "btm_share_of_new": 0.13
+   "btm_share_of_new": 0.13,
+   "energized": [
+    16.1,
+    18.7,
+    21.4
+   ],
+   "cum_energized": [
+    16.1,
+    18.7,
+    21.4
+   ],
+   "idle_chips_end": [
+    0.0,
+    3.0,
+    5.8
+   ],
+   "idle_power_end": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "p_idle_power_end": 0.112
   },
   {
    "year": 2027,
@@ -95,7 +116,28 @@
     8.8
    ],
    "p_chips_bind": 0.753,
-   "btm_share_of_new": 0.24
+   "btm_share_of_new": 0.24,
+   "energized": [
+    23.5,
+    28.8,
+    34.0
+   ],
+   "cum_energized": [
+    40.7,
+    47.8,
+    53.8
+   ],
+   "idle_chips_end": [
+    0.0,
+    0.0,
+    8.8
+   ],
+   "idle_power_end": [
+    0.0,
+    1.8,
+    14.1
+   ],
+   "p_idle_power_end": 0.579
   },
   {
    "year": 2028,
@@ -140,7 +182,28 @@
     7.9
    ],
    "p_chips_bind": 0.866,
-   "btm_share_of_new": 0.34
+   "btm_share_of_new": 0.34,
+   "energized": [
+    23.2,
+    29.7,
+    37.1
+   ],
+   "cum_energized": [
+    66.7,
+    77.4,
+    88.4
+   ],
+   "idle_chips_end": [
+    0.0,
+    0.0,
+    7.9
+   ],
+   "idle_power_end": [
+    0.0,
+    12.1,
+    35.0
+   ],
+   "p_idle_power_end": 0.773
   },
   {
    "year": 2029,
@@ -185,7 +248,28 @@
     5.6
    ],
    "p_chips_bind": 0.874,
-   "btm_share_of_new": 0.37
+   "btm_share_of_new": 0.37,
+   "energized": [
+    20.9,
+    30.1,
+    41.7
+   ],
+   "cum_energized": [
+    89.8,
+    107.5,
+    127.8
+   ],
+   "idle_chips_end": [
+    0.0,
+    0.0,
+    5.6
+   ],
+   "idle_power_end": [
+    0.0,
+    26.1,
+    61.5
+   ],
+   "p_idle_power_end": 0.851
   },
   {
    "year": 2030,
@@ -230,7 +314,28 @@
     3.7
    ],
    "p_chips_bind": 0.86,
-   "btm_share_of_new": 0.38
+   "btm_share_of_new": 0.38,
+   "energized": [
+    19.1,
+    30.9,
+    47.0
+   ],
+   "cum_energized": [
+    110.7,
+    138.6,
+    172.8
+   ],
+   "idle_chips_end": [
+    0.0,
+    0.0,
+    3.7
+   ],
+   "idle_power_end": [
+    0.0,
+    43.2,
+    92.9
+   ],
+   "p_idle_power_end": 0.881
   }
  ],
  "scenarios": {
@@ -257,7 +362,18 @@
      3.0,
      5.8
     ],
-    "p_chips_bind": 0.112
+    "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112
    },
    {
     "year": 2027,
@@ -281,7 +397,18 @@
      -1.8,
      8.8
     ],
-    "p_chips_bind": 0.753
+    "p_chips_bind": 0.753,
+    "energized": [
+     23.5,
+     28.8,
+     34.0
+    ],
+    "idle_power_end": [
+     0.0,
+     1.8,
+     14.1
+    ],
+    "p_idle_power_end": 0.579
    },
    {
     "year": 2028,
@@ -305,7 +432,18 @@
      -3.1,
      17.9
     ],
-    "p_chips_bind": 0.545
+    "p_chips_bind": 0.545,
+    "energized": [
+     27.0,
+     35.6,
+     45.1
+    ],
+    "idle_power_end": [
+     0.0,
+     3.1,
+     26.5
+    ],
+    "p_idle_power_end": 0.572
    },
    {
     "year": 2029,
@@ -329,7 +467,18 @@
      -8.0,
      27.5
     ],
-    "p_chips_bind": 0.633
+    "p_chips_bind": 0.633,
+    "energized": [
+     26.1,
+     37.1,
+     50.6
+    ],
+    "idle_power_end": [
+     0.0,
+     8.0,
+     45.1
+    ],
+    "p_idle_power_end": 0.613
    },
    {
     "year": 2030,
@@ -353,7 +502,18 @@
      -15.7,
      39.7
     ],
-    "p_chips_bind": 0.662
+    "p_chips_bind": 0.662,
+    "energized": [
+     24.6,
+     38.6,
+     56.1
+    ],
+    "idle_power_end": [
+     0.0,
+     15.7,
+     69.2
+    ],
+    "p_idle_power_end": 0.645
    }
   ],
   "texas_freeze": [
@@ -379,7 +539,18 @@
      3.0,
      5.8
     ],
-    "p_chips_bind": 0.112
+    "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112
    },
    {
     "year": 2027,
@@ -403,7 +574,18 @@
      -1.8,
      8.8
     ],
-    "p_chips_bind": 0.753
+    "p_chips_bind": 0.753,
+    "energized": [
+     23.5,
+     28.8,
+     34.0
+    ],
+    "idle_power_end": [
+     0.0,
+     1.8,
+     14.1
+    ],
+    "p_idle_power_end": 0.579
    },
    {
     "year": 2028,
@@ -427,7 +609,18 @@
      -5.6,
      13.0
     ],
-    "p_chips_bind": 0.672
+    "p_chips_bind": 0.672,
+    "energized": [
+     22.0,
+     28.3,
+     35.2
+    ],
+    "idle_power_end": [
+     0.0,
+     5.6,
+     26.6
+    ],
+    "p_idle_power_end": 0.643
    },
    {
     "year": 2029,
@@ -451,7 +644,18 @@
      -23.3,
      8.0
     ],
-    "p_chips_bind": 0.915
+    "p_chips_bind": 0.915,
+    "energized": [
+     21.3,
+     31.2,
+     43.7
+    ],
+    "idle_power_end": [
+     0.0,
+     23.3,
+     58.0
+    ],
+    "p_idle_power_end": 0.828
    },
    {
     "year": 2030,
@@ -475,7 +679,18 @@
      -40.0,
      6.5
     ],
-    "p_chips_bind": 0.857
+    "p_chips_bind": 0.857,
+    "energized": [
+     19.1,
+     30.9,
+     47.0
+    ],
+    "idle_power_end": [
+     0.0,
+     40.0,
+     89.3
+    ],
+    "p_idle_power_end": 0.865
    }
   ],
   "sa_like_power": [
@@ -501,7 +716,18 @@
      3.0,
      5.8
     ],
-    "p_chips_bind": 0.112
+    "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112
    },
    {
     "year": 2027,
@@ -525,7 +751,18 @@
      -12.5,
      -2.2
     ],
-    "p_chips_bind": 0.995
+    "p_chips_bind": 0.995,
+    "energized": [
+     26.0,
+     31.0,
+     36.2
+    ],
+    "idle_power_end": [
+     2.2,
+     12.5,
+     23.6
+    ],
+    "p_idle_power_end": 0.943
    },
    {
     "year": 2028,
@@ -549,7 +786,18 @@
      -55.6,
      -33.3
     ],
-    "p_chips_bind": 1.0
+    "p_chips_bind": 1.0,
+    "energized": [
+     23.1,
+     29.3,
+     36.4
+    ],
+    "idle_power_end": [
+     33.3,
+     55.6,
+     80.2
+    ],
+    "p_idle_power_end": 1.0
    },
    {
     "year": 2029,
@@ -573,7 +821,18 @@
      -97.2,
      -61.7
     ],
-    "p_chips_bind": 0.999
+    "p_chips_bind": 0.999,
+    "energized": [
+     20.7,
+     29.8,
+     42.0
+    ],
+    "idle_power_end": [
+     61.7,
+     97.2,
+     136.5
+    ],
+    "p_idle_power_end": 1.0
    },
    {
     "year": 2030,
@@ -597,7 +856,18 @@
      -142.2,
      -90.5
     ],
-    "p_chips_bind": 0.993
+    "p_chips_bind": 0.993,
+    "energized": [
+     19.0,
+     30.8,
+     48.5
+    ],
+    "idle_power_end": [
+     90.5,
+     142.2,
+     197.2
+    ],
+    "p_idle_power_end": 1.0
    }
   ],
   "gerstner_like_build": [
@@ -623,7 +893,18 @@
      3.0,
      5.8
     ],
-    "p_chips_bind": 0.112
+    "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112
    },
    {
     "year": 2027,
@@ -647,7 +928,18 @@
      7.2,
      15.8
     ],
-    "p_chips_bind": 0.22
+    "p_chips_bind": 0.22,
+    "energized": [
+     17.6,
+     23.7,
+     29.5
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     2.5
+    ],
+    "p_idle_power_end": 0.167
    },
    {
     "year": 2028,
@@ -671,7 +963,18 @@
      -0.3,
      17.3
     ],
-    "p_chips_bind": 0.802
+    "p_chips_bind": 0.802,
+    "energized": [
+     24.0,
+     31.4,
+     39.7
+    ],
+    "idle_power_end": [
+     0.0,
+     0.3,
+     20.2
+    ],
+    "p_idle_power_end": 0.509
    },
    {
     "year": 2029,
@@ -695,7 +998,18 @@
      -15.1,
      14.9
     ],
-    "p_chips_bind": 0.883
+    "p_chips_bind": 0.883,
+    "energized": [
+     21.7,
+     31.8,
+     44.1
+    ],
+    "idle_power_end": [
+     0.0,
+     15.1,
+     48.1
+    ],
+    "p_idle_power_end": 0.738
    },
    {
     "year": 2030,
@@ -719,7 +1033,18 @@
      -32.2,
      13.4
     ],
-    "p_chips_bind": 0.86
+    "p_chips_bind": 0.86,
+    "energized": [
+     19.3,
+     31.4,
+     47.5
+    ],
+    "idle_power_end": [
+     0.0,
+     32.2,
+     80.0
+    ],
+    "p_idle_power_end": 0.818
    }
   ],
   "chips_up": [
@@ -745,7 +1070,18 @@
      3.0,
      5.8
     ],
-    "p_chips_bind": 0.112
+    "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112
    },
    {
     "year": 2027,
@@ -769,7 +1105,18 @@
      -0.1,
      10.5
     ],
-    "p_chips_bind": 0.669
+    "p_chips_bind": 0.669,
+    "energized": [
+     23.9,
+     29.8,
+     35.1
+    ],
+    "idle_power_end": [
+     0.0,
+     0.1,
+     12.5
+    ],
+    "p_idle_power_end": 0.505
    },
    {
     "year": 2028,
@@ -793,7 +1140,18 @@
      -7.7,
      12.9
     ],
-    "p_chips_bind": 0.776
+    "p_chips_bind": 0.776,
+    "energized": [
+     24.4,
+     31.8,
+     40.5
+    ],
+    "idle_power_end": [
+     0.0,
+     7.7,
+     30.9
+    ],
+    "p_idle_power_end": 0.679
    },
    {
     "year": 2029,
@@ -817,7 +1175,18 @@
      -19.0,
      14.7
     ],
-    "p_chips_bind": 0.803
+    "p_chips_bind": 0.803,
+    "energized": [
+     22.3,
+     32.5,
+     45.5
+    ],
+    "idle_power_end": [
+     0.0,
+     19.0,
+     55.1
+    ],
+    "p_idle_power_end": 0.764
    },
    {
     "year": 2030,
@@ -841,7 +1210,18 @@
      -33.3,
      17.8
     ],
-    "p_chips_bind": 0.8
+    "p_chips_bind": 0.8,
+    "energized": [
+     20.4,
+     33.4,
+     50.8
+    ],
+    "idle_power_end": [
+     0.0,
+     33.3,
+     84.7
+    ],
+    "p_idle_power_end": 0.801
    }
   ],
   "chips_at_capacity_2028": [
@@ -867,7 +1247,18 @@
      3.0,
      5.8
     ],
-    "p_chips_bind": 0.112
+    "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112
    },
    {
     "year": 2027,
@@ -891,7 +1282,18 @@
      -0.1,
      10.5
     ],
-    "p_chips_bind": 0.669
+    "p_chips_bind": 0.669,
+    "energized": [
+     23.9,
+     29.8,
+     35.1
+    ],
+    "idle_power_end": [
+     0.0,
+     0.1,
+     12.5
+    ],
+    "p_idle_power_end": 0.505
    },
    {
     "year": 2028,
@@ -915,7 +1317,18 @@
      -2.0,
      18.8
     ],
-    "p_chips_bind": 0.565
+    "p_chips_bind": 0.565,
+    "energized": [
+     27.3,
+     35.5,
+     44.3
+    ],
+    "idle_power_end": [
+     0.0,
+     2.0,
+     25.3
+    ],
+    "p_idle_power_end": 0.546
    },
    {
     "year": 2029,
@@ -939,7 +1352,18 @@
      -7.4,
      26.8
     ],
-    "p_chips_bind": 0.653
+    "p_chips_bind": 0.653,
+    "energized": [
+     26.5,
+     37.1,
+     49.9
+    ],
+    "idle_power_end": [
+     0.0,
+     7.4,
+     44.0
+    ],
+    "p_idle_power_end": 0.607
    },
    {
     "year": 2030,
@@ -963,7 +1387,18 @@
      -15.6,
      37.1
     ],
-    "p_chips_bind": 0.679
+    "p_chips_bind": 0.679,
+    "energized": [
+     24.9,
+     38.4,
+     55.5
+    ],
+    "idle_power_end": [
+     0.0,
+     15.6,
+     67.9
+    ],
+    "p_idle_power_end": 0.65
    }
   ],
   "substrates_deliver": [
@@ -989,7 +1424,18 @@
      3.0,
      5.8
     ],
-    "p_chips_bind": 0.112
+    "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112
    },
    {
     "year": 2027,
@@ -1013,7 +1459,18 @@
      1.2,
      11.8
     ],
-    "p_chips_bind": 0.596
+    "p_chips_bind": 0.596,
+    "energized": [
+     24.1,
+     30.5,
+     36.0
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     11.2
+    ],
+    "p_idle_power_end": 0.447
    },
    {
     "year": 2028,
@@ -1037,7 +1494,18 @@
      0.9,
      21.9
     ],
-    "p_chips_bind": 0.503
+    "p_chips_bind": 0.503,
+    "energized": [
+     27.6,
+     36.3,
+     45.6
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     22.5
+    ],
+    "p_idle_power_end": 0.478
    },
    {
     "year": 2029,
@@ -1061,7 +1529,18 @@
      -2.9,
      32.1
     ],
-    "p_chips_bind": 0.605
+    "p_chips_bind": 0.605,
+    "energized": [
+     27.3,
+     38.1,
+     51.2
+    ],
+    "idle_power_end": [
+     0.0,
+     2.9,
+     39.9
+    ],
+    "p_idle_power_end": 0.541
    },
    {
     "year": 2030,
@@ -1085,7 +1564,18 @@
      -9.4,
      45.0
     ],
-    "p_chips_bind": 0.641
+    "p_chips_bind": 0.641,
+    "energized": [
+     25.9,
+     39.6,
+     56.7
+    ],
+    "idle_power_end": [
+     0.0,
+     9.4,
+     62.5
+    ],
+    "p_idle_power_end": 0.59
    }
   ],
   "supply_delivers": [
@@ -1111,7 +1601,18 @@
      3.0,
      5.8
     ],
-    "p_chips_bind": 0.112
+    "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112
    },
    {
     "year": 2027,
@@ -1135,7 +1636,18 @@
      3.9,
      14.7
     ],
-    "p_chips_bind": 0.446
+    "p_chips_bind": 0.446,
+    "energized": [
+     24.2,
+     31.6,
+     37.9
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     8.5
+    ],
+    "p_idle_power_end": 0.334
    },
    {
     "year": 2028,
@@ -1159,7 +1671,18 @@
      11.3,
      33.2
     ],
-    "p_chips_bind": 0.248
+    "p_chips_bind": 0.248,
+    "energized": [
+     28.2,
+     38.9,
+     50.2
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     12.6
+    ],
+    "p_idle_power_end": 0.266
    },
    {
     "year": 2029,
@@ -1183,7 +1706,18 @@
      15.4,
      53.1
     ],
-    "p_chips_bind": 0.39
+    "p_chips_bind": 0.39,
+    "energized": [
+     29.8,
+     41.5,
+     55.6
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     23.2
+    ],
+    "p_idle_power_end": 0.301
    },
    {
     "year": 2030,
@@ -1207,7 +1741,18 @@
      16.9,
      77.5
     ],
-    "p_chips_bind": 0.467
+    "p_chips_bind": 0.467,
+    "energized": [
+     29.8,
+     43.8,
+     61.0
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     39.6
+    ],
+    "p_idle_power_end": 0.352
    }
   ],
   "v3_chip_inputs": [
@@ -1233,7 +1778,18 @@
      2.0,
      5.8
     ],
-    "p_chips_bind": 0.239
+    "p_chips_bind": 0.239,
+    "energized": [
+     15.9,
+     18.4,
+     21.2
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     1.6
+    ],
+    "p_idle_power_end": 0.239
    },
    {
     "year": 2027,
@@ -1257,7 +1813,18 @@
      -0.6,
      11.0
     ],
-    "p_chips_bind": 0.641
+    "p_chips_bind": 0.641,
+    "energized": [
+     23.1,
+     29.2,
+     36.5
+    ],
+    "idle_power_end": [
+     0.0,
+     0.6,
+     13.2
+    ],
+    "p_idle_power_end": 0.527
    },
    {
     "year": 2028,
@@ -1281,7 +1848,18 @@
      -10.5,
      12.3
     ],
-    "p_chips_bind": 0.825
+    "p_chips_bind": 0.825,
+    "energized": [
+     21.5,
+     29.8,
+     40.4
+    ],
+    "idle_power_end": [
+     0.0,
+     10.5,
+     34.2
+    ],
+    "p_idle_power_end": 0.721
    },
    {
     "year": 2029,
@@ -1305,7 +1883,18 @@
      -24.0,
      13.4
     ],
-    "p_chips_bind": 0.834
+    "p_chips_bind": 0.834,
+    "energized": [
+     19.4,
+     30.2,
+     44.8
+    ],
+    "idle_power_end": [
+     0.0,
+     24.0,
+     61.3
+    ],
+    "p_idle_power_end": 0.798
    },
    {
     "year": 2030,
@@ -1329,7 +1918,18 @@
      -40.7,
      15.7
     ],
-    "p_chips_bind": 0.827
+    "p_chips_bind": 0.827,
+    "energized": [
+     17.9,
+     31.0,
+     49.8
+    ],
+    "idle_power_end": [
+     0.0,
+     40.7,
+     93.5
+    ],
+    "p_idle_power_end": 0.829
    }
   ],
   "no_money_cap": [
@@ -1355,7 +1955,18 @@
      3.0,
      5.8
     ],
-    "p_chips_bind": 0.112
+    "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112
    },
    {
     "year": 2027,
@@ -1379,7 +1990,18 @@
      -0.3,
      10.2
     ],
-    "p_chips_bind": 0.681
+    "p_chips_bind": 0.681,
+    "energized": [
+     23.9,
+     29.7,
+     34.9
+    ],
+    "idle_power_end": [
+     0.0,
+     0.3,
+     12.7
+    ],
+    "p_idle_power_end": 0.515
    },
    {
     "year": 2028,
@@ -1403,7 +2025,18 @@
      -10.9,
      9.5
     ],
-    "p_chips_bind": 0.862
+    "p_chips_bind": 0.862,
+    "energized": [
+     22.6,
+     29.7,
+     38.2
+    ],
+    "idle_power_end": [
+     0.0,
+     10.9,
+     33.8
+    ],
+    "p_idle_power_end": 0.746
    },
    {
     "year": 2029,
@@ -1427,7 +2060,18 @@
      -25.1,
      7.7
     ],
-    "p_chips_bind": 0.867
+    "p_chips_bind": 0.867,
+    "energized": [
+     20.1,
+     29.9,
+     42.6
+    ],
+    "idle_power_end": [
+     0.0,
+     25.1,
+     60.8
+    ],
+    "p_idle_power_end": 0.835
    },
    {
     "year": 2030,
@@ -1451,7 +2095,18 @@
      -42.4,
      6.7
     ],
-    "p_chips_bind": 0.855
+    "p_chips_bind": 0.855,
+    "energized": [
+     18.4,
+     30.6,
+     47.7
+    ],
+    "idle_power_end": [
+     0.0,
+     42.4,
+     92.9
+    ],
+    "p_idle_power_end": 0.867
    }
   ],
   "ercot_pause_mid2027": [
@@ -1477,7 +2132,18 @@
      5.2,
      7.8
     ],
-    "p_chips_bind": 0.013
+    "p_chips_bind": 0.013,
+    "energized": [
+     14.2,
+     16.6,
+     19.3
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p_idle_power_end": 0.013
    },
    {
     "year": 2027,
@@ -1501,7 +2167,18 @@
      3.2,
      12.9
     ],
-    "p_chips_bind": 0.617
+    "p_chips_bind": 0.617,
+    "energized": [
+     22.1,
+     28.6,
+     34.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "p_idle_power_end": 0.35
    },
    {
     "year": 2028,
@@ -1525,7 +2202,18 @@
      -9.8,
      10.1
     ],
-    "p_chips_bind": 0.909
+    "p_chips_bind": 0.909,
+    "energized": [
+     24.2,
+     31.4,
+     39.9
+    ],
+    "idle_power_end": [
+     0.0,
+     9.8,
+     32.6
+    ],
+    "p_idle_power_end": 0.728
    },
    {
     "year": 2029,
@@ -1549,7 +2237,18 @@
      -23.5,
      8.1
     ],
-    "p_chips_bind": 0.87
+    "p_chips_bind": 0.87,
+    "energized": [
+     21.0,
+     30.3,
+     41.8
+    ],
+    "idle_power_end": [
+     0.0,
+     23.5,
+     58.7
+    ],
+    "p_idle_power_end": 0.826
    },
    {
     "year": 2030,
@@ -1573,7 +2272,18 @@
      -40.6,
      6.2
     ],
-    "p_chips_bind": 0.86
+    "p_chips_bind": 0.86,
+    "energized": [
+     19.2,
+     31.0,
+     47.1
+    ],
+    "idle_power_end": [
+     0.0,
+     40.6,
+     90.2
+    ],
+    "p_idle_power_end": 0.866
    }
   ],
   "power_at_gov_pace": [
@@ -1599,7 +2309,18 @@
      7.5,
      9.8
     ],
-    "p_chips_bind": 0.0
+    "p_chips_bind": 0.0,
+    "energized": [
+     12.3,
+     14.3,
+     16.7
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p_idle_power_end": 0.0
    },
    {
     "year": 2027,
@@ -1623,7 +2344,18 @@
      9.9,
      18.4
     ],
-    "p_chips_bind": 0.335
+    "p_chips_bind": 0.335,
+    "energized": [
+     18.9,
+     25.6,
+     32.6
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p_idle_power_end": 0.096
    },
    {
     "year": 2028,
@@ -1647,7 +2379,18 @@
      4.0,
      21.2
     ],
-    "p_chips_bind": 0.753
+    "p_chips_bind": 0.753,
+    "energized": [
+     23.8,
+     31.5,
+     39.9
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     15.6
+    ],
+    "p_idle_power_end": 0.392
    },
    {
     "year": 2029,
@@ -1671,7 +2414,18 @@
      -6.4,
      22.5
     ],
-    "p_chips_bind": 0.812
+    "p_chips_bind": 0.812,
+    "energized": [
+     21.9,
+     31.6,
+     43.0
+    ],
+    "idle_power_end": [
+     0.0,
+     6.4,
+     37.9
+    ],
+    "p_idle_power_end": 0.609
    },
    {
     "year": 2030,
@@ -1695,7 +2449,18 @@
      -19.3,
      24.7
     ],
-    "p_chips_bind": 0.804
+    "p_chips_bind": 0.804,
+    "energized": [
+     19.6,
+     31.6,
+     46.6
+    ],
+    "idle_power_end": [
+     0.0,
+     19.3,
+     64.7
+    ],
+    "p_idle_power_end": 0.715
    }
   ],
   "onsite_ws7": [
@@ -1722,6 +2487,17 @@
      5.8
     ],
     "p_chips_bind": 0.11,
+    "energized": [
+     16.2,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.1
+    ],
+    "p_idle_power_end": 0.11,
     "btm_load": [
      2.1,
      2.6,
@@ -1756,6 +2532,17 @@
      8.2
     ],
     "p_chips_bind": 0.767,
+    "energized": [
+     23.9,
+     28.9,
+     34.0
+    ],
+    "idle_power_end": [
+     0.0,
+     1.8,
+     13.5
+    ],
+    "p_idle_power_end": 0.586,
     "btm_load": [
      5.9,
      8.1,
@@ -1790,6 +2577,17 @@
      6.3
     ],
     "p_chips_bind": 0.895,
+    "energized": [
+     23.5,
+     29.9,
+     37.2
+    ],
+    "idle_power_end": [
+     0.0,
+     12.5,
+     33.7
+    ],
+    "p_idle_power_end": 0.798,
     "btm_load": [
      10.3,
      14.5,
@@ -1824,6 +2622,17 @@
      4.3
     ],
     "p_chips_bind": 0.872,
+    "energized": [
+     20.8,
+     30.0,
+     41.5
+    ],
+    "idle_power_end": [
+     0.0,
+     26.5,
+     60.4
+    ],
+    "p_idle_power_end": 0.864,
     "btm_load": [
      9.3,
      17.2,
@@ -1858,6 +2667,17 @@
      2.6
     ],
     "p_chips_bind": 0.86,
+    "energized": [
+     19.1,
+     30.8,
+     47.0
+    ],
+    "idle_power_end": [
+     0.0,
+     43.6,
+     92.1
+    ],
+    "p_idle_power_end": 0.887,
     "btm_load": [
      10.0,
      19.7,
@@ -1894,6 +2714,17 @@
      5.8
     ],
     "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112,
     "btm_load": [
      1.8,
      2.5,
@@ -1928,6 +2759,17 @@
      12.7
     ],
     "p_chips_bind": 0.505,
+    "energized": [
+     20.5,
+     26.8,
+     32.2
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     8.5
+    ],
+    "p_idle_power_end": 0.368,
     "btm_load": [
      2.0,
      3.9,
@@ -1962,6 +2804,17 @@
      18.0
     ],
     "p_chips_bind": 0.636,
+    "energized": [
+     21.6,
+     28.3,
+     35.7
+    ],
+    "idle_power_end": [
+     0.0,
+     0.2,
+     20.8
+    ],
+    "p_idle_power_end": 0.505,
     "btm_load": [
      3.3,
      6.6,
@@ -1996,6 +2849,17 @@
      14.6
     ],
     "p_chips_bind": 0.892,
+    "energized": [
+     21.7,
+     32.0,
+     44.7
+    ],
+    "idle_power_end": [
+     0.0,
+     15.8,
+     49.1
+    ],
+    "p_idle_power_end": 0.743,
     "btm_load": [
      9.3,
      17.2,
@@ -2030,6 +2894,17 @@
      13.0
     ],
     "p_chips_bind": 0.86,
+    "energized": [
+     19.3,
+     31.4,
+     47.6
+    ],
+    "idle_power_end": [
+     0.0,
+     32.9,
+     80.9
+    ],
+    "p_idle_power_end": 0.821,
     "btm_load": [
      10.0,
      19.7,
@@ -2066,6 +2941,17 @@
      5.8
     ],
     "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112,
     "grid": [
      15.0,
      17.0,
@@ -2095,6 +2981,17 @@
      9.3
     ],
     "p_chips_bind": 0.723,
+    "energized": [
+     23.2,
+     28.6,
+     33.8
+    ],
+    "idle_power_end": [
+     0.0,
+     1.1,
+     13.2
+    ],
+    "p_idle_power_end": 0.549,
     "grid": [
      17.6,
      24.4,
@@ -2124,6 +3021,17 @@
      10.3
     ],
     "p_chips_bind": 0.812,
+    "energized": [
+     22.9,
+     29.4,
+     36.6
+    ],
+    "idle_power_end": [
+     0.0,
+     9.0,
+     31.1
+    ],
+    "p_idle_power_end": 0.718,
     "grid": [
      16.5,
      24.7,
@@ -2153,6 +3061,17 @@
      7.8
     ],
     "p_chips_bind": 0.879,
+    "energized": [
+     21.0,
+     30.4,
+     42.1
+    ],
+    "idle_power_end": [
+     0.0,
+     23.5,
+     58.2
+    ],
+    "p_idle_power_end": 0.829,
     "grid": [
      19.0,
      29.1,
@@ -2182,6 +3101,17 @@
      6.0
     ],
     "p_chips_bind": 0.86,
+    "energized": [
+     19.1,
+     31.0,
+     47.1
+    ],
+    "idle_power_end": [
+     0.0,
+     40.6,
+     89.8
+    ],
+    "p_idle_power_end": 0.868,
     "grid": [
      20.0,
      31.1,
@@ -2213,6 +3143,17 @@
      5.8
     ],
     "p_chips_bind": 0.112,
+    "energized": [
+     16.1,
+     18.7,
+     21.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.2
+    ],
+    "p_idle_power_end": 0.112,
     "total_on": [
      17.4,
      19.6,
@@ -2242,6 +3183,17 @@
      10.1
     ],
     "p_chips_bind": 0.677,
+    "energized": [
+     22.7,
+     28.2,
+     33.5
+    ],
+    "idle_power_end": [
+     0.0,
+     0.1,
+     11.9
+    ],
+    "p_idle_power_end": 0.505,
     "total_on": [
      23.9,
      31.6,
@@ -2271,6 +3223,17 @@
      12.2
     ],
     "p_chips_bind": 0.771,
+    "energized": [
+     22.7,
+     29.2,
+     36.4
+    ],
+    "idle_power_end": [
+     0.0,
+     6.7,
+     28.1
+    ],
+    "p_idle_power_end": 0.667,
     "total_on": [
      27.1,
      37.3,
@@ -2300,6 +3263,17 @@
      10.8
     ],
     "p_chips_bind": 0.862,
+    "energized": [
+     21.1,
+     30.5,
+     42.1
+    ],
+    "idle_power_end": [
+     0.0,
+     19.9,
+     53.7
+    ],
+    "p_idle_power_end": 0.794,
     "total_on": [
      32.1,
      45.1,
@@ -2329,6 +3303,17 @@
      8.9
     ],
     "p_chips_bind": 0.863,
+    "energized": [
+     19.2,
+     31.1,
+     47.3
+    ],
+    "idle_power_end": [
+     0.0,
+     37.2,
+     85.7
+    ],
+    "p_idle_power_end": 0.85,
     "total_on": [
      35.5,
      51.1,
@@ -2356,6 +3341,88 @@
  "weights": {
   "base": 0.7,
   "power_at_gov_pace": 0.3
+ },
+ "who_binds": {
+  "basis": "share of draws where each link sets that year's US AI additions (flow); chip links joined by rank from model/results/chip_inputs_v4.json binding_by_rank_bin",
+  "base": [
+   {
+    "year": 2026,
+    "power": 0.888,
+    "chips_2026_supply": 0.112
+   },
+   {
+    "year": 2027,
+    "power": 0.247,
+    "purchases": 0.059,
+    "money": 0.378,
+    "substrates": 0.184,
+    "logic": 0.13,
+    "hbm": 0.001,
+    "cowos": 0.0
+   },
+   {
+    "year": 2028,
+    "power": 0.134,
+    "money": 0.811,
+    "logic": 0.033,
+    "substrates": 0.022
+   }
+  ],
+  "power_at_gov_pace": [
+   {
+    "year": 2026,
+    "power": 1.0,
+    "chips_2026_supply": 0.0
+   },
+   {
+    "year": 2027,
+    "power": 0.665,
+    "purchases": 0.026,
+    "money": 0.168,
+    "substrates": 0.082,
+    "logic": 0.058,
+    "hbm": 0.001,
+    "cowos": 0.0
+   },
+   {
+    "year": 2028,
+    "power": 0.247,
+    "money": 0.708,
+    "logic": 0.027,
+    "substrates": 0.018
+   }
+  ],
+  "weighted": [
+   {
+    "year": 2026,
+    "power": 0.922,
+    "chips_2026_supply": 0.078
+   },
+   {
+    "year": 2027,
+    "power": 0.372,
+    "purchases": 0.049,
+    "money": 0.315,
+    "substrates": 0.153,
+    "logic": 0.108,
+    "hbm": 0.001,
+    "cowos": 0.0
+   },
+   {
+    "year": 2028,
+    "power": 0.168,
+    "money": 0.78,
+    "logic": 0.031,
+    "substrates": 0.021
+   }
+  ]
+ },
+ "idle_power_end_weighted": {
+  "2026": 0.078,
+  "2027": 0.434,
+  "2028": 0.659,
+  "2029": 0.778,
+  "2030": 0.831
  },
  "chip_inputs": {
   "source": "model/results/chip_inputs_v4.json",
