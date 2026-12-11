@@ -37,8 +37,8 @@ the work to continue after usage caps reset.
 | 3b | Model v4: fold WS2-4 into the chip path; update main-tab numbers | main tab | done 2026-12-11: 2026 29.3 GW (P chips 11%), 2027 44.1 (39-49; P 66%), 2028 46.1 (P 85%); capacity cases re-anchored (chips_at_capacity_2028 on substrates, +2.2 GW in 2028; substrates_deliver +7.6); main tab text, 4 charts and a 2026-12-10 change section updated |
 | 4 | Substrates and T-glass by maker | m3xvjp5kpc2.314 | done 2026-12-11: 2027 ceiling 45.8 GW (40-52), sets the level in 55% of runs; T-glass the tighter part; sensitivity 41-46 GW, no case reaches the 50 GW plan; 2028 ceiling ~65 GW; doc section and chart in |
 | 4b | N3 front-end wafers: AI share of N3 (SemiAnalysis: 86% in 2027), dies per wafer, GW ceiling | new block | done 2026-12-11: 2027 logic ceiling 46.1 GW (42-51), co-binds with substrates (45.8); below the 50 GW plan in 85% of runs; 2028 ~62 GW, below substrates; model v4.1: 2027 chips 43.1, P chips 69%; chips_at_capacity_2028 now -1.7 GW (57%); doc section and main-tab v4.1 updates in (2026-12-11) |
-| 4c | Dollar ceiling: 2027-2028 capex by buyer / IT cost per GW (HBM and substrate prices included) | new block | done 2026-12-11 (scripts): 2027 money ceiling 43.3 GW (37.5-50.0), at par with the physical 43.8, lower in 53% of runs; 2028 46.3 vs capacity 59.6 (lower in 93%); buyers fund $576B of Nvidia revenue vs the ~$693B FY28 guide (P 93%); capex cases; doc section pending |
-| 4d | Model v4.2: money ceiling inside the chip and gap models | main tab | done 2026-12-11 (scripts): 2027 chips 41.4 (37.0-45.6), money sets the level in 50% of runs; 2028 46.3; US gap 2027 -4.7 (P chips 75%, weighted 63%), 2028 -10.1 (87%); new case no_money_cap; doc updates pending |
+| 4c | Dollar ceiling: 2027-2028 capex by buyer / IT cost per GW (HBM and substrate prices included) | new block | done 2026-12-11 (scripts): 2027 money ceiling 43.3 GW (37.5-50.0), at par with the physical 43.8, lower in 53% of runs; 2028 46.3 vs capacity 59.6 (lower in 93%); buyers fund $576B of Nvidia revenue vs the ~$693B FY28 guide (P 93%); capex cases; doc section, chart and main-tab text in (2026-12-11) |
+| 4d | Model v4.2: money ceiling inside the chip and gap models | main tab | done 2026-12-11 (scripts): 2027 chips 41.4 (37.0-45.6), money sets the level in 50% of runs; 2028 46.3; US gap 2027 -4.7 (P chips 75%, weighted 63%), 2028 -10.1 (87%); new case no_money_cap; main tab, 4 charts, signposts (new 2026-12-11 table) and sources updated (2026-12-11) |
 | 5 | Optics and networking: transceivers per GPU, lasers, switch chips | m3xvjp5kpc2.315 | open |
 | 6 | Racks: ODM output (Foxconn, Quanta, Wistron, Wiwynn), liquid cooling | m3xvjp5kpc2.316 | open |
 | 7 | Gas turbines, engines and fuel cells by maker | m3xvjp5kpc2.317 | open |
@@ -56,10 +56,14 @@ range), and fold changed inputs into a model v4.
   the HBM4 rate, so its ASIC dollar figures are too high (ASIC IT cost rise from
   HBM price about 9%, not 21.5%; extra 2027 spend from HBM price about $55B, not
   $81B). Its GB and GW ceilings are right. The doc's WS3 section needs a note.
-- Nvidia CEO change: Jensen Huang resigned as CEO and director; CFO Colette
-  Kress is interim CEO; Harvey C. Jones is the first chair (8-K, announced
-  2026-11-12; shares -13% that day). SEC refused our plain fetch (403), so the
-  doc cites TechCrunch and the 8-K title as indexed [F, secondary].
+- Nvidia CEO: Jensen Huang resigned as CEO and director on 2026-11-11 (8-K,
+  announced 2026-11-12; shares -13% that day; CFO Colette Kress interim; Harvey
+  C. Jones named first chair). The board reinstated him as President, CEO and
+  director on 2026-11-23; an 8-K of 2026-12-09 cut his salary to $1 through
+  FY28. Congressional scrutiny over chips that reached China (classified House
+  Intelligence interview 2026-12-10). Sources are search results only (SEC 403;
+  nvidianews, techcrunch and yahoo hosts not reachable) [F, secondary]. Leave
+  personal-life reports out of the doc.
 
 - api.census.gov is allowed but now needs an API key in a `key` query
   parameter, which the network-secret form cannot add. We use the keyless FT-900

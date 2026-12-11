@@ -383,6 +383,7 @@ out = {
     "blended_price_per_gw_b": {y: pct(blended[y]) for y in YEARS},
     "ai_it_spend_b": {y: {"raw": pct(R["spend"][y], 0), "calibrated": pct(R["spend"][y] * k, 0)} for y in YEARS},
     "ai_it_spend_by_buyer_p50_b": {y: {b: round(float(np.median(R["spend_b"][(b, y)])), 1) for b in names} for y in YEARS},
+    "ai_it_spend_by_buyer_calibrated_p50_b": {y: {b: round(float(np.median(k * R["spend_b"][(b, y)])), 1) for b in names} for y in YEARS},
     "money_gw": {y: pct(R["money"][y]) for y in YEARS},
     "money_gw_by_platform": {y: {p: pct(k * R["gw_p"][(p, y)]) for p in ("nvidia", "custom", "amd")} for y in YEARS},
     "money_gw_by_buyer_p50": {y: {b: round(float(np.median(k * R["gw_b"][(b, y)])), 2) for b in names} for y in YEARS},

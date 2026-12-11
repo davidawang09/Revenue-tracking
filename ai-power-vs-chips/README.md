@@ -281,10 +281,11 @@ substrates and N3 both deliver.
 `model/chip_inputs_v4.py` now caps 2027 chips at the lowest of purchases, HBM,
 CoWoS, substrates, N3/N2 logic and money (WS4c), and 2028 chips at the lower of
 2028 capacity and 2028 money, per draw. The two money ceilings are joint
-(rank correlation 0.66) and linked to purchases (0.3). The v3 demand shock (10%
+(Gaussian-copula correlation 0.66, from the rank correlation) and linked to
+purchases (0.3). The v3 demand shock (10%
 chance of -10%) is off: the money ceiling now carries demand-side risk.
 `model/gap_model_v4.py` draws 2028 global chips from that triple, linked to
-2027 (rank correlation 0.52), not as 2027 x growth. The v4.1 outputs are kept
+2027 (Gaussian-copula correlation 0.52), not as 2027 x growth. The v4.1 outputs are kept
 in `model/results/chip_inputs_v4_1.json` and `model/results/gap_results_v4_1.json`.
 
 | Year | Global chips, GW (v4.1 → v4.2) | US chips, GW | Gap, GW | P(chips bind) | Weighted (30% government pace) |

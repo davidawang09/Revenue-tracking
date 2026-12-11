@@ -225,6 +225,47 @@
    "China (US chips)": 9.6
   }
  },
+ "ai_it_spend_by_buyer_calibrated_p50_b": {
+  "2026": {
+   "Alphabet": 96.8,
+   "Amazon": 96.4,
+   "Microsoft": 83.4,
+   "Meta": 75.3,
+   "Oracle": 57.0,
+   "Neoclouds": 83.9,
+   "SpaceX/xAI": 36.8,
+   "Anthropic (direct)": 20.2,
+   "OpenAI (direct)": 10.3,
+   "Sovereign, enterprise, other": 64.6,
+   "China (US chips)": 6.1
+  },
+  "2027": {
+   "Alphabet": 165.9,
+   "Amazon": 143.4,
+   "Microsoft": 121.2,
+   "Meta": 113.9,
+   "Oracle": 69.8,
+   "Neoclouds": 128.0,
+   "SpaceX/xAI": 100.3,
+   "Anthropic (direct)": 44.5,
+   "OpenAI (direct)": 33.4,
+   "Sovereign, enterprise, other": 95.5,
+   "China (US chips)": 8.9
+  },
+  "2028": {
+   "Alphabet": 174.0,
+   "Amazon": 149.9,
+   "Microsoft": 136.5,
+   "Meta": 120.0,
+   "Oracle": 69.8,
+   "Neoclouds": 136.4,
+   "SpaceX/xAI": 110.4,
+   "Anthropic (direct)": 73.7,
+   "OpenAI (direct)": 39.9,
+   "Sovereign, enterprise, other": 108.7,
+   "China (US chips)": 10.3
+  }
+ },
  "money_gw": {
   "2026": [
    27.7,
