@@ -208,6 +208,53 @@ WS4c uses a 75/25 HBM3E/HBM4 blend (about $23.5/GB): +$1.05B per GW
 from HBM price is about 9%, not 21.5%, and the extra 2027 spend from HBM price
 is about $55B, not $81B [E]. WS3's GB and GW ceilings do not change.
 
+## What the optics check adds (2026-12-11)
+
+Supply-chain workstream 5. Can optical modules and lasers serve the chips that
+the other limits let through? Per draw: chips (model v4.2) x 800G-equivalent
+port-ends per facility GW (product mix from WS2; ports per accelerator; copper
+AEC and CPO netted; spares) = need; 800G+ module forecasts x AI share, less
+Chinese AI demand = supply; supply / intensity = the GW optics can serve. Unit:
+one 800G module = 1, one 1.6T = 2, one 3.2T = 4. Inputs with sources in
+`supply/optics/inputs/optics_inputs.json`; model `supply/optics/build_optics.py`
+(50,000 draws, seed 20261214); output `supply/optics/out/optics_balance.json`.
+
+| Result | 2026 | 2027 | 2028 |
+|---|---|---|---|
+| Chips, GW (v4.2) | 29.3 | 41.4 | 46.3 |
+| Need per facility GW, M 800G-eq | 1.86 (1.57-2.16) | 2.01 (1.72-2.33) | 2.17 (1.84-2.55) |
+| Need, M 800G-eq | 54.4 (45.7-63.8) | 83.0 (69.0-98.9) | 99.8 (77.4-126.9) |
+| Module supply, M 800G-eq | 86.5 (74.6-100.0) | 166.5 (138.8-207.1) | 313.1 (250.0-389.7) |
+| Supply for our chips (AI share, less China) | 68.6 (57.6-81.0) | 133.8 (108.7-169.8) | 259.4 (202.9-326.6) |
+| GW optics can serve | 37.0 (29.4-46.4) | 66.8 (51.6-87.7) | 119.6 (89.7-157.9) |
+| P(optics below chips) | 10.3% | 0.9% | 0% |
+
+Ports per accelerator (800G-eq, P50): B300 6.0, Rubin NVL72 10.1, Rubin Ultra
+12.3, TPU 8 3.3, Trainium 3 1.1, Trainium 4 1.9, MI450 8.3, other custom 3.5.
+Need per GW by product (M, P50): B300 2.30, Rubin 2.53, Rubin Ultra 2.30, TPU 8t
+1.59, TPU 8i 1.76, Trainium 3 0.81, Trainium 4 0.83, MI450 1.96.
+
+Cases (median GW optics can serve; P below chips), 2026 / 2027 / 2028: ports at
+the top with no AEC or CPO 26.5 (77%) / 45.5 (30%) / 78.4 (1%); no AEC or CPO
+35.5 (15%) / 61.5 (3%) / 106.2 (0%); module supply at the bottom of forecasts
+26.7 (74%) / 46.2 (22%) / 73.8 (1%). At the 50 GW 2027 vendor plan, need is
+100.8M 800G-eq and supply is below it in 8.6% of runs.
+
+Lasers, 2027: 215M 200G lanes (176-261); at a 45% EML share, 96M EMLs (73-125)
+against 116M of supply (99-135): short in 21% of runs at our chips and 51% at
+the plan. Supply allows an EML share of 0.54 (0.42-0.69); the other lanes go to
+silicon photonics, which needs about 43M CW lasers against about 296M.
+
+US ban on Chinese modules (case): 2027 US chips need 56.4M 800G-eq against
+54.3M of non-Chinese supply; optics binds in 55% of runs, about 0.8 GW of US
+chips without optics at the median (P90 7.8 GW); no effect in 2028.
+
+Counts and dollars: about 63M modules (52-75) and 0.31M 102.4T-equivalent
+switch chips in 2027; module forecasts of 100-144M are 1.6-2.3x our need.
+Optics spend for our chips $27.8B in 2026 (TrendForce: $26B AI transceiver
+market), $40.8B in 2027, $42.6B in 2028; about $0.95-1.0B per facility GW, 4%
+of the IT price per GW. The model does not change: optics is not a cap in v4.2.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -377,6 +424,9 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `supply/money/build_money.py` | Workstream 4c (Monte Carlo): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated to 2026 shipments; physical comparison, Nvidia guide check, funding split, tornado, waterfall, capex cases |
 | `supply/money/inputs/money_inputs.json` | Capex by buyer 2026-2028, AI-IT shares, platform mix, prices per GW (Nvidia revenue per GW, custom and AMD cost build-up), each with its source and label |
 | `supply/money/out/money_balance.json` | Output of the money script; `for_chip_model` goes into the 'money' block of `model/inputs/chip_inputs_v4.json` |
+| `supply/optics/build_optics.py` | Workstream 5 (Monte Carlo): 800G-eq optical port-ends per facility GW by product (AEC and CPO netted, spares), need vs module supply, GW optics can serve, 2027 plan check, 200G EML and CW lasers, dollars, cases (ports at top, no substitution, supply at bottom, US ban on Chinese modules), module and switch-chip counts |
+| `supply/optics/inputs/optics_inputs.json` | Ports per accelerator, product GW mix, AEC/CPO shares, module forecasts by source, AI share, Chinese AI demand, prices, laser supply, ban-case shares, each with its source and label |
+| `supply/optics/out/optics_balance.json` | Output of the optics script |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
 
 ## How to run
@@ -416,6 +466,8 @@ python3 -I supply/money/build_money.py supply/money/inputs/money_inputs.json mod
 # Model v4.2: chip inputs from workstreams 2-4c (substrate, logic and money ceilings inside), then the gap model
 python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json
 python3 -I model/gap_model_v4.py
+# Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
+python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json
 # Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
 python3 -I supply/substrates/run_sensitivity.py
 python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json

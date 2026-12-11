@@ -1,0 +1,444 @@
+{
+  "draws": 50000,
+  "seed": 20261214,
+  "unit": "800G-equivalent optical port-ends, millions (one 800G pluggable = 1, one 1.6T = 2, one 3.2T = 4); facility GW as in the model (chip TDP x 1.9)",
+  "chip_file": "model/results/chip_inputs_v4.json (v4.2; triples are [p50, p10, p90])",
+  "us_share_of_global_chips_p50": {
+    "2026": 0.741,
+    "2027": 0.679,
+    "2028": 0.629,
+    "_basis": "model/results/gap_results_v4.json v4.2 medians: US chips 21.7 / 28.1 / 29.1 over global 29.3 / 41.4 / 46.3"
+  },
+  "plan_2027_facility_gw_p10_p50_p90": [
+    45.99,
+    50.07,
+    54.58
+  ],
+  "products": {
+    "_basis": "[E] ports per accelerator = all optical port-ends it needs in back-end scale-out, front-end and storage networks, before copper/AEC and CPO substitution; kW = facility kW per unit from WS2 (supply/accelerators/out/plan_2027.json). Back-end rule: per-GPU scale-out bandwidth x (2 port-ends per switch tier: NIC + leaf-down + leaf-up + spine-down = 4 for two tiers, 6 for three). SemiAnalysis: an 18k-GPU GB300 two-tier cluster needs 18,432 800G DR4 + 27,648 1.6T DR8 = 4 per GPU; a 200k GB300 three-tier cluster spends 17 MW of 435 MW on transceivers (~6 per GPU at 16-28 W each); Vera Rubin NVL72 has two 800G cages per GPU (1.6T), HGX Rubin NVL8 one 800G per GPU. NADDOD: GB300 4 and Rubin 5 transceivers per GPU in two tiers (2 x 800G NIC side + 3 x 1.6T switch side = 8 port-ends). TrendForce: >6M 800G+ modules for ~4M TPUs in 2026 (1.5 per TPU, ICI over OCS).",
+    "blackwell_2026": {
+      "vendor": "Nvidia",
+      "ports": [
+        4.0,
+        5.5,
+        7.0
+      ],
+      "kw": 2.71,
+      "aec": true,
+      "cpo": true,
+      "note": "GB200 (400-800G), GB300/B300 (800G) mix; 2026 kW from WS2 calibration (6.51M units, 17.63 GW)"
+    },
+    "b300": {
+      "vendor": "Nvidia",
+      "ports": [
+        4.5,
+        6.0,
+        7.5
+      ],
+      "kw": 2.61,
+      "aec": true,
+      "cpo": true
+    },
+    "r200": {
+      "vendor": "Nvidia",
+      "ports": [
+        7.5,
+        10.0,
+        13.0
+      ],
+      "kw": 4.0,
+      "aec": true,
+      "cpo": true,
+      "note": "NVL72 1.6T per GPU (8 two-tier, 12 three-tier) + front-end/storage ~1; HGX at 800G pulls the mean down"
+    },
+    "vr300": {
+      "vendor": "Nvidia",
+      "ports": [
+        9.0,
+        12.0,
+        16.0
+      ],
+      "kw": 5.33,
+      "aec": true,
+      "cpo": true
+    },
+    "tpu_2026": {
+      "vendor": "Google",
+      "ports": [
+        1.5,
+        2.5,
+        4.0
+      ],
+      "kw": 1.76,
+      "aec": false,
+      "cpo": false,
+      "note": "ICI over OCS ~1.5 modules per TPU (TrendForce) + DCN; 2026 kW from WS2 (3.21M units, 5.65 GW)"
+    },
+    "tpu8t": {
+      "vendor": "Google",
+      "ports": [
+        2.0,
+        3.0,
+        5.0
+      ],
+      "kw": 2.05,
+      "aec": false,
+      "cpo": false,
+      "note": "1.6T OCS modules from TPU 8"
+    },
+    "tpu8i": {
+      "vendor": "Google",
+      "ports": [
+        2.0,
+        3.0,
+        5.0
+      ],
+      "kw": 1.86,
+      "aec": false,
+      "cpo": false
+    },
+    "tpu7": {
+      "vendor": "Google",
+      "ports": [
+        1.5,
+        2.5,
+        4.0
+      ],
+      "kw": 1.8,
+      "aec": false,
+      "cpo": false
+    },
+    "trn_2026": {
+      "vendor": "Amazon",
+      "ports": [
+        0.6,
+        1.0,
+        1.8
+      ],
+      "kw": 1.12,
+      "aec": false,
+      "cpo": false,
+      "note": "EFA 200-400G per chip, AEC-heavy (already netted); 2026 kW from WS2 (1.81M units, 2.02 GW)"
+    },
+    "trn3": {
+      "vendor": "Amazon",
+      "ports": [
+        0.6,
+        1.0,
+        1.8
+      ],
+      "kw": 1.37,
+      "aec": false,
+      "cpo": false
+    },
+    "trn4": {
+      "vendor": "Amazon",
+      "ports": [
+        1.0,
+        1.8,
+        3.0
+      ],
+      "kw": 2.29,
+      "aec": false,
+      "cpo": false
+    },
+    "amd_2026": {
+      "vendor": "AMD",
+      "ports": [
+        2.5,
+        4.0,
+        5.5
+      ],
+      "kw": 2.78,
+      "aec": true,
+      "cpo": false,
+      "note": "MI300/MI355 at 400G per GPU; 2026 kW from WS2 (0.64M units, 1.78 GW)"
+    },
+    "mi355": {
+      "vendor": "AMD",
+      "ports": [
+        2.5,
+        4.0,
+        5.5
+      ],
+      "kw": 2.62,
+      "aec": true,
+      "cpo": false
+    },
+    "mi450": {
+      "vendor": "AMD",
+      "ports": [
+        5.0,
+        8.0,
+        12.0
+      ],
+      "kw": 4.22,
+      "aec": true,
+      "cpo": false,
+      "note": "Helios with 800G Vulcano NICs; wide range"
+    },
+    "other_2026": {
+      "vendor": "Other ASICs",
+      "ports": [
+        2.0,
+        3.5,
+        5.0
+      ],
+      "kw": 1.7,
+      "aec": true,
+      "cpo": false
+    },
+    "mtia": {
+      "vendor": "Other ASICs",
+      "ports": [
+        2.0,
+        3.5,
+        5.0
+      ],
+      "kw": 2.7,
+      "aec": true,
+      "cpo": false
+    },
+    "maia": {
+      "vendor": "Other ASICs",
+      "ports": [
+        2.0,
+        3.5,
+        5.0
+      ],
+      "kw": 1.71,
+      "aec": true,
+      "cpo": false
+    },
+    "openai_xpu": {
+      "vendor": "Other ASICs",
+      "ports": [
+        2.0,
+        3.5,
+        5.0
+      ],
+      "kw": 1.86,
+      "aec": true,
+      "cpo": false
+    }
+  },
+  "gw_mix": {
+    "_basis": "share of facility GW by product. 2026 and 2027 from WS2 (base_2026 by vendor; plan_2027 by product, p50). 2028 [E]: Rubin and Rubin Ultra take most Nvidia GW, TPU 8 and Trainium 4 the ASIC GW; vendor shares as in the 2027 plan.",
+    "2026": {
+      "blackwell_2026": 17.63,
+      "tpu_2026": 5.65,
+      "trn_2026": 2.02,
+      "amd_2026": 1.78,
+      "other_2026": 0.85
+    },
+    "2027": {
+      "b300": 7.21,
+      "r200": 18.75,
+      "vr300": 2.24,
+      "tpu8t": 4.65,
+      "tpu8i": 3.75,
+      "tpu7": 1.35,
+      "trn3": 3.57,
+      "trn4": 1.12,
+      "mi355": 0.55,
+      "mi450": 3.08,
+      "mtia": 1.81,
+      "maia": 0.72,
+      "openai_xpu": 1.08
+    },
+    "2028": {
+      "b300": 1.5,
+      "r200": 17.0,
+      "vr300": 10.0,
+      "tpu8t": 5.5,
+      "tpu8i": 4.5,
+      "trn3": 1.0,
+      "trn4": 3.7,
+      "mi450": 4.0,
+      "mtia": 1.8,
+      "maia": 0.8,
+      "openai_xpu": 1.0
+    }
+  },
+  "port_growth_2028": [
+    1.0,
+    1.1,
+    1.25
+  ],
+  "port_growth_2028_note": "[E] more scale-out bandwidth per accelerator in 2028 (CX-9 at 1.6T across more SKUs, 3.2T on some Rubin Ultra systems), on top of the product mix",
+  "network_factor_rho": 0.6,
+  "network_factor_note": "[E] products' port counts share a common factor (tiers, front-end upgrades) via a Gaussian copula",
+  "aec_link_share": {
+    "2026": [
+      0.05,
+      0.12,
+      0.2
+    ],
+    "2027": [
+      0.1,
+      0.2,
+      0.35
+    ],
+    "2028": [
+      0.1,
+      0.25,
+      0.4
+    ]
+  },
+  "aec_port_fraction": [
+    0.3,
+    0.35,
+    0.45
+  ],
+  "aec_note": "[E] share of NIC-to-ToR links that use copper or AECs instead of optics, for products flagged aec; those links are about a third of a unit's port-ends (NIC + leaf-down). SemiAnalysis: Meta uses 1.6T AECs NIC-to-ToR from 2H26; xAI 1.6T AECs at NIC-to-ToR and switch layers for VR200.",
+  "cpo_switch_share": {
+    "2026": [
+      0.0,
+      0.01,
+      0.03
+    ],
+    "2027": [
+      0.01,
+      0.04,
+      0.1
+    ],
+    "2028": [
+      0.04,
+      0.1,
+      0.22
+    ]
+  },
+  "cpo_port_fraction": [
+    0.4,
+    0.5,
+    0.55
+  ],
+  "cpo_note": "[E] share of switch-side ports on co-packaged optics (no pluggable module; lasers in external light sources). SemiAnalysis: the non-CPO SN6600 'will be more common'; no rapid CPO adoption at hyperscalers near term. Lumentum >$5B NPO/CPO commitments and Coherent's CPO order point to 2027-2028 ramps.",
+  "spares": [
+    1.03,
+    1.06,
+    1.12
+  ],
+  "supply_800geq_m": {
+    "2026": [
+      65,
+      85,
+      111
+    ],
+    "2027": [
+      120,
+      150,
+      240
+    ],
+    "2028": [
+      200,
+      300,
+      450
+    ],
+    "_basis": "[F, secondary] module forecasts converted to 800G-eq. 2026: TrendForce ~63M 800G+ modules (Dec 2025), CMBI 49M 800G + 22M 1.6T (= 93), Goldman Jul-2026 34.2M + 25.5M (= 85), Goldman Sep-2026 45M + 33M (= 111), Cignal 1.6T >10M. 2027: ToAlpha 800G+ 100-144M units with 1.6T shipments 40-50M (supply-limited), Asia Tech Research DSPs 800G ~60M + 1.6T 40-45M (= 140-150), Goldman Jul-2026 45.0M + 45.7M (= 136), Goldman Sep-2026 49M + 71M + 23M 3.2T (= 283, cut to 240 as the top). 2028: Goldman Sep-2026 171M units incl. 68M 3.2T (~450); Nomura laser chips 3.2x 2026 (~300-420)."
+  },
+  "ai_share_of_supply": [
+    0.8,
+    0.88,
+    0.94
+  ],
+  "ai_share_note": "[E] AI share of 800G+ module shipments; the rest is general cloud, DCI and telecom. TrendForce: 800G+ is 60% of all transceiver units by 2026, driven by AI.",
+  "china_ai_demand_800geq_m": {
+    "2026": [
+      3,
+      6,
+      12
+    ],
+    "2027": [
+      5,
+      10,
+      20
+    ],
+    "2028": [
+      6,
+      12,
+      25
+    ],
+    "_note": "[E] Chinese accelerators (Huawei Ascend CloudMatrix uses optics for scale-up, ~18 x 400G per chip) and Chinese CSP clusters, outside our non-China chip count; taken out of AI supply before it serves our chips"
+  },
+  "prices_usd_per_800geq": {
+    "2026": [
+      420,
+      500,
+      620
+    ],
+    "2027": [
+      400,
+      480,
+      600
+    ],
+    "2028": [
+      330,
+      420,
+      540
+    ],
+    "_note": "[E] blended module price per 800G-eq: generic 1.6T DR8 about $1,000 (SemiAnalysis, = $500 per 800G-eq), 800G DR4 lower, Nvidia LinkX at a premium; prices fall per bit as 1.6T and 3.2T ramp"
+  },
+  "trendforce_ai_optics_market_b": {
+    "2025": 16.5,
+    "2026": 26.0
+  },
+  "goldman_optics_market_b": {
+    "2026": 68,
+    "2027": 131,
+    "2028": 148
+  },
+  "lasers": {
+    "_basis": "[F, secondary] Nomura (via FourWeekMBA): 2026 shipments 50M 200G EMLs, 192M 100G EMLs, 67M VCSELs, 171M CW lasers; 2028 1,542M laser chips (3.2x 2026), 200G EMLs 271M. TrendForce (2026-06-03): EML + CW-DFB monthly capacity ~50.7M in 2026 (double 2025); EML top three (Lumentum, Broadcom, Mitsubishi) ~72%; CW-DFB top four (Broadcom, Sumitomo, Coherent, LandMark/LuxNet) ~74%. Lumentum: >50% more EML units y/y by the Dec-2026 quarter; 200G >= half of its EML volume by mid-2027; demand above supply by >30%. Coherent: internal InP capacity doubled y/y in the Sep-2026 quarter, to more than double again by end-2027.",
+    "eml200_supply_m": {
+      "2026": 50,
+      "2027": [
+        85,
+        115,
+        150
+      ],
+      "2028": 271
+    },
+    "cw_supply_m": {
+      "2026": 171,
+      "2027": [
+        220,
+        290,
+        380
+      ]
+    },
+    "lanes_200g_per_800geq": 4,
+    "eml_share_of_200g_lanes_2027": [
+      0.3,
+      0.45,
+      0.6
+    ],
+    "cw_per_200g_lane_siph": [
+      0.25,
+      0.35,
+      0.5
+    ],
+    "share_of_2027_800geq_on_200g_lanes": [
+      0.55,
+      0.65,
+      0.75
+    ],
+    "_lanes_note": "[E] 1.6T DR8 = 8 x 200G lanes, 800G DR4 = 4 x 200G lanes (both 4 lanes per 800G-eq); an EML drives one lane, a CW laser in silicon photonics feeds 2-4 lanes"
+  },
+  "ban_case": {
+    "non_chinese_share_of_supply": {
+      "2027": [
+        0.3,
+        0.37,
+        0.45
+      ],
+      "2028": [
+        0.4,
+        0.5,
+        0.6
+      ]
+    },
+    "_note": "[F, secondary] Counterpoint: Chinese makers ship nearly two-thirds of data-center transceiver units; Innolight ~27%, Coherent ~17%; Innolight + Eoptolink >60% of 800G+ (LightCounting). FCC drafted a ban on new Chinese transceiver models (Reuters, Aug 2026); its final equipment-authorization rule did not cover transceivers (SCMP). [E] In the case, US sites can use only non-Chinese modules; non-US buyers take Chinese output."
+  },
+  "_industry_structure": "[F] Marvell agreed on 2026-11-02 to buy Lumentum in an all-stock deal (enterprise value $115B, 4.5 Marvell shares per Lumentum share; close expected 1H 2028, outside date 2027-11-01 with extensions to 2028-08-01); Nvidia's $2B Lumentum stake converts into Marvell shares (Tom's Hardware, 2026-11-05). [F] InP substrates: Sumitomo Electric + AXT almost 80%, JX Advanced Metals ~10%; AXT makes most in China under export licenses (granted Jun and Aug 2025); China ~69% of refined indium in 2025 (USGS MCS 2026, via Tom's Hardware, 2026-11-26). Lumentum: five InP fabs ship >30% below demand (Jul 2026), supply +50% Dec-quarter to Dec-quarter, fifth fab (Greensboro NC) ramps ~2028; Coherent: 6-inch InP gives >4x the devices of 3-inch at <half the cost, internal capacity doubled by the Jun-2026 quarter and more than doubles again by end-2027; LightCounting (Apr 2026): demand ~30% above supply, shortage gone by end-2026 (Tom's Hardware, 2026-07-31). Not used in the draws; context for the laser block."
+}
