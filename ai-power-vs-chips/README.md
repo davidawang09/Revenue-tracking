@@ -217,12 +217,12 @@ Chip cases (US gap p50, GW, and P(chips bind); 2027 / 2028):
 |---|---|---|---|---|
 | Base | — | −3.5 (69%) | −10.5 (87%) | −11.3 |
 | `chips_up` | buyers take all that supply allows in 2027 (43.7 GW); 2028 growth 1.15 | −3.1 (67%) | −7.4 (78%) | −7.7 |
-| `chips_at_capacity_2028` | as `chips_up` in 2027; 2028 at the lower of the substrate and logic ceilings (59.6 GW, 52-67) | −3.1 (67%) | −1.7 (56%) | −2.0 |
+| `chips_at_capacity_2028` | as `chips_up` in 2027; 2028 at the lower of the substrate and logic ceilings (59.6 GW, 52-67) | −3.1 (67%) | −1.7 (57%) | −2.0 |
 | `substrates_deliver` | substrates stop binding, N3 logic still caps: 2027 45.7 GW; 2028 at the logic ceiling (62 GW) | −1.7 (60%) | −0.1 (50%) | +0.9 |
 | `supply_delivers` | upper bound (the v4.0 `substrates_deliver`): no substrate or logic cap; 2027 49.7 GW; 2028 at the HBM 12-high ceiling (74.3 GW) | +1.0 (45%) | +7.6 (25%) | +11.3 |
 
 So if buyers fund all that supply can make, 2028 is now a coin flip (−1.7 GW,
-chips short in 56% of runs), not +2.2 GW. Power binds clearly in 2028 only if
+chips short in 57% of runs), not +2.2 GW. Power binds clearly in 2028 only if
 substrates and N3 both deliver.
 
 ## Files

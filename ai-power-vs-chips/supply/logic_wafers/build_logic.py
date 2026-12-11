@@ -306,6 +306,8 @@ out = {
         "n3_need_total_trackers_k_p10_p50_p90": pct(need3, 0),
         "n3_need_calibrated_k_p10_p50_p90": pct(need3 * k_cal, 0),
         "n2_need_trackers_k_p10_p50_p90": pct(need2, 0),
+        "n3_need_model_k_p10_p50_p90": pct(need3_eff, 0),
+        "n3_need_model_over_trackers_p10_p50_p90": pct(need3_eff / need3),
         "ai_n3_starts_in_window_k_p10_p50_p90": pct(win3[2027], 0),
         "die_bank_from_2026_k_p10_p50_p90": pct(bank26, 0),
         "ai_n3_supply_k_p10_p50_p90": pct(sup3_27, 0),
