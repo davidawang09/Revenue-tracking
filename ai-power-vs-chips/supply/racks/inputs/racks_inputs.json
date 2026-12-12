@@ -11,10 +11,10 @@
   "_basis": "model v4.2 medians: US chips 21.7 / 28.1 / 29.1 over global 29.3 / 41.4 / 46.3"
  },
  "us_power_headroom_gw_p50": {
-  "2026": -3.0,
-  "2027": 4.7,
-  "2028": 10.1,
-  "_basis": "model v4.2: US AI-usable power minus US chips (18.7-21.7, 32.8-28.1, 39.3-29.1). Negative = power binds."
+  "2026": -8.2,
+  "2027": 1.0,
+  "2028": 9.4,
+  "_basis": "model v4.3 (2026-12-12, grid from WS11): median of US AI-usable power minus US chips (13.5-21.7, 29.1-28.1, 38.5-29.1). Negative = power binds. v4.2 had -3.0 / 4.7 / 10.1."
  },
  "products": {
   "_basis": "kw = facility kW per package (WS2). rs = share of the product's GW that ships in rack-scale form (NVL72-class for Nvidia, Helios for MI450); the rest ships as 8-way servers (HGX/MGX, MI355 nodes) or as the vendor's own racks (ASICs). per_rack = packages per rack. liq = liquid-cooled share of the non-rack-scale part (rack-scale is all liquid). pool: nv = the Nvidia rack-scale ODM pool tested here; other = ODM pools we do not cap (I). slots = ODM integration slots one rack uses, in GB300-rack equivalents (see odm).",

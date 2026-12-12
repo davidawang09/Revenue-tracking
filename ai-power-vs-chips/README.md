@@ -561,6 +561,56 @@ chip model, the gap model and the WS1-WS9 outputs (no new draws) and writes
   `p_idle_power_end` per year. Outputs only: every earlier number in both
   results files is unchanged (checked key by key).
 
+## What the grid check adds (2026-12-12)
+
+Supply-chain workstream 11. The question: how many facility GW of data centers
+on grid power start to run each year, 2026-2028? Model v4.2 used 17 / 25 / 27 GW
+(p50), well above the record (BNEF: about 10 GW in one year). Script
+`supply/grid/build_grid.py` (Monte Carlo, 200,000 draws, seed 20261219) reads
+`supply/grid/inputs/grid_inputs.json`, the EIA-861M state table, the government
+ledger, the WS1 arrivals and the v4.2 results, and writes
+`supply/grid/out/grid_balance.json`.
+
+| Year | Lens | GW, P10 / P50 / P90 | v4.2 P50 |
+|---|---|---|---|
+| 2026 | EIA-861M meters (A1) | 8.6 / 11.4 / 15.1 | |
+| 2026 | PJM data-center peaks, scaled by PJM's share of US adds (A2) | 9.3 / 12.7 / 17.1 | |
+| 2026 | Region sum (A3) | 9.3 / 12.0 / 15.3 | |
+| 2026 | **Result: equal mix of A1-A3** | **9.1 / 12.0 / 15.9** | 17 |
+| 2027 | **Result: region sum** (A2 check 19.7) | **14.8 / 20.3 / 27.4** | 25 |
+| 2028 | **Result: region sum** (A2 check 25.0) | **17.9 / 25.2 / 34.6** | 27 |
+
+- 2026 is 29% below v4.2, and the v4.2 median (17 GW) is above the WS11 P90.
+  WS11 is below the v4.2 P10 in 85% of runs for 2026, 31% for 2027 and 11% for
+  2028.
+- Meters [F]: EIA-861M commercial load rose 7.0 GW in the 12 months to
+  September 2026. Less the non-data-center trend (0.6 GW) and the summer heat
+  (0.7), plus data centers on industrial rates (0.5), over load per GW in the
+  first year (0.67), that reads about 9 GW for 2025; grown at the PJM, Southern
+  and ERCOT pace it gives about 11 GW for 2026 [E].
+- PJM [F]: data-center July peaks rose from 2.0 GW (2019) to 8.2 GW (2025). Our
+  2026 is 11.3 GW from utility actuals (Dominion, NOVEC, AEP, ComEd, PSEG, PPL),
+  then 15.6 / 21.3 / 26.8 GW for 2027-2029 from utility filings with haircuts
+  [E]. Peak per GW of new capacity 0.75 (0.65-0.85). PJM's 2023 forecast was
+  22-31% low; its 2025 forecast is about 10% high for 2026 against our estimate.
+- By region (P50; 2026 / 2027 / 2028): PJM 4.9 / 6.7 / 7.5; ERCOT 1.6 / 3.8 / 4.8;
+  SERC 1.7 / 2.8 / 3.5; MISO 1.3 / 3.0 / 4.0; WECC 1.3 / 2.2 / 2.8; SPP 0.9 / 1.4
+  / 1.8; NY/NE 0.1 / 0.2 / 0.3. PJM's share of the sum falls from 41% to 30% as
+  ERCOT and MISO grow. ERCOT is low in 2026 because it paused energization of
+  new large data-center and crypto loads from August [F].
+- Cross-checks, not in the result: the EIA STEO implies about 7 GW for 2026;
+  BNEF's record is about 10 GW in one year; Sightline expects about 12 GW in 2026
+  (6-8 GW if 30-50% slips); SemiAnalysis's 21 / 43 GW (2026 / 2027) and
+  Gerstner's 25 GW (2027) count all power sources, on-site included.
+- 2026 check: chips that land in the US (WS1 20.3 GW; model 21.7) against power
+  switched on (grid 12.0 + on-site load 2.5 = 14.5 GW). At October's arrival
+  rate (29.7 GW a year), 2-3 months from delivery to switch-on hold 5-7 GW of
+  chips in the pipeline, so most of the 2026 gap is the normal pipeline [I].
+- What would move it: EIA-861M. Weather-adjusted meter growth above about
+  10 GW a year into mid-2027 points to 15 GW or more of 2026 hookups; below
+  about 6 GW a year points to about 9 GW. About 8 GW a year fits the 12 GW base.
+  ERCOT's large-load queue sets the 2027 Texas pace.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -677,6 +727,64 @@ is about 1.2 GW deeper in 2027 and about the same in 2028. The capacity cases
 show what happens if buyers fund more than their p50 budgets: each needs
 2027-2028 capex near the top of every range (see the capex cases above).
 
+## Model v4.3: grid power from WS11 (2026-12-12)
+
+`model/gap_model_v4.py` now takes grid power for 2026-2028 from WS11
+(`supply/grid/out/grid_balance.json`, `gap_model_cases.grid_ws11`); 2029-2030
+and the chip side are unchanged. The v4.2 outputs are kept in
+`model/results/gap_results_v4_2.json`, and `vs_v4_2` in the results holds the
+deltas.
+
+| Year | Grid, GW (v4.2 → v4.3) | Power ready, GW | AI-usable power, GW | US chips, GW | Gap, GW | P(chips bind) | Weighted (30% government pace) |
+|---|---|---|---|---|---|---|---|
+| 2026 | 17.0 → 12.0 (9.1-15.9) | 19.6 → 14.6 | 18.7 → 13.5 | 21.7 | +3.0 → +8.2 | 11% → 1% | 8% → 1% |
+| 2027 | 25.0 → 20.3 (14.8-27.4) | 33.1 → 28.5 | 32.8 → 29.1 | 28.1 | −4.7 → −1.0 | 75% → 57% | 63% → 50% |
+| 2028 | 27.0 → 25.2 (17.9-34.6) | 41.1 → 39.6 | 39.3 → 38.5 | 29.1 | −10.1 → −9.4 | 87% → 86% | 83% → 83% |
+| 2029 | 29.1 → 29.1 | 46.5 → 46.5 | 43.9 → 44.2 | 29.8 | −13.8 → −14.0 | 87% → 88% | 86% → 86% |
+| 2030 | 31.1 → 31.1 | 51.1 → 51.1 | 48.2 → 48.2 | 30.8 | −16.8 → −16.8 | 86% → 86% | 84% → 84% |
+
+- With carry-over (base medians): energized 18.7 → 13.5, 28.8 → 28.6 and
+  29.7 → 32.1 GW. Chips waiting at year end 3.0 → 8.2, 0 → 7.0 and 0 → 0 GW
+  (5-7 GW of the 2026 figure is the install pipeline). Idle power at the end of
+  2028 12.1 → 2.6 GW (P10-P90 0-24.5).
+- Who binds (70/30 view): 2026 power 92% → 99%; 2027 power 37% → 50%, money 32%
+  → 25%, substrates 15% → 12%, N3 logic 11% → 9%, purchases 5% → 4%; 2028 money
+  78% and power 17%, as before.
+- Cases keep their own meaning: `power_at_gov_pace` keeps its v4.2 GW (12.75 /
+  17.5 / 21.6 / 24.65 / 26.35 P50), so it is now a little above the base in 2026
+  and about 14% below it in 2027-2028. `ercot_pause_mid2027` now cuts only 2027
+  (2026 is in the base): half of WS11's ERCOT 2027 median (1.9 GW) moves from
+  2027 to 2028 (grid × 0.906, then × 1.075). `gerstner_like_build` sets 2027
+  power-on to 25 GW (× 0.876). WS8 and WS9 were re-run on the v4.3 path
+  (P(binds) in 2027 or 2028: transformers 17% → 19%, electricians 22% → 23%),
+  then the gap model again; the base does not depend on them.
+- Power capex 2026-2028 [E]: about $525B ($450-605B) against $555B in v4.2. The
+  grid part falls from about $360B to $330B; on-site stays about $195B.
+
+| Case | What changes | 2027 | 2028 | Cumulative to end-2028 |
+|---|---|---|---|---|
+| Base (v4.3) | — | −1.0 (57%) | −9.4 (86%) | −2.6 |
+| `power_at_gov_pace` | grid at its v4.2 government-pace GW | +2.5 (34%) | −5.8 (75%) | +4.0 |
+| `gerstner_like_build` | 25 GW switched on in 2027 | +2.9 (30%) | −5.9 (77%) | +4.9 |
+| `ercot_pause_mid2027` | 1.9 GW of Texas grid adds slip from 2027 to 2028 | +1.1 (43%) | −11.9 (91%) | −3.0 |
+| `texas_freeze` | power × 0.85 in 2028, × 1.05 in 2029 | −1.0 (57%) | −3.1 (65%) | +3.8 |
+| `onsite_tracker_pace` | on-site at the tracker pace (WS7) | +3.7 (26%) | −2.2 (61%) | +9.4 |
+| `onsite_ws7` | on-site from WS7 maker output | −1.1 (57%) | −9.9 (90%) | −3.1 |
+| `hv_gear_binds` | transformers bind (WS8) | −0.7 (55%) | −6.4 (78%) | +0.7 |
+| `labor_binds` | electricians bind (WS9) | −0.6 (54%) | −4.1 (70%) | +3.2 |
+| `no_money_cap` | v4.1 chips without the money cap | +0.4 (48%) | −9.6 (86%) | −1.4 |
+| `chips_up` | buyers take all that supply allows in 2027 | +0.6 (46%) | −6.7 (77%) | +1.7 |
+| `chips_at_capacity_2028` | as `chips_up`; 2028 at the substrate and logic ceilings | +0.6 (46%) | −1.0 (54%) | +7.4 |
+| `substrates_deliver` | no substrate cap; N3 logic still caps | +1.9 (38%) | +0.6 (48%) | +10.3 |
+| `supply_delivers` | no substrate or logic cap | +4.7 (24%) | +8.2 (22%) | +20.7 |
+| `sa_like_power` | SemiAnalysis-like power path (own GW, unchanged) | −15.4 (>99%) | −43.0 (100%) | −55.6 |
+
+Cells: US gap P50 in GW (positive: power binds) and P(chips bind).
+
+So the grid check moves the 2026 call to "power binds" (99% of runs), makes
+2027 a coin flip, and leaves 2028-2030 where they were: chips (money) bind in
+86-88% of runs.
+
 ## Files
 
 | Path | What it is |
@@ -684,10 +792,10 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.2 (2026-12-11; v4.1 and v4.0 earlier): v3 power side; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, and (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
+| `model/gap_model_v4.py` | Version 4.3 (2026-12-12; v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, and (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
 | `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money; (WS0) `binding_by_rank_bin`, the link that sets the chip level by 5% rank bin |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
-| `model/results/` | Model outputs (JSON) |
+| `model/results/` | Model outputs (JSON); `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
 | `sites/fetch_epoch.sh` | Downloads Epoch AI's data-center data (CC BY 4.0) |
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group |
@@ -753,6 +861,9 @@ show what happens if buyers fund more than their p50 budgets: each needs
 | `supply/trackers/inputs/trackers_inputs.json` | The 13 trackers: name, chart row, how often, source URL, release dates with labels (F, F2, E), the lines toward power or chips binding, and what each feeds |
 | `supply/trackers/out/trackers.json` | Output of the tracker script: chart rows, the 33-release calendar (2026-12-11 to 2027-03-12) and the tracker values |
 | `supply/trackers/out/trackers_table.md` | Output of the tracker script: the tracker table in the doc |
+| `supply/grid/build_grid.py` | Workstream 11 (Monte Carlo): grid-connected data-center facility GW that starts to run each year, 2026-2028. 2026 = an equal mix of EIA-861M meters, PJM data-center peaks scaled by PJM's share, and a region sum; 2027-2028 = the region sum. Cross-checks (STEO, BNEF, Sightline, SemiAnalysis, Gerstner), the 2026 chips-vs-power check, and the grid path for gap model v4.3 |
+| `supply/grid/inputs/grid_inputs.json` | Meter adjustments, PJM data-center peaks (actuals, forecast vintages, 2026 utility parts, 2027-2029 increments, peak per GW, PJM share), region ranges (ERCOT, MISO, SERC, SPP, WECC, NY/NE) with their basis, and tracker anchors, each with its source and label |
+| `supply/grid/out/grid_balance.json` | Output of the grid script; `gap_model_cases.grid_ws11` is the grid path in `model/gap_model_v4.py` (v4.3) |
 | `supply/binding_map/build_binding_map.py` | Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws |
 | `supply/binding_map/out/binding_map.json` | Output of the binding-map script: the chain (links, owners, ceilings, ratios, binding shares), results by year and the who-binds shares (base, 70/30, government pace) |
 | `supply/binding_map/out/binding_map_table.md` | Output of the binding-map script: the link table by year |
@@ -805,6 +916,10 @@ python3 -I supply/transformers/build_transformers.py supply/transformers/inputs/
 # the WS7 output and the site list, and feeds the gap model's labor_binds case; EIA-861M comes from gov/fetch_gov.sh
 python3 -I supply/labor/extract_state_customers.py data/gov/eia861m/sales_revenue.xlsx supply/labor/inputs/state_customers.json
 python3 -I supply/labor/build_labor.py supply/labor/inputs/labor_inputs.json supply/labor/out/labor_balance.json
+# Grid hookups (workstream 11): reads gov/out/eia861m_states.json, gov/out/gov_ledger.json, the WS1 arrivals and the
+# v4.2 results (for the comparison); its grid path feeds gap model v4.3, and its 2026-2028 grid is copied by hand into
+# the WS8 drivers (grid_gw). For a fresh v4.3 run: this script, the gap model, then WS8 and WS9, then the gap model again
+python3 -I supply/grid/build_grid.py supply/grid/inputs/grid_inputs.json supply/grid/out/grid_balance.json
 python3 -I model/gap_model_v4.py
 # Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
 python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json

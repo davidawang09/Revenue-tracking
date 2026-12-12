@@ -1,7 +1,7 @@
 """WS0: the binding map (2026-12-11). Reads the outputs of the chip model, the gap model and workstreams 1-9 and lines
 up every link of the chain from wafers to energized US AI sites, 2026-2028, on one scale: the link's ceiling divided
 by the flow it must carry (1.0 = the link binds). Adds, per year, the share of model draws where each link sets the US
-AI additions (gap model v4.2 who_binds) and what waits at year end (idle chips or idle power, with carry-over).
+AI additions (gap model who_binds; v4.3 from 2026-12-12) and what waits at year end (idle chips or idle power, with carry-over).
 
 No new random draws. Ratios use medians (ceiling p10/p50/p90 over the flow p50), so they show headroom at the middle;
 the binding shares and P(binds) come from the per-draw models and carry the joint uncertainty.
@@ -34,7 +34,7 @@ base = {str(r["year"]): r for r in GR["base"]}
 gov = {str(r["year"]): r for r in GR["scenarios"]["power_at_gov_pace"]}
 
 
-chips_global = {y: base[y]["chip_global"] for y in YRS}   # realized global chips, gap model v4.2 (fitted to chip_inputs_v4)
+chips_global = {y: base[y]["chip_global"] for y in YRS}   # realized global chips, gap model v4.3 (chips unchanged from v4.2; fitted to chip_inputs_v4)
 p27 = CI["chip27_parts"]
 
 
@@ -117,9 +117,9 @@ chain.append(link("money", "chips", "Money (what buyers can pay for)", "Hypersca
 # ---------------- power chain (US facility GW) ----------------
 grid = {y: base[y]["grid"] for y in YRS}
 total_on = {y: base[y]["total_on"] for y in YRS}
-chain.append(link("grid", "power", "Grid connections (utility adds)", "Utilities, ISOs (PJM, ERCOT, MISO, SPP)", "US facility GW",
+chain.append(link("grid", "power", "Grid connections (utility adds)", "Utilities, ISOs (PJM, ERCOT, MISO, SERC, SPP, WECC)", "US facility GW",
                   {y: {"supply_p10_p50_p90": grid[y]} for y in YRS},
-                  "Gap model v4.2 grid adds (grid-operator, utility and EIA anchors)"))
+                  "Gap model v4.3 grid adds = WS11 (supply/grid: PJM peaks, ERCOT, MISO, SERC, SPP, WECC, NY/NE; meters cross-check)"))
 chain.append(link("onsite", "power", "On-site plants (load served)", "GE Vernova, Caterpillar, Bloom, Wartsila", "US facility GW",
                   {y: {"supply_p10_p50_p90": base[y]["btm_load"],
                        "ws7_check_load_p10_p50_p90": TB["comparison"][y]["ws7_blend_facility_load_gw_p10_p50_p90"]} for y in YRS},
@@ -171,7 +171,7 @@ who = {"base": {y: grouped(wbb[y]) for y in YRS}, "weighted_70_30": {y: grouped(
 top = {k: {y: max(v[y].items(), key=lambda kv: kv[1])[0] for y in YRS} for k, v in who.items()}
 
 out = {
-    "_about": "WS0 binding map (2026-12-11): each link's ceiling over the flow it must carry, 2026-2028, and which link "
+    "_about": "WS0 binding map (2026-12-11; re-run 2026-12-12 on gap model v4.3): each link's ceiling over the flow it must carry, 2026-2028, and which link "
               "sets US AI additions. Chip links in global facility GW of new accelerators; power links in US facility GW.",
     "label_note": "Ceilings and ratios are estimates [E] built from the workstream outputs named in each note; binding "
                   "shares are model results [E]; the 70/30 weights are ours.",

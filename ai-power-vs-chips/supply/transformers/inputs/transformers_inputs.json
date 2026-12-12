@@ -5,8 +5,9 @@
  "years": [2026, 2027, 2028],
 
  "drivers": {
-  "_note": "Demand drivers. Grid-connected data-center facility GW energized per year: gap model v4.2 base (model/results/gap_results_v4.json, [p50, p10, p90]). On-site (BTM) nameplate energized: WS7 blend (supply/turbines/out/turbines_balance.json), read by the script. Grid gas: WS7 EIA-860M realistic case; 2026 is EIA-860M operating Jan-Oct (5.0 GW) plus planned rest of year; 2029 is E.",
-  "grid_gw": {"2026": [17, 15, 19.5], "2027": [25, 18, 33], "2028": [27, 18, 37], "2029": [29.1, 19.0, 41.1]},
+  "_note": "Demand drivers. Grid-connected data-center facility GW energized per year: gap model v4.2 base (model/results/gap_results_v4.json, [p50, p10, p90]). On-site (BTM) nameplate energized: WS7 blend (supply/turbines/out/turbines_balance.json), read by the script. Grid gas: WS7 EIA-860M realistic case; 2026 is EIA-860M operating Jan-Oct (5.0 GW) plus planned rest of year; 2029 is E. v4.3 (2026-12-12): grid_gw = WS11 (supply/grid/out/grid_balance.json) for 2026-2028; the v4.2 path is kept in grid_gw_v4_2.",
+  "grid_gw": {"2026": [12.0, 9.1, 15.9], "2027": [20.3, 14.8, 27.4], "2028": [25.2, 17.9, 34.6], "2029": [29.1, 19.0, 41.1]},
+  "grid_gw_v4_2": {"2026": [17, 15, 19.5], "2027": [25, 18, 33], "2028": [27, 18, 37], "2029": [29.1, 19.0, 41.1]},
   "btm_np_2029_gw": [26, 14, 40],
   "btm_overbuild": [1.5, 1.35, 1.65],
   "grid_gas_gw": {"2026": [6.2, 5.6, 6.8], "2027": [6.6, 5.43, 7.75], "2028": [10.44, 7.76, 13.07], "2029": [10.5, 7.5, 13.5]},

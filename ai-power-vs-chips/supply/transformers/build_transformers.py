@@ -1,6 +1,6 @@
 """WS8: transformers and switchgear for US data-center power, 2026-2028 (2026-12-11).
 
-Question: do transformers and switchgear cap the US AI power path in gap model v4.2
+Question: do transformers and switchgear cap the US AI power path in gap model v4.3 (v4.2 until 2026-12-12; re-run on the WS11 grid path)
 (grid-connected facility GW 17 / 25 / 27 and on-site nameplate 3.9 / 12.2 / 21.8 GW in 2026-2028)?
 
 Method (per Monte Carlo draw):
@@ -297,7 +297,7 @@ out["lpt_balance_unconditional_power_on_loss"] = {
 bind_any = ok26 & ((need["2027"]["lpt_total"] > smax * S["2027"]) | (need["2028"]["lpt_total"] > smax * S["2028"]))
 loss_if = {y: float(np.median((lost[y] / grid[y])[bind_any])) for y in ("2027", "2028")}
 out["gap_model_cases"] = dict(
-    _note="grid_mult for gap model v4.2 (2026-2030), draws calibrated on 2026. hv_gear_binds: the world where data-center "
+    _note="grid_mult for gap model v4.3 (2026-2030), draws calibrated on 2026. hv_gear_binds: the world where data-center "
           "need for large transformers passes the max share of US supply in 2027 or 2028 (probability below); grid adds "
           "cut by the median share of grid power-on lost in those draws. hv_gear_mean: mean loss over all draws.",
     p_binds_2027_or_2028=round(float(bind_any[ok26].mean() / ok26.mean()), 3),

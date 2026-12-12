@@ -1,0 +1,450 @@
+{
+ "about": "WS11: grid-connected US data-center facility GW that starts to run each calendar year (IT x 1.2). p10 / p50 / p90 lists. On-site power is separate (gap model btm_np).",
+ "draws": 200000,
+ "seed": 20261219,
+ "national": {
+  "2026": {
+   "A1_meters": [
+    8.6,
+    11.4,
+    15.1
+   ],
+   "A2_pjm_scaled": [
+    9.3,
+    12.7,
+    17.1
+   ],
+   "A3_regions": [
+    9.3,
+    12.0,
+    15.3
+   ],
+   "result_mixture": [
+    9.1,
+    12.0,
+    15.9
+   ]
+  },
+  "2027": {
+   "A2_pjm_scaled": [
+    13.6,
+    19.7,
+    27.7
+   ],
+   "A3_regions": [
+    14.8,
+    20.3,
+    27.4
+   ],
+   "result": [
+    14.8,
+    20.3,
+    27.4
+   ]
+  },
+  "2028": {
+   "A2_pjm_scaled": [
+    16.3,
+    25.0,
+    37.2
+   ],
+   "A3_regions": [
+    17.9,
+    25.2,
+    34.6
+   ],
+   "result": [
+    17.9,
+    25.2,
+    34.6
+   ]
+  },
+  "meters_inputs": {
+   "d_com_ttm_gw": 6.96,
+   "d_com_prev_ttm_gw": 5.94,
+   "d_ind_ttm_gw": 0.49
+  }
+ },
+ "regions": {
+  "PJM": {
+   "2026": [
+    3.8,
+    4.9,
+    6.3
+   ],
+   "2027": [
+    4.8,
+    6.7,
+    8.8
+   ],
+   "2028": [
+    5.1,
+    7.5,
+    10.4
+   ],
+   "share_of_regional_sum_p50": {
+    "2026": 0.412,
+    "2027": 0.327,
+    "2028": 0.296
+   },
+   "meters_ttm_gw": 1.69
+  },
+  "ERCOT": {
+   "2026": [
+    1.0,
+    1.6,
+    2.4
+   ],
+   "2027": [
+    2.0,
+    3.8,
+    6.0
+   ],
+   "2028": [
+    2.5,
+    4.8,
+    8.0
+   ],
+   "share_of_regional_sum_p50": {
+    "2026": 0.132,
+    "2027": 0.183,
+    "2028": 0.189
+   },
+   "meters_ttm_gw": 1.6
+  },
+  "MISO": {
+   "2026": [
+    0.8,
+    1.3,
+    2.0
+   ],
+   "2027": [
+    1.8,
+    3.0,
+    4.8
+   ],
+   "2028": [
+    2.5,
+    4.0,
+    6.5
+   ],
+   "share_of_regional_sum_p50": {
+    "2026": 0.108,
+    "2027": 0.148,
+    "2028": 0.162
+   },
+   "meters_ttm_gw": 0.73
+  },
+  "SERC": {
+   "2026": [
+    1.1,
+    1.7,
+    2.5
+   ],
+   "2027": [
+    1.6,
+    2.8,
+    4.4
+   ],
+   "2028": [
+    2.0,
+    3.5,
+    5.5
+   ],
+   "share_of_regional_sum_p50": {
+    "2026": 0.141,
+    "2027": 0.136,
+    "2028": 0.138
+   },
+   "meters_ttm_gw": 1.17
+  },
+  "SPP": {
+   "2026": [
+    0.6,
+    0.9,
+    1.4
+   ],
+   "2027": [
+    0.8,
+    1.4,
+    2.3
+   ],
+   "2028": [
+    1.0,
+    1.8,
+    3.0
+   ],
+   "share_of_regional_sum_p50": {
+    "2026": 0.076,
+    "2027": 0.069,
+    "2028": 0.071
+   },
+   "meters_ttm_gw": 0.75
+  },
+  "WECC": {
+   "2026": [
+    0.8,
+    1.3,
+    2.0
+   ],
+   "2027": [
+    1.2,
+    2.2,
+    3.5
+   ],
+   "2028": [
+    1.5,
+    2.8,
+    4.5
+   ],
+   "share_of_regional_sum_p50": {
+    "2026": 0.108,
+    "2027": 0.106,
+    "2028": 0.109
+   },
+   "meters_ttm_gw": 0.94
+  },
+  "NY/NE": {
+   "2026": [
+    0.0,
+    0.1,
+    0.2
+   ],
+   "2027": [
+    0.1,
+    0.2,
+    0.5
+   ],
+   "2028": [
+    0.1,
+    0.3,
+    0.7
+   ],
+   "share_of_regional_sum_p50": {
+    "2026": 0.006,
+    "2027": 0.01,
+    "2028": 0.011
+   },
+   "meters_ttm_gw": 0.07
+  }
+ },
+ "pjm": {
+  "july_dc_peak_gw": {
+   "2025": 8.17,
+   "2026": [
+    10.6,
+    11.3,
+    11.99
+   ],
+   "2027": [
+    13.99,
+    15.57,
+    17.22
+   ],
+   "2028": [
+    18.21,
+    21.29,
+    24.43
+   ],
+   "2029": [
+    22.3,
+    26.78,
+    31.61
+   ]
+  },
+  "u_peak": [
+   0.65,
+   0.75,
+   0.85
+  ],
+  "accuracy_actual_over_forecast": {
+   "2023": {
+    "2023": 1.294,
+    "2024": 1.223,
+    "2025": 1.311
+   },
+   "2024": {
+    "2024": 1.028,
+    "2025": 1.029
+   },
+   "2025": {
+    "2025": 1.056
+   }
+  },
+  "accuracy_2026_estimate": {
+   "2023": 1.387,
+   "2024": 1.044,
+   "2025": 0.9,
+   "2026": 0.984
+  },
+  "energized_gw": {
+   "2026": [
+    3.8,
+    4.9,
+    6.3
+   ],
+   "2027": [
+    4.8,
+    6.7,
+    8.8
+   ],
+   "2028": [
+    5.1,
+    7.5,
+    10.4
+   ]
+  }
+ },
+ "vs_model_v4_2": {
+  "2026": {
+   "ws11_p10_p50_p90": [
+    9.1,
+    12.0,
+    15.9
+   ],
+   "model_v4_2_p10_p50_p90": [
+    15,
+    17,
+    19.5
+   ],
+   "gov_pace_p50": 12.75,
+   "ratio_p50": 0.706,
+   "p_ws11_below_model_p10": 0.845,
+   "p_ws11_above_model_p50": 0.057
+  },
+  "2027": {
+   "ws11_p10_p50_p90": [
+    14.8,
+    20.3,
+    27.4
+   ],
+   "model_v4_2_p10_p50_p90": [
+    18,
+    25,
+    33
+   ],
+   "gov_pace_p50": 17.5,
+   "ratio_p50": 0.812,
+   "p_ws11_below_model_p10": 0.306,
+   "p_ws11_above_model_p50": 0.188
+  },
+  "2028": {
+   "ws11_p10_p50_p90": [
+    17.9,
+    25.2,
+    34.6
+   ],
+   "model_v4_2_p10_p50_p90": [
+    18,
+    27,
+    37
+   ],
+   "gov_pace_p50": 21.6,
+   "ratio_p50": 0.933,
+   "p_ws11_below_model_p10": 0.105,
+   "p_ws11_above_model_p50": 0.392
+  }
+ },
+ "cross_checks": {
+  "eia_steo_implied_gw": {
+   "2025": 8.8,
+   "2026": 7.0,
+   "basis": "[E] STEO commercial average GW, same non-DC, weather, industrial and u_avg central values as A1; average-to-average change reads the year before"
+  },
+  "bnef_record_gw": 10,
+  "bnef_avg_2026_2030_all_sources_gw": 14.2,
+  "sightline_2026_expected_gw": 12,
+  "sightline_2026_if_30_50pct_delayed_gw": [
+   6.0,
+   8.4
+  ],
+  "semianalysis_all_sources_gw": {
+   "2026": 21,
+   "2027": 43,
+   "2030": 84
+  },
+  "gerstner_2027_all_sources_gw": 25,
+  "meters_reads_2025_gw": [
+   7.4,
+   9.2,
+   11.5
+  ]
+ },
+ "consistency_2026": {
+  "chips_landing_2026_gw": {
+   "ws1_census_low_central_high": [
+    12.5,
+    20.3,
+    29.8
+   ],
+   "model_chip_us_p10_p50_p90": [
+    20.1,
+    21.7,
+    23.5
+   ]
+  },
+  "power_switched_on_2026_gw": {
+   "grid_ws11": [
+    9.1,
+    12.0,
+    15.9
+   ],
+   "onsite_load_v4_2": [
+    1.8,
+    2.5,
+    3.4
+   ],
+   "total_p50": 14.5
+  },
+  "arrival_rate_oct_2026_gw_per_year": 29.7,
+  "install_pipeline_at_oct_rate_gw": [
+   5.0,
+   7.4
+  ],
+  "note": "[I] At the October arrival rate, 2-3 months from delivery to switch-on hold 5-7 GW of chips in the pipeline at any time. The 2026 gap between chips landing (~20-22 GW) and power switched on (~14-15 GW) is mostly that pipeline, plus some chips waiting for power."
+ },
+ "gap_model_cases": {
+  "_note": "grid = (p50, p10, p90) facility GW for gap model v4.3, 2026-2030. 2026-2028 from WS11; 2029-2030 unchanged from v4.2. grid_mult_vs_v4_2 = WS11 p50 / v4.2 p50.",
+  "grid_ws11": {
+   "grid": [
+    [
+     12.0,
+     9.1,
+     15.9
+    ],
+    [
+     20.3,
+     14.8,
+     27.4
+    ],
+    [
+     25.2,
+     17.9,
+     34.6
+    ],
+    [
+     29,
+     19,
+     41
+    ],
+    [
+     31,
+     20,
+     45
+    ]
+   ]
+  },
+  "grid_mult_vs_v4_2": [
+   0.706,
+   0.812,
+   0.933,
+   1.0,
+   1.0
+  ],
+  "ercot_p50": {
+   "2026": 1.6,
+   "2027": 3.8,
+   "2028": 4.8
+  }
+ }
+}

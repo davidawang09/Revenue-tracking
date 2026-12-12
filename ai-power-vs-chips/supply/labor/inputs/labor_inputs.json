@@ -3,7 +3,7 @@
  "seed": 20261218,
  "draws": 50000,
  "drivers": {
-  "_note": "Facility GW switched on per year (grid + on-site load) = gap model v4.2 base total_on (model/results/gap_results_v4.json, read by the script). On-site nameplate energized = WS7 blend (supply/turbines/out/turbines_balance.json) for 2026-2028. 2025 and the later years are E.",
+  "_note": "Facility GW switched on per year (grid + on-site load) = gap model base total_on (model/results/gap_results_v4.json, read by the script; v4.3 from 2026-12-12, on the WS11 grid path). On-site nameplate energized = WS7 blend (supply/turbines/out/turbines_balance.json) for 2026-2028. 2025 and the later years are E.",
   "completions_2025_gw": [
    11.0,
    8.0,

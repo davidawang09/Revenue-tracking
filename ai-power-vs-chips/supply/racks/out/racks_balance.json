@@ -462,8 +462,8 @@
    5.4
   ],
   "us_short_2027_gw_p90": 1.51,
-  "p_us_short_above_power_headroom_2027": 0.008,
-  "us_power_headroom_2027_gw_p50": 4.7,
+  "p_us_short_above_power_headroom_2027": 0.133,
+  "us_power_headroom_2027_gw_p50": 1.0,
   "delloro_2026_market_b": 12.0,
   "delloro_implied_usd_b_per_liquid_gw_2026_p10_p50_p90": [
    0.52,
@@ -483,7 +483,7 @@
    "2027": 0.6,
    "_note": "share of AI chips (units) with liquid cooling, TrendForce 2026-08-17 (F)"
   },
-  "note": "a cooling squeeze delays halls (power side), not chip output: racks wait for CDUs. 2027 US power headroom in v4.2 is the buffer."
+  "note": "a cooling squeeze delays halls (power side), not chip output: racks wait for CDUs. 2027 US power headroom (model v4.3 median, input us_power_headroom_gw_p50) is the buffer."
  },
  "parts_per_gw": {
   "2026": {

@@ -1,6 +1,6 @@
 """WS9: electricians for the US AI data-center build, 2026-2028 (2026-12-11).
 
-Question: does the supply of electricians cap the US AI power path in gap model v4.2
+Question: does the supply of electricians cap the US AI power path in gap model v4.3 (v4.2 until 2026-12-12; re-run on the WS11 grid path)
 (facility GW switched on 19.6 / 33.1 / 41.1 in 2026-2028, grid plus on-site load)?
 
 Method (per Monte Carlo draw):
@@ -212,7 +212,7 @@ out["balance"] = {
 med_if = {t: float(np.median(mult[t][ok & bind_any])) for t in (2027, 2028, 2029)}
 mean_all = {t: float(mult[t][ok].mean()) for t in (2027, 2028, 2029)}
 out["gap_model_cases"] = dict(
-    _note="power_mult for gap model v4.2 (2026-2030), draws fitted on 2026. labor_binds: the world where data-center "
+    _note="power_mult for gap model v4.3 (2026-2030), draws fitted on 2026. labor_binds: the world where data-center "
           "electrician hours pass the max share of the construction-electrician pool in 2027 or 2028 (probability "
           "below); power-on cut by the median share lost in those draws, with 2029 recovery. labor_mean: mean over "
           "all draws.",

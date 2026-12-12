@@ -1,4 +1,15 @@
-"""WS9 case (2026-12-11, base unchanged): labor_binds = power-on (grid and on-site load) cut in the world where
+"""v4.3 (2026-12-12): WS11 re-anchors grid power for 2026-2028 (supply/grid/build_grid.py, grid_balance.json).
+Grid-connected data-center facility GW that start to run: 12.0 / 20.3 / 25.2 (p50) vs 17 / 25 / 27 in v4.2. 2026 = an
+equal mix of three lenses (EIA-861M meters, PJM data-center peaks scaled by PJM's share, a region-by-region sum);
+2027-2028 = the region sum from operator and utility filings with haircuts. 2029-2030 unchanged. Chips unchanged.
+Cases re-anchored so each keeps its own meaning: power_at_gov_pace keeps its v4.2 GW levels (v4.2 grid x 0.75 /
+0.70 / 0.80 / 0.85 / 0.85), not a ratio to the new base; ercot_pause_mid2027 now cuts only 2027 (2026 is in the
+base) by half of WS11's ERCOT 2027 median, with a catch-up in 2028; gerstner_like_build scales 2027 power-on to
+25 GW. WS8 and WS9 were re-run on the v4.3 power path (transformer drivers = WS11 grid; labor reads this model's
+v4.3 total_on), so hv_gear_binds and labor_binds use re-fitted multipliers. Order: this model, then WS8 and WS9, then
+this model again (the base does not depend on WS8/WS9). v4.2 results are kept in results/gap_results_v4_2.json;
+out["vs_v4_2"] holds the deltas.
+WS9 case (2026-12-11, base unchanged): labor_binds = power-on (grid and on-site load) cut in the world where
 data-center electrician hours pass the max share of construction electricians (supply/labor/build_labor.py; ~22% of
 runs, ~8% if the 2026 hours must agree with Census construction dollars); slips recover in part in 2029.
 WS8 case (2026-12-11, base unchanged): hv_gear_binds = grid adds cut in the world where data-center need for large
@@ -77,6 +88,12 @@ CI = json.load(open(os.path.join(HERE, "results", "chip_inputs_v4.json")))
 G = CI["growth"]
 V3_CHIPS = dict(chip26=(28.0, 24.0, 32.5), chip27=(44.0, 37.0, 53.0),
                 growth={2: (1.05, 0.88, 1.25), 3: (1.08, 0.90, 1.28), 4: (1.08, 0.90, 1.28)})
+# v4.3: grid from WS11 (supply/grid/out/grid_balance.json). V42_GRID keeps the v4.2 path for the cases that
+# are defined in GW (power at the government pace) and for the comparison.
+V42_GRID = [(17, 15, 19.5), (25, 18, 33), (27, 18, 37), (29, 19, 41), (31, 20, 45)]
+GOV_MULT = [0.75, 0.70, 0.80, 0.85, 0.85]
+WS11 = json.load(open(os.path.join(HERE, "..", "supply", "grid", "out", "grid_balance.json")))
+WS11_GRID = [tuple(g) for g in WS11["gap_model_cases"]["grid_ws11"]["grid"]]
 BASE = dict(
     chip26=tuple(CI["chip26"]),    # (p50, p10, p90) global facility GW: WS2 count 27.9 + Nvidia check + part of HBM residual
     chip27=tuple(CI["chip27"]),    # WS2 plan x execution, capped by HBM, CoWoS, substrates, N3 logic and (v4.2) money
@@ -85,7 +102,7 @@ BASE = dict(
     rho28=CI["rho_chip27_chip28"],
     us_share=[(0.75, 0.71, 0.79), (0.72, 0.66, 0.77), (0.69, 0.62, 0.75), (0.67, 0.59, 0.74), (0.65, 0.56, 0.73)],
     prov=[(1.00, 0.97, 1.00), (0.96, 0.90, 1.00), (0.93, 0.85, 1.00), (0.91, 0.82, 1.00), (0.90, 0.80, 1.00)],
-    grid=[(17, 15, 19.5), (25, 18, 33), (27, 18, 37), (29, 19, 41), (31, 20, 45)],
+    grid=WS11_GRID,                # v4.3: WS11 for 2026-2028 (12.0 / 20.3 / 25.2 p50); 2029-2030 as v4.2
     btm_np=[(3.75, 2.8, 5.0), (12, 7, 18), (21, 12, 32), (26, 14, 40), (30, 15, 46)],
     ai_share=[(0.85, 0.79, 0.90), (0.88, 0.82, 0.93), (0.89, 0.83, 0.94), (0.89, 0.83, 0.94), (0.89, 0.83, 0.94)],
     reuse=[(0.8, 0.4, 1.2), (1.2, 0.6, 1.8), (1.5, 0.7, 2.4), (1.8, 0.8, 3.0), (2.2, 1.0, 3.5)],
@@ -210,12 +227,18 @@ trk_np[1], trk_np[2] = tuple(TB["onsite_tracker_pace"]["2027"]), tuple(TB["onsit
 TX = json.load(open(os.path.join(HERE, "..", "supply", "transformers", "out", "transformers_balance.json")))["gap_model_cases"]
 # 11) WS9 case: electricians bind (grid and on-site load); power_mult from the labor balance
 LB = json.load(open(os.path.join(HERE, "..", "supply", "labor", "out", "labor_balance.json")))["gap_model_cases"]
+# v4.3 re-anchors (see the docstring): government pace in its own GW; ERCOT pause cuts 2027 only (2026 is in the WS11
+# base): half of WS11's ERCOT 2027 median slips into 2028; Gerstner-like = 25 GW power-on in 2027.
+GOV_GRID = [tuple(round(x * m, 3) for x in g) for g, m in zip(V42_GRID, GOV_MULT)]
+E27 = WS11["gap_model_cases"]["ercot_p50"]["2027"]
+ERCOT_MULT = [1.0, round(1 - 0.5 * E27 / WS11_GRID[1][0], 3), round(1 + 0.5 * E27 / WS11_GRID[2][0], 3), 1.0, 1.0]
+GERSTNER_27 = round(25.0 / float(np.median(R_BASE["total_on"][:, 1])), 3)
 scen = {
     "sa_precut_chips": variant(growth=g_pre, chip28=None),
     "texas_freeze": variant(power_mult=[1, 1, 0.85, 1.05, 1]),
     "sa_like_power": variant(grid=[(17, 15, 19.5), (30, 24, 36), (36, 28, 44), (38, 29, 48), (40, 30, 52)],
                              btm_np=[(3.75, 2.8, 5.0), (19, 13, 25), (56, 40, 72), (60, 42, 80), (64, 44, 86)]),
-    "gerstner_like_build": variant(power_mult=[1, 0.75, 0.9, 1, 1]),
+    "gerstner_like_build": variant(power_mult=[1, GERSTNER_27, 0.9, 1, 1]),
     "chips_up": variant(chip27=cap27, growth={2: (1.15, 0.97, 1.35), 3: tuple(G["2029"]), 4: tuple(G["2030"])}, chip28=None),
     "chips_at_capacity_2028": variant(chip27=cap27, growth=g_cap, chip28=None),
     "substrates_deliver": variant(chip27=free27, growth=g_free, chip28=None),
@@ -224,10 +247,13 @@ scen = {
     "no_money_cap": variant(chip27=nm27, growth=g_v41, chip28=None),
     # 6) ERCOT pause to mid-2027 (PUCT 59142, ERCOT board 2026-09-11): ~3.9 GW expected in Q4 2026 and 6.6 GW of finished
     #    loads wait; assume ~2 GW of 2026 and ~3 GW of 2027 US grid adds slip, with ~2 GW catch-up in 2028.
-    "ercot_pause_mid2027": variant(grid_mult=[0.88, 0.88, 1.07, 1, 1]),
+    #    v4.3: 2026 is now in the WS11 base, so the case cuts 2027 by half of WS11's ERCOT 2027 median (~1.9 GW)
+    #    and adds it back in 2028.
+    "ercot_pause_mid2027": variant(grid_mult=ERCOT_MULT),
     # 7) Power at the government pace: grid adds 25-30% below base in 2026-27 and 15-20% below after. Anchors: EIA-861M
     #    commercial load +7.0 GW avg in the year to Sep 2026; EIA STEO Dec 2026 +6.7 GW (2026) and +4.1 GW (2027).
-    "power_at_gov_pace": variant(grid_mult=[0.75, 0.70, 0.80, 0.85, 0.85]),
+    #    v4.3: kept in its own GW (v4.2 grid x the multipliers): 12.75 / 17.5 / 21.6 / 24.65 / 26.35 p50.
+    "power_at_gov_pace": variant(grid=GOV_GRID),
     # 9) WS7 (supply/turbines): on-site nameplate 2026-2028 from maker output and named projects; tracker pace = downside
     "onsite_ws7": variant(btm_np=ws7_np),
     "onsite_tracker_pace": variant(btm_np=trk_np),
@@ -270,6 +296,21 @@ out["vs_v3"] = [{"year": a["year"], "chip_us_p50": [b3["chip_us"][1], a["chip_us
                  "gap_p50": [b3["gap"][1], a["gap"][1]], "cum_gap_p50": [b3["cum_gap"][1], a["cum_gap"][1]],
                  "p_chips_bind": [b3["p_chips_bind"], a["p_chips_bind"]]} for a, b3 in zip(out["base"], v3["base"])]
 out["weighted_v3"] = v3.get("weighted")
+out["checks"].update({"ws11_grid_p50": [g[0] for g in WS11_GRID[:3]], "v4_2_grid_p50": [g[0] for g in V42_GRID[:3]],
+                      "gov_pace_grid_p50": [g[0] for g in GOV_GRID[:3]], "ercot_pause_mult": ERCOT_MULT,
+                      "gerstner_2027_power_mult": GERSTNER_27})
+v42_path = os.path.join(HERE, "results", "gap_results_v4_2.json")
+if os.path.exists(v42_path):
+    v42 = json.load(open(v42_path))
+    out["vs_v4_2"] = [{"year": a["year"], "grid_p50": [b2["grid"][1], a["grid"][1]], "total_on_p50": [b2["total_on"][1], a["total_on"][1]],
+                       "power_ai_p50": [b2["power_ai"][1], a["power_ai"][1]], "gap_p50": [b2["gap"][1], a["gap"][1]],
+                       "gap_p10_p90": [[b2["gap"][0], b2["gap"][2]], [a["gap"][0], a["gap"][2]]],
+                       "cum_gap_p50": [b2["cum_gap"][1], a["cum_gap"][1]], "p_chips_bind": [b2["p_chips_bind"], a["p_chips_bind"]],
+                       "energized_p50": [b2["energized"][1], a["energized"][1]], "idle_chips_end_p50": [b2["idle_chips_end"][1], a["idle_chips_end"][1]],
+                       "idle_power_end_p50": [b2["idle_power_end"][1], a["idle_power_end"][1]]}
+                      for a, b2 in zip(out["base"], v42["base"])]
+    out["weighted_v4_2"] = v42.get("weighted")
+    out["who_binds_v4_2"] = v42.get("who_binds", {}).get("weighted")
 v41_path = os.path.join(HERE, "results", "gap_results_v4_1.json")
 if os.path.exists(v41_path):
     v41 = json.load(open(v41_path))
@@ -309,3 +350,10 @@ if "vs_v4_1" in out:
     print("v4.1 -> v4.2:", "weighted", out["weighted_v4_1"], "->", out["weighted"])
     for r in out["vs_v4_1"]:
         print(" ", r)
+if "vs_v4_2" in out:
+    print("v4.2 -> v4.3:", "weighted", out["weighted_v4_2"], "->", out["weighted"])
+    for r in out["vs_v4_2"]:
+        print(" ", r)
+    print("who binds (weighted) v4.2:", out["who_binds_v4_2"])
+    print("who binds (weighted) v4.3:", out["who_binds"]["weighted"])
+    print("who binds (base) v4.3:", out["who_binds"]["base"])
