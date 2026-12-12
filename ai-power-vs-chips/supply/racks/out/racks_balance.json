@@ -462,8 +462,8 @@
    5.4
   ],
   "us_short_2027_gw_p90": 1.56,
-  "p_us_short_above_power_headroom_2027": 0.04,
-  "us_power_headroom_2027_gw_p50": 3.0,
+  "p_us_short_above_power_headroom_2027": 0.032,
+  "us_power_headroom_2027_gw_p50": 3.3,
   "delloro_2026_market_b": 12.0,
   "delloro_implied_usd_b_per_liquid_gw_2026_p10_p50_p90": [
    0.52,

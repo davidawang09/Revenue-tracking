@@ -34,7 +34,10 @@ base = {str(r["year"]): r for r in GR["base"]}
 gov = {str(r["year"]): r for r in GR["scenarios"]["power_at_gov_pace"]}
 
 
-chips_global = {y: base[y]["chip_global"] for y in YRS}   # realized global chips, gap model v4.3 (chips unchanged from v4.2; fitted to chip_inputs_v4)
+# realized global chips on the count basis (chip TDP x 1.9), the basis of every chip ceiling here; gap model v4.6 also
+# reports chip_global on the WS15 facility basis (x f_global, ~1.00), used only in the results block
+chips_global = {y: base[y].get("chip_global_count", base[y]["chip_global"]) for y in YRS}
+chips_global_fac = {y: base[y]["chip_global"] for y in YRS}
 p27 = CI["chip27_parts"]
 
 
@@ -147,7 +150,7 @@ chain.append(link("labor", "power", "Electricians", "Contractors (Quanta, MYR, E
 # ---------------- results ----------------
 us_chips = {y: base[y]["chip_us"] for y in YRS}
 power_ai = {y: base[y]["power_ai"] for y in YRS}
-result = {y: {"chips_global_p10_p50_p90": chips_global[y], "us_chips_p10_p50_p90": us_chips[y],
+result = {y: {"chips_global_p10_p50_p90": chips_global_fac[y], "chips_global_count_basis_p10_p50_p90": chips_global[y], "us_chips_p10_p50_p90": us_chips[y],
               "usable_power_for_ai_p10_p50_p90": power_ai[y],
               "power_over_us_chips_p50": round(power_ai[y][1] / us_chips[y][1], 2),
               "p_chips_bind": base[y]["p_chips_bind"], "p_chips_bind_weighted": GR["weighted"][y],
@@ -171,8 +174,9 @@ who = {"base": {y: grouped(wbb[y]) for y in YRS}, "weighted_70_30": {y: grouped(
 top = {k: {y: max(v[y].items(), key=lambda kv: kv[1])[0] for y in YRS} for k, v in who.items()}
 
 out = {
-    "_about": "WS0 binding map (2026-12-11; re-run 2026-12-12 on gap model v4.3): each link's ceiling over the flow it must carry, 2026-2028, and which link "
-              "sets US AI additions. Chip links in global facility GW of new accelerators; power links in US facility GW.",
+    "_about": "WS0 binding map (2026-12-11; re-run 2026-12-12 on gap model v4.6): each link's ceiling over the flow it must carry, 2026-2028, and which link "
+              "sets US AI additions. Chip links in global facility GW of new accelerators on the count basis (chip TDP x 1.9; WS15 puts "
+              "the facility basis within ~1% of it); power links in US facility GW.",
     "label_note": "Ceilings and ratios are estimates [E] built from the workstream outputs named in each note; binding "
                   "shares are model results [E]; the 70/30 weights are ours.",
     "sources": ["model/results/chip_inputs_v4.json", "model/results/gap_results_v4.json",

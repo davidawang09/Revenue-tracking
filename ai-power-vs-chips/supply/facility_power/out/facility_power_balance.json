@@ -1,0 +1,1464 @@
+{
+ "_about": "WS15 (2026-12-12): facility power per accelerator. The gap model turns chips into facility GW with a fixed 1.9 x chip TDP (IT all-in 1.58 x TDP at PUE 1.2). Here facility kW per package = in-rack kW per package (rack power / packages, so CPUs, NICs, switch trays, fans and PSU losses are in) x IT outside the rack (scale-out network, storage, management) x design peak PUE, by product, weighted by each year's chip-GW mix (US mix: global mix tilted by each family's US share). Peak PUE, not annual: the power side (WS11 u_avg, WS7 on-site load) is facility capacity. Ranges are triangles (lo, mode, hi). Labels: F = fact from a primary source, Fs = fact from a secondary source, E = our estimate, I = inference.",
+ "draws": 200000,
+ "seed": 20261215,
+ "basis_multiplier": 1.9,
+ "mix_p50_weights": {
+  "2026": {
+   "b300": 0.482,
+   "tpu7": 0.1825,
+   "r200": 0.0774,
+   "b200": 0.0635,
+   "trn3": 0.0376,
+   "trn2": 0.0346,
+   "other_2026": 0.0304,
+   "mi450": 0.0266,
+   "mi355": 0.023,
+   "tpu8i": 0.0142,
+   "mi350": 0.0108,
+   "h100": 0.0083,
+   "tpu6e": 0.0056,
+   "mi300": 0.0033
+  },
+  "2027": {
+   "r200": 0.3759,
+   "b300": 0.1445,
+   "tpu8t": 0.0932,
+   "tpu8i": 0.0752,
+   "trn3": 0.0716,
+   "mi450": 0.0617,
+   "vr300": 0.0449,
+   "mtia": 0.0363,
+   "tpu7": 0.0271,
+   "trn4": 0.0225,
+   "openai_xpu": 0.0217,
+   "maia": 0.0144,
+   "mi355": 0.011
+  },
+  "2028": {
+   "r200": 0.3346,
+   "vr300": 0.1969,
+   "tpu8t": 0.1083,
+   "tpu8i": 0.0886,
+   "mi450": 0.0787,
+   "trn4": 0.0728,
+   "mtia": 0.0354,
+   "b300": 0.0295,
+   "trn3": 0.0197,
+   "openai_xpu": 0.0197,
+   "maia": 0.0157
+  }
+ },
+ "by_year": {
+  "2026": {
+   "m_us": [
+    1.807,
+    1.913,
+    2.023
+   ],
+   "m_global": [
+    1.821,
+    1.928,
+    2.04
+   ],
+   "f_us": [
+    0.951,
+    1.007,
+    1.065
+   ],
+   "f_global": [
+    0.959,
+    1.015,
+    1.074
+   ],
+   "p_f_us_above_1": 0.558,
+   "it_over_tdp_us": [
+    1.432,
+    1.497,
+    1.565
+   ],
+   "peak_pue_us": [
+    1.232,
+    1.277,
+    1.324
+   ],
+   "bridge_p50": {
+    "basis": 1.9,
+    "rack_and_network_at_pue_1_2": 1.797,
+    "with_peak_pue": 1.913
+   },
+   "m_us_if_all_gpu_sites_at_other_pue": [
+    1.858,
+    1.976,
+    2.099
+   ],
+   "families": {
+    "nvidia": {
+     "us_weight_p50": 0.596,
+     "m_p50": 2.026,
+     "pull_vs_1_9_p50": 0.075
+    },
+    "amd": {
+     "us_weight_p50": 0.06,
+     "m_p50": 2.105,
+     "pull_vs_1_9_p50": 0.012
+    },
+    "tpu": {
+     "us_weight_p50": 0.232,
+     "m_p50": 1.508,
+     "pull_vs_1_9_p50": -0.09
+    },
+    "trn": {
+     "us_weight_p50": 0.083,
+     "m_p50": 2.023,
+     "pull_vs_1_9_p50": 0.01
+    },
+    "other_asic": {
+     "us_weight_p50": 0.029,
+     "m_p50": 2.082,
+     "pull_vs_1_9_p50": 0.005
+    }
+   }
+  },
+  "2027": {
+   "m_us": [
+    1.77,
+    1.883,
+    2.0
+   ],
+   "m_global": [
+    1.78,
+    1.893,
+    2.01
+   ],
+   "f_us": [
+    0.932,
+    0.991,
+    1.052
+   ],
+   "f_global": [
+    0.937,
+    0.996,
+    1.058
+   ],
+   "p_f_us_above_1": 0.425,
+   "it_over_tdp_us": [
+    1.414,
+    1.488,
+    1.562
+   ],
+   "peak_pue_us": [
+    1.221,
+    1.266,
+    1.312
+   ],
+   "bridge_p50": {
+    "basis": 1.9,
+    "rack_and_network_at_pue_1_2": 1.785,
+    "with_peak_pue": 1.883
+   },
+   "m_us_if_all_gpu_sites_at_other_pue": [
+    1.82,
+    1.943,
+    2.072
+   ],
+   "families": {
+    "nvidia": {
+     "us_weight_p50": 0.523,
+     "m_p50": 1.97,
+     "pull_vs_1_9_p50": 0.036
+    },
+    "amd": {
+     "us_weight_p50": 0.067,
+     "m_p50": 1.988,
+     "pull_vs_1_9_p50": 0.006
+    },
+    "tpu": {
+     "us_weight_p50": 0.219,
+     "m_p50": 1.506,
+     "pull_vs_1_9_p50": -0.086
+    },
+    "trn": {
+     "us_weight_p50": 0.105,
+     "m_p50": 2.032,
+     "pull_vs_1_9_p50": 0.014
+    },
+    "other_asic": {
+     "us_weight_p50": 0.082,
+     "m_p50": 2.05,
+     "pull_vs_1_9_p50": 0.012
+    }
+   }
+  },
+  "2028": {
+   "m_us": [
+    1.765,
+    1.878,
+    1.997
+   ],
+   "m_global": [
+    1.778,
+    1.893,
+    2.012
+   ],
+   "f_us": [
+    0.929,
+    0.989,
+    1.051
+   ],
+   "f_global": [
+    0.936,
+    0.996,
+    1.059
+   ],
+   "p_f_us_above_1": 0.407,
+   "it_over_tdp_us": [
+    1.426,
+    1.499,
+    1.574
+   ],
+   "peak_pue_us": [
+    1.208,
+    1.253,
+    1.3
+   ],
+   "bridge_p50": {
+    "basis": 1.9,
+    "rack_and_network_at_pue_1_2": 1.799,
+    "with_peak_pue": 1.878
+   },
+   "m_us_if_all_gpu_sites_at_other_pue": [
+    1.815,
+    1.94,
+    2.071
+   ],
+   "families": {
+    "nvidia": {
+     "us_weight_p50": 0.518,
+     "m_p50": 2.015,
+     "pull_vs_1_9_p50": 0.059
+    },
+    "amd": {
+     "us_weight_p50": 0.072,
+     "m_p50": 1.959,
+     "pull_vs_1_9_p50": 0.004
+    },
+    "tpu": {
+     "us_weight_p50": 0.22,
+     "m_p50": 1.494,
+     "pull_vs_1_9_p50": -0.088
+    },
+    "trn": {
+     "us_weight_p50": 0.103,
+     "m_p50": 1.849,
+     "pull_vs_1_9_p50": -0.005
+    },
+    "other_asic": {
+     "us_weight_p50": 0.079,
+     "m_p50": 2.023,
+     "pull_vs_1_9_p50": 0.009
+    }
+   }
+  },
+  "2029": {
+   "m_us": [
+    1.765,
+    1.878,
+    1.997
+   ],
+   "m_global": [
+    1.778,
+    1.893,
+    2.012
+   ],
+   "f_us": [
+    0.929,
+    0.989,
+    1.051
+   ],
+   "f_global": [
+    0.936,
+    0.996,
+    1.059
+   ],
+   "p_f_us_above_1": 0.407,
+   "it_over_tdp_us": [
+    1.426,
+    1.499,
+    1.574
+   ],
+   "peak_pue_us": [
+    1.208,
+    1.253,
+    1.3
+   ],
+   "bridge_p50": {
+    "basis": 1.9,
+    "rack_and_network_at_pue_1_2": 1.799,
+    "with_peak_pue": 1.878
+   },
+   "m_us_if_all_gpu_sites_at_other_pue": [
+    1.815,
+    1.94,
+    2.071
+   ],
+   "families": {
+    "nvidia": {
+     "us_weight_p50": 0.518,
+     "m_p50": 2.015,
+     "pull_vs_1_9_p50": 0.059
+    },
+    "amd": {
+     "us_weight_p50": 0.072,
+     "m_p50": 1.959,
+     "pull_vs_1_9_p50": 0.004
+    },
+    "tpu": {
+     "us_weight_p50": 0.22,
+     "m_p50": 1.494,
+     "pull_vs_1_9_p50": -0.088
+    },
+    "trn": {
+     "us_weight_p50": 0.103,
+     "m_p50": 1.849,
+     "pull_vs_1_9_p50": -0.005
+    },
+    "other_asic": {
+     "us_weight_p50": 0.079,
+     "m_p50": 2.023,
+     "pull_vs_1_9_p50": 0.009
+    }
+   }
+  },
+  "2030": {
+   "m_us": [
+    1.765,
+    1.878,
+    1.997
+   ],
+   "m_global": [
+    1.778,
+    1.893,
+    2.012
+   ],
+   "f_us": [
+    0.929,
+    0.989,
+    1.051
+   ],
+   "f_global": [
+    0.936,
+    0.996,
+    1.059
+   ],
+   "p_f_us_above_1": 0.407,
+   "it_over_tdp_us": [
+    1.426,
+    1.499,
+    1.574
+   ],
+   "peak_pue_us": [
+    1.208,
+    1.253,
+    1.3
+   ],
+   "bridge_p50": {
+    "basis": 1.9,
+    "rack_and_network_at_pue_1_2": 1.799,
+    "with_peak_pue": 1.878
+   },
+   "m_us_if_all_gpu_sites_at_other_pue": [
+    1.815,
+    1.94,
+    2.071
+   ],
+   "families": {
+    "nvidia": {
+     "us_weight_p50": 0.518,
+     "m_p50": 2.015,
+     "pull_vs_1_9_p50": 0.059
+    },
+    "amd": {
+     "us_weight_p50": 0.072,
+     "m_p50": 1.959,
+     "pull_vs_1_9_p50": 0.004
+    },
+    "tpu": {
+     "us_weight_p50": 0.22,
+     "m_p50": 1.494,
+     "pull_vs_1_9_p50": -0.088
+    },
+    "trn": {
+     "us_weight_p50": 0.103,
+     "m_p50": 1.849,
+     "pull_vs_1_9_p50": -0.005
+    },
+    "other_asic": {
+     "us_weight_p50": 0.079,
+     "m_p50": 2.023,
+     "pull_vs_1_9_p50": 0.009
+    }
+   }
+  }
+ },
+ "products": {
+  "b300": {
+   "name": "Nvidia B300 (GB300 NVL72 and HGX B300)",
+   "tdp_basis_w": 1400.0,
+   "in_rack_kw_per_pkg": [
+    1.8,
+    1.89,
+    1.98
+   ],
+   "r_in_rack_over_tdp": [
+    1.284,
+    1.352,
+    1.414
+   ],
+   "it_kw_per_pkg": [
+    2.03,
+    2.14,
+    2.26
+   ],
+   "facility_kw_per_pkg": [
+    2.6,
+    2.79,
+    2.97
+   ],
+   "m_facility_over_tdp": [
+    1.861,
+    1.99,
+    2.125
+   ],
+   "basis_1_9_kw_per_pkg": 2.66,
+   "year_owner_mix": 2027,
+   "label": "F, Fs, E"
+  },
+  "b200": {
+   "name": "Nvidia B200 (GB200 NVL72 and HGX B200)",
+   "tdp_basis_w": 1200.0,
+   "in_rack_kw_per_pkg": [
+    1.68,
+    1.75,
+    1.81
+   ],
+   "r_in_rack_over_tdp": [
+    1.398,
+    1.458,
+    1.509
+   ],
+   "it_kw_per_pkg": [
+    1.89,
+    1.98,
+    2.07
+   ],
+   "facility_kw_per_pkg": [
+    2.45,
+    2.6,
+    2.75
+   ],
+   "m_facility_over_tdp": [
+    2.038,
+    2.165,
+    2.295
+   ],
+   "basis_1_9_kw_per_pkg": 2.28,
+   "year_owner_mix": 2026,
+   "label": "F, Fs, E"
+  },
+  "r200": {
+   "name": "Nvidia R200 (Vera Rubin NVL72 and HGX Rubin)",
+   "tdp_basis_w": 2300.0,
+   "in_rack_kw_per_pkg": [
+    2.81,
+    3.02,
+    3.19
+   ],
+   "r_in_rack_over_tdp": [
+    1.222,
+    1.314,
+    1.389
+   ],
+   "it_kw_per_pkg": [
+    3.17,
+    3.42,
+    3.64
+   ],
+   "facility_kw_per_pkg": [
+    4.09,
+    4.44,
+    4.78
+   ],
+   "m_facility_over_tdp": [
+    1.779,
+    1.932,
+    2.08
+   ],
+   "basis_1_9_kw_per_pkg": 4.37,
+   "year_owner_mix": 2027,
+   "label": "Fs, E"
+  },
+  "vr300": {
+   "name": "Nvidia VR300 Rubin Ultra (Oberon 72-package racks in 2027; Kyber NVL144 from 2028)",
+   "tdp_basis_w": 2800.0,
+   "in_rack_kw_per_pkg": [
+    3.94,
+    4.25,
+    4.5
+   ],
+   "r_in_rack_over_tdp": [
+    1.409,
+    1.517,
+    1.607
+   ],
+   "it_kw_per_pkg": [
+    4.46,
+    4.81,
+    5.12
+   ],
+   "facility_kw_per_pkg": [
+    5.74,
+    6.25,
+    6.74
+   ],
+   "m_facility_over_tdp": [
+    2.052,
+    2.231,
+    2.406
+   ],
+   "basis_1_9_kw_per_pkg": 5.32,
+   "year_owner_mix": 2027,
+   "label": "Fs, E"
+  },
+  "h100": {
+   "name": "Nvidia H100/H200 (HGX)",
+   "tdp_basis_w": 700.0,
+   "in_rack_kw_per_pkg": [
+    1.21,
+    1.27,
+    1.34
+   ],
+   "r_in_rack_over_tdp": [
+    1.722,
+    1.821,
+    1.92
+   ],
+   "it_kw_per_pkg": [
+    1.36,
+    1.44,
+    1.53
+   ],
+   "facility_kw_per_pkg": [
+    1.77,
+    1.9,
+    2.03
+   ],
+   "m_facility_over_tdp": [
+    2.522,
+    2.708,
+    2.902
+   ],
+   "basis_1_9_kw_per_pkg": 1.33,
+   "year_owner_mix": 2026,
+   "label": "F, E"
+  },
+  "tpu7": {
+   "name": "Google TPU v7 Ironwood",
+   "tdp_basis_w": 960.0,
+   "in_rack_kw_per_pkg": [
+    1.04,
+    1.1,
+    1.16
+   ],
+   "r_in_rack_over_tdp": [
+    1.085,
+    1.142,
+    1.213
+   ],
+   "it_kw_per_pkg": [
+    1.14,
+    1.21,
+    1.29
+   ],
+   "facility_kw_per_pkg": [
+    1.34,
+    1.43,
+    1.54
+   ],
+   "m_facility_over_tdp": [
+    1.393,
+    1.492,
+    1.605
+   ],
+   "basis_1_9_kw_per_pkg": 1.82,
+   "year_owner_mix": 2027,
+   "label": "F, E"
+  },
+  "tpu6e": {
+   "name": "Google TPU v6e Trillium",
+   "tdp_basis_w": 380.0,
+   "in_rack_kw_per_pkg": [
+    0.53,
+    0.58,
+    0.64
+   ],
+   "r_in_rack_over_tdp": [
+    1.4,
+    1.526,
+    1.678
+   ],
+   "it_kw_per_pkg": [
+    0.59,
+    0.64,
+    0.71
+   ],
+   "facility_kw_per_pkg": [
+    0.69,
+    0.76,
+    0.84
+   ],
+   "m_facility_over_tdp": [
+    1.809,
+    1.994,
+    2.208
+   ],
+   "basis_1_9_kw_per_pkg": 0.72,
+   "year_owner_mix": 2026,
+   "label": "E"
+  },
+  "tpu8i": {
+   "name": "Google TPU 8i",
+   "tdp_basis_w": 1000.0,
+   "in_rack_kw_per_pkg": [
+    1.08,
+    1.15,
+    1.24
+   ],
+   "r_in_rack_over_tdp": [
+    1.077,
+    1.151,
+    1.244
+   ],
+   "it_kw_per_pkg": [
+    1.18,
+    1.27,
+    1.38
+   ],
+   "facility_kw_per_pkg": [
+    1.39,
+    1.5,
+    1.64
+   ],
+   "m_facility_over_tdp": [
+    1.387,
+    1.505,
+    1.642
+   ],
+   "basis_1_9_kw_per_pkg": 1.9,
+   "year_owner_mix": 2027,
+   "label": "E"
+  },
+  "tpu8t": {
+   "name": "Google TPU 8t",
+   "tdp_basis_w": 1100.0,
+   "in_rack_kw_per_pkg": [
+    1.19,
+    1.27,
+    1.37
+   ],
+   "r_in_rack_over_tdp": [
+    1.077,
+    1.151,
+    1.245
+   ],
+   "it_kw_per_pkg": [
+    1.3,
+    1.4,
+    1.51
+   ],
+   "facility_kw_per_pkg": [
+    1.53,
+    1.66,
+    1.81
+   ],
+   "m_facility_over_tdp": [
+    1.388,
+    1.505,
+    1.641
+   ],
+   "basis_1_9_kw_per_pkg": 2.09,
+   "year_owner_mix": 2027,
+   "label": "E"
+  },
+  "trn2": {
+   "name": "Amazon Trainium2",
+   "tdp_basis_w": 500.0,
+   "in_rack_kw_per_pkg": [
+    0.65,
+    0.71,
+    0.77
+   ],
+   "r_in_rack_over_tdp": [
+    1.294,
+    1.411,
+    1.538
+   ],
+   "it_kw_per_pkg": [
+    0.73,
+    0.8,
+    0.87
+   ],
+   "facility_kw_per_pkg": [
+    0.88,
+    0.96,
+    1.06
+   ],
+   "m_facility_over_tdp": [
+    1.75,
+    1.929,
+    2.123
+   ],
+   "basis_1_9_kw_per_pkg": 0.95,
+   "year_owner_mix": 2026,
+   "label": "Fs, E"
+  },
+  "trn3": {
+   "name": "Amazon Trainium3",
+   "tdp_basis_w": 700.0,
+   "in_rack_kw_per_pkg": [
+    0.95,
+    1.08,
+    1.23
+   ],
+   "r_in_rack_over_tdp": [
+    1.358,
+    1.537,
+    1.754
+   ],
+   "it_kw_per_pkg": [
+    1.07,
+    1.22,
+    1.39
+   ],
+   "facility_kw_per_pkg": [
+    1.29,
+    1.47,
+    1.69
+   ],
+   "m_facility_over_tdp": [
+    1.842,
+    2.104,
+    2.412
+   ],
+   "basis_1_9_kw_per_pkg": 1.33,
+   "year_owner_mix": 2027,
+   "label": "Fs, E"
+  },
+  "trn4": {
+   "name": "Amazon Trainium4",
+   "tdp_basis_w": 1200.0,
+   "in_rack_kw_per_pkg": [
+    1.47,
+    1.58,
+    1.7
+   ],
+   "r_in_rack_over_tdp": [
+    1.222,
+    1.313,
+    1.417
+   ],
+   "it_kw_per_pkg": [
+    1.66,
+    1.79,
+    1.93
+   ],
+   "facility_kw_per_pkg": [
+    1.98,
+    2.16,
+    2.35
+   ],
+   "m_facility_over_tdp": [
+    1.65,
+    1.796,
+    1.96
+   ],
+   "basis_1_9_kw_per_pkg": 2.28,
+   "year_owner_mix": 2027,
+   "label": "E"
+  },
+  "mi355": {
+   "name": "AMD MI355X",
+   "tdp_basis_w": 1400.0,
+   "in_rack_kw_per_pkg": [
+    1.79,
+    1.9,
+    2.04
+   ],
+   "r_in_rack_over_tdp": [
+    1.278,
+    1.36,
+    1.457
+   ],
+   "it_kw_per_pkg": [
+    2.02,
+    2.16,
+    2.32
+   ],
+   "facility_kw_per_pkg": [
+    2.61,
+    2.82,
+    3.06
+   ],
+   "m_facility_over_tdp": [
+    1.865,
+    2.017,
+    2.186
+   ],
+   "basis_1_9_kw_per_pkg": 2.66,
+   "year_owner_mix": 2027,
+   "label": "F, Fs, E"
+  },
+  "mi350": {
+   "name": "AMD MI350X and MI325X (air-cooled 8-GPU servers)",
+   "tdp_basis_w": 1000.0,
+   "in_rack_kw_per_pkg": [
+    1.48,
+    1.58,
+    1.7
+   ],
+   "r_in_rack_over_tdp": [
+    1.477,
+    1.576,
+    1.7
+   ],
+   "it_kw_per_pkg": [
+    1.67,
+    1.79,
+    1.93
+   ],
+   "facility_kw_per_pkg": [
+    2.18,
+    2.36,
+    2.58
+   ],
+   "m_facility_over_tdp": [
+    2.181,
+    2.364,
+    2.576
+   ],
+   "basis_1_9_kw_per_pkg": 1.9,
+   "year_owner_mix": 2026,
+   "label": "E"
+  },
+  "mi300": {
+   "name": "AMD MI300X",
+   "tdp_basis_w": 750.0,
+   "in_rack_kw_per_pkg": [
+    1.16,
+    1.25,
+    1.33
+   ],
+   "r_in_rack_over_tdp": [
+    1.546,
+    1.66,
+    1.767
+   ],
+   "it_kw_per_pkg": [
+    1.31,
+    1.41,
+    1.51
+   ],
+   "facility_kw_per_pkg": [
+    1.71,
+    1.86,
+    2.01
+   ],
+   "m_facility_over_tdp": [
+    2.286,
+    2.483,
+    2.685
+   ],
+   "basis_1_9_kw_per_pkg": 1.43,
+   "year_owner_mix": 2026,
+   "label": "E"
+  },
+  "mi450": {
+   "name": "AMD MI450 series (Helios racks)",
+   "tdp_basis_w": 2300.0,
+   "in_rack_kw_per_pkg": [
+    2.89,
+    3.08,
+    3.28
+   ],
+   "r_in_rack_over_tdp": [
+    1.259,
+    1.338,
+    1.427
+   ],
+   "it_kw_per_pkg": [
+    3.27,
+    3.49,
+    3.73
+   ],
+   "facility_kw_per_pkg": [
+    4.22,
+    4.56,
+    4.93
+   ],
+   "m_facility_over_tdp": [
+    1.836,
+    1.982,
+    2.143
+   ],
+   "basis_1_9_kw_per_pkg": 4.37,
+   "year_owner_mix": 2027,
+   "label": "E"
+  },
+  "mtia": {
+   "name": "Meta MTIA",
+   "tdp_basis_w": 1450.0,
+   "in_rack_kw_per_pkg": [
+    1.88,
+    2.05,
+    2.24
+   ],
+   "r_in_rack_over_tdp": [
+    1.295,
+    1.413,
+    1.545
+   ],
+   "it_kw_per_pkg": [
+    2.12,
+    2.32,
+    2.54
+   ],
+   "facility_kw_per_pkg": [
+    2.62,
+    2.89,
+    3.19
+   ],
+   "m_facility_over_tdp": [
+    1.805,
+    1.994,
+    2.201
+   ],
+   "basis_1_9_kw_per_pkg": 2.75,
+   "year_owner_mix": 2027,
+   "label": "E"
+  },
+  "maia": {
+   "name": "Microsoft Maia",
+   "tdp_basis_w": 900.0,
+   "in_rack_kw_per_pkg": [
+    1.17,
+    1.27,
+    1.39
+   ],
+   "r_in_rack_over_tdp": [
+    1.295,
+    1.413,
+    1.544
+   ],
+   "it_kw_per_pkg": [
+    1.32,
+    1.44,
+    1.58
+   ],
+   "facility_kw_per_pkg": [
+    1.62,
+    1.79,
+    1.98
+   ],
+   "m_facility_over_tdp": [
+    1.805,
+    1.994,
+    2.201
+   ],
+   "basis_1_9_kw_per_pkg": 1.71,
+   "year_owner_mix": 2027,
+   "label": "E"
+  },
+  "openai_xpu": {
+   "name": "OpenAI and other XPUs",
+   "tdp_basis_w": 1000.0,
+   "in_rack_kw_per_pkg": [
+    1.3,
+    1.41,
+    1.54
+   ],
+   "r_in_rack_over_tdp": [
+    1.295,
+    1.413,
+    1.544
+   ],
+   "it_kw_per_pkg": [
+    1.46,
+    1.6,
+    1.75
+   ],
+   "facility_kw_per_pkg": [
+    1.96,
+    2.18,
+    2.41
+   ],
+   "m_facility_over_tdp": [
+    1.965,
+    2.176,
+    2.407
+   ],
+   "basis_1_9_kw_per_pkg": 1.9,
+   "year_owner_mix": 2027,
+   "label": "E"
+  },
+  "other_2026": {
+   "name": "Other accelerators 2026 (MTIA, Maia, Inferentia, Gaudi and others)",
+   "tdp_basis_w": 900.0,
+   "in_rack_kw_per_pkg": [
+    1.17,
+    1.27,
+    1.39
+   ],
+   "r_in_rack_over_tdp": [
+    1.295,
+    1.413,
+    1.544
+   ],
+   "it_kw_per_pkg": [
+    1.32,
+    1.44,
+    1.58
+   ],
+   "facility_kw_per_pkg": [
+    1.7,
+    1.87,
+    2.07
+   ],
+   "m_facility_over_tdp": [
+    1.887,
+    2.082,
+    2.294
+   ],
+   "basis_1_9_kw_per_pkg": 1.71,
+   "year_owner_mix": 2026,
+   "label": "E"
+  }
+ },
+ "components": {
+  "outside_rack_gpu": [
+   1.103,
+   1.133,
+   1.164
+  ],
+  "outside_rack_tpu": [
+   1.073,
+   1.103,
+   1.134
+  ],
+  "peak_pue_2026": {
+   "google": [
+    1.137,
+    1.183,
+    1.231
+   ],
+   "amazon": [
+    1.158,
+    1.205,
+    1.258
+   ],
+   "hyper": [
+    1.205,
+    1.26,
+    1.315
+   ],
+   "other": [
+    1.305,
+    1.372,
+    1.443
+   ]
+  },
+  "nvidia_other_share_2027": [
+   0.444,
+   0.5,
+   0.555
+  ]
+ },
+ "epoch": {
+  "flat_m": 2.5,
+  "flat_f": 1.316,
+  "site_m": 2.231,
+  "site_f": 1.174,
+  "note": "Epoch's flat 2.5 x TDP and its site method (IT 1.74 x TDP, US peak PUE 1.282) applied to all chips."
+ },
+ "gap_model_cases": {
+  "_note": "f = facility W per W of chip TDP / 1.9, as (p50, p10, p90) per year 2026-2030 for gap model v4.6. f_us multiplies US chips and f_global global chips; rho_years = correlation of the f draws between consecutive years (normal scores); 2029-2030 carry 2028.",
+  "fac_ws15": {
+   "f_us": [
+    [
+     1.0066,
+     0.9509,
+     1.0648
+    ],
+    [
+     0.9909,
+     0.9318,
+     1.0524
+    ],
+    [
+     0.9886,
+     0.929,
+     1.0509
+    ],
+    [
+     0.9886,
+     0.929,
+     1.0509
+    ],
+    [
+     0.9886,
+     0.929,
+     1.0509
+    ]
+   ],
+   "f_global": [
+    [
+     1.0148,
+     0.9586,
+     1.0737
+    ],
+    [
+     0.9961,
+     0.9366,
+     1.0579
+    ],
+    [
+     0.9962,
+     0.9359,
+     1.059
+    ],
+    [
+     0.9962,
+     0.9359,
+     1.059
+    ],
+    [
+     0.9962,
+     0.9359,
+     1.059
+    ]
+   ],
+   "rho_years": [
+    0.914,
+    0.972,
+    1.0,
+    1.0
+   ]
+  },
+  "pue_1_2": {
+   "f_us": [
+    [
+     0.9456,
+     0.9045,
+     0.9883
+    ],
+    [
+     0.9395,
+     0.8933,
+     0.9866
+    ],
+    [
+     0.9469,
+     0.9004,
+     0.994
+    ],
+    [
+     0.9469,
+     0.9004,
+     0.994
+    ],
+    [
+     0.9469,
+     0.9004,
+     0.994
+    ]
+   ]
+  },
+  "all_gpu_sites_other_pue": {
+   "f_us": [
+    [
+     1.0398,
+     0.9781,
+     1.1046
+    ],
+    [
+     1.0226,
+     0.9579,
+     1.0904
+    ],
+    [
+     1.0211,
+     0.9555,
+     1.0902
+    ],
+    [
+     1.0211,
+     0.9555,
+     1.0902
+    ],
+    [
+     1.0211,
+     0.9555,
+     1.0902
+    ]
+   ]
+  },
+  "global_mix_for_us": {
+   "f_us": [
+    [
+     1.0148,
+     0.9586,
+     1.0737
+    ],
+    [
+     0.9961,
+     0.9366,
+     1.0579
+    ],
+    [
+     0.9962,
+     0.9359,
+     1.059
+    ],
+    [
+     0.9962,
+     0.9359,
+     1.059
+    ],
+    [
+     0.9962,
+     0.9359,
+     1.059
+    ]
+   ]
+  },
+  "epoch_flat": {
+   "f_const": 1.3158
+  },
+  "epoch_site": {
+   "f_const": 1.174
+  },
+  "prov_deep": {
+   "prov": [
+    [
+     1.0,
+     0.97,
+     1.0
+    ],
+    [
+     0.9,
+     0.85,
+     0.96
+    ],
+    [
+     0.85,
+     0.78,
+     0.92
+    ],
+    [
+     0.83,
+     0.76,
+     0.9
+    ],
+    [
+     0.82,
+     0.75,
+     0.9
+    ]
+   ]
+  },
+  "prov_1": {
+   "prov": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  }
+ },
+ "site_checks": [
+  {
+   "site": "Stargate Abilene (Oracle, Crusoe; GB200)",
+   "chips": 300000,
+   "disclosed_mw": 618,
+   "disclosed_basis": "IT",
+   "model_in_rack_mw": [
+    503.0,
+    525.0,
+    543.0
+   ],
+   "model_it_mw": [
+    567.0,
+    594.0,
+    620.0
+   ],
+   "model_facility_mw": [
+    762.0,
+    815.0,
+    870.0
+   ],
+   "basis_1_9_facility_mw": 684.0,
+   "epoch_flat_facility_mw": 900.0,
+   "note": "Oracle's September 2026 call: 6 of 8 buildings delivered, 618 MW (Fs); Crusoe: up to ~50k GPUs per building and 200 MW+ of IT for buildings 1-2 (Fs via Epoch). 618 MW read as IT (I).",
+   "model_facility_mw_at_site_pue": [
+    793.0,
+    832.0,
+    869.0
+   ],
+   "model_it_vs_disclosed_p50": -0.039
+  },
+  {
+   "site": "Colossus 2 (xAI; GB200)",
+   "chips": 110000,
+   "disclosed_mw": 200,
+   "disclosed_basis": "cooling",
+   "model_in_rack_mw": [
+    185.0,
+    192.0,
+    199.0
+   ],
+   "model_it_mw": [
+    208.0,
+    218.0,
+    227.0
+   ],
+   "model_facility_mw": [
+    279.0,
+    299.0,
+    319.0
+   ],
+   "basis_1_9_facility_mw": 251.0,
+   "epoch_flat_facility_mw": 330.0,
+   "note": "SemiAnalysis counted 119 air-cooled chillers, ~200 MW of cooling, for ~110k GB200 (Fs). Cooling is sized at or above IT heat, so IT <= ~200 MW (I). Epoch: 239 MW IT, 323 MW facility (its own rule, partly circular).",
+   "model_facility_mw_at_site_pue": [
+    281.0,
+    294.0,
+    307.0
+   ],
+   "model_it_vs_cooling_p50": 0.089
+  },
+  {
+   "site": "Anthropic on Google TPUs (2026)",
+   "chips": 1000000,
+   "disclosed_mw": 1000,
+   "disclosed_basis": "facility, lower bound",
+   "model_in_rack_mw": [
+    1042.0,
+    1096.0,
+    1165.0
+   ],
+   "model_it_mw": [
+    1143.0,
+    1210.0,
+    1290.0
+   ],
+   "model_facility_mw": [
+    1337.0,
+    1433.0,
+    1541.0
+   ],
+   "basis_1_9_facility_mw": 1824.0,
+   "epoch_flat_facility_mw": 2400.0,
+   "note": "Up to 1M TPUs bring 'well over a gigawatt' online in 2026 (Anthropic, 2025-10-23, F).",
+   "model_facility_vs_floor_p50": 0.433
+  },
+  {
+   "site": "Microsoft Fairwater Atlanta (GB200/GB300 racks)",
+   "chips": 72,
+   "disclosed_mw": 0.14,
+   "disclosed_basis": "rack",
+   "model_in_rack_mw": [
+    0.129,
+    0.136,
+    0.143
+   ],
+   "model_it_mw": [
+    0.146,
+    0.154,
+    0.162
+   ],
+   "model_facility_mw": [
+    0.181,
+    0.194,
+    0.208
+   ],
+   "basis_1_9_facility_mw": 0.192,
+   "epoch_flat_facility_mw": 0.252,
+   "note": "~140 kW per rack of 72 Blackwell GPUs; 1,360 kW per row (Microsoft, 2025-11-12, F).",
+   "model_facility_mw_at_site_pue": [
+    0.197,
+    0.208,
+    0.219
+   ],
+   "model_rack_vs_disclosed_p50": -0.027
+  }
+ ],
+ "prov_evidence": {
+  "polca": "Microsoft POLCA (arXiv 2308.12908, ASPLOS 2024): inference clusters draw at most ~80% of provisioned power, so ~30% more servers fit under capping in simulation; training differs (F).",
+  "smoothing": "Nvidia GB300 NVL72 power smoothing: 65 J of capacitors per GPU; grid-side peak -30% on Megatron training, best case (Nvidia developer blog via Utility Dive and Futurum, F/Fs).",
+  "max_q": "Vera Rubin NVL72 at Max-Q draws ~18% less than at Max-P (SemiAnalysis, Fs).",
+  "model_prov": "Model keeps prov: 1.00 (0.97-1.00) 2026, 0.96 (0.90-1.00) 2027, 0.93 (0.85-1.00) 2028, 0.91 (0.82-1.00) 2029, 0.90 (0.80-1.00) 2030. The evidence supports the direction; case prov_deep tests a POLCA-style path and prov_1 removes it."
+ },
+ "sources": {
+  "trendforce_gb300": "https://www.trendforce.com/presscenter/news/20250318-12522.html",
+  "trendforce_vr_kyber": "https://www.trendforce.com/presscenter/news/20260625-13121.html",
+  "nvidia_dgx_gb200": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+  "nvidia_dgx_b300": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
+  "hpe_gb300": "https://buy.hpe.com/us/en/compute/rack-scale-system/nvidia-nvl-system/nvidia-gb300-nvl72-by-hpe/p/1014890105",
+  "supermicro_gb200": "https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB200_NVL72.pdf",
+  "lenovo_gb300": "https://lenovopress.lenovo.com/lp2357.pdf",
+  "spheron_gb300": "https://www.spheron.network/blog/gb300-nvl72-power-consumption-and-liquid-cooling-requirement/",
+  "microsoft_fairwater": "https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/",
+  "gigabyte_hgx_b300": "https://gigabyte.com/Enterprise/GIGAPOD-Rack-Scale/AI-DLC-Rack_NVIDIA-HGX-B300",
+  "gigabyte_mi355x": "https://www.gigabyte.com/Enterprise/GIGAPOD-Rack-Scale/AI-DLC-Rack_AMD-Instinct-MI355X",
+  "register_mi355x": "https://www.theregister.com/2025/06/12/amd_mi355x/",
+  "twocrsi_rubin": "https://2crsi.com/nvidia-from-blackwell-to-rubin-platforms-power-and-cooling",
+  "semianalysis_vr": "https://newsletter.semianalysis.com/p/vera-rubin-nvl72-vs-gb200-nvl72-inference",
+  "toms_kyber": "https://www.tomshardware.com/pc-components/gpus/nvidia-shows-off-rubin-ultra-with-600-000-watt-kyber-racks-and-infrastructure-coming-in-2027",
+  "register_kyber": "https://www.theregister.com/2025/03/19/nvidia_charts_course_for_600kw",
+  "google_ironwood": "https://blog.google/products/google-cloud/ironwood-tpu-age-of-inference/",
+  "semianalysis_trainium2": "https://newsletter.semianalysis.com/p/amazons-ai-self-sufficiency-trainium2-architecture-networking",
+  "toms_trainium_1kw": "https://www.tomshardware.com/tech-industry/artificial-intelligence/amazon-web-services-hints-at-1000-watt-next-generation-trainium-ai-chip-aws-lays-the-groundwork-for-liquid-cooled-data-centers-to-house-next-gen-ai-chips",
+  "toms_trainium3": "https://www.tomshardware.com/tech-industry/artificial-intelligence/amazon-launches-trainium3-ai-accelerator-competing-directly-against-blackwell-ultra-in-fp8-performance-new-trn3-gen2-ultraserver-takes-vertical-scaling-notes-from-nvidias-playbook",
+  "epoch_data_centers": "https://epoch.ai/data/ai-data-centers",
+  "epoch_dc_method": "https://epoch.ai/data/data-centers-documentation/methodology",
+  "epoch_power_insight": "https://epoch.ai/data-insights/ai-datacenter-power",
+  "google_pue": "https://www.datacenters.google/efficiency",
+  "aws_pue": "https://aws.amazon.com/sustainability/data-centers/",
+  "nvidia_45c": "https://www.facilitiesdive.com/news/no-chillers-needed-for-vera-rubin-server-racks-nvidia-ceo/809216/",
+  "semianalysis_colossus2": "https://newsletter.semianalysis.com/p/xais-colossus-2-first-gigawatt-datacenter",
+  "anthropic_tpus": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
+  "crusoe_abilene": "https://www.crusoe.ai/blog/an-inside-look-at-the-abilene-ai-data-center",
+  "polca": "https://arxiv.org/abs/2308.12908",
+  "nvidia_smoothing": "https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai"
+ }
+}

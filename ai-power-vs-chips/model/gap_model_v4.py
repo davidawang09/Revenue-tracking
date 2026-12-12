@@ -1,4 +1,15 @@
-"""v4.5 (2026-12-12): WS13 re-anchors the power side's AI share, install-lag credit and reused MW
+"""v4.6 (2026-12-12): WS15 checks the chip side's 1.9 x chip-TDP basis product by product
+(supply/facility_power/build_facility_power.py, facility_power_balance.json). Facility W per W of chip TDP = in-rack
+power per package (rack kW / packages) x IT outside the rack x design peak PUE, weighted by each year's US chip mix:
+1.91 / 1.88 / 1.88 p50 (2026-2028), so f = m / 1.9 = 1.007 / 0.991 / 0.989 (P10-P90 about +-6%). Two errors offset:
+rack and network overhead per chip watt is lower than the old basis assumed (IT 1.50 x TDP vs 1.58: B300, Rubin and
+TPU racks carry less CPU and switch power per GPU watt than H100-era servers) and peak PUE is higher (1.25-1.28 vs 1.2).
+Each run draws f (Z["fac"], drawn after all v4.5 draws, so v4.5 draws are unchanged) and multiplies US chips by f_us and
+global chips by f_global; who_binds still ranks the count (1.9 basis). The case facility_1_9 reproduces v4.5. New
+cases: facility_1_9, pue_1_2, all_gpu_sites_other_pue, global_mix_for_us, epoch_site (IT 1.74 x TDP x PUE 1.282 for all
+chips, f 1.174), epoch_flat (2.5 x TDP, f 1.316), prov_deep (POLCA-style oversubscription) and prov_1 (none).
+v4.5 results are kept in results/gap_results_v4_5.json; out["vs_v4_5"] holds the deltas.
+v4.5 (2026-12-12): WS13 re-anchors the power side's AI share, install-lag credit and reused MW
 (supply/ai_share/build_ai_share.py, ai_share_balance.json). AI share: non-AI new power is a GW amount, not a share,
 so AI share = clip((1 - base / total) / (1 + k), 0.7, 0.98) per draw, with base = US non-AI IT energy growth x PUE /
 8.76 / load factor (1.44 GW a year p50, 1.04-1.97; LBNL 2025 Update, IEA, LBNL 2018-2024) and k = CPU and storage
@@ -111,6 +122,15 @@ Z["nonai"] = ar1(5, 0.8, N)
 Z["lag"] = rng.standard_normal(N)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# v4.6 (WS15): facility power per chip watt. Drawn after every v4.5 draw (common random numbers); year-to-year links
+# from WS15's own draws (rho_years), 2029-2030 carry 2028.
+WS15 = json.load(open(os.path.join(HERE, "..", "supply", "facility_power", "out", "facility_power_balance.json")))["gap_model_cases"]
+_rf = WS15["fac_ws15"]["rho_years"]
+Z["fac"] = np.empty((N, 5))
+Z["fac"][:, 0] = rng.standard_normal(N)
+for _t in range(1, 5):
+    _r = min(float(_rf[_t - 1]), 1.0)
+    Z["fac"][:, _t] = _r * Z["fac"][:, _t - 1] + (math.sqrt(1 - _r * _r) * rng.standard_normal(N) if _r < 1.0 else 0.0)
 CI = json.load(open(os.path.join(HERE, "results", "chip_inputs_v4.json")))
 G = CI["growth"]
 V3_CHIPS = dict(chip26=(28.0, 24.0, 32.5), chip27=(44.0, 37.0, 53.0),
@@ -150,6 +170,10 @@ BASE = dict(
     reuse=[tuple(x) for x in WS13["ws13"]["reuse"]],             # v4.5: 1.27 / 1.42 / 1.55 / 2.02 / 2.15 p50
     power_mult=[1, 1, 1, 1, 1],
     grid_mult=[1, 1, 1, 1, 1],
+    # v4.6 (WS15): facility W per chip-TDP W / 1.9, per year (p50, p10, p90); None = the v4.5 basis (f = 1)
+    fac_us=[tuple(x) for x in WS15["fac_ws15"]["f_us"]],
+    fac_global=[tuple(x) for x in WS15["fac_ws15"]["f_global"]],
+    fac_const=None,                # a fixed f for all years (Epoch's bases)
 )
 
 def simulate(p):
@@ -163,13 +187,22 @@ def simulate(p):
             cg[:, 2] = two_piece(b * Z["chip"][:, 2] + math.sqrt(1 - b * b) * Z["g"][:, 2], *p["chip28"])
             continue
         cg[:, t] = cg[:, t - 1] * two_piece(0.6 * Z["chip"][:, t] + 0.8 * Z["g"][:, t], m, lo, hi)
-    cu = np.empty((N, 5))
+    cu = np.empty((N, 5)); cgf = np.empty((N, 5))
     rs = p.get("share_pow_rho", 0.0)   # v4.4 case chips_follow_power: US share scores lean on US power scores
     zs = Z["share"] if not rs else rs * Z["pow"] + math.sqrt(1 - rs * rs) * Z["share"]
     for t in range(5):
         s = np.clip(two_piece_lin(zs[:, t], *p["us_share"][t]), 0.5, 0.85)
         v = np.clip(two_piece_lin(Z["prov"][:, t], *p["prov"][t]), 0.75, 1.0)
-        cu[:, t] = cg[:, t] * s * v
+        # v4.6: facility power per chip watt vs the 1.9 basis (WS15); the count cg stays on the 1.9 basis
+        if p.get("fac_const"):
+            fu = fg = float(p["fac_const"])
+        elif p.get("fac_us"):
+            fu = two_piece(Z["fac"][:, t], *p["fac_us"][t])
+            fg = two_piece(Z["fac"][:, t], *(p.get("fac_global") or p["fac_us"])[t])
+        else:
+            fu = fg = 1.0
+        cu[:, t] = cg[:, t] * s * v * fu
+        cgf[:, t] = cg[:, t] * fg
     ob = np.clip(two_piece_lin(Z["ob"], 1.50, 1.35, 1.65), 1.25, 1.8)
     grid = np.empty((N, 5)); btm = np.empty((N, 5)); tot = np.empty((N, 5)); pai = np.empty((N, 5))
     for t in range(5):
@@ -199,7 +232,7 @@ def simulate(p):
         pai[:, t] = tsh * a + r
         sh[:, t], cr[:, t], ru[:, t] = a, tsh - tot[:, t], r
         prev = tot[:, t]
-    return dict(chip_global=cg, chip_us=cu, grid=grid, btm=btm, total_on=tot, power_ai=pai, gap=cu - pai,
+    return dict(chip_global=cgf, chip_count=cg, chip_us=cu, grid=grid, btm=btm, total_on=tot, power_ai=pai, gap=cu - pai,
                 ai_share=sh, lag_credit=cr, reuse=ru)
 
 def pct(x):
@@ -214,7 +247,8 @@ def summarize(r):
     en = np.diff(cum_on, axis=1, prepend=0.0)
     rows = []
     for t, y in enumerate(YEARS):
-        rows.append(dict(year=y, chip_global=pct(r["chip_global"][:, t]), chip_us=pct(r["chip_us"][:, t]),
+        rows.append(dict(year=y, chip_global=pct(r["chip_global"][:, t]), chip_global_count=pct(r["chip_count"][:, t]),
+                         chip_us=pct(r["chip_us"][:, t]),
                          grid=pct(r["grid"][:, t]), btm_load=pct(r["btm"][:, t]), total_on=pct(r["total_on"][:, t]),
                          power_ai=pct(r["power_ai"][:, t]), gap=pct(r["gap"][:, t]), cum_gap=pct(cum[:, t]),
                          p_chips_bind=round(float((r["gap"][:, t] < 0).mean()), 3),
@@ -239,7 +273,8 @@ def who_binds(r):
             d["chips_2026_supply"] = float(chips.mean())
         else:
             bins = rbin[str(y)]
-            rk = np.argsort(np.argsort(r["chip_global"][:, t])) * len(bins) // N
+            # v4.6: rank the chip count (1.9 basis), not facility GW, so the link to chip_inputs' bins is unchanged
+            rk = np.argsort(np.argsort(r["chip_count"][:, t])) * len(bins) // N
             for name in bins[0]:
                 d[name] = float((chips * np.array([b[name] for b in bins])[rk]).mean())
         res.append({"year": y, **{k: round(v, 3) for k, v in d.items()}})
@@ -342,6 +377,17 @@ scen = {
                              k_agentic=[tuple(x) for x in WS13["lbnl_cpu_flat"]["k_agentic"]]),
     "nonai_at_2018_2024_pace": variant(nonai_base=[tuple(x) for x in WS13["nonai_at_2018_2024_pace"]["nonai_base"]]),
     "lag_2m": variant(lag_months=[(2.0, 1.5, 2.5)] * 5),
+    # 14) WS15 (supply/facility_power): the v4.5 basis (reproduces v4.5); all sites at PUE 1.2 (rack and network effect
+    #     only); every GPU and AMD site at the non-hyperscaler PUE; the global mix for US chips; Epoch's site method and
+    #     its flat 2.5 x TDP on all chips; POLCA-style oversubscription; no oversubscription
+    "facility_1_9": variant(fac_us=None, fac_global=None),
+    "pue_1_2": variant(fac_us=[tuple(x) for x in WS15["pue_1_2"]["f_us"]], fac_global=None),
+    "all_gpu_sites_other_pue": variant(fac_us=[tuple(x) for x in WS15["all_gpu_sites_other_pue"]["f_us"]], fac_global=None),
+    "global_mix_for_us": variant(fac_us=[tuple(x) for x in WS15["global_mix_for_us"]["f_us"]]),
+    "epoch_site": variant(fac_const=WS15["epoch_site"]["f_const"]),
+    "epoch_flat": variant(fac_const=WS15["epoch_flat"]["f_const"]),
+    "prov_deep": variant(prov=[tuple(x) for x in WS15["prov_deep"]["prov"]]),
+    "prov_1": variant(prov=[tuple(x) for x in WS15["prov_1"]["prov"]]),
 }
 WS13_CASES = ("v4_4_power_side", "ws13_share_only", "ws13_lag_only", "ws13_reuse_only", "jll_mix", "lbnl_cpu_flat",
               "nonai_at_2018_2024_pace", "lag_2m")
@@ -383,6 +429,27 @@ out["checks"].update({"ws11_grid_p50": [g[0] for g in WS11_GRID[:3]], "v4_2_grid
                       "gov_pace_grid_p50": [g[0] for g in GOV_GRID[:3]], "ercot_pause_mult": ERCOT_MULT,
                       "gerstner_2027_power_mult": GERSTNER_27,
                       "ws12_us_share_p50": [x[0] for x in WS12_SHARE], "v4_3_us_share_p50": [x[0] for x in V43_SHARE]})
+v45_path = os.path.join(HERE, "results", "gap_results_v4_5.json")
+if os.path.exists(v45_path):
+    v45 = json.load(open(v45_path))
+    out["vs_v4_5"] = [{"year": a["year"], "chip_us_p50": [b5["chip_us"][1], a["chip_us"][1]],
+                       "chip_us_p10_p90": [[b5["chip_us"][0], b5["chip_us"][2]], [a["chip_us"][0], a["chip_us"][2]]],
+                       "chip_global_p50": [b5["chip_global"][1], a["chip_global"][1]],
+                       "gap_p50": [b5["gap"][1], a["gap"][1]], "gap_p10_p90": [[b5["gap"][0], b5["gap"][2]], [a["gap"][0], a["gap"][2]]],
+                       "cum_gap_p50": [b5["cum_gap"][1], a["cum_gap"][1]], "p_chips_bind": [b5["p_chips_bind"], a["p_chips_bind"]],
+                       "energized_p50": [b5["energized"][1], a["energized"][1]],
+                       "idle_chips_end_p50": [b5["idle_chips_end"][1], a["idle_chips_end"][1]],
+                       "idle_power_end_p50": [b5["idle_power_end"][1], a["idle_power_end"][1]],
+                       "idle_power_end_p90": [b5["idle_power_end"][2], a["idle_power_end"][2]],
+                       "p_idle_power_end": [b5["p_idle_power_end"], a["p_idle_power_end"]]}
+                      for a, b5 in zip(out["base"], v45["base"])]
+    out["weighted_v4_5"] = v45.get("weighted")
+    out["idle_power_end_weighted_v4_5"] = v45.get("idle_power_end_weighted")
+    out["who_binds_v4_5"] = v45.get("who_binds", {}).get("weighted")
+    out["scenarios_v4_5_gap_p_2027_2028"] = {n: [[r["gap"][1], r["p_chips_bind"]] for r in rows[1:3]] + [rows[2]["cum_gap"][1]]
+                                             for n, rows in v45["scenarios"].items()}
+out["checks"]["ws15_f_us_p50"] = [x[0] for x in WS15["fac_ws15"]["f_us"]]
+out["checks"]["ws15_f_global_p50"] = [x[0] for x in WS15["fac_ws15"]["f_global"]]
 v44_path = os.path.join(HERE, "results", "gap_results_v4_4.json")
 if os.path.exists(v44_path):
     v44 = json.load(open(v44_path))
@@ -468,14 +535,21 @@ if "vs_v4_1" in out:
     print("v4.1 -> now:", "weighted", out["weighted_v4_1"], "->", out["weighted"])
     for r in out["vs_v4_1"]:
         print(" ", r)
+if "vs_v4_5" in out:
+    print("v4.5 -> v4.6:", "weighted", out["weighted_v4_5"], "->", out["weighted"])
+    for r in out["vs_v4_5"]:
+        print(" ", r)
+    print("who binds (weighted) v4.5:", out["who_binds_v4_5"])
+    print("who binds (weighted) v4.6:", out["who_binds"]["weighted"])
+    print("idle power end weighted v4.5 -> v4.6:", out["idle_power_end_weighted_v4_5"], "->", out["idle_power_end_weighted"])
 if "vs_v4_4" in out:
-    print("v4.4 -> v4.5:", "weighted", out["weighted_v4_4"], "->", out["weighted"])
+    print("v4.4 -> now:", "weighted", out["weighted_v4_4"], "->", out["weighted"])
     for r in out["vs_v4_4"]:
         print(" ", r)
     print("who binds (weighted) v4.4:", out["who_binds_v4_4"])
-    print("who binds (weighted) v4.5:", out["who_binds"]["weighted"])
-    print("who binds (base) v4.5:", out["who_binds"]["base"])
-    print("idle power end weighted v4.4 -> v4.5:", out["idle_power_end_weighted_v4_4"], "->", out["idle_power_end_weighted"])
+    print("who binds (weighted) now:", out["who_binds"]["weighted"])
+    print("who binds (base) now:", out["who_binds"]["base"])
+    print("idle power end weighted v4.4 -> now:", out["idle_power_end_weighted_v4_4"], "->", out["idle_power_end_weighted"])
     for r in b:
         print("  ", r["year"], "AI share", r["ai_share"], "lag credit", r["lag_credit"], "reuse", r["reuse"], "power_ai", r["power_ai"])
 if "vs_v4_3" in out:
