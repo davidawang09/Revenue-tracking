@@ -611,6 +611,63 @@ ledger, the WS1 arrivals and the v4.2 results, and writes
   about 6 GW a year points to about 9 GW. About 8 GW a year fits the 12 GW base.
   ERCOT's large-load queue sets the 2027 Texas pace.
 
+## What the US-share check adds (2026-12-12)
+
+Supply-chain workstream 12. The question: what share of the world's new AI
+chips (all vendors except Huawei and Cambricon, facility-GW basis) lands at US
+sites each year? Model v4.3 used 75% / 72% / 69% / 67% / 65% (p50, 2026-2030),
+an estimate with no direct measure behind it. Scripts:
+`supply/us_share/fetch_epoch_imports.sh` (plain HTTP GET of Epoch AI's chip
+imports by country, CC BY 4.0), `supply/us_share/extract_epoch_imports.py`
+(shares by quarter and half-year) and `supply/us_share/build_us_share.py`
+(Monte Carlo, 200,000 draws, seed 20261220), which writes
+`supply/us_share/out/us_share_balance.json`.
+
+| Period | US share of chip power, world less China's own chips | Same, on compute (H100e) |
+|---|---|---|
+| 2024 | 60.8% | 64.2% |
+| 2025 | 71.8% | 73.8% |
+| 2025 H2 | 77.0% | 77.6% |
+| 2026 H1 | **78.6%** | 78.3% |
+
+Epoch's counts [F]; the basis (China's own chips left out, as in our global
+count) is ours [E]. Epoch's own text: 78% of new compute in H1 2026, 72% in
+2025, and 72% of the 27.4M H100e that arrived from 2022 to June 2026.
+
+| Year | US share, P10 / P50 / P90 [E] | v4.3 P50 | Non-US chips, GW (P50) |
+|---|---|---|---|
+| 2026 | 74.0 / **76.5** / 78.8% | 75% | 6.9 |
+| 2027 | 70.0 / **73.7** / 76.9% | 72% | 10.9 |
+| 2028 | 64.4 / **69.5** / 74.0% | 69% | 14.1 |
+| 2029 | 62.2 / **67.5** / 72.2% | 67% | |
+| 2030 | 59.7 / **65.4** / 70.6% | 65% | |
+
+- 2026 anchor: 78.6% in H1 2026 (sd 1.5 points). H2 (61% of the year's chips)
+  sits 0-4 points lower (P50 1.5) as Gulf, Korean and European sites start.
+  Chips kept in Taiwan (0-0.8 points) and undeclared non-US arrivals (0-1.5)
+  come off, because customs data cannot see them. Result 76.5% (74.0-78.8).
+- 2027-2028: WS4c chip GW by buyer times each buyer's US share, scaled so that
+  the 2026 mix equals the anchor. Against 2026, in P50 points: the mix moves to
+  US-heavy buyers (xAI, Anthropic, OpenAI, Alphabet) +1.7 / +2.0; named moves
+  abroad by buyer (Microsoft in Norway, the UK, Portugal, the UAE and India;
+  Stargate UAE through OpenAI and Oracle; Humain with Amazon and xAI; neoclouds
+  in Europe and DayOne sites in Asia; sovereign buyers in Korea, Australia and
+  the EU) −2.7 / −4.7; an ex-US acceleration (SemiAnalysis, 2026-10-19) −1.5 /
+  −4.0. 2029-2030: 0.5-3.5 points lower each year.
+- Top non-US destinations in H1 2026 [F, Epoch]: EU 5.3%, Malaysia 2.8%, India
+  2.7%, China 2.2% (imported chips), Australia 1.8%.
+- Cases: `china_reopens` (China buys H200-class chips at scale, 1.5 / 2.5 GW in
+  2027 / 2028) gives 70.8% / 65.7%; `ex_us_surge` (top of the ex-US range:
+  Gulf, Europe and India on time) gives 70.7% / 63.5%.
+- What it means: the US share is higher than v4.3 in 2026-2027 and about the
+  same from 2028. The chance that WS12 sits below the v4.3 P50 is 22% (2026),
+  27% (2027) and 45% (2028).
+- Limits: customs data show arrival, not operation. Epoch's data stop at June
+  2026, so H2 2026 and later years are our estimates.
+- What would move it [I]: Epoch's next quarterly update (2026 Q3). A US share
+  below about 75% in H2 2026 points to the low end (the `ex_us_surge` path);
+  78% or more keeps 2027 near 74%.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -785,6 +842,71 @@ So the grid check moves the 2026 call to "power binds" (99% of runs), makes
 2027 a coin flip, and leaves 2028-2030 where they were: chips (money) bind in
 86-88% of runs.
 
+## Model v4.4: US share from WS12 (2026-12-12)
+
+`model/gap_model_v4.py` now draws the US share of global chips from WS12
+(`supply/us_share/out/us_share_balance.json`, `gap_model_cases.us_share_ws12`)
+in place of the v4.3 estimate. The power side and global chips are unchanged.
+The v4.3 outputs are kept in `model/results/gap_results_v4_3.json`, and
+`vs_v4_3` in the results holds the deltas. The case `us_share_v4_3` gives the
+v4.3 numbers again.
+
+| Year | US share P50, v4.3 → v4.4 | US chips, GW | Gap, GW | P(chips bind) | Weighted (30% government pace) |
+|---|---|---|---|---|---|
+| 2026 | 75% → 76.5% | 21.7 → 22.2 (20.7-23.7) | +8.2 → +8.7 | 1.3% → 0.9% | 0.9% → 0.6% |
+| 2027 | 72% → 73.7% | 28.1 → 28.9 (25.4-32.5) | −1.0 → −0.3 | 56.6% → 51.9% | 49.7% → 44.9% |
+| 2028 | 69% → 69.5% | 29.1 → 29.4 (23.5-36.0) | −9.4 → −9.1 | 86.4% → 85.9% | 83.1% → 82.5% |
+| 2029 | 67% → 67.5% | 29.8 → 30.2 | −14.0 → −13.7 | 87.6% → 87.4% | 85.7% → 85.4% |
+| 2030 | 65% → 65.4% | 30.8 → 31.1 | −16.8 → −16.5 | 86.0% → 85.9% | 84.3% → 84.2% |
+
+- With carry-over (base medians): energized 13.5 → 13.5, 28.6 → 28.8 and
+  32.1 → 32.8 GW. Chips waiting at year end 8.2 → 8.7 GW (2026) and 7.0 → 8.2
+  GW (2027). Idle power at the end of 2028 2.6 → 1.1 GW (P10-P90 0-22.7), in
+  53% of runs (48% in the 70/30 view); on today's plans it reaches about 15 GW
+  at the end of 2029 and 32 GW at the end of 2030 (P50).
+- Who binds (70/30 view), 2027: power 50% → 55%, money 25% → 23%, substrates
+  12% → 11%, N3 logic 9% → 8%, purchases 4% → 3.5%. 2028: money 78% → 77%,
+  power 17% → 17.5%.
+- `chips_follow_power` links the share draw to the power draw (rho 0.4): the
+  medians stay the same and the 2027 gap range narrows a little (P10-P90 −8.6
+  to +6.4, against −9.0 to +6.8).
+- Racks, optics, trackers and the binding map were re-run on the v4.4 US chips
+  (US chips over global 0.758 / 0.698 / 0.635). The 2027 US power headroom over
+  chips falls to 0.2 GW (1.0 in v4.3), so a US cooling shortfall tops it in 20%
+  of runs (13%). A two-quarter Vera Rubin slip moves 2.9 GW of US chips into
+  2028. A US ban on Chinese optics modules leaves 1.6 GW (P90 8.7) of 2027 US
+  chips without optics (P 60%, was 55%). FT-900 net imports must average about
+  $96B a month in 2027, 12% above October's $85.6B, to carry 28.9 GW.
+
+| Case | What changes | 2027 | 2028 | Cumulative to end-2028 |
+|---|---|---|---|---|
+| Base (v4.4) | — | −0.3 (52%) | −9.1 (86%) | −1.1 |
+| `us_share_v4_3` | the v4.3 US share | −1.0 (57%) | −9.4 (86%) | −2.6 |
+| `china_reopens` | China buys H200-class chips at scale (WS12) | −1.4 (59%) | −10.7 (90%) | −3.9 |
+| `ex_us_surge` | top of the ex-US range (WS12) | −1.5 (60%) | −11.6 (92%) | −4.9 |
+| `chips_follow_power` | US share moves with US power (rho 0.4) | −0.3 (52%) | −9.1 (87%) | −1.1 |
+| `power_at_gov_pace` | grid at its v4.2 government-pace GW | +3.2 (29%) | −5.5 (75%) | +5.4 |
+| `gerstner_like_build` | 25 GW switched on in 2027 | +3.7 (26%) | −5.6 (76%) | +6.4 |
+| `ercot_pause_mid2027` | 1.9 GW of Texas grid adds slip from 2027 to 2028 | +1.9 (37%) | −11.6 (91%) | −1.5 |
+| `texas_freeze` | power × 0.85 in 2028, × 1.05 in 2029 | −0.3 (52%) | −2.8 (64%) | +5.2 |
+| `onsite_tracker_pace` | on-site at the tracker pace (WS7) | +4.4 (22%) | −1.9 (60%) | +10.8 |
+| `onsite_ws7` | on-site from WS7 maker output | −0.3 (52%) | −9.6 (89%) | −1.6 |
+| `hv_gear_binds` | transformers bind (WS8) | 0.0 (50%) | −6.1 (77%) | +2.2 |
+| `labor_binds` | electricians bind (WS9) | +0.2 (49%) | −3.8 (69%) | +4.6 |
+| `no_money_cap` | v4.1 chips without the money cap | +1.2 (43%) | −9.3 (85%) | +0.1 |
+| `chips_up` | buyers take all that supply allows in 2027 | +1.4 (41%) | −6.4 (76%) | +3.2 |
+| `chips_at_capacity_2028` | as `chips_up`; 2028 at the substrate and logic ceilings | +1.4 (41%) | −0.6 (53%) | +9.0 |
+| `substrates_deliver` | no substrate cap; N3 logic still caps | +2.8 (33%) | +1.0 (46%) | +12.0 |
+| `supply_delivers` | no substrate or logic cap | +5.5 (20%) | +8.7 (21%) | +22.5 |
+| `sa_like_power` | SemiAnalysis-like power path (own GW, unchanged) | −14.7 (>99%) | −42.7 (100%) | −54.2 |
+
+Cells: US gap P50 in GW (positive: power binds) and P(chips bind).
+
+So the measured US share moves 2027 closer to an even call (chips bind in 52%
+of runs, 45% in the 70/30 view) and leaves 2028-2030 where they were. The new
+cases are one-sided: if China buys again or ex-US sites grow faster, fewer
+chips reach US sites and chips bind in 90-92% of 2028 runs.
+
 ## Files
 
 | Path | What it is |
@@ -792,10 +914,10 @@ So the grid check moves the 2026 call to "power binds" (99% of runs), makes
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.3 (2026-12-12; v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, and (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
+| `model/gap_model_v4.py` | Version 4.4 (2026-12-12; v4.3, v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`, and (v4.4) the US share of global chips from WS12, read from `supply/us_share/out/us_share_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`, and (WS12) `us_share_v4_3`, `china_reopens`, `ex_us_surge` and `chips_follow_power`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
 | `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money; (WS0) `binding_by_rank_bin`, the link that sets the chip level by 5% rank bin |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
-| `model/results/` | Model outputs (JSON); `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
+| `model/results/` | Model outputs (JSON); `gap_results_v4_3.json`, `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
 | `sites/fetch_epoch.sh` | Downloads Epoch AI's data-center data (CC BY 4.0) |
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group |
@@ -864,6 +986,12 @@ So the grid check moves the 2026 call to "power binds" (99% of runs), makes
 | `supply/grid/build_grid.py` | Workstream 11 (Monte Carlo): grid-connected data-center facility GW that starts to run each year, 2026-2028. 2026 = an equal mix of EIA-861M meters, PJM data-center peaks scaled by PJM's share, and a region sum; 2027-2028 = the region sum. Cross-checks (STEO, BNEF, Sightline, SemiAnalysis, Gerstner), the 2026 chips-vs-power check, and the grid path for gap model v4.3 |
 | `supply/grid/inputs/grid_inputs.json` | Meter adjustments, PJM data-center peaks (actuals, forecast vintages, 2026 utility parts, 2027-2029 increments, peak per GW, PJM share), region ranges (ERCOT, MISO, SERC, SPP, WECC, NY/NE) with their basis, and tracker anchors, each with its source and label |
 | `supply/grid/out/grid_balance.json` | Output of the grid script; `gap_model_cases.grid_ws11` is the grid path in `model/gap_model_v4.py` (v4.3) |
+| `supply/us_share/fetch_epoch_imports.sh` | Downloads Epoch AI's AI chip imports by country (CC BY 4.0) with a plain HTTP GET |
+| `supply/us_share/extract_epoch_imports.py` | Workstream 12: Epoch chip imports to the US share of chip power and compute by quarter and half-year, world less China's own chips (from `supply/accelerators/out/epoch_rollup.json`) |
+| `supply/us_share/inputs/epoch_imports_extract.json` | Output of the extract: shares by quarter and period, and the top destinations in 2026 H1 |
+| `supply/us_share/build_us_share.py` | Workstream 12 (Monte Carlo): US share of global AI chips, 2026-2030. 2026 anchored to Epoch's customs data; 2027-2028 from the WS4c buyer mix with each buyer's moves abroad and an ex-US acceleration; 2029-2030 extended; cases china_reopens and ex_us_surge |
+| `supply/us_share/inputs/us_share_inputs.json` | Anchor adjustments (H2 shift, Taiwan, undeclared), each buyer's 2026 US share and moves abroad, the ex-US acceleration, later years and cases, each with its source and label |
+| `supply/us_share/out/us_share_balance.json` | Output of the US-share script; `gap_model_cases.us_share_ws12` is the US share in `model/gap_model_v4.py` (v4.4) |
 | `supply/binding_map/build_binding_map.py` | Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws |
 | `supply/binding_map/out/binding_map.json` | Output of the binding-map script: the chain (links, owners, ceilings, ratios, binding shares), results by year and the who-binds shares (base, 70/30, government pace) |
 | `supply/binding_map/out/binding_map_table.md` | Output of the binding-map script: the link table by year |
@@ -920,7 +1048,14 @@ python3 -I supply/labor/build_labor.py supply/labor/inputs/labor_inputs.json sup
 # v4.2 results (for the comparison); its grid path feeds gap model v4.3, and its 2026-2028 grid is copied by hand into
 # the WS8 drivers (grid_gw). For a fresh v4.3 run: this script, the gap model, then WS8 and WS9, then the gap model again
 python3 -I supply/grid/build_grid.py supply/grid/inputs/grid_inputs.json supply/grid/out/grid_balance.json
+# US share of global chips (workstream 12): reads the WS2 Epoch rollup, the WS4c buyer GW and the chip model; its
+# us_share_ws12 path feeds gap model v4.4, so run it before the gap model
+bash supply/us_share/fetch_epoch_imports.sh data/epoch_imports
+python3 -I supply/us_share/extract_epoch_imports.py data/epoch_imports/ai_chip_trade_by_country.csv supply/accelerators/out/epoch_rollup.json supply/us_share/inputs/epoch_imports_extract.json
+python3 -I supply/us_share/build_us_share.py supply/us_share/inputs/us_share_inputs.json supply/us_share/inputs/epoch_imports_extract.json supply/us_share/out/us_share_balance.json
 python3 -I model/gap_model_v4.py
+# The optics ban case and the racks inputs take US chips over global chips and the 2027 US power headroom from the
+# gap-model results by hand (model v4.4: 0.758 / 0.698 / 0.635; headroom 0.2 GW); re-run them after the gap model
 # Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
 python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json
 python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/racks/out/racks_balance.json
