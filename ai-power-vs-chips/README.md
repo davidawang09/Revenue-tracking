@@ -24,6 +24,9 @@ research doc "US AI power build-out vs. chip supply chain, 2026–2030"
   power shocks correlate. Seeds are fixed, so the results reproduce exactly.
 - All inputs are analyst estimates built from cited anchors. The doc gives the
   anchors, sources and dates.
+- Credit view (WS17): `supply/credit/build_credit.py` reads the model's results
+  and the WS4c money model, and puts the cost of idle chips and idle power on
+  holders and tenants. It does not feed the model.
 
 ## What the government data adds (2026-12-09)
 
@@ -917,6 +920,87 @@ by row.
   Conviction: high that the on-site line is not overstated through 2028;
   medium after 2029.
 
+## Who carries idle chips and idle power: the WS17 credit view (2026-12-12)
+
+Supply-chain workstream 17. Who pays for idle capacity, and when? Gap model
+v4.7 gives the idle stocks: chips without power (cumulative gap above zero,
+mostly 2026-2027) and power without chips (cumulative gap below zero, mostly
+2028-2030). The WS4c money model gives each buyer's capex draws. Script:
+`supply/credit/build_credit.py` (Monte Carlo, 200,000 draws, seed 20261217,
+numpy only) reads `supply/credit/inputs/credit_inputs.json`,
+`model/results/gap_results_v4.json`, `supply/money/out/money_balance.json` and
+`supply/money/inputs/money_inputs.json`, and writes
+`supply/credit/out/credit_balance.json`. It does not feed the gap model.
+
+Method [E]:
+- The cumulative gap in each year and scenario is a two-piece normal fitted to
+  the model's P10 / P50 / P90, chained across years with the correlation that
+  the model's yearly increments imply (0.87-0.93). Each year's innovation
+  loads on a money factor (beta 0.55 in 2027, 0.8 in 2028-2030), so runs in
+  which money is short are runs with more idle power. Each draw picks the base
+  (70%) or the government-pace (30%) scenario. The simulated chance of idle
+  power at year end matches the model in every year (0.039 / 0.356 / 0.696 /
+  0.829 / 0.871 against 0.042 / 0.35 / 0.688 / 0.827 / 0.872).
+- Idle chips: average stock x the WS4c blended IT cost per facility GW x
+  (depreciation of 17-25% a year + the holder's cost of funds). Holders by
+  share of accelerator spend, US weight and a tilt for who waits longest for
+  power. Cash carry = the financing part only. EBITDA delayed = $8-15B of
+  revenue per facility GW-year x 60-75%.
+- Idle power: average built stock x fixed charges per facility GW-year, P50:
+  rent $1.24B (lessee), owner cash upkeep $0.18B or owner economic $1.59B,
+  utility minimum bills $0.07B, on-site capacity $0.07B. Cash charge by
+  tenant: IG four $0.80B, Oracle $1.30B, neoclouds $1.07B, labs $1.21B, other
+  $1.01B. In 2029-2030 only 40-70% and 15-45% of the new idle power is built;
+  the rest is cancelled or deferred at about $1.3B per GW once.
+- Idle power goes to tenants by a rule. Base: half pro rata to the 2027-2028
+  pipeline (IG four 50%, neoclouds and xAI 17%, Oracle 15%, other 10%, labs
+  8%), half to pipeline share x the tenant's own 2028 money shortfall. Cases:
+  `pro_rata`, `shortfall_only`, `lab_chain` (Oracle, the labs and half of the
+  neoclouds first, up to 40-80% of their pipeline) and `ig_pullback` (IG four
+  2028 capex at the low end of their ranges).
+
+Results [E]:
+
+| | 2026 | 2027 | 2028 | 2029 | 2030 |
+|---|---|---|---|---|---|
+| Expected economic cost, $B | 17.7 | 36.0 | 40.1 | 54.0 | 71.2 |
+| P50 (P90), $B | 17.8 (29.3) | 30.3 (75.3) | 28.0 (88.9) | 43.8 (100.8) | 60.1 (132.0) |
+| of which chips without power, expected | 17.7 | 36.0 | 29.0 | 19.0 | 16.8 |
+| of which power without chips, expected (cancellations) | 0 | 0 | 11.1 | 35.0 (9.9) | 54.4 (18.7) |
+| Cash charges for empty halls, P50 (P90), $B | - | - | 4.2 (19.9) | 12.5 (39.2) | 19.6 (52.0) |
+| Oracle: P(cash charges > 10% of 2028 OCF), base (lab chain first) | - | - | 7% (27%) | 24% (48%) | 34% (57%) |
+
+- Idle chips by holder, 2027 economic carry P50 (P90), $B: IG four 12.6
+  (31.6), 1.2% of capex; Oracle 2.8 (7.0); neoclouds and xAI 8.8 (22.3), with
+  EBITDA delayed 9.7 (24.8); OpenAI and Anthropic direct 5.0 (12.7), 5.8% of
+  capex; other 0.8 (2.0). Idle chips at end-2026: 5.9 GW (P90 9.6), $127B of
+  IT at cost.
+- Idle power by tenant, 2030 cash P50 (P90), $B: IG four 7.1 (20.9), 0.8%
+  (2.3%) of 2028 OCF; Oracle 3.4 (13.5), 6.1% (24.3%); neoclouds and xAI 2.5
+  (9.3); labs 1.4 (5.6); other 1.6 (6.5). IG four P90 stays under 4% of OCF
+  in every case (3.7% in `ig_pullback`).
+- Cancellations in 2029-2030: 19.4 GW (P90 40.9), one-off cost $25.1B (P90
+  $59.9B).
+- Primary facts [F]: Virginia SCC final order in PUR-2025-00058 (GS-5 class
+  from 1 Jan 2027 for loads of 25 MW and more: 85% of contracted T&D demand
+  and 60% of generation demand as minimums, at least 14 years, collateral up
+  to 60% of minimum charges); PUCT Project 58481, new 16 TAC 25.194 (order
+  filed 18 Sep 2026, loads of 75 MW and more: $100,000 study fee, $50,000 per
+  MW of security, CIAC not refundable, capacity reallocated after a 24-month
+  milestone miss); BIS Bulletin 140 and the December 2026 Quarterly Review;
+  Epoch AI's SEC XBRL series on hyperscaler capex and cash flow.
+- What it shows [I]: the cost of idle capacity moves from chips (2026-2027)
+  to power (2028-2030), and onto the tenants that signed long leases and
+  utility contracts. The IG four carry it easily. Oracle's risk is a
+  2029-2030 slow bleed whose size depends on whether idle power falls first
+  on the lab-dependent chain. Utilities are protected by the new tariffs. One
+  risk, the labs' ability to pay in 2028-2030, sits under Oracle's bonds,
+  neocloud bonds, lab-site project loans and landlord CMBS and ABS.
+- Limits: idle power goes to tenants by a rule, not by a site-level map; the
+  2029-2030 OCF ratios use 2028 OCF; the cancellation shares and costs are
+  estimates; neocloud and lab OCF ratios are not computed. Conviction: high on
+  who carries the cost; medium on its size.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -1472,6 +1556,9 @@ risk that would move the call is less overbuild than we assume
 | `supply/bridge_to_grid/build_bridge.py` | Workstream 16 (Monte Carlo): on-site nameplate per GW of facility peak load (overbuild ob) by technology (spare units, hot-day and altitude derates, part-load margin, auxiliaries) and by year over the WS7 delivery mix; the bridge-to-grid double count (bridge share, switch lag, share of equipment that stays); named bridges, rules and gap-model cases |
 | `supply/bridge_to_grid/inputs/bridge_inputs.json` | Derate and spare ranges by technology, bridge shares and switch lags, named bridge and on-site sites, and the rules (EPA NSPS KKKKa, PJM CIFP large-load additions, ERCOT Batch Zero), each with its source and label |
 | `supply/bridge_to_grid/out/bridge_balance.json` | Output of the bridge-to-grid script; `gap_model_cases.ws16` feeds `model/gap_model_v4.py` (v4.7) |
+| `supply/credit/build_credit.py` | Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices |
+| `supply/credit/inputs/credit_inputs.json` | Holder and tenant shares, costs of funds, rent, owner, utility-minimum and on-site charges, cancellation shares and costs, exposures, market prices and the obligor map, each with its source and label |
+| `supply/credit/out/credit_balance.json` | Output of the credit script; it does not feed the gap model |
 | `supply/binding_map/build_binding_map.py` | Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws |
 | `supply/binding_map/out/binding_map.json` | Output of the binding-map script: the chain (links, owners, ceilings, ratios, binding shares), results by year and the who-binds shares (base, 70/30, government pace) |
 | `supply/binding_map/out/binding_map_table.md` | Output of the binding-map script: the link table by year |
@@ -1543,6 +1630,9 @@ python3 -I supply/facility_power/build_facility_power.py supply/facility_power/i
 # so run it before the gap model
 python3 -I supply/bridge_to_grid/build_bridge.py supply/bridge_to_grid/inputs/bridge_inputs.json supply/turbines/out/turbines_balance.json supply/bridge_to_grid/out/bridge_balance.json
 python3 -I model/gap_model_v4.py
+# Who carries idle capacity (credit view, workstream 17): reads the v4.7 gap results and the WS4c money model;
+# it does not feed the gap model, so run it after the gap model
+python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json
 # The optics ban case and the racks inputs take US chips over global chips and the 2027 US power headroom from the
 # gap-model results by hand (model v4.7: 0.758 / 0.698 / 0.635 on the chip-count basis, which WS15 and WS16 leave
 # unchanged; headroom −6.1 / 3.5 / 12.7 GW in 2026-2028; the tracker lines too); re-run them after the gap model
@@ -1605,3 +1695,13 @@ release and Cleanview's behind-the-meter report (via MIT Technology Review,
 2026-11-24) as cited in secondary text, because their hosts were not reachable
 from our build. The sources block in
 `supply/bridge_to_grid/out/bridge_balance.json` lists the URLs.
+WS17 reads the Virginia SCC final order in PUR-2025-00058, its news release
+and its data-center fact sheet, and the PUCT order adopting 16 TAC 25.194
+(Project 58481), as published; BIS Bulletins 120 and 140, the BIS Quarterly
+Review (December 2026), JLL's North America H1 2026 report and 2026 Global
+Data Center Outlook, and Epoch AI's hyperscaler capex and cash-flow series
+(built from SEC XBRL data), as published; Utility Dive, SemiAnalysis, Bloomberg
+Government, Yahoo Finance, FourWeekMBA and other press (Oracle, CoreWeave,
+Nscale, Hyperion, GPU rents, hosting leases) as stated in their published
+text. The sources block in `supply/credit/inputs/credit_inputs.json` lists the
+URLs.
