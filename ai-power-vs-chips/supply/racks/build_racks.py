@@ -294,7 +294,7 @@ res["liquid_cooling"] = {
     "liquid_market_2027_growth_needed_p50": med(need27 / B["2026"]["liquid_gw"], 2),
     "delloro_cagr_path_2027_b": round(dl["2026"] * (dl["2030"] / dl["2026"]) ** 0.25, 1),
     "trendforce_unit_share": C["liquid_share_trendforce"],
-    "note": "a cooling squeeze delays halls (power side), not chip output: racks wait for CDUs. 2027 US power headroom (model v4.3 median, input us_power_headroom_gw_p50) is the buffer.",
+    "note": "a cooling squeeze delays halls (power side), not chip output: racks wait for CDUs. 2027 US power headroom (model v4.4 median, input us_power_headroom_gw_p50) is the buffer.",
 }
 
 # parts per GW, 2026 vs 2027 (why parts grow slower than GW)

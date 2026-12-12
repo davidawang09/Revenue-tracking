@@ -36,8 +36,8 @@
       1.22
      ],
      "p_sets_us_additions": {
-      "base": 0.098,
-      "weighted_70_30": 0.086
+      "base": 0.089,
+      "weighted_70_30": 0.077
      },
      "p_below_flow": 0.608
     },
@@ -164,8 +164,8 @@
       1.26
      ],
      "p_sets_us_additions": {
-      "base": 0.139,
-      "weighted_70_30": 0.122
+      "base": 0.127,
+      "weighted_70_30": 0.11
      },
      "p_below_flow": 0.606
     },
@@ -306,7 +306,7 @@
       2.03,
       5.4
      ],
-     "us_power_headroom_gw_p50": 1.0
+     "us_power_headroom_gw_p50": 0.2
     }
    }
   },
@@ -332,8 +332,8 @@
       1.34
      ],
      "p_sets_us_additions": {
-      "base": 0.044,
-      "weighted_70_30": 0.039
+      "base": 0.04,
+      "weighted_70_30": 0.035
      },
      "after_execution_p10_p50_p90": [
       42.43,
@@ -390,8 +390,8 @@
       1.21
      ],
      "p_sets_us_additions": {
-      "base": 0.285,
-      "weighted_70_30": 0.25
+      "base": 0.261,
+      "weighted_70_30": 0.226
      },
      "p_below_flow": 0.766
     },
@@ -408,8 +408,8 @@
       1.2
      ],
      "p_sets_us_additions": {
-      "base": 0.81,
-      "weighted_70_30": 0.779
+      "base": 0.806,
+      "weighted_70_30": 0.774
      },
      "p_below_flow": 0.927
     }
@@ -618,18 +618,18 @@
     31.0
    ],
    "us_chips_p10_p50_p90": [
-    20.1,
-    21.7,
-    23.5
+    20.7,
+    22.2,
+    23.7
    ],
    "usable_power_for_ai_p10_p50_p90": [
     10.3,
     13.5,
     17.8
    ],
-   "power_over_us_chips_p50": 0.62,
-   "p_chips_bind": 0.013,
-   "p_chips_bind_weighted": 0.009,
+   "power_over_us_chips_p50": 0.61,
+   "p_chips_bind": 0.009,
+   "p_chips_bind_weighted": 0.006,
    "energized_p10_p50_p90": [
     10.3,
     13.5,
@@ -641,17 +641,17 @@
     17.8
    ],
    "idle_chips_end_p10_p50_p90": [
-    4.0,
-    8.2,
-    11.5
+    4.6,
+    8.7,
+    11.8
    ],
    "idle_power_end_p10_p50_p90": [
     0.0,
     0.0,
     0.0
    ],
-   "p_idle_power_end": 0.013,
-   "p_idle_power_end_weighted": 0.009,
+   "p_idle_power_end": 0.009,
+   "p_idle_power_end_weighted": 0.006,
    "gov_pace": {
     "energized_p10_p50_p90": [
      12.3,
@@ -659,9 +659,9 @@
      16.7
     ],
     "cum_gap_p10_p50_p90": [
-     4.9,
-     7.5,
-     9.8
+     5.5,
+     7.9,
+     10.0
     ],
     "p_idle_power_end": 0.0
    }
@@ -673,52 +673,52 @@
     45.6
    ],
    "us_chips_p10_p50_p90": [
-    24.3,
-    28.1,
-    32.1
+    25.4,
+    28.9,
+    32.5
    ],
    "usable_power_for_ai_p10_p50_p90": [
     21.8,
     29.1,
     38.3
    ],
-   "power_over_us_chips_p50": 1.04,
-   "p_chips_bind": 0.566,
-   "p_chips_bind_weighted": 0.497,
+   "power_over_us_chips_p50": 1.01,
+   "p_chips_bind": 0.519,
+   "p_chips_bind_weighted": 0.449,
    "energized_p10_p50_p90": [
     21.8,
-    28.6,
-    35.0
+    28.8,
+    35.6
    ],
    "cum_energized_p10_p50_p90": [
     33.1,
-    42.6,
-    51.1
+    42.7,
+    51.8
    ],
    "idle_chips_end_p10_p50_p90": [
     0.0,
-    7.0,
-    16.8
+    8.2,
+    17.7
    ],
    "idle_power_end_p10_p50_p90": [
     0.0,
     0.0,
-    4.8
+    3.4
    ],
-   "p_idle_power_end": 0.214,
-   "p_idle_power_end_weighted": 0.179,
+   "p_idle_power_end": 0.174,
+   "p_idle_power_end_weighted": 0.142,
    "gov_pace": {
     "energized_p10_p50_p90": [
      18.9,
      25.6,
-     32.6
+     33.0
     ],
     "cum_gap_p10_p50_p90": [
-     0.2,
-     9.9,
-     18.4
+     1.7,
+     11.1,
+     19.2
     ],
-    "p_idle_power_end": 0.096
+    "p_idle_power_end": 0.069
    }
   },
   "2028": {
@@ -728,8 +728,8 @@
     54.8
    ],
    "us_chips_p10_p50_p90": [
-    23.1,
-    29.1,
+    23.5,
+    29.4,
     36.0
    ],
    "usable_power_for_ai_p10_p50_p90": [
@@ -737,74 +737,48 @@
     38.5,
     51.6
    ],
-   "power_over_us_chips_p50": 1.32,
-   "p_chips_bind": 0.864,
-   "p_chips_bind_weighted": 0.831,
+   "power_over_us_chips_p50": 1.31,
+   "p_chips_bind": 0.859,
+   "p_chips_bind_weighted": 0.825,
    "energized_p10_p50_p90": [
-    24.8,
-    32.1,
-    40.4
+    25.5,
+    32.8,
+    40.9
    ],
    "cum_energized_p10_p50_p90": [
-    62.6,
-    75.0,
-    86.5
+    63.2,
+    76.1,
+    87.4
    ],
    "idle_chips_end_p10_p50_p90": [
     0.0,
     0.0,
-    16.1
+    17.1
    ],
    "idle_power_end_p10_p50_p90": [
     0.0,
-    2.6,
-    24.5
+    1.1,
+    22.7
    ],
-   "p_idle_power_end": 0.566,
-   "p_idle_power_end_weighted": 0.514,
+   "p_idle_power_end": 0.53,
+   "p_idle_power_end_weighted": 0.477,
    "gov_pace": {
     "energized_p10_p50_p90": [
-     23.8,
-     31.5,
-     39.9
+     24.3,
+     32.1,
+     40.4
     ],
     "cum_gap_p10_p50_p90": [
-     -15.6,
-     4.0,
-     21.2
+     -13.8,
+     5.4,
+     22.2
     ],
-    "p_idle_power_end": 0.392
+    "p_idle_power_end": 0.352
    }
   }
  },
  "who_binds": {
   "base": {
-   "2026": {
-    "power": 0.987,
-    "money": 0,
-    "substrates": 0,
-    "logic": 0,
-    "chip supply 2026 (count)": 0.013,
-    "purchases, HBM, CoWoS": 0
-   },
-   "2027": {
-    "power": 0.434,
-    "money": 0.285,
-    "substrates": 0.139,
-    "logic": 0.098,
-    "chip supply 2026 (count)": 0,
-    "purchases, HBM, CoWoS": 0.045
-   },
-   "2028": {
-    "power": 0.136,
-    "money": 0.81,
-    "substrates": 0.022,
-    "logic": 0.032,
-    "chip supply 2026 (count)": 0,
-    "purchases, HBM, CoWoS": 0
-   }
-  },
-  "weighted_70_30": {
    "2026": {
     "power": 0.991,
     "money": 0,
@@ -814,16 +788,42 @@
     "purchases, HBM, CoWoS": 0
    },
    "2027": {
-    "power": 0.503,
-    "money": 0.25,
-    "substrates": 0.122,
-    "logic": 0.086,
+    "power": 0.481,
+    "money": 0.261,
+    "substrates": 0.127,
+    "logic": 0.089,
     "chip supply 2026 (count)": 0,
-    "purchases, HBM, CoWoS": 0.04
+    "purchases, HBM, CoWoS": 0.041
    },
    "2028": {
-    "power": 0.169,
-    "money": 0.779,
+    "power": 0.141,
+    "money": 0.806,
+    "substrates": 0.022,
+    "logic": 0.032,
+    "chip supply 2026 (count)": 0,
+    "purchases, HBM, CoWoS": 0
+   }
+  },
+  "weighted_70_30": {
+   "2026": {
+    "power": 0.994,
+    "money": 0,
+    "substrates": 0,
+    "logic": 0,
+    "chip supply 2026 (count)": 0.006,
+    "purchases, HBM, CoWoS": 0
+   },
+   "2027": {
+    "power": 0.551,
+    "money": 0.226,
+    "substrates": 0.11,
+    "logic": 0.077,
+    "chip supply 2026 (count)": 0,
+    "purchases, HBM, CoWoS": 0.036
+   },
+   "2028": {
+    "power": 0.175,
+    "money": 0.774,
     "substrates": 0.021,
     "logic": 0.03,
     "chip supply 2026 (count)": 0,
@@ -840,18 +840,18 @@
     "purchases, HBM, CoWoS": 0
    },
    "2027": {
-    "power": 0.665,
-    "money": 0.168,
-    "substrates": 0.082,
-    "logic": 0.058,
+    "power": 0.714,
+    "money": 0.144,
+    "substrates": 0.07,
+    "logic": 0.049,
     "chip supply 2026 (count)": 0,
-    "purchases, HBM, CoWoS": 0.027
+    "purchases, HBM, CoWoS": 0.022
    },
    "2028": {
-    "power": 0.247,
-    "money": 0.708,
+    "power": 0.255,
+    "money": 0.701,
     "substrates": 0.018,
-    "logic": 0.027,
+    "logic": 0.026,
     "chip supply 2026 (count)": 0,
     "purchases, HBM, CoWoS": 0
    }

@@ -1,4 +1,13 @@
-"""v4.3 (2026-12-12): WS11 re-anchors grid power for 2026-2028 (supply/grid/build_grid.py, grid_balance.json).
+"""v4.4 (2026-12-12): WS12 re-anchors the US share of global AI chips (supply/us_share/build_us_share.py,
+us_share_balance.json). p50 0.765 / 0.737 / 0.695 / 0.675 / 0.654 (2026-2030) vs 0.75 / 0.72 / 0.69 / 0.67 / 0.65 in
+v4.3, with narrower ranges. 2026 is anchored to Epoch AI chip-import (customs) data: the US took 78.6% of chip power in
+2026 H1 (world less China domestic chips, the scope of our global count), less an H2 shift, chips kept in Taiwan and
+undeclared arrivals. 2027-2028 come from the WS4c buyer mix (money_balance.json) with each buyer's US share, named
+moves abroad and an ex-US acceleration (SemiAnalysis, 19 Oct 2026). Power unchanged. New cases: us_share_v4_3 (the
+old path), china_reopens (China buys US chips at scale from 2027), ex_us_surge (top of the ex-US range) and
+chips_follow_power (US share scores correlated 0.4 with US power scores: when US power is short, chips go abroad).
+v4.3 results are kept in results/gap_results_v4_3.json; out["vs_v4_3"] holds the deltas.
+v4.3 (2026-12-12): WS11 re-anchors grid power for 2026-2028 (supply/grid/build_grid.py, grid_balance.json).
 Grid-connected data-center facility GW that start to run: 12.0 / 20.3 / 25.2 (p50) vs 17 / 25 / 27 in v4.2. 2026 = an
 equal mix of three lenses (EIA-861M meters, PJM data-center peaks scaled by PJM's share, a region-by-region sum);
 2027-2028 = the region sum from operator and utility filings with haircuts. 2029-2030 unchanged. Chips unchanged.
@@ -94,13 +103,18 @@ V42_GRID = [(17, 15, 19.5), (25, 18, 33), (27, 18, 37), (29, 19, 41), (31, 20, 4
 GOV_MULT = [0.75, 0.70, 0.80, 0.85, 0.85]
 WS11 = json.load(open(os.path.join(HERE, "..", "supply", "grid", "out", "grid_balance.json")))
 WS11_GRID = [tuple(g) for g in WS11["gap_model_cases"]["grid_ws11"]["grid"]]
+# v4.4: US share of global AI chips from WS12 (supply/us_share/out/us_share_balance.json). V43_SHARE keeps the v4.3
+# path (an estimate with no direct measure) for the comparison case.
+V43_SHARE = [(0.75, 0.71, 0.79), (0.72, 0.66, 0.77), (0.69, 0.62, 0.75), (0.67, 0.59, 0.74), (0.65, 0.56, 0.73)]
+WS12 = json.load(open(os.path.join(HERE, "..", "supply", "us_share", "out", "us_share_balance.json")))["gap_model_cases"]
+WS12_SHARE = [tuple(x) for x in WS12["us_share_ws12"]]
 BASE = dict(
     chip26=tuple(CI["chip26"]),    # (p50, p10, p90) global facility GW: WS2 count 27.9 + Nvidia check + part of HBM residual
     chip27=tuple(CI["chip27"]),    # WS2 plan x execution, capped by HBM, CoWoS, substrates, N3 logic and (v4.2) money
     growth={2: tuple(G["2028"]), 3: tuple(G["2029"]), 4: tuple(G["2030"])},  # 2028 entry unused when chip28 is set
     chip28=tuple(CI["chip28"]),    # v4.2: min(2028 capacity, 2028 money) per draw; median ~46 (SA post-cut 45.6)
     rho28=CI["rho_chip27_chip28"],
-    us_share=[(0.75, 0.71, 0.79), (0.72, 0.66, 0.77), (0.69, 0.62, 0.75), (0.67, 0.59, 0.74), (0.65, 0.56, 0.73)],
+    us_share=WS12_SHARE,           # v4.4: WS12 (Epoch customs anchor + buyer mix); 0.765 / 0.737 / 0.695 / 0.675 / 0.654 p50
     prov=[(1.00, 0.97, 1.00), (0.96, 0.90, 1.00), (0.93, 0.85, 1.00), (0.91, 0.82, 1.00), (0.90, 0.80, 1.00)],
     grid=WS11_GRID,                # v4.3: WS11 for 2026-2028 (12.0 / 20.3 / 25.2 p50); 2029-2030 as v4.2
     btm_np=[(3.75, 2.8, 5.0), (12, 7, 18), (21, 12, 32), (26, 14, 40), (30, 15, 46)],
@@ -122,8 +136,10 @@ def simulate(p):
             continue
         cg[:, t] = cg[:, t - 1] * two_piece(0.6 * Z["chip"][:, t] + 0.8 * Z["g"][:, t], m, lo, hi)
     cu = np.empty((N, 5))
+    rs = p.get("share_pow_rho", 0.0)   # v4.4 case chips_follow_power: US share scores lean on US power scores
+    zs = Z["share"] if not rs else rs * Z["pow"] + math.sqrt(1 - rs * rs) * Z["share"]
     for t in range(5):
-        s = np.clip(two_piece_lin(Z["share"][:, t], *p["us_share"][t]), 0.5, 0.85)
+        s = np.clip(two_piece_lin(zs[:, t], *p["us_share"][t]), 0.5, 0.85)
         v = np.clip(two_piece_lin(Z["prov"][:, t], *p["prov"][t]), 0.75, 1.0)
         cu[:, t] = cg[:, t] * s * v
     ob = np.clip(two_piece_lin(Z["ob"], 1.50, 1.35, 1.65), 1.25, 1.8)
@@ -261,6 +277,12 @@ scen = {
     "hv_gear_binds": variant(grid_mult=TX["hv_gear_binds"]["grid_mult"]),
     # 11) WS9 (supply/labor): electricians bind in 2027 or 2028 (~22% of runs); power-on cut 4.5% / 9.2%, 2029 -3%
     "labor_binds": variant(power_mult=LB["labor_binds"]["power_mult"]),
+    # 12) WS12 (supply/us_share): the v4.3 share path; China buys US chips at scale from 2027 (H200/B30A-class licenses);
+    #     ex-US build at the top of its range; chips follow power (share scores correlated 0.4 with power scores)
+    "us_share_v4_3": variant(us_share=V43_SHARE),
+    "china_reopens": variant(us_share=[tuple(x) for x in WS12["us_share_china_reopens"]]),
+    "ex_us_surge": variant(us_share=[tuple(x) for x in WS12["us_share_ex_us_surge"]]),
+    "chips_follow_power": variant(share_pow_rho=0.4),
 }
 for name, p in scen.items():
     rows = summarize(simulate(p))
@@ -298,7 +320,24 @@ out["vs_v3"] = [{"year": a["year"], "chip_us_p50": [b3["chip_us"][1], a["chip_us
 out["weighted_v3"] = v3.get("weighted")
 out["checks"].update({"ws11_grid_p50": [g[0] for g in WS11_GRID[:3]], "v4_2_grid_p50": [g[0] for g in V42_GRID[:3]],
                       "gov_pace_grid_p50": [g[0] for g in GOV_GRID[:3]], "ercot_pause_mult": ERCOT_MULT,
-                      "gerstner_2027_power_mult": GERSTNER_27})
+                      "gerstner_2027_power_mult": GERSTNER_27,
+                      "ws12_us_share_p50": [x[0] for x in WS12_SHARE], "v4_3_us_share_p50": [x[0] for x in V43_SHARE]})
+v43_path = os.path.join(HERE, "results", "gap_results_v4_3.json")
+if os.path.exists(v43_path):
+    v43 = json.load(open(v43_path))
+    out["vs_v4_3"] = [{"year": a["year"], "chip_us_p50": [b3["chip_us"][1], a["chip_us"][1]],
+                       "chip_us_p10_p90": [[b3["chip_us"][0], b3["chip_us"][2]], [a["chip_us"][0], a["chip_us"][2]]],
+                       "gap_p50": [b3["gap"][1], a["gap"][1]], "gap_p10_p90": [[b3["gap"][0], b3["gap"][2]], [a["gap"][0], a["gap"][2]]],
+                       "cum_gap_p50": [b3["cum_gap"][1], a["cum_gap"][1]], "p_chips_bind": [b3["p_chips_bind"], a["p_chips_bind"]],
+                       "energized_p50": [b3["energized"][1], a["energized"][1]],
+                       "idle_chips_end_p50": [b3["idle_chips_end"][1], a["idle_chips_end"][1]],
+                       "idle_power_end_p50": [b3["idle_power_end"][1], a["idle_power_end"][1]],
+                       "idle_power_end_p90": [b3["idle_power_end"][2], a["idle_power_end"][2]]}
+                      for a, b3 in zip(out["base"], v43["base"])]
+    out["weighted_v4_3"] = v43.get("weighted")
+    out["who_binds_v4_3"] = v43.get("who_binds", {}).get("weighted")
+    out["scenarios_v4_3_gap_p_2027_2028"] = {n: [[r["gap"][1], r["p_chips_bind"]] for r in rows[1:3]] + [rows[2]["cum_gap"][1]]
+                                             for n, rows in v43["scenarios"].items()}
 v42_path = os.path.join(HERE, "results", "gap_results_v4_2.json")
 if os.path.exists(v42_path):
     v42 = json.load(open(v42_path))
@@ -343,17 +382,23 @@ print("v3 -> v4 (chip_us p50, gap p50, cum gap p50, P(chips bind)):")
 for r in out["vs_v3"]:
     print(" ", r)
 if "vs_v4_0" in out:
-    print("v4.0 -> v4.2:", "weighted", out["weighted_v4_0"], "->", out["weighted"])
+    print("v4.0 -> now:", "weighted", out["weighted_v4_0"], "->", out["weighted"])
     for r in out["vs_v4_0"]:
         print(" ", r)
 if "vs_v4_1" in out:
-    print("v4.1 -> v4.2:", "weighted", out["weighted_v4_1"], "->", out["weighted"])
+    print("v4.1 -> now:", "weighted", out["weighted_v4_1"], "->", out["weighted"])
     for r in out["vs_v4_1"]:
         print(" ", r)
+if "vs_v4_3" in out:
+    print("v4.3 -> v4.4:", "weighted", out["weighted_v4_3"], "->", out["weighted"])
+    for r in out["vs_v4_3"]:
+        print(" ", r)
+    print("who binds (weighted) v4.3:", out["who_binds_v4_3"])
+    print("who binds (weighted) v4.4:", out["who_binds"]["weighted"])
+    print("who binds (base) v4.4:", out["who_binds"]["base"])
 if "vs_v4_2" in out:
-    print("v4.2 -> v4.3:", "weighted", out["weighted_v4_2"], "->", out["weighted"])
+    print("v4.2 -> now:", "weighted", out["weighted_v4_2"], "->", out["weighted"])
     for r in out["vs_v4_2"]:
         print(" ", r)
     print("who binds (weighted) v4.2:", out["who_binds_v4_2"])
-    print("who binds (weighted) v4.3:", out["who_binds"]["weighted"])
-    print("who binds (base) v4.3:", out["who_binds"]["base"])
+    print("who binds (weighted) now:", out["who_binds"]["weighted"])

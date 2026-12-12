@@ -4,10 +4,10 @@
   "unit": "800G-equivalent optical port-ends, millions (one 800G pluggable = 1, one 1.6T = 2, one 3.2T = 4); facility GW as in the model (chip TDP x 1.9)",
   "chip_file": "model/results/chip_inputs_v4.json (v4.2; triples are [p50, p10, p90])",
   "us_share_of_global_chips_p50": {
-    "2026": 0.741,
-    "2027": 0.679,
-    "2028": 0.629,
-    "_basis": "model/results/gap_results_v4.json v4.2 medians: US chips 21.7 / 28.1 / 29.1 over global 29.3 / 41.4 / 46.3"
+    "2026": 0.758,
+    "2027": 0.698,
+    "2028": 0.635,
+    "_basis": "model/results/gap_results_v4.json v4.4 medians (US share from WS12): US chips 22.2 / 28.9 / 29.4 over global 29.3 / 41.4 / 46.3. v4.2/v4.3 had 0.741 / 0.679 / 0.629"
   },
   "plan_2027_facility_gw_p10_p50_p90": [
     45.99,

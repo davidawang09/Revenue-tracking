@@ -1,0 +1,520 @@
+{
+ "_about": "WS12 (2026-12-12): US share of global AI chips (all vendors except Huawei and Cambricon), facility-GW basis. p10 / p50 / p90 lists unless noted. 2026 anchored to Epoch AI chip imports (customs data), 2027-2028 from the WS4c buyer mix with moves abroad and an ex-US acceleration, 2029-2030 extended.",
+ "draws": 200000,
+ "seed": 20261220,
+ "measured": {
+  "2024": {
+   "world_chip_gw": 3.518,
+   "us_chip_gw": 2.016,
+   "china_domestic_chip_gw": 0.2,
+   "us_share_power": 0.5732,
+   "us_share_power_ex_china_domestic": 0.6078,
+   "us_share_compute": 0.6134,
+   "us_share_compute_ex_china_domestic": 0.6415
+  },
+  "2025": {
+   "world_chip_gw": 6.822,
+   "us_chip_gw": 4.526,
+   "china_domestic_chip_gw": 0.522,
+   "us_share_power": 0.6634,
+   "us_share_power_ex_china_domestic": 0.7184,
+   "us_share_compute": 0.7039,
+   "us_share_compute_ex_china_domestic": 0.7382
+  },
+  "2025H2": {
+   "world_chip_gw": 3.837,
+   "us_chip_gw": 2.755,
+   "china_domestic_chip_gw": 0.261,
+   "us_share_power": 0.718,
+   "us_share_power_ex_china_domestic": 0.7704,
+   "us_share_compute": 0.7458,
+   "us_share_compute_ex_china_domestic": 0.776
+  },
+  "2026H1": {
+   "world_chip_gw": 5.319,
+   "us_chip_gw": 3.874,
+   "china_domestic_chip_gw": 0.39,
+   "us_share_power": 0.7284,
+   "us_share_power_ex_china_domestic": 0.786,
+   "us_share_compute": 0.7497,
+   "us_share_compute_ex_china_domestic": 0.7832
+  }
+ },
+ "top_destinations_2026H1": {
+  "United States": 0.786,
+  "European Union": 0.0534,
+  "Malaysia": 0.0282,
+  "India": 0.0266,
+  "China": 0.022,
+  "Australia": 0.0181,
+  "Indonesia": 0.0124,
+  "Japan": 0.0099,
+  "United Kingdom": 0.007,
+  "Norway": 0.0063,
+  "Canada": 0.0061,
+  "Thailand": 0.005,
+  "South Korea": 0.0046,
+  "Brazil": 0.0028,
+  "Iceland": 0.0026
+ },
+ "anchor_2026": {
+  "measured_h1": 0.786,
+  "h2_shift_pts": [
+   0.0,
+   1.5,
+   4.01
+  ],
+  "taiwan_pts": [
+   0.0,
+   0.3,
+   0.8
+  ],
+  "undeclared_pts": [
+   0.0,
+   0.5,
+   1.5
+  ],
+  "us_share_2026": [
+   0.74,
+   0.765,
+   0.788
+  ]
+ },
+ "buyer_model": {
+  "mix_2026_before_calibration": [
+   0.722,
+   0.754,
+   0.786
+  ],
+  "nonus_scale_factor_k": [
+   0.811,
+   0.957,
+   1.138
+  ],
+  "us_share_mix_only": {
+   "2026": [
+    0.74,
+    0.765,
+    0.788
+   ],
+   "2027": [
+    0.757,
+    0.782,
+    0.805
+   ],
+   "2028": [
+    0.759,
+    0.785,
+    0.809
+   ]
+  },
+  "us_share_mix_and_moves": {
+   "2026": [
+    0.74,
+    0.765,
+    0.788
+   ],
+   "2027": [
+    0.725,
+    0.755,
+    0.782
+   ],
+   "2028": [
+    0.702,
+    0.737,
+    0.769
+   ]
+  },
+  "ex_us_acceleration_pts": {
+   "2027": [
+    0.0,
+    1.5,
+    4.01
+   ],
+   "2028": [
+    1.0,
+    4.0,
+    8.01
+   ]
+  },
+  "effects_p50_pts_vs_2026": {
+   "2027": {
+    "mix": 1.71,
+    "moves": -2.67,
+    "acceleration": -1.49
+   },
+   "2028": {
+    "mix": 2.02,
+    "moves": -4.72,
+    "acceleration": -3.97
+   }
+  },
+  "buyers_p50": {
+   "Alphabet": {
+    "gw_p50": [
+     5.85,
+     9.13,
+     9.19
+    ],
+    "weight_p50": [
+     0.199,
+     0.21,
+     0.198
+    ],
+    "us_share_2026_calibrated_p50": 0.808
+   },
+   "Amazon": {
+    "gw_p50": [
+     4.8,
+     6.58,
+     6.67
+    ],
+    "weight_p50": [
+     0.163,
+     0.151,
+     0.144
+    ],
+    "us_share_2026_calibrated_p50": 0.81
+   },
+   "Microsoft": {
+    "gw_p50": [
+     3.34,
+     4.28,
+     4.64
+    ],
+    "weight_p50": [
+     0.113,
+     0.098,
+     0.1
+    ],
+    "us_share_2026_calibrated_p50": 0.619
+   },
+   "Meta": {
+    "gw_p50": [
+     3.36,
+     4.82,
+     4.98
+    ],
+    "weight_p50": [
+     0.114,
+     0.111,
+     0.107
+    ],
+    "us_share_2026_calibrated_p50": 0.951
+   },
+   "Oracle": {
+    "gw_p50": [
+     2.28,
+     2.48,
+     2.35
+    ],
+    "weight_p50": [
+     0.077,
+     0.057,
+     0.051
+    ],
+    "us_share_2026_calibrated_p50": 0.884
+   },
+   "Neoclouds": {
+    "gw_p50": [
+     3.21,
+     4.2,
+     4.19
+    ],
+    "weight_p50": [
+     0.109,
+     0.097,
+     0.09
+    ],
+    "us_share_2026_calibrated_p50": 0.733
+   },
+   "SpaceX/xAI": {
+    "gw_p50": [
+     1.38,
+     3.19,
+     3.27
+    ],
+    "weight_p50": [
+     0.047,
+     0.073,
+     0.07
+    ],
+    "us_share_2026_calibrated_p50": 1.0
+   },
+   "Anthropic (direct)": {
+    "gw_p50": [
+     1.68,
+     3.2,
+     4.96
+    ],
+    "weight_p50": [
+     0.057,
+     0.074,
+     0.107
+    ],
+    "us_share_2026_calibrated_p50": 0.951
+   },
+   "OpenAI (direct)": {
+    "gw_p50": [
+     0.58,
+     1.74,
+     2.06
+    ],
+    "weight_p50": [
+     0.02,
+     0.04,
+     0.044
+    ],
+    "us_share_2026_calibrated_p50": 0.854
+   },
+   "Sovereign, enterprise, other": {
+    "gw_p50": [
+     2.53,
+     3.18,
+     3.38
+    ],
+    "weight_p50": [
+     0.086,
+     0.073,
+     0.073
+    ],
+    "us_share_2026_calibrated_p50": 0.291
+   },
+   "China (US chips)": {
+    "gw_p50": [
+     0.23,
+     0.28,
+     0.31
+    ],
+    "weight_p50": [
+     0.008,
+     0.006,
+     0.007
+    ],
+    "us_share_2026_calibrated_p50": 0.0
+   }
+  }
+ },
+ "us_share": {
+  "2026": [
+   0.74,
+   0.765,
+   0.788
+  ],
+  "2027": [
+   0.7,
+   0.737,
+   0.769
+  ],
+  "2028": [
+   0.644,
+   0.695,
+   0.74
+  ],
+  "2029": [
+   0.622,
+   0.675,
+   0.722
+  ],
+  "2030": [
+   0.597,
+   0.654,
+   0.706
+  ]
+ },
+ "p_below_v4_3_p50": {
+  "2026": 0.22,
+  "2027": 0.274,
+  "2028": 0.449,
+  "2029": 0.454,
+  "2030": 0.461
+ },
+ "cases": {
+  "china_reopens": {
+   "china_gw": {
+    "2027": [
+     0.8,
+     1.5,
+     3.0
+    ],
+    "2028": [
+     1.0,
+     2.5,
+     4.5
+    ]
+   },
+   "us_share": {
+    "2026": [
+     0.74,
+     0.765,
+     0.788
+    ],
+    "2027": [
+     0.669,
+     0.708,
+     0.744
+    ],
+    "2028": [
+     0.604,
+     0.657,
+     0.706
+    ],
+    "2029": [
+     0.582,
+     0.636,
+     0.688
+    ],
+    "2030": [
+     0.557,
+     0.616,
+     0.672
+    ]
+   }
+  },
+  "ex_us_surge": {
+   "us_share": {
+    "2026": [
+     0.74,
+     0.765,
+     0.788
+    ],
+    "2027": [
+     0.67,
+     0.707,
+     0.739
+    ],
+    "2028": [
+     0.584,
+     0.635,
+     0.68
+    ],
+    "2029": [
+     0.552,
+     0.605,
+     0.652
+    ],
+    "2030": [
+     0.517,
+     0.574,
+     0.626
+    ]
+   }
+  }
+ },
+ "non_us_gw_at_chip_model_p50": {
+  "2026": 6.89,
+  "2027": 10.9,
+  "2028": 14.12
+ },
+ "gap_model_cases": {
+  "_note": "us_share (p50, p10, p90) per year 2026-2030 for gap model v4.4. us_share_v4_3 = the v4.3 path.",
+  "us_share_ws12": [
+   [
+    0.765,
+    0.74,
+    0.788
+   ],
+   [
+    0.737,
+    0.7,
+    0.769
+   ],
+   [
+    0.695,
+    0.644,
+    0.74
+   ],
+   [
+    0.675,
+    0.622,
+    0.722
+   ],
+   [
+    0.654,
+    0.597,
+    0.706
+   ]
+  ],
+  "us_share_china_reopens": [
+   [
+    0.765,
+    0.74,
+    0.788
+   ],
+   [
+    0.708,
+    0.669,
+    0.744
+   ],
+   [
+    0.657,
+    0.604,
+    0.706
+   ],
+   [
+    0.636,
+    0.582,
+    0.688
+   ],
+   [
+    0.616,
+    0.557,
+    0.672
+   ]
+  ],
+  "us_share_ex_us_surge": [
+   [
+    0.765,
+    0.74,
+    0.788
+   ],
+   [
+    0.707,
+    0.67,
+    0.739
+   ],
+   [
+    0.635,
+    0.584,
+    0.68
+   ],
+   [
+    0.605,
+    0.552,
+    0.652
+   ],
+   [
+    0.574,
+    0.517,
+    0.626
+   ]
+  ],
+  "us_share_v4_3": [
+   [
+    0.75,
+    0.71,
+    0.79
+   ],
+   [
+    0.72,
+    0.66,
+    0.77
+   ],
+   [
+    0.69,
+    0.62,
+    0.75
+   ],
+   [
+    0.67,
+    0.59,
+    0.74
+   ],
+   [
+    0.65,
+    0.56,
+    0.73
+   ]
+  ]
+ }
+}
