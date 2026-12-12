@@ -9,7 +9,8 @@ research doc "US AI power build-out vs. chip supply chain, 2026–2030"
 - Unit: new US facility GW per calendar year. Facility GW = IT GW × PUE of 1.2.
 - Chips: global chip-fillable GW × US share × power-capping factor.
 - Power: grid GW energized + on-site (behind-the-meter, BTM) nameplate ÷ 1.5,
-  then × AI share × install-lag credit, + reused MW.
+  shifted for the install lag, then × AI share, + reused MW. Since v4.5 the AI
+  share comes from non-AI energy growth, drawn in each run (WS13).
 - Gap = chips − power. Positive: power binds. Negative: chips bind.
 - Monte Carlo with 200,000 draws. Shocks carry across years (AR(1)); chip and
   power shocks correlate. Seeds are fixed, so the results reproduce exactly.
@@ -668,6 +669,101 @@ count) is ours [E]. Epoch's own text: 78% of new compute in H1 2026, 72% in
   below about 75% in H2 2026 points to the low end (the `ex_us_surge` path);
   78% or more keeps 2027 near 74%.
 
+## What the AI-share check adds (2026-12-12)
+
+Supply-chain workstream 13. Three questions on the power side: what share of
+new US data-center power serves AI chips; how much credit the model gives for
+chips that ship late in a year and go live early in the next (the install
+lag); and how many GW of AI racks go on power that was already on (reuse).
+Model v4.4 used an AI share of 85% / 88% / 89% (2026-2028), a 2-month lag and
+reuse of 0.8 / 1.2 / 1.5 GW, all estimates with no direct measure behind them.
+Script: `supply/ai_share/build_ai_share.py` (Monte Carlo, 200,000 draws, seed
+20261212) reads `supply/ai_share/inputs/ai_share_inputs.json`, the v4.4
+results and the government ledger, and writes
+`supply/ai_share/out/ai_share_balance.json`.
+
+Two lenses on the AI share:
+
+- Lens A, the base: non-AI power from energy growth. New non-AI power a year =
+  growth in US non-AI IT energy (conventional servers, storage, non-AI network,
+  work that leaves old enterprise rooms) × PUE / 8.76 / load factor. Anchors:
+  LBNL's 2025 update (LBNL-2001758, 18 June 2026, CC BY 4.0) puts conventional
+  servers at +1.2 TWh a year on its 2024-2030 reference path, against +4.5 TWh
+  a year in 2018-2024 [F]; IEA has conventional servers at +9% a year
+  worldwide [F, secondary]. Result: 1.44 GW a year (1.04-1.97) [E]. AI agents
+  also need CPU and storage fleets beyond the chip model's 1.9 × TDP basis (k):
+  1.9% of AI adds in 2026 and 2.0-2.2% later [E], from IDC's 2Q26 count
+  (non-accelerated server units +16.7%, against a +3-5% trend) [F, secondary]
+  and SemiAnalysis on Microsoft Fairwater (a 48 MW CPU and storage building
+  beside a 295 MW GPU cluster) [F]. AI share = (1 − non-AI / total) / (1 + k)
+  in each draw, held to 70-98%.
+- Lens B, a case (`jll_mix`): JLL's 2026 tenant mix (hyperscalers 59%,
+  neoclouds 11%, pure-play AI 7%, other 23%) [F] with our AI fraction for each
+  group [E] gives 82% / 84% / 85%. JLL does not name the other 23%. At the H1
+  2026 pace (25 GW absorbed) it is about 11 GW a year; even at 45% AI, the
+  rest is three to four times what non-AI server growth can use [I]. Enterprise
+  deals run 500 kW to 3 MW, so the other group is mostly colocation resold to
+  the same AI buyers [I]. Lens B over-counts non-AI, so it is a case, not the
+  base.
+- A floor [F]: Epoch's frontier campuses alone add 9.4 GW in 2027 and 15.2 GW
+  in 2028 (33% and 38% of new power); Epoch lists only the largest AI sites.
+
+| Year | AI share in model v4.5, P10 / P50 / P90 | v4.4 P50 | Lens B (JLL) P50 | Non-AI GW, lens A at the v4.4 path (P50) |
+|---|---|---|---|---|
+| 2026 | 85.2 / **89.6** / 92.5% | 85% | 81.6% | 1.7 |
+| 2027 | 91.2 / **93.6** / 95.3% | 88% | 83.5% | 2.0 |
+| 2028 | 92.4 / **94.5** / 96.0% | 89% | 84.7% | 2.3 |
+| 2029 | 92.8 / 94.8 / 96.3% | 89% | 85.0% | 2.4 |
+| 2030 | 92.9 / 95.0 / 96.5% | 89% | 85.2% | 2.5 |
+
+The model's share uses each run's own total after the lag shift, so it sits a
+little above lens A at the v4.4 median path (88.4% / 93.0% / 94.3%).
+
+- Install lag [E; parts F, secondary]: chips count when the vendor ships; they
+  go live after rack build and test (0.75-2.0 months in 2026, 1.0-2.5 from
+  2027; Blackwell takes 3-4 × Hopper's test time and Rubin up to 7 ×, per
+  TrendForce), transport (0.25-1.0) and site bring-up (0.5-2.5; xAI's 19 days
+  from first rack to training is the fast end). Total: 3.3 months (2.7-4.0) in
+  2026 and 3.65 months (3.0-4.4) from 2027, against 2 in v4.4. The credit is
+  now centered: L/12 × (add rate at the year's end − add rate at its start),
+  where the rate at a year boundary is the geometric mean of the two annual
+  adds around it. The v4.4 form read the year-end rate from the year before,
+  so it ran high when growth slows. Credit in AI GW (model v4.5): 1.9 / 3.9 /
+  2.7 / 1.7 / 1.4 (v4.4: 0.3 / 3.0 / 2.0 / 1.1 / 0.7).
+- Reuse [E; named projects F, secondary]: AI racks on power that was already
+  on, so they are not in WS11's new hookups. Bitcoin mines converted on their
+  old load; in 2026, by name (facility GW): Core Scientific 0.33, IREN
+  Childress 0.23, Galaxy Helios Phase I 0.17, TeraWulf Lake Mariner 0.10, Riot
+  0.04. Also GPU retirements (A100 and V100 first, then Hopper at a 5-year life
+  in 2028-2029), non-AI halls re-let to AI and enterprise AI servers in old
+  rooms. Total 1.3 / 1.4 / 1.6 / 2.0 / 2.2 GW (v4.4: 0.8 / 1.2 / 1.5 / 1.8 /
+  2.2). Miners' new sites (Hut 8 River Bend, Galaxy Helios Phase II, Cipher
+  Barber Lake) are new hookups, not reuse. The April 2028 halving cuts mining
+  revenue in half, which pushes more running mines to convert.
+- Effect at the v4.4 median path: +2.3 / +2.4 / +2.8 GW of AI-usable power in
+  2026-2028 (AI share +0.5 / +1.4 / +2.1; lag +1.4 / +0.8 / +0.7; reuse +0.5 /
+  +0.2 / +0.05).
+- What it means [I]: all three inputs add power, and the AI share adds the
+  most. LBNL's reference path leaves little room for non-AI growth, so 93-95%
+  of new power from 2027 serves AI, not 88-89%. In model v4.5 the 2027 gap
+  moves from −0.3 to −3.0 GW (AI share −1.9, lag −0.6, reuse −0.2), and chips
+  bind in 69% of 2027 runs.
+- Market facts that fit [F, secondary]: JLL midyear 2026, 66 GW under
+  construction in North America, 95% pre-committed, vacancy 1%; Nadella
+  (October 2025), chips in inventory with no warm shells to plug them into;
+  CoreWeave, revenue ramps over the months after capacity enters service.
+  Microsoft told Bloomberg (10 September 2026) that about 2 of its 12 GW is
+  "AI-specific"; we read that as purpose-built AI sites only, since its
+  general halls also host inference GPUs [I].
+- Limits: lens A rests on one US study (LBNL) for non-AI growth, and the lag
+  has no direct measure. The leasing lens is the main way the share could be
+  lower.
+- What would move it [I]: hyperscaler 10-Ks (January-February 2027: owned and
+  leased MW, AI share of capex) and JLL's year-end 2026 report (about March
+  2027: tenant mix). A tenant mix with the other 23% mostly non-AI points to
+  the `jll_mix` case (2027 chips bind in 48% of runs); LBNL's flat path with no
+  agentic CPU fleets (`lbnl_cpu_flat`) gives 76%.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -907,6 +1003,85 @@ of runs, 45% in the 70/30 view) and leaves 2028-2030 where they were. The new
 cases are one-sided: if China buys again or ex-US sites grow faster, fewer
 chips reach US sites and chips bind in 90-92% of 2028 runs.
 
+## Model v4.5: AI share, lag and reuse from WS13 (2026-12-12)
+
+`model/gap_model_v4.py` now draws the AI share, the install-lag credit and
+reuse from WS13 (`supply/ai_share/out/ai_share_balance.json`,
+`gap_model_cases.ws13`) in each run. Power for AI = lag-shifted total × AI
+share + reuse. AI share = clip((1 − base / shifted total) / (1 + k), 0.70,
+0.98), where base is the non-AI GW a year (P50 1.44, 1.04-1.97) and k the
+agentic CPU ratio (0.019 / 0.020 / 0.021, then 0.022). The chip side, the grid
+path and the US share are unchanged, so the total switched on stays at 14.6 /
+28.5 / 39.6 / 46.5 / 51.1 GW. The v4.4 outputs are kept in
+`model/results/gap_results_v4_4.json`, `vs_v4_4` in the results holds the
+deltas, and the case `v4_4_power_side` gives the v4.4 numbers again.
+
+| Year | AI share P50 (P10-P90) | Lag credit, GW | Reuse, GW | Power for AI, GW: v4.4 → v4.5 (P10-P90) | US chips, GW | Gap, GW | P(chips bind) | Weighted (30% government pace) |
+|---|---|---|---|---|---|---|---|---|
+| 2026 | 89.6% (85.2-92.5) | 1.9 | 1.3 | 13.5 → 16.1 (12.3-20.9) | 22.2 | +8.7 → +6.1 | 0.9% → 5.1% | 0.6% → 3.7% |
+| 2027 | 93.6% (91.2-95.3) | 3.9 | 1.4 | 29.1 → 31.9 (24.1-41.5) | 28.9 | −0.3 → −3.0 | 51.9% → 68.7% | 44.9% → 61.7% |
+| 2028 | 94.5% (92.4-96.0) | 2.7 | 1.6 | 38.5 → 41.6 (30.7-55.1) | 29.4 | −9.1 → −12.1 | 85.9% → 91.9% | 82.5% → 89.2% |
+| 2029 | 94.8% (92.8-96.3) | 1.7 | 2.0 | 44.2 → 47.8 (33.8-64.8) | 30.2 | −13.7 → −17.2 | 87.4% → 91.8% | 85.4% → 90.2% |
+| 2030 | 95.0% (92.9-96.5) | 1.4 | 2.2 | 48.2 → 52.1 (34.9-73.8) | 31.1 | −16.5 → −20.2 | 85.9% → 88.9% | 84.2% → 87.4% |
+
+- Bridge, 2027 gap P50: −0.3 (v4.4) − 1.9 (AI share) − 0.6 (lag) − 0.2
+  (reuse) = −3.0 GW. The cases `ws13_share_only`, `ws13_lag_only` and
+  `ws13_reuse_only` hold each input alone.
+- With carry-over (base medians): energized 16.1 / 30.1 / 31.8 GW (v4.4: 13.5 /
+  28.8 / 32.8). Chips waiting at year end 6.1 GW (2026) and 3.0 GW (2027),
+  against 8.7 and 8.2. Idle power at the end of 2028 9.4 GW (P90 32.8; v4.4
+  1.1, P90 22.7), in 72% of runs (67% in the 70/30 view); on today's plans
+  about 27 GW at the end of 2029 and 48 GW at the end of 2030 (P50).
+- Dollars [E]: the 6.1 GW of chips waiting at the end of 2026 is about $140B
+  of hardware at $23B per facility GW. The 9.4 GW of idle power at the end of
+  2028 is about $105-140B of shells and power gear at $11-15B per GW (P90 33
+  GW, more than $360B), carried by tenants and their lenders.
+- Who binds (70/30 view): 2026 power 96%; 2027 power 38% (55% in v4.4), money
+  31%, substrates 15%, N3 logic 11%, purchases 5%; 2028 money 84%, power 11%,
+  N3 logic 3%, substrates 2%. Base case 2027: money 35%, power 31%.
+- Dependents re-run on v4.5: the 2027 US power headroom over chips is 3.0 GW
+  (0.2 in v4.4), so a US cooling shortfall tops it in 4% of runs (20%). FT-900
+  net imports must average about $96B a month in 2027 to carry the 28.9 GW of
+  chips and about $104B to fill the 31.9 GW of power, against October's
+  $85.6B. Labor and optics outputs do not change: they read US chips or the
+  total switched on, which v4.5 leaves the same.
+
+| Case | What changes | 2027 | 2028 | Cumulative to end-2028 |
+|---|---|---|---|---|
+| Base (v4.5) | — | −3.0 (69%) | −12.1 (92%) | −9.4 |
+| `v4_4_power_side` | v4.4 AI share, lag and reuse | −0.3 (52%) | −9.1 (86%) | −1.1 |
+| `ws13_share_only` | WS13 AI share only | −2.2 (63%) | −11.5 (90%) | −6.1 |
+| `ws13_lag_only` | WS13 install lag only | −0.9 (56%) | −9.6 (88%) | −3.4 |
+| `ws13_reuse_only` | WS13 reuse only | −0.5 (53%) | −9.1 (86%) | −1.9 |
+| `jll_mix` | AI share from JLL's 2026 tenant mix (lens B) | +0.3 (48%) | −8.0 (84%) | −0.6 |
+| `lbnl_cpu_flat` | LBNL reference path, no agentic CPU fleets | −4.3 (76%) | −13.6 (94%) | −13.1 |
+| `nonai_at_2018_2024_pace` | non-AI growth at LBNL's 2018-2024 pace | −2.5 (66%) | −11.6 (91%) | −7.9 |
+| `lag_2m` | 2-month lag, centered | −1.2 (58%) | −10.9 (90%) | −5.5 |
+| `power_at_gov_pace` | grid at its v4.2 government-pace GW | +0.7 (45%) | −8.1 (83%) | −2.0 |
+| `gerstner_like_build` | 25 GW switched on in 2027 | +1.2 (42%) | −8.8 (86%) | −1.4 |
+| `ercot_pause_mid2027` | 1.9 GW of Texas grid adds slip from 2027 to 2028 | −1.2 (58%) | −14.4 (95%) | −9.7 |
+| `texas_freeze` | power × 0.85 in 2028, × 1.05 in 2029 | −2.2 (64%) | −6.5 (79%) | −2.9 |
+| `onsite_tracker_pace` | on-site at the tracker pace (WS7) | +2.3 (35%) | −5.3 (75%) | +3.3 |
+| `onsite_ws7` | on-site from WS7 maker output | −3.1 (71%) | −12.6 (94%) | −9.9 |
+| `hv_gear_binds` | transformers bind (WS8) | −2.4 (65%) | −9.3 (87%) | −5.9 |
+| `labor_binds` | electricians bind (WS9) | −1.9 (62%) | −6.7 (80%) | −2.8 |
+| `no_money_cap` | v4.1 chips without the money cap | −1.6 (60%) | −12.4 (91%) | −8.1 |
+| `chips_up` | buyers take all that supply allows in 2027 | −1.3 (58%) | −9.4 (84%) | −5.0 |
+| `chips_at_capacity_2028` | as `chips_up`; 2028 at the substrate and logic ceilings | −1.3 (58%) | −3.6 (65%) | +0.9 |
+| `substrates_deliver` | no substrate cap; N3 logic still caps | 0.0 (50%) | −2.0 (58%) | +3.8 |
+| `supply_delivers` | no substrate or logic cap | +2.8 (34%) | +5.7 (30%) | +14.3 |
+| `china_reopens` | China buys H200-class chips at scale (WS12) | −4.1 (75%) | −13.7 (95%) | −12.1 |
+| `ex_us_surge` | top of the ex-US range (WS12) | −4.2 (75%) | −14.7 (96%) | −13.1 |
+| `sa_like_power` | SemiAnalysis-like power path (own GW, unchanged) | −20.8 (100%) | −47.9 (100%) | −69.4 |
+
+Cells: US gap P50 in GW (positive: power binds) and P(chips bind).
+
+So the measured AI share, lag and reuse tilt 2027 toward chips (69% of runs,
+62% in the 70/30 view, from 52% and 45%) and leave 2028-2030 with chips. Power
+still binds in 2026 (95% of runs). The risk moves the other way: powered halls
+with no chips at the end of 2028 (9.4 GW at P50). The main case against is the
+leasing lens (`jll_mix`), where 2027 is an even call again.
+
 ## Files
 
 | Path | What it is |
@@ -914,10 +1089,10 @@ chips reach US sites and chips bind in 90-92% of 2028 runs.
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.4 (2026-12-12; v4.3, v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`, and (v4.4) the US share of global chips from WS12, read from `supply/us_share/out/us_share_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`, and (WS12) `us_share_v4_3`, `china_reopens`, `ex_us_surge` and `chips_follow_power`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
+| `model/gap_model_v4.py` | Version 4.5 (2026-12-12; v4.4, v4.3, v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`, and (v4.4) the US share of global chips from WS12, read from `supply/us_share/out/us_share_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`, (WS12) `us_share_v4_3`, `china_reopens`, `ex_us_surge` and `chips_follow_power`, and (v4.5, WS13) the AI share, install-lag credit and reuse, read from `supply/ai_share/out/ai_share_balance.json`, with cases `v4_4_power_side`, `ws13_share_only`, `ws13_lag_only`, `ws13_reuse_only`, `jll_mix`, `lbnl_cpu_flat`, `nonai_at_2018_2024_pace` and `lag_2m`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
 | `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money; (WS0) `binding_by_rank_bin`, the link that sets the chip level by 5% rank bin |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
-| `model/results/` | Model outputs (JSON); `gap_results_v4_3.json`, `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
+| `model/results/` | Model outputs (JSON); `gap_results_v4_4.json`, `gap_results_v4_3.json`, `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
 | `sites/fetch_epoch.sh` | Downloads Epoch AI's data-center data (CC BY 4.0) |
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group |
@@ -992,6 +1167,9 @@ chips reach US sites and chips bind in 90-92% of 2028 runs.
 | `supply/us_share/build_us_share.py` | Workstream 12 (Monte Carlo): US share of global AI chips, 2026-2030. 2026 anchored to Epoch's customs data; 2027-2028 from the WS4c buyer mix with each buyer's moves abroad and an ex-US acceleration; 2029-2030 extended; cases china_reopens and ex_us_surge |
 | `supply/us_share/inputs/us_share_inputs.json` | Anchor adjustments (H2 shift, Taiwan, undeclared), each buyer's 2026 US share and moves abroad, the ex-US acceleration, later years and cases, each with its source and label |
 | `supply/us_share/out/us_share_balance.json` | Output of the US-share script; `gap_model_cases.us_share_ws12` is the US share in `model/gap_model_v4.py` (v4.4) |
+| `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |
+| `supply/ai_share/inputs/ai_share_inputs.json` | LBNL anchors (Figure 9 read by pixel), non-AI growth, k, JLL weights, lag parts, named reuse projects and pools, the v4.4 inputs, each with its source and label |
+| `supply/ai_share/out/ai_share_balance.json` | Output of the AI-share script; `gap_model_cases.ws13` is the AI share, lag and reuse in `model/gap_model_v4.py` (v4.5) |
 | `supply/binding_map/build_binding_map.py` | Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws |
 | `supply/binding_map/out/binding_map.json` | Output of the binding-map script: the chain (links, owners, ceilings, ratios, binding shares), results by year and the who-binds shares (base, 70/30, government pace) |
 | `supply/binding_map/out/binding_map_table.md` | Output of the binding-map script: the link table by year |
@@ -1053,9 +1231,13 @@ python3 -I supply/grid/build_grid.py supply/grid/inputs/grid_inputs.json supply/
 bash supply/us_share/fetch_epoch_imports.sh data/epoch_imports
 python3 -I supply/us_share/extract_epoch_imports.py data/epoch_imports/ai_chip_trade_by_country.csv supply/accelerators/out/epoch_rollup.json supply/us_share/inputs/epoch_imports_extract.json
 python3 -I supply/us_share/build_us_share.py supply/us_share/inputs/us_share_inputs.json supply/us_share/inputs/epoch_imports_extract.json supply/us_share/out/us_share_balance.json
+# AI share, install lag and reuse (workstream 13): reads the v4.4 results (kept in model/results/gap_results_v4_4.json)
+# and the government ledger; its ws13 block feeds gap model v4.5, so run it before the gap model
+python3 -I supply/ai_share/build_ai_share.py supply/ai_share/inputs/ai_share_inputs.json model/results/gap_results_v4_4.json gov/out/gov_ledger.json supply/ai_share/out/ai_share_balance.json
 python3 -I model/gap_model_v4.py
 # The optics ban case and the racks inputs take US chips over global chips and the 2027 US power headroom from the
-# gap-model results by hand (model v4.4: 0.758 / 0.698 / 0.635; headroom 0.2 GW); re-run them after the gap model
+# gap-model results by hand (model v4.5: 0.758 / 0.698 / 0.635; headroom −6.1 / 3.0 / 12.2 GW in 2026-2028; the tracker
+# lines too); re-run them after the gap model
 # Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
 python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json
 python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/racks/out/racks_balance.json
@@ -1091,3 +1273,9 @@ OpenRouter, "State of AI 2026" (December 2026): figures as stated in the report
 text. Patel et al., "POLCA: Power Oversubscription in LLM Cloud Providers"
 (Microsoft, https://arxiv.org/abs/2308.12908): inference clusters draw at most
 about 80% of their provisioned power.
+Lawrence Berkeley National Laboratory, "United States Data Center Energy Usage
+Report: 2025 Update" (Smith et al., LBNL-2001758, June 2026, CC BY 4.0,
+https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update):
+server energy paths for WS13; the values we read off its Figure 9 are ours.
+JLL, North America Data Center Report (year-end 2025 and midyear 2026): figures
+as stated in its press releases.
