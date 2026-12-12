@@ -14,7 +14,7 @@ Usage: python3 -I supply/credit/build_credit.py <credit_inputs.json> <gap_result
 3) Idle power 2028-2030: average idle stock x fixed charges per facility GW-year (lessee rent or owner carry, utility
    minimum bills, on-site capacity payments), allocated to tenant groups by pipeline share and each group's own 2028
    money shortfall (buyer capex triangles from the money model, drawn on the same money factor). Cases: pro rata,
-   shortfall only, lab-chain concentration, IG pullback.
+   shortfall only, lab-chain concentration, IG pullback, site ledger (WS18 split, supply/chains).
 4) 2029-2030: only part of the model's new idle power is built; the rest is cancelled or deferred at a one-off cost.
 """
 import json, math, sys
@@ -231,18 +231,34 @@ n_tot = sum(npart.values())
 cap_chain = tri(IP["lab_chain"]["cap_share_of_pipeline"]) * c_tot * pipe_gw
 
 
+# WS18 site ledger: the split of idle power that the lab-chain site ledger gives (supply/chains). Triangle with the
+# ledger's idle-weighted mean, linked to the group's own 2028 money shortfall, normalized. Own random stream.
+SL = IP["site_ledger"]
+rng_sl = np.random.default_rng(int(I["seed"]) + 18)
+link = float(SL["money_link"])
+w_site_raw = {}
+for g in GR:
+    lo, mu, hi = SL["shares_2028"][g]
+    mode = min(max(3 * mu - lo - hi, lo), hi)
+    zs = -(ratio28[g] - ratio28[g].mean()) / max(float(ratio28[g].std()), 1e-12)   # high = short of money
+    x = math.sqrt(link) * zs + math.sqrt(1 - link) * rng_sl.standard_normal(N)
+    w_site_raw[g] = tri_u(ncdf(x), lo, mode, hi)
+w_site_tot = sum(w_site_raw.values())
+w_site = {g: w_site_raw[g] / w_site_tot for g in GR}
+
+
 def alloc(case, t):
     tot = avg_pow[t]
     if case == "lab_chain":
         to_c = np.minimum(tot, cap_chain)
         rest = tot - to_c
         return {g: to_c * cpart[g] / c_tot + rest * npart[g] / n_tot for g in GR}
-    w = {"base": w_base, "pro_rata": pi, "shortfall_only": w_short, "ig_pullback": w_pull}[case]
+    w = {"base": w_base, "pro_rata": pi, "shortfall_only": w_short, "ig_pullback": w_pull, "site_ledger": w_site}[case]
     return {g: tot * w[g] for g in GR}
 
 
 ocf = {g: tri(v) for g, v in IP["ocf_2028_b"].items() if g in GR}
-CASES = ["base", "pro_rata", "shortfall_only", "lab_chain", "ig_pullback"]
+CASES = ["base", "pro_rata", "shortfall_only", "lab_chain", "ig_pullback", "site_ledger"]
 idle_power = {}
 for t in (2028, 2029, 2030):
     yr = {"avg_idle_gw": pct(avg_pow[t], 1), "idle_end_gw_model": pct(end_pow[t], 1),
@@ -343,6 +359,11 @@ for s in W:
 checks["p_idle_power_end_weighted"] = {str(t): [round(float((cum[t] < 0).mean()), 3), G["idle_power_end_weighted"][str(t)]]
                                        for t in YEARS}
 checks["corr_money_factor_vs_idle_power_2028"] = round(float(np.corrcoef(m[2028], end_pow[2028])[0, 1]), 3)
+checks["site_ledger_split"] = {g: {"p10_p50_p90": pct(w_site[g], 3), "mean": round(float(w_site[g].mean()), 3),
+                                   "idle_weighted_2028": round(float((w_site[g] * avg_pow[2028]).sum() / max(avg_pow[2028].sum(), 1e-9)), 3)}
+                               for g in GR}
+checks["base_split_idle_weighted_2028"] = {g: round(float((w_base[g] * avg_pow[2028]).sum() / max(avg_pow[2028].sum(), 1e-9)), 3)
+                                           for g in GR}
 
 out = {
     "basis": {"draws": N, "seed": int(I["seed"]), "inputs": inp, "gap_model": gap_path, "money": [mb_path, mi_path],
@@ -378,7 +399,7 @@ for t in (2028, 2029, 2030):
         print("   ", case, "cash", c["cash_fixed_charges_b"], "run-rate end", c["cash_run_rate_end_b"], "econ", c["economic_carry_b"],
               "chain share P", c["lab_chain_share_of_cash"], "$-wtd", c["lab_chain_share_dollar_weighted"],
               "top-q", c["lab_chain_share_dollar_weighted_top_quartile"])
-        if case in ("base", "lab_chain"):
+        if case in ("base", "lab_chain", "site_ledger"):
             for g in GR:
                 b = c["by_group"][g]
                 print("       ", g, "GW", b["idle_gw"], "cash", b["cash_fixed_charges_b"], "mean", b["mean_cash_b"],

@@ -1,0 +1,1023 @@
+{
+  "_about": "WS18 (2026-12-12): lab chains, site by site. Power signed for a named lab (dedicated US campuses, facility MW at design peak) vs chips funded for that lab (WS4c buyer money x WS12 US weight x the share of each buyer's chips that serves the lab), 2027-2028. Triangles are [low, mode, high]. Dates are decimal years of planned energization (2027.50 = end of June 2027); a phase counts in year Y if date + slip falls in (Y, Y+1]. Labels: F = company filing or release, Fs = secondary report, E = estimate, I = inference, S = speculation.",
+  "draws": 200000,
+  "seed": 20261218,
+  "chains": [
+    "OpenAI",
+    "Anthropic",
+    "xAI"
+  ],
+  "years": [
+    2027,
+    2028
+  ],
+  "money": {
+    "buyer_gw_p50": "supply/money/out/money_balance.json money_gw_by_buyer_p50 (calibrated WS4c medians, global facility GW)",
+    "capex_triangles": "supply/money/inputs/money_inputs.json buyers[b].capex_b (a draw / the triangle's median scales the WS4c median)",
+    "lab_chain_weight": {
+      "Oracle": 0.6,
+      "OpenAI (direct)": 0.6,
+      "Anthropic (direct)": 0.4,
+      "Neoclouds": 0.3,
+      "SpaceX/xAI": 0.0
+    },
+    "lab_chain_weight_basis": "E. Same as WS17: the share of a buyer's own capex surprise that is the common lab factor (labs' ability to pay).",
+    "chip_us_link": 0.7,
+    "chip_us_link_basis": "E. Buyer GW are scaled each draw so that their US sum equals the gap model's US chips (model v4.7 chip_us, two-piece normal); the model draw loads 0.7 on the money factor."
+  },
+  "funder_shares": {
+    "_basis": "Share of each buyer's US AI chips (2027-2028) that serve each lab chain. The rest is the buyer's own use or other customers (the pool).",
+    "Oracle": {
+      "OpenAI": [
+        0.65,
+        0.78,
+        0.88
+      ],
+      "Anthropic": [
+        0.0,
+        0.02,
+        0.06
+      ],
+      "xAI": [
+        0.0,
+        0.02,
+        0.05
+      ],
+      "basis": "E from F. Oracle's large 2027-2028 builds are the Stargate sites (Abilene, Shackelford, Dona Ana, Saline, Port Washington), leased for OpenAI (Epoch: Oracle owns the hardware at these sites). OpenAI's Oracle contract: about $300B over five years for 4.5 GW (Fs, Jul-Sep 2025). Other OCI AI customers: Meta (talks on about $20B, Sep 2025, Fs), xAI (Fs)."
+    },
+    "Microsoft": {
+      "OpenAI": [
+        0.25,
+        0.4,
+        0.55
+      ],
+      "Anthropic": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "basis": "E from F. OpenAI committed an extra $250B of Azure (Oct 2025); Anthropic committed $30B of Azure and up to 1 GW (18 Nov 2025, F). Epoch lists OpenAI and Microsoft as users of the Fairwater sites. Microsoft's own models and Copilot take the rest."
+    },
+    "Amazon": {
+      "OpenAI": [
+        0.08,
+        0.15,
+        0.25
+      ],
+      "Anthropic": [
+        0.25,
+        0.38,
+        0.5
+      ],
+      "basis": "E from F. Anthropic: up to 5 GW of new capacity and more than $100B on AWS over 10 years, nearly 1 GW of Trainium2/3 online by end-2026 (20 Apr 2026, F). OpenAI: about 2 GW of Trainium (Trainium3 and 4) and the $38B deal widened by $100B over 8 years (27 Feb 2026, F). Amazon's new US AI chips are about 5.3 GW a year (WS4c x WS12), so 2 GW a year for Anthropic is about 0.38."
+    },
+    "Alphabet": {
+      "OpenAI": [
+        0.0,
+        0.02,
+        0.05
+      ],
+      "Anthropic": [
+        0.05,
+        0.12,
+        0.2
+      ],
+      "basis": "E from F. Anthropic's TPU capacity rented through Google Cloud (Oct 2025 deal, well over 1 GW in 2026; Apr 2026 Google and Broadcom deal, about 3.5 GW from 2027 per Broadcom's filing, Fs). TPUs that Anthropic buys outright are under 'Anthropic (direct)'."
+    },
+    "Neoclouds": {
+      "OpenAI": [
+        0.2,
+        0.32,
+        0.45
+      ],
+      "Anthropic": [
+        0.02,
+        0.06,
+        0.12
+      ],
+      "basis": "E from F. CoreWeave-OpenAI contracts of $22.4B (2025, F); CoreWeave backlog $132.5B at 30 Sep 2026 (F) with OpenAI, Meta and Microsoft the main customers; Microsoft's neocloud contracts (Nscale up to $43.8B, Nebius up to $17.4B, IREN about $9.7B, Fs) serve Azure, part of it OpenAI. Fluidstack sites host Anthropic's own TPUs (under 'Anthropic (direct)')."
+    },
+    "SpaceX/xAI": {
+      "Anthropic": [
+        0.05,
+        0.15,
+        0.3
+      ],
+      "xAI": [
+        0.65,
+        0.8,
+        0.92
+      ],
+      "basis": "F and E. Anthropic took all of Colossus 1 (more than 300 MW, about 220,000 GPUs, 6 May 2026, F). SpaceX's S-1 (Fs): Anthropic pays about $15B a year for compute through May 2029, about 1 GW of Blackwell-class rent, so part of Colossus 2 too; Epoch lists Anthropic, Cursor and Reflection as Colossus 2 users."
+    },
+    "Anthropic (direct)": {
+      "Anthropic": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "basis": "F. TPU racks bought from Broadcom (Mizuho estimate of Broadcom AI revenue from Anthropic: $21B in 2026, $42B in 2027, Fs)."
+    },
+    "OpenAI (direct)": {
+      "OpenAI": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "basis": "F. AMD 6 GW (first 1 GW of MI450 from H2 2026), Broadcom 10 GW custom accelerators (first racks H2 2026, done by end-2029), Nvidia 10 GW letter of intent (first GW on Vera Rubin in H2 2026)."
+    },
+    "Sovereign, enterprise, other": {
+      "OpenAI": [
+        0.02,
+        0.06,
+        0.12
+      ],
+      "basis": "E. Cerebras builds or leases sites for OpenAI's 750 MW of inference capacity, in tranches through 2028 (14 Jan 2026, F)."
+    },
+    "Meta": {
+      "basis": "E. Own use (Hyperion, Prometheus, El Paso and others). Meta's rented TPU and neocloud capacity is in those buyers' pool shares."
+    }
+  },
+  "slip_copula": {
+    "common": 0.35,
+    "host": 0.25,
+    "lab_factor_on_openai_sites": 0.15,
+    "basis": "E. Slip = m50 x exp(s z), s from the P90. z loads on one factor for all sites (turbines, transformers, labor, permits; WS7-WS9), one per host, and for OpenAI-chain sites a small load on the lab money factor (low money, slower build-out)."
+  },
+  "byoc": {
+    "OpenAI": [
+      0.3,
+      0.6,
+      0.85
+    ],
+    "Anthropic": [
+      0.3,
+      0.6,
+      0.85
+    ],
+    "basis": "E. Share of a lab's own chips left after its own leased sites that go into the chain's other dedicated sites (bring-your-own-chips at Oracle, CoreWeave or Fluidstack sites). Oracle said in Dec 2025 that some customers may bring their own chips (Fs); no such deal at a Stargate site is public."
+  },
+  "relet": {
+    "share": [
+      0.0,
+      0.2,
+      0.5
+    ],
+    "xai_factor": 0.3,
+    "basis": "E. Share of a lab's homeless own chips (no dedicated site in its own chain) that take another chain's idle dedicated power in the same year. Precedent: Anthropic took xAI's Colossus 1 within the month (May 2026, F). No lab has yet put its own chips in a hall leased for a rival; the mode is low. xAI's homeless chips re-let at 0.3 of that rate (xAI builds its own)."
+  },
+  "sites": [
+    {
+      "id": "abilene",
+      "name": "Stargate Abilene, TX (last buildings)",
+      "chain_share": {
+        "OpenAI": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fillers": [
+        "Oracle"
+      ],
+      "carrier": "oracle",
+      "host": "Oracle",
+      "landlord": "Crusoe / Blue Owl JV",
+      "power": "on-site gas and grid",
+      "phases": [
+        [
+          300,
+          2026.85
+        ]
+      ],
+      "slip": [
+        1.5,
+        5
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": true,
+      "basis": "Fs (Epoch): 1.2 GW facility by Q4 2026; about 0.3 GW at 22 Apr 2026, 0.6 GW by late May 2026. Only a slip moves part of it into 2027."
+    },
+    {
+      "id": "shackelford",
+      "name": "Stargate Shackelford County, TX (Vantage Frontier)",
+      "chain_share": {
+        "OpenAI": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fillers": [
+        "Oracle"
+      ],
+      "carrier": "oracle",
+      "host": "Oracle",
+      "landlord": "Vantage",
+      "power": "on-site gas",
+      "phases": [
+        [
+          588,
+          2027.5
+        ],
+        [
+          686,
+          2028.35
+        ],
+        [
+          686,
+          2028.9
+        ]
+      ],
+      "slip": [
+        3,
+        12
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": true,
+      "basis": "Fs: 1.4 GW IT (Vantage), about 2.0 GW facility (Epoch); Epoch: 588 MW by end-2027, 1,960 MW by end-2028, completion Q4 2028; Baxtel: Frontier 1 in 2026, Frontiers 2-4 in 2027, campus done by 2029; 1,200 acres, 10 buildings, $25B+."
+    },
+    {
+      "id": "jupiter",
+      "name": "Stargate Dona Ana County, NM (Project Jupiter)",
+      "chain_share": {
+        "OpenAI": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fillers": [
+        "Oracle"
+      ],
+      "carrier": "oracle",
+      "host": "Oracle (18-year lease)",
+      "landlord": "STACK / BorderPlex (Blue Owl unit)",
+      "power": "on-site gas and Bloom fuel cells",
+      "phases": [
+        [
+          600,
+          2028.0
+        ],
+        [
+          600,
+          2028.5
+        ],
+        [
+          1250,
+          2028.95
+        ]
+      ],
+      "slip": [
+        14,
+        26
+      ],
+      "cancel_p": 0.05,
+      "exists_p": 1.0,
+      "openai_chain": true,
+      "basis": "Fs: 2.45 GW design, planned online in 2028 (Epoch: 2.2 GW by Q4 2028). Oracle sent a force-majeure notice to the Blue Owl unit (late Sep 2026); the Energy Transfer gas line slipped to 1 Feb 2027; site 26% complete and the fuel-cell microgrid about 10% (22 Sep 2026); the $18B loan traded at 89-91 cents (Sep 2026). SemiAnalysis expects power in 2029. Oracle says the project is on schedule (F)."
+    },
+    {
+      "id": "saline",
+      "name": "Stargate Saline Township, MI",
+      "chain_share": {
+        "OpenAI": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fillers": [
+        "Oracle"
+      ],
+      "carrier": "oracle",
+      "host": "Oracle",
+      "landlord": "Related Digital",
+      "power": "grid (DTE, 1.4 GW, 19-year contract)",
+      "phases": [
+        [
+          350,
+          2027.75
+        ],
+        [
+          500,
+          2028.4
+        ],
+        [
+          533,
+          2028.9
+        ]
+      ],
+      "slip": [
+        3,
+        12
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": true,
+      "basis": "F and Fs: DTE contract for 1.4 GW approved by the MPSC; construction from Nov 2025; Oracle and Related celebration 1 Jun 2026; Epoch: 1.4 GW, completion Q4 2028; an earlier report put first opening in 2027."
+    },
+    {
+      "id": "port_washington",
+      "name": "Stargate Port Washington, WI (Vantage Lighthouse)",
+      "chain_share": {
+        "OpenAI": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fillers": [
+        "Oracle"
+      ],
+      "carrier": "oracle",
+      "host": "Oracle",
+      "landlord": "Vantage",
+      "power": "grid (WE Energies)",
+      "phases": [
+        [
+          325,
+          2027.6
+        ],
+        [
+          325,
+          2027.95
+        ],
+        [
+          325,
+          2028.4
+        ],
+        [
+          325,
+          2028.85
+        ]
+      ],
+      "slip": [
+        3,
+        10
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": true,
+      "basis": "Fs: four buildings, almost 1 GW IT, 1.3 GW facility (Epoch), completion Q4 2028; construction under way, second building topped out (2026)."
+    },
+    {
+      "id": "milam",
+      "name": "Stargate Milam County, TX (SB Energy)",
+      "chain_share": {
+        "OpenAI": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fillers": [
+        "OpenAI (direct)"
+      ],
+      "carrier": "labs",
+      "host": "OpenAI affiliate (lessee, own chips)",
+      "landlord": "SB Energy (SoftBank)",
+      "power": "on-site",
+      "phases": [
+        [
+          300,
+          2026.9
+        ],
+        [
+          300,
+          2027.6
+        ],
+        [
+          600,
+          2028.5
+        ]
+      ],
+      "slip": [
+        3,
+        10
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": true,
+      "basis": "Fs: 1.2 GW; filings show the first building delivered by Oct 2026; Milam 1 in 2027 and Milam 2 in 2028 (NTP Apr 2026); an OpenAI affiliate leases the buildings and runs its own chips; $1B from OpenAI and SoftBank (Jan 2026)."
+    },
+    {
+      "id": "lordstown",
+      "name": "Stargate Lordstown, OH (SoftBank)",
+      "chain_share": {
+        "OpenAI": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fillers": [
+        "OpenAI (direct)"
+      ],
+      "carrier": "labs",
+      "host": "SoftBank / OpenAI",
+      "landlord": "SoftBank-Foxconn JV",
+      "power": "grid (existing substation)",
+      "phases": [
+        [
+          150,
+          2027.5
+        ],
+        [
+          150,
+          2028.5
+        ]
+      ],
+      "slip": [
+        6,
+        18
+      ],
+      "cancel_p": 0.35,
+      "exists_p": 1.0,
+      "openai_chain": true,
+      "basis": "Fs (Epoch): at most 0.3 GW, land cleared but no large construction seen (Feb 2026); a local ban on future data centers."
+    },
+    {
+      "id": "fairwater_wi",
+      "name": "Microsoft Fairwater, Mount Pleasant, WI (Fairwater 1 fill-out and Fairwater 2)",
+      "chain_share": {
+        "OpenAI": [
+          0.35,
+          0.6,
+          0.8
+        ]
+      },
+      "fillers": [
+        "Microsoft"
+      ],
+      "carrier": "ig4",
+      "host": "Microsoft",
+      "landlord": "owned",
+      "power": "grid (WE Energies)",
+      "phases": [
+        [
+          443,
+          2027.5
+        ],
+        [
+          915,
+          2028.2
+        ],
+        [
+          915,
+          2028.7
+        ]
+      ],
+      "slip": [
+        2,
+        8
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "F and Fs: first building finished Jun 2026; the second, next door and of similar size, due by 2028; Epoch: 885 MW by end-2027, 2,715 MW by end-2028, users OpenAI and Microsoft."
+    },
+    {
+      "id": "crusoe_abilene_ms",
+      "name": "Crusoe Abilene expansion (Microsoft)",
+      "chain_share": {
+        "OpenAI": [
+          0.1,
+          0.3,
+          0.5
+        ]
+      },
+      "fillers": [
+        "Microsoft"
+      ],
+      "carrier": "ig4",
+      "host": "Microsoft",
+      "landlord": "Crusoe",
+      "power": "on-site gas and grid",
+      "phases": [
+        [
+          470,
+          2027.4
+        ],
+        [
+          471,
+          2027.8
+        ]
+      ],
+      "slip": [
+        3,
+        9
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "Fs (Epoch): OpenAI dropped its plan to grow Abilene to 2.1 GW; Microsoft took the adjacent 900 MW site with Crusoe; 941 MW by end-2027."
+    },
+    {
+      "id": "cw_ellendale",
+      "name": "CoreWeave Ellendale, ND (Applied Digital Polaris Forge)",
+      "chain_share": {
+        "OpenAI": [
+          0.3,
+          0.45,
+          0.65
+        ]
+      },
+      "fillers": [
+        "Neoclouds"
+      ],
+      "carrier": "neo",
+      "host": "CoreWeave",
+      "landlord": "Applied Digital",
+      "power": "grid",
+      "phases": [
+        [
+          200,
+          2027.3
+        ],
+        [
+          206,
+          2027.8
+        ]
+      ],
+      "slip": [
+        4,
+        12
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "Fs (Epoch): +406 MW in 2027, user OpenAI per Epoch; E: CoreWeave sells to OpenAI, Meta, Microsoft and others, so a 0.45 OpenAI share; neocloud projects have slipped in 2026 (Fs)."
+    },
+    {
+      "id": "cw_helios",
+      "name": "CoreWeave Helios, TX (Galaxy)",
+      "chain_share": {
+        "OpenAI": [
+          0.3,
+          0.45,
+          0.65
+        ]
+      },
+      "fillers": [
+        "Neoclouds"
+      ],
+      "carrier": "neo",
+      "host": "CoreWeave",
+      "landlord": "Galaxy",
+      "power": "grid (ERCOT)",
+      "phases": [
+        [
+          400,
+          2028.4
+        ]
+      ],
+      "slip": [
+        4,
+        12
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "Fs (Epoch): +400 MW in 2028; E: OpenAI share as above."
+    },
+    {
+      "id": "cw_other",
+      "name": "CoreWeave Lancaster PA, Chester VA, Muskogee OK, Denton TX",
+      "chain_share": {
+        "OpenAI": [
+          0.3,
+          0.45,
+          0.65
+        ]
+      },
+      "fillers": [
+        "Neoclouds"
+      ],
+      "carrier": "neo",
+      "host": "CoreWeave",
+      "landlord": "various",
+      "power": "grid",
+      "phases": [
+        [
+          28,
+          2027.2
+        ],
+        [
+          83,
+          2027.4
+        ],
+        [
+          83,
+          2027.6
+        ],
+        [
+          124,
+          2028.5
+        ]
+      ],
+      "slip": [
+        4,
+        12
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "Fs (Epoch): +318 MW over 2027-2028; E: OpenAI share as above."
+    },
+    {
+      "id": "rainier",
+      "name": "Amazon Trainium campuses (New Carlisle IN, Ridgeland and Madison MS, Berwick PA)",
+      "chain_share": {
+        "Anthropic": [
+          0.6,
+          0.75,
+          0.9
+        ],
+        "OpenAI": [
+          0.0,
+          0.1,
+          0.25
+        ]
+      },
+      "fillers": [
+        "Amazon"
+      ],
+      "carrier": "ig4",
+      "host": "Amazon",
+      "landlord": "owned",
+      "power": "grid",
+      "phases": [
+        [
+          278,
+          2027.5
+        ],
+        [
+          2074,
+          2028.5
+        ]
+      ],
+      "slip": [
+        2,
+        6
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "Fs (Epoch): +278 MW in 2027 and +2,074 MW in 2028 (New Carlisle to 2.3 GW), users Anthropic; E: OpenAI's 2 GW of Trainium may share these campuses."
+    },
+    {
+      "id": "lake_mariner",
+      "name": "Lake Mariner, NY (TeraWulf; Fluidstack; Google backstop)",
+      "chain_share": {
+        "Anthropic": [
+          0.8,
+          1.0,
+          1.0
+        ]
+      },
+      "fillers": [
+        "Anthropic (direct)",
+        "Alphabet",
+        "Neoclouds"
+      ],
+      "carrier": "neo",
+      "host": "Fluidstack (Google backstop)",
+      "landlord": "TeraWulf",
+      "power": "grid (NYPA hydro area)",
+      "phases": [
+        [
+          196,
+          2027.3
+        ]
+      ],
+      "slip": [
+        2,
+        8
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "Fs (Epoch): +196 MW in 2027, user Anthropic, TPU v7."
+    },
+    {
+      "id": "barber_lake",
+      "name": "Barber Lake, TX (Cipher; Fluidstack; Google backstop)",
+      "chain_share": {
+        "Anthropic": [
+          0.8,
+          1.0,
+          1.0
+        ]
+      },
+      "fillers": [
+        "Anthropic (direct)",
+        "Alphabet",
+        "Neoclouds"
+      ],
+      "carrier": "neo",
+      "host": "Fluidstack (Google backstop)",
+      "landlord": "Cipher Digital",
+      "power": "grid (ERCOT)",
+      "phases": [
+        [
+          150,
+          2026.95
+        ],
+        [
+          150,
+          2027.15
+        ]
+      ],
+      "slip": [
+        2,
+        6
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "F: 207 MW IT across the full 300 MW site; data halls delivered from Q4 2026 to Q1 2027 (revised from Sep 2026); lease now 20 years; an unnamed AI lab committed to a 10-year lease after Fluidstack's term. Fs (Epoch): user Anthropic."
+    },
+    {
+      "id": "abernathy",
+      "name": "Abernathy, TX (Fluidstack JV; TeraWulf selling its 51% stake)",
+      "chain_share": {
+        "Anthropic": [
+          0.8,
+          1.0,
+          1.0
+        ]
+      },
+      "fillers": [
+        "Anthropic (direct)",
+        "Alphabet",
+        "Neoclouds"
+      ],
+      "carrier": "neo",
+      "host": "Fluidstack (Google backstop)",
+      "landlord": "Fluidstack JV",
+      "power": "grid (ERCOT)",
+      "phases": [
+        [
+          120,
+          2026.9
+        ]
+      ],
+      "slip": [
+        2,
+        6
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "F: 168 MW IT, Google lease support $1.3B, due H2 2026; Fs (Epoch): 240 MW by end-2026, user Anthropic. Only a slip moves part into 2027."
+    },
+    {
+      "id": "river_bend_1",
+      "name": "River Bend, LA phase 1 (Hut 8; Fluidstack; Google backstop)",
+      "chain_share": {
+        "Anthropic": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fillers": [
+        "Anthropic (direct)",
+        "Alphabet",
+        "Neoclouds"
+      ],
+      "carrier": "neo",
+      "host": "Fluidstack (Google backstop)",
+      "landlord": "Hut 8",
+      "power": "grid (Entergy Louisiana, 330 MW)",
+      "phases": [
+        [
+          330,
+          2027.2
+        ]
+      ],
+      "slip": [
+        3,
+        9
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "F: 15-year lease for 245 MW IT, $7.0B base term; Anthropic is the end user; Google backs the lease; first phase done by early 2027; 330 MW of Entergy capacity (17 Dec 2025)."
+    },
+    {
+      "id": "river_bend_2",
+      "name": "River Bend, LA expansion (option, up to 2.3 GW)",
+      "chain_share": {
+        "Anthropic": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fillers": [
+        "Anthropic (direct)",
+        "Alphabet",
+        "Neoclouds"
+      ],
+      "carrier": "neo",
+      "host": "Fluidstack (Google backstop)",
+      "landlord": "Hut 8",
+      "power": "grid (Entergy, up to +1,000 MW)",
+      "phases": [
+        [
+          500,
+          2028.6
+        ]
+      ],
+      "slip": [
+        4,
+        12
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 0.45,
+      "openai_chain": false,
+      "basis": "F: the partnership could scale to 2.3 GW and Entergy could add up to 1,000 MW; E: 45% that a first 500 MW expansion is signed and built for 2028."
+    },
+    {
+      "id": "hawesville",
+      "name": "Hawesville, KY (TeraWulf; Anthropic lease)",
+      "chain_share": {
+        "Anthropic": [
+          1,
+          1,
+          1
+        ]
+      },
+      "fillers": [
+        "Anthropic (direct)",
+        "Alphabet"
+      ],
+      "carrier": "labs",
+      "host": "Anthropic (20-year lease)",
+      "landlord": "TeraWulf",
+      "power": "grid (about 480 MW at the former smelter)",
+      "phases": [
+        [
+          240,
+          2027.8
+        ],
+        [
+          240,
+          2028.15
+        ]
+      ],
+      "slip": [
+        3,
+        9
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "F: about 401 MW IT, 20 years, about $19B, two 5-year options; first capacity H2 2027, all by early 2028 (6 Jul 2026)."
+    },
+    {
+      "id": "colossus2",
+      "name": "Colossus 2 next phases incl. Gun Range and Spam (Southaven MS / Memphis TN)",
+      "chain_share": {
+        "xAI": [
+          0.7,
+          0.85,
+          0.95
+        ],
+        "Anthropic": [
+          0.05,
+          0.15,
+          0.3
+        ]
+      },
+      "fillers": [
+        "SpaceX/xAI"
+      ],
+      "carrier": "neo",
+      "host": "SpaceXAI",
+      "landlord": "owned",
+      "power": "on-site gas and TVA grid",
+      "phases": [
+        [
+          400,
+          2027.15
+        ],
+        [
+          315,
+          2027.6
+        ]
+      ],
+      "slip": [
+        3,
+        9
+      ],
+      "cancel_p": 0.0,
+      "exists_p": 1.0,
+      "openai_chain": false,
+      "basis": "Fs: Epoch 1,680 MW by end-2026 and 2,395 MW by end-2027 (946 MW IT now; next phase 220,000 GB300 and 400+ MW per the S-1); Gun Range and Spam to host about 420,000 GB300 (Musk; dates slipped); TVA grid connection (30 Nov 2026). No US xAI site is known for 2028."
+    }
+  ],
+  "sensitivities": {
+    "xai_s1": {
+      "capex_b": {
+        "2027": [
+          35,
+          65,
+          130
+        ],
+        "2028": [
+          30,
+          75,
+          160
+        ]
+      },
+      "basis": "Fs: SpaceX S-1, xAI capex $12.7B in 2025 and $7.7B in Q1 2026 (about $31B a year); SPV-funded GPUs on top. E: a 2027 mode of $65B instead of WS4c's $120B."
+    },
+    "openai_money_cut": {
+      "scale": 0.7,
+      "basis": "S. OpenAI's ability to pay 30% lower: OpenAI direct chips and the OpenAI share of every buyer's chips x 0.7."
+    },
+    "anthropic_more_sites": {
+      "site": {
+        "id": "anthropic_new_2028",
+        "name": "Anthropic leases signed in 2027 (not yet known)",
+        "chain_share": {
+          "Anthropic": [
+            1,
+            1,
+            1
+          ]
+        },
+        "fillers": [
+          "Anthropic (direct)",
+          "Alphabet"
+        ],
+        "carrier": "labs",
+        "phases": [
+          [
+            1000,
+            2028.3
+          ],
+          [
+            1000,
+            2028.8
+          ]
+        ],
+        "slip": [
+          3,
+          9
+        ],
+        "cancel_p": 0.0,
+        "exists_p": 1.0,
+        "openai_chain": false
+      },
+      "basis": "S. Anthropic signs 2 GW more of its own sites for 2028 (it signed about 1.6 GW of leases in Dec 2025 to Jul 2026)."
+    },
+    "lab_money_cut": {
+      "scale": 0.7,
+      "basis": "S. All three labs' ability to pay 30% lower: the OpenAI, Anthropic and xAI share of every buyer's chips x 0.7. The chips not bought raise the model's idle power one for one."
+    }
+  },
+  "decomposition": {
+    "gap_model_weights": {
+      "base": 0.7,
+      "power_at_gov_pace": 0.3
+    },
+    "rho_cum": {
+      "2027": 0.866,
+      "2028": 0.904
+    },
+    "beta_money": {
+      "2027": 0.55,
+      "2028": 0.8
+    },
+    "basis": "Same chain as WS17: the model's cum gap per year is a two-piece normal fitted to its P10 / P50 / P90, linked across years and to the money factor. Idle power at year end = max(0, -cum gap). Dedicated idle power cannot exceed it after re-letting (chips in the pool would move); the cap is reported."
+  },
+  "sources": [
+    "Epoch AI, OpenAI Stargate: where the US sites stand (2026), https://epoch.ai/blog/openai-stargate-where-the-us-sites-stand",
+    "Epoch AI, Frontier Data Centers hub (CC BY 4.0), via sites/out/epoch_us_sites.tsv",
+    "Bloomberg Government, Oracle cites force majeure on Project Jupiter (Sep 2026), https://news.bgov.com/artificial-intelligence/oracle-cites-force-majeure-to-shield-itself-on-big-data-center",
+    "Construction Review Online, Project Jupiter 26% complete (Sep 2026), https://constructionreviewonline.com/how-is-oracles-165b-project-jupiter-on-track-or-derailed/",
+    "Oracle, Project Jupiter contracts release (23 Oct 2026), https://oracle.com/news/announcement/project-jupiter-advances-new-mexico-workforce-growth-and-awards-nearly-1-billion-in-contracts-to-local-businesses-2026-10-23",
+    "Anthropic and SpaceX, Colossus 1 (6 May 2026), https://siliconangle.com/2026/05/06/anthropic-use-spacexs-colossus-1-supercomputer-inference/",
+    "SpaceX S-1 coverage, https://techcrunch.com/2026/05/20/xai-burned-6-4b-last-year-spacexs-ipo-filing-shows-why-the-spending-is-far-from-over/ and https://global.morningstar.com/en-gb/stocks/deleted-disclosure-spacexs-ipo-filing-shows-its-ai-infrastructure-cash-cow",
+    "Anthropic and Amazon (20 Apr 2026), https://www.anthropic.com/news/anthropic-amazon-compute",
+    "Anthropic, Google and Broadcom (6 Apr 2026), https://anthropic.com/news/google-broadcom-partnership-compute and https://techcrunch.com/2026/04/07/anthropic-compute-deal-google-broadcom-tpus/",
+    "Hut 8 River Bend lease (17 Dec 2025), https://www.barchart.com/story/news/36663812/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-7-0-billion",
+    "TeraWulf and Anthropic, Hawesville (6 Jul 2026), https://www.theblock.co/news/business/2026-07-06-terawulf-data-center-lease-anthropic-19-billion-revenue-407282",
+    "Cipher Barber Lake, https://datacenterdynamics.com/en/news/cipher-extends-barber-lake-data-center-lease-commitments-to-20-years",
+    "OpenAI and Amazon (27 Feb 2026), https://press.aboutamazon.com/2026/2/openai-and-amazon-announce-strategic-partnership",
+    "OpenAI 10 GW contracted (Apr 2026), https://news.bloomberglaw.com/artificial-intelligence/openai-meets-key-ai-computing-capacity-goal-ahead-of-schedule",
+    "Microsoft Fairwater Wisconsin (23 Jun 2026), https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/",
+    "CoreWeave Q3 2026, https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/coreweave-responds-to-its-recent-stock-volatility-with-strong-quarterly-results",
+    "Microsoft neocloud contracts, https://fourweekmba.com/ai-how-microsoft-rents-ai-capacity-3-neocloud-deals-70-9b/"
+  ],
+  "pool": {
+    "blend_pro_rata": 0.5,
+    "basis": "E. As the WS17 base: idle power in the pool (all capacity not dedicated to a lab chain) is split half pro rata to each group's pool pipeline and half by each group's own 2028 capex shortfall (capex draw below the median of its WS4c triangle)."
+  }
+}

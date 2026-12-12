@@ -119,6 +119,12 @@
       "ig4": [750, 900, 1050],
       "oracle": [40, 55, 75],
       "basis": "E from F. Epoch (SEC 10-Q / 10-K XBRL): aggregate operating cash flow of Microsoft, Amazon, Alphabet, Meta and Oracle $157.9B in CY2026 Q1, trend about +23% a year, trend line $256B in CY2028 Q1 (F). Oracle FY26 operating cash flow $32.0B, free cash flow -$23.7B (Fs)."
+    },
+    "site_ledger": {
+      "shares_2028": {"ig4": [0.282, 0.459, 0.616], "oracle": [0.056, 0.162, 0.342], "neo": [0.082, 0.215, 0.368],
+                      "labs": [0.0, 0.006, 0.013], "other": [0.059, 0.159, 0.316]},
+      "money_link": 0.5,
+      "basis": "E (WS18, 2026-12-12). Site-ledger split of idle power by tenant group, from supply/chains/out/chains_balance.json for_credit_model: low = P10 when idle, middle = idle-weighted mean, high = P90 when idle. WS18 fills each lab campus (Stargate sites, Fairwater, Rainier, Colossus 2, the neocloud lab leases) with its own chain's chips first, then the host's chips, then OpenAI and Anthropic chips bought through other clouds (BYOC), then re-lets the rest. Lab campuses are rarely idle in 2027-2028 (dedicated idle mean 0.15 GW at end-2028); the idle power sits in the general pool, and the labs build almost nothing ahead of their chips, so the labs group falls from about 8% (pipeline share) to under 1%. Drawn as a triangle with the ledger's mean (mode = 3 x mean - low - high), linked with weight money_link to the group's own 2028 money shortfall in this model, then normalized to 1. Own random stream, so the other cases keep their draws. The same split is used for 2029-2030 (the ledger stops at 2028)."
     }
   },
   "cancellations": {
