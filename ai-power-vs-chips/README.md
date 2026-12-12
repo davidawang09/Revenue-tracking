@@ -27,6 +27,10 @@ research doc "US AI power build-out vs. chip supply chain, 2026–2030"
 - Credit view (WS17): `supply/credit/build_credit.py` reads the model's results
   and the WS4c money model, and puts the cost of idle chips and idle power on
   holders and tenants. It does not feed the model.
+- Lab chains (WS18): `supply/chains/build_chains.py` puts 20 campuses that serve
+  OpenAI, Anthropic and xAI on a site ledger, fills each with the chips its
+  chain can pay for, and finds where idle power lands. Its split is a WS17 case.
+  It does not feed the model.
 
 ## What the government data adds (2026-12-09)
 
@@ -956,8 +960,11 @@ Method [E]:
   pipeline (IG four 50%, neoclouds and xAI 17%, Oracle 15%, other 10%, labs
   8%), half to pipeline share x the tenant's own 2028 money shortfall. Cases:
   `pro_rata`, `shortfall_only`, `lab_chain` (Oracle, the labs and half of the
-  neoclouds first, up to 40-80% of their pipeline) and `ig_pullback` (IG four
-  2028 capex at the low end of their ranges).
+  neoclouds first, up to 40-80% of their pipeline), `ig_pullback` (IG four
+  2028 capex at the low end of their ranges) and `site_ledger` (the WS18 split:
+  lab halls fill first, so the labs hold under 1% of idle power; drawn from the
+  ledger's band, half linked to the group's own money shortfall, on its own
+  random stream so the other cases keep their numbers).
 
 Results [E]:
 
@@ -969,6 +976,7 @@ Results [E]:
 | of which power without chips, expected (cancellations) | 0 | 0 | 11.1 | 35.0 (9.9) | 54.4 (18.7) |
 | Cash charges for empty halls, P50 (P90), $B | - | - | 4.2 (19.9) | 12.5 (39.2) | 19.6 (52.0) |
 | Oracle: P(cash charges > 10% of 2028 OCF), base (lab chain first) | - | - | 7% (27%) | 24% (48%) | 34% (57%) |
+| Oracle: the same, site ledger (WS18) | - | - | 5% | 23% | 36% |
 
 - Idle chips by holder, 2027 economic carry P50 (P90), $B: IG four 12.6
   (31.6), 1.2% of capex; Oracle 2.8 (7.0); neoclouds and xAI 8.8 (22.3), with
@@ -996,10 +1004,95 @@ Results [E]:
   on the lab-dependent chain. Utilities are protected by the new tariffs. One
   risk, the labs' ability to pay in 2028-2030, sits under Oracle's bonds,
   neocloud bonds, lab-site project loans and landlord CMBS and ABS.
-- Limits: idle power goes to tenants by a rule, not by a site-level map; the
-  2029-2030 OCF ratios use 2028 OCF; the cancellation shares and costs are
-  estimates; neocloud and lab OCF ratios are not computed. Conviction: high on
-  who carries the cost; medium on its size.
+- Site ledger (WS18, added later on 2026-12-12): with the site-level split,
+  the lab-chain share of 2028 cash falls from 41% to 34%; the labs' share from
+  10% to 1%; neoclouds and xAI rise from 16% to 24% and other tenants from 12%
+  to 17%. Oracle's 2030 cash is 3.8 (11.6), 6.7% (20.9%) of 2028 OCF; P(> 20%)
+  is 11% (base 14%).
+- Limits: the base splits idle power by a rule (the WS18 site ledger is the
+  site-level check); the 2029-2030 OCF ratios use 2028 OCF; the cancellation
+  shares and costs are estimates; neocloud and lab OCF ratios are not
+  computed. Conviction: high on who carries the cost; medium on its size.
+
+## Lab chains, site by site: the WS18 site ledger (2026-12-12)
+
+Supply-chain workstream 18. Is the power signed for a lab matched by the chips
+funded for it? Twenty US campuses that serve OpenAI, Anthropic and xAI
+(Stargate, Microsoft Fairwater and the Crusoe Abilene expansion, Amazon's
+Trainium campuses, CoreWeave, Fluidstack and TeraWulf lab leases, Colossus 2)
+go on one ledger with their planned phases (facility MW at design peak, dated).
+Script: `supply/chains/build_chains.py` (Monte Carlo, 200,000 draws, seed
+20261218, numpy only, about 13 s) reads `supply/chains/inputs/chains_inputs.json`,
+the WS4c money model (`supply/money/inputs/money_inputs.json`,
+`supply/money/out/money_balance.json`), the WS12 US-share inputs
+(`supply/us_share/inputs/us_share_inputs.json`), `model/results/gap_results_v4.json`
+and `supply/credit/inputs/credit_inputs.json`, and writes
+`supply/chains/out/chains_balance.json`. It does not feed the gap model; its
+`for_credit_model.site_ledger_shares_2028` block is the WS17 `site_ledger` case.
+
+Method [E]:
+- Slip per campus: lognormal from a P50 and P90 in months (1.5-14 and 5-26),
+  linked by a common factor (turbines, transformers, labor, permits; 0.35), a
+  host factor (0.25) and, for OpenAI campuses, the lab money factor (0.15).
+  Cancel and option odds where they apply (Jupiter 5%, Lordstown 35%, River
+  Bend expansion signed 45%). A phase counts in year Y if its date plus slip
+  falls in (Y, Y+1].
+- Chips per chain: WS4c buyer money (facility GW, the same money and lab
+  factors as WS17) x WS12 US weight x the share of each buyer's chips that
+  serves the chain (Oracle 65-88% for OpenAI, Microsoft 25-55%, Amazon
+  25-50% for Anthropic, SpaceX/xAI 65-92% for xAI, and so on). Each run scales
+  buyers so their US sum is the gap model's US chips.
+- Fill order in each lab hall: the host's chips for the chain; second fillers
+  (the lab's own chips where it is the lessee); bring-your-own-chips (OpenAI and
+  Anthropic chips still without a hall, 30-85%, mode 60%); re-letting to other
+  labs' homeless chips (0-50%, mode 20%; xAI at 0.3 of that); the rest is
+  dedicated idle power, capped at the model's idle power in the same run. The
+  pool (all capacity not dedicated to a lab) is split as the WS17 base, with
+  the labs' pool pipeline cut by their homeless chips.
+
+Results [E] (P50, facility GW added from end-2026):
+
+| Chain | Dedicated power end-2027 / end-2028 | Plan if on time, end-2028 | US chips end-2027 / end-2028 | Chips above power, end-2028 (P10-P90) | Own chips with no own hall, end-2028 (mean) |
+|---|---|---|---|---|---|
+| OpenAI | 2.2 / 6.8 | 10.7 | 5.2 / 10.4 | 3.7 (1.2-6.6) | 1.0 |
+| Anthropic | 1.2 / 3.3 | 3.5 | 5.8 / 12.8 | 9.6 (7.3-12.2) | 4.9 |
+| xAI | 0.56 / 0.58 | 0.6 | 2.1 / 4.3 | 3.7 (2.3-5.6) | 3.7 |
+
+- Campuses: 17.4 GW planned for 2027-2028, 12.7 GW in service by end-2028.
+  Oracle's five Stargate campuses: 7.1 GW planned, 3.4 GW expected (Jupiter 0.2
+  of 2.45 GW; P(last phase by end-2028) 20-30% at Shackelford, Saline and Port
+  Washington).
+- Idle power at end-2028: model P50 8.3 GW (mean 12.2); dedicated lab halls
+  hold a mean of 0.15 GW (P90 0.58). Oracle's Stargate halls: mean 0.88 GW idle
+  after its own chips, 0.45 after bring-your-own-chips, 0.14 after re-letting
+  (P90 0.34); P(> 1 GW) 4%. Lab chips are 36% of the chips that fill the pool.
+- Site-ledger split of idle power, 2028 (idle-weighted; P10-P90 when idle): IG
+  four 46% (28-62%), Oracle 16% (6-34%), neoclouds and xAI 22% (8-37%), labs
+  0.6% (0-1.3%), other 16% (6-32%).
+- Cases, end-2028, P(Oracle's Stargate halls > 1 GW idle): no
+  bring-your-own-chips 8%; no re-letting 14%; neither 27%; OpenAI money -30%
+  18% (model idle mean 14.5 GW); all labs' money -30% 29% (18.6 GW); Jupiter on
+  time 23%; all campuses on time 54% (OpenAI's power then above its chips in 51%
+  of runs); xAI money at the S-1 run rate 5% (xAI homeless chips 1.6 GW, model
+  idle mean 14.2 GW); Anthropic signs 2 GW more for 2028 6% (1.3 GW of it in
+  service by end-2028).
+- Checks: US chips 2027-2028 P50 57.9 GW vs 57.7 in the gap model; model idle
+  at end-2028 P50 8.3 GW, P(idle) 0.695 (WS17 0.696); with no slips, OpenAI's
+  dedicated power is 10.5 GW vs 10.7 GW of plan at the modes; the three chains
+  take 48% of US chips in 2027-2028; shares sum to 1.00.
+- What it shows [I]: lab campuses fill first and are rarely idle in 2027-2028,
+  because every lab chain has more chips than dedicated power. Idle power sits
+  in the general pool, and lab money shocks show up there. For Oracle the 2028
+  trigger is two things at once: Stargate halls on time and OpenAI short of
+  money; today slips protect it. Anthropic needs about 4.7-4.9 GW more hosting
+  for its own chips by end-2028. xAI has about 3.7 GW of chips with no known
+  2028 US campus: either WS4c's xAI money is too high (revisit in WS14) or new
+  campuses will follow.
+- Limits: 20 campuses, not every lab lease; chain shares at shared campuses
+  (Fairwater 60%, CoreWeave 45%, Amazon 75% / 10%) are estimates; no lab has yet
+  put its own chips in a rival's hall, so re-letting is a low-mode guess; slips
+  are analyst estimates against Epoch's dates. Conviction: high that lab halls
+  fill first; medium on the size of pool idle power and on who holds it.
 
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
@@ -1559,6 +1652,9 @@ risk that would move the call is less overbuild than we assume
 | `supply/credit/build_credit.py` | Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices |
 | `supply/credit/inputs/credit_inputs.json` | Holder and tenant shares, costs of funds, rent, owner, utility-minimum and on-site charges, cancellation shares and costs, exposures, market prices and the obligor map, each with its source and label |
 | `supply/credit/out/credit_balance.json` | Output of the credit script; it does not feed the gap model |
+| `supply/chains/build_chains.py` | Workstream 18 (Monte Carlo): lab chains site by site; 20 campuses with dated phases and slips, chips per chain from WS4c money x WS12 US weight x funder shares, the fill order (host, second fillers, bring-your-own-chips, re-letting), where idle power lands, eleven cases and the site-ledger split for WS17 |
+| `supply/chains/inputs/chains_inputs.json` | Campuses (phases, slips, cancel and option odds, chain shares, hosts, carriers), funder shares, fill and re-let rates, the slip copula and sensitivities, each with its source and label |
+| `supply/chains/out/chains_balance.json` | Output of the lab-chain script; `for_credit_model.site_ledger_shares_2028` feeds the WS17 `site_ledger` case (copied into the credit inputs); it does not feed the gap model |
 | `supply/binding_map/build_binding_map.py` | Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws |
 | `supply/binding_map/out/binding_map.json` | Output of the binding-map script: the chain (links, owners, ceilings, ratios, binding shares), results by year and the who-binds shares (base, 70/30, government pace) |
 | `supply/binding_map/out/binding_map_table.md` | Output of the binding-map script: the link table by year |
@@ -1633,6 +1729,10 @@ python3 -I model/gap_model_v4.py
 # Who carries idle capacity (credit view, workstream 17): reads the v4.7 gap results and the WS4c money model;
 # it does not feed the gap model, so run it after the gap model
 python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json
+# Lab chains, site by site (workstream 18): reads the WS4c money model, the WS12 US-share inputs, the v4.7 gap results
+# and the WS17 inputs; copy its for_credit_model shares into the credit inputs (idle_power.site_ledger) and re-run
+# the credit script if they change
+python3 -I supply/chains/build_chains.py supply/chains/inputs/chains_inputs.json supply/money/inputs/money_inputs.json supply/money/out/money_balance.json supply/us_share/inputs/us_share_inputs.json model/results/gap_results_v4.json supply/credit/inputs/credit_inputs.json supply/chains/out/chains_balance.json
 # The optics ban case and the racks inputs take US chips over global chips and the 2027 US power headroom from the
 # gap-model results by hand (model v4.7: 0.758 / 0.698 / 0.635 on the chip-count basis, which WS15 and WS16 leave
 # unchanged; headroom −6.1 / 3.5 / 12.7 GW in 2026-2028; the tracker lines too); re-run them after the gap model
@@ -1705,3 +1805,12 @@ Government, Yahoo Finance, FourWeekMBA and other press (Oracle, CoreWeave,
 Nscale, Hyperion, GPU rents, hosting leases) as stated in their published
 text. The sources block in `supply/credit/inputs/credit_inputs.json` lists the
 URLs.
+WS18 reads Epoch AI's Stargate site review and Frontier Data Centers hub (CC BY
+4.0), and company releases from Oracle, OpenAI, Anthropic, Amazon, Microsoft,
+Nvidia, AMD, Cerebras and Hut 8, as published; Bloomberg Government, DCD,
+Construction Review Online, Tom's Hardware, Construction Dive, Baxtel, pv
+magazine, SiliconANGLE, TechCrunch, Morningstar, WSMV, The Block, Bloomberg Law,
+NBC News, S&P Global, FourWeekMBA and AI Weekly as stated in their published
+text (the SpaceX S-1 figures come from that coverage, because SEC hosts were not
+reachable from our build). The sources block in
+`supply/chains/inputs/chains_inputs.json` lists the URLs.
