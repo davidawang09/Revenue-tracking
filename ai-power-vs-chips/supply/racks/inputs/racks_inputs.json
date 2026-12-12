@@ -8,13 +8,13 @@
   "2026": 0.758,
   "2027": 0.698,
   "2028": 0.635,
-  "_basis": "model v4.4 medians (US share from WS12): US chips 22.2 / 28.9 / 29.4 over global 29.3 / 41.4 / 46.3. v4.2/v4.3 had 0.741 / 0.679 / 0.629"
+  "_basis": "model v4.4 and v4.5 medians (US share from WS12; v4.5 changes only the power side): US chips 22.2 / 28.9 / 29.4 over global 29.3 / 41.4 / 46.3. v4.2/v4.3 had 0.741 / 0.679 / 0.629"
  },
  "us_power_headroom_gw_p50": {
-  "2026": -8.7,
-  "2027": 0.2,
-  "2028": 9.1,
-  "_basis": "model v4.4 (2026-12-12, US share from WS12, grid from WS11): median of US AI-usable power minus median US chips (13.5-22.2, 29.1-28.9, 38.5-29.4). Negative = power binds. v4.3 had -8.2 / 1.0 / 9.4; v4.2 had -3.0 / 4.7 / 10.1."
+  "2026": -6.1,
+  "2027": 3.0,
+  "2028": 12.2,
+  "_basis": "model v4.5 (2026-12-12, AI share, install lag and reuse from WS13; US share from WS12; grid from WS11): median of US AI-usable power minus median US chips (16.1-22.2, 31.9-28.9, 41.6-29.4). Negative = power binds. v4.4 had -8.7 / 0.2 / 9.1; v4.3 had -8.2 / 1.0 / 9.4; v4.2 had -3.0 / 4.7 / 10.1."
  },
  "products": {
   "_basis": "kw = facility kW per package (WS2). rs = share of the product's GW that ships in rack-scale form (NVL72-class for Nvidia, Helios for MI450); the rest ships as 8-way servers (HGX/MGX, MI355 nodes) or as the vendor's own racks (ASICs). per_rack = packages per rack. liq = liquid-cooled share of the non-rack-scale part (rack-scale is all liquid). pool: nv = the Nvidia rack-scale ODM pool tested here; other = ODM pools we do not cap (I). slots = ODM integration slots one rack uses, in GB300-rack equivalents (see odm).",

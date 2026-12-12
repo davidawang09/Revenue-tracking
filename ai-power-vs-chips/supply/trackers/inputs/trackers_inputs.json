@@ -33,8 +33,8 @@
      "label": "F"
     }
    ],
-   "toward_power": "2027 net imports average above about $96B a month (about 29 GW a year at 2027 prices), the 29.1 GW of usable power in model v4.4: chips stop binding",
-   "toward_chips": "Net imports stay near October's $85.6B a month (about 25 GW a year at 2027 prices), under the 28.9 GW of 2027 US chips in model v4.4 (US share from WS12), which needs about $96B a month. The two lines now sit on top of each other: 2027 is a coin flip",
+   "toward_power": "2027 net imports average above about $104B a month (about 32 GW a year at 2027 prices), the 31.9 GW of usable power in model v4.5: chips stop binding",
+   "toward_chips": "Net imports stay near October's $85.6B a month (about 25 GW a year at 2027 prices), under the 28.9 GW of 2027 US chips in model v4.5 (US share from WS12; about $96B a month) and further under the 31.9 GW of usable power (about $104B a month). Since WS13 the lines sit about $8B a month apart: chips bind in 2027 at about 69% odds (base)",
    "feeds": "WS1; chip_us",
    "label": "F; GW conversion E",
    "threshold_note": "[E] GW a year = 12 x (net imports - $14.5B non-AI baseline) x 0.8 accelerator share / $27B per facility GW (2027 central; supply/census_imports/inputs/arrivals_assumptions.json)"

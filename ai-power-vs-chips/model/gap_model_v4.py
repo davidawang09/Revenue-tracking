@@ -1,4 +1,19 @@
-"""v4.4 (2026-12-12): WS12 re-anchors the US share of global AI chips (supply/us_share/build_us_share.py,
+"""v4.5 (2026-12-12): WS13 re-anchors the power side's AI share, install-lag credit and reused MW
+(supply/ai_share/build_ai_share.py, ai_share_balance.json). AI share: non-AI new power is a GW amount, not a share,
+so AI share = clip((1 - base / total) / (1 + k), 0.7, 0.98) per draw, with base = US non-AI IT energy growth x PUE /
+8.76 / load factor (1.44 GW a year p50, 1.04-1.97; LBNL 2025 Update, IEA, LBNL 2018-2024) and k = CPU and storage
+fleets for AI agents and RL beyond the chip model's 1.9x chip-TDP basis, per GW of AI adds (1.9% p50; IDC 2Q26).
+At the v4.4 power path that gives 88% / 93% / 94% (2026-2028) vs 85% / 88% / 89%. Install-lag credit: centered,
+L/12 x (add rate at the year's end - add rate at its start), boundary rate = geometric mean of the adds around it,
+L = vendor ship to go-live, 3.3 months p50 in 2026 and 3.65 from 2027 (Rubin test time); v4.4 used total x
+(total / previous)^(2/12), which reads 2027's end rate from 2026's growth. Reuse: mines converted on power already
+on (Core Scientific, IREN Childress, Galaxy Helios Phase I, TeraWulf, Riot), GPU retirements, re-let halls and
+enterprise rooms: 1.27 / 1.42 / 1.55 / 2.02 / 2.15 GW p50. Chips and total power unchanged. New draws (Z["nonai"],
+Z["lag"]) come after all v4.4 draws, so v4.4 draws are unchanged (common random numbers); the case v4_4_power_side
+reproduces v4.4. New cases: v4_4_power_side, ws13_share_only, ws13_lag_only, ws13_reuse_only, jll_mix,
+lbnl_cpu_flat, nonai_at_2018_2024_pace and lag_2m. v4.4 results are kept in results/gap_results_v4_4.json;
+out["vs_v4_4"] holds the deltas.
+v4.4 (2026-12-12): WS12 re-anchors the US share of global AI chips (supply/us_share/build_us_share.py,
 us_share_balance.json). p50 0.765 / 0.737 / 0.695 / 0.675 / 0.654 (2026-2030) vs 0.75 / 0.72 / 0.69 / 0.67 / 0.65 in
 v4.3, with narrower ranges. 2026 is anchored to Epoch AI chip-import (customs) data: the US took 78.6% of chip power in
 2026 H1 (world less China domestic chips, the scope of our global count), less an H2 shift, chips kept in Taiwan and
@@ -91,6 +106,9 @@ Z["ob"] = rng.standard_normal(N)
 Z["ai"] = ar1(5, 0.8, N)
 Z["reuse"] = ar1(5, 0.8, N)
 Z["g"] = ar1(5, 0.5, N)
+# v4.5 (WS13): drawn after every v4.4 draw, so the draws above are unchanged
+Z["nonai"] = ar1(5, 0.8, N)
+Z["lag"] = rng.standard_normal(N)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CI = json.load(open(os.path.join(HERE, "results", "chip_inputs_v4.json")))
@@ -108,6 +126,11 @@ WS11_GRID = [tuple(g) for g in WS11["gap_model_cases"]["grid_ws11"]["grid"]]
 V43_SHARE = [(0.75, 0.71, 0.79), (0.72, 0.66, 0.77), (0.69, 0.62, 0.75), (0.67, 0.59, 0.74), (0.65, 0.56, 0.73)]
 WS12 = json.load(open(os.path.join(HERE, "..", "supply", "us_share", "out", "us_share_balance.json")))["gap_model_cases"]
 WS12_SHARE = [tuple(x) for x in WS12["us_share_ws12"]]
+# v4.5: AI share, install-lag credit and reused MW from WS13 (supply/ai_share/out/ai_share_balance.json). V44_* keep the
+# v4.4 settings for the comparison cases.
+WS13 = json.load(open(os.path.join(HERE, "..", "supply", "ai_share", "out", "ai_share_balance.json")))["gap_model_cases"]
+V44_AI_SHARE = [(0.85, 0.79, 0.90), (0.88, 0.82, 0.93), (0.89, 0.83, 0.94), (0.89, 0.83, 0.94), (0.89, 0.83, 0.94)]
+V44_REUSE = [(0.8, 0.4, 1.2), (1.2, 0.6, 1.8), (1.5, 0.7, 2.4), (1.8, 0.8, 3.0), (2.2, 1.0, 3.5)]
 BASE = dict(
     chip26=tuple(CI["chip26"]),    # (p50, p10, p90) global facility GW: WS2 count 27.9 + Nvidia check + part of HBM residual
     chip27=tuple(CI["chip27"]),    # WS2 plan x execution, capped by HBM, CoWoS, substrates, N3 logic and (v4.2) money
@@ -118,8 +141,13 @@ BASE = dict(
     prov=[(1.00, 0.97, 1.00), (0.96, 0.90, 1.00), (0.93, 0.85, 1.00), (0.91, 0.82, 1.00), (0.90, 0.80, 1.00)],
     grid=WS11_GRID,                # v4.3: WS11 for 2026-2028 (12.0 / 20.3 / 25.2 p50); 2029-2030 as v4.2
     btm_np=[(3.75, 2.8, 5.0), (12, 7, 18), (21, 12, 32), (26, 14, 40), (30, 15, 46)],
-    ai_share=[(0.85, 0.79, 0.90), (0.88, 0.82, 0.93), (0.89, 0.83, 0.94), (0.89, 0.83, 0.94), (0.89, 0.83, 0.94)],
-    reuse=[(0.8, 0.4, 1.2), (1.2, 0.6, 1.8), (1.5, 0.7, 2.4), (1.8, 0.8, 3.0), (2.2, 1.0, 3.5)],
+    ai_share=V44_AI_SHARE,         # used only when ai_mode == "share" (v4.4 and the jll_mix case)
+    ai_mode="ws13",                # v4.5: AI share = (1 - non-AI base GW / total) / (1 + k), per draw
+    nonai_base=[tuple(x) for x in WS13["ws13"]["nonai_base"]],   # GW a year, p50 1.44 (1.04-1.97)
+    k_agentic=[tuple(x) for x in WS13["ws13"]["k_agentic"]],     # agentic CPU and storage per GW of AI adds, ~1.9-2.2%
+    lag_mode="centered",           # v4.5: centered credit; "backward" = v4.4 total x (total / previous)^(2/12)
+    lag_months=[tuple(x) for x in WS13["ws13"]["lag_months"]],   # vendor ship to go-live, 3.3 (2026), 3.65 after
+    reuse=[tuple(x) for x in WS13["ws13"]["reuse"]],             # v4.5: 1.27 / 1.42 / 1.55 / 2.02 / 2.15 p50
     power_mult=[1, 1, 1, 1, 1],
     grid_mult=[1, 1, 1, 1, 1],
 )
@@ -149,13 +177,30 @@ def simulate(p):
         btm[:, t] = two_piece(Z["btm"][:, t], *p["btm_np"][t]) / ob * p["power_mult"][t]
         tot[:, t] = grid[:, t] + btm[:, t]
     prev = np.full(N, 12.4)
+    sh = np.empty((N, 5)); cr = np.empty((N, 5)); ru = np.empty((N, 5))
     for t in range(5):
-        g = np.clip(tot[:, t] / prev, 0.8, 2.5)
-        a = np.clip(two_piece_lin(Z["ai"][:, t], *p["ai_share"][t]), 0.7, 0.97)
+        if p.get("lag_mode", "backward") == "centered":
+            # v4.5: chips shipped in year t go live L months later, so they meet power switched on from L months into
+            # year t to L months into t+1. Credit = L/12 x (add rate at the year's end - add rate at its start).
+            nxt = tot[:, t + 1] if t < 4 else tot[:, t] * np.clip(tot[:, t] / prev, 0.8, 2.5)
+            L = np.clip(two_piece_lin(Z["lag"], *p["lag_months"][t]), 1.0, 7.0)
+            tsh = np.maximum(tot[:, t] + L / 12 * (np.sqrt(tot[:, t] * nxt) - np.sqrt(prev * tot[:, t])), 0.0)
+        else:
+            g = np.clip(tot[:, t] / prev, 0.8, 2.5)
+            tsh = tot[:, t] * g ** (2 / 12)
+        if p.get("ai_mode", "share") == "ws13":
+            base = two_piece(Z["nonai"][:, t], *p["nonai_base"][t])
+            km = p["k_agentic"][t]
+            k = two_piece(-Z["ai"][:, t], *km) if km[0] > 0 else np.zeros(N)
+            a = np.clip((1 - base / np.maximum(tsh, 1e-6)) / (1 + k), 0.7, 0.98)
+        else:
+            a = np.clip(two_piece_lin(Z["ai"][:, t], *p["ai_share"][t]), 0.7, 0.97)
         r = np.clip(two_piece(Z["reuse"][:, t], *p["reuse"][t]), 0, None)
-        pai[:, t] = tot[:, t] * a * g ** (2 / 12) + r
+        pai[:, t] = tsh * a + r
+        sh[:, t], cr[:, t], ru[:, t] = a, tsh - tot[:, t], r
         prev = tot[:, t]
-    return dict(chip_global=cg, chip_us=cu, grid=grid, btm=btm, total_on=tot, power_ai=pai, gap=cu - pai)
+    return dict(chip_global=cg, chip_us=cu, grid=grid, btm=btm, total_on=tot, power_ai=pai, gap=cu - pai,
+                ai_share=sh, lag_credit=cr, reuse=ru)
 
 def pct(x):
     return [round(float(v), 1) for v in np.percentile(x, [10, 50, 90])]
@@ -176,7 +221,9 @@ def summarize(r):
                          btm_share_of_new=round(float(np.median(r["btm"][:, t] / r["total_on"][:, t])), 2),
                          energized=pct(en[:, t]), cum_energized=pct(cum_on[:, t]),
                          idle_chips_end=pct(np.maximum(cum[:, t], 0)), idle_power_end=pct(np.maximum(-cum[:, t], 0)),
-                         p_idle_power_end=round(float((cum[:, t] < 0).mean()), 3)))
+                         p_idle_power_end=round(float((cum[:, t] < 0).mean()), 3),
+                         ai_share=[round(float(v), 3) for v in np.percentile(r["ai_share"][:, t], [10, 50, 90])],
+                         lag_credit=pct(r["lag_credit"][:, t]), reuse=pct(r["reuse"][:, t])))
     return rows
 
 def who_binds(r):
@@ -283,10 +330,24 @@ scen = {
     "china_reopens": variant(us_share=[tuple(x) for x in WS12["us_share_china_reopens"]]),
     "ex_us_surge": variant(us_share=[tuple(x) for x in WS12["us_share_ex_us_surge"]]),
     "chips_follow_power": variant(share_pow_rho=0.4),
+    # 13) WS13 (supply/ai_share): v4.4's power side (reproduces v4.4); each WS13 change alone on the v4.4 power side;
+    #     the JLL tenant-mix lens as a share; LBNL's flat CPU path with no agentic fleets (upper bound on the AI share);
+    #     non-AI build at LBNL's 2018-2024 pace; the centered credit with v4.4's 2-month lag
+    "v4_4_power_side": variant(ai_mode="share", lag_mode="backward", reuse=V44_REUSE),
+    "ws13_share_only": variant(lag_mode="backward", reuse=V44_REUSE),
+    "ws13_lag_only": variant(ai_mode="share", reuse=V44_REUSE),
+    "ws13_reuse_only": variant(ai_mode="share", lag_mode="backward"),
+    "jll_mix": variant(ai_mode="share", ai_share=[tuple(x) for x in WS13["jll_mix"]["ai_share"]]),
+    "lbnl_cpu_flat": variant(nonai_base=[tuple(x) for x in WS13["lbnl_cpu_flat"]["nonai_base"]],
+                             k_agentic=[tuple(x) for x in WS13["lbnl_cpu_flat"]["k_agentic"]]),
+    "nonai_at_2018_2024_pace": variant(nonai_base=[tuple(x) for x in WS13["nonai_at_2018_2024_pace"]["nonai_base"]]),
+    "lag_2m": variant(lag_months=[(2.0, 1.5, 2.5)] * 5),
 }
+WS13_CASES = ("v4_4_power_side", "ws13_share_only", "ws13_lag_only", "ws13_reuse_only", "jll_mix", "lbnl_cpu_flat",
+              "nonai_at_2018_2024_pace", "lag_2m")
 for name, p in scen.items():
     rows = summarize(simulate(p))
-    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ())
+    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ())
     out["scenarios"][name] = [{k: r[k] for k in keys} for r in rows]
 
 # point checks against published numbers (deterministic, at model medians)
@@ -322,6 +383,24 @@ out["checks"].update({"ws11_grid_p50": [g[0] for g in WS11_GRID[:3]], "v4_2_grid
                       "gov_pace_grid_p50": [g[0] for g in GOV_GRID[:3]], "ercot_pause_mult": ERCOT_MULT,
                       "gerstner_2027_power_mult": GERSTNER_27,
                       "ws12_us_share_p50": [x[0] for x in WS12_SHARE], "v4_3_us_share_p50": [x[0] for x in V43_SHARE]})
+v44_path = os.path.join(HERE, "results", "gap_results_v4_4.json")
+if os.path.exists(v44_path):
+    v44 = json.load(open(v44_path))
+    out["vs_v4_4"] = [{"year": a["year"], "power_ai_p50": [b4["power_ai"][1], a["power_ai"][1]],
+                       "power_ai_p10_p90": [[b4["power_ai"][0], b4["power_ai"][2]], [a["power_ai"][0], a["power_ai"][2]]],
+                       "gap_p50": [b4["gap"][1], a["gap"][1]], "gap_p10_p90": [[b4["gap"][0], b4["gap"][2]], [a["gap"][0], a["gap"][2]]],
+                       "cum_gap_p50": [b4["cum_gap"][1], a["cum_gap"][1]], "p_chips_bind": [b4["p_chips_bind"], a["p_chips_bind"]],
+                       "energized_p50": [b4["energized"][1], a["energized"][1]],
+                       "idle_chips_end_p50": [b4["idle_chips_end"][1], a["idle_chips_end"][1]],
+                       "idle_power_end_p50": [b4["idle_power_end"][1], a["idle_power_end"][1]],
+                       "idle_power_end_p90": [b4["idle_power_end"][2], a["idle_power_end"][2]],
+                       "p_idle_power_end": [b4["p_idle_power_end"], a["p_idle_power_end"]]}
+                      for a, b4 in zip(out["base"], v44["base"])]
+    out["weighted_v4_4"] = v44.get("weighted")
+    out["idle_power_end_weighted_v4_4"] = v44.get("idle_power_end_weighted")
+    out["who_binds_v4_4"] = v44.get("who_binds", {}).get("weighted")
+    out["scenarios_v4_4_gap_p_2027_2028"] = {n: [[r["gap"][1], r["p_chips_bind"]] for r in rows[1:3]] + [rows[2]["cum_gap"][1]]
+                                             for n, rows in v44["scenarios"].items()}
 v43_path = os.path.join(HERE, "results", "gap_results_v4_3.json")
 if os.path.exists(v43_path):
     v43 = json.load(open(v43_path))
@@ -389,13 +468,20 @@ if "vs_v4_1" in out:
     print("v4.1 -> now:", "weighted", out["weighted_v4_1"], "->", out["weighted"])
     for r in out["vs_v4_1"]:
         print(" ", r)
+if "vs_v4_4" in out:
+    print("v4.4 -> v4.5:", "weighted", out["weighted_v4_4"], "->", out["weighted"])
+    for r in out["vs_v4_4"]:
+        print(" ", r)
+    print("who binds (weighted) v4.4:", out["who_binds_v4_4"])
+    print("who binds (weighted) v4.5:", out["who_binds"]["weighted"])
+    print("who binds (base) v4.5:", out["who_binds"]["base"])
+    print("idle power end weighted v4.4 -> v4.5:", out["idle_power_end_weighted_v4_4"], "->", out["idle_power_end_weighted"])
+    for r in b:
+        print("  ", r["year"], "AI share", r["ai_share"], "lag credit", r["lag_credit"], "reuse", r["reuse"], "power_ai", r["power_ai"])
 if "vs_v4_3" in out:
-    print("v4.3 -> v4.4:", "weighted", out["weighted_v4_3"], "->", out["weighted"])
+    print("v4.3 -> now:", "weighted", out["weighted_v4_3"], "->", out["weighted"])
     for r in out["vs_v4_3"]:
         print(" ", r)
-    print("who binds (weighted) v4.3:", out["who_binds_v4_3"])
-    print("who binds (weighted) v4.4:", out["who_binds"]["weighted"])
-    print("who binds (base) v4.4:", out["who_binds"]["base"])
 if "vs_v4_2" in out:
     print("v4.2 -> now:", "weighted", out["weighted_v4_2"], "->", out["weighted"])
     for r in out["vs_v4_2"]:

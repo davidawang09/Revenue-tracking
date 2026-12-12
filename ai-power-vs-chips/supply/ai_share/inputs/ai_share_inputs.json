@@ -1,0 +1,109 @@
+{
+  "_about": "WS13 (2026-12-12): AI share of new US data-center power, the install-lag credit and reused MW. Labels: F = fact from a cited source (F, secondary = a news or search summary of it), E = our estimate, I = inference. Triangles are [low, mode, high]. GW are facility GW, the model's basis (IT x PUE 1.2 for AI chips).",
+  "years": [2026, 2027, 2028, 2029, 2030],
+  "draws": 200000,
+  "seed": 20261212,
+  "sources": {
+    "lbnl_2025": "F. LBNL, United States Data Center Energy Usage Report: 2025 Update (Smith et al., LBNL-2001758, 18 June 2026, CC BY 4.0, DOI 10.71468/P1RP4F). Fetched from energy.gov: https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update",
+    "iea_energy_ai": "F, secondary. IEA, Energy and AI (2025): accelerated servers about half of the global net increase in data-center electricity to 2030, conventional servers about 20%; accelerated +30% a year, conventional +9% a year; the US held 45% of 2024 consumption. Search result (iea.org refuses automated fetch): https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
+    "idc_2q26": "F, secondary. IDC Worldwide Quarterly Server Tracker, 2Q26 (10 September 2026): vendor revenue $166.3B (+52%), units +15.4%; non-accelerated units +16.7% with ASP +33.5% to about $13,000; 1Q26 non-accelerated revenue slightly down (DRAM and NAND limits); 2026 forecast $685.1B (+54%) on units up about 12%; non-accelerated forecasts revised up for agentic AI and inference. Search results: https://www.idc.com/resource-center/press-releases/2q2026-wwserver-tracker/ and https://www.storagereview.com/news/idc-external-storage-tracker-q2-2026-10-3-billion-as-server-market-tops-166-billion",
+    "sa_cpus": "F. SemiAnalysis, CPUs are Back: The Datacenter CPU Landscape in 2026 (February 2026), free section: Microsoft Fairwater pairs a 48 MW CPU and storage building with a 295 MW GPU cluster (1:6); Rubin may need a higher CPU-to-GPU power ratio; cloud-native consolidation of 10:1 or more at under a fifth of the power; AMD sees server CPU TAM growing 'strong double digits' in 2026. Fetched: https://newsletter.semianalysis.com/p/cpus-are-back-the-datacenter-cpu",
+    "jll_mid26": "F. JLL, North America Data Center Report Midyear 2026 (11 August 2026): 25 GW absorbed in H1 2026; 66 GW under construction, 95% pre-committed; 28 GW of owner-occupied capacity under construction; 2026 tenant demand: hyperscalers 59%, neoclouds 11%, pure-play AI 7%; enterprise needs 500 kW to 3 MW; vacancy 1%. Fetched: https://www.jll.com/en-us/newsroom/data-center-demand-exceeds-expectations-in-h1-2026",
+    "jll_ye25": "F. JLL, North America Data Center Report Year-End 2025: 39 GW of active North America capacity, about half leased; 35 GW under construction; the top five hyperscalers' $710B of planned 2026 capex supports 35 GW of new or refreshed capacity worldwide; pure-play AI firms linked to about 10 GW of 2025 announcements; neoclouds leased about 1 GW. Fetched: https://www.jll.com/en-us/newsroom/jll-north-america-data-center-report-year-end-2025",
+    "msft_bbg": "F, secondary. Bloomberg (10 September 2026, via search results): Microsoft has about 12 GW of capacity, about 2 GW of it centered on AI-specific chips, and plans more than 38 GW by 2032, about one-third AI-specific; owned and leased sites, neocloud capacity excluded; Microsoft did not comment. https://news.bgov.com/tech-and-telecom-law/microsoft-plans-data-center-push-to-triple-its-computing-power",
+    "msft_q4fy26": "F, secondary. Microsoft FY26 Q4 call (July 2026): about 1 GW of capacity added in the quarter, 88 data centers in FY26, on track to roughly double capacity in two years. https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/TranscriptFY26Q4.docx",
+    "aws": "F, secondary. Amazon Q3 2025 call: more than 3.8 GW of power added in 12 months; Q2 2026 call: on pace to double power capacity by end-2027 vs 2025. https://fortune.com/2026/07/30/andy-jassy-amazon-capex-demand-aws-pga-tour/",
+    "synergy_us": "F, secondary. Synergy Research (July 2026): US capacity to double in three years, about 45 GW of IT capacity added. https://www.srgresearch.com/articles/synergy-reports-that-us-data-center-capacity-will-continue-to-balloon-despite-increasing-headwinds",
+    "nadella_bg2": "F, secondary. Satya Nadella on the Bg2 Pod (about 31 October 2025): chips sitting in inventory that he cannot plug in, for lack of warm shells. https://www.tomshardware.com/tech-industry/artificial-intelligence/microsoft-ceo-says-the-company-doesnt-have-enough-electricity-to-install-all-the-ai-gpus-in-its-inventory-you-may-actually-have-a-bunch-of-chips-sitting-in-inventory-that-i-cant-plug-in",
+    "aws_storage": "F, secondary (weak). Reports in 2026 that AWS holds about $5B of GB300 racks in interim storage until sites have power. https://cryptobriefing.com/amazon-nvidia-chips-idle-data-center-power/",
+    "xai_19days": "F, secondary. Nvidia (October 2024): xAI Colossus took 19 days from the first rack on the floor to training; Jensen Huang put a typical build at about three years of planning plus about one year to ship, install and bring up. https://tomshardware.com/pc-components/gpus/elon-musk-took-19-days-to-set-up-100-000-nvidia-h200-gpus-process-normally-takes-4-years",
+    "tf_test_time": "F, secondary. Tom's Hardware citing TrendForce: Blackwell takes 3-4x Hopper's test time, Rubin up to 7x (plans_2027.json, tom_cowos_price).",
+    "coreweave_q2": "F, secondary. CoreWeave Q2 2026: 1.5 GW active, 3.7 GW contracted; lease costs start when capacity enters service and revenue ramps over the following months. https://futurumgroup.com/?p=94191",
+    "core_scientific": "F, secondary. Core Scientific Q1 2026 call (6 May 2026): 243 MW billable to CoreWeave; more than 450 MW by the end of summer; the full ~590 MW by early 2027. https://www.fool.com/earnings/call-transcripts/2026/05/06/core-scientific-corz-q1-2026-earnings-transcript/",
+    "iren": "F, secondary. IREN: Microsoft $9.7B, four 50 MW (IT) GB300 halls (Horizon 1-4) at the 750 MW ERCOT-connected Childress campus, delivery during 2026; Horizon 1 accepted (The Block, 17 August 2026). https://theblock.co/news/business/2026-08-17-iren-delivers-first-four-ai-cloud-deployments-microsoft-under-9-7-billion-deal-412016",
+    "galaxy": "F, secondary. Galaxy Helios Phase I: about 200 MW gross, 133 MW critical IT, delivered to CoreWeave on 6 July 2026, rent from Q2 2026; Phase II (260 MW IT) is greenfield from H1 2027; 526 MW IT on 800 MW gross in all (The Block, 7 July 2026). https://www.theblock.co/news/business/2026-07-07-galaxy-delivers-133-mw-of-critical-it-load-to-coreweave-as-helios-bitcoin-mine-turns-ai-hub-407396",
+    "terawulf": "F, secondary. TeraWulf Q3 2026 (6 November 2026): Lake Mariner 102 MW of revenue-generating critical IT at 30 September; CB-4 phased delivery in Q4 2026, CB-5 from early 2027, 336 MW under construction across them; bitcoin mining revenue down 69% y/y (The Block). https://theblock.co/news/business/2026-11-06-terawulfs-bitcoin-mining-revenue-falls-69-as-hpc-leasing-surges-amid-anthropic-buildout-435885",
+    "miners": "F, secondary. Riot: 241 MW of AI capacity contracted, an initial 25 MW delivered to AMD; Hut 8: 949 MW IT contracted on 1,330 MW of utility capacity, mostly new sites; CoinShares: more than $70B of miner AI/HPC contracts. https://cointelegraph.com/magazine/bitcoin-miners-ai-data-centers-power-infrastructure ; miners developing about 30 GW of AI capacity (February 2026): https://cointelegraph.com/news/bitcoin-miners-chase-30gw-ai-capacity-to-offset-hashprice-pressure",
+    "eia_crypto": "F. EIA Today in Energy (2024): crypto mining used 0.6-2.3% of US electricity in 2023 (25-91 TWh). https://www.eia.gov/todayinenergy/detail.php?id=61364"
+  },
+  "lbnl_anchor": {
+    "label": "F for the text facts; I for values read off LBNL Figure 9 (pixel read, about +-2 TWh)",
+    "twh": {
+      "conventional_servers": {"2018": 33, "2024": 60, "2030_ref": 67},
+      "storage": {"2018": 9, "2024": 15.5, "2030_ref": 24},
+      "network": {"2018": 3, "2024": 9, "2030_ref": 29},
+      "ai_servers": {"2018": 2.5, "2024": 49, "2030_ref": 357},
+      "infrastructure": {"2018": 27, "2024": 60, "2030_ref": 172},
+      "total": {"2018": 76, "2024": 192, "2030_ref": 649}
+    },
+    "text_facts": "2030 reference: AI servers 84% of server energy and 55% of the total (649 TWh); conventional installed base held at 29.6M servers in 2030; national PUE 1.45 (2024) to 1.36 (2030); AI-facility PUE 1.145 to 1.136; 50% average use of interconnection capacity gives 148 GW in 2030 and +17.4 GW a year in 2024-2030; accelerator life 5 years (4 low, 5.5 high); crypto mining excluded."
+  },
+  "nonai_base": {
+    "label": "E",
+    "basis": "Non-AI new power a year = US non-AI IT energy growth x PUE / 8.76 / load factor. Conventional servers: LBNL's reference path is +1.2 TWh a year (60 -> 67, 2024-2030); 2018-2024 ran at +4.5 a year; IEA's +9% a year (global) is about +5.4 a year on the US base. Mode 2.0 leans to LBNL, the newest US-specific study; the top covers the IEA pace plus a cloud upcycle. AI-driven CPU fleets are in k, not here. Storage: LBNL +1.4 a year. Moves: work leaving old enterprise rooms needs new halls (gross, not net), at about half the energy it leaves.",
+    "conventional_twh_per_year": [0.8, 2.0, 6.0],
+    "storage_twh_per_year": [0.5, 1.2, 2.5],
+    "network_nonai_twh_per_year": [0.1, 0.3, 0.8],
+    "moves_twh_per_year": [0.2, 0.5, 1.2],
+    "pue": [1.2, 1.3, 1.45],
+    "load_factor": [0.45, 0.55, 0.65]
+  },
+  "k_agentic": {
+    "label": "E",
+    "basis": "CPU and storage fleets that AI agents, RAG and RL need beyond the chip model's basis (1.9x chip TDP already holds hosts, network, storage and halls like Fairwater's 48 MW CPU building, about 16% of GPU power), per GW of AI adds. Anchor: IDC 2Q26 non-accelerated units +16.7% against a +3-5% trend, with 1Q26 down; we take the 2026 excess at 0.3-1.3M servers worldwide, 50-95% of it AI-driven, 33-47% in the US, 0.6-1.2 kW provisioned each, over the 2026 US AI adds (12.8 GW: v4.4 total 14.6 x 0.88). Later years x 0.8-1.6 as Rubin needs more CPU power per GPU (SemiAnalysis).",
+    "excess_units_m": [0.3, 0.7, 1.3],
+    "ai_driven_share": [0.5, 0.75, 0.95],
+    "us_share": [0.33, 0.4, 0.47],
+    "kw_per_server": [0.6, 0.85, 1.2],
+    "pue": [1.15, 1.25, 1.4],
+    "ai_adds_2026_gw": 12.8,
+    "year_mult": [[1.0, 1.0, 1.0], [0.8, 1.0, 1.4], [0.8, 1.05, 1.5], [0.8, 1.1, 1.6], [0.8, 1.1, 1.6]]
+  },
+  "jll_mix": {
+    "label": "F for the weights (JLL midyear 2026); E for each group's AI fraction",
+    "basis": "Cross-check only: an AI share of leasing demand. JLL does not name the other 23%; if it were mostly non-AI it would mean about 10 GW a year of non-AI leasing at 2026's pace (25 GW in H1), several times what server energy can use, so this lens is a floor-side check, not an input.",
+    "weights": {"hyperscaler": 0.59, "neocloud": 0.11, "ai_lab": 0.07, "other": 0.23},
+    "ai_fraction": {"hyperscaler": [0.75, 0.87, 0.95], "neocloud": [0.95, 1.0, 1.0], "ai_lab": [0.95, 1.0, 1.0], "other": [0.2, 0.45, 0.7]},
+    "btm_ai_fraction": [0.9, 0.97, 1.0]
+  },
+  "install_lag": {
+    "label": "E (parts F, secondary)",
+    "basis": "Chip GW are counted when the vendor ships (Epoch units in 2026, vendor plans in 2027). Lag to go-live = rack build and test at the ODM + transport to the US site + install, network and burn-in. Test time: Blackwell 3-4x Hopper, Rubin up to 7x (TrendForce). Bring-up: 19 days to first training at xAI is the fast end; CoreWeave says revenue ramps over the months after capacity enters service.",
+    "rack_build_test_months": {"2026": [0.75, 1.25, 2.0], "2027plus": [1.0, 1.5, 2.5]},
+    "transport_months": [0.25, 0.5, 1.0],
+    "site_bringup_months": [0.5, 1.25, 2.5],
+    "v4_4_lag_months": 2.0,
+    "total_2025_gw": 12.4,
+    "method": "Credit (GW of total power) = L/12 x (add rate at the year's end - add rate at its start); the rate at a year boundary = the geometric mean of the two annual adds around it. v4.4 used total x ((total / previous)^(L/12) - 1) with L = 2, which reads the rate at the year's end from the year before and so runs high when growth slows (2027-2028)."
+  },
+  "reuse": {
+    "label": "E (named projects F, secondary)",
+    "basis": "AI racks on power that was already switched on, so not in WS11's new hookups: bitcoin-mining sites converted to AI on their old load, GPU retirements freeing power for new racks, non-AI halls re-let to AI, and enterprise AI servers in existing rooms. Miners' new sites (Hut 8 River Bend, Galaxy Helios Phase II, Cipher Barber Lake) are new hookups, not reuse.",
+    "facility_per_it": [1.3, 1.4, 1.5],
+    "named_it_mw": {
+      "2026": {
+        "core_scientific": {"mw": [180, 260, 340], "existing": [0.8, 0.9, 1.0], "note": "243 MW billable on 6 May, >450 by end of summer, ~590 by early 2027 (F, secondary); start of 2026 not disclosed to us, so 2026 adds are E"},
+        "iren_childress": {"mw": [150, 200, 200], "existing": [0.75, 0.9, 1.0], "note": "Horizon 1-4, 4 x 50 MW IT, delivery during 2026; Horizon 1 accepted in August (F, secondary)"},
+        "galaxy_helios_phase1": {"mw": [133, 133, 133], "existing": [0.8, 0.9, 1.0], "note": "133 MW IT (about 200 MW gross) delivered 6 July 2026 on the mine's power (F, secondary)"},
+        "terawulf_lake_mariner": {"mw": [80, 140, 200], "existing": [0.3, 0.5, 0.8], "note": "102 MW IT earning at 30 September plus part of CB-4 in Q4; mining revenue -69% y/y (F, secondary); 2026 adds and the share on old mining load are E"},
+        "riot": {"mw": [20, 25, 50], "existing": [0.8, 0.9, 1.0], "note": "initial 25 MW to AMD (F, secondary)"}
+      },
+      "2027": {
+        "core_scientific": {"mw": [50, 100, 150], "existing": [0.8, 0.9, 1.0], "note": "to the full ~590 MW by early 2027"},
+        "iren_childress": {"mw": [50, 150, 300], "existing": [0.75, 0.9, 1.0], "note": "more of the 750 MW Childress campus beyond Horizon 1-4 (E)"},
+        "riot": {"mw": [100, 180, 216], "existing": [0.7, 0.85, 1.0], "note": "rest of the 241 MW contracted (E)"},
+        "terawulf_lake_mariner": {"mw": [150, 250, 300], "existing": [0.3, 0.5, 0.8], "note": "rest of CB-4 and CB-5 (F, secondary for the 336 MW under construction)"},
+        "others": {"mw": [50, 200, 450], "existing": [0.6, 0.75, 0.9], "note": "CleanSpark, Bitdeer, MARA, Bitfarms and Cipher conversions of running mines (E)"}
+      }
+    },
+    "pool_gw": {"2028": [0.4, 0.9, 1.6], "2029": [0.4, 1.0, 1.9], "2030": [0.3, 0.8, 1.6], "note": "E. The April 2028 halving cuts mining revenue in half, which pushes more running mines to convert; US mining load is roughly 3-10 GW on average (EIA: 25-91 TWh in 2023)."},
+    "gpu_retirements_gw": {"2026": [0.0, 0.08, 0.2], "2027": [0.05, 0.15, 0.3], "2028": [0.1, 0.25, 0.5], "2029": [0.2, 0.55, 1.1], "2030": [0.3, 0.85, 1.7], "note": "E. A100/V100 (about 1 GW of US facility power) retire first; Hopper (about 4-5 GW, 2023-2024) reaches LBNL's 5-year life in 2028-2029; while chips are short, old GPUs keep running."},
+    "relet_halls_gw": [0.0, 0.12, 0.35],
+    "enterprise_rooms_gw": [0.05, 0.12, 0.3]
+  },
+  "v4_4": {
+    "ai_share": [[0.85, 0.79, 0.90], [0.88, 0.82, 0.93], [0.89, 0.83, 0.94], [0.89, 0.83, 0.94], [0.89, 0.83, 0.94]],
+    "reuse": [[0.8, 0.4, 1.2], [1.2, 0.6, 1.8], [1.5, 0.7, 2.4], [1.8, 0.8, 3.0], [2.2, 1.0, 3.5]],
+    "note": "(p50, p10, p90) as in model/gap_model_v4.py BASE before v4.5"
+  }
+}

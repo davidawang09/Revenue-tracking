@@ -7,7 +7,7 @@
     "2026": 0.758,
     "2027": 0.698,
     "2028": 0.635,
-    "_basis": "model/results/gap_results_v4.json v4.4 medians (US share from WS12): US chips 22.2 / 28.9 / 29.4 over global 29.3 / 41.4 / 46.3. v4.2/v4.3 had 0.741 / 0.679 / 0.629"
+    "_basis": "model/results/gap_results_v4.json v4.4 and v4.5 medians (US share from WS12; v4.5 changes only the power side): US chips 22.2 / 28.9 / 29.4 over global 29.3 / 41.4 / 46.3. v4.2/v4.3 had 0.741 / 0.679 / 0.629"
   },
   "plan_2027_facility_gw_p10_p50_p90": [
     45.99,

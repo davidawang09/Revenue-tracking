@@ -1,0 +1,839 @@
+{
+ "about": "WS13 (2026-12-12): AI share of new US data-center power, install-lag credit and reused MW. Inputs: supply/ai_share/inputs/ai_share_inputs.json. Labels: F fact, E estimate, I inference.",
+ "draws": 200000,
+ "seed": 20261212,
+ "v4_4_path_p50": {
+  "years": [
+   2026,
+   2027,
+   2028,
+   2029,
+   2030
+  ],
+  "total_on": [
+   14.6,
+   28.5,
+   39.6,
+   46.5,
+   51.1
+  ],
+  "grid": [
+   12.0,
+   20.3,
+   25.2,
+   29.1,
+   31.1
+  ],
+  "btm_load": [
+   2.5,
+   8.0,
+   13.9,
+   17.2,
+   19.7
+  ],
+  "total_2025": 12.4
+ },
+ "anchors": {
+  "lbnl_reference_nonai_gw_per_year": [
+   0.71,
+   0.79,
+   0.88
+  ],
+  "lbnl_2018_2024_nonai_gw_per_year": 1.96,
+  "lbnl_conventional_twh_per_year_2024_2030": 1.17,
+  "lbnl_conventional_twh_per_year_2018_2024": 4.5,
+  "k_gw_2026_us": [
+   0.149,
+   0.241,
+   0.369
+  ]
+ },
+ "lens_a_nonai": [
+  {
+   "year": 2026,
+   "total_on_p50_v4_4": 14.6,
+   "nonai_base_gw": [
+    1.04,
+    1.44,
+    1.97
+   ],
+   "k_agentic": [
+    0.0117,
+    0.0188,
+    0.0288
+   ],
+   "nonai_gw_at_p50_total": [
+    1.29,
+    1.69,
+    2.22
+   ],
+   "ai_share": [
+    0.848,
+    0.884,
+    0.912
+   ]
+  },
+  {
+   "year": 2027,
+   "total_on_p50_v4_4": 28.5,
+   "nonai_base_gw": [
+    1.04,
+    1.44,
+    1.97
+   ],
+   "k_agentic": [
+    0.0121,
+    0.0199,
+    0.0312
+   ],
+   "nonai_gw_at_p50_total": [
+    1.53,
+    2.0,
+    2.57
+   ],
+   "ai_share": [
+    0.91,
+    0.93,
+    0.946
+   ]
+  },
+  {
+   "year": 2028,
+   "total_on_p50_v4_4": 39.6,
+   "nonai_base_gw": [
+    1.04,
+    1.44,
+    1.97
+   ],
+   "k_agentic": [
+    0.0126,
+    0.0208,
+    0.0329
+   ],
+   "nonai_gw_at_p50_total": [
+    1.73,
+    2.26,
+    2.9
+   ],
+   "ai_share": [
+    0.927,
+    0.943,
+    0.956
+   ]
+  },
+  {
+   "year": 2029,
+   "total_on_p50_v4_4": 46.5,
+   "nonai_base_gw": [
+    1.04,
+    1.44,
+    1.97
+   ],
+   "k_agentic": [
+    0.013,
+    0.0217,
+    0.0345
+   ],
+   "nonai_gw_at_p50_total": [
+    1.86,
+    2.44,
+    3.15
+   ],
+   "ai_share": [
+    0.932,
+    0.947,
+    0.96
+   ]
+  },
+  {
+   "year": 2030,
+   "total_on_p50_v4_4": 51.1,
+   "nonai_base_gw": [
+    1.04,
+    1.44,
+    1.97
+   ],
+   "k_agentic": [
+    0.013,
+    0.0217,
+    0.0345
+   ],
+   "nonai_gw_at_p50_total": [
+    1.93,
+    2.54,
+    3.29
+   ],
+   "ai_share": [
+    0.936,
+    0.95,
+    0.962
+   ]
+  }
+ ],
+ "lens_b_jll": [
+  {
+   "year": 2026,
+   "lease_ai_share": [
+    0.741,
+    0.786,
+    0.83
+   ],
+   "with_onsite": [
+    0.778,
+    0.816,
+    0.852
+   ],
+   "implied_nonai_gw_at_p50_total": 2.69
+  },
+  {
+   "year": 2027,
+   "lease_ai_share": [
+    0.741,
+    0.786,
+    0.83
+   ],
+   "with_onsite": [
+    0.801,
+    0.835,
+    0.866
+   ],
+   "implied_nonai_gw_at_p50_total": 4.72
+  },
+  {
+   "year": 2028,
+   "lease_ai_share": [
+    0.741,
+    0.786,
+    0.83
+   ],
+   "with_onsite": [
+    0.816,
+    0.847,
+    0.876
+   ],
+   "implied_nonai_gw_at_p50_total": 6.06
+  },
+  {
+   "year": 2029,
+   "lease_ai_share": [
+    0.741,
+    0.786,
+    0.83
+   ],
+   "with_onsite": [
+    0.82,
+    0.85,
+    0.878
+   ],
+   "implied_nonai_gw_at_p50_total": 6.99
+  },
+  {
+   "year": 2030,
+   "lease_ai_share": [
+    0.741,
+    0.786,
+    0.83
+   ],
+   "with_onsite": [
+    0.823,
+    0.852,
+    0.881
+   ],
+   "implied_nonai_gw_at_p50_total": 7.54
+  }
+ ],
+ "epoch_floor": {
+  "end_2026_gw": 18.9,
+  "adds_2027_gw": 9.4,
+  "adds_2028_gw": 15.2,
+  "share_of_p50_total_2027": 0.33,
+  "share_of_p50_total_2028": 0.384,
+  "note": "Epoch frontier campuses only (the largest AI sites): a floor on AI power, not an estimate of it."
+ },
+ "v4_4_share_and_implied_nonai_gw": [
+  {
+   "year": 2026,
+   "ai_share": [
+    0.85,
+    0.79,
+    0.9
+   ],
+   "implied_nonai_gw": 2.19
+  },
+  {
+   "year": 2027,
+   "ai_share": [
+    0.88,
+    0.82,
+    0.93
+   ],
+   "implied_nonai_gw": 3.42
+  },
+  {
+   "year": 2028,
+   "ai_share": [
+    0.89,
+    0.83,
+    0.94
+   ],
+   "implied_nonai_gw": 4.36
+  },
+  {
+   "year": 2029,
+   "ai_share": [
+    0.89,
+    0.83,
+    0.94
+   ],
+   "implied_nonai_gw": 5.11
+  },
+  {
+   "year": 2030,
+   "ai_share": [
+    0.89,
+    0.83,
+    0.94
+   ],
+   "implied_nonai_gw": 5.62
+  }
+ ],
+ "install_lag": [
+  {
+   "year": 2026,
+   "lag_months": [
+    2.68,
+    3.32,
+    4.02
+   ],
+   "rate_start_gw_yr": 13.46,
+   "rate_end_gw_yr": 20.4,
+   "credit_total_gw": [
+    1.55,
+    1.92,
+    2.33
+   ],
+   "credit_ai_gw_p50": 1.7,
+   "credit_pct_of_total_p50": 13.1,
+   "v4_4_credit_total_gw": 0.4,
+   "v4_4_credit_ai_gw": 0.34,
+   "v4_4_credit_pct": 2.8
+  },
+  {
+   "year": 2027,
+   "lag_months": [
+    2.98,
+    3.65,
+    4.38
+   ],
+   "rate_start_gw_yr": 20.4,
+   "rate_end_gw_yr": 33.59,
+   "credit_total_gw": [
+    3.28,
+    4.01,
+    4.82
+   ],
+   "credit_ai_gw_p50": 3.73,
+   "credit_pct_of_total_p50": 14.1,
+   "v4_4_credit_total_gw": 3.36,
+   "v4_4_credit_ai_gw": 2.96,
+   "v4_4_credit_pct": 11.8
+  },
+  {
+   "year": 2028,
+   "lag_months": [
+    2.98,
+    3.65,
+    4.38
+   ],
+   "rate_start_gw_yr": 33.59,
+   "rate_end_gw_yr": 42.91,
+   "credit_total_gw": [
+    2.31,
+    2.83,
+    3.4
+   ],
+   "credit_ai_gw_p50": 2.67,
+   "credit_pct_of_total_p50": 7.2,
+   "v4_4_credit_total_gw": 2.23,
+   "v4_4_credit_ai_gw": 1.99,
+   "v4_4_credit_pct": 5.6
+  },
+  {
+   "year": 2029,
+   "lag_months": [
+    2.98,
+    3.65,
+    4.38
+   ],
+   "rate_start_gw_yr": 42.91,
+   "rate_end_gw_yr": 48.75,
+   "credit_total_gw": [
+    1.45,
+    1.77,
+    2.13
+   ],
+   "credit_ai_gw_p50": 1.68,
+   "credit_pct_of_total_p50": 3.8,
+   "v4_4_credit_total_gw": 1.26,
+   "v4_4_credit_ai_gw": 1.12,
+   "v4_4_credit_pct": 2.7
+  },
+  {
+   "year": 2030,
+   "lag_months": [
+    2.98,
+    3.65,
+    4.38
+   ],
+   "rate_start_gw_yr": 48.75,
+   "rate_end_gw_yr": 53.57,
+   "credit_total_gw": [
+    1.2,
+    1.47,
+    1.76
+   ],
+   "credit_ai_gw_p50": 1.39,
+   "credit_pct_of_total_p50": 2.9,
+   "v4_4_credit_total_gw": 0.81,
+   "v4_4_credit_ai_gw": 0.72,
+   "v4_4_credit_pct": 1.6
+  }
+ ],
+ "reuse": [
+  {
+   "year": 2026,
+   "mines_converted_gw": [
+    0.79,
+    0.86,
+    0.95
+   ],
+   "gpu_retirements_gw": [
+    0.04,
+    0.09,
+    0.15
+   ],
+   "relet_halls_gw": [
+    0.06,
+    0.15,
+    0.26
+   ],
+   "enterprise_rooms_gw": [
+    0.09,
+    0.15,
+    0.23
+   ],
+   "total_gw": [
+    1.12,
+    1.27,
+    1.43
+   ],
+   "named_or_pool_p50_gw": {
+    "core_scientific": 0.327,
+    "iren_childress": 0.227,
+    "galaxy_helios_phase1": 0.167,
+    "terawulf_lake_mariner": 0.102,
+    "riot": 0.039
+   },
+   "v4_4_p50_gw": 0.8
+  },
+  {
+   "year": 2027,
+   "mines_converted_gw": [
+    0.79,
+    0.94,
+    1.12
+   ],
+   "gpu_retirements_gw": [
+    0.1,
+    0.16,
+    0.24
+   ],
+   "relet_halls_gw": [
+    0.07,
+    0.15,
+    0.26
+   ],
+   "enterprise_rooms_gw": [
+    0.09,
+    0.15,
+    0.23
+   ],
+   "total_gw": [
+    1.22,
+    1.42,
+    1.64
+   ],
+   "named_or_pool_p50_gw": {
+    "core_scientific": 0.126,
+    "iren_childress": 0.201,
+    "riot": 0.198,
+    "terawulf_lake_mariner": 0.171,
+    "others": 0.236
+   },
+   "v4_4_p50_gw": 1.2
+  },
+  {
+   "year": 2028,
+   "mines_converted_gw": [
+    0.64,
+    0.95,
+    1.31
+   ],
+   "gpu_retirements_gw": [
+    0.18,
+    0.28,
+    0.4
+   ],
+   "relet_halls_gw": [
+    0.06,
+    0.15,
+    0.26
+   ],
+   "enterprise_rooms_gw": [
+    0.09,
+    0.15,
+    0.23
+   ],
+   "total_gw": [
+    1.21,
+    1.55,
+    1.93
+   ],
+   "named_or_pool_p50_gw": {
+    "mine_pool": 0.952
+   },
+   "v4_4_p50_gw": 1.5
+  },
+  {
+   "year": 2029,
+   "mines_converted_gw": [
+    0.7,
+    1.08,
+    1.53
+   ],
+   "gpu_retirements_gw": [
+    0.38,
+    0.6,
+    0.88
+   ],
+   "relet_halls_gw": [
+    0.06,
+    0.15,
+    0.26
+   ],
+   "enterprise_rooms_gw": [
+    0.09,
+    0.15,
+    0.23
+   ],
+   "total_gw": [
+    1.55,
+    2.02,
+    2.53
+   ],
+   "named_or_pool_p50_gw": {
+    "mine_pool": 1.079
+   },
+   "v4_4_p50_gw": 1.8
+  },
+  {
+   "year": 2030,
+   "mines_converted_gw": [
+    0.56,
+    0.88,
+    1.27
+   ],
+   "gpu_retirements_gw": [
+    0.58,
+    0.93,
+    1.35
+   ],
+   "relet_halls_gw": [
+    0.07,
+    0.15,
+    0.26
+   ],
+   "enterprise_rooms_gw": [
+    0.09,
+    0.15,
+    0.23
+   ],
+   "total_gw": [
+    1.65,
+    2.15,
+    2.7
+   ],
+   "named_or_pool_p50_gw": {
+    "mine_pool": 0.879
+   },
+   "v4_4_p50_gw": 2.2
+  }
+ ],
+ "effect_on_ai_power_at_v4_4_p50_path": [
+  {
+   "year": 2026,
+   "ai_share_gw": 0.5,
+   "lag_credit_gw": 1.36,
+   "reuse_gw": 0.47,
+   "total_gw": 2.33
+  },
+  {
+   "year": 2027,
+   "ai_share_gw": 1.42,
+   "lag_credit_gw": 0.77,
+   "reuse_gw": 0.22,
+   "total_gw": 2.42
+  },
+  {
+   "year": 2028,
+   "ai_share_gw": 2.1,
+   "lag_credit_gw": 0.68,
+   "reuse_gw": 0.05,
+   "total_gw": 2.83
+  },
+  {
+   "year": 2029,
+   "ai_share_gw": 2.67,
+   "lag_credit_gw": 0.56,
+   "reuse_gw": 0.22,
+   "total_gw": 3.45
+  },
+  {
+   "year": 2030,
+   "ai_share_gw": 3.08,
+   "lag_credit_gw": 0.67,
+   "reuse_gw": -0.05,
+   "total_gw": 3.7
+  }
+ ],
+ "gap_model_cases": {
+  "ws13": {
+   "nonai_base": [
+    [
+     1.437,
+     1.042,
+     1.967
+    ],
+    [
+     1.437,
+     1.042,
+     1.967
+    ],
+    [
+     1.437,
+     1.042,
+     1.967
+    ],
+    [
+     1.437,
+     1.042,
+     1.967
+    ],
+    [
+     1.437,
+     1.042,
+     1.967
+    ]
+   ],
+   "k_agentic": [
+    [
+     0.0188,
+     0.0117,
+     0.0288
+    ],
+    [
+     0.0199,
+     0.0121,
+     0.0312
+    ],
+    [
+     0.0208,
+     0.0126,
+     0.0329
+    ],
+    [
+     0.0217,
+     0.013,
+     0.0345
+    ],
+    [
+     0.0217,
+     0.013,
+     0.0345
+    ]
+   ],
+   "lag_months": [
+    [
+     3.32,
+     2.68,
+     4.02
+    ],
+    [
+     3.65,
+     2.98,
+     4.38
+    ],
+    [
+     3.65,
+     2.98,
+     4.38
+    ],
+    [
+     3.65,
+     2.98,
+     4.38
+    ],
+    [
+     3.65,
+     2.98,
+     4.38
+    ]
+   ],
+   "reuse": [
+    [
+     1.27,
+     1.125,
+     1.426
+    ],
+    [
+     1.424,
+     1.218,
+     1.641
+    ],
+    [
+     1.553,
+     1.209,
+     1.933
+    ],
+    [
+     2.018,
+     1.553,
+     2.526
+    ],
+    [
+     2.152,
+     1.647,
+     2.696
+    ]
+   ],
+   "basis": "AI share = clip((1 - base / total) / (1 + k), 0.7, 0.98) per draw; centered lag credit; reuse added"
+  },
+  "jll_mix": {
+   "ai_share": [
+    [
+     0.816,
+     0.778,
+     0.852
+    ],
+    [
+     0.835,
+     0.801,
+     0.866
+    ],
+    [
+     0.847,
+     0.816,
+     0.876
+    ],
+    [
+     0.85,
+     0.82,
+     0.878
+    ],
+    [
+     0.852,
+     0.823,
+     0.881
+    ]
+   ],
+   "basis": "cross-check lens as a share (v4.4 form), WS13 lag and reuse"
+  },
+  "lbnl_cpu_flat": {
+   "nonai_base": [
+    [
+     0.788,
+     0.708,
+     0.884
+    ],
+    [
+     0.788,
+     0.708,
+     0.884
+    ],
+    [
+     0.788,
+     0.708,
+     0.884
+    ],
+    [
+     0.788,
+     0.708,
+     0.884
+    ],
+    [
+     0.788,
+     0.708,
+     0.884
+    ]
+   ],
+   "k_agentic": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "basis": "LBNL reference path, no agentic CPU fleets: upper bound on the AI share"
+  },
+  "nonai_at_2018_2024_pace": {
+   "nonai_base": [
+    [
+     1.959,
+     1.567,
+     2.448
+    ],
+    [
+     1.959,
+     1.567,
+     2.448
+    ],
+    [
+     1.959,
+     1.567,
+     2.448
+    ],
+    [
+     1.959,
+     1.567,
+     2.448
+    ],
+    [
+     1.959,
+     1.567,
+     2.448
+    ]
+   ],
+   "basis": "non-AI new power at LBNL's 2018-2024 pace (cloud boom), WS13 k, lag and reuse"
+  }
+ }
+}
