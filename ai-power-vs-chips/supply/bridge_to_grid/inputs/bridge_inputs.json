@@ -1,0 +1,1037 @@
+{
+  "_about": "WS16 (2026-12-12): on-site power that turns to backup when the grid arrives (bridge-to-grid double count) and on-site derates. Two questions for the gap model's on-site line (btm_np nameplate / ob): (1) how much facility load does one GW of on-site nameplate carry at design peak (ob, nameplate / facility peak load at the site), by technology, after redundancy, hot-day and altitude derates, part-load margin and plant auxiliaries; (2) how much of the on-site load is a bridge that a grid hookup (or a permanent on-site plant) replaces later, so the later hookup is counted as new power although the site's load does not grow. Ranges are triangles [lo, mode, hi] unless noted. Labels: F = fact from a primary source, Fs = fact from a secondary source (press, analyst research, aggregators), E = our estimate, I = inference.",
+  "draws": 200000,
+  "seed": 20261216,
+  "years": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "model_btm_np": {
+    "p50_p10_p90": [
+      [
+        3.75,
+        2.8,
+        5.0
+      ],
+      [
+        12,
+        7,
+        18
+      ],
+      [
+        21,
+        12,
+        32
+      ],
+      [
+        26,
+        14,
+        40
+      ],
+      [
+        30,
+        15,
+        46
+      ]
+    ],
+    "ob_v4_6": [
+      1.5,
+      1.35,
+      1.65
+    ],
+    "source": "model/gap_model_v4.py BASE btm_np (new US AI on-site nameplate per year, GW) and the ob draw (nameplate / facility load)",
+    "ob_v4_6_basis": "WS7 anchors computed facility load as IT x 1.2: Vantage Frontier 2.3 / (1.4 x 1.2) = 1.37 and 2.58 / 1.68 = 1.54; Meta Socrates 306 / 200 = 1.53 (E, WS7). Since model v4.6 (WS15) the unit is facility load at design peak, so ob must be nameplate / facility peak load at the site."
+  },
+  "technologies": {
+    "_note": "ob = (1 + spare) / (hot-day derate x altitude derate x part-load margin x (1 - plant auxiliaries)). spare = extra units for N+1 / N+1+1 and maintenance as a share of the units needed; hot-day derate = output at the design hot day (about 100-105 F for Texas sites) over ISO output; part-load margin = share of available output the plant is planned to carry (headroom for AI load swings and unit trips); auxiliaries = gas compression, cooling and controls.",
+    "hs_recips": {
+      "name": "High-speed gas engines, up to ~5 MW (Jenbacher J620/J624, Caterpillar G3520, ERock RockBlock, Cummins)",
+      "spare": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "hot_day": [
+        0.95,
+        0.98,
+        1.0
+      ],
+      "altitude": [
+        0.96,
+        0.99,
+        1.0
+      ],
+      "part_load": [
+        0.84,
+        0.9,
+        0.96
+      ],
+      "aux": [
+        0.01,
+        0.02,
+        0.03
+      ],
+      "label": "Fs, E",
+      "anchors": [
+        "Fs: SemiAnalysis (onsite gas deep dive): VoltaGrid powers a 1.4 GW IT campus in Shackelford County TX with 2.3 GW of Jenbacher systems (64% over IT); peak-PUE over-provisioning 1.4-1.5x (cooling) plus 10-17% for redundancy, so 2.3 GW / facility peak = 1.10-1.17. Full air permit 2,582 MW: 1.23-1.32.",
+        "Fs: SemiAnalysis example 1: 200 MW all-in demand on 26 x 11 MW engines (286 MW): 23 run at ~80% load, one trip raises the rest to ~82%, 3 spares = 1.43.",
+        "F: INNIO: J620 output derate set per project above 500 m or 30 C intake; J624 two-stage turbocharging keeps full output at high ambient and elevation (vendor claim). Fs: Wartsila: at 45 C engine efficiency falls ~4% vs >11% for gas turbines.",
+        "Fs: SemiAnalysis: RICEs handle high ambient temperatures better than turbines and suffer less de-rating in hot climates; VoltaGrid pairs RICE fleets with synchronous condensers for AI load swings."
+      ]
+    },
+    "ms_recips": {
+      "name": "Medium-speed gas engines, 10-20 MW (Wartsila 34SG/50SG, Bergen, Everllence 51/60G)",
+      "spare": [
+        0.06,
+        0.12,
+        0.2
+      ],
+      "hot_day": [
+        0.95,
+        0.98,
+        1.0
+      ],
+      "altitude": [
+        0.96,
+        0.99,
+        1.0
+      ],
+      "part_load": [
+        0.8,
+        0.88,
+        0.95
+      ],
+      "aux": [
+        0.015,
+        0.025,
+        0.04
+      ],
+      "label": "Fs, E",
+      "anchors": [
+        "Fs: SemiAnalysis example 1 (11 MW engines): nameplate / all-in demand 1.43.",
+        "Fs: SemiAnalysis: Nexus Datacenter air permit for 30 x Everllence 18V51/60G (20.4 MW each, 613 MW) plus 152 MW of diesel backup."
+      ]
+    },
+    "aeros": {
+      "name": "Aeroderivative turbines, 30-50 MW (GE Vernova LM2500XPRESS, LM6000, TM2500)",
+      "spare": [
+        0.12,
+        0.2,
+        0.32
+      ],
+      "hot_day": [
+        0.8,
+        0.87,
+        0.94
+      ],
+      "altitude": [
+        0.92,
+        0.96,
+        1.0
+      ],
+      "part_load": [
+        0.9,
+        0.94,
+        0.97
+      ],
+      "aux": [
+        0.01,
+        0.02,
+        0.03
+      ],
+      "label": "Fs, E",
+      "anchors": [
+        "Fs: SemiAnalysis example 2: 200 MW all-in demand on 9 x 30 MW aeros (270 MW): 7 run at ~95%, the 8th starts on a trip, the 9th is in maintenance = 1.35 at ISO; in hot climates (American Southwest) derating needs 10-11 aeros for N+1+1 = 1.5-1.65.",
+        "Fs: rule of thumb ~0.4% output loss per F above 59 F (ISO); aeros lose more than frames (about 8% at 80 F for pressure ratio ~30 vs ~3% for older frames); inlet fogging or chilling recovers part (Power Engineering, Wartsila).",
+        "Fs: turbine output falls ~3.5% per 1,000 ft of elevation (E for the size; sites: Abilene ~520 m, Shackelford ~430 m, Armstrong County TX ~1,000 m, Santa Teresa NM ~1,250 m, Cheyenne WY ~1,850 m)."
+      ]
+    },
+    "igts": {
+      "name": "Industrial gas turbines, 5-50 MW (Solar Titan 130/250/350, Siemens SGT-400/800)",
+      "spare": [
+        0.12,
+        0.22,
+        0.35
+      ],
+      "hot_day": [
+        0.82,
+        0.89,
+        0.95
+      ],
+      "altitude": [
+        0.93,
+        0.97,
+        1.0
+      ],
+      "part_load": [
+        0.88,
+        0.93,
+        0.97
+      ],
+      "aux": [
+        0.015,
+        0.025,
+        0.035
+      ],
+      "label": "Fs, E",
+      "anchors": [
+        "Fs: SemiAnalysis example 3, Meta and Williams Socrates South (Ohio): 3 x Titan 250, 9 x Titan 130, 3 x SGT-400 and 15 x Caterpillar 3520 fast-start engines, 306 MW inside the fence (260 MW turbines, 46 MW engines) to deliver 200 MW (N+1+1) = 1.53 in a cool climate."
+      ]
+    },
+    "fuel_cells": {
+      "name": "Solid-oxide fuel cells (Bloom Energy Server)",
+      "spare": [
+        0.02,
+        0.06,
+        0.12
+      ],
+      "hot_day": [
+        0.97,
+        0.99,
+        1.0
+      ],
+      "altitude": [
+        0.97,
+        1.0,
+        1.0
+      ],
+      "part_load": [
+        0.88,
+        0.94,
+        1.0
+      ],
+      "aux": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "label": "F, Fs, E",
+      "anchors": [
+        "F: Bloom datasheets: rated at ISO (15 C, 0 m) and average project-life performance; operating range -20 C to 45 C; altitude below 2,000 m.",
+        "Fs: SemiAnalysis: Bloom claims its systems need no extra equipment for load swings; Bloom does not publish ramp rates."
+      ]
+    },
+    "heavy_duty": {
+      "name": "Heavy-duty frames and combined cycle (GE 7HA, Mitsubishi J-class, Doosan, Siemens SGT-800 blocks)",
+      "spare": [
+        0.15,
+        0.35,
+        0.65
+      ],
+      "hot_day": [
+        0.86,
+        0.91,
+        0.95
+      ],
+      "altitude": [
+        0.94,
+        0.98,
+        1.0
+      ],
+      "part_load": [
+        0.9,
+        0.95,
+        0.98
+      ],
+      "aux": [
+        0.02,
+        0.03,
+        0.045
+      ],
+      "label": "Fs, E",
+      "anchors": [
+        "Fs: SemiAnalysis: with large heavy-duty turbines, redundancy might be two power plants, if not more; options are smaller turbines or engines as backup, a 2-4 h battery, or a grid connection for backup.",
+        "Fs: Chevron / Microsoft Project Kilby (Reeves County TX, 2.67 GW): two large GE Vernova turbines for most of the power, Solar Turbines units for the rest; 20-year PPA (June 2026), first power by 2028; will not draw from the Texas grid."
+      ]
+    }
+  },
+  "mix_check": {
+    "_note": "Fleet-level cross-check [I]: SemiAnalysis expected ~3 GW of US data-center IT behind the meter by end-2026 (Sep 2026); Cleanview counted 4.9 GW of data-center BTM gas operating (MIT Technology Review, 2026-11-24). 4.9 / 3.0 = 1.63 nameplate per IT MW; at a BTM peak PUE of 1.33-1.45 that is 1.13-1.23 nameplate per facility MW. Different sources and dates; hybrid sites (grid plus on-site) inflate the IT count, so this reads low.",
+    "nameplate_per_it": 1.63,
+    "btm_peak_pue": [
+      1.33,
+      1.38,
+      1.45
+    ],
+    "label": "Fs, I"
+  },
+  "frames_energized_gw_p50": {
+    "2026": 0.19,
+    "2027": 1.29,
+    "2028": 5.22,
+    "source": "supply/turbines/out/turbines_balance.json heavy_duty_btm (WS7)"
+  },
+  "bridge": {
+    "_note": "For each block of on-site nameplate: b = probability it is a bridge (the site expects a grid hookup, or a permanent on-site plant, to take over its load before the end of the contract); lag = years from on-site power-on to the switch, lognormal [p10, p50, p90]; k = share of a switched bridge whose equipment stays on site (backup, peaking, or a grid resource) or leaves the AI market. When a bridge switches, the new grid hookup (WS11) or the new permanent plant (WS7) is counted again as new power although the site's load does not grow: double count = switched load x k. Equipment that moves to a new AI site (share 1 - k) powers new load that no maker delivery counts, which offsets.",
+    "evidence": [
+      "Fs: SemiAnalysis (US grid constraints, 2026): most BTM sites are not planned to be islanded forever; they are bridges while the interconnection queue clears. Where BTM is a short bridge (about two years or less), operators spec gensets at the first build because grid energization and the backup role that follows are close at hand. Requested BTM in-service dates cluster around 2027-28; grid timelines routinely slip toward 2030.",
+      "Fs: SemiAnalysis (onsite gas deep dive): a datacenter can run on local generation, then convert that equipment to backup power once grid service arrives; in Memphis and Abilene, once a grid connection is secured the turbines act as backup; developers provide bridge power with aeros/RICE, then shift them to backup once a large CCGT runs. Meta's Ohio campus is designed never to connect to the PJM grid.",
+      "F: Utility Dive (2026): PUCT approved El Paso Electric's 366 MW McCloud plant (813 modular gas generators, Meta pays all costs): islanded from 2027 for a bridge period of up to five years while EPE builds transmission, then connected to EPE's grid; Meta's campus will reach ~1 GW at peak.",
+      "F: Utility Dive (Sept 2025): Conduit Power bridge power for Prometheus Hyperscale at ENGIE sites in Texas (up to 300 MW each), five-year initial term; once the sites connect to the grid, the gas engines could remain as backup or move to other sites. Hyperscalers prefer hybrid or co-located power to full islands.",
+      "Fs: AEP Ohio fuel cells for AWS and Cologix (PUCO approval May 2025): a stopgap while the grid grows; AEP expects 7-10 years before transmission meets the full demand; AWS 6-year and Cologix 15-year contracts; the customers stay limited to their existing grid contract capacity.",
+      "Fs: Enchanted Rock bridge-to-grid service: after the grid connects, the units stay as backup and as peaking capacity for the utility for the life of the data center (iMasons, Latitude Media). ERock's Anthropic order: 470 MW (revenue 2027-2028).",
+      "Fs: xAI Memphis (Colossus 1): about half of the temporary turbines came off when MLGW's 150 MW substation ran (May 2025); the rest were to come off after a second substation. Colossus 1's first bridge used 34 VoltaGrid truck-mounted engine systems (SemiAnalysis). Southaven (Colossus 2): MDEQ agreed order (July 2026) removes all 69 temporary mobile turbines from August 2026 to July 2027 while a permanent 1.2 GW plant is built.",
+      "Fs: Crusoe Abilene: grid-connected to ERCOT with on-site gas (10 turbines, 360 MW); two load co-location agreements (265.5 + 260 MW) for a ~1 GW IT campus and a TCEQ filing for up to 933 MW (SemiAnalysis); Cleanview infers the turbines turn to backup when the full grid connection scales up.",
+      "Fs: EPA NSPS KKKKa (January 2026): a subcategory for stationary temporary combustion turbines up to 850 MMBtu/h; a temporary turbine cannot be replaced by another temporary turbine to keep temporary status beyond 24 months. A portable engine that stays more than 12 months at one site becomes stationary. EPA guidance of 27 July 2026 widens islanded generation for data centers.",
+      "F: PJM Board (16 Jan 2026): new large loads (50 MW+) that do not bring their own generation by 1 June 2027 are curtailed before pre-emergency load management in capacity shortages; an Expedited Interconnection Track for bring-your-own generation by August 2026. On-site plants keep value as backup after a grid hookup.",
+      "F: Texas SB 6: large loads disclose on-site backup generation able to serve at least 50% of on-site demand; ERCOT may direct them to deploy it or curtail in emergencies. PUCT adopted the large-load interconnection rule (16 TAC 25.194) in September 2026 (Fs, Utility Dive).",
+      "F: ERCOT Batch Zero (PGRR 145, approved by the PUCT 18 June 2026): withdrawal-limited private use networks (WLPUN) and provisional controllable load resources (PCLR, the bridge-to-firm path); study results due 9 April 2027, final plan fall 2027, so new transmission for these loads lands mostly in 2029-2031 (I).",
+      "Fs: grid wait times for new data-center service 36 months at best (Pittsburgh, Chicago, Houston, Dallas) to 84 months (Columbus); 3-4 years in PJM and ERCOT load zones (Carbon Direct); bridge power planned for 12 months often runs 24-36 months or more.",
+      "Fs: Solaris Energy Infrastructure: data-center contracts of 10-15 years (weighted tenor 11 years; one rental runs 10 years or until a PPA), so rental fleets are not short bridges in practice.",
+      "F: PJM 2026 load forecast, Table B-9b: zero large-load adjustments in the Penelec zone (Homer City) through 2036, so the Homer City campus is not also in WS11's PJM lens."
+    ],
+    "lag_aggregate": [
+      2.0,
+      3.5,
+      6.0
+    ],
+    "k_aggregate": [
+      0.45,
+      0.65,
+      0.85
+    ],
+    "cohort_2025_base": {
+      "_note": "On-site nameplate running at end-2025 (WS7: ~1.2-1.5 GW). Only the parts with a known switch count here.",
+      "rows": [
+        {
+          "name": "xAI Southaven temporary mobile turbines (to a permanent 1.2 GW plant)",
+          "np": [
+            0.3,
+            0.45,
+            0.6
+          ],
+          "ob": [
+            1.3,
+            1.5,
+            1.8
+          ],
+          "b": 1.0,
+          "lag": [
+            1.2,
+            1.7,
+            2.2
+          ],
+          "k": [
+            0.1,
+            0.3,
+            0.5
+          ],
+          "label": "Fs, E",
+          "note": "Removed Aug 2026 - Jul 2027 under the MDEQ order; the permanent plant is new nameplate in WS7 (2027-2028). Rental units likely redeploy (k low)."
+        },
+        {
+          "name": "Crusoe Abilene first 360 MW (turbines to backup as the grid scales)",
+          "np": [
+            0.3,
+            0.36,
+            0.36
+          ],
+          "ob": [
+            1.15,
+            1.29,
+            1.5
+          ],
+          "b": [
+            0.4,
+            0.7,
+            0.9
+          ],
+          "lag": [
+            1.0,
+            2.0,
+            3.5
+          ],
+          "k": [
+            0.7,
+            0.9,
+            1.0
+          ],
+          "label": "Fs, I"
+        },
+        {
+          "name": "Other 2025 sites (Bloom prime power, VoltaGrid and others)",
+          "np": [
+            0.3,
+            0.5,
+            0.7
+          ],
+          "ob": [
+            1.15,
+            1.3,
+            1.5
+          ],
+          "b": [
+            0.2,
+            0.35,
+            0.5
+          ],
+          "lag": [
+            2.0,
+            4.0,
+            7.0
+          ],
+          "k": [
+            0.5,
+            0.7,
+            0.9
+          ],
+          "label": "E"
+        }
+      ]
+    },
+    "cohort_2026": {
+      "_note": "2026 adds (model btm_np 3.75 GW): shares of nameplate [E] from named 2026 projects.",
+      "rows": [
+        {
+          "name": "xAI Southaven temporary fleet growth (to the permanent plant)",
+          "share": [
+            0.1,
+            0.15,
+            0.22
+          ],
+          "b": 1.0,
+          "lag": [
+            0.6,
+            1.0,
+            1.5
+          ],
+          "k": [
+            0.1,
+            0.3,
+            0.5
+          ],
+          "label": "Fs, E"
+        },
+        {
+          "name": "Vantage Frontier first phases (VoltaGrid; island, no grid plan)",
+          "share": [
+            0.06,
+            0.12,
+            0.18
+          ],
+          "b": [
+            0.0,
+            0.1,
+            0.25
+          ],
+          "lag": [
+            3.0,
+            5.0,
+            8.0
+          ],
+          "k": [
+            0.5,
+            0.7,
+            0.9
+          ],
+          "label": "Fs, E"
+        },
+        {
+          "name": "Meta and Williams Socrates North and South (never to connect to PJM)",
+          "share": [
+            0.1,
+            0.15,
+            0.18
+          ],
+          "b": [
+            0.0,
+            0.05,
+            0.15
+          ],
+          "lag": [
+            3.0,
+            5.0,
+            8.0
+          ],
+          "k": [
+            0.6,
+            0.8,
+            0.95
+          ],
+          "label": "Fs, E"
+        },
+        {
+          "name": "Crusoe Abilene and other hybrid ERCOT sites",
+          "share": [
+            0.05,
+            0.1,
+            0.15
+          ],
+          "b": [
+            0.4,
+            0.65,
+            0.85
+          ],
+          "lag": [
+            1.0,
+            2.0,
+            3.5
+          ],
+          "k": [
+            0.7,
+            0.85,
+            1.0
+          ],
+          "label": "Fs, I"
+        },
+        {
+          "name": "Fuel cells (AEP Ohio for AWS and Cologix, Oracle, Equinix, others)",
+          "share": [
+            0.15,
+            0.22,
+            0.28
+          ],
+          "b": [
+            0.2,
+            0.4,
+            0.6
+          ],
+          "lag": [
+            4.0,
+            6.5,
+            10.0
+          ],
+          "k": [
+            0.7,
+            0.85,
+            1.0
+          ],
+          "label": "Fs, E"
+        },
+        {
+          "name": "Long tail (rental, EaaS and developer bridges)",
+          "share": "rest",
+          "b": [
+            0.45,
+            0.6,
+            0.75
+          ],
+          "lag": [
+            2.0,
+            3.5,
+            6.0
+          ],
+          "k": [
+            0.45,
+            0.6,
+            0.8
+          ],
+          "label": "Fs, E"
+        }
+      ]
+    },
+    "cohort_2027_2028": {
+      "_note": "WS7 named rows (project lens, nameplate p50 GW energized in 2027 / 2028) and heavy-duty frames, with role, b, lag and k [E from the evidence above]; their shares of each year's named total scale the model's btm_np.",
+      "rows": [
+        {
+          "name": "Vantage Frontier (VoltaGrid 2.3-2.58 GW, island)",
+          "np27": 1.4,
+          "np28": 0.3,
+          "tech": "hs_recips",
+          "b": [
+            0.0,
+            0.1,
+            0.25
+          ],
+          "lag": [
+            3.0,
+            5.0,
+            8.0
+          ],
+          "k": [
+            0.5,
+            0.7,
+            0.9
+          ]
+        },
+        {
+          "name": "Project Jupiter NM (Bloom 2.45 GW, island microgrid)",
+          "np27": 0.8,
+          "np28": 1.4,
+          "tech": "fuel_cells",
+          "b": [
+            0.05,
+            0.2,
+            0.4
+          ],
+          "lag": [
+            3.0,
+            5.0,
+            8.0
+          ],
+          "k": [
+            0.7,
+            0.85,
+            1.0
+          ]
+        },
+        {
+          "name": "Crusoe Abilene expansion (LM2500, 933 MW permit; hybrid)",
+          "np27": 0.5,
+          "np28": 0.2,
+          "tech": "aeros",
+          "b": [
+            0.4,
+            0.65,
+            0.85
+          ],
+          "lag": [
+            1.0,
+            2.0,
+            3.5
+          ],
+          "k": [
+            0.7,
+            0.85,
+            1.0
+          ]
+        },
+        {
+          "name": "Crusoe / Bergen (438 MW firm + 310 MW LOI)",
+          "np27": 0.35,
+          "np28": 0.2,
+          "tech": "ms_recips",
+          "b": [
+            0.3,
+            0.5,
+            0.7
+          ],
+          "lag": [
+            2.0,
+            3.5,
+            6.0
+          ],
+          "k": [
+            0.45,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "name": "E-Finity / Bergen (400 MW)",
+          "np27": 0.3,
+          "np28": 0.1,
+          "tech": "ms_recips",
+          "b": [
+            0.3,
+            0.5,
+            0.7
+          ],
+          "lag": [
+            2.0,
+            3.5,
+            6.0
+          ],
+          "k": [
+            0.45,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "name": "Liberty / PowerBridge West Texas (Bergen 500 MW)",
+          "np27": 0.15,
+          "np28": 0.4,
+          "tech": "ms_recips",
+          "b": [
+            0.4,
+            0.6,
+            0.8
+          ],
+          "lag": [
+            2.0,
+            3.5,
+            6.0
+          ],
+          "k": [
+            0.45,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "name": "Meta El Paso (EPE McCloud 366 MW; bridge up to five years, then on EPE's grid)",
+          "np27": 0.3,
+          "np28": 0.05,
+          "tech": "hs_recips",
+          "b": [
+            0.85,
+            0.95,
+            1.0
+          ],
+          "lag": [
+            3.0,
+            4.5,
+            6.0
+          ],
+          "k": [
+            0.9,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Anthropic (ERock 470 MW bridge-to-grid; >1.5 GW Texas flagship off-grid)",
+          "np27": 0.75,
+          "np28": 1.0,
+          "tech": "hs_recips",
+          "b": [
+            0.2,
+            0.35,
+            0.5
+          ],
+          "lag": [
+            2.0,
+            3.5,
+            6.0
+          ],
+          "k": [
+            0.75,
+            0.9,
+            1.0
+          ]
+        },
+        {
+          "name": "Microsoft other BTM (Crusoe leases and others)",
+          "np27": 0.4,
+          "np28": 1.0,
+          "tech": "aeros",
+          "b": [
+            0.3,
+            0.5,
+            0.7
+          ],
+          "lag": [
+            2.0,
+            3.5,
+            6.0
+          ],
+          "k": [
+            0.5,
+            0.7,
+            0.9
+          ]
+        },
+        {
+          "name": "Google / Crusoe Goodnight (20 x LM6000, buildings 5-6 islanded) and Google Wyoming Bloom",
+          "np27": 0.7,
+          "np28": 0.8,
+          "tech": "aeros",
+          "b": [
+            0.05,
+            0.2,
+            0.4
+          ],
+          "lag": [
+            3.0,
+            5.0,
+            8.0
+          ],
+          "k": [
+            0.5,
+            0.7,
+            0.9
+          ]
+        },
+        {
+          "name": "xAI Mississippi permanent plant and new campuses",
+          "np27": 0.8,
+          "np28": 1.0,
+          "tech": "igts",
+          "b": [
+            0.0,
+            0.1,
+            0.25
+          ],
+          "lag": [
+            3.0,
+            5.0,
+            8.0
+          ],
+          "k": [
+            0.5,
+            0.7,
+            0.9
+          ]
+        },
+        {
+          "name": "Meta and Williams (Socrates follow-ons, Aquila Utah)",
+          "np27": 0.6,
+          "np28": 0.6,
+          "tech": "igts",
+          "b": [
+            0.0,
+            0.1,
+            0.25
+          ],
+          "lag": [
+            3.0,
+            5.0,
+            8.0
+          ],
+          "k": [
+            0.6,
+            0.8,
+            0.95
+          ]
+        },
+        {
+          "name": "Joule Utah (Caterpillar G3520K)",
+          "np27": 0.4,
+          "np28": 0.8,
+          "tech": "hs_recips",
+          "b": [
+            0.1,
+            0.3,
+            0.5
+          ],
+          "lag": [
+            2.5,
+            4.0,
+            7.0
+          ],
+          "k": [
+            0.5,
+            0.7,
+            0.9
+          ]
+        },
+        {
+          "name": "AIP Monarch WV (Caterpillar 2 GW; microgrid district)",
+          "np27": 0.3,
+          "np28": 0.7,
+          "tech": "hs_recips",
+          "b": [
+            0.0,
+            0.15,
+            0.3
+          ],
+          "lag": [
+            3.0,
+            5.0,
+            8.0
+          ],
+          "k": [
+            0.5,
+            0.7,
+            0.9
+          ]
+        },
+        {
+          "name": "Wartsila US data-center plants (BTM part)",
+          "np27": 0.8,
+          "np28": 0.9,
+          "tech": "ms_recips",
+          "b": [
+            0.3,
+            0.5,
+            0.7
+          ],
+          "lag": [
+            2.0,
+            3.5,
+            6.0
+          ],
+          "k": [
+            0.5,
+            0.7,
+            0.9
+          ]
+        },
+        {
+          "name": "Nexus Hubbard TX (~750 MW of engines, diesel backup)",
+          "np27": 0.3,
+          "np28": 0.4,
+          "tech": "ms_recips",
+          "b": [
+            0.1,
+            0.3,
+            0.5
+          ],
+          "lag": [
+            2.5,
+            4.0,
+            7.0
+          ],
+          "k": [
+            0.5,
+            0.7,
+            0.9
+          ]
+        },
+        {
+          "name": "Bloom sites outside Jupiter (Oracle, AEP, Nebius, Equinix)",
+          "np27": 1.1,
+          "np28": 1.1,
+          "tech": "fuel_cells",
+          "b": [
+            0.2,
+            0.4,
+            0.6
+          ],
+          "lag": [
+            4.0,
+            6.5,
+            10.0
+          ],
+          "k": [
+            0.7,
+            0.85,
+            1.0
+          ]
+        },
+        {
+          "name": "Fermi America, Pacifico, Dynamis, Crusoe Wyoming and other named sites",
+          "np27": 0.6,
+          "np28": 1.2,
+          "tech": "mixed",
+          "b": [
+            0.1,
+            0.25,
+            0.4
+          ],
+          "lag": [
+            3.0,
+            5.0,
+            8.0
+          ],
+          "k": [
+            0.5,
+            0.7,
+            0.9
+          ]
+        },
+        {
+          "name": "Long tail (22 makers with multi-hundred-MW data-center orders)",
+          "np27": 1.5,
+          "np28": 5.0,
+          "tech": "mixed",
+          "b": [
+            0.45,
+            0.6,
+            0.75
+          ],
+          "lag": [
+            2.0,
+            3.5,
+            6.0
+          ],
+          "k": [
+            0.45,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "name": "Heavy-duty: Chevron / Microsoft Kilby (2.67 GW, 20-year PPA, no grid draw)",
+          "np27": 0.3,
+          "np28": 1.5,
+          "tech": "heavy_duty",
+          "b": [
+            0.0,
+            0.05,
+            0.15
+          ],
+          "lag": [
+            4.0,
+            6.0,
+            10.0
+          ],
+          "k": [
+            0.6,
+            0.8,
+            0.95
+          ]
+        },
+        {
+          "name": "Heavy-duty: Homer City PA (7 x 7HA.02; plant also on the PJM grid)",
+          "np27": 0.0,
+          "np28": 1.5,
+          "tech": "heavy_duty",
+          "b": [
+            0.0,
+            0.15,
+            0.35
+          ],
+          "lag": [
+            3.0,
+            5.0,
+            8.0
+          ],
+          "k": [
+            0.6,
+            0.8,
+            0.95
+          ]
+        },
+        {
+          "name": "Heavy-duty: xAI Southaven Doosan, Google Wyoming J-class, others",
+          "np27": 0.8,
+          "np28": 2.0,
+          "tech": "heavy_duty",
+          "b": [
+            0.0,
+            0.1,
+            0.25
+          ],
+          "lag": [
+            3.0,
+            5.0,
+            8.0
+          ],
+          "k": [
+            0.6,
+            0.8,
+            0.95
+          ]
+        }
+      ]
+    },
+    "cohort_2029_2030": {
+      "b": [
+        0.35,
+        0.5,
+        0.65
+      ],
+      "lag": [
+        2.0,
+        3.5,
+        6.0
+      ],
+      "k": [
+        0.45,
+        0.65,
+        0.85
+      ],
+      "label": "E",
+      "note": "No named list; SemiAnalysis expects BTM to power over half of new US data centers from 2028, mostly as bridges, with more permanent frames."
+    }
+  },
+  "cases": {
+    "bridge_fast": {
+      "lag_scale": 0.6,
+      "b_add": 0.15,
+      "note": "Grid hookups arrive about 40% sooner and more sites are bridges (PJM and ERCOT upgrades on time)."
+    },
+    "bridge_slow": {
+      "lag_scale": 1.5,
+      "b_add": -0.1,
+      "note": "Grid hookups slip (ERCOT Batch Zero pause, PJM queue): bridges run longer, more become permanent."
+    },
+    "all_bridges_move": {
+      "k": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "All switched bridge equipment moves to new AI sites: no double count."
+    },
+    "most_bridges": {
+      "b_add": 0.2,
+      "note": "SemiAnalysis framing: most BTM sites are bridges while the interconnection queue clears; bridge share +0.2 on every row (about 0.5-0.55 of 2027-2028 nameplate), switch lags unchanged."
+    }
+  }
+}

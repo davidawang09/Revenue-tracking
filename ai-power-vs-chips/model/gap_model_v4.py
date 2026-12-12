@@ -1,4 +1,20 @@
-"""v4.6 (2026-12-12): WS15 checks the chip side's 1.9 x chip-TDP basis product by product
+"""v4.7 (2026-12-12): WS16 re-anchors the on-site line (supply/bridge_to_grid/build_bridge.py, bridge_balance.json).
+1) ob = on-site nameplate / facility peak load at the site, by technology: (1 + spares) / (hot-day derate x altitude
+derate x part-load margin x (1 - auxiliaries)), weighted by each year's energized mix (WS7 maker deliveries by class,
+lagged, plus heavy-duty frames): 1.39 / 1.40 / 1.44 / 1.45 / 1.45 p50 (2026-2030) vs a flat 1.5 (1.35-1.65) in v4.6,
+whose anchors used facility = IT x 1.2. Gas engines and fuel cells need less overbuild (1.25 and 1.18) than aeros,
+industrial turbines (1.58-1.59) and heavy frames (1.71), so on-site facility power rises ~0.2-0.5 GW a year.
+2) Bridge double count: a bridge site that later gets its grid hookup (WS11) or a permanent plant (WS7) is counted
+again as new power although its load does not grow. dc_t = base_dc_t + sum over earlier cohorts s of on-site load_s x
+phi(s, t), phi = bridge share x share switching in year t (lognormal lags, 2-6.5 years p50 by row) x k (share of the
+switched equipment that stays as backup or peaking or leaves the AI market; the rest moves to new AI sites and
+offsets). 0.07 / 0.27 / 0.26 / 0.48 / 1.08 GW p50; dc is subtracted from total power before the lag credit and the AI
+share. One Z["dc"] per run, correlated 0.4 with the 2028-2030 grid scores (when the grid comes faster, more bridges
+switch), drawn after every v4.6 draw, so v4.6 draws are unchanged; the case v4_6_onsite reproduces v4.6.
+New cases: v4_6_onsite, all_bridges_move (WS16 ob, no double count), bridge_fast, bridge_slow, most_bridges
+(SemiAnalysis's 'most BTM sites are bridges') and ob_frontier_like (fleet at 1.18 nameplate per facility MW).
+v4.6 results are kept in results/gap_results_v4_6.json; out["vs_v4_6"] holds the deltas.
+v4.6 (2026-12-12): WS15 checks the chip side's 1.9 x chip-TDP basis product by product
 (supply/facility_power/build_facility_power.py, facility_power_balance.json). Facility W per W of chip TDP = in-rack
 power per package (rack kW / packages) x IT outside the rack x design peak PUE, weighted by each year's US chip mix:
 1.91 / 1.88 / 1.88 p50 (2026-2028), so f = m / 1.9 = 1.007 / 0.991 / 0.989 (P10-P90 about +-6%). Two errors offset:
@@ -99,6 +115,13 @@ def two_piece(z, med, p10, p90):
 def two_piece_lin(z, med, p10, p90):
     return med + np.where(z < 0, z * (med - p10) / 1.2816, z * (p90 - med) / 1.2816)
 
+def two_piece0(z, q):
+    """two_piece for a (p50, p10, p90) triple that may be zero (v4.7 double count): 0 when p50 <= 0; p10 floored."""
+    med, p10, p90 = (float(v) for v in q)
+    if med <= 0:
+        return np.zeros(len(z))
+    return two_piece(z, med, max(p10, 0.02 * med), max(p90, med))
+
 def ar1(n_years, rho, n):
     z = np.empty((n, n_years))
     z[:, 0] = rng.standard_normal(n)
@@ -131,6 +154,13 @@ Z["fac"][:, 0] = rng.standard_normal(N)
 for _t in range(1, 5):
     _r = min(float(_rf[_t - 1]), 1.0)
     Z["fac"][:, _t] = _r * Z["fac"][:, _t - 1] + (math.sqrt(1 - _r * _r) * rng.standard_normal(N) if _r < 1.0 else 0.0)
+# v4.7 (WS16): on-site ob by year and the bridge double count (supply/bridge_to_grid/out/bridge_balance.json). One
+# Z["dc"] per run, drawn after every v4.6 draw (common random numbers), correlated 0.4 with the 2028-2030 grid scores.
+WS16 = json.load(open(os.path.join(HERE, "..", "supply", "bridge_to_grid", "out", "bridge_balance.json")))["gap_model_cases"]
+RHO_DC = 0.4
+_zp = Z["pow"][:, 2:5].mean(axis=1)
+_zp = (_zp - _zp.mean()) / _zp.std()
+Z["dc"] = RHO_DC * _zp + math.sqrt(1 - RHO_DC**2) * rng.standard_normal(N)
 CI = json.load(open(os.path.join(HERE, "results", "chip_inputs_v4.json")))
 G = CI["growth"]
 V3_CHIPS = dict(chip26=(28.0, 24.0, 32.5), chip27=(44.0, 37.0, 53.0),
@@ -174,6 +204,11 @@ BASE = dict(
     fac_us=[tuple(x) for x in WS15["fac_ws15"]["f_us"]],
     fac_global=[tuple(x) for x in WS15["fac_ws15"]["f_global"]],
     fac_const=None,                # a fixed f for all years (Epoch's bases)
+    # v4.7 (WS16): ob = on-site nameplate / facility peak load per year (p50, p10, p90), one Z["ob"] draw per run;
+    # ob_v46 = True keeps v4.6's flat 1.5 (1.35-1.65). dc = bridge double count (phi by cohort-year, base_dc); None = off
+    ob=[tuple(x) for x in WS16["ws16"]["ob"]],
+    ob_v46=False,
+    dc=WS16["ws16"],
 )
 
 def simulate(p):
@@ -203,12 +238,29 @@ def simulate(p):
             fu = fg = 1.0
         cu[:, t] = cg[:, t] * s * v * fu
         cgf[:, t] = cg[:, t] * fg
-    ob = np.clip(two_piece_lin(Z["ob"], 1.50, 1.35, 1.65), 1.25, 1.8)
+    if p.get("ob_v46"):
+        obs = [np.clip(two_piece_lin(Z["ob"], 1.50, 1.35, 1.65), 1.25, 1.8)] * 5
+    else:
+        # v4.7 (WS16): ob by year from the energized technology mix; one Z["ob"] draw per run for all years
+        obs = [np.clip(two_piece_lin(Z["ob"], *p["ob"][t]), 1.0, 2.0) for t in range(5)]
     grid = np.empty((N, 5)); btm = np.empty((N, 5)); tot = np.empty((N, 5)); pai = np.empty((N, 5))
+    dc = np.zeros((N, 5))
     for t in range(5):
         grid[:, t] = two_piece(Z["pow"][:, t], *p["grid"][t]) * p["power_mult"][t] * p["grid_mult"][t]
-        btm[:, t] = two_piece(Z["btm"][:, t], *p["btm_np"][t]) / ob * p["power_mult"][t]
-        tot[:, t] = grid[:, t] + btm[:, t]
+        btm[:, t] = two_piece(Z["btm"][:, t], *p["btm_np"][t]) / obs[t] * p["power_mult"][t]
+    if p.get("dc"):
+        # v4.7 (WS16): bridge double count = on-site load at end-2025 that switches (base_dc) + each earlier cohort's
+        # on-site load x phi(s, t); subtracted from the year's total before the lag credit and the AI share
+        D = p["dc"]
+        for t in range(5):
+            acc = two_piece0(Z["dc"], D["base_dc"][t])
+            for s in range(t):
+                key = f"{YEARS[s]}-{YEARS[t]}"
+                if key in D["phi"]:
+                    acc = acc + btm[:, s] * two_piece0(Z["dc"], D["phi"][key])
+            dc[:, t] = acc
+    for t in range(5):
+        tot[:, t] = grid[:, t] + btm[:, t] - dc[:, t]
     prev = np.full(N, 12.4)
     sh = np.empty((N, 5)); cr = np.empty((N, 5)); ru = np.empty((N, 5))
     for t in range(5):
@@ -233,7 +285,7 @@ def simulate(p):
         sh[:, t], cr[:, t], ru[:, t] = a, tsh - tot[:, t], r
         prev = tot[:, t]
     return dict(chip_global=cgf, chip_count=cg, chip_us=cu, grid=grid, btm=btm, total_on=tot, power_ai=pai, gap=cu - pai,
-                ai_share=sh, lag_credit=cr, reuse=ru)
+                ai_share=sh, lag_credit=cr, reuse=ru, dc=dc, ob=np.stack(obs, axis=1))
 
 def pct(x):
     return [round(float(v), 1) for v in np.percentile(x, [10, 50, 90])]
@@ -257,7 +309,9 @@ def summarize(r):
                          idle_chips_end=pct(np.maximum(cum[:, t], 0)), idle_power_end=pct(np.maximum(-cum[:, t], 0)),
                          p_idle_power_end=round(float((cum[:, t] < 0).mean()), 3),
                          ai_share=[round(float(v), 3) for v in np.percentile(r["ai_share"][:, t], [10, 50, 90])],
-                         lag_credit=pct(r["lag_credit"][:, t]), reuse=pct(r["reuse"][:, t])))
+                         lag_credit=pct(r["lag_credit"][:, t]), reuse=pct(r["reuse"][:, t]),
+                         dc=[round(float(v), 2) for v in np.percentile(r["dc"][:, t], [10, 50, 90])],
+                         ob=[round(float(v), 3) for v in np.percentile(r["ob"][:, t], [10, 50, 90])]))
     return rows
 
 def who_binds(r):
@@ -388,12 +442,23 @@ scen = {
     "epoch_flat": variant(fac_const=WS15["epoch_flat"]["f_const"]),
     "prov_deep": variant(prov=[tuple(x) for x in WS15["prov_deep"]["prov"]]),
     "prov_1": variant(prov=[tuple(x) for x in WS15["prov_1"]["prov"]]),
+    # 15) WS16 (supply/bridge_to_grid): v4.6's on-site line (flat ob 1.5, no double count; reproduces v4.6); WS16 ob with
+    #     no double count (every switched bridge's equipment moves to a new AI site); grid hookups ~40% sooner with more
+    #     bridges; hookups slip; SemiAnalysis's 'most BTM sites are bridges' (+0.2 bridge share); and the fleet at
+    #     Frontier-like overbuild (1.18 nameplate per facility MW, the fleet cross-check)
+    "v4_6_onsite": variant(ob_v46=True, dc=None),
+    "all_bridges_move": variant(dc=None),
+    "bridge_fast": variant(dc=WS16["bridge_fast"]),
+    "bridge_slow": variant(dc=WS16["bridge_slow"]),
+    "most_bridges": variant(dc=WS16["most_bridges"]),
+    "ob_frontier_like": variant(ob=[(1.18, 1.12, 1.25)] * 5),
 }
 WS13_CASES = ("v4_4_power_side", "ws13_share_only", "ws13_lag_only", "ws13_reuse_only", "jll_mix", "lbnl_cpu_flat",
               "nonai_at_2018_2024_pace", "lag_2m")
+WS16_CASES = ("v4_6_onsite", "all_bridges_move", "bridge_fast", "bridge_slow", "most_bridges", "ob_frontier_like")
 for name, p in scen.items():
     rows = summarize(simulate(p))
-    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ())
+    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") or name in WS16_CASES else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ()) + (("dc", "ob") if name in WS16_CASES else ())
     out["scenarios"][name] = [{k: r[k] for k in keys} for r in rows]
 
 # point checks against published numbers (deterministic, at model medians)
@@ -450,6 +515,30 @@ if os.path.exists(v45_path):
                                              for n, rows in v45["scenarios"].items()}
 out["checks"]["ws15_f_us_p50"] = [x[0] for x in WS15["fac_ws15"]["f_us"]]
 out["checks"]["ws15_f_global_p50"] = [x[0] for x in WS15["fac_ws15"]["f_global"]]
+out["checks"]["ws16_ob_p50"] = [x[0] for x in WS16["ws16"]["ob"]]
+out["checks"]["ws16_base_dc_p50"] = [x[0] for x in WS16["ws16"]["base_dc"]]
+out["checks"]["ws16_rho_dc_grid"] = RHO_DC
+v46_path = os.path.join(HERE, "results", "gap_results_v4_6.json")
+if os.path.exists(v46_path):
+    v46 = json.load(open(v46_path))
+    out["vs_v4_6"] = [{"year": a["year"], "btm_load_p50": [b6["btm_load"][1], a["btm_load"][1]],
+                       "total_on_p50": [b6["total_on"][1], a["total_on"][1]],
+                       "power_ai_p50": [b6["power_ai"][1], a["power_ai"][1]],
+                       "power_ai_p10_p90": [[b6["power_ai"][0], b6["power_ai"][2]], [a["power_ai"][0], a["power_ai"][2]]],
+                       "dc_p50": a["dc"][1], "ob_p50": a["ob"][1],
+                       "gap_p50": [b6["gap"][1], a["gap"][1]], "gap_p10_p90": [[b6["gap"][0], b6["gap"][2]], [a["gap"][0], a["gap"][2]]],
+                       "cum_gap_p50": [b6["cum_gap"][1], a["cum_gap"][1]], "p_chips_bind": [b6["p_chips_bind"], a["p_chips_bind"]],
+                       "energized_p50": [b6["energized"][1], a["energized"][1]],
+                       "idle_chips_end_p50": [b6["idle_chips_end"][1], a["idle_chips_end"][1]],
+                       "idle_power_end_p50": [b6["idle_power_end"][1], a["idle_power_end"][1]],
+                       "idle_power_end_p90": [b6["idle_power_end"][2], a["idle_power_end"][2]],
+                       "p_idle_power_end": [b6["p_idle_power_end"], a["p_idle_power_end"]]}
+                      for a, b6 in zip(out["base"], v46["base"])]
+    out["weighted_v4_6"] = v46.get("weighted")
+    out["idle_power_end_weighted_v4_6"] = v46.get("idle_power_end_weighted")
+    out["who_binds_v4_6"] = v46.get("who_binds", {}).get("weighted")
+    out["scenarios_v4_6_gap_p_2027_2028"] = {n: [[r["gap"][1], r["p_chips_bind"]] for r in rows[1:3]] + [rows[2]["cum_gap"][1]]
+                                             for n, rows in v46["scenarios"].items()}
 v44_path = os.path.join(HERE, "results", "gap_results_v4_4.json")
 if os.path.exists(v44_path):
     v44 = json.load(open(v44_path))
@@ -535,13 +624,22 @@ if "vs_v4_1" in out:
     print("v4.1 -> now:", "weighted", out["weighted_v4_1"], "->", out["weighted"])
     for r in out["vs_v4_1"]:
         print(" ", r)
+if "vs_v4_6" in out:
+    print("v4.6 -> v4.7:", "weighted", out["weighted_v4_6"], "->", out["weighted"])
+    for r in out["vs_v4_6"]:
+        print(" ", r)
+    print("who binds (weighted) v4.6:", out["who_binds_v4_6"])
+    print("who binds (weighted) v4.7:", out["who_binds"]["weighted"])
+    print("idle power end weighted v4.6 -> v4.7:", out["idle_power_end_weighted_v4_6"], "->", out["idle_power_end_weighted"])
+    for n in WS16_CASES:
+        print(f"  {n:<18}", [(r["year"], r["gap"][1], r["p_chips_bind"], r["btm_load"][1], r["dc"][1], r["cum_gap"][1]) for r in out["scenarios"][n]])
 if "vs_v4_5" in out:
-    print("v4.5 -> v4.6:", "weighted", out["weighted_v4_5"], "->", out["weighted"])
+    print("v4.5 -> now:", "weighted", out["weighted_v4_5"], "->", out["weighted"])
     for r in out["vs_v4_5"]:
         print(" ", r)
     print("who binds (weighted) v4.5:", out["who_binds_v4_5"])
-    print("who binds (weighted) v4.6:", out["who_binds"]["weighted"])
-    print("idle power end weighted v4.5 -> v4.6:", out["idle_power_end_weighted_v4_5"], "->", out["idle_power_end_weighted"])
+    print("who binds (weighted) now:", out["who_binds"]["weighted"])
+    print("idle power end weighted v4.5 -> now:", out["idle_power_end_weighted_v4_5"], "->", out["idle_power_end_weighted"])
 if "vs_v4_4" in out:
     print("v4.4 -> now:", "weighted", out["weighted_v4_4"], "->", out["weighted"])
     for r in out["vs_v4_4"]:
