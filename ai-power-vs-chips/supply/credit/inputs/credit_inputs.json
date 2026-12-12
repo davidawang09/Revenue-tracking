@@ -1,0 +1,191 @@
+{
+  "_about": "WS17 (2026-12-12): who carries idle chips (2026-2027) and idle power (2028-2030), for a credit reader. The gap model v4.7 gives how much is idle (cum gap = US chips minus power for AI, facility GW at design peak). This file gives what one idle facility GW-year costs, who holds it, who is the obligor under the contracts, and who pays last. Ranges are triangles [lo, mode, hi] unless noted. Labels: F = fact from a primary source we opened (filing, order, company or official release, central-bank paper); Fs = fact from a secondary source (press, analyst research, aggregators) as stated in its text; E = our estimate; I = inference.",
+  "draws": 200000,
+  "seed": 20261217,
+  "years": [2026, 2027, 2028, 2029, 2030],
+  "gap_model": {
+    "file": "model/results/gap_results_v4.json (model v4.7)",
+    "weights": {"base": 0.7, "power_at_gov_pace": 0.3},
+    "method": "Per scenario and year, cum gap = two-piece normal fitted to the model's P10 / P50 / P90 (it gives back the model's P(idle power) within 0.01, see checks). Years are joined by a Gaussian chain whose links come from the model's own quantiles: corr(cum[t-1], cum[t]) = (var cum[t] + var cum[t-1] - var gap[t]) / (2 sd sd). Each draw takes the base or the gov-pace scenario with the 70 / 30 weights.",
+    "beta_money": {"2027": 0.55, "2028": 0.8, "2029": 0.8, "2030": 0.8},
+    "beta_money_basis": "E. Correlation between the yearly cum-gap surprise and the buyer-money factor. Money sets US AI additions in 32-36% of 2027 runs and 84-87% of 2028 runs (who_binds), so a money shortfall drives most of the 2028 surprise: low money, few chips, more idle power."
+  },
+  "groups": ["ig4", "oracle", "neo", "labs", "other"],
+  "group_names": {
+    "ig4": "Microsoft, Alphabet, Amazon, Meta (IG, cash-rich)",
+    "oracle": "Oracle (BBB-)",
+    "neo": "Neoclouds and SpaceX/xAI (levered)",
+    "labs": "OpenAI and Anthropic direct, incl. their SPVs (equity-funded)",
+    "other": "Sovereign, enterprise, other"
+  },
+  "money_buyers_by_group": {
+    "ig4": ["Alphabet", "Amazon", "Microsoft", "Meta"],
+    "oracle": ["Oracle"],
+    "neo": ["Neoclouds", "SpaceX/xAI"],
+    "labs": ["Anthropic (direct)", "OpenAI (direct)"],
+    "other": ["Sovereign, enterprise, other"]
+  },
+  "copula": {
+    "cycle_rho": 0.5,
+    "year_rho": 0.6,
+    "lab_chain_weight": {"Oracle": 0.6, "OpenAI (direct)": 0.6, "Anthropic (direct)": 0.4, "Neoclouds": 0.3, "SpaceX/xAI": 0.0},
+    "basis": "cycle_rho and year_rho as in the money model (WS4c). Lab-chain factor (E): Oracle builds for OpenAI (RPO $664B, mostly OpenAI), CoreWeave and other neoclouds rent to OpenAI and Anthropic, so their capex moves with the labs' ability to pay. Weight = share of the buyer's idiosyncratic draw that is the common lab factor."
+  },
+  "idle_chips": {
+    "_note": "Idle chips = chips in the US with no power, above the normal install lag (the gap model's lag credit already takes out normal lag). Average idle stock in year t = (end t-1 + end t) / 2, end 2025 = 0. Value = blended IT price per facility GW (money model). Holders = buyers in proportion to their 2026 / 2027 purchases (money model funding split) x US weight x delay tilt.",
+    "funding_split_source": "supply/money/out/money_balance.json funding_split_of_gw (global facility GW of new accelerators bought, by funding group)",
+    "us_weight": {
+      "ig4": [1.0, 1.0, 1.0],
+      "oracle": [1.0, 1.15, 1.3],
+      "neo": [0.95, 1.1, 1.25],
+      "labs": [0.9, 1.05, 1.2],
+      "other": [0.2, 0.35, 0.5]
+    },
+    "us_weight_basis": "E. Relative US share of each group's chip buying, IG four = 1. WS12 puts the US at about 0.70-0.74 of global AI chips in 2026-2027. Oracle and the neoclouds build mostly in the US (Stargate sites, CoreWeave); sovereign buyers are mostly outside the US (Nvidia sovereign revenue >$30B in FY26, F via money inputs).",
+    "delay_tilt": {
+      "ig4": [0.6, 0.8, 1.0],
+      "oracle": [1.0, 1.4, 1.8],
+      "neo": [1.0, 1.4, 1.8],
+      "labs": [0.9, 1.2, 1.5],
+      "other": [0.8, 1.0, 1.2]
+    },
+    "delay_tilt_basis": "E from Fs. SemiAnalysis (Stop Saying Half of 2026 US Datacenter Capacity Is Canceled): its YE2026 hyperscaler self-build forecast moved about 1% in six months and NA colocation <5%; the real delays it names sit with new developers and their tenants: Nebius / DataOne New Jersey (100 MW promised by YE2025, about 25 MW energized), Core Scientific Denton for CoreWeave, Oracle / STACK Project Jupiter (first power moved to 2029). Microsoft FQ1 2027: capex below plan because third-party capacity slipped (money inputs). So chips wait longest at neocloud, Oracle and lab sites.",
+    "dep_rate": [0.167, 0.2, 0.25],
+    "dep_basis": "E. Economic life 4-6 years: the chip loses value while it waits (next generation every 12-18 months) even if the books do not start depreciation until it is in service.",
+    "fin_rate": {
+      "ig4": [0.045, 0.052, 0.06],
+      "oracle": [0.065, 0.08, 0.095],
+      "neo": [0.065, 0.1, 0.16],
+      "labs": [0.08, 0.12, 0.16],
+      "other": [0.04, 0.06, 0.08]
+    },
+    "fin_basis": "E from Fs. IG hyperscaler bonds about 4.5-6% in 2026. Oracle 2036 bonds about 8.9-9% yield (late Nov 2026). Neoclouds: hyperscaler-backstopped DDTL at SOFR+225 bp, about 5.9% (SemiAnalysis); CoreWeave unsecured about 10% earlier in 2026 and 17.9% on the Oct 2031 bonds at 74.23 cents in late Nov 2026. Labs fund chips with equity: cost of capital, not interest.",
+    "rev_per_facility_gw_yr_b": [8.0, 12.0, 15.0],
+    "rev_basis": "E from Fs. GB300 at about $4.00/hr on 6-year fixed terms and $6.75/hr on 1-year terms; Nvidia-backstop floor about $2.36/hr (SemiAnalysis). About 376,000 GB300 per facility GW (chip TDP 1.4 kW x 1.9); x 8,760 h x $2.4-4.6/hr. Silicon Data H100 index $2.00 (Dec 2025) to $3.01 (Nov 2026) (Fs): GPU rents rose in 2026 because power, not chips, was short.",
+    "ebitda_margin": [0.6, 0.68, 0.75],
+    "ebitda_basis": "E. Neocloud adjusted EBITDA margins about 60-75% (CoreWeave reports about 60%+); revenue that does not start because the hall has no power is the liquidity hit for a neocloud whose loan service starts on its own schedule."
+  },
+  "idle_power": {
+    "_note": "Idle power = energized (or ready) facility capacity with no chips. Per idle facility GW-year: a lessee pays rent on contracted IT capacity; an owner carries O&M (cash) and a capital charge (economic); both pay utility minimum bills on contracted demand; on-site plants under energy-as-a-service carry capacity payments. Idle stock in 2029-2030: only part of the model's new idle power is built (the rest is cancelled or deferred), see cancellations.",
+    "pipeline_share": {
+      "ig4": [0.44, 0.5, 0.56],
+      "oracle": [0.11, 0.15, 0.19],
+      "neo": [0.13, 0.17, 0.21],
+      "labs": [0.05, 0.08, 0.11],
+      "other": [0.06, 0.1, 0.14]
+    },
+    "pipeline_share_basis": "E. Share of US AI facility power energized 2027-2028, by tenant (the obligor that signed for the power). Anchors: JLL North America H1 2026: 66 GW under construction, 95% pre-committed, 28 GW owner-occupied (F); 2026 leasing by tenant type: hyperscalers 59%, neoclouds 11%, pure-play AI 7%, other 23% (F). Epoch frontier sites (sites/out/epoch_us_sites.tsv), additions end-2026 to end-2028, 24.5 GW: Oracle/OpenAI 7.1, Meta 4.1, Google 3.1, MSFT 3.2, Amazon 2.5, SoftBank/OpenAI 1.5, CoreWeave/OpenAI 1.1, xAI 0.7, Anthropic (AI XPV, Cipher) 0.6 GW (F, Epoch data). CoreWeave 4.6 GW contracted vs about 1.85 GW active by YE2026 (Fs). Frontier sites are about 40% of all US AI additions, so Oracle's share of the whole is lower than its 29% of frontier sites.",
+    "lease_share": {
+      "ig4": [0.35, 0.45, 0.55],
+      "oracle": [0.85, 0.92, 0.98],
+      "neo": [0.55, 0.7, 0.85],
+      "labs": [0.7, 0.85, 0.95],
+      "other": [0.5, 0.65, 0.8]
+    },
+    "lease_share_basis": "E. Share of each group's idle power held on leases (rest owned). JLL: 28 of 66 GW under construction is owner-occupied (F); 60% of data centers worldwide are owner-occupied (JLL 2026 Global Outlook, F). Oracle is asset-light: $288B of leases not yet commenced at 31 Aug 2026 with 15-19-year terms (Fs). Neoclouds lease shells from former bitcoin miners (Core Scientific, Galaxy, Applied Digital, Cipher, TeraWulf, Hut 8). xAI owns Colossus.",
+    "rent_usd_per_kw_it_month": [110, 135, 165],
+    "rent_basis": "E from Fs and F. Hut 8-Fluidstack: $7B over 15 years for 245 MW IT = about $159/kW-month, Google backstop (Fs). Core Scientific-CoreWeave: $10.2B over 12 years for about 590 MW = about $120 (Fs). Galaxy Helios-CoreWeave: $10.4B over 15 years (Fs), about $110 on 526 MW. JLL: Americas 1-20 MW rents about $158/kW-month in 2025, rising about 7% a year to 2030 (F); hyperscale wholesale is lower.",
+    "pue_peak": [1.25, 1.32, 1.4],
+    "pue_basis": "E. Facility load at design peak / IT load (WS15 basis). Rent is per kW of critical IT, the model unit is facility GW, so IT GW per facility GW = 1 / PUE.",
+    "owner_cash_om_b_per_gw_yr": [0.1, 0.18, 0.28],
+    "owner_cash_basis": "E. Staff, maintenance contracts, insurance and property tax for an idle hall: about 1.5-3% of non-IT capex a year.",
+    "owner_capex_m_per_it_mw": [11.0, 13.0, 16.0],
+    "owner_capex_basis": "F/E. JLL 2026 Global Data Center Outlook: shell and core $10.7M per MW in 2025 and $11.3M in 2026; Americas $11-14M; tenant fit-out up to $25M per MW (F). Liquid-cooled AI halls at the high end (E).",
+    "owner_capital_charge": [0.12, 0.14, 0.16],
+    "owner_capital_charge_basis": "E. Straight-line over about 15 years (shell 20-30, MEP 10-15) plus a 7-9% cost of capital.",
+    "utility_min": {
+      "td_usd_per_kw_month": [4.0, 7.0, 10.0],
+      "gen_usd_per_kw_month": [6.0, 9.0, 12.0],
+      "td_min_share": 0.85,
+      "gen_min_share": 0.6,
+      "coverage": [0.6, 0.75, 0.9],
+      "basis": "F for the minimum shares, E for the charges and coverage. Virginia SCC final order of 25 Nov 2025 (PUR-2025-00058): new GS-5 class for 25 MW and above from 1 Jan 2027; minimum of 85% of contracted distribution and transmission demand and 60% of generation demand; new large loads contracting from 1 Jan 2027 must take and pay for service for at least 14 years; collateral up to 60% of minimum charges over the term if credit is weak (F). AEP Ohio (PUCO, July 2025): data centers above 25 MW pay at least 85% of contracted capacity for up to 12 years including a 4-year ramp, exit fee if cancelled, collateral (Fs, Utility Dive). Generation demand anchored on PJM capacity at the $325-329/MW-day cap (about $10/kW-month). Coverage = share of idle grid power under such tariffs (E)."
+    },
+    "onsite_share": [0.2, 0.3, 0.4],
+    "onsite_basis": "E from the gap model: on-site load is 34% of new US AI power in 2027-2028 (btm_load / total_on, v4.7 base).",
+    "onsite_fixed_b_per_gw_yr": [0.15, 0.25, 0.35],
+    "onsite_fixed_basis": "E. Capacity part of energy-as-a-service contracts or the owner's capital charge on gas engines, turbines and fuel cells ($1.3-2.5M per MW x 12-15%), fuel not burned when idle.",
+    "base_blend_pro_rata": 0.5,
+    "base_blend_basis": "E. Base allocation = 50% pro rata to pipeline share (site-level mismatches hit everyone) + 50% to pipeline share x the group's own 2028 money shortfall vs plan (whoever cannot pay for chips leaves its own power empty; re-letting spreads the rest).",
+    "lab_chain": {
+      "chain_weight": {"ig4": 0.0, "oracle": 1.0, "neo": 0.5, "labs": 1.0, "other": 0.0},
+      "cap_share_of_pipeline": [0.4, 0.6, 0.8],
+      "basis": "E. Stress case: idle power fills the lab-dependent pipelines first (Oracle for OpenAI, neocloud capacity sold to labs, lab SPVs), up to 40-80% of their 2027-2028 pipeline, then pro rata on the rest."
+    },
+    "pullback": {
+      "basis": "E. Stress case: the IG four cut 2028 capex to the low end of their triangles (about -25% vs plan) while other buyers draw as usual; idle power goes to whoever is short of chips for its own power."
+    },
+    "ocf_2028_b": {
+      "ig4": [750, 900, 1050],
+      "oracle": [40, 55, 75],
+      "basis": "E from F. Epoch (SEC 10-Q / 10-K XBRL): aggregate operating cash flow of Microsoft, Amazon, Alphabet, Meta and Oracle $157.9B in CY2026 Q1, trend about +23% a year, trend line $256B in CY2028 Q1 (F). Oracle FY26 operating cash flow $32.0B, free cash flow -$23.7B (Fs)."
+    }
+  },
+  "cancellations": {
+    "built_share": {"2029": [0.4, 0.55, 0.7], "2030": [0.15, 0.3, 0.45]},
+    "built_basis": "E. Power energized in 2029 started construction in 2026-2027 and is mostly committed by the time money binds (2028); for 2030 more of it can still be stopped. The rest of the model's new idle power is cancelled or deferred.",
+    "cost_b_per_gw": {
+      "utility_exit_and_security": [0.04, 0.15, 0.4],
+      "equipment_deposits": [0.05, 0.15, 0.4],
+      "lease_termination_or_dev_cost": [0.2, 0.8, 2.0]
+    },
+    "cost_basis": "E from F and Fs. Texas (PUCT Project 58481, adopted 18 Sep 2026, 16 TAC 25.194, loads of 75 MW and more): $100,000 study fee; $50,000 per MW of security at the intermediate agreement and, at the standard agreement, the greater of $50,000 per MW or the system-upgrade costs allocated to the load; CIAC for direct interconnection costs is not refundable; ERCOT can reallocate capacity if a phased-energization milestone is missed by 24 months; security is applied to amounts owed and the balance returned (F). AEP Ohio exit fee if a project is cancelled (Fs). Equipment: 10-15% prepayments are standard for behind-the-meter queue slots, slots can be resold to the next buyer (SemiAnalysis, Fs). Lease termination before commencement: tenant pays the developer's costs to date (E)."
+  },
+  "exposures": [
+    {"item": "Hyperscaler data-center lease commitments (Moody's, 22 Jul 2026)", "value": "$1.2T, of which about $820B not yet started; off-balance-sheet commitments exceed reported debt", "label": "F", "source": "bis_b140"},
+    {"item": "Leases not yet commenced, 30 Sep 2026", "value": "Microsoft $364.6B (June $329.1B); Meta $355.7B (June $279.0B); Amazon $164.9B incl. non-data-center; Alphabet $85.2B (June)", "label": "Fs", "source": "leases_fwm"},
+    {"item": "Oracle leases not yet commenced, 31 Aug 2026", "value": "$288B, 15-19-year terms, commencing Q2 FY27 to FY29 (Nov 2025 $248B; Aug 2025 $99.8B)", "label": "Fs", "source": "oracle_q1fy27"},
+    {"item": "Oracle RPO", "value": "$664B at Q1 FY27 (about 13% converts within 12 months)", "label": "Fs", "source": "oracle_rpo"},
+    {"item": "Hyperscaler bond issuance", "value": "$222B gross by Sep 2026, mostly long-dated; 10-year+ hyperscaler bonds about 24% of long corporate issuance and 13% of gross Treasury issuance in 2026", "label": "F", "source": "bis_b140"},
+    {"item": "Off-balance-sheet vehicles", "value": "$75-100B of bonds and ABS linked to off-balance-sheet vehicles placed in 2026; Hyperion $27.3B senior secured, A+, T+225 bp vs Meta 20y / 30y at +88 / +98 bp", "label": "F", "source": "bis_b140"},
+    {"item": "Debt need", "value": "JLL: more than $700B of permanent debt over 30 months in North America; about $870B of new debt for 100 GW worldwide in 2026-2030; CMBS + ABS $17B in H1 2026 (+29%); AI-related bonds $250B in H1 2026 (IG $218B, HY $32B)", "label": "F", "source": "jll_na"},
+    {"item": "CoreWeave", "value": "Q3 2026 revenue $3.66B; backlog $132.5B; debt about $46.9B; 4.6 GW contracted, >1.7 GW active; 2026 capex $37-39B; two customers 30% and 24% of Q3 revenue", "label": "Fs", "source": "coreweave_q3"},
+    {"item": "Nvidia credit support", "value": "Up to $9.5B of guarantees for neocloud leases, power and systems (10-Q); backstopped commitments $32-36B; MoUs for platforms to raise >$500B with residual-value support up to 25% of a project", "label": "F/Fs", "source": "bis_b140; sa_backstop"},
+    {"item": "Project Jupiter (Oracle / STACK, Dona Ana County NM)", "value": "About $18B non-recourse bank loan; quoted 89-91 cents (Sep 2026); first power moved to 2029 by SemiAnalysis (pipeline right of way, FERC Section 7 review)", "label": "Fs", "source": "jupiter_loan; sa_half"},
+    {"item": "OpenAI", "value": "2026 cash burn about $45B; about $856B of compute commitments 2026-2030 (FT)", "label": "Fs", "source": "openai_burn"},
+    {"item": "Anthropic", "value": "Series H $65B at $965B post-money (May 2026); run-rate revenue >$47B", "label": "F", "source": "anthropic_h"}
+  ],
+  "market_prices": [
+    {"item": "BIS QR Dec 2026, 1 Jun to 21 Oct 2026", "value": "Median 5-year CDS +36 bp for AI hyperscalers (incl. Oracle and CoreWeave), +64 bp other AI firms, +8 bp non-AI tech, +3 bp other corporates; one firm >600 bp at peak; the two hyperscalers with the weakest free cash flow widened most; net debt +4.5% of initial assets (median)", "label": "F", "source": "bis_qr2612"},
+    {"item": "Oracle", "value": "5-year CDS 357-385 bp (record, early Dec 2026); 2036 bonds about 8.9-9% yield; S&P BBB- (July 2026), Moody's outlook negative", "label": "Fs", "source": "oracle_cds"},
+    {"item": "CoreWeave", "value": "Oct 2031 bonds 74.23 cents (17.9% yield), Jun 2030 notes 76.55 cents (late Nov 2026); 5-year CDS about 1,155-1,314 bp; secured paper held up better", "label": "Fs", "source": "coreweave_bonds"},
+    {"item": "Neocloud stress", "value": "Nscale paused its Monarch campus (WV) until financing closes; Anthropic lease there 460 MW, 6 years, about $45B, terminable", "label": "Fs", "source": "nscale"},
+    {"item": "GPU rents", "value": "Silicon Data H100 index $2.00 (Dec 2025) to $3.01 (Nov 2026); B200 index $9.94 (Nov 2026)", "label": "Fs", "source": "gpu_rents"}
+  ],
+  "obligor_map": [
+    {"layer": "IG four self-build and leases", "obligor": "Microsoft, Alphabet, Amazon, Meta (parent)", "pays_last": "Same (own AI demand, cloud customers)", "protections": "Parent-guaranteed 10-15+ year leases; utility minimum bills; collateral waived for strong credit", "label": "F/I"},
+    {"layer": "Off-balance-sheet JV / SPV (Hyperion type)", "obligor": "SPV; tenant during the initial term", "pays_last": "Bondholders after the initial term if the tenant leaves (capped residual-value guarantee)", "protections": "Meta lease from 2029, 4-year initial term, renewable to 20 years; residual-value protection limited for the first 16 years", "label": "F"},
+    {"layer": "Oracle leases for OpenAI", "obligor": "Oracle (15-19-year leases, utility contracts)", "pays_last": "OpenAI via its Oracle contract; if OpenAI cannot pay, Oracle; if Oracle cannot, landlords and project lenders", "protections": "Landlord holds an Oracle lease (BBB-); project loans are non-recourse to Oracle", "label": "Fs/I"},
+    {"layer": "Neocloud hosting leases", "obligor": "Neocloud (CoreWeave, Fluidstack, Nebius, Nscale)", "pays_last": "Lab or hyperscaler customer on 5-year take-or-pay; Google or Nvidia where backstopped", "protections": "Google backstops on Fluidstack leases (Hut 8, TeraWulf, Cipher); Nvidia guarantees up to $9.5B; DDTLs fund against contracted, delivered GPUs", "label": "Fs/I"},
+    {"layer": "Utilities", "obligor": "Large-load customer (or landlord) on 12-14-year contracts", "pays_last": "Customer via minimum bills; collateral for weak credit; other ratepayers only if the customer defaults beyond collateral", "protections": "VA GS-5 85% T&D / 60% generation minimum, 14 years, collateral up to 60%; AEP Ohio 85%, 12 years, exit fee; Texas $50k/MW security, CIAC not refundable", "label": "F"},
+    {"layer": "Chip vendors and ODMs", "obligor": "Nvidia, server makers", "pays_last": "Vendor balance sheets through inventory, prepaid supply and backstops", "protections": "Nvidia supply commitments $390B (Q3 FY27); backstop floors about $2.36/hr for 6 years", "label": "Fs/I"}
+  ],
+  "sources": {
+    "bis_b140": "BIS Bulletin 140 (27 Oct 2026), Building AI: credit structures and spillovers. https://www.bis.org/publications/bulletin-140-building-ai-credit-structures-and-spillovers.pdf",
+    "bis_b120": "BIS Bulletin 120 (7 Jan 2026), Financing the AI boom: from cash flows to debt. https://www.bis.org/publications/bulletin-120-financing-ai-boom-cash-flows-debt.pdf",
+    "bis_qr2612": "BIS Quarterly Review December 2026, Rising financing costs bite markets (Box B). https://www.bis.org/publications/qr-202612/rising-financing-costs-bite-markets",
+    "jll_na": "JLL North America data centers (H1 2026) https://www.jll.com/en-us/insights/market-dynamics/north-america-data-centers ; release https://www.jll.com/en-us/newsroom/data-center-demand-exceeds-expectations-in-h1-2026",
+    "jll_gdco": "JLL 2026 Global Data Center Outlook https://www.jll.com/content/dam/jllcom/en/global/documents/reports/research-reports/26-research-global-data-center-outlook-new.pdf",
+    "scc_order": "Virginia SCC, final order in PUR-2025-00058 (25 Nov 2025) news release https://www.scc.virginia.gov/about-the-scc/newsreleases/release/scc-issues-order-on-dev-biennial-review-2025/scc-rules-in-dev-biennial-review-case.html ; SCC Data Center Initiatives fact sheet (Feb 2026) https://www.scc.virginia.gov/media/sccvirginiagov-home/about-the-scc/fact-sheets/scc-data-center-initiatives-02-2026.pdf ; order https://www.scc.virginia.gov/docketsearch/DOCS/89g601!.PDF",
+    "puct_58481": "PUCT Project 58481, Order adopting new 16 TAC 25.194 (filed 18 Sep 2026) https://interchange.puc.texas.gov/Documents/58481_218_1684654.PDF ; https://interchange.puc.texas.gov/Documents/58481_218_1684656.PDF",
+    "aep_ohio": "Utility Dive, Ohio regulators approve AEP data center interconnection rules (Jul 2025) https://www.utilitydive.com/news/Ohio-regulators-approve-aep-data-center-interconnection-rules/752690/",
+    "dominion_ciac": "Utility Dive, Dominion / SCC transmission costs for data centers (Jul 2026) https://www.utilitydive.com/news/dominion-energy-scc-transmission-costs-data-center/827693/",
+    "epoch_cf": "Epoch AI, Hyperscaler capex to exceed cash flow by Q3 2026 (SEC XBRL data) https://epoch.ai/data-insights/hyperscaler-capex-vs-cash-flow",
+    "sa_backstop": "SemiAnalysis, Nvidia GPU debt backstop https://newsletter.semianalysis.com/p/nvidia-gpu-debt-backstop-unleashes ; https://newsletter.semianalysis.com/p/nvidias-backstop-universe-heads-i",
+    "sa_half": "SemiAnalysis, Stop Saying Half of 2026 US Datacenter Capacity Is Canceled https://newsletter.semianalysis.com/p/stop-saying-half-of-2026-us-datacenter",
+    "leases_fwm": "FourWeekMBA, Meta and Microsoft lead $1.2T of leases not yet on the books https://fourweekmba.com/ai-meta-microsoft-lead-1-2t-of-leases-not-yet-on-the-books/ ; https://aiupdatewatch.com/prices-markets/ai-data-center-lease-commitments/",
+    "oracle_q1fy27": "Oracle Q1 FY27 release https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/default.aspx ; FY26 release https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Record-Q4-and-FY-2026-Results-Driven-by-Cloud-Infrastructure--Cloud-Applications/default.aspx",
+    "oracle_rpo": "Chip Dispatch, Oracle's $664B backlog meets a $28.5B spending bill https://chipdispatch.com/articles/oracle-s-664-billion-backlog-meets-a-28-5-billion-spending-bill",
+    "oracle_cds": "Yahoo Finance, Oracle's credit risk at a record https://finance.yahoo.com/markets/stocks/articles/oracles-credit-risk-time-high-021100593.html ; FourWeekMBA https://fourweekmba.com/ai-oracle-default-insurance-jumps-7-to-356-basis-points/",
+    "jupiter_loan": "Bloomberg Government, Banks lend $18B for Oracle-tied data center in New Mexico https://news.bgov.com/artificial-intelligence/banks-lend-18-billion-for-oracle-tied-data-center-in-new-mexico ; https://cryptobriefing.com/banks-sell-oracle-new-mexico-data-center-loans/ ; https://finimize.com/content/oracles-18-billion-new-mexico-data-center-loans-hit-a-speed-bump",
+    "coreweave_q3": "FourWeekMBA, CoreWeave Q3 2026 https://fourweekmba.com/ai-coreweave-tops-its-q3-guide-backlog-jumps-27-to-132-5b/ ; DDTL https://finance.yahoo.com/markets/stocks/articles/coreweave-closes-8-5-billion-155028785.html",
+    "coreweave_bonds": "Bloomberg Government, CoreWeave bonds tumble into distress https://news.bgov.com/bankruptcy-law/coreweave-bonds-tumble-into-distress-drawing-yikes-from-musk ; https://investinglive.com/stocks/coreweave-bonds-trade-like-distressed-debt-as-ai-spending-outpaces-balance-sheets/",
+    "nscale": "Fortune (12 Dec 2026) https://fortune.com/2026/12/12/nscale-data-center-stall-nvidia-financing-ai-boom-outlook/ ; https://bytewire.news/nscale-halts-monarch-campus-construction-as-financing-is-not-yet-secured/",
+    "gpu_rents": "https://cryptobriefing.com/nvidia-h100-gpu-rental-costs-surge/ ; https://cryptobriefing.com/nvidia-b200-gpu-rental-rates-surge/",
+    "hosting_leases": "Hut 8-Fluidstack https://maincoin.money/hut-8-secures-7-billion-ai-data-center-lease-backed-by-google/ ; Galaxy-CoreWeave https://quantli.com/news/coreweave-signs-104b-lease-for-galaxy-digital-texas-data-center-hO2R4Ok-_kSChmLefNrWuA ; Core Scientific-CoreWeave https://fourweekmba.com/ai-core-scientific-bills-485-of-590-coreweave-mw-capex-985m/ ; Google backstops https://news.bgov.com/artificial-intelligence/google-backstop-adds-new-twist-to-data-center-financing-frenzy",
+    "openai_burn": "https://thenextweb.com/news/openai-cash-burn-45-billion-2026-the-information ; https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-projections-point-to-a-massive-usd278-billion-cash-burn-through-2030-that-exceeds-the-national-budgets-of-indonesia-and-norway-usd856-billion-compute-tab-out",
+    "anthropic_h": "https://www.anthropic.com/news/series-h",
+    "hyperion": "https://fourweekmba.com/ai-hyperions-27-3b-bond-pays-6-581-above-every-meta-note/ (and BIS Bulletin 140)",
+    "ferc": "FERC large-load actions https://ferc.gov/news-events/news/ferc-launches-aggressive-targeted-action-speed-large-load-integration"
+  }
+}
