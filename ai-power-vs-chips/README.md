@@ -6,8 +6,13 @@ research doc "US AI power build-out vs. chip supply chain, 2026–2030"
 
 ## What the model does
 
-- Unit: new US facility GW per calendar year. Facility GW = IT GW × PUE of 1.2.
-- Chips: global chip-fillable GW × US share × power-capping factor.
+- Unit: new US facility GW per calendar year, at design peak load (IT plus
+  cooling and losses). The chip count uses 1.9 × chip TDP per chip (IT 1.58 ×
+  TDP at a PUE of 1.2). Since v4.6 each run scales that count by WS15's
+  measured facility watts per chip for the year's product mix (US mix 1.91 /
+  1.88 / 1.88 × TDP in 2026-2028).
+- Chips: global chip-fillable GW × US share × power-capping factor × the WS15
+  factor.
 - Power: grid GW energized + on-site (behind-the-meter, BTM) nameplate ÷ 1.5,
   shifted for the install lag, then × AI share, + reused MW. Since v4.5 the AI
   share comes from non-AI energy growth, drawn in each run (WS13).
@@ -764,6 +769,78 @@ little above lens A at the v4.4 median path (88.4% / 93.0% / 94.3%).
   the `jll_mix` case (2027 chips bind in 48% of runs); LBNL's flat path with no
   agentic CPU fleets (`lbnl_cpu_flat`) gives 76%.
 
+## What the facility-power check adds (2026-12-12)
+
+Supply-chain workstream 15. One question on the chip side: how many facility
+watts does each chip need? Through v4.5 the model used one factor for every
+chip, 1.9 × chip TDP (IT all-in 1.58 × TDP at a PUE of 1.2). Script:
+`supply/facility_power/build_facility_power.py` (Monte Carlo, 200,000 draws,
+seed 20261215) reads `supply/facility_power/inputs/facility_power_inputs.json`,
+the WS2 Epoch rollup (product mix) and the WS6 racks inputs (rack-scale
+shares), and writes `supply/facility_power/out/facility_power_balance.json`.
+
+Method: facility W per W of TDP, m = r × o × PUE, for 20 products.
+
+- r, in-rack kW per package over the TDP basis [F; parts F, secondary]: rack
+  power ÷ packages, so CPUs, NICs, switch trays, fans and power-supply losses
+  are in. Sources: Nvidia DGX user guides (GB200, B300), HPE and Lenovo GB300
+  NVL72 sheets, TrendForce on GB300 and Vera Rubin, Microsoft Fairwater (136
+  kW racks), Google TPU pages, AWS Trainium pages; SemiAnalysis for Rubin,
+  Kyber and Helios [F, secondary]. Our estimates where nothing is published
+  (TPU 8, Trainium4, MTIA, Maia, OpenAI XPU) [E].
+- o, IT outside the rack [E; anchors F]: scale-out network, storage and
+  management, 1.10-1.16 for GPU halls and 1.07-1.13 for TPU pods (Microsoft
+  Fairwater: a 48 MW CPU and storage building beside a 295 MW GPU cluster).
+- PUE, design peak by owner [F, Epoch; E]: Epoch AI's sites give Amazon 1.204,
+  Google 1.212, Microsoft 1.293, Meta 1.309, xAI 1.328, Oracle 1.40 and
+  CoreWeave 1.413 (all 61 US sites 1.282; Nvidia sites 1.327, TPU sites 1.210,
+  Trainium sites 1.204). Peak, not annual: the power side (WS11 grid, WS7
+  on-site) counts facility capacity.
+- The US mix weights each product by its share of the year's chip GW, tilted
+  by each family's US share.
+
+| Year | Facility W per W of TDP, US mix, P10 / P50 / P90 | IT ÷ TDP (P50) | Peak PUE (P50) | Factor on the 1.9 basis (P50) | P(above 1.9) |
+|---|---|---|---|---|---|
+| 2026 | 1.81 / **1.91** / 2.02 | 1.50 | 1.28 | 1.007 | 56% |
+| 2027 | 1.77 / **1.88** / 2.00 | 1.49 | 1.27 | 0.991 | 43% |
+| 2028 | 1.77 / **1.88** / 2.00 | 1.50 | 1.25 | 0.989 | 41% |
+
+- What it shows [I]: the 1.9 basis is close, but for the wrong reasons. IT
+  per W of TDP is about 1.50, not 1.58: rack power per package is 1.31-1.46 ×
+  TDP for the main GPUs (B200, B300, R200, MI355, MI450) and 1.14-1.15 × for
+  TPUs, and IT outside the rack adds 10-16%. Peak PUE at AI sites is
+  1.25-1.28, not 1.20. The two errors offset. 2029-2030 carry 2028.
+- By product (facility kW per package, P50) [E from F]: H100 1.90, B200 2.60,
+  B300 2.79, R200 4.44, VR300 (Kyber) 6.25, MI355 2.82, MI450 4.56, TPU v7
+  1.43, TPU 8t 1.66, TPU 8i 1.50, Trainium2 0.96, Trainium3 1.47, Trainium4
+  2.16, MTIA 2.89, Maia 1.79, OpenAI XPU 2.18. Multiples of TDP: B300 1.99,
+  R200 1.93, VR300 2.23, TPUs 1.49-1.51.
+- Pull on the 2027 US multiple against 1.9 [E]: Nvidia +0.036, TPU −0.086,
+  Trainium +0.014, AMD +0.006, other ASICs +0.012. TPUs pull it down: low
+  in-rack overhead at Google's PUE.
+- Epoch AI's bases: a flat 2.5 × TDP is 1.32 × our basis; its site method (IT
+  1.74 × TDP at US peak PUE 1.282) is 2.23 × TDP, or 1.17 ×. The product data
+  do not support either for the whole fleet; they fit Nvidia sites at
+  neocloud PUEs.
+- Site checks [F, secondary; E]: Stargate Abilene, model IT 594 MW vs 618 MW
+  disclosed (−4%); Colossus 2, model IT 218 MW vs 200 MW of cooling (+9%);
+  Microsoft Fairwater rack 136 kW vs 140 kW (−3%); Anthropic on Google TPUs,
+  one million chips need 1.43 GW (1.34-1.54) at the facility vs "well over a
+  gigawatt" (the 1.9 basis gives 1.82 GW, Epoch's 2.5 × 2.40 GW).
+- Provisioning (prov) [F for the direction; E for the size]: Microsoft POLCA
+  (inference draws at most about 80% of provisioned power), Nvidia's GB300
+  power smoothing (grid peak −30% on training, best case) and Vera Rubin Max-Q
+  (about 18% under Max-P, SemiAnalysis) support the model's factor of 1.00 /
+  0.96 / 0.93 / 0.91 / 0.90 (2026-2030). Each 0.01 moves 2027 US chips by
+  about 0.35 GW. Cases `prov_deep` (a POLCA-style path) and `prov_1` (no
+  capping) test it.
+- Credit point [I]: a lease MW is critical IT. Peak facility load is 1.2-1.4 ×
+  IT, so grid MW equal to the lease MW serves only 73-83% of the leased IT.
+- Limits: rack figures are vendor maxima at nominal clocks; real draw at a
+  site can sit below them (that is the prov factor, not m). Trainium3 chip
+  power is not published (low conviction); VR300 and MI450 are at medium
+  conviction.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -1082,6 +1159,76 @@ still binds in 2026 (95% of runs). The risk moves the other way: powered halls
 with no chips at the end of 2028 (9.4 GW at P50). The main case against is the
 leasing lens (`jll_mix`), where 2027 is an even call again.
 
+## Model v4.6: facility watts per chip from WS15 (2026-12-12)
+
+`model/gap_model_v4.py` now draws a facility-power factor f for each year from
+WS15 (`supply/facility_power/out/facility_power_balance.json`,
+`gap_model_cases.fac_ws15`): f = facility W per W of TDP ÷ 1.9. US chips =
+chip count × US share × prov × f_us; global chips = chip count × f_global.
+The f draws carry across years (rank correlation 0.91 from 2026 to 2027, 0.97
+from 2027 to 2028; 2029-2030 carry 2028). The chip count (the 1.9 basis) is
+kept as `chip_global_count`, and `who_binds` still ranks it, so the binding
+shares by link do not move with f. The power side is unchanged from v4.5. The
+v4.5 outputs are kept in `model/results/gap_results_v4_5.json`, `vs_v4_5` in
+the results holds the deltas, and the case `facility_1_9` gives the v4.5
+numbers again.
+
+| Year | f_us P50 (P10-P90) | US chips, GW: v4.5 → v4.6 (P10-P90) | Power for AI, GW | Gap, GW: v4.5 → v4.6 | P(chips bind) | Weighted (30% government pace) | Idle power at year end, P50 (P90) |
+|---|---|---|---|---|---|---|---|
+| 2026 | 1.007 (0.951-1.065) | 22.2 → 22.3 (20.4-24.3) | 16.1 | +6.1 → +6.2 | 5.1% → 5.2% | 3.7% → 3.9% | 0 |
+| 2027 | 0.991 (0.932-1.052) | 28.9 → 28.6 (24.8-32.7) | 31.9 | −3.0 → −3.3 | 68.7% → 69.8% | 61.7% → 63.0% | 0 (10.1) |
+| 2028 | 0.989 (0.929-1.051) | 29.4 → 29.1 (23.1-35.9) | 41.6 | −12.1 → −12.5 | 91.9% → 92.2% | 89.2% → 89.6% | 9.8 (33.6) |
+| 2029 | 0.989 | 30.2 → 29.8 (20.8-41.7) | 47.8 | −17.2 → −17.6 | 91.8% → 92.1% | 90.2% → 90.6% | 27.7 (64.8) |
+| 2030 | 0.989 | 31.1 → 30.8 (19.1-48.2) | 52.1 | −20.2 → −20.6 | 88.9% → 89.3% | 87.4% → 87.9% | 48.8 (101.9) |
+
+- The base hardly moves: the measured multiple (1.88 in 2027) sits 1% under
+  the 1.9 basis. What changes is the range we can defend. The unit was the
+  largest input with no measure behind it; now it has one, and the cases show
+  how far other bases would move the call.
+- With carry-over (base medians): energized 16.1 / 29.9 / 31.4 GW. Chips
+  waiting at year end 6.2 GW (2026) and 2.9 GW (2027). Idle power at the end of
+  2028 9.8 GW (P90 33.6), in 72% of runs (67% in the 70/30 view).
+- Who binds (70/30 view): 2027 power 37%, money 32%, substrates 15%, N3 logic
+  11%, purchases 5% (chip side 63%); 2028 money 84%, power 10%.
+- Dependents re-run on v4.6: the 2027 US power headroom over chips is 3.3 GW,
+  so a US cooling shortfall tops it in 3% of runs. A one-quarter Vera Rubin
+  slip moves 2.9 GW of global chips from 2027 to 2028 (two quarters 5.3 GW);
+  the 2027 US gap goes from −3.3 to about −4.5 (−6.1). FT-900 net imports must
+  average about $96B a month in 2027 to carry the 28.6 GW of chips and about
+  $105B to fill the 31.9 GW of power, against October's $85.6B (25.3 GW at
+  2027 prices).
+
+| Case | What changes | 2027 | 2028 | Cumulative to end-2028 |
+|---|---|---|---|---|
+| Base (v4.6) | — | −3.3 (70%) | −12.5 (92%) | −9.8 |
+| `facility_1_9` | the flat 1.9 basis (gives v4.5 again) | −3.0 (69%) | −12.1 (92%) | −9.4 |
+| `pue_1_2` | WS15 rack and network watts at a PUE of 1.2 | −4.8 (78%) | −13.7 (95%) | −13.9 |
+| `all_gpu_sites_other_pue` | every GPU site at the other owners' PUE (1.37) | −2.4 (65%) | −11.5 (90%) | −7.2 |
+| `global_mix_for_us` | the global product mix for US chips | −3.1 (69%) | −12.3 (92%) | −9.2 |
+| `epoch_site` | Epoch's site method (2.23 × TDP) for all chips | +2.0 (38%) | −7.1 (78%) | +4.6 |
+| `epoch_flat` | Epoch's flat 2.5 × TDP for all chips | +6.1 (19%) | −2.9 (62%) | +16.0 |
+| `prov_deep` | a POLCA-style provisioning path | −4.8 (78%) | −14.8 (96%) | −13.6 |
+| `prov_1` | no provisioning factor (prov = 1) | −1.8 (62%) | −10.1 (87%) | −5.7 |
+| `jll_mix` | AI share from JLL's 2026 tenant mix | −0.0 (50%) | −8.3 (85%) | −1.0 |
+| `power_at_gov_pace` | grid at its v4.2 government-pace GW | +0.4 (47%) | −8.5 (84%) | −2.4 |
+| `gerstner_like_build` | 25 GW switched on in 2027 | +0.9 (44%) | −9.1 (86%) | −1.9 |
+| `onsite_tracker_pace` | on-site at the tracker pace (WS7) | +2.0 (37%) | −5.6 (76%) | +2.9 |
+| `hv_gear_binds` | transformers bind (WS8) | −2.6 (66%) | −9.7 (87%) | −6.3 |
+| `labor_binds` | electricians bind (WS9) | −2.2 (64%) | −7.0 (81%) | −3.2 |
+| `texas_freeze` | power × 0.85 in 2028, × 1.05 in 2029 | −2.5 (66%) | −6.8 (80%) | −3.3 |
+| `chips_at_capacity_2028` | buyers take all that supply allows; 2028 at the substrate and logic ceilings | −1.6 (60%) | −4.1 (66%) | +0.3 |
+| `supply_delivers` | no substrate or logic cap | +2.5 (36%) | +5.1 (32%) | +13.6 |
+| `sa_like_power` | SemiAnalysis-like power path (own GW, unchanged) | −21.0 (100%) | −48.3 (100%) | −69.8 |
+
+Cells: US gap P50 in GW (positive: power binds) and P(chips bind).
+
+So the unit check confirms the call and does not move it: chips bind in 2027
+in 70% of runs (63% in the 70/30 view) and in 2028 in 92% (90%). The second
+risk is the unit itself. Only Epoch's bases (`epoch_site`, `epoch_flat`) turn
+2027 back to power (38% and 19% of runs), and the product data do not support
+them for the whole fleet. A deep provisioning path (`prov_deep`) pushes 2027 to
+78%.
+
 ## Files
 
 | Path | What it is |
@@ -1089,10 +1236,10 @@ leasing lens (`jll_mix`), where 2027 is an even call again.
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.5 (2026-12-12; v4.4, v4.3, v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`, and (v4.4) the US share of global chips from WS12, read from `supply/us_share/out/us_share_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`, (WS12) `us_share_v4_3`, `china_reopens`, `ex_us_surge` and `chips_follow_power`, and (v4.5, WS13) the AI share, install-lag credit and reuse, read from `supply/ai_share/out/ai_share_balance.json`, with cases `v4_4_power_side`, `ws13_share_only`, `ws13_lag_only`, `ws13_reuse_only`, `jll_mix`, `lbnl_cpu_flat`, `nonai_at_2018_2024_pace` and `lag_2m`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
+| `model/gap_model_v4.py` | Version 4.6 (2026-12-12; v4.5, v4.4, v4.3, v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`, and (v4.4) the US share of global chips from WS12, read from `supply/us_share/out/us_share_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`, (WS12) `us_share_v4_3`, `china_reopens`, `ex_us_surge` and `chips_follow_power`, and (v4.5, WS13) the AI share, install-lag credit and reuse, read from `supply/ai_share/out/ai_share_balance.json`, with cases `v4_4_power_side`, `ws13_share_only`, `ws13_lag_only`, `ws13_reuse_only`, `jll_mix`, `lbnl_cpu_flat`, `nonai_at_2018_2024_pace` and `lag_2m`, and (v4.6, WS15) facility watts per chip, read from `supply/facility_power/out/facility_power_balance.json`, with cases `facility_1_9`, `pue_1_2`, `all_gpu_sites_other_pue`, `global_mix_for_us`, `epoch_site`, `epoch_flat`, `prov_deep` and `prov_1`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
 | `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money; (WS0) `binding_by_rank_bin`, the link that sets the chip level by 5% rank bin |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
-| `model/results/` | Model outputs (JSON); `gap_results_v4_4.json`, `gap_results_v4_3.json`, `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
+| `model/results/` | Model outputs (JSON); `gap_results_v4_5.json`, `gap_results_v4_4.json`, `gap_results_v4_3.json`, `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
 | `sites/fetch_epoch.sh` | Downloads Epoch AI's data-center data (CC BY 4.0) |
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group |
@@ -1170,6 +1317,9 @@ leasing lens (`jll_mix`), where 2027 is an even call again.
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |
 | `supply/ai_share/inputs/ai_share_inputs.json` | LBNL anchors (Figure 9 read by pixel), non-AI growth, k, JLL weights, lag parts, named reuse projects and pools, the v4.4 inputs, each with its source and label |
 | `supply/ai_share/out/ai_share_balance.json` | Output of the AI-share script; `gap_model_cases.ws13` is the AI share, lag and reuse in `model/gap_model_v4.py` (v4.5) |
+| `supply/facility_power/build_facility_power.py` | Workstream 15 (Monte Carlo): facility W per W of chip TDP by product (in-rack kW per package × IT outside the rack × design peak PUE by owner), weighted by each year's chip-GW mix (US mix tilted by each family's US share); the bridge from the 1.9 basis, family pulls, Epoch's bases, site checks (Abilene, Colossus 2, Anthropic on TPUs, Fairwater), provisioning evidence and gap-model cases |
+| `supply/facility_power/inputs/facility_power_inputs.json` | Rack power and packages by product, TDP bases, outside-rack IT, peak PUE by owner (from Epoch AI's sites), owner mix by family, provisioning evidence and site facts, each with its source and label |
+| `supply/facility_power/out/facility_power_balance.json` | Output of the facility-power script; `gap_model_cases.fac_ws15` is the facility factor in `model/gap_model_v4.py` (v4.6) |
 | `supply/binding_map/build_binding_map.py` | Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws |
 | `supply/binding_map/out/binding_map.json` | Output of the binding-map script: the chain (links, owners, ceilings, ratios, binding shares), results by year and the who-binds shares (base, 70/30, government pace) |
 | `supply/binding_map/out/binding_map_table.md` | Output of the binding-map script: the link table by year |
@@ -1234,10 +1384,13 @@ python3 -I supply/us_share/build_us_share.py supply/us_share/inputs/us_share_inp
 # AI share, install lag and reuse (workstream 13): reads the v4.4 results (kept in model/results/gap_results_v4_4.json)
 # and the government ledger; its ws13 block feeds gap model v4.5, so run it before the gap model
 python3 -I supply/ai_share/build_ai_share.py supply/ai_share/inputs/ai_share_inputs.json model/results/gap_results_v4_4.json gov/out/gov_ledger.json supply/ai_share/out/ai_share_balance.json
+# Facility power per chip (workstream 15): reads the WS2 Epoch rollup (product mix) and the WS6 racks inputs; its
+# fac_ws15 block feeds gap model v4.6, so run it before the gap model
+python3 -I supply/facility_power/build_facility_power.py supply/facility_power/inputs/facility_power_inputs.json supply/accelerators/out/epoch_rollup.json supply/racks/inputs/racks_inputs.json supply/facility_power/out/facility_power_balance.json
 python3 -I model/gap_model_v4.py
 # The optics ban case and the racks inputs take US chips over global chips and the 2027 US power headroom from the
-# gap-model results by hand (model v4.5: 0.758 / 0.698 / 0.635; headroom −6.1 / 3.0 / 12.2 GW in 2026-2028; the tracker
-# lines too); re-run them after the gap model
+# gap-model results by hand (model v4.6: 0.758 / 0.698 / 0.635 on the chip-count basis, which WS15 leaves unchanged;
+# headroom −6.2 / 3.3 / 12.5 GW in 2026-2028; the tracker lines too); re-run them after the gap model
 # Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
 python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json
 python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/racks/out/racks_balance.json
@@ -1279,3 +1432,9 @@ https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2
 server energy paths for WS13; the values we read off its Figure 9 are ours.
 JLL, North America Data Center Report (year-end 2025 and midyear 2026): figures
 as stated in its press releases.
+Epoch AI's site data (CC BY 4.0) also give the design peak PUE by owner in WS15;
+the owner groups and weights are ours. Rack and chip power for WS15 come from
+vendor documents (Nvidia DGX user guides, HPE and Lenovo product sheets, Google
+Cloud TPU and AWS Trainium pages) and from TrendForce and SemiAnalysis as stated
+in their published text; the sources block in
+`supply/facility_power/out/facility_power_balance.json` lists the URLs.
