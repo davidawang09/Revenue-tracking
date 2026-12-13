@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 29,
- "n_files": 139,
+ "n_assets": 30,
+ "n_files": 142,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1333,6 +1333,51 @@
     "supply/chains/inputs/chains_inputs.json::sources": 36
    },
    "last_commit": "2026-12-13",
+   "access_check": null
+  },
+  {
+   "id": "ws23_rent",
+   "ws": "WS23",
+   "title": "Economic rent by link (who earns more than a normal margin, and how that moves)",
+   "side": "rent",
+   "link": "all",
+   "record": "link x year (13 links, 2026-2030; 100,000 draws); parts by company (31); 5 cases; the price valve",
+   "count": [
+    "supply/rent/out/rent_balance.json::rent_links",
+    "supply/rent/inputs/rent_inputs.json::cases"
+   ],
+   "paths": [
+    "supply/rent/"
+   ],
+   "source": "Company results for Q3 2026 (Nvidia, TSMC, SK hynix, Samsung, Broadcom, Innolight, Vertiv, GE Vernova, Siemens Energy, HD Hyundai Electric, EMCOR, Digital Realty, CoreWeave), PJM auction results and the PJM market monitor, through press pages and search snippets",
+   "source_type": "company results, market operator, press",
+   "host": "search snippets; www.pjm.com, insidelines.pjm.com",
+   "access": "session",
+   "as_of": "2026-12-13",
+   "label": "F2 / E / I",
+   "feeds": "reads the gap model, the money model, the ledger and the credit model; joins a rent note to each ledger row; does not feed the gap model",
+   "gap": "Every 'normal' margin is from memory of company history (sec.gov is blocked). Micron is sized, not measured. The repo has no balance for conventional DRAM wafers, and memory is 69% of the pool. The 2027-2030 path is a rule with stated factors, not a forecast.",
+   "files": [
+    {
+     "path": "supply/rent/build_rent.py",
+     "what": "Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (13 links, 31 parts by company), the 2027-2030 path by a stated rule on the ledger states, the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs and the bottleneck ledger; does not feed the gap model"
+    },
+    {
+     "path": "supply/rent/inputs/rent_inputs.json",
+     "what": "Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases"
+    },
+    {
+     "path": "supply/rent/out/rent_balance.json",
+     "what": "Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (13 links: rent now, measured part, path to 2030, indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `valve`, `memo` (clouds and neoclouds) and `checks`"
+    }
+   ],
+   "n_files": 3,
+   "bytes": 112105,
+   "record_counts": {
+    "supply/rent/out/rent_balance.json::rent_links": 13,
+    "supply/rent/inputs/rent_inputs.json::cases": 5
+   },
+   "last_commit": null,
    "access_check": null
   },
   {
