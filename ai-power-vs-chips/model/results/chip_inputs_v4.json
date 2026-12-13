@@ -588,5 +588,57 @@
    0.88,
    1.25
   ]
+ },
+ "memory_tax": {
+  "chip27": [
+   39.34,
+   34.46,
+   43.99
+  ],
+  "chip28": [
+   45.77,
+   37.41,
+   54.35
+  ],
+  "factor": {
+   "2027": 0.921,
+   "2028": 0.989
+  },
+  "p_money_sets_2027": 0.748,
+  "p_money_sets_2028": 0.94,
+  "basis": "WS24 memory-tax case: money ceilings x the factors, other ceilings unchanged (p50, p10, p90)"
+ },
+ "low_2027": {
+  "chip27": [
+   37.7,
+   33.51,
+   42.12
+  ],
+  "chip28": [
+   45.77,
+   37.41,
+   54.35
+  ],
+  "basis": "Both downside cases together: the memory tax on the money ceiling and the 2027 substrate ceiling at 0.8 x the plan (p50, p10, p90)"
+ },
+ "substrates_materials_gap": {
+  "chip27": [
+   38.9,
+   34.57,
+   43.32
+  ],
+  "chip28": [
+   46.26,
+   37.83,
+   54.83
+  ],
+  "factor_on_2027_ceiling": 0.874,
+  "substrate_ceiling_2027_gw_p10_p50_p90": [
+   35.01,
+   40.0,
+   45.61
+  ],
+  "p_substrates_set_2027": 0.654,
+  "basis": "Case: 2027 substrate ceiling at 0.8 x the plan at P50 (a maker's statement); 2028 unchanged (p50, p10, p90)"
  }
 }

@@ -1,0 +1,175 @@
+{
+ "_about": "WS24 (2026-12-13). Memory balance for 2026-2028: standard DRAM (wafers by maker, the wafers HBM takes, bits per wafer, demand by use), with NAND as a side line; the contract-price path; the memory content of one facility GW of AI and its share of the AI bill; and what the memory price rise does to the money ceiling of the gap model. Ranges are [P10, P50, P90]. Labels: F = read on an opened page (TrendForce pages opened 2026-12-13); F2 = seen only in search-result text; E = estimate; I = inference. Wafer numbers are thousand wafer starts per month (k wpm). EB = 1e9 GB.",
+ "_sources": {
+  "tf_dram_2028_risk": "https://www.trendforce.com/presscenter/news/20261127-13327.html",
+  "tf_2027_revenue_cut": "https://www.trendforce.com/presscenter/news/20261125-13321.html",
+  "tf_2027_diverging": "https://www.trendforce.com/presscenter/news/20260730-13158.html",
+  "tf_hbm_config": "https://www.trendforce.com/presscenter/news/20260804-13166.html",
+  "tf_csp_capex_share": "https://www.trendforce.com/presscenter/news/20260825-13198.html",
+  "tf_nand_2027": "https://www.trendforce.com/presscenter/news/20261119-13314.html",
+  "tf_4q26_contract": "https://www.trendforce.com/presscenter/news/20260930-13258.html",
+  "tf_hbm_30pct": "https://www.trendforce.com/news/2026/09/29/news-samsung-sees-hbm-taking-nearly-30-of-industry-dram-capacity-in-2027-up-from-20-currently/",
+  "tf_new_capacity": "https://www.trendforce.com/news/2026-10-06/news-micron-sees-tighter-memory-supply-through-fy28-when-will-the-big-threes-new-capacity-arrive/",
+  "tf_cxmt": "https://www.trendforce.com/news/2026/09/24/news-cxmt-ymtc-ramp-memory-capacity-but-chinas-ai-cloud-boom-could-soak-up-new-supply-through-2027/",
+  "tf_skh_1m": "https://www.trendforce.com/news/2026/06/05/news-sk-hynix-reportedly-to-double-dram-capacity-to-1m-monthly-wafers-by-2030-speeds-yongin-expansion/",
+  "tf_skh_3q26": "https://www.trendforce.com/news/2026/10/28/news-sk-hynix-3q26-opm-hits-record-80-says-dram-hbm-effectively-sold-out-to-2029-14-lta-customers-signed/",
+  "tf_kioxia": "https://www.trendforce.com/news/2026/07/31/news-kioxia-1qfy26-gross-margin-hits-80-reaffirms-50-lta-target-for-2028/",
+  "tf_cleanrooms": "https://www.trendforce.com/news/2026/02/26/news-memory-giants-hbm-cleanroom-race-samsung-sk-hynix-fast-track-micron-acquires/",
+  "ws3": "supply/hbm/out/hbm_balance.json (HBM wafers by maker, HBM bits, GB per facility kW)",
+  "ws4c": "supply/money/inputs/money_inputs.json and supply/money/out/money_balance.json",
+  "outside_views_f2": "Goldman (DRAM short by 5.1% in 2027 and 1.2% in 2028), Gartner Jun-2026 (6.9% in 2026, 3.6% in 2027), SemiAnalysis (high single digits in 2026, low-to-mid teens in 2027), Apacer CEO (non-HBM bits +15% a year against demand +22%): all from search-result text"
+ },
+ "draws": 100000,
+ "seed": 20261214,
+ "years": [2026, 2027, 2028],
+
+ "wafers": {
+  "_note": "DRAM wafer capacity at the end of 2025 and the adds in each year, k wpm. Effective capacity in year y = capacity at the end of y-1 + in_year_yield x add in y: a fab added late in the year gives little output in that year (cycle time about 4 months), so most of a year's add shows up in the next year's output.",
+  "in_year_yield": [0.2, 0.28, 0.4],
+  "in_year_yield_basis": "E. A linear ramp with one quarter of cycle time gives 0.28. TrendForce (F): 2027 ramps are in the second half and 'substantial output contributions are not expected to materialize until 2028'; Schulz Research via TrendForce (F): much of the next wave arrives in late 2028.",
+  "makers": {
+   "Samsung": {"end_2025": [620, 650, 680], "add_2026": [25, 40, 55], "add_2027": [45, 70, 95], "add_2028": [70, 110, 150], "label": "F2 level, F and E adds",
+    "basis": "650-700k total (TrendForce cite, F2). P4 at Pyeongtaek ramps in 2026-2027 and was pulled forward (F); P5 tool install from 2Q27, operations from late 2027 or 2028 (F); +110k in 2028 (SemiAnalysis, from WS3)."},
+   "SK hynix": {"end_2025": [490, 510, 530], "add_2026": [60, 80, 100], "add_2027": [50, 70, 95], "add_2028": [60, 90, 120], "label": "F level, F and E adds",
+    "basis": "About 550k in mid-2026, of which Wuxi about 200k (The Elec via TrendForce, F). M15X starts in 2H26 at 40k and reaches about 80k in 2027 (F). Yongin fab 1: first tool install moved to February 2027; 360k by 1H 2030 (F). +90k in 2028 (SemiAnalysis, from WS3)."},
+   "Micron": {"end_2025": [340, 360, 380], "add_2026": [5, 15, 25], "add_2027": [35, 50, 65], "add_2028": [80, 115, 140], "label": "F2 level, F and E adds",
+    "basis": "About 375k in 2026 (implied by a Citrini comparison with CXMT, F2). Tongluo (bought from PSMC) phase 1 in 2H27 is more than 10% of Micron's capacity as of 4Q26 (TrendForce, F); Idaho ID1 first wafers around mid-2027; next adds in 2H28 (ID2, Japan) (F). +115k in 2028 (SemiAnalysis, from WS3)."},
+   "CXMT": {"end_2025": [250, 280, 300], "add_2026": [40, 55, 70], "add_2027": [65, 85, 105], "add_2028": [50, 80, 110], "label": "F level, E adds",
+    "basis": "About 320k in September 2026, 420k by 2027 (Commercial Times via TrendForce, F). Output is mostly for China (F). +80k in 2028 (SemiAnalysis, from WS3)."},
+   "Others": {"end_2025": [95, 110, 125], "add_2026": [0, 3, 6], "add_2027": [0, 3, 6], "add_2028": [0, 3, 6], "label": "E",
+    "basis": "Nanya, Winbond, PSMC and others (E)."}
+  }
+ },
+
+ "hbm": {
+  "_note": "HBM wafer starts come from WS3 (2026 and 2027, by maker). 2028 = 2027 x the growth below.",
+  "wafer_range": [0.92, 1.0, 1.08],
+  "wafer_growth_2028": [0.85, 1.05, 1.3],
+  "wafer_growth_2028_basis": "E. Low and middle = the demand view: money caps 2028 chips at +12% in GW (gap model), and Rubin Ultra moves to 8-high stacks (192 GB against 288 GB per GPU, WS3), so the HBM that buyers can use grows little; wafers that HBM does not need go back to standard DRAM. High = the makers' plan (WS3: bit supply +40%).",
+  "bit_growth_2027": [1.5, 1.55, 1.6],
+  "bit_growth_2027_basis": "TrendForce (F): HBM bit shipments +50-60% in 2027, 'still insufficient to keep pace with demand growth'.",
+  "bits_per_wafer_growth_2028": [1.05, 1.15, 1.25],
+  "share_of_dram_bits_2026": 0.09,
+  "share_basis": "TrendForce (WS3 anchor): HBM about 9% of DRAM bits in 2026 and 13% in 2027; HBM takes about three times the wafer area per bit (F)."
+ },
+
+ "standard_dram": {
+  "bits_per_wafer_growth": [1.1, 1.14, 1.18],
+  "bits_per_wafer_basis": "E. Node moves (1a to 1b to 1c) and fewer product changeovers (TrendForce, F). Set so that total 2027 bit growth brackets TrendForce's +24% (F2) and non-HBM bit growth sits near the 15% that Apacer's CEO gave (F2).",
+  "undersupply_2026": [0.015, 0.05, 0.085],
+  "undersupply_2026_basis": "Outside views of the 2026 shortfall: TrendForce 1-2% (F), Gartner 6.9% (F2), SemiAnalysis high single digits (WS3). Applied to standard DRAM.",
+  "demand_share_2026": {"server": 0.46, "mobile": 0.25, "pc": 0.12, "other": 0.17},
+  "demand_share_basis": "TrendForce (F): HBM and RDIMM together are 51% of 2026 DRAM bit supply; HBM is 9%, so server DRAM is about 42% of all bits and 46% of standard bits. The split of the rest is E.",
+  "demand_growth_2027": {"server": [1.26, 1.33, 1.4], "mobile": [0.92, 0.97, 1.02], "pc": [0.9, 0.95, 1.0], "other": [0.97, 1.02, 1.07]},
+  "demand_growth_2027_basis": "Server: shipments grow faster than the 17% of 2026 and content per server rises (SOCAMM, CPU memory), less the cuts already made (lower RDIMM capacity per server in 1H26; Nvidia halved the SOCAMM capacity of the Vera Rubin modules) (TrendForce, F); TrendForce sees server DRAM plus HBM bit supply +27% and still short (F). Phones and notebooks: shipments fall again in 2027 and brands cut memory per device (F). Chinese clouds cut 2027 server DRAM orders outside long-term agreements from early 4Q26; North American clouds took that supply (F).",
+  "demand_growth_2028": {"server": [1.12, 1.2, 1.28], "mobile": [1.0, 1.08, 1.18], "pc": [1.0, 1.08, 1.16], "other": [1.0, 1.05, 1.1]},
+  "demand_growth_2028_basis": "E. Server: TrendForce expects server shipment growth to slow in 2028 (F); the gap model has 2028 chips +12% in GW because money binds. Phones and PCs: memory per device comes back as prices fall.",
+  "inventory_rebuild_2028": [0.0, 0.02, 0.04],
+  "inventory_basis": "E. Low-cost inventories are used up by 2027 (TrendForce, F); buyers rebuild stock when supply frees up.",
+  "state_thresholds": {"binds_below": -0.03, "loose_above": 0.02},
+  "state_basis": "E. Sufficiency = supply / wanted demand - 1. Below -3% the market is short (binds); between -3% and +2% it is sold out but not short (tight); above +2% buyers have a choice (loose)."
+ },
+
+ "nand": {
+  "bit_supply_growth_2027": [1.25, 1.275, 1.3],
+  "bit_demand_growth_2027": [1.14, 1.19, 1.24],
+  "capex_2027_b": 29.9,
+  "basis": "TrendForce (F): 2027 bit supply +25-30%; capex +26.7% to $29.9B; Chinese clouds cut 2027 enterprise-SSD orders by more than North American clouds added; contract prices fall 0-5% in 1Q27 and every category falls from 2Q27; 2027 revenue $419.3B (+29%). Kioxia expects bit demand to grow in the high teens in 2026 (F). Demand growth 2027 is E.",
+  "undersupply_2026": [0.0, 0.03, 0.06]
+ },
+
+ "prices": {
+  "_note": "Contract-price index by quarter, 3Q26 = 1.00 (the quarter the rent model calls 'now'). The base path follows TrendForce's quarterly guides (F for the guides, E for the 2028 pace); the bear path is TrendForce's bear case (declines from 4Q27). The makers' path keeps prices at the 2027 level through 2028.",
+  "standard_dram_qoq": {
+   "base": {"4Q26": [0.10, 0.125, 0.15], "1Q27": [0.03, 0.055, 0.08], "2Q27": [0.0, 0.02, 0.05], "3Q27": [-0.02, 0.0, 0.02], "4Q27": [-0.03, 0.0, 0.02], "1Q28": [-0.10, -0.06, -0.02], "2Q28": [-0.15, -0.10, -0.05], "3Q28": [-0.15, -0.10, -0.05], "4Q28": [-0.15, -0.10, -0.05]},
+   "bear": {"4Q26": [0.10, 0.125, 0.15], "1Q27": [0.0, 0.03, 0.06], "2Q27": [-0.02, 0.0, 0.02], "3Q27": [-0.03, 0.0, 0.01], "4Q27": [-0.10, -0.06, -0.03], "1Q28": [-0.16, -0.11, -0.07], "2Q28": [-0.18, -0.13, -0.08], "3Q28": [-0.18, -0.13, -0.08], "4Q28": [-0.15, -0.10, -0.05]},
+   "makers": {"4Q26": [0.10, 0.125, 0.15], "1Q27": [0.03, 0.055, 0.08], "2Q27": [0.01, 0.03, 0.06], "3Q27": [0.0, 0.02, 0.04], "4Q27": [0.0, 0.01, 0.03], "1Q28": [-0.02, 0.0, 0.02], "2Q28": [-0.02, 0.0, 0.02], "3Q28": [-0.02, 0.0, 0.02], "4Q28": [-0.02, 0.0, 0.02]}
+  },
+  "standard_dram_basis": "TrendForce (F): conventional DRAM contract +10-15% in 4Q26; increases narrow through 2027 and may level off in 2H27; base case: prices fall in every category from 1Q28; bear case: falls begin in 4Q27 and widen in 2028. 1Q27 +3-8% is F2. The size of the 2028 falls is E: this balance has standard DRAM about 12% over wanted demand in 2028, and with a short-run price elasticity of -0.3 to -0.5 the price must fall 25-40% for demand to take that supply, which is about 10% a quarter from 2Q28 (earlier downturns ran at 10-20% a quarter; long-term agreements with floors slow this one).",
+  "nand_qoq": {
+   "base": {"4Q26": [0.08, 0.105, 0.13], "1Q27": [-0.05, -0.025, 0.0], "2Q27": [-0.10, -0.06, -0.03], "3Q27": [-0.12, -0.08, -0.04], "4Q27": [-0.12, -0.08, -0.04], "1Q28": [-0.10, -0.06, -0.02], "2Q28": [-0.10, -0.06, -0.02], "3Q28": [-0.08, -0.04, 0.0], "4Q28": [-0.08, -0.04, 0.0]}
+  },
+  "nand_basis": "TrendForce (F): NAND contract +8-13% in 4Q26 (cut from 15-20%); -0-5% in 1Q27; all categories fall from 2Q27 and the falls may widen through the year; spot prices already fell more than 20%. The 2H27 and 2028 pace is E.",
+  "hbm_asp_growth_2027": [1.7, 2.21, 2.4],
+  "hbm_asp_growth_2028": [0.8, 0.95, 1.1],
+  "hbm_basis": "TrendForce (F): 2027 blended HBM ASP +121% (contract prices +70-140%); SK hynix has finished 2027 volume and price talks (F). 2028 is E: the talks happen in 2H 2027, when (in the base case) the contracted 2027 bits are more than the chip count needs, standard DRAM contract prices are about to fall and three makers are qualified; a new generation (HBM4E) at a premium offsets part of the cut on the older one.",
+  "cost_share_of_price_now": {"standard_dram": [0.13, 0.16, 0.19], "hbm": [0.32, 0.38, 0.45], "nand": [0.18, 0.22, 0.27]},
+  "normal_margin": {"standard_dram": [0.2, 0.28, 0.35], "hbm": [0.25, 0.32, 0.4], "nand": [0.02, 0.08, 0.14]},
+  "cost_decline_per_year": [0.03, 0.07, 0.11],
+  "cost_basis": "E. Cost share now = 1 - operating margin now by product (rent inputs). Normal margins by product are E (see the rent inputs). Unit cost falls a few percent a year with node moves."
+ },
+
+ "ai_content": {
+  "_note": "Memory inside one facility GW of AI (facility GW = chip TDP x 1.9, the model basis; 1 facility GW = 526 MW of accelerator TDP).",
+  "hbm_usd_gb_2026": [12, 15, 18],
+  "hbm_gb_per_kw_factor_2028": [0.7, 0.85, 1.0],
+  "hbm_factor_basis": "WS3: 8-high stacks on Rubin Ultra cut GB per kW to 0.55-0.85 of the 12-high level; here part of the 2028 mix.",
+  "host_dram_pb_per_gw": {"2026": [70, 95, 120], "2027": [75, 100, 130], "2028": [80, 110, 150]},
+  "host_dram_basis": "GB300 NVL72: 17.3 TB of LPDDR5X for 72 GPUs of 1.4 kW = 173 GB per kW of TDP = 91 PB per facility GW (E from the published rack memory). Vera Rubin NVL144: 54 TB planned for 72 packages of about 2.1 kW (357 GB per kW), halved to 27 TB (TrendForce, F) = 94 PB per GW. Custom-chip hosts carry less (E). Storage and CPU nodes of the cluster add 20-30% (E). 2028: part of the cut comes back as prices fall (E).",
+  "server_dram_usd_gb_mid_2025": [3.8, 4.3, 4.8],
+  "server_dram_rise_2h25": 1.64,
+  "server_dram_rise_2026": 3.7,
+  "server_dram_avg_2026_over_4q25": [2.3, 2.6, 2.9],
+  "server_dram_basis": "TrendForce (F): server DRAM contract +64% in 2H25 and about +270% in 2026. The mid-2025 level (a 64 GB RDIMM near $275) and the within-year path are E.",
+  "host_price_factor": [0.7, 0.85, 1.0],
+  "host_price_basis": "E. LPDDR5X per GB sells below server DDR5; SOCAMM modules carry a premium.",
+  "ssd_eb_per_gw": [3.0, 5.0, 8.0],
+  "ssd_basis": "E. Enterprise SSD bit demand +80% in 2026 on AI inference (TrendForce, F); AI clusters taken as 40-50% of enterprise SSD bits, about 5 EB per facility GW.",
+  "essd_usd_gb_mid_2025": [0.08, 0.1, 0.12],
+  "essd_rise_2h25": 1.35,
+  "essd_rise_2026": 3.35,
+  "essd_avg_2026_over_4q25": [2.1, 2.4, 2.7],
+  "essd_avg_2027_over_2026": [1.0, 1.1, 1.25],
+  "essd_avg_2028_over_2027": [0.6, 0.72, 0.85],
+  "essd_basis": "TrendForce (F): enterprise SSD +35% in 2H25 and +235% in 2026; NAND contract falls through 2027 (enterprise holds better than consumer, E). Levels are E."
+ },
+
+ "general_servers": {
+  "_note": "The memory bill for general-purpose servers at the five US hyperscalers (Alphabet, Amazon, Microsoft, Meta, Oracle). It is capex but not AI cluster spend, so a rise takes money away from accelerators unless capex rises to cover it.",
+  "rdimm_share_of_dram_bits_2026": 0.42,
+  "dram_bit_supply_2026_eb": [44.5, 46.9, 48.7],
+  "dram_bits_basis": "WS3 anchor: 2026 DRAM demand 49.4 EB (SemiAnalysis) x (1 - shortfall).",
+  "hyperscaler_share_of_rdimm_bits": [0.3, 0.38, 0.45],
+  "share_basis": "E. The five buy roughly half of the world's server units; AI hosts on LPDDR are not in RDIMM.",
+  "price_discount_to_contract": [0.75, 0.85, 0.95],
+  "discount_basis": "E. Long-term agreements signed from 2Q26 carry price ceilings and their increases lag the market (TrendForce, F).",
+  "bit_growth_2027": [1.15, 1.22, 1.28],
+  "bit_growth_2028": [1.08, 1.15, 1.22],
+  "essd_bill_2026_b": [25, 38, 50],
+  "essd_bit_growth": [1.1, 1.2, 1.3],
+  "buyers": ["Alphabet", "Amazon", "Microsoft", "Meta", "Oracle"],
+  "outside_check": "TrendForce (F): DRAM and NAND are 47% of the major clouds' capex in 2026 and 68% in 2027, with capex +98% and +50%. That count includes HBM inside accelerators and all the memory in AI clusters; this block is the general-purpose part only."
+ },
+
+ "shipments_for_rent": {
+  "_note": "Bits SOLD, for the rent model (supply/rent). The balance above is bits that can be made against bits wanted; rent needs the bits that buyers take. All of this block is E unless a label says otherwise.",
+  "hbm_ship_per_content": [1.2, 1.29, 1.4],
+  "hbm_ship_per_content_basis": "HBM shipped per GB that ends inside an accelerator counted that year. WS3: 1.29 in the 2027 plan (need 6.27 EB against content 4.86 EB); it was 1.48 in 2026 (4.27 against 2.89 EB: pipeline, assembly loss, China, stock build and a residual).",
+  "hbm_share_of_excess_taken": {"2027": [0.2, 0.5, 0.8], "2028": [0.0, 0.2, 0.5]},
+  "hbm_share_of_excess_taken_basis": "The makers' 2027 bits are contracted (TrendForce: +50-60%; SK hynix: 2027 volume and price final, F). The gap model's 2027 chip count (money, power, substrates and logic set it) needs fewer bits than that. Share of the difference that buyers still take (into stock, or into taller stacks than planned): half in 2027 (contracts), one fifth in 2028 (2028 volumes are not final). History: memory contracts were re-cut in 2019 and 2023 when demand fell short.",
+  "uplift_in_surplus": [0.0, 0.03, 0.06],
+  "uplift_basis": "Extra bits that buyers take when the price falls (more memory per server and per phone). Small within one year.",
+  "nand_bit_supply_growth_2028": [1.15, 1.2, 1.27],
+  "nand_bit_demand_growth_2028": [1.14, 1.2, 1.26],
+  "nand_2028_basis": "E. Supply: 2027 capex +26.7% (TrendForce, F) feeds 2028 bits; YMTC's third Wuhan fab ramps in 2027 (F). Demand: enterprise SSD keeps growing; phones and PCs recover a little at lower prices.",
+  "q3_2026_run_rate_vs_2026_average": {"standard_dram": 1.02, "hbm": 1.06, "nand": 1.02},
+  "run_rate_basis": "The rent model's 'now' is the 3Q26 quarter x 4. Bits in 3Q26 against the 2026 quarterly average: standard DRAM and NAND grow about 15% a year (about 3.5% a quarter), HBM about 60% a year. HBM cross-check: SK hynix HBM revenue KRW 9.4T in 2Q26 (S&P Global, F2) against about KRW 41T for the year on WS3's bits and price."
+ },
+ "lta": {
+  "_note": "Long-term agreements: what is contracted for 2027 and 2028.",
+  "rows": [
+   {"who": "SK hynix", "what": "14 customers (10 in 2Q26), typical term five years; cover more than 50% of planned 2027 and 2028 capacity; DRAM and HBM 'effectively sold out through 2029'; 2027 HBM volume and price are final", "label": "F (TrendForce, 28 Oct 2026)"},
+   {"who": "Samsung", "what": "10 signed and 10 in talks; five-year terms with a yearly price reset; aim: 60-70% of 2030 capacity; most carry prepayments", "label": "F2 (TechNews citing Nomura, 9 Dec 2026)"},
+   {"who": "Micron", "what": "16 to 26 agreements (sources differ), five years, take-or-pay, with a floor price; deposits $12.7B to $22B (sources differ)", "label": "F2"},
+   {"who": "Kioxia", "what": "on track for 50% volume cover in calendar 2028", "label": "F (TrendForce, 31 Jul 2026)"},
+   {"who": "All", "what": "some agreements signed from 2Q26 carry price ceilings; under them price rises lag the market average", "label": "F (TrendForce, 25 Aug and 30 Sep 2026)"}
+  ]
+ },
+
+ "outside_views": {
+  "dram_sufficiency": {"TrendForce": {"2026": [-0.02, -0.01], "2027": "wider than 2026", "label": "F"}, "Gartner (Jun 2026)": {"2026": -0.069, "2027": -0.036, "label": "F2"}, "Goldman": {"2027": -0.051, "2028": -0.012, "label": "F2"}, "SemiAnalysis": {"2026": "high single digits short", "2027": "low-to-mid teens short", "label": "F (WS3)"}},
+  "bit_supply_growth_2027": {"TrendForce total DRAM": 0.24, "TrendForce server DRAM plus HBM": 0.27, "Apacer CEO, non-HBM": 0.15},
+  "makers": "Micron (30 Sep 2026): supply and demand may tighten further in fiscal 2027 and 2028; SK hynix: shortage through 2030; YMTC: at least three more years (F, via TrendForce)",
+  "revenue": {"dram_2027_b": 1150, "dram_2027_growth": 0.69, "nand_2027_b": 419.3, "nand_2027_growth": 0.29, "label": "F (TrendForce, 25 Nov 2026)"}
+ }
+}

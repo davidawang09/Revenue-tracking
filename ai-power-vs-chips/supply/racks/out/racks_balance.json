@@ -483,7 +483,23 @@
    "2027": 0.6,
    "_note": "share of AI chips (units) with liquid cooling, TrendForce 2026-08-17 (F)"
   },
-  "note": "a cooling squeeze delays halls (power side), not chip output: racks wait for CDUs. 2027 US power headroom (gap model median, input us_power_headroom_gw_p50; v4.7) is the buffer."
+  "note": "a cooling squeeze delays halls (power side), not chip output: racks wait for CDUs. 2027 US power headroom (gap model median, input us_power_headroom_gw_p50; v4.7) is the buffer.",
+  "cooling_supply_2028_gw_p10_p50_p90": [
+   44.1,
+   51.7,
+   60.5
+  ],
+  "liquid_gw_needed_2028_p10_p50_p90": [
+   34.8,
+   42.4,
+   50.5
+  ],
+  "p_cooling_short_2028": 0.127,
+  "short_2028_gw_p50_p90_if_short": [
+   3.03,
+   8.92
+  ],
+  "note_2028": "E: 2027 supply x CDU capacity growth in 2028 (no maker gives a 2028 number); need follows the model's 2028 chips and product mix"
  },
  "parts_per_gw": {
   "2026": {

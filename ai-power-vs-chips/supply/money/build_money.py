@@ -320,6 +320,17 @@ def med(lmh):
 cases["capex_2027_flat_on_2026 (all buyers)"] = case_stats(
     run(U, Upr, None, {(b, "2027"): med(B[b]["capex_b"]["2026"]) / med(B[b]["capex_b"]["2027"]) for b in names}))
 
+# WS24 (supply/dram/build_dram.py): the memory tax. Factors on capex from the memory balance: general-purpose server
+# memory takes more of hyperscaler capex than in 2026, and host DRAM and SSD in custom-chip clusters cost more than
+# the +$0.3B per GW assumed above. A case only: the base and the chip-model hand-off do not change.
+import os as _os
+_dram = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "dram", "out", "dram_balance.json")
+if _os.path.exists(_dram):
+    _mt = json.load(open(_dram))["for_money_case"]["scale"]
+    _hyp = ["Alphabet", "Amazon", "Microsoft", "Meta", "Oracle"]
+    cases["memory_tax_2027_2028 (WS24)"] = case_stats(run(U, Upr, None, {
+        (b, y): (_mt[y]["hyperscalers"] if b in _hyp else _mt[y]["others"]) for y in ("2027", "2028") for b in names}))
+
 # scale on every buyer's 2027 capex at which the median buyer-funded Nvidia revenue equals the FY28 guide
 lo_f, hi_f = 0.8, 2.0
 for _ in range(30):

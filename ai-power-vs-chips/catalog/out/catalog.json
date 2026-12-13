@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 30,
- "n_files": 142,
+ "n_assets": 32,
+ "n_files": 149,
  "assets": [
   {
    "id": "sites_epoch",
@@ -703,7 +703,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 133112,
+   "bytes": 134483,
    "record_counts": {
     "supply/money/inputs/money_inputs.json::buyers": 11
    },
@@ -788,7 +788,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 47476,
+   "bytes": 49199,
    "record_counts": {
     "supply/racks/inputs/racks_inputs.json::odm": 11,
     "supply/racks/inputs/racks_inputs.json::products": 19
@@ -1341,7 +1341,7 @@
    "title": "Economic rent by link (who earns more than a normal margin, and how that moves)",
    "side": "rent",
    "link": "all",
-   "record": "link x year (13 links, 2026-2030; 100,000 draws); parts by company (31); 5 cases; the price valve",
+   "record": "link x year (15 links, 2026-2030; 100,000 draws); parts by company (35); 5 cases; the price valve",
    "count": [
     "supply/rent/out/rent_balance.json::rent_links",
     "supply/rent/inputs/rent_inputs.json::cases"
@@ -1349,14 +1349,14 @@
    "paths": [
     "supply/rent/"
    ],
-   "source": "Company results for Q3 2026 (Nvidia, TSMC, SK hynix, Samsung, Broadcom, Innolight, Vertiv, GE Vernova, Siemens Energy, HD Hyundai Electric, EMCOR, Digital Realty, CoreWeave), PJM auction results and the PJM market monitor, through press pages and search snippets",
+   "source": "Company results for Q3 2026 (Nvidia, TSMC, SK hynix, Samsung, Micron, Kioxia, SanDisk, Broadcom, Innolight, Vertiv, GE Vernova, Siemens Energy, HD Hyundai Electric, EMCOR, Digital Realty, CoreWeave), PJM auction results and the PJM market monitor, through press pages and search snippets; memory volumes and prices for 2027-2028 from WS24",
    "source_type": "company results, market operator, press",
    "host": "search snippets; www.pjm.com, insidelines.pjm.com",
    "access": "session",
    "as_of": "2026-12-13",
    "label": "F2 / E / I",
-   "feeds": "reads the gap model, the money model, the ledger and the credit model; joins a rent note to each ledger row; does not feed the gap model",
-   "gap": "Every 'normal' margin is from memory of company history (sec.gov is blocked). Micron is sized, not measured. The repo has no balance for conventional DRAM wafers, and memory is 69% of the pool. The 2027-2030 path is a rule with stated factors, not a forecast.",
+   "feeds": "reads the gap model, the money model, the memory balance, the ledger and the credit model; joins a rent note to each ledger row; does not feed the gap model",
+   "gap": "Every 'normal' margin is from memory of company history (sec.gov is blocked). The split of each memory maker's revenue into standard DRAM, HBM and NAND is an estimate (the maker totals are reported); HBM margins and CXMT are not measured; YMTC, Nanya and Winbond are not counted. Memory is about 74% of the pool. Outside memory in 2027-2028, the path is a rule with stated factors, not a forecast.",
    "files": [
     {
      "path": "supply/rent/build_rent.py",
@@ -1372,10 +1372,111 @@
     }
    ],
    "n_files": 3,
-   "bytes": 112105,
+   "bytes": 145787,
    "record_counts": {
-    "supply/rent/out/rent_balance.json::rent_links": 13,
+    "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
+   },
+   "last_commit": "2026-12-13",
+   "access_check": null
+  },
+  {
+   "id": "ws24_dram",
+   "ws": "WS24",
+   "title": "Memory balance 2026-2028: standard DRAM wafers and bits, HBM, NAND, contract-price paths, memory inside the AI bill",
+   "side": "chips",
+   "link": "dram, hbm, nand, money",
+   "record": "maker x year (wafer capacity, 5 makers, 2025-2028); use x year (bit demand); quarter (price index, 4Q26-4Q28, 3 DRAM paths and 1 NAND path); 100,000 draws",
+   "count": [
+    "supply/dram/out/dram_balance.json::wafers.by_maker",
+    "supply/dram/inputs/dram_inputs.json::_sources",
+    "supply/dram/inputs/dram_inputs.json::lta.rows"
+   ],
+   "paths": [
+    "supply/dram/"
+   ],
+   "source": "TrendForce press notes and news pages, 26 Feb to 27 Nov 2026 (14 pages opened in full); company results of SK hynix, Micron, Kioxia and SanDisk through press pages and search snippets; WS3 for HBM wafers by maker; WS4c for capex and cluster prices",
+   "source_type": "industry research, company results, press",
+   "host": "www.trendforce.com (open); search snippets",
+   "access": "open",
+   "as_of": "2026-12-13",
+   "label": "F / F2 / E",
+   "feeds": "the memory links of the rent model (bits sold and rent per bit for 2027-2028); the case 'memory_tax' in the money, chip and gap models; the dram and nand rows of the ledger",
+   "gap": "Wafer capacity by maker comes from press reports and one research note, not from filings; in-year yield of new capacity, bits per wafer and demand growth by use are estimates; the 2028 pace of price declines is an estimate (TrendForce gives the direction only); NAND 2028 is an estimate; cost per bit and normal margins are from memory of company history.",
+   "files": [
+    {
+     "path": "supply/dram/build_dram.py",
+     "what": null
+    },
+    {
+     "path": "supply/dram/inputs/dram_inputs.json",
+     "what": null
+    },
+    {
+     "path": "supply/dram/out/dram_balance.json",
+     "what": null
+    }
+   ],
+   "n_files": 3,
+   "bytes": 67164,
+   "record_counts": {
+    "supply/dram/out/dram_balance.json::wafers.by_maker": 5,
+    "supply/dram/inputs/dram_inputs.json::_sources": 17,
+    "supply/dram/inputs/dram_inputs.json::lta.rows": 5
+   },
+   "last_commit": null,
+   "access_check": null
+  },
+  {
+   "id": "audit_2027_2028",
+   "ws": "audit",
+   "title": "Depth check of 2027 and 2028: evidence grade of every input, the move of the gap in every model case, rent by link",
+   "side": "all",
+   "link": "all",
+   "record": "input x year (19 inputs, 2027-2028); model case (70); rent link x year (15)",
+   "count": [
+    "catalog/out/audit_2027_2028.json::inputs",
+    "catalog/out/audit_2027_2028.json::tornado",
+    "catalog/out/audit_2027_2028.json::rent_2027_2028.links"
+   ],
+   "paths": [
+    "catalog/audit_inputs_2027_2028.json",
+    "catalog/build_audit_2027_2028.py",
+    "catalog/out/audit_2027_2028.json",
+    "catalog/out/audit_2027_2028.md"
+   ],
+   "source": "Our workstream outputs (ledger, gap-model cases, memory balance, rent model); the evidence notes and grades are hand-kept in catalog/audit_inputs_2027_2028.json",
+   "source_type": "model output",
+   "host": "none",
+   "access": "open",
+   "as_of": "2026-12-13",
+   "label": "I",
+   "feeds": "the Database and model map tab of the doc; the order of the open workstreams (weakest inputs first)",
+   "gap": "A grade says how an input was read (page opened, search text, estimate, assumption), by stated rules. It is not a probability that the input is right.",
+   "files": [
+    {
+     "path": "catalog/audit_inputs_2027_2028.json",
+     "what": null
+    },
+    {
+     "path": "catalog/build_audit_2027_2028.py",
+     "what": null
+    },
+    {
+     "path": "catalog/out/audit_2027_2028.json",
+     "what": null
+    },
+    {
+     "path": "catalog/out/audit_2027_2028.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 164444,
+   "record_counts": {
+    "catalog/out/audit_2027_2028.json::inputs": 19,
+    "catalog/out/audit_2027_2028.json::tornado": 70,
+    "catalog/out/audit_2027_2028.json::rent_2027_2028.links": 15
    },
    "last_commit": null,
    "access_check": null
@@ -1415,7 +1516,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 34575,
+   "bytes": 35472,
    "record_counts": {
     "supply/binding_map/out/binding_map.json::chain": 13
    },
@@ -1469,7 +1570,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 39604,
+   "bytes": 43463,
    "record_counts": {
     "model/inputs/chip_inputs_v4.json::chip27": 14
    },
@@ -1591,9 +1692,9 @@
     }
    ],
    "n_files": 22,
-   "bytes": 1492872,
+   "bytes": 1503383,
    "record_counts": {
-    "model/results/gap_results_v4.json::scenarios": 67
+    "model/results/gap_results_v4.json::scenarios": 70
    },
    "last_commit": "2026-12-13",
    "access_check": null
@@ -1745,13 +1846,21 @@
    "kind": "bottom-up chips",
    "what": "2029-2030 US share by buyer and region (WS22)",
    "replaces": "trend of 0.5-3.5 points a year"
+  },
+  {
+   "version": "v4.11 + case",
+   "date": "2026-12-13",
+   "kind": "bottom-up memory",
+   "what": "Depth check of 2027-2028. Memory balance 2026-2028 (WS24): standard DRAM, HBM and NAND; three new cases in the chip and gap models (memory_tax, substrates_20pct_short_2027, low_2027_memory_and_substrates; base unchanged, 70 cases); memory rent split into three links; a 2028 liquid-cooling row; the audit of every 2027-2028 input (catalog/out/audit_2027_2028.md)",
+   "replaces": "a judgment on the memory state; one memory link sized from three makers"
   }
  ],
  "still_top_down": [
   "2026-2028 on-site nameplate path (v2 assumption; WS7 checks it from the maker side and confirms it, but the base still uses the assumed path)",
   "The 30% weight on the government-pace power case",
   "Correlations: 0.7 year to year, 0.3 between chips and power",
-  "2028 money by buyer before the Q4 2026 guides (WS14 waits for 4 Feb 2027)"
+  "2028 money by buyer before the Q4 2026 guides (WS14 waits for 4 Feb 2027)",
+  "Memory cost inside the money ceiling: the base keeps the WS4c cluster prices; the WS24 memory tax is a case (2027 gap -5.0 GW against -3.6), to be folded into the base with WS14"
  ],
  "problems": []
 }

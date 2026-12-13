@@ -1,5 +1,5 @@
 {
- "_about": "One row per link and year. Chip links in global facility GW, power links in US facility GW. headroom_ratio = supply / demand at P50. status: binds (sets US additions in 30% of runs or more, or ratio at or below 1.02), tight (ratio below 1.25), loose (the rest; a loose link that is short in 15% of runs or more says so). All values are estimates [E] from the workstream named in source.",
+ "_about": "One row per link and year. Chip links in global facility GW, power links in US facility GW. headroom_ratio = supply / demand at P50. status: binds (sets US additions in 30% of runs or more, or ratio at or below 1.02), tight (ratio below 1.25), loose (the rest; a loose link that is short in 15% of runs or more says so). The two memory-market rows (dram, nand; WS24) use their own words: short below -3%, loose above +2%; a short memory market raises price and does not cap the chip count. All values are estimates [E] from the workstream named in source.",
  "calls": [
   {
    "year": 2026,
@@ -85,6 +85,25 @@
  ],
  "rows": [
   {
+   "link_id": "dram",
+   "link": "Standard DRAM (bits made against bits wanted)",
+   "side": "chips",
+   "who": "Samsung, SK hynix, Micron, CXMT",
+   "year": 2026,
+   "unit": "EB of standard DRAM (without HBM)",
+   "supply_p10": 42.7,
+   "supply_p50": 42.7,
+   "supply_p90": 42.7,
+   "demand_p50": 44.9,
+   "headroom_ratio_p50": 0.95,
+   "p_supply_below_demand": 0.967,
+   "p_sets_us_additions": null,
+   "status": "short (raises price; AI servers are served first)",
+   "decimals": 1,
+   "source": "supply/dram/out/dram_balance.json (WS24)",
+   "rent_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2030 $354B by the rule; rent per bit 1.01x in 2028 (3Q26 = 1)"
+  },
+  {
    "link_id": "money",
    "link": "Money (what buyers can pay for)",
    "side": "chips",
@@ -100,7 +119,26 @@
    "p_sets_us_additions": null,
    "status": "calibrated to 2026 shipments (not a limit)",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Buyers pay the rent: about 33% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+   "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+  },
+  {
+   "link_id": "nand",
+   "link": "NAND flash (bits made against bits wanted)",
+   "side": "chips",
+   "who": "Samsung, SK hynix, Kioxia, Micron, SanDisk",
+   "year": 2026,
+   "unit": "bit index (2026 supply = 1)",
+   "supply_p10": 1.0,
+   "supply_p50": 1.0,
+   "supply_p90": 1.0,
+   "demand_p50": 1.03,
+   "headroom_ratio_p50": 0.97,
+   "p_supply_below_demand": 0.898,
+   "p_sets_us_additions": null,
+   "status": "short (raises price; AI servers are served first)",
+   "decimals": 2,
+   "source": "supply/dram/out/dram_balance.json (WS24)",
+   "rent_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2030 $160B by the rule; rent per bit 0.71x in 2028 (3Q26 = 1)"
   },
   {
    "link_id": "optics",
@@ -136,7 +174,7 @@
    "p_sets_us_additions": null,
    "status": "part of usable power",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Owners of existing power plants: rent now about $13B a year (10-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+   "rent_note": "Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
   },
   {
    "link_id": "labor",
@@ -154,7 +192,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.6-15); 2028 $23B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.5-15); 2028 $23B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "onsite",
@@ -190,7 +228,7 @@
    "p_sets_us_additions": 0.958,
    "status": "binds",
    "source": "model/results/gap_results_v4.json (base; P(short) on the 70/30 view)",
-   "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (10-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+   "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
   },
   {
    "link_id": "transformers",
@@ -208,7 +246,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Transformers and high-voltage gear: rent now about $4.9B a year (3.4-6.9); 2028 $5.9B, 2030 $6.1B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Transformers and high-voltage gear: rent now about $4.9B a year (3.4-6.9); 2028 $5.9B, 2030 $6.2B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "cooling",
@@ -244,7 +282,26 @@
    "p_sets_us_additions": 0.0,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (23-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+  },
+  {
+   "link_id": "dram",
+   "link": "Standard DRAM (bits made against bits wanted)",
+   "side": "chips",
+   "who": "Samsung, SK hynix, Micron, CXMT",
+   "year": 2027,
+   "unit": "EB of standard DRAM (without HBM)",
+   "supply_p10": 48.0,
+   "supply_p50": 50.0,
+   "supply_p90": 52.0,
+   "demand_p50": 51.3,
+   "headroom_ratio_p50": 0.98,
+   "p_supply_below_demand": 0.702,
+   "p_sets_us_additions": null,
+   "status": "short (raises price; AI servers are served first)",
+   "decimals": 1,
+   "source": "supply/dram/out/dram_balance.json (WS24)",
+   "rent_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2030 $354B by the rule; rent per bit 1.01x in 2028 (3Q26 = 1)"
   },
   {
    "link_id": "hbm",
@@ -262,7 +319,7 @@
    "p_sets_us_additions": 0.001,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Memory (DRAM, HBM, NAND): rent now about $481B a year (430-534); 2028 $496B, 2030 $313B by the rule; new-business pricing index 0.70 in 2028 (2026 = 1)"
+   "rent_note": "HBM: rent now about $18B a year (13-23); 2027 $81B and 2028 $72B on the WS24 bits and prices, 2030 $62B by the rule; rent per bit 3.30x in 2028 (3Q26 = 1)"
   },
   {
    "link_id": "logic",
@@ -280,7 +337,7 @@
    "p_sets_us_additions": 0.112,
    "status": "tight",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (23-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
   },
   {
    "link_id": "money",
@@ -298,7 +355,26 @@
    "p_sets_us_additions": 0.325,
    "status": "binds",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Buyers pay the rent: about 33% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+   "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+  },
+  {
+   "link_id": "nand",
+   "link": "NAND flash (bits made against bits wanted)",
+   "side": "chips",
+   "who": "Samsung, SK hynix, Kioxia, Micron, SanDisk",
+   "year": 2027,
+   "unit": "bit index (2026 supply = 1)",
+   "supply_p10": 1.25,
+   "supply_p50": 1.28,
+   "supply_p90": 1.3,
+   "demand_p50": 1.23,
+   "headroom_ratio_p50": 1.04,
+   "p_supply_below_demand": 0.188,
+   "p_sets_us_additions": null,
+   "status": "loose (surplus)",
+   "decimals": 2,
+   "source": "supply/dram/out/dram_balance.json (WS24)",
+   "rent_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2030 $160B by the rule; rent per bit 0.71x in 2028 (3Q26 = 1)"
   },
   {
    "link_id": "optics",
@@ -388,7 +464,7 @@
    "p_sets_us_additions": null,
    "status": "part of usable power",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Owners of existing power plants: rent now about $13B a year (10-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+   "rent_note": "Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
   },
   {
    "link_id": "labor",
@@ -406,7 +482,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.6-15); 2028 $23B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.5-15); 2028 $23B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "onsite",
@@ -442,7 +518,7 @@
    "p_sets_us_additions": 0.355,
    "status": "binds",
    "source": "model/results/gap_results_v4.json (base; P(short) on the 70/30 view)",
-   "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (10-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+   "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
   },
   {
    "link_id": "transformers",
@@ -460,7 +536,25 @@
    "p_sets_us_additions": null,
    "status": "loose (short in 16% of runs)",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Transformers and high-voltage gear: rent now about $4.9B a year (3.4-6.9); 2028 $5.9B, 2030 $6.1B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Transformers and high-voltage gear: rent now about $4.9B a year (3.4-6.9); 2028 $5.9B, 2030 $6.2B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+  },
+  {
+   "link_id": "cooling",
+   "link": "Liquid cooling (CDUs, cold plates)",
+   "side": "chips",
+   "who": "Vertiv, Schneider, CoolIT",
+   "year": 2028,
+   "unit": "global liquid-cooled GW",
+   "supply_p10": 44.1,
+   "supply_p50": 51.7,
+   "supply_p90": 60.5,
+   "demand_p50": 42.4,
+   "headroom_ratio_p50": 1.22,
+   "p_supply_below_demand": 0.127,
+   "p_sets_us_additions": null,
+   "status": "tight",
+   "source": "supply/binding_map/out/binding_map.json",
+   "rent_note": "Cooling and in-building electrical gear: rent now about $4.6B a year (3.0-6.8); 2028 $8.7B, 2030 $6.9B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "cowos",
@@ -478,7 +572,26 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (23-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+  },
+  {
+   "link_id": "dram",
+   "link": "Standard DRAM (bits made against bits wanted)",
+   "side": "chips",
+   "who": "Samsung, SK hynix, Micron, CXMT",
+   "year": 2028,
+   "unit": "EB of standard DRAM (without HBM)",
+   "supply_p10": 60.7,
+   "supply_p50": 66.9,
+   "supply_p90": 72.9,
+   "demand_p50": 59.7,
+   "headroom_ratio_p50": 1.12,
+   "p_supply_below_demand": 0.109,
+   "p_sets_us_additions": null,
+   "status": "loose (surplus)",
+   "decimals": 1,
+   "source": "supply/dram/out/dram_balance.json (WS24)",
+   "rent_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2030 $354B by the rule; rent per bit 1.01x in 2028 (3Q26 = 1)"
   },
   {
    "link_id": "hbm",
@@ -496,7 +609,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Memory (DRAM, HBM, NAND): rent now about $481B a year (430-534); 2028 $496B, 2030 $313B by the rule; new-business pricing index 0.70 in 2028 (2026 = 1)"
+   "rent_note": "HBM: rent now about $18B a year (13-23); 2027 $81B and 2028 $72B on the WS24 bits and prices, 2030 $62B by the rule; rent per bit 3.30x in 2028 (3Q26 = 1)"
   },
   {
    "link_id": "logic",
@@ -514,7 +627,7 @@
    "p_sets_us_additions": 0.034,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (23-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
   },
   {
    "link_id": "money",
@@ -532,7 +645,26 @@
    "p_sets_us_additions": 0.841,
    "status": "binds",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Buyers pay the rent: about 33% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+   "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+  },
+  {
+   "link_id": "nand",
+   "link": "NAND flash (bits made against bits wanted)",
+   "side": "chips",
+   "who": "Samsung, SK hynix, Kioxia, Micron, SanDisk",
+   "year": 2028,
+   "unit": "bit index (2026 supply = 1)",
+   "supply_p10": 1.46,
+   "supply_p50": 1.53,
+   "supply_p90": 1.62,
+   "demand_p50": 1.47,
+   "headroom_ratio_p50": 1.04,
+   "p_supply_below_demand": 0.273,
+   "p_sets_us_additions": null,
+   "status": "loose (surplus)",
+   "decimals": 2,
+   "source": "supply/dram/out/dram_balance.json (WS24)",
+   "rent_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2030 $160B by the rule; rent per bit 0.71x in 2028 (3Q26 = 1)"
   },
   {
    "link_id": "optics",
@@ -622,7 +754,7 @@
    "p_sets_us_additions": null,
    "status": "part of usable power",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Owners of existing power plants: rent now about $13B a year (10-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+   "rent_note": "Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
   },
   {
    "link_id": "labor",
@@ -640,7 +772,7 @@
    "p_sets_us_additions": null,
    "status": "loose (short in 20% of runs)",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.6-15); 2028 $23B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.5-15); 2028 $23B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "onsite",
@@ -676,7 +808,7 @@
    "p_sets_us_additions": 0.102,
    "status": "loose",
    "source": "model/results/gap_results_v4.json (base; P(short) on the 70/30 view)",
-   "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (10-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+   "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
   },
   {
    "link_id": "transformers",
@@ -694,7 +826,7 @@
    "p_sets_us_additions": null,
    "status": "loose (short in 22% of runs)",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Transformers and high-voltage gear: rent now about $4.9B a year (3.4-6.9); 2028 $5.9B, 2030 $6.1B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Transformers and high-voltage gear: rent now about $4.9B a year (3.4-6.9); 2028 $5.9B, 2030 $6.2B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "money",
@@ -712,7 +844,7 @@
    "p_sets_us_additions": null,
    "status": "sets the chip level (physical ceilings not built for 2029-2030)",
    "source": "supply/money/out/money_balance.json (WS21) through gap model v4.11",
-   "rent_note": "Buyers pay the rent: about 33% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+   "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
   },
   {
    "link_id": "grid",
@@ -730,7 +862,7 @@
    "p_sets_us_additions": null,
    "status": "part of usable power",
    "source": "supply/grid/out/grid_balance.json (WS19)",
-   "rent_note": "Owners of existing power plants: rent now about $13B a year (10-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+   "rent_note": "Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
   },
   {
    "link_id": "onsite",
@@ -766,7 +898,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "model/results/gap_results_v4.json (base; P(short) on the 70/30 view)",
-   "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (10-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+   "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
   },
   {
    "link_id": "money",
@@ -784,7 +916,7 @@
    "p_sets_us_additions": null,
    "status": "sets the chip level (physical ceilings not built for 2029-2030)",
    "source": "supply/money/out/money_balance.json (WS21) through gap model v4.11",
-   "rent_note": "Buyers pay the rent: about 33% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+   "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
   },
   {
    "link_id": "grid",
@@ -802,7 +934,7 @@
    "p_sets_us_additions": null,
    "status": "part of usable power",
    "source": "supply/grid/out/grid_balance.json (WS19)",
-   "rent_note": "Owners of existing power plants: rent now about $13B a year (10-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+   "rent_note": "Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
   },
   {
    "link_id": "onsite",
@@ -838,7 +970,7 @@
    "p_sets_us_additions": null,
    "status": "loose (short in 19% of runs)",
    "source": "model/results/gap_results_v4.json (base; P(short) on the 70/30 view)",
-   "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (10-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+   "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
   }
  ]
 }

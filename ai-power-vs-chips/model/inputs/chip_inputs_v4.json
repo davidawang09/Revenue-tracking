@@ -124,6 +124,7 @@
   "basis_2028_v42": "v4.2: 2028 chips = the lower of the 2028 capacity ceiling (substrates, N3/N2 logic) and the WS4c money ceiling, per draw; the 2028 growth triple written to the results is chips 2028 / chips 2027. The v4.1 growth (1.05) is kept as 2028_v41 for the no_money_cap case."
  },
  "substrate": {
+  "materials_gap_case": {"share_of_plan_2027": 0.8, "source": "Unimicron chairman S.C. Chien, TPCA Show, 20 Oct 2026: low-CTE glass cloth, CCL and ABF are tight, and critical materials could face a 20% supply shortfall in 2027 (TrendForce news of 20 Oct 2026, page read 2026-12-13). Case only: the 2027 substrate ceiling is scaled so that its P50 is 0.8 x the P50 of the WS2 plan; the base keeps the WS4 ceiling."},
   "_about": "WS4: substrates and T-glass. Ceiling in facility GW = 2026 chip GW x 2026 slack x min(substrate SAP growth, T-glass growth) / change in SAP load per GW. Growth = calendar-year average 2027 over 2026, for AI accelerators (E).",
   "slack_2026": [
    1.0,
@@ -189,6 +190,7 @@
   "basis_2028": "AI N3 + N2 starts for 2028 shipments ~2.74M at ~20.5 kW of facility power per wafer x a 2028 change in kW per wafer (0.95-1.2), plus 0.5-3 GW of Blackwell on 4nm (E)."
  },
  "money": {
+  "memory_tax_factor": {"2027": 0.921, "2028": 0.989, "source": "supply/money/out/money_balance.json, case memory_tax_2027_2028 (WS24): case P50 money ceiling / base P50 money ceiling. Used only for the gap-model case memory_tax; the base does not change."},
   "ceiling_2027": [
    37.45,
    43.3,

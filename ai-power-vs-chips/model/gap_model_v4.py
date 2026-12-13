@@ -1,4 +1,10 @@
-"""v4.11 (2026-12-13): WS22 replaces WS12's 2029-2030 US share (2028 less 0.5-3.5 points a year: 0.675 / 0.654 p50)
+"""Depth check of 2027-2028 (2026-12-13; base unchanged, v4.11): three cases added after every other draw, so no
+older result moves. memory_tax: memory takes more of each buyer's money in 2027-2028 than WS4c assumed (WS24,
+supply/dram), so the money ceiling is 7.9% lower in 2027 and 1.1% lower in 2028. substrates_20pct_short_2027: the
+substrate ceiling is set at 80% of the vendor plan in 2027 (a named maker's statement; chip_inputs_v4.json, key
+materials_gap_case). low_2027_memory_and_substrates: both together. 70 cases in all. The audit of every 2027-2028 input
+is catalog/build_audit_2027_2028.py.
+v4.11 (2026-12-13): WS22 replaces WS12's 2029-2030 US share (2028 less 0.5-3.5 points a year: 0.675 / 0.654 p50)
 with a build by buyer and by region (supply/us_share/build_us_share.py, block ws22_2029_2030; us_share_balance.json
 gap_model_cases.us_share_ws22): the mean of a buyer lens (WS21 GW by buyer x each buyer's US share, less moves abroad
 after 2028 and a net ex-US term: sovereign and inference build-out abroad and the US backlash push out; the BIS
@@ -549,9 +555,21 @@ WS21_CASES = ("chips_flat_1_08",) + tuple("ws21_" + c for c in ("capex_plateau",
               "credit_tight", "lab_miss_credit_tight", "lab_beat", "price_flat", "price_high", "top_of_ranges"))
 WS22_CASES = ("us_share_ws12", "china_reopens") + tuple("ws22_" + c for c in ("buyer_lens", "region_lens", "ex_us_surge",
               "policy_tight", "ledger_lens"))
+# 20) WS24 (supply/dram): the memory tax. General-purpose server memory and host DRAM and SSD take more of the buyers'
+#     money in 2027 than WS4c assumed, so the money ceiling is lower (chip_inputs_v4.json, key memory_tax). Case only.
+MEM_CASES = ("memory_tax", "substrates_20pct_short_2027", "low_2027_memory_and_substrates")
+if "memory_tax" in CI:
+    scen["memory_tax"] = variant(chip27=tuple(CI["memory_tax"]["chip27"]), chip28=tuple(CI["memory_tax"]["chip28"]))
+# Depth check of 2027-2028 (2026-12-13): the downside of the substrate ceiling. Unimicron's chairman said critical
+#     materials could be 20% short in 2027; the case sets the 2027 substrate ceiling at 0.8 x the plan. Case only.
+if "low_2027" in CI:      # both downside cases together
+    scen["low_2027_memory_and_substrates"] = variant(chip27=tuple(CI["low_2027"]["chip27"]), chip28=tuple(CI["low_2027"]["chip28"]))
+if "substrates_materials_gap" in CI:
+    scen["substrates_20pct_short_2027"] = variant(chip27=tuple(CI["substrates_materials_gap"]["chip27"]),
+                                                  chip28=tuple(CI["substrates_materials_gap"]["chip28"]))
 for name, p in scen.items():
     rows = summarize(simulate(p))
-    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") or name in WS16_CASES else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ()) + (("dc", "ob") if name in WS16_CASES else ()) + (("grid", "total_on", "idle_chips_end") if name in WS19_CASES else ()) + (("idle_chips_end",) if name in WS20_CASES else ()) + (("chip_global", "idle_chips_end") if name in WS21_CASES else ()) + (("idle_chips_end",) if name in WS22_CASES else ())
+    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") or name in WS16_CASES else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ()) + (("dc", "ob") if name in WS16_CASES else ()) + (("grid", "total_on", "idle_chips_end") if name in WS19_CASES else ()) + (("idle_chips_end",) if name in WS20_CASES else ()) + (("chip_global", "idle_chips_end") if name in WS21_CASES else ()) + (("idle_chips_end",) if name in WS22_CASES else ()) + (("chip_global", "idle_chips_end") if name in MEM_CASES else ())
     out["scenarios"][name] = [{k: r[k] for k in keys} for r in rows]
 
 # point checks against published numbers (deterministic, at model medians)

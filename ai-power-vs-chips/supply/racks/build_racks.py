@@ -338,6 +338,20 @@ u = rng.random(N)
 q = np.where(u < pq["0"], 0, np.where(u < pq["0"] + pq["1"], 1, 2))
 lost_frac = np.where(q == 0, 0.0, np.where(q == 1, qs[-1], qs[-1] + qs[-2]))
 backfill = tri(S["backfill_share"])
+# 2028 liquid-cooling supply (added 2026-12-13 for the 2027-2028 depth check). Drawn here, after every other
+# draw of the script, so no earlier result moves.
+g28c = tri(C["cdu_capacity_growth_2028"])
+sup28 = sup27 * g28c
+need28 = B["2028"]["liquid_gw"]
+short28 = np.maximum(need28 - sup28, 0)
+res["liquid_cooling"].update({
+    "cooling_supply_2028_gw_p10_p50_p90": pct(sup28),
+    "liquid_gw_needed_2028_p10_p50_p90": pct(need28),
+    "p_cooling_short_2028": round(float((short28 > 0).mean()), 3),
+    "short_2028_gw_p50_p90_if_short": [round(float(np.median(short28[short28 > 0])), 2) if (short28 > 0).any() else 0.0,
+                                        round(float(np.percentile(short28[short28 > 0], 90)), 2) if (short28 > 0).any() else 0.0],
+    "note_2028": "E: 2027 supply x CDU capacity growth in 2028 (no maker gives a 2028 number); need follows the model's 2028 chips and product mix",
+})
 vr_gw = B["2027"]["gw_by_product"]["r200"] + B["2027"]["gw_by_product"]["vr300"]
 moved = vr_gw * lost_frac * (1 - backfill)
 plan_tot = sum(P["gw_mix"]["2027"].values())

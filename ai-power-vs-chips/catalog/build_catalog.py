@@ -182,6 +182,21 @@ def ledger():
                          "supply_p10": r["btm_load"][0], "supply_p50": r["btm_load"][1], "supply_p90": r["btm_load"][2], "demand_p50": None,
                          "headroom_ratio_p50": None, "p_supply_below_demand": None, "p_sets_us_additions": None,
                          "status": "part of usable power", "source": "supply/turbines/out/turbines_balance.json (WS20)"})
+    # memory markets (WS24): supply against wanted bits; a short market raises price, it does not cap the chip count
+    dp = os.path.join(ROOT, "supply", "dram", "out", "dram_balance.json")
+    if os.path.exists(dp):
+        with open(dp, encoding="utf-8") as fh:
+            fl = json.load(fh)["for_ledger"]
+        words = {"binds": "short (raises price; AI servers are served first)", "tight": "tight", "loose": "loose (surplus)"}
+        for lid, name, who, unit, nd in (
+                ("dram", "Standard DRAM (bits made against bits wanted)", "Samsung, SK hynix, Micron, CXMT", "EB of standard DRAM (without HBM)", 1),
+                ("nand", "NAND flash (bits made against bits wanted)", "Samsung, SK hynix, Kioxia, Micron, SanDisk", "bit index (2026 supply = 1)", 2)):
+            for y, v in fl[lid].items():
+                rows.append({"link_id": lid, "link": name, "side": "chips", "who": who, "year": int(y), "unit": unit,
+                             "supply_p10": v["supply"][0], "supply_p50": v["supply"][1], "supply_p90": v["supply"][2],
+                             "demand_p50": v["wanted_p50"], "headroom_ratio_p50": float(hu(v["ratio_p50"], 2)),
+                             "p_supply_below_demand": v["p_short"], "p_sets_us_additions": None, "status": words[v["state"]],
+                             "decimals": nd, "source": "supply/dram/out/dram_balance.json (WS24)"})
     if rent:
         for row in rows:
             rr = rent.get(row["link_id"])
@@ -233,7 +248,9 @@ def main():
         json.dump({"_about": "One row per link and year. Chip links in global facility GW, power links in US facility GW. "
                              "headroom_ratio = supply / demand at P50. status: binds (sets US additions in 30% of runs or more, "
                              "or ratio at or below 1.02), tight (ratio below 1.25), loose (the rest; a loose link that is short "
-                             "in 15% of runs or more says so). All values are estimates [E] from the workstream named in source.",
+                             "in 15% of runs or more says so). The two memory-market rows (dram, nand; WS24) use their own words: "
+                             "short below -3%, loose above +2%; a short memory market raises price and does not cap the chip count. "
+                             "All values are estimates [E] from the workstream named in source.",
                    "calls": calls, "rows": rows}, fh, indent=1, ensure_ascii=False)
     cols = ["year", "side", "link_id", "link", "who", "unit", "supply_p10", "supply_p50", "supply_p90", "demand_p50",
             "headroom_ratio_p50", "p_supply_below_demand", "p_sets_us_additions", "status", "rent_note", "source"]
@@ -273,7 +290,8 @@ def main():
             if not r:
                 cells.append("")
             elif r["demand_p50"] is not None and r["supply_p50"] is not None:
-                cells.append("%s / %s (%s) %s" % (hu(r["supply_p50"]), hu(r["demand_p50"]), hu(r["headroom_ratio_p50"], 2), r["status"]))
+                nd = r.get("decimals", 1)
+                cells.append("%s / %s (%s) %s" % (hu(r["supply_p50"], nd), hu(r["demand_p50"], nd), hu(r["headroom_ratio_p50"], 2), r["status"]))
             elif r["supply_p50"] is not None:
                 cells.append("%s (%s)" % (hu(r["supply_p50"]), r["status"].split(" (")[0]))
             else:

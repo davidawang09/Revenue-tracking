@@ -762,6 +762,33 @@
     432.0
    ],
    "p_nvidia_guide_above_funded": 1.0
+  },
+  "memory_tax_2027_2028 (WS24)": {
+   "ai_it_spend_2027_calibrated_b_p10_p50_p90": [
+    817.0,
+    953.0,
+    1109.0
+   ],
+   "money_2027_gw_p10_p50_p90": [
+    34.5,
+    39.9,
+    46.3
+   ],
+   "money_2028_gw_p10_p50_p90": [
+    37.4,
+    45.8,
+    55.1
+   ],
+   "p_money_below_physical_2027": 0.74,
+   "p_money_below_capacity_2028": 0.936,
+   "chips_2027_with_money_cap_p50": 39.1,
+   "chips_2028_with_money_cap_p50": 45.8,
+   "nvidia_revenue_buyers_fund_2027_b_p10_p50_p90": [
+    455.0,
+    535.0,
+    629.0
+   ],
+   "p_nvidia_guide_above_funded": 0.982
   }
  },
  "capex_needed_to_fund_nvidia_fy28_guide": {

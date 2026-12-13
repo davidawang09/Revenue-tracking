@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-WS23 (2026-12-13): economic rent by link of the AI build.
+WS23 (2026-12-13): economic rent by link of the AI build. Memory links (standard DRAM, HBM, NAND) from WS24.
 
 Question: which links earn more than a normal margin, how much, and how does that move with the
 bottlenecks in the ledger (catalog/out/bottleneck_ledger.json)?
@@ -17,14 +17,19 @@ Method
   3. The price valve. When money sets the chip count (2028-2030), a price cut buys more chips with the
      same money; the script sizes that against the chips-against-power gap.
 
+     Since WS24 a link can give its bits sold year by year (vol_path) and its rent per unit for a year
+     (mult_override); the memory links take both from supply/dram for 2027-2028, and the rule applies after.
+     Each link has its own random stream; links of one market share part of the pricing draw (z_group).
+
 Reads: inputs/rent_inputs.json; model/results/gap_results_v4.json; supply/money/out/money_balance.json;
-catalog/out/bottleneck_ledger.json; supply/credit/out/credit_balance.json.
+catalog/out/bottleneck_ledger.json; supply/credit/out/credit_balance.json; supply/dram/out/dram_balance.json.
 Run from ai-power-vs-chips/:
   python3 supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/rent/out/rent_balance.json
 """
 import json
 import os
 import sys
+import zlib
 
 import numpy as np
 from decimal import Decimal, ROUND_HALF_UP
@@ -37,6 +42,8 @@ GAP = json.load(open(os.path.join(ROOT, "model", "results", "gap_results_v4.json
 MONEY = json.load(open(os.path.join(ROOT, "supply", "money", "out", "money_balance.json")))
 LEDGER = json.load(open(os.path.join(ROOT, "catalog", "out", "bottleneck_ledger.json")))
 CREDIT = json.load(open(os.path.join(ROOT, "supply", "credit", "out", "credit_balance.json")))
+_dp = os.path.join(ROOT, "supply", "dram", "out", "dram_balance.json")
+DRAM = json.load(open(_dp)) if os.path.exists(_dp) else None      # WS24: the memory links' 2027-2028 inputs are checked against it
 
 N = int(P["draws"])
 SEED = int(P["seed"])
@@ -98,7 +105,8 @@ def run(over=None):
     """One pass over all links. over = {link id: {forward key: value}} changes forward inputs for a case.
     Every pass starts from the same seed, so cases differ only by what was changed."""
     over = over or {}
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(SEED)   # replaced per link below: each link has its own stream (seed + link id),
+                                        # so a change to one link's inputs does not move the draws of the others
 
     def draw(trip):
         return tp(rng.standard_normal(N), *trip)
@@ -116,7 +124,9 @@ def run(over=None):
         raise ValueError(t)
 
     out_links, rent_draws, ai_draws, grp, meas_all = [], {}, {}, {}, np.zeros(N)
+    zg = {}                                  # shared pricing draws: links of one market move together (z_group)
     for L in P["links"]:
+        rng = np.random.default_rng([SEED, zlib.crc32(L["id"].encode())])
         F = dict(L["forward"])
         F.update(over.get(L["id"], {}))
         parts, tot, meas = [], np.zeros(N), np.zeros(N)
@@ -129,9 +139,14 @@ def run(over=None):
         meas_all = meas_all + meas
         ai = draw(L["ai_share"])
         z = rng.standard_normal(N)           # one draw per link: a link that prices well keeps doing so
+        if F.get("z_group"):
+            rho = float(F.get("z_rho", 0.6))
+            if F["z_group"] not in zg:
+                zg[F["z_group"]] = np.random.default_rng([SEED, zlib.crc32(("group:" + F["z_group"]).encode())]).standard_normal(N)
+            z = np.sqrt(rho) * zg[F["z_group"]] + np.sqrt(1.0 - rho) * z
         cls = F["class"]
         st = F["status"]
-        path, spot_p, rep_p, vol_p = {2026: tot}, {2026: 1.0}, {2026: 1.0}, {2026: 1.0}
+        path, spot_p, rep_p, vol_p, lock_p = {2026: tot}, {2026: 1.0}, {2026: 1.0}, {2026: 1.0}, {}
 
         if F["driver"] == "lease_stock":
             # leases: each year's deliveries carry the yield of the year they were signed
@@ -158,6 +173,7 @@ def run(over=None):
             B = draw(F["backlog_mult"]) if "backlog_mult" in F else None
             spot = B.copy() if B is not None else start.copy()
             g = draw(F["own_growth"]) if F["driver"] == "own" else None
+            zv = rng.standard_normal(N) if "vol_path" in F else None   # volume path given year by year (WS24 memory links)
             for y in YRS[1:]:
                 n = y - 2026
                 if "mult_override" in F and str(y) in F["mult_override"]:
@@ -168,10 +184,15 @@ def run(over=None):
                     ramp = 1.0 + (B - 1.0) * min(1.0, n / float(F["ramp_years"]))
                     w = np.clip((n - cover) / 2.0, 0, 1)
                     rep = (1 - w) * ramp + w * spot
+                    lock_p[y] = float(np.median(1 - w))
                 else:
                     locked = F.get("lock_cap", 1.0) * np.clip(1.0 - n / cover, 0, 1)
                     rep = locked * 1.0 + (1 - locked) * spot
-                vol = g ** n if g is not None else 1.0 + ai * (DRV[F["driver"]][y] - 1.0)
+                    lock_p[y] = float(np.median(locked))
+                if zv is not None and str(y) in F["vol_path"]:
+                    vol = tp(zv, *F["vol_path"][str(y)])
+                else:
+                    vol = g ** n if g is not None else 1.0 + ai * (DRV[F["driver"]][y] - 1.0)
                 path[y] = tot * vol * rep
                 # order-book links: the index is against 2026 ORDER prices, not against today's income statement
                 spot_p[y] = float(np.median(spot / B)) if B is not None else float(np.median(spot))
@@ -187,6 +208,8 @@ def run(over=None):
             "id": L["id"], "name": L["name"], "who": L["who"], "side": L["side"], "group": L["group"],
             "ledger_ids": L["ledger_ids"],
             "rent_now_b": q(tot), "rent_now_measured_b": q(meas), "rent_now_in_ai_bill_b": q(tot * ai),
+            "revenue_now_p50_b": (round(sum(p["revenue"][1] for p in L["parts"]), 1)
+                                  if all(p["type"] == "margin" for p in L["parts"]) else None),
             "ai_share": L["ai_share"], "ai_share_basis": L["ai_share_basis"], "parts": parts,
             "state_used": {str(y): st.get(str(y)) for y in YRS[1:]},
             "ledger_state": {i: {str(y): led.get(i, {}).get(y) for y in YRS if led.get(i, {}).get(y)} for i in L["ledger_ids"]},
@@ -196,6 +219,8 @@ def run(over=None):
             "spot_index_p50": {str(y): round(spot_p[y], 2) for y in YRS},
             "reported_multiplier_p50": {str(y): round(rep_p[y], 2) for y in YRS},
             "volume_index_p50": {str(y): round(vol_p[y], 2) for y in YRS},
+            "locked_share_p50": {str(y): round(lock_p[y], 2) for y in YRS[1:] if y in lock_p},
+            "years_set_by_ws24": sorted(F.get("mult_override", {}).keys()) if F.get("ws24") else [],
         })
     return out_links, rent_draws, ai_draws, grp, meas_all
 
@@ -230,9 +255,10 @@ except Exception:
     us_share[2029], us_share[2030] = 0.689, 0.683
 nvl = [o for o in out_links if o["id"] == "nvidia"][0]
 nv_excess_pts = float(np.median(rent_draws["nvidia"][2026])) / nv_now          # share of Nvidia revenue that is rent
-mem_share = V["memory_share_of_ai_it_bill"][1]
+_ms = V["memory_share_of_ai_it_bill"]
 valve = {}
 for y in (2028, 2030):
+    mem_share = _ms[str(y)][1] if isinstance(_ms, dict) else _ms[1]     # by year since WS24
     nv_cluster = spend_plat[y]["nvidia"]
     cases = {
         "nvidia_price_minus_10pct": SH * 0.10 * nv_cluster,
@@ -243,6 +269,7 @@ for y in (2028, 2030):
     valve[str(y)] = {
         "ai_it_spend_p50_b": round(ai_it_spend[y], 0), "nvidia_cluster_spend_p50_b": round(nv_cluster, 0),
         "blended_price_per_gw_b": round(blended[y], 1), "us_share": us_share[y], "gap_gw_p50": gap_p50[y],
+        "memory_share_of_ai_it_bill": mem_share,
         "idle_power_end_gw_p50": idle_power_end[y],
         "cases": {k: {"freed_b": round(v, 0),
                       "extra_global_gw": round(v / (ai_it_spend[y] - v) * sum(gw_plat[y].values()), 1),
@@ -284,6 +311,9 @@ def note(o):
     p28, p30 = o["rent_path_b"]["2028"][1], o["rent_path_b"]["2030"][1]
     if b < 0.05:
         return "%s: no excess margin now, and none by the rule in 2028 or 2030" % o["name"]
+    if "2028" in o["years_set_by_ws24"]:
+        return "%s: rent now about $%sB a year (%s-%s); 2027 $%sB and 2028 $%sB on the WS24 bits and prices, 2030 $%sB by the rule; rent per bit %.2fx in 2028 (3Q26 = 1)" % (
+            o["name"], fb(b), fb(a), fb(c), fb(o["rent_path_b"]["2027"][1]), fb(p28), fb(p30), o["spot_index_p50"]["2028"])
     return "%s: rent now about $%sB a year (%s-%s); 2028 $%sB, 2030 $%sB by the rule; new-business pricing index %.2f in 2028 (2026 = 1)" % (
         o["name"], fb(b), fb(a), fb(c), fb(p28), fb(p30), o["spot_index_p50"]["2028"])
 
@@ -305,9 +335,9 @@ for name, c in CASES.items():
     pl = {y: sum(rd[k][y] for k in rd) for y in YRS}
     case_out[name] = {
         "what": c["what"],
-        "pool_b": {str(y): q(pl[y]) for y in (2028, 2030)},
-        "group_p50_b": {g: {str(y): round(float(np.median(v[y])), 1) for y in (2028, 2030)} for g, v in gp.items()},
-        "group_share_p50": {g: {str(y): round(float(np.median(v[y] / pl[y])), 3) for y in (2028, 2030)} for g, v in gp.items()},
+        "pool_b": {str(y): q(pl[y]) for y in (2027, 2028, 2030)},
+        "group_p50_b": {g: {str(y): round(float(np.median(v[y])), 1) for y in (2027, 2028, 2030)} for g, v in gp.items()},
+        "group_share_p50": {g: {str(y): round(float(np.median(v[y] / pl[y])), 3) for y in (2027, 2028, 2030)} for g, v in gp.items()},
     }
 
 # ---------- checks ----------
@@ -329,6 +359,29 @@ checks = {
     "ai_it_spend_p50_b": {str(y): round(ai_it_spend[y], 0) for y in YRS},
     "gw_by_platform_p50": {str(y): gw_plat[y] for y in YRS},
 }
+
+# WS24: the memory links' 2027-2028 volume and rent-per-bit inputs are copied by hand from supply/dram; check them
+if DRAM:
+    fr = DRAM["for_rent_model"]
+    match, rev = {}, {}
+    for L in P["links"]:
+        w = L["forward"].get("ws24")
+        if not w:
+            continue
+        em = fr["rent_per_bit_vs_now"][w["product"]][w.get("path", "base")]
+        ev = fr["volume_vs_3q26_run_rate"][w["product"]]
+        match[L["id"]] = all(L["forward"]["mult_override"][y] == em[y] and L["forward"]["vol_path"][y] == ev[y] for y in ("2027", "2028"))
+        r0 = sum(p["revenue"][1] for p in L["parts"])
+        pi = fr["price_index_year_average_vs_3q26_p50"][w["product"]]
+        rev[L["id"]] = {y: round(r0 * L["forward"]["vol_path"][y][1] * pi[y], 0) for y in ("2027", "2028")}
+        rev[L["id"]]["now"] = round(r0, 0)
+    ov = fr["outside_revenue_2027"]
+    checks["ws24_inputs_match"] = match
+    checks["memory_revenue_implied_b"] = rev
+    checks["memory_revenue_2027_against_trendforce"] = {
+        "dram_with_hbm_implied_b": rev["memory_dram"]["2027"] + rev["memory_hbm"]["2027"], "dram_trendforce_b": ov["dram_2027_b"],
+        "nand_implied_b": rev["memory_nand"]["2027"], "nand_trendforce_b": ov["nand_2027_b"],
+        "note": "Implied = revenue at the 3Q26 run rate x bits sold x the year-average price index (no lock). The links leave out Nanya, Winbond and YMTC (a few percent). TrendForce: " + ov["label"]}
 
 res = {
     "_about": P["_about"],

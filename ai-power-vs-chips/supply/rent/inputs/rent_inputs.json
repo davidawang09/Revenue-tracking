@@ -1,5 +1,5 @@
 {
- "_about": "WS23 (2026-12-13). Economic rent by link of the AI build: who earns more than a normal margin, how much, and how that moves with the bottlenecks in the ledger (catalog/out/bottleneck_ledger.json). Rent = revenue x (operating margin now - normal margin), or (price now - normal price) x quantity. 'Now' = the latest reported quarter x 4 (mostly Q3 2026). 'Normal' = the margin or price before the AI build, from each company's or market's own history. Labels: F2 = reported number read from a press page or search snippet; E = estimate; I = inference. Every 'normal' margin is E (from memory of the history named; not re-checked against filings, because sec.gov is blocked from this environment).",
+ "_about": "WS23 (2026-12-13), with the memory links from WS24 (supply/dram; standard DRAM, HBM and NAND apart). Economic rent by link of the AI build: who earns more than a normal margin, how much, and how that moves with the bottlenecks in the ledger (catalog/out/bottleneck_ledger.json). Rent = revenue x (operating margin now - normal margin), or (price now - normal price) x quantity. 'Now' = the latest reported quarter x 4 (mostly Q3 2026). 'Normal' = the margin or price before the AI build, from each company's or market's own history. Labels: F2 = reported number read from a press page or search snippet; E = estimate; I = inference. Every 'normal' margin is E (from memory of the history named; not re-checked against filings, because sec.gov is blocked from this environment).",
  "draws": 100000,
  "seed": 20261213,
  "fx_note": "KRW 1,335 per USD (press conversions of SK hynix's KRW 83.3T profit to $62-63B, F2); EUR/USD 1.10, RMB 7.1, JPY 150 (E). FX moves the rent by a few percent; the margin gaps matter far more.",
@@ -35,94 +35,452 @@
  },
  "links": [
   {
-   "id": "memory",
-   "name": "Memory (DRAM, HBM, NAND)",
-   "who": "Samsung, SK hynix, Micron",
+   "id": "memory_dram",
+   "name": "Standard DRAM (DDR5, LPDDR; without HBM)",
+   "who": "Samsung, SK hynix, Micron, CXMT",
+   "side": "chips",
+   "group": "memory",
+   "ledger_ids": [
+    "dram"
+   ],
+   "ai_share": [
+    0.06,
+    0.085,
+    0.11
+   ],
+   "ai_share_basis": "Host DRAM inside AI servers against standard-DRAM revenue (WS24): about $43B of $616B in 2026 (7%), about $97B of $963B in 2027 (10%), about 10% in 2028. General servers, phones and PCs pay the rest.",
+   "parts": [
+    {
+     "who": "SK hynix",
+     "type": "margin",
+     "revenue": [
+      196.0,
+      201.0,
+      206.0
+     ],
+     "margin_now": [
+      0.835,
+      0.85,
+      0.862
+     ],
+     "margin_normal": [
+      0.2,
+      0.28,
+      0.35
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "Q3 2026 revenue KRW 104.62T x4 at KRW 1,335 = $313.5B; DRAM 75% of revenue, NAND 24% (F2) -> DRAM $235B; less HBM about $34B. Margin: set so that standard DRAM, HBM (62%) and NAND (77%) add up to the reported operating profit, KRW 83.33T x4 (79.7%). Normal: DRAM operating margins through the 2015-2024 cycles average about 28% (E). The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "Samsung memory",
+     "type": "margin",
+     "revenue": [
+      274.0,
+      293.0,
+      312.0
+     ],
+     "margin_now": [
+      0.76,
+      0.79,
+      0.815
+     ],
+     "margin_normal": [
+      0.2,
+      0.28,
+      0.35
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "Memory revenue about KRW 137T x4 = $410B (Q3 2026 Device Solutions revenue KRW 147.1T and operating profit KRW 106.5T, Samsung release; memory about 99% of that profit at about a 77% margin, press estimates). Split about 76% DRAM, 24% NAND (E); less HBM about $19B. TrendForce's 2Q26 DRAM revenue shares (Samsung 39.4%, SK hynix 24.9%, Micron 23.3%, CXMT 9.5%; F) point to a larger DRAM share for Samsung than this split. Margin: set so that the parts add up to memory profit of about $316B. The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "Micron",
+     "type": "margin",
+     "revenue": [
+      143.0,
+      155.0,
+      167.0
+     ],
+     "margin_now": [
+      0.83,
+      0.85,
+      0.87
+     ],
+     "margin_normal": [
+      0.2,
+      0.28,
+      0.35
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "Fiscal Q4 2026 (June-August) revenue $54.2B x4 = $216.8B; gross margin 87.0%; operating margin about 81% (F2, third-party calculation from the release). DRAM about 77% of revenue (E, the FY2025 share); less HBM about $12B. One month earlier than the Korean makers' quarter, in a rising market. The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "CXMT (not measured)",
+     "type": "margin",
+     "revenue": [
+      45.0,
+      65.0,
+      85.0
+     ],
+     "margin_now": [
+      0.45,
+      0.6,
+      0.72
+     ],
+     "margin_normal": [
+      0.0,
+      0.08,
+      0.15
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "TrendForce (F): 9.5% of 2Q26 DRAM revenue (7.6% in 1Q26), behind Samsung, SK hynix and Micron; about 320k wafers a month, mostly sold in China. Revenue sized at 8-10% of an industry run rate of about $780B. Margin is E (older nodes and lower yields than the big three; no reported number)."
+    }
+   ],
+   "forward": {
+    "driver": "own",
+    "own_growth": [
+     1.1,
+     1.14,
+     1.18
+    ],
+    "class": "commodity",
+    "cover": [
+     3.0,
+     4.0,
+     5.0
+    ],
+    "lock_cap": 0.4,
+    "z_group": "memory",
+    "z_rho": 0.6,
+    "ws24": {
+     "product": "standard_dram",
+     "path": "base"
+    },
+    "vol_path": {
+     "2027": [
+      1.1,
+      1.14,
+      1.19
+     ],
+     "2028": [
+      1.31,
+      1.4,
+      1.5
+     ],
+     "2029": [
+      1.44,
+      1.6,
+      1.76
+     ],
+     "2030": [
+      1.58,
+      1.82,
+      2.08
+     ]
+    },
+    "mult_override": {
+     "2027": [
+      1.17,
+      1.28,
+      1.42
+     ],
+     "2028": [
+      0.75,
+      1.01,
+      1.34
+     ]
+    },
+    "status": {
+     "2027": "binds",
+     "2028": "loose",
+     "2029": "loose",
+     "2030": "loose"
+    },
+    "basis": "WS24 (supply/dram). 2027: short by about 2.5% (short in 70% of runs); contract prices rise through 1H27 and level off (TrendForce base case, F), so rent per bit is about 1.28x the 3Q26 level on the year average. 2028: surplus of about 12% if announced fabs are carried out (surplus in 89% of runs); contract prices fall from 1Q28 (TrendForce base case, F; pace E), so rent per bit is about 1.0x on the year average and about 0.8x at the exit. 2029-2030: the rule (loose, commodity). Volume = bits sold against the 3Q26 run rate (WS24 for 2027-2028; about +14% a year after, E). Locked share: SK hynix says agreements cover more than 50% of 2027 and 2028 capacity (F); some have price ceilings or floors, others reset each year (F, F2), so 40% of the covered volume is treated as price-locked at the 2026 level, running off over 3-5 years (E)."
+   }
+  },
+  {
+   "id": "memory_hbm",
+   "name": "HBM",
+   "who": "SK hynix, Samsung, Micron",
    "side": "chips",
    "group": "memory",
    "ledger_ids": [
     "hbm"
    ],
    "ai_share": [
-    0.11,
-    0.15,
-    0.2
+    0.95,
+    0.98,
+    1.0
    ],
-   "ai_share_basis": "Share of the revenue that sits inside the AI accelerator bill (E): HBM about $60B a year (WS3: about $1.9B per facility GW in 2026) plus host DRAM and SSD in AI servers about $60-80B, against about $900B of annualized revenue. PCs, phones and general servers pay the rest.",
+   "ai_share_basis": "HBM goes into AI accelerators only.",
    "parts": [
     {
-     "who": "SK hynix",
+     "who": "SK hynix HBM (not measured)",
      "type": "margin",
      "revenue": [
-      313.5,
-      313.5,
-      313.5
+      29.0,
+      34.0,
+      39.0
      ],
      "margin_now": [
-      0.79,
-      0.797,
-      0.8
+      0.55,
+      0.62,
+      0.7
      ],
      "margin_normal": [
-      0.15,
-      0.22,
-      0.3
-     ],
-     "measured": true,
-     "label": "F2",
-     "basis": "Q3 2026 revenue KRW 104.62T and operating profit KRW 83.33T (79.7%), x4, at KRW 1,335. Normal: 2015-2024 operating margins average about 22% (E)."
-    },
-    {
-     "who": "Samsung memory",
-     "type": "margin",
-     "revenue": [
-      395.0,
-      410.0,
-      425.0
-     ],
-     "margin_now": [
-      0.74,
-      0.77,
-      0.79
-     ],
-     "margin_normal": [
-      0.18,
       0.25,
-      0.32
-     ],
-     "measured": true,
-     "label": "F2",
-     "basis": "Q3 2026 Device Solutions revenue KRW 147.1T and operating profit KRW 106.5T (Samsung release); memory about 99% of that profit (Light Reading) at about a 77% margin (Maeil Business estimate) -> memory revenue about KRW 137T, x4."
-    },
-    {
-     "who": "Micron (not measured)",
-     "type": "margin",
-     "revenue": [
-      130.0,
-      185.0,
-      240.0
-     ],
-     "margin_now": [
-      0.6,
-      0.7,
-      0.76
-     ],
-     "margin_normal": [
-      0.12,
-      0.2,
-      0.28
+      0.32,
+      0.4
      ],
      "measured": false,
      "label": "E",
-     "basis": "No clean reported number in hand. Sized at about 0.6x SK hynix's revenue (the 2025 ratio) with a lower margin (less HBM, less scale)."
+     "basis": "WS3: 2026 shipments 4.27 EB at about $15 per GB = $64B, SK hynix 52%; cross-check: HBM revenue KRW 9.4T in 2Q26 (S&P Global, F2), about KRW 11T in 3Q26 (E). Margin: 2026 HBM prices were fixed before the DRAM price rise, so HBM now earns less per wafer than standard DRAM (E; WS24 cost share 38%). Normal: about 32% (E; a contracted, qualified product)."
+    },
+    {
+     "who": "Samsung HBM (not measured)",
+     "type": "margin",
+     "revenue": [
+      14.0,
+      19.0,
+      24.0
+     ],
+     "margin_now": [
+      0.48,
+      0.57,
+      0.66
+     ],
+     "margin_normal": [
+      0.25,
+      0.32,
+      0.4
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "WS3: 30% of 2026 HBM bits, at a lower price mix than SK hynix (more HBM3E for custom chips)."
+    },
+    {
+     "who": "Micron HBM (not measured)",
+     "type": "margin",
+     "revenue": [
+      9.0,
+      12.0,
+      15.0
+     ],
+     "margin_now": [
+      0.5,
+      0.59,
+      0.68
+     ],
+     "margin_normal": [
+      0.25,
+      0.32,
+      0.4
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "WS3: 18% of 2026 HBM bits."
     }
    ],
    "forward": {
     "driver": "own",
     "own_growth": [
-     1.12,
+     1.0,
+     1.08,
+     1.16
+    ],
+    "class": "differentiated",
+    "cover": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "lock_cap": 0.0,
+    "z_group": "memory",
+    "z_rho": 0.6,
+    "ws24": {
+     "product": "hbm",
+     "path": "base"
+    },
+    "vol_path": {
+     "2027": [
+      1.17,
+      1.32,
+      1.43
+     ],
+     "2028": [
+      0.95,
+      1.24,
+      1.56
+     ],
+     "2029": [
+      0.95,
+      1.34,
+      1.8
+     ],
+     "2030": [
+      0.95,
+      1.45,
+      2.05
+     ]
+    },
+    "mult_override": {
+     "2027": [
+      2.42,
+      3.5,
+      4.71
+     ],
+     "2028": [
+      2.12,
+      3.3,
+      4.81
+     ]
+    },
+    "status": {
+     "2027": "binds",
+     "2028": "tight",
+     "2029": "loose",
+     "2030": "loose"
+    },
+    "basis": "WS24 and WS3. 2027 is contracted: blended price +121% (TrendForce, F), so rent per bit is about 3.5x the 2026 level after the higher cost of HBM4. The makers plan +50-60% in bits (F); the gap model's chip count needs about +21%, so the plan is about 28% (about $44B at 2027 prices) above the need; bits sold are set between the two (buyers take half of the difference, E). 2028: price -5% (E; talks in 2H 2027), bits follow the chip count, not the makers' capability (+88% on 2026). 2029-2030: the rule (loose, differentiated); bits follow global chips (WS21). The lock is zero because the override already is the contract price."
+   }
+  },
+  {
+   "id": "memory_nand",
+   "name": "NAND flash and SSDs",
+   "who": "Samsung, SK hynix, Kioxia, Micron, SanDisk",
+   "side": "chips",
+   "group": "memory",
+   "ledger_ids": [
+    "nand"
+   ],
+   "ai_share": [
+    0.1,
+    0.15,
+    0.2
+   ],
+   "ai_share_basis": "SSDs inside AI clusters against NAND revenue (WS24): about $48B of about $325B in 2026 (15%).",
+   "parts": [
+    {
+     "who": "Samsung NAND",
+     "type": "margin",
+     "revenue": [
+      85.0,
+      98.0,
+      112.0
+     ],
+     "margin_now": [
+      0.7,
+      0.75,
+      0.79
+     ],
+     "margin_normal": [
+      0.02,
+      0.08,
+      0.14
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "About 24% of Samsung's memory revenue of $410B (E). Margin E, below Kioxia's reported 80%. Normal: NAND operating margins through the 2016-2024 cycles average about 8% (E; two loss-making troughs). The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "SK hynix NAND (with Solidigm)",
+     "type": "margin",
+     "revenue": [
+      70.0,
+      75.0,
+      80.0
+     ],
+     "margin_now": [
+      0.72,
+      0.77,
+      0.8
+     ],
+     "margin_normal": [
+      0.02,
+      0.08,
+      0.14
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "24% of Q3 2026 revenue (F2) x4 = $75B. Margin E. The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "Micron NAND",
+     "type": "margin",
+     "revenue": [
+      42.0,
+      48.0,
+      54.0
+     ],
+     "margin_now": [
+      0.72,
+      0.77,
+      0.81
+     ],
+     "margin_normal": [
+      0.02,
+      0.08,
+      0.14
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "About 22% of fiscal Q4 2026 revenue x4 (E, the FY2025 share). The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "Kioxia",
+     "type": "margin",
+     "revenue": [
+      62.0,
+      66.1,
+      71.0
+     ],
+     "margin_now": [
+      0.79,
+      0.804,
+      0.81
+     ],
+     "margin_normal": [
+      0.02,
+      0.08,
+      0.14
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "July-September 2026 revenue about JPY 2.48T and operating profit JPY 1,994.7B (80.4%), x4, at JPY 150 +/- 10 per USD. April-June: revenue JPY 1.767T, operating margin 75% (TrendForce, F)."
+    },
+    {
+     "who": "SanDisk",
+     "type": "margin",
+     "revenue": [
+      44.0,
+      44.0,
+      44.0
+     ],
+     "margin_now": [
+      0.76,
+      0.79,
+      0.81
+     ],
+     "margin_normal": [
+      0.02,
+      0.08,
+      0.14
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "Fiscal Q1 2027 (July-September 2026) revenue $11.0B x4; GAAP gross margin 85.0% (F2); operating cost about 6% of revenue (E). YMTC is not counted (no reported number)."
+    }
+   ],
+   "forward": {
+    "driver": "own",
+    "own_growth": [
+     1.13,
      1.18,
-     1.24
+     1.23
     ],
     "class": "commodity",
     "cover": [
@@ -130,14 +488,54 @@
      3.0,
      4.0
     ],
-    "lock_cap": 0.55,
+    "lock_cap": 0.35,
+    "z_group": "memory",
+    "z_rho": 0.6,
+    "ws24": {
+     "product": "nand",
+     "path": "base"
+    },
+    "vol_path": {
+     "2027": [
+      1.17,
+      1.23,
+      1.26
+     ],
+     "2028": [
+      1.38,
+      1.46,
+      1.53
+     ],
+     "2029": [
+      1.55,
+      1.72,
+      1.88
+     ],
+     "2030": [
+      1.75,
+      2.03,
+      2.3
+     ]
+    },
+    "mult_override": {
+     "2027": [
+      0.85,
+      0.98,
+      1.12
+     ],
+     "2028": [
+      0.46,
+      0.71,
+      1.01
+     ]
+    },
     "status": {
-     "2027": "tight",
+     "2027": "loose",
      "2028": "loose",
      "2029": "loose",
      "2030": "loose"
     },
-    "basis": "2027: SK hynix says DRAM and HBM are booked through 2029, with 14 long-term agreements that cover more than half of 2027 and 2028 capacity (F2). From 2028: the outside view. Each earlier memory peak (2018, 2021) reversed within 4-6 quarters once new fabs came on; margins of 77-80% are about 25 points above any earlier peak; the ledger's HBM row is loose (1.38 in 2027, 1.60 in 2028). The repo has no balance for conventional DRAM wafers, so this state is a judgment (gap; see WORKPLAN). Volume = bit growth (E)."
+    "basis": "WS24 and TrendForce (F): NAND turns a year before DRAM. Bit supply +25-30% in 2027 against demand of about +19% (E); Chinese clouds cut 2027 enterprise-SSD orders; contract prices fall 0-5% in 1Q27 and in every category from 2Q27. Rent per bit: about 0.98x the 3Q26 level on the 2027 average (the 4Q26 rise still counts), about 0.71x in 2028. 2029-2030: the rule (loose, commodity). Locked share: Kioxia is on track for 50% long-term-agreement cover in 2028 (F); 35% of volume treated as price-locked, running off over 2-4 years (E)."
    }
   },
   {
@@ -1095,19 +1493,122 @@
  "valve": {
   "_note": "If money sets the chip count (2028-2030), a price cut buys more chips with the same money. This sizes that effect.",
   "nvidia_share_of_cluster_it": 0.78,
-  "memory_share_of_ai_it_bill": [
-   0.12,
-   0.16,
-   0.2
-  ],
-  "memory_share_basis": "Memory rent inside the AI bill / AI IT spend at the Q3 2026 run rate (E); memory prices doubled or more into 2027 (WS3: HBM $15 -> $31.5 per GB).",
+  "memory_share_of_ai_it_bill": {
+   "2028": [
+    0.188,
+    0.244,
+    0.312
+   ],
+   "2030": [
+    0.15,
+    0.2,
+    0.26
+   ]
+  },
+  "memory_share_basis": "WS24 (supply/dram): HBM, host DRAM and SSD inside one facility GW of AI against the blended AI IT price: 21.7% in 2026, 30.8% in 2027, 24.4% in 2028. 2030 is E (prices lower, more memory per server).",
   "us_share_2028": 0.695
  },
  "cases": {
   "memory_shortage_to_2030": {
-   "what": "The makers' view: the memory shortage lasts through 2030 (SK hynix, F2). Memory stays tight in every year.",
+   "what": "The makers' view: the memory shortage lasts through 2030 (SK hynix; Micron: tighter through fiscal 2028; F). Standard DRAM holds the 2027 price through 2028 and stays tight; buyers take the HBM bits the makers plan; NAND holds its price.",
    "over": {
-    "memory": {
+    "memory_dram": {
+     "mult_override": {
+      "2027": [
+       1.2,
+       1.32,
+       1.46
+      ],
+      "2028": [
+       1.15,
+       1.37,
+       1.67
+      ]
+     },
+     "vol_path": {
+      "2027": [
+       1.1,
+       1.14,
+       1.19
+      ],
+      "2028": [
+       1.39,
+       1.54,
+       1.68
+      ],
+      "2029": [
+       1.55,
+       1.76,
+       1.96
+      ],
+      "2030": [
+       1.72,
+       2.0,
+       2.3
+      ]
+     },
+     "status": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     }
+    },
+    "memory_hbm": {
+     "mult_override": {
+      "2027": [
+       2.42,
+       3.5,
+       4.71
+      ],
+      "2028": [
+       2.3,
+       3.55,
+       5.1
+      ]
+     },
+     "vol_path": {
+      "2027": [
+       1.42,
+       1.46,
+       1.51
+      ],
+      "2028": [
+       1.4,
+       1.77,
+       2.23
+      ],
+      "2029": [
+       1.5,
+       2.0,
+       2.6
+      ],
+      "2030": [
+       1.6,
+       2.25,
+       3.0
+      ]
+     },
+     "status": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     }
+    },
+    "memory_nand": {
+     "mult_override": {
+      "2027": [
+       0.95,
+       1.05,
+       1.15
+      ],
+      "2028": [
+       0.95,
+       1.05,
+       1.2
+      ]
+     },
      "status": {
       "2027": "tight",
       "2028": "tight",
@@ -1117,17 +1618,74 @@
     }
    }
   },
-  "memory_reverts_in_2027": {
-   "what": "The outside view, early: the memory cycle turns in 2027 and the long-term agreements do not hold price (lock cap 0.25).",
+  "memory_turns_in_4q27": {
+   "what": "TrendForce's bear case (27 Nov 2026, F): server makers cut procurement, DRAM contract prices fall from 4Q27 and faster in 2028; the long-term agreements hold price for less volume (lock cap 0.2); buyers take only the HBM bits the chip count needs, and the 2028 HBM price is cut by a quarter (E).",
    "over": {
-    "memory": {
-     "status": {
-      "2027": "loose",
-      "2028": "loose",
-      "2029": "loose",
-      "2030": "loose"
+    "memory_dram": {
+     "mult_override": {
+      "2027": [
+       1.07,
+       1.2,
+       1.32
+      ],
+      "2028": [
+       0.53,
+       0.78,
+       1.05
+      ]
      },
-     "lock_cap": 0.25
+     "lock_cap": 0.2
+    },
+    "memory_hbm": {
+     "mult_override": {
+      "2027": [
+       2.42,
+       3.5,
+       4.71
+      ],
+      "2028": [
+       1.6,
+       2.5,
+       3.6
+      ]
+     },
+     "vol_path": {
+      "2027": [
+       0.99,
+       1.14,
+       1.31
+      ],
+      "2028": [
+       0.8,
+       1.08,
+       1.4
+      ],
+      "2029": [
+       0.8,
+       1.16,
+       1.6
+      ],
+      "2030": [
+       0.8,
+       1.26,
+       1.8
+      ]
+     }
+    },
+    "memory_nand": {
+     "mult_override": {
+      "2027": [
+       0.75,
+       0.88,
+       1.0
+      ],
+      "2028": [
+       0.35,
+       0.55,
+       0.8
+      ]
+     },
+     "lock_cap": 0.15
     }
    }
   },

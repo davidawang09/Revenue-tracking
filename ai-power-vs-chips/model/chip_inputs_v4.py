@@ -146,6 +146,17 @@ chip27_no_logic = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap, mon
 chip27_no_sub = np.minimum.reduce([purchases, hbm_cap, cowos_cap, logic_cap, money27])
 chip27_no_sub_no_logic = np.minimum.reduce([purchases, hbm_cap, cowos_cap, money27])
 chip28 = np.minimum(cap28, money28)
+# WS24 case (supply/dram): the memory tax lowers the money ceiling; no new draws, so the base does not change
+mt = (mo or {}).get("memory_tax_factor")
+if mt:
+    chip27_mt = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap, logic_cap, money27 * mt["2027"]])
+    chip28_mt = np.minimum(cap28, money28 * mt["2028"])
+# WS4 cross-check case (2026-12-13): a named maker says critical substrate materials could be 20% short in 2027.
+# The 2027 substrate ceiling is scaled so that its P50 = that share of the P50 plan; no new draws, so the base does not change.
+sgc = s.get("materials_gap_case")
+if sgc:
+    f_sg = sgc["share_of_plan_2027"] * float(np.median(plan_tot)) / float(np.median(sub_cap))
+    chip27_sg = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap * f_sg, logic_cap, money27])
 growth28 = chip28 / chip27
 
 
@@ -246,6 +257,20 @@ out = {
     "growth": {"2028": triple(growth28, 3), "2029": P["growth"]["2029"], "2030": P["growth"]["2030"],
                "2028_v41": P["growth"].get("2028_v41", P["growth"]["2028"])},
 }
+if mt:
+    out["memory_tax"] = {"chip27": triple(chip27_mt), "chip28": triple(chip28_mt), "factor": {"2027": mt["2027"], "2028": mt["2028"]},
+                         "p_money_sets_2027": round(float((chip27_mt == money27 * mt["2027"]).mean()), 3),
+                         "p_money_sets_2028": round(float((chip28_mt == money28 * mt["2028"]).mean()), 3),
+                         "basis": "WS24 memory-tax case: money ceilings x the factors, other ceilings unchanged (p50, p10, p90)"}
+if sgc and mt:
+    chip27_low = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap * f_sg, logic_cap, money27 * mt["2027"]])
+    out["low_2027"] = {"chip27": triple(chip27_low), "chip28": triple(chip28_mt),
+                       "basis": "Both downside cases together: the memory tax on the money ceiling and the 2027 substrate ceiling at 0.8 x the plan (p50, p10, p90)"}
+if sgc:
+    out["substrates_materials_gap"] = {"chip27": triple(chip27_sg), "chip28": triple(chip28), "factor_on_2027_ceiling": round(f_sg, 3),
+                                       "substrate_ceiling_2027_gw_p10_p50_p90": pct(sub_cap * f_sg),
+                                       "p_substrates_set_2027": round(float((chip27_sg == sub_cap * f_sg).mean()), 3),
+                                       "basis": "Case: 2027 substrate ceiling at 0.8 x the plan at P50 (a maker's statement); 2028 unchanged (p50, p10, p90)"}
 with open(out_path, "w") as f:
     json.dump(out, f, indent=1)
 print("chip26 (p50, p10, p90):", out["chip26"], out["chip26_parts"])

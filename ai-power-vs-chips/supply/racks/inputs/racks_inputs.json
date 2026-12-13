@@ -639,6 +639,12 @@
    2.1
   ],
   "cdu_capacity_note": "E. Schneider (Motivair) doubles CDU output at Conselve from January 2027 and big chillers +50% by end-2026 (F, 2026-11-26 release); Vertiv liquid-cooling capacity +40-50% (Fs), new Johor CDU plant (Fs), Q3 2026 orders ~2x (Fs); nVent third expansion in three years (Fs); ~100 CDU vendors (Dell'Oro, Fs); CDU constraints seen easing late 2027 to early 2028 (Dell'Oro via secondary, Fs).",
+  "cdu_capacity_growth_2028": [
+   1.15,
+   1.3,
+   1.5
+  ],
+  "cdu_capacity_2028_note": "E (added 2026-12-13 for the 2027-2028 depth check). Liquid-cooling supply in 2028 over 2027. Schneider's doubled CDU output and Vertiv's Johor plant run for a full year; about 100 CDU vendors; Dell'Oro sees CDU constraints easing late 2027 to early 2028 and a market CAGR above 30% for 2025-2030 (Fs). No maker gives a 2028 capacity number.",
   "slack_2026": [
    1.0,
    1.05,

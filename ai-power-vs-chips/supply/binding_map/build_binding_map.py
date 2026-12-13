@@ -102,7 +102,13 @@ chain.append(link("cooling", "chips", "Liquid cooling (CDUs, cold plates)", "Ver
                             "ratio_p10_p50_p90": ratio(lc["cooling_supply_2027_gw_p10_p50_p90"], need27[1]),
                             "p_below_flow": lc["p_cooling_short_2027"],
                             "short_gw_p50_p90_if_short": lc["short_2027_gw_p50_p90_if_short"],
-                            "us_power_headroom_gw_p50": lc["us_power_headroom_2027_gw_p50"]}},
+                            "us_power_headroom_gw_p50": lc["us_power_headroom_2027_gw_p50"]},
+                   **({"2028": {"ceiling_p10_p50_p90": lc["cooling_supply_2028_gw_p10_p50_p90"],
+                                "flow_p50": lc["liquid_gw_needed_2028_p10_p50_p90"][1],
+                                "ratio_p10_p50_p90": ratio(lc["cooling_supply_2028_gw_p10_p50_p90"], lc["liquid_gw_needed_2028_p10_p50_p90"][1]),
+                                "p_below_flow": lc["p_cooling_short_2028"],
+                                "short_gw_p50_p90_if_short": lc["short_2028_gw_p50_p90_if_short"]}}
+                      if "cooling_supply_2028_gw_p10_p50_p90" in lc else {})},
                   "WS6: a cooling squeeze delays halls (power side), not chip output; flow = liquid-cooled GW needed"))
 chain.append(link("plans", "chips", "Vendor build plans", "Nvidia, Google, Amazon, AMD", "global facility GW",
                   {"2027": chip_cell(p27["vendor_plan_gw_p10_p50_p90"], "2027", binds("purchases", "2027"), None,
