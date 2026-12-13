@@ -793,7 +793,7 @@
     "supply/racks/inputs/racks_inputs.json::odm": 11,
     "supply/racks/inputs/racks_inputs.json::products": 19
    },
-   "last_commit": "2026-12-12",
+   "last_commit": "2026-12-13",
    "access_check": null
   },
   {
@@ -1360,7 +1360,7 @@
    "files": [
     {
      "path": "supply/rent/build_rent.py",
-     "what": "Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (13 links, 31 parts by company), the 2027-2030 path by a stated rule on the ledger states, the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs and the bottleneck ledger; does not feed the gap model"
+     "what": "Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model"
     },
     {
      "path": "supply/rent/inputs/rent_inputs.json",
@@ -1368,7 +1368,7 @@
     },
     {
      "path": "supply/rent/out/rent_balance.json",
-     "what": "Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (13 links: rent now, measured part, path to 2030, indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `valve`, `memo` (clouds and neoclouds) and `checks`"
+     "what": "Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `valve`, `memo` (clouds and neoclouds) and `checks`"
     }
    ],
    "n_files": 3,
@@ -1406,15 +1406,15 @@
    "files": [
     {
      "path": "supply/dram/build_dram.py",
-     "what": null
+     "what": "Workstream 24 (Monte Carlo, 100,000 draws): the memory balance 2026-2028. Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model"
     },
     {
      "path": "supply/dram/inputs/dram_inputs.json",
-     "what": null
+     "what": "Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources"
     },
     {
      "path": "supply/dram/out/dram_balance.json",
-     "what": null
+     "what": "Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`"
     }
    ],
    "n_files": 3,
@@ -1424,7 +1424,7 @@
     "supply/dram/inputs/dram_inputs.json::_sources": 17,
     "supply/dram/inputs/dram_inputs.json::lta.rows": 5
    },
-   "last_commit": null,
+   "last_commit": "2026-12-13",
    "access_check": null
   },
   {
@@ -1456,11 +1456,11 @@
    "files": [
     {
      "path": "catalog/audit_inputs_2027_2028.json",
-     "what": null
+     "what": "Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not"
     },
     {
      "path": "catalog/build_audit_2027_2028.py",
-     "what": null
+     "what": "Depth check of 2027 and 2028: joins the audit sheet to the ledger, the gap results (70 cases), the memory balance and the rent output; writes the depth score, every input by year, the move of the gap in every case and rent by link for 2027-2028; no random draws; exit code 1 if a check fails"
     },
     {
      "path": "catalog/out/audit_2027_2028.json",
@@ -1478,7 +1478,7 @@
     "catalog/out/audit_2027_2028.json::tornado": 70,
     "catalog/out/audit_2027_2028.json::rent_2027_2028.links": 15
    },
-   "last_commit": null,
+   "last_commit": "2026-12-13",
    "access_check": null
   },
   {
@@ -1574,7 +1574,7 @@
    "record_counts": {
     "model/inputs/chip_inputs_v4.json::chip27": 14
    },
-   "last_commit": "2026-12-11",
+   "last_commit": "2026-12-13",
    "access_check": null
   },
   {
@@ -1692,7 +1692,7 @@
     }
    ],
    "n_files": 22,
-   "bytes": 1503383,
+   "bytes": 1503986,
    "record_counts": {
     "model/results/gap_results_v4.json::scenarios": 70
    },
