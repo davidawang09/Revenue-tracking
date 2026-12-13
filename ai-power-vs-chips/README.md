@@ -2094,10 +2094,50 @@ So the US keeps a little more of the 2029-2030 chips than the trend gave (about
 bind in 2029-2030 in about 81-90% of runs. For lenders the total expected cost
 is the same; a little of it moves from idle power to idle chips.
 
+## The database catalog and the bottleneck ledger (2026-12-13)
+
+`catalog/` is the index of everything above. `catalog/registry.json` is kept by
+hand: one entry per data asset (29 of them, 139 files) with what one record is
+(site, generator, state and month, zone, buyer, maker, product, region), the
+source, how we reach it, the as-of date, the label and which model reads it. It
+also holds the model map (v1 to v4.11: date, kind, what each version replaced),
+the inputs that are still top-down, and the sources we cannot read in full with
+what each gap costs. `catalog/build_catalog.py` checks every path, counts the
+records and writes `catalog/out/`:
+
+- `CATALOG.md`: the model map, the call by year, the bottleneck ledger, the
+  data assets and the access tables in readable form.
+- `catalog.json`: the same in full, with every file and its description from
+  the Files table below.
+- `bottleneck_ledger.csv` and `.json`: one row per link and year (42 rows):
+  supply (P10, P50, P90), demand, headroom ratio, the chance that supply is
+  below demand, the share of runs in which the link sets US additions, and a
+  status (binds, tight, loose). Chip links for 2026-2028 come from the binding
+  map (WS0); usable power for 2026-2030 and the 2029-2030 chip level come from
+  gap model v4.11. If `supply/rent/out/rent_balance.json` exists (WS23), its
+  rent note is joined by link.
+- `access_check.tsv`: `catalog/check_access.sh` sends one plain ranged GET per
+  file that the fetch scripts use (14 files on epoch.ai, www.eia.gov,
+  www.census.gov, www.pjm.com, www.ercot.com, cdn.misoenergy.org and
+  interchange.puc.texas.gov). On 2026-12-13 all 14 were served.
+
+Re-run both after every workstream:
+
+```bash
+bash catalog/check_access.sh catalog/access_urls.tsv catalog/out/access_check.tsv
+python3 -I catalog/build_catalog.py
+```
+
+The script stops with exit code 1 if a listed path is missing or a count fails.
+
 ## Files
 
 | Path | What it is |
 |---|---|
+| `catalog/registry.json` | Hand-kept registry: 29 data assets (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11, the inputs still top-down, and the sources we cannot read in full |
+| `catalog/build_catalog.py` | Checks every listed path, counts records, joins the README file descriptions and the access check, and builds the bottleneck ledger from the binding map and gap model v4.11 |
+| `catalog/check_access.sh`, `catalog/access_urls.tsv` | Health check of the data pulls: one plain ranged GET per source file that the fetch scripts use |
+| `catalog/out/` | `CATALOG.md`, `catalog.json`, `bottleneck_ledger.csv`, `bottleneck_ledger.json`, `access_check.tsv` |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |

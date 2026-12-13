@@ -1,0 +1,14 @@
+epoch_sites	https://epoch.ai/data/data_centers/data_centers.zip
+epoch_chip_sales	https://epoch.ai/data/ai_chip_sales.zip
+epoch_chip_imports	https://epoch.ai/data/ai_chip_trade/ai_chip_trade_by_country.csv
+eia_860m	https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx
+eia_861m	https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx
+eia_steo	https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx
+census_ft900	https://www.census.gov/foreign-trade/Press-Release/ft900/ft900xlsx_2610.zip
+census_c30	https://www.census.gov/construction/c30/xls/privsatime.xlsx
+pjm_b9b	https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/total-load-adjustments-breakdown.xlsx
+pjm_load_tables	https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx
+ercot_capacity	https://www.ercot.com/files/docs/2026/12/07/Capacity-Changes-by-Fuel-Type-Charts_November_2026.xlsx
+ercot_batch_zero	https://www.ercot.com/files/docs/2026/09/11/14-Batch-Zero-Update.pdf
+miso_ltlf	https://cdn.misoenergy.org/20260413%20LTLF%20Workshop%202026%20Long%20Term%20Load%20Forecast%20Summary_UPDATED750524.pdf
+puct_59142	https://interchange.puc.texas.gov/Documents/59142_52_1675838.PDF
