@@ -1,4 +1,13 @@
-"""v4.10 (2026-12-13): WS21 replaces the 2029-2030 chip growth placeholder (1.08, 0.90-1.28 a year since v3) with money
+"""v4.11 (2026-12-13): WS22 replaces WS12's 2029-2030 US share (2028 less 0.5-3.5 points a year: 0.675 / 0.654 p50)
+with a build by buyer and by region (supply/us_share/build_us_share.py, block ws22_2029_2030; us_share_balance.json
+gap_model_cases.us_share_ws22): the mean of a buyer lens (WS21 GW by buyer x each buyer's US share, less moves abroad
+after 2028 and a net ex-US term: sovereign and inference build-out abroad and the US backlash push out; the BIS
+remote-access rule and China halt, Gulf security and idle US power pull in) and a region lens (JLL's regional supply
+growth moves the non-US / US flow ratio from WS12's 2028 split). 0.689 (0.637-0.736) in 2029 and 0.683 (0.626-0.734)
+in 2030. No random draw changes (the share triples move only); 2026-2028 do not change. New cases: us_share_ws12
+(reproduces v4.10) and ws22_* (buyer lens, region lens, ex-US surge in 2029-2030, policy tight, ledger lens);
+china_reopens now uses WS22's 2029-2030. v4.10 results are kept in results/gap_results_v4_10.json; out["vs_v4_10"].
+v4.10 (2026-12-13): WS21 replaces the 2029-2030 chip growth placeholder (1.08, 0.90-1.28 a year since v3) with money
 by buyer (supply/money/build_money.py, block ws21_2029_2030; money_balance.json ws21_2029_2030.gap_model_cases.ws21):
 per WS4c draw, each buyer's 2028 capex x growth (Alphabet, Amazon, Microsoft, Meta: operating-cash-flow growth x the
 change in capex / OCF; Oracle, neoclouds, SpaceX/xAI, OpenAI and Anthropic direct, sovereign: ranges), with an AI capex
@@ -225,6 +234,8 @@ V48_OB = [tuple(x) for x in WS16["ws16"]["ob"][:3]] + [(1.453, 1.366, 1.548)] * 
 V43_SHARE = [(0.75, 0.71, 0.79), (0.72, 0.66, 0.77), (0.69, 0.62, 0.75), (0.67, 0.59, 0.74), (0.65, 0.56, 0.73)]
 WS12 = json.load(open(os.path.join(HERE, "..", "supply", "us_share", "out", "us_share_balance.json")))["gap_model_cases"]
 WS12_SHARE = [tuple(x) for x in WS12["us_share_ws12"]]
+# v4.11: 2029-2030 from WS22 (block ws22_2029_2030); 2026-2028 = WS12. WS12_SHARE keeps the v4.4-v4.10 path.
+WS22_SHARE = [tuple(x) for x in WS12["us_share_ws22"]]
 # v4.5: AI share, install-lag credit and reused MW from WS13 (supply/ai_share/out/ai_share_balance.json). V44_* keep the
 # v4.4 settings for the comparison cases.
 WS13 = json.load(open(os.path.join(HERE, "..", "supply", "ai_share", "out", "ai_share_balance.json")))["gap_model_cases"]
@@ -236,7 +247,7 @@ BASE = dict(
     growth={2: tuple(G["2028"]), **WS21_G},  # 2028 entry unused when chip28 is set; v4.10: 2029-2030 from WS21 (1.086 / 1.086 p50)
     chip28=tuple(CI["chip28"]),    # v4.2: min(2028 capacity, 2028 money) per draw; median ~46 (SA post-cut 45.6)
     rho28=CI["rho_chip27_chip28"],
-    us_share=WS12_SHARE,           # v4.4: WS12 (Epoch customs anchor + buyer mix); 0.765 / 0.737 / 0.695 / 0.675 / 0.654 p50
+    us_share=WS22_SHARE,           # v4.11: WS12 for 2026-2028 (0.765 / 0.737 / 0.695 p50), WS22 for 2029-2030 (0.689 / 0.683)
     prov=[(1.00, 0.97, 1.00), (0.96, 0.90, 1.00), (0.93, 0.85, 1.00), (0.91, 0.82, 1.00), (0.90, 0.80, 1.00)],
     grid=WS19_GRID,                # v4.8: WS11 for 2026-2028 (12.0 / 20.3 / 25.2 p50); WS19 for 2029-2030 (27.6 / 30.3)
     btm_np=WS20_BTM,               # v4.9: 2026-2028 as since v4.2; 2029-2030 from WS20 (23.0 / 22.9 p50; v4.8: 26 / 30)
@@ -465,7 +476,7 @@ scen = {
     # 12) WS12 (supply/us_share): the v4.3 share path; China buys US chips at scale from 2027 (H200/B30A-class licenses);
     #     ex-US build at the top of its range; chips follow power (share scores correlated 0.4 with power scores)
     "us_share_v4_3": variant(us_share=V43_SHARE),
-    "china_reopens": variant(us_share=[tuple(x) for x in WS12["us_share_china_reopens"]]),
+    "china_reopens": variant(us_share=[tuple(x) for x in WS12["us_share_ws22_china_reopens"]]),  # v4.11: WS22 for 2029-2030
     "ex_us_surge": variant(us_share=[tuple(x) for x in WS12["us_share_ex_us_surge"]]),
     "chips_follow_power": variant(share_pow_rho=0.4),
     # 13) WS13 (supply/ai_share): v4.4's power side (reproduces v4.4); each WS13 change alone on the v4.4 power side;
@@ -522,6 +533,12 @@ scen = {
     **{"ws21_" + c: variant(growth={2: tuple(G["2028"]), **_ws21("ws21_" + c)})
        for c in ("capex_plateau", "consensus_path", "sa_nov13_spend", "lab_miss", "credit_tight", "lab_miss_credit_tight",
                  "lab_beat", "price_flat", "price_high", "top_of_ranges")},
+    # 19) WS22 (supply/us_share, 2029-2030 US share by buyer and region): WS12's extension (reproduces v4.10); the buyer
+    #     lens alone; the region lens alone; ex-US surge in 2029-2030 (sovereign and backlash at p90, pulls at p10, moves
+    #     and the region term at p90); policy tight (the reverse); the ledger lens (non-US capacity ledger from 2026)
+    "us_share_ws12": variant(us_share=WS12_SHARE),
+    **{"ws22_" + c: variant(us_share=[tuple(x) for x in WS12["us_share_ws22_" + c]])
+       for c in ("buyer_lens", "region_lens", "ex_us_surge", "policy_tight", "ledger_lens")},
 }
 WS13_CASES = ("v4_4_power_side", "ws13_share_only", "ws13_lag_only", "ws13_reuse_only", "jll_mix", "lbnl_cpu_flat",
               "nonai_at_2018_2024_pace", "lag_2m")
@@ -530,9 +547,11 @@ WS19_CASES = ("grid_v4_7", "grid_pjm_lf", "grid_pjm_1in10", "grid_all_at_plan")
 WS20_CASES = ("onsite_v4_8", "onsite_ws20_supply_ceiling", "onsite_ws20_low_fill", "onsite_outside_views")
 WS21_CASES = ("chips_flat_1_08",) + tuple("ws21_" + c for c in ("capex_plateau", "consensus_path", "sa_nov13_spend", "lab_miss",
               "credit_tight", "lab_miss_credit_tight", "lab_beat", "price_flat", "price_high", "top_of_ranges"))
+WS22_CASES = ("us_share_ws12", "china_reopens") + tuple("ws22_" + c for c in ("buyer_lens", "region_lens", "ex_us_surge",
+              "policy_tight", "ledger_lens"))
 for name, p in scen.items():
     rows = summarize(simulate(p))
-    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") or name in WS16_CASES else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ()) + (("dc", "ob") if name in WS16_CASES else ()) + (("grid", "total_on", "idle_chips_end") if name in WS19_CASES else ()) + (("idle_chips_end",) if name in WS20_CASES else ()) + (("chip_global", "idle_chips_end") if name in WS21_CASES else ())
+    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") or name in WS16_CASES else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ()) + (("dc", "ob") if name in WS16_CASES else ()) + (("grid", "total_on", "idle_chips_end") if name in WS19_CASES else ()) + (("idle_chips_end",) if name in WS20_CASES else ()) + (("chip_global", "idle_chips_end") if name in WS21_CASES else ()) + (("idle_chips_end",) if name in WS22_CASES else ())
     out["scenarios"][name] = [{k: r[k] for k in keys} for r in rows]
 
 # point checks against published numbers (deterministic, at model medians)
@@ -595,6 +614,26 @@ out["checks"]["ws16_rho_dc_grid"] = RHO_DC
 out["checks"]["ws19_grid_p50"] = [g[0] for g in WS19_GRID]
 out["checks"]["ws20_btm_np_p50"] = [x[0] for x in WS20_BTM]
 out["checks"]["ws21_growth_p50_p10_p90"] = {"2029": WS21_G[3], "2030": WS21_G[4], "v4_9": V49_G[3]}
+out["checks"]["ws22_us_share_p50_p10_p90"] = {"2029": WS22_SHARE[3], "2030": WS22_SHARE[4], "v4_10": [WS12_SHARE[3], WS12_SHARE[4]]}
+v410_path = os.path.join(HERE, "results", "gap_results_v4_10.json")
+if os.path.exists(v410_path):
+    v410 = json.load(open(v410_path))
+    out["vs_v4_10"] = [{"year": a["year"], "chip_us_p50": [c["chip_us"][1], a["chip_us"][1]],
+                        "chip_us_p10_p90": [[c["chip_us"][0], c["chip_us"][2]], [a["chip_us"][0], a["chip_us"][2]]],
+                        "gap_p50": [c["gap"][1], a["gap"][1]], "gap_p10_p90": [[c["gap"][0], c["gap"][2]], [a["gap"][0], a["gap"][2]]],
+                        "cum_gap_p50": [c["cum_gap"][1], a["cum_gap"][1]],
+                        "cum_gap_p10_p90": [[c["cum_gap"][0], c["cum_gap"][2]], [a["cum_gap"][0], a["cum_gap"][2]]],
+                        "p_chips_bind": [c["p_chips_bind"], a["p_chips_bind"]],
+                        "energized_p50": [c["energized"][1], a["energized"][1]],
+                        "idle_chips_end_p50": [c["idle_chips_end"][1], a["idle_chips_end"][1]],
+                        "idle_chips_end_p90": [c["idle_chips_end"][2], a["idle_chips_end"][2]],
+                        "idle_power_end_p50": [c["idle_power_end"][1], a["idle_power_end"][1]],
+                        "idle_power_end_p90": [c["idle_power_end"][2], a["idle_power_end"][2]],
+                        "p_idle_power_end": [c["p_idle_power_end"], a["p_idle_power_end"]]}
+                       for a, c in zip(out["base"], v410["base"])]
+    out["weighted_v4_10"] = v410.get("weighted")
+    out["idle_power_end_weighted_v4_10"] = v410.get("idle_power_end_weighted")
+    out["who_binds_v4_10"] = v410.get("who_binds", {}).get("weighted")
 v49_path = os.path.join(HERE, "results", "gap_results_v4_9.json")
 if os.path.exists(v49_path):
     v49 = json.load(open(v49_path))
@@ -759,12 +798,20 @@ if "vs_v4_1" in out:
     print("v4.1 -> now:", "weighted", out["weighted_v4_1"], "->", out["weighted"])
     for r in out["vs_v4_1"]:
         print(" ", r)
+if "vs_v4_10" in out:
+    print("v4.10 -> v4.11:", "weighted", out["weighted_v4_10"], "->", out["weighted"])
+    for r in out["vs_v4_10"]:
+        print(" ", r)
+    print("idle power end weighted v4.10 -> v4.11:", out["idle_power_end_weighted_v4_10"], "->", out["idle_power_end_weighted"])
+    print("who binds (weighted) v4.11:", out["who_binds"]["weighted"])
+    for n in WS22_CASES:
+        print(f"  {n:<26}", [(r["year"], r["chip_us"][1], r["gap"][1], r["p_chips_bind"], r["cum_gap"][1], r["idle_chips_end"][1], r["idle_power_end"], r["p_idle_power_end"]) for r in out["scenarios"][n][3:]])
 if "vs_v4_9" in out:
-    print("v4.9 -> v4.10:", "weighted", out["weighted_v4_9"], "->", out["weighted"])
+    print("v4.9 -> now:", "weighted", out["weighted_v4_9"], "->", out["weighted"])
     for r in out["vs_v4_9"]:
         print(" ", r)
-    print("idle power end weighted v4.9 -> v4.10:", out["idle_power_end_weighted_v4_9"], "->", out["idle_power_end_weighted"])
-    print("who binds (weighted) v4.10:", out["who_binds"]["weighted"])
+    print("idle power end weighted v4.9 -> now:", out["idle_power_end_weighted_v4_9"], "->", out["idle_power_end_weighted"])
+    print("who binds (weighted) now:", out["who_binds"]["weighted"])
     for n in WS21_CASES:
         print(f"  {n:<30}", [(r["year"], r["chip_global"][1], r["chip_us"][1], r["gap"][1], r["p_chips_bind"], r["cum_gap"][1], r["idle_chips_end"][1], r["idle_power_end"], r["p_idle_power_end"]) for r in out["scenarios"][n][3:]])
 if "vs_v4_8" in out:

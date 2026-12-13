@@ -1,5 +1,5 @@
 {
- "_about": "WS12 (2026-12-12): US share of global AI chips (all vendors except Huawei and Cambricon), facility-GW basis. p10 / p50 / p90 lists unless noted. 2026 anchored to Epoch AI chip imports (customs data), 2027-2028 from the WS4c buyer mix with moves abroad and an ex-US acceleration, 2029-2030 extended.",
+ "_about": "WS12 (2026-12-12): US share of global AI chips (all vendors except Huawei and Cambricon), facility-GW basis. p10 / p50 / p90 lists unless noted. 2026 anchored to Epoch AI chip imports (customs data), 2027-2028 from the WS4c buyer mix with moves abroad and an ex-US acceleration, 2029-2030 extended. WS22 (2026-12-13) builds 2029-2030 by buyer and by region (ws22_2029_2030; gap_model_cases us_share_ws22).",
  "draws": 200000,
  "seed": 20261220,
  "measured": {
@@ -515,6 +515,572 @@
     0.56,
     0.73
    ]
+  ],
+  "_note_ws22": "us_share_ws22* = WS12 for 2026-2028 + WS22 for 2029-2030 (gap model v4.11). us_share_ws12 keeps WS12's 2029-2030 extension (v4.10).",
+  "us_share_ws22": [
+   [
+    0.765,
+    0.74,
+    0.788
+   ],
+   [
+    0.737,
+    0.7,
+    0.769
+   ],
+   [
+    0.695,
+    0.644,
+    0.74
+   ],
+   [
+    0.689,
+    0.637,
+    0.736
+   ],
+   [
+    0.683,
+    0.626,
+    0.734
+   ]
+  ],
+  "us_share_ws22_buyer_lens": [
+   [
+    0.765,
+    0.74,
+    0.788
+   ],
+   [
+    0.737,
+    0.7,
+    0.769
+   ],
+   [
+    0.695,
+    0.644,
+    0.74
+   ],
+   [
+    0.677,
+    0.62,
+    0.729
+   ],
+   [
+    0.658,
+    0.589,
+    0.723
+   ]
+  ],
+  "us_share_ws22_region_lens": [
+   [
+    0.765,
+    0.74,
+    0.788
+   ],
+   [
+    0.737,
+    0.7,
+    0.769
+   ],
+   [
+    0.695,
+    0.644,
+    0.74
+   ],
+   [
+    0.702,
+    0.65,
+    0.747
+   ],
+   [
+    0.708,
+    0.654,
+    0.755
+   ]
+  ],
+  "us_share_ws22_ex_us_surge": [
+   [
+    0.765,
+    0.74,
+    0.788
+   ],
+   [
+    0.737,
+    0.7,
+    0.769
+   ],
+   [
+    0.695,
+    0.644,
+    0.74
+   ],
+   [
+    0.65,
+    0.598,
+    0.697
+   ],
+   [
+    0.605,
+    0.551,
+    0.653
+   ]
+  ],
+  "us_share_ws22_policy_tight": [
+   [
+    0.765,
+    0.74,
+    0.788
+   ],
+   [
+    0.737,
+    0.7,
+    0.769
+   ],
+   [
+    0.695,
+    0.644,
+    0.74
+   ],
+   [
+    0.724,
+    0.674,
+    0.769
+   ],
+   [
+    0.753,
+    0.704,
+    0.797
+   ]
+  ],
+  "us_share_ws22_china_reopens": [
+   [
+    0.765,
+    0.74,
+    0.788
+   ],
+   [
+    0.708,
+    0.669,
+    0.744
+   ],
+   [
+    0.657,
+    0.604,
+    0.706
+   ],
+   [
+    0.654,
+    0.6,
+    0.704
+   ],
+   [
+    0.65,
+    0.593,
+    0.704
+   ]
+  ],
+  "us_share_ws22_ledger_lens": [
+   [
+    0.765,
+    0.74,
+    0.788
+   ],
+   [
+    0.737,
+    0.7,
+    0.769
+   ],
+   [
+    0.695,
+    0.644,
+    0.74
+   ],
+   [
+    0.756,
+    0.698,
+    0.805
+   ],
+   [
+    0.741,
+    0.672,
+    0.8
+   ]
   ]
+ },
+ "ws22_2029_2030": {
+  "_about": "WS22 (2026-12-13): US share of global AI chips in 2029-2030 = mean of a buyer lens (WS21 GW by buyer x each buyer's US share, less a net ex-US term) and a region lens (JLL regional supply growth applied to the WS12 2028 split). Both start from each WS12 2028 draw; 2026-2028 do not change. p10 / p50 / p90 lists.",
+  "us_share": {
+   "2029": [
+    0.637,
+    0.689,
+    0.736
+   ],
+   "2030": [
+    0.626,
+    0.683,
+    0.734
+   ]
+  },
+  "buyer_lens": {
+   "2029": [
+    0.62,
+    0.677,
+    0.729
+   ],
+   "2030": [
+    0.589,
+    0.658,
+    0.723
+   ]
+  },
+  "region_lens": {
+   "2029": [
+    0.65,
+    0.702,
+    0.747
+   ],
+   "2030": [
+    0.654,
+    0.708,
+    0.755
+   ]
+  },
+  "ws12_extension": {
+   "2029": [
+    0.622,
+    0.675,
+    0.722
+   ],
+   "2030": [
+    0.597,
+    0.654,
+    0.706
+   ]
+  },
+  "ws12_2028": [
+   0.644,
+   0.695,
+   0.74
+  ],
+  "jll_flow_ratio_multiplier_p50": {
+   "2029": 0.9581,
+   "2030": 0.9586
+  },
+  "effects_buyer_lens_p50_pts_vs_2028": {
+   "2029": {
+    "mix": -0.07,
+    "moves": -1.36,
+    "net_ex_us": -0.21
+   },
+   "2030": {
+    "mix": -0.24,
+    "moves": -2.71,
+    "net_ex_us": -0.44
+   }
+  },
+  "net_ex_us_components_p50_pts": {
+   "sovereign_and_inference_abroad": {
+    "2029": 1.5,
+    "2030_cum": 3.24
+   },
+   "us_backlash_after_midterms": {
+    "2029": 0.5,
+    "2030_cum": 1.25
+   },
+   "bis_remote_access_rule_and_china_halt": {
+    "2029": -1.0,
+    "2030_cum": -2.07
+   },
+   "gulf_security": {
+    "2029": -0.3,
+    "2030_cum": -0.7
+   },
+   "us_idle_power_pull": {
+    "2029": -0.5,
+    "2030_cum": -1.25
+   }
+  },
+  "net_ex_us_total_p50_pts": {
+   "2029": 0.21,
+   "2030_cum": 0.45
+  },
+  "tornado_2030_p50": {
+   "base_p50": 0.6831,
+   "rows": [
+    {
+     "input": "Moves abroad by buyer (p10 / p90)",
+     "us_share_2030_at_p10": 0.697,
+     "us_share_2030_at_p90": 0.6656,
+     "swing_pts": 3.14
+    },
+    {
+     "input": "Net term: sovereign_and_inference_abroad (p10 / p90)",
+     "us_share_2030_at_p10": 0.6961,
+     "us_share_2030_at_p90": 0.6663,
+     "swing_pts": 2.98
+    },
+    {
+     "input": "Region lens: extra AI term e (p10 / p90)",
+     "us_share_2030_at_p10": 0.6916,
+     "us_share_2030_at_p90": 0.6713,
+     "swing_pts": 2.04
+    },
+    {
+     "input": "Net term: us_backlash_after_midterms (p10 / p90)",
+     "us_share_2030_at_p10": 0.6914,
+     "us_share_2030_at_p90": 0.6715,
+     "swing_pts": 1.99
+    },
+    {
+     "input": "Net term: us_idle_power_pull (p10 / p90)",
+     "us_share_2030_at_p10": 0.6749,
+     "us_share_2030_at_p90": 0.6948,
+     "swing_pts": 1.99
+    },
+    {
+     "input": "Net term: bis_remote_access_rule_and_china_halt (p10 / p90)",
+     "us_share_2030_at_p10": 0.6751,
+     "us_share_2030_at_p90": 0.692,
+     "swing_pts": 1.69
+    },
+    {
+     "input": "Net term: gulf_security (p10 / p90)",
+     "us_share_2030_at_p10": 0.6788,
+     "us_share_2030_at_p90": 0.6887,
+     "swing_pts": 0.99
+    }
+   ]
+  },
+  "buyer_gw_p50": {
+   "2029": {
+    "Alphabet": 9.93,
+    "Amazon": 7.29,
+    "Microsoft": 4.91,
+    "Meta": 5.18,
+    "Oracle": 2.17,
+    "Neoclouds": 4.37,
+    "SpaceX/xAI": 3.25,
+    "Anthropic (direct)": 5.95,
+    "OpenAI (direct)": 2.22,
+    "Sovereign, enterprise, other": 3.76,
+    "China (US chips)": 0.3
+   },
+   "2030": {
+    "Alphabet": 10.8,
+    "Amazon": 8.05,
+    "Microsoft": 5.25,
+    "Meta": 5.47,
+    "Oracle": 2.11,
+    "Neoclouds": 4.54,
+    "SpaceX/xAI": 3.27,
+    "Anthropic (direct)": 6.64,
+    "OpenAI (direct)": 2.29,
+    "Sovereign, enterprise, other": 4.22,
+    "China (US chips)": 0.29
+   }
+  },
+  "non_us_gw_at_money_p50": {
+   "ws22": {
+    "2029": 15.54,
+    "2030": 17.15
+   },
+   "buyer_lens": {
+    "2029": 16.15,
+    "2030": 18.48
+   },
+   "region_lens": {
+    "2029": 14.92,
+    "2030": 15.79
+   },
+   "ws12_extension": {
+    "2029": 16.27,
+    "2030": 18.7
+   }
+  },
+  "money_gw_p50": {
+   "2029": 50.0,
+   "2030": 54.1
+  },
+  "ledger": {
+   "by_region_p50_gw": {
+    "Gulf (UAE, Saudi Arabia, Qatar, other)": {
+     "2026": 0.35,
+     "2030": 1.0
+    },
+    "Europe (EU, UK, EFTA)": {
+     "2026": 1.0,
+     "2030": 2.0
+    },
+    "India": {
+     "2026": 0.25,
+     "2030": 0.9
+    },
+    "Japan": {
+     "2026": 0.2,
+     "2030": 0.35
+    },
+    "Korea": {
+     "2026": 0.15,
+     "2030": 0.4
+    },
+    "Taiwan": {
+     "2026": 0.05,
+     "2030": 0.15
+    },
+    "Southeast Asia": {
+     "2026": 1.2,
+     "2030": 0.8
+    },
+    "Australia and New Zealand": {
+     "2026": 0.15,
+     "2030": 0.5
+    },
+    "Canada": {
+     "2026": 0.1,
+     "2030": 0.3
+    },
+    "Latin America": {
+     "2026": 0.05,
+     "2030": 0.2
+    },
+    "China (US chips, onshore)": {
+     "2026": 0.23,
+     "2030": 0.1
+    },
+    "Other (Israel, Turkey, Africa, Central Asia)": {
+     "2026": 0.05,
+     "2030": 0.15
+    }
+   },
+   "total_2026": [
+    3.36,
+    3.87,
+    4.42
+   ],
+   "total_2030": [
+    6.02,
+    7.89,
+    10.0
+   ],
+   "ratio_2030_2026": [
+    1.61,
+    2.04,
+    2.53
+   ],
+   "non_us_chips_2026_gw": [
+    6.21,
+    6.89,
+    7.6
+   ],
+   "us_share_ledger_lens": {
+    "2029": [
+     0.698,
+     0.756,
+     0.805
+    ],
+    "2030": [
+     0.672,
+     0.741,
+     0.8
+    ]
+   }
+  },
+  "cases": {
+   "ex_us_surge": {
+    "2029": [
+     0.598,
+     0.65,
+     0.697
+    ],
+    "2030": [
+     0.551,
+     0.605,
+     0.653
+    ]
+   },
+   "policy_tight": {
+    "2029": [
+     0.674,
+     0.724,
+     0.769
+    ],
+    "2030": [
+     0.704,
+     0.753,
+     0.797
+    ]
+   },
+   "china_reopens": {
+    "china_gw": {
+     "2029": [
+      1.0,
+      2.5,
+      4.5
+     ],
+     "2030": [
+      1.0,
+      2.5,
+      4.5
+     ]
+    },
+    "us_share": {
+     "2029": [
+      0.6,
+      0.654,
+      0.704
+     ],
+     "2030": [
+      0.593,
+      0.65,
+      0.704
+     ]
+    }
+   },
+   "ledger_lens": {
+    "2029": [
+     0.698,
+     0.756,
+     0.805
+    ],
+    "2030": [
+     0.672,
+     0.741,
+     0.8
+    ]
+   }
+  },
+  "p_above_ws12_extension_p50": {
+   "2029": 0.644,
+   "2030": 0.747
+  },
+  "outside_views": {
+   "epoch_flows_us_share_ex_china_domestic": {
+    "2024": 0.608,
+    "2025": 0.718,
+    "2025H2": 0.77,
+    "2026H1": 0.786,
+    "source": "[F, Epoch AI chip imports]"
+   },
+   "tenk_us_share_of_long_lived_asset_increase": {
+    "Microsoft FY2025": 0.623,
+    "Microsoft FY2026": 0.679,
+    "Alphabet 2025": 0.729,
+    "Meta 2025": 0.924,
+    "source": "[F2] 10-K tables via search results (SEC pages not reachable)"
+   },
+   "synergy_us_share_hyperscale_capacity": {
+    "2022": 0.52,
+    "2025Q3": 0.55,
+    "source": "[F2] Synergy Research"
+   },
+   "deloitte_ai_compute_outside_us_china": {
+    "2025": 0.1,
+    "2030": 0.2,
+    "source": "[F2] Deloitte TMT Predictions 2026"
+   },
+   "epoch_frontier_sites_us_share_of_power_ex_china_2028": 0.904,
+   "_epoch_frontier": "[F, Epoch frontier data centers, 12 Dec 2026 download] Tracked sites: US 41.6 GW, other non-China 4.4 GW of power by end-2028.",
+   "semianalysis_2028": "[F] 'the ex-US buildout is sharply accelerating in 2027, and we expect it to gain a lot of market share in 2028, largely driven by US challenges' (2026-10-19)"
+  }
  }
 }

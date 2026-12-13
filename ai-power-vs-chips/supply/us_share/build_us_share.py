@@ -14,8 +14,22 @@ Method (per Monte Carlo draw; inputs with sources in supply/us_share/inputs/us_s
                anchor. Then (a) the mix moves to the buyers that grow fastest, (b) each buyer moves some GW abroad
                (named projects), and (c) an ex-US acceleration takes extra points from all buyers (SemiAnalysis:
                ex-US build-out sharply accelerating in 2027, gaining a lot of share in 2028).
-  2029-2030    2028 less 0.5-3.5 points a year.
+  2029-2030    2028 less 0.5-3.5 points a year (WS12 extension; kept as gap_model_cases.us_share_ws12).
   Cases        china_reopens (China buys H200/B30A-class chips at scale), ex_us_surge (top of the ex-US range).
+
+WS22 (2026-12-13): 2029-2030 replaced by two lenses, run after all WS12 draws (same seed, so WS12 outputs do not
+change). Inputs: us_share_inputs.json "ws22_2029_2030".
+  Buyer lens   WS21 money GW by buyer for 2029-2030 (money_balance.json money_gw_by_buyer_p50), lognormal mix noise
+               (sd 0.15, AR(1) 0.7 from each buyer's 2028 draw). Each buyer's US share = its 2028 share less named
+               moves abroad (m2029, m2030 cumulative), then a net ex-US term in signed points: sovereign and inference
+               abroad (+), US backlash after the midterms (+), BIS remote-access rule and the China halt (-), Gulf
+               security (-), pull of idle US power (-). Checks: 10-K long-lived assets (US share of the FY25-FY26
+               increase 62-92%), Synergy, Epoch chip-import flows (US 78.6% in 2026 H1).
+  Region lens  nonUS/US ratio from each draw's 2028, moved each year by the JLL 2026 regional growth (AMER 17%, APAC
+               12%, EMEA 10% a year to 2030; US 90% of AMER; China part of APAC taken out) and a +/- error term.
+  Base         0.5 x buyer lens + 0.5 x region lens, per draw.
+  Cases        ex_us_surge (2029-2030 only), policy_tight, china_reopens, ledger_lens (outside view: 12-region AI
+               capacity ledger scaled from 2026), plus a tornado on the 2030 p50.
 
 Draws are two-piece normal on (p10, p50, p90); points are clipped at zero and shares to [0, 1].
 Usage: python3 -I supply/us_share/build_us_share.py supply/us_share/inputs/us_share_inputs.json \
@@ -173,6 +187,215 @@ out = {
         "us_share_v4_3": old,
     },
 }
+# ---------------- WS22 (2026-12-13): 2029-2030 by buyer and by region ----------------
+# Drawn after every WS12 draw (common random numbers), so 2026-2028 and the WS12 outputs do not change.
+W22 = P["ws22_2029_2030"]
+GW21 = MONEY["ws21_2029_2030"]["money_gw_by_buyer_p50"]
+MONEY21_P50 = {y: MONEY["ws21_2029_2030"]["money_gw_p10_p50_p90"][y][1] for y in ("2029", "2030")}
+Y22 = ("2029", "2030")
+rmix = W22["rho_mix"]
+gw2 = {}
+for b in names:
+    z28 = (np.log(gw[b][:, 2] / gw_p50["2028"][b]) + sd * sd / 2) / sd   # each buyer's 2028 mix noise
+    z29 = rmix * z28 + np.sqrt(1 - rmix ** 2) * rng.standard_normal(N)
+    z30 = rmix * z29 + np.sqrt(1 - rmix ** 2) * rng.standard_normal(N)
+    gw2[b] = np.stack([GW21["2029"][b] * np.exp(sd * z29 - sd * sd / 2),
+                       GW21["2030"][b] * np.exp(sd * z30 - sd * sd / 2)], axis=1)
+tot2 = sum(gw2[b] for b in names)
+usgw2 = sum(gw2[b] for b in us_buyers)
+MV = W22["moves"]
+zmv = {b: rng.standard_normal(N) for b in us_buyers}             # one draw per buyer for both years
+NX = W22["net_ex_us"]
+rx = NX["rho_years"]
+zcomp = {}
+for c in NX["components"]:
+    za = rng.standard_normal(N)
+    zcomp[c] = (za, rx * za + np.sqrt(1 - rx ** 2) * rng.standard_normal(N))
+RL = W22["region_lens"]
+zc = rng.standard_normal(N)
+ze = rng.standard_normal(N)
+ze2 = RL["rho_years"] * ze + np.sqrt(1 - RL["rho_years"] ** 2) * rng.standard_normal(N)
+zchina22 = rng.standard_normal(N)
+LG = {r: v for r, v in W22["ledger"].items() if not r.startswith("_")}
+zled = {}
+for r in LG:
+    a = rng.standard_normal(N)
+    zled[r] = (a, 0.5 * a + np.sqrt(0.75) * rng.standard_normal(N))
+Z1 = np.full(N, 1.2816)
+
+
+def moves22(fix=None):
+    """Per-buyer moves after 2028 (fractions): m29, m30 (cumulative). fix = None, 'p10' or 'p90'."""
+    m29, m30 = {}, {}
+    for b in us_buyers:
+        z = zmv[b] if fix is None else (-Z1 if fix == "p10" else Z1)
+        m29[b], m30[b] = pts(z, MV[b]["m2029"]), pts(z, MV[b]["m2030"])
+    return m29, m30
+
+
+def net22(fix=None):
+    """Net ex-US term (fractions, signed): 2029 and cumulative 2030, plus each component. fix = {component: 'p10'|'p90'}."""
+    n29, n30, parts = np.zeros(N), np.zeros(N), {}
+    for c, v in NX["components"].items():
+        za, zb = zcomp[c]
+        f = (fix or {}).get(c)
+        if f is not None:
+            za = zb = (-Z1 if f == "p10" else Z1)
+        a29, a30 = v["sign"] * pts(za, v["pts"]), v["sign"] * pts(zb, v["pts"])
+        parts[c] = (a29, a29 + a30)
+        n29, n30 = n29 + a29, n30 + a29 + a30
+    return n29, n30, parts
+
+
+def buyer_lens(m=None, net=None, china=None):
+    m29, m30 = m if m is not None else moves22()
+    n29, n30 = (net if net is not None else net22()[:2])
+    out_s = {}
+    for t, y in enumerate(Y22):
+        T = tot2[:, t] + (china[y] if china is not None else 0)
+        s = 0
+        for b in us_buyers:
+            mb = m29[b] if t == 0 else m30[b]
+            s = s + gw2[b][:, t] / T * np.clip(1 - k * (1 - s0[b] + mv28[b] + mb), 0, 1)
+        s = s - (acc["2028"] + (n29 if t == 0 else n30)) * usgw2[:, t] / T
+        out_s[y] = np.clip(s, 0, 1)
+    return out_s
+
+
+cshare = np.clip(tp(zc, *RL["china_share_of_apac_adds"]), 0, 1)
+
+
+def _adds(r, y):
+    g = RL["cagr_2025_2030"][r]
+    return RL["base_2025_gw"][r] * ((1 + g) ** (y - 2025) - (1 + g) ** (y - 2026))
+
+
+def _flows(y, cs):
+    ua = RL["us_share_of_amer"]
+    return ua * _adds("AMER", y), (1 - ua) * _adds("AMER", y) + _adds("EMEA", y) + (1 - cs) * _adds("APAC", y)
+
+
+JLL_MULT = {}
+for y in (2029, 2030):
+    u1, n1 = _flows(y, cshare)
+    u0, n0 = _flows(y - 1, cshare)
+    JLL_MULT[str(y)] = (n1 / n0) / (u1 / u0)
+
+
+def region_lens(fix=None, china=None):
+    e1 = ze if fix is None else (-Z1 if fix == "p10" else Z1)
+    e2 = ze2 if fix is None else e1
+    x29, x30 = tp(e1, *RL["extra_pts_per_year"]) / 100, tp(e2, *RL["extra_pts_per_year"]) / 100
+    r28 = (1 - S["2028"]) / np.clip(S["2028"], 1e-6, 1)
+    r29 = r28 * JLL_MULT["2029"] * (1 + x29)
+    r30 = r29 * JLL_MULT["2030"] * (1 + x30)
+    o = {"2029": 1 / (1 + r29), "2030": 1 / (1 + r30)}
+    if china is not None:   # China's US-chip purchases are extra non-US flows on top of the buyer total
+        o = {y: o[y] * tot2[:, t] / (tot2[:, t] + china[y]) for t, y in enumerate(Y22)}
+    return o
+
+
+WB = W22["blend_weight_buyer"]
+
+
+def blend(sb, sr):
+    return {y: WB * sb[y] + (1 - WB) * sr[y] for y in Y22}
+
+
+SB22 = buyer_lens()
+SR22 = region_lens()
+S22 = blend(SB22, SR22)
+
+# effects in the buyer lens, P50 points vs WS12's 2028 share
+_m0 = {b: np.zeros(N) for b in us_buyers}
+_n0 = (np.zeros(N), np.zeros(N))
+_mix = buyer_lens(m=(_m0, _m0), net=_n0)
+_mov = buyer_lens(net=_n0)
+eff22 = {y: {"mix": round(float(np.median(_mix[y] - S["2028"])) * 100, 2),
+             "moves": round(float(np.median(_mov[y] - _mix[y])) * 100, 2),
+             "net_ex_us": round(float(np.median(SB22[y] - _mov[y])) * 100, 2)} for y in Y22}
+_n29, _n30, _parts = net22()
+comp_p50 = {c: {"2029": round(float(np.median(v[0])) * 100, 2), "2030_cum": round(float(np.median(v[1])) * 100, 2)}
+            for c, v in _parts.items()}
+
+# cases
+fx_surge = {c: ("p90" if v["sign"] > 0 else "p10") for c, v in NX["components"].items()}
+fx_tight = {c: ("p10" if v["sign"] > 0 else "p90") for c, v in NX["components"].items()}
+S22_surge = blend(buyer_lens(m=moves22("p90"), net=net22(fx_surge)[:2]), region_lens("p90"))
+S22_tight = blend(buyer_lens(m=moves22("p10"), net=net22(fx_tight)[:2]), region_lens("p10"))
+CG = W22["cases"]["china_reopens_gw"]
+china22 = {y: np.clip(tp(zchina22, *CG[y]), 0, None) for y in Y22}
+S22_cn = blend(buyer_lens(china=china22), region_lens(china=china22))
+
+# tornado on the 2030 base P50
+base30 = float(np.median(S22["2030"]))
+torn = []
+for lab, lo_fn, hi_fn in [
+    ("Moves abroad by buyer (p10 / p90)", lambda: blend(buyer_lens(m=moves22("p10")), SR22), lambda: blend(buyer_lens(m=moves22("p90")), SR22)),
+] + [(f"Net term: {c} (p10 / p90)",
+      (lambda c=c: blend(buyer_lens(net=net22({c: "p10"})[:2]), SR22)),
+      (lambda c=c: blend(buyer_lens(net=net22({c: "p90"})[:2]), SR22))) for c in NX["components"]] + [
+    ("Region lens: extra AI term e (p10 / p90)", lambda: blend(SB22, region_lens("p10")), lambda: blend(SB22, region_lens("p90"))),
+]:
+    lo, hi = float(np.median(lo_fn()["2030"])), float(np.median(hi_fn()["2030"]))
+    torn.append({"input": lab, "us_share_2030_at_p10": round(lo, 4), "us_share_2030_at_p90": round(hi, 4),
+                 "swing_pts": round(abs(hi - lo) * 100, 2)})
+torn.sort(key=lambda r: -r["swing_pts"])
+
+# ledger lens (outside view): non-US chips grow with the ledger of non-US AI capacity from the 2026 WS12 split
+L26, L30, led_p50 = 0, 0, {}
+for r, v in LG.items():
+    a26 = np.clip(tp(zled[r][0], *v["2026"]), 0, None)
+    a30 = np.clip(tp(zled[r][1], *v["2030"]), 0, None)
+    L26, L30 = L26 + a26, L30 + a30
+    led_p50[r] = {"2026": v["2026"][1], "2030": v["2030"][1]}
+nonus26 = CI["chip26"][0] * (1 - S["2026"])
+L29 = L26 + 0.75 * (L30 - L26)
+SL22 = {"2029": np.clip(1 - nonus26 * L29 / L26 / MONEY21_P50["2029"], 0, 1),
+        "2030": np.clip(1 - nonus26 * L30 / L26 / MONEY21_P50["2030"], 0, 1)}
+
+ws22_out = {
+    "_about": "WS22 (2026-12-13): US share of global AI chips in 2029-2030 = mean of a buyer lens (WS21 GW by buyer x each "
+              "buyer's US share, less a net ex-US term) and a region lens (JLL regional supply growth applied to the "
+              "WS12 2028 split). Both start from each WS12 2028 draw; 2026-2028 do not change. p10 / p50 / p90 lists.",
+    "us_share": {y: q(S22[y]) for y in Y22},
+    "buyer_lens": {y: q(SB22[y]) for y in Y22},
+    "region_lens": {y: q(SR22[y]) for y in Y22},
+    "ws12_extension": {y: q(S[y]) for y in Y22},
+    "ws12_2028": q(S["2028"]),
+    "jll_flow_ratio_multiplier_p50": {y: round(float(np.median(JLL_MULT[y])), 4) for y in Y22},
+    "effects_buyer_lens_p50_pts_vs_2028": eff22,
+    "net_ex_us_components_p50_pts": comp_p50,
+    "net_ex_us_total_p50_pts": {"2029": round(float(np.median(_n29)) * 100, 2), "2030_cum": round(float(np.median(_n30)) * 100, 2)},
+    "tornado_2030_p50": {"base_p50": round(base30, 4), "rows": torn},
+    "buyer_gw_p50": {y: {b: GW21[y][b] for b in names} for y in Y22},
+    "non_us_gw_at_money_p50": {
+        lab: {y: round(MONEY21_P50[y] * (1 - float(np.median(x[y]))), 2) for y in Y22}
+        for lab, x in (("ws22", S22), ("buyer_lens", SB22), ("region_lens", SR22), ("ws12_extension", S))},
+    "money_gw_p50": MONEY21_P50,
+    "ledger": {"by_region_p50_gw": led_p50, "total_2026": q(L26, 2), "total_2030": q(L30, 2),
+               "ratio_2030_2026": q(L30 / L26, 2), "non_us_chips_2026_gw": q(nonus26, 2),
+               "us_share_ledger_lens": {y: q(SL22[y]) for y in Y22}},
+    "cases": {"ex_us_surge": {y: q(S22_surge[y]) for y in Y22}, "policy_tight": {y: q(S22_tight[y]) for y in Y22},
+              "china_reopens": {"china_gw": {y: q(china22[y], 2) for y in Y22}, "us_share": {y: q(S22_cn[y]) for y in Y22}},
+              "ledger_lens": {y: q(SL22[y]) for y in Y22}},
+    "p_above_ws12_extension_p50": {y: round(float((S22[y] > np.median(S[y])).mean()), 3) for y in Y22},
+    "outside_views": W22["outside_views"],
+}
+out["ws22_2029_2030"] = ws22_out
+out["_about"] = out["_about"] + " WS22 (2026-12-13) builds 2029-2030 by buyer and by region (ws22_2029_2030; gap_model_cases us_share_ws22)."
+_w12 = [triple(S[y]) for y in ("2026", "2027", "2028")]
+_cn12 = [triple(S_cn[y]) for y in ("2026", "2027", "2028")]
+out["gap_model_cases"]["_note_ws22"] = ("us_share_ws22* = WS12 for 2026-2028 + WS22 for 2029-2030 (gap model v4.11). "
+                                        "us_share_ws12 keeps WS12's 2029-2030 extension (v4.10).")
+out["gap_model_cases"]["us_share_ws22"] = _w12 + [triple(S22[y]) for y in Y22]
+out["gap_model_cases"]["us_share_ws22_buyer_lens"] = _w12 + [triple(SB22[y]) for y in Y22]
+out["gap_model_cases"]["us_share_ws22_region_lens"] = _w12 + [triple(SR22[y]) for y in Y22]
+out["gap_model_cases"]["us_share_ws22_ex_us_surge"] = _w12 + [triple(S22_surge[y]) for y in Y22]   # surge in 2029-2030 only
+out["gap_model_cases"]["us_share_ws22_policy_tight"] = _w12 + [triple(S22_tight[y]) for y in Y22]
+out["gap_model_cases"]["us_share_ws22_china_reopens"] = _cn12 + [triple(S22_cn[y]) for y in Y22]
+out["gap_model_cases"]["us_share_ws22_ledger_lens"] = _w12 + [triple(SL22[y]) for y in Y22]
+
 json.dump(out, open(out_path, "w"), indent=1)
 print("anchor 2026:", out["anchor_2026"])
 print("buyer mix 2026 before calibration:", out["buyer_model"]["mix_2026_before_calibration"], "k:", out["buyer_model"]["nonus_scale_factor_k"])
@@ -183,3 +406,13 @@ for y in YALL:
 print("non-US GW at chip-model p50:", out["non_us_gw_at_chip_model_p50"])
 for b, v in out["buyer_model"]["buyers_p50"].items():
     print(f"  {b:28s} GW {v['gw_p50']} weight {v['weight_p50']} US 2026 (calibrated) {v['us_share_2026_calibrated_p50']}")
+ws = out["ws22_2029_2030"]
+print("WS22 2029-2030 US share (p10, p50, p90):", ws["us_share"], "| buyer", ws["buyer_lens"], "| region", ws["region_lens"])
+print("  WS12 extension:", ws["ws12_extension"], "| 2028:", ws["ws12_2028"], "| JLL multiplier:", ws["jll_flow_ratio_multiplier_p50"])
+print("  effects (buyer lens, pts vs 2028):", ws["effects_buyer_lens_p50_pts_vs_2028"])
+print("  net components p50 pts:", ws["net_ex_us_components_p50_pts"], "total", ws["net_ex_us_total_p50_pts"])
+print("  non-US GW at money p50:", ws["non_us_gw_at_money_p50"])
+print("  ledger:", ws["ledger"]["total_2026"], ws["ledger"]["total_2030"], ws["ledger"]["ratio_2030_2026"], ws["ledger"]["us_share_ledger_lens"])
+print("  cases:", {k: (v["us_share"] if "us_share" in v else v) for k, v in ws["cases"].items()})
+for r in ws["tornado_2030_p50"]["rows"]:
+    print("  tornado", r)

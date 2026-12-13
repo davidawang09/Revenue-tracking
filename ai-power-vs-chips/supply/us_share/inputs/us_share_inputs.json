@@ -55,5 +55,73 @@
   "ex_us_surge": {"extra_pts": {"2027": 3.0, "2028": 6.0, "2029": 7.0, "2030": 8.0},
    "basis": "[E] SemiAnalysis's 'a lot of market share' in 2028 at the top of our range: Gulf campuses (UAE 1 GW Stargate and the 5 GW UAE-US campus, Saudi 500 MW with xAI), Europe and India on time."}
  },
+ "ws22_2029_2030": {
+  "_about": "WS22 (2026-12-13): US share of global AI chips in 2029-2030, replacing WS12's extension (2028 less 0.5-3.5 points a year). Two lenses start from each WS12 2028 draw, so 2026-2028 do not change. Buyer lens: WS21 GW by buyer x each buyer's US share (2028 share less further moves abroad) less a net ex-US term built from named drivers. Region lens: the ratio of non-US to US flows moves with JLL's regional supply growth. Base = the mean of the two lenses per draw. Ranges are [p10, p50, p90]; points are points of the buyer's (or all US buyers') GW. Labels: [F] page we opened, [F2] press, filings via search results, [E] estimate, [I] inference.",
+  "blend_weight_buyer": 0.5,
+  "_blend": "[E] Equal weights: the buyer lens knows who pays for the chips (WS21) but its moves are estimates; the region lens rests on one published forecast (JLL) of all data-center supply, not AI chips.",
+  "buyer_gw": "supply/money/out/money_balance.json ws21_2029_2030.money_gw_by_buyer_p50 (WS21 medians), lognormal mix noise sd as WS12, AR(1) 0.7 from each buyer's 2028 noise",
+  "rho_mix": 0.7,
+  "moves": {
+   "_basis": "Further moves abroad after 2028, points of the buyer's GW: m2029 for 2029, m2030 cumulative from 2028. One draw per buyer for both years. [F2] 10-K long-lived assets by country show no shift abroad in 2024-2026: Microsoft other countries 37% of the base at June 2026 but 32% of the FY2026 increase (38% of FY2025's); Alphabet international 25% of the base, 27% of the 2025 increase; Meta rest of world 12% of the base, 8% of the 2025 increase. WS12 already moves each buyer 2-6 points abroad by 2028. So 2029-2030 moves are about half WS12's 2027-2028 pace.",
+   "Alphabet": {"m2029": [0, 1, 3], "m2030": [0, 2, 6], "basis": "[F2] 10-K 2025: US long-lived assets $195.3B of $261.8B (75%); US 73% of the 2025 increase. India $15B 2026-2030 (Visakhapatnam 1 GW), Germany EUR 5.5B 2026-2029 [F2]: small next to $350B+ of capex a year."},
+   "Amazon": {"m2029": [0, 1, 3], "m2030": [0, 2, 6], "basis": "[E] No country split in the 10-K. India $35B to 2030 plus $13B (June 2026), Japan JPY 2.26T 2023-2027, Saudi region $5.3B [F2]. Two UAE and one Bahrain AWS sites damaged by Iranian strikes, March 2026 [F2]."},
+   "Microsoft": {"m2029": [0, 1, 3], "m2030": [0, 2, 6], "basis": "[F2] 10-K FY2026: US $300.4B, other countries $175.2B of long-lived assets; US 68% of the FY2026 increase, 62% of FY2025's. Programs abroad: India $17.5B 2026-2029, Japan $10B 2026-2029, UK $30B 2025-2028, Portugal $10B, Narvik (taken over from Stargate Norway) [F2]. WS12's 2028 Microsoft share (about 56%) is already below its asset share."},
+   "Meta": {"m2029": [0, 0.5, 2], "m2030": [0, 1, 4], "basis": "[F2] 10-K 2025: US $173.4B of $196.8B (88%); US 92% of the 2025 increase."},
+   "Oracle": {"m2029": [0, 1, 3], "m2030": [0, 2, 6], "basis": "[F2] 10-K FY2026 (secondary extract): US long-lived assets about $102.7B; UK about $3.9B, Japan $3.2B, Germany $2.4B. OCI regions abroad; partner in Stargate UAE."},
+   "Neoclouds": {"m2029": [0, 1.5, 4], "m2030": [0, 3, 8], "basis": "[F2] Nebius (Finland, UK, Israel, Iceland, France), Nscale (UK, Norway, Portugal), CoreWeave (UK, Nordics, Spain), Fluidstack (France 1 GW plan), Firmus (Australia). [F2] BIS rule of 16 Nov 2026 puts SE Asia and Brazil under licenses for non-US-HQ buyers."},
+   "SpaceX/xAI": {"m2029": [0, 1, 5], "m2030": [0, 2, 10], "basis": "[F2] 500 MW with Humain in Saudi Arabia announced Nov 2025; no site named; the 2026 target was called aggressive."},
+   "Anthropic (direct)": {"m2029": [0, 1, 3], "m2030": [0, 2, 6], "basis": "[E] TPU and Trainium capacity mostly in Google and AWS US regions and Fluidstack US sites; inference abroad runs mostly through the clouds (counted under them)."},
+   "OpenAI (direct)": {"m2029": [0, 1, 4], "m2030": [0, 2, 8], "basis": "[F2] OpenAI for Countries goes through partners: Stargate UAE (G42, Oracle), Norway moved to Microsoft, Stargate UK paused (April 2026), Argentina a letter of intent, Korea delayed by design changes (Sept 2026)."},
+   "Sovereign, enterprise, other": {"m2029": [0, 2, 5], "m2030": [0, 4, 10], "basis": "[F2] Nvidia sovereign AI revenue over $30B in FY2026 and more than tripled year on year in Q3 FY2027; Humain 1.9 GW by 2030; India 2 GW (2026) to 4-12 GW by 2030; UK target 6 GW of AI-capable capacity by 2030. The US enterprise part of the pool grows more slowly."}
+  },
+  "net_ex_us": {
+   "_basis": "Signed points of all US buyers' GW, per year; 2030 adds the 2029 and 2030 draws (each component has its own draw, AR(1) 0.7 across the two years). Positive = more chips abroad. Replaces WS12's 2029-2030 decline; WS12's 2028 ex-US acceleration stays in the level.",
+   "rho_years": 0.7,
+   "components": {
+    "sovereign_and_inference_abroad": {"sign": 1, "pts": [0.5, 1.5, 3.5], "basis": "[F2] Deloitte (TMT Predictions 2026): the share of AI compute managed outside the US and China doubles from 10% to 20% by 2030; sovereign AI compute spending over $100B in 2026. [F, JLL] Inference overtakes training in 2027 and needs regional hubs (wave 2, 2027-2032)."},
+    "us_backlash_after_midterms": {"sign": 1, "pts": [0, 0.5, 2.0], "basis": "[F2] SemiAnalysis (Oct-Nov 2026): 30.3 GW of 2028 US builds at risk in a pro-moratorium sweep, 5.7 GW if winners only add conditions; 300+ local moratoriums or bans. [F2, secondary] Texas's governor-elect called for a moratorium; restrictions passed in 44 of 45 local referendums counted."},
+    "bis_remote_access_rule_and_china_halt": {"sign": -1, "pts": [0.3, 1.0, 2.0], "basis": "[F2] BIS interim final rule 'Addressing Remote Access to Advanced Semiconductors' (16 Nov 2026): case-by-case licenses for advanced chips to or within Indonesia, Malaysia, Singapore, Thailand and Brazil, except buyers whose ultimate parent is in the US; licenses for any data center that serves more than 12M TPP to D:5 or Macau-HQ firms. [F, Epoch] Malaysia, Indonesia, Thailand and Brazil took about 4.8% of H1 2026 chip power. [F2] Nvidia halted H200 shipments to China (Nov 2026) and seeks no successor licenses."},
+    "gulf_security": {"sign": -1, "pts": [0, 0.3, 1.0], "basis": "[F2] Iranian strikes damaged AWS sites in the UAE and Bahrain (March 2026); the UAE is redrawing its 5 GW campus into hardened, distributed sites (Reuters via secondary reports, Sept 2026); Stargate UAE phase 1 (200 MW) goes on with hardening."},
+    "us_idle_power_pull": {"sign": -1, "pts": [0, 0.5, 2.0], "basis": "[I] Model v4.10 has idle US power at the end of 2029 and 2030 in 81% and 85% of weighted runs (P50 24 and 39 GW). A buyer with chips and an empty powered shell in the US has less reason to wait for a site abroad; 2027-2028's push abroad came from US power, labor and permits (SemiAnalysis)."}
+   }
+  },
+  "region_lens": {
+   "_basis": "[F, JLL 2026 Global Data Center Outlook] Supply by region: AMER 49 GW (2025) to 109 GW (2030), 17% CAGR, US about 90% of AMER; APAC 32 to 57 GW, 12%; EMEA 21 to 34 GW, 10%; world 103 to 200 GW. Supply includes colocation, build-to-suit, hyperscale owner-occupied and on-prem. Flows ratio R = non-US / US; R moves each year by (non-US adds growth / US adds growth) from constant CAGRs, plus an extra term e for AI flows (skewed toward more abroad).",
+   "base_2025_gw": {"AMER": 49, "APAC": 32, "EMEA": 21},
+   "cagr_2025_2030": {"AMER": 0.17, "APAC": 0.12, "EMEA": 0.10},
+   "us_share_of_amer": 0.90,
+   "china_share_of_apac_adds": [0.35, 0.45, 0.55],
+   "extra_pts_per_year": [-3.0, 0.0, 7.0],
+   "rho_years": 0.7,
+   "_extra": "[E] e: AI flows abroad may grow faster than all supply (Deloitte, SemiAnalysis 2028) or slower (JLL: 80% of inference in fewer than 50 clusters, mostly core markets, in wave 1)."
+  },
+  "ledger": {
+   "_basis": "[E] Non-US AI facility power added per year (GW), 2026 and 2030, by region, from announced plans with a haircut for realization. Used only as an outside view: non-US chips 2030 = 2026 non-US chips (WS12) x ledger 2030 / ledger 2026. Basis differs from chip facility GW (the 2026 ratio calibrates it).",
+   "Gulf (UAE, Saudi Arabia, Qatar, other)": {"2026": [0.25, 0.35, 0.5], "2030": [0.4, 1.0, 2.0], "basis": "[F2] Stargate UAE 200 MW phase 1 (Q3 2026), 1 GW cluster inside a 5 GW campus being redrawn; Humain 1.9 GW by 2030 (other reports 3 GW), 14 MW of B300 from Q4 2026 rising to 84 MW; xAI-Humain 500 MW; DataVolt NEOM 1.5 GW (2028); UAE in Country Group A:5 from July 2026."},
+   "Europe (EU, UK, EFTA)": {"2026": [0.7, 1.0, 1.4], "2030": [1.0, 2.0, 3.5], "basis": "[F, JLL] EMEA adds 2.1 GW (2026) and 3.1 GW (2030) of all supply. [F2] UK target 6 GW AI-capable by 2030, NESO: about 13 GW of new transmission demand can connect before 2030; EU gigafactory tender for up to 7 sites of up to 150 MW (bids due 12 Nov 2026, awards early 2027); McKinsey: Europe 10 to 35 GW by 2030."},
+   "India": {"2026": [0.15, 0.25, 0.4], "2030": [0.4, 0.9, 1.8], "basis": "[F2] About 2 GW of all data centers at end-2026 (CBRE), 4-12 GW by 2030 (Economic Survey 4 GW, Wood Mackenzie 12 GW); Google Visakhapatnam 1 GW (2026-2030), Reliance Jamnagar 3 GW plan (120 MW in H2 2026), Reliance Visakhapatnam JV 1 GW by 2030."},
+   "Japan": {"2026": [0.1, 0.2, 0.3], "2030": [0.2, 0.35, 0.7], "basis": "[F2] 3.6-3.8 GW of all data centers in 2026; AI-dedicated about 1 GW (2026) to 2.6 GW (2031) (ABI); Tokyo grid hookups 8-10 years; Microsoft $10B 2026-2029; Blackstone $30B, over 1 GW."},
+   "Korea": {"2026": [0.08, 0.15, 0.25], "2030": [0.15, 0.4, 0.9], "basis": "[F] 260,000-GPU program (Oct 2025). [F2] 3 GW national plan; Stargate Korea delayed by design changes; SK-AWS Ulsan."},
+   "Taiwan": {"2026": [0.02, 0.05, 0.1], "2030": [0.05, 0.15, 0.3], "basis": "[E] Foxconn-Nvidia 100 MW AI factory; national compute plans."},
+   "Southeast Asia": {"2026": [0.9, 1.2, 1.5], "2030": [0.3, 0.8, 1.6], "basis": "[F, Epoch sites] DayOne Kempas 590 MW and Nusajaya 662 MW, YTL Johor, Bridge MY06, Oracle Batam. [F2] Malaysia approved 23.5 GW, about 1.3 GW draws power; Johor water limits; BIS licenses from Nov 2026 for non-US-HQ buyers (Chinese-HQ tenants are a large part of Johor); US-HQ clouds exempt."},
+   "Australia and New Zealand": {"2026": [0.1, 0.15, 0.25], "2030": [0.2, 0.5, 1.0], "basis": "[F2] Nvidia cloud partners target 2 GW of land, power and shell by end-2027; AirTrunk, CDC, NextDC."},
+   "Canada": {"2026": [0.05, 0.1, 0.15], "2030": [0.1, 0.3, 0.6], "basis": "[F2] 337 MW of AI capacity today; sovereign partnerships about 850 MW by 2030 (up to 2.3 GW); Bell AI Fabric 800 MW target (300 MW Regina underway)."},
+   "Latin America": {"2026": [0.02, 0.05, 0.1], "2030": [0.05, 0.2, 0.5], "basis": "[E] Stargate Argentina a letter of intent (500 MW); Brazil under the Nov 2026 BIS license rule; Mexico (Queretaro) and Chile hyperscale regions."},
+   "China (US chips, onshore)": {"2026": [0.15, 0.23, 0.3], "2030": [0.0, 0.1, 1.0], "basis": "[F2] H200 shipments halted Nov 2026; BIS approved 879,868 H200 and MI325X units in 21 licenses but few shipped; no successor licenses sought."},
+   "Other (Israel, Turkey, Africa, Central Asia)": {"2026": [0.02, 0.05, 0.1], "2030": [0.05, 0.15, 0.4], "basis": "[E]"}
+  },
+  "outside_views": {
+   "epoch_flows_us_share_ex_china_domestic": {"2024": 0.608, "2025": 0.718, "2025H2": 0.770, "2026H1": 0.786, "source": "[F, Epoch AI chip imports]"},
+   "tenk_us_share_of_long_lived_asset_increase": {"Microsoft FY2025": 0.623, "Microsoft FY2026": 0.679, "Alphabet 2025": 0.729, "Meta 2025": 0.924, "source": "[F2] 10-K tables via search results (SEC pages not reachable)"},
+   "synergy_us_share_hyperscale_capacity": {"2022": 0.52, "2025Q3": 0.55, "source": "[F2] Synergy Research"},
+   "deloitte_ai_compute_outside_us_china": {"2025": 0.10, "2030": 0.20, "source": "[F2] Deloitte TMT Predictions 2026"},
+   "epoch_frontier_sites_us_share_of_power_ex_china_2028": 0.904,
+   "_epoch_frontier": "[F, Epoch frontier data centers, 12 Dec 2026 download] Tracked sites: US 41.6 GW, other non-China 4.4 GW of power by end-2028.",
+   "semianalysis_2028": "[F] 'the ex-US buildout is sharply accelerating in 2027, and we expect it to gain a lot of market share in 2028, largely driven by US challenges' (2026-10-19)"
+  },
+  "cases": {
+   "china_reopens_gw": {"2029": [1.0, 2.5, 4.5], "2030": [1.0, 2.5, 4.5], "basis": "[E] As WS12: China buys H200- or successor-class chips at scale again."}
+  }
+ },
  "model_v4_3_us_share": [[0.75, 0.71, 0.79], [0.72, 0.66, 0.77], [0.69, 0.62, 0.75], [0.67, 0.59, 0.74], [0.65, 0.56, 0.73]]
 }
