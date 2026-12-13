@@ -556,16 +556,16 @@
     0.58
    ],
    "after_relet_mean": 0.15,
-   "p_above_model_idle": 0.04
+   "p_above_model_idle": 0.041
   },
   "model_idle_power_end_gw": [
    0.0,
-   8.18,
-   31.53
+   7.97,
+   31.03
   ],
-  "model_idle_mean": 12.09,
-  "p_model_idle_above_0": 0.693,
-  "pool_idle_mean": 11.97,
+  "model_idle_mean": 11.86,
+  "p_model_idle_above_0": 0.689,
+  "pool_idle_mean": 11.74,
   "lab_chips_in_pool_gw": [
    12.15,
    17.23,
@@ -585,32 +585,32 @@
    "ig4": {
     "p10_p50_p90": [
      0.0,
-     3.4,
-     14.85
+     3.31,
+     14.61
     ],
-    "mean": 5.55,
+    "mean": 5.44,
     "dedicated_mean": 0.01,
-    "pool_mean": 5.54
+    "pool_mean": 5.43
    },
    "oracle": {
     "p10_p50_p90": [
      0.0,
-     0.92,
-     5.36
+     0.9,
+     5.27
     ],
-    "mean": 1.95,
+    "mean": 1.92,
     "dedicated_mean": 0.11,
-    "pool_mean": 1.85
+    "pool_mean": 1.81
    },
    "neo": {
     "p10_p50_p90": [
      0.0,
-     1.24,
-     7.42
+     1.2,
+     7.3
     ],
-    "mean": 2.6,
+    "mean": 2.55,
     "dedicated_mean": 0.0,
-    "pool_mean": 2.6
+    "pool_mean": 2.55
    },
    "labs": {
     "p10_p50_p90": [
@@ -625,12 +625,12 @@
    "other": {
     "p10_p50_p90": [
      0.0,
-     0.88,
-     5.2
+     0.86,
+     5.12
     ],
-    "mean": 1.92,
+    "mean": 1.89,
     "dedicated_mean": 0.0,
-    "pool_mean": 1.92
+    "pool_mean": 1.89
    }
   },
   "site_ledger_shares": {
@@ -671,32 +671,32 @@
     "p10_p50_p90_when_idle": [
      0.059,
      0.125,
-     0.316
+     0.315
     ]
    }
   },
   "oracle_idle_gw_total": [
    0.0,
-   0.92,
-   5.36
+   0.9,
+   5.27
   ],
   "oracle_idle_dedicated_gw": [
    0.0,
    0.0,
    0.34
   ],
-  "p_oracle_dedicated_idle_above_1gw": 0.042,
+  "p_oracle_dedicated_idle_above_1gw": 0.041,
   "oracle_run_rate_cash_b": [
    0.0,
-   1.19,
-   6.95
+   1.16,
+   6.84
   ],
   "oracle_run_rate_pct_of_2028_ocf": [
    0.0,
-   2.1,
-   12.47
+   2.05,
+   12.26
   ],
-  "p_oracle_run_rate_above_10pct_ocf": 0.141
+  "p_oracle_run_rate_above_10pct_ocf": 0.138
  },
  "chips_2027_2028_by_buyer_mean_gw": {
   "OpenAI": {
@@ -1361,7 +1361,7 @@
      0.0,
      0.34
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.042,
+    "p_oracle_dedicated_idle_above_1gw": 0.041,
     "idle_dedicated_total_mean": 0.15,
     "idle_dedicated_total_p90": 0.58,
     "chains": {
@@ -1391,31 +1391,31 @@
      "labs": 0.006,
      "other": 0.159
     },
-    "model_idle_mean": 12.09,
+    "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
-     8.18,
-     31.53
+     7.97,
+     31.03
     ],
-    "pool_idle_mean": 11.97,
+    "pool_idle_mean": 11.74,
     "idle_by_group_mean": {
-     "ig4": 5.55,
-     "oracle": 1.95,
-     "neo": 2.6,
+     "ig4": 5.44,
+     "oracle": 1.92,
+     "neo": 2.55,
      "labs": 0.07,
-     "other": 1.92
+     "other": 1.89
     },
     "oracle_idle_total_gw": [
      0.0,
-     0.92,
-     5.36
+     0.9,
+     5.27
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.1,
-     12.47
+     2.05,
+     12.26
     ],
     "lab_share_of_pool_chips_p50": 0.362,
-    "p_oracle_run_rate_above_10pct_ocf": 0.141
+    "p_oracle_run_rate_above_10pct_ocf": 0.138
    }
   },
   "no_byoc": {
@@ -1517,31 +1517,31 @@
      "labs": 0.005,
      "other": 0.158
     },
-    "model_idle_mean": 12.09,
+    "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
-     8.18,
-     31.53
+     7.97,
+     31.03
     ],
-    "pool_idle_mean": 11.86,
+    "pool_idle_mean": 11.64,
     "idle_by_group_mean": {
-     "ig4": 5.51,
-     "oracle": 2.04,
-     "neo": 2.58,
+     "ig4": 5.4,
+     "oracle": 2.0,
+     "neo": 2.53,
      "labs": 0.06,
-     "other": 1.91
+     "other": 1.87
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.05,
-     5.47
+     1.03,
+     5.39
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.41,
-     12.75
+     2.35,
+     12.55
     ],
     "lab_share_of_pool_chips_p50": 0.365,
-    "p_oracle_run_rate_above_10pct_ocf": 0.147
+    "p_oracle_run_rate_above_10pct_ocf": 0.144
    }
   },
   "no_relet": {
@@ -1638,36 +1638,36 @@
     },
     "site_ledger_shares_idle_weighted": {
      "ig4": 0.452,
-     "oracle": 0.178,
+     "oracle": 0.179,
      "neo": 0.211,
      "labs": 0.003,
      "other": 0.156
     },
-    "model_idle_mean": 12.09,
+    "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
-     8.18,
-     31.53
+     7.97,
+     31.03
     ],
-    "pool_idle_mean": 11.72,
+    "pool_idle_mean": 11.49,
     "idle_by_group_mean": {
-     "ig4": 5.46,
-     "oracle": 2.16,
-     "neo": 2.55,
+     "ig4": 5.36,
+     "oracle": 2.12,
+     "neo": 2.5,
      "labs": 0.04,
-     "other": 1.89
+     "other": 1.85
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.19,
-     5.71
+     1.16,
+     5.63
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.71,
-     13.34
+     2.65,
+     13.14
     ],
     "lab_share_of_pool_chips_p50": 0.367,
-    "p_oracle_run_rate_above_10pct_ocf": 0.16
+    "p_oracle_run_rate_above_10pct_ocf": 0.156
    }
   },
   "no_byoc_no_relet": {
@@ -1736,10 +1736,10 @@
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
-     0.17,
-     1.87
+     0.16,
+     1.86
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.272,
+    "p_oracle_dedicated_idle_above_1gw": 0.271,
     "idle_dedicated_total_mean": 0.96,
     "idle_dedicated_total_p90": 2.26,
     "chains": {
@@ -1764,36 +1764,36 @@
     },
     "site_ledger_shares_idle_weighted": {
      "ig4": 0.442,
-     "oracle": 0.198,
+     "oracle": 0.199,
      "neo": 0.206,
      "labs": 0.002,
      "other": 0.152
     },
-    "model_idle_mean": 12.09,
+    "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
-     8.18,
-     31.53
+     7.97,
+     31.03
     ],
-    "pool_idle_mean": 11.41,
+    "pool_idle_mean": 11.19,
     "idle_by_group_mean": {
-     "ig4": 5.35,
-     "oracle": 2.39,
-     "neo": 2.49,
+     "ig4": 5.24,
+     "oracle": 2.36,
+     "neo": 2.44,
      "labs": 0.03,
-     "other": 1.83
+     "other": 1.8
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.61,
-     5.97
+     1.58,
+     5.89
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     3.67,
-     14.0
+     3.6,
+     13.8
     ],
     "lab_share_of_pool_chips_p50": 0.374,
-    "p_oracle_run_rate_above_10pct_ocf": 0.18
+    "p_oracle_run_rate_above_10pct_ocf": 0.176
    }
   },
   "xai_money_at_s1_run_rate": {
@@ -1865,7 +1865,7 @@
      0.0,
      0.47
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.049,
+    "p_oracle_dedicated_idle_above_1gw": 0.048,
     "idle_dedicated_total_mean": 0.17,
     "idle_dedicated_total_p90": 0.67,
     "chains": {
@@ -1890,36 +1890,36 @@
     },
     "site_ledger_shares_idle_weighted": {
      "ig4": 0.463,
-     "oracle": 0.164,
+     "oracle": 0.165,
      "neo": 0.204,
      "labs": 0.006,
      "other": 0.162
     },
-    "model_idle_mean": 14.02,
+    "model_idle_mean": 13.79,
     "model_idle_p50_p90": [
-     10.97,
-     34.03
+     10.75,
+     33.53
     ],
-    "pool_idle_mean": 13.88,
+    "pool_idle_mean": 13.65,
     "idle_by_group_mean": {
-     "ig4": 6.5,
-     "oracle": 2.31,
-     "neo": 2.87,
+     "ig4": 6.39,
+     "oracle": 2.27,
+     "neo": 2.82,
      "labs": 0.08,
-     "other": 2.27
+     "other": 2.23
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.25,
-     6.05
+     1.23,
+     5.96
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.86,
-     14.09
+     2.8,
+     13.89
     ],
     "lab_share_of_pool_chips_p50": 0.327,
-    "p_oracle_run_rate_above_10pct_ocf": 0.171
+    "p_oracle_run_rate_above_10pct_ocf": 0.167
    }
   },
   "openai_money_cut_30pct": {
@@ -1991,7 +1991,7 @@
      0.0,
      1.5
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.184,
+    "p_oracle_dedicated_idle_above_1gw": 0.183,
     "idle_dedicated_total_mean": 0.65,
     "idle_dedicated_total_p90": 2.03,
     "chains": {
@@ -2016,36 +2016,36 @@
     },
     "site_ledger_shares_idle_weighted": {
      "ig4": 0.45,
-     "oracle": 0.177,
+     "oracle": 0.178,
      "neo": 0.207,
      "labs": 0.011,
-     "other": 0.155
+     "other": 0.154
     },
-    "model_idle_mean": 14.34,
+    "model_idle_mean": 14.1,
     "model_idle_p50_p90": [
-     11.34,
-     34.52
+     11.12,
+     34.03
     ],
-    "pool_idle_mean": 13.81,
+    "pool_idle_mean": 13.58,
     "idle_by_group_mean": {
-     "ig4": 6.45,
-     "oracle": 2.54,
-     "neo": 2.97,
+     "ig4": 6.34,
+     "oracle": 2.51,
+     "neo": 2.92,
      "labs": 0.16,
-     "other": 2.22
+     "other": 2.18
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.63,
-     6.33
+     1.61,
+     6.25
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     3.72,
-     14.8
+     3.66,
+     14.6
     ],
     "lab_share_of_pool_chips_p50": 0.325,
-    "p_oracle_run_rate_above_10pct_ocf": 0.193
+    "p_oracle_run_rate_above_10pct_ocf": 0.189
    }
   },
   "openai_money_cut_30pct_no_byoc": {
@@ -2115,9 +2115,9 @@
     "oracle_dedicated_idle_gw": [
      0.0,
      0.0,
-     1.73
+     1.72
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.236,
+    "p_oracle_dedicated_idle_above_1gw": 0.235,
     "idle_dedicated_total_mean": 0.84,
     "idle_dedicated_total_p90": 2.29,
     "chains": {
@@ -2142,36 +2142,36 @@
     },
     "site_ledger_shares_idle_weighted": {
      "ig4": 0.447,
-     "oracle": 0.184,
+     "oracle": 0.185,
      "neo": 0.205,
      "labs": 0.01,
      "other": 0.153
     },
-    "model_idle_mean": 14.34,
+    "model_idle_mean": 14.1,
     "model_idle_p50_p90": [
-     11.34,
-     34.52
+     11.12,
+     34.03
     ],
-    "pool_idle_mean": 13.68,
+    "pool_idle_mean": 13.44,
     "idle_by_group_mean": {
-     "ig4": 6.42,
-     "oracle": 2.64,
-     "neo": 2.94,
+     "ig4": 6.31,
+     "oracle": 2.61,
+     "neo": 2.89,
      "labs": 0.14,
-     "other": 2.2
+     "other": 2.16
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.81,
-     6.42
+     1.78,
+     6.34
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     4.13,
-     15.01
+     4.06,
+     14.81
     ],
     "lab_share_of_pool_chips_p50": 0.328,
-    "p_oracle_run_rate_above_10pct_ocf": 0.201
+    "p_oracle_run_rate_above_10pct_ocf": 0.197
    }
   },
   "all_labs_money_cut_30pct": {
@@ -2268,36 +2268,36 @@
     },
     "site_ledger_shares_idle_weighted": {
      "ig4": 0.439,
-     "oracle": 0.177,
-     "neo": 0.199,
+     "oracle": 0.178,
+     "neo": 0.198,
      "labs": 0.034,
      "other": 0.151
     },
-    "model_idle_mean": 18.47,
+    "model_idle_mean": 18.22,
     "model_idle_p50_p90": [
-     16.53,
-     39.42
+     16.31,
+     38.93
     ],
-    "pool_idle_mean": 17.66,
+    "pool_idle_mean": 17.41,
     "idle_by_group_mean": {
-     "ig4": 8.12,
-     "oracle": 3.28,
-     "neo": 3.67,
-     "labs": 0.62,
-     "other": 2.79
+     "ig4": 8.0,
+     "oracle": 3.24,
+     "neo": 3.62,
+     "labs": 0.61,
+     "other": 2.75
     },
     "oracle_idle_total_gw": [
      0.0,
-     2.42,
-     7.38
+     2.39,
+     7.29
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     5.52,
-     17.26
+     5.47,
+     17.07
     ],
     "lab_share_of_pool_chips_p50": 0.242,
-    "p_oracle_run_rate_above_10pct_ocf": 0.261
+    "p_oracle_run_rate_above_10pct_ocf": 0.257
    }
   },
   "jupiter_on_time": {
@@ -2369,7 +2369,7 @@
      0.0,
      2.02
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.232,
+    "p_oracle_dedicated_idle_above_1gw": 0.231,
     "idle_dedicated_total_mean": 0.77,
     "idle_dedicated_total_p90": 2.37,
     "chains": {
@@ -2393,37 +2393,37 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.457,
+     "ig4": 0.456,
      "oracle": 0.164,
      "neo": 0.213,
      "labs": 0.009,
-     "other": 0.158
+     "other": 0.157
     },
-    "model_idle_mean": 12.09,
+    "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
-     8.18,
-     31.53
+     7.97,
+     31.03
     ],
-    "pool_idle_mean": 11.52,
+    "pool_idle_mean": 11.29,
     "idle_by_group_mean": {
-     "ig4": 5.52,
-     "oracle": 1.98,
-     "neo": 2.58,
+     "ig4": 5.41,
+     "oracle": 1.95,
+     "neo": 2.53,
      "labs": 0.1,
-     "other": 1.91
+     "other": 1.87
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.1,
-     5.09
+     1.08,
+     5.03
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.52,
-     11.89
+     2.46,
+     11.73
     ],
     "lab_share_of_pool_chips_p50": 0.349,
-    "p_oracle_run_rate_above_10pct_ocf": 0.138
+    "p_oracle_run_rate_above_10pct_ocf": 0.135
    }
   },
   "all_sites_on_time": {
@@ -2492,10 +2492,10 @@
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
-     1.29,
+     1.28,
      3.47
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.541,
+    "p_oracle_dedicated_idle_above_1gw": 0.538,
     "idle_dedicated_total_mean": 2.1,
     "idle_dedicated_total_p90": 3.77,
     "chains": {
@@ -2520,36 +2520,36 @@
     },
     "site_ledger_shares_idle_weighted": {
      "ig4": 0.44,
-     "oracle": 0.188,
-     "neo": 0.209,
+     "oracle": 0.189,
+     "neo": 0.208,
      "labs": 0.01,
      "other": 0.153
     },
-    "model_idle_mean": 12.09,
+    "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
-     8.18,
-     31.53
+     7.97,
+     31.03
     ],
-    "pool_idle_mean": 10.59,
+    "pool_idle_mean": 10.37,
     "idle_by_group_mean": {
-     "ig4": 5.32,
-     "oracle": 2.27,
-     "neo": 2.52,
+     "ig4": 5.21,
+     "oracle": 2.25,
+     "neo": 2.47,
      "labs": 0.12,
-     "other": 1.85
+     "other": 1.81
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.87,
-     5.14
+     1.84,
+     5.1
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     4.22,
-     12.12
+     4.16,
+     12.03
     ],
     "lab_share_of_pool_chips_p50": 0.336,
-    "p_oracle_run_rate_above_10pct_ocf": 0.166
+    "p_oracle_run_rate_above_10pct_ocf": 0.163
    }
   },
   "anthropic_signs_2gw_more_for_2028": {
@@ -2619,7 +2619,7 @@
     "oracle_dedicated_idle_gw": [
      0.0,
      0.0,
-     0.61
+     0.6
     ],
     "p_oracle_dedicated_idle_above_1gw": 0.061,
     "idle_dedicated_total_mean": 0.21,
@@ -2651,31 +2651,31 @@
      "labs": 0.005,
      "other": 0.159
     },
-    "model_idle_mean": 12.09,
+    "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
-     8.18,
-     31.53
+     7.97,
+     31.03
     ],
-    "pool_idle_mean": 11.92,
+    "pool_idle_mean": 11.69,
     "idle_by_group_mean": {
-     "ig4": 5.53,
-     "oracle": 2.0,
-     "neo": 2.59,
+     "ig4": 5.43,
+     "oracle": 1.96,
+     "neo": 2.54,
      "labs": 0.05,
-     "other": 1.92
+     "other": 1.88
     },
     "oracle_idle_total_gw": [
      0.0,
-     0.96,
-     5.45
+     0.94,
+     5.36
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.19,
-     12.69
+     2.14,
+     12.49
     ],
     "lab_share_of_pool_chips_p50": 0.345,
-    "p_oracle_run_rate_above_10pct_ocf": 0.145
+    "p_oracle_run_rate_above_10pct_ocf": 0.142
    }
   }
  },
@@ -2704,7 +2704,7 @@
    "other": [
     0.059,
     0.159,
-    0.316
+    0.315
    ]
   },
   "note": "copy into supply/credit/inputs/credit_inputs.json idle_power.site_ledger.shares_2028 (low, idle-weighted mean, high)"
@@ -2720,9 +2720,9 @@
    57.7
   ],
   "model_idle_end_2028_p50_and_p_idle": [
-   8.2,
-   0.693,
-   10.2
+   8.0,
+   0.689,
+   10.0
   ],
   "sum_site_ledger_shares_2028": 1.001
  }

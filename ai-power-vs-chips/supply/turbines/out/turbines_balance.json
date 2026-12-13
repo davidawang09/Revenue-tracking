@@ -1437,6 +1437,1395 @@
     5,
     16
    ]
+  },
+  "onsite_ws20": {
+   "btm_np": {
+    "2029": [
+     23.0,
+     16.4,
+     30.6
+    ],
+    "2030": [
+     22.9,
+     15.4,
+     31.7
+    ]
+   },
+   "_note": "WS20 base for 2029-2030: [p50, p10, p90] new on-site nameplate (0.5 x orders lens + 0.5 x project lens)."
+  },
+  "onsite_ws20_supply_ceiling": {
+   "btm_np": {
+    "2029": [
+     24.4,
+     19.1,
+     30.5
+    ],
+    "2030": [
+     26.7,
+     20.6,
+     33.7
+    ]
+   },
+   "_note": "Supply lens alone: US data centers take every slot at about the 2028 shares."
+  },
+  "onsite_ws20_low_fill": {
+   "btm_np": {
+    "2029": [
+     21.5,
+     15.3,
+     28.6
+    ],
+    "2030": [
+     19.4,
+     12.9,
+     27.4
+    ]
+   },
+   "_note": "E: demand follows the grid: US data centers fill fewer open slots as WS19 hookups reach 28-30 GW a year, and the long tail halves"
+  },
+  "onsite_outside_views": {
+   "btm_np": {
+    "2029": [
+     6.0,
+     3.0,
+     10.0
+    ],
+    "2030": [
+     6.0,
+     3.0,
+     10.0
+    ]
+   },
+   "_note": "F2 and I: Enverus 31.6 GW of new BTM generation in 2026-2030 (about 6 GW a year), Jefferies +25 GW by 2030, Rystad 3.0 Bcf/d risked by 2030; all three sit at or below WS7's 2026-2028 alone, so this case applies their pace to 2029-2030 only"
+  }
+ },
+ "ws20": {
+  "_about": "WS20 (2026-12-13): new US on-site nameplate for AI data centers energized in 2029 and 2030, GW per year. Supply lens = maker output x US data-center share (about the 2028 shares), lagged like WS7; orders lens = the supply lens x (booked share + fill x open share); project lens = frames + named campuses + long tail. Base = 0.5 x orders lens + 0.5 x project lens (same draw). Percentiles [p10, p50, p90].",
+  "supply_lens": {
+   "us_dc_capacity_gw_p10_p50_p90": {
+    "2029": [
+     17.18,
+     22.37,
+     28.23
+    ],
+    "2030": [
+     18.0,
+     24.19,
+     31.1
+    ]
+   },
+   "by_class": {
+    "fuel_cells": {
+     "2029": [
+      1.8,
+      2.97,
+      4.44
+     ],
+     "2030": [
+      1.99,
+      3.4,
+      5.17
+     ]
+    },
+    "hs_recips": {
+     "2029": [
+      4.67,
+      6.44,
+      8.55
+     ],
+     "2030": [
+      4.78,
+      6.9,
+      9.36
+     ]
+    },
+    "ms_recips": {
+     "2029": [
+      2.87,
+      4.12,
+      5.67
+     ],
+     "2030": [
+      2.81,
+      4.26,
+      6.02
+     ]
+    },
+    "aeros": {
+     "2029": [
+      4.33,
+      6.24,
+      8.44
+     ],
+     "2030": [
+      4.5,
+      6.78,
+      9.58
+     ]
+    },
+    "igts": {
+     "2029": [
+      1.56,
+      2.38,
+      3.35
+     ],
+     "2030": [
+      1.69,
+      2.58,
+      3.66
+     ]
+    }
+   },
+   "by_group": {
+    "gas_engines": {
+     "2029": [
+      7.92,
+      10.61,
+      13.75
+     ],
+     "2030": [
+      8.02,
+      11.22,
+      14.84
+     ]
+    },
+    "aero_and_industrial_turbines": {
+     "2029": [
+      6.23,
+      8.65,
+      11.44
+     ],
+     "2030": [
+      6.54,
+      9.41,
+      12.82
+     ]
+    },
+    "fuel_cells": {
+     "2029": [
+      1.8,
+      2.97,
+      4.44
+     ],
+     "2030": [
+      1.99,
+      3.4,
+      5.17
+     ]
+    }
+   },
+   "energized_gw_p10_p50_p90": {
+    "2029": [
+     19.07,
+     24.45,
+     30.48
+    ],
+    "2030": [
+     20.64,
+     26.74,
+     33.66
+    ]
+   },
+   "makers": [
+    {
+     "maker": "Bloom Energy",
+     "class": "fuel_cells",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       2.4,
+       3.8,
+       5.51
+      ],
+      "us_dc_share_p50": 0.8,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       1.8,
+       2.97,
+       4.44
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       2.8,
+       4.5,
+       6.5
+      ],
+      "us_dc_share_p50": 0.78,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       1.99,
+       3.4,
+       5.17
+      ]
+     }
+    },
+    {
+     "maker": "INNIO Jenbacher",
+     "class": "hs_recips",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       6.49,
+       8.01,
+       9.51
+      ],
+      "us_dc_share_p50": 0.4,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       2.11,
+       3.13,
+       4.23
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       7.01,
+       9.01,
+       10.51
+      ],
+      "us_dc_share_p50": 0.38,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       2.07,
+       3.31,
+       4.65
+      ]
+     }
+    },
+    {
+     "maker": "Caterpillar gas gensets (G3500 and others)",
+     "class": "hs_recips",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       4.01,
+       5.72,
+       8.02
+      ],
+      "us_dc_share_p50": 0.4,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       1.43,
+       2.34,
+       3.64
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       4.5,
+       6.32,
+       8.84
+      ],
+      "us_dc_share_p50": 0.4,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       1.52,
+       2.55,
+       4.01
+      ]
+     }
+    },
+    {
+     "maker": "Cummins, Rolls-Royce mtu, ERock and others",
+     "class": "hs_recips",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       1.7,
+       2.8,
+       4.39
+      ],
+      "us_dc_share_p50": 0.3,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.43,
+       0.86,
+       1.54
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       1.8,
+       3.01,
+       4.79
+      ],
+      "us_dc_share_p50": 0.3,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.42,
+       0.9,
+       1.68
+      ]
+     }
+    },
+    {
+     "maker": "Wartsila",
+     "class": "ms_recips",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       4.6,
+       6.02,
+       7.61
+      ],
+      "us_dc_share_p50": 0.3,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       1.1,
+       1.82,
+       2.88
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       5.01,
+       6.5,
+       8.21
+      ],
+      "us_dc_share_p50": 0.3,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       1.08,
+       1.95,
+       3.12
+      ]
+     }
+    },
+    {
+     "maker": "Bergen Engines",
+     "class": "ms_recips",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       1.0,
+       1.5,
+       2.0
+      ],
+      "us_dc_share_p50": 0.65,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.55,
+       0.95,
+       1.44
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       1.01,
+       1.6,
+       2.21
+      ],
+      "us_dc_share_p50": 0.6,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.5,
+       0.94,
+       1.54
+      ]
+     }
+    },
+    {
+     "maker": "Everllence (MAN) and others",
+     "class": "ms_recips",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       1.2,
+       1.8,
+       2.5
+      ],
+      "us_dc_share_p50": 0.25,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.16,
+       0.43,
+       0.8
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       1.3,
+       2.0,
+       2.8
+      ],
+      "us_dc_share_p50": 0.25,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.17,
+       0.48,
+       0.89
+      ]
+     }
+    },
+    {
+     "maker": "Caterpillar MaK 10 MW gas engine",
+     "class": "ms_recips",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       1.0,
+       1.5,
+       1.7
+      ],
+      "us_dc_share_p50": 0.6,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.49,
+       0.84,
+       1.21
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       1.0,
+       1.5,
+       1.8
+      ],
+      "us_dc_share_p50": 0.55,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.43,
+       0.79,
+       1.24
+      ]
+     }
+    },
+    {
+     "maker": "GE Vernova aero (LM2500XPRESS, LM6000, TM2500)",
+     "class": "aeros",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       3.6,
+       5.41,
+       6.81
+      ],
+      "us_dc_share_p50": 0.55,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       1.74,
+       2.86,
+       4.12
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       3.8,
+       5.8,
+       7.4
+      ],
+      "us_dc_share_p50": 0.5,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       1.64,
+       2.82,
+       4.37
+      ]
+     }
+    },
+    {
+     "maker": "ProEnergy PE6000 (refurbished CF6-80C2)",
+     "class": "aeros",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       0.7,
+       1.2,
+       1.6
+      ],
+      "us_dc_share_p50": 0.8,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.5,
+       0.91,
+       1.33
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       0.7,
+       1.2,
+       1.6
+      ],
+      "us_dc_share_p50": 0.75,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.47,
+       0.86,
+       1.29
+      ]
+     }
+    },
+    {
+     "maker": "FTAI Power (CFM56 Mod-1, 25 MW)",
+     "class": "aeros",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       1.59,
+       3.0,
+       4.2
+      ],
+      "us_dc_share_p50": 0.4,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.42,
+       1.11,
+       2.01
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       1.6,
+       3.3,
+       4.8
+      ],
+      "us_dc_share_p50": 0.4,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.42,
+       1.21,
+       2.28
+      ]
+     }
+    },
+    {
+     "maker": "Boom Superpower (42 MW)",
+     "class": "aeros",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       0.3,
+       1.01,
+       2.01
+      ],
+      "us_dc_share_p50": 0.8,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.23,
+       0.79,
+       1.61
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       0.4,
+       1.52,
+       3.22
+      ],
+      "us_dc_share_p50": 0.8,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.3,
+       1.18,
+       2.57
+      ]
+     }
+    },
+    {
+     "maker": "Mitsubishi Power aero (FT8) and Siemens Energy aero",
+     "class": "aeros",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       0.9,
+       1.3,
+       1.8
+      ],
+      "us_dc_share_p50": 0.35,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.23,
+       0.44,
+       0.74
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       0.9,
+       1.4,
+       2.0
+      ],
+      "us_dc_share_p50": 0.35,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.23,
+       0.48,
+       0.81
+      ]
+     }
+    },
+    {
+     "maker": "Solar Turbines (Caterpillar)",
+     "class": "igts",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       1.3,
+       1.9,
+       2.6
+      ],
+      "us_dc_share_p50": 0.35,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.33,
+       0.65,
+       1.07
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       1.39,
+       2.1,
+       2.9
+      ],
+      "us_dc_share_p50": 0.35,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.35,
+       0.71,
+       1.18
+      ]
+     }
+    },
+    {
+     "maker": "Siemens Energy medium units (SGT-800 class)",
+     "class": "igts",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       4.0,
+       4.7,
+       5.5
+      ],
+      "us_dc_share_p50": 0.12,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.28,
+       0.57,
+       1.06
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       4.09,
+       4.9,
+       5.8
+      ],
+      "us_dc_share_p50": 0.12,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.29,
+       0.6,
+       1.1
+      ]
+     }
+    },
+    {
+     "maker": "Baker Hughes NovaLT",
+     "class": "igts",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       1.4,
+       2.0,
+       2.71
+      ],
+      "us_dc_share_p50": 0.5,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.59,
+       0.98,
+       1.49
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       1.5,
+       2.21,
+       3.01
+      ],
+      "us_dc_share_p50": 0.5,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.64,
+       1.08,
+       1.65
+      ]
+     }
+    },
+    {
+     "maker": "Others (Kawasaki, Everllence THM, GE 6B)",
+     "class": "igts",
+     "2029": {
+      "output_gw_p10_p50_p90": [
+       0.4,
+       0.7,
+       1.0
+      ],
+      "us_dc_share_p50": 0.15,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.03,
+       0.1,
+       0.19
+      ]
+     },
+     "2030": {
+      "output_gw_p10_p50_p90": [
+       0.5,
+       0.8,
+       1.1
+      ],
+      "us_dc_share_p50": 0.15,
+      "us_dc_capacity_gw_p10_p50_p90": [
+       0.03,
+       0.11,
+       0.22
+      ]
+     }
+    }
+   ]
+  },
+  "orders_lens": {
+   "booked_share_p10_p50_p90": {
+    "2029": [
+     0.4,
+     0.55,
+     0.7
+    ],
+    "2030": [
+     0.15,
+     0.3,
+     0.45
+    ]
+   },
+   "fill_of_open_slots_p10_p50_p90": {
+    "2029": [
+     0.3,
+     0.6,
+     0.9
+    ],
+    "2030": [
+     0.3,
+     0.6,
+     0.9
+    ]
+   },
+   "share_of_capacity_taken_p10_p50_p90": {
+    "2029": [
+     0.66,
+     0.83,
+     0.96
+    ],
+    "2030": [
+     0.5,
+     0.73,
+     0.93
+    ]
+   },
+   "us_dc_deliveries_gw_p10_p50_p90": {
+    "2029": [
+     12.83,
+     18.25,
+     24.47
+    ],
+    "2030": [
+     10.58,
+     17.2,
+     25.03
+    ]
+   },
+   "by_class": {
+    "fuel_cells": {
+     "2029": [
+      1.39,
+      2.41,
+      3.75
+     ],
+     "2030": [
+      1.23,
+      2.38,
+      3.97
+     ]
+    },
+    "hs_recips": {
+     "2029": [
+      3.52,
+      5.24,
+      7.38
+     ],
+     "2030": [
+      2.86,
+      4.88,
+      7.42
+     ]
+    },
+    "ms_recips": {
+     "2029": [
+      2.18,
+      3.35,
+      4.86
+     ],
+     "2030": [
+      1.69,
+      3.01,
+      4.72
+     ]
+    },
+    "aeros": {
+     "2029": [
+      3.29,
+      5.07,
+      7.22
+     ],
+     "2030": [
+      2.71,
+      4.78,
+      7.51
+     ]
+    },
+    "igts": {
+     "2029": [
+      1.19,
+      1.93,
+      2.87
+     ],
+     "2030": [
+      1.02,
+      1.82,
+      2.87
+     ]
+    }
+   },
+   "energized_gw_p10_p50_p90": {
+    "2029": [
+     18.43,
+     23.97,
+     30.14
+    ],
+    "2030": [
+     16.04,
+     22.6,
+     30.06
+    ]
+   }
+  },
+  "heavy_duty": {
+   "energized_gw_p10_p50_p90": {
+    "2029": [
+     2.23,
+     4.75,
+     7.88
+    ],
+    "2030": [
+     1.6,
+     4.11,
+     7.6
+    ]
+   },
+   "projects": [
+    {
+     "project": "Homer City, Pennsylvania (4.5 GW, 7 x GE 7HA.02; about 3.7 GW for data centers)",
+     "2029": [
+      0.51,
+      1.5,
+      2.4
+     ],
+     "2030": [
+      0.0,
+      0.41,
+      1.21
+     ]
+    },
+    {
+     "project": "Chevron / Microsoft Project Kilby, West Texas (2.67 GW; 1.58 GW plus a 0.99 GW addition)",
+     "2029": [
+      0.21,
+      0.81,
+      1.6
+     ],
+     "2030": [
+      0.0,
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "project": "xAI Southaven (Doosan 380 MW-class x 5), remainder",
+     "2029": [
+      0.0,
+      0.4,
+      0.8
+     ],
+     "2030": [
+      0.0,
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "project": "Doosan seven 380 MW-class units for a US data center (one a month from May 2029)",
+     "2029": [
+      0.0,
+      0.0,
+      0.41
+     ],
+     "2030": [
+      0.0,
+      0.79,
+      1.9
+     ]
+    },
+    {
+     "project": "Fermi America Project Matador, Amarillo (phase 2 F-class)",
+     "2029": [
+      0.0,
+      0.4,
+      1.1
+     ],
+     "2030": [
+      0.0,
+      0.3,
+      1.0
+     ]
+    },
+    {
+     "project": "Cheyenne, Wyoming: Tallgrass J-class plant for Google (about 1.15 GW)",
+     "2029": [
+      0.0,
+      0.4,
+      1.16
+     ],
+     "2030": [
+      0.0,
+      0.4,
+      1.16
+     ]
+    },
+    {
+     "project": "Other frames (Pacifico GW Ranch, NextEra / ExxonMobil 1.2 GW with carbon capture, used frames)",
+     "2029": [
+      0.21,
+      0.8,
+      2.0
+     ],
+     "2030": [
+      0.21,
+      1.0,
+      2.5
+     ]
+    }
+   ]
+  },
+  "project_lens": {
+   "energized_gw_p10_p50_p90": {
+    "2029": [
+     13.25,
+     21.99,
+     32.31
+    ],
+    "2030": [
+     13.32,
+     23.23,
+     35.0
+    ]
+   },
+   "named_non_frame_gw_p10_p50_p90": {
+    "2029": [
+     6.68,
+     11.78,
+     17.68
+    ],
+    "2030": [
+     5.29,
+     10.53,
+     16.94
+    ]
+   },
+   "long_tail_gw_p10_p50_p90": {
+    "2029": [
+     1.52,
+     4.99,
+     9.97
+    ],
+    "2030": [
+     2.49,
+     8.03,
+     14.98
+    ]
+   },
+   "rows": [
+    {
+     "project": "Williams Power Innovation (NEO 682 MW and Socrates the Younger 2H 2028; Argo 2.5 GW from late 2028, ramping through 2030)",
+     "driver": "exec",
+     "2029": [
+      0.5,
+      1.21,
+      2.0
+     ],
+     "2030": [
+      0.4,
+      1.1,
+      2.0
+     ]
+    },
+    {
+     "project": "VoltaGrid pipeline outside Frontier (7.2 GW online 2027-2029; Oracle 2.3 GW)",
+     "driver": "exec",
+     "2029": [
+      0.4,
+      1.3,
+      2.31
+     ],
+     "2030": [
+      0.0,
+      0.6,
+      1.6
+     ]
+    },
+    {
+     "project": "Liberty Power Innovations (about 3 GW by 2029; 1.3 GW firm through 2028)",
+     "driver": "exec",
+     "2029": [
+      0.31,
+      0.8,
+      1.4
+     ],
+     "2030": [
+      0.0,
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "project": "Solaris Energy Infrastructure (3.1 GW fleet, 3.5 GW by 2029)",
+     "driver": "exec",
+     "2029": [
+      0.1,
+      0.3,
+      0.7
+     ],
+     "2030": [
+      0.0,
+      0.2,
+      0.6
+     ]
+    },
+    {
+     "project": "Anthropic chain (1.7 GW of Caterpillar commitments; Waco campus with its own 1.6 GW gas plant)",
+     "driver": "exec",
+     "2029": [
+      0.41,
+      1.0,
+      1.8
+     ],
+     "2030": [
+      0.2,
+      0.8,
+      1.6
+     ]
+    },
+    {
+     "project": "Joule, Utah (Caterpillar G3520K, 4 GW plan)",
+     "driver": "exec",
+     "2029": [
+      0.2,
+      0.7,
+      1.3
+     ],
+     "2030": [
+      0.1,
+      0.7,
+      1.4
+     ]
+    },
+    {
+     "project": "AIP Monarch, West Virginia (Caterpillar 2 GW)",
+     "driver": "exec",
+     "2029": [
+      0.1,
+      0.5,
+      1.0
+     ],
+     "2030": [
+      0.0,
+      0.4,
+      1.0
+     ]
+    },
+    {
+     "project": "Pacifico GW Ranch, Pecos County TX (phase 1 1 GW from H1 2027; 5 GW by 2030-2031)",
+     "driver": "exec",
+     "2029": [
+      0.0,
+      0.81,
+      1.81
+     ],
+     "2030": [
+      0.0,
+      0.8,
+      1.99
+     ]
+    },
+    {
+     "project": "Crusoe / Tallgrass Cheyenne (1.8 GW campus; paused at the customer's request)",
+     "driver": "exec",
+     "2029": [
+      0.0,
+      0.2,
+      0.91
+     ],
+     "2030": [
+      0.0,
+      0.3,
+      1.1
+     ]
+    },
+    {
+     "project": "Bloom sites (Oracle up to 2.8 GW, AEP up to 1 GW, NTT DATA, others; Google Wyoming 702 MW by late 2028)",
+     "driver": "exec",
+     "2029": [
+      0.7,
+      1.51,
+      2.61
+     ],
+     "2030": [
+      0.6,
+      1.6,
+      2.79
+     ]
+    },
+    {
+     "project": "Wartsila US data-center plants, behind-the-meter part",
+     "driver": "exec",
+     "2029": [
+      0.2,
+      0.6,
+      1.1
+     ],
+     "2030": [
+      0.1,
+      0.4,
+      0.9
+     ]
+    },
+    {
+     "project": "Microsoft, Meta, Google and Amazon other on-site (Microsoft: more than 5 GW of BTM signed in 2026)",
+     "driver": "exec",
+     "2029": [
+      0.4,
+      1.0,
+      1.8
+     ],
+     "2030": [
+      0.3,
+      1.01,
+      2.0
+     ]
+    },
+    {
+     "project": "Other named Texas and Mountain West campuses (Prometheus / Istmo Reeves 1.5-2.5 GW, ElectriGen 1.8 GW LOI, Poolside Horizon 2 GW, Nexus, Hedgehog, Terravolt, Dynamis and ProPetro fleets)",
+     "driver": "exec",
+     "2029": [
+      0.4,
+      1.21,
+      2.4
+     ],
+     "2030": [
+      0.3,
+      1.21,
+      2.6
+     ]
+    },
+    {
+     "project": "Long tail: projects not yet announced or dated",
+     "driver": "demand",
+     "2029": [
+      1.52,
+      4.99,
+      9.97
+     ],
+     "2030": [
+      2.49,
+      8.03,
+      14.98
+     ]
+    }
+   ]
+  },
+  "blend_gw_p10_p50_p90": {
+   "2029": [
+    16.41,
+    23.04,
+    30.57
+   ],
+   "2030": [
+    15.39,
+    22.95,
+    31.7
+   ]
+  },
+  "sum_2029_2030_gw_p10_p50_p90": [
+   32.83,
+   46.06,
+   61.02
+  ],
+  "comparison": {
+   "2029": {
+    "model_btm_np_v4_8_p10_p50_p90": [
+     14,
+     26,
+     40
+    ],
+    "supply_lens_p10_p50_p90": [
+     19.07,
+     24.45,
+     30.48
+    ],
+    "orders_lens_p10_p50_p90": [
+     18.43,
+     23.97,
+     30.14
+    ],
+    "project_lens_p10_p50_p90": [
+     13.25,
+     21.99,
+     32.31
+    ],
+    "ws20_blend_p10_p50_p90": [
+     16.41,
+     23.04,
+     30.57
+    ],
+    "p_blend_below_v4_8_p50": 0.699,
+    "blend_minus_v4_8_p50_nameplate_gw_p50": -2.96,
+    "ws20_blend_facility_load_gw_p10_p50_p90": [
+     11.21,
+     15.82,
+     21.15
+    ]
+   },
+   "2030": {
+    "model_btm_np_v4_8_p10_p50_p90": [
+     15,
+     30,
+     46
+    ],
+    "supply_lens_p10_p50_p90": [
+     20.64,
+     26.74,
+     33.66
+    ],
+    "orders_lens_p10_p50_p90": [
+     16.04,
+     22.6,
+     30.06
+    ],
+    "project_lens_p10_p50_p90": [
+     13.32,
+     23.23,
+     35.0
+    ],
+    "ws20_blend_p10_p50_p90": [
+     15.39,
+     22.95,
+     31.7
+    ],
+    "p_blend_below_v4_8_p50": 0.851,
+    "blend_minus_v4_8_p50_nameplate_gw_p50": -7.05,
+    "ws20_blend_facility_load_gw_p10_p50_p90": [
+     10.53,
+     15.76,
+     21.97
+    ]
+   }
+  },
+  "cumulative_onsite_nameplate_end_year_gw_p10_p50_p90": {
+   "2028": [
+    30.66,
+    39.34,
+    49.01
+   ],
+   "2029": [
+    48.54,
+    62.51,
+    77.98
+   ],
+   "2030": [
+    65.8,
+    85.64,
+    107.6
+   ]
+  },
+  "gas_burn_check": {
+   "bcfd_if_all_run_p10_p50_p90": {
+    "2028": [
+     3.02,
+     4.09,
+     5.4
+    ],
+    "2029": [
+     4.78,
+     6.5,
+     8.6
+    ],
+    "2030": [
+     6.5,
+     8.9,
+     11.85
+    ]
+   },
+   "onsite_load_end_2030_gw_p10_p50_p90": [
+    44.88,
+    58.8,
+    74.52
+   ],
+   "rystad_risked_bcfd_2030": 3.0,
+   "nameplate_implied_by_rystad_gw": 28.5,
+   "enverus_incremental_bcfd_2030": 1.3,
+   "note": "Upper bound: all on-site nameplate runs as the site's main supply at the stated utilization. Bridge plants that switch to the grid and stay as backup burn less (WS16: about 3 GW of facility load switched by 2030, p50)."
+  },
+  "low_fill_case": {
+   "fill_p10_p50_p90": {
+    "2029": [
+     0.1,
+     0.3,
+     0.6
+    ],
+    "2030": [
+     0.1,
+     0.3,
+     0.6
+    ]
+   },
+   "blend_gw_p10_p50_p90": {
+    "2029": [
+     15.33,
+     21.5,
+     28.6
+    ],
+    "2030": [
+     12.86,
+     19.44,
+     27.4
+    ]
+   }
+  },
+  "outside_views": {
+   "rystad": {
+    "planned_onsite_gw": 140,
+    "gas_share": ">0.95",
+    "risked_onsite_gas_bcfd_2030": 3.0,
+    "source": "Rystad Energy, Gas-to-power: fueling behind-the-meter data centers (2026-12-01), via search results"
+   },
+   "enverus": {
+    "btm_demand_2026_2030_gw": 25.5,
+    "data_center_gw": 22.5,
+    "new_generation_gw": 31.6,
+    "gas_gw": 29.6,
+    "share_of_dc_additions": 0.36,
+    "incremental_gas_bcfd_2030": 1.3,
+    "high_confidence_share": 0.6,
+    "source": "Enverus Intelligence Research: Skipping the queue; Off the grid, on the gas (2026)"
+   },
+   "jefferies": {
+    "btm_growth_to_2030_gw": 25,
+    "btm_oem_booked": {
+     "2028": 0.65,
+     "2029": 0.33
+    },
+    "frame_oem_booked": {
+     "2028": 0.9,
+     "2029": 0.7
+    },
+    "available_equipment_gw": {
+     "2028": 19,
+     "2029": 49,
+     "2030": 76
+    },
+    "source": "Utility Dive: Natural gas equipment bottleneck is easing: Jefferies (about February 2026)"
+   },
+   "semianalysis": {
+    "btm_gw_by_2028": "40+",
+    "btm_share_of_new_us_dc_2028_plus": ">0.5",
+    "dc_btm_equipment_tam_gw_per_year_2029": ">50",
+    "firm_orders_gw": 75,
+    "source": "newsletter.semianalysis.com: US grid constraints, towards 40 GW+ of behind-the-meter datacenters by 2028"
+   },
+   "cleanview": {
+    "plants": 108,
+    "announced_to_operating_gw": 116,
+    "operating_gw_2026_11": 4.9,
+    "under_construction_gw_2026_11": 15.8,
+    "source": "Cleanview tracker; MIT Technology Review (2026-11-24)"
+   },
+   "rbc": {
+    "announced_btm_gas_gw": 101,
+    "dc_gas_demand_bcfd_2030": 6.1,
+    "note": "all data-center gas, grid plants included",
+    "source": "RBC Capital Markets (May 2026), via search results"
+   },
+   "bnef": {
+    "dc_demand_gw_2035": 194,
+    "onsite_gas_bcfd_2035": [
+     2.9,
+     3.4
+    ],
+    "source": "BNEF US data center gas outlook 2035 (via search results)"
+   }
   }
  },
  "grid_gas_eia860m": {

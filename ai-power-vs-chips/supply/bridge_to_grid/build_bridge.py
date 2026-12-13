@@ -5,7 +5,8 @@ Usage: python3 -I supply/bridge_to_grid/build_bridge.py <bridge_inputs.json> <tu
 1) ob = nameplate / facility peak load at the site, by technology: (1 + spare) / (hot-day derate x altitude derate x
    part-load margin x (1 - auxiliaries)). Draws are comonotonic across technologies (one uniform per component), so
    the fleet range keeps our common uncertainty. The fleet ob per year is the nameplate-weighted harmonic mean over the
-   energized mix: WS7 maker deliveries by class, lagged 11.2 months, plus WS7 heavy-duty frames.
+   energized mix: WS7 maker deliveries by class, lagged 11.2 months, plus WS7 heavy-duty frames (2029-2030: WS20 orders-lens
+   deliveries by class and WS20 frames, since model v4.9; before that the 2028 mix with frames at 0.28).
 2) Bridge double count: each block of on-site nameplate is a bridge with probability b; a bridge switches to a grid
    hookup (or a permanent on-site plant) after a lognormal lag; a share k of the switched equipment stays (backup,
    peaking, grid resource) or leaves the AI market. Then the new hookup is counted again although the site's load does
@@ -66,15 +67,21 @@ cls = SL["by_class"]
 deliv = {y: {"hs_recips": cls["hs_recips"][y][1], "ms_recips": cls["ms_recips"][y][1], "aeros": cls["aeros"][y][1],
              "igts": cls["igts"][y][1], "fuel_cells": cls["fuel_cells"][y][1]} for y in ("2026", "2027", "2028")}
 deliv["2025"] = {k: v * SL["us_dc_deliveries_gw_p10_p50_p90"]["2025"][1] / sum(deliv["2026"].values()) for k, v in deliv["2026"].items()}
+LAST = 2028
+if "ws20" in TB:                       # WS20 (model v4.9): 2029-2030 deliveries by class from the orders lens
+    oc = TB["ws20"]["orders_lens"]["by_class"]
+    for y in ("2029", "2030"):
+        deliv[y] = {k: oc[k][y][1] for k in ("hs_recips", "ms_recips", "aeros", "igts", "fuel_cells")}
+    LAST = 2030
 frames = I["frames_energized_gw_p50"]
 btm_np = I["model_btm_np"]["p50_p10_p90"]
 mix = {}
 for i, y in enumerate(YEARS):
-    yy = str(min(y, 2028))
-    prev = str(min(y, 2028) - 1)
+    yy = str(min(y, LAST))
+    prev = str(min(y, LAST) - 1)
     en = {k: (1 - lam) * deliv[yy][k] + lam * deliv[prev][k] for k in deliv[yy]}
     tot_nf = sum(en.values())
-    fr_share = frames[yy] / btm_np[i][0] if y <= 2028 else 0.28
+    fr_share = frames[str(y)] / btm_np[i][0] if str(y) in frames else 0.28
     fr_share = min(fr_share, 0.4)
     m = {k: (1 - fr_share) * v / tot_nf for k, v in en.items()}
     m["heavy_duty"] = fr_share
