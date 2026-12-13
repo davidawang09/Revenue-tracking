@@ -22,6 +22,10 @@ Method (per Monte Carlo draw; inputs with sources in supply/grid/inputs/grid_inp
   Cross-checks (not in the result): BNEF record, Sightline, SemiAnalysis, Gerstner, EIA STEO, JLL.
   Consistency check for 2026: chips that land in the US (WS1, model) vs grid + on-site power that switched on.
 
+WS19 (2026-12-13) adds 2029-2030 by region (block ws19_2029_2030 in the inputs): PJM from July increments as above
+(2030 and 2031 increments added), other regions from operator and utility data. Its draws come after every WS11
+draw, so the 2026-2028 results do not change. Output: gap_model_cases.grid_ws19 (2026-2028 = WS11) and cases.
+
 Usage: python3 -I supply/grid/build_grid.py supply/grid/inputs/grid_inputs.json supply/grid/out/grid_balance.json
 Reads: gov/out/eia861m_states.json, gov/out/gov_ledger.json, model/results/gap_results_v4.json (v4.2 base, for the
        comparison), supply/census_imports/out/arrivals_gw.json (WS1 arrivals).
@@ -100,8 +104,10 @@ pjm_peaks = {"2025": round(peak25, 2), "2026": pct(peak26, nd=2), "2027": pct(pe
              "2029": pct(peak26 + inc[2027] + inc[2028] + inc[2029], nd=2)}
 
 # ---------- other regions ----------
+ZR = {}
 for r in REGIONS:
     zr = regional_z()
+    ZR[r] = zr                       # kept for the WS19 years (no new draws here)
     E[r] = np.column_stack([tp(zr[:, t], *P["regions"][r][str(y)]) for t, y in enumerate(YEARS)])
 ORDER = ["PJM"] + REGIONS
 A3 = sum(E[r] for r in ORDER)
@@ -228,6 +234,105 @@ out = {
         "ercot_p50": {str(y): round(float(np.median(E["ERCOT"][:, t])), 2) for t, y in enumerate(YEARS)},
     },
 }
+# ---------- WS19 (2026-12-13): 2029-2030 by region. Every draw below comes after the WS11 draws above. ----------
+W = P.get("ws19_2029_2030")
+if W:
+    SR, SR1 = math.sqrt(RHO_R), math.sqrt(1 - RHO_R)
+    zn = np.column_stack([z_nat, np.empty((N, 2))])          # national factor, 2026..2031
+    for t in (4, 5):
+        zn[:, t] = RHO_Y * zn[:, t - 1] + math.sqrt(1 - RHO_Y ** 2) * rng.standard_normal(N)
+
+    def extend(zr, upto):
+        """Continue a regional score past 2029 (index 3): same national factor, same AR(1) for the regional part."""
+        w = (zr - SR * z_nat) / SR1
+        ww = np.column_stack([w, np.empty((N, upto - 3))])
+        for t in range(4, upto + 1):
+            ww[:, t] = RHO_Y * ww[:, t - 1] + math.sqrt(1 - RHO_Y ** 2) * rng.standard_normal(N)
+        return SR * zn[:, :upto + 1] + SR1 * ww
+
+    wp = W["pjm"]
+    zp = extend(z_pjm, 5)
+    trip = {2029: [v / 1000.0 for v in pj["inc_2029_mw"]], 2030: [v / 1000.0 for v in wp["inc_2030_mw"]],
+            2031: [v / 1000.0 for v in wp["inc_2031_mw"]]}
+    idx = {2029: 3, 2030: 4, 2031: 5}
+
+    def pjm_inc(centres=None):
+        """PJM July increments 2029-2031; centres (GW) move the p50 and scale the spread with it."""
+        res = {}
+        for y in (2029, 2030, 2031):
+            lo, med, hi = trip[y]
+            if centres:
+                k_ = centres[y] / med
+                lo, med, hi = lo * k_, med * k_, hi * k_
+            res[y] = tp(zp[:, idx[y]], lo, med, hi) if y != 2029 or centres else inc[2029]
+        return res
+
+    def pjm_energized(ic):
+        return {2029: (ic[2029] + ic[2030]) / 2.0 / u_peak, 2030: (ic[2030] + ic[2031]) / 2.0 / u_peak}
+
+    Z19 = {r: extend(ZR[r], 4) for r in REGIONS}
+    WR = W["regions"]
+
+    def regions_sum(at=None):
+        tot = {2029: 0.0, 2030: 0.0}
+        per = {}
+        for r in REGIONS:
+            per[r] = {}
+            for t, y in ((3, 2029), (4, 2030)):
+                lo, med, hi = WR[r][str(y)]
+                x = np.full(N, hi) if at == "p90" else tp(Z19[r][:, t], lo, med, hi)
+                per[r][y] = x
+                tot[y] = tot[y] + x
+        return tot, per
+
+    def build(pjm_centres=None, regions_at=None):
+        ic = pjm_inc(pjm_centres)
+        ep = pjm_energized(ic)
+        tot, per = regions_sum(regions_at)
+        return {y: ep[y] + tot[y] for y in (2029, 2030)}, ep, per, ic
+
+    res19, ep19, per19, ic19 = build()
+    C = W["cases"]
+    cases19 = {}
+    for name, c in C.items():
+        cen = {int(y): v / 1000.0 for y, v in c["pjm_inc_mw"].items()}
+        r_, _, _, _ = build(cen, c.get("regions_at"))
+        cases19[name] = {str(y): pct(r_[y]) for y in (2029, 2030)}
+
+    def path(r29, r30):
+        g = [list(x) for x in grid_ws11[:3]]
+        for x in (r29, r30):
+            lo, med, hi = pct(x)
+            g.append([med, lo, hi])
+        return g
+
+    reg19 = {"PJM": {str(y): pct(ep19[y]) for y in (2029, 2030)}}
+    for r in REGIONS:
+        reg19[r] = {str(y): pct(per19[r][y]) for y in (2029, 2030)}
+    for r in reg19:
+        num = {2029: ep19[2029] if r == "PJM" else per19[r][2029], 2030: ep19[2030] if r == "PJM" else per19[r][2030]}
+        reg19[r]["share_of_sum_p50"] = {str(y): round(float(np.median(num[y] / res19[y])), 3) for y in (2029, 2030)}
+    pk28 = peak26 + inc[2027] + inc[2028]
+    pjm_peaks19 = {"2029": pct(pk28 + ic19[2029], nd=2), "2030": pct(pk28 + ic19[2029] + ic19[2030], nd=2),
+                   "2031": pct(pk28 + ic19[2029] + ic19[2030] + ic19[2031], nd=2)}
+    mg = P["model_v4_2_grid"]
+    out["ws19"] = {
+        "about": "WS19 (2026-12-13): 2029-2030 grid hookups by region, facility GW (IT x 1.2), p10/p50/p90.",
+        "national": {str(y): pct(res19[y]) for y in (2029, 2030)},
+        "regions": reg19,
+        "pjm_july_dc_peak_gw": pjm_peaks19,
+        "vs_v4_2_placeholder": {str(y): {"ws19": pct(res19[y]), "v4_2_p10_p50_p90": [mg[str(y)][1], mg[str(y)][0], mg[str(y)][2]],
+                                         "ratio_p50": round(float(np.median(res19[y])) / mg[str(y)][0], 3)} for y in (2029, 2030)},
+        "cases": cases19,
+        "cross_checks": W["cross_checks"],
+        "sum_2026_2030_p50_gw": round(sum(float(np.median(result[y])) for y in YEARS) + sum(float(np.median(res19[y])) for y in (2029, 2030)), 1),
+    }
+    out["gap_model_cases"]["grid_ws19"] = {"grid": path(res19[2029], res19[2030]),
+                                           "_note": "2026-2028 = WS11; 2029-2030 = WS19 (p50, p10, p90)"}
+    for name in C:
+        r_, _, _, _ = build({int(y): v / 1000.0 for y, v in C[name]["pjm_inc_mw"].items()}, C[name].get("regions_at"))
+        out["gap_model_cases"]["grid_ws19_" + name] = {"grid": path(r_[2029], r_[2030])}
+
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 with open(out_path, "w") as f:
     json.dump(out, f, indent=1)
@@ -244,3 +349,8 @@ print("vs model v4.2:", json.dumps(vs, indent=0))
 print("cross:", json.dumps(cross))
 print("consistency:", json.dumps(consistency))
 print("gap model:", json.dumps(out["gap_model_cases"]))
+if "ws19" in out:
+    print("WS19:", json.dumps({k: out["ws19"][k] for k in ("national", "vs_v4_2_placeholder", "cases", "pjm_july_dc_peak_gw", "sum_2026_2030_p50_gw")}))
+    for r, v in out["ws19"]["regions"].items():
+        print(f"  {r:<6}", v)
+    print("grid_ws19:", out["gap_model_cases"]["grid_ws19"]["grid"])

@@ -8,7 +8,7 @@
    "supply/money/out/money_balance.json",
    "supply/money/inputs/money_inputs.json"
   ],
-  "unit": "facility GW at design peak (gap model v4.7); $B nominal per year unless noted",
+  "unit": "facility GW at design peak (gap model v4.8); $B nominal per year unless noted",
   "groups": {
    "ig4": "Microsoft, Alphabet, Amazon, Meta (IG, cash-rich)",
    "oracle": "Oracle (BBB-)",
@@ -411,38 +411,38 @@
    }
   },
   "2028": {
-   "mean_economic_carry_b": 28.99,
+   "mean_economic_carry_b": 29.06,
    "idle_stock_end_gw": [
     0.0,
     0.0,
-    12.2
+    12.3
    ],
    "avg_idle_gw": [
     0.0,
     1.81,
-    12.88
+    12.9
    ],
    "it_value_idle_end_b": [
     0.0,
     0.0,
-    300.0
+    301.0
    ],
    "economic_carry_b": [
     0.0,
     12.5,
-    88.8
+    89.0
    ],
    "cash_carry_b": [
     0.0,
     3.5,
-    24.9
+    25.0
    ],
    "revenue_delayed_b": [
     0.0,
     20.8,
-    149.6
+    149.9
    ],
-   "p_any_idle_chips_end": 0.304,
+   "p_any_idle_chips_end": 0.307,
    "by_holder": {
     "ig4": {
      "share_of_idle": [
@@ -452,28 +452,28 @@
      ],
      "economic_carry_b": [
       0.0,
-      5.19,
-      37.09
+      5.2,
+      37.16
      ],
      "cash_carry_b": [
       0.0,
       1.05,
-      7.54
+      7.56
      ],
      "revenue_delayed_b": [
       0.0,
-      9.62,
-      69.19
+      9.63,
+      69.35
      ],
      "ebitda_delayed_b": [
       0.0,
-      6.49,
-      46.75
+      6.5,
+      46.86
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       0.47,
-      3.23
+      3.24
      ]
     },
     "oracle": {
@@ -485,7 +485,7 @@
      "economic_carry_b": [
       0.0,
       1.14,
-      8.22
+      8.24
      ],
      "cash_carry_b": [
       0.0,
@@ -495,17 +495,17 @@
      "revenue_delayed_b": [
       0.0,
       1.91,
-      13.81
+      13.84
      ],
      "ebitda_delayed_b": [
       0.0,
       1.29,
-      9.34
+      9.36
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       1.15,
-      7.96
+      7.98
      ]
     },
     "neo": {
@@ -516,28 +516,28 @@
      ],
      "economic_carry_b": [
       0.0,
-      3.61,
-      25.99
+      3.62,
+      26.05
      ],
      "cash_carry_b": [
       0.0,
       1.21,
-      8.9
+      8.92
      ],
      "revenue_delayed_b": [
       0.0,
       5.51,
-      39.81
+      39.9
      ],
      "ebitda_delayed_b": [
       0.0,
       3.72,
-      26.91
+      26.96
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       1.1,
-      7.41
+      7.43
      ]
     },
     "labs": {
@@ -549,27 +549,27 @@
      "economic_carry_b": [
       0.0,
       2.05,
-      14.82
+      14.85
      ],
      "cash_carry_b": [
       0.0,
-      0.74,
-      5.44
+      0.75,
+      5.45
      ],
      "revenue_delayed_b": [
       0.0,
       3.02,
-      21.87
+      21.92
      ],
      "ebitda_delayed_b": [
       0.0,
-      2.03,
-      14.8
+      2.04,
+      14.84
      ],
      "economic_carry_pct_of_capex": [
       0.0,
-      1.65,
-      11.32
+      1.66,
+      11.35
      ]
     },
     "other": {
@@ -591,12 +591,12 @@
      "revenue_delayed_b": [
       0.0,
       0.58,
-      4.25
+      4.26
      ],
      "ebitda_delayed_b": [
       0.0,
       0.39,
-      2.87
+      2.88
      ],
      "economic_carry_pct_of_capex": [
       0.0,
@@ -607,38 +607,38 @@
    }
   },
   "2029": {
-   "mean_economic_carry_b": 18.98,
+   "mean_economic_carry_b": 19.22,
    "idle_stock_end_gw": [
     0.0,
     0.0,
-    8.5
+    8.9
    ],
    "avg_idle_gw": [
     0.0,
     0.0,
-    9.97
+    10.18
    ],
    "it_value_idle_end_b": [
     0.0,
     0.0,
-    210.0
+    218.0
    ],
    "economic_carry_b": [
     0.0,
     0.0,
-    70.0
+    71.3
    ],
    "cash_carry_b": [
     0.0,
     0.0,
-    19.5
+    19.9
    ],
    "revenue_delayed_b": [
     0.0,
     0.0,
-    115.5
+    117.9
    ],
-   "p_any_idle_chips_end": 0.171,
+   "p_any_idle_chips_end": 0.176,
    "by_holder": {
     "ig4": {
      "share_of_idle": [
@@ -649,27 +649,27 @@
      "economic_carry_b": [
       0.0,
       0.0,
-      29.09
+      29.75
      ],
      "cash_carry_b": [
       0.0,
       0.0,
-      5.92
+      6.04
      ],
      "revenue_delayed_b": [
       0.0,
       0.0,
-      53.48
+      54.56
      ],
      "ebitda_delayed_b": [
       0.0,
       0.0,
-      36.12
+      36.87
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       0.0,
-      2.52
+      2.58
      ]
     },
     "oracle": {
@@ -681,27 +681,27 @@
      "economic_carry_b": [
       0.0,
       0.0,
-      6.42
+      6.56
      ],
      "cash_carry_b": [
       0.0,
       0.0,
-      1.8
+      1.83
      ],
      "revenue_delayed_b": [
       0.0,
       0.0,
-      10.62
+      10.85
      ],
      "ebitda_delayed_b": [
       0.0,
       0.0,
-      7.19
+      7.32
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       0.0,
-      6.42
+      6.56
      ]
     },
     "neo": {
@@ -713,27 +713,27 @@
      "economic_carry_b": [
       0.0,
       0.0,
-      20.36
+      20.76
      ],
      "cash_carry_b": [
       0.0,
       0.0,
-      6.92
+      7.04
      ],
      "revenue_delayed_b": [
       0.0,
       0.0,
-      30.68
+      31.31
      ],
      "ebitda_delayed_b": [
       0.0,
       0.0,
-      20.75
+      21.18
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       0.0,
-      7.02
+      7.16
      ]
     },
     "labs": {
@@ -745,27 +745,27 @@
      "economic_carry_b": [
       0.0,
       0.0,
-      11.53
+      11.76
      ],
      "cash_carry_b": [
       0.0,
       0.0,
-      4.23
+      4.31
      ],
      "revenue_delayed_b": [
       0.0,
       0.0,
-      16.82
+      17.17
      ],
      "ebitda_delayed_b": [
       0.0,
       0.0,
-      11.37
+      11.61
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       0.0,
-      10.48
+      10.69
      ]
     },
     "other": {
@@ -777,7 +777,7 @@
      "economic_carry_b": [
       0.0,
       0.0,
-      1.82
+      1.86
      ],
      "cash_carry_b": [
       0.0,
@@ -787,54 +787,54 @@
      "revenue_delayed_b": [
       0.0,
       0.0,
-      3.26
+      3.32
      ],
      "ebitda_delayed_b": [
       0.0,
       0.0,
-      2.2
+      2.24
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       0.0,
-      1.17
+      1.2
      ]
     }
    }
   },
   "2030": {
-   "mean_economic_carry_b": 16.76,
+   "mean_economic_carry_b": 17.03,
    "idle_stock_end_gw": [
     0.0,
     0.0,
-    5.7
+    6.1
    ],
    "avg_idle_gw": [
     0.0,
     0.0,
-    7.16
+    7.45
    ],
    "it_value_idle_end_b": [
     0.0,
     0.0,
-    140.0
+    150.0
    ],
    "economic_carry_b": [
     0.0,
     0.0,
-    50.2
+    52.1
    ],
    "cash_carry_b": [
     0.0,
     0.0,
-    14.0
+    14.6
    ],
    "revenue_delayed_b": [
     0.0,
     0.0,
-    82.6
+    85.9
    ],
-   "p_any_idle_chips_end": 0.129,
+   "p_any_idle_chips_end": 0.132,
    "by_holder": {
     "ig4": {
      "share_of_idle": [
@@ -845,27 +845,27 @@
      "economic_carry_b": [
       0.0,
       0.0,
-      20.98
+      21.84
      ],
      "cash_carry_b": [
       0.0,
       0.0,
-      4.24
+      4.41
      ],
      "revenue_delayed_b": [
       0.0,
       0.0,
-      38.18
+      39.75
      ],
      "ebitda_delayed_b": [
       0.0,
       0.0,
-      25.78
+      26.87
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       0.0,
-      1.82
+      1.89
      ]
     },
     "oracle": {
@@ -877,27 +877,27 @@
      "economic_carry_b": [
       0.0,
       0.0,
-      4.62
+      4.79
      ],
      "cash_carry_b": [
       0.0,
       0.0,
-      1.29
+      1.34
      ],
      "revenue_delayed_b": [
       0.0,
       0.0,
-      7.65
+      7.95
      ],
      "ebitda_delayed_b": [
       0.0,
       0.0,
-      5.16
+      5.38
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       0.0,
-      4.62
+      4.79
      ]
     },
     "neo": {
@@ -909,27 +909,27 @@
      "economic_carry_b": [
       0.0,
       0.0,
-      14.62
+      15.21
      ],
      "cash_carry_b": [
       0.0,
       0.0,
-      4.97
+      5.17
      ],
      "revenue_delayed_b": [
       0.0,
       0.0,
-      22.04
+      22.92
      ],
      "ebitda_delayed_b": [
       0.0,
       0.0,
-      14.91
+      15.5
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       0.0,
-      5.04
+      5.24
      ]
     },
     "labs": {
@@ -941,27 +941,27 @@
      "economic_carry_b": [
       0.0,
       0.0,
-      8.3
+      8.64
      ],
      "cash_carry_b": [
       0.0,
       0.0,
-      3.05
+      3.16
      ],
      "revenue_delayed_b": [
       0.0,
       0.0,
-      12.09
+      12.58
      ],
      "ebitda_delayed_b": [
       0.0,
       0.0,
-      8.16
+      8.48
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       0.0,
-      7.54
+      7.85
      ]
     },
     "other": {
@@ -973,27 +973,27 @@
      "economic_carry_b": [
       0.0,
       0.0,
-      1.3
+      1.36
      ],
      "cash_carry_b": [
       0.0,
       0.0,
-      0.29
+      0.3
      ],
      "revenue_delayed_b": [
       0.0,
       0.0,
-      2.32
+      2.41
      ],
      "ebitda_delayed_b": [
       0.0,
       0.0,
-      1.57
+      1.63
      ],
      "economic_carry_pct_of_capex": [
       0.0,
       0.0,
-      0.84
+      0.88
      ]
     }
    }
@@ -1004,42 +1004,42 @@
    "avg_idle_gw": [
     0.0,
     4.2,
-    20.1
+    19.9
    ],
    "idle_end_gw_model": [
     0.0,
-    8.2,
-    31.7
+    8.1,
+    31.5
    ],
    "idle_end_gw_built": [
     0.0,
-    8.2,
-    31.7
+    8.1,
+    31.5
    ],
-   "p_idle_power_end": 0.696,
+   "p_idle_power_end": 0.693,
    "cases": {
     "base": {
      "cash_fixed_charges_b": [
       0.0,
-      4.2,
-      19.9
+      4.1,
+      19.8
      ],
      "economic_carry_b": [
       0.0,
-      6.4,
-      30.5
+      6.3,
+      30.3
      ],
-     "mean_cash_b": 7.23,
-     "mean_economic_b": 11.1,
+     "mean_cash_b": 7.17,
+     "mean_economic_b": 11.01,
      "cash_run_rate_end_b": [
       0.0,
-      8.1,
-      31.5
+      7.9,
+      31.3
      ],
      "lab_chain_share_of_cash": [
       0.0,
-      0.324,
-      0.546
+      0.322,
+      0.545
      ],
      "lab_chain_share_dollar_weighted": 0.413,
      "lab_chain_share_dollar_weighted_top_quartile": 0.415,
@@ -1047,25 +1047,25 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        1.87,
-        9.65
+        1.84,
+        9.59
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.5,
-        7.79
+        1.48,
+        7.75
        ],
        "economic_carry_b": [
         0.0,
-        2.96,
-        15.28
+        2.91,
+        15.19
        ],
        "cash_run_rate_end_b": [
         0.0,
-        2.87,
-        12.48
+        2.82,
+        12.38
        ],
-       "mean_cash_b": 2.81,
+       "mean_cash_b": 2.79,
        "share_of_cash_dollar_weighted": 0.389,
        "share_of_cash_top_quartile": 0.388,
        "cash_pct_of_2028_capex_plan": [
@@ -1075,13 +1075,13 @@
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.17,
-        0.87
+        0.16,
+        0.86
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.32,
-        1.39
+        0.31,
+        1.38
        ],
        "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
@@ -1090,134 +1090,134 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        0.56,
-        3.61
+        0.55,
+        3.59
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.73,
-        4.7
+        0.72,
+        4.67
        ],
        "economic_carry_b": [
         0.0,
-        0.79,
-        5.12
+        0.78,
+        5.09
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.38,
-        7.82
+        1.36,
+        7.75
        ],
-       "mean_cash_b": 1.69,
+       "mean_cash_b": 1.67,
        "share_of_cash_dollar_weighted": 0.233,
        "share_of_cash_top_quartile": 0.232,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.73,
-        4.7
+        0.72,
+        4.67
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        1.29,
-        8.4
+        1.27,
+        8.34
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        2.43,
-        13.97
+        2.39,
+        13.85
        ],
-       "p_cash_above_5pct_ocf": 0.202,
+       "p_cash_above_5pct_ocf": 0.201,
        "p_cash_above_10pct_ocf": 0.073,
-       "p_cash_above_20pct_ocf": 0.013
+       "p_cash_above_20pct_ocf": 0.012
       },
       "neo": {
        "idle_gw": [
         0.0,
-        0.5,
-        3.02
+        0.49,
+        3.0
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.53,
-        3.22
+        3.2
        ],
        "economic_carry_b": [
         0.0,
-        0.75,
-        4.51
+        0.74,
+        4.48
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.02,
-        5.37
+        1.0,
+        5.33
        ],
-       "mean_cash_b": 1.18,
+       "mean_cash_b": 1.17,
        "share_of_cash_dollar_weighted": 0.163,
        "share_of_cash_top_quartile": 0.165,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.18,
-        1.11
+        1.1
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
-        0.25,
-        1.6
+        0.24,
+        1.59
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.3,
-        1.93
+        0.29,
+        1.92
        ],
        "economic_carry_b": [
         0.0,
         0.35,
-        2.31
+        2.3
        ],
        "cash_run_rate_end_b": [
         0.0,
-        0.56,
-        3.24
+        0.55,
+        3.21
        ],
        "mean_cash_b": 0.71,
        "share_of_cash_dollar_weighted": 0.098,
        "share_of_cash_top_quartile": 0.1,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.27,
-        1.76
+        0.26,
+        1.75
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
         0.33,
-        2.19
+        2.17
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.34,
-        2.22
+        0.33,
+        2.21
        ],
        "economic_carry_b": [
         0.0,
         0.5,
-        3.31
+        3.29
        ],
        "cash_run_rate_end_b": [
         0.0,
-        0.64,
-        3.71
+        0.63,
+        3.68
        ],
-       "mean_cash_b": 0.84,
+       "mean_cash_b": 0.83,
        "share_of_cash_dollar_weighted": 0.116,
        "share_of_cash_top_quartile": 0.115,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.22,
-        1.43
+        0.21,
+        1.42
        ]
       }
      }
@@ -1226,19 +1226,19 @@
      "cash_fixed_charges_b": [
       0.0,
       4.1,
-      19.6
+      19.5
      ],
      "economic_carry_b": [
       0.0,
-      6.5,
-      30.5
+      6.3,
+      30.4
      ],
-     "mean_cash_b": 7.15,
-     "mean_economic_b": 11.13,
+     "mean_cash_b": 7.09,
+     "mean_economic_b": 11.04,
      "cash_run_rate_end_b": [
       0.0,
-      8.0,
-      31.1
+      7.9,
+      30.9
      ],
      "lab_chain_share_of_cash": [
       0.0,
@@ -1251,25 +1251,25 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        2.12,
-        10.04
+        2.09,
+        9.98
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.7,
-        8.08
+        1.68,
+        8.03
        ],
        "economic_carry_b": [
         0.0,
-        3.35,
-        15.87
+        3.29,
+        15.77
        ],
        "cash_run_rate_end_b": [
         0.0,
-        3.28,
-        12.82
+        3.23,
+        12.73
        ],
-       "mean_cash_b": 2.95,
+       "mean_cash_b": 2.92,
        "share_of_cash_dollar_weighted": 0.412,
        "share_of_cash_top_quartile": 0.412,
        "cash_pct_of_2028_capex_plan": [
@@ -1285,7 +1285,7 @@
        "run_rate_pct_of_2028_ocf": [
         0.0,
         0.36,
-        1.43
+        1.42
        ],
        "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
@@ -1294,126 +1294,126 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        0.63,
-        3.01
+        0.62,
+        2.99
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.81,
-        3.9
+        0.8,
+        3.88
        ],
        "economic_carry_b": [
         0.0,
-        0.89,
-        4.25
+        0.87,
+        4.23
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.57,
-        6.19
+        1.55,
+        6.15
        ],
-       "mean_cash_b": 1.42,
+       "mean_cash_b": 1.41,
        "share_of_cash_dollar_weighted": 0.199,
        "share_of_cash_top_quartile": 0.199,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.81,
-        3.9
+        0.8,
+        3.88
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        1.44,
-        6.99
+        1.42,
+        6.94
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        2.78,
-        11.1
+        2.73,
+        11.02
        ],
-       "p_cash_above_5pct_ocf": 0.187,
+       "p_cash_above_5pct_ocf": 0.185,
        "p_cash_above_10pct_ocf": 0.033,
        "p_cash_above_20pct_ocf": 0.0
       },
       "neo": {
        "idle_gw": [
         0.0,
-        0.72,
-        3.41
+        0.71,
+        3.39
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.76,
-        3.64
+        0.75,
+        3.62
        ],
        "economic_carry_b": [
         0.0,
-        1.07,
-        5.08
+        1.05,
+        5.05
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.47,
-        5.79
+        1.44,
+        5.74
        ],
-       "mean_cash_b": 1.33,
+       "mean_cash_b": 1.32,
        "share_of_cash_dollar_weighted": 0.186,
        "share_of_cash_top_quartile": 0.186,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.26,
-        1.26
+        1.25
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
         0.33,
-        1.6
+        1.59
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.4,
-        1.94
+        0.39,
+        1.93
        ],
        "economic_carry_b": [
         0.0,
-        0.48,
-        2.32
+        0.47,
+        2.3
        ],
        "cash_run_rate_end_b": [
         0.0,
-        0.77,
-        3.08
+        0.76,
+        3.05
        ],
-       "mean_cash_b": 0.71,
+       "mean_cash_b": 0.7,
        "share_of_cash_dollar_weighted": 0.099,
        "share_of_cash_top_quartile": 0.099,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.36,
-        1.76
+        1.75
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
-        0.42,
-        2.0
+        0.41,
+        1.99
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.42,
-        2.04
+        0.41,
+        2.02
        ],
        "economic_carry_b": [
         0.0,
-        0.63,
-        3.02
+        0.62,
+        3.0
        ],
        "cash_run_rate_end_b": [
         0.0,
-        0.81,
-        3.24
+        0.8,
+        3.21
        ],
        "mean_cash_b": 0.74,
        "share_of_cash_dollar_weighted": 0.104,
@@ -1429,25 +1429,25 @@
     "shortfall_only": {
      "cash_fixed_charges_b": [
       0.0,
-      4.2,
-      20.1
+      4.1,
+      20.0
      ],
      "economic_carry_b": [
       0.0,
-      6.4,
-      30.4
+      6.3,
+      30.2
      ],
-     "mean_cash_b": 7.32,
-     "mean_economic_b": 11.07,
+     "mean_cash_b": 7.26,
+     "mean_economic_b": 10.98,
      "cash_run_rate_end_b": [
       0.0,
-      8.1,
-      32.0
+      7.9,
+      31.8
      ],
      "lab_chain_share_of_cash": [
       0.0,
-      0.257,
-      0.679
+      0.253,
+      0.678
      ],
      "lab_chain_share_dollar_weighted": 0.435,
      "lab_chain_share_dollar_weighted_top_quartile": 0.438,
@@ -1455,25 +1455,25 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        1.18,
-        9.67
+        1.16,
+        9.61
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.95,
-        7.79
+        0.92,
+        7.74
        ],
        "economic_carry_b": [
         0.0,
-        1.86,
-        15.28
+        1.82,
+        15.18
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.83,
-        12.68
+        1.79,
+        12.57
        ],
-       "mean_cash_b": 2.67,
+       "mean_cash_b": 2.65,
        "share_of_cash_dollar_weighted": 0.365,
        "share_of_cash_top_quartile": 0.363,
        "cash_pct_of_2028_capex_plan": [
@@ -1483,13 +1483,13 @@
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.11,
+        0.1,
         0.87
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
         0.2,
-        1.42
+        1.41
        ],
        "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
@@ -1498,66 +1498,66 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        0.03,
-        4.61
+        0.02,
+        4.58
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.03,
-        5.98
+        5.93
        ],
        "economic_carry_b": [
         0.0,
-        0.04,
-        6.51
+        0.03,
+        6.47
        ],
        "cash_run_rate_end_b": [
         0.0,
-        0.05,
-        10.18
+        0.04,
+        10.09
        ],
-       "mean_cash_b": 1.95,
+       "mean_cash_b": 1.94,
        "share_of_cash_dollar_weighted": 0.267,
        "share_of_cash_top_quartile": 0.265,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.03,
-        5.98
+        5.93
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.06,
-        10.64
+        0.04,
+        10.56
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.09,
-        18.14
+        0.06,
+        17.98
        ],
-       "p_cash_above_5pct_ocf": 0.22,
-       "p_cash_above_10pct_ocf": 0.108,
+       "p_cash_above_5pct_ocf": 0.219,
+       "p_cash_above_10pct_ocf": 0.107,
        "p_cash_above_20pct_ocf": 0.034
       },
       "neo": {
        "idle_gw": [
         0.0,
         0.0,
-        3.25
+        3.23
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        3.47
+        3.44
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        4.85
+        4.81
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        5.95
+        5.9
        ],
        "mean_cash_b": 1.03,
        "share_of_cash_dollar_weighted": 0.141,
@@ -1565,67 +1565,67 @@
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        1.2
+        1.19
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
         0.0,
-        1.87
+        1.85
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        2.26
+        2.24
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        2.7
+        2.68
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        3.91
+        3.87
        ],
-       "mean_cash_b": 0.72,
+       "mean_cash_b": 0.71,
        "share_of_cash_dollar_weighted": 0.098,
        "share_of_cash_top_quartile": 0.1,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        2.05
+        2.04
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
         0.0,
-        2.62
+        2.6
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        2.67
+        2.64
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        3.95
+        3.92
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        4.55
+        4.5
        ],
-       "mean_cash_b": 0.94,
+       "mean_cash_b": 0.93,
        "share_of_cash_dollar_weighted": 0.129,
        "share_of_cash_top_quartile": 0.126,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        1.72
+        1.71
        ]
       }
      }
@@ -1633,53 +1633,53 @@
     "lab_chain": {
      "cash_fixed_charges_b": [
       0.0,
-      5.1,
-      21.4
+      5.0,
+      21.3
      ],
      "economic_carry_b": [
       0.0,
-      6.1,
-      30.0
+      6.0,
+      29.8
      ],
-     "mean_cash_b": 8.12,
-     "mean_economic_b": 10.8,
+     "mean_cash_b": 8.06,
+     "mean_economic_b": 10.71,
      "cash_run_rate_end_b": [
       0.0,
-      9.9,
-      34.2
+      9.7,
+      33.9
      ],
      "lab_chain_share_of_cash": [
       0.0,
       0.762,
       0.891
      ],
-     "lab_chain_share_dollar_weighted": 0.694,
-     "lab_chain_share_dollar_weighted_top_quartile": 0.599,
+     "lab_chain_share_dollar_weighted": 0.695,
+     "lab_chain_share_dollar_weighted_top_quartile": 0.601,
      "by_group": {
       "ig4": {
        "idle_gw": [
         0.0,
         0.0,
-        6.37
+        6.29
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        5.12
+        5.05
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        10.07
+        9.93
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        8.04
+        7.91
        ],
-       "mean_cash_b": 1.28,
-       "share_of_cash_dollar_weighted": 0.157,
-       "share_of_cash_top_quartile": 0.237,
+       "mean_cash_b": 1.26,
+       "share_of_cash_dollar_weighted": 0.156,
+       "share_of_cash_top_quartile": 0.235,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
@@ -1688,12 +1688,12 @@
        "cash_pct_of_2028_ocf": [
         0.0,
         0.0,
-        0.57
+        0.56
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
         0.0,
-        0.89
+        0.88
        ],
        "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
@@ -1702,134 +1702,134 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        2.01,
-        5.67
+        1.98,
+        5.66
        ],
        "cash_fixed_charges_b": [
         0.0,
-        2.6,
-        7.4
+        2.55,
+        7.39
        ],
        "economic_carry_b": [
         0.0,
-        2.83,
-        8.06
+        2.79,
+        8.05
        ],
        "cash_run_rate_end_b": [
         0.0,
-        5.01,
-        12.28
+        4.92,
+        12.24
        ],
-       "mean_cash_b": 3.17,
-       "share_of_cash_dollar_weighted": 0.391,
-       "share_of_cash_top_quartile": 0.331,
+       "mean_cash_b": 3.16,
+       "share_of_cash_dollar_weighted": 0.392,
+       "share_of_cash_top_quartile": 0.332,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        2.6,
-        7.4
+        2.55,
+        7.39
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        4.59,
-        13.39
+        4.52,
+        13.37
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        8.83,
-        22.32
+        8.7,
+        22.24
        ],
-       "p_cash_above_5pct_ocf": 0.483,
-       "p_cash_above_10pct_ocf": 0.27,
+       "p_cash_above_5pct_ocf": 0.48,
+       "p_cash_above_10pct_ocf": 0.267,
        "p_cash_above_20pct_ocf": 0.003
       },
       "neo": {
        "idle_gw": [
         0.0,
-        1.14,
-        4.2
+        1.12,
+        4.18
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.21,
-        4.5
+        1.19,
+        4.48
        ],
        "economic_carry_b": [
         0.0,
-        1.7,
-        6.27
+        1.67,
+        6.25
        ],
        "cash_run_rate_end_b": [
         0.0,
-        2.33,
-        7.25
+        2.29,
+        7.21
        ],
-       "mean_cash_b": 1.77,
+       "mean_cash_b": 1.76,
        "share_of_cash_dollar_weighted": 0.218,
        "share_of_cash_top_quartile": 0.208,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.42,
+        0.41,
         1.55
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
-        1.06,
+        1.04,
         3.06
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.28,
-        3.72
+        1.26,
+        3.71
        ],
        "economic_carry_b": [
         0.0,
-        1.53,
-        4.44
+        1.5,
+        4.43
        ],
        "cash_run_rate_end_b": [
         0.0,
-        2.46,
-        6.18
+        2.42,
+        6.16
        ],
-       "mean_cash_b": 1.58,
-       "share_of_cash_dollar_weighted": 0.194,
-       "share_of_cash_top_quartile": 0.164,
+       "mean_cash_b": 1.57,
+       "share_of_cash_dollar_weighted": 0.195,
+       "share_of_cash_top_quartile": 0.165,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.16,
-        3.38
+        1.14,
+        3.37
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
         0.0,
-        1.26
+        1.24
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        1.27
+        1.25
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        1.9
+        1.87
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        1.99
+        1.96
        ],
        "mean_cash_b": 0.32,
-       "share_of_cash_dollar_weighted": 0.04,
-       "share_of_cash_top_quartile": 0.06,
+       "share_of_cash_dollar_weighted": 0.039,
+       "share_of_cash_top_quartile": 0.059,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        0.82
+        0.81
        ]
       }
      }
@@ -1838,19 +1838,19 @@
      "cash_fixed_charges_b": [
       0.0,
       3.6,
-      17.7
+      17.6
      ],
      "economic_carry_b": [
       0.0,
-      6.6,
-      31.2
+      6.5,
+      31.0
      ],
-     "mean_cash_b": 6.46,
-     "mean_economic_b": 11.37,
+     "mean_cash_b": 6.4,
+     "mean_economic_b": 11.27,
      "cash_run_rate_end_b": [
       0.0,
-      7.0,
-      28.3
+      6.9,
+      28.1
      ],
      "lab_chain_share_of_cash": [
       0.0,
@@ -1863,41 +1863,41 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        3.38,
-        15.61
+        3.32,
+        15.52
        ],
        "cash_fixed_charges_b": [
         0.0,
-        2.71,
-        12.61
+        2.66,
+        12.53
        ],
        "economic_carry_b": [
         0.0,
-        5.32,
-        24.69
+        5.24,
+        24.55
        ],
        "cash_run_rate_end_b": [
         0.0,
-        5.27,
-        19.77
+        5.18,
+        19.62
        ],
-       "mean_cash_b": 4.62,
+       "mean_cash_b": 4.58,
        "share_of_cash_dollar_weighted": 0.716,
        "share_of_cash_top_quartile": 0.697,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.23,
-        1.09
+        1.08
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
         0.3,
-        1.41
+        1.4
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.59,
-        2.21
+        0.58,
+        2.19
        ],
        "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
@@ -1907,22 +1907,22 @@
        "idle_gw": [
         0.0,
         0.0,
-        2.03
+        2.01
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        2.62
+        2.6
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        2.87
+        2.85
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        4.62
+        4.58
        ],
        "mean_cash_b": 0.74,
        "share_of_cash_dollar_weighted": 0.115,
@@ -1930,42 +1930,42 @@
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        2.62
+        2.6
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
         0.0,
-        4.68
+        4.64
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
         0.0,
-        8.22
+        8.15
        ],
        "p_cash_above_5pct_ocf": 0.092,
-       "p_cash_above_10pct_ocf": 0.026,
+       "p_cash_above_10pct_ocf": 0.025,
        "p_cash_above_20pct_ocf": 0.002
       },
       "neo": {
        "idle_gw": [
         0.0,
         0.0,
-        1.59
+        1.57
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        1.69
+        1.67
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        2.36
+        2.34
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        3.06
+        3.04
        ],
        "mean_cash_b": 0.47,
        "share_of_cash_dollar_weighted": 0.073,
@@ -1985,17 +1985,17 @@
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        1.11
+        1.1
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        1.33
+        1.32
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        2.0
+        1.98
        ],
        "mean_cash_b": 0.31,
        "share_of_cash_dollar_weighted": 0.049,
@@ -2003,7 +2003,7 @@
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        1.01
+        1.0
        ]
       },
       "other": {
@@ -2015,17 +2015,17 @@
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        1.06
+        1.05
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        1.58
+        1.57
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        1.88
+        1.86
        ],
        "mean_cash_b": 0.3,
        "share_of_cash_dollar_weighted": 0.047,
@@ -2042,23 +2042,23 @@
      "cash_fixed_charges_b": [
       0.0,
       4.1,
-      19.6
+      19.5
      ],
      "economic_carry_b": [
       0.0,
-      6.5,
-      30.5
+      6.3,
+      30.3
      ],
-     "mean_cash_b": 7.16,
-     "mean_economic_b": 11.13,
+     "mean_cash_b": 7.1,
+     "mean_economic_b": 11.04,
      "cash_run_rate_end_b": [
       0.0,
-      8.0,
-      31.2
+      7.8,
+      30.9
      ],
      "lab_chain_share_of_cash": [
       0.0,
-      0.301,
+      0.3,
       0.402
      ],
      "lab_chain_share_dollar_weighted": 0.341,
@@ -2067,41 +2067,41 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        1.93,
-        9.11
+        1.9,
+        9.06
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.55,
-        7.34
+        1.53,
+        7.29
        ],
        "economic_carry_b": [
         0.0,
-        3.05,
-        14.43
+        3.0,
+        14.35
        ],
        "cash_run_rate_end_b": [
         0.0,
-        3.0,
-        11.61
+        2.95,
+        11.53
        ],
-       "mean_cash_b": 2.68,
+       "mean_cash_b": 2.66,
        "share_of_cash_dollar_weighted": 0.375,
        "share_of_cash_top_quartile": 0.373,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.13,
-        0.64
+        0.63
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
         0.17,
-        0.82
+        0.81
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
         0.33,
-        1.3
+        1.29
        ],
        "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
@@ -2110,74 +2110,74 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        0.62,
-        3.29
+        0.61,
+        3.27
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.81,
-        4.27
+        0.79,
+        4.25
        ],
        "economic_carry_b": [
         0.0,
-        0.88,
-        4.67
+        0.86,
+        4.64
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.54,
-        6.94
+        1.51,
+        6.88
        ],
-       "mean_cash_b": 1.54,
+       "mean_cash_b": 1.53,
        "share_of_cash_dollar_weighted": 0.216,
        "share_of_cash_top_quartile": 0.217,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.81,
-        4.27
+        0.79,
+        4.25
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        1.42,
-        7.66
+        1.4,
+        7.61
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        2.72,
-        12.41
+        2.67,
+        12.31
        ],
-       "p_cash_above_5pct_ocf": 0.201,
+       "p_cash_above_5pct_ocf": 0.199,
        "p_cash_above_10pct_ocf": 0.053,
        "p_cash_above_20pct_ocf": 0.003
       },
       "neo": {
        "idle_gw": [
         0.0,
-        0.88,
-        4.35
+        0.86,
+        4.33
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.93,
-        4.65
+        0.92,
+        4.62
        ],
        "economic_carry_b": [
         0.0,
-        1.3,
-        6.49
+        1.28,
+        6.45
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.79,
-        7.42
+        1.76,
+        7.36
        ],
-       "mean_cash_b": 1.69,
+       "mean_cash_b": 1.67,
        "share_of_cash_dollar_weighted": 0.236,
        "share_of_cash_top_quartile": 0.236,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.32,
-        1.6
+        1.59
        ]
       },
       "labs": {
@@ -2213,31 +2213,31 @@
       "other": {
        "idle_gw": [
         0.0,
-        0.63,
-        3.22
+        0.62,
+        3.2
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.63,
-        3.28
+        0.62,
+        3.26
        ],
        "economic_carry_b": [
         0.0,
-        0.94,
-        4.86
+        0.93,
+        4.83
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.21,
-        5.29
+        1.19,
+        5.25
        ],
-       "mean_cash_b": 1.19,
+       "mean_cash_b": 1.18,
        "share_of_cash_dollar_weighted": 0.166,
        "share_of_cash_top_quartile": 0.166,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.41,
-        2.12
+        0.4,
+        2.1
        ]
       }
      }
@@ -2247,43 +2247,43 @@
   "2029": {
    "avg_idle_gw": [
     0.0,
-    12.8,
-    39.3
+    12.4,
+    38.7
    ],
    "idle_end_gw_model": [
     0.0,
-    24.6,
-    61.2
+    23.6,
+    59.2
    ],
    "idle_end_gw_built": [
     0.0,
-    17.3,
-    47.4
+    16.6,
+    46.2
    ],
-   "p_idle_power_end": 0.829,
+   "p_idle_power_end": 0.824,
    "cases": {
     "base": {
      "cash_fixed_charges_b": [
       0.0,
-      12.5,
-      39.2
+      12.1,
+      38.4
      ],
      "economic_carry_b": [
       0.0,
-      19.3,
-      59.9
+      18.7,
+      58.8
      ],
-     "mean_cash_b": 16.33,
-     "mean_economic_b": 25.08,
+     "mean_cash_b": 15.96,
+     "mean_economic_b": 24.51,
      "cash_run_rate_end_b": [
       0.0,
-      17.0,
-      47.2
+      16.4,
+      46.0
      ],
      "lab_chain_share_of_cash": [
       0.0,
-      0.377,
-      0.571
+      0.376,
+      0.57
      ],
      "lab_chain_share_dollar_weighted": 0.413,
      "lab_chain_share_dollar_weighted_top_quartile": 0.415,
@@ -2291,41 +2291,41 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        5.58,
-        19.31
+        5.42,
+        18.96
        ],
        "cash_fixed_charges_b": [
         0.0,
-        4.48,
-        15.62
+        4.34,
+        15.33
        ],
        "economic_carry_b": [
         0.0,
-        8.81,
-        30.63
+        8.54,
+        30.07
        ],
        "cash_run_rate_end_b": [
         0.0,
-        6.08,
-        18.92
+        5.86,
+        18.45
        ],
-       "mean_cash_b": 6.35,
+       "mean_cash_b": 6.2,
        "share_of_cash_dollar_weighted": 0.389,
        "share_of_cash_top_quartile": 0.387,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.39,
-        1.35
+        0.38,
+        1.33
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.5,
-        1.75
+        0.48,
+        1.71
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.68,
-        2.12
+        0.65,
+        2.06
        ],
        "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
@@ -2334,134 +2334,134 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        1.68,
-        7.65
+        1.63,
+        7.5
        ],
        "cash_fixed_charges_b": [
         0.0,
-        2.17,
-        9.94
+        2.11,
+        9.75
        ],
        "economic_carry_b": [
         0.0,
-        2.37,
-        10.84
+        2.3,
+        10.64
        ],
        "cash_run_rate_end_b": [
         0.0,
-        2.94,
-        12.17
+        2.84,
+        11.86
        ],
-       "mean_cash_b": 3.81,
+       "mean_cash_b": 3.73,
        "share_of_cash_dollar_weighted": 0.233,
        "share_of_cash_top_quartile": 0.232,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        2.17,
-        9.94
+        2.11,
+        9.75
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        3.85,
-        17.79
+        3.73,
+        17.44
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        5.23,
-        21.83
+        5.03,
+        21.25
        ],
-       "p_cash_above_5pct_ocf": 0.432,
-       "p_cash_above_10pct_ocf": 0.236,
-       "p_cash_above_20pct_ocf": 0.079
+       "p_cash_above_5pct_ocf": 0.425,
+       "p_cash_above_10pct_ocf": 0.23,
+       "p_cash_above_20pct_ocf": 0.075
       },
       "neo": {
        "idle_gw": [
         0.0,
-        1.5,
-        6.39
+        1.46,
+        6.27
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.6,
-        6.83
+        1.55,
+        6.71
        ],
        "economic_carry_b": [
         0.0,
-        2.24,
-        9.54
+        2.17,
+        9.36
        ],
        "cash_run_rate_end_b": [
         0.0,
-        2.17,
-        8.35
+        2.09,
+        8.15
        ],
-       "mean_cash_b": 2.66,
+       "mean_cash_b": 2.6,
        "share_of_cash_dollar_weighted": 0.163,
        "share_of_cash_top_quartile": 0.166,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.55,
-        2.36
+        0.53,
+        2.31
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
-        0.73,
-        3.42
+        0.71,
+        3.35
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.89,
-        4.14
+        0.86,
+        4.06
        ],
        "economic_carry_b": [
         0.0,
-        1.06,
-        4.95
+        1.03,
+        4.85
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.2,
-        5.08
+        1.16,
+        4.95
        ],
-       "mean_cash_b": 1.6,
+       "mean_cash_b": 1.57,
        "share_of_cash_dollar_weighted": 0.098,
        "share_of_cash_top_quartile": 0.1,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.8,
-        3.77
+        0.78,
+        3.69
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
-        1.01,
-        4.69
+        0.98,
+        4.6
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.02,
-        4.77
+        0.99,
+        4.68
        ],
        "economic_carry_b": [
         0.0,
-        1.52,
-        7.08
+        1.47,
+        6.94
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.38,
-        5.88
+        1.33,
+        5.72
        ],
-       "mean_cash_b": 1.91,
+       "mean_cash_b": 1.86,
        "share_of_cash_dollar_weighted": 0.117,
-       "share_of_cash_top_quartile": 0.115,
+       "share_of_cash_top_quartile": 0.114,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.66,
-        3.08
+        0.64,
+        3.02
        ]
       }
      }
@@ -2469,20 +2469,20 @@
     "pro_rata": {
      "cash_fixed_charges_b": [
       0.0,
-      12.4,
-      38.6
+      12.0,
+      37.9
      ],
      "economic_carry_b": [
       0.0,
-      19.4,
-      60.1
+      18.8,
+      59.0
      ],
-     "mean_cash_b": 16.14,
-     "mean_economic_b": 25.14,
+     "mean_cash_b": 15.77,
+     "mean_economic_b": 24.57,
      "cash_run_rate_end_b": [
       0.0,
-      16.8,
-      46.5
+      16.2,
+      45.3
      ],
      "lab_chain_share_of_cash": [
       0.0,
@@ -2495,41 +2495,41 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        6.36,
-        19.7
+        6.17,
+        19.35
        ],
        "cash_fixed_charges_b": [
         0.0,
-        5.1,
-        15.9
+        4.94,
+        15.61
        ],
        "economic_carry_b": [
         0.0,
-        10.03,
-        31.2
+        9.74,
+        30.64
        ],
        "cash_run_rate_end_b": [
         0.0,
-        6.91,
-        19.19
+        6.67,
+        18.71
        ],
-       "mean_cash_b": 6.66,
+       "mean_cash_b": 6.51,
        "share_of_cash_dollar_weighted": 0.412,
        "share_of_cash_top_quartile": 0.413,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.44,
-        1.38
+        0.43,
+        1.35
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.57,
-        1.78
+        0.55,
+        1.75
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.77,
-        2.14
+        0.74,
+        2.09
        ],
        "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
@@ -2538,134 +2538,134 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        1.9,
-        5.92
+        1.84,
+        5.81
        ],
        "cash_fixed_charges_b": [
         0.0,
-        2.44,
-        7.7
+        2.37,
+        7.56
        ],
        "economic_carry_b": [
         0.0,
-        2.67,
-        8.39
+        2.59,
+        8.24
        ],
        "cash_run_rate_end_b": [
         0.0,
-        3.32,
-        9.29
+        3.2,
+        9.06
        ],
-       "mean_cash_b": 3.21,
+       "mean_cash_b": 3.14,
        "share_of_cash_dollar_weighted": 0.199,
        "share_of_cash_top_quartile": 0.199,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        2.44,
-        7.7
+        2.37,
+        7.56
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        4.32,
-        13.82
+        4.2,
+        13.57
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        5.87,
-        16.71
+        5.65,
+        16.29
        ],
-       "p_cash_above_5pct_ocf": 0.46,
-       "p_cash_above_10pct_ocf": 0.214,
-       "p_cash_above_20pct_ocf": 0.023
+       "p_cash_above_5pct_ocf": 0.451,
+       "p_cash_above_10pct_ocf": 0.206,
+       "p_cash_above_20pct_ocf": 0.021
       },
       "neo": {
        "idle_gw": [
         0.0,
-        2.15,
-        6.71
+        2.09,
+        6.59
        ],
        "cash_fixed_charges_b": [
         0.0,
-        2.28,
-        7.19
+        2.21,
+        7.06
        ],
        "economic_carry_b": [
         0.0,
-        3.2,
-        10.03
+        3.11,
+        9.84
        ],
        "cash_run_rate_end_b": [
         0.0,
-        3.1,
-        8.68
+        2.99,
+        8.46
        ],
-       "mean_cash_b": 3.0,
+       "mean_cash_b": 2.93,
        "share_of_cash_dollar_weighted": 0.186,
        "share_of_cash_top_quartile": 0.186,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.79,
-        2.48
+        0.76,
+        2.43
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
-        1.0,
-        3.16
+        0.97,
+        3.1
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.2,
-        3.83
+        1.17,
+        3.76
        ],
        "economic_carry_b": [
         0.0,
-        1.44,
-        4.58
+        1.39,
+        4.49
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.63,
-        4.63
+        1.57,
+        4.52
        ],
-       "mean_cash_b": 1.6,
+       "mean_cash_b": 1.56,
        "share_of_cash_dollar_weighted": 0.099,
        "share_of_cash_top_quartile": 0.099,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.09,
-        3.48
+        1.06,
+        3.42
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
-        1.24,
-        3.95
+        1.21,
+        3.88
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.26,
-        4.04
+        1.22,
+        3.97
        ],
        "economic_carry_b": [
         0.0,
-        1.87,
-        5.98
+        1.82,
+        5.87
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.71,
-        4.88
+        1.64,
+        4.75
        ],
-       "mean_cash_b": 1.68,
+       "mean_cash_b": 1.64,
        "share_of_cash_dollar_weighted": 0.104,
        "share_of_cash_top_quartile": 0.104,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.81,
-        2.6
+        0.79,
+        2.56
        ]
       }
      }
@@ -2673,25 +2673,25 @@
     "shortfall_only": {
      "cash_fixed_charges_b": [
       0.0,
-      12.5,
-      39.8
+      12.2,
+      39.1
      ],
      "economic_carry_b": [
       0.0,
-      19.3,
-      59.7
+      18.7,
+      58.7
      ],
-     "mean_cash_b": 16.53,
-     "mean_economic_b": 25.01,
+     "mean_cash_b": 16.15,
+     "mean_economic_b": 24.44,
      "cash_run_rate_end_b": [
       0.0,
-      17.0,
-      48.0
+      16.4,
+      46.8
      ],
      "lab_chain_share_of_cash": [
       0.0,
-      0.375,
-      0.724
+      0.374,
+      0.722
      ],
      "lab_chain_share_dollar_weighted": 0.435,
      "lab_chain_share_dollar_weighted_top_quartile": 0.439,
@@ -2699,41 +2699,41 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        4.12,
-        20.0
+        3.97,
+        19.61
        ],
        "cash_fixed_charges_b": [
         0.0,
-        3.31,
-        16.12
+        3.19,
+        15.81
        ],
        "economic_carry_b": [
         0.0,
-        6.51,
-        31.63
+        6.27,
+        31.02
        ],
        "cash_run_rate_end_b": [
         0.0,
-        4.74,
-        19.75
+        4.54,
+        19.23
        ],
-       "mean_cash_b": 6.04,
-       "share_of_cash_dollar_weighted": 0.366,
+       "mean_cash_b": 5.9,
+       "share_of_cash_dollar_weighted": 0.365,
        "share_of_cash_top_quartile": 0.362,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.29,
-        1.4
+        0.28,
+        1.37
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.37,
-        1.8
+        0.35,
+        1.77
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.53,
-        2.21
+        0.5,
+        2.15
        ],
        "p_cash_above_5pct_ocf": 0.002,
        "p_cash_above_10pct_ocf": 0.0,
@@ -2742,134 +2742,134 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        0.77,
-        10.16
+        0.72,
+        9.96
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.99,
-        13.17
+        0.93,
+        12.9
        ],
        "economic_carry_b": [
         0.0,
-        1.08,
-        14.35
+        1.02,
+        14.08
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.59,
-        16.33
+        1.49,
+        15.88
        ],
-       "mean_cash_b": 4.42,
+       "mean_cash_b": 4.31,
        "share_of_cash_dollar_weighted": 0.267,
        "share_of_cash_top_quartile": 0.264,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.99,
-        13.17
+        0.93,
+        12.9
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        1.76,
-        23.56
+        1.66,
+        23.07
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        2.8,
-        29.18
+        2.63,
+        28.35
        ],
-       "p_cash_above_5pct_ocf": 0.382,
-       "p_cash_above_10pct_ocf": 0.259,
-       "p_cash_above_20pct_ocf": 0.127
+       "p_cash_above_5pct_ocf": 0.377,
+       "p_cash_above_10pct_ocf": 0.254,
+       "p_cash_above_20pct_ocf": 0.123
       },
       "neo": {
        "idle_gw": [
         0.0,
         0.0,
-        7.2
+        7.06
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        7.7
+        7.55
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        10.73
+        10.52
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        9.49
+        9.24
        ],
-       "mean_cash_b": 2.32,
+       "mean_cash_b": 2.27,
        "share_of_cash_dollar_weighted": 0.141,
        "share_of_cash_top_quartile": 0.148,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        2.65
+        2.6
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
         0.0,
-        4.2
+        4.11
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        5.09
+        4.99
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        6.07
+        5.95
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        6.31
+        6.14
        ],
-       "mean_cash_b": 1.61,
-       "share_of_cash_dollar_weighted": 0.097,
+       "mean_cash_b": 1.58,
+       "share_of_cash_dollar_weighted": 0.098,
        "share_of_cash_top_quartile": 0.101,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        4.63
+        4.54
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
-        0.2,
-        5.9
+        0.18,
+        5.78
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.2,
-        6.0
+        0.18,
+        5.86
        ],
        "economic_carry_b": [
         0.0,
-        0.3,
-        8.92
+        0.27,
+        8.73
        ],
        "cash_run_rate_end_b": [
         0.0,
-        0.32,
-        7.5
+        0.29,
+        7.29
        ],
-       "mean_cash_b": 2.14,
+       "mean_cash_b": 2.09,
        "share_of_cash_dollar_weighted": 0.129,
        "share_of_cash_top_quartile": 0.125,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.13,
-        3.87
+        0.12,
+        3.78
        ]
       }
      }
@@ -2877,67 +2877,67 @@
     "lab_chain": {
      "cash_fixed_charges_b": [
       0.0,
-      14.8,
-      38.3
+      14.4,
+      37.7
      ],
      "economic_carry_b": [
       0.0,
-      18.5,
-      60.1
+      17.9,
+      59.1
      ],
-     "mean_cash_b": 16.96,
-     "mean_economic_b": 24.87,
+     "mean_cash_b": 16.6,
+     "mean_economic_b": 24.29,
      "cash_run_rate_end_b": [
       0.0,
-      20.0,
-      46.2
+      19.4,
+      45.1
      ],
      "lab_chain_share_of_cash": [
       0.0,
-      0.574,
-      0.887
+      0.577,
+      0.888
      ],
-     "lab_chain_share_dollar_weighted": 0.512,
-     "lab_chain_share_dollar_weighted_top_quartile": 0.37,
+     "lab_chain_share_dollar_weighted": 0.517,
+     "lab_chain_share_dollar_weighted_top_quartile": 0.375,
      "by_group": {
       "ig4": {
        "idle_gw": [
         0.0,
-        0.96,
-        20.44
+        0.68,
+        19.93
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.76,
-        16.47
+        0.54,
+        16.05
        ],
        "economic_carry_b": [
         0.0,
-        1.51,
-        32.28
+        1.07,
+        31.47
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.02,
-        19.81
+        0.72,
+        19.15
        ],
-       "mean_cash_b": 5.26,
-       "share_of_cash_dollar_weighted": 0.31,
-       "share_of_cash_top_quartile": 0.43,
+       "mean_cash_b": 5.08,
+       "share_of_cash_dollar_weighted": 0.306,
+       "share_of_cash_top_quartile": 0.426,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.07,
-        1.43
+        0.05,
+        1.39
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.08,
-        1.84
+        0.06,
+        1.79
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.11,
-        2.21
+        0.08,
+        2.14
        ],
        "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
@@ -2946,134 +2946,134 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        4.4,
-        6.25
+        4.37,
+        6.23
        ],
        "cash_fixed_charges_b": [
         0.0,
-        5.62,
-        8.22
+        5.57,
+        8.2
        ],
        "economic_carry_b": [
         0.0,
-        6.15,
-        8.94
+        6.1,
+        8.92
        ],
        "cash_run_rate_end_b": [
         0.0,
-        7.19,
-        10.58
+        7.08,
+        10.47
        ],
-       "mean_cash_b": 4.68,
-       "share_of_cash_dollar_weighted": 0.276,
-       "share_of_cash_top_quartile": 0.186,
+       "mean_cash_b": 4.63,
+       "share_of_cash_dollar_weighted": 0.279,
+       "share_of_cash_top_quartile": 0.189,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        5.62,
-        8.22
+        5.57,
+        8.2
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        9.7,
-        15.14
+        9.62,
+        15.11
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        12.51,
-        19.51
+        12.29,
+        19.29
        ],
-       "p_cash_above_5pct_ocf": 0.681,
-       "p_cash_above_10pct_ocf": 0.478,
+       "p_cash_above_5pct_ocf": 0.674,
+       "p_cash_above_10pct_ocf": 0.472,
        "p_cash_above_20pct_ocf": 0.007
       },
       "neo": {
        "idle_gw": [
         0.0,
-        3.14,
-        6.61
+        3.08,
+        6.52
        ],
        "cash_fixed_charges_b": [
         0.0,
-        3.31,
-        7.1
+        3.24,
+        7.0
        ],
        "economic_carry_b": [
         0.0,
-        4.66,
-        9.89
+        4.56,
+        9.76
        ],
        "cash_run_rate_end_b": [
         0.0,
-        4.44,
-        8.61
+        4.32,
+        8.44
        ],
-       "mean_cash_b": 3.37,
+       "mean_cash_b": 3.31,
        "share_of_cash_dollar_weighted": 0.199,
        "share_of_cash_top_quartile": 0.184,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.14,
-        2.45
+        1.12,
+        2.41
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
-        2.27,
+        2.25,
         3.41
        ],
        "cash_fixed_charges_b": [
         0.0,
-        2.71,
-        4.19
+        2.68,
+        4.18
        ],
        "economic_carry_b": [
         0.0,
-        3.25,
-        4.98
+        3.22,
+        4.96
        ],
        "cash_run_rate_end_b": [
         0.0,
-        3.49,
-        5.39
+        3.43,
+        5.32
        ],
-       "mean_cash_b": 2.33,
-       "share_of_cash_dollar_weighted": 0.137,
-       "share_of_cash_top_quartile": 0.092,
+       "mean_cash_b": 2.3,
+       "share_of_cash_dollar_weighted": 0.139,
+       "share_of_cash_top_quartile": 0.094,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        2.46,
-        3.81
+        2.44,
+        3.8
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
-        0.19,
-        4.07
+        0.13,
+        3.97
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.19,
-        4.15
+        0.13,
+        4.04
        ],
        "economic_carry_b": [
         0.0,
-        0.28,
-        6.16
+        0.2,
+        6.0
        ],
        "cash_run_rate_end_b": [
         0.0,
-        0.25,
-        4.99
+        0.18,
+        4.83
        ],
-       "mean_cash_b": 1.32,
-       "share_of_cash_dollar_weighted": 0.078,
-       "share_of_cash_top_quartile": 0.108,
+       "mean_cash_b": 1.28,
+       "share_of_cash_dollar_weighted": 0.077,
+       "share_of_cash_top_quartile": 0.107,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.12,
-        2.68
+        0.09,
+        2.61
        ]
       }
      }
@@ -3081,25 +3081,25 @@
     "ig_pullback": {
      "cash_fixed_charges_b": [
       0.0,
-      10.9,
-      35.2
+      10.5,
+      34.6
      ],
      "economic_carry_b": [
       0.0,
-      19.9,
-      61.2
+      19.3,
+      60.1
      ],
-     "mean_cash_b": 14.56,
-     "mean_economic_b": 25.68,
+     "mean_cash_b": 14.24,
+     "mean_economic_b": 25.09,
      "cash_run_rate_end_b": [
       0.0,
-      14.7,
-      42.4
+      14.2,
+      41.4
      ],
      "lab_chain_share_of_cash": [
       0.0,
-      0.016,
-      0.403
+      0.015,
+      0.402
      ],
      "lab_chain_share_dollar_weighted": 0.198,
      "lab_chain_share_dollar_weighted_top_quartile": 0.224,
@@ -3107,43 +3107,43 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        10.18,
-        30.66
+        9.87,
+        30.09
        ],
        "cash_fixed_charges_b": [
         0.0,
-        8.14,
-        24.76
+        7.91,
+        24.3
        ],
        "economic_carry_b": [
         0.0,
-        16.03,
-        48.55
+        15.56,
+        47.67
        ],
        "cash_run_rate_end_b": [
         0.0,
-        11.06,
-        30.06
+        10.66,
+        29.29
        ],
-       "mean_cash_b": 10.49,
-       "share_of_cash_dollar_weighted": 0.72,
+       "mean_cash_b": 10.24,
+       "share_of_cash_dollar_weighted": 0.719,
        "share_of_cash_top_quartile": 0.682,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.71,
-        2.14
+        0.69,
+        2.1
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.91,
-        2.77
+        0.88,
+        2.72
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        1.23,
-        3.36
+        1.19,
+        3.28
        ],
-       "p_cash_above_5pct_ocf": 0.006,
+       "p_cash_above_5pct_ocf": 0.005,
        "p_cash_above_10pct_ocf": 0.0,
        "p_cash_above_20pct_ocf": 0.0
       },
@@ -3151,133 +3151,133 @@
        "idle_gw": [
         0.0,
         0.0,
-        4.57
+        4.49
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        5.92
+        5.81
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        6.47
+        6.34
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        7.28
+        7.09
        ],
-       "mean_cash_b": 1.66,
+       "mean_cash_b": 1.62,
        "share_of_cash_dollar_weighted": 0.114,
        "share_of_cash_top_quartile": 0.126,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        5.92
+        5.81
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
         0.0,
-        10.57
+        10.37
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
         0.0,
-        13.01
+        12.66
        ],
-       "p_cash_above_5pct_ocf": 0.207,
-       "p_cash_above_10pct_ocf": 0.108,
-       "p_cash_above_20pct_ocf": 0.025
+       "p_cash_above_5pct_ocf": 0.203,
+       "p_cash_above_10pct_ocf": 0.105,
+       "p_cash_above_20pct_ocf": 0.023
       },
       "neo": {
        "idle_gw": [
         0.0,
         0.0,
-        3.76
+        3.69
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        4.01
+        3.93
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        5.62
+        5.51
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        4.97
+        4.84
        ],
-       "mean_cash_b": 1.05,
+       "mean_cash_b": 1.03,
        "share_of_cash_dollar_weighted": 0.072,
        "share_of_cash_top_quartile": 0.085,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        1.38
+        1.35
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
         0.0,
-        2.17
+        2.13
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        2.62
+        2.57
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        3.14
+        3.08
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        3.25
+        3.16
        ],
-       "mean_cash_b": 0.7,
+       "mean_cash_b": 0.68,
        "share_of_cash_dollar_weighted": 0.048,
        "share_of_cash_top_quartile": 0.055,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        2.39
+        2.34
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
         0.0,
-        2.41
+        2.36
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        2.45
+        2.4
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        3.64
+        3.57
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        3.02
+        2.94
        ],
-       "mean_cash_b": 0.68,
+       "mean_cash_b": 0.66,
        "share_of_cash_dollar_weighted": 0.046,
        "share_of_cash_top_quartile": 0.052,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        1.58
+        1.55
        ]
       }
      }
@@ -3285,25 +3285,25 @@
     "site_ledger": {
      "cash_fixed_charges_b": [
       0.0,
-      12.4,
-      38.7
+      12.0,
+      38.0
      ],
      "economic_carry_b": [
       0.0,
-      19.4,
-      60.0
+      18.8,
+      59.0
      ],
-     "mean_cash_b": 16.16,
-     "mean_economic_b": 25.14,
+     "mean_cash_b": 15.79,
+     "mean_economic_b": 24.57,
      "cash_run_rate_end_b": [
       0.0,
-      16.8,
-      46.6
+      16.2,
+      45.5
      ],
      "lab_chain_share_of_cash": [
       0.0,
-      0.319,
-      0.407
+      0.318,
+      0.408
      ],
      "lab_chain_share_dollar_weighted": 0.341,
      "lab_chain_share_dollar_weighted_top_quartile": 0.344,
@@ -3311,41 +3311,41 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        5.81,
-        17.88
+        5.64,
+        17.56
        ],
        "cash_fixed_charges_b": [
         0.0,
-        4.66,
-        14.46
+        4.52,
+        14.2
        ],
        "economic_carry_b": [
         0.0,
-        9.16,
-        28.37
+        8.89,
+        27.87
        ],
        "cash_run_rate_end_b": [
         0.0,
-        6.31,
-        17.47
+        6.08,
+        17.04
        ],
-       "mean_cash_b": 6.06,
+       "mean_cash_b": 5.92,
        "share_of_cash_dollar_weighted": 0.375,
        "share_of_cash_top_quartile": 0.371,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.4,
-        1.25
+        0.39,
+        1.23
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.52,
-        1.62
+        0.5,
+        1.59
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.7,
-        1.95
+        0.68,
+        1.9
        ],
        "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
@@ -3354,74 +3354,74 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        1.85,
-        6.68
+        1.8,
+        6.57
        ],
        "cash_fixed_charges_b": [
         0.0,
-        2.39,
-        8.67
+        2.32,
+        8.52
        ],
        "economic_carry_b": [
         0.0,
-        2.61,
-        9.46
+        2.53,
+        9.29
        ],
        "cash_run_rate_end_b": [
         0.0,
-        3.25,
-        10.51
+        3.13,
+        10.26
        ],
-       "mean_cash_b": 3.49,
+       "mean_cash_b": 3.41,
        "share_of_cash_dollar_weighted": 0.216,
        "share_of_cash_top_quartile": 0.218,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        2.39,
-        8.67
+        2.32,
+        8.52
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        4.24,
-        15.58
+        4.1,
+        15.3
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        5.76,
-        18.91
+        5.54,
+        18.43
        ],
-       "p_cash_above_5pct_ocf": 0.456,
-       "p_cash_above_10pct_ocf": 0.233,
-       "p_cash_above_20pct_ocf": 0.048
+       "p_cash_above_5pct_ocf": 0.448,
+       "p_cash_above_10pct_ocf": 0.226,
+       "p_cash_above_20pct_ocf": 0.046
       },
       "neo": {
        "idle_gw": [
         0.0,
-        2.62,
-        8.63
+        2.55,
+        8.48
        ],
        "cash_fixed_charges_b": [
         0.0,
-        2.79,
-        9.25
+        2.7,
+        9.09
        ],
        "economic_carry_b": [
         0.0,
-        3.9,
-        12.9
+        3.78,
+        12.67
        ],
        "cash_run_rate_end_b": [
         0.0,
-        3.78,
-        11.17
+        3.64,
+        10.9
        ],
-       "mean_cash_b": 3.81,
+       "mean_cash_b": 3.72,
        "share_of_cash_dollar_weighted": 0.236,
        "share_of_cash_top_quartile": 0.236,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.96,
-        3.19
+        0.93,
+        3.13
        ]
       },
       "labs": {
@@ -3433,17 +3433,17 @@
        "cash_fixed_charges_b": [
         0.0,
         0.08,
-        0.32
+        0.31
        ],
        "economic_carry_b": [
         0.0,
         0.09,
-        0.38
+        0.37
        ],
        "cash_run_rate_end_b": [
         0.0,
-        0.11,
-        0.38
+        0.1,
+        0.37
        ],
        "mean_cash_b": 0.12,
        "share_of_cash_dollar_weighted": 0.008,
@@ -3451,37 +3451,37 @@
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.07,
-        0.29
+        0.28
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
-        1.87,
-        6.49
+        1.81,
+        6.38
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.89,
-        6.62
+        1.84,
+        6.5
        ],
        "economic_carry_b": [
         0.0,
-        2.82,
-        9.82
+        2.73,
+        9.64
        ],
        "cash_run_rate_end_b": [
         0.0,
-        2.57,
-        8.01
+        2.48,
+        7.81
        ],
-       "mean_cash_b": 2.68,
+       "mean_cash_b": 2.62,
        "share_of_cash_dollar_weighted": 0.166,
        "share_of_cash_top_quartile": 0.167,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.22,
-        4.27
+        1.18,
+        4.19
        ]
       }
      }
@@ -3491,43 +3491,43 @@
   "2030": {
    "avg_idle_gw": [
     0.0,
-    20.0,
-    52.2
+    19.3,
+    50.9
    ],
    "idle_end_gw_model": [
     0.0,
-    43.3,
-    95.6
+    41.9,
+    92.7
    ],
    "idle_end_gw_built": [
     0.0,
-    22.8,
-    57.3
+    22.1,
+    55.8
    ],
-   "p_idle_power_end": 0.871,
+   "p_idle_power_end": 0.868,
    "cases": {
     "base": {
      "cash_fixed_charges_b": [
       0.0,
-      19.6,
-      52.0
+      19.0,
+      50.7
      ],
      "economic_carry_b": [
       0.0,
-      30.3,
-      79.5
+      29.3,
+      77.5
      ],
-     "mean_cash_b": 23.29,
-     "mean_economic_b": 35.77,
+     "mean_cash_b": 22.61,
+     "mean_economic_b": 34.72,
      "cash_run_rate_end_b": [
       0.0,
-      22.3,
-      57.0
+      21.6,
+      55.5
      ],
      "lab_chain_share_of_cash": [
       0.0,
       0.384,
-      0.581
+      0.58
      ],
      "lab_chain_share_dollar_weighted": 0.413,
      "lab_chain_share_dollar_weighted_top_quartile": 0.415,
@@ -3535,41 +3535,41 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        8.8,
-        25.86
+        8.51,
+        25.21
        ],
        "cash_fixed_charges_b": [
         0.0,
-        7.07,
-        20.9
+        6.83,
+        20.36
        ],
        "economic_carry_b": [
         0.0,
-        13.88,
-        40.97
+        13.41,
+        39.91
        ],
        "cash_run_rate_end_b": [
         0.0,
-        8.06,
-        22.97
+        7.8,
+        22.38
        ],
-       "mean_cash_b": 9.06,
+       "mean_cash_b": 8.8,
        "share_of_cash_dollar_weighted": 0.389,
        "share_of_cash_top_quartile": 0.387,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.61,
-        1.81
+        0.59,
+        1.76
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.79,
-        2.34
+        0.76,
+        2.28
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.9,
-        2.57
+        0.87,
+        2.5
        ],
        "p_cash_above_5pct_ocf": 0.002,
        "p_cash_above_10pct_ocf": 0.0,
@@ -3578,134 +3578,134 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        2.64,
-        10.42
+        2.55,
+        10.15
        ],
        "cash_fixed_charges_b": [
         0.0,
-        3.41,
-        13.54
+        3.3,
+        13.19
        ],
        "economic_carry_b": [
         0.0,
-        3.72,
-        14.76
+        3.6,
+        14.37
        ],
        "cash_run_rate_end_b": [
         0.0,
-        3.89,
-        14.97
+        3.77,
+        14.57
        ],
-       "mean_cash_b": 5.45,
+       "mean_cash_b": 5.29,
        "share_of_cash_dollar_weighted": 0.234,
        "share_of_cash_top_quartile": 0.232,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        3.41,
-        13.54
+        3.3,
+        13.19
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        6.06,
-        24.28
+        5.85,
+        23.63
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        6.9,
-        26.81
+        6.67,
+        26.11
        ],
-       "p_cash_above_5pct_ocf": 0.554,
-       "p_cash_above_10pct_ocf": 0.342,
-       "p_cash_above_20pct_ocf": 0.144
+       "p_cash_above_5pct_ocf": 0.544,
+       "p_cash_above_10pct_ocf": 0.333,
+       "p_cash_above_20pct_ocf": 0.137
       },
       "neo": {
        "idle_gw": [
         0.0,
-        2.36,
-        8.66
+        2.28,
+        8.44
        ],
        "cash_fixed_charges_b": [
         0.0,
-        2.51,
-        9.26
+        2.43,
+        9.03
        ],
        "economic_carry_b": [
         0.0,
-        3.52,
-        12.92
+        3.4,
+        12.59
        ],
        "cash_run_rate_end_b": [
         0.0,
-        2.87,
-        10.21
+        2.77,
+        9.95
        ],
-       "mean_cash_b": 3.78,
+       "mean_cash_b": 3.67,
        "share_of_cash_dollar_weighted": 0.162,
        "share_of_cash_top_quartile": 0.166,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.87,
-        3.19
+        0.84,
+        3.11
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
-        1.15,
-        4.66
+        1.11,
+        4.54
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.39,
-        5.64
+        1.34,
+        5.5
        ],
        "economic_carry_b": [
         0.0,
-        1.66,
-        6.74
+        1.61,
+        6.56
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.58,
-        6.22
+        1.53,
+        6.06
        ],
-       "mean_cash_b": 2.28,
+       "mean_cash_b": 2.21,
        "share_of_cash_dollar_weighted": 0.098,
        "share_of_cash_top_quartile": 0.1,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.26,
-        5.13
+        1.22,
+        5.0
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
-        1.58,
-        6.41
+        1.53,
+        6.24
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.59,
-        6.55
+        1.54,
+        6.37
        ],
        "economic_carry_b": [
         0.0,
-        2.38,
-        9.69
+        2.3,
+        9.45
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.81,
-        7.23
+        1.76,
+        7.03
        ],
-       "mean_cash_b": 2.73,
+       "mean_cash_b": 2.65,
        "share_of_cash_dollar_weighted": 0.117,
        "share_of_cash_top_quartile": 0.115,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.03,
-        4.23
+        0.99,
+        4.11
        ]
       }
      }
@@ -3713,20 +3713,20 @@
     "pro_rata": {
      "cash_fixed_charges_b": [
       0.0,
-      19.5,
-      51.2
+      18.8,
+      49.9
      ],
      "economic_carry_b": [
       0.0,
-      30.4,
-      79.7
+      29.4,
+      77.7
      ],
-     "mean_cash_b": 23.02,
-     "mean_economic_b": 35.86,
+     "mean_cash_b": 22.34,
+     "mean_economic_b": 34.81,
      "cash_run_rate_end_b": [
       0.0,
-      22.2,
-      56.2
+      21.5,
+      54.7
      ],
      "lab_chain_share_of_cash": [
       0.0,
@@ -3739,177 +3739,177 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        9.98,
-        26.14
+        9.65,
+        25.48
        ],
        "cash_fixed_charges_b": [
         0.0,
-        8.02,
-        21.15
+        7.75,
+        20.61
        ],
        "economic_carry_b": [
         0.0,
-        15.75,
-        41.41
+        15.21,
+        40.35
        ],
        "cash_run_rate_end_b": [
         0.0,
-        9.12,
-        23.17
+        8.84,
+        22.59
        ],
-       "mean_cash_b": 9.49,
+       "mean_cash_b": 9.21,
        "share_of_cash_dollar_weighted": 0.412,
        "share_of_cash_top_quartile": 0.413,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.69,
-        1.83
+        0.67,
+        1.78
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.89,
-        2.36
+        0.86,
+        2.3
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        1.01,
-        2.59
+        0.98,
+        2.52
        ],
-       "p_cash_above_5pct_ocf": 0.001,
+       "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
        "p_cash_above_20pct_ocf": 0.0
       },
       "oracle": {
        "idle_gw": [
         0.0,
-        2.97,
-        7.86
+        2.87,
+        7.66
        ],
        "cash_fixed_charges_b": [
         0.0,
-        3.84,
-        10.21
+        3.71,
+        9.95
        ],
        "economic_carry_b": [
         0.0,
-        4.19,
-        11.13
+        4.05,
+        10.86
        ],
        "cash_run_rate_end_b": [
         0.0,
-        4.37,
-        11.21
+        4.23,
+        10.92
        ],
-       "mean_cash_b": 4.58,
+       "mean_cash_b": 4.44,
        "share_of_cash_dollar_weighted": 0.199,
        "share_of_cash_top_quartile": 0.199,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        3.84,
-        10.21
+        3.71,
+        9.95
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        6.79,
-        18.4
+        6.56,
+        17.93
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        7.73,
-        20.18
+        7.49,
+        19.67
        ],
-       "p_cash_above_5pct_ocf": 0.59,
-       "p_cash_above_10pct_ocf": 0.35,
-       "p_cash_above_20pct_ocf": 0.075
+       "p_cash_above_5pct_ocf": 0.58,
+       "p_cash_above_10pct_ocf": 0.339,
+       "p_cash_above_20pct_ocf": 0.068
       },
       "neo": {
        "idle_gw": [
         0.0,
-        3.37,
-        8.91
+        3.26,
+        8.69
        ],
        "cash_fixed_charges_b": [
         0.0,
-        3.59,
-        9.54
+        3.47,
+        9.31
        ],
        "economic_carry_b": [
         0.0,
-        5.03,
-        13.32
+        4.86,
+        12.98
        ],
        "cash_run_rate_end_b": [
         0.0,
-        4.08,
-        10.48
+        3.95,
+        10.21
        ],
-       "mean_cash_b": 4.28,
+       "mean_cash_b": 4.15,
        "share_of_cash_dollar_weighted": 0.186,
        "share_of_cash_top_quartile": 0.186,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.24,
-        3.29
+        1.2,
+        3.21
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
-        1.57,
-        4.21
+        1.51,
+        4.1
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.88,
-        5.1
+        1.82,
+        4.97
        ],
        "economic_carry_b": [
         0.0,
-        2.26,
-        6.08
+        2.18,
+        5.93
        ],
        "cash_run_rate_end_b": [
         0.0,
-        2.14,
-        5.59
+        2.08,
+        5.45
        ],
-       "mean_cash_b": 2.27,
+       "mean_cash_b": 2.21,
        "share_of_cash_dollar_weighted": 0.099,
        "share_of_cash_top_quartile": 0.099,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.71,
-        4.63
+        1.66,
+        4.52
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
-        1.96,
-        5.26
+        1.89,
+        5.13
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.98,
-        5.37
+        1.91,
+        5.23
        ],
        "economic_carry_b": [
         0.0,
-        2.95,
-        7.96
+        2.85,
+        7.76
        ],
        "cash_run_rate_end_b": [
         0.0,
-        2.25,
-        5.89
+        2.18,
+        5.74
        ],
-       "mean_cash_b": 2.39,
+       "mean_cash_b": 2.32,
        "share_of_cash_dollar_weighted": 0.104,
        "share_of_cash_top_quartile": 0.104,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.27,
-        3.46
+        1.23,
+        3.38
        ]
       }
      }
@@ -3917,25 +3917,25 @@
     "shortfall_only": {
      "cash_fixed_charges_b": [
       0.0,
-      19.7,
-      52.9
+      19.0,
+      51.6
      ],
      "economic_carry_b": [
       0.0,
-      30.2,
-      79.3
+      29.2,
+      77.3
      ],
-     "mean_cash_b": 23.57,
-     "mean_economic_b": 35.67,
+     "mean_cash_b": 22.88,
+     "mean_economic_b": 34.63,
      "cash_run_rate_end_b": [
       0.0,
-      22.4,
-      57.9
+      21.7,
+      56.5
      ],
      "lab_chain_share_of_cash": [
       0.0,
-      0.384,
-      0.741
+      0.383,
+      0.74
      ],
      "lab_chain_share_dollar_weighted": 0.434,
      "lab_chain_share_dollar_weighted_top_quartile": 0.439,
@@ -3943,177 +3943,177 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        6.96,
-        27.14
+        6.7,
+        26.4
        ],
        "cash_fixed_charges_b": [
         0.0,
-        5.59,
-        21.91
+        5.38,
+        21.33
        ],
        "economic_carry_b": [
         0.0,
-        10.99,
-        42.95
+        10.58,
+        41.83
        ],
        "cash_run_rate_end_b": [
         0.0,
-        6.47,
-        24.16
+        6.25,
+        23.54
        ],
-       "mean_cash_b": 8.63,
+       "mean_cash_b": 8.38,
        "share_of_cash_dollar_weighted": 0.366,
        "share_of_cash_top_quartile": 0.363,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.48,
-        1.9
+        0.47,
+        1.85
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.62,
-        2.44
+        0.6,
+        2.38
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.72,
-        2.7
+        0.69,
+        2.63
        ],
-       "p_cash_above_5pct_ocf": 0.009,
+       "p_cash_above_5pct_ocf": 0.008,
        "p_cash_above_10pct_ocf": 0.0,
        "p_cash_above_20pct_ocf": 0.0
       },
       "oracle": {
        "idle_gw": [
         0.0,
-        1.56,
-        14.07
+        1.48,
+        13.68
        ],
        "cash_fixed_charges_b": [
         0.0,
-        2.02,
-        18.24
+        1.92,
+        17.73
        ],
        "economic_carry_b": [
         0.0,
-        2.2,
-        19.87
+        2.1,
+        19.34
        ],
        "cash_run_rate_end_b": [
         0.0,
-        2.41,
-        20.21
+        2.31,
+        19.68
        ],
-       "mean_cash_b": 6.31,
+       "mean_cash_b": 6.13,
        "share_of_cash_dollar_weighted": 0.268,
        "share_of_cash_top_quartile": 0.265,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        2.02,
-        18.24
+        1.92,
+        17.73
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        3.58,
-        32.57
+        3.4,
+        31.7
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        4.27,
-        36.14
+        4.09,
+        35.19
        ],
-       "p_cash_above_5pct_ocf": 0.459,
-       "p_cash_above_10pct_ocf": 0.341,
-       "p_cash_above_20pct_ocf": 0.193
+       "p_cash_above_5pct_ocf": 0.453,
+       "p_cash_above_10pct_ocf": 0.334,
+       "p_cash_above_20pct_ocf": 0.187
       },
       "neo": {
        "idle_gw": [
         0.0,
         0.0,
-        9.87
+        9.63
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        10.55
+        10.28
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        14.74
+        14.35
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        11.67
+        11.37
        ],
-       "mean_cash_b": 3.28,
+       "mean_cash_b": 3.19,
        "share_of_cash_dollar_weighted": 0.139,
        "share_of_cash_top_quartile": 0.147,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        3.64
+        3.55
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
-        0.05,
-        5.82
+        0.04,
+        5.66
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.06,
-        7.03
+        0.05,
+        6.84
        ],
        "economic_carry_b": [
         0.0,
-        0.07,
-        8.39
+        0.06,
+        8.18
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        7.77
+        7.57
        ],
-       "mean_cash_b": 2.28,
+       "mean_cash_b": 2.22,
        "share_of_cash_dollar_weighted": 0.097,
        "share_of_cash_top_quartile": 0.101,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.05,
-        6.39
+        0.04,
+        6.22
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
-        0.49,
-        8.24
+        0.46,
+        8.01
        ],
        "cash_fixed_charges_b": [
         0.0,
-        0.49,
-        8.39
+        0.46,
+        8.15
        ],
        "economic_carry_b": [
         0.0,
-        0.74,
-        12.48
+        0.69,
+        12.11
        ],
        "cash_run_rate_end_b": [
         0.0,
-        0.6,
-        9.33
+        0.56,
+        9.06
        ],
-       "mean_cash_b": 3.06,
+       "mean_cash_b": 2.97,
        "share_of_cash_dollar_weighted": 0.13,
        "share_of_cash_top_quartile": 0.125,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.32,
-        5.41
+        0.3,
+        5.26
        ]
       }
      }
@@ -4121,203 +4121,203 @@
     "lab_chain": {
      "cash_fixed_charges_b": [
       0.0,
-      21.2,
-      49.5
+      20.7,
+      48.4
      ],
      "economic_carry_b": [
       0.0,
-      29.8,
-      80.3
+      28.8,
+      78.3
      ],
-     "mean_cash_b": 23.44,
-     "mean_economic_b": 35.72,
+     "mean_cash_b": 22.81,
+     "mean_economic_b": 34.65,
      "cash_run_rate_end_b": [
       0.0,
-      24.2,
-      54.3
+      23.6,
+      53.1
      ],
      "lab_chain_share_of_cash": [
       0.0,
-      0.485,
-      0.884
+      0.492,
+      0.885
      ],
-     "lab_chain_share_dollar_weighted": 0.436,
-     "lab_chain_share_dollar_weighted_top_quartile": 0.304,
+     "lab_chain_share_dollar_weighted": 0.443,
+     "lab_chain_share_dollar_weighted_top_quartile": 0.309,
      "by_group": {
       "ig4": {
        "idle_gw": [
         0.0,
-        6.25,
-        29.83
+        5.75,
+        28.87
        ],
        "cash_fixed_charges_b": [
         0.0,
-        5.0,
-        24.05
+        4.62,
+        23.27
        ],
        "economic_carry_b": [
         0.0,
-        9.84,
-        47.19
+        9.07,
+        45.67
        ],
        "cash_run_rate_end_b": [
         0.0,
-        5.67,
-        26.41
+        5.24,
+        25.53
        ],
-       "mean_cash_b": 8.77,
-       "share_of_cash_dollar_weighted": 0.374,
-       "share_of_cash_top_quartile": 0.486,
+       "mean_cash_b": 8.41,
+       "share_of_cash_dollar_weighted": 0.369,
+       "share_of_cash_top_quartile": 0.481,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.43,
-        2.08
+        0.4,
+        2.01
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.56,
-        2.69
+        0.51,
+        2.6
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.63,
-        2.95
+        0.58,
+        2.85
        ],
-       "p_cash_above_5pct_ocf": 0.006,
+       "p_cash_above_5pct_ocf": 0.005,
        "p_cash_above_10pct_ocf": 0.0,
        "p_cash_above_20pct_ocf": 0.0
       },
       "oracle": {
        "idle_gw": [
         0.0,
-        4.81,
-        6.39
+        4.79,
+        6.38
        ],
        "cash_fixed_charges_b": [
         0.0,
-        6.17,
-        8.43
+        6.14,
+        8.41
        ],
        "economic_carry_b": [
         0.0,
-        6.75,
-        9.16
+        6.72,
+        9.15
        ],
        "cash_run_rate_end_b": [
         0.0,
-        6.94,
-        9.61
+        6.91,
+        9.6
        ],
-       "mean_cash_b": 5.33,
-       "share_of_cash_dollar_weighted": 0.228,
-       "share_of_cash_top_quartile": 0.144,
+       "mean_cash_b": 5.28,
+       "share_of_cash_dollar_weighted": 0.232,
+       "share_of_cash_top_quartile": 0.147,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        6.17,
-        8.43
+        6.14,
+        8.41
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        10.77,
-        15.62
+        10.7,
+        15.59
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        12.12,
-        17.81
+        12.06,
+        17.77
        ],
-       "p_cash_above_5pct_ocf": 0.771,
-       "p_cash_above_10pct_ocf": 0.571,
+       "p_cash_above_5pct_ocf": 0.764,
+       "p_cash_above_10pct_ocf": 0.564,
        "p_cash_above_20pct_ocf": 0.009
       },
       "neo": {
        "idle_gw": [
         0.0,
-        4.12,
-        8.21
+        4.04,
+        8.04
        ],
        "cash_fixed_charges_b": [
         0.0,
-        4.38,
-        8.83
+        4.29,
+        8.66
        ],
        "economic_carry_b": [
         0.0,
-        6.13,
-        12.28
+        6.01,
+        12.05
        ],
        "cash_run_rate_end_b": [
         0.0,
-        5.01,
-        9.7
+        4.91,
+        9.51
        ],
-       "mean_cash_b": 4.47,
+       "mean_cash_b": 4.37,
        "share_of_cash_dollar_weighted": 0.191,
        "share_of_cash_top_quartile": 0.177,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.51,
-        3.05
+        1.48,
+        2.99
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
-        2.51,
-        3.51
+        2.5,
+        3.5
        ],
        "cash_fixed_charges_b": [
         0.0,
-        3.0,
-        4.31
+        2.99,
+        4.3
        ],
        "economic_carry_b": [
         0.0,
-        3.6,
-        5.11
+        3.58,
+        5.1
        ],
        "cash_run_rate_end_b": [
         0.0,
-        3.38,
-        4.91
+        3.36,
+        4.9
        ],
-       "mean_cash_b": 2.65,
-       "share_of_cash_dollar_weighted": 0.113,
-       "share_of_cash_top_quartile": 0.072,
+       "mean_cash_b": 2.63,
+       "share_of_cash_dollar_weighted": 0.115,
+       "share_of_cash_top_quartile": 0.073,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        2.73,
-        3.92
+        2.71,
+        3.91
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
-        1.22,
-        5.97
+        1.13,
+        5.78
        ],
        "cash_fixed_charges_b": [
         0.0,
-        1.23,
-        6.07
+        1.14,
+        5.88
        ],
        "economic_carry_b": [
         0.0,
-        1.84,
-        9.02
+        1.7,
+        8.73
        ],
        "cash_run_rate_end_b": [
         0.0,
-        1.4,
-        6.66
+        1.29,
+        6.44
        ],
-       "mean_cash_b": 2.21,
-       "share_of_cash_dollar_weighted": 0.094,
-       "share_of_cash_top_quartile": 0.122,
+       "mean_cash_b": 2.12,
+       "share_of_cash_dollar_weighted": 0.093,
+       "share_of_cash_top_quartile": 0.121,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.79,
-        3.92
+        0.74,
+        3.79
        ]
       }
      }
@@ -4325,69 +4325,69 @@
     "ig_pullback": {
      "cash_fixed_charges_b": [
       0.0,
-      17.1,
-      46.7
+      16.5,
+      45.5
      ],
      "economic_carry_b": [
       0.0,
-      31.2,
-      81.3
+      30.1,
+      79.3
      ],
-     "mean_cash_b": 20.72,
-     "mean_economic_b": 36.64,
+     "mean_cash_b": 20.11,
+     "mean_economic_b": 35.56,
      "cash_run_rate_end_b": [
       0.0,
-      19.5,
-      51.2
+      18.8,
+      49.9
      ],
      "lab_chain_share_of_cash": [
       0.0,
       0.033,
       0.405
      ],
-     "lab_chain_share_dollar_weighted": 0.192,
+     "lab_chain_share_dollar_weighted": 0.193,
      "lab_chain_share_dollar_weighted_top_quartile": 0.221,
      "by_group": {
       "ig4": {
        "idle_gw": [
         0.0,
-        15.97,
-        41.06
+        15.44,
+        39.98
        ],
        "cash_fixed_charges_b": [
         0.0,
-        12.79,
-        33.21
+        12.37,
+        32.35
        ],
        "economic_carry_b": [
         0.0,
-        25.17,
-        65.07
+        24.35,
+        63.36
        ],
        "cash_run_rate_end_b": [
         0.0,
-        14.58,
-        36.55
+        14.14,
+        35.58
        ],
-       "mean_cash_b": 15.08,
-       "share_of_cash_dollar_weighted": 0.728,
-       "share_of_cash_top_quartile": 0.687,
+       "mean_cash_b": 14.63,
+       "share_of_cash_dollar_weighted": 0.727,
+       "share_of_cash_top_quartile": 0.686,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.11,
-        2.88
+        1.07,
+        2.8
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        1.42,
-        3.71
+        1.38,
+        3.62
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        1.62,
-        4.09
+        1.57,
+        3.98
        ],
-       "p_cash_above_5pct_ocf": 0.03,
+       "p_cash_above_5pct_ocf": 0.026,
        "p_cash_above_10pct_ocf": 0.0,
        "p_cash_above_20pct_ocf": 0.0
       },
@@ -4395,133 +4395,133 @@
        "idle_gw": [
         0.0,
         0.0,
-        6.25
+        6.1
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        8.1
+        7.9
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        8.85
+        8.62
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        8.95
+        8.72
        ],
-       "mean_cash_b": 2.3,
+       "mean_cash_b": 2.24,
        "share_of_cash_dollar_weighted": 0.111,
        "share_of_cash_top_quartile": 0.125,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        8.1
+        7.9
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
         0.0,
-        14.45
+        14.08
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
         0.0,
-        15.96
+        15.57
        ],
-       "p_cash_above_5pct_ocf": 0.259,
-       "p_cash_above_10pct_ocf": 0.159,
-       "p_cash_above_20pct_ocf": 0.053
+       "p_cash_above_5pct_ocf": 0.255,
+       "p_cash_above_10pct_ocf": 0.155,
+       "p_cash_above_20pct_ocf": 0.05
       },
       "neo": {
        "idle_gw": [
         0.0,
         0.0,
-        5.2
+        5.07
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        5.55
+        5.41
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        7.77
+        7.56
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        6.13
+        5.97
        ],
-       "mean_cash_b": 1.44,
-       "share_of_cash_dollar_weighted": 0.069,
+       "mean_cash_b": 1.4,
+       "share_of_cash_dollar_weighted": 0.07,
        "share_of_cash_top_quartile": 0.083,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        1.91
+        1.86
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
         0.0,
-        3.0
+        2.92
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        3.63
+        3.54
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        4.34
+        4.22
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        4.02
+        3.92
        ],
-       "mean_cash_b": 0.96,
+       "mean_cash_b": 0.94,
        "share_of_cash_dollar_weighted": 0.046,
-       "share_of_cash_top_quartile": 0.054,
+       "share_of_cash_top_quartile": 0.055,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        3.3
+        3.22
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
         0.0,
-        3.33
+        3.25
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.0,
-        3.37
+        3.29
        ],
        "economic_carry_b": [
         0.0,
         0.0,
-        5.02
+        4.89
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.0,
-        3.73
+        3.64
        ],
-       "mean_cash_b": 0.94,
+       "mean_cash_b": 0.91,
        "share_of_cash_dollar_weighted": 0.045,
        "share_of_cash_top_quartile": 0.051,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.0,
-        2.18
+        2.12
        ]
       }
      }
@@ -4529,20 +4529,20 @@
     "site_ledger": {
      "cash_fixed_charges_b": [
       0.0,
-      19.5,
-      51.3
+      18.8,
+      50.0
      ],
      "economic_carry_b": [
       0.0,
-      30.4,
-      79.7
+      29.4,
+      77.7
      ],
-     "mean_cash_b": 23.04,
-     "mean_economic_b": 35.85,
+     "mean_cash_b": 22.36,
+     "mean_economic_b": 34.8,
      "cash_run_rate_end_b": [
       0.0,
-      22.1,
-      56.3
+      21.4,
+      54.9
      ],
      "lab_chain_share_of_cash": [
       0.0,
@@ -4555,41 +4555,41 @@
       "ig4": {
        "idle_gw": [
         0.0,
-        9.12,
-        23.76
+        8.82,
+        23.17
        ],
        "cash_fixed_charges_b": [
         0.0,
-        7.32,
-        19.23
+        7.08,
+        18.75
        ],
        "economic_carry_b": [
         0.0,
-        14.39,
-        37.69
+        13.9,
+        36.74
        ],
        "cash_run_rate_end_b": [
         0.0,
-        8.34,
-        21.1
+        8.08,
+        20.56
        ],
-       "mean_cash_b": 8.66,
+       "mean_cash_b": 8.41,
        "share_of_cash_dollar_weighted": 0.376,
        "share_of_cash_top_quartile": 0.372,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        0.63,
-        1.67
+        0.61,
+        1.62
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        0.81,
-        2.15
+        0.79,
+        2.1
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        0.93,
-        2.36
+        0.9,
+        2.3
        ],
        "p_cash_above_5pct_ocf": 0.0,
        "p_cash_above_10pct_ocf": 0.0,
@@ -4598,134 +4598,134 @@
       "oracle": {
        "idle_gw": [
         0.0,
-        2.92,
-        8.94
+        2.82,
+        8.71
        ],
        "cash_fixed_charges_b": [
         0.0,
-        3.77,
-        11.63
+        3.64,
+        11.34
        ],
        "economic_carry_b": [
         0.0,
-        4.12,
-        12.67
+        3.98,
+        12.36
        ],
        "cash_run_rate_end_b": [
         0.0,
-        4.3,
-        12.78
+        4.16,
+        12.46
        ],
-       "mean_cash_b": 4.96,
+       "mean_cash_b": 4.81,
        "share_of_cash_dollar_weighted": 0.215,
        "share_of_cash_top_quartile": 0.218,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        3.77,
-        11.63
+        3.64,
+        11.34
        ],
        "cash_pct_of_2028_ocf": [
         0.0,
-        6.66,
-        20.89
+        6.44,
+        20.38
        ],
        "run_rate_pct_of_2028_ocf": [
         0.0,
-        7.59,
-        22.97
+        7.34,
+        22.4
        ],
-       "p_cash_above_5pct_ocf": 0.583,
-       "p_cash_above_10pct_ocf": 0.358,
-       "p_cash_above_20pct_ocf": 0.112
+       "p_cash_above_5pct_ocf": 0.573,
+       "p_cash_above_10pct_ocf": 0.346,
+       "p_cash_above_20pct_ocf": 0.105
       },
       "neo": {
        "idle_gw": [
         0.0,
-        4.12,
-        11.5
+        3.98,
+        11.21
        ],
        "cash_fixed_charges_b": [
         0.0,
-        4.37,
-        12.32
+        4.23,
+        12.01
        ],
        "economic_carry_b": [
         0.0,
-        6.13,
-        17.18
+        5.93,
+        16.76
        ],
        "cash_run_rate_end_b": [
         0.0,
-        4.98,
-        13.53
+        4.83,
+        13.19
        ],
-       "mean_cash_b": 5.42,
+       "mean_cash_b": 5.27,
        "share_of_cash_dollar_weighted": 0.235,
        "share_of_cash_top_quartile": 0.236,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.51,
-        4.25
+        1.46,
+        4.14
        ]
       },
       "labs": {
        "idle_gw": [
         0.0,
         0.1,
-        0.35
+        0.34
        ],
        "cash_fixed_charges_b": [
         0.0,
         0.12,
-        0.42
+        0.41
        ],
        "economic_carry_b": [
         0.0,
-        0.15,
-        0.51
+        0.14,
+        0.49
        ],
        "cash_run_rate_end_b": [
         0.0,
         0.14,
-        0.47
+        0.45
        ],
-       "mean_cash_b": 0.18,
+       "mean_cash_b": 0.17,
        "share_of_cash_dollar_weighted": 0.008,
        "share_of_cash_top_quartile": 0.008,
        "cash_pct_of_2028_capex_plan": [
         0.0,
         0.11,
-        0.39
+        0.38
        ]
       },
       "other": {
        "idle_gw": [
         0.0,
-        2.95,
-        8.68
+        2.85,
+        8.47
        ],
        "cash_fixed_charges_b": [
         0.0,
-        2.97,
-        8.83
+        2.87,
+        8.62
        ],
        "economic_carry_b": [
         0.0,
-        4.44,
-        13.12
+        4.29,
+        12.78
        ],
        "cash_run_rate_end_b": [
         0.0,
-        3.39,
-        9.71
+        3.28,
+        9.47
        ],
-       "mean_cash_b": 3.82,
+       "mean_cash_b": 3.71,
        "share_of_cash_dollar_weighted": 0.166,
        "share_of_cash_top_quartile": 0.167,
        "cash_pct_of_2028_capex_plan": [
         0.0,
-        1.92,
-        5.7
+        1.85,
+        5.56
        ]
       }
      }
@@ -4737,18 +4737,18 @@
   "ig4": {
    "rent_b": [
     0.0,
-    1.03,
-    5.39
+    1.01,
+    5.35
    ],
    "owner_cash_b": [
     0.0,
     0.18,
-    0.99
+    0.98
    ],
    "utility_minimums_b": [
     0.0,
     0.13,
-    0.69
+    0.68
    ],
    "onsite_capacity_b": [
     0.0,
@@ -4759,8 +4759,8 @@
   "oracle": {
    "rent_b": [
     0.0,
-    0.64,
-    4.12
+    0.63,
+    4.09
    ],
    "owner_cash_b": [
     0.0,
@@ -4781,8 +4781,8 @@
   "neo": {
    "rent_b": [
     0.0,
-    0.43,
-    2.62
+    0.42,
+    2.6
    ],
    "owner_cash_b": [
     0.0,
@@ -4791,8 +4791,8 @@
    ],
    "utility_minimums_b": [
     0.0,
-    0.04,
-    0.22
+    0.03,
+    0.21
    ],
    "onsite_capacity_b": [
     0.0,
@@ -4804,7 +4804,7 @@
    "rent_b": [
     0.0,
     0.25,
-    1.65
+    1.64
    ],
    "owner_cash_b": [
     0.0,
@@ -4825,8 +4825,8 @@
   "other": {
    "rent_b": [
     0.0,
-    0.27,
-    1.76
+    0.26,
+    1.75
    ],
    "owner_cash_b": [
     0.0,
@@ -4849,91 +4849,91 @@
   "2029": {
    "cancelled_or_deferred_gw": [
     0.0,
-    6.6,
-    15.1
+    6.2,
+    14.3
    ],
    "one_off_cost_b": [
     0.0,
-    8.5,
-    22.0
+    8.0,
+    20.8
    ],
    "by_group_cost_b": {
     "ig4": [
      0.0,
-     3.76,
-     10.93
+     3.53,
+     10.36
     ],
     "oracle": [
      0.0,
-     1.13,
-     4.34
+     1.06,
+     4.1
     ],
     "neo": [
      0.0,
-     1.01,
-     3.53
+     0.95,
+     3.34
     ],
     "labs": [
      0.0,
-     0.49,
-     1.89
+     0.46,
+     1.79
     ],
     "other": [
      0.0,
-     0.67,
-     2.66
+     0.63,
+     2.52
     ]
    }
   },
   "2030": {
    "cancelled_or_deferred_gw": [
     0.0,
-    12.3,
-    28.5
+    12.0,
+    27.8
    ],
    "one_off_cost_b": [
     0.0,
-    15.8,
-    41.4
+    15.5,
+    40.4
    ],
    "by_group_cost_b": {
     "ig4": [
      0.0,
-     6.99,
-     20.53
+     6.84,
+     20.06
     ],
     "oracle": [
      0.0,
-     2.09,
-     8.14
+     2.05,
+     7.95
     ],
     "neo": [
      0.0,
-     1.9,
-     6.61
+     1.85,
+     6.46
     ],
     "labs": [
      0.0,
-     0.92,
-     3.55
+     0.9,
+     3.47
     ],
     "other": [
      0.0,
-     1.25,
-     5.01
+     1.22,
+     4.9
     ]
    }
   },
   "2029_2030": {
    "cancelled_or_deferred_gw": [
     0.0,
-    19.4,
-    40.9
+    18.8,
+    39.4
    ],
    "one_off_cost_b": [
     0.0,
-    25.1,
-    59.9
+    24.3,
+    57.9
    ]
   }
  },
@@ -4990,78 +4990,78 @@
   },
   "2028": {
    "chips_by_group_mean_b": {
-    "ig4": 12.14,
+    "ig4": 12.17,
     "oracle": 2.7,
-    "neo": 8.53,
-    "labs": 4.85,
-    "other": 0.77
+    "neo": 8.55,
+    "labs": 4.86,
+    "other": 0.78
    },
    "power_by_group_mean_b": {
-    "ig4": 5.51,
-    "oracle": 1.84,
-    "neo": 1.65,
-    "labs": 0.85,
-    "other": 1.25
+    "ig4": 5.47,
+    "oracle": 1.82,
+    "neo": 1.64,
+    "labs": 0.84,
+    "other": 1.24
    },
    "chips_total_p50_b": 12.5,
-   "chips_total_p90_b": 88.8,
-   "power_total_p50_b": 6.4,
-   "power_total_p90_b": 30.5,
-   "p_chips_and_power_idle_same_year": 0.34,
+   "chips_total_p90_b": 89.0,
+   "power_total_p50_b": 6.3,
+   "power_total_p90_b": 30.3,
+   "p_chips_and_power_idle_same_year": 0.338,
    "total_mean_b": 40.1,
-   "total_p50_b": 28.0,
-   "total_p90_b": 88.9,
+   "total_p50_b": 27.9,
+   "total_p90_b": 89.1,
    "of_which_cancellation_mean_b": 0.0
   },
   "2029": {
    "chips_by_group_mean_b": {
-    "ig4": 7.94,
-    "oracle": 1.77,
-    "neo": 5.59,
-    "labs": 3.18,
+    "ig4": 8.04,
+    "oracle": 1.79,
+    "neo": 5.66,
+    "labs": 3.22,
     "other": 0.51
    },
    "power_by_group_mean_b": {
-    "ig4": 17.21,
-    "oracle": 5.94,
-    "neo": 5.19,
-    "labs": 2.7,
-    "other": 3.97
+    "ig4": 16.65,
+    "oracle": 5.74,
+    "neo": 5.02,
+    "labs": 2.61,
+    "other": 3.84
    },
    "chips_total_p50_b": 0.0,
-   "chips_total_p90_b": 70.0,
-   "power_total_p50_b": 29.6,
-   "power_total_p90_b": 78.6,
-   "p_chips_and_power_idle_same_year": 0.146,
-   "total_mean_b": 54.0,
-   "total_p50_b": 43.8,
-   "total_p90_b": 100.8,
-   "of_which_cancellation_mean_b": 9.93
+   "chips_total_p90_b": 71.3,
+   "power_total_p50_b": 28.5,
+   "power_total_p90_b": 76.5,
+   "p_chips_and_power_idle_same_year": 0.144,
+   "total_mean_b": 53.1,
+   "total_p50_b": 42.8,
+   "total_p90_b": 99.3,
+   "of_which_cancellation_mean_b": 9.36
   },
   "2030": {
    "chips_by_group_mean_b": {
-    "ig4": 7.02,
-    "oracle": 1.56,
-    "neo": 4.94,
-    "labs": 2.8,
-    "other": 0.45
+    "ig4": 7.13,
+    "oracle": 1.58,
+    "neo": 5.02,
+    "labs": 2.85,
+    "other": 0.46
    },
    "power_by_group_mean_b": {
-    "ig4": 26.71,
-    "oracle": 9.28,
-    "neo": 8.05,
-    "labs": 4.2,
-    "other": 6.2
+    "ig4": 25.98,
+    "oracle": 9.02,
+    "neo": 7.83,
+    "labs": 4.09,
+    "other": 6.03
    },
    "chips_total_p50_b": 0.0,
-   "chips_total_p90_b": 50.2,
-   "power_total_p50_b": 48.6,
-   "power_total_p90_b": 114.1,
-   "p_chips_and_power_idle_same_year": 0.074,
-   "total_mean_b": 71.2,
-   "total_p50_b": 60.1,
-   "total_p90_b": 132.0,
-   "of_which_cancellation_mean_b": 18.67
+   "chips_total_p90_b": 52.1,
+   "power_total_p50_b": 47.4,
+   "power_total_p90_b": 111.3,
+   "p_chips_and_power_idle_same_year": 0.076,
+   "total_mean_b": 70.0,
+   "total_p50_b": 59.0,
+   "total_p90_b": 129.4,
+   "of_which_cancellation_mean_b": 18.23
   }
  },
  "exposures": [
@@ -5217,9 +5217,9 @@
  "checks": {
   "rho_cum_chain": {
    "2027": 0.8658482938811125,
-   "2028": 0.9044106660181209,
-   "2029": 0.9265900149234045,
-   "2030": 0.9342714597271444
+   "2028": 0.9046983734087694,
+   "2029": 0.9286149666750678,
+   "2030": 0.9339771033819482
   },
   "pipeline_2027_2028_gw_p50": 60.6,
   "rent_per_facility_gw_yr_b": [
@@ -5397,45 +5397,45 @@
     },
     "2028": {
      "cum_gap_sim": [
-      -34.3,
-      -10.3,
-      10.1
+      -34.0,
+      -10.1,
+      10.2
      ],
      "cum_gap_model": [
-      -34.2,
-      -10.4,
-      10.0
+      -33.9,
+      -10.2,
+      10.1
      ],
-     "p_idle_power_sim": 0.744,
-     "p_idle_power_model": 0.735
+     "p_idle_power_sim": 0.74,
+     "p_idle_power_model": 0.732
     },
     "2029": {
      "cum_gap_sim": [
-      -64.9,
-      -28.1,
-      4.9
+      -62.4,
+      -26.6,
+      5.6
      ],
      "cum_gap_model": [
-      -64.9,
-      -28.1,
-      4.8
+      -62.4,
+      -26.6,
+      5.5
      ],
-     "p_idle_power_sim": 0.862,
-     "p_idle_power_model": 0.861
+     "p_idle_power_sim": 0.855,
+     "p_idle_power_model": 0.854
     },
     "2030": {
      "cum_gap_sim": [
-      -100.6,
-      -48.3,
-      0.6
+      -96.9,
+      -46.3,
+      1.4
      ],
      "cum_gap_model": [
-      -100.6,
-      -48.3,
-      0.5
+      -96.9,
+      -46.3,
+      1.3
      ],
-     "p_idle_power_sim": 0.897,
-     "p_idle_power_model": 0.898
+     "p_idle_power_sim": 0.893,
+     "p_idle_power_model": 0.894
     }
    },
    "power_at_gov_pace": {
@@ -5521,19 +5521,19 @@
     0.35
    ],
    "2028": [
-    0.696,
-    0.688
+    0.693,
+    0.685
    ],
    "2029": [
-    0.829,
-    0.827
+    0.824,
+    0.822
    ],
    "2030": [
-    0.871,
-    0.872
+    0.868,
+    0.869
    ]
   },
-  "corr_money_factor_vs_idle_power_2028": -0.383,
+  "corr_money_factor_vs_idle_power_2028": -0.382,
   "site_ledger_split": {
    "ig4": {
     "p10_p50_p90": [
@@ -5546,7 +5546,7 @@
    },
    "oracle": {
     "p10_p50_p90": [
-     0.099,
+     0.098,
      0.155,
      0.227
     ],

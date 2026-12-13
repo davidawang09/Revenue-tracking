@@ -408,8 +408,8 @@
       1.2
      ],
      "p_sets_us_additions": {
-      "base": 0.865,
-      "weighted_70_30": 0.842
+      "base": 0.864,
+      "weighted_70_30": 0.841
      },
      "p_below_flow": 0.927
     }
@@ -578,34 +578,34 @@
     "2027": {
      "cap_thousand_fte_p50": 128.9,
      "need_thousand_fte_p10_p50_p90": [
-      44.1,
-      75.9,
-      127.0
+      44.0,
+      75.8,
+      126.8
      ],
      "ratio_p10_p50_p90": [
-      1.01,
+      1.02,
       1.7,
-      2.92
+      2.93
      ],
      "power_on_gw_pool_can_carry_p50": 49.0,
      "flow_p50": 28.8,
-     "p_binds": 0.124
+     "p_binds": 0.123
     },
     "2028": {
      "cap_thousand_fte_p50": 132.9,
      "need_thousand_fte_p10_p50_p90": [
-      54.4,
-      94.5,
-      158.5
+      54.1,
+      93.6,
+      156.6
      ],
      "ratio_p10_p50_p90": [
-      0.84,
-      1.41,
-      2.44
+      0.85,
+      1.42,
+      2.46
      ],
-     "power_on_gw_pool_can_carry_p50": 56.1,
+     "power_on_gw_pool_can_carry_p50": 56.5,
      "flow_p50": 39.8,
-     "p_binds": 0.219
+     "p_binds": 0.212
     }
    }
   }
@@ -748,35 +748,35 @@
     35.9
    ],
    "usable_power_for_ai_p10_p50_p90": [
-    30.9,
-    41.8,
-    55.3
+    30.8,
+    41.6,
+    55.0
    ],
-   "power_over_us_chips_p50": 1.44,
-   "p_chips_bind": 0.925,
+   "power_over_us_chips_p50": 1.43,
+   "p_chips_bind": 0.924,
    "p_chips_bind_weighted": 0.899,
    "energized_p10_p50_p90": [
     24.4,
     31.3,
-    39.5
+    39.4
    ],
    "cum_energized_p10_p50_p90": [
     66.8,
     77.9,
-    89.4
+    89.3
    ],
    "idle_chips_end_p10_p50_p90": [
     0.0,
     0.0,
-    10.0
+    10.1
    ],
    "idle_power_end_p10_p50_p90": [
     0.0,
-    10.4,
-    34.2
+    10.2,
+    33.9
    ],
-   "p_idle_power_end": 0.735,
-   "p_idle_power_end_weighted": 0.688,
+   "p_idle_power_end": 0.732,
+   "p_idle_power_end_weighted": 0.685,
    "gov_pace": {
     "energized_p10_p50_p90": [
      24.1,
@@ -811,8 +811,8 @@
     "purchases, HBM, CoWoS": 0.056
    },
    "2028": {
-    "power": 0.075,
-    "money": 0.865,
+    "power": 0.076,
+    "money": 0.864,
     "substrates": 0.024,
     "logic": 0.036,
     "chip supply 2026 (count)": 0,
@@ -838,7 +838,7 @@
    },
    "2028": {
     "power": 0.101,
-    "money": 0.842,
+    "money": 0.841,
     "substrates": 0.023,
     "logic": 0.034,
     "chip supply 2026 (count)": 0,

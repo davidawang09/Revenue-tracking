@@ -93,14 +93,14 @@
   },
   "2027": {
    "total": [
-    44.1,
-    75.9,
-    127.0
+    44.0,
+    75.8,
+    126.8
    ],
    "campuses": [
-    35.3,
-    65.7,
-    115.9
+    35.2,
+    65.6,
+    115.7
    ],
    "onsite_plants": [
     3.9,
@@ -125,14 +125,14 @@
   },
   "2028": {
    "total": [
-    54.4,
-    94.5,
-    158.5
+    54.1,
+    93.6,
+    156.6
    ],
    "campuses": [
-    41.8,
-    79.3,
-    141.9
+    41.5,
+    78.4,
+    140.0
    ],
    "onsite_plants": [
     5.3,
@@ -140,9 +140,9 @@
     27.2
    ],
    "share_of_pool_pct": [
-    8.3,
-    14.4,
-    24.3
+    8.2,
+    14.3,
+    24.0
    ],
    "pool_thousand": [
     618.0,
@@ -177,13 +177,13 @@
   },
   "2027": {
    "change": [
-    15.5,
-    27.5,
-    47.6
+    15.4,
+    27.4,
+    47.4
    ],
    "pct_change": [
     43.0,
-    59.0,
+    58.0,
     75.0
    ],
    "pool_change": [
@@ -194,14 +194,14 @@
   },
   "2028": {
    "change": [
-    7.2,
-    17.8,
-    35.9
+    6.9,
+    17.0,
+    34.3
    ],
    "pct_change": [
     11.0,
-    25.0,
-    39.0
+    24.0,
+    37.0
    ],
    "pool_change": [
     9.1,
@@ -213,42 +213,42 @@
  "balance": {
   "_note": "Probabilities over the fitted draws. Slip = facility GW of power-on moved out of the year (before recovery); net = power-on change in the year after recovery of last year's slip.",
   "p_bind": {
-   "2027": 0.124,
-   "2028": 0.219,
-   "2027_or_2028": 0.23
+   "2027": 0.123,
+   "2028": 0.212,
+   "2027_or_2028": 0.224
   },
   "slip_gw_if_binds": {
    "2027": [
-    0.81,
+    0.8,
     4.36,
-    10.02
+    10.01
    ],
    "2028": [
-    1.19,
-    6.84,
-    23.16
+    1.14,
+    6.72,
+    23.03
    ]
   },
   "net_power_on_change_gw_mean": {
-   "2027": -0.62,
-   "2028": -1.53,
-   "2029": -1.55
+   "2027": -0.61,
+   "2028": -1.45,
+   "2029": -1.27
   },
   "net_power_on_change_gw_p10": {
-   "2027": -1.58,
-   "2028": -6.2,
-   "2029": -6.05
+   "2027": -1.54,
+   "2028": -5.79,
+   "2029": -4.91
   }
  },
  "gap_model_cases": {
   "_note": "power_mult for gap model v4.3 (2026-2030), draws fitted on 2026. labor_binds: the world where data-center electrician hours pass the max share of the construction-electrician pool in 2027 or 2028 (probability below); power-on cut by the median share lost in those draws, with 2029 recovery. labor_mean: mean over all draws.",
-  "p_binds_2027_or_2028": 0.23,
+  "p_binds_2027_or_2028": 0.224,
   "labor_binds": {
    "power_mult": [
     1.0,
-    0.981,
-    0.876,
-    0.93,
+    0.976,
+    0.881,
+    0.948,
     1.0
    ]
   },
@@ -256,8 +256,8 @@
    "power_mult": [
     1.0,
     0.981,
-    0.967,
-    0.973,
+    0.968,
+    0.977,
     1.0
    ]
   }
@@ -265,42 +265,42 @@
  "sensitivity_p_bind_at_fixed_max_share": {
   "max_share_0.15": {
    "kept_2026": 0.928,
-   "2027": 0.259,
-   "2028": 0.437
+   "2027": 0.258,
+   "2028": 0.428
   },
   "max_share_0.20": {
    "kept_2026": 0.983,
    "2027": 0.108,
-   "2028": 0.223
+   "2028": 0.215
   },
   "max_share_0.25": {
    "kept_2026": 0.996,
-   "2027": 0.044,
-   "2028": 0.106
+   "2027": 0.043,
+   "2028": 0.1
   },
   "max_share_0.30": {
    "kept_2026": 0.999,
    "2027": 0.017,
-   "2028": 0.05
+   "2028": 0.047
   }
  },
  "sensitivity_by_pool_growth": {
   "growth_0_2pct": {
    "share": 0.198,
-   "p_bind_2027_or_2028": 0.257
+   "p_bind_2027_or_2028": 0.25
   },
   "growth_2_3.5pct": {
    "share": 0.469,
-   "p_bind_2027_or_2028": 0.231
+   "p_bind_2027_or_2028": 0.224
   },
   "growth_3.5_7pct": {
    "share": 0.333,
-   "p_bind_2027_or_2028": 0.213
+   "p_bind_2027_or_2028": 0.208
   }
  },
  "sensitivity_by_hours_per_mw": {
-  "top_third": 0.503,
-  "bottom_third": 0.028
+  "top_third": 0.492,
+  "bottom_third": 0.026
  },
  "census_check_2026": {
   "_note": "Cross-check of 2026 FTE from Census dollars: put-in-place $ x electrical share x field-labor share of electrical work / (loaded cost per hour x hours per FTE). Floor, since C30 may miss part of the build.",
@@ -317,15 +317,15 @@
   "p_bind_if_2026_fte_at_most_census_x": {
    "census_x1.0": {
     "kept": 0.314,
-    "p_bind_2027_or_2028": 0.048
+    "p_bind_2027_or_2028": 0.046
    },
    "census_x1.5": {
     "kept": 0.604,
-    "p_bind_2027_or_2028": 0.106
+    "p_bind_2027_or_2028": 0.102
    },
    "census_x2.0": {
     "kept": 0.787,
-    "p_bind_2027_or_2028": 0.154
+    "p_bind_2027_or_2028": 0.149
    }
   }
  },

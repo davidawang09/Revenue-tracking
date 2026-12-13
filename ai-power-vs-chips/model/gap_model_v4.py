@@ -1,4 +1,13 @@
-"""v4.7 (2026-12-12): WS16 re-anchors the on-site line (supply/bridge_to_grid/build_bridge.py, bridge_balance.json).
+"""v4.8 (2026-12-13): WS19 replaces the 2029-2030 grid placeholder (v4.2: 29 / 31 GW p50) with a region-by-region
+build (supply/grid/build_grid.py, block ws19_2029_2030; grid_balance.json gap_model_cases.grid_ws19): PJM from July
+data-center peak increments (2026 load forecast, the CRA independent forecast and utility filings, with the 1-in-10
+headroom limit), ERCOT from the Batch Zero audit (40.7 GW of verified base load not yet energized), MISO from its 2026
+long-term forecast, the Southeast, SPP and the West from utility contract books. 27.6 (19.1-38.5) GW in 2029 and 30.3
+(20.3-43.1) in 2030. 2026-2028 do not change; no random draw changes (the grid triples move only). New cases:
+grid_v4_7 (reproduces v4.7), grid_pjm_lf (PJM at its 2026 load forecast), grid_pjm_1in10 (PJM at the CRA hard
+path) and grid_all_at_plan (every region at its plan). v4.7 results are kept in results/gap_results_v4_7.json;
+out["vs_v4_7"] holds the deltas.
+v4.7 (2026-12-12): WS16 re-anchors the on-site line (supply/bridge_to_grid/build_bridge.py, bridge_balance.json).
 1) ob = on-site nameplate / facility peak load at the site, by technology: (1 + spares) / (hot-day derate x altitude
 derate x part-load margin x (1 - auxiliaries)), weighted by each year's energized mix (WS7 maker deliveries by class,
 lagged, plus heavy-duty frames): 1.39 / 1.40 / 1.44 / 1.45 / 1.45 p50 (2026-2030) vs a flat 1.5 (1.35-1.65) in v4.6,
@@ -171,6 +180,10 @@ V42_GRID = [(17, 15, 19.5), (25, 18, 33), (27, 18, 37), (29, 19, 41), (31, 20, 4
 GOV_MULT = [0.75, 0.70, 0.80, 0.85, 0.85]
 WS11 = json.load(open(os.path.join(HERE, "..", "supply", "grid", "out", "grid_balance.json")))
 WS11_GRID = [tuple(g) for g in WS11["gap_model_cases"]["grid_ws11"]["grid"]]
+# v4.8: 2029-2030 from WS19 (same file; 2026-2028 = WS11)
+WS19_GRID = [tuple(g) for g in WS11["gap_model_cases"]["grid_ws19"]["grid"]]
+WS19_CASES_GRID = {k: [tuple(g) for g in WS11["gap_model_cases"][k]["grid"]]
+                   for k in ("grid_ws19_pjm_at_2026_load_forecast", "grid_ws19_pjm_at_1in10", "grid_ws19_all_regions_at_plan")}
 # v4.4: US share of global AI chips from WS12 (supply/us_share/out/us_share_balance.json). V43_SHARE keeps the v4.3
 # path (an estimate with no direct measure) for the comparison case.
 V43_SHARE = [(0.75, 0.71, 0.79), (0.72, 0.66, 0.77), (0.69, 0.62, 0.75), (0.67, 0.59, 0.74), (0.65, 0.56, 0.73)]
@@ -189,7 +202,7 @@ BASE = dict(
     rho28=CI["rho_chip27_chip28"],
     us_share=WS12_SHARE,           # v4.4: WS12 (Epoch customs anchor + buyer mix); 0.765 / 0.737 / 0.695 / 0.675 / 0.654 p50
     prov=[(1.00, 0.97, 1.00), (0.96, 0.90, 1.00), (0.93, 0.85, 1.00), (0.91, 0.82, 1.00), (0.90, 0.80, 1.00)],
-    grid=WS11_GRID,                # v4.3: WS11 for 2026-2028 (12.0 / 20.3 / 25.2 p50); 2029-2030 as v4.2
+    grid=WS19_GRID,                # v4.8: WS11 for 2026-2028 (12.0 / 20.3 / 25.2 p50); WS19 for 2029-2030 (27.6 / 30.3)
     btm_np=[(3.75, 2.8, 5.0), (12, 7, 18), (21, 12, 32), (26, 14, 40), (30, 15, 46)],
     ai_share=V44_AI_SHARE,         # used only when ai_mode == "share" (v4.4 and the jll_mix case)
     ai_mode="ws13",                # v4.5: AI share = (1 - non-AI base GW / total) / (1 + k), per draw
@@ -452,13 +465,20 @@ scen = {
     "bridge_slow": variant(dc=WS16["bridge_slow"]),
     "most_bridges": variant(dc=WS16["most_bridges"]),
     "ob_frontier_like": variant(ob=[(1.18, 1.12, 1.25)] * 5),
+    # 16) WS19 (supply/grid, 2029-2030 by region): the v4.7 grid (2029-2030 placeholder; reproduces v4.7); PJM at its 2026
+    #     load forecast; PJM at the CRA 1-in-10 (hard) path; every region at its plan (upper bound)
+    "grid_v4_7": variant(grid=WS11_GRID),
+    "grid_pjm_lf": variant(grid=WS19_CASES_GRID["grid_ws19_pjm_at_2026_load_forecast"]),
+    "grid_pjm_1in10": variant(grid=WS19_CASES_GRID["grid_ws19_pjm_at_1in10"]),
+    "grid_all_at_plan": variant(grid=WS19_CASES_GRID["grid_ws19_all_regions_at_plan"]),
 }
 WS13_CASES = ("v4_4_power_side", "ws13_share_only", "ws13_lag_only", "ws13_reuse_only", "jll_mix", "lbnl_cpu_flat",
               "nonai_at_2018_2024_pace", "lag_2m")
 WS16_CASES = ("v4_6_onsite", "all_bridges_move", "bridge_fast", "bridge_slow", "most_bridges", "ob_frontier_like")
+WS19_CASES = ("grid_v4_7", "grid_pjm_lf", "grid_pjm_1in10", "grid_all_at_plan")
 for name, p in scen.items():
     rows = summarize(simulate(p))
-    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") or name in WS16_CASES else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ()) + (("dc", "ob") if name in WS16_CASES else ())
+    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") or name in WS16_CASES else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ()) + (("dc", "ob") if name in WS16_CASES else ()) + (("grid", "total_on", "idle_chips_end") if name in WS19_CASES else ())
     out["scenarios"][name] = [{k: r[k] for k in keys} for r in rows]
 
 # point checks against published numbers (deterministic, at model medians)
@@ -518,6 +538,24 @@ out["checks"]["ws15_f_global_p50"] = [x[0] for x in WS15["fac_ws15"]["f_global"]
 out["checks"]["ws16_ob_p50"] = [x[0] for x in WS16["ws16"]["ob"]]
 out["checks"]["ws16_base_dc_p50"] = [x[0] for x in WS16["ws16"]["base_dc"]]
 out["checks"]["ws16_rho_dc_grid"] = RHO_DC
+out["checks"]["ws19_grid_p50"] = [g[0] for g in WS19_GRID]
+v47_path = os.path.join(HERE, "results", "gap_results_v4_7.json")
+if os.path.exists(v47_path):
+    v47 = json.load(open(v47_path))
+    out["vs_v4_7"] = [{"year": a["year"], "grid_p50": [b7["grid"][1], a["grid"][1]],
+                       "grid_p10_p90": [[b7["grid"][0], b7["grid"][2]], [a["grid"][0], a["grid"][2]]],
+                       "power_ai_p50": [b7["power_ai"][1], a["power_ai"][1]],
+                       "gap_p50": [b7["gap"][1], a["gap"][1]], "gap_p10_p90": [[b7["gap"][0], b7["gap"][2]], [a["gap"][0], a["gap"][2]]],
+                       "cum_gap_p50": [b7["cum_gap"][1], a["cum_gap"][1]], "p_chips_bind": [b7["p_chips_bind"], a["p_chips_bind"]],
+                       "energized_p50": [b7["energized"][1], a["energized"][1]],
+                       "idle_chips_end_p50": [b7["idle_chips_end"][1], a["idle_chips_end"][1]],
+                       "idle_power_end_p50": [b7["idle_power_end"][1], a["idle_power_end"][1]],
+                       "idle_power_end_p90": [b7["idle_power_end"][2], a["idle_power_end"][2]],
+                       "p_idle_power_end": [b7["p_idle_power_end"], a["p_idle_power_end"]]}
+                      for a, b7 in zip(out["base"], v47["base"])]
+    out["weighted_v4_7"] = v47.get("weighted")
+    out["idle_power_end_weighted_v4_7"] = v47.get("idle_power_end_weighted")
+    out["who_binds_v4_7"] = v47.get("who_binds", {}).get("weighted")
 v46_path = os.path.join(HERE, "results", "gap_results_v4_6.json")
 if os.path.exists(v46_path):
     v46 = json.load(open(v46_path))
@@ -624,6 +662,13 @@ if "vs_v4_1" in out:
     print("v4.1 -> now:", "weighted", out["weighted_v4_1"], "->", out["weighted"])
     for r in out["vs_v4_1"]:
         print(" ", r)
+if "vs_v4_7" in out:
+    print("v4.7 -> v4.8:", "weighted", out["weighted_v4_7"], "->", out["weighted"])
+    for r in out["vs_v4_7"]:
+        print(" ", r)
+    print("idle power end weighted v4.7 -> v4.8:", out["idle_power_end_weighted_v4_7"], "->", out["idle_power_end_weighted"])
+    for n in WS19_CASES:
+        print(f"  {n:<18}", [(r["year"], r["grid"][1], r["gap"][1], r["p_chips_bind"], r["cum_gap"][1], r["idle_power_end"]) for r in out["scenarios"][n][3:]])
 if "vs_v4_6" in out:
     print("v4.6 -> v4.7:", "weighted", out["weighted_v4_6"], "->", out["weighted"])
     for r in out["vs_v4_6"]:

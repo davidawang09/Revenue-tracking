@@ -352,5 +352,187 @@
     0.8,
     0.85,
     0.85
-  ]
+  ],
+  "ws19_2029_2030": {
+    "_about": "WS19 (2026-12-13): grid-connected data-center facility GW that starts to run in 2029 and 2030, by region, same basis as WS11 (IT x 1.2). (p10, p50, p90). Drawn after every WS11 draw, so 2026-2028 do not change. Labels: [F] fact from the cited source, [F2] fact from a secondary report, [E] our estimate, [I] inference.",
+    "pjm": {
+      "inc_2030_mw": [
+        3500,
+        6000,
+        9500
+      ],
+      "_inc_2030": "[F] PJM 2026 load forecast: data-center July peak +11,444 MW in 2030 (27,371 to 38,815 MW). [F] CRA independent PJM forecast (Load Analysis Subcommittee, 2026-11-02; read off the chart, about +/-1 GW): soft supply constraint ~25 to ~31.5 GW (+6.5), probability-adjusted utility submissions ~27 to ~33.5 (+6.5), hard 1-in-10 constraint ~15.8 to ~20 (+4.2, of which ~1 GW islanded on-site). [F] The 2028/29 capacity auction procured 6,831 MW UCAP less than the reliability requirement, with 525 MW of new and uprated generation; PJM proposes (IRAS) to drop new large loads that do not bring their own capacity from the 2029/30 demand curve. [E] +6.0 GW p50: utilities keep connecting signed loads (on curtailable terms where capacity is short), at about the CRA soft pace less a little for the headroom limit.",
+      "inc_2031_mw": [
+        4000,
+        7000,
+        10500
+      ],
+      "_inc_2031": "[F] PJM 2026 load forecast +7,833 MW in 2031 (to 46,648); 2025 load forecast +8,310. [F] CRA: soft +8 (31.5 to 39.5), probability-adjusted +7.5, hard +10.5 as new generation arrives (Reliability Resource Initiative projects, four expedited projects with 2.6 GW ICAP in 2029, Homer City late 2029). [E] +7.0 GW p50."
+    },
+    "regions": {
+      "ERCOT": {
+        "2029": [
+          3.0,
+          5.5,
+          8.5
+        ],
+        "2030": [
+          3.0,
+          6.0,
+          9.5
+        ],
+        "basis": "[F] Batch Zero audit (2026-12-10): 40.7 GW of base load (loads of 75 MW and more) not yet energized passes verification (pathways c 6.6, d 3.1, e 31.2 less 7.6 that failed, f 6.2, g 1.2 GW), behind 24.5 GW already energized (15.5 GW of it energized between March 2022 and July 2026, ~3.6 GW a year); 107.3 GW of studied load (3.6 GW failed). [F] Queue (April 2026): 445.8 GW by 2033, 22 GW with requirements met. [F] ERCOT proposes a 22% summer reference reserve margin (13.75% now). [E] Data centers are 70-75% of base load, ~29 GW; WS11 takes 8.6 GW of it in 2027-2028; the rest arrives at 75-85% over 2029-2031, 5.5-6 GW a year; studied load is upside from 2030."
+      },
+      "MISO": {
+        "2029": [
+          2.5,
+          4.5,
+          7.5
+        ],
+        "2030": [
+          2.5,
+          5.0,
+          8.5
+        ],
+        "basis": "[F] MISO 2026 long-term load forecast (April 2026), current trajectory: ~20 GW of data-center demand by 2030, growth above 90% a year to 2030, then ~6%; it expected 8-14 GW in 2026-2027. [F2] Modo: 1.2 GW at the 2026 peak, 12.7 GW (base) or 20.5 GW (current path) by 2030. [F2] Entergy: 7-12 GW data-center pipeline, ~3.5 GW signed in 2025, 23 GW of gas plants in its queue. [E] MISO's path less WS11's 2027-2028 (7.0 GW) leaves ~6.5 GW of peak a year for 2029-2030; MISO's near-term path ran far above the meters, so we take about 60-65%."
+      },
+      "SERC": {
+        "2029": [
+          2.3,
+          4.0,
+          6.5
+        ],
+        "2030": [
+          2.3,
+          4.3,
+          7.0
+        ],
+        "basis": "[F2] Southern Q3 2026: 21 GW of signed large-load contracts plus 7 GW in late stage (Georgia Power ~14.5 GW of it); sales +8% a year through 2029, Georgia Power +12%; data-center usage +52% year to date. [F2] Georgia Power: 16.1 GW committed, 10.6 GW broken ground. [F2] Duke Q3 2026: 7.8 GW of signed service agreements, 15.4 GW pipeline, 5.2 GW under construction for H2 2027-2028. [E] Georgia ~1.8-2.2 GW a year, Duke ~1.5, TVA and others ~1 GW."
+      },
+      "SPP": {
+        "2029": [
+          1.0,
+          2.0,
+          3.5
+        ],
+        "2030": [
+          1.0,
+          2.2,
+          4.0
+        ],
+        "basis": "[F] FERC approved SPP's high-impact large load pathways (January 2026): loads that bring generation (HILLGA) or accept curtailment (CHILL) connect fast. [F2] Modo: +5.1 GW of data-center demand at the SPP peak by 2030 (8 of 46 GW not yet operating gets built); SPP's expedited study fast-tracks 9.4 GW of gas; Missouri HILL requests 2.6 GW (August 2026); Evergy ~2.6 GW signed. [E] ~2 GW a year."
+      },
+      "WECC": {
+        "2029": [
+          1.6,
+          3.0,
+          4.8
+        ],
+        "2030": [
+          1.6,
+          3.2,
+          5.2
+        ],
+        "basis": "[F2] APS: 4.7 GW of committed large load over the next decade (two-thirds data centers), 10-19 GW queue; SRP serves ~7 GW of large loads; APS and SRP reserve margins near 10% at the 2026 peaks (KJZZ, 2026-10-26). [E] Arizona, Nevada, Oregon, Utah, Idaho and Colorado ~3 GW a year; off-grid sites in New Mexico and Wyoming stay in the on-site line."
+      },
+      "NY/NE": {
+        "2029": [
+          0.08,
+          0.3,
+          0.8
+        ],
+        "2030": [
+          0.08,
+          0.35,
+          0.9
+        ],
+        "basis": "[F] New York has a statewide moratorium on new large hyperscale data centers (EO 62; CRA, 2026-11-02). [E] Small."
+      }
+    },
+    "cases": {
+      "pjm_at_2026_load_forecast": {
+        "pjm_inc_mw": {
+          "2029": 6081,
+          "2030": 11444,
+          "2031": 7833
+        },
+        "basis": "[F] PJM 2026 load forecast increments, no haircut; spread as in the base"
+      },
+      "pjm_at_1in10": {
+        "pjm_inc_mw": {
+          "2029": 2200,
+          "2030": 3800,
+          "2031": 9500
+        },
+        "basis": "[F] CRA hard (1-in-10) path less ~1 GW of islanded on-site load (read off the chart); spread as in the base"
+      },
+      "all_regions_at_plan": {
+        "pjm_inc_mw": {
+          "2029": 6081,
+          "2030": 11444,
+          "2031": 7833
+        },
+        "regions_at": "p90",
+        "basis": "[E] Upper bound: PJM at its 2026 load forecast and every other region at its p90 (plans on time)"
+      }
+    },
+    "cross_checks": {
+      "cra_pjm_dc_peak_gw": {
+        "_note": "[F] Read off the CRA chart (LAS 2026-11-02, slide 13), +/-1 GW",
+        "soft": {
+          "2028": 18.5,
+          "2029": 25.0,
+          "2030": 31.5,
+          "2031": 39.5
+        },
+        "probability_adjusted": {
+          "2028": 22.0,
+          "2029": 27.0,
+          "2030": 33.5,
+          "2031": 41.0
+        },
+        "hard_1in10": {
+          "2028": 13.2,
+          "2029": 15.8,
+          "2030": 20.0,
+          "2031": 30.5
+        },
+        "shortfall_2030_gw": 11.5
+      },
+      "pjm_bra": {
+        "2028_29_short_mw_ucap": 6831.3,
+        "2028_29_new_and_uprate_mw_ucap": 524.7,
+        "2027_28_short_mw_ucap": 6516,
+        "2029_30_forecast_peak_mw": 171916,
+        "2029_30_peak_increase_mw": 5963,
+        "2029_30_reliability_requirement_mw": 158712,
+        "2029_30_cap_usd_mw_day": 337.83,
+        "_note": "[F] PJM 2028/29 BRA results report; 2029/30 planning parameters (2026-09-03); the 2029/30 auction opened 2026-12-09"
+      },
+      "miso_2030_dc_gw": [
+        20,
+        "[F] MISO 2026 LTLF, current trajectory"
+      ],
+      "ercot_queue_2033_gw": [
+        445.8,
+        "[F] ERCOT Monthly, April 2026"
+      ],
+      "nerc_pjm": [
+        "PJM's anticipated reserve margin falls below the reference level from 2029",
+        "[F2] NERC 2025 LTRA via Utility Dive"
+      ],
+      "aep_contracted_2031_gw": [
+        84,
+        "[F2] AEP Q3 2026: incremental contracted load 84 GW by 2031 (ESAs or letters of agreement; PJM, SPP and ERCOT; ~88% data centers and crypto)"
+      ],
+      "dominion_contract_stages_gw": [
+        {
+          "esa": 12.2,
+          "cloa": 9.8,
+          "engineering": 32.8
+        },
+        "[F2] Dominion Q3 2026 (Baxtel, DCD); Dominion expects contracts to become ~35% of demand by 2046 (PJM filing)"
+      ]
+    }
+  }
 }
