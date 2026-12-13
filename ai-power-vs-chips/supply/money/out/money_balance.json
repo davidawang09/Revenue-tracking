@@ -784,5 +784,1044 @@
   ],
   "rho_2027_2028": 0.662,
   "note": "copy into the 'money' block of model/inputs/chip_inputs_v4.json (p10, p50, p90; rho = Gaussian-copula correlation from the Spearman rank correlation)"
+ },
+ "ws21_2029_2030": {
+  "basis": {
+   "draws": 50000,
+   "seed": 20261221,
+   "method": "per draw: 2028 WS4c values x buyer growth (IG four: OCF growth x capex/OCF change); AI-IT share, mix and price per GW move on; money growth = buyer GW (raw) y / y-1; levels = k x buyer GW (WS4c calibration)",
+   "unit": "global facility GW of new accelerators; $B nominal"
+  },
+  "growth_p10_p50_p90": {
+   "2029": [
+    0.947,
+    1.086,
+    1.228
+   ],
+   "2030": [
+    0.956,
+    1.086,
+    1.224
+   ]
+  },
+  "growth_for_gap_model_p50_p10_p90": {
+   "2029": [
+    1.086,
+    0.947,
+    1.228
+   ],
+   "2030": [
+    1.086,
+    0.956,
+    1.224
+   ]
+  },
+  "spearman_growth_2029_2030": 0.571,
+  "spearman_money28_growth29": -0.018,
+  "money_gw_p10_p50_p90": {
+   "2028": [
+    37.8,
+    46.3,
+    55.7
+   ],
+   "2029": [
+    39.6,
+    50.0,
+    62.6
+   ],
+   "2030": [
+    40.2,
+    54.1,
+    72.4
+   ]
+  },
+  "p_money_below_2028": {
+   "2029": 0.218,
+   "2030": 0.186
+  },
+  "money_gw_by_platform": {
+   "2029": {
+    "nvidia": [
+     17.1,
+     22.1,
+     28.4
+    ],
+    "custom": [
+     18.7,
+     23.9,
+     30.3
+    ],
+    "amd": [
+     2.8,
+     3.8,
+     5.1
+    ]
+   },
+   "2030": {
+    "nvidia": [
+     15.8,
+     21.7,
+     29.8
+    ],
+    "custom": [
+     20.5,
+     27.9,
+     37.9
+    ],
+    "amd": [
+     2.9,
+     4.2,
+     6.1
+    ]
+   }
+  },
+  "money_gw_by_buyer_p50": {
+   "2029": {
+    "Alphabet": 9.93,
+    "Amazon": 7.29,
+    "Microsoft": 4.91,
+    "Meta": 5.18,
+    "Oracle": 2.17,
+    "Neoclouds": 4.37,
+    "SpaceX/xAI": 3.25,
+    "Anthropic (direct)": 5.95,
+    "OpenAI (direct)": 2.22,
+    "Sovereign, enterprise, other": 3.76,
+    "China (US chips)": 0.3
+   },
+   "2030": {
+    "Alphabet": 10.8,
+    "Amazon": 8.05,
+    "Microsoft": 5.25,
+    "Meta": 5.47,
+    "Oracle": 2.11,
+    "Neoclouds": 4.54,
+    "SpaceX/xAI": 3.27,
+    "Anthropic (direct)": 6.64,
+    "OpenAI (direct)": 2.29,
+    "Sovereign, enterprise, other": 4.22,
+    "China (US chips)": 0.29
+   }
+  },
+  "funding_split_of_gw": {
+   "2029": {
+    "IG four (cash flow first)": 0.549,
+    "Oracle (BBB-)": 0.043,
+    "Neoclouds and SpaceX/xAI (levered)": 0.155,
+    "OpenAI and Anthropic direct (equity-funded)": 0.166,
+    "Sovereign, enterprise, other, China": 0.082
+   },
+   "2030": {
+    "IG four (cash flow first)": 0.552,
+    "Oracle (BBB-)": 0.039,
+    "Neoclouds and SpaceX/xAI (levered)": 0.148,
+    "OpenAI and Anthropic direct (equity-funded)": 0.169,
+    "Sovereign, enterprise, other, China": 0.084
+   }
+  },
+  "lab_weighted_share_of_gw": {
+   "2029": 0.172,
+   "2030": 0.172
+  },
+  "capex_by_buyer_p50_b": {
+   "2029": {
+    "Alphabet": 350.2,
+    "Amazon": 336.0,
+    "Microsoft": 274.4,
+    "Meta": 212.7,
+    "Oracle": 91.5,
+    "Neoclouds": 167.6,
+    "SpaceX/xAI": 163.0,
+    "Anthropic (direct)": 92.7,
+    "OpenAI (direct)": 49.3,
+    "Sovereign, enterprise, other": 177.6,
+    "China (US chips)": 10.7
+   },
+   "2030": {
+    "Alphabet": 372.1,
+    "Amazon": 357.2,
+    "Microsoft": 285.7,
+    "Meta": 216.5,
+    "Oracle": 87.7,
+    "Neoclouds": 170.9,
+    "SpaceX/xAI": 161.7,
+    "Anthropic (direct)": 104.2,
+    "OpenAI (direct)": 49.7,
+    "Sovereign, enterprise, other": 196.8,
+    "China (US chips)": 10.7
+   }
+  },
+  "capex_all_buyers_b_p10_p50_p90": {
+   "2028": [
+    1566.0,
+    1853.0,
+    2151.0
+   ],
+   "2029": [
+    1588.0,
+    1941.0,
+    2356.0
+   ],
+   "2030": [
+    1564.0,
+    2047.0,
+    2671.0
+   ]
+  },
+  "ai_it_share_p50": {
+   "2029": {
+    "Alphabet": 0.502,
+    "Amazon": 0.452,
+    "Microsoft": 0.492,
+    "Meta": 0.542,
+    "Oracle": 0.662,
+    "Neoclouds": 0.792,
+    "SpaceX/xAI": 0.635,
+    "Anthropic (direct)": 0.906,
+    "OpenAI (direct)": 0.812,
+    "Sovereign, enterprise, other": 0.645,
+    "China (US chips)": 0.912
+   },
+   "2030": {
+    "Alphabet": 0.514,
+    "Amazon": 0.463,
+    "Microsoft": 0.503,
+    "Meta": 0.554,
+    "Oracle": 0.674,
+    "Neoclouds": 0.804,
+    "SpaceX/xAI": 0.647,
+    "Anthropic (direct)": 0.917,
+    "OpenAI (direct)": 0.823,
+    "Sovereign, enterprise, other": 0.656,
+    "China (US chips)": 0.924
+   }
+  },
+  "ai_it_spend_calibrated_b_p10_p50_p90": {
+   "2028": [
+    925.0,
+    1136.0,
+    1371.0
+   ],
+   "2029": [
+    965.0,
+    1219.0,
+    1532.0
+   ],
+   "2030": [
+    972.0,
+    1311.0,
+    1762.0
+   ]
+  },
+  "price_per_facility_gw_b": {
+   "nvidia_2029": [
+    31.3,
+    35.1,
+    39.4
+   ],
+   "nvidia_2030": [
+    31.1,
+    36.3,
+    42.0
+   ],
+   "custom_2029": [
+    13.7,
+    15.2,
+    16.7
+   ],
+   "custom_2030": [
+    13.5,
+    15.5,
+    17.6
+   ],
+   "amd_2029": [
+    18.7,
+    20.9,
+    23.1
+   ],
+   "amd_2030": [
+    18.6,
+    21.5,
+    24.6
+   ]
+  },
+  "blended_price_per_gw_b": {
+   "2029": [
+    22.5,
+    24.4,
+    26.5
+   ],
+   "2030": [
+    21.5,
+    24.3,
+    27.2
+   ]
+  },
+  "nvidia_revenue_funded_b_p10_p50_p90": {
+   "2028": [
+    483.0,
+    601.0,
+    732.0
+   ],
+   "2029": [
+    475.0,
+    606.0,
+    767.0
+   ],
+   "2030": [
+    451.0,
+    613.0,
+    833.0
+   ]
+  },
+  "big5": {
+   "capex_2028_b_p10_p50_p90": [
+    1095.0,
+    1223.0,
+    1342.0
+   ],
+   "capex_b_p10_p50_p90": {
+    "2029": [
+     1094.0,
+     1266.0,
+     1453.0
+    ],
+    "2030": [
+     1075.0,
+     1326.0,
+     1624.0
+    ]
+   },
+   "ocf_b_p10_p50_p90": {
+    "2028": [
+     995.0,
+     1050.0,
+     1105.0
+    ],
+    "2029": [
+     1112.0,
+     1193.0,
+     1277.0
+    ],
+    "2030": [
+     1216.0,
+     1338.0,
+     1472.0
+    ]
+   },
+   "funding_gap_b_p10_p50_p90": {
+    "2028": [
+     35.0,
+     172.0,
+     302.0
+    ],
+    "2029": [
+     -88.0,
+     74.0,
+     247.0
+    ],
+    "2030": [
+     -222.0,
+     -13.0,
+     233.0
+    ]
+   },
+   "p_capex_above_ocf": {
+    "2029": 0.716,
+    "2030": 0.472
+   },
+   "note": "capex minus operating cash flow, before dividends and buybacks; Oracle's OCF follows the IG growth draw"
+  },
+  "capacity_check": {
+   "capacity_gw_p10_p50_p90": {
+    "2029": [
+     60.5,
+     69.4,
+     79.1
+    ],
+    "2030": [
+     69.7,
+     80.8,
+     93.2
+    ]
+   },
+   "p_money_above_capacity": {
+    "2029": 0.055,
+    "2030": 0.056
+   }
+  },
+  "outside_view_checks": {
+   "ai_it_spend_growth_p10_p50_p90": {
+    "2029": [
+     0.941,
+     1.082,
+     1.22
+    ],
+    "2030": [
+     0.948,
+     1.079,
+     1.215
+    ]
+   },
+   "sa_nov13_accelerator_capex_growth": {
+    "2029": 1.05,
+    "2030": 1.16
+   },
+   "p_spend_growth_below_sa": {
+    "2029": 0.387,
+    "2030": 0.776
+   },
+   "big5_capex_growth_p10_p50_p90": {
+    "2029": [
+     0.937,
+     1.04,
+     1.147
+    ],
+    "2030": [
+     0.943,
+     1.049,
+     1.158
+    ]
+   },
+   "vanguard_consensus_hyperscaler_growth": {
+    "2029": 0.917,
+    "2030": 1.091
+   },
+   "nvidia_funded_revenue_growth_p10_p50_p90": {
+    "2029": [
+     0.883,
+     1.017,
+     1.148
+    ],
+    "2030": [
+     0.891,
+     1.018,
+     1.149
+    ]
+   },
+   "nvidia_street_fy2030_over_fy2029": 1.157,
+   "nvidia_funded_2029_vs_street_fy2030_b": [
+    606.0,
+    1089
+   ],
+   "huang_3_4t_vs_all_buyer_capex_2030_b": [
+    3000,
+    4000,
+    2047.0
+   ]
+  },
+  "waterfall_2028_2030_means": [
+   {
+    "step": "2028 money ceiling (mean)",
+    "gw": 46.6
+   },
+   {
+    "step": "Capex growth 2028 -> 2030",
+    "delta_gw": 6.9
+   },
+   {
+    "step": "Change in AI-IT share of capex",
+    "delta_gw": 2.1
+   },
+   {
+    "step": "Shift to custom chips and AMD",
+    "delta_gw": 2.9
+   },
+   {
+    "step": "Price per GW (new generations less memory deflation)",
+    "delta_gw": -3.1
+   },
+   {
+    "step": "2030 money (mean)",
+    "gw": 55.4
+   }
+  ],
+  "tornado_money_2030_p50": {
+   "base_p50": 54.1,
+   "rows": [
+    {
+     "input": "Lab revenue factor (p10 / p90)",
+     "money_2030_at_low": 46.1,
+     "money_2030_at_high": 63.3,
+     "swing_gw": 17.2,
+     "growth_2029_low_high": [
+      0.997,
+      1.174
+     ]
+    },
+    {
+     "input": "Price per GW (p90 / p10 multipliers)",
+     "money_2030_at_low": 46.4,
+     "money_2030_at_high": 63.6,
+     "swing_gw": 17.1,
+     "growth_2029_low_high": [
+      1.005,
+      1.18
+     ]
+    },
+    {
+     "input": "AI capex cycle factor (p10 / p90)",
+     "money_2030_at_low": 49.0,
+     "money_2030_at_high": 59.2,
+     "swing_gw": 10.1,
+     "growth_2029_low_high": [
+      1.033,
+      1.135
+     ]
+    },
+    {
+     "input": "Credit factor (p10 / p90)",
+     "money_2030_at_low": 49.5,
+     "money_2030_at_high": 59.0,
+     "swing_gw": 9.5,
+     "growth_2029_low_high": [
+      1.036,
+      1.135
+     ]
+    },
+    {
+     "input": "Memory price factor (high / low)",
+     "money_2030_at_low": 49.8,
+     "money_2030_at_high": 58.7,
+     "swing_gw": 8.9,
+     "growth_2029_low_high": [
+      1.042,
+      1.134
+     ]
+    },
+    {
+     "input": "IG operating-cash-flow growth (p10 / p90)",
+     "money_2030_at_low": 51.3,
+     "money_2030_at_high": 57.0,
+     "swing_gw": 5.7,
+     "growth_2029_low_high": [
+      1.057,
+      1.115
+     ]
+    },
+    {
+     "input": "AI-IT share drift (p10 / p90)",
+     "money_2030_at_low": 51.3,
+     "money_2030_at_high": 56.8,
+     "swing_gw": 5.4,
+     "growth_2029_low_high": [
+      1.058,
+      1.114
+     ]
+    },
+    {
+     "input": "Custom and AMD shift (p10 / p90)",
+     "money_2030_at_low": 52.2,
+     "money_2030_at_high": 56.0,
+     "swing_gw": 3.9,
+     "growth_2029_low_high": [
+      1.066,
+      1.106
+     ]
+    }
+   ]
+  },
+  "cases": {
+   "base": {
+    "growth_2029": [
+     1.086,
+     0.947,
+     1.228
+    ],
+    "growth_2030": [
+     1.086,
+     0.956,
+     1.224
+    ],
+    "money_gw_2029_p10_p50_p90": [
+     39.6,
+     50.0,
+     62.6
+    ],
+    "money_gw_2030_p10_p50_p90": [
+     40.2,
+     54.1,
+     72.4
+    ],
+    "ai_it_spend_2030_calibrated_b_p50": 1311.0,
+    "capex_all_buyers_2030_b_p10_p50_p90": [
+     1564.0,
+     2047.0,
+     2671.0
+    ],
+    "nvidia_revenue_funded_2030_b_p50": 613.0,
+    "p_money_2030_below_2028": 0.186
+   },
+   "capex_plateau": {
+    "growth_2029": [
+     1.015,
+     0.944,
+     1.097
+    ],
+    "growth_2030": [
+     1.02,
+     0.952,
+     1.1
+    ],
+    "money_gw_2029_p10_p50_p90": [
+     38.1,
+     47.1,
+     57.2
+    ],
+    "money_gw_2030_p10_p50_p90": [
+     38.3,
+     48.0,
+     59.5
+    ],
+    "ai_it_spend_2030_calibrated_b_p50": 1183.0,
+    "capex_all_buyers_2030_b_p10_p50_p90": [
+     1572.0,
+     1853.0,
+     2145.0
+    ],
+    "nvidia_revenue_funded_2030_b_p50": 567.0,
+    "p_money_2030_below_2028": 0.351
+   },
+   "consensus_path": {
+    "growth_2029": [
+     1.011,
+     0.913,
+     1.115
+    ],
+    "growth_2030": [
+     1.111,
+     1.015,
+     1.219
+    ],
+    "money_gw_2029_p10_p50_p90": [
+     37.3,
+     46.6,
+     57.8
+    ],
+    "money_gw_2030_p10_p50_p90": [
+     40.3,
+     51.6,
+     66.7
+    ],
+    "ai_it_spend_2030_calibrated_b_p50": 1258.0,
+    "capex_all_buyers_2030_b_p10_p50_p90": [
+     1601.0,
+     1942.0,
+     2387.0
+    ],
+    "nvidia_revenue_funded_2030_b_p50": 595.0,
+    "p_money_2030_below_2028": 0.188
+   },
+   "sa_nov13_spend": {
+    "growth_2029": [
+     1.053,
+     0.989,
+     1.129
+    ],
+    "growth_2030": [
+     1.165,
+     1.097,
+     1.246
+    ],
+    "money_gw_2029_p10_p50_p90": [
+     39.5,
+     48.9,
+     59.5
+    ],
+    "money_gw_2030_p10_p50_p90": [
+     45.4,
+     57.0,
+     70.5
+    ],
+    "ai_it_spend_2030_calibrated_b_p50": 1384.0,
+    "capex_all_buyers_2030_b_p10_p50_p90": [
+     1564.0,
+     2047.0,
+     2671.0
+    ],
+    "nvidia_revenue_funded_2030_b_p50": 648.0,
+    "p_money_2030_below_2028": 0.002
+   },
+   "lab_miss": {
+    "growth_2029": [
+     0.997,
+     0.895,
+     1.107
+    ],
+    "growth_2030": [
+     1.006,
+     0.91,
+     1.11
+    ],
+    "money_gw_2029_p10_p50_p90": [
+     37.1,
+     46.0,
+     56.6
+    ],
+    "money_gw_2030_p10_p50_p90": [
+     36.0,
+     46.1,
+     59.2
+    ],
+    "ai_it_spend_2030_calibrated_b_p50": 1127.0,
+    "capex_all_buyers_2030_b_p10_p50_p90": [
+     1420.0,
+     1794.0,
+     2274.0
+    ],
+    "nvidia_revenue_funded_2030_b_p50": 537.0,
+    "p_money_2030_below_2028": 0.492
+   },
+   "credit_tight": {
+    "growth_2029": [
+     1.036,
+     0.91,
+     1.17
+    ],
+    "growth_2030": [
+     1.04,
+     0.924,
+     1.169
+    ],
+    "money_gw_2029_p10_p50_p90": [
+     38.0,
+     47.8,
+     59.5
+    ],
+    "money_gw_2030_p10_p50_p90": [
+     37.5,
+     49.5,
+     65.6
+    ],
+    "ai_it_spend_2030_calibrated_b_p50": 1192.0,
+    "capex_all_buyers_2030_b_p10_p50_p90": [
+     1460.0,
+     1884.0,
+     2436.0
+    ],
+    "nvidia_revenue_funded_2030_b_p50": 551.0,
+    "p_money_2030_below_2028": 0.331
+   },
+   "lab_miss_credit_tight": {
+    "growth_2029": [
+     0.949,
+     0.863,
+     1.044
+    ],
+    "growth_2030": [
+     0.967,
+     0.884,
+     1.058
+    ],
+    "money_gw_2029_p10_p50_p90": [
+     35.7,
+     43.9,
+     53.5
+    ],
+    "money_gw_2030_p10_p50_p90": [
+     33.6,
+     42.3,
+     53.2
+    ],
+    "ai_it_spend_2030_calibrated_b_p50": 1025.0,
+    "capex_all_buyers_2030_b_p10_p50_p90": [
+     1333.0,
+     1653.0,
+     2057.0
+    ],
+    "nvidia_revenue_funded_2030_b_p50": 483.0,
+    "p_money_2030_below_2028": 0.761
+   },
+   "lab_beat": {
+    "growth_2029": [
+     1.174,
+     1.064,
+     1.284
+    ],
+    "growth_2030": [
+     1.173,
+     1.066,
+     1.281
+    ],
+    "money_gw_2029_p10_p50_p90": [
+     43.4,
+     54.2,
+     66.9
+    ],
+    "money_gw_2030_p10_p50_p90": [
+     49.0,
+     63.3,
+     81.3
+    ],
+    "ai_it_spend_2030_calibrated_b_p50": 1524.0,
+    "capex_all_buyers_2030_b_p10_p50_p90": [
+     1839.0,
+     2336.0,
+     2938.0
+    ],
+    "nvidia_revenue_funded_2030_b_p50": 701.0,
+    "p_money_2030_below_2028": 0.008
+   },
+   "price_flat": {
+    "growth_2029": [
+     1.12,
+     0.975,
+     1.265
+    ],
+    "growth_2030": [
+     1.112,
+     0.977,
+     1.253
+    ],
+    "money_gw_2029_p10_p50_p90": [
+     40.8,
+     51.5,
+     64.6
+    ],
+    "money_gw_2030_p10_p50_p90": [
+     42.2,
+     57.1,
+     76.6
+    ],
+    "ai_it_spend_2030_calibrated_b_p50": 1311.0,
+    "capex_all_buyers_2030_b_p10_p50_p90": [
+     1564.0,
+     2047.0,
+     2671.0
+    ],
+    "nvidia_revenue_funded_2030_b_p50": 613.0,
+    "p_money_2030_below_2028": 0.124
+   },
+   "price_high": {
+    "growth_2029": [
+     1.005,
+     0.874,
+     1.135
+    ],
+    "growth_2030": [
+     1.009,
+     0.886,
+     1.137
+    ],
+    "money_gw_2029_p10_p50_p90": [
+     36.6,
+     46.2,
+     58.0
+    ],
+    "money_gw_2030_p10_p50_p90": [
+     34.3,
+     46.4,
+     62.3
+    ],
+    "ai_it_spend_2030_calibrated_b_p50": 1311.0,
+    "capex_all_buyers_2030_b_p10_p50_p90": [
+     1564.0,
+     2047.0,
+     2671.0
+    ],
+    "nvidia_revenue_funded_2030_b_p50": 613.0,
+    "p_money_2030_below_2028": 0.473
+   },
+   "top_of_ranges": {
+    "growth_2029": [
+     1.296,
+     1.205,
+     1.401
+    ],
+    "growth_2030": [
+     1.287,
+     1.201,
+     1.387
+    ],
+    "money_gw_2029_p10_p50_p90": [
+     48.4,
+     60.1,
+     73.5
+    ],
+    "money_gw_2030_p10_p50_p90": [
+     61.1,
+     77.4,
+     96.9
+    ],
+    "ai_it_spend_2030_calibrated_b_p50": 1879.0,
+    "capex_all_buyers_2030_b_p10_p50_p90": [
+     2416.0,
+     2881.0,
+     3369.0
+    ],
+    "nvidia_revenue_funded_2030_b_p50": 878.0,
+    "p_money_2030_below_2028": 0.0
+   }
+  },
+  "gap_model_cases": {
+   "ws21": {
+    "growth": {
+     "2029": [
+      1.086,
+      0.947,
+      1.228
+     ],
+     "2030": [
+      1.086,
+      0.956,
+      1.224
+     ]
+    }
+   },
+   "chips_flat_1_08": {
+    "growth": {
+     "2029": [
+      1.08,
+      0.9,
+      1.28
+     ],
+     "2030": [
+      1.08,
+      0.9,
+      1.28
+     ]
+    }
+   },
+   "ws21_capex_plateau": {
+    "growth": {
+     "2029": [
+      1.015,
+      0.944,
+      1.097
+     ],
+     "2030": [
+      1.02,
+      0.952,
+      1.1
+     ]
+    }
+   },
+   "ws21_consensus_path": {
+    "growth": {
+     "2029": [
+      1.011,
+      0.913,
+      1.115
+     ],
+     "2030": [
+      1.111,
+      1.015,
+      1.219
+     ]
+    }
+   },
+   "ws21_sa_nov13_spend": {
+    "growth": {
+     "2029": [
+      1.053,
+      0.989,
+      1.129
+     ],
+     "2030": [
+      1.165,
+      1.097,
+      1.246
+     ]
+    }
+   },
+   "ws21_lab_miss": {
+    "growth": {
+     "2029": [
+      0.997,
+      0.895,
+      1.107
+     ],
+     "2030": [
+      1.006,
+      0.91,
+      1.11
+     ]
+    }
+   },
+   "ws21_credit_tight": {
+    "growth": {
+     "2029": [
+      1.036,
+      0.91,
+      1.17
+     ],
+     "2030": [
+      1.04,
+      0.924,
+      1.169
+     ]
+    }
+   },
+   "ws21_lab_miss_credit_tight": {
+    "growth": {
+     "2029": [
+      0.949,
+      0.863,
+      1.044
+     ],
+     "2030": [
+      0.967,
+      0.884,
+      1.058
+     ]
+    }
+   },
+   "ws21_lab_beat": {
+    "growth": {
+     "2029": [
+      1.174,
+      1.064,
+      1.284
+     ],
+     "2030": [
+      1.173,
+      1.066,
+      1.281
+     ]
+    }
+   },
+   "ws21_price_flat": {
+    "growth": {
+     "2029": [
+      1.12,
+      0.975,
+      1.265
+     ],
+     "2030": [
+      1.112,
+      0.977,
+      1.253
+     ]
+    }
+   },
+   "ws21_price_high": {
+    "growth": {
+     "2029": [
+      1.005,
+      0.874,
+      1.135
+     ],
+     "2030": [
+      1.009,
+      0.886,
+      1.137
+     ]
+    }
+   },
+   "ws21_top_of_ranges": {
+    "growth": {
+     "2029": [
+      1.296,
+      1.205,
+      1.401
+     ],
+     "2030": [
+      1.287,
+      1.201,
+      1.387
+     ]
+    }
+   }
+  }
  }
 }

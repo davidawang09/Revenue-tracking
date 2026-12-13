@@ -1244,6 +1244,75 @@ nameplate ÷ about 1.43 (WS16).
   medium on 2029 (about 55% booked), low on 2030 (about 30%); high that gas
   supply, not machines, is the harder limit if the base path is built.
 
+## What the 2029-2030 money check adds (2026-12-13)
+
+Supply-chain workstream 21. The question: how many GW of new accelerators can
+buyers pay for in 2029 and 2030, buyer by buyer? Model v3 to v4.9 grew global
+chips by a flat ×1.08 a year after 2028 (P10-P90 0.90-1.28). The WS21 block of
+`supply/money/build_money.py` (block `ws21_2029_2030` in
+`supply/money/inputs/money_inputs.json`; seed 20261221, 50,000 draws) starts
+from each WS4c draw for 2028 (capex, AI-IT share of capex, chip mix and price
+per facility GW, buyer by buyer) and moves each buyer on with its own draws.
+(1) The IG four (Alphabet, Amazon, Microsoft, Meta): capex = operating cash flow
+(OCF) × capex/OCF. OCF growth is 4-24% in 2029 (mode 13%) and 3-22% in 2030
+(mode 12%); capex/OCF falls about 5-10% a year at the mode. (2) Oracle, the
+neoclouds, SpaceX/xAI, Anthropic and OpenAI (the chips they buy themselves) and
+sovereign and other buyers: a growth range per buyer. (3) China: $0-30B a year
+of US chips. The draws load on three shared factors (the AI capex cycle, lab
+revenue and credit), each carried from 2029 to 2030 (correlation 0.6-0.8),
+plus each buyer's own noise. At the mode the AI-IT share rises about 1.5 points
+a year, custom chips gain 0-5 points of each buyer's mix a year (AMD 0-2), and
+the price per facility GW rises about 3-5% a year. Growth = GW in year y ÷ GW
+in year y − 1, so the 2026 calibration cancels.
+
+| P50 (P10-P90) | 2028 | 2029 | 2030 |
+|---|---|---|---|
+| Capex, all buyers, $B | 1,853 (1,566-2,151) | 1,941 (1,588-2,356) | 2,047 (1,564-2,671) |
+| AI-IT spend, calibrated, $B | 1,136 (925-1,371) | 1,219 (965-1,532) | 1,311 (972-1,762) |
+| Blended price per facility GW, $B | 24.5 (23.3-25.9) | 24.4 (22.5-26.5) | 24.3 (21.5-27.2) |
+| Money GW: Nvidia / custom chips / AMD | 22.8 / 20.0 / 3.4 | 22.1 / 23.9 / 3.8 | 21.7 / 27.9 / 4.2 |
+| **Money GW, all** | **46.3 (37.8-55.7)** | **50.0 (39.6-62.6)** | **54.1 (40.2-72.4)** |
+| Growth for the gap model | | 1.086 (0.947-1.228) | 1.086 (0.956-1.224) |
+| Nvidia revenue in the clusters that buyers fund, $B | 601 (483-732) | 606 (475-767) | 613 (451-833) |
+| Big-5 capex less OCF, $B (before dividends and buybacks) | 172 (35-302) | 74 (−88 to 247) | −13 (−222 to 233) |
+
+- By buyer, money GW 2028 → 2030 at P50: Alphabet 9.2 → 10.8, Amazon 6.7 →
+  8.1, Microsoft 4.6 → 5.3, Meta 5.0 → 5.5, Oracle 2.4 → 2.1, neoclouds 4.2 →
+  4.5, SpaceX/xAI 3.3 → 3.3, Anthropic direct 5.0 → 6.6, OpenAI direct 2.1 →
+  2.3, sovereign and other 3.4 → 4.2, China 0.3 → 0.3. The IG four fund about
+  55% of the GW; their capex grows 4-5% a year at P50 while their OCF grows
+  about 12-14% [E].
+- What moves 2030 money most (input at its P10 and P90, same draws): lab
+  revenue 46.1 → 63.3 GW (17.2), price per GW 46.4 → 63.6 (17.1), the AI capex
+  cycle 49.0 → 59.2 (10.1), credit 49.5 → 59.0 (9.5), memory prices 49.8 →
+  58.7 (8.9), IG OCF growth 51.3 → 57.0 (5.7), AI-IT share 51.3 → 56.8 (5.4),
+  the shift to custom chips and AMD 52.2 → 56.0 (3.9).
+- From 2028 to 2030 (means): capex growth adds 6.9 GW, a higher AI-IT share
+  2.1 GW and the shift to custom chips and AMD 2.9 GW; higher prices per GW take
+  3.1 GW off. Custom chips pass Nvidia in GW in 2029 at P50.
+- Outside views [Fs]: SemiAnalysis's accelerator capex after its 13 November
+  cut grows 5.0% in 2029 and 16.0% in 2030 (our 2030 growth is below it in 78%
+  of runs; on its path 2030 money is 57.0 GW); Vanguard's consensus hyperscaler
+  capex dips 8% in 2029 and rises 9% in 2030 (51.6 GW); the Street has Nvidia at
+  about $0.90-0.94T in FY2029 and $1.09T in FY2030, against $0.61T a year in the
+  clusters that buyers fund here; Huang's $3-4T of AI infrastructure a year by
+  2030, against all-buyer capex of $2.05T (P90 $2.67T).
+- Funding: the Big-5 gap between capex and OCF closes by 2030 at P50 (capex
+  above OCF in 72% of 2029 runs and 47% of 2030 runs). The swing buyers are the
+  labs and the levered builders, about 36% of the 2029 GW: Oracle 4%, neoclouds
+  and SpaceX/xAI 15.5%, OpenAI and Anthropic direct 16.6%.
+- What would move it: OpenAI's and Anthropic's revenue against plan (about half
+  of plan: toward about 46 GW worldwide in 2030; at or above plan: about 63 GW);
+  credit for levered builders (CoreWeave bond yields above 16%, Oracle at BBB−,
+  AI-related debt issuance a record $599B in 2026); the IG four's 2027 capex
+  guides (late January to early February 2027); Rubin Ultra and Feynman system
+  prices, HBM4E contracts and the DRAM path; Broadcom's FY2028 XPU outlook.
+- Limits: the growth ranges, factor loadings and correlations are [E] and
+  [S]; SemiAnalysis's figures come from second-hand reports and search
+  summaries; the Street's Nvidia figure is total revenue, ours is Nvidia's
+  revenue content in the clusters that buyers fund. Conviction: medium on the
+  2029-2030 median, low on the tails.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -1812,6 +1881,60 @@ chips still bind in 2029-2030 in about 82-90% of runs. The case that would
 move it is the downside (`onsite_outside_views`): at about 6 GW a year,
 2029-2030 come close to balance.
 
+## Model v4.10: 2029-2030 chips from money, by buyer (WS21) (2026-12-13)
+
+`model/gap_model_v4.py` now takes the 2029-2030 growth of global chips from the
+WS21 path `ws21_2029_2030.gap_model_cases.ws21` of
+`supply/money/out/money_balance.json`: 1.086 (P10-P90 0.947-1.228) in 2029 and
+1.086 (0.956-1.224) in 2030, in place of the flat 1.08 (0.90-1.28) used since
+v3. The model keeps its own year-to-year correlation (about 0.57; WS21 gives
+0.571). 2026-2028 do not change. The v4.9 outputs are kept in
+`model/results/gap_results_v4_9.json`, `vs_v4_9` in the results holds the
+deltas, and the case `chips_flat_1_08` gives the v4.9 numbers again.
+
+| Year | Chips worldwide, GW: v4.9 → v4.10 (P10-P90) | US chips, GW: v4.9 → v4.10 (P10-P90) | Gap, GW: v4.9 → v4.10 | P(chips bind) | Weighted (30% government pace) | Idle power at year end, P50 (P90): v4.9 → v4.10 |
+|---|---|---|---|---|---|---|
+| 2026-2028 | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged |
+| 2029 | 49.4 (35.2-67.8) → 49.7 (36.8-65.5) | 29.8 (20.8-41.7) → 30.0 (21.7-40.4) | −13.8 → −13.7 | 90.1% → 91.2% | 88.4% → 89.6% | 23.9 (57.2) → 23.9 (57.0) |
+| 2030 | 53.2 (33.7-81.9) → 53.9 (36.9-76.5) | 30.8 (19.1-48.2) → 31.1 (20.8-45.3) | −14.5 → −14.3 | 84.1% → 86.0% | 82.1% → 83.9% | 38.8 (84.4) → 38.6 (83.6) |
+
+- P(idle power at year end), 70/30 view: 81.1% / 84.8% in 2029-2030 (v4.9
+  80.8% / 83.9%).
+- Who binds 2028 (70/30 view): money 84%, power 10% (unchanged).
+- Cases (gap P50 and P(chips bind); chips worldwide in 2030; idle power at
+  end-2030, P50 (P90)):
+
+| Case | What changes | 2029 | 2030 | Chips worldwide 2030, GW | Idle power end-2030 |
+|---|---|---|---|---|---|
+| Base (v4.10) | WS21 growth | −13.7 (91%) | −14.3 (86%) | 53.9 (36.9-76.5) | 38.6 (P90 83.6) |
+| `chips_flat_1_08` | flat ×1.08 a year (gives v4.9 again) | −13.8 (90%) | −14.5 (84%) | 53.2 (33.7-81.9) | 38.8 (P90 84.4) |
+| `ws21_consensus_path` | consensus hyperscaler capex (Vanguard) [Fs] | −15.7 (95%) | −15.6 (90%) | 51.5 (37.1-70.1) | 42.1 (P90 86.4) |
+| `ws21_sa_nov13_spend` | SemiAnalysis spend growth after its 13 Nov cut [Fs] | −14.5 (94%) | −12.8 (86%) | 56.5 (42.7-73.6) | 38.2 (P90 82.6) |
+| `ws21_capex_plateau` | capex flat after 2028 [S] | −15.5 (95%) | −17.9 (94%) | 47.6 (35.5-62.8) | 44.3 (P90 88.2) |
+| `ws21_lab_miss` | labs reach half of plan [S] | −16.1 (96%) | −18.8 (95%) | 46.0 (32.8-63.2) | 45.7 (P90 89.7) |
+| `ws21_credit_tight` | credit tight for levered builders [S] | −15.0 (94%) | −16.8 (91%) | 49.3 (34.1-69.7) | 42.6 (P90 87.1) |
+| `ws21_lab_miss_credit_tight` | both [S] | −17.4 (97%) | −21.0 (97%) | 42.1 (30.5-57.0) | 49.3 (P90 93.0) |
+| `ws21_lab_beat` | labs at or above plan [S] | −11.3 (87%) | −9.2 (75%) | 63.0 (45.5-85.0) | 31.1 (P90 76.5) |
+| `ws21_price_flat` | price per GW flat [S] | −12.8 (89%) | −12.6 (83%) | 56.8 (38.9-80.7) | 36.0 (P90 81.3) |
+| `ws21_price_high` | price per GW high [S] | −15.9 (95%) | −18.6 (94%) | 46.3 (31.6-65.7) | 45.3 (P90 89.6) |
+| `ws21_top_of_ranges` | every growth input at P90 [S] | −7.8 (77%) | −1.3 (54%) | 76.7 (57.2-101.2) | 19.8 (P90 66.0) |
+
+- Dependents re-run on v4.10: credit (WS17), chains (WS18) and the binding map
+  (WS0). Chains and the binding map do not change (they read 2026-2028).
+  Credit: expected cost of idle capacity 17.7 / 36.0 / 40.0 / 50.2 / 62.3 $B in
+  2026-2030 (P90 29 / 75 / 90 / 95 / 117); Oracle P(cash > 10% of 2028 OCF)
+  7% / 22% / 30% in 2028-2030 (lab chain first 26% / 46% / 54%; site ledger
+  5% / 21% / 31%); cancellations 2029-2030 14.3 GW (P90 31.3), one-off $18.4B
+  (P90 $45.8B); built idle power at end-2030 18.9 GW (P90 50.4); cash run rate
+  for empty halls at end-2030 $18.6B (P90 $50.2B). Labor, racks, optics and
+  trackers were not re-run: they read 2026-2028, which do not change.
+
+So the money count confirms the 2029-2030 median (about 8.6% a year against
+8%) and narrows the tails (2030 chips worldwide 37-77 GW at P10-P90, against
+34-82 GW). The call does not move: chips bind in 2029-2030 in about 84-91% of
+runs. Only every growth input at P90 (about $2.9T of all-buyer capex in 2030)
+comes close to closing the 2030 gap.
+
 ## Files
 
 | Path | What it is |
@@ -1819,10 +1942,10 @@ move it is the downside (`onsite_outside_views`): at about 6 GW a year,
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.9 (2026-12-13; v4.8, v4.7, v4.6, v4.5, v4.4, v4.3, v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`, and (v4.4) the US share of global chips from WS12, read from `supply/us_share/out/us_share_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`, (WS12) `us_share_v4_3`, `china_reopens`, `ex_us_surge` and `chips_follow_power`, and (v4.5, WS13) the AI share, install-lag credit and reuse, read from `supply/ai_share/out/ai_share_balance.json`, with cases `v4_4_power_side`, `ws13_share_only`, `ws13_lag_only`, `ws13_reuse_only`, `jll_mix`, `lbnl_cpu_flat`, `nonai_at_2018_2024_pace` and `lag_2m`, and (v4.6, WS15) facility watts per chip, read from `supply/facility_power/out/facility_power_balance.json`, with cases `facility_1_9`, `pue_1_2`, `all_gpu_sites_other_pue`, `global_mix_for_us`, `epoch_site`, `epoch_flat`, `prov_deep` and `prov_1`, and (v4.7, WS16) on-site overbuild by year and the bridge double count, read from `supply/bridge_to_grid/out/bridge_balance.json`, with cases `v4_6_onsite`, `all_bridges_move`, `bridge_fast`, `bridge_slow`, `most_bridges` and `ob_frontier_like`, and (v4.8, WS19) the 2029-2030 grid path from `supply/grid/out/grid_balance.json` (`gap_model_cases.grid_ws19`), with cases `grid_v4_7`, `grid_pjm_lf`, `grid_pjm_1in10` and `grid_all_at_plan`, and (v4.9, WS20) the 2029-2030 on-site nameplate from `supply/turbines/out/turbines_balance.json` (`gap_model_cases.onsite_ws20`), with cases `onsite_v4_8`, `onsite_ws20_supply_ceiling`, `onsite_ws20_low_fill` and `onsite_outside_views`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
+| `model/gap_model_v4.py` | Version 4.10 (2026-12-13; v4.9, v4.8, v4.7, v4.6, v4.5, v4.4, v4.3, v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`, and (v4.4) the US share of global chips from WS12, read from `supply/us_share/out/us_share_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`, (WS12) `us_share_v4_3`, `china_reopens`, `ex_us_surge` and `chips_follow_power`, and (v4.5, WS13) the AI share, install-lag credit and reuse, read from `supply/ai_share/out/ai_share_balance.json`, with cases `v4_4_power_side`, `ws13_share_only`, `ws13_lag_only`, `ws13_reuse_only`, `jll_mix`, `lbnl_cpu_flat`, `nonai_at_2018_2024_pace` and `lag_2m`, and (v4.6, WS15) facility watts per chip, read from `supply/facility_power/out/facility_power_balance.json`, with cases `facility_1_9`, `pue_1_2`, `all_gpu_sites_other_pue`, `global_mix_for_us`, `epoch_site`, `epoch_flat`, `prov_deep` and `prov_1`, and (v4.7, WS16) on-site overbuild by year and the bridge double count, read from `supply/bridge_to_grid/out/bridge_balance.json`, with cases `v4_6_onsite`, `all_bridges_move`, `bridge_fast`, `bridge_slow`, `most_bridges` and `ob_frontier_like`, and (v4.8, WS19) the 2029-2030 grid path from `supply/grid/out/grid_balance.json` (`gap_model_cases.grid_ws19`), with cases `grid_v4_7`, `grid_pjm_lf`, `grid_pjm_1in10` and `grid_all_at_plan`, and (v4.9, WS20) the 2029-2030 on-site nameplate from `supply/turbines/out/turbines_balance.json` (`gap_model_cases.onsite_ws20`), with cases `onsite_v4_8`, `onsite_ws20_supply_ceiling`, `onsite_ws20_low_fill` and `onsite_outside_views`, and (v4.10, WS21) the 2029-2030 chip growth from `supply/money/out/money_balance.json` (`ws21_2029_2030.gap_model_cases.ws21`), with cases `chips_flat_1_08`, `ws21_capex_plateau`, `ws21_consensus_path`, `ws21_sa_nov13_spend`, `ws21_lab_miss`, `ws21_credit_tight`, `ws21_lab_miss_credit_tight`, `ws21_lab_beat`, `ws21_price_flat`, `ws21_price_high` and `ws21_top_of_ranges`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
 | `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money; (WS0) `binding_by_rank_bin`, the link that sets the chip level by 5% rank bin |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
-| `model/results/` | Model outputs (JSON); `gap_results_v4_8.json`, `gap_results_v4_7.json`, `gap_results_v4_6.json`, `gap_results_v4_5.json`, `gap_results_v4_4.json`, `gap_results_v4_3.json`, `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
+| `model/results/` | Model outputs (JSON); `gap_results_v4_9.json`, `gap_results_v4_8.json`, `gap_results_v4_7.json`, `gap_results_v4_6.json`, `gap_results_v4_5.json`, `gap_results_v4_4.json`, `gap_results_v4_3.json`, `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
 | `sites/fetch_epoch.sh` | Downloads Epoch AI's data-center data (CC BY 4.0) |
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group |
@@ -1862,9 +1985,9 @@ move it is the downside (`onsite_outside_views`): at about 6 GW a year,
 | `supply/logic_wafers/build_logic.py` | Workstream 4b (Monte Carlo): TSMC N3 and N2 starts by month, AI share, lag to shipments, 2026 calibration, 2027 ceiling at the WS2 plan's mix, 2028 ceiling |
 | `supply/logic_wafers/inputs/logic_inputs.json` | N3/N2 capacity anchors, AI shares, packages per wafer, system silicon per package, calibration, each with its source and label |
 | `supply/logic_wafers/run_sensitivity.py` | Workstream 4b sensitivity: 2027 and 2028 logic ceilings under one input change at a time; output `supply/logic_wafers/out/sensitivity.txt` |
-| `supply/money/build_money.py` | Workstream 4c (Monte Carlo): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated to 2026 shipments; physical comparison, Nvidia guide check, funding split, tornado, waterfall, capex cases |
-| `supply/money/inputs/money_inputs.json` | Capex by buyer 2026-2028, AI-IT shares, platform mix, prices per GW (Nvidia revenue per GW, custom and AMD cost build-up), each with its source and label |
-| `supply/money/out/money_balance.json` | Output of the money script; `for_chip_model` goes into the 'money' block of `model/inputs/chip_inputs_v4.json` |
+| `supply/money/build_money.py` | Workstream 4c (Monte Carlo): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated to 2026 shipments; physical comparison, Nvidia guide check, funding split, tornado, waterfall, capex cases; (WS21) the `ws21_2029_2030` block: 2029-2030 money by buyer, the growth paths that gap model v4.10 reads, tornado, outside-view checks and the Big-5 funding gap |
+| `supply/money/inputs/money_inputs.json` | Capex by buyer 2026-2028, AI-IT shares, platform mix, prices per GW (Nvidia revenue per GW, custom and AMD cost build-up), each with its source and label; (WS21) the `ws21_2029_2030` block: IG cash-flow and capex/OCF paths, growth ranges by buyer, factor loadings and correlations, share, mix and price steps, outside views, cases and sources |
+| `supply/money/out/money_balance.json` | Output of the money script; `for_chip_model` goes into the 'money' block of `model/inputs/chip_inputs_v4.json`; (WS21) `ws21_2029_2030`, whose `gap_model_cases` feed model v4.10 |
 | `supply/optics/build_optics.py` | Workstream 5 (Monte Carlo): 800G-eq optical port-ends per facility GW by product (AEC and CPO netted, spares), need vs module supply, GW optics can serve, 2027 plan check, 200G EML and CW lasers, dollars, cases (ports at top, no substitution, supply at bottom, US ban on Chinese modules), module and switch-chip counts |
 | `supply/optics/inputs/optics_inputs.json` | Ports per accelerator, product GW mix, AEC/CPO shares, module forecasts by source, AI share, Chinese AI demand, prices, laser supply, ban-case shares, each with its source and label |
 | `supply/optics/out/optics_balance.json` | Output of the optics script |
@@ -1950,7 +2073,9 @@ python3 -I supply/hbm/build_hbm.py supply/accelerators/out/plan_2027.json supply
 python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/epoch_rollup.json supply/logic_wafers/out/logic_balance.json
 python3 -I supply/logic_wafers/run_sensitivity.py
 # Dollar ceiling (supply chain, workstream 4c); needs the physical-only (v4.1) chip inputs;
-# copy 'for_chip_model' into the 'money' block of model/inputs/chip_inputs_v4.json
+# copy 'for_chip_model' into the 'money' block of model/inputs/chip_inputs_v4.json. Its WS21 block (workstream 21) adds
+# 2029-2030 money by buyer, whose ws21 growth path feeds gap model v4.10. For a fresh v4.10 run: this script, the gap
+# model, the credit and chain scripts, then the binding map
 python3 -I supply/money/build_money.py supply/money/inputs/money_inputs.json model/results/chip_inputs_v4_1.json supply/hbm/out/hbm_balance.json supply/money/out/money_balance.json
 # Model v4.2: chip inputs from workstreams 2-4c (substrate, logic and money ceilings inside), then the gap model
 python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json
@@ -1988,16 +2113,16 @@ python3 -I supply/facility_power/build_facility_power.py supply/facility_power/i
 # so run it before the gap model
 python3 -I supply/bridge_to_grid/build_bridge.py supply/bridge_to_grid/inputs/bridge_inputs.json supply/turbines/out/turbines_balance.json supply/bridge_to_grid/out/bridge_balance.json
 python3 -I model/gap_model_v4.py
-# Who carries idle capacity (credit view, workstream 17): reads the v4.9 gap results and the WS4c money model;
+# Who carries idle capacity (credit view, workstream 17): reads the v4.10 gap results and the WS4c money model;
 # it does not feed the gap model, so run it after the gap model
 python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json
-# Lab chains, site by site (workstream 18): reads the WS4c money model, the WS12 US-share inputs, the v4.9 gap results
+# Lab chains, site by site (workstream 18): reads the WS4c money model, the WS12 US-share inputs, the v4.10 gap results
 # and the WS17 inputs; copy its for_credit_model shares into the credit inputs (idle_power.site_ledger) and re-run
 # the credit script if they change
 python3 -I supply/chains/build_chains.py supply/chains/inputs/chains_inputs.json supply/money/inputs/money_inputs.json supply/money/out/money_balance.json supply/us_share/inputs/us_share_inputs.json model/results/gap_results_v4.json supply/credit/inputs/credit_inputs.json supply/chains/out/chains_balance.json
 # The optics ban case and the racks inputs take US chips over global chips and the 2027 US power headroom from the
 # gap-model results by hand (model v4.7: 0.758 / 0.698 / 0.635 on the chip-count basis, which WS15, WS16, WS19 and WS20 leave
-# unchanged; headroom −6.1 / 3.5 / 12.7 GW in 2026-2028, about 12.5 in 2028 on v4.8 and 12.2 on v4.9; the tracker lines too); re-run them
+# unchanged; headroom −6.1 / 3.5 / 12.7 GW in 2026-2028, about 12.5 in 2028 on v4.8 and 12.2 on v4.9 and v4.10; the tracker lines too); re-run them
 # after the gap model
 # Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
 python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json
