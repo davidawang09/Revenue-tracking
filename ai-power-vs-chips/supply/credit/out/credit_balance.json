@@ -8,7 +8,7 @@
    "supply/money/out/money_balance.json",
    "supply/money/inputs/money_inputs.json"
   ],
-  "unit": "facility GW at design peak (gap model v4.8); $B nominal per year unless noted",
+  "unit": "facility GW at design peak (gap model v4.9); $B nominal per year unless noted",
   "groups": {
    "ig4": "Microsoft, Alphabet, Amazon, Meta (IG, cash-rich)",
    "oracle": "Oracle (BBB-)",

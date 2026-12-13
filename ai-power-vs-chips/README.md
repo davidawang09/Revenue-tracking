@@ -20,7 +20,9 @@ research doc "US AI power build-out vs. chip supply chain, 2026–2030"
   nameplate per GW of load (1.39 / 1.40 / 1.44 in 2026-2028, not a flat 1.5),
   and bridge sites that later get a grid hookup are not counted twice (WS16).
   Since v4.8 the 2029-2030 grid hookups come from WS19's region-by-region
-  build (27.6 / 30.3 GW P50), not the v4.2 placeholder (29 / 31).
+  build (27.6 / 30.3 GW P50), not the v4.2 placeholder (29 / 31). Since v4.9
+  the 2029-2030 on-site nameplate comes from WS20's maker-by-maker build
+  (23.0 / 22.9 GW P50), not the v4.2 placeholder (26 / 30).
 - Gap = chips − power. Positive: power binds. Negative: chips bind.
 - Monte Carlo with 200,000 draws. Shocks carry across years (AR(1)); chip and
   power shocks correlate. Seeds are fixed, so the results reproduce exactly.
@@ -1016,6 +1018,13 @@ Results [E]:
   P(cash > 10% of 2028 OCF) 7% / 23% / 33% (lab chain first 27% / 47% / 56%;
   site ledger 5% / 23% / 35%); 2029-2030 cancellations 18.8 GW (P90 39.4),
   one-off $24B (P90 $58B). The calls do not change.
+- Re-run on model v4.9 (WS20, 2026-12-13): expected cost 17.7 / 36.0 / 40.0 /
+  50.5 / 64.0 $B in 2026-2030 (P90 29 / 75 / 90 / 96 / 120); cash fixed
+  charges 4.0 / 11.2 / 16.6 $B in 2028-2030 at P50 (P90 19.5 / 36.7 / 46.6);
+  Oracle P(cash > 10% of 2028 OCF) 7% / 22% / 30% (lab chain first 26% / 46% /
+  53%; site ledger 5% / 21% / 31%); 2029-2030 cancellations 14.2 GW (P90
+  32.0), one-off $18.4B (P90 $46.8B). The calls do not change; the 2029-2030
+  tail is smaller because less on-site power waits for chips.
 - Limits: the base splits idle power by a rule (the WS18 site ledger is the
   site-level check); the 2029-2030 OCF ratios use 2028 OCF; the cancellation
   shares and costs are estimates; neocloud and lab OCF ratios are not
@@ -1103,6 +1112,9 @@ Results [E] (P50, facility GW added from end-2026):
 - After model v4.8 (WS19, 2026-12-13) the chain script was re-run: model idle
   power at end-2028 P50 8.2 GW (mean 12.1), P(idle) 0.693; the site-ledger
   shares do not change.
+- After model v4.9 (WS20, 2026-12-13) it was re-run again: model idle power at
+  end-2028 P50 8.0 GW (mean 11.9), P(idle) 0.689; the site-ledger shares do not
+  change.
 
 ## What the 2029-2030 grid check adds (2026-12-13)
 
@@ -1160,6 +1172,77 @@ HTTP GET; each file in its own new folder).
   other regions are ranges from ISO forecasts and utility pipelines with
   haircuts [E]. Conviction: medium on the level, high that hookups stay far
   below signed contracts.
+
+## What the 2029-2030 on-site check adds (2026-12-13)
+
+Supply-chain workstream 20. The question: how much new on-site
+(behind-the-meter) nameplate do US AI data centers switch on in 2029 and 2030?
+Model v4.2 to v4.8 used a placeholder of 26 / 30 GW (P50), and with WS19's grid
+path it drives the 2029-2030 idle power. The WS20 block of
+`supply/turbines/build_turbines.py` (block `ws20_2029_2030` in
+`supply/turbines/inputs/turbines_inputs.json`) draws three lenses in the same
+50,000 runs as WS7, so 2026-2028 do not change and a bad year for the makers is
+also a bad year for the projects. (1) Supply lens, the ceiling: the 2029-2030
+output of 17 makers × the share that goes to US data centers, lagged to first
+power as in WS7. (2) Orders lens: the supply lens × (booked share + fill × open
+share), plus seven heavy-duty frame projects. (3) Project lens: the same frames,
+13 named campus rows and a long tail not yet announced. The base is half the
+orders lens and half the project lens, from the same draw. Facility load =
+nameplate ÷ about 1.43 (WS16).
+
+| GW of nameplate unless a share | 2029, P50 (P10-P90) | 2030, P50 (P10-P90) |
+|---|---|---|
+| Slots for US data centers (supply lens, before the lag) | 22.4 (17.2-28.2) | 24.2 (18.0-31.1) |
+| Share of the slots booked today [E] | 55% (40-70%) | 30% (15-45%) |
+| Share of open slots that buyers fill [E] | 60% (30-90%) | 60% (30-90%) |
+| Orders lens: energized (lagged deliveries plus frames) | 24.0 (18.4-30.1) | 22.6 (16.0-30.1) |
+| Heavy-duty frames energized | 4.8 (2.2-7.9) | 4.1 (1.6-7.6) |
+| Named campuses, not frames | 11.8 (6.7-17.7) | 10.5 (5.3-16.9) |
+| Long tail, not yet announced | 5.0 (1.5-10.0) | 8.0 (2.5-15.0) |
+| Project lens | 22.0 (13.3-32.3) | 23.2 (13.3-35.0) |
+| **Base: half orders, half projects** | **23.0 (16.4-30.6)** | **22.9 (15.4-31.7)** |
+| Facility load of the base | 15.8 (11.2-21.2) | 15.8 (10.5-22.0) |
+| Supply-ceiling case (`onsite_ws20_supply_ceiling`) | 24.4 | 26.7 |
+| Low-fill case: buyers fill 30% of open slots (`onsite_ws20_low_fill`) | 21.5 (15.3-28.6) | 19.4 (12.9-27.4) |
+| v4.8 placeholder | 26 | 30 |
+
+- Makers [E]: four carry about half of the 2029 slots: Bloom, INNIO,
+  Caterpillar's G3500 line and GE Vernova's aero units (52% of the P50 sum);
+  gas engines carry 48%. A slip at any one of the four moves the year by about
+  1 GW.
+- Booked share [E]: in February 2026 Jefferies put small-unit makers at about
+  65% booked for 2028 and 33% for 2029, and frame makers above 90% and 70%
+  [F2]. Orders since then (INNIO, FTAI, Baker Hughes, Caterpillar, Doosan from
+  May 2029, about 20 GW of behind-the-meter orders in Q2 2026 per SemiAnalysis)
+  take 2029 to about 55%; Caterpillar takes engine orders out to 2029 and
+  turbine orders into 2030 [F].
+- Named frames [F]/[F2]: Homer City (4.5 GW, seven GE 7HA.02, about 3.7 GW for
+  data centers, no tenant named), Chevron and Microsoft's Project Kilby in West
+  Texas (2.67 GW, first power 2028), xAI Southaven (Doosan 380 MW class units)
+  and others.
+- Outside views [F2]: Enverus 31.6 GW of new behind-the-meter generation in
+  2026-2030 (29.6 GW gas); Rystad about 140 GW planned and a risked on-site gas
+  burn of about 3.0 Bcf/d by 2030 (about 28.5 GW of our nameplate); Cleanview
+  116 GW announced, 4.9 GW operating and 15.8 GW under construction (November
+  2026); RBC 101 GW of behind-the-meter gas announced. They imply about 6 GW a
+  year in 2029-2030, the case `onsite_outside_views`.
+- Gas check [E]: our path burns 6.5 Bcf/d in 2029 and 8.9 Bcf/d in 2030 (P10-P90
+  6.5-11.9) if every plant runs as main supply at 75%, about three times
+  Rystad's risked figure and more than RBC's 6.1 Bcf/d for all data-center gas.
+  The two views meet only if most units become backup or stand-by at
+  grid-connected sites (WS16 counts about 3 GW of facility load moved to the
+  grid by 2030) or go to other work.
+- What would move it: the makers' Q4 results (late January to February 2027)
+  and their 2030 bookings by mid-2027 (more than half booked: toward the supply
+  ceiling; less than 30%: toward low fill); Kilby's final investment decision
+  (expected by end-2026) and a named tenant at Homer City; Cleanview below about
+  13 GW running at end-2027 (toward the outside views); gas laterals and firm
+  gas contracts for the West Texas and Wyoming campuses.
+- Limits: maker output and US shares for 2029-2030 are [E] from capacity plans
+  and order news; the booked shares are estimates; the outside views count
+  projects, not maker slots, and we cannot reconcile them fully. Conviction:
+  medium on 2029 (about 55% booked), low on 2030 (about 30%); high that gas
+  supply, not machines, is the harder limit if the base path is built.
 
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
@@ -1308,7 +1391,7 @@ deltas.
   power-on to 25 GW (× 0.876). WS8 and WS9 were re-run on the v4.3 path
   (P(binds) in 2027 or 2028: transformers 17% → 19%, electricians 22% → 23%),
   then the gap model again; the base does not depend on them.
-- Power capex 2026-2028 [E]: about $525B ($450-605B) against $555B in v4.2. The
+- Power capex 2026-2030 [E]: about $525B ($450-605B) against $555B in v4.2. The
   grid part falls from about $360B to $330B; on-site stays about $195B.
 
 | Case | What changes | 2027 | 2028 | Cumulative to end-2028 |
@@ -1670,6 +1753,65 @@ the call: chips bind in 2029-2030 in about 88-91% of runs. What it changes is
 the range of idle power after 2028. The case that would move it is the upside
 (`grid_all_at_plan`), and it points to more idle power, not less.
 
+## Model v4.9: 2029-2030 on-site nameplate from WS20 (2026-12-13)
+
+`model/gap_model_v4.py` now takes the 2029-2030 on-site nameplate from the WS20
+path `gap_model_cases.onsite_ws20` of `supply/turbines/out/turbines_balance.json`
+(23.0 / 22.9 GW at P50; P10-P90 16.4-30.6 and 15.4-31.7) in place of the v4.2
+placeholder (26 / 30). WS7's 2026-2028 path does not change.
+`supply/bridge_to_grid/build_bridge.py` now takes its 2029-2030 technology mix
+and frames share from WS20, so the 2029-2030 overbuild moves a little (1.453 to
+1.432 and 1.423 GW of nameplate per GW of load at P50). The v4.8 outputs are
+kept in `model/results/gap_results_v4_8.json`, `vs_v4_8` in the results holds
+the deltas, and the case `onsite_v4_8` gives the v4.8 numbers again. 2028 moves
+a little because the 2028 install-lag credit (WS13) reads the 2029 path (+2.5 to
++2.3 GW).
+
+| Year | On-site load, GW: v4.8 → v4.9 (P10-P90) | Total switched on, GW: v4.8 → v4.9 (P10-P90) | Power for AI, GW: v4.8 → v4.9 (P10-P90) | Gap, GW: v4.8 → v4.9 | P(chips bind) | Weighted (30% government pace) | Idle power at year end, P50 (P90): v4.8 → v4.9 |
+|---|---|---|---|---|---|---|---|
+| 2026-2027 | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged |
+| 2028 | 14.5 → 14.5 | 39.8 → 39.8 | 41.6 → 41.4 (30.8-54.4) | −12.5 → −12.2 | 92.4% → 92.4% | 89.9% → 89.8% | 10.2 (33.9) → 10.0 (33.4) |
+| 2029 | 17.8 → 16.0 (11.4-21.5) | 45.2 → 43.4 (33.3-55.7) | 46.2 → 43.8 (33.6-56.4) | −16.1 → −13.8 | 91.3% → 90.1% | 89.9% → 88.4% | 26.6 (62.4) → 23.9 (57.2) |
+| 2030 | 20.4 → 16.0 (10.8-22.3) | 49.7 → 45.4 (33.8-59.8) | 50.7 → 45.7 (32.9-62.2) | −19.2 → −14.5 | 88.3% → 84.1% | 86.8% → 82.1% | 46.3 (96.9) → 38.8 (84.4) |
+
+- P(idle power at year end), 70/30 view: 68.2% / 80.8% / 83.9% in 2028-2030
+  (v4.8 68.5% / 82.2% / 86.9%). The install-lag credit falls in 2029-2030 (1.4
+  to 0.8 and 0.6 GW) because less new on-site power arrives the next year.
+- Who binds 2028 (70/30 view): money 84%, power 10% (unchanged).
+- Cases (gap P50 and P(chips bind); idle power at end-2030, P50 (P90)):
+
+| Case | What changes | 2028 | 2029 | 2030 | Idle power end-2030 |
+|---|---|---|---|---|---|
+| Base (v4.9) | — | −12.2 (92%) | −13.8 (90%) | −14.5 (84%) | 38.8 (P90 84.4) |
+| `onsite_v4_8` | v4.2 placeholder (gives v4.8 again) | −12.5 (92%) | −16.1 (91%) | −19.2 (88%) | 46.3 (P90 96.9) |
+| `onsite_ws20_supply_ceiling` | nameplate at the makers' supply for US data centers (24.4 / 26.7 GW) | −12.4 (93%) | −15.2 (92%) | −17.6 (89%) | 43.3 (P90 88.1) |
+| `onsite_ws20_low_fill` | buyers fill 30% of open slots (21.5 / 19.4 GW) | −12.1 (92%) | −12.4 (88%) | −11.8 (80%) | 34.5 (P90 79.7) |
+| `onsite_outside_views` | about 6 GW a year, the outside trackers' pace | −10.4 (89%) | −0.6 (52%) | −3.2 (59%) | 12.3 (P90 56.0) |
+
+- In `onsite_outside_views` the worst tenth of runs ends 2030 with about 31 GW
+  of chips that wait for power (cumulative gap P90 +30.6 GW).
+- Dependents re-run on v4.9: credit (WS17), chains (WS18), labor (WS9; the gap
+  model then runs again, because `labor_binds` reads the labor output) and the
+  binding map. Electricians: 47.9k / 75.7k / 92.0k FTE in 2026-2028 (2028 need
+  falls with the 2029 on-site path); P(labor binds) 12% / 20% (21% in 2027 or
+  2028); in `labor_binds` power-on falls 3.6% in 2027 and 10.8% in 2028, and
+  chips bind in 62% / 84% of runs. Credit: expected cost of idle capacity 17.7 /
+  36.0 / 40.0 / 50.5 / 64.0 $B in 2026-2030 (P90 29 / 75 / 90 / 96 / 120);
+  Oracle P(cash > 10% of 2028 OCF) 7% / 22% / 30% in 2028-2030 (lab chain first
+  26% / 46% / 53%; site ledger 5% / 21% / 31%); cancellations 2029-2030 14.2 GW
+  (P90 32.0), one-off $18.4B (P90 $46.8B). Chains: model idle power at end-2028
+  P50 8.0 GW, P(idle) 0.689. Binding map: 2028 shares move by 1 point or less.
+  Racks, optics and trackers were not re-run: 2027 does not change, and the
+  2028 US power headroom moves from about 12.5 to 12.2 GW.
+- Power capex 2026-2030 [E]: about $500B, against $520B in v4.8 (the 2029-2030
+  on-site nameplate falls by about 10 GW at about $2.1B per GW).
+
+So the maker count cuts 2029-2030 on-site nameplate by about 3 and 7 GW and
+idle power at end-2030 by about 7.5 GW at P50, but it does not move the call:
+chips still bind in 2029-2030 in about 82-90% of runs. The case that would
+move it is the downside (`onsite_outside_views`): at about 6 GW a year,
+2029-2030 come close to balance.
+
 ## Files
 
 | Path | What it is |
@@ -1677,10 +1819,10 @@ the range of idle power after 2028. The case that would move it is the upside
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.8 (2026-12-13; v4.7, v4.6, v4.5, v4.4, v4.3, v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`, and (v4.4) the US share of global chips from WS12, read from `supply/us_share/out/us_share_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`, (WS12) `us_share_v4_3`, `china_reopens`, `ex_us_surge` and `chips_follow_power`, and (v4.5, WS13) the AI share, install-lag credit and reuse, read from `supply/ai_share/out/ai_share_balance.json`, with cases `v4_4_power_side`, `ws13_share_only`, `ws13_lag_only`, `ws13_reuse_only`, `jll_mix`, `lbnl_cpu_flat`, `nonai_at_2018_2024_pace` and `lag_2m`, and (v4.6, WS15) facility watts per chip, read from `supply/facility_power/out/facility_power_balance.json`, with cases `facility_1_9`, `pue_1_2`, `all_gpu_sites_other_pue`, `global_mix_for_us`, `epoch_site`, `epoch_flat`, `prov_deep` and `prov_1`, and (v4.7, WS16) on-site overbuild by year and the bridge double count, read from `supply/bridge_to_grid/out/bridge_balance.json`, with cases `v4_6_onsite`, `all_bridges_move`, `bridge_fast`, `bridge_slow`, `most_bridges` and `ob_frontier_like`, and (v4.8, WS19) the 2029-2030 grid path from `supply/grid/out/grid_balance.json` (`gap_model_cases.grid_ws19`), with cases `grid_v4_7`, `grid_pjm_lf`, `grid_pjm_1in10` and `grid_all_at_plan`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
+| `model/gap_model_v4.py` | Version 4.9 (2026-12-13; v4.8, v4.7, v4.6, v4.5, v4.4, v4.3, v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`, and (v4.4) the US share of global chips from WS12, read from `supply/us_share/out/us_share_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`, (WS12) `us_share_v4_3`, `china_reopens`, `ex_us_surge` and `chips_follow_power`, and (v4.5, WS13) the AI share, install-lag credit and reuse, read from `supply/ai_share/out/ai_share_balance.json`, with cases `v4_4_power_side`, `ws13_share_only`, `ws13_lag_only`, `ws13_reuse_only`, `jll_mix`, `lbnl_cpu_flat`, `nonai_at_2018_2024_pace` and `lag_2m`, and (v4.6, WS15) facility watts per chip, read from `supply/facility_power/out/facility_power_balance.json`, with cases `facility_1_9`, `pue_1_2`, `all_gpu_sites_other_pue`, `global_mix_for_us`, `epoch_site`, `epoch_flat`, `prov_deep` and `prov_1`, and (v4.7, WS16) on-site overbuild by year and the bridge double count, read from `supply/bridge_to_grid/out/bridge_balance.json`, with cases `v4_6_onsite`, `all_bridges_move`, `bridge_fast`, `bridge_slow`, `most_bridges` and `ob_frontier_like`, and (v4.8, WS19) the 2029-2030 grid path from `supply/grid/out/grid_balance.json` (`gap_model_cases.grid_ws19`), with cases `grid_v4_7`, `grid_pjm_lf`, `grid_pjm_1in10` and `grid_all_at_plan`, and (v4.9, WS20) the 2029-2030 on-site nameplate from `supply/turbines/out/turbines_balance.json` (`gap_model_cases.onsite_ws20`), with cases `onsite_v4_8`, `onsite_ws20_supply_ceiling`, `onsite_ws20_low_fill` and `onsite_outside_views`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
 | `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money; (WS0) `binding_by_rank_bin`, the link that sets the chip level by 5% rank bin |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
-| `model/results/` | Model outputs (JSON); `gap_results_v4_7.json`, `gap_results_v4_6.json`, `gap_results_v4_5.json`, `gap_results_v4_4.json`, `gap_results_v4_3.json`, `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
+| `model/results/` | Model outputs (JSON); `gap_results_v4_8.json`, `gap_results_v4_7.json`, `gap_results_v4_6.json`, `gap_results_v4_5.json`, `gap_results_v4_4.json`, `gap_results_v4_3.json`, `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
 | `sites/fetch_epoch.sh` | Downloads Epoch AI's data-center data (CC BY 4.0) |
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group |
@@ -1729,9 +1871,9 @@ the range of idle power after 2028. The case that would move it is the upside
 | `supply/racks/build_racks.py` | Workstream 6 (Monte Carlo): racks by product and form (NVL72, Kyber, Helios, servers), ODM slots needed vs end-2026 capacity and ramp, GW rack builders can serve, liquid-cooled GW vs cooling-maker growth, CDU GW, parts per GW, NVL72 value vs TrendForce, rack-cooling and hall power/thermal dollars, ODM burn-in power, Vera Rubin slip case |
 | `supply/racks/inputs/racks_inputs.json` | Packages per rack, rack-scale and liquid shares by product, ODM output and ramp, slots per rack, rack values, cooling BOM, quick disconnects, cooling-maker capacity, slip-case odds, each with its source and label |
 | `supply/racks/out/racks_balance.json` | Output of the racks script |
-| `supply/turbines/build_turbines.py` | Workstream 7 (Monte Carlo): US on-site nameplate for AI data centers from maker output x US data-center share with a delivery-to-power lag fitted to 2026 (supply lens), named projects and heavy-duty frames (project lens), the blend against the gap model's btm_np, the EIA-860M grid-gas check and US turbine arrivals |
-| `supply/turbines/inputs/turbines_inputs.json` | Maker output and US data-center shares (Bloom, INNIO, Caterpillar, Wartsila, Bergen, GE Vernova, ProEnergy, FTAI, Boom, Siemens Energy, Solar Turbines, Baker Hughes and others), frames and named projects by year, 2026 actual adds, trackers, turbine-market data and EIA-860M gas, each with its source and label |
-| `supply/turbines/out/turbines_balance.json` | Output of the turbines script; `gap_model_cases` feeds the onsite_ws7 and onsite_tracker_pace cases in `model/gap_model_v4.py` |
+| `supply/turbines/build_turbines.py` | Workstream 7 (Monte Carlo): US on-site nameplate for AI data centers from maker output x US data-center share with a delivery-to-power lag fitted to 2026 (supply lens), named projects and heavy-duty frames (project lens), the blend against the gap model's btm_np, the EIA-860M grid-gas check and US turbine arrivals. Workstream 20 (2026-12-13): 2029-2030 by maker (17 makers × US data-center share, booked and open slots, heavy-duty frames, 13 named campuses and a long tail), half orders lens and half project lens; the gas-burn check, the outside views and the on-site path for gap model v4.9 |
+| `supply/turbines/inputs/turbines_inputs.json` | Maker output and US data-center shares (Bloom, INNIO, Caterpillar, Wartsila, Bergen, GE Vernova, ProEnergy, FTAI, Boom, Siemens Energy, Solar Turbines, Baker Hughes and others), frames and named projects by year, 2026 actual adds, trackers, turbine-market data and EIA-860M gas, each with its source and label; block `ws20_2029_2030` holds the 2029-2030 maker output, shares, booked shares, frames, named campuses and outside views (WS20) |
+| `supply/turbines/out/turbines_balance.json` | Output of the turbines script; `gap_model_cases` feeds the onsite_ws7 and onsite_tracker_pace cases in `model/gap_model_v4.py`; `gap_model_cases.onsite_ws20` is the 2029-2030 on-site path since v4.9 (cases `onsite_ws20_supply_ceiling`, `onsite_ws20_low_fill` and `onsite_outside_views`), and the `ws20` block holds the lenses, the gas check and the outside views |
 | `supply/transformers/extract_census.py` | Workstream 8: Census M3 (NAICS 3353 shipments, new and unfilled orders) and FT-900 exhibit 8 (imports of generators, transformers and parts; electric apparatus) to a small JSON |
 | `supply/transformers/inputs/census_extract.json` | Output of the Census extract: annual sums, January-October growth, backlog in months, import totals |
 | `supply/transformers/build_transformers.py` | Workstream 8 (Monte Carlo): data-center need for large power transformers, GSUs, HV breakers, MV unit substations, MV breakers and LV line-ups from the model's grid path, WS7 on-site nameplate and EIA-860M grid gas; US LPT supply with new plants and an EO 14421 cut; P(bind) after the 2026 fit; order-by dates; gap-model cases |
@@ -1762,7 +1904,7 @@ the range of idle power after 2028. The case that would move it is the upside
 | `supply/facility_power/build_facility_power.py` | Workstream 15 (Monte Carlo): facility W per W of chip TDP by product (in-rack kW per package × IT outside the rack × design peak PUE by owner), weighted by each year's chip-GW mix (US mix tilted by each family's US share); the bridge from the 1.9 basis, family pulls, Epoch's bases, site checks (Abilene, Colossus 2, Anthropic on TPUs, Fairwater), provisioning evidence and gap-model cases |
 | `supply/facility_power/inputs/facility_power_inputs.json` | Rack power and packages by product, TDP bases, outside-rack IT, peak PUE by owner (from Epoch AI's sites), owner mix by family, provisioning evidence and site facts, each with its source and label |
 | `supply/facility_power/out/facility_power_balance.json` | Output of the facility-power script; `gap_model_cases.fac_ws15` is the facility factor in `model/gap_model_v4.py` (v4.6) |
-| `supply/bridge_to_grid/build_bridge.py` | Workstream 16 (Monte Carlo): on-site nameplate per GW of facility peak load (overbuild ob) by technology (spare units, hot-day and altitude derates, part-load margin, auxiliaries) and by year over the WS7 delivery mix; the bridge-to-grid double count (bridge share, switch lag, share of equipment that stays); named bridges, rules and gap-model cases |
+| `supply/bridge_to_grid/build_bridge.py` | Workstream 16 (Monte Carlo): on-site nameplate per GW of facility peak load (overbuild ob) by technology (spare units, hot-day and altitude derates, part-load margin, auxiliaries) and by year over the WS7 delivery mix; the bridge-to-grid double count (bridge share, switch lag, share of equipment that stays); named bridges, rules and gap-model cases; since WS20 its 2029-2030 mix and frames share come from the `ws20` block of the turbines output |
 | `supply/bridge_to_grid/inputs/bridge_inputs.json` | Derate and spare ranges by technology, bridge shares and switch lags, named bridge and on-site sites, and the rules (EPA NSPS KKKKa, PJM CIFP large-load additions, ERCOT Batch Zero), each with its source and label |
 | `supply/bridge_to_grid/out/bridge_balance.json` | Output of the bridge-to-grid script; `gap_model_cases.ws16` feeds `model/gap_model_v4.py` (v4.7) |
 | `supply/credit/build_credit.py` | Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices |
@@ -1812,7 +1954,9 @@ python3 -I supply/logic_wafers/run_sensitivity.py
 python3 -I supply/money/build_money.py supply/money/inputs/money_inputs.json model/results/chip_inputs_v4_1.json supply/hbm/out/hbm_balance.json supply/money/out/money_balance.json
 # Model v4.2: chip inputs from workstreams 2-4c (substrate, logic and money ceilings inside), then the gap model
 python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json
-# On-site power equipment (workstream 7): feeds the gap model's onsite_ws7 and onsite_tracker_pace cases, so run it first
+# On-site power equipment (workstreams 7 and 20): feeds the gap model's onsite_ws7 and onsite_tracker_pace cases and,
+# since v4.9, its 2029-2030 on-site path (onsite_ws20), so run it first. For a fresh v4.9 run: this script, the bridge
+# script (WS16), the gap model, the credit and chain scripts, WS9, the gap model again (labor_binds), then the binding map
 python3 -I supply/turbines/build_turbines.py supply/turbines/inputs/turbines_inputs.json supply/turbines/out/turbines_balance.json
 # Transformers and switchgear (workstream 8): reads the WS7 output and feeds the gap model's hv_gear_binds case, so run it after WS7 and before the gap model
 mkdir -p data/m3_ws8 && for s in vsp nop uop; do curl -sS -f -o data/m3_ws8/naics$s.xlsx https://www.census.gov/manufacturing/m3/prel/historical_data/histshts/naics/naics$s.xlsx; done
@@ -1840,20 +1984,20 @@ python3 -I supply/ai_share/build_ai_share.py supply/ai_share/inputs/ai_share_inp
 # Facility power per chip (workstream 15): reads the WS2 Epoch rollup (product mix) and the WS6 racks inputs; its
 # fac_ws15 block feeds gap model v4.6, so run it before the gap model
 python3 -I supply/facility_power/build_facility_power.py supply/facility_power/inputs/facility_power_inputs.json supply/accelerators/out/epoch_rollup.json supply/racks/inputs/racks_inputs.json supply/facility_power/out/facility_power_balance.json
-# Bridge-to-grid and on-site overbuild (workstream 16): reads the WS7 output; its ws16 block feeds gap model v4.7,
+# Bridge-to-grid and on-site overbuild (workstream 16): reads the WS7 and WS20 output; its ws16 block feeds gap model v4.7,
 # so run it before the gap model
 python3 -I supply/bridge_to_grid/build_bridge.py supply/bridge_to_grid/inputs/bridge_inputs.json supply/turbines/out/turbines_balance.json supply/bridge_to_grid/out/bridge_balance.json
 python3 -I model/gap_model_v4.py
-# Who carries idle capacity (credit view, workstream 17): reads the v4.8 gap results and the WS4c money model;
+# Who carries idle capacity (credit view, workstream 17): reads the v4.9 gap results and the WS4c money model;
 # it does not feed the gap model, so run it after the gap model
 python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json
-# Lab chains, site by site (workstream 18): reads the WS4c money model, the WS12 US-share inputs, the v4.8 gap results
+# Lab chains, site by site (workstream 18): reads the WS4c money model, the WS12 US-share inputs, the v4.9 gap results
 # and the WS17 inputs; copy its for_credit_model shares into the credit inputs (idle_power.site_ledger) and re-run
 # the credit script if they change
 python3 -I supply/chains/build_chains.py supply/chains/inputs/chains_inputs.json supply/money/inputs/money_inputs.json supply/money/out/money_balance.json supply/us_share/inputs/us_share_inputs.json model/results/gap_results_v4.json supply/credit/inputs/credit_inputs.json supply/chains/out/chains_balance.json
 # The optics ban case and the racks inputs take US chips over global chips and the 2027 US power headroom from the
-# gap-model results by hand (model v4.7: 0.758 / 0.698 / 0.635 on the chip-count basis, which WS15, WS16 and WS19 leave
-# unchanged; headroom −6.1 / 3.5 / 12.7 GW in 2026-2028, about 12.5 in 2028 on v4.8; the tracker lines too); re-run them
+# gap-model results by hand (model v4.7: 0.758 / 0.698 / 0.635 on the chip-count basis, which WS15, WS16, WS19 and WS20 leave
+# unchanged; headroom −6.1 / 3.5 / 12.7 GW in 2026-2028, about 12.5 in 2028 on v4.8 and 12.2 on v4.9; the tracker lines too); re-run them
 # after the gap model
 # Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
 python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json
@@ -1944,3 +2088,14 @@ Baxtel, DCD, KJZZ, Utility Dive and the Q3 2026 results of AEP, Dominion,
 Southern, Duke, Entergy, Evergy, APS and SRP as stated in published secondary
 text. The basis notes in the `ws19_2029_2030` block of
 `supply/grid/inputs/grid_inputs.json` give each source and label.
+WS20 reads company results and releases from Bloom Energy, GE Vernova,
+Wärtsilä, INNIO, FTAI, Baker Hughes, Bergen Engines, Boom Supersonic, Doosan,
+Chevron, Williams, Liberty, Solaris and Pacifico Energy, as published; Utility
+Dive (Bloom capacity, the Siemens Energy backlog, Mitsubishi, Jefferies on
+equipment bookings), DCD (Homer City, Google in Wyoming), Baxtel (Caterpillar
+orders to 2029), Maritime Executive, Fortune, Power Engineering (Enverus), MIT
+Technology Review and the Cleanview tracker, Argus and the SemiAnalysis, Rystad,
+BNEF and RBC work as stated in published secondary text or search summaries,
+because the full reports are paywalled or their hosts were not reachable from
+our build. The anchors and source fields in the `ws20_2029_2030` block of
+`supply/turbines/inputs/turbines_inputs.json` give each source and label.

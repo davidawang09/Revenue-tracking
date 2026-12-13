@@ -3,7 +3,7 @@
 Usage: python3 -I supply/credit/build_credit.py <credit_inputs.json> <gap_results_v4.json> <money_balance.json>
        <money_inputs.json> <out.json>
 
-1) How much is idle comes from gap model v4.8 (v4.7 before WS19). Per scenario (base, power at gov pace) and year, the cum gap (US chips
+1) How much is idle comes from gap model v4.9 (v4.8 before WS20, v4.7 before WS19). Per scenario (base, power at gov pace) and year, the cum gap (US chips
    minus power for AI, facility GW at design peak) is a two-piece normal fitted to the model's P10 / P50 / P90. Years
    are joined by a Gaussian chain whose links come from the model's own quantiles:
    corr(cum[t-1], cum[t]) = (var cum[t] + var cum[t-1] - var gap[t]) / (2 sd[t-1] sd[t]).
@@ -367,7 +367,7 @@ checks["base_split_idle_weighted_2028"] = {g: round(float((w_base[g] * avg_pow[2
 
 out = {
     "basis": {"draws": N, "seed": int(I["seed"]), "inputs": inp, "gap_model": gap_path, "money": [mb_path, mi_path],
-              "unit": "facility GW at design peak (gap model v4.8); $B nominal per year unless noted",
+              "unit": "facility GW at design peak (gap model v4.9); $B nominal per year unless noted",
               "groups": I["group_names"]},
     "idle_chips": idle_chips,
     "idle_power": idle_power,
