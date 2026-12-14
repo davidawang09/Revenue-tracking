@@ -29,6 +29,7 @@ def J(rel):
 
 
 G = J("model/results/gap_results_v4.json")
+SL = J("sites/out/site_ledger.json")          # named-site ledger (sites/site_ledger.py)
 LEDGER = J("catalog/out/bottleneck_ledger.json")["rows"]
 R = J("supply/rent/out/rent_balance.json")
 D = J("supply/dram/out/dram_balance.json")
@@ -773,6 +774,7 @@ def sec_gap():
 <li><b>Power.</b> Grid hookups come from the operators’ large-load schedules by region (PJM, ERCOT, MISO, the Southeast, SPP, the West), cut by a realization rate. On-site load comes from turbines, engines and fuel cells that switch on. We then take the AI share of new data-center power ({pc(BASE[2026]['ai_share'][1])} in 2026) and adjust for the months between delivery and power-on.</li>
 <li><b>Unit.</b> One watt of chip power needs 1.88 W at the facility, counted product by product {lb('E')}. Epoch’s bases are 2.23× and 2.5×. This choice matters: see section 7.</li>
 <li><b>The weighted view</b> gives 30% to a case in which power arrives at the pace of government data. In that case the 2027 gap is {sg(gov[2027]['gap'][1], 1)} GW and chips set the level in {pc(gov[2027]['p_chips_bind'])} of runs.</li>
+<li><b>Site check.</b> A site-by-site build does not confirm the 2027 power number. Named sites support {hu(SL['summary']['2027']['named_mw'] / 1000, 1)} GW of the {hu(BASE[2027]['total_on'][1], 1)} GW that the model switches on in 2027 ({pc(SL['summary']['2027']['named_share'])}) {lb('Fs')}. For 2026 the same site tracker shows {pc(SL['summary']['2026']['tracker_share'])} of the model’s number. Utility data and equipment orders support the other {hu(SL['summary']['2027']['not_named_mw'] / 1000, 1)} GW. No public site list dates it. Chips set the level in 2027 only if power switched on is more than about {hu(SL['breakeven_2027']['power_switched_on_gw'], 0)} GW {lb('I')}. The full table is in report/site_ledger_2027.html.</li>
 <li><b>Other forecasts.</b> SemiAnalysis’s site count gives about {hu(ck['sa_2027_us_dc_facility'])} GW (2027) and {hu(ck['sa_2028_us_dc_facility'])} GW (2028) of new US data-center power on our facility basis {lb('Fs')}, against {hu(ck['model_2027_total_on_p50'], 1)} and {hu(ck['model_2028_total_on_p50'], 1)} GW that switch on in our base {lb('E')}. On global chips for 2028 the two agree ({hu(ck['sa_2028_chips_global_facility'], 1)} against {hu(ck['model_2028_chips_global_p50'], 1)} GW). If SemiAnalysis is right on power, the surplus of power is far larger (the Overbuild scenario in section 7).</li>
 </ul>
 </section>"""

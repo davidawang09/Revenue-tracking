@@ -1,0 +1,452 @@
+{
+ "about": "Named-site ledger. Facility MW added in each calendar year, against gap model v4.11 (base case).",
+ "tracker_pull_date": "2026-12-14",
+ "sites_in_tracker": 79,
+ "changes_since_model_pull": [
+  {
+   "site": "Microsoft Fairwater Wisconsin",
+   "year_end": 2027,
+   "old_mw": 885,
+   "new_mw": 442
+  },
+  {
+   "site": "Microsoft Fairwater Wisconsin",
+   "year_end": 2028,
+   "old_mw": 2715,
+   "new_mw": 885
+  }
+ ],
+ "summary": {
+  "2026": {
+   "model_total_gw": [
+    11.6,
+    14.7,
+    18.8
+   ],
+   "tracker_mw": 11533,
+   "tracker_share": 0.7845,
+   "company_phase_mw": 0,
+   "onsite_project_mw": 0,
+   "named_mw": 11533,
+   "named_share": 0.7845,
+   "not_named_mw": 3167,
+   "onsite_group_mw": 0,
+   "onsite_tail_mw": 0
+  },
+  "2027": {
+   "model_total_gw": [
+    21.9,
+    28.8,
+    37.4
+   ],
+   "tracker_mw": 8948,
+   "tracker_share": 0.3107,
+   "company_phase_mw": 2140,
+   "onsite_project_mw": 2029,
+   "named_mw": 13116,
+   "named_share": 0.4554,
+   "not_named_mw": 15684,
+   "onsite_group_mw": 2817,
+   "onsite_tail_mw": 1077
+  },
+  "2028": {
+   "model_total_gw": [
+    29.6,
+    39.8,
+    52.4
+   ],
+   "tracker_mw": 13779,
+   "tracker_share": 0.3462,
+   "company_phase_mw": -1660,
+   "onsite_project_mw": 4819,
+   "named_mw": 16938,
+   "named_share": 0.4256,
+   "not_named_mw": 22862,
+   "onsite_group_mw": 3818,
+   "onsite_tail_mw": 3472
+  }
+ },
+ "lines": {
+  "2026": {
+   "model_grid_gw": [
+    9.1,
+    12.0,
+    15.9
+   ],
+   "model_onsite_gw": [
+    2.0,
+    2.7,
+    3.6
+   ],
+   "named_grid_mw": 8308,
+   "named_onsite_mw": 240,
+   "named_both_mw": 2985,
+   "grid_share": [
+    0.692,
+    0.941
+   ],
+   "onsite_share": [
+    0.089,
+    1.194
+   ]
+  },
+  "2027": {
+   "model_grid_gw": [
+    14.8,
+    20.3,
+    27.4
+   ],
+   "model_onsite_gw": [
+    5.0,
+    8.5,
+    12.9
+   ],
+   "named_grid_mw": 6179,
+   "named_onsite_mw": 5972,
+   "named_both_mw": 965,
+   "grid_share": [
+    0.304,
+    0.352
+   ],
+   "onsite_share": [
+    0.703,
+    0.816
+   ]
+  },
+  "2028": {
+   "model_grid_gw": [
+    17.9,
+    25.2,
+    34.6
+   ],
+   "model_onsite_gw": [
+    8.3,
+    14.5,
+    22.2
+   ],
+   "named_grid_mw": 7447,
+   "named_onsite_mw": 9291,
+   "named_both_mw": 200,
+   "grid_share": [
+    0.296,
+    0.303
+   ],
+   "onsite_share": [
+    0.641,
+    0.655
+   ]
+  }
+ },
+ "regions": {
+  "2026": {
+   "PJM": {
+    "model_grid_gw": [
+     3.8,
+     4.9,
+     6.3
+    ],
+    "named_grid_mw": 1072,
+    "named_both_mw": 779,
+    "share": 0.219,
+    "share_with_both": 0.378,
+    "sites": 11
+   },
+   "ERCOT": {
+    "model_grid_gw": [
+     1.0,
+     1.6,
+     2.4
+    ],
+    "named_grid_mw": 1050,
+    "named_both_mw": 866,
+    "share": 0.656,
+    "share_with_both": 1.197,
+    "sites": 9
+   },
+   "MISO": {
+    "model_grid_gw": [
+     0.8,
+     1.3,
+     2.0
+    ],
+    "named_grid_mw": 2612,
+    "named_both_mw": 0,
+    "share": 2.009,
+    "share_with_both": 2.009,
+    "sites": 9
+   },
+   "SERC": {
+    "model_grid_gw": [
+     1.1,
+     1.7,
+     2.5
+    ],
+    "named_grid_mw": 1236,
+    "named_both_mw": 1340,
+    "share": 0.727,
+    "share_with_both": 1.515,
+    "sites": 8
+   },
+   "WECC": {
+    "model_grid_gw": [
+     0.8,
+     1.3,
+     2.0
+    ],
+    "named_grid_mw": 1081,
+    "named_both_mw": 0,
+    "share": 0.832,
+    "share_with_both": 0.832,
+    "sites": 7
+   },
+   "SPP": {
+    "model_grid_gw": [
+     0.6,
+     0.9,
+     1.4
+    ],
+    "named_grid_mw": 973,
+    "named_both_mw": 0,
+    "share": 1.081,
+    "share_with_both": 1.081,
+    "sites": 6
+   },
+   "NY/NE": {
+    "model_grid_gw": [
+     0.0,
+     0.1,
+     0.2
+    ],
+    "named_grid_mw": 284,
+    "named_both_mw": 0,
+    "share": 2.84,
+    "share_with_both": 2.84,
+    "sites": 2
+   }
+  },
+  "2027": {
+   "PJM": {
+    "model_grid_gw": [
+     4.8,
+     6.7,
+     8.8
+    ],
+    "named_grid_mw": 1378,
+    "named_both_mw": 250,
+    "share": 0.206,
+    "share_with_both": 0.243,
+    "sites": 9
+   },
+   "ERCOT": {
+    "model_grid_gw": [
+     2.0,
+     3.8,
+     6.0
+    ],
+    "named_grid_mw": 218,
+    "named_both_mw": 0,
+    "share": 0.057,
+    "share_with_both": 0.057,
+    "sites": 3
+   },
+   "MISO": {
+    "model_grid_gw": [
+     1.8,
+     3.0,
+     4.8
+    ],
+    "named_grid_mw": 3490,
+    "named_both_mw": 0,
+    "share": 1.163,
+    "share_with_both": 1.163,
+    "sites": 9
+   },
+   "SERC": {
+    "model_grid_gw": [
+     1.6,
+     2.8,
+     4.4
+    ],
+    "named_grid_mw": 266,
+    "named_both_mw": 715,
+    "share": 0.095,
+    "share_with_both": 0.35,
+    "sites": 2
+   },
+   "WECC": {
+    "model_grid_gw": [
+     1.2,
+     2.2,
+     3.5
+    ],
+    "named_grid_mw": 379,
+    "named_both_mw": 0,
+    "share": 0.172,
+    "share_with_both": 0.172,
+    "sites": 3
+   },
+   "SPP": {
+    "model_grid_gw": [
+     0.8,
+     1.4,
+     2.3
+    ],
+    "named_grid_mw": 252,
+    "named_both_mw": 0,
+    "share": 0.18,
+    "share_with_both": 0.18,
+    "sites": 2
+   },
+   "NY/NE": {
+    "model_grid_gw": [
+     0.1,
+     0.2,
+     0.5
+    ],
+    "named_grid_mw": 196,
+    "named_both_mw": 0,
+    "share": 0.98,
+    "share_with_both": 0.98,
+    "sites": 1
+   }
+  },
+  "2028": {
+   "PJM": {
+    "model_grid_gw": [
+     5.1,
+     7.5,
+     10.4
+    ],
+    "named_grid_mw": 783,
+    "named_both_mw": 200,
+    "share": 0.104,
+    "share_with_both": 0.131,
+    "sites": 3
+   },
+   "ERCOT": {
+    "model_grid_gw": [
+     2.5,
+     4.8,
+     8.0
+    ],
+    "named_grid_mw": 400,
+    "named_both_mw": 0,
+    "share": 0.083,
+    "share_with_both": 0.083,
+    "sites": 1
+   },
+   "MISO": {
+    "model_grid_gw": [
+     2.5,
+     4.0,
+     6.5
+    ],
+    "named_grid_mw": 5948,
+    "named_both_mw": 0,
+    "share": 1.487,
+    "share_with_both": 1.487,
+    "sites": 8
+   },
+   "SERC": {
+    "model_grid_gw": [
+     2.0,
+     3.5,
+     5.5
+    ],
+    "named_grid_mw": 0,
+    "named_both_mw": 0,
+    "share": 0.0,
+    "share_with_both": 0.0,
+    "sites": 0
+   },
+   "WECC": {
+    "model_grid_gw": [
+     1.5,
+     2.8,
+     4.5
+    ],
+    "named_grid_mw": 126,
+    "named_both_mw": 0,
+    "share": 0.045,
+    "share_with_both": 0.045,
+    "sites": 1
+   },
+   "SPP": {
+    "model_grid_gw": [
+     1.0,
+     1.8,
+     3.0
+    ],
+    "named_grid_mw": 190,
+    "named_both_mw": 0,
+    "share": 0.106,
+    "share_with_both": 0.106,
+    "sites": 1
+   },
+   "NY/NE": {
+    "model_grid_gw": [
+     0.1,
+     0.3,
+     0.7
+    ],
+    "named_grid_mw": 0,
+    "named_both_mw": 0,
+    "share": 0.0,
+    "share_with_both": 0.0,
+    "sites": 0
+   }
+  }
+ },
+ "onsite_equipment_view": {
+  "2027": {
+   "overbuild_ratio": 1.402,
+   "model_nameplate_gw": 12,
+   "nameplate_mw": {
+    "match": 4846,
+    "group": 3950,
+    "site": 2844,
+    "tail": 1510
+   },
+   "nameplate_sum_mw": 13150,
+   "single_site_share": 0.585,
+   "group_share": 0.3,
+   "tail_share": 0.115,
+   "single_site_load_mw": 5485
+  },
+  "2028": {
+   "overbuild_ratio": 1.443,
+   "model_nameplate_gw": 21,
+   "nameplate_mw": {
+    "match": 4707,
+    "group": 5510,
+    "site": 6953,
+    "tail": 5010
+   },
+   "nameplate_sum_mw": 22180,
+   "single_site_share": 0.526,
+   "group_share": 0.248,
+   "tail_share": 0.226,
+   "single_site_load_mw": 8080
+  }
+ },
+ "tracker_steps_by_half_year_mw": {
+  "2025 H1": 2006,
+  "2025 H2": 3034,
+  "2026 H1": 6014,
+  "2026 H2": 5519,
+  "2027 H1": 3614,
+  "2027 H2": 5334,
+  "2028 H1": 3945,
+  "2028 H2": 9834
+ },
+ "lab_chain_campuses": {
+  "plan_2027_gw": 6.53,
+  "expected_2027_gw": 4.56
+ },
+ "breakeven_2027": {
+  "power_switched_on_gw": 25.1,
+  "base_gw": 28.8,
+  "chips_gw": 28.6,
+  "usable_power_gw": 32.1
+ }
+}

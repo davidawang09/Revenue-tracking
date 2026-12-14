@@ -1,0 +1,103 @@
+kind	name	state	region	buyer	supply	supply_note	add_2026_mw	add_2027_mw	add_2028_mw	tracker_step_date_2027	expected_2027_mw_after_slips	onsite_equipment_2027_nameplate_mw	basis	note
+tracked site	Goodnight	TX	ERCOT	Google	on-site	off-grid site (tracker class)	0	1294	0	2027-10-01		356	Epoch AI timeline	
+tracked site	QTS Cedar Rapids	IA	MISO	Meta	grid	Alliant Energy	627	960	0	2027-11-15			Epoch AI timeline	
+tracked site	Crusoe Abilene Expansion	TX	ERCOT	Microsoft	on-site	about 19 aeroderivative turbines, 933 MW permit	0	941	0	2027-11-11	585	500	Epoch AI timeline	
+tracked site	Colossus 2	TN	SERC	SpaceX (xAI)	both	Southaven gas turbines and TVA grid	1357	715	0	2027-03-05	593	1190	Epoch AI timeline	
+tracked site	OpenAI Stargate Shackelford	TX	ERCOT	OpenAI and its cloud partners	on-site	off-grid site (tracker class)	0	588	1372	2027-11-18	434	1400	Epoch AI timeline	
+tracked site	Google Fort Wayne	IN	PJM	Google	grid		207	414	414	2027-08-28			Epoch AI timeline	
+tracked site	CoreWeave Ellendale ND	ND	MISO	OpenAI and its cloud partners	grid		26	406	0	2027-06-01	218		Epoch AI timeline	
+tracked site	Google Cedar Rapids	IA	MISO	Google	grid		175	349	0	2027-12-26			Epoch AI timeline	
+tracked site	Anthropic River Bend	LA	MISO	Anthropic (Amazon, Google, Fluidstack)	grid		0	330	0	2027-12-31	301		Epoch AI timeline	
+tracked site	OpenAI Stargate Lordstown	OH	PJM	OpenAI and its cloud partners	grid		0	300	0	2027-03-01	49		Epoch AI timeline	
+tracked site	Meta Montgomery	AL	SERC	Meta	grid		199	266	0	2027-02-23			Epoch AI timeline	
+tracked site	Meta Prometheus	OH	PJM	Meta	both	Williams on-site gas (Socrates) and AEP grid	779	250	200	2027-07-14		300	Epoch AI timeline	
+tracked site	Meta Bowling Green	OH	PJM	Meta	on-site	Williams on-site gas plant	0	220	350	2027-04-01		300	Epoch AI timeline	
+tracked site	Anthropic Lake Mariner	NY	NY/NE	Anthropic (Amazon, Google, Fluidstack)	grid		245	196	0	2027-03-31	178		Epoch AI timeline	
+tracked site	Google Storey County	NV	WECC	Google	grid		0	175	0	2027-06-30			Epoch AI timeline	
+tracked site	Google Lincoln	NE	SPP	Google	grid		170	169	0	2027-10-01			Epoch AI timeline	
+tracked site	AWS New Albany	OH	PJM	Amazon	grid		119	150	0	2027-07-01			Epoch AI timeline	
+tracked site	Amazon Madison Mega Site	MS	MISO	Anthropic (Amazon, Google, Fluidstack)	grid		0	137	341	2027-03-01			Epoch AI timeline	
+tracked site	QTS Eagle Mountain	UT	WECC	Meta	grid		274	137	0	2027-07-01			Epoch AI timeline	
+tracked site	Vantage TX1	TX	ERCOT	Other	grid		45	134	0	2027-08-31			Epoch AI timeline	
+tracked site	QTS Richmond 3	VA	PJM	Other	grid	Dominion Energy	202	134	0	2027-02-13			Epoch AI timeline	
+tracked site	CoreWeave Lancaster Greenfield site	PA	PJM	OpenAI and its cloud partners	grid		0	124	0	2027-06-30			Epoch AI timeline	
+tracked site	Google Columbus	OH	PJM	Google	grid		104	100	0	2027-07-01			Epoch AI timeline	
+tracked site	CoreWeave Chester VA	VA	PJM	OpenAI and its cloud partners	grid		76	83	0	2027-06-30			Epoch AI timeline	
+tracked site	CoreWeave Muskogee OK	OK	SPP	OpenAI and its cloud partners	grid		98	83	0	2027-12-31			Epoch AI timeline	
+tracked site	AWS Berwick	PA	PJM	Anthropic (Amazon, Google, Fluidstack)	grid		73	73	0	2027-08-01			Epoch AI timeline	
+tracked site	Amazon Ridgeland	MS	MISO	Anthropic (Amazon, Google, Fluidstack)	grid	Entergy	273	68	667	2027-02-09			Epoch AI timeline	
+tracked site	Meta Cheyenne	WY	WECC	Meta	grid		182	67	0	2027-02-15			Epoch AI timeline	
+tracked site	Anthropic Barber Lake	TX	ERCOT	Anthropic (Amazon, Google, Fluidstack)	grid		244	56	0	2027-04-30	281		Epoch AI timeline	
+tracked site	CoreWeave Denton TX	TX	ERCOT	OpenAI and its cloud partners	grid		273	28	0	2027-05-31			Epoch AI timeline	
+tracked site	OpenAI Stargate New Mexico	NM	WECC	OpenAI and its cloud partners	on-site	off-grid site (tracker class)	0	0	2450			800	Epoch AI timeline	
+tracked site	Meta Hyperion	LA	MISO	Meta	grid	Entergy	0	0	1508				Epoch AI timeline	
+tracked site	OpenAI Stargate Michigan	MI	MISO	OpenAI and its cloud partners	grid		0	0	1383				Epoch AI timeline	
+tracked site	OpenAI Stargate Wisconsin	WI	MISO	OpenAI and its cloud partners	grid		0	0	1300				Epoch AI timeline	
+tracked site	OpenAI Stargate Milam	TX	ERCOT	OpenAI and its cloud partners	on-site	SB Energy on-site power	0	0	1200				Epoch AI timeline	
+tracked site	Anthropic-Amazon New Carlisle	IN	MISO	Anthropic (Amazon, Google, Fluidstack)	grid		493	0	1066				Epoch AI timeline	
+tracked site	Microsoft Fairwater Wisconsin	WI	MISO	Microsoft	grid	WE Energies	442	0	443				Epoch AI timeline	Tracker dates changed after the models ran.
+tracked site	Coreweave Helios	TX	ERCOT	OpenAI and its cloud partners	grid		200	0	400				Epoch AI timeline	
+tracked site	STACK Infrastructure NVA02	VA	PJM	Other	grid		0	0	369				Epoch AI timeline	
+tracked site	Google Omaha	NE	SPP	Google	grid		95	0	190				Epoch AI timeline	
+tracked site	Meta Los Lunas	NM	WECC	Meta	grid		147	0	126				Epoch AI timeline	
+tracked site	Anthropic Abernathy	TX	ERCOT	Anthropic (Amazon, Google, Fluidstack)	on-site	off-grid site (tracker class)	240	0	0				Epoch AI timeline	
+tracked site	Colossus 1	TN	SERC	Anthropic (Amazon, Google, Fluidstack)	both	gas turbines and TVA grid	-17	0	0				Epoch AI timeline	
+tracked site	Core42 Lake Mariner	NY	NY/NE	Other	grid		39	0	0				Epoch AI timeline	
+tracked site	CoreWeave Dalton 1 & 2	GA	SERC	OpenAI and its cloud partners	grid		40	0	0				Epoch AI timeline	
+tracked site	CoreWeave Marble NC	NC	SERC	OpenAI and its cloud partners	grid		91	0	0				Epoch AI timeline	
+tracked site	Google Arcola	VA	PJM	Google	grid		93	0	0				Epoch AI timeline	
+tracked site	Google Bristow	VA	PJM	Google	grid		78	0	0				Epoch AI timeline	
+tracked site	Google Council Bluffs (East)	IA	MISO	Google	grid		94	0	0				Epoch AI timeline	
+tracked site	Google Kansas City East	MO	SPP	Google	grid		126	0	0				Epoch AI timeline	
+tracked site	Google Lancaster	OH	PJM	Google	grid		0	0	0				Epoch AI timeline	
+tracked site	Google Mesa	AZ	WECC	Google	grid		111	0	0				Epoch AI timeline	
+tracked site	Google Midlothian	TX	ERCOT	Google	grid		123	0	0				Epoch AI timeline	
+tracked site	Google New Albany	OH	PJM	Google	grid		0	0	0				Epoch AI timeline	
+tracked site	Google Papillion	NE	SPP	Google	grid		0	0	0				Epoch AI timeline	
+tracked site	Google Pryor (North)	OK	SPP	Google	grid		379	0	0				Epoch AI timeline	
+tracked site	Google Red Oak	TX	ERCOT	Google	grid		92	0	0				Epoch AI timeline	
+tracked site	Google The Dalles	OR	WECC	Google	grid		92	0	0				Epoch AI timeline	
+tracked site	Meta Aiken	SC	SERC	Meta	grid		168	0	0				Epoch AI timeline	
+tracked site	Meta Eagle Mountain	UT	WECC	Meta	grid	Williams	0	0	0				Epoch AI timeline	
+tracked site	Meta Gallatin	TN	SERC	Meta	grid		114	0	0				Epoch AI timeline	
+tracked site	Meta Huntsville	AL	SERC	Meta	grid	Tennessee Valley Authority,NextEra Energy Resource	198	0	0				Epoch AI timeline	
+tracked site	Meta Jeffersonville	IN	MISO	Meta	grid		241	0	0				Epoch AI timeline	
+tracked site	Meta Kuna	ID	WECC	Meta	grid	Idaho Power Company	198	0	0				Epoch AI timeline	
+tracked site	Meta Rosemount	MN	MISO	Meta	grid		241	0	0				Epoch AI timeline	
+tracked site	Meta Sarpy	NE	SPP	Meta	grid		105	0	0				Epoch AI timeline	
+tracked site	Meta Temple	TX	ERCOT	Meta	grid		33	0	0				Epoch AI timeline	
+tracked site	Meta-QTS Hillsboro 2	OR	WECC	Meta	grid	Portland General Electric,Avangrid	0	0	0				Epoch AI timeline	
+tracked site	Microsoft Fairwater Atlanta	GA	SERC	Microsoft	grid	Georgia Power	426	0	0				Epoch AI timeline	
+tracked site	Microsoft Goodyear	AZ	WECC	Microsoft	grid		0	0	0				Epoch AI timeline	
+tracked site	Microsoft Project Osmium	IA	MISO	OpenAI and its cloud partners	grid		0	0	0				Epoch AI timeline	
+tracked site	Microsoft SAT14	TX	ERCOT	Microsoft	grid		40	0	0				Epoch AI timeline	
+tracked site	Microsoft SAT40	TX	ERCOT	Microsoft	grid		0	0	0				Epoch AI timeline	
+tracked site	Microsoft-Nebius New Jersey	NJ	PJM	Other	grid		70	0	0				Epoch AI timeline	
+tracked site	OpenAI Stargate Abilene	TX	ERCOT	OpenAI and its cloud partners	both	grid service and an on-site gas plant	866	0	0				Epoch AI timeline	
+tracked site	QTS Richmond 1	VA	PJM	Other	grid	Dominion Energy	0	0	0				Epoch AI timeline	
+tracked site	QTS Richmond 2	VA	PJM	Other	grid	Dominion Energy	50	0	0				Epoch AI timeline	
+tracked site	Stream Phoenix	AZ	WECC	Other	grid		77	0	0				Epoch AI timeline	
+tracked site	xAI QTS Atlanta	GA	SERC	SpaceX (xAI)	grid		0	0	0				Epoch AI timeline	
+company-dated phase	Stargate Port Washington, WI - first phase	WI	MISO	OpenAI and its cloud partners	grid	grid (WE Energies)	0	650	-650		239		company dates (lab-chain ledger)	The tracker dates the full campus in 2028.
+company-dated phase	Stargate Dona Ana County, NM - first phase	NM	WECC	OpenAI and its cloud partners	on-site	on-site gas and Bloom fuel cells	0	600	-600		0		company dates (lab-chain ledger)	The tracker dates the full campus in 2028.
+company-dated phase	Stargate Saline Township, MI - first phase	MI	MISO	OpenAI and its cloud partners	grid	grid (DTE, 1.4 GW, 19-year contract)	0	350	-350		175		company dates (lab-chain ledger)	The tracker dates the full campus in 2028.
+company-dated phase	Stargate Milam County, TX - first phase	TX	ERCOT	OpenAI and its cloud partners	on-site	on-site	0	300	-300		441		company dates (lab-chain ledger)	The tracker dates the full campus in 2028.
+company-dated phase	Hawesville, KY	KY	MISO	Anthropic (Amazon, Google, Fluidstack)	grid	grid (about 480 MW at the former smelter)	0	240	240		96		company dates (lab-chain ledger)	The tracker does not list this site.
+on-site project	Anthropic (ERock 470 MW and the >1.5 GW Texas flagship)	TX	ERCOT		on-site	equipment orders (on-site power ledger)	0	535	693			750	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site project	Joule Utah (Caterpillar G3520K, 4 GW plan)	UT	WECC		on-site	equipment orders (on-site power ledger)	0	285	554			400	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site project	Google Wyoming fuel cells (Bloom, 900 MW)	WY	WECC		on-site	equipment orders (on-site power ledger)	0	246	273			344	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site project	Chevron / Microsoft Project Kilby, West Texas (2.67 GW)	TX	ERCOT		on-site	equipment orders (on-site power ledger)	0	214	1040			300	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site project	AIP Monarch WV (Caterpillar 2 GW)	WV	PJM		on-site	equipment orders (on-site power ledger)	0	214	485			300	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site project	Nexus Hubbard TX (~750 MW of engines ordered)	TX	ERCOT		on-site	equipment orders (on-site power ledger)	0	214	277			300	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site project	Meta El Paso (ERock 366 MW)	TX	WECC		on-site	equipment orders (on-site power ledger)	0	214	35			300	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site project	Liberty / PowerBridge West Texas (Bergen 500 MW)	TX	ERCOT		on-site	equipment orders (on-site power ledger)	0	107	277			150	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site project	Homer City, Pennsylvania (4.4 GW, 7 x GE 7HA.02)	PA	PJM		on-site	equipment orders (on-site power ledger)	0	0	1040			0	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site project	Google Wyoming (Mitsubishi J-class, >1 GW, with 900 MW of Bloom)	WY	WECC		on-site	equipment orders (on-site power ledger)	0	0	146			0	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site group	Bloom sites outside Jupiter (Oracle firm 1.2 GW, AEP, Nebius 328 MW, Equinix, others)				on-site	equipment orders (on-site power ledger)	0	785	769			1100	equipment energized, median, nameplate / overbuild ratio	A maker or a buyer is named. No single site.
+on-site group	Wartsila US data-center plants (BTM part)				on-site	equipment orders (on-site power ledger)	0	571	624			800	equipment energized, median, nameplate / overbuild ratio	A maker or a buyer is named. No single site.
+on-site group	Fermi America, Pacifico, Dynamis fleets, Crusoe Wyoming and other named sites				on-site	equipment orders (on-site power ledger)	0	428	832			600	equipment energized, median, nameplate / overbuild ratio	A maker or a buyer is named. No single site.
+on-site group	Microsoft other BTM (Crusoe leases and others, >2 GW signed)				on-site	equipment orders (on-site power ledger)	0	285	693			400	equipment energized, median, nameplate / overbuild ratio	A maker or a buyer is named. No single site.
+on-site group	Others (Pacifico GW Ranch, Fermi America, Crusoe/Tallgrass Wyoming, others)				on-site	equipment orders (on-site power ledger)	0	285	693			400	equipment energized, median, nameplate / overbuild ratio	A maker or a buyer is named. No single site.
+on-site group	Crusoe / Bergen (438 MW firm + 310 MW LOI)				on-site	equipment orders (on-site power ledger)	0	250	139			350	equipment energized, median, nameplate / overbuild ratio	A maker or a buyer is named. No single site.
+on-site group	E-Finity / Bergen (400 MW)				on-site	equipment orders (on-site power ledger)	0	214	69			300	equipment energized, median, nameplate / overbuild ratio	A maker or a buyer is named. No single site.
+on-site long tail	Long tail (22 makers with multi-hundred-MW data-center orders)				on-site	equipment orders (on-site power ledger)	0	1077	3472			1510	equipment energized, median, nameplate / overbuild ratio	No names.

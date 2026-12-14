@@ -1776,6 +1776,69 @@ with exit code 1 if a check fails.
 python3 -I catalog/build_audit_2027_2028.py
 ```
 
+## Named sites against the model: the site ledger (2026-12-14)
+
+`sites/site_ledger.py` answers one question. How much of the model's "power
+switched on" has a named site behind it? For 2027 the answer is 46%.
+
+The model does not build 2027 from sites. Grid hookups (20.3 GW) are seven
+regional ranges that we set from utility and grid-operator data [E]. On-site
+load (8.5 GW) comes from equipment deliveries by maker [E]. The ledger is a
+check on both lines. It joins three lists and counts each site one time:
+
+1. Epoch AI's tracker of 79 US campuses (download of 2026-12-14).
+2. Five phases from the lab-chain ledger (WS18). The company dates these
+   phases earlier than the tracker, or the tracker does not list the site.
+3. Ten on-site power projects from WS7 at sites that the tracker does not date.
+
+| | 2026 | 2027 | 2028 |
+|---|---|---|---|
+| Model: power switched on, GW, P50 (P10 to P90) | 14.7 (11.6 to 18.8) | 28.8 (21.9 to 37.4) | 39.8 (29.6 to 52.4) |
+| Tracked sites on the tracker's dates, GW | 11.5 | 8.9 | 13.8 |
+| Share of the model's P50 | 78% | 31% | 35% |
+| All named sites, GW | 11.5 | 13.1 | 16.9 |
+| Share of the model's P50 | 78% | 46% | 43% |
+| No named site, GW | 3.2 | 15.7 | 22.9 |
+
+What the numbers show:
+
+- Grid line in 2027: named sites cover 6.2 GW of 20.3 GW (30%). Cover by
+  region: MISO 116%, NY/NE 98%, PJM 21%, SPP 18%, WECC 17%, SERC 10%, ERCOT 6%.
+- On-site line in 2027: named sites cover 6.0 GW of 8.5 GW (70%). In
+  the equipment view, 58% of the nameplate is at one named site, 30% names
+  a maker or a buyer, and 11% is a long tail with no names.
+- 2026 is the control year. Meter data support the model's 2026 number, and
+  the tracker shows 78% of it. For 2027 the tracker shows 31%. Tracker
+  steps by half-year: 6.0 and 5.5 GW in 2026, 3.6 and 5.3 GW in 2027.
+- Thus the model needs 15.7 GW in 2027 from capacity that no public site
+  list dates: later phases at tracked campuses, cloud and colocation sites
+  outside the tracker, and on-site plants with no named site [I]. Utility
+  data and equipment orders support this part. Site data do not.
+- Break-even [I]: chips are the limit in 2027 (P50) only if power switched on
+  is more than about 25 GW. The base case has 28.8 GW. If only the
+  named sites deliver, power is the limit in 2027.
+- Tracker dates slip. The lab-chain model expects 4.6 GW from 6.5 GW of
+  planned 2027 capacity at its 20 campuses.
+
+A change in the tracker after the models ran [Fs]: Epoch moved Microsoft
+Fairwater Wisconsin. Building 2 (443 MW) moved from 2027 to September 2028,
+and the end-2028 value fell from 2,715 MW to 885 MW. Epoch gives the power
+supply as the probable cause: the gas plants for this load start in phases
+from 2027 to the middle of 2028. The site tables in
+`sites/out/epoch_us_sites.tsv`, the regional ledger and the lab-chain model
+still use the download of 2026-12-09. WORKPLAN row 28 is the re-run.
+
+Limits. The supply class of each site (grid, on-site, both) is our estimate
+[E]; four sites have both supplies. A tracker step is the full design power
+of a building on its first day, and metered load increases more slowly. This
+is why named sites are more than the model's number in some regions in 2026.
+The named-site total uses planned dates, not dates after slips.
+
+Outputs: `sites/out/site_ledger.tsv` (one row for each site or project),
+`sites/out/site_ledger.json` (roll-ups) and `report/site_ledger_2027.html`
+(the page for the reader). WORKPLAN row 29 is the site-level build of the
+part that has no named site.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -2512,7 +2575,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
 | `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors). The charts are inline SVG. The numbers come from the model outputs (half-up rounding); the sentences, the dated releases and the positioning rules are in the script |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
-| `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-14 (gap model v4.11) |
+| `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-14 (gap model v4.11). `site_ledger_2027.html`: named sites against the model's power switched on |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
@@ -2524,6 +2587,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group |
 | `sites/site_detail.py` | Named-chip coverage per site and "MW with no named chips" |
+| `sites/site_ledger.py` | Named-site ledger: joins the Epoch sites, the WS18 campus phases and the WS7 on-site projects, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
 | `sites/epoch_explore.py` | Quick look at the Epoch files |
 | `sites/out/` | Derived site tables (Epoch data as of 2026-12) |
 | `gov/fetch_gov.sh` | Downloads the EIA, Census, PJM, MISO, ERCOT and Texas PUC files |
@@ -2630,6 +2694,9 @@ bash sites/fetch_epoch.sh data/epoch
 python3 -I sites/epoch_sites.py data/epoch sites/out/epoch_us_sites.tsv
 python3 -I sites/site_rollup.py sites/out/epoch_us_sites.tsv data/epoch
 python3 -I sites/site_detail.py sites/out/epoch_us_sites.tsv data/epoch sites/site_rollup.py sites/out/site_detail.json
+# Named-site ledger. It reads a fresh Epoch download and the outputs of the grid, on-site, lab-chain and gap models,
+# so run it after those models. It also lists the tracker dates that changed after sites/out/epoch_us_sites.tsv was made.
+python3 -I sites/site_ledger.py data/epoch
 
 bash gov/fetch_gov.sh data/gov
 python3 -I gov/eia_region.py data/gov/eia860m/oct2026.xlsx gov/out/eia_region.json

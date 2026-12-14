@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 32,
- "n_files": 149,
+ "n_files": 152,
  "assets": [
   {
    "id": "sites_epoch",
@@ -24,7 +24,7 @@
    "check": "epoch_sites",
    "as_of": "2026-12-09",
    "label": "F",
-   "feeds": "regional ledger (gov/gov_ledger.py); WS18 lab chains; WS15 site checks",
+   "feeds": "regional ledger (gov/gov_ledger.py); WS18 lab chains; WS15 site checks; named-site ledger (sites/site_ledger.py)",
    "files": [
     {
      "path": "sites/epoch_explore.py",
@@ -51,16 +51,28 @@
      "what": null
     },
     {
+     "path": "sites/out/site_ledger.json",
+     "what": null
+    },
+    {
+     "path": "sites/out/site_ledger.tsv",
+     "what": null
+    },
+    {
      "path": "sites/site_detail.py",
      "what": "Named-chip coverage per site and \"MW with no named chips\""
+    },
+    {
+     "path": "sites/site_ledger.py",
+     "what": "Named-site ledger: joins the Epoch sites, the WS18 campus phases and the WS7 on-site projects, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html`"
     },
     {
      "path": "sites/site_rollup.py",
      "what": "Rolls the sites up by grid region and buyer group"
     }
    ],
-   "n_files": 8,
-   "bytes": 49129,
+   "n_files": 11,
+   "bytes": 100806,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
