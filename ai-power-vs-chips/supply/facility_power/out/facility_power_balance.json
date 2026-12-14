@@ -1308,33 +1308,33 @@
  "site_checks": [
   {
    "site": "Stargate Abilene (Oracle, Crusoe; GB200)",
-   "chips": 300000,
-   "disclosed_mw": 618,
+   "chips": 455000,
+   "disclosed_mw": 832,
    "disclosed_basis": "IT",
    "model_in_rack_mw": [
-    503.0,
-    525.0,
-    543.0
+    764.0,
+    796.0,
+    824.0
    ],
    "model_it_mw": [
-    567.0,
-    594.0,
-    620.0
+    860.0,
+    901.0,
+    941.0
    ],
    "model_facility_mw": [
-    762.0,
-    815.0,
-    870.0
+    1156.0,
+    1236.0,
+    1319.0
    ],
-   "basis_1_9_facility_mw": 684.0,
-   "epoch_flat_facility_mw": 900.0,
-   "note": "Oracle's September 2026 call: 6 of 8 buildings delivered, 618 MW (Fs); Crusoe: up to ~50k GPUs per building and 200 MW+ of IT for buildings 1-2 (Fs via Epoch). 618 MW read as IT (I).",
+   "basis_1_9_facility_mw": 1037.0,
+   "epoch_flat_facility_mw": 1365.0,
+   "note": "Oracle's December 2026 call (2026-12-14): all 8 buildings delivered, 455,000 GB200 GPUs across 832 MW of IT load (Fs, one secondary report of the call). That is 1.83 kW of IT load for each GPU and 132 kW for each rack of 72 GPUs, the nominal rack power. September 2026 call: 6 of 8 buildings, 618 MW, thus the same 103-104 MW for each building. The 300,000 chips in the first version of this row were our estimate from Crusoe's 'up to ~50k GPUs per building' (E); the December count replaces it.",
    "model_facility_mw_at_site_pue": [
-    793.0,
-    832.0,
-    869.0
+    1203.0,
+    1261.0,
+    1317.0
    ],
-   "model_it_vs_disclosed_p50": -0.039
+   "model_it_vs_disclosed_p50": 0.083
   },
   {
    "site": "Colossus 2 (xAI; GB200)",
@@ -1458,6 +1458,7 @@
   "semianalysis_colossus2": "https://newsletter.semianalysis.com/p/xais-colossus-2-first-gigawatt-datacenter",
   "anthropic_tpus": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
   "crusoe_abilene": "https://www.crusoe.ai/blog/an-inside-look-at-the-abilene-ai-data-center",
+  "oracle_q2fy27_abilene": "https://explainx.ai/blog/oracle-q2-fy27-abilene-gigawatt-campus-complete-oci-146-percent-december-2026 ; https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx (search text only)",
   "polca": "https://arxiv.org/abs/2308.12908",
   "nvidia_smoothing": "https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai"
  }

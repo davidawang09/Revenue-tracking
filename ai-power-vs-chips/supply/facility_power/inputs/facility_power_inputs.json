@@ -85,8 +85,8 @@
   "site_pue": 1.282, "site_pue_basis": "Epoch US sites, IT-weighted peak PUE at the latest row on or before 2026-12-12 (F, computed here from Epoch's data)."
  },
  "site_checks": [
-  {"site": "Stargate Abilene (Oracle, Crusoe; GB200)", "product": "b200", "owner": "other", "chips": 300000, "mw": 618, "mw_basis": "IT",
-   "note": "Oracle's September 2026 call: 6 of 8 buildings delivered, 618 MW (Fs); Crusoe: up to ~50k GPUs per building and 200 MW+ of IT for buildings 1-2 (Fs via Epoch). 618 MW read as IT (I).", "pue_site": 1.40},
+  {"site": "Stargate Abilene (Oracle, Crusoe; GB200)", "product": "b200", "owner": "other", "chips": 455000, "mw": 832, "mw_basis": "IT",
+   "note": "Oracle's December 2026 call (2026-12-14): all 8 buildings delivered, 455,000 GB200 GPUs across 832 MW of IT load (Fs, one secondary report of the call). That is 1.83 kW of IT load for each GPU and 132 kW for each rack of 72 GPUs, the nominal rack power. September 2026 call: 6 of 8 buildings, 618 MW, thus the same 103-104 MW for each building. The 300,000 chips in the first version of this row were our estimate from Crusoe's 'up to ~50k GPUs per building' (E); the December count replaces it.", "pue_site": 1.40},
   {"site": "Colossus 2 (xAI; GB200)", "product": "b200", "owner": "other", "chips": 110000, "mw": 200, "mw_basis": "cooling",
    "note": "SemiAnalysis counted 119 air-cooled chillers, ~200 MW of cooling, for ~110k GB200 (Fs). Cooling is sized at or above IT heat, so IT <= ~200 MW (I). Epoch: 239 MW IT, 323 MW facility (its own rule, partly circular).", "pue_site": 1.35},
   {"site": "Anthropic on Google TPUs (2026)", "product": "tpu7", "owner": "google", "chips": 1000000, "mw": 1000, "mw_basis": "facility, lower bound",
@@ -134,6 +134,7 @@
   "semianalysis_colossus2": "https://newsletter.semianalysis.com/p/xais-colossus-2-first-gigawatt-datacenter",
   "anthropic_tpus": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
   "crusoe_abilene": "https://www.crusoe.ai/blog/an-inside-look-at-the-abilene-ai-data-center",
+  "oracle_q2fy27_abilene": "https://explainx.ai/blog/oracle-q2-fy27-abilene-gigawatt-campus-complete-oci-146-percent-december-2026 ; https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx (search text only)",
   "polca": "https://arxiv.org/abs/2308.12908",
   "nvidia_smoothing": "https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai"
  }

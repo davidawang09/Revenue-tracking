@@ -645,7 +645,7 @@ def sec_means():
           f"TrendForce contract prices each quarter. SK hynix and Samsung results (late January). Nvidia’s gross margin against the 71{NDASH}72% guide (24 February). The 2028 HBM talks (2H 2027)."],
          ["If AI is overbuilt, the hyperscalers pay for it.",
           f"They carry the largest share and can afford it: their idle-power charges in 2030 are {hu(ip30['ig4']['cash_pct_of_2028_ocf'][1], 1)}% of operating cash flow at P50 and {hu(ip30['ig4']['cash_pct_of_2028_ocf'][2], 1)}% at P90. The weak points are Oracle ({hu(ip30['oracle']['cash_pct_of_2028_ocf'][1], 1)}% at P50, {hu(ip30['oracle']['cash_pct_of_2028_ocf'][2], 1)}% at P90) and every paper that depends on the labs’ ability to pay: neocloud bonds, loans on lab sites, landlord CMBS and ABS.",
-          "Oracle results (14 December 2026). Stargate delivery against plan. OpenAI and Anthropic funding rounds."]],
+          "Oracle lease commitments (10-Q for November 2026). Stargate delivery against plan. OpenAI and Anthropic funding rounds."]],
         colw=["24%", "48%", "28%"])
     def lk(*pairs):
         return "".join(f'<div class="lk"><span>{n}</span><span class="pth">{p}</span></div>' for n, p in pairs)
@@ -1188,7 +1188,7 @@ def sec_solid():
 
 
 CATALYSTS = [
-    ("14 Dec 2026", "Oracle results", "Capex, leases not yet commenced ($288B at 31 August), the lab contracts", "Higher lease commitments with no new funding for OpenAI raise the 2029–2030 risk"),
+    ("14 Dec 2026", "Oracle results (reported)", "Capex guide kept at $90–95B; backlog down to $638B; customers and vendors pay for $110B of outlays", "No change for 2027. More of the chip risk moves to Oracle’s customers and vendors; the 10-Q gives the lease commitments"),
     ("15 and 22 Dec 2026", "PJM 2029/30 capacity auction closes; results", "A clear at the cap again", "Keeps the plant owners’ rent through mid-2030"),
     ("17 Dec 2026", "Micron results; ERCOT report at the Texas PUC", "Gross margin against 87%; Micron’s view of 2027 contract prices; the Texas large-load rules", "A softer 2027 price view supports the early turn; Texas rules move 2027–2028 grid hookups by several GW"),
     ("23–24 Dec 2026", "EIA-860M; DOE rules under EO 14421", "On-site plants that switched on in November", "A faster pace moves 2027 toward power as the limit"),

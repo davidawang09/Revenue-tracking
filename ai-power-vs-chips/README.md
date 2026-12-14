@@ -836,8 +836,9 @@ Method: facility W per W of TDP, m = r × o × PUE, for 20 products.
   1.74 × TDP at US peak PUE 1.282) is 2.23 × TDP, or 1.17 ×. The product data
   do not support either for the whole fleet; they fit Nvidia sites at
   neocloud PUEs.
-- Site checks [F, secondary; E]: Stargate Abilene, model IT 594 MW vs 618 MW
-  disclosed (−4%); Colossus 2, model IT 218 MW vs 200 MW of cooling (+9%);
+- Site checks [F, secondary; E]: Stargate Abilene, model IT 901 MW vs 832 MW
+  disclosed (+8%; all eight buildings and 455,000 GPUs, from Oracle's call of
+  2026-12-14; the first version used an estimated chip count and showed −4%); Colossus 2, model IT 218 MW vs 200 MW of cooling (+9%);
   Microsoft Fairwater rack 136 kW vs 140 kW (−3%); Anthropic on Google TPUs,
   one million chips need 1.43 GW (1.34-1.54) at the facility vs "well over a
   gigawatt" (the 1.9 basis gives 1.82 GW, Epoch's 2.5 × 2.40 GW).
@@ -1727,7 +1728,7 @@ weighted view, base view in brackets) that rests on each grade.
 | HBM | B | C | 0% / 0% | no case; no case | SK hynix and Samsung Q4 2026 results (late January 2027) |
 | ABF substrates and T-glass | C | C | 16% / 2% | -1.6 to +3.1; 0.0 to +9.9 | Ibiden, Unimicron and Nittobo results (late January to early February 2027); equipment lead times (now up to 30 months) |
 | TSMC N3 and N2 logic wafers | C | C | 11% / 3% | +1.7 to +5.8; +8.4 to +17.6 | TSMC Q4 2026 results and 2027 capex guide (mid-January 2027); access to investor.tsmc.com |
-| Money (what buyers can pay for) | C | D | 33% / 84% | -2.4 to +5.8; -0.3 to +17.6 | Capex guides, 28 January to 4 February 2027 (WS14); Oracle on 14 December 2026; Nvidia in late February 2027 |
+| Money (what buyers can pay for) | C | D | 33% / 84% | -2.4 to +5.8; -0.3 to +17.6 | Capex guides, 28 January to 4 February 2027 (WS14); Oracle's 10-Q for November 2026 (lease commitments); Nvidia in late February 2027 |
 | Optical modules and lasers | C | C | 0% / 0% | no case; no case | Innolight, Coherent and Lumentum results |
 | Rack assembly | C | C | 0% / 0% | no case; no case | ODM monthly sales (10th of each month); Nvidia's ramp comments |
 | Liquid cooling | C | D | 0% / 0% | no case; no case | Vertiv and Schneider capacity statements (January-February 2027) |
@@ -1915,6 +1916,61 @@ was read in full (Abilene, TCEQ 182126: 39 turbines, about 1,330 MW, emissions
 calculated at 8,760 hours a year). A full site list with dates needs a
 commercial database (datacenterHawk, DC Byte, Aterio, Cleanview or S&P 451).
 The numbers are in `sites/out/site_ledger.json` under `evidence_2027`.
+
+## Dated releases checked against the model: the log (from 2026-12-14)
+
+WORKPLAN row 25 lists the dated releases. Each scheduled run adds one entry
+here. An entry says what the release gave, where that sits in the model's
+range, and what was changed.
+
+### Oracle, fiscal Q2 2027 (reported 2026-12-14; checked 2026-12-15)
+
+Result: no change to the gap model (v4.11). The numbers are inside the ranges
+of `supply/money/inputs/money_inputs.json` (source note `orcl_q2fy27`). All
+Oracle numbers are [F, secondary]: the text of the release and the call from
+search results. This session cannot open Oracle's site or the SEC filings.
+
+- Capex: $30.8B in the quarter to 30 November and $59.3B in the first half of
+  fiscal 2027. Oracle kept the full-year guide at $90-95B gross (about $70B
+  net), so the second half is about $31-36B [E]. Calendar 2026 is about $94B
+  [E: FY26 $55.7B less about $20.5B in its first half, plus $59.3B], against
+  75 / 85 / 95 in the model: inside the range, at its top. The model's 2026
+  chips come from shipments, so this moves nothing.
+- 2027 and 2028 [I]: the guided second-half pace is $61-71B a year. The
+  model's medians are $100B (ranges 70-130 and 50-150). Oracle's own capex is
+  probably 10% to 20% below the medians. Oracle pays for 2.48 GW of the
+  43.3 GW that buyers can pay for in 2027 and 2.35 GW of 46.3 GW in 2028, so
+  the effect is 0.4 to 0.5 GW, about 1% of the money ceiling. Not changed
+  here; WORKPLAN row 14 re-builds money by buyer after the capex guides.
+- Funding: free cash flow -$24.4B in the quarter; about -$5B guided for the
+  second half; positive from the second half of fiscal 2028; at least $30B
+  in fiscal 2029. Customers and vendors pay for about $110B of outlays: $40B
+  of customer prepayments, $45B of customer-provided hardware and $25B of
+  vendor financing. New outside capital through fiscal 2030 is limited to
+  $20B. [I] Chip risk moves from Oracle to its customers and to the vendors.
+- Backlog (RPO): $638B, down $26B in the quarter. New contracts were $42B
+  (Meta and Google named). Oracle removed contracts under the BIS interim
+  final rule on remote access to chips (November 2026) and gave no size.
+  [I] The removed contracts are at least about $46B: 664 + 42 - 638 = 68,
+  less at most $22.1B of revenue. They are capacity outside the US, so the
+  US share in the model is more likely too low than too high.
+- Sites: Abilene is fully delivered (all eight buildings, 455,000 GB200 GPUs,
+  832 MW of IT load); the site ledger already has it in 2026. Shackelford
+  has its last permit and delivers from January 2027; the tracker dates its
+  first 588 MW to November 2027 (`sites/inputs/onsite_permits.json`, entry
+  `frontier`). Oracle takes less than 35 days from power to revenue; the
+  model's site bring-up step has a mode of 1.25 months.
+- Facility power for each chip (WS15 site check, re-run): Abilene gives
+  1.83 kW of IT load for each GPU. The model has 1.98 kW for B200 (P10-P90
+  1.89-2.07), so the model is 8% higher; Colossus 2 gives the same direction
+  (+9%). At the facility level Abilene is inside the model's range (about
+  1,165-1,200 MW against 1,156-1,319 MW). The gap-model inputs did not
+  change (`gap_model_cases` is identical after the re-run). [I] If the
+  same error holds for all GPU sites, the chips of 2027 need up to 6% less
+  power and the 2027 break-even moves from 25.1 GW to about 23.5 GW. Open as
+  WORKPLAN row 30.
+- Not yet read: Oracle's 10-Q for 30 November 2026 (lease commitments not yet
+  commenced, $288B at 31 August). WORKPLAN row 25, item (a2).
 
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 

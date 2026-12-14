@@ -235,14 +235,15 @@
    "nameplate_mw": 2582,
    "equipment": "about 620 gas engines",
    "tenant": "OpenAI and Oracle",
-   "first_power": "2027",
+   "first_power": "January 2027 (Oracle, 2026-12-14)",
    "cls": "P1",
    "label": "F2",
    "sources": [
     "https://www.tceq.texas.gov/downloads/permitting/air/bilingual/pending-permit-notices/182467-pls-english.pdf",
-    "https://baxtel.com/news/texas-approves-2-58gw-gas-plant-to-power-vantage-s-frontier-ai-campus"
+    "https://baxtel.com/news/texas-approves-2-58gw-gas-plant-to-power-vantage-s-frontier-ai-campus",
+    "https://explainx.ai/blog/oracle-q2-fy27-abilene-gigawatt-campus-complete-oci-146-percent-december-2026"
    ],
-   "note": "Construction permit issued. The federal operating permit is pending."
+   "note": "Construction permit issued. The federal operating permit was pending at our check. On 2026-12-14 Oracle said that the site has its last remaining permit and that it delivers capacity from January 2027 (search text of the call; Oracle did not name the permit)."
   },
   {
    "id": "southaven",

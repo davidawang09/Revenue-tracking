@@ -84,7 +84,7 @@
     }
    ],
    "n_files": 14,
-   "bytes": 183473,
+   "bytes": 183803,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -133,14 +133,14 @@
     }
    ],
    "n_files": 3,
-   "bytes": 38902,
+   "bytes": 39232,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 18,
-    "sites/inputs/onsite_permits.json::rows": 661,
+    "sites/inputs/onsite_permits.json::rows": 662,
     "sites/inputs/utility_evidence.json::cross_checks": 3,
     "sites/inputs/extra_sites.json::sites": 2
    },
-   "last_commit": null,
+   "last_commit": "2026-12-14",
    "access_check": null
   },
   {
@@ -775,7 +775,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 134483,
+   "bytes": 136364,
    "record_counts": {
     "supply/money/inputs/money_inputs.json::buyers": 11
    },
@@ -1263,7 +1263,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 58626,
+   "bytes": 59873,
    "record_counts": {
     "supply/facility_power/inputs/facility_power_inputs.json::products": 20,
     "supply/facility_power/inputs/facility_power_inputs.json::site_checks": 4
@@ -1544,7 +1544,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 164444,
+   "bytes": 164519,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 70,
