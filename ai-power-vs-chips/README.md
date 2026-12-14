@@ -1779,38 +1779,40 @@ python3 -I catalog/build_audit_2027_2028.py
 ## Named sites against the model: the site ledger (2026-12-14)
 
 `sites/site_ledger.py` answers one question. How much of the model's "power
-switched on" has a named site behind it? For 2027 the answer is 46%.
+switched on" has a named site behind it? For 2027 the answer is 47%.
 
 The model does not build 2027 from sites. Grid hookups (20.3 GW) are seven
 regional ranges that we set from utility and grid-operator data [E]. On-site
 load (8.5 GW) comes from equipment deliveries by maker [E]. The ledger is a
-check on both lines. It joins three lists and counts each site one time:
+check on both lines. It joins four lists and counts each site one time:
 
 1. Epoch AI's tracker of 79 US campuses (download of 2026-12-14).
 2. Five phases from the lab-chain ledger (WS18). The company dates these
    phases earlier than the tracker, or the tracker does not list the site.
 3. Ten on-site power projects from WS7 at sites that the tracker does not date.
+4. Two sites from other public sources (`sites/inputs/extra_sites.json`).
 
 | | 2026 | 2027 | 2028 |
 |---|---|---|---|
 | Model: power switched on, GW, P50 (P10 to P90) | 14.7 (11.6 to 18.8) | 28.8 (21.9 to 37.4) | 39.8 (29.6 to 52.4) |
 | Tracked sites on the tracker's dates, GW | 11.5 | 8.9 | 13.8 |
 | Share of the model's P50 | 78% | 31% | 35% |
-| All named sites, GW | 11.5 | 13.1 | 16.9 |
-| Share of the model's P50 | 78% | 46% | 43% |
-| No named site, GW | 3.2 | 15.7 | 22.9 |
+| Named sites from other public sources, GW | 0.1 | 0.5 | -0.3 |
+| All named sites, GW | 11.6 | 13.6 | 16.6 |
+| Share of the model's P50 | 79% | 47% | 42% |
+| No named site, GW | 3.1 | 15.2 | 23.2 |
 
 What the numbers show:
 
-- Grid line in 2027: named sites cover 6.2 GW of 20.3 GW (30%). Cover by
-  region: MISO 116%, NY/NE 98%, PJM 21%, SPP 18%, WECC 17%, SERC 10%, ERCOT 6%.
+- Grid line in 2027: named sites cover 6.7 GW of 20.3 GW (33%). Cover by
+  region: MISO 122%, NY/NE 98%, PJM 21%, SPP 18%, WECC 17%, ERCOT 15%, SERC 10%.
 - On-site line in 2027: named sites cover 6.0 GW of 8.5 GW (70%). In
   the equipment view, 58% of the nameplate is at one named site, 30% names
   a maker or a buyer, and 11% is a long tail with no names.
 - 2026 is the control year. Meter data support the model's 2026 number, and
   the tracker shows 78% of it. For 2027 the tracker shows 31%. Tracker
   steps by half-year: 6.0 and 5.5 GW in 2026, 3.6 and 5.3 GW in 2027.
-- Thus the model needs 15.7 GW in 2027 from capacity that no public site
+- Thus the model needs 15.2 GW in 2027 from capacity that no public site
   list dates: later phases at tracked campuses, cloud and colocation sites
   outside the tracker, and on-site plants with no named site [I]. Utility
   data and equipment orders support this part. Site data do not.
@@ -1836,8 +1838,83 @@ The named-site total uses planned dates, not dates after slips.
 
 Outputs: `sites/out/site_ledger.tsv` (one row for each site or project),
 `sites/out/site_ledger.json` (roll-ups) and `report/site_ledger_2027.html`
-(the page for the reader). WORKPLAN row 29 is the site-level build of the
-part that has no named site.
+(the page for the reader). The next section grades the part that has no
+named site by its documents.
+
+## Evidence for the 2027 power number: permits and utility documents (2026-12-14)
+
+The user asked for more data on the part of the 2027 number that has no named
+site: air permits for on-site power, and utility hookup data from sources
+other than Epoch. `sites/site_ledger.py` now reads three evidence files and
+grades the 28.8 GW by quality of evidence.
+
+- `sites/inputs/onsite_permits.json`: air permits and siting approvals for 18
+  on-site plants, a permit class (P1 to P6) for each of the 25 rows of the WS7
+  project list, and three trackers of on-site power.
+- `sites/inputs/utility_evidence.json`: documents of utilities and grid
+  operators by region (nine PJM utility filings of 2026-09-29, ERCOT's audit
+  and survey of 2026-12-10, Georgia Power, Duke, APS, Evergy), and checks
+  against S&P 451 Research, JLL and Sightline.
+- `sites/inputs/extra_sites.json`: named sites from sources other than Epoch.
+
+The grades [E]. Grade 1: a named site with a 2027 date; an on-site plant also
+has an issued permit and a known tenant. Grade 2: a document of a utility or
+a grid operator gives firm load with a 2027 date and no site names; or the
+owner of an on-site plant dates it to 2027 under a customer contract. Grade 3:
+a document with no 2027 date, or a permit that is not final. Grade 4: no
+document.
+
+| Grade | Grid, GW | On-site load, GW | Total, GW | Share |
+|---|---|---|---|---|
+| 1. Site and date | 6.0 | 1.6 | 7.6 | 27% |
+| 2. Firm contract and date | 8.6 | 0.4 | 9.0 | 31% |
+| 3. Document with no 2027 date, or permit not final | 5.5 | 2.7 | 8.2 | 28% |
+| 4. No document | 0.2 | 3.8 | 4.1 | 14% |
+| Model, P50 | 20.3 | 8.5 | 28.8 | 100% |
+
+What the evidence shows:
+
+- Grid line. Nine PJM utilities filed 6.4 to 7.6 GW of summer-peak increase
+  for 2027 and 8.2 GW for 2028 [F]; the model uses 4.3 and 5.8 GW. With the
+  model's own conversion the filings are 9.7 to 10.5 GW of connected capacity
+  in calendar 2027, and the model has 6.7 GW (64% to 69%). ERCOT inspected 26
+  loads (9,660 MW) that are ready and projected 23 loads (8,833 MW) to
+  energize in the first half of 2027 [F]; the model has 3.8 GW (39% to 43%).
+  SERC, WECC and SPP have signed load or load under construction with no year
+  (5.5 GW of the model's number).
+- On-site line. The project list has 13.15 GW of nameplate in 2027. 19% has
+  an issued permit, a known tenant and a 2027 date (Frontier 2,582 MW, xAI
+  Southaven 1,200 MW, El Paso 366 MW). 5% has an owner's date (Williams). 8%
+  has a permit and no tenant (Fermi, GW Ranch). 24% waits for a permit
+  (Jupiter, Abilene, Goodnight, Joule, Monarch, Anthropic). 43% has no permit
+  record. 2% is dated to 2028 by its owner (Kilby). The model's 12 GW of
+  nameplate is above Cleanview's high case (8.1 GW of starts in 2027).
+- Other named sites add 0.5 GW in 2027 (Galaxy Helios Phase II, Applied
+  Digital Polaris Forge 2). Public sources add few sites.
+- Independent totals. S&P 451 Research has 20 GW of IT load in 2027 for the US
+  and Canada (24 to 26 GW of facility power). The model is 11% to 20% higher.
+  S&P's number grows 2.5 times from 2026, and the model's grows 2.0 times.
+- Break-even [I]. The 2027 call needs more than about 25.1 GW. With the grid at
+  its median, on-site plants must supply 6.7 GW of nameplate. Plants with a
+  permit, a tenant and a date cover 4.0 to 4.8 GW, and owner-dated plants add
+  1.0 GW. Thus 0.9 to 1.7 GW more must come from the 8.0 GW that waits for a
+  permit, or from fleets.
+- Texas is at least 6.7 GW of the 28.8 GW (23%). ERCOT paused approvals to
+  energize on 2026-08-03. The governor-elect promised a stop on new
+  data-center permits and takes office on 2027-01-19.
+
+Reading [I]. The documents support the grid line. The on-site line has
+support between 4.2 GW of load (the trackers' pace; case
+`onsite_tracker_pace`) and 8.5 GW (the model). Thus the evidence supports
+24.3 to 28.8 GW for 2027, and the model's median is at the top of this range.
+The gap model is not changed.
+
+Limits. The grades are our classes [E]. Utility documents do not name sites.
+Permit facts come from agency notices and reports [F2]; one permit document
+was read in full (Abilene, TCEQ 182126: 39 turbines, about 1,330 MW, emissions
+calculated at 8,760 hours a year). A full site list with dates needs a
+commercial database (datacenterHawk, DC Byte, Aterio, Cleanview or S&P 451).
+The numbers are in `sites/out/site_ledger.json` under `evidence_2027`.
 
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
@@ -2575,7 +2652,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
 | `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors). The charts are inline SVG. The numbers come from the model outputs (half-up rounding); the sentences, the dated releases and the positioning rules are in the script |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
-| `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-14 (gap model v4.11). `site_ledger_2027.html`: named sites against the model's power switched on |
+| `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-14 (gap model v4.11). `site_ledger_2027.html`: the evidence for the model's 2027 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
@@ -2587,7 +2664,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group |
 | `sites/site_detail.py` | Named-chip coverage per site and "MW with no named chips" |
-| `sites/site_ledger.py` | Named-site ledger: joins the Epoch sites, the WS18 campus phases and the WS7 on-site projects, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
+| `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 it grades the model's number by evidence (named sites, utility documents, air permits). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
+| `sites/inputs/onsite_permits.json` | Hand-kept: air permits and siting approvals for 18 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules |
+| `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy), checks against independent trackers, and state rules |
+| `sites/inputs/extra_sites.json` | Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted |
 | `sites/epoch_explore.py` | Quick look at the Epoch files |
 | `sites/out/` | Derived site tables (Epoch data as of 2026-12) |
 | `gov/fetch_gov.sh` | Downloads the EIA, Census, PJM, MISO, ERCOT and Texas PUC files |
@@ -2696,6 +2776,7 @@ python3 -I sites/site_rollup.py sites/out/epoch_us_sites.tsv data/epoch
 python3 -I sites/site_detail.py sites/out/epoch_us_sites.tsv data/epoch sites/site_rollup.py sites/out/site_detail.json
 # Named-site ledger. It reads a fresh Epoch download and the outputs of the grid, on-site, lab-chain and gap models,
 # so run it after those models. It also lists the tracker dates that changed after sites/out/epoch_us_sites.tsv was made.
+# It reads the three hand-kept evidence files in sites/inputs/ and grades the 2027 number by evidence.
 python3 -I sites/site_ledger.py data/epoch
 
 bash gov/fetch_gov.sh data/gov

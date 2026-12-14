@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 32,
- "n_files": 152,
+ "n_assets": 33,
+ "n_files": 158,
  "assets": [
   {
    "id": "sites_epoch",
@@ -39,6 +39,18 @@
      "what": "Downloads Epoch AI's data-center data (CC BY 4.0)"
     },
     {
+     "path": "sites/inputs/extra_sites.json",
+     "what": "Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted"
+    },
+    {
+     "path": "sites/inputs/onsite_permits.json",
+     "what": "Hand-kept: air permits and siting approvals for 18 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules"
+    },
+    {
+     "path": "sites/inputs/utility_evidence.json",
+     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy), checks against independent trackers, and state rules"
+    },
+    {
      "path": "sites/out/epoch_us_sites.tsv",
      "what": null
     },
@@ -64,24 +76,72 @@
     },
     {
      "path": "sites/site_ledger.py",
-     "what": "Named-site ledger: joins the Epoch sites, the WS18 campus phases and the WS7 on-site projects, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html`"
+     "what": "Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 it grades the model's number by evidence (named sites, utility documents, air permits). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html`"
     },
     {
      "path": "sites/site_rollup.py",
      "what": "Rolls the sites up by grid region and buyer group"
     }
    ],
-   "n_files": 11,
-   "bytes": 100806,
+   "n_files": 14,
+   "bytes": 183473,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
-   "last_commit": "2026-12-09",
+   "last_commit": "2026-12-14",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
     "url": "https://epoch.ai/data/data_centers/data_centers.zip"
    }
+  },
+  {
+   "id": "sites_evidence_2027",
+   "ws": "sites",
+   "title": "Evidence for the 2027 power number: air permits, utility documents, other named sites",
+   "side": "power",
+   "link": "sites, grid, on-site power",
+   "record": "air permit or siting approval (18 on-site plants) + permit class (25 rows of the WS7 project list) + utility or grid-operator document (9 PJM filings, ERCOT, 4 other regions) + named site from another source",
+   "count": [
+    "sites/inputs/onsite_permits.json::permits",
+    "sites/inputs/onsite_permits.json::rows",
+    "sites/inputs/utility_evidence.json::cross_checks",
+    "sites/inputs/extra_sites.json::sites"
+   ],
+   "paths": [
+    "sites/inputs/"
+   ],
+   "source": "State permit notices and reports of them (Texas, Mississippi, New Mexico, West Virginia, Pennsylvania, Utah), PJM Load Analysis Subcommittee filings of 2026-09-29, ERCOT reports of 2026-12-10, utility results, company statements",
+   "source_type": "regulator documents, utility filings, grid-operator reports, press",
+   "host": "www.pjm.com; www.ercot.com; search snippets",
+   "access": "session",
+   "as_of": "2026-12-14",
+   "label": "F / F2 / Fs / E",
+   "feeds": "named-site ledger (sites/site_ledger.py): evidence grades of the model's 2027 power switched on",
+   "files": [
+    {
+     "path": "sites/inputs/extra_sites.json",
+     "what": "Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted"
+    },
+    {
+     "path": "sites/inputs/onsite_permits.json",
+     "what": "Hand-kept: air permits and siting approvals for 18 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules"
+    },
+    {
+     "path": "sites/inputs/utility_evidence.json",
+     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy), checks against independent trackers, and state rules"
+    }
+   ],
+   "n_files": 3,
+   "bytes": 38902,
+   "record_counts": {
+    "sites/inputs/onsite_permits.json::permits": 18,
+    "sites/inputs/onsite_permits.json::rows": 661,
+    "sites/inputs/utility_evidence.json::cross_checks": 3,
+    "sites/inputs/extra_sites.json::sites": 2
+   },
+   "last_commit": null,
+   "access_check": null
   },
   {
    "id": "gov_eia860m",

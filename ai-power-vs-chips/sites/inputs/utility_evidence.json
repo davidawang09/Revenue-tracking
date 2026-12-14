@@ -1,0 +1,309 @@
+{
+ "_about": "Utility and grid-operator documents on data-center load that connects in 2027, by region. Collected by hand on 2026-12-14 for sites/site_ledger.py. 'dated' = the document gives firm load with a 2027 date. 'undated' = the document gives signed or under-construction load with no year. Labels as in onsite_permits.json.",
+ "as_of": "2026-12-14",
+ "regions": {
+  "PJM": {
+   "kind": "dated",
+   "basis": "summer peak load, MW",
+   "document": "Utilities' Large Load Adjustment requests for PJM's 2027 forecast (Load Analysis Subcommittee, 2026-09-29)",
+   "text": "Utilities gave PJM their data-center load for 2027 and 2028. Nine filings give numbers by year. Most count only signed service agreements.",
+   "caveat": "AEP is more than half of the 2027 increase. Utilities cut near-term numbers a year ago: PPL cut its 2027 capacity by 75%, and Exelon cut its high-probability list from 19 GW to 12 GW. PJM reviews the requests on 2026-12-18.",
+   "utilities": [
+    {
+     "name": "Dominion (load-serving entity)",
+     "measure": "coincident demand",
+     "y2026": 4559,
+     "y2027": 5075,
+     "y2028": 5871,
+     "capacity_2027": 11590,
+     "capacity_2028": 12946,
+     "exact_2027": true,
+     "note": "Firm contracts in July 2026: 11,997 MW of service agreements and 9,356 MW of construction letters. Mature use is 63% of contract capacity after a five-year ramp.",
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5ai---dominion_energy.pdf",
+     "label": "F"
+    },
+    {
+     "name": "NOVEC",
+     "measure": "July peak",
+     "y2026": 1850,
+     "y2027": 2555,
+     "y2028": 3568,
+     "capacity_2027": 5062,
+     "capacity_2028": 5869,
+     "exact_2027": true,
+     "note": "A forecast for each building: 88 buildings in 2026, 104 in 2027, 117 in 2028. Contract capacity in MVA.",
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5b---novec.pdf",
+     "label": "F"
+    },
+    {
+     "name": "Rappahannock Electric Cooperative",
+     "measure": "demand",
+     "y2026": null,
+     "y2027": 331,
+     "y2028": 869,
+     "capacity_2027": 473,
+     "capacity_2028": 1241,
+     "exact_2027": false,
+     "note": "The 2026 value is not in the filing. The 2027 increase is between zero and the 2027 value.",
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5c---rappahannock.pdf",
+     "label": "F"
+    },
+    {
+     "name": "AEP (Ohio, Indiana Michigan, Appalachian, Kentucky)",
+     "measure": "summer peak, planned additions",
+     "y2026": 0,
+     "y2027": 4588,
+     "y2028": 7870,
+     "capacity_2027": null,
+     "capacity_2028": null,
+     "exact_2027": true,
+     "note": "Only load with a signed agreement. 97% is take-or-pay through 2031. With existing load the totals are 7,071 MW (2027) and 10,334 MW (2028). AEP Ohio is 4,980 MW of the 2027 total.",
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5f---aep.pdf",
+     "label": "F"
+    },
+    {
+     "name": "PPL",
+     "measure": "demand",
+     "y2026": null,
+     "y2027": 539,
+     "y2028": 1579,
+     "capacity_2027": 771,
+     "capacity_2028": 2256,
+     "exact_2027": false,
+     "note": "Signed service or construction agreements only. Last year's filing had 3,115 MW of capacity for 2027.",
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5e---ppl.pdf",
+     "label": "F"
+    },
+    {
+     "name": "ComEd (Exelon)",
+     "measure": "summer demand",
+     "y2026": 850,
+     "y2027": 1378,
+     "y2028": 2269,
+     "capacity_2027": 2070,
+     "capacity_2028": 3379,
+     "exact_2027": true,
+     "note": "The 2026 value is billed demand in service, read from a chart (approximate). Exelon now counts 12 GW of high-probability capacity, down from 19 GW.",
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5i---exelon.pdf",
+     "label": "F"
+    },
+    {
+     "name": "PECO (Exelon)",
+     "measure": "summer demand",
+     "y2026": null,
+     "y2027": 105,
+     "y2028": 382,
+     "capacity_2027": 135,
+     "capacity_2028": 489,
+     "exact_2027": false,
+     "note": "",
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5i---exelon.pdf",
+     "label": "F"
+    },
+    {
+     "name": "PSEG",
+     "measure": "demand",
+     "y2026": 297,
+     "y2027": 365,
+     "y2028": 580,
+     "capacity_2027": 448,
+     "capacity_2028": 701,
+     "exact_2027": true,
+     "note": "Existing data centers draw 297 MW.",
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5l---pseg.pdf",
+     "label": "F"
+    },
+    {
+     "name": "Duke Energy Ohio and Kentucky",
+     "measure": "demand",
+     "y2026": null,
+     "y2027": 184,
+     "y2028": 289,
+     "capacity_2027": 261,
+     "capacity_2028": 410,
+     "exact_2027": false,
+     "note": "The 2027 value is firm agreements only.",
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5k---duke.pdf",
+     "label": "F"
+    }
+   ],
+   "other": [
+    "FirstEnergy filed 47 projects (approximately 20 GW through 2035). Its tables are images, thus no MW by year is in the text. Customers of 690 MW (APS zone) connected in the past year.",
+    "The filing of AES Ohio (Dayton) was not found.",
+    "PJM's consultant (Charles River Associates, 2026-11-02) has a site-level pipeline and 30 GW of PJM data-center demand by 2030. It counts 294 local moratoriums passed from January to July 2026."
+   ],
+   "sources": [
+    "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-agenda.pdf",
+    "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20261102/20261102-item-03---charles-river-associates-review-of-data-center-forecast.pdf"
+   ]
+  },
+  "ERCOT": {
+   "kind": "dated",
+   "basis": "approved capacity, MW",
+   "document": "ERCOT, Batch Zero Verification and Audit Report (2026-12-10); ERCOT filing in PUC Project 59142 (2026-08-20)",
+   "dated_2027_gw": [
+    8.8,
+    9.7
+   ],
+   "text": "ERCOT inspected 26 large loads (9,660 MW) that passed all studies and have requested energization dates in the near term. All 26 passed. ERCOT's August filing projected 23 loads (8,833 MW) to energize in the first half of 2027. The model has 3.8 GW for all of 2027.",
+   "caveat": "The loads are 75 MW or more and include crypto mines and some industrial load. ERCOT paused approvals to energize on 2026-08-03, and the report does not say that the pause ended. The Texas utility commission meets on 2026-12-17. The governor-elect promised a stop on new data-center permits. Loads that energized drew 44% to 54% of approved capacity.",
+   "facts": [
+    {
+     "text": "Loads that passed stability studies by 2026-05-01: 17 loads, 6,604 MW. Loads in the Permian plan: 9 loads, 3,056 MW. All passed site verification.",
+     "value_mw": 9660,
+     "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+     "label": "F"
+    },
+    {
+     "text": "Projected energization: 6 loads (1,959 MW) in the first quarter of 2027 and 17 loads (6,874 MW) in the second quarter.",
+     "value_mw": 8833,
+     "url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59142",
+     "label": "F"
+    },
+    {
+     "text": "Loads with approval to energize: 9,456 MW. Their peak in October 2026: 5,115 MW.",
+     "value_mw": 9456,
+     "url": "https://www.ercot.com/files/docs/2026/11/17/ERCOT-Monthly-Operational-Overview-October-2026.pdf",
+     "label": "F"
+    },
+    {
+     "text": "Developers' own plans (not verified): 25.8 GW of gross peak demand in 2027 from 429 planned data centers. 67% of the facilities have no end-use customer.",
+     "value_mw": 25800,
+     "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+     "label": "F"
+    },
+    {
+     "text": "Oncor: approximately 24 GW of large load in its base plan, of which 10 GW is energized.",
+     "value_mw": 24000,
+     "url": "https://finviz.com/news/416930/oncor-reports-third-quarter-2026-results",
+     "label": "F2"
+    }
+   ]
+  },
+  "MISO": {
+   "kind": "named",
+   "basis": "named sites",
+   "text": "Named sites are more than the model's number. No utility document is necessary for this region.",
+   "caveat": "The model uses 30% to 50% of MISO's forecast, because meters in 2026 showed much less than the forecast.",
+   "facts": []
+  },
+  "SERC": {
+   "kind": "undated",
+   "basis": "contract capacity, MW",
+   "document": "Georgia Power filings with the Georgia PSC (third quarter of 2026); Duke Energy third-quarter 2026 results",
+   "undated_gw": 15.6,
+   "text": "Georgia Power has 16.1 GW of committed large load, and construction started on 10.6 GW of it. Duke Energy has 7.8 GW of signed service agreements, and approximately two-thirds were under construction earlier in 2026. The documents give no load by year. The model has 2.8 GW for 2027.",
+   "caveat": "The sum (approximately 15.6 GW under construction) ramps over 2027 to 2030 and later. The 2027 number is the analyst's estimate of the pace. No TVA document was found.",
+   "facts": [
+    {
+     "text": "Georgia Power: 16.1 GW committed, 10.6 GW with construction started, 32 projects.",
+     "value_mw": 10600,
+     "url": "https://www.georgiapower.com/news-hub/press-releases/georgia-power-highlights-new-customer-contracts-continued-economic-growth-updated-forecasts-in-latest-filings-with-georgia-psc.html",
+     "label": "F2"
+    },
+    {
+     "text": "Duke Energy: 7.8 GW of signed service agreements; pipeline 15.4 GW.",
+     "value_mw": 7800,
+     "url": "https://www.utilitydive.com/news/historic-election-night-wont-change-growth-focus-at-duke-energy-executi/873965/",
+     "label": "F2"
+    }
+   ]
+  },
+  "WECC": {
+   "kind": "undated",
+   "basis": "contract capacity, MW",
+   "document": "Pinnacle West (APS) third-quarter 2026 results",
+   "undated_gw": 4.9,
+   "text": "APS has 5.8 GW of committed large load and has connected 0.9 GW of it. Approximately 4.0 GW of the committed load is data centers. The documents give no load by year. The model has 2.2 GW for 2027.",
+   "caveat": "APS made no new data-center commitments after 2024-01-01 because of grid limits. No documents were found for SRP, NV Energy or PacifiCorp.",
+   "facts": [
+    {
+     "text": "APS: committed 5.8 GW, connected 0.9 GW.",
+     "value_mw": 4900,
+     "url": "https://www.morningstar.com/news/business-wire/20261103245994/pinnacle-west-reports-2026-third-quarter-financial-results",
+     "label": "F2"
+    }
+   ]
+  },
+  "SPP": {
+   "kind": "undated",
+   "basis": "contract capacity, MW",
+   "document": "Evergy disclosures in 2026 (in this repository's grid inputs)",
+   "undated_gw": 2.6,
+   "text": "Evergy has approximately 2.6 GW of signed service agreements. The documents give no load by year. The model has 1.4 GW for 2027.",
+   "caveat": "One utility. No SPP-wide document dates data-center load to 2027.",
+   "facts": []
+  },
+  "NY/NE": {
+   "kind": "named",
+   "basis": "named sites",
+   "text": "Small. One named site covers the model's number.",
+   "caveat": "New York has a statewide stop on new large hyperscale sites (Executive Order 62).",
+   "facts": []
+  }
+ },
+ "cross_checks": [
+  {
+   "source": "S&P Global, 451 Research",
+   "date": "2026-11-20",
+   "label": "F2",
+   "scope": "US and Canada, net new IT capacity",
+   "values_gw": {
+    "2026": 8,
+    "2027": 20,
+    "2028": 25
+   },
+   "facility_per_it": [
+    1.2,
+    1.3
+   ],
+   "text": "Net new IT capacity: approximately 8 GW in 2026, 20 GW in 2027 and 25 GW in 2028.",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/11/power-crunch-community-resistance-hamper-data-center-expansion-s-p-webinar-108251049"
+  },
+  {
+   "source": "JLL, North America Data Center Report",
+   "date": "mid-2026",
+   "label": "F",
+   "scope": "North America, colocation and owner-occupied",
+   "values_gw": {
+    "under_construction": 66,
+    "owner_occupied": 28
+   },
+   "pre_committed": 0.95,
+   "text": "66 GW was under construction at mid-2026 and 95% of it was pre-committed. The number was 35 GW at the end of 2025.",
+   "url": "https://www.jll.com/en-us/insights/market-dynamics/north-america-data-centers"
+  },
+  {
+   "source": "Sightline Climate",
+   "date": "2026-02",
+   "label": "F2",
+   "scope": "US, capacity planned for 2026",
+   "values_gw": {
+    "planned_2026": 16,
+    "under_construction": 5
+   },
+   "text": "16 GW was planned for 2026. 30% to 50% of it was at risk, and approximately 5 GW was under construction.",
+   "url": "https://www.latitudemedia.com/news/up-to-half-of-the-worlds-data-centers-may-be-delayed-this-year/"
+  }
+ ],
+ "state_rules": [
+  {
+   "place": "Texas",
+   "text": "ERCOT paused approvals to energize large data centers on 2026-08-03. The Texas utility commission meets on 2026-12-17.",
+   "url": "https://texastribune.org/2026/11/04/data-center-texas-pause-gina-hinojosa-governor-policies/",
+   "label": "F2"
+  },
+  {
+   "place": "Virginia and Pennsylvania",
+   "text": "Executive orders in August and September 2026 make approvals harder (Pennsylvania EO 2026-05, Virginia EO 22).",
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20261102/20261102-item-03---charles-river-associates-review-of-data-center-forecast.pdf",
+   "label": "F"
+  },
+  {
+   "place": "New Mexico",
+   "text": "The air permit for Project Jupiter is in a hearing that started on 2026-12-07.",
+   "url": "https://www.abqjournal.com/business/hearing-officer-rejects-bid-to-toss-revised-project-jupiter-air-permit/3150570",
+   "label": "F2"
+  }
+ ]
+}

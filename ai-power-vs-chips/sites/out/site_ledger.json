@@ -26,10 +26,11 @@
    "tracker_mw": 11533,
    "tracker_share": 0.7845,
    "company_phase_mw": 0,
+   "other_source_mw": 98,
    "onsite_project_mw": 0,
-   "named_mw": 11533,
-   "named_share": 0.7845,
-   "not_named_mw": 3167,
+   "named_mw": 11630,
+   "named_share": 0.7912,
+   "not_named_mw": 3070,
    "onsite_group_mw": 0,
    "onsite_tail_mw": 0
   },
@@ -42,10 +43,11 @@
    "tracker_mw": 8948,
    "tracker_share": 0.3107,
    "company_phase_mw": 2140,
+   "other_source_mw": 500,
    "onsite_project_mw": 2029,
-   "named_mw": 13116,
-   "named_share": 0.4554,
-   "not_named_mw": 15684,
+   "named_mw": 13617,
+   "named_share": 0.4728,
+   "not_named_mw": 15183,
    "onsite_group_mw": 2817,
    "onsite_tail_mw": 1077
   },
@@ -58,10 +60,11 @@
    "tracker_mw": 13779,
    "tracker_share": 0.3462,
    "company_phase_mw": -1660,
+   "other_source_mw": -338,
    "onsite_project_mw": 4819,
-   "named_mw": 16938,
-   "named_share": 0.4256,
-   "not_named_mw": 22862,
+   "named_mw": 16600,
+   "named_share": 0.4171,
+   "not_named_mw": 23200,
    "onsite_group_mw": 3818,
    "onsite_tail_mw": 3472
   }
@@ -78,12 +81,12 @@
     2.7,
     3.6
    ],
-   "named_grid_mw": 8308,
+   "named_grid_mw": 8405,
    "named_onsite_mw": 240,
    "named_both_mw": 2985,
    "grid_share": [
-    0.692,
-    0.941
+    0.7,
+    0.949
    ],
    "onsite_share": [
     0.089,
@@ -101,12 +104,12 @@
     8.5,
     12.9
    ],
-   "named_grid_mw": 6179,
+   "named_grid_mw": 6680,
    "named_onsite_mw": 5972,
    "named_both_mw": 965,
    "grid_share": [
-    0.304,
-    0.352
+    0.329,
+    0.377
    ],
    "onsite_share": [
     0.703,
@@ -124,12 +127,12 @@
     14.5,
     22.2
    ],
-   "named_grid_mw": 7447,
+   "named_grid_mw": 7109,
    "named_onsite_mw": 9291,
    "named_both_mw": 200,
    "grid_share": [
-    0.296,
-    0.303
+    0.282,
+    0.29
    ],
    "onsite_share": [
     0.641,
@@ -169,11 +172,11 @@
      1.3,
      2.0
     ],
-    "named_grid_mw": 2612,
+    "named_grid_mw": 2710,
     "named_both_mw": 0,
-    "share": 2.009,
-    "share_with_both": 2.009,
-    "sites": 9
+    "share": 2.084,
+    "share_with_both": 2.084,
+    "sites": 10
    },
    "SERC": {
     "model_grid_gw": [
@@ -243,11 +246,11 @@
      3.8,
      6.0
     ],
-    "named_grid_mw": 218,
+    "named_grid_mw": 556,
     "named_both_mw": 0,
-    "share": 0.057,
-    "share_with_both": 0.057,
-    "sites": 3
+    "share": 0.146,
+    "share_with_both": 0.146,
+    "sites": 4
    },
    "MISO": {
     "model_grid_gw": [
@@ -255,11 +258,11 @@
      3.0,
      4.8
     ],
-    "named_grid_mw": 3490,
+    "named_grid_mw": 3652,
     "named_both_mw": 0,
-    "share": 1.163,
-    "share_with_both": 1.163,
-    "sites": 9
+    "share": 1.218,
+    "share_with_both": 1.218,
+    "sites": 10
    },
    "SERC": {
     "model_grid_gw": [
@@ -329,10 +332,10 @@
      4.8,
      8.0
     ],
-    "named_grid_mw": 400,
+    "named_grid_mw": 62,
     "named_both_mw": 0,
-    "share": 0.083,
-    "share_with_both": 0.083,
+    "share": 0.013,
+    "share_with_both": 0.013,
     "sites": 1
    },
    "MISO": {
@@ -442,6 +445,547 @@
  "lab_chain_campuses": {
   "plan_2027_gw": 6.53,
   "expected_2027_gw": 4.56
+ },
+ "evidence_2027": {
+  "about": "Grades of evidence for the model's 2027 power switched on. GW of facility power. Classes set by hand [E].",
+  "grades": {
+   "1": {
+    "grid_gw": 6.027,
+    "onsite_gw": 1.61,
+    "total_gw": 7.637,
+    "share": 0.2652
+   },
+   "2": {
+    "grid_gw": 8.566,
+    "onsite_gw": 0.388,
+    "total_gw": 8.953,
+    "share": 0.3109
+   },
+   "3": {
+    "grid_gw": 5.503,
+    "onsite_gw": 2.654,
+    "total_gw": 8.157,
+    "share": 0.2832
+   },
+   "4": {
+    "grid_gw": 0.204,
+    "onsite_gw": 3.849,
+    "total_gw": 4.053,
+    "share": 0.1407
+   }
+  },
+  "grid_by_region": {
+   "PJM": {
+    "kind": "dated",
+    "model_gw": [
+     4.8,
+     6.7,
+     8.8
+    ],
+    "named_mw": 1378,
+    "named_counted_mw": 1378,
+    "no_named_site_mw": 5322,
+    "grade_of_the_part_with_no_named_site": 2,
+    "document_gw": [
+     9.7,
+     10.5
+    ],
+    "model_share_of_document": [
+     0.639,
+     0.69
+    ]
+   },
+   "ERCOT": {
+    "kind": "dated",
+    "model_gw": [
+     2.0,
+     3.8,
+     6.0
+    ],
+    "named_mw": 556,
+    "named_counted_mw": 556,
+    "no_named_site_mw": 3244,
+    "grade_of_the_part_with_no_named_site": 2,
+    "document_gw": [
+     8.8,
+     9.7
+    ],
+    "model_share_of_document": [
+     0.392,
+     0.432
+    ]
+   },
+   "MISO": {
+    "kind": "named",
+    "model_gw": [
+     1.8,
+     3.0,
+     4.8
+    ],
+    "named_mw": 3652,
+    "named_counted_mw": 3000,
+    "no_named_site_mw": 0,
+    "grade_of_the_part_with_no_named_site": null,
+    "document_gw": null,
+    "model_share_of_document": null
+   },
+   "SERC": {
+    "kind": "undated",
+    "model_gw": [
+     1.6,
+     2.8,
+     4.4
+    ],
+    "named_mw": 266,
+    "named_counted_mw": 266,
+    "no_named_site_mw": 2534,
+    "grade_of_the_part_with_no_named_site": 3,
+    "document_gw": [
+     15.6,
+     15.6
+    ],
+    "model_share_of_document": [
+     0.179,
+     0.179
+    ]
+   },
+   "WECC": {
+    "kind": "undated",
+    "model_gw": [
+     1.2,
+     2.2,
+     3.5
+    ],
+    "named_mw": 379,
+    "named_counted_mw": 379,
+    "no_named_site_mw": 1821,
+    "grade_of_the_part_with_no_named_site": 3,
+    "document_gw": [
+     4.9,
+     4.9
+    ],
+    "model_share_of_document": [
+     0.449,
+     0.449
+    ]
+   },
+   "SPP": {
+    "kind": "undated",
+    "model_gw": [
+     0.8,
+     1.4,
+     2.3
+    ],
+    "named_mw": 252,
+    "named_counted_mw": 252,
+    "no_named_site_mw": 1148,
+    "grade_of_the_part_with_no_named_site": 3,
+    "document_gw": [
+     2.6,
+     2.6
+    ],
+    "model_share_of_document": [
+     0.538,
+     0.538
+    ]
+   },
+   "NY/NE": {
+    "kind": "named",
+    "model_gw": [
+     0.1,
+     0.2,
+     0.5
+    ],
+    "named_mw": 196,
+    "named_counted_mw": 196,
+    "no_named_site_mw": 4,
+    "grade_of_the_part_with_no_named_site": null,
+    "document_gw": null,
+    "model_share_of_document": null
+   }
+  },
+  "median_difference_gw": 0.2,
+  "onsite_by_permit_class": {
+   "P1": {
+    "text": "Permit issued. The tenant is known. First power is in 2027 or earlier.",
+    "grade": 1,
+    "project_list_nameplate_mw": 2490,
+    "share": 0.1894,
+    "load_gw": 1.61,
+    "permits_found_mw": 4759
+   },
+   "P2": {
+    "text": "The owner dates first power to 2027 under a signed customer contract. A final permit was not confirmed.",
+    "grade": 2,
+    "project_list_nameplate_mw": 600,
+    "share": 0.0456,
+    "load_gw": 0.388,
+    "permits_found_mw": 1010
+   },
+   "P3": {
+    "text": "Permit issued. No tenant is named, or no first-power date is given.",
+    "grade": 3,
+    "project_list_nameplate_mw": 1000,
+    "share": 0.076,
+    "load_gw": 0.646,
+    "permits_found_mw": 19655
+   },
+   "P4": {
+    "text": "The permit is pending or in draft.",
+    "grade": 3,
+    "project_list_nameplate_mw": 3106,
+    "share": 0.2362,
+    "load_gw": 2.008,
+    "permits_found_mw": 8038
+   },
+   "P5": {
+    "text": "No permit record was found, or the row is a fleet at more than one site.",
+    "grade": 4,
+    "project_list_nameplate_mw": 5654,
+    "share": 0.43,
+    "load_gw": 3.655,
+    "permits_found_mw": 0
+   },
+   "P6": {
+    "text": "The owner dates first power after 2027.",
+    "grade": 4,
+    "project_list_nameplate_mw": 300,
+    "share": 0.0228,
+    "load_gw": 0.194,
+    "permits_found_mw": 0
+   }
+  },
+  "onsite_rows": [
+   {
+    "project": "OpenAI/Oracle/Vantage Frontier, Shackelford TX (VoltaGrid, 2.3-2.58 GW)",
+    "state": "TX",
+    "nameplate_2027_mw": 1400,
+    "permit_class": "P1",
+    "why": "Texas issued the construction permit for 2,582 MW of engines. The model has 1.4 GW in 2027."
+   },
+   {
+    "project": "Oracle/OpenAI Project Jupiter NM (Bloom 2.45 GW)",
+    "state": "NM",
+    "nameplate_2027_mw": 800,
+    "permit_class": "P4",
+    "why": "New Mexico has not issued the air permit. The hearing started on 2026-12-07."
+   },
+   {
+    "project": "Crusoe Abilene expansion (~19 LM2500, 933 MW permit)",
+    "state": "TX",
+    "nameplate_2027_mw": 500,
+    "permit_class": "P4",
+    "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A final permit was not confirmed."
+   },
+   {
+    "project": "Crusoe / Bergen (438 MW firm + 310 MW LOI)",
+    "state": "",
+    "nameplate_2027_mw": 350,
+    "permit_class": "P5",
+    "why": "Engine orders for more than one site."
+   },
+   {
+    "project": "E-Finity / Bergen (400 MW)",
+    "state": "",
+    "nameplate_2027_mw": 300,
+    "permit_class": "P5",
+    "why": "Engine orders for more than one site."
+   },
+   {
+    "project": "Liberty / PowerBridge West Texas (Bergen 500 MW)",
+    "state": "TX",
+    "nameplate_2027_mw": 150,
+    "permit_class": "P5",
+    "why": "No permit record was found."
+   },
+   {
+    "project": "Meta El Paso (ERock 366 MW)",
+    "state": "TX",
+    "nameplate_2027_mw": 300,
+    "permit_class": "P1",
+    "why": "The Texas utility commission approved the plant and the air permit is in hand. Service starts in 2027."
+   },
+   {
+    "project": "Anthropic (ERock 470 MW and the >1.5 GW Texas flagship)",
+    "state": "TX",
+    "nameplate_2027_mw": 750,
+    "permit_class": "P4",
+    "why": "A 710 MW plant has a pending air permit. The sites are not public."
+   },
+   {
+    "project": "Microsoft other BTM (Crusoe leases and others, >2 GW signed)",
+    "state": "",
+    "nameplate_2027_mw": 400,
+    "permit_class": "P5",
+    "why": "Leases at more than one site."
+   },
+   {
+    "project": "Google Armstrong County aeros (930 MW)",
+    "state": "TX",
+    "nameplate_2027_mw": 356,
+    "permit_class": "P4",
+    "why": "The application of January 2026 is for 933 MW. A final permit was not confirmed. Google said that it has no contract for the plant."
+   },
+   {
+    "project": "Google Wyoming fuel cells (Bloom, 900 MW)",
+    "state": "WY",
+    "nameplate_2027_mw": 344,
+    "permit_class": "P5",
+    "why": "No Wyoming air permit was found."
+   },
+   {
+    "project": "xAI Mississippi (41-turbine 1.2 GW plant made permanent; new campuses)",
+    "state": "MS",
+    "nameplate_2027_mw": 790,
+    "permit_class": "P1",
+    "why": "Mississippi issued the permit for 41 turbines (1.2 GW) and upheld it in November 2026."
+   },
+   {
+    "project": "Meta and Williams (Socrates follow-ons, Aquila Utah)",
+    "state": "OH",
+    "nameplate_2027_mw": 600,
+    "permit_class": "P2",
+    "why": "Williams dates Apollo (490 MW) to the second half of 2027 and Aquila (520 MW) to late 2027 or early 2028. Williams says that the dates assume timely permits."
+   },
+   {
+    "project": "Joule Utah (Caterpillar G3520K, 4 GW plan)",
+    "state": "UT",
+    "nameplate_2027_mw": 400,
+    "permit_class": "P4",
+    "why": "Applications for six plants. No Utah approval order was found."
+   },
+   {
+    "project": "AIP Monarch WV (Caterpillar 2 GW)",
+    "state": "WV",
+    "nameplate_2027_mw": 300,
+    "permit_class": "P4",
+    "why": "West Virginia issued a preliminary determination in late November 2026. It is not final."
+   },
+   {
+    "project": "Wartsila US data-center plants (BTM part)",
+    "state": "",
+    "nameplate_2027_mw": 800,
+    "permit_class": "P5",
+    "why": "A maker's orders for more than one site."
+   },
+   {
+    "project": "Nexus Hubbard TX (~750 MW of engines ordered)",
+    "state": "TX",
+    "nameplate_2027_mw": 300,
+    "permit_class": "P5",
+    "why": "No permit record was found."
+   },
+   {
+    "project": "Bloom sites outside Jupiter (Oracle firm 1.2 GW, AEP, Nebius 328 MW, Equinix, others)",
+    "state": "",
+    "nameplate_2027_mw": 1100,
+    "permit_class": "P5",
+    "why": "Fuel cells at more than one site. Most fuel-cell sites need only a minor permit, thus the documents for this row are the maker's contracts."
+   },
+   {
+    "project": "Fermi America, Pacifico, Dynamis fleets, Crusoe Wyoming and other named sites",
+    "state": "",
+    "nameplate_2027_mw": 600,
+    "permit_class": "P3",
+    "why": "Texas issued permits for about 6 GW (Fermi) and 7.65 GW (GW Ranch). No tenant is named."
+   },
+   {
+    "project": "Long tail (22 makers with multi-hundred-MW data-center orders)",
+    "state": "",
+    "nameplate_2027_mw": 1510,
+    "permit_class": "P5",
+    "why": "No names."
+   },
+   {
+    "project": "xAI Southaven (Doosan 380 MW x 5)",
+    "state": "MS",
+    "nameplate_2027_mw": 400,
+    "permit_class": "P5",
+    "why": "The Mississippi permit covers the 41 smaller turbines. No permit for the 380 MW Doosan units was found."
+   },
+   {
+    "project": "Chevron / Microsoft Project Kilby, West Texas (2.67 GW)",
+    "state": "TX",
+    "nameplate_2027_mw": 300,
+    "permit_class": "P6",
+    "why": "Chevron expects first power in 2028. No Texas permit was found."
+   },
+   {
+    "project": "Homer City, Pennsylvania (4.4 GW, 7 x GE 7HA.02)",
+    "state": "PA",
+    "nameplate_2027_mw": 0,
+    "permit_class": "P3",
+    "why": "Pennsylvania issued the plan approval. The model has no capacity from this plant in 2027."
+   },
+   {
+    "project": "Google Wyoming (Mitsubishi J-class, >1 GW, with 900 MW of Bloom)",
+    "state": "WY",
+    "nameplate_2027_mw": 0,
+    "permit_class": "P5",
+    "why": "No Wyoming air permit was found. The model has no capacity from this plant in 2027."
+   },
+   {
+    "project": "Others (Pacifico GW Ranch, Fermi America, Crusoe/Tallgrass Wyoming, others)",
+    "state": "",
+    "nameplate_2027_mw": 400,
+    "permit_class": "P3",
+    "why": "Permits are issued. No tenant is named."
+   }
+  ],
+  "pjm": {
+   "filed_peak_increase_2027_mw": [
+    6405,
+    7564
+   ],
+   "filed_peak_increase_2028_mw": 8157,
+   "model_peak_increase_mw": [
+    4300,
+    5800
+   ],
+   "filed_as_capacity_2027_gw": [
+    9.71,
+    10.48
+   ],
+   "peak_use": 0.75
+  },
+  "breakeven": {
+   "power_switched_on_gw": 25.06,
+   "grid_median_gw": 20.3,
+   "onsite_load_needed_gw": 4.76,
+   "onsite_nameplate_needed_gw": 6.67,
+   "permits_issued_with_tenant_and_date_gw": [
+    3.97,
+    4.76
+   ],
+   "owner_dated_gw": 1.01,
+   "more_needed_gw": [
+    0.91,
+    1.7
+   ],
+   "pending_permits_gw": 8.04
+  },
+  "texas": {
+   "ercot_grid_gw": 3.8,
+   "onsite_nameplate_mw": 4056,
+   "onsite_load_gw": 2.89,
+   "total_gw": 6.69,
+   "share": 0.232
+  },
+  "cross_checks": {
+   "sp_facility_gw": {
+    "2026": [
+     9.6,
+     10.4
+    ],
+    "2027": [
+     24.0,
+     26.0
+    ],
+    "2028": [
+     30.0,
+     32.5
+    ]
+   },
+   "sp_growth_2027": 2.5,
+   "model_growth_2027": 1.96,
+   "cleanview_starts_2027_gw": [
+    0.1,
+    8.1
+   ],
+   "model_onsite_nameplate_2027_gw": 12,
+   "jll_share_needed_by_end_2028": 0.8
+  },
+  "scenarios": {
+   "texas_freeze": {
+    "total_on": null,
+    "btm_load": null,
+    "power_ai": [
+     23.7,
+     31.4,
+     40.8
+    ],
+    "chip_us": [
+     24.8,
+     28.6,
+     32.7
+    ],
+    "gap": [
+     -11.8,
+     -2.8,
+     4.9
+    ],
+    "p_chips_bind": 0.671
+   },
+   "ercot_pause_mid2027": {
+    "total_on": null,
+    "btm_load": null,
+    "power_ai": [
+     22.9,
+     30.4,
+     39.5
+    ],
+    "chip_us": [
+     24.8,
+     28.6,
+     32.7
+    ],
+    "gap": [
+     -10.5,
+     -1.8,
+     5.7
+    ],
+    "p_chips_bind": 0.614
+   },
+   "power_at_gov_pace": {
+    "total_on": null,
+    "btm_load": null,
+    "power_ai": [
+     21.2,
+     28.4,
+     37.0
+    ],
+    "chip_us": [
+     24.8,
+     28.6,
+     32.7
+    ],
+    "gap": [
+     -8.1,
+     0.2,
+     7.4
+    ],
+    "p_chips_bind": 0.489
+   },
+   "onsite_tracker_pace": {
+    "total_on": [
+     18.3,
+     24.3,
+     31.9
+    ],
+    "btm_load": [
+     2.1,
+     4.2,
+     6.4
+    ],
+    "power_ai": [
+     19.8,
+     26.5,
+     34.9
+    ],
+    "chip_us": [
+     24.8,
+     28.6,
+     32.7
+    ],
+    "gap": [
+     -6.1,
+     2.1,
+     8.9
+    ],
+    "p_chips_bind": 0.363
+   }
+  },
+  "weighted_chance_chips_limit_2027": 0.645
  },
  "breakeven_2027": {
   "power_switched_on_gw": 25.1,

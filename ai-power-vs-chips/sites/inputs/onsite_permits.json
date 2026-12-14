@@ -1,0 +1,662 @@
+{
+ "_about": "Air permits and siting approvals for on-site power plants at US data centers, with a permit class for every row of the on-site power project list (supply/turbines). Collected by hand on 2026-12-14 for sites/site_ledger.py. Labels: F = primary document read; F2 = secondary report of a primary document; Fs = a tracker or the company; E = estimate; I = inference.",
+ "as_of": "2026-12-14",
+ "classes": {
+  "P1": "Permit issued. The tenant is known. First power is in 2027 or earlier.",
+  "P2": "The owner dates first power to 2027 under a signed customer contract. A final permit was not confirmed.",
+  "P3": "Permit issued. No tenant is named, or no first-power date is given.",
+  "P4": "The permit is pending or in draft.",
+  "P5": "No permit record was found, or the row is a fleet at more than one site.",
+  "P6": "The owner dates first power after 2027."
+ },
+ "rows": [
+  {
+   "row": "OpenAI/Oracle/Vantage Frontier",
+   "part": "",
+   "cls": "P1",
+   "permits": [
+    "frontier"
+   ],
+   "why": "Texas issued the construction permit for 2,582 MW of engines. The model has 1.4 GW in 2027."
+  },
+  {
+   "row": "Oracle/OpenAI Project Jupiter",
+   "part": "",
+   "cls": "P4",
+   "permits": [
+    "jupiter"
+   ],
+   "why": "New Mexico has not issued the air permit. The hearing started on 2026-12-07."
+  },
+  {
+   "row": "Crusoe Abilene expansion",
+   "part": "",
+   "cls": "P4",
+   "permits": [
+    "abilene"
+   ],
+   "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A final permit was not confirmed."
+  },
+  {
+   "row": "Crusoe / Bergen",
+   "part": "",
+   "cls": "P5",
+   "permits": [],
+   "why": "Engine orders for more than one site."
+  },
+  {
+   "row": "E-Finity / Bergen",
+   "part": "",
+   "cls": "P5",
+   "permits": [],
+   "why": "Engine orders for more than one site."
+  },
+  {
+   "row": "Liberty / PowerBridge",
+   "part": "",
+   "cls": "P5",
+   "permits": [],
+   "why": "No permit record was found."
+  },
+  {
+   "row": "Meta El Paso",
+   "part": "",
+   "cls": "P1",
+   "permits": [
+    "el_paso"
+   ],
+   "why": "The Texas utility commission approved the plant and the air permit is in hand. Service starts in 2027."
+  },
+  {
+   "row": "Anthropic (ERock",
+   "part": "",
+   "cls": "P4",
+   "permits": [
+    "anthropic_tx"
+   ],
+   "why": "A 710 MW plant has a pending air permit. The sites are not public."
+  },
+  {
+   "row": "Microsoft other BTM",
+   "part": "",
+   "cls": "P5",
+   "permits": [],
+   "why": "Leases at more than one site."
+  },
+  {
+   "row": "Google Armstrong County",
+   "part": "Goodnight",
+   "cls": "P4",
+   "permits": [
+    "goodnight"
+   ],
+   "why": "The application of January 2026 is for 933 MW. A final permit was not confirmed. Google said that it has no contract for the plant."
+  },
+  {
+   "row": "Google Armstrong County",
+   "part": "Wyoming",
+   "cls": "P5",
+   "permits": [
+    "cheyenne"
+   ],
+   "why": "No Wyoming air permit was found."
+  },
+  {
+   "row": "xAI Mississippi",
+   "part": "",
+   "cls": "P1",
+   "permits": [
+    "southaven"
+   ],
+   "why": "Mississippi issued the permit for 41 turbines (1.2 GW) and upheld it in November 2026."
+  },
+  {
+   "row": "Meta and Williams",
+   "part": "",
+   "cls": "P2",
+   "permits": [
+    "williams_apollo",
+    "williams_aquila"
+   ],
+   "why": "Williams dates Apollo (490 MW) to the second half of 2027 and Aquila (520 MW) to late 2027 or early 2028. Williams says that the dates assume timely permits."
+  },
+  {
+   "row": "Joule Utah",
+   "part": "",
+   "cls": "P4",
+   "permits": [
+    "joule"
+   ],
+   "why": "Applications for six plants. No Utah approval order was found."
+  },
+  {
+   "row": "AIP Monarch",
+   "part": "",
+   "cls": "P4",
+   "permits": [
+    "monarch"
+   ],
+   "why": "West Virginia issued a preliminary determination in late November 2026. It is not final."
+  },
+  {
+   "row": "Wartsila US",
+   "part": "",
+   "cls": "P5",
+   "permits": [],
+   "why": "A maker's orders for more than one site."
+  },
+  {
+   "row": "Nexus Hubbard",
+   "part": "",
+   "cls": "P5",
+   "permits": [],
+   "why": "No permit record was found."
+  },
+  {
+   "row": "Bloom sites outside Jupiter",
+   "part": "",
+   "cls": "P5",
+   "permits": [],
+   "why": "Fuel cells at more than one site. Most fuel-cell sites need only a minor permit, thus the documents for this row are the maker's contracts."
+  },
+  {
+   "row": "Fermi America, Pacifico",
+   "part": "",
+   "cls": "P3",
+   "permits": [
+    "fermi",
+    "gw_ranch"
+   ],
+   "why": "Texas issued permits for about 6 GW (Fermi) and 7.65 GW (GW Ranch). No tenant is named."
+  },
+  {
+   "row": "Long tail",
+   "part": "",
+   "cls": "P5",
+   "permits": [],
+   "why": "No names."
+  },
+  {
+   "row": "xAI Southaven",
+   "part": "",
+   "cls": "P5",
+   "permits": [],
+   "why": "The Mississippi permit covers the 41 smaller turbines. No permit for the 380 MW Doosan units was found."
+  },
+  {
+   "row": "Chevron / Microsoft Project Kilby",
+   "part": "",
+   "cls": "P6",
+   "permits": [
+    "kilby"
+   ],
+   "why": "Chevron expects first power in 2028. No Texas permit was found."
+  },
+  {
+   "row": "Homer City",
+   "part": "",
+   "cls": "P3",
+   "permits": [
+    "homer_city"
+   ],
+   "why": "Pennsylvania issued the plan approval. The model has no capacity from this plant in 2027."
+  },
+  {
+   "row": "Google Wyoming",
+   "part": "",
+   "cls": "P5",
+   "permits": [
+    "cheyenne"
+   ],
+   "why": "No Wyoming air permit was found. The model has no capacity from this plant in 2027."
+  },
+  {
+   "row": "Others (Pacifico",
+   "part": "",
+   "cls": "P3",
+   "permits": [
+    "fermi",
+    "gw_ranch",
+    "cloudburst"
+   ],
+   "why": "Permits are issued. No tenant is named."
+  }
+ ],
+ "permits": [
+  {
+   "id": "frontier",
+   "project": "Vantage Frontier campus (VoltaGrid plant)",
+   "place": "Shackelford County",
+   "state": "TX",
+   "agency": "Texas Commission on Environmental Quality (TCEQ)",
+   "permit": "182467",
+   "status": "issued",
+   "date": "2026",
+   "nameplate_mw": 2582,
+   "equipment": "about 620 gas engines",
+   "tenant": "OpenAI and Oracle",
+   "first_power": "2027",
+   "cls": "P1",
+   "label": "F2",
+   "sources": [
+    "https://www.tceq.texas.gov/downloads/permitting/air/bilingual/pending-permit-notices/182467-pls-english.pdf",
+    "https://baxtel.com/news/texas-approves-2-58gw-gas-plant-to-power-vantage-s-frontier-ai-campus"
+   ],
+   "note": "Construction permit issued. The federal operating permit is pending."
+  },
+  {
+   "id": "southaven",
+   "project": "xAI Southaven plant (MZX Tech), for Colossus 2",
+   "place": "Southaven",
+   "state": "MS",
+   "agency": "Mississippi Department of Environmental Quality (MDEQ) Permit Board",
+   "permit": "approved 2026-03-10",
+   "status": "issued",
+   "date": "2026-03-10",
+   "nameplate_mw": 1200,
+   "equipment": "41 gas turbines",
+   "tenant": "xAI",
+   "first_power": "2026 to 2027",
+   "cls": "P1",
+   "label": "F2",
+   "ran_before_permit_share": 0.659,
+   "sources": [
+    "https://mississippitoday.org/2026/03/10/xai-permit-approved-southaven/",
+    "https://www.datacenterdynamics.com/en/news/musks-xai-gets-go-ahead-for-41-natural-gas-turbines-in-mississippi-to-power-colossus-data-centers"
+   ],
+   "note": "The board upheld the permit after the hearing of 9 and 10 November 2026. An appeal continues. Up to 27 turbines ran before the permit, thus part of this capacity started before 2027."
+  },
+  {
+   "id": "el_paso",
+   "project": "El Paso Electric plant for Meta (McCloud)",
+   "place": "El Paso",
+   "state": "TX",
+   "agency": "Public Utility Commission of Texas; TCEQ",
+   "permit": "commission approval and air permit",
+   "status": "issued",
+   "date": "2026",
+   "nameplate_mw": 366,
+   "equipment": "813 gas generators of 450 kW (Enchanted Rock)",
+   "tenant": "Meta",
+   "first_power": "2027",
+   "cls": "P1",
+   "label": "F2",
+   "sources": [
+    "https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/",
+    "https://www.texastribune.org/2026/01/26/texas-el-paso-meta-data-center-natural-gas-power-plant/"
+   ],
+   "note": "The plant serves Meta only, for five years from 2027."
+  },
+  {
+   "id": "atlas",
+   "project": "Atlas Energy Solutions, Shackelford 1",
+   "place": "Shackelford County",
+   "state": "TX",
+   "agency": "TCEQ",
+   "permit": "approved November 2026",
+   "status": "issued",
+   "date": "2026-11",
+   "nameplate_mw": 611,
+   "equipment": "Caterpillar gas generators (283 MW and 328 MW orders)",
+   "tenant": "a frontier AI lab (not named)",
+   "first_power": "2027",
+   "cls": "P1",
+   "label": "F2",
+   "sources": [
+    "https://www.citizen.org/wp-content/uploads/Summary_-Data-Center-Permits-Issued-by-TCEQ-After-9_21_2026.pdf",
+    "https://finviz.com/news/395528/atlas-energy-solutions-announces-equipment-purchase-agreements-backed-by-cost-reimbursement-agreements-with-a-leading-frontier-ai-lab"
+   ],
+   "note": "No row of the project list names this plant. It is part of the long tail or of a lab row."
+  },
+  {
+   "id": "williams_apollo",
+   "project": "Williams Apollo, for Meta",
+   "place": "Bowling Green",
+   "state": "OH",
+   "agency": "state agency (not confirmed)",
+   "permit": "not confirmed",
+   "status": "owner date",
+   "date": "",
+   "nameplate_mw": 490,
+   "equipment": "gas turbines and engines",
+   "tenant": "Meta",
+   "first_power": "second half of 2027",
+   "cls": "P2",
+   "label": "Fs",
+   "sources": [
+    "https://www.williams.com/2026/05/05/q1-earnings-recap-data-centers-accelerate-new-growth-paths-for-williams/",
+    "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/meta-bowling-green"
+   ],
+   "note": "Williams: all in-service dates assume timely receipt of permits."
+  },
+  {
+   "id": "williams_aquila",
+   "project": "Williams Aquila, for Meta",
+   "place": "Utah",
+   "state": "UT",
+   "agency": "state agency (not confirmed)",
+   "permit": "not confirmed",
+   "status": "owner date",
+   "date": "",
+   "nameplate_mw": 520,
+   "equipment": "gas turbines and engines",
+   "tenant": "Meta",
+   "first_power": "second half of 2027 to first half of 2028",
+   "cls": "P2",
+   "label": "Fs",
+   "sources": [
+    "https://www.fool.com/earnings/call-transcripts/2026/08/10/williams-wmb-q2-2026-earnings-call-transcript/"
+   ],
+   "note": "Part of this plant can start in 2028."
+  },
+  {
+   "id": "fermi",
+   "project": "Fermi America, Project Matador",
+   "place": "Carson County",
+   "state": "TX",
+   "agency": "TCEQ",
+   "permit": "181009 (notice)",
+   "status": "issued",
+   "date": "2026-02-25",
+   "nameplate_mw": 6000,
+   "equipment": "gas turbines (more than 2 GW of long-lead equipment under contract)",
+   "tenant": "none named",
+   "first_power": "not given",
+   "cls": "P3",
+   "label": "F2",
+   "sources": [
+    "https://www.barchart.com/story/news/425742/fermi-america-secures-final-6gw-clean-air-permit-from-the-texas-commission-on-environmental-quality-tceq-for-world-s-largest-11-gw-private-power-grid"
+   ],
+   "note": "The federal plant survey (EIA-860M) shows 300 MW under construction for 2027."
+  },
+  {
+   "id": "gw_ranch",
+   "project": "Pacifico Energy, GW Ranch",
+   "place": "Pecos County",
+   "state": "TX",
+   "agency": "TCEQ",
+   "permit": "181033",
+   "status": "issued",
+   "date": "2026",
+   "nameplate_mw": 7650,
+   "equipment": "gas turbines and batteries",
+   "tenant": "none named",
+   "first_power": "first half of 2027 (company)",
+   "cls": "P3",
+   "label": "F2",
+   "sources": [
+    "https://www.tceq.texas.gov/downloads/permitting/air/bilingual/pending-permit-notices/181033-napd-english.pdf",
+    "https://www.enerdata.net/publications/daily-energy-news/pacifico-energy-receives-permit-7-gw-gas-and-bess-project-us.html"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cloudburst",
+   "project": "CloudBurst",
+   "place": "Guadalupe County",
+   "state": "TX",
+   "agency": "TCEQ",
+   "permit": "approved November 2026",
+   "status": "issued",
+   "date": "2026-11",
+   "nameplate_mw": 1605,
+   "equipment": "42 gas turbines and a fuel-cell system",
+   "tenant": "not known",
+   "first_power": "not given",
+   "cls": "P3",
+   "label": "F2",
+   "sources": [
+    "https://www.citizen.org/news/lame-duck-data-center-rush-texas-regulator-restarts-data-center-permitting-without-telling-the-public/"
+   ],
+   "note": ""
+  },
+  {
+   "id": "homer_city",
+   "project": "Homer City",
+   "place": "Indiana County",
+   "state": "PA",
+   "agency": "Pennsylvania Department of Environmental Protection",
+   "permit": "32-00457A",
+   "status": "issued",
+   "date": "2025-11",
+   "nameplate_mw": 4400,
+   "equipment": "seven GE 7HA.02 turbines and ten FT8 units",
+   "tenant": "not named",
+   "first_power": "2027 (company); late 2029 (PJM's consultant)",
+   "cls": "P3",
+   "label": "F2",
+   "sources": [
+    "https://www.businesswire.com/news/home/20251120696816/en"
+   ],
+   "note": "The model has no capacity from this plant in 2027."
+  },
+  {
+   "id": "abilene",
+   "project": "Crusoe Longhorn Power Plant (Abilene expansion)",
+   "place": "Taylor County",
+   "state": "TX",
+   "agency": "TCEQ",
+   "permit": "182126, PSDTX1688, GHGPSDTX263",
+   "status": "draft",
+   "date": "2026-08-11",
+   "nameplate_mw": 1330,
+   "equipment": "39 simple-cycle turbines (12 Aero DT35 and 27 GE LM2500)",
+   "tenant": "Microsoft (tracker)",
+   "first_power": "2027 (tracker)",
+   "cls": "P4",
+   "label": "F",
+   "sources": [
+    "https://s3.amazonaws.com/s3.documentcloud.org/documents/28574593/air-nsr-airpermits-400428-permits-public-20260811-preliminary-determination-summary-8588007.pdf"
+   ],
+   "note": "Primary document read. The draft calculates emissions at 8,760 hours a year for each turbine, thus the plant is permitted as a primary supply. Crusoe said publicly that the turbines are for backup."
+  },
+  {
+   "id": "goodnight",
+   "project": "Crusoe Goodnight plant",
+   "place": "Armstrong County",
+   "state": "TX",
+   "agency": "TCEQ",
+   "permit": "182880 (notice; probable match)",
+   "status": "pending",
+   "date": "2026-01",
+   "nameplate_mw": 933,
+   "equipment": "20 GE LM6000 turbines",
+   "tenant": "Google (no contract for the plant, per Google)",
+   "first_power": "not given",
+   "cls": "P4",
+   "label": "Fs",
+   "sources": [
+    "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/crusoe-goodnight",
+    "https://e360.yale.edu/digest/google-natural-gas-data-center"
+   ],
+   "note": "One tracker says that the first four buildings take grid power and that buildings 5 and 6 take power from this plant."
+  },
+  {
+   "id": "jupiter",
+   "project": "Project Jupiter (Stargate New Mexico)",
+   "place": "Dona Ana County",
+   "state": "NM",
+   "agency": "New Mexico Environment Department",
+   "permit": "pending",
+   "status": "pending",
+   "date": "2026-12-07",
+   "nameplate_mw": 2450,
+   "equipment": "fuel cells (Bloom), after the gas-turbine applications were withdrawn in April 2026",
+   "tenant": "Oracle and OpenAI",
+   "first_power": "2027 (company plan)",
+   "cls": "P4",
+   "label": "F2",
+   "sources": [
+    "https://www.abqjournal.com/business/hearing-officer-rejects-bid-to-toss-revised-project-jupiter-air-permit/3150570",
+    "https://sourcenm.com/2026/09/17/new-mexico-supreme-court-rejects-2-project-jupiter-challenges-allows-permitting-process-to-resume/"
+   ],
+   "note": "The hearing started on 2026-12-07. The Deputy Secretary decides."
+  },
+  {
+   "id": "joule",
+   "project": "Joule Capital Partners",
+   "place": "Millard County",
+   "state": "UT",
+   "agency": "Utah Division of Air Quality",
+   "permit": "applications",
+   "status": "pending",
+   "date": "2026",
+   "nameplate_mw": 455,
+   "equipment": "six plants of 69 Caterpillar generators each",
+   "tenant": "not named",
+   "first_power": "fourth quarter of 2026 (tracker target)",
+   "cls": "P4",
+   "label": "Fs",
+   "sources": [
+    "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/joule-utah",
+    "https://news.oilandgaswatch.org/template/brief/company-seeks-permits-for-six-gas-power-plants-to-run-data-center-in-western-utah"
+   ],
+   "note": "455 MW is the tracker's first target. The applications cover more."
+  },
+  {
+   "id": "monarch",
+   "project": "Monarch campus (Nscale, formerly AIP)",
+   "place": "West Virginia",
+   "state": "WV",
+   "agency": "West Virginia Department of Environmental Protection",
+   "permit": "draft",
+   "status": "draft",
+   "date": "2026-11",
+   "nameplate_mw": 2160,
+   "equipment": "864 to 984 gas generators",
+   "tenant": "not named",
+   "first_power": "not given",
+   "cls": "P4",
+   "label": "F2",
+   "sources": [
+    "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/monarch",
+    "https://www.newsfromthestates.com/node/440108"
+   ],
+   "note": "The agency also issued an erosion enforcement order at the site."
+  },
+  {
+   "id": "anthropic_tx",
+   "project": "Anthropic Texas campuses (on-site plants)",
+   "place": "Texas",
+   "state": "TX",
+   "agency": "TCEQ",
+   "permit": "pending",
+   "status": "pending",
+   "date": "2026",
+   "nameplate_mw": 710,
+   "equipment": "gas engines and generators (Enchanted Rock 470 MW; Caterpillar commitments of 1.7 GW)",
+   "tenant": "Anthropic",
+   "first_power": "2027 (plan)",
+   "cls": "P4",
+   "label": "F2",
+   "sources": [
+    "https://fortune.com/2026/11/10/anthropic-3-4-billion-deal-gas-data-centers-ai-ipo/",
+    "https://www.axios.com/local/austin/2026/08/26/anthropic-texas-data-centers-bastrop-rockdale"
+   ],
+   "note": "The permit number and the site were not found."
+  },
+  {
+   "id": "kilby",
+   "project": "Chevron and Microsoft, Project Kilby",
+   "place": "near Pecos",
+   "state": "TX",
+   "agency": "TCEQ",
+   "permit": "none found",
+   "status": "none found",
+   "date": "",
+   "nameplate_mw": 2670,
+   "equipment": "gas turbines",
+   "tenant": "Microsoft",
+   "first_power": "2028 (Chevron)",
+   "cls": "P6",
+   "label": "F2",
+   "sources": [
+    "https://techcrunch.com/2026/06/22/microsoft-and-chevron-plan-one-of-the-largest-gas-powered-data-center-projects-in-us",
+    "https://news.bgov.com/artificial-intelligence/chevron-keeps-microsoft-data-center-timeline-despite-texas-pause"
+   ],
+   "note": "The model has 0.3 GW from this project in 2027. The owner's date does not support it."
+  },
+  {
+   "id": "cheyenne",
+   "project": "Tallgrass and Crusoe, Cheyenne (Project Jade)",
+   "place": "Cheyenne",
+   "state": "WY",
+   "agency": "Wyoming Department of Environmental Quality",
+   "permit": "none found",
+   "status": "none found",
+   "date": "",
+   "nameplate_mw": 2700,
+   "equipment": "gas turbines and fuel cells",
+   "tenant": "Google (reported)",
+   "first_power": "first buildings hoped for 2027",
+   "cls": "P5",
+   "label": "F2",
+   "sources": [
+    "https://www.datacenterdynamics.com/en/news/crusoe-gets-go-ahead-for-18gw-data-center-campus-and-power-plant-in-cheyenne-wyoming"
+   ],
+   "note": "The county approved the campus. No air permit was found."
+  }
+ ],
+ "trackers": [
+  {
+   "source": "Cleanview, via MIT Technology Review",
+   "date": "2026-11-24",
+   "label": "Fs",
+   "operating_gw": 4.9,
+   "under_construction_gw": 15.8,
+   "cumulative_end_2027_gw": [
+    5,
+    13
+   ],
+   "text": "US on-site plants for data centers: 4.9 GW operate and 15.8 GW are under construction. The total at the end of 2027 is 5 GW if permit delays spread, and 13 GW if all projects with signed tenants keep their dates.",
+   "url": "https://cleanview.co/reports/behind-the-meter-data-centers"
+  },
+  {
+   "source": "S&P Global, 451 Research",
+   "date": "2026-11-20",
+   "label": "F2",
+   "planned_2027_gw": 15,
+   "under_construction_gw": 2,
+   "text": "Approximately 15 GW of on-site projects plan to start in 2027. Approximately 2 GW of these are under construction.",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/11/power-crunch-community-resistance-hamper-data-center-expansion-s-p-webinar-108251049"
+  },
+  {
+   "source": "ERCOT, Data Center State and Community Impact Report",
+   "date": "2026-12-10",
+   "label": "F",
+   "shares": {
+    "in planning": 0.86,
+    "permitted": 0.01,
+    "under construction": 0.1,
+    "operating": 0.03
+   },
+   "text": "On-site generation at planned ERCOT data centers: 86% is in planning, 1% is permitted, 10% is under construction and 3% operates. For loads that want to energize before 2028, 64% of the dated on-site capacity starts after the data center energizes.",
+   "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf"
+  }
+ ],
+ "texas_rules": [
+  {
+   "date": "2026-09-21",
+   "text": "Governor Abbott ordered TCEQ to stop all data-center permits, on-site plants included, until ERCOT's audit ended.",
+   "url": "https://gov.texas.gov/news/post/governor-abbott-directs-tceq-to-halt-data-center-permits",
+   "label": "F"
+  },
+  {
+   "date": "2026-11-19",
+   "text": "TCEQ started again and approved 3,500 MW of data-center gas plants in one day. It also made 17 suspended approvals active again.",
+   "url": "https://www.citizen.org/news/lame-duck-data-center-rush-texas-regulator-restarts-data-center-permitting-without-telling-the-public/",
+   "label": "F2"
+  },
+  {
+   "date": "2027-01-19",
+   "text": "Governor-elect Hinojosa takes office. She promised a stop on new data-center permits until the Legislature acts.",
+   "url": "https://texastribune.org/2026/11/04/data-center-texas-pause-gina-hinojosa-governor-policies/",
+   "label": "F2"
+  }
+ ],
+ "notes": [
+  "The Abilene row of the project list shows 933 MW. This was the first application (27 LM2500 turbines). The draft permit of 2026-08-11 covers 39 turbines and about 1,330 MW.",
+  "The ledger keeps all of Goodnight's 2027 step as on-site power. One tracker says that the first four buildings take grid power. Armstrong County is in the service area of Southwestern Public Service (SPP), not ERCOT.",
+  "Some sites ran turbines before a permit was issued (xAI: up to 27 units). A permit class shows the paper record, not a hard limit."
+ ]
+}

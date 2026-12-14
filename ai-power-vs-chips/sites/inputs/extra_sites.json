@@ -1,0 +1,69 @@
+{
+ "_about": "Named US sites with dated capacity from sources other than Epoch AI's tracker. Collected by hand on 2026-12-14 for sites/site_ledger.py. IT MW is the critical IT load that the company reports. The ledger multiplies it by facility_per_it to get facility MW [E].",
+ "as_of": "2026-12-14",
+ "facility_per_it": 1.3,
+ "sites": [
+  {
+   "name": "Applied Digital Polaris Forge 2",
+   "place": "Harwood",
+   "state": "ND",
+   "region": "MISO",
+   "supply": "grid",
+   "buyer": "Other",
+   "tracker_name": null,
+   "it_mw": {
+    "2026": 75,
+    "2027": 125,
+    "2028": 0
+   },
+   "basis": "company statements (secondary reports)",
+   "label": "F2",
+   "text": "A 200 MW lease with a hyperscale tenant that the company does not name. The first 75 MW was commissioned in late November 2026. The 200 MW completes in 2027.",
+   "sources": [
+    "https://www.blackridgeresearch.com/news-releases/applied-digital-brings-first-25-mw-online-and-commissions-75-mw-at-polaris-forge-2-in-the-us",
+    "https://w.media/?p=45653"
+   ]
+  },
+  {
+   "name": "Galaxy Helios, Phase II",
+   "place": "Afton",
+   "state": "TX",
+   "region": "ERCOT",
+   "supply": "grid",
+   "buyer": "OpenAI and its cloud partners",
+   "tracker_name": "Coreweave Helios",
+   "it_mw": {
+    "2026": 0,
+    "2027": 260,
+    "2028": 0
+   },
+   "basis": "company statements (secondary reports)",
+   "label": "F2",
+   "text": "Phase II is 260 MW of IT load for CoreWeave, with delivery from the first half of 2027. The tracker dates the next step of this campus in 2028.",
+   "sources": [
+    "https://www.theblock.co/news/business/2026-07-07-galaxy-delivers-133-mw-of-critical-it-load-to-coreweave-as-helios-bitcoin-mine-turns-ai-hub-407396"
+   ]
+  }
+ ],
+ "found_not_counted": [
+  {
+   "name": "Meta Lebanon, Indiana",
+   "region": "MISO",
+   "text": "1 GW campus on Duke Energy Indiana's system. Meta expects operation at the end of 2027 or in early 2028. The ledger counts no capacity in 2027.",
+   "source": "https://about.fb.com/news/2026/02/metas-new-data-center-lebanon-indiana-marks-milestone-ai-investment/"
+  },
+  {
+   "name": "Core Scientific (CoreWeave leases)",
+   "region": "ERCOT and SPP",
+   "text": "Approximately 590 MW of IT load by early 2027. The tracker lists the Denton and Muskogee sites, thus the ledger does not add this.",
+   "source": "https://www.fool.com/earnings/call-transcripts/2026/05/06/core-scientific-corz-q1-2026-earnings-transcript/"
+  },
+  {
+   "name": "Cipher Black Pearl (AWS)",
+   "region": "ERCOT",
+   "text": "300 MW, delivered from July 2026 to the fourth quarter of 2026. This is a 2026 site.",
+   "source": "https://www.theblock.co/post/377285/cipher-mining-shares-jump-5-5-billion-usd-aws-ai-deal-1gw-texas-site"
+  }
+ ],
+ "limits": "Public sources add few named sites. A full site list with dates needs a commercial database (datacenterHawk, DC Byte, Aterio, Cleanview or S&P 451 Research)."
+}

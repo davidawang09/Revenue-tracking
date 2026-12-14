@@ -9,7 +9,10 @@ The ledger joins three lists and counts each site one time:
   1. Epoch AI's US site tracker (dated capacity steps for each campus; CC BY 4.0).
   2. The lab-chain campuses of supply/chains (company dates for phases that Epoch dates later, or does not track).
   3. The on-site power projects of supply/turbines (equipment for sites that Epoch does not track).
+  4. Named sites from other public sources (sites/inputs/extra_sites.json).
 It then compares the named capacity with the gap model (grid hookups by region, on-site load) for 2026, 2027 and 2028.
+It also grades the 2027 number by quality of evidence. The evidence is the named sites, the utility and grid-operator
+documents (sites/inputs/utility_evidence.json) and the air permits of on-site plants (sites/inputs/onsite_permits.json).
 All values are facility MW or GW. No web access. Classes and matches set by hand below are estimates [E].
 """
 import csv, json, os, re, sys, collections, datetime
@@ -39,6 +42,9 @@ base = {r["year"]: r for r in G["base"]}
 MODEL = {y: dict(grid=base[y]["grid"], onsite=base[y]["btm_load"], total=base[y]["total_on"], ob=base[y]["ob"][1]) for y in YEARS}
 REGIONS = ["PJM", "ERCOT", "MISO", "SERC", "WECC", "SPP", "NY/NE"]
 REG_MODEL = {y: {k: GRID["regions"][k][str(y)] for k in REGIONS} for y in YEARS}
+PJ = J("supply/grid/inputs/grid_inputs.json")["pjm"]
+PERM = J("sites/inputs/onsite_permits.json"); UTIL = J("sites/inputs/utility_evidence.json"); EXTRA = J("sites/inputs/extra_sites.json")
+PCLS = {(r["row"], r["part"]): r for r in PERM["rows"]}              # permit class of each row of the on-site project list
 
 # ---------- 1. Epoch sites ----------
 src = open("sites/site_rollup.py", encoding="utf-8").read(); ns = {}
@@ -48,7 +54,7 @@ EPOCH_REGION = {"PJM": "PJM", "ERCOT": "ERCOT", "Texas off-grid": "ERCOT", "MISO
                 "WECC": "WECC", "WECC (off-grid)": "WECC", "NYISO": "NY/NE"}
 # [E] Supply class of the phases that open in 2026-2028. "on-site" = power made at the site is the main supply.
 # "both" = on-site plant and grid service; the split is not public.
-SUPPLY = {"Crusoe Abilene Expansion": ("on-site", "about 19 aeroderivative turbines, 933 MW permit"),
+SUPPLY = {"Crusoe Abilene Expansion": ("on-site", "draft permit for 39 turbines, about 1,330 MW (TCEQ 182126)"),
           "Meta Bowling Green": ("on-site", "Williams on-site gas plant"),
           "OpenAI Stargate Milam": ("on-site", "SB Energy on-site power"),
           "Colossus 2": ("both", "Southaven gas turbines and TVA grid"),
@@ -86,7 +92,7 @@ for name, r in dc.items():
     rows.append(dict(kind="tracked site", name=name, state=state(r["Address"], name), region=EPOCH_REGION.get(iso, "?"),
                      buyer=group(dict(owner=clean(r["Owner"]), users=clean(r["Users"]), name=name)), supply=sup, supply_note=why,
                      add={y: add[y] for y in YEARS}, date_2027=step_date(name, 2027), end_2028=end[2028],
-                     basis="Epoch AI timeline", exp_2027=None, np_2027=None, note=""))
+                     basis="Epoch AI timeline", exp_2027=None, np_2027=None, note="", permit=""))
 by_name = {r["name"]: r for r in rows}
 
 # change against the pull that the models used (sites/out/epoch_us_sites.tsv)
@@ -115,7 +121,19 @@ for cid, nm, st, reg, sup in PHASES:
                      buyer="OpenAI and its cloud partners" if "OpenAI" in s["chain_share_mode"] else "Anthropic (Amazon, Google, Fluidstack)",
                      supply=sup, supply_note=s["power"], add={2026: 0.0, 2027: p27, 2028: a28}, date_2027="", end_2028=None,
                      basis="company dates (lab-chain ledger)", exp_2027=s["exp_add_2027_gw"] * 1000.0, np_2027=None,
-                     note=("The tracker dates the full campus in 2028." if nm else "The tracker does not list this site.")))
+                     note=("The tracker dates the full campus in 2028." if nm else "The tracker does not list this site."),
+                     permit={"jupiter": "P4"}.get(cid, "")))
+
+# ---------- 2b. named sites from other public sources ----------
+for s in EXTRA["sites"]:
+    a = {y: s["it_mw"][str(y)] * EXTRA["facility_per_it"] for y in YEARS}
+    if s["tracker_name"]:                                             # the tracker counts the same MW in 2028
+        assert s["tracker_name"] in by_name, s["tracker_name"]
+        a[2028] -= a[2027]
+    rows.append(dict(kind="site from another source", name=s["name"], state=s["state"], region=s["region"], buyer=s["buyer"], supply=s["supply"],
+                     supply_note=s["text"], add=a, date_2027="", end_2028=None, basis=f"{s['basis']}; IT load x {EXTRA['facility_per_it']}",
+                     exp_2027=None, np_2027=None, permit="",
+                     note=("The tracker dates this phase in 2028." if s["tracker_name"] else "The tracker does not list this site.")))
 
 # ---------- 3. on-site power projects (equipment view) ----------
 # (text that starts the project name, class, tracked sites that it serves, state, region, share of the row for this entry)
@@ -137,34 +155,41 @@ PROJ = [("OpenAI/Oracle/Vantage Frontier", "match", ["OpenAI Stargate Shackelfor
         ("Others (Pacifico", "group", [], "", "", 1.0)]
 turb_rows = TURB["project_lens"]["rows"] + TURB["heavy_duty_btm"]["projects"]
 equip = {y: collections.defaultdict(float) for y in (2027, 2028)}        # nameplate MW by class
-used = set()
+used = set(); perm_np = collections.defaultdict(float); perm_rows = []      # 2027 nameplate MW by permit class
 for key, cls, match, st, reg, share in PROJ:
     hit = [t for t in turb_rows if t["project"].startswith(key)]
     assert len(hit) == 1, key
     t = hit[0]; used.add(t["project"])
     np_ = {y: t[str(y)][1] * 1000.0 * share for y in (2027, 2028)}
     for y in (2027, 2028): equip[y][cls] += np_[y]
+    part = ("Goodnight" if cls == "match" else "Wyoming") if key.startswith("Google Armstrong") else ""
+    pc = PCLS[(key, part)]; perm_np[pc["cls"]] += np_[2027]
+    perm_rows.append(dict(project=t["project"] if share == 1.0 else {"Goodnight": "Google Armstrong County aeros (930 MW)",
+                          "Wyoming": "Google Wyoming fuel cells (Bloom, 900 MW)"}[part], state=st, np27=np_[2027], cls=pc["cls"], why=pc["why"]))
     if cls == "match":
-        for nm in match: by_name[nm]["np_2027"] = (by_name[nm]["np_2027"] or 0.0) + np_[2027] / len(match)
+        for nm in match:
+            by_name[nm]["np_2027"] = (by_name[nm]["np_2027"] or 0.0) + np_[2027] / len(match)
+            by_name[nm]["permit"] = ", ".join(sorted(set(filter(None, by_name[nm]["permit"].split(", ") + [pc["cls"]]))))
         continue
     nm = t["project"] if share == 1.0 else "Google Wyoming fuel cells (Bloom, 900 MW)"
     kind = {"site": "on-site project", "group": "on-site group", "tail": "on-site long tail"}[cls]
     rows.append(dict(kind=kind, name=nm, state=st, region=reg, buyer="", supply="on-site", supply_note="equipment orders (on-site power ledger)",
                      add={2026: 0.0, 2027: np_[2027] / MODEL[2027]["ob"], 2028: np_[2028] / MODEL[2028]["ob"]}, date_2027="", end_2028=None,
-                     basis="equipment energized, median, nameplate / overbuild ratio", exp_2027=None, np_2027=np_[2027],
+                     basis="equipment energized, median, nameplate / overbuild ratio", exp_2027=None, np_2027=np_[2027], permit=pc["cls"],
                      note={"site": "The tracker does not date this site.", "group": "A maker or a buyer is named. No single site.",
                            "tail": "No names."}[cls]))
 assert used == {t["project"] for t in turb_rows}, "an on-site project row has no class"
+assert abs(sum(perm_np.values()) - sum(equip[2027].values())) < 1e-6 and set(perm_np) <= set(PERM["classes"])
 
 # ---------- roll-ups ----------
-NAMED = ("tracked site", "company-dated phase", "on-site project")
+NAMED = ("tracked site", "company-dated phase", "site from another source", "on-site project")
 def tot(y, kinds, **flt):
     return sum(r["add"][y] for r in rows if r["kind"] in kinds and all(r[k] == v for k, v in flt.items()))
 summary = {}
 for y in YEARS:
-    ep = tot(y, ("tracked site",)); ph = tot(y, ("company-dated phase",)); pr = tot(y, ("on-site project",))
-    named = ep + ph + pr; m = MODEL[y]["total"][1] * 1000.0
-    summary[y] = dict(model_total_gw=MODEL[y]["total"], tracker_mw=round(ep), tracker_share=round(ep / m, 4), company_phase_mw=round(ph),
+    ep = tot(y, ("tracked site",)); ph = tot(y, ("company-dated phase",)); pr = tot(y, ("on-site project",)); ot = tot(y, ("site from another source",))
+    named = ep + ph + ot + pr; m = MODEL[y]["total"][1] * 1000.0
+    summary[y] = dict(model_total_gw=MODEL[y]["total"], tracker_mw=round(ep), tracker_share=round(ep / m, 4), company_phase_mw=round(ph), other_source_mw=round(ot),
                       onsite_project_mw=round(pr), named_mw=round(named), named_share=round(named / m, 4), not_named_mw=round(m - named),
                       onsite_group_mw=round(tot(y, ("on-site group",))), onsite_tail_mw=round(tot(y, ("on-site long tail",))))
 regions = {}
@@ -199,22 +224,78 @@ ws18 = dict(plan_2027_gw=round(sum(s["plan_add_2027_gw"] for s in CHAINS["sites"
 # power switched on at which chips and usable power are equal in 2027 (median): usable = on x AI share + lag credit + reuse
 b27 = base[2027]; fixed = b27["power_ai"][1] - b27["total_on"][1] * b27["ai_share"][1]
 breakeven = (b27["chip_us"][1] - fixed) / b27["ai_share"][1]
+
+# ---------- evidence grades for 2027 ----------
+# Grade 1: a named site with a 2027 date; an on-site plant also has an issued permit. Grade 2: a utility or grid-operator document gives firm
+# load with a 2027 date; or the owner of an on-site plant gives a 2027 date under a customer contract. Grade 3: a document with no 2027 date;
+# or a permit that is not final, or that has no tenant. Grade 4: no document. The classes are the analyst's [E].
+Y = 2027; ob27 = MODEL[Y]["ob"]; grid_p50 = MODEL[Y]["grid"][1]; on_p50 = MODEL[Y]["onsite"][1]; tot_p50 = MODEL[Y]["total"][1]
+CLS = sorted(PERM["classes"]); CLS_GRADE = {"P1": 1, "P2": 2, "P3": 3, "P4": 3, "P5": 4, "P6": 4}
+np_sum = sum(perm_np.values())
+pool = {c: sum(p["nameplate_mw"] for p in PERM["permits"] if p["cls"] == c and p["status"] != "none found") for c in CLS}
+onsite_cls = {c: dict(text=PERM["classes"][c], grade=CLS_GRADE[c], project_list_nameplate_mw=round(perm_np[c]), share=round(perm_np[c] / np_sum, 4),
+                      load_gw=round(on_p50 * perm_np[c] / np_sum, 3), permits_found_mw=pool[c]) for c in CLS}
+pjm_u = UTIL["regions"]["PJM"]["utilities"]
+f27 = sum(u["y2027"] - u["y2026"] for u in pjm_u if u["exact_2027"]); f27 = [f27, f27 + sum(u["y2027"] for u in pjm_u if not u["exact_2027"])]
+f28 = sum(u["y2028"] - u["y2027"] for u in pjm_u)
+pjm_doc = [(f + f28) / 2.0 / PJ["u_peak"][1] / 1000.0 for f in f27]      # the model's own conversion: mean of two summer increases / peak use
+grid_ev = {}; g_grid = {1: 0.0, 2: 0.0, 3: 0.0, 4: 0.0}
+for k in REGIONS:
+    u = UTIL["regions"][k]; m = REG_MODEL[Y][k][1] * 1000.0; named = tot(Y, NAMED, region=k, supply="grid"); cap = min(named, m); rem = m - cap
+    doc = pjm_doc if k == "PJM" else u.get("dated_2027_gw") or ([u["undated_gw"]] * 2 if "undated_gw" in u else None)
+    grade = {"dated": 2, "undated": 3, "named": 4}[u["kind"]]          # grade of the part with no named site
+    g_grid[1] += cap; g_grid[grade] += rem
+    grid_ev[k] = dict(kind=u["kind"], model_gw=REG_MODEL[Y][k], named_mw=round(named), named_counted_mw=round(cap), no_named_site_mw=round(rem),
+                      grade_of_the_part_with_no_named_site=grade if rem >= 50 else None, document_gw=[round(x, 1) for x in doc] if doc else None,
+                      model_share_of_document=[round(m / 1000.0 / x, 3) for x in reversed(doc)] if doc else None)
+median_diff = grid_p50 * 1000.0 - sum(REG_MODEL[Y][k][1] for k in REGIONS) * 1000.0   # the median of the total is not the sum of the regional medians
+assert median_diff >= 0, "the regional medians are more than the total: change the grade-4 line"
+g_grid[4] += median_diff
+g_on = {g: sum(on_p50 * 1000.0 * perm_np[c] / np_sum for c in CLS if CLS_GRADE[c] == g) for g in (1, 2, 3, 4)}
+grades = {g: dict(grid_gw=round(g_grid[g] / 1000.0, 3), onsite_gw=round(g_on[g] / 1000.0, 3), total_gw=round((g_grid[g] + g_on[g]) / 1000.0, 3),
+                  share=round((g_grid[g] + g_on[g]) / 1000.0 / tot_p50, 4)) for g in (1, 2, 3, 4)}
+assert abs(sum(v["total_gw"] for v in grades.values()) - tot_p50) < 0.02, "the grades do not sum to the model's total"
+xai = [p for p in PERM["permits"] if p["id"] == "southaven"][0]
+p1_2027 = [pool["P1"] - xai["nameplate_mw"] * xai["ran_before_permit_share"], float(pool["P1"])]     # part of the xAI plant ran before 2027
+need_load = breakeven - grid_p50; need_np = need_load * ob27
+tx_np = sum(r["np27"] for r in perm_rows if r["state"] == "TX")
+sp = [c for c in UTIL["cross_checks"] if c["source"].startswith("S&P")][0]; jll = [c for c in UTIL["cross_checks"] if c["source"].startswith("JLL")][0]
+cv = PERM["trackers"][0]
+def scen(k): return {r["year"]: r for r in G["scenarios"][k]}[Y]
+evidence = dict(
+    about="Grades of evidence for the model's 2027 power switched on. GW of facility power. Classes set by hand [E].",
+    grades=grades, grid_by_region=grid_ev, median_difference_gw=round(median_diff / 1000.0, 3), onsite_by_permit_class=onsite_cls,
+    onsite_rows=[dict(project=r["project"], state=r["state"], nameplate_2027_mw=round(r["np27"]), permit_class=r["cls"], why=r["why"]) for r in perm_rows],
+    pjm=dict(filed_peak_increase_2027_mw=f27, filed_peak_increase_2028_mw=f28, model_peak_increase_mw=[PJ["inc_2027_mw"][1], PJ["inc_2028_mw"][1]],
+             filed_as_capacity_2027_gw=[round(x, 2) for x in pjm_doc], peak_use=PJ["u_peak"][1]),
+    breakeven=dict(power_switched_on_gw=round(breakeven, 2), grid_median_gw=grid_p50, onsite_load_needed_gw=round(need_load, 2), onsite_nameplate_needed_gw=round(need_np, 2),
+                   permits_issued_with_tenant_and_date_gw=[round(x / 1000.0, 2) for x in p1_2027], owner_dated_gw=round(pool["P2"] / 1000.0, 2),
+                   more_needed_gw=[round(need_np - (p1_2027[1] + pool["P2"]) / 1000.0, 2), round(need_np - (p1_2027[0] + pool["P2"]) / 1000.0, 2)],
+                   pending_permits_gw=round(pool["P4"] / 1000.0, 2)),
+    texas=dict(ercot_grid_gw=REG_MODEL[Y]["ERCOT"][1], onsite_nameplate_mw=round(tx_np), onsite_load_gw=round(tx_np / 1000.0 / ob27, 2),
+               total_gw=round(REG_MODEL[Y]["ERCOT"][1] + tx_np / 1000.0 / ob27, 2), share=round((REG_MODEL[Y]["ERCOT"][1] + tx_np / 1000.0 / ob27) / tot_p50, 3)),
+    cross_checks=dict(sp_facility_gw={str(y): [round(sp["values_gw"][str(y)] * f, 1) for f in sp["facility_per_it"]] for y in YEARS},
+                      sp_growth_2027=round(sp["values_gw"]["2027"] / sp["values_gw"]["2026"], 2), model_growth_2027=round(tot_p50 / MODEL[2026]["total"][1], 2),
+                      cleanview_starts_2027_gw=[round(x - cv["operating_gw"], 1) for x in cv["cumulative_end_2027_gw"]], model_onsite_nameplate_2027_gw=G["checks"]["ws20_btm_np_p50"][1],
+                      jll_share_needed_by_end_2028=round((tot_p50 + MODEL[2028]["total"][1]) / EXTRA["facility_per_it"] / jll["values_gw"]["under_construction"], 3)),
+    scenarios={k: {f: scen(k).get(f) for f in ("total_on", "btm_load", "power_ai", "chip_us", "gap", "p_chips_bind")} for k in ("texas_freeze", "ercot_pause_mid2027", "power_at_gov_pace", "onsite_tracker_pace")},
+    weighted_chance_chips_limit_2027=G["weighted"]["2027"])
 out = dict(about="Named-site ledger. Facility MW added in each calendar year, against gap model v4.11 (base case).", tracker_pull_date=pull,
            sites_in_tracker=len(dc), changes_since_model_pull=changes, summary=summary, lines=lines, regions=regions, onsite_equipment_view=equip_view,
-           tracker_steps_by_half_year_mw=halves, lab_chain_campuses=ws18,
+           tracker_steps_by_half_year_mw=halves, lab_chain_campuses=ws18, evidence_2027=evidence,
            breakeven_2027=dict(power_switched_on_gw=round(breakeven, 1), base_gw=b27["total_on"][1], chips_gw=b27["chip_us"][1], usable_power_gw=b27["power_ai"][1]))
 json.dump(out, open(f"{out_dir}/site_ledger.json", "w", encoding="utf-8"), indent=1)
 
-order = {k: i for i, k in enumerate(("tracked site", "company-dated phase", "on-site project", "on-site group", "on-site long tail"))}
+order = {k: i for i, k in enumerate(("tracked site", "company-dated phase", "site from another source", "on-site project", "on-site group", "on-site long tail"))}
 rows.sort(key=lambda r: (order[r["kind"]], -r["add"][2027], -r["add"][2028], r["name"]))
 cols = ["kind", "name", "state", "region", "buyer", "supply", "supply_note", "add_2026_mw", "add_2027_mw", "add_2028_mw", "tracker_step_date_2027",
-        "expected_2027_mw_after_slips", "onsite_equipment_2027_nameplate_mw", "basis", "note"]
+        "expected_2027_mw_after_slips", "onsite_equipment_2027_nameplate_mw", "permit_class", "basis", "note"]
 with open(f"{out_dir}/site_ledger.tsv", "w", encoding="utf-8") as fo:
     fo.write("\t".join(cols) + "\n")
     for r in rows:
         o = lambda v: "" if v is None else str(round(v))
         fo.write("\t".join([r["kind"], r["name"], r["state"], r["region"], r["buyer"], r["supply"], r["supply_note"], o(r["add"][2026]), o(r["add"][2027]),
-                            o(r["add"][2028]), r["date_2027"], o(r["exp_2027"]), o(r["np_2027"]), r["basis"], r["note"]]) + "\n")
+                            o(r["add"][2028]), r["date_2027"], o(r["exp_2027"]), o(r["np_2027"]), r["permit"], r["basis"], r["note"]]) + "\n")
 
 # ---------- HTML page ----------
 def esc(s): return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -231,6 +312,7 @@ t_sum = table(["", "2026", "2027", "2028"],
      ["Tracked sites, on the tracker's dates, GW"] + [gw(S[y]["tracker_mw"]) for y in YEARS],
      ["Share of the model's median"] + [pct(S[y]["tracker_mw"], MODEL[y]["total"][1] * 1000) for y in YEARS],
      ["Phases that companies date earlier than the tracker, GW"] + [gw(S[y]["company_phase_mw"]) for y in YEARS],
+     ["Named sites from other public sources, GW"] + [gw(S[y]["other_source_mw"]) for y in YEARS],
      ["On-site power projects at sites that the tracker does not date, GW of load"] + ["n/a"] + [gw(S[y]["onsite_project_mw"]) for y in (2027, 2028)],
      ["<b>All named sites, GW</b>"] + [f"<b>{gw(S[y]['named_mw'])}</b>" for y in YEARS],
      ["<b>Share of the model's median</b>"] + [f"<b>{pct(S[y]['named_mw'], MODEL[y]['total'][1] * 1000)}</b>" for y in YEARS],
@@ -266,51 +348,175 @@ def led(kind, head, f, num):
     return table(head, [f(r) for r in rows if r["kind"] == kind and any(abs(r["add"][y]) >= 0.5 for y in YEARS)], num=num)
 bold27 = lambda r: f"<b>{cell_mw(r['add'][2027])}</b>"
 t_trk = led("tracked site", ["Site", "State", "Region", "Buyer group", "Supply", "2026", "2027", "2028", "Date of the 2027 step", "2027 after slips"],
-            lambda r: [esc(r["name"]) + (" *" if r["note"] else ""), r["state"], r["region"], esc(SHORT.get(r["buyer"], r["buyer"])), esc(r["supply"]), cell_mw(r["add"][2026]), bold27(r),
+            lambda r: [esc(r["name"]) + (" *" if r["note"] else ""), r["state"], r["region"], esc(SHORT.get(r["buyer"], r["buyer"])), esc(r["supply"]) + (f" ({r['permit']})" if r["permit"] else ""), cell_mw(r["add"][2026]), bold27(r),
                        cell_mw(r["add"][2028]), f"<span class=nw>{r['date_2027']}</span>", cell_mw(r["exp_2027"])], (5, 6, 7, 9))
 t_ph = led("company-dated phase", ["Campus", "State", "Region", "Buyer group", "Supply", "2027", "2028", "2027 after slips", "Tracker"],
            lambda r: [esc(r["name"]), r["state"], r["region"], esc(SHORT.get(r["buyer"], r["buyer"])), esc(r["supply"]), bold27(r), cell_mw(r["add"][2028]), cell_mw(r["exp_2027"]) or "0",
                       esc(r["note"])], (5, 6, 7))
-onh = ["Project", "State", "Nameplate in 2027, MW", "Load in 2027, MW", "Load in 2028, MW"]
-onf = lambda r: [esc(r["name"]), r["state"], cell_mw(r["np_2027"]), bold27(r), cell_mw(r["add"][2028])]
+onh = ["Project", "State", "Nameplate in 2027, MW", "Load in 2027, MW", "Load in 2028, MW", "Permit class"]
+onf = lambda r: [esc(r["name"]), r["state"], cell_mw(r["np_2027"]), bold27(r), cell_mw(r["add"][2028]), r["permit"]]
 t_pr = led("on-site project", onh, onf, (2, 3, 4))
 t_gr = table(onh, [onf(r) for r in rows if r["kind"] in ("on-site group", "on-site long tail")], num=(2, 3, 4))
+t_ot = led("site from another source", ["Site", "State", "Region", "Supply", "2026", "2027", "2028", "What the source says"],
+           lambda r: [esc(r["name"]), r["state"], r["region"], esc(r["supply"]), cell_mw(r["add"][2026]), bold27(r), cell_mw(r["add"][2028]), esc(r["supply_note"])], (4, 5, 6))
 n_trk = sum(1 for r in rows if r["kind"] == "tracked site" and r["add"][2027] >= 0.5)
 H = halves
+
+# ---------- HTML: the evidence sections ----------
+EV = evidence; GR = EV["grades"]; BE = EV["breakeven"]; TX = EV["texas"]; CC = EV["cross_checks"]; OC = EV["onsite_by_permit_class"]
+GC = {1: "#0f4a96", 2: "#2370cd", 3: "#519ced", 4: "#84b9f3"}; GT = {1: "#fff", 2: "#fff", 3: "#191919", 4: "#191919"}      # one hue, dark = strong evidence
+GN = {1: "Grade 1: site and date", 2: "Grade 2: firm contract and date", 3: "Grade 3: document with no 2027 date", 4: "Grade 4: no document"}
+scale = max(grid_p50, on_p50); g12 = GR[1]["total_gw"] + GR[2]["total_gw"]
+def n0(v): return f"{round(v):,}"
+def rg(v, nd=1): return hu(v[0], nd) if abs(v[0] - v[1]) < 1e-9 else f"{hu(v[0], nd)} to {hu(v[1], nd)}"
+def rp(v): return f"{hu(100 * v[0], 0)}%" if abs(v[0] - v[1]) < 1e-9 else f"{hu(100 * v[0], 0)}% to {hu(100 * v[1], 0)}%"
+def link(u, t="Source"): return f'<a href="{esc(u)}">{t}</a>'
+def bar(label, key, total):
+    segs = ""
+    for g in (1, 2, 3, 4):
+        v = GR[g][key]
+        if v < 0.05: continue
+        c = "sg" + (" s0" if v / scale < 0.035 else " s1" if v / scale < 0.09 else "")
+        segs += f'<div class="{c}" style="flex:{v:.3f} 1 0;background:{GC[g]};color:{GT[g]}" title="{label}. {GN[g]}: {hu(v)} GW"><span>{hu(v)}</span></div>'
+    return f'<div class=br><div class=bl>{label}<br><b>{hu(total)} GW</b></div><div class=bt><div class=bb style="width:{100 * total / scale:.2f}%">{segs}</div></div></div>'
+ticks = "".join(f'<span style="left:{100 * t / scale:.2f}%">{t}</span>' for t in range(0, int(scale) + 1, 5))
+chart = ('<div class=ch><div class=lg>' + "".join(f'<span><i style="background:{GC[g]}"></i>{GN[g]}</span>' for g in (1, 2, 3, 4)) + "</div>"
+         + bar("Grid hookups", "grid_gw", grid_p50) + bar("On-site load", "onsite_gw", on_p50) + f'<div class=br><div class=bl></div><div class="bt ax">{ticks}</div></div></div>')
+rest = {1: f"Named sites on the grid ({hu(GR[1]['grid_gw'])} GW). On-site plants with an issued permit, a known tenant and a 2027 date ({hu(GR[1]['onsite_gw'])} GW).",
+        2: f"Filings of PJM utilities and loads that ERCOT verified, for the part of those regions with no named site ({hu(GR[2]['grid_gw'])} GW). On-site plants that the owner dates to 2027 under a customer contract ({hu(GR[2]['onsite_gw'])} GW).",
+        3: f"Signed load and load under construction at utilities in SERC, WECC and SPP, with no year ({hu(GR[3]['grid_gw'])} GW). On-site plants with a permit and no tenant, or with a permit that is not final ({hu(GR[3]['onsite_gw'])} GW).",
+        4: f"On-site rows with no permit record, most of them fleets at more than one site, and one project that its owner dates to 2028 ({hu(GR[4]['onsite_gw'])} GW). A difference of {hu(EV['median_difference_gw'])} GW between the model's grid total and the sum of its regions."}
+t_grade = table(["Grade", "Grid hookups, GW", "On-site load, GW", "Total, GW", "Share", "What the number rests on"],
+    [[esc(GN[g]), hu(GR[g]["grid_gw"]), hu(GR[g]["onsite_gw"]), f"<b>{hu(GR[g]['total_gw'])}</b>", pct(GR[g]["total_gw"], tot_p50), esc(rest[g])] for g in (1, 2, 3, 4)]
+    + [["<b>Model, median</b>", f"<b>{hu(grid_p50)}</b>", f"<b>{hu(on_p50)}</b>", f"<b>{hu(tot_p50)}</b>", "100%", ""]], num=(1, 2, 3, 4))
+KIND = {"dated": "dated to 2027", "undated": "no year", "named": ""}
+t_gev = table(["Region", "Model, GW", "Named sites, GW", "No named site, GW", "Documents, GW", "Model as a share of the documents", "Grade of the part with no named site"],
+    [[k, rng(v["model_gw"]), gw(v["named_mw"], 2) + (" *" if v["named_mw"] > v["named_counted_mw"] else ""), gw(v["no_named_site_mw"], 2),
+      f"{rg(v['document_gw'])} ({KIND[v['kind']]})" if v["document_gw"] else "not necessary", rp(v["model_share_of_document"]) if v["model_share_of_document"] else "",
+      f"Grade {v['grade_of_the_part_with_no_named_site']}" if v["grade_of_the_part_with_no_named_site"] else ""] for k, v in EV["grid_by_region"].items()], num=(1, 2, 3, 4, 5))
+PJM_ = EV["pjm"]
+reg_txt = {"PJM": f"{UTIL['regions']['PJM']['text']} The filed increase in summer peak is {gw(PJM_['filed_peak_increase_2027_mw'][0])} to {gw(PJM_['filed_peak_increase_2027_mw'][1])} GW for 2027 and {gw(PJM_['filed_peak_increase_2028_mw'])} GW for 2028. The model uses {gw(PJM_['model_peak_increase_mw'][0])} GW and {gw(PJM_['model_peak_increase_mw'][1])} GW. With the model's own conversion, the filings are {hu(pjm_doc[0])} to {hu(pjm_doc[1])} GW of connected capacity in calendar 2027."}
+t_regnotes = "<ul>" + "".join(f"<li><b>{k}.</b> {esc(reg_txt.get(k, u['text']))} <span class=sub>Limits: {esc(u['caveat'])}</span></li>" for k, u in UTIL["regions"].items()) + "</ul>"
+def u_row(u):
+    y26 = "base" if "planned additions" in u["measure"] else (n0(u["y2026"]) if u["y2026"] is not None else "not given")
+    i27 = n0(u["y2027"] - u["y2026"]) if u["exact_2027"] else f"0 to {n0(u['y2027'])}"
+    return [esc(u["name"]), esc(u["measure"]), y26, n0(u["y2027"]), n0(u["y2028"]), i27, n0(u["y2028"] - u["y2027"]), (esc(u["note"]) + " " if u["note"] else "") + link(u["url"], "Filing")]
+t_pjm = table(["Utility", "Measure", "2026, MW", "2027, MW", "2028, MW", "Increase to 2027, MW", "Increase to 2028, MW", "Note"],
+    [u_row(u) for u in pjm_u] + [["<b>Sum of the nine filings</b>", "", "", "", "", f"<b>{n0(f27[0])} to {n0(f27[1])}</b>", f"<b>{n0(f28)}</b>", ""],
+                                 ["The model: increase in the July peak", "", "", "", "", n0(PJ["inc_2027_mw"][1]), n0(PJ["inc_2028_mw"][1]), "After the model's cut to the filings"]], num=(2, 3, 4, 5, 6))
+pjm_other = "<ul>" + "".join(f"<li>{esc(t)}</li>" for t in UTIL["regions"]["PJM"]["other"]) + "</ul>"
+def facts(k): return "<ul>" + "".join(f'<li>{esc(f["text"])} {link(f["url"])}</li>' for f in UTIL["regions"][k]["facts"]) + "</ul>"
+t_cls = table(["Class", "Meaning", "Project list: nameplate in 2027, GW", "Share", "Load in the model, GW", "Permits and owner plans found, GW", "Grade"],
+    [[c, esc(v["text"]), gw(v["project_list_nameplate_mw"], 2), pct(v["project_list_nameplate_mw"], np_sum), hu(v["load_gw"], 2), gw(v["permits_found_mw"], 2) if v["permits_found_mw"] else "none", v["grade"]]
+     for c, v in OC.items()] + [["<b>Sum</b>", "", f"<b>{gw(np_sum, 2)}</b>", "100%", f"<b>{hu(on_p50, 2)}</b>", "", ""]], num=(2, 3, 4, 5, 6))
+ST = {"issued": "issued", "draft": "draft permit", "pending": "pending", "owner date": "owner's date; permit not confirmed", "none found": "none found"}
+t_perm = table(["Project", "State", "Agency and permit", "Status", "Nameplate, MW", "Tenant", "First power", "Class", "Note"],
+    [[esc(q["project"]), q["state"], esc(f"{q['agency']}: {q['permit']}"), ST[q["status"]] + (f" <span class=nw>({q['date']})</span>" if q["date"] else ""), n0(q["nameplate_mw"]), esc(q["tenant"]), esc(q["first_power"]), q["cls"],
+      (esc(q["note"]) + " " if q["note"] else "") + " ".join(link(u, f"Source {i + 1}") for i, u in enumerate(q["sources"])) + f" [{q['label']}]"]
+     for q in sorted(PERM["permits"], key=lambda q: (q["cls"], -q["nameplate_mw"]))], num=(4,))
+t_prow = table(["Row of the on-site project list", "State", "Nameplate in 2027 (median), MW", "Class", "Reason"],
+    [[esc(r["project"]), r["state"], n0(r["np27"]), r["cls"], esc(r["why"])] for r in sorted(perm_rows, key=lambda r: (r["cls"], -r["np27"]))], num=(2,))
+S26, S27 = CC["sp_facility_gw"]["2026"], CC["sp_facility_gw"]["2027"]; npm = hu(equip_view[2027]["model_nameplate_gw"], 0)
+t_cc = table(["Source", "What it counts", "Its number", "The model", "Reading"], [
+    [f"S&amp;P Global, 451 Research ({sp['date']}) {link(sp['url'])}", "Net new IT capacity, US and Canada",
+     f"{sp['values_gw']['2026']}, {sp['values_gw']['2027']} and {sp['values_gw']['2028']} GW of IT load in 2026, 2027 and 2028. For 2027 this is {hu(S27[0], 0)} to {hu(S27[1], 0)} GW of facility power.", f"{hu(tot_p50)} GW in 2027",
+     f"The model is {hu(100 * (tot_p50 / S27[1] - 1), 0)}% to {hu(100 * (tot_p50 / S27[0] - 1), 0)}% higher in 2027. It is also higher in 2026 ({hu(MODEL[2026]['total'][1])} GW against {hu(S26[0])} to {hu(S26[1])} GW). S&amp;P's number grows {hu(CC['sp_growth_2027'])} times from 2026 to 2027. The model's number grows {hu(CC['model_growth_2027'])} times."],
+    [f"Cleanview ({cv['date']}) {link(cv['url'])}", "On-site plants for data centers, nameplate",
+     f"{cv['operating_gw']} GW operate. The total at the end of 2027 is {cv['cumulative_end_2027_gw'][0]} to {cv['cumulative_end_2027_gw'][1]} GW. Thus {hu(CC['cleanview_starts_2027_gw'][0])} to {hu(CC['cleanview_starts_2027_gw'][1])} GW start in 2027.",
+     f"{npm} GW of nameplate start in 2027", "The model is above the tracker's high case."],
+    [f"S&amp;P Global, 451 Research ({sp['date']})", "On-site projects planned for 2027", "Approximately 15 GW planned. Approximately 2 GW under construction.", f"{npm} GW of nameplate", "The plans cover the model's number. Construction does not."],
+    [f"JLL ({jll['date']}) {link(jll['url'])}", "Capacity under construction, North America", f"{jll['values_gw']['under_construction']} GW. 95% is pre-committed.",
+     f"{hu(tot_p50 + MODEL[2028]['total'][1])} GW of facility power in 2027 and 2028",
+     f"The model needs approximately {hu(100 * CC['jll_share_needed_by_end_2028'], 0)}% of this pipeline by the end of 2028, at {EXTRA['facility_per_it']} GW of facility power for each GW of IT load."],
+    ["ERCOT survey of developers (2026-12-10)", "Developers' own plans in ERCOT, not verified", "25.8 GW of peak demand in 2027", f"{hu(REG_MODEL[Y]['ERCOT'][1])} GW of grid hookups in ERCOT",
+     "The model uses a small part of the plans. 67% of the planned facilities have no end-use customer."],
+    ["Sightline Climate (2026-02)", "Capacity planned for 2026", "16 GW planned. 30% to 50% at risk.", f"{hu(MODEL[2026]['total'][1])} GW in 2026", "The model's 2026 number is below the plan and above Sightline's range after risk (8 to 11 GW)."]])
+rules = ("<ul>" + "".join(f'<li><b>{esc(r["place"])}.</b> {esc(r["text"])} {link(r["url"])}</li>' for r in UTIL["state_rules"])
+         + "".join(f'<li><b>Texas, {r["date"]}.</b> {esc(r["text"])} {link(r["url"])}</li>' for r in PERM["texas_rules"]) + "</ul>")
+SCN = {"ercot_pause_mid2027": "ERCOT's pause continues to the middle of 2027", "texas_freeze": "Texas freezes new sites (the model's Texas case)",
+       "power_at_gov_pace": "Grid hookups arrive at the pace of the government data", "onsite_tracker_pace": "On-site power arrives at the pace of the project trackers"}
+def srow(name, r): return [name, hu(r["total_on"][1]) if r.get("total_on") else "not stored", hu(r["power_ai"][1]), hu(r["chip_us"][1]),
+                           ("+" if r["gap"][1] > 0 else "") + hu(r["gap"][1]).replace("-", "−"), pct(r["p_chips_bind"], 1)]
+otp = EV["scenarios"]["onsite_tracker_pace"]
+doc_x = [grid_ev[k]["document_gw"][i] / REG_MODEL[Y][k][1] for k in ("PJM", "ERCOT") for i in (0, 1)]
+t_sc = table(["Case for 2027", "Power switched on, GW", "Usable power for AI, GW", "US chips, GW", "Chips less usable power, GW", "Chance that chips are the limit"],
+             [srow("Base case", b27)] + [srow(SCN[k], EV["scenarios"][k]) for k in SCN], num=(1, 2, 3, 4, 5))
+perm_notes = "<ul>" + "".join(f"<li>{esc(t)}</li>" for t in PERM["notes"]) + "</ul>"
+not_counted = "<ul>" + "".join(f'<li><b>{esc(x["name"])}</b> ({esc(x["region"])}). {esc(x["text"])} {link(x["source"])}</li>' for x in EXTRA["found_not_counted"]) + "</ul>"
+trk_txt = "<ul>" + "".join(f'<li><b>{esc(t["source"])}</b> ({t["date"]}). {esc(t["text"])} {link(t["url"])}</li>' for t in PERM["trackers"]) + "</ul>"
 html = f"""<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Named sites against the model: US power switched on in 2027</title><style>
+<title>US power switched on in 2027: the evidence for the model number</title><style>
 body{{font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1c2330;background:#fff;margin:0}}
 main{{max-width:1080px;margin:0 auto;padding:28px 20px 60px}} h1{{font-size:25px;line-height:1.25;margin:0 0 6px}} h2{{font-size:18px;margin:30px 0 8px}} h3{{font-size:15px;margin:20px 0 4px}} .nw{{white-space:nowrap}} th.n{{white-space:normal}}
 p{{margin:8px 0}} .sub{{color:#5a6474}} .box{{background:#f4f6f9;border-left:4px solid #257de0;padding:12px 16px;margin:16px 0;border-radius:4px}}
 .tw{{overflow-x:auto;margin:10px 0}} table{{border-collapse:collapse;width:100%;font-size:13.5px}} th,td{{padding:6px 8px;border-bottom:1px solid #e3e7ee;text-align:left;vertical-align:top}}
 th{{background:#f4f6f9;font-weight:600}} .n{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}} .r{{color:#5a6474;font-size:12px}}
 @media screen and (max-width:760px){{table{{min-width:640px}}}}
-ul{{margin:6px 0 6px 20px;padding:0}} li{{margin:4px 0}} .foot{{color:#5a6474;font-size:12.5px;margin-top:28px}}
+ul{{margin:6px 0 6px 20px;padding:0}} li{{margin:4px 0}} .foot{{color:#5a6474;font-size:12.5px;margin-top:28px}} a{{color:#1b64be}}
+.ch{{margin:14px 0 4px}} .lg{{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:0 0 10px}} .lg i{{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}}
+.br{{display:flex;align-items:center;margin:6px 0}} .bl{{flex:0 0 112px;font-size:13px;line-height:1.3}} .bt{{flex:1 1 auto;position:relative;min-width:0}}
+.bb{{display:flex;gap:2px;height:36px;border-radius:0 4px 4px 0;overflow:hidden}} .sg{{display:flex;align-items:center;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden}}
+.sg:hover{{filter:brightness(1.12)}} .sg.s0 span{{display:none}} .ax{{height:20px;font-size:12px;color:#5a6474;border-top:1px solid #e3e7ee}} .ax span{{position:absolute;top:3px;transform:translateX(-50%)}} .ax span:first-child{{transform:none}} .ax span:last-child{{transform:translateX(-100%)}}
+@media screen and (max-width:760px){{.sg.s1 span{{display:none}} .bl{{flex-basis:80px}}}}
 </style></head><body><main>
-<h1>Named sites against the model: US power switched on in 2027</h1>
-<p class=sub>Site tracker downloaded on {esc(pull)}. Model: gap model v4.11, base case. All values are facility power.</p>
-<div class=box><p><b>Result.</b> A site-by-site build does not confirm the model's number. The model has {hu(MODEL[2027]['total'][1])} GW of power switched on in the US in 2027 (median). Named sites support {gw(S[2027]['named_mw'])} GW of this ({pct(S[2027]['named_mw'], MODEL[2027]['total'][1] * 1000)}). No public site list dates the other {gw(S[2027]['not_named_mw'])} GW.</p>
-<p>The same site tracker shows {gw(S[2026]['tracker_mw'])} GW for 2026. The model has {hu(MODEL[2026]['total'][1])} GW for 2026, and meter data support that number. Thus the tracker shows {pct(S[2026]['tracker_mw'], MODEL[2026]['total'][1] * 1000)} of the 2026 number and {pct(S[2027]['tracker_mw'], MODEL[2027]['total'][1] * 1000)} of the 2027 number.</p>
-<p>Chips become the limit in 2027 only if power switched on is more than approximately {hu(breakeven, 0)} GW. The model's median is {hu(b27['total_on'][1])} GW.</p></div>
+<h1>US power switched on in 2027: the evidence for the model's number</h1>
+<p class=sub>Evidence collected on {esc(PERM['as_of'])}. Site tracker downloaded on {esc(pull)}. Model: gap model v4.11, base case. All values are facility power.</p>
+<div class=box><p><b>Result.</b> Documents with a 2027 date support {hu(g12)} GW of the model's {hu(tot_p50)} GW ({pct(g12, tot_p50)}). Documents with no 2027 date, and permits that are not final, support {hu(GR[3]['total_gw'])} GW. No document supports {hu(GR[4]['total_gw'])} GW.</p>
+<p><b>The grid line ({hu(grid_p50)} GW) has good support.</b> PJM utilities filed {hu(pjm_doc[0])} to {hu(pjm_doc[1])} GW of firm load for 2027, and the model uses {hu(REG_MODEL[Y]['PJM'][1])} GW. ERCOT verified {rg(grid_ev['ERCOT']['document_gw'])} GW of loads that are ready, and the model uses {hu(REG_MODEL[Y]['ERCOT'][1])} GW. The risk on this line is a change of rules, not a lack of projects.</p>
+<p><b>The on-site line ({hu(on_p50)} GW of load) has weak support.</b> Plants with an issued permit, a known tenant and a 2027 date are {pct(perm_np['P1'], np_sum)} of the project list. Plants with a permit that is not final are {pct(perm_np['P4'], np_sum)}. Rows with no permit record are {pct(perm_np['P5'], np_sum)}. The model has {npm} GW of nameplate that starts in 2027. The high case of the public tracker is {hu(CC['cleanview_starts_2027_gw'][1])} GW.</p>
+<p><b>What the 2027 call needs.</b> Chips become the limit only if power switched on is more than approximately {hu(breakeven, 0)} GW. If the grid delivers its median, on-site plants must supply {hu(BE['onsite_nameplate_needed_gw'])} GW of nameplate. Plants with a permit, a tenant and a date cover {hu(BE['permits_issued_with_tenant_and_date_gw'][0])} to {hu(BE['permits_issued_with_tenant_and_date_gw'][1])} GW. Plants that the owner dates to 2027 add {hu(BE['owner_dated_gw'])} GW. Thus the call needs {hu(BE['more_needed_gw'][0])} to {hu(BE['more_needed_gw'][1])} GW more, and {hu(BE['pending_permits_gw'])} GW waits for a permit.</p>
+<p><b>Named sites.</b> {gw(S[2027]['named_mw'])} GW ({pct(S[2027]['named_mw'], MODEL[2027]['total'][1] * 1000)}) of the 2027 number has a named site. Sources other than the site tracker add {gw(S[2027]['other_source_mw'])} GW. The site tracker shows {pct(S[2026]['tracker_mw'], MODEL[2026]['total'][1] * 1000)} of the 2026 number and {pct(S[2027]['tracker_mw'], MODEL[2027]['total'][1] * 1000)} of the 2027 number.</p></div>
 <h2>1. Terms</h2><ul>
 <li><b>Power switched on</b>: new data-center power that starts to operate in a calendar year. It is the sum of grid hookups and on-site load.</li>
 <li><b>Grid hookups</b>: new data-center load that a utility connects to the grid.</li>
 <li><b>On-site load</b>: data-center load that a power plant at the site supplies. Nameplate is the rated output of the plant. The model divides nameplate by {hu(MODEL[2027]['ob'], 2)} in 2027 to get load, because sites install spare units.</li>
 <li><b>Tracked site</b>: a US campus in Epoch AI's public tracker ({len(dc)} sites). Epoch dates each capacity step from satellite images, permits and company statements.</li>
-<li><b>Named site</b>: a tracked site, a phase that the company dates, or an on-site power project at one known site.</li></ul>
-<h2>2. Named sites against the model, by year</h2>{t_sum}
+<li><b>Named site</b>: a tracked site, a phase that the company dates, a site from another public source, or an on-site power project at one known site.</li>
+<li><b>Grade 1, site and date</b>: a named site with a 2027 date. For on-site power, the air permit of the plant is also issued and the tenant is known.</li>
+<li><b>Grade 2, firm contract and date</b>: a document of a utility or a grid operator gives firm load with a 2027 date. The document does not name the sites. For on-site power, the owner dates the plant to 2027 under a customer contract, and a final permit was not confirmed.</li>
+<li><b>Grade 3, document with no 2027 date</b>: a utility reports signed load, or load under construction, with no year. For on-site power, the permit is issued with no tenant, or the permit is not final.</li>
+<li><b>Grade 4, no document</b>: on-site rows with no permit record, and projects that the owner dates after 2027.</li>
+<li><b>Air permit</b>: the approval of a state agency to build a plant that burns fuel. A large on-site gas plant cannot legally operate as a primary supply without it.</li></ul>
+<h2>2. The 2027 number by quality of evidence</h2>{chart}
+<p class=sub>GW of facility power that starts in 2027 (model median). The two bars use the same scale. The table shows the same numbers.</p>{t_grade}
+<p>Grades 1 and 2 are the part that a document dates to 2027: {hu(g12)} GW. For on-site power the test is the air permit, not the tracker date. A tracked site with an on-site plant is in grade 1 only if the permit of the plant is issued.</p>
+<h2>3. Grid hookups: documents of utilities and grid operators</h2>
+<p>The bridge grades only the part of each region's number that has no named site. Thus a site that is in a utility filing and in the site list is counted one time. Two sites take power from the grid and from an on-site plant (Colossus 2 and Meta Prometheus). The bridge counts their plants in the on-site line and adds nothing for them to the grid line.</p>{t_gev}
+<p class=sub>* The named sites are more than the model's number, and the bridge counts only the model's number. "Documents" is the load that the documents show. Where the documents give no year, the load connects during several years.</p>{t_regnotes}
+<h3>3a. PJM: what each utility filed on 2026-09-29</h3>{t_pjm}{pjm_other}
+<h3>3b. ERCOT: the documents</h3>{facts("ERCOT")}
+<h3>3c. SERC and WECC: the documents</h3>{facts("SERC")}{facts("WECC")}
+<h2>4. On-site power: air permits</h2>
+<p>The model's on-site number comes from equipment: the makers' delivery lists and a list of {len(perm_rows)} project rows. This section gives each row a permit class.</p>{t_cls}
+<p>"Load in the model" is the model's on-site load ({hu(on_p50)} GW) multiplied by the share of the class in the project list. "Permits and owner plans found" is the full size of the plants in the list below. A plant can start during more than one year.</p>
+<h3>4a. The permit list</h3>{t_perm}<p class=sub>Labels: F = a primary document that was read. F2 = a report of a primary document. Fs = a tracker or the company.</p>
+<h3>4b. Each row of the project list</h3>{t_prow}
+<h3>4c. Trackers of on-site power, and notes</h3>{trk_txt}{perm_notes}
+<h2>5. Checks against independent sources</h2>{t_cc}
+<p>The independent totals are below the model's level and above the model's growth rate. The sources do not use the same definitions, thus no source confirms or rejects the number.</p>
+<h2>6. What the 2027 call needs, and what can change it</h2>
+<p>Chips become the limit in 2027 only if power switched on is more than approximately {hu(breakeven)} GW. The model's median is {hu(tot_p50)} GW. If the grid delivers its median ({hu(grid_p50)} GW), on-site plants must supply {hu(BE['onsite_load_needed_gw'])} GW of load. This is {hu(BE['onsite_nameplate_needed_gw'])} GW of nameplate at the overbuild ratio of {hu(ob27, 2)}. Plants with an issued permit, a tenant and a date are {hu(BE['permits_issued_with_tenant_and_date_gw'][0])} to {hu(BE['permits_issued_with_tenant_and_date_gw'][1])} GW (a part of the xAI plant started before 2027). Plants that the owner dates to 2027 are {hu(BE['owner_dated_gw'])} GW. Thus {hu(BE['more_needed_gw'][0])} to {hu(BE['more_needed_gw'][1])} GW more must come from the {hu(BE['pending_permits_gw'])} GW that waits for a permit, or from fleets.</p>{t_sc}
+<p>The model gives a weight of 70% to the base case and 30% to the case with grid hookups at the pace of the government data. With these weights, the chance that chips are the limit in 2027 is {pct(EV['weighted_chance_chips_limit_2027'], 1)}.</p>
+<p>Texas is at least {hu(TX['total_gw'])} GW of the {hu(tot_p50)} GW ({pct(TX['total_gw'], tot_p50)}): {hu(TX['ercot_grid_gw'])} GW of grid hookups in ERCOT and {hu(TX['onsite_load_gw'])} GW of on-site load at projects in Texas. These rules and decisions can change the number:</p>{rules}
+<p>Dates that can move a number to a different grade: 2026-12-17, the Texas utility commission meets (ERCOT's pause). 2026-12-18, PJM reviews the utilities' requests. 2027-01-19, the new Texas governor takes office. The New Mexico decision on the Project Jupiter permit has no date.</p>
+<p><b>The analyst's reading [I].</b> The documents support the grid line. In PJM and ERCOT the dated documents are {hu(min(doc_x))} to {hu(max(doc_x))} times the model's numbers. The on-site line has support between {hu(otp['btm_load'][1])} GW of load (the pace of the project trackers) and {hu(on_p50)} GW (the model). Thus the evidence supports {hu(otp['total_on'][1])} to {hu(tot_p50)} GW for 2027, and the model's median is at the top of this range. The call that chips are the limit in 2027 needs more than approximately {hu(breakeven)} GW.</p>
+<h2>7. Named sites against the model, by year</h2>{t_sum}
 <p>A company-dated phase moves capacity from 2028 to 2027. This is why its 2028 value is negative. The tracker steps by half-year are: {", ".join(f"{k}: {gw(v)} GW" for k, v in H.items())}.</p>
-<h2>3. Grid hookups in 2027, by region</h2>{t_reg}
+<h2>8. Named sites on the grid in 2027, by region</h2>{t_reg}
 {t_basis}<p>The model's regional numbers come from utility and grid-operator data. Each one is a range that the analyst set from those data. They do not come from site lists. In 2026 the named sites were more than the model's number in some regions. A tracker step shows the full design power of a building on its first day. Metered load increases more slowly.</p>
-<h2>4. On-site power in 2027</h2>{t_on}
+<h2>9. On-site power in 2027: the equipment view</h2>{t_on}
 <p>The model uses the equipment view for this line. The makers' delivery lists support {hu(TURB['comparison']['2027']['supply_lens_p10_p50_p90'][1])} GW of nameplate in 2027. The project list supports {hu(TURB['comparison']['2027']['project_lens_p10_p50_p90'][1])} GW in a simulation. The dates in the project list are estimates.</p>
-<h2>5. The ledger: every named site and project</h2><p>Values are MW of facility power added in the calendar year. "2027 after slips" is the expected value from the lab-chain model, where that model includes the site.</p><h3>5a. Tracked sites with a capacity step in 2026, 2027 or 2028</h3><p>{n_trk} sites have a step in 2027. A star shows a site whose dates changed after the models ran.</p>{t_trk}<h3>5b. Phases that the company dates earlier than the tracker</h3><p>The tracker puts each of these campuses at its end date in 2028, or does not list it. The company plans show a first phase in 2027. The ledger moves that phase from 2028 to 2027.</p>{t_ph}<h3>5c. On-site power projects at one site that the tracker does not date</h3><p>The on-site power model gives the median nameplate that starts in each year. Load is nameplate divided by the overbuild ratio.</p>{t_pr}<h3>5d. On-site power with no single site</h3><p>These rows are not in the named-site total. Seven rows name a maker or a buyer, and the equipment goes to more than one site. The last row is a long tail with no names.</p>{t_gr}
-<h2>6. Limits</h2><ul>
+<h2>10. The ledger: every named site and project</h2><p>Values are MW of facility power added in the calendar year. "2027 after slips" is the expected value from the lab-chain model, where that model includes the site.</p><h3>10a. Tracked sites with a capacity step in 2026, 2027 or 2028</h3><p>{n_trk} sites have a step in 2027. A star shows a site whose dates changed after the models ran. A permit class in brackets shows the class of the on-site plant.</p>{t_trk}<h3>10b. Phases that the company dates earlier than the tracker</h3><p>The tracker puts each of these campuses at its end date in 2028, or does not list it. The company plans show a first phase in 2027. The ledger moves that phase from 2028 to 2027.</p>{t_ph}<h3>10c. Named sites from other public sources</h3><p>IT load from the company, multiplied by {EXTRA['facility_per_it']} to get facility power. These sites were found and not counted:</p>{not_counted}{t_ot}<p>{esc(EXTRA['limits'])}</p><h3>10d. On-site power projects at one site that the tracker does not date</h3><p>The on-site power model gives the median nameplate that starts in each year. Load is nameplate divided by the overbuild ratio.</p>{t_pr}<h3>10e. On-site power with no single site</h3><p>These rows are not in the named-site total. Seven rows name a maker or a buyer, and the equipment goes to more than one site. The last row is a long tail with no names.</p>{t_gr}
+<h2>11. Limits</h2><ul>
+<li>The grades are classes that the analyst set. A different analyst can put a document in the adjacent grade.</li>
+<li>Documents of utilities and grid operators do not name sites. The bridge cannot show that a filed load in one region is a different project from a named site.</li>
+<li>Permit facts come from agency notices, news reports and trackers. One permit document was read in full (Abilene). The agencies' own files were not searched.</li>
+<li>Public sources add few named sites. A full list of sites with dates needs a commercial database.</li>
 <li>The tracker follows large AI campuses. It does not follow most cloud regions, colocation buildings and smaller sites. Utilities serve many of these.</li>
 <li>A tracker date is a plan. The lab-chain model expects {hu(ws18['expected_2027_gw'])} GW from {hu(ws18['plan_2027_gw'])} GW of planned 2027 capacity at its {len(CHAINS['sites'])} campuses.</li>
 <li>The supply class of each site (grid, on-site, both) is an estimate. Four sites have both supplies, and the split is not public.</li>
 <li>{("The tracker changed after the models ran. " + esc(chg) + ". The models still use the older dates.") if changes else "The tracker dates are the same as the dates that the models used."}</li></ul>
-<p class=foot>Sources: Epoch AI, Frontier Data Centers (CC BY 4.0); this repository's grid, on-site power and lab-chain models. Files: sites/out/site_ledger.tsv and sites/out/site_ledger.json. Script: sites/site_ledger.py.</p>
+<p class=foot>Sources: Epoch AI, Frontier Data Centers (CC BY 4.0); PJM Load Analysis Subcommittee filings of 2026-09-29; ERCOT reports of 2026-12-10; state permit records and the reports that the tables link; this repository's grid, on-site power and lab-chain models. Files: sites/inputs/onsite_permits.json, sites/inputs/utility_evidence.json, sites/inputs/extra_sites.json, sites/out/site_ledger.tsv and sites/out/site_ledger.json. Script: sites/site_ledger.py.</p>
 </main></body></html>"""
 open(html_path, "w", encoding="utf-8").write(html)
 
@@ -323,3 +529,6 @@ print("regions 2026:", json.dumps({k: (v["model_grid_gw"][1], v["named_grid_mw"]
 print("on-site equipment 2027:", json.dumps(equip_view[2027]))
 print("half-years:", halves, "| lab chains:", ws18, "| break-even 2027 GW:", round(breakeven, 1))
 print("rows:", len(rows), collections.Counter(r["kind"] for r in rows))
+print("evidence 2027, GW by grade:", json.dumps(grades))
+print("on-site by permit class:", json.dumps({c: (v["project_list_nameplate_mw"], v["share"], v["load_gw"], v["permits_found_mw"]) for c, v in onsite_cls.items()}))
+print("PJM filed peak increase MW:", f27, f28, "| as capacity in 2027, GW:", [round(x, 2) for x in pjm_doc], "| break-even:", json.dumps(evidence["breakeven"]), "| Texas:", json.dumps(evidence["texas"]))
