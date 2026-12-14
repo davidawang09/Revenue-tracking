@@ -1,0 +1,37 @@
+export default () => <claude.Visualize data-claude-component='economic-rent-by-link-2026-2030-v2' sources={{rows:{kind:'data', data:[
+__DATA__
+]}}}>{({rows, datum}) => {
+const pool = rows.filter(r => r.panel === 'pool');
+const links = rows.filter(r => r.panel === 'link');
+const cM = 'var(--cds-chart-categorical-1)', cN = 'var(--cds-chart-categorical-2)', cF = 'var(--cds-chart-categorical-3)', cO = 'var(--cds-chart-categorical-4)', cP = 'var(--cds-chart-categorical-5)';
+const ink = 'var(--cds-text-primary)', quiet = 'var(--cds-text-secondary)';
+const col = k => k === 'mem' ? cM : k === 'nv' ? cN : k === 'fc' ? cF : k === 'oc' ? cO : cP;
+const f0 = v => v.toFixed(0);
+const f1 = v => (v >= 10 ? v.toFixed(0) : v.toFixed(1));
+const xa = i => 120 + i * 122;
+const bw = 64;
+const ya = v => 370 - v * (260 / 1500);
+const sy = (lo, v) => ya(lo + v) + 1;
+const sh = (lo, v) => Math.max(ya(lo) - ya(lo + v) - 2, 1);
+const xl = v => 418 + (Math.log10(v) - Math.log10(0.3)) / (3 - Math.log10(0.3)) * 232;
+const yb = i => 492 + i * 22;
+const fm = v => (v >= 1000 ? `${Math.floor(v / 1000)},${String(Math.round(v % 1000)).padStart(3, '0')}` : `${v}`);
+const tot = r => r.mem + r.nv + r.fc + r.oc + r.pw;
+const tipS = (r, name, v) => `${r.year}, ${name}: about $${f0(v)}B a year at P50 (${f0(100 * v / tot(r))}% of the pool). Pool: $${fm(r.p50)}B (P10–P90 $${fm(r.p10)}–${fm(r.p90)}B).`;
+const tipL = r => r.n50 === 0 ? `${r.label}: no excess margin. Gross margins fell as AI racks grew (Quanta 4.75%, Foxconn 6.02% in Q3 2026).` : `${r.label}: rent now about $${f1(r.n50)}B a year (P10–P90 $${f1(r.n10)}–${f1(r.n90)}B), of which about $${f1(r.ai)}B is inside the AI bill. Then $${f1(r.y27)}B in 2027, $${f1(r.y28)}B in 2028 and $${f1(r.e50)}B in 2030 (P10–P90 $${f1(r.e10)}–${f1(r.e90)}B). State: ${r.state}.`;
+return <svg viewBox='0 0 760 888' role='img' aria-label='Memory holds three quarters of supplier rent; custom chips and the power side gain share' fontSize='12'>
+<text data-claude-text-id='title' x='20' y='28' fontSize='16' fontWeight='600' fill={ink}>Memory holds three quarters of supplier rent; custom chips and the power side gain share</text>
+<text data-claude-text-id='sub' x='20' y='50' fill={quiet}>Rent = operating profit above a normal margin, $B a year, P50. 2026 = Q3 2026 run rate; later years modeled (E).</text>
+<g data-claude-anchor='legend'><rect x='20' y='66' width='10' height='10' rx='2' fill={cM} /><text data-claude-text-id='leg-mem' x='35' y='75' fill={ink}>Memory</text><rect x='96' y='66' width='10' height='10' rx='2' fill={cN} /><text data-claude-text-id='leg-nv' x='111' y='75' fill={ink}>Merchant accelerators (Nvidia)</text><rect x='300' y='66' width='10' height='10' rx='2' fill={cF} /><text data-claude-text-id='leg-fc' x='315' y='75' fill={ink}>Foundry and custom-chip partners</text><rect x='520' y='66' width='10' height='10' rx='2' fill={cO} /><text data-claude-text-id='leg-oc' x='535' y='75' fill={ink}>Optics, substrates</text><rect x='656' y='66' width='10' height='10' rx='2' fill={cP} /><text data-claude-text-id='leg-pw' x='671' y='75' fill={ink}>Power side</text></g>
+<text data-claude-text-id='headA' x='20' y='102' fontWeight='600' fill={ink}>__HEADA__</text>
+<g data-claude-anchor='y-axis-a'>{[0, 500, 1000, 1500].map(v => <g key={`ya${v}`}><line x1='70' x2='740' y1={ya(v)} y2={ya(v)} stroke={v === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)'} strokeWidth='1' /><text x='62' y={ya(v) + 4} textAnchor='end' fontSize='10.5' fill={quiet}>{v === 0 ? '0' : `$${fm(v)}B`}</text></g>)}</g>
+{pool.map((r, i) => { const x = xa(i) - bw / 2, b1 = r.mem, b2 = b1 + r.nv, b3 = b2 + r.fc, b4 = b3 + r.oc; return <g key={`b-${r.slug}`} data-claude-anchor={`bar-${r.slug}`}><rect x={x} y={sy(0, r.mem)} width={bw} height={sh(0, r.mem)} rx='2' fill={cM} {...datum(r, 'mem')}><title>{tipS(r, 'memory', r.mem)}</title></rect><rect x={x} y={sy(b1, r.nv)} width={bw} height={sh(b1, r.nv)} rx='2' fill={cN} {...datum(r, 'nv')}><title>{tipS(r, 'merchant accelerators (Nvidia)', r.nv)}</title></rect><rect x={x} y={sy(b2, r.fc)} width={bw} height={sh(b2, r.fc)} rx='2' fill={cF} {...datum(r, 'fc')}><title>{tipS(r, 'foundry and custom-chip partners', r.fc)}</title></rect><rect x={x} y={sy(b3, r.oc)} width={bw} height={sh(b3, r.oc)} fill={cO} {...datum(r, 'oc')}><title>{tipS(r, 'optics, substrates and racks', r.oc)}</title></rect><rect x={x} y={sy(b4, r.pw)} width={bw} height={sh(b4, r.pw)} rx='2' fill={cP} {...datum(r, 'pw')}><title>{tipS(r, 'power side', r.pw)}</title></rect><text x={xa(i)} y={ya(tot(r)) - 8} textAnchor='middle' fontWeight='600' fill={ink} {...datum(r, 'p50')}>${fm(r.p50)}B</text><text x={xa(i)} y='388' textAnchor='middle' fontSize='10.5' fill={quiet} {...datum(r, 'year')}>{r.year}</text><text x={x + bw + 6} y={ya(b1 / 2) + 4} fontSize='10.5' fill={ink} {...datum(r, 'mem')}>{f0(r.mem)}</text><text x={x + bw + 6} y={ya(b1 + r.nv / 2) + 4} fontSize='10.5' fill={ink} {...datum(r, 'nv')}>{f0(r.nv)}</text><text x={x + bw + 6} y={ya(b2 + r.fc / 2) + 4} fontSize='10.5' fill={ink} {...datum(r, 'fc')}>{f0(r.fc)}</text><text x={x + bw + 6} y={ya(b4 + r.pw / 2)} fontSize='10.5' fill={ink} {...datum(r, 'pw')}>{f0(r.pw)}</text></g>; })}
+<text data-claude-text-id='noteA' x='70' y='408' fontSize='11' fill={quiet}>__NOTEA__</text>
+<text data-claude-text-id='headB' x='20' y='448' fontWeight='600' fill={ink}>Rent by link, now, in 2028 and in 2030: the bottleneck and the rent are not at the same link</text>
+<text data-claude-text-id='headB1' x='250' y='470' fontSize='10.5' fill={quiet}>State of the link</text>
+<text data-claude-text-id='headB2' x='750' y='470' textAnchor='end' fontSize='10.5' fill={quiet}>Now → 2028 → 2030, $B</text>
+<g data-claude-anchor='x-axis-b'>{[1, 10, 100, 1000].map(v => <g key={`tb${v}`}><line x1={xl(v)} x2={xl(v)} y1='478' y2='816' stroke='var(--cds-chart-grid)' strokeWidth='1' /><text x={xl(v)} y='830' textAnchor='middle' fontSize='10.5' fill={quiet}>${v}B</text></g>)}<text data-claude-text-id='axisB' x='534' y='846' textAnchor='middle' fontSize='11' fill={quiet}>Rent, $B a year (log scale)</text></g>
+{links.map((r, i) => { const y = yb(i); const c = col(r.grp); return <g key={`l-${r.slug}`} data-claude-anchor={`link-${r.slug}`}><rect x='20' y={y - 11} width='730' height='22' fill='transparent'><title>{tipL(r)}</title></rect><rect x='20' y={y - 5} width='10' height='10' rx='2' fill={c} /><text x='36' y={y + 4} fill={ink} {...datum(r, 'label')}>{r.label}</text><text x='250' y={y + 4} fontSize='10.5' fill={quiet} {...datum(r, 'state')}>{r.state}</text>{r.n50 > 0 ? <g><line x1={xl(Math.min(r.n50, r.y28, r.e50))} x2={xl(Math.max(r.n50, r.y28, r.e50))} y1={y} y2={y} stroke={c} strokeWidth='2' /><line x1={xl(r.y28)} x2={xl(r.y28)} y1={y - 6} y2={y + 6} stroke={c} strokeWidth='2' {...datum(r, 'y28')}><title>{tipL(r)}</title></line><circle cx={xl(r.n50)} cy={y} r='4.5' fill='var(--cds-surface-primary, #fff)' stroke={c} strokeWidth='2' {...datum(r, 'n50')}><title>{tipL(r)}</title></circle><circle cx={xl(r.e50)} cy={y} r='4.5' fill={c} {...datum(r, 'e50')}><title>{tipL(r)}</title></circle></g> : null}<text x='750' y={y + 4} textAnchor='end' fontSize='10.5' fill={ink} {...datum(r, 'e50')}>{r.n50 > 0 ? `${f1(r.n50)} → ${f1(r.y28)} → ${f1(r.e50)} ${r.e50 >= r.n50 ? '▲' : '▼'}` : 'none'}</text></g>; })}
+<text data-claude-text-id='note1' x='20' y='864' fontSize='11' fill={quiet}>__NOTE1__</text>
+<text data-claude-text-id='note2' x='20' y='879' fontSize='11' fill={quiet}>__NOTE2__</text>
+</svg>; }}</claude.Visualize>;

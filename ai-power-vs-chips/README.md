@@ -2506,6 +2506,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `catalog/audit_inputs_2027_2028.json` | Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not |
 | `catalog/build_audit_2027_2028.py` | Depth check of 2027 and 2028: joins the audit sheet to the ledger, the gap results (70 cases), the memory balance and the rent output; writes the depth score, every input by year, the move of the gap in every case and rent by link for 2027-2028; no random draws; exit code 1 if a check fails |
 | `catalog/out/` | `CATALOG.md`, `catalog.json`, `bottleneck_ledger.csv`, `bottleneck_ledger.json`, `access_check.tsv`, `audit_2027_2028.md`, `audit_2027_2028.json` |
+| `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py` | Text of the doc tabs "Bottlenecks and rent" and "Database and model map", built from the rent, memory, catalog and audit outputs. The numbers come from the JSON files (half-up rounding); the sentences are in the scripts |
+| `docgen/gen_rent_chart.py`, `docgen/static/rent_chart_tmpl.jsx` | Code of the chart in the rent tab (rent pool by group; rent by link), built from `supply/rent/out/rent_balance.json` |
+| `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
+| `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
@@ -2724,6 +2728,11 @@ python3 -I supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/
 python3 -I catalog/build_catalog.py
 # Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output; run it last
 python3 -I catalog/build_audit_2027_2028.py
+# Doc tabs (when a number moved): text of the rent tab and the database tab, and the code of the rent chart.
+# <out_dir> is a scratch folder outside the repo. WORKPLAN.md says how the text goes into the doc
+python3 -I docgen/gen_rent_tab.py <out_dir>
+python3 -I docgen/gen_db_tab.py <out_dir>
+python3 -I docgen/gen_rent_chart.py <out_dir>
 
 python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json
 ```
