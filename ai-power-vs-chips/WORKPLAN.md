@@ -99,6 +99,14 @@ one short line in the session, no searches, no doc edits, no commit.
 
 ## Notes for later workstreams
 
+- The summary report for the investor (`report/ai_power_vs_chips_summary.html`
+  and `.pdf`, sent to the user on 2026-12-14) is generated. After a model
+  re-run, or when a dated release changes the view: set `AS_OF` and the rows
+  of `CATALYSTS` in `docgen/gen_summary_report.py`, check the fixed sentences
+  against the new numbers, then run the script and
+  `node docgen/render_report_pdf.js`, read the PDF pages, and commit both
+  files. The report has no valuation and no price targets; do not add any
+  without a price source.
 - WS23 (rent by link) reads the gap results, the money model, the credit and
   US-share outputs and the ledger; it does not feed the model. Refresh its
   margin inputs after each results season: late January 2027 (SK hynix,

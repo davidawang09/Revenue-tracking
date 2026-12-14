@@ -2510,6 +2510,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/gen_rent_chart.py`, `docgen/static/rent_chart_tmpl.jsx` | Code of the chart in the rent tab (rent pool by group; rent by link), built from `supply/rent/out/rent_balance.json` |
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
+| `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors). The charts are inline SVG. The numbers come from the model outputs (half-up rounding); the sentences, the dated releases and the positioning rules are in the script |
+| `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
+| `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-14 (gap model v4.11) |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
@@ -2733,6 +2736,10 @@ python3 -I catalog/build_audit_2027_2028.py
 python3 -I docgen/gen_rent_tab.py <out_dir>
 python3 -I docgen/gen_db_tab.py <out_dir>
 python3 -I docgen/gen_rent_chart.py <out_dir>
+# Summary report for the investor (HTML, then the PDF copy). Run both after any model re-run; they write to report/.
+# The PDF holds its creation time, so its bytes change from run to run; the HTML does not change
+python3 -I docgen/gen_summary_report.py
+node docgen/render_report_pdf.js
 
 python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json
 ```
