@@ -6,7 +6,7 @@
   "inputs": "supply/chains/inputs/chains_inputs.json",
   "money": "supply/money (WS4c)",
   "us_share": "supply/us_share (WS12)",
-  "gap_model": "model/results/gap_results_v4.json (v4.8)",
+  "gap_model": "model/results/gap_results_v4.json (current results; the file carries no version field)",
   "credit": "supply/credit/inputs/credit_inputs.json (WS17 charges)",
   "steps": [
    "host fill",
@@ -20,11 +20,11 @@
   "chains": {
    "OpenAI": {
     "dedicated_power_gw": [
-     1.11,
-     2.19,
-     2.75
+     0.93,
+     1.97,
+     2.5
     ],
-    "dedicated_power_mean": 2.05,
+    "dedicated_power_mean": 1.83,
     "chips_gw": [
      4.32,
      5.24,
@@ -32,9 +32,9 @@
     ],
     "chips_mean": 5.27,
     "power_minus_chips_gw": [
-     -4.45,
-     -3.18,
-     -2.03
+     -4.64,
+     -3.4,
+     -2.27
     ],
     "p_power_above_chips": 0.0,
     "idle_dedicated_gw": [
@@ -45,9 +45,9 @@
     "idle_dedicated_mean": 0.0,
     "p_idle_dedicated_above_0_25gw": 0.002,
     "chips_in_pool_gw": [
-     2.03,
-     3.18,
-     4.45
+     2.27,
+     3.4,
+     4.64
     ],
     "homeless_own_chips_gw": [
      0.21,
@@ -207,7 +207,7 @@
    }
   },
   "idle_dedicated_total": {
-   "after_host_fill_mean": 0.03,
+   "after_host_fill_mean": 0.02,
    "after_byoc_mean": 0.01,
    "after_relet": [
     0.0,
@@ -226,36 +226,36 @@
   "p_model_idle_above_0": 0.357,
   "pool_idle_mean": 2.43,
   "lab_chips_in_pool_gw": [
-   7.03,
-   9.53,
-   12.3
+   7.27,
+   9.75,
+   12.49
   ],
   "pool_chips_gw": [
-   20.94,
-   24.91,
-   29.12
+   21.17,
+   25.12,
+   29.32
   ],
   "lab_share_of_pool_chips": [
-   0.327,
-   0.383,
-   0.434
+   0.334,
+   0.388,
+   0.438
   ],
   "idle_by_group_gw": {
    "ig4": {
     "p10_p50_p90": [
      0.0,
      0.0,
-     4.08
+     4.1
     ],
-    "mean": 1.11,
+    "mean": 1.12,
     "dedicated_mean": 0.0,
-    "pool_mean": 1.11
+    "pool_mean": 1.12
    },
    "oracle": {
     "p10_p50_p90": [
      0.0,
      0.0,
-     1.39
+     1.38
     ],
     "mean": 0.42,
     "dedicated_mean": 0.0,
@@ -265,11 +265,11 @@
     "p10_p50_p90": [
      0.0,
      0.0,
-     1.63
+     1.62
     ],
-    "mean": 0.49,
+    "mean": 0.48,
     "dedicated_mean": 0.0,
-    "pool_mean": 0.49
+    "pool_mean": 0.48
    },
    "labs": {
     "p10_p50_p90": [
@@ -294,27 +294,27 @@
   },
   "site_ledger_shares": {
    "ig4": {
-    "idle_weighted": 0.457,
+    "idle_weighted": 0.46,
     "p10_p50_p90_when_idle": [
-     0.29,
-     0.452,
-     0.619
+     0.292,
+     0.456,
+     0.622
     ]
    },
    "oracle": {
-    "idle_weighted": 0.173,
+    "idle_weighted": 0.172,
     "p10_p50_p90_when_idle": [
-     0.066,
-     0.143,
-     0.329
+     0.065,
+     0.142,
+     0.327
     ]
    },
    "neo": {
-    "idle_weighted": 0.2,
+    "idle_weighted": 0.198,
     "p10_p50_p90_when_idle": [
      0.068,
-     0.167,
-     0.367
+     0.166,
+     0.365
     ]
    },
    "labs": {
@@ -326,18 +326,18 @@
     ]
    },
    "other": {
-    "idle_weighted": 0.156,
+    "idle_weighted": 0.155,
     "p10_p50_p90_when_idle": [
-     0.058,
-     0.123,
-     0.309
+     0.057,
+     0.122,
+     0.308
     ]
    }
   },
   "oracle_idle_gw_total": [
    0.0,
    0.0,
-   1.39
+   1.38
   ],
   "oracle_idle_dedicated_gw": [
    0.0,
@@ -348,12 +348,12 @@
   "oracle_run_rate_cash_b": [
    0.0,
    0.0,
-   1.8
+   1.79
   ],
   "oracle_run_rate_pct_of_2028_ocf": [
    0.0,
    0.0,
-   3.21
+   3.19
   ],
   "p_oracle_run_rate_above_10pct_ocf": 0.014
  },
@@ -361,11 +361,11 @@
   "chains": {
    "OpenAI": {
     "dedicated_power_gw": [
-     4.66,
-     6.82,
-     8.46
+     3.9,
+     5.84,
+     7.41
     ],
-    "dedicated_power_mean": 6.66,
+    "dedicated_power_mean": 5.73,
     "chips_gw": [
      8.45,
      10.44,
@@ -373,31 +373,31 @@
     ],
     "chips_mean": 10.5,
     "power_minus_chips_gw": [
-     -6.6,
-     -3.74,
-     -1.22
+     -7.42,
+     -4.69,
+     -2.24
     ],
-    "p_power_above_chips": 0.025,
+    "p_power_above_chips": 0.005,
     "idle_dedicated_gw": [
      0.0,
      0.0,
-     0.58
+     0.44
     ],
-    "idle_dedicated_mean": 0.15,
-    "p_idle_dedicated_above_0_25gw": 0.144,
+    "idle_dedicated_mean": 0.12,
+    "p_idle_dedicated_above_0_25gw": 0.126,
     "chips_in_pool_gw": [
-     1.71,
-     3.76,
-     6.6
+     2.65,
+     4.71,
+     7.42
     ],
     "homeless_own_chips_gw": [
      0.18,
-     0.81,
-     2.22
+     0.84,
+     2.25
     ],
-    "homeless_own_chips_mean": 1.03,
-    "homeless_after_relet_mean": 1.03,
-    "relet_in_gw_mean": 0.34
+    "homeless_own_chips_mean": 1.05,
+    "homeless_after_relet_mean": 1.05,
+    "relet_in_gw_mean": 0.31
    },
    "Anthropic": {
     "dedicated_power_gw": [
@@ -436,7 +436,7 @@
      6.6
     ],
     "homeless_own_chips_mean": 4.94,
-    "homeless_after_relet_mean": 4.66,
+    "homeless_after_relet_mean": 4.68,
     "relet_in_gw_mean": -0.0
    },
    "xAI": {
@@ -482,30 +482,30 @@
   },
   "idle_dedicated_by_carrier": {
    "ig4": {
-    "after_host_fill_mean": 0.08,
-    "after_byoc_mean": 0.04,
+    "after_host_fill_mean": 0.0,
+    "after_byoc_mean": 0.0,
     "after_relet": [
      0.0,
      0.0,
      0.0
     ],
-    "after_relet_mean": 0.01,
-    "p_above_0_5gw": 0.002,
+    "after_relet_mean": 0.0,
+    "p_above_0_5gw": 0.0,
     "p_above_1gw": 0.0,
     "p_above_2gw": 0.0
    },
    "oracle": {
     "after_host_fill_mean": 0.88,
-    "after_byoc_mean": 0.45,
+    "after_byoc_mean": 0.43,
     "after_relet": [
      0.0,
      0.0,
-     0.52
+     0.44
     ],
-    "after_relet_mean": 0.14,
-    "p_above_0_5gw": 0.102,
-    "p_above_1gw": 0.051,
-    "p_above_2gw": 0.008
+    "after_relet_mean": 0.12,
+    "p_above_0_5gw": 0.092,
+    "p_above_1gw": 0.046,
+    "p_above_2gw": 0.007
    },
    "neo": {
     "after_host_fill_mean": 0.0,
@@ -548,15 +548,15 @@
    }
   },
   "idle_dedicated_total": {
-   "after_host_fill_mean": 0.96,
-   "after_byoc_mean": 0.49,
+   "after_host_fill_mean": 0.88,
+   "after_byoc_mean": 0.44,
    "after_relet": [
     0.0,
     0.0,
-    0.58
+    0.44
    ],
-   "after_relet_mean": 0.15,
-   "p_above_model_idle": 0.041
+   "after_relet_mean": 0.12,
+   "p_above_model_idle": 0.036
   },
   "model_idle_power_end_gw": [
    0.0,
@@ -565,97 +565,97 @@
   ],
   "model_idle_mean": 11.86,
   "p_model_idle_above_0": 0.689,
-  "pool_idle_mean": 11.74,
+  "pool_idle_mean": 11.76,
   "lab_chips_in_pool_gw": [
-   12.15,
-   17.23,
-   23.24
+   13.05,
+   18.16,
+   24.12
   ],
   "pool_chips_gw": [
-   39.43,
-   47.56,
-   56.6
+   40.33,
+   48.49,
+   57.49
   ],
   "lab_share_of_pool_chips": [
-   0.301,
-   0.362,
-   0.42
+   0.317,
+   0.375,
+   0.429
   ],
   "idle_by_group_gw": {
    "ig4": {
     "p10_p50_p90": [
      0.0,
-     3.31,
-     14.61
+     3.36,
+     14.83
     ],
-    "mean": 5.44,
-    "dedicated_mean": 0.01,
-    "pool_mean": 5.43
+    "mean": 5.52,
+    "dedicated_mean": 0.0,
+    "pool_mean": 5.52
    },
    "oracle": {
     "p10_p50_p90": [
      0.0,
-     0.9,
-     5.27
+     0.87,
+     5.2
     ],
-    "mean": 1.92,
-    "dedicated_mean": 0.11,
-    "pool_mean": 1.81
+    "mean": 1.89,
+    "dedicated_mean": 0.1,
+    "pool_mean": 1.79
    },
    "neo": {
     "p10_p50_p90": [
      0.0,
-     1.2,
-     7.3
+     1.18,
+     7.22
     ],
-    "mean": 2.55,
+    "mean": 2.52,
     "dedicated_mean": 0.0,
-    "pool_mean": 2.55
+    "pool_mean": 2.52
    },
    "labs": {
     "p10_p50_p90": [
      0.0,
      0.0,
-     0.01
+     0.0
     ],
     "mean": 0.07,
     "dedicated_mean": 0.0,
-    "pool_mean": 0.07
+    "pool_mean": 0.06
    },
    "other": {
     "p10_p50_p90": [
      0.0,
-     0.86,
-     5.12
+     0.85,
+     5.06
     ],
-    "mean": 1.89,
+    "mean": 1.86,
     "dedicated_mean": 0.0,
-    "pool_mean": 1.89
+    "pool_mean": 1.86
    }
   },
   "site_ledger_shares": {
    "ig4": {
-    "idle_weighted": 0.459,
+    "idle_weighted": 0.466,
     "p10_p50_p90_when_idle": [
-     0.282,
-     0.455,
-     0.616
+     0.286,
+     0.463,
+     0.624
     ]
    },
    "oracle": {
-    "idle_weighted": 0.162,
+    "idle_weighted": 0.159,
     "p10_p50_p90_when_idle": [
-     0.056,
-     0.131,
-     0.343
+     0.055,
+     0.128,
+     0.338
     ]
    },
    "neo": {
-    "idle_weighted": 0.215,
+    "idle_weighted": 0.212,
     "p10_p50_p90_when_idle": [
-     0.082,
-     0.185,
-     0.368
+     0.081,
+     0.182,
+     0.365
     ]
    },
    "labs": {
@@ -663,40 +663,40 @@
     "p10_p50_p90_when_idle": [
      0.0,
      0.0,
-     0.013
+     0.011
     ]
    },
    "other": {
-    "idle_weighted": 0.159,
+    "idle_weighted": 0.157,
     "p10_p50_p90_when_idle": [
-     0.059,
-     0.125,
-     0.315
+     0.058,
+     0.123,
+     0.313
     ]
    }
   },
   "oracle_idle_gw_total": [
    0.0,
-   0.9,
-   5.27
+   0.87,
+   5.2
   ],
   "oracle_idle_dedicated_gw": [
    0.0,
    0.0,
-   0.34
+   0.25
   ],
-  "p_oracle_dedicated_idle_above_1gw": 0.041,
+  "p_oracle_dedicated_idle_above_1gw": 0.037,
   "oracle_run_rate_cash_b": [
    0.0,
-   1.16,
-   6.84
+   1.13,
+   6.75
   ],
   "oracle_run_rate_pct_of_2028_ocf": [
    0.0,
-   2.05,
-   12.26
+   1.99,
+   12.09
   ],
-  "p_oracle_run_rate_above_10pct_ocf": 0.138
+  "p_oracle_run_rate_above_10pct_ocf": 0.135
  },
  "chips_2027_2028_by_buyer_mean_gw": {
   "OpenAI": {
@@ -752,7 +752,7 @@
    "p_first_phase_by_end_2027": 0.991,
    "p_last_phase_by_end_2028": 0.999,
    "chain_power_end_2028_mean_gw": 0.127,
-   "idle_chain_power_end_2028_mean_gw": 0.002,
+   "idle_chain_power_end_2028_mean_gw": 0.001,
    "p_idle_above_half_of_chain_power_end_2028": 0.0,
    "basis": "Fs (Epoch): 1.2 GW facility by Q4 2026; about 0.3 GW at 22 Apr 2026, 0.6 GW by late May 2026. Only a slip moves part of it into 2027."
   },
@@ -780,7 +780,7 @@
    "p_first_phase_by_end_2027": 0.739,
    "p_last_phase_by_end_2028": 0.198,
    "chain_power_end_2028_mean_gw": 1.252,
-   "idle_chain_power_end_2028_mean_gw": 0.049,
+   "idle_chain_power_end_2028_mean_gw": 0.044,
    "p_idle_above_half_of_chain_power_end_2028": 0.002,
    "basis": "Fs: 1.4 GW IT (Vantage), about 2.0 GW facility (Epoch); Epoch: 588 MW by end-2027, 1,960 MW by end-2028, completion Q4 2028; Baxtel: Frontier 1 in 2026, Frontiers 2-4 in 2027, campus done by 2029; 1,200 acres, 10 buildings, $25B+."
   },
@@ -808,8 +808,8 @@
    "p_first_phase_by_end_2027": 0.0,
    "p_last_phase_by_end_2028": 0.0,
    "chain_power_end_2028_mean_gw": 0.237,
-   "idle_chain_power_end_2028_mean_gw": 0.015,
-   "p_idle_above_half_of_chain_power_end_2028": 0.002,
+   "idle_chain_power_end_2028_mean_gw": 0.014,
+   "p_idle_above_half_of_chain_power_end_2028": 0.001,
    "basis": "Fs: 2.45 GW design, planned online in 2028 (Epoch: 2.2 GW by Q4 2028). Oracle sent a force-majeure notice to the Blue Owl unit (late Sep 2026); the Energy Transfer gas line slipped to 1 Feb 2027; site 26% complete and the fuel-cell microgrid about 10% (22 Sep 2026); the $18B loan traded at 89-91 cents (Sep 2026). SemiAnalysis expects power in 2029. Oracle says the project is on schedule (F)."
   },
   {
@@ -836,7 +836,7 @@
    "p_first_phase_by_end_2027": 0.5,
    "p_last_phase_by_end_2028": 0.199,
    "chain_power_end_2028_mean_gw": 0.828,
-   "idle_chain_power_end_2028_mean_gw": 0.034,
+   "idle_chain_power_end_2028_mean_gw": 0.03,
    "p_idle_above_half_of_chain_power_end_2028": 0.002,
    "basis": "F and Fs: DTE contract for 1.4 GW approved by the MPSC; construction from Nov 2025; Oracle and Related celebration 1 Jun 2026; Epoch: 1.4 GW, completion Q4 2028; an earlier report put first opening in 2027."
   },
@@ -864,7 +864,7 @@
    "p_first_phase_by_end_2027": 0.693,
    "p_last_phase_by_end_2028": 0.295,
    "chain_power_end_2028_mean_gw": 0.982,
-   "idle_chain_power_end_2028_mean_gw": 0.035,
+   "idle_chain_power_end_2028_mean_gw": 0.032,
    "p_idle_above_half_of_chain_power_end_2028": 0.002,
    "basis": "Fs: four buildings, almost 1 GW IT, 1.3 GW facility (Epoch), completion Q4 2028; construction under way, second building topped out (2026)."
   },
@@ -926,7 +926,7 @@
   },
   {
    "id": "fairwater_wi",
-   "name": "Microsoft Fairwater, Mount Pleasant, WI (Fairwater 1 fill-out and Fairwater 2)",
+   "name": "Microsoft Fairwater, Mount Pleasant, WI (Building 2, then Buildings 3 to 9)",
    "host": "Microsoft",
    "landlord": "owned",
    "carrier": "ig4",
@@ -934,23 +934,23 @@
    "chain_share_mode": {
     "OpenAI": 0.6
    },
-   "phases_gw_total": 2.273,
-   "plan_add_2027_gw": 0.443,
-   "plan_add_2028_gw": 1.83,
+   "phases_gw_total": 2.374,
+   "plan_add_2027_gw": 0.0,
+   "plan_add_2028_gw": 0.443,
    "slip_months_p50_p90": [
     2,
     8
    ],
    "cancel_p": 0.0,
    "exists_p": 1.0,
-   "exp_add_2027_gw": 0.374,
-   "exp_add_2028_gw": 1.553,
-   "p_first_phase_by_end_2027": 0.844,
-   "p_last_phase_by_end_2028": 0.706,
-   "chain_power_end_2028_mean_gw": 1.124,
-   "idle_chain_power_end_2028_mean_gw": 0.01,
+   "exp_add_2027_gw": 0.0,
+   "exp_add_2028_gw": 0.326,
+   "p_first_phase_by_end_2027": 0.0,
+   "p_last_phase_by_end_2028": 0.0,
+   "chain_power_end_2028_mean_gw": 0.19,
+   "idle_chain_power_end_2028_mean_gw": 0.0,
    "p_idle_above_half_of_chain_power_end_2028": 0.0,
-   "basis": "F and Fs: first building finished Jun 2026; the second, next door and of similar size, due by 2028; Epoch: 885 MW by end-2027, 2,715 MW by end-2028, users OpenAI and Microsoft."
+   "basis": "F and Fs: Building 1 has run since April 2026 (442 MW). Epoch (pull of 2026-12-15): Building 2 (443 MW) in September 2028 (Microsoft plans to complete construction in mid-2028; Epoch adds 3 months and says that the long wait is probably the power supply); Buildings 3 to 6 (1,103 MW) in February 2029; Buildings 7 to 9 (828 MW) in March 2030. The phases after 2028 are outside this model's years and are kept for the record. Users: OpenAI and Microsoft. Until 2026-12-15 this entry had the older tracker dates: 885 MW by end-2027 and 2,715 MW by end-2028 (phases 443 MW in mid-2027 and 2 x 915 MW in 2028)."
   },
   {
    "id": "crusoe_abilene_ms",
@@ -976,7 +976,7 @@
    "p_first_phase_by_end_2027": 0.847,
    "p_last_phase_by_end_2028": 0.967,
    "chain_power_end_2028_mean_gw": 0.276,
-   "idle_chain_power_end_2028_mean_gw": 0.002,
+   "idle_chain_power_end_2028_mean_gw": 0.0,
    "p_idle_above_half_of_chain_power_end_2028": 0.0,
    "basis": "Fs (Epoch): OpenAI dropped its plan to grow Abilene to 2.1 GW; Microsoft took the adjacent 900 MW site with Crusoe; 941 MW by end-2027."
   },
@@ -1304,7 +1304,7 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.18,
+      "power_minus_chips_p50": -3.4,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.73
@@ -1323,11 +1323,11 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.457,
-     "oracle": 0.173,
-     "neo": 0.2,
+     "ig4": 0.46,
+     "oracle": 0.172,
+     "neo": 0.198,
      "labs": 0.014,
-     "other": 0.156
+     "other": 0.155
     },
     "model_idle_mean": 2.44,
     "model_idle_p50_p90": [
@@ -1336,40 +1336,40 @@
     ],
     "pool_idle_mean": 2.43,
     "idle_by_group_mean": {
-     "ig4": 1.11,
+     "ig4": 1.12,
      "oracle": 0.42,
-     "neo": 0.49,
+     "neo": 0.48,
      "labs": 0.03,
      "other": 0.38
     },
     "oracle_idle_total_gw": [
      0.0,
      0.0,
-     1.39
+     1.38
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
      0.0,
-     3.21
+     3.19
     ],
-    "lab_share_of_pool_chips_p50": 0.383,
+    "lab_share_of_pool_chips_p50": 0.388,
     "p_oracle_run_rate_above_10pct_ocf": 0.014
    },
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
      0.0,
-     0.34
+     0.25
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.041,
-    "idle_dedicated_total_mean": 0.15,
-    "idle_dedicated_total_p90": 0.58,
+    "p_oracle_dedicated_idle_above_1gw": 0.037,
+    "idle_dedicated_total_mean": 0.12,
+    "idle_dedicated_total_p90": 0.44,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.74,
-      "p_power_above_chips": 0.025,
-      "idle_dedicated_mean": 0.15,
-      "homeless_own_chips_mean": 1.03
+      "power_minus_chips_p50": -4.69,
+      "p_power_above_chips": 0.005,
+      "idle_dedicated_mean": 0.12,
+      "homeless_own_chips_mean": 1.05
      },
      "Anthropic": {
       "power_minus_chips_p50": -9.61,
@@ -1385,37 +1385,37 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.459,
-     "oracle": 0.162,
-     "neo": 0.215,
+     "ig4": 0.466,
+     "oracle": 0.159,
+     "neo": 0.212,
      "labs": 0.006,
-     "other": 0.159
+     "other": 0.157
     },
     "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
      7.97,
      31.03
     ],
-    "pool_idle_mean": 11.74,
+    "pool_idle_mean": 11.76,
     "idle_by_group_mean": {
-     "ig4": 5.44,
-     "oracle": 1.92,
-     "neo": 2.55,
+     "ig4": 5.52,
+     "oracle": 1.89,
+     "neo": 2.52,
      "labs": 0.07,
-     "other": 1.89
+     "other": 1.86
     },
     "oracle_idle_total_gw": [
      0.0,
-     0.9,
-     5.27
+     0.87,
+     5.2
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.05,
-     12.26
+     1.99,
+     12.09
     ],
-    "lab_share_of_pool_chips_p50": 0.362,
-    "p_oracle_run_rate_above_10pct_ocf": 0.138
+    "lab_share_of_pool_chips_p50": 0.375,
+    "p_oracle_run_rate_above_10pct_ocf": 0.135
    }
   },
   "no_byoc": {
@@ -1430,7 +1430,7 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.18,
+      "power_minus_chips_p50": -3.4,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.75
@@ -1449,11 +1449,11 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.457,
-     "oracle": 0.174,
-     "neo": 0.2,
+     "ig4": 0.46,
+     "oracle": 0.173,
+     "neo": 0.198,
      "labs": 0.014,
-     "other": 0.156
+     "other": 0.155
     },
     "model_idle_mean": 2.44,
     "model_idle_p50_p90": [
@@ -1462,39 +1462,39 @@
     ],
     "pool_idle_mean": 2.43,
     "idle_by_group_mean": {
-     "ig4": 1.11,
+     "ig4": 1.12,
      "oracle": 0.42,
-     "neo": 0.49,
+     "neo": 0.48,
      "labs": 0.03,
      "other": 0.38
     },
     "oracle_idle_total_gw": [
      0.0,
      0.0,
-     1.39
+     1.38
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
      0.0,
-     3.22
+     3.2
     ],
-    "lab_share_of_pool_chips_p50": 0.383,
+    "lab_share_of_pool_chips_p50": 0.388,
     "p_oracle_run_rate_above_10pct_ocf": 0.014
    },
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
      0.0,
-     0.85
+     0.79
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.082,
-    "idle_dedicated_total_mean": 0.3,
-    "idle_dedicated_total_p90": 1.15,
+    "p_oracle_dedicated_idle_above_1gw": 0.077,
+    "idle_dedicated_total_mean": 0.26,
+    "idle_dedicated_total_p90": 1.02,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.74,
-      "p_power_above_chips": 0.025,
-      "idle_dedicated_mean": 0.3,
+      "power_minus_chips_p50": -4.69,
+      "p_power_above_chips": 0.005,
+      "idle_dedicated_mean": 0.26,
       "homeless_own_chips_mean": 1.5
      },
      "Anthropic": {
@@ -1511,37 +1511,37 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.456,
-     "oracle": 0.169,
-     "neo": 0.213,
-     "labs": 0.005,
-     "other": 0.158
+     "ig4": 0.462,
+     "oracle": 0.166,
+     "neo": 0.211,
+     "labs": 0.004,
+     "other": 0.156
     },
     "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
      7.97,
      31.03
     ],
-    "pool_idle_mean": 11.64,
+    "pool_idle_mean": 11.67,
     "idle_by_group_mean": {
-     "ig4": 5.4,
-     "oracle": 2.0,
-     "neo": 2.53,
-     "labs": 0.06,
-     "other": 1.87
+     "ig4": 5.48,
+     "oracle": 1.97,
+     "neo": 2.5,
+     "labs": 0.05,
+     "other": 1.85
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.03,
-     5.39
+     1.0,
+     5.31
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.35,
-     12.55
+     2.28,
+     12.38
     ],
-    "lab_share_of_pool_chips_p50": 0.365,
-    "p_oracle_run_rate_above_10pct_ocf": 0.144
+    "lab_share_of_pool_chips_p50": 0.377,
+    "p_oracle_run_rate_above_10pct_ocf": 0.141
    }
   },
   "no_relet": {
@@ -1556,7 +1556,7 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.18,
+      "power_minus_chips_p50": -3.4,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.01,
       "homeless_own_chips_mean": 0.73
@@ -1575,11 +1575,11 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.457,
-     "oracle": 0.174,
-     "neo": 0.199,
+     "ig4": 0.46,
+     "oracle": 0.173,
+     "neo": 0.198,
      "labs": 0.014,
-     "other": 0.156
+     "other": 0.155
     },
     "model_idle_mean": 2.44,
     "model_idle_p50_p90": [
@@ -1588,40 +1588,40 @@
     ],
     "pool_idle_mean": 2.43,
     "idle_by_group_mean": {
-     "ig4": 1.11,
+     "ig4": 1.12,
      "oracle": 0.42,
-     "neo": 0.49,
+     "neo": 0.48,
      "labs": 0.03,
      "other": 0.38
     },
     "oracle_idle_total_gw": [
      0.0,
      0.0,
-     1.4
+     1.39
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
      0.0,
-     3.23
+     3.21
     ],
-    "lab_share_of_pool_chips_p50": 0.383,
+    "lab_share_of_pool_chips_p50": 0.388,
     "p_oracle_run_rate_above_10pct_ocf": 0.014
    },
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
      0.0,
-     1.29
+     1.26
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.143,
-    "idle_dedicated_total_mean": 0.49,
-    "idle_dedicated_total_p90": 1.61,
+    "p_oracle_dedicated_idle_above_1gw": 0.138,
+    "idle_dedicated_total_mean": 0.44,
+    "idle_dedicated_total_p90": 1.48,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.74,
-      "p_power_above_chips": 0.025,
-      "idle_dedicated_mean": 0.49,
-      "homeless_own_chips_mean": 1.03
+      "power_minus_chips_p50": -4.69,
+      "p_power_above_chips": 0.005,
+      "idle_dedicated_mean": 0.44,
+      "homeless_own_chips_mean": 1.05
      },
      "Anthropic": {
       "power_minus_chips_p50": -9.61,
@@ -1637,37 +1637,37 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.452,
-     "oracle": 0.179,
-     "neo": 0.211,
+     "ig4": 0.457,
+     "oracle": 0.176,
+     "neo": 0.209,
      "labs": 0.003,
-     "other": 0.156
+     "other": 0.155
     },
     "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
      7.97,
      31.03
     ],
-    "pool_idle_mean": 11.49,
+    "pool_idle_mean": 11.53,
     "idle_by_group_mean": {
-     "ig4": 5.36,
-     "oracle": 2.12,
-     "neo": 2.5,
+     "ig4": 5.43,
+     "oracle": 2.09,
+     "neo": 2.48,
      "labs": 0.04,
-     "other": 1.85
+     "other": 1.83
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.16,
-     5.63
+     1.13,
+     5.57
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.65,
-     13.14
+     2.58,
+     13.0
     ],
-    "lab_share_of_pool_chips_p50": 0.367,
-    "p_oracle_run_rate_above_10pct_ocf": 0.156
+    "lab_share_of_pool_chips_p50": 0.379,
+    "p_oracle_run_rate_above_10pct_ocf": 0.153
    }
   },
   "no_byoc_no_relet": {
@@ -1678,13 +1678,13 @@
      0.0
     ],
     "p_oracle_dedicated_idle_above_1gw": 0.0,
-    "idle_dedicated_total_mean": 0.03,
-    "idle_dedicated_total_p90": 0.09,
+    "idle_dedicated_total_mean": 0.02,
+    "idle_dedicated_total_p90": 0.08,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.18,
+      "power_minus_chips_p50": -3.4,
       "p_power_above_chips": 0.0,
-      "idle_dedicated_mean": 0.03,
+      "idle_dedicated_mean": 0.02,
       "homeless_own_chips_mean": 0.75
      },
      "Anthropic": {
@@ -1701,9 +1701,9 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.456,
-     "oracle": 0.177,
-     "neo": 0.199,
+     "ig4": 0.459,
+     "oracle": 0.176,
+     "neo": 0.198,
      "labs": 0.013,
      "other": 0.155
     },
@@ -1714,7 +1714,7 @@
     ],
     "pool_idle_mean": 2.42,
     "idle_by_group_mean": {
-     "ig4": 1.11,
+     "ig4": 1.12,
      "oracle": 0.43,
      "neo": 0.48,
      "labs": 0.03,
@@ -1723,14 +1723,14 @@
     "oracle_idle_total_gw": [
      0.0,
      0.0,
-     1.42
+     1.41
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
      0.0,
-     3.28
+     3.26
     ],
-    "lab_share_of_pool_chips_p50": 0.383,
+    "lab_share_of_pool_chips_p50": 0.389,
     "p_oracle_run_rate_above_10pct_ocf": 0.014
    },
    "2028": {
@@ -1740,13 +1740,13 @@
      1.86
     ],
     "p_oracle_dedicated_idle_above_1gw": 0.271,
-    "idle_dedicated_total_mean": 0.96,
-    "idle_dedicated_total_p90": 2.26,
+    "idle_dedicated_total_mean": 0.88,
+    "idle_dedicated_total_p90": 2.13,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.74,
-      "p_power_above_chips": 0.025,
-      "idle_dedicated_mean": 0.96,
+      "power_minus_chips_p50": -4.69,
+      "p_power_above_chips": 0.005,
+      "idle_dedicated_mean": 0.88,
       "homeless_own_chips_mean": 1.5
      },
      "Anthropic": {
@@ -1763,37 +1763,37 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.442,
-     "oracle": 0.199,
-     "neo": 0.206,
+     "ig4": 0.446,
+     "oracle": 0.198,
+     "neo": 0.204,
      "labs": 0.002,
-     "other": 0.152
+     "other": 0.15
     },
     "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
      7.97,
      31.03
     ],
-    "pool_idle_mean": 11.19,
+    "pool_idle_mean": 11.24,
     "idle_by_group_mean": {
-     "ig4": 5.24,
-     "oracle": 2.36,
-     "neo": 2.44,
+     "ig4": 5.29,
+     "oracle": 2.34,
+     "neo": 2.42,
      "labs": 0.03,
-     "other": 1.8
+     "other": 1.78
     },
     "oracle_idle_total_gw": [
      0.0,
      1.58,
-     5.89
+     5.84
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     3.6,
-     13.8
+     3.59,
+     13.7
     ],
-    "lab_share_of_pool_chips_p50": 0.374,
-    "p_oracle_run_rate_above_10pct_ocf": 0.176
+    "lab_share_of_pool_chips_p50": 0.385,
+    "p_oracle_run_rate_above_10pct_ocf": 0.174
    }
   },
   "xai_money_at_s1_run_rate": {
@@ -1808,7 +1808,7 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.18,
+      "power_minus_chips_p50": -3.4,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.73
@@ -1827,11 +1827,11 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.465,
-     "oracle": 0.178,
-     "neo": 0.182,
+     "ig4": 0.468,
+     "oracle": 0.177,
+     "neo": 0.181,
      "labs": 0.014,
-     "other": 0.161
+     "other": 0.16
     },
     "model_idle_mean": 2.95,
     "model_idle_p50_p90": [
@@ -1840,8 +1840,8 @@
     ],
     "pool_idle_mean": 2.95,
     "idle_by_group_mean": {
-     "ig4": 1.37,
-     "oracle": 0.53,
+     "ig4": 1.38,
+     "oracle": 0.52,
      "neo": 0.54,
      "labs": 0.04,
      "other": 0.47
@@ -1849,31 +1849,31 @@
     "oracle_idle_total_gw": [
      0.0,
      0.0,
-     1.68
+     1.67
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
      0.0,
-     3.89
+     3.87
     ],
-    "lab_share_of_pool_chips_p50": 0.349,
-    "p_oracle_run_rate_above_10pct_ocf": 0.02
+    "lab_share_of_pool_chips_p50": 0.356,
+    "p_oracle_run_rate_above_10pct_ocf": 0.019
    },
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
      0.0,
-     0.47
+     0.39
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.048,
-    "idle_dedicated_total_mean": 0.17,
-    "idle_dedicated_total_p90": 0.67,
+    "p_oracle_dedicated_idle_above_1gw": 0.044,
+    "idle_dedicated_total_mean": 0.14,
+    "idle_dedicated_total_p90": 0.54,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.74,
-      "p_power_above_chips": 0.025,
-      "idle_dedicated_mean": 0.17,
-      "homeless_own_chips_mean": 1.03
+      "power_minus_chips_p50": -4.69,
+      "p_power_above_chips": 0.005,
+      "idle_dedicated_mean": 0.14,
+      "homeless_own_chips_mean": 1.05
      },
      "Anthropic": {
       "power_minus_chips_p50": -9.16,
@@ -1889,37 +1889,37 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.463,
-     "oracle": 0.165,
-     "neo": 0.204,
+     "ig4": 0.47,
+     "oracle": 0.162,
+     "neo": 0.202,
      "labs": 0.006,
-     "other": 0.162
+     "other": 0.16
     },
     "model_idle_mean": 13.79,
     "model_idle_p50_p90": [
      10.75,
      33.53
     ],
-    "pool_idle_mean": 13.65,
+    "pool_idle_mean": 13.67,
     "idle_by_group_mean": {
-     "ig4": 6.39,
-     "oracle": 2.27,
-     "neo": 2.82,
+     "ig4": 6.48,
+     "oracle": 2.24,
+     "neo": 2.78,
      "labs": 0.08,
-     "other": 2.23
+     "other": 2.21
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.23,
-     5.96
+     1.19,
+     5.89
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.8,
-     13.89
+     2.72,
+     13.71
     ],
-    "lab_share_of_pool_chips_p50": 0.327,
-    "p_oracle_run_rate_above_10pct_ocf": 0.167
+    "lab_share_of_pool_chips_p50": 0.341,
+    "p_oracle_run_rate_above_10pct_ocf": 0.164
    }
   },
   "openai_money_cut_30pct": {
@@ -1930,13 +1930,13 @@
      0.0
     ],
     "p_oracle_dedicated_idle_above_1gw": 0.0,
-    "idle_dedicated_total_mean": 0.03,
-    "idle_dedicated_total_p90": 0.05,
+    "idle_dedicated_total_mean": 0.02,
+    "idle_dedicated_total_p90": 0.02,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -1.58,
-      "p_power_above_chips": 0.009,
-      "idle_dedicated_mean": 0.03,
+      "power_minus_chips_p50": -1.81,
+      "p_power_above_chips": 0.002,
+      "idle_dedicated_mean": 0.02,
       "homeless_own_chips_mean": 0.31
      },
      "Anthropic": {
@@ -1953,11 +1953,11 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.451,
-     "oracle": 0.173,
-     "neo": 0.196,
-     "labs": 0.027,
-     "other": 0.154
+     "ig4": 0.454,
+     "oracle": 0.172,
+     "neo": 0.195,
+     "labs": 0.026,
+     "other": 0.153
     },
     "model_idle_mean": 3.03,
     "model_idle_p50_p90": [
@@ -1966,40 +1966,40 @@
     ],
     "pool_idle_mean": 3.02,
     "idle_by_group_mean": {
-     "ig4": 1.37,
+     "ig4": 1.38,
      "oracle": 0.52,
      "neo": 0.59,
      "labs": 0.08,
-     "other": 0.47
+     "other": 0.46
     },
     "oracle_idle_total_gw": [
      0.0,
      0.0,
-     1.67
+     1.66
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
      0.0,
-     3.88
+     3.86
     ],
-    "lab_share_of_pool_chips_p50": 0.341,
+    "lab_share_of_pool_chips_p50": 0.347,
     "p_oracle_run_rate_above_10pct_ocf": 0.018
    },
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
      0.0,
-     1.5
+     1.37
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.183,
-    "idle_dedicated_total_mean": 0.65,
-    "idle_dedicated_total_p90": 2.03,
+    "p_oracle_dedicated_idle_above_1gw": 0.154,
+    "idle_dedicated_total_mean": 0.46,
+    "idle_dedicated_total_p90": 1.58,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -0.58,
-      "p_power_above_chips": 0.367,
-      "idle_dedicated_mean": 0.65,
-      "homeless_own_chips_mean": 0.37
+      "power_minus_chips_p50": -1.53,
+      "p_power_above_chips": 0.165,
+      "idle_dedicated_mean": 0.46,
+      "homeless_own_chips_mean": 0.39
      },
      "Anthropic": {
       "power_minus_chips_p50": -9.61,
@@ -2015,10 +2015,10 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.45,
-     "oracle": 0.178,
+     "ig4": 0.456,
+     "oracle": 0.173,
      "neo": 0.207,
-     "labs": 0.011,
+     "labs": 0.01,
      "other": 0.154
     },
     "model_idle_mean": 14.1,
@@ -2026,26 +2026,26 @@
      11.12,
      34.03
     ],
-    "pool_idle_mean": 13.58,
+    "pool_idle_mean": 13.73,
     "idle_by_group_mean": {
-     "ig4": 6.34,
-     "oracle": 2.51,
-     "neo": 2.92,
-     "labs": 0.16,
+     "ig4": 6.43,
+     "oracle": 2.44,
+     "neo": 2.91,
+     "labs": 0.15,
      "other": 2.18
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.61,
-     6.25
+     1.51,
+     6.15
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     3.66,
-     14.6
+     3.43,
+     14.35
     ],
-    "lab_share_of_pool_chips_p50": 0.325,
-    "p_oracle_run_rate_above_10pct_ocf": 0.189
+    "lab_share_of_pool_chips_p50": 0.336,
+    "p_oracle_run_rate_above_10pct_ocf": 0.183
    }
   },
   "openai_money_cut_30pct_no_byoc": {
@@ -2057,11 +2057,11 @@
     ],
     "p_oracle_dedicated_idle_above_1gw": 0.0,
     "idle_dedicated_total_mean": 0.04,
-    "idle_dedicated_total_p90": 0.17,
+    "idle_dedicated_total_p90": 0.14,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -1.58,
-      "p_power_above_chips": 0.009,
+      "power_minus_chips_p50": -1.81,
+      "p_power_above_chips": 0.002,
       "idle_dedicated_mean": 0.04,
       "homeless_own_chips_mean": 0.39
      },
@@ -2079,52 +2079,52 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.451,
-     "oracle": 0.174,
-     "neo": 0.196,
-     "labs": 0.026,
-     "other": 0.154
+     "ig4": 0.454,
+     "oracle": 0.173,
+     "neo": 0.195,
+     "labs": 0.025,
+     "other": 0.153
     },
     "model_idle_mean": 3.03,
     "model_idle_p50_p90": [
      0.0,
      10.71
     ],
-    "pool_idle_mean": 3.01,
+    "pool_idle_mean": 3.02,
     "idle_by_group_mean": {
-     "ig4": 1.37,
+     "ig4": 1.38,
      "oracle": 0.53,
      "neo": 0.59,
      "labs": 0.08,
-     "other": 0.47
+     "other": 0.46
     },
     "oracle_idle_total_gw": [
      0.0,
      0.0,
-     1.69
+     1.68
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
      0.0,
-     3.92
+     3.89
     ],
-    "lab_share_of_pool_chips_p50": 0.341,
+    "lab_share_of_pool_chips_p50": 0.348,
     "p_oracle_run_rate_above_10pct_ocf": 0.018
    },
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
      0.0,
-     1.72
+     1.61
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.235,
-    "idle_dedicated_total_mean": 0.84,
-    "idle_dedicated_total_p90": 2.29,
+    "p_oracle_dedicated_idle_above_1gw": 0.204,
+    "idle_dedicated_total_mean": 0.61,
+    "idle_dedicated_total_p90": 1.84,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -0.58,
-      "p_power_above_chips": 0.367,
-      "idle_dedicated_mean": 0.84,
+      "power_minus_chips_p50": -1.53,
+      "p_power_above_chips": 0.165,
+      "idle_dedicated_mean": 0.61,
       "homeless_own_chips_mean": 0.73
      },
      "Anthropic": {
@@ -2141,10 +2141,10 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.447,
-     "oracle": 0.185,
+     "ig4": 0.453,
+     "oracle": 0.18,
      "neo": 0.205,
-     "labs": 0.01,
+     "labs": 0.009,
      "other": 0.153
     },
     "model_idle_mean": 14.1,
@@ -2152,26 +2152,26 @@
      11.12,
      34.03
     ],
-    "pool_idle_mean": 13.44,
+    "pool_idle_mean": 13.61,
     "idle_by_group_mean": {
-     "ig4": 6.31,
-     "oracle": 2.61,
+     "ig4": 6.38,
+     "oracle": 2.54,
      "neo": 2.89,
-     "labs": 0.14,
+     "labs": 0.13,
      "other": 2.16
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.78,
-     6.34
+     1.68,
+     6.24
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     4.06,
-     14.81
+     3.83,
+     14.58
     ],
-    "lab_share_of_pool_chips_p50": 0.328,
-    "p_oracle_run_rate_above_10pct_ocf": 0.197
+    "lab_share_of_pool_chips_p50": 0.339,
+    "p_oracle_run_rate_above_10pct_ocf": 0.191
    }
   },
   "all_labs_money_cut_30pct": {
@@ -2179,15 +2179,15 @@
     "oracle_dedicated_idle_gw": [
      0.0,
      0.0,
-     0.04
+     0.02
     ],
     "p_oracle_dedicated_idle_above_1gw": 0.0,
     "idle_dedicated_total_mean": 0.05,
-    "idle_dedicated_total_p90": 0.21,
+    "idle_dedicated_total_p90": 0.18,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -1.58,
-      "p_power_above_chips": 0.009,
+      "power_minus_chips_p50": -1.81,
+      "p_power_above_chips": 0.002,
       "idle_dedicated_mean": 0.05,
       "homeless_own_chips_mean": 0.31
      },
@@ -2205,10 +2205,10 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.439,
-     "oracle": 0.168,
-     "neo": 0.187,
-     "labs": 0.056,
+     "ig4": 0.442,
+     "oracle": 0.167,
+     "neo": 0.186,
+     "labs": 0.055,
      "other": 0.15
     },
     "model_idle_mean": 4.15,
@@ -2218,40 +2218,40 @@
     ],
     "pool_idle_mean": 4.12,
     "idle_by_group_mean": {
-     "ig4": 1.82,
-     "oracle": 0.7,
-     "neo": 0.78,
+     "ig4": 1.84,
+     "oracle": 0.69,
+     "neo": 0.77,
      "labs": 0.23,
      "other": 0.62
     },
     "oracle_idle_total_gw": [
      0.0,
      0.08,
-     2.08
+     2.07
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
      0.17,
-     4.84
+     4.81
     ],
-    "lab_share_of_pool_chips_p50": 0.265,
+    "lab_share_of_pool_chips_p50": 0.273,
     "p_oracle_run_rate_above_10pct_ocf": 0.024
    },
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
-     0.27,
-     1.9
+     0.06,
+     1.81
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.29,
-    "idle_dedicated_total_mean": 0.92,
-    "idle_dedicated_total_p90": 2.42,
+    "p_oracle_dedicated_idle_above_1gw": 0.255,
+    "idle_dedicated_total_mean": 0.68,
+    "idle_dedicated_total_p90": 1.97,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -0.58,
-      "p_power_above_chips": 0.367,
-      "idle_dedicated_mean": 0.92,
-      "homeless_own_chips_mean": 0.37
+      "power_minus_chips_p50": -1.53,
+      "p_power_above_chips": 0.165,
+      "idle_dedicated_mean": 0.68,
+      "homeless_own_chips_mean": 0.39
      },
      "Anthropic": {
       "power_minus_chips_p50": -5.76,
@@ -2267,10 +2267,10 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.439,
-     "oracle": 0.178,
+     "ig4": 0.444,
+     "oracle": 0.174,
      "neo": 0.198,
-     "labs": 0.034,
+     "labs": 0.033,
      "other": 0.151
     },
     "model_idle_mean": 18.22,
@@ -2278,26 +2278,26 @@
      16.31,
      38.93
     ],
-    "pool_idle_mean": 17.41,
+    "pool_idle_mean": 17.62,
     "idle_by_group_mean": {
-     "ig4": 8.0,
-     "oracle": 3.24,
-     "neo": 3.62,
-     "labs": 0.61,
+     "ig4": 8.1,
+     "oracle": 3.16,
+     "neo": 3.61,
+     "labs": 0.6,
      "other": 2.75
     },
     "oracle_idle_total_gw": [
      0.0,
-     2.39,
-     7.29
+     2.29,
+     7.21
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     5.47,
-     17.07
+     5.23,
+     16.87
     ],
-    "lab_share_of_pool_chips_p50": 0.242,
-    "p_oracle_run_rate_above_10pct_ocf": 0.257
+    "lab_share_of_pool_chips_p50": 0.255,
+    "p_oracle_run_rate_above_10pct_ocf": 0.249
    }
   },
   "jupiter_on_time": {
@@ -2312,7 +2312,7 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.18,
+      "power_minus_chips_p50": -3.4,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.73
@@ -2331,11 +2331,11 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.457,
-     "oracle": 0.173,
-     "neo": 0.2,
+     "ig4": 0.46,
+     "oracle": 0.172,
+     "neo": 0.198,
      "labs": 0.014,
-     "other": 0.156
+     "other": 0.155
     },
     "model_idle_mean": 2.44,
     "model_idle_p50_p90": [
@@ -2344,39 +2344,39 @@
     ],
     "pool_idle_mean": 2.43,
     "idle_by_group_mean": {
-     "ig4": 1.11,
+     "ig4": 1.12,
      "oracle": 0.42,
-     "neo": 0.49,
+     "neo": 0.48,
      "labs": 0.03,
      "other": 0.38
     },
     "oracle_idle_total_gw": [
      0.0,
      0.0,
-     1.39
+     1.38
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
      0.0,
-     3.21
+     3.19
     ],
-    "lab_share_of_pool_chips_p50": 0.383,
+    "lab_share_of_pool_chips_p50": 0.388,
     "p_oracle_run_rate_above_10pct_ocf": 0.014
    },
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
      0.0,
-     2.02
+     1.98
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.231,
-    "idle_dedicated_total_mean": 0.77,
-    "idle_dedicated_total_p90": 2.37,
+    "p_oracle_dedicated_idle_above_1gw": 0.223,
+    "idle_dedicated_total_mean": 0.71,
+    "idle_dedicated_total_p90": 2.24,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -2.18,
-      "p_power_above_chips": 0.156,
-      "idle_dedicated_mean": 0.77,
+      "power_minus_chips_p50": -3.13,
+      "p_power_above_chips": 0.061,
+      "idle_dedicated_mean": 0.71,
       "homeless_own_chips_mean": 0.77
      },
      "Anthropic": {
@@ -2393,37 +2393,37 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.456,
-     "oracle": 0.164,
-     "neo": 0.213,
-     "labs": 0.009,
-     "other": 0.157
+     "ig4": 0.463,
+     "oracle": 0.162,
+     "neo": 0.211,
+     "labs": 0.008,
+     "other": 0.156
     },
     "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
      7.97,
      31.03
     ],
-    "pool_idle_mean": 11.29,
+    "pool_idle_mean": 11.33,
     "idle_by_group_mean": {
-     "ig4": 5.41,
-     "oracle": 1.95,
-     "neo": 2.53,
+     "ig4": 5.49,
+     "oracle": 1.92,
+     "neo": 2.5,
      "labs": 0.1,
-     "other": 1.87
+     "other": 1.85
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.08,
-     5.03
+     1.04,
+     4.96
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.46,
-     11.73
+     2.37,
+     11.58
     ],
-    "lab_share_of_pool_chips_p50": 0.349,
-    "p_oracle_run_rate_above_10pct_ocf": 0.135
+    "lab_share_of_pool_chips_p50": 0.361,
+    "p_oracle_run_rate_above_10pct_ocf": 0.132
    }
   },
   "all_sites_on_time": {
@@ -2438,8 +2438,8 @@
     "idle_dedicated_total_p90": 0.43,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -1.83,
-      "p_power_above_chips": 0.004,
+      "power_minus_chips_p50": -2.08,
+      "p_power_above_chips": 0.001,
       "idle_dedicated_mean": 0.11,
       "homeless_own_chips_mean": 0.43
      },
@@ -2457,11 +2457,11 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.466,
-     "oracle": 0.145,
-     "neo": 0.202,
+     "ig4": 0.47,
+     "oracle": 0.144,
+     "neo": 0.2,
      "labs": 0.027,
-     "other": 0.16
+     "other": 0.159
     },
     "model_idle_mean": 2.44,
     "model_idle_p50_p90": [
@@ -2479,30 +2479,30 @@
     "oracle_idle_total_gw": [
      0.0,
      0.0,
-     1.15
+     1.14
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
      0.0,
-     2.68
+     2.66
     ],
-    "lab_share_of_pool_chips_p50": 0.346,
-    "p_oracle_run_rate_above_10pct_ocf": 0.009
+    "lab_share_of_pool_chips_p50": 0.353,
+    "p_oracle_run_rate_above_10pct_ocf": 0.008
    },
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
-     1.28,
-     3.47
+     1.23,
+     3.43
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.538,
-    "idle_dedicated_total_mean": 2.1,
-    "idle_dedicated_total_p90": 3.77,
+    "p_oracle_dedicated_idle_above_1gw": 0.531,
+    "idle_dedicated_total_mean": 1.99,
+    "idle_dedicated_total_p90": 3.61,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": 0.05,
-      "p_power_above_chips": 0.512,
-      "idle_dedicated_mean": 2.1,
+      "power_minus_chips_p50": -1.01,
+      "p_power_above_chips": 0.273,
+      "idle_dedicated_mean": 1.99,
       "homeless_own_chips_mean": 0.64
      },
      "Anthropic": {
@@ -2519,37 +2519,37 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.44,
-     "oracle": 0.189,
-     "neo": 0.208,
+     "ig4": 0.446,
+     "oracle": 0.186,
+     "neo": 0.206,
      "labs": 0.01,
-     "other": 0.153
+     "other": 0.152
     },
     "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
      7.97,
      31.03
     ],
-    "pool_idle_mean": 10.37,
+    "pool_idle_mean": 10.44,
     "idle_by_group_mean": {
-     "ig4": 5.21,
-     "oracle": 2.25,
-     "neo": 2.47,
+     "ig4": 5.29,
+     "oracle": 2.21,
+     "neo": 2.45,
      "labs": 0.12,
-     "other": 1.81
+     "other": 1.8
     },
     "oracle_idle_total_gw": [
      0.0,
-     1.84,
-     5.1
+     1.79,
+     5.05
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     4.16,
-     12.03
+     4.05,
+     11.9
     ],
-    "lab_share_of_pool_chips_p50": 0.336,
-    "p_oracle_run_rate_above_10pct_ocf": 0.163
+    "lab_share_of_pool_chips_p50": 0.35,
+    "p_oracle_run_rate_above_10pct_ocf": 0.158
    }
   },
   "anthropic_signs_2gw_more_for_2028": {
@@ -2564,7 +2564,7 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.18,
+      "power_minus_chips_p50": -3.4,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.73
@@ -2583,11 +2583,11 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.457,
-     "oracle": 0.173,
-     "neo": 0.2,
+     "ig4": 0.46,
+     "oracle": 0.172,
+     "neo": 0.198,
      "labs": 0.014,
-     "other": 0.156
+     "other": 0.155
     },
     "model_idle_mean": 2.44,
     "model_idle_p50_p90": [
@@ -2596,40 +2596,40 @@
     ],
     "pool_idle_mean": 2.43,
     "idle_by_group_mean": {
-     "ig4": 1.11,
+     "ig4": 1.12,
      "oracle": 0.42,
-     "neo": 0.49,
+     "neo": 0.48,
      "labs": 0.03,
      "other": 0.38
     },
     "oracle_idle_total_gw": [
      0.0,
      0.0,
-     1.39
+     1.38
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
      0.0,
-     3.21
+     3.19
     ],
-    "lab_share_of_pool_chips_p50": 0.383,
+    "lab_share_of_pool_chips_p50": 0.388,
     "p_oracle_run_rate_above_10pct_ocf": 0.014
    },
    "2028": {
     "oracle_dedicated_idle_gw": [
      0.0,
      0.0,
-     0.6
+     0.54
     ],
-    "p_oracle_dedicated_idle_above_1gw": 0.061,
-    "idle_dedicated_total_mean": 0.21,
-    "idle_dedicated_total_p90": 0.88,
+    "p_oracle_dedicated_idle_above_1gw": 0.057,
+    "idle_dedicated_total_mean": 0.18,
+    "idle_dedicated_total_p90": 0.74,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.74,
-      "p_power_above_chips": 0.025,
-      "idle_dedicated_mean": 0.21,
-      "homeless_own_chips_mean": 1.03
+      "power_minus_chips_p50": -4.69,
+      "p_power_above_chips": 0.005,
+      "idle_dedicated_mean": 0.18,
+      "homeless_own_chips_mean": 1.05
      },
      "Anthropic": {
       "power_minus_chips_p50": -8.32,
@@ -2645,74 +2645,74 @@
      }
     },
     "site_ledger_shares_idle_weighted": {
-     "ig4": 0.458,
-     "oracle": 0.165,
-     "neo": 0.214,
-     "labs": 0.005,
-     "other": 0.159
+     "ig4": 0.464,
+     "oracle": 0.163,
+     "neo": 0.212,
+     "labs": 0.004,
+     "other": 0.157
     },
     "model_idle_mean": 11.86,
     "model_idle_p50_p90": [
      7.97,
      31.03
     ],
-    "pool_idle_mean": 11.69,
+    "pool_idle_mean": 11.72,
     "idle_by_group_mean": {
-     "ig4": 5.43,
-     "oracle": 1.96,
-     "neo": 2.54,
+     "ig4": 5.51,
+     "oracle": 1.93,
+     "neo": 2.51,
      "labs": 0.05,
-     "other": 1.88
+     "other": 1.86
     },
     "oracle_idle_total_gw": [
      0.0,
-     0.94,
-     5.36
+     0.91,
+     5.3
     ],
     "oracle_run_rate_pct_of_2028_ocf": [
      0.0,
-     2.14,
-     12.49
+     2.08,
+     12.32
     ],
-    "lab_share_of_pool_chips_p50": 0.345,
-    "p_oracle_run_rate_above_10pct_ocf": 0.142
+    "lab_share_of_pool_chips_p50": 0.358,
+    "p_oracle_run_rate_above_10pct_ocf": 0.139
    }
   }
  },
  "for_credit_model": {
   "site_ledger_shares_2028": {
    "ig4": [
-    0.282,
-    0.459,
-    0.616
+    0.286,
+    0.466,
+    0.624
    ],
    "oracle": [
-    0.056,
-    0.162,
-    0.343
+    0.055,
+    0.159,
+    0.338
    ],
    "neo": [
-    0.082,
-    0.215,
-    0.368
+    0.081,
+    0.212,
+    0.365
    ],
    "labs": [
     0.0,
     0.006,
-    0.013
+    0.011
    ],
    "other": [
-    0.059,
-    0.159,
-    0.315
+    0.058,
+    0.157,
+    0.313
    ]
   },
   "note": "copy into supply/credit/inputs/credit_inputs.json idle_power.site_ledger.shares_2028 (low, idle-weighted mean, high)"
  },
  "checks": {
   "no_slip_openai_power_2028_mean_vs_plan_at_modes": [
-   10.47,
-   10.68
+   9.41,
+   9.58
   ],
   "chain_chips_share_of_us_chips_2027_2028_mean": 0.476,
   "us_chips_2027_2028_p50_vs_model": [
@@ -2724,6 +2724,6 @@
    0.689,
    10.0
   ],
-  "sum_site_ledger_shares_2028": 1.001
+  "sum_site_ledger_shares_2028": 1.0
  }
 }

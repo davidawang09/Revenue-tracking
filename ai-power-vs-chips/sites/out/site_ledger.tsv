@@ -2,6 +2,7 @@ kind	name	state	region	buyer	supply	supply_note	add_2026_mw	add_2027_mw	add_2028
 tracked site	Goodnight	TX	ERCOT	Google	on-site	off-grid site (tracker class)	0	1294	0	2027-10-01		356	P4	Epoch AI timeline	
 tracked site	QTS Cedar Rapids	IA	MISO	Meta	grid	Alliant Energy	627	960	0	2027-11-15				Epoch AI timeline	
 tracked site	Crusoe Abilene Expansion	TX	ERCOT	Microsoft	on-site	draft permit for 39 turbines, about 1,330 MW (TCEQ 182126)	0	941	0	2027-11-11	585	500	P4	Epoch AI timeline	
+tracked site	Meta Prometheus	OH	PJM	Meta	both	Williams on-site gas (Socrates) and AEP grid	686	765	0	2027-09-30		300	P2	Epoch AI timeline	
 tracked site	Colossus 2	TN	SERC	SpaceX (xAI)	both	Southaven gas turbines and TVA grid	1357	715	0	2027-03-05	593	1190	P1, P5	Epoch AI timeline	
 tracked site	OpenAI Stargate Shackelford	TX	ERCOT	OpenAI and its cloud partners	on-site	off-grid site (tracker class)	0	588	1372	2027-11-18	434	1400	P1	Epoch AI timeline	
 tracked site	Google Fort Wayne	IN	PJM	Google	grid		207	414	414	2027-08-28				Epoch AI timeline	
@@ -10,7 +11,6 @@ tracked site	Google Cedar Rapids	IA	MISO	Google	grid		175	349	0	2027-12-26				Ep
 tracked site	Anthropic River Bend	LA	MISO	Anthropic (Amazon, Google, Fluidstack)	grid		0	330	0	2027-12-31	301			Epoch AI timeline	
 tracked site	OpenAI Stargate Lordstown	OH	PJM	OpenAI and its cloud partners	grid		0	300	0	2027-03-01	49			Epoch AI timeline	
 tracked site	Meta Montgomery	AL	SERC	Meta	grid		199	266	0	2027-02-23				Epoch AI timeline	
-tracked site	Meta Prometheus	OH	PJM	Meta	both	Williams on-site gas (Socrates) and AEP grid	779	250	200	2027-07-14		300	P2	Epoch AI timeline	
 tracked site	Meta Bowling Green	OH	PJM	Meta	on-site	Williams on-site gas plant	0	220	350	2027-04-01		300	P2	Epoch AI timeline	
 tracked site	Anthropic Lake Mariner	NY	NY/NE	Anthropic (Amazon, Google, Fluidstack)	grid		245	196	0	2027-03-31	178			Epoch AI timeline	
 tracked site	Google Storey County	NV	WECC	Google	grid		0	175	0	2027-06-30				Epoch AI timeline	
@@ -35,7 +35,7 @@ tracked site	OpenAI Stargate Michigan	MI	MISO	OpenAI and its cloud partners	grid
 tracked site	OpenAI Stargate Wisconsin	WI	MISO	OpenAI and its cloud partners	grid		0	0	1300					Epoch AI timeline	
 tracked site	OpenAI Stargate Milam	TX	ERCOT	OpenAI and its cloud partners	on-site	SB Energy on-site power	0	0	1200					Epoch AI timeline	
 tracked site	Anthropic-Amazon New Carlisle	IN	MISO	Anthropic (Amazon, Google, Fluidstack)	grid		493	0	1066					Epoch AI timeline	
-tracked site	Microsoft Fairwater Wisconsin	WI	MISO	Microsoft	grid	WE Energies	442	0	443					Epoch AI timeline	Tracker dates changed after the models ran.
+tracked site	Microsoft Fairwater Wisconsin	WI	MISO	Microsoft	grid	WE Energies	442	0	443					Epoch AI timeline	
 tracked site	Coreweave Helios	TX	ERCOT	OpenAI and its cloud partners	grid		200	0	400					Epoch AI timeline	
 tracked site	STACK Infrastructure NVA02	VA	PJM	Other	grid		0	0	369					Epoch AI timeline	
 tracked site	Google Omaha	NE	SPP	Google	grid		95	0	190					Epoch AI timeline	

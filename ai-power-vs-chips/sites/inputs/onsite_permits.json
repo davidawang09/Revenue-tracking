@@ -351,6 +351,27 @@
    "note": "Part of this plant can start in 2028."
   },
   {
+   "id": "pcx_new_albany_2",
+   "project": "EdgeConneX PowerConneX II, for Meta Prometheus",
+   "place": "New Albany",
+   "state": "OH",
+   "agency": "Ohio Power Siting Board (not confirmed)",
+   "permit": "not confirmed",
+   "status": "owner date",
+   "date": "",
+   "nameplate_mw": 216,
+   "equipment": "gas engines (off-grid)",
+   "tenant": "Meta",
+   "first_power": "all engines by June 2027",
+   "cls": "P2",
+   "label": "Fs",
+   "sources": [
+    "https://epoch.ai/data/ai-data-centers",
+    "https://www.edgeconnex.com/pcx-new-albany-energy-center-ii/"
+   ],
+   "note": "From the site tracker (pull of 2026-12-15). The plant feeds two buildings that are due in the third quarter of 2027. This plant is not tied to a row of the project list: its engines can be in the long tail or in a maker's group, so no MW moved between classes."
+  },
+  {
    "id": "fermi",
    "project": "Fermi America, Project Matador",
    "place": "Carson County",
@@ -596,6 +617,27 @@
     "https://www.datacenterdynamics.com/en/news/crusoe-gets-go-ahead-for-18gw-data-center-campus-and-power-plant-in-cheyenne-wyoming"
    ],
    "note": "The county approved the campus. No air permit was found."
+  },
+  {
+   "id": "socrates_younger",
+   "project": "Williams Socrates the Younger, for Meta Prometheus",
+   "place": "New Albany",
+   "state": "OH",
+   "agency": "state agency (per the tracker)",
+   "permit": "permit for 250 MW (per the tracker)",
+   "status": "issued",
+   "date": "",
+   "nameplate_mw": 250,
+   "equipment": "gas turbines",
+   "tenant": "Meta",
+   "first_power": "second half of 2028 (Williams)",
+   "cls": "P6",
+   "label": "Fs",
+   "sources": [
+    "https://epoch.ai/data/ai-data-centers",
+    "https://www.sec.gov/Archives/edgar/data/107263/000010726326000036/wmb-20260930.htm"
+   ],
+   "note": "From the site tracker (pull of 2026-12-15). Williams' 10-Q for the third quarter of 2026 lists 340 MW of gross capacity. The plant replaces a temporary grid supply; it adds no load in 2027."
   }
  ],
  "trackers": [
@@ -658,6 +700,7 @@
  "notes": [
   "The Abilene row of the project list shows 933 MW. This was the first application (27 LM2500 turbines). The draft permit of 2026-08-11 covers 39 turbines and about 1,330 MW.",
   "The ledger keeps all of Goodnight's 2027 step as on-site power. One tracker says that the first four buildings take grid power. Armstrong County is in the service area of Southwestern Public Service (SPP), not ERCOT.",
-  "Some sites ran turbines before a permit was issued (xAI: up to 27 units). A permit class shows the paper record, not a hard limit."
+  "Some sites ran turbines before a permit was issued (xAI: up to 27 units). A permit class shows the paper record, not a hard limit.",
+  "New Albany, Ohio (site tracker, pull of 2026-12-15). Williams' Socrates South (200 MW) was placed in service in late July 2026 (Williams' 10-Q). Socrates North (200 MW) ran in part on 2026-12-01; the tracker dates full operation to February 2027. EdgeConneX PowerConneX 1 (120 MW, Ohio case 25-0090-EL-BLN) started its first engines in September 2026 and is due to have all engines by February 2027. AEP Ohio supplies up to 250 MW from the Green Chapel substation from March 2026 to December 2028 (Ohio case 25-1096-EL-AEC). These three plants are in the 2026 base. The two entries of the permit list are the plants with later dates."
  ]
 }

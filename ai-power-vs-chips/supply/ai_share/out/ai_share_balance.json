@@ -243,11 +243,11 @@
   }
  ],
  "epoch_floor": {
-  "end_2026_gw": 18.9,
-  "adds_2027_gw": 9.4,
-  "adds_2028_gw": 15.2,
-  "share_of_p50_total_2027": 0.33,
-  "share_of_p50_total_2028": 0.384,
+  "end_2026_gw": 19.1,
+  "adds_2027_gw": 9.5,
+  "adds_2028_gw": 13.6,
+  "share_of_p50_total_2027": 0.333,
+  "share_of_p50_total_2028": 0.343,
   "note": "Epoch frontier campuses only (the largest AI sites): a floor on AI power, not an estimate of it."
  },
  "v4_4_share_and_implied_nonai_gw": [

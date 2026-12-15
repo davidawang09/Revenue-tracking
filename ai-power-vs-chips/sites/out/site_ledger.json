@@ -1,21 +1,8 @@
 {
  "about": "Named-site ledger. Facility MW added in each calendar year, against gap model v4.11 (base case).",
- "tracker_pull_date": "2026-12-14",
+ "tracker_pull_date": "2026-12-15",
  "sites_in_tracker": 79,
- "changes_since_model_pull": [
-  {
-   "site": "Microsoft Fairwater Wisconsin",
-   "year_end": 2027,
-   "old_mw": 885,
-   "new_mw": 442
-  },
-  {
-   "site": "Microsoft Fairwater Wisconsin",
-   "year_end": 2028,
-   "old_mw": 2715,
-   "new_mw": 885
-  }
- ],
+ "changes_since_model_pull": [],
  "summary": {
   "2026": {
    "model_total_gw": [
@@ -23,14 +10,14 @@
     14.7,
     18.8
    ],
-   "tracker_mw": 11533,
-   "tracker_share": 0.7845,
+   "tracker_mw": 11440,
+   "tracker_share": 0.7782,
    "company_phase_mw": 0,
    "other_source_mw": 98,
    "onsite_project_mw": 0,
-   "named_mw": 11630,
-   "named_share": 0.7912,
-   "not_named_mw": 3070,
+   "named_mw": 11537,
+   "named_share": 0.7849,
+   "not_named_mw": 3163,
    "onsite_group_mw": 0,
    "onsite_tail_mw": 0
   },
@@ -40,14 +27,14 @@
     28.8,
     37.4
    ],
-   "tracker_mw": 8948,
-   "tracker_share": 0.3107,
+   "tracker_mw": 9462,
+   "tracker_share": 0.3286,
    "company_phase_mw": 2140,
    "other_source_mw": 500,
    "onsite_project_mw": 2029,
-   "named_mw": 13617,
-   "named_share": 0.4728,
-   "not_named_mw": 15183,
+   "named_mw": 14132,
+   "named_share": 0.4907,
+   "not_named_mw": 14668,
    "onsite_group_mw": 2817,
    "onsite_tail_mw": 1077
   },
@@ -57,14 +44,14 @@
     39.8,
     52.4
    ],
-   "tracker_mw": 13779,
-   "tracker_share": 0.3462,
+   "tracker_mw": 13579,
+   "tracker_share": 0.3412,
    "company_phase_mw": -1660,
    "other_source_mw": -338,
    "onsite_project_mw": 4819,
-   "named_mw": 16600,
-   "named_share": 0.4171,
-   "not_named_mw": 23200,
+   "named_mw": 16400,
+   "named_share": 0.4121,
+   "not_named_mw": 23400,
    "onsite_group_mw": 3818,
    "onsite_tail_mw": 3472
   }
@@ -83,14 +70,14 @@
    ],
    "named_grid_mw": 8405,
    "named_onsite_mw": 240,
-   "named_both_mw": 2985,
+   "named_both_mw": 2892,
    "grid_share": [
     0.7,
-    0.949
+    0.941
    ],
    "onsite_share": [
     0.089,
-    1.194
+    1.16
    ]
   },
   "2027": {
@@ -106,14 +93,14 @@
    ],
    "named_grid_mw": 6680,
    "named_onsite_mw": 5972,
-   "named_both_mw": 965,
+   "named_both_mw": 1480,
    "grid_share": [
     0.329,
-    0.377
+    0.402
    ],
    "onsite_share": [
     0.703,
-    0.816
+    0.877
    ]
   },
   "2028": {
@@ -129,14 +116,14 @@
    ],
    "named_grid_mw": 7109,
    "named_onsite_mw": 9291,
-   "named_both_mw": 200,
+   "named_both_mw": 0,
    "grid_share": [
     0.282,
-    0.29
+    0.282
    ],
    "onsite_share": [
     0.641,
-    0.655
+    0.641
    ]
   }
  },
@@ -149,9 +136,9 @@
      6.3
     ],
     "named_grid_mw": 1072,
-    "named_both_mw": 779,
+    "named_both_mw": 686,
     "share": 0.219,
-    "share_with_both": 0.378,
+    "share_with_both": 0.359,
     "sites": 11
    },
    "ERCOT": {
@@ -235,9 +222,9 @@
      8.8
     ],
     "named_grid_mw": 1378,
-    "named_both_mw": 250,
+    "named_both_mw": 765,
     "share": 0.206,
-    "share_with_both": 0.243,
+    "share_with_both": 0.32,
     "sites": 9
    },
    "ERCOT": {
@@ -321,10 +308,10 @@
      10.4
     ],
     "named_grid_mw": 783,
-    "named_both_mw": 200,
+    "named_both_mw": 0,
     "share": 0.104,
-    "share_with_both": 0.131,
-    "sites": 3
+    "share_with_both": 0.104,
+    "sites": 2
    },
    "ERCOT": {
     "model_grid_gw": [
@@ -434,17 +421,17 @@
  },
  "tracker_steps_by_half_year_mw": {
   "2025 H1": 2006,
-  "2025 H2": 3034,
-  "2026 H1": 6014,
-  "2026 H2": 5519,
-  "2027 H1": 3614,
-  "2027 H2": 5334,
+  "2025 H2": 3332,
+  "2026 H1": 5945,
+  "2026 H2": 5495,
+  "2027 H1": 3941,
+  "2027 H2": 5522,
   "2028 H1": 3945,
-  "2028 H2": 9834
+  "2028 H2": 9634
  },
  "lab_chain_campuses": {
-  "plan_2027_gw": 6.53,
-  "expected_2027_gw": 4.56
+  "plan_2027_gw": 6.09,
+  "expected_2027_gw": 4.18
  },
  "evidence_2027": {
   "about": "Grades of evidence for the model's 2027 power switched on. GW of facility power. Classes set by hand [E].",
@@ -620,7 +607,7 @@
     "project_list_nameplate_mw": 600,
     "share": 0.0456,
     "load_gw": 0.388,
-    "permits_found_mw": 1010
+    "permits_found_mw": 1226
    },
    "P3": {
     "text": "Permit issued. No tenant is named, or no first-power date is given.",
@@ -652,7 +639,7 @@
     "project_list_nameplate_mw": 300,
     "share": 0.0228,
     "load_gw": 0.194,
-    "permits_found_mw": 0
+    "permits_found_mw": 250
    }
   },
   "onsite_rows": [
@@ -857,10 +844,10 @@
     3.97,
     4.76
    ],
-   "owner_dated_gw": 1.01,
+   "owner_dated_gw": 1.23,
    "more_needed_gw": [
-    0.91,
-    1.7
+    0.69,
+    1.48
    ],
    "pending_permits_gw": 8.04
   },

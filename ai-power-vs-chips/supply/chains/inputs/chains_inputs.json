@@ -441,7 +441,7 @@
     },
     {
       "id": "fairwater_wi",
-      "name": "Microsoft Fairwater, Mount Pleasant, WI (Fairwater 1 fill-out and Fairwater 2)",
+      "name": "Microsoft Fairwater, Mount Pleasant, WI (Building 2, then Buildings 3 to 9)",
       "chain_share": {
         "OpenAI": [
           0.35,
@@ -459,15 +459,15 @@
       "phases": [
         [
           443,
-          2027.5
+          2028.67
         ],
         [
-          915,
-          2028.2
+          1103,
+          2029.09
         ],
         [
-          915,
-          2028.7
+          828,
+          2030.24
         ]
       ],
       "slip": [
@@ -477,7 +477,7 @@
       "cancel_p": 0.0,
       "exists_p": 1.0,
       "openai_chain": false,
-      "basis": "F and Fs: first building finished Jun 2026; the second, next door and of similar size, due by 2028; Epoch: 885 MW by end-2027, 2,715 MW by end-2028, users OpenAI and Microsoft."
+      "basis": "F and Fs: Building 1 has run since April 2026 (442 MW). Epoch (pull of 2026-12-15): Building 2 (443 MW) in September 2028 (Microsoft plans to complete construction in mid-2028; Epoch adds 3 months and says that the long wait is probably the power supply); Buildings 3 to 6 (1,103 MW) in February 2029; Buildings 7 to 9 (828 MW) in March 2030. The phases after 2028 are outside this model's years and are kept for the record. Users: OpenAI and Microsoft. Until 2026-12-15 this entry had the older tracker dates: 885 MW by end-2027 and 2,715 MW by end-2028 (phases 443 MW in mid-2027 and 2 x 915 MW in 2028)."
     },
     {
       "id": "crusoe_abilene_ms",

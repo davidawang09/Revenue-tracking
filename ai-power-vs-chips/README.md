@@ -493,11 +493,13 @@ shell-and-core cost ($11.3M/MW); a 30% pay premium adds $0.17M per MW; a
 quarter of delay costs $1.25-2.19M per MW. So builders outbid other work
 (housing, LNG, fabs, utility T&D).
 
-States (named campuses only, 28% of the model's 2027 power-on and 37% of 2028):
-need as a share of the state's electricians (OEWS x EIA-861M share of
-residential customers; Texas 66.7k against 71k reported), 2027 / 2028: NM 41% /
-56%, WI 19% / 22%, ND 21% / 0%, IA 19% / 1%, LA 14% / 18%, MS 14% / 15%, IN 10%
-/ 10%, TX 8% / 5%.
+States (named campuses only, 33% of the model's 2027 power-on and 34% of 2028;
+site list of 2026-12-15 and model v4.11): need as a share of the state's
+electricians (OEWS x EIA-861M share of residential customers; Texas 66.7k
+against 71k reported), 2027 / 2028: NM 42% / 58%, ND 22% / 0%, IA 19% / 1%, LA
+14% / 19%, WI 10% / 17%, MS 15% / 15%, IN 10% / 10%, TX 9% / 5%, OH 8% / 1%.
+Wisconsin was 20% / 22% before the tracker moved Fairwater's second building
+to September 2028.
 
 Gap-model case (base unchanged, checked row by row): labor_binds takes the
 21.7% of draws where need passes the cap in 2027 or 2028 and cuts power-on
@@ -724,8 +726,10 @@ Two lenses on the AI share:
   deals run 500 kW to 3 MW, so the other group is mostly colocation resold to
   the same AI buyers [I]. Lens B over-counts non-AI, so it is a case, not the
   base.
-- A floor [F]: Epoch's frontier campuses alone add 9.4 GW in 2027 and 15.2 GW
-  in 2028 (33% and 38% of new power); Epoch lists only the largest AI sites.
+- A floor [F]: Epoch's frontier campuses alone add 9.5 GW in 2027 and 13.6 GW
+  in 2028 (33% and 34% of new power; tracker download of 2026-12-15. The first
+  download gave 9.4 and 15.2 GW, 33% and 38%); Epoch lists only the largest AI
+  sites.
 
 | Year | AI share in model v4.5, P10 / P50 / P90 | v4.4 P50 | Lens B (JLL) P50 | Non-AI GW, lens A at the v4.4 path (P50) |
 |---|---|---|---|---|
@@ -1071,11 +1075,13 @@ Results [E] (P50, facility GW added from end-2026):
 
 | Chain | Dedicated power end-2027 / end-2028 | Plan if on time, end-2028 | US chips end-2027 / end-2028 | Chips above power, end-2028 (P10-P90) | Own chips with no own hall, end-2028 (mean) |
 |---|---|---|---|---|---|
-| OpenAI | 2.2 / 6.8 | 10.7 | 5.2 / 10.4 | 3.7 (1.2-6.6) | 1.0 |
+| OpenAI | 2.0 / 5.8 | 9.6 | 5.2 / 10.4 | 4.7 (2.2-7.4) | 1.05 |
 | Anthropic | 1.2 / 3.3 | 3.5 | 5.8 / 12.8 | 9.6 (7.3-12.2) | 4.9 |
 | xAI | 0.56 / 0.58 | 0.6 | 2.1 / 4.3 | 3.7 (2.3-5.6) | 3.7 |
 
-- Campuses: 17.4 GW planned for 2027-2028, 12.7 GW in service by end-2028.
+- Campuses: 15.5 GW planned for 2027-2028, 11.1 GW in service by end-2028
+  (17.4 and 12.7 GW before the tracker moved Fairwater Wisconsin; the OpenAI
+  row of the table is also from the run of 2026-12-15).
   Oracle's five Stargate campuses: 7.1 GW planned, 3.4 GW expected (Jupiter 0.2
   of 2.45 GW; P(last phase by end-2028) 20-30% at Shackelford, Saline and Port
   Washington).
@@ -1116,6 +1122,24 @@ Results [E] (P50, facility GW added from end-2026):
 - After model v4.9 (WS20, 2026-12-13) it was re-run again: model idle power at
   end-2028 P50 8.0 GW (mean 11.9), P(idle) 0.689; the site-ledger shares do not
   change.
+- After the site tracker's new dates (2026-12-15, WORKPLAN row 28) it was
+  re-run with new Fairwater Wisconsin phases: 443 MW in September 2028,
+  1,103 MW in February 2029 and 828 MW in March 2030 (before: 443 MW in
+  mid-2027 and 2 x 915 MW in 2028). OpenAI's dedicated power falls from 2.2 to
+  2.0 GW at end-2027 and from 6.8 to 5.8 GW at end-2028. Its chips above
+  dedicated power rise from 3.7 to 4.7 GW (P10-P90 2.2-7.4). Dedicated lab
+  halls hold a mean of 0.12 GW of idle power (before 0.15; P90 0.44). Oracle's
+  Stargate halls: 0.88 GW idle after its own chips, 0.43 after
+  bring-your-own-chips, 0.12 after re-letting; P(> 1 GW) 3.7% (before 4.1%).
+  Cases, P(Oracle's halls > 1 GW idle): OpenAI money -30% 15% (before 18%);
+  all labs' money -30% 26% (29%); Jupiter on time 22% (23%); all campuses on
+  time 53% (54%), and OpenAI's power is then above its chips in 27% of runs
+  (51%). Site-ledger split of idle power, 2028: IG four 47% (29-62%), Oracle
+  16% (6-34%), neoclouds and xAI 21% (8-37%), labs 0.6%, other 16% (6-31%);
+  these shares are now in `supply/credit/inputs/credit_inputs.json`. With no
+  slips, OpenAI's dedicated power is 9.4 GW against 9.6 GW of plan. Reading
+  [I]: a delay at a Microsoft site leaves more OpenAI chips without their own
+  hall, so Oracle's halls are a little less likely to stand idle.
 
 ## What the 2029-2030 grid check adds (2026-12-13)
 
@@ -1780,14 +1804,15 @@ python3 -I catalog/build_audit_2027_2028.py
 ## Named sites against the model: the site ledger (2026-12-14)
 
 `sites/site_ledger.py` answers one question. How much of the model's "power
-switched on" has a named site behind it? For 2027 the answer is 47%.
+switched on" has a named site behind it? For 2027 the answer is 49% (47%
+before the tracker download of 2026-12-15).
 
 The model does not build 2027 from sites. Grid hookups (20.3 GW) are seven
 regional ranges that we set from utility and grid-operator data [E]. On-site
 load (8.5 GW) comes from equipment deliveries by maker [E]. The ledger is a
 check on both lines. It joins four lists and counts each site one time:
 
-1. Epoch AI's tracker of 79 US campuses (download of 2026-12-14).
+1. Epoch AI's tracker of 79 US campuses (download of 2026-12-15).
 2. Five phases from the lab-chain ledger (WS18). The company dates these
    phases earlier than the tracker, or the tracker does not list the site.
 3. Ten on-site power projects from WS7 at sites that the tracker does not date.
@@ -1796,12 +1821,12 @@ check on both lines. It joins four lists and counts each site one time:
 | | 2026 | 2027 | 2028 |
 |---|---|---|---|
 | Model: power switched on, GW, P50 (P10 to P90) | 14.7 (11.6 to 18.8) | 28.8 (21.9 to 37.4) | 39.8 (29.6 to 52.4) |
-| Tracked sites on the tracker's dates, GW | 11.5 | 8.9 | 13.8 |
-| Share of the model's P50 | 78% | 31% | 35% |
+| Tracked sites on the tracker's dates, GW | 11.4 | 9.5 | 13.6 |
+| Share of the model's P50 | 78% | 33% | 34% |
 | Named sites from other public sources, GW | 0.1 | 0.5 | -0.3 |
-| All named sites, GW | 11.6 | 13.6 | 16.6 |
-| Share of the model's P50 | 79% | 47% | 42% |
-| No named site, GW | 3.1 | 15.2 | 23.2 |
+| All named sites, GW | 11.5 | 14.1 | 16.4 |
+| Share of the model's P50 | 78% | 49% | 41% |
+| No named site, GW | 3.2 | 14.7 | 23.4 |
 
 What the numbers show:
 
@@ -1811,25 +1836,28 @@ What the numbers show:
   the equipment view, 58% of the nameplate is at one named site, 30% names
   a maker or a buyer, and 11% is a long tail with no names.
 - 2026 is the control year. Meter data support the model's 2026 number, and
-  the tracker shows 78% of it. For 2027 the tracker shows 31%. Tracker
-  steps by half-year: 6.0 and 5.5 GW in 2026, 3.6 and 5.3 GW in 2027.
-- Thus the model needs 15.2 GW in 2027 from capacity that no public site
+  the tracker shows 78% of it. For 2027 the tracker shows 33%. Tracker
+  steps by half-year: 5.9 and 5.5 GW in 2026, 3.9 and 5.5 GW in 2027.
+- Thus the model needs 14.7 GW in 2027 from capacity that no public site
   list dates: later phases at tracked campuses, cloud and colocation sites
   outside the tracker, and on-site plants with no named site [I]. Utility
   data and equipment orders support this part. Site data do not.
 - Break-even [I]: chips are the limit in 2027 (P50) only if power switched on
   is more than about 25 GW. The base case has 28.8 GW. If only the
   named sites deliver, power is the limit in 2027.
-- Tracker dates slip. The lab-chain model expects 4.6 GW from 6.5 GW of
+- Tracker dates slip. The lab-chain model expects 4.2 GW from 6.1 GW of
   planned 2027 capacity at its 20 campuses.
 
-A change in the tracker after the models ran [Fs]: Epoch moved Microsoft
-Fairwater Wisconsin. Building 2 (443 MW) moved from 2027 to September 2028,
+Changes in the tracker [Fs]. The download of 2026-12-14 moved Microsoft
+Fairwater Wisconsin: Building 2 (443 MW) moved from 2027 to September 2028,
 and the end-2028 value fell from 2,715 MW to 885 MW. Epoch gives the power
 supply as the probable cause: the gas plants for this load start in phases
-from 2027 to the middle of 2028. The site tables in
-`sites/out/epoch_us_sites.tsv`, the regional ledger and the lab-chain model
-still use the download of 2026-12-09. WORKPLAN row 28 is the re-run.
+from 2027 to the middle of 2028. The download of 2026-12-15 raised Meta
+Prometheus (Ohio) to 1,083 MW at the end of 2026 (before 878 MW) and to
+1,848 MW at the end of 2027 (before 1,128 MW). The site tables in
+`sites/out/`, the regional ledger, the lab-chain model and the credit model
+now use the download of 2026-12-15 (WORKPLAN row 28; the log section below
+has the entry). The table and the bullets above show the new values.
 
 Limits. The supply class of each site (grid, on-site, both) is our estimate
 [E]; four sites have both supplies. A tracker step is the full design power
@@ -1849,8 +1877,8 @@ site: air permits for on-site power, and utility hookup data from sources
 other than Epoch. `sites/site_ledger.py` now reads three evidence files and
 grades the 28.8 GW by quality of evidence.
 
-- `sites/inputs/onsite_permits.json`: air permits and siting approvals for 18
-  on-site plants, a permit class (P1 to P6) for each of the 25 rows of the WS7
+- `sites/inputs/onsite_permits.json`: air permits and siting approvals for 20
+  on-site plants (18 on 2026-12-14; two Ohio plants were added on 2026-12-15), a permit class (P1 to P6) for each of the 25 rows of the WS7
   project list, and three trackers of on-site power.
 - `sites/inputs/utility_evidence.json`: documents of utilities and grid
   operators by region (nine PJM utility filings of 2026-09-29, ERCOT's audit
@@ -1898,8 +1926,9 @@ What the evidence shows:
 - Break-even [I]. The 2027 call needs more than about 25.1 GW. With the grid at
   its median, on-site plants must supply 6.7 GW of nameplate. Plants with a
   permit, a tenant and a date cover 4.0 to 4.8 GW, and owner-dated plants add
-  1.0 GW. Thus 0.9 to 1.7 GW more must come from the 8.0 GW that waits for a
-  permit, or from fleets.
+  1.2 GW (1.0 GW before EdgeConneX's 216 MW plant in New Albany, Ohio was
+  added on 2026-12-15). Thus 0.7 to 1.5 GW more must come from the 8.0 GW
+  that waits for a permit, or from fleets (before 0.9 to 1.7 GW).
 - Texas is at least 6.7 GW of the 28.8 GW (23%). ERCOT paused approvals to
   energize on 2026-08-03. The governor-elect promised a stop on new
   data-center permits and takes office on 2027-01-19.
@@ -1971,6 +2000,84 @@ search results. This session cannot open Oracle's site or the SEC filings.
   WORKPLAN row 30.
 - Not yet read: Oracle's 10-Q for 30 November 2026 (lease commitments not yet
   commenced, $288B at 31 August). WORKPLAN row 25, item (a2).
+
+### Site tracker (Epoch AI), download of 2026-12-15 (WORKPLAN row 28)
+
+Result: no change to the gap model (v4.11). The site list is a check on the
+model's power number. It is not a model input. Two campuses changed [Fs]:
+
+| Campus | End-2026, MW | End-2027, MW | End-2028, MW |
+|---|---|---|---|
+| Meta Prometheus (Ohio), before | 878 | 1,128 | 1,328 |
+| Meta Prometheus, now | 1,083 | 1,848 | 1,848 |
+| Microsoft Fairwater Wisconsin, before | 442 | 885 | 2,715 |
+| Microsoft Fairwater Wisconsin, now | 442 | 442 | 885 |
+| All 79 US campuses, before | 18,855 | 28,245 | 43,411 |
+| All 79 US campuses, now | 19,060 | 28,522 | 42,101 |
+
+- Fairwater Wisconsin: Building 2 (443 MW) is now dated to September 2028,
+  Buildings 3 to 6 (1,103 MW) to February 2029 and Buildings 7 to 9 (828 MW)
+  to March 2030. Microsoft plans to complete Building 2 in mid-2028. Epoch
+  gives the power supply as the probable cause.
+- Meta Prometheus: Epoch now counts three older buildings and a tent that
+  ran from mid-2025 (228 MW). It dates more buildings to 2027: the last
+  tents on Williams' Socrates North plant (February 2027), three Vantage
+  buildings (January, April and July 2027), six tents on a temporary AEP
+  supply of up to 250 MW (May 2027) and two EdgeConneX buildings on an
+  off-grid 216 MW plant (September 2027).
+- What moved in the database. Tracked sites in 2027: 9.5 GW (before 8.9 GW).
+  All named sites in 2027: 14.1 GW of 28.8 GW, 49% (before 13.6 GW, 47%).
+  2026: 11.5 GW of 14.7 GW, 78% (before 11.6 GW, 79%). 2028: 16.4 GW of
+  39.8 GW, 41% (before 16.6 GW, 42%). The tracker's own total (the "floor"
+  in the AI-share section): 9.5 GW of adds in 2027 and 13.6 GW in 2028
+  (before 9.4 and 15.2 GW).
+- The evidence grades do not move (27% / 31% / 28% / 14%). Prometheus takes
+  power from the grid and from on-site plants, and the bridge counts such a
+  site only through its on-site plants. This is conservative.
+- On-site evidence. `sites/inputs/onsite_permits.json` has two more plants
+  from the tracker's text [Fs]: EdgeConneX PowerConneX II (216 MW, all
+  engines by June 2027, class P2) and Williams' Socrates the Younger (permit
+  for 250 MW, second half of 2028, class P6). Owner-dated plants are now
+  1.2 GW (before 1.0 GW). Thus the 2027 call needs 0.7 to 1.5 GW more from
+  plants that wait for a permit (before 0.9 to 1.7 GW). The EdgeConneX plant
+  is not yet tied to a row of the on-site project list; WORKPLAN row 29 (g)
+  is the follow-up.
+- Lab chains (WS18). OpenAI's dedicated power: 2.0 GW at end-2027 and 5.8 GW
+  at end-2028 (before 2.2 and 6.8 GW). OpenAI's chips above its dedicated
+  power at end-2028: 4.7 GW (before 3.7 GW). The 20 campuses plan 15.5 GW
+  for 2027-2028 and 11.1 GW is expected (before 17.4 and 12.7 GW).
+- Credit (WS17, `site_ledger` case only). Share of the cash cost of idle
+  power: IG four 38.2% (before 37.5%), Oracle 21.3% (21.6%), neoclouds
+  23.3% (23.6%). Oracle, runs in which idle-power charges exceed 10% of
+  operating cash flow: 5% / 20% / 29% in 2028 / 2029 / 2030 (before 5% / 21%
+  / 30%). The base case and the lab-chain case did not change.
+- Labor (WS9, state table only): Wisconsin 10% / 17% of the state's
+  electricians in 2027 / 2028 (before 20% / 22%); Ohio 8% / 1%.
+- Checks. `supply/ai_share/out/ai_share_balance.json` changed only in
+  `epoch_floor`, and `supply/labor/out/labor_balance.json` only in
+  `hot_spots`. The blocks that the gap model reads are identical. Thus the
+  gap model needs no new run.
+
+Reading [I]. (1) The named-site share of the 2027 number went up by two
+points because one campus was counted again. It is still about half.
+(2) One download moved one campus by 0.7 GW in a year. A site tracker is
+evidence with its own error; it is not a census. (3) The Fairwater delay is
+a grid delay at a hyperscaler's own site. It moves about 1 GW of OpenAI's
+2028 chips to other halls, and it lowers a little the chance that Oracle's
+Stargate halls stand idle.
+
+Doc check in the same run (no model change). We compared the credit section
+and the 2029-2030 case table in the doc's supply tab with the outputs. Three
+tables and one chart still showed model v4.10 for 2029-2030: the tenant
+table, the rule table and the cancellations table of WS17, the chart
+`idle-cost-by-carrier`, and the WS21 case table. They now show v4.11. For
+example, Oracle's cash for empty halls in 2030 is $2.8B at P50 (P90 $11.8B),
+not $2.9B ($12.0B), and the base 2030 gap is -12.9 GW, not -14.3 GW. The
+text of those sections already gave the v4.11 values. Also,
+`supply/chains/build_chains.py` and `supply/credit/build_credit.py` wrote an
+old gap-model version into their outputs ("v4.8" and "v4.9"). The labels are
+now neutral. Both scripts ran again: only those two labels changed in the
+outputs.
 
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 

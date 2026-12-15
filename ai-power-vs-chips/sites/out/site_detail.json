@@ -1,22 +1,6 @@
 {
  "sites": [
   {
-   "name": "Microsoft Fairwater Wisconsin",
-   "state": "WI",
-   "iso": "MISO",
-   "group": "Microsoft",
-   "owner": "Microsoft",
-   "users": "OpenAI, Microsoft",
-   "energy": "WE Energies",
-   "e26": 442.0,
-   "e27": 885.0,
-   "e28": 2715.0,
-   "chips": "B200 353k",
-   "pkgs_k": 353,
-   "covered_mw": 804,
-   "unmatched_mw": 1911
-  },
-  {
    "name": "OpenAI Stargate New Mexico",
    "state": "?",
    "iso": "WECC (off-grid)",
@@ -81,6 +65,22 @@
    "unmatched_mw": 1960
   },
   {
+   "name": "Meta Prometheus",
+   "state": "OH",
+   "iso": "PJM",
+   "group": "Meta",
+   "owner": "Meta",
+   "users": "Meta",
+   "energy": "Williams,American Electric Power",
+   "e26": 1083.0,
+   "e27": 1848.0,
+   "e28": 1848.0,
+   "chips": "B200 84k; B300 370k; R200 122k",
+   "pkgs_k": 576,
+   "covered_mw": 1709,
+   "unmatched_mw": 139
+  },
+  {
    "name": "QTS Cedar Rapids",
    "state": "IA",
    "iso": "MISO",
@@ -127,22 +127,6 @@
    "pkgs_k": 0,
    "covered_mw": 0,
    "unmatched_mw": 1383
-  },
-  {
-   "name": "Meta Prometheus",
-   "state": "OH",
-   "iso": "PJM",
-   "group": "Meta",
-   "owner": "Meta",
-   "users": "Meta",
-   "energy": "Williams,American Electric Power",
-   "e26": 878.0,
-   "e27": 1128.0,
-   "e28": 1328.0,
-   "chips": "B300 363k",
-   "pkgs_k": 363,
-   "covered_mw": 964,
-   "unmatched_mw": 364
   },
   {
    "name": "OpenAI Stargate Wisconsin",
@@ -255,6 +239,22 @@
    "pkgs_k": 0,
    "covered_mw": 0,
    "unmatched_mw": 941
+  },
+  {
+   "name": "Microsoft Fairwater Wisconsin",
+   "state": "WI",
+   "iso": "MISO",
+   "group": "Microsoft",
+   "owner": "Microsoft",
+   "users": "OpenAI, Microsoft",
+   "energy": "WE Energies",
+   "e26": 442.0,
+   "e27": 442.0,
+   "e28": 885.0,
+   "chips": "B200 176k; R200 106k",
+   "pkgs_k": 282,
+   "covered_mw": 865,
+   "unmatched_mw": 20
   },
   {
    "name": "Microsoft Fairwater Atlanta",
@@ -1266,15 +1266,6 @@
   }
  ],
  "region": {
-  "MISO": {
-   "e26": 4210.0,
-   "add27": 2693.0,
-   "add28": 8095.0,
-   "e28": 14998.0,
-   "covered": 7814.506076500002,
-   "unmatched": 7183.493923499998,
-   "add28_openai": 2683.0
-  },
   "WECC (off-grid)": {
    "e26": 0.0,
    "add27": 0.0,
@@ -1293,6 +1284,15 @@
    "unmatched": 572.59456,
    "add28_openai": 0.0
   },
+  "MISO": {
+   "e26": 4210.0,
+   "add27": 2250.0,
+   "add28": 6708.0,
+   "e28": 13168.0,
+   "covered": 7874.829176500001,
+   "unmatched": 5293.170823499999,
+   "add28_openai": 2683.0
+  },
   "Texas off-grid": {
    "e26": 240.0,
    "add27": 1882.0,
@@ -1303,12 +1303,12 @@
    "add28_openai": 1372.0
   },
   "PJM": {
-   "e26": 3875.0,
-   "add27": 1848.0,
-   "add28": 1333.0,
-   "e28": 7056.0,
-   "covered": 3500.8200340000003,
-   "unmatched": 3555.179966,
+   "e26": 4080.0,
+   "add27": 2363.0,
+   "add28": 1133.0,
+   "e28": 7576.0,
+   "covered": 4245.870074,
+   "unmatched": 3330.129926,
    "add28_openai": 0.0
   },
   "ERCOT": {
@@ -1347,14 +1347,6 @@
   }
  },
  "group": {
-  "Microsoft": {
-   "e26": 1736.0,
-   "add27": 1384.0,
-   "add28": 1830.0,
-   "e28": 4950.0,
-   "covered": 1836.32872,
-   "unmatched": 3113.6712800000005
-  },
   "OpenAI and its cloud partners": {
    "e26": 2406.0,
    "add27": 1612.0,
@@ -1380,12 +1372,12 @@
    "unmatched": 1824.0138299999999
   },
   "Meta": {
-   "e26": 4225.0,
-   "add27": 1900.0,
-   "add28": 2184.0,
-   "e28": 8309.0,
-   "covered": 7261.1863,
-   "unmatched": 1047.8137
+   "e26": 4430.0,
+   "add27": 2415.0,
+   "add28": 1984.0,
+   "e28": 8829.0,
+   "covered": 8006.23634,
+   "unmatched": 822.7636600000001
   },
   "Google": {
    "e26": 4223.0,
@@ -1394,6 +1386,14 @@
    "e28": 7328.0,
    "covered": 4078.684542499999,
    "unmatched": 3249.315457500001
+  },
+  "Microsoft": {
+   "e26": 1736.0,
+   "add27": 941.0,
+   "add28": 443.0,
+   "e28": 3120.0,
+   "covered": 1896.65182,
+   "unmatched": 1223.34818
   },
   "Other": {
    "e26": 1155.0,

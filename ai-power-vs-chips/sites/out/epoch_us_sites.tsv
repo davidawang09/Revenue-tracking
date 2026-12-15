@@ -1,13 +1,12 @@
 name	owner	users	state	chips	cur_mw	mw_e26	mw_e27	mw_e28	mw_e30	cur_h100e	h_e27	h_e28	last_date	last_mw	energy	project
-Microsoft Fairwater Wisconsin	Microsoft	OpenAI, Microsoft	WI	B200	369	442	885	2715	2715	445680	889338	4527539	2028-05-13	2715	WE Energies	Microsoft AI WAN #confident
 OpenAI Stargate New Mexico	Oracle	OpenAI	?		0	0	0	2450	2450	0	0	5103588	2028-12-31	2450	Bloom Energy	Stargate #confident
 Colossus 2	SpaceXAI	Anthropic, Cursor, SpaceXAI, Reflection	TN	B200,B300	1246	1680	2395	2395	2395	1475493	2122284	2122284	2027-03-05	2395		
 Anthropic-Amazon New Carlisle	Amazon	Anthropic	IN	Trainium2	1037	1244	1244	2310	2310	818428	818428	1746038	2028-03-17	2310		Project Rainier #confident
 OpenAI Stargate Shackelford	Oracle	OpenAI	TX		0	0	588	1960	1960	0	1066195	4562911	2028-11-11	1960		Stargate #confident
+Meta Prometheus	Meta	Meta	OH	B200,B300	833	1083	1848	1848	1848	962035	2227662	2227662	2028-07-01	1848	Williams,American Electric Power	Prometheus #confident
 QTS Cedar Rapids	Meta	Meta	IA		0	627	1587	1587	1587	0	2250549	2250549	2027-11-15	1587	Alliant Energy	
 Meta Hyperion	Meta	Meta	LA		0	0	0	1508	2786	0	0	2835796	2029-12-31	2786	Entergy	Hyperion #confident
 OpenAI Stargate Michigan	Oracle	OpenAI	?		0	0	0	1383	1383	0	0	2880243	2028-12-31	1383		Stargate #confident
-Meta Prometheus	Meta	Meta	OH	B300	676	878	1128	1328	1328	770146	988985	1164337	2028-07-01	1328	Williams,American Electric Power	Prometheus #confident
 OpenAI Stargate Wisconsin	Oracle	OpenAI	?		0	0	0	1300	1300	0	0	2627590	2028-12-31	1300		Stargate #confident
 Goodnight	Google	Google DeepMind	TX		0	0	1294	1294	1294	0	2278929	2278929	2027-10-01	1294	Serena	
 OpenAI Stargate Milam	Softbank	OpenAI	?		0	0	0	1200	1200	0	0	2496210	2028-12-31	1200		Stargate #confident
@@ -15,6 +14,7 @@ OpenAI Stargate Abilene	Oracle	OpenAI	TX	B200,B300	824	1154	1154	1154	1154	10186
 Google Fort Wayne	Google	Google DeepMind	IN		173	207	621	1035	1035	383022	1399697	2940879	2028-06-23	1035		
 Amazon Ridgeland	Amazon	Anthropic	?	Trainium2	228	273	341	1008	1008	171299	214250	788277	2028-09-29	1008	Entergy	Project Rainier #speculative
 Crusoe Abilene Expansion	Microsoft	Microsoft	TX		0	0	941	941	941	0	1707933	1707933	2027-11-11	941		
+Microsoft Fairwater Wisconsin	Microsoft	OpenAI, Microsoft	WI	B200	369	442	442	885	2816	445680	445680	1379485	2030-03-30	2816	WE Energies	Microsoft AI WAN #confident
 Microsoft Fairwater Atlanta	Microsoft	OpenAI, Microsoft	GA	B200	636	859	859	859	859	768769	768769	768769	2026-06-14	859	Georgia Power	Microsoft AI WAN #confident
 Amazon Madison Mega Site	Amazon	Anthropic	?	Trainium2	284	341	478	819	819	214348	300087	514436	2028-03-15	819		Project Rainier #speculative
 Coreweave Helios	CoreWeave	OpenAI	TX	B200	132	200	200	600	800	159552	159552	478655	2029-01-01	800		

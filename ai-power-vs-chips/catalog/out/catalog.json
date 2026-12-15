@@ -22,7 +22,7 @@
    "host": "epoch.ai",
    "access": "open",
    "check": "epoch_sites",
-   "as_of": "2026-12-09",
+   "as_of": "2026-12-15",
    "label": "F",
    "feeds": "regional ledger (gov/gov_ledger.py); WS18 lab chains; WS15 site checks; named-site ledger (sites/site_ledger.py)",
    "files": [
@@ -84,7 +84,7 @@
     }
    ],
    "n_files": 14,
-   "bytes": 183803,
+   "bytes": 185860,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -101,7 +101,7 @@
    "title": "Evidence for the 2027 power number: air permits, utility documents, other named sites",
    "side": "power",
    "link": "sites, grid, on-site power",
-   "record": "air permit or siting approval (18 on-site plants) + permit class (25 rows of the WS7 project list) + utility or grid-operator document (9 PJM filings, ERCOT, 4 other regions) + named site from another source",
+   "record": "air permit or siting approval (20 on-site plants) + permit class (25 rows of the WS7 project list) + utility or grid-operator document (9 PJM filings, ERCOT, 4 other regions) + named site from another source",
    "count": [
     "sites/inputs/onsite_permits.json::permits",
     "sites/inputs/onsite_permits.json::rows",
@@ -115,7 +115,7 @@
    "source_type": "regulator documents, utility filings, grid-operator reports, press",
    "host": "www.pjm.com; www.ercot.com; search snippets",
    "access": "session",
-   "as_of": "2026-12-14",
+   "as_of": "2026-12-15",
    "label": "F / F2 / Fs / E",
    "feeds": "named-site ledger (sites/site_ledger.py): evidence grades of the model's 2027 power switched on",
    "files": [
@@ -133,10 +133,10 @@
     }
    ],
    "n_files": 3,
-   "bytes": 39232,
+   "bytes": 41528,
    "record_counts": {
-    "sites/inputs/onsite_permits.json::permits": 18,
-    "sites/inputs/onsite_permits.json::rows": 662,
+    "sites/inputs/onsite_permits.json::permits": 20,
+    "sites/inputs/onsite_permits.json::rows": 705,
     "sites/inputs/utility_evidence.json::cross_checks": 3,
     "sites/inputs/extra_sites.json::sites": 2
    },
@@ -363,7 +363,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 20930,
+   "bytes": 20929,
    "record_counts": {
     "gov/inputs/manual_facts.json::ERCOT": 11,
     "gov/out/gov_ledger.json::regions": 7
@@ -779,7 +779,7 @@
    "record_counts": {
     "supply/money/inputs/money_inputs.json::buyers": 11
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-14",
    "access_check": null
   },
   {
@@ -1013,7 +1013,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 44915,
+   "bytes": 44912,
    "record_counts": {
     "supply/labor/inputs/state_customers.json::states": 51,
     "supply/labor/inputs/labor_inputs.json::site_evidence": 6
@@ -1219,7 +1219,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 39872,
+   "bytes": 39873,
    "record_counts": {
     "supply/ai_share/inputs/ai_share_inputs.json::sources": 21
    },
@@ -1268,7 +1268,7 @@
     "supply/facility_power/inputs/facility_power_inputs.json::products": 20,
     "supply/facility_power/inputs/facility_power_inputs.json::site_checks": 4
    },
-   "last_commit": "2026-12-12",
+   "last_commit": "2026-12-14",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -1354,7 +1354,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 150171,
+   "bytes": 150345,
    "record_counts": {
     "supply/credit/inputs/credit_inputs.json::exposures": 12,
     "supply/credit/inputs/credit_inputs.json::groups": 5,
@@ -1399,7 +1399,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 122729,
+   "bytes": 123677,
    "record_counts": {
     "supply/chains/inputs/chains_inputs.json::sites": 20,
     "supply/chains/inputs/chains_inputs.json::sources": 36
@@ -1550,7 +1550,7 @@
     "catalog/out/audit_2027_2028.json::tornado": 70,
     "catalog/out/audit_2027_2028.json::rent_2027_2028.links": 15
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-14",
    "access_check": null
   },
   {

@@ -356,7 +356,7 @@
   "_note": "Named campuses only (Epoch site list, power-on adds by year; 2029 = half of 2028-2030 adds), at median parameters. State electricians = OEWS May 2025 (749,545) x the state's share of US residential electricity customers (EIA-861M) [E]; check: Texas 66.7k vs 71k reported. Named sites cover only part of the national build, so state shares are lower bounds.",
   "named_site_share_of_model_power_on": {
    "2027": 0.33,
-   "2028": 0.38
+   "2028": 0.34
   },
   "texas_check": {
    "est": 66710,
@@ -373,17 +373,6 @@
     "state_electricians_est": 4790,
     "share_2027_pct": 41.9,
     "share_2028_pct": 57.5
-   },
-   {
-    "state": "WI",
-    "sites": 2,
-    "adds_mw_2027": 443,
-    "adds_mw_2028": 3130,
-    "named_site_fte_2027": 2930,
-    "named_site_fte_2028": 3347,
-    "state_electricians_est": 14938,
-    "share_2027_pct": 19.6,
-    "share_2028_pct": 22.4
    },
    {
     "state": "ND",
@@ -419,6 +408,17 @@
     "share_2028_pct": 18.6
    },
    {
+    "state": "WI",
+    "sites": 2,
+    "adds_mw_2027": 0,
+    "adds_mw_2028": 1743,
+    "named_site_fte_2027": 1447,
+    "named_site_fte_2028": 2585,
+    "state_electricians_est": 14938,
+    "share_2027_pct": 9.7,
+    "share_2028_pct": 17.3
+   },
+   {
     "state": "MS",
     "sites": 2,
     "adds_mw_2027": 205,
@@ -452,6 +452,17 @@
     "share_2028_pct": 4.9
    },
    {
+    "state": "OH",
+    "sites": 7,
+    "adds_mw_2027": 1535,
+    "adds_mw_2028": 350,
+    "named_site_fte_2027": 1982,
+    "named_site_fte_2028": 374,
+    "state_electricians_est": 26451,
+    "share_2027_pct": 7.5,
+    "share_2028_pct": 1.4
+   },
+   {
     "state": "NE",
     "sites": 4,
     "adds_mw_2027": 169,
@@ -472,17 +483,6 @@
     "state_electricians_est": 23513,
     "share_2027_pct": 4.6,
     "share_2028_pct": 6.3
-   },
-   {
-    "state": "OH",
-    "sites": 7,
-    "adds_mw_2027": 1020,
-    "adds_mw_2028": 550,
-    "named_site_fte_2027": 1564,
-    "named_site_fte_2028": 588,
-    "state_electricians_est": 26451,
-    "share_2027_pct": 5.9,
-    "share_2028_pct": 2.2
    },
    {
     "state": "TN",

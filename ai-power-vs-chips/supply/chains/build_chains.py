@@ -12,7 +12,7 @@ Method (per Monte Carlo draw, US facility GW at design peak, cumulative addition
  1) Chips for chain c: sum over buyers b of GW[b, y] x US weight[b, y] x share[b -> c].
     GW[b, y] = WS4c median x (capex draw / median of the WS4c capex triangle) x (median price / price draw).
     Capex draws load on a money factor and, for lab-linked buyers, a lab factor (as in WS17). Buyer US GW are
-    scaled each draw so their sum is the gap model's US chips (v4.8), so chains split the model's chips.
+    scaled each draw so their sum is the gap model's US chips (current results file), so chains split the model's chips.
  2) Dedicated power for chain c: phases of named campuses x the chain's share of the campus. A phase counts in
     year Y if planned date + slip falls in (Y, Y+1]. Slips are lognormal (median, P90) with a common factor, a host
     factor and, on OpenAI-chain sites, the lab money factor. Some sites may be cancelled or never signed.
@@ -481,7 +481,7 @@ for Y in YRS:
 out = {
     "basis": {"draws": N, "seed": int(I["seed"]), "unit": "US facility GW at design peak, cumulative from end-2026",
               "inputs": "supply/chains/inputs/chains_inputs.json", "money": "supply/money (WS4c)", "us_share": "supply/us_share (WS12)",
-              "gap_model": "model/results/gap_results_v4.json (v4.8)", "credit": "supply/credit/inputs/credit_inputs.json (WS17 charges)",
+              "gap_model": "model/results/gap_results_v4.json (current results; the file carries no version field)", "credit": "supply/credit/inputs/credit_inputs.json (WS17 charges)",
               "steps": ["host fill", "second fillers", "bring-your-own-chips", "re-let to homeless lab chips", "cap at model idle"]},
     "end_2027": BASE[2027], "end_2028": BASE[2028],
     "chips_2027_2028_by_buyer_mean_gw": chips_by_buyer,

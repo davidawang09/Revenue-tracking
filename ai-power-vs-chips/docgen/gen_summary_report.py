@@ -19,7 +19,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-AS_OF = "14 December 2026"
+AS_OF = "15 December 2026"
 DOC = "https://claude.ai/artifact/R99aBXCYACC5Cx6ohLAihD"
 
 
@@ -1055,7 +1055,7 @@ def sec_credit():
 <p class="note aft">Reading {lb('I')}: for Oracle the trigger is two events together: the Stargate sites deliver on time and OpenAI is short of money. Oracle’s five Stargate campuses plan 7.1 GW; 3.4 GW is expected by end-2028 {lb('E')}.</p>
 <h3>The lab chains: power signed against chips funded</h3>
 {t4}
-<p class="note aft">20 campuses; 17.4 GW planned for 2027{NDASH}2028 and 12.7 GW expected in service by end-2028 {lb('E')}. The labs hold more chips than dedicated power, so their own halls fill first. Idle power sits in the general pool, with the landlords and tenants that built for demand that has no chips.</p>
+<p class="note aft">{len(CH['sites'])} campuses; {hu(sum(s['plan_add_2027_gw'] + s['plan_add_2028_gw'] for s in CH['sites']), 1)} GW planned for 2027{NDASH}2028 and {hu(sum(s['exp_add_2027_gw'] + s['exp_add_2028_gw'] for s in CH['sites']), 1)} GW expected in service by end-2028 {lb('E')}. The labs hold more chips than dedicated power, so their own halls fill first. Idle power sits in the general pool, with the landlords and tenants that built for demand that has no chips.</p>
 <h3>Who owes what</h3>
 {ob}
 <h3>Exposures on the record</h3>
@@ -1269,7 +1269,7 @@ def sec_conv():
 <h2 id="conv">Appendix. Conversion factors</h2>
 <p class="note pre">Use these to turn GW into revenue, capex and debt. They are our estimates unless a source is named.</p>
 {t}
-<p class="foot">Generated on {AS_OF} from model outputs dated 13 December 2026 (gap model v4.11; rent, memory and credit models; the 2027{NDASH}2028 audit). Numbers are rounded half-up. This is research for the reader’s own investment process. It has no valuation, no price targets and no recommendation to buy or sell a security.</p>
+<p class="foot">Generated on {AS_OF} from model outputs of 13 December 2026 (gap model v4.11; rent and memory models; the 2027{NDASH}2028 audit) and of 15 December (site ledger, lab chains, credit). Numbers are rounded half-up. This is research for the reader’s own investment process. It has no valuation, no price targets and no recommendation to buy or sell a security.</p>
 </section>"""
 
 
