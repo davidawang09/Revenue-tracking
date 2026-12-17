@@ -1,0 +1,1942 @@
+{
+ "_about": "Reconciliation with outside reports (2026-12-16). Each outside figure is kept as published, with its source, and is put on our basis with a stated factor. recon/build_recon.py reads this file and the model outputs and writes recon/out/recon.json and recon/out/scorecard.md. Labels: [F] a page or data file we read; [F, secondary] a search summary of a named report (we could not read the report); quality A = primary document read, B = a named report through a summary, C = basis unclear or derived by us.",
+ "as_of": "2026-12-16",
+ "our_basis": "New US facility GW for each calendar year at design peak (IT plus cooling and losses). Chips at 1.9 x chip TDP. IT x 1.2 = facility.",
+ "conversions": {
+  "it_to_facility": 1.2,
+  "peak_load_to_facility": 0.85,
+  "lbnl": {
+   "ai_server_twh_2030": 357.0,
+   "total_twh_2030": 649.0,
+   "range_twh_2030": [
+    521.0,
+    843.0
+   ],
+   "idle_fraction": 0.2,
+   "utilization_training": 0.8,
+   "utilization_inference": 0.2,
+   "training_share_of_ai_power_2030": 0.2,
+   "high_inference": {
+    "idle_fraction": 0.3,
+    "utilization_inference": 0.3,
+    "total_twh_2030": 782.0
+   },
+   "pue_ai_2030": 1.136,
+   "interconnection_utilization": 0.5,
+   "capacity_gw_2030": 148.0,
+   "capacity_growth_gw_per_year_2024_2030": 17.4,
+   "servers_to_it": 1.05,
+   "servers_to_it_note": "[E] network and storage outside the servers add about 5% to the server power",
+   "operational_power_fraction": 1.0,
+   "operational_power_fraction_note": "[E] LBNL does not give this number in the text; 1.0 makes our conversion an upper bound on the energy",
+   "source": "lbnl_2025_update"
+  },
+  "doc_load_factor": 0.7
+ },
+ "capex_base_rate": {
+  "actual_over_year_ahead_consensus": {
+   "2024": 1.25,
+   "2025": 1.25,
+   "2026": 1.39
+  },
+  "basis": "Goldman Sachs (December 2025): consensus implied about 20% growth at the start of 2024 and of 2025 and the actual was above 50% (1.5 / 1.2 = 1.25). 2026: $527B consensus in December 2025 against about $730B of guidance from four companies (the consensus group may be wider, so 1.39 is a floor).",
+  "source": "gs_capex_2025_12",
+  "label": "[F, secondary] for the inputs; [E] for the ratios"
+ },
+ "weights": {
+  "inside_view": {
+   "power": {
+    "ours": 0.7,
+    "gov_pace": 0.3
+   },
+   "chips": {
+    "ours": 1.0
+   },
+   "why": "The doc's weights before this reconciliation: 70% our base, 30% power at the government pace; our chips only."
+  },
+  "reconciled": {
+   "power": {
+    "sa_like": 0.05,
+    "ours": 0.35,
+    "gov_pace": 0.25,
+    "pace_25gw": 0.25,
+    "pace_17gw": 0.1
+   },
+   "chips": {
+    "low": 0.1,
+    "ours": 0.45,
+    "money_x1_3": 0.25,
+    "at_capacity": 0.2
+   },
+   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis is the one view above ours. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large."
+  },
+  "outside_view": {
+   "power": {
+    "sa_like": 0.1,
+    "gov_pace": 0.3,
+    "pace_25gw": 0.4,
+    "pace_17gw": 0.2
+   },
+   "chips": {
+    "low": 0.1,
+    "ours": 0.2,
+    "money_x1_3": 0.35,
+    "at_capacity": 0.35
+   },
+   "why": "A stress test: our own power path gets no weight and our chip path gets 20%."
+  }
+ },
+ "worlds": {
+  "power": {
+   "sa_like": "SemiAnalysis-like: the grid and on-site paths of the model's sa_like_power case (about 300 GW in five years).",
+   "ours": "Our base: 14.7 / 28.8 / 39.8 / 43.4 / 45.4 GW (172 GW in five years).",
+   "gov_pace": "The government pace: grid hookups 15-30% lower (EIA meters and STEO); on-site power as in our base (159 GW). Morgan Stanley's 73 GW of supply in 2026-2028 is close to this path (75.6 GW).",
+   "pace_25gw": "About 25 GW a year in 2027-2030 (23.3 / 25.5 / 27.6 / 29.1): Goldman Sachs's path read as IT load, S&P's grid path with little on-site power, Gerstner's 2027 figure, McKinsey's 2030 demand (120 GW).",
+   "pace_17gw": "About 17 GW a year in 2027-2030: BNEF, LBNL's 17.4 GW a year, RAND's 77 GW of new firm power, Goldman Sachs's path at face value (19-24 GW) (82 GW)."
+  },
+  "chips": {
+   "low": "Memory takes more of the buyers' money and substrates are 20% short in 2027 (the model's low_2027 case).",
+   "ours": "Our base: money caps chips (41.1 GW in 2027, 45.9 GW in 2028, global).",
+   "money_x1_3": "Buyers spend 30% more than our draw in 2027 and 2028, as when capex beat the year-ahead consensus in 2024-2026 (43.1 / 55.7 GW).",
+   "at_capacity": "Buyers take all that the supply chain can make: the sell-side supply models (43.5 / 59.1 GW)."
+  }
+ },
+ "backtest": [
+  {
+   "id": "bt_2025_adds",
+   "item": "2025: US data-center power added",
+   "ours": "12.4 GW (the model's 2025 base)",
+   "outside": "+12.9 GW of grid power (S&P / 451 Research: 64.4 GW, +25%)",
+   "source": "sp_451",
+   "ours_value": 12.4,
+   "outside_value": 12.9,
+   "result": "Pass: we are 4% lower.",
+   "independent": true
+  },
+  {
+   "id": "bt_2026_nvidia",
+   "item": "2026: Nvidia data-center revenue implied by our chip count and prices",
+   "ours": "$359B",
+   "outside": "About $370B (three reported quarters plus the guide)",
+   "source": "nvidia_q3_fy27",
+   "ours_value": 359.0,
+   "outside_value": 370.0,
+   "result": "Pass: we are 3% lower.",
+   "independent": true
+  },
+  {
+   "id": "bt_2026_onsite",
+   "item": "2026: on-site power added (nameplate)",
+   "ours": "3.75 GW (2.8-5.0)",
+   "outside": "2.9-3.9 GW added to about October (Cleanview: 4.9 GW operating)",
+   "source": "cleanview_2026",
+   "ours_value": 3.75,
+   "outside_value": 3.4,
+   "result": "Pass: inside the range.",
+   "independent": true
+  },
+  {
+   "id": "bt_2026_meters",
+   "item": "2026: metered commercial load growth against our additions",
+   "ours": "13.6 GW a year added on average in 2025-2026 (12.4 and 14.7)",
+   "outside": "+7.0 GW of average load (EIA-861M, year to September 2026)",
+   "source": "eia_861m",
+   "ours_value": 13.55,
+   "outside_value": 6.955,
+   "result": "Pass at LBNL's 50% use of capacity (implied use: 51%). Fail at the doc's 70% (we would be 36% too high).",
+   "independent": true
+  },
+  {
+   "id": "bt_2026_lbnl_meters",
+   "item": "2026: LBNL's growth against the meters",
+   "ours": "Our on-site load of 2.7 GW is not in EIA sales (about 12 TWh at 50% use)",
+   "outside": "LBNL +68 TWh; EIA STEO commercial sales +58.5 TWh",
+   "source": "eia_steo_2026_12",
+   "ours_value": null,
+   "outside_value": null,
+   "result": "Consistent: LBNL less on-site supply is about 56 TWh, against 58.5 TWh metered.",
+   "independent": true
+  },
+  {
+   "id": "bt_2026_market",
+   "item": "2026: which side is short",
+   "ours": "Power is the limit in 94% of runs",
+   "outside": "Vacancy 1-2%; all four large buyers short of capacity; Nvidia beat its guide",
+   "source": "hyperscaler_calls_q3_2026",
+   "ours_value": null,
+   "outside_value": null,
+   "result": "Pass (direction).",
+   "independent": true
+  },
+  {
+   "id": "bt_2026_capex",
+   "item": "2026: capex of the four large buyers",
+   "ours": "$734B (mode)",
+   "outside": "About $730B of guidance",
+   "source": "jpm_2027_outlook",
+   "ours_value": 734.0,
+   "outside_value": 730.0,
+   "result": "Not a test: our input is the guidance.",
+   "independent": false
+  },
+  {
+   "id": "bt_2026_census",
+   "item": "2026: data-center construction spending (leads power-on by 12-18 months)",
+   "ours": "2027 additions +96% on 2026",
+   "outside": "Census: $74.5B annual rate in 2026 against $49.7B in 2025 = +50%",
+   "source": "census_c30",
+   "ours_value": 1.96,
+   "outside_value": 1.5,
+   "result": "Caution: spending growth supports about 22 GW in 2027, not 28.8 GW. Census counts structures only, so this is a weak test.",
+   "independent": true
+  }
+ ],
+ "not_checked": [
+  "We could not read the primary notes of Morgan Stanley, Goldman Sachs, Nomura, Bernstein, JPMorgan, S&P / 451 Research, BloombergNEF (paid parts), Wood Mackenzie, RAND, EPRI and McKinsey. Their numbers come from search summaries and press reports [F, secondary].",
+  "Goldman Sachs's unit (IT load or facility power) is not stated in the summaries. We show both readings.",
+  "Morgan Stanley's conversion from chips to GW of US need is not in the summaries.",
+  "Nomura's 'computing power capacity' is 1.5 times our count in 2026. We use its own ratio of data-center additions to chip capacity (0.534) to compare.",
+  "LBNL does not print its operational power fraction or its unit power by year. Our conversion of its energy to capacity uses 1.0 and is an upper bound on energy.",
+  "No rating-agency report on overbuilding was found in two search batches.",
+  "TSMC's N2 and N3 capacity was not re-researched in this round."
+ ],
+ "sources": [
+  {
+   "id": "lbnl_2025_update",
+   "publisher": "Lawrence Berkeley National Laboratory, for the US Department of Energy",
+   "title": "United States Data Center Energy Usage Report: 2025 Update (LBNL-2001758)",
+   "date": "2026-06",
+   "type": "government",
+   "access": "page read (PDF, 36 pages)",
+   "label": "[F]",
+   "url": "https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update"
+  },
+  {
+   "id": "nerc_sra_2026",
+   "publisher": "NERC",
+   "title": "2026 Summer Reliability Assessment",
+   "date": "2026-05",
+   "type": "grid regulator",
+   "access": "page read (PDF)",
+   "label": "[F]",
+   "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_sra_2026.pdf"
+  },
+  {
+   "id": "nerc_ltra_2025",
+   "publisher": "NERC",
+   "title": "2025 Long-Term Reliability Assessment (published January 2026)",
+   "date": "2026-01",
+   "type": "grid regulator",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.powermag.com/nerc-warns-long-term-grid-reliability-risks-mounting-from-surging-demand-lagging-resources/"
+  },
+  {
+   "id": "ud_nerc_2026_05",
+   "publisher": "Utility Dive",
+   "title": "Data center interconnection delays complicate demand forecasting: NERC",
+   "date": "2026-05-20",
+   "type": "trade press",
+   "access": "page read",
+   "label": "[F]",
+   "url": "https://www.utilitydive.com/news/data-center-interconnection-delays-complicate-demand-forecasting-nerc/820695/"
+  },
+  {
+   "id": "grid_strategies_2025_11",
+   "publisher": "Grid Strategies, reported by Utility Dive",
+   "title": "National load growth report 2025; 'unrealistically high load factors'",
+   "date": "2025-11-19",
+   "type": "consultant",
+   "access": "page read",
+   "label": "[F]",
+   "url": "https://www.utilitydive.com/news/some-load-forecasts-using-unrealistically-high-load-factors-grid-strateg/805927/"
+  },
+  {
+   "id": "sp_451",
+   "publisher": "S&P Global Market Intelligence / 451 Research",
+   "title": "US datacenters and energy: monitor (April 2026) and 2026 outlook (December 2025)",
+   "date": "2026-04",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/5/surging-us-data-center-power-demand-tests-sustainability-targets-101100707"
+  },
+  {
+   "id": "bnef",
+   "publisher": "BloombergNEF",
+   "title": "Power for AI: Easier Said Than Built (April 2025); outlooks of December 2025 and July 2026",
+   "date": "2026-07",
+   "type": "industry research",
+   "access": "page read (free summaries) and search summary",
+   "label": "[F] and [F, secondary]",
+   "url": "https://about.bnef.com/insights/commodities/power-for-ai-easier-said-than-built/"
+  },
+  {
+   "id": "bnef_2026_07",
+   "publisher": "BloombergNEF, reported by Latitude Media",
+   "title": "BNEF nearly doubled its forecast for US data center power demand",
+   "date": "2026-07-21",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.latitudemedia.com/news/bnef-nearly-doubled-its-forecast-for-us-data-center-power-demand/"
+  },
+  {
+   "id": "epri_2026",
+   "publisher": "EPRI",
+   "title": "Powering Intelligence 2026: Updated Scenarios of U.S. Data Center Electricity Use",
+   "date": "2026-02",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.epri.com/research/products/000000003002034697"
+  },
+  {
+   "id": "iea_2025",
+   "publisher": "IEA",
+   "title": "Energy and AI (April 2025); Key Questions on Energy and AI (2026)",
+   "date": "2026",
+   "type": "government",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://iea.blob.core.windows.net/assets/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf"
+  },
+  {
+   "id": "eia_steo_2026_12",
+   "publisher": "US EIA",
+   "title": "Short-Term Energy Outlook, December 2026",
+   "date": "2026-12-08",
+   "type": "government",
+   "access": "data file read (gov/out/steo_sales.json)",
+   "label": "[F]",
+   "url": "https://www.eia.gov/outlooks/steo/"
+  },
+  {
+   "id": "eia_861m",
+   "publisher": "US EIA",
+   "title": "Form EIA-861M, monthly sales by sector and state (to September 2026)",
+   "date": "2026-11",
+   "type": "government",
+   "access": "data file read (gov/out/eia861m_states.json)",
+   "label": "[F]",
+   "url": "https://www.eia.gov/electricity/data/eia861m/"
+  },
+  {
+   "id": "census_c30",
+   "publisher": "US Census Bureau",
+   "title": "Value of Construction Put in Place, data centers (to October 2026)",
+   "date": "2026-12",
+   "type": "government",
+   "access": "data file read (gov/out/census_dc.json)",
+   "label": "[F]",
+   "url": "https://www.census.gov/construction/c30/c30index.html"
+  },
+  {
+   "id": "gs_2026_11",
+   "publisher": "Goldman Sachs Research, reported by BigGo Finance",
+   "title": "2030 global data center capacity forecast lifted to 273 GW; $8.5 trillion over five years",
+   "date": "2026-11-02",
+   "type": "sell side",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://finance.biggo.com/news/3a010ad0-00d3-460d-ba62-c578492813ec"
+  },
+  {
+   "id": "gs_capex_2025_12",
+   "publisher": "Goldman Sachs Research",
+   "title": "Why AI Companies May Invest More than $500 Billion in 2026",
+   "date": "2025-12",
+   "type": "sell side",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.goldmansachs.com/insights/articles/why-ai-companies-may-invest-more-than-500-billion-in-2026"
+  },
+  {
+   "id": "ms_2026_11",
+   "publisher": "Morgan Stanley (S. Byrd), reported by FourWeekMBA and others",
+   "title": "Net US data center power gap of 43 GW through 2028",
+   "date": "2026-11",
+   "type": "sell side",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://fourweekmba.com/ai-morgan-stanleys-net-us-data-center-power-gap-hits-43-gw/"
+  },
+  {
+   "id": "ms_2026_09",
+   "publisher": "Morgan Stanley (S. Byrd), reported by BigGo Finance",
+   "title": "US data center power gap widens to 57 GW",
+   "date": "2026-09-21",
+   "type": "sell side",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://finance.biggo.com/news/36dd1aab-31d5-4e58-bd57-e73fe97d8194"
+  },
+  {
+   "id": "woodmac_2026",
+   "publisher": "Wood Mackenzie",
+   "title": "US data center pipeline reports, Q1-Q3 2026 (press releases)",
+   "date": "2026-10-28",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.woodmac.com/press-releases/us-data-centre-additions-return-to-growth-in-q2-2026-as-developers-push-construction-and-pipeline-continues-to-expand2/"
+  },
+  {
+   "id": "jll_2026_h1",
+   "publisher": "JLL",
+   "title": "North America Data Center Report, midyear 2026",
+   "date": "2026-08",
+   "type": "broker",
+   "access": "page read",
+   "label": "[F]",
+   "url": "https://www.jll.com/en-us/newsroom/data-center-demand-exceeds-expectations-in-h1-2026"
+  },
+  {
+   "id": "cbre_2026_h1",
+   "publisher": "CBRE",
+   "title": "North America Data Center Trends H1 2026",
+   "date": "2026-09",
+   "type": "broker",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.cbre.com/press-releases/north-american-data-center-demand-continues-to-outpace-supply-despite-record-construction"
+  },
+  {
+   "id": "cushman_2026_h1",
+   "publisher": "Cushman & Wakefield",
+   "title": "Americas Data Center Update, H1 2026",
+   "date": "2026-09",
+   "type": "broker",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.cushmanwakefield.com/en/insights/americas-data-center-update"
+  },
+  {
+   "id": "dchawk_2026_q3",
+   "publisher": "datacenterHawk",
+   "title": "3Q 2026 North America Data Center Market Report",
+   "date": "2026-10",
+   "type": "broker",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://datacenterhawk.com/cmsstatic/3q26-na-report.pdf"
+  },
+  {
+   "id": "aixenergy_2026",
+   "publisher": "AIxEnergy",
+   "title": "About three quarters of 1.06 TW of US data-center announcements and filings are duplicates",
+   "date": "2026",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://einpresswire.com/article/962571175/about-three-quarters-of-1-06-tw-in-u-s-data-center-announcements-and-filings-are-duplicates-aixenergy-finds"
+  },
+  {
+   "id": "sightline_2026",
+   "publisher": "Sightline Climate (now Currence), reported by trade press",
+   "title": "Data center outlook: delays and cancellations of 2026 and 2027 projects",
+   "date": "2026",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://shiporskip.io/news/us-data-center-delays-cancellations-power-shortage-ai-buildout-2026"
+  },
+  {
+   "id": "cleanview_2026",
+   "publisher": "Cleanview",
+   "title": "Bypassing the Grid: How Data Center Developers Are Building Their Own Power Plants",
+   "date": "2026-10",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://cleanview.co/reports/behind-the-meter-data-centers"
+  },
+  {
+   "id": "mckinsey_2026_07",
+   "publisher": "McKinsey",
+   "title": "Powering AI: how real is the risk of overbuilding?",
+   "date": "2026-07-31",
+   "type": "consultant",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.mckinsey.com/industries/electric-power-and-natural-gas/our-insights/powering-ai-how-real-is-the-risk-of-overbuilding"
+  },
+  {
+   "id": "rand_rra3845",
+   "publisher": "RAND",
+   "title": "Assessing the United States' Additional AI Power Capacity by 2030 (RR-A3845-1)",
+   "date": "2026",
+   "type": "think tank",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.rand.org/pubs/research_reports/RRA3845-1.html"
+  },
+  {
+   "id": "semianalysis_2026_12",
+   "publisher": "SemiAnalysis, newsletter and coverage by Data Center Frontier",
+   "title": "Datacenter model update; 'The 50-Gigawatt Test'",
+   "date": "2026-12",
+   "type": "industry research",
+   "access": "search summary (the doc holds the earlier pages read)",
+   "label": "[F, secondary]",
+   "url": "https://www.datacenterfrontier.com/hyperscale/article/55415349/the-50-gigawatt-test-semianalysis-sees-a-historic-data-center-surge-in-2027"
+  },
+  {
+   "id": "epoch_2026",
+   "publisher": "Epoch AI",
+   "title": "Data on AI data centers (frontier tracker)",
+   "date": "2026-10-12",
+   "type": "tracker",
+   "access": "page read earlier (the site ledger, sites/)",
+   "label": "[F]",
+   "url": "https://epoch.ai/data/ai-data-centers"
+  },
+  {
+   "id": "nomura_2026_12",
+   "publisher": "Nomura, reported by AGI Hunt and 456x Research",
+   "title": "AI chip supply in GW, 2026-2028; 'The 2028 cycle for AI chips'",
+   "date": "2026-12-01",
+   "type": "sell side",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://agihunt.info/en/p/1a276ced52c00594f63b2797711"
+  },
+  {
+   "id": "bernstein_2026_12",
+   "publisher": "Bernstein, reported by Moomoo and Longbridge",
+   "title": "Server power from AI accelerator shipments, 2026-2030",
+   "date": "2026-12",
+   "type": "sell side",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://longbridge.com/en/news/308826462"
+  },
+  {
+   "id": "generative_value_2026",
+   "publisher": "Generative Value",
+   "title": "What has to go right to justify the trillions being spent on AI capex?",
+   "date": "2026",
+   "type": "independent research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.generativevalue.com/p/what-has-to-go-right-to-justify-the"
+  },
+  {
+   "id": "nvidia_q3_fy27",
+   "publisher": "Nvidia",
+   "title": "Financial results for the third quarter of fiscal 2027",
+   "date": "2026-11-17",
+   "type": "company",
+   "access": "search summary (press release and 8-K summary)",
+   "label": "[F]",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+  },
+  {
+   "id": "broadcom_q4_fy26",
+   "publisher": "Broadcom",
+   "title": "Fourth quarter and fiscal year 2026 financial results",
+   "date": "2026-12-09",
+   "type": "company",
+   "access": "search summary (press release)",
+   "label": "[F]",
+   "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026"
+  },
+  {
+   "id": "jpm_2027_outlook",
+   "publisher": "JPMorgan, reported by Yahoo Finance and Investing.com",
+   "title": "Why JPMorgan says 2027 will be 'a big and strange year in AI capex'",
+   "date": "2026-12",
+   "type": "sell side",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://finance.yahoo.com/technology/ai/articles/why-jpmorgan-says-2027-big-195029907.html"
+  },
+  {
+   "id": "bi_funding_gap",
+   "publisher": "Bloomberg Intelligence, reported by FourWeekMBA",
+   "title": "AI funding gap seen near $330B",
+   "date": "2026-11",
+   "type": "sell side",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://fourweekmba.com/ai-funding-gap-seen-near-330b-oracle-and-spacex-lead-it/"
+  },
+  {
+   "id": "openai_revenue_2026_11",
+   "publisher": "The Inference (citing the Wall Street Journal)",
+   "title": "OpenAI's annualized revenue reportedly stalled at about $50 billion in November",
+   "date": "2026-12",
+   "type": "press",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://theinference.org/article/openai-s-annualized-revenue-stuck-at-50-billion-as-its-funding-round-is-cut-to-a-1-25-trillion-valuation"
+  },
+  {
+   "id": "roic_2026_12_14",
+   "publisher": "roic.ai (citing Deutsche Bank and BNEF)",
+   "title": "AI Chip Boom Could Face a Massive Data Center Shortage by 2030",
+   "date": "2026-12-14",
+   "type": "press",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://roic.ai/news/ai-chip-boom-could-face-a-massive-data-center-shortage-by-2030-12-14-2026"
+  },
+  {
+   "id": "ferc_rm26_4",
+   "publisher": "FERC docket RM26-4, summaries by law and trade sites",
+   "title": "Large-load interconnection rulemaking: status",
+   "date": "2026-12",
+   "type": "government",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://build.inc/insights/ferc-rm26-4-large-load-interconnection-data-centers"
+  },
+  {
+   "id": "utilities_q3_2026",
+   "publisher": "Dominion, FirstEnergy, Exelon, PPL (Q3 2026 results), reported by Utility Dive and others",
+   "title": "Contracted data-center load by utility",
+   "date": "2026-11",
+   "type": "company",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.utilitydive.com/news/firstenergy-data-center-pipeline-maidsville/873149/"
+  },
+  {
+   "id": "hyperscaler_calls_q3_2026",
+   "publisher": "Alphabet, Amazon, Meta, Microsoft: Q3 2026 earnings calls, as reported",
+   "title": "Capacity and supply constraints",
+   "date": "2026-10",
+   "type": "company",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": ""
+  }
+ ],
+ "datapoints": [
+  {
+   "id": "gs_2026",
+   "source": "gs_2026_11",
+   "test": "power_2026",
+   "what": "Goldman Sachs: US capacity added in 2026",
+   "as_published": "25 GW of global additions in 2026; US 49 GW (2025) to 152 GW (2030)",
+   "lo": 15.2,
+   "hi": 15.2,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "lbnl_2026",
+   "source": "lbnl_2025_update",
+   "test": "power_2026",
+   "what": "LBNL: growth of data-center load in 2026",
+   "as_published": "+29% in 2026 on about 234 TWh = +68 TWh = +7.75 GW of average load",
+   "lo": 7.75,
+   "hi": 7.75,
+   "unit": "GW average",
+   "factor_lo": 1.4286,
+   "factor_hi": 2.0,
+   "factor_note": "Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity).",
+   "quality": "A",
+   "note": "Built from server shipments, not from meters.",
+   "in_outside_range": true
+  },
+  {
+   "id": "eia861m_2026",
+   "source": "eia_861m",
+   "test": "power_2026",
+   "what": "EIA-861M: growth of US commercial load, year to September 2026",
+   "as_published": "+6,955 MW of average load (176,864 MW against 169,909 MW)",
+   "lo": 6.955,
+   "hi": 6.955,
+   "unit": "GW average",
+   "factor_lo": 1.4286,
+   "factor_hi": 2.0,
+   "factor_note": "Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity).",
+   "quality": "A",
+   "note": "All commercial customers. Sales exclude on-site generation. Meters lag switch-on.",
+   "in_outside_range": true
+  },
+  {
+   "id": "steo_2026",
+   "source": "eia_steo_2026_12",
+   "test": "power_2026",
+   "what": "EIA STEO (December 2026): commercial sales in 2026",
+   "as_published": "1,561.8 TWh against 1,503.3 TWh = +58.5 TWh = +6.7 GW of average load",
+   "lo": 6.68,
+   "hi": 6.68,
+   "unit": "GW average",
+   "factor_lo": 1.4286,
+   "factor_hi": 2.0,
+   "factor_note": "Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity).",
+   "quality": "A",
+   "note": "All commercial customers. Sales exclude on-site generation.",
+   "in_outside_range": true
+  },
+  {
+   "id": "sightline_2026",
+   "source": "sightline_2026",
+   "test": "power_2026",
+   "what": "Sightline Climate: tracked US projects due in 2026, after delays",
+   "as_published": "About 12 GW slated for 2026; 30-50% may slip; later, about 7 of 12 GW delayed or cancelled",
+   "lo": 5.0,
+   "hi": 8.4,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Announced projects with public dates only. Basis (IT or facility) not stated.",
+   "quality": "C",
+   "note": "A subset of all additions, so it is a floor.",
+   "in_outside_range": false
+  },
+  {
+   "id": "sp_grid_2026",
+   "source": "sp_451",
+   "test": "grid_2026",
+   "what": "S&P Global / 451 Research: grid power to US data centers, growth in 2026",
+   "as_published": "82.3 GW in 2026 against 64.4 GW in 2025 (forecast of December 2025)",
+   "lo": 17.9,
+   "hi": 17.9,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Grid-supplied power at facility level; no conversion.",
+   "quality": "B",
+   "note": "A forecast made a year ago, not an actual.",
+   "in_outside_range": true
+  },
+  {
+   "id": "bnef_record",
+   "source": "bnef_2026_07",
+   "test": "grid_2026",
+   "what": "BloombergNEF: the most data-center capacity connected to the US grid in one year",
+   "as_published": "7.1 GW (record)",
+   "lo": 7.1,
+   "hi": 7.1,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
+   "quality": "B",
+   "note": "History, not a forecast. Our earlier source (Utility Dive) said about 10 GW.",
+   "in_outside_range": false
+  },
+  {
+   "id": "gs_2027",
+   "source": "gs_2026_11",
+   "test": "power_2027",
+   "what": "Goldman Sachs: US capacity added in 2027",
+   "as_published": "32 GW of global additions in 2027",
+   "lo": 19.4,
+   "hi": 19.4,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "gerstner_2027",
+   "source": "semianalysis_2026_12",
+   "test": "power_2027",
+   "what": "Brad Gerstner (Altimeter), as reported with SemiAnalysis's reply: US power-on in 2027",
+   "as_published": "About 25 GW",
+   "lo": 25.0,
+   "hi": 25.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Taken as facility power.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "sa_2027",
+   "source": "semianalysis_2026_12",
+   "test": "power_2027",
+   "what": "SemiAnalysis: US critical IT capacity added in 2027",
+   "as_published": "About 34-36 GW of IT",
+   "lo": 34.0,
+   "hi": 36.0,
+   "unit": "GW IT",
+   "factor_lo": 1.2,
+   "factor_hi": 1.2,
+   "factor_note": "IT x 1.2.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "sightline_2027",
+   "source": "sightline_2026",
+   "test": "power_2027",
+   "what": "Sightline Climate: tracked US projects due in 2027",
+   "as_published": "More than 25 GW scheduled; under 10 GW being built",
+   "lo": 10.0,
+   "hi": 25.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Low = being built; high = scheduled. Basis not stated.",
+   "quality": "C",
+   "note": "A subset of all additions.",
+   "in_outside_range": true
+  },
+  {
+   "id": "aix_2027",
+   "source": "aixenergy_2026",
+   "test": "power_2027",
+   "what": "AIxEnergy: US capacity in service, average yearly growth 2027-2030",
+   "as_published": "48.4 GW at end-2026 to 108.9 GW by 2030 = 15.1 GW a year",
+   "lo": 15.1,
+   "hi": 15.1,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "gs_2028",
+   "source": "gs_2026_11",
+   "test": "power_2028",
+   "what": "Goldman Sachs: US capacity added in 2028",
+   "as_published": "35 GW of global additions in 2028",
+   "lo": 21.2,
+   "hi": 21.2,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "sa_2028",
+   "source": "semianalysis_2026_12",
+   "test": "power_2028",
+   "what": "SemiAnalysis: US critical IT capacity added in 2028 (the figure used in the doc since version 3)",
+   "as_published": "62.2 GW of IT",
+   "lo": 62.2,
+   "hi": 62.2,
+   "unit": "GW IT",
+   "factor_lo": 1.2,
+   "factor_hi": 1.2,
+   "factor_note": "IT x 1.2.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "aix_2028",
+   "source": "aixenergy_2026",
+   "test": "power_2028",
+   "what": "AIxEnergy: US capacity in service, average yearly growth 2027-2030",
+   "as_published": "15.1 GW a year",
+   "lo": 15.1,
+   "hi": 15.1,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "ms_supply",
+   "source": "ms_2026_11",
+   "test": "power_2026_2028",
+   "what": "Morgan Stanley: US power supply for data centers, 2026-2028",
+   "as_published": "Need 116 GW; net gap 43 GW, so supply = 73 GW (25 GW under construction, 21 GW of grid connections, the rest turbines, fuel cells and converted mining sites)",
+   "lo": 73.0,
+   "hi": 73.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Taken as facility power.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "gs_2026_2028",
+   "source": "gs_2026_11",
+   "test": "power_2026_2028",
+   "what": "Goldman Sachs: US capacity added in 2026-2028",
+   "as_published": "25 + 32 + 35 GW of global additions",
+   "lo": 55.8,
+   "hi": 55.8,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "ms_need",
+   "source": "ms_2026_11",
+   "test": "need_2026_2028",
+   "what": "Morgan Stanley: US data-center power need from chips, 2026-2028",
+   "as_published": "About 116 GW (97 GW in September, 74 GW in March)",
+   "lo": 116.0,
+   "hi": 116.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Taken as facility power. Its chip-to-GW conversion and US share are not in the summaries.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "gs_5y",
+   "source": "gs_2026_11",
+   "test": "power_5y",
+   "what": "Goldman Sachs: growth of US data-center capacity, 2025-2030",
+   "as_published": "49 GW to 152 GW = +103 GW (its 2030 figure was 125 GW before)",
+   "lo": 103.0,
+   "hi": 103.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "bnef_5y",
+   "source": "bnef_2026_07",
+   "test": "power_5y",
+   "what": "BloombergNEF: growth of US data-center power demand, 2025-2030",
+   "as_published": "47 GW to 118 GW = +71 GW (194 GW by 2035)",
+   "lo": 71.0,
+   "hi": 71.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "lbnl_5y",
+   "source": "lbnl_2025_update",
+   "test": "power_5y",
+   "what": "LBNL: interconnection capacity needed, growth 2025-2030",
+   "as_published": "148 GW in 2030 at 50% use; about 53.5 GW in 2025 (234 TWh) = +94.5 GW",
+   "lo": 94.5,
+   "hi": 94.5,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "LBNL's own conversion (average load / 0.5).",
+   "quality": "A",
+   "note": "A demand figure from chip shipments. LBNL does not model power or supply-chain limits.",
+   "in_outside_range": true
+  },
+  {
+   "id": "mck_5y",
+   "source": "mckinsey_2026_07",
+   "test": "power_5y",
+   "what": "McKinsey: growth of US data-center IT demand, 2025-2030",
+   "as_published": "About 121 GW of IT by 2030, growing 27% a year (so about 37 GW in 2025)",
+   "lo": 84.4,
+   "hi": 84.4,
+   "unit": "GW IT",
+   "factor_lo": 1.2,
+   "factor_hi": 1.2,
+   "factor_note": "IT x 1.2. The 2025 base is our inference from the growth rate.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "aix_5y",
+   "source": "aixenergy_2026",
+   "test": "power_5y",
+   "what": "AIxEnergy: growth of US capacity in service, 2026-2030",
+   "as_published": "108.9 GW by 2030 against 48.4 GW at end-2026 = +60.5 GW in 2027-2030; plus our 14.7 GW for 2026",
+   "lo": 75.2,
+   "hi": 75.2,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.16,
+   "factor_note": "High = the 2027-2030 part x 1.2.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "sa_5y",
+   "source": "semianalysis_2026_12",
+   "test": "power_5y",
+   "what": "SemiAnalysis: growth of US critical IT capacity, 2025-2030",
+   "as_published": "39 GW to 269 GW = +230 GW of IT",
+   "lo": 230.0,
+   "hi": 230.0,
+   "unit": "GW IT",
+   "factor_lo": 1.2,
+   "factor_hi": 1.2,
+   "factor_note": "IT x 1.2.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "rand_5y",
+   "source": "rand_rra3845",
+   "test": "power_5y",
+   "what": "RAND: reliable additional power for AI by 2030",
+   "as_published": "About 77 GW, from about 1,086 GW planned",
+   "lo": 77.0,
+   "hi": 77.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "New firm generation. Existing headroom is not counted.",
+   "quality": "B",
+   "note": "A supply-side limit, not a forecast of data-center capacity.",
+   "in_outside_range": true
+  },
+  {
+   "id": "sp_grid_5y",
+   "source": "sp_451",
+   "test": "grid_5y",
+   "what": "S&P Global / 451 Research: growth of grid power to US data centers, 2025-2030",
+   "as_published": "64.4 GW (2025) to 167 GW (December 2025 outlook) or 183.2 GW (April 2026 monitor)",
+   "lo": 102.6,
+   "hi": 118.8,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Grid-supplied power at facility level; no conversion.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "gridstrat_5y",
+   "source": "grid_strategies_2025_11",
+   "test": "grid_5y",
+   "what": "Grid Strategies: data-center load in utility forecasts by 2030",
+   "as_published": "90 GW in utility forecasts, 'likely overstated by roughly 25 GW'; analysts: about 65 GW",
+   "lo": 65.0,
+   "hi": 90.0,
+   "unit": "GW peak load",
+   "factor_lo": 1.1765,
+   "factor_hi": 1.1765,
+   "factor_note": "Peak load / 0.85 = facility capacity.",
+   "quality": "A",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "gs_util_grid",
+   "source": "gs_2026_11",
+   "test": "grid_5y",
+   "what": "Goldman Sachs (utilities team): new US generation for data centers, 2026-2030, on the grid",
+   "as_published": "105 GW of new generation, of which 14 GW behind the meter = 91 GW on the grid",
+   "lo": 91.0,
+   "hi": 91.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Generation built for data centers, not data-center capacity. Shown as published.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "cleanview_2026",
+   "source": "cleanview_2026",
+   "test": "onsite_2026",
+   "what": "Cleanview: on-site gas plants at data centers, operating at about October 2026",
+   "as_published": "4.9 GW operating (about 2 GW at mid-2026); 1-2 GW was already operating before 2026",
+   "lo": 2.9,
+   "hi": 3.9,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Operating total less our estimate of 1-2 GW before 2026.",
+   "quality": "B",
+   "note": "Gas only. Fuel cells and batteries are extra.",
+   "in_outside_range": true
+  },
+  {
+   "id": "gs_btm_5y",
+   "source": "gs_2026_11",
+   "test": "onsite_5y",
+   "what": "Goldman Sachs (utilities team): behind-the-meter generation for data centers, 2026-2030",
+   "as_published": "14 GW",
+   "lo": 14.0,
+   "hi": 14.0,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "As published.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "cleanview_uc",
+   "source": "cleanview_2026",
+   "test": "onsite_5y",
+   "what": "Cleanview: on-site gas plants operating or under construction",
+   "as_published": "4.9 GW operating + 15.8 GW under construction",
+   "lo": 18.7,
+   "hi": 20.7,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Low = less 2 GW that operated before 2026.",
+   "quality": "B",
+   "note": "A floor: already operating or being built in October 2026.",
+   "in_outside_range": true
+  },
+  {
+   "id": "sa_reserved",
+   "source": "semianalysis_2026_12",
+   "test": "onsite_5y",
+   "what": "SemiAnalysis (August 2026): on-site power equipment reserved at North American data centers",
+   "as_published": "About 75 GW",
+   "lo": 75.0,
+   "hi": 75.0,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "As published.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "cleanview_plan",
+   "source": "cleanview_2026",
+   "test": "onsite_5y",
+   "what": "Cleanview: on-site power plants planned by data-center developers",
+   "as_published": "More than 115 GW across more than 100 plants",
+   "lo": 115.0,
+   "hi": 115.0,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "As published. Plans, not commitments.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": false
+  },
+  {
+   "id": "bern_2026",
+   "source": "bernstein_2026_12",
+   "test": "chips_2026",
+   "what": "Bernstein: server power tied to AI accelerator shipments, 2026",
+   "as_published": "29 GW",
+   "lo": 29.0,
+   "hi": 29.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Taken at face value: its 2026 level is within 3% of ours.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "nom_2026",
+   "source": "nomura_2026_12",
+   "test": "chips_2026",
+   "what": "Nomura: data-center additions that absorb the 2026 chip supply",
+   "as_published": "44.7 GW of 'computing power capacity'. Nomura says about 51 GW of new data-center additions absorb its 95.5 GW of 2028 supply (ratio 0.534)",
+   "lo": 44.7,
+   "hi": 44.7,
+   "unit": "GW",
+   "factor_lo": 0.6408,
+   "factor_hi": 0.6408,
+   "factor_note": "x 0.534 (Nomura's own ratio of data-center additions to chip capacity in 2028) x 1.2.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "gv_2026",
+   "source": "generative_value_2026",
+   "test": "chips_2026",
+   "what": "Generative Value: AI capacity shipped in 2026",
+   "as_published": "About 20 GW",
+   "lo": 20.0,
+   "hi": 20.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "nom_2027",
+   "source": "nomura_2026_12",
+   "test": "chips_2027",
+   "what": "Nomura: data-center additions that absorb the 2027 chip supply",
+   "as_published": "68 GW of 'computing power capacity' (Nvidia VR200 30.3 GW, custom chips 33.4 GW, AMD 4.3 GW)",
+   "lo": 68.0,
+   "hi": 68.0,
+   "unit": "GW",
+   "factor_lo": 0.6408,
+   "factor_hi": 0.6408,
+   "factor_note": "x 0.534 x 1.2, as for 2026.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "bern_2027",
+   "source": "bernstein_2026_12",
+   "test": "chips_2027",
+   "what": "Bernstein (October series): AI capacity, 2027",
+   "as_published": "27 / 35.5 / 43.3 GW in 2025-2027",
+   "lo": 43.3,
+   "hi": 43.3,
+   "unit": "GW",
+   "factor_lo": 0.8366,
+   "factor_hi": 1.0,
+   "factor_note": "Low = indexed to our 2026 level (its 2026 is 35.5 GW against our 29.7 GW). High = at face value.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "gv_2027",
+   "source": "generative_value_2026",
+   "test": "chips_2027",
+   "what": "Generative Value: AI capacity shipped in 2027",
+   "as_published": "35-40 GW",
+   "lo": 35.0,
+   "hi": 40.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Taken at face value.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "nom_2028",
+   "source": "nomura_2026_12",
+   "test": "chips_2028",
+   "what": "Nomura: data-center additions that absorb the 2028 chip supply",
+   "as_published": "95.5 GW of 'computing power capacity'; 'actual new additions of around 51 GW would be sufficient to absorb' it",
+   "lo": 51.0,
+   "hi": 51.0,
+   "unit": "GW IT",
+   "factor_lo": 1.2,
+   "factor_hi": 1.2,
+   "factor_note": "Nomura's 51 GW x 1.2.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "bern_2028",
+   "source": "bernstein_2026_12",
+   "test": "chips_2028",
+   "what": "Bernstein: server power tied to AI accelerator shipments, 2028",
+   "as_published": "63.5 GW (29 GW in 2026); pessimistic case 50 GW a year from 2028",
+   "lo": 50.0,
+   "hi": 63.5,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Low = its pessimistic case; high = its base case.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "sa_chips_2028",
+   "source": "semianalysis_2026_12",
+   "test": "chips_2028",
+   "what": "SemiAnalysis accelerator model, 2028, after and before its November cut (from the doc)",
+   "as_published": "38.0 GW of IT after the cut; 50.5 GW before",
+   "lo": 38.0,
+   "hi": 50.5,
+   "unit": "GW IT",
+   "factor_lo": 1.2,
+   "factor_hi": 1.2,
+   "factor_note": "IT x 1.2.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "gv_2028",
+   "source": "generative_value_2026",
+   "test": "chips_2028",
+   "what": "Generative Value: AI capacity shipped in 2028",
+   "as_published": "More than 50 GW",
+   "lo": 50.0,
+   "hi": 50.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "bern_2030",
+   "source": "bernstein_2026_12",
+   "test": "chips_2030",
+   "what": "Bernstein: server power tied to AI accelerator shipments, 2030",
+   "as_published": "70 GW; pessimistic case 50 GW",
+   "lo": 50.0,
+   "hi": 70.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Low = its pessimistic case; high = its base case.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "cons_2027",
+   "source": "jpm_2027_outlook",
+   "test": "capex_2027",
+   "what": "Street consensus: capex of Alphabet, Amazon, Meta and Microsoft in 2027",
+   "as_published": "About $1.1 trillion, up $175B in one quarter",
+   "lo": 1100.0,
+   "hi": 1100.0,
+   "unit": "$B",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Same four companies as ours.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "gs_capex_2027",
+   "source": "gs_2026_11",
+   "test": "capex_2027",
+   "what": "Goldman Sachs: hyperscaler capex in 2027",
+   "as_published": "$1.2 trillion",
+   "lo": 1200.0,
+   "hi": 1200.0,
+   "unit": "$B",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "The group of companies is not stated in the summaries.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "jpm_2027",
+   "source": "jpm_2027_outlook",
+   "test": "capex_2027_big5",
+   "what": "JPMorgan: cash capex of five hyperscalers (with Oracle) in 2027",
+   "as_published": "$1.27 trillion (+58%); 'before growth rates slow sharply in 2028'",
+   "lo": 1270.0,
+   "hi": 1270.0,
+   "unit": "$B",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Compared with our four plus Oracle.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "gs_capex_2028",
+   "source": "gs_2026_11",
+   "test": "capex_2028",
+   "what": "Goldman Sachs: hyperscaler capex in 2028",
+   "as_published": "$1.4 trillion",
+   "lo": 1400.0,
+   "hi": 1400.0,
+   "unit": "$B",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "The group of companies is not stated in the summaries.",
+   "quality": "C",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "nvda_guide",
+   "source": "nvidia_q3_fy27",
+   "test": "nvidia_fy28",
+   "what": "Nvidia: its own growth forecast for fiscal 2028 (about calendar 2027)",
+   "as_published": "About 75% growth (raised from 70%); fiscal 2027 data-center revenue about $392.7B",
+   "lo": 392.7,
+   "hi": 392.7,
+   "unit": "$B",
+   "factor_lo": 1.7,
+   "factor_hi": 1.8,
+   "factor_note": "x 1.70 to x 1.80.",
+   "quality": "A",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "nvda_consensus",
+   "source": "nvidia_q3_fy27",
+   "test": "nvidia_fy28",
+   "what": "Street consensus: Nvidia revenue in fiscal 2028",
+   "as_published": "$688.7B of total revenue (Bernstein: above $740B)",
+   "lo": 688.7,
+   "hi": 740.0,
+   "unit": "$B",
+   "factor_lo": 0.953,
+   "factor_hi": 0.953,
+   "factor_note": "x 0.953 = the data-center share of fiscal 2027 revenue.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "lbnl_twh",
+   "source": "lbnl_2025_update",
+   "test": "energy_2030",
+   "what": "LBNL: US data-center electricity use in 2030",
+   "as_published": "649 TWh in the reference case; 521-843 TWh across scenarios",
+   "lo": 521.0,
+   "hi": 843.0,
+   "unit": "TWh",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "As published.",
+   "quality": "A",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "sp_twh",
+   "source": "sp_451",
+   "test": "energy_2030",
+   "what": "S&P Global: US data-center electricity use in 2030",
+   "as_published": "728 TWh (366 TWh in 2025)",
+   "lo": 728.0,
+   "hi": 728.0,
+   "unit": "TWh",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "As published.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "epri_twh",
+   "source": "epri_2026",
+   "test": "energy_2030",
+   "what": "EPRI: US data-center electricity use in 2030",
+   "as_published": "About 380-790 TWh (9-17% of US electricity)",
+   "lo": 380.0,
+   "hi": 790.0,
+   "unit": "TWh",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "As published.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "iea_twh",
+   "source": "iea_2025",
+   "test": "energy_2030",
+   "what": "IEA: US data-center electricity use in 2030",
+   "as_published": "About 425-430 TWh",
+   "lo": 425.0,
+   "hi": 430.0,
+   "unit": "TWh",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "As published.",
+   "quality": "B",
+   "note": "",
+   "in_outside_range": true
+  }
+ ],
+ "evidence": [
+  {
+   "test": "market_2026",
+   "side": "for",
+   "source": "cbre_2026_h1",
+   "text": "Vacancy in primary markets is 1.4%. A record 7.5 GW is under construction there and more than 80% is preleased."
+  },
+  {
+   "test": "market_2026",
+   "side": "for",
+   "source": "dchawk_2026_q3",
+   "text": "Vacancy is 1.8% (3.5% a year before). 99% of 2026 leasing was signed before delivery."
+  },
+  {
+   "test": "market_2026",
+   "side": "for",
+   "source": "jll_2026_h1",
+   "text": "Vacancy has been about 1% for three years. 66 GW is under construction in North America and 95% is pre-committed."
+  },
+  {
+   "test": "market_2026",
+   "side": "for",
+   "source": "hyperscaler_calls_q3_2026",
+   "text": "All four large buyers said in Q3 2026 that they are short of capacity. Microsoft said third-party capacity deliveries were late. Amazon said it will not have enough capacity for 2026 demand."
+  },
+  {
+   "test": "market_2026",
+   "side": "for",
+   "source": "nerc_sra_2026",
+   "text": "Grid operators cut load forecasts because large loads come online more slowly than planned."
+  },
+  {
+   "test": "market_2026",
+   "side": "for",
+   "source": "nvidia_q3_fy27",
+   "text": "Nvidia beat its own revenue guide by 7% in the October quarter. Chips were available."
+  },
+  {
+   "test": "market_2026",
+   "side": "against",
+   "source": "hyperscaler_calls_q3_2026",
+   "text": "Meta said it is 'supply constrained on compute', which can mean chips, not power."
+  },
+  {
+   "test": "direction_2028",
+   "side": "against",
+   "source": "ms_2026_11",
+   "text": "Morgan Stanley: a net US power gap of 43 GW in 2026-2028 (38% of need). About one fifth of 2028 capacity moves into 2029."
+  },
+  {
+   "test": "direction_2028",
+   "side": "against",
+   "source": "roic_2026_12_14",
+   "text": "Deutsche Bank (with BNEF data): a capacity shortfall of nearly 20 GW by 2030. 'From 2029, U.S. data center construction may struggle to keep up with the growing inventory of AI chips.'"
+  },
+  {
+   "test": "direction_2028",
+   "side": "against",
+   "source": "mckinsey_2026_07",
+   "text": "McKinsey: the near-term risk is underbuilding. The US needs 30-55 GW more firm power by 2030. Power built for data centers is unlikely to be stranded."
+  },
+  {
+   "test": "direction_2028",
+   "side": "against",
+   "source": "gs_2026_11",
+   "text": "Goldman Sachs: the limits are power, permitting and financing."
+  },
+  {
+   "test": "direction_2028",
+   "side": "against",
+   "source": "nomura_2026_12",
+   "text": "Nomura: about 51 GW of new data-center capacity is needed to absorb the 2028 chip supply. Only 37 GW is confirmed."
+  },
+  {
+   "test": "direction_2028",
+   "side": "for",
+   "source": "semianalysis_2026_12",
+   "text": "SemiAnalysis: logic and memory shortages 'could overtake buildings and power during 2027 and 2028'. Its stated risk is 'a flip to data center oversupply relative to chips by 2028'."
+  },
+  {
+   "test": "direction_2028",
+   "side": "for",
+   "source": "jpm_2027_outlook",
+   "text": "JPMorgan: capex growth 'slows sharply in 2028'. Five hyperscalers have a funding gap of $595B in 2027-2028. Microsoft's 2027 free cash flow is about $9B on $233B of capex."
+  },
+  {
+   "test": "direction_2028",
+   "side": "for",
+   "source": "bi_funding_gap",
+   "text": "Bloomberg Intelligence: a gross AI funding gap of about $330B in fiscal 2027. It cut neocloud capex for 2027-2030 by 40%."
+  },
+  {
+   "test": "direction_2028",
+   "side": "for",
+   "source": "openai_revenue_2026_11",
+   "text": "OpenAI's annualized revenue was about $50B at the end of November, flat since late September and nearly 20% below its plan."
+  },
+  {
+   "test": "direction_2028",
+   "side": "for",
+   "source": "nomura_2026_12",
+   "text": "Nomura names its note 'The 2028 cycle for AI chips: supply ramp-up, downward demand revisions, financing concerns'."
+  },
+  {
+   "test": "capex_base_rate",
+   "side": "against",
+   "source": "gs_capex_2025_12",
+   "text": "Goldman Sachs: 'consensus capex estimates have proven to be too low for two years running'. At the start of 2024 and of 2025 the consensus implied about 20% growth; the actual was above 50%. The 2026 consensus was $527B in December 2025; guidance is now about $730B."
+  },
+  {
+   "test": "capex_base_rate",
+   "side": "for",
+   "source": "jpm_2027_outlook",
+   "text": "The 2027 consensus already implies about +50% (about $1.1 trillion against $730B), and it rose $175B in one quarter. The earlier beats came from free cash flow. JPMorgan says the next step needs $450B of high-grade bonds in 2027."
+  },
+  {
+   "test": "power_realization",
+   "side": "against",
+   "source": "nerc_sra_2026",
+   "text": "NERC: 'Multiple assessment areas have revised load forecasts downward ... to account for the observed rate of completion for large load interconnections.' ERCOT cut its summer peak estimate to 90.5-98 GW from 112 GW."
+  },
+  {
+   "test": "power_realization",
+   "side": "against",
+   "source": "grid_strategies_2025_11",
+   "text": "Grid Strategies: utility forecasts of data-center load are 'likely overstated by roughly 25 GW'. Chip and component backlogs can move the 90 GW from 2030 to 2032."
+  },
+  {
+   "test": "power_realization",
+   "side": "against",
+   "source": "gs_2026_11",
+   "text": "Goldman Sachs (earlier note): only 50-60% of planned capacity comes online on time."
+  },
+  {
+   "test": "power_realization",
+   "side": "against",
+   "source": "ferc_rm26_4",
+   "text": "FERC has no final rule on large-load interconnection (docket RM26-4). Texas paused new large-load permits in September 2026; Wood Mackenzie says more than 60 GW is under review."
+  },
+  {
+   "test": "power_realization",
+   "side": "for",
+   "source": "woodmac_2026",
+   "text": "Wood Mackenzie: nearly 80 GW of US data-center capacity is under construction (44 GW at the end of Q1 2026). 195 GW has signed utility agreements."
+  },
+  {
+   "test": "power_realization",
+   "side": "for",
+   "source": "jll_2026_h1",
+   "text": "JLL: 66 GW is under construction in North America, 95% pre-committed. Tenants now contract for 2028 deliveries."
+  },
+  {
+   "test": "power_realization",
+   "side": "for",
+   "source": "utilities_q3_2026",
+   "text": "Utilities report signed load: Dominion about 12 GW under electric service agreements (54.9 GW in contracting stages), FirstEnergy 7.9 GW, Exelon about 11 GW of high-probability load."
+  },
+  {
+   "test": "power_realization",
+   "side": "for",
+   "source": "sp_451",
+   "text": "Outside forecasts moved up at each update: S&P's 2030 grid figure went from 117 GW (June 2025) to 167 GW (December 2025) to 183 GW (April 2026); Goldman's 2030 US figure from 125 GW to 152 GW; BNEF's 2035 figure from 78 GW to 106 GW to 194 GW."
+  }
+ ],
+ "tests": [
+  {
+   "id": "power_2026",
+   "name": "2026: US data-center power switched on",
+   "unit": "GW, facility power at design peak",
+   "ours": "base.total_on.2026",
+   "verdict": "Inside the outside range, in its upper half.",
+   "who": "Five outside measures give 10-18 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. Sightline is lower still (5-8 GW), but it counts only projects with public dates.",
+   "conviction_before": "High",
+   "conviction_after": "High"
+  },
+  {
+   "id": "grid_2026",
+   "name": "2026: grid hookups",
+   "unit": "GW",
+   "ours": "base.grid.2026",
+   "verdict": "We are lower than the one outside forecast.",
+   "who": "S&P's +17.9 GW is a forecast from December 2025. Since then ERCOT paused large loads and NERC reported slower hookups. Our 12.0 GW is still 1.2 to 1.7 times the old record year.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium"
+  },
+  {
+   "id": "power_2027",
+   "name": "2027: US data-center power switched on",
+   "unit": "GW",
+   "ours": "base.total_on.2027",
+   "verdict": "We are higher than the middle of the outside views (21-25 GW). The low end of our defended range (24.3-28.8 GW) meets it.",
+   "who": "Goldman Sachs, Gerstner and Morgan Stanley sit at 19-25 GW. SemiAnalysis sits at 41-43 GW. Our site ledger backs 16.6 GW with hard evidence and 24.3 GW with all graded evidence. Use the range, not the point.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium"
+  },
+  {
+   "id": "power_2028",
+   "name": "2028: US data-center power switched on",
+   "unit": "GW",
+   "ours": "base.total_on.2028",
+   "verdict": "We are higher than every outside view except SemiAnalysis.",
+   "who": "Top-down forecasters give 15-26 GW. Morgan Stanley's supply implies about 34 GW. SemiAnalysis gives 75 GW. Projects under construction (66-80 GW) can support 25-35 GW a year in 2027-2028. Our 39.8 GW also needs 21 GW of on-site power in one year. Our P10 (29.6 GW) is a better planning number than our P50.",
+   "conviction_before": "Medium to low",
+   "conviction_after": "Low"
+  },
+  {
+   "id": "power_2026_2028",
+   "name": "2026-2028: US data-center power switched on, three-year total",
+   "unit": "GW",
+   "ours": "sums.total_on.2026_2028",
+   "verdict": "We are 15% above Morgan Stanley and 25-50% above Goldman Sachs.",
+   "who": "The gap to Morgan Stanley is small. The gap to Goldman Sachs is its slower pace after 2026.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium to low"
+  },
+  {
+   "id": "need_2026_2028",
+   "name": "2026-2028: US chips, three-year total (what Morgan Stanley calls the power need)",
+   "unit": "GW",
+   "ours": "sums.chip_us.2026_2028",
+   "verdict": "Morgan Stanley is 45% above us, and 29% above our physical ceiling.",
+   "who": "Morgan Stanley's 116 GW of US need equals our global chip count for the three years (116.7 GW). Our supply-chain work caps the US at about 90 GW even with unlimited money. So we can reproduce only about a quarter of its 43 GW gap. The difference is chip demand, not power supply. We could not check its chip-to-GW conversion.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium"
+  },
+  {
+   "id": "power_5y",
+   "name": "2026-2030: US data-center power switched on, five-year total",
+   "unit": "GW",
+   "ours": "sums.total_on.2026_2030",
+   "verdict": "We are above every outside view except SemiAnalysis: 40% above the highest of them and 83% above their median.",
+   "who": "Outside views other than SemiAnalysis give 71-124 GW (median about 95 GW). SemiAnalysis gives 276 GW. Our grid line matches S&P. The difference is our on-site line and our 2028-2030 pace. This is the least supported number in the model.",
+   "conviction_before": "Medium to low",
+   "conviction_after": "Low"
+  },
+  {
+   "id": "grid_5y",
+   "name": "2026-2030: grid hookups, five-year total",
+   "unit": "GW",
+   "ours": "sums.grid.2026_2030",
+   "verdict": "Inside the outside range, at the top.",
+   "who": "S&P / 451 Research (a site database) gives 103-119 GW. Utility forecasts give 76-106 GW after Grid Strategies' cut. Ours is 116 GW.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium"
+  },
+  {
+   "id": "onsite_2026",
+   "name": "2026: on-site power added (nameplate)",
+   "unit": "GW",
+   "ours": "onsite_np.2026",
+   "verdict": "Inside the outside range.",
+   "who": "Cleanview counts 4.9 GW of on-site gas operating by about October 2026, so about 3-4 GW was added in 2026.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium to high"
+  },
+  {
+   "id": "onsite_5y",
+   "name": "2026-2030: on-site power added (nameplate), five-year total",
+   "unit": "GW",
+   "ours": "sums.btm_nameplate.2026_2030",
+   "verdict": "Contested. We are 4 times what operates or is being built, and above what is reserved.",
+   "who": "Goldman Sachs's 14 GW is already below the 19-21 GW that operates or is under construction. SemiAnalysis counts 75 GW of equipment reserved. Cleanview counts more than 115 GW planned. Ours is 83 GW.",
+   "conviction_before": "Low",
+   "conviction_after": "Low"
+  },
+  {
+   "id": "chips_2026",
+   "name": "2026: global AI chips shipped",
+   "unit": "GW, facility power",
+   "ours": "base.chip_global.2026",
+   "verdict": "Confirmed.",
+   "who": "Bernstein gives 29 GW; Nomura's data-center equivalent is 28.6 GW; ours is 29.7 GW. Our money model gives Nvidia $359B of data-center revenue against about $370B reported.",
+   "conviction_before": "High",
+   "conviction_after": "High"
+  },
+  {
+   "id": "chips_2027",
+   "name": "2027: global AI chips shipped",
+   "unit": "GW",
+   "ours": "base.chip_global.2027",
+   "verdict": "Confirmed: within 3% of the outside median.",
+   "who": "Outside views give 35-44 GW (median 39.8 GW). Ours is 41.1 GW and our physical ceiling is 43.8 GW. Nvidia's own forecast needs the ceiling.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium"
+  },
+  {
+   "id": "chips_2028",
+   "name": "2028: global AI chips shipped",
+   "unit": "GW",
+   "ours": "base.chip_global.2028",
+   "verdict": "We are lower than the sell-side supply models, and we match SemiAnalysis after its cut.",
+   "who": "Nomura, Bernstein and SemiAnalysis (before its cut) give 61-64 GW. That is our physical ceiling (59.6 GW), so the supply-chain work is confirmed. Our 45.9 GW is what buyers can pay for. Nomura counts only 37 GW of confirmed data-center capacity for 2028 (about 44 GW on our basis). SemiAnalysis after its cut gives 45.6 GW.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium"
+  },
+  {
+   "id": "chips_2030",
+   "name": "2030: global AI chips shipped",
+   "unit": "GW",
+   "ours": "base.chip_global.2030",
+   "verdict": "Inside the outside range.",
+   "who": "Bernstein gives 50-70 GW. Ours is 53.9 GW.",
+   "conviction_before": "Low",
+   "conviction_after": "Low"
+  },
+  {
+   "id": "us_ai_stock_2030",
+   "name": "2030: US AI capacity in service from the 2026-2030 cohorts",
+   "unit": "GW",
+   "ours": "sums.us_ai_stock_mid_2030",
+   "verdict": "We are 11-35% above LBNL's reference case, inside its stated range.",
+   "who": "LBNL builds from IDC and Omdia shipments. Its range is -20% to +30% around the reference case.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium",
+   "computed": "lbnl_stock"
+  },
+  {
+   "id": "capex_2027",
+   "name": "2027: capex of Alphabet, Amazon, Meta and Microsoft",
+   "unit": "$B",
+   "ours": "capex.big4.2027",
+   "verdict": "We are 4% below consensus.",
+   "who": "Our mode is $1,055B and our top is $1,225B. Consensus is about $1,100B. In 2024-2026 the actual beat the year-ahead consensus by 25-39%. A repeat is outside our range.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium to low"
+  },
+  {
+   "id": "capex_2027_big5",
+   "name": "2027: capex of the four plus Oracle",
+   "unit": "$B",
+   "ours": "capex.big5.2027",
+   "verdict": "We are 9% below JPMorgan.",
+   "who": "JPMorgan's $1.27 trillion is inside our range ($980B to $1,355B).",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium"
+  },
+  {
+   "id": "capex_2028",
+   "name": "2028: capex of Alphabet, Amazon, Meta and Microsoft",
+   "unit": "$B",
+   "ours": "capex.big4.2028",
+   "verdict": "We are lower than Goldman Sachs.",
+   "who": "Goldman Sachs gives $1.4 trillion (its group may be wider). JPMorgan says growth slows sharply in 2028. Our mode is $1,155B and our top is $1,348B.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium to low"
+  },
+  {
+   "id": "nvidia_fy28",
+   "name": "Calendar 2027: Nvidia data-center revenue that buyers fund",
+   "unit": "$B",
+   "ours": "money.nvidia_2027",
+   "verdict": "We are 12-19% lower than consensus and the company.",
+   "who": "Our buyers fund $576B. The Street has about $656B and the company's forecast implies $668-707B. Either capex beats our range by about 20%, or Nvidia misses. The Street's capex numbers and its Nvidia numbers do not agree with each other on our arithmetic.",
+   "conviction_before": "Medium",
+   "conviction_after": "Medium to low"
+  },
+  {
+   "id": "energy_2030",
+   "name": "2030: US data-center electricity use on our path",
+   "unit": "TWh",
+   "ours": "energy.2030",
+   "verdict": "Inside the outside range at LBNL's utilization. Above every forecast at a 70% load factor.",
+   "who": "Energy forecasts test how hard the chips run, not how many GW are built. Capacity-linked revenue (equipment, hookups, take-or-pay contracts) is safer than energy-linked revenue (fuel volumes, merchant power).",
+   "conviction_before": "Not stated",
+   "conviction_after": "Medium"
+  }
+ ],
+ "revisions": [
+  {
+   "who": "S&P Global / 451 Research",
+   "what": "Grid power to US data centers in 2030, GW",
+   "path": [
+    [
+     "2025-06",
+     117.1
+    ],
+    [
+     "2025-09",
+     134.4
+    ],
+    [
+     "2025-12",
+     167.0
+    ],
+    [
+     "2026-04",
+     183.2
+    ]
+   ],
+   "source": "sp_451"
+  },
+  {
+   "who": "Goldman Sachs",
+   "what": "US data-center capacity in 2030, GW",
+   "path": [
+    [
+     "before 2026-11",
+     125.0
+    ],
+    [
+     "2026-11",
+     152.0
+    ]
+   ],
+   "source": "gs_2026_11"
+  },
+  {
+   "who": "BloombergNEF",
+   "what": "US data-center power demand in 2035, GW",
+   "path": [
+    [
+     "2025-04",
+     78.0
+    ],
+    [
+     "2025-12",
+     106.0
+    ],
+    [
+     "2026-07",
+     194.0
+    ]
+   ],
+   "source": "bnef_2026_07"
+  },
+  {
+   "who": "Morgan Stanley",
+   "what": "US power need from chips through 2028, GW",
+   "path": [
+    [
+     "2026-03",
+     74.0
+    ],
+    [
+     "2026-09",
+     97.0
+    ],
+    [
+     "2026-11",
+     116.0
+    ]
+   ],
+   "source": "ms_2026_11"
+  },
+  {
+   "who": "NERC",
+   "what": "Ten-year growth of US summer peak demand, GW",
+   "path": [
+    [
+     "2024 LTRA",
+     132.0
+    ],
+    [
+     "2025 LTRA",
+     224.0
+    ]
+   ],
+   "source": "nerc_ltra_2025"
+  }
+ ],
+ "revisions_note": "Every top-down forecast in this list moved up at each update, by 22% to 149% in 5 to 15 months. This is a reason not to treat the present top-down numbers as a ceiling. It is not proof that the next update also moves up: NERC and ERCOT cut near-term forecasts in 2026 because loads came online late."
+}

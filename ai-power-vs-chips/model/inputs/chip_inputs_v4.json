@@ -191,6 +191,7 @@
  },
  "money": {
   "memory_tax_factor": {"2027": 0.921, "2028": 0.989, "source": "supply/money/out/money_balance.json, case memory_tax_2027_2028 (WS24): case P50 money ceiling / base P50 money ceiling. Used only for the gap-model case memory_tax; the base does not change."},
+  "recon_money_factors": {"factors": {"x1_1": 1.1, "x1_2": 1.2, "x1_3": 1.3}, "meaning": {"x1_1": "Buyers spend 10% more on AI IT gear than our draw in 2027 and 2028 (about the top of our capex range).", "x1_2": "Buyers fund Nvidia's fiscal-2028 guide: WS4c says that needs every buyer's 2027 capex x 1.205.", "x1_3": "Capex beats the year-ahead consensus as it did in 2024-2026 (actual / year-ahead consensus about 1.25, 1.25 and 1.39 or more; Goldman Sachs, Dec 2025, and 2026 guidance)."}, "label": "[E] our stress factors; the evidence for each is in recon/inputs/outside_reports.json", "source": "recon/ (2026-12-16). Used only for the gap-model cases recon_money_x1_1, x1_2, x1_3 and their power pairs; the base does not change."},
   "ceiling_2027": [
    37.45,
    43.3,

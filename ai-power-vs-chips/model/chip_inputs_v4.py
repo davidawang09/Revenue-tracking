@@ -151,6 +151,19 @@ mt = (mo or {}).get("memory_tax_factor")
 if mt:
     chip27_mt = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap, logic_cap, money27 * mt["2027"]])
     chip28_mt = np.minimum(cap28, money28 * mt["2028"])
+# Reconciliation cases (recon/, 2026-12-16): the money ceilings x a stress factor in 2027 and 2028; the physical ceilings
+# stay. No new draws, so the base does not change.
+rmf = (mo or {}).get("recon_money_factors", {}).get("factors")
+recon_money = {}
+if rmf:
+    for _k, _f in rmf.items():
+        _c27 = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap, logic_cap, money27 * _f])
+        _c28 = np.minimum(cap28, money28 * _f)
+        recon_money[_k] = {"factor": _f, "chip27": triple(_c27), "chip28": triple(_c28),
+                           "p_money_sets_2027": round(float((_c27 == money27 * _f).mean()), 3),
+                           "p_money_sets_2028": round(float((_c28 == money28 * _f).mean()), 3),
+                           "money_ceiling_2027_gw_p10_p50_p90": pct(money27 * _f),
+                           "money_ceiling_2028_gw_p10_p50_p90": pct(money28 * _f)}
 # WS4 cross-check case (2026-12-13): a named maker says critical substrate materials could be 20% short in 2027.
 # The 2027 substrate ceiling is scaled so that its P50 = that share of the P50 plan; no new draws, so the base does not change.
 sgc = s.get("materials_gap_case")
@@ -262,6 +275,8 @@ if mt:
                          "p_money_sets_2027": round(float((chip27_mt == money27 * mt["2027"]).mean()), 3),
                          "p_money_sets_2028": round(float((chip28_mt == money28 * mt["2028"]).mean()), 3),
                          "basis": "WS24 memory-tax case: money ceilings x the factors, other ceilings unchanged (p50, p10, p90)"}
+if recon_money:
+    out["recon_money"] = {**recon_money, "basis": "Reconciliation cases: money ceilings x the factor in 2027 and 2028, other ceilings unchanged (p50, p10, p90)"}
 if sgc and mt:
     chip27_low = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap * f_sg, logic_cap, money27 * mt["2027"]])
     out["low_2027"] = {"chip27": triple(chip27_low), "chip28": triple(chip28_mt),

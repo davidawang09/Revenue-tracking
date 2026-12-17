@@ -1,0 +1,329 @@
+# Reconciliation with outside reports: scorecard
+
+As of 2026-12-16. 41 sources, 54 outside figures, 20 tests. Written by recon/build_recon.py; do not edit by hand.
+
+## 1. Each headline number against outside reports
+
+| Test | Ours, P50 (P10-P90) | Outside range, our basis | Outside median | Ours vs median | Sources | Verdict | Conviction |
+|---|---|---|---|---|---|---|---|
+| 2026: US data-center power switched on | 14.7 (11.6-18.8) | 9.5-18.2 | 12.6 | +17% | 4 | Inside the outside range, in its upper half. | High -> High |
+| 2026: grid hookups | 12.0 (9.1-15.9) | 17.9 | 17.9 | -33% | 1 | We are lower than the one outside forecast. | Medium -> Medium |
+| 2027: US data-center power switched on | 28.8 (21.9-37.4) | 10.0-43.2 | 21.3 | +35% | 4 | We are higher than the middle of the outside views (21-25 GW). The low end of our defended range (24.3-28.8 GW) meets it. | Medium -> Medium |
+| 2028: US data-center power switched on | 39.8 (29.6-52.4) | 15.1-74.6 | 23.3 | +71% | 3 | We are higher than every outside view except SemiAnalysis. | Medium to low -> Low |
+| 2026-2028: US data-center power switched on, three-year total | 83.7 (65.7-106) | 55.8-73.0 | 67.2 | +25% | 2 | We are 15% above Morgan Stanley and 25-50% above Goldman Sachs. | Medium -> Medium to low |
+| 2026-2028: US chips, three-year total (what Morgan Stanley calls the power need) | 80.0 (69.9-91.4) | 116 | 116 | -31% | 1 | Morgan Stanley is 45% above us, and 29% above our physical ceiling. | Medium -> Medium |
+| 2026-2030: US data-center power switched on, five-year total | 173 (139-214) | 71.0-276 | 94.5 | +83% | 7 | We are above every outside view except SemiAnalysis: 40% above the highest of them and 83% above their median. | Medium to low -> Low |
+| 2026-2030: grid hookups, five-year total | 116 (88.3-152) | 76.5-119 | 91.2 | +28% | 3 | Inside the outside range, at the top. | Medium -> Medium |
+| 2026: on-site power added (nameplate) | 3.8 (2.8-5.0) | 2.9-3.9 | 3.4 | +12% | 1 | Inside the outside range. | Medium -> Medium to high |
+| 2026-2030: on-site power added (nameplate), five-year total | 82.6 (59.0-111) | 14.0-75.0 | 19.7 | +319% | 3 | Contested. We are 4 times what operates or is being built, and above what is reserved. | Low -> Low |
+| 2026: global AI chips shipped | 29.7 (27.5-32.2) | 20.0-29.0 | 28.6 | +4% | 3 | Confirmed. | High -> High |
+| 2027: global AI chips shipped | 41.1 (36.3-46.2) | 35.0-43.6 | 39.8 | +3% | 3 | Confirmed: within 3% of the outside median. | Medium -> Medium |
+| 2028: global AI chips shipped | 45.9 (37.3-55.2) | 45.6-63.5 | 55.9 | -18% | 4 | We are lower than the sell-side supply models, and we match SemiAnalysis after its cut. | Medium -> Medium |
+| 2030: global AI chips shipped | 53.9 (36.9-76.5) | 50.0-70.0 | 60.0 | -10% | 1 | Inside the outside range. | Low -> Low |
+| 2030: US AI capacity in service from the 2026-2030 cohorts | 125 (104-150) | 92.6-113 | 103 | +22% | 1 | We are 11-35% above LBNL's reference case, inside its stated range. | Medium -> Medium |
+| 2027: capex of Alphabet, Amazon, Meta and Microsoft | 1055 (910-1225) | 1100-1200 | 1150 | -8% | 2 | We are 4% below consensus. | Medium -> Medium to low |
+| 2027: capex of the four plus Oracle | 1155 (980-1355) | 1270 | 1270 | -9% | 1 | We are 9% below JPMorgan. | Medium -> Medium |
+| 2028: capex of Alphabet, Amazon, Meta and Microsoft | 1155 (860-1348) | 1400 | 1400 | -18% | 1 | We are lower than Goldman Sachs. | Medium -> Medium to low |
+| Calendar 2027: Nvidia data-center revenue that buyers fund | 576 (491-675) | 656-707 | 684 | -16% | 1 | We are 12-19% lower than consensus and the company. | Medium -> Medium to low |
+| 2030: US data-center electricity use on our path | 695 / 818 / 1012 (LBNL use / high inference / 70% load factor) | 380-843 | 634 | +10% | 4 | Inside the outside range at LBNL's utilization. Above every forecast at a 70% load factor. | Not stated -> Medium |
+
+## 2. The outside figures, one row each
+
+### 2026: US data-center power switched on
+
+Ours: 14.7 (11.6-18.8) GW, facility power at design peak. Five outside measures give 10-18 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. Sightline is lower still (5-8 GW), but it counts only projects with public dates.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 25 GW of global additions in 2026; US 49 GW (2025) to 152 GW (2030) | 15.2-18.2 | +14%; inside our range | C | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| Lawrence Berkeley National Laboratory, for the US Department of Energy (2026-06) [F] | +29% in 2026 on about 234 TWh = +68 TWh = +7.75 GW of average load | 11.1-15.5 | -10%; inside our range | A | Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity). |
+| US EIA (2026-11) [F] | +6,955 MW of average load (176,864 MW against 169,909 MW) | 9.9-13.9 | -19%; inside our range | A | Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity). |
+| US EIA (2026-12-08) [F] | 1,561.8 TWh against 1,503.3 TWh = +58.5 TWh = +6.7 GW of average load | 9.5-13.4 | -22%; inside our range | A | Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity). |
+| Sightline Climate (now Currence), reported by trade press (2026) [F, secondary] | About 12 GW slated for 2026; 30-50% may slip; later, about 7 of 12 GW delayed or cancelled | 5.0-8.4 | -54%; below our range | C | Announced projects with public dates only. Basis (IT or facility) not stated. |
+
+### 2026: grid hookups
+
+Ours: 12.0 (9.1-15.9) GW. S&P's +17.9 GW is a forecast from December 2025. Since then ERCOT paused large loads and NERC reported slower hookups. Our 12.0 GW is still 1.2 to 1.7 times the old record year.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| S&P Global Market Intelligence / 451 Research (2026-04) [F, secondary] | 82.3 GW in 2026 against 64.4 GW in 2025 (forecast of December 2025) | 17.9 | +49%; above our range | B | Grid-supplied power at facility level; no conversion. |
+| BloombergNEF, reported by Latitude Media (2026-07-21) [F, secondary] | 7.1 GW (record) | 7.1-8.5 | -35%; below our range | B | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+
+### 2027: US data-center power switched on
+
+Ours: 28.8 (21.9-37.4) GW. Goldman Sachs, Gerstner and Morgan Stanley sit at 19-25 GW. SemiAnalysis sits at 41-43 GW. Our site ledger backs 16.6 GW with hard evidence and 24.3 GW with all graded evidence. Use the range, not the point.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 32 GW of global additions in 2027 | 19.4-23.3 | -26%; inside our range | C | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | About 25 GW | 25.0 | -13%; inside our range | C | Taken as facility power. |
+| SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | About 34-36 GW of IT | 40.8-43.2 | +46%; above our range | B | IT x 1.2. |
+| Sightline Climate (now Currence), reported by trade press (2026) [F, secondary] | More than 25 GW scheduled; under 10 GW being built | 10.0-25.0 | -39%; inside our range | C | Low = being built; high = scheduled. Basis not stated. |
+| AIxEnergy (2026) [F, secondary] | 48.4 GW at end-2026 to 108.9 GW by 2030 = 15.1 GW a year | 15.1-18.1 | -42%; below our range | C | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+
+### 2028: US data-center power switched on
+
+Ours: 39.8 (29.6-52.4) GW. Top-down forecasters give 15-26 GW. Morgan Stanley's supply implies about 34 GW. SemiAnalysis gives 75 GW. Projects under construction (66-80 GW) can support 25-35 GW a year in 2027-2028. Our 39.8 GW also needs 21 GW of on-site power in one year. Our P10 (29.6 GW) is a better planning number than our P50.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 35 GW of global additions in 2028 | 21.2-25.4 | -41%; below our range | C | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | 62.2 GW of IT | 74.6 | +88%; above our range | B | IT x 1.2. |
+| AIxEnergy (2026) [F, secondary] | 15.1 GW a year | 15.1-18.1 | -58%; below our range | C | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+
+### 2026-2028: US data-center power switched on, three-year total
+
+Ours: 83.7 (65.7-106) GW. The gap to Morgan Stanley is small. The gap to Goldman Sachs is its slower pace after 2026.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Morgan Stanley (S. Byrd), reported by FourWeekMBA and others (2026-11) [F, secondary] | Need 116 GW; net gap 43 GW, so supply = 73 GW (25 GW under construction, 21 GW of grid connections, the rest turbines, fuel cells and converted mining sites) | 73.0 | -13%; inside our range | B | Taken as facility power. |
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 25 + 32 + 35 GW of global additions | 55.8-67.0 | -27%; inside our range | C | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+
+### 2026-2028: US chips, three-year total (what Morgan Stanley calls the power need)
+
+Ours: 80.0 (69.9-91.4) GW. Morgan Stanley's 116 GW of US need equals our global chip count for the three years (116.7 GW). Our supply-chain work caps the US at about 90 GW even with unlimited money. So we can reproduce only about a quarter of its 43 GW gap. The difference is chip demand, not power supply. We could not check its chip-to-GW conversion.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Morgan Stanley (S. Byrd), reported by FourWeekMBA and others (2026-11) [F, secondary] | About 116 GW (97 GW in September, 74 GW in March) | 116 | +45%; above our range | B | Taken as facility power. Its chip-to-GW conversion and US share are not in the summaries. |
+
+### 2026-2030: US data-center power switched on, five-year total
+
+Ours: 173 (139-214) GW. Outside views other than SemiAnalysis give 71-124 GW (median about 95 GW). SemiAnalysis gives 276 GW. Our grid line matches S&P. The difference is our on-site line and our 2028-2030 pace. This is the least supported number in the model.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 49 GW to 152 GW = +103 GW (its 2030 figure was 125 GW before) | 103-124 | -35%; below our range | B | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| BloombergNEF, reported by Latitude Media (2026-07-21) [F, secondary] | 47 GW to 118 GW = +71 GW (194 GW by 2035) | 71.0-85.2 | -55%; below our range | B | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| Lawrence Berkeley National Laboratory, for the US Department of Energy (2026-06) [F] | 148 GW in 2030 at 50% use; about 53.5 GW in 2025 (234 TWh) = +94.5 GW | 94.5 | -45%; below our range | A | LBNL's own conversion (average load / 0.5). |
+| McKinsey (2026-07-31) [F, secondary] | About 121 GW of IT by 2030, growing 27% a year (so about 37 GW in 2025) | 101 | -42%; below our range | C | IT x 1.2. The 2025 base is our inference from the growth rate. |
+| AIxEnergy (2026) [F, secondary] | 108.9 GW by 2030 against 48.4 GW at end-2026 = +60.5 GW in 2027-2030; plus our 14.7 GW for 2026 | 75.2-87.2 | -53%; below our range | C | High = the 2027-2030 part x 1.2. |
+| SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | 39 GW to 269 GW = +230 GW of IT | 276 | +59%; above our range | B | IT x 1.2. |
+| RAND (2026) [F, secondary] | About 77 GW, from about 1,086 GW planned | 77.0 | -56%; below our range | B | New firm generation. Existing headroom is not counted. |
+
+### 2026-2030: grid hookups, five-year total
+
+Ours: 116 (88.3-152) GW. S&P / 451 Research (a site database) gives 103-119 GW. Utility forecasts give 76-106 GW after Grid Strategies' cut. Ours is 116 GW.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| S&P Global Market Intelligence / 451 Research (2026-04) [F, secondary] | 64.4 GW (2025) to 167 GW (December 2025 outlook) or 183.2 GW (April 2026 monitor) | 103-119 | -5%; inside our range | B | Grid-supplied power at facility level; no conversion. |
+| Grid Strategies, reported by Utility Dive (2025-11-19) [F] | 90 GW in utility forecasts, 'likely overstated by roughly 25 GW'; analysts: about 65 GW | 76.5-106 | -22%; inside our range | A | Peak load / 0.85 = facility capacity. |
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 105 GW of new generation, of which 14 GW behind the meter = 91 GW on the grid | 91.0 | -22%; inside our range | C | Generation built for data centers, not data-center capacity. Shown as published. |
+
+### 2026: on-site power added (nameplate)
+
+Ours: 3.8 (2.8-5.0) GW. Cleanview counts 4.9 GW of on-site gas operating by about October 2026, so about 3-4 GW was added in 2026.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Cleanview (2026-10) [F, secondary] | 4.9 GW operating (about 2 GW at mid-2026); 1-2 GW was already operating before 2026 | 2.9-3.9 | -10%; inside our range | B | Operating total less our estimate of 1-2 GW before 2026. |
+
+### 2026-2030: on-site power added (nameplate), five-year total
+
+Ours: 82.6 (59.0-111) GW. Goldman Sachs's 14 GW is already below the 19-21 GW that operates or is under construction. SemiAnalysis counts 75 GW of equipment reserved. Cleanview counts more than 115 GW planned. Ours is 83 GW.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 14 GW | 14.0 | -83%; below our range | C | As published. |
+| Cleanview (2026-10) [F, secondary] | 4.9 GW operating + 15.8 GW under construction | 18.7-20.7 | -76%; below our range | B | Low = less 2 GW that operated before 2026. |
+| SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | About 75 GW | 75.0 | -9%; inside our range | B | As published. |
+| Cleanview (2026-10) [F, secondary] | More than 115 GW across more than 100 plants | 115 | +39%; above our range | B | As published. Plans, not commitments. |
+
+### 2026: global AI chips shipped
+
+Ours: 29.7 (27.5-32.2) GW, facility power. Bernstein gives 29 GW; Nomura's data-center equivalent is 28.6 GW; ours is 29.7 GW. Our money model gives Nvidia $359B of data-center revenue against about $370B reported.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Bernstein, reported by Moomoo and Longbridge (2026-12) [F, secondary] | 29 GW | 29.0 | -2%; inside our range | B | Taken at face value: its 2026 level is within 3% of ours. |
+| Nomura, reported by AGI Hunt and 456x Research (2026-12-01) [F, secondary] | 44.7 GW of 'computing power capacity'. Nomura says about 51 GW of new data-center additions absorb its 95.5 GW of 2028 supply (ratio 0.534) | 28.6 | -4%; inside our range | C | x 0.534 (Nomura's own ratio of data-center additions to chip capacity in 2028) x 1.2. |
+| Generative Value (2026) [F, secondary] | About 20 GW | 20.0-24.0 | -26%; below our range | C | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+
+### 2027: global AI chips shipped
+
+Ours: 41.1 (36.3-46.2) GW. Outside views give 35-44 GW (median 39.8 GW). Ours is 41.1 GW and our physical ceiling is 43.8 GW. Nvidia's own forecast needs the ceiling.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Nomura, reported by AGI Hunt and 456x Research (2026-12-01) [F, secondary] | 68 GW of 'computing power capacity' (Nvidia VR200 30.3 GW, custom chips 33.4 GW, AMD 4.3 GW) | 43.6 | +6%; inside our range | C | x 0.534 x 1.2, as for 2026. |
+| Bernstein, reported by Moomoo and Longbridge (2026-12) [F, secondary] | 27 / 35.5 / 43.3 GW in 2025-2027 | 36.2-43.3 | -3%; inside our range | C | Low = indexed to our 2026 level (its 2026 is 35.5 GW against our 29.7 GW). High = at face value. |
+| Generative Value (2026) [F, secondary] | 35-40 GW | 35.0-40.0 | -9%; inside our range | C | Taken at face value. |
+
+### 2028: global AI chips shipped
+
+Ours: 45.9 (37.3-55.2) GW. Nomura, Bernstein and SemiAnalysis (before its cut) give 61-64 GW. That is our physical ceiling (59.6 GW), so the supply-chain work is confirmed. Our 45.9 GW is what buyers can pay for. Nomura counts only 37 GW of confirmed data-center capacity for 2028 (about 44 GW on our basis). SemiAnalysis after its cut gives 45.6 GW.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Nomura, reported by AGI Hunt and 456x Research (2026-12-01) [F, secondary] | 95.5 GW of 'computing power capacity'; 'actual new additions of around 51 GW would be sufficient to absorb' it | 61.2 | +33%; above our range | B | Nomura's 51 GW x 1.2. |
+| Bernstein, reported by Moomoo and Longbridge (2026-12) [F, secondary] | 63.5 GW (29 GW in 2026); pessimistic case 50 GW a year from 2028 | 50.0-63.5 | +24%; inside our range | B | Low = its pessimistic case; high = its base case. |
+| SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | 38.0 GW of IT after the cut; 50.5 GW before | 45.6-60.6 | +16%; inside our range | B | IT x 1.2. |
+| Generative Value (2026) [F, secondary] | More than 50 GW | 50.0-60.0 | +20%; inside our range | C | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+
+### 2030: global AI chips shipped
+
+Ours: 53.9 (36.9-76.5) GW. Bernstein gives 50-70 GW. Ours is 53.9 GW.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Bernstein, reported by Moomoo and Longbridge (2026-12) [F, secondary] | 70 GW; pessimistic case 50 GW | 50.0-70.0 | +11%; inside our range | B | Low = its pessimistic case; high = its base case. |
+
+### 2030: US AI capacity in service from the 2026-2030 cohorts
+
+Ours: 125 (104-150) GW. LBNL builds from IDC and Omdia shipments. Its range is -20% to +30% around the reference case.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Lawrence Berkeley National Laboratory, for the US Department of Energy (2026-06) [F] | 357 TWh for AI servers in 2030; idle power 20% of rated; utilization 80% (training) and 20% (inference); training 20% of AI power | 92.6-113 | -18%; inside our range | A | Low = average draw x PUE 1.136 / 0.5 (LBNL's rule for interconnection capacity). High = rated server power (average draw / 0.456) x 1.05 x 1.2. |
+
+### 2027: capex of Alphabet, Amazon, Meta and Microsoft
+
+Ours: 1055 (910-1225) $B. Our mode is $1,055B and our top is $1,225B. Consensus is about $1,100B. In 2024-2026 the actual beat the year-ahead consensus by 25-39%. A repeat is outside our range.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| JPMorgan, reported by Yahoo Finance and Investing.com (2026-12) [F, secondary] | About $1.1 trillion, up $175B in one quarter | 1100 | +4%; inside our range | B | Same four companies as ours. |
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | $1.2 trillion | 1200 | +14%; inside our range | C | The group of companies is not stated in the summaries. |
+
+### 2027: capex of the four plus Oracle
+
+Ours: 1155 (980-1355) $B. JPMorgan's $1.27 trillion is inside our range ($980B to $1,355B).
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| JPMorgan, reported by Yahoo Finance and Investing.com (2026-12) [F, secondary] | $1.27 trillion (+58%); 'before growth rates slow sharply in 2028' | 1270 | +10%; inside our range | B | Compared with our four plus Oracle. |
+
+### 2028: capex of Alphabet, Amazon, Meta and Microsoft
+
+Ours: 1155 (860-1348) $B. Goldman Sachs gives $1.4 trillion (its group may be wider). JPMorgan says growth slows sharply in 2028. Our mode is $1,155B and our top is $1,348B.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | $1.4 trillion | 1400 | +21%; above our range | C | The group of companies is not stated in the summaries. |
+
+### Calendar 2027: Nvidia data-center revenue that buyers fund
+
+Ours: 576 (491-675) $B. Our buyers fund $576B. The Street has about $656B and the company's forecast implies $668-707B. Either capex beats our range by about 20%, or Nvidia misses. The Street's capex numbers and its Nvidia numbers do not agree with each other on our arithmetic.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Nvidia (2026-11-17) [F] | About 75% growth (raised from 70%); fiscal 2027 data-center revenue about $392.7B | 668-707 | +19%; inside our range | A | x 1.70 to x 1.80. |
+| Nvidia (2026-11-17) [F] | $688.7B of total revenue (Bernstein: above $740B) | 656-705 | +18%; inside our range | B | x 0.953 = the data-center share of fiscal 2027 revenue. |
+
+### 2030: US data-center electricity use on our path
+
+Ours: 695 / 818 / 1012 TWh. Energy forecasts test how hard the chips run, not how many GW are built. Capacity-linked revenue (equipment, hookups, take-or-pay contracts) is safer than energy-linked revenue (fuel volumes, merchant power).
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Lawrence Berkeley National Laboratory, for the US Department of Energy (2026-06) [F] | 649 TWh in the reference case; 521-843 TWh across scenarios | 521-843 | -2%; inside our range | A | As published. |
+| S&P Global Market Intelligence / 451 Research (2026-04) [F, secondary] | 728 TWh (366 TWh in 2025) | 728 | +5%; inside our range | B | As published. |
+| EPRI (2026-02) [F, secondary] | About 380-790 TWh (9-17% of US electricity) | 380-790 | -16%; inside our range | B | As published. |
+| IEA (2026) [F, secondary] | About 425-430 TWh | 425-430 | -38%; below our range | B | As published. |
+
+## 3. P(chips are the limit) in each outside world
+
+**2027**
+
+| Power path \ Chip path | Low (memory tax, substrates short) | Ours (money caps) | Money x 1.3 | At the physical ceilings |
+|---|---|---|---|---|
+| SemiAnalysis-like (about 300 GW in five years) | 100% | 100% | 100% | 100% |
+| Ours (172 GW) | 84% | 71% | 63% | 62% |
+| Government pace (159 GW) | 65% | 49% | 40% | 38% |
+| About 25 GW a year (120 GW) | 38% | 23% | 16% | 15% |
+| About 17 GW a year (82 GW) | 2% | 0% | 0% | 0% |
+
+**2028**
+
+| Power path \ Chip path | Low (memory tax, substrates short) | Ours (money caps) | Money x 1.3 | At the physical ceilings |
+|---|---|---|---|---|
+| SemiAnalysis-like (about 300 GW in five years) | 100% | 100% | 100% | 100% |
+| Ours (172 GW) | 93% | 92% | 75% | 66% |
+| Government pace (159 GW) | 85% | 84% | 60% | 50% |
+| About 25 GW a year (120 GW) | 32% | 30% | 9% | 6% |
+| About 17 GW a year (82 GW) | 1% | 1% | 0% | 0% |
+
+**2030**
+
+| Power path \ Chip path | Low (memory tax, substrates short) | Ours (money caps) | Money x 1.3 | At the physical ceilings |
+|---|---|---|---|---|
+| SemiAnalysis-like (about 300 GW in five years) | 100% | 100% | 99% | 98% |
+| Ours (172 GW) | 84% | 83% | 67% | 60% |
+| Government pace (159 GW) | 76% | 75% | 56% | 49% |
+| About 25 GW a year (120 GW) | 40% | 39% | 19% | 16% |
+| About 17 GW a year (82 GW) | 4% | 4% | 1% | 1% |
+
+## 4. Three sets of weights
+
+| Weights | P(chips bind) 2027 | 2028 | 2029 | 2030 | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | P(neither) | Energized 2026-2030, mean GW |
+|---|---|---|---|---|---|---|---|---|
+| inside_view | 64% | 90% | 88% | 81% | 64% | 6% | 30% | 142 |
+| reconciled | 46% | 57% | 58% | 55% | 36% | 34% | 30% | 136 |
+| outside_view | 31% | 35% | 38% | 38% | 22% | 55% | 24% | 128 |
+
+## 5. Break-even on the power path
+
+| Year | Our chips: k | power-on, GW | Chips at capacity: k | power-on, GW |
+|---|---|---|---|---|
+| 2027 | 0.9 | 25.9 | 0.948 | 27.3 |
+| 2028 | 0.703 | 27.9 | 0.908 | 36.1 |
+| 2029 | 0.695 | 30.1 | 0.899 | 39.0 |
+| 2030 | 0.708 | 32.1 | 0.918 | 41.6 |
+
+## 6. The money ladder
+
+| Case | Global chips 2027 | 2028 | P(chips bind) 2027 | 2028 | 2030 | Idle power, end-2030, P50 |
+|---|---|---|---|---|---|---|
+| Our base (money caps chips) | 41.1 | 45.9 | 71% | 92% | 83% | 36.6 |
+| Money x 1.1 | 42.5 | 50.0 | 66% | 87% | 77% | 27.7 |
+| Money x 1.2 (Nvidia's guide funded) | 43.0 | 53.3 | 64% | 80% | 72% | 20.8 |
+| Money x 1.3 (capex beats consensus as in 2024-2026) | 43.1 | 55.7 | 63% | 75% | 67% | 15.9 |
+| Chips at the physical ceilings | 43.5 | 59.1 | 62% | 66% | 60% | 8.3 |
+
+## 7. Back-test of 2025-2026
+
+| Item | Ours | Outside | Result |
+|---|---|---|---|
+| 2025: US data-center power added | 12.4 GW (the model's 2025 base) | +12.9 GW of grid power (S&P / 451 Research: 64.4 GW, +25%) | Pass: we are 4% lower. |
+| 2026: Nvidia data-center revenue implied by our chip count and prices | $359B | About $370B (three reported quarters plus the guide) | Pass: we are 3% lower. |
+| 2026: on-site power added (nameplate) | 3.75 GW (2.8-5.0) | 2.9-3.9 GW added to about October (Cleanview: 4.9 GW operating) | Pass: inside the range. |
+| 2026: metered commercial load growth against our additions | 13.6 GW a year added on average in 2025-2026 (12.4 and 14.7) | +7.0 GW of average load (EIA-861M, year to September 2026) | Pass at LBNL's 50% use of capacity (implied use: 51%). Fail at the doc's 70% (we would be 36% too high). |
+| 2026: LBNL's growth against the meters | Our on-site load of 2.7 GW is not in EIA sales (about 12 TWh at 50% use) | LBNL +68 TWh; EIA STEO commercial sales +58.5 TWh | Consistent: LBNL less on-site supply is about 56 TWh, against 58.5 TWh metered. |
+| 2026: which side is short | Power is the limit in 94% of runs | Vacancy 1-2%; all four large buyers short of capacity; Nvidia beat its guide | Pass (direction). |
+| 2026: capex of the four large buyers | $734B (mode) | About $730B of guidance | Not a test: our input is the guidance. |
+| 2026: data-center construction spending (leads power-on by 12-18 months) | 2027 additions +96% on 2026 | Census: $74.5B annual rate in 2026 against $49.7B in 2025 = +50% | Caution: spending growth supports about 22 GW in 2027, not 28.8 GW. Census counts structures only, so this is a weak test. |
+
+## 8. Energy in 2030 on our path
+
+| Conversion | TWh, P50 (P10-P90) |
+|---|---|
+| at lbnl reference utilization | 695 (617-785) |
+| at lbnl high inference utilization | 818 (719-932) |
+| at 70pct load factor of design peak | 1012 (880-1166) |
+
+LBNL: 649 TWh (521-843). LBNL's US AI capacity in 2030 on our basis: 92.6-113 GW; ours: 125 (104-150) GW.
+
+## 9. How the outside forecasts moved
+
+| Who | What | Path | Change |
+|---|---|---|---|
+| S&P Global / 451 Research | Grid power to US data centers in 2030, GW | 117 (2025-06) -> 134 (2025-09) -> 167 (2025-12) -> 183 (2026-04) | +56% |
+| Goldman Sachs | US data-center capacity in 2030, GW | 125 (before 2026-11) -> 152 (2026-11) | +22% |
+| BloombergNEF | US data-center power demand in 2035, GW | 78.0 (2025-04) -> 106 (2025-12) -> 194 (2026-07) | +149% |
+| Morgan Stanley | US power need from chips through 2028, GW | 74.0 (2026-03) -> 97.0 (2026-09) -> 116 (2026-11) | +57% |
+| NERC | Ten-year growth of US summer peak demand, GW | 132 (2024 LTRA) -> 224 (2025 LTRA) | +70% |
+
+Every top-down forecast in this list moved up at each update, by 22% to 149% in 5 to 15 months. This is a reason not to treat the present top-down numbers as a ceiling. It is not proof that the next update also moves up: NERC and ERCOT cut near-term forecasts in 2026 because loads came online late.
+
+## 10. What we could not check
+
+- We could not read the primary notes of Morgan Stanley, Goldman Sachs, Nomura, Bernstein, JPMorgan, S&P / 451 Research, BloombergNEF (paid parts), Wood Mackenzie, RAND, EPRI and McKinsey. Their numbers come from search summaries and press reports [F, secondary].
+- Goldman Sachs's unit (IT load or facility power) is not stated in the summaries. We show both readings.
+- Morgan Stanley's conversion from chips to GW of US need is not in the summaries.
+- Nomura's 'computing power capacity' is 1.5 times our count in 2026. We use its own ratio of data-center additions to chip capacity (0.534) to compare.
+- LBNL does not print its operational power fraction or its unit power by year. Our conversion of its energy to capacity uses 1.0 and is an upper bound on energy.
+- No rating-agency report on overbuilding was found in two search batches.
+- TSMC's N2 and N3 capacity was not re-researched in this round.

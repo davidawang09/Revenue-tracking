@@ -1,0 +1,390 @@
+"""Reconciliation with outside reports (2026-12-16).
+
+Reads the database of outside figures (recon/inputs/outside_reports.json) and the model outputs, puts each outside
+figure on our basis with the factor stated in the database, and scores each of our headline numbers against them.
+It also blends the grid of outside "worlds" that the gap model ran (key recon_grid) with three sets of weights.
+
+Writes recon/out/recon.json and recon/out/scorecard.md. No random draws: every number comes from the inputs.
+
+Usage: python3 -I recon/build_recon.py recon/inputs/outside_reports.json model/results/gap_results_v4.json \
+           model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json \
+           recon/out/recon.json recon/out/scorecard.md
+"""
+import json, sys
+
+db_path, gap_path, ci_path, mb_path, mi_path, out_path, md_path = sys.argv[1:8]
+DB = json.load(open(db_path, encoding="utf-8"))
+GAP = json.load(open(gap_path))
+CI = json.load(open(ci_path))
+MB = json.load(open(mb_path))
+MI = json.load(open(mi_path))
+YEARS = GAP["years"]
+BASE = {r["year"]: r for r in GAP["base"]}
+SUMS = GAP["recon_sums"]
+GRID = GAP["recon_grid"]
+SRC = {s["id"]: s for s in DB["sources"]}
+
+
+def r1(x):
+    return None if x is None else round(float(x) + 1e-9, 1)
+
+
+def r3(x):
+    return round(float(x) + 1e-12, 3)
+
+
+# ---------------------------------------------------------------- energy bridge (LBNL's ratios on our capacity)
+L = DB["conversions"]["lbnl"]
+
+
+def avg_fraction(idle, u_inf):
+    """Average draw of an AI server as a share of its rated power, LBNL's formula with our reading of its inputs."""
+    a = L["operational_power_fraction"]
+    tr = L["utilization_training"] * a + (1 - L["utilization_training"]) * idle
+    inf = u_inf * a + (1 - u_inf) * idle
+    return L["training_share_of_ai_power_2030"] * tr + (1 - L["training_share_of_ai_power_2030"]) * inf
+
+
+F_REF = avg_fraction(L["idle_fraction"], L["utilization_inference"])
+F_HIGH = avg_fraction(L["high_inference"]["idle_fraction"], L["high_inference"]["utilization_inference"])
+IT2FAC = DB["conversions"]["it_to_facility"]
+SRV2FAC = IT2FAC * L["servers_to_it"]                       # rated server GW -> our facility GW
+lbnl_ai_avg_gw = L["ai_server_twh_2030"] / 8.76              # average draw of AI servers, GW
+lbnl_rated_gw = lbnl_ai_avg_gw / F_REF                       # rated AI server power in service in 2030
+lbnl_stock_hi = lbnl_rated_gw * SRV2FAC                      # on our facility basis (bottom-up)
+lbnl_stock_lo = lbnl_ai_avg_gw * L["pue_ai_2030"] / L["interconnection_utilization"]   # LBNL's flat 50% rule
+stock = SUMS["us_ai_stock_mid_2030"]                         # p10, p50, p90: 2026-2030 cohorts, average over 2030
+lbnl_ai_fac_twh = L["ai_server_twh_2030"] * L["pue_ai_2030"]
+non_ai_twh = L["total_twh_2030"] - lbnl_ai_fac_twh
+
+
+def our_twh(stock_gw, frac):
+    return non_ai_twh + stock_gw / SRV2FAC * frac * 8.76 * L["pue_ai_2030"]
+
+
+def our_twh_lf(stock_gw, lf):
+    return non_ai_twh + stock_gw * lf * 8.76
+
+
+ENERGY = {
+    "basis": "US data-center electricity in 2030 on our path. AI part = our US AI capacity in service from the 2026-2030 cohorts "
+             "(average over 2030; LBNL's 5-year life keeps the same cohorts) converted with LBNL's ratios. Non-AI part = LBNL's.",
+    "lbnl_average_draw_share_of_rated": {"reference": r3(F_REF), "high_inference": r3(F_HIGH)},
+    "lbnl_non_ai_twh_2030": r1(non_ai_twh),
+    "our_us_ai_stock_gw_p10_p50_p90": stock,
+    "our_twh_2030": {
+        "at_lbnl_reference_utilization": [r1(our_twh(s, F_REF)) for s in stock],
+        "at_lbnl_high_inference_utilization": [r1(our_twh(s, F_HIGH)) for s in stock],
+        "at_70pct_load_factor_of_design_peak": [r1(our_twh_lf(s, DB["conversions"]["doc_load_factor"])) for s in stock],
+    },
+    "implied_use_of_design_peak": {"reference": r3(F_REF * L["pue_ai_2030"] / SRV2FAC), "high_inference": r3(F_HIGH * L["pue_ai_2030"] / SRV2FAC)},
+    "lbnl_us_ai_stock_2030_on_our_basis_gw": {"at_its_50pct_rule": r1(lbnl_stock_lo), "bottom_up_from_its_utilization": r1(lbnl_stock_hi)},
+}
+
+# ---------------------------------------------------------------- our values for each test
+B4 = ("Alphabet", "Amazon", "Microsoft", "Meta")
+
+
+def capex(names, year):
+    return [sum(MI["buyers"][n]["capex_b"][year][i] for n in names) for i in range(3)]
+
+
+def ours(path):
+    """Returns (p10 or low, p50 or mode, p90 or high, kind)."""
+    k = path.split(".")
+    if k[0] == "base":
+        return (*BASE[int(k[2])][k[1]], "p10_p50_p90")
+    if k[0] == "sums":
+        v = SUMS[k[1]] if len(k) == 2 else SUMS[k[1]][k[2]]
+        return (*v, "p10_p50_p90")
+    if k[0] == "onsite_np":
+        return (*SUMS["btm_nameplate_by_year"][k[1]], "p10_p50_p90")
+    if k[0] == "capex":
+        return (*capex(B4 + (("Oracle",) if k[1] == "big5" else ()), k[2]), "low_mode_high")
+    if path == "money.nvidia_2027":
+        return (*MB["y2027"]["nvidia_revenue_buyers_fund_b_p10_p50_p90"], "p10_p50_p90")
+    if path == "energy.2030":
+        e = ENERGY["our_twh_2030"]
+        return (e["at_lbnl_reference_utilization"][1], e["at_lbnl_high_inference_utilization"][1],
+                e["at_70pct_load_factor_of_design_peak"][1], "lbnl_use__high_inference__70pct_load_factor")
+    raise KeyError(path)
+
+
+def median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    return xs[n // 2] if n % 2 else 0.5 * (xs[n // 2 - 1] + xs[n // 2])
+
+
+# One outside figure is computed here, not typed in: LBNL's US AI capacity in 2030 on our basis
+COMPUTED = {"lbnl_stock": dict(id="lbnl_stock_2030", source="lbnl_2025_update", what="LBNL reference case: US AI capacity in service in 2030, on our basis",
+                               as_published="357 TWh for AI servers in 2030; idle power 20% of rated; utilization 80% (training) and 20% (inference); training 20% of AI power",
+                               lo=lbnl_stock_lo, hi=lbnl_stock_hi, factor_lo=1.0, factor_hi=1.0, quality="A", note="LBNL's own range is 521-843 TWh around 649 TWh.",
+                               in_outside_range=True,
+                               factor_note="Low = average draw x PUE 1.136 / 0.5 (LBNL's rule for interconnection capacity). High = rated server power "
+                                           "(average draw / %.3f) x 1.05 x 1.2." % F_REF)}
+TESTS = []
+for t in DB["tests"]:
+    lo, mid, hi, kind = ours(t["ours"])
+    rows = []
+    for d in DB["datapoints"] + ([dict(COMPUTED[t["computed"]], test=t["id"])] if t.get("computed") else []):
+        if d["test"] != t["id"]:
+            continue
+        olo, ohi = d["lo"] * d["factor_lo"], d["hi"] * d["factor_hi"]
+        if olo > ohi:
+            olo, ohi = ohi, olo
+        om = 0.5 * (olo + ohi)
+        ref = mid if kind != "lbnl_use__high_inference__70pct_load_factor" else lo
+        pos = "below our range" if ohi < lo else ("above our range" if olo > hi else "inside our range")
+        rows.append({"id": d["id"], "source": d["source"], "publisher": SRC[d["source"]]["publisher"], "date": SRC[d["source"]]["date"],
+                     "label": SRC[d["source"]]["label"], "quality": d["quality"], "what": d["what"], "as_published": d["as_published"],
+                     "factor_note": d["factor_note"], "on_our_basis": [r1(olo), r1(ohi)], "mid": r1(om),
+                     "ratio_to_ours": r3(om / ref), "position": pos, "note": d["note"], "in_outside_range": d["in_outside_range"]})
+    used = [r for r in rows if r["in_outside_range"]]
+    res = {"id": t["id"], "name": t["name"], "unit": t["unit"], "ours": [r1(lo), r1(mid), r1(hi)], "ours_kind": kind, "rows": rows,
+           "n_outside": len(used), "n_sources": len({r["source"] for r in used}),
+           "verdict": t["verdict"], "who_is_more_likely_right": t["who"],
+           "conviction_before": t["conviction_before"], "conviction_after": t["conviction_after"]}
+    if used:
+        olo, ohi = min(r["on_our_basis"][0] for r in used), max(r["on_our_basis"][1] for r in used)
+        om = median([r["mid"] for r in used])
+        ref = mid if kind != "lbnl_use__high_inference__70pct_load_factor" else lo
+        diff = ref / om - 1
+        if abs(diff) <= 0.10:
+            rule = "within 10% of the outside median"
+        elif olo <= ref <= ohi:
+            rule = "inside the outside range, %d%% %s the outside median" % (round(abs(diff) * 100), "above" if diff > 0 else "below")
+        else:
+            rule = "%s the outside range (%d%% %s the outside median)" % ("above" if ref > ohi else "below", round(abs(diff) * 100),
+                                                                              "above" if diff > 0 else "below")
+        res.update({"outside_range": [r1(olo), r1(ohi)], "outside_median": r1(om), "ours_vs_outside_median": r3(diff), "rule_check": rule,
+                    "outside_median_inside_our_range": bool(lo <= om <= hi)})
+    TESTS.append(res)
+
+# ---------------------------------------------------------------- the grid of worlds, blended
+PW, CW = GRID["power_worlds"], GRID["chip_worlds"]
+CELLS = GRID["cells"]
+
+
+def blend(wset, fn):
+    tot = 0.0
+    for p, wp in wset["power"].items():
+        for c, wc in wset["chips"].items():
+            tot += wp * wc * fn(CELLS[p][c])
+    return tot
+
+
+BLENDS = {}
+for name, wset in DB["weights"].items():
+    assert abs(sum(wset["power"].values()) - 1) < 1e-9 and abs(sum(wset["chips"].values()) - 1) < 1e-9, name
+    b = {"weights": {"power": wset["power"], "chips": wset["chips"]}, "why": wset["why"],
+         "p_chips_bind": {str(y): r3(blend(wset, lambda cell, t=t: cell[t]["p_chips_bind"])) for t, y in enumerate(YEARS)}}
+    for t, y in ((2, 2028), (4, 2030)):
+        ip20 = blend(wset, lambda cell, t=t: cell[t]["p_idle_power_gt"]["20"])
+        ic20 = blend(wset, lambda cell, t=t: cell[t]["p_idle_chips_gt"]["20"])
+        b["end_%d" % y] = {
+            "p_idle_power_gt_gw": {x: r3(blend(wset, lambda cell, t=t, x=x: cell[t]["p_idle_power_gt"][x])) for x in ("0", "10", "20", "40")},
+            "p_idle_chips_gt_gw": {x: r3(blend(wset, lambda cell, t=t, x=x: cell[t]["p_idle_chips_gt"][x])) for x in ("0", "10", "20", "40")},
+            "p_neither_stock_above_20_gw": r3(1 - ip20 - ic20),
+            "mean_idle_power_gw": r1(blend(wset, lambda cell, t=t: cell[t]["mean_idle_power_end"])),
+            "mean_idle_chips_gw": r1(blend(wset, lambda cell, t=t: cell[t]["mean_idle_chips_end"])),
+            "weighted_median_idle_power_gw": r1(blend(wset, lambda cell, t=t: cell[t]["idle_power_end"][1])),
+            "weighted_median_idle_chips_gw": r1(blend(wset, lambda cell, t=t: cell[t]["idle_chips_end"][1])),
+        }
+    b["mean_energized_gw"] = {str(y): r1(blend(wset, lambda cell, t=t: cell[t]["mean_energized"])) for t, y in enumerate(YEARS)}
+    b["mean_energized_2026_2030_gw"] = r1(sum(blend(wset, lambda cell, t=t: cell[t]["mean_energized"]) for t in range(5)))
+    b["weighted_p50_total_on_gw"] = {str(y): r1(blend(wset, lambda cell, t=t: cell[t]["total_on"][1])) for t, y in enumerate(YEARS)}
+    b["weighted_p50_chip_us_gw"] = {str(y): r1(blend(wset, lambda cell, t=t: cell[t]["chip_us"][1])) for t, y in enumerate(YEARS)}
+    b["weighted_p50_chip_global_gw"] = {str(y): r1(blend(wset, lambda cell, t=t: cell[t]["chip_global"][1])) for t, y in enumerate(YEARS)}
+    BLENDS[name] = b
+# check: the inside view must reproduce the doc's 70 / 30 weighted values
+CHECK_INSIDE = {y: [BLENDS["inside_view"]["p_chips_bind"][y], GAP["weighted"][y]] for y in GAP["weighted"]}
+assert all(abs(a - b) < 0.0015 for a, b in CHECK_INSIDE.values()), CHECK_INSIDE
+
+MATRIX = {str(y): {p: {c: CELLS[p][c][t]["p_chips_bind"] for c in CW} for p in PW} for t, y in enumerate(YEARS)}
+IDLE = {str(y): {p: {c: {"idle_power_p50": CELLS[p][c][t]["idle_power_end"][1], "idle_chips_p50": CELLS[p][c][t]["idle_chips_end"][1],
+                         "p_idle_power_gt_20": CELLS[p][c][t]["p_idle_power_gt"]["20"], "p_idle_chips_gt_20": CELLS[p][c][t]["p_idle_chips_gt"]["20"]}
+                     for c in CW} for p in PW} for t, y in ((2, 2028), (4, 2030))}
+PATHS = {"power_total_on_p50": {p: [CELLS[p]["ours"][t]["total_on"][1] for t in range(5)] for p in PW},
+         "chip_global_p50": {c: [CELLS["ours"][c][t]["chip_global"][1] for t in range(5)] for c in CW},
+         "chip_us_p50": {c: [CELLS["ours"][c][t]["chip_us"][1] for t in range(5)] for c in CW}}
+COUNT = {str(y): {"cells_with_chips_binding_in_most_runs": sum(1 for p in PW for c in CW if CELLS[p][c][t]["p_chips_bind"] >= 0.5), "cells": len(PW) * len(CW)}
+         for t, y in enumerate(YEARS)}
+
+# ---------------------------------------------------------------- break-even on the power path
+SW = GRID["power_sweep"]["rows"]
+
+
+def cross(chip_key, t):
+    """k where P(chips bind) = 0.5 in year t, by straight-line interpolation between sweep points; and the power at that k."""
+    for a, b in zip(SW, SW[1:]):
+        pa, pb = a[chip_key]["p_chips_bind"][t], b[chip_key]["p_chips_bind"][t]
+        if (pa - 0.5) * (pb - 0.5) <= 0 and pa != pb:
+            w = (0.5 - pa) / (pb - pa)
+            k = a["k"] + w * (b["k"] - a["k"])
+            gw = a[chip_key]["total_on_p50"][t] + w * (b[chip_key]["total_on_p50"][t] - a[chip_key]["total_on_p50"][t])
+            return {"k": r3(k), "total_on_gw": r1(gw)}
+    return None
+
+
+BREAKEVEN = {"basis": "Our power path x k in 2027-2030 (2026 unchanged). k and the P50 power-on at which chips bind in half of the runs.",
+             "our_chips": {str(y): cross("ours", t) for t, y in enumerate(YEARS) if t > 0},
+             "chips_at_capacity": {str(y): cross("at_capacity", t) for t, y in enumerate(YEARS) if t > 0},
+             "sweep": [{"k": r["k"], "p_chips_bind_our_chips": r["ours"]["p_chips_bind"], "p_chips_bind_chips_at_capacity": r["at_capacity"]["p_chips_bind"],
+                        "total_on_p50": r["ours"]["total_on_p50"], "idle_power_end_p50": r["ours"]["idle_power_end_p50"],
+                        "idle_chips_end_p50": r["ours"]["idle_chips_end_p50"]} for r in SW]}
+
+# ---------------------------------------------------------------- the money ladder
+S = GAP["scenarios"]
+LADDER = []
+for label, key, f in (("Our base (money caps chips)", None, 1.0), ("Money x 1.1", "recon_money_x1_1", 1.1), ("Money x 1.2 (Nvidia's guide funded)", "recon_money_x1_2", 1.2),
+                      ("Money x 1.3 (capex beats consensus as in 2024-2026)", "recon_money_x1_3", 1.3), ("Chips at the physical ceilings", "chips_at_capacity_2028", None)):
+    rows = GAP["base"] if key is None else S[key]
+    LADDER.append({"case": label, "factor": f, "chip_global_p50": [r["chip_global"][1] for r in rows], "chip_us_p50": [r["chip_us"][1] for r in rows],
+                   "p_chips_bind": [r["p_chips_bind"] for r in rows], "idle_power_end_2030": rows[4]["idle_power_end"],
+                   "p_money_sets": None if key is None or not key.startswith("recon_money") else
+                   {"2027": CI["recon_money"][key[-4:]]["p_money_sets_2027"], "2028": CI["recon_money"][key[-4:]]["p_money_sets_2028"]}})
+LADDER[0]["p_money_sets"] = {"2027": MB["y2027"]["p_money_below_physical"], "2028": MB["y2028"]["p_money_below_capacity"]}
+
+# ---------------------------------------------------------------- projects under construction against each power path
+UC = {"jll_north_america_mid_2026_gw": 66.0, "wood_mackenzie_us_q3_2026_gw": 80.0,
+      "basis": "GW that each power path switches on from mid-2026 to the end of 2028 (half of 2026, plus 2027 and 2028), as a share "
+               "of what was under construction (JLL: North America, mid-2026; Wood Mackenzie: US, Q3 2026). Above 100% means that "
+               "projects not yet under construction must also finish by the end of 2028.",
+      "paths": {}}
+for p in PW:
+    tot = [CELLS[p]["ours"][t]["total_on"][1] for t in range(3)]
+    need = 0.5 * tot[0] + tot[1] + tot[2]
+    UC["paths"][p] = {"gw_mid_2026_to_end_2028": r1(need), "share_of_jll": r3(need / 66.0), "share_of_wood_mackenzie": r3(need / 80.0)}
+
+# ---------------------------------------------------------------- chips: ceiling check
+CEIL = {"physical_ceiling_2027_gw_p10_p50_p90": MB["y2027"]["lowest_physical_ceiling_p10_p50_p90"],
+        "chips_2027_without_money_cap_p10_p50_p90": MB["y2027"]["chips_v41_p10_p50_p90"],
+        "capacity_ceiling_2028_gw_p10_p50_p90": CI["capacity_2028"]["ceiling_gw_p10_p50_p90"],
+        "money_ceiling_gw_p10_p50_p90": {"2027": MB["money_gw"]["2027"], "2028": MB["money_gw"]["2028"]},
+        "nvidia_2027": {"buyers_fund_b": MB["y2027"]["nvidia_revenue_buyers_fund_b_p10_p50_p90"], "guide_b": MB["y2027"]["nvidia_fy28_guide_dc_b_p10_p50_p90"],
+                        "p_guide_above_funded": MB["y2027"]["p_nvidia_guide_above_funded"],
+                        "capex_scale_to_fund_guide": MB["capex_needed_to_fund_nvidia_fy28_guide"]["capex_scale_on_all_2027_buyers"]},
+        "nvidia_2026_check": {"implied_b": MB["calibration_2026"]["implied_nvidia_revenue_2026_raw_b_p10_p50_p90"], "reported_about_b": 370.0}}
+sell = [r for t in TESTS if t["id"] == "chips_2028" for r in t["rows"] if r["id"] in ("nom_2028", "bern_2028", "sa_chips_2028")]
+CEIL["sell_side_supply_2028_on_our_basis_gw"] = {r["id"]: r["on_our_basis"][1] for r in sell}
+c28 = CI["capacity_2028"]["ceiling_gw_p10_p50_p90"][1]
+CEIL["sell_side_vs_our_2028_ceiling"] = {r["id"]: r3(r["on_our_basis"][1] / c28 - 1) for r in sell}
+
+# ---------------------------------------------------------------- evidence tallies
+EV = {}
+for e in DB["evidence"]:
+    EV.setdefault(e["test"], {"for": [], "against": []})[e["side"]].append(
+        {"publisher": SRC[e["source"]]["publisher"], "date": SRC[e["source"]]["date"], "label": SRC[e["source"]]["label"], "text": e["text"]})
+
+OUT = {
+    "basis": {"as_of": DB["as_of"], "inputs": db_path, "gap_results": gap_path, "chip_inputs": ci_path, "money": mb_path,
+              "our_basis": DB["our_basis"], "n_sources": len(DB["sources"]), "n_figures": len(DB["datapoints"]),
+              "n_evidence_items": len(DB["evidence"]), "n_tests": len(TESTS),
+              "sources_by_access": {k: sum(1 for s in DB["sources"] if s["label"].startswith(k)) for k in ("[F]", "[F, secondary]")}},
+    "tests": TESTS,
+    "evidence": EV,
+    "worlds": {"power": DB["worlds"]["power"], "chips": DB["worlds"]["chips"], "paths": PATHS},
+    "p_chips_bind_by_world": MATRIX,
+    "idle_stocks_by_world": IDLE,
+    "count_of_worlds": COUNT,
+    "blends": BLENDS,
+    "check_inside_view_vs_doc_weighted": CHECK_INSIDE,
+    "breakeven_power": BREAKEVEN,
+    "money_ladder": LADDER,
+    "under_construction": UC,
+    "chip_ceilings": CEIL,
+    "energy_2030": ENERGY,
+    "backtest": DB["backtest"],
+    "capex_base_rate": DB["capex_base_rate"],
+    "revisions": [dict(r, change=r3(r["path"][-1][1] / r["path"][0][1] - 1)) for r in DB.get("revisions", [])],
+    "revisions_note": DB.get("revisions_note", ""),
+    "not_checked": DB["not_checked"],
+}
+json.dump(OUT, open(out_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+# ---------------------------------------------------------------- scorecard in markdown
+def fmt(v):
+    return "-" if v is None else ("%.0f" % v if abs(v) >= 100 else "%.1f" % v)
+
+
+def band(v):
+    return "%s (%s-%s)" % (fmt(v[1]), fmt(v[0]), fmt(v[2]))
+
+
+M = ["# Reconciliation with outside reports: scorecard", "",
+     "As of %s. %d sources, %d outside figures, %d tests. Written by recon/build_recon.py; do not edit by hand." % (
+         DB["as_of"], len(DB["sources"]), len(DB["datapoints"]), len(TESTS)), "",
+     "## 1. Each headline number against outside reports", "",
+     "| Test | Ours, P50 (P10-P90) | Outside range, our basis | Outside median | Ours vs median | Sources | Verdict | Conviction |",
+     "|---|---|---|---|---|---|---|---|"]
+for t in TESTS:
+    if t["ours_kind"].startswith("lbnl"):
+        o = "%s / %s / %s (LBNL use / high inference / 70%% load factor)" % tuple(fmt(x) for x in t["ours"])
+    else:
+        o = band(t["ours"])
+    M.append("| %s | %s | %s | %s | %s | %d | %s | %s -> %s |" % (
+        t["name"], o, "-" if "outside_range" not in t else (fmt(t["outside_range"][0]) if t["outside_range"][0] == t["outside_range"][1] else "%s-%s" % tuple(fmt(x) for x in t["outside_range"])),
+        fmt(t.get("outside_median")), "-" if "ours_vs_outside_median" not in t else "%+d%%" % round(t["ours_vs_outside_median"] * 100),
+        t["n_sources"], t["verdict"], t["conviction_before"], t["conviction_after"]))
+M += ["", "## 2. The outside figures, one row each", ""]
+for t in TESTS:
+    M += ["### %s" % t["name"], "", "Ours: %s %s. %s" % (band(t["ours"]) if not t["ours_kind"].startswith("lbnl") else " / ".join(fmt(x) for x in t["ours"]), t["unit"], t["who_is_more_likely_right"]), "",
+          "| Source | As published | On our basis | Against ours | Quality | Conversion |", "|---|---|---|---|---|---|"]
+    for r in t["rows"]:
+        M.append("| %s (%s) %s | %s | %s | %s | %s | %s |" % (r["publisher"], r["date"], r["label"], r["as_published"],
+                 fmt(r["on_our_basis"][0]) if r["on_our_basis"][0] == r["on_our_basis"][1] else "%s-%s" % tuple(fmt(x) for x in r["on_our_basis"]),
+                 "%+d%%; %s" % (round((r["ratio_to_ours"] - 1) * 100), r["position"]), r["quality"], r["factor_note"]))
+    M.append("")
+PN = {"sa_like": "SemiAnalysis-like (about 300 GW in five years)", "ours": "Ours (172 GW)", "gov_pace": "Government pace (159 GW)",
+      "pace_25gw": "About 25 GW a year (120 GW)", "pace_17gw": "About 17 GW a year (82 GW)"}
+CN = {"low": "Low (memory tax, substrates short)", "ours": "Ours (money caps)", "money_x1_3": "Money x 1.3", "at_capacity": "At the physical ceilings"}
+M += ["## 3. P(chips are the limit) in each outside world", ""]
+for y in ("2027", "2028", "2030"):
+    M += ["**%s**" % y, "", "| Power path \\ Chip path | " + " | ".join(CN[c] for c in CW) + " |", "|---|" + "---|" * len(CW)]
+    for p in PW:
+        M.append("| %s | " % PN[p] + " | ".join("%d%%" % round(MATRIX[y][p][c] * 100) for c in CW) + " |")
+    M.append("")
+M += ["## 4. Three sets of weights", "",
+      "| Weights | P(chips bind) 2027 | 2028 | 2029 | 2030 | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | P(neither) | Energized 2026-2030, mean GW |",
+      "|---|---|---|---|---|---|---|---|---|"]
+for n, b in BLENDS.items():
+    e = b["end_2030"]
+    M.append("| %s | %d%% | %d%% | %d%% | %d%% | %d%% | %d%% | %d%% | %s |" % (
+        n, *(round(b["p_chips_bind"][y] * 100) for y in ("2027", "2028", "2029", "2030")), round(e["p_idle_power_gt_gw"]["20"] * 100),
+        round(e["p_idle_chips_gt_gw"]["20"] * 100), round(e["p_neither_stock_above_20_gw"] * 100), fmt(b["mean_energized_2026_2030_gw"])))
+M += ["", "## 5. Break-even on the power path", "",
+      "| Year | Our chips: k | power-on, GW | Chips at capacity: k | power-on, GW |", "|---|---|---|---|---|"]
+for y in ("2027", "2028", "2029", "2030"):
+    a, b = BREAKEVEN["our_chips"][y], BREAKEVEN["chips_at_capacity"][y]
+    M.append("| %s | %s | %s | %s | %s |" % (y, "-" if not a else a["k"], "-" if not a else fmt(a["total_on_gw"]), "-" if not b else b["k"], "-" if not b else fmt(b["total_on_gw"])))
+M += ["", "## 6. The money ladder", "", "| Case | Global chips 2027 | 2028 | P(chips bind) 2027 | 2028 | 2030 | Idle power, end-2030, P50 |", "|---|---|---|---|---|---|---|"]
+for r in LADDER:
+    M.append("| %s | %s | %s | %d%% | %d%% | %d%% | %s |" % (r["case"], fmt(r["chip_global_p50"][1]), fmt(r["chip_global_p50"][2]),
+             round(r["p_chips_bind"][1] * 100), round(r["p_chips_bind"][2] * 100), round(r["p_chips_bind"][4] * 100), fmt(r["idle_power_end_2030"][1])))
+M += ["", "## 7. Back-test of 2025-2026", "", "| Item | Ours | Outside | Result |", "|---|---|---|---|"]
+for b in DB["backtest"]:
+    M.append("| %s | %s | %s | %s |" % (b["item"], b["ours"], b["outside"], b["result"]))
+M += ["", "## 8. Energy in 2030 on our path", "",
+      "| Conversion | TWh, P50 (P10-P90) |", "|---|---|"]
+for k, v in ENERGY["our_twh_2030"].items():
+    M.append("| %s | %s |" % (k.replace("_", " "), band(v)))
+M += ["", "LBNL: 649 TWh (521-843). LBNL's US AI capacity in 2030 on our basis: %s-%s GW; ours: %s GW." % (
+    fmt(lbnl_stock_lo), fmt(lbnl_stock_hi), band(stock)), "", "## 9. How the outside forecasts moved", "", "| Who | What | Path | Change |", "|---|---|---|---|"]
+for r in DB.get("revisions", []):
+    M.append("| %s | %s | %s | %+d%% |" % (r["who"], r["what"], " -> ".join("%s (%s)" % (fmt(v), d) for d, v in r["path"]), round((r["path"][-1][1] / r["path"][0][1] - 1) * 100)))
+M += ["", DB.get("revisions_note", ""), "", "## 10. What we could not check", ""]
+M += ["- " + x for x in DB["not_checked"]]
+open(md_path, "w", encoding="utf-8").write("\n".join(M) + "\n")
+
+print("tests:", len(TESTS), "| sources:", len(DB["sources"]), "| figures:", len(DB["datapoints"]))
+for t in TESTS:
+    print("  %-18s ours %-22s outside %-14s median %-7s %s" % (t["id"], band(t["ours"]), "-" if "outside_range" not in t else "%s-%s" % tuple(fmt(x) for x in t["outside_range"]),
+          fmt(t.get("outside_median")), t.get("rule_check", "no outside figure")))
+for n, b in BLENDS.items():
+    print(n, b["p_chips_bind"], "| end-2030:", b["end_2030"]["p_idle_power_gt_gw"]["20"], b["end_2030"]["p_idle_chips_gt_gw"]["20"], b["end_2030"]["p_neither_stock_above_20_gw"],
+          "| energized", b["mean_energized_2026_2030_gw"])
+print("break-even:", BREAKEVEN["our_chips"], BREAKEVEN["chips_at_capacity"])
+print("energy:", ENERGY["our_twh_2030"], ENERGY["lbnl_us_ai_stock_2030_on_our_basis_gw"], ENERGY["implied_use_of_design_peak"])
+print("under construction:", UC["paths"])
+print("worlds with chips binding in most runs:", COUNT)

@@ -567,9 +567,74 @@ if "low_2027" in CI:      # both downside cases together
 if "substrates_materials_gap" in CI:
     scen["substrates_20pct_short_2027"] = variant(chip27=tuple(CI["substrates_materials_gap"]["chip27"]),
                                                   chip28=tuple(CI["substrates_materials_gap"]["chip28"]))
+# 21) Reconciliation with outside reports (recon/, 2026-12-16). Cases only: no new draws, so the base and every case above
+#     keep their values. Each outside "world" is run through this model on our basis.
+#     Chip side: recon_money_x1_1 / x1_2 / x1_3 = the money ceilings x 1.1 / 1.2 / 1.3 in 2027 and 2028 (chip_inputs_v4.json,
+#     key recon_money): top of our capex range; Nvidia's fiscal-2028 guide funded; capex beats the year-ahead consensus as
+#     in 2024-2026. chips_at_capacity_2028 (above) = the sell-side supply models (buyers take all that supply can make).
+#     Power side: 2026 stays at our base (the year is almost over). recon_power_25gw_pace = 23.3 / 25.5 / 27.6 / 29.1 GW in
+#     2027-2030: Goldman Sachs's US path (49 GW in 2025 to 152 GW in 2030, split by its global adds) x 1.2 as if its GW are
+#     IT load; S&P's grid path plus a small on-site line and McKinsey's 2030 demand give about the same pace.
+#     recon_power_17gw_pace = 17 GW a year: BNEF's 2030 view (118 GW from 47 GW, x 1.2), LBNL's 17.4 GW a year, RAND's
+#     77 GW of reliable additional power by 2030, and Goldman's path at face value (19-24 GW). recon_power_ms_supply =
+#     Morgan Stanley's 73 GW of US supply in 2026-2028 (2027-2028 scaled to fit; 2029-2030 unchanged).
+#     power_mult scales grid and on-site load alike.
+RECON_POWER = {"recon_power_25gw_pace": [None, 23.3, 25.5, 27.6, 29.1], "recon_power_17gw_pace": [None, 17.0, 17.0, 17.0, 17.0]}
+_tot50 = [float(np.median(R_BASE["total_on"][:, t])) for t in range(5)]
+RECON_PM = {k: [1.0 if v is None else round(v / _tot50[t], 3) for t, v in enumerate(tg)] for k, tg in RECON_POWER.items()}
+_ms = round((73.0 - _tot50[0]) / (_tot50[1] + _tot50[2]), 3)
+RECON_PM["recon_power_ms_supply"] = [1.0, _ms, _ms, 1.0, 1.0]
+RECON_CASES = ()
+RECON_GRID = None
+if "recon_money" in CI and "low_2027" in CI:
+    _rm = {k: v for k, v in CI["recon_money"].items() if k != "basis"}
+    for _k, _v in _rm.items():
+        scen["recon_money_" + _k] = variant(chip27=tuple(_v["chip27"]), chip28=tuple(_v["chip28"]))
+    for _pk, _pm in RECON_PM.items():
+        scen[_pk] = variant(power_mult=_pm)
+    RECON_CASES = tuple(k for k in scen if k.startswith("recon_")) + ("chips_at_capacity_2028", "power_at_gov_pace", "sa_like_power",
+                                                                     "low_2027_memory_and_substrates")
+    # The grid of worlds: 5 power paths x 4 chip paths. Each cell is one run on the same draws.
+    _pw = {"sa_like": dict(grid=scen["sa_like_power"]["grid"], btm_np=scen["sa_like_power"]["btm_np"]),
+           "ours": {},
+           "gov_pace": dict(grid=GOV_GRID),
+           "pace_25gw": dict(power_mult=RECON_PM["recon_power_25gw_pace"]),
+           "pace_17gw": dict(power_mult=RECON_PM["recon_power_17gw_pace"])}
+    _cw = {"low": dict(chip27=tuple(CI["low_2027"]["chip27"]), chip28=tuple(CI["low_2027"]["chip28"])),
+           "ours": {},
+           "money_x1_3": dict(chip27=tuple(_rm["x1_3"]["chip27"]), chip28=tuple(_rm["x1_3"]["chip28"])),
+           "at_capacity": dict(chip27=cap27, growth=g_cap, chip28=None)}
+    RECON_GRID = {"power_worlds": list(_pw), "chip_worlds": list(_cw), "thresholds_gw": [0, 10, 20, 40], "cells": {}}
+    for _p, _pk in _pw.items():
+        RECON_GRID["cells"][_p] = {}
+        for _c, _ck in _cw.items():
+            _r = simulate(variant(**_pk, **_ck))
+            _cum = np.cumsum(_r["gap"], axis=1)
+            _rows = summarize(_r)
+            RECON_GRID["cells"][_p][_c] = [
+                {"year": y, "chip_global": _rows[t]["chip_global"], "chip_us": _rows[t]["chip_us"], "total_on": _rows[t]["total_on"],
+                 "power_ai": _rows[t]["power_ai"], "gap": _rows[t]["gap"], "p_chips_bind": _rows[t]["p_chips_bind"],
+                 "energized": _rows[t]["energized"], "cum_energized": _rows[t]["cum_energized"],
+                 "idle_power_end": _rows[t]["idle_power_end"], "idle_chips_end": _rows[t]["idle_chips_end"],
+                 "mean_idle_power_end": round(float(np.maximum(-_cum[:, t], 0).mean()), 2),
+                 "mean_idle_chips_end": round(float(np.maximum(_cum[:, t], 0).mean()), 2),
+                 "mean_energized": round(float(np.diff(np.minimum(np.cumsum(_r["chip_us"], axis=1), np.cumsum(_r["power_ai"], axis=1)),
+                                                       axis=1, prepend=0.0)[:, t].mean()), 2),
+                 "p_idle_power_gt": {str(x): round(float((-_cum[:, t] > x).mean()), 3) for x in (0, 10, 20, 40)},
+                 "p_idle_chips_gt": {str(x): round(float((_cum[:, t] > x).mean()), 3) for x in (0, 10, 20, 40)}}
+                for t, y in enumerate(YEARS)]
+    # Break-even sweep: our power path x k in 2027-2030 (2026 unchanged), with our chips and with chips at capacity
+    RECON_GRID["power_sweep"] = {"basis": "our total power-on x k in 2027-2030; p_chips_bind and total_on p50 by year", "rows": []}
+    for _kf in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1):
+        _row = {"k": _kf}
+        for _c in ("ours", "at_capacity"):
+            _rows = summarize(simulate(variant(power_mult=[1.0, _kf, _kf, _kf, _kf], **_cw[_c])))
+            _row[_c] = {"p_chips_bind": [r["p_chips_bind"] for r in _rows], "total_on_p50": [r["total_on"][1] for r in _rows],
+                        "idle_power_end_p50": [r["idle_power_end"][1] for r in _rows], "idle_chips_end_p50": [r["idle_chips_end"][1] for r in _rows]}
+        RECON_GRID["power_sweep"]["rows"].append(_row)
 for name, p in scen.items():
     rows = summarize(simulate(p))
-    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") or name in WS16_CASES else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ()) + (("dc", "ob") if name in WS16_CASES else ()) + (("grid", "total_on", "idle_chips_end") if name in WS19_CASES else ()) + (("idle_chips_end",) if name in WS20_CASES else ()) + (("chip_global", "idle_chips_end") if name in WS21_CASES else ()) + (("idle_chips_end",) if name in WS22_CASES else ()) + (("chip_global", "idle_chips_end") if name in MEM_CASES else ())
+    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") or name in WS16_CASES else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ()) + (("dc", "ob") if name in WS16_CASES else ()) + (("grid", "total_on", "idle_chips_end") if name in WS19_CASES else ()) + (("idle_chips_end",) if name in WS20_CASES else ()) + (("chip_global", "idle_chips_end") if name in WS21_CASES else ()) + (("idle_chips_end",) if name in WS22_CASES else ()) + (("chip_global", "idle_chips_end") if name in MEM_CASES else ()) + (("chip_global", "grid", "btm_load", "total_on", "idle_chips_end", "cum_energized") if name in RECON_CASES else ())
     out["scenarios"][name] = [{k: r[k] for k in keys} for r in rows]
 
 # point checks against published numbers (deterministic, at model medians)
@@ -585,6 +650,24 @@ w = {"base": 0.7, "power_at_gov_pace": 0.3}
 gp = {r["year"]: r for r in out["scenarios"]["power_at_gov_pace"]}
 out["weighted"] = {str(r["year"]): round(w["base"] * r["p_chips_bind"] + w["power_at_gov_pace"] * gp[r["year"]]["p_chips_bind"], 3) for r in out["base"]}
 out["weights"] = w
+if RECON_GRID:
+    # Multi-year sums of the base draws (outputs only), for the comparison with outside reports that give totals
+    def _sums(a):
+        return {k: pct(a[:, t0:t1 + 1].sum(axis=1)) for k, (t0, t1) in
+                {"2026_2027": (0, 1), "2026_2028": (0, 2), "2027_2028": (1, 2), "2027_2030": (1, 4), "2026_2030": (0, 4)}.items()}
+    out["recon_sums"] = {"basis": "p10, p50, p90 of multi-year sums in the base draws, GW. btm_nameplate = on-site load x ob. "
+                                  "us_ai_stock_mid_2030 = energized US AI capacity from the 2026-2030 cohorts, averaged over 2030.",
+                         **{k: _sums(R_BASE[k]) for k in ("total_on", "grid", "btm", "power_ai", "chip_us", "chip_global")},
+                         "btm_nameplate": _sums(R_BASE["btm"] * R_BASE["ob"]),
+                         "btm_nameplate_by_year": {str(y): pct((R_BASE["btm"] * R_BASE["ob"])[:, t]) for t, y in enumerate(YEARS)},
+                         "us_ai_stock_mid_2030": pct(0.5 * (np.minimum(np.cumsum(R_BASE["chip_us"], axis=1), np.cumsum(R_BASE["power_ai"], axis=1))[:, 3]
+                                                            + np.minimum(np.cumsum(R_BASE["chip_us"], axis=1), np.cumsum(R_BASE["power_ai"], axis=1))[:, 4])),
+                         "us_chip_stock_mid_2030": pct(0.5 * (np.cumsum(R_BASE["chip_us"], axis=1)[:, 3] + np.cumsum(R_BASE["chip_us"], axis=1)[:, 4]))}
+    out["recon_grid"] = {"basis": "Reconciliation with outside reports (recon/): 5 power paths x 4 chip paths, each run on the base "
+                                  "draws. Power: SemiAnalysis-like, ours, the government pace, about 25 GW a year, about 17 GW a year "
+                                  "(2027-2030). Chips: memory tax and substrates short; ours (money caps); money ceilings x 1.3; chips at "
+                                  "the physical ceilings. The weights that blend the cells are in recon/inputs/outside_reports.json.",
+                         **RECON_GRID}
 # WS0: who binds (flow) and what waits at year end (stock), base, power at the government pace, and the 70/30 view
 wb = {"base": who_binds(R_BASE), "power_at_gov_pace": who_binds(simulate(scen["power_at_gov_pace"]))}
 wb["weighted"] = [{k: (a[k] if k == "year" else round(w["base"] * a[k] + w["power_at_gov_pace"] * g[k], 3)) for k in a}
@@ -603,7 +686,7 @@ out["vs_v3"] = [{"year": a["year"], "chip_us_p50": [b3["chip_us"][1], a["chip_us
 out["weighted_v3"] = v3.get("weighted")
 out["checks"].update({"ws11_grid_p50": [g[0] for g in WS11_GRID[:3]], "v4_2_grid_p50": [g[0] for g in V42_GRID[:3]],
                       "gov_pace_grid_p50": [g[0] for g in GOV_GRID[:3]], "ercot_pause_mult": ERCOT_MULT,
-                      "gerstner_2027_power_mult": GERSTNER_27,
+                      "gerstner_2027_power_mult": GERSTNER_27, "recon_power_mult": RECON_PM,
                       "ws12_us_share_p50": [x[0] for x in WS12_SHARE], "v4_3_us_share_p50": [x[0] for x in V43_SHARE]})
 v45_path = os.path.join(HERE, "results", "gap_results_v4_5.json")
 if os.path.exists(v45_path):
