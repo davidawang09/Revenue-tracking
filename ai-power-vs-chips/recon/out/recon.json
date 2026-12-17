@@ -8,7 +8,7 @@
   "our_basis": "New US facility GW for each calendar year at design peak (IT plus cooling and losses). Chips at 1.9 x chip TDP. IT x 1.2 = facility.",
   "n_sources": 41,
   "n_figures": 54,
-  "n_evidence_items": 27,
+  "n_evidence_items": 28,
   "n_tests": 20,
   "sources_by_access": {
    "[F]": 12,
@@ -131,7 +131,7 @@
    "n_outside": 4,
    "n_sources": 4,
    "verdict": "Inside the outside range, in its upper half.",
-   "who_is_more_likely_right": "Five outside measures give 10-18 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. Sightline is lower still (5-8 GW), but it counts only projects with public dates.",
+   "who_is_more_likely_right": "Four outside measures give 10-18 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. Sightline is lower still (5-8 GW), but it counts only projects with public dates.",
    "conviction_before": "High",
    "conviction_after": "High",
    "outside_range": [
@@ -1375,7 +1375,7 @@
    ],
    "n_outside": 2,
    "n_sources": 2,
-   "verdict": "We are 4% below consensus.",
+   "verdict": "We are 4% below consensus ($1,100B) and 12% below Goldman Sachs ($1,200B).",
    "who_is_more_likely_right": "Our mode is $1,055B and our top is $1,225B. Consensus is about $1,100B. In 2024-2026 the actual beat the year-ahead consensus by 25-39%. A repeat is outside our range.",
    "conviction_before": "Medium",
    "conviction_after": "Medium to low",
@@ -1769,6 +1769,12 @@
      "date": "2026-12-01",
      "label": "[F, secondary]",
      "text": "Nomura: about 51 GW of new data-center capacity is needed to absorb the 2028 chip supply. Only 37 GW is confirmed."
+    },
+    {
+     "publisher": "JLL",
+     "date": "2026-08",
+     "label": "[F]",
+     "text": "JLL: 'even with 66 gigawatts under construction, we're likely to see vacancy remain near zero through 2028'. Tenants took a record 25 GW in the first half of 2026, double the year before."
     }
    ]
   },
@@ -2678,6 +2684,1089 @@
     "2029": 58.4,
     "2030": 63.2
    }
+  },
+  "equal_weights": {
+   "weights": {
+    "power": {
+     "sa_like": 0.2,
+     "ours": 0.2,
+     "gov_pace": 0.2,
+     "pace_25gw": 0.2,
+     "pace_17gw": 0.2
+    },
+    "chips": {
+     "low": 0.25,
+     "ours": 0.25,
+     "money_x1_3": 0.25,
+     "at_capacity": 0.25
+    }
+   },
+   "why": "No judgment: each of the 20 worlds gets the same weight. A check that the reconciled result does not come from our choice of weights.",
+   "p_chips_bind": {
+    "2026": 0.142,
+    "2027": 0.483,
+    "2028": 0.542,
+    "2029": 0.556,
+    "2030": 0.536
+   },
+   "end_2028": {
+    "p_idle_power_gt_gw": {
+     "0": 0.448,
+     "10": 0.342,
+     "20": 0.269,
+     "40": 0.196
+    },
+    "p_idle_chips_gt_gw": {
+     "0": 0.552,
+     "10": 0.427,
+     "20": 0.298,
+     "40": 0.079
+    },
+    "p_neither_stock_above_20_gw": 0.433,
+    "mean_idle_power_gw": 17.4,
+    "mean_idle_chips_gw": 12.7,
+    "weighted_median_idle_power_gw": 15.3,
+    "weighted_median_idle_chips_gw": 11.1
+   },
+   "end_2030": {
+    "p_idle_power_gt_gw": {
+     "0": 0.508,
+     "10": 0.454,
+     "20": 0.402,
+     "40": 0.313
+    },
+    "p_idle_chips_gt_gw": {
+     "0": 0.492,
+     "10": 0.437,
+     "20": 0.382,
+     "40": 0.275
+    },
+    "p_neither_stock_above_20_gw": 0.216,
+    "mean_idle_power_gw": 42.7,
+    "mean_idle_chips_gw": 24.5,
+    "weighted_median_idle_power_gw": 39.1,
+    "weighted_median_idle_chips_gw": 20.7
+   },
+   "mean_energized_gw": {
+    "2026": 17.2,
+    "2027": 25.7,
+    "2028": 28.5,
+    "2029": 29.9,
+    "2030": 31.3
+   },
+   "mean_energized_2026_2030_gw": 132.6,
+   "weighted_p50_total_on_gw": {
+    "2026": 15.9,
+    "2027": 27.6,
+    "2028": 38.4,
+    "2029": 41.4,
+    "2030": 43.0
+   },
+   "weighted_p50_chip_us_gw": {
+    "2026": 22.3,
+    "2027": 28.8,
+    "2028": 32.7,
+    "2029": 34.4,
+    "2030": 36.5
+   },
+   "weighted_p50_chip_global_gw": {
+    "2026": 29.7,
+    "2027": 41.3,
+    "2028": 51.5,
+    "2029": 55.8,
+    "2030": 60.5
+   }
+  }
+ },
+ "blends_with_linked_sides": {
+  "basis": "The same side weights with a positive link between the power paths and the chip paths (correlation of the standardized logs of five-year GW). 0 = the independent blend above.",
+  "rows": [
+   {
+    "weights": "reconciled",
+    "link": 0.3,
+    "p_chips_bind": {
+     "2026": 0.063,
+     "2027": 0.456,
+     "2028": 0.567,
+     "2029": 0.584,
+     "2030": 0.549
+    },
+    "end_2028": {
+     "p_idle_power_gt_20_gw": 0.154,
+     "p_idle_chips_gt_20_gw": 0.233,
+     "p_neither_stock_above_20_gw": 0.613,
+     "mean_idle_power_gw": 8.8,
+     "mean_idle_chips_gw": 10.6
+    },
+    "end_2030": {
+     "p_idle_power_gt_20_gw": 0.356,
+     "p_idle_chips_gt_20_gw": 0.331,
+     "p_neither_stock_above_20_gw": 0.314,
+     "mean_idle_power_gw": 24.0,
+     "mean_idle_chips_gw": 18.5
+    },
+    "mean_energized_2026_2030_gw": 137.6,
+    "joint_weights": {
+     "sa_like": {
+      "low": 0.001,
+      "ours": 0.008,
+      "money_x1_3": 0.019,
+      "at_capacity": 0.022
+     },
+     "ours": {
+      "low": 0.027,
+      "ours": 0.135,
+      "money_x1_3": 0.103,
+      "at_capacity": 0.085
+     },
+     "gov_pace": {
+      "low": 0.022,
+      "ours": 0.105,
+      "money_x1_3": 0.068,
+      "at_capacity": 0.054
+     },
+     "pace_25gw": {
+      "low": 0.032,
+      "ours": 0.136,
+      "money_x1_3": 0.049,
+      "at_capacity": 0.033
+     },
+     "pace_17gw": {
+      "low": 0.018,
+      "ours": 0.066,
+      "money_x1_3": 0.011,
+      "at_capacity": 0.006
+     }
+    }
+   },
+   {
+    "weights": "reconciled",
+    "link": 0.5,
+    "p_chips_bind": {
+     "2026": 0.063,
+     "2027": 0.455,
+     "2028": 0.566,
+     "2029": 0.585,
+     "2030": 0.549
+    },
+    "end_2028": {
+     "p_idle_power_gt_20_gw": 0.149,
+     "p_idle_chips_gt_20_gw": 0.224,
+     "p_neither_stock_above_20_gw": 0.627,
+     "mean_idle_power_gw": 8.5,
+     "mean_idle_chips_gw": 10.3
+    },
+    "end_2030": {
+     "p_idle_power_gt_20_gw": 0.346,
+     "p_idle_chips_gt_20_gw": 0.325,
+     "p_neither_stock_above_20_gw": 0.329,
+     "mean_idle_power_gw": 23.1,
+     "mean_idle_chips_gw": 17.6
+    },
+    "mean_energized_2026_2030_gw": 138.5,
+    "joint_weights": {
+     "sa_like": {
+      "low": 0.0,
+      "ours": 0.001,
+      "money_x1_3": 0.017,
+      "at_capacity": 0.032
+     },
+     "ours": {
+      "low": 0.019,
+      "ours": 0.109,
+      "money_x1_3": 0.123,
+      "at_capacity": 0.099
+     },
+     "gov_pace": {
+      "low": 0.018,
+      "ours": 0.101,
+      "money_x1_3": 0.077,
+      "at_capacity": 0.054
+     },
+     "pace_25gw": {
+      "low": 0.039,
+      "ours": 0.166,
+      "money_x1_3": 0.031,
+      "at_capacity": 0.014
+     },
+     "pace_17gw": {
+      "low": 0.024,
+      "ours": 0.073,
+      "money_x1_3": 0.002,
+      "at_capacity": 0.001
+     }
+    }
+   },
+   {
+    "weights": "reconciled",
+    "link": 0.7,
+    "p_chips_bind": {
+     "2026": 0.063,
+     "2027": 0.449,
+     "2028": 0.572,
+     "2029": 0.59,
+     "2030": 0.553
+    },
+    "end_2028": {
+     "p_idle_power_gt_20_gw": 0.139,
+     "p_idle_chips_gt_20_gw": 0.211,
+     "p_neither_stock_above_20_gw": 0.65,
+     "mean_idle_power_gw": 8.1,
+     "mean_idle_chips_gw": 9.9
+    },
+    "end_2030": {
+     "p_idle_power_gt_20_gw": 0.336,
+     "p_idle_chips_gt_20_gw": 0.312,
+     "p_neither_stock_above_20_gw": 0.352,
+     "mean_idle_power_gw": 22.0,
+     "mean_idle_chips_gw": 16.5
+    },
+    "mean_energized_2026_2030_gw": 139.6,
+    "joint_weights": {
+     "sa_like": {
+      "low": 0.0,
+      "ours": 0.0,
+      "money_x1_3": 0.0,
+      "at_capacity": 0.05
+     },
+     "ours": {
+      "low": 0.0,
+      "ours": 0.029,
+      "money_x1_3": 0.188,
+      "at_capacity": 0.133
+     },
+     "gov_pace": {
+      "low": 0.004,
+      "ours": 0.167,
+      "money_x1_3": 0.062,
+      "at_capacity": 0.017
+     },
+     "pace_25gw": {
+      "low": 0.033,
+      "ours": 0.217,
+      "money_x1_3": 0.0,
+      "at_capacity": 0.0
+     },
+     "pace_17gw": {
+      "low": 0.063,
+      "ours": 0.037,
+      "money_x1_3": 0.0,
+      "at_capacity": 0.0
+     }
+    }
+   },
+   {
+    "weights": "outside_view",
+    "link": 0.3,
+    "p_chips_bind": {
+     "2026": 0.082,
+     "2027": 0.306,
+     "2028": 0.343,
+     "2029": 0.378,
+     "2030": 0.374
+    },
+    "end_2028": {
+     "p_idle_power_gt_20_gw": 0.125,
+     "p_idle_chips_gt_20_gw": 0.419,
+     "p_neither_stock_above_20_gw": 0.456,
+     "mean_idle_power_gw": 8.1,
+     "mean_idle_chips_gw": 17.4
+    },
+    "end_2030": {
+     "p_idle_power_gt_20_gw": 0.208,
+     "p_idle_chips_gt_20_gw": 0.548,
+     "p_neither_stock_above_20_gw": 0.244,
+     "mean_idle_power_gw": 20.2,
+     "mean_idle_chips_gw": 33.7
+    },
+    "mean_energized_2026_2030_gw": 128.9,
+    "joint_weights": {
+     "sa_like": {
+      "low": 0.002,
+      "ours": 0.004,
+      "money_x1_3": 0.037,
+      "at_capacity": 0.057
+     },
+     "gov_pace": {
+      "low": 0.019,
+      "ours": 0.042,
+      "money_x1_3": 0.115,
+      "at_capacity": 0.123
+     },
+     "pace_25gw": {
+      "low": 0.042,
+      "ours": 0.087,
+      "money_x1_3": 0.142,
+      "at_capacity": 0.129
+     },
+     "pace_17gw": {
+      "low": 0.037,
+      "ours": 0.067,
+      "money_x1_3": 0.056,
+      "at_capacity": 0.041
+     }
+    }
+   },
+   {
+    "weights": "outside_view",
+    "link": 0.5,
+    "p_chips_bind": {
+     "2026": 0.082,
+     "2027": 0.3,
+     "2028": 0.333,
+     "2029": 0.37,
+     "2030": 0.367
+    },
+    "end_2028": {
+     "p_idle_power_gt_20_gw": 0.122,
+     "p_idle_chips_gt_20_gw": 0.419,
+     "p_neither_stock_above_20_gw": 0.459,
+     "mean_idle_power_gw": 7.9,
+     "mean_idle_chips_gw": 17.2
+    },
+    "end_2030": {
+     "p_idle_power_gt_20_gw": 0.199,
+     "p_idle_chips_gt_20_gw": 0.555,
+     "p_neither_stock_above_20_gw": 0.247,
+     "mean_idle_power_gw": 19.4,
+     "mean_idle_chips_gw": 32.9
+    },
+    "mean_energized_2026_2030_gw": 129.7,
+    "joint_weights": {
+     "sa_like": {
+      "low": 0.0,
+      "ours": 0.0,
+      "money_x1_3": 0.028,
+      "at_capacity": 0.071
+     },
+     "gov_pace": {
+      "low": 0.008,
+      "ours": 0.022,
+      "money_x1_3": 0.128,
+      "at_capacity": 0.142
+     },
+     "pace_25gw": {
+      "low": 0.038,
+      "ours": 0.085,
+      "money_x1_3": 0.157,
+      "at_capacity": 0.12
+     },
+     "pace_17gw": {
+      "low": 0.054,
+      "ours": 0.093,
+      "money_x1_3": 0.036,
+      "at_capacity": 0.017
+     }
+    }
+   },
+   {
+    "weights": "outside_view",
+    "link": 0.7,
+    "p_chips_bind": {
+     "2026": 0.082,
+     "2027": 0.293,
+     "2028": 0.32,
+     "2029": 0.358,
+     "2030": 0.357
+    },
+    "end_2028": {
+     "p_idle_power_gt_20_gw": 0.119,
+     "p_idle_chips_gt_20_gw": 0.42,
+     "p_neither_stock_above_20_gw": 0.461,
+     "mean_idle_power_gw": 7.7,
+     "mean_idle_chips_gw": 16.9
+    },
+    "end_2030": {
+     "p_idle_power_gt_20_gw": 0.189,
+     "p_idle_chips_gt_20_gw": 0.565,
+     "p_neither_stock_above_20_gw": 0.246,
+     "mean_idle_power_gw": 18.7,
+     "mean_idle_chips_gw": 32.2
+    },
+    "mean_energized_2026_2030_gw": 130.4,
+    "joint_weights": {
+     "sa_like": {
+      "low": 0.0,
+      "ours": 0.0,
+      "money_x1_3": 0.005,
+      "at_capacity": 0.095
+     },
+     "gov_pace": {
+      "low": 0.0,
+      "ours": 0.001,
+      "money_x1_3": 0.129,
+      "at_capacity": 0.169
+     },
+     "pace_25gw": {
+      "low": 0.022,
+      "ours": 0.079,
+      "money_x1_3": 0.213,
+      "at_capacity": 0.086
+     },
+     "pace_17gw": {
+      "low": 0.078,
+      "ours": 0.119,
+      "money_x1_3": 0.002,
+      "at_capacity": 0.0
+     }
+    }
+   }
+  ]
+ },
+ "four_worlds": {
+  "basis": "The 20 worlds grouped into four, by two questions: does power arrive (our path, the government pace or the SemiAnalysis-like path) or is it slow (about 25 GW or 17 GW a year)? Does money cap chips (our base or the low case) or is money ample (buyers spend 30% more, or take all that the supply chain can make)? The texts are our inferences [I].",
+  "sets": {
+   "inside_view": [
+    {
+     "id": "caps_arrives",
+     "name": "Money caps chips, power arrives",
+     "p_world": 1.0,
+     "p_chips_bind": {
+      "2026": 0.042,
+      "2027": 0.645,
+      "2028": 0.898,
+      "2029": 0.882,
+      "2030": 0.808
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.24,
+      "p_idle_chips_gt_20_gw": 0.034,
+      "mean_idle_power_gw": 11.8,
+      "mean_idle_chips_gw": 3.1
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.642,
+      "p_idle_chips_gt_20_gw": 0.06,
+      "mean_idle_power_gw": 36.0,
+      "mean_idle_chips_gw": 3.1
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 14.9,
+      "2027": 27.9,
+      "2028": 38.6,
+      "2029": 42.5,
+      "2030": 44.2
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 28.6,
+      "2028": 29.1,
+      "2029": 30.6,
+      "2030": 32.5
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 41.1,
+      "2028": 45.9,
+      "2029": 49.7,
+      "2030": 53.9
+     },
+     "mean_energized_2026_2030_gw": 142.4
+    },
+    {
+     "id": "ample_arrives",
+     "name": "Money is ample, power arrives",
+     "p_world": 0
+    },
+    {
+     "id": "ample_slow",
+     "name": "Money is ample, power is slow",
+     "p_world": 0
+    },
+    {
+     "id": "caps_slow",
+     "name": "Money caps chips, power is slow",
+     "p_world": 0
+    }
+   ],
+   "reconciled": [
+    {
+     "id": "caps_arrives",
+     "name": "Money caps chips, power arrives",
+     "p_world": 0.3575,
+     "p_chips_bind": {
+      "2026": 0.079,
+      "2027": 0.672,
+      "2028": 0.898,
+      "2029": 0.886,
+      "2030": 0.816
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.291,
+      "p_idle_chips_gt_20_gw": 0.032,
+      "mean_idle_power_gw": 16.2,
+      "mean_idle_chips_gw": 2.9
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.658,
+      "p_idle_chips_gt_20_gw": 0.059,
+      "mean_idle_power_gw": 45.5,
+      "mean_idle_chips_gw": 3.0
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 15.4,
+      "2027": 28.8,
+      "2028": 40.9,
+      "2029": 45.0,
+      "2030": 46.7
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 28.1,
+      "2028": 29.0,
+      "2029": 30.5,
+      "2030": 32.4
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 40.4,
+      "2028": 45.8,
+      "2029": 49.6,
+      "2030": 53.8
+     },
+     "mean_energized_2026_2030_gw": 141.8
+    },
+    {
+     "id": "ample_arrives",
+     "name": "Money is ample, power arrives",
+     "p_world": 0.2925,
+     "p_chips_bind": {
+      "2026": 0.079,
+      "2027": 0.563,
+      "2028": 0.672,
+      "2029": 0.682,
+      "2030": 0.622
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.183,
+      "p_idle_chips_gt_20_gw": 0.118,
+      "mean_idle_power_gw": 10.8,
+      "mean_idle_chips_gw": 6.8
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.403,
+      "p_idle_chips_gt_20_gw": 0.211,
+      "mean_idle_power_gw": 28.0,
+      "mean_idle_chips_gw": 10.6
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 15.4,
+      "2027": 28.8,
+      "2028": 40.9,
+      "2029": 45.0,
+      "2030": 46.7
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 30.1,
+      "2028": 36.3,
+      "2029": 38.1,
+      "2030": 40.5
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 43.3,
+      "2028": 57.2,
+      "2029": 61.9,
+      "2030": 67.1
+     },
+     "mean_energized_2026_2030_gw": 159.4
+    },
+    {
+     "id": "ample_slow",
+     "name": "Money is ample, power is slow",
+     "p_world": 0.1575,
+     "p_chips_bind": {
+      "2026": 0.034,
+      "2027": 0.113,
+      "2028": 0.053,
+      "2029": 0.092,
+      "2030": 0.129
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.002,
+      "p_idle_chips_gt_20_gw": 0.685,
+      "mean_idle_power_gw": 0.3,
+      "mean_idle_chips_gw": 27.5
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.01,
+      "p_idle_chips_gt_20_gw": 0.846,
+      "mean_idle_power_gw": 0.6,
+      "mean_idle_chips_gw": 56.8
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 14.7,
+      "2027": 21.4,
+      "2028": 23.0,
+      "2029": 24.4,
+      "2030": 25.5
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 30.1,
+      "2028": 36.3,
+      "2029": 38.1,
+      "2030": 40.5
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 43.3,
+      "2028": 57.2,
+      "2029": 61.9,
+      "2030": 67.1
+     },
+     "mean_energized_2026_2030_gw": 113.2
+    },
+    {
+     "id": "caps_slow",
+     "name": "Money caps chips, power is slow",
+     "p_world": 0.1925,
+     "p_chips_bind": {
+      "2026": 0.034,
+      "2027": 0.183,
+      "2028": 0.223,
+      "2029": 0.277,
+      "2030": 0.293
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.008,
+      "p_idle_chips_gt_20_gw": 0.457,
+      "mean_idle_power_gw": 0.9,
+      "mean_idle_chips_gw": 18.9
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.055,
+      "p_idle_chips_gt_20_gw": 0.617,
+      "mean_idle_power_gw": 2.9,
+      "mean_idle_chips_gw": 33.9
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 14.7,
+      "2027": 21.4,
+      "2028": 23.0,
+      "2029": 24.4,
+      "2030": 25.5
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 28.1,
+      "2028": 29.0,
+      "2029": 30.5,
+      "2030": 32.4
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 40.4,
+      "2028": 45.8,
+      "2029": 49.6,
+      "2030": 53.8
+     },
+     "mean_energized_2026_2030_gw": 110.9
+    }
+   ],
+   "outside_view": [
+    {
+     "id": "caps_arrives",
+     "name": "Money caps chips, power arrives",
+     "p_world": 0.12,
+     "p_chips_bind": {
+      "2026": 0.154,
+      "2027": 0.658,
+      "2028": 0.881,
+      "2029": 0.883,
+      "2030": 0.816
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.366,
+      "p_idle_chips_gt_20_gw": 0.038,
+      "mean_idle_power_gw": 24.7,
+      "mean_idle_chips_gw": 3.1
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.655,
+      "p_idle_chips_gt_20_gw": 0.067,
+      "mean_idle_power_gw": 64.0,
+      "mean_idle_chips_gw": 3.4
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 16.6,
+      "2027": 30.2,
+      "2028": 45.5,
+      "2029": 50.0,
+      "2030": 51.7
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 27.8,
+      "2028": 29.0,
+      "2029": 30.5,
+      "2030": 32.4
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 39.9,
+      "2028": 45.7,
+      "2029": 49.5,
+      "2030": 53.7
+     },
+     "mean_energized_2026_2030_gw": 141.0
+    },
+    {
+     "id": "ample_arrives",
+     "name": "Money is ample, power arrives",
+     "p_world": 0.28,
+     "p_chips_bind": {
+      "2026": 0.154,
+      "2027": 0.543,
+      "2028": 0.662,
+      "2029": 0.693,
+      "2030": 0.64
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.293,
+      "p_idle_chips_gt_20_gw": 0.135,
+      "mean_idle_power_gw": 18.9,
+      "mean_idle_chips_gw": 7.1
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.443,
+      "p_idle_chips_gt_20_gw": 0.227,
+      "mean_idle_power_gw": 46.0,
+      "mean_idle_chips_gw": 11.4
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 16.6,
+      "2027": 30.2,
+      "2028": 45.5,
+      "2029": 50.0,
+      "2030": 51.7
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 30.2,
+      "2028": 36.4,
+      "2029": 38.3,
+      "2030": 40.7
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 43.3,
+      "2028": 57.4,
+      "2029": 62.2,
+      "2030": 67.3
+     },
+     "mean_energized_2026_2030_gw": 159.0
+    },
+    {
+     "id": "ample_slow",
+     "name": "Money is ample, power is slow",
+     "p_world": 0.42,
+     "p_chips_bind": {
+      "2026": 0.034,
+      "2027": 0.105,
+      "2028": 0.049,
+      "2029": 0.085,
+      "2030": 0.12
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.002,
+      "p_idle_chips_gt_20_gw": 0.706,
+      "mean_idle_power_gw": 0.3,
+      "mean_idle_chips_gw": 28.4
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.009,
+      "p_idle_chips_gt_20_gw": 0.858,
+      "mean_idle_power_gw": 0.6,
+      "mean_idle_chips_gw": 59.1
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 14.7,
+      "2027": 21.1,
+      "2028": 22.6,
+      "2029": 23.9,
+      "2030": 24.9
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 30.2,
+      "2028": 36.4,
+      "2029": 38.3,
+      "2030": 40.7
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 43.3,
+      "2028": 57.4,
+      "2029": 62.2,
+      "2030": 67.3
+     },
+     "mean_energized_2026_2030_gw": 111.3
+    },
+    {
+     "id": "caps_slow",
+     "name": "Money caps chips, power is slow",
+     "p_world": 0.18,
+     "p_chips_bind": {
+      "2026": 0.034,
+      "2027": 0.187,
+      "2028": 0.211,
+      "2029": 0.262,
+      "2030": 0.277
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.008,
+      "p_idle_chips_gt_20_gw": 0.471,
+      "mean_idle_power_gw": 0.9,
+      "mean_idle_chips_gw": 19.3
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.053,
+      "p_idle_chips_gt_20_gw": 0.634,
+      "mean_idle_power_gw": 2.8,
+      "mean_idle_chips_gw": 35.2
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 14.7,
+      "2027": 21.1,
+      "2028": 22.6,
+      "2029": 23.9,
+      "2030": 24.9
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 27.8,
+      "2028": 29.0,
+      "2029": 30.5,
+      "2030": 32.4
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 39.9,
+      "2028": 45.7,
+      "2029": 49.5,
+      "2030": 53.7
+     },
+     "mean_energized_2026_2030_gw": 109.1
+    }
+   ],
+   "equal_weights": [
+    {
+     "id": "caps_arrives",
+     "name": "Money caps chips, power arrives",
+     "p_world": 0.3,
+     "p_chips_bind": {
+      "2026": 0.217,
+      "2027": 0.782,
+      "2028": 0.923,
+      "2029": 0.916,
+      "2030": 0.864
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.49,
+      "p_idle_chips_gt_20_gw": 0.022,
+      "mean_idle_power_gw": 32.3,
+      "mean_idle_chips_gw": 2.0
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.752,
+      "p_idle_chips_gt_20_gw": 0.042,
+      "mean_idle_power_gw": 80.7,
+      "mean_idle_chips_gw": 2.2
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 16.6,
+      "2027": 32.6,
+      "2028": 49.9,
+      "2029": 54.3,
+      "2030": 56.4
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 27.4,
+      "2028": 29.0,
+      "2029": 30.5,
+      "2030": 32.4
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 39.3,
+      "2028": 45.7,
+      "2029": 49.5,
+      "2030": 53.6
+     },
+     "mean_energized_2026_2030_gw": 141.6
+    },
+    {
+     "id": "ample_arrives",
+     "name": "Money is ample, power arrives",
+     "p_world": 0.3,
+     "p_chips_bind": {
+      "2026": 0.217,
+      "2027": 0.671,
+      "2028": 0.751,
+      "2029": 0.761,
+      "2030": 0.715
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.401,
+      "p_idle_chips_gt_20_gw": 0.092,
+      "mean_idle_power_gw": 25.2,
+      "mean_idle_chips_gw": 5.1
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.557,
+      "p_idle_chips_gt_20_gw": 0.162,
+      "mean_idle_power_gw": 60.0,
+      "mean_idle_chips_gw": 8.1
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 16.6,
+      "2027": 32.6,
+      "2028": 49.9,
+      "2029": 54.3,
+      "2030": 56.4
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 30.2,
+      "2028": 36.4,
+      "2029": 38.3,
+      "2030": 40.7
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 43.3,
+      "2028": 57.4,
+      "2029": 62.2,
+      "2030": 67.3
+     },
+     "mean_energized_2026_2030_gw": 162.3
+    },
+    {
+     "id": "ample_slow",
+     "name": "Money is ample, power is slow",
+     "p_world": 0.2,
+     "p_chips_bind": {
+      "2026": 0.031,
+      "2027": 0.08,
+      "2028": 0.037,
+      "2029": 0.064,
+      "2030": 0.092
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.001,
+      "p_idle_chips_gt_20_gw": 0.769,
+      "mean_idle_power_gw": 0.2,
+      "mean_idle_chips_gw": 31.3
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.007,
+      "p_idle_chips_gt_20_gw": 0.893,
+      "mean_idle_power_gw": 0.4,
+      "mean_idle_chips_gw": 65.9
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 14.7,
+      "2027": 20.1,
+      "2028": 21.2,
+      "2029": 22.2,
+      "2030": 22.9
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 30.2,
+      "2028": 36.4,
+      "2029": 38.3,
+      "2030": 40.7
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 43.3,
+      "2028": 57.4,
+      "2029": 62.2,
+      "2030": 67.3
+     },
+     "mean_energized_2026_2030_gw": 104.5
+    },
+    {
+     "id": "caps_slow",
+     "name": "Money caps chips, power is slow",
+     "p_world": 0.2,
+     "p_chips_bind": {
+      "2026": 0.031,
+      "2027": 0.157,
+      "2028": 0.162,
+      "2029": 0.203,
+      "2030": 0.219
+     },
+     "end_2028": {
+      "p_idle_power_gt_20_gw": 0.006,
+      "p_idle_chips_gt_20_gw": 0.55,
+      "mean_idle_power_gw": 0.7,
+      "mean_idle_chips_gw": 21.6
+     },
+     "end_2030": {
+      "p_idle_power_gt_20_gw": 0.042,
+      "p_idle_chips_gt_20_gw": 0.71,
+      "mean_idle_power_gw": 2.1,
+      "mean_idle_chips_gw": 41.0
+     },
+     "weighted_p50_total_on_gw": {
+      "2026": 14.7,
+      "2027": 20.1,
+      "2028": 21.2,
+      "2029": 22.2,
+      "2030": 22.9
+     },
+     "weighted_p50_chip_us_gw": {
+      "2026": 22.3,
+      "2027": 27.4,
+      "2028": 29.0,
+      "2029": 30.5,
+      "2030": 32.4
+     },
+     "weighted_p50_chip_global_gw": {
+      "2026": 29.7,
+      "2027": 39.3,
+      "2028": 45.7,
+      "2029": 49.5,
+      "2030": 53.6
+     },
+     "mean_energized_2026_2030_gw": 102.8
+    }
+   ]
+  },
+  "texts": {
+   "caps_arrives": {
+    "name": "Money caps chips, power arrives",
+    "who": "Our base case. JPMorgan and Bloomberg Intelligence on money; S&P / 451 Research on the grid.",
+    "short_side": "Chips (buyers' money)",
+    "rent": "Scarcity rent fades at both ends in 2028: chip factories have spare capacity and new sites wait for chips.",
+    "risk": "Idle power: landlords with capacity that is not leased, utilities' minimum bills, on-site gas."
+   },
+   "ample_arrives": {
+    "name": "Money is ample, power arrives",
+    "who": "SemiAnalysis (logic and memory become the limit).",
+    "short_side": "Chips (factories)",
+    "rent": "Rent stays with the chip bottlenecks: leading-edge logic, memory, advanced packaging.",
+    "risk": "Data-center oversupply late in the period. The funding need is the largest of the four worlds."
+   },
+   "ample_slow": {
+    "name": "Money is ample, power is slow",
+    "who": "Morgan Stanley, Goldman Sachs, Deutsche Bank, McKinsey, JLL.",
+    "short_side": "Power",
+    "rent": "Rent stays with power: powered sites, turbines, grid equipment, landlords with capacity.",
+    "risk": "Idle chips: loans secured on chips, leases at sites without a firm power date."
+   },
+   "caps_slow": {
+    "name": "Money caps chips, power is slow",
+    "who": "BloombergNEF, LBNL and the NERC delay record on power; JPMorgan and Nomura on financing.",
+    "short_side": "Power, by a small margin",
+    "rent": "The lowest volume of the four worlds. Little rent at either end.",
+    "risk": "Late projects and weak borrowers on both sides."
+   }
   }
  },
  "check_inside_view_vs_doc_weighted": {
@@ -3313,12 +4402,12 @@
   {
    "id": "bt_2025_adds",
    "item": "2025: US data-center power added",
-   "ours": "12.4 GW (the model's 2025 base)",
+   "ours": "12.4 GW in total (the model's 2025 base), of which about 11.5 GW on the grid",
    "outside": "+12.9 GW of grid power (S&P / 451 Research: 64.4 GW, +25%)",
    "source": "sp_451",
    "ours_value": 12.4,
    "outside_value": 12.9,
-   "result": "Pass: we are 4% lower.",
+   "result": "Pass: we are 4% lower in total, and about 11% lower if S&P counts grid power only.",
    "independent": true
   },
   {
@@ -3346,12 +4435,13 @@
   {
    "id": "bt_2026_meters",
    "item": "2026: metered commercial load growth against our additions",
-   "ours": "13.6 GW a year added on average in 2025-2026 (12.4 and 14.7)",
-   "outside": "+7.0 GW of average load (EIA-861M, year to September 2026)",
+   "ours": "11.8 GW a year of grid hookups on average in 2025-2026 (about 11.5 and 12.0); 13.6 GW a year with on-site power (12.4 and 14.7)",
+   "outside": "+7.0 GW of average load (EIA-861M, year to September 2026). Meters do not see on-site supply.",
    "source": "eia_861m",
-   "ours_value": 13.55,
+   "ours_value": 11.75,
+   "ours_value_with_onsite": 13.55,
    "outside_value": 6.955,
-   "result": "Pass at LBNL's 50% use of capacity (implied use: 51%). Fail at the doc's 70% (we would be 36% too high).",
+   "result": "Pass inside a bracket. The implied use of capacity is 59% on grid hookups (51% if on-site power is included). At LBNL's 50% the meters give 13.9 GW a year and we are 16% lower. At the doc's 70% they give 9.9 GW a year and we are 18% higher.",
    "independent": true
   },
   {
@@ -3368,7 +4458,7 @@
   {
    "id": "bt_2026_market",
    "item": "2026: which side is short",
-   "ours": "Power is the limit in 94% of runs",
+   "ours": "Power is the limit in 94% of base-case runs (96% in the weighted view)",
    "outside": "Vacancy 1-2%; all four large buyers short of capacity; Nvidia beat its guide",
    "source": "hyperscaler_calls_q3_2026",
    "ours_value": null,

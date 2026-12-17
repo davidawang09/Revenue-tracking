@@ -197,6 +197,104 @@ for name, wset in DB["weights"].items():
     b["weighted_p50_chip_us_gw"] = {str(y): r1(blend(wset, lambda cell, t=t: cell[t]["chip_us"][1])) for t, y in enumerate(YEARS)}
     b["weighted_p50_chip_global_gw"] = {str(y): r1(blend(wset, lambda cell, t=t: cell[t]["chip_global"][1])) for t, y in enumerate(YEARS)}
     BLENDS[name] = b
+
+
+# ---------------------------------------------------------------- the same blend when the two sides move together
+# The blend above multiplies a power weight by a chip weight, so it treats the two sides as independent. One driver (the
+# money that buyers can raise) moves both, so a world with more chips probably also has more power. This block keeps each
+# set of side weights exactly as stated and adds a positive link between the sides: w_ij = u_i * v_j * exp(lam * s_i * t_j),
+# with u and v found by iterative proportional fitting. s and t are the standardized logs of each path's five-year GW.
+import math
+
+
+def linked_weights(wp, wc, rho):
+    ps, cs = list(wp), list(wc)
+    s = [math.log(sum(CELLS[p]["ours"][t]["total_on"][1] for t in range(5))) for p in ps]
+    tt = [math.log(sum(CELLS["ours"][c][t]["chip_us"][1] for t in range(5))) for c in cs]
+
+    def standardize(x, w):
+        m = sum(a * b for a, b in zip(x, w))
+        sd = math.sqrt(sum(b * (a - m) ** 2 for a, b in zip(x, w)))
+        return [(a - m) / sd for a in x]
+    s, tt = standardize(s, [wp[p] for p in ps]), standardize(tt, [wc[c] for c in cs])
+
+    def fit(lam):
+        k = [[math.exp(lam * a * b) for b in tt] for a in s]
+        u, v = [1.0] * len(ps), [1.0] * len(cs)
+        for _ in range(2000):
+            u = [wp[ps[i]] / sum(k[i][j] * v[j] for j in range(len(cs))) for i in range(len(ps))]
+            v = [wc[cs[j]] / sum(k[i][j] * u[i] for i in range(len(ps))) for j in range(len(cs))]
+        w = [[u[i] * k[i][j] * v[j] for j in range(len(cs))] for i in range(len(ps))]
+        return w, sum(w[i][j] * s[i] * tt[j] for i in range(len(ps)) for j in range(len(cs)))
+    lo, hi = 0.0, 50.0
+    assert fit(hi)[1] > rho, ("the link asked for is above what these weights allow", fit(hi)[1])
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if fit(mid)[1] < rho:
+            lo = mid
+        else:
+            hi = mid
+    w, got = fit((lo + hi) / 2)
+    return {ps[i]: {cs[j]: w[i][j] for j in range(len(cs))} for i in range(len(ps))}, got
+
+
+def blend_joint(w, fn):
+    return sum(w[p][c] * fn(CELLS[p][c]) for p in w for c in w[p])
+
+
+LINKED = {"basis": "The same side weights with a positive link between the power paths and the chip paths (correlation of the "
+                   "standardized logs of five-year GW). 0 = the independent blend above.", "rows": []}
+for name in ("reconciled", "outside_view"):
+    wset = DB["weights"][name]
+    for rho in (0.3, 0.5, 0.7):
+        w, got = linked_weights(wset["power"], wset["chips"], rho)
+        assert abs(got - rho) < 1e-6
+        for p in w:   # the side weights must not move
+            assert abs(sum(w[p].values()) - wset["power"][p]) < 1e-9
+        for c in wset["chips"]:
+            assert abs(sum(w[p][c] for p in w) - wset["chips"][c]) < 1e-9
+        row = {"weights": name, "link": rho,
+               "p_chips_bind": {str(y): r3(blend_joint(w, lambda cell, t=t: cell[t]["p_chips_bind"])) for t, y in enumerate(YEARS)}}
+        for t, y in ((2, 2028), (4, 2030)):
+            ip20 = blend_joint(w, lambda cell, t=t: cell[t]["p_idle_power_gt"]["20"])
+            ic20 = blend_joint(w, lambda cell, t=t: cell[t]["p_idle_chips_gt"]["20"])
+            row["end_%d" % y] = {"p_idle_power_gt_20_gw": r3(ip20), "p_idle_chips_gt_20_gw": r3(ic20), "p_neither_stock_above_20_gw": r3(1 - ip20 - ic20),
+                                 "mean_idle_power_gw": r1(blend_joint(w, lambda cell, t=t: cell[t]["mean_idle_power_end"])),
+                                 "mean_idle_chips_gw": r1(blend_joint(w, lambda cell, t=t: cell[t]["mean_idle_chips_end"]))}
+        row["mean_energized_2026_2030_gw"] = r1(sum(blend_joint(w, lambda cell, t=t: cell[t]["mean_energized"]) for t in range(5)))
+        row["joint_weights"] = {p: {c: r3(w[p][c]) for c in w[p]} for p in w}
+        LINKED["rows"].append(row)
+
+# ---------------------------------------------------------------- the 20 worlds grouped into four
+FW = DB["four_worlds"]
+FOUR = {"basis": FW["_about"], "sets": {}}
+for name, wset in DB["weights"].items():
+    rows = []
+    for wd in FW["worlds"]:
+        ps = [p for p in FW["power"][wd["power"]] if p in wset["power"]]
+        cs = [c for c in FW["chips"][wd["chips"]] if c in wset["chips"]]
+        w = {(p, c): wset["power"][p] * wset["chips"][c] for p in ps for c in cs}
+        tot = sum(w.values())
+
+        def cond(fn, w=w, tot=tot):
+            return None if tot <= 0 else sum(v * fn(CELLS[p][c]) for (p, c), v in w.items()) / tot
+        row = {"id": wd["id"], "name": wd["name"], "p_world": round(tot, 4)}
+        if tot > 0:
+            row["p_chips_bind"] = {str(y): r3(cond(lambda cell, t=t: cell[t]["p_chips_bind"])) for t, y in enumerate(YEARS)}
+            for t, y in ((2, 2028), (4, 2030)):
+                row["end_%d" % y] = {"p_idle_power_gt_20_gw": r3(cond(lambda cell, t=t: cell[t]["p_idle_power_gt"]["20"])),
+                                     "p_idle_chips_gt_20_gw": r3(cond(lambda cell, t=t: cell[t]["p_idle_chips_gt"]["20"])),
+                                     "mean_idle_power_gw": r1(cond(lambda cell, t=t: cell[t]["mean_idle_power_end"])),
+                                     "mean_idle_chips_gw": r1(cond(lambda cell, t=t: cell[t]["mean_idle_chips_end"]))}
+            row["weighted_p50_total_on_gw"] = {str(y): r1(cond(lambda cell, t=t: cell[t]["total_on"][1])) for t, y in enumerate(YEARS)}
+            row["weighted_p50_chip_us_gw"] = {str(y): r1(cond(lambda cell, t=t: cell[t]["chip_us"][1])) for t, y in enumerate(YEARS)}
+            row["weighted_p50_chip_global_gw"] = {str(y): r1(cond(lambda cell, t=t: cell[t]["chip_global"][1])) for t, y in enumerate(YEARS)}
+            row["mean_energized_2026_2030_gw"] = r1(sum(cond(lambda cell, t=t: cell[t]["mean_energized"]) for t in range(5)))
+        rows.append(row)
+    assert abs(sum(r["p_world"] for r in rows) - 1) < 1e-6, (name, [r["p_world"] for r in rows])
+    FOUR["sets"][name] = rows
+FOUR["texts"] = {wd["id"]: {k: wd[k] for k in ("name", "who", "short_side", "rent", "risk")} for wd in FW["worlds"]}
+
 # check: the inside view must reproduce the doc's 70 / 30 weighted values
 CHECK_INSIDE = {y: [BLENDS["inside_view"]["p_chips_bind"][y], GAP["weighted"][y]] for y in GAP["weighted"]}
 assert all(abs(a - b) < 0.0015 for a, b in CHECK_INSIDE.values()), CHECK_INSIDE
@@ -289,6 +387,8 @@ OUT = {
     "idle_stocks_by_world": IDLE,
     "count_of_worlds": COUNT,
     "blends": BLENDS,
+    "blends_with_linked_sides": LINKED,
+    "four_worlds": FOUR,
     "check_inside_view_vs_doc_weighted": CHECK_INSIDE,
     "breakeven_power": BREAKEVEN,
     "money_ladder": LADDER,
@@ -310,6 +410,14 @@ def fmt(v):
 
 def band(v):
     return "%s (%s-%s)" % (fmt(v[1]), fmt(v[0]), fmt(v[2]))
+
+
+def pc(x):
+    """Percent, rounded half-up; one more digit when the value sits on a rounding edge."""
+    v = x * 100
+    if abs(v - (int(v) + 0.5)) < 0.051:
+        return "%.1f%%" % (int(v * 10 + 0.5 + 1e-9) / 10)
+    return "%d%%" % int(v + 0.5)
 
 
 M = ["# Reconciliation with outside reports: scorecard", "",
@@ -343,16 +451,34 @@ M += ["## 3. P(chips are the limit) in each outside world", ""]
 for y in ("2027", "2028", "2030"):
     M += ["**%s**" % y, "", "| Power path \\ Chip path | " + " | ".join(CN[c] for c in CW) + " |", "|---|" + "---|" * len(CW)]
     for p in PW:
-        M.append("| %s | " % PN[p] + " | ".join("%d%%" % round(MATRIX[y][p][c] * 100) for c in CW) + " |")
+        M.append("| %s | " % PN[p] + " | ".join(pc(MATRIX[y][p][c]) for c in CW) + " |")
     M.append("")
 M += ["## 4. Three sets of weights", "",
       "| Weights | P(chips bind) 2027 | 2028 | 2029 | 2030 | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | P(neither) | Energized 2026-2030, mean GW |",
       "|---|---|---|---|---|---|---|---|---|"]
 for n, b in BLENDS.items():
     e = b["end_2030"]
-    M.append("| %s | %d%% | %d%% | %d%% | %d%% | %d%% | %d%% | %d%% | %s |" % (
-        n, *(round(b["p_chips_bind"][y] * 100) for y in ("2027", "2028", "2029", "2030")), round(e["p_idle_power_gt_gw"]["20"] * 100),
-        round(e["p_idle_chips_gt_gw"]["20"] * 100), round(e["p_neither_stock_above_20_gw"] * 100), fmt(b["mean_energized_2026_2030_gw"])))
+    M.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+        n, *(pc(b["p_chips_bind"][y]) for y in ("2027", "2028", "2029", "2030")), pc(e["p_idle_power_gt_gw"]["20"]),
+        pc(e["p_idle_chips_gt_gw"]["20"]), pc(e["p_neither_stock_above_20_gw"]), fmt(b["mean_energized_2026_2030_gw"])))
+M += ["", "The same weights when the two sides move together (a world with more chips also has more power). Link = correlation "
+      "between the power path and the chip path; 0 is the table above.", "",
+      "| Weights | Link | P(chips bind) 2027 | 2028 | 2029 | 2030 | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | P(neither) | Energized 2026-2030, mean GW |",
+      "|---|---|---|---|---|---|---|---|---|---|"]
+for r in LINKED["rows"]:
+    e = r["end_2030"]
+    M.append("| %s | %.1f | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+        r["weights"], r["link"], *(pc(r["p_chips_bind"][y]) for y in ("2027", "2028", "2029", "2030")), pc(e["p_idle_power_gt_20_gw"]),
+        pc(e["p_idle_chips_gt_20_gw"]), pc(e["p_neither_stock_above_20_gw"]), fmt(r["mean_energized_2026_2030_gw"])))
+M += ["", "The 20 worlds grouped into four (reconciled weights). Power arrives = our path, the government pace or the "
+      "SemiAnalysis-like path; slow = about 25 GW or 17 GW a year. Money caps = our base or the low case; ample = money x 1.3 or chips at the physical ceilings.", "",
+      "| World | Probability | P(chips bind) 2027 | 2028 | 2030 | Power-on 2028, GW | US chips 2028, GW | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | Energized 2026-2030, GW |",
+      "|---|---|---|---|---|---|---|---|---|---|"]
+for r in FOUR["sets"]["reconciled"]:
+    M.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+        r["name"], pc(r["p_world"]), pc(r["p_chips_bind"]["2027"]), pc(r["p_chips_bind"]["2028"]), pc(r["p_chips_bind"]["2030"]),
+        fmt(r["weighted_p50_total_on_gw"]["2028"]), fmt(r["weighted_p50_chip_us_gw"]["2028"]), pc(r["end_2030"]["p_idle_power_gt_20_gw"]),
+        pc(r["end_2030"]["p_idle_chips_gt_20_gw"]), fmt(r["mean_energized_2026_2030_gw"])))
 M += ["", "## 5. Break-even on the power path", "",
       "| Year | Our chips: k | power-on, GW | Chips at capacity: k | power-on, GW |", "|---|---|---|---|---|"]
 for y in ("2027", "2028", "2029", "2030"):
@@ -360,8 +486,8 @@ for y in ("2027", "2028", "2029", "2030"):
     M.append("| %s | %s | %s | %s | %s |" % (y, "-" if not a else a["k"], "-" if not a else fmt(a["total_on_gw"]), "-" if not b else b["k"], "-" if not b else fmt(b["total_on_gw"])))
 M += ["", "## 6. The money ladder", "", "| Case | Global chips 2027 | 2028 | P(chips bind) 2027 | 2028 | 2030 | Idle power, end-2030, P50 |", "|---|---|---|---|---|---|---|"]
 for r in LADDER:
-    M.append("| %s | %s | %s | %d%% | %d%% | %d%% | %s |" % (r["case"], fmt(r["chip_global_p50"][1]), fmt(r["chip_global_p50"][2]),
-             round(r["p_chips_bind"][1] * 100), round(r["p_chips_bind"][2] * 100), round(r["p_chips_bind"][4] * 100), fmt(r["idle_power_end_2030"][1])))
+    M.append("| %s | %s | %s | %s | %s | %s | %s |" % (r["case"], fmt(r["chip_global_p50"][1]), fmt(r["chip_global_p50"][2]),
+             pc(r["p_chips_bind"][1]), pc(r["p_chips_bind"][2]), pc(r["p_chips_bind"][4]), fmt(r["idle_power_end_2030"][1])))
 M += ["", "## 7. Back-test of 2025-2026", "", "| Item | Ours | Outside | Result |", "|---|---|---|---|"]
 for b in DB["backtest"]:
     M.append("| %s | %s | %s | %s |" % (b["item"], b["ours"], b["outside"], b["result"]))

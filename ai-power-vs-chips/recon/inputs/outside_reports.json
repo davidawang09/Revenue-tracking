@@ -84,7 +84,76 @@
     "at_capacity": 0.35
    },
    "why": "A stress test: our own power path gets no weight and our chip path gets 20%."
+  },
+  "equal_weights": {
+   "power": {
+    "sa_like": 0.2,
+    "ours": 0.2,
+    "gov_pace": 0.2,
+    "pace_25gw": 0.2,
+    "pace_17gw": 0.2
+   },
+   "chips": {
+    "low": 0.25,
+    "ours": 0.25,
+    "money_x1_3": 0.25,
+    "at_capacity": 0.25
+   },
+   "why": "No judgment: each of the 20 worlds gets the same weight. A check that the reconciled result does not come from our choice of weights."
   }
+ },
+ "four_worlds": {
+  "_about": "The 20 worlds grouped into four, by two questions: does power arrive (our path, the government pace or the SemiAnalysis-like path) or is it slow (about 25 GW or 17 GW a year)? Does money cap chips (our base or the low case) or is money ample (buyers spend 30% more, or take all that the supply chain can make)? The texts are our inferences [I].",
+  "power": {
+   "arrives": ["sa_like", "ours", "gov_pace"],
+   "slow": ["pace_25gw", "pace_17gw"]
+  },
+  "chips": {
+   "caps": ["low", "ours"],
+   "ample": ["money_x1_3", "at_capacity"]
+  },
+  "worlds": [
+   {
+    "id": "caps_arrives",
+    "power": "arrives",
+    "chips": "caps",
+    "name": "Money caps chips, power arrives",
+    "who": "Our base case. JPMorgan and Bloomberg Intelligence on money; S&P / 451 Research on the grid.",
+    "short_side": "Chips (buyers' money)",
+    "rent": "Scarcity rent fades at both ends in 2028: chip factories have spare capacity and new sites wait for chips.",
+    "risk": "Idle power: landlords with capacity that is not leased, utilities' minimum bills, on-site gas."
+   },
+   {
+    "id": "ample_arrives",
+    "power": "arrives",
+    "chips": "ample",
+    "name": "Money is ample, power arrives",
+    "who": "SemiAnalysis (logic and memory become the limit).",
+    "short_side": "Chips (factories)",
+    "rent": "Rent stays with the chip bottlenecks: leading-edge logic, memory, advanced packaging.",
+    "risk": "Data-center oversupply late in the period. The funding need is the largest of the four worlds."
+   },
+   {
+    "id": "ample_slow",
+    "power": "slow",
+    "chips": "ample",
+    "name": "Money is ample, power is slow",
+    "who": "Morgan Stanley, Goldman Sachs, Deutsche Bank, McKinsey, JLL.",
+    "short_side": "Power",
+    "rent": "Rent stays with power: powered sites, turbines, grid equipment, landlords with capacity.",
+    "risk": "Idle chips: loans secured on chips, leases at sites without a firm power date."
+   },
+   {
+    "id": "caps_slow",
+    "power": "slow",
+    "chips": "caps",
+    "name": "Money caps chips, power is slow",
+    "who": "BloombergNEF, LBNL and the NERC delay record on power; JPMorgan and Nomura on financing.",
+    "short_side": "Power, by a small margin",
+    "rent": "The lowest volume of the four worlds. Little rent at either end.",
+    "risk": "Late projects and weak borrowers on both sides."
+   }
+  ]
  },
  "worlds": {
   "power": {
@@ -105,12 +174,12 @@
   {
    "id": "bt_2025_adds",
    "item": "2025: US data-center power added",
-   "ours": "12.4 GW (the model's 2025 base)",
+   "ours": "12.4 GW in total (the model's 2025 base), of which about 11.5 GW on the grid",
    "outside": "+12.9 GW of grid power (S&P / 451 Research: 64.4 GW, +25%)",
    "source": "sp_451",
    "ours_value": 12.4,
    "outside_value": 12.9,
-   "result": "Pass: we are 4% lower.",
+   "result": "Pass: we are 4% lower in total, and about 11% lower if S&P counts grid power only.",
    "independent": true
   },
   {
@@ -138,12 +207,13 @@
   {
    "id": "bt_2026_meters",
    "item": "2026: metered commercial load growth against our additions",
-   "ours": "13.6 GW a year added on average in 2025-2026 (12.4 and 14.7)",
-   "outside": "+7.0 GW of average load (EIA-861M, year to September 2026)",
+   "ours": "11.8 GW a year of grid hookups on average in 2025-2026 (about 11.5 and 12.0); 13.6 GW a year with on-site power (12.4 and 14.7)",
+   "outside": "+7.0 GW of average load (EIA-861M, year to September 2026). Meters do not see on-site supply.",
    "source": "eia_861m",
-   "ours_value": 13.55,
+   "ours_value": 11.75,
+   "ours_value_with_onsite": 13.55,
    "outside_value": 6.955,
-   "result": "Pass at LBNL's 50% use of capacity (implied use: 51%). Fail at the doc's 70% (we would be 36% too high).",
+   "result": "Pass inside a bracket. The implied use of capacity is 59% on grid hookups (51% if on-site power is included). At LBNL's 50% the meters give 13.9 GW a year and we are 16% lower. At the doc's 70% they give 9.9 GW a year and we are 18% higher.",
    "independent": true
   },
   {
@@ -160,7 +230,7 @@
   {
    "id": "bt_2026_market",
    "item": "2026: which side is short",
-   "ours": "Power is the limit in 94% of runs",
+   "ours": "Power is the limit in 94% of base-case runs (96% in the weighted view)",
    "outside": "Vacancy 1-2%; all four large buyers short of capacity; Nvidia beat its guide",
    "source": "hyperscaler_calls_q3_2026",
    "ours_value": null,
@@ -1582,6 +1652,12 @@
    "text": "Nomura names its note 'The 2028 cycle for AI chips: supply ramp-up, downward demand revisions, financing concerns'."
   },
   {
+   "test": "direction_2028",
+   "side": "against",
+   "source": "jll_2026_h1",
+   "text": "JLL: 'even with 66 gigawatts under construction, we're likely to see vacancy remain near zero through 2028'. Tenants took a record 25 GW in the first half of 2026, double the year before."
+  },
+  {
    "test": "capex_base_rate",
    "side": "against",
    "source": "gs_capex_2025_12",
@@ -1649,7 +1725,7 @@
    "unit": "GW, facility power at design peak",
    "ours": "base.total_on.2026",
    "verdict": "Inside the outside range, in its upper half.",
-   "who": "Five outside measures give 10-18 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. Sightline is lower still (5-8 GW), but it counts only projects with public dates.",
+   "who": "Four outside measures give 10-18 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. Sightline is lower still (5-8 GW), but it counts only projects with public dates.",
    "conviction_before": "High",
    "conviction_after": "High"
   },
@@ -1799,7 +1875,7 @@
    "name": "2027: capex of Alphabet, Amazon, Meta and Microsoft",
    "unit": "$B",
    "ours": "capex.big4.2027",
-   "verdict": "We are 4% below consensus.",
+   "verdict": "We are 4% below consensus ($1,100B) and 12% below Goldman Sachs ($1,200B).",
    "who": "Our mode is $1,055B and our top is $1,225B. Consensus is about $1,100B. In 2024-2026 the actual beat the year-ahead consensus by 25-39%. A repeat is outside our range.",
    "conviction_before": "Medium",
    "conviction_after": "Medium to low"

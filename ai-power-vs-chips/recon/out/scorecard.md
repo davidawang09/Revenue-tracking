@@ -21,7 +21,7 @@ As of 2026-12-16. 41 sources, 54 outside figures, 20 tests. Written by recon/bui
 | 2028: global AI chips shipped | 45.9 (37.3-55.2) | 45.6-63.5 | 55.9 | -18% | 4 | We are lower than the sell-side supply models, and we match SemiAnalysis after its cut. | Medium -> Medium |
 | 2030: global AI chips shipped | 53.9 (36.9-76.5) | 50.0-70.0 | 60.0 | -10% | 1 | Inside the outside range. | Low -> Low |
 | 2030: US AI capacity in service from the 2026-2030 cohorts | 125 (104-150) | 92.6-113 | 103 | +22% | 1 | We are 11-35% above LBNL's reference case, inside its stated range. | Medium -> Medium |
-| 2027: capex of Alphabet, Amazon, Meta and Microsoft | 1055 (910-1225) | 1100-1200 | 1150 | -8% | 2 | We are 4% below consensus. | Medium -> Medium to low |
+| 2027: capex of Alphabet, Amazon, Meta and Microsoft | 1055 (910-1225) | 1100-1200 | 1150 | -8% | 2 | We are 4% below consensus ($1,100B) and 12% below Goldman Sachs ($1,200B). | Medium -> Medium to low |
 | 2027: capex of the four plus Oracle | 1155 (980-1355) | 1270 | 1270 | -9% | 1 | We are 9% below JPMorgan. | Medium -> Medium |
 | 2028: capex of Alphabet, Amazon, Meta and Microsoft | 1155 (860-1348) | 1400 | 1400 | -18% | 1 | We are lower than Goldman Sachs. | Medium -> Medium to low |
 | Calendar 2027: Nvidia data-center revenue that buyers fund | 576 (491-675) | 656-707 | 684 | -16% | 1 | We are 12-19% lower than consensus and the company. | Medium -> Medium to low |
@@ -31,7 +31,7 @@ As of 2026-12-16. 41 sources, 54 outside figures, 20 tests. Written by recon/bui
 
 ### 2026: US data-center power switched on
 
-Ours: 14.7 (11.6-18.8) GW, facility power at design peak. Five outside measures give 10-18 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. Sightline is lower still (5-8 GW), but it counts only projects with public dates.
+Ours: 14.7 (11.6-18.8) GW, facility power at design peak. Four outside measures give 10-18 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. Sightline is lower still (5-8 GW), but it counts only projects with public dates.
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
@@ -231,19 +231,19 @@ Ours: 695 / 818 / 1012 TWh. Energy forecasts test how hard the chips run, not ho
 | Power path \ Chip path | Low (memory tax, substrates short) | Ours (money caps) | Money x 1.3 | At the physical ceilings |
 |---|---|---|---|---|
 | SemiAnalysis-like (about 300 GW in five years) | 100% | 100% | 100% | 100% |
-| Ours (172 GW) | 84% | 71% | 63% | 62% |
+| Ours (172 GW) | 84% | 71% | 63% | 61.5% |
 | Government pace (159 GW) | 65% | 49% | 40% | 38% |
 | About 25 GW a year (120 GW) | 38% | 23% | 16% | 15% |
-| About 17 GW a year (82 GW) | 2% | 0% | 0% | 0% |
+| About 17 GW a year (82 GW) | 2% | 0.5% | 0% | 0% |
 
 **2028**
 
 | Power path \ Chip path | Low (memory tax, substrates short) | Ours (money caps) | Money x 1.3 | At the physical ceilings |
 |---|---|---|---|---|
 | SemiAnalysis-like (about 300 GW in five years) | 100% | 100% | 100% | 100% |
-| Ours (172 GW) | 93% | 92% | 75% | 66% |
+| Ours (172 GW) | 93% | 92% | 75% | 65.5% |
 | Government pace (159 GW) | 85% | 84% | 60% | 50% |
-| About 25 GW a year (120 GW) | 32% | 30% | 9% | 6% |
+| About 25 GW a year (120 GW) | 32% | 30.5% | 9% | 6% |
 | About 17 GW a year (82 GW) | 1% | 1% | 0% | 0% |
 
 **2030**
@@ -260,9 +260,30 @@ Ours: 695 / 818 / 1012 TWh. Energy forecasts test how hard the chips run, not ho
 
 | Weights | P(chips bind) 2027 | 2028 | 2029 | 2030 | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | P(neither) | Energized 2026-2030, mean GW |
 |---|---|---|---|---|---|---|---|---|
-| inside_view | 64% | 90% | 88% | 81% | 64% | 6% | 30% | 142 |
-| reconciled | 46% | 57% | 58% | 55% | 36% | 34% | 30% | 136 |
+| inside_view | 64.5% | 90% | 88% | 81% | 64% | 6% | 30% | 142 |
+| reconciled | 46% | 57% | 58% | 55% | 36.5% | 33.5% | 30% | 136 |
 | outside_view | 31% | 35% | 38% | 38% | 22% | 55% | 24% | 128 |
+| equal_weights | 48% | 54% | 56% | 54% | 40% | 38% | 22% | 133 |
+
+The same weights when the two sides move together (a world with more chips also has more power). Link = correlation between the power path and the chip path; 0 is the table above.
+
+| Weights | Link | P(chips bind) 2027 | 2028 | 2029 | 2030 | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | P(neither) | Energized 2026-2030, mean GW |
+|---|---|---|---|---|---|---|---|---|---|
+| reconciled | 0.3 | 46% | 57% | 58% | 55% | 36% | 33% | 31% | 138 |
+| reconciled | 0.5 | 45.5% | 57% | 58.5% | 55% | 35% | 32.5% | 33% | 138 |
+| reconciled | 0.7 | 45% | 57% | 59% | 55% | 34% | 31% | 35% | 140 |
+| outside_view | 0.3 | 31% | 34% | 38% | 37% | 21% | 55% | 24% | 129 |
+| outside_view | 0.5 | 30% | 33% | 37% | 37% | 20% | 55.5% | 25% | 130 |
+| outside_view | 0.7 | 29% | 32% | 36% | 36% | 19% | 56.5% | 25% | 130 |
+
+The 20 worlds grouped into four (reconciled weights). Power arrives = our path, the government pace or the SemiAnalysis-like path; slow = about 25 GW or 17 GW a year. Money caps = our base or the low case; ample = money x 1.3 or chips at the physical ceilings.
+
+| World | Probability | P(chips bind) 2027 | 2028 | 2030 | Power-on 2028, GW | US chips 2028, GW | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | Energized 2026-2030, GW |
+|---|---|---|---|---|---|---|---|---|---|
+| Money caps chips, power arrives | 36% | 67% | 90% | 82% | 40.9 | 29.0 | 66% | 6% | 142 |
+| Money is ample, power arrives | 29% | 56% | 67% | 62% | 40.9 | 36.3 | 40% | 21% | 159 |
+| Money is ample, power is slow | 16% | 11% | 5% | 13% | 23.0 | 36.3 | 1% | 85% | 113 |
+| Money caps chips, power is slow | 19% | 18% | 22% | 29% | 23.0 | 29.0 | 5.5% | 62% | 111 |
 
 ## 5. Break-even on the power path
 
@@ -278,21 +299,21 @@ Ours: 695 / 818 / 1012 TWh. Energy forecasts test how hard the chips run, not ho
 | Case | Global chips 2027 | 2028 | P(chips bind) 2027 | 2028 | 2030 | Idle power, end-2030, P50 |
 |---|---|---|---|---|---|---|
 | Our base (money caps chips) | 41.1 | 45.9 | 71% | 92% | 83% | 36.6 |
-| Money x 1.1 | 42.5 | 50.0 | 66% | 87% | 77% | 27.7 |
-| Money x 1.2 (Nvidia's guide funded) | 43.0 | 53.3 | 64% | 80% | 72% | 20.8 |
+| Money x 1.1 | 42.5 | 50.0 | 65.5% | 87% | 77% | 27.7 |
+| Money x 1.2 (Nvidia's guide funded) | 43.0 | 53.3 | 63.5% | 80.5% | 71.5% | 20.8 |
 | Money x 1.3 (capex beats consensus as in 2024-2026) | 43.1 | 55.7 | 63% | 75% | 67% | 15.9 |
-| Chips at the physical ceilings | 43.5 | 59.1 | 62% | 66% | 60% | 8.3 |
+| Chips at the physical ceilings | 43.5 | 59.1 | 61.5% | 65.5% | 60% | 8.3 |
 
 ## 7. Back-test of 2025-2026
 
 | Item | Ours | Outside | Result |
 |---|---|---|---|
-| 2025: US data-center power added | 12.4 GW (the model's 2025 base) | +12.9 GW of grid power (S&P / 451 Research: 64.4 GW, +25%) | Pass: we are 4% lower. |
+| 2025: US data-center power added | 12.4 GW in total (the model's 2025 base), of which about 11.5 GW on the grid | +12.9 GW of grid power (S&P / 451 Research: 64.4 GW, +25%) | Pass: we are 4% lower in total, and about 11% lower if S&P counts grid power only. |
 | 2026: Nvidia data-center revenue implied by our chip count and prices | $359B | About $370B (three reported quarters plus the guide) | Pass: we are 3% lower. |
 | 2026: on-site power added (nameplate) | 3.75 GW (2.8-5.0) | 2.9-3.9 GW added to about October (Cleanview: 4.9 GW operating) | Pass: inside the range. |
-| 2026: metered commercial load growth against our additions | 13.6 GW a year added on average in 2025-2026 (12.4 and 14.7) | +7.0 GW of average load (EIA-861M, year to September 2026) | Pass at LBNL's 50% use of capacity (implied use: 51%). Fail at the doc's 70% (we would be 36% too high). |
+| 2026: metered commercial load growth against our additions | 11.8 GW a year of grid hookups on average in 2025-2026 (about 11.5 and 12.0); 13.6 GW a year with on-site power (12.4 and 14.7) | +7.0 GW of average load (EIA-861M, year to September 2026). Meters do not see on-site supply. | Pass inside a bracket. The implied use of capacity is 59% on grid hookups (51% if on-site power is included). At LBNL's 50% the meters give 13.9 GW a year and we are 16% lower. At the doc's 70% they give 9.9 GW a year and we are 18% higher. |
 | 2026: LBNL's growth against the meters | Our on-site load of 2.7 GW is not in EIA sales (about 12 TWh at 50% use) | LBNL +68 TWh; EIA STEO commercial sales +58.5 TWh | Consistent: LBNL less on-site supply is about 56 TWh, against 58.5 TWh metered. |
-| 2026: which side is short | Power is the limit in 94% of runs | Vacancy 1-2%; all four large buyers short of capacity; Nvidia beat its guide | Pass (direction). |
+| 2026: which side is short | Power is the limit in 94% of base-case runs (96% in the weighted view) | Vacancy 1-2%; all four large buyers short of capacity; Nvidia beat its guide | Pass (direction). |
 | 2026: capex of the four large buyers | $734B (mode) | About $730B of guidance | Not a test: our input is the guidance. |
 | 2026: data-center construction spending (leads power-on by 12-18 months) | 2027 additions +96% on 2026 | Census: $74.5B annual rate in 2026 against $49.7B in 2025 = +50% | Caution: spending growth supports about 22 GW in 2027, not 28.8 GW. Census counts structures only, so this is a weak test. |
 

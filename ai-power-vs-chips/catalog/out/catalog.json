@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 33,
- "n_files": 158,
+ "n_assets": 34,
+ "n_files": 162,
  "assets": [
   {
    "id": "sites_epoch",
@@ -88,7 +88,7 @@
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
-   "last_commit": "2026-12-14",
+   "last_commit": "2026-12-15",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -140,7 +140,7 @@
     "sites/inputs/utility_evidence.json::cross_checks": 3,
     "sites/inputs/extra_sites.json::sites": 2
    },
-   "last_commit": "2026-12-14",
+   "last_commit": "2026-12-15",
    "access_check": null
   },
   {
@@ -368,7 +368,7 @@
     "gov/inputs/manual_facts.json::ERCOT": 11,
     "gov/out/gov_ledger.json::regions": 7
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-15",
    "access_check": {
     "http_code": "206",
     "checked_utc": "2026-12-13T17:20Z",
@@ -1018,7 +1018,7 @@
     "supply/labor/inputs/state_customers.json::states": 51,
     "supply/labor/inputs/labor_inputs.json::site_evidence": 6
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-15",
    "access_check": null
   },
   {
@@ -1223,7 +1223,7 @@
    "record_counts": {
     "supply/ai_share/inputs/ai_share_inputs.json::sources": 21
    },
-   "last_commit": "2026-12-12",
+   "last_commit": "2026-12-15",
    "access_check": null
   },
   {
@@ -1360,7 +1360,7 @@
     "supply/credit/inputs/credit_inputs.json::groups": 5,
     "supply/credit/inputs/credit_inputs.json::sources": 26
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-15",
    "access_check": null
   },
   {
@@ -1404,7 +1404,7 @@
     "supply/chains/inputs/chains_inputs.json::sites": 20,
     "supply/chains/inputs/chains_inputs.json::sources": 36
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-15",
    "access_check": null
   },
   {
@@ -1642,11 +1642,67 @@
     }
    ],
    "n_files": 5,
-   "bytes": 43463,
+   "bytes": 46485,
    "record_counts": {
     "model/inputs/chip_inputs_v4.json::chip27": 14
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-17",
+   "access_check": null
+  },
+  {
+   "id": "recon_outside_reports",
+   "ws": "recon",
+   "title": "Outside reports on our basis: forecasts, counts and reported results that test the model",
+   "side": "all",
+   "link": "all",
+   "record": "outside figure (publisher, date, what it measures, value as published, conversion to our basis, label, quality grade) + source + evidence item + test + back-test row + revision path",
+   "count": [
+    "recon/inputs/outside_reports.json::datapoints",
+    "recon/inputs/outside_reports.json::sources",
+    "recon/inputs/outside_reports.json::evidence",
+    "recon/inputs/outside_reports.json::tests",
+    "recon/inputs/outside_reports.json::backtest",
+    "recon/inputs/outside_reports.json::revisions"
+   ],
+   "paths": [
+    "recon/"
+   ],
+   "source": "LBNL (for the US Department of Energy), EIA, Census, NERC, utilities' results; S&P Global / 451 Research, BloombergNEF, Wood Mackenzie, JLL, CBRE, Cleanview, SemiAnalysis, Epoch AI; Goldman Sachs, Morgan Stanley, JPMorgan, Nomura and Bernstein as reported by the press and in search summaries",
+   "source_type": "government reports and data, industry research, sell-side research as reported",
+   "host": "www.eia.gov; www.energy.gov; www.nerc.com; www.census.gov; www.jll.com; epoch.ai; www.utilitydive.com; about.bnef.com; search snippets",
+   "access": "session",
+   "as_of": "2026-12-16",
+   "label": "F / Fs / E",
+   "feeds": "the reconciliation (recon/build_recon.py): 20 tests, the calls under four sets of weights, break-even power, the 2025-2026 back-test; the doc tab 'Reconciliation with outside reports'; the summary report",
+   "files": [
+    {
+     "path": "recon/build_recon.py",
+     "what": null
+    },
+    {
+     "path": "recon/inputs/outside_reports.json",
+     "what": null
+    },
+    {
+     "path": "recon/out/recon.json",
+     "what": null
+    },
+    {
+     "path": "recon/out/scorecard.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 258326,
+   "record_counts": {
+    "recon/inputs/outside_reports.json::datapoints": 54,
+    "recon/inputs/outside_reports.json::sources": 41,
+    "recon/inputs/outside_reports.json::evidence": 28,
+    "recon/inputs/outside_reports.json::tests": 20,
+    "recon/inputs/outside_reports.json::backtest": 8,
+    "recon/inputs/outside_reports.json::revisions": 5
+   },
+   "last_commit": "2026-12-17",
    "access_check": null
   },
   {
@@ -1764,11 +1820,11 @@
     }
    ],
    "n_files": 22,
-   "bytes": 1503986,
+   "bytes": 1653123,
    "record_counts": {
-    "model/results/gap_results_v4.json::scenarios": 70
+    "model/results/gap_results_v4.json::scenarios": 76
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-17",
    "access_check": null
   }
  ],
@@ -1925,6 +1981,13 @@
    "kind": "bottom-up memory",
    "what": "Depth check of 2027-2028. Memory balance 2026-2028 (WS24): standard DRAM, HBM and NAND; three new cases in the chip and gap models (memory_tax, substrates_20pct_short_2027, low_2027_memory_and_substrates; base unchanged, 70 cases); memory rent split into three links; a 2028 liquid-cooling row; the audit of every 2027-2028 input (catalog/out/audit_2027_2028.md)",
    "replaces": "a judgment on the memory state; one memory link sized from three makers"
+  },
+  {
+   "version": "v4.11 + test",
+   "date": "2026-12-17",
+   "kind": "test against outside reports",
+   "what": "Reconciliation with outside reports (recon/): 54 figures from 41 sources on our basis and 20 tests; six cases added to the gap model (recon_money_x1_1, _x1_2, _x1_3; recon_power_25gw_pace, recon_power_17gw_pace, recon_power_ms_supply; base unchanged, 76 cases) and a grid of 5 power paths x 4 chip cases; the calls under four sets of weights; break-even power; a back-test of 2025-2026",
+   "replaces": "the 70/30 weighted view as the only headline odds; scenario weights 50/25/15/10 become 33/35/27/5"
   }
  ],
  "still_top_down": [
@@ -1932,7 +1995,8 @@
   "The 30% weight on the government-pace power case",
   "Correlations: 0.7 year to year, 0.3 between chips and power",
   "2028 money by buyer before the Q4 2026 guides (WS14 waits for 4 Feb 2027)",
-  "Memory cost inside the money ceiling: the base keeps the WS4c cluster prices; the WS24 memory tax is a case (2027 gap -5.0 GW against -3.6), to be folded into the base with WS14"
+  "Memory cost inside the money ceiling: the base keeps the WS4c cluster prices; the WS24 memory tax is a case (2027 gap -5.0 GW against -3.6), to be folded into the base with WS14",
+  "The weights of the reconciled view (5 power paths x 4 chip cases) are set by judgment; equal weights give 54% for 2028 against 57%"
  ],
  "problems": []
 }

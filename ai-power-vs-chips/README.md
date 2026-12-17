@@ -1946,6 +1946,138 @@ calculated at 8,760 hours a year). A full site list with dates needs a
 commercial database (datacenterHawk, DC Byte, Aterio, Cleanview or S&P 451).
 The numbers are in `sites/out/site_ledger.json` under `evidence_2027`.
 
+## Test against outside reports: the reconciliation (2026-12-17)
+
+The user asked: "Work harder and reconcile with reports so that I have
+confidence in your conclusions". `recon/` puts published outside numbers on
+the basis of the model (new US facility GW for each year at design peak) and
+scores the model against them.
+
+- `recon/inputs/outside_reports.json` (hand-kept): 41 sources, 54 figures,
+  28 evidence items, 20 tests, 8 back-test rows and 5 revision paths. Each
+  figure has its publisher, date, label, a quality grade (A to C), the value
+  as published and the conversion to our basis. We read 12 sources in the
+  original [F]. The other 29 came through press reports and search summaries
+  [F, secondary]. Outside figures are as of 2026-12-16.
+- `recon/build_recon.py`: no random draws of its own. It reads the gap results
+  (base and cases), the chip inputs and the money model. It writes
+  `recon/out/recon.json` and `recon/out/scorecard.md`.
+- The gap model gained six cases for this test. The base did not change
+  (76 cases now). `recon_money_x1_1`, `_x1_2` and `_x1_3` multiply the money
+  ceilings of 2027 and 2028 by 1.1, 1.2 and 1.3. `recon_power_25gw_pace` and
+  `recon_power_17gw_pace` set the power switched on in 2027-2030 to about 25 GW
+  and 17 GW a year. `recon_power_ms_supply` is Morgan Stanley's supply for
+  2026-2028. Two new blocks in `model/results/gap_results_v4.json`:
+  `recon_sums` (multi-year sums by draw) and `recon_grid` (5 power paths x
+  4 chip cases on the same draws, and a sweep of the power path).
+
+**Result: the chip side and the 2026 call hold. The power path from 2028 does
+not hold as a point value.**
+
+| Test | Ours, P50 (P10-P90) | Outside range | Outside median | Ours against it | Conviction after |
+|---|---|---|---|---|---|
+| Power switched on, 2026, GW | 14.7 (11.6-18.8) | 9.5-18.2 | 12.6 | +17% | High |
+| Power switched on, 2027, GW | 28.8 (21.9-37.4) | 10.0-43.2 | 21.3 | +35% | Medium |
+| Power switched on, 2028, GW | 39.8 (29.6-52.4) | 15.1-74.6 | 23.3 | +71% | Low |
+| Power switched on, 2026-2030, GW | 173 (139-214) | 71-276 | 94.5 | +83% | Low |
+| Grid hookups, 2026-2030, GW | 116 (88-152) | 76.5-119 | 91.2 | +28% | Medium |
+| On-site nameplate, 2026-2030, GW | 82.6 (59-111) | 14-75 | 19.7 | +319% | Low |
+| Global chips, 2026, GW | 29.7 (27.5-32.2) | 20.0-29.0 | 28.6 | +4% | High |
+| Global chips, 2027, GW | 41.1 (36.3-46.2) | 35.0-43.6 | 39.8 | +3% | Medium |
+| Global chips, 2028, GW | 45.9 (37.3-55.2) | 45.6-63.5 | 55.9 | -18% | Medium |
+| Capex of the four large buyers, 2027, $B | 1,055 (910-1,225) | 1,100-1,200 | 1,150 | -8% | Medium to low |
+| Nvidia data-center revenue that buyers fund, 2027, $B | 576 (491-675) | 656-707 | 684 | -16% | Medium to low |
+
+The other nine tests are in `recon/out/scorecard.md`. Only SemiAnalysis is
+above our power path. On-site power is 56% of our gap to the outside median
+for 2026-2030 (grid 32%, the rest 12%). Our 2028 chip ceiling from the
+factories (59.6 GW) is within 2-7% of Nomura, Bernstein and SemiAnalysis
+before its cut (60.6-63.5 GW): the supply-chain count is confirmed. Our
+45.9 GW is what the buyers can pay for, and that money count is the open
+question.
+
+**The calls under four sets of weights** [E]. The model was run in 20 worlds
+(5 power paths x 4 chip cases). The reconciled weights are our judgment:
+power 35% our path, 25% the government pace, 25% about 25 GW a year, 10% about
+17 GW a year, 5% a SemiAnalysis-like path; chips 45% our count, 25% money
+x 1.3, 20% all that the factories can make, 10% the low case.
+
+| | Inside view (before) | Reconciled | Outside view (stress test) | Equal weights |
+|---|---|---|---|---|
+| Chips are the limit, 2027 | 64.5% | 46% | 31% | 48% |
+| Chips are the limit, 2028 | 90% | 57% | 35% | 54% |
+| Chips are the limit, 2030 | 81% | 55% | 38% | 54% |
+| More than 20 GW of power without chips, end-2028 | 24% | 16% | 13% | 27% |
+| More than 20 GW of chips without power, end-2028 | 3% | 24% | 42% | 30% |
+| More than 20 GW of power without chips, end-2030 | 64% | 36.5% | 22% | 40% |
+| More than 20 GW of chips without power, end-2030 | 6% | 33.5% | 55% | 38% |
+| US AI capacity that starts in 2026-2030, GW (mean) | 142 | 136.5 | 128 | 133 |
+
+Chips are the limit in most runs in 9 of the 20 worlds for 2027 and in 11 of
+20 for 2028. With a positive link between money and power (correlation 0.3 to
+0.7) the reconciled 2028 figure stays at 57%.
+
+**Four worlds** (reconciled weights): money caps chips and power arrives 36%
+(chips are the limit in 2028 in 90% of runs); money is ample and power arrives
+29% (67%); money caps chips and power is slow 19% (22%); money is ample and
+power is slow 16% (5%).
+
+**What flips the call.** The odds are even when the power switched on is
+25.9-27.3 GW in 2027 and 27.9-36.1 GW in 2028 (low end: money caps chips; high
+end: buyers take all that the factories can make). Our path is 28.8 and
+39.8 GW. The outside median is 21.3 and 23.3 GW. Projects under construction
+(JLL 66 GW in North America at mid-2026; Wood Mackenzie 80 GW in the US at
+Q3 2026) support 25-35 GW a year in 2027-2028. Our path needs 76 GW from
+mid-2026 to the end of 2028: 115% of JLL's count and 95% of Wood Mackenzie's.
+
+**Back-test, 2025 and 2026.** 2025 power added: 12.4 GW against S&P's
++12.9 GW (4% lower; about 11% lower on a grid-only basis). 2026 Nvidia
+data-center revenue from our chip count: $359B against about $370B (3% lower).
+2026 on-site power: 3.75 GW against 2.9-3.9 GW. Metered commercial load
+(EIA-861M, +7.0 GW of average load in the year to September 2026) against our
+grid hookups of 11.8 GW a year: the two agree at a use factor of 59%; we are
+16% lower at LBNL's 50% and 18% higher at 70%. Caution: Census construction
+spending (+50%) supports about 22 GW in 2027, not 28.8 GW; this is a weak test
+because Census counts structures only.
+
+**What changed in the conclusions.**
+
+- 2026: power is the limit. Conviction high (was medium-high).
+- 2027: near balance, 46% (the model alone: 64.5%). Conviction low for the
+  direction. Plan on about 26 GW of power; defend 24.3-28.8 GW.
+- 2028: near balance with a tilt to chips and money, 57% (the model alone:
+  90%). Conviction medium-low. Our P10 (29.6 GW) is a better planning number
+  for power than our P50.
+- 2029-2030: the risk has two sides (36.5% power without chips, 33.5% chips
+  without power, 30% neither, at the end of 2030).
+- Scenario weights: base 33% (was 50%), slower build 35% (was 25%), chip money
+  returns 27% (was 15%), overbuild 5% (was 10%).
+- The volume is robust: 128-142 GW of US AI capacity starts in 2026-2030 under
+  every set of weights.
+
+**Signposts that select a world.** (1) 2027 capex guides of Alphabet, Amazon,
+Meta and Microsoft (28 January to 4 February 2027): $1,055B or less says that
+money caps chips; more than $1,225B says that money is ample. (2) Power
+delivered in 2027 (JLL, Wood Mackenzie and CBRE counts, February-March 2027
+and then each quarter): 26 GW or more supports our path; 23 GW or less
+supports the outside median. (3) On-site power in operation or under
+construction at the end of 2027: about 38 GW or more supports our on-site
+line; less than about 30 GW does not (20.7 GW in October 2026, Cleanview).
+
+**Limits.** We could not read the primary notes of the sell-side and of most
+industry researchers; their numbers are [F, secondary]. Goldman Sachs's unit
+(IT load or facility power) and Morgan Stanley's conversion from chips to US
+power are not in the summaries. The weights are judgment; equal weights give
+54% for 2028. The credit, rent and lab-chain models were not re-run on the
+reconciled weights: WORKPLAN row 31.
+
+Where it is shown: the doc tab "Reconciliation with outside reports" (12
+sections, 5 charts), the main tab (bottom line, call table, scenario weights,
+conviction, credit view, signposts, and the sixteenth "What changed" section),
+and the summary report (the call, the test section, sections 1, 2, 6, 7, 8
+and 9). Run `recon/build_recon.py` after each gap-model run, and then the
+summary report.
+
 ## Dated releases checked against the model: the log (from 2026-12-14)
 
 WORKPLAN row 25 lists the dated releases. Each scheduled run adds one entry
@@ -2803,7 +2935,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 
 | Path | What it is |
 |---|---|
-| `catalog/registry.json` | Hand-kept registry: 32 data assets (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11, the inputs still top-down, and the sources we cannot read in full |
+| `catalog/registry.json` | Hand-kept registry: 34 data assets (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11, the inputs still top-down, and the sources we cannot read in full |
 | `catalog/build_catalog.py` | Checks every listed path, counts records, joins the README file descriptions and the access check, and builds the bottleneck ledger from the binding map and gap model v4.11 |
 | `catalog/check_access.sh`, `catalog/access_urls.tsv` | Health check of the data pulls: one plain ranged GET per source file that the fetch scripts use |
 | `catalog/audit_inputs_2027_2028.json` | Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not |
@@ -2814,8 +2946,11 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
 | `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors). The charts are inline SVG. The numbers come from the model outputs (half-up rounding); the sentences, the dated releases and the positioning rules are in the script |
+| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-16): 41 sources, 54 figures on our basis (publisher, date, label, quality grade, value as published, conversion), 28 evidence items, 20 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds |
+| `recon/build_recon.py` | The reconciliation: scores 20 model outputs against the outside figures, blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
+| `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
-| `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-14 (gap model v4.11). `site_ledger_2027.html`: the evidence for the model's 2027 power switched on (grades, utility documents, permits) and the named-site ledger |
+| `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-17 (gap model v4.11, with the test against outside reports). `site_ledger_2027.html`: the evidence for the model's 2027 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
@@ -3047,6 +3182,9 @@ python3 -I catalog/build_audit_2027_2028.py
 python3 -I docgen/gen_rent_tab.py <out_dir>
 python3 -I docgen/gen_db_tab.py <out_dir>
 python3 -I docgen/gen_rent_chart.py <out_dir>
+# Test against outside reports: reads the gap results (the recon_* cases, recon_sums and recon_grid), the chip inputs
+# and the money model, so run it after the gap model and the money script, and before the summary report
+python3 -I recon/build_recon.py recon/inputs/outside_reports.json model/results/gap_results_v4.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json recon/out/recon.json recon/out/scorecard.md
 # Summary report for the investor (HTML, then the PDF copy). Run both after any model re-run; they write to report/.
 # The PDF holds its creation time, so its bytes change from run to run; the HTML does not change
 python3 -I docgen/gen_summary_report.py

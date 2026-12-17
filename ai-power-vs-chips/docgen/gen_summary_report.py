@@ -19,7 +19,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-AS_OF = "15 December 2026"
+AS_OF = "17 December 2026"
 DOC = "https://claude.ai/artifact/R99aBXCYACC5Cx6ohLAihD"
 
 
@@ -39,6 +39,9 @@ C = J("supply/credit/out/credit_balance.json")
 CH = J("supply/chains/out/chains_balance.json")
 U = J("supply/us_share/out/us_share_balance.json")
 CAT = J("catalog/out/catalog.json")
+RC = J("recon/out/recon.json")                # test against outside reports (recon/build_recon.py)
+RT = {t["id"]: t for t in RC["tests"]}
+RB = RC["blends"]                            # the calls under four sets of weights
 
 YEARS = [2026, 2027, 2028, 2029, 2030]
 BASE = {r["year"]: r for r in G["base"]}
@@ -72,6 +75,30 @@ def pc(x, nd=0):
 
 def spc(x, nd=1):
     return sg(Decimal(str(x)) * 100, nd) + "%"
+
+
+def pce(x):
+    """Percent, half-up, with one decimal when the value sits on a rounding edge (64.5%)."""
+    d = Decimal(str(x)) * 100
+    return hu(d, 1 if abs(d) % 1 == Decimal("0.5") else 0) + "%"
+
+
+def hue(x):
+    """Number, half-up, with one decimal when the value sits on a rounding edge (136.5)."""
+    d = Decimal(str(x))
+    return hu(d, 1 if abs(d) % 1 == Decimal("0.5") else 0)
+
+
+def dash(s):
+    """En dash between two numbers, for ranges in text that comes from the JSON files."""
+    return re.sub(r"(?<=\d)-(?=\d)", NDASH, s)
+
+
+def lbs(s):
+    """Label chips for the bracket labels in (escaped) text that comes from the JSON files."""
+    for a, b in (("[F, secondary]", "Fs"), ("[F]", "F"), ("[E]", "E"), ("[I]", "I"), ("[S]", "S")):
+        s = s.replace(a, lb(b))
+    return s
 
 
 def rg(a, nd=1):
@@ -114,6 +141,11 @@ def table(head, rows, num=(), cls="", colw=None):
             + "".join(body) + "</tbody></table></div>")
 
 
+def keep(t):
+    """Mark a short table so that print does not split it over two pages."""
+    return t.replace('<div class="tw">', '<div class="tw keep">', 1)
+
+
 def legend(items):
     return ('<div class="legend">' + "".join(
         f'<span><i class="b-{c}"></i>{E(n)}</span>' for n, c in items) + "</div>")
@@ -154,7 +186,8 @@ def chart_gap():
             f"{hu(c[1], 1)} GW {DOT} US chip additions ({rg(c)})",
             f"{hu(p[1], 1)} GW {DOT} usable power for AI ({rg(p)})",
             f"{sg(g[1], 1)} GW {DOT} gap, chips less power ({rg(g)})",
-            f"{pc(w)} {DOT} runs in which chips set the level (weighted view)"])
+            f"{pce(w)} {DOT} runs in which chips set the level (weighted view of the model)",
+            f"{pce(RB['reconciled']['p_chips_bind'][str(yr)])} {DOT} the same, after the test against outside reports"])
         o.append('<g class="yr">')
         o.append(f'<rect class="bandbg" x="{cx - band / 2 + 3:.1f}" y="{mt - 8}" width="{band - 6:.1f}" '
                  f'height="{ph + 8}" rx="6"/>')
@@ -170,7 +203,7 @@ def chart_gap():
         o.append(f'<text class="xs" x="{cx:.1f}" y="{y(0) + 43:.1f}" text-anchor="middle">'
                  f'Gap {sg(g[1], 1)} GW</text>')
         o.append(f'<text class="xs" x="{cx:.1f}" y="{y(0) + 61:.1f}" text-anchor="middle">'
-                 f'Chips set the level: {pc(w)}</text>')
+                 f'Chips set the level: {pce(w)}</text>')
         o.append(hit(cx - band / 2, mt - 8, band, H - mt + 4, tip))
         o.append("</g>")
     o.append("</svg>")
@@ -425,6 +458,9 @@ a{color:#1b64be}
 .note{font-size:12.5px;color:#666;line-height:1.45}
 .conv{font-size:13px;color:#444;margin:6px 0 0}
 .conv b{color:#191919}
+.upd{font-size:13.5px;line-height:1.46;color:#2b2b2b;border-left:3px solid #257de0;padding:1px 0 1px 12px;margin:10px 0}
+table.grid2 td,table.grid2 th{text-align:center}table.grid2 td.kw,table.grid2 th:first-child{text-align:left}
+table.grid2 .big{font-size:19px;font-weight:650;display:block;line-height:1.2}
 .toc{font-size:13.5px;columns:2;column-gap:28px;margin:10px 0 0;padding:0;list-style:none}
 .toc li{margin:3px 0;break-inside:avoid}
 .toc a{text-decoration:none}
@@ -458,7 +494,7 @@ figcaption{font-size:12.5px;color:#666;margin-top:6px;line-height:1.45}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .b-blue{background:var(--s-blue)}.b-orange{background:var(--s-orange)}.b-aqua{background:var(--s-aqua)}
 .b-yellow{background:var(--s-yellow)}.b-magenta{background:var(--s-magenta)}.b-green{background:var(--s-green)}
-.b-violet{background:var(--s-violet)}
+.b-violet{background:var(--s-violet)}.b-grey{background:#b7bcc4}.b-ink{background:#3a3a3a}
 svg{display:block;width:100%;height:auto;overflow:visible}
 svg text{font-family:inherit;font-size:12px;fill:var(--ink2)}
 svg .tick{font-variant-numeric:tabular-nums}
@@ -476,6 +512,8 @@ svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .f-blue{fill:var(--s-blue)}.f-orange{fill:var(--s-orange)}.f-aqua{fill:var(--s-aqua)}.f-yellow{fill:var(--s-yellow)}
 .f-magenta{fill:var(--s-magenta)}.f-green{fill:var(--s-green)}.f-violet{fill:var(--s-violet)}
 .s-blue{stroke:var(--s-blue)}.s-orange{stroke:var(--s-orange)}.s-aqua{stroke:var(--s-aqua)}
+.f-grey{fill:#b7bcc4}.f-ink{fill:#3a3a3a}
+svg .ow{stroke:var(--s-blue);stroke-width:2.5;stroke-linecap:round}
 svg .rng{opacity:.3}
 svg .dot{stroke:var(--surface);stroke-width:2}
 svg .hit{fill:transparent;outline:none;cursor:default}
@@ -501,6 +539,8 @@ svg g.q:hover .cross,svg g.q:hover .pk,svg g.q:focus-within .cross,svg g.q:focus
   h2{break-after:avoid;margin-top:26px}
   h3,.note.pre,.lead{break-after:avoid}
   .note.aft{break-before:avoid}
+  .tw.keep{break-inside:avoid}
+  tr.grp,.kn{break-after:avoid;page-break-after:avoid}
   figure,.box,.call,.tile,tr,.tiles,li{break-inside:avoid}
   .two{display:block}
   .two .box{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -554,7 +594,8 @@ def h2(no, anchor, title):
     return f'<h2 id="{anchor}"><span class="no">{no}</span>{title}</h2>'
 
 
-TOC = [("call", "The call"), ("means", "1. What it means for the investment view"),
+TOC = [("call", "The call"), ("recon", "Test against outside reports"),
+       ("means", "1. What it means for the investment view"),
        ("gap", "2. Chips against power, year by year"), ("links", "3. Where the bottlenecks are"),
        ("rent", "4. Who earns the rent"), ("memory", "5. Memory: the part that swings"),
        ("credit", "6. Credit: who carries the cost"), ("scen", "7. Scenarios and what moves the call"),
@@ -569,7 +610,7 @@ def sec_header():
 <p class="kick">Summary of the work to date {DOT} for the investment view</p>
 <h1>US AI build-out: chips against power, 2026{NDASH}2030</h1>
 <p class="sub">Where the bottlenecks are, who earns the rent, and who carries the cost when chips and power do not match.</p>
-<p class="meta">As of {AS_OF} {DOT} gap model v4.11 (13 December 2026): 200,000 draws, {len(SCEN)} cases {DOT} desk research {DOT} dollar values are US$ billions a year unless noted</p>
+<p class="meta">As of {AS_OF} {DOT} gap model v4.11 (13 December 2026): 200,000 draws, {len(SCEN)} cases {DOT} tested against {RC['basis']['n_figures']} figures from {RC['basis']['n_sources']} outside sources (17 December 2026) {DOT} desk research {DOT} dollar values are US$ billions a year unless noted</p>
 <ul class="toc">{toc}</ul>
 </header>"""
 
@@ -578,14 +619,22 @@ def sec_call():
     b26, b27, b28, b30 = BASE[2026], BASE[2027], BASE[2028], BASE[2030]
     w26, w27, w28 = WHO[2026], WHO[2027], WHO[2028]
     pool, shr = R["pool"]["total_b"], R["pool"]["group_share_p50"]
+    rb = RB["reconciled"]["p_chips_bind"]            # after the test against outside reports
+    e30 = RB["reconciled"]["end_2030"]
+    be = RC["breakeven_power"]
+    lo27, hi27 = be["our_chips"]["2027"]["total_on_gw"], be["chips_at_capacity"]["2027"]["total_on_gw"]
+    lo28, hi28 = be["our_chips"]["2028"]["total_on_gw"], be["chips_at_capacity"]["2028"]["total_on_gw"]
+    ip30, ic30 = e30["p_idle_power_gt_gw"]["20"], e30["p_idle_chips_gt_gw"]["20"]
     tiles = [
-        (f"{sg(b26['gap'][1], 1)} GW", "2026 gap: chips above usable power. Power is the limit."),
-        (pc(WGT["2027"]), "2027: share of runs in which chips, not power, set US additions"),
-        (pc(w28["money"]), "2028: share of runs in which money (the buyers’ budgets) sets the level"),
-        (f"{hu(b28['idle_power_end'][1])} → {hu(b30['idle_power_end'][1])} GW",
-         "Energized power with no chips, end-2028 to end-2030 (P50, if no plan is cut)"),
+        (f"{sg(b26['gap'][1], 1)} GW", "2026 gap: chips above usable power. Power is the limit. Outside reports confirm it."),
+        (f"{pce(WGT['2027'])} → {pce(rb['2027'])}",
+         "2027: chance that chips, not power, are the limit. The model alone, then after the test against outside reports."),
+        (f"{pce(WGT['2028'])} → {pce(rb['2028'])}",
+         "2028: the same chance. It depends on the power that is delivered and on the buyers’ budgets."),
+        (f"{pce(ip30)} / {pce(ic30)}",
+         "End-2030, after the test: chance of more than 20 GW of power without chips / of chips without power."),
         (f"${hu(pool['2026'][1])}B → ${hu(pool['2027'][1])}B",
-         f"Supplier rent above a normal margin, 2026 to 2027 (P50). ${hu(pool['2030'][1])}B in 2030."),
+         f"Supplier rent above a normal margin, 2026 to 2027 (P50, base case). ${hu(pool['2030'][1])}B in 2030."),
         (f"{pc(shr['memory']['2026'])} → {pc(shr['memory']['2030'])}",
          "Memory’s share of the rent, 2026 to 2030: the largest part and the most exposed"),
     ]
@@ -593,14 +642,15 @@ def sec_call():
     return f"""
 <section id="call">
 <div class="call">
-<p class="lead">Power sets the pace of the US AI build in 2026 only. From 2027 the limit moves to the chip side, and by 2028 the limit is the buyers’ budgets. Power that is signed for 2028{NDASH}2030 then has no chips, unless chip prices fall or builders cut their plans.</p>
+<p class="lead">Power sets the pace of the US AI build in 2026. In 2027 and 2028 the build is near balance. Our model says that chips, and then the buyers’ budgets, become the limit. Most outside forecasts of power are lower than ours, and with them the odds are close to even. Plan for both outcomes.</p>
+<p class="upd"><b>Changed on {AS_OF}, after a test against outside reports.</b> We compared our numbers with {RC['basis']['n_figures']} figures from {RC['basis']['n_sources']} outside sources (next section). Our chip counts and the 2026 call hold. Our power path from 2028 is above every outside view except SemiAnalysis, so it is no longer the only case that we use. Each point below gives two numbers: “model” is the model alone, and “after the test” is the model with the outside views weighted.</p>
 <ul>
-<li><b>2026: power binds.</b> About {hu(b26['chip_us'][1], 1)} GW of AI chips arrive in the US. Only about {hu(b26['power_ai'][1], 1)} GW of power is usable for them. About {hu(b26['idle_chips_end'][1], 1)} GW of chips wait for sites at year-end. Power sets the level in {pc(w26['power'])} of runs.</li>
-<li><b>2027: near balance.</b> Chips {hu(b27['chip_us'][1], 1)} GW against power {hu(b27['power_ai'][1], 1)} GW. Chips set the level in {pc(WGT['2027'])} of runs. No single link dominates: power sets the level in {pc(w27['power'])} of runs, money in {pc(w27['money'])}, substrates in {pc(w27['substrates'])} and logic wafers in {pc(w27['logic'])}.</li>
-<li><b>2028: money binds.</b> Chips {hu(b28['chip_us'][1], 1)} GW against power {hu(b28['power_ai'][1], 1)} GW. Chips set the level in {pc(WGT['2028'])} of runs, and in {pc(w28['money'])} of runs the limit is money. About {hu(b28['idle_power_end'][1])} GW of energized power has no chips at year-end (P10{NDASH}P90: {rg(b28['idle_power_end'], 0)}).</li>
-<li><b>2029{NDASH}2030: the surplus of power grows</b> to about {hu(b30['idle_power_end'][1])} GW by end-2030 ({rg(b30['idle_power_end'], 0)}) if nobody cuts a plan. Builders will cut plans. Read this number as pressure on power-side plans and prices, not as a forecast of empty halls.</li>
+<li><b>2026: power binds.</b> About {hu(b26['chip_us'][1], 1)} GW of AI chips arrive in the US. Only about {hu(b26['power_ai'][1], 1)} GW of power is usable for them. About {hu(b26['idle_chips_end'][1], 1)} GW of chips wait for sites at year-end. Power sets the level in {pc(w26['power'])} of runs. Outside reports agree: vacancy is 1{NDASH}2%, and all four large buyers say that they are short of capacity {lb('Fs')}.</li>
+<li><b>2027: near balance.</b> Chips {hu(b27['chip_us'][1], 1)} GW against usable power of {hu(b27['power_ai'][1], 1)} GW. Chips set the level in {pce(WGT['2027'])} of runs (model) and in {pce(rb['2027'])} after the test. No single link dominates in the model: power sets the level in {pc(w27['power'])} of runs, money in {pc(w27['money'])}, substrates in {pc(w27['substrates'])} and logic wafers in {pc(w27['logic'])}. The odds are even when {hu(lo27, 1)}{NDASH}{hu(hi27, 1)} GW of data-center power switches on. Our path is {hu(b27['total_on'][1], 1)} GW. The outside median is {hu(RT['power_2027']['outside_median'], 1)} GW.</li>
+<li><b>2028: the model says that money binds; the test says near balance.</b> Chips {hu(b28['chip_us'][1], 1)} GW against usable power of {hu(b28['power_ai'][1], 1)} GW. Chips set the level in {pce(WGT['2028'])} of runs (model), and in {pc(w28['money'])} of runs the limit is money. After the test the figure is {pce(rb['2028'])}. Below about {hu(lo28)} GW of power switched on, power is the limit. Above about {hu(hi28)} GW, chips are. Our path is {hu(b28['total_on'][1], 1)} GW. The outside median is {hu(RT['power_2028']['outside_median'], 1)} GW.</li>
+<li><b>2029{NDASH}2030: the risk has two sides.</b> In the model, power without chips grows to about {hu(b30['idle_power_end'][1])} GW by end-2030 ({rg(b30['idle_power_end'], 0)}) if nobody cuts a plan. After the test the two tails are about equal: {pce(ip30)} for more than 20 GW of power without chips, and {pce(ic30)} for more than 20 GW of chips without power. Builders and buyers will cut plans first. Read these numbers as pressure on plans and prices, not as a forecast of empty halls.</li>
 </ul>
-<p class="conv"><b>Conviction:</b> medium-high for 2026, medium-low for 2027, medium for 2028, low for 2029{NDASH}2030. All numbers are our estimates {lb('E')} in facility GW at design peak. Ranges are P10{NDASH}P90 of the base case. Probabilities are the weighted view: 70% base case, 30% power at the pace of government data.</p>
+<p class="conv"><b>Conviction after the test:</b> high for 2026, low for the direction in 2027, medium-low for 2028, low for 2029{NDASH}2030. All numbers are our estimates {lb('E')} in facility GW at design peak. Ranges are P10{NDASH}P90 of the base case. “Model” probabilities are the weighted inside view: 70% base case, 30% power at the pace of government data. “After the test” probabilities use the weights in the next section.</p>
 </div>
 <div class="tiles">{th}</div>
 <div class="box">
@@ -609,9 +659,276 @@ def sec_call():
 <li><b>It is</b> a bottom-up map of supply, demand, economic rent and credit exposure along the US AI build, from wafers to energized sites. It tells you where the fundamentals point, with ranges and with the evidence grade of each input.</li>
 <li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets and no expected returns here. A few quoted prices from published sources are shown for context only. The open question for each position is how much of this path the price already carries.</li>
 <li><b>Desk research only.</b> We did no expert calls and no channel checks. Primary research on grid energization dates and on HBM allocations would raise conviction most.</li>
+<li><b>Sections 1 to 7 describe the base case of the model.</b> The rent and credit numbers are conditional on it. After the test against outside reports, that case is the most likely of four, not the only one.</li>
 <li><b>Labels:</b> {lb('F')} fact from a document that we opened in full {DOT} {lb('F2')} or {lb('Fs')} reported number from a secondary source or from search-result text {DOT} {lb('E')} our estimate {DOT} {lb('I')} inference {DOT} {lb('S')} speculation.</li>
 </ul>
 </div>
+</section>"""
+
+
+# ---------------------------------------------------------------- test against outside reports ----
+RECON_ROWS = [
+    ("Power", [
+        ("power_2026", "Power switched on, 2026"), ("power_2027", "Power switched on, 2027"),
+        ("power_2028", "Power switched on, 2028"), ("power_5y", "Power switched on, 2026" + NDASH + "2030"),
+        ("grid_5y", "of which grid hookups, 2026" + NDASH + "2030"),
+        ("onsite_5y", "of which on-site plants, 2026" + NDASH + "2030")]),
+    ("Chips and money", [
+        ("chips_2026", "Global AI chips, 2026"), ("chips_2027", "Global AI chips, 2027"),
+        ("chips_2028", "Global AI chips, 2028"), ("chips_2030", "Global AI chips, 2030"),
+        ("capex_2027", "Capex of the four large buyers, 2027"), ("capex_2028", "Capex of the four large buyers, 2028"),
+        ("nvidia_fy28", "Nvidia revenue that buyers fund, 2027")]),
+]
+SCORE_GROUPS = [
+    ("US data-center power switched on (grid plus on-site plants), GW at design peak", [
+        ("power_2026", "2026"), ("power_2027", "2027"), ("power_2028", "2028"),
+        ("power_2026_2028", "2026" + NDASH + "2028, total"), ("power_5y", "2026" + NDASH + "2030, total")]),
+    ("Its two parts, GW", [
+        ("grid_2026", "Grid hookups, 2026"), ("grid_5y", "Grid hookups, 2026" + NDASH + "2030"),
+        ("onsite_2026", "On-site plants (nameplate), 2026"),
+        ("onsite_5y", "On-site plants (nameplate), 2026" + NDASH + "2030")]),
+    ("AI chips, GW of facility power", [
+        ("chips_2026", "Global shipments, 2026"), ("chips_2027", "Global shipments, 2027"),
+        ("chips_2028", "Global shipments, 2028"), ("chips_2030", "Global shipments, 2030"),
+        ("need_2026_2028", "US chips, 2026" + NDASH + "2028 (Morgan Stanley calls this the power need)"),
+        ("us_ai_stock_2030", "US AI capacity in service in 2030, from the 2026" + NDASH + "2030 cohorts")]),
+    ("Money, $B", [
+        ("capex_2027", "Capex of Alphabet, Amazon, Meta and Microsoft, 2027"),
+        ("capex_2027_big5", "Capex of the four plus Oracle, 2027"),
+        ("capex_2028", "Capex of the four, 2028"),
+        ("nvidia_fy28", "Nvidia data-center revenue that buyers fund, calendar 2027")]),
+    ("Energy, TWh", [("energy_2030", "US data-center electricity use in 2030 on our path")]),
+]
+W_NAMES_P = [("ours", "our path"), ("gov_pace", "the government pace"), ("pace_25gw", "about 25 GW a year"),
+             ("pace_17gw", "about 17 GW a year"), ("sa_like", "a SemiAnalysis-like path")]
+W_NAMES_C = [("ours", "our count, in which money caps chips"), ("money_x1_3", "buyers that spend 30% more"),
+             ("at_capacity", "buyers that take all the supply"), ("low", "the low case")]
+
+
+def _rc_fmt(t, v, big=None):
+    if t["unit"].startswith("$"):
+        return "$" + hu(v) + "B"
+    return hue(v) if (abs(v) if big is None else big) >= 100 else hu(v, 1)
+
+
+def _rc_rng(t, lo, hi):
+    if lo == hi:
+        return _rc_fmt(t, lo)
+    if t["unit"].startswith("$"):
+        return f"${hu(lo)}{NDASH}{hu(hi)}B"
+    big = max(abs(lo), abs(hi))
+    return f"{_rc_fmt(t, lo, big)}{NDASH}{_rc_fmt(t, hi, big)}"
+
+
+def _rc_unit(t):
+    return "" if t["unit"].startswith("$") else (" TWh" if "TWh" in t["unit"] else " GW")
+
+
+def _rc_ours(t):
+    lo, mid, hi = t["ours"]
+    if t["ours_kind"].startswith("lbnl_use"):
+        return (f"{_rc_fmt(t, lo)} / {_rc_fmt(t, mid)} / {_rc_fmt(t, hi)}"
+                "<span class='r2'>(three use factors)</span>")
+    return f"{_rc_fmt(t, mid)}<span class='r2'>({_rc_rng(t, lo, hi)})</span>"
+
+
+def chart_recon():
+    W = 880
+    x0, x1 = 318, 716            # plot: each outside figure as a share of our number, 0% to 200%
+    rh, gh, top = 30, 32, 34
+    n = sum(len(it) for _, it in RECON_ROWS)
+    H = top + gh * len(RECON_ROWS) + rh * n + 6
+
+    def x(v):
+        return x0 + (x1 - x0) * min(max(float(v), 0.0), 2.0) / 2.0
+
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Outside figures as a share of our number, for {n} '
+         f'comparisons. The table below gives every value.">']
+    for tk in (0.0, 0.5, 1.0, 1.5, 2.0):
+        o.append(f'<line class="{"ref" if tk == 1.0 else "grid"}" x1="{x(tk):.1f}" x2="{x(tk):.1f}" '
+                 f'y1="{top - 4}" y2="{H - 4}"/>')
+        o.append(f'<text class="tick" x="{x(tk):.1f}" y="{top - 12}" text-anchor="middle">{hu(tk * 100)}%</text>')
+    o.append(f'<text class="tick" x="{W}" y="{top - 12}" text-anchor="end">Ours | outside median</text>')
+    yy = float(top)
+    for gname, items in RECON_ROWS:
+        o.append(f'<text class="xl" x="0" y="{yy + gh / 2 + 7:.1f}">{E(gname)}</text>')
+        yy += gh
+        for tid, label in items:
+            t = RT[tid]
+            lo, mid, hi = t["ours"]
+            olo, ohi = t["outside_range"]
+            om = t["outside_median"]
+            cy = yy + rh / 2
+            ya, yb = cy - 5, cy + 6          # lane of the outside figures, lane of our number
+            rng = _rc_rng(t, olo, ohi)
+            tip = "|".join([
+                label,
+                f"Ours: {_rc_fmt(t, mid)}{_rc_unit(t)} ({_rc_rng(t, lo, hi)})",
+                f"Outside, on our basis: {rng}{_rc_unit(t)} {DOT} {t['n_outside']} figure" + ("s" if t["n_outside"] != 1 else ""),
+                f"Outside median: {_rc_fmt(t, om)}{_rc_unit(t)} {DOT} ours is {spc(t['ours_vs_outside_median'], 0)} against it",
+                dash(t["verdict"])])
+            o.append('<g class="yr">')
+            o.append(f'<rect class="bandbg" x="0" y="{yy + 1:.1f}" width="{W}" height="{rh - 2}" rx="5"/>')
+            o.append(f'<text class="xs" x="12" y="{cy + 4:.1f}">{E(label)}</text>')
+            if ohi > olo:
+                o.append(f'<rect class="f-grey" x="{x(olo / mid):.1f}" y="{ya - 4:.1f}" '
+                         f'width="{max(x(ohi / mid) - x(olo / mid), 2.0):.1f}" height="8" rx="4"/>')
+            o.append(f'<rect class="f-ink" x="{x(om / mid) - 1.5:.1f}" y="{ya - 6:.1f}" width="3" height="12" rx="1.5"/>')
+            o.append(f'<line class="ow" x1="{x(lo / mid):.1f}" x2="{x(hi / mid):.1f}" y1="{yb:.1f}" y2="{yb:.1f}"/>')
+            o.append(f'<circle class="f-blue dot" cx="{x(1.0):.1f}" cy="{yb:.1f}" r="4.5"/>')
+            o.append(f'<text class="tick" x="{W}" y="{cy + 4:.1f}" text-anchor="end">{_rc_fmt(t, mid)} | '
+                     f'{_rc_fmt(t, om)}{_rc_unit(t)}</text>')
+            o.append(hit(0, yy, W, rh, tip))
+            o.append("</g>")
+            yy += rh
+    o.append("</svg>")
+    return "".join(o)
+
+
+def sec_recon():
+    bs = RC["basis"]
+    acc = bs["sources_by_access"]
+    ins, rec, out, eq = (RB[k] for k in ("inside_view", "reconciled", "outside_view", "equal_weights"))
+    cc = RC["chip_ceilings"]
+    ss = cc["sell_side_supply_2028_on_our_basis_gw"]
+    beat = sorted(Decimal(str(v)) - 1 for v in RC["capex_base_rate"]["actual_over_year_ahead_consensus"].values())
+    p5, g5, o5 = RT["power_5y"], RT["grid_5y"], RT["onsite_5y"]
+    sums = G["recon_sums"]
+    on_load, on_np = Decimal(str(sums["btm"]["2026_2030"][1])), Decimal(str(sums["btm_nameplate"]["2026_2030"][1]))
+    gap_all = Decimal(str(p5["ours"][1])) - Decimal(str(p5["outside_median"]))
+    gap_grid = Decimal(str(g5["ours"][1])) - Decimal(str(g5["outside_median"]))
+    gap_on = on_load - Decimal(str(o5["outside_median"])) * on_load / on_np
+    gap_rest = gap_all - gap_grid - gap_on
+    orow = {r["id"]: r for r in o5["rows"]}
+    gs_on, cv = orow["gs_btm_5y"]["on_our_basis"][0], orow["cleanview_uc"]["on_our_basis"]
+    ev = RC["evidence"]["direction_2028"]
+    en = [b["mean_energized_2026_2030_gw"] for b in (ins, rec, out, eq)]
+
+    # scorecard: every test, in groups
+    assert {i for _, it in SCORE_GROUPS for i, _ in it} == set(RT)
+    srows = []
+    for gname, items in SCORE_GROUPS:
+        srows.append(E(gname))
+        for tid, label in items:
+            t = RT[tid]
+            cb, ca = t["conviction_before"], t["conviction_after"]
+            vs = "ours " + spc(t["ours_vs_outside_median"], 0)
+            if t["ours_kind"].startswith("lbnl_use"):
+                vs += ", first value"
+            srows.append([E(label), _rc_ours(t), _rc_rng(t, *t["outside_range"]),
+                          f"{_rc_fmt(t, t['outside_median'])}<span class='r2'>({vs})</span>",
+                          dash(E(t["verdict"])), E(ca) if ca == cb else f"{E(cb)} → {E(ca)}"])
+    score = table(["What we compare", f"Ours: P50 (P10{NDASH}P90)", "Outside range, on our basis",
+                   "Outside median (ours against it)", "Verdict", "Conviction, before → after"],
+                  srows, num=(1, 2, 3), colw=["27%", "12%", "12%", "13%", "24%", "12%"])
+
+    # the calls under four sets of weights
+    def col(b):
+        e8, e0, p = b["end_2028"], b["end_2030"], b["p_chips_bind"]
+        return [pce(p["2027"]), pce(p["2028"]), pce(p["2030"]),
+                pce(e8["p_idle_power_gt_gw"]["20"]), pce(e8["p_idle_chips_gt_gw"]["20"]),
+                pce(e0["p_idle_power_gt_gw"]["20"]), pce(e0["p_idle_chips_gt_gw"]["20"]),
+                pce(e0["p_neither_stock_above_20_gw"]), hue(b["mean_energized_2026_2030_gw"])]
+    names = ["Chips are the limit, 2027", "Chips are the limit, 2028", "Chips are the limit, 2030",
+             "More than 20 GW of power without chips, end-2028", "More than 20 GW of chips without power, end-2028",
+             "More than 20 GW of power without chips, end-2030", "More than 20 GW of chips without power, end-2030",
+             "Neither, end-2030", f"US AI capacity that starts in 2026{NDASH}2030, GW (mean)"]
+    cols = [col(b) for b in (ins, rec, out, eq)]
+    odds = table(["", "Inside view (before the test)", "Reconciled (our judgment)", "Outside view (stress test)",
+                  "Equal weights (no judgment)"],
+                 [[(names[i], "kw")] + [c[i] for c in cols] for i in range(len(names))], num=(1, 2, 3, 4),
+                 colw=["36%", "16%", "16%", "16%", "16%"])
+    wp, wc = rec["weights"]["power"], rec["weights"]["chips"]
+    wtxt_p = "; ".join(f"{pc(wp[k])} on {nm}" for k, nm in W_NAMES_P)
+    wtxt_c = "; ".join(f"{pc(wc[k])} on {nm}" for k, nm in W_NAMES_C)
+    why = rec["why"][4:] if rec["why"].startswith("[E] ") else rec["why"]
+    linked = [r["p_chips_bind"]["2028"] for r in RC["blends_with_linked_sides"]["rows"] if r["weights"] == "reconciled"]
+    lk = pce(min(linked)) if pce(min(linked)) == pce(max(linked)) else f"{pce(min(linked))}{NDASH}{pce(max(linked))}"
+
+    # four worlds
+    fw = RC["four_worlds"]
+    frows = []
+    for w in fw["sets"]["reconciled"]:
+        tx = fw["texts"][w["id"]]
+        frows.append([f"<b>{E(tx['name'])}</b><span class='r2'>{dash(E(tx['who']))}</span>", pc(w["p_world"]),
+                      pce(w["p_chips_bind"]["2028"]), pce(w["end_2030"]["p_idle_power_gt_20_gw"]),
+                      pce(w["end_2030"]["p_idle_chips_gt_20_gw"]), hu(w["mean_energized_2026_2030_gw"]),
+                      E(tx["rent"]), E(tx["risk"])])
+    four = table(["World, and who holds this view", f"Weight {lb('E')}", "Chips are the limit, 2028",
+                  "Power without chips, more than 20 GW, end-2030", "Chips without power, more than 20 GW, end-2030",
+                  f"Capacity that starts, 2026{NDASH}2030, GW", "Where the rent stays", "Where the credit risk sits"],
+                 frows, num=(1, 2, 3, 4, 5), colw=["21%", "7%", "8%", "10%", "10%", "8%", "18%", "18%"])
+
+    # what flips the call
+    be = RC["breakeven_power"]
+    brow = []
+    for y in ("2027", "2028"):
+        t = RT["power_" + y]
+        brow.append([(y, "k"), hu(be["our_chips"][y]["total_on_gw"], 1), hu(be["chips_at_capacity"][y]["total_on_gw"], 1),
+                     f"{hu(t['ours'][1], 1)} ({hu(t['ours'][0], 1)}{NDASH}{hu(t['ours'][2], 1)})",
+                     hu(t["outside_median"], 1), f"{hu(t['outside_range'][0], 1)}{NDASH}{hu(t['outside_range'][1], 1)}"])
+    flip = table(["Year", "Even odds if money caps chips (our count)", "Even odds if buyers take all supply",
+                  f"Our path, P50 (P10{NDASH}P90)", "Outside median", "Outside range"], brow, num=(1, 2, 3, 4, 5))
+    lo28, hi28 = be["our_chips"]["2028"]["total_on_gw"], be["chips_at_capacity"]["2028"]["total_on_gw"]
+
+    # back-test, revisions, limits
+    bt = table(["Test", "Ours", "Outside measure", "Result"],
+               [[(dash(E(b["item"])), "kw"), dash(E(b["ours"])), dash(E(b["outside"])), dash(E(b["result"]))]
+                for b in RC["backtest"]], colw=["20%", "25%", "25%", "30%"])
+    rv = table(["Who", "What", "The forecast at each update", "Change"],
+               [[(E(r["who"]), "kw"), E(r["what"]),
+                 " → ".join(f"{hu(v)} <span class='dimr'>({E(d)})</span>" for d, v in r["path"]), spc(r["change"], 0)]
+                for r in RC["revisions"]], num=(3,), colw=["20%", "30%", "40%", "10%"])
+    uc = RC["under_construction"]
+    up = uc["paths"]
+    nc = "".join(f"<li>{lbs(dash(E(x)))}</li>" for x in RC["not_checked"])
+    ms_need, ms_sup = RT["need_2026_2028"]["outside_median"], {r["id"]: r for r in RT["power_2026_2028"]["rows"]}["ms_supply"]["mid"]
+    us3, gl3 = sums["chip_us"]["2026_2028"][1], sums["chip_global"]["2026_2028"][1]
+    return f"""
+<section>
+<h2 id="recon">Test against outside reports: what holds and what does not</h2>
+<p><b>The chip side and the 2026 call hold. The power path from 2028 does not hold as a point value: only SemiAnalysis is above it.</b> We put {bs['n_figures']} figures from {bs['n_sources']} outside sources on our basis (new US facility GW a year at design peak) and scored {bs['n_tests']} of our numbers against them. The sources are government and reliability bodies (LBNL for the Department of Energy, EIA, Census, NERC), utilities, industry research (S&amp;P and 451 Research, BloombergNEF, Wood Mackenzie, JLL, CBRE, SemiAnalysis, Epoch AI) and sell-side research (Goldman Sachs, Morgan Stanley, JPMorgan, Nomura, Bernstein). We read {acc['[F]']} of them in the original {lb('F')}. The other {acc['[F, secondary]']} came through press reports and search summaries {lb('Fs')}. Outside figures are as of 16 December 2026.</p>
+<ul>
+<li><b>Holds.</b> Power is the limit in 2026. Global chips shipped in 2026 and 2027: {hu(RT['chips_2026']['ours'][1], 1)} and {hu(RT['chips_2027']['ours'][1], 1)} GW, against outside medians of {hu(RT['chips_2026']['outside_median'], 1)} and {hu(RT['chips_2027']['outside_median'], 1)} GW. The 2028 factory ceiling for chips: {hu(cc['capacity_ceiling_2028_gw_p10_p50_p90'][1], 1)} GW, against {hu(ss['nom_2028'], 1)} GW (Nomura), {hu(ss['bern_2028'], 1)} GW (Bernstein) and {hu(ss['sa_chips_2028'], 1)} GW (SemiAnalysis before its cut).</li>
+<li><b>Does not hold as a point value.</b> US power switched on in 2028: {hu(RT['power_2028']['ours'][1], 1)} GW, against an outside median of {hu(RT['power_2028']['outside_median'], 1)} GW. For 2026{NDASH}2030: {hu(p5['ours'][1])} GW against {hu(p5['outside_median'], 1)} GW. On-site power is {pc(gap_on / gap_all)} of that gap. We have {hu(on_np, 1)} GW of on-site nameplate. Goldman Sachs has {hu(gs_on)} GW. Cleanview counts {hu(cv[0])}{NDASH}{hu(cv[1])} GW in operation or under construction.</li>
+<li><b>Open.</b> Does money cap chips in 2028? Our count gives {hu(RT['chips_2028']['ours'][1], 1)} GW. Supply models in which buyers take all supply give {hu(min(ss.values()), 1)}{NDASH}{hu(max(ss.values()), 1)} GW. Capex beat the year-ahead consensus by {pc(beat[0])} to {pc(beat[-1])} in each of 2024{NDASH}2026. Of the outside views that take a side on 2028, {len(ev['against'])} say that power stays short and {len(ev['for'])} support a limit from chips or money.</li>
+<li><b>Stable.</b> About {hu(min(en))}{NDASH}{hu(max(en))} GW of US AI capacity starts in 2026{NDASH}2030 under every set of weights. The volume is robust. Which side waits is not.</li>
+</ul>
+<figure class="viz-root">
+<p class="ft">We are above the outside views on power, and below them on chips and money from 2028</p>
+<p class="fs">Each outside figure as a share of our number (our P50 = 100%). Grey bar = range of the outside figures on our basis. Dark mark = their median. Blue = our P50 with our P10{NDASH}P90 range (for capex: our mode with our low{NDASH}high range).</p>
+{legend([("Range of the outside figures", "grey"), ("Outside median", "ink"), ("Our number and our range", "blue")])}
+{chart_recon()}
+<figcaption>A row with one outside figure shows the median mark only. Both differences push our model the same way: more power and fewer chips than the outside views mean that chips become the limit sooner. Source: recon/out/recon.json.</figcaption>
+</figure>
+{score}
+<p class="note aft">Conviction is ours {lb('E')}. “Ours against it” = our P50 ÷ the outside median − 1. For capex our number is the mode, with the low and the high of our range. The full list of {bs['n_figures']} figures, with each conversion, is in recon/out/scorecard.md.</p>
+<h3>The calls, before and after the test</h3>
+<p class="kn">We ran the model in 20 worlds: 5 power paths × 4 chip cases, on the same draws. Then we blended the worlds with four sets of weights. The reconciled set is our judgment {lb('E')}. The other three show how much the result depends on that judgment.</p>
+{odds}
+<p class="note aft"><b>Reconciled weights</b> {lb('E')}. Power: {wtxt_p}. Chips: {wtxt_c}. <b>Why.</b> {dash(E(why))} <b>Checks.</b> With equal weight on each of the 20 worlds, the 2028 figure is {pce(eq['p_chips_bind']['2028'])}. If more money goes together with more power (a correlation of 0.3 to 0.7 between the two sides), it is {lk}.</p>
+<h3>Four worlds</h3>
+<p class="kn">Two questions sort the 20 worlds into four. Does power arrive at our pace or near it? Does money cap the chips? The base case of this report is the first world.</p>
+{four}
+<h3>What flips the call</h3>
+<p>The table gives the US power switched on, in GW, at which the odds are even. <b>For 2028: below about {hu(lo28)} GW, power is the limit. Above about {hu(hi28)} GW, chips are the limit. Between the two, the buyers’ money decides.</b> {dash(E(RT['power_2028']['who_is_more_likely_right']))}</p>
+<p>For 2027 the even point ({hu(be['our_chips']['2027']['total_on_gw'], 1)}{NDASH}{hu(be['chips_at_capacity']['2027']['total_on_gw'], 1)} GW) is inside the range that we defend from site evidence ({hu(EV27['scenarios']['onsite_tracker_pace']['total_on'][1], 1)}{NDASH}{hu(BASE[2027]['total_on'][1], 1)} GW). So 2027 is a coin toss, and the range matters more than the point.</p>
+{keep(flip)}
+<h3>The back-test: 2025 and 2026</h3>
+<p>For the two years with reported results, the model was within 3% on the chips sold and within 4{NDASH}11% on the power added. Two years of back-test cannot confirm the 2028 power path: that path depends on on-site plants and grid hookups that do not exist yet.</p>
+{bt}
+<h3>Why we differ on power, and who is more likely right</h3>
+<ul>
+<li><b>Where the gap is.</b> For 2026{NDASH}2030 we are {hu(gap_all, 1)} GW above the outside median. The grid line is {hu(gap_grid, 1)} GW of that ({pc(gap_grid / gap_all)}), on-site power is {hu(gap_on, 1)} GW ({pc(gap_on / gap_all)}), and the rest is {hu(gap_rest, 1)} GW ({pc(gap_rest / gap_all)}).</li>
+<li><b>What is under construction.</b> JLL counts {hu(uc['jll_north_america_mid_2026_gw'])} GW under construction in North America (mid-2026). Wood Mackenzie counts {hu(uc['wood_mackenzie_us_q3_2026_gw'])} GW in the US (Q3 2026) {lb('Fs')}. From mid-2026 to the end of 2028 our path switches on {hu(up['ours']['gw_mid_2026_to_end_2028'], 1)} GW: {pc(up['ours']['share_of_jll'])} of JLL’s count and {pc(up['ours']['share_of_wood_mackenzie'])} of Wood Mackenzie’s. The pace of about 25 GW a year needs {hu(up['pace_25gw']['gw_mid_2026_to_end_2028'], 1)} GW ({pc(up['pace_25gw']['share_of_jll'])} and {pc(up['pace_25gw']['share_of_wood_mackenzie'])}). So our path needs almost every project that is now under construction to finish by the end of 2028. That is possible. It leaves no room for delay {lb('I')}.</li>
+<li><b>Morgan Stanley’s shortfall.</b> Its US power need through 2028 is {hu(ms_need)} GW, against {hu(ms_sup)} GW of supply. The need equals our count of global chips for 2026{NDASH}2028 ({hu(gl3, 1)} GW). Our US count is {hu(us3, 1)} GW. With our US count the shortfall is about {hu(Decimal(str(us3)) - Decimal(str(ms_sup)))} GW, not {hu(Decimal(str(ms_need)) - Decimal(str(ms_sup)))} GW {lb('I')}. We could not read its conversion from chips to US power.</li>
+<li><b>Outside forecasts move up.</b> {dash(E(RC['revisions_note']))}</li>
+</ul>
+{keep(rv)}
+<p><b>Our judgment</b> {lb('I')}. On chips and money the outside views are more likely right than our base for 2028: capex beat the consensus three years in a row, and our money count is the input with the weakest evidence. On power for 2028{NDASH}2030 the truth is more likely between the outside median and our path than at either end: the outside forecasts keep moving up, but our path needs every project to finish on time. So we give our own base case about one third of the weight, not all of it.</p>
+<h3>What we could not check</h3>
+<ul>{nc}</ul>
+<p class="note aft">What would raise confidence most: the primary sell-side notes (to check their units and conversions), and expert calls on energization dates for 2027{NDASH}2028.</p>
 </section>"""
 
 
@@ -624,6 +941,10 @@ def link_path(lid, years=("2026", "2027", "2028", "2030")):
 
 def sec_means():
     w28 = WHO[2028]
+    rb = RB["reconciled"]["p_chips_bind"]            # after the test against outside reports
+    e28, e30 = RB["reconciled"]["end_2028"], RB["reconciled"]["end_2030"]
+    fw = {w["id"]: Decimal(str(w["p_world"])) for w in RC["four_worlds"]["sets"]["reconciled"]}
+    cg = RC["worlds"]["paths"]["chip_global_p50"]
     shr = R["pool"]["group_share_p50"]
     mem_nv = Decimal(str(shr["memory"]["2026"])) + Decimal(str(shr["merchant_gpu"]["2026"]))
     rise26 = Decimal(str(shr["foundry_custom"]["2026"])) + Decimal(str(shr["power_side"]["2026"]))
@@ -638,8 +959,8 @@ def sec_means():
     views = table(
         [f"The common view {lb('I')}", f"What the work shows {lb('E')}", "The test, with its date"],
         [["Power is the limit on AI to 2030.",
-          f"True for 2026. In 2027 chips set the level in {pc(WGT['2027'])} of runs. In 2028 they do so in {pc(WGT['2028'])}, and the limit is money in {pc(w28['money'])}. The power side keeps its order books to 2028. After that its growth depends on plans that have no chips yet.",
-          "2027 capex guides (28 January and 4 February 2027). TSMC results (14 January). Energization data each month (EIA-860M)."],
+          f"True for 2026, and outside reports confirm it. For 2027 and 2028 the common view is too sure, but it is not wrong. In the model, chips set the level in {pce(WGT['2027'])} of the 2027 runs and in {pce(WGT['2028'])} of the 2028 runs (the limit is money in {pc(w28['money'])}). After the test against outside reports the figures are {pce(rb['2027'])} and {pce(rb['2028'])}: near balance. The power side keeps its order books to 2028. After that its growth depends on plans that have no chips yet.",
+          "2027 capex guides (28 January and 4 February 2027). TSMC results (14 January). Power delivered in 2027 (the counts of JLL, Wood Mackenzie and CBRE, each quarter). Energization data each month (EIA-860M)."],
          ["Scarcity pays the whole chain. Memory and Nvidia earn the most, so they are the way to own the theme.",
           f"Memory and Nvidia earn {pc(mem_nv)} of the rent now. It is also the part that turns first. NAND goes to surplus in 2027 ({pc(nand['p_surplus'])} of runs). Standard DRAM contract prices fall from 1Q 2028 in the base case. Nvidia’s rent falls when money binds: ${bn(nv['2027'][1])}B in 2027, ${bn(nv['2030'][1])}B in 2030. The part that still rises is contracted or grows with volume: TSMC, the custom-chip partners and the power side. Its share doubles, from {pc(rise26)} to {pc(rise30)} by 2030.",
           f"TrendForce contract prices each quarter. SK hynix and Samsung results (late January). Nvidia’s gross margin against the 71{NDASH}72% guide (24 February). The 2028 HBM talks (2H 2027)."],
@@ -693,13 +1014,14 @@ def sec_means():
     return f"""
 <section>
 {h2('1', 'means', 'What it means for the investment view')}
-<p>Three results differ from the common view. Each one has a test with a date.</p>
+<p>Three results differ from the common view. Each one has a test with a date. The first result is weaker after the test against outside reports: read it as “near balance in 2027 and 2028”, not as “chips are the limit”.</p>
 {views}
 <div class="two">
 <div class="box">
 <h3>For a credit book</h3>
 <p class="note pre">Conviction: high on who carries the cost, medium on its size {lb('E')}.</p>
 <ul>
+<li><b>After the test against outside reports, the risk has two sides.</b> At the end of 2028 the chance of more than 20 GW of chips without power is {pce(e28['p_idle_chips_gt_gw']['20'])}. The chance of more than 20 GW of power without chips is {pce(e28['p_idle_power_gt_gw']['20'])}. At the end of 2030 the two are {pce(e30['p_idle_chips_gt_gw']['20'])} and {pce(e30['p_idle_power_gt_gw']['20'])}. Do not underwrite only one of them. The rules below hold in both cases. Revenue that is tied to contracted capacity is safer than revenue that is tied to energy used.</li>
 <li>Prefer senior debt on energized capacity that is leased to an investment-grade tenant, or that has an investment-grade or Nvidia guarantee.</li>
 <li>For sites that deliver in 2028, underwrite the tenant’s ability to buy chips, not only the power date. Haircut OpenAI-linked leases that rest on Oracle or on SPV credit, unless a hyperscaler backstops them.</li>
 <li>Lend against GPUs only with draws tied to site energization and to a signed offtake start date. In 2026 the makers delivered about 2.4× the on-site GW that switched on.</li>
@@ -719,6 +1041,7 @@ def sec_means():
 <li><b>When money binds, chip prices become the lever.</b> In 2028 a 10% cut in Nvidia’s prices buys {hu(v10, 1)} GW more US capacity. Chip-supplier margins and power-side utilization then pull in opposite directions (section 4).</li>
 <li><b>Custom chips take the growth.</b> By our count Nvidia ships {nv_rng} a year from 2027 to 2030 worldwide. Custom accelerators grow from {hu(cu26, 1)} to {hu(cu30, 1)} GW between 2026 and 2030 (about {hu(cu30 / cu26, 1)}{TIMES}).</li>
 <li><b>The pair that the model points to</b> {lb('I')}: contracted and volume-linked rent (TSMC, custom-chip partners, turbine and transformer makers) against spot rent that turns (NAND first, then standard DRAM, then merchant accelerators). We could not test it against prices.</li>
+<li><b>The rent paths are for the base case.</b> After the test against outside reports that case has about {pc(fw['caps_arrives'])} of the weight {lb('E')}. If money is ample ({pc(fw['ample_arrives'] + fw['ample_slow'])} weight), global chips in 2028 are {hu(cg['money_x1_3'][2], 1)}{NDASH}{hu(cg['at_capacity'][2], 1)} GW, not {hu(cg['ours'][2], 1)} GW, and the chip-side rent turns later. If power is slow ({pc(fw['ample_slow'] + fw['caps_slow'])} weight), the power side stays scarce beyond 2028.</li>
 </ul>
 </div>
 </div>
@@ -743,11 +1066,12 @@ def sec_gap():
         else:
             stock = "near zero"
         rows.append([(str(yr), "k"), cell(r["chip_us"]), cell(r["power_ai"]), cell(r["gap"], sg),
-                     pc(r["p_chips_bind"]), pc(WGT[str(yr)]), stock])
+                     pc(r["p_chips_bind"]), pce(WGT[str(yr)]), pce(RB["reconciled"]["p_chips_bind"][str(yr)]), stock])
     t1 = table(["Year", "US chip additions, GW", "Usable power for AI, GW", "Gap: chips less power, GW",
                 "Chips set the level: base case", "Chips set the level: weighted view",
-                f"Stock at year-end, P50 (P10{NDASH}P90)"],
-               rows, num=(1, 2, 3, 4, 5), colw=["7%", "13%", "13%", "14%", "13%", "13%", "27%"])
+                "Chips set the level: after the test against outside reports",
+                f"Stock at year-end in the base case, P50 (P10{NDASH}P90)"],
+               rows, num=(1, 2, 3, 4, 5, 6), colw=["6%", "12%", "12%", "13%", "10%", "10%", "13%", "24%"])
     build = [("Global AI chips shipped, facility GW", "chip_global"), ("Grid hookups for US data centers", "grid"),
              ("On-site plants: load served", "btm_load"), ("Power switched on (grid plus on-site, less sites that move from on-site to grid)", "total_on"),
              ("Usable power for AI (after the AI share, the install lag and reused halls)", "power_ai")]
@@ -761,11 +1085,11 @@ def sec_gap():
 <section>
 {h2('2', 'gap', 'Chips against power, year by year')}
 <figure class="viz-root">
-<p class="ft">2026 is the last year in which chips wait for power</p>
+<p class="ft">In the base case of the model, 2026 is the last year in which chips wait for power</p>
 <p class="fs">US AI chip additions and usable power for AI, facility GW added in each year. Dot = P50, bar = P10{NDASH}P90 (base case).</p>
 {legend([("US chip additions", "blue"), ("Usable power for AI", "orange")])}
 {chart_gap()}
-<figcaption>Gap = chips less power, at P50. “Chips set the level” is the share of runs in which US chip additions are below usable power (weighted view). Source: model/gap_model_v4.py, v4.11.</figcaption>
+<figcaption>Gap = chips less power, at P50. “Chips set the level” is the share of runs in which US chip additions are below usable power (weighted view of the model). After the test against outside reports the odds for 2027 and 2028 are near even: see the table below and the test section. Source: model/gap_model_v4.py, v4.11.</figcaption>
 </figure>
 {t1}
 <h3>How each side is counted</h3>
@@ -776,7 +1100,7 @@ def sec_gap():
 <li><b>Unit.</b> One watt of chip power needs 1.88 W at the facility, counted product by product {lb('E')}. Epoch’s bases are 2.23× and 2.5×. This choice matters: see section 7.</li>
 <li><b>The weighted view</b> gives 30% to a case in which power arrives at the pace of government data. In that case the 2027 gap is {sg(gov[2027]['gap'][1], 1)} GW and chips set the level in {pc(gov[2027]['p_chips_bind'])} of runs.</li>
 <li><b>Site check.</b> A site-by-site build does not confirm the 2027 power number. Named sites support {hu(SL['summary']['2027']['named_mw'] / 1000, 1)} GW of the {hu(BASE[2027]['total_on'][1], 1)} GW that the model switches on in 2027 ({pc(SL['summary']['2027']['named_share'])}) {lb('Fs')}. For 2026 the same site tracker shows {pc(SL['summary']['2026']['tracker_share'])} of the number in the model. Documents with a 2027 date (named sites, utility filings, grid-operator audits, issued permits) support {hu(EV27['grades']['1']['total_gw'] + EV27['grades']['2']['total_gw'], 1)} GW ({pc(EV27['grades']['1']['share'] + EV27['grades']['2']['share'])}) {lb('F')}. The grid line has good support: PJM utilities filed {hu(EV27['pjm']['filed_as_capacity_2027_gw'][0], 1)} to {hu(EV27['pjm']['filed_as_capacity_2027_gw'][1], 1)} GW of firm load for 2027 against {hu(EV27['grid_by_region']['PJM']['model_gw'][1], 1)} GW in the model, and ERCOT verified {hu(EV27['grid_by_region']['ERCOT']['document_gw'][0], 1)} to {hu(EV27['grid_by_region']['ERCOT']['document_gw'][1], 1)} GW of ready loads against {hu(EV27['grid_by_region']['ERCOT']['model_gw'][1], 1)} GW. The on-site line has weak support: plants with an issued permit, a known tenant and a 2027 date are {pc(EV27['onsite_by_permit_class']['P1']['share'])} of the project list, and {pc(EV27['onsite_by_permit_class']['P4']['share'])} waits for a permit {lb('F2')}. Chips set the level in 2027 only if power switched on is more than about {hu(SL['breakeven_2027']['power_switched_on_gw'], 0)} GW {lb('I')}. The evidence supports {hu(EV27['scenarios']['onsite_tracker_pace']['total_on'][1], 1)} to {hu(BASE[2027]['total_on'][1], 1)} GW for 2027. The full tables are in report/site_ledger_2027.html.</li>
-<li><b>Other forecasts.</b> SemiAnalysis’s site count gives about {hu(ck['sa_2027_us_dc_facility'])} GW (2027) and {hu(ck['sa_2028_us_dc_facility'])} GW (2028) of new US data-center power on our facility basis {lb('Fs')}, against {hu(ck['model_2027_total_on_p50'], 1)} and {hu(ck['model_2028_total_on_p50'], 1)} GW that switch on in our base {lb('E')}. On global chips for 2028 the two agree ({hu(ck['sa_2028_chips_global_facility'], 1)} against {hu(ck['model_2028_chips_global_p50'], 1)} GW). If SemiAnalysis is right on power, the surplus of power is far larger (the Overbuild scenario in section 7).</li>
+<li><b>Other forecasts.</b> SemiAnalysis’s site count gives about {hu(ck['sa_2027_us_dc_facility'])} GW (2027) and {hu(ck['sa_2028_us_dc_facility'])} GW (2028) of new US data-center power on our facility basis {lb('Fs')}, against {hu(ck['model_2027_total_on_p50'], 1)} and {hu(ck['model_2028_total_on_p50'], 1)} GW that switch on in our base {lb('E')}. On global chips for 2028 the two agree ({hu(ck['sa_2028_chips_global_facility'], 1)} against {hu(ck['model_2028_chips_global_p50'], 1)} GW). If SemiAnalysis is right on power, the surplus of power is far larger (the Overbuild scenario in section 7). SemiAnalysis is the only outside view above ours on power. The outside median is {hu(RT['power_2027']['outside_median'], 1)} GW for 2027 and {hu(RT['power_2028']['outside_median'], 1)} GW for 2028 (see the test against outside reports).</li>
 </ul>
 </section>"""
 
@@ -1037,6 +1361,7 @@ def sec_credit():
 <section>
 {h2('6', 'credit', 'Credit: who carries the cost')}
 <p><b>The cost of the mismatch moves from chips (2026{NDASH}2027) to power (2028{NDASH}2030), and from balance sheets that can carry it to tenants on long leases that cannot {lb('I')}.</b> Conviction: high on who carries the cost, medium on its size.</p>
+<p class="upd"><b>After the test against outside reports (17 December 2026).</b> This section uses the weighted view of the model, in which power waits for chips from 2028. With the outside views weighted, the opposite case has about the same weight. At the end of 2028 the chance of more than 20 GW of chips without power is {pce(RB['reconciled']['end_2028']['p_idle_chips_gt_gw']['20'])}, against {pce(RB['reconciled']['end_2028']['p_idle_power_gt_gw']['20'])} for power without chips. At the end of 2030 the two are {pce(RB['reconciled']['end_2030']['p_idle_chips_gt_gw']['20'])} and {pce(RB['reconciled']['end_2030']['p_idle_power_gt_gw']['20'])}. The credit model is not yet re-run on these weights. Read the idle-power costs below as one side of a two-sided risk. The idle-chip costs of 2026{NDASH}2027 can last into 2028 if power is slow.</p>
 <figure class="viz-root">
 <p class="ft">Idle chips cost the most in 2027; idle power costs more from 2029</p>
 <p class="fs">Expected cost of idle capacity by who carries it, $B a year (mean of all runs). Idle chips: depreciation and financing on chips that wait. Idle power: rent, minimum bills and owner costs on halls that wait.</p>
@@ -1082,19 +1407,29 @@ def sec_scen():
     def gp(case, yr):
         return {r["year"]: r for r in SCEN[case]}[yr]["gap"][1]
     b = BASE
+    wp, wc = (RB["reconciled"]["weights"][k] for k in ("power", "chips"))
+    arr = Decimal(str(wp["ours"])) + Decimal(str(wp["gov_pace"]))        # power at our pace or at the government pace
+    cap = Decimal(str(wc["low"])) + Decimal(str(wc["ours"]))             # money caps chips
+    slow = Decimal(str(wp["pace_25gw"])) + Decimal(str(wp["pace_17gw"]))
+    over = Decimal(str(wp["sa_like"]))
+    w1 = Decimal(str(RC["four_worlds"]["sets"]["reconciled"][0]["p_world"]))
+
+    def pw(p, was):
+        return f"{pc(p)}<span class='r2'>(was {was})</span>"
+
     srow = [
-        [("Base", "k"), "50%", sg(b[2027]["gap"][1], 1), sg(b[2028]["gap"][1], 1),
+        [("Base", "k"), pw(arr * cap, "50%"), sg(b[2027]["gap"][1], 1), sg(b[2028]["gap"][1], 1),
          "Power binds in 2026; chips and then money from 2027.",
          "2026: GPU loans that wait for sites. 2028: shells, on-site plants and leases at OpenAI-linked sites."],
-        [("Slower build", "k"), "25%", sg(gp("gerstner_like_build", 2027), 1),
+        [("Slower build", "k"), pw(slow, "25%"), sg(gp("gerstner_like_build", 2027), 1),
          f"{sg(gp('texas_freeze', 2028), 1)} to {sg(gp('gerstner_like_build', 2028), 1)}",
          "Only about 25 GW of power switches on in 2027; Texas freezes part of 2028.",
          "GPU loans and neocloud contracts in 2027; Texas on-site gas projects."],
-        [("Chip money returns", "k"), "15%", sg(gp("chips_up", 2027), 1),
+        [("Chip money returns", "k"), pw(arr * (1 - cap), "15%"), sg(gp("chips_up", 2027), 1),
          f"{sg(gp('chips_at_capacity_2028', 2028), 1)} to {sg(gp('sa_precut_chips', 2028), 1)}",
          "Budgets rise again; buyers take what the chip links allow.",
          "Pressure moves to TSMC N3, substrate and T-glass makers; power is nearly full."],
-        [("Overbuild", "k"), "10%", sg(gp("sa_like_power", 2027), 1), sg(gp("sa_like_power", 2028), 1),
+        [("Overbuild", "k"), pw(over, "10%"), sg(gp("sa_like_power", 2027), 1), sg(gp("sa_like_power", 2028), 1),
          "Power arrives as SemiAnalysis counts it; chips stay at the post-cut level.",
          "Speculative shells, powered land, first-time developers, on-site plants at low load."]]
     ts = table(["Scenario", f"Probability {lb('E')}", "2027 gap, GW", "2028 gap, GW", "What it looks like", "Who is hurt"],
@@ -1112,8 +1447,9 @@ def sec_scen():
 <section>
 {h2('7', 'scen', 'Scenarios and what moves the call')}
 {ts}
+<p class="note aft"><b>The probabilities changed on 17 December 2026, after the test against outside reports.</b> They come from the reconciled weights {lb('E')}. Base = power at our pace or at the government pace ({pc(arr)}) {TIMES} money caps chips ({pc(cap)}). Slower build = power at about 25 GW or about 17 GW a year ({pc(slow)}). Chip money returns = the same power as in the base ({pc(arr)}) {TIMES} money is ample ({pc(1 - cap)}). Overbuild = the SemiAnalysis-like power path ({pc(over)}). The “four worlds” table in the test section groups the same cases by two questions. Its first world ({pc(w1)}) is the Base scenario plus the part of Overbuild in which money caps chips. The gaps in this table are those of the model cases, which did not change.</p>
 <h3>What moves 2027 and 2028</h3>
-<p>Across the {n} model cases the 2027 gap runs from {sg(cs['2027']['gap_p50_min'], 1)} to {sg(cs['2027']['gap_p50_max'], 1)} GW; {cs['2027']['cases_within_2gw_of_base']} cases are within 2 GW of the base, and chips set the level in more than half of the runs in {cs['2027']['cases_p_chips_bind_above_half']} cases. For 2028 the range is {sg(cs['2028']['gap_p50_min'], 1)} to {sg(cs['2028']['gap_p50_max'], 1)} GW, and chips set the level in {cs['2028']['cases_p_chips_bind_above_half']} of {n} cases {lb('E')}.</p>
+<p>Across the {n} one-change model cases the 2027 gap runs from {sg(cs['2027']['gap_p50_min'], 1)} to {sg(cs['2027']['gap_p50_max'], 1)} GW; {cs['2027']['cases_within_2gw_of_base']} cases are within 2 GW of the base, and chips set the level in more than half of the runs in {cs['2027']['cases_p_chips_bind_above_half']} cases. For 2028 the range is {sg(cs['2028']['gap_p50_min'], 1)} to {sg(cs['2028']['gap_p50_max'], 1)} GW, and chips set the level in {cs['2028']['cases_p_chips_bind_above_half']} of {n} cases {lb('E')}. These cases change one input of our own model. They do not test the model against other forecasters: the test section does that, with {sum(1 for k in SCEN if k.startswith('recon_'))} more cases.</p>
 {tt}
 <h3>What would change the view</h3>
 <ul>
@@ -1160,6 +1496,7 @@ def sec_solid():
 <section>
 {h2('8', 'solid', 'How solid the work is')}
 <p><b>2027 rests on counted inputs of middle quality. 2028 rests on budgets that no buyer has guided.</b> Each of the 19 inputs has a grade for how it was read, not for how likely it is to be right.</p>
+<p class="upd"><b>Two different checks.</b> The grades in this section say how well each input was read. The test against outside reports (17 December 2026) asks a different question: do our outputs agree with the numbers of other forecasters and with reported results? Its answer: the chip side and 2026 agree, the power path from 2028 is above every outside view but one, and the money input stays the weakest.</p>
 <ul>
 <li><b>2027:</b> weighted by how often each input sets the level, {pc(w27['B'])} of the call is grade B and {pc(w27['C'])} is grade C. No input is grade A or D.</li>
 <li><b>2028:</b> {pc(w28['D'])} of the call is grade D, because money sets the level and the 2028 budgets are an assumed path. The first guides come between 28 January and 4 February 2027.</li>
@@ -1178,6 +1515,7 @@ def sec_solid():
 <li>Normal margins in the rent model are estimates from memory of each company’s history. A normal margin that is 5 points higher cuts Nvidia’s rent by about ${hu(nv5)}B and memory’s by about ${hu(mem5)}B.</li>
 <li>TSMC N3 and N2 capacity rests on search-result text. It is the least well read of the links that can set 2027.</li>
 <li>Correlations (0.7 from year to year, 0.3 between chips and power) and the 30% weight on the government-pace case are set by judgment.</li>
+<li>The weights of the reconciled view are set by judgment too. With equal weight on each of the 20 worlds the 2028 figure is {pce(RB['equal_weights']['p_chips_bind']['2028'])}, against {pce(RB['reconciled']['p_chips_bind']['2028'])}. Most outside figures came from press reports and search summaries, not from the primary notes.</li>
 <li>No market prices: the work cannot say what is in the price.</li>
 </ul>
 </div>
@@ -1187,6 +1525,11 @@ def sec_solid():
 </section>"""
 
 
+_CG = RC["worlds"]["paths"]["chip_global_p50"]
+_NV = RC["chip_ceilings"]["nvidia_2027"]
+_CX = RT["capex_2027"]["ours"]
+_CV = {r["id"]: r for r in RT["onsite_5y"]["rows"]}["cleanview_uc"]["on_our_basis"][1]
+
 CATALYSTS = [
     ("14 Dec 2026", "Oracle results (reported)", "Capex guide kept at $90–95B; backlog down to $638B; customers and vendors pay for $110B of outlays", "No change for 2027. More of the chip risk moves to Oracle’s customers and vendors; the 10-Q gives the lease commitments"),
     ("15 and 22 Dec 2026", "PJM 2029/30 capacity auction closes; results", "A clear at the cap again", "Keeps the plant owners’ rent through mid-2030"),
@@ -1194,22 +1537,41 @@ CATALYSTS = [
     ("23–24 Dec 2026", "EIA-860M; DOE rules under EO 14421", "On-site plants that switched on in November", "A faster pace moves 2027 toward power as the limit"),
     ("14 Jan 2027", "TSMC Q4 2026 results and 2027 guide", "N3/N2 and CoWoS capacity; capex; the effect of 2027 prices on margin", "Raises or lowers the logic ceiling (sets " + pc(WHO[2027]["logic"]) + " of 2027 runs); tests TSMC’s pricing power"),
     ("Late Jan 2027", "SK hynix and Samsung results", "Operating margin against 80% and 77%; capex for 2028 capacity", "More 2028 capacity brings the DRAM surplus forward"),
-    ("28 Jan and 4 Feb 2027", "Hyperscaler results: 2027 capex guides", "Growth against the +41% in our base; any word on 2028", "The largest single input: sets money for 2027 and 2028"),
+    ("28 Jan and 4 Feb 2027", "Hyperscaler results: 2027 capex guides", "Growth against the +41% in our base; any word on 2028. For Alphabet, Amazon, Meta and Microsoft together: $" + hu(_CX[1]) + "B or less says that money caps chips; more than $" + hu(_CX[2]) + "B says that money is ample", "The largest single input: sets money for 2027 and 2028. Global chips in 2028 are about " + hu(_CG["ours"][2]) + " GW if money caps them and " + hu(_CG["money_x1_3"][2]) + "–" + hu(_CG["at_capacity"][2]) + " GW if it does not"),
     ("28 Jan 2027", "GE Vernova orders", "Price per kW of new orders; slot reservations (58 GW in Q3)", "Falling reservations say that power-side orders slow before 2028"),
-    ("24 Feb 2027", "Nvidia Q4 FY2027 results", "Gross margin against the 71–72% guide; the fiscal 2028 outlook", "A lower margin is the price valve at work"),
+    ("24 Feb 2027", "Nvidia Q4 FY2027 results", "Gross margin against the 71–72% guide; the fiscal 2028 outlook against about $" + hu(_NV["guide_b"][1]) + "B of data-center revenue for calendar 2027 (our buyers fund $" + hu(_NV["buyers_fund_b"][1]) + "B)", "A lower margin is the price valve at work. An outlook near $" + hu(_NV["guide_b"][1]) + "B says that money is ample"),
+    ("Feb–Mar 2027, quarterly", "Year-end counts of JLL, Wood Mackenzie and CBRE", "US data-center capacity delivered and under construction. A 2027 pace of 26 GW or more (about 6.5 GW a quarter) supports our power path; 23 GW or less supports the outside median", "Decides whether power arrives or is slow. With the capex guides it selects one of the four worlds in the table above"),
     ("Each quarter of 2027", "TrendForce contract prices", "NAND should fall from 1Q 2027; standard DRAM first falls in 1Q 2028", "A DRAM fall in 4Q 2027 is the bear case (2028 pool about $" + hu(R["cases"]["memory_turns_in_4q27"]["pool_b"]["2028"][1]) + "B)"),
     ("31 May 2027", "Texas legislative session ends", "Rules for large loads and on-site gas", "Decides whether Texas on-site projects are financeable"),
     ("2H 2027", "The 2028 HBM talks", "Volume and price for 2028", "A cut says that buyers hold stock from the 2027 contracts"),
+    ("End of 2027", "On-site power in operation or under construction (Cleanview; EIA-860M)", "About 38 GW or more supports our on-site line; less than about 30 GW does not. The count was " + hu(_CV, 1) + " GW in October 2026", "On-site power is the largest part of our gap to the outside views on power"),
 ]
 
 
 def sec_cat():
     t = table(["Date", "Event", "What to look for", "What it does to the view"],
               [[(E(a), "k"), E(b), E(c), E(d)] for a, b, c, d in CATALYSTS], colw=["14%", "21%", "32%", "33%"])
+    fw = {w["id"]: w for w in RC["four_worlds"]["sets"]["reconciled"]}
+
+    def cell(wid):
+        w = fw[wid]
+        ss = RC["four_worlds"]["texts"][wid]["short_side"]
+        return (f"<span class='big'>{pce(w['p_chips_bind']['2028'])}</span>"
+                f"<span class='r2'>weight {pc(w['p_world'])} {DOT} short side: {E(ss[:1].lower() + ss[1:])}</span>")
+    g2 = table(["Chance that chips are the limit in 2028", "Power arrives: 2027 deliveries of 26 GW or more",
+                "Power is slow: 2027 deliveries of 23 GW or less"],
+               [[(f"Money caps chips: 2027 capex of ${hu(_CX[1])}B or less", "kw"), cell("caps_arrives"), cell("caps_slow")],
+                [(f"Money is ample: 2027 capex above ${hu(_CX[2])}B", "kw"), cell("ample_arrives"), cell("ample_slow")]],
+               cls="grid2", colw=["34%", "33%", "33%"])
     return f"""
 <section>
 {h2('9', 'cat', 'Catalysts and signposts')}
 <p>The next ten weeks carry most of the tests. The results season of late January and early February sets the money input for 2027 and 2028.</p>
+<h3>The two signposts that decide the 2027{NDASH}2028 call</h3>
+<p>The test against outside reports left two open questions. Does money cap chips? Does power arrive? Each one has a dated signpost with a threshold. Together they select one of four worlds {lb('E')}.</p>
+{keep(g2)}
+<p class="note aft">Capex is that of Alphabet, Amazon, Meta and Microsoft together. Deliveries are new US data-center capacity in 2027 as JLL, Wood Mackenzie and CBRE count it. Between the thresholds the result does not select a world. The weights are our judgment after the test.</p>
+<h3>All dated events</h3>
 {t}
 <p class="note aft">Each quarter also: GPU rental indices, gross margins at Innolight and Eoptolink, the yield on new data-center developments, Census data-center construction (C30) and server imports (FT-900).</p>
 </section>"""
@@ -1235,7 +1597,8 @@ def sec_built():
 <div class="box">
 <h3>Where to find it</h3>
 <ul>
-<li><b>The working doc</b> (four tabs: the main report; bottlenecks and rent; the supply chain, bottom-up; the database and model map): <a href="{DOC}">{DOC}</a></li>
+<li><b>The working doc</b> (five tabs: the main report; the reconciliation with outside reports; bottlenecks and rent; the supply chain, bottom-up; the database and model map): <a href="{DOC}">{DOC}</a></li>
+<li><b>The test against outside reports.</b> <code>recon/inputs/outside_reports.json</code> holds the {RC['basis']['n_figures']} outside figures, each with its source, date, label and conversion. <code>recon/build_recon.py</code> makes <code>recon/out/recon.json</code> and <code>recon/out/scorecard.md</code>. Run it after each gap-model run.</li>
 <li><b>The repository folder</b> <code>ai-power-vs-chips/</code>: README.md (every workstream), WORKPLAN.md (open rows with dates), catalog/out/CATALOG.md (every dataset), model/ and supply/ (scripts, inputs, outputs).</li>
 <li><b>This report</b> is generated by <code>docgen/gen_summary_report.py</code> from the model outputs. Run it again after a model re-run.</li>
 <li><b>Upkeep.</b> A scheduled task checks for dated releases twice a day and updates the models and the doc when a release is due.</li>
@@ -1269,12 +1632,12 @@ def sec_conv():
 <h2 id="conv">Appendix. Conversion factors</h2>
 <p class="note pre">Use these to turn GW into revenue, capex and debt. They are our estimates unless a source is named.</p>
 {t}
-<p class="foot">Generated on {AS_OF} from model outputs of 13 December 2026 (gap model v4.11; rent and memory models; the 2027{NDASH}2028 audit) and of 15 December (site ledger, lab chains, credit). Numbers are rounded half-up. This is research for the reader’s own investment process. It has no valuation, no price targets and no recommendation to buy or sell a security.</p>
+<p class="foot">Generated on {AS_OF} from model outputs of 13 December 2026 (gap model v4.11; rent and memory models; the 2027{NDASH}2028 audit), of 15 December (site ledger, lab chains, credit) and of 17 December (the test against outside reports; outside figures as of 16 December). Numbers are rounded half-up. This is research for the reader’s own investment process. It has no valuation, no price targets and no recommendation to buy or sell a security.</p>
 </section>"""
 
 
 def build():
-    body = "".join([sec_header(), sec_call(), sec_means(), sec_gap(), sec_links(), sec_rent(), sec_memory(),
+    body = "".join([sec_header(), sec_call(), sec_recon(), sec_means(), sec_gap(), sec_links(), sec_rent(), sec_memory(),
                     sec_credit(), sec_scen(), sec_solid(), sec_cat(), sec_built(), sec_conv()])
     return ("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
