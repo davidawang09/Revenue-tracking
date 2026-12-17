@@ -2211,6 +2211,65 @@ old gap-model version into their outputs ("v4.8" and "v4.9"). The labels are
 now neutral. Both scripts ran again: only those two labels changed in the
 outputs.
 
+### Micron, fiscal Q1 2027 (reported 2026-12-17; checked 2026-12-17)
+
+Result: no change to the gap model (v4.11) or to the memory and rent inputs.
+The numbers are inside the ranges of `supply/dram/inputs/dram_inputs.json`
+and the memory links of `supply/rent/inputs/rent_inputs.json`. All Micron
+numbers are [F, secondary]: the release, the slides and the call from search
+results. This session cannot open Micron's investor site or the SEC filings.
+
+- Quarter to 3 December 2026: revenue $63.6B (+17% on the quarter);
+  non-GAAP gross margin 87.0%, about the same as in FQ4 (87%); non-GAAP EPS
+  $39.93.
+- Guide for FQ2: revenue $68B +/- $1.5B; gross margin about 87%. The CFO
+  said that FQ1 is the low point for fiscal 2027 margins, and that prices
+  keep rising for the rest of the year, but more slowly.
+- HBM: Micron sees the HBM market about triple in calendar 2027, to near
+  $200B. Prices and volumes for 2027 are set, at prices well above 2026.
+- Against the model [I]. (1) DRAM prices: the base case has the standard
+  DRAM index rise more slowly into mid-2027 (1.125 in 4Q26, 1.187 in 1Q27,
+  1.211 from 2Q27) and turn down in 1Q 2028. "Higher, but more slowly" fits
+  the base case. (2) HBM: the base case has 2027 HBM revenue at about 3.4x
+  2026 (price 2.21x and bits 1.55x; the low ends of both ranges give 2.55x,
+  the high ends 3.84x). "Triple" is inside the range, a little below the
+  median. Near $200B is also about 3x the model's HBM revenue now ($65B).
+  (3) Margin: the model's 2027 HBM operating margin is 80% at P50. A gross
+  margin of 87% for the whole company fits that.
+- Not tested yet: HBM bit growth for 2028 (the signpost threshold is 40%).
+  Micron gave no 2028 figure. The test moves to the SK hynix and Samsung
+  results in late January.
+
+### Texas PUC open meeting (2026-12-17) and Oracle's 10-Q: not yet found (checked 2026-12-17)
+
+No result yet. Two search batches found no report of the PUC's decisions at
+the open meeting of 17 December, and no text of Oracle's 10-Q for 30
+November. Both items stay open (WORKPLAN row 25, items (b) and (a2)). The
+next run looks again with one search for each.
+
+Facts found before the meeting [F, secondary]:
+
+- ERCOT's Batch Zero eligibility report (2026-12-10): 234 of 252 large loads
+  qualified, 155,555 MW of 166,798 MW. This is the whole queue of large
+  loads, of all types and stages. One outlet gives other counts (344
+  projects, 180,072 MW). The model already uses this report by pathway
+  (40.7 GW not yet energized, WS19), so nothing changes.
+- ERCOT keeps the pause on approvals to energize new data centers and crypto
+  loads of 75 MW and more until the reviews end. The model already has the
+  pause (from 2026-08-03).
+- On 2026-12-07 ERCOT asked the PUC to let nine Batch Zero data centers
+  connect, about 5 GW of peak load, for discussion on 17 December. [I] If the
+  PUC agrees, this fits the model's 2027 ERCOT range for data-center hookups
+  (2.0 / 3.8 / 6.0 GW): in October 2026, 9.5 GW was approved and 5.1 GW drew
+  power (54%), so 5 GW of approvals is about 2.7 GW of load in the first
+  year. The nine sites may be part of the 8.9 GW that was next in line before
+  the pause (2.0 GW for Q1 2027 and 6.9 GW for Q2 2027; PUCT, 2026-08-20).
+- Batch Zero studies start again in January 2027. The PUC's rules under
+  SB 6 are due by 2026-12-31.
+- Oracle: the last figure is $288B of leases not yet commenced at
+  2026-08-31 (about $260B at 2026-05-31), with start dates from FQ2 2027 to
+  fiscal 2029.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
