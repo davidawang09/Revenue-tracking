@@ -141,16 +141,21 @@
   },
   "ERCOT": {
    "kind": "dated",
-   "kind_2028": "undated",
-   "note_2028": "No ERCOT document gives firm load with a 2028 date. The Batch Zero loads (8.8 to 9.7 GW) are dated to the near term; the part above the model's 3.8 GW for 2027 supports 2028 only if it slips into 2028.",
+   "kind_2028": "dated",
+   "note_2028": "ERCOT's Batch Zero gives firm load by study year from 2028. The Advancing, Committed and net-metering base loads (paths e to g) are 22.4 GW in the 2028 study year (classes of 2026-09-03). The audit of 2026-12-10 disqualified 12 Advancing loads (7.6 GW). The bridge takes all of this out of 2028 and takes out 10% more for loads that are not data centers, which leaves 13.3 GW. The bridge does not count the near-term loads (paths c and d) that date 2027, and it takes out the model's whole ERCOT number for 2027 (3.8 GW). This leaves 9.5 GW, more than the 4.7 GW of the model's 2028 number that has no named site. The cover holds unless more than 36% of the 13.3 GW slips past 2028 or fails; ERCOT's own cut from the history of computational loads is 32%. ERCOT's pause on new data-center energizations had not ended in public reports at the check of 2026-12-18.",
+   "dated_by_end_2028_gw": [
+    13.3,
+    22.4
+   ],
+   "dated_2028_basis": "Base load in ERCOT's Batch Zero needs no further study by ERCOT, and ERCOT calls the Batch Zero forecast a firm forecast for which transmission will be built (PUC Project 59772, 2026-05-18). The chart in the Batch Zero update to the ERCOT board (2026-09-14/15) gives base load by study year. In the 2028 study year the Advancing (path e), Committed (path f) and net-metering (path g) loads are 19,434 + 2,548 + 400 = 22,382 MW. Advancing loads had to show purchase orders (or similar documents) for all equipment with lead times of 18 months or more, for delivery before the requested energization date. The audit of 2026-12-10 qualified 57 Advancing loads (31,215 MW in all years) and disqualified 12 (7,589 MW); all Committed and net-metering loads qualified. Low end [E]: all 7,589 MW comes out of 2028, and 10% comes out for loads that are not data centers: 22,382 MW less 7,589 MW, times 0.9, is 13,314 MW. All 245 Batch Zero large loads that could continue answered ERCOT's data-center survey, against 252 Batch Zero loads that had not energized (362 less 110), and only 2 of the 22 sites with crypto mining are large loads; thus the true share of data centers is near 97% [I]. High end: the September numbers. Taken as capacity (the most power that each load asks for), with no increase for peak use. The bridge reads the 2028 study year as the end of 2028; if the study case is the summer peak, this is cautious.",
    "basis": "approved capacity, MW",
-   "document": "ERCOT, Batch Zero Verification and Audit Report (2026-12-10); ERCOT filing in PUC Project 59142 (2026-08-20)",
+   "document": "ERCOT, Batch Zero Verification and Audit Report (2026-12-10); ERCOT filing in PUC Project 59142 (2026-08-20); Batch Zero update to the ERCOT board (2026-09-14/15)",
    "dated_2027_gw": [
     8.8,
     9.7
    ],
    "text": "ERCOT inspected 26 large loads (9,660 MW) that passed all studies and have requested energization dates in the near term. All 26 passed. ERCOT's August filing projected 23 loads (8,833 MW) to energize in the first half of 2027. The model has 3.8 GW for all of 2027.",
-   "caveat": "The loads are 75 MW or more and include crypto mines and some industrial load. ERCOT paused approvals to energize on 2026-08-03, and the report does not say that the pause ended. The Texas utility commission meets on 2026-12-17. The governor-elect promised a stop on new data-center permits. Loads that energized drew 44% to 54% of approved capacity.",
+   "caveat": "The loads are 75 MW or more and include crypto mines and some industrial load. ERCOT paused approvals to energize on 2026-08-03, and the report does not say that the pause ended. On 2026-12-07 ERCOT asked the Texas utility commission to let it energize nine data centers (nearly 5 GW of peak demand) that the audit held. The commission took up the reports on 2026-12-17; no outcome was found at the check of 2026-12-18. The governor-elect promised a stop on new data-center permits. Loads that energized drew 44% to 54% of approved capacity.",
    "facts": [
     {
      "text": "Loads that passed stability studies by 2026-05-01: 17 loads, 6,604 MW. Loads in the Permian plan: 9 loads, 3,056 MW. All passed site verification.",
@@ -171,7 +176,7 @@
      "label": "F"
     },
     {
-     "text": "Developers' own plans (not verified): 25.8 GW of gross peak demand in 2027 from 429 planned data centers. 67% of the facilities have no end-use customer.",
+     "text": "Developers' own plans (not verified; base and studied load): 25.8 GW of gross peak demand in 2027 and 85.0 GW in 2028, from 429 planned data centers. 67% of the facilities have no end-use customer.",
      "value_mw": 25800,
      "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
      "label": "F"
@@ -180,6 +185,36 @@
      "text": "Oncor: approximately 24 GW of large load in its base plan, of which 10 GW is energized.",
      "value_mw": 24000,
      "url": "https://finviz.com/news/416930/oncor-reports-third-quarter-2026-results",
+     "label": "F2"
+    },
+    {
+     "text": "Batch Zero update to the ERCOT board (2026-09-14/15): base load 66.4 GW (204 loads) and studied load 127.9 GW (158 loads). Base load that had not energized, in the 2028 study year: stability-study loads 5,278 MW, Permian plan 1,864 MW, Advancing 19,434 MW, Committed 2,548 MW and net metering 400 MW (read from the labels of the chart).",
+     "value_mw": 29524,
+     "url": "https://www.ercot.com/files/docs/2026/09/11/14-Batch-Zero-Update.pdf",
+     "label": "F"
+    },
+    {
+     "text": "Audit of 2026-12-10 by path: Advancing 57 loads qualified (31,215 MW) and 12 disqualified (7,589 MW); Committed 14 loads (6,183 MW) and net metering 1 load (1,200 MW) qualified; studied load 136 loads qualified (107,296 MW) and 6 disqualified (3,648 MW). Advancing loads had to show purchase orders (or similar documents) for equipment with lead times of 18 months or more.",
+     "value_mw": 31215,
+     "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+     "label": "F"
+    },
+    {
+     "text": "ERCOT's data-center survey (2026-12-10): all 245 Batch Zero large loads that could continue answered. Of the 22 sites with crypto mining, 20 are below 75 MW, and sites with no crypto mining are more than 99% of the requested demand.",
+     "value_mw": null,
+     "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+     "label": "F"
+    },
+    {
+     "text": "ERCOT's filing on the 2026 long-term load forecast (2026-05-18): the Batch Zero forecast is a firm forecast for which transmission will be built. The other option, from the history of computational loads, cuts these loads by 32%.",
+     "value_mw": null,
+     "url": "https://interchange.puc.texas.gov/Documents/59772_1_1645544.PDF",
+     "label": "F"
+    },
+    {
+     "text": "On 2026-12-07 ERCOT asked the Texas utility commission to let it energize nine data centers (nearly 5 GW of peak demand) that the audit held. The wider pause had not ended in public reports by mid-December 2026.",
+     "value_mw": 5000,
+     "url": "https://build.inc/insights/ercot-energize-nine-batch-zero-data-centers",
      "label": "F2"
     }
    ]

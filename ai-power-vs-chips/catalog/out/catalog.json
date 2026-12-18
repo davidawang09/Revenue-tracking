@@ -48,7 +48,7 @@
     },
     {
      "path": "sites/inputs/utility_evidence.json",
-     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region, and Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC), checks against independent trackers, and state rules"
+     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region; Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC, and ERCOT's verified Batch Zero base load for the 2028 study year as the 2028 date for ERCOT), checks against independent trackers, and state rules"
     },
     {
      "path": "sites/out/epoch_us_sites.tsv",
@@ -84,7 +84,7 @@
     }
    ],
    "n_files": 14,
-   "bytes": 243041,
+   "bytes": 250506,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -101,7 +101,7 @@
    "title": "Evidence for the 2027 and 2028 power numbers: air permits, utility documents, other named sites",
    "side": "power",
    "link": "sites, grid, on-site power",
-   "record": "air permit or siting approval (21 on-site plants) + permit class for 2027 and for 2028 (25 rows of the WS7 project list) + utility or grid-operator document (9 PJM filings, ERCOT, 4 other regions; a kind for 2028 in each region, and load by the end of 2028 for SERC) + named site from another source",
+   "record": "air permit or siting approval (21 on-site plants) + permit class for 2027 and for 2028 (25 rows of the WS7 project list) + utility or grid-operator document (9 PJM filings, ERCOT, 4 other regions; a kind for 2028 in each region, and load by the end of 2028 for SERC and ERCOT) + named site from another source",
    "count": [
     "sites/inputs/onsite_permits.json::permits",
     "sites/inputs/onsite_permits.json::rows",
@@ -111,9 +111,9 @@
    "paths": [
     "sites/inputs/"
    ],
-   "source": "State permit notices and reports of them (Texas, Mississippi, New Mexico, West Virginia, Pennsylvania, Utah, Wyoming through a permit tracker), PJM Load Analysis Subcommittee filings of 2026-09-29, ERCOT reports of 2026-12-10, utility results and plans (Evergy Q3 2026 call, NV Energy 2026 IRP, Georgia Power Q3 2026, Georgia Power large-load reports of Q3 2025 and Q1 2026 with 7.8 GW of committed load by the winter of 2028/29, APS 2025 rate case, Duke Q3 2026, OG&E Q1 2026), company statements, the Chevron and Microsoft power agreement for Kilby (2026-06-22) and AEP's 20-year fuel-cell contract with Google in Wyoming through press; permit and utility re-check, the 2028 classes and the 2028 utility dates of 2026-12-18",
+   "source": "State permit notices and reports of them (Texas, Mississippi, New Mexico, West Virginia, Pennsylvania, Utah, Wyoming through a permit tracker), PJM Load Analysis Subcommittee filings of 2026-09-29, ERCOT reports of 2026-12-10 (the Batch Zero audit and the data-center survey), ERCOT's Batch Zero update to its board (2026-09-14/15) and ERCOT's filing on the 2026 long-term load forecast (PUC Project 59772), utility results and plans (Evergy Q3 2026 call, NV Energy 2026 IRP, Georgia Power Q3 2026, Georgia Power large-load reports of Q3 2025 and Q1 2026 with 7.8 GW of committed load by the winter of 2028/29, APS 2025 rate case, Duke Q3 2026, OG&E Q1 2026), company statements, the Chevron and Microsoft power agreement for Kilby (2026-06-22) and AEP's 20-year fuel-cell contract with Google in Wyoming through press; permit and utility re-check, the 2028 classes and the 2028 utility dates of 2026-12-18",
    "source_type": "regulator documents, utility filings, grid-operator reports, press",
-   "host": "www.pjm.com; www.ercot.com; search snippets",
+   "host": "www.pjm.com; www.ercot.com; interchange.puc.texas.gov; search snippets",
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F / F2 / Fs / E",
@@ -129,11 +129,11 @@
     },
     {
      "path": "sites/inputs/utility_evidence.json",
-     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region, and Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC), checks against independent trackers, and state rules"
+     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region; Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC, and ERCOT's verified Batch Zero base load for the 2028 study year as the 2028 date for ERCOT), checks against independent trackers, and state rules"
     }
    ],
    "n_files": 3,
-   "bytes": 59364,
+   "bytes": 64038,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 21,
     "sites/inputs/onsite_permits.json::rows": 25,

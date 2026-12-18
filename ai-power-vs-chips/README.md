@@ -2758,6 +2758,74 @@ share is computed, and section 7b has the fuel-cell rule),
 7), the summary report (the conviction line, the site check and the
 Georgia Power catalyst row change through the numbers) and `catalog/`.
 
+### ERCOT grid load with a 2028 date (WORKPLAN row 34; 2026-12-18)
+
+Result: ERCOT's verified Batch Zero base load dates the model's 2028 ERCOT
+grid number. Documents with a 2028 date now support 22.1 GW, 56% of the
+39.8 GW that the model switches on in 2028 (was 17.4 GW, 44%). Grade 2 is
+15.5 GW, 39% (was 10.8 GW, 27%). Grade 3 is 9.3 GW, 23% (was 14.0 GW, 35%).
+Grade 4 does not change (8.4 GW, 21%). The grid line is now 80% in grades 1
+and 2 (was 61%). The gap model, the weights and the call do not change.
+
+- What the documents say [F]: base load in ERCOT's Batch Zero needs no
+  further study by ERCOT, and ERCOT's filing on the 2026 long-term load
+  forecast (PUC Project 59772, 2026-05-18) calls the Batch Zero forecast a
+  firm forecast for which transmission will be built. The chart in the Batch
+  Zero update to the ERCOT board (2026-09-14/15) gives base load by study
+  year from 2028; its labels give, for the 2028 study year, Advancing loads
+  19,434 MW, Committed loads 2,548 MW and net-metering loads 400 MW (22,382
+  MW together), plus the near-term loads that date 2027 (stability-study
+  loads 5,278 MW and Permian loads 1,864 MW). The totals check: base load
+  66,359 MW in 2032 (66.4 GW in the deck) and studied load 125.4 GW.
+- The audit of 2026-12-10 [F]: 57 Advancing loads qualified (31,215 MW in
+  all years) and 12 were disqualified (7,589 MW); all 14 Committed loads
+  (6,183 MW) and the net-metering load (1,200 MW) qualified. Advancing loads
+  had to show purchase orders (or similar documents) for all equipment with
+  lead times of 18 months or more, for delivery before the requested
+  energization date.
+- Data-center share [F; the share is I]: all 245 Batch Zero large loads that
+  could continue answered ERCOT's data-center survey, and Batch Zero held 252
+  loads that had not energized (362 less 110); 20 of the 22 sites with crypto
+  mining are below 75 MW. Thus about 97% of these loads are data centers. The
+  same survey gives developers' own gross peak demand (not verified; base and
+  studied load): 25.8 GW in 2027 and 85.0 GW in 2028.
+- The bridge [E]: low end 13.3 GW = (22,382 MW less all 7,589 MW of
+  disqualified load) times 0.9 for loads that are not data centers; high end
+  22.4 GW (the September numbers). Taken as capacity, with no increase for
+  peak use. The near-term loads that date 2027 are not counted again, and
+  the model's whole ERCOT number for 2027 (3.8 GW) comes out. This leaves
+  9.5 to 18.6 GW against the 4.7 GW of the model's 2028 ERCOT number that has
+  no named site. The study year is read as the end of 2028; if the study
+  case is the summer peak, this is cautious.
+- Where the cover breaks [I]: ERCOT stays in grade 2 while the verified
+  data-center base load for the 2028 study year is 8.5 GW or more, that is,
+  unless more than 36% of the 13.3 GW slips past 2028 or fails. ERCOT's own
+  cut from the history of computational loads (32%) leaves 9.0 GW, a margin
+  of 0.5 GW. Below 8.5 GW the dated share falls back to about 44%.
+- The pause [F, secondary]: ERCOT's pause on new energizations of data
+  centers of 75 MW or more (2026-08-03) had not ended in public reports at
+  the check of 2026-12-18. On 2026-12-07 ERCOT asked the commission to let it
+  energize nine data centers (nearly 5 GW of peak demand) that the audit
+  held. The commission took up the reports on 2026-12-17; no outcome was
+  found. A pause into the second half of 2027 moves Texas load from 2027 into
+  2028; a pause into 2028 hurts both years.
+- What the call needs [I]: 4.6-5.8 GW of the 17.7 GW in grades 3 and 4
+  (26-33%; was 42-47%). A slip of more than 11.9-13.0 GW (67-74%; was
+  53-58%) makes power the limit. If money is ample, the bar is 36.1 GW, and a
+  slip of more than 3.7 GW (21%; was 17%) makes power the limit. The outside
+  median (23.3 GW) is still below the bar. Without ERCOT's dated load the
+  dated share would be about 44%; without SERC's, about 47%.
+
+Files: `sites/inputs/utility_evidence.json` (ERCOT `kind_2028`,
+`dated_by_end_2028_gw`, `dated_2028_basis`, the note, the caveat and five
+new facts), `sites/site_ledger.py` (text only: ERCOT in the list of 2028
+documents, the ERCOT basis under table 7a, the threshold, and readings that
+follow the numbers), `sites/out/site_ledger.json`,
+`report/site_ledger_2027.html` (sections 3 and 7), the summary report (a new
+ERCOT catalyst row; the conviction line, the site check and the Georgia
+Power row change through the numbers; the sentence on the rest of 2028 is
+now computed) and `catalog/`.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -3511,7 +3579,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/site_detail.py` | Named-chip coverage per site and "MW with no named chips" |
 | `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
 | `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, and notes (among them the fuel-cell rule and SpaceX's Starbase application) |
-| `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region, and Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC), checks against independent trackers, and state rules |
+| `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region; Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC, and ERCOT's verified Batch Zero base load for the 2028 study year as the 2028 date for ERCOT), checks against independent trackers, and state rules |
 | `sites/inputs/extra_sites.json` | Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted |
 | `sites/epoch_explore.py` | Quick look at the Epoch files |
 | `sites/out/` | Derived site tables (Epoch data as of 2026-12) |

@@ -35,6 +35,9 @@ EV28 = SL["evidence_2028"]                    # evidence grades of the 2028 powe
 _SE8 = EV28["grid_by_region"]["SERC"]          # Georgia Power dates SERC's 2028 grid hookups (load by the winter of 2028/29)
 _SE8_THR = _SE8["model_2027_gw"] + _SE8["no_named_site_mw"] / 1000.0
 _SE8_LOW = (EV28["grades"]["1"]["total_gw"] + EV28["grades"]["2"]["total_gw"] - _SE8["no_named_site_mw"] / 1000.0) / SL["breakeven_2028"]["base_gw"]
+_ER8 = EV28["grid_by_region"]["ERCOT"]         # ERCOT's verified Batch Zero base load dates ERCOT's 2028 grid hookups (load in the 2028 study year)
+_ER8_THR = _ER8["model_2027_gw"] + _ER8["no_named_site_mw"] / 1000.0
+_ER8_LOW = (EV28["grades"]["1"]["total_gw"] + EV28["grades"]["2"]["total_gw"] - _ER8["no_named_site_mw"] / 1000.0) / SL["breakeven_2028"]["base_gw"]
 LEDGER = J("catalog/out/bottleneck_ledger.json")["rows"]
 R = J("supply/rent/out/rent_balance.json")
 D = J("supply/dram/out/dram_balance.json")
@@ -1754,7 +1757,7 @@ def sec_solid():
 <ul>
 <li><b>2027:</b> weighted by how often each input sets the level, {pc(w27['B'])} of the call is grade B and {pc(w27['C'])} is grade C. No input is grade A or D.</li>
 <li><b>2028:</b> {pc(w28['D'])} of the call is grade D, because money sets the level and the 2028 budgets are an assumed path. The first guides come between 28 January and 4 February 2027.</li>
-<li><b>Power evidence:</b> documents with a date support {pc(EV27['grades']['1']['share'] + EV27['grades']['2']['share'])} of the power that the model switches on in 2027 and {pc(EV28['grades']['1']['share'] + EV28['grades']['2']['share'])} in 2028 {lb('F')}. In 2028 most of the rest is signed utility load with no year, and on-site plants with no permit record {lb('I')}.</li>
+<li><b>Power evidence:</b> documents with a date support {pc(EV27['grades']['1']['share'] + EV27['grades']['2']['share'])} of the power that the model switches on in 2027 and {pc(EV28['grades']['1']['share'] + EV28['grades']['2']['share'])} in 2028 {lb('F')}. In 2028 most of the rest ({pc((EV28['grades']['3']['onsite_gw'] + EV28['grades']['4']['onsite_gw']) / (EV28['grades']['3']['total_gw'] + EV28['grades']['4']['total_gw']))}) is on-site plants with no permit record, or with a permit but no tenant or date; signed utility load with no year is {hu(EV28['grades']['3']['grid_gw'], 1)} GW {lb('I')}.</li>
 </ul>
 <p class="note pre"><b>A</b> {E(gr['A'])} <b>B</b> {E(gr['B'])} <b>C</b> {E(gr['C'])} <b>D</b> {E(gr['D'])}</p>
 {t}
@@ -1789,6 +1792,9 @@ CATALYSTS = [
     ("14 Dec 2026", "Oracle results (reported)", "Capex guide kept at $90–95B; backlog down to $638B; customers and vendors pay for $110B of outlays", "No change for 2027. More of the chip risk moves to Oracle’s customers and vendors; the 10-Q gives the lease commitments"),
     ("15 and 22 Dec 2026", "PJM 2029/30 capacity auction closes; results", "A clear at the cap again", "Keeps the plant owners’ rent through mid-2030"),
     ("17 Dec 2026", "Micron results (reported); ERCOT report at the Texas PUC", "Micron: gross margin 87.0%; FQ2 guide $68B at about 87%; the HBM market about triples in 2027 to near $200B, with 2027 HBM prices and volumes set. Texas: we did not find the outcome yet; ERCOT asked the PUC to let nine Batch Zero data centers (about 5 GW of peak load) connect", "Micron is inside our range (our 2027 HBM revenue is about 3.4× 2026): no change. The Texas rules move 2027–2028 grid hookups by several GW"),
+    ("Dec 2026 to 1H 2027 (est.)", "ERCOT: the end of its pause, the final Batch Zero classes, then the Batch Zero study",
+     "The verified data-center base load in ERCOT’s 2028 study year (Advancing, Committed and net-metering loads): " + hu(_ER8["dated_by_end_2028_gw"][0], 1) + "–" + hu(_ER8["dated_by_end_2028_gw"][1], 1) + " GW after the December audit, against " + hu(_ER8_THR, 1) + " GW of ERCOT grid hookups in our model for 2027 and 2028",
+     "Below " + hu(_ER8_THR, 1) + " GW: ERCOT leaves grade 2 for 2028, and the dated share of 2028 power falls from " + pc(EV28["grades"]["1"]["share"] + EV28["grades"]["2"]["share"]) + " to about " + pc(_ER8_LOW) + ". A pause into the second half of 2027 moves Texas load from 2027 into 2028"),
     ("18 Dec 2026", "PJM review of utility load requests for its 2027 load forecast", "The large-load additions that PJM accepts for 2027, against the 9.7–10.5 GW that utilities filed and the 6.7 GW in our model", "Less than 6.7 GW: power is slower, and we cut the power-arrives worlds by 5 points"),
     ("21 Dec 2026", "Texas public meeting on the Abilene draft air permits; New Mexico decision on Jupiter (no date yet)", "A final permit or a refusal for the on-site plants at Abilene and Jupiter (0.5 GW and 0.8 GW of 2027 on-site nameplate)", "A refusal of either: power is slower, and we cut the power-arrives worlds by 5 points"),
     ("By 31 Dec 2026 (est.)", "Chevron’s investment decision on the Kilby plant for Microsoft (West Texas)", "A final decision, then a Texas air permit, for the 1.5 GW of on-site nameplate that our model switches on at Kilby in 2028", "No decision by early 2027: 2028 power is slower, and Kilby leaves grade 2 for 2028"),
