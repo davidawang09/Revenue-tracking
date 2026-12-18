@@ -4754,6 +4754,128 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### PJM's warning for summer 2027 and a Northern Virginia hold (WP42; 2026-12-18)
+
+Result [I]: PJM's operations chief warned on 16 December 2026 that controlled
+outages could start as early as summer 2027 in parts of Maryland, DC and
+Northern Virginia. A new case on the shock ladder holds all new Northern
+Virginia (Dominion-zone) data-center hookups from the start of 2027 to the end
+of 2028. It cuts 1.2 GW of 2027 facility power and 2.5 GW of 2028 facility
+power. Chips still bind in 63% of 2027 runs and 88% of 2028 runs (39% and 52%
+reconciled), against 71% and 92% (46% and 57%). It does not flip either year.
+No model input, grade, base number, rent figure or other case changes.
+
+Facts [F] (pages opened; plain downloads in `data/wp42_check/`, not in git):
+- PJM Inside Lines, 16 December 2026 (Mike Bryson, SVP Operations):
+  controlled customer outages could occur, most likely in parts of Maryland,
+  Washington DC and Northern Virginia, as early as summer 2027. About 400
+  generation projects (nearly 47 GW, mostly solar) have signed agreements to
+  connect but are not online. Critical transmission projects are three or
+  more years late because of site permits. DOE emergency orders let PJM direct
+  some large loads, data centers included, to their own backup generation,
+  but such orders are "neither desired, automatic nor guaranteed". PJM says it
+  needs a tool to curtail new large loads, or send them to backup power, with
+  certainty.
+- PJM Inside Lines, 17 December 2026 (Adam Keech, SVP Market Services): a
+  road map to redesign the capacity market, on a critical path in 2027: buy
+  capacity closer to need, seasonal auctions, longer commitments, better
+  valuation of resources, more choices for states and suppliers, stronger
+  performance incentives and consumer protections.
+- Utility Dive, 17 December 2026: PJM states filed a FERC complaint on PJM's
+  governance. They ask for their own filing rights under Section 205 and cite
+  BAAJA. A workshop on PJM's market reforms is set for 21 December.
+
+Facts [F, secondary] (search text): in July 2022 Dominion told data-center
+firms that power for some new sites in Eastern Loudoun would be late because
+of transmission limits. It lifted the pause in September 2022 and then
+connected new sites in steps, with reduced allocations expected through
+January 2026, until a 500 kV line in southern Loudoun is built. Bloomberg
+(29 August 2024, headline) reported waits of up to seven years for large
+data centers in Virginia.
+
+Method [E on F] (unit `shocks.units.nova_hold` in
+`supply/screen/inputs/screen_inputs.json`; `supply/screen/build_shocks.py`):
+- Dominion-zone growth in the utility filings: 2027 +0.94 GW of peak
+  (Dominion LSE 5,075 MW against our 2026 estimate of 4,505 MW; NOVEC 104
+  buildings against 88, at about 19.9 MW each; other DOM-zone load +20%), of
+  PJM's +4.5 GW (21%). 2028 +1.18 GW (Dominion 5,871 MW; NOVEC +16 buildings;
+  other +20%) of about +7 GW (17%).
+- On our P50 PJM increments (`supply/grid/inputs/grid_inputs.json`: 4.3 GW of
+  peak in 2027 and 5.8 GW in 2028): 0.90 GW held in 2027 and 0.98 GW more in
+  2028, so 1.88 GW of peak by the end of 2028.
+- Divided by PJM's peak-to-facility ratio (`u_peak`, P50 0.75): 1.20 GW of
+  facility power in 2027 and 2.51 GW in 2028. The cut comes off the grid line
+  of the gap model's draws in the 20 reconciliation worlds, with the
+  install-lag credit, as for the other cases. The other eleven cases do not
+  change.
+- An upper bound for a hold: the 2022 pause lasted about two months. If
+  Dominion's 2027 filing is on a billing basis, its 2027 growth is smaller
+  still.
+
+| Case | 2027 cut (GW) | 2027 power on, P50 (P10-P90) | 2027 P(chips bind): base; inside view; reconciled | 2028 cut (GW) | 2028 power on, P50 (P10-P90) | 2028 P(chips bind): base; inside view; reconciled |
+|---|---|---|---|---|---|---|
+| Base (no cut) | 0.0 | 28.8 (21.9-37.4) | 71%; 65%; 46% | 0.0 | 39.8 (29.6-52.4) | 92%; 90%; 57% |
+| PJM states hold 2028 hookups to 1-in-10 (WP35) | 0.0 | 28.8 (21.9-37.4) | 68%; 61%; 43% | 5.2 | 34.6 (25.5-45.7) | 81%; 77%; 44% |
+| Northern Virginia holds new hookups, 2027-2028 (WP42) | 1.2 | 27.6 (20.9-35.8) | 63%; 56%; 39% | 2.5 | 37.3 (27.6-49.2) | 88%; 85%; 52% |
+
+The hold uses 41% of the 2027 room (2.9 GW) and 21% of the 2028 room
+(11.9 GW) before chips stop binding in half of the base runs.
+
+Our read [I]:
+- Northern Virginia adds little new load in 2027 in the filings: most of
+  PJM's growth is in AEP's zone. So in Northern Virginia the 2027 risk is how
+  sites already connected run in an emergency (backup generators,
+  curtailment), not the GW switched on. That costs tokens and money, and the
+  gap model does not see it.
+- If PJM gets the firm tool it asks for, new hookups go on as curtailable
+  load. Sites with on-site or long-running backup power gain; so do the
+  on-site and backup makers (Bloom, GE Vernova, Cummins, Caterpillar).
+- The market road map and the governance complaint add no GW by 2028. They
+  bear on how new PJM capacity is paid for from 2029.
+
+Bear case [I]: (1) the outages come and PJM states hold hookups across PJM,
+not only in Northern Virginia. That is the WP35 PJM hold (5.2 GW in 2028;
+81% and 44% reconciled), and with WP12's ERCOT pause 61% (31% reconciled).
+(2) A firm curtail-or-backup tool comes with run-hour or permit limits that
+make new sites wait for their own firm power; then the hold spreads to other
+PJM zones in 2028.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+Changes:
+- `supply/screen/inputs/screen_inputs.json` (exact replace): unit
+  `nova_hold`, a ladder case, four `_sources` entries (`pjm_bryson`,
+  `pjm_keech`, `ud_pjm_governance`, `dominion_2022_pause`; 42 sources, was 38)
+  and the PJM screen row (2027 and 2028 verdicts, rent column).
+- `supply/screen/build_shocks.py`: the `nova_hold` unit (peak GW held divided
+  by `u_peak` P50), text. The screen build and the shocks ran again (about
+  90 s and 200 s): only the PJM screen row, the source count and the new case
+  changed.
+- `docgen/gen_summary_report.py`: the NoVA row in the shock table and the PJM
+  bullet; the report and its PDF (console errors 0).
+- `catalog/registry.json`: shock_ladder (title, record, source, feeds, gap).
+  Catalog: 46 assets in 235 files, problems 0. The rent build ran again; its
+  output is byte-identical. Audit unchanged.
+- Doc: main tab (rev 1029: fourth-risk bullet, two PJM bullets, a source
+  bullet, forty-seventh change log; the shock-ladder chart has the new row;
+  `docgen/check_call_table.py`: bad 0), supply tab (rev 747-752: PJM screen
+  row, shock-ladder script bullet), database tab (rev 150-154: two rows, the
+  shock_ladder gap and the update of 2026-12-18).
+
+How to run: `python3 -I supply/screen/build_screen.py`, then
+`python3 -I supply/screen/build_shocks.py` (about 3 minutes); then the catalog
+chain (catalog, rent, catalog, audit) and the summary report with its PDF. No
+gap-model run.
+
+Sources:
+[PJM Inside Lines: "We Are at a Reliability Crossroads" (16 December 2026)](https://insidelines.pjm.com/we-are-at-a-reliability-crossroads/) [F];
+[PJM Inside Lines: Adam Keech outlines a market reform road map (17 December 2026)](https://insidelines.pjm.com/pjms-adam-keech-outlines-market-reform-roadmap/) [F];
+[Utility Dive: states file a FERC complaint over PJM governance (17 December 2026)](https://www.utilitydive.com/news/states-file-ferc-complaint-over-pjm-governance-citing-permitting-reform-law/886137/) [F];
+[Data Center Dynamics: Dominion to resume connecting new Loudoun data centers](https://datacenterdynamics.com/en/news/dominion-to-resume-connecting-new-loudoun-data-centers-but-capacity-still-limited) [F, secondary];
+[Data Center Frontier: Dominion resumes new connections, Loudoun faces long power limits](https://www.datacenterfrontier.com/energy/article/11436951/dominion-resumes-new-connections-but-loudoun-faces-lengthy-power-constraints) [F, secondary];
+[Bloomberg: data centers face a seven-year wait for power hookups in Virginia (headline)](https://www.bloomberg.com/news/articles/2024-08-29/data-centers-face-seven-year-wait-for-power-hookups-in-virginia) [F, secondary].
+
 ### BIS remote-access rule, lasers and phones (WP41; 2026-12-18)
 
 Result [I]: the BIS rule of 19 November 2026 moves the 2027-2028 call only a
@@ -6257,8 +6379,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/gas/inputs/gas_inputs.json` | Hand-kept inputs of the gas check (2026-12-18): EIA STEO numbers, heat rates and load factors by technology, the gas share of marginal grid energy, outside 2030 views, the six regions with their pipeline status and the map of turbines projects to regions |
 | `supply/gas/out/gas_balance.json`, `supply/gas/out/gas_table.md` | Output of the gas check: Bcf/d by year (on-site, grid, total), the checks against EIA (share of dry-output growth, sales growth, power burn), the outside views, the regions and the Jupiter test; feeds the binding map's gas row |
 | `supply/screen/build_screen.py` | Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and eight screen rows (the seventh, NERC's large-load rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's large-load orders, in WP35). Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds) |
-| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 33 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34 and WP35 (the seven shock units, the ladder and the two stored Texas cases) |
-| `supply/screen/build_shocks.py` | Shock ladder (WP34): each named power shock (the Jupiter slip, generator cover at half of load and in full, SemiAnalysis's and Rystad's moratorium counts; a PJM state hold from WP35) and four combinations cut from the grid line of the gap model's draws in the 20 worlds, with the install-lag credit; adds the two stored Texas cases of WP12. Reads `screen.json`, the standby and gas balances, the gap model and the reconciliation; the base run must give the stored chances; feeds nothing back (about 3 minutes) |
+| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 42 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases) |
+| `supply/screen/build_shocks.py` | Shock ladder (WP34): each named power shock (the Jupiter slip, generator cover at half of load and in full, SemiAnalysis's and Rystad's moratorium counts; a PJM state hold from WP35; a Northern Virginia hold from WP42) and four combinations cut from the grid line of the gap model's draws in the 20 worlds, with the install-lag credit; adds the two stored Texas cases of WP12. Reads `screen.json`, the standby and gas balances, the gap model and the reconciliation; the base run must give the stored chances; feeds nothing back (about 3 minutes) |
 | `supply/screen/out/shocks.json`, `supply/screen/out/shocks_table.md` | Output of the shock ladder: the cut units, cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the Texas cases, the summary of which shocks flip each year and the NERC screen row |
 | `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md` | Output of the screen: cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the China calendar and the screen table |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |

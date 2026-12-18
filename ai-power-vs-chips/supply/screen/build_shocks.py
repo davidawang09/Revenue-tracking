@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WP34 shock ladder (2026-12-18; WP35 added the PJM case): which named power shocks, alone or together, use up the room that 2027 and 2028 have
+"""WP34 shock ladder (2026-12-18; WP35 added the PJM case; WP42 the Northern Virginia hold): which named power shocks, alone or together, use up the room that 2027 and 2028 have
 before chips stop being the limit.
 
 Each shock is a cut in GW of facility power switched on in a year. The units come from earlier outputs:
@@ -12,6 +12,8 @@ Each shock is a cut in GW of facility power switched on in a year. The units com
                   facility GW with supply/grid/inputs/grid_inputs.json pjm.u_peak (P50) (WP35)
   - ercot_pause:  sites/out/texas_freeze_2028.json, WP12's ERCOT pause to the end of 2028 as a cut in 2028 power (P50),
                   used only in the two-holds case (WP35)
+  - nova_hold:    supply/screen/inputs/screen_inputs.json, the Dominion zone's share of PJM's 2027-2028 data-center growth
+                  held (GW of peak), turned into facility GW with pjm.u_peak (P50) (WP42)
 The ladder and the combinations are in supply/screen/inputs/screen_inputs.json ("shocks"). Each case cuts its GW from the
 grid line of the gap model's own draws for its year (a grid multiplier, the method of sites/nerc_check.py and
 build_screen.py) in the 20 worlds of the reconciliation, and reports P50 power switched on (P10-P90), the chance that chips
@@ -46,7 +48,8 @@ UNIT = {"jupiter": {y: GS["jupiter_slip_test"][str(y)]["load_lost_gw"][1] for y 
         "standby_half": {y: SB["by_year"][str(y)]["ai_grid_gw_waiting_for_sets"]["grid_rules"]["mean"] for y in YEARS},
         "standby_full": {y: SB["by_year"][str(y)]["ai_grid_gw_waiting_for_sets"]["full_backup"]["p50"] for y in YEARS},
         "pjm_hold": {y: K["units"]["pjm_hold"]["peak_gw_not_served"][str(y)] / GI["pjm"]["u_peak"][1] for y in YEARS},
-        "ercot_pause": {2027: 0.0, 2028: TXC["base"]["total_on"][1] - TXC["ercot_pause_to_end_2028"]["total_on"][1]}}
+        "ercot_pause": {2027: 0.0, 2028: TXC["base"]["total_on"][1] - TXC["ercot_pause_to_end_2028"]["total_on"][1]},
+        "nova_hold": {y: K["units"]["nova_hold"]["peak_gw_held"][str(y)] / GI["pjm"]["u_peak"][1] for y in YEARS}}
 assert set(UNIT) == set(K["units"]), "units in the inputs and the script differ"
 assert abs(UNIT["jupiter"][2027] - SC["moratoria"]["unit_cuts_gw"]["jupiter"]["2027"]) < 0.006, "the Jupiter unit changed since WP33"
 grid_p50 = {y: G["base"][y - 2026]["grid"][1] for y in YEARS}
@@ -134,10 +137,10 @@ summary = {y: {"room_to_half_bar_gw": room[int(y)]["to_half_bar_gw"], "room_to_s
 summary["2028"]["texas_cases_that_flip_base"] = [t["id"] for t in texas if t["2028"]["base_p"] < 0.5]
 
 out = dict(
-    about="WP34 shock ladder (2026-12-18; the PJM state-hold cases added in WP35): named power shocks, alone and together, cut from the grid line of the gap model's draws "
+    about="WP34 shock ladder (2026-12-18; the PJM state-hold cases added in WP35, the Northern Virginia hold in WP42): named power shocks, alone and together, cut from the grid line of the gap model's draws "
           "(20 worlds), against the room to the 2027 and 2028 break-evens. It changes no model output.",
     basis="GW of facility power switched on in the year (US, P10/P50/P90), as the gap model v4.11. Units from WP32 (Jupiter slip; "
-          "standby sets), WP33 (moratoriums) and WP35 (PJM state hold: CRA's peak gap / PJM peak-to-facility ratio, P50); the combinations add units and so are upper bounds [E]. The Texas cases are WP12's, as stored.",
+          "standby sets), WP33 (moratoriums) WP35 (PJM state hold: CRA's peak gap / PJM peak-to-facility ratio, P50) and WP42 (Northern Virginia hold: Dominion-zone growth / the same ratio); the combinations add units and so are upper bounds [E]. The Texas cases are WP12's, as stored.",
     units_gw={u: {str(y): r(v[y], 2) for y in YEARS} for u, v in UNIT.items()}, unit_notes=K["units"],
     bars_gw={str(y): bar[y] for y in YEARS}, room_gw={str(y): room[y] for y in YEARS}, stored_chances=stored,
     cases=runs, texas_2028=texas, summary=summary,
@@ -148,7 +151,7 @@ json.dump(out, open(os.path.join(OUTD, "shocks.json"), "w", encoding="utf-8"), i
 
 def f(x, n=1): return f"{r(x, n):.{n}f}"
 def pc(x): return f"{r(100 * x, 0):.0f}%"
-L = ["# WP34 shock ladder: named power shocks against the 2027 and 2028 room (2026-12-18; PJM cases from WP35)", "",
+L = ["# WP34 shock ladder: named power shocks against the 2027 and 2028 room (2026-12-18; PJM cases from WP35; Northern Virginia hold from WP42)", "",
      f"Room before chips stop binding in half of the base runs: {room[2027]['to_half_bar_gw']} GW in 2027 and {room[2028]['to_half_bar_gw']} GW in 2028 "
      f"(to the simple break-even: {room[2027]['to_simple_bar_gw']} and {room[2028]['to_simple_bar_gw']} GW).", "",
      "| Shock | Label | 2027 cut, GW | 2027 power on, P50 (P10-P90) | 2027 P(chips bind): base; inside view; reconciled | 2028 cut, GW | 2028 power on, P50 (P10-P90) | 2028 P(chips bind): base; inside view; reconciled |",
@@ -163,7 +166,7 @@ for t in texas:
 n = out["nerc_row"]
 L += ["", "## Large-load reliability rules (screen row)", "", f"- 2027: {n['verdict_2027']}", f"- 2028: {n['verdict_2028']}", f"- Rent: {n['rent']}", ""]
 n = out["pjm_row"]
-L += ["## PJM's capacity shortfall and FERC's large-load orders (screen row, WP35)", "", f"- 2027: {n['verdict_2027']}", f"- 2028: {n['verdict_2028']}", f"- Rent: {n['rent']}", ""]
+L += ["## PJM's capacity shortfall and FERC's large-load orders (screen row, WP35; WP42)", "", f"- 2027: {n['verdict_2027']}", f"- 2028: {n['verdict_2028']}", f"- Rent: {n['rent']}", ""]
 open(os.path.join(OUTD, "shocks_table.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 print("\n".join(L[:14]))
 print(json.dumps(summary))

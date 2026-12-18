@@ -1,6 +1,6 @@
 {
- "about": "WP34 shock ladder (2026-12-18; the PJM state-hold cases added in WP35): named power shocks, alone and together, cut from the grid line of the gap model's draws (20 worlds), against the room to the 2027 and 2028 break-evens. It changes no model output.",
- "basis": "GW of facility power switched on in the year (US, P10/P50/P90), as the gap model v4.11. Units from WP32 (Jupiter slip; standby sets), WP33 (moratoriums) and WP35 (PJM state hold: CRA's peak gap / PJM peak-to-facility ratio, P50); the combinations add units and so are upper bounds [E]. The Texas cases are WP12's, as stored.",
+ "about": "WP34 shock ladder (2026-12-18; the PJM state-hold cases added in WP35, the Northern Virginia hold in WP42): named power shocks, alone and together, cut from the grid line of the gap model's draws (20 worlds), against the room to the 2027 and 2028 break-evens. It changes no model output.",
+ "basis": "GW of facility power switched on in the year (US, P10/P50/P90), as the gap model v4.11. Units from WP32 (Jupiter slip; standby sets), WP33 (moratoriums) WP35 (PJM state hold: CRA's peak gap / PJM peak-to-facility ratio, P50) and WP42 (Northern Virginia hold: Dominion-zone growth / the same ratio); the combinations add units and so are upper bounds [E]. The Texas cases are WP12's, as stored.",
  "units_gw": {
   "jupiter": {
    "2027": 0.68,
@@ -29,6 +29,10 @@
   "ercot_pause": {
    "2027": 0.0,
    "2028": 4.8
+  },
+  "nova_hold": {
+   "2027": 1.2,
+   "2028": 2.51
   }
  },
  "unit_notes": {
@@ -72,6 +76,16 @@
    "from": "sites/out/texas_freeze_2028.json: total_on P50 in 2028, base minus ercot_pause_to_end_2028",
    "label": "E",
    "_note": "WP35 (2026-12-18). Used only in the two-holds combination; WP12's stored case stays in the Texas rows of the ladder."
+  },
+  "nova_hold": {
+   "name": "Northern Virginia (Dominion zone) holds new data-center hookups from the start of 2027 to the end of 2028 (the Loudoun pause of 2022, made longer)",
+   "from": "peak_gw_held (the Dominion zone's share of the utility filings for 2027 and 2028, put on supply/grid/inputs/grid_inputs.json pjm.inc_2027 and inc_2028, P50) / pjm.u_peak (P50)",
+   "peak_gw_held": {
+    "2027": 0.9,
+    "2028": 1.88
+   },
+   "label": "E on F",
+   "_note": "WP42 (2026-12-18). PJM's operations chief (2026-12-16) warns of controlled outages from as early as summer 2027 in parts of Maryland, DC and Northern Virginia and asks for a firm tool to curtail new large loads or move them to backup (_sources.pjm_bryson); Dominion paused new Eastern Loudoun hookups in July 2022 (_sources.dominion_2022_pause). Dominion-zone growth in the filings: 2027 +0.94 GW (Dominion LSE 5,075 MW against our 2026 estimate of 4,505; NOVEC 104 buildings against 88, at about 19.9 MW each; other DOM-zone load +20%) of PJM's +4.5 GW (21%); 2028 +1.18 GW (Dominion 5,871 MW; NOVEC +16 buildings; other +20%) of about +7 GW (17%) [E on F]. On our P50 increments (4.3 and 5.8 GW of peak): 0.90 GW in 2027 and 0.98 GW more in 2028, so 1.88 GW held by the end of 2028. An upper bound for a hold: the 2022 pause lasted about two months; if Dominion's 2027 filing is on a billing basis, its 2027 growth is smaller still."
   }
  },
  "bars_gw": {
@@ -601,6 +615,50 @@
     "above_half_bar_gw": 1.8,
     "above_simple_bar_gw": 2.9
    }
+  },
+  {
+   "id": "nova_hold",
+   "name": "Northern Virginia holds new hookups, 2027-2028 (WP42)",
+   "label": "E",
+   "units": {
+    "2027": [
+     "nova_hold"
+    ],
+    "2028": [
+     "nova_hold"
+    ]
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 1.2,
+    "grid_mult": 0.9409,
+    "total_on": [
+     20.9,
+     27.6,
+     35.8
+    ],
+    "base_p": 0.626,
+    "inside_view": 0.5579,
+    "reconciled": 0.3892,
+    "share_of_room_to_half_bar": 0.41,
+    "above_half_bar_gw": 1.7,
+    "above_simple_bar_gw": 2.5
+   },
+   "2028": {
+    "cut_gw": 2.51,
+    "grid_mult": 0.9005,
+    "total_on": [
+     27.6,
+     37.3,
+     49.2
+    ],
+    "base_p": 0.883,
+    "inside_view": 0.8524,
+    "reconciled": 0.5155,
+    "share_of_room_to_half_bar": 0.21,
+    "above_half_bar_gw": 9.4,
+    "above_simple_bar_gw": 10.5
+   }
   }
  ],
  "texas_2028": [
@@ -683,9 +741,9 @@
   "id": "pjm_capacity_ferc",
   "link": "PJM's capacity shortfall and FERC's 2026 large-load orders (curtail-first service, flexible service, the six RTOs)",
   "side": "power",
-  "verdict_2027": "Not a limit on hookups: FERC rejected PJM's plan to curtail new large loads first (9 October 2026) and denied the market monitor's bid for authority to reject large loads, so utilities keep connecting them; PJM is about 6.8 GW short of its reliability requirement from June 2027, so the 2027 risk is emergency cuts and backup-generator runs, not fewer GW switched on",
-  "verdict_2028": "A policy risk: FERC left curtailment order to the states. If PJM states hold hookups to what PJM can serve at 1-in-10, CRA's smallest 2028 gap (3.9 GW of peak, about 5.2 GW of facility power) waits. The upside path is flexible service: SPP's conditional service (approved June 2026) and a voluntary non-firm service that FERC invited PJM to file",
-  "rent": "Owners of existing PJM plants (capacity prices at the cap) and builders of new PJM capacity: PJM's backstop procurement (from March 2027) charges new large loads unless they sign five-year deals for new capacity; on-site and backup power makers if states set curtail-first rules (Bloom, GE Vernova, Cummins, Caterpillar); sites already connected [I]",
+  "verdict_2027": "Not a limit on hookups: FERC rejected PJM's plan to curtail new large loads first (9 October 2026) and denied the market monitor's bid for authority to reject large loads, so utilities keep connecting them; PJM is about 6.8 GW short of its reliability requirement from June 2027, so the 2027 risk is emergency cuts and backup-generator runs, not fewer GW switched on. PJM's operations chief now warns of controlled outages from as early as summer 2027 in parts of Maryland, DC and Northern Virginia, and asks for a firm tool to curtail new large loads or move them to backup power (16 December 2026). Northern Virginia is about a fifth of PJM's 2027 data-center growth in our inputs, so even a hold there through 2028 cuts only about 1.2 GW of 2027 power (WP42)",
+  "verdict_2028": "A policy risk: FERC left curtailment order to the states. If PJM states hold hookups to what PJM can serve at 1-in-10, CRA's smallest 2028 gap (3.9 GW of peak, about 5.2 GW of facility power) waits. The upside path is flexible service: SPP's conditional service (approved June 2026) and a voluntary non-firm service that FERC invited PJM to file. PJM's market road map (17 December 2026) puts a capacity-market redesign on a 2027 critical path (seasonal auctions, buying closer to need, longer commitments), and PJM states filed a FERC complaint on PJM's governance the same week; neither adds GW by 2028",
+  "rent": "Owners of existing PJM plants (capacity prices at the cap) and builders of new PJM capacity: PJM's backstop procurement (from March 2027) charges new large loads unless they sign five-year deals for new capacity; on-site and backup power makers if states set curtail-first rules or PJM gets the firm curtail-or-backup tool it asks for (Bloom, GE Vernova, Cummins, Caterpillar); sites already connected [I]",
   "covered_by": "WS11 and WS19 (PJM grid line), WP34 (shock ladder)",
   "label": "[F] / [I]"
  }

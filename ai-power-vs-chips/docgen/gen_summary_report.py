@@ -1634,23 +1634,24 @@ def wp33_block():
 
 
 def wp34_block():
-    """Shock ladder: named power shocks alone and together against the 2027 and 2028 room (WP34; PJM cases, WP35)."""
+    """Shock ladder: named power shocks alone and together against the 2027 and 2028 room (WP34; PJM cases, WP35; Northern Virginia hold, WP42)."""
     cs = {c["id"]: c for c in SK["cases"]}
     b, ju, sh, ry, sa, b27, sf, b28 = (cs[k] for k in ("base", "jupiter", "standby_half", "rystad", "sa",
                                                      "bear_2027", "standby_full", "bear_2028"))
-    pj, pjl, h28 = (cs[k] for k in ("pjm_hold", "pjm_hold_likely", "holds_2028"))
+    pj, pjl, h28, nv = (cs[k] for k in ("pjm_hold", "pjm_hold_likely", "holds_2028", "nova_hold"))
     room, bars = SK["room_gw"], SK["bars_gw"]
     short = {"base": "Base (no cut)", "jupiter": "Jupiter slips a year", "standby_half": "Generator cover at half of load",
              "sa": "SemiAnalysis moratorium count", "rystad": "Rystad: moratoriums into 2028",
              "bear_2027": "SemiAnalysis + Jupiter + half cover", "bear_2028": "Rystad + Jupiter + half cover",
              "standby_full": "Full generator cover (tail)", "pjm_hold": "PJM states hold 2028 hookups",
-             "pjm_hold_likely": "PJM hold + Jupiter + half cover", "holds_2028": "PJM hold + ERCOT pause (2028)"}
+             "pjm_hold_likely": "PJM hold + Jupiter + half cover", "holds_2028": "PJM hold + ERCOT pause (2028)",
+             "nova_hold": "Northern Virginia holds hookups, 2027-2028"}
 
     def yr(c, y):
         d = c[y]
         return [hu(d["cut_gw"], 1), hu(d["total_on"][1], 1), f"{pc(d['base_p'])} ({pc(d['reconciled'])})"]
 
-    rows = [[E(short[c["id"]])] + yr(c, "2027") + yr(c, "2028") for c in (b, ju, sh, sa, ry, pj, b27, b28, pjl, h28, sf)]
+    rows = [[E(short[c["id"]])] + yr(c, "2027") + yr(c, "2028") for c in (b, ju, sh, sa, ry, pj, nv, b27, b28, pjl, h28, sf)]
     t = keep(table(["Shock", "2027 cut, GW", "2027 power on, GW", "2027 chips bind", "2028 cut, GW",
                     "2028 power on, GW", "2028 chips bind"], rows, num=(1, 2, 3, 4, 5, 6)))
     tx = {c["id"]: c for c in SK["texas_2028"]}["no_new_texas_power_pro_rata"]["2028"]
@@ -1663,10 +1664,10 @@ def wp34_block():
 <li><b>One shock at a time.</b> SemiAnalysis{RSQ}s count ({hu(sa['2027']['cut_gw'], 1)} GW) and generator cover at half of load ({hu(sh['2027']['cut_gw'], 1)} GW) take 2027 to a coin flip ({pc(sa['2027']['base_p'])} and {pc(sh['2027']['base_p'])}; base {pc(b['2027']['base_p'])}). Rystad{RSQ}s freeze flips 2027 alone ({pc(ry['2027']['base_p'])}), because it also cuts the power switched on early in 2028 that takes late-2027 chips {lb('E')}.</li>
 <li><b>Shocks together.</b> SemiAnalysis{RSQ}s count, the Jupiter slip and half cover cut {hu(b27['2027']['cut_gw'], 1)} GW: 2027 power is {hu(b27['2027']['total_on'][1], 1)} GW, under the {hu(bars['2027']['simple'], 1)} GW break-even, and chips bind in {pc(b27['2027']['base_p'])} of runs ({pc(b27['2027']['reconciled'])} reconciled). Rystad{RSQ}s freeze with the Jupiter slip and half cover takes 2028 to {pc(b28['2028']['base_p'])} ({pc(b28['2028']['reconciled'])}) {lb('E')}. The cuts are added, so the combinations are upper bounds.</li>
 <li><b>2028.</b> No single shock flips 2028 in the base runs; Texas with no new power in 2028 (WP12) gives {pc(tx['base_p'])}. Full generator cover ({hu(sf['2027']['cut_gw'], 1)} GW in 2027, {hu(sf['2028']['cut_gw'], 1)} GW in 2028) is the tail and the largest single lever {lb('I')}.</li>
-<li><b>PJM{RSQ}s shortfall and FERC{RSQ}s orders.</b> FERC rejected PJM{RSQ}s plan to curtail new large loads first (9 October 2026) and left the curtailment order to the states, so PJM hookups go on; PJM is more than 6.8 GW short from June 2027, and the 2027 risk is emergency cuts at sites already on {lb('F')}. If PJM states hold 2028 hookups to 1-in-10 (CRA{RSQ}s smallest gap, {hu(pj['2028']['cut_gw'], 1)} GW), chips still bind in {pc(pj['2028']['base_p'])} of 2028 runs ({pc(pj['2028']['reconciled'])} reconciled); with WP12{RSQ}s ERCOT pause, {pc(h28['2028']['base_p'])} ({pc(h28['2028']['reconciled'])}) {lb('E')}.</li>
+<li><b>PJM{RSQ}s shortfall and FERC{RSQ}s orders.</b> FERC rejected PJM{RSQ}s plan to curtail new large loads first (9 October 2026) and left the curtailment order to the states, so PJM hookups go on; PJM is more than 6.8 GW short from June 2027, and the 2027 risk is emergency cuts at sites already on {lb('F')}. If PJM states hold 2028 hookups to 1-in-10 (CRA{RSQ}s smallest gap, {hu(pj['2028']['cut_gw'], 1)} GW), chips still bind in {pc(pj['2028']['base_p'])} of 2028 runs ({pc(pj['2028']['reconciled'])} reconciled); with WP12{RSQ}s ERCOT pause, {pc(h28['2028']['base_p'])} ({pc(h28['2028']['reconciled'])}) {lb('E')}. PJM{RSQ}s operations chief now warns of controlled outages from as early as summer 2027 in parts of Maryland, DC and Northern Virginia (16 December 2026) {lb('F')}. Northern Virginia is about a fifth of PJM{RSQ}s 2027 data-center growth in our inputs, so a hold on new hookups there through 2028 ({hu(nv['2027']['cut_gw'], 1)} GW in 2027, {hu(nv['2028']['cut_gw'], 1)} GW in 2028) leaves chips binding in {pc(nv['2027']['base_p'])} of 2027 runs and {pc(nv['2028']['base_p'])} of 2028 runs ({pc(nv['2027']['reconciled'])} and {pc(nv['2028']['reconciled'])} reconciled) {lb('E')}.</li>
 <li><b>NERC{RSQ}s large-load rules.</b> NERC{RSQ}s first standards for computational loads of 50 MW or more (studies, data and protection) go to FERC by 31 December 2026 {lb('F')}. Not a 2027 limit; a study-time and cost risk for 2028 hookups still in the queue {lb('I')}.</li>
 </ul>
-<p class="note">Source: <code>supply/screen/build_shocks.py</code> (eleven cases on the gap model{RSQ}s draws in the 20 worlds of the reconciliation, with the install-lag credit; the two Texas cases from WP12) on the WP32 and WP33 outputs, CRA{RSQ}s 2028 gap for PJM, FERC{RSQ}s order in ER26-3515 and NERC{RSQ}s Large Loads Action Plan. In the doc: the main tab{RSQ}s fourth risk and its chart.</p>"""
+<p class="note">Source: <code>supply/screen/build_shocks.py</code> (twelve cases on the gap model{RSQ}s draws in the 20 worlds of the reconciliation, with the install-lag credit; the two Texas cases from WP12) on the WP32 and WP33 outputs, CRA{RSQ}s 2028 gap for PJM, the Dominion-zone utility filings (the Northern Virginia hold), FERC{RSQ}s order in ER26-3515 and NERC{RSQ}s Large Loads Action Plan. In the doc: the main tab{RSQ}s fourth risk and its chart.</p>"""
 
 
 def sec_links():

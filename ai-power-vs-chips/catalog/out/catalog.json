@@ -1021,7 +1021,7 @@
    "record_counts": {
     "supply/optics/inputs/optics_inputs.json::products": 19
    },
-   "last_commit": "2026-12-12",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -1431,7 +1431,7 @@
     "supply/us_share/out/us_share_balance.json::ws22_2029_2030.ledger.by_region_p50_gw": 12,
     "supply/us_share/out/bis_check.json::cases": 3
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-18",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -2516,7 +2516,7 @@
     },
     {
      "path": "supply/screen/inputs/screen_inputs.json",
-     "what": "Hand-kept inputs of the screen (2026-12-18): 33 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34 and WP35 (the seven shock units, the ladder and the two stored Texas cases)"
+     "what": "Hand-kept inputs of the screen (2026-12-18): 42 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases)"
     },
     {
      "path": "supply/screen/out/screen.json",
@@ -2528,12 +2528,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 71634,
+   "bytes": 78054,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
     "supply/screen/out/screen.json::screen": 9,
-    "supply/screen/inputs/screen_inputs.json::_sources": 38
+    "supply/screen/inputs/screen_inputs.json::_sources": 42
    },
    "last_commit": "2026-12-18",
    "access_check": null
@@ -2541,10 +2541,10 @@
   {
    "id": "shock_ladder",
    "ws": "WP34",
-   "title": "Shock ladder, 2027-2028: named power shocks (the Jupiter slip, the moratorium counts, generator cover, a PJM state hold) alone and together, cut from the gap model's draws, against the room to the break-evens; NERC's large-load rules screened",
+   "title": "Shock ladder, 2027-2028: named power shocks (the Jupiter slip, the moratorium counts, generator cover, a PJM state hold, a Northern Virginia hold) alone and together, cut from the gap model's draws, against the room to the break-evens; NERC's large-load rules screened",
    "side": "power",
    "link": "power shocks (stress test)",
-   "record": "shock x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled, share of the room); 11 cases on the draws (base included; the three PJM cases added in WP35) and 2 stored Texas cases; 20 worlds of the reconciliation",
+   "record": "shock x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled, share of the room); 12 cases on the draws (base included; the three PJM cases added in WP35, the Northern Virginia hold in WP42) and 2 stored Texas cases; 20 worlds of the reconciliation",
    "count": [
     "supply/screen/out/shocks.json::cases",
     "supply/screen/out/shocks.json::texas_2028"
@@ -2554,18 +2554,18 @@
     "supply/screen/out/shocks.json",
     "supply/screen/out/shocks_table.md"
    ],
-   "source": "WP32 standby and gas outputs, WP33 moratorium units, WP12 Texas-freeze cases and CRA's 2028 gap for PJM (WP35); NERC's Large Loads Action Plan update for Q3 2026 and its Large Loads FAQ (plain downloads); APPA, Utility Dive and POWER magazine on the computational-load rules; gap model v4.11 and the reconciliation",
+   "source": "WP32 standby and gas outputs, WP33 moratorium units, WP12 Texas-freeze cases, CRA's 2028 gap for PJM (WP35) and the Dominion-zone utility filings with PJM's warning of 16 December 2026 (WP42); NERC's Large Loads Action Plan update for Q3 2026 and its Large Loads FAQ (plain downloads); APPA, Utility Dive and POWER magazine on the computational-load rules; gap model v4.11 and the reconciliation",
    "source_type": "model output, regulator documents, press",
    "host": "www.nerc.com and www.utilitydive.com (plain downloads); search snippets",
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F / E / I",
-   "feeds": "the main tab's risk list (fourth risk), the shock-ladder chart, the signposts and the thirty-ninth and fortieth change-log entries; the supply tab's screen table; the summary report",
-   "gap": "Each shock is a fixed cut at its P50 or mean (the generator shortfall is random in WP32 and its mean here). The combinations add their cuts and overlap, so they are upper bounds. NERC's rules are not sized in GW. The PJM hold uses CRA's smallest 2028 gap (the abundant-power case) and a 0.75 peak-to-facility ratio; no PJM state has such a rule yet. The ladder reads the model and feeds nothing back.",
+   "feeds": "the main tab's risk list (fourth risk), the shock-ladder chart, the signposts and the thirty-ninth, fortieth and forty-seventh change-log entries; the supply tab's screen table; the summary report",
+   "gap": "Each shock is a fixed cut at its P50 or mean (the generator shortfall is random in WP32 and its mean here). The combinations add their cuts and overlap, so they are upper bounds. NERC's rules are not sized in GW. The PJM hold uses CRA's smallest 2028 gap (the abundant-power case) and a 0.75 peak-to-facility ratio; no PJM state has such a rule yet. The Northern Virginia hold scales the Dominion zone's share of the utility filings to our PJM increments; it is an upper bound (the 2022 Loudoun pause lasted about two months). The ladder reads the model and feeds nothing back.",
    "files": [
     {
      "path": "supply/screen/build_shocks.py",
-     "what": "Shock ladder (WP34): each named power shock (the Jupiter slip, generator cover at half of load and in full, SemiAnalysis's and Rystad's moratorium counts; a PJM state hold from WP35) and four combinations cut from the grid line of the gap model's draws in the 20 worlds, with the install-lag credit; adds the two stored Texas cases of WP12. Reads `screen.json`, the standby and gas balances, the gap model and the reconciliation; the base run must give the stored chances; feeds nothing back (about 3 minutes)"
+     "what": "Shock ladder (WP34): each named power shock (the Jupiter slip, generator cover at half of load and in full, SemiAnalysis's and Rystad's moratorium counts; a PJM state hold from WP35; a Northern Virginia hold from WP42) and four combinations cut from the grid line of the gap model's draws in the 20 worlds, with the install-lag credit; adds the two stored Texas cases of WP12. Reads `screen.json`, the standby and gas balances, the gap model and the reconciliation; the base run must give the stored chances; feeds nothing back (about 3 minutes)"
     },
     {
      "path": "supply/screen/out/shocks.json",
@@ -2577,9 +2577,9 @@
     }
    ],
    "n_files": 3,
-   "bytes": 33165,
+   "bytes": 37685,
    "record_counts": {
-    "supply/screen/out/shocks.json::cases": 11,
+    "supply/screen/out/shocks.json::cases": 12,
     "supply/screen/out/shocks.json::texas_2028": 2
    },
    "last_commit": "2026-12-18",
