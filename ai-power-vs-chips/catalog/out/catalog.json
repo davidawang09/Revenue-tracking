@@ -2412,11 +2412,11 @@
    "files": [
     {
      "path": "chain/build_chain.py",
-     "what": "The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold. Reads the workstream outputs and the gap model and feeds nothing back"
+     "what": "The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold; WP56 adds a check of how much of the 2026 count is measured, and of our fill against the vendors' guides. Reads the workstream outputs and the gap model and feeds nothing back"
     },
     {
      "path": "chain/inputs/chain_inputs.json",
-     "what": "Hand-kept inputs of the chain (2026-12-18): 24 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52; Tom's Hardware on Huawei's HBM limit added in WP53; Epoch AI's inference capacity and compute additions of chips sold added in WP55); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks"
+     "what": "Hand-kept inputs of the chain (2026-12-18): 26 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52; Tom's Hardware on Huawei's HBM limit added in WP53; Epoch AI's inference capacity and compute additions of chips sold added in WP55; Epoch AI's chip-sales data and the vendors' fourth-quarter guides added in WP56); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street, and the fourth-quarter guide check of WP56); tokens per MW by chip class, the use factors and the demand checks"
     },
     {
      "path": "chain/out/chain.json",

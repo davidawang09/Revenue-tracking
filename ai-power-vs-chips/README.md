@@ -4804,6 +4804,8 @@ Changes:
   sources (26 in all).
 - `catalog/registry.json` (chain_wafers_to_tokens). Catalog, rent and audit
   as before.
+- `docgen/gen_summary_report.py` and the report with its PDF: one sentence in
+  the "Holds." bullet.
 - Doc: main tab (sixtieth change log; a measured-share paragraph in step 3),
   database tab (the chain row, 26 sources, and the update of 2026-12-18).
 
