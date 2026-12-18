@@ -989,7 +989,7 @@
   "usable_power_gw": 32.1
  },
  "evidence_2028": {
-  "about": "Grades of evidence for the model's 2028 power switched on. GW of facility power. Classes set by hand [E]. A document with no year counts only for the part that is left after the model's 2027 number in its region.",
+  "about": "Grades of evidence for the model's 2028 power switched on. GW of facility power. Classes set by hand [E]. A document with no year, or with load by the end of 2028 (not by year), counts only for the part that is left after the model's 2027 number in its region.",
   "grades": {
    "1": {
     "grid_gw": 6.227,
@@ -998,16 +998,16 @@
     "share": 0.167
    },
    "2": {
-    "grid_gw": 5.651,
+    "grid_gw": 9.151,
     "onsite_gw": 1.355,
-    "total_gw": 7.006,
-    "share": 0.176
+    "total_gw": 10.506,
+    "share": 0.264
    },
    "3": {
-    "grid_gw": 12.112,
+    "grid_gw": 8.612,
     "onsite_gw": 5.293,
-    "total_gw": 17.405,
-    "share": 0.4373
+    "total_gw": 13.905,
+    "share": 0.3494
    },
    "4": {
     "grid_gw": 1.21,
@@ -1029,6 +1029,8 @@
     "no_named_site_mw": 5651,
     "grade_of_the_part_with_no_named_site": 2,
     "above_the_documents_mw": 0,
+    "grade_3_after_the_dated_document_mw": null,
+    "dated_by_end_2028_gw": null,
     "document_gw": [
      10.9,
      10.9
@@ -1052,6 +1054,8 @@
     "no_named_site_mw": 4738,
     "grade_of_the_part_with_no_named_site": 3,
     "above_the_documents_mw": 0,
+    "grade_3_after_the_dated_document_mw": null,
+    "dated_by_end_2028_gw": null,
     "document_gw": [
      5.0,
      5.9
@@ -1075,13 +1079,15 @@
     "no_named_site_mw": 0,
     "grade_of_the_part_with_no_named_site": null,
     "above_the_documents_mw": 0,
+    "grade_3_after_the_dated_document_mw": null,
+    "dated_by_end_2028_gw": null,
     "document_gw": null,
     "model_2027_gw": null,
     "model_share_of_document": null,
     "note": "Named sites with a 2028 date (4.9 GW) are more than the model's 4.0 GW."
    },
    "SERC": {
-    "kind": "undated",
+    "kind": "dated",
     "model_gw": [
      2.0,
      3.5,
@@ -1090,18 +1096,23 @@
     "named_mw": 0,
     "named_counted_mw": 0,
     "no_named_site_mw": 3500,
-    "grade_of_the_part_with_no_named_site": 3,
+    "grade_of_the_part_with_no_named_site": 2,
     "above_the_documents_mw": 0,
+    "grade_3_after_the_dated_document_mw": 0,
+    "dated_by_end_2028_gw": [
+     7.8,
+     7.8
+    ],
     "document_gw": [
-     12.8,
-     12.8
+     5.0,
+     5.0
     ],
     "model_2027_gw": 2.8,
     "model_share_of_document": [
-     0.273,
-     0.273
+     0.7,
+     0.7
     ],
-    "note": "Georgia Power (16.1 GW committed, 10.6 GW broke ground) and Duke Energy (7.8 GW of signed service agreements) give no load by year."
+    "note": "Georgia Power's quarterly large-load report of 2026-05-15 expects its committed customers to draw 7,800 MW by the winter of 2028/29; projects that broke ground are 6,800 MW of it. The bridge takes 7.8 GW as capacity, with no increase for peak use, and takes out the model's whole SERC number for 2027 (2.8 GW). This leaves 5.0 GW, more than the model's 3.5 GW for 2028. The cover holds unless these customers drew more than 1.5 GW before 2027 (4.1 GW with the model's conversion of load to capacity). Duke Energy (7.8 GW of signed agreements; customers start to take energy in the second half of 2027) and TVA give no load by year."
    },
    "WECC": {
     "kind": "undated",
@@ -1115,6 +1126,8 @@
     "no_named_site_mw": 2674,
     "grade_of_the_part_with_no_named_site": 3,
     "above_the_documents_mw": 0,
+    "grade_3_after_the_dated_document_mw": null,
+    "dated_by_end_2028_gw": null,
     "document_gw": [
      2.7,
      2.7
@@ -1124,7 +1137,7 @@
      1.037,
      1.037
     ],
-    "note": "APS (about 4.0 GW of committed data-center load) and NV Energy (about 6 GW of Rule 9 agreements) give no load by year."
+    "note": "APS's 2025 rate case dates 3,296 MW of data-center load to 2028: 1,215 MW that existed and 2,081 MW that is new. The new part is less than the model's 2.2 GW for WECC in 2027, thus it gives no 2028 date to the model's 2028 number. APS's other committed load (about 4.0 GW of data centers), NV Energy (about 6 GW of Rule 9 agreements) and SRP give no load by year."
    },
    "SPP": {
     "kind": "undated",
@@ -1138,6 +1151,8 @@
     "no_named_site_mw": 1610,
     "grade_of_the_part_with_no_named_site": 3,
     "above_the_documents_mw": 410,
+    "grade_3_after_the_dated_document_mw": null,
+    "dated_by_end_2028_gw": null,
     "document_gw": [
      1.2,
      1.2
@@ -1147,7 +1162,7 @@
      1.5,
      1.5
     ],
-    "note": "Evergy (about 2.6 GW of signed agreements) gives no load by year, and its own ramp is about 0.5 GW a year."
+    "note": "Evergy (about 2.6 GW of signed agreements) gives no load by year, and its own ramp is about 0.5 GW a year. OG&E (contracts with Google; load and ramp as in its 2026 resource plan), PSO, OPPD and Xcel's SPS give no load by year (checks of 2026-12-18)."
    },
    "NY/NE": {
     "kind": "named",
@@ -1161,6 +1176,8 @@
     "no_named_site_mw": 300,
     "grade_of_the_part_with_no_named_site": 4,
     "above_the_documents_mw": 0,
+    "grade_3_after_the_dated_document_mw": null,
+    "dated_by_end_2028_gw": null,
     "document_gw": null,
     "model_2027_gw": null,
     "model_share_of_document": null,
@@ -1400,24 +1417,24 @@
   "breakeven": {
    "simple": {
     "power_switched_on_gw": 26.78,
-    "from_grades_3_and_4_gw": 13.13,
-    "share_of_grades_3_and_4": 0.502,
+    "from_grades_3_and_4_gw": 9.63,
+    "share_of_grades_3_and_4": 0.4253,
     "slip_that_makes_power_the_limit_gw": 13.02,
-    "slip_share_of_grades_3_and_4": 0.498
+    "slip_share_of_grades_3_and_4": 0.5747
    },
    "path_scaled": {
     "power_switched_on_gw": 27.9,
-    "from_grades_3_and_4_gw": 14.25,
-    "share_of_grades_3_and_4": 0.545,
+    "from_grades_3_and_4_gw": 10.75,
+    "share_of_grades_3_and_4": 0.4746,
     "slip_that_makes_power_the_limit_gw": 11.9,
-    "slip_share_of_grades_3_and_4": 0.455
+    "slip_share_of_grades_3_and_4": 0.5254
    },
    "chips_at_capacity": {
     "power_switched_on_gw": 36.1,
-    "from_grades_3_and_4_gw": 22.45,
-    "share_of_grades_3_and_4": 0.858,
+    "from_grades_3_and_4_gw": 18.95,
+    "share_of_grades_3_and_4": 0.8366,
     "slip_that_makes_power_the_limit_gw": 3.7,
-    "slip_share_of_grades_3_and_4": 0.142
+    "slip_share_of_grades_3_and_4": 0.1634
    },
    "basis": "simple: the base case with power switched on changed in 2028 alone. path_scaled and chips_at_capacity: recon/out/recon.json, breakeven_power (the whole power path scaled; chips from our model, or chips at the capacity of the supply chain)."
   },

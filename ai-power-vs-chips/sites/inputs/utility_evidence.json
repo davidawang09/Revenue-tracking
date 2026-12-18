@@ -1,5 +1,5 @@
 {
- "_about": "Utility and grid-operator documents on data-center load that connects in 2027, by region. Collected by hand on 2026-12-14 for sites/site_ledger.py. 'dated' = the document gives firm load with a 2027 date. 'undated' = the document gives signed or under-construction load with no year. Labels as in onsite_permits.json.",
+ "_about": "Utility and grid-operator documents on data-center load that connects in 2027 and 2028, by region. Collected by hand on 2026-12-14 for sites/site_ledger.py (2028 fields added on 2026-12-18). 'kind' is for 2027 and 'kind_2028' for 2028. 'dated' = the document gives firm load with a date in that year; outside PJM, a 2028 date comes from 'dated_by_end_2028_gw' (load by the end of 2028, counted after the model's 2027 number). 'undated' = the document gives signed or under-construction load with no year. Labels as in onsite_permits.json.",
  "as_of": "2026-12-18",
  "regions": {
   "PJM": {
@@ -195,13 +195,18 @@
   },
   "SERC": {
    "kind": "undated",
-   "kind_2028": "undated",
-   "note_2028": "Georgia Power (16.1 GW committed, 10.6 GW broke ground) and Duke Energy (7.8 GW of signed service agreements) give no load by year.",
+   "kind_2028": "dated",
+   "note_2028": "Georgia Power's quarterly large-load report of 2026-05-15 expects its committed customers to draw 7,800 MW by the winter of 2028/29; projects that broke ground are 6,800 MW of it. The bridge takes 7.8 GW as capacity, with no increase for peak use, and takes out the model's whole SERC number for 2027 (2.8 GW). This leaves 5.0 GW, more than the model's 3.5 GW for 2028. The cover holds unless these customers drew more than 1.5 GW before 2027 (4.1 GW with the model's conversion of load to capacity). Duke Energy (7.8 GW of signed agreements; customers start to take energy in the second half of 2027) and TVA give no load by year.",
+   "dated_by_end_2028_gw": [
+    7.8,
+    7.8
+   ],
+   "dated_2028_basis": "Load that Georgia Power's committed large-load customers are expected to draw by the winter of 2028/29 (report for the first quarter of 2026, filed 2026-05-15; the same 7,800 MW in the report for the third quarter of 2025). Taken as capacity with no increase for peak use [E]; the model's conversion (load divided by 0.75) would add 2.6 GW. The winter of 2028/29 starts in December 2028: load that starts in January or February 2029 counts for the winter but not for calendar 2028, the same half-year overlap as in the PJM conversion.",
    "basis": "contract capacity, MW",
    "document": "Georgia Power filings with the Georgia PSC (third quarter of 2026); Duke Energy third-quarter 2026 results",
    "undated_gw": 15.6,
    "text": "Georgia Power has 16.1 GW of committed large load, and construction started on 10.6 GW of it. Duke Energy has 7.8 GW of signed service agreements, and approximately two-thirds were under construction earlier in 2026. The documents give no load by year. The model has 2.8 GW for 2027.",
-   "caveat": "The sum (approximately 15.6 GW under construction) ramps over 2027 to 2030 and later. The 2027 number is the analyst's estimate of the pace. No TVA document was found.",
+   "caveat": "The sum (approximately 15.6 GW under construction) ramps over 2027 to 2030 and later. The 2027 number is the analyst's estimate of the pace. TVA gives no load by year (check of 2026-12-18).",
    "facts": [
     {
      "text": "Georgia Power: 16.1 GW committed, 10.6 GW with construction started, 32 projects.",
@@ -210,9 +215,33 @@
      "label": "F2"
     },
     {
+     "text": "Georgia Power, report for the first quarter of 2026 (filed 2026-05-15): the committed customers (12,400 MW of contracts, 31 customers at 2026-03-31) are expected to draw 7,800 MW by the winter of 2028/29, and projects that broke ground are 6,800 MW of it. Read from search results, because the Georgia PSC site refuses this repository's requests.",
+     "value_mw": 7800,
+     "url": "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/226607/107887",
+     "label": "F2"
+    },
+    {
+     "text": "Georgia Power, report for the third quarter of 2025: 7,800 MW of commitments for the winter of 2028/29, of which projects that broke ground are 6,175 MW (18 of 28 projects).",
+     "value_mw": 7800,
+     "url": "https://www.utilitydive.com/news/georgia-power-large-load-data-centers/806300/",
+     "label": "F2"
+    },
+    {
      "text": "Duke Energy: 7.8 GW of signed service agreements; pipeline 15.4 GW.",
      "value_mw": 7800,
      "url": "https://www.utilitydive.com/news/historic-election-night-wont-change-growth-focus-at-duke-energy-executi/873965/",
+     "label": "F2"
+    },
+    {
+     "text": "Duke Energy, third quarter of 2026: 5.2 GW of the signed load is under construction. Customers start to take energy in the second half of 2027 and into 2028, and reach their full contract load in the early 2030s. The agreements have minimum-take terms. No load by year. Duke's agreements also include Indiana (MISO) and Florida.",
+     "value_mw": 5200,
+     "url": "https://finance.biggo.com/news/US_DUK_2026-11-05",
+     "label": "F2"
+    },
+    {
+     "text": "TVA: no load by year. The draft 2026 resource plan says that load already grows faster than its reference case, near its higher-growth case, mainly because of data centers.",
+     "value_mw": null,
+     "url": "https://www.utilitydive.com/news/tva-proposes-7-to-26-gw-natural-gas-2026-irp/823520/",
      "label": "F2"
     }
    ]
@@ -220,7 +249,7 @@
   "WECC": {
    "kind": "undated",
    "kind_2028": "undated",
-   "note_2028": "APS (about 4.0 GW of committed data-center load) and NV Energy (about 6 GW of Rule 9 agreements) give no load by year.",
+   "note_2028": "APS's 2025 rate case dates 3,296 MW of data-center load to 2028: 1,215 MW that existed and 2,081 MW that is new. The new part is less than the model's 2.2 GW for WECC in 2027, thus it gives no 2028 date to the model's 2028 number. APS's other committed load (about 4.0 GW of data centers), NV Energy (about 6 GW of Rule 9 agreements) and SRP give no load by year.",
    "basis": "contract capacity, MW",
    "document": "Pinnacle West (APS) third-quarter 2026 results",
    "undated_gw": 4.9,
@@ -232,23 +261,41 @@
      "value_mw": 4900,
      "url": "https://www.morningstar.com/news/business-wire/20261103245994/pinnacle-west-reports-2026-third-quarter-financial-results",
      "label": "F2"
+    },
+    {
+     "text": "APS, 2025 rate case: 3,296 MW of data-center load committed by 2028, of which 1,215 MW existed and 2,081 MW is new; nearly 17,000 MW more is in negotiation. Read from search results.",
+     "value_mw": 2081,
+     "url": "http://azcapitoltimes.com/news/2026/12/13/arizona-voted-for-utility-accountability-now-leaders-have-to-deliver-it/",
+     "label": "F2"
+    },
+    {
+     "text": "SRP: 59 large-customer accounts drew 1,275 MW (non-coincident) in January 2026, and a 300 MW data center can start in 2027. No load by year for the pipeline.",
+     "value_mw": 300,
+     "url": "https://www.srpnet.com/assets/srpnet/pdf/about/governance-leadership/district-meetings/20260113_WSS_packet.pdf",
+     "label": "F2"
     }
    ]
   },
   "SPP": {
    "kind": "undated",
    "kind_2028": "undated",
-   "note_2028": "Evergy (about 2.6 GW of signed agreements) gives no load by year, and its own ramp is about 0.5 GW a year.",
+   "note_2028": "Evergy (about 2.6 GW of signed agreements) gives no load by year, and its own ramp is about 0.5 GW a year. OG&E (contracts with Google; load and ramp as in its 2026 resource plan), PSO, OPPD and Xcel's SPS give no load by year (checks of 2026-12-18).",
    "basis": "contract capacity, MW",
    "document": "Evergy disclosures in 2026 (in this repository's grid inputs)",
    "undated_gw": 2.6,
    "text": "Evergy has approximately 2.6 GW of signed service agreements. The documents give no load by year. The model has 1.4 GW for 2027.",
-   "caveat": "One utility. No SPP-wide document dates data-center load to 2027. Evergy's own ramp is slow (check of 2026-12-18): its large customers build from about 0.35-0.4 GW now to about 2.25 GW in 2030, about 0.5 GW a year, so the model's 1.4 GW for SPP in 2027 needs most of its load from other SPP utilities (OPPD, PSO, OG&E, SPS).",
+   "caveat": "One utility. No SPP-wide document dates data-center load to 2027. Evergy's own ramp is slow (check of 2026-12-18): its large customers build from about 0.35-0.4 GW now to about 2.25 GW in 2030, about 0.5 GW a year, so the model's 1.4 GW for SPP in 2027 needs most of its load from other SPP utilities (OPPD, PSO, OG&E, SPS). None of these gives load by year (checks of 2026-12-18).",
    "facts": [
     {
      "text": "Evergy, third quarter of 2026: five signed agreements for about 2.6 GW of steady-state peak load; service starts between 2026 and 2028; aggregate large-customer demand builds from about 350-400 MW now to about 2,250 MW in 2030 and about 3,100 MW after 2030.",
      "value_mw": 2250,
      "url": "https://www.fool.com/earnings/call-transcripts/2026/11/05/evergy-evrg-q3-2026-earnings-call-transcript/",
+     "label": "F2"
+    },
+    {
+     "text": "OG&E, first quarter of 2026: long-term contracts with Google for several Oklahoma data centers; the expected load and ramp are as in OG&E's 2026 resource plan; 600 MW of capacity bought to serve Google. No load by year.",
+     "value_mw": 600,
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/04/29/oge-oge-q1-2026-earnings-call-transcript/",
      "label": "F2"
     }
    ]

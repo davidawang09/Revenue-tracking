@@ -2626,6 +2626,69 @@ Files: `sites/inputs/onsite_permits.json` (`classes_2028`, `cls_2028`,
 (`evidence_2028`, `breakeven_2028`), `report/site_ledger_2027.html`
 (section 7), the summary report and `catalog/`.
 
+### Dated utility load for 2028 in SERC, WECC and SPP (WORKPLAN rows 32 (c) and 29 (d); 2026-12-18)
+
+Result: Georgia Power dates SERC's 2028 grid hookups. Documents with a 2028
+date now support 17.2 GW, 43% of the 39.8 GW that the model switches on in
+2028 (was 13.7 GW, 34%). Grade 2 is 10.5 GW, 26% (was 7.0 GW, 18%). Grade 3
+is 13.9 GW, 35% (was 17.4 GW, 44%). Grades 1 and 4 do not change. Grades 1
+and 2 now hold 61% of the grid line (was 47%). The gap model, the weights and
+the call do not change.
+
+- SERC [F, secondary]: Georgia Power's quarterly large-load reports (third
+  quarter of 2025; first quarter of 2026, filed 2026-05-15) expect the
+  committed customers to draw 7,800 MW by the winter of 2028/29. Projects
+  that broke ground were 6,800 MW of it at 2026-03-31 (12,400 MW of
+  contracts, 31 customers). The bridge takes 7.8 GW as capacity, with no
+  increase for peak use [E], and takes out the model's whole SERC number for
+  2027 (2.8 GW). This leaves 5.0 GW, more than the model's 3.5 GW for 2028,
+  thus SERC 2028 moves from grade 3 to grade 2. The cover holds unless these
+  customers drew more than 1.5 GW before 2027 (4.1 GW with the model's
+  conversion, load divided by 0.75). The winter of 2028/29 starts in
+  December 2028: this is the same half-year overlap as in the PJM
+  conversion. The Georgia PSC site refuses this repository's requests, thus
+  the numbers come from search-result text of the filing and from Utility
+  Dive. Duke (5.2 GW of its 7.8 GW under construction; first energy in the
+  second half of 2027 and into 2028; full load in the early 2030s) and TVA
+  give no load by year.
+- WECC [F, secondary]: APS's 2025 rate case dates 3,296 MW of data-center
+  load to 2028 (1,215 MW that existed and 2,081 MW new). The new part is less
+  than the model's 2.2 GW for WECC in 2027, thus it gives no 2028 date, and
+  WECC stays in grade 3 (APS's 4.9 GW with no year, less 2.2 GW). SRP (a
+  300 MW data center from 2027; 1,275 MW of large-customer load in January
+  2026) and NV Energy give no load by year. Reading [I]: of all regions,
+  WECC's 5.0 GW for 2027 and 2028 together has the least dated support. APS
+  dates about 2.1 GW of new load (2.8 GW of capacity at 0.75) to 2028, and
+  the rest must come from SRP, NV Energy and the Northwest.
+- SPP [F, secondary]: OG&E (contracts with Google; load and ramp as in its
+  2026 resource plan; 600 MW of capacity bought), PSO, OPPD and Xcel's SPS
+  give no load by year. SPP does not change: 1.2 GW in grade 3 and 0.4 GW in
+  grade 4.
+- Code: `sites/site_ledger.py` now accepts a 2028 date outside PJM through
+  `dated_by_end_2028_gw` (load by the end of 2028). Like a document with no
+  year, it counts only after the model's 2027 number in the region. Signed
+  load with no year in the same region covers what the dated document does
+  not (grade 3), and the rest goes to grade 4. The shares of grades 3 and 4
+  in `breakeven` now have four decimals, thus the report rounds 57.47% to
+  57%, not 58%.
+- What the call needs [I]: 9.6-10.8 GW of the 22.6 GW in grades 3 and 4
+  (43-47%; was 50-54%). A slip of more than 11.9-13.0 GW (53-57%; was
+  46-50%) makes power the limit. If money is ample, the bar is 36.1 GW, and a
+  slip of more than 3.7 GW (16%) makes power the limit. The outside median
+  (23.3 GW) is still below the bar. The test of row 32 (b) is due after
+  PJM's 2027 load forecast (January 2027): at 43%, the dated share is still
+  below half, and the rule then cuts the power-arrives worlds by 5 points.
+- Trigger: Georgia Power's next quarterly report (fourth quarter of 2026,
+  about mid-February 2027, estimated). SERC stays in grade 2 for 2028 while
+  the committed load for the winter of 2028/29 is 6.3 GW or more. Below
+  that, the dated share falls back to about 34%.
+
+Files: `sites/inputs/utility_evidence.json` (SERC `kind_2028`,
+`dated_by_end_2028_gw`, `dated_2028_basis`; new facts for SERC, WECC and
+SPP), `sites/site_ledger.py`, `sites/out/site_ledger.json`,
+`report/site_ledger_2027.html` (sections 3c and 7), the summary report (the
+conviction line, the site check and a catalyst row) and `catalog/`.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -3379,7 +3442,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/site_detail.py` | Named-chip coverage per site and "MW with no named chips" |
 | `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
 | `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 20 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, and the Texas permit rules |
-| `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy; checked again 2026-12-18; a kind and a note for 2028 in each region), checks against independent trackers, and state rules |
+| `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region, and Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC), checks against independent trackers, and state rules |
 | `sites/inputs/extra_sites.json` | Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted |
 | `sites/epoch_explore.py` | Quick look at the Epoch files |
 | `sites/out/` | Derived site tables (Epoch data as of 2026-12) |
