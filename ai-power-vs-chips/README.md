@@ -4818,7 +4818,8 @@ Changes:
 - `docgen/gen_summary_report.py` and the report with its PDF: one sentence in
   the token bullet.
 - Doc: main tab (fifty-ninth change log; an outside check and a spend check
-  in step 8; build times in step 7), database tab (the chain row, 24
+  in step 8; build times in step 7; the Bottom line's Demand bullet gains the
+  token balance), database tab (the chain row, 24
   sources, and the update of 2026-12-18).
 
 How to run: `python3 -I chain/build_chain.py`; then the catalog chain.
