@@ -262,7 +262,8 @@
    "p_supply_below_demand": 0.1,
    "p_sets_us_additions": null,
    "status": "loose",
-   "source": "supply/binding_map/out/binding_map.json"
+   "source": "supply/binding_map/out/binding_map.json",
+   "rent_note": "Generator-set makers (memo, not in the pool): margin above normal about $3.1B a year (2.6-3.6), about $1.4B of it on data-center sales; the data-center part in 2028 is $1.5B at the base cover (the rule cuts price on a loose market) and $2.7B at the grid-rules cover (binds)"
   },
   {
    "link_id": "transformers",
@@ -586,7 +587,8 @@
    "p_supply_below_demand": 0.214,
    "p_sets_us_additions": null,
    "status": "loose (short in 21% of runs)",
-   "source": "supply/binding_map/out/binding_map.json"
+   "source": "supply/binding_map/out/binding_map.json",
+   "rent_note": "Generator-set makers (memo, not in the pool): margin above normal about $3.1B a year (2.6-3.6), about $1.4B of it on data-center sales; the data-center part in 2028 is $1.5B at the base cover (the rule cuts price on a loose market) and $2.7B at the grid-rules cover (binds)"
   },
   {
    "link_id": "transformers",
@@ -893,7 +895,8 @@
    "p_supply_below_demand": 0.219,
    "p_sets_us_additions": null,
    "status": "loose (short in 22% of runs)",
-   "source": "supply/binding_map/out/binding_map.json"
+   "source": "supply/binding_map/out/binding_map.json",
+   "rent_note": "Generator-set makers (memo, not in the pool): margin above normal about $3.1B a year (2.6-3.6), about $1.4B of it on data-center sales; the data-center part in 2028 is $1.5B at the base cover (the rule cuts price on a loose market) and $2.7B at the grid-rules cover (binds)"
   },
   {
    "link_id": "transformers",

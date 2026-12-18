@@ -305,6 +305,70 @@ memo = {
                  "note": nc["note"]},
 }
 
+# ---------- memo: generator-set makers (WP36) ----------
+# The makers of standby sets (WP32's standby link) earn margin above normal on all their sales; part of it comes from
+# data centers. Not in the pool (Caterpillar's power generation holds Solar turbines, which the turbines link names,
+# and the segments sell outside data centers too). The forward takes each maker's unit growth from the WP32 inputs and
+# sets the rent per unit by the rent model's rule, the state coming from the US standby ratio of each cover case.
+sg = M.get("standby_gensets")
+if sg:
+    SBI = json.load(open(os.path.join(ROOT, "supply", "standby", "inputs", "standby_inputs.json")))
+    SBB = json.load(open(os.path.join(ROOT, "supply", "standby", "out", "standby_balance.json")))
+    grow = {m["maker"]: m["growth"] for m in SBI["makers"]}
+    rs = np.random.default_rng([SEED, zlib.crc32(b"memo:standby_gensets")])
+    sg_tot, sg_dc, sg_dc_by, sg_parts = np.zeros(N), np.zeros(N), {}, []
+    for p in sg["parts"]:
+        z4 = rs.standard_normal((4, N))
+        r = tp(z4[0], *p["revenue"]) * (tp(z4[1], *p["margin_now"]) - tp(z4[2], *p["margin_normal"]))
+        d = r * tp(z4[3], *p["dc_share"])
+        sg_tot = sg_tot + r
+        sg_dc = sg_dc + d
+        sg_dc_by[p["maker"]] = d
+        sg_parts.append({"who": p["who"], "rent_now_b": q(r, 2), "data_center_part_b": q(d, 2), "label": p["label"], "basis": p["basis"]})
+    zf = rs.standard_normal(N)       # one pricing draw for the group: a market that prices well keeps doing so
+
+    def sb_state(ratio):
+        """The bottleneck ledger's thresholds (catalog/build_catalog.py status())."""
+        if ratio <= 1.02:
+            return "binds"
+        return "tight" if ratio < 1.25 else "loose"
+
+    sg_fwd = {}
+    for case in sg["forward"]["cases"]:
+        idx, row = np.ones(N), {}
+        for y in (2027, 2028):
+            by = SBB["by_year"][str(y)]
+            ratio = by["ratio_us"][case][1]
+            st = sb_state(ratio)
+            idx = idx * factor(zf, st, sg["forward"]["class"])
+            vol = {m: float(np.prod([grow[m][str(yy)][1] for yy in range(2027, y + 1)])) for m in sg_dc_by}
+            v = sum(sg_dc_by[m] * vol[m] for m in sg_dc_by) * idx
+            row[str(y)] = {"ratio_us_p50": ratio, "p_short_us": by["p_short_us"][case], "state": st,
+                           "rent_per_unit_index_p50": round(float(np.median(idx)), 2),
+                           "unit_growth_p50_by_maker": {m: round(vol[m], 2) for m in vol},
+                           "data_center_rent_b": q(v, 2)}
+        sg_fwd[case] = row
+    # cross-check: the makers' output against need, 2026-2028 summed (P50s added; global, all makers)
+    sup3 = sum(SBB["by_year"][str(y)]["supply_global_gw"][1] for y in (2026, 2027, 2028))
+    need3 = {c: sum(SBB["by_year"][str(y)]["need_outside_us_gw"][1] + SBB["by_year"][str(y)]["need_us_gw"][c][1] for y in (2026, 2027, 2028))
+             for c in sg["forward"]["cases"]}
+    memo["standby_gensets"] = {
+        "who": sg["who"], "label": sg["label"],
+        "rent_now_b": q(sg_tot, 2), "data_center_part_b": q(sg_dc, 2),
+        "p50_against_power_side_rent_now": round(float(np.median(sg_tot)) / float(np.median(side["power"][2026])), 3),   # ratio of P50s
+        "parts": sg_parts,
+        "forward_data_center_b": sg_fwd,
+        "check_supply_vs_need_2026_2028_gw": {"supply_global_sum_p50": round(sup3, 1),
+                                              "need_global_sum_p50": {c: round(v, 1) for c, v in need3.items()},
+                                              "supply_over_need": {c: round(sup3 / v, 2) for c, v in need3.items()},
+                                              "us_cover_at_which_supply_meets_need_p50": {y: SBB["cover_at_which_us_supply_meets_need"][y][1] for y in ("2026", "2027", "2028")},
+                                              "base_cover_us_ai_grid_p50": SBI["coverage"]["us_ai_grid"]["range"][1]},
+        "not_measured": sg["not_measured"],
+        "note": "Excess margin over a normal margin on the Q3 2026 run rate; a proxy margin for three of the four makers. "
+                "The forward keeps the margin rule of the pool: binds raises the rent per unit about 15% a year, loose cuts it about 13%; "
+                "it does not scale with the depth of a shortage, so full_backup equals grid_rules in price. Not in the pool.",
+    }
+
 # ---------- ledger notes (joined by catalog/build_catalog.py) ----------
 by_id = {o["id"]: o for o in out_links}
 
@@ -338,6 +402,14 @@ for o in out_links:
 v28 = valve["2028"]["cases"]
 ledger_notes["money"] = ["Buyers pay the rent: about %.0f%% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10%% cut in Nvidia's price adds about %.1f GW of US chips in 2028 (%.0f%% of the gap)" % (
     100 * float(np.median(chips_ai_now)) / ai_it_run_rate, v28["nvidia_price_minus_10pct"]["extra_us_gw"], 100 * v28["nvidia_price_minus_10pct"]["share_of_gap_closed"])]
+if "standby_gensets" in memo:
+    sgm = memo["standby_gensets"]
+    ledger_notes.setdefault("standby", []).append(
+        "Generator-set makers (memo, not in the pool): margin above normal about $%sB a year (%s-%s), about $%sB of it on data-center sales; "
+        "the data-center part in 2028 is $%sB at the base cover (the rule cuts price on a loose market) and $%sB at the grid-rules cover (binds)" % (
+            fb(sgm["rent_now_b"][1]), fb(sgm["rent_now_b"][0]), fb(sgm["rent_now_b"][2]), fb(sgm["data_center_part_b"][1]),
+            fb(sgm["forward_data_center_b"]["base"]["2028"]["data_center_rent_b"][1]),
+            fb(sgm["forward_data_center_b"]["grid_rules"]["2028"]["data_center_rent_b"][1])))
 links_for_ledger = {i: {"ledger_note": "; ".join(v)} for i, v in ledger_notes.items()}
 
 # ---------- cases: what moves the pool ----------

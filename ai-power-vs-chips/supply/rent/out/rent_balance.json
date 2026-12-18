@@ -3280,6 +3280,9 @@
   },
   "labor": {
    "ledger_note": "Site labor and electrical contractors: rent now about $10B a year (6.5-15); 2028 $23B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+  },
+  "standby": {
+   "ledger_note": "Generator-set makers (memo, not in the pool): margin above normal about $3.1B a year (2.6-3.6), about $1.4B of it on data-center sales; the data-center part in 2028 is $1.5B at the base cover (the rule cuts price on a loose market) and $2.7B at the grid-rules cover (binds)"
   }
  },
  "cases": {
@@ -5764,6 +5767,214 @@
    "adj_operating_margin": 0.1,
    "adj_operating_margin_year_ago": 0.16,
    "note": "Fixed-price contracts on the sell side; Nvidia prices, lease rents and interest on the cost side. Net interest ($846M) is 2.3x adjusted operating income (about $366M)."
+  },
+  "standby_gensets": {
+   "who": "Cummins Power Systems, Caterpillar power generation, Rolls-Royce Power Systems (mtu), Generac commercial and industrial (Q3 2026; Rolls-Royce H1 2026)",
+   "label": "F2 for sales and margins now; E for normal margins, data-center shares and the forward",
+   "rent_now_b": [
+    2.62,
+    3.11,
+    3.6
+   ],
+   "data_center_part_b": [
+    1.14,
+    1.44,
+    1.76
+   ],
+   "p50_against_power_side_rent_now": 0.076,
+   "parts": [
+    {
+     "who": "Cummins Power Systems",
+     "rent_now_b": [
+      0.85,
+      1.04,
+      1.24
+     ],
+     "data_center_part_b": [
+      0.34,
+      0.46,
+      0.61
+     ],
+     "label": "F2 / E",
+     "basis": "Q3 2026 Power Systems sales $2.29B (+15%) x4; EBITDA $582M, 25.4% of sales (22.9% a year before); full-year guide sales +15-18% and EBITDA 25.1-25.6%; about $200M of sales moved from Q3 to Q4 on supply limits [F2]. Data centers $3-5B of Power Systems' $8.5-9B a year (Wells Fargo conference) [F2]; normal margin [E]"
+    },
+    {
+     "who": "Caterpillar power generation",
+     "rent_now_b": [
+      0.86,
+      1.26,
+      1.64
+     ],
+     "data_center_part_b": [
+      0.44,
+      0.68,
+      0.95
+     ],
+     "label": "F2 / E",
+     "basis": "Q3 2026 power generation sales $3.42B (+30%, fueled by data-center customers) x4; Power & Energy segment sales $8.78B (+18%) and profit $2.14B, 24.4% of sales (21.9% a year before), used as the margin; company backlog $78B, nearly double a year before; large-engine capacity to nearly 3x 2024 levels; capacity is 'the top pacing factor' [F2]. Data-center share holds sets, on-site engines and Solar turbines [E]; normal margin [E]"
+    },
+    {
+     "who": "Rolls-Royce Power Systems (mtu)",
+     "rent_now_b": [
+      0.61,
+      0.8,
+      1.02
+     ],
+     "data_center_part_b": [
+      0.18,
+      0.28,
+      0.4
+     ],
+     "label": "F2 / E",
+     "basis": "H1 2026 underlying operating margin 20.3% (15.3% a year before), organic revenue +28%, data-center order book up more than half, orders taken for 2028 [F2]; 2026 revenue about EUR 7B at about 1.15 USD [E]; power generation about half of revenue and data centers about 65% of that (WP32) [E]; normal margin [E]"
+    },
+    {
+     "who": "Generac commercial and industrial",
+     "rent_now_b": [
+      -0.06,
+      0.0,
+      0.07
+     ],
+     "data_center_part_b": [
+      -0.03,
+      0.0,
+      0.03
+     ],
+     "label": "F2 / E",
+     "basis": "Q3 2026 net sales $1.29B (+16%), commercial and industrial $553M (+28%) x4; adjusted EBITDA $256M, 19.8% of sales (company margin used); data-center backlog about $4.5B, part an Amazon agreement for 2027-2028 deliveries [F2]. It wins share on price: rent about nil [I]; normal margin [E]"
+    }
+   ],
+   "forward_data_center_b": {
+    "base": {
+     "2027": {
+      "ratio_us_p50": 1.28,
+      "p_short_us": 0.214,
+      "state": "loose",
+      "rent_per_unit_index_p50": 0.87,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.14,
+       1.5,
+       1.9
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 1.29,
+      "p_short_us": 0.219,
+      "state": "loose",
+      "rent_per_unit_index_p50": 0.76,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.03,
+       1.5,
+       2.03
+      ]
+     }
+    },
+    "grid_rules": {
+     "2027": {
+      "ratio_us_p50": 1.02,
+      "p_short_us": 0.469,
+      "state": "binds",
+      "rent_per_unit_index_p50": 1.15,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.56,
+       2.03,
+       2.57
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 1.02,
+      "p_short_us": 0.467,
+      "state": "binds",
+      "rent_per_unit_index_p50": 1.32,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.97,
+       2.73,
+       3.73
+      ]
+     }
+    },
+    "full_backup": {
+     "2027": {
+      "ratio_us_p50": 0.63,
+      "p_short_us": 0.963,
+      "state": "binds",
+      "rent_per_unit_index_p50": 1.15,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.56,
+       2.03,
+       2.57
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 0.63,
+      "p_short_us": 0.951,
+      "state": "binds",
+      "rent_per_unit_index_p50": 1.32,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.97,
+       2.73,
+       3.73
+      ]
+     }
+    }
+   },
+   "check_supply_vs_need_2026_2028_gw": {
+    "supply_global_sum_p50": 121.5,
+    "need_global_sum_p50": {
+     "base": 92.0,
+     "grid_rules": 101.8,
+     "full_backup": 131.5
+    },
+    "supply_over_need": {
+     "base": 1.32,
+     "grid_rules": 1.19,
+     "full_backup": 0.92
+    },
+    "us_cover_at_which_supply_meets_need_p50": {
+     "2026": 0.81,
+     "2027": 0.65,
+     "2028": 0.65
+    },
+    "base_cover_us_ai_grid_p50": 0.35
+   },
+   "not_measured": "Rehlko (private), the Chinese makers (Weichai/Baudouin, Yuchai), Mitsubishi Heavy, Doosan, HiMoinsa and rental fleets; makers of engines inside other makers' sets (Liebherr, MTU for others).",
+   "note": "Excess margin over a normal margin on the Q3 2026 run rate; a proxy margin for three of the four makers. The forward keeps the margin rule of the pool: binds raises the rent per unit about 15% a year, loose cuts it about 13%; it does not scale with the depth of a shortage, so full_backup equals grid_rules in price. Not in the pool."
   }
  },
  "checks": {

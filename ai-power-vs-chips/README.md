@@ -1600,7 +1600,9 @@ silicon outside Broadcom, regulated utilities, land and the labs are not
 counted. Clouds and neoclouds are memo lines, outside the pool: Google Cloud
 and AWS earn about $23 B a year more operating profit than their year-ago
 margins would give; CoreWeave's adjusted operating income covers 0.43x of its
-net interest (Q3 2026) [F2].
+net interest (Q3 2026) [F2]. Since WP36 (2026-12-18) the generator-set makers
+are a third memo line: about $3.1 B a year above a normal margin, $1.4 B of
+it on data centers (section "Generator-set makers in the rent model").
 
 The catalog joins a rent note to every ledger row (`links` in the output).
 
@@ -4752,6 +4754,115 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Generator-set makers in the rent model (WP36; 2026-12-18)
+
+Result [E/I]: the four large Western makers of standby generator sets
+(Caterpillar power generation, Cummins Power Systems, Rolls-Royce Power
+Systems (mtu), Generac commercial and industrial) earn about $3.1 B a year
+above a normal margin (P10-P90 $2.6-3.6 B), and about $1.4 B ($1.1-1.8 B) of
+it on data-center sales: about 8% of the power side's rent now ($40.7 B). The
+link sets timing, not money: a site without its sets cannot switch on. The
+makers' order books, full into 2028, fit a higher generator cover than our
+base. Summed over 2026-2028, all makers' output (121.5 GW of sets, P50) is
+1.32x the need at the base cover, 1.19x under grid rules and 0.92x at full
+backup, and US supply meets US need only at a cover of 0.65-0.81 MW of sets
+per MW (base 0.35). Either buyers keep more cover than our base (then the
+ladder's "cover at half" case applies: chips bind in 53% of 2027 runs, 32%
+reconciled; base 71% and 46%), or they order ahead of need (then the makers
+face an order gap in 2028). It is a memo row: no pool, link, case or world
+output changes, and no model input, grade, base number or case changes.
+
+Facts [F2, search text]:
+- Cummins Q3 2026: Power Systems sales $2.29 B (+15%), EBITDA $582 M (25.4%;
+  22.9% a year before); full-year guide sales +15-18% and EBITDA 25.1-25.6%;
+  about $200 M of sales moved from Q3 to Q4 on supply limits.
+- Caterpillar Q3 2026: power generation sales $3.42 B (+30%, data-center
+  customers); Power & Energy sales $8.78 B (+18%) and profit $2.14 B (24.4%;
+  21.9% a year before); backlog $78 B, nearly double a year before; capacity
+  is "the top pacing factor".
+- Rolls-Royce H1 2026: Power Systems underlying operating margin 20.3%
+  (15.3% a year before), organic revenue +28%, data-center order book up by
+  more than half, orders taken for 2028.
+- Generac Q3 2026: net sales $1.29 B (+16%), commercial and industrial $553 M
+  (+28%), adjusted EBITDA $256 M (19.8%); data-center backlog about $4.5 B,
+  part of it an Amazon agreement.
+
+Method [E]: memo `standby_gensets` in `supply/rent/inputs/rent_inputs.json`
+(hand-kept; four parts with revenue, margin now, normal margin and
+data-center share as [P10, P50, P90]) and its code in
+`supply/rent/build_rent.py` (its own random stream, `memo:standby_gensets`,
+so no other draw moves). Rent now = revenue x (margin now - normal margin) on
+the Q3 2026 x4 run rate (Rolls-Royce: 2026 revenue of about EUR 7 B at about
+1.15 USD [E]). The margins are proxies for the sets business: segment EBITDA
+(Cummins), the Power & Energy segment margin (Caterpillar), the Power Systems
+underlying operating margin (Rolls-Royce) and the company adjusted EBITDA
+margin (Generac). Normal margins are estimates from each segment's margins in
+2019-2022 [E]. Forward, data-center part, 2027-2028: each maker's unit growth
+(P50 path from `supply/standby/inputs/standby_inputs.json`) x the rent per
+unit by the pool's rule, with the state set by the US standby ratio of each
+cover case (`supply/standby/out/standby_balance.json`) on the ledger's
+thresholds (binds at 1.02 or below, tight below 1.25, loose above). The rule
+does not grow with the depth of a shortage, so full backup shows the same
+price as grid rules. The ledger's standby rows carry the memo as a rent note.
+
+| Maker (segment) | Sales, $B a year | Margin now (a year before) | Normal [E] | Rent now, $B (P50) | Data-center part, $B (P50) |
+|---|---|---|---|---|---|
+| Caterpillar power generation | 13.7 | 24.4% (21.9%) | 15% | 1.26 | 0.68 |
+| Cummins Power Systems | 9.2 | 25.4% (22.9%) | 14% | 1.04 | 0.46 |
+| Rolls-Royce Power Systems (mtu) | 8.0 [E] | 20.3% (15.3%) | 10% | 0.80 | 0.28 |
+| Generac commercial and industrial | 2.2 | 19.8% | 19.5% | 0.00 | 0.00 |
+| Four makers (P10-P90) | 33.1 | | | 3.11 (2.62-3.60) | 1.44 (1.14-1.76) |
+
+| Cover case (MW of sets per MW) | 2027 US supply / need (state; P(short)) | 2027 data-center rent, $B | 2028 US supply / need | 2028 data-center rent, $B |
+|---|---|---|---|---|
+| Base (0.35) | 1.28 (loose; 21%) | 1.5 (1.1-1.9) | 1.29 (loose; 22%) | 1.5 (1.0-2.0) |
+| Grid rules (0.6) | 1.02 (binds; 47%) | 2.0 (1.6-2.6) | 1.02 (binds; 47%) | 2.7 (2.0-3.7) |
+| Full backup (1.15) | 0.63 (binds; 96%) | 2.0 (1.6-2.6) | 0.63 (binds; 95%) | 2.7 (2.0-3.7) |
+
+Investors [I]: the rent is small against the pool ($852.9 B in 2026). What
+matters for the stocks is whether the order books are need or pre-orders.
+Caterpillar and Cummins earn the most; Rolls-Royce has the largest margin
+gain; Generac buys share with price.
+
+Bear case [I], for the makers: data-center orders fall below shipments in
+the Q4 2026 results while AI power keeps rising. Then buyers ordered ahead of
+need, and margins fall back toward normal as the new capacity arrives
+(Cummins +20 GW to 55 GW by 2030; Caterpillar's large engines to nearly 3x
+2024; mtu Series 4000 more than doubled by the end of 2026; Generac's
+large-megawatt capacity tripled by Q3 2027; WP32 sources).
+
+Conviction [I]: medium on the size of the rent (small in every case); low on
+which reading of the order books is right. The power call does not change.
+
+Doc: rent tab: section "Generator-set makers, outside the pool (WP36)" and a
+signpost (rev 43-44); main tab: a sentence under the fourth risk, the standby
+row of the power-side table and the forty-first change-log entry (rev
+1002-1003); supply tab: a pointer in the WP32 section (rev 690); database
+tab: the rent asset row and the update of 2026-12-18 (rev 130). The summary
+report's standby bullet list has the makers' rent.
+
+Files: `supply/rent/inputs/rent_inputs.json`, `supply/rent/build_rent.py`,
+`supply/rent/out/rent_balance.json` (`memo.standby_gensets`;
+`links.standby`), `catalog/registry.json` (text of `ws23_rent`),
+`catalog/out/` (46 assets in 223 files; ledger 58 rows),
+`docgen/gen_summary_report.py`, `report/`.
+
+How to run: the rent script, then the catalog, the rent script again, the
+catalog and the audit (the WORKPLAN rule); then the summary report with its
+PDF. No gap-model run.
+
+Sources [F2, search text]: https://finviz.com/news/416836/cummins-reports-strong-third-quarter-2026-results ;
+https://www.streetinsider.com/dr/news.php?id=27294838 ;
+https://www.caterpillar.com/en/news/corporate-press-releases/h/3q26-results-caterpillar-inc.html ;
+https://www.morningstar.com/news/pr-newswire/20261029cg83424/caterpillar-reports-third-quarter-2026-results ;
+https://singjupost.com/caterpillar-inc-cat-3q-2026-earnings-call-transcript/ ;
+https://www.utilitydive.com/news/caterpillar-posts-highest-sales-quarter-ever-data-centers-q3-2026/873586/ ;
+https://www.rolls-royce.com/investors/results-reports-and-presentations/financial-results/rr-holdings-plc-2026-half-year-results/home.aspx ;
+https://qz.com/rolls-royce-earnings-defense-ai-data-centers-073026 ;
+https://www.morningstar.com/news/globe-newswire/9854730/generac-reports-third-quarter-2026-results ;
+https://247wallst.com/cards/generac-q3-2026-earnings-gnrc-01m60ztbceak40kt17w5zvbg6m ;
+https://quartr.com/events/generac-holdings-inc-gnrc-q3-2026_ozRASM3s .
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -5602,8 +5713,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/us_share/build_us_share.py` | Workstream 12 (Monte Carlo): US share of global AI chips, 2026-2030. 2026 anchored to Epoch's customs data; 2027-2028 from the WS4c buyer mix with each buyer's moves abroad and an ex-US acceleration; 2029-2030 extended by trend (kept as `us_share_ws12`); cases china_reopens and ex_us_surge. Workstream 22 block (seed 20261220): 2029-2030 by buyer (WS21 GW by buyer x US share, moves abroad, a net term with five drivers) and by region (JLL supply growth), base = mean of the two lenses; a 12-region ledger of AI power added outside the US; cases ex-US surge, policy tight, China reopens and the ledger lens; a tornado on the 2030 share |
 | `supply/us_share/inputs/us_share_inputs.json` | Anchor adjustments (H2 shift, Taiwan, undeclared), each buyer's 2026 US share and moves abroad, the ex-US acceleration, later years and cases, each with its source and label; (WS22) the `ws22_2029_2030` block: each buyer's 2029-2030 moves abroad, the five drivers of the net term, JLL's regional growth, the 12-region ledger and the cases |
 | `supply/us_share/out/us_share_balance.json` | Output of the US-share script; `gap_model_cases.us_share_ws22` is the US share in `model/gap_model_v4.py` (v4.11: WS12 for 2026-2028, WS22 for 2029-2030); `gap_model_cases.us_share_ws12` is the v4.4-v4.10 path; the `ws22_2029_2030` block holds the lenses, the ledger, the cases, the tornado and the outside views |
-| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range |
-| `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases |
+| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance) |
+| `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers) |
 | `supply/rent/out/rent_balance.json` | Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks` |
 | `supply/dram/build_dram.py` | Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model |
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |

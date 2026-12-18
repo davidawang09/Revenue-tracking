@@ -1788,7 +1788,7 @@
    "title": "Economic rent by link (who earns more than a normal margin, and how that moves)",
    "side": "rent",
    "link": "all",
-   "record": "link x year (15 links, 2026-2030; 100,000 draws); parts by company (35); 5 cases; the price valve; 4 worlds (pool, groups and links)",
+   "record": "link x year (15 links, 2026-2030; 100,000 draws); parts by company (35); 5 cases; the price valve; 4 worlds (pool, groups and links); 3 memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers: 4 makers x 3 cover cases for 2027-2028)",
    "count": [
     "supply/rent/out/rent_balance.json::rent_links",
     "supply/rent/inputs/rent_inputs.json::cases"
@@ -1796,13 +1796,13 @@
    "paths": [
     "supply/rent/"
    ],
-   "source": "Company results for Q3 2026 (Nvidia, TSMC, SK hynix, Samsung, Micron, Kioxia, SanDisk, Broadcom, Innolight, Vertiv, GE Vernova, Siemens Energy, HD Hyundai Electric, EMCOR, Digital Realty, CoreWeave), PJM auction results and the PJM market monitor, through press pages and search snippets; memory volumes and prices for 2027-2028 from WS24",
+   "source": "Company results for Q3 2026 (Nvidia, TSMC, SK hynix, Samsung, Micron, Kioxia, SanDisk, Broadcom, Innolight, Vertiv, GE Vernova, Siemens Energy, HD Hyundai Electric, EMCOR, Digital Realty, CoreWeave; Cummins, Caterpillar, Generac and Rolls-Royce (H1 2026) for the generator-set memo), PJM auction results and the PJM market monitor, through press pages and search snippets; memory volumes and prices for 2027-2028 from WS24",
    "source_type": "company results, market operator, press",
    "host": "search snippets; www.pjm.com, insidelines.pjm.com",
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F2 / E / I",
-   "feeds": "reads the gap model, the money model, the memory balance, the ledger and the credit model; joins a rent note to each ledger row; does not feed the gap model",
+   "feeds": "reads the gap model, the money model, the memory balance, the ledger, the credit model and (for the memo) the standby balance; joins a rent note to each ledger row; does not feed the gap model",
    "gap": "Every 'normal' margin is from memory of company history (sec.gov is blocked). The split of each memory maker's revenue into standard DRAM, HBM and NAND is an estimate (the maker totals are reported); HBM margins and CXMT are not measured; YMTC, Nanya and Winbond are not counted. Memory is about 74% of the pool. Outside memory, the path is a rule with stated factors, not a forecast; memory comes from the counted balances (WS24 for 2027-2028, WS25 for 2029-2030).",
    "files": [
     {
@@ -1819,7 +1819,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 200138,
+   "bytes": 216397,
    "record_counts": {
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
