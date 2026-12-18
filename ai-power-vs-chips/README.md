@@ -3655,6 +3655,100 @@ confirmed (estimates: 14 or 21 January 2027); the summary report now says
 "mid-January (est.)". Doc: main tab, signposts row "TSMC November sales"
 (rev 944).
 
+### On-site plant beside a grid hookup: the ERCOT survey test (WORKPLAN row 48; 2026-12-18)
+
+Result: no change to the base of the gap model (v4.11); three cases are new
+(79, was 76). In our numbers the second on-site double count is about 0.2 GW
+a year. The call holds: in all three cases, the extreme bound included, chips
+set the US additions with a probability above 50% in 2027 and in 2028.
+
+The question [I]. WS16 removes one double count: a bridge site runs on-site
+plant first, and a later grid hookup counts the same load again. A second
+pattern is possible: a site has a grid hookup that covers its whole load, and
+on-site plant runs beside it or stands by. That plant adds no peak power, but
+our on-site line (maker deliveries / ob) can count it as new power.
+
+ERCOT's survey [F] (Data Center State and Community Impact Report, 10 December
+2026, filed with the PUC; 433 of 465 facilities answered, 429 analyzed;
+sections B.1, B.3 and B.6, pages 33-47; plain download from ercot.com):
+
+- Gross peak in 2032: 184.3 GW; requested grid demand: 177.4 GW (Large Loads:
+  169 and 163 GW). So on-site plant serves at most 6.9 GW of peak beyond the
+  grid request.
+- On-site nameplate: 185 GW. By role: backup 93 GW (71 GW diesel), primary
+  60 GW (56 GW of it can run in parallel with the grid), curtailment only
+  2 GW, role not given 29 GW. By fuel: diesel 71, batteries 51, gas 39, solar
+  and wind 22 GW. By status: 86% planning, 1% permitted, 10% under
+  construction, 3% operating.
+- 76 sites plan to run on-site plant as primary; 51 of them can cover their
+  2032 peak with it; 14 plan no net draw from the grid. The West zone holds
+  35 GW of the primary plant.
+- Loads that ask for power before 2028: 42 GW of dated on-site nameplate; 64%
+  comes online after energization, 35% within six months of it and 17% more
+  than a year later.
+
+The check [E] (`supply/bridge_to_grid/check_hybrid_ercot.py`, 200,000 draws,
+seed 20261218; input `supply/bridge_to_grid/inputs/hybrid_check_inputs.json`,
+hand-kept; output `supply/bridge_to_grid/out/hybrid_check_ercot.json`):
+
+- Gas primary plant: 31.2 GW (29.0-33.2), or 0.169 GW per GW of gross peak.
+  The redundant share (gas primary that serves no peak beyond the grid
+  request, in load terms) is 0.728 (0.693-0.760).
+- Upper side: every GW of our ERCOT grid adds (WS11 for 2026-2028, WS19 for
+  2029-2030; P50 1.6 / 3.8 / 4.8 / 5.5 / 6.0 GW) sits at a site like the
+  survey average, and its plant runs on the survey's timing (mode: 55% by the
+  end of the hookup year, 80% a year later; 80% of it in our on-site line).
+- The flow of the double count, P50 [P10-P90]: 2026 0.06; 2027 0.16
+  [0.08-0.27]; 2028 0.22 [0.11-0.39]; 2029 0.26; 2030 0.29 GW. The sum to
+  2030 is 1.0 GW [0.52-1.7]. For the US we take up to twice that (2.0 GW by
+  2030), because most large on-site plants outside Texas in our list are
+  islands (Project Jupiter, Meta Socrates, Monarch) or bridges that WS16
+  already treats.
+- Extreme bound: ERCOT's rate on every GW of US grid adds, with the same grid
+  draw: 0.44 / 0.93 / 1.19 / 1.36 / 1.50 GW (P50; 2027 P10-P90 0.63-1.35),
+  5.4 GW by 2030. It needs no new random numbers, so the first two cases do
+  not move when it is added.
+- WS16's `bridge_fast` case already adds more than the ERCOT flow in every
+  year except 2027 (0.11 against 0.16 GW).
+
+Gap-model cases (`model/gap_model_v4.py`, block 22; base unchanged; each adds
+its flow to the WS16 base double count, drawn with the same Z["dc"]):
+
+| Case | 2027 power on, GW | P(chips bind) 2027 | 2028 power on, GW | P(chips bind) 2028 |
+|---|---|---|---|---|
+| base | 28.8 | 0.712 | 39.8 | 0.924 |
+| `hybrid_ercot` | 28.6 | 0.702 | 39.6 | 0.920 |
+| `hybrid_us_x2` | 28.5 | 0.691 | 39.3 | 0.915 |
+| `hybrid_us_flat` (extreme bound) | 27.8 | 0.653 | 38.6 | 0.900 |
+
+- Audit (`catalog/out/audit_2027_2028.md`): the three cases join the on-site
+  row. Chips set the US additions with a probability above 50% in 70 of 79
+  cases for 2027 and in 76 of 79 for 2028 (was 67 of 76 and 73 of 76); 62 and
+  49 cases are within 2 GW of the base gap (was 59 and 46).
+- Why it is small [I]: our ERCOT grid line adds only 3.8-6.0 GW a year (P50)
+  against 177 GW of requests, and most of the plant in our on-site line sits
+  at islands (Vantage Frontier, Kilby, Project Jupiter, Meta Socrates) or at
+  bridges.
+- What the survey shows [I]: counts of on-site nameplate overstate new power
+  (at Texas grid sites half of it is backup, and the primary plant serves at
+  most 6.9 GW of 2032 peak beyond the grid request). Most near-term Texas
+  sites plan the grid first (64% of the dated plant comes after the hookup),
+  so on-site plant cannot quickly take the place of a long ERCOT pause. That
+  supports the Texas-freeze case (`sites/texas_freeze.py`).
+
+A fix on the way: `docgen/gen_db_tab.py` said that power limits 2028 in one
+case only. The audit has three such cases since the outside-report cases of
+17 December (`recon_power_17gw_pace`, `recon_power_25gw_pace`,
+`supply_delivers`); the script now takes the count and the names from the
+audit. `recon/build_recon.py` ran again after the gap model; its outputs did
+not change.
+
+Doc: supply tab, section "Check of 18 December 2026: on-site plant beside a
+grid hookup" after WS16 (rev 664); main tab, a paragraph after the on-site
+paragraph, the risk bullet on bridge sites, the direction bullet and the
+thirty-first change-log entry (rev 951); database tab, the counts and the 2028
+power-limited cases; summary report, the Power item of the method.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -4398,7 +4492,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
-| `model/gap_model_v4.py` | Version 4.11 (2026-12-13; v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.4, v4.3, v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`, and (v4.4) the US share of global chips from WS12, read from `supply/us_share/out/us_share_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`, (WS12) `us_share_v4_3`, `china_reopens`, `ex_us_surge` and `chips_follow_power`, and (v4.5, WS13) the AI share, install-lag credit and reuse, read from `supply/ai_share/out/ai_share_balance.json`, with cases `v4_4_power_side`, `ws13_share_only`, `ws13_lag_only`, `ws13_reuse_only`, `jll_mix`, `lbnl_cpu_flat`, `nonai_at_2018_2024_pace` and `lag_2m`, and (v4.6, WS15) facility watts per chip, read from `supply/facility_power/out/facility_power_balance.json`, with cases `facility_1_9`, `pue_1_2`, `all_gpu_sites_other_pue`, `global_mix_for_us`, `epoch_site`, `epoch_flat`, `prov_deep` and `prov_1`, and (v4.7, WS16) on-site overbuild by year and the bridge double count, read from `supply/bridge_to_grid/out/bridge_balance.json`, with cases `v4_6_onsite`, `all_bridges_move`, `bridge_fast`, `bridge_slow`, `most_bridges` and `ob_frontier_like`, and (v4.8, WS19) the 2029-2030 grid path from `supply/grid/out/grid_balance.json` (`gap_model_cases.grid_ws19`), with cases `grid_v4_7`, `grid_pjm_lf`, `grid_pjm_1in10` and `grid_all_at_plan`, and (v4.9, WS20) the 2029-2030 on-site nameplate from `supply/turbines/out/turbines_balance.json` (`gap_model_cases.onsite_ws20`), with cases `onsite_v4_8`, `onsite_ws20_supply_ceiling`, `onsite_ws20_low_fill` and `onsite_outside_views`, and (v4.10, WS21) the 2029-2030 chip growth from `supply/money/out/money_balance.json` (`ws21_2029_2030.gap_model_cases.ws21`), with cases `chips_flat_1_08`, `ws21_capex_plateau`, `ws21_consensus_path`, `ws21_sa_nov13_spend`, `ws21_lab_miss`, `ws21_credit_tight`, `ws21_lab_miss_credit_tight`, `ws21_lab_beat`, `ws21_price_flat`, `ws21_price_high` and `ws21_top_of_ranges`, and (v4.11, WS22) the 2029-2030 US share from `supply/us_share/out/us_share_balance.json` (`gap_model_cases.us_share_ws22`), with cases `us_share_ws12`, `ws22_buyer_lens`, `ws22_region_lens`, `ws22_ex_us_surge`, `ws22_policy_tight` and `ws22_ledger_lens`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
+| `model/gap_model_v4.py` | Version 4.11 (2026-12-13; v4.10, v4.9, v4.8, v4.7, v4.6, v4.5, v4.4, v4.3, v4.2, v4.1 and v4.0 earlier): v3 power side, with (v4.3) grid power for 2026-2028 from WS11, read from `supply/grid/out/grid_balance.json`, and (v4.4) the US share of global chips from WS12, read from `supply/us_share/out/us_share_balance.json`; chip inputs from the supply-chain workstreams; 2028 chips drawn from min(capacity, money); cases `v3_chip_inputs`, `chips_at_capacity_2028`, `substrates_deliver`, `supply_delivers`, (v4.2) `no_money_cap`, (WS7) `onsite_ws7` and `onsite_tracker_pace`, read from `supply/turbines/out/turbines_balance.json`, (WS8) `hv_gear_binds`, read from `supply/transformers/out/transformers_balance.json`, (WS9) `labor_binds`, read from `supply/labor/out/labor_balance.json`, (WS12) `us_share_v4_3`, `china_reopens`, `ex_us_surge` and `chips_follow_power`, and (v4.5, WS13) the AI share, install-lag credit and reuse, read from `supply/ai_share/out/ai_share_balance.json`, with cases `v4_4_power_side`, `ws13_share_only`, `ws13_lag_only`, `ws13_reuse_only`, `jll_mix`, `lbnl_cpu_flat`, `nonai_at_2018_2024_pace` and `lag_2m`, and (v4.6, WS15) facility watts per chip, read from `supply/facility_power/out/facility_power_balance.json`, with cases `facility_1_9`, `pue_1_2`, `all_gpu_sites_other_pue`, `global_mix_for_us`, `epoch_site`, `epoch_flat`, `prov_deep` and `prov_1`, and (v4.7, WS16) on-site overbuild by year and the bridge double count, read from `supply/bridge_to_grid/out/bridge_balance.json`, with cases `v4_6_onsite`, `all_bridges_move`, `bridge_fast`, `bridge_slow`, `most_bridges` and `ob_frontier_like`, and (v4.8, WS19) the 2029-2030 grid path from `supply/grid/out/grid_balance.json` (`gap_model_cases.grid_ws19`), with cases `grid_v4_7`, `grid_pjm_lf`, `grid_pjm_1in10` and `grid_all_at_plan`, and (v4.9, WS20) the 2029-2030 on-site nameplate from `supply/turbines/out/turbines_balance.json` (`gap_model_cases.onsite_ws20`), with cases `onsite_v4_8`, `onsite_ws20_supply_ceiling`, `onsite_ws20_low_fill` and `onsite_outside_views`, and (v4.10, WS21) the 2029-2030 chip growth from `supply/money/out/money_balance.json` (`ws21_2029_2030.gap_model_cases.ws21`), with cases `chips_flat_1_08`, `ws21_capex_plateau`, `ws21_consensus_path`, `ws21_sa_nov13_spend`, `ws21_lab_miss`, `ws21_credit_tight`, `ws21_lab_miss_credit_tight`, `ws21_lab_beat`, `ws21_price_flat`, `ws21_price_high` and `ws21_top_of_ranges`, and (v4.11, WS22) the 2029-2030 US share from `supply/us_share/out/us_share_balance.json` (`gap_model_cases.us_share_ws22`), with cases `us_share_ws12`, `ws22_buyer_lens`, `ws22_region_lens`, `ws22_ex_us_surge`, `ws22_policy_tight` and `ws22_ledger_lens`, and (WP26, 2026-12-18; base unchanged) cases `hybrid_ercot`, `hybrid_us_x2` and `hybrid_us_flat`, read from `supply/bridge_to_grid/out/hybrid_check_ercot.json`; (WS0) outputs `who_binds` (which link sets US AI additions, joined to the chip model by rank) and, per year, energized, idle chips and idle power with carry-over |
 | `model/chip_inputs_v4.py` | Builds the v4 chip inputs: 2026 count and checks, 2027 plan x execution, capped by HBM, CoWoS, substrate, N3/N2 logic and (v4.2) money ceilings; 2028 = lower of capacity (substrate, logic) and money; (WS0) `binding_by_rank_bin`, the link that sets the chip level by 5% rank bin |
 | `model/inputs/chip_inputs_v4.json` | Inputs for the script above, each with its basis and label |
 | `model/results/` | Model outputs (JSON); `gap_results_v4_10.json`, `gap_results_v4_9.json`, `gap_results_v4_8.json`, `gap_results_v4_7.json`, `gap_results_v4_6.json`, `gap_results_v4_5.json`, `gap_results_v4_4.json`, `gap_results_v4_3.json`, `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
@@ -4505,6 +4599,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/bridge_to_grid/build_bridge.py` | Workstream 16 (Monte Carlo): on-site nameplate per GW of facility peak load (overbuild ob) by technology (spare units, hot-day and altitude derates, part-load margin, auxiliaries) and by year over the WS7 delivery mix; the bridge-to-grid double count (bridge share, switch lag, share of equipment that stays); named bridges, rules and gap-model cases; since WS20 its 2029-2030 mix and frames share come from the `ws20` block of the turbines output |
 | `supply/bridge_to_grid/inputs/bridge_inputs.json` | Derate and spare ranges by technology, bridge shares and switch lags, named bridge and on-site sites, and the rules (EPA NSPS KKKKa, PJM CIFP large-load additions, ERCOT Batch Zero), each with its source and label |
 | `supply/bridge_to_grid/out/bridge_balance.json` | Output of the bridge-to-grid script; `gap_model_cases.ws16` feeds `model/gap_model_v4.py` (v4.7) |
+| `supply/bridge_to_grid/check_hybrid_ercot.py` | WP26 (Monte Carlo, 200,000 draws, seed 20261218): the second on-site double count, on-site plant beside a grid hookup that already covers the load, sized from ERCOT's survey of 429 sites (10 Dec 2026) at our ERCOT grid adds (WS11 for 2026-2028, WS19 for 2029-2030) and the WS16 overbuild; the flow and stock by year, the sum to 2030, twice it for the US (upper side), ERCOT's rate on every US grid GW (extreme bound), the cover by WS16's `bridge_fast` case, and three gap-model cases |
+| `supply/bridge_to_grid/inputs/hybrid_check_inputs.json` | Inputs of the WP26 check (hand-kept): the survey's figures [F] (gross peak and requested grid load, on-site nameplate by role, fuel and status, sites that plan primary or parallel running, the timing of on-site plant against energization), its source, and the assumed ranges [E] (batteries in primary, solar and wind share, gas share of the peak served on site, share running by the end of the hookup year and a year later, share counted in our on-site line, US multiplier) |
+| `supply/bridge_to_grid/out/hybrid_check_ercot.json` | Output of the WP26 check; `gap_model_cases` feeds the cases `hybrid_ercot`, `hybrid_us_x2` and `hybrid_us_flat` of `model/gap_model_v4.py` (base unchanged) |
 | `supply/credit/build_credit.py` | Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices; (2026-12-18) order deferral from 2028 and `views`: the same steps on the reconciled weights, the outside view, equal weights and the four worlds of `recon/`; (row 37) `views.base_rates`: the same steps on the base-rate cases of `sites/arrival_rates.py` |
 | `supply/credit/inputs/credit_inputs.json` | Holder and tenant shares, costs of funds, rent, owner, utility-minimum and on-site charges, cancellation shares and costs, exposures, market prices and the obligor map, each with its source and label |
 | `supply/credit/out/credit_balance.json` | Output of the credit script (with `views` by weight set and world from 2026-12-18); it does not feed the gap model |
@@ -4607,6 +4704,9 @@ python3 -I supply/facility_power/build_facility_power.py supply/facility_power/i
 # Bridge-to-grid and on-site overbuild (workstream 16): reads the WS7 and WS20 output; its ws16 block feeds gap model v4.7,
 # so run it before the gap model
 python3 -I supply/bridge_to_grid/build_bridge.py supply/bridge_to_grid/inputs/bridge_inputs.json supply/turbines/out/turbines_balance.json supply/bridge_to_grid/out/bridge_balance.json
+# On-site plant beside a grid hookup (WP26): reads the grid output (WS11, WS19) and the WS16 output; its gap_model_cases
+# block feeds three cases of the gap model (base unchanged), so run it after the grid and bridge scripts and before the gap model
+python3 -I supply/bridge_to_grid/check_hybrid_ercot.py supply/bridge_to_grid/inputs/hybrid_check_inputs.json supply/grid/out/grid_balance.json supply/bridge_to_grid/out/bridge_balance.json supply/bridge_to_grid/out/hybrid_check_ercot.json
 python3 -I model/gap_model_v4.py
 # Who carries idle capacity (credit view, workstream 17): reads the v4.11 gap results and the WS4c money model;
 # it does not feed the gap model, so run it after the gap model. Its views block (row 31 (a)) also reads

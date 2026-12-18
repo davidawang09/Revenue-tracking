@@ -1,4 +1,11 @@
-"""Depth check of 2027-2028 (2026-12-13; base unchanged, v4.11): three cases added after every other draw, so no
+"""WP26 (2026-12-18; base unchanged, v4.11): three cases for a second on-site double count. ERCOT's survey of 429
+data-center sites (10 Dec 2026) shows most on-site plant at grid sites is backup or runs beside a grid hookup sized for
+the whole load (gross peak 184.3 GW against 177.4 GW of grid requests by 2032). Where our grid line counts such a hookup
+and our on-site line counts the plant beside it, the load counts twice from the first day. supply/bridge_to_grid/
+check_hybrid_ercot.py sizes it on the upper side; hybrid_ercot adds that flow to the WS16 double count,
+hybrid_us_x2 adds twice it, and hybrid_us_flat adds the flow at ERCOT's rate on every US grid GW (an extreme bound), drawn
+with the same Z["dc"]. No new draws, so no older result moves.
+Depth check of 2027-2028 (2026-12-13; base unchanged, v4.11): three cases added after every other draw, so no
 older result moves. memory_tax: memory takes more of each buyer's money in 2027-2028 than WS4c assumed (WS24,
 supply/dram), so the money ceiling is 7.9% lower in 2027 and 1.1% lower in 2028. substrates_20pct_short_2027: the
 substrate ceiling is set at 80% of the vendor plan in 2027 (a named maker's statement; chip_inputs_v4.json, key
@@ -633,9 +640,20 @@ if "recon_money" in CI and "low_2027" in CI:
             _row[_c] = {"p_chips_bind": [r["p_chips_bind"] for r in _rows], "total_on_p50": [r["total_on"][1] for r in _rows],
                         "idle_power_end_p50": [r["idle_power_end"][1] for r in _rows], "idle_chips_end_p50": [r["idle_chips_end"][1] for r in _rows]}
         RECON_GRID["power_sweep"]["rows"].append(_row)
+# 22) WP26 (supply/bridge_to_grid/check_hybrid_ercot.py, 2026-12-18): on-site plant beside a grid hookup that already
+#     covers the load (ERCOT survey). Cases only: the WS16 base double count plus the ERCOT flow, twice it, or the flow
+#     at ERCOT's rate on every US grid GW (extreme bound).
+HYB_CASES = ()
+_hyb_path = os.path.join(HERE, "..", "supply", "bridge_to_grid", "out", "hybrid_check_ercot.json")
+if os.path.exists(_hyb_path):
+    _hyb = json.load(open(_hyb_path))["gap_model_cases"]
+    scen["hybrid_ercot"] = variant(dc=_hyb["hybrid_ercot"])
+    scen["hybrid_us_x2"] = variant(dc=_hyb["hybrid_us_x2"])
+    scen["hybrid_us_flat"] = variant(dc=_hyb["hybrid_us_flat"])
+    HYB_CASES = ("hybrid_ercot", "hybrid_us_x2", "hybrid_us_flat")
 for name, p in scen.items():
     rows = summarize(simulate(p))
-    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") or name in WS16_CASES else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ()) + (("dc", "ob") if name in WS16_CASES else ()) + (("grid", "total_on", "idle_chips_end") if name in WS19_CASES else ()) + (("idle_chips_end",) if name in WS20_CASES else ()) + (("chip_global", "idle_chips_end") if name in WS21_CASES else ()) + (("idle_chips_end",) if name in WS22_CASES else ()) + (("chip_global", "idle_chips_end") if name in MEM_CASES else ()) + (("chip_global", "grid", "btm_load", "total_on", "idle_chips_end", "cum_energized") if name in RECON_CASES else ())
+    keys = ("year", "chip_us", "power_ai", "gap", "cum_gap", "p_chips_bind", "energized", "idle_power_end", "p_idle_power_end") + (("btm_load", "total_on") if name.startswith("onsite_") or name in WS16_CASES else ()) + (("grid",) if name.startswith("hv_gear") else ()) + (("total_on",) if name.startswith("labor") else ()) + (("ai_share", "lag_credit", "reuse") if name in WS13_CASES else ()) + (("dc", "ob") if name in WS16_CASES else ()) + (("grid", "total_on", "idle_chips_end") if name in WS19_CASES else ()) + (("idle_chips_end",) if name in WS20_CASES else ()) + (("chip_global", "idle_chips_end") if name in WS21_CASES else ()) + (("idle_chips_end",) if name in WS22_CASES else ()) + (("chip_global", "idle_chips_end") if name in MEM_CASES else ()) + (("chip_global", "grid", "btm_load", "total_on", "idle_chips_end", "cum_energized") if name in RECON_CASES else ()) + (("total_on", "dc", "idle_chips_end") if name in HYB_CASES else ())
     out["scenarios"][name] = [{k: r[k] for k in keys} for r in rows]
 
 # point checks against published numbers (deterministic, at model medians)
@@ -889,6 +907,8 @@ for name, rows in out["scenarios"].items():
     print(f"{name:<22}", "  ".join(f"{r['year']}: gap {r['gap'][1]:>5} P {r['p_chips_bind']:.2f}" for r in rows[:3]), "| cum28", rows[2]["cum_gap"][1])
 print(out["checks"])
 print("weighted P(chips bind):", out["weighted"], "| v3:", out["weighted_v3"])
+for n in HYB_CASES:
+    print(f"  {n:<14}", [(r["year"], r["total_on"][1], r["dc"][1], r["gap"][1], r["p_chips_bind"], r["cum_gap"][1]) for r in out["scenarios"][n]])
 print("v3 -> v4 (chip_us p50, gap p50, cum gap p50, P(chips bind)):")
 for r in out["vs_v3"]:
     print(" ", r)

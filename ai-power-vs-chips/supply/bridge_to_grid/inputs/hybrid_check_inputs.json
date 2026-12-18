@@ -1,0 +1,43 @@
+{
+ "_about": "WP26 (2026-12-18): a second on-site double count, tested with ERCOT's survey of data-center sites. WS16 counts the bridge case: on-site plant first, a grid hookup later, then the hookup counts the same load again. This check counts the parallel case: on-site plant at a site whose grid hookup already covers its whole load, so the on-site plant adds no peak capacity, but our on-site line (maker deliveries / ob) still counts it as new power. Upper side: every GW of our ERCOT grid adds is taken to sit at a site like the survey average. Ranges are triangles [lo, mode, hi]. Labels: F = fact from a primary source, E = our estimate, I = inference.",
+ "draws": 200000,
+ "seed": 20261218,
+ "years": [2026, 2027, 2028, 2029, 2030],
+ "ercot_rfi_20261210": {
+  "_note": "[F] ERCOT, Data Center State and Community Impact Report (10 Dec 2026; filed with the PUCT; 433 of 465 facilities answered, 429 analyzed). Sections B.1 (gross peak), B.3 (on-site generation by role and fuel) and B.6 (commissioning against energization), pages 33-47. Gross peak demand is the facility's highest expected load before any load served by on-site primary generation; requested grid demand is the most it asked to draw from the grid.",
+  "facilities_analyzed": 429,
+  "gross_peak_2032_gw": 184.3,
+  "requested_grid_gw": 177.4,
+  "large_loads_gross_peak_2032_gw": 169.0,
+  "large_loads_requested_grid_gw": 163.0,
+  "onsite_nameplate_gw": 185.0,
+  "onsite_backup_gw": 93.0,
+  "onsite_primary_gw": 60.0,
+  "onsite_primary_parallel_gw": 56.0,
+  "curtailment_only_gw": 2.0,
+  "role_not_determinable_gw": 29.0,
+  "by_fuel_gw": {"diesel": 71.0, "batteries": 51.0, "natural_gas": 39.0, "solar_and_wind": 22.0},
+  "status_share_of_nameplate": {"planning": 0.86, "permitted": 0.01, "under_construction": 0.10, "operating": 0.03},
+  "sites_run_primary": 76,
+  "sites_primary_covers_2032_peak": 51,
+  "sites_no_net_draw_2032": 14,
+  "pre2028_dated_onsite_gw": 42.0,
+  "pre2028_share_after_energization": 0.64,
+  "pre2028_share_within_six_months": 0.35,
+  "pre2028_share_more_than_a_year_after": 0.17,
+  "west_zone_primary_gw": 35.0,
+  "source": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+  "label": "F"
+ },
+ "assumptions": {
+  "_note": "[E] Gas primary = 60 GW primary less solar and wind (nearly all primary) less batteries in the primary role. The peak that on-site plant serves beyond the grid request (gross peak less grid request, 6.9 GW in 2032) is mostly gas, because solar, wind and short batteries carry little at the facility's own peak. Redundant share rho = 1 - (that gas-served peak) / (gas primary nameplate / ob). Timing from B.6: for loads asking for power before 2028, 36% of dated on-site nameplate is due at or before energization, 35% within six months after, about 12% at six to twelve months and 17% later; on-site plans also slip, so the shares running by the end of the energization year and a year later are below those dates. incl = share of that gas our on-site line counts (maker deliveries to data-center sites count prime-power gas whatever the site's grid status). us_multiplier = the same pattern outside ERCOT at up to the ERCOT amount again: an upper side, because most large on-site plants outside Texas are islands or bridges that WS16 already counts, and the grid lines for MISO, SERC, SPP and the West are fitted to metered sales, which on-site plant running in parallel already lowers.",
+  "batteries_in_primary_gw": [5.0, 8.0, 12.0],
+  "solar_wind_primary_share": [0.85, 0.95, 1.0],
+  "gas_share_of_onsite_served_peak": [0.7, 0.85, 1.0],
+  "running_by_end_of_energization_year": [0.35, 0.55, 0.75],
+  "running_a_year_later": [0.6, 0.8, 0.95],
+  "share_counted_in_our_onsite_line": [0.5, 0.8, 1.0],
+  "us_multiplier_upper_side": 2.0,
+  "label": "E"
+ }
+}
