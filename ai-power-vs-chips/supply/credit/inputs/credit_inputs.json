@@ -29,7 +29,7 @@
     "cycle_rho": 0.5,
     "year_rho": 0.6,
     "lab_chain_weight": {"Oracle": 0.6, "OpenAI (direct)": 0.6, "Anthropic (direct)": 0.4, "Neoclouds": 0.3, "SpaceX/xAI": 0.0},
-    "basis": "cycle_rho and year_rho as in the money model (WS4c). Lab-chain factor (E): Oracle builds for OpenAI (RPO $664B, mostly OpenAI), CoreWeave and other neoclouds rent to OpenAI and Anthropic, so their capex moves with the labs' ability to pay. Weight = share of the buyer's idiosyncratic draw that is the common lab factor."
+    "basis": "cycle_rho and year_rho as in the money model (WS4c). Lab-chain factor (E): Oracle builds for OpenAI (RPO $638B at 30 Nov 2026, $664B at 31 Aug; mostly OpenAI), CoreWeave and other neoclouds rent to OpenAI and Anthropic, so their capex moves with the labs' ability to pay. Weight = share of the buyer's idiosyncratic draw that is the common lab factor."
   },
   "idle_chips": {
     "_note": "Idle chips = chips in the US with no power, above the normal install lag (the gap model's lag credit already takes out normal lag). Average idle stock in year t = (end t-1 + end t) / 2, end 2025 = 0. Value = blended IT price per facility GW (money model). Holders = buyers in proportion to their 2026 / 2027 purchases (money model funding split) x US weight x delay tilt.",
@@ -82,7 +82,7 @@
       "labs": [0.7, 0.85, 0.95],
       "other": [0.5, 0.65, 0.8]
     },
-    "lease_share_basis": "E. Share of each group's idle power held on leases (rest owned). JLL: 28 of 66 GW under construction is owner-occupied (F); 60% of data centers worldwide are owner-occupied (JLL 2026 Global Outlook, F). Oracle is asset-light: $288B of leases not yet commenced at 31 Aug 2026 with 15-19-year terms (Fs). Neoclouds lease shells from former bitcoin miners (Core Scientific, Galaxy, Applied Digital, Cipher, TeraWulf, Hut 8). xAI owns Colossus.",
+    "lease_share_basis": "E. Share of each group's idle power held on leases (rest owned). JLL: 28 of 66 GW under construction is owner-occupied (F); 60% of data centers worldwide are owner-occupied (JLL 2026 Global Outlook, F). Oracle is asset-light: $263B of leases not yet commenced at 30 Nov 2026 ($288B at 31 Aug) with 15-19-year terms (Fs). Neoclouds lease shells from former bitcoin miners (Core Scientific, Galaxy, Applied Digital, Cipher, TeraWulf, Hut 8). xAI owns Colossus.",
     "rent_usd_per_kw_it_month": [110, 135, 165],
     "rent_basis": "E from Fs and F. Hut 8-Fluidstack: $7B over 15 years for 245 MW IT = about $159/kW-month, Google backstop (Fs). Core Scientific-CoreWeave: $10.2B over 12 years for about 590 MW = about $120 (Fs). Galaxy Helios-CoreWeave: $10.4B over 15 years (Fs), about $110 on 526 MW. JLL: Americas 1-20 MW rents about $158/kW-month in 2025, rising about 7% a year to 2030 (F); hyperscale wholesale is lower.",
     "pue_peak": [1.25, 1.32, 1.4],
@@ -145,8 +145,8 @@
   "exposures": [
     {"item": "Hyperscaler data-center lease commitments (Moody's, 22 Jul 2026)", "value": "$1.2T, of which about $820B not yet started; off-balance-sheet commitments exceed reported debt", "label": "F", "source": "bis_b140"},
     {"item": "Leases not yet commenced, 30 Sep 2026", "value": "Microsoft $364.6B (June $329.1B); Meta $355.7B (June $279.0B); Amazon $164.9B incl. non-data-center; Alphabet $85.2B (June)", "label": "Fs", "source": "leases_fwm"},
-    {"item": "Oracle leases not yet commenced, 31 Aug 2026", "value": "$288B, 15-19-year terms, commencing Q2 FY27 to FY29 (Nov 2025 $248B; Aug 2025 $99.8B)", "label": "Fs", "source": "oracle_q1fy27"},
-    {"item": "Oracle RPO", "value": "$664B at Q1 FY27 (about 13% converts within 12 months)", "label": "Fs", "source": "oracle_rpo"},
+    {"item": "Oracle leases not yet commenced, 30 Nov 2026", "value": "$263B, 15-19-year terms, commencing FY27 to FY29 (Aug 2026 $288B; Nov 2025 $248B; Aug 2025 $99.8B); part of the fall is leases that started in the quarter", "label": "Fs", "source": "oracle_q2fy27_10q"},
+    {"item": "Oracle RPO", "value": "$638B at Q2 FY27, 30 Nov 2026 ($523B a year before; $664B at Q1 FY27, of which about 13% converts within 12 months); backlog was cut for contracts that Oracle canceled or will not serve", "label": "Fs", "source": "oracle_q2fy27_10q"},
     {"item": "Hyperscaler bond issuance", "value": "$222B gross by Sep 2026, mostly long-dated; 10-year+ hyperscaler bonds about 24% of long corporate issuance and 13% of gross Treasury issuance in 2026", "label": "F", "source": "bis_b140"},
     {"item": "Off-balance-sheet vehicles", "value": "$75-100B of bonds and ABS linked to off-balance-sheet vehicles placed in 2026; Hyperion $27.3B senior secured, A+, T+225 bp vs Meta 20y / 30y at +88 / +98 bp", "label": "F", "source": "bis_b140"},
     {"item": "Debt need", "value": "JLL: more than $700B of permanent debt over 30 months in North America; about $870B of new debt for 100 GW worldwide in 2026-2030; CMBS + ABS $17B in H1 2026 (+29%); AI-related bonds $250B in H1 2026 (IG $218B, HY $32B)", "label": "F", "source": "jll_na"},
@@ -186,6 +186,7 @@
     "sa_half": "SemiAnalysis, Stop Saying Half of 2026 US Datacenter Capacity Is Canceled https://newsletter.semianalysis.com/p/stop-saying-half-of-2026-us-datacenter",
     "leases_fwm": "FourWeekMBA, Meta and Microsoft lead $1.2T of leases not yet on the books https://fourweekmba.com/ai-meta-microsoft-lead-1-2t-of-leases-not-yet-on-the-books/ ; https://aiupdatewatch.com/prices-markets/ai-data-center-lease-commitments/",
     "oracle_q1fy27": "Oracle Q1 FY27 release https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/default.aspx ; FY26 release https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Record-Q4-and-FY-2026-Results-Driven-by-Cloud-Infrastructure--Cloud-Applications/default.aspx",
+    "oracle_q2fy27_10q": "Oracle 10-Q for the quarter to 30 Nov 2026 (read from search extracts; sec.gov refuses plain requests here) https://www.sec.gov/Archives/edgar/data/0001341439/000119312526497485/orcl-20261130.htm ; leases not yet commenced $263B: https://cryptobriefing.com/oracle-263b-data-center-lease-commitments/ ; https://nodiligence.substack.com/p/day-89-oracle-expects-to-defer-110bn ; https://thesystemsledger.substack.com/p/the-backlog-is-somebody-elses-promise",
     "oracle_rpo": "Chip Dispatch, Oracle's $664B backlog meets a $28.5B spending bill https://chipdispatch.com/articles/oracle-s-664-billion-backlog-meets-a-28-5-billion-spending-bill",
     "oracle_cds": "Yahoo Finance, Oracle's credit risk at a record https://finance.yahoo.com/markets/stocks/articles/oracles-credit-risk-time-high-021100593.html ; FourWeekMBA https://fourweekmba.com/ai-oracle-default-insurance-jumps-7-to-356-basis-points/",
     "jupiter_loan": "Bloomberg Government, Banks lend $18B for Oracle-tied data center in New Mexico https://news.bgov.com/artificial-intelligence/banks-lend-18-billion-for-oracle-tied-data-center-in-new-mexico ; https://cryptobriefing.com/banks-sell-oracle-new-mexico-data-center-loans/ ; https://finimize.com/content/oracles-18-billion-new-mexico-data-center-loans-hit-a-speed-bump",

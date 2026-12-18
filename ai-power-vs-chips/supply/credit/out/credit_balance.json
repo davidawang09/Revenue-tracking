@@ -5147,16 +5147,16 @@
    "source": "leases_fwm"
   },
   {
-   "item": "Oracle leases not yet commenced, 31 Aug 2026",
-   "value": "$288B, 15-19-year terms, commencing Q2 FY27 to FY29 (Nov 2025 $248B; Aug 2025 $99.8B)",
+   "item": "Oracle leases not yet commenced, 30 Nov 2026",
+   "value": "$263B, 15-19-year terms, commencing FY27 to FY29 (Aug 2026 $288B; Nov 2025 $248B; Aug 2025 $99.8B); part of the fall is leases that started in the quarter",
    "label": "Fs",
-   "source": "oracle_q1fy27"
+   "source": "oracle_q2fy27_10q"
   },
   {
    "item": "Oracle RPO",
-   "value": "$664B at Q1 FY27 (about 13% converts within 12 months)",
+   "value": "$638B at Q2 FY27, 30 Nov 2026 ($523B a year before; $664B at Q1 FY27, of which about 13% converts within 12 months); backlog was cut for contracts that Oracle canceled or will not serve",
    "label": "Fs",
-   "source": "oracle_rpo"
+   "source": "oracle_q2fy27_10q"
   },
   {
    "item": "Hyperscaler bond issuance",

@@ -1491,11 +1491,11 @@
     }
    ],
    "n_files": 3,
-   "bytes": 432571,
+   "bytes": 433525,
    "record_counts": {
     "supply/credit/inputs/credit_inputs.json::exposures": 12,
     "supply/credit/inputs/credit_inputs.json::groups": 5,
-    "supply/credit/inputs/credit_inputs.json::sources": 26
+    "supply/credit/inputs/credit_inputs.json::sources": 27
    },
    "last_commit": "2026-12-18",
    "access_check": null

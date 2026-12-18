@@ -3270,6 +3270,29 @@ The reconciliation, rent and database tabs, the summary report and this
 README had no stale value outside dated records. Dated sections (here and
 in the doc) keep the numbers of their own run.
 
+### Oracle's 10-Q for the quarter to 30 November 2026 (WORKPLAN row 25 (a2); checked 2026-12-18)
+
+[F, secondary] Leases that Oracle signed but that have not started: $263B at
+30 November, against $288B at 31 August (15-19-year terms, starting in
+fiscal 2027 to 2029). Contracted backlog (RPO): $638B, against $664B at 31
+August and $523B a year before; the 10-Q says backlog was cut for contracts
+that Oracle canceled or will not serve. sec.gov refuses plain requests
+here, so the 10-Q was read from search extracts; three secondary sources give
+the same $263B.
+
+[I] Part of the $25B fall is leases that started in the quarter (they move
+onto the balance sheet), so it does not mean that Oracle owes less. The
+split is in the 10-Q's lease note, which we could not open. The credit
+view's trigger for Oracle (leases not yet started above $300B with no
+matching OpenAI prepayment) is further away. No number in the model moves:
+the lease amount is a text exposure in the credit model, not an input.
+
+Files: `supply/credit/inputs/credit_inputs.json` (text only: two exposures,
+two basis notes and the source `oracle_q2fy27_10q`),
+`supply/credit/out/credit_balance.json` (the exposure text),
+`docgen/gen_summary_report.py` (the watch list and the catalyst row) and
+`report/`.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;

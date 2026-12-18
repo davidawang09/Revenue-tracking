@@ -1193,7 +1193,7 @@ def sec_means():
           f"TrendForce contract prices each quarter. SK hynix and Samsung results (late January). Nvidia’s gross margin against the 71{NDASH}72% guide (24 February). The 2028 HBM talks (2H 2027)."],
          ["If AI is overbuilt, the hyperscalers pay for it.",
           f"They carry the largest share and can afford it: their idle-power charges in 2030 are {hu(ip30['ig4']['cash_pct_of_2028_ocf'][1], 1)}% of operating cash flow at P50 and {hu(ip30['ig4']['cash_pct_of_2028_ocf'][2], 1)}% at P90. The weak points are Oracle ({hu(ip30['oracle']['cash_pct_of_2028_ocf'][1], 1)}% at P50, {hu(ip30['oracle']['cash_pct_of_2028_ocf'][2], 1)}% at P90) and every paper that depends on the labs’ ability to pay: neocloud bonds, loans on lab sites, landlord CMBS and ABS.",
-          "Oracle lease commitments (10-Q for November 2026). Stargate delivery against plan. OpenAI and Anthropic funding rounds."]],
+          "Oracle lease commitments: $263B not yet started at 30 November, against $288B at 31 August (10-Q); the next 10-Q is due in March 2027. Stargate delivery against plan. OpenAI and Anthropic funding rounds."]],
         colw=["24%", "48%", "28%"])
     def lk(*pairs):
         return "".join(f'<div class="lk"><span>{n}</span><span class="pth">{p}</span></div>' for n, p in pairs)
@@ -1829,7 +1829,7 @@ _CX = RT["capex_2027"]["ours"]
 _CV = {r["id"]: r for r in RT["onsite_5y"]["rows"]}["cleanview_uc"]["on_our_basis"][1]
 
 CATALYSTS = [
-    ("14 Dec 2026", "Oracle results (reported)", "Capex guide kept at $90–95B; backlog down to $638B; customers and vendors pay for $110B of outlays", "No change for 2027. More of the chip risk moves to Oracle’s customers and vendors; the 10-Q gives the lease commitments"),
+    ("14 Dec 2026", "Oracle results (reported)", "Capex guide kept at $90–95B; backlog down to $638B; customers and vendors pay for $110B of outlays", "No change for 2027. More of the chip risk moves to Oracle’s customers and vendors. The 10-Q shows $263B of leases not yet started (was $288B at 31 August), well below the $300B trigger of the credit view"),
     ("15 and 22 Dec 2026", "PJM 2029/30 capacity auction closes; results", "A clear at the cap again", "Keeps the plant owners’ rent through mid-2030"),
     ("17 Dec 2026", "Micron results (reported); ERCOT report at the Texas PUC", "Micron: gross margin 87.0%; FQ2 guide $68B at about 87%; the HBM market about triples in 2027 to near $200B, with 2027 HBM prices and volumes set. Texas: we did not find the outcome yet; ERCOT asked the PUC to let nine Batch Zero data centers (about 5 GW of peak load) connect", "Micron is inside our range (our 2027 HBM revenue is about 3.4× 2026): no change. The Texas rules move 2027–2028 grid hookups by several GW"),
     ("Dec 2026 to 1H 2027 (est.)", "ERCOT: the end of its pause, the final Batch Zero classes, then the Batch Zero study",
