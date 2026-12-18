@@ -3858,6 +3858,13 @@ python3 -I sites/site_detail.py sites/out/epoch_us_sites.tsv data/epoch sites/si
 # so run it after those models. It also lists the tracker dates that changed after sites/out/epoch_us_sites.tsv was made.
 # It reads the three hand-kept evidence files in sites/inputs/ and grades the 2027 number by evidence.
 python3 -I sites/site_ledger.py data/epoch
+# Texas-freeze cases for 2028 (about two minutes) and on-time base rates by evidence grade (about 45 seconds). Each one
+# runs the gap model's draws on what the ledger wrote and writes its own file in sites/out/ (texas_freeze_2028.json,
+# arrival_base_rates.json). Then run the ledger again: it shows their results (sections 7d and 7e) only when those files
+# match its own cases and grades
+python3 -I sites/texas_freeze.py
+python3 -I sites/arrival_rates.py
+python3 -I sites/site_ledger.py data/epoch
 
 bash gov/fetch_gov.sh data/gov
 python3 -I gov/eia_region.py data/gov/eia860m/oct2026.xlsx gov/out/eia_region.json
