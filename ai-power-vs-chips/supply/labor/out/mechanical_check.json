@@ -1,0 +1,245 @@
+{
+ "_about": "WP40 (2026-12-18): mechanical crews (plumbers and pipefitters, HVAC mechanics, sheet metal workers) against electricians on our build. Reduced form over 50,000 seeded draws (seed 20261218); reads supply/labor/out/labor_balance.json (WS9) and does not re-run it. Thousand FTE; P10/P50/P90.",
+ "pools_2025_thousand": {
+  "plumbers_pipefitters_at_contractors_and_self_employed": 372.7,
+  "hvacr_at_contractors_and_self_employed": 326.3,
+  "sheet_metal_in_construction_2024": [
+   69.7,
+   82.6,
+   95.2
+  ],
+  "electricians_ws9_2025": [
+   576.0,
+   603.0,
+   620.0
+  ]
+ },
+ "years": {
+  "2027": {
+   "electricians": {
+    "need": [
+     44.1,
+     76.0,
+     126.6
+    ],
+    "cap": [
+     95.0,
+     127.8,
+     178.3
+    ],
+    "cap_ws9": [
+     96.3,
+     128.9,
+     179.2
+    ],
+    "need_over_cap": [
+     0.31,
+     0.58,
+     1.08
+    ],
+    "p_bind_reduced_form": 0.1285,
+    "p_bind_ws9": 0.122
+   },
+   "mechanical": {
+    "plant_share_of_need": 0.108,
+    "need_ratio_to_electricians": [
+     0.586,
+     0.684,
+     0.836
+    ],
+    "need": [
+     29.7,
+     52.4,
+     90.3
+    ],
+    "pool": [
+     780.6,
+     796.1,
+     812.5
+    ],
+    "cap": [
+     72.2,
+     120.0,
+     185.9
+    ],
+    "need_over_cap": [
+     0.22,
+     0.44,
+     0.93
+    ],
+    "p_bind": 0.0802
+   },
+   "p_either_binds": 0.154,
+   "p_both_bind": 0.0547,
+   "p_mechanical_only": 0.0256,
+   "p_mechanical_tighter_than_electricians": 0.1811,
+   "break_even_capable_factor": [
+    0.46,
+    0.55,
+    0.67
+   ],
+   "lift_either_over_electricians": 1.199,
+   "ws9_p_bind_with_mechanical": 0.1463
+  },
+  "2028": {
+   "electricians": {
+    "need": [
+     53.8,
+     92.2,
+     153.2
+    ],
+    "cap": [
+     97.8,
+     131.9,
+     184.0
+    ],
+    "cap_ws9": [
+     99.0,
+     132.9,
+     184.9
+    ],
+    "need_over_cap": [
+     0.37,
+     0.69,
+     1.26
+    ],
+    "p_bind_reduced_form": 0.2148,
+    "p_bind_ws9": 0.196
+   },
+   "mechanical": {
+    "plant_share_of_need": 0.129,
+    "need_ratio_to_electricians": [
+     0.6,
+     0.704,
+     0.856
+    ],
+    "need": [
+     37.1,
+     65.4,
+     112.2
+    ],
+    "pool": [
+     785.2,
+     802.8,
+     823.1
+    ],
+    "cap": [
+     72.9,
+     121.0,
+     187.6
+    ],
+    "need_over_cap": [
+     0.27,
+     0.54,
+     1.14
+    ],
+    "p_bind": 0.1454
+   },
+   "p_either_binds": 0.2523,
+   "p_both_bind": 0.1079,
+   "p_mechanical_only": 0.0375,
+   "p_mechanical_tighter_than_electricians": 0.2176,
+   "break_even_capable_factor": [
+    0.48,
+    0.57,
+    0.7
+   ],
+   "lift_either_over_electricians": 1.174,
+   "ws9_p_bind_with_mechanical": 0.2302
+  }
+ },
+ "either_year": {
+  "p_electricians_reduced_form": 0.2355,
+  "p_mechanical": 0.1547,
+  "p_either_trade": 0.2728,
+  "p_electricians_ws9": 0.21,
+  "ws9_with_mechanical": 0.2432
+ },
+ "sensitivity_2028": {
+  "capable_factor": {
+   "0.40": {
+    "p_mechanical": 0.4962,
+    "p_either": 0.4964
+   },
+   "0.50": {
+    "p_mechanical": 0.3193,
+    "p_either": 0.3256
+   },
+   "0.60": {
+    "p_mechanical": 0.2034,
+    "p_either": 0.2448
+   },
+   "0.75": {
+    "p_mechanical": 0.0997,
+    "p_either": 0.2166
+   },
+   "1.00": {
+    "p_mechanical": 0.0316,
+    "p_either": 0.2148
+   }
+  },
+  "campus_need_ratio": {
+   "0.500": {
+    "p_mechanical": 0.0957,
+    "p_either": 0.2328
+   },
+   "0.575": {
+    "p_mechanical": 0.1278,
+    "p_either": 0.243
+   },
+   "0.750": {
+    "p_mechanical": 0.2152,
+    "p_either": 0.2814
+   }
+  },
+  "max_share_both_trades": {
+   "0.15": {
+    "p_electricians": 0.4384,
+    "p_mechanical": 0.2748,
+    "p_either": 0.4807
+   },
+   "0.20": {
+    "p_electricians": 0.1885,
+    "p_mechanical": 0.1266,
+    "p_either": 0.2315
+   },
+   "0.25": {
+    "p_electricians": 0.074,
+    "p_mechanical": 0.0612,
+    "p_either": 0.1056
+   },
+   "0.30": {
+    "p_electricians": 0.0289,
+    "p_mechanical": 0.0304,
+    "p_either": 0.049
+   }
+  },
+  "stress_capable_0.50_campus_ratio_0.75": {
+   "p_mechanical": 0.4516,
+   "p_either": 0.4516,
+   "ws9_p_bind_with_mechanical": 0.412
+  },
+  "max_share_drawn_separately": {
+   "p_mechanical": 0.1463,
+   "p_either": 0.2795,
+   "ws9_p_bind_with_mechanical": 0.255
+  }
+ },
+ "texas": {
+  "mechanical_per_electrician_tx": 1.07,
+  "mechanical_per_electrician_us": 1.18,
+  "tx_mechanical_tightness_vs_us": 1.1,
+  "semianalysis_tx_electrician_seats_dec_2027": 46000,
+  "implied_tx_mechanical_seats": 31000,
+  "share_of_tx_electricians_pct": 65,
+  "share_of_tx_plumbers_pipefitters_hvac_pct": 41,
+  "note": "Plumbers, pipefitters and HVAC mechanics per electrician (sheet metal left out: no Texas count). Texas has fewer mechanical workers per electrician than the US, so a Texas campus finds mechanical crews about 10% tighter, relative to electricians, than the national figures show. The Texas plumber count is uncertain (F2)."
+ },
+ "verdict": "Mechanical crews bind less often than electricians on our build: P(bind) 8% in 2027 and 15% in 2028 against 13% and 21% for electricians in the same draws (WS9: 12% and 20%). The mechanical pool is larger (803k against 656k in 2028 at P50) and the need is smaller (65k against 92k). Mechanical crews are the tighter trade in 22% of 2028 draws: only when fewer than about 57% as many of their workers as electricians can do data-center work (P50 break-even). Both trades bind in the same high-build draws, so adding mechanical crews lifts WS9's P(bind) from 20% to 23% in 2028 (either year: 21% to 24%). The base case does not change.",
+ "caveats": [
+  "The relative capable share (0.50-1.00, P50 0.75) is our judgment (S): no public figure. It drives the answer.",
+  "BLS counts lump residential plumbers with industrial pipefitters; data-center and gas-plant piping uses the second group.",
+  "Liquid cooling moves work from sheet metal (ducts) to pipefitters (coolant loops); the campus need ratio goes up to 0.75 in the draws.",
+  "Commissioning, test and balance at the end of a build need a few skilled HVAC technicians; a shortage there is a local delay risk that a national count does not show."
+ ]
+}

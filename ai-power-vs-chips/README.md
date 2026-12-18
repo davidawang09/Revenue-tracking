@@ -4754,6 +4754,125 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Labor: mechanical crews against electricians (WP40; 2026-12-18)
+
+Result [E]: electricians stay the trade that binds first. In 50,000 seeded
+draws on our build, mechanical crews (plumbers and pipefitters, HVAC
+mechanics and sheet metal workers) bind in 8% of runs in 2027 and 15% in
+2028; electricians bind in 13% and 21% of the same runs (WS9's own figures:
+12% and 20%). Both trades bind in the same high-build runs, so adding
+mechanical crews lifts WS9's P(bind) from 12% to 15% in 2027 and from 20% to
+23% in 2028 (either year: 21% to 24%). No model input, grade, base number or
+case changes. This closes the gap that WP39 left open ("WS9 models
+electricians only").
+
+Facts [F, secondary] (search text; bls.gov is outside this session's
+allowlist):
+- BLS Occupational Outlook Handbook: plumbers, pipefitters and steamfitters
+  held about 510,600 jobs in 2025 (+7% to 2035); plumbing, heating and
+  air-conditioning contractors employ 65% and 8% are self-employed. HVAC
+  mechanics and installers held about 440,900 jobs in 2025 (+11% to 2035);
+  the same contractors employ 68% and 6% are self-employed. Sheet metal
+  workers held about 127,000 jobs in 2024 (+2% to 2034); the search text did
+  not give their employers, so the construction share (55-75%) is our
+  judgment (S).
+- Texas: about 31,900 HVAC mechanics (BLS OEWS table; location quotient 0.90)
+  and about 44,100 plumbers and pipefitters (a secondary site citing BLS; one
+  scraped table put the same figure under another state, so it is uncertain),
+  against 71,000 electricians (WS9).
+- SemiAnalysis (12 December 2026): mechanical work takes about 23% of site
+  hours and electrical about 40%; fewer HVAC mechanics than electricians can
+  do data-center work (no figure in the free part).
+- Field reports: a staffing executive puts electricians first and mechanical
+  trades second at sites, and says a shift to liquid cooling is "putting a
+  lot more pressure on mechanical trades" (Insurance Journal, 8 July 2026);
+  a search summary cites Uptime Institute on a shortage of HVAC technicians
+  with liquid-cooling experience (the page that carries the quote was not
+  identified); MarketScale reports that mechanical trades constrain the
+  North Texas build.
+
+Method [E] (`supply/labor/mechanical_check.py`, seed 20261218):
+- Electricians: need = a two-piece lognormal fitted to WS9's P10/P50/P90
+  (correlation 0.8 between 2027 and 2028, as in WS9); cap = the max share
+  (15/20/28%) x the construction-electrician pool (WS9's P10/P50/P90). This
+  reduced form gives 13% and 21% against WS9's 12% and 20%; the lift is
+  read as a ratio and put on WS9's figures.
+- Mechanical need = electrician need x [(1 - plant share) x campus ratio +
+  plant share x plant ratio]. Campus ratio 0.50/0.575/0.75 (SemiAnalysis's
+  23% against 40%; liquid cooling pushes it up, prefab down; S for the
+  range). Plant ratio 1.0/1.4/2.0 (pipefitters lead at gas-plant builds; S).
+  Plant share = WS9's P50 on-site share of need (10.8% in 2027, 12.9% in
+  2028).
+- Mechanical pool = BLS jobs x (contractor + self-employed shares), plus
+  sheet metal x its construction share: 373,000 + 326,000 + 83,000 = 782,000
+  (2025), against WS9's 603,000 construction electricians; growth 0.4/0.8/1.5%
+  a year.
+- Mechanical cap = the same max-share draw x the relative capable share
+  (0.50/0.75/1.00; S: no public figure) x the pool.
+
+| Year | Trade | Need, thousand FTE | Cap, thousand FTE | Need / cap | P(bind) |
+|---|---|---|---|---|---|
+| 2027 | Electricians | 76 (44-127) | 128 (95-178) | 0.58 (0.31-1.08) | 13% |
+| 2027 | Mechanical crews | 52 (30-90) | 120 (72-186) | 0.44 (0.22-0.93) | 8% |
+| 2028 | Electricians | 92 (54-153) | 132 (98-184) | 0.69 (0.37-1.26) | 21% |
+| 2028 | Mechanical crews | 65 (37-112) | 121 (73-188) | 0.54 (0.27-1.14) | 15% |
+
+Our read [I]:
+- One judgment drives the answer: the relative capable share. Mechanical
+  crews become the tighter trade only below about 0.57 (2028 break-even,
+  P50; 0.48-0.70), which happens in 22% of 2028 runs. P(mechanical binds in
+  2028) is 50% at 0.4, 32% at 0.5, 20% at 0.6, 10% at 0.75 and 3% at 1.0.
+- With a separate max-share draw for the mechanical trades (less overlap),
+  WS9's 2028 P(bind) with mechanical crews is 26% (central: 23%).
+- Texas is about 10% tighter on mechanical crews than the US: 1.07
+  plumbers, pipefitters and HVAC mechanics per electrician, against 1.18. At
+  SemiAnalysis's Texas peak (46,000 electrician seats, December 2027),
+  mechanical seats are about 31,000: 41% of the state's plumbers,
+  pipefitters and HVAC mechanics, against 65% of its electricians.
+- Rent does not change: the wage-premium part of the labor link (2026 P50
+  $6.0B) is already about twice the electricians' premium alone ($2.9B), so
+  it covers mechanical crews.
+
+Bear case [I]: a low capable share (0.5) and heavy liquid cooling (campus
+ratio 0.75) together. Mechanical crews then bind in 45% of 2028 runs and
+labor as a whole in about 41%, twice the central case. National counts also
+miss two things: BLS lumps residential plumbers with industrial pipefitters,
+and the last weeks of a build need a few factory-trained HVAC technicians to
+commission chillers and coolant units. Both are local delay risks.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030). Labor stays a cost and a local
+delay risk, not a GW limit, in the central case.
+
+Changes:
+- New: `supply/labor/mechanical_check.py`,
+  `supply/labor/inputs/mechanical_inputs.json` (hand-kept) and the outputs
+  `supply/labor/out/mechanical_check.json` and `.md`. Reads
+  `supply/labor/out/labor_balance.json` and `labor_outside_check.json`; the
+  labor model does not run again.
+- `catalog/registry.json`: ws9_labor (record, count + occupations, source,
+  feeds). Catalog: 46 assets in 231 files, problems 0. The rent build ran
+  again; its output is byte-identical. Audit unchanged.
+- Doc: supply tab (rev 739-741: a new check subsection with a table, the
+  WP39 caveat bullet, the first "What it means" bullet, scripts and
+  sources), main tab (rev 1026: bottom-line clause, sources, forty-fifth
+  change log; `docgen/check_call_table.py`: bad 0), database tab (rev 145:
+  ws9_labor row, file count, update of 2026-12-18).
+
+How to run:
+`python3 -I supply/labor/mechanical_check.py supply/labor/inputs/mechanical_inputs.json supply/labor/out`
+(under 1 s); then the catalog chain (catalog, rent, catalog, audit).
+
+Sources:
+[BLS OOH: plumbers, pipefitters and steamfitters](https://www.bls.gov/OOH/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm);
+[BLS OOH: HVAC mechanics and installers](https://www.bls.gov/OOH/installation-maintenance-and-repair/heating-air-conditioning-and-refrigeration-mechanics-and-installers.htm);
+[BLS OOH: sheet metal workers](https://www.bls.gov/ooh/construction-and-extraction/sheet-metal-workers.htm);
+[BLS OEWS: HVAC mechanics by state](https://www.bls.gov/OES/Current/oes499021.htm);
+[America by Numbers: Texas plumbers](https://americabynumbers.com/salary/plumbers-pipefitters-and-steamfitters-employment-outlook-in-texas/);
+[Insurance Journal (8 July 2026)](https://www.insurancejournal.com/news/national/2026/07/08/876657.htm);
+[MarketScale: North Texas data centers boom, mechanical trades constrain](https://www.marketscale.com/industries/engineering-and-construction/texas-data-center-boom-mechanical-contractors-workforce-bottleneck.md);
+[SemiAnalysis: Is the US Running Out of People to Build Datacenters? (12 December 2026)](https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to).
+
 ### Labor: SemiAnalysis's labor model against ours, and stale WS9 numbers fixed (WP39; 2026-12-18)
 
 Result [E]: no model input, grade, base number or case changes.
@@ -6070,6 +6189,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/labor/outside_check.py` | WP39: SemiAnalysis's labor model (2026-12-12) set against the labor balance, the gap model's power path and the rent model's labor link; no random draws |
 | `supply/labor/inputs/outside_check_inputs.json` | Hand-kept: SemiAnalysis's labor figures (F2), the IT-to-facility factors and the share of the premium taken as rent, each with its basis |
 | `supply/labor/out/labor_outside_check.json` | Output of the outside check (intensity, demand, supply, balance, rent, states, verdict and caveat); `labor_outside_check.md` holds its table |
+| `supply/labor/mechanical_check.py` | WP40: mechanical crews (plumbers and pipefitters, HVAC mechanics, sheet metal workers) against electricians on the labor balance; seed 20261218, 50,000 draws |
+| `supply/labor/inputs/mechanical_inputs.json` | Hand-kept: BLS counts and employer shares (F2), the need ratios, the relative capable share and the max share (S), Texas counts and field reports, each with its basis |
+| `supply/labor/out/mechanical_check.json` | Output of the mechanical check (need, pool, cap and P(bind) by trade and year, overlap, break-even capable share, sensitivities, Texas, verdict and caveats); `mechanical_check.md` holds its tables |
 | `supply/trackers/build_trackers.py` | Workstream 10: monthly trackers. Latest values from the repo outputs (WS1, WS7, WS8, WS9, EIA-861M, STEO, C30) or from the inputs; next release dates and the lines that would move the view; writes the release calendar and the doc table |
 | `supply/trackers/inputs/trackers_inputs.json` | The 13 trackers: name, chart row, how often, source URL, release dates with labels (F, F2, E), the lines toward power or chips binding, and what each feeds |
 | `supply/trackers/out/trackers.json` | Output of the tracker script: chart rows, the 33-release calendar (2026-12-11 to 2027-03-12) and the tracker values |
@@ -6186,6 +6308,7 @@ python3 -I supply/transformers/build_transformers.py supply/transformers/inputs/
 python3 -I supply/labor/extract_state_customers.py data/gov/eia861m/sales_revenue.xlsx supply/labor/inputs/state_customers.json
 python3 -I supply/labor/build_labor.py supply/labor/inputs/labor_inputs.json supply/labor/out/labor_balance.json
 python3 -I supply/labor/outside_check.py supply/labor/inputs/outside_check_inputs.json supply/labor/out
+python3 -I supply/labor/mechanical_check.py supply/labor/inputs/mechanical_inputs.json supply/labor/out
 # Grid hookups (workstream 11): reads gov/out/eia861m_states.json, gov/out/gov_ledger.json, the WS1 arrivals and the
 # v4.2 results (for the comparison); its grid path feeds gap model v4.3, and its 2026-2028 grid is copied by hand into
 # the WS8 drivers (grid_gw). For a fresh v4.3 run: this script, the gap model, then WS8 and WS9, then the gap model again.
