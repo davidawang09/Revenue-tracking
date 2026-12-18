@@ -4754,6 +4754,73 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Token balance and China's HBM limit (WP53; 2026-12-18)
+
+Result [E] / [I]: a new test in step 8 of the chip chain asks how fast token
+demand can grow before the fleet runs short, even if every chip ran at
+Google's use level. The fleet absorbs demand growth of 6.6x a year through
+2027 (4.2-13.4x), 4.4x through 2028 (3.4-6.4x), 3.3x through 2029 (2.7-4.3x)
+and 2.8x through 2030 (2.4-3.5x). At 4x a year it runs short in 2029 (82% of
+draws; 35% in 2028); at 5x in 2028 (69%); at 6x in 2028 (86%; 42% already in
+2027); at 3x in 2030 (65%); at 2x not by 2030. The latest counts grow 4-6x a
+year (WP52), so tokens stay scarce in 2028-2029: buyers want more chips than
+the fleet holds, and token prices hold, which backs the money side of the
+2028 outlooks [I]. Separately, memory caps China's move to local chips:
+Chinese HBM3E covers about 800,000 accelerators against Huawei's target of
+about 2 million for 2027 [F].
+
+Facts [F] (Tom's Hardware page opened in full on 18 December 2026): Huawei
+aims to double its AI chip deliveries in 2027 to about 2 million; Morgan
+Stanley estimates that Chinese HBM3E output (CXMT and others) covers only
+about 800,000 accelerators; Huawei asks customers to bring their own HBM and
+offers HBM2 or HBM2E (or LPDDR5) on some products. We use only these supply
+facts of the page.
+
+Method [E] (`chain/build_chain.py`, block "WP53: token balance"; no new
+draws, so no other output moves):
+- Demand in a year = the tokens the fleet serves in 2026 at today's use x
+  g^(year - 2026), for g = 2, 3, 4, 5 and 6.
+- The most the fleet can serve = its benchmark capacity that year x the
+  larger of our use factor that year (0.19-0.22 at P50 in 2027-2030) and
+  Google's 2026 use factor (0.256 at P50; 0.18-0.38), per draw.
+- Short when demand > the most. Break-even growth = (the most / 2026
+  tokens)^(1 / (year - 2026)). Output: `step8_tokens.token_balance` in
+  `chain/out/chain.json` (break-even growth, the chance of a shortfall by
+  year and g, demand over the most, the use factor needed) and one line in
+  `chain/out/chain_table.md`.
+
+Bear case for this read [I]: (1) the counts mix small and frontier models,
+and our capacity is in frontier-model tokens; Google's use factor carries
+its own mix, but a faster move to small or distilled models gives the fleet
+more room; (2) the growth rates are slowing (Google's all-surface count:
+49x, then 6.7x; Microsoft about 2.9x a year), and at 3x a year or less the
+fleet does not run short before 2030 (P50); (3) a 2026 start where demand
+already exceeds today's use would bring the shortfall forward, and one where
+the fleet idles would push it back.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+Changes:
+- `chain/build_chain.py`: the token balance block, the `token_balance` key
+  and one line in `chain/out/chain_table.md`; no other output changes.
+- `chain/inputs/chain_inputs.json`: one source, Tom's Hardware on Huawei's
+  HBM limit (22 in all).
+- `catalog/registry.json` (chain_wafers_to_tokens). Catalog: 46 assets in
+  254 files, problems 0. Rent and audit unchanged.
+- `docgen/gen_summary_report.py` and the report with its PDF: the token and
+  revenue bullets (console errors 0).
+- Doc: main tab (rev 1063: fifty-eighth change log, a token balance
+  paragraph in step 8, a China HBM paragraph after step 5;
+  `docgen/check_call_table.py`: bad 0), database tab (rev 190: the chain row
+  and the update of 2026-12-18).
+
+How to run: `python3 -I chain/build_chain.py` (under a second); then the
+catalog chain. No gap-model run.
+
+Sources:
+[Tom's Hardware: China's Huawei asks customers to bring their own HBM memory (18 December 2026)](https://www.tomshardware.com/tech-industry/semiconductors/chinas-huawei-asks-customers-to-bring-their-own-hbm-memory-as-nvidia-pauses-shipments-targets-2-million-ai-chip-deliveries-but-chinas-homegrown-hbm3e-production-only-enough-for-800-000)
+
 ### Demand signals: ByteDance tokens, Chinese budgets and phones (WP52; 2026-12-18)
 
 Result [I]: three TrendForce items (2-18 December) test the demand side and
@@ -7536,8 +7603,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
-| `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws). Reads the workstream outputs and the gap model and feeds nothing back |
-| `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 21 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks |
+| `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level). Reads the workstream outputs and the gap model and feeds nothing back |
+| `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 22 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52; Tom's Hardware on Huawei's HBM limit added in WP53); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks |
 | `chain/out/chain.json`, `chain/out/chain_table.md` | Output of the chain: the eight steps by year (P50, with P10-P90 for GW and tokens), the checks against WS2, WS3 and WS4b, and the tables of the main tab's section "Chip chain, 2025-2030" |
 | `supply/standby/build_standby.py` | Standby generators for US data centers, 2026-2030 (WP32): need (AI grid halls, AI on-site halls, other data centers, replacement) at today's designs, under grid rules and at one-to-one cover, against US supply by maker; P(short), the break-even cover and the AI grid power that waits for sets (40,000 draws). Reads the gap model and feeds nothing back |
 | `supply/standby/inputs/standby_inputs.json` | Hand-kept inputs of the standby check (2026-12-18): 13 sources; price per GW; seven makers with 2026 data-center revenue, growth and US share; cover by hall type and the two rule cases; US replacement need; the non-US loads (non-AI and China AI) for the world check |

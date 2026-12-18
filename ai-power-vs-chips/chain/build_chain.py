@@ -725,6 +725,34 @@ google_check = {
     "note": "use factor = inference share x average load x workload factor. Google's is its token count over its TPU fleet's benchmark capacity (the part not rented out)."
 }
 
+# WP53: token balance. Demand starts at what the fleet serves in 2026 (today's use) and grows g a year; the fleet's
+# most is its benchmark capacity at the larger of our use factor that year and Google's 2026 use factor (per draw).
+# No new draws, so the other outputs do not move.
+use_y = {y: inf[y] * load * work for y in YEARS}
+max_tps = {y: cap_tps[y] * np.maximum(use_y[y], g_real) for y in YEARS}
+TB_YEARS = [2027, 2028, 2029, 2030]
+TB_G = [2.0, 3.0, 4.0, 5.0, 6.0]
+token_balance = {
+    "note": "WP53. Demand = tokens served in 2026 at today's use x g^(year - 2026). Most the fleet can serve = capacity at benchmark x max(our use factor that year, Google's 2026 use factor). Short when demand > most. Break-even growth = (most / 2026 tokens)^(1 / (year - 2026)).",
+    "google_use_factor_p50": r(np.median(g_real), 3),
+    "our_use_factor_p50": {str(y): r(np.median(use_y[y]), 3) for y in YEARS},
+    "breakeven_growth_x_a_year": {str(y): trip((max_tps[y] / real_tps[2026]) ** (1.0 / (y - 2026)), 2) for y in TB_YEARS},
+    "breakeven_growth_at_todays_use_x_a_year": {str(y): trip((real_tps[y] / real_tps[2026]) ** (1.0 / (y - 2026)), 2) for y in TB_YEARS},
+    "p_short": {}, "demand_over_most_p50": {}, "use_factor_needed_p50": {}, "first_short_year_p50": {}}
+for g in TB_G:
+    k = "%.0fx" % g
+    token_balance["p_short"][k], token_balance["demand_over_most_p50"][k], token_balance["use_factor_needed_p50"][k] = {}, {}, {}
+    first = None
+    for y in TB_YEARS:
+        dem = real_tps[2026] * g ** (y - 2026)
+        token_balance["p_short"][k][str(y)] = r(float((dem > max_tps[y]).mean()), 3)
+        ratio = float(np.median(dem / max_tps[y]))
+        token_balance["demand_over_most_p50"][k][str(y)] = r(ratio, 2)
+        token_balance["use_factor_needed_p50"][k][str(y)] = r(np.median(dem / cap_tps[y]), 3)
+        if first is None and ratio > 1:
+            first = y
+    token_balance["first_short_year_p50"][k] = first
+
 # Demand growth checks (annualized)
 D = T["demand"]
 ga = D["google_all_surfaces_per_month"]
@@ -833,7 +861,8 @@ out = {
     "step4_check_revenue_per_package": rev_per_pkg,
     "step6_gw": gw_tab,
     "step7_power": {"by_year": power_tab, "grid_by_region": regions, "non_us_destinations_2026h1": dest},
-    "step8_tokens": {"reference": T["_note"], "results": tokens, "google_check": google_check, "demand_checks": demand},
+    "step8_tokens": {"reference": T["_note"], "results": tokens, "google_check": google_check, "demand_checks": demand,
+                     "token_balance": token_balance},
     "checks": checks,
 }
 os.makedirs(os.path.join(ROOT, "chain", "out"), exist_ok=True)
@@ -988,7 +1017,12 @@ L += ["", "Google check: Google's 3.2 quadrillion tokens a month (May 2026) over
       "Demand growth (x a year): Google all surfaces %s (May 2025 to May 2026); Google API %s (Oct 2026, year on year); OpenAI API about %s (annualized, Oct 2025 to Mar 2026); Microsoft about %s (annualized); OpenRouter paid tokens %sx (Jan to Nov 2026); ByteDance Doubao about %s (Dec 2026, year on year; about %s quadrillion a month; China, outside our basis)."
       % (demand["google_all_surfaces_2025_05_to_2026_05"], demand["google_api_yoy_2026_10"], demand["openai_api_annualized_2025_10_to_2026_03"],
          demand["microsoft_qoq_annualized"], demand["openrouter_paid_tokens_jan_to_nov_2026"],
-         demand["bytedance_doubao_yoy_2026_12"], demand["bytedance_doubao_quadrillion_per_month_2026_12"]), ""]
+         demand["bytedance_doubao_yoy_2026_12"], demand["bytedance_doubao_quadrillion_per_month_2026_12"]),
+      "Token balance (WP53): demand growth the fleet can absorb even at Google's use factor (%s), x a year from 2026, P50 (P10-P90): to 2027 %s (%s-%s), to 2028 %s (%s-%s), to 2029 %s (%s-%s), to 2030 %s (%s-%s). First year demand passes that most, at P50: %s."
+      % (token_balance["google_use_factor_p50"],
+         *[v for y in TB_YEARS for v in (token_balance["breakeven_growth_x_a_year"][str(y)][1], token_balance["breakeven_growth_x_a_year"][str(y)][0], token_balance["breakeven_growth_x_a_year"][str(y)][2])],
+         "; ".join("%s a year: %s (P(short) that year %s)" % (k, v if v else "not by 2030", token_balance["p_short"][k][str(v)] if v else "-")
+                   for k, v in token_balance["first_short_year_p50"].items())), ""]
 with open(os.path.join(ROOT, "chain", "out", "chain_table.md"), "w", encoding="utf-8") as fh:
     fh.write("\n".join(L) + "\n")
 
