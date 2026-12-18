@@ -2689,6 +2689,75 @@ SPP), `sites/site_ledger.py`, `sites/out/site_ledger.json`,
 `report/site_ledger_2027.html` (sections 3c and 7), the summary report (the
 conviction line, the site check and a catalyst row) and `catalog/`.
 
+### On-site rows with no permit record, 2028 (WORKPLAN row 33; 2026-12-18)
+
+Result: AEP's contract with Google dates the Wyoming fuel cells to 2028.
+Documents with a 2028 date now support 17.4 GW, 44% of the 39.8 GW that the
+model switches on in 2028 (was 17.2 GW, 43%). Grade 2 is 10.8 GW, 27% (was
+10.5 GW, 26%). Grade 3 is 14.0 GW, 35% (was 13.9 GW). Grade 4 is 8.4 GW, 21%
+(was 8.7 GW, 22%). On-site rows with no permit record or no single site (P5)
+are now 10.9 GW of the 22.5 GW of 2028 nameplate, 49% (was 11.5 GW, 51%).
+The gap model, the weights and the call do not change.
+
+- Google Wyoming fuel cells (0.39 GW of 2028 nameplate), P5 to P2 [F,
+  secondary]: AEP's Cheyenne Fuel Cell LLC (about 92% AEP, 8% funds advised
+  by Basalt) will own a 702 MW Bloom plant near Cheyenne and sell its power
+  to Google under a 20-year contract; AEP invests about $4 billion, starts
+  construction in 2026 and dates full operation to the end of 2028. No air
+  permit for the fuel cells was found. The model has 0.34 GW of this plant
+  in 2027 and 0.39 GW in 2028 (from SemiAnalysis's 900 MW); the plant is
+  0.70 GW, thus about 0.04 GW of the 2028 step has no document [I]. The 2027
+  class stays P5: AEP gives no date for first power.
+- Google Wyoming J-class plant (0.21 GW of 2028 nameplate), P5 to P3 [Fs]:
+  Oil and Gas Watch lists Wyoming air permit P0040709 for Tallgrass's
+  Cheyenne Power Hub as final on 2026-07-02 (modified on 2026-08-31; draft of
+  2026-05-20), and one newsletter says that the permit covers 42 turbines.
+  Other trackers still show a draft. Google said that it will buy power from
+  the Tallgrass and Black Hills plants. No first-power date: phase 1 has two
+  Mitsubishi M501JAC units (about 1,150 MW), allocated on 2026-05-15, and a
+  frame needs 24-30 months from delivery to power, thus the model's 0.21 GW
+  in 2028 can move to 2029 [I]. The permit list now has two Cheyenne
+  entries (the Tallgrass plant, issued per the tracker, and AEP's fuel cells,
+  none found); the 2027 pool of issued permits with no date (P3) grows from
+  22.3 to 23.4 GW of nameplate. The 2027 grades do not change (the model has
+  no capacity from this plant in 2027).
+- xAI [F, secondary]: no permit was found for the five 380 MW Doosan units
+  or for the 2028 additions in Mississippi; one blog reports that a job
+  listing for the Doosan plant moved from Memphis to Texas, thus the site is
+  not confirmed. In July 2026 Mississippi set dates to retire the temporary
+  turbines; xAI had asked for more time because supply-chain delays held up
+  the 41 permanent turbines. Both rows stay P5.
+- Fuel cells [F, secondary]: a fuel-cell plant needs only a minor permit in
+  most states, and some exempt it (Ohio's minor-source permit for AEP's
+  fuel cells for AWS, October 2025; Bloom says New Jersey exempts its
+  units; the Bay Area district exempts most units). Thus for fuel cells the
+  test is a customer contract with a date (P2), not a permit record. Bloom's
+  results for the third quarter of 2026 give no deliveries by year, thus the
+  Bloom fleet row (1.1 GW) stays P5. That row names AEP among its buyers:
+  AEP's Wyoming plant has its own row and must not also be in the fleet row
+  (check at the next refresh of the project list).
+- Not in the project list: SpaceX's application to TCEQ (2026-11-13) for up
+  to 4.3 GW of Bloom fuel cells at Starbase (with the site's turbines, a
+  major source). The next refresh of the list should test it for 2028 (P4
+  while the application is pending).
+- What the call needs [I]: 9.4-10.5 GW of the 22.4 GW in grades 3 and 4
+  (42-47%; was 43-47%). A slip of more than 11.9-13.0 GW (53-58%; was
+  53-57%) makes power the limit. If money is ample, the bar is 36.1 GW, and a
+  slip of more than 3.7 GW (17%) makes power the limit. The outside median
+  (23.3 GW) is still below the bar. Without SERC's dated load, the dated
+  share would be about 35%.
+- Not searched in this pass (two search batches): Microsoft's other
+  on-site leases, Wartsila, Liberty / PowerBridge, Nexus Hubbard and the two
+  Bergen engine rows (3.0 GW of 2028 nameplate together). They are in
+  WORKPLAN row 33 (b).
+
+Files: `sites/inputs/onsite_permits.json` (two rows, two permit entries, two
+notes), `sites/site_ledger.py` (text only: the new P2 row is named, the P5
+share is computed, and section 7b has the fuel-cell rule),
+`sites/out/site_ledger.json`, `report/site_ledger_2027.html` (sections 4 and
+7), the summary report (the conviction line, the site check and the
+Georgia Power catalyst row change through the numbers) and `catalog/`.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -3441,7 +3510,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group (New Carlisle in PJM from 2026-12-18; it was in MISO) |
 | `sites/site_detail.py` | Named-chip coverage per site and "MW with no named chips" |
 | `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
-| `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 20 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, and the Texas permit rules |
+| `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, and notes (among them the fuel-cell rule and SpaceX's Starbase application) |
 | `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region, and Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC), checks against independent trackers, and state rules |
 | `sites/inputs/extra_sites.json` | Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted |
 | `sites/epoch_explore.py` | Quick look at the Epoch files |

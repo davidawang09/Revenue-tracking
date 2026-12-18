@@ -615,7 +615,7 @@
     "project_list_nameplate_mw": 1700,
     "share": 0.1323,
     "load_gw": 1.125,
-    "permits_found_mw": 22270
+    "permits_found_mw": 23420
    },
    "P4": {
     "text": "The permit is pending or in draft.",
@@ -718,7 +718,7 @@
     "state": "WY",
     "nameplate_2027_mw": 344,
     "permit_class": "P5",
-    "why": "No Wyoming air permit was found."
+    "why": "No Wyoming air permit for the fuel cells was found. AEP dates full operation to the end of 2028 and gives no date for first power (check of 2026-12-18)."
    },
    {
     "project": "xAI Mississippi (41-turbine 1.2 GW plant made permanent; new campuses)",
@@ -808,8 +808,8 @@
     "project": "Google Wyoming (Mitsubishi J-class, >1 GW, with 900 MW of Bloom)",
     "state": "WY",
     "nameplate_2027_mw": 0,
-    "permit_class": "P5",
-    "why": "No Wyoming air permit was found. The model has no capacity from this plant in 2027."
+    "permit_class": "P3",
+    "why": "A permit tracker shows Wyoming's air permit for Tallgrass's plant (P0040709) as final on 2026-07-02, and Google said that it will buy power from the plant. No first-power date is given. The model has no capacity from this plant in 2027 (was P5 until 2026-12-18)."
    },
    {
     "project": "Others (Pacifico GW Ranch, Fermi America, Crusoe/Tallgrass Wyoming, others)",
@@ -999,21 +999,21 @@
    },
    "2": {
     "grid_gw": 9.151,
-    "onsite_gw": 1.355,
-    "total_gw": 10.506,
-    "share": 0.264
+    "onsite_gw": 1.608,
+    "total_gw": 10.759,
+    "share": 0.2703
    },
    "3": {
     "grid_gw": 8.612,
-    "onsite_gw": 5.293,
-    "total_gw": 13.905,
-    "share": 0.3494
+    "onsite_gw": 5.429,
+    "total_gw": 14.041,
+    "share": 0.3528
    },
    "4": {
     "grid_gw": 1.21,
-    "onsite_gw": 7.433,
-    "total_gw": 8.743,
-    "share": 0.2197
+    "onsite_gw": 7.044,
+    "total_gw": 8.354,
+    "share": 0.2099
    }
   },
   "grid_by_region": {
@@ -1198,16 +1198,16 @@
    "P2": {
     "text": "The owner dates first power (or this step) to 2028 under a signed customer contract. A final permit was not confirmed.",
     "grade": 2,
-    "project_list_nameplate_mw": 2100,
-    "share": 0.0934,
-    "load_gw": 1.355
+    "project_list_nameplate_mw": 2493,
+    "share": 0.1109,
+    "load_gw": 1.608
    },
    "P3": {
     "text": "Permit issued. No tenant is named, or no date is given.",
     "grade": 3,
-    "project_list_nameplate_mw": 5200,
-    "share": 0.2313,
-    "load_gw": 3.354
+    "project_list_nameplate_mw": 5410,
+    "share": 0.2407,
+    "load_gw": 3.49
    },
    "P4": {
     "text": "The permit is pending or in draft.",
@@ -1219,9 +1219,9 @@
    "P5": {
     "text": "No permit record was found, or the row is a fleet at more than one site.",
     "grade": 4,
-    "project_list_nameplate_mw": 11523,
-    "share": 0.5126,
-    "load_gw": 7.433
+    "project_list_nameplate_mw": 10920,
+    "share": 0.4858,
+    "load_gw": 7.044
    },
    "P6": {
     "text": "The owner dates first power after 2028.",
@@ -1306,15 +1306,15 @@
     "project": "Google Wyoming fuel cells (Bloom, 900 MW)",
     "state": "WY",
     "nameplate_2028_mw": 393,
-    "permit_class_2028": "P5",
-    "why": "No Wyoming air permit was found."
+    "permit_class_2028": "P2",
+    "why": "AEP's Cheyenne Fuel Cell LLC will own a 702 MW Bloom plant and sell its power to Google under a 20-year contract. AEP dates full operation to the end of 2028 (reports of AEP's announcement). No air permit for the fuel cells was found; fuel cells need only a minor permit in most states. The model has 0.34 GW in 2027 and 0.39 GW in 2028 (from SemiAnalysis's 900 MW); the plant is 0.70 GW, thus about 0.04 GW of the 2028 step has no document [I] (was P5 until 2026-12-18)."
    },
    {
     "project": "xAI Mississippi (41-turbine 1.2 GW plant made permanent; new campuses)",
     "state": "MS",
     "nameplate_2028_mw": 1000,
     "permit_class_2028": "P5",
-    "why": "The Mississippi permit covers 1.2 GW (41 turbines): 0.79 GW of it ran before 2027 and the rest is in the 2027 step. No permit was found for the 2028 additions."
+    "why": "The Mississippi permit covers 1.2 GW (41 turbines): 0.79 GW of it ran before 2027 and the rest is in the 2027 step. No permit was found for the 2028 additions (check of 2026-12-18)."
    },
    {
     "project": "Meta and Williams (Socrates follow-ons, Aquila Utah)",
@@ -1356,7 +1356,7 @@
     "state": "",
     "nameplate_2028_mw": 1110,
     "permit_class_2028": "P5",
-    "why": "Fuel cells at more than one site; the documents are the maker's contracts."
+    "why": "Fuel cells at more than one site; the documents are the maker's contracts. No contract with a 2028 date for a site was found, and Bloom's results for the third quarter of 2026 give no deliveries by year (check of 2026-12-18). The row names AEP among its buyers; AEP's Wyoming plant for Google has its own row, thus this row must not count it."
    },
    {
     "project": "Fermi America, Pacifico, Dynamis fleets, Crusoe Wyoming and other named sites",
@@ -1377,7 +1377,7 @@
     "state": "MS",
     "nameplate_2028_mw": 800,
     "permit_class_2028": "P5",
-    "why": "No permit for the 380 MW Doosan units was found."
+    "why": "No permit for the 380 MW Doosan units was found (check of 2026-12-18). The Mississippi permit covers 41 smaller simple-cycle turbines. One blog reports that a job listing for the Doosan plant moved from Memphis to Texas, thus the site is not confirmed."
    },
    {
     "project": "Chevron / Microsoft Project Kilby, West Texas (2.67 GW)",
@@ -1397,8 +1397,8 @@
     "project": "Google Wyoming (Mitsubishi J-class, >1 GW, with 900 MW of Bloom)",
     "state": "WY",
     "nameplate_2028_mw": 210,
-    "permit_class_2028": "P5",
-    "why": "No Wyoming air permit was found."
+    "permit_class_2028": "P3",
+    "why": "A permit tracker shows Wyoming's air permit P0040709 as final on 2026-07-02 (modified on 2026-08-31); other trackers still show a draft. Google said that it will buy power from the plant. No first-power date is given: phase 1 has two Mitsubishi M501JAC units (about 1,150 MW), allocated on 2026-05-15, and a frame needs 24 to 30 months from delivery to power. Thus the model's 0.21 GW in 2028 can move to 2029 [I] (was P5 until 2026-12-18)."
    },
    {
     "project": "Others (Pacifico GW Ranch, Fermi America, Crusoe/Tallgrass Wyoming, others)",
@@ -1417,24 +1417,24 @@
   "breakeven": {
    "simple": {
     "power_switched_on_gw": 26.78,
-    "from_grades_3_and_4_gw": 9.63,
-    "share_of_grades_3_and_4": 0.4253,
+    "from_grades_3_and_4_gw": 9.38,
+    "share_of_grades_3_and_4": 0.4188,
     "slip_that_makes_power_the_limit_gw": 13.02,
-    "slip_share_of_grades_3_and_4": 0.5747
+    "slip_share_of_grades_3_and_4": 0.5812
    },
    "path_scaled": {
     "power_switched_on_gw": 27.9,
-    "from_grades_3_and_4_gw": 10.75,
-    "share_of_grades_3_and_4": 0.4746,
+    "from_grades_3_and_4_gw": 10.49,
+    "share_of_grades_3_and_4": 0.4686,
     "slip_that_makes_power_the_limit_gw": 11.9,
-    "slip_share_of_grades_3_and_4": 0.5254
+    "slip_share_of_grades_3_and_4": 0.5314
    },
    "chips_at_capacity": {
     "power_switched_on_gw": 36.1,
-    "from_grades_3_and_4_gw": 18.95,
-    "share_of_grades_3_and_4": 0.8366,
+    "from_grades_3_and_4_gw": 18.7,
+    "share_of_grades_3_and_4": 0.8348,
     "slip_that_makes_power_the_limit_gw": 3.7,
-    "slip_share_of_grades_3_and_4": 0.1634
+    "slip_share_of_grades_3_and_4": 0.1652
    },
    "basis": "simple: the base case with power switched on changed in 2028 alone. path_scaled and chips_at_capacity: recon/out/recon.json, breakeven_power (the whole power path scaled; chips from our model, or chips at the capacity of the supply chain)."
   },

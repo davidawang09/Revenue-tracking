@@ -125,11 +125,11 @@
    "part": "Wyoming",
    "cls": "P5",
    "permits": [
-    "cheyenne"
+    "cheyenne_fuel_cells"
    ],
-   "why": "No Wyoming air permit was found.",
-   "cls_2028": "P5",
-   "why_2028": "No Wyoming air permit was found."
+   "why": "No Wyoming air permit for the fuel cells was found. AEP dates full operation to the end of 2028 and gives no date for first power (check of 2026-12-18).",
+   "cls_2028": "P2",
+   "why_2028": "AEP's Cheyenne Fuel Cell LLC will own a 702 MW Bloom plant and sell its power to Google under a 20-year contract. AEP dates full operation to the end of 2028 (reports of AEP's announcement). No air permit for the fuel cells was found; fuel cells need only a minor permit in most states. The model has 0.34 GW in 2027 and 0.39 GW in 2028 (from SemiAnalysis's 900 MW); the plant is 0.70 GW, thus about 0.04 GW of the 2028 step has no document [I] (was P5 until 2026-12-18)."
   },
   {
    "row": "xAI Mississippi",
@@ -140,7 +140,7 @@
    ],
    "why": "Mississippi issued the permit for 41 turbines (1.2 GW) and upheld it in November 2026.",
    "cls_2028": "P5",
-   "why_2028": "The Mississippi permit covers 1.2 GW (41 turbines): 0.79 GW of it ran before 2027 and the rest is in the 2027 step. No permit was found for the 2028 additions."
+   "why_2028": "The Mississippi permit covers 1.2 GW (41 turbines): 0.79 GW of it ran before 2027 and the rest is in the 2027 step. No permit was found for the 2028 additions (check of 2026-12-18)."
   },
   {
    "row": "Meta and Williams",
@@ -201,7 +201,7 @@
    "permits": [],
    "why": "Fuel cells at more than one site. Most fuel-cell sites need only a minor permit, thus the documents for this row are the maker's contracts.",
    "cls_2028": "P5",
-   "why_2028": "Fuel cells at more than one site; the documents are the maker's contracts."
+   "why_2028": "Fuel cells at more than one site; the documents are the maker's contracts. No contract with a 2028 date for a site was found, and Bloom's results for the third quarter of 2026 give no deliveries by year (check of 2026-12-18). The row names AEP among its buyers; AEP's Wyoming plant for Google has its own row, thus this row must not count it."
   },
   {
    "row": "Fermi America, Pacifico",
@@ -231,7 +231,7 @@
    "permits": [],
    "why": "The Mississippi permit covers the 41 smaller turbines. No permit for the 380 MW Doosan units was found.",
    "cls_2028": "P5",
-   "why_2028": "No permit for the 380 MW Doosan units was found."
+   "why_2028": "No permit for the 380 MW Doosan units was found (check of 2026-12-18). The Mississippi permit covers 41 smaller simple-cycle turbines. One blog reports that a job listing for the Doosan plant moved from Memphis to Texas, thus the site is not confirmed."
   },
   {
    "row": "Chevron / Microsoft Project Kilby",
@@ -258,13 +258,13 @@
   {
    "row": "Google Wyoming",
    "part": "",
-   "cls": "P5",
+   "cls": "P3",
    "permits": [
     "cheyenne"
    ],
-   "why": "No Wyoming air permit was found. The model has no capacity from this plant in 2027.",
-   "cls_2028": "P5",
-   "why_2028": "No Wyoming air permit was found."
+   "why": "A permit tracker shows Wyoming's air permit for Tallgrass's plant (P0040709) as final on 2026-07-02, and Google said that it will buy power from the plant. No first-power date is given. The model has no capacity from this plant in 2027 (was P5 until 2026-12-18).",
+   "cls_2028": "P3",
+   "why_2028": "A permit tracker shows Wyoming's air permit P0040709 as final on 2026-07-02 (modified on 2026-08-31); other trackers still show a draft. Google said that it will buy power from the plant. No first-power date is given: phase 1 has two Mitsubishi M501JAC units (about 1,150 MW), allocated on 2026-05-15, and a frame needs 24 to 30 months from delivery to power. Thus the model's 0.21 GW in 2028 can move to 2029 [I] (was P5 until 2026-12-18)."
   },
   {
    "row": "Others (Pacifico",
@@ -323,7 +323,7 @@
     "https://mississippitoday.org/2026/03/10/xai-permit-approved-southaven/",
     "https://www.datacenterdynamics.com/en/news/musks-xai-gets-go-ahead-for-41-natural-gas-turbines-in-mississippi-to-power-colossus-data-centers"
    ],
-   "note": "The board upheld the permit after the hearing of 9 and 10 November 2026. An appeal continues. Up to 27 turbines ran before the permit, thus part of this capacity started before 2027."
+   "note": "The board upheld the permit after the hearing of 9 and 10 November 2026. An appeal continues. Up to 27 turbines ran before the permit, thus part of this capacity started before 2027. In July 2026 the state set dates to retire the temporary turbines; xAI had asked for more time because supply-chain delays held up the 41 permanent turbines (Mississippi Today, 2026-07-31: https://mississippitoday.org/2026/07/31/southaven-xai-turbines-deadline/)."
   },
   {
    "id": "el_paso",
@@ -660,23 +660,48 @@
   },
   {
    "id": "cheyenne",
-   "project": "Tallgrass and Crusoe, Cheyenne (Project Jade)",
+   "project": "Tallgrass Cheyenne Power Hub, phase 1, for Google's Cheyenne campus (was Crusoe's Project Jade)",
+   "place": "Cheyenne",
+   "state": "WY",
+   "agency": "Wyoming Department of Environmental Quality",
+   "permit": "air permit P0040709 (draft of 2026-05-20; final of 2026-07-02 and modified final of 2026-08-31, per a permit tracker)",
+   "status": "issued",
+   "date": "2026-07-02",
+   "nameplate_mw": 1150,
+   "equipment": "two Mitsubishi M501JAC units in combined cycle (phase 1) and 40 smaller turbines",
+   "tenant": "Google (Google's Wyoming announcement)",
+   "first_power": "not dated",
+   "cls": "P3",
+   "label": "Fs",
+   "sources": [
+    "https://oilandgaswatch.org/alert/be90f260-887b-40d9-acb4-8fdcbeeaf12c",
+    "https://measuredai.substack.com/p/google-wyoming-data-centers",
+    "https://www.compute-atlas.com/facilities/tallgrass-cheyenne-power-hub-wy",
+    "https://www.datacenterdynamics.com/en/news/crusoe-gets-go-ahead-for-18gw-data-center-campus-and-power-plant-in-cheyenne-wyoming"
+   ],
+   "note": "Other trackers still show the permit as a draft, thus the status rests on one tracker of the state's records and one newsletter (check of 2026-12-18; was none found). A draft-permit summary lists two combined-cycle units of up to 664 MW each and 40 smaller turbines (42 in all). Tallgrass and Mitsubishi Power allocated the two M501JAC units to phase 1 on 2026-05-15. Black Hills' Cheyenne Prairie expansion (692 MW, simple cycle) is a separate utility plant; reports say that its air permit was approved in August 2026. The county approved the campus when Crusoe led it."
+  },
+  {
+   "id": "cheyenne_fuel_cells",
+   "project": "AEP Cheyenne Fuel Cell plant for Google (Bloom, 702 MW)",
    "place": "Cheyenne",
    "state": "WY",
    "agency": "Wyoming Department of Environmental Quality",
    "permit": "none found",
    "status": "none found",
    "date": "",
-   "nameplate_mw": 2700,
-   "equipment": "gas turbines and fuel cells",
-   "tenant": "Google (reported)",
-   "first_power": "first buildings hoped for 2027",
+   "nameplate_mw": 702,
+   "equipment": "Bloom solid-oxide fuel cells",
+   "tenant": "Google (20-year power purchase agreement)",
+   "first_power": "full operation by the end of 2028 (AEP); construction from 2026",
    "cls": "P5",
    "label": "F2",
    "sources": [
-    "https://www.datacenterdynamics.com/en/news/crusoe-gets-go-ahead-for-18gw-data-center-campus-and-power-plant-in-cheyenne-wyoming"
+    "https://superpowerdaily.com/posts/aep-will-invest-about-4-billion-in-a-fuel-cell-project-to-supply-google",
+    "https://datacentrecentral.substack.com/p/google-just-signed-its-second-wyoming",
+    "https://voltgridnews.com/story/google-s-wyoming-data-center-702-mw-bloom-fuel-cell-plant-2-7-gw-black"
    ],
-   "note": "The county approved the campus. No air permit was found."
+   "note": "Cheyenne Fuel Cell LLC is about 92% AEP and 8% funds advised by Basalt Infrastructure Partners; AEP invests about $4 billion. One newsletter writes of an air permit with a 900 MW ceiling, which may be for Crusoe's earlier plan at the same place; another found no air permit for the fuel cells, and we found none (check of 2026-12-18). Fuel cells need only a minor permit in most states (see the notes)."
   },
   {
    "id": "socrates_younger",
@@ -761,6 +786,8 @@
   "The Abilene row of the project list shows 933 MW. This was the first application (27 LM2500 turbines). The draft permit of 2026-08-11 covers 39 turbines and about 1,330 MW.",
   "The ledger keeps all of Goodnight's 2027 step as on-site power. One tracker says that the first four buildings take grid power. Armstrong County is in the service area of Southwestern Public Service (SPP), not ERCOT.",
   "Some sites ran turbines before a permit was issued (xAI: up to 27 units). A permit class shows the paper record, not a hard limit.",
-  "New Albany, Ohio (site tracker, pull of 2026-12-15). Williams' Socrates South (200 MW) was placed in service in late July 2026 (Williams' 10-Q). Socrates North (200 MW) ran in part on 2026-12-01; the tracker dates full operation to February 2027. EdgeConneX PowerConneX 1 (120 MW, Ohio case 25-0090-EL-BLN) started its first engines in September 2026 and is due to have all engines by February 2027. AEP Ohio supplies up to 250 MW from the Green Chapel substation from March 2026 to December 2028 (Ohio case 25-1096-EL-AEC). These three plants are in the 2026 base. The two entries of the permit list are the plants with later dates."
+  "New Albany, Ohio (site tracker, pull of 2026-12-15). Williams' Socrates South (200 MW) was placed in service in late July 2026 (Williams' 10-Q). Socrates North (200 MW) ran in part on 2026-12-01; the tracker dates full operation to February 2027. EdgeConneX PowerConneX 1 (120 MW, Ohio case 25-0090-EL-BLN) started its first engines in September 2026 and is due to have all engines by February 2027. AEP Ohio supplies up to 250 MW from the Green Chapel substation from March 2026 to December 2028 (Ohio case 25-1096-EL-AEC). These three plants are in the 2026 base. The two entries of the permit list are the plants with later dates.",
+  "Fuel cells (check of 2026-12-18). A fuel-cell plant needs only a minor permit in most states, and some states exempt it: Ohio issued a minor-source permit for AEP's fuel cells for AWS in October 2025, Bloom says that New Jersey exempts its units, and the Bay Area air district exempts most units and reviews health risk from about 20 MW. Larger plants do get permits: New Mexico's draft permit for Project Jupiter (2026-07-29) and a draft county permit for a 1.2 GW fuel-cell plant at a planned data center in Casa Grande, Arizona. Thus a permit record is a weak test for a fuel-cell row. The test that we use is a customer contract with a date (class P2), as for AEP's Wyoming plant for Google.",
+  "SpaceX applied to TCEQ on 2026-11-13 for up to 4.3 GW of Bloom fuel cells at Starbase, Texas; with the site's gas turbines, the site passes the 250-ton major-source threshold (reports of the application). The project list has no row for it. The next refresh of the list should test it for 2028 (class P4 while the application is pending)."
  ]
 }
