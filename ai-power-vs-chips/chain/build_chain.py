@@ -753,6 +753,49 @@ for g in TB_G:
             first = y
     token_balance["first_short_year_p50"][k] = first
 
+# WP55: outside check of the fleet's capacity growth against Epoch AI's inference capacity of chips sold to date
+# (IPI, GB300 equivalents). Epoch's quarterly additions are carried forward at a fitted growth a year from Q2 2026;
+# the cumulative growth to Q2 2027 and Q2 2028 then replaces our growth from 2026 (our 2026 base kept).
+EP = T["epoch_inference_capacity"]
+cum = EP["cum_capacity_gb300e_m"]
+qs = sorted(cum)
+last_add = cum[qs[-1]] - cum[qs[-2]]
+
+
+def epoch_growth(g_year, years=2):
+    q, c, a, out = g_year ** 0.25, cum[qs[-1]], last_add, []
+    for _ in range(years):
+        s = 0.0
+        for _ in range(4):
+            a *= q
+            s += a
+        out.append((c + s) / c)
+        c += s
+    return out
+
+
+ours_cap_growth = {y: cap_tps[y] / cap_tps[y - 1] for y in (2026, 2027, 2028)}
+epoch_check = {
+    "note": "WP55. Epoch: agentic inference capacity of AI chips sold to date, Q2 2025 to Q2 2026; our capacity at benchmark, year average. Cases carry Epoch's Q2 2026 additions forward at its fitted growth a year (inference 3.2x; compute trend 2.5x as a low case) and replace our capacity growth after 2026; the use factors and the 2026 tokens stay ours.",
+    "epoch_growth_q2_2025_to_q2_2026": EP["growth_q2_2025_to_q2_2026"], "epoch_growth_ui90": EP["growth_ui90"],
+    "epoch_additions_growth_q2_2025_to_q2_2026": EP["additions_growth_q2_2025_to_q2_2026"],
+    "epoch_last_quarter_additions_gb300e_m": r(last_add, 3),
+    "ours_capacity_growth_x": {str(y): trip(v, 2) for y, v in ours_cap_growth.items()},
+    "ours_two_year_growth_2026_to_2028_p50": r(np.median(cap_tps[2028] / cap_tps[2026]), 2),
+    "cases": {}}
+for name, gy in (("inference_trend", EP["fitted_additions_growth_inference"]), ("compute_trend", EP["fitted_additions_growth_compute_trend"])):
+    g27, g28 = epoch_growth(gy)
+    most27 = cap_tps[2026] * g27 * np.maximum(use_y[2027], g_real)
+    most28 = cap_tps[2026] * g27 * g28 * np.maximum(use_y[2028], g_real)
+    case = {"additions_growth_x_a_year": gy, "capacity_growth_2027": r(g27, 2), "capacity_growth_2028": r(g28, 2),
+            "two_year_growth_2026_to_2028": r(g27 * g28, 2),
+            "breakeven_growth_x_a_year": {"2027": trip(most27 / real_tps[2026], 2), "2028": trip((most28 / real_tps[2026]) ** 0.5, 2)},
+            "p_short": {}}
+    for g in (4.0, 5.0, 6.0):
+        case["p_short"]["%.0fx" % g] = {"2027": r(float((real_tps[2026] * g > most27).mean()), 3),
+                                        "2028": r(float((real_tps[2026] * g ** 2 > most28).mean()), 3)}
+    epoch_check["cases"][name] = case
+
 # Demand growth checks (annualized)
 D = T["demand"]
 ga = D["google_all_surfaces_per_month"]
@@ -862,7 +905,7 @@ out = {
     "step6_gw": gw_tab,
     "step7_power": {"by_year": power_tab, "grid_by_region": regions, "non_us_destinations_2026h1": dest},
     "step8_tokens": {"reference": T["_note"], "results": tokens, "google_check": google_check, "demand_checks": demand,
-                     "token_balance": token_balance},
+                     "token_balance": token_balance, "epoch_check": epoch_check},
     "checks": checks,
 }
 os.makedirs(os.path.join(ROOT, "chain", "out"), exist_ok=True)
@@ -1022,7 +1065,17 @@ L += ["", "Google check: Google's 3.2 quadrillion tokens a month (May 2026) over
       % (token_balance["google_use_factor_p50"],
          *[v for y in TB_YEARS for v in (token_balance["breakeven_growth_x_a_year"][str(y)][1], token_balance["breakeven_growth_x_a_year"][str(y)][0], token_balance["breakeven_growth_x_a_year"][str(y)][2])],
          "; ".join("%s a year: %s (P(short) that year %s)" % (k, v if v else "not by 2030", token_balance["p_short"][k][str(v)] if v else "-")
-                   for k, v in token_balance["first_short_year_p50"].items())), ""]
+                   for k, v in token_balance["first_short_year_p50"].items())),
+      "Outside check (WP55, Epoch AI): inference capacity of chips sold to date grew %s (%s-%s) from Q2 2025 to Q2 2026; ours grows %s (%s-%s) from 2025 to 2026 and %s from 2026 to 2028. With Epoch's additions carried forward at 3.2x a year, capacity grows %s to 2027 and %s to 2028 (two years %s); break-even growth to 2027 %s, to 2028 %s. At 2.5x a year (compute trend): two years %s; break-even to 2027 %s, to 2028 %s; P(short) in 2028 at 4x a year %s."
+      % (epoch_check["epoch_growth_q2_2025_to_q2_2026"], epoch_check["epoch_growth_ui90"][0], epoch_check["epoch_growth_ui90"][1],
+         epoch_check["ours_capacity_growth_x"]["2026"][1], epoch_check["ours_capacity_growth_x"]["2026"][0], epoch_check["ours_capacity_growth_x"]["2026"][2],
+         epoch_check["ours_two_year_growth_2026_to_2028_p50"],
+         epoch_check["cases"]["inference_trend"]["capacity_growth_2027"], epoch_check["cases"]["inference_trend"]["capacity_growth_2028"],
+         epoch_check["cases"]["inference_trend"]["two_year_growth_2026_to_2028"],
+         epoch_check["cases"]["inference_trend"]["breakeven_growth_x_a_year"]["2027"][1], epoch_check["cases"]["inference_trend"]["breakeven_growth_x_a_year"]["2028"][1],
+         epoch_check["cases"]["compute_trend"]["two_year_growth_2026_to_2028"],
+         epoch_check["cases"]["compute_trend"]["breakeven_growth_x_a_year"]["2027"][1], epoch_check["cases"]["compute_trend"]["breakeven_growth_x_a_year"]["2028"][1],
+         epoch_check["cases"]["compute_trend"]["p_short"]["4x"]["2028"]), ""]
 with open(os.path.join(ROOT, "chain", "out", "chain_table.md"), "w", encoding="utf-8") as fh:
     fh.write("\n".join(L) + "\n")
 

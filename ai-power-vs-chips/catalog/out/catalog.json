@@ -2401,7 +2401,7 @@
     "chain/out/chain.json",
     "chain/out/chain_table.md"
    ],
-   "source": "Our workstream outputs (WS2, WS3, WS4b, WS4c and WS21, WS11 and WS19, WS12 and WS22, WS15, WS24, WS25, gap model v4.11, the rent model); Nvidia, Broadcom and AMD results; DigiTimes, Morgan Stanley (as reported) and TrendForce on CoWoS and HBM; SemiAnalysis InferenceMAX and InferenceX, Nvidia and CoreWeave on tokens per MW; Alphabet, Microsoft and OpenAI token counts; all but the company releases as search results; TrendForce's 3Q26 ranking of fabless chip designers, a cross-check of step 4 (WP51), page opened in full; ByteDance's token count and the Chinese clouds' 2027 budget shift (TrendForce), demand checks and step 5 context (WP52), pages opened in full; Huawei's HBM limit (Tom's Hardware), step 5 context, and the token balance, our own draws (WP53)",
+   "source": "Our workstream outputs (WS2, WS3, WS4b, WS4c and WS21, WS11 and WS19, WS12 and WS22, WS15, WS24, WS25, gap model v4.11, the rent model); Nvidia, Broadcom and AMD results; DigiTimes, Morgan Stanley (as reported) and TrendForce on CoWoS and HBM; SemiAnalysis InferenceMAX and InferenceX, Nvidia and CoreWeave on tokens per MW; Alphabet, Microsoft and OpenAI token counts; all but the company releases as search results; TrendForce's 3Q26 ranking of fabless chip designers, a cross-check of step 4 (WP51), page opened in full; ByteDance's token count and the Chinese clouds' 2027 budget shift (TrendForce), demand checks and step 5 context (WP52), pages opened in full; Huawei's HBM limit (Tom's Hardware), step 5 context, and the token balance, our own draws (WP53); Epoch AI's inference capacity and compute additions of chips sold, a step 8 outside check, pages opened in full (WP55)",
    "source_type": "model output, company results, benchmarks, press",
    "host": "search snippets; newsletter.semianalysis.com and www.trendforce.com (open)",
    "access": "session",
@@ -2412,11 +2412,11 @@
    "files": [
     {
      "path": "chain/build_chain.py",
-     "what": "The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws). Reads the workstream outputs and the gap model and feeds nothing back"
+     "what": "The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold. Reads the workstream outputs and the gap model and feeds nothing back"
     },
     {
      "path": "chain/inputs/chain_inputs.json",
-     "what": "Hand-kept inputs of the chain (2026-12-18): 21 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks"
+     "what": "Hand-kept inputs of the chain (2026-12-18): 24 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52; Tom's Hardware on Huawei's HBM limit added in WP53; Epoch AI's inference capacity and compute additions of chips sold added in WP55); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks"
     },
     {
      "path": "chain/out/chain.json",
@@ -2428,12 +2428,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 136834,
+   "bytes": 145808,
    "record_counts": {
     "chain/out/chain.json::step1_wafers": 6,
     "chain/out/chain.json::step2_growth_by_supplier": 17,
     "chain/out/chain.json::step4_revenue_b": 7,
-    "chain/inputs/chain_inputs.json::_sources": 22
+    "chain/inputs/chain_inputs.json::_sources": 24
    },
    "last_commit": "2026-12-18",
    "access_check": null

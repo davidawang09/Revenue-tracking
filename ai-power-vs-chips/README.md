@@ -4754,6 +4754,81 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Outside check of the token capacity: Epoch AI's chips sold (WP55; 2026-12-18)
+
+Result [F] / [E]: Epoch AI's December data on AI chips sold confirm our 2026
+token capacity growth and, if anything, bring the shortfall of WP53 forward.
+Epoch's inference capacity of chips sold to date grew 4.6x from Q2 2025 to
+Q2 2026 (4.2-5.1x); our capacity at benchmark grows 4.83x from 2025 to 2026
+(4.14-5.98x). For 2027 we assume a Rubin step-up (4.48x, 3.50-5.74x). If
+capacity instead grows on Epoch's trends (its Q2 2026 additions carried
+forward at 3.2x a year for inference capacity, or 2.5x for compute as a low
+case), the fleet absorbs 4.08x (inference trend) or 3.48x (compute trend) a
+year through 2028, against 4.36x in our base; at 4x a year it runs short in
+2028 in 47% or 74% of draws, against 35%. Two-year capacity growth 2026-2028:
+ours 12.63x, Epoch inference trend 11.21x, compute trend 8.15x.
+
+Facts [F] (Epoch AI pages opened in full on 18 December 2026):
+- Inference capacity (published 18 November 2026): agentic inference capacity
+  (Inference Performance Index, GB300 equivalents) of chips sold to date grew
+  4.6x against 2.6x for peak 8-bit compute; chips sold in Q2 2026 added 3.3x
+  the capacity of those sold in Q2 2025, so Epoch expects growth to slow;
+  fitted growth of additions 3.2x a year (inference) and 2.1x (compute);
+  Blackwell families 74% of the added capacity.
+- Compute additions (29 October 2026): the computing capacity of AI chips
+  sold each quarter rose from 0.8 million H100e (Q1 2024) to 6.3 million
+  (Q2 2026); trend 2.5x a year (2.3-2.7x); year-on-year growth of quarterly
+  additions fell from 2.8x to 2.2x; no Rubin sales by Nvidia's quarter to
+  July 2026.
+- Build times (14 December 2026): 65 large AI campuses started since 2022
+  (54 in the US) took a median of 31 months from first construction to
+  100 MW of IT power; 41% came in a year or more off the median; the fastest
+  reused existing buildings.
+- Lab spend (18 November 2026): Anthropic's compute and infrastructure spend
+  grows about 4x a year, about $39 billion a year in Q3 2026 (from its S-1);
+  OpenAI's has roughly tripled each year.
+
+Method [E] (`chain/build_chain.py`, block "WP55: outside check"; no new
+draws, so no other output moves): Epoch's cumulative capacity by quarter
+(Q2 2025-Q2 2026) gives its last quarterly addition; additions grow at the
+fitted rate a year (quarterly factor = rate^0.25); cumulative growth to
+Q2 2027 and Q2 2028 replaces our capacity growth after 2026 (mid-year to
+mid-year against our year averages); our 2026 capacity, use factors and 2026
+tokens stay. Break-even growth and P(short) as in WP53. Output:
+`step8_tokens.epoch_check` in `chain/out/chain.json` and one line in
+`chain/out/chain_table.md`.
+
+Bear case for this read [I]: (1) Epoch's index weights long-context agentic
+work; our benchmark is a mix, so the two growth rates need not match;
+(2) Epoch counts chips sold, with no install lag or retirements; (3) Rubin
+may lift tokens per MW more than our 2.8x step for new chips (CoreWeave
+claims 10x against Blackwell), which would push the shortfall back, not
+forward.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+Changes:
+- `chain/build_chain.py`: the outside check block, the `epoch_check` key and
+  one line in `chain/out/chain_table.md`; no other output changes.
+- `chain/inputs/chain_inputs.json`: `tokens.epoch_inference_capacity` and two
+  sources (24 in all).
+- `catalog/registry.json` (chain_wafers_to_tokens). Catalog, rent and audit
+  as before.
+- `docgen/gen_summary_report.py` and the report with its PDF: one sentence in
+  the token bullet.
+- Doc: main tab (fifty-ninth change log; an outside check and a spend check
+  in step 8; build times in step 7), database tab (the chain row, 24
+  sources, and the update of 2026-12-18).
+
+How to run: `python3 -I chain/build_chain.py`; then the catalog chain.
+
+Sources:
+- [Epoch AI: Agentic inference capacity grew 4.6x in a year](https://epoch.ai/data-insights/agentic-inference-capacity-growth)
+- [Epoch AI: New global AI computing capacity is doubling every 9 months](https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling)
+- [Epoch AI: Large AI data centers reach 100 MW in a median of 2.5 years](https://epoch.ai/data-insights/ai-data-center-build-times)
+- [Epoch AI: Anthropic's compute spending is increasing by 4x per year](https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth)
+
 ### Token balance and China's HBM limit (WP53; 2026-12-18)
 
 Result [E] / [I]: a new test in step 8 of the chip chain asks how fast token
@@ -7604,8 +7679,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
-| `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level). Reads the workstream outputs and the gap model and feeds nothing back |
-| `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 22 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52; Tom's Hardware on Huawei's HBM limit added in WP53); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks |
+| `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold. Reads the workstream outputs and the gap model and feeds nothing back |
+| `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 24 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52; Tom's Hardware on Huawei's HBM limit added in WP53; Epoch AI's inference capacity and compute additions of chips sold added in WP55); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks |
 | `chain/out/chain.json`, `chain/out/chain_table.md` | Output of the chain: the eight steps by year (P50, with P10-P90 for GW and tokens), the checks against WS2, WS3 and WS4b, and the tables of the main tab's section "Chip chain, 2025-2030" |
 | `supply/standby/build_standby.py` | Standby generators for US data centers, 2026-2030 (WP32): need (AI grid halls, AI on-site halls, other data centers, replacement) at today's designs, under grid rules and at one-to-one cover, against US supply by maker; P(short), the break-even cover and the AI grid power that waits for sets (40,000 draws). Reads the gap model and feeds nothing back |
 | `supply/standby/inputs/standby_inputs.json` | Hand-kept inputs of the standby check (2026-12-18): 13 sources; price per GW; seven makers with 2026 data-center revenue, growth and US share; cover by hall type and the two rule cases; US replacement need; the non-US loads (non-AI and China AI) for the world check |
