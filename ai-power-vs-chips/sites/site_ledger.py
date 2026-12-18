@@ -719,6 +719,9 @@ if arr_ok:
     BM, BL, BH, B0r = ARC["mid"], ARC["low"], ARC["high"], ARC["base"]
     BNC, BGK = ARC["mid_no_carry_in"], ARC["mid_grid_g3_kept"]
     def pw(c, y): return c["power_gw"][str(y)]
+    def hue(v):
+        """One decimal; two on a rounding edge (a stored value of x.x5, such as 33.95), so that it is not shown as 34.0 or 33.9."""
+        return hu(v, 2) if round(v * 100) % 10 == 5 else hu(v)
     def py(c, y, k="blend"): return c[str(y)]["p_year"][k]
     def pk(c, y, k="blend"): return c[str(y)]["p_counting_stocks"][k]
     def p0(v): return f"{hu(100 * v, 0)}%"
@@ -747,7 +750,7 @@ if arr_ok:
     t_br_cases = table(["Case", "Power switched on in 2027, GW", "In 2028, GW", "Chance that chips are the limit in 2027: our chips; reconciled chip mix",
                         "In 2028: our chips; reconciled chip mix; chips at capacity", "Chance that power waits for chips at the end of 2028 (reconciled chip mix)",
                         "Chips that wait for power at the end of 2027, GW (median)", "At the end of 2028, GW (median)"],
-        [[esc(BRN.get(c["id"], c["text"])), hu(pw(c, 2027)), hu(pw(c, 2028)), f"{p0(py(c, 2027, 'ours'))}; {p0(py(c, 2027))}",
+        [[esc(BRN.get(c["id"], c["text"])), hue(pw(c, 2027)), hue(pw(c, 2028)), f"{p0(py(c, 2027, 'ours'))}; {p0(py(c, 2027))}",
           f"{p0(py(c, 2028, 'ours'))}; {p0(py(c, 2028))}; {p0(py(c, 2028, 'at_capacity'))}", p0(pk(c, 2028)),
           hu(c["2027"]["idle_chips_end"][1]), hu(c["2028"]["idle_chips_end"][1])] for c in ARR["cases"]], num=(1, 2, 3, 4, 5, 6, 7))
     # chart: one panel for each year, the same scale; our model, the base rates, the reconciled mix and the outside views

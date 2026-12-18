@@ -2982,7 +2982,12 @@ the outside median half-up from the exact ratio (new key
 `ours_vs_outside_median_pct`), not from the ratio already rounded to three
 decimals. 2028 power reads -23% (was -24% in the scorecard and the report);
 five-year on-site power reads +216% (was +217% in the report). No other
-value moves.
+value moves. A second fix: the base-rate table in section 7e of
+`report/site_ledger_2027.html` shows a power value that sits on a rounding
+edge with two decimals. The case that keeps the grid part of grade 3 gets
+33.95 GW in 2028 (was shown as 34.0; the stored value is 33.95, and the sum
+from the grade totals is 33.950). `sites/site_ledger.py` has the new helper
+`hue`; no other cell moves.
 
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
