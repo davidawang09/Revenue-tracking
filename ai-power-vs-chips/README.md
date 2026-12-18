@@ -3859,11 +3859,16 @@ centers are most of its ten-year growth for the whole bulk system.
   (asset `sites_nerc_check`); the case count stays 79, because the bear case
   runs outside the gap model.
 
-Not done: `recon/inputs/outside_reports.json` still gives NERC's 2025
+A fix on the same day: `recon/inputs/outside_reports.json` gave NERC's 2025
 assessment (entry `nerc_ltra_2025`) as a search summary with the POWER
-magazine URL. We left it so that the reconciliation does not need a new run;
-at the next change of that file, set its access to "page read" and its URL to
-the nerc.com PDF above.
+magazine URL. It now points to the NERC PDF, read in full (label [F]); NERC's
+executive summary (p. 8) gives the 224 GW of ten-year growth and the 132 GW
+of the 2024 report that the recon's revision path uses. `recon/build_recon.py`
+ran again: only the source counts moved (13 [F] and 44 [F, secondary], was 12
+and 45); the summary report and the reconciliation tab show them. The same
+page says that new data centers account for most of the projected increase
+in North American demand over ten years, so the bear case now cites NERC [F],
+with Utility Dive as a second source.
 
 Doc: supply tab, the sub-section "A dated check for 2027: NERC's forecasts by
 area" in the grid section and a signpost (rev 665); database tab, the asset

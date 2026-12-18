@@ -593,7 +593,7 @@ if nck_ok:
              f"The chance that chips are the limit in 2027 falls from {_p(NB0, 2027, 'base_p')} to {_p(NB1, 2027, 'base_p')} in the base case, from {_p(NB0, 2027, 'inside_view')} to {_p(NB1, 2027, 'inside_view')} in the inside view and from {_p(NB0, 2027, 'reconciled')} to {_p(NB1, 2027, 'reconciled')} in the reconciled view. "
              f"In 2028: {_p(NB0, 2028, 'base_p')} to {_p(NB1, 2028, 'base_p')}, {_p(NB0, 2028, 'inside_view')} to {_p(NB1, 2028, 'inside_view')}, and {_p(NB0, 2028, 'reconciled')} to {_p(NB1, 2028, 'reconciled')}. "
              f"2027 power stays above the break-even of {hu(breakeven)} GW (section 6). "
-             f"This case is harder than NERC's own reading: NERC says new data centers are most of its ten-year growth for the whole system [F, secondary].</li>"
+             f"This case is harder than NERC's own reading: NERC says new data centers account for most of the growth in North American demand over its ten years (2025 assessment, Executive Summary) [F].</li>"
              f"<li><b>Grades do not change.</b> {_and(und27)} stay in grade 3: NERC's forecast has a year, but it does not count data centers alone and it is not a contract.</li></ul>")
 else:
     sec3d = "<h3>3d. A dated check for every region</h3><p>This check needs a run of sites/nerc_check.py.</p>"

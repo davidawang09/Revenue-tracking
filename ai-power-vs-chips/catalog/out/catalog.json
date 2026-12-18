@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 627746,
+   "bytes": 628052,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -193,7 +193,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 135877,
+   "bytes": 136006,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 21,
     "sites/inputs/onsite_permits.json::rows": 25,
@@ -334,7 +334,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 45590,
+   "bytes": 45848,
    "record_counts": {
     "sites/inputs/nerc_area_forecasts.json::sources": 4,
     "sites/inputs/nerc_area_forecasts.json::area_text": 9,
@@ -2122,7 +2122,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 331797,
+   "bytes": 331870,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 68,
     "recon/inputs/outside_reports.json::sources": 57,

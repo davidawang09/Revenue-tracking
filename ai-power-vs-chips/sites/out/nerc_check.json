@@ -715,7 +715,7 @@
  },
  "bear": {
   "dc_share": 0.5,
-  "basis": "[E] Bear case: data centers are only half of NERC's all-load growth in the regions with no dated data-center document. In PJM the data-center part of the forecast behind NERC's numbers is close to all of the growth (sites/nerc_check.py computes it). NERC says new data centers are most of its 10-year growth for the whole bulk system (Utility Dive, 2026-01-30), thus half is below NERC's own reading.",
+  "basis": "[E] Bear case: data centers are only half of NERC's all-load growth in the regions with no dated data-center document. In PJM the data-center part of the forecast behind NERC's numbers is close to all of the growth (sites/nerc_check.py computes it). NERC says that new data centers for AI and the digital economy account for most of the projected increase in North American electricity demand over the next 10 years (2025 assessment, Executive Summary, p. 8; also Utility Dive, 2026-01-30), thus half is below NERC's own reading.",
   "cuts": {
    "2027": {
     "regions": {

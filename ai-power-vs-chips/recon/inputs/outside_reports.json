@@ -297,9 +297,9 @@
    "title": "2025 Long-Term Reliability Assessment (published January 2026)",
    "date": "2026-01",
    "type": "grid regulator",
-   "access": "search summary",
-   "label": "[F, secondary]",
-   "url": "https://www.powermag.com/nerc-warns-long-term-grid-reliability-risks-mounting-from-surging-demand-lagging-resources/"
+   "access": "page read (PDF; Executive Summary, p. 8: summer peak +224 GW over 10 years, 132 GW in the 2024 report; read 2026-12-18, was a search summary)",
+   "label": "[F]",
+   "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf"
   },
   {
    "id": "ud_nerc_2026_05",
