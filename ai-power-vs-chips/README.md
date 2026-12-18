@@ -3244,6 +3244,32 @@ decision page, the test against outside reports and the site check),
 `report/`, `catalog/registry.json` (new asset `sites_ontime_backtest`; model
 map "v4.11 + back-test").
 
+### The doc checked against model v4.11 (WORKPLAN row 40; 2026-12-18)
+
+[I] No conclusion moves, and no model input or output changed. The
+current-state text of the doc's main tab and supply tab still had some
+numbers from older runs. They now match `model/results/gap_results_v4.json`
+and `supply/credit/out/credit_balance.json`, with the old value shown as
+"(was ...)". The main tab's twenty-eighth What-changed section lists each
+correction. The largest are:
+
+- On-site overbuild 1.39-1.44x by plant mix (WS16), not a flat 1.5x: 2027
+  power is 28.8 GW (not 28.5), and on-site load is 8.5 and 14.5 GW in 2027
+  and 2028 (not 8 and 14).
+- On-site nameplate in 2029 and 2030 is 23.0 and 22.9 GW (WS20), not 26 and
+  30. The 2026-2030 power path is 173 GW switched on and 181 GW usable
+  (P50 of the sum), not the 190 and 183 GW of model v4.2.
+- The cost of idle capacity is $48B in 2029 and $57B in 2030 (mean; P90
+  $88B, $92B and $111B in 2028-2030), not $50B and $62B, after the
+  order-deferral rule of 2026-12-18. Power capex for 2026-2030 is about
+  $500B, not $525B.
+- Named-site adds in 2028: MISO 5.6 GW and PJM 2.2 GW, not 6.7 and 1.1
+  (New Carlisle is in PJM).
+
+The reconciliation, rent and database tabs, the summary report and this
+README had no stale value outside dated records. Dated sections (here and
+in the doc) keep the numbers of their own run.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
