@@ -2623,5 +2623,66 @@
    "source": "nerc_ltra_2025"
   }
  ],
- "revisions_note": "Every top-down forecast in this list moved up at each update, by 22% to 149% in 5 to 15 months. This is a reason not to treat the present top-down numbers as a ceiling. It is not proof that the next update also moves up: NERC and ERCOT cut near-term forecasts in 2026 because loads came online late."
+ "revisions_note": "Every top-down forecast in this list moved up at each update, by 22% to 149% in 5 to 15 months. This is a reason not to treat the present top-down numbers as a ceiling. It is not proof that the next update also moves up: NERC and ERCOT cut near-term forecasts in 2026 because loads came online late.",
+ "mix_2027": {
+  "_about": "WP30 (2026-12-18): how new US data-center power is supplied (grid only, hybrid, on-site only) in outside views, against our split. recon/mix_check.py reads this block with the model outputs and writes recon/out/mix_check.json. A hybrid site has on-site generation and a grid connection; in our model the hybrid part is the bridge power at sites that later join the grid. Shares are of new capacity unless a row says otherwise. Labels as in _about.",
+  "rystad_2027": {
+   "datapoint": "rystad_2027",
+   "source": "rystad_2026_12_09",
+   "grid_reliant_share": 0.85,
+   "onsite_share": 0.25,
+   "pjm_gw": 10.0,
+   "as_published": [
+    "Some 85% of data centers scheduled to enter operation in 2027 will rely on the public electricity grid (pv magazine USA, 2026-12-11)",
+    "On-site power generation to account for one-quarter of new installations (pv magazine, 2026-12-10)",
+    "About 10 GW of the 2027 capacity is in PJM (search summaries of the outlook)",
+    "Transmission constraints could push developers to alternatives to grid connections from 2028 (pv magazine, 2026-12-10)"
+   ],
+   "label": "[F, secondary]",
+   "reading": "[I] 85% and 25% add to 110%. They fit only if hybrid sites are in both: grid only 75%, hybrid 10%, on-site only 15%. The coverage does not say if the shares are by count or by capacity, or if the 25% is for 2027 only; we read them as shares of 2027 capacity. Strict reading (the bear case): the 15% that does not rely on the grid is all of the on-site power.",
+   "links": [
+    "https://pv-magazine-usa.com/2026/12/11/rystad-forecasts-159-gw-of-new-battery-storage-and-462-gw-of-solar-in-2027/",
+    "https://www.pv-magazine.com/2026/12/10/rystad-forecasts-159-gw-of-new-battery-storage-and-462-gw-of-solar-in-2027/",
+    "https://mgrid.org/2026/12/11/rystad-expects-30-gw-of-new-u-s-data-centers-in-2027-and-159-gw-of-battery-additions-worldwide/"
+   ]
+  },
+  "share_ladder": [
+   {
+    "id": "gs_btm_share",
+    "source": "gs_2026_11",
+    "period": "2026-2030",
+    "share": 0.133,
+    "measure": "behind-the-meter share of the new generation built for data centers (14 of 105 GW)",
+    "comparable": false,
+    "note": "Generation, not data-center load: not comparable one for one."
+   },
+   {
+    "id": "rystad_onsite_2027",
+    "source": "rystad_2026_12_09",
+    "period": "2027",
+    "share": 0.25,
+    "measure": "on-site generation, share of new installations",
+    "comparable": true,
+    "note": "Hybrid sites included (our reading)."
+   },
+   {
+    "id": "enverus_btm_share",
+    "source": "enverus_2026",
+    "period": "2026-2030",
+    "share": 0.36,
+    "measure": "share of US data-center additions served behind the meter",
+    "comparable": true,
+    "note": ""
+   },
+   {
+    "id": "sa_btm_share_2028",
+    "source": "semianalysis_btm_2026",
+    "period": "2028",
+    "share": 0.5,
+    "measure": "share of new US data centers behind the meter from 2028",
+    "comparable": true,
+    "note": "A lower bound: 'more than half'."
+   }
+  ]
+ }
 }

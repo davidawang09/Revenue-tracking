@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 41,
- "n_files": 202,
+ "n_files": 204,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2110,7 +2110,15 @@
     },
     {
      "path": "recon/inputs/outside_reports.json",
-     "what": "Hand-kept database of outside reports (2026-12-18): 59 sources, 72 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds"
+     "what": "Hand-kept database of outside reports (2026-12-18): 59 sources, 72 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it)"
+    },
+    {
+     "path": "recon/mix_check.py",
+     "what": null
+    },
+    {
+     "path": "recon/out/mix_check.json",
+     "what": null
     },
     {
      "path": "recon/out/recon.json",
@@ -2121,8 +2129,8 @@
      "what": null
     }
    ],
-   "n_files": 4,
-   "bytes": 347055,
+   "n_files": 6,
+   "bytes": 371242,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 72,
     "recon/inputs/outside_reports.json::sources": 59,

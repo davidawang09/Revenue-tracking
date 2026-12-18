@@ -4139,6 +4139,76 @@ https://oilprice.com/Energy/Energy-General/US-Data-Center-Boom-Faces-a-New-Polit
 https://finscans.com/news/2026/11/20/us-data-center-buildout-faces-121-gw-forecast-amid-new
 and https://fourweekmba.com/ai-democratic-governors-to-lead-77-of-us-data-center-pipeline/.
 
+### The 2027 mix: grid, hybrid and on-site (WP30; 2026-12-18)
+
+Result [I]: Rystad's 2027 split matches our on-site power, and its extra 2027
+power is in PJM. The call holds; no model input changes.
+
+Rystad's outlook of 9 December gives two shares for 2027 [F, secondary]: about
+85% of the data centers due in 2027 rely on the public grid (pv magazine USA),
+and on-site generation is about a quarter of new installations (pv magazine).
+The two add to 110%, so we read hybrid sites (on-site power and a grid
+connection) as in both: grid only 75%, hybrid 10%, on-site only 15% [I]. In our
+model the hybrid part is the bridge power at sites that later join the grid
+(33% of the 2027 on-site load, `supply/bridge_to_grid/out/bridge_balance.json`).
+
+| 2027, GW on our basis | Rystad (share x more than 30 GW, x 1.0 to 1.2) | Ours (P50) |
+|---|---|---|
+| All power switched on | 30.0-36.0 | 28.8 |
+| Relies on the grid (grid only and hybrid) | 25.5-30.6 (85%) | 23.1 (80%) |
+| ... in PJM | 10.0-12.0 | 6.7 (4.8-8.8) |
+| ... outside PJM | 15.5-18.6 | 16.4 |
+| On-site (hybrid and on-site only) | 7.5-9.0 (25%) | 8.5 (30%) |
+| On-site only | 4.5-5.4 (15%) | 5.7 (20%) |
+
+- On-site power agrees on that reading. Our dated documents (permits with a
+  tenant and a date, and owner dates) cover 3.7-4.3 GW of the 8.5 GW of 2027
+  on-site load (5.2-6.0 GW of nameplate at the 2027 overbuild of 1.40), so
+  Rystad supports the part that has no document yet.
+- The difference is PJM. PJM's own preview of 2026-12-18 (CRA's hybrid path:
+  16.2 GW of data-center July peak in 2027 and 22.7 GW in 2028, from 11.5 GW in
+  PJM's 2026 forecast for 2026) gives 6.6-8.6 GW of 2027 hookups with the
+  model's conversion (mean of the July steps of 2027 and 2028 / peak use 0.85,
+  0.75, 0.65). That is about 0.8 GW more than our 6.7 GW at the middle; Rystad's
+  10-12 GW is above the whole range. PJM's 2027 load forecast (by 2027-01-15)
+  settles it (WORKPLAN row 29 (a)).
+- The call holds: the lower of each part (our grid-reliant power and Rystad's
+  on-site-only power) gives 27.6 GW, 2.5 GW above the 2027 break-even of 25.1 GW.
+- Bear case: if the 15% that does not rely on the grid is all of the on-site
+  power (no hybrid sites), our grid hookups plus 4.5-5.4 GW give 24.8-25.7 GW,
+  at the break-even. That reading does not fit Rystad's own quarter, but our
+  documents (3.7-4.3 GW) cannot rule it out.
+- Outside on-site shares: Goldman Sachs 13% (2026-2030; a share of new
+  generation, not of load), Rystad 25% (2027), Enverus 36% (2026-2030),
+  SemiAnalysis more than 50% (from 2028). Ours: 30% (2027), 37% (2028) and 33%
+  (2026-2030).
+
+Also corrected: the reconciliation tab's signpost row for on-site power still
+said 50% of the five-year gap (it is 53% since WP29).
+
+Doc: reconciliation tab (section 9: the mix paragraph, table and five bullets;
+the 2027 verdict row, the on-site signpost row, the Rystad source row, the file
+table and the run line of section 13; rev 133), main tab (the 2027 bullet of
+the bottom line, the PJM signpost row and the thirty-fifth change-log entry;
+rev 987), database tab (an update note for WP30; rev 113). `docgen/check_call_table.py`
+gives "bad 0". Summary report: one sentence in the reconciliation section.
+
+Files: `recon/inputs/outside_reports.json` (hand-kept: the block `mix_2027`),
+`recon/mix_check.py` (new), `recon/out/mix_check.json` (new),
+`docgen/gen_summary_report.py` (the sentence), `catalog/out/` (41 assets in 204
+files), `report/`.
+
+How to run: `python3 -I recon/mix_check.py` after `recon/build_recon.py` (it
+reads the outside reports, the gap results, the bridge balance, the grid
+balance and inputs, `gov/out/pjm_b9b.json` and the site ledger), then the
+catalog, rent, the catalog again, the audit and the summary report with its PDF.
+No gap-model run.
+
+Sources: https://pv-magazine-usa.com/2026/12/11/rystad-forecasts-159-gw-of-new-battery-storage-and-462-gw-of-solar-in-2027/
+and https://www.pv-magazine.com/2026/12/10/rystad-forecasts-159-gw-of-new-battery-storage-and-462-gw-of-solar-in-2027/
+[F, secondary]; PJM Load Analysis Subcommittee, 2026-12-18, item 4,
+https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20261218/20261218-item-04---pjm-large-load-adjustments-2027-load-forecast-presentation.pdf [F].
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -4874,8 +4944,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
 | `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding); the sentences, the dated releases and the positioning rules are in the script |
-| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-18): 59 sources, 72 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds |
+| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-18): 59 sources, 72 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it) |
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
+| `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
 | `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 and 2028 power switched on (grades, utility documents, permits) and the named-site ledger |
@@ -5155,6 +5226,8 @@ python3 -I docgen/gen_rent_chart.py <out_dir>
 # Test against outside reports: reads the gap results (the recon_* cases, recon_sums and recon_grid), the chip inputs
 # and the money model, so run it after the gap model and the money script, and before the summary report
 python3 -I recon/build_recon.py recon/inputs/outside_reports.json model/results/gap_results_v4.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json recon/out/recon.json recon/out/scorecard.md
+# The 2027 mix: grid, hybrid and on-site against Rystad's shares and PJM's preview (WP30). Run it after the recon line
+python3 -I recon/mix_check.py
 # NERC's dated forecasts by area against the regional grid numbers (WP27, WORKPLAN row 49; about 59 seconds). It reads the
 # hand-kept sites/inputs/nerc_area_forecasts.json, the grid inputs and output, sites/inputs/utility_evidence.json, the gap
 # results and the reconciliation, and runs its bear case on the gap model's draws. Run it after the gap model and the recon

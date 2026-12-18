@@ -1,0 +1,381 @@
+{
+ "_about": "WP30 (2026-12-18): our 2027 and 2028 split of new US data-center power into grid only, hybrid (bridge power at sites that later join the grid) and on-site only, against Rystad Energy's 2027 shares on our basis, PJM's own preview, the 2027 break-even and a ladder of outside on-site shares. P50s; a share is a ratio of P50s [I]. Built by recon/mix_check.py.",
+ "ours": {
+  "2027": {
+   "grid_hookups_gw": 20.3,
+   "onsite_load_gw": 8.5,
+   "bridge_share_of_new_onsite": 0.332,
+   "hybrid_gw": 2.82,
+   "onsite_only_gw": 5.68,
+   "grid_reliant_gw": 23.12,
+   "grid_plus_onsite_gw": 28.8,
+   "total_on_p50_gw": 28.8,
+   "ranges_p10_p50_p90": {
+    "grid_hookups_gw": [
+     14.8,
+     20.3,
+     27.4
+    ],
+    "onsite_load_gw": [
+     5.0,
+     8.5,
+     12.9
+    ],
+    "total_on_gw": [
+     21.9,
+     28.8,
+     37.4
+    ]
+   },
+   "shares": {
+    "grid_only": 0.705,
+    "hybrid": 0.098,
+    "onsite_only": 0.197,
+    "onsite_all": 0.295,
+    "grid_reliant": 0.803
+   }
+  },
+  "2028": {
+   "grid_hookups_gw": 25.2,
+   "onsite_load_gw": 14.5,
+   "bridge_share_of_new_onsite": 0.33,
+   "hybrid_gw": 4.79,
+   "onsite_only_gw": 9.71,
+   "grid_reliant_gw": 29.98,
+   "grid_plus_onsite_gw": 39.7,
+   "total_on_p50_gw": 39.8,
+   "ranges_p10_p50_p90": {
+    "grid_hookups_gw": [
+     17.9,
+     25.2,
+     34.6
+    ],
+    "onsite_load_gw": [
+     8.3,
+     14.5,
+     22.2
+    ],
+    "total_on_gw": [
+     29.6,
+     39.8,
+     52.4
+    ]
+   },
+   "shares": {
+    "grid_only": 0.635,
+    "hybrid": 0.121,
+    "onsite_only": 0.245,
+    "onsite_all": 0.365,
+    "grid_reliant": 0.755
+   }
+  },
+  "2026_2030": {
+   "grid_hookups_gw": 116.4,
+   "onsite_load_gw": 57.9,
+   "shares": {
+    "onsite_all": 0.332
+   }
+  }
+ },
+ "rystad_2027_on_our_basis": {
+  "total_gw": [
+   30.0,
+   36.0
+  ],
+  "shares": {
+   "grid_reliant": 0.85,
+   "onsite_all": 0.25,
+   "onsite_only": 0.15,
+   "hybrid": 0.1,
+   "grid_only": 0.75
+  },
+  "grid_reliant_gw": [
+   25.5,
+   30.6
+  ],
+  "onsite_all_gw": [
+   7.5,
+   9.0
+  ],
+  "onsite_only_gw": [
+   4.5,
+   5.4
+  ],
+  "hybrid_gw": [
+   3.0,
+   3.6
+  ],
+  "grid_only_gw": [
+   22.5,
+   27.0
+  ],
+  "pjm_gw": [
+   10.0,
+   12.0
+  ],
+  "grid_reliant_outside_pjm_gw": [
+   15.5,
+   18.6
+  ]
+ },
+ "rystad_as_published": [
+  "Some 85% of data centers scheduled to enter operation in 2027 will rely on the public electricity grid (pv magazine USA, 2026-12-11)",
+  "On-site power generation to account for one-quarter of new installations (pv magazine, 2026-12-10)",
+  "About 10 GW of the 2027 capacity is in PJM (search summaries of the outlook)",
+  "Transmission constraints could push developers to alternatives to grid connections from 2028 (pv magazine, 2026-12-10)"
+ ],
+ "rystad_reading": "[I] 85% and 25% add to 110%. They fit only if hybrid sites are in both: grid only 75%, hybrid 10%, on-site only 15%. The coverage does not say if the shares are by count or by capacity, or if the 25% is for 2027 only; we read them as shares of 2027 capacity. Strict reading (the bear case): the 15% that does not rely on the grid is all of the on-site power.",
+ "compare_2027": {
+  "total": {
+   "ours": 28.8,
+   "rystad": [
+    30.0,
+    36.0
+   ],
+   "position": "below",
+   "gap_gw": -1.2
+  },
+  "grid_reliant": {
+   "ours": 23.12,
+   "rystad": [
+    25.5,
+    30.6
+   ],
+   "position": "below",
+   "gap_gw": -2.38
+  },
+  "grid_only": {
+   "ours": 20.3,
+   "rystad": [
+    22.5,
+    27.0
+   ],
+   "position": "below",
+   "gap_gw": -2.2
+  },
+  "hybrid": {
+   "ours": 2.82,
+   "rystad": [
+    3.0,
+    3.6
+   ],
+   "position": "below",
+   "gap_gw": -0.18
+  },
+  "onsite_all": {
+   "ours": 8.5,
+   "rystad": [
+    7.5,
+    9.0
+   ],
+   "position": "inside",
+   "gap_gw": 0.0
+  },
+  "onsite_only": {
+   "ours": 5.68,
+   "rystad": [
+    4.5,
+    5.4
+   ],
+   "position": "above",
+   "gap_gw": 0.28
+  },
+  "pjm": {
+   "ours": 6.7,
+   "ours_p10_p90": [
+    4.8,
+    8.8
+   ],
+   "rystad": [
+    10.0,
+    12.0
+   ],
+   "position": "below",
+   "gap_gw": -3.3
+  },
+  "grid_reliant_outside_pjm": {
+   "ours": 16.42,
+   "rystad": [
+    15.5,
+    18.6
+   ],
+   "note": "Ours: grid-reliant power less our PJM hookups; the bridge power in PJM is small and left in [I].",
+   "position": "inside",
+   "gap_gw": 0.0
+  }
+ },
+ "pjm_2027": {
+  "ours_hookups_2027_gw": [
+   4.8,
+   6.7,
+   8.8
+  ],
+  "rystad_2027_gw": [
+   10.0,
+   12.0
+  ],
+  "preview": {
+   "cra_hybrid_july_peak_gw": {
+    "2027": 16.211,
+    "2028": 22.7
+   },
+   "pjm_2026_forecast_level_2026_gw": 11.479,
+   "july_steps_gw": {
+    "2027": 4.73,
+    "2028": 6.49
+   },
+   "u_peak": [
+    0.65,
+    0.75,
+    0.85
+   ],
+   "implied_hookups_2027_gw_low_mid_high": [
+    6.6,
+    7.48,
+    8.63
+   ]
+  },
+  "model_july_steps_gw": {
+   "2027": 4.3,
+   "2028": 5.8
+  },
+  "rystad_minus_ours_gw": [
+   3.3,
+   5.3
+  ],
+  "preview_mid_minus_ours_gw": 0.78,
+  "rystad_minus_preview_mid_gw": [
+   2.52,
+   4.52
+  ],
+  "rystad_minus_preview_high_gw": [
+   1.37,
+   3.37
+  ]
+ },
+ "combos_2027": {
+  "breakeven_2027_gw": 25.1,
+  "lower_of_each_part": {
+   "gw": 27.62,
+   "vs_breakeven_gw": 2.52,
+   "parts": {
+    "grid_reliant_gw": 23.12,
+    "onsite_only_gw": 4.5
+   }
+  },
+  "higher_of_each_part": {
+   "gw": 36.28,
+   "vs_breakeven_gw": 11.18
+  },
+  "strict_reading": {
+   "gw": [
+    24.8,
+    25.7
+   ],
+   "vs_breakeven_gw": [
+    -0.3,
+    0.6
+   ],
+   "note": "Our grid hookups plus Rystad's 15% (low and high basis), with no hybrid power: the bridge power is not counted."
+  },
+  "evidence_2027_onsite": {
+   "grid_median_gw": 20.3,
+   "onsite_load_needed_gw": 4.76,
+   "onsite_nameplate_needed_gw": 6.67,
+   "permits_issued_with_tenant_and_date_gw": [
+    3.97,
+    4.76
+   ],
+   "owner_dated_gw": 1.23,
+   "pending_permits_gw": 6.04,
+   "note": "The permit and owner figures are nameplate. Load = nameplate / the 2027 overbuild ratio (P50).",
+   "ob_2027_p50": 1.402,
+   "documented_nameplate_gw": [
+    5.2,
+    5.99
+   ],
+   "documented_load_gw": [
+    3.71,
+    4.27
+   ]
+  }
+ },
+ "onsite_share_ladder": [
+  {
+   "id": "gs_btm_share",
+   "source": "gs_2026_11",
+   "period": "2026-2030",
+   "share": 0.133,
+   "measure": "behind-the-meter share of the new generation built for data centers (14 of 105 GW)",
+   "comparable": false,
+   "note": "Generation, not data-center load: not comparable one for one.",
+   "publisher": "Goldman Sachs Research, reported by BigGo Finance",
+   "date": "2026-11-02"
+  },
+  {
+   "id": "rystad_onsite_2027",
+   "source": "rystad_2026_12_09",
+   "period": "2027",
+   "share": 0.25,
+   "measure": "on-site generation, share of new installations",
+   "comparable": true,
+   "note": "Hybrid sites included (our reading).",
+   "publisher": "Rystad Energy",
+   "date": "2026-12-09"
+  },
+  {
+   "id": "ours_2027",
+   "period": "2027",
+   "share": 0.295,
+   "measure": "our on-site load, share of new power",
+   "comparable": true,
+   "publisher": "ours"
+  },
+  {
+   "id": "ours_2026_2030",
+   "period": "2026-2030",
+   "share": 0.332,
+   "measure": "our on-site load, share of new power",
+   "comparable": true,
+   "publisher": "ours"
+  },
+  {
+   "id": "enverus_btm_share",
+   "source": "enverus_2026",
+   "period": "2026-2030",
+   "share": 0.36,
+   "measure": "share of US data-center additions served behind the meter",
+   "comparable": true,
+   "note": "",
+   "publisher": "Enverus Intelligence Research",
+   "date": "2026"
+  },
+  {
+   "id": "ours_2028",
+   "period": "2028",
+   "share": 0.365,
+   "measure": "our on-site load, share of new power",
+   "comparable": true,
+   "publisher": "ours"
+  },
+  {
+   "id": "sa_btm_share_2028",
+   "source": "semianalysis_btm_2026",
+   "period": "2028",
+   "share": 0.5,
+   "measure": "share of new US data centers behind the meter from 2028",
+   "comparable": true,
+   "note": "A lower bound: 'more than half'.",
+   "publisher": "SemiAnalysis",
+   "date": "2026"
+  }
+ ],
+ "sources": {
+  "rystad": [
+   "https://pv-magazine-usa.com/2026/12/11/rystad-forecasts-159-gw-of-new-battery-storage-and-462-gw-of-solar-in-2027/",
+   "https://www.pv-magazine.com/2026/12/10/rystad-forecasts-159-gw-of-new-battery-storage-and-462-gw-of-solar-in-2027/",
+   "https://mgrid.org/2026/12/11/rystad-expects-30-gw-of-new-u-s-data-centers-in-2027-and-159-gw-of-battery-additions-worldwide/"
+  ],
+  "pjm_preview": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20261218/20261218-item-04---pjm-large-load-adjustments-2027-load-forecast-presentation.pdf"
+ }
+}
