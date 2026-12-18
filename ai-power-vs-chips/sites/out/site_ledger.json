@@ -987,5 +987,502 @@
   "base_gw": 28.8,
   "chips_gw": 28.6,
   "usable_power_gw": 32.1
+ },
+ "evidence_2028": {
+  "about": "Grades of evidence for the model's 2028 power switched on. GW of facility power. Classes set by hand [E]. A document with no year counts only for the part that is left after the model's 2027 number in its region.",
+  "grades": {
+   "1": {
+    "grid_gw": 6.227,
+    "onsite_gw": 0.419,
+    "total_gw": 6.646,
+    "share": 0.167
+   },
+   "2": {
+    "grid_gw": 5.651,
+    "onsite_gw": 1.355,
+    "total_gw": 7.006,
+    "share": 0.176
+   },
+   "3": {
+    "grid_gw": 12.112,
+    "onsite_gw": 5.293,
+    "total_gw": 17.405,
+    "share": 0.4373
+   },
+   "4": {
+    "grid_gw": 1.21,
+    "onsite_gw": 7.433,
+    "total_gw": 8.743,
+    "share": 0.2197
+   }
+  },
+  "grid_by_region": {
+   "PJM": {
+    "kind": "dated",
+    "model_gw": [
+     5.1,
+     7.5,
+     10.4
+    ],
+    "named_mw": 1849,
+    "named_counted_mw": 1849,
+    "no_named_site_mw": 5651,
+    "grade_of_the_part_with_no_named_site": 2,
+    "above_the_documents_mw": 0,
+    "document_gw": [
+     10.9,
+     10.9
+    ],
+    "model_2027_gw": null,
+    "model_share_of_document": [
+     0.69,
+     0.69
+    ],
+    "note": "The same filings give 2028: the utilities' summer peak rises by 8,157 MW from 2027 to 2028, about 10.9 GW of capacity at the model's peak use of 75%. PJM's review of 2026-12-18 can cut it."
+   },
+   "ERCOT": {
+    "kind": "undated",
+    "model_gw": [
+     2.5,
+     4.8,
+     8.0
+    ],
+    "named_mw": 62,
+    "named_counted_mw": 62,
+    "no_named_site_mw": 4738,
+    "grade_of_the_part_with_no_named_site": 3,
+    "above_the_documents_mw": 0,
+    "document_gw": [
+     5.0,
+     5.9
+    ],
+    "model_2027_gw": 3.8,
+    "model_share_of_document": [
+     0.814,
+     0.96
+    ],
+    "note": "No ERCOT document gives firm load with a 2028 date. The Batch Zero loads (8.8 to 9.7 GW) are dated to the near term; the part above the model's 3.8 GW for 2027 supports 2028 only if it slips into 2028."
+   },
+   "MISO": {
+    "kind": "named",
+    "model_gw": [
+     2.5,
+     4.0,
+     6.5
+    ],
+    "named_mw": 4882,
+    "named_counted_mw": 4000,
+    "no_named_site_mw": 0,
+    "grade_of_the_part_with_no_named_site": null,
+    "above_the_documents_mw": 0,
+    "document_gw": null,
+    "model_2027_gw": null,
+    "model_share_of_document": null,
+    "note": "Named sites with a 2028 date (4.9 GW) are more than the model's 4.0 GW."
+   },
+   "SERC": {
+    "kind": "undated",
+    "model_gw": [
+     2.0,
+     3.5,
+     5.5
+    ],
+    "named_mw": 0,
+    "named_counted_mw": 0,
+    "no_named_site_mw": 3500,
+    "grade_of_the_part_with_no_named_site": 3,
+    "above_the_documents_mw": 0,
+    "document_gw": [
+     12.8,
+     12.8
+    ],
+    "model_2027_gw": 2.8,
+    "model_share_of_document": [
+     0.273,
+     0.273
+    ],
+    "note": "Georgia Power (16.1 GW committed, 10.6 GW broke ground) and Duke Energy (7.8 GW of signed service agreements) give no load by year."
+   },
+   "WECC": {
+    "kind": "undated",
+    "model_gw": [
+     1.5,
+     2.8,
+     4.5
+    ],
+    "named_mw": 126,
+    "named_counted_mw": 126,
+    "no_named_site_mw": 2674,
+    "grade_of_the_part_with_no_named_site": 3,
+    "above_the_documents_mw": 0,
+    "document_gw": [
+     2.7,
+     2.7
+    ],
+    "model_2027_gw": 2.2,
+    "model_share_of_document": [
+     1.037,
+     1.037
+    ],
+    "note": "APS (about 4.0 GW of committed data-center load) and NV Energy (about 6 GW of Rule 9 agreements) give no load by year."
+   },
+   "SPP": {
+    "kind": "undated",
+    "model_gw": [
+     1.0,
+     1.8,
+     3.0
+    ],
+    "named_mw": 190,
+    "named_counted_mw": 190,
+    "no_named_site_mw": 1610,
+    "grade_of_the_part_with_no_named_site": 3,
+    "above_the_documents_mw": 410,
+    "document_gw": [
+     1.2,
+     1.2
+    ],
+    "model_2027_gw": 1.4,
+    "model_share_of_document": [
+     1.5,
+     1.5
+    ],
+    "note": "Evergy (about 2.6 GW of signed agreements) gives no load by year, and its own ramp is about 0.5 GW a year."
+   },
+   "NY/NE": {
+    "kind": "named",
+    "model_gw": [
+     0.1,
+     0.3,
+     0.7
+    ],
+    "named_mw": 0,
+    "named_counted_mw": 0,
+    "no_named_site_mw": 300,
+    "grade_of_the_part_with_no_named_site": 4,
+    "above_the_documents_mw": 0,
+    "document_gw": null,
+    "model_2027_gw": null,
+    "model_share_of_document": null,
+    "note": "No named site adds grid load in 2028."
+   }
+  },
+  "grid_with_no_document_gw": 0.71,
+  "median_difference_gw": 0.5,
+  "total_median_difference_gw": 0.1,
+  "onsite_by_permit_class": {
+   "P1": {
+    "text": "Permit issued. The tenant is known. First power is in 2028 or earlier.",
+    "grade": 1,
+    "project_list_nameplate_mw": 650,
+    "share": 0.0289,
+    "load_gw": 0.419
+   },
+   "P2": {
+    "text": "The owner dates first power (or this step) to 2028 under a signed customer contract. A final permit was not confirmed.",
+    "grade": 2,
+    "project_list_nameplate_mw": 2100,
+    "share": 0.0934,
+    "load_gw": 1.355
+   },
+   "P3": {
+    "text": "Permit issued. No tenant is named, or no date is given.",
+    "grade": 3,
+    "project_list_nameplate_mw": 5200,
+    "share": 0.2313,
+    "load_gw": 3.354
+   },
+   "P4": {
+    "text": "The permit is pending or in draft.",
+    "grade": 3,
+    "project_list_nameplate_mw": 3007,
+    "share": 0.1337,
+    "load_gw": 1.939
+   },
+   "P5": {
+    "text": "No permit record was found, or the row is a fleet at more than one site.",
+    "grade": 4,
+    "project_list_nameplate_mw": 11523,
+    "share": 0.5126,
+    "load_gw": 7.433
+   },
+   "P6": {
+    "text": "The owner dates first power after 2028.",
+    "grade": 4,
+    "project_list_nameplate_mw": 0,
+    "share": 0.0,
+    "load_gw": 0.0
+   }
+  },
+  "onsite_rows": [
+   {
+    "project": "OpenAI/Oracle/Vantage Frontier, Shackelford TX (VoltaGrid, 2.3-2.58 GW)",
+    "state": "TX",
+    "nameplate_2028_mw": 600,
+    "permit_class_2028": "P1",
+    "why": "The construction permit covers 2,582 MW, and OpenAI and Oracle are the tenants. The model's 0.6 GW in 2028 is the rest of the permitted plant (our timing [E])."
+   },
+   {
+    "project": "Oracle/OpenAI Project Jupiter NM (Bloom 2.45 GW)",
+    "state": "NM",
+    "nameplate_2028_mw": 1400,
+    "permit_class_2028": "P4",
+    "why": "The air permit is still pending (check of 2026-12-18)."
+   },
+   {
+    "project": "Crusoe Abilene expansion (~19 LM2500, 933 MW permit)",
+    "state": "TX",
+    "nameplate_2028_mw": 200,
+    "permit_class_2028": "P4",
+    "why": "The permit is still a draft (check of 2026-12-18)."
+   },
+   {
+    "project": "Crusoe / Bergen (438 MW firm + 310 MW LOI)",
+    "state": "",
+    "nameplate_2028_mw": 200,
+    "permit_class_2028": "P5",
+    "why": "Engine orders for more than one site."
+   },
+   {
+    "project": "E-Finity / Bergen (400 MW)",
+    "state": "",
+    "nameplate_2028_mw": 100,
+    "permit_class_2028": "P5",
+    "why": "Engine orders for more than one site."
+   },
+   {
+    "project": "Liberty / PowerBridge West Texas (Bergen 500 MW)",
+    "state": "TX",
+    "nameplate_2028_mw": 400,
+    "permit_class_2028": "P5",
+    "why": "No permit record was found."
+   },
+   {
+    "project": "Meta El Paso (ERock 366 MW)",
+    "state": "TX",
+    "nameplate_2028_mw": 50,
+    "permit_class_2028": "P1",
+    "why": "The air permit is in hand, and Meta is the tenant."
+   },
+   {
+    "project": "Anthropic (ERock 470 MW and the >1.5 GW Texas flagship)",
+    "state": "TX",
+    "nameplate_2028_mw": 1000,
+    "permit_class_2028": "P4",
+    "why": "A 710 MW plant has a pending air permit. The sites are not public."
+   },
+   {
+    "project": "Microsoft other BTM (Crusoe leases and others, >2 GW signed)",
+    "state": "",
+    "nameplate_2028_mw": 1000,
+    "permit_class_2028": "P5",
+    "why": "Leases at more than one site."
+   },
+   {
+    "project": "Google Armstrong County aeros (930 MW)",
+    "state": "TX",
+    "nameplate_2028_mw": 407,
+    "permit_class_2028": "P4",
+    "why": "The permit is still pending, and Google said that it has no contract for the plant."
+   },
+   {
+    "project": "Google Wyoming fuel cells (Bloom, 900 MW)",
+    "state": "WY",
+    "nameplate_2028_mw": 393,
+    "permit_class_2028": "P5",
+    "why": "No Wyoming air permit was found."
+   },
+   {
+    "project": "xAI Mississippi (41-turbine 1.2 GW plant made permanent; new campuses)",
+    "state": "MS",
+    "nameplate_2028_mw": 1000,
+    "permit_class_2028": "P5",
+    "why": "The Mississippi permit covers 1.2 GW (41 turbines): 0.79 GW of it ran before 2027 and the rest is in the 2027 step. No permit was found for the 2028 additions."
+   },
+   {
+    "project": "Meta and Williams (Socrates follow-ons, Aquila Utah)",
+    "state": "OH",
+    "nameplate_2028_mw": 600,
+    "permit_class_2028": "P2",
+    "why": "Williams dates Aquila (520 MW) to late 2027 or early 2028 under its contracts with Meta; the permits were not confirmed. Socrates the Younger (250 MW, permit issued, second half of 2028) replaces a temporary grid supply, so it does not raise the grade."
+   },
+   {
+    "project": "Joule Utah (Caterpillar G3520K, 4 GW plan)",
+    "state": "UT",
+    "nameplate_2028_mw": 800,
+    "permit_class_2028": "P3",
+    "why": "Utah issued approval orders for two of the six sites. No tenant is named."
+   },
+   {
+    "project": "AIP Monarch WV (Caterpillar 2 GW)",
+    "state": "WV",
+    "nameplate_2028_mw": 700,
+    "permit_class_2028": "P3",
+    "why": "The final air permit (R14-0042) is issued. No tenant is named and no first-power date is given."
+   },
+   {
+    "project": "Wartsila US data-center plants (BTM part)",
+    "state": "",
+    "nameplate_2028_mw": 900,
+    "permit_class_2028": "P5",
+    "why": "A maker's orders for more than one site."
+   },
+   {
+    "project": "Nexus Hubbard TX (~750 MW of engines ordered)",
+    "state": "TX",
+    "nameplate_2028_mw": 400,
+    "permit_class_2028": "P5",
+    "why": "No permit record was found."
+   },
+   {
+    "project": "Bloom sites outside Jupiter (Oracle firm 1.2 GW, AEP, Nebius 328 MW, Equinix, others)",
+    "state": "",
+    "nameplate_2028_mw": 1110,
+    "permit_class_2028": "P5",
+    "why": "Fuel cells at more than one site; the documents are the maker's contracts."
+   },
+   {
+    "project": "Fermi America, Pacifico, Dynamis fleets, Crusoe Wyoming and other named sites",
+    "state": "",
+    "nameplate_2028_mw": 1200,
+    "permit_class_2028": "P3",
+    "why": "Texas issued permits for about 6 GW (Fermi) and 7.65 GW (GW Ranch). No tenant is named."
+   },
+   {
+    "project": "Long tail (22 makers with multi-hundred-MW data-center orders)",
+    "state": "",
+    "nameplate_2028_mw": 5010,
+    "permit_class_2028": "P5",
+    "why": "No names."
+   },
+   {
+    "project": "xAI Southaven (Doosan 380 MW x 5)",
+    "state": "MS",
+    "nameplate_2028_mw": 800,
+    "permit_class_2028": "P5",
+    "why": "No permit for the 380 MW Doosan units was found."
+   },
+   {
+    "project": "Chevron / Microsoft Project Kilby, West Texas (2.67 GW)",
+    "state": "TX",
+    "nameplate_2028_mw": 1500,
+    "permit_class_2028": "P2",
+    "why": "Chevron's Energy Forge One signed a 20-year power purchase agreement with Microsoft (2026-06-22) for a 2.67 GW off-grid plant near Pecos. First power is targeted for 2028 (late 2028 in one report); the investment decision is due by the end of 2026, and construction has not started. No Texas permit was found. The model's 1.5 GW in 2028 can slip into 2029."
+   },
+   {
+    "project": "Homer City, Pennsylvania (4.4 GW, 7 x GE 7HA.02)",
+    "state": "PA",
+    "nameplate_2028_mw": 1500,
+    "permit_class_2028": "P3",
+    "why": "Pennsylvania issued the plan approval. No tenant is named. The company dates first power to 2027; PJM's consultant says late 2029."
+   },
+   {
+    "project": "Google Wyoming (Mitsubishi J-class, >1 GW, with 900 MW of Bloom)",
+    "state": "WY",
+    "nameplate_2028_mw": 210,
+    "permit_class_2028": "P5",
+    "why": "No Wyoming air permit was found."
+   },
+   {
+    "project": "Others (Pacifico GW Ranch, Fermi America, Crusoe/Tallgrass Wyoming, others)",
+    "state": "",
+    "nameplate_2028_mw": 1000,
+    "permit_class_2028": "P3",
+    "why": "Permits are issued. No tenant is named."
+   }
+  ],
+  "pjm": {
+   "filed_peak_increase_2028_mw": 8157,
+   "filed_as_capacity_2028_gw": 10.88,
+   "peak_use": 0.75,
+   "basis": "The 2028 increase in the filed summer peak, divided by the peak use. The filings stop at 2028, thus the 2029 increase is taken as equal to the 2028 increase [E]."
+  },
+  "breakeven": {
+   "simple": {
+    "power_switched_on_gw": 26.78,
+    "from_grades_3_and_4_gw": 13.13,
+    "share_of_grades_3_and_4": 0.502,
+    "slip_that_makes_power_the_limit_gw": 13.02,
+    "slip_share_of_grades_3_and_4": 0.498
+   },
+   "path_scaled": {
+    "power_switched_on_gw": 27.9,
+    "from_grades_3_and_4_gw": 14.25,
+    "share_of_grades_3_and_4": 0.545,
+    "slip_that_makes_power_the_limit_gw": 11.9,
+    "slip_share_of_grades_3_and_4": 0.455
+   },
+   "chips_at_capacity": {
+    "power_switched_on_gw": 36.1,
+    "from_grades_3_and_4_gw": 22.45,
+    "share_of_grades_3_and_4": 0.858,
+    "slip_that_makes_power_the_limit_gw": 3.7,
+    "slip_share_of_grades_3_and_4": 0.142
+   },
+   "basis": "simple: the base case with power switched on changed in 2028 alone. path_scaled and chips_at_capacity: recon/out/recon.json, breakeven_power (the whole power path scaled; chips from our model, or chips at the capacity of the supply chain)."
+  },
+  "outside_median_gw": 23.3,
+  "outside_views": [
+   {
+    "id": "gs_2028",
+    "publisher": "Goldman Sachs Research, reported by BigGo Finance",
+    "mid_gw": 23.3
+   },
+   {
+    "id": "sa_2028",
+    "publisher": "SemiAnalysis, newsletter and coverage by Data Center Frontier",
+    "mid_gw": 74.6
+   },
+   {
+    "id": "aix_2028",
+    "publisher": "AIxEnergy",
+    "mid_gw": 16.6
+   }
+  ],
+  "chance_chips_limit_2028": {
+   "inside_view": 0.898,
+   "reconciled": 0.569
+  },
+  "model": {
+   "grid": [
+    17.9,
+    25.2,
+    34.6
+   ],
+   "onsite": [
+    8.3,
+    14.5,
+    22.2
+   ],
+   "total": [
+    29.6,
+    39.8,
+    52.4
+   ],
+   "overbuild": 1.443,
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "power_ai": [
+    30.8,
+    41.4,
+    54.4
+   ],
+   "ai_share": [
+    0.924,
+    0.945,
+    0.96
+   ]
+  }
+ },
+ "breakeven_2028": {
+  "power_switched_on_gw": 26.8,
+  "path_scaled_gw": 27.9,
+  "chips_at_capacity_gw": 36.1,
+  "base_gw": 39.8,
+  "chips_gw": 29.1,
+  "usable_power_gw": 41.4
  }
 }

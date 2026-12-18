@@ -4,6 +4,8 @@
  "regions": {
   "PJM": {
    "kind": "dated",
+   "kind_2028": "dated",
+   "note_2028": "The same filings give 2028: the utilities' summer peak rises by 8,157 MW from 2027 to 2028, about 10.9 GW of capacity at the model's peak use of 75%. PJM's review of 2026-12-18 can cut it.",
    "basis": "summer peak load, MW",
    "document": "Utilities' Large Load Adjustment requests for PJM's 2027 forecast (Load Analysis Subcommittee, 2026-09-29)",
    "text": "Utilities gave PJM their data-center load for 2027 and 2028. Nine filings give numbers by year. Most count only signed service agreements.",
@@ -139,6 +141,8 @@
   },
   "ERCOT": {
    "kind": "dated",
+   "kind_2028": "undated",
+   "note_2028": "No ERCOT document gives firm load with a 2028 date. The Batch Zero loads (8.8 to 9.7 GW) are dated to the near term; the part above the model's 3.8 GW for 2027 supports 2028 only if it slips into 2028.",
    "basis": "approved capacity, MW",
    "document": "ERCOT, Batch Zero Verification and Audit Report (2026-12-10); ERCOT filing in PUC Project 59142 (2026-08-20)",
    "dated_2027_gw": [
@@ -182,6 +186,8 @@
   },
   "MISO": {
    "kind": "named",
+   "kind_2028": "named",
+   "note_2028": "Named sites with a 2028 date (4.9 GW) are more than the model's 4.0 GW.",
    "basis": "named sites",
    "text": "Named sites are more than the model's number. No utility document is necessary for this region.",
    "caveat": "The model uses 30% to 50% of MISO's forecast, because meters in 2026 showed much less than the forecast.",
@@ -189,6 +195,8 @@
   },
   "SERC": {
    "kind": "undated",
+   "kind_2028": "undated",
+   "note_2028": "Georgia Power (16.1 GW committed, 10.6 GW broke ground) and Duke Energy (7.8 GW of signed service agreements) give no load by year.",
    "basis": "contract capacity, MW",
    "document": "Georgia Power filings with the Georgia PSC (third quarter of 2026); Duke Energy third-quarter 2026 results",
    "undated_gw": 15.6,
@@ -211,6 +219,8 @@
   },
   "WECC": {
    "kind": "undated",
+   "kind_2028": "undated",
+   "note_2028": "APS (about 4.0 GW of committed data-center load) and NV Energy (about 6 GW of Rule 9 agreements) give no load by year.",
    "basis": "contract capacity, MW",
    "document": "Pinnacle West (APS) third-quarter 2026 results",
    "undated_gw": 4.9,
@@ -227,6 +237,8 @@
   },
   "SPP": {
    "kind": "undated",
+   "kind_2028": "undated",
+   "note_2028": "Evergy (about 2.6 GW of signed agreements) gives no load by year, and its own ramp is about 0.5 GW a year.",
    "basis": "contract capacity, MW",
    "document": "Evergy disclosures in 2026 (in this repository's grid inputs)",
    "undated_gw": 2.6,
@@ -243,6 +255,8 @@
   },
   "NY/NE": {
    "kind": "named",
+   "kind_2028": "named",
+   "note_2028": "No named site adds grid load in 2028.",
    "basis": "named sites",
    "text": "Small. One named site covers the model's number.",
    "caveat": "New York has a statewide stop on new large hyperscale sites (Executive Order 62).",

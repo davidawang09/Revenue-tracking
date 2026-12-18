@@ -9,6 +9,14 @@
   "P5": "No permit record was found, or the row is a fleet at more than one site.",
   "P6": "The owner dates first power after 2027."
  },
+ "classes_2028": {
+  "P1": "Permit issued. The tenant is known. First power is in 2028 or earlier.",
+  "P2": "The owner dates first power (or this step) to 2028 under a signed customer contract. A final permit was not confirmed.",
+  "P3": "Permit issued. No tenant is named, or no date is given.",
+  "P4": "The permit is pending or in draft.",
+  "P5": "No permit record was found, or the row is a fleet at more than one site.",
+  "P6": "The owner dates first power after 2028."
+ },
  "rows": [
   {
    "row": "OpenAI/Oracle/Vantage Frontier",
@@ -17,7 +25,9 @@
    "permits": [
     "frontier"
    ],
-   "why": "Texas issued the construction permit for 2,582 MW of engines. The model has 1.1 GW in 2027 (was 1.4 GW; 0.3 GW moved to 2028 on 2026-12-18)."
+   "why": "Texas issued the construction permit for 2,582 MW of engines. The model has 1.1 GW in 2027 (was 1.4 GW; 0.3 GW moved to 2028 on 2026-12-18).",
+   "cls_2028": "P1",
+   "why_2028": "The construction permit covers 2,582 MW, and OpenAI and Oracle are the tenants. The model's 0.6 GW in 2028 is the rest of the permitted plant (our timing [E])."
   },
   {
    "row": "Oracle/OpenAI Project Jupiter",
@@ -26,7 +36,9 @@
    "permits": [
     "jupiter"
    ],
-   "why": "New Mexico has not issued the air permit. No decision was found at the check of 2026-12-18, and reports differ on whether the hearing of 2026-12-07 took place."
+   "why": "New Mexico has not issued the air permit. No decision was found at the check of 2026-12-18, and reports differ on whether the hearing of 2026-12-07 took place.",
+   "cls_2028": "P4",
+   "why_2028": "The air permit is still pending (check of 2026-12-18)."
   },
   {
    "row": "Crusoe Abilene expansion",
@@ -35,28 +47,36 @@
    "permits": [
     "abilene"
    ],
-   "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A final permit was not confirmed. A public meeting on the draft permits is set for 2026-12-21 (check of 2026-12-18)."
+   "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A final permit was not confirmed. A public meeting on the draft permits is set for 2026-12-21 (check of 2026-12-18).",
+   "cls_2028": "P4",
+   "why_2028": "The permit is still a draft (check of 2026-12-18)."
   },
   {
    "row": "Crusoe / Bergen",
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "Engine orders for more than one site."
+   "why": "Engine orders for more than one site.",
+   "cls_2028": "P5",
+   "why_2028": "Engine orders for more than one site."
   },
   {
    "row": "E-Finity / Bergen",
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "Engine orders for more than one site."
+   "why": "Engine orders for more than one site.",
+   "cls_2028": "P5",
+   "why_2028": "Engine orders for more than one site."
   },
   {
    "row": "Liberty / PowerBridge",
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "No permit record was found."
+   "why": "No permit record was found.",
+   "cls_2028": "P5",
+   "why_2028": "No permit record was found."
   },
   {
    "row": "Meta El Paso",
@@ -65,7 +85,9 @@
    "permits": [
     "el_paso"
    ],
-   "why": "The Texas utility commission approved the plant and the air permit is in hand. Service starts in 2027."
+   "why": "The Texas utility commission approved the plant and the air permit is in hand. Service starts in 2027.",
+   "cls_2028": "P1",
+   "why_2028": "The air permit is in hand, and Meta is the tenant."
   },
   {
    "row": "Anthropic (ERock",
@@ -74,14 +96,18 @@
    "permits": [
     "anthropic_tx"
    ],
-   "why": "A 710 MW plant has a pending air permit. The sites are not public."
+   "why": "A 710 MW plant has a pending air permit. The sites are not public.",
+   "cls_2028": "P4",
+   "why_2028": "A 710 MW plant has a pending air permit. The sites are not public."
   },
   {
    "row": "Microsoft other BTM",
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "Leases at more than one site."
+   "why": "Leases at more than one site.",
+   "cls_2028": "P5",
+   "why_2028": "Leases at more than one site."
   },
   {
    "row": "Google Armstrong County",
@@ -90,7 +116,9 @@
    "permits": [
     "goodnight"
    ],
-   "why": "The application of January 2026 is for 933 MW. A final permit was not confirmed. Google said that it has no contract for the plant."
+   "why": "The application of January 2026 is for 933 MW. A final permit was not confirmed. Google said that it has no contract for the plant.",
+   "cls_2028": "P4",
+   "why_2028": "The permit is still pending, and Google said that it has no contract for the plant."
   },
   {
    "row": "Google Armstrong County",
@@ -99,7 +127,9 @@
    "permits": [
     "cheyenne"
    ],
-   "why": "No Wyoming air permit was found."
+   "why": "No Wyoming air permit was found.",
+   "cls_2028": "P5",
+   "why_2028": "No Wyoming air permit was found."
   },
   {
    "row": "xAI Mississippi",
@@ -108,7 +138,9 @@
    "permits": [
     "southaven"
    ],
-   "why": "Mississippi issued the permit for 41 turbines (1.2 GW) and upheld it in November 2026."
+   "why": "Mississippi issued the permit for 41 turbines (1.2 GW) and upheld it in November 2026.",
+   "cls_2028": "P5",
+   "why_2028": "The Mississippi permit covers 1.2 GW (41 turbines): 0.79 GW of it ran before 2027 and the rest is in the 2027 step. No permit was found for the 2028 additions."
   },
   {
    "row": "Meta and Williams",
@@ -118,7 +150,9 @@
     "williams_apollo",
     "williams_aquila"
    ],
-   "why": "Williams dates Apollo (490 MW) to the second half of 2027 and Aquila (520 MW) to late 2027 or early 2028. Williams says that the dates assume timely permits."
+   "why": "Williams dates Apollo (490 MW) to the second half of 2027 and Aquila (520 MW) to late 2027 or early 2028. Williams says that the dates assume timely permits.",
+   "cls_2028": "P2",
+   "why_2028": "Williams dates Aquila (520 MW) to late 2027 or early 2028 under its contracts with Meta; the permits were not confirmed. Socrates the Younger (250 MW, permit issued, second half of 2028) replaces a temporary grid supply, so it does not raise the grade."
   },
   {
    "row": "Joule Utah",
@@ -127,7 +161,9 @@
    "permits": [
     "joule"
    ],
-   "why": "Utah issued approval orders for the first site (DAQE-AN162810001-26, January 2026: 69 gas engines of 3,392 hp) and for site 4 (DAQE-AN162920001-26). No tenant is named (check of 2026-12-18; was P4)."
+   "why": "Utah issued approval orders for the first site (DAQE-AN162810001-26, January 2026: 69 gas engines of 3,392 hp) and for site 4 (DAQE-AN162920001-26). No tenant is named (check of 2026-12-18; was P4).",
+   "cls_2028": "P3",
+   "why_2028": "Utah issued approval orders for two of the six sites. No tenant is named."
   },
   {
    "row": "AIP Monarch",
@@ -136,28 +172,36 @@
    "permits": [
     "monarch"
    ],
-   "why": "West Virginia issued the final air permit (R14-0042) on 2026-12-04 for a 2.16 GW off-grid gas plant of 864 engine generator sets. No tenant is named and no first-power date is given (check of 2026-12-18; was P4)."
+   "why": "West Virginia issued the final air permit (R14-0042) on 2026-12-04 for a 2.16 GW off-grid gas plant of 864 engine generator sets. No tenant is named and no first-power date is given (check of 2026-12-18; was P4).",
+   "cls_2028": "P3",
+   "why_2028": "The final air permit (R14-0042) is issued. No tenant is named and no first-power date is given."
   },
   {
    "row": "Wartsila US",
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "A maker's orders for more than one site."
+   "why": "A maker's orders for more than one site.",
+   "cls_2028": "P5",
+   "why_2028": "A maker's orders for more than one site."
   },
   {
    "row": "Nexus Hubbard",
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "No permit record was found."
+   "why": "No permit record was found.",
+   "cls_2028": "P5",
+   "why_2028": "No permit record was found."
   },
   {
    "row": "Bloom sites outside Jupiter",
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "Fuel cells at more than one site. Most fuel-cell sites need only a minor permit, thus the documents for this row are the maker's contracts."
+   "why": "Fuel cells at more than one site. Most fuel-cell sites need only a minor permit, thus the documents for this row are the maker's contracts.",
+   "cls_2028": "P5",
+   "why_2028": "Fuel cells at more than one site; the documents are the maker's contracts."
   },
   {
    "row": "Fermi America, Pacifico",
@@ -167,21 +211,27 @@
     "fermi",
     "gw_ranch"
    ],
-   "why": "Texas issued permits for about 6 GW (Fermi) and 7.65 GW (GW Ranch). No tenant is named."
+   "why": "Texas issued permits for about 6 GW (Fermi) and 7.65 GW (GW Ranch). No tenant is named.",
+   "cls_2028": "P3",
+   "why_2028": "Texas issued permits for about 6 GW (Fermi) and 7.65 GW (GW Ranch). No tenant is named."
   },
   {
    "row": "Long tail",
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "No names."
+   "why": "No names.",
+   "cls_2028": "P5",
+   "why_2028": "No names."
   },
   {
    "row": "xAI Southaven",
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "The Mississippi permit covers the 41 smaller turbines. No permit for the 380 MW Doosan units was found."
+   "why": "The Mississippi permit covers the 41 smaller turbines. No permit for the 380 MW Doosan units was found.",
+   "cls_2028": "P5",
+   "why_2028": "No permit for the 380 MW Doosan units was found."
   },
   {
    "row": "Chevron / Microsoft Project Kilby",
@@ -190,7 +240,9 @@
    "permits": [
     "kilby"
    ],
-   "why": "Chevron expects first power in 2028. No Texas permit was found."
+   "why": "Chevron expects first power in 2028. No Texas permit was found.",
+   "cls_2028": "P2",
+   "why_2028": "Chevron's Energy Forge One signed a 20-year power purchase agreement with Microsoft (2026-06-22) for a 2.67 GW off-grid plant near Pecos. First power is targeted for 2028 (late 2028 in one report); the investment decision is due by the end of 2026, and construction has not started. No Texas permit was found. The model's 1.5 GW in 2028 can slip into 2029."
   },
   {
    "row": "Homer City",
@@ -199,7 +251,9 @@
    "permits": [
     "homer_city"
    ],
-   "why": "Pennsylvania issued the plan approval. The model has no capacity from this plant in 2027."
+   "why": "Pennsylvania issued the plan approval. The model has no capacity from this plant in 2027.",
+   "cls_2028": "P3",
+   "why_2028": "Pennsylvania issued the plan approval. No tenant is named. The company dates first power to 2027; PJM's consultant says late 2029."
   },
   {
    "row": "Google Wyoming",
@@ -208,7 +262,9 @@
    "permits": [
     "cheyenne"
    ],
-   "why": "No Wyoming air permit was found. The model has no capacity from this plant in 2027."
+   "why": "No Wyoming air permit was found. The model has no capacity from this plant in 2027.",
+   "cls_2028": "P5",
+   "why_2028": "No Wyoming air permit was found."
   },
   {
    "row": "Others (Pacifico",
@@ -219,7 +275,9 @@
     "gw_ranch",
     "cloudburst"
    ],
-   "why": "Permits are issued. No tenant is named."
+   "why": "Permits are issued. No tenant is named.",
+   "cls_2028": "P3",
+   "why_2028": "Permits are issued. No tenant is named."
   }
  ],
  "permits": [
@@ -594,9 +652,11 @@
    "label": "F2",
    "sources": [
     "https://techcrunch.com/2026/06/22/microsoft-and-chevron-plan-one-of-the-largest-gas-powered-data-center-projects-in-us",
-    "https://news.bgov.com/artificial-intelligence/chevron-keeps-microsoft-data-center-timeline-despite-texas-pause"
+    "https://news.bgov.com/artificial-intelligence/chevron-keeps-microsoft-data-center-timeline-despite-texas-pause",
+    "https://worldoil.com/news/2026/6/22/chevron-signs-20-year-microsoft-power-deal-for-west-texas-ai-project/",
+    "https://qz.com/chevron-microsoft-natural-gas-data-center-west-texas-062226"
    ],
-   "note": "The model has 0.3 GW from this project in 2027. The owner's date does not support it."
+   "note": "The model has 0.3 GW from this project in 2027. The owner's date does not support it. Chevron's Energy Forge One signed a 20-year power purchase agreement with Microsoft on 2026-06-22; first power is targeted for 2028 (late 2028 in one report), the investment decision is due by the end of 2026, and construction has not started (search of 2026-12-18)."
   },
   {
    "id": "cheyenne",
