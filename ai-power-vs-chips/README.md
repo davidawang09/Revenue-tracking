@@ -3746,8 +3746,9 @@ not change.
 Doc: supply tab, section "Check of 18 December 2026: on-site plant beside a
 grid hookup" after WS16 (rev 664); main tab, a paragraph after the on-site
 paragraph, the risk bullet on bridge sites, the direction bullet and the
-thirty-first change-log entry (rev 951); database tab, the counts and the 2028
-power-limited cases; summary report, the Power item of the method.
+thirty-first change-log entry (rev 951); database tab, the counts, the 2028
+power-limited cases and the update of 2026-12-18 (rev 108; commit 0360425);
+summary report, the Power item of the method.
 
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
