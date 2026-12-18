@@ -3335,6 +3335,13 @@ were shown as 65%, 35% and 33%) in the main and supply tabs, the audit input
 (`catalog/audit_inputs_2027_2028.json`) and the summary report (`pce` in
 `docgen/gen_summary_report.py`).
 
+The summary report's Decision page has the same form: "The call", "What it
+means" and "Conviction" are a lead and bullets (`sec_decision()` in
+`docgen/gen_summary_report.py`), and the conviction bullets give the
+break-even where they said "that bar" (25.1 GW for 2027; 26.8-27.9 GW for
+2028). A diff of the number tokens on the page before and after found no
+number lost or added, apart from the 2028 break-even that is now written out.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
