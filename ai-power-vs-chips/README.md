@@ -4754,6 +4754,133 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Labor: SemiAnalysis's labor model against ours, and stale WS9 numbers fixed (WP39; 2026-12-18)
+
+Result [E]: no model input, grade, base number or case changes.
+SemiAnalysis's bottom-up labor model (newsletter of 12 December 2026), put
+on our power-on path, agrees with WS9 on five tests: electrician hours per
+facility MW, electricians needed in 2028, the electricians that sites can
+draw at today's pay, need over draw, and the wage-premium rent. Electricians
+stay a cost and a local delay risk in 2027-2028, not a GW limit. The two
+views differ on the build (SemiAnalysis adds 1.4-1.7x our 2027 power), not
+on the labor math.
+
+Facts [F, secondary] (the free part of the post, read in full from the
+newsletter feed):
+- Intensity: 22,400 craft hours per MW of critical IT (16 projects,
+  5,000-35,000; legacy builds about 15,000). The electrical trade takes about
+  40% of site hours and mechanical about 23%. Electricians are about 31% of
+  the craft workers at the November 2028 peak; helpers and other electrical
+  roles make up the rest of the electrical trade's 40%.
+- Build: US critical IT grows from 39 GW (end 2025) to 269 GW (2030), with
+  about 34 GW added in 2027 (the reconciliation already holds these).
+- Demand: about 510,000 craft workers in December 2028 (563,000 if
+  stick-built); about 160,000 electricians in November 2028, its busiest
+  month.
+- Supply: 757,000 wage-and-salary electricians; about 75% work in
+  construction and about half of those can do data-center work; the
+  deployable pool is about 235,000 (late 2026), 254,000 (early 2028) and
+  260,000 (November 2028).
+- Pay: today's on-site premium is +142% over the state median electrician
+  wage (with overtime and per diem). Pay alone needs +160% in the busiest
+  month (central travel) or +138% (high travel); the full toolbox needs +99%
+  to +131%. At today's pay, 32,000 seats stay empty with low travel, 14,000
+  with central travel and none with high travel.
+- Capex: $10.3M per MW (air-cooled) to $15.0M per MW (liquid-cooled AI
+  campus); labor adds about $1.7M per MW of IT ($0.48M of extra hours, $0.78M
+  of premium, $0.48M of contractor overhead).
+- States: Texas needs about 46,000 electrician seats at its peak (December
+  2027), Ohio and Virginia about 14,000 each (November 2028); Virginia's
+  deployable local pool is about 7,700.
+- Contractors: since March 2026, Sterling, Comfort Systems and EMCOR backlogs
+  grew about 60% on average and operating margins rose about 170 bp; Sterling
+  hires about 80 electricians a week in Texas. All-in-one modules (for
+  example Vertiv OneCore) remove about 63% of MEP field hours.
+- Slips: TeraWulf moved its first CB-5 hall at Lake Mariner from the second
+  half of 2026 to early January 2027, and its CTO named electrical labor as a
+  factor. The commutable area around Meta's Richland Parish site can absorb
+  about 2,300 more workers, against a site peak above 7,500.
+- Faster case (US additions +50% in 2029, +40% in 2030, +20% a year after):
+  demand passes the deployable pool in April 2030, and a structural shortage
+  starts by February 2032 even with the full toolbox.
+- SemiAnalysis's conclusion: labor is a logistics problem, not a structural
+  bottleneck for the next two years; at worst, travel delays a project by a
+  couple of months.
+
+Our check [E] (`supply/labor/out/labor_outside_check.json`; MW of IT to
+facility MW at 1.2-1.456; 40-60% of the premium as rent):
+
+| Test | SemiAnalysis on our build | Ours (WS9) |
+| --- | --- | --- |
+| Electrician hours per facility MW | 4,154-5,787 | 4,797 (2,745-7,957) for 2026 builds; 4,402 for 2028 |
+| Electricians needed, 2028 | 87,000-121,000 | 92,000 (54,000-153,000) |
+| Electricians that sites can draw at today's pay, 2028 | 128,000 / 146,000 / 160,000+ | cap 133,000 (99,000-185,000) |
+| Need over draw, 2028 | 0.54-0.94 (on its own build: 1.10) | 0.69 at P50; binds in 20% of 2028 runs |
+| Wage-premium rent, 2027 / 2028 ($B) | 6-11 / 9-16 | 11 / 14 at P50 (whole labor link 19 / 23) |
+
+Our read [I]:
+- 2027-2028: unchanged. Labor binds in 21% of runs (12% in 2027, 20% in
+  2028); in that case chips still bind in 62% of 2027 runs and 84% of 2028
+  runs.
+- Hot spots: at SemiAnalysis's peaks, Texas, Ohio and Virginia need 69%, 53%
+  and 73% of our state electrician estimates, so these states depend on
+  travelers too, not only the remote mega-sites of WS9.
+- Rent: the crews (the premium), the contractors that gather them (Sterling,
+  Comfort Systems, EMCOR, IES, MYR Group, Quanta, Primoris) and the makers of
+  prefab modules share it. The rent model's labor link ($19B in 2027, $23B
+  in 2028 at P50) does not change.
+- Gap: on all trades, SemiAnalysis's hours are 15,385-18,667 per facility
+  MW, 1.42-1.73x our median of 10,821 (our P90 is 17,348). WS9 models
+  electricians only, so a squeeze on mechanical crews is not tested.
+
+Fixes [E]: the supply tab's electrician section and chart showed an earlier
+run of the labor model. They now match `supply/labor/out/labor_balance.json`
+(model v4.11): the need table (2028: 92.0k, was 94.4k), the chart (2028 need
+92.0k, was 94.2k; cap 132.9k, was 133.8k), the need growth (+18,700 /
++27,300 / +15,600 FTE, was +18,500 / +27,500 / +18,000), the sensitivities,
+the Census check (model 47,900, was 47,500) and the slip if labor binds
+(2027: 4.4 GW, was 4.3; 2028: 6.4 GW, was 6.9; mean change in 2029: -0.6 GW,
+was -1.7). Main tab: 15-58% of a small state's electricians (was 15-55%) and
+12% of construction electricians in 2027 (was 13%). Supply tab: the
+trackers script note says 32 releases (was 33, missed in WP38). The labels
+"(model v4.9)" on the labor and transformer cases now say v4.11; the case
+values are the same in both versions.
+
+Changes:
+- New: `supply/labor/outside_check.py`,
+  `supply/labor/inputs/outside_check_inputs.json` (hand-kept) and the outputs
+  `supply/labor/out/labor_outside_check.json` and `.md`. No random draws. The
+  labor model itself does not run again (a re-run moves its outputs by 0.1k
+  of rounding).
+- `supply/rent/inputs/rent_inputs.json` (exact replace, text only): the
+  wage-premium and contractor bases cite the check. The rent build ran again;
+  only those two basis lines change.
+- `catalog/registry.json`: ws9_labor (record, count, source, host, as-of
+  2026-12-18, feeds). Catalog: 46 assets in 227 files.
+- Doc: supply tab (the electrician section's numbers and chart, a new check
+  subsection, scripts and sources; the transformer case labels; the trackers
+  note), main tab (bottom-line clause, credit bullet, trackers cell, sources,
+  forty-fourth change log), rent tab (labor row evidence), database tab
+  (ws9_labor row, file count, update of 2026-12-18).
+
+Bear case [I]: SemiAnalysis's own build, 1.4-1.7x ours in 2027, needs more
+electricians than sites can draw at today's pay (1.10). If the build runs at
+that pace, labor binds more often than in our 21% of runs, and the slip falls
+on Texas, Ohio and Virginia too, not only on remote sites. A squeeze on
+mechanical crews is outside our model.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+How to run:
+`python3 -I supply/labor/outside_check.py supply/labor/inputs/outside_check_inputs.json supply/labor/out`
+(under 1 s; reads `supply/labor/out/labor_balance.json`,
+`model/results/gap_results_v4.json` and `supply/rent/out/rent_balance.json`);
+then the catalog chain (catalog, rent, catalog, audit).
+
+Sources:
+[SemiAnalysis: Is the US Running Out of People to Build Datacenters? (12 December 2026)](https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to).
+
 ### News sweep: the federal permitting law, Louisiana's approval for Meta, gas-plant prices and the trackers (WP38; 2026-12-18)
 
 Result [I]: no model input, grade, base number or case changes. The new
@@ -5940,6 +6067,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/labor/build_labor.py` | Workstream 9 (Monte Carlo): electrician FTE for data-center campuses and on-site gas plants from the model's power-on path, against construction electricians (OEWS at electrical contractors plus self-employed); P(bind) after the 2026 fit; slips and recovery; Census-dollar check; cost per MW; named campuses by state; gap-model cases |
 | `supply/labor/inputs/labor_inputs.json` | Drivers, hours per MW, site evidence (Abilene, Fairwater, Hyperion, CSIS, Apollo), the pool, the max share and flex, cost, the Census check and market signals, each with its source and label |
 | `supply/labor/out/labor_balance.json` | Output of the labor script; `gap_model_cases` feeds the labor_binds case in `model/gap_model_v4.py` |
+| `supply/labor/outside_check.py` | WP39: SemiAnalysis's labor model (2026-12-12) set against the labor balance, the gap model's power path and the rent model's labor link; no random draws |
+| `supply/labor/inputs/outside_check_inputs.json` | Hand-kept: SemiAnalysis's labor figures (F2), the IT-to-facility factors and the share of the premium taken as rent, each with its basis |
+| `supply/labor/out/labor_outside_check.json` | Output of the outside check (intensity, demand, supply, balance, rent, states, verdict and caveat); `labor_outside_check.md` holds its table |
 | `supply/trackers/build_trackers.py` | Workstream 10: monthly trackers. Latest values from the repo outputs (WS1, WS7, WS8, WS9, EIA-861M, STEO, C30) or from the inputs; next release dates and the lines that would move the view; writes the release calendar and the doc table |
 | `supply/trackers/inputs/trackers_inputs.json` | The 13 trackers: name, chart row, how often, source URL, release dates with labels (F, F2, E), the lines toward power or chips binding, and what each feeds |
 | `supply/trackers/out/trackers.json` | Output of the tracker script: chart rows, the 33-release calendar (2026-12-11 to 2027-03-12) and the tracker values |
@@ -6055,6 +6185,7 @@ python3 -I supply/transformers/build_transformers.py supply/transformers/inputs/
 # the WS7 output and the site list, and feeds the gap model's labor_binds case; EIA-861M comes from gov/fetch_gov.sh
 python3 -I supply/labor/extract_state_customers.py data/gov/eia861m/sales_revenue.xlsx supply/labor/inputs/state_customers.json
 python3 -I supply/labor/build_labor.py supply/labor/inputs/labor_inputs.json supply/labor/out/labor_balance.json
+python3 -I supply/labor/outside_check.py supply/labor/inputs/outside_check_inputs.json supply/labor/out
 # Grid hookups (workstream 11): reads gov/out/eia861m_states.json, gov/out/gov_ledger.json, the WS1 arrivals and the
 # v4.2 results (for the comparison); its grid path feeds gap model v4.3, and its 2026-2028 grid is copied by hand into
 # the WS8 drivers (grid_gw). For a fresh v4.3 run: this script, the gap model, then WS8 and WS9, then the gap model again.

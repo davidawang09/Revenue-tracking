@@ -1486,7 +1486,7 @@
      ],
      "measured": false,
      "label": "E",
-     "basis": "US AI shell-and-core build of about $140B a year ($11.3M per MW, JLL) of which electrical and mechanical work is 55-60% (E)."
+     "basis": "US AI shell-and-core build of about $140B a year ($11.3M per MW, JLL) of which electrical and mechanical work is 55-60% (E). SemiAnalysis (2026-12-12): Sterling, Comfort Systems and EMCOR grew backlogs about 60% and operating margins about 170 bp from March 2026, and Sterling hires about 80 electricians a week in Texas (F2)."
     },
     {
      "who": "Wage premium for data-center trades",
@@ -1498,7 +1498,7 @@
      ],
      "measured": false,
      "label": "E",
-     "basis": "Data-center jobs pay about 32% more than other construction (Skillit, in WS9). On the electricians alone (47,900 FTE at a loaded $125 an hour) the premium is about $2.9B a year; other trades add to it (E)."
+     "basis": "Data-center jobs pay about 32% more than other construction (Skillit, in WS9). On the electricians alone (47,900 FTE at a loaded $125 an hour) the premium is about $2.9B a year; other trades add to it (E). Check (WP39): SemiAnalysis (2026-12-12) puts the on-site premium at +142% over the state median electrician wage (with overtime and per diem), about $0.78M per MW of IT for the electrical and mechanical crews (F2); at 40-60% of it as rent, our build gives $6-11B in 2027 and $9-16B in 2028, around this part after volume ($11B and $14B at P50) (E; supply/labor/out/labor_outside_check.json)."
     }
    ],
    "forward": {

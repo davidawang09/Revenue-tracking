@@ -1,0 +1,253 @@
+{
+ "_about": "WS9 outside check (WP39, 2026-12-18): SemiAnalysis's labor model (2026-12-12) against our electrician model, power path and labor rent. E unless marked.",
+ "source": {
+  "publisher": "SemiAnalysis (Industrials Model, Labor Model)",
+  "title": "Is the US Running Out of People to Build Datacenters?",
+  "date": "2026-12-12",
+  "url": "https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to",
+  "access": "free part read in full (newsletter feed, 2026-12-18)",
+  "label": "F2"
+ },
+ "intensity": {
+  "semianalysis_electrician_hours_per_facility_mw": [
+   4154,
+   5787
+  ],
+  "semianalysis_craft_hours_per_facility_mw": [
+   15385,
+   18667
+  ],
+  "ours_electrician_hours_per_facility_mw_2026_p10_p50_p90": [
+   2745.0,
+   4797.0,
+   7957.0
+  ],
+  "ours_electrician_hours_per_facility_mw_2028_p10_p50_p90": [
+   2511.0,
+   4402.0,
+   7348.0
+  ],
+  "ours_craft_hours_per_facility_mw_2026_p10_p50_p90": [
+   6445.0,
+   10821.0,
+   17348.0
+  ],
+  "ratio_to_ours_p50_2026_cohort": [
+   0.87,
+   1.21
+  ],
+  "ratio_to_ours_p50_2028_cohort": [
+   0.94,
+   1.31
+  ],
+  "semianalysis_inside_our_p10_p90_2026": true,
+  "craft_ratio_to_ours_p50": [
+   1.42,
+   1.73
+  ],
+  "_note": "Our electrician share (45%, ABC: electrical work is about half of all labor) counts the whole electrical trade; SemiAnalysis's 27-31% counts electricians only. Our all-trade hours are lower, our share higher; on electricians the two land close."
+ },
+ "demand": {
+  "2027": {
+   "ours_thousand_fte_p10_p50_p90": [
+    44.0,
+    75.7,
+    126.4
+   ],
+   "semianalysis_intensity_on_our_build_thousand": [
+    68.4,
+    95.3
+   ],
+   "inside_our_p10_p90": true,
+   "our_power_on_gw_p50": 28.8
+  },
+  "2028": {
+   "ours_thousand_fte_p10_p50_p90": [
+    53.6,
+    92.0,
+    152.6
+   ],
+   "semianalysis_intensity_on_our_build_thousand": [
+    86.8,
+    120.9
+   ],
+   "inside_our_p10_p90": true,
+   "our_power_on_gw_p50": 39.8
+  },
+  "semianalysis_own_build_busiest_month": {
+   "electricians": 160000,
+   "craft_workers": 510000,
+   "craft_workers_stick_built": 563000
+  },
+  "semianalysis_build_2027_over_ours": [
+   1.42,
+   1.72
+  ]
+ },
+ "supply": {
+  "semianalysis_draw_at_todays_pay_thousand": {
+   "low_travel": 128.0,
+   "central": 146.0,
+   "high_travel": 160.0
+  },
+  "semianalysis_high_travel_note": "No seat is empty, so sites can draw at least 160,000.",
+  "semianalysis_deployable_pool_thousand": {
+   "late_2026": 235.0,
+   "early_2028": 254.0,
+   "nov_2028": 260.0
+  },
+  "ours_cap_2028_thousand_p10_p50_p90": [
+   99.0,
+   132.9,
+   184.9
+  ],
+  "ours_pool_2028_thousand_p10_p50_p90": [
+   618.0,
+   656.0,
+   693.0
+  ],
+  "semianalysis_deployable_share_of_our_pool_p50": 0.4,
+  "draw_inside_our_cap_p10_p90": true
+ },
+ "balance": {
+  "ours_need_over_cap_2028_p50": 0.69,
+  "semianalysis_on_our_build_need_over_draw_2028": [
+   0.54,
+   0.94
+  ],
+  "semianalysis_on_our_build_need_over_draw_2028_central": [
+   0.59,
+   0.83
+  ],
+  "semianalysis_own_build_need_over_draw_central": 1.1,
+  "ours_p_bind": {
+   "2027": 0.122,
+   "2028": 0.196,
+   "2027_or_2028": 0.21
+  },
+  "ours_mean_power_on_change_gw": {
+   "2027": -0.6,
+   "2028": -1.27,
+   "2029": -0.64
+  }
+ },
+ "rent": {
+  "semianalysis_premium_musd_per_facility_mw": [
+   0.54,
+   0.65
+  ],
+  "semianalysis_labor_in_capex_rise_musd_per_facility_mw": [
+   1.17,
+   1.42
+  ],
+  "2027": {
+   "semianalysis_premium_cost_on_our_build_b": [
+    15.4,
+    18.7
+   ],
+   "semianalysis_labor_cost_rise_on_our_build_b": [
+    33.6,
+    40.8
+   ],
+   "semianalysis_rent_on_our_build_b": [
+    6.17,
+    11.23
+   ],
+   "ours_wage_premium_rent_b_p10_p50_p90": [
+    5.5,
+    11.0,
+    18.3
+   ],
+   "ours_labor_link_rent_b_p10_p50_p90": [
+    11.8,
+    18.7,
+    27.1
+   ],
+   "ours_p50_inside_semianalysis_rent": true
+  },
+  "2028": {
+   "semianalysis_premium_cost_on_our_build_b": [
+    21.3,
+    25.9
+   ],
+   "semianalysis_labor_cost_rise_on_our_build_b": [
+    46.5,
+    56.4
+   ],
+   "semianalysis_rent_on_our_build_b": [
+    8.53,
+    15.52
+   ],
+   "ours_wage_premium_rent_b_p10_p50_p90": [
+    7.0,
+    13.9,
+    23.2
+   ],
+   "ours_labor_link_rent_b_p10_p50_p90": [
+    14.2,
+    23.4,
+    35.1
+   ],
+   "ours_p50_inside_semianalysis_rent": true
+  }
+ },
+ "states": [
+  {
+   "state": "TX",
+   "semianalysis_electrician_seats": 46000,
+   "month": "2027-12",
+   "our_state_electricians_est": 66710,
+   "share_of_state_electricians_pct": 69,
+   "our_named_site_fte_2027": 5710,
+   "our_named_site_fte_2028": 3253
+  },
+  {
+   "state": "OH",
+   "semianalysis_electrician_seats": 14000,
+   "month": "2028-11",
+   "our_state_electricians_est": 26451,
+   "share_of_state_electricians_pct": 53,
+   "our_named_site_fte_2027": 1982,
+   "our_named_site_fte_2028": 374
+  },
+  {
+   "state": "VA",
+   "semianalysis_electrician_seats": 14000,
+   "month": "2028-11",
+   "our_state_electricians_est": 19188,
+   "share_of_state_electricians_pct": 73,
+   "our_named_site_fte_2027": 529,
+   "our_named_site_fte_2028": 395,
+   "semianalysis_deployable_local": 7700
+  }
+ ],
+ "semianalysis_other": {
+  "premium_today_pct": 142,
+  "premium_pay_alone_busiest_month_pct": {
+   "central": 160,
+   "high_travel": 138
+  },
+  "premium_full_toolbox_pct": [
+   99,
+   131
+  ],
+  "capex_per_it_mw_musd": {
+   "air_cooled": 10.3,
+   "liquid_cooled_ai": 15.0
+  },
+  "labor_in_capex_rise_musd_per_it_mw": {
+   "extra_hours": 0.48,
+   "premium": 0.78,
+   "contractor_overhead": 0.48,
+   "total": 1.7
+  },
+  "acceleration_case": "If US additions grow +50% in 2029, +40% in 2030 and +20% a year after, craft demand is about 629,000 in December 2028 and 1.5M in December 2032 (447,000 electricians against a pool of about 294,000); under current practice demand passes the deployable pool in April 2030, and with every lever pulled the shortage turns structural in February 2032 (F2).",
+  "contractors": "Sterling Infrastructure, Comfort Systems and EMCOR: backlogs up about 60% on average and operating margins up about 170 bp since March 2026; Sterling hires about 80 electricians a week in Texas (F2).",
+  "slip_example": "TeraWulf moved its first CB-5 data hall at Lake Mariner from the second half of 2026 to early January 2027 and named electrical labor availability as a factor (F2).",
+  "local_example": "Meta's Richland Parish site: the commutable area can absorb about 2,300 more workers against a peak of more than 7,500 (F2).",
+  "conclusion": "Labor is a logistics and cost problem, not a structural bottleneck for the next two years: with pay alone the busiest month takes about 7% more than today's pay, and with the full toolbox today's pay is enough (F2)."
+ },
+ "all_inside_our_ranges": true,
+ "caveat": "All trades: SemiAnalysis's craft hours are 15,385-18,667 per facility MW, 1.42-1.73x our median of 10,821 (our P90 17,348). WS9 models electricians only, so a squeeze on mechanical crews (about 23% of SemiAnalysis's hours) is not tested.",
+ "verdict": "Agree: SemiAnalysis's numbers, put on our build, fall inside our ranges for intensity, need, the draw at today's pay and the wage rent. Labor stays a cost and a local delay risk in 2027-2028, not a GW limit. No model change."
+}

@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 46,
- "n_files": 223,
+ "n_files": 227,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1175,21 +1175,22 @@
    "title": "Electricians by state",
    "side": "power",
    "link": "electricians",
-   "record": "state (data-center customers, electrician pool) and 6 site hour counts",
+   "record": "state (data-center customers, electrician pool), 6 site hour counts and an outside check against SemiAnalysis's labor model (WP39)",
    "count": [
     "supply/labor/inputs/state_customers.json::states",
-    "supply/labor/inputs/labor_inputs.json::site_evidence"
+    "supply/labor/inputs/labor_inputs.json::site_evidence",
+    "supply/labor/inputs/outside_check_inputs.json::semianalysis.state_peaks"
    ],
    "paths": [
     "supply/labor/"
    ],
-   "source": "BLS OEWS, EIA-861M customers by state, contractor statements",
-   "source_type": "government survey, company statements",
-   "host": "www.eia.gov; search snippets",
+   "source": "BLS OEWS, EIA-861M customers by state, contractor statements; SemiAnalysis labor model (2026-12-12, outside check)",
+   "source_type": "government survey, company statements, industry research",
+   "host": "www.eia.gov; newsletter.semianalysis.com; search snippets",
    "access": "session",
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-18",
    "label": "F / E",
-   "feeds": "case labor_binds (not in the base)",
+   "feeds": "case labor_binds (not in the base); check of the rent model's labor link (WP39)",
    "files": [
     {
      "path": "supply/labor/build_labor.py",
@@ -1204,19 +1205,36 @@
      "what": "Drivers, hours per MW, site evidence (Abilene, Fairwater, Hyperion, CSIS, Apollo), the pool, the max share and flex, cost, the Census check and market signals, each with its source and label"
     },
     {
+     "path": "supply/labor/inputs/outside_check_inputs.json",
+     "what": "Hand-kept: SemiAnalysis's labor figures (F2), the IT-to-facility factors and the share of the premium taken as rent, each with its basis"
+    },
+    {
      "path": "supply/labor/inputs/state_customers.json",
      "what": "Output of the EIA-861M extract (September 2026): customers and shares by state, the proxy for each state's electricians"
     },
     {
      "path": "supply/labor/out/labor_balance.json",
      "what": "Output of the labor script; `gap_model_cases` feeds the labor_binds case in `model/gap_model_v4.py`"
+    },
+    {
+     "path": "supply/labor/out/labor_outside_check.json",
+     "what": "Output of the outside check (intensity, demand, supply, balance, rent, states, verdict and caveat); `labor_outside_check.md` holds its table"
+    },
+    {
+     "path": "supply/labor/out/labor_outside_check.md",
+     "what": null
+    },
+    {
+     "path": "supply/labor/outside_check.py",
+     "what": "WP39: SemiAnalysis's labor model (2026-12-12) set against the labor balance, the gap model's power path and the rent model's labor link; no random draws"
     }
    ],
-   "n_files": 5,
-   "bytes": 44912,
+   "n_files": 9,
+   "bytes": 73786,
    "record_counts": {
     "supply/labor/inputs/state_customers.json::states": 51,
-    "supply/labor/inputs/labor_inputs.json::site_evidence": 6
+    "supply/labor/inputs/labor_inputs.json::site_evidence": 6,
+    "supply/labor/inputs/outside_check_inputs.json::semianalysis.state_peaks": 3
    },
    "last_commit": "2026-12-15",
    "access_check": null
@@ -1266,7 +1284,7 @@
     "supply/trackers/out/trackers.json::trackers": 13,
     "supply/trackers/out/trackers.json::calendar": 32
    },
-   "last_commit": "2026-12-12",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -1819,7 +1837,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 216397,
+   "bytes": 217585,
    "record_counts": {
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
