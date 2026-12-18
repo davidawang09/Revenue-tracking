@@ -1249,7 +1249,7 @@
    "record_counts": {
     "supply/grid/out/grid_balance.json::regions": 7
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-18",
    "access_check": {
     "http_code": "206",
     "checked_utc": "2026-12-13T17:20Z",
@@ -1895,7 +1895,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 167072,
+   "bytes": 167561,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 76,

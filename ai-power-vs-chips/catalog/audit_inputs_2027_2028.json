@@ -38,7 +38,7 @@
    "cross_check": "2026 only: meters 11.4 GW, PJM peaks 12.7, sum of regions 12.0; outside views 7 (EIA) to 12 (Sightline)",
    "grade": {"2027": "B", "2028": "B"},
    "gap": "The share of scheduled load that energizes on time is fitted on one year (2026). Texas (Batch Zero, the PUC large-load rules) can move 2027-2028 by several GW either way.",
-   "fix": "ERCOT RFI report and Texas PUC comments (14-24 Dec 2026); PJM 2027 load forecast (January 2027); EIA-861M each month",
+   "fix": "The Texas PUC outcome of 17 Dec 2026 (not found yet) and ERCOT's project data (January 2027; its RFI report of 10 Dec lists requests, not supply, and changes nothing); PJM 2027 load forecast (by 15 January 2027; the preview of 18 Dec is at or above our path); EIA-861M each month",
    "cases": ["power_at_gov_pace", "grid_all_at_plan", "texas_freeze", "ercot_pause_mid2027", "grid_pjm_lf", "grid_pjm_1in10"]},
   {"id": "onsite", "name": "On-site power (turbines, engines, fuel cells): load served", "side": "power", "ledger_id": "onsite", "assets": ["ws7_ws20_turbines", "ws16_bridge", "gov_eia860m"],
    "counted_from": "An assumed switch-on path (model v2), checked from the maker side: 17 makers x their US data-center share, and a list of named projects",
