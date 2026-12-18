@@ -336,6 +336,70 @@ p_rec8 = sum(w["p_world"] * w["p_chips_bind"]["2028"] for w in RC["four_worlds"]
 g12_8 = grades8[1]["total_gw"] + grades8[2]["total_gw"]; g34_8 = grades8[3]["total_gw"] + grades8[4]["total_gw"]
 def need8(b): return dict(power_switched_on_gw=round(b, 2), from_grades_3_and_4_gw=round(b - g12_8, 2), share_of_grades_3_and_4=round((b - g12_8) / g34_8, 4),
                           slip_that_makes_power_the_limit_gw=round(tot8 - b, 2), slip_share_of_grades_3_and_4=round((tot8 - b) / g34_8, 4))
+# ---------- Texas in 2028: share of the number, grade mix and a freeze test ----------
+# Texas = the ERCOT grid line and the on-site rows at a Texas site (low case). Rows for more than one site have no state: the high case
+# gives them the Texas share of the rows that have a state [E]. "texas_2028" in onsite_permits.json holds SemiAnalysis's share. A freeze
+# case takes the Texas part out of the 2028 median and compares the rest with the break-even. sites/texas_freeze.py runs the cases on
+# the gap model's draws; the chances show here when its multipliers match these cases (run this script, then texas_freeze.py, then
+# this script again).
+TXI = PERM["texas_2028"]; ERG8 = grid_ev8["ERCOT"]; er8 = REG_MODEL[Y8]["ERCOT"][1]; er27 = REG_MODEL[2027]["ERCOT"][1]; G0 = (1, 2, 3, 4)
+def ld8(mw): return on8 * mw / np8_sum                                  # GW of load, on the basis of the 2028 grades
+def gsum(*ds): return {g: sum(d[g] for d in ds) for g in G0}
+tx_rows8 = [r for r in perm_rows if r["state"] == "TX" and r["np28"] >= 0.5]
+tx_np8 = sum(r["np28"] for r in tx_rows8); nost_np8 = sum(r["np28"] for r in perm_rows if not r["state"])
+tx_frac8 = tx_np8 / (np8_sum - nost_np8)
+tx_grid_g = {g: 0.0 for g in G0}; _c3 = ERG8["grade_3_after_the_dated_document_mw"] or 0.0
+tx_grid_g[1] += ERG8["named_counted_mw"] / 1000.0; tx_grid_g[3] += _c3 / 1000.0; tx_grid_g[4] += ERG8["above_the_documents_mw"] / 1000.0
+if ERG8["grade_of_the_part_with_no_named_site"]:
+    tx_grid_g[ERG8["grade_of_the_part_with_no_named_site"]] += (ERG8["no_named_site_mw"] - ERG8["above_the_documents_mw"] - _c3) / 1000.0
+assert abs(sum(tx_grid_g.values()) - er8) < 0.002, "the ERCOT grades do not sum to the model's ERCOT number"
+tx_on_g = {g: sum(ld8(r["np28"]) for r in tx_rows8 if CLS_GRADE[r["cls28"]] == g) for g in G0}
+tx_multi_g = {g: sum(ld8(tx_frac8 * r["np28"]) for r in perm_rows if not r["state"] and CLS_GRADE[r["cls28"]] == g) for g in G0}
+tx_perm_g = {g: sum(ld8(r["np28"]) for r in tx_rows8 if r["cls28"] != "P1" and CLS_GRADE[r["cls28"]] == g) for g in G0}
+nopermit8 = sum(r["np28"] for r in tx_rows8 if r["cls28"] != "P1")       # Texas rows with no issued permit: a permit stop holds them
+T_low8 = er8 + ld8(tx_np8); T_high8 = T_low8 + sum(tx_multi_g.values()); T_sa8 = TXI["semianalysis_share"] * tot8
+tx_doc8 = tx_grid_g[1] + tx_grid_g[2] + tx_on_g[1] + tx_on_g[2]
+def tx_case(cid, kind, k, out_gw, g=None):
+    left = tot8 - out_gw
+    c = dict(id=cid, kind=kind, k=None if k is None else round(k, 4), texas_gw_out=round(out_gw, 2), power_left_gw=round(left, 2),
+             above_breakeven_gw=[round(left - be8_path, 2), round(left - be8, 2)])
+    if g is not None:
+        d12 = g12_8 - g[1] - g[2]; d34 = g34_8 - g[3] - g[4]
+        c.update(documented_left_gw=round(d12, 2), documented_share_left=round(d12 / left, 4), undocumented_left_gw=round(d34, 2),
+                 rest_that_must_arrive=[round((be8 - d12) / d34, 4), round((be8_path - d12) / d34, 4)],
+                 slip_that_makes_power_the_limit=[round((left - be8_path) / d34, 4), round((left - be8) / d34, 4)])
+    return c
+tx_cases8 = [tx_case("base", "none", 1.0, 0.0, {g: 0.0 for g in G0}),
+             tx_case("ercot_pause_to_mid_2027", "ercot_mult", None, -0.5 * er27),
+             tx_case("texas_permit_stop", "btm", 1 - nopermit8 / np8_sum, ld8(nopermit8), tx_perm_g),
+             tx_case("ercot_pause_to_end_2028", "grid", 1 - er8 / grid8, er8, tx_grid_g),
+             tx_case("model_texas_case", "power", 0.85, 0.15 * tot8),
+             tx_case("no_new_texas_power_texas_sites", "power", 1 - T_low8 / tot8, T_low8, gsum(tx_grid_g, tx_on_g)),
+             tx_case("no_new_texas_power_pro_rata", "power", 1 - T_high8 / tot8, T_high8, gsum(tx_grid_g, tx_on_g, tx_multi_g)),
+             tx_case("no_new_texas_power_sa_share", "power", 1 - TXI["semianalysis_share"], T_sa8)]
+TXF_P = f"{out_dir}/texas_freeze_2028.json"; txf_ok = False
+if os.path.exists(TXF_P):
+    _f = {c["id"]: c for c in json.load(open(TXF_P, encoding="utf-8"))["cases"]}
+    txf_ok = all(c["id"] in _f and c["kind"] == _f[c["id"]]["kind"] and (c["k"] is None) == (_f[c["id"]]["k"] is None)
+                 and (c["k"] is None or abs(c["k"] - _f[c["id"]]["k"]) < 5e-5) for c in tx_cases8)
+    if txf_ok:
+        for c in tx_cases8:
+            f = _f[c["id"]]
+            c["model_power_switched_on_p50_gw"] = f["total_on"][1]
+            c["chance_chips_limit"] = dict(model_base_case=f["base_p"], inside_view=f["inside_view"], reconciled=f["reconciled"], chips_at_capacity=f["chips_at_capacity_p"])
+if not txf_ok: print("sites/out/texas_freeze_2028.json is missing or out of date: run sites/texas_freeze.py, then this script again", file=sys.stderr)
+def stored8(k): r = {x["year"]: x for x in G["scenarios"][k]}[Y8]; return dict(p_chips_bind=r["p_chips_bind"], gap=r["gap"], power_ai=r["power_ai"])
+tx8 = dict(
+    about="Texas part of the model's 2028 power switched on (GW of facility power), its grades, and cases that take it out. Low case: the ERCOT grid line and the on-site rows at a Texas site. High case: also a Texas share of the rows for more than one site, equal to the Texas share of the rows that have a state [E]. On-site load is the model's 2028 on-site median times the share of the project list, as for the 2028 grades. Chances: sites/out/texas_freeze_2028.json.",
+    ercot_grid_gw=er8, ercot_grid_by_grade={str(g): round(v, 3) for g, v in tx_grid_g.items()},
+    onsite_rows=[dict(project=r["project"], nameplate_2028_mw=round(r["np28"]), permit_class_2028=r["cls28"]) for r in sorted(tx_rows8, key=lambda r: -r["np28"])],
+    onsite_nameplate_mw=round(tx_np8), onsite_load_gw=round(ld8(tx_np8), 3), onsite_by_grade={str(g): round(v, 3) for g, v in tx_on_g.items()},
+    total_gw=round(T_low8, 3), share=round(T_low8 / tot8, 4), documented_gw=round(tx_doc8, 3), documented_share_of_texas=round(tx_doc8 / T_low8, 4),
+    share_of_all_documented=round(tx_doc8 / g12_8, 4),
+    multi_site_rows=dict(nameplate_mw=round(nost_np8), texas_share_of_rows_with_a_state=round(tx_frac8, 4), texas_load_gw=round(sum(tx_multi_g.values()), 3)),
+    total_high_gw=round(T_high8, 3), share_high=round(T_high8 / tot8, 4), semianalysis_share=TXI["semianalysis_share"], semianalysis_gw=round(T_sa8, 2),
+    permit_stop_nameplate_mw=round(nopermit8), freeze_cases=tx_cases8, chances_from="sites/out/texas_freeze_2028.json" if txf_ok else None,
+    stored_model_cases=dict(texas_freeze=stored8("texas_freeze"), ercot_pause_mid2027=stored8("ercot_pause_mid2027")))
 evidence8 = dict(
     about="Grades of evidence for the model's 2028 power switched on. GW of facility power. Classes set by hand [E]. A document with no year, or with load by the end of 2028 (not by year), counts only for the part that is left after the model's 2027 number in its region.",
     grades=grades8, grid_by_region=grid_ev8, grid_with_no_document_gw=round(g4_grid_nodoc8 / 1000.0, 3), median_difference_gw=round(median_diff8 / 1000.0, 3),
@@ -346,7 +410,7 @@ evidence8 = dict(
     breakeven=dict(simple=need8(be8), path_scaled=need8(be8_path), chips_at_capacity=need8(be8_cap),
                    basis="simple: the base case with power switched on changed in 2028 alone. path_scaled and chips_at_capacity: recon/out/recon.json, breakeven_power (the whole power path scaled; chips from our model, or chips at the capacity of the supply chain)."),
     outside_median_gw=round(out_med8, 1), outside_views=[dict(id=r["id"], publisher=r["publisher"], mid_gw=r["mid"]) for r in t28["rows"]],
-    chance_chips_limit_2028=dict(inside_view=G["weighted"]["2028"], reconciled=round(p_rec8, 3)),
+    chance_chips_limit_2028=dict(inside_view=G["weighted"]["2028"], reconciled=round(p_rec8, 3)), texas=tx8,
     model=dict(grid=MODEL[Y8]["grid"], onsite=MODEL[Y8]["onsite"], total=MODEL[Y8]["total"], overbuild=ob28, chip_us=b28["chip_us"], power_ai=b28["power_ai"], ai_share=b28["ai_share"]))
 out = dict(about="Named-site ledger. Facility MW added in each calendar year, against gap model v4.11 (base case).", tracker_pull_date=pull,
            sites_in_tracker=len(dc), changes_since_model_pull=changes, summary=summary, lines=lines, regions=regions, onsite_equipment_view=equip_view,
@@ -581,6 +645,40 @@ moves8 = ["PJM's 2027 load forecast (January 2027)",
           "Georgia Power's quarterly large-load reports" + (f" (SERC stays in grade 2 while the committed load for the winter of 2028/29 is {hu(serc_thr8)} GW or more)" if serc_thr8 else ""),
           "utility filings that give signed load by year in WECC and SPP"]
 NUM = {4: "Four", 5: "Five", 6: "Six", 7: "Seven"}
+TX8 = EV8["texas"]; TXC = {c["id"]: c for c in TX8["freeze_cases"]}
+TXN = {"base": "Base case",
+       "ercot_pause_to_mid_2027": "ERCOT's pause lasts to the middle of 2027 (the model's case: Texas grid load moves from 2027 into 2028)",
+       "texas_permit_stop": "A Texas permit stop holds the Texas on-site plants that have no issued permit",
+       "ercot_pause_to_end_2028": "ERCOT's pause lasts to the end of 2028 (no new ERCOT grid hookups in 2028)",
+       "model_texas_case": "The model's Texas case: 15% of 2028 power slips a year",
+       "no_new_texas_power_texas_sites": "No new Texas power in 2028: the ERCOT grid line and the rows at a Texas site",
+       "no_new_texas_power_pro_rata": "The same, and a Texas share of the rows for more than one site [E]",
+       "no_new_texas_power_sa_share": f"The same, at SemiAnalysis's share of Texas (about {hu(100 * TX8['semianalysis_share'], 0)}%)"}
+def sg1(v): t = hu(v); return "0.0" if t == "-0.0" else t.replace("-", "−")
+def chg8(v): return "" if abs(v) < 0.005 else ("+" + hu(v) if v > 0 else hu(v).replace("-", "−"))
+def ch8(c, k): return c["chance_chips_limit"][k] if c.get("chance_chips_limit") else None
+def rd8(a, b): return f"{hu(100 * a, 0)}–{hu(100 * b, 0)}%"
+def chs8(c): return f"{hu(100 * ch8(c, 'inside_view'), 1)}%; {hu(100 * ch8(c, 'reconciled'), 1)}%" if c.get("chance_chips_limit") else "not run"
+t_tx8 = table(["Case for 2028", "Change in 2028 power, GW", "Power switched on, GW", "Above the break-even, GW", "Part of the rest with no document that must arrive", "Chance that chips are the limit: inside view; reconciled"],
+    [[esc(TXN[c["id"]]), chg8(-c["texas_gw_out"]), hu(c["power_left_gw"]), f"{sg1(c['above_breakeven_gw'][0])} to {sg1(c['above_breakeven_gw'][1])}",
+      rp(c["rest_that_must_arrive"]) if c.get("rest_that_must_arrive") else "", chs8(c)] for c in TX8["freeze_cases"]], num=(1, 2, 3, 4, 5))
+B0_, LO_, HI_, SA_ = TXC["base"], TXC["no_new_texas_power_texas_sites"], TXC["no_new_texas_power_pro_rata"], TXC["no_new_texas_power_sa_share"]
+EP_, PS_, MID_ = TXC["ercot_pause_to_end_2028"], TXC["texas_permit_stop"], TXC["ercot_pause_to_mid_2027"]
+txfacts8 = "<ul>" + "".join(f'<li>{esc(x["text"])} {link(x["url"])}</li>' for x in TXI["facts"]) + "</ul>"
+if txf_ok:
+    tx_read8 = (f"The reconciled view is closer to even. Its chance that chips are the limit in 2028 is {hu(100 * ch8(B0_, 'reconciled'), 1)}% today, "
+                f"{hu(100 * ch8(EP_, 'reconciled'), 1)}% if ERCOT's pause lasts to the end of 2028, {hu(100 * ch8(PS_, 'reconciled'), 1)}% with a permit stop, and "
+                f"{hu(100 * ch8(HI_, 'reconciled'), 1)}–{hu(100 * ch8(LO_, 'reconciled'), 1)}% with no new Texas power in 2028. Thus in the reconciled view, ERCOT's pause alone can make power the more likely limit. "
+                f"The timing decides the sign: a pause that ends by the middle of 2027 moves Texas load from 2027 into 2028, and the reconciled chance goes up to {hu(100 * ch8(MID_, 'reconciled'), 1)}%.")
+else:
+    tx_read8 = "The chances need a run of sites/texas_freeze.py."
+sec8_tx = f"""<h3>7d. Texas in 2028: its share of the number, and a freeze test</h3>
+<p>Texas has {hu(T_low8)} GW ({pct(T_low8, tot8)}) of the 2028 number: {hu(er8)} GW of ERCOT grid hookups and {hu(ld8(tx_np8))} GW of on-site load at {len(tx_rows8)} rows with a Texas site. The {gw(nost_np8)} GW of nameplate in rows for more than one site has no state. If these rows are in Texas in the same proportion as the rows that have a state ({pct(tx_frac8, 1)}), Texas has {hu(T_high8)} GW ({pct(T_high8, tot8)}) [E]. SemiAnalysis puts Texas at about {hu(100 * TX8['semianalysis_share'], 0)}% of US additions in 2028.</p>
+<p>Texas is the best-documented part of the 2028 number. Of the Texas part, {pct(tx_doc8, T_low8)} is in grades 1 and 2, against {pct(g12_8, tot8)} for the whole number, because ERCOT's verified Batch Zero load dates the grid line. Thus Texas holds {pct(tx_doc8, g12_8)} of the documented 2028 power. Without Texas, documents support {pct(LO_['documented_left_gw'], LO_['power_left_gw'])} of the rest. The risk in Texas is policy, not a lack of documents.</p>{t_tx8}
+<p class=sub>Power switched on: the model's 2028 median with the change in the second column. Break-even: {hu(be8)} GW (simple) to {hu(be8_path)} GW (path-scaled), from section 7c; the cushion is shown against each. "Part of the rest with no document that must arrive" is the share of grades 3 and 4 outside the part that the case takes out. The chances come from runs of the gap model on its own draws (sites/texas_freeze.py; 2028 changed, and for the mid-2027 pause also 2027): the inside view weights our power path 70% and the government pace 30%; the reconciled view uses the weights of the reconciliation. The model's stored Texas case also adds 5% to 2029 power: its chance in our base case is {hu(100 * TX8['stored_model_cases']['texas_freeze']['p_chips_bind'], 1)}%. A permit stop also holds plants in the rows for more than one site; the case does not count them.</p>
+<p><b>What the test shows [I].</b> In our model, no single Texas action makes power the limit in 2028 at the median. ERCOT's pause to the end of 2028 leaves {hu(EP_['power_left_gw'])} GW, and a permit stop leaves {hu(PS_['power_left_gw'])} GW. With no new Texas power in 2028, {hu(HI_['power_left_gw'])} to {hu(LO_['power_left_gw'])} GW is left, still above the break-even. But the cushion falls from {hu(B0_['above_breakeven_gw'][0])}–{hu(B0_['above_breakeven_gw'][1])} GW to {sg1(HI_['above_breakeven_gw'][0])}–{sg1(LO_['above_breakeven_gw'][1])} GW. Then {rd8(LO_['rest_that_must_arrive'][0], HI_['rest_that_must_arrive'][1])} of the rest with no document must arrive (now {rd8(*B0_['rest_that_must_arrive'])}), and a slip of more than {rd8(HI_['slip_that_makes_power_the_limit'][0], LO_['slip_that_makes_power_the_limit'][1])} makes power the limit (now {rd8(*B0_['slip_that_makes_power_the_limit'])}). At SemiAnalysis's share, {hu(SA_['power_left_gw'])} GW is left, at the break-even. {tx_read8}</p>
+<p><b>Will Texas stop?</b></p>{txfacts8}
+<p>We treat a stop of all new Texas power through 2028 as a tail case, and a pause on new permits in the first half of 2027 as a real chance [I]. A permit pause of some months would move some of the Texas on-site plants from 2028 into 2029; the permit-stop case takes them all out. The signposts: the new governor's first orders to TCEQ (from 2027-01-19), bills for a stop in the Legislature, and the end of ERCOT's pause.</p>"""
 sec8 = f"""<h2>7. The 2028 number by quality of evidence</h2>
 <p>The grades are the same as for 2027, with a 2028 date in place of a 2027 date. Two rules are new. (1) A document with no year, or with load by the end of 2028 and not by year, counts for 2028 only for the part that is left after the model's 2027 number in the same region. (2) Load above the low end of such a document has no document, and goes to grade 4.</p>{chart8}
 <p class=sub>GW of facility power that starts in 2028 (model median). The scale is the same as in the 2027 chart. The table shows the same numbers.</p>{t_grade8}
@@ -596,7 +694,8 @@ sec8 = f"""<h2>7. The 2028 number by quality of evidence</h2>
 <p>Chips become the limit in 2028 only if power switched on is more than approximately {hu(BS['power_switched_on_gw'])} GW (the base case with 2028 changed alone) to {hu(BP_['power_switched_on_gw'])} GW (the whole power path scaled down; from the reconciliation). The model's median is {hu(tot8)} GW. Documents with a 2028 date support {hu(g12_8)} GW. Thus {hu(BS['from_grades_3_and_4_gw'])} to {hu(BP_['from_grades_3_and_4_gw'])} GW must come from the {hu(g34_8)} GW in grades 3 and 4 ({pct(BS['from_grades_3_and_4_gw'], g34_8)} to {pct(BP_['from_grades_3_and_4_gw'], g34_8)}). If more than {hu(BP_['slip_that_makes_power_the_limit_gw'])} to {hu(BS['slip_that_makes_power_the_limit_gw'])} GW of grades 3 and 4 slips ({pct(BP_['slip_that_makes_power_the_limit_gw'], g34_8)} to {pct(BS['slip_that_makes_power_the_limit_gw'], g34_8)}), power is the limit in 2028.</p>
 <p>If money is ample and chips arrive at the capacity of the supply chain, the bar is {hu(BC['power_switched_on_gw'])} GW. Then a slip of more than {hu(BC['slip_that_makes_power_the_limit_gw'])} GW ({pct(BC['slip_that_makes_power_the_limit_gw'], g34_8)} of grades 3 and 4) makes power the limit.</p>
 <p>The median of the outside views of 2028 power is {hu(EV8['outside_median_gw'])} GW ({esc(and_([o['publisher'].split(',')[0] for o in EV8['outside_views']]))}, on our basis). This is below the break-even. The model gives a chance of {pct(EV8['chance_chips_limit_2028']['inside_view'], 1)} that chips are the limit in 2028. With the weights of the reconciliation, the chance is {pct(EV8['chance_chips_limit_2028']['reconciled'], 1)}.</p>
-<p><b>The analyst's reading [I].</b> The 2028 number has {cmp8} the 2027 number. Documents with a 2028 date support {pct(g12_8, tot8)} of it, against {pct(g12, tot_p50)} for 2027. The call that chips are the limit in 2028 needs approximately {hu(BS['from_grades_3_and_4_gw'], 0)} to {hu(BP_['from_grades_3_and_4_gw'], 0)} GW of power that no document dates to 2028 today. The grid line has {sup8} support: named sites and {and_([DOCS8[k] for k in dated8 if k in DOCS8])} date {pct(grid12_8, grid8)} of it, and {rest_grid8}. The risk is the on-site line, where {pct(OC8['P5']['project_list_nameplate_mw'], np8_sum)} of the project list has no permit record or no single site. {read8} {NUM[len(moves8)]} kinds of document can move the 2028 grades: {'; '.join(moves8[:-1])}; and {moves8[-1]}.</p>"""
+<p><b>The analyst's reading [I].</b> The 2028 number has {cmp8} the 2027 number. Documents with a 2028 date support {pct(g12_8, tot8)} of it, against {pct(g12, tot_p50)} for 2027. The call that chips are the limit in 2028 needs approximately {hu(BS['from_grades_3_and_4_gw'], 0)} to {hu(BP_['from_grades_3_and_4_gw'], 0)} GW of power that no document dates to 2028 today. The grid line has {sup8} support: named sites and {and_([DOCS8[k] for k in dated8 if k in DOCS8])} date {pct(grid12_8, grid8)} of it, and {rest_grid8}. The risk is the on-site line, where {pct(OC8['P5']['project_list_nameplate_mw'], np8_sum)} of the project list has no permit record or no single site. {read8} Texas holds {pct(tx_doc8, g12_8)} of the documented 2028 power, thus a stop of new Texas power is the largest single risk to the call (section 7d). {NUM[len(moves8)]} kinds of document can move the 2028 grades: {'; '.join(moves8[:-1])}; and {moves8[-1]}.</p>
+{sec8_tx}"""
 html = f"""<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>US power switched on in 2027 and 2028: the evidence for the model numbers</title><style>
 body{{font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1c2330;background:#fff;margin:0}}
@@ -618,7 +717,7 @@ ul{{margin:6px 0 6px 20px;padding:0}} li{{margin:4px 0}} .foot{{color:#5a6474;fo
 <p><b>The grid line ({hu(grid_p50)} GW) has good support.</b> PJM utilities filed {hu(pjm_doc[0])} to {hu(pjm_doc[1])} GW of firm load for 2027, and the model uses {hu(REG_MODEL[Y]['PJM'][1])} GW. ERCOT verified {rg(grid_ev['ERCOT']['document_gw'])} GW of loads that are ready, and the model uses {hu(REG_MODEL[Y]['ERCOT'][1])} GW. The risk on this line is a change of rules, not a lack of projects.</p>
 <p><b>The on-site line ({hu(on_p50)} GW of load) has weak support.</b> Plants with an issued permit, a known tenant and a 2027 date are {pct(perm_np['P1'], np_sum)} of the project list. Plants with a permit that is not final are {pct(perm_np['P4'], np_sum)}. Rows with no permit record are {pct(perm_np['P5'], np_sum)}. The model has {npm} GW of nameplate that starts in 2027. The high case of the public tracker is {hu(CC['cleanview_starts_2027_gw'][1])} GW.</p>
 <p><b>What the 2027 call needs.</b> Chips become the limit only if power switched on is more than approximately {hu(breakeven, 0)} GW. If the grid delivers its median, on-site plants must supply {hu(BE['onsite_nameplate_needed_gw'])} GW of nameplate. Plants with a permit, a tenant and a date cover {hu(BE['permits_issued_with_tenant_and_date_gw'][0])} to {hu(BE['permits_issued_with_tenant_and_date_gw'][1])} GW. Plants that the owner dates to 2027 add {hu(BE['owner_dated_gw'])} GW. Thus the call needs {hu(BE['more_needed_gw'][0])} to {hu(BE['more_needed_gw'][1])} GW more, and {hu(BE['pending_permits_gw'])} GW waits for a permit.</p>
-<p><b>2028.</b> Documents with a 2028 date support {hu(g12_8)} GW of the model's {hu(tot8)} GW ({pct(g12_8, tot8)}). Chips become the limit in 2028 only if power switched on is more than approximately {hu(BS['power_switched_on_gw'], 0)} to {hu(BP_['power_switched_on_gw'], 0)} GW. Thus {pct(BS['from_grades_3_and_4_gw'], g34_8)} to {pct(BP_['from_grades_3_and_4_gw'], g34_8)} of the {hu(g34_8)} GW in grades 3 and 4 must arrive. The median of the outside views is {hu(EV8['outside_median_gw'])} GW, below this bar. Section 7 has the details.</p>
+<p><b>2028.</b> Documents with a 2028 date support {hu(g12_8)} GW of the model's {hu(tot8)} GW ({pct(g12_8, tot8)}). Chips become the limit in 2028 only if power switched on is more than approximately {hu(BS['power_switched_on_gw'], 0)} to {hu(BP_['power_switched_on_gw'], 0)} GW. Thus {pct(BS['from_grades_3_and_4_gw'], g34_8)} to {pct(BP_['from_grades_3_and_4_gw'], g34_8)} of the {hu(g34_8)} GW in grades 3 and 4 must arrive. The median of the outside views is {hu(EV8['outside_median_gw'])} GW, below this bar. Texas has {pct(T_low8, tot8)} to {pct(T_high8, tot8)} of the 2028 number and {pct(tx_doc8, g12_8)} of its documented part; with no new Texas power in 2028, {hu(HI_['power_left_gw'])} to {hu(LO_['power_left_gw'])} GW is left, still above the bar{(", but the reconciled chance that chips are the limit falls from " + hu(100 * ch8(B0_, 'reconciled'), 1) + "% to " + hu(100 * ch8(HI_, 'reconciled'), 1) + "–" + hu(100 * ch8(LO_, 'reconciled'), 1) + "%") if txf_ok else ""}. Section 7 has the details.</p>
 <p><b>Named sites.</b> {gw(S[2027]['named_mw'])} GW ({pct(S[2027]['named_mw'], MODEL[2027]['total'][1] * 1000)}) of the 2027 number has a named site. Sources other than the site tracker add {gw(S[2027]['other_source_mw'])} GW. The site tracker shows {pct(S[2026]['tracker_mw'], MODEL[2026]['total'][1] * 1000)} of the 2026 number and {pct(S[2027]['tracker_mw'], MODEL[2027]['total'][1] * 1000)} of the 2027 number.</p></div>
 <h2>1. Terms</h2><ul>
 <li><b>Power switched on</b>: new data-center power that starts to operate in a calendar year. It is the sum of grid hookups and on-site load.</li>

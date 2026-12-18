@@ -2826,6 +2826,69 @@ ERCOT catalyst row; the conviction line, the site check and the Georgia
 Power row change through the numbers; the sentence on the rest of 2028 is
 now computed) and `catalog/`.
 
+### Texas in the 2028 power number, and a Texas-freeze test (WORKPLAN row 35; 2026-12-18)
+
+Result: Texas has 7.7 GW (19%) of the 39.8 GW that the model switches on in
+2028: 4.8 GW of ERCOT grid hookups and 2.9 GW of on-site load at
+8 rows with a Texas site. The rows for more than one site
+(10.5 GW of nameplate) have no state; if they are in Texas in the
+same proportion as the rows with a state (38%), Texas has 10.3 GW (26%) [E].
+SemiAnalysis puts Texas at about 30%. Texas is the best-documented part of
+the number: 80% of it is in grades 1 and 2 (the whole number: 56%), thus
+Texas holds 28% of the documented 2028 power. Without Texas, documents
+support 50% of the rest. The gap model, the weights and the call do not
+change; the reconciled chance for 2028 now has a stated Texas sensitivity.
+
+- The test [I]: each case takes a Texas part out of the 2028 median and
+  compares the rest with the break-even (26.8 GW simple, 27.9 GW
+  path-scaled). `sites/texas_freeze.py` runs each case on the gap model's
+  draws (2028 changed; the mid-2027 pause also changes 2027) and weights the
+  20 worlds as the reconciliation does.
+
+| Case for 2028 | Change, GW | Power, GW | Above the break-even, GW | Rest that must arrive | Chips the limit: inside view; reconciled |
+|---|---|---|---|---|---|
+| Base case |  | 39.8 | 11.9–13.0 | 26–33% | 89.8%; 56.9% |
+| ERCOT's pause to mid-2027 (the model's case; load moves into 2028) | +1.9 | 41.7 | 13.8–14.9 |  | 93.0%; 61.6% |
+| Texas permit stop (on-site plants with no issued permit) | −2.5 | 37.3 | 9.4–10.5 | 35–42% | 84.5%; 50.7% |
+| ERCOT's pause to the end of 2028 | −4.8 | 35.0 | 7.1–8.2 | 53–60% | 78.4%; 45.1% |
+| The model's Texas case (2028 power x0.85) | −6.0 | 33.8 | 5.9–7.1 |  | 74.4%; 41.7% |
+| No new Texas power: rows at a Texas site | −7.7 | 32.1 | 4.2–5.3 | 67–74% | 67.4%; 36.6% |
+| No new Texas power: also a pro-rata share of multi-site rows [E] | −10.3 | 29.5 | 1.6–2.7 | 80–88% | 55.1%; 28.9% |
+| No new Texas power: SemiAnalysis's share (about 30%) | −11.9 | 27.9 | 0.0–1.1 |  | 46.4%; 24.2% |
+
+- What it shows [I]: no single Texas action makes power the limit at the
+  median of our model. With no new Texas power in 2028, 29.5–32.1 GW is
+  left, above the break-even, but the cushion falls to 1.6–5.3 GW,
+  67–88% of the rest with no document must arrive (now 26–33%), and a slip of
+  more than 12–33% makes power the limit (now 67–74%). The reconciled view is
+  already close to even: ERCOT's pause to the end of 2028 alone takes it to
+  45.1%. A pause that ends by mid-2027 moves Texas load into 2028 and
+  raises it to 61.6%: the timing decides the sign.
+- Will Texas stop [F, secondary]: the governor-elect promised a stop on all
+  data-center approvals until the Legislature acts (scope, start and length
+  not defined). A law firm (Ashurst Perkins Coie) notes that a Texas
+  governor has no clear statutory power for a binding statewide stop; a
+  near-term pause would come through directions to TCEQ (as on 2026-09-21),
+  and a lasting one needs the Legislature. Needham says that Texas
+  energizations planned for 2027 can slip to 2028. We treat a stop of all
+  new Texas power through 2028 as a tail case, and a pause on new permits
+  in the first half of 2027 as a real chance [I].
+- How to run: `sites/site_ledger.py`, then `sites/texas_freeze.py` (about two
+  minutes), then `sites/site_ledger.py` again. The ledger shows the chances
+  only when the multipliers in `sites/out/texas_freeze_2028.json` match its
+  cases. The script runs the part of `model/gap_model_v4.py` before the
+  scenario loop and writes none of the model's outputs; its base case must
+  give the stored chances (89.8% and 56.9%).
+
+Files: `sites/inputs/onsite_permits.json` (new `texas_2028` block:
+SemiAnalysis's share and three facts), `sites/site_ledger.py` (the Texas block
+in `evidence_2028.texas`, section 7d, and one sentence in the analyst's
+reading and in the top box), `sites/texas_freeze.py` (new),
+`sites/out/texas_freeze_2028.json` (new), `sites/out/site_ledger.json`,
+`report/site_ledger_2027.html`, the summary report (the conviction line, the
+site check, a line under "What to do", a new catalyst row for 19 Jan 2027
+and a longer row for the end of the session) and `catalog/`.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -3577,8 +3640,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group (New Carlisle in PJM from 2026-12-18; it was in MISO) |
 | `sites/site_detail.py` | Named-chip coverage per site and "MW with no named chips" |
-| `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
-| `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, and notes (among them the fuel-cell rule and SpaceX's Starbase application) |
+| `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits), and for 2028 it gives the Texas share and the Texas-freeze cases. Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
+| `sites/texas_freeze.py` | Texas-freeze cases for 2028: runs the cases that `sites/site_ledger.py` writes (`evidence_2028.texas.freeze_cases`) on the gap model's draws, with the chance that chips are the limit in the base case, the inside view and the reconciled view. Runs the part of `model/gap_model_v4.py` before the scenario loop and writes none of the model's outputs. Writes `sites/out/texas_freeze_2028.json`. Order: the ledger, this script, the ledger again |
+| `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application) |
 | `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region; Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC, and ERCOT's verified Batch Zero base load for the 2028 study year as the 2028 date for ERCOT), checks against independent trackers, and state rules |
 | `sites/inputs/extra_sites.json` | Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted |
 | `sites/epoch_explore.py` | Quick look at the Epoch files |

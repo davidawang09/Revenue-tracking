@@ -1,0 +1,322 @@
+{
+ "about": "Texas-freeze cases for 2028 on the gap model's draws (model/gap_model_v4.py, v4.11). Cases and multipliers: sites/out/site_ledger.json, evidence_2028.texas.freeze_cases. total_on, power_ai, chip_us, gap and idle_power_end: our power path and our chips (p10, p50, p90, GW). base_p: chance that chips are the limit in 2028 in that world. inside_view and reconciled: the 20 worlds weighted as in recon/inputs/outside_reports.json. chips_at_capacity_p: our power path with chips at the capacity of the supply chain.",
+ "ercot_mult": [
+  1.0,
+  0.906,
+  1.075,
+  1.0,
+  1.0
+ ],
+ "weights": {
+  "inside_view": {
+   "power": {
+    "ours": 0.7,
+    "gov_pace": 0.3
+   },
+   "chips": {
+    "ours": 1.0
+   },
+   "why": "The doc's weights before this reconciliation: 70% our base, 30% power at the government pace; our chips only."
+  },
+  "reconciled": {
+   "power": {
+    "sa_like": 0.05,
+    "ours": 0.35,
+    "gov_pace": 0.25,
+    "pace_25gw": 0.25,
+    "pace_17gw": 0.1
+   },
+   "chips": {
+    "low": 0.1,
+    "ours": 0.45,
+    "money_x1_3": 0.25,
+    "at_capacity": 0.2
+   },
+   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis is the one view above ours. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large. Checked again on 2026-12-18 with the vendor lens (supply/money, block vendor_lens): Broadcom's and AMD's 2027 outlooks fit our money; Nvidia's needs every buyer's 2027 capex x 1.17; the chip makers' 2028 numbers need x 1.35. The money-ample worlds (money x 1.3 and at capacity, 45%) cover both, so the weights stay. Our base stays on the capex side (consensus); raising it as well would count the same evidence twice."
+  }
+ },
+ "check": {
+  "stored": {
+   "inside_view": 0.898,
+   "reconciled": 0.56887
+  },
+  "run": {
+   "inside_view": 0.8982,
+   "reconciled": 0.5688
+  }
+ },
+ "cases": [
+  {
+   "id": "base",
+   "kind": "none",
+   "k": 1.0,
+   "total_on": [
+    29.6,
+    39.8,
+    52.4
+   ],
+   "power_ai": [
+    30.8,
+    41.4,
+    54.4
+   ],
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "gap": [
+    -25.1,
+    -12.2,
+    -1.2
+   ],
+   "idle_power_end": [
+    0.0,
+    10.0,
+    33.4
+   ],
+   "base_p": 0.924,
+   "chips_at_capacity_p": 0.655,
+   "inside_view": 0.8982,
+   "reconciled": 0.5688
+  },
+  {
+   "id": "ercot_pause_to_mid_2027",
+   "kind": "ercot_mult",
+   "k": null,
+   "total_on": [
+    31.1,
+    41.7,
+    54.9
+   ],
+   "power_ai": [
+    32.6,
+    43.6,
+    57.3
+   ],
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "gap": [
+    -27.9,
+    -14.5,
+    -3.0
+   ],
+   "idle_power_end": [
+    0.0,
+    10.3,
+    33.8
+   ],
+   "base_p": 0.951,
+   "chips_at_capacity_p": 0.731,
+   "inside_view": 0.9297,
+   "reconciled": 0.6159
+  },
+  {
+   "id": "texas_permit_stop",
+   "kind": "btm",
+   "k": 0.8262,
+   "total_on": [
+    27.8,
+    37.2,
+    49.0
+   ],
+   "power_ai": [
+    29.0,
+    38.8,
+    50.9
+   ],
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "gap": [
+    -21.7,
+    -9.7,
+    0.8
+   ],
+   "idle_power_end": [
+    0.0,
+    7.1,
+    29.7
+   ],
+   "base_p": 0.88,
+   "chips_at_capacity_p": 0.555,
+   "inside_view": 0.8449,
+   "reconciled": 0.5066
+  },
+  {
+   "id": "ercot_pause_to_end_2028",
+   "kind": "grid",
+   "k": 0.8095,
+   "total_on": [
+    25.8,
+    35.0,
+    46.2
+   ],
+   "power_ai": [
+    27.0,
+    36.5,
+    48.1
+   ],
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "gap": [
+    -19.0,
+    -7.4,
+    2.8
+   ],
+   "idle_power_end": [
+    0.0,
+    4.5,
+    26.5
+   ],
+   "base_p": 0.819,
+   "chips_at_capacity_p": 0.455,
+   "inside_view": 0.7836,
+   "reconciled": 0.4511
+  },
+  {
+   "id": "model_texas_case",
+   "kind": "power",
+   "k": 0.85,
+   "total_on": [
+    25.1,
+    33.8,
+    44.5
+   ],
+   "power_ai": [
+    26.3,
+    35.3,
+    46.4
+   ],
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "gap": [
+    -17.4,
+    -6.2,
+    3.7
+   ],
+   "idle_power_end": [
+    0.0,
+    3.1,
+    24.8
+   ],
+   "base_p": 0.785,
+   "chips_at_capacity_p": 0.402,
+   "inside_view": 0.7439,
+   "reconciled": 0.4168
+  },
+  {
+   "id": "no_new_texas_power_texas_sites",
+   "kind": "power",
+   "k": 0.8056,
+   "total_on": [
+    23.8,
+    32.0,
+    42.2
+   ],
+   "power_ai": [
+    25.0,
+    33.5,
+    44.0
+   ],
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "gap": [
+    -15.1,
+    -4.4,
+    5.1
+   ],
+   "idle_power_end": [
+    0.0,
+    1.1,
+    22.2
+   ],
+   "base_p": 0.718,
+   "chips_at_capacity_p": 0.323,
+   "inside_view": 0.6736,
+   "reconciled": 0.3658
+  },
+  {
+   "id": "no_new_texas_power_pro_rata",
+   "kind": "power",
+   "k": 0.7406,
+   "total_on": [
+    21.9,
+    29.4,
+    38.7
+   ],
+   "power_ai": [
+    23.0,
+    30.9,
+    40.6
+   ],
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "gap": [
+    -11.8,
+    -1.8,
+    7.3
+   ],
+   "idle_power_end": [
+    0.0,
+    0.0,
+    18.4
+   ],
+   "base_p": 0.598,
+   "chips_at_capacity_p": 0.212,
+   "inside_view": 0.5512,
+   "reconciled": 0.2894
+  },
+  {
+   "id": "no_new_texas_power_sa_share",
+   "kind": "power",
+   "k": 0.7,
+   "total_on": [
+    20.6,
+    27.8,
+    36.6
+   ],
+   "power_ai": [
+    21.8,
+    29.2,
+    38.4
+   ],
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "gap": [
+    -9.7,
+    -0.2,
+    8.6
+   ],
+   "idle_power_end": [
+    0.0,
+    0.0,
+    16.1
+   ],
+   "base_p": 0.51,
+   "chips_at_capacity_p": 0.152,
+   "inside_view": 0.4644,
+   "reconciled": 0.2421
+  }
+ ]
+}

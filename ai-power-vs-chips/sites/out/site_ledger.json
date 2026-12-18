@@ -1463,6 +1463,311 @@
    "inside_view": 0.898,
    "reconciled": 0.569
   },
+  "texas": {
+   "about": "Texas part of the model's 2028 power switched on (GW of facility power), its grades, and cases that take it out. Low case: the ERCOT grid line and the on-site rows at a Texas site. High case: also a Texas share of the rows for more than one site, equal to the Texas share of the rows that have a state [E]. On-site load is the model's 2028 on-site median times the share of the project list, as for the 2028 grades. Chances: sites/out/texas_freeze_2028.json.",
+   "ercot_grid_gw": 4.8,
+   "ercot_grid_by_grade": {
+    "1": 0.062,
+    "2": 4.738,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "onsite_rows": [
+    {
+     "project": "Chevron / Microsoft Project Kilby, West Texas (2.67 GW)",
+     "nameplate_2028_mw": 1500,
+     "permit_class_2028": "P2"
+    },
+    {
+     "project": "Anthropic (ERock 470 MW and the >1.5 GW Texas flagship)",
+     "nameplate_2028_mw": 1000,
+     "permit_class_2028": "P4"
+    },
+    {
+     "project": "OpenAI/Oracle/Vantage Frontier, Shackelford TX (VoltaGrid, 2.3-2.58 GW)",
+     "nameplate_2028_mw": 600,
+     "permit_class_2028": "P1"
+    },
+    {
+     "project": "Google Armstrong County aeros (930 MW)",
+     "nameplate_2028_mw": 407,
+     "permit_class_2028": "P4"
+    },
+    {
+     "project": "Liberty / PowerBridge West Texas (Bergen 500 MW)",
+     "nameplate_2028_mw": 400,
+     "permit_class_2028": "P5"
+    },
+    {
+     "project": "Nexus Hubbard TX (~750 MW of engines ordered)",
+     "nameplate_2028_mw": 400,
+     "permit_class_2028": "P5"
+    },
+    {
+     "project": "Crusoe Abilene expansion (~19 LM2500, 933 MW permit)",
+     "nameplate_2028_mw": 200,
+     "permit_class_2028": "P4"
+    },
+    {
+     "project": "Meta El Paso (ERock 366 MW)",
+     "nameplate_2028_mw": 50,
+     "permit_class_2028": "P1"
+    }
+   ],
+   "onsite_nameplate_mw": 4557,
+   "onsite_load_gw": 2.939,
+   "onsite_by_grade": {
+    "1": 0.419,
+    "2": 0.968,
+    "3": 1.036,
+    "4": 0.516
+   },
+   "total_gw": 7.739,
+   "share": 0.1944,
+   "documented_gw": 6.187,
+   "documented_share_of_texas": 0.7994,
+   "share_of_all_documented": 0.2794,
+   "multi_site_rows": {
+    "nameplate_mw": 10520,
+    "texas_share_of_rows_with_a_state": 0.381,
+    "texas_load_gw": 2.585
+   },
+   "total_high_gw": 10.324,
+   "share_high": 0.2594,
+   "semianalysis_share": 0.3,
+   "semianalysis_gw": 11.94,
+   "permit_stop_nameplate_mw": 3907,
+   "freeze_cases": [
+    {
+     "id": "base",
+     "kind": "none",
+     "k": 1.0,
+     "texas_gw_out": 0.0,
+     "power_left_gw": 39.8,
+     "above_breakeven_gw": [
+      11.9,
+      13.02
+     ],
+     "documented_left_gw": 22.14,
+     "documented_share_left": 0.5564,
+     "undocumented_left_gw": 17.66,
+     "rest_that_must_arrive": [
+      0.2628,
+      0.326
+     ],
+     "slip_that_makes_power_the_limit": [
+      0.674,
+      0.7372
+     ],
+     "model_power_switched_on_p50_gw": 39.8,
+     "chance_chips_limit": {
+      "model_base_case": 0.924,
+      "inside_view": 0.8982,
+      "reconciled": 0.5688,
+      "chips_at_capacity": 0.655
+     }
+    },
+    {
+     "id": "ercot_pause_to_mid_2027",
+     "kind": "ercot_mult",
+     "k": null,
+     "texas_gw_out": -1.9,
+     "power_left_gw": 41.7,
+     "above_breakeven_gw": [
+      13.8,
+      14.92
+     ],
+     "model_power_switched_on_p50_gw": 41.7,
+     "chance_chips_limit": {
+      "model_base_case": 0.951,
+      "inside_view": 0.9297,
+      "reconciled": 0.6159,
+      "chips_at_capacity": 0.731
+     }
+    },
+    {
+     "id": "texas_permit_stop",
+     "kind": "btm",
+     "k": 0.8262,
+     "texas_gw_out": 2.52,
+     "power_left_gw": 37.28,
+     "above_breakeven_gw": [
+      9.38,
+      10.5
+     ],
+     "documented_left_gw": 21.18,
+     "documented_share_left": 0.568,
+     "undocumented_left_gw": 16.1,
+     "rest_that_must_arrive": [
+      0.3483,
+      0.4175
+     ],
+     "slip_that_makes_power_the_limit": [
+      0.5825,
+      0.6517
+     ],
+     "model_power_switched_on_p50_gw": 37.2,
+     "chance_chips_limit": {
+      "model_base_case": 0.88,
+      "inside_view": 0.8449,
+      "reconciled": 0.5066,
+      "chips_at_capacity": 0.555
+     }
+    },
+    {
+     "id": "ercot_pause_to_end_2028",
+     "kind": "grid",
+     "k": 0.8095,
+     "texas_gw_out": 4.8,
+     "power_left_gw": 35.0,
+     "above_breakeven_gw": [
+      7.1,
+      8.22
+     ],
+     "documented_left_gw": 17.34,
+     "documented_share_left": 0.4955,
+     "undocumented_left_gw": 17.66,
+     "rest_that_must_arrive": [
+      0.5347,
+      0.5979
+     ],
+     "slip_that_makes_power_the_limit": [
+      0.4021,
+      0.4653
+     ],
+     "model_power_switched_on_p50_gw": 35.0,
+     "chance_chips_limit": {
+      "model_base_case": 0.819,
+      "inside_view": 0.7836,
+      "reconciled": 0.4511,
+      "chips_at_capacity": 0.455
+     }
+    },
+    {
+     "id": "model_texas_case",
+     "kind": "power",
+     "k": 0.85,
+     "texas_gw_out": 5.97,
+     "power_left_gw": 33.83,
+     "above_breakeven_gw": [
+      5.93,
+      7.05
+     ],
+     "model_power_switched_on_p50_gw": 33.8,
+     "chance_chips_limit": {
+      "model_base_case": 0.785,
+      "inside_view": 0.7439,
+      "reconciled": 0.4168,
+      "chips_at_capacity": 0.402
+     }
+    },
+    {
+     "id": "no_new_texas_power_texas_sites",
+     "kind": "power",
+     "k": 0.8056,
+     "texas_gw_out": 7.74,
+     "power_left_gw": 32.06,
+     "above_breakeven_gw": [
+      4.16,
+      5.28
+     ],
+     "documented_left_gw": 15.96,
+     "documented_share_left": 0.4977,
+     "undocumented_left_gw": 16.1,
+     "rest_that_must_arrive": [
+      0.6723,
+      0.7416
+     ],
+     "slip_that_makes_power_the_limit": [
+      0.2584,
+      0.3277
+     ],
+     "model_power_switched_on_p50_gw": 32.0,
+     "chance_chips_limit": {
+      "model_base_case": 0.718,
+      "inside_view": 0.6736,
+      "reconciled": 0.3658,
+      "chips_at_capacity": 0.323
+     }
+    },
+    {
+     "id": "no_new_texas_power_pro_rata",
+     "kind": "power",
+     "k": 0.7406,
+     "texas_gw_out": 10.32,
+     "power_left_gw": 29.48,
+     "above_breakeven_gw": [
+      1.58,
+      2.69
+     ],
+     "documented_left_gw": 15.96,
+     "documented_share_left": 0.5413,
+     "undocumented_left_gw": 13.52,
+     "rest_that_must_arrive": [
+      0.8009,
+      0.8834
+     ],
+     "slip_that_makes_power_the_limit": [
+      0.1166,
+      0.1991
+     ],
+     "model_power_switched_on_p50_gw": 29.4,
+     "chance_chips_limit": {
+      "model_base_case": 0.598,
+      "inside_view": 0.5512,
+      "reconciled": 0.2894,
+      "chips_at_capacity": 0.212
+     }
+    },
+    {
+     "id": "no_new_texas_power_sa_share",
+     "kind": "power",
+     "k": 0.7,
+     "texas_gw_out": 11.94,
+     "power_left_gw": 27.86,
+     "above_breakeven_gw": [
+      -0.04,
+      1.08
+     ],
+     "model_power_switched_on_p50_gw": 27.8,
+     "chance_chips_limit": {
+      "model_base_case": 0.51,
+      "inside_view": 0.4644,
+      "reconciled": 0.2421,
+      "chips_at_capacity": 0.152
+     }
+    }
+   ],
+   "chances_from": "sites/out/texas_freeze_2028.json",
+   "stored_model_cases": {
+    "texas_freeze": {
+     "p_chips_bind": 0.794,
+     "gap": [
+      -17.7,
+      -6.5,
+      3.4
+     ],
+     "power_ai": [
+      26.5,
+      35.6,
+      46.8
+     ]
+    },
+    "ercot_pause_mid2027": {
+     "p_chips_bind": 0.951,
+     "gap": [
+      -27.9,
+      -14.5,
+      -3.0
+     ],
+     "power_ai": [
+      32.6,
+      43.6,
+      57.3
+     ]
+    }
+   }
+  },
   "model": {
    "grid": [
     17.9,

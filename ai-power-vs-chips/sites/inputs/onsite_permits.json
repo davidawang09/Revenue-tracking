@@ -782,6 +782,27 @@
    "label": "F2"
   }
  ],
+ "texas_2028": {
+  "semianalysis_share": 0.30,
+  "semianalysis_basis": "SemiAnalysis puts Texas at about 30% of US data-center additions in 2028. This is the basis of the model's Texas case: half of it slips a year, thus 2028 power x0.85 (model/gap_model_v4.py).",
+  "facts": [
+   {
+    "text": "Hinojosa said that, as governor, she would stop all data-center approvals until the Legislature passes laws, with all state permits in scope, projects that are under way included. The legal mechanism, the start date and the duration are not defined. A law firm notes that a Texas governor has no clear statutory power for a binding statewide stop on lawful private development, thus a near-term pause is more likely through directions to agencies such as TCEQ (Abbott used this route on 2026-09-21), and a lasting one needs the Legislature. Democrats will control the House; Republicans keep a majority in the Senate.",
+    "url": "https://www.ashurstperkinscoie.com/en/insights/2026-texas-midterm-results-key-takeaways-for-data-centers/",
+    "label": "F2"
+   },
+   {
+    "text": "Needham says that the 2027 energization targets of Texas data centers can slip to 2028.",
+    "url": "https://blockspace.media/insight/texas-data-center-energization-delays/",
+    "label": "F2"
+   },
+   {
+    "text": "ERCOT asked the regulators to let it energize nine data centers (nearly 5 GW of combined peak demand) that cleared its reliability checks. Developers were due to hear from the regulators on 2026-12-17, and their build-outs stay subject to the governor-elect's plans for a stop. No outcome was found at the check of 2026-12-18.",
+    "url": "https://blockspace.media/insight/ercot-texas-data-center-energization/",
+    "label": "F2"
+   }
+  ]
+ },
  "notes": [
   "The Abilene row of the project list shows 933 MW. This was the first application (27 LM2500 turbines). The draft permit of 2026-08-11 covers 39 turbines and about 1,330 MW.",
   "The ledger keeps all of Goodnight's 2027 step as on-site power. One tracker says that the first four buildings take grid power. Armstrong County is in the service area of Southwestern Public Service (SPP), not ERCOT.",
