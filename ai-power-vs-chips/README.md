@@ -3750,6 +3750,140 @@ thirty-first change-log entry (rev 951); database tab, the counts, the 2028
 power-limited cases and the update of 2026-12-18 (rev 108; commit 0360425);
 summary report, the Power item of the method.
 
+### NERC's dated forecasts against the regional grid numbers (WORKPLAN row 49; 2026-12-18)
+
+Result: no change to the base of the gap model (v4.11), to its 79 cases or to
+the evidence grades. NERC's forecasts of peak demand by area leave room for
+the 2027 grid number of every region. In SERC, SPP and the West, which have
+no dated document for data-center load, the 2027 grid numbers need 59% of
+NERC's growth in all loads. A bear case (data centers are only half of that
+growth) cuts 2027 power by 1.0 GW, and the call holds.
+
+The question [I]. The 2027 grid line rests on utility documents with a year
+in PJM and ERCOT and on named sites in MISO and NY/NE. In SERC, SPP and the
+West (6.4 GW of the 2027 grid median) the documents have no year; in 2028
+SERC has one (Georgia Power). We could not get the utility filings by year:
+the Georgia PSC refused automated requests before; aps.com, nvenergy.com,
+efis.psc.mo.gov and wecc.org are not on this session's network allowlist;
+and www.ferc.gov (FERC Form 714) returned HTTP 403 to a plain request
+(`data/ferc714_20261218/` holds only that page; not used). NERC's forecasts
+are the official numbers with a year for every area, so we test against them.
+
+Sources [F] (plain downloads; the three PDFs in `data/nerc_ltra_20261218/`,
+the article in `data/utilitydive_20261218/`):
+
+- NERC, 2025 Long-Term Reliability Assessment (published 2026-01-29): the
+  "Demand, Resources, and Reserve Margins" table of each assessment area,
+  total internal demand 2026-2035, from the areas' own forecasts of 2025.
+  https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf
+- NERC, 2026 Summer Reliability Assessment (May 2026) and 2026-2027 Winter
+  Reliability Assessment (November 2026): demand and resource tables.
+  https://www.nerc.com/globalassets/our-work/assessments/nerc_sra_2026.pdf
+  https://www.nerc.com/globalassets/programs/rapa/ra/2026-2027_wra.pdf
+- Utility Dive, 2026-01-30 [F, secondary]: NERC's ten-year summer peak
+  forecast grows by 224 GW; "New data centers account for most of the
+  projected increase."
+  https://www.utilitydive.com/news/nerc-10-year-peak-demand-forecast-jumps-24-on-new-data-center-loads/810955/
+
+The check [E] (`sites/nerc_check.py`; input
+`sites/inputs/nerc_area_forecasts.json`, hand-kept; output
+`sites/out/nerc_check.json`):
+
+- Growth in calendar 2027 for a summer area: half of the summer 2028 peak
+  less the summer 2026 peak (the mean of the two increases that bracket the
+  year); for WECC-Northwest (a winter peak), the 2027/28 winter less the
+  2026/27 winter. Capacity = growth / peak use (0.75; 0.65-0.85 for the
+  range), the model's own conversion of PJM's filings. Share needed = the
+  model's grid number x 0.75 / NERC's growth.
+- Areas: SERC = Central, East and Southeast; WECC = Basin, Northwest, Rocky
+  Mountain and Southwest; NY/NE = New York and New England. Florida and
+  California are left out (no AI campus in our lists); with them, SERC needs
+  52% and WECC 36%.
+
+| Region | Model 2027 grid, GW (P10 / P50 / P90) | Evidence for data-center load | NERC's 2027 growth as capacity, GW | Share needed at P50 | at P90 |
+|---|---|---|---|---|---|
+| PJM | 4.8 / 6.7 / 8.8 | document with a year | 7.4 | 91% | 120% |
+| ERCOT | 2.0 / 3.8 / 6.0 | document with a year | 17.9 | 21% | 33% |
+| MISO | 1.8 / 3.0 / 4.8 | named sites | 6.0 | 50% | 81% |
+| SERC | 1.6 / 2.8 / 4.4 | document with no year | 4.8 | 58% | 91% |
+| WECC | 1.2 / 2.2 / 3.5 | document with no year | 3.9 | 57% | 90% |
+| SPP | 0.8 / 1.4 / 2.3 | document with no year | 2.1 | 65% | 107% |
+| NY/NE | 0.1 / 0.2 / 0.5 | named sites | 0.4 | 45% | 112% |
+| All seven | 20.1 (sum of P50s) | | 42.5 | 47% | |
+
+- In 2028 the seven regions need 60% (24.7 GW against 40.9 GW), and SPP and
+  the West (SERC has a year for 2028) need 65%.
+- PJM calibration [E]: NERC's PJM growth in 2027 is 5,522 MW. The data-center
+  July peak of PJM's 2025 forecast, which NERC's numbers rest on, grows by
+  5,411 MW (98%). The utilities' filings of 2026-09-29 grow by 7,281-7,860 MW
+  (1.32-1.42 times NERC). Thus NERC's forecast is a low bar where data
+  centers grow fast: it can show that a regional number is too high, not
+  that it is too low.
+- The data-center part [E]: from NERC's area text (SERC-Southeast 0.9,
+  Georgia Power's growth is nearly all data centers; SERC-East 0.247, its
+  large-load adjustment; SERC-Central 0, data centers are sensitivities and
+  not in its base forecast; the WECC areas, large-load additions through 2035
+  as a share of growth, times 0.8 from WECC's large-load risk assessment of
+  2025, F2). Data centers are 61% of SERC's 2027 growth (3.0 GW as capacity)
+  and 60% of the West's (2.3 GW). The model's 2027 numbers are 95% of these
+  parts. In 2028 the SERC number is 124% of its part, but SERC has a year for
+  2028. NERC gives no data-center split for SPP (its new requests include
+  data centers, pipelines, oil and gas, irrigation, industry and crypto).
+- Freshness [F]: NERC's winter forecasts for 2026/27 are above those for the
+  winter before by 4.9% in SERC, 6.0% in the West (14.6% in WECC-Southwest)
+  and 3.7% in SPP. The summer 2026 assessment (May) is 1.9 GW above the
+  January forecast in SERC and 0.7 GW above in the West, but 0.36 GW below in
+  SPP, 2.6 GW below in PJM and 11.4 GW below in ERCOT. NERC says that changes
+  in models and methods also move these numbers.
+
+Bear case [E]: in SERC, SPP and the West, data centers are only 50% of NERC's
+growth, and the model's median above that cap is cut: 2027 SERC 0.39, SPP
+0.33 and WECC 0.26 GW (0.985 GW); 2028 SPP 0.585 and WECC 0.485 GW (1.07 GW;
+SERC has a year for 2028). The cut runs as a grid multiplier (0.9515 in 2027,
+0.9575 in 2028) on the gap model's own draws in all 20 worlds of the
+reconciliation, as `sites/texas_freeze.py` does; the base gives the stored
+chances. This case is harder than NERC's own reading: NERC says new data
+centers are most of its ten-year growth for the whole bulk system.
+
+| Case | 2027 power on, GW | P(chips bind) 2027: base / inside view / reconciled | 2028 power on, GW | P(chips bind) 2028: base / inside view / reconciled |
+|---|---|---|---|---|
+| base | 28.8 | 0.712 / 0.645 / 0.458 | 39.8 | 0.924 / 0.898 / 0.569 |
+| `nerc_dc_half` | 27.8 | 0.650 / 0.582 / 0.407 | 38.7 | 0.910 / 0.882 / 0.549 |
+
+- 2027 power stays above the break-even of 25.1 GW (`sites/out/site_ledger.json`,
+  `evidence_2027.breakeven`).
+- Grades [I]: no change. SERC, SPP and the West stay in grade 3: NERC's
+  forecast has a year, but it counts all loads, it does not name data-center
+  load and it is not a contract.
+- Audit: the grid row of `catalog/out/audit_2027_2028.md` lists the check
+  (asset `sites_nerc_check`); the case count stays 79, because the bear case
+  runs outside the gap model.
+
+Not done: `recon/inputs/outside_reports.json` still gives NERC's 2025
+assessment (entry `nerc_ltra_2025`) as a search summary with the POWER
+magazine URL. We left it so that the reconciliation does not need a new run;
+at the next change of that file, set its access to "page read" and its URL to
+the nerc.com PDF above.
+
+Doc: supply tab, the sub-section "A dated check for 2027: NERC's forecasts by
+area" in the grid section and a signpost (rev 665); database tab, the asset
+row, a known gap and the update of 2026-12-18 (rev 109); main tab, the 2027
+conviction bullet, a row in the signposts table and the thirty-second
+change-log entry (rev 954). Summary report: a sentence in the site check and
+a catalysts row (NERC's 2026 assessment).
+
+Files: `sites/inputs/nerc_area_forecasts.json` (new, hand-kept: edit the
+text, do not re-dump), `sites/nerc_check.py` (new), `sites/out/nerc_check.json`
+(new), `sites/site_ledger.py` (section 3d and a sentence in the analyst's
+reading), `report/site_ledger_2027.html`, `docgen/gen_summary_report.py`,
+`report/`, `catalog/registry.json` (new asset `sites_nerc_check`),
+`catalog/audit_inputs_2027_2028.json` (the grid row), `catalog/out/`.
+
+How to run: `python3 -I sites/nerc_check.py` (about 59 seconds) after the gap
+model and `recon/build_recon.py`; then `sites/site_ledger.py` and the summary
+report. Next: NERC's 2026 assessment (December 2026 to January 2027,
+estimated; WORKPLAN row 49 (a)).
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -4501,13 +4635,16 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group (New Carlisle in PJM from 2026-12-18; it was in MISO) |
 | `sites/site_detail.py` | Named-chip coverage per site and "MW with no named chips" |
-| `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits), and for 2028 it gives the Texas share and the Texas-freeze cases. Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
+| `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits), and for 2028 it gives the Texas share and the Texas-freeze cases. Section 3d shows NERC's dated check by region (`sites/out/nerc_check.json`; WP27). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
 | `sites/texas_freeze.py` | Texas-freeze cases for 2028: runs the cases that `sites/site_ledger.py` writes (`evidence_2028.texas.freeze_cases`) on the gap model's draws, with the chance that chips are the limit in the base case, the inside view and the reconciled view. Runs the part of `model/gap_model_v4.py` before the scenario loop and writes none of the model's outputs. Writes `sites/out/texas_freeze_2028.json`. Order: the ledger, this script, the ledger again |
 | `sites/gap_head.py` | Shared loader: runs the part of `model/gap_model_v4.py` before the scenario loop and returns `simulate`, `summarize`, `variant`, the base, the 5 power worlds, the 4 chip worlds and the two sets of weights; writes none of the model's outputs |
 | `sites/arrival_rates.py` | On-time base rates (WORKPLAN row 36): cuts each evidence grade of the 2027 and 2028 power numbers by the rate that 2025-2026 projects kept, moves a part of the 2027 slip into 2028, and runs eight cases on the gap model's draws (about 56 seconds; the eighth, `backtest`, takes its rates from `sites/out/ontime_backtest.json`); its base case must give the stored chances; writes `sites/out/arrival_base_rates.json` (power by year, the chance that chips are the limit by chip world and on the reconciled mix, idle chips and idle power at each year end); since row 37 also `gap_rows`, the gap model's rows for 2026-2030 in each chip path, for the credit model |
 | `sites/inputs/arrival_base_rates.json` | Hand-kept (2026-12-18): on-time rates by grade (low, mid, high, with basis and label), the eight cases (with `backtest`, row 39) and seven evidence items (Goldman Sachs's US note, SemiAnalysis, Currence, Sightline, Cleanview, Global Energy Monitor, NERC) |
 | `sites/ontime_backtest.py` | WORKPLAN row 39 (2026-12-18): back-test of the on-time base rates with 27 phases of named 2025-2026 projects; shares on time by grade (count and MW, Jeffreys intervals), posteriors with a prior at the row-36 mid, grade 1 weighted by the builders of the ledger, carry-in, power by year and eight variants; writes `sites/out/ontime_backtest.json`, whose `case_rates` are the rates of the case `backtest` in `sites/arrival_rates.py` and `supply/credit/debt_by_site.py`. Order: the ledger, this script, `sites/arrival_rates.py` |
 | `sites/inputs/ontime_backtest.json` | Hand-kept (edit the text, do not re-dump; 2026-12-18): 27 phases (due year, anchor, grade at the anchor and why, builder, power, promise, MW, outcome split and status, sources, label), 13 projects left out with the reason, and 57 sources |
+| `sites/nerc_check.py` | WORKPLAN row 49 (WP27, 2026-12-18): dated check of the 2027-2028 grid numbers by region against NERC's forecasts of peak demand (all loads) by assessment area: NERC's growth in each calendar year as capacity (peak use 0.75; 0.65-0.85 for the range), the share of it that each region's median and P90 need, a PJM calibration (the data-center forecast behind NERC's numbers and the utilities' filings of 2026-09-29), the data-center part in SERC and WECC, the summer and winter updates, and a bear case (data centers are only half of NERC's growth in the regions with no dated document) run on the gap model's draws in the 20 worlds of the reconciliation (about 59 seconds; its base must give the stored chances). Changes no model output; writes `sites/out/nerc_check.json`. Order: the gap model, `recon/build_recon.py`, this script, the ledger, the summary report |
+| `sites/inputs/nerc_area_forecasts.json` | Hand-kept (edit the text, do not re-dump; 2026-12-18): NERC's total internal demand by assessment area and year from the 2025 Long-Term Reliability Assessment (15 areas, 2026-2035), the 2026 summer and 2026/27 winter forecasts, 9 area texts on data-center and large loads, the map of 7 regions to areas, the data-center shares [E] for SERC and WECC, the bear-case share and its basis, and 4 sources |
+| `sites/out/nerc_check.json` | Output of `sites/nerc_check.py`: by region and year, NERC's growth (MW and as capacity, with the range), the share needed at the median and P90, the totals (all seven regions; the regions with no dated document), the PJM calibration, the data-center part, the freshness of the forecasts and the bear-case runs (`base`, `nerc_dc_half`) with the stored chances |
 | `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application) |
 | `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region; Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC, and ERCOT's verified Batch Zero base load for the 2028 study year as the 2028 date for ERCOT), checks against independent trackers, and state rules |
 | `sites/inputs/extra_sites.json` | Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted |
@@ -4763,6 +4900,12 @@ python3 -I docgen/gen_rent_chart.py <out_dir>
 # Test against outside reports: reads the gap results (the recon_* cases, recon_sums and recon_grid), the chip inputs
 # and the money model, so run it after the gap model and the money script, and before the summary report
 python3 -I recon/build_recon.py recon/inputs/outside_reports.json model/results/gap_results_v4.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json recon/out/recon.json recon/out/scorecard.md
+# NERC's dated forecasts by area against the regional grid numbers (WP27, WORKPLAN row 49; about 59 seconds). It reads the
+# hand-kept sites/inputs/nerc_area_forecasts.json, the grid inputs and output, sites/inputs/utility_evidence.json, the gap
+# results and the reconciliation, and runs its bear case on the gap model's draws. Run it after the gap model and the recon
+# line above, then the ledger again (section 3d) and the summary report: both stop or skip the check if the file is out of date
+python3 -I sites/nerc_check.py
+python3 -I sites/site_ledger.py data/epoch
 # Summary report for the investor (HTML, then the PDF copy). Run both after any model re-run; they write to report/.
 # The PDF holds its creation time, so its bytes change from run to run; the HTML does not change
 python3 -I docgen/gen_summary_report.py

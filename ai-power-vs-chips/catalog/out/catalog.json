@@ -56,7 +56,7 @@
     },
     {
      "path": "sites/inputs/nerc_area_forecasts.json",
-     "what": null
+     "what": "Hand-kept (edit the text, do not re-dump; 2026-12-18): NERC's total internal demand by assessment area and year from the 2025 Long-Term Reliability Assessment (15 areas, 2026-2035), the 2026 summer and 2026/27 winter forecasts, 9 area texts on data-center and large loads, the map of 7 regions to areas, the data-center shares [E] for SERC and WECC, the bear-case share and its basis, and 4 sources"
     },
     {
      "path": "sites/inputs/onsite_permits.json",
@@ -72,7 +72,7 @@
     },
     {
      "path": "sites/nerc_check.py",
-     "what": null
+     "what": "WORKPLAN row 49 (WP27, 2026-12-18): dated check of the 2027-2028 grid numbers by region against NERC's forecasts of peak demand (all loads) by assessment area: NERC's growth in each calendar year as capacity (peak use 0.75; 0.65-0.85 for the range), the share of it that each region's median and P90 need, a PJM calibration (the data-center forecast behind NERC's numbers and the utilities' filings of 2026-09-29), the data-center part in SERC and WECC, the summer and winter updates, and a bear case (data centers are only half of NERC's growth in the regions with no dated document) run on the gap model's draws in the 20 worlds of the reconciliation (about 59 seconds; its base must give the stored chances). Changes no model output; writes `sites/out/nerc_check.json`. Order: the gap model, `recon/build_recon.py`, this script, the ledger, the summary report"
     },
     {
      "path": "sites/ontime_backtest.py",
@@ -92,7 +92,7 @@
     },
     {
      "path": "sites/out/nerc_check.json",
-     "what": null
+     "what": "Output of `sites/nerc_check.py`: by region and year, NERC's growth (MW and as capacity, with the range), the share needed at the median and P90, the totals (all seven regions; the regions with no dated document), the PJM calibration, the data-center part, the freshness of the forecasts and the bear-case runs (`base`, `nerc_dc_half`) with the stored chances"
     },
     {
      "path": "sites/out/ontime_backtest.json",
@@ -120,7 +120,7 @@
     },
     {
      "path": "sites/site_ledger.py",
-     "what": "Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits), and for 2028 it gives the Texas share and the Texas-freeze cases. Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html`"
+     "what": "Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits), and for 2028 it gives the Texas share and the Texas-freeze cases. Section 3d shows NERC's dated check by region (`sites/out/nerc_check.json`; WP27). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html`"
     },
     {
      "path": "sites/site_rollup.py",
@@ -177,7 +177,7 @@
     },
     {
      "path": "sites/inputs/nerc_area_forecasts.json",
-     "what": null
+     "what": "Hand-kept (edit the text, do not re-dump; 2026-12-18): NERC's total internal demand by assessment area and year from the 2025 Long-Term Reliability Assessment (15 areas, 2026-2035), the 2026 summer and 2026/27 winter forecasts, 9 area texts on data-center and large loads, the map of 7 regions to areas, the data-center shares [E] for SERC and WECC, the bear-case share and its basis, and 4 sources"
     },
     {
      "path": "sites/inputs/onsite_permits.json",
@@ -322,15 +322,15 @@
    "files": [
     {
      "path": "sites/inputs/nerc_area_forecasts.json",
-     "what": null
+     "what": "Hand-kept (edit the text, do not re-dump; 2026-12-18): NERC's total internal demand by assessment area and year from the 2025 Long-Term Reliability Assessment (15 areas, 2026-2035), the 2026 summer and 2026/27 winter forecasts, 9 area texts on data-center and large loads, the map of 7 regions to areas, the data-center shares [E] for SERC and WECC, the bear-case share and its basis, and 4 sources"
     },
     {
      "path": "sites/nerc_check.py",
-     "what": null
+     "what": "WORKPLAN row 49 (WP27, 2026-12-18): dated check of the 2027-2028 grid numbers by region against NERC's forecasts of peak demand (all loads) by assessment area: NERC's growth in each calendar year as capacity (peak use 0.75; 0.65-0.85 for the range), the share of it that each region's median and P90 need, a PJM calibration (the data-center forecast behind NERC's numbers and the utilities' filings of 2026-09-29), the data-center part in SERC and WECC, the summer and winter updates, and a bear case (data centers are only half of NERC's growth in the regions with no dated document) run on the gap model's draws in the 20 worlds of the reconciliation (about 59 seconds; its base must give the stored chances). Changes no model output; writes `sites/out/nerc_check.json`. Order: the gap model, `recon/build_recon.py`, this script, the ledger, the summary report"
     },
     {
      "path": "sites/out/nerc_check.json",
-     "what": null
+     "what": "Output of `sites/nerc_check.py`: by region and year, NERC's growth (MW and as capacity, with the range), the share needed at the median and P90, the totals (all seven regions; the regions with no dated document), the PJM calibration, the data-center part, the freshness of the forecasts and the bear-case runs (`base`, `nerc_dc_half`) with the stored chances"
     }
    ],
    "n_files": 3,
@@ -340,7 +340,7 @@
     "sites/inputs/nerc_area_forecasts.json::area_text": 9,
     "sites/inputs/nerc_area_forecasts.json::region_map": 7
    },
-   "last_commit": null,
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -1972,7 +1972,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 169944,
+   "bytes": 170634,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 79,
