@@ -396,9 +396,19 @@
    "link": "InP substrates and lasers",
    "side": "chips",
    "verdict_2027": "Short now: Lumentum's InP fabs shipped more than 30% below demand (July 2026); a handful of makers supply EMLs (Lumentum, Broadcom, Source Photonics, Mitsubishi Electric) and Nvidia, Google and Meta are locking up laser capacity (TrendForce, 16 Dec 2026); AXT makes most of its InP substrates in China under export licenses; China refines about 69% of the world's indium",
-   "verdict_2028": "Eases: Lumentum adds about 50% a year and a fifth fab (Greensboro) about 2028; Coherent moves to 6-inch InP; Source Photonics targets more than 15M EMLs a month by 2027; Mitsubishi Electric triples EML capacity by FY2030; Broadcom adds EML, CW-DFB and VCSEL capacity over two years (TrendForce). Not a GW limit [I]: lanes that miss an EML go to silicon photonics with CW lasers (WS5: 296M CW lasers against 43M needed in 2027), and TrendForce has CW-DFB demand growing 77% a year to 2031 against 42% for EMLs",
+   "verdict_2028": "Eases: Lumentum adds about 50% a year and a fifth fab (Greensboro) about 2028; Coherent moves to 6-inch InP; Source Photonics targets more than 15M EMLs a month by 2027; Mitsubishi Electric triples EML capacity by FY2030; Broadcom adds EML, CW-DFB and VCSEL capacity over two years (TrendForce); Daqing Yitai (China) has 300 InP crystal furnaces in use by 1Q27 (240,000 3- and 4-inch wafers a year) and plans 600 more from 1H27 (750,000 a year), with 6-inch samples in 1Q27, for Chinese customers (TrendForce, 18 Dec 2026). Not a GW limit [I]: lanes that miss an EML go to silicon photonics with CW lasers (WS5: 296M CW lasers against 43M needed in 2027), and TrendForce has CW-DFB demand growing 77% a year to 2031 against 42% for EMLs",
    "rent": "Lumentum (Marvell deal), Coherent, Broadcom, Mitsubishi Electric, Source Photonics; Sumitomo Electric and AXT [I]",
    "covered_by": "WS5 (optics and lasers)",
+   "label": "[F] / [I]"
+  },
+  {
+   "id": "mlcc",
+   "link": "High-capacitance MLCCs (multilayer ceramic capacitors) for AI servers",
+   "side": "chips",
+   "verdict_2027": "Short in 1H27: ODMs expect the worst high-end MLCC shortage in 1Q27 and 2Q27, as Vera Rubin shipments ramp from 4Q26 and AMD buys special high-capacitance MLCCs for MI450; Murata (more than 50% of advanced MLCCs) filled its Izumo plant four years early and raised prices to distributors; Japanese material suppliers limit raw-material sales to Taiwanese and Chinese passive makers (TrendForce, 18 Dec 2026)",
+   "verdict_2028": "Eases: Murata plans JPY 1 trillion of capacity over the five years to FY2030; Samsung Electro-Mechanics adds about 20% at Tianjin; Yageo adds capacity in Kaohsiung, Suzhou, Vietnam and Mexico; consumer MLCC stock is high and spot prices soften. A timing and price risk for racks in 1H27, not a GW limit [I]: the short parts are a few high-capacitance types, and the leader already uses price to ration them",
+   "rent": "Murata; Samsung Electro-Mechanics and Yageo [I]",
+   "covered_by": "None (screen only; WS6 racks have no line for passive parts)",
    "label": "[F] / [I]"
   },
   {
@@ -472,6 +482,8 @@
   "tc_bonder_asmpt",
   "tc_bonder_hanmi",
   "tf_eml",
+  "tf_inp_daqing",
+  "tf_mlcc",
   "ud_822508",
   "ud_baaja_2106",
   "ud_baaja_ferc",

@@ -274,6 +274,42 @@
    "already_in_model": "dram_inputs.json prices.nand_basis: TrendForce, NAND contract +8-13% in 4Q26, -0-5% in 1Q27, every category falls from 2Q27; spot prices already fell more than 20%"
   }
  },
+ "micron_fabs": {
+  "facts": {
+   "dram_fabs": "ID1 (Idaho) and Tongluo (Taiwan) come online in mid-2027; the Japan fab and ID2 in mid-2028",
+   "nand_fab": "the new Singapore NAND fab starts wafer production in 2H28",
+   "capex_mix": "construction was about one-third of capex in FY2026 and nears half in FY2027 (CFO); through FY2024 capex was mostly equipment",
+   "capex_level": "FY2027 capex of at least $50B ($25B in the first half; Kukmin Ilbo), Street consensus in the mid-$50B range, against about $30B in FY2026",
+   "why_low_20": "each HBM generation (HBM3E to HBM4 and HBM4E through 2028, then HBM5) needs more wafers for the same bits, and LPDDR6 has larger dies; Micron gives these as the reasons for bit supply growth in the low-20% range in 2027 and 2028",
+   "hbm": "price and volume are set for all of Micron's 2027 HBM supply; HBM4 shipments pass HBM3E in early 2027; HBM4E samples at several customers; a first custom HBM5 program with a large customer"
+  },
+  "ours": "wafers.makers.Micron: +50k wafers a month in 2027 (35-65k; Tongluo phase 1 in 2H27, ID1 first wafers around mid-2027) and +115k in 2028 (80-140k; ID2 and Japan in 2H28)",
+  "micron_wafers_k_per_month": {
+   "end_2026_p50": 375,
+   "add_2027": [
+    35,
+    50,
+    65
+   ],
+   "add_2028": [
+    80,
+    115,
+    140
+   ]
+  },
+  "micron_wafer_growth_p50": {
+   "2027": 0.133,
+   "2028": 0.271
+  },
+  "nand_contract_turn": {
+   "what": "DRAMeXchange (via Hankyung): the average contract price of mainstream 128Gb MLC NAND for memory cards and USB drives fell 8.0% on the month to $28.2 in November 2026, the first monthly fall since late 2024; Bloomberg: the contract price of a mainstream smartphone NAND chip fell for the first time in nearly two years",
+   "trendforce": "sharp cuts in enterprise SSD orders from Chinese CSPs could add to oversupply; NAND contract prices turn down in 1Q27, and the falls may deepen through 2027",
+   "label": "F",
+   "src": [
+    "tf_micron_preview"
+   ]
+  }
+ },
  "china_lta": {
   "who": [
    "Alibaba",
@@ -335,7 +371,9 @@
   "Spot [E]: server module spot fell 38% but is still 1.63x our 4Q26 contract price per GB; it meets our 2027 contract price near $896 a module, 34% below 7 December.",
   "NAND near term [E]: Micron's NAND risk flags, high NAND stock at Chinese consumer customers, a 20% fall in TLC wafer spot and Japan SSD price cuts of up to 60% fit our 2027 NAND surplus (+3.8% at P50; a surplus in 81% of runs; contract prices fall from 1Q27).",
   "NAND bit growth [E]: Micron's shape (2027 slower than 2028; read as 21.5% and 23.5%) is the reverse of ours (bits sold +25% in 2027, +19% in 2028). At Micron's pace 2027 is looser (+4.9%) and 2028 near balance (+2.0%, not +4.3%).",
-  "NAND price [E]: our 2028 NAND path (2028 average 0.77 of 2027) is a set pace, not tied to our NAND balance: it implies a price elasticity of 0.15, against 0.3-0.5 in the DRAM rule. At the rule the 2028 average is 0.91 of 2027 at our own surplus (0.88-0.93) and 0.96 at Micron's pace; NAND revenue in calendar 2028 is then 18% or 29% above our base."
+  "NAND price [E]: our 2028 NAND path (2028 average 0.77 of 2027) is a set pace, not tied to our NAND balance: it implies a price elasticity of 0.15, against 0.3-0.5 in the DRAM rule. At the rule the 2028 average is 0.91 of 2027 at our own surplus (0.88-0.93) and 0.96 at Micron's pace; NAND revenue in calendar 2028 is then 18% or 29% above our base.",
+  "NAND contract [E]: the November contract price of mainstream 128Gb MLC NAND fell 8.0% on the month, the first fall since late 2024, and TrendForce sees NAND contract prices turn down in 1Q27, with falls that may deepen through 2027. That fits our 2027 NAND path; it is also the main bear case for the 2028 NAND upside above.",
+  "Micron fabs [E]: Micron's dates (ID1 and Tongluo in mid-2027; Japan and ID2 in mid-2028) are the same fabs as our Micron adds (+50k wafers a month in 2027 and +115k in 2028, or 13% and 27% on the year before) and within about a quarter of our timing. Construction nears half of FY2027 capex (about one-third in FY2026), so capex growth overstates near-term tool adds; this supports reading Micron's low-20% bit view as a capacity limit, not only as discipline [I]."
  ],
  "checks": [
   [
@@ -382,6 +420,15 @@
     0.4,
     1.0
    ]
+  ],
+  [
+   "Micron: our wafer adds are positive in 2027 and larger in 2028 (fabs online mid-2027 and mid-2028)",
+   true,
+   [
+    50,
+    115
+   ],
+   "0 < add_2027 < add_2028"
   ]
  ],
  "checks_failed": 0

@@ -1786,7 +1786,7 @@
    "title": "Memory makers: the Street's earnings estimates and Micron's share price against our memory path (as of 2026-12-18)",
    "side": "chips",
    "link": "dram, hbm, nand",
-   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion; WP48 (2026-12-18): the memory signals of 17-18 December against the path (DRAM bit growth against Micron's view, the 2028 standard DRAM surplus and price at the makers' pace, server module spot against our contract price, contract cover); WP49 (2026-12-18): NAND against the path (NAND bits sold against Micron's view, the 2027 and 2028 NAND surplus at that pace, the 2028 NAND price at the WS24 rule against our set pace, calendar 2028 NAND revenue against the base)",
+   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion; WP48 (2026-12-18): the memory signals of 17-18 December against the path (DRAM bit growth against Micron's view, the 2028 standard DRAM surplus and price at the makers' pace, server module spot against our contract price, contract cover); WP49 (2026-12-18): NAND against the path (NAND bits sold against Micron's view, the 2027 and 2028 NAND surplus at that pace, the 2028 NAND price at the WS24 rule against our set pace, calendar 2028 NAND revenue against the base); WP50 (2026-12-18): Micron's fab dates and capex mix against our Micron wafer adds, and the November NAND contract fall",
    "count": [
     "supply/dram/inputs/memory_street.json::micron.street_eps",
     "supply/dram/inputs/memory_street.json::micron.targets",
@@ -1803,7 +1803,7 @@
     "supply/dram/out/signals_check.json",
     "supply/dram/out/signals_check.md"
    ],
-   "source": "Micron's fiscal Q4 2026 release and call, and its fiscal Q1 2027 results as logged on 2026-12-17; broker estimates and targets (Bank of America, Wedbush, RBC, Bernstein, Goldman Sachs, BNP Paribas Exane) and consensus compilations (TIKR) through press pages; the Korean consensus (Money Today); DRAM price views of TrendForce, Bernstein, GF Securities and Omdia through press pages; all as search snippets; WP48: Micron's 17 December call (TrendForce), the server module spot price, Chinese clouds' memory contracts and four chip-side items (Tom's Hardware), pages opened in full; WP49: Micron's NAND view (TrendForce) and Japan SSD prices (Tom's Hardware), pages opened in full",
+   "source": "Micron's fiscal Q4 2026 release and call, and its fiscal Q1 2027 results as logged on 2026-12-17; broker estimates and targets (Bank of America, Wedbush, RBC, Bernstein, Goldman Sachs, BNP Paribas Exane) and consensus compilations (TIKR) through press pages; the Korean consensus (Money Today); DRAM price views of TrendForce, Bernstein, GF Securities and Omdia through press pages; all as search snippets; WP48: Micron's 17 December call (TrendForce), the server module spot price, Chinese clouds' memory contracts and four chip-side items (Tom's Hardware), pages opened in full; WP49: Micron's NAND view (TrendForce) and Japan SSD prices (Tom's Hardware), pages opened in full; WP50: Micron's UBS remarks of 1 December and the earnings preview of 11 December (TrendForce), pages opened in full",
    "source_type": "company results, broker estimates, press",
    "host": "search snippets",
    "access": "session",
@@ -1846,7 +1846,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 123783,
+   "bytes": 134744,
    "record_counts": {
     "supply/dram/inputs/memory_street.json::micron.street_eps": 5,
     "supply/dram/inputs/memory_street.json::micron.targets": 6,
@@ -2576,7 +2576,7 @@
    "title": "Screen of more bottlenecks, 2027-2028: local moratoriums cut from the gap model's draws, China's mineral deadlines of January 2027, HBM bonders, 800 V DC gear, PCB and laminate, InP lasers",
    "side": "power",
    "link": "local moratoriums (stress test); screen",
-   "record": "case x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled); 3 China controls; 9 screen rows (the seventh, large-load reliability rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's 2026 large-load orders, in WP35; the ninth, the federal permitting law BAAJA, in WP38); 20 worlds of the reconciliation",
+   "record": "case x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled); 3 China controls; 10 screen rows (the seventh, large-load reliability rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's 2026 large-load orders, in WP35; the ninth, the federal permitting law BAAJA, in WP38; the tenth, high-capacitance MLCCs for AI servers, in WP50); 20 worlds of the reconciliation",
    "count": [
     "supply/screen/out/screen.json::moratoria",
     "supply/screen/out/screen.json::china_controls",
@@ -2589,7 +2589,7 @@
     "supply/screen/out/screen.json",
     "supply/screen/out/screen_table.md"
    ],
-   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); Utility Dive and search summaries on BAAJA (WP38); TrendForce on EML and CW-DFB lasers (WP41); DOE's 202(c) backup-generator orders to PJM and PJM's behind-the-meter procedure (WP43); PJM's FERC filings ER27-522 and ER27-531, Utility Dive on generator permits and Virginia's HB 507 (WP44); gap model v4.11, the reconciliation and the site ledger",
+   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); Utility Dive and search summaries on BAAJA (WP38); TrendForce on EML and CW-DFB lasers (WP41); DOE's 202(c) backup-generator orders to PJM and PJM's behind-the-meter procedure (WP43); PJM's FERC filings ER27-522 and ER27-531, Utility Dive on generator permits and Virginia's HB 507 (WP44); gap model v4.11, the reconciliation and the site ledger; TrendForce on MLCCs and on Daqing Yitai's InP substrates (WP50)",
    "source_type": "press, industry research, model output",
    "host": "search snippets",
    "access": "session",
@@ -2600,11 +2600,11 @@
    "files": [
     {
      "path": "supply/screen/build_screen.py",
-     "what": "Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and eight screen rows (the seventh, NERC's large-load rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's large-load orders, in WP35). Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds)"
+     "what": "Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and ten screen rows (the seventh, NERC's large-load rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's large-load orders, in WP35; the ninth, the federal permitting law BAAJA, in WP38; the tenth, high-capacitance MLCCs for AI servers, in WP50). Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds)"
     },
     {
      "path": "supply/screen/inputs/screen_inputs.json",
-     "what": "Hand-kept inputs of the screen (2026-12-18): 51 sources (five on DOE's backup-generator orders to PJM added in WP43; four on PJM's filings and generator permits added in WP44); SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases)"
+     "what": "Hand-kept inputs of the screen (2026-12-18): 53 sources (two on MLCCs and InP substrates added in WP50; five on DOE's backup-generator orders to PJM added in WP43; four on PJM's filings and generator permits added in WP44); SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases)"
     },
     {
      "path": "supply/screen/out/screen.json",
@@ -2616,12 +2616,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 88659,
+   "bytes": 94211,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
-    "supply/screen/out/screen.json::screen": 9,
-    "supply/screen/inputs/screen_inputs.json::_sources": 51
+    "supply/screen/out/screen.json::screen": 10,
+    "supply/screen/inputs/screen_inputs.json::_sources": 53
    },
    "last_commit": "2026-12-18",
    "access_check": null

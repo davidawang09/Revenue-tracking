@@ -62,9 +62,22 @@
     "micron_fq1_nand": {"revenue_b": 16.6, "price_qoq_text": "gains in the low-20% range", "bits_qoq_text": "a slight decline, due to supply constraints"},
     "near_term": "Micron: export licensing, data-center rules and financing, and consumer weakness weigh more heavily on near-term NAND demand, while DRAM supply stays very tight; inventories are elevated in some consumer segments, particularly NAND among Chinese customers",
     "japan_ssd": {"date": "2026-12-16", "what": "Buffalo cut the prices of 30 external SSD models sold only in Japan by up to 60% (MSRP models by 0.9-58.4%, open-price models by 7.0-60.1%) after a 20% drop in TLC 512Gb wafer spot prices", "context": "most consumer SSDs rose by more than 200% from mid-2025; the spot fall comes mainly from weak consumer demand and channel stock sold for cash; TrendForce: Chinese enterprise SSD demand slows while the US and other markets expect more in 2027", "label": "F", "src": ["toms_ssd_japan"]},
+    "contract_turn": {"what": "DRAMeXchange (via Hankyung): the average contract price of mainstream 128Gb MLC NAND for memory cards and USB drives fell 8.0% on the month to $28.2 in November 2026, the first monthly fall since late 2024; Bloomberg: the contract price of a mainstream smartphone NAND chip fell for the first time in nearly two years", "trendforce": "sharp cuts in enterprise SSD orders from Chinese CSPs could add to oversupply; NAND contract prices turn down in 1Q27, and the falls may deepen through 2027", "label": "F", "src": ["tf_micron_preview"]},
     "already_in_model": "dram_inputs.json prices.nand_basis: TrendForce, NAND contract +8-13% in 4Q26, -0-5% in 1Q27, every category falls from 2Q27; spot prices already fell more than 20%",
     "label": "F",
     "src": ["tf_micron_dec18", "toms_ssd_japan"]
+  },
+  "micron_fabs": {
+    "_about": "WP50: Micron's fab dates, capex mix and HBM status against our Micron wafer adds (dram_inputs.json wafers.makers.Micron)",
+    "dram_fabs": "ID1 (Idaho) and Tongluo (Taiwan) come online in mid-2027; the Japan fab and ID2 in mid-2028",
+    "nand_fab": "the new Singapore NAND fab starts wafer production in 2H28",
+    "capex_mix": "construction was about one-third of capex in FY2026 and nears half in FY2027 (CFO); through FY2024 capex was mostly equipment",
+    "capex_level": "FY2027 capex of at least $50B ($25B in the first half; Kukmin Ilbo), Street consensus in the mid-$50B range, against about $30B in FY2026",
+    "why_low_20": "each HBM generation (HBM3E to HBM4 and HBM4E through 2028, then HBM5) needs more wafers for the same bits, and LPDDR6 has larger dies; Micron gives these as the reasons for bit supply growth in the low-20% range in 2027 and 2028",
+    "hbm": "price and volume are set for all of Micron's 2027 HBM supply; HBM4 shipments pass HBM3E in early 2027; HBM4E samples at several customers; a first custom HBM5 program with a large customer",
+    "ours": "wafers.makers.Micron: +50k wafers a month in 2027 (35-65k; Tongluo phase 1 in 2H27, ID1 first wafers around mid-2027) and +115k in 2028 (80-140k; ID2 and Japan in 2H28)",
+    "label": "F",
+    "src": ["tf_micron_capex", "tf_micron_preview", "tf_micron_dec18"]
   },
   "sources": {
     "toms_rdimm": "https://www.tomshardware.com/pc-components/ddr5/finished-32gb-ddr5-rdimm-spot-prices-fall-roughly-38-percent-signaling-possible-downstream-relief-while-contract-pricing-remains-stubbornly-high",
@@ -73,6 +86,8 @@
     "toms_micron_ny": "https://www.tomshardware.com/tech-industry/semiconductors/micron-announces-usd25-billion-hbm-packaging-facility-in-new-york-state-site-expected-to-begin-production-in-2031-create-18-000-jobs",
     "toms_samsung_taylor": "https://www.tomshardware.com/tech-industry/semiconductors/samsung-expands-taylor-texas-site-to-five-fabs-in-up-to-usd133-billion-plan-adds-2nm-and-below-logic-hbm-base-dies-and-packaging-support",
     "toms_ast_glass": "https://www.tomshardware.com/tech-industry/manufacturing/broadcom-is-reportedly-adding-a-glass-substrate-pilot-line-to-its-ai-chip-supply-chain-toppan-joint-venture-plans-a-15-000-sheet-a-month-line-in-singapore-for-2027",
+    "tf_micron_preview": "https://www.trendforce.com/news/2026/12/11/news-micron-earnings-preview-weakening-nand-prices-challenge-managements-tight-supply-outlook-for-2027-28/",
+    "tf_micron_capex": "https://www.trendforce.com/news/2026/12/02/news-micron-claims-2-3-node-dram-and-nand-lead-over-chinese-rivals-construction-to-near-half-of-fy27-capex/",
     "toms_ssd_japan": "https://www.tomshardware.com/pc-components/ssds/consumer-ssd-prices-finally-start-falling-in-asia-japanese-brand-buffalo-slashes-external-drive-prices-by-up-to-60-percent-as-nand-pricing-falls-globally",
     "toms_nvidia_rental": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
   }
