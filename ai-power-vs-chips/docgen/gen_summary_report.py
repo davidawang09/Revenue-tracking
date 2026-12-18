@@ -760,6 +760,38 @@ def chip_share(w, y="2028"):
     return D_(RWW[w]["by_side_p50_b"]["chips"][y]) / D_(RWW[w]["pool_b"][y][1])
 
 
+def call_table():
+    """The call in numbers: the same rows as the Decision-page table of the doc (WORKPLAN row 42;
+    docgen/check_call_table.py checks the doc's copy against the same files)."""
+    ins, rec = RB["inside_view"]["p_chips_bind"], RB["reconciled"]["p_chips_bind"]
+    be = RC["breakeven_power"]["our_chips"]
+    yrs = [2026, 2027, 2028, 2029, 2030]
+
+    def row(name, f):
+        return [name] + [f(y) for y in yrs]
+
+    def only(y, f):
+        return f(y) if y in (2027, 2028) else chr(0x2014)
+
+    rows = [
+        row("Chips that can fill US sites", lambda y: hu(BASE[y]["chip_us"][1], 1)),
+        row("Power switched on (grid plus on-site load)", lambda y: hu(BASE[y]["total_on"][1], 1)),
+        row("Usable power for AI chips", lambda y: hu(BASE[y]["power_ai"][1], 1)),
+        row("Gap: chips minus usable power", lambda y: hu(BASE[y]["gap"][1], 1)),
+        row("Chips are the limit: base model", lambda y: pce(BASE[y]["p_chips_bind"])),
+        row("Chips are the limit: the model’s own weights (70% base, 30% government pace)", lambda y: pce(ins[str(y)])),
+        row("Chips are the limit: outside views weighted in", lambda y: pce(rec[str(y)])),
+        row(f"Power switched on at on-time base rates (low{NDASH}high case; back-test)",
+            lambda y: only(y, lambda y: f"{hu(_brp('mid', y), 1)} ({_brr(y)}; {hue1(_brp('backtest', y))})")),
+        row("Chips are the limit at on-time base rates (back-test), reconciled chip mix",
+            lambda y: only(y, lambda y: f"{pce(_brc('mid', y))} ({pce(_brc('backtest', y))})")),
+        row("Break-even power switched on: simple; chips the limit in half of runs",
+            lambda y: only(y, lambda y: f"{hu(SL['breakeven_' + str(y)]['power_switched_on_gw'], 1)}; {hu(be[str(y)]['total_on_gw'], 1)}")),
+    ]
+    return table(["Facility GW of new US AI capacity, medians, model v4.11", "2026", "2027", "2028", "2029", "2030"],
+                 rows, num=(1, 2, 3, 4, 5), colw=["40%", "12%", "12%", "12%", "12%", "12%"])
+
+
 def sec_decision():
     ins, rec = RB["inside_view"]["p_chips_bind"], RB["reconciled"]["p_chips_bind"]
     wt = {w: D_(RWW[w]["p_world"]) for w in WORLDS}
@@ -875,6 +907,9 @@ def sec_decision():
 <p><b>What it means {lb('I')}:</b> underwrite AI credit to survive both directions, because the loss changes sides with the pace of power. Slow power leaves chips idle and hurts GPU lenders. At the on-time rates of past projects this is the nearer risk: {hu(_BRC['mid']['idle_chips_end_2027_gw'][1], 1)} GW of chips wait for power at the end of 2027 (median), and the yearly cost of idle chips (depreciation and financing) in 2027 rises from ${hu(_cic('base', 2027))}B to ${hu(_cic('mid', 2027))}B (mean, on the reconciled chip mix), and to ${hu(_cic('backtest', 2027))}B at the back-test rates of named projects. Against their 2027 capex, OpenAI and Anthropic with their SPVs carry the most ({hu(_ccx('mid', 'labs'))}%; {hu(_ccx('mid', 'labs', 2))}% at P90), then the neoclouds and xAI ({hu(_ccx('mid', 'neo'))}%) and Oracle ({hu(_ccx('mid', 'oracle'))}%) {lb('E')}. Named AI debt is not the weak spot: {pc(_DSA['on_or_grade_1_share'])} of ${hu(_DSA['total_b'])}B of named 2025{NDASH}2026 loans and bonds sits on power that is on or has grade-1 evidence, and a year of interest on its late part is about ${hu(_DS['interest_on_late_debt_mid_b']['total']['2027'], 2)}B in 2027 (${hu(_DS['interest_on_late_debt_backtest_b']['total']['2027'], 2)}B at the back-test rates) {lb('E')}; the exception is Project Jupiter (${hu(_DSJ['size_b'])}B on grade-3 power, quoted 89{NDASH}91 cents). Fast power with capped money leaves sites idle and hurts landlords and plant owners. Look for the scarcity rent (profit above a normal margin) on the chip side: it earns {span_pc(csh)} of the 2028 rent pool in each of the four worlds below {lb('E')}.</p>
 <p class="conv"><b>Conviction:</b> high for 2026; low for the direction in 2027; medium-low for 2028; low for 2029{NDASH}2030. For 2027, documents with a 2027 date support {pc(EV27['grades']['1']['share'] + EV27['grades']['2']['share'])} of the power that the model switches on; if more than {pc((BASE[2027]['total_on'][1] - EV27['breakeven']['power_switched_on_gw']) / (EV27['grades']['3']['total_gw'] + EV27['grades']['4']['total_gw']))} of the rest slips, power is the limit {lb('I')}. For 2028, documents support {pc(EV28['grades']['1']['share'] + EV28['grades']['2']['share'])}; if more than {pcr(EV28['breakeven']['path_scaled']['slip_share_of_grades_3_and_4'], EV28['breakeven']['simple']['slip_share_of_grades_3_and_4'])} of the rest slips, power is the limit. The outside views go from {hu(_OV8[0], 1)} to {hu(_OV8[-1], 1)} GW with a median of {hu(EV28['outside_median_gw'], 1)} GW ({_vsb(EV28['outside_median_gw'], EV28['breakeven']['simple']['power_switched_on_gw'], EV28['breakeven']['path_scaled']['power_switched_on_gw'])} that bar), and on-time base rates by evidence grade give {hu(_brp('mid', 2028), 1)} GW ({_brr(2028)}) {lb('I')}. At those rates 2027 gets {hu(_brp('mid', 2027), 1)} GW ({_brr(2027)}), {_vsb(_brp('high', 2027), EV27['breakeven']['power_switched_on_gw'], 1e9)} its bar of {hu(EV27['breakeven']['power_switched_on_gw'], 1)} GW {lb('I')}. Texas holds {pcr(_TX8['share'], _TX8['share_high'])} of the 2028 number: with no new Texas power in 2028, the reconciled chance that chips are the limit falls from {pce(_txr('base'))} to {pcr(_txr('no_new_texas_power_pro_rata'), _txr('no_new_texas_power_texas_sites'))} {lb('I')}. The first hard test of the money side is the 2027 capex guides of Alphabet, Amazon, Meta and Microsoft (about 28 January to 4 February 2027).</p>
 </div>
+<h3>The call in numbers</h3>
+<p class="kn">New US AI capacity in facility GW (medians) and the share of model runs in which chips, not power, are the limit {lb('E')}. The on-time base rates and the break-evens cover 2027{NDASH}2028 only. The doc’s Decision page has the same table.</p>
+{call_table()}
 <h3>Four worlds</h3>
 <p class="kn">Two questions sort the outcomes into four worlds: does power arrive at our pace or near it, and does money cap the chips? Each world runs on the same draws {lb('E')}. Compare the rows: when power is slow, chips wait and the cost is on chips; when power arrives and money caps chips, sites wait and the cost moves to power assets by 2030.</p>
 {four}

@@ -3315,7 +3315,9 @@ from `model/results/gap_results_v4.json`, `recon/out/recon.json` or
 `sites/out/arrival_base_rates.json`; `docgen/check_call_table.py` checks the
 table against those files. The Bottom line's longest paragraph (993
 words) is now a lead and nine topic bullets, and the two long signpost bullets
-are grouped by theme. No number changed.
+are grouped by theme. No number changed. The summary report (HTML and PDF)
+has the same table on its Decision page, built from the same files
+(`call_table()` in `docgen/gen_summary_report.py`).
 
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
