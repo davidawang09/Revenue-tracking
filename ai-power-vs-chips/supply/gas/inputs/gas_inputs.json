@@ -1,0 +1,85 @@
+{
+  "_about": "WP32 (2026-12-18): natural gas for US AI data-center power, 2026-2030: the gas the model's power path burns (on-site plants and the gas share of grid power), against EIA's December 2026 outlook, outside forecasts and pipeline evidence by region. Hand-kept: edit the text, do not re-dump. Ranges are [low, mode, high] for triangular draws. See supply/gas/build_gas.py.",
+  "as_of": "2026-12-18",
+  "_sources": {
+    "eia_steo_2026_12": "EIA Short-Term Energy Outlook, December 2026 (modeling completed 2026-12-03), tables 5a, 5b, 7a and 7b, read in full as a plain download [F]. https://www.eia.gov/outlooks/steo/archives/dec26.pdf",
+    "eia_pipelines_2026_05": "EIA Today in Energy, 2026-05-26: about 44.9 Bcf/d of new pipeline capacity planned for 2026-2027, 70% (31.6 Bcf/d) under construction, 66% (29.7 Bcf/d) from Texas, 19% (8.4 Bcf/d) in Louisiana; Virginia 1.6 Bcf/d in 2027 (Transco Southeast Supply Enhancement); Blackcomb 2.5 Bcf/d (Q3 2026) and Hugh Brinson 2.2 Bcf/d (Q4 2026 and Q1 2027) clear the Waha bottleneck (page read [F]). https://www.eia.gov/todayinenergy/detail.php?id=67707",
+    "utility_dive_aps": "Utility Dive: all existing interstate gas pipelines serving Arizona are fully subscribed; Transwestern expansion 1.5 Bcf/d by late 2029 (APS and SRP anchor it; APS has about 4.5 GW of committed large load); Energy Transfer's first hyperscaler deal, a behind-the-meter data center in Texas, grew from 80,000 to 380,000 MMBtu/d and could reach 475,000 MMBtu/d; three Texas data-center deals signed (page read [F]). https://www.utilitydive.com/news/arizona-utilities-aps-srp-transwestern-gas-pipeline-data-center/757040/",
+    "desert_southwest_upsize": "Desert Southwest pipeline upsized to 48-inch, up to 2.3 Bcf/d, $5.6B, in service Q4 2029 (search text [F, secondary]). https://www.aol.com/news/5-6b-texas-arizona-gas-204700495.html",
+    "permian_takeaway": "RBN: up to 11 Bcf/d of new Permian gas takeaway through 2029; Eiger Express 3.7 Bcf/d in 2028 (World Pipelines); Waha prices negative on 118 of the first 131 days of 2026 (OGJ) (search text [F, secondary]). https://rbnenergy.com/daily-posts/blog/new-permian-takeaway-capacity-coming-online-gas-production-could-soar ; https://www.worldpipelines.com/special-reports/05082026/rbac-inc-can-new-pipeline-capacity-keep-up-with-permian-production/amp/ ; https://www.ogj.com/pipelines-transportation/pipelines/article/55378380/permian-gas-pipeline-debottlenecking-advancing-at-full-speed",
+    "jupiter": "SemiAnalysis (2026-06-18) as already held in the site ledger: Oracle/STACK Project Jupiter (New Mexico) delayed to 2029 for lack of gas pipeline capacity; turbine applications withdrawn 2026-04-27 and fuel cells filed; the site needs about 400,000 Dth/d.",
+    "outside_2030": "Data-center gas demand by 2030 (search text [F, secondary]): Goldman Sachs about 3.3 Bcf/d of new demand (bull 5.5); S&P Global Ratings 3-6 Bcf/d (October 2024); PwC 5.8 (bear 5.2, bull 8.0); RBC about 6.1 (6-7). https://www.goldmansachs.com/pdfs/insights/pages/generational-growth-ai-data-centers-and-the-coming-us-power-surge/report.pdf ; https://spglobal.com/ratings/en/research/articles/241022-data-centers-more-gas-will-be-needed-to-feed-u-s-growth-13290987 ; https://www.pwc.com/us/en/industries/energy-utilities-resources/library/natural-gas-infrastructure-ai-data-centers.html ; https://www.rbccm.com/en/insights/2026/05/natural-gas-powers-the-data-center-boom",
+    "cleanview": "Cleanview: 59 behind-the-meter data-center projects with about 90 GW announced (mid-2026) (search text [F, secondary]). https://cleanview.co/reports/behind-the-meter-data-centers"
+  },
+  "btu_per_cf": {"value": 1037, "label": "F", "basis": "EIA heat content of US natural gas, about 1,036-1,038 Btu per cubic foot"},
+  "load_factor": {"range": [0.55, 0.68, 0.8], "label": "E", "basis": "Average draw of AI halls as a share of facility power on the model's basis (1.9 x chip TDP): training near the top, inference and ramp-up lower"},
+  "heat_rate_mmbtu_per_mwh": {
+    "fuel_cells": [6.8, 7.2, 7.7],
+    "hs_recips": [8.2, 8.6, 9.2],
+    "ms_recips": [7.8, 8.2, 8.8],
+    "aeros": [9.2, 9.8, 10.6],
+    "igts": [9.6, 10.6, 11.6],
+    "heavy_duty": [6.3, 6.8, 7.6],
+    "label": "E", "basis": "Higher-heating-value full-load rates by class: solid-oxide fuel cells 50-54% (LHV), gas engines 40-45%, aeroderivatives and industrial turbines in simple cycle, heavy-duty plants mostly combined cycle"
+  },
+  "part_load_penalty": {"range": [1.02, 1.05, 1.1], "label": "E", "basis": "Spare units held spinning and units run below full load (the 2027 overbuild is 1.40)"},
+  "grid": {
+    "gas_share_of_new_energy": {"range": [0.35, 0.55, 0.75], "label": "E", "basis": "Share of the extra grid energy for AI halls that gas plants make; the rest from solar, wind, batteries, nuclear uprates and coal kept running"},
+    "heat_rate_mmbtu_per_mwh": {"range": [6.8, 7.3, 8.2], "label": "E", "basis": "Combined-cycle plants at the margin, with some peakers"},
+    "losses": {"range": [0.04, 0.05, 0.07], "label": "E"}
+  },
+  "steo": {
+    "dry_production_bcfd": {"2025": 108.4, "2026": 113.2, "2027": 118.7},
+    "marketed_production_bcfd": {"2025": 119.0, "2026": 124.6, "2027": 130.6},
+    "permian_marketed_bcfd": {"2025": 27.6, "2026": 30.0, "2027": 33.2},
+    "appalachia_marketed_bcfd": {"2025": 36.6, "2026": 37.4, "2027": 37.9},
+    "haynesville_marketed_bcfd": {"2025": 15.0, "2026": 17.0, "2027": 18.2},
+    "lng_gross_exports_bcfd": {"2025": 15.1, "2026": 17.7, "2027": 19.2},
+    "electric_power_bcfd": {"2025": 35.8, "2026": 37.5, "2027": 37.5},
+    "electric_power_q3_bcfd": {"2025": 45.0, "2026": 47.8, "2027": 47.6},
+    "henry_hub_spot": {"2025": 3.66, "2026": 3.55, "2027": 3.02, "unit": "dollars per thousand cubic feet, as EIA's table 5b heads it"},
+    "electricity_sales_twh": {"2025": 4079.9, "2026": 4176.6, "2027": 4230.3},
+    "commercial_sales_twh": {"2025": 1503.3, "2026": 1561.8, "2027": 1598.0},
+    "label": "F"
+  },
+  "outside_2030_bcfd": [
+    {"who": "Goldman Sachs", "value": 3.3, "range": [3.3, 5.5], "what": "new data-center gas demand by 2030 (bull 5.5)"},
+    {"who": "S&P Global Ratings", "value": 4.5, "range": [3.0, 6.0], "what": "incremental data-center gas demand by 2030 (October 2024)"},
+    {"who": "PwC", "value": 5.8, "range": [5.2, 8.0], "what": "AI-linked gas demand by 2030 (base; bear 5.2, bull 8.0)"},
+    {"who": "RBC Capital Markets", "value": 6.1, "range": [6.0, 7.0], "what": "data-center gas use by 2030, against 2024"}
+  ],
+  "regions": {
+    "Texas": {"supply": "Ample: Permian output 27.6 -> 33.2 Bcf/d 2025-2027 (EIA); Waha negative on 118 of the first 131 days of 2026; 29.7 of the 44.9 Bcf/d of 2026-2027 pipeline additions start in Texas; Energy Transfer serves a Texas behind-the-meter site at 380,000 MMBtu/d", "status": "ample", "label": "F / F, secondary"},
+    "Southwest (NM, AZ)": {"supply": "Short until late 2029: Arizona's interstate pipelines are fully subscribed; the Transwestern / Desert Southwest expansion (1.5, upsized to up to 2.3 Bcf/d) is due in Q4 2029; Project Jupiter moved to 2029 for lack of pipeline capacity", "status": "short to 2029", "label": "F / F, secondary"},
+    "Appalachia (PA, WV, OH)": {"supply": "Ample at the wellhead: Appalachian output 37.9 Bcf/d in 2027 (EIA), held back by takeaway, so local plants buy cheap gas; laterals needed", "status": "ample", "label": "F / E"},
+    "Southeast (MS, TN)": {"supply": "Served by interstate lines from the Gulf (Transco, Tennessee Gas, Texas Eastern); Transco adds 1.6 Bcf/d in 2027 (Virginia to Alabama); no shortage found", "status": "no shortage found", "label": "F / E"},
+    "Mountain (UT, WY)": {"supply": "Wyoming sites sit on local supply; Utah depends on Kern River and in-state lines; not checked", "status": "not checked", "label": "E"},
+    "Not located": {"supply": "Rows with no single site", "status": "-", "label": "-"}
+  },
+  "project_regions": {
+    "OpenAI/Oracle/Vantage Frontier, Shackelford TX (VoltaGrid, 2.3-2.58 GW)": [["Texas", 1.0, "hs_recips"]],
+    "Oracle/OpenAI Project Jupiter NM (Bloom 2.45 GW)": [["Southwest (NM, AZ)", 1.0, "fuel_cells"]],
+    "Crusoe Abilene expansion (~19 LM2500, 933 MW permit)": [["Texas", 1.0, "aeros"]],
+    "Crusoe / Bergen (438 MW firm + 310 MW LOI)": [["Not located", 1.0, "ms_recips"]],
+    "E-Finity / Bergen (400 MW)": [["Not located", 1.0, "ms_recips"]],
+    "Liberty / PowerBridge West Texas (Bergen 500 MW)": [["Texas", 1.0, "ms_recips"]],
+    "Meta El Paso (ERock 366 MW)": [["Texas", 1.0, "hs_recips"]],
+    "Anthropic (ERock 470 MW and the >1.5 GW Texas flagship)": [["Texas", 1.0, "hs_recips"]],
+    "Microsoft other BTM (Crusoe leases and others, >2 GW signed)": [["Not located", 1.0, "aeros"]],
+    "Google Armstrong County aeros (930 MW) and Wyoming Bloom (900 MW)": [["Appalachia (PA, WV, OH)", 0.5, "aeros"], ["Mountain (UT, WY)", 0.5, "fuel_cells"]],
+    "xAI Mississippi (41-turbine 1.2 GW plant made permanent; new campuses)": [["Southeast (MS, TN)", 1.0, "igts"]],
+    "Meta and Williams (Socrates follow-ons, Aquila Utah)": [["Appalachia (PA, WV, OH)", 0.5, "igts"], ["Mountain (UT, WY)", 0.5, "igts"]],
+    "Joule Utah (Caterpillar G3520K, 4 GW plan)": [["Mountain (UT, WY)", 1.0, "hs_recips"]],
+    "AIP Monarch WV (Caterpillar 2 GW)": [["Appalachia (PA, WV, OH)", 1.0, "hs_recips"]],
+    "Wartsila US data-center plants (BTM part)": [["Not located", 1.0, "ms_recips"]],
+    "Nexus Hubbard TX (~750 MW of engines ordered)": [["Texas", 1.0, "hs_recips"]],
+    "Bloom sites outside Jupiter (Oracle firm 1.2 GW, AEP, Nebius 328 MW, Equinix, others)": [["Not located", 1.0, "fuel_cells"]],
+    "Fermi America, Pacifico, Dynamis fleets, Crusoe Wyoming and other named sites": [["Texas", 0.6, "aeros"], ["Mountain (UT, WY)", 0.4, "aeros"]],
+    "Long tail (22 makers with multi-hundred-MW data-center orders)": [["Not located", 1.0, "hs_recips"]],
+    "xAI Southaven (Doosan 380 MW x 5)": [["Southeast (MS, TN)", 1.0, "heavy_duty"]],
+    "Chevron / Microsoft Project Kilby, West Texas (2.67 GW)": [["Texas", 1.0, "heavy_duty"]],
+    "Homer City, Pennsylvania (4.4 GW, 7 x GE 7HA.02)": [["Appalachia (PA, WV, OH)", 1.0, "heavy_duty"]],
+    "Google Wyoming (Mitsubishi J-class, >1 GW, with 900 MW of Bloom)": [["Mountain (UT, WY)", 1.0, "heavy_duty"]],
+    "Others (Pacifico GW Ranch, Fermi America, Crusoe/Tallgrass Wyoming, others)": [["Texas", 0.6, "heavy_duty"], ["Mountain (UT, WY)", 0.4, "heavy_duty"]]
+  }
+}

@@ -1,0 +1,660 @@
+{
+ "_about": "WP32 (2026-12-18): standby generators for data centers, made against needed, 2026-2030, GW of generator nameplate a year. Need: the gap model's grid and on-site power switched on (v4.11) split by its AI share, the chips outside the US, two rows outside the model, x the cover (MW of sets per MW of facility power) + US replacement. Supply: maker data-center genset revenue / price x growth, split by US share. Triples are [P10, P50, P90]. Changes no model output. See supply/standby/build_standby.py.",
+ "basis": {
+  "seed": 2026121832,
+  "draws": 40000,
+  "inputs": "supply/standby/inputs/standby_inputs.json",
+  "gap_model": "model/results/gap_results_v4.json (v4.11)",
+  "cover_p50": {
+   "us_ai_grid": 0.45,
+   "us_ai_onsite": 0.15,
+   "traditional": 1.17,
+   "non_us_ai": 0.8,
+   "case_grid_rules": 0.63,
+   "case_full_backup": 1.18
+  }
+ },
+ "by_year": {
+  "2026": {
+   "need_us_gw": {
+    "base": [
+     6.4,
+     8.9,
+     12.4
+    ],
+    "grid_rules": [
+     8.5,
+     10.8,
+     13.8
+    ],
+    "full_backup": [
+     13.0,
+     16.8,
+     21.5
+    ]
+   },
+   "need_us_parts_p50": {
+    "ai_grid": 4.8,
+    "non_ai_grid": 1.5,
+    "on_site": 0.4,
+    "replacement": 2.0
+   },
+   "need_outside_us_gw": [
+    10.9,
+    13.5,
+    16.2
+   ],
+   "need_global_gw_base": [
+    18.8,
+    22.5,
+    26.9
+   ],
+   "supply_global_gw": [
+    27.7,
+    31.6,
+    36.0
+   ],
+   "supply_us_gw": [
+    11.1,
+    12.7,
+    14.5
+   ],
+   "supply_by_maker_gw_p50": {
+    "Cummins": [
+     8.1,
+     4.5
+    ],
+    "Caterpillar": [
+     5.8,
+     3.5
+    ],
+    "Rolls-Royce mtu": [
+     4.1,
+     1.8
+    ],
+    "Generac": [
+     0.8,
+     0.7
+    ],
+    "Rehlko": [
+     2.3,
+     1.2
+    ],
+    "Chinese makers (Weichai/Baudouin, Yuchai and others)": [
+     7.3,
+     0.3
+    ],
+    "Others (Mitsubishi Heavy, Doosan, HiMoinsa, Volvo, Atlas Copco, rental fleets)": [
+     3.0,
+     0.7
+    ]
+   },
+   "ratio_us": {
+    "base": [
+     1.0,
+     1.44,
+     2.04
+    ],
+    "grid_rules": [
+     0.89,
+     1.18,
+     1.54
+    ],
+    "full_backup": [
+     0.57,
+     0.76,
+     1.01
+    ]
+   },
+   "p_short_us": {
+    "base": 0.1,
+    "grid_rules": 0.23,
+    "full_backup": 0.893
+   },
+   "ratio_global_base": [
+    1.13,
+    1.4,
+    1.75
+   ],
+   "p_short_global_base": 0.022,
+   "ai_grid_gw_waiting_for_sets": {
+    "base": {
+     "p50": 0.0,
+     "p90": 0.0,
+     "mean": 0.3
+    },
+    "grid_rules": {
+     "p50": 0.0,
+     "p90": 2.4,
+     "mean": 0.6
+    },
+    "full_backup": {
+     "p50": 3.8,
+     "p90": 8.5,
+     "mean": 4.2
+    }
+   }
+  },
+  "2027": {
+   "need_us_gw": {
+    "base": [
+     9.3,
+     13.6,
+     19.9
+    ],
+    "grid_rules": [
+     12.9,
+     17.1,
+     22.4
+    ],
+    "full_backup": [
+     20.6,
+     27.6,
+     36.4
+    ]
+   },
+   "need_us_parts_p50": {
+    "ai_grid": 8.4,
+    "non_ai_grid": 1.5,
+    "on_site": 1.3,
+    "replacement": 2.0
+   },
+   "need_outside_us_gw": [
+    14.1,
+    17.8,
+    21.7
+   ],
+   "need_global_gw_base": [
+    25.8,
+    31.6,
+    38.8
+   ],
+   "supply_global_gw": [
+    35.8,
+    40.8,
+    46.5
+   ],
+   "supply_us_gw": [
+    15.3,
+    17.4,
+    19.9
+   ],
+   "supply_by_maker_gw_p50": {
+    "Cummins": [
+     9.1,
+     5.0
+    ],
+    "Caterpillar": [
+     6.8,
+     4.1
+    ],
+    "Rolls-Royce mtu": [
+     6.2,
+     2.8
+    ],
+    "Generac": [
+     3.2,
+     2.9
+    ],
+    "Rehlko": [
+     2.8,
+     1.4
+    ],
+    "Chinese makers (Weichai/Baudouin, Yuchai and others)": [
+     9.1,
+     0.3
+    ],
+    "Others (Mitsubishi Heavy, Doosan, HiMoinsa, Volvo, Atlas Copco, rental fleets)": [
+     3.3,
+     0.8
+    ]
+   },
+   "ratio_us": {
+    "base": [
+     0.86,
+     1.28,
+     1.92
+    ],
+    "grid_rules": [
+     0.76,
+     1.02,
+     1.39
+    ],
+    "full_backup": [
+     0.46,
+     0.63,
+     0.87
+    ]
+   },
+   "p_short_us": {
+    "base": 0.214,
+    "grid_rules": 0.469,
+    "full_backup": 0.963
+   },
+   "ratio_global_base": [
+    1.01,
+    1.29,
+    1.65
+   ],
+   "p_short_global_base": 0.088,
+   "ai_grid_gw_waiting_for_sets": {
+    "base": {
+     "p50": 0.0,
+     "p90": 4.9,
+     "mean": 1.2
+    },
+    "grid_rules": {
+     "p50": 0.0,
+     "p90": 8.8,
+     "mean": 2.6
+    },
+    "full_backup": {
+     "p50": 9.2,
+     "p90": 17.1,
+     "mean": 9.6
+    }
+   }
+  },
+  "2028": {
+   "need_us_gw": {
+    "base": [
+     11.3,
+     16.9,
+     25.1
+    ],
+    "grid_rules": [
+     15.7,
+     21.3,
+     28.3
+    ],
+    "full_backup": [
+     25.2,
+     34.5,
+     46.1
+    ]
+   },
+   "need_us_parts_p50": {
+    "ai_grid": 10.6,
+    "non_ai_grid": 1.6,
+    "on_site": 2.1,
+    "replacement": 2.0
+   },
+   "need_outside_us_gw": [
+    16.4,
+    21.3,
+    26.8
+   ],
+   "need_global_gw_base": [
+    30.8,
+    38.6,
+    48.1
+   ],
+   "supply_global_gw": [
+    42.8,
+    49.1,
+    56.2
+   ],
+   "supply_us_gw": [
+    18.9,
+    21.8,
+    25.0
+   ],
+   "supply_by_maker_gw_p50": {
+    "Cummins": [
+     10.3,
+     5.6
+    ],
+    "Caterpillar": [
+     7.9,
+     4.7
+    ],
+    "Rolls-Royce mtu": [
+     7.4,
+     3.3
+    ],
+    "Generac": [
+     5.5,
+     5.0
+    ],
+    "Rehlko": [
+     3.2,
+     1.6
+    ],
+    "Chinese makers (Weichai/Baudouin, Yuchai and others)": [
+     10.6,
+     0.4
+    ],
+    "Others (Mitsubishi Heavy, Doosan, HiMoinsa, Volvo, Atlas Copco, rental fleets)": [
+     3.7,
+     0.9
+    ]
+   },
+   "ratio_us": {
+    "base": [
+     0.85,
+     1.29,
+     1.97
+    ],
+    "grid_rules": [
+     0.75,
+     1.02,
+     1.43
+    ],
+    "full_backup": [
+     0.46,
+     0.63,
+     0.89
+    ]
+   },
+   "p_short_us": {
+    "base": 0.219,
+    "grid_rules": 0.467,
+    "full_backup": 0.951
+   },
+   "ratio_global_base": [
+    0.98,
+    1.27,
+    1.65
+   ],
+   "p_short_global_base": 0.117,
+   "ai_grid_gw_waiting_for_sets": {
+    "base": {
+     "p50": 0.0,
+     "p90": 6.6,
+     "mean": 1.6
+    },
+    "grid_rules": {
+     "p50": 0.0,
+     "p90": 11.5,
+     "mean": 3.4
+    },
+    "full_backup": {
+     "p50": 11.4,
+     "p90": 21.8,
+     "mean": 11.9
+    }
+   }
+  },
+  "2029": {
+   "need_us_gw": {
+    "base": [
+     12.1,
+     18.2,
+     27.4
+    ],
+    "grid_rules": [
+     16.8,
+     23.2,
+     31.0
+    ],
+    "full_backup": [
+     26.8,
+     37.6,
+     50.9
+    ]
+   },
+   "need_us_parts_p50": {
+    "ai_grid": 11.6,
+    "non_ai_grid": 1.8,
+    "on_site": 2.4,
+    "replacement": 2.0
+   },
+   "need_outside_us_gw": [
+    17.3,
+    23.3,
+    30.7
+   ],
+   "need_global_gw_base": [
+    33.0,
+    42.1,
+    53.5
+   ],
+   "supply_global_gw": [
+    47.2,
+    54.5,
+    62.8
+   ],
+   "supply_us_gw": [
+    20.8,
+    24.2,
+    28.0
+   ],
+   "supply_by_maker_gw_p50": {
+    "Cummins": [
+     11.3,
+     6.2
+    ],
+    "Caterpillar": [
+     8.9,
+     5.3
+    ],
+    "Rolls-Royce mtu": [
+     8.2,
+     3.7
+    ],
+    "Generac": [
+     6.1,
+     5.5
+    ],
+    "Rehlko": [
+     3.6,
+     1.8
+    ],
+    "Chinese makers (Weichai/Baudouin, Yuchai and others)": [
+     11.7,
+     0.4
+    ],
+    "Others (Mitsubishi Heavy, Doosan, HiMoinsa, Volvo, Atlas Copco, rental fleets)": [
+     4.0,
+     1.0
+    ]
+   },
+   "ratio_us": {
+    "base": [
+     0.86,
+     1.33,
+     2.05
+    ],
+    "grid_rules": [
+     0.75,
+     1.05,
+     1.49
+    ],
+    "full_backup": [
+     0.46,
+     0.64,
+     0.93
+    ]
+   },
+   "p_short_us": {
+    "base": 0.203,
+    "grid_rules": 0.434,
+    "full_backup": 0.934
+   },
+   "ratio_global_base": [
+    0.98,
+    1.29,
+    1.71
+   ],
+   "p_short_global_base": 0.119,
+   "ai_grid_gw_waiting_for_sets": {
+    "base": {
+     "p50": 0.0,
+     "p90": 6.6,
+     "mean": 1.6
+    },
+    "grid_rules": {
+     "p50": 0.0,
+     "p90": 12.2,
+     "mean": 3.5
+    },
+    "full_backup": {
+     "p50": 12.0,
+     "p90": 23.9,
+     "mean": 12.7
+    }
+   }
+  },
+  "2030": {
+   "need_us_gw": {
+    "base": [
+     12.7,
+     19.6,
+     29.9
+    ],
+    "grid_rules": [
+     17.6,
+     25.0,
+     34.2
+    ],
+    "full_backup": [
+     28.3,
+     40.9,
+     56.5
+    ]
+   },
+   "need_us_parts_p50": {
+    "ai_grid": 12.7,
+    "non_ai_grid": 1.9,
+    "on_site": 2.4,
+    "replacement": 2.0
+   },
+   "need_outside_us_gw": [
+    18.1,
+    25.3,
+    34.9
+   ],
+   "need_global_gw_base": [
+    35.0,
+    45.8,
+    59.3
+   ],
+   "supply_global_gw": [
+    52.1,
+    60.5,
+    70.3
+   ],
+   "supply_us_gw": [
+    22.9,
+    26.9,
+    31.5
+   ],
+   "supply_by_maker_gw_p50": {
+    "Cummins": [
+     12.5,
+     6.8
+    ],
+    "Caterpillar": [
+     10.1,
+     6.0
+    ],
+    "Rolls-Royce mtu": [
+     9.0,
+     4.1
+    ],
+    "Generac": [
+     6.7,
+     6.0
+    ],
+    "Rehlko": [
+     4.1,
+     2.0
+    ],
+    "Chinese makers (Weichai/Baudouin, Yuchai and others)": [
+     13.0,
+     0.5
+    ],
+    "Others (Mitsubishi Heavy, Doosan, HiMoinsa, Volvo, Atlas Copco, rental fleets)": [
+     4.3,
+     1.0
+    ]
+   },
+   "ratio_us": {
+    "base": [
+     0.87,
+     1.37,
+     2.18
+    ],
+    "grid_rules": [
+     0.76,
+     1.08,
+     1.58
+    ],
+    "full_backup": [
+     0.46,
+     0.66,
+     0.98
+    ]
+   },
+   "p_short_us": {
+    "base": 0.187,
+    "grid_rules": 0.398,
+    "full_backup": 0.908
+   },
+   "ratio_global_base": [
+    0.98,
+    1.32,
+    1.8
+   ],
+   "p_short_global_base": 0.115,
+   "ai_grid_gw_waiting_for_sets": {
+    "base": {
+     "p50": 0.0,
+     "p90": 6.5,
+     "mean": 1.7
+    },
+    "grid_rules": {
+     "p50": 0.0,
+     "p90": 13.1,
+     "mean": 3.6
+    },
+    "full_backup": {
+     "p50": 12.5,
+     "p90": 26.6,
+     "mean": 13.5
+    }
+   }
+  }
+ },
+ "cover_at_which_us_supply_meets_need": {
+  "2026": [
+   0.54,
+   0.81,
+   1.18
+  ],
+  "2027": [
+   0.43,
+   0.65,
+   0.98
+  ],
+  "2028": [
+   0.42,
+   0.65,
+   1.01
+  ],
+  "2029": [
+   0.43,
+   0.67,
+   1.07
+  ],
+  "2030": [
+   0.44,
+   0.7,
+   1.15
+  ]
+ },
+ "us_need_2026_2030_gw": {
+  "base": [
+   54.0,
+   78.0,
+   112.0
+  ],
+  "full_backup": [
+   123.0,
+   159.0,
+   201.0
+  ],
+  "installed_us_dc_diesel_2024_gw": 55
+ },
+ "label_note": "Need and supply are [E] built on [F, secondary] maker statements; see _sources in the inputs."
+}

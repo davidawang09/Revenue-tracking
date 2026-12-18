@@ -59,6 +59,8 @@ _DS_MISO = _DS["totals"]["by_region_b"]["MISO"] / _DSA["total_b"]
 _BT = J("sites/out/ontime_backtest.json")     # back-test of the on-time base rates with named projects (sites/ontime_backtest.py; WORKPLAN row 39)
 _MX = J("recon/out/mix_check.json")           # 2027 grid / hybrid / on-site split against Rystad and PJM's preview (recon/mix_check.py; WP30)
 CHN = J("chain/out/chain.json")               # the chip chain, wafers to tokens, 2025-2030 (chain/build_chain.py; WP31)
+SB = J("supply/standby/out/standby_balance.json")  # standby generators made against needed, 2026-2030 (WP32)
+GS = J("supply/gas/out/gas_balance.json")          # gas burned for US AI power against EIA and outside views (WP32)
 assert "backtest" in _BRC, "run sites/ontime_backtest.py, then sites/arrival_rates.py and sites/site_ledger.py, before this report"
 _BTG = _BT["by_grade"]
 _BT23 = (_BTG["2o"]["on_time"] + _BTG["3"]["on_time"], _BTG["2o"]["n"] + _BTG["3"]["n"])   # grades 2 on-site and 3: phases on time, phases
@@ -1485,7 +1487,8 @@ def sec_gap():
 
 
 LINK_ROWS = [("Power side", [("power", "Usable power for AI"), ("transformers", "HV transformers and switchgear"),
-                             ("labor", "Electricians")]),
+                             ("labor", "Electricians"), ("standby", "Standby generators (US)"),
+                             ("gas", "Gas for AI power (EIA output growth over AI burn)")]),
              ("Chip side", [("money", "Money (what buyers can pay for)"), ("logic", "N3/N2 logic wafers"),
                             ("substrates", "ABF substrates and T-glass"), ("cooling", "Liquid cooling"),
                             ("plans", "Vendor build plans"), ("racks", "Rack assembly"), ("hbm", "HBM"),
@@ -1588,6 +1591,24 @@ def chain_block():
 <p class="note">Source: <code>chain/build_chain.py</code> on the model outputs and <code>chain/inputs/chain_inputs.json</code>; 2025 is a reference year. Full tables: <code>chain/out/chain_table.md</code>; in the doc, the main tab{RSQ}s section {LDQ}Chip chain, 2025{NDASH}2030{RDQ}.</p>"""
 
 
+def wp32_block():
+    """Two more power links as side checks: standby generators and gas (WP32)."""
+    b27, b26 = SB["by_year"]["2027"], SB["by_year"]["2026"]
+    g, ck, st = GS["by_year"], GS["checks"], GS["steo_2026_12"]
+    jt = GS["jupiter_slip_test"]["2027"]
+    be = EV27["breakeven"]["power_switched_on_gw"]
+    return f"""
+<h3>Two more power links: standby generators and gas</h3>
+<p>Neither caps 2027 at today{RSQ}s designs, but each has a tail that could {lb('E')}: a rule on backup for standby sets, and pipelines in the Southwest for gas. Both are side checks: they read the model and change no output.</p>
+<ul>
+<li><b>Standby generators.</b> US makers ship {hu(b27['supply_us_gw'][1], 1)} GW of sets in 2027 against {hu(b27['need_us_gw']['base'][1], 1)} GW of need ({hu(b27['ratio_us']['base'][1], 2)}{TIMES}; short in {pc(b27['p_short_us']['base'])} of runs). The AI build rests on low backup cover: about 0.35 MW of sets per MW on AI halls on the grid, against 1.15 on other halls. Sets run short above a cover of {hu(SB['cover_at_which_us_supply_meets_need']['2027'][1], 2)}: under grid rules (0.5{NDASH}0.8) in {pc(b27['p_short_us']['grid_rules'])} of 2027 runs, and at one-to-one cover in {pc(b27['p_short_us']['full_backup'])}, with about {hu(b27['ai_grid_gw_waiting_for_sets']['full_backup']['p50'], 1)} GW of 2027 AI grid power waiting for sets {lb('E')}. Cummins, Caterpillar, mtu and Generac earn the rent if cover goes up {lb('I')}.</li>
+<li><b>Gas.</b> AI halls burn {hu(g['2027']['gas_total_bcfd'][1], 1)} Bcf/d more in 2027 than in 2025, and {hu(g['2030']['gas_total_bcfd'][1], 1)} Bcf/d more by 2030 {lb('E')}. The 2027 growth ({hu(ck['ai_gas_growth_2027_bcfd'][1], 1)} Bcf/d) is {pc(ck['share_of_eia_2027_dry_production_growth'][1])} of EIA{RSQ}s growth in dry output, and EIA sees Henry Hub at ${hu(st['henry_hub_spot']['2027'], 2)} in 2027: not a national limit {lb('F')} {lb('E')}. New Mexico and Arizona are short of pipeline capacity until Q4 2029 {lb('Fs')}.</li>
+<li><b>What EIA does not carry.</b> EIA{RSQ}s December 2026 outlook grows 2027 electricity sales by {hu(st['electricity_sales_growth_twh']['2027'], 1)} TWh and keeps gas burn for power flat, against {hu(ck['grid_ai_energy_growth_2027_twh'][1])} TWh of grid energy for our AI halls alone. Either EIA is low or our grid path is high; EIA{RSQ}s monthly sales for 2027 will tell {lb('I')}.</li>
+<li><b>Bear case.</b> Project Jupiter (New Mexico) slips to 2029 for lack of gas: 2027 power falls {hu(jt['load_lost_gw'][0], 1)}{NDASH}{hu(jt['load_lost_gw'][1], 1)} GW, to {hu(jt['total_on_after_gw'][0], 1)}{NDASH}{hu(jt['total_on_after_gw'][1], 1)} GW, still above the break-even of {hu(be, 1)} GW {lb('I')}.</li>
+</ul>
+<p class="note">Source: <code>supply/standby/build_standby.py</code> and <code>supply/gas/build_gas.py</code> (40,000 draws each) on maker disclosures, EIA{RSQ}s Short-Term Energy Outlook of December 2026 and the model outputs. In the doc: the supply tab{RSQ}s section {LDQ}Standby generators and gas for AI power (WP32){RDQ}.</p>"""
+
+
 def sec_links():
     led = {(r["link_id"], r["year"]): r for r in LEDGER}
     rows = []
@@ -1629,6 +1650,7 @@ def sec_links():
 <li><b>2028.</b> Money is at {hu(l28['money'], 2)}×. Every physical link has room: cooling {hu(l28['cooling'], 2)}×, logic {hu(l28['logic'], 2)}×, power {hu(l28['power'], 2)}×.</li>
 <li><b>2029{NDASH}2030.</b> Power stays at {hu(p29['headroom_ratio_p50'], 2)}× and {hu(p30['headroom_ratio_p50'], 2)}× of the chips that money can buy. Power is short in {pc(p30['p_supply_below_demand'])} of 2030 runs.</li>
 </ul>
+{wp32_block()}
 </section>"""
 
 

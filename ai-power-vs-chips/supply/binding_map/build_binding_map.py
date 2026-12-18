@@ -28,6 +28,8 @@ TX = load("supply/transformers/out/transformers_balance.json")
 LB = load("supply/labor/out/labor_balance.json")
 TB = load("supply/turbines/out/turbines_balance.json")
 MO = load("supply/money/out/money_balance.json")
+SB = load("supply/standby/out/standby_balance.json")
+GS = load("supply/gas/out/gas_balance.json")
 
 YRS = ("2026", "2027", "2028")
 base = {str(r["year"]): r for r in GR["base"]}
@@ -152,6 +154,21 @@ for y in YRS:
               "p_binds": LB["balance"]["p_bind"].get(y)}
 chain.append(link("labor", "power", "Electricians", "Contractors (Quanta, MYR, EMCOR, Rosendin)", "US facility GW of power-on",
                   lab, "WS9: max share of construction electricians / data-center need; side check (labor_binds case)"))
+# WP32 (2026-12-18): two side checks, not in the gap model
+sby = SB["by_year"]
+chain.append(link("standby", "power", "Standby generators (US)", "Cummins, Caterpillar, Rolls-Royce mtu, Generac, Rehlko", "US GW of standby sets",
+                  {y: {"ceiling_p10_p50_p90": sby[y]["supply_us_gw"], "flow_p50": sby[y]["need_us_gw"]["base"][1],
+                       "ratio_p10_p50_p90": sby[y]["ratio_us"]["base"], "p_below_flow": sby[y]["p_short_us"]["base"],
+                       "grid_rules": {"ratio_p10_p50_p90": sby[y]["ratio_us"]["grid_rules"], "p_short": sby[y]["p_short_us"]["grid_rules"]},
+                       "one_to_one": {"ratio_p10_p50_p90": sby[y]["ratio_us"]["full_backup"], "p_short": sby[y]["p_short_us"]["full_backup"]}} for y in YRS},
+                  "WP32: US output of standby sets / sets needed at today's cover (about 0.35 MW of sets per MW of AI grid load; traditional halls 1.15); side check, not in the gap model; grid-rule and one-to-one cover held as cases"))
+gh = GS["checks"]["eia_dry_growth_over_ai_gas_growth"]
+chain.append(link("gas", "power", "Gas for AI power (US)", "Producers and pipelines (EQT, Expand, Energy Transfer, Kinder Morgan, Williams)", "Bcf/d of growth",
+                  {y: {"ceiling_p10_p50_p90": [GS["steo_2026_12"]["dry_production_growth_bcfd"][y]] * 3,
+                       "flow_p50": (GS["by_year"][y]["gas_total_bcfd"] if y == "2026" else GS["checks"]["ai_gas_growth_2027_bcfd"])[1],
+                       "flow_p10_p50_p90": (GS["by_year"][y]["gas_total_bcfd"] if y == "2026" else GS["checks"]["ai_gas_growth_2027_bcfd"]),
+                       "ratio_p10_p50_p90": gh[y]} for y in YRS if y in gh},
+                  "WP32: EIA's growth in US dry gas output (December 2026 outlook; none for 2028) / growth in gas burned for AI halls; side check; national supply is ample, the risk is regional (Southwest short until Q4 2029)"))
 
 # ---------------- results ----------------
 us_chips = {y: base[y]["chip_us"] for y in YRS}
@@ -189,7 +206,8 @@ out = {
                 "supply/optics/out/optics_balance.json", "supply/racks/out/racks_balance.json",
                 "supply/hbm/out/hbm_balance.json", "supply/accelerators/out/plan_2027.json",
                 "supply/transformers/out/transformers_balance.json", "supply/labor/out/labor_balance.json",
-                "supply/turbines/out/turbines_balance.json", "supply/money/out/money_balance.json"],
+                "supply/turbines/out/turbines_balance.json", "supply/money/out/money_balance.json",
+                "supply/standby/out/standby_balance.json", "supply/gas/out/gas_balance.json"],
     "chain": chain, "result": result, "who_binds": who, "top_binding_link": top,
 }
 os.makedirs(out_dir, exist_ok=True)

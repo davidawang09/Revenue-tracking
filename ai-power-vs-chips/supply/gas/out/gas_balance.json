@@ -1,0 +1,501 @@
+{
+ "_about": "WP32 (2026-12-18): natural gas for US AI data-center power, 2026-2030, Bcf a day burned in the year (average), incremental to 2025. On-site: the gap model's on-site share of the AI halls energized since 2026 x load factor x the class mix of the on-site model x heat rates; grid: the rest x the gas share of new energy x grid heat rate x losses. Against EIA's December 2026 outlook and four outside 2030 views; regions from the named on-site projects. Triples are [P10, P50, P90]. Changes no model output. See supply/gas/build_gas.py.",
+ "basis": {
+  "seed": 2026121833,
+  "draws": 40000,
+  "inputs": "supply/gas/inputs/gas_inputs.json",
+  "gap_model": "model/results/gap_results_v4.json (v4.11)",
+  "on_site_mix": "supply/turbines/out/turbines_balance.json (supply lens by class; heavy-duty plants)"
+ },
+ "by_year": {
+  "2026": {
+   "ai_load_gw_avg": [
+    4.1,
+    5.5,
+    7.2
+   ],
+   "on_site_share_of_ai_load": [
+    0.12,
+    0.18,
+    0.27
+   ],
+   "on_site_heat_rate": [
+    9.25,
+    9.5,
+    9.76
+   ],
+   "on_site_mix_p50": {
+    "fuel_cells": 0.1,
+    "hs_recips": 0.35,
+    "ms_recips": 0.14,
+    "aeros": 0.24,
+    "igts": 0.14,
+    "heavy_duty": 0.02
+   },
+   "gas_on_site_bcfd": [
+    0.13,
+    0.22,
+    0.35
+   ],
+   "gas_grid_bcfd": [
+    0.3,
+    0.44,
+    0.62
+   ],
+   "gas_total_bcfd": [
+    0.48,
+    0.67,
+    0.91
+   ],
+   "grid_ai_load_gw_avg": [
+    3.3,
+    4.4,
+    5.9
+   ]
+  },
+  "2027": {
+   "ai_load_gw_avg": [
+    16.6,
+    21.2,
+    25.8
+   ],
+   "on_site_share_of_ai_load": [
+    0.15,
+    0.24,
+    0.35
+   ],
+   "on_site_heat_rate": [
+    9.13,
+    9.37,
+    9.62
+   ],
+   "on_site_mix_p50": {
+    "fuel_cells": 0.1,
+    "hs_recips": 0.31,
+    "ms_recips": 0.17,
+    "aeros": 0.24,
+    "igts": 0.12,
+    "heavy_duty": 0.06
+   },
+   "gas_on_site_bcfd": [
+    0.65,
+    1.08,
+    1.7
+   ],
+   "gas_grid_bcfd": [
+    1.1,
+    1.56,
+    2.13
+   ],
+   "gas_total_bcfd": [
+    2.02,
+    2.71,
+    3.47
+   ],
+   "grid_ai_load_gw_avg": [
+    11.9,
+    15.9,
+    20.1
+   ],
+   "grid_ai_energy_growth_twh": [
+    74.0,
+    100.0,
+    127.0
+   ]
+  },
+  "2028": {
+   "ai_load_gw_avg": [
+    34.5,
+    41.9,
+    49.6
+   ],
+   "on_site_share_of_ai_load": [
+    0.18,
+    0.29,
+    0.44
+   ],
+   "on_site_heat_rate": [
+    8.96,
+    9.19,
+    9.44
+   ],
+   "on_site_mix_p50": {
+    "fuel_cells": 0.1,
+    "hs_recips": 0.27,
+    "ms_recips": 0.16,
+    "aeros": 0.23,
+    "igts": 0.11,
+    "heavy_duty": 0.13
+   },
+   "gas_on_site_bcfd": [
+    1.54,
+    2.57,
+    4.03
+   ],
+   "gas_grid_bcfd": [
+    2.0,
+    2.87,
+    3.92
+   ],
+   "gas_total_bcfd": [
+    4.32,
+    5.57,
+    6.99
+   ],
+   "grid_ai_load_gw_avg": [
+    21.8,
+    29.2,
+    37.0
+   ],
+   "grid_ai_energy_growth_twh": [
+    80.0,
+    117.0,
+    154.0
+   ]
+  },
+  "2029": {
+   "ai_load_gw_avg": [
+    52.4,
+    63.2,
+    75.2
+   ],
+   "on_site_share_of_ai_load": [
+    0.21,
+    0.32,
+    0.47
+   ],
+   "on_site_heat_rate": [
+    9.03,
+    9.26,
+    9.52
+   ],
+   "on_site_mix_p50": {
+    "fuel_cells": 0.11,
+    "hs_recips": 0.28,
+    "ms_recips": 0.17,
+    "aeros": 0.24,
+    "igts": 0.11,
+    "heavy_duty": 0.09
+   },
+   "gas_on_site_bcfd": [
+    2.69,
+    4.33,
+    6.64
+   ],
+   "gas_grid_bcfd": [
+    2.87,
+    4.15,
+    5.7
+   ],
+   "gas_total_bcfd": [
+    6.78,
+    8.66,
+    10.87
+   ],
+   "grid_ai_load_gw_avg": [
+    31.2,
+    42.3,
+    54.0
+   ],
+   "grid_ai_energy_growth_twh": [
+    75.0,
+    114.0,
+    156.0
+   ]
+  },
+  "2030": {
+   "ai_load_gw_avg": [
+    68.8,
+    84.9,
+    103.4
+   ],
+   "on_site_share_of_ai_load": [
+    0.22,
+    0.33,
+    0.48
+   ],
+   "on_site_heat_rate": [
+    9.08,
+    9.31,
+    9.56
+   ],
+   "on_site_mix_p50": {
+    "fuel_cells": 0.12,
+    "hs_recips": 0.28,
+    "ms_recips": 0.17,
+    "aeros": 0.25,
+    "igts": 0.11,
+    "heavy_duty": 0.07
+   },
+   "gas_on_site_bcfd": [
+    3.86,
+    6.06,
+    9.19
+   ],
+   "gas_grid_bcfd": [
+    3.76,
+    5.47,
+    7.62
+   ],
+   "gas_total_bcfd": [
+    9.08,
+    11.77,
+    15.0
+   ],
+   "grid_ai_load_gw_avg": [
+    40.7,
+    55.7,
+    72.4
+   ],
+   "grid_ai_energy_growth_twh": [
+    73.0,
+    118.0,
+    173.0
+   ]
+  }
+ },
+ "steo_2026_12": {
+  "dry_production_growth_bcfd": {
+   "2026": 4.8,
+   "2027": 5.5
+  },
+  "lng_export_growth_bcfd": {
+   "2026": 2.6,
+   "2027": 1.5
+  },
+  "electric_power_bcfd": {
+   "2025": 35.8,
+   "2026": 37.5,
+   "2027": 37.5
+  },
+  "electricity_sales_growth_twh": {
+   "2026": 96.7,
+   "2027": 53.7
+  },
+  "commercial_sales_growth_twh": {
+   "2026": 58.5,
+   "2027": 36.2
+  },
+  "henry_hub_spot": {
+   "2025": 3.66,
+   "2026": 3.55,
+   "2027": 3.02,
+   "unit": "dollars per thousand cubic feet, as EIA's table 5b heads it"
+  }
+ },
+ "checks": {
+  "ai_gas_growth_2027_bcfd": [
+   1.52,
+   2.03,
+   2.59
+  ],
+  "share_of_eia_2027_dry_production_growth": [
+   0.28,
+   0.37,
+   0.47
+  ],
+  "ai_gas_2027_vs_eia_power_burn_2027": [
+   0.05,
+   0.07,
+   0.09
+  ],
+  "grid_ai_energy_growth_2027_twh": [
+   74.0,
+   100.0,
+   127.0
+  ],
+  "eia_sales_growth_2027_twh": 53.7,
+  "eia_commercial_growth_2027_twh": 36.2,
+  "eia_dry_growth_over_ai_gas_growth": {
+   "2026": [
+    5.29,
+    7.17,
+    10.0
+   ],
+   "2027": [
+    2.13,
+    2.71,
+    3.61
+   ]
+  },
+  "ours_2030_bcfd": [
+   9.08,
+   11.77,
+   15.0
+  ],
+  "outside_2030": [
+   {
+    "who": "Goldman Sachs",
+    "value": 3.3,
+    "range": [
+     3.3,
+     5.5
+    ],
+    "ours_over_theirs": [
+     2.75,
+     3.57,
+     4.55
+    ],
+    "p_ours_above_their_high": 1.0
+   },
+   {
+    "who": "S&P Global Ratings",
+    "value": 4.5,
+    "range": [
+     3.0,
+     6.0
+    ],
+    "ours_over_theirs": [
+     2.02,
+     2.62,
+     3.33
+    ],
+    "p_ours_above_their_high": 0.999
+   },
+   {
+    "who": "PwC",
+    "value": 5.8,
+    "range": [
+     5.2,
+     8.0
+    ],
+    "ours_over_theirs": [
+     1.57,
+     2.03,
+     2.59
+    ],
+    "p_ours_above_their_high": 0.97
+   },
+   {
+    "who": "RBC Capital Markets",
+    "value": 6.1,
+    "range": [
+     6.0,
+     7.0
+    ],
+    "ours_over_theirs": [
+     1.49,
+     1.93,
+     2.46
+    ],
+    "p_ours_above_their_high": 0.994
+   }
+  ],
+  "outside_2030_median_bcfd": 5.15,
+  "ours_over_outside_median_2030": [
+   1.76,
+   2.29,
+   2.91
+  ]
+ },
+ "regions_named_on_site": {
+  "Texas": {
+   "gw_energized_p50": {
+    "2027": 4.0,
+    "2028": 5.47
+   },
+   "gas_at_full_output_bcfd": {
+    "2027": 0.8,
+    "2028": 1.02
+   },
+   "supply": "Ample: Permian output 27.6 -> 33.2 Bcf/d 2025-2027 (EIA); Waha negative on 118 of the first 131 days of 2026; 29.7 of the 44.9 Bcf/d of 2026-2027 pipeline additions start in Texas; Energy Transfer serves a Texas behind-the-meter site at 380,000 MMBtu/d",
+   "status": "ample"
+  },
+  "Southwest (NM, AZ)": {
+   "gw_energized_p50": {
+    "2027": 0.8,
+    "2028": 1.4
+   },
+   "gas_at_full_output_bcfd": {
+    "2027": 0.13,
+    "2028": 0.23
+   },
+   "supply": "Short until late 2029: Arizona's interstate pipelines are fully subscribed; the Transwestern / Desert Southwest expansion (1.5, upsized to up to 2.3 Bcf/d) is due in Q4 2029; Project Jupiter moved to 2029 for lack of pipeline capacity",
+   "status": "short to 2029"
+  },
+  "Appalachia (PA, WV, OH)": {
+   "gw_energized_p50": {
+    "2027": 0.95,
+    "2028": 2.9
+   },
+   "gas_at_full_output_bcfd": {
+    "2027": 0.21,
+    "2028": 0.54
+   },
+   "supply": "Ample at the wellhead: Appalachian output 37.9 Bcf/d in 2027 (EIA), held back by takeaway, so local plants buy cheap gas; laterals needed",
+   "status": "ample"
+  },
+  "Southeast (MS, TN)": {
+   "gw_energized_p50": {
+    "2027": 1.19,
+    "2028": 1.8
+   },
+   "gas_at_full_output_bcfd": {
+    "2027": 0.26,
+    "2028": 0.37
+   },
+   "supply": "Served by interstate lines from the Gulf (Transco, Tennessee Gas, Texas Eastern); Transco adds 1.6 Bcf/d in 2027 (Virginia to Alabama); no shortage found",
+   "status": "no shortage found"
+  },
+  "Mountain (UT, WY)": {
+   "gw_energized_p50": {
+    "2027": 1.45,
+    "2028": 2.59
+   },
+   "gas_at_full_output_bcfd": {
+    "2027": 0.29,
+    "2028": 0.5
+   },
+   "supply": "Wyoming sites sit on local supply; Utah depends on Kern River and in-state lines; not checked",
+   "status": "not checked"
+  },
+  "Not located": {
+   "gw_energized_p50": {
+    "2027": 4.46,
+    "2028": 8.32
+   },
+   "gas_at_full_output_bcfd": {
+    "2027": 0.85,
+    "2028": 1.64
+   },
+   "supply": "Rows with no single site",
+   "status": "-"
+  }
+ },
+ "named_on_site_gw_p50": {
+  "2027": 12.85,
+  "2028": 22.48
+ },
+ "unmapped_projects": [],
+ "jupiter_slip_test": {
+  "project": "Oracle/OpenAI Project Jupiter NM (Bloom 2.45 GW)",
+  "basis": "P50 nameplate energized in the year (WS7 project list) / overbuild; total power on (P50) from the gap model v4.11; simple 2027 break-even 25.1 GW (recon: usable power that just meets the median chips)",
+  "fuel_cell_overbuild": 1.175,
+  "2027": {
+   "nameplate_gw_p50": 0.8,
+   "fleet_overbuild": 1.402,
+   "load_lost_gw": [
+    0.57,
+    0.68
+   ],
+   "total_on_gw_p50": 28.8,
+   "total_on_after_gw": [
+    28.1,
+    28.2
+   ]
+  },
+  "2028": {
+   "nameplate_gw_p50": 1.4,
+   "fleet_overbuild": 1.443,
+   "load_lost_gw": [
+    0.97,
+    1.19
+   ],
+   "total_on_gw_p50": 39.8,
+   "total_on_after_gw": [
+    38.6,
+    38.8
+   ]
+  }
+ }
+}

@@ -159,6 +159,23 @@
    "rent_note": "Optical modules and lasers: rent now about $7.0B a year (5.3-9.4); 2028 $5.0B, 2030 $2.8B by the rule; new-business pricing index 0.49 in 2028 (2026 = 1)"
   },
   {
+   "link_id": "gas",
+   "link": "Gas for AI power (US)",
+   "side": "power",
+   "who": "Producers and pipelines (EQT, Expand, Energy Transfer, Kinder Morgan, Williams)",
+   "year": 2026,
+   "unit": "Bcf/d of growth",
+   "supply_p10": 4.8,
+   "supply_p50": 4.8,
+   "supply_p90": 4.8,
+   "demand_p50": 0.67,
+   "headroom_ratio_p50": 7.17,
+   "p_supply_below_demand": null,
+   "p_sets_us_additions": null,
+   "status": "loose",
+   "source": "supply/binding_map/out/binding_map.json"
+  },
+  {
    "link_id": "grid",
    "link": "Grid connections (utility adds)",
    "side": "power",
@@ -229,6 +246,23 @@
    "status": "binds",
    "source": "model/results/gap_results_v4.json (base; P(short) on the 70/30 view)",
    "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+  },
+  {
+   "link_id": "standby",
+   "link": "Standby generators (US)",
+   "side": "power",
+   "who": "Cummins, Caterpillar, Rolls-Royce mtu, Generac, Rehlko",
+   "year": 2026,
+   "unit": "US GW of standby sets",
+   "supply_p10": 11.1,
+   "supply_p50": 12.7,
+   "supply_p90": 14.5,
+   "demand_p50": 8.9,
+   "headroom_ratio_p50": 1.44,
+   "p_supply_below_demand": 0.1,
+   "p_sets_us_additions": null,
+   "status": "loose",
+   "source": "supply/binding_map/out/binding_map.json"
   },
   {
    "link_id": "transformers",
@@ -449,6 +483,23 @@
    "rent_note": "Substrates, T-glass and laminates: rent now about $1.0B a year (0.5-1.8); 2028 $0.9B, 2030 $0.5B by the rule; new-business pricing index 0.70 in 2028 (2026 = 1)"
   },
   {
+   "link_id": "gas",
+   "link": "Gas for AI power (US)",
+   "side": "power",
+   "who": "Producers and pipelines (EQT, Expand, Energy Transfer, Kinder Morgan, Williams)",
+   "year": 2027,
+   "unit": "Bcf/d of growth",
+   "supply_p10": 5.5,
+   "supply_p50": 5.5,
+   "supply_p90": 5.5,
+   "demand_p50": 2.03,
+   "headroom_ratio_p50": 2.71,
+   "p_supply_below_demand": null,
+   "p_sets_us_additions": null,
+   "status": "loose",
+   "source": "supply/binding_map/out/binding_map.json"
+  },
+  {
    "link_id": "grid",
    "link": "Grid connections (utility adds)",
    "side": "power",
@@ -519,6 +570,23 @@
    "status": "binds",
    "source": "model/results/gap_results_v4.json (base; P(short) on the 70/30 view)",
    "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+  },
+  {
+   "link_id": "standby",
+   "link": "Standby generators (US)",
+   "side": "power",
+   "who": "Cummins, Caterpillar, Rolls-Royce mtu, Generac, Rehlko",
+   "year": 2027,
+   "unit": "US GW of standby sets",
+   "supply_p10": 15.3,
+   "supply_p50": 17.4,
+   "supply_p90": 19.9,
+   "demand_p50": 13.6,
+   "headroom_ratio_p50": 1.28,
+   "p_supply_below_demand": 0.214,
+   "p_sets_us_additions": null,
+   "status": "loose (short in 21% of runs)",
+   "source": "supply/binding_map/out/binding_map.json"
   },
   {
    "link_id": "transformers",
@@ -809,6 +877,23 @@
    "status": "loose",
    "source": "model/results/gap_results_v4.json (base; P(short) on the 70/30 view)",
    "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+  },
+  {
+   "link_id": "standby",
+   "link": "Standby generators (US)",
+   "side": "power",
+   "who": "Cummins, Caterpillar, Rolls-Royce mtu, Generac, Rehlko",
+   "year": 2028,
+   "unit": "US GW of standby sets",
+   "supply_p10": 18.9,
+   "supply_p50": 21.8,
+   "supply_p90": 25.0,
+   "demand_p50": 16.9,
+   "headroom_ratio_p50": 1.29,
+   "p_supply_below_demand": 0.219,
+   "p_sets_us_additions": null,
+   "status": "loose (short in 22% of runs)",
+   "source": "supply/binding_map/out/binding_map.json"
   },
   {
    "link_id": "transformers",

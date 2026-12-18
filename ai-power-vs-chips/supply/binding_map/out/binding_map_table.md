@@ -13,6 +13,8 @@
 | On-site plants (load served) | GE Vernova, Caterpillar, Bloom, Wartsila | 2.7 GW (2.0-3.6) | 8.5 GW (5.0-12.9) | 14.5 GW (8.3-22.2) |
 | HV transformers and switchgear | Hitachi Energy, Siemens Energy, GE Vernova, HD Hyundai | 3.12x (1.68-5.55) | 1.94x (1.02-3.48); P(binds) 10% | 1.66x (0.85-3.03); P(binds) 17% |
 | Electricians | Contractors (Quanta, MYR, EMCOR, Rosendin) | 2.61x (1.54-4.55) | 1.70x (1.02-2.93); P(binds) 12% | 1.44x (0.87-2.48); P(binds) 20% |
+| Standby generators (US) | Cummins, Caterpillar, Rolls-Royce mtu, Generac, Rehlko | 1.44x (1.00-2.04); P(short) 10% | 1.28x (0.86-1.92); P(short) 21% | 1.29x (0.85-1.97); P(short) 22% |
+| Gas for AI power (US) | Producers and pipelines (EQT, Expand, Energy Transfer, Kinder Morgan, Williams) | 7.17x (5.29-10.00) | 2.71x (2.13-3.61) | - |
 | Energized US AI GW (carry-over) | | 16.2 (12.4-20.9) | 30.0 (24.0-35.5) | 31.3 (24.4-39.3) |
 | Idle power at year end, GW | | 0.0 (0.0-0.0) | 0.0 (0.0-10.6) | 10.0 (0.0-33.4) |
 | Idle chips at year end, GW | | 6.1 (1.3-10.0) | 2.4 (0.0-13.4) | 0.0 (0.0-10.2) |

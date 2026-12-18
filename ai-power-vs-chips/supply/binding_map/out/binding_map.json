@@ -11,7 +11,9 @@
   "supply/transformers/out/transformers_balance.json",
   "supply/labor/out/labor_balance.json",
   "supply/turbines/out/turbines_balance.json",
-  "supply/money/out/money_balance.json"
+  "supply/money/out/money_balance.json",
+  "supply/standby/out/standby_balance.json",
+  "supply/gas/out/gas_balance.json"
  ],
  "chain": [
   {
@@ -493,9 +495,9 @@
       12.9
      ],
      "ws7_check_load_p10_p50_p90": [
-      5.86,
-      8.11,
-      10.76
+      5.79,
+      8.03,
+      10.67
      ]
     },
     "2028": {
@@ -505,9 +507,9 @@
       22.2
      ],
      "ws7_check_load_p10_p50_p90": [
-      10.34,
-      14.57,
-      19.46
+      10.39,
+      14.66,
+      19.56
      ]
     }
    }
@@ -624,6 +626,154 @@
      "power_on_gw_pool_can_carry_p50": 57.3,
      "flow_p50": 39.8,
      "p_binds": 0.196
+    }
+   }
+  },
+  {
+   "id": "standby",
+   "side": "power",
+   "name": "Standby generators (US)",
+   "who": "Cummins, Caterpillar, Rolls-Royce mtu, Generac, Rehlko",
+   "unit": "US GW of standby sets",
+   "label": "E",
+   "note": "WP32: US output of standby sets / sets needed at today's cover (about 0.35 MW of sets per MW of AI grid load; traditional halls 1.15); side check, not in the gap model; grid-rule and one-to-one cover held as cases",
+   "by_year": {
+    "2026": {
+     "ceiling_p10_p50_p90": [
+      11.1,
+      12.7,
+      14.5
+     ],
+     "flow_p50": 8.9,
+     "ratio_p10_p50_p90": [
+      1.0,
+      1.44,
+      2.04
+     ],
+     "p_below_flow": 0.1,
+     "grid_rules": {
+      "ratio_p10_p50_p90": [
+       0.89,
+       1.18,
+       1.54
+      ],
+      "p_short": 0.23
+     },
+     "one_to_one": {
+      "ratio_p10_p50_p90": [
+       0.57,
+       0.76,
+       1.01
+      ],
+      "p_short": 0.893
+     }
+    },
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      15.3,
+      17.4,
+      19.9
+     ],
+     "flow_p50": 13.6,
+     "ratio_p10_p50_p90": [
+      0.86,
+      1.28,
+      1.92
+     ],
+     "p_below_flow": 0.214,
+     "grid_rules": {
+      "ratio_p10_p50_p90": [
+       0.76,
+       1.02,
+       1.39
+      ],
+      "p_short": 0.469
+     },
+     "one_to_one": {
+      "ratio_p10_p50_p90": [
+       0.46,
+       0.63,
+       0.87
+      ],
+      "p_short": 0.963
+     }
+    },
+    "2028": {
+     "ceiling_p10_p50_p90": [
+      18.9,
+      21.8,
+      25.0
+     ],
+     "flow_p50": 16.9,
+     "ratio_p10_p50_p90": [
+      0.85,
+      1.29,
+      1.97
+     ],
+     "p_below_flow": 0.219,
+     "grid_rules": {
+      "ratio_p10_p50_p90": [
+       0.75,
+       1.02,
+       1.43
+      ],
+      "p_short": 0.467
+     },
+     "one_to_one": {
+      "ratio_p10_p50_p90": [
+       0.46,
+       0.63,
+       0.89
+      ],
+      "p_short": 0.951
+     }
+    }
+   }
+  },
+  {
+   "id": "gas",
+   "side": "power",
+   "name": "Gas for AI power (US)",
+   "who": "Producers and pipelines (EQT, Expand, Energy Transfer, Kinder Morgan, Williams)",
+   "unit": "Bcf/d of growth",
+   "label": "E",
+   "note": "WP32: EIA's growth in US dry gas output (December 2026 outlook; none for 2028) / growth in gas burned for AI halls; side check; national supply is ample, the risk is regional (Southwest short until Q4 2029)",
+   "by_year": {
+    "2026": {
+     "ceiling_p10_p50_p90": [
+      4.8,
+      4.8,
+      4.8
+     ],
+     "flow_p50": 0.67,
+     "flow_p10_p50_p90": [
+      0.48,
+      0.67,
+      0.91
+     ],
+     "ratio_p10_p50_p90": [
+      5.29,
+      7.17,
+      10.0
+     ]
+    },
+    "2027": {
+     "ceiling_p10_p50_p90": [
+      5.5,
+      5.5,
+      5.5
+     ],
+     "flow_p50": 2.03,
+     "flow_p10_p50_p90": [
+      1.52,
+      2.03,
+      2.59
+     ],
+     "ratio_p10_p50_p90": [
+      2.13,
+      2.71,
+      3.61
+     ]
     }
    }
   }

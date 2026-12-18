@@ -4319,6 +4319,134 @@ https://futurumgroup.com/insights/microsoft-q3-fy-2026-earnings-show-cloud-growt
 https://cryptobriefing.com/epoch-ai-inference-surpass-training-2030/ ;
 https://presenc.ai/research/inference-vs-training-compute-split-2026
 
+### Two more power-side bottlenecks: standby generators and gas (WP32; 2026-12-18)
+
+Result [I]: neither caps 2027 at today's designs, and the call holds. Standby
+sets cover the 2027 US need 1.28x (short in 21% of runs), because AI halls
+carry little backup (about 0.35 MW of sets per MW, against 1.15 on other
+halls). Above a cover of 0.65 sets run short: under grid rules (0.5-0.8) in 47%
+of 2027 runs, at one-to-one cover in 96%, with about 9.2 GW of 2027 AI grid
+power waiting for sets. Gas is ample nationally: AI halls add 2.0 Bcf/d of burn
+in 2027, 37% of EIA's growth in dry output. The gas risk is regional (New Mexico
+and Arizona are short of pipeline capacity until Q4 2029) and in EIA's outlook,
+which does not carry our AI ramp.
+
+The user asked (message 18) to add bottlenecks found while refining the work.
+These two were not counted: the gap model takes grid hookups and on-site plants
+as the power links, and neither needs standby sets or tests the gas behind them.
+
+| | 2026 | 2027 | 2028 | 2029 | 2030 |
+|---|---:|---:|---:|---:|---:|
+| US standby need, today's designs (GW of sets) | 8.9 | 13.6 | 16.9 | 18.2 | 19.6 |
+| US standby supply (GW of sets) | 12.7 | 17.4 | 21.8 | 24.2 | 26.9 |
+| Supply / need; P(short), today's designs | 1.44; 10% | 1.28; 21% | 1.29; 22% | 1.33; 20% | 1.37; 19% |
+| Supply / need; P(short), grid rules | 1.18; 23% | 1.02; 47% | 1.02; 47% | 1.05; 43% | 1.08; 40% |
+| Supply / need; P(short), one-to-one cover | 0.76; 89% | 0.63; 96% | 0.63; 95% | 0.64; 93% | 0.66; 91% |
+| Gas burned for AI halls since 2026 (Bcf/d) | 0.67 | 2.71 | 5.57 | 8.66 | 11.77 |
+| ... on-site plants | 0.22 | 1.08 | 2.57 | 4.33 | 6.06 |
+| ... grid power for AI halls | 0.44 | 1.56 | 2.87 | 4.15 | 5.47 |
+
+- Standby supply = each maker's data-center revenue / about $0.6B per GW of
+  sets, grown at its stated capacity plan, x its US share. Makers (world; US
+  GW, 2027 P50): Cummins 9.1; 5.0, Caterpillar 6.8; 4.1, Rolls-Royce mtu 6.2;
+  2.8, Generac 3.2; 2.9 (0.7 in 2026; its capacity triples by Q3 2027), Rehlko
+  2.8; 1.4, Chinese makers 9.1; 0.3, others 3.3; 0.8. US need 2026-2030 is 78
+  (54-112) GW at today's designs and 159 (123-201) GW at one-to-one cover,
+  against 55 GW of US data-center diesel installed by 2024 [F, secondary].
+- Gas: on-site = the gap model's on-site share of AI load x load factor 0.68 x
+  the heat rate of the WS7 class mix x a 5% part-load penalty; grid = the rest x
+  a 0.55 gas share of new grid energy x 7.3 MMBtu/MWh x 5% losses. EIA's
+  December 2026 outlook [F]: dry output +4.8 and +5.5 Bcf/d in 2026-2027, power
+  burn flat at 37.5 Bcf/d in 2027, electricity sales +53.7 TWh in 2027 against
+  +100 (74-127) TWh of grid energy for our AI halls alone, Henry Hub $3.02.
+- 2030: our 11.8 (9.1-15.0) Bcf/d is 2.3x the median of four outside views
+  (Goldman Sachs 3.3, S&P Global Ratings 4.5, PwC 5.8, RBC 6.1), the same gap as
+  our 2026-2030 power (77% above the outside median in the reconciliation).
+- Regions (named on-site projects, 2027 GW energized; Bcf/d at full output):
+  Texas 4.00; 0.80 (ample), Southwest 0.80; 0.13 (short to Q4 2029),
+  Appalachia 0.95; 0.21 (ample), Southeast 1.19; 0.26, Mountain 1.45; 0.29, not
+  located 4.46; 0.85.
+- Binding map: two new side-check links, "Standby generators (US)" (1.44x /
+  1.28x / 1.29x in 2026-2028) and "Gas for AI power (US)" (EIA output growth
+  over AI burn growth: 7.17x and 2.71x in 2026-2027; no EIA outlook for 2028).
+  The existing rows do not change. The run also refreshed the WS7 check load of
+  the on-site link to the current turbines balance (2027: 8.03 GW, was 8.11);
+  that value is not shown in the doc.
+
+Bear case [I]: Project Jupiter (New Mexico, 2.45 GW of Bloom fuel cells), the
+only named on-site project in a gas-short region, slips to 2029. The model
+carries 0.8 GW of its nameplate in 2027 and 1.4 GW in 2028; the slip takes
+0.57-0.68 GW of load out of 2027 and 0.97-1.19 GW out of 2028, so 2027 power
+goes from 28.8 to 28.1-28.2 GW, above the 25.1 GW break-even. The model input
+moves at the next refresh of the on-site project list (WORKPLAN rows 26 and
+29). A backup rule that pushes cover above 0.65 MW per MW would delay AI grid
+halls in the same way as a grid slip.
+
+Conviction: high that gas is not a national limit in 2027; medium that standby
+sets do not bind in 2027 (the cover is the swing input, and the evidence for
+it is one broker survey and one Microsoft design); low on the 2030 gas level,
+which moves with our power path.
+
+Doc: supply tab (section "Standby generators and gas for AI power (WP32)" with
+four tables; two rows in the binding-map links table; rev 676-677), main tab
+(two power-input rows, the signposts sub-section "Added on 2026-12-18" and the
+thirty-seventh change-log entry; rev 994), database tab (two asset rows, two
+known gaps and the update of 2026-12-18; rev 117). Summary report: a sub-section
+at the end of section 3 and two rows in its heat table.
+
+Files: `supply/standby/build_standby.py`, `supply/standby/inputs/standby_inputs.json`
+(hand-kept), `supply/standby/out/standby_balance.json` and `standby_table.md`;
+`supply/gas/build_gas.py`, `supply/gas/inputs/gas_inputs.json` (hand-kept),
+`supply/gas/out/gas_balance.json` and `gas_table.md` (all new);
+`supply/binding_map/build_binding_map.py` and its outputs (two links);
+`catalog/registry.json` (assets `standby_gensets_balance` and
+`gas_for_ai_power`), `catalog/out/` (44 assets in 216 files; ledger 58 rows),
+`docgen/gen_summary_report.py`, `report/`.
+
+How to run: `python3 -I supply/standby/build_standby.py` and
+`python3 -I supply/gas/build_gas.py` (no arguments; 40,000 draws each, under a
+second) after the gap model and `supply/turbines/build_turbines.py`; then the
+binding map, the catalog, rent, the catalog again, the audit and the summary
+report with its PDF. No gap-model run.
+
+Sources: EIA Short-Term Energy Outlook, December 2026 (downloaded) [F]:
+https://www.eia.gov/outlooks/steo/archives/dec26.pdf ; EIA Today in Energy [F]:
+https://www.eia.gov/todayinenergy/detail.php?id=67707 ; Utility Dive (pages
+read) [F]:
+https://www.utilitydive.com/news/arizona-utilities-aps-srp-transwestern-gas-pipeline-data-center/757040/ ;
+https://www.utilitydive.com/news/caterpillar-posts-highest-sales-quarter-ever-data-centers-q3-2026/873586/ .
+Search text [F, secondary]:
+https://quartr.com/events/cummins-inc-cmi-investor-day-2026_3ehQvIwY ;
+https://www.nasdaq.com/articles/boring-industrial-stock-helping-power-ai-data-centers ;
+https://quartr.com/events/cummins-inc-cmi-16th-annual-wells-fargo-industrials-materials-conference_3ehQvq9r ;
+https://www.streetinsider.com/dr/news.php?id=27294838 ;
+https://www.manufacturingdive.com/news/caterpillar-triple-power-generation-capacity-raises-2030-targets-q1-2026/819078/ ;
+https://thesynthesisai.substack.com/p/the-bypass ;
+https://mtu-solutions.com/eu/en/pressreleases/2026/Strong-results-and-record-investments-Rolls-Royce-Power-Systems-continues-on-growth-path.html ;
+https://qz.com/rolls-royce-earnings-defense-ai-data-centers-073026 ;
+https://www.rolls-royce.com/media/press-releases/2026/09-07-2026-rr-cuts-ribbon-on-new-usd-24m-expansion-in-mankato-minnesota.aspx ;
+https://www.zacks.com/stock/news/3036497/can-generac-s-data-center-push-unlock-a-multi-year-growth-cycle ;
+https://www.businesswire.com/news/home/20260601364088/en/Rehlko-Expands-Assembly-Capacity-in-Wisconsin-to-Meet-Accelerating-Data-Center-Power-Demand ;
+https://lasvegassun.com/news/2026/jun/17/rehlko-and-liebherr-partner-on-strategic-capacity-/ ;
+https://longbridge.com/en/news/299747624 ;
+https://www.chinadailyhk.com/article/631937 ;
+https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/ ;
+https://pv-magazine-usa.com/2026/07/15/data-center-power-shifts-favor-bess-solid-state-transformers/ ;
+https://www.latitudemedia.com/news/the-data-center-boom-is-a-diesel-generator-boom/ ;
+https://breatheproject.org/reports-studies/diesel-generators-at-data-centers-status-impacts-and-protective-practices/ ;
+https://capitol.texas.gov/tlodocs/89R/analysis/html/SB00006H.HTM ;
+https://www.aol.com/news/5-6b-texas-arizona-gas-204700495.html ;
+https://rbnenergy.com/daily-posts/blog/new-permian-takeaway-capacity-coming-online-gas-production-could-soar ;
+https://www.worldpipelines.com/special-reports/05082026/rbac-inc-can-new-pipeline-capacity-keep-up-with-permian-production/amp/ ;
+https://www.ogj.com/pipelines-transportation/pipelines/article/55378380/permian-gas-pipeline-debottlenecking-advancing-at-full-speed ;
+https://www.goldmansachs.com/pdfs/insights/pages/generational-growth-ai-data-centers-and-the-coming-us-power-surge/report.pdf ;
+https://spglobal.com/ratings/en/research/articles/241022-data-centers-more-gas-will-be-needed-to-feed-u-s-growth-13290987 ;
+https://www.pwc.com/us/en/industries/energy-utilities-resources/library/natural-gas-infrastructure-ai-data-centers.html ;
+https://www.rbccm.com/en/insights/2026/05/natural-gas-powers-the-data-center-boom ;
+https://cleanview.co/reports/behind-the-meter-data-centers .
+Project Jupiter's 2029 date: SemiAnalysis (2026-06-18), as already held in the
+site ledger.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -5061,6 +5189,12 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws). Reads the workstream outputs and the gap model and feeds nothing back |
 | `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 18 sources; 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks |
 | `chain/out/chain.json`, `chain/out/chain_table.md` | Output of the chain: the eight steps by year (P50, with P10-P90 for GW and tokens), the checks against WS2, WS3 and WS4b, and the tables of the main tab's section "Chip chain, 2025-2030" |
+| `supply/standby/build_standby.py` | Standby generators for US data centers, 2026-2030 (WP32): need (AI grid halls, AI on-site halls, other data centers, replacement) at today's designs, under grid rules and at one-to-one cover, against US supply by maker; P(short), the break-even cover and the AI grid power that waits for sets (40,000 draws). Reads the gap model and feeds nothing back |
+| `supply/standby/inputs/standby_inputs.json` | Hand-kept inputs of the standby check (2026-12-18): 13 sources; price per GW; seven makers with 2026 data-center revenue, growth and US share; cover by hall type and the two rule cases; US replacement need; the non-US loads (non-AI and China AI) for the world check |
+| `supply/standby/out/standby_balance.json`, `supply/standby/out/standby_table.md` | Output of the standby check: need, supply, ratio and P(short) by year and case, supply by maker, the break-even cover and the 2026-2030 totals; feeds the binding map's standby row |
+| `supply/gas/build_gas.py` | Gas for AI power, 2026-2030 (WP32): Bcf/d for on-site plants (by technology, from the turbines and bridge outputs) and for the gas share of grid energy, against EIA's December 2026 STEO, the outside 2030 views and six supply regions; the Jupiter slip test (40,000 draws). Reads the gap model, the turbines balance and the bridge balance and feeds nothing back |
+| `supply/gas/inputs/gas_inputs.json` | Hand-kept inputs of the gas check (2026-12-18): EIA STEO numbers, heat rates and load factors by technology, the gas share of marginal grid energy, outside 2030 views, the six regions with their pipeline status and the map of turbines projects to regions |
+| `supply/gas/out/gas_balance.json`, `supply/gas/out/gas_table.md` | Output of the gas check: Bcf/d by year (on-site, grid, total), the checks against EIA (share of dry-output growth, sales growth, power burn), the outside views, the regions and the Jupiter test; feeds the binding map's gas row |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
 | `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 and 2028 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
@@ -5309,7 +5443,12 @@ python3 -I supply/substrates/run_sensitivity.py
 python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json
 # Monthly trackers (workstream 10): reads the WS1, WS7, WS8 (M3), WS9 and government outputs above, so run it last
 python3 -I supply/trackers/build_trackers.py supply/trackers/inputs/trackers_inputs.json supply/trackers/out
-# Binding map (workstream 0): reads the chip model, the gap model and the WS1-WS9 outputs; run after them
+# Standby generators and gas for AI power (WP32; 40,000 draws each, under a second each). They read the gap results, the
+# turbines balance and the bridge balance, and the binding map reads their outputs: run them after those and before the
+# binding map. Neither changes a model output
+python3 -I supply/standby/build_standby.py
+python3 -I supply/gas/build_gas.py
+# Binding map (workstream 0): reads the chip model, the gap model and the WS1-WS9 and WP32 outputs; run after them
 python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out
 # Economic rent by link (workstream 23): reads the gap results, the money model, the credit and US-share outputs and
 # the bottleneck ledger; it does not feed the gap model. After a model change run the catalog first (it rebuilds the
