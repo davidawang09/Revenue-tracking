@@ -2489,6 +2489,85 @@ Facts found before the meeting [F, secondary]:
   2026-08-31 (about $260B at 2026-05-31), with start dates from FQ2 2027 to
   fiscal 2029.
 
+### Permits, utility documents and site regions for 2027 (WORKPLAN row 29 (c), (d), (e), (g); checked 2026-12-18)
+
+Result: no evidence grade moves. Documents with a 2027 date support 16.4 GW,
+57% of the 28.8 GW that the model switches on in 2027 (16.6 GW and 58%
+before; the smaller Frontier step of 2026-12-18 took 0.16 GW out of grade 1).
+The grades are: 1, site and date, 7.5 GW (26%); 2, firm contract and date,
+9.0 GW (31%); 3, document with no 2027 date, 8.2 GW (29%); 4, no document,
+4.1 GW (14%). The break-even for the 2027 call stays about 25.1 GW. One error
+was fixed: Amazon's New Carlisle campus is in PJM, not MISO.
+
+- (c) Air permits [F, secondary]:
+  - Monarch (West Virginia): final permit R14-0042, issued 2026-12-04 to
+    Monarch Cloud Campus LLC (Nscale), for 2.16 GW of 864 gas engine
+    generator sets. No tenant and no first-power date. P4 to P3 (grade 3).
+  - Joule (Utah): approval orders DAQE-AN162810001-26 (site 1, January 2026)
+    and DAQE-AN162920001-26 (site 4), two of the six sites. No tenant. P4 to
+    P3 (grade 3).
+  - Abilene (Texas, TCEQ 182126): still a draft. A public meeting on the draft
+    permits is set for 2026-12-21.
+  - Project Jupiter (New Mexico): no decision. Reports differ on whether the
+    hearing of 2026-12-07 took place.
+  - Goodnight (Texas, Crusoe plant, 933 MW): still pending. Google has signed
+    no offtake for the plant.
+  - Effect: permits that are pending or in draft now cover 5.4 GW of
+    nameplate (8.0 GW before). 19% of the 2027 project list waits for a
+    permit (24% before), and 13% has a permit with no tenant or no date (8%
+    before). Both classes are grade 3, so no grade moves.
+- (d) Utility documents for SERC, WECC and SPP [F, secondary]: Georgia Power
+  (Q3 2026: 89.9 GW pipeline, 16.1 GW committed, 10.6 GW broke ground; no load
+  by year); Evergy (Q3 2026 call: about 2.6 GW of signed service agreements for
+  2026-2028; data-center demand from 350-400 MW now to about 2,250 MW in 2030
+  and 3,100 MW later); NV Energy (2026 IRP: about 6 GW of Rule 9 line-extension
+  agreements, about 84% in the north; no load by year); SRP: nothing found. No
+  document gives a 2027 date, so SERC, WECC and SPP stay grade 3. Flag [I]:
+  Evergy's own ramp is about 0.5 GW a year, slow against the model's 1.4 GW for
+  all of SPP in 2027. Evergy is one of several SPP utilities, so the flag does
+  not cut the model.
+- (e) Supply class and region. Goodnight [F, secondary; the sources
+  disagree]: the first phase (four buildings, up to 530 MW) would share an
+  interconnection point with the 265.5 MW Goodnight wind farm under a Texas
+  net-metering application (a PUC order reportedly followed in July 2026). The
+  county judge said that the campus draws from ERCOT, although the county is
+  in SPP. One source puts completion in late 2028 or early 2029. The ledger
+  keeps Goodnight's 2027 step (1,294 MW in Epoch's tracker) as on-site power
+  through its pending gas permit, in grade 3: a move to the grid would raise it
+  to grade 1 on Epoch's date alone. New Carlisle: the utility is Indiana
+  Michigan Power (AEP), in PJM; `sites/site_rollup.py` had the campus in MISO.
+  The campus adds nothing in 2027 (1,244 MW at the end of 2026 and of 2027), so
+  the 2027 grades do not move. By end-2028, MISO's frontier campuses are
+  10.9 GW and 16.3M H100e (28% of the total; 13.2 GW, 18.1M and 31% before)
+  and PJM's are 9.9 GW and 11.5M H100e (20%; 7.6 GW, 9.8M and 17% before).
+  PJM's campus adds in 2027-2028 (4.6 GW) are now above its planned firm plant
+  (3.3 GW, none under construction). The grid model reads only the meter data
+  of `gov/out/gov_ledger.json`, so the gap model does not change.
+- (g) New Albany, Ohio [F, secondary]: EdgeConneX PowerConneX I (120 MW, all
+  engines by February 2027) and PowerConneX II (216 MW, in service in the
+  first half of 2027); a 430 MW plant is proposed. The engine maker was not
+  found, so the plants are not tied to a maker's row. A split of Meta
+  Prometheus into its grid and on-site parts would move power only between
+  grades 1 and 2, so grades 1 and 2 together would not change. The item is
+  closed.
+- The 60% rule of row 29 [I]: grades 1 and 2 are 57%. PJM's review (item (a))
+  cannot raise them, because the PJM line is grade 2 already. The reconciled
+  weights already lower the base case: the base world has 36% of the weight
+  (70% in the inside view), and the worlds in which power arrives on our path
+  have 65% (70%). A further cut would count the same weak point twice: the
+  outside-reports test that set those weights rests on it (on-site plants
+  with no permit, tenant or date). Trigger for a further cut of 5 points from
+  the power-arrives worlds: PJM accepts less than the model's 6.7 GW for 2027,
+  or New Mexico refuses Jupiter's permit, or Texas refuses Abilene's.
+- A fix in the inputs: the status "issued for two of six sites" (Joule) was
+  not a status that `site_ledger.py` knows, so its HTML step stopped. The
+  status is now "issued", and the two sites are in the permit field.
+
+Files: `sites/inputs/onsite_permits.json`, `sites/inputs/utility_evidence.json`,
+`sites/site_rollup.py`, `sites/out/` (rollup, detail, ledger),
+`gov/out/gov_ledger.json`, `report/site_ledger_2027.html`, the summary report
+and `catalog/`.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -3238,11 +3317,11 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `model/results/` | Model outputs (JSON); `gap_results_v4_10.json`, `gap_results_v4_9.json`, `gap_results_v4_8.json`, `gap_results_v4_7.json`, `gap_results_v4_6.json`, `gap_results_v4_5.json`, `gap_results_v4_4.json`, `gap_results_v4_3.json`, `gap_results_v4_2.json`, `gap_results_v4_1.json`, `gap_results_v4_0.json`, `chip_inputs_v4_1.json` and `chip_inputs_v4_0.json` keep the earlier versions |
 | `sites/fetch_epoch.sh` | Downloads Epoch AI's data-center data (CC BY 4.0) |
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
-| `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group |
+| `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group (New Carlisle in PJM from 2026-12-18; it was in MISO) |
 | `sites/site_detail.py` | Named-chip coverage per site and "MW with no named chips" |
 | `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 it grades the model's number by evidence (named sites, utility documents, air permits). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
-| `sites/inputs/onsite_permits.json` | Hand-kept: air permits and siting approvals for 18 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules |
-| `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy), checks against independent trackers, and state rules |
+| `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 20 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules |
+| `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy; checked again 2026-12-18), checks against independent trackers, and state rules |
 | `sites/inputs/extra_sites.json` | Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted |
 | `sites/epoch_explore.py` | Quick look at the Epoch files |
 | `sites/out/` | Derived site tables (Epoch data as of 2026-12) |

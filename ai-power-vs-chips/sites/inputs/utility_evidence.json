@@ -1,6 +1,6 @@
 {
  "_about": "Utility and grid-operator documents on data-center load that connects in 2027, by region. Collected by hand on 2026-12-14 for sites/site_ledger.py. 'dated' = the document gives firm load with a 2027 date. 'undated' = the document gives signed or under-construction load with no year. Labels as in onsite_permits.json.",
- "as_of": "2026-12-14",
+ "as_of": "2026-12-18",
  "regions": {
   "PJM": {
    "kind": "dated",
@@ -215,7 +215,7 @@
    "document": "Pinnacle West (APS) third-quarter 2026 results",
    "undated_gw": 4.9,
    "text": "APS has 5.8 GW of committed large load and has connected 0.9 GW of it. Approximately 4.0 GW of the committed load is data centers. The documents give no load by year. The model has 2.2 GW for 2027.",
-   "caveat": "APS made no new data-center commitments after 2024-01-01 because of grid limits. No documents were found for SRP, NV Energy or PacifiCorp.",
+   "caveat": "APS made no new data-center commitments after 2024-01-01 because of grid limits. NV Energy's 2026 IRP lists about 6 GW of signed Rule 9 agreements for data centers (line extensions, not supply contracts; about 84% in northern Nevada) and gives no load by year (check of 2026-12-18). No documents were found for SRP or PacifiCorp.",
    "facts": [
     {
      "text": "APS: committed 5.8 GW, connected 0.9 GW.",
@@ -231,8 +231,15 @@
    "document": "Evergy disclosures in 2026 (in this repository's grid inputs)",
    "undated_gw": 2.6,
    "text": "Evergy has approximately 2.6 GW of signed service agreements. The documents give no load by year. The model has 1.4 GW for 2027.",
-   "caveat": "One utility. No SPP-wide document dates data-center load to 2027.",
-   "facts": []
+   "caveat": "One utility. No SPP-wide document dates data-center load to 2027. Evergy's own ramp is slow (check of 2026-12-18): its large customers build from about 0.35-0.4 GW now to about 2.25 GW in 2030, about 0.5 GW a year, so the model's 1.4 GW for SPP in 2027 needs most of its load from other SPP utilities (OPPD, PSO, OG&E, SPS).",
+   "facts": [
+    {
+     "text": "Evergy, third quarter of 2026: five signed agreements for about 2.6 GW of steady-state peak load; service starts between 2026 and 2028; aggregate large-customer demand builds from about 350-400 MW now to about 2,250 MW in 2030 and about 3,100 MW after 2030.",
+     "value_mw": 2250,
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/05/evergy-evrg-q3-2026-earnings-call-transcript/",
+     "label": "F2"
+    }
+   ]
   },
   "NY/NE": {
    "kind": "named",

@@ -1,6 +1,6 @@
 {
  "_about": "Air permits and siting approvals for on-site power plants at US data centers, with a permit class for every row of the on-site power project list (supply/turbines). Collected by hand on 2026-12-14 for sites/site_ledger.py. Labels: F = primary document read; F2 = secondary report of a primary document; Fs = a tracker or the company; E = estimate; I = inference.",
- "as_of": "2026-12-14",
+ "as_of": "2026-12-18",
  "classes": {
   "P1": "Permit issued. The tenant is known. First power is in 2027 or earlier.",
   "P2": "The owner dates first power to 2027 under a signed customer contract. A final permit was not confirmed.",
@@ -17,7 +17,7 @@
    "permits": [
     "frontier"
    ],
-   "why": "Texas issued the construction permit for 2,582 MW of engines. The model has 1.4 GW in 2027."
+   "why": "Texas issued the construction permit for 2,582 MW of engines. The model has 1.1 GW in 2027 (was 1.4 GW; 0.3 GW moved to 2028 on 2026-12-18)."
   },
   {
    "row": "Oracle/OpenAI Project Jupiter",
@@ -26,7 +26,7 @@
    "permits": [
     "jupiter"
    ],
-   "why": "New Mexico has not issued the air permit. The hearing started on 2026-12-07."
+   "why": "New Mexico has not issued the air permit. No decision was found at the check of 2026-12-18, and reports differ on whether the hearing of 2026-12-07 took place."
   },
   {
    "row": "Crusoe Abilene expansion",
@@ -35,7 +35,7 @@
    "permits": [
     "abilene"
    ],
-   "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A final permit was not confirmed."
+   "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A final permit was not confirmed. A public meeting on the draft permits is set for 2026-12-21 (check of 2026-12-18)."
   },
   {
    "row": "Crusoe / Bergen",
@@ -123,20 +123,20 @@
   {
    "row": "Joule Utah",
    "part": "",
-   "cls": "P4",
+   "cls": "P3",
    "permits": [
     "joule"
    ],
-   "why": "Applications for six plants. No Utah approval order was found."
+   "why": "Utah issued approval orders for the first site (DAQE-AN162810001-26, January 2026: 69 gas engines of 3,392 hp) and for site 4 (DAQE-AN162920001-26). No tenant is named (check of 2026-12-18; was P4)."
   },
   {
    "row": "AIP Monarch",
    "part": "",
-   "cls": "P4",
+   "cls": "P3",
    "permits": [
     "monarch"
    ],
-   "why": "West Virginia issued a preliminary determination in late November 2026. It is not final."
+   "why": "West Virginia issued the final air permit (R14-0042) on 2026-12-04 for a 2.16 GW off-grid gas plant of 864 engine generator sets. No tenant is named and no first-power date is given (check of 2026-12-18; was P4)."
   },
   {
    "row": "Wartsila US",
@@ -470,7 +470,7 @@
    "sources": [
     "https://s3.amazonaws.com/s3.documentcloud.org/documents/28574593/air-nsr-airpermits-400428-permits-public-20260811-preliminary-determination-summary-8588007.pdf"
    ],
-   "note": "Primary document read. The draft calculates emissions at 8,760 hours a year for each turbine, thus the plant is permitted as a primary supply. Crusoe said publicly that the turbines are for backup."
+   "note": "Primary document read. The draft calculates emissions at 8,760 hours a year for each turbine, thus the plant is permitted as a primary supply. Crusoe said publicly that the turbines are for backup. Check of 2026-12-18: still a draft; a public meeting on the draft permits is set for 2026-12-21 at McMurry University (Texas AI Docket and a notice summary, Fs; https://texasaidocket.com/item/tx-2026-0064/)."
   },
   {
    "id": "goodnight",
@@ -491,7 +491,7 @@
     "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/crusoe-goodnight",
     "https://e360.yale.edu/digest/google-natural-gas-data-center"
    ],
-   "note": "One tracker says that the first four buildings take grid power and that buildings 5 and 6 take power from this plant."
+   "note": "One tracker says that the first four buildings take grid power and that buildings 5 and 6 take power from this plant. Check of 2026-12-18: the application is still pending, and Google has signed no offtake for the plant (trackers, Fs)."
   },
   {
    "id": "jupiter",
@@ -512,7 +512,7 @@
     "https://www.abqjournal.com/business/hearing-officer-rejects-bid-to-toss-revised-project-jupiter-air-permit/3150570",
     "https://sourcenm.com/2026/09/17/new-mexico-supreme-court-rejects-2-project-jupiter-challenges-allows-permitting-process-to-resume/"
    ],
-   "note": "The hearing started on 2026-12-07. The Deputy Secretary decides."
+   "note": "The hearing officer kept 2026-12-07 as the date of the public hearing. At the check of 2026-12-18, one summary says that the hearing was vacated with no new date, and others do not say whether it took place (Fs). No decision was found. The Deputy Secretary decides. Oracle says that the fuel-cell redesign cuts the permitted emissions by 35%."
   },
   {
    "id": "joule",
@@ -520,20 +520,20 @@
    "place": "Millard County",
    "state": "UT",
    "agency": "Utah Division of Air Quality",
-   "permit": "applications",
-   "status": "pending",
-   "date": "2026",
+   "permit": "DAQE-AN162810001-26 (site 1) and DAQE-AN162920001-26 (site 4): two of the six sites",
+   "status": "issued",
+   "date": "2026-01",
    "nameplate_mw": 455,
    "equipment": "six plants of 69 Caterpillar generators each",
    "tenant": "not named",
    "first_power": "fourth quarter of 2026 (tracker target)",
-   "cls": "P4",
-   "label": "Fs",
+   "cls": "P3",
+   "label": "F2",
    "sources": [
     "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/joule-utah",
     "https://news.oilandgaswatch.org/template/brief/company-seeks-permits-for-six-gas-power-plants-to-run-data-center-in-western-utah"
    ],
-   "note": "455 MW is the tracker's first target. The applications cover more."
+   "note": "455 MW is the tracker's first target. The applications cover more. Check of 2026-12-18: Utah's approval orders for site 1 (January 2026; 69 gas engines of 3,392 hp, 69 diesel emergency engines and 69 absorption chillers) and site 4 (a new Title V major source) are on the Utah permit site (text seen in search results: https://daqpermitting.utah.gov/DocViewer?IntDocID=160548&contentType=application%2Fpdf). The status of sites 2, 3, 5 and 6 was not found."
   },
   {
    "id": "monarch",
@@ -541,20 +541,20 @@
    "place": "West Virginia",
    "state": "WV",
    "agency": "West Virginia Department of Environmental Protection",
-   "permit": "draft",
-   "status": "draft",
-   "date": "2026-11",
+   "permit": "R14-0042",
+   "status": "issued",
+   "date": "2026-12-04",
    "nameplate_mw": 2160,
-   "equipment": "864 to 984 gas generators",
+   "equipment": "864 gas engine generator sets (Caterpillar G3520K, per one report) and emergency generators",
    "tenant": "not named",
    "first_power": "not given",
-   "cls": "P4",
+   "cls": "P3",
    "label": "F2",
    "sources": [
     "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/monarch",
     "https://www.newsfromthestates.com/node/440108"
    ],
-   "note": "The agency also issued an erosion enforcement order at the site."
+   "note": "The agency also issued an erosion enforcement order at the site. Check of 2026-12-18: the final permit was issued on 2026-12-04 to Monarch Cloud Campus LLC, an affiliate of Nscale (Herald-Dispatch and Gazette-Mail: https://www.wvgazettemail.com/news/energy_and_environment/dep-issues-key-permit-for-mason-county-gas-fired-plant-to-support-data-center-campus/article_211c0687-bb27-4ebd-969e-77361d0b24f4.html)."
   },
   {
    "id": "anthropic_tx",

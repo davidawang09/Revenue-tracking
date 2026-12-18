@@ -4,7 +4,7 @@ tracked site	QTS Cedar Rapids	IA	MISO	Meta	grid	Alliant Energy	627	960	0	2027-11
 tracked site	Crusoe Abilene Expansion	TX	ERCOT	Microsoft	on-site	draft permit for 39 turbines, about 1,330 MW (TCEQ 182126)	0	941	0	2027-11-11	585	500	P4	Epoch AI timeline	
 tracked site	Meta Prometheus	OH	PJM	Meta	both	Williams on-site gas (Socrates) and AEP grid	686	765	0	2027-09-30		300	P2	Epoch AI timeline	
 tracked site	Colossus 2	TN	SERC	SpaceX (xAI)	both	Southaven gas turbines and TVA grid	1357	715	0	2027-03-05	593	1190	P1, P5	Epoch AI timeline	
-tracked site	OpenAI Stargate Shackelford	TX	ERCOT	OpenAI and its cloud partners	on-site	off-grid site (tracker class)	0	588	1372	2027-11-18	434	1400	P1	Epoch AI timeline	
+tracked site	OpenAI Stargate Shackelford	TX	ERCOT	OpenAI and its cloud partners	on-site	off-grid site (tracker class)	0	588	1372	2027-11-18	434	1100	P1	Epoch AI timeline	
 tracked site	Google Fort Wayne	IN	PJM	Google	grid		207	414	414	2027-08-28				Epoch AI timeline	
 tracked site	CoreWeave Ellendale ND	ND	MISO	OpenAI and its cloud partners	grid		26	406	0	2027-06-01	218			Epoch AI timeline	
 tracked site	Google Cedar Rapids	IA	MISO	Google	grid		175	349	0	2027-12-26				Epoch AI timeline	
@@ -34,7 +34,7 @@ tracked site	Meta Hyperion	LA	MISO	Meta	grid	Entergy	0	0	1508					Epoch AI timel
 tracked site	OpenAI Stargate Michigan	MI	MISO	OpenAI and its cloud partners	grid		0	0	1383					Epoch AI timeline	
 tracked site	OpenAI Stargate Wisconsin	WI	MISO	OpenAI and its cloud partners	grid		0	0	1300					Epoch AI timeline	
 tracked site	OpenAI Stargate Milam	TX	ERCOT	OpenAI and its cloud partners	on-site	SB Energy on-site power	0	0	1200					Epoch AI timeline	
-tracked site	Anthropic-Amazon New Carlisle	IN	MISO	Anthropic (Amazon, Google, Fluidstack)	grid		493	0	1066					Epoch AI timeline	
+tracked site	Anthropic-Amazon New Carlisle	IN	PJM	Anthropic (Amazon, Google, Fluidstack)	grid		493	0	1066					Epoch AI timeline	
 tracked site	Microsoft Fairwater Wisconsin	WI	MISO	Microsoft	grid	WE Energies	442	0	443					Epoch AI timeline	
 tracked site	Coreweave Helios	TX	ERCOT	OpenAI and its cloud partners	grid		200	0	400					Epoch AI timeline	
 tracked site	STACK Infrastructure NVA02	VA	PJM	Other	grid		0	0	369					Epoch AI timeline	
@@ -86,10 +86,10 @@ company-dated phase	Hawesville, KY	KY	MISO	Anthropic (Amazon, Google, Fluidstack
 site from another source	Galaxy Helios, Phase II	TX	ERCOT	OpenAI and its cloud partners	grid	Phase II is 260 MW of IT load for CoreWeave, with delivery from the first half of 2027. The tracker dates the next step of this campus in 2028.	0	338	-338					company statements (secondary reports); IT load x 1.3	The tracker dates this phase in 2028.
 site from another source	Applied Digital Polaris Forge 2	ND	MISO	Other	grid	A 200 MW lease with a hyperscale tenant that the company does not name. The first 75 MW was commissioned in late November 2026. The 200 MW completes in 2027.	98	162	0					company statements (secondary reports); IT load x 1.3	The tracker does not list this site.
 on-site project	Anthropic (ERock 470 MW and the >1.5 GW Texas flagship)	TX	ERCOT		on-site	equipment orders (on-site power ledger)	0	535	693			750	P4	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
-on-site project	Joule Utah (Caterpillar G3520K, 4 GW plan)	UT	WECC		on-site	equipment orders (on-site power ledger)	0	285	554			400	P4	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site project	Joule Utah (Caterpillar G3520K, 4 GW plan)	UT	WECC		on-site	equipment orders (on-site power ledger)	0	285	554			400	P3	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
 on-site project	Google Wyoming fuel cells (Bloom, 900 MW)	WY	WECC		on-site	equipment orders (on-site power ledger)	0	246	273			344	P5	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
 on-site project	Chevron / Microsoft Project Kilby, West Texas (2.67 GW)	TX	ERCOT		on-site	equipment orders (on-site power ledger)	0	214	1040			300	P6	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
-on-site project	AIP Monarch WV (Caterpillar 2 GW)	WV	PJM		on-site	equipment orders (on-site power ledger)	0	214	485			300	P4	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
+on-site project	AIP Monarch WV (Caterpillar 2 GW)	WV	PJM		on-site	equipment orders (on-site power ledger)	0	214	485			300	P3	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
 on-site project	Nexus Hubbard TX (~750 MW of engines ordered)	TX	ERCOT		on-site	equipment orders (on-site power ledger)	0	214	277			300	P5	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
 on-site project	Meta El Paso (ERock 366 MW)	TX	WECC		on-site	equipment orders (on-site power ledger)	0	214	35			300	P1	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.
 on-site project	Liberty / PowerBridge West Texas (Bergen 500 MW)	TX	ERCOT		on-site	equipment orders (on-site power ledger)	0	107	277			150	P5	equipment energized, median, nameplate / overbuild ratio	The tracker does not date this site.

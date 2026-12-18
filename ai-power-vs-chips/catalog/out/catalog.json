@@ -44,11 +44,11 @@
     },
     {
      "path": "sites/inputs/onsite_permits.json",
-     "what": "Hand-kept: air permits and siting approvals for 18 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules"
+     "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 20 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules"
     },
     {
      "path": "sites/inputs/utility_evidence.json",
-     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy), checks against independent trackers, and state rules"
+     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy; checked again 2026-12-18), checks against independent trackers, and state rules"
     },
     {
      "path": "sites/out/epoch_us_sites.tsv",
@@ -80,11 +80,11 @@
     },
     {
      "path": "sites/site_rollup.py",
-     "what": "Rolls the sites up by grid region and buyer group"
+     "what": "Rolls the sites up by grid region and buyer group (New Carlisle in PJM from 2026-12-18; it was in MISO)"
     }
    ],
    "n_files": 14,
-   "bytes": 185860,
+   "bytes": 189276,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -111,11 +111,11 @@
    "paths": [
     "sites/inputs/"
    ],
-   "source": "State permit notices and reports of them (Texas, Mississippi, New Mexico, West Virginia, Pennsylvania, Utah), PJM Load Analysis Subcommittee filings of 2026-09-29, ERCOT reports of 2026-12-10, utility results, company statements",
+   "source": "State permit notices and reports of them (Texas, Mississippi, New Mexico, West Virginia, Pennsylvania, Utah), PJM Load Analysis Subcommittee filings of 2026-09-29, ERCOT reports of 2026-12-10, utility results and plans (Evergy Q3 2026 call, NV Energy 2026 IRP, Georgia Power Q3 2026), company statements; permit and utility re-check of 2026-12-18",
    "source_type": "regulator documents, utility filings, grid-operator reports, press",
    "host": "www.pjm.com; www.ercot.com; search snippets",
    "access": "session",
-   "as_of": "2026-12-15",
+   "as_of": "2026-12-18",
    "label": "F / F2 / Fs / E",
    "feeds": "named-site ledger (sites/site_ledger.py): evidence grades of the model's 2027 power switched on",
    "files": [
@@ -125,15 +125,15 @@
     },
     {
      "path": "sites/inputs/onsite_permits.json",
-     "what": "Hand-kept: air permits and siting approvals for 18 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules"
+     "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 20 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules"
     },
     {
      "path": "sites/inputs/utility_evidence.json",
-     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy), checks against independent trackers, and state rules"
+     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy; checked again 2026-12-18), checks against independent trackers, and state rules"
     }
    ],
    "n_files": 3,
-   "bytes": 41528,
+   "bytes": 44389,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 20,
     "sites/inputs/onsite_permits.json::rows": 25,
@@ -363,7 +363,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 20929,
+   "bytes": 20931,
    "record_counts": {
     "gov/inputs/manual_facts.json::ERCOT": 11,
     "gov/out/gov_ledger.json::regions": 7
