@@ -1,0 +1,392 @@
+{
+ "_about": "WP41 (2026-12-18): how much the BIS interim final rule on remote access to advanced chips (issued 16 Nov 2026, published 19 Nov 2026) can move the 2027-2028 gap. WS12 (US share 2026-2028) was set before the rule; WS22 carries the rule only for 2029-2030 (net_ex_us component bis_remote_access_rule_and_china_halt). Each case adds points of global chip GW to the US share in 2027 and 2028 (p50, p10 and p90 alike); 2026 and 2029-2030 are unchanged. The check runs the gap model's own draws (common random numbers), so the deltas are not noise. Labels: [F] fact from a page we opened, [F2] fact from press or search results, [E] our estimate, [I] inference.",
+ "inputs": "supply/us_share/inputs/bis_check_inputs.json",
+ "base_reproduced": true,
+ "base_us_share_p50": {
+  "2026": 0.765,
+  "2027": 0.737,
+  "2028": 0.695,
+  "2029": 0.689,
+  "2030": 0.683
+ },
+ "rule_facts": "[F2, secondary] Published 19 Nov 2026 (issued 16 Nov). Licenses (case by case) for advanced chips to or within Indonesia, Malaysia, Singapore, Thailand and Brazil, except buyers whose ultimate parent is in the US; licenses for remote access by firms headquartered in China and other countries of concern to chips in third countries; firms that give such firms a large volume of compute must get a BIS license within 90 days (about 17 Feb 2027) or face export limits; new arrangements after 19 Nov are covered at once, whenever the chips were exported; the remote-access limits do not appear to cover chips in the US; comments close about 19 Jan 2027 (firms give 18-20 Jan); rescinds the AI diffusion rule. Dynamic cloud allocations are a gray area.",
+ "cases": {
+  "central": {
+   "shift_pts": 1.2,
+   "us_share_p50": {
+    "2027": 0.749,
+    "2028": 0.707
+   },
+   "2027": {
+    "chip_global": [
+     36.3,
+     41.1,
+     46.2
+    ],
+    "chip_us": [
+     25.2,
+     29.1,
+     33.2
+    ],
+    "power_ai": [
+     24.3,
+     32.1,
+     41.8
+    ],
+    "gap": [
+     -12.3,
+     -3.1,
+     4.7
+    ],
+    "cum_gap": [
+     -10.1,
+     2.9,
+     13.9
+    ],
+    "p_chips_bind": 0.686,
+    "idle_power_end": [
+     0.0,
+     0.0,
+     10.1
+    ],
+    "p_idle_power_end": 0.379
+   },
+   "2027_delta": {
+    "chip_us_p50": 0.5,
+    "gap_p50": 0.5,
+    "p_chips_bind_pts": -2.6,
+    "cum_gap_p50": 0.5,
+    "idle_power_end_p50": 0.0,
+    "p_idle_power_end_pts": -1.9
+   },
+   "2028": {
+    "chip_global": [
+     37.3,
+     45.9,
+     55.2
+    ],
+    "chip_us": [
+     23.5,
+     29.6,
+     36.5
+    ],
+    "power_ai": [
+     30.8,
+     41.4,
+     54.4
+    ],
+    "gap": [
+     -24.6,
+     -11.7,
+     -0.6
+    ],
+    "cum_gap": [
+     -32.5,
+     -9.0,
+     11.2
+    ],
+    "p_chips_bind": 0.913,
+    "idle_power_end": [
+     0.0,
+     9.0,
+     32.5
+    ],
+    "p_idle_power_end": 0.708
+   },
+   "2028_delta": {
+    "chip_us_p50": 0.5,
+    "gap_p50": 0.5,
+    "p_chips_bind_pts": -1.1,
+    "cum_gap_p50": 1.0,
+    "idle_power_end_p50": -1.0,
+    "p_idle_power_end_pts": -2.1
+   }
+  },
+  "half_region": {
+   "shift_pts": 2.4,
+   "us_share_p50": {
+    "2027": 0.761,
+    "2028": 0.719
+   },
+   "2027": {
+    "chip_global": [
+     36.3,
+     41.1,
+     46.2
+    ],
+    "chip_us": [
+     25.6,
+     29.5,
+     33.8
+    ],
+    "power_ai": [
+     24.3,
+     32.1,
+     41.8
+    ],
+    "gap": [
+     -11.9,
+     -2.6,
+     5.2
+    ],
+    "cum_gap": [
+     -9.6,
+     3.4,
+     14.4
+    ],
+    "p_chips_bind": 0.659,
+    "idle_power_end": [
+     0.0,
+     0.0,
+     9.6
+    ],
+    "p_idle_power_end": 0.361
+   },
+   "2027_delta": {
+    "chip_us_p50": 0.9,
+    "gap_p50": 1.0,
+    "p_chips_bind_pts": -5.3,
+    "cum_gap_p50": 1.0,
+    "idle_power_end_p50": 0.0,
+    "p_idle_power_end_pts": -3.7
+   },
+   "2028": {
+    "chip_global": [
+     37.3,
+     45.9,
+     55.2
+    ],
+    "chip_us": [
+     23.9,
+     30.1,
+     37.1
+    ],
+    "power_ai": [
+     30.8,
+     41.4,
+     54.4
+    ],
+    "gap": [
+     -24.1,
+     -11.2,
+     -0.1
+    ],
+    "cum_gap": [
+     -31.5,
+     -8.0,
+     12.2
+    ],
+    "p_chips_bind": 0.902,
+    "idle_power_end": [
+     0.0,
+     8.0,
+     31.5
+    ],
+    "p_idle_power_end": 0.687
+   },
+   "2028_delta": {
+    "chip_us_p50": 1.0,
+    "gap_p50": 1.0,
+    "p_chips_bind_pts": -2.2,
+    "cum_gap_p50": 2.0,
+    "idle_power_end_p50": -2.0,
+    "p_idle_power_end_pts": -4.2
+   }
+  },
+  "whole_region": {
+   "shift_pts": 4.8,
+   "us_share_p50": {
+    "2027": 0.785,
+    "2028": 0.743
+   },
+   "2027": {
+    "chip_global": [
+     36.3,
+     41.1,
+     46.2
+    ],
+    "chip_us": [
+     26.4,
+     30.5,
+     34.8
+    ],
+    "power_ai": [
+     24.3,
+     32.1,
+     41.8
+    ],
+    "gap": [
+     -10.9,
+     -1.7,
+     6.1
+    ],
+    "cum_gap": [
+     -8.7,
+     4.3,
+     15.3
+    ],
+    "p_chips_bind": 0.604,
+    "idle_power_end": [
+     0.0,
+     0.0,
+     8.7
+    ],
+    "p_idle_power_end": 0.327
+   },
+   "2027_delta": {
+    "chip_us_p50": 1.9,
+    "gap_p50": 1.9,
+    "p_chips_bind_pts": -10.8,
+    "cum_gap_p50": 1.9,
+    "idle_power_end_p50": 0.0,
+    "p_idle_power_end_pts": -7.1
+   },
+   "2028": {
+    "chip_global": [
+     37.3,
+     45.9,
+     55.2
+    ],
+    "chip_us": [
+     24.7,
+     31.1,
+     38.4
+    ],
+    "power_ai": [
+     30.8,
+     41.4,
+     54.4
+    ],
+    "gap": [
+     -23.1,
+     -10.2,
+     1.0
+    ],
+    "cum_gap": [
+     -29.6,
+     -6.1,
+     14.2
+    ],
+    "p_chips_bind": 0.877,
+    "idle_power_end": [
+     0.0,
+     6.1,
+     29.6
+    ],
+    "p_idle_power_end": 0.643
+   },
+   "2028_delta": {
+    "chip_us_p50": 2.0,
+    "gap_p50": 2.0,
+    "p_chips_bind_pts": -4.7,
+    "cum_gap_p50": 3.9,
+    "idle_power_end_p50": -3.9,
+    "p_idle_power_end_pts": -8.6
+   }
+  }
+ },
+ "base": {
+  "2027": {
+   "chip_global": [
+    36.3,
+    41.1,
+    46.2
+   ],
+   "chip_us": [
+    24.8,
+    28.6,
+    32.7
+   ],
+   "power_ai": [
+    24.3,
+    32.1,
+    41.8
+   ],
+   "gap": [
+    -12.8,
+    -3.6,
+    4.2
+   ],
+   "cum_gap": [
+    -10.6,
+    2.4,
+    13.4
+   ],
+   "p_chips_bind": 0.712,
+   "idle_power_end": [
+    0.0,
+    0.0,
+    10.6
+   ],
+   "p_idle_power_end": 0.398
+  },
+  "2028": {
+   "chip_global": [
+    37.3,
+    45.9,
+    55.2
+   ],
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "power_ai": [
+    30.8,
+    41.4,
+    54.4
+   ],
+   "gap": [
+    -25.1,
+    -12.2,
+    -1.2
+   ],
+   "cum_gap": [
+    -33.4,
+    -10.0,
+    10.2
+   ],
+   "p_chips_bind": 0.924,
+   "idle_power_end": [
+    0.0,
+    10.0,
+    33.4
+   ],
+   "p_idle_power_end": 0.729
+  }
+ },
+ "for_scale_ex_us_surge": {
+  "2027": {
+   "p_chips_bind": 0.774,
+   "gap": [
+    -14.0,
+    -4.7,
+    3.0
+   ],
+   "chip_us": [
+    23.8,
+    27.4,
+    31.4
+   ]
+  },
+  "2028": {
+   "p_chips_bind": 0.962,
+   "gap": [
+    -27.5,
+    -14.7,
+    -3.9
+   ],
+   "chip_us": [
+    21.0,
+    26.6,
+    32.9
+   ]
+  }
+ },
+ "verdict": "[I] Small. At the central case (+1.2 points of global chip GW to US sites) 2027 US chip demand rises 0.5 GW at P50 and the chance that chips bind falls from 71% to 69%; 2028 from 92% to 91%. Even the bound (every chip bound for Malaysia, Indonesia, Thailand and Brazil comes to the US: +4.8 points) leaves chips binding in 60% of 2027 runs and 88% of 2028 runs. The rule points the same way as the US-share risk the doc already flags (the model's US share is more likely too low than too high), but it does not change the call.",
+ "caveats": [
+  "[E] The non-US-parent share (0.5) and the share redirected to US sites (0.5) are estimates; nobody publishes either. The whole-region case is an upper bound, not a forecast.",
+  "[I] If the stopped chips are simply not bought (money falls with them), US chips do not rise and the gap does not move; that is the zero case.",
+  "[E] 2029-2030 are unchanged here: WS22 already carries the rule (-1.0 point in 2029, -2.07 cumulative in 2030, P50, in the net term)."
+ ]
+}

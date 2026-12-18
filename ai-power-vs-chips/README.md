@@ -4754,6 +4754,164 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### BIS remote-access rule, lasers and phones (WP41; 2026-12-18)
+
+Result [I]: the BIS rule of 19 November 2026 moves the 2027-2028 call only a
+little. It can stop chips bound for Malaysia, Indonesia, Thailand and Brazil
+(and Singapore) unless the buyer's parent is in the US, and some of those
+chips can go to US sites instead. At our central case (+1.2 points of global
+chip GW to US sites), US chip demand rises 0.5 GW at P50 in each year, and
+the chance that chips bind falls from 71% to 69% in 2027 and from 92% to 91%
+in 2028. The upper bound (+4.8 points) gives 60% and 88%. TrendForce's new
+laser, smartphone and chip-design releases fit our inputs. No model input,
+grade, base number, rent figure or case changes.
+
+Rule facts [F, secondary] (law-firm summaries from search text; the Federal
+Register is outside this session's allowlist):
+- BIS issued the interim final rule on 16 November and published it on 19
+  November 2026. It rescinds the AI diffusion rule.
+- Licenses, case by case, for advanced chips to or within Indonesia,
+  Malaysia, Singapore, Thailand and Brazil, except for buyers whose ultimate
+  parent is in the US.
+- Licenses for remote access by firms headquartered in China (and other
+  countries of concern) to advanced chips in third countries. Firms that give
+  such firms a large volume of compute must get a BIS license within 90 days
+  (about 17 February 2027). New arrangements after 19 November are covered at
+  once, whenever the chips were exported. The remote-access limits do not
+  appear to cover chips in the US; dynamic cloud allocation is a gray area.
+- Comments close about 19 January 2027 (the firms give 18-20 January).
+- [F] Epoch AI's customs data (WS12): Malaysia, Indonesia, Thailand and Brazil
+  took about 4.8% of global chip power in H1 2026 (world less China's own
+  chips; Singapore is not in the figure).
+
+Method [E] (`supply/us_share/bis_check.py`):
+- The script loads `model/gap_model_v4.py` up to the line that runs the base
+  case, so it uses the model's own simulate() and draws (seed 20261208,
+  200,000 draws, common random numbers) and writes nothing to the model's
+  results. It asserts that its base equals `model/results/gap_results_v4.json`
+  (US chips, power on, gap, cumulative gap, P(chips bind), idle power).
+- Each case adds points to the 2027 and 2028 US share (P50, P10 and P90 alike;
+  clipped to 0.5-0.85, as in the model). Central: 4.8 points x 0.5 (share of
+  the region's chips bought by firms with no US parent) x 0.5 (share of the
+  stopped chips that go to US sites) = +1.2. Half region: +2.4. Whole region:
+  +4.8 (an upper bound, not a forecast). Nobody publishes the two 0.5 shares.
+- 2029-2030 do not change: WS22 already carries the rule in its net term
+  (-1.0 point in 2029 and -2.07 points cumulative in 2030, P50).
+
+| Case | Points to US | Year | US chips P50 (GW) | Gap P50 (GW) | P(chips bind) | Idle power at year end P50 (GW) |
+|---|---|---|---|---|---|---|
+| Base | 0 | 2027 | 28.6 | -3.6 | 71% | 0.0 |
+| Base | 0 | 2028 | 29.1 | -12.2 | 92% | 10.0 |
+| Central | +1.2 | 2027 | 29.1 | -3.1 | 69% | 0.0 |
+| Central | +1.2 | 2028 | 29.6 | -11.7 | 91% | 9.0 |
+| Half region | +2.4 | 2027 | 29.5 | -2.6 | 66% | 0.0 |
+| Half region | +2.4 | 2028 | 30.1 | -11.2 | 90% | 8.0 |
+| Whole region | +4.8 | 2027 | 30.5 | -1.7 | 60% | 0.0 |
+| Whole region | +4.8 | 2028 | 31.1 | -10.2 | 88% | 6.1 |
+
+Our read [I]:
+- The rule points the same way as the US-share risk the doc already flags:
+  our US share is more likely too low than too high. It does not change the
+  call. For scale, the model's ex_us_surge case (-3 points in 2027, -6 in
+  2028) moves the other way, to 77% and 96%.
+- If the stopped chips are not bought at all (the money falls with them), US
+  chips do not rise and the gap does not move: that is the zero case.
+- Who gains and who loses: US hosts with power ready in 2027-2028 can pick up
+  some orders; hosts in Johor and the rest of the region with China-HQ tenants
+  lose them. TrendForce says the wider rule could also cut demand for
+  switches and optical modules if it slows data-center construction [F].
+
+Lasers [F] (TrendForce, 16 December 2026, page opened):
+- EML demand reaches 876 million units and CW-DFB demand 4.071 billion units
+  by 2031 (42% and 77% a year from 2025).
+- A handful of makers supply EMLs (Lumentum, Broadcom, Source Photonics,
+  Mitsubishi Electric), and Nvidia, Google and Meta are locking up laser
+  capacity. Source Photonics targets more than 15 million EMLs a month by
+  2027; Mitsubishi Electric triples EML capacity by FY2030 against FY2026;
+  Broadcom adds EML, CW-DFB and VCSEL capacity over two years; Lumentum adds
+  200G-per-lane EMLs.
+- [I] Not a GW limit: a lane that misses an EML goes to silicon photonics with
+  CW lasers. WS5 has 296 million CW lasers made against 43 million needed in
+  2027, and 2027 EML need of 96 million (73-125) against supply of 116 million
+  (99-135); P(EML short) is 21% at our chips. The release supports the upper
+  half of our 2027 EML supply range and the shift to CW lasers. The release
+  has no split by lane speed, so the WS5 draws do not change.
+
+Phones and memory [F] (TrendForce, 17 December 2026, page opened):
+- Smartphone production was 263 million in Q3 2026 (-4.5% on the quarter,
+  -19.9% on the year), as low-cost memory ran out and contract prices rose.
+  TrendForce sees 1.06-1.08 billion for 2026 and more pressure in 2027 as DRAM
+  prices rise in H1 2027.
+- [I] That fits our 2027 mobile DRAM bit demand (0.92/0.97/1.02, -3% at P50),
+  so the memory balance does not change and the memory script does not run
+  again.
+
+Chip designers [F] (TrendForce, 18 December 2026, page opened): the top ten
+fabless firms took $168.57B in Q3 2026 (+81% on the year); Nvidia about
+$109.08B (+104%) and Broadcom more than $24.6B (custom chips about 75% of its
+AI chip sales). [I] This fits the reported results already in the money
+inputs (Nvidia's Q3 FY2027 data-center revenue of $107.6B; Broadcom's FY2027
+AI outlook of $125B).
+
+Also read, no change:
+- SemiAnalysis, "Ingot We Trust" (17 December 2026): solar supply; nothing
+  that moves 2027-2028 AI power.
+- Utility Dive (18 December 2026) [F]: construction began on Broadwing, a 400
+  MW gas plant with carbon capture outside Decatur, Illinois. It will serve
+  Google data centers and Archer Daniels Midland; Mitsubishi Heavy Industries
+  supplies the turbines and the capture system; operation starts in 2030.
+  Jefferies puts the cost above $7,000/kW, against $2,157/kW for a new
+  combined-cycle plant without capture (BloombergNEF, 2025 average). [I]
+  Outside 2027-2028; it shows the cost of low-carbon firm gas, not a GW
+  change.
+
+Bear case [I]: two ways to be wrong. (1) Stopped chips go to US-parent
+buyers in the same region (who need no license), so the US share does not
+move and the check overstates the effect. (2) The license window closes with
+large halls stopped and their chips sent to US sites with power ready: the
+half case (+2.4 points) gives 66% in 2027 and 90% in 2028. Even the upper
+bound keeps chips the limit in most runs.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+Changes:
+- New: `supply/us_share/bis_check.py`,
+  `supply/us_share/inputs/bis_check_inputs.json` (hand-kept) and the outputs
+  `supply/us_share/out/bis_check.json` and `.md`. Reads the head of
+  `model/gap_model_v4.py` (no writes) and `model/results/gap_results_v4.json`;
+  the gap model does not run again.
+- `supply/screen/inputs/screen_inputs.json`: the InP row (2027 and 2028
+  verdicts, rent column) and a new `_sources` entry `tf_eml`. The screen build
+  ran again (about 90 s); only the InP row changed. The shocks did not run
+  (their block is unchanged).
+- `supply/optics/inputs/optics_inputs.json`: a note in `lasers._basis`. The
+  output does not carry it, so the optics script did not run again.
+- `catalog/registry.json`: ws12_ws22_us_share (record, count + cases, source,
+  feeds), moratoria_and_minerals_screen (source) and ws5_optics (source).
+  Catalog: 46 assets in 235 files, problems 0. The rent build ran again; its
+  output is byte-identical. Audit unchanged.
+- Doc: supply tab (rev 742-746: InP row and its source, a new check
+  subsection with a table, a US-share signpost), main tab (rev 1028: TSMC
+  signpost, sources, forty-sixth change log; `docgen/check_call_table.py`:
+  bad 0), database tab (rev 149: ws12_ws22_us_share and moratoria rows, file
+  count, update of 2026-12-18).
+
+How to run:
+`python3 -I supply/us_share/bis_check.py supply/us_share/inputs/bis_check_inputs.json supply/us_share/out`
+(about 4 s, after the gap model); then the catalog chain (catalog, rent,
+catalog, audit).
+
+Sources:
+[Akin Gump: BIS interim final rule on remote access, five countries added, AI diffusion rule rescinded](https://www.akingump.com/en/insights/alerts/bis-issues-interim-final-rule-restricting-remote-access-to-advanced-semiconductors-adding-five-countries-to-advanced-computing-license-requirements-and-formally-rescinding-ai-diffusion-rule);
+[Norton Rose Fulbright: US expands advanced computing export controls (December 2026)](https://www.nortonrosefulbright.com/en/insights/publications/2026/12/us-expands-advanced-computing-export-controls-to-address-remote-access-and-diversion-risks);
+[Cassidy Levy Kent: Commerce begins enforcing new remote-access controls](https://www.cassidylevy.com/news/commerce-begins-enforcing-new-remote-access-controls-on-advanced-chips/);
+[TrendForce: top ten IC design houses, Q3 2026 (18 December 2026)](https://www.trendforce.com/presscenter/news/20261218-13365.html);
+[TrendForce: smartphone production, Q3 2026 (17 December 2026)](https://www.trendforce.com/presscenter/news/20261217-13359.html);
+[TrendForce: EML and CW-DFB lasers (16 December 2026)](https://www.trendforce.com/presscenter/news/20261216-13355.html);
+[Utility Dive: construction begins on a large gas plant with carbon capture (18 December 2026)](https://www.utilitydive.com/news/construction-begins-on-large-gas-plant-with-carbon-capture-possibly-a-firs/886295/);
+[SemiAnalysis: Ingot We Trust (17 December 2026)](https://newsletter.semianalysis.com/p/ingot-we-trust-musks-moves-towards).
+
 ### Labor: mechanical crews against electricians (WP40; 2026-12-18)
 
 Result [E]: electricians stay the trade that binds first. In 50,000 seeded
@@ -6206,6 +6364,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/us_share/build_us_share.py` | Workstream 12 (Monte Carlo): US share of global AI chips, 2026-2030. 2026 anchored to Epoch's customs data; 2027-2028 from the WS4c buyer mix with each buyer's moves abroad and an ex-US acceleration; 2029-2030 extended by trend (kept as `us_share_ws12`); cases china_reopens and ex_us_surge. Workstream 22 block (seed 20261220): 2029-2030 by buyer (WS21 GW by buyer x US share, moves abroad, a net term with five drivers) and by region (JLL supply growth), base = mean of the two lenses; a 12-region ledger of AI power added outside the US; cases ex-US surge, policy tight, China reopens and the ledger lens; a tornado on the 2030 share |
 | `supply/us_share/inputs/us_share_inputs.json` | Anchor adjustments (H2 shift, Taiwan, undeclared), each buyer's 2026 US share and moves abroad, the ex-US acceleration, later years and cases, each with its source and label; (WS22) the `ws22_2029_2030` block: each buyer's 2029-2030 moves abroad, the five drivers of the net term, JLL's regional growth, the 12-region ledger and the cases |
 | `supply/us_share/out/us_share_balance.json` | Output of the US-share script; `gap_model_cases.us_share_ws22` is the US share in `model/gap_model_v4.py` (v4.11: WS12 for 2026-2028, WS22 for 2029-2030); `gap_model_cases.us_share_ws12` is the v4.4-v4.10 path; the `ws22_2029_2030` block holds the lenses, the ledger, the cases, the tornado and the outside views |
+| `supply/us_share/bis_check.py` | WP41: the BIS remote-access rule of 19 November 2026 on 2027-2028; loads the head of `model/gap_model_v4.py` (no writes), asserts its base equals `model/results/gap_results_v4.json`, and re-runs the model's draws with the 2027-2028 US share shifted up (central +1.2, half region +2.4, whole region +4.8 points) |
+| `supply/us_share/inputs/bis_check_inputs.json` | Hand-kept inputs of the BIS check: the region's share of H1 2026 chip power (Epoch), the non-US-parent and redirect shares (E), the cases, the rule facts and the sources |
+| `supply/us_share/out/bis_check.json` | Output of the BIS check (base reproduced, US share, US chips, gap, P(chips bind) and idle power by case and year, with deltas; ex_us_surge for scale; verdict and caveats); `bis_check.md` holds its table |
 | `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance) |
 | `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers) |
 | `supply/rent/out/rent_balance.json` | Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks` |
@@ -6335,6 +6496,9 @@ python3 -I supply/bridge_to_grid/build_bridge.py supply/bridge_to_grid/inputs/br
 # block feeds three cases of the gap model (base unchanged), so run it after the grid and bridge scripts and before the gap model
 python3 -I supply/bridge_to_grid/check_hybrid_ercot.py supply/bridge_to_grid/inputs/hybrid_check_inputs.json supply/grid/out/grid_balance.json supply/bridge_to_grid/out/bridge_balance.json supply/bridge_to_grid/out/hybrid_check_ercot.json
 python3 -I model/gap_model_v4.py
+# BIS remote-access rule check for 2027-2028 (WP41; about 4 s): re-runs the gap model's draws with the 2027-2028 US share
+# shifted up and asserts that its base equals model/results/gap_results_v4.json, so run it after the gap model
+python3 -I supply/us_share/bis_check.py supply/us_share/inputs/bis_check_inputs.json supply/us_share/out
 # Who carries idle capacity (credit view, workstream 17): reads the v4.11 gap results and the WS4c money model;
 # it does not feed the gap model, so run it after the gap model. Its views block (row 31 (a)) also reads
 # recon/inputs/outside_reports.json (or a 6th argument) and the recon_grid cells of the gap results. Its base_rates block

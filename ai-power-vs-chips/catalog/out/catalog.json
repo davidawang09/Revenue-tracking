@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 46,
- "n_files": 231,
+ "n_files": 235,
  "assets": [
   {
    "id": "sites_epoch",
@@ -995,7 +995,7 @@
    "paths": [
     "supply/optics/"
    ],
-   "source": "Innolight, Eoptolink, Coherent, Lumentum statements; LightCounting and TrendForce extracts",
+   "source": "Innolight, Eoptolink, Coherent, Lumentum statements; LightCounting and TrendForce extracts; TrendForce's laser release of 16 December 2026 (WP41)",
    "source_type": "press and research extracts",
    "host": "search snippets",
    "access": "snippet",
@@ -1017,7 +1017,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 33598,
+   "bytes": 34101,
    "record_counts": {
     "supply/optics/inputs/optics_inputs.json::products": 19
    },
@@ -1207,7 +1207,7 @@
     },
     {
      "path": "supply/labor/inputs/mechanical_inputs.json",
-     "what": null
+     "what": "Hand-kept: BLS counts and employer shares (F2), the need ratios, the relative capable share and the max share (S), Texas counts and field reports, each with its basis"
     },
     {
      "path": "supply/labor/inputs/outside_check_inputs.json",
@@ -1219,7 +1219,7 @@
     },
     {
      "path": "supply/labor/mechanical_check.py",
-     "what": null
+     "what": "WP40: mechanical crews (plumbers and pipefitters, HVAC mechanics, sheet metal workers) against electricians on the labor balance; seed 20261218, 50,000 draws"
     },
     {
      "path": "supply/labor/out/labor_balance.json",
@@ -1235,7 +1235,7 @@
     },
     {
      "path": "supply/labor/out/mechanical_check.json",
-     "what": null
+     "what": "Output of the mechanical check (need, pool, cap and P(bind) by trade and year, overlap, break-even capable share, sensitivities, Texas, verdict and caveats); `mechanical_check.md` holds its tables"
     },
     {
      "path": "supply/labor/out/mechanical_check.md",
@@ -1363,24 +1363,29 @@
    "title": "US share of new AI chips: customs flows, buyers, regions",
    "side": "chips",
    "link": "US share",
-   "record": "destination x quarter (18 quarters, 16 destinations); buyer x year; 12-region ledger of AI power added abroad",
+   "record": "destination x quarter (18 quarters, 16 destinations); buyer x year; 12-region ledger of AI power added abroad; case x year of a check of the BIS remote-access rule on 2027-2028, run on the gap model's draws (WP41)",
    "count": [
     "supply/us_share/inputs/epoch_imports_extract.json::by_quarter",
     "supply/us_share/inputs/us_share_inputs.json::buyers",
-    "supply/us_share/out/us_share_balance.json::ws22_2029_2030.ledger.by_region_p50_gw"
+    "supply/us_share/out/us_share_balance.json::ws22_2029_2030.ledger.by_region_p50_gw",
+    "supply/us_share/out/bis_check.json::cases"
    ],
    "paths": [
     "supply/us_share/"
    ],
-   "source": "Epoch AI chip imports by country (customs data, CC BY 4.0); 10-K country tables; Synergy; JLL 2026 Global Data Center Outlook",
+   "source": "Epoch AI chip imports by country (customs data, CC BY 4.0); 10-K country tables; Synergy; JLL 2026 Global Data Center Outlook; law-firm summaries of the BIS interim final rule of 19 November 2026 (WP41)",
    "source_type": "tracker from customs data; filings through search results; broker research",
    "host": "epoch.ai, www.jll.com; search snippets",
    "access": "open",
    "check": "epoch_chip_imports",
    "as_of": "2026-12-13",
    "label": "F / F2 / E",
-   "feeds": "gap model v4.4 (2026-2028) and v4.11 (2029-2030)",
+   "feeds": "gap model v4.4 (2026-2028) and v4.11 (2029-2030); BIS rule check (WP41, check only)",
    "files": [
+    {
+     "path": "supply/us_share/bis_check.py",
+     "what": "WP41: the BIS remote-access rule of 19 November 2026 on 2027-2028; loads the head of `model/gap_model_v4.py` (no writes), asserts its base equals `model/results/gap_results_v4.json`, and re-runs the model's draws with the 2027-2028 US share shifted up (central +1.2, half region +2.4, whole region +4.8 points)"
+    },
     {
      "path": "supply/us_share/build_us_share.py",
      "what": "Workstream 12 (Monte Carlo): US share of global AI chips, 2026-2030. 2026 anchored to Epoch's customs data; 2027-2028 from the WS4c buyer mix with each buyer's moves abroad and an ex-US acceleration; 2029-2030 extended by trend (kept as `us_share_ws12`); cases china_reopens and ex_us_surge. Workstream 22 block (seed 20261220): 2029-2030 by buyer (WS21 GW by buyer x US share, moves abroad, a net term with five drivers) and by region (JLL supply growth), base = mean of the two lenses; a 12-region ledger of AI power added outside the US; cases ex-US surge, policy tight, China reopens and the ledger lens; a tornado on the 2030 share"
@@ -1394,6 +1399,10 @@
      "what": "Downloads Epoch AI's AI chip imports by country (CC BY 4.0) with a plain HTTP GET"
     },
     {
+     "path": "supply/us_share/inputs/bis_check_inputs.json",
+     "what": "Hand-kept inputs of the BIS check: the region's share of H1 2026 chip power (Epoch), the non-US-parent and redirect shares (E), the cases, the rule facts and the sources"
+    },
+    {
      "path": "supply/us_share/inputs/epoch_imports_extract.json",
      "what": "Output of the extract: shares by quarter and period, and the top destinations in 2026 H1"
     },
@@ -1402,16 +1411,25 @@
      "what": "Anchor adjustments (H2 shift, Taiwan, undeclared), each buyer's 2026 US share and moves abroad, the ex-US acceleration, later years and cases, each with its source and label; (WS22) the `ws22_2029_2030` block: each buyer's 2029-2030 moves abroad, the five drivers of the net term, JLL's regional growth, the 12-region ledger and the cases"
     },
     {
+     "path": "supply/us_share/out/bis_check.json",
+     "what": "Output of the BIS check (base reproduced, US share, US chips, gap, P(chips bind) and idle power by case and year, with deltas; ex_us_surge for scale; verdict and caveats); `bis_check.md` holds its table"
+    },
+    {
+     "path": "supply/us_share/out/bis_check.md",
+     "what": null
+    },
+    {
      "path": "supply/us_share/out/us_share_balance.json",
      "what": "Output of the US-share script; `gap_model_cases.us_share_ws22` is the US share in `model/gap_model_v4.py` (v4.11: WS12 for 2026-2028, WS22 for 2029-2030); `gap_model_cases.us_share_ws12` is the v4.4-v4.10 path; the `ws22_2029_2030` block holds the lenses, the ledger, the cases, the tornado and the outside views"
     }
    ],
-   "n_files": 6,
-   "bytes": 81747,
+   "n_files": 10,
+   "bytes": 103406,
    "record_counts": {
     "supply/us_share/inputs/epoch_imports_extract.json::by_quarter": 18,
     "supply/us_share/inputs/us_share_inputs.json::buyers": 13,
-    "supply/us_share/out/us_share_balance.json::ws22_2029_2030.ledger.by_region_p50_gw": 12
+    "supply/us_share/out/us_share_balance.json::ws22_2029_2030.ledger.by_region_p50_gw": 12,
+    "supply/us_share/out/bis_check.json::cases": 3
    },
    "last_commit": "2026-12-13",
    "access_check": {
@@ -2483,7 +2501,7 @@
     "supply/screen/out/screen.json",
     "supply/screen/out/screen_table.md"
    ],
-   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); Utility Dive and search summaries on BAAJA (WP38); gap model v4.11, the reconciliation and the site ledger",
+   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); Utility Dive and search summaries on BAAJA (WP38); TrendForce on EML and CW-DFB lasers (WP41); gap model v4.11, the reconciliation and the site ledger",
    "source_type": "press, industry research, model output",
    "host": "search snippets",
    "access": "session",
@@ -2510,12 +2528,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 69001,
+   "bytes": 71634,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
     "supply/screen/out/screen.json::screen": 9,
-    "supply/screen/inputs/screen_inputs.json::_sources": 37
+    "supply/screen/inputs/screen_inputs.json::_sources": 38
    },
    "last_commit": "2026-12-18",
    "access_check": null

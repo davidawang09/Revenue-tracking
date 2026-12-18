@@ -1,0 +1,20 @@
+{
+ "_about": "WP41 (2026-12-18): how much the BIS interim final rule on remote access to advanced chips (issued 16 Nov 2026, published 19 Nov 2026) can move the 2027-2028 gap. WS12 (US share 2026-2028) was set before the rule; WS22 carries the rule only for 2029-2030 (net_ex_us component bis_remote_access_rule_and_china_halt). Each case adds points of global chip GW to the US share in 2027 and 2028 (p50, p10 and p90 alike); 2026 and 2029-2030 are unchanged. The check runs the gap model's own draws (common random numbers), so the deltas are not noise. Labels: [F] fact from a page we opened, [F2] fact from press or search results, [E] our estimate, [I] inference.",
+ "model": "model/gap_model_v4.py",
+ "base_results": "model/results/gap_results_v4.json",
+ "region_share_h1_2026": 0.048,
+ "_region_share": "[F, Epoch] Malaysia, Indonesia, Thailand and Brazil took about 4.8% of H1 2026 chip power (world less China domestic production; supply/us_share/inputs/us_share_inputs.json). Singapore is not in this figure.",
+ "non_us_hq_fraction": 0.5,
+ "_non_us_hq": "[E] Share of that region's chips bought by firms whose ultimate parent is not in the US (the rule exempts US-parent buyers). Johor's AI tenants include US clouds (exempt) and Chinese and local firms (licensed case by case).",
+ "redirect_to_us_fraction": 0.5,
+ "_redirect": "[E] Share of the chips that the rule stops in the region that go to US sites instead. The rest go to other sites abroad or are not bought. When chips bind (71% of 2027 runs), US buyers are the marginal buyers.",
+ "cases_pts": {"central": 1.2, "half_region": 2.4, "whole_region": 4.8},
+ "_cases": "central = 4.8 x 0.5 x 0.5 [E]; half_region = half of the region's chips move to US sites; whole_region = every chip bound for the four countries goes to US sites instead (an upper bound).",
+ "sources": [
+  {"what": "BIS interim final rule, remote access and five license countries (law-firm alert)", "url": "https://www.akingump.com/en/insights/alerts/bis-issues-interim-final-rule-restricting-remote-access-to-advanced-semiconductors-adding-five-countries-to-advanced-computing-license-requirements-and-formally-rescinding-ai-diffusion-rule", "label": "F2"},
+  {"what": "Norton Rose Fulbright: US expands advanced computing export controls to address remote access and diversion risks (Dec 2026)", "url": "https://www.nortonrosefulbright.com/en/insights/publications/2026/12/us-expands-advanced-computing-export-controls-to-address-remote-access-and-diversion-risks", "label": "F2"},
+  {"what": "Cassidy Levy Kent: Commerce begins enforcing new remote access controls", "url": "https://www.cassidylevy.com/news/commerce-begins-enforcing-new-remote-access-controls-on-advanced-chips/", "label": "F2"},
+  {"what": "TrendForce, 18 Dec 2026: the US has expanded its geographic restrictions on advanced chip exports to remote access to computing resources", "url": "https://www.trendforce.com/presscenter/news/20261218-13365.html", "label": "F"}
+ ],
+ "rule_facts": "[F2, secondary] Published 19 Nov 2026 (issued 16 Nov). Licenses (case by case) for advanced chips to or within Indonesia, Malaysia, Singapore, Thailand and Brazil, except buyers whose ultimate parent is in the US; licenses for remote access by firms headquartered in China and other countries of concern to chips in third countries; firms that give such firms a large volume of compute must get a BIS license within 90 days (about 17 Feb 2027) or face export limits; new arrangements after 19 Nov are covered at once, whenever the chips were exported; the remote-access limits do not appear to cover chips in the US; comments close about 19 Jan 2027 (firms give 18-20 Jan); rescinds the AI diffusion rule. Dynamic cloud allocations are a gray area."
+}
