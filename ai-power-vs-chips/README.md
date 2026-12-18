@@ -3551,6 +3551,94 @@ P50 -16.9%, P90 +47.2% (was -74.3%, -34.2%, +32.2% on the rule). Reading [I]:
 the price pays for our base to fiscal 2030 and little after it. No edge, no
 position.
 
+### PJM's review of data-center load (2026-12-18), ERCOT's data-center report (2026-12-10) and the Texas PUC meeting (2026-12-17) (WORKPLAN rows 29 (a), 29 (b), 25 (b) and 34 (a); checked 2026-12-18)
+
+Result: no change to the gap model (v4.11) or to the grid inputs. The new data
+are cross-checks in `supply/grid/inputs/grid_inputs.json`
+(`ws19_2029_2030.cross_checks`: `cra_pjm_dc_hybrid_20261218_gw` and
+`ercot_rfi_gross_peak_gw`). `supply/grid/build_grid.py` ran again: only these
+two keys are new in `supply/grid/out/grid_balance.json`. Doc: main tab,
+signposts table (rev 942): the rows "PJM 2027 load forecast", "ERCOT Batch
+Zero studies; MISO 2027 load forecast", "Texas PUC large-load contract" and
+"Later: FERC final rule, ERCOT Batch Zero restart, Texas on-site gas permits".
+
+PJM, Load Analysis Subcommittee, 2026-12-18, item 4 [F] (plain download from
+pjm.com):
+
+- Method for the 2027 load forecast: only firm requests (an ESA or a
+  construction contract, with permits) count through 2030; non-firm requests
+  count only from 2031. Ramps shorter than 3 years are extended. Use reaches
+  70% in year 4 (PJM saw 50-70% in more than 200 projects that started since
+  2021). DQE's data-center request is out; the data-center requests of all
+  other utilities are in.
+- CRA's hybrid data-center forecast for PJM (slide 31): 16.2, 22.7, 29.1 and
+  37.7 GW in 2027-2030 (44.6 GW in 2031). PJM's adjusted submission (slide 6,
+  read from the chart, +/-1 GW): about 16.5, 23.5, 31 and 41 GW.
+- Rule (Manual 19, Attachment B): if PJM's preliminary total is inside CRA's
+  5-95% band, the final is the average of that total, CRA's baseline and the
+  states' sum where given; if it is outside, the average of CRA's baseline and
+  the states' sum.
+- Next: documents from the submitters by 2027-01-08; the 2027 load forecast
+  by 2027-01-15; LAS review on 2027-01-26.
+
+Against the model [I]:
+
+- The 2026 forecast had 15.9, 21.3, 27.4 and 38.8 GW in 2027-2030. CRA's
+  hybrid is earlier, not lower: 2027-2029 are higher and 2030 is 1.1 GW lower.
+  Its 2030 step is 8.6 GW (was 11.4 GW, -25%), past the 20% trigger of the
+  signposts row, but the 2030 level falls only 3% (37.7-41 GW against
+  38.8 GW). The January check tests the level as well as the step.
+- Our PJM data-center July peak (`grid_balance.json`, P10/P50/P90): 2027
+  14.0/15.6/17.2; 2028 18.2/21.3/24.4; 2029 22.3/26.8/31.6; 2030
+  26.7/32.9/40.1 GW. CRA's hybrid is inside P10-P90 in every year, at about
+  P70-P80. PJM's adjusted path runs from about P75 (2027) to about P90 (2030).
+- Basis: PJM gives forecast load; our path is hookups after the cut for PJM's
+  capacity shortfall (WS19). So a forecast above our P50 is what we expect if
+  PJM keeps its view. The preview leans toward chips binding.
+- Row 29's rule (cut the power-arrives worlds by 5 points if PJM accepts less
+  than the model's 6.7 GW of 2027 facility power): on the preview, PJM's 2027
+  step is about 4.7 GW of July peak (16.2 against 11.5 GW), above the model's
+  4.3 GW, so the rule does not trigger yet.
+
+ERCOT, Data Center State and Community Impact Report, 2026-12-10 (PUC Project
+59142) [F] (plain download from ercot.com; 146 pages):
+
+- 433 of 465 facilities answered the RFI; 429 are in the analysis. Requested
+  grid demand 177.4 GW. Combined gross peak (Figure B.1.1; non-coincident,
+  self-reported, not verified; ERCOT reads it as an upper bound): 25.8, 85.0,
+  125.7, 154.5, 169.9 and 184.3 GW in 2027-2032. 349 facilities (about
+  131 GW) ask for power by end-2028. West zone 73 GW, South 49, North 45,
+  Houston 10.
+- On site: about 185 GW of nameplate, of which about 93 GW is backup (71 GW
+  diesel) and about 60 GW is primary (much of it solar, wind or batteries).
+  Only 51 sites could carry their 2032 peak on site, and only 14 plan no net
+  draw from the grid. For loads that ask for power before 2028, 64% of the
+  dated on-site nameplate comes after the site first takes grid power.
+  Contracted off-site power is about 24 GW (5.4 GW running).
+- Context in the report: about 474 GW of large loads in ERCOT's queue (June
+  2026); record peak 91.1 GW (2026-07-22); base demand about 111 GW in 2032
+  before new large loads (preliminary 2026 long-term forecast); Batch Zero
+  classes of September 2026: 66.4 GW base and 127.9 GW studied. Project-level
+  data is posted in January 2027.
+
+Against the model [I]: these are requests, not supply. Our ERCOT data-center
+grid adds are 3.8, 4.8, 5.5 and 6.0 GW in 2027-2030 (P50; P90 6.0, 8.0, 8.5
+and 9.5), about 20 GW in all. The requests are many times that, so the report
+gives no reason to raise ERCOT hookups; the Batch Zero study (2027) sets what
+connects. The on-site answers fit the model: our on-site line counts plant
+that runs the site (turbines, engines and fuel cells), not backup (WS7, WS16,
+WS20). For credit: about 131 GW asks for power by end-2028 on a grid with a
+91.1 GW record peak, so most of these projects will get power later than they
+plan. The credit view already carries this delay risk for Texas (WORKPLAN
+row 35, the Texas-freeze test); no change.
+
+Texas PUC open meeting, 2026-12-17: no public outcome found by 2026-12-18
+10:30 UTC (two searches). Status at 28 November [F, secondary] (Foley): the
+TCEQ permit pause has ended; ERCOT's pause on approvals to energize data
+centers (from 2026-08-03) has no public end. ERCOT's request of 2026-12-07 to
+let nine Batch Zero data centers connect (about 5 GW of peak) is in the entry
+of 2026-12-17 above. The next run looks again (rows 25 (b), 29 (b), 34 (a)).
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;

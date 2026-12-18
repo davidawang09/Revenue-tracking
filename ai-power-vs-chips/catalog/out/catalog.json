@@ -1245,7 +1245,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 50908,
+   "bytes": 56144,
    "record_counts": {
     "supply/grid/out/grid_balance.json::regions": 7
    },

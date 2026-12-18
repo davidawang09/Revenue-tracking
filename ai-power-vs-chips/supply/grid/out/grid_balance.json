@@ -831,7 +831,43 @@
      "engineering": 32.8
     },
     "[F2] Dominion Q3 2026 (Baxtel, DCD); Dominion expects contracts to become ~35% of demand by 2046 (PJM filing)"
-   ]
+   ],
+   "cra_pjm_dc_hybrid_20261218_gw": {
+    "_note": "[F] PJM Load Analysis Subcommittee, 2026-12-18, item 4 (large-load adjustments for the 2027 load forecast), slide 31: CRA hybrid data-center forecast for PJM, MW / 1000. [F] Slide 6, PJM adjusted submission (existing + firm; non-firm counts only from 2031), read off the chart, +/-1 GW: about 16.5, 23.5, 31 and 41 GW in 2027-2030. [F] Manual 19 Attachment B: if the preliminary total is inside CRA's 5-95% band, the final is the average of it, CRA's baseline and the state (RERRA) sum where given; if outside, the average of CRA's baseline and the state sum. [F] The final 2027 load forecast is posted by 2027-01-15 (LAS review 2027-01-26). [I] Against the 2026 forecast (15.9, 21.3, 27.4 and 38.8 GW in 2027-2030) the hybrid is earlier, not lower: the 2030 step is 8.6 GW (was 11.4), the 2030 level 37.7 GW (was 38.8). Inside our P10-P90 in every year, at about our P70-P80. Source: https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20261218/20261218-item-04---pjm-large-load-adjustments-2027-load-forecast-presentation.pdf",
+    "hybrid": {
+     "2027": 16.211,
+     "2028": 22.7,
+     "2029": 29.108,
+     "2030": 37.697,
+     "2031": 44.614,
+     "2032": 49.915
+    },
+    "pjm_adjusted_chart_read": {
+     "2027": 16.5,
+     "2028": 23.5,
+     "2029": 31.0,
+     "2030": 41.0
+    }
+   },
+   "ercot_rfi_gross_peak_gw": {
+    "_note": "[F] ERCOT Data Center State and Community Impact Report (2026-12-10; PUCT Project 59142), Figure B.1.1: the combined gross peak of 429 RFI respondents (Batch Zero large loads of 75 MW or more and medium loads of 25-75 MW), by year. Non-coincident, self-reported and not verified; ERCOT reads the totals as an upper bound. [F] Requested grid demand 177.4 GW; 349 facilities (about 131 GW) ask to be energized by end-2028; on-site nameplate about 185 GW (about 93 GW backup, about 60 GW primary); contracted off-site power about 24 GW (5.4 GW running). Project-level data is posted in January 2027. [I] These are requests, not supply: our ERCOT data-center grid adds are 3.8, 4.8, 5.5 and 6.0 GW in 2027-2030 (P50). Source: https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+    "total": {
+     "2027": 25.8,
+     "2028": 85.0,
+     "2029": 125.7,
+     "2030": 154.5,
+     "2031": 169.9,
+     "2032": 184.3
+    },
+    "large_loads": {
+     "2027": 22.5,
+     "2028": 76.7,
+     "2029": 114.7,
+     "2030": 142.4,
+     "2031": 157.5,
+     "2032": 172.0
+    }
+   }
   },
   "sum_2026_2030_p50_gw": 115.4
  }
