@@ -30,7 +30,7 @@ Prices are as reported (Fs) or from company releases (F). Yields, default chance
 
 | Pair | Leg | Size ($B) | Grade 1 of 2027-28 due | Late at mid rates, of 2027-28 due | Weak, later or unmapped, of size | Market |
 |---|---|---|---|---|---|---|
-| Meta | meta_beignet | 27.3 | 100% | 10% | 0% | El Paso priced at about 7.5% (late July 2026), about 0.4 points over Hyperion (FT); Hyperion at about 96 cents then. |
+| Meta | meta_beignet | 27.3 | 100% | 10% | 0% | El Paso priced at 7.534% (27 July 2026), about 0.4 points over Hyperion (FT); Hyperion at about 96 cents then. |
 |  | meta_sopaipilla | 12.4 | 52% | 29% | 75% |  |
 | Meta (offtaker; CoreWeave borrows) | crwv_ddtl4 | 8.5 | 100% | 10% | 0% | DDTL 4 at SOFR + 225 bp (A3; 30 March 2026); DDTL 4.5 at SOFR + 300 bp (A- Fitch, Baa1 Moody's; 14 December 2026). |
 |  | crwv_ddtl45 | 4.3 | 0% | 50% | 76% |  |

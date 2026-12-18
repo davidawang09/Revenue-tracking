@@ -1595,12 +1595,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 54030,
+   "bytes": 55490,
    "record_counts": {
     "supply/credit/inputs/market_prices.json::cds": 7,
     "supply/credit/inputs/market_prices.json::bonds": 7,
     "supply/credit/inputs/market_prices.json::pairs": 3,
-    "supply/credit/inputs/market_prices.json::sources": 31
+    "supply/credit/inputs/market_prices.json::sources": 34
    },
    "last_commit": "2026-12-18",
    "access_check": null

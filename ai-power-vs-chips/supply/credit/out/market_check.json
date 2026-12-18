@@ -241,10 +241,11 @@
    "label": "Fs",
    "sources": [
     "ibt_meta",
-    "protos_meta"
+    "protos_meta",
+    "finimize_beignet"
    ],
    "reported_yield_pct": null,
-   "note": "About 96 cents in late July 2026, when the El Paso notes priced. Maturity month and settlement date assumed.",
+   "note": "About 96 cents in late July 2026, when the El Paso notes priced (up to 110 in the days after its own pricing). Later reports give a record low of 94.4 cents and trades near 91 (dates not given). Maturity month and settlement date assumed.",
    "ytm_pct": [
     6.93,
     6.93
@@ -302,15 +303,17 @@
   },
   {
    "id": "meta_elpaso",
-   "name": "Sopaipilla (Meta El Paso) notes, $12.4B",
-   "date": "2026-07 (late)",
-   "yield_pct": 7.5,
+   "name": "Sopaipilla Investor (Meta El Paso) notes, $12.4B in debt_by_site ($12.55B in the Bloomberg report)",
+   "date": "2026-07-27",
+   "yield_pct": 7.534,
    "label": "Fs",
    "sources": [
     "ibt_meta",
-    "nova_meta"
+    "nova_meta",
+    "advp_elpaso",
+    "capacity_elpaso"
    ],
-   "note": "About 287.5 bp over 10-year Treasuries; about 0.4 percentage points over the Hyperion bonds (Financial Times)."
+   "note": "Priced on 27 July 2026 at a 7.534% yield, about 287.5 bp over 10-year Treasuries; orders about 1.6 times the deal; about 0.4 percentage points over the Hyperion bonds (Financial Times). Traded near 103 on the first day, later near 96 (date not given)."
   },
   {
    "id": "wulf_ky",
@@ -461,12 +464,12 @@
     "meta_beignet",
     "meta_sopaipilla"
    ],
-   "market": "El Paso priced at about 7.5% (late July 2026), about 0.4 points over Hyperion (FT); Hyperion at about 96 cents then.",
+   "market": "El Paso priced at 7.534% (27 July 2026), about 0.4 points over Hyperion (FT); Hyperion at about 96 cents then.",
    "market_gap_bp": [
     40,
     60
    ],
-   "market_gap_basis": "0.4 points (FT) to about 0.6 points (7.5% against our yield for Hyperion at 96 cents) [E].",
+   "market_gap_basis": "0.4 points (FT) to about 0.6 points (7.534% against our yield for Hyperion at 96 cents) [E].",
    "map": [
     {
      "id": "meta_beignet",

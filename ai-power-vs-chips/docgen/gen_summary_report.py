@@ -1250,7 +1250,7 @@ def market_block():
     cw = [bd["crwv_975_2031_nov24"]["ytm_pct"][0], bd["crwv_975_2031_late_nov"]["ytm_pct"][0]]
     rows = [
         ["Meta SPV bonds: Hyperion ($27.3B) and El Paso ($12.4B)",
-         f"Hyperion 6.581% (A+, October 2025), about 96 cents in late July 2026 ({hu(bd['meta_beignet_jul']['ytm_pct'][0], 1)}% to maturity {lb('E')}). El Paso about 7.5% (July 2026), about 0.4 points over Hyperion (FT)",
+         f"Hyperion 6.581% (A+, October 2025), about 96 cents in late July 2026 ({hu(bd['meta_beignet_jul']['ytm_pct'][0], 1)}% to maturity {lb('E')}). El Paso 7.534% (27 July 2026; later near 96 cents), about 0.4 points over Hyperion (FT)",
          f"Hyperion: {pc(hy['grade_1_share_of_2027_2028_due'])} of its 2027{NDASH}2028 dollars on grade-1 power, {pc(hy['late_mid_2027_2028_share_of_due'])} late at mid rates. El Paso: {pc(ep['grade_1_share_of_2027_2028_due'])} on grade 1, {pc(ep['late_mid_2027_2028_share_of_due'])} late; ${bn(ep['after_2028_b'])}B funds 2029 load with no named power source",
          "Priced on Meta’s name. Own Hyperion over El Paso"],
         ["CoreWeave GPU loans against its Meta contract: DDTL 4 ($8.5B) and DDTL 4.5 ($4.3B)",
