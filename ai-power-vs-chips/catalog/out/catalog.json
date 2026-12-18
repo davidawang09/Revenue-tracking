@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 44,
- "n_files": 216,
+ "n_assets": 45,
+ "n_files": 220,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2020,7 +2020,7 @@
    "record_counts": {
     "supply/binding_map/out/binding_map.json::chain": 15
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -2349,11 +2349,11 @@
    "files": [
     {
      "path": "supply/standby/build_standby.py",
-     "what": null
+     "what": "Standby generators for US data centers, 2026-2030 (WP32): need (AI grid halls, AI on-site halls, other data centers, replacement) at today's designs, under grid rules and at one-to-one cover, against US supply by maker; P(short), the break-even cover and the AI grid power that waits for sets (40,000 draws). Reads the gap model and feeds nothing back"
     },
     {
      "path": "supply/standby/inputs/standby_inputs.json",
-     "what": null
+     "what": "Hand-kept inputs of the standby check (2026-12-18): 13 sources; price per GW; seven makers with 2026 data-center revenue, growth and US share; cover by hall type and the two rule cases; US replacement need; the non-US loads (non-AI and China AI) for the world check"
     },
     {
      "path": "supply/standby/out/standby_balance.json",
@@ -2371,7 +2371,7 @@
     "supply/standby/inputs/standby_inputs.json::makers": 7,
     "supply/standby/inputs/standby_inputs.json::_sources": 13
    },
-   "last_commit": null,
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -2403,11 +2403,11 @@
    "files": [
     {
      "path": "supply/gas/build_gas.py",
-     "what": null
+     "what": "Gas for AI power, 2026-2030 (WP32): Bcf/d for on-site plants (by technology, from the turbines and bridge outputs) and for the gas share of grid energy, against EIA's December 2026 STEO, the outside 2030 views and six supply regions; the Jupiter slip test (40,000 draws). Reads the gap model, the turbines balance and the bridge balance and feeds nothing back"
     },
     {
      "path": "supply/gas/inputs/gas_inputs.json",
-     "what": null
+     "what": "Hand-kept inputs of the gas check (2026-12-18): EIA STEO numbers, heat rates and load factors by technology, the gas share of marginal grid energy, outside 2030 views, the six regions with their pipeline status and the map of turbines projects to regions"
     },
     {
      "path": "supply/gas/out/gas_balance.json",
@@ -2424,6 +2424,62 @@
     "supply/gas/out/gas_balance.json::by_year": 5,
     "supply/gas/out/gas_balance.json::regions_named_on_site": 6,
     "supply/gas/inputs/gas_inputs.json::_sources": 8
+   },
+   "last_commit": "2026-12-18",
+   "access_check": null
+  },
+  {
+   "id": "moratoria_and_minerals_screen",
+   "ws": "WP33",
+   "title": "Screen of more bottlenecks, 2027-2028: local moratoriums cut from the gap model's draws, China's mineral deadlines of January 2027, HBM bonders, 800 V DC gear, PCB and laminate, InP lasers",
+   "side": "power",
+   "link": "local moratoriums (stress test); screen",
+   "record": "case x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled); 3 China controls; 6 screen rows; 20 worlds of the reconciliation",
+   "count": [
+    "supply/screen/out/screen.json::moratoria",
+    "supply/screen/out/screen.json::china_controls",
+    "supply/screen/out/screen.json::screen",
+    "supply/screen/inputs/screen_inputs.json::_sources"
+   ],
+   "paths": [
+    "supply/screen/build_screen.py",
+    "supply/screen/inputs/screen_inputs.json",
+    "supply/screen/out/screen.json",
+    "supply/screen/out/screen_table.md"
+   ],
+   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; gap model v4.11, the reconciliation and the site ledger",
+   "source_type": "press, industry research, model output",
+   "host": "search snippets",
+   "access": "session",
+   "as_of": "2026-12-18",
+   "label": "Fs / E / I",
+   "feeds": "the supply tab's WP33 section; the risk list, signposts and thirty-eighth change-log entry of the main tab; the summary report",
+   "gap": "The share of the moratorium count that was due in 2027 is not known (the cases take all of it, an upper bound); Rystad does not say if its GW are IT or facility power; the China items are a calendar, not a balance. The screen reads the model and feeds nothing back.",
+   "files": [
+    {
+     "path": "supply/screen/build_screen.py",
+     "what": null
+    },
+    {
+     "path": "supply/screen/inputs/screen_inputs.json",
+     "what": null
+    },
+    {
+     "path": "supply/screen/out/screen.json",
+     "what": null
+    },
+    {
+     "path": "supply/screen/out/screen_table.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 42638,
+   "record_counts": {
+    "supply/screen/out/screen.json::moratoria": 8,
+    "supply/screen/out/screen.json::china_controls": 3,
+    "supply/screen/out/screen.json::screen": 6,
+    "supply/screen/inputs/screen_inputs.json::_sources": 20
    },
    "last_commit": null,
    "access_check": null

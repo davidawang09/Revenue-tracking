@@ -61,6 +61,7 @@ _MX = J("recon/out/mix_check.json")           # 2027 grid / hybrid / on-site spl
 CHN = J("chain/out/chain.json")               # the chip chain, wafers to tokens, 2025-2030 (chain/build_chain.py; WP31)
 SB = J("supply/standby/out/standby_balance.json")  # standby generators made against needed, 2026-2030 (WP32)
 GS = J("supply/gas/out/gas_balance.json")          # gas burned for US AI power against EIA and outside views (WP32)
+SC = J("supply/screen/out/screen.json")             # local moratoriums on the model's draws, China's mineral deadlines, screen (WP33)
 assert "backtest" in _BRC, "run sites/ontime_backtest.py, then sites/arrival_rates.py and sites/site_ledger.py, before this report"
 _BTG = _BT["by_grade"]
 _BT23 = (_BTG["2o"]["on_time"] + _BTG["3"]["on_time"], _BTG["2o"]["n"] + _BTG["3"]["n"])   # grades 2 on-site and 3: phases on time, phases
@@ -1609,6 +1610,23 @@ def wp32_block():
 <p class="note">Source: <code>supply/standby/build_standby.py</code> and <code>supply/gas/build_gas.py</code> (40,000 draws each) on maker disclosures, EIA{RSQ}s Short-Term Energy Outlook of December 2026 and the model outputs. In the doc: the supply tab{RSQ}s section {LDQ}Standby generators and gas for AI power (WP32){RDQ}.</p>"""
 
 
+def wp33_block():
+    """Local moratoriums on the model's draws, China's mineral deadlines and four more links (WP33)."""
+    M = SC["moratoria"]; cs = {c["id"]: c for c in M["cases"]}
+    b, s, j, ry = cs["base"], cs["sa_all_2027"], cs["sa_and_jupiter_2027"], cs["rystad_into_2028"]
+    room = M["room_gw"]; fac = room["2027"]["sa_count_facility_gw"]
+    return f"""
+<h3>A new risk to the call: local moratoriums</h3>
+<p>SemiAnalysis counts {hu(M['sa_delayed_it_gw']['value'], 1)} GW of US IT capacity delayed by local moratoriums and New York{RSQ}s order {lb('Fs')}. That is {hu(fac[0], 1)}{NDASH}{hu(fac[2], 1)} GW of facility power, against {hu(room['2027']['to_half_bar_gw'], 1)} GW of room in 2027 before chips stop binding in half of the runs {lb('E')}. The larger risk sits in 2028: moratoriums freeze new applications, and 2028 projects file now {lb('I')}.</p>
+<ul>
+<li><b>On the model{RSQ}s draws.</b> If all of the count was due in 2027, 2027 power is {hu(s['2027']['total_on'][1], 1)} GW and chips bind in {pc(s['2027']['base_p'])} of runs (was {pc(b['2027']['base_p'])}), {pc(s['2027']['reconciled'])} reconciled (was {pc(b['2027']['reconciled'])}). With the Jupiter slip as well, 2027 power is {hu(j['2027']['total_on'][1], 1)} GW, just above the break-even of {hu(M['bars_gw']['2027']['simple'], 1)} GW {lb('E')}.</li>
+<li><b>Rystad{RSQ}s long case.</b> If moratoriums run into 2028 (about 12 GW delayed), 2028 power is {hu(ry['2028']['total_on'][1], 1)} GW and chips bind in {pc(ry['2028']['base_p'])} of runs (was {pc(b['2028']['base_p'])}), {pc(ry['2028']['reconciled'])} reconciled. 2027 falls to {pc(ry['2027']['base_p'])}, because chips shipped late in 2027 go live on power switched on early in 2028 {lb('E')}.</li>
+<li><b>China{RSQ}s mineral deadlines.</b> The suspension of the October 2025 rare-earth controls ends on 10 January 2027, and that of the ban on US-bound gallium, germanium and antimony on 27 January 2027 {lb('Fs')}. Yttrium, the base of turbine-blade coatings, is short now. A lapse hits cooling gear, optics, GaN power parts and turbine coatings, mostly for 2028{NDASH}2030 {lb('I')}.</li>
+<li><b>Four more links screened.</b> HBM TC bonders (no shortage found), 800 V DC power gear (Kyber racks slipped to 2028), PCB and laminate (tight until H2 2027) and InP lasers (short now) do not change the 2027 power number {lb('I')}.</li>
+</ul>
+<p class="note">Source: <code>supply/screen/build_screen.py</code> (four cases on the gap model{RSQ}s draws in the 20 worlds of the reconciliation) on SemiAnalysis, Rystad, Data Center Watch, Modo Energy and press reports. In the doc: the supply tab{RSQ}s section {LDQ}Local moratoriums, China{RSQ}s mineral deadlines and four more links (WP33){RDQ}.</p>"""
+
+
 def sec_links():
     led = {(r["link_id"], r["year"]): r for r in LEDGER}
     rows = []
@@ -1651,6 +1669,7 @@ def sec_links():
 <li><b>2029{NDASH}2030.</b> Power stays at {hu(p29['headroom_ratio_p50'], 2)}× and {hu(p30['headroom_ratio_p50'], 2)}× of the chips that money can buy. Power is short in {pc(p30['p_supply_below_demand'])} of 2030 runs.</li>
 </ul>
 {wp32_block()}
+{wp33_block()}
 </section>"""
 
 

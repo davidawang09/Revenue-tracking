@@ -1,0 +1,427 @@
+{
+ "about": "WP33 screen (2026-12-18): local moratoriums cut from the grid line of the gap model's draws (20 worlds), China's mineral deadlines of January 2027 and four more candidate links. It changes no model output.",
+ "basis": "GW of facility power switched on in the year (US, P10/P50/P90), as the gap model v4.11. SemiAnalysis's count is IT capacity; facility = IT x peak PUE (P50 1.25). Each cut is a grid multiplier on the draws for its year. Labels: the count [F, secondary]; Rystad's delays [F, secondary], used as published; the PUE, the timing and the cases [E].",
+ "moratoria": {
+  "sa_delayed_it_gw": {
+   "value": 2.3,
+   "local_gw": 1.525,
+   "new_york_gw": 0.8,
+   "exposed_gw": 20,
+   "label": "[F, secondary]",
+   "source": "sa_moratoria"
+  },
+  "rystad_delay_gw": {
+   "2027": [
+    2,
+    3
+   ],
+   "2028": 12,
+   "label": "[F, secondary]",
+   "source": "rystad_moratoria",
+   "basis": "Used as published (read as facility power; as IT it would be about 1.2x larger) [E]; 2027 at the middle of the range"
+  },
+  "it_to_facility": {
+   "tri": [
+    1.15,
+    1.25,
+    1.4
+   ],
+   "label": "[E]",
+   "basis": "SemiAnalysis counts IT capacity; facility power is IT x peak PUE. Peak PUE of AI halls: Google 1.18 and Amazon 1.20 at P50 (supply/facility_power/inputs pue_peak), up to 1.40 at Colossus-type sites"
+  },
+  "unit_cuts_gw": {
+   "sa": {
+    "2027": 2.88,
+    "2028": 2.88
+   },
+   "jupiter": {
+    "2027": 0.68,
+    "2028": 1.19
+   },
+   "rystad": {
+    "2027": 2.5,
+    "2028": 12.0
+   }
+  },
+  "bars_gw": {
+   "2027": {
+    "simple": 25.1,
+    "half": 25.9
+   },
+   "2028": {
+    "simple": 26.8,
+    "half": 27.9
+   }
+  },
+  "room_gw": {
+   "2027": {
+    "to_half_bar_gw": 2.9,
+    "to_simple_bar_gw": 3.7,
+    "sa_count_facility_gw": [
+     2.6,
+     2.9,
+     3.2
+    ]
+   },
+   "2028": {
+    "to_half_bar_gw": 11.9,
+    "to_simple_bar_gw": 13.0,
+    "sa_count_facility_gw": [
+     2.6,
+     2.9,
+     3.2
+    ]
+   }
+  },
+  "cases": [
+   {
+    "id": "base",
+    "name": "Base (no cut)",
+    "label": "-",
+    "2027": {
+     "cut_gw": 0.0,
+     "grid_mult": 1.0,
+     "grid": [
+      14.8,
+      20.3,
+      27.4
+     ],
+     "total_on": [
+      21.9,
+      28.8,
+      37.4
+     ],
+     "chip_us": [
+      24.8,
+      28.6,
+      32.7
+     ],
+     "base_p": 0.712,
+     "inside_view": 0.6451,
+     "reconciled": 0.4581,
+     "above_simple_bar_gw": 3.7,
+     "above_half_bar_gw": 2.9
+    },
+    "2028": {
+     "cut_gw": 0.0,
+     "grid_mult": 1.0,
+     "grid": [
+      17.9,
+      25.2,
+      34.6
+     ],
+     "total_on": [
+      29.6,
+      39.8,
+      52.4
+     ],
+     "chip_us": [
+      23.1,
+      29.1,
+      35.9
+     ],
+     "base_p": 0.924,
+     "inside_view": 0.8982,
+     "reconciled": 0.5688,
+     "above_simple_bar_gw": 13.0,
+     "above_half_bar_gw": 11.9
+    }
+   },
+   {
+    "id": "sa_all_2027",
+    "name": "SemiAnalysis count, all due in 2027",
+    "label": "[E]",
+    "2027": {
+     "cut_gw": 2.88,
+     "grid_mult": 0.8584,
+     "grid": [
+      12.7,
+      17.4,
+      23.5
+     ],
+     "total_on": [
+      19.6,
+      25.9,
+      33.6
+     ],
+     "chip_us": [
+      24.8,
+      28.6,
+      32.7
+     ],
+     "base_p": 0.535,
+     "inside_view": 0.4693,
+     "reconciled": 0.3254,
+     "above_simple_bar_gw": 0.8,
+     "above_half_bar_gw": 0.0
+    },
+    "2028": {
+     "cut_gw": 0.0,
+     "grid_mult": 1.0,
+     "grid": [
+      17.9,
+      25.2,
+      34.6
+     ],
+     "total_on": [
+      29.6,
+      39.8,
+      52.4
+     ],
+     "chip_us": [
+      23.1,
+      29.1,
+      35.9
+     ],
+     "base_p": 0.931,
+     "inside_view": 0.9064,
+     "reconciled": 0.5806,
+     "above_simple_bar_gw": 13.0,
+     "above_half_bar_gw": 11.9
+    }
+   },
+   {
+    "id": "sa_and_jupiter_2027",
+    "name": "SemiAnalysis count and the Jupiter slip, 2027",
+    "label": "[E]",
+    "2027": {
+     "cut_gw": 3.56,
+     "grid_mult": 0.8249,
+     "grid": [
+      12.2,
+      16.8,
+      22.6
+     ],
+     "total_on": [
+      19.1,
+      25.2,
+      32.8
+     ],
+     "chip_us": [
+      24.8,
+      28.6,
+      32.7
+     ],
+     "base_p": 0.477,
+     "inside_view": 0.4146,
+     "reconciled": 0.2887,
+     "above_simple_bar_gw": 0.1,
+     "above_half_bar_gw": -0.7
+    },
+    "2028": {
+     "cut_gw": 1.19,
+     "grid_mult": 0.9528,
+     "grid": [
+      17.1,
+      24.0,
+      33.0
+     ],
+     "total_on": [
+      28.7,
+      38.6,
+      50.9
+     ],
+     "chip_us": [
+      23.1,
+      29.1,
+      35.9
+     ],
+     "base_p": 0.915,
+     "inside_view": 0.888,
+     "reconciled": 0.5568,
+     "above_simple_bar_gw": 11.8,
+     "above_half_bar_gw": 10.7
+    }
+   },
+   {
+    "id": "rystad_into_2028",
+    "name": "Rystad: moratoriums run into 2028",
+    "label": "[E]",
+    "2027": {
+     "cut_gw": 2.5,
+     "grid_mult": 0.8768,
+     "grid": [
+      13.0,
+      17.8,
+      24.0
+     ],
+     "total_on": [
+      19.9,
+      26.3,
+      34.1
+     ],
+     "chip_us": [
+      24.8,
+      28.6,
+      32.7
+     ],
+     "base_p": 0.454,
+     "inside_view": 0.3934,
+     "reconciled": 0.2756,
+     "above_simple_bar_gw": 1.2,
+     "above_half_bar_gw": 0.4
+    },
+    "2028": {
+     "cut_gw": 12.0,
+     "grid_mult": 0.5238,
+     "grid": [
+      9.4,
+      13.2,
+      18.1
+     ],
+     "total_on": [
+      20.0,
+      27.7,
+      37.1
+     ],
+     "chip_us": [
+      23.1,
+      29.1,
+      35.9
+     ],
+     "base_p": 0.522,
+     "inside_view": 0.4887,
+     "reconciled": 0.2605,
+     "above_simple_bar_gw": 0.9,
+     "above_half_bar_gw": -0.2
+    }
+   }
+  ],
+  "stored_chances": {
+   "2027": {
+    "base_p": 0.712,
+    "inside_view": 0.645,
+    "reconciled": 0.4579
+   },
+   "2028": {
+    "base_p": 0.924,
+    "inside_view": 0.898,
+    "reconciled": 0.5689
+   }
+  }
+ },
+ "china_controls": [
+  {
+   "id": "re_oct_2025",
+   "item": "Rare earths and battery materials: the six announcements of 2025-10-09 (more elements, rare-earth technology, overseas production with Chinese material or know-how)",
+   "status": "Suspended to 2027-01-10 (second extension, announced 2026-11-09)",
+   "deadline": "2027-01-10",
+   "links": "Cooling fans and pumps (NdFeB magnets), motors, hard drives; lithium-ion cells and graphite for UPS and battery storage",
+   "our_read": "Not in the 2027 GW. If it comes back in full, the overseas-production rule could need Chinese licenses for magnets made outside China; that hits cooling gear (WS6) and drives before it hits chips [I]",
+   "label": "[F, secondary] / [I]",
+   "sources": [
+    "mofcom_re"
+   ]
+  },
+  {
+   "id": "re_apr_2025",
+   "item": "Rare earths of April 2025: samarium, gadolinium, terbium, dysprosium, lutetium, scandium, yttrium",
+   "status": "In force (licenses)",
+   "deadline": null,
+   "links": "Gas-turbine blade coatings (yttria-stabilized zirconia), etch-chamber coatings in fabs, high-temperature magnets (Dy, Tb)",
+   "our_read": "The one squeeze that is live now: yttrium to the US is down about 75% and coating makers paused lines. Turbine makers still ship from stock (GE Vernova builds stock with the US government). A coating shortfall would slow aeroderivative and heavy-duty units, which are 2028-2030 on-site and grid capacity more than 2027 [I]",
+   "label": "[F, secondary] / [I]",
+   "sources": [
+    "mofcom_re",
+    "yttrium",
+    "gev_yttrium"
+   ]
+  },
+  {
+   "id": "ga_ge_sb",
+   "item": "Ban on US-bound gallium, germanium, antimony and superhard materials (December 2024)",
+   "status": "Suspended to 2027-01-27 (extended 2026-11-24); the metals stay on the dual-use list",
+   "deadline": "2027-01-27",
+   "links": "Gallium: GaN power stages (800 V DC gear, server power), GaAs and InGaAs parts in optics. Germanium: optical fiber (GeCl4), SiGe. Antimony: flame retardants",
+   "our_read": "Small tonnage per GW, but no short-run substitute for gallium and germanium; a ban hits US makers of optics and power parts, not chips made in Taiwan or Korea [I]",
+   "label": "[F, secondary] / [I]",
+   "sources": [
+    "mofcom_gagesb"
+   ]
+  }
+ ],
+ "screen": [
+  {
+   "id": "moratoria",
+   "link": "Local moratoriums and opposition",
+   "side": "power",
+   "verdict_2027": "Does not flip 2027 alone; with the Jupiter slip it reaches the coin-flip line in the extreme case",
+   "verdict_2028": "The larger risk: moratoriums freeze new applications for 2028 projects",
+   "rent": "Sites with approvals and power (landlords such as Applied Digital, IREN, Core Scientific; land with zoning) gain [I]",
+   "covered_by": "This screen; the base rates (WP13, WP16) hold 2025-2026 slips only",
+   "label": "[I]"
+  },
+  {
+   "id": "china_minerals",
+   "link": "China's mineral controls",
+   "side": "both",
+   "verdict_2027": "Tail risk with two dates (2027-01-10, 2027-01-27); yttrium is the live squeeze",
+   "verdict_2028": "Turbine coatings and cooling magnets if the controls return",
+   "rent": "Non-China rare-earth and coating supply (Lynas, MP Materials; Oerlikon's rare-earth-free coatings) [I]",
+   "covered_by": "This screen",
+   "label": "[I]"
+  },
+  {
+   "id": "hbm_bonders",
+   "link": "HBM TC bonders (Hanmi, ASMPT, Hanwha Semitech)",
+   "side": "chips",
+   "verdict_2027": "No shortage found; tools are ordered with HBM capex (about 50 sets in HBM4 use at SK hynix)",
+   "verdict_2028": "Hybrid bonding for 16-high stacks from 2027-2028; a Hanmi-Hanwha patent fight is the risk",
+   "rent": "Hanmi and ASMPT on TC bonders; BESI and Applied Materials on hybrid bonding [I]",
+   "covered_by": "WS3 (HBM has 26% slack in 2027)",
+   "label": "[F, secondary] / [I]"
+  },
+  {
+   "id": "dc_800v",
+   "link": "800 V DC power gear (solid-state transformers, sidecars, GaN and SiC stages)",
+   "side": "power gear",
+   "verdict_2027": "Not a 2027 limit: Kyber racks slipped to 2028, and 2027 Rubin Ultra ships in Oberon racks",
+   "verdict_2028": "A design change, not a volume cap; first-of-kind gear can slip",
+   "rent": "Vertiv, Eaton, Schneider Electric, Delta; GaN and SiC chip makers [I]",
+   "covered_by": "WS6 (racks), WS8 (transformers)",
+   "label": "[F, secondary] / [I]"
+  },
+  {
+   "id": "pcb_ccl",
+   "link": "PCB, copper-clad laminate and low-CTE glass cloth",
+   "side": "chips",
+   "verdict_2027": "Tight: CCL lead times 20+ weeks, prices +20-30%; balance not before H2 2027 (Yole)",
+   "verdict_2028": "Eases as glass-cloth capacity comes in",
+   "rent": "Nittobo and laminate makers [I]",
+   "covered_by": "WS4 (substrates and T-glass)",
+   "label": "[F, secondary]"
+  },
+  {
+   "id": "inp",
+   "link": "InP substrates and lasers",
+   "side": "chips",
+   "verdict_2027": "Short now: Lumentum's InP fabs shipped more than 30% below demand (July 2026); AXT makes most of its InP substrates in China under export licenses; China refines about 69% of the world's indium",
+   "verdict_2028": "Lumentum adds about 50% a year and a fifth fab (Greensboro) about 2028; Coherent moves to 6-inch InP",
+   "rent": "Lumentum, Coherent; Sumitomo Electric and AXT [I]",
+   "covered_by": "WS5 (optics and lasers)",
+   "label": "[F] / [I]"
+  }
+ ],
+ "sources": [
+  "carbon_direct",
+  "cra_pjm",
+  "dcw_q1",
+  "dcw_q2",
+  "eaton_sst",
+  "gev_yttrium",
+  "hanmi_hybrid",
+  "kyber_slip",
+  "modo",
+  "mofcom_gagesb",
+  "mofcom_re",
+  "nvidia_800v",
+  "ny_order",
+  "rystad_moratoria",
+  "sa_backlash",
+  "sa_moratoria",
+  "tc_bonder_asmpt",
+  "tc_bonder_hanmi",
+  "vertiv_800v",
+  "yttrium"
+ ]
+}

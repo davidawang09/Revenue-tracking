@@ -4447,6 +4447,108 @@ https://cleanview.co/reports/behind-the-meter-data-centers .
 Project Jupiter's 2029 date: SemiAnalysis (2026-06-18), as already held in the
 site ledger.
 
+### More bottlenecks screened: local moratoriums, China's mineral deadlines and four more links (WP33; 2026-12-18)
+
+Result [I]: local moratoriums are the one new risk that can move the call, and
+the risk sits in 2028 more than 2027. SemiAnalysis counts 2.3 GW of US IT
+capacity delayed by moratoriums (2.6-3.2 GW of facility power, 2.9 at P50).
+That is the same size as the 2027 room before chips stop binding in half of
+the runs (28.8 GW against 25.9 GW). If all of the count was due in 2027, chips
+bind in 54% of 2027 runs (was 71%) and 33% reconciled (was 46%). Rystad's case,
+with moratoriums into 2028 (about 12 GW delayed), takes 2028 to 52% (was 92%)
+and 26% reconciled. China's mineral controls have two deadlines in January
+2027; yttrium, the base of turbine-blade coatings, is short now. HBM bonders,
+800 V DC gear, PCB and laminate, and InP lasers do not change the 2027 power
+number. No model input, grade, base number or case changes.
+
+Why [I]: the model's on-time base rates (WP13, WP16) come from 2025-2026
+projects, which had their approvals before the 2026 surge of moratoriums (294
+local moratoriums from January to July 2026, per CRA for PJM). Moratoriums
+freeze new applications, so they hit projects that file in 2026-2027 and switch
+on in 2028.
+
+Moratoriums on the gap model's draws (US facility GW switched on; P(chips bind)
+in the base draws; the inside view; reconciled):
+
+| Case | Label | 2027 cut | 2027 power on, P50 (P10-P90) | 2027 P(chips bind) | 2028 cut | 2028 power on, P50 (P10-P90) | 2028 P(chips bind) |
+|---|---|---|---|---|---|---|---|
+| Base (no cut) | - | 0.0 | 28.8 (21.9-37.4) | 71%; 64.5%; 46% | 0.0 | 39.8 (29.6-52.4) | 92%; 90%; 57% |
+| SemiAnalysis count, all due in 2027 | [E] | 2.9 | 25.9 (19.6-33.6) | 54%; 47%; 33% | 0.0 | 39.8 (29.6-52.4) | 93%; 91%; 58% |
+| SemiAnalysis count and the Jupiter slip | [E] | 3.6 | 25.2 (19.1-32.8) | 48%; 41%; 29% | 1.2 | 38.6 (28.7-50.9) | 92%; 89%; 56% |
+| Rystad: moratoriums run into 2028 | [E] | 2.5 | 26.3 (19.9-34.1) | 45%; 39%; 28% | 12.0 | 27.7 (20.0-37.1) | 52%; 49%; 26% |
+
+- The cut is a grid multiplier on the draws of its year, in all 20 worlds of
+  the reconciliation (the method of `sites/nerc_check.py`); the base run must
+  give the stored chances. The 2.9 GW is an upper bound for 2027: it takes all
+  of SemiAnalysis's count as due in 2027.
+- Rystad's case lowers 2027 too, with a smaller 2027 cut: chips shipped late in
+  2027 go live on power switched on early in 2028 (the install-lag credit).
+- China [F, secondary]: the suspension of the October 2025 rare-earth controls
+  ends on 2027-01-10 (second extension, 2026-11-09); the suspension of the ban
+  on US-bound gallium, germanium and antimony ends on 2027-01-27 (extended
+  2026-11-24). The April 2025 controls (samarium, gadolinium, terbium,
+  dysprosium, lutetium, scandium, yttrium) stay in force; yttrium shipments to
+  the US fell about 75% in 2026, and two coating makers paused lines.
+- Screen [I]: HBM TC bonders (no shortage found; about 50 sets in HBM4 use at
+  SK hynix), 800 V DC gear (Kyber racks slipped to 2028), PCB and laminate
+  (tight until H2 2027; WS4), InP lasers (short now; WS5).
+- Investors [I]: approvals become a bottleneck of their own in 2028. Sites
+  with zoning, approvals and power in hand earn that rent; buyers that must
+  start new sites in 2027 pay it. Gas-turbine makers carry a coating risk
+  (yttrium) that their order books do not show.
+
+Bear case [I]: Rystad's long case (above), with a lapse of China's rare-earth
+suspension in January that slows cooling gear and turbine coatings for
+2028-2030.
+
+Conviction [I]: medium that moratoriums alone do not flip 2027 (the 2.9 GW is
+an upper bound); low on 2028 (it turns on whether moratoriums end in 2027); low
+on China's January decisions; high that HBM bonders and 800 V DC gear do not
+bind in 2027.
+
+Doc: supply tab, section "Local moratoriums, China's mineral deadlines and four
+more links (WP33)" (rev 678-679); main tab: a third risk in the conviction
+list, the sub-section "Added on 2026-12-18: moratoriums and China's mineral
+deadlines (WP33)" with three signposts, and the thirty-eighth change-log entry
+(rev 995); database tab: asset row, known gap and the update of 2026-12-18
+(rev 118). The summary report has a sub-section in section 3.
+
+Files: `supply/screen/build_screen.py`, `supply/screen/inputs/screen_inputs.json`
+(hand-kept; 20 sources), `supply/screen/out/screen.json` and `screen_table.md`
+(all new); `catalog/registry.json` (asset `moratoria_and_minerals_screen`),
+`catalog/out/` (45 assets in 220 files; ledger 58 rows),
+`docgen/gen_summary_report.py`, `report/`.
+
+How to run: `python3 -I supply/screen/build_screen.py` (no arguments; about 90
+seconds) after the gap model, `recon/build_recon.py`, `sites/site_ledger.py`
+and `supply/gas/build_gas.py`; then the catalog, rent, the catalog again, the
+audit and the summary report with its PDF. No gap-model run.
+
+Sources (search text [F, secondary] unless marked):
+https://newsletter.semianalysis.com/p/everyone-says-datacenter-moratoriums ;
+https://aiweekly.co/alerts/semianalysis-just-23-gw-of-us-datacenters-delayed-by-moratoriums ;
+https://www.benzinga.com/node/61897669 ;
+https://www.rystadenergy.com/news/energy-predictions-for-2027 ;
+https://www.tomshardware.com/tech-industry/artificial-intelligence/more-than-75-data-center-build-outs-worth-usd130-billion-have-been-successfully-blocked-in-the-first-four-months-of-2026-bipartisan-opposition-mounts-nationwide-over-fears-of-soaring-power-and-water-costs ;
+https://www.bisnow.com/news/national/data-center-community-relations/community-backlash-upends-billions-of-dollars-in-new-data-center-projects ;
+https://modoenergy.com/research/us-data-center-cancellations-local-opposition-2026 ;
+https://www.route-fifty.com/artificial-intelligence/2026/07/community-opposition-helped-block-170b-data-center-projects-report-finds/415143/ ;
+https://www.datacenterknowledge.com/data-center-construction/new-york-data-center-moratorium-state-pauses-projects-over-50-mw ;
+https://www.spglobal.com/energy/en/news-research/latest-news/metals/110926-china-extends-rare-earth-export-suspension-to-january-2027 ;
+https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/november-9th/china-extends-rare-earth-export-controls-2027 ;
+https://www.spglobal.com/energy/en/news-research/latest-news/metals/112426-china-extends-pause-on-us-minerals-ban-to-january-2027 ;
+https://www.ibtimes.com/china-extends-us-critical-mineral-export-suspension-3810139 ;
+https://www.aol.com/articles/exclusive-rare-earth-crisis-brewing-145246419.html ;
+https://spectrum.ieee.org/rare-earth-shortage ;
+https://www.mining.com/web/ge-vernova-working-with-us-government-to-boost-stocks-of-yttrium/ ;
+https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/ ;
+https://www.vertiv.com/zh-CN/solutions/800-VDC-power-architectures-for-AI-data-centers/ ;
+https://spectrum.ieee.org/data-center-dc-2676581047 ;
+https://www.trendforce.com/news/2026/06/09/news-sk-hynix-reportedly-places-44-2bn-won-tc-bonder-order-with-hanmi-accelerating-hbm4-ramp-up/ ;
+https://www.trendforce.com/news/2025/12/12/news-sk-hynix-reportedly-places-hbm4-tc-bonder-order-with-asmpt-as-hanmi-hanwha-patent-clash-heats-up/ ;
+https://www.trendforce.com/news/2025/07/16/news-hanmi-reportedly-eyes-hybrid-bonders-by-2027-says-tc-bonders-sufficient-for-hbm4-hbm5/ .
+CRA's count of local moratoriums [F] is held in `sites/inputs/utility_evidence.json`.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -5195,6 +5297,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/gas/build_gas.py` | Gas for AI power, 2026-2030 (WP32): Bcf/d for on-site plants (by technology, from the turbines and bridge outputs) and for the gas share of grid energy, against EIA's December 2026 STEO, the outside 2030 views and six supply regions; the Jupiter slip test (40,000 draws). Reads the gap model, the turbines balance and the bridge balance and feeds nothing back |
 | `supply/gas/inputs/gas_inputs.json` | Hand-kept inputs of the gas check (2026-12-18): EIA STEO numbers, heat rates and load factors by technology, the gas share of marginal grid energy, outside 2030 views, the six regions with their pipeline status and the map of turbines projects to regions |
 | `supply/gas/out/gas_balance.json`, `supply/gas/out/gas_table.md` | Output of the gas check: Bcf/d by year (on-site, grid, total), the checks against EIA (share of dry-output growth, sales growth, power burn), the outside views, the regions and the Jupiter test; feeds the binding map's gas row |
+| `supply/screen/build_screen.py` | Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and six screen rows. Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds) |
+| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 20 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows |
+| `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md` | Output of the screen: cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the China calendar and the screen table |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
 | `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 and 2028 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
@@ -5490,6 +5595,10 @@ python3 -I chain/build_chain.py
 # line above, then the ledger again (section 3d) and the summary report: both stop or skip the check if the file is out of date
 python3 -I sites/nerc_check.py
 python3 -I sites/site_ledger.py data/epoch
+# Screen of more bottlenecks (WP33; about 90 seconds): local moratoriums on the gap model's draws in the 20 worlds, China's
+# mineral deadlines and six screen rows. It reads the gap results, recon/out/recon.json, sites/out/site_ledger.json and the gas
+# balance: run it after those. It changes no model output
+python3 -I supply/screen/build_screen.py
 # Summary report for the investor (HTML, then the PDF copy). Run both after any model re-run; they write to report/.
 # The PDF holds its creation time, so its bytes change from run to run; the HTML does not change
 python3 -I docgen/gen_summary_report.py
