@@ -1786,7 +1786,7 @@
    "title": "Memory makers: the Street's earnings estimates and Micron's share price against our memory path (as of 2026-12-18)",
    "side": "chips",
    "link": "dram, hbm, nand",
-   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion; WP48 (2026-12-18): the memory signals of 17-18 December against the path (DRAM bit growth against Micron's view, the 2028 standard DRAM surplus and price at the makers' pace, server module spot against our contract price, contract cover); WP49 (2026-12-18): NAND against the path (NAND bits sold against Micron's view, the 2027 and 2028 NAND surplus at that pace, the 2028 NAND price at the WS24 rule against our set pace, calendar 2028 NAND revenue against the base); WP50 (2026-12-18): Micron's fab dates and capex mix against our Micron wafer adds, and the November NAND contract fall",
+   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion; WP48 (2026-12-18): the memory signals of 17-18 December against the path (DRAM bit growth against Micron's view, the 2028 standard DRAM surplus and price at the makers' pace, server module spot against our contract price, contract cover); WP49 (2026-12-18): NAND against the path (NAND bits sold against Micron's view, the 2027 and 2028 NAND surplus at that pace, the 2028 NAND price at the WS24 rule against our set pace, calendar 2028 NAND revenue against the base); WP50 (2026-12-18): Micron's fab dates and capex mix against our Micron wafer adds, and the November NAND contract fall; WP51 (2026-12-18): the NAND makers' capex discipline (Samsung and SK hynix add little NAND wafer capacity before 2029) against our 2028 NAND bit supply growth",
    "count": [
     "supply/dram/inputs/memory_street.json::micron.street_eps",
     "supply/dram/inputs/memory_street.json::micron.targets",
@@ -1803,7 +1803,7 @@
     "supply/dram/out/signals_check.json",
     "supply/dram/out/signals_check.md"
    ],
-   "source": "Micron's fiscal Q4 2026 release and call, and its fiscal Q1 2027 results as logged on 2026-12-17; broker estimates and targets (Bank of America, Wedbush, RBC, Bernstein, Goldman Sachs, BNP Paribas Exane) and consensus compilations (TIKR) through press pages; the Korean consensus (Money Today); DRAM price views of TrendForce, Bernstein, GF Securities and Omdia through press pages; all as search snippets; WP48: Micron's 17 December call (TrendForce), the server module spot price, Chinese clouds' memory contracts and four chip-side items (Tom's Hardware), pages opened in full; WP49: Micron's NAND view (TrendForce) and Japan SSD prices (Tom's Hardware), pages opened in full; WP50: Micron's UBS remarks of 1 December and the earnings preview of 11 December (TrendForce), pages opened in full",
+   "source": "Micron's fiscal Q4 2026 release and call, and its fiscal Q1 2027 results as logged on 2026-12-17; broker estimates and targets (Bank of America, Wedbush, RBC, Bernstein, Goldman Sachs, BNP Paribas Exane) and consensus compilations (TIKR) through press pages; the Korean consensus (Money Today); DRAM price views of TrendForce, Bernstein, GF Securities and Omdia through press pages; all as search snippets; WP48: Micron's 17 December call (TrendForce), the server module spot price, Chinese clouds' memory contracts and four chip-side items (Tom's Hardware), pages opened in full; WP49: Micron's NAND view (TrendForce) and Japan SSD prices (Tom's Hardware), pages opened in full; WP50: Micron's UBS remarks of 1 December and the earnings preview of 11 December (TrendForce), pages opened in full; WP51: the Korean NAND capex report of 14 December (TrendForce), page opened in full",
    "source_type": "company results, broker estimates, press",
    "host": "search snippets",
    "access": "session",
@@ -1846,7 +1846,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 134744,
+   "bytes": 141811,
    "record_counts": {
     "supply/dram/inputs/memory_street.json::micron.street_eps": 5,
     "supply/dram/inputs/memory_street.json::micron.targets": 6,
@@ -2401,7 +2401,7 @@
     "chain/out/chain.json",
     "chain/out/chain_table.md"
    ],
-   "source": "Our workstream outputs (WS2, WS3, WS4b, WS4c and WS21, WS11 and WS19, WS12 and WS22, WS15, WS24, WS25, gap model v4.11, the rent model); Nvidia, Broadcom and AMD results; DigiTimes, Morgan Stanley (as reported) and TrendForce on CoWoS and HBM; SemiAnalysis InferenceMAX and InferenceX, Nvidia and CoreWeave on tokens per MW; Alphabet, Microsoft and OpenAI token counts; all but the company releases as search results",
+   "source": "Our workstream outputs (WS2, WS3, WS4b, WS4c and WS21, WS11 and WS19, WS12 and WS22, WS15, WS24, WS25, gap model v4.11, the rent model); Nvidia, Broadcom and AMD results; DigiTimes, Morgan Stanley (as reported) and TrendForce on CoWoS and HBM; SemiAnalysis InferenceMAX and InferenceX, Nvidia and CoreWeave on tokens per MW; Alphabet, Microsoft and OpenAI token counts; all but the company releases as search results; TrendForce's 3Q26 ranking of fabless chip designers, a cross-check of step 4 (WP51), page opened in full",
    "source_type": "model output, company results, benchmarks, press",
    "host": "search snippets; newsletter.semianalysis.com and www.trendforce.com (open)",
    "access": "session",
@@ -2428,12 +2428,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 126727,
+   "bytes": 127636,
    "record_counts": {
     "chain/out/chain.json::step1_wafers": 6,
     "chain/out/chain.json::step2_growth_by_supplier": 17,
     "chain/out/chain.json::step4_revenue_b": 7,
-    "chain/inputs/chain_inputs.json::_sources": 18
+    "chain/inputs/chain_inputs.json::_sources": 19
    },
    "last_commit": "2026-12-18",
    "access_check": null
@@ -2589,7 +2589,7 @@
     "supply/screen/out/screen.json",
     "supply/screen/out/screen_table.md"
    ],
-   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); Utility Dive and search summaries on BAAJA (WP38); TrendForce on EML and CW-DFB lasers (WP41); DOE's 202(c) backup-generator orders to PJM and PJM's behind-the-meter procedure (WP43); PJM's FERC filings ER27-522 and ER27-531, Utility Dive on generator permits and Virginia's HB 507 (WP44); gap model v4.11, the reconciliation and the site ledger; TrendForce on MLCCs and on Daqing Yitai's InP substrates (WP50)",
+   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); Utility Dive and search summaries on BAAJA (WP38); TrendForce on EML and CW-DFB lasers (WP41); DOE's 202(c) backup-generator orders to PJM and PJM's behind-the-meter procedure (WP43); PJM's FERC filings ER27-522 and ER27-531, Utility Dive on generator permits and Virginia's HB 507 (WP44); gap model v4.11, the reconciliation and the site ledger; TrendForce on MLCCs and on Daqing Yitai's InP substrates (WP50); TrendForce's MLCC press release of 29 October (WP51)",
    "source_type": "press, industry research, model output",
    "host": "search snippets",
    "access": "session",
@@ -2616,12 +2616,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 94211,
+   "bytes": 97619,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
     "supply/screen/out/screen.json::screen": 10,
-    "supply/screen/inputs/screen_inputs.json::_sources": 53
+    "supply/screen/inputs/screen_inputs.json::_sources": 54
    },
    "last_commit": "2026-12-18",
    "access_check": null

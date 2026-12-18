@@ -4754,6 +4754,112 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Capacitors, NAND capex and custom chips (WP51; 2026-12-18)
+
+Result [I]: four TrendForce items (29 October to 18 December) sharpen three
+calls and change no number. (1) The capacitor shortage runs longer: AI CPUs
+add MLCC demand, the shortage reaches MLCCs for optical modules, and Murata
+says new capacity is unlikely before 2028. It stays a timing and price risk
+for racks, not a GW limit. (2) Korean NAND makers hold wafers flat until 2029,
+so 2028 NAND bits come mostly from migration. Our 2028 NAND bit supply growth
+(20% at P50) is already below 2027 (27.5%), so our supply side fits, and this
+backs the WP49 read that our 2028 NAND price path (0.77 of 2027) is low. (3)
+More designers move into custom chips, which backs our read that Broadcom's
+2028 projection needs 80% of the custom spend its buyers fund (above the
+45-70% band in 79% of draws).
+
+Facts [F] (TrendForce pages opened in full on 18 December 2026):
+- MLCC press release (29 October): AI inference and agents drive a new wave of
+  CPU demand; each CPU needs power modules and DDR5, so high-capacitance MLCC
+  needs on CPU boards and memory modules rise. ODMs expect the worst high-end
+  shortage in 1Q27 and 2Q27 (Vera Rubin ramps month by month from 4Q26; AMD
+  buys special MLCCs for MI450). The shortage now reaches communications-grade
+  MLCCs for optical modules. Consumer MLCC spot fell about 5% in early
+  October; notebook ODMs expect orders down 10-15% YoY in 4Q26. Japan's import
+  price index rose 24.5% YoY in September (nickel, copper and silver for
+  electrodes). Murata says capacity falls far short and brought its expansion
+  forward, but new capacity is unlikely before 2028. 1Q27 price talks start in
+  November 2026, and Japanese makers look likely to follow Samsung
+  Electro-Mechanics' price increases.
+- Korean NAND capex (14 December, citing Morgan Stanley's checks via Economy
+  Tribune and Seoul Economic Daily): Samsung has limited plans to add NAND
+  wafer capacity for the next 18-24 months and puts its NAND money into
+  migration; SK hynix expects migration to drive most of its 2027 NAND supply
+  growth; SK hynix's KRW 80 trillion M17 NAND fab breaks ground in 2027 and
+  runs from 1H29; Kioxia and SanDisk's Kitakami fab produces from FY2029;
+  Samsung's 430+-layer V10 is behind schedule. Samsung puts about 60% of its
+  NAND output into enterprise SSDs and SK hynix gets 60-70% of its NAND
+  revenue from them; 3Q26 eSSD revenue: Samsung $19.21B (+34% QoQ), SK hynix
+  $13.47B (+56.1%), Micron about $11.6B (+66.1%).
+- Top ten IC design houses (18 December): 3Q26 revenue $168.57B (+81% YoY);
+  Broadcom more than $24.6B, with XPUs about 75% of its AI semiconductor
+  revenue (our input is 0.70-0.80), three XPU designs in volume in 2026 and
+  one more due in each of 2027 and 2028; MediaTek ships its first AI ASIC, has
+  a second custom-chip customer and plans volume of its next ASIC in 1Q28;
+  Qualcomm has a multigeneration data-center deal with Amazon (custom
+  inference chips and optical interconnects); Marvell has proposed to acquire
+  Lumentum (already in the InP row's rent column).
+- EML and CW-DFB laser chips (16 December; already in the InP row since WP41):
+  TrendForce also flags policy risk after the US midterms (Democrats took both
+  chambers; data centers were an election issue) and more state and local
+  proposals to pause or restrict data centers.
+
+Method [E]: the NAND facts are in `supply/dram/inputs/memory_signals.json`
+(`nand.makers_capex`); `supply/dram/signals_check.py` (test 6) checks that no
+new Korean or Japanese NAND fab makes wafers before 2029 and that our 2028
+NAND bit supply growth at P50 is below 2027's, and writes the
+`nand_makers_capex` key. The MLCC and moratoria text is in
+`supply/screen/inputs/screen_inputs.json`. The 3Q26 ranking is a source in
+`chain/inputs/chain_inputs.json` (a cross-check of step 4; the chain reads no
+number from it).
+
+Bear case for these reads [I]: (1) Murata's capacity can come sooner if it
+buys tools ahead of plan, and consumer MLCC weakness can free some lines; (2)
+the Korean makers can reverse capex fast if NAND prices hold, and Chinese
+makers (YMTC) still add wafers; the November contract fall stays the bear case
+for the 2028 NAND upside; (3) the new custom-chip designers may serve buyers
+outside our list, so the pressure on Broadcom's share can be smaller than it
+looks.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+Changes:
+- `supply/dram/inputs/memory_signals.json`: `nand.makers_capex` item, one
+  source (11 in all).
+- `supply/dram/signals_check.py`: test 6; checks 8 of 8 pass; the earlier
+  outputs do not change.
+- `supply/screen/inputs/screen_inputs.json`: the `mlcc` row (CPU demand,
+  optical-module parts, 1Q27 prices, no new capacity before 2028,
+  electrode-metal costs), the `moratoria` row (TrendForce's policy note), the
+  `tf_eml` source text and one new source (54 in all);
+  `supply/screen/build_screen.py` re-run (only `screen` and `sources` change;
+  the shock ladder is not re-run).
+- `chain/inputs/chain_inputs.json`: one source (19 in all); no chain output
+  changes.
+- `catalog/registry.json` (memory_street_check, moratoria_and_minerals_screen,
+  chain_wafers_to_tokens). Catalog: 46 assets in 254 files, problems 0. Rent
+  and audit unchanged.
+- `docgen/gen_summary_report.py` and the report with its PDF: the
+  screened-links line, the NAND bullet and the Broadcom sentence (console
+  errors 0).
+- Doc: main tab (rev 1060: fifty-sixth change log, the NAND bullet, a 3Q26
+  cross-check after step 5 of the chip chain; `docgen/check_call_table.py`:
+  bad 0), supply tab (rev 782: the MLCC row, the moratorium counts, a sources
+  line, a memory paragraph), database tab (rev 187: three rows and the update
+  of 2026-12-18).
+
+How to run: `python3 -I supply/screen/build_screen.py` (about 80 seconds) and
+`python3 -I supply/dram/signals_check.py
+supply/dram/inputs/memory_signals.json supply/dram/out` (a few seconds); then
+the catalog chain. No gap-model run.
+
+Sources:
+[TrendForce: AI inference drives CPU and DDR5 demand, with high-capacitance MLCC shortages expected to persist through 1H27 (29 October 2026)](https://www.trendforce.com/presscenter/news/20261029-13284.html)
+[TrendForce: Korean giants turn cautious on NAND capex (14 December 2026)](https://www.trendforce.com/news/2026/12/14/news-korean-giants-turn-cautious-on-nand-capex-samsung-reportedly-sees-limited-wafer-expansion-for-18-24-months/)
+[TrendForce: global top ten IC design houses post 81% YoY revenue growth in 3Q26 (18 December 2026)](https://www.trendforce.com/presscenter/news/20261218-13365.html)
+[TrendForce: EML and CW-DFB LD chips become strategic assets in the AI era (16 December 2026)](https://www.trendforce.com/presscenter/news/20261216-13355.html)
+
 ### Capacitors, InP, Micron's fabs and the NAND contract turn (WP50; 2026-12-18)
 
 Result [I]: four TrendForce items of 2-18 December sharpen two calls and
@@ -7341,7 +7447,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
 | `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws). Reads the workstream outputs and the gap model and feeds nothing back |
-| `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 18 sources; 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks |
+| `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 19 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks |
 | `chain/out/chain.json`, `chain/out/chain_table.md` | Output of the chain: the eight steps by year (P50, with P10-P90 for GW and tokens), the checks against WS2, WS3 and WS4b, and the tables of the main tab's section "Chip chain, 2025-2030" |
 | `supply/standby/build_standby.py` | Standby generators for US data centers, 2026-2030 (WP32): need (AI grid halls, AI on-site halls, other data centers, replacement) at today's designs, under grid rules and at one-to-one cover, against US supply by maker; P(short), the break-even cover and the AI grid power that waits for sets (40,000 draws). Reads the gap model and feeds nothing back |
 | `supply/standby/inputs/standby_inputs.json` | Hand-kept inputs of the standby check (2026-12-18): 13 sources; price per GW; seven makers with 2026 data-center revenue, growth and US share; cover by hall type and the two rule cases; US replacement need; the non-US loads (non-AI and China AI) for the world check |
@@ -7353,7 +7459,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/gas/inputs/gas_inputs.json` | Hand-kept inputs of the gas check (2026-12-18): EIA STEO numbers, heat rates and load factors by technology, the gas share of marginal grid energy, outside 2030 views, the six regions with their pipeline status and the map of turbines projects to regions |
 | `supply/gas/out/gas_balance.json`, `supply/gas/out/gas_table.md` | Output of the gas check: Bcf/d by year (on-site, grid, total), the checks against EIA (share of dry-output growth, sales growth, power burn), the outside views, the regions and the Jupiter test; feeds the binding map's gas row |
 | `supply/screen/build_screen.py` | Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and ten screen rows (the seventh, NERC's large-load rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's large-load orders, in WP35; the ninth, the federal permitting law BAAJA, in WP38; the tenth, high-capacitance MLCCs for AI servers, in WP50). Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds) |
-| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 53 sources (two on MLCCs and InP substrates added in WP50; five on DOE's backup-generator orders to PJM added in WP43; four on PJM's filings and generator permits added in WP44); SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases) |
+| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 54 sources (TrendForce's MLCC press release added in WP51; two on MLCCs and InP substrates added in WP50; five on DOE's backup-generator orders to PJM added in WP43; four on PJM's filings and generator permits added in WP44); SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases) |
 | `supply/screen/build_shocks.py` | Shock ladder (WP34): each named power shock (the Jupiter slip, generator cover at half of load and in full, SemiAnalysis's and Rystad's moratorium counts; a PJM state hold from WP35; a Northern Virginia hold from WP42) and four combinations cut from the grid line of the gap model's draws in the 20 worlds, with the install-lag credit; adds the two stored Texas cases of WP12. Reads `screen.json`, the standby and gas balances, the gap model and the reconciliation; the base run must give the stored chances; feeds nothing back (about 3 minutes) |
 | `supply/screen/out/shocks.json`, `supply/screen/out/shocks_table.md` | Output of the shock ladder: the cut units, cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the Texas cases, the summary of which shocks flip each year and the NERC screen row |
 | `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md` | Output of the screen: cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the China calendar and the screen table |
@@ -7478,7 +7584,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
 | `supply/dram/inputs/dram_2030_inputs.json` | WS25 (hand-kept, 2026-12-18): fab adds by maker for 2029-2030 with dates and the basis of each, deferral, HBM gigabytes per kW, HBM plan and take-up, bits per wafer, standard DRAM demand by segment, elasticity and maker discipline, NAND, the makers' and bear cases, outside views and past downturns; 31 web sources and two model files |
 | `supply/dram/street_check.py`, `supply/dram/inputs/memory_street.json` | WP24 and WS25: Micron EPS by fiscal quarter and year to fiscal 2030, SK hynix and Samsung memory operating profit, what Micron's share price implies, value per share with and without rent after fiscal 2030; against the Street (26 sources, hand-kept). Output `supply/dram/out/street_check.json` and `.md` |
-| `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
+| `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |

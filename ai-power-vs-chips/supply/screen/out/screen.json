@@ -346,7 +346,7 @@
    "link": "Local moratoriums and opposition",
    "side": "power",
    "verdict_2027": "Does not flip 2027 alone; with the Jupiter slip it reaches the coin-flip line in the extreme case",
-   "verdict_2028": "The larger risk: moratoriums freeze new applications for 2028 projects",
+   "verdict_2028": "The larger risk: moratoriums freeze new applications for 2028 projects; TrendForce (16 Dec 2026) flags more policy risk after the US midterms (Democrats took both chambers; data centers were an election issue), with more state and local proposals to pause or restrict data centers [F]",
    "rent": "Sites with approvals and power (landlords such as Applied Digital, IREN, Core Scientific; land with zoning) gain [I]",
    "covered_by": "This screen; the base rates (WP13, WP16) hold 2025-2026 slips only",
    "label": "[I]"
@@ -405,8 +405,8 @@
    "id": "mlcc",
    "link": "High-capacitance MLCCs (multilayer ceramic capacitors) for AI servers",
    "side": "chips",
-   "verdict_2027": "Short in 1H27: ODMs expect the worst high-end MLCC shortage in 1Q27 and 2Q27, as Vera Rubin shipments ramp from 4Q26 and AMD buys special high-capacitance MLCCs for MI450; Murata (more than 50% of advanced MLCCs) filled its Izumo plant four years early and raised prices to distributors; Japanese material suppliers limit raw-material sales to Taiwanese and Chinese passive makers (TrendForce, 18 Dec 2026)",
-   "verdict_2028": "Eases: Murata plans JPY 1 trillion of capacity over the five years to FY2030; Samsung Electro-Mechanics adds about 20% at Tianjin; Yageo adds capacity in Kaohsiung, Suzhou, Vietnam and Mexico; consumer MLCC stock is high and spot prices soften. A timing and price risk for racks in 1H27, not a GW limit [I]: the short parts are a few high-capacitance types, and the leader already uses price to ration them",
+   "verdict_2027": "Short in 1H27: ODMs expect the worst high-end MLCC shortage in 1Q27 and 2Q27, as Vera Rubin shipments ramp from 4Q26 and AMD buys special high-capacitance MLCCs for MI450; Murata (more than 50% of advanced MLCCs) filled its Izumo plant four years early and raised prices to distributors; Japanese material suppliers limit raw-material sales to Taiwanese and Chinese passive makers (TrendForce, 18 Dec 2026); AI CPUs add demand too, as each CPU needs power modules and DDR5, and the shortage now reaches MLCCs for optical modules; 1Q27 price talks began in November, and Japanese makers look likely to follow Samsung Electro-Mechanics' price increases (TrendForce, 29 Oct 2026)",
+   "verdict_2028": "Eases slowly: Murata says new capacity is unlikely before 2028, even with its plan brought forward (TrendForce, 29 Oct 2026); it plans JPY 1 trillion of capacity over the five years to FY2030; Samsung Electro-Mechanics adds about 20% at Tianjin; Yageo adds capacity in Kaohsiung, Suzhou, Vietnam and Mexico; consumer MLCC stock is high and spot prices soften. A timing and price risk for racks in 1H27, not a GW limit [I]: the short parts are a few high-capacitance types, and the leader already uses price to ration them; electrode metals (nickel, copper, silver) push costs up too (Japan's import prices +24.5% YoY in September)",
    "rent": "Murata; Samsung Electro-Mechanics and Yageo [I]",
    "covered_by": "None (screen only; WS6 racks have no line for passive parts)",
    "label": "[F] / [I]"
@@ -484,6 +484,7 @@
   "tf_eml",
   "tf_inp_daqing",
   "tf_mlcc",
+  "tf_mlcc_pr",
   "ud_822508",
   "ud_baaja_2106",
   "ud_baaja_ferc",

@@ -1,4 +1,6 @@
 """WP48 (2026-12-18): memory signals of 17-18 December 2026 against our memory path.
+WP51 (2026-12-18) adds test 6: the NAND makers' capex discipline (no new Korean or Japanese NAND fab makes wafers
+before 2029) against our 2028 NAND bit supply growth.
 WP50 (2026-12-18) adds test 5: Micron's fab dates and capex mix against our Micron wafer adds, and the
 November NAND contract fall against our NAND path (facts only; no model input moves).
 WP49 (2026-12-18) adds a NAND part (test 4): Micron's view of industry NAND bit shipments and the
@@ -267,6 +269,17 @@ fabs_out = {"facts": {k: MF[k] for k in ("dram_fabs", "nand_fab", "capex_mix", "
             "micron_wafer_growth_p50": {"2027": r(mu_g27, 3), "2028": r(mu_g28, 3)},
             "nand_contract_turn": NCT}
 
+# 6. NAND makers' capex discipline (WP51) ------------------------------------------------------------
+NMC = NS["makers_capex"]
+first_new_fab = min(NMC["new_fab_output_year"].values())
+ns27_g = ND["bit_supply_growth_2027"][1] - 1
+ns28_g = SH["nand_bit_supply_growth_2028"][1] - 1
+checks.append(["NAND capex: no new Korean or Japanese NAND fab makes wafers before 2029, and our 2028 NAND bit supply growth (P50) is below 2027's",
+               first_new_fab >= 2029 and ns28_g < ns27_g, [first_new_fab, r(ns27_g, 3), r(ns28_g, 3)], "first new fab >= 2029; 2028 growth < 2027 growth"])
+capex_out = {"facts": NMC["what"], "new_fab_output_year": NMC["new_fab_output_year"], "first_new_fab_output_year": first_new_fab,
+             "ours_nand_bit_supply_growth_p50": {"2027": r(ns27_g, 3), "2028": r(ns28_g, 3)},
+             "ours_nand_bit_supply_growth_2028_p10_p50_p90": [r(x - 1, 3) for x in SH["nand_bit_supply_growth_2028"]]}
+
 verdict = [
     "Bit growth [E]: Micron's 'low-20%' view of industry DRAM bit shipments fits our 2027 ({:.1f}% P50) but sits below our 2028 range ({:.1f}% P50; P10 {:.1f}%); only about {:.0f}% of our 2028 draws are that low.".format(
         100 * bits["total_supply_growth"]["2027"][1], 100 * gt28, 100 * bits["total_supply_growth"]["2028"][0], 100 * bit_rows["2028"]["micron_p50_percentile_in_ours"]),
@@ -285,6 +298,8 @@ verdict = [
     "NAND contract [E]: the November contract price of mainstream 128Gb MLC NAND fell 8.0% on the month, the first fall since late 2024, and TrendForce sees NAND contract prices turn down in 1Q27, with falls that may deepen through 2027. That fits our 2027 NAND path; it is also the main bear case for the 2028 NAND upside above.",
     "Micron fabs [E]: Micron's dates (ID1 and Tongluo in mid-2027; Japan and ID2 in mid-2028) are the same fabs as our Micron adds (+{:.0f}k wafers a month in 2027 and +{:.0f}k in 2028, or {:.0f}% and {:.0f}% on the year before) and within about a quarter of our timing. Construction nears half of FY2027 capex (about one-third in FY2026), so capex growth overstates near-term tool adds; this supports reading Micron's low-20% bit view as a capacity limit, not only as discipline [I].".format(
         MW["add_2027"][1], MW["add_2028"][1], 100 * mu_g27, 100 * mu_g28),
+    "NAND capex [E]: Samsung and SK hynix add little NAND wafer capacity before 2029 (Samsung limited for 18-24 months; SK hynix's M17 runs from 1H29; Kioxia and SanDisk's Kitakami from FY2029), so 2028 NAND bits come mostly from process migration. Our 2028 NAND bit supply growth ({:.0f}% at P50; {:.0f}-{:.0f}%) is already below 2027 ({:.1f}%), so this fits our supply side; with the makers holding wafers flat, it supports the WP49 read that our 2028 NAND price path ({:.2f} of 2027) is low. The November contract fall stays the bear case.".format(
+        100 * ns28_g, 100 * (SH["nand_bit_supply_growth_2028"][0] - 1), 100 * (SH["nand_bit_supply_growth_2028"][2] - 1), 100 * ns27_g, NB["avg_2028_vs_avg_2027"][1]),
 ]
 
 out = {
@@ -308,6 +323,7 @@ out = {
     "commitments": commit,
     "nand": nand_out,
     "micron_fabs": fabs_out,
+    "nand_makers_capex": capex_out,
     "china_lta": MS["china_lta"],
     "also_read_no_change": MS["also_read_no_change"],
     "verdict": verdict,
@@ -377,6 +393,9 @@ L += ["", "## Micron fabs and capex mix (WP50)", "",
       "| Capex mix | {}; {} | not modeled (wafer adds are set by fab) |".format(MF["capex_mix"], MF["capex_level"]),
       "| Why low-20% bit growth | {} | our 2028 DRAM bit growth is higher (see the bit-growth table) |".format(MF["why_low_20"]),
       "| HBM | {} | fits our 2027 HBM path |".format(MF["hbm"])]
+L += ["", "## NAND makers' capex (WP51)", "",
+      "Facts [F]: " + NMC["what"], "",
+      "First new Korean or Japanese NAND fab output: {}. Our NAND bit supply growth at P50 [E]: 2027 {:.1f}%, 2028 {:.1f}%.".format(first_new_fab, 100 * ns27_g, 100 * ns28_g)]
 L += ["", "## Verdict", ""] + ["- " + v for v in verdict]
 L += ["", "Checks: {} of {} pass.".format(len(checks) - out["checks_failed"], len(checks))]
 with open(os.path.join(OUT, "signals_check.md"), "w") as f:

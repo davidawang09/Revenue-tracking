@@ -81,6 +81,12 @@ Contract turn [F]: DRAMeXchange (via Hankyung): the average contract price of ma
 | Why low-20% bit growth | each HBM generation (HBM3E to HBM4 and HBM4E through 2028, then HBM5) needs more wafers for the same bits, and LPDDR6 has larger dies; Micron gives these as the reasons for bit supply growth in the low-20% range in 2027 and 2028 | our 2028 DRAM bit growth is higher (see the bit-growth table) |
 | HBM | price and volume are set for all of Micron's 2027 HBM supply; HBM4 shipments pass HBM3E in early 2027; HBM4E samples at several customers; a first custom HBM5 program with a large customer | fits our 2027 HBM path |
 
+## NAND makers' capex (WP51)
+
+Facts [F]: Morgan Stanley's supply-chain checks, via Economy Tribune and Seoul Economic Daily (TrendForce, 14 Dec 2026): NAND makers outside China plan cautious capex as prices weaken. Samsung told a global bank it has limited plans to add NAND wafer capacity for the next 18-24 months and puts its NAND money into process migration; SK hynix expects migration to drive most of its 2027 NAND supply growth and will match tool spending to demand; SK hynix's KRW 80 trillion M17 NAND fab (Cheongju) breaks ground in 2027 and runs from 1H29; Kioxia and SanDisk's Kitakami fab produces from FY2029; Samsung's 430+-layer V10 NAND is behind schedule, near the pilot stage. Enterprise SSDs carry the profit: Samsung puts about 60% of its NAND output into eSSDs and SK hynix gets 60-70% of its NAND revenue from them; 3Q26 eSSD revenue: Samsung $19.21B (+34% QoQ, about 32% share), SK hynix $13.47B (+56.1%, 22.4%), Micron about $11.6B (+66.1%).
+
+First new Korean or Japanese NAND fab output: 2029. Our NAND bit supply growth at P50 [E]: 2027 27.5%, 2028 20.0%.
+
 ## Verdict
 
 - Bit growth [E]: Micron's 'low-20%' view of industry DRAM bit shipments fits our 2027 (20.6% P50) but sits below our 2028 range (32.4% P50; P10 25.1%); only about 3% of our 2028 draws are that low.
@@ -92,5 +98,6 @@ Contract turn [F]: DRAMeXchange (via Hankyung): the average contract price of ma
 - NAND price [E]: our 2028 NAND path (2028 average 0.77 of 2027) is a set pace, not tied to our NAND balance: it implies a price elasticity of 0.15, against 0.3-0.5 in the DRAM rule. At the rule the 2028 average is 0.91 of 2027 at our own surplus (0.88-0.93) and 0.96 at Micron's pace; NAND revenue in calendar 2028 is then 18% or 29% above our base.
 - NAND contract [E]: the November contract price of mainstream 128Gb MLC NAND fell 8.0% on the month, the first fall since late 2024, and TrendForce sees NAND contract prices turn down in 1Q27, with falls that may deepen through 2027. That fits our 2027 NAND path; it is also the main bear case for the 2028 NAND upside above.
 - Micron fabs [E]: Micron's dates (ID1 and Tongluo in mid-2027; Japan and ID2 in mid-2028) are the same fabs as our Micron adds (+50k wafers a month in 2027 and +115k in 2028, or 13% and 27% on the year before) and within about a quarter of our timing. Construction nears half of FY2027 capex (about one-third in FY2026), so capex growth overstates near-term tool adds; this supports reading Micron's low-20% bit view as a capacity limit, not only as discipline [I].
+- NAND capex [E]: Samsung and SK hynix add little NAND wafer capacity before 2029 (Samsung limited for 18-24 months; SK hynix's M17 runs from 1H29; Kioxia and SanDisk's Kitakami from FY2029), so 2028 NAND bits come mostly from process migration. Our 2028 NAND bit supply growth (20% at P50; 15-27%) is already below 2027 (27.5%), so this fits our supply side; with the makers holding wafers flat, it supports the WP49 read that our 2028 NAND price path (0.77 of 2027) is low. The November contract fall stays the bear case.
 
-Checks: 7 of 7 pass.
+Checks: 8 of 8 pass.
