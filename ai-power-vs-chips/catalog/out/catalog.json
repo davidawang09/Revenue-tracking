@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 35,
- "n_files": 171,
+ "n_assets": 36,
+ "n_files": 174,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1400,7 +1400,9 @@
     "supply/credit/inputs/credit_inputs.json::sources"
    ],
    "paths": [
-    "supply/credit/"
+    "supply/credit/build_credit.py",
+    "supply/credit/inputs/credit_inputs.json",
+    "supply/credit/out/credit_balance.json"
    ],
    "source": "Lease and tariff terms (Virginia GS-5, Texas SB 6 rules), debt documents and prices through press",
    "source_type": "regulator filings, press",
@@ -1431,6 +1433,55 @@
     "supply/credit/inputs/credit_inputs.json::sources": 26
    },
    "last_commit": "2026-12-18",
+   "access_check": null
+  },
+  {
+   "id": "credit_debt_by_site",
+   "ws": "WP15",
+   "title": "Named AI debt by site and power evidence (2027-2028)",
+   "side": "credit",
+   "link": "credit, sites",
+   "record": "instrument (22: size, kind, collateral, holder, price, tenant, backstop, sites, label, sources) x site (18 site keys joined to the site ledger) x year and evidence grade; late debt at the low, mid and high base rates; sensitivities (the model's MISO cap, Jupiter's outside date)",
+   "count": [
+    "supply/credit/inputs/debt_by_site.json::instruments",
+    "supply/credit/inputs/debt_by_site.json::sites",
+    "supply/credit/inputs/debt_by_site.json::sources"
+   ],
+   "paths": [
+    "supply/credit/debt_by_site.py",
+    "supply/credit/inputs/debt_by_site.json",
+    "supply/credit/out/debt_by_site.json"
+   ],
+   "source": "Issuer releases (TeraWulf, Applied Digital, Galaxy, CoreWeave, Apollo, Lambda) and press (Bloomberg, DatacenterDynamics, Fortune, the FT via The Star, Bisnow, Bank of America newsroom, Utility Dive, Baxtel, Blockspace, StorageNewsletter, Kirkland & Ellis, Pulse 2.0) through search snippets; Epoch AI for the cross-check",
+   "source_type": "issuer releases, press",
+   "host": "search snippets; epoch.ai",
+   "access": "session",
+   "as_of": "2026-12-18",
+   "label": "F / F2 / E / I",
+   "gap": "Sizes are facility sizes at closing, not drawn amounts. The split of a loan across a site's years by MW, the CoreWeave fleet mix, the Dalton load and the El Paso split are estimates [E]. Corporate bonds, converts, equity and facilities outside the US are out of scope. Most terms come from press reports, not loan documents (sec.gov is blocked).",
+   "feeds": "reads the site ledger, the on-time base rates and the credit model's idle-chip cost; does not feed the gap model; the twenty-sixth update and the decision page of the main tab; the supply tab's credit section; the summary report",
+   "files": [
+    {
+     "path": "supply/credit/debt_by_site.py",
+     "what": null
+    },
+    {
+     "path": "supply/credit/inputs/debt_by_site.json",
+     "what": null
+    },
+    {
+     "path": "supply/credit/out/debt_by_site.json",
+     "what": null
+    }
+   ],
+   "n_files": 3,
+   "bytes": 100303,
+   "record_counts": {
+    "supply/credit/inputs/debt_by_site.json::instruments": 22,
+    "supply/credit/inputs/debt_by_site.json::sites": 18,
+    "supply/credit/inputs/debt_by_site.json::sources": 32
+   },
+   "last_commit": null,
    "access_check": null
   },
   {
@@ -2078,7 +2129,7 @@
    "version": "v4.11 + base rates",
    "date": "2026-12-18",
    "kind": "test on the model's draws, and outside reports",
-   "what": "On-time base rates by evidence grade (sites/arrival_rates.py): each grade of the 2027 and 2028 power numbers cut by the rate that 2025-2026 projects kept, 50-90% of the 2027 slip in 2028, seven cases on the gap model's draws (2027 21.1 GW, 17.6-23.8; 2028 33.9 GW, 28.5-36.6; chance that chips are the limit 15% in 2027 and 70% in 2028 on the reconciled chip mix); Goldman Sachs's US note of 2026-11-24 in the reconciliation (18/28/52 GW; outside medians 26.5 GW for 2027 and 52.0 GW for 2028); weights and blends unchanged; base unchanged, 76 cases. Credit at these rates (supply/credit/build_credit.py, views.base_rates): idle-chip cost $61.45B in 2027 and $76.85B in 2028 (mean, reconciled chip mix; $35.5B and $30.1B at the model's power); idle-power charges in 2028 $1.8B ($7.0B)",
+   "what": "On-time base rates by evidence grade (sites/arrival_rates.py): each grade of the 2027 and 2028 power numbers cut by the rate that 2025-2026 projects kept, 50-90% of the 2027 slip in 2028, seven cases on the gap model's draws (2027 21.1 GW, 17.6-23.8; 2028 33.9 GW, 28.5-36.6; chance that chips are the limit 15% in 2027 and 70% in 2028 on the reconciled chip mix); Goldman Sachs's US note of 2026-11-24 in the reconciliation (18/28/52 GW; outside medians 26.5 GW for 2027 and 52.0 GW for 2028); weights and blends unchanged; base unchanged, 76 cases. Credit at these rates (supply/credit/build_credit.py, views.base_rates): idle-chip cost $61.45B in 2027 and $76.85B in 2028 (mean, reconciled chip mix; $35.5B and $30.1B at the model's power); idle-power charges in 2028 $1.8B ($7.0B). Named AI debt by site (supply/credit/debt_by_site.py): $165B of 2025-2026 instruments, 80% on power that is on or grade 1; late at the mid rates $9.4B in 2027 and $13.0B in 2028",
    "replaces": "the grades as a count of documents only, with no rate of arrival; Goldman's global note read for the US as its US figure"
   }
  ],

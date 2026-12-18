@@ -1,0 +1,781 @@
+{
+ "_about": "WP15 (WORKPLAN row 38; 2026-12-18): named AI debt of 2025-2026 (project loans, site bonds, SPV bonds and GPU-backed loans) mapped to the site ledger's power evidence for 2027 and 2028. Each instrument names its site(s). sites/out/site_ledger.tsv gives each site's new power by year (facility MW; a company-dated phase row in 2027 is taken back in 2028, when the tracked site steps by its full amount). supply/credit/debt_by_site.py gives each site-year a grade with the rules of sites/site_ledger.py: a named grid site with a step in the year is grade 1; an on-site plant takes the grade of its permit class (P1 = 1, P2 = 2, P3 and P4 = 3, P5 and P6 = 4); load with no named site takes the grade of its region's utility evidence. Then it applies the on-time base rates of sites/inputs/arrival_base_rates.json. Labels: F = read on the issuer's own page or filing; F2 = search summary or secondary report [F, secondary]; E = our estimate; I = our inference. Hand-kept: edit the text, do not re-dump.",
+ "as_of": "2026-12-18",
+ "scope": "Named US instruments of $1B or more that finance one site or one contract, closed or priced from January 2025 to December 2026. Not in scope: corporate bonds of the hyperscalers, Oracle and CoreWeave (they are not tied to one site), equity and preferred equity (SB Energy Milam), converts (Nebius, Cipher), and facilities outside the US (Fluidstack's Macquarie facility starts in Iceland). Applied Digital's proposed $1.49B Delta Forge notes are out because no closing was found.",
+ "facility_kw_per_gpu_b300": [
+  2.6,
+  2.79,
+  2.97
+ ],
+ "facility_kw_basis": "supply/facility_power/out/facility_power_balance.json, products.b300.facility_kw_per_pkg (low, mid, high) [E]",
+ "sofr_pct": 3.65,
+ "sofr_basis": "SOFR + 225 bp is about 5.9% (SemiAnalysis, in supply/credit/inputs/credit_inputs.json), thus SOFR is about 3.65% [E]. Floating loans: rate = SOFR + spread_bp.",
+ "default_rate_pct": {"developer": 6.15, "miner / colo": 7.75, "neocloud": 7.9, "xAI": 10.0, "hyperscaler SPV": 7.0},
+ "default_rate_basis": "For instruments with no rate found [E]: developers as the Vantage loans (SOFR + 250 bp); miners and colos at the median coupon of the notes found (6.75-9.25%); neoclouds at CoreWeave's weighted-average cost of debt at Q3 2026 (7.9%) [F2]; xAI at the credit model's mid financing rate for neoclouds and SpaceX/xAI (10%); hyperscaler SPVs between the two Meta deals (6.6-7.5%).",
+ "sites": {
+  "frontier": {
+   "text": "Vantage Frontier, Shackelford County TX (OpenAI / Oracle)",
+   "region": "ERCOT",
+   "rows": [
+    "OpenAI Stargate Shackelford"
+   ],
+   "permit_project": "OpenAI/Oracle/Vantage Frontier, Shackelford TX (VoltaGrid, 2.3-2.58 GW)"
+  },
+  "port_washington": {
+   "text": "Vantage Lighthouse, Port Washington WI (OpenAI / Oracle)",
+   "region": "MISO",
+   "rows": [
+    "Stargate Port Washington, WI - first phase",
+    "OpenAI Stargate Wisconsin"
+   ]
+  },
+  "abilene": {
+   "text": "Crusoe / Blue Owl / Primary Digital, Abilene TX (OpenAI / Oracle)",
+   "region": "ERCOT",
+   "rows": [
+    "OpenAI Stargate Abilene"
+   ],
+   "both_grid_share": 1.0,
+   "both_basis": "Grid service with an on-site gas plant as backup; the tracker steps the site in 2026 [E]."
+  },
+  "saline": {
+   "text": "Related Digital, Saline Township MI (OpenAI / Oracle)",
+   "region": "MISO",
+   "rows": [
+    "Stargate Saline Township, MI - first phase",
+    "OpenAI Stargate Michigan"
+   ]
+  },
+  "jupiter": {
+   "text": "Project Jupiter, Dona Ana County NM (Oracle / STACK; OpenAI)",
+   "region": "WECC",
+   "rows": [
+    "Stargate Dona Ana County, NM - first phase",
+    "OpenAI Stargate New Mexico"
+   ],
+   "permit_project": "Oracle/OpenAI Project Jupiter NM (Bloom 2.45 GW)"
+  },
+  "hyperion": {
+   "text": "Meta Hyperion, Richland Parish LA",
+   "region": "MISO",
+   "rows": [
+    "Meta Hyperion"
+   ]
+  },
+  "el_paso": {
+   "text": "Meta El Paso TX (more than 440 MW in 2027; up to 1 GW by 2029)",
+   "region": "WECC",
+   "rows": [],
+   "override": {
+    "years": {
+     "2027": 0.44,
+     "2028": 0.035,
+     "after_2028": 0.525
+    },
+    "grade_mix": {
+     "2027": {
+      "1": 0.486,
+      "3": 0.514
+     },
+     "2028": {
+      "1": 1.0
+     }
+    }
+   },
+   "basis": "El Paso Electric's filing for the 366 MW plant (the Texas PUC approved it in December 2026) puts the campus's demand at more than 440 MW by 2027 and possibly 1 GW by 2029; the plant runs islanded, not tied to El Paso Electric's grid, for a 5-year bridge period, and Meta pays its full cost [F2]. The debt is split by those MW [E]: 2027 = 440 of 1,000 MW; 2028 = the plant's last 35 MW of load in the ledger; after 2028 = the rest. In 2027 the plant gives 214 MW of load in the ledger (P1, grade 1, 49% of 440 MW); the other 226 MW has a filed date but no named supply: WECC load with no named site is grade 3 [E]. The part after 2028 has no named power source.",
+   "sources": ["udive_elpaso", "baxtel_elpaso"]
+  },
+  "river_bend": {
+   "text": "Hut 8 River Bend, West Feliciana Parish LA (Fluidstack / Anthropic; Google backstop)",
+   "region": "MISO",
+   "rows": [
+    "Anthropic River Bend"
+   ]
+  },
+  "lake_mariner": {
+   "text": "TeraWulf Lake Mariner NY (Fluidstack / Anthropic; Google backstop)",
+   "region": "NY/NE",
+   "rows": [
+    "Anthropic Lake Mariner"
+   ]
+  },
+  "barber_lake": {
+   "text": "Cipher Barber Lake TX (Fluidstack / Anthropic; Google backstop)",
+   "region": "ERCOT",
+   "rows": [
+    "Anthropic Barber Lake"
+   ]
+  },
+  "ellendale": {
+   "text": "Applied Digital Polaris Forge 1, Ellendale ND (CoreWeave)",
+   "region": "MISO",
+   "rows": [
+    "CoreWeave Ellendale ND"
+   ]
+  },
+  "polaris_forge_2": {
+   "text": "Applied Digital Polaris Forge 2, Harwood ND (an investment-grade hyperscaler)",
+   "region": "MISO",
+   "rows": [
+    "Applied Digital Polaris Forge 2"
+   ]
+  },
+  "helios": {
+   "text": "Galaxy Helios, Dickens County TX (CoreWeave)",
+   "region": "ERCOT",
+   "rows": [
+    "Coreweave Helios",
+    "Galaxy Helios, Phase II"
+   ]
+  },
+  "colossus_2": {
+   "text": "xAI Colossus 2, Memphis TN and Southaven MS",
+   "region": "SERC",
+   "rows": [
+    "Colossus 2"
+   ],
+   "both_grade_mix": {
+    "2027": {
+     "1": 0.66,
+     "4": 0.34
+    }
+   },
+   "both_basis": "Grid (TVA, MLGW) with on-site turbines. The ledger grades xAI's 2027 on-site nameplate as 790 MW P1 (the permitted 41-turbine plant) and 400 MW P5 (the Doosan units at Southaven): 66% and 34% [E]."
+  },
+  "coreweave_fleet": {
+   "text": "CoreWeave sites in the ledger (Ellendale, Lancaster, Chester, Muskogee, Denton, Helios, Dalton, Marble)",
+   "region": "several",
+   "rows": [
+    "CoreWeave Ellendale ND",
+    "CoreWeave Lancaster Greenfield site",
+    "CoreWeave Chester VA",
+    "CoreWeave Muskogee OK",
+    "CoreWeave Denton TX",
+    "Coreweave Helios",
+    "Galaxy Helios, Phase II",
+    "CoreWeave Dalton 1 & 2",
+    "CoreWeave Marble NC"
+   ]
+  },
+  "dalton_meta": {
+   "text": "CoreWeave Dalton GA for Meta (about 60,000 GPUs)",
+   "region": "SERC",
+   "rows": [
+    "CoreWeave Dalton 1 & 2"
+   ],
+   "unnamed_mw": "gpu_load",
+   "gpus": 60000,
+   "years_of_unnamed_load": {
+    "2027": 1.0
+   },
+   "basis": "Secondary reports tie the facility to about 60,000 GPUs at a Dalton GA data center for Meta [F2]. At 2.6-2.97 kW of facility power per B300-class GPU [E] that is about 0.16-0.18 GW. The ledger's Dalton site is 40 MW (on in 2026). The rest is SERC grid load with no named site, taken in 2027 (the facility closed in December 2026 and draws in stages) [E]: SERC has no utility document with a 2027 date, thus grade 3 [E]."
+  },
+  "iren_childress": {
+   "text": "IREN Childress TX (Horizon halls for Microsoft)",
+   "region": "ERCOT",
+   "rows": [],
+   "override": {
+    "years": {
+     "on": 1.0
+    }
+   },
+   "basis": "Not in the ledger. IREN's Childress campus runs on its own ERCOT connection (750 MW), which is energized; the risk is the halls and the chips, not the power [F2, E]."
+  },
+  "lambda_fleet": {
+   "text": "Lambda sites (several; not named in the filings found)",
+   "region": "several",
+   "rows": [],
+   "override": {
+    "years": {
+     "unmapped": 1.0
+    }
+   },
+   "basis": "No site is named for either facility [F2]."
+  }
+ },
+ "instruments": [
+  {
+   "id": "vantage_frontier",
+   "name": "Vantage Frontier construction loan",
+   "borrower": "Vantage Data Centers (Frontier campus)",
+   "kind": "construction loan",
+   "collateral": "site",
+   "holder": "developer",
+   "size_b": 23.25,
+   "date": "2025-09 (launch); nearly syndicated by 2026-04",
+   "price": "about SOFR + 250 bp",
+   "rate_pct": null,
+   "spread_bp": 250,
+   "term": "4 years and two 1-year extensions",
+   "tenant": "Oracle (for OpenAI)",
+   "backstop": "none found",
+   "sites": {
+    "frontier": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "bbg_38b",
+    "dcd_22b"
+   ],
+   "note": "Part of the $38B JPMorgan / MUFG package for two Vantage campuses; an earlier report gave $22B for Frontier."
+  },
+  {
+   "id": "vantage_port_washington",
+   "name": "Vantage Port Washington construction loan",
+   "borrower": "Vantage Data Centers (Lighthouse campus)",
+   "kind": "construction loan",
+   "collateral": "site",
+   "holder": "developer",
+   "size_b": 14.75,
+   "date": "2025-09 (launch)",
+   "price": "about SOFR + 250 bp",
+   "rate_pct": null,
+   "spread_bp": 250,
+   "term": "4 years and two 1-year extensions",
+   "tenant": "Oracle (for OpenAI)",
+   "backstop": "none found",
+   "sites": {
+    "port_washington": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "bbg_38b"
+   ],
+   "note": "The rest of the $38B package. The Wisconsin part was not final when the Texas part was nearly syndicated."
+  },
+  {
+   "id": "abilene_jpm",
+   "name": "Abilene construction loans (phases 1 and 2)",
+   "borrower": "Crusoe / Blue Owl / Primary Digital joint venture",
+   "kind": "construction loan",
+   "collateral": "site",
+   "holder": "developer",
+   "size_b": 9.4,
+   "date": "2025-01 ($2.3B) and 2025-05 ($7.1B)",
+   "price": "not found",
+   "rate_pct": null,
+   "term": "not found",
+   "tenant": "Oracle (for OpenAI)",
+   "backstop": "none found",
+   "sites": {
+    "abilene": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "bbg_abilene_23",
+    "bbg_abilene_71"
+   ],
+   "note": "Two JPMorgan-led loans."
+  },
+  {
+   "id": "related_saline",
+   "name": "Related Digital Saline financing (debt part)",
+   "borrower": "Related Digital",
+   "kind": "construction and long-term debt",
+   "collateral": "site",
+   "holder": "developer",
+   "size_b": 14.0,
+   "date": "2026-04-24",
+   "price": "fixed-rate long-term debt anchored by PIMCO; Bank of America",
+   "rate_pct": null,
+   "term": "long-term",
+   "tenant": "Oracle (for OpenAI)",
+   "backstop": "none found",
+   "sites": {
+    "saline": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "bofa_saline",
+    "bisnow_saline"
+   ],
+   "note": "About $16B of financing in total; about $14B of it is debt, the rest is equity from Related and Blackstone."
+  },
+  {
+   "id": "jupiter_loan",
+   "name": "Project Jupiter project loan",
+   "borrower": "STACK Infrastructure / BorderPlex Digital Assets (Project Jupiter)",
+   "kind": "project loan",
+   "collateral": "site",
+   "holder": "developer",
+   "size_b": 18.0,
+   "date": "2025-11",
+   "price": "quoted 89-91 cents (FT, 2026-09); HSBC sold about $300M at about 85 cents",
+   "rate_pct": null,
+   "term": "not found",
+   "tenant": "Oracle (for OpenAI)",
+   "backstop": "none found",
+   "sites": {
+    "jupiter": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "bbg_jupiter",
+    "ft_jupiter",
+    "sa_half"
+   ],
+   "note": "About 20 banks. SemiAnalysis (2026-06-18): first power moved to 2029 for lack of gas pipeline capacity; the turbine applications were withdrawn and fuel cells filed instead.",
+   "outside_first_power": 2029,
+   "outside_basis": "SemiAnalysis's date. The ledger keeps the site in 2027-2028 at grade 3 (pending permit); the sensitivity takes all of the loan's 2027-2028 power as late."
+  },
+  {
+   "id": "meta_beignet",
+   "name": "Beignet Investor LLC senior secured bonds (Hyperion)",
+   "borrower": "Beignet Investor LLC (Blue Owl and Meta joint venture)",
+   "kind": "SPV bonds",
+   "collateral": "site",
+   "holder": "hyperscaler SPV",
+   "size_b": 27.3,
+   "date": "2025-10",
+   "price": "6.581%, A+",
+   "rate_pct": 6.581,
+   "term": "to 2049",
+   "tenant": "Meta",
+   "backstop": "Meta residual-value guarantee (capped)",
+   "sites": {
+    "hyperion": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "fortune_hyperion"
+   ],
+   "note": "Meta's lease starts at completion; 4-year first term, renewable."
+  },
+  {
+   "id": "meta_sopaipilla",
+   "name": "Sopaipilla Investor senior secured notes (El Paso)",
+   "borrower": "Sopaipilla Investor (80% of the El Paso project)",
+   "kind": "SPV notes",
+   "collateral": "site",
+   "holder": "hyperscaler SPV",
+   "size_b": 12.4,
+   "size_range_b": [
+    12.3,
+    12.5
+   ],
+   "date": "2026-07",
+   "price": "about 7.5%",
+   "rate_pct": 7.5,
+   "term": "not found",
+   "tenant": "Meta",
+   "backstop": "not found",
+   "sites": {
+    "el_paso": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "tnw_elpaso"
+   ],
+   "note": "Reports give $12.3-12.5B; we use the mid point."
+  },
+  {
+   "id": "hut8_river_bend",
+   "name": "Hut 8 River Bend senior secured bonds",
+   "borrower": "Hut 8 (River Bend campus)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 3.25,
+   "date": "2026-Q2",
+   "price": "BBB- (investment grade)",
+   "rate_pct": null,
+   "term": "not found",
+   "tenant": "Fluidstack (Anthropic); $7B lease over 15 years",
+   "backstop": "Google",
+   "sites": {
+    "river_bend": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "dcd_hut8"
+   ],
+   "note": "245 MW of IT."
+  },
+  {
+   "id": "wulf_compute",
+   "name": "WULF Compute senior secured notes",
+   "borrower": "TeraWulf (WULF Compute LLC)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 3.2,
+   "date": "2025-10-23",
+   "price": "7.75%",
+   "rate_pct": 7.75,
+   "term": "due October 2030",
+   "tenant": "Fluidstack (Anthropic)",
+   "backstop": "Google ($3.2B)",
+   "sites": {
+    "lake_mariner": 1.0
+   },
+   "label": "F",
+   "sources": [
+    "wulf_notes"
+   ],
+   "note": "Morgan Stanley."
+  },
+  {
+   "id": "cipher_compute",
+   "name": "Cipher Compute senior secured notes (with the add-on)",
+   "borrower": "Cipher Mining (Cipher Compute LLC)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 1.733,
+   "date": "2025-11 ($1.4B) and the $333M add-on",
+   "price": "7.125%",
+   "rate_pct": 7.125,
+   "term": "due November 2030",
+   "tenant": "Fluidstack (Anthropic)",
+   "backstop": "Google ($1.4B)",
+   "sites": {
+    "barber_lake": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "cifr_notes"
+   ],
+   "note": "168 MW at Barber Lake."
+  },
+  {
+   "id": "apld_computeco",
+   "name": "APLD ComputeCo senior secured notes (ELN-02 and ELN-03)",
+   "borrower": "Applied Digital (APLD ComputeCo LLC)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 2.35,
+   "date": "2025-11-14",
+   "price": "9.25%, issued at 97",
+   "rate_pct": 9.25,
+   "term": "due December 2030",
+   "tenant": "CoreWeave",
+   "backstop": "none found",
+   "sites": {
+    "ellendale": 1.0
+   },
+   "label": "F",
+   "sources": [
+    "apld_235"
+   ],
+   "note": "Polaris Forge 1 (400 MW lease to CoreWeave)."
+  },
+  {
+   "id": "apld_computeco3",
+   "name": "APLD ComputeCo 3 senior secured notes (ELN-04)",
+   "borrower": "Applied Digital (ComputeCo 3)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 1.59,
+   "date": "2026-06",
+   "price": "7.0%",
+   "rate_pct": 7.0,
+   "term": "due 2031",
+   "tenant": "CoreWeave",
+   "backstop": "none found",
+   "sites": {
+    "ellendale": 1.0
+   },
+   "years": {
+    "2027": 1.0
+   },
+   "years_basis": "The notes fund the fourth building (150 MW), the last step of the site [E].",
+   "label": "F2",
+   "sources": [
+    "apld_159"
+   ],
+   "note": "150 MW."
+  },
+  {
+   "id": "apld_computeco2",
+   "name": "APLD ComputeCo 2 senior secured notes (Polaris Forge 2)",
+   "borrower": "Applied Digital (ComputeCo 2)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 2.15,
+   "date": "2026-03",
+   "price": "6.75%, issued at 98",
+   "rate_pct": 6.75,
+   "term": "due 2031",
+   "tenant": "an investment-grade hyperscaler (not named)",
+   "backstop": "none found",
+   "sites": {
+    "polaris_forge_2": 1.0
+   },
+   "label": "F",
+   "sources": [
+    "apld_215"
+   ],
+   "note": "200 MW."
+  },
+  {
+   "id": "galaxy_helios",
+   "name": "Galaxy Helios project financing (phase 1)",
+   "borrower": "Galaxy Digital (Helios)",
+   "kind": "project loan",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 1.4,
+   "date": "2025-08",
+   "price": "not found; 80% of cost",
+   "rate_pct": null,
+   "term": "36 months",
+   "tenant": "CoreWeave (800 MW, 15 years)",
+   "backstop": "none found",
+   "sites": {
+    "helios": 1.0
+   },
+   "years": {
+    "on": 1.0
+   },
+   "years_basis": "Phase 1 is the 2026 step of the site [E].",
+   "label": "F",
+   "sources": [
+    "galaxy_helios"
+   ],
+   "note": ""
+  },
+  {
+   "id": "crwv_ddtl3",
+   "name": "CoreWeave DDTL 3.0",
+   "borrower": "CoreWeave Compute Acquisition Co. VII",
+   "kind": "GPU-backed loan",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 2.6,
+   "date": "2025-07-31",
+   "price": "SOFR + 400 bp",
+   "rate_pct": null,
+   "spread_bp": 400,
+   "term": "due 2030-08-21",
+   "tenant": "OpenAI",
+   "backstop": "none",
+   "sites": {
+    "coreweave_fleet": 1.0
+   },
+   "years": {
+    "on": 1.0
+   },
+   "years_basis": "Closed in July 2025 for the OpenAI contract: the chips are in halls that are on by the end of 2026 [E].",
+   "label": "F",
+   "sources": [
+    "crwv_ddtl3"
+   ],
+   "note": "Morgan Stanley and MUFG."
+  },
+  {
+   "id": "crwv_ddtl4",
+   "name": "CoreWeave DDTL 4.0",
+   "borrower": "CoreWeave (special-purpose borrower)",
+   "kind": "GPU-backed loan",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 8.5,
+   "date": "2026-03-30",
+   "price": "SOFR + 225 bp; A3",
+   "rate_pct": null,
+   "spread_bp": 225,
+   "term": "due 2032",
+   "tenant": "Meta",
+   "backstop": "none",
+   "sites": {
+    "coreweave_fleet": 1.0
+   },
+   "label": "F",
+   "sources": [
+    "crwv_ddtl4",
+    "bbg_ddtl4_meta"
+   ],
+   "note": "First investment-grade GPU-backed loan; Blackstone anchor."
+  },
+  {
+   "id": "crwv_ddtl5",
+   "name": "CoreWeave DDTL 5.0",
+   "borrower": "CoreWeave (special-purpose borrower)",
+   "kind": "GPU-backed loan",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 3.1,
+   "date": "2026-05-18",
+   "price": "not found",
+   "rate_pct": null,
+   "term": "not found",
+   "tenant": "not found",
+   "backstop": "none",
+   "sites": {
+    "coreweave_fleet": 1.0
+   },
+   "label": "F",
+   "sources": [
+    "crwv_ddtl5"
+   ],
+   "note": "Syndicated in the public loan market."
+  },
+  {
+   "id": "crwv_ddtl55",
+   "name": "CoreWeave DDTL 5.5",
+   "borrower": "CoreWeave Financing DDTL V-V",
+   "kind": "GPU-backed loan",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 2.6,
+   "date": "2026-08",
+   "price": "SOFR + 550 bp",
+   "rate_pct": null,
+   "spread_bp": 550,
+   "term": "not found",
+   "tenant": "not found",
+   "backstop": "none",
+   "sites": {
+    "coreweave_fleet": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "kirkland_crwv"
+   ],
+   "note": ""
+  },
+  {
+   "id": "crwv_ddtl45",
+   "name": "CoreWeave DDTL 4.5",
+   "borrower": "CoreWeave (special-purpose borrower)",
+   "kind": "GPU-backed loan",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 4.3,
+   "date": "2026-12-14",
+   "price": "SOFR + 300 bp; A- (Fitch), Baa1 (Moody's)",
+   "rate_pct": null,
+   "spread_bp": 300,
+   "term": "not found",
+   "tenant": "an investment-grade customer (Meta in secondary reports)",
+   "backstop": "none",
+   "sites": {
+    "dalton_meta": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "dcd_ddtl45",
+    "pulse2_ddtl45"
+   ],
+   "note": "Morgan Stanley and MUFG. Its second investment-grade facility."
+  },
+  {
+   "id": "xai_valor",
+   "name": "Valor Compute Infrastructure (xAI) capital solution",
+   "borrower": "Valor Compute Infrastructure (for xAI)",
+   "kind": "GPU-backed financing",
+   "collateral": "chips",
+   "holder": "xAI",
+   "size_b": 3.5,
+   "date": "2026-01",
+   "price": "not found",
+   "rate_pct": null,
+   "term": "not found",
+   "tenant": "xAI",
+   "backstop": "none found",
+   "sites": {
+    "colossus_2": 1.0
+   },
+   "label": "F",
+   "sources": [
+    "apollo_valor"
+   ],
+   "note": "Apollo-led; part of a $5.4B compute transaction."
+  },
+  {
+   "id": "iren_gpu",
+   "name": "IREN GPU financing (Microsoft contract)",
+   "borrower": "IREN",
+   "kind": "GPU-backed loan and notes",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 3.65,
+   "date": "2026",
+   "price": "DDTL $1.55B at SOFR + 225 bp; notes $2.1B at 5.96%",
+   "rate_pct": 5.93,
+   "rate_basis": "Blend of the DDTL ($1.55B at SOFR + 225 bp) and the notes ($2.1B at 5.96%) [E].",
+   "term": "due 2031",
+   "tenant": "Microsoft",
+   "backstop": "none",
+   "sites": {
+    "iren_childress": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "iren_gpu"
+   ],
+   "note": "With Microsoft's prepayments it funds about 96% of $5.81B of GPU capex."
+  },
+  {
+   "id": "lambda",
+   "name": "Lambda term loan B and DDTL",
+   "borrower": "Lambda",
+   "kind": "GPU-backed loans",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 1.934,
+   "date": "2026-08/09 ($926M TLB) and 2026-10 ($1.008B DDTL)",
+   "price": "TLB SOFR + 300 bp (Baa2); DDTL 6.78% fixed (Baa1)",
+   "rate_pct": 6.72,
+   "rate_basis": "Blend of the term loan B ($926M at SOFR + 300 bp) and the DDTL ($1.008B at 6.78%) [E].",
+   "term": "TLB due December 2030",
+   "tenant": "investment-grade customers",
+   "backstop": "none",
+   "sites": {
+    "lambda_fleet": 1.0
+   },
+   "label": "F2",
+   "sources": [
+    "lambda_tlb",
+    "lambda_ddtl"
+   ],
+   "note": ""
+  }
+ ],
+ "cross_checks": [
+  {
+   "item": "Epoch AI: loans to the Fluidstack / Anthropic campuses",
+   "value": "About $15.2B of loans by five companies for about 1.43 GW of critical IT, most of it with conditional support from Google.",
+   "label": "F",
+   "source": "epoch_fin",
+   "use": "Our three named Fluidstack sites (River Bend, Lake Mariner, Barber Lake) hold $8.2B of it; the rest is at sites the ledger does not hold (for example Hut 8 Beacon Point)."
+  }
+ ],
+ "sources": {
+  "bbg_38b": "Bloomberg, 2025-09-04, Banks ready $38 billion of debt for data centers tied to Oracle. https://www.bloomberg.com/news/articles/2025-09-04/banks-ready-38-billion-of-debt-for-data-centers-tied-to-oracle",
+  "dcd_22b": "DatacenterDynamics, JPMorgan and MUFG close to securing $22bn financing for Vantage's Texas data center project. https://www.datacenterdynamics.com/en/news/jpmorgan-and-mufg-close-to-securing-22bn-financing-for-vantages-texas-data-center-project/",
+  "bbg_abilene_23": "Bloomberg, 2025-01-22, JPMorgan lends $2.3 billion for Blue Owl-tied Oracle data center. https://www.bloomberg.com/news/articles/2025-01-22/jpmorgan-lends-2-3-billion-for-blue-owl-tied-oracle-data-center",
+  "bbg_abilene_71": "Bloomberg, 2025-05-22, JPMorgan leads $7.1 billion loan for Blue Owl-tied data center. https://www.bloomberg.com/news/articles/2025-05-22/jpmorgan-leads-7-1-billion-loan-for-blue-owl-tied-data-center",
+  "bofa_saline": "Bank of America newsroom, 2026-04, Related Digital announces financing for $16 billion Oracle data center. https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/04/related-digital-announces-financing-for--16-billion-oracle-data-.html",
+  "bisnow_saline": "Bisnow, Despite skepticism, Related, Oracle land $16B data center financing. https://www.bisnow.com/national/news/data-center-capital-markets/despite-skepticism-related-oracle-land-16b-data-center-financing-133963",
+  "bbg_jupiter": "Bloomberg, 2025-11-07, Banks lend $18 billion for Oracle-tied data center in New Mexico. https://www.bloomberg.com/news/articles/2025-11-07/banks-lend-18-billion-for-oracle-tied-data-center-in-new-mexico",
+  "ft_jupiter": "The Star (Financial Times report), 2026-09-19, Oracle's $18 billion data center debt under pressure. https://www.thestar.com.my/tech/tech-news/2026/09/19/oracle039s-18-billion-data-center-debt-under-pressure-ft-reports",
+  "sa_half": "SemiAnalysis, 2026-06-18, Stop Saying Half of 2026 US Datacenter Capacity Is Canceled (free part). https://newsletter.semianalysis.com/",
+  "fortune_hyperion": "Fortune, 2025-10-31, Meta's $27 billion bet turns AI compute into Wall Street's hottest new investment. https://fortune.com/2025/10/31/metas-27-billion-bet-turns-ai-compute-into-wall-streets-hottest-new-investment/",
+  "tnw_elpaso": "The Next Web, BlackRock $12bn Meta El Paso data centre debt. https://thenextweb.com/news/blackrock-12bn-meta-el-paso-data-centre-debt",
+  "dcd_hut8": "DatacenterDynamics, Hut 8 selling $3.25bn in bonds to finance Google and Anthropic-backed River Bend AI data center campus. https://www.datacenterdynamics.com/en/news/hut-8-selling-325bn-in-bonds-to-finance-google-and-anthropic-backed-river-bend-ai-data-center-campus/",
+  "wulf_notes": "TeraWulf, Pricing of $3.2 billion of senior secured notes. https://investors.terawulf.com/news-events/press-releases/detail/119/terawulf-inc-announces-pricing-of-3-2-billion-of-senior/",
+  "cifr_notes": "Finviz (Cipher Mining release), Pricing of $1.4 billion of senior secured notes. https://finviz.com/news/220065/cipher-mining-inc-announces-pricing-of-14-billion-of-senior-secured-notes",
+  "apld_235": "GlobeNewswire, 2025-11-14, Applied Digital announces pricing of $2.35 billion of senior secured notes. https://www.globenewswire.com/news-release/2025/11/14/3187967/0/en/Applied-Digital-Announces-Pricing-of-2-35-Billion-of-Senior-Secured-Notes.html",
+  "apld_215": "Applied Digital, Pricing of $2.15 billion of senior secured notes. https://ir.applieddigital.com/news-events/press-releases/detail/146/applied-digital-announces-pricing-of-2-15-billion-of/",
+  "apld_159": "Barchart (Applied Digital release), Pricing of $1.59 billion of senior secured notes to fund the fourth building at Polaris Forge 1. https://www.barchart.com/story/news/2388252/applied-digital-announces-pricing-of-1-59-billion-of-senior-secured-notes-to-fund-the-fourth-building-at-polaris-forge-1",
+  "galaxy_helios": "Galaxy, Galaxy closes Helios project financing. https://www.galaxy.com/newsroom/galaxy-closes-helios-project-financing",
+  "crwv_ddtl3": "CoreWeave, 2025-07-31, CoreWeave closes $2.6 billion secured debt financing facility. https://investors.coreweave.com/news/news-details/2025/CoreWeave-Closes-2-6-Billion-Secured-Debt-Financing-Facility-Strengthening-Market-Position-as-AI-Cloud-Leader/default.aspx",
+  "crwv_ddtl4": "Business Wire, 2026-03-30, CoreWeave closes landmark $8.5 billion financing facility. https://www.businesswire.com/news/home/20260330529766/en/CoreWeave-Closes-Landmark-$8.5-Billion-Financing-Facility-Achieving-First-Investment-Grade-Rated-GPU-backed-Financing",
+  "bbg_ddtl4_meta": "Bloomberg, 2026-03-31, CoreWeave raises $8.5 billion GPU loan backed by Meta deal. https://www.bloomberg.com/news/articles/2026-03-31/coreweave-crwv-raises-8-5-billion-gpu-loan-backed-by-meta-deal",
+  "crwv_ddtl5": "Business Wire, 2026-05-18, CoreWeave closes $3.1 billion loan facility. https://www.businesswire.com/news/home/20260518337916/en/CoreWeave-Closes-3.1-Billion-Loan-Facility-Expanding-Access-to-Public-Markets-for-GPU-Backed-Financing",
+  "kirkland_crwv": "Kirkland & Ellis, 2026-08, Kirkland advises CoreWeave on $2.6 billion loan facility. https://www.kirkland.com/news/press-release/2026/08/kirkland-advises-coreweave-on-2-6-b-loan-facility-expanding-financing-flexibility",
+  "dcd_ddtl45": "DatacenterDynamics, 2026-12, CoreWeave secures further $4.3 billion credit facility for GPU purchases. https://www.datacenterdynamics.com/en/news/coreweave-secures-further-43-billion-credit-facility-for-gpu-purchases/",
+  "pulse2_ddtl45": "Pulse 2.0, 2026-12, CoreWeave closes $4.3 billion investment-grade financing facility. https://pulse2.com/coreweave-closes-4-3-billion-investment-grade-financing-facility-to-expand-ai-cloud-infrastructure/",
+  "apollo_valor": "Apollo, 2026-01, Apollo backs $5.4 billion Valor and xAI data center compute infrastructure transaction with $3.5 billion capital solution. https://www.apollo.com/insights-news/pressreleases/2026/01/apollo-backs-5-4-billion-valor-and-xai-data-center-compute-infrastructure-transaction-with-3-5-billion-capital-solution-3214463",
+  "iren_gpu": "Blockspace, IREN closes GPU financing for Microsoft AI contract. https://blockspace.media/insight/iren-closes-gpu-financing-microsoft-ai/",
+  "lambda_ddtl": "Lambda, Lambda closes $1 billion senior secured fixed-rate financing. https://lambda.ai/blog/lambda-closes-1-billion-senior-secured-fixed-rate-financing",
+  "lambda_tlb": "StorageNewsletter, 2026-09-22, Lambda closes $926 million senior secured term loan B facility. https://www.storagenewsletter.com/2026/09/22/lambda-closes-926-million-senior-secured-term-loan-b-facility-backing-gpu-deployment-for-an-investment-grade-customer/",
+  "epoch_fin": "Epoch AI, Will financing bottleneck AI compute? https://epoch.ai/gradient-updates/will-financing-bottleneck-ai-compute",
+  "udive_elpaso": "Utility Dive, Texas PUC approves El Paso Electric's $500M gas plant to serve Meta data center. https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/",
+  "baxtel_elpaso": "Baxtel, Texas PUC approves 366 MW gas plant for Meta's El Paso data center. https://baxtel.com/news/texas-puc-approves-366mw-gas-plant-for-meta-s-el-paso-data-center"
+ }
+}

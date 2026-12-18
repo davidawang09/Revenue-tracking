@@ -1,0 +1,2644 @@
+{
+ "about": "WP15 (WORKPLAN row 38; 2026-12-18): named AI debt of 2025-2026 by site and by the evidence grade of the site's power in 2027 and 2028, and the part that is late at the on-time base rates. $B of principal at closing (facility size for delayed-draw loans). A grade applies to the year in which the site's power steps: 'on by end-2026' is power that the site ledger has switched on by the end of 2026. Late = the share of a grade's power that is not switched on in its year (1 - on-time rate). The grades and rates are estimates [E]; the instruments are facts [F] or secondary facts [F2], as labelled in the input.",
+ "inputs": [
+  "supply/credit/inputs/debt_by_site.json",
+  "sites/out/site_ledger.tsv",
+  "sites/out/site_ledger.json",
+  "sites/inputs/arrival_base_rates.json",
+  "supply/credit/out/credit_balance.json",
+  "supply/credit/inputs/credit_inputs.json"
+ ],
+ "rates": {
+  "2027": {
+   "low": {
+    "1": 0.8,
+    "2g": 0.9,
+    "2o": 0.6,
+    "3": 0.35,
+    "4": 0.2
+   },
+   "mid": {
+    "1": 0.9,
+    "2g": 1.0,
+    "2o": 0.7,
+    "3": 0.5,
+    "4": 0.35
+   },
+   "high": {
+    "1": 1.0,
+    "2g": 1.0,
+    "2o": 0.8,
+    "3": 0.65,
+    "4": 0.5
+   }
+  },
+  "2028": {
+   "low": {
+    "1": 0.8,
+    "2g": 0.9,
+    "2o": 0.6,
+    "3": 0.2915,
+    "4": 0.1666
+   },
+   "mid": {
+    "1": 0.9,
+    "2g": 1.0,
+    "2o": 0.7,
+    "3": 0.5,
+    "4": 0.35
+   },
+   "high": {
+    "1": 1.0,
+    "2g": 1.0,
+    "2o": 0.8,
+    "3": 0.65,
+    "4": 0.5
+   }
+  }
+ },
+ "carry_in": {
+  "low": 0.5,
+  "mid": 0.7,
+  "high": 0.9,
+  "label": "I",
+  "basis": "Share of the 2027 slip that is switched on in 2028. Currence: more than a quarter of 2025's expected capacity missed its date, and most slips are months, not years. SemiAnalysis: the projects that die are announcements that never ordered equipment. The rest of the slip goes past 2028 or is cancelled."
+ },
+ "miso_model_cap": {
+  "2027": 0.821,
+  "2028": 0.819
+ },
+ "sites": {
+  "frontier": {
+   "text": "Vantage Frontier, Shackelford County TX (OpenAI / Oracle)",
+   "region": "ERCOT",
+   "rows": [
+    "OpenAI Stargate Shackelford"
+   ],
+   "adds_mw": {
+    "2026": 0,
+    "2027": 588,
+    "2028": 1372
+   },
+   "named_adds_mw": {
+    "2026": 0,
+    "2027": 588,
+    "2028": 1372
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "2027": 0.3,
+    "2028": 0.7
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 1.0
+    },
+    "2028": {
+     "1": 1.0
+    }
+   },
+   "basis": null
+  },
+  "port_washington": {
+   "text": "Vantage Lighthouse, Port Washington WI (OpenAI / Oracle)",
+   "region": "MISO",
+   "rows": [
+    "Stargate Port Washington, WI - first phase",
+    "OpenAI Stargate Wisconsin"
+   ],
+   "adds_mw": {
+    "2026": 0,
+    "2027": 650,
+    "2028": 650
+   },
+   "named_adds_mw": {
+    "2026": 0,
+    "2027": 650,
+    "2028": 650
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "2027": 0.5,
+    "2028": 0.5
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 1.0
+    },
+    "2028": {
+     "1": 1.0
+    }
+   },
+   "basis": null
+  },
+  "abilene": {
+   "text": "Crusoe / Blue Owl / Primary Digital, Abilene TX (OpenAI / Oracle)",
+   "region": "ERCOT",
+   "rows": [
+    "OpenAI Stargate Abilene"
+   ],
+   "adds_mw": {
+    "2026": 866,
+    "2027": 0,
+    "2028": 0
+   },
+   "named_adds_mw": {
+    "2026": 866,
+    "2027": 0,
+    "2028": 0
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "on": 1.0
+   },
+   "grade_mix": {
+    "2027": {},
+    "2028": {}
+   },
+   "basis": "Grid service with an on-site gas plant as backup; the tracker steps the site in 2026 [E]."
+  },
+  "saline": {
+   "text": "Related Digital, Saline Township MI (OpenAI / Oracle)",
+   "region": "MISO",
+   "rows": [
+    "Stargate Saline Township, MI - first phase",
+    "OpenAI Stargate Michigan"
+   ],
+   "adds_mw": {
+    "2026": 0,
+    "2027": 350,
+    "2028": 1033
+   },
+   "named_adds_mw": {
+    "2026": 0,
+    "2027": 350,
+    "2028": 1033
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "2027": 0.2531,
+    "2028": 0.7469
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 1.0
+    },
+    "2028": {
+     "1": 1.0
+    }
+   },
+   "basis": null
+  },
+  "jupiter": {
+   "text": "Project Jupiter, Dona Ana County NM (Oracle / STACK; OpenAI)",
+   "region": "WECC",
+   "rows": [
+    "Stargate Dona Ana County, NM - first phase",
+    "OpenAI Stargate New Mexico"
+   ],
+   "adds_mw": {
+    "2026": 0,
+    "2027": 600,
+    "2028": 1850
+   },
+   "named_adds_mw": {
+    "2026": 0,
+    "2027": 600,
+    "2028": 1850
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "2027": 0.2449,
+    "2028": 0.7551
+   },
+   "grade_mix": {
+    "2027": {
+     "3": 1.0
+    },
+    "2028": {
+     "3": 1.0
+    }
+   },
+   "basis": null
+  },
+  "hyperion": {
+   "text": "Meta Hyperion, Richland Parish LA",
+   "region": "MISO",
+   "rows": [
+    "Meta Hyperion"
+   ],
+   "adds_mw": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 1508
+   },
+   "named_adds_mw": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 1508
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "2028": 1.0
+   },
+   "grade_mix": {
+    "2027": {},
+    "2028": {
+     "1": 1.0
+    }
+   },
+   "basis": null
+  },
+  "el_paso": {
+   "text": "Meta El Paso TX (more than 440 MW in 2027; up to 1 GW by 2029)",
+   "region": "WECC",
+   "rows": [],
+   "adds_mw": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 0
+   },
+   "named_adds_mw": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 0
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "2027": 0.44,
+    "2028": 0.035,
+    "after_2028": 0.525
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 0.486,
+     "3": 0.514
+    },
+    "2028": {
+     "1": 1.0
+    }
+   },
+   "basis": "El Paso Electric's filing for the 366 MW plant (the Texas PUC approved it in December 2026) puts the campus's demand at more than 440 MW by 2027 and possibly 1 GW by 2029; the plant runs islanded, not tied to El Paso Electric's grid, for a 5-year bridge period, and Meta pays its full cost [F2]. The debt is split by those MW [E]: 2027 = 440 of 1,000 MW; 2028 = the plant's last 35 MW of load in the ledger; after 2028 = the rest. In 2027 the plant gives 214 MW of load in the ledger (P1, grade 1, 49% of 440 MW); the other 226 MW has a filed date but no named supply: WECC load with no named site is grade 3 [E]. The part after 2028 has no named power source."
+  },
+  "river_bend": {
+   "text": "Hut 8 River Bend, West Feliciana Parish LA (Fluidstack / Anthropic; Google backstop)",
+   "region": "MISO",
+   "rows": [
+    "Anthropic River Bend"
+   ],
+   "adds_mw": {
+    "2026": 0,
+    "2027": 330,
+    "2028": 0
+   },
+   "named_adds_mw": {
+    "2026": 0,
+    "2027": 330,
+    "2028": 0
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "2027": 1.0
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 1.0
+    },
+    "2028": {}
+   },
+   "basis": null
+  },
+  "lake_mariner": {
+   "text": "TeraWulf Lake Mariner NY (Fluidstack / Anthropic; Google backstop)",
+   "region": "NY/NE",
+   "rows": [
+    "Anthropic Lake Mariner"
+   ],
+   "adds_mw": {
+    "2026": 245,
+    "2027": 196,
+    "2028": 0
+   },
+   "named_adds_mw": {
+    "2026": 245,
+    "2027": 196,
+    "2028": 0
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "on": 0.5556,
+    "2027": 0.4444
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 1.0
+    },
+    "2028": {}
+   },
+   "basis": null
+  },
+  "barber_lake": {
+   "text": "Cipher Barber Lake TX (Fluidstack / Anthropic; Google backstop)",
+   "region": "ERCOT",
+   "rows": [
+    "Anthropic Barber Lake"
+   ],
+   "adds_mw": {
+    "2026": 244,
+    "2027": 56,
+    "2028": 0
+   },
+   "named_adds_mw": {
+    "2026": 244,
+    "2027": 56,
+    "2028": 0
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "on": 0.8133,
+    "2027": 0.1867
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 1.0
+    },
+    "2028": {}
+   },
+   "basis": null
+  },
+  "ellendale": {
+   "text": "Applied Digital Polaris Forge 1, Ellendale ND (CoreWeave)",
+   "region": "MISO",
+   "rows": [
+    "CoreWeave Ellendale ND"
+   ],
+   "adds_mw": {
+    "2026": 26,
+    "2027": 406,
+    "2028": 0
+   },
+   "named_adds_mw": {
+    "2026": 26,
+    "2027": 406,
+    "2028": 0
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "on": 0.0602,
+    "2027": 0.9398
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 1.0
+    },
+    "2028": {}
+   },
+   "basis": null
+  },
+  "polaris_forge_2": {
+   "text": "Applied Digital Polaris Forge 2, Harwood ND (an investment-grade hyperscaler)",
+   "region": "MISO",
+   "rows": [
+    "Applied Digital Polaris Forge 2"
+   ],
+   "adds_mw": {
+    "2026": 98,
+    "2027": 162,
+    "2028": 0
+   },
+   "named_adds_mw": {
+    "2026": 98,
+    "2027": 162,
+    "2028": 0
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "on": 0.3769,
+    "2027": 0.6231
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 1.0
+    },
+    "2028": {}
+   },
+   "basis": null
+  },
+  "helios": {
+   "text": "Galaxy Helios, Dickens County TX (CoreWeave)",
+   "region": "ERCOT",
+   "rows": [
+    "Coreweave Helios",
+    "Galaxy Helios, Phase II"
+   ],
+   "adds_mw": {
+    "2026": 200,
+    "2027": 338,
+    "2028": 62
+   },
+   "named_adds_mw": {
+    "2026": 200,
+    "2027": 338,
+    "2028": 62
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "on": 0.3333,
+    "2027": 0.5633,
+    "2028": 0.1033
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 1.0
+    },
+    "2028": {
+     "1": 1.0
+    }
+   },
+   "basis": null
+  },
+  "colossus_2": {
+   "text": "xAI Colossus 2, Memphis TN and Southaven MS",
+   "region": "SERC",
+   "rows": [
+    "Colossus 2"
+   ],
+   "adds_mw": {
+    "2026": 1357,
+    "2027": 715,
+    "2028": 0
+   },
+   "named_adds_mw": {
+    "2026": 1357,
+    "2027": 715,
+    "2028": 0
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "on": 0.6549,
+    "2027": 0.3451
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 0.66,
+     "4": 0.34
+    },
+    "2028": {}
+   },
+   "basis": "Grid (TVA, MLGW) with on-site turbines. The ledger grades xAI's 2027 on-site nameplate as 790 MW P1 (the permitted 41-turbine plant) and 400 MW P5 (the Doosan units at Southaven): 66% and 34% [E]."
+  },
+  "coreweave_fleet": {
+   "text": "CoreWeave sites in the ledger (Ellendale, Lancaster, Chester, Muskogee, Denton, Helios, Dalton, Marble)",
+   "region": "several",
+   "rows": [
+    "CoreWeave Ellendale ND",
+    "CoreWeave Lancaster Greenfield site",
+    "CoreWeave Chester VA",
+    "CoreWeave Muskogee OK",
+    "CoreWeave Denton TX",
+    "Coreweave Helios",
+    "Galaxy Helios, Phase II",
+    "CoreWeave Dalton 1 & 2",
+    "CoreWeave Marble NC"
+   ],
+   "adds_mw": {
+    "2026": 804,
+    "2027": 1062,
+    "2028": 62
+   },
+   "named_adds_mw": {
+    "2026": 804,
+    "2027": 1062,
+    "2028": 62
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "on": 0.417,
+    "2027": 0.5508,
+    "2028": 0.0322
+   },
+   "grade_mix": {
+    "2027": {
+     "1": 1.0
+    },
+    "2028": {
+     "1": 1.0
+    }
+   },
+   "basis": null
+  },
+  "dalton_meta": {
+   "text": "CoreWeave Dalton GA for Meta (about 60,000 GPUs)",
+   "region": "SERC",
+   "rows": [
+    "CoreWeave Dalton 1 & 2"
+   ],
+   "adds_mw": {
+    "2026": 40,
+    "2027": 127,
+    "2028": 0
+   },
+   "named_adds_mw": {
+    "2026": 40,
+    "2027": 0,
+    "2028": 0
+   },
+   "gpu_load_mw": [
+    156,
+    167,
+    178
+   ],
+   "split": {
+    "on": 0.2389,
+    "2027": 0.7611
+   },
+   "grade_mix": {
+    "2027": {
+     "3": 1.0
+    },
+    "2028": {}
+   },
+   "basis": "Secondary reports tie the facility to about 60,000 GPUs at a Dalton GA data center for Meta [F2]. At 2.6-2.97 kW of facility power per B300-class GPU [E] that is about 0.16-0.18 GW. The ledger's Dalton site is 40 MW (on in 2026). The rest is SERC grid load with no named site, taken in 2027 (the facility closed in December 2026 and draws in stages) [E]: SERC has no utility document with a 2027 date, thus grade 3 [E]."
+  },
+  "iren_childress": {
+   "text": "IREN Childress TX (Horizon halls for Microsoft)",
+   "region": "ERCOT",
+   "rows": [],
+   "adds_mw": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 0
+   },
+   "named_adds_mw": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 0
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "on": 1.0
+   },
+   "grade_mix": {
+    "2027": {},
+    "2028": {}
+   },
+   "basis": "Not in the ledger. IREN's Childress campus runs on its own ERCOT connection (750 MW), which is energized; the risk is the halls and the chips, not the power [F2, E]."
+  },
+  "lambda_fleet": {
+   "text": "Lambda sites (several; not named in the filings found)",
+   "region": "several",
+   "rows": [],
+   "adds_mw": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 0
+   },
+   "named_adds_mw": {
+    "2026": 0,
+    "2027": 0,
+    "2028": 0
+   },
+   "gpu_load_mw": null,
+   "split": {
+    "unmapped": 1.0
+   },
+   "grade_mix": {
+    "2027": {},
+    "2028": {}
+   },
+   "basis": "No site is named for either facility [F2]."
+  }
+ },
+ "debt_by_site_b": {
+  "frontier": 23.25,
+  "port_washington": 14.75,
+  "abilene": 9.4,
+  "saline": 14.0,
+  "jupiter": 18.0,
+  "hyperion": 27.3,
+  "el_paso": 12.4,
+  "river_bend": 3.25,
+  "lake_mariner": 3.2,
+  "barber_lake": 1.733,
+  "ellendale": 3.94,
+  "polaris_forge_2": 2.15,
+  "helios": 1.4,
+  "coreweave_fleet": 16.8,
+  "dalton_meta": 4.3,
+  "colossus_2": 3.5,
+  "iren_childress": 3.65,
+  "lambda_fleet": 1.934
+ },
+ "instruments": [
+  {
+   "id": "vantage_frontier",
+   "name": "Vantage Frontier construction loan",
+   "borrower": "Vantage Data Centers (Frontier campus)",
+   "kind": "construction loan",
+   "collateral": "site",
+   "holder": "developer",
+   "size_b": 23.25,
+   "date": "2025-09 (launch); nearly syndicated by 2026-04",
+   "price": "about SOFR + 250 bp",
+   "tenant": "Oracle (for OpenAI)",
+   "backstop": "none found",
+   "sites": {
+    "frontier": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 6.15,
+   "coupon_basis": "SOFR 3.65% + 250 bp",
+   "total_b": 23.25,
+   "on_by_end_2026_b": 0.0,
+   "y2027_b": {
+    "total": 6.97,
+    "grade_1": 6.97,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 16.27,
+    "grade_1": 16.27,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 1.39,
+     "mid": 0.7,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 3.25,
+     "mid": 1.63,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 3.95,
+    "mid": 1.84,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.043,
+    "2028": 0.1
+   }
+  },
+  {
+   "id": "vantage_port_washington",
+   "name": "Vantage Port Washington construction loan",
+   "borrower": "Vantage Data Centers (Lighthouse campus)",
+   "kind": "construction loan",
+   "collateral": "site",
+   "holder": "developer",
+   "size_b": 14.75,
+   "date": "2025-09 (launch)",
+   "price": "about SOFR + 250 bp",
+   "tenant": "Oracle (for OpenAI)",
+   "backstop": "none found",
+   "sites": {
+    "port_washington": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 6.15,
+   "coupon_basis": "SOFR 3.65% + 250 bp",
+   "total_b": 14.75,
+   "on_by_end_2026_b": 0.0,
+   "y2027_b": {
+    "total": 7.38,
+    "grade_1": 7.38,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 7.38,
+    "grade_1": 7.38,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 1.47,
+     "mid": 0.74,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 1.47,
+     "mid": 0.74,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 2.21,
+    "mid": 0.96,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.045,
+    "2028": 0.045
+   }
+  },
+  {
+   "id": "abilene_jpm",
+   "name": "Abilene construction loans (phases 1 and 2)",
+   "borrower": "Crusoe / Blue Owl / Primary Digital joint venture",
+   "kind": "construction loan",
+   "collateral": "site",
+   "holder": "developer",
+   "size_b": 9.4,
+   "date": "2025-01 ($2.3B) and 2025-05 ($7.1B)",
+   "price": "not found",
+   "tenant": "Oracle (for OpenAI)",
+   "backstop": "none found",
+   "sites": {
+    "abilene": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 6.15,
+   "coupon_basis": "default for developer [E]",
+   "total_b": 9.4,
+   "on_by_end_2026_b": 9.4,
+   "y2027_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.0,
+    "mid": 0.0,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.0,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "related_saline",
+   "name": "Related Digital Saline financing (debt part)",
+   "borrower": "Related Digital",
+   "kind": "construction and long-term debt",
+   "collateral": "site",
+   "holder": "developer",
+   "size_b": 14.0,
+   "date": "2026-04-24",
+   "price": "fixed-rate long-term debt anchored by PIMCO; Bank of America",
+   "tenant": "Oracle (for OpenAI)",
+   "backstop": "none found",
+   "sites": {
+    "saline": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 6.15,
+   "coupon_basis": "default for developer [E]",
+   "total_b": 14.0,
+   "on_by_end_2026_b": 0.0,
+   "y2027_b": {
+    "total": 3.54,
+    "grade_1": 3.54,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 10.46,
+    "grade_1": 10.46,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.71,
+     "mid": 0.35,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 2.09,
+     "mid": 1.05,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 2.45,
+    "mid": 1.15,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.022,
+    "2028": 0.064
+   }
+  },
+  {
+   "id": "jupiter_loan",
+   "name": "Project Jupiter project loan",
+   "borrower": "STACK Infrastructure / BorderPlex Digital Assets (Project Jupiter)",
+   "kind": "project loan",
+   "collateral": "site",
+   "holder": "developer",
+   "size_b": 18.0,
+   "date": "2025-11",
+   "price": "quoted 89-91 cents (FT, 2026-09); HSBC sold about $300M at about 85 cents",
+   "tenant": "Oracle (for OpenAI)",
+   "backstop": "none found",
+   "sites": {
+    "jupiter": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 6.15,
+   "coupon_basis": "default for developer [E]",
+   "total_b": 18.0,
+   "on_by_end_2026_b": 0.0,
+   "y2027_b": {
+    "total": 4.41,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 4.41,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 13.59,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 13.59,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 2.87,
+     "mid": 2.2,
+     "high": 1.54
+    },
+    "2028": {
+     "low": 9.63,
+     "mid": 6.8,
+     "high": 4.76
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 11.06,
+    "mid": 7.46,
+    "high": 4.91
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.136,
+    "2028": 0.418
+   }
+  },
+  {
+   "id": "meta_beignet",
+   "name": "Beignet Investor LLC senior secured bonds (Hyperion)",
+   "borrower": "Beignet Investor LLC (Blue Owl and Meta joint venture)",
+   "kind": "SPV bonds",
+   "collateral": "site",
+   "holder": "hyperscaler SPV",
+   "size_b": 27.3,
+   "date": "2025-10",
+   "price": "6.581%, A+",
+   "tenant": "Meta",
+   "backstop": "Meta residual-value guarantee (capped)",
+   "sites": {
+    "hyperion": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 6.581,
+   "coupon_basis": "given",
+   "total_b": 27.3,
+   "on_by_end_2026_b": 0.0,
+   "y2027_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 27.3,
+    "grade_1": 27.3,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 5.46,
+     "mid": 2.73,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 5.46,
+    "mid": 2.73,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.0,
+    "2028": 0.18
+   }
+  },
+  {
+   "id": "meta_sopaipilla",
+   "name": "Sopaipilla Investor senior secured notes (El Paso)",
+   "borrower": "Sopaipilla Investor (80% of the El Paso project)",
+   "kind": "SPV notes",
+   "collateral": "site",
+   "holder": "hyperscaler SPV",
+   "size_b": 12.4,
+   "date": "2026-07",
+   "price": "about 7.5%",
+   "tenant": "Meta",
+   "backstop": "not found",
+   "sites": {
+    "el_paso": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 7.5,
+   "coupon_basis": "given",
+   "total_b": 12.4,
+   "on_by_end_2026_b": 0.0,
+   "y2027_b": {
+    "total": 5.46,
+    "grade_1": 2.65,
+    "grade_2": 0.0,
+    "grade_3": 2.8,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.43,
+    "grade_1": 0.43,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 6.51,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 2.35,
+     "mid": 1.67,
+     "high": 0.98
+    },
+    "2028": {
+     "low": 0.09,
+     "mid": 0.04,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 1.26,
+    "mid": 0.54,
+    "high": 0.1
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.125,
+    "2028": 0.003
+   }
+  },
+  {
+   "id": "hut8_river_bend",
+   "name": "Hut 8 River Bend senior secured bonds",
+   "borrower": "Hut 8 (River Bend campus)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 3.25,
+   "date": "2026-Q2",
+   "price": "BBB- (investment grade)",
+   "tenant": "Fluidstack (Anthropic); $7B lease over 15 years",
+   "backstop": "Google",
+   "sites": {
+    "river_bend": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 7.75,
+   "coupon_basis": "default for miner / colo [E]",
+   "total_b": 3.25,
+   "on_by_end_2026_b": 0.0,
+   "y2027_b": {
+    "total": 3.25,
+    "grade_1": 3.25,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.65,
+     "mid": 0.32,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.32,
+    "mid": 0.1,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.025,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "wulf_compute",
+   "name": "WULF Compute senior secured notes",
+   "borrower": "TeraWulf (WULF Compute LLC)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 3.2,
+   "date": "2025-10-23",
+   "price": "7.75%",
+   "tenant": "Fluidstack (Anthropic)",
+   "backstop": "Google ($3.2B)",
+   "sites": {
+    "lake_mariner": 1.0
+   },
+   "label": "F",
+   "coupon_pct": 7.75,
+   "coupon_basis": "given",
+   "total_b": 3.2,
+   "on_by_end_2026_b": 1.78,
+   "y2027_b": {
+    "total": 1.42,
+    "grade_1": 1.42,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.28,
+     "mid": 0.14,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.14,
+    "mid": 0.04,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.011,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "cipher_compute",
+   "name": "Cipher Compute senior secured notes (with the add-on)",
+   "borrower": "Cipher Mining (Cipher Compute LLC)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 1.733,
+   "date": "2025-11 ($1.4B) and the $333M add-on",
+   "price": "7.125%",
+   "tenant": "Fluidstack (Anthropic)",
+   "backstop": "Google ($1.4B)",
+   "sites": {
+    "barber_lake": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 7.125,
+   "coupon_basis": "given",
+   "total_b": 1.73,
+   "on_by_end_2026_b": 1.41,
+   "y2027_b": {
+    "total": 0.32,
+    "grade_1": 0.32,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.06,
+     "mid": 0.03,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.03,
+    "mid": 0.01,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.002,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "apld_computeco",
+   "name": "APLD ComputeCo senior secured notes (ELN-02 and ELN-03)",
+   "borrower": "Applied Digital (APLD ComputeCo LLC)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 2.35,
+   "date": "2025-11-14",
+   "price": "9.25%, issued at 97",
+   "tenant": "CoreWeave",
+   "backstop": "none found",
+   "sites": {
+    "ellendale": 1.0
+   },
+   "label": "F",
+   "coupon_pct": 9.25,
+   "coupon_basis": "given",
+   "total_b": 2.35,
+   "on_by_end_2026_b": 0.14,
+   "y2027_b": {
+    "total": 2.21,
+    "grade_1": 2.21,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.44,
+     "mid": 0.22,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.22,
+    "mid": 0.07,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.02,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "apld_computeco3",
+   "name": "APLD ComputeCo 3 senior secured notes (ELN-04)",
+   "borrower": "Applied Digital (ComputeCo 3)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 1.59,
+   "date": "2026-06",
+   "price": "7.0%",
+   "tenant": "CoreWeave",
+   "backstop": "none found",
+   "sites": {
+    "ellendale": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 7.0,
+   "coupon_basis": "given",
+   "total_b": 1.59,
+   "on_by_end_2026_b": 0.0,
+   "y2027_b": {
+    "total": 1.59,
+    "grade_1": 1.59,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.32,
+     "mid": 0.16,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.16,
+    "mid": 0.05,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.011,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "apld_computeco2",
+   "name": "APLD ComputeCo 2 senior secured notes (Polaris Forge 2)",
+   "borrower": "Applied Digital (ComputeCo 2)",
+   "kind": "site bonds",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 2.15,
+   "date": "2026-03",
+   "price": "6.75%, issued at 98",
+   "tenant": "an investment-grade hyperscaler (not named)",
+   "backstop": "none found",
+   "sites": {
+    "polaris_forge_2": 1.0
+   },
+   "label": "F",
+   "coupon_pct": 6.75,
+   "coupon_basis": "given",
+   "total_b": 2.15,
+   "on_by_end_2026_b": 0.81,
+   "y2027_b": {
+    "total": 1.34,
+    "grade_1": 1.34,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.27,
+     "mid": 0.13,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.13,
+    "mid": 0.04,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.009,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "galaxy_helios",
+   "name": "Galaxy Helios project financing (phase 1)",
+   "borrower": "Galaxy Digital (Helios)",
+   "kind": "project loan",
+   "collateral": "site",
+   "holder": "miner / colo",
+   "size_b": 1.4,
+   "date": "2025-08",
+   "price": "not found; 80% of cost",
+   "tenant": "CoreWeave (800 MW, 15 years)",
+   "backstop": "none found",
+   "sites": {
+    "helios": 1.0
+   },
+   "label": "F",
+   "coupon_pct": 7.75,
+   "coupon_basis": "default for miner / colo [E]",
+   "total_b": 1.4,
+   "on_by_end_2026_b": 1.4,
+   "y2027_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.0,
+    "mid": 0.0,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.0,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "crwv_ddtl3",
+   "name": "CoreWeave DDTL 3.0",
+   "borrower": "CoreWeave Compute Acquisition Co. VII",
+   "kind": "GPU-backed loan",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 2.6,
+   "date": "2025-07-31",
+   "price": "SOFR + 400 bp",
+   "tenant": "OpenAI",
+   "backstop": "none",
+   "sites": {
+    "coreweave_fleet": 1.0
+   },
+   "label": "F",
+   "coupon_pct": 7.65,
+   "coupon_basis": "SOFR 3.65% + 400 bp",
+   "total_b": 2.6,
+   "on_by_end_2026_b": 2.6,
+   "y2027_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.0,
+    "mid": 0.0,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.0,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "crwv_ddtl4",
+   "name": "CoreWeave DDTL 4.0",
+   "borrower": "CoreWeave (special-purpose borrower)",
+   "kind": "GPU-backed loan",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 8.5,
+   "date": "2026-03-30",
+   "price": "SOFR + 225 bp; A3",
+   "tenant": "Meta",
+   "backstop": "none",
+   "sites": {
+    "coreweave_fleet": 1.0
+   },
+   "label": "F",
+   "coupon_pct": 5.9,
+   "coupon_basis": "SOFR 3.65% + 225 bp",
+   "total_b": 8.5,
+   "on_by_end_2026_b": 3.54,
+   "y2027_b": {
+    "total": 4.68,
+    "grade_1": 4.68,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.27,
+    "grade_1": 0.27,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.94,
+     "mid": 0.47,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.05,
+     "mid": 0.03,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.52,
+    "mid": 0.17,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.028,
+    "2028": 0.002
+   }
+  },
+  {
+   "id": "crwv_ddtl5",
+   "name": "CoreWeave DDTL 5.0",
+   "borrower": "CoreWeave (special-purpose borrower)",
+   "kind": "GPU-backed loan",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 3.1,
+   "date": "2026-05-18",
+   "price": "not found",
+   "tenant": "not found",
+   "backstop": "none",
+   "sites": {
+    "coreweave_fleet": 1.0
+   },
+   "label": "F",
+   "coupon_pct": 7.9,
+   "coupon_basis": "default for neocloud [E]",
+   "total_b": 3.1,
+   "on_by_end_2026_b": 1.29,
+   "y2027_b": {
+    "total": 1.71,
+    "grade_1": 1.71,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.1,
+    "grade_1": 0.1,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.34,
+     "mid": 0.17,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.02,
+     "mid": 0.01,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.19,
+    "mid": 0.06,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.013,
+    "2028": 0.001
+   }
+  },
+  {
+   "id": "crwv_ddtl55",
+   "name": "CoreWeave DDTL 5.5",
+   "borrower": "CoreWeave Financing DDTL V-V",
+   "kind": "GPU-backed loan",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 2.6,
+   "date": "2026-08",
+   "price": "SOFR + 550 bp",
+   "tenant": "not found",
+   "backstop": "none",
+   "sites": {
+    "coreweave_fleet": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 9.15,
+   "coupon_basis": "SOFR 3.65% + 550 bp",
+   "total_b": 2.6,
+   "on_by_end_2026_b": 1.08,
+   "y2027_b": {
+    "total": 1.43,
+    "grade_1": 1.43,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.08,
+    "grade_1": 0.08,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.29,
+     "mid": 0.14,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.02,
+     "mid": 0.01,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.16,
+    "mid": 0.05,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.013,
+    "2028": 0.001
+   }
+  },
+  {
+   "id": "crwv_ddtl45",
+   "name": "CoreWeave DDTL 4.5",
+   "borrower": "CoreWeave (special-purpose borrower)",
+   "kind": "GPU-backed loan",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 4.3,
+   "date": "2026-12-14",
+   "price": "SOFR + 300 bp; A- (Fitch), Baa1 (Moody's)",
+   "tenant": "an investment-grade customer (Meta in secondary reports)",
+   "backstop": "none",
+   "sites": {
+    "dalton_meta": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 6.65,
+   "coupon_basis": "SOFR 3.65% + 300 bp",
+   "total_b": 4.3,
+   "on_by_end_2026_b": 1.03,
+   "y2027_b": {
+    "total": 3.27,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 3.27,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 2.13,
+     "mid": 1.64,
+     "high": 1.15
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 1.06,
+    "mid": 0.49,
+    "high": 0.11
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.109,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "xai_valor",
+   "name": "Valor Compute Infrastructure (xAI) capital solution",
+   "borrower": "Valor Compute Infrastructure (for xAI)",
+   "kind": "GPU-backed financing",
+   "collateral": "chips",
+   "holder": "xAI",
+   "size_b": 3.5,
+   "date": "2026-01",
+   "price": "not found",
+   "tenant": "xAI",
+   "backstop": "none found",
+   "sites": {
+    "colossus_2": 1.0
+   },
+   "label": "F",
+   "coupon_pct": 10.0,
+   "coupon_basis": "default for xAI [E]",
+   "total_b": 3.5,
+   "on_by_end_2026_b": 2.29,
+   "y2027_b": {
+    "total": 1.21,
+    "grade_1": 0.8,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.41
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.49,
+     "mid": 0.35,
+     "high": 0.21
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.24,
+    "mid": 0.1,
+    "high": 0.02
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.035,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "iren_gpu",
+   "name": "IREN GPU financing (Microsoft contract)",
+   "borrower": "IREN",
+   "kind": "GPU-backed loan and notes",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 3.65,
+   "date": "2026",
+   "price": "DDTL $1.55B at SOFR + 225 bp; notes $2.1B at 5.96%",
+   "tenant": "Microsoft",
+   "backstop": "none",
+   "sites": {
+    "iren_childress": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 5.93,
+   "coupon_basis": "given",
+   "total_b": 3.65,
+   "on_by_end_2026_b": 3.65,
+   "y2027_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.0,
+    "mid": 0.0,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.0,
+    "2028": 0.0
+   }
+  },
+  {
+   "id": "lambda",
+   "name": "Lambda term loan B and DDTL",
+   "borrower": "Lambda",
+   "kind": "GPU-backed loans",
+   "collateral": "chips",
+   "holder": "neocloud",
+   "size_b": 1.934,
+   "date": "2026-08/09 ($926M TLB) and 2026-10 ($1.008B DDTL)",
+   "price": "TLB SOFR + 300 bp (Baa2); DDTL 6.78% fixed (Baa1)",
+   "tenant": "investment-grade customers",
+   "backstop": "none",
+   "sites": {
+    "lambda_fleet": 1.0
+   },
+   "label": "F2",
+   "coupon_pct": 6.72,
+   "coupon_basis": "given",
+   "total_b": 1.93,
+   "on_by_end_2026_b": 0.0,
+   "y2027_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 0.0,
+    "grade_1": 0.0,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 1.93,
+   "late_b": {
+    "2027": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    },
+    "2028": {
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.0,
+    "mid": 0.0,
+    "high": 0.0
+   },
+   "one_year_interest_on_late_mid_b": {
+    "2027": 0.0,
+    "2028": 0.0
+   }
+  }
+ ],
+ "totals": {
+  "all": {
+   "total_b": 164.96,
+   "on_by_end_2026_b": 30.43,
+   "y2027_b": {
+    "total": 50.19,
+    "grade_1": 39.3,
+    "grade_2": 0.0,
+    "grade_3": 10.49,
+    "grade_4": 0.41
+   },
+   "y2028_b": {
+    "total": 75.89,
+    "grade_1": 62.3,
+    "grade_2": 0.0,
+    "grade_3": 13.59,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 6.51,
+   "unmapped_b": 1.93,
+   "late_b": {
+    "2027": {
+     "low": 15.0,
+     "mid": 9.44,
+     "high": 3.88
+    },
+    "2028": {
+     "low": 22.09,
+     "mid": 13.03,
+     "high": 4.76
+    }
+   },
+   "late_share_of_due": {
+    "2027": {
+     "low": 0.299,
+     "mid": 0.188,
+     "high": 0.077
+    },
+    "2028": {
+     "low": 0.291,
+     "mid": 0.172,
+     "high": 0.063
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 29.59,
+    "mid": 15.86,
+    "high": 5.14
+   },
+   "late_with_model_miso_cap_b": {
+    "2027": {
+     "low": 17.76,
+     "mid": 12.54,
+     "high": 7.32
+    },
+    "2028": {
+     "low": 28.61,
+     "mid": 20.36,
+     "high": 12.91
+    }
+   },
+   "late_mid_with_outside_dates_b": {
+    "2027": 11.64,
+    "2028": 19.82
+   },
+   "grade_1_share_of_due": {
+    "2027": 0.783,
+    "2028": 0.821
+   },
+   "on_or_grade_1_share": 0.8,
+   "miso_grade_1_b": {
+    "2027": 19.31,
+    "2028": 45.13
+   }
+  },
+  "site": {
+   "total_b": 134.77,
+   "on_by_end_2026_b": 14.94,
+   "y2027_b": {
+    "total": 37.89,
+    "grade_1": 30.68,
+    "grade_2": 0.0,
+    "grade_3": 7.21,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 75.43,
+    "grade_1": 61.84,
+    "grade_2": 0.0,
+    "grade_3": 13.59,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 6.51,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 10.82,
+     "mid": 6.67,
+     "high": 2.52
+    },
+    "2028": {
+     "low": 22.0,
+     "mid": 12.98,
+     "high": 4.76
+    }
+   },
+   "late_share_of_due": {
+    "2027": {
+     "low": 0.286,
+     "mid": 0.176,
+     "high": 0.067
+    },
+    "2028": {
+     "low": 0.292,
+     "mid": 0.172,
+     "high": 0.063
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 27.41,
+    "mid": 14.98,
+    "high": 5.01
+   },
+   "late_with_model_miso_cap_b": {
+    "2027": {
+     "low": 13.58,
+     "mid": 9.78,
+     "high": 5.97
+    },
+    "2028": {
+     "low": 28.52,
+     "mid": 20.32,
+     "high": 12.91
+    }
+   },
+   "late_mid_with_outside_dates_b": {
+    "2027": 8.88,
+    "2028": 19.78
+   },
+   "grade_1_share_of_due": {
+    "2027": 0.81,
+    "2028": 0.82
+   },
+   "on_or_grade_1_share": 0.797,
+   "miso_grade_1_b": {
+    "2027": 19.31,
+    "2028": 45.13
+   }
+  },
+  "chips": {
+   "total_b": 30.18,
+   "on_by_end_2026_b": 15.49,
+   "y2027_b": {
+    "total": 12.3,
+    "grade_1": 8.62,
+    "grade_2": 0.0,
+    "grade_3": 3.27,
+    "grade_4": 0.41
+   },
+   "y2028_b": {
+    "total": 0.46,
+    "grade_1": 0.46,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 1.93,
+   "late_b": {
+    "2027": {
+     "low": 4.18,
+     "mid": 2.77,
+     "high": 1.35
+    },
+    "2028": {
+     "low": 0.09,
+     "mid": 0.05,
+     "high": 0.0
+    }
+   },
+   "late_share_of_due": {
+    "2027": {
+     "low": 0.34,
+     "mid": 0.225,
+     "high": 0.11
+    },
+    "2028": {
+     "low": 0.2,
+     "mid": 0.1,
+     "high": 0.0
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 2.18,
+    "mid": 0.88,
+    "high": 0.14
+   },
+   "late_with_model_miso_cap_b": {
+    "2027": {
+     "low": 4.18,
+     "mid": 2.77,
+     "high": 1.35
+    },
+    "2028": {
+     "low": 0.09,
+     "mid": 0.05,
+     "high": 0.0
+    }
+   },
+   "late_mid_with_outside_dates_b": {
+    "2027": 2.77,
+    "2028": 0.05
+   },
+   "grade_1_share_of_due": {
+    "2027": 0.701,
+    "2028": 1.0
+   },
+   "on_or_grade_1_share": 0.814,
+   "miso_grade_1_b": {
+    "2027": 0.0,
+    "2028": 0.0
+   }
+  },
+  "by_holder": {
+   "developer": {
+    "total_b": 79.4,
+    "on_by_end_2026_b": 9.4,
+    "y2027_b": {
+     "total": 22.3,
+     "grade_1": 17.89,
+     "grade_2": 0.0,
+     "grade_3": 4.41,
+     "grade_4": 0.0
+    },
+    "y2028_b": {
+     "total": 47.7,
+     "grade_1": 34.11,
+     "grade_2": 0.0,
+     "grade_3": 13.59,
+     "grade_4": 0.0
+    },
+    "after_2028_b": 0.0,
+    "unmapped_b": 0.0,
+    "late_b": {
+     "2027": {
+      "low": 6.44,
+      "mid": 3.99,
+      "high": 1.54
+     },
+     "2028": {
+      "low": 16.45,
+      "mid": 10.21,
+      "high": 4.76
+     }
+    },
+    "late_share_of_due": {
+     "2027": {
+      "low": 0.289,
+      "mid": 0.179,
+      "high": 0.069
+     },
+     "2028": {
+      "low": 0.345,
+      "mid": 0.214,
+      "high": 0.1
+     }
+    },
+    "late_at_end_2028_b": {
+     "low": 19.67,
+     "mid": 11.4,
+     "high": 4.91
+    },
+    "late_with_model_miso_cap_b": {
+     "2027": {
+      "low": 8.0,
+      "mid": 5.75,
+      "high": 3.49
+     },
+     "2028": {
+      "low": 19.03,
+      "mid": 13.11,
+      "high": 7.98
+     }
+    },
+    "late_mid_with_outside_dates_b": {
+     "2027": 6.2,
+     "2028": 17.0
+    },
+    "grade_1_share_of_due": {
+     "2027": 0.802,
+     "2028": 0.715
+    },
+    "on_or_grade_1_share": 0.773,
+    "miso_grade_1_b": {
+     "2027": 10.92,
+     "2028": 17.83
+    }
+   },
+   "hyperscaler SPV": {
+    "total_b": 39.7,
+    "on_by_end_2026_b": 0.0,
+    "y2027_b": {
+     "total": 5.46,
+     "grade_1": 2.65,
+     "grade_2": 0.0,
+     "grade_3": 2.8,
+     "grade_4": 0.0
+    },
+    "y2028_b": {
+     "total": 27.73,
+     "grade_1": 27.73,
+     "grade_2": 0.0,
+     "grade_3": 0.0,
+     "grade_4": 0.0
+    },
+    "after_2028_b": 6.51,
+    "unmapped_b": 0.0,
+    "late_b": {
+     "2027": {
+      "low": 2.35,
+      "mid": 1.67,
+      "high": 0.98
+     },
+     "2028": {
+      "low": 5.55,
+      "mid": 2.77,
+      "high": 0.0
+     }
+    },
+    "late_share_of_due": {
+     "2027": {
+      "low": 0.431,
+      "mid": 0.306,
+      "high": 0.18
+     },
+     "2028": {
+      "low": 0.2,
+      "mid": 0.1,
+      "high": 0.0
+     }
+    },
+    "late_at_end_2028_b": {
+     "low": 6.72,
+     "mid": 3.27,
+     "high": 0.1
+    },
+    "late_with_model_miso_cap_b": {
+     "2027": {
+      "low": 2.35,
+      "mid": 1.67,
+      "high": 0.98
+     },
+     "2028": {
+      "low": 9.49,
+      "mid": 7.21,
+      "high": 4.93
+     }
+    },
+    "late_mid_with_outside_dates_b": {
+     "2027": 1.67,
+     "2028": 2.77
+    },
+    "grade_1_share_of_due": {
+     "2027": 0.486,
+     "2028": 1.0
+    },
+    "on_or_grade_1_share": 0.765,
+    "miso_grade_1_b": {
+     "2027": 0.0,
+     "2028": 27.3
+    }
+   },
+   "miner / colo": {
+    "total_b": 15.67,
+    "on_by_end_2026_b": 5.54,
+    "y2027_b": {
+     "total": 10.13,
+     "grade_1": 10.13,
+     "grade_2": 0.0,
+     "grade_3": 0.0,
+     "grade_4": 0.0
+    },
+    "y2028_b": {
+     "total": 0.0,
+     "grade_1": 0.0,
+     "grade_2": 0.0,
+     "grade_3": 0.0,
+     "grade_4": 0.0
+    },
+    "after_2028_b": 0.0,
+    "unmapped_b": 0.0,
+    "late_b": {
+     "2027": {
+      "low": 2.03,
+      "mid": 1.01,
+      "high": 0.0
+     },
+     "2028": {
+      "low": 0.0,
+      "mid": 0.0,
+      "high": 0.0
+     }
+    },
+    "late_share_of_due": {
+     "2027": {
+      "low": 0.2,
+      "mid": 0.1,
+      "high": 0.0
+     },
+     "2028": {
+      "low": null,
+      "mid": null,
+      "high": null
+     }
+    },
+    "late_at_end_2028_b": {
+     "low": 1.01,
+     "mid": 0.3,
+     "high": 0.0
+    },
+    "late_with_model_miso_cap_b": {
+     "2027": {
+      "low": 3.22,
+      "mid": 2.36,
+      "high": 1.5
+     },
+     "2028": {
+      "low": 0.0,
+      "mid": 0.0,
+      "high": 0.0
+     }
+    },
+    "late_mid_with_outside_dates_b": {
+     "2027": 1.01,
+     "2028": 0.0
+    },
+    "grade_1_share_of_due": {
+     "2027": 1.0,
+     "2028": null
+    },
+    "on_or_grade_1_share": 1.0,
+    "miso_grade_1_b": {
+     "2027": 8.39,
+     "2028": 0.0
+    }
+   },
+   "neocloud": {
+    "total_b": 26.68,
+    "on_by_end_2026_b": 13.2,
+    "y2027_b": {
+     "total": 11.09,
+     "grade_1": 7.82,
+     "grade_2": 0.0,
+     "grade_3": 3.27,
+     "grade_4": 0.0
+    },
+    "y2028_b": {
+     "total": 0.46,
+     "grade_1": 0.46,
+     "grade_2": 0.0,
+     "grade_3": 0.0,
+     "grade_4": 0.0
+    },
+    "after_2028_b": 0.0,
+    "unmapped_b": 1.93,
+    "late_b": {
+     "2027": {
+      "low": 3.69,
+      "mid": 2.42,
+      "high": 1.15
+     },
+     "2028": {
+      "low": 0.09,
+      "mid": 0.05,
+      "high": 0.0
+     }
+    },
+    "late_share_of_due": {
+     "2027": {
+      "low": 0.333,
+      "mid": 0.218,
+      "high": 0.103
+     },
+     "2028": {
+      "low": 0.2,
+      "mid": 0.1,
+      "high": 0.0
+     }
+    },
+    "late_at_end_2028_b": {
+     "low": 1.94,
+     "mid": 0.77,
+     "high": 0.11
+    },
+    "late_with_model_miso_cap_b": {
+     "2027": {
+      "low": 3.69,
+      "mid": 2.42,
+      "high": 1.15
+     },
+     "2028": {
+      "low": 0.09,
+      "mid": 0.05,
+      "high": 0.0
+     }
+    },
+    "late_mid_with_outside_dates_b": {
+     "2027": 2.42,
+     "2028": 0.05
+    },
+    "grade_1_share_of_due": {
+     "2027": 0.705,
+     "2028": 1.0
+    },
+    "on_or_grade_1_share": 0.805,
+    "miso_grade_1_b": {
+     "2027": 0.0,
+     "2028": 0.0
+    }
+   },
+   "xAI": {
+    "total_b": 3.5,
+    "on_by_end_2026_b": 2.29,
+    "y2027_b": {
+     "total": 1.21,
+     "grade_1": 0.8,
+     "grade_2": 0.0,
+     "grade_3": 0.0,
+     "grade_4": 0.41
+    },
+    "y2028_b": {
+     "total": 0.0,
+     "grade_1": 0.0,
+     "grade_2": 0.0,
+     "grade_3": 0.0,
+     "grade_4": 0.0
+    },
+    "after_2028_b": 0.0,
+    "unmapped_b": 0.0,
+    "late_b": {
+     "2027": {
+      "low": 0.49,
+      "mid": 0.35,
+      "high": 0.21
+     },
+     "2028": {
+      "low": 0.0,
+      "mid": 0.0,
+      "high": 0.0
+     }
+    },
+    "late_share_of_due": {
+     "2027": {
+      "low": 0.404,
+      "mid": 0.287,
+      "high": 0.17
+     },
+     "2028": {
+      "low": null,
+      "mid": null,
+      "high": null
+     }
+    },
+    "late_at_end_2028_b": {
+     "low": 0.24,
+     "mid": 0.1,
+     "high": 0.02
+    },
+    "late_with_model_miso_cap_b": {
+     "2027": {
+      "low": 0.49,
+      "mid": 0.35,
+      "high": 0.21
+     },
+     "2028": {
+      "low": 0.0,
+      "mid": 0.0,
+      "high": 0.0
+     }
+    },
+    "late_mid_with_outside_dates_b": {
+     "2027": 0.35,
+     "2028": 0.0
+    },
+    "grade_1_share_of_due": {
+     "2027": 0.66,
+     "2028": null
+    },
+    "on_or_grade_1_share": 0.883,
+    "miso_grade_1_b": {
+     "2027": 0.0,
+     "2028": 0.0
+    }
+   }
+  },
+  "by_region_b": {
+   "MISO": 65.39,
+   "ERCOT": 39.43,
+   "WECC": 30.4,
+   "several": 18.73,
+   "SERC": 7.8,
+   "NY/NE": 3.2
+  }
+ },
+ "top_late_mid": [
+  {
+   "id": "jupiter_loan",
+   "name": "Project Jupiter project loan",
+   "size_b": 18.0,
+   "late_2027_mid_b": 2.2,
+   "late_2028_mid_b": 6.8,
+   "late_at_end_2028_mid_b": 7.46
+  },
+  {
+   "id": "meta_beignet",
+   "name": "Beignet Investor LLC senior secured bonds (Hyperion)",
+   "size_b": 27.3,
+   "late_2027_mid_b": 0.0,
+   "late_2028_mid_b": 2.73,
+   "late_at_end_2028_mid_b": 2.73
+  },
+  {
+   "id": "vantage_frontier",
+   "name": "Vantage Frontier construction loan",
+   "size_b": 23.25,
+   "late_2027_mid_b": 0.7,
+   "late_2028_mid_b": 1.63,
+   "late_at_end_2028_mid_b": 1.84
+  },
+  {
+   "id": "meta_sopaipilla",
+   "name": "Sopaipilla Investor senior secured notes (El Paso)",
+   "size_b": 12.4,
+   "late_2027_mid_b": 1.67,
+   "late_2028_mid_b": 0.04,
+   "late_at_end_2028_mid_b": 0.54
+  },
+  {
+   "id": "crwv_ddtl45",
+   "name": "CoreWeave DDTL 4.5",
+   "size_b": 4.3,
+   "late_2027_mid_b": 1.64,
+   "late_2028_mid_b": 0.0,
+   "late_at_end_2028_mid_b": 0.49
+  },
+  {
+   "id": "vantage_port_washington",
+   "name": "Vantage Port Washington construction loan",
+   "size_b": 14.75,
+   "late_2027_mid_b": 0.74,
+   "late_2028_mid_b": 0.74,
+   "late_at_end_2028_mid_b": 0.96
+  },
+  {
+   "id": "related_saline",
+   "name": "Related Digital Saline financing (debt part)",
+   "size_b": 14.0,
+   "late_2027_mid_b": 0.35,
+   "late_2028_mid_b": 1.05,
+   "late_at_end_2028_mid_b": 1.15
+  },
+  {
+   "id": "crwv_ddtl4",
+   "name": "CoreWeave DDTL 4.0",
+   "size_b": 8.5,
+   "late_2027_mid_b": 0.47,
+   "late_2028_mid_b": 0.03,
+   "late_at_end_2028_mid_b": 0.17
+  }
+ ],
+ "interest_on_late_debt_mid_b": {
+  "total": {
+   "2027": 0.65,
+   "2028": 0.81
+  },
+  "site": {
+   "2027": 0.45,
+   "2028": 0.81
+  },
+  "chips": {
+   "2027": 0.2,
+   "2028": 0.0
+  },
+  "basis": "One year of interest on the debt whose power is late in its year, at the instrument's coupon (mid rates) [E]."
+ },
+ "gpu_collateral": {
+  "late_gpu_debt_b": {
+   "2027": {
+    "low": 4.18,
+    "mid": 2.77,
+    "high": 1.35
+   },
+   "2028": {
+    "low": 0.09,
+    "mid": 0.05,
+    "high": 0.0
+   }
+  },
+  "dep_rate": [
+   0.167,
+   0.2,
+   0.25
+  ],
+  "value_lost_one_year_floor_b": {
+   "2027": [
+    0.46,
+    0.55,
+    0.69
+   ],
+   "2028": [
+    0.01,
+    0.01,
+    0.01
+   ]
+  },
+  "basis": "Chips that wait for power lose value at the credit model's depreciation rate (low, mid, high) and earn no rent. The floor takes the chips' value as equal to the late debt (loan-to-value 100%); at a lower loan-to-value the loss in dollars is larger [E]."
+ },
+ "compare_idle_chip_cost": {
+  "idle_chip_cost_2027_mid_mean_b": 61.45,
+  "idle_chip_cost_2027_model_power_mean_b": 35.52,
+  "named_debt_interest_on_late_2027_mid_b": 0.65,
+  "ratio": 0.011,
+  "basis": "The cost of idle chips (depreciation and financing of all chips that wait, supply/credit/out/credit_balance.json, views.base_rates) against one year of interest on the named debt whose power is late."
+ },
+ "cross_checks": {
+  "fluidstack_sites_named_debt_b": 8.183,
+  "epoch_fluidstack_loans_b": 15.2,
+  "note": "Epoch AI counts about $15.2B of loans by five companies for the Fluidstack / Anthropic campuses. The named debt at the three Fluidstack sites in the ledger is part of it; the rest is at sites the ledger does not hold (for example Hut 8 Beacon Point)."
+ },
+ "checks": {
+  "instruments": 22,
+  "total_b": 164.957,
+  "buckets_b": 164.957
+ }
+}

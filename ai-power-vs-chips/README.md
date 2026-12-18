@@ -3060,6 +3060,95 @@ case's rows in our chip path are the model's base rows),
 the GPU-lender row of the decision page), `report/` and
 `catalog/`.
 
+### Named AI debt by site and power evidence (WORKPLAN row 38; 2026-12-18)
+
+Question: which named AI loans and bonds sit on power that may be late, and
+how much of that debt waits past its year at the on-time base rates?
+
+Answer [E]: little of it. We listed 22 named US instruments of $1B or more
+that finance one site or one contract (2025-2026; $165B: $134.8B of site
+debt, $30.2B GPU-backed). 80% of the dollars sit on power that is on by the
+end of 2026 or has grade-1 evidence. At the mid rates $9.4B of the debt due
+in 2027 and $13.0B of the debt due in 2028 is late: 19% and 17% of the debt
+due, against 27% and 28% of the model's power GW. One year of interest on
+the late debt is $0.65B in 2027 and $0.81B in 2028, about 1% of the $61.45B
+idle-chip cost of 2027. Project Jupiter ($18B; fuel cells with a pending
+permit; quoted 89-91 cents) is $9.0B of the late debt.
+
+Method: each instrument in `supply/credit/inputs/debt_by_site.json`
+(hand-kept) names its site. `supply/credit/debt_by_site.py` reads the site
+ledger (`sites/out/site_ledger.tsv` and `.json`): each site's new power by
+year, and the grade of each step with the rules of `sites/site_ledger.py`
+(a named grid site with a dated step is grade 1; an on-site plant takes the
+grade of its permit class; load with no named site takes the grade of its
+region's utility evidence). The debt is split across the site's years in
+proportion to the MW, unless the instrument names its phase. Late = 1 minus
+the on-time rate of the grade (`sites/inputs/arrival_base_rates.json`; mid
+0.9 for grade 1, 0.5 for grade 3, 0.35 for grade 4). Three sites need more
+than the ledger [E]: Meta El Paso (El Paso Electric's filing: more than 440
+MW in 2027, up to 1 GW by 2029, a 366 MW islanded plant; the rest has no
+named source), CoreWeave's DDTL 4.5 (about 60,000 GPUs at Dalton GA in
+secondary reports; the ledger's Dalton site is 40 MW, so most of the load is
+SERC grid with no named site, grade 3 in 2027) and IREN Childress (its own
+energized ERCOT connection; not in the ledger).
+
+| Power of the site | Site debt, $B | GPU-backed, $B | Total, $B | Late at mid rates, $B |
+|---|---|---|---|---|
+| On by the end of 2026 | 14.9 | 15.5 | 30.4 | 0 |
+| Steps in 2027, grade 1 | 30.7 | 8.6 | 39.3 | 3.9 |
+| Steps in 2027, grades 3-4 | 7.2 | 3.7 | 10.9 | 5.5 |
+| Steps in 2028, grade 1 | 61.8 | 0.5 | 62.3 | 6.2 |
+| Steps in 2028, grade 3 | 13.6 | 0 | 13.6 | 6.8 |
+| Dated after 2028 (El Paso) | 6.5 | 0 | 6.5 | not counted |
+| No site named (Lambda) | 0 | 1.9 | 1.9 | not counted |
+| Total | 134.8 | 30.2 | 165.0 | 22.5 |
+
+Who carries it (late at mid rates, 2027 / 2028): developers $79.4B ($4.0B /
+$10.2B, mostly Jupiter); hyperscaler SPVs $39.7B ($1.7B / $2.8B); neoclouds
+$26.7B ($2.4B / $0.05B); miners and colocation firms $15.7B ($1.0B / 0; all
+on or grade 1); xAI $3.5B ($0.35B / 0). By region: MISO $65.4B (40%), ERCOT
+$39.4B, WECC $30.4B (Jupiter and El Paso), SERC $7.8B, New York $3.2B, and
+$18.7B at several sites.
+
+Reading [I], conviction medium: slow power hits the holders of chips first,
+not the named site lenders; a late site delays the rent, and the lender
+carries about a year of interest on the late part. Lenders finance named
+sites with permits and tenants, so named debt sits on better evidence than
+the average GW. The named exposures that need work are few and large:
+Jupiter (price it on SemiAnalysis's 2029 first-power date, not on the plan;
+its value turns on the lease's outside date and on Oracle's credit, which we
+have not seen), the El Paso notes, CoreWeave's DDTL 4.5, and the MISO
+cluster, where the named sites are 22% more than the model's regional number
+in both years.
+
+Sensitivities [E]: low rates $15.0B late in 2027 and $22.1B in 2028; high
+rates $3.9B and $4.8B. With the model's MISO cap (82% of the named MISO MW
+arrive): $12.5B and $20.4B (mid). With SemiAnalysis's 2029 date for Jupiter:
+$11.6B and $19.8B (mid). Still late at the end of 2028 (mid; 70% of the 2027
+slip lands in 2028): $15.9B. GPU-backed debt late in 2027 (mid): $2.8B; the
+chips behind it lose at least $0.46-0.69B of value in a year of waiting.
+Cross-check: Epoch AI counts about $15.2B of loans for the Fluidstack /
+Anthropic campuses; the three Fluidstack sites in the ledger hold $8.2B.
+
+Limits: sizes are facility sizes at closing, not drawn amounts. The split of
+a loan across a site's years by MW, the CoreWeave fleet mix (the eight
+CoreWeave sites in the ledger) and the El Paso and Dalton splits are
+estimates. Corporate bonds of the hyperscalers, Oracle and CoreWeave,
+converts, equity and facilities outside the US are out of scope. Most terms
+come from press reports, not loan documents (sec.gov is blocked). Late means
+late in its year, not a loss: the base rates give no default rate.
+
+How to run: `python3 -I supply/credit/debt_by_site.py` (under a second),
+after `sites/site_ledger.py`, `sites/arrival_rates.py` and
+`supply/credit/build_credit.py`; then the report and the catalog.
+
+Files: `supply/credit/inputs/debt_by_site.json` (hand-kept: edit the text,
+do not re-dump), `supply/credit/debt_by_site.py`,
+`supply/credit/out/debt_by_site.json`, `docgen/gen_summary_report.py` (a
+line in "What it means" and a row of the decision page), `report/`,
+`catalog/registry.json` (new asset `credit_debt_by_site`; `ws17_credit` now
+lists its own three files).
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -3908,6 +3997,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/credit/build_credit.py` | Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices; (2026-12-18) order deferral from 2028 and `views`: the same steps on the reconciled weights, the outside view, equal weights and the four worlds of `recon/`; (row 37) `views.base_rates`: the same steps on the base-rate cases of `sites/arrival_rates.py` |
 | `supply/credit/inputs/credit_inputs.json` | Holder and tenant shares, costs of funds, rent, owner, utility-minimum and on-site charges, cancellation shares and costs, exposures, market prices and the obligor map, each with its source and label |
 | `supply/credit/out/credit_balance.json` | Output of the credit script (with `views` by weight set and world from 2026-12-18); it does not feed the gap model |
+| `supply/credit/debt_by_site.py` | WORKPLAN row 38 (2026-12-18): named AI debt by site and power evidence; maps 22 instruments ($165B, 2025-2026) to the site ledger's grades by year and applies the row 37 base rates; it does not feed the gap model |
+| `supply/credit/inputs/debt_by_site.json` | Hand-kept (edit the text, do not re-dump): 18 sites (ledger rows, overrides), 22 instruments (size, holder, coupon or SOFR spread, site), cross-checks and 32 sources |
+| `supply/credit/out/debt_by_site.json` | Output of the debt-by-site script: buckets by year and grade, late debt at low / mid / high rates, holders, regions, top exposures and checks |
 | `supply/chains/build_chains.py` | Workstream 18 (Monte Carlo): lab chains site by site; 20 campuses with dated phases and slips, chips per chain from WS4c money x WS12 US weight x funder shares, the fill order (host, second fillers, bring-your-own-chips, re-letting), where idle power lands, eleven cases and the site-ledger split for WS17; (2026-12-18) `views`: the same decomposition on other weight sets and the four worlds |
 | `supply/chains/inputs/chains_inputs.json` | Campuses (phases, slips, cancel and option odds, chain shares, hosts, carriers), funder shares, fill and re-let rates, the slip copula and sensitivities, each with its source and label |
 | `supply/chains/out/chains_balance.json` | Output of the lab-chain script; `for_credit_model.site_ledger_shares_2028` feeds the WS17 `site_ledger` case (copied into the credit inputs); it does not feed the gap model |
@@ -4006,6 +4098,9 @@ python3 -I model/gap_model_v4.py
 # recon/inputs/outside_reports.json (or a 6th argument) and the recon_grid cells of the gap results. Its base_rates block
 # (row 37) reads sites/out/arrival_base_rates.json (or a 7th argument): run sites/arrival_rates.py before it
 python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json
+# Named AI debt by site (row 38): reads the site ledger, the base rates and the credit outputs; run it after
+# sites/site_ledger.py, sites/arrival_rates.py and the credit script
+python3 -I supply/credit/debt_by_site.py
 # Lab chains, site by site (workstream 18): reads the WS4c money model, the WS12 US-share inputs, the v4.11 gap results
 # and the WS17 inputs; copy its for_credit_model shares into the credit inputs (idle_power.site_ledger) and re-run
 # the credit script if they change. Its views block also reads recon/inputs/outside_reports.json
