@@ -1850,5 +1850,291 @@
     }
    }
   }
+ },
+ "vendor_lens": {
+  "basis": "Vendor lens (2026-12-18, WORKPLAN WP1). Each chip vendor's own outlook for its AI revenue, put on a calendar-year basis, against the spend that buyers fund in this model (calibrated). Nvidia: outlook / Nvidia's share of cluster IT (the WS4c draw) = the Nvidia-cluster spend the outlook needs. Broadcom and AMD: the share of the buyers' custom or AMD cluster spend that the outlook would take; a share above the plausible band means the outlook needs more money than buyers fund. Own generator (seed, 41) and no new WS4c draws, so no WS4c or WS21 result changes. Triangles are [low, mode, high]. Labels: F = company release or call; Fs = second-hand report of it; E = our estimate.",
+  "years": {
+   "2027": {
+    "nvidia": {
+     "outlook_cy_b_p10_p50_p90": [
+      656.0,
+      671.0,
+      689.0
+     ],
+     "funded_b_p10_p50_p90": [
+      491.0,
+      576.0,
+      675.0
+     ],
+     "outlook_over_funded_p10_p50_p90": [
+      0.992,
+      1.166,
+      1.37
+     ],
+     "p_outlook_above_funded": 0.889,
+     "nvidia_share_of_cluster_needed_p10_p50_p90": [
+      0.773,
+      0.909,
+      1.07
+     ],
+     "nvidia_share_of_cluster_in_model": "WS4c draw 0.72 / 0.78 / 0.84",
+     "gw_outlook_p10_p50_p90": [
+      25.8,
+      27.4,
+      29.2
+     ],
+     "gw_funded_p10_p50_p90": [
+      19.9,
+      23.5,
+      27.8
+     ]
+    },
+    "broadcom": {
+     "ai_revenue_cy_b_p10_p50_p90": [
+      132.0,
+      137.0,
+      142.0
+     ],
+     "xpu_revenue_cy_b_p10_p50_p90": [
+      98.0,
+      103.0,
+      108.0
+     ],
+     "custom_spend_of_buyers_served_b_p10_p50_p90": [
+      150.0,
+      174.0,
+      201.0
+     ],
+     "custom_spend_all_buyers_b_p10_p50_p90": [
+      200.0,
+      230.0,
+      263.0
+     ],
+     "xpu_share_of_served_custom_spend_p10_p50_p90": [
+      0.506,
+      0.59,
+      0.692
+     ],
+     "xpu_share_of_all_custom_spend_p10_p50_p90": [
+      0.386,
+      0.446,
+      0.517
+     ],
+     "plausible_band": [
+      0.45,
+      0.7
+     ],
+     "p_share_above_band": 0.085,
+     "p_share_below_band": 0.01
+    },
+    "total": {
+     "funded_ai_it_spend_b_p10_p50_p90": [
+      886.0,
+      1030.0,
+      1196.0
+     ],
+     "needed_if_nvidia_outlook_met_b_p10_p50_p90": [
+      1056.0,
+      1126.0,
+      1215.0
+     ],
+     "money_gw_funded_p10_p50_p90": [
+      37.5,
+      43.3,
+      50.0
+     ],
+     "money_gw_if_nvidia_outlook_met_p10_p50_p90": [
+      44.1,
+      47.2,
+      51.0
+     ],
+     "physical_ceiling_gw_p10_p50_p90": [
+      39.6,
+      43.8,
+      48.1
+     ],
+     "p_gw_if_met_above_physical": 0.802,
+     "price_rise_per_gw_to_fit_physical_p50": 0.082,
+     "vendor_ai_revenue_b_p10_p50_p90": [
+      834.0,
+      850.0,
+      869.0
+     ],
+     "vendor_ai_revenue_growth_p10_p50_p90": [
+      0.837,
+      0.873,
+      0.915
+     ],
+     "funded_ai_it_spend_growth_p10_p50_p90": [
+      0.431,
+      0.632,
+      0.861
+     ],
+     "vendor_take_of_funded_ai_it_spend_p10_p50_p90": [
+      0.71,
+      0.826,
+      0.961
+     ]
+    },
+    "amd": {
+     "ai_gpu_revenue_b_p10_p50_p90": [
+      41.0,
+      42.0,
+      44.0
+     ],
+     "funded_amd_cluster_spend_b_p10_p50_p90": [
+      50.0,
+      61.0,
+      73.0
+     ],
+     "ai_gpu_share_of_funded_amd_cluster_p10_p50_p90": [
+      0.578,
+      0.698,
+      0.847
+     ],
+     "plausible_band": [
+      0.55,
+      0.8
+     ],
+     "p_share_above_band": 0.184
+    }
+   },
+   "2028": {
+    "nvidia": {
+     "outlook_cy_b_p10_p50_p90": [
+      700.0,
+      838.0,
+      878.0
+     ],
+     "funded_b_p10_p50_p90": [
+      483.0,
+      601.0,
+      732.0
+     ],
+     "outlook_over_funded_p10_p50_p90": [
+      1.063,
+      1.348,
+      1.707
+     ],
+     "p_outlook_above_funded": 0.946,
+     "nvidia_share_of_cluster_needed_p10_p50_p90": [
+      0.829,
+      1.051,
+      1.334
+     ],
+     "nvidia_share_of_cluster_in_model": "WS4c draw 0.72 / 0.78 / 0.84",
+     "gw_outlook_p10_p50_p90": [
+      26.3,
+      31.2,
+      34.6
+     ],
+     "gw_funded_p10_p50_p90": [
+      18.1,
+      22.8,
+      28.2
+     ]
+    },
+    "broadcom": {
+     "ai_revenue_cy_b_p10_p50_p90": [
+      222.0,
+      245.0,
+      265.0
+     ],
+     "xpu_revenue_cy_b_p10_p50_p90": [
+      166.0,
+      183.0,
+      200.0
+     ],
+     "custom_spend_of_buyers_served_b_p10_p50_p90": [
+      183.0,
+      227.0,
+      277.0
+     ],
+     "custom_spend_all_buyers_b_p10_p50_p90": [
+      245.0,
+      296.0,
+      354.0
+     ],
+     "xpu_share_of_served_custom_spend_p10_p50_p90": [
+      0.645,
+      0.804,
+      1.016
+     ],
+     "xpu_share_of_all_custom_spend_p10_p50_p90": [
+      0.504,
+      0.616,
+      0.762
+     ],
+     "plausible_band": [
+      0.45,
+      0.7
+     ],
+     "p_share_above_band": 0.785,
+     "p_share_below_band": 0.0
+    },
+    "total": {
+     "funded_ai_it_spend_b_p10_p50_p90": [
+      925.0,
+      1136.0,
+      1371.0
+     ],
+     "needed_if_nvidia_outlook_met_b_p10_p50_p90": [
+      1206.0,
+      1353.0,
+      1488.0
+     ],
+     "money_gw_funded_p10_p50_p90": [
+      37.8,
+      46.3,
+      55.7
+     ],
+     "money_gw_if_nvidia_outlook_met_p10_p50_p90": [
+      48.3,
+      54.5,
+      60.5
+     ],
+     "physical_ceiling_gw_p10_p50_p90": [
+      52.5,
+      59.6,
+      67.0
+     ],
+     "p_gw_if_met_above_physical": 0.243,
+     "price_rise_per_gw_to_fit_physical_p50": 0.0
+    }
+   }
+  },
+  "2026_check": {
+   "nvidia_booked_over_funded_p10_p50_p90": [
+    0.889,
+    0.957,
+    1.029
+   ],
+   "amd_ai_gpu_share_of_funded_amd_cluster_p10_p50_p90": [
+    0.424,
+    0.49,
+    0.568
+   ],
+   "vendor_ai_revenue_b_p50": 454.0,
+   "vendor_take_of_funded_ai_it_spend_p10_p50_p90": [
+    0.669,
+    0.719,
+    0.774
+   ]
+  },
+  "capex_scale_to_fund_nvidia_outlook": {
+   "2027": {
+    "capex_scale_on_all_buyers": 1.166,
+    "ai_it_spend_calibrated_b_p50": 1201.0,
+    "money_gw_p50": 50.5,
+    "p_money_above_physical": 0.854
+   },
+   "2028": {
+    "capex_scale_on_all_buyers": 1.348,
+    "ai_it_spend_calibrated_b_p50": 1532.0,
+    "money_gw_p50": 62.4,
+    "p_money_above_physical": 0.605,
+    "note": "2028 capex only; 2027 stays at the base draw"
+   }
+  }
  }
 }

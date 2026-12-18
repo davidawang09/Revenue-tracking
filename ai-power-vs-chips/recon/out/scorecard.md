@@ -1,6 +1,6 @@
 # Reconciliation with outside reports: scorecard
 
-As of 2026-12-18. 51 sources, 62 outside figures, 21 tests. Written by recon/build_recon.py; do not edit by hand.
+As of 2026-12-18. 56 sources, 64 outside figures, 22 tests. Written by recon/build_recon.py; do not edit by hand.
 
 ## 1. Each headline number against outside reports
 
@@ -25,7 +25,8 @@ As of 2026-12-18. 51 sources, 62 outside figures, 21 tests. Written by recon/bui
 | 2027: capex of Alphabet, Amazon, Meta and Microsoft | 1055 (910-1225) | 1100-1200 | 1150 | -8% | 2 | We are 4% below consensus ($1,100B) and 12% below Goldman Sachs ($1,200B). | Medium -> Medium to low |
 | 2027: capex of the four plus Oracle | 1155 (980-1355) | 1270 | 1270 | -9% | 1 | We are 9% below JPMorgan. | Medium -> Medium |
 | 2028: capex of Alphabet, Amazon, Meta and Microsoft | 1155 (860-1348) | 1400 | 1400 | -18% | 1 | We are lower than Goldman Sachs. | Medium -> Medium to low |
-| Calendar 2027: Nvidia data-center revenue that buyers fund | 576 (491-675) | 656-707 | 684 | -16% | 1 | We are 12-19% lower than consensus and the company. | Medium -> Medium to low |
+| Calendar 2027: Nvidia data-center revenue that buyers fund | 576 (491-675) | 635-684 | 662 | -13% | 1 | We are 9-16% lower than the company and the Street on a calendar basis (was 12-19% on the fiscal basis). | Medium -> Medium to low |
+| Calendar 2028: Nvidia data-center revenue that buyers fund | 601 (483-732) | 700-878 | 780 | -23% | 1 | We are 28-32% below the Street's compilations and 14% below FactSet: the largest gap in the money tests. | Low -> Low |
 | 2030: US data-center electricity use on our path | 695 / 818 / 1012 (LBNL use / high inference / 70% load factor) | 380-843 | 634 | +10% | 4 | Inside the outside range at LBNL's utilization. Above every forecast at a 70% load factor. | Not stated -> Medium |
 
 ## 2. The outside figures, one row each
@@ -222,12 +223,21 @@ Ours: 1155 (860-1348) $B. Goldman Sachs gives $1.4 trillion (its group may be wi
 
 ### Calendar 2027: Nvidia data-center revenue that buyers fund
 
-Ours: 576 (491-675) $B. Our buyers fund $576B. The Street has about $656B and the company's forecast implies $668-707B. Either capex beats our range by about 20%, or Nvidia misses. The Street's capex numbers and its Nvidia numbers do not agree with each other on our arithmetic.
+Ours: 576 (491-675) $B. Our buyers fund $576B. On a calendar basis the company's outlook is about $646-684B and the Street's $635-683B (fiscal 2028 runs to January 2028, so calendar 2027 is about 3% lower). The vendor lens puts the gap on Nvidia alone: Broadcom's and AMD's 2027 outlooks fit the money our buyers fund for custom chips and AMD. To close Nvidia's gap, every buyer's 2027 capex must be x 1.17, or Nvidia must take 91% of cluster IT (72-84% in our draws). If the outlook is met, 2027 chips are 47 GW at our prices, above the physical ceiling in 80% of draws: the extra money buys price (rent to the chip makers), not more GW. The Street's capex numbers and its Nvidia numbers do not agree with each other on our arithmetic.
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
-| Nvidia (2026-11-17) [F] | About 75% growth (raised from 70%); fiscal 2027 data-center revenue about $392.7B | 668-707 | +19%; inside our range | A | x 1.70 to x 1.80. |
-| Nvidia (2026-11-17) [F] | $688.7B of total revenue (Bernstein: above $740B) | 656-705 | +18%; inside our range | B | x 0.953 = the data-center share of fiscal 2027 revenue. |
+| Nvidia (2026-11-17) [F] | About 75% growth (raised from 70%); fiscal 2027 data-center revenue about $392.7B | 646-684 | +16%; inside our range | A | x 1.70 to x 1.80, then x 0.968 to calendar 2027 (fiscal 2028 runs February 2027 to January 2028; January 2028 out, January 2027 in; supply/money/inputs/money_inputs.json, vendor_outlooks). |
+| Nvidia (2026-11-17) [F] | $688.7B of total revenue (Bernstein: above $740B) | 635-683 | +14%; inside our range | B | x 0.953 = the data-center share of fiscal 2027 revenue, then x 0.968 to calendar 2027. |
+
+### Calendar 2028: Nvidia data-center revenue that buyers fund
+
+Ours: 601 (483-732) $B. Our buyers fund $601B of Nvidia revenue in 2028 (+4% on 2027). The Street's compilations give about $840-878B on a calendar basis (+25-31%); FactSet's older figure is about $700B. Broadcom's fiscal-2028 projection would also take 80% of the custom spend that we fund for its buyers (plausible 45-70%). Both need buyer capex about x 1.35 on our 2028 base, or $1.35-1.53T of AI IT spend against $1.14T. Capex forecasts for 2028 show +9% (consensus) to +17% (Goldman Sachs, Morgan Stanley), and SemiAnalysis' accelerator capex +21%: the chip makers' 2028 numbers need more capex than any capex forecast shows. One side is wrong. The reconciled weights carry the chip makers' side in the money x 1.3 and at-capacity worlds (45%).
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| Street estimates compiled by TIKR, Simply Wall St and Chartmill; FactSet (2026-11) [F, secondary] | About $0.90-0.94 trillion of total revenue | 840-878 | +43%; above our range | C | x 0.953 = the data-center share of fiscal 2027 revenue, then x 0.98 to calendar 2028. |
+| Street estimates compiled by TIKR, Simply Wall St and Chartmill; FactSet (2026-11) [F, secondary] | Below $750B | 700 | +17%; inside our range | C | As for the row above. 'Below $750B' is taken as $750B. |
 
 ### 2030: US data-center electricity use on our path
 
@@ -364,3 +374,25 @@ Every top-down forecast in this list moved up at each update, by 22% to 149% in 
 - LBNL does not print its operational power fraction or its unit power by year. Our conversion of its energy to capacity uses 1.0 and is an upper bound on energy.
 - No rating-agency report on overbuilding was found in two search batches.
 - TSMC's N2 and N3 capacity was not re-researched in this round.
+
+## 11. The vendor lens: chip makers' outlooks against what buyers fund
+
+Calendar years, $B, P50 (P10-P90). Written from supply/money/out/money_balance.json (block vendor_lens).
+
+| Item | 2027 | 2028 |
+|---|---|---|
+| Nvidia: outlook, calendar year | 671 (656-689) | 838 (700-878) |
+| Nvidia: revenue that our buyers fund | 576 (491-675) | 601 (483-732) |
+| Nvidia: outlook / funded | 1.17 (0.99-1.37) | 1.35 (1.06-1.71) |
+| Nvidia: P(outlook above funded) | 89% | 95% |
+| Nvidia: share of cluster IT needed to close (ours 0.72-0.84) | 0.91 | 1.05 |
+| Nvidia: GW at the outlook / GW funded | 27.4 / 23.5 | 31.2 / 22.8 |
+| Broadcom: AI revenue, calendar year (XPUs) | 137 (103) | 245 (183) |
+| Broadcom: XPU share of the custom spend its buyers fund (plausible 0.45-0.70) | 0.59 (0.51-0.69) | 0.80 (0.65-1.02) |
+| AMD: AI GPU revenue / AMD-cluster spend funded (plausible 0.55-0.80; 2026: 0.49) | 0.70 | - |
+| Buyers' AI IT spend: funded / needed if Nvidia's outlook is met | 1030 / 1126 | 1136 / 1353 |
+| Global chips if Nvidia's outlook is met, GW (physical ceiling) | 47.2 (44.1-51.0) (43.8) | 54.5 (48.3-60.5) (59.6) |
+| P(those chips are above the physical ceiling) | 80% | 24% |
+| Capex scale on every buyer that funds Nvidia's outlook (that year only) | x1.166 | x1.348 |
+
+2026 check: Nvidia booked 0.96 of what our buyers fund; the three makers took 72% of the AI IT spend that buyers fund in 2026 and 83% in 2027 on their outlooks.

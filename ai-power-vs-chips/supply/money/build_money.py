@@ -757,6 +757,133 @@ def ws21_block(W):
 if P.get("ws21_2029_2030"):
     out["ws21_2029_2030"] = ws21_block(P["ws21_2029_2030"])
 
+
+# ======================= Vendor lens (2026-12-18, WORKPLAN WP1) =======================
+# Each chip vendor's own outlook, on a calendar-year basis, against the spend buyers fund in this model. Its own
+# generator and no new draws from rng, so every WS4c and WS21 result above stays the same.
+def vendor_lens(V):
+    g = np.random.default_rng([int(P["seed"]), 41])
+    nvs = pz["nv_share"]
+    nvV, bcV, amV = V["nvidia"], V["broadcom"], V["amd"]
+
+    def tg(lmh):
+        return tri_from_u(g.random(N), *lmh)
+
+    def custom_spend(r, y, buyers):
+        tot = np.zeros(N)
+        for b in buyers:
+            cs = tri_from_u(U[(b, y, "custom")], *B[b]["custom_share"][y])
+            tot += r["spend_b"][(b, y)] * cs * r["k"]
+        return tot
+
+    served = bcV["buyers_served"]
+    lo_b, hi_b = bcV["plausible_xpu_share_of_custom_cluster"]
+    lo_a, hi_a = amV["plausible_share_of_amd_cluster"]
+    xpu_sh = tg(bcV["xpu_share_of_ai_revenue"])
+    fy29 = two_piece(g.standard_normal(N), *nvV["fy29_total_revenue_b_p10_p50_p90"]) * nvV["dc_share_of_revenue"]
+    nv_cy = {"2027": nv_guide * tg(nvV["cy_factor"]["2027"]), "2028": fy29 * tg(nvV["cy_factor"]["2028"])}
+    bc_cy = {y: tg(bcV["fy_ai_revenue_b"][y]) * tg(bcV["cy_factor"][y]) for y in ("2027", "2028")}
+    am_rev = {y: tg(amV["ai_gpu_revenue_b"][y]) for y in ("2026", "2027")}
+    phys = {"2027": phys27, "2028": cap28}
+    res = {"basis": V["_about"], "years": {}}
+
+    # 2026, the calibration year: what each vendor booked against what buyers fund in the model
+    f26_nv = R["spend_p"][("nvidia", "2026")] * k
+    f26_am = R["spend_p"][("amd", "2026")] * k
+    f26_tot = R["spend"]["2026"] * k
+    vend26 = nvV["cy2026_dc_revenue_b"] + bcV["cy2026_ai_revenue_b"] + am_rev["2026"]
+    res["2026_check"] = {
+        "nvidia_booked_over_funded_p10_p50_p90": pct(nvV["cy2026_dc_revenue_b"] / (f26_nv * nvs), 3),
+        "amd_ai_gpu_share_of_funded_amd_cluster_p10_p50_p90": pct(am_rev["2026"] / f26_am, 3),
+        "vendor_ai_revenue_b_p50": round(float(np.median(vend26)), 0),
+        "vendor_take_of_funded_ai_it_spend_p10_p50_p90": pct(vend26 / f26_tot, 3),
+    }
+    for y in ("2027", "2028"):
+        f_nv = R["spend_p"][("nvidia", y)] * k
+        f_cu = R["spend_p"][("custom", y)] * k
+        f_tot = R["spend"][y] * k
+        f_served = custom_spend(R, y, served)
+        nv_funded = f_nv * nvs
+        gap_nv = nv_cy[y] - nv_funded
+        rev_per_gw = pz[("nvidia", y)] * nvs
+        gw_funded = R["money"][y]
+        gw_if_met = gw_funded + np.maximum(gap_nv, 0) / rev_per_gw
+        bc_xpu = bc_cy[y] * xpu_sh
+        sh_served = bc_xpu / f_served
+        yy = {
+            "nvidia": {
+                "outlook_cy_b_p10_p50_p90": pct(nv_cy[y], 0),
+                "funded_b_p10_p50_p90": pct(nv_funded, 0),
+                "outlook_over_funded_p10_p50_p90": pct(nv_cy[y] / nv_funded, 3),
+                "p_outlook_above_funded": round(float((gap_nv > 0).mean()), 3),
+                "nvidia_share_of_cluster_needed_p10_p50_p90": pct(nv_cy[y] / f_nv, 3),
+                "nvidia_share_of_cluster_in_model": nvV.get("share_note", "WS4c draw 0.72 / 0.78 / 0.84"),
+                "gw_outlook_p10_p50_p90": pct(nv_cy[y] / rev_per_gw),
+                "gw_funded_p10_p50_p90": pct(k * R["gw_p"][("nvidia", y)]),
+            },
+            "broadcom": {
+                "ai_revenue_cy_b_p10_p50_p90": pct(bc_cy[y], 0),
+                "xpu_revenue_cy_b_p10_p50_p90": pct(bc_xpu, 0),
+                "custom_spend_of_buyers_served_b_p10_p50_p90": pct(f_served, 0),
+                "custom_spend_all_buyers_b_p10_p50_p90": pct(f_cu, 0),
+                "xpu_share_of_served_custom_spend_p10_p50_p90": pct(sh_served, 3),
+                "xpu_share_of_all_custom_spend_p10_p50_p90": pct(bc_xpu / f_cu, 3),
+                "plausible_band": [lo_b, hi_b],
+                "p_share_above_band": round(float((sh_served > hi_b).mean()), 3),
+                "p_share_below_band": round(float((sh_served < lo_b).mean()), 3),
+            },
+            "total": {
+                "funded_ai_it_spend_b_p10_p50_p90": pct(f_tot, 0),
+                "needed_if_nvidia_outlook_met_b_p10_p50_p90": pct(f_tot + np.maximum(gap_nv, 0), 0),
+                "money_gw_funded_p10_p50_p90": pct(gw_funded),
+                "money_gw_if_nvidia_outlook_met_p10_p50_p90": pct(gw_if_met),
+                "physical_ceiling_gw_p10_p50_p90": pct(phys[y]),
+                "p_gw_if_met_above_physical": round(float((gw_if_met > phys[y]).mean()), 3),
+                "price_rise_per_gw_to_fit_physical_p50": round(float(np.median(np.maximum(gw_if_met / phys[y], 1.0))) - 1, 3),
+            },
+        }
+        if y == "2027":
+            vend27 = nv_cy[y] + bc_cy[y] + am_rev[y]
+            yy["amd"] = {
+                "ai_gpu_revenue_b_p10_p50_p90": pct(am_rev[y], 0),
+                "funded_amd_cluster_spend_b_p10_p50_p90": pct(R["spend_p"][("amd", y)] * k, 0),
+                "ai_gpu_share_of_funded_amd_cluster_p10_p50_p90": pct(am_rev[y] / (R["spend_p"][("amd", y)] * k), 3),
+                "plausible_band": [lo_a, hi_a],
+                "p_share_above_band": round(float((am_rev[y] / (R["spend_p"][("amd", y)] * k) > hi_a).mean()), 3),
+            }
+            yy["total"].update({
+                "vendor_ai_revenue_b_p10_p50_p90": pct(vend27, 0),
+                "vendor_ai_revenue_growth_p10_p50_p90": pct(vend27 / vend26 - 1, 3),
+                "funded_ai_it_spend_growth_p10_p50_p90": pct(f_tot / f26_tot - 1, 3),
+                "vendor_take_of_funded_ai_it_spend_p10_p50_p90": pct(vend27 / f_tot, 3),
+            })
+        res["years"][y] = yy
+
+    # capex scale on every buyer that funds the calendar-year Nvidia outlook at the median (same method as
+    # capex_needed_to_fund_nvidia_fy28_guide, which uses the fiscal-year guide)
+    def scale_for(y):
+        lo_f, hi_f = 0.8, 2.5
+        for _ in range(30):
+            mid = 0.5 * (lo_f + hi_f)
+            rr = run(U, Upr, None, {("*", y): mid})
+            gm = float(np.median(nv_cy[y] - rr["spend_p"][("nvidia", y)] * rr["k"] * rr["prices"]["nv_share"]))
+            lo_f, hi_f = (mid, hi_f) if gm > 0 else (lo_f, mid)
+        f = 0.5 * (lo_f + hi_f)
+        rr = run(U, Upr, None, {("*", y): f})
+        return {"capex_scale_on_all_buyers": round(f, 3),
+                "ai_it_spend_calibrated_b_p50": round(float(np.median(rr["spend"][y] * rr["k"])), 0),
+                "money_gw_p50": round(float(np.median(rr["money"][y])), 1),
+                "p_money_above_physical": round(float((rr["money"][y] > phys[y]).mean()), 3)}
+    res["capex_scale_to_fund_nvidia_outlook"] = {
+        "2027": scale_for("2027"),
+        "2028": {**scale_for("2028"), "note": "2028 capex only; 2027 stays at the base draw"},
+    }
+    return res
+
+
+if P.get("vendor_outlooks"):
+    out["vendor_lens"] = vendor_lens(P["vendor_outlooks"])
+
 with open(out_path, "w") as f:
     json.dump(out, f, indent=1)
 
@@ -784,6 +911,14 @@ for kk, vv in cases.items():
 print("fund Nvidia guide:", fund_guide)
 print("by buyer 2027 GW p50:", out["money_gw_by_buyer_p50"]["2027"])
 print("by buyer 2027 spend p50:", out["ai_it_spend_by_buyer_p50_b"]["2027"])
+
+if "vendor_lens" in out:
+    vl = out["vendor_lens"]
+    print("vendor lens 2026 check:", vl["2026_check"])
+    for y, yy in vl["years"].items():
+        for part, d in yy.items():
+            print(" vendor lens", y, part, d)
+    print(" vendor lens capex scale:", vl["capex_scale_to_fund_nvidia_outlook"])
 
 if "ws21_2029_2030" in out:
     w21 = out["ws21_2029_2030"]

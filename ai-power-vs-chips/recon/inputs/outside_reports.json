@@ -68,7 +68,7 @@
     "money_x1_3": 0.25,
     "at_capacity": 0.2
    },
-   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis is the one view above ours. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large."
+   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis is the one view above ours. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large. Checked again on 2026-12-18 with the vendor lens (supply/money, block vendor_lens): Broadcom's and AMD's 2027 outlooks fit our money; Nvidia's needs every buyer's 2027 capex x 1.17; the chip makers' 2028 numbers need x 1.35. The money-ample worlds (money x 1.3 and at capacity, 45%) cover both, so the weights stay. Our base stays on the capex side (consensus); raising it as well would count the same evidence twice."
   },
   "outside_view": {
    "power": {
@@ -610,6 +610,56 @@
    "access": "search summary (press release)",
    "label": "[F]",
    "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026"
+  },
+  {
+   "id": "broadcom_q4_fy26_call",
+   "publisher": "Broadcom (call), reported by Futurum, The Next Platform and StockAnalysis",
+   "title": "FY2027 AI revenue outlook raised to $125B; XPUs about 75% of AI revenue",
+   "date": "2026-12-10",
+   "type": "company",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://futurumgroup.com/insights/broadcom-raises-fy-2027-ai-guidance-to-125-billion-as-xpus-take-share/"
+  },
+  {
+   "id": "amd_tmt_2026_12",
+   "publisher": "AMD (Citi TMT conference), reported by Yahoo Finance and TradingView",
+   "title": "AMD guides to about $70B of 2027 data-center revenue; AI GPUs in the low $40 billions",
+   "date": "2026-12",
+   "type": "company",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://finance.yahoo.com/technology/ai/articles/amd-guides-70-billion-2027-211135048.html"
+  },
+  {
+   "id": "street_nvda_fy29",
+   "publisher": "Street estimates compiled by TIKR, Simply Wall St and Chartmill; FactSet",
+   "title": "Nvidia revenue estimates for fiscal 2029 (February 2028 to January 2029)",
+   "date": "2026-11",
+   "type": "sell side",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.chartmill.com/stock/quote/NVDA/estimates"
+  },
+  {
+   "id": "ms_capex_2026_12",
+   "publisher": "Morgan Stanley, reported by Yahoo Finance and a Substack summary",
+   "title": "About $1.6T of hyperscaler capex in 2027; model raised 9% (2027) and 10% (2028)",
+   "date": "2026-12",
+   "type": "sell side",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://finance.yahoo.com/technology/ai/articles/1-6-trillion-hyperscaler-capex-142122704.html"
+  },
+  {
+   "id": "sa_accel_2026_11",
+   "publisher": "SemiAnalysis accelerator model, reported by OfficeChai and others",
+   "title": "AI accelerator capex cut: 2027 $627B (from $770B), 2028 $758B (from $1,054B)",
+   "date": "2026-11-13",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://officechai.com/ai/semianalysis-reportedly-cuts-2028-ai-accelerator-spend-forecast-by-28/"
   },
   {
    "id": "jpm_2027_outlook",
@@ -1703,9 +1753,9 @@
    "lo": 392.7,
    "hi": 392.7,
    "unit": "$B",
-   "factor_lo": 1.7,
-   "factor_hi": 1.8,
-   "factor_note": "x 1.70 to x 1.80.",
+   "factor_lo": 1.6456,
+   "factor_hi": 1.7424,
+   "factor_note": "x 1.70 to x 1.80, then x 0.968 to calendar 2027 (fiscal 2028 runs February 2027 to January 2028; January 2028 out, January 2027 in; supply/money/inputs/money_inputs.json, vendor_outlooks).",
    "quality": "A",
    "note": "",
    "in_outside_range": true
@@ -1719,11 +1769,43 @@
    "lo": 688.7,
    "hi": 740.0,
    "unit": "$B",
-   "factor_lo": 0.953,
-   "factor_hi": 0.953,
-   "factor_note": "x 0.953 = the data-center share of fiscal 2027 revenue.",
+   "factor_lo": 0.9225,
+   "factor_hi": 0.9225,
+   "factor_note": "x 0.953 = the data-center share of fiscal 2027 revenue, then x 0.968 to calendar 2027.",
    "quality": "B",
    "note": "",
+   "in_outside_range": true
+  },
+  {
+   "id": "street_fy29",
+   "source": "street_nvda_fy29",
+   "test": "nvidia_2028",
+   "what": "Street: Nvidia revenue in fiscal 2029 (about calendar 2028)",
+   "as_published": "About $0.90-0.94 trillion of total revenue",
+   "lo": 900.0,
+   "hi": 940.0,
+   "unit": "$B",
+   "factor_lo": 0.9339,
+   "factor_hi": 0.9339,
+   "factor_note": "x 0.953 = the data-center share of fiscal 2027 revenue, then x 0.98 to calendar 2028.",
+   "quality": "C",
+   "note": "Compilations of the Street; the number of analysts is not stated.",
+   "in_outside_range": true
+  },
+  {
+   "id": "factset_fy29",
+   "source": "street_nvda_fy29",
+   "test": "nvidia_2028",
+   "what": "FactSet consensus: Nvidia revenue in fiscal 2029",
+   "as_published": "Below $750B",
+   "lo": 750.0,
+   "hi": 750.0,
+   "unit": "$B",
+   "factor_lo": 0.9339,
+   "factor_hi": 0.9339,
+   "factor_note": "As for the row above. 'Below $750B' is taken as $750B.",
+   "quality": "C",
+   "note": "It may be stale; the compilations above are newer.",
    "in_outside_range": true
   },
   {
@@ -2001,6 +2083,42 @@
    "side": "against",
    "source": "cleanview_2026",
    "text": "Permitting delays have spread (Cleanview). Frontier (Shackelford County) had 115 MW online in June 2026; its first data-center building is due in August 2027."
+  },
+  {
+   "test": "money_camps",
+   "side": "for",
+   "source": "broadcom_q4_fy26_call",
+   "text": "Broadcom's fiscal-2027 AI outlook ($125B; about $137B in calendar 2027, about $103B of it XPUs) takes 59% of the custom-chip spend that our buyers fund for Google, Meta, Anthropic and OpenAI. That is inside the plausible 45-70%, so Broadcom's 2027 outlook fits our money."
+  },
+  {
+   "test": "money_camps",
+   "side": "for",
+   "source": "amd_tmt_2026_12",
+   "text": "AMD's 2027 outlook (AI GPUs in the low $40 billions) takes about 70% of the AMD-cluster spend that our buyers fund, inside the plausible 55-80%, but up from about 49% in 2026. It fits, at the top."
+  },
+  {
+   "test": "money_camps",
+   "side": "for",
+   "source": "sa_accel_2026_11",
+   "text": "SemiAnalysis cut its AI accelerator capex to $627B in 2027 (+60%) and $758B in 2028 (+21%): slower lab revenue, tighter capital markets, lower chip and memory prices. Its growth is close to ours (AI IT spend +63% and +10%)."
+  },
+  {
+   "test": "money_camps",
+   "side": "against",
+   "source": "nvidia_q3_fy27",
+   "text": "Nvidia's outlook in calendar 2027 (about $671B) needs 17% more Nvidia-cluster money than our buyers fund ($576B; P = 0.89). To close the gap through Nvidia's share of cluster IT, that share must be about 91%, against 72-84% in our draws. So capex must beat by about 17%, or Nvidia misses."
+  },
+  {
+   "test": "money_camps",
+   "side": "against",
+   "source": "ms_capex_2026_12",
+   "text": "Morgan Stanley raised its 2027 and 2028 hyperscaler capex model by 9% and 10% in December 2026; it also gives about $1.6T for 2027 on a wider basis with leases."
+  },
+  {
+   "test": "money_camps",
+   "side": "against",
+   "source": "street_nvda_fy29",
+   "text": "For 2028, the Street's Nvidia numbers (about $838B in calendar 2028) need 35% more Nvidia-cluster money than our buyers fund ($601B), and Broadcom's fiscal-2028 projection would take 80% of the custom spend we fund for its buyers. Together they need buyer capex x 1.35 on our 2028 base."
   }
  ],
  "tests": [
@@ -2200,10 +2318,20 @@
    "name": "Calendar 2027: Nvidia data-center revenue that buyers fund",
    "unit": "$B",
    "ours": "money.nvidia_2027",
-   "verdict": "We are 12-19% lower than consensus and the company.",
-   "who": "Our buyers fund $576B. The Street has about $656B and the company's forecast implies $668-707B. Either capex beats our range by about 20%, or Nvidia misses. The Street's capex numbers and its Nvidia numbers do not agree with each other on our arithmetic.",
+   "verdict": "We are 9-16% lower than the company and the Street on a calendar basis (was 12-19% on the fiscal basis).",
+   "who": "Our buyers fund $576B. On a calendar basis the company's outlook is about $646-684B and the Street's $635-683B (fiscal 2028 runs to January 2028, so calendar 2027 is about 3% lower). The vendor lens puts the gap on Nvidia alone: Broadcom's and AMD's 2027 outlooks fit the money our buyers fund for custom chips and AMD. To close Nvidia's gap, every buyer's 2027 capex must be x 1.17, or Nvidia must take 91% of cluster IT (72-84% in our draws). If the outlook is met, 2027 chips are 47 GW at our prices, above the physical ceiling in 80% of draws: the extra money buys price (rent to the chip makers), not more GW. The Street's capex numbers and its Nvidia numbers do not agree with each other on our arithmetic.",
    "conviction_before": "Medium",
    "conviction_after": "Medium to low"
+  },
+  {
+   "id": "nvidia_2028",
+   "name": "Calendar 2028: Nvidia data-center revenue that buyers fund",
+   "unit": "$B",
+   "ours": "money.nvidia_2028",
+   "verdict": "We are 28-32% below the Street's compilations and 14% below FactSet: the largest gap in the money tests.",
+   "who": "Our buyers fund $601B of Nvidia revenue in 2028 (+4% on 2027). The Street's compilations give about $840-878B on a calendar basis (+25-31%); FactSet's older figure is about $700B. Broadcom's fiscal-2028 projection would also take 80% of the custom spend that we fund for its buyers (plausible 45-70%). Both need buyer capex about x 1.35 on our 2028 base, or $1.35-1.53T of AI IT spend against $1.14T. Capex forecasts for 2028 show +9% (consensus) to +17% (Goldman Sachs, Morgan Stanley), and SemiAnalysis' accelerator capex +21%: the chip makers' 2028 numbers need more capex than any capex forecast shows. One side is wrong. The reconciled weights carry the chip makers' side in the money x 1.3 and at-capacity worlds (45%).",
+   "conviction_before": "Low",
+   "conviction_after": "Low"
   },
   {
    "id": "energy_2030",

@@ -19,6 +19,9 @@
     "nvidia_sovereign": "Nvidia sovereign AI revenue more than tripled to >$30B in FY26. https://cryptobriefing.com/nvidia-cfo-sovereign-ai-business-doubles-yoy/",
     "broadcom_q4fy26": "Broadcom Q4 FY26: AI semiconductor revenue $22.3B; Q1 FY27 guide $26.0B; ~$115B of FY27 AI supply secured, $230B projected for FY28. https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm ; https://www.fierce-network.com/broadband/broadcom-predicts-ai-chip-revenue-double-2027",
     "amd_q3": "AMD Q3 2026: revenue $13.4B, data center ~$8.5B (+97%), MI450 ramp; Q4 guide ~$17B; Helios racks with HPE and Dell from Q4. https://www.constellationr.com/insights/news/amd-q3-shines-data-center-revenue-nearly-doubles",
+    "amd_tmt_2026_12": "AMD at the Citi TMT conference (Dec 2026, Fs): data-center revenue to roughly double to about $70B in 2027; AI GPUs in the low $40 billions, server CPUs the rest; anchor customers OpenAI, Meta and Anthropic; MI450 production shipments from Q3 2026, a larger ramp in Q4 and more in early 2027; gross margin may edge lower through 2027; tight wafers, memory and packaging may limit supply. Consensus 2027 total revenue $95.9B vs $52.2B in 2026. https://finance.yahoo.com/technology/ai/articles/amd-guides-70-billion-2027-211135048.html ; https://www.tradingview.com/news/gurufocus:d05744510094b:0-amd-guides-to-70-billion-of-2027-data-center-revenue/ ; https://247wallst.com/investing/2026/11/24/bulls-expect-amd-revenues-to-grow-80-next-year-on-hyper-accelerated-data-center-growth-725-in-sight/",
+    "broadcom_q4fy26_call": "Broadcom Q4 FY26 call (2026-12-10, F via search text): FY27 AI revenue outlook raised to $125B from $115B; Q1 FY27 AI revenue guide $26B (+209%); Q4 AI semiconductor revenue $22.3B (+245%), XPUs about 75% of it (XPU revenue +270%); FY26 AI revenue about $58B; networking from almost 40% of AI revenue in Q2 FY26 to about 25% in Q4 (an analyst reading); some outlets call the $125B a forecast that is not yet booked. https://futurumgroup.com/insights/broadcom-raises-fy-2027-ai-guidance-to-125-billion-as-xpus-take-share/ ; https://www.nextplatform.com/compute/2026/12/11/the-ai-xpu-business-is-still-accelerating-at-broadcom/5315969 ; https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/",
+    "capex_views_2026_12": "December 2026 capex views (Fs): Morgan Stanley (Mike Gapen) about $1.6T of hyperscaler capex in 2027 from about $1T; a Morgan Stanley model raised 2027 and 2028 by 9% and 10% to about $1.2T and $1.4T (basket with SpaceX, without Oracle, per a Substack summary); JPMorgan $2.4T on AI compute over 2027-2028 for five hyperscalers, capex +44% in 2027; Bloomberg Intelligence about +40% capex growth in 2027 for hyperscalers and neoclouds; the $1.1T 2027 consensus is from September and is likely higher now. Baskets differ. https://finance.yahoo.com/technology/ai/articles/1-6-trillion-hyperscaler-capex-142122704.html ; https://rigatonicapital.substack.com/p/the-14-trillion-capex-wall-between ; https://www.fool.com/investing/2026/12/09/hyperscalers-will-spend-24-trillion-on-ai-compute-the-opportunity-is-even-bigger/ ; https://www.gspublishing.com/content/research/en/reports/2026/09/24/17991761-4354-496a-bf3a-26b281c829fc.pdf",
     "rack_prices": "Vera Rubin NVL72 racks up to $8.8M (Tom's Hardware); Rubin Ultra rack ~$21M with ~$1.5M of HBM4E (Wccftech). https://www.tomshardware.com/tech-industry/artificial-intelligence/price-of-nvidias-vera-rubin-nvl72-racks-skyrockets-to-as-much-as-usd8-8-million-apiece-but-server-makers-margins-will-be-tight-nvidia-is-moving-closer-to-shipping-entire-full-scale-systems ; https://wccftech.com/nvidia-rubin-ultra-rack-estimated-to-cost-21-million-hbm4e-swelling-to-1-5m-per-unit/",
     "foundry_prices": "TrendForce 2026-11-17: notices of 10% to >20% foundry hikes from Q1 2027; TSMC 3nm up to +15% in 2H26 and +5-10% in 2027; 2nm +6-8% in Q1 2027. https://www.trendforce.com/news/2026-11-17/news-foundry-price-hikes-of-10-to-over-20-reportedly-loom-in-2027-asic-firms-face-margin-pressure/ ; https://www.trendforce.com/news/2026/05/27/news-tsmc-reportedly-eyes-up-to-15-3nm-price-hike-in-2h26-further-5-10-seen-in-2027-amid-ai-asic-demand/",
     "hbm_prices": "TrendForce 2026-09-29: 2027 blended HBM ASP +121% y/y (WS3 inputs and output hbm_balance.json carry the $/GB and cost per GW). https://www.trendforce.com/presscenter/news/20260929-13255.html",
@@ -979,6 +982,50 @@
     "amd": 2.4
   },
   "vendor_split_basis": "Model v4.1: Nvidia first after both caps; the rest pro rata (main tab, 2026-12-11)",
+  "vendor_outlooks": {
+    "_about": "Vendor lens (2026-12-18, WORKPLAN WP1). Each chip vendor's own outlook for its AI revenue, put on a calendar-year basis, against the spend that buyers fund in this model (calibrated). Nvidia: outlook / Nvidia's share of cluster IT (the WS4c draw) = the Nvidia-cluster spend the outlook needs. Broadcom and AMD: the share of the buyers' custom or AMD cluster spend that the outlook would take; a share above the plausible band means the outlook needs more money than buyers fund. Own generator (seed, 41) and no new WS4c draws, so no WS4c or WS21 result changes. Triangles are [low, mode, high]. Labels: F = company release or call; Fs = second-hand report of it; E = our estimate.",
+    "nvidia": {
+      "cy2026_dc_revenue_b": 370.0,
+      "cy2026_basis": "Q1-Q3 FY27 $271.8B + 2/3 of the Q4 guide + January 2026, as in calibration_2026.check (F and E)",
+      "cy_factor": {
+        "2027": [0.955, 0.968, 0.98],
+        "2028": [0.97, 0.98, 0.99]
+      },
+      "cy_basis": "CY2027 = FY28 (Feb 2027-Jan 2028) - January 2028 + January 2027. With about 10% growth a quarter from a ~$135B January-2027 quarter, January 2028 is ~$68B and January 2027 ~$46B, so CY2027 is ~3% below FY28. FY29 growth is ~6% a quarter, so CY2028 is ~2% below FY29 (E)",
+      "fy29_total_revenue_b_p10_p50_p90": [750.0, 900.0, 940.0],
+      "fy29_basis": "Street FY2029 (Feb 2028-Jan 2029) revenue about $0.90-0.94T (TIKR, Simply Wall St, Chartmill; Fs) as the middle and top; FactSet below $750B (Fs) as the low end. See _sources.ws21_nvidia",
+      "dc_share_of_revenue": 0.953
+    },
+    "broadcom": {
+      "fy_ai_revenue_b": {
+        "2027": [118.0, 125.0, 132.0],
+        "2028": [190.0, 230.0, 260.0]
+      },
+      "fy_basis": "FY27 (Nov 2026-Oct 2027) AI revenue outlook raised to $125B from $115B on 2026-12-09, Q1 FY27 guide $26.0B (+209%) (F, from the call via search text); +/-5% for execution (E). FY28: about $230B projected, revenue to double (Fs; _sources.broadcom_q4fy26); range E",
+      "cy_factor": {
+        "2027": [1.05, 1.1, 1.14],
+        "2028": [1.03, 1.08, 1.12]
+      },
+      "cy_basis": "CY2027 = FY27 - Nov-Dec 2026 (2/3 of the $26B Q1 guide, ~$17B) + Nov-Dec 2027 (2/3 of a ~$46B Q1 FY28) = ~$138B, or x1.10. CY2028 = FY28 - ~$31B + ~$50B = ~$249B, or x1.08 (E)",
+      "cy2026_ai_revenue_b": 70.0,
+      "cy2026_basis": "FY26 AI revenue ~$58B - Nov-Dec 2025 (2/3 of Q1 FY26 $8.4B) + Nov-Dec 2026 (~$17B) (Fs and E)",
+      "xpu_share_of_ai_revenue": [0.7, 0.75, 0.8],
+      "xpu_basis": "XPUs about 75% of AI revenue in Q4 FY26, up from about 60% in Q2 FY26 (F from the call; Fs for Q2). The rest is AI networking (Tomahawk, Jericho), sold into every cluster type",
+      "buyers_served": ["Alphabet", "Meta", "Anthropic (direct)", "OpenAI (direct)"],
+      "buyers_basis": "TPUs (Google, and the TPU racks Anthropic buys), MTIA (Meta) and OpenAI's chip. Trainium (Amazon) and Maia (Microsoft) are made with other design partners. Broadcom also has customers outside our buyer list (ByteDance is reported), so the implied share is an upper bound (E)",
+      "plausible_xpu_share_of_custom_cluster": [0.45, 0.7],
+      "plausible_basis": "The XPU with its HBM against the whole custom cluster (hosts, scale-out network, optics, racks and cooling, storage). Nvidia's share of an Nvidia cluster is 0.72-0.84 in WS4c and Nvidia also sells the CPU, NICs and switches, so an XPU vendor takes less (E)"
+    },
+    "amd": {
+      "ai_gpu_revenue_b": {
+        "2026": [12.0, 14.0, 16.0],
+        "2027": [40.0, 42.0, 45.0]
+      },
+      "ai_gpu_basis": "AMD at the Citi TMT conference (Dec 2026): data-center revenue to roughly double to about $70B in 2027, AI GPUs 'in the low $40 billions', server CPUs the rest; anchor customers OpenAI, Meta and Anthropic; supply of wafers, memory and packaging may limit it (Fs, via Yahoo Finance and TradingView). 2026: data center ~$35B, of which server CPUs ~$20B (E)",
+      "plausible_share_of_amd_cluster": [0.55, 0.8],
+      "plausible_basis": "AMD GPU modules with HBM against the whole AMD cluster; Helios racks carry AMD CPUs and NICs, which AMD books outside 'AI GPU' revenue (E)"
+    }
+  },
   "ws21_2029_2030": {
     "_about": "WS21 (2026-12-13): 2029-2030 money by buyer, drawn after every WS4c draw with its own generator. Per draw and buyer: capex[y] = capex[y-1] x growth[y]; for Alphabet, Amazon, Microsoft and Meta growth = operating-cash-flow growth x the change in capex / OCF (how much more debt or equity they add); for the others a growth range per buyer. Growth draws share three factors: an AI capex cycle factor, a lab-revenue factor (do OpenAI, Anthropic and xAI reach their revenue plans?) and a credit factor (are bond, private-credit and GPU-backed markets open?), with buyer loadings. AI-IT share, platform mix and price per facility GW move on from each draw's 2028 values. Money growth = buyer GW (raw) in y / in y-1, so the 2026 calibration k cancels. The gap model (v4.10) uses the growth triples in place of the flat 1.08 (0.90-1.28). Ranges are [low, mode, high] for triangular draws. Labels as above; S = scenario or judgment (no source).",
     "draws": 50000,

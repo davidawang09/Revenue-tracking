@@ -103,6 +103,8 @@ def ours(path):
         return (*capex(B4 + (("Oracle",) if k[1] == "big5" else ()), k[2]), "low_mode_high")
     if path == "money.nvidia_2027":
         return (*MB["y2027"]["nvidia_revenue_buyers_fund_b_p10_p50_p90"], "p10_p50_p90")
+    if path == "money.nvidia_2028":
+        return (*MB["y2028"]["nvidia_revenue_buyers_fund_2028_b_p10_p50_p90"], "p10_p50_p90")
     if path == "energy.2030":
         e = ENERGY["our_twh_2030"]
         return (e["at_lbnl_reference_utilization"][1], e["at_lbnl_high_inference_utilization"][1],
@@ -377,6 +379,12 @@ CEIL = {"physical_ceiling_2027_gw_p10_p50_p90": MB["y2027"]["lowest_physical_cei
                         "p_guide_above_funded": MB["y2027"]["p_nvidia_guide_above_funded"],
                         "capex_scale_to_fund_guide": MB["capex_needed_to_fund_nvidia_fy28_guide"]["capex_scale_on_all_2027_buyers"]},
         "nvidia_2026_check": {"implied_b": MB["calibration_2026"]["implied_nvidia_revenue_2026_raw_b_p10_p50_p90"], "reported_about_b": 370.0}}
+# vendor lens (WORKPLAN WP1, 2026-12-18): each chip maker's outlook against what buyers fund (supply/money, block vendor_lens)
+if "vendor_lens" in MB:
+    VL = MB["vendor_lens"]
+    CEIL["vendor_lens"] = {"2026_check": VL["2026_check"],
+                           "years": VL["years"],
+                           "capex_scale_to_fund_nvidia_outlook": VL["capex_scale_to_fund_nvidia_outlook"]}
 sell = [r for t in TESTS if t["id"] == "chips_2028" for r in t["rows"] if r["id"] in ("nom_2028", "bern_2028", "sa_chips_2028")]
 CEIL["sell_side_supply_2028_on_our_basis_gw"] = {r["id"]: r["on_our_basis"][1] for r in sell}
 c28 = CI["capacity_2028"]["ceiling_gw_p10_p50_p90"][1]
@@ -516,6 +524,28 @@ for r in DB.get("revisions", []):
     M.append("| %s | %s | %s | %+d%% |" % (r["who"], r["what"], " -> ".join("%s (%s)" % (fmt(v), d) for d, v in r["path"]), round((r["path"][-1][1] / r["path"][0][1] - 1) * 100)))
 M += ["", DB.get("revisions_note", ""), "", "## 10. What we could not check", ""]
 M += ["- " + x for x in DB["not_checked"]]
+if "vendor_lens" in CEIL:
+    V = CEIL["vendor_lens"]
+    y7, y8 = V["years"]["2027"], V["years"]["2028"]
+    s7, s8 = V["capex_scale_to_fund_nvidia_outlook"]["2027"], V["capex_scale_to_fund_nvidia_outlook"]["2028"]
+    M += ["", "## 11. The vendor lens: chip makers' outlooks against what buyers fund", "",
+          "Calendar years, $B, P50 (P10-P90). Written from supply/money/out/money_balance.json (block vendor_lens).", "",
+          "| Item | 2027 | 2028 |", "|---|---|---|",
+          "| Nvidia: outlook, calendar year | %s | %s |" % (band(y7["nvidia"]["outlook_cy_b_p10_p50_p90"]), band(y8["nvidia"]["outlook_cy_b_p10_p50_p90"])),
+          "| Nvidia: revenue that our buyers fund | %s | %s |" % (band(y7["nvidia"]["funded_b_p10_p50_p90"]), band(y8["nvidia"]["funded_b_p10_p50_p90"])),
+          "| Nvidia: outlook / funded | %s | %s |" % tuple("%.2f (%.2f-%.2f)" % (v[1], v[0], v[2]) for v in (y7["nvidia"]["outlook_over_funded_p10_p50_p90"], y8["nvidia"]["outlook_over_funded_p10_p50_p90"])),
+          "| Nvidia: P(outlook above funded) | %s | %s |" % (pc(y7["nvidia"]["p_outlook_above_funded"]), pc(y8["nvidia"]["p_outlook_above_funded"])),
+          "| Nvidia: share of cluster IT needed to close (ours 0.72-0.84) | %.2f | %.2f |" % (y7["nvidia"]["nvidia_share_of_cluster_needed_p10_p50_p90"][1], y8["nvidia"]["nvidia_share_of_cluster_needed_p10_p50_p90"][1]),
+          "| Nvidia: GW at the outlook / GW funded | %s / %s | %s / %s |" % (fmt(y7["nvidia"]["gw_outlook_p10_p50_p90"][1]), fmt(y7["nvidia"]["gw_funded_p10_p50_p90"][1]), fmt(y8["nvidia"]["gw_outlook_p10_p50_p90"][1]), fmt(y8["nvidia"]["gw_funded_p10_p50_p90"][1])),
+          "| Broadcom: AI revenue, calendar year (XPUs) | %s (%s) | %s (%s) |" % (fmt(y7["broadcom"]["ai_revenue_cy_b_p10_p50_p90"][1]), fmt(y7["broadcom"]["xpu_revenue_cy_b_p10_p50_p90"][1]), fmt(y8["broadcom"]["ai_revenue_cy_b_p10_p50_p90"][1]), fmt(y8["broadcom"]["xpu_revenue_cy_b_p10_p50_p90"][1])),
+          "| Broadcom: XPU share of the custom spend its buyers fund (plausible 0.45-0.70) | %s | %s |" % tuple("%.2f (%.2f-%.2f)" % (v[1], v[0], v[2]) for v in (y7["broadcom"]["xpu_share_of_served_custom_spend_p10_p50_p90"], y8["broadcom"]["xpu_share_of_served_custom_spend_p10_p50_p90"])),
+          "| AMD: AI GPU revenue / AMD-cluster spend funded (plausible 0.55-0.80; 2026: %.2f) | %.2f | - |" % (V["2026_check"]["amd_ai_gpu_share_of_funded_amd_cluster_p10_p50_p90"][1], y7["amd"]["ai_gpu_share_of_funded_amd_cluster_p10_p50_p90"][1]),
+          "| Buyers' AI IT spend: funded / needed if Nvidia's outlook is met | %s / %s | %s / %s |" % (fmt(y7["total"]["funded_ai_it_spend_b_p10_p50_p90"][1]), fmt(y7["total"]["needed_if_nvidia_outlook_met_b_p10_p50_p90"][1]), fmt(y8["total"]["funded_ai_it_spend_b_p10_p50_p90"][1]), fmt(y8["total"]["needed_if_nvidia_outlook_met_b_p10_p50_p90"][1])),
+          "| Global chips if Nvidia's outlook is met, GW (physical ceiling) | %s (%s) | %s (%s) |" % (band(y7["total"]["money_gw_if_nvidia_outlook_met_p10_p50_p90"]), fmt(y7["total"]["physical_ceiling_gw_p10_p50_p90"][1]), band(y8["total"]["money_gw_if_nvidia_outlook_met_p10_p50_p90"]), fmt(y8["total"]["physical_ceiling_gw_p10_p50_p90"][1])),
+          "| P(those chips are above the physical ceiling) | %s | %s |" % (pc(y7["total"]["p_gw_if_met_above_physical"]), pc(y8["total"]["p_gw_if_met_above_physical"])),
+          "| Capex scale on every buyer that funds Nvidia's outlook (that year only) | x%.3f | x%.3f |" % (s7["capex_scale_on_all_buyers"], s8["capex_scale_on_all_buyers"]),
+          "", "2026 check: Nvidia booked %.2f of what our buyers fund; the three makers took %s of the AI IT spend that buyers fund in 2026 and %s in 2027 on their outlooks." % (
+              V["2026_check"]["nvidia_booked_over_funded_p10_p50_p90"][1], pc(V["2026_check"]["vendor_take_of_funded_ai_it_spend_p10_p50_p90"][1]), pc(y7["total"]["vendor_take_of_funded_ai_it_spend_p10_p50_p90"][1]))]
 open(md_path, "w", encoding="utf-8").write("\n".join(M) + "\n")
 
 print("tests:", len(TESTS), "| sources:", len(DB["sources"]), "| figures:", len(DB["datapoints"]))

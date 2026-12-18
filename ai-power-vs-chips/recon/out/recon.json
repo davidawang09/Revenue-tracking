@@ -6,13 +6,13 @@
   "chip_inputs": "model/results/chip_inputs_v4.json",
   "money": "supply/money/out/money_balance.json",
   "our_basis": "New US facility GW for each calendar year at design peak (IT plus cooling and losses). Chips at 1.9 x chip TDP. IT x 1.2 = facility.",
-  "n_sources": 51,
-  "n_figures": 62,
-  "n_evidence_items": 35,
-  "n_tests": 21,
+  "n_sources": 56,
+  "n_figures": 64,
+  "n_evidence_items": 41,
+  "n_tests": 22,
   "sources_by_access": {
    "[F]": 12,
-   "[F, secondary]": 39
+   "[F, secondary]": 44
   }
  },
  "tests": [
@@ -1786,13 +1786,13 @@
      "quality": "A",
      "what": "Nvidia: its own growth forecast for fiscal 2028 (about calendar 2027)",
      "as_published": "About 75% growth (raised from 70%); fiscal 2027 data-center revenue about $392.7B",
-     "factor_note": "x 1.70 to x 1.80.",
+     "factor_note": "x 1.70 to x 1.80, then x 0.968 to calendar 2027 (fiscal 2028 runs February 2027 to January 2028; January 2028 out, January 2027 in; supply/money/inputs/money_inputs.json, vendor_outlooks).",
      "on_our_basis": [
-      667.6,
-      706.9
+      646.2,
+      684.2
      ],
-     "mid": 687.2,
-     "ratio_to_ours": 1.193,
+     "mid": 665.2,
+     "ratio_to_ours": 1.155,
      "position": "inside our range",
      "note": "",
      "in_outside_range": true,
@@ -1807,13 +1807,13 @@
      "quality": "B",
      "what": "Street consensus: Nvidia revenue in fiscal 2028",
      "as_published": "$688.7B of total revenue (Bernstein: above $740B)",
-     "factor_note": "x 0.953 = the data-center share of fiscal 2027 revenue.",
+     "factor_note": "x 0.953 = the data-center share of fiscal 2027 revenue, then x 0.968 to calendar 2027.",
      "on_our_basis": [
-      656.3,
-      705.2
+      635.3,
+      682.7
      ],
-     "mid": 680.8,
-     "ratio_to_ours": 1.182,
+     "mid": 659.0,
+     "ratio_to_ours": 1.144,
      "position": "inside our range",
      "note": "",
      "in_outside_range": true,
@@ -1822,17 +1822,86 @@
    ],
    "n_outside": 2,
    "n_sources": 1,
-   "verdict": "We are 12-19% lower than consensus and the company.",
-   "who_is_more_likely_right": "Our buyers fund $576B. The Street has about $656B and the company's forecast implies $668-707B. Either capex beats our range by about 20%, or Nvidia misses. The Street's capex numbers and its Nvidia numbers do not agree with each other on our arithmetic.",
+   "verdict": "We are 9-16% lower than the company and the Street on a calendar basis (was 12-19% on the fiscal basis).",
+   "who_is_more_likely_right": "Our buyers fund $576B. On a calendar basis the company's outlook is about $646-684B and the Street's $635-683B (fiscal 2028 runs to January 2028, so calendar 2027 is about 3% lower). The vendor lens puts the gap on Nvidia alone: Broadcom's and AMD's 2027 outlooks fit the money our buyers fund for custom chips and AMD. To close Nvidia's gap, every buyer's 2027 capex must be x 1.17, or Nvidia must take 91% of cluster IT (72-84% in our draws). If the outlook is met, 2027 chips are 47 GW at our prices, above the physical ceiling in 80% of draws: the extra money buys price (rent to the chip makers), not more GW. The Street's capex numbers and its Nvidia numbers do not agree with each other on our arithmetic.",
    "conviction_before": "Medium",
    "conviction_after": "Medium to low",
    "outside_range": [
-    656.3,
-    706.9
+    635.3,
+    684.2
    ],
-   "outside_median": 684.0,
-   "ours_vs_outside_median": -0.158,
-   "rule_check": "below the outside range (16% below the outside median)",
+   "outside_median": 662.1,
+   "ours_vs_outside_median": -0.13,
+   "rule_check": "below the outside range (13% below the outside median)",
+   "outside_median_inside_our_range": true
+  },
+  {
+   "id": "nvidia_2028",
+   "name": "Calendar 2028: Nvidia data-center revenue that buyers fund",
+   "unit": "$B",
+   "ours": [
+    483.0,
+    601.0,
+    732.0
+   ],
+   "ours_kind": "p10_p50_p90",
+   "rows": [
+    {
+     "id": "street_fy29",
+     "source": "street_nvda_fy29",
+     "publisher": "Street estimates compiled by TIKR, Simply Wall St and Chartmill; FactSet",
+     "date": "2026-11",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "Street: Nvidia revenue in fiscal 2029 (about calendar 2028)",
+     "as_published": "About $0.90-0.94 trillion of total revenue",
+     "factor_note": "x 0.953 = the data-center share of fiscal 2027 revenue, then x 0.98 to calendar 2028.",
+     "on_our_basis": [
+      840.5,
+      877.9
+     ],
+     "mid": 859.2,
+     "ratio_to_ours": 1.43,
+     "position": "above our range",
+     "note": "Compilations of the Street; the number of analysts is not stated.",
+     "in_outside_range": true,
+     "kind": "forecast"
+    },
+    {
+     "id": "factset_fy29",
+     "source": "street_nvda_fy29",
+     "publisher": "Street estimates compiled by TIKR, Simply Wall St and Chartmill; FactSet",
+     "date": "2026-11",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "FactSet consensus: Nvidia revenue in fiscal 2029",
+     "as_published": "Below $750B",
+     "factor_note": "As for the row above. 'Below $750B' is taken as $750B.",
+     "on_our_basis": [
+      700.4,
+      700.4
+     ],
+     "mid": 700.4,
+     "ratio_to_ours": 1.165,
+     "position": "inside our range",
+     "note": "It may be stale; the compilations above are newer.",
+     "in_outside_range": true,
+     "kind": "forecast"
+    }
+   ],
+   "n_outside": 2,
+   "n_sources": 1,
+   "verdict": "We are 28-32% below the Street's compilations and 14% below FactSet: the largest gap in the money tests.",
+   "who_is_more_likely_right": "Our buyers fund $601B of Nvidia revenue in 2028 (+4% on 2027). The Street's compilations give about $840-878B on a calendar basis (+25-31%); FactSet's older figure is about $700B. Broadcom's fiscal-2028 projection would also take 80% of the custom spend that we fund for its buyers (plausible 45-70%). Both need buyer capex about x 1.35 on our 2028 base, or $1.35-1.53T of AI IT spend against $1.14T. Capex forecasts for 2028 show +9% (consensus) to +17% (Goldman Sachs, Morgan Stanley), and SemiAnalysis' accelerator capex +21%: the chip makers' 2028 numbers need more capex than any capex forecast shows. One side is wrong. The reconciled weights carry the chip makers' side in the money x 1.3 and at-capacity worlds (45%).",
+   "conviction_before": "Low",
+   "conviction_after": "Low",
+   "outside_range": [
+    700.4,
+    877.9
+   ],
+   "outside_median": 779.8,
+   "ours_vs_outside_median": -0.229,
+   "rule_check": "below the outside range (23% below the outside median)",
    "outside_median_inside_our_range": false
   },
   {
@@ -2185,6 +2254,48 @@
      "date": "2026-10",
      "label": "[F, secondary]",
      "text": "Permitting delays have spread (Cleanview). Frontier (Shackelford County) had 115 MW online in June 2026; its first data-center building is due in August 2027."
+    }
+   ]
+  },
+  "money_camps": {
+   "for": [
+    {
+     "publisher": "Broadcom (call), reported by Futurum, The Next Platform and StockAnalysis",
+     "date": "2026-12-10",
+     "label": "[F, secondary]",
+     "text": "Broadcom's fiscal-2027 AI outlook ($125B; about $137B in calendar 2027, about $103B of it XPUs) takes 59% of the custom-chip spend that our buyers fund for Google, Meta, Anthropic and OpenAI. That is inside the plausible 45-70%, so Broadcom's 2027 outlook fits our money."
+    },
+    {
+     "publisher": "AMD (Citi TMT conference), reported by Yahoo Finance and TradingView",
+     "date": "2026-12",
+     "label": "[F, secondary]",
+     "text": "AMD's 2027 outlook (AI GPUs in the low $40 billions) takes about 70% of the AMD-cluster spend that our buyers fund, inside the plausible 55-80%, but up from about 49% in 2026. It fits, at the top."
+    },
+    {
+     "publisher": "SemiAnalysis accelerator model, reported by OfficeChai and others",
+     "date": "2026-11-13",
+     "label": "[F, secondary]",
+     "text": "SemiAnalysis cut its AI accelerator capex to $627B in 2027 (+60%) and $758B in 2028 (+21%): slower lab revenue, tighter capital markets, lower chip and memory prices. Its growth is close to ours (AI IT spend +63% and +10%)."
+    }
+   ],
+   "against": [
+    {
+     "publisher": "Nvidia",
+     "date": "2026-11-17",
+     "label": "[F]",
+     "text": "Nvidia's outlook in calendar 2027 (about $671B) needs 17% more Nvidia-cluster money than our buyers fund ($576B; P = 0.89). To close the gap through Nvidia's share of cluster IT, that share must be about 91%, against 72-84% in our draws. So capex must beat by about 17%, or Nvidia misses."
+    },
+    {
+     "publisher": "Morgan Stanley, reported by Yahoo Finance and a Substack summary",
+     "date": "2026-12",
+     "label": "[F, secondary]",
+     "text": "Morgan Stanley raised its 2027 and 2028 hyperscaler capex model by 9% and 10% in December 2026; it also gives about $1.6T for 2027 on a wider basis with leases."
+    },
+    {
+     "publisher": "Street estimates compiled by TIKR, Simply Wall St and Chartmill; FactSet",
+     "date": "2026-11",
+     "label": "[F, secondary]",
+     "text": "For 2028, the Street's Nvidia numbers (about $838B in calendar 2028) need 35% more Nvidia-cluster money than our buyers fund ($601B), and Broadcom's fiscal-2028 projection would take 80% of the custom spend we fund for its buyers. Together they need buyer capex x 1.35 on our 2028 base."
     }
    ]
   }
@@ -2856,7 +2967,7 @@
      "at_capacity": 0.2
     }
    },
-   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis is the one view above ours. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large.",
+   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis is the one view above ours. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large. Checked again on 2026-12-18 with the vendor lens (supply/money, block vendor_lens): Broadcom's and AMD's 2027 outlooks fit our money; Nvidia's needs every buyer's 2027 capex x 1.17; the chip makers' 2028 numbers need x 1.35. The money-ample worlds (money x 1.3 and at capacity, 45%) cover both, so the weights stay. Our base stays on the capex side (consensus); raising it as well would count the same evidence twice.",
    "p_chips_bind": {
     "2026": 0.063,
     "2027": 0.458,
@@ -4686,6 +4797,291 @@
     386.0
    ],
    "reported_about_b": 370.0
+  },
+  "vendor_lens": {
+   "2026_check": {
+    "nvidia_booked_over_funded_p10_p50_p90": [
+     0.889,
+     0.957,
+     1.029
+    ],
+    "amd_ai_gpu_share_of_funded_amd_cluster_p10_p50_p90": [
+     0.424,
+     0.49,
+     0.568
+    ],
+    "vendor_ai_revenue_b_p50": 454.0,
+    "vendor_take_of_funded_ai_it_spend_p10_p50_p90": [
+     0.669,
+     0.719,
+     0.774
+    ]
+   },
+   "years": {
+    "2027": {
+     "nvidia": {
+      "outlook_cy_b_p10_p50_p90": [
+       656.0,
+       671.0,
+       689.0
+      ],
+      "funded_b_p10_p50_p90": [
+       491.0,
+       576.0,
+       675.0
+      ],
+      "outlook_over_funded_p10_p50_p90": [
+       0.992,
+       1.166,
+       1.37
+      ],
+      "p_outlook_above_funded": 0.889,
+      "nvidia_share_of_cluster_needed_p10_p50_p90": [
+       0.773,
+       0.909,
+       1.07
+      ],
+      "nvidia_share_of_cluster_in_model": "WS4c draw 0.72 / 0.78 / 0.84",
+      "gw_outlook_p10_p50_p90": [
+       25.8,
+       27.4,
+       29.2
+      ],
+      "gw_funded_p10_p50_p90": [
+       19.9,
+       23.5,
+       27.8
+      ]
+     },
+     "broadcom": {
+      "ai_revenue_cy_b_p10_p50_p90": [
+       132.0,
+       137.0,
+       142.0
+      ],
+      "xpu_revenue_cy_b_p10_p50_p90": [
+       98.0,
+       103.0,
+       108.0
+      ],
+      "custom_spend_of_buyers_served_b_p10_p50_p90": [
+       150.0,
+       174.0,
+       201.0
+      ],
+      "custom_spend_all_buyers_b_p10_p50_p90": [
+       200.0,
+       230.0,
+       263.0
+      ],
+      "xpu_share_of_served_custom_spend_p10_p50_p90": [
+       0.506,
+       0.59,
+       0.692
+      ],
+      "xpu_share_of_all_custom_spend_p10_p50_p90": [
+       0.386,
+       0.446,
+       0.517
+      ],
+      "plausible_band": [
+       0.45,
+       0.7
+      ],
+      "p_share_above_band": 0.085,
+      "p_share_below_band": 0.01
+     },
+     "total": {
+      "funded_ai_it_spend_b_p10_p50_p90": [
+       886.0,
+       1030.0,
+       1196.0
+      ],
+      "needed_if_nvidia_outlook_met_b_p10_p50_p90": [
+       1056.0,
+       1126.0,
+       1215.0
+      ],
+      "money_gw_funded_p10_p50_p90": [
+       37.5,
+       43.3,
+       50.0
+      ],
+      "money_gw_if_nvidia_outlook_met_p10_p50_p90": [
+       44.1,
+       47.2,
+       51.0
+      ],
+      "physical_ceiling_gw_p10_p50_p90": [
+       39.6,
+       43.8,
+       48.1
+      ],
+      "p_gw_if_met_above_physical": 0.802,
+      "price_rise_per_gw_to_fit_physical_p50": 0.082,
+      "vendor_ai_revenue_b_p10_p50_p90": [
+       834.0,
+       850.0,
+       869.0
+      ],
+      "vendor_ai_revenue_growth_p10_p50_p90": [
+       0.837,
+       0.873,
+       0.915
+      ],
+      "funded_ai_it_spend_growth_p10_p50_p90": [
+       0.431,
+       0.632,
+       0.861
+      ],
+      "vendor_take_of_funded_ai_it_spend_p10_p50_p90": [
+       0.71,
+       0.826,
+       0.961
+      ]
+     },
+     "amd": {
+      "ai_gpu_revenue_b_p10_p50_p90": [
+       41.0,
+       42.0,
+       44.0
+      ],
+      "funded_amd_cluster_spend_b_p10_p50_p90": [
+       50.0,
+       61.0,
+       73.0
+      ],
+      "ai_gpu_share_of_funded_amd_cluster_p10_p50_p90": [
+       0.578,
+       0.698,
+       0.847
+      ],
+      "plausible_band": [
+       0.55,
+       0.8
+      ],
+      "p_share_above_band": 0.184
+     }
+    },
+    "2028": {
+     "nvidia": {
+      "outlook_cy_b_p10_p50_p90": [
+       700.0,
+       838.0,
+       878.0
+      ],
+      "funded_b_p10_p50_p90": [
+       483.0,
+       601.0,
+       732.0
+      ],
+      "outlook_over_funded_p10_p50_p90": [
+       1.063,
+       1.348,
+       1.707
+      ],
+      "p_outlook_above_funded": 0.946,
+      "nvidia_share_of_cluster_needed_p10_p50_p90": [
+       0.829,
+       1.051,
+       1.334
+      ],
+      "nvidia_share_of_cluster_in_model": "WS4c draw 0.72 / 0.78 / 0.84",
+      "gw_outlook_p10_p50_p90": [
+       26.3,
+       31.2,
+       34.6
+      ],
+      "gw_funded_p10_p50_p90": [
+       18.1,
+       22.8,
+       28.2
+      ]
+     },
+     "broadcom": {
+      "ai_revenue_cy_b_p10_p50_p90": [
+       222.0,
+       245.0,
+       265.0
+      ],
+      "xpu_revenue_cy_b_p10_p50_p90": [
+       166.0,
+       183.0,
+       200.0
+      ],
+      "custom_spend_of_buyers_served_b_p10_p50_p90": [
+       183.0,
+       227.0,
+       277.0
+      ],
+      "custom_spend_all_buyers_b_p10_p50_p90": [
+       245.0,
+       296.0,
+       354.0
+      ],
+      "xpu_share_of_served_custom_spend_p10_p50_p90": [
+       0.645,
+       0.804,
+       1.016
+      ],
+      "xpu_share_of_all_custom_spend_p10_p50_p90": [
+       0.504,
+       0.616,
+       0.762
+      ],
+      "plausible_band": [
+       0.45,
+       0.7
+      ],
+      "p_share_above_band": 0.785,
+      "p_share_below_band": 0.0
+     },
+     "total": {
+      "funded_ai_it_spend_b_p10_p50_p90": [
+       925.0,
+       1136.0,
+       1371.0
+      ],
+      "needed_if_nvidia_outlook_met_b_p10_p50_p90": [
+       1206.0,
+       1353.0,
+       1488.0
+      ],
+      "money_gw_funded_p10_p50_p90": [
+       37.8,
+       46.3,
+       55.7
+      ],
+      "money_gw_if_nvidia_outlook_met_p10_p50_p90": [
+       48.3,
+       54.5,
+       60.5
+      ],
+      "physical_ceiling_gw_p10_p50_p90": [
+       52.5,
+       59.6,
+       67.0
+      ],
+      "p_gw_if_met_above_physical": 0.243,
+      "price_rise_per_gw_to_fit_physical_p50": 0.0
+     }
+    }
+   },
+   "capex_scale_to_fund_nvidia_outlook": {
+    "2027": {
+     "capex_scale_on_all_buyers": 1.166,
+     "ai_it_spend_calibrated_b_p50": 1201.0,
+     "money_gw_p50": 50.5,
+     "p_money_above_physical": 0.854
+    },
+    "2028": {
+     "capex_scale_on_all_buyers": 1.348,
+     "ai_it_spend_calibrated_b_p50": 1532.0,
+     "money_gw_p50": 62.4,
+     "p_money_above_physical": 0.605,
+     "note": "2028 capex only; 2027 stays at the base draw"
+    }
+   }
   },
   "sell_side_supply_2028_on_our_basis_gw": {
    "nom_2028": 61.2,
