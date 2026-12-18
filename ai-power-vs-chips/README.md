@@ -3342,6 +3342,18 @@ break-even where they said "that bar" (25.1 GW for 2027; 26.8-27.9 GW for
 2028). A diff of the number tokens on the page before and after found no
 number lost or added, apart from the 2028 break-even that is now written out.
 
+### The main tab, third pass (WORKPLAN row 44; 2026-12-18)
+
+The last long current-state blocks of the main tab are now a lead and
+bullets: the Bottom line items on grid power, on-site power, chips that reach
+US sites, what caps chips worldwide and 2029-2030 (which now leads with its
+result); "How well 2027 and 2028 are sourced"; the binding map; the two
+"Where we differ from the Street" paragraphs; the credit items for 2026,
+bridges and the marginal chip dollar; and the signposts, which now give one
+signpost a line. The summary report's "Where we differ" has the same form.
+No number changed: the checks are a number-token diff of the tab, the change
+log compared byte for byte, the chip count and `docgen/check_call_table.py`.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;

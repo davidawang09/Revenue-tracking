@@ -485,6 +485,8 @@ a{color:#1b64be}
 .call{background:#f3f7fd;border:1px solid #d3e2f6;border-radius:10px;padding:18px 22px 14px;margin:0 0 16px}
 .call ul{margin:8px 0 8px}
 .call li{margin:7px 0}
+ul.pts{margin:6px 0 12px;padding-left:22px}
+ul.pts li{margin:5px 0}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 8px}
 .tile{border:1px solid #e1e1e1;border-radius:10px;padding:12px 14px 11px;background:#fff}
 .tile .v{font-size:25px;font-weight:650;line-height:1.15;letter-spacing:-.01em}
@@ -936,9 +938,21 @@ def sec_decision():
 {pos}
 <p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it: we have not valued the stocks.</p>
 <h3>Where we differ from the Street</h3>
-<p>{lb('E')} Buyers’ budgets fund about ${hue(n7['funded_b_p10_p50_p90'][1])}B of Nvidia data-center revenue in calendar 2027 and ${hue(n8['funded_b_p10_p50_p90'][1])}B in 2028. Nvidia’s own outlook comes to about ${hue(n7['outlook_cy_b_p10_p50_p90'][1])}B for calendar 2027. Street compilations reach about ${r10(n8['outlook_cy_b_p10_p50_p90'][1])}{NDASH}{r10(n8['outlook_cy_b_p10_p50_p90'][2])}B for 2028 (FactSet about ${r10(n8['outlook_cy_b_p10_p50_p90'][0])}B) {lb('Fs')}. To fund those numbers, every buyer’s capex must beat its current path by {s27} in 2027 and by {s28} in 2028. Broadcom’s and AMD’s 2027 outlooks fit our budgets: Broadcom’s takes {pc(bc['xpu_share_of_served_custom_spend_p10_p50_p90'][1])} of the custom-chip spend of the buyers it serves (plausible {pcr(*bc['plausible_band'])}), and AMD’s takes {pc(am['ai_gpu_share_of_funded_amd_cluster_p10_p50_p90'][1])} of the AMD-cluster spend (plausible {pcr(*am['plausible_band'])}). So in 2027 the gap is specific to Nvidia. In 2028 Broadcom’s projection (about $230B of AI revenue in fiscal 2028 {lb('Fs')}) also needs more money than the budgets give: it would take {pc(b8['xpu_share_of_served_custom_spend_p10_p50_p90'][1])} of the custom-chip spend of the buyers it serves, above the plausible band in {pce(b8['p_share_above_band'])} of draws.</p>
+<p>{lb('E')} <b>We see less money for chips than the Street does.</b> Buyers’ budgets fund about ${hue(n7['funded_b_p10_p50_p90'][1])}B of Nvidia data-center revenue in calendar 2027 and ${hue(n8['funded_b_p10_p50_p90'][1])}B in 2028.</p>
+<ul class="pts">
+<li>Nvidia’s own outlook comes to about ${hue(n7['outlook_cy_b_p10_p50_p90'][1])}B for calendar 2027. Street compilations reach about ${r10(n8['outlook_cy_b_p10_p50_p90'][1])}{NDASH}{r10(n8['outlook_cy_b_p10_p50_p90'][2])}B for 2028 (FactSet about ${r10(n8['outlook_cy_b_p10_p50_p90'][0])}B) {lb('Fs')}.</li>
+<li>To fund those numbers, every buyer’s capex must beat its current path by {s27} in 2027 and by {s28} in 2028.</li>
+<li>Broadcom’s and AMD’s 2027 outlooks fit our budgets: Broadcom’s takes {pc(bc['xpu_share_of_served_custom_spend_p10_p50_p90'][1])} of the custom-chip spend of the buyers it serves (plausible {pcr(*bc['plausible_band'])}), and AMD’s takes {pc(am['ai_gpu_share_of_funded_amd_cluster_p10_p50_p90'][1])} of the AMD-cluster spend (plausible {pcr(*am['plausible_band'])}). So in 2027 the gap is specific to Nvidia.</li>
+<li>In 2028 Broadcom’s projection (about $230B of AI revenue in fiscal 2028 {lb('Fs')}) also needs more money than the budgets give. It would take {pc(b8['xpu_share_of_served_custom_spend_p10_p50_p90'][1])} of the custom-chip spend of the buyers it serves, above the plausible band in {pce(b8['p_share_above_band'])} of draws.</li>
+</ul>
 {keep(vtab)}
-<p>{lb('I')} Capex beat the year-ahead consensus by {pcr(beat[0], beat[-1])} in each of 2024{NDASH}2026, so a {s27} beat in 2027 is plausible. A {s28} beat in 2028 needs the top of that history, and no published capex forecast for 2028 shows that much: they run +9% (consensus) to +17% growth, and SemiAnalysis’s accelerator capex +21% {lb('Fs')}. If the money comes, it buys mostly price, not more chips: in 2027 the chips it would fund pass the factories’ ceiling in {pce(t7['p_gw_if_met_above_physical'])} of draws. So a capex beat raises the chip makers’ rent first and the GW count second. The 2027 guides of Alphabet, Amazon, Meta and Microsoft are the test: ${hu(cx[1])}B or less says money caps chips; more than ${hu(cx[2])}B says money is ample. Section 9 gives the signposts that select a world: the capex guides, and the 2027 delivery counts from March 2027.</p>
+<p>{lb('I')} <b>A {s27} capex beat in 2027 is plausible; no published forecast shows a {s28} beat in 2028.</b></p>
+<ul class="pts">
+<li>Capex beat the year-ahead consensus by {pcr(beat[0], beat[-1])} in each of 2024{NDASH}2026.</li>
+<li>A {s28} beat in 2028 needs the top of that history. Published capex forecasts for 2028 run +9% (consensus) to +17% growth, and SemiAnalysis’s accelerator capex +21% {lb('Fs')}.</li>
+<li>If the money comes, it buys mostly price, not more chips: in 2027 the chips it would fund pass the factories’ ceiling in {pce(t7['p_gw_if_met_above_physical'])} of draws. So a capex beat raises the chip makers’ rent first and the GW count second.</li>
+<li>The test is the 2027 guides of Alphabet, Amazon, Meta and Microsoft: ${hu(cx[1])}B or less says money caps chips; more than ${hu(cx[2])}B says money is ample. Section 9 gives the signposts that select a world: the capex guides, and the 2027 delivery counts from March 2027.</li>
+</ul>
 </section>"""
 
 
