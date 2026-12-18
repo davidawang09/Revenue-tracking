@@ -1463,15 +1463,15 @@
    "files": [
     {
      "path": "supply/credit/debt_by_site.py",
-     "what": null
+     "what": "WORKPLAN row 38 (2026-12-18): named AI debt by site and power evidence; maps 22 instruments ($165B, 2025-2026) to the site ledger's grades by year and applies the row 37 base rates; it does not feed the gap model"
     },
     {
      "path": "supply/credit/inputs/debt_by_site.json",
-     "what": null
+     "what": "Hand-kept (edit the text, do not re-dump): 18 sites (ledger rows, overrides), 22 instruments (size, holder, coupon or SOFR spread, site), cross-checks and 32 sources"
     },
     {
      "path": "supply/credit/out/debt_by_site.json",
-     "what": null
+     "what": "Output of the debt-by-site script: buckets by year and grade, late debt at low / mid / high rates, holders, regions, top exposures and checks"
     }
    ],
    "n_files": 3,
@@ -1481,7 +1481,7 @@
     "supply/credit/inputs/debt_by_site.json::sites": 18,
     "supply/credit/inputs/debt_by_site.json::sources": 32
    },
-   "last_commit": null,
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
