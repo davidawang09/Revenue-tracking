@@ -4754,6 +4754,155 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### PJM's filed large-load services, the July load transfer and generator permits (WP44; 2026-12-18)
+
+Result [I]: PJM's FERC filings of 16 November 2026 do not set a backup cover,
+so the call and the base do not move. They make an early rule more likely: if
+a one-to-one rule starts with PJM's filed services on 16 March 2027 (80% of
+2027, against 50% in WP43), US generator sets run short in 50% of 2027 runs
+(38% in WP43; US supply / need P50 1.00, was 1.09) [E]. 2028 does not change
+(54%). PJM's backup sets already carried 3.9 GW of data-center load in one
+grid disturbance on 22 July 2026, with no DOE order [F]. Permit rules push any
+curtailment role toward Tier 4 sets, gas engines and batteries; Tier 4 controls
+add about $120 per kW to a set, 20% of its price [E]. Virginia's rules touch
+3-4% of US set need. No model input, grade, base number or WP43 case changes.
+
+Facts [F] (PDFs and pages read; plain downloads in `data/wp44_check/`, not in
+git):
+- PJM, FERC filing ER27-522-000 (16 November 2026): voltage and frequency
+  ride-through rules for Large Computational Loads (Large Loads of 50 MW or
+  more with 25 MW or more served through power-electronic conversion), asked
+  from 16 January 2027; existing loads comply within one year. About 10 GW of
+  computational load is already in PJM. Load-transfer events of about
+  1,500 MW (10 July 2024), 1,800 MW (17 February 2025) and 3,900 MW (22 July
+  2026; Eastern Interconnection frequency 60.092 Hz, voltage up to about
+  1.138 p.u.). Dominion's analysis: most of the tripping on 22 July was inside
+  the proposed voltage envelope. The filing quotes FERC's show-cause order:
+  PJM's forecast has peak growth of 32 GW from 2024 to 2030, 30 GW of it from
+  data centers.
+- PJM, FERC filing ER27-531-000 (16 November 2026), asked from 16 March 2027:
+  interim network service (interruptible use of spare transmission while
+  upgrades are built; energy only, not capacity-backed; curtailable for
+  capacity or reserve shortages and adverse conditions; the customer certifies
+  that it is willing and able to limit its use; one misoperation of the control
+  technology bars service for up to 120 days), Firm and Non-Firm Contract
+  Demand services, and Fast Energization (one-year studies instead of two; the
+  window opens in late November 2027 and the first cycle ends in 2029).
+- PJM Inside Lines (16 November 2026): on 22 July nearly 3.9 GW of data
+  centers moved from utility power to their own on-site generators after a
+  routine transmission disturbance, the largest such transfer in PJM's
+  history; PJM forecasts up to 30 GW more large computational load by 2030.
+  Inside Lines (9 December 2026): 2029/2030 auction results on 22 December
+  after 4 p.m. ET.
+- Utility Dive (11 June 2026): Virginia's 2026 law has Dominion and
+  Appalachian Power offer demand response to loads of 25 MW or more and bars
+  on-site diesel generators from it. Under EPA's 2025 reading (BackupPower AI),
+  emergency generators in RTO or ISO territory, PJM included, cannot run for
+  demand response under the 50-hour allowance; the way around is a
+  non-emergency classification with Tier 4 limits, and aftertreatment costs
+  $100,000 to $500,000 or more per engine.
+
+Facts [F, secondary] (search text): EPA (May 2025) lets emergency engines run
+up to 50 hours a year for demand response under conditions, inside the
+100-hour non-emergency limit. Virginia's HB 507 (Va. Code 10.1-1322.6(B)) bars
+DEQ from permitting data-center generators applied for on or after 1 July 2026
+unless each meets a Tier 4-equivalent limit; DEQ's guidance of 9 April 2026
+makes Tier 4-equivalent controls presumptive BACT (Williams Mullen;
+Environment+Energy Leader).
+
+Method [E on F] (`supply/standby/pjm_backup_check.py`, same seed and draws;
+every WP43 key in the output is byte-identical):
+- Filed-date sensitivity: the rule is in force from 16 March 2027, the date
+  PJM asks for its services: 291 of 365 days, 79.7% of 2027, and all of 2028
+  onward. An upper bound for 2027, as the services are voluntary.
+- Virginia's reach: Dominion's share of PJM data-center growth (21% in 2027,
+  17% in 2028; WP42's utility filings) times PJM's share of US AI grid adds,
+  in each draw.
+- Tier 4 adder: $100,000 / $300,000 / $500,000 per engine on 3.25 / 2.5 /
+  2.0 MW sets (the standby model's price basis), against the standby model's
+  P50 price of $600 per kW.
+
+| Case | P(US short) 2027, WP43 | P(US short) 2027, rule from 16 March 2027 | US supply / need P50 2027, WP43 | Same, rule from 16 March 2027 |
+|---|---|---|---|---|
+| PJM grid rules | 24% | 26% | 1.22 | 1.19 |
+| PJM one-to-one, batteries take part | 33% | 42% | 1.13 | 1.06 |
+| PJM one-to-one | 38% | 50% | 1.09 | 1.00 |
+
+Under one-to-one cover from 16 March 2027 the added 2027 need is 3.6 GW of
+sets (P50; 2.3 GW in WP43), and AI grid power waiting for sets has a mean of
+3.0 GW (2.1 GW in WP43; P50 0.0).
+
+| Year | Virginia share of US AI grid adds | AI grid adds, GW | Sets at today's cover, GW | Sets at one-to-one, GW | Share of US need, today's cover | Tier 4 adder on those sets, $M (today's cover / one-to-one) |
+|---|---|---|---|---|---|---|
+| 2027 | 7% | 1.3 (1.0-1.8) | 0.6 (0.3-1.0) | 1.6 (1.1-2.1) | 4% | 71 / 189 |
+| 2028 | 5% | 1.2 (0.9-1.7) | 0.5 (0.3-0.9) | 1.5 (1.0-2.0) | 3% | 66 / 175 |
+
+The largest transfer (3.9 GW) was 39% of PJM's existing computational load.
+Tier 4 controls add $31-250 per kW (middle $120), 5-42% of the P50 set price
+(middle 20%).
+
+Our read [I]:
+- The filings give PJM a voluntary, interruptible path, not the firm
+  curtail-or-backup tool it asked for on 16 December 2026. The base keeps the
+  rule at half of 2027, and 16 March 2027 is the early bound.
+- PJM's sets already carry GW of load in grid disturbances without orders.
+  Ride-through rules aim to stop those trips: they cut set hours, not the sets
+  a site needs.
+- Fast Energization adds no GW by 2028.
+- Permit limits make any curtailment role a job for Tier 4 sets, gas engines
+  or batteries: Caterpillar, Cummins and Rolls-Royce mtu (Tier 4 lines),
+  gas-engine makers and battery suppliers gain. The adder is a per-site cost
+  (under $0.2B a year on Virginia's sets), not a US-scale shift.
+
+Bear case for the set makers [I]: (1) FERC delays or rejects the services, and
+PJM gets no firm tool in 2027: the base holds. (2) Sites meet curtailment with
+batteries and load flexibility, not sets. (3) Permit limits move
+curtailment-ready backup in PJM to gas engines and fuel cells, not diesel sets.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+Changes:
+- `supply/standby/inputs/pjm_backup_inputs.json` (exact replace):
+  `wp44_filed_services`, `pjm_existing_computational_load_gw`,
+  `pjm_load_transfer_events`, `sensitivities`, `virginia`,
+  `tier4_aftertreatment` and seven `_sources` entries (16 sources, was 9).
+- `supply/standby/pjm_backup_check.py`: the cases run through `case_rows`
+  (output unchanged); a `wp44` block in the JSON and a WP44 section in the
+  MD.
+- `supply/screen/inputs/screen_inputs.json` (exact replace): four `_sources`
+  entries (51 sources, was 47); the large-load row and the PJM row (2028
+  verdict, rent, covered-by). The screen ran again: only those two rows and
+  the source list changed.
+- `catalog/registry.json`: standby_gensets_balance (record, count, source,
+  host, feeds, gap) and the screen's source text. Catalog: 46 assets in 239
+  files (unchanged), problems 0. Rent and audit unchanged.
+- `docgen/gen_summary_report.py`: a WP44 bullet in the standby list and a
+  source note; the report and its PDF (console errors 0).
+- Doc: main tab (rev 1045: forty-ninth change log, a source bullet, the PJM
+  curtail-first signpost row, the standby cell of the power-inputs table, the
+  standby bullet and the fourth-risk bullet; `docgen/check_call_table.py`:
+  bad 0), supply tab (rev 767: the large-load and PJM screen rows and a new
+  section), rent tab (rev 48: the PJM paragraph), database tab (rev 165: the
+  standby row, the screen count, the standby gap and the update of
+  2026-12-18).
+
+How to run: as in WP43, `python3 -I supply/standby/pjm_backup_check.py
+supply/standby/inputs/pjm_backup_inputs.json supply/standby/out` (under a
+second); then the catalog chain, the screen and the summary report with its
+PDF. No gap-model run.
+
+Sources:
+[PJM: FERC filing ER27-522-000, ride-through requirements for Large Computational Loads (16 November 2026)](https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9995/20261116-er27-522-000.pdf) [F];
+[PJM: FERC filing ER27-531-000, interim and non-firm services and Fast Energization (16 November 2026)](https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9997/20261116%20er27-531-000.pdf) [F];
+[PJM Inside Lines: PJM proposes new rules to protect grid reliability as data center demand grows](https://insidelines.pjm.com/pjm-proposes-new-rules-to-protect-grid-reliability-as-data-center-demand-grows/) [F];
+[PJM Inside Lines: PJM proposal would cut interconnection process time in half](https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/) [F];
+[PJM Inside Lines: PJM capacity auction for 2029/2030 delivery year opens](https://insidelines.pjm.com/pjm-capacity-auction-for-2029-2030-delivery-year-opens/) [F];
+[Utility Dive: Know the hurdles to using generators for demand response participation (11 June 2026)](https://www.utilitydive.com/news/navigating-demand-response-participation/822508/) [F];
+[EPA: clarification to help power data centers (2025)](https://www.epa.gov/newsreleases/epa-issues-clarification-help-power-data-centers-ensure-us-ai-capital-world) [F, secondary];
+[Williams Mullen: Virginia tightens air permitting for data-center backup generators](https://www.williamsmullen.com/insights/news/legal-news/virginia-tightens-air-permitting-data-center-backup-generators-tier-4) [F, secondary];
+[Environment+Energy Leader: data-center backup power and air permit limits](https://www.environmentenergyleader.com/articles/print/45572-data-center-backup-power-air-permit-limits) [F, secondary].
+
 ### DOE's backup-generator orders in PJM and the standby fleet (WP43; 2026-12-18)
 
 Result [I]: DOE already uses data-center backup sets as an emergency resource
@@ -6514,14 +6663,14 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/standby/build_standby.py` | Standby generators for US data centers, 2026-2030 (WP32): need (AI grid halls, AI on-site halls, other data centers, replacement) at today's designs, under grid rules and at one-to-one cover, against US supply by maker; P(short), the break-even cover and the AI grid power that waits for sets (40,000 draws). Reads the gap model and feeds nothing back |
 | `supply/standby/inputs/standby_inputs.json` | Hand-kept inputs of the standby check (2026-12-18): 13 sources; price per GW; seven makers with 2026 data-center revenue, growth and US share; cover by hall type and the two rule cases; US replacement need; the non-US loads (non-AI and China AI) for the world check |
 | `supply/standby/out/standby_balance.json`, `supply/standby/out/standby_table.md` | Output of the standby check: need, supply, ratio and P(short) by year and case, supply by maker, the break-even cover and the 2026-2030 totals; feeds the binding map's standby row |
-| `supply/standby/pjm_backup_check.py` | A PJM backup rule on the standby balance (WP43): runs the WP32 model's own code and draws (the base must equal `standby_balance.json`), takes PJM's share of US AI grid adds from the chain's regional P50s and applies three cover cases (PJM grid rules, PJM one-to-one, one-to-one with batteries taking part) as floors on that share; feeds the rent model's set-maker memo |
-| `supply/standby/inputs/pjm_backup_inputs.json` | Hand-kept inputs of the PJM backup check (2026-12-18): DOE's five 202(c) backup-generator orders to PJM in 2026 (dates), the share of each year a rule is in force, the three cases, DOE's 35 GW of unused US backup generation, and 9 sources |
+| `supply/standby/pjm_backup_check.py` | A PJM backup rule on the standby balance (WP43): runs the WP32 model's own code and draws (the base must equal `standby_balance.json`), takes PJM's share of US AI grid adds from the chain's regional P50s and applies three cover cases (PJM grid rules, PJM one-to-one, one-to-one with batteries taking part) as floors on that share; feeds the rent model's set-maker memo. WP44: a filed-date sensitivity (rule from 16 March 2027), Virginia's share of US AI grid adds and the Tier 4 cost per kW, in a `wp44` block |
+| `supply/standby/inputs/pjm_backup_inputs.json` | Hand-kept inputs of the PJM backup check (2026-12-18): DOE's five 202(c) backup-generator orders to PJM in 2026 (dates), the share of each year a rule is in force, the three cases, DOE's 35 GW of unused US backup generation; WP44: PJM's filings of 16 November 2026, PJM's 10 GW of computational load, three load transfers to on-site generators, the filed-date sensitivity, Virginia's Dominion shares and the Tier 4 aftertreatment cost; 16 sources |
 | `supply/standby/out/pjm_backup_check.json`, `supply/standby/out/pjm_backup_check.md` | Output of the PJM backup check: by case and year the added need, US supply / need, P(US short), sets short and AI grid power waiting for sets, with the base and the WP32 US-wide cases; the order table |
 | `supply/gas/build_gas.py` | Gas for AI power, 2026-2030 (WP32): Bcf/d for on-site plants (by technology, from the turbines and bridge outputs) and for the gas share of grid energy, against EIA's December 2026 STEO, the outside 2030 views and six supply regions; the Jupiter slip test (40,000 draws). Reads the gap model, the turbines balance and the bridge balance and feeds nothing back |
 | `supply/gas/inputs/gas_inputs.json` | Hand-kept inputs of the gas check (2026-12-18): EIA STEO numbers, heat rates and load factors by technology, the gas share of marginal grid energy, outside 2030 views, the six regions with their pipeline status and the map of turbines projects to regions |
 | `supply/gas/out/gas_balance.json`, `supply/gas/out/gas_table.md` | Output of the gas check: Bcf/d by year (on-site, grid, total), the checks against EIA (share of dry-output growth, sales growth, power burn), the outside views, the regions and the Jupiter test; feeds the binding map's gas row |
 | `supply/screen/build_screen.py` | Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and eight screen rows (the seventh, NERC's large-load rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's large-load orders, in WP35). Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds) |
-| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 47 sources (five on DOE's backup-generator orders to PJM added in WP43); SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases) |
+| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 51 sources (five on DOE's backup-generator orders to PJM added in WP43; four on PJM's filings and generator permits added in WP44); SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases) |
 | `supply/screen/build_shocks.py` | Shock ladder (WP34): each named power shock (the Jupiter slip, generator cover at half of load and in full, SemiAnalysis's and Rystad's moratorium counts; a PJM state hold from WP35; a Northern Virginia hold from WP42) and four combinations cut from the grid line of the gap model's draws in the 20 worlds, with the install-lag credit; adds the two stored Texas cases of WP12. Reads `screen.json`, the standby and gas balances, the gap model and the reconciliation; the base run must give the stored chances; feeds nothing back (about 3 minutes) |
 | `supply/screen/out/shocks.json`, `supply/screen/out/shocks_table.md` | Output of the shock ladder: the cut units, cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the Texas cases, the summary of which shocks flip each year and the NERC screen row |
 | `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md` | Output of the screen: cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the China calendar and the screen table |

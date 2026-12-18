@@ -11,6 +11,12 @@ PJM's share of US grid-connected power switched on in the year (chain/out/chain.
 share of the year a rule is in force. A rule is a floor: a draw whose base cover is already higher keeps it. Cases: grid rules (cover 0.5-0.8), one-to-one (1.0-1.4), and
 one-to-one with batteries taking part of the added cover. Reads only; changes no model output.
 
+WP44 (2026-12-18) adds, without changing the WP43 cases: PJM's two FERC filings of 16 November 2026 (ride-through
+rules after a 3.9 GW load transfer to on-site generators on 22 July 2026; interruptible interim service for large
+loads from 16 March 2027 if accepted), a sensitivity with the rule in force from that date, and the share of US AI
+grid adds that Virginia's generator rules (Tier 4 for new permits; no diesel demand response) touch, with
+what Tier 4 controls add per kW of set.
+
 Run: python3 -I supply/standby/pjm_backup_check.py supply/standby/inputs/pjm_backup_inputs.json supply/standby/out
 Writes: <out>/pjm_backup_check.json, <out>/pjm_backup_check.md
 """
@@ -65,8 +71,8 @@ def main(inp_path, out_dir):
     base_cov = cov["us_ai_grid"]
     base_need = {y: need_us(y, base_cov) for y in YEARS}
 
-    def case_cover(y, case):
-        s = in_force[y] * share[y]
+    def case_cover(y, case, inf=None):
+        s = (in_force if inf is None else inf)[y] * share[y]
         c_pjm = np.maximum(cov[case["cover"]], base_cov)  # a rule is a floor: a site that carries more keeps it
         if "battery_share_of_added_cover" in case:
             rng_b = np.random.default_rng(case["battery_seed"])
@@ -74,16 +80,15 @@ def main(inp_path, out_dir):
             c_pjm = base_cov + (c_pjm - base_cov) * (1.0 - bat)
         return s * c_pjm + (1.0 - s) * base_cov
 
-    out_cases = {}
-    for name, case in P["cases"].items():
+    def case_rows(case, inf):
         rows = {}
         for y in YEARS:
-            cv = case_cover(y, case)
+            cv = case_cover(y, case, inf)
             nu = need_us(y, cv)
             short = np.maximum(nu - supply_us[y], 0.0)
             wait = np.minimum(short / np.maximum(cv * ai_share[y], 1e-6), grid[y])
             rows[str(y)] = {
-                "pjm_share_of_rule": r(in_force[y] * share[y], 3),
+                "pjm_share_of_rule": r(inf[y] * share[y], 3),
                 "need_us_gw": trip(nu),
                 "added_need_gw": trip(nu - base_need[y]),
                 "ratio_us": trip(supply_us[y] / nu, 2),
@@ -91,7 +96,59 @@ def main(inp_path, out_dir):
                 "sets_short_gw": {"p50": r(np.median(short)), "p90": r(np.percentile(short, 90)), "mean": r(float(np.mean(short)))},
                 "ai_grid_gw_waiting_for_sets": {"p50": r(np.median(wait)), "p90": r(np.percentile(wait, 90)), "mean": r(float(np.mean(wait)))},
             }
-        out_cases[name] = {"about": case["about"], "label": case["label"], "by_year": rows}
+        return rows
+
+    out_cases = {}
+    for name, case in P["cases"].items():
+        out_cases[name] = {"about": case["about"], "label": case["label"], "by_year": case_rows(case, in_force)}
+
+    # WP44: the rule in force from a filed date (the share of that year left, then all later years)
+    out_sens = {}
+    for sname, sens in P.get("sensitivities", {}).items():
+        d0 = dt.date.fromisoformat(sens["from_date"])
+        inf_s = {}
+        for y in YEARS:
+            if y < d0.year:
+                inf_s[y] = in_force[y]
+            elif y == d0.year:
+                inf_s[y] = ((dt.date(y, 12, 31) - d0).days + 1) / ((dt.date(y, 12, 31) - dt.date(y, 1, 1)).days + 1)
+            else:
+                inf_s[y] = 1.0
+        out_sens[sname] = {"about": sens["about"], "label": sens["label"], "from_date": sens["from_date"],
+                           "rule_in_force_share": {str(y): r(inf_s[y], 3) for y in YEARS},
+                           "cases": {name: {"by_year": case_rows(case, inf_s)} for name, case in P["cases"].items()}}
+
+    # WP44: the part of US AI grid adds that Virginia's generator rules touch (Dominion zone)
+    va_rows = {}
+    if "virginia" in P:
+        for ys, dom in P["virginia"]["dominion_share_of_pjm_dc_growth"].items():
+            y = int(ys)
+            va_ai = grid[y] * ai_share[y] * share[y] * dom
+            sets_base = va_ai * base_cov
+            sets_one = va_ai * np.maximum(cov["case_full_backup"], base_cov)
+            va_rows[ys] = {
+                "share_of_us_ai_grid_adds": r(share[y] * dom, 3),
+                "ai_grid_adds_gw": trip(va_ai),
+                "sets_gw_today_cover": trip(sets_base),
+                "sets_gw_one_to_one": trip(sets_one),
+                "share_of_us_need_today_cover": r(float(np.median(sets_base / base_need[y])), 3),
+            }
+
+    # WP44: what Tier 4 controls add to a set, and to Virginia's sets (permits applied for from 1 July 2026)
+    t4 = None
+    if "tier4_aftertreatment" in P:
+        T = P["tier4_aftertreatment"]
+        per_kw = [c / (m * 1000.0) for c, m in zip(T["usd_per_engine"], T["set_mw"])]
+        p50_price = 1000.0 * ns["IN"]["price_usd_b_per_gw"]["range"][1]
+        t4 = {"usd_per_kw": [r(x, 0) for x in per_kw], "share_of_p50_set_price": [r(x / p50_price, 2) for x in per_kw],
+              "p50_set_price_usd_per_kw": r(p50_price, 0), "basis": T["basis"], "label": T["label"], "virginia_usd_m_p50": {}}
+        if "virginia" in P:
+            for ys, dom in P["virginia"]["dominion_share_of_pjm_dc_growth"].items():
+                y = int(ys)
+                va_ai = grid[y] * ai_share[y] * share[y] * dom
+                t4["virginia_usd_m_p50"][ys] = {
+                    "today_cover": r(float(np.median(va_ai * base_cov)) * per_kw[1], 0),
+                    "one_to_one": r(float(np.median(va_ai * np.maximum(cov["case_full_backup"], base_cov))) * per_kw[1], 0)}
 
     base_rows = {}
     for y in YEARS:
@@ -126,6 +183,20 @@ def main(inp_path, out_dir):
         "us_need_2026_2030_gw": ref["us_need_2026_2030_gw"],
         "label_note": "Order facts are [F] (DOE and PJM pages read). The rule, its timing and the covers are [E]. The effect on makers is [I].",
     }
+    if "wp44_filed_services" in P:
+        ev = P["pjm_load_transfer_events"]
+        big = max(ev, key=lambda e: e["mw"])
+        out["wp44"] = {
+            "_about": "WP44 (2026-12-18): PJM's FERC filings of 16 November 2026 (ER27-522 ride-through; ER27-531 interim and non-firm services and Fast Energization), the load transfers to on-site generators, a sensitivity with the rule in force from the filed date, and the part of US AI grid adds that Virginia's generator rules touch. The WP43 cases above do not change.",
+            "filed_services": P["wp44_filed_services"],
+            "pjm_existing_computational_load_gw": P["pjm_existing_computational_load_gw"],
+            "pjm_load_transfer_events": ev,
+            "largest_transfer_share_of_existing_load": r(big["mw"] / (1000.0 * P["pjm_existing_computational_load_gw"]), 2),
+            "sensitivities": out_sens,
+            "virginia": {"basis": P["virginia"]["basis"], "rules": P["virginia"]["rules"], "label": P["virginia"]["label"], "by_year": va_rows},
+            "tier4_aftertreatment": t4,
+            "label_note": "Filing, event and law facts are [F] or [F, secondary] as their sources say. The sensitivity and the Virginia reach are [E]. What they mean for makers is [I].",
+        }
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "pjm_backup_check.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False)
@@ -167,6 +238,34 @@ def main(inp_path, out_dir):
         d1 = dt.date.fromisoformat(o["last_day"])
         L.append(f"| {o['order']} ({o['first_day']} to {o['last_day']}) | {(d1 - d0).days + 1} | {o['event']} |")
     L.append("")
+    if "wp44" in out:
+        w = out["wp44"]
+        fs = w["filed_services"]
+        L += ["## PJM's filings of 16 November 2026, the load transfers and the permit limits (WP44)", "",
+              f"PJM already serves about {w['pjm_existing_computational_load_gw']} GW of computational load. Load moved off the grid to on-site generators in "
+              + ", ".join(f"{e['date']} ({f(e['mw'] / 1000.0)} GW)" for e in w["pjm_load_transfer_events"])
+              + f"; the largest was {pc(w['largest_transfer_share_of_existing_load'])} of the existing load. Ride-through rules ({fs['ride_through_filing']}) are asked from {fs['ride_through_effective_requested']}; "
+              f"interim and non-firm services ({fs['services_filing']}) from {fs['services_effective_requested']}; Fast Energization opens in {fs['fast_energization_first_window']} and its first cycle ends in {fs['fast_energization_first_cycle_ends']}.", ""]
+        for sname, sv in w["sensitivities"].items():
+            L += [f"Sensitivity: the rule in force from {sv['from_date']} ({pc(sv['rule_in_force_share']['2027'])} of 2027; WP43 uses {pc(in_force[2027])}). 2028 onward does not change.", "",
+                  "| Case | P(US short) 2027, WP43 | P(US short) 2027, from the filed date | US supply / need P50 2027, WP43 | Same, from the filed date |", "|---|---:|---:|---:|---:|"]
+            for name, lab in labels.items():
+                a = out_cases[name]["by_year"]["2027"]
+                b = sv["cases"][name]["by_year"]["2027"]
+                L.append(f"| {lab} | {pc(a['p_short_us'])} | {pc(b['p_short_us'])} | {f(a['ratio_us'][1], 2)} | {f(b['ratio_us'][1], 2)} |")
+            L.append("")
+        if w["virginia"]["by_year"]:
+            L += ["Virginia (Dominion zone): the part of US AI grid adds that Virginia's generator rules touch (Tier 4-equivalent limits for permits applied for from 1 July 2026; no diesel demand response).", "",
+                  "| Year | Share of US AI grid adds | AI grid adds, GW | Sets at today's cover, GW | Sets at one-to-one cover, GW | Share of US need at today's cover |", "|---|---:|---:|---:|---:|---:|"]
+            for ys, v in w["virginia"]["by_year"].items():
+                L.append(f"| {ys} | {pc(v['share_of_us_ai_grid_adds'])} | {tr(v['ai_grid_adds_gw'])} | {tr(v['sets_gw_today_cover'])} | {tr(v['sets_gw_one_to_one'])} | {pc(v['share_of_us_need_today_cover'])} |")
+            L.append("")
+        t = w.get("tier4_aftertreatment")
+        if t:
+            u, sh = t["usd_per_kw"], t["share_of_p50_set_price"]
+            va = t["virginia_usd_m_p50"]
+            L += [f"Tier 4 controls add ${f(u[1], 0)} per kW to a set (${f(u[0], 0)}-{f(u[2], 0)}), {pc(sh[1])} of the standby model's P50 price of ${f(t['p50_set_price_usd_per_kw'], 0)} per kW ({pc(sh[0])}-{pc(sh[2])}). "
+                  + "On Virginia's sets (P50) that is " + "; ".join(f"{ys}: ${f(v['today_cover'], 0)}M at today's cover, ${f(v['one_to_one'], 0)}M at one-to-one" for ys, v in va.items()) + ".", ""]
     with open(os.path.join(out_dir, "pjm_backup_check.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L))
     print("\n".join(L))

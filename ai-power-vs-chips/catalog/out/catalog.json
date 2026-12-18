@@ -2380,12 +2380,13 @@
    "title": "Standby generators for data centers, 2026-2030: US and world sets made against sets needed, by maker and by backup cover",
    "side": "power",
    "link": "standby generators (side check)",
-   "record": "year x (need by part, supply by maker, ratio and P(short) by cover case); 7 makers; 40,000 draws; a PJM backup-rule check on the same draws (3 cases; DOE's 5 backup-generator orders to PJM in 2026, WP43)",
+   "record": "year x (need by part, supply by maker, ratio and P(short) by cover case); 7 makers; 40,000 draws; a PJM backup-rule check on the same draws (3 cases; DOE's 5 backup-generator orders to PJM in 2026, WP43; a filed-date sensitivity, 3 load transfers to on-site sets, Virginia's share and the Tier 4 cost per kW, WP44)",
    "count": [
     "supply/standby/out/standby_balance.json::by_year",
     "supply/standby/inputs/standby_inputs.json::makers",
     "supply/standby/inputs/standby_inputs.json::_sources",
-    "supply/standby/inputs/pjm_backup_inputs.json::orders_pjm_2026"
+    "supply/standby/inputs/pjm_backup_inputs.json::orders_pjm_2026",
+    "supply/standby/inputs/pjm_backup_inputs.json::pjm_load_transfer_events"
    ],
    "paths": [
     "supply/standby/build_standby.py",
@@ -2397,14 +2398,14 @@
     "supply/standby/out/pjm_backup_check.json",
     "supply/standby/out/pjm_backup_check.md"
    ],
-   "source": "Cummins (Analyst Day, Wells Fargo conference, Q3 2026), Caterpillar (Q3 2026, capacity plan), Rolls-Royce Power Systems (2025, H1 2026, Mankato), Generac, Rehlko, Weichai; ROTH on backup cover; Microsoft's Fairwater design; Better Data Center Project and Breathe Project on the installed base; Texas SB 6; gap model v4.11 for facility power; all but Utility Dive as search results; WP43: DOE's letter of 22 January 2026 and its 202(c) orders to PJM (202-26-06, -23, -33, -35, -50), PJM's behind-the-meter emergency procedure (29 January 2026) and Utility Dive (19 May 2026), all read in full, Gibson Dunn as a search result; the chain's PJM share of grid power",
+   "source": "Cummins (Analyst Day, Wells Fargo conference, Q3 2026), Caterpillar (Q3 2026, capacity plan), Rolls-Royce Power Systems (2025, H1 2026, Mankato), Generac, Rehlko, Weichai; ROTH on backup cover; Microsoft's Fairwater design; Better Data Center Project and Breathe Project on the installed base; Texas SB 6; gap model v4.11 for facility power; all but Utility Dive as search results; WP43: DOE's letter of 22 January 2026 and its 202(c) orders to PJM (202-26-06, -23, -33, -35, -50), PJM's behind-the-meter emergency procedure (29 January 2026) and Utility Dive (19 May 2026), all read in full, Gibson Dunn as a search result; the chain's PJM share of grid power; WP44: PJM's FERC filings ER27-522 and ER27-531 (16 November 2026), two PJM Inside Lines posts and Utility Dive (11 June 2026), all read in full, EPA's 2025 guidance and Virginia's HB 507 as search results",
    "source_type": "company disclosures, press, statute, federal orders, model output",
-   "host": "search snippets; www.utilitydive.com, www.energy.gov and www.pjm.com (open)",
+   "host": "search snippets; www.utilitydive.com, www.energy.gov, www.pjm.com and insidelines.pjm.com (open)",
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F / Fs / E / I",
-   "feeds": "the supply tab's standby section; the binding map (side check); the power inputs, signposts and thirty-seventh change-log entry of the main tab; the summary report; WP43: the PJM screen row, the rent memo's PJM cases, and the main tab's PJM bullet and forty-eighth change-log entry",
-   "gap": "Backup cover per MW is the swing input and has no survey behind it: ROTH's 15-40% and one Microsoft design. Maker data-center revenue is turned into GW at about $0.6B per GW. The WP43 PJM rule is ours: no PJM filing sets a cover yet, and PJM's share of grid power is the chain's P50 in every draw. The check reads the model and feeds nothing back.",
+   "feeds": "the supply tab's standby section; the binding map (side check); the power inputs, signposts and thirty-seventh change-log entry of the main tab; the summary report; WP43: the PJM screen row, the rent memo's PJM cases, and the main tab's PJM bullet and forty-eighth change-log entry; WP44: the screen's PJM and large-load rows and the main tab's forty-ninth change-log entry",
+   "gap": "Backup cover per MW is the swing input and has no survey behind it: ROTH's 15-40% and one Microsoft design. Maker data-center revenue is turned into GW at about $0.6B per GW. The WP43 PJM rule is ours: no PJM filing sets a cover (the services PJM filed on 16 November 2026 are voluntary), and PJM's share of grid power is the chain's P50 in every draw. The check reads the model and feeds nothing back.",
    "files": [
     {
      "path": "supply/standby/build_standby.py",
@@ -2412,7 +2413,7 @@
     },
     {
      "path": "supply/standby/inputs/pjm_backup_inputs.json",
-     "what": "Hand-kept inputs of the PJM backup check (2026-12-18): DOE's five 202(c) backup-generator orders to PJM in 2026 (dates), the share of each year a rule is in force, the three cases, DOE's 35 GW of unused US backup generation, and 9 sources"
+     "what": "Hand-kept inputs of the PJM backup check (2026-12-18): DOE's five 202(c) backup-generator orders to PJM in 2026 (dates), the share of each year a rule is in force, the three cases, DOE's 35 GW of unused US backup generation; WP44: PJM's filings of 16 November 2026, PJM's 10 GW of computational load, three load transfers to on-site generators, the filed-date sensitivity, Virginia's Dominion shares and the Tier 4 aftertreatment cost; 16 sources"
     },
     {
      "path": "supply/standby/inputs/standby_inputs.json",
@@ -2436,16 +2437,17 @@
     },
     {
      "path": "supply/standby/pjm_backup_check.py",
-     "what": "A PJM backup rule on the standby balance (WP43): runs the WP32 model's own code and draws (the base must equal `standby_balance.json`), takes PJM's share of US AI grid adds from the chain's regional P50s and applies three cover cases (PJM grid rules, PJM one-to-one, one-to-one with batteries taking part) as floors on that share; feeds the rent model's set-maker memo"
+     "what": "A PJM backup rule on the standby balance (WP43): runs the WP32 model's own code and draws (the base must equal `standby_balance.json`), takes PJM's share of US AI grid adds from the chain's regional P50s and applies three cover cases (PJM grid rules, PJM one-to-one, one-to-one with batteries taking part) as floors on that share; feeds the rent model's set-maker memo. WP44: a filed-date sensitivity (rule from 16 March 2027), Virginia's share of US AI grid adds and the Tier 4 cost per kW, in a `wp44` block"
     }
    ],
    "n_files": 8,
-   "bytes": 69258,
+   "bytes": 100311,
    "record_counts": {
     "supply/standby/out/standby_balance.json::by_year": 5,
     "supply/standby/inputs/standby_inputs.json::makers": 7,
     "supply/standby/inputs/standby_inputs.json::_sources": 13,
-    "supply/standby/inputs/pjm_backup_inputs.json::orders_pjm_2026": 5
+    "supply/standby/inputs/pjm_backup_inputs.json::orders_pjm_2026": 5,
+    "supply/standby/inputs/pjm_backup_inputs.json::pjm_load_transfer_events": 3
    },
    "last_commit": "2026-12-18",
    "access_check": null
@@ -2523,7 +2525,7 @@
     "supply/screen/out/screen.json",
     "supply/screen/out/screen_table.md"
    ],
-   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); Utility Dive and search summaries on BAAJA (WP38); TrendForce on EML and CW-DFB lasers (WP41); DOE's 202(c) backup-generator orders to PJM and PJM's behind-the-meter procedure (WP43); gap model v4.11, the reconciliation and the site ledger",
+   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); Utility Dive and search summaries on BAAJA (WP38); TrendForce on EML and CW-DFB lasers (WP41); DOE's 202(c) backup-generator orders to PJM and PJM's behind-the-meter procedure (WP43); PJM's FERC filings ER27-522 and ER27-531, Utility Dive on generator permits and Virginia's HB 507 (WP44); gap model v4.11, the reconciliation and the site ledger",
    "source_type": "press, industry research, model output",
    "host": "search snippets",
    "access": "session",
@@ -2538,7 +2540,7 @@
     },
     {
      "path": "supply/screen/inputs/screen_inputs.json",
-     "what": "Hand-kept inputs of the screen (2026-12-18): 47 sources (five on DOE's backup-generator orders to PJM added in WP43); SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases)"
+     "what": "Hand-kept inputs of the screen (2026-12-18): 51 sources (five on DOE's backup-generator orders to PJM added in WP43; four on PJM's filings and generator permits added in WP44); SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases)"
     },
     {
      "path": "supply/screen/out/screen.json",
@@ -2550,12 +2552,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 82379,
+   "bytes": 88659,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
     "supply/screen/out/screen.json::screen": 9,
-    "supply/screen/inputs/screen_inputs.json::_sources": 47
+    "supply/screen/inputs/screen_inputs.json::_sources": 51
    },
    "last_commit": "2026-12-18",
    "access_check": null

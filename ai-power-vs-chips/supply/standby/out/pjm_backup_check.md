@@ -39,3 +39,24 @@ DOE orders to PJM in 2026:
 | 202-26-33 and 33A (2026-07-01 to 2026-07-07) | 7 | Heat (in force from 11:59 PM on 30 June) |
 | 202-26-35 (2026-07-15 to 2026-07-21) | 7 | Heat (in force from 11:59 PM on 14 July) |
 | 202-26-50 (2026-10-13 to 2026-10-16) | 4 | Autumn outages of 61,591 MW; PJM within 900 MW of its reserve margin on 14 October; worst in the BGE, PEPCO and Dominion zones |
+
+## PJM's filings of 16 November 2026, the load transfers and the permit limits (WP44)
+
+PJM already serves about 10 GW of computational load. Load moved off the grid to on-site generators in 2024-07-10 (1.5 GW), 2025-02-17 (1.8 GW), 2026-07-22 (3.9 GW); the largest was 39% of the existing load. Ride-through rules (ER27-522-000) are asked from 2027-01-16; interim and non-firm services (ER27-531-000) from 2027-03-16; Fast Energization opens in late November 2027 and its first cycle ends in 2029.
+
+Sensitivity: the rule in force from 2027-03-16 (80% of 2027; WP43 uses 50%). 2028 onward does not change.
+
+| Case | P(US short) 2027, WP43 | P(US short) 2027, from the filed date | US supply / need P50 2027, WP43 | Same, from the filed date |
+|---|---:|---:|---:|---:|
+| PJM grid rules | 24% | 26% | 1.22 | 1.19 |
+| PJM one-to-one | 38% | 50% | 1.09 | 1.00 |
+| PJM one-to-one, batteries take part | 33% | 42% | 1.13 | 1.06 |
+
+Virginia (Dominion zone): the part of US AI grid adds that Virginia's generator rules touch (Tier 4-equivalent limits for permits applied for from 1 July 2026; no diesel demand response).
+
+| Year | Share of US AI grid adds | AI grid adds, GW | Sets at today's cover, GW | Sets at one-to-one cover, GW | Share of US need at today's cover |
+|---|---:|---:|---:|---:|---:|
+| 2027 | 7% | 1.3 (1.0-1.8) | 0.6 (0.3-1.0) | 1.6 (1.1-2.1) | 4% |
+| 2028 | 5% | 1.2 (0.9-1.7) | 0.5 (0.3-0.9) | 1.5 (1.0-2.0) | 3% |
+
+Tier 4 controls add $120 per kW to a set ($31-250), 20% of the standby model's P50 price of $600 per kW (5%-42%). On Virginia's sets (P50) that is 2027: $71M at today's cover, $189M at one-to-one; 2028: $66M at today's cover, $175M at one-to-one.
