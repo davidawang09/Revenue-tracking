@@ -4026,6 +4026,119 @@ on-site model inputs do not change. Next: row 33 (c) with row 26 (from
 2027-01-14); row 33 (e), the TCEQ decision on Nexus Hubbard, with the Abilene
 and Jupiter check of row 29 (from 2026-12-22).
 
+### Rystad Energy's outlooks in the reconciliation (WP29; 2026-12-18)
+
+Result [I]: Rystad's risked path agrees with our 2027-2028 power and not with
+our 2029-2030 pace. Four outside medians move. The gap model, the weights, the
+20 worlds and the call do not change.
+
+What Rystad says [F, secondary] (search summaries and press reports; Rystad's
+pages are not on this session's allowlist, so we did not read them):
+
+- Outlook of 2026-12-09, "Looking ahead: Energy predictions for 2027": more
+  than 30 GW of US data-center capacity comes online in 2027, and nearly 95% of
+  it is under construction; about 10 GW is in PJM; 85% depends on the grid;
+  about 30% of the pipeline is at high risk of delay; moratoriums delay 2-3 GW
+  if they end in 2027 and about 12 GW if they run into 2028.
+- Note of 2026-11-20, "Blue wave likely to change terms of US data center
+  growth, but not the pace": 300 GW announced for 2027-2030 (77% in states with
+  a Democratic governor); 121 GW after Rystad's risk cuts, of which about 49 GW
+  is in 2029-2030 (of 191 GW planned for those years); about half of the
+  capacity planned for 2027-2028 is under construction or roofed, and 16% still
+  needs approval; a Texas pause delays about 3 GW in the base case and more
+  than 10 GW if it lasts one more year; slow building moves nearly a third of
+  the 2027-2028 capacity past its year.
+
+On our basis [I] (Rystad does not state IT or facility power, so the factor is
+1.0 to 1.2, as if IT; for the multi-year tests our 2026, 14.7 GW, is added and
+only Rystad's part gets the factor):
+
+| Datapoint | Test | As published | On our basis, GW | Grade |
+|---|---|---|---|---|
+| rystad_2027 | power_2027 | more than 30 GW | 30.0-36.0 | B |
+| rystad_2028 | power_2028 | about 42 GW (121 - 49 - 30) [I] | 42.0-50.4 | C |
+| rystad_2026_2028 | power_2026_2028 | about 72 GW (121 - 49) + our 2026 | 86.7-101.1 | C |
+| rystad_5y | power_5y | 121 GW + our 2026 | 135.7-159.9 | B |
+
+Tests (`recon/out/recon.json`):
+
+| Test | Outside median, GW | Ours, GW | Ours against the median | Sources |
+|---|---|---|---|---|
+| power_2027 | 28.0 (was 26.5) | 28.8 | +3%, within 10% (was +9%) | 4 (was 3) |
+| power_2028 | 49.1 (was 52.0) | 39.8 | -19% (was -23%) | 4 (was 3) |
+| power_2026_2028 | 93.9 (was 85.5) | 83.7 | -11%, inside the range (was -2%, within 10%) | 3 (was 2) |
+| power_5y | 97.9 (was 94.5) | 173.3 | +77% (was +83%) | 8 (was 7) |
+
+- The database: 72 figures (was 68), 59 sources (was 57; 13 [F] and 46 [F,
+  secondary], was 13 and 44) and 45 evidence items (was 42). Verdicts: 6
+  within 10% of the outside median (was 7), 14 at 10-35% (was 13), 2 outliers.
+- The five-year gap to the outside median is 75.4 GW (was 78.8 GW): grid 25.2
+  GW (33%), on-site power 39.6 GW (53%), the rest 10.6 GW (14%; was 14.0 GW).
+  The grid and on-site medians do not move.
+- Our five-year power is now 8% above the highest outside view other than
+  SemiAnalysis (Rystad read as IT; was 40% above Goldman Sachs).
+- P(chips bind) does not change: 0.712 and 0.924 in the base, 0.458 and 0.569
+  reconciled.
+
+What it means [I]:
+
+- Rystad's 2027-2028 (about 72 GW) is 5% above our 68.6 GW, and its 2027
+  (more than 30 GW) is above our 28.8 GW. A second bottom-up count supports our
+  path through 2028. The 72 GW is 66% of the about 109 GW planned for
+  2027-2028, which agrees with Rystad's own view that nearly a third slips.
+- Rystad keeps only about 49 GW for 2029-2030 (49-59 GW on our basis), against
+  our 88.8 GW. Our 2029-2030 pace, mostly on-site power, stays the weakest
+  number. At Rystad's pace, most of the 37 GW of power that waits for chips at
+  the end of 2030 does not appear, and 2029-2030 come close to balance.
+- Bear case: Rystad's moratorium case (about 12 GW late if moratoriums run into
+  2028) is about twice our Texas-freeze case (14% of 2028 power, about 5.6 GW).
+  If all of it falls in 2028, 2028 power is about 28 GW, at the top of the 2028
+  break-even (26.8-27.9 GW), and the 2028 call is a coin toss.
+- The share of 2027 power under construction differs by source: nearly 95% at
+  Rystad, about 82% at Goldman Sachs (23 of 28 GW), less than 10 of more than
+  25 GW at Sightline.
+
+Also corrected: the texts of `recon/inputs/outside_reports.json` (the verdict
+and "who" texts of the four tests, and the note on the reconciled weights)
+still had the base rates from before WP28 (21.1 GW and 17.6-23.8 for 2027,
+24.7 GW in grades 1 to 3, 33.9 GW for 2028); they now carry 21.2 GW,
+17.7-23.8, 24.9 GW and 34.0 GW. The reconciliation tab's judgment for 2028
+still compared our number with an outside median of 23 GW (from before
+Goldman Sachs's US note); it now reads 28.5-36.6 GW on the base rates, against
+39.8 GW (ours) and 49.1 GW (outside median).
+
+Checked and not added: the Utility Dive article of 2026-09-29 (its BNEF and
+Cleanview points are in the database already or superseded); no December 2026
+release of S&P / 451 Research or Grid Strategies was found.
+
+Doc: reconciliation tab (sections 1, 3, 9, 10 and 13, the scorecard rows, the
+two charts, two source rows; rev 129), main tab (the 2027 and 2028 decision
+lines, the weights and conviction text, the full-test paragraph and the
+thirty-fourth change-log entry; rev 984), database tab (the
+`recon_outside_reports` row and an update note for WP28 and WP29; rev 112).
+`docgen/check_call_table.py` gives "bad 0". Summary report: the outside
+medians, the five-year gap split and the Rystad check.
+
+Files: `recon/inputs/outside_reports.json` (hand-kept: two sources, four
+datapoints, three evidence items and the texts above), `recon/out/recon.json`,
+`recon/out/scorecard.md`, `catalog/registry.json` (the publishers of the recon
+asset), `catalog/out/`, `report/`. No code changes.
+
+How to run: `recon/build_recon.py` (arguments as in the run order),
+`sites/nerc_check.py` (about 56 seconds; its output does not change), the
+catalog, rent, the catalog again, the audit, `docgen/gen_db_tab.py` and the
+summary report with its PDF. No gap-model run.
+
+Sources [F, secondary]: Rystad Energy,
+https://www.rystadenergy.com/news/energy-predictions-for-2027 and
+https://www.rystadenergy.com/insights/blue-wave-likely-to-change-terms-of-us-data-center-growth-but-not-the-pace;
+coverage: https://mgrid.org/2026/12/11/rystad-expects-30-gw-of-new-u-s-data-centers-in-2027-and-159-gw-of-battery-additions-worldwide/,
+https://www.pv-magazine.com/2026/12/10/rystad-forecasts-159-gw-of-new-battery-storage-and-462-gw-of-solar-in-2027/,
+https://www.indexbox.io/blog/rystad-energy-maps-2027-energy-outlook-renewables-batteries-and-data-center-demand/,
+https://oilprice.com/Energy/Energy-General/US-Data-Center-Boom-Faces-a-New-Political-Reality.html,
+https://finscans.com/news/2026/11/20/us-data-center-buildout-faces-121-gw-forecast-amid-new
+and https://fourweekmba.com/ai-democratic-governors-to-lead-77-of-us-data-center-pipeline/.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -4761,7 +4874,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
 | `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding); the sentences, the dated releases and the positioning rules are in the script |
-| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-18): 57 sources, 68 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 42 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds |
+| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-18): 59 sources, 72 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds |
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |

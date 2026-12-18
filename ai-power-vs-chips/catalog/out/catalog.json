@@ -2095,7 +2095,7 @@
    "paths": [
     "recon/"
    ],
-   "source": "LBNL (for the US Department of Energy), EIA, Census, NERC, utilities' results; S&P Global / 451 Research, BloombergNEF, Wood Mackenzie, JLL, CBRE, Cleanview, SemiAnalysis, Epoch AI; Goldman Sachs (a global note, and a US note of 2026-11-24 that is now the Goldman figure in the median), Morgan Stanley, JPMorgan, Nomura and Bernstein as reported by the press and in search summaries",
+   "source": "LBNL (for the US Department of Energy), EIA, Census, NERC, utilities' results; S&P Global / 451 Research, BloombergNEF, Wood Mackenzie, JLL, CBRE, Cleanview, SemiAnalysis, Epoch AI, Rystad Energy; Goldman Sachs (a global note, and a US note of 2026-11-24 that is now the Goldman figure in the median), Morgan Stanley, JPMorgan, Nomura and Bernstein as reported by the press and in search summaries",
    "source_type": "government reports and data, industry research, sell-side research as reported",
    "host": "www.eia.gov; www.energy.gov; www.nerc.com; www.census.gov; www.jll.com; epoch.ai; www.utilitydive.com; about.bnef.com; search snippets",
    "access": "session",
@@ -2110,7 +2110,7 @@
     },
     {
      "path": "recon/inputs/outside_reports.json",
-     "what": "Hand-kept database of outside reports (2026-12-18): 57 sources, 68 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 42 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds"
+     "what": "Hand-kept database of outside reports (2026-12-18): 59 sources, 72 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds"
     },
     {
      "path": "recon/out/recon.json",
@@ -2122,11 +2122,11 @@
     }
    ],
    "n_files": 4,
-   "bytes": 331870,
+   "bytes": 347055,
    "record_counts": {
-    "recon/inputs/outside_reports.json::datapoints": 68,
-    "recon/inputs/outside_reports.json::sources": 57,
-    "recon/inputs/outside_reports.json::evidence": 42,
+    "recon/inputs/outside_reports.json::datapoints": 72,
+    "recon/inputs/outside_reports.json::sources": 59,
+    "recon/inputs/outside_reports.json::evidence": 45,
     "recon/inputs/outside_reports.json::tests": 22,
     "recon/inputs/outside_reports.json::backtest": 8,
     "recon/inputs/outside_reports.json::revisions": 5

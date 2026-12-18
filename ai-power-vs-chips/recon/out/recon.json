@@ -6,13 +6,13 @@
   "chip_inputs": "model/results/chip_inputs_v4.json",
   "money": "supply/money/out/money_balance.json",
   "our_basis": "New US facility GW for each calendar year at design peak (IT plus cooling and losses). Chips at 1.9 x chip TDP. IT x 1.2 = facility.",
-  "n_sources": 57,
-  "n_figures": 68,
-  "n_evidence_items": 42,
+  "n_sources": 59,
+  "n_figures": 72,
+  "n_evidence_items": 45,
   "n_tests": 22,
   "sources_by_access": {
    "[F]": 13,
-   "[F, secondary]": 44
+   "[F, secondary]": 46
   }
  },
  "tests": [
@@ -376,21 +376,42 @@
      "note": "",
      "in_outside_range": true,
      "kind": "forecast"
+    },
+    {
+     "id": "rystad_2027",
+     "source": "rystad_2026_12_09",
+     "publisher": "Rystad Energy",
+     "date": "2026-12-09",
+     "label": "[F, secondary]",
+     "quality": "B",
+     "what": "Rystad Energy: new US data-center capacity online in 2027",
+     "as_published": "More than 30 GW, nearly 95% of it already under construction; about 10 GW in PJM; 85% depends on the grid; about 30% of the project pipeline at high risk of delay",
+     "factor_note": "Basis not stated. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. 'More than 30 GW' makes 30 GW the low end of Rystad's own figure. Rystad says 30 GW equals all US capacity built in 2010-2023, which fits facility power better than IT [I].",
+     "on_our_basis": [
+      30.0,
+      36.0
+     ],
+     "mid": 33.0,
+     "ratio_to_ours": 1.146,
+     "position": "inside our range",
+     "note": "A risked forecast from a project-by-project model (projects weighted by operator, customer and power supply). Its under-construction share (about 95%) is above Goldman Sachs's (about 82%: 23 of 28 GW) and far above Sightline's (under 10 of more than 25 GW).",
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
-   "n_outside": 4,
-   "n_sources": 3,
-   "verdict": "We are within 10% of the outside median (26.5 GW; 23.2 GW before Goldman Sachs's US note of 2026-11-24). Base rates by evidence grade give less: 17.6-23.8 GW (WORKPLAN row 36).",
-   "who_is_more_likely_right": "AIxEnergy's pace gives 15-18 GW and Gerstner about 25 GW. Goldman Sachs's US note gives 28 GW, cut for past delays, with about 5 GW of it not yet under construction. SemiAnalysis sits at 41-43 GW. Our site ledger backs 16.4 GW with a site or a dated document (grades 1 and 2) and 24.7 GW with grades 1 to 3. If each grade arrives at the rate that 2025-2026 projects kept, 2027 gets 21.1 GW (17.6-23.8). Use the range, not the point.",
+   "n_outside": 5,
+   "n_sources": 4,
+   "verdict": "We are within 10% of the outside median (28.0 GW; 26.5 GW before Rystad's outlook of 2026-12-09, and 23.2 GW before Goldman Sachs's US note of 2026-11-24). Base rates by evidence grade give less: 17.7-23.8 GW (WORKPLAN row 36).",
+   "who_is_more_likely_right": "AIxEnergy's pace gives 15-18 GW and Gerstner about 25 GW. Goldman Sachs's US note gives 28 GW, cut for past delays, with about 5 GW of it not yet under construction. Rystad gives more than 30 GW (30-36 GW on our basis), nearly 95% of it under construction, but puts about 30% of the pipeline at high risk of delay. SemiAnalysis sits at 41-43 GW. Our site ledger backs 16.4 GW with a site or a dated document (grades 1 and 2) and 24.9 GW with grades 1 to 3. If each grade arrives at the rate that 2025-2026 projects kept, 2027 gets 21.2 GW (17.7-23.8). Use the range, not the point.",
    "conviction_before": "Medium",
    "conviction_after": "Medium",
    "outside_range": [
     15.1,
     43.2
    ],
-   "outside_median": 26.5,
-   "ours_vs_outside_median": 0.087,
-   "ours_vs_outside_median_pct": 9,
+   "outside_median": 28.0,
+   "ours_vs_outside_median": 0.029,
+   "ours_vs_outside_median_pct": 3,
    "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": true,
    "floor": {
@@ -496,22 +517,43 @@
      "note": "",
      "in_outside_range": true,
      "kind": "forecast"
+    },
+    {
+     "id": "rystad_2028",
+     "source": "rystad_2026_11_20",
+     "publisher": "Rystad Energy",
+     "date": "2026-11-20",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "Rystad Energy: new US data-center capacity in 2028, from its risked 2027-2030 forecast",
+     "as_published": "121 GW risked for 2027-2030 (of 300 GW announced), including about 49 GW of the 191 GW planned for 2029-2030, so about 72 GW in 2027-2028; more than 30 GW of that in 2027 (Rystad's release of 2026-12-09)",
+     "factor_note": "Our arithmetic: 121 - 49 - 30 = 42 GW; less if 2027 is more than 30 GW. Basis not stated: low = at face value; high = x 1.2, as if IT.",
+     "on_our_basis": [
+      42.0,
+      50.4
+     ],
+     "mid": 46.2,
+     "ratio_to_ours": 1.161,
+     "position": "inside our range",
+     "note": "Derived from two Rystad releases three weeks apart. Rystad says slow construction already moves nearly a third of the capacity planned for 2027-2028 past its year (72 of about 109 GW planned = 66%, our arithmetic).",
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
-   "n_outside": 3,
-   "n_sources": 3,
-   "verdict": "We sit between the top-down pace and the two bottom-up views: 23% below the outside median (52.0 GW; 23.3 GW before Goldman Sachs's US note of 2026-11-24). Base rates by evidence grade give less: 28.5-36.6 GW (WORKPLAN row 36).",
-   "who_is_more_likely_right": "AIxEnergy's pace gives 15-18 GW. Goldman Sachs's US note gives 52 GW, cut for past delays, with about 26 GW of it not yet under construction. SemiAnalysis gives 75 GW. Morgan Stanley's supply implies about 34 GW. Projects under construction (66-80 GW) can support 25-35 GW a year in 2027-2028. If each evidence grade arrives at the rate that 2025-2026 projects kept, and 70% of the 2027 slip lands in 2028, 2028 gets 33.9 GW (28.5-36.6). Our 39.8 GW also needs 21 GW of on-site power in one year. Our P10 (29.6 GW) is still a good planning number.",
+   "n_outside": 4,
+   "n_sources": 4,
+   "verdict": "We sit between the top-down pace and the bottom-up views: 19% below the outside median (49.1 GW; 52.0 GW before Rystad's outlooks of 2026-11-20 and 2026-12-09, and 23.3 GW before Goldman Sachs's US note of 2026-11-24). Base rates by evidence grade give less: 28.5-36.6 GW (WORKPLAN row 36).",
+   "who_is_more_likely_right": "AIxEnergy's pace gives 15-18 GW. Rystad's risked path gives about 42 GW (42-50 GW on our basis; our arithmetic from its 2027-2030 total). Goldman Sachs's US note gives 52 GW, cut for past delays, with about 26 GW of it not yet under construction. SemiAnalysis gives 75 GW. Morgan Stanley's supply implies about 34 GW. Projects under construction (66-80 GW) can support 25-35 GW a year in 2027-2028. If each evidence grade arrives at the rate that 2025-2026 projects kept, and 70% of the 2027 slip lands in 2028, 2028 gets 34.0 GW (28.5-36.6). Our 39.8 GW also needs 21 GW of on-site power in one year. Our P10 (29.6 GW) is still a good planning number.",
    "conviction_before": "Medium to low",
    "conviction_after": "Medium to low",
    "outside_range": [
     15.1,
     74.6
    ],
-   "outside_median": 52.0,
-   "ours_vs_outside_median": -0.235,
-   "ours_vs_outside_median_pct": -23,
-   "rule_check": "inside the outside range, 23% below the outside median",
+   "outside_median": 49.1,
+   "ours_vs_outside_median": -0.189,
+   "ours_vs_outside_median_pct": -19,
+   "rule_check": "inside the outside range, 19% below the outside median",
    "outside_median_inside_our_range": true
   },
   {
@@ -587,22 +629,43 @@
      "note": "Bottom-up from a project database, cut for delays. Read from press reports of the note.",
      "in_outside_range": true,
      "kind": "forecast"
+    },
+    {
+     "id": "rystad_2026_2028",
+     "source": "rystad_2026_11_20",
+     "publisher": "Rystad Energy",
+     "date": "2026-11-20",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "Rystad Energy: risked US data-center capacity added in 2027-2028, plus our 2026",
+     "as_published": "About 72 GW in 2027-2028 (121 GW risked for 2027-2030 less about 49 GW in 2029-2030); plus our 14.7 GW for 2026",
+     "factor_note": "High = the 2027-2028 part x 1.2, as if IT.",
+     "on_our_basis": [
+      86.7,
+      101.1
+     ],
+     "mid": 93.9,
+     "ratio_to_ours": 1.122,
+     "position": "inside our range",
+     "note": "Our arithmetic from Rystad's published totals.",
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
-   "n_outside": 2,
-   "n_sources": 2,
-   "verdict": "We are within 10% of the outside median (85.5 GW): 15% above Morgan Stanley's supply (73 GW) and 15% below Goldman Sachs's US path (98 GW).",
-   "who_is_more_likely_right": "The two outside paths bracket ours. Before Goldman Sachs's US note of 2026-11-24 we were 25-50% above its global path read for the US.",
+   "n_outside": 3,
+   "n_sources": 3,
+   "verdict": "Inside the outside range, 11% below its median (93.9 GW; 85.5 GW before Rystad's outlook of 2026-11-20): 15% above Morgan Stanley's supply (73 GW), 3-17% below Rystad's risked path with our 2026 (87-101 GW) and 15% below Goldman Sachs's US path (98 GW).",
+   "who_is_more_likely_right": "The outside paths bracket ours. At face value Rystad's 2027-2028 (about 72 GW) is 5% above ours (68.6 GW); only its reading as IT (x 1.2) puts the median 11% above us. Before Goldman Sachs's US note of 2026-11-24 we were 25-50% above its global path read for the US.",
    "conviction_before": "Medium",
    "conviction_after": "Medium",
    "outside_range": [
     73.0,
-    98.0
+    101.1
    ],
-   "outside_median": 85.5,
-   "ours_vs_outside_median": -0.021,
-   "ours_vs_outside_median_pct": -2,
-   "rule_check": "within 10% of the outside median",
+   "outside_median": 93.9,
+   "ours_vs_outside_median": -0.109,
+   "ours_vs_outside_median_pct": -11,
+   "rule_check": "inside the outside range, 11% below the outside median",
    "outside_median_inside_our_range": true
   },
   {
@@ -771,6 +834,27 @@
      "kind": "forecast"
     },
     {
+     "id": "rystad_5y",
+     "source": "rystad_2026_11_20",
+     "publisher": "Rystad Energy",
+     "date": "2026-11-20",
+     "label": "[F, secondary]",
+     "quality": "B",
+     "what": "Rystad Energy: risked growth of US data-center capacity, 2027-2030, plus our 2026",
+     "as_published": "121 GW risked for 2027-2030, of 300 GW announced (about 49 GW of the 191 GW planned for 2029-2030); plus our 14.7 GW for 2026",
+     "factor_note": "High = the 2027-2030 part x 1.2, as if IT.",
+     "on_our_basis": [
+      135.7,
+      159.9
+     ],
+     "mid": 147.8,
+     "ratio_to_ours": 0.853,
+     "position": "inside our range",
+     "note": "Rystad weights each project by operator, customer and power supply, and gives speculative projects little or no weight. A Texas pause of one more year moves more than 10 GW out of the period; installed capacity at end-2029 is then near 170 GW, not 177 GW.",
+     "in_outside_range": true,
+     "kind": "forecast"
+    },
+    {
      "id": "sa_5y",
      "source": "semianalysis_2026_12",
      "publisher": "SemiAnalysis, newsletter and coverage by Data Center Frontier",
@@ -834,20 +918,20 @@
      "kind": "forecast"
     }
    ],
-   "n_outside": 7,
-   "n_sources": 7,
-   "verdict": "We are above every outside view except SemiAnalysis: 40% above the highest of them and 83% above their median.",
-   "who_is_more_likely_right": "Outside views other than SemiAnalysis give 71-124 GW (median about 95 GW). SemiAnalysis gives 276 GW. Our grid line matches S&P. The difference is our on-site line and our 2028-2030 pace. This is the least supported number in the model.",
+   "n_outside": 8,
+   "n_sources": 8,
+   "verdict": "We are above every outside view except SemiAnalysis: 8% above the highest of them (Rystad's risked path, read as IT; 40% above Goldman Sachs before Rystad's outlook of 2026-11-20) and 77% above their median (was 83%).",
+   "who_is_more_likely_right": "Outside views other than SemiAnalysis give 62-160 GW (median about 98 GW). SemiAnalysis gives 276 GW. Our grid line matches S&P. Rystad's risked path gives about 72 GW for 2027-2028, close to our 68.6 GW, but only about 49 GW for 2029-2030, against our 88.8 GW. So the difference is our 2029-2030 pace, mostly the on-site line. This is the least supported number in the model.",
    "conviction_before": "Medium to low",
    "conviction_after": "Low",
    "outside_range": [
     62.0,
     276.0
    ],
-   "outside_median": 94.5,
-   "ours_vs_outside_median": 0.834,
-   "ours_vs_outside_median_pct": 83,
-   "rule_check": "inside the outside range, 83% above the outside median; above the ceiling",
+   "outside_median": 97.9,
+   "ours_vs_outside_median": 0.77,
+   "ours_vs_outside_median_pct": 77,
+   "rule_check": "inside the outside range, 77% above the outside median; above the ceiling",
    "outside_median_inside_our_range": false,
    "ceiling": {
     "id": "rand_5y",
@@ -2292,6 +2376,18 @@
      "date": "2026-04",
      "label": "[F, secondary]",
      "text": "Outside forecasts moved up at each update: S&P's 2030 grid figure went from 117 GW (June 2025) to 167 GW (December 2025) to 183 GW (April 2026); Goldman's 2030 US figure from 125 GW to 152 GW; BNEF's 2035 figure from 78 GW to 106 GW to 194 GW."
+    },
+    {
+     "publisher": "Rystad Energy",
+     "date": "2026-12-09",
+     "label": "[F, secondary]",
+     "text": "Rystad Energy (2026-12-09): more than 30 GW of new US data-center capacity comes online in 2027, nearly 95% of it already under construction; about 10 GW is in PJM and 85% depends on the grid."
+    },
+    {
+     "publisher": "Rystad Energy",
+     "date": "2026-11-20",
+     "label": "[F, secondary]",
+     "text": "Rystad Energy (2026-11-20): 121 GW of risked additions in 2027-2030 from 300 GW announced; about half of the capacity planned for 2027-2028 is under construction or roofed. About 72 GW falls in 2027-2028 (our arithmetic), against our 68.6 GW; only about 49 GW of the 191 GW planned for 2029-2030 is kept, against our 88.8 GW."
     }
    ],
    "against": [
@@ -2318,6 +2414,12 @@
      "date": "2026-12",
      "label": "[F, secondary]",
      "text": "FERC has no final rule on large-load interconnection (docket RM26-4). Texas paused new large-load permits in September 2026; Wood Mackenzie says more than 60 GW is under review."
+    },
+    {
+     "publisher": "Rystad Energy",
+     "date": "2026-12-09",
+     "label": "[F, secondary]",
+     "text": "Rystad Energy (2026-12-09): about 30% of the project pipeline is at high risk of delay. State pauses delay 2-3 GW if lifted in 2027 and about 12 GW if they run into 2028."
     }
    ]
   },
@@ -3079,7 +3181,7 @@
      "at_capacity": 0.2
     }
    },
-   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis and Goldman Sachs's US note (2026-11-24: 28 GW in 2027, 52 GW in 2028) are the views above ours. Checked again on 2026-12-18 with base rates (WORKPLAN row 36): if each evidence grade arrives at the rate that 2025-2026 projects kept, power is 21.1 GW in 2027 (17.6-23.8) and 33.9 GW in 2028 (28.5-36.6), against a centre of these weights of 26.2 and 34.65 GW. Base rates pull down and Goldman's US note pulls up, thus the weights stay. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large. Checked again on 2026-12-18 with the vendor lens (supply/money, block vendor_lens): Broadcom's and AMD's 2027 outlooks fit our money; Nvidia's needs every buyer's 2027 capex x 1.17; the chip makers' 2028 numbers need x 1.35. The money-ample worlds (money x 1.3 and at capacity, 45%) cover both, so the weights stay. Our base stays on the capex side (consensus); raising it as well would count the same evidence twice.",
+   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis and Goldman Sachs's US note (2026-11-24: 28 GW in 2027, 52 GW in 2028) are the views above ours. Checked again on 2026-12-18 with base rates (WORKPLAN row 36): if each evidence grade arrives at the rate that 2025-2026 projects kept, power is 21.2 GW in 2027 (17.7-23.8) and 34.0 GW in 2028 (28.5-36.6) (21.1 and 33.9 GW before the Nexus Hubbard permit, WORKPLAN row 33), against a centre of these weights of 26.2 and 34.65 GW. Base rates pull down and Goldman's US note pulls up, thus the weights stay. Checked again on 2026-12-18 with Rystad's outlooks (2026-11-20 and 2026-12-09): more than 30 GW in 2027 and about 42 GW in 2028, risked, are above that centre in both years, but Rystad also puts about 30% of the pipeline at high risk of delay and keeps only about 49 GW for 2029-2030; thus the weights stay. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large. Checked again on 2026-12-18 with the vendor lens (supply/money, block vendor_lens): Broadcom's and AMD's 2027 outlooks fit our money; Nvidia's needs every buyer's 2027 capex x 1.17; the chip makers' 2028 numbers need x 1.35. The money-ample worlds (money x 1.3 and at capacity, 45%) cover both, so the weights stay. Our base stays on the capex side (consensus); raising it as well would count the same evidence twice.",
    "p_chips_bind": {
     "2026": 0.063,
     "2027": 0.458,
