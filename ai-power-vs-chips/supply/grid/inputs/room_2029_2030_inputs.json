@@ -1,0 +1,27 @@
+{
+ "_about": "WP46 (2026-12-18), hand-kept. Inputs of supply/grid/room_2029_2030.py: cut ladders for 2029-2030 on the gap model's own draws (the room before chips stop binding in half of the runs) and a reading rule for PJM's 2029/30 capacity auction (results due about 22 December 2026). PJM's numbers come from supply/grid/inputs/grid_inputs.json (pjm and ws19_2029_2030) and the rent numbers from supply/rent/inputs/rent_inputs.json (generation_owners); they are not copied here. Labels: [F] PJM's planning parameters and auction reports; [E] the ladders, the conversion and the rule; [S] the hold cases and the shortfalls above the 2028/29 level.",
+ "as_of": "2026-12-18",
+ "ladder_cuts_gw": [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16],
+ "ladders": {
+  "y2029": {"name": "Cut in 2029 only", "years": [2029]},
+  "y2030": {"name": "Cut in 2030 only", "years": [2030]},
+  "both": {"name": "The same cut in 2029 and in 2030", "years": [2029, 2030]}
+ },
+ "auction": {
+  "_note": "PJM's 2029/30 Base Residual Auction. The shortfall S is the cleared UCAP below the reliability requirement. Forecast pool requirement FPR = reliability requirement / forecast peak (both from the 2029/30 planning parameters), so S / FPR is the forecast peak that would have to wait for the requirement to hold. FERC left the curtailment order to the states and rejected PJM's curtail-first service (WP35), and WS19's base connects PJM data centers through a shortfall on curtailable terms, so the auction number alone does not cut the base: only a state or PJM hold does. A hold falls on PJM's July data-center increments (our P50); by the WS19 rule (energized calendar year Y = (inc_Y + inc_Y+1) / 2 / u_peak), a hold of the July-2029 increment cuts half from calendar 2028 and half from 2029. Held load stays out through 2030.",
+  "shortfalls_gw_ucap": [
+   {"id": "as_2028_29", "name": "Short by as much as the 2028/29 auction", "label": "E", "s_gw_ucap": "prev"},
+   {"id": "s10", "name": "Short by 10 GW", "label": "S", "s_gw_ucap": 10.0},
+   {"id": "s15", "name": "Short by 15 GW", "label": "S", "s_gw_ucap": 15.0}
+  ],
+  "hold_cases": [
+   {"id": "half_2029", "name": "States hold half of PJM's July-2029 data-center growth", "label": "S", "held_share": {"2029": 0.5, "2030": 0.0, "2031": 0.0}},
+   {"id": "all_2029", "name": "States hold all of PJM's July-2029 data-center growth (a shortfall closed by holds)", "label": "S", "held_share": {"2029": 1.0, "2030": 0.0, "2031": 0.0}},
+   {"id": "all_2029_2031", "name": "States hold all PJM data-center growth for July 2029, 2030 and 2031 (the extreme)", "label": "S", "held_share": {"2029": 1.0, "2030": 1.0, "2031": 1.0}}
+  ],
+  "rent_rule": {
+   "_note": "Capacity payments for 2029/30 = clearing price x cleared UCAP x 365 days, cleared UCAP = requirement - S. The rent model measures the 2026/27 auction (price_now on qty of generation_owners) and keeps the rent 'capped' through 2029; a clear at the cap on more cleared MW is more rent than the model holds.",
+   "price_floor_for_no_change_usd_mw_day": 300.0
+  }
+ }
+}

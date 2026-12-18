@@ -4754,6 +4754,142 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The room in 2029-2030 and a reading rule for PJM's 2029/30 auction (WP46; 2026-12-18)
+
+Result [I]: in the gap model's own draws, 2029 and 2030 have wide room:
+about 13 GW (2029) and 11 GW (2030) of US power can fail to switch on before
+chips bind in fewer than half of the runs. In the reconciled view, which
+weights the outside reports, the room is only 4.0 and 2.2 GW, about 5-9% of
+the power we expect, so 2029-2030 are near a coin flip there [E]. PJM's
+2029/30 capacity auction (results about 22 December 2026) does not move the
+call by itself: the WS19 base already connects new data centers through PJM's
+shortfall on curtailable terms, and FERC left the curtailment order to the
+states. A hold on new data-center load can move it: if states hold all of
+PJM's data-center growth for July 2029, chips bind in 47% of reconciled runs
+in 2028 (57% now), 52% in 2029 and 57% in 2030 [S]. No model input, grade or
+base number changes.
+
+Facts [F] (from `supply/grid/inputs/grid_inputs.json`, `pjm_bra` block, and
+WP35's FERC order; no new download):
+- PJM 2029/30 planning parameters: forecast peak 171,916 MW; reliability
+  requirement 158,712 MW UCAP (0.9232 per MW of peak); cap $337.83/MW-day.
+- Shortfalls against the requirement: 6,516 MW (2027/28) and 6,831.3 MW
+  (2028/29); the 2028/29 auction cleared 524.7 MW of new and uprated plants.
+- FERC (ER26-3515, 9 October 2026) rejected PJM's curtail-first service
+  (IRAS), Bring Your Own New Capacity and the exclusion of new large loads
+  from the 2029/30 demand curve; PJM may refile; states set who is curtailed
+  first. The auction opened on 9 December and bids closed on 15 December.
+
+Method [E] (`supply/grid/room_2029_2030.py`; the gap model's own code, seed
+and 200,000 draws in the 20 worlds of the reconciliation; the base run gives
+the stored chances):
+- Room: the cut, in GW of facility power, at which P(chips bind) reaches 0.5,
+  read off a ladder of cuts (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14 and 16 GW)
+  with straight lines between steps. Three ladders: a cut in 2029 only, in
+  2030 only, and the same cut in both years. Each cut is a grid multiplier on
+  the draws of its year. The install-lag credit (WS13) links the years: a
+  cut in 2029 also lowers 2028 a little and raises 2030 a little. A cut is
+  lost, not moved to a later year.
+- Shortfall in our units: one year of PJM data-center growth (our P50 July
+  2029 increment, 5,500 MW of peak) is 5.08 GW UCAP; a shortfall S needs
+  S / 0.9232 of peak to wait.
+- Hold cases: a hold falls on our P50 July increments (5,500 / 6,000 /
+  7,000 MW for 2029 / 2030 / 2031). By the WS19 rule (calendar year Y =
+  (inc_Y + inc_Y+1) / 2 / 0.75), a hold of the July-2029 increment cuts half
+  from calendar 2028 and half from 2029. Held load stays out through 2030.
+- Capacity payments at the cap: $337.83 x (requirement - S) x 365 days,
+  against the 2026/27 measure in the rent model ($329.17 on 134,311 MW =
+  $16.1B); the AI part uses the rent model's P50 AI share (0.64).
+
+| Cut applied to | Year read | Room, base draws, GW | Room, weighted, GW | Room, reconciled, GW |
+|---|---|---|---|---|
+| 2029 only | 2029 | 13.3 | 12.8 | 4.0 |
+| 2030 only | 2030 | 10.7 | 10.1 | 2.2 |
+| The same cut in both years | 2029 | 11.7 | 11.3 | 3.5 |
+| The same cut in both years | 2030 | 13.5 | 12.7 | 2.9 |
+
+| Shortfall | GW UCAP | Peak to wait, MW | Years of PJM data-center growth | Payments at the cap, $B a year (above the 2026/27 measure; AI part) |
+|---|---|---|---|---|
+| As in 2028/29 [E] | 6.83 | 7,400 | 1.35 | 18.7 (+2.6; +1.7) |
+| 10 GW [S] | 10.00 | 10,832 | 1.97 | 18.3 (+2.2; +1.4) |
+| 15 GW [S] | 15.00 | 16,248 | 2.95 | 17.7 (+1.6; +1.0) |
+
+| Hold case | Held July peak 2029 / 2030 / 2031, MW | Cut 2028 / 2029 / 2030, GW | Chips bind 2028 / 2029 / 2030, base draws | Weighted | Reconciled |
+|---|---|---|---|---|---|
+| No hold (the base) | 0 / 0 / 0 | 0 / 0 / 0 | 92% / 90% / 83% | 90% / 88% / 81% | 57% / 58% / 55% |
+| Half of the July-2029 growth [S] | 2,750 / 0 / 0 | 1.8 / 1.8 / 0 | 89% / 88% / 84% | 86% / 86% / 82% | 52% / 55% / 56% |
+| All of the July-2029 growth [S] | 5,500 / 0 / 0 | 3.7 / 3.7 / 0 | 84% / 85% / 85% | 80% / 83% / 83% | 47% / 52% / 57% |
+| All growth for July 2029, 2030 and 2031 (the extreme) [S] | 5,500 / 6,000 / 7,000 | 3.7 / 7.7 / 8.7 | 82% / 71% / 64% | 79% / 68% / 61% | 45% / 39% / 38% |
+
+For comparison, WP35's 2028 PJM hold (a 5.2 GW cut in 2028) gives 81% / 77%
+/ 44% in 2028.
+
+The reading rule for the results [E]:
+- Clears at the cap, short by up to about 7 GW UCAP (as in 2028/29): no
+  change. Plant owners get about $18.7B a year for 2029/30 at a 6.8 GW
+  shortfall, $2.6B above the rent model's measure ($1.7B of it from AI load);
+  the rent stays capped through May 2030.
+- Clears at the cap, short by 10-15 GW UCAP (about 2-3 years of growth): the
+  base stands, but the risk of a state hold rises; watch the states' orders.
+  At a fixed price, a larger shortfall pays less in total ($17.7-18.3B).
+- A state or PJM order holds new data-center load: run the matching hold
+  case.
+- Clears below about $300/MW-day, or more than about 2 GW of new generation
+  clears: the hold risk falls; in the rent model, plant owners' 2029 rent
+  goes from capped to open.
+
+Our read [I]:
+- The auction result is a signal about holds, not a cut in itself. Only a
+  decision to hold load cuts GW, and it hits 2028 first, because load for the
+  July 2029 peak switches on in the second half of 2028.
+- The hold that matters is large: half a year of PJM data-center growth
+  moves 2028 by 5 points in the reconciled view, a full year by 10 points.
+- At the cap a larger shortfall does not raise plant owners' pay; it shows up
+  as curtailable load, backup-generator runs and on-site power (WP43-WP44).
+- The two views differ because the reconciled view weights outside worlds in
+  which power already runs short of chips. So 2029-2030 stay low conviction,
+  now with a size: a 2-4 GW miss flips the reconciled call.
+
+Bear case for this read [I]: (1) PJM refiles a curtail-first service and the
+states hold new hookups for three years: chips then bind in only 39% and 38%
+of reconciled runs in 2029 and 2030; (2) a hold that moves load to 2031
+instead of losing it would raise 2030 (the model stops at 2030, so the 2031
+effect is not in the tables); (3) the rent model's 2026/27 measure is about
+$2.6B a year below the payments at the cap for 2029/30, so the plant-owner
+rent is on the low side in that year.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+Changes:
+- New `supply/grid/room_2029_2030.py` and
+  `supply/grid/inputs/room_2029_2030_inputs.json` (hand-kept; PJM's numbers
+  come from `grid_inputs.json` and the rent numbers from `rent_inputs.json`);
+  outputs `supply/grid/out/room_2029_2030.json` and `.md`.
+- `catalog/registry.json`: ws11_ws19_grid (record, feeds). Catalog: 46
+  assets in 247 files (was 243), problems 0. Rent and audit unchanged.
+- `docgen/gen_summary_report.py` and the report with its PDF: one sentence on
+  the room and the auction rule in the 2029-2030 bullet of "Where the
+  bottlenecks are" (console errors 0).
+- Doc: main tab (rev 1048: fifty-first change log, a 2029-2030 conviction
+  sub-bullet and the PJM auction signpost; `docgen/check_call_table.py`:
+  bad 0), supply tab (rev 774: a check section in the 2029-2030 grid
+  section; two WS19 lines now state FERC's 9 October order), rent tab
+  (rev 50: the auction signpost), database tab (rev 172: the grid row, the
+  file count and the update of 2026-12-18).
+
+How to run: `python3 -I supply/grid/room_2029_2030.py
+supply/grid/inputs/room_2029_2030_inputs.json supply/grid/out` (about 8.5
+minutes), after the gap model and `recon/build_recon.py`; then the catalog
+chain. No gap-model run.
+
+Sources:
+[PJM 2029/30 planning parameters](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-planning-period-parameters-for-base-residual-auction-report.pdf) [F];
+[PJM 2028/29 auction results](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf) [F];
+[PJM Inside Lines: the 2028/29 auction](https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/) [F];
+[PJM Inside Lines: the 2029/30 auction opens (9 December 2026)](https://insidelines.pjm.com/pjm-capacity-auction-for-2029-2030-delivery-year-opens/) [F];
+[FERC order in ER26-3515, 9 October 2026 (PJM's copy)](https://www.pjm.com/pjmfiles/directory/etariff/FercOrders/9207/20261009-er26-3515-000.pdf) [F].
+
 ### Valley Link's new dates and a Northern Virginia hold in 2029-2030 (WP45; 2026-12-18)
 
 Result [I]: PJM moved its new 765 kV backbone into the Dominion zone (Valley
@@ -6901,6 +7037,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/grid/valley_link_check.py` | WP45 check (2026-12-18): Valley Link's new dates by item and a Dominion-zone hookup hold until the backbone arrives, cut from the grid line of the gap model's own draws for 2029-2030 in the 20 worlds of the reconciliation (the base must give the stored chances); changes no model output |
 | `supply/grid/inputs/valley_link_inputs.json` | Hand-kept inputs of the Valley Link check (2026-12-18): PJM's 14 Valley Link items (cost before and after, new in-service dates), the Exelon and Board-package facts, the 2026 RTEP window, the Dominion-zone Large Load Adjustment filings (Dominion LSE, NOVEC, Rappahannock; ODEC left out), PJM's 2026 forecast growth, the three hold cases and GE Vernova's Shreveport expansion; 9 sources |
 | `supply/grid/out/valley_link_check.json` | Output of the Valley Link check: the items by new date, the Dominion-zone share and, per case, the cut, grid, power on, idle power and chips-bind chances (base draws, inside view, reconciled) for 2029-2030; `valley_link_check.md` gives the same as tables |
+| `supply/grid/room_2029_2030.py` | WP46 check (2026-12-18): cut ladders for 2029-2030 (2029 only, 2030 only, both) on the gap model's own draws in the 20 worlds of the reconciliation, the room where chips bind in half of the runs (base draws, inside view, reconciled), the PJM 2029/30 shortfall in years of data-center growth, three PJM hold cases and the capacity payments at the cap (the base must give the stored chances); changes no model output |
+| `supply/grid/inputs/room_2029_2030_inputs.json` | Hand-kept inputs of the room check (2026-12-18): the ladder cuts and years, the shortfall cases, the hold cases and the rent rule; PJM's auction numbers come from `grid_inputs.json` and the rent numbers from `rent_inputs.json` |
+| `supply/grid/out/room_2029_2030.json` | Output of the room check: the ladders (2028-2030 power on, grid, idle power and chips-bind chances per cut), the room by view, the shortfall table, the hold cases and the payments at the cap; `room_2029_2030.md` gives the same as tables |
 | `supply/grid_2030/fetch_ws19.sh` | Workstream 19 fetch helper: reads a list of name and URL lines, plain HTTP GET, each file in its own new folder with a text copy (pdftotext or a tag strip) |
 | `supply/us_share/fetch_epoch_imports.sh` | Downloads Epoch AI's AI chip imports by country (CC BY 4.0) with a plain HTTP GET |
 | `supply/us_share/extract_epoch_imports.py` | Workstream 12: Epoch chip imports to the US share of chip power and compute by quarter and half-year, world less China's own chips (from `supply/accelerators/out/epoch_rollup.json`) |
