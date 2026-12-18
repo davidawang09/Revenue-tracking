@@ -133,7 +133,7 @@
    "evidence": "2026 capex is guided by the companies (through search text; SEC pages return 403). 2027 is company direction plus consensus. 2028 has no company guide",
    "cross_check": "TrendForce (page read): major clouds' capex +50% in 2027 against +41% here for the five US hyperscalers (about +1.2 GW of US chips if they are right). Against that, the memory tax (WS24) takes about 1.4 GW off. Buyers fund $576B of Nvidia revenue against a guide near $693B",
    "grade": {"2027": "C", "2028": "D"},
-   "gap": "Sets the level in 33% of 2027 runs and 84% of 2028 runs. Three soft inputs: capex, the AI-IT share of capex, and price per GW (memory inside it).",
+   "gap": "Sets the level in 32.5% of 2027 runs and 84% of 2028 runs. Three soft inputs: capex, the AI-IT share of capex, and price per GW (memory inside it).",
    "fix": "Capex guides, 28 January to 4 February 2027 (WS14); Oracle's 10-Q for November 2026 (lease commitments); Nvidia in late February 2027",
    "cases": ["no_money_cap", "supply_delivers", "memory_tax", "low_2027_memory_and_substrates", "gerstner_like_build"]},
   {"id": "optics", "name": "Optical modules and lasers", "side": "chips", "ledger_id": "optics", "assets": ["ws5_optics"],

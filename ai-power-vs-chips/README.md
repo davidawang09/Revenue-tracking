@@ -3319,6 +3319,22 @@ are grouped by theme. No number changed. The summary report (HTML and PDF)
 has the same table on its Decision page, built from the same files
 (`call_table()` in `docgen/gen_summary_report.py`).
 
+### The main tab, second pass (WORKPLAN row 43; 2026-12-18)
+
+The Decision page's three long paragraphs ("The call", "What it means",
+"Conviction") and the Bottom line's long blocks (the weights after the test,
+the credit items, the two conviction paragraphs) are now a lead and bullets.
+The conviction block now leads with the view after the test against outside
+reports, then gives the base model's reasons. No number changed, with three
+additions for clarity: the 12.0 GW of chips that wait at the end of 2027 at
+on-time base rates is in our chip path (12.4 GW on the reconciled chip mix
+that the credit model uses); the Project Jupiter loan's $9.0B of late debt is
+$2.2B in 2027 and $6.8B in 2028; and the 2027 binding shares at the 70/30
+weights now show their rounding edge (64.5% chips, 35.5% power, 32.5% money;
+were shown as 65%, 35% and 33%) in the main and supply tabs, the audit input
+(`catalog/audit_inputs_2027_2028.json`) and the summary report (`pce` in
+`docgen/gen_summary_report.py`).
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
