@@ -166,6 +166,7 @@
    ],
    "outside_median": 12.6,
    "ours_vs_outside_median": 0.167,
+   "ours_vs_outside_median_pct": 17,
    "rule_check": "inside the outside range, 17% above the outside median",
    "outside_median_inside_our_range": true
   },
@@ -235,6 +236,7 @@
    ],
    "outside_median": 17.9,
    "ours_vs_outside_median": -0.33,
+   "ours_vs_outside_median_pct": -33,
    "rule_check": "below the outside range (33% below the outside median)",
    "outside_median_inside_our_range": false
   },
@@ -388,6 +390,7 @@
    ],
    "outside_median": 26.5,
    "ours_vs_outside_median": 0.087,
+   "ours_vs_outside_median_pct": 9,
    "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": true,
    "floor": {
@@ -507,6 +510,7 @@
    ],
    "outside_median": 52.0,
    "ours_vs_outside_median": -0.235,
+   "ours_vs_outside_median_pct": -23,
    "rule_check": "inside the outside range, 23% below the outside median",
    "outside_median_inside_our_range": true
   },
@@ -597,6 +601,7 @@
    ],
    "outside_median": 85.5,
    "ours_vs_outside_median": -0.021,
+   "ours_vs_outside_median_pct": -2,
    "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": true
   },
@@ -645,6 +650,7 @@
    ],
    "outside_median": 116.0,
    "ours_vs_outside_median": -0.31,
+   "ours_vs_outside_median_pct": -31,
    "rule_check": "below the outside range (31% below the outside median)",
    "outside_median_inside_our_range": false
   },
@@ -840,6 +846,7 @@
    ],
    "outside_median": 94.5,
    "ours_vs_outside_median": 0.834,
+   "ours_vs_outside_median_pct": 83,
    "rule_check": "inside the outside range, 83% above the outside median; above the ceiling",
    "outside_median_inside_our_range": false,
    "ceiling": {
@@ -938,6 +945,7 @@
    ],
    "outside_median": 91.2,
    "ours_vs_outside_median": 0.276,
+   "ours_vs_outside_median_pct": 28,
    "rule_check": "inside the outside range, 28% above the outside median",
    "outside_median_inside_our_range": true
   },
@@ -986,6 +994,7 @@
    ],
    "outside_median": 3.4,
    "ours_vs_outside_median": 0.118,
+   "ours_vs_outside_median_pct": 12,
    "rule_check": "inside the outside range, 12% above the outside median",
    "outside_median_inside_our_range": true
   },
@@ -1160,6 +1169,7 @@
    ],
    "outside_median": 26.1,
    "ours_vs_outside_median": 2.165,
+   "ours_vs_outside_median_pct": 216,
    "rule_check": "above the outside range (216% above the outside median); above the ceiling",
    "outside_median_inside_our_range": false,
    "floor": {
@@ -1287,6 +1297,7 @@
    ],
    "outside_median": 31.5,
    "ours_vs_outside_median": 0.162,
+   "ours_vs_outside_median_pct": 16,
    "rule_check": "inside the outside range, 16% above the outside median",
    "outside_median_inside_our_range": true,
    "floor": {
@@ -1385,6 +1396,7 @@
    ],
    "outside_median": 28.6,
    "ours_vs_outside_median": 0.038,
+   "ours_vs_outside_median_pct": 4,
    "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": true
   },
@@ -1475,6 +1487,7 @@
    ],
    "outside_median": 39.8,
    "ours_vs_outside_median": 0.033,
+   "ours_vs_outside_median_pct": 3,
    "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": true
   },
@@ -1586,6 +1599,7 @@
    ],
    "outside_median": 55.9,
    "ours_vs_outside_median": -0.179,
+   "ours_vs_outside_median_pct": -18,
    "rule_check": "inside the outside range, 18% below the outside median",
    "outside_median_inside_our_range": false
   },
@@ -1634,6 +1648,7 @@
    ],
    "outside_median": 60.0,
    "ours_vs_outside_median": -0.102,
+   "ours_vs_outside_median_pct": -10,
    "rule_check": "inside the outside range, 10% below the outside median",
    "outside_median_inside_our_range": true
   },
@@ -1682,6 +1697,7 @@
    ],
    "outside_median": 102.6,
    "ours_vs_outside_median": 0.222,
+   "ours_vs_outside_median_pct": 22,
    "rule_check": "above the outside range (22% above the outside median)",
    "outside_median_inside_our_range": false
   },
@@ -1751,6 +1767,7 @@
    ],
    "outside_median": 1150.0,
    "ours_vs_outside_median": -0.083,
+   "ours_vs_outside_median_pct": -8,
    "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": true
   },
@@ -1799,6 +1816,7 @@
    ],
    "outside_median": 1270.0,
    "ours_vs_outside_median": -0.091,
+   "ours_vs_outside_median_pct": -9,
    "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": true
   },
@@ -1847,6 +1865,7 @@
    ],
    "outside_median": 1400.0,
    "ours_vs_outside_median": -0.175,
+   "ours_vs_outside_median_pct": -18,
    "rule_check": "below the outside range (18% below the outside median)",
    "outside_median_inside_our_range": false
   },
@@ -1916,6 +1935,7 @@
    ],
    "outside_median": 662.1,
    "ours_vs_outside_median": -0.13,
+   "ours_vs_outside_median_pct": -13,
    "rule_check": "below the outside range (13% below the outside median)",
    "outside_median_inside_our_range": true
   },
@@ -1985,6 +2005,7 @@
    ],
    "outside_median": 779.8,
    "ours_vs_outside_median": -0.229,
+   "ours_vs_outside_median_pct": -23,
    "rule_check": "below the outside range (23% below the outside median)",
    "outside_median_inside_our_range": false
   },
@@ -2096,6 +2117,7 @@
    ],
    "outside_median": 633.5,
    "ours_vs_outside_median": 0.097,
+   "ours_vs_outside_median_pct": 10,
    "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": false
   }

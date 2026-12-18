@@ -965,7 +965,7 @@ def chart_recon():
                 label,
                 f"Ours: {_rc_fmt(t, mid)}{_rc_unit(t)} ({_rc_rng(t, lo, hi)})",
                 f"Outside, on our basis: {rng}{_rc_unit(t)} {DOT} {t['n_outside']} figure" + ("s" if t["n_outside"] != 1 else ""),
-                f"Outside median: {_rc_fmt(t, om)}{_rc_unit(t)} {DOT} ours is {spc(t['ours_vs_outside_median'], 0)} against it",
+                f"Outside median: {_rc_fmt(t, om)}{_rc_unit(t)} {DOT} ours is {spc(t['ours_vs_outside_median_pct'] / 100, 0)} against it",
                 dash(t["verdict"])])
             o.append('<g class="yr">')
             o.append(f'<rect class="bandbg" x="0" y="{yy + 1:.1f}" width="{W}" height="{rh - 2}" rx="5"/>')
@@ -1012,7 +1012,7 @@ def sec_recon():
         for tid, label in items:
             t = RT[tid]
             cb, ca = t["conviction_before"], t["conviction_after"]
-            vs = "ours " + spc(t["ours_vs_outside_median"], 0)
+            vs = "ours " + spc(t["ours_vs_outside_median_pct"] / 100, 0)
             if t["ours_kind"].startswith("lbnl_use"):
                 vs += ", first value"
             srows.append([E(label), _rc_ours(t), _rc_rng(t, *t["outside_range"]),

@@ -33,6 +33,12 @@ def r3(x):
     return round(float(x) + 1e-12, 3)
 
 
+def pct(x):
+    """Whole percent, half-up (away from zero), from the unrounded ratio: no double rounding."""
+    v = int(abs(float(x)) * 100 + 0.5 + 1e-9)
+    return v if x >= 0 else -v
+
+
 # ---------------------------------------------------------------- energy bridge (LBNL's ratios on our capacity)
 L = DB["conversions"]["lbnl"]
 
@@ -159,11 +165,11 @@ for t in DB["tests"]:
         if abs(diff) <= 0.10:
             rule = "within 10% of the outside median"
         elif olo <= ref <= ohi:
-            rule = "inside the outside range, %d%% %s the outside median" % (round(abs(diff) * 100), "above" if diff > 0 else "below")
+            rule = "inside the outside range, %d%% %s the outside median" % (abs(pct(diff)), "above" if diff > 0 else "below")
         else:
-            rule = "%s the outside range (%d%% %s the outside median)" % ("above" if ref > ohi else "below", round(abs(diff) * 100),
+            rule = "%s the outside range (%d%% %s the outside median)" % ("above" if ref > ohi else "below", abs(pct(diff)),
                                                                               "above" if diff > 0 else "below")
-        res.update({"outside_range": [r1(olo), r1(ohi)], "outside_median": r1(om), "ours_vs_outside_median": r3(diff), "rule_check": rule,
+        res.update({"outside_range": [r1(olo), r1(ohi)], "outside_median": r1(om), "ours_vs_outside_median": r3(diff), "ours_vs_outside_median_pct": pct(diff), "rule_check": rule,
                     "outside_median_inside_our_range": bool(lo <= om <= hi)})
     if floors:
         f = max(floors, key=lambda r: r["mid"])
@@ -454,7 +460,7 @@ for t in TESTS:
         o = band(t["ours"])
     M.append("| %s | %s | %s | %s | %s | %d | %s | %s -> %s |" % (
         t["name"], o, "-" if "outside_range" not in t else (fmt(t["outside_range"][0]) if t["outside_range"][0] == t["outside_range"][1] else "%s-%s" % tuple(fmt(x) for x in t["outside_range"])),
-        fmt(t.get("outside_median")), "-" if "ours_vs_outside_median" not in t else "%+d%%" % round(t["ours_vs_outside_median"] * 100),
+        fmt(t.get("outside_median")), "-" if "ours_vs_outside_median" not in t else "%+d%%" % t["ours_vs_outside_median_pct"],
         t["n_sources"], t["verdict"], t["conviction_before"], t["conviction_after"]))
 M += ["", "## 2. The outside figures, one row each", ""]
 for t in TESTS:

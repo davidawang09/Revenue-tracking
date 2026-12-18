@@ -2977,6 +2977,13 @@ sentence in the top box for each year and in the analyst's reading),
 line, the test against outside reports, the site check; ISO dates now keep
 their hyphens) and `catalog/`.
 
+A fix on the same day: `recon/build_recon.py` now rounds the distance from
+the outside median half-up from the exact ratio (new key
+`ours_vs_outside_median_pct`), not from the ratio already rounded to three
+decimals. 2028 power reads -23% (was -24% in the scorecard and the report);
+five-year on-site power reads +216% (was +217% in the report). No other
+value moves.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
