@@ -1,4 +1,6 @@
 """WP48 (2026-12-18): memory signals of 17-18 December 2026 against our memory path.
+WP49 (2026-12-18) adds a NAND part (test 4): Micron's view of industry NAND bit shipments and the
+near-term NAND signals against our NAND path, and the 2028 NAND price at the WS24 rule.
 
 Question: do the new signals move the memory path that the rent model and the street check use?
 Three tests, all on outputs that exist (no model input moves):
@@ -182,6 +184,72 @@ commit = {
     "model_4q26_contract_qoq_p50": DI["prices"]["standard_dram_qoq"]["base"]["4Q26"][1],
 }
 
+# 4. NAND (WP49) ----------------------------------------------------------------------------------
+# Micron's view of industry NAND bit shipments, read as the bits buyers take, against our NAND path.
+NS = MS["nand"]
+ND = DI["nand"]
+SH = DI["shipments_for_rent"]
+nu = ND["undersupply_2026"][1]
+ns27 = ND["bit_supply_growth_2027"][1]            # supply index 2027 (2026 = 1)
+nd27 = ND["bit_demand_growth_2027"][1]
+ns28 = SH["nand_bit_supply_growth_2028"][1]
+nd28 = SH["nand_bit_demand_growth_2028"][1]
+sold = DB["for_rent_model"]["bits_sold_index_2026_average_1"]["nand"]
+ledger = DB["for_ledger"]["nand"]
+n_suff27 = DB["sufficiency"]["nand_2027"]
+base_r27, base_r28 = ledger["2027"]["ratio_p50"], ledger["2028"]["ratio_p50"]
+rec27 = (1 - nu) * ns27 / nd27
+checks.append(["NAND: P50 inputs give the model's 2027 NAND ratio (within 0.01)", abs(rec27 - base_r27) < 0.01, r(rec27, 4), base_r27])
+sup28 = ns27 * ns28
+checks.append(["NAND: P50 inputs give the model's 2028 NAND supply index (within 0.01)", abs(sup28 - ledger["2028"]["supply"][1]) < 0.01, r(sup28, 4), ledger["2028"]["supply"][1]])
+ours_g27 = [x - 1 for x in sold["2027"]]
+ours_g28_p50 = sold["2028"][1] / sold["2027"][1] - 1
+m27, m28 = NS["read_2027"], NS["read_2028"]
+n_alt = []
+for i in range(3):
+    w27 = 1 + m27[i]
+    w28 = w27 * (1 + m28[i])
+    n_alt.append({"micron_2027": m27[i], "micron_2028": m28[i],
+                  "surplus_2027": r(ns27 / w27 - 1, 4), "surplus_2028": r(sup28 / w28 - 1, 4)})
+ns_mid = n_alt[1]["surplus_2028"]
+# our NAND price path and what the WS24 rule (elasticity 0.3-0.5) gives
+NB = P["nand_base"]
+navg27 = NB["avg_2027_vs_3q26"][1]
+nexit_fall = 1 - NB["index_by_quarter_p50"]["4Q28"] / navg27
+navg_fall = 1 - NB["avg_2028_vs_avg_2027"][1]
+nshape = navg_fall / nexit_fall
+checks.append(["NAND: shape (average fall / exit fall) between 0.4 and 1.0", 0.4 < nshape < 1.0, r(nshape, 3), [0.4, 1.0]])
+nb_surplus28 = base_r28 - 1
+n_eps_implied = nb_surplus28 / nexit_fall
+
+
+def n_ratio_at(surplus, e):
+    return 1 - nshape * max(0.0, surplus) / e
+
+
+rule_ours = [r(n_ratio_at(nb_surplus28, e), 3) for e in EL]           # at our own 2028 surplus
+rule_micron = [r(n_ratio_at(ns_mid, e), 3) for e in EL]               # at Micron's pace
+bits28_ours = sold["2028"][1] / sold["2027"][1]
+rev_base_n = NB["avg_2028_vs_avg_2027"][1] * bits28_ours
+rev_rule_ours = n_ratio_at(nb_surplus28, EL[1]) * bits28_ours / rev_base_n
+rev_rule_micron = n_ratio_at(ns_mid, EL[1]) * (1 + m28[1]) / rev_base_n
+nand_out = {
+    "ours": {"bit_supply_growth_2027": ND["bit_supply_growth_2027"], "bit_demand_growth_2027": ND["bit_demand_growth_2027"],
+             "undersupply_2026": ND["undersupply_2026"], "bit_supply_growth_2028": SH["nand_bit_supply_growth_2028"],
+             "bit_demand_growth_2028": SH["nand_bit_demand_growth_2028"],
+             "bits_sold_growth_2027": [r(x, 3) for x in ours_g27], "bits_sold_growth_2028_p50": r(ours_g28_p50, 3),
+             "ratio_2027_p50": base_r27, "p_surplus_2027": n_suff27["p_surplus"], "ratio_2028_p50": base_r28,
+             "price_avg_2027_vs_3q26": navg27, "price_avg_2028_over_avg_2027": NB["avg_2028_vs_avg_2027"]},
+    "at_micron_pace": n_alt,
+    "price_2028": {"base_exit_fall": r(nexit_fall, 3), "shape_avg_over_exit_fall": r(nshape, 3),
+                   "base_implied_elasticity": r(n_eps_implied, 3), "dram_rule_elasticity": EL,
+                   "avg_2028_over_avg_2027_rule_at_our_surplus": rule_ours,
+                   "avg_2028_over_avg_2027_rule_at_micron_pace": rule_micron},
+    "revenue_2028_nand_vs_base": {"rule_at_our_surplus": r(rev_rule_ours, 3), "rule_at_micron_pace": r(rev_rule_micron, 3)},
+    "signals": {"micron_text": NS["micron_industry_bit_shipment_growth_text"], "near_term": NS["near_term"],
+                "micron_fq1_nand": NS["micron_fq1_nand"], "japan_ssd": NS["japan_ssd"], "already_in_model": NS["already_in_model"]},
+}
+
 verdict = [
     "Bit growth [E]: Micron's 'low-20%' view of industry DRAM bit shipments fits our 2027 ({:.1f}% P50) but sits below our 2028 range ({:.1f}% P50; P10 {:.1f}%); only about {:.0f}% of our 2028 draws are that low.".format(
         100 * bits["total_supply_growth"]["2027"][1], 100 * gt28, 100 * bits["total_supply_growth"]["2028"][0], 100 * bit_rows["2028"]["micron_p50_percentile_in_ours"]),
@@ -191,6 +259,12 @@ verdict = [
         100 * (rev_alt / rev_base - 1), 100 * (rev_alt_lo / rev_base - 1), 100 * (rev_alt_hi / rev_base - 1), 100 * (op_mid - 1), 100 * (op_lo - 1), 100 * (op_hi - 1)),
     "Spot [E]: server module spot fell {:.0f}% but is still {:.2f}x our 4Q26 contract price per GB; it meets our 2027 contract price near ${:,} a module, {:.0f}% below 7 December.".format(
         100 * spot_rows["fall_from_peak"], spot_rows["spot_over_contract_4q26"]["latest"], spot_rows["module_spot_that_meets_2027_contract_usd"][1], 100 * spot_rows["further_fall_to_meet"]),
+    "NAND near term [E]: Micron's NAND risk flags, high NAND stock at Chinese consumer customers, a 20% fall in TLC wafer spot and Japan SSD price cuts of up to 60% fit our 2027 NAND surplus ({:+.1f}% at P50; a surplus in {:.0f}% of runs; contract prices fall from 1Q27).".format(
+        100 * (base_r27 - 1), 100 * n_suff27["p_surplus"]),
+    "NAND bit growth [E]: Micron's shape (2027 slower than 2028; read as {:.1f}% and {:.1f}%) is the reverse of ours (bits sold +{:.0f}% in 2027, +{:.0f}% in 2028). At Micron's pace 2027 is looser ({:+.1f}%) and 2028 near balance ({:+.1f}%, not {:+.1f}%).".format(
+        100 * m27[1], 100 * m28[1], 100 * ours_g27[1], 100 * ours_g28_p50, 100 * n_alt[1]["surplus_2027"], 100 * ns_mid, 100 * nb_surplus28),
+    "NAND price [E]: our 2028 NAND path (2028 average {:.2f} of 2027) is a set pace, not tied to our NAND balance: it implies a price elasticity of {:.2f}, against 0.3-0.5 in the DRAM rule. At the rule the 2028 average is {:.2f} of 2027 at our own surplus ({:.2f}-{:.2f}) and {:.2f} at Micron's pace; NAND revenue in calendar 2028 is then {:.0f}% or {:.0f}% above our base.".format(
+        NB["avg_2028_vs_avg_2027"][1], n_eps_implied, rule_ours[1], rule_ours[0], rule_ours[2], rule_micron[1], 100 * (rev_rule_ours - 1), 100 * (rev_rule_micron - 1)),
 ]
 
 out = {
@@ -212,6 +286,7 @@ out = {
     "micron_fy2028_street_range": SC["micron"]["street_range"]["fy2028"],
     "spot_vs_contract": spot_rows,
     "commitments": commit,
+    "nand": nand_out,
     "china_lta": MS["china_lta"],
     "also_read_no_change": MS["also_read_no_change"],
     "verdict": verdict,
@@ -262,6 +337,16 @@ L += ["", "Our cases, 2028 average / 2027 average: base {:.3f}, bear {:.3f}, mak
       "", "## Also read, no change in 2026-2030", ""]
 for a in MS["also_read_no_change"]:
     L.append("- {}: {}.".format(a["what"], a["effect"]))
+L += ["", "## NAND (WP49)", "",
+      "| Test | Ours [E] | At Micron's pace [E] |", "|---|---|---|",
+      "| Bit growth 2027 (bits sold) | {:.0f}% ({:.0f}-{:.0f}%) | {:.1f}% ({:.0f}-{:.0f}%) |".format(100 * ours_g27[1], 100 * ours_g27[0], 100 * ours_g27[2], 100 * m27[1], 100 * m27[0], 100 * m27[2]),
+      "| Bit growth 2028 (bits sold, P50) | {:.0f}% | {:.1f}% ({:.0f}-{:.0f}%) |".format(100 * ours_g28_p50, 100 * m28[1], 100 * m28[0], 100 * m28[2]),
+      "| NAND surplus 2027 | {:+.1f}% (surplus in {:.0f}% of runs) | {:+.1f}% ({:+.1f}% to {:+.1f}%) |".format(100 * (base_r27 - 1), 100 * n_suff27["p_surplus"], 100 * n_alt[1]["surplus_2027"], 100 * n_alt[2]["surplus_2027"], 100 * n_alt[0]["surplus_2027"]),
+      "| NAND surplus 2028 | {:+.1f}% | {:+.1f}% ({:+.1f}% to {:+.1f}%) |".format(100 * nb_surplus28, 100 * ns_mid, 100 * n_alt[2]["surplus_2028"], 100 * n_alt[0]["surplus_2028"]),
+      "| 2028 average NAND price / 2027 average | {:.2f} (our set pace; implied elasticity {:.2f}) | {:.2f} at the WS24 rule ({:.2f} at our own surplus) |".format(NB["avg_2028_vs_avg_2027"][1], n_eps_implied, rule_micron[1], rule_ours[1]),
+      "| NAND revenue, calendar 2028, against the base | 1.00 | {:.2f} ({:.2f} at our own surplus) |".format(rev_rule_micron, rev_rule_ours),
+      "", "Signals [F]: " + NS["near_term"] + ". Japan: " + NS["japan_ssd"]["what"] + "; " + NS["japan_ssd"]["context"] + ".",
+      "Already in the model: " + NS["already_in_model"] + "."]
 L += ["", "## Verdict", ""] + ["- " + v for v in verdict]
 L += ["", "Checks: {} of {} pass.".format(len(checks) - out["checks_failed"], len(checks))]
 with open(os.path.join(OUT, "signals_check.md"), "w") as f:

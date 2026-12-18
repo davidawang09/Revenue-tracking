@@ -55,11 +55,28 @@ Micron FY2028 EPS in the street check: base 196.5, bear 162.5, makers 250.5; the
 - AST (Broadcom and TOPPAN's Singapore substrate venture): a glass-substrate pilot line of about 15,000 sheets a month targeted for 2027; Phase 2 (larger, higher-layer FC-BGA, thick and glass cores) from TOPPAN's fiscal 2028 (April 2028-March 2029); Phase 1 standard FC-BGA started in December 2026: none on the 2026-2028 substrate ceiling (WS4); Phase 2 adds advanced substrates from 2028-2029.
 - Nvidia (Bloomberg, via Tom's Hardware): multiyear offers to regional cloud partners outside the US to keep ownership of Vera Rubin servers and take about the first $5 per GPU-hour (the partner keeps $5-8; above $8 they split); may extend to some US sites; terms may change: chips, power and the gap do not change; where it applies, Nvidia's revenue per GPU moves from a sale to a rent stream, and Nvidia keeps rent that now goes to the cloud layer.
 
+## NAND (WP49)
+
+| Test | Ours [E] | At Micron's pace [E] |
+|---|---|---|
+| Bit growth 2027 (bits sold) | 25% (20-29%) | 21.5% (20-23%) |
+| Bit growth 2028 (bits sold, P50) | 19% | 23.5% (22-25%) |
+| NAND surplus 2027 | +3.8% (surplus in 81% of runs) | +4.9% (+3.7% to +6.2%) |
+| NAND surplus 2028 | +4.3% | +2.0% (-0.5% to +4.5%) |
+| 2028 average NAND price / 2027 average | 0.77 (our set pace; implied elasticity 0.15) | 0.96 at the WS24 rule (0.91 at our own surplus) |
+| NAND revenue, calendar 2028, against the base | 1.00 | 1.29 (1.18 at our own surplus) |
+
+Signals [F]: Micron: export licensing, data-center rules and financing, and consumer weakness weigh more heavily on near-term NAND demand, while DRAM supply stays very tight; inventories are elevated in some consumer segments, particularly NAND among Chinese customers. Japan: Buffalo cut the prices of 30 external SSD models sold only in Japan by up to 60% (MSRP models by 0.9-58.4%, open-price models by 7.0-60.1%) after a 20% drop in TLC 512Gb wafer spot prices; most consumer SSDs rose by more than 200% from mid-2025; the spot fall comes mainly from weak consumer demand and channel stock sold for cash; TrendForce: Chinese enterprise SSD demand slows while the US and other markets expect more in 2027.
+Already in the model: dram_inputs.json prices.nand_basis: TrendForce, NAND contract +8-13% in 4Q26, -0-5% in 1Q27, every category falls from 2Q27; spot prices already fell more than 20%.
+
 ## Verdict
 
 - Bit growth [E]: Micron's 'low-20%' view of industry DRAM bit shipments fits our 2027 (20.6% P50) but sits below our 2028 range (32.4% P50; P10 25.1%); only about 3% of our 2028 draws are that low.
 - 2028 at the makers' pace [E]: the standard DRAM surplus falls from +11.9% to +2.1% (+0.2% to +4.0%), at the line between tight and loose (loose); the price that clears falls about 3% on the 2027 average, not 19% (base), near the makers' case (0.968 against 1.025).
 - Revenue and profit [E]: standard DRAM revenue in calendar 2028 is 9% above our base at that pace (range +5% to +10%) and operating profit 12% above (+7% to +13%): fewer bits, much higher price.
 - Spot [E]: server module spot fell 38% but is still 1.63x our 4Q26 contract price per GB; it meets our 2027 contract price near $896 a module, 34% below 7 December.
+- NAND near term [E]: Micron's NAND risk flags, high NAND stock at Chinese consumer customers, a 20% fall in TLC wafer spot and Japan SSD price cuts of up to 60% fit our 2027 NAND surplus (+3.8% at P50; a surplus in 81% of runs; contract prices fall from 1Q27).
+- NAND bit growth [E]: Micron's shape (2027 slower than 2028; read as 21.5% and 23.5%) is the reverse of ours (bits sold +25% in 2027, +19% in 2028). At Micron's pace 2027 is looser (+4.9%) and 2028 near balance (+2.0%, not +4.3%).
+- NAND price [E]: our 2028 NAND path (2028 average 0.77 of 2027) is a set pace, not tied to our NAND balance: it implies a price elasticity of 0.15, against 0.3-0.5 in the DRAM rule. At the rule the 2028 average is 0.91 of 2027 at our own surplus (0.88-0.93) and 0.96 at Micron's pace; NAND revenue in calendar 2028 is then 18% or 29% above our base.
 
-Checks: 3 of 3 pass.
+Checks: 6 of 6 pass.

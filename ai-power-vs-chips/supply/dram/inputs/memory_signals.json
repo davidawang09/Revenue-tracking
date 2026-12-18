@@ -53,6 +53,19 @@
     {"id": "ast_glass", "what": "AST (Broadcom and TOPPAN's Singapore substrate venture): a glass-substrate pilot line of about 15,000 sheets a month targeted for 2027; Phase 2 (larger, higher-layer FC-BGA, thick and glass cores) from TOPPAN's fiscal 2028 (April 2028-March 2029); Phase 1 standard FC-BGA started in December 2026", "effect": "none on the 2026-2028 substrate ceiling (WS4); Phase 2 adds advanced substrates from 2028-2029", "label": "F", "src": ["toms_ast_glass"]},
     {"id": "nvidia_rental", "what": "Nvidia (Bloomberg, via Tom's Hardware): multiyear offers to regional cloud partners outside the US to keep ownership of Vera Rubin servers and take about the first $5 per GPU-hour (the partner keeps $5-8; above $8 they split); may extend to some US sites; terms may change", "effect": "chips, power and the gap do not change; where it applies, Nvidia's revenue per GPU moves from a sale to a rent stream, and Nvidia keeps rent that now goes to the cloud layer", "label": "F", "src": ["toms_nvidia_rental"]}
   ],
+  "nand": {
+    "_about": "WP49 (2026-12-18): NAND signals of 17-18 December against our NAND path (WS24). F unless marked.",
+    "micron_industry_bit_shipment_growth_text": "low-to-mid-20% range a year, with a slower pace in 2027 than in 2028; Micron's own NAND bit shipments grow below the industry rate in 2027",
+    "read_2027": [0.20, 0.215, 0.23],
+    "read_2028": [0.22, 0.235, 0.25],
+    "read_basis": "E: 'low-to-mid-20% range' read as 20-25%; 'slower in 2027 than in 2028' puts 2027 in the lower part (20-23%, P50 21.5%) and 2028 in the upper part (22-25%, P50 23.5%). Shipments are read as the bits buyers take (wanted bits), because the market is not short in 2027-2028 in our path.",
+    "micron_fq1_nand": {"revenue_b": 16.6, "price_qoq_text": "gains in the low-20% range", "bits_qoq_text": "a slight decline, due to supply constraints"},
+    "near_term": "Micron: export licensing, data-center rules and financing, and consumer weakness weigh more heavily on near-term NAND demand, while DRAM supply stays very tight; inventories are elevated in some consumer segments, particularly NAND among Chinese customers",
+    "japan_ssd": {"date": "2026-12-16", "what": "Buffalo cut the prices of 30 external SSD models sold only in Japan by up to 60% (MSRP models by 0.9-58.4%, open-price models by 7.0-60.1%) after a 20% drop in TLC 512Gb wafer spot prices", "context": "most consumer SSDs rose by more than 200% from mid-2025; the spot fall comes mainly from weak consumer demand and channel stock sold for cash; TrendForce: Chinese enterprise SSD demand slows while the US and other markets expect more in 2027", "label": "F", "src": ["toms_ssd_japan"]},
+    "already_in_model": "dram_inputs.json prices.nand_basis: TrendForce, NAND contract +8-13% in 4Q26, -0-5% in 1Q27, every category falls from 2Q27; spot prices already fell more than 20%",
+    "label": "F",
+    "src": ["tf_micron_dec18", "toms_ssd_japan"]
+  },
   "sources": {
     "toms_rdimm": "https://www.tomshardware.com/pc-components/ddr5/finished-32gb-ddr5-rdimm-spot-prices-fall-roughly-38-percent-signaling-possible-downstream-relief-while-contract-pricing-remains-stubbornly-high",
     "toms_china_lta": "https://www.tomshardware.com/pc-components/dram/chinese-ai-hyperscalers-seek-to-reduce-memory-purchases-under-long-term-commitments-3d-nand-and-dram-demand-sinks-due-to-tight-us-chip-export-restrictions",
@@ -60,6 +73,7 @@
     "toms_micron_ny": "https://www.tomshardware.com/tech-industry/semiconductors/micron-announces-usd25-billion-hbm-packaging-facility-in-new-york-state-site-expected-to-begin-production-in-2031-create-18-000-jobs",
     "toms_samsung_taylor": "https://www.tomshardware.com/tech-industry/semiconductors/samsung-expands-taylor-texas-site-to-five-fabs-in-up-to-usd133-billion-plan-adds-2nm-and-below-logic-hbm-base-dies-and-packaging-support",
     "toms_ast_glass": "https://www.tomshardware.com/tech-industry/manufacturing/broadcom-is-reportedly-adding-a-glass-substrate-pilot-line-to-its-ai-chip-supply-chain-toppan-joint-venture-plans-a-15-000-sheet-a-month-line-in-singapore-for-2027",
+    "toms_ssd_japan": "https://www.tomshardware.com/pc-components/ssds/consumer-ssd-prices-finally-start-falling-in-asia-japanese-brand-buffalo-slashes-external-drive-prices-by-up-to-60-percent-as-nand-pricing-falls-globally",
     "toms_nvidia_rental": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
   }
 }

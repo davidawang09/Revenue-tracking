@@ -4754,6 +4754,108 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### NAND signals against our path (WP49; 2026-12-18)
+
+Result [I]: near-term NAND is weak, as in our base, but our 2028 NAND price
+looks too low. Micron sees more pressure on near-term NAND demand and high
+NAND stock at Chinese consumer customers; TLC 512Gb wafer spot fell 20%, and
+Buffalo cut the prices of 30 Japan-only external SSD models by up to 60%.
+That fits our 2027 NAND surplus (+3.8% at P50; a surplus in 81% of runs).
+For 2028, Micron sees industry NAND bit shipments grow faster than in 2027.
+At that pace 2028 is near balance (+2.0%, not +4.3%). Our 2028 NAND price
+path is a set TrendForce pace (2028 average 0.77 of 2027) and is not tied to
+our NAND balance: it implies a price elasticity of only 0.15. At the WS24
+rule (0.3-0.5) the 2028 average is 0.91 of 2027 at our own surplus and 0.96
+at Micron's pace, and calendar 2028 NAND revenue is 18% or 29% above our
+base [E]. We flag this as upside risk to the 2028 NAND numbers. No model
+input, grade or base number changes.
+
+Facts [F] (pages opened in full on 18 December 2026; the inputs are in the
+`nand` block of `supply/dram/inputs/memory_signals.json`):
+- Micron (fiscal Q1 2027 call, 17 December, via TrendForce): industry NAND
+  bit shipments grow in the low-to-mid-20% range a year, slower in 2027
+  than in 2028; Micron's own NAND bit shipments grow below the industry in
+  2027; fiscal Q1 NAND revenue was $16.6B, with prices up in the low-20%
+  range on the quarter and bits down slightly (supply constraints); export
+  licensing, data-center rules and financing, and consumer weakness weigh
+  more on near-term NAND demand; NAND stock is high at Chinese consumer
+  customers.
+- Tom's Hardware (16 December): after a 20% drop in TLC 512Gb wafer spot
+  prices, Buffalo cut the prices of 30 external SSD models sold only in
+  Japan by up to 60% (MSRP models by 0.9-58.4%, open-price models by
+  7.0-60.1%); most consumer SSDs rose by more than 200% from mid-2025; the
+  spot fall comes mainly from weak consumer demand and channel stock sold
+  for cash. A TrendForce report in the same article: Chinese enterprise SSD
+  demand slows, while the US and other markets expect more in 2027.
+- Already in the model (`supply/dram/inputs/dram_inputs.json`,
+  prices.nand_basis): TrendForce NAND contract prices +8-13% in 4Q26,
+  -0-5% in 1Q27, and every category falls from 2Q27.
+
+Method [E] (`supply/dram/signals_check.py`, section 4; it reads
+`supply/dram/out/dram_balance.json` and `supply/dram/inputs/dram_inputs.json`):
+- "Low-to-mid-20% range, slower in 2027 than in 2028" is read as 20/21.5/23%
+  in 2027 and 22/23.5/25% in 2028, as the bits that buyers take.
+- The surplus at Micron's pace is our NAND supply index over Micron's
+  shipment index, less 1.
+- The base 2028 price path: the exit fall (4Q28 against the 2027 average) is
+  28.0%, and the 2028 average fall is 0.82 of it. Our 2028 surplus (+4.3%)
+  over the exit fall gives the implied elasticity (0.15).
+- The WS24 rule (a short-run price elasticity of demand of 0.3-0.5) with the
+  same shape gives the 2028 average price at our surplus and at Micron's pace.
+- Calendar 2028 NAND revenue against the base: price times bits sold.
+
+| Test | Ours [E] | At Micron's pace [E] |
+|---|---|---|
+| Bit growth 2027 (bits sold) | 25% (20-29%) | 21.5% (20-23%) |
+| Bit growth 2028 (bits sold, P50) | 19% | 23.5% (22-25%) |
+| NAND surplus 2027 | +3.8% (surplus in 81% of runs) | +4.9% (+3.7% to +6.2%) |
+| NAND surplus 2028 | +4.3% | +2.0% (-0.5% to +4.5%) |
+| 2028 average NAND price / 2027 average | 0.77 (our set pace; implied elasticity 0.15) | 0.96 at the WS24 rule (0.91 at our own surplus; 0.88-0.93) |
+| NAND revenue, calendar 2028, against the base | 1.00 | 1.29 (1.18 at our own surplus) |
+
+Our read [I]:
+- 2027: weak, as in our base. Contract prices turn down from 1Q27, and the
+  spot and retail cuts show where they go.
+- 2028: Micron's shape (2027 slower than 2028) is the reverse of ours (bits
+  sold +25% in 2027, +19% in 2028). If the makers hold 2027 output down,
+  2028 is near balance and the 2028 price falls less than our path has it.
+  The NAND part of the 2028 rent pool is then larger than our base.
+
+Bear case for this read [I]: (1) the 2019 and 2023 NAND downturns overshot
+as makers sold stock at any price, so the fall can be larger than any
+elasticity rule gives; (2) Micron's figure is shipments, not output, and
+makers can build stock; (3) our 2028 price path follows TrendForce's
+direction, and TrendForce sees every NAND category fall from 2Q27.
+
+Conviction: unchanged; low on the 2028 NAND price (high for 2026; low for
+the direction in 2027; medium-low for 2028; low for 2029-2030).
+
+Changes:
+- `supply/dram/inputs/memory_signals.json`: new `nand` block and the
+  `toms_ssd_japan` source (8 sources).
+- `supply/dram/signals_check.py`: new NAND section (section 4); outputs
+  `supply/dram/out/signals_check.json` and `.md` (checks: 6 of 6 pass; the
+  DRAM outputs do not change).
+- `catalog/registry.json`: memory_street_check (record, source, feeds).
+  Catalog: 46 assets in 254 files, problems 0. Rent and audit unchanged.
+- `docgen/gen_summary_report.py` and the report with its PDF: one NAND
+  bullet in "What the market prices for memory makers" (console errors 0).
+- Doc: main tab (rev 1057: fifty-fourth change log and a NAND bullet in the
+  memory-makers section; `docgen/check_call_table.py`: bad 0), supply tab
+  (rev 778: a NAND paragraph, table and read, the Japan SSD source and one
+  signpost), database tab (rev 180: the memory row and the update of
+  2026-12-18).
+
+How to run: as WP48 (`python3 -I supply/dram/signals_check.py
+supply/dram/inputs/memory_signals.json supply/dram/out`, a few seconds),
+then the catalog chain. No gap-model run.
+
+Sources:
+[TrendForce: Micron flags near-term NAND risks, high consumer inventories in China; lands first custom HBM5 program (18 December 2026)](https://www.trendforce.com/news/2026/12/18/news-micron-flags-near-term-nand-risks-and-elevated-consumer-inventories-in-china-lands-first-custom-hbm5-program/) [F];
+[Tom's Hardware: Consumer SSD prices finally start falling in Asia; Buffalo slashes external drive prices by up to 60% (16 December 2026)](https://www.tomshardware.com/pc-components/ssds/consumer-ssd-prices-finally-start-falling-in-asia-japanese-brand-buffalo-slashes-external-drive-prices-by-up-to-60-percent-as-nand-pricing-falls-globally) [F].
+The plain downloads are kept in `data/trendforce_20261218_s5/` and
+`data/toms_20261218_s5/` (not in git).
+
 ### Memory signals of 17-18 December against our path (WP48; 2026-12-18)
 
 Result [I]: two new memory signals pull 2028 in opposite directions, and our
@@ -7286,7 +7388,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
 | `supply/dram/inputs/dram_2030_inputs.json` | WS25 (hand-kept, 2026-12-18): fab adds by maker for 2029-2030 with dates and the basis of each, deferral, HBM gigabytes per kW, HBM plan and take-up, bits per wafer, standard DRAM demand by segment, elasticity and maker discipline, NAND, the makers' and bear cases, outside views and past downturns; 31 web sources and two model files |
 | `supply/dram/street_check.py`, `supply/dram/inputs/memory_street.json` | WP24 and WS25: Micron EPS by fiscal quarter and year to fiscal 2030, SK hynix and Samsung memory operating profit, what Micron's share price implies, value per share with and without rent after fiscal 2030; against the Street (26 sources, hand-kept). Output `supply/dram/out/street_check.json` and `.md` |
-| `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
+| `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |

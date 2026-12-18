@@ -167,6 +167,113 @@
   "fq1_dram_price_qoq": 0.1,
   "model_4q26_contract_qoq_p50": 0.125
  },
+ "nand": {
+  "ours": {
+   "bit_supply_growth_2027": [
+    1.25,
+    1.275,
+    1.3
+   ],
+   "bit_demand_growth_2027": [
+    1.14,
+    1.19,
+    1.24
+   ],
+   "undersupply_2026": [
+    0.0,
+    0.03,
+    0.06
+   ],
+   "bit_supply_growth_2028": [
+    1.15,
+    1.2,
+    1.27
+   ],
+   "bit_demand_growth_2028": [
+    1.14,
+    1.2,
+    1.26
+   ],
+   "bits_sold_growth_2027": [
+    0.2,
+    0.25,
+    0.29
+   ],
+   "bits_sold_growth_2028_p50": 0.192,
+   "ratio_2027_p50": 1.038,
+   "p_surplus_2027": 0.812,
+   "ratio_2028_p50": 1.043,
+   "price_avg_2027_vs_3q26": 0.97,
+   "price_avg_2028_over_avg_2027": [
+    0.646,
+    0.77,
+    0.909
+   ]
+  },
+  "at_micron_pace": [
+   {
+    "micron_2027": 0.2,
+    "micron_2028": 0.22,
+    "surplus_2027": 0.0625,
+    "surplus_2028": 0.0451
+   },
+   {
+    "micron_2027": 0.215,
+    "micron_2028": 0.235,
+    "surplus_2027": 0.0494,
+    "surplus_2028": 0.0196
+   },
+   {
+    "micron_2027": 0.23,
+    "micron_2028": 0.25,
+    "surplus_2027": 0.0366,
+    "surplus_2028": -0.0049
+   }
+  ],
+  "price_2028": {
+   "base_exit_fall": 0.28,
+   "shape_avg_over_exit_fall": 0.82,
+   "base_implied_elasticity": 0.153,
+   "dram_rule_elasticity": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "avg_2028_over_avg_2027_rule_at_our_surplus": [
+    0.882,
+    0.912,
+    0.929
+   ],
+   "avg_2028_over_avg_2027_rule_at_micron_pace": [
+    0.946,
+    0.96,
+    0.968
+   ]
+  },
+  "revenue_2028_nand_vs_base": {
+   "rule_at_our_surplus": 1.184,
+   "rule_at_micron_pace": 1.291
+  },
+  "signals": {
+   "micron_text": "low-to-mid-20% range a year, with a slower pace in 2027 than in 2028; Micron's own NAND bit shipments grow below the industry rate in 2027",
+   "near_term": "Micron: export licensing, data-center rules and financing, and consumer weakness weigh more heavily on near-term NAND demand, while DRAM supply stays very tight; inventories are elevated in some consumer segments, particularly NAND among Chinese customers",
+   "micron_fq1_nand": {
+    "revenue_b": 16.6,
+    "price_qoq_text": "gains in the low-20% range",
+    "bits_qoq_text": "a slight decline, due to supply constraints"
+   },
+   "japan_ssd": {
+    "date": "2026-12-16",
+    "what": "Buffalo cut the prices of 30 external SSD models sold only in Japan by up to 60% (MSRP models by 0.9-58.4%, open-price models by 7.0-60.1%) after a 20% drop in TLC 512Gb wafer spot prices",
+    "context": "most consumer SSDs rose by more than 200% from mid-2025; the spot fall comes mainly from weak consumer demand and channel stock sold for cash; TrendForce: Chinese enterprise SSD demand slows while the US and other markets expect more in 2027",
+    "label": "F",
+    "src": [
+     "toms_ssd_japan"
+    ]
+   },
+   "already_in_model": "dram_inputs.json prices.nand_basis: TrendForce, NAND contract +8-13% in 4Q26, -0-5% in 1Q27, every category falls from 2Q27; spot prices already fell more than 20%"
+  }
+ },
  "china_lta": {
   "who": [
    "Alibaba",
@@ -225,7 +332,10 @@
   "Bit growth [E]: Micron's 'low-20%' view of industry DRAM bit shipments fits our 2027 (20.6% P50) but sits below our 2028 range (32.4% P50; P10 25.1%); only about 3% of our 2028 draws are that low.",
   "2028 at the makers' pace [E]: the standard DRAM surplus falls from +11.9% to +2.1% (+0.2% to +4.0%), at the line between tight and loose (loose); the price that clears falls about 3% on the 2027 average, not 19% (base), near the makers' case (0.968 against 1.025).",
   "Revenue and profit [E]: standard DRAM revenue in calendar 2028 is 9% above our base at that pace (range +5% to +10%) and operating profit 12% above (+7% to +13%): fewer bits, much higher price.",
-  "Spot [E]: server module spot fell 38% but is still 1.63x our 4Q26 contract price per GB; it meets our 2027 contract price near $896 a module, 34% below 7 December."
+  "Spot [E]: server module spot fell 38% but is still 1.63x our 4Q26 contract price per GB; it meets our 2027 contract price near $896 a module, 34% below 7 December.",
+  "NAND near term [E]: Micron's NAND risk flags, high NAND stock at Chinese consumer customers, a 20% fall in TLC wafer spot and Japan SSD price cuts of up to 60% fit our 2027 NAND surplus (+3.8% at P50; a surplus in 81% of runs; contract prices fall from 1Q27).",
+  "NAND bit growth [E]: Micron's shape (2027 slower than 2028; read as 21.5% and 23.5%) is the reverse of ours (bits sold +25% in 2027, +19% in 2028). At Micron's pace 2027 is looser (+4.9%) and 2028 near balance (+2.0%, not +4.3%).",
+  "NAND price [E]: our 2028 NAND path (2028 average 0.77 of 2027) is a set pace, not tied to our NAND balance: it implies a price elasticity of 0.15, against 0.3-0.5 in the DRAM rule. At the rule the 2028 average is 0.91 of 2027 at our own surplus (0.88-0.93) and 0.96 at Micron's pace; NAND revenue in calendar 2028 is then 18% or 29% above our base."
  ],
  "checks": [
   [
@@ -250,6 +360,27 @@
    [
     0.4,
     0.8
+   ]
+  ],
+  [
+   "NAND: P50 inputs give the model's 2027 NAND ratio (within 0.01)",
+   true,
+   1.0393,
+   1.038
+  ],
+  [
+   "NAND: P50 inputs give the model's 2028 NAND supply index (within 0.01)",
+   true,
+   1.53,
+   1.53
+  ],
+  [
+   "NAND: shape (average fall / exit fall) between 0.4 and 1.0",
+   true,
+   0.82,
+   [
+    0.4,
+    1.0
    ]
   ]
  ],
