@@ -3304,6 +3304,19 @@ bottlenecks, government data, credit, signposts, CIO key, method), then the
 change log. No number changed; a markdown export before and after shows the
 moved text unchanged. New dated sections go at the top of the log.
 
+### The main tab, easier to read (WORKPLAN row 42; 2026-12-18)
+
+The Decision page now opens with a table, "The call in numbers": for each
+year of 2026-2030, the chips that can fill US sites, the power switched on, the
+usable power, the gap, and the chance that chips are the limit on three bases
+(the base model; the model's own weights; outside views weighted in); for
+2027-2028, the power at on-time base rates and the break-evens. Each cell comes
+from `model/results/gap_results_v4.json`, `recon/out/recon.json` or
+`sites/out/arrival_base_rates.json`; `docgen/check_call_table.py` checks the
+table against those files. The Bottom line's longest paragraph (993
+words) is now a lead and nine topic bullets, and the two long signpost bullets
+are grouped by theme. No number changed.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
