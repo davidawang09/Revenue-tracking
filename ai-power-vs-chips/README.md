@@ -4754,6 +4754,145 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### DOE's backup-generator orders in PJM and the standby fleet (WP43; 2026-12-18)
+
+Result [I]: DOE already uses data-center backup sets as an emergency resource
+in PJM. It gave PJM five Federal Power Act 202(c) orders in 2026, in force on
+29 days, in winter, spring, summer and autumn. If PJM's new firm tool makes new
+PJM load bring one-to-one backup, US generator sets go from loose to short in
+54% of 2028 runs (22% in the base; US supply / need P50 0.97, was 1.29). The
+set makers' 2028 data-center rent rises from $1.5B to $2.3B [E]. The call does
+not move: AI grid power that waits for sets is 0.9 GW at the 2028 P50 (mean
+4.3 GW, was 1.6 GW), against 11.9 GW of 2028 room. No model input, grade,
+base number or other case changes.
+
+Facts [F] (pages and PDFs read; plain downloads in `data/wp43_check/`, not in
+git):
+- DOE letter of 22 January 2026 to reliability coordinators and balancing
+  authorities: DOE will issue 202(c) orders so that "the tens of gigawatts of
+  available backup generation, which would otherwise stand idle" can run as a
+  last resort before an EEA 3. Military sites and hospitals are not run early.
+- PJM notice of 29 January 2026 and the Manual 13 addendum of 27 January:
+  sets are called only after the EEA 1 and EEA 2 steps and all demand response
+  are used. New steps 7.1 (warning) and 7.2 (action) come before the Manual
+  Load Dump Warning (EEA 3). Transmission owners and retail utilities contact
+  the sites.
+- The five orders to PJM: 202-26-06 (26 January; 06A to 2 February; rehearing
+  order 06B of 4 February; Winter Storm Fern); 202-26-23 (18-20 May; DOE said
+  "more than 35 GW of unused backup generation remains available
+  nationwide", and Florida had three such orders in February); 202-26-33
+  (from 11:59 PM on 30 June to 3 July; 33A to 7 July); 202-26-35 (from
+  11:59 PM on 14 July to 21 July); 202-26-50 (issued 12 October, in force
+  13-16 October).
+- Order 202-26-50: demand "at or around 111,500 MW (or higher)" on
+  13 October, PJM "within 900 MW of its reserve margin on October 14, 2026",
+  outages of 61,591 MW, worst in the BGE, PEPCO and Dominion zones, limits on
+  the Conastone-Peach Bottom 500 kV and Crete-St. Johns 345 kV lines. Hours run
+  under the order do not count toward rolling-average permit limits. The sets
+  are not a capacity resource; rate recovery is available.
+- Utility Dive, 19 May 2026: PJM expected reserves of less than 5,800 MW at
+  the 18 May peak, with more than 40 GW of plants out for planned
+  maintenance; Maryland and Virginia were most stressed.
+- No December 2026 backup order to PJM was found, and no source says how many
+  sets actually ran.
+
+Facts [F, secondary] (search text): Gibson Dunn (May 2026) reads the May
+order as a sign that DOE will let grid operators such as PJM rely on private
+data-center backup power as a reliability resource.
+
+Method [E on F] (`supply/standby/pjm_backup_check.py`, inputs
+`supply/standby/inputs/pjm_backup_inputs.json`, hand-kept):
+- The check runs the WP32 model's own code and draws (seed 2026121832, 40,000
+  draws) and asserts that its base equals `standby_balance.json` exactly.
+- PJM's share of US AI grid adds is the share of the sum of the chain's
+  regional P50s (`chain/out/chain.json`): 33% in 2027 and 30% in 2028.
+- A rule covers 50% of 2027's new PJM load and all of it from 2028 (PJM asked
+  for the tool on 16 December 2026; a FERC filing and state rules take
+  months). A rule is a floor, so cover = max(case cover, base cover) on the
+  PJM share of the grid adds, in each draw.
+- Three cases: PJM grid rules (the WP32 grid-rule cover, P50 0.63); PJM
+  one-to-one (the WP32 full-backup cover, P50 1.18); and PJM one-to-one with
+  batteries taking part of the added cover (triangular share 0 / 0.25 / 0.5,
+  seed 2026121843).
+
+| Case | P(US short) 2027 / 2028 | US supply / need P50, 2027 / 2028 | Added need P50, GW, 2027 / 2028 | AI grid power waiting for sets, 2028 (P50; P90; mean, GW) | Set makers' data-center rent, 2028, $B P50 (P10-P90) |
+|---|---|---|---|---|---|
+| Base (WP32) | 21% / 22% | 1.28 / 1.29 | - | 0.0; 6.6; 1.6 | 1.5 (1.0-2.0), loose |
+| PJM grid rules | 24% / 28% | 1.22 / 1.18 | 0.6 / 1.3 | 0.0; 8.0; 1.9 | 2.0 (1.5-2.7), tight |
+| PJM one-to-one, batteries take part | 33% / 45% | 1.13 / 1.04 | 1.7 / 3.8 | 0.0; 11.9; 3.5 | 2.0 (1.5-2.7), tight |
+| PJM one-to-one | 38% / 54% | 1.09 / 0.97 | 2.3 / 5.1 | 0.9; 13.4; 4.3 | 2.3 (1.7-3.1), binds |
+| US-wide grid rules (WP32) | 47% / 47% | 1.02 / 1.02 | - | 0.0; 11.5; 3.4 | 2.7 (2.0-3.7), binds |
+| US-wide one-to-one (WP32) | 96% / 95% | 0.63 / 0.63 | - | 11.4; 21.8; 11.9 | 2.7 (2.0-3.7), binds |
+
+In 2029 and 2030 the PJM one-to-one case gives P(US short) of 49% and 46%.
+DOE's 35 GW (all sectors, unused) and WP32's 55 GW (US data-center diesel
+installed in 2024) have different bases; neither feeds the model.
+
+Our read [I]:
+- PJM's backup sets are already a routine emergency resource, not a tail
+  case: five orders in one year, in every season. In October PJM came within
+  900 MW of its reserve margin in the same zones as its summer-2027 warning.
+- A firm curtail-or-backup rule moves rent to Caterpillar, Cummins,
+  Rolls-Royce mtu and Generac before it moves the GW: it takes US sets from
+  loose to balanced, but only one-to-one cover across all new PJM load makes
+  them bind at the 2028 P50.
+- Sets do not stop the chips: in the worst PJM case, 0.9 GW of AI grid power
+  waits at the 2028 P50, against 11.9 GW of 2028 room.
+
+Bear case for the makers [I]: (1) PJM settles on curtailment without backup
+(FERC rejected the IRAS proposal, so states decide), and the base holds.
+(2) Batteries carry the added cover (the orders count battery storage among
+backup resources); with half of it on batteries the 2028 rent stays at
+$2.0B. (3) DOE keeps running the sets by order, and no rule asks for new ones.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+Changes:
+- New: `supply/standby/pjm_backup_check.py`,
+  `supply/standby/inputs/pjm_backup_inputs.json` (hand-kept),
+  `supply/standby/out/pjm_backup_check.json` and `pjm_backup_check.md`.
+- `supply/rent/build_rent.py` and `supply/rent/inputs/rent_inputs.json` (exact
+  replace): the set-maker memo reads the three PJM cases from the check
+  (ratio and P(short) by year); the rent pool and every other output are the
+  same.
+- `supply/screen/inputs/screen_inputs.json` (exact replace): five `_sources`
+  entries (47 sources, was 42) and the PJM row (2027 verdict, rent column,
+  covered-by). The screen ran again: only the PJM row and the source list
+  changed. The shocks did not need a rerun.
+- `catalog/registry.json`: standby_gensets_balance (record, count, paths,
+  source, feeds, gap) and the screen's source text. Catalog: 46 assets in 239
+  files (was 235), problems 0. Audit unchanged.
+- `docgen/gen_summary_report.py`: a PJM bullet in the standby list and a
+  source note; the report and its PDF (console errors 0).
+- Doc: main tab (rev 1036: forty-eighth change log, a source bullet, the
+  PJM signpost row, the standby cell of the power-inputs table, the standby
+  bullet and the fourth-risk bullet; `docgen/check_call_table.py`: bad 0),
+  supply tab (rev 756: PJM screen row and a new section with the case table),
+  rent tab (rev 47: three memo rows and a paragraph), database tab (rev 159:
+  two rows, the standby gap and the update of 2026-12-18). Three bullets that
+  WP42 and WP43 had added to the fortieth update's change-log list on the main
+  tab were taken out again; their text stands in the forty-seventh and
+  forty-eighth change logs and in the fourth-risk bullet.
+
+How to run: `python3 -I supply/standby/pjm_backup_check.py
+supply/standby/inputs/pjm_backup_inputs.json supply/standby/out` (under a
+second; after the standby check and the chain); then the catalog chain
+(catalog, rent, catalog, audit), the screen, and the summary report with its
+PDF. No gap-model run.
+
+Sources:
+[DOE: Leveraging Backup Generation Facilities During Energy Emergencies (letter, 22 January 2026)](https://www.energy.gov/documents/leveraging-backup-generation-facilities-during-energy-emergencies) [F];
+[DOE: Order No. 202-26-06 to PJM](https://www.energy.gov/ceser/federal-power-act-section-202c-pjm-interconnection-pjm-order-no-202-26-06) [F];
+[PJM: Notice Regarding Behind the Meter Emergency Procedure (29 January 2026)](https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/postings/pjm-notice-re-behind-the-meter-emergency-procedure.pdf) [F];
+[DOE: Order No. 202-26-23 to PJM](https://www.energy.gov/ceser/federal-power-act-section-202c-pjm-interconnection-llc-pjm-order-no-202-26-23) [F];
+[DOE press release of 18 May 2026: backup generation for the Mid-Atlantic](https://www.energy.gov/articles/energy-secretary-issues-emergency-order-deploy-backup-generation-mid-atlantic-amid) [F];
+[Utility Dive: PJM gets emergency approval to curtail data centers, large loads during hot weather (19 May 2026)](https://www.utilitydive.com/news/pjm-doe-emergency-order-curtail-data-centers/820571/) [F];
+[DOE: Order No. 202-26-33 to PJM](https://www.energy.gov/ceser/federal-power-act-section-202c-pjm-interconnection-llc-pjm-order-no-202-26-33) [F];
+[DOE: Order No. 202-26-35 to PJM](https://www.energy.gov/ceser/federal-power-act-section-202c-pjm-interconnection-llc-pjm-order-no-202-26-35) [F];
+[DOE: Order No. 202-26-50 (PDF)](https://www.energy.gov/documents/doe-order-no-202-26-50) [F];
+[Gibson Dunn: DOE's emergency order signals a new role for data centers' backup power (May 2026)](https://www.gibsondunn.com/doe-emergency-order-signals-new-role-for-data-centers-backup-power/) [F, secondary].
+
 ### PJM's warning for summer 2027 and a Northern Virginia hold (WP42; 2026-12-18)
 
 Result [I]: PJM's operations chief warned on 16 December 2026 that controlled
@@ -6375,11 +6514,14 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/standby/build_standby.py` | Standby generators for US data centers, 2026-2030 (WP32): need (AI grid halls, AI on-site halls, other data centers, replacement) at today's designs, under grid rules and at one-to-one cover, against US supply by maker; P(short), the break-even cover and the AI grid power that waits for sets (40,000 draws). Reads the gap model and feeds nothing back |
 | `supply/standby/inputs/standby_inputs.json` | Hand-kept inputs of the standby check (2026-12-18): 13 sources; price per GW; seven makers with 2026 data-center revenue, growth and US share; cover by hall type and the two rule cases; US replacement need; the non-US loads (non-AI and China AI) for the world check |
 | `supply/standby/out/standby_balance.json`, `supply/standby/out/standby_table.md` | Output of the standby check: need, supply, ratio and P(short) by year and case, supply by maker, the break-even cover and the 2026-2030 totals; feeds the binding map's standby row |
+| `supply/standby/pjm_backup_check.py` | A PJM backup rule on the standby balance (WP43): runs the WP32 model's own code and draws (the base must equal `standby_balance.json`), takes PJM's share of US AI grid adds from the chain's regional P50s and applies three cover cases (PJM grid rules, PJM one-to-one, one-to-one with batteries taking part) as floors on that share; feeds the rent model's set-maker memo |
+| `supply/standby/inputs/pjm_backup_inputs.json` | Hand-kept inputs of the PJM backup check (2026-12-18): DOE's five 202(c) backup-generator orders to PJM in 2026 (dates), the share of each year a rule is in force, the three cases, DOE's 35 GW of unused US backup generation, and 9 sources |
+| `supply/standby/out/pjm_backup_check.json`, `supply/standby/out/pjm_backup_check.md` | Output of the PJM backup check: by case and year the added need, US supply / need, P(US short), sets short and AI grid power waiting for sets, with the base and the WP32 US-wide cases; the order table |
 | `supply/gas/build_gas.py` | Gas for AI power, 2026-2030 (WP32): Bcf/d for on-site plants (by technology, from the turbines and bridge outputs) and for the gas share of grid energy, against EIA's December 2026 STEO, the outside 2030 views and six supply regions; the Jupiter slip test (40,000 draws). Reads the gap model, the turbines balance and the bridge balance and feeds nothing back |
 | `supply/gas/inputs/gas_inputs.json` | Hand-kept inputs of the gas check (2026-12-18): EIA STEO numbers, heat rates and load factors by technology, the gas share of marginal grid energy, outside 2030 views, the six regions with their pipeline status and the map of turbines projects to regions |
 | `supply/gas/out/gas_balance.json`, `supply/gas/out/gas_table.md` | Output of the gas check: Bcf/d by year (on-site, grid, total), the checks against EIA (share of dry-output growth, sales growth, power burn), the outside views, the regions and the Jupiter test; feeds the binding map's gas row |
 | `supply/screen/build_screen.py` | Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and eight screen rows (the seventh, NERC's large-load rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's large-load orders, in WP35). Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds) |
-| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 42 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases) |
+| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 47 sources (five on DOE's backup-generator orders to PJM added in WP43); SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases) |
 | `supply/screen/build_shocks.py` | Shock ladder (WP34): each named power shock (the Jupiter slip, generator cover at half of load and in full, SemiAnalysis's and Rystad's moratorium counts; a PJM state hold from WP35; a Northern Virginia hold from WP42) and four combinations cut from the grid line of the gap model's draws in the 20 worlds, with the install-lag credit; adds the two stored Texas cases of WP12. Reads `screen.json`, the standby and gas balances, the gap model and the reconciliation; the base run must give the stored chances; feeds nothing back (about 3 minutes) |
 | `supply/screen/out/shocks.json`, `supply/screen/out/shocks_table.md` | Output of the shock ladder: the cut units, cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the Texas cases, the summary of which shocks flip each year and the NERC screen row |
 | `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md` | Output of the screen: cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the China calendar and the screen table |
@@ -6490,7 +6632,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/us_share/inputs/bis_check_inputs.json` | Hand-kept inputs of the BIS check: the region's share of H1 2026 chip power (Epoch), the non-US-parent and redirect shares (E), the cases, the rule facts and the sources |
 | `supply/us_share/out/bis_check.json` | Output of the BIS check (base reproduced, US share, US chips, gap, P(chips bind) and idle power by case and year, with deltas; ex_us_surge for scale; verdict and caveats); `bis_check.md` holds its table |
 | `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance) |
-| `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers) |
+| `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers; from WP43, three PJM backup-rule cases in their forward rent) |
 | `supply/rent/out/rent_balance.json` | Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks` |
 | `supply/dram/build_dram.py` | Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model |
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
@@ -6649,6 +6791,9 @@ python3 -I supply/trackers/build_trackers.py supply/trackers/inputs/trackers_inp
 # turbines balance and the bridge balance, and the binding map reads their outputs: run them after those and before the
 # binding map. Neither changes a model output
 python3 -I supply/standby/build_standby.py
+# A PJM backup rule on the standby balance (WP43; under a second): reads the standby model and draws and the chain's
+# regional grid adds; the rent model's set-maker memo reads its output, so run it before the rent script
+python3 -I supply/standby/pjm_backup_check.py supply/standby/inputs/pjm_backup_inputs.json supply/standby/out
 python3 -I supply/gas/build_gas.py
 # Binding map (workstream 0): reads the chip model, the gap model and the WS1-WS9 and WP32 outputs; run after them
 python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out

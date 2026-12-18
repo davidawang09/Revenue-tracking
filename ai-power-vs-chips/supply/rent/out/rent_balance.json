@@ -5952,6 +5952,114 @@
        3.73
       ]
      }
+    },
+    "pjm_grid_rules": {
+     "2027": {
+      "ratio_us_p50": 1.22,
+      "p_short_us": 0.241,
+      "state": "tight",
+      "rent_per_unit_index_p50": 1.0,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.34,
+       1.74,
+       2.18
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 1.18,
+      "p_short_us": 0.278,
+      "state": "tight",
+      "rent_per_unit_index_p50": 1.0,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.45,
+       2.01,
+       2.65
+      ]
+     }
+    },
+    "pjm_one_to_one": {
+     "2027": {
+      "ratio_us_p50": 1.09,
+      "p_short_us": 0.379,
+      "state": "tight",
+      "rent_per_unit_index_p50": 1.0,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.34,
+       1.74,
+       2.18
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 0.97,
+      "p_short_us": 0.54,
+      "state": "binds",
+      "rent_per_unit_index_p50": 1.15,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.7,
+       2.34,
+       3.14
+      ]
+     }
+    },
+    "pjm_one_to_one_with_batteries": {
+     "2027": {
+      "ratio_us_p50": 1.13,
+      "p_short_us": 0.331,
+      "state": "tight",
+      "rent_per_unit_index_p50": 1.0,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.34,
+       1.74,
+       2.18
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 1.04,
+      "p_short_us": 0.449,
+      "state": "tight",
+      "rent_per_unit_index_p50": 1.0,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.45,
+       2.01,
+       2.65
+      ]
+     }
     }
    },
    "check_supply_vs_need_2026_2028_gw": {

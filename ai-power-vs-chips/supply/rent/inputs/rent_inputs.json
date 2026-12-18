@@ -1662,12 +1662,15 @@
     }
    ],
    "forward": {
-    "_note": "Data-center part only, 2027 and 2028. Volume: each maker's unit growth (P50 path from supply/standby/inputs/standby_inputs.json). Rent per unit: the rent model's forward rule, with the state set each year by the US standby ratio (supply / need, P50, supply/standby/out/standby_balance.json) on the bottleneck ledger's own thresholds: binds at 1.02 or below, tight below 1.25, loose above. One cover case per row: base, grid_rules (cover at least half), full_backup (one-to-one).",
+    "_note": "Data-center part only, 2027 and 2028. Volume: each maker's unit growth (P50 path from supply/standby/inputs/standby_inputs.json). Rent per unit: the rent model's forward rule, with the state set each year by the US standby ratio (supply / need, P50, supply/standby/out/standby_balance.json) on the bottleneck ledger's own thresholds: binds at 1.02 or below, tight below 1.25, loose above. One cover case per row: base, grid_rules (cover at least half), full_backup (one-to-one). WP43 (2026-12-18) adds pjm_grid_rules, pjm_one_to_one and pjm_one_to_one_with_batteries: the higher cover applies only to new PJM AI grid-connected load (half of 2027, all of 2028), with the ratio from supply/standby/out/pjm_backup_check.json.",
     "class": "differentiated",
     "cases": [
      "base",
      "grid_rules",
-     "full_backup"
+     "full_backup",
+     "pjm_grid_rules",
+     "pjm_one_to_one",
+     "pjm_one_to_one_with_batteries"
     ]
    },
    "not_measured": "Rehlko (private), the Chinese makers (Weichai/Baudouin, Yuchai), Mitsubishi Heavy, Doosan, HiMoinsa and rental fleets; makers of engines inside other makers' sets (Liebherr, MTU for others)."

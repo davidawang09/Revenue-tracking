@@ -314,6 +314,10 @@ sg = M.get("standby_gensets")
 if sg:
     SBI = json.load(open(os.path.join(ROOT, "supply", "standby", "inputs", "standby_inputs.json")))
     SBB = json.load(open(os.path.join(ROOT, "supply", "standby", "out", "standby_balance.json")))
+    # WP43: cases named pjm_* come from the PJM backup-rule check, which runs on WP32's own draws
+    PJMB = None
+    if any(c.startswith("pjm_") for c in sg["forward"]["cases"]):
+        PJMB = json.load(open(os.path.join(ROOT, "supply", "standby", "out", "pjm_backup_check.json")))
     grow = {m["maker"]: m["growth"] for m in SBI["makers"]}
     rs = np.random.default_rng([SEED, zlib.crc32(b"memo:standby_gensets")])
     sg_tot, sg_dc, sg_dc_by, sg_parts = np.zeros(N), np.zeros(N), {}, []
@@ -337,13 +341,17 @@ if sg:
     for case in sg["forward"]["cases"]:
         idx, row = np.ones(N), {}
         for y in (2027, 2028):
-            by = SBB["by_year"][str(y)]
-            ratio = by["ratio_us"][case][1]
+            if case.startswith("pjm_"):
+                by = PJMB["cases"][case]["by_year"][str(y)]
+                ratio, p_short = by["ratio_us"][1], by["p_short_us"]
+            else:
+                by = SBB["by_year"][str(y)]
+                ratio, p_short = by["ratio_us"][case][1], by["p_short_us"][case]
             st = sb_state(ratio)
             idx = idx * factor(zf, st, sg["forward"]["class"])
             vol = {m: float(np.prod([grow[m][str(yy)][1] for yy in range(2027, y + 1)])) for m in sg_dc_by}
             v = sum(sg_dc_by[m] * vol[m] for m in sg_dc_by) * idx
-            row[str(y)] = {"ratio_us_p50": ratio, "p_short_us": by["p_short_us"][case], "state": st,
+            row[str(y)] = {"ratio_us_p50": ratio, "p_short_us": p_short, "state": st,
                            "rent_per_unit_index_p50": round(float(np.median(idx)), 2),
                            "unit_growth_p50_by_maker": {m: round(vol[m], 2) for m in vol},
                            "data_center_rent_b": q(v, 2)}
@@ -351,7 +359,7 @@ if sg:
     # cross-check: the makers' output against need, 2026-2028 summed (P50s added; global, all makers)
     sup3 = sum(SBB["by_year"][str(y)]["supply_global_gw"][1] for y in (2026, 2027, 2028))
     need3 = {c: sum(SBB["by_year"][str(y)]["need_outside_us_gw"][1] + SBB["by_year"][str(y)]["need_us_gw"][c][1] for y in (2026, 2027, 2028))
-             for c in sg["forward"]["cases"]}
+             for c in sg["forward"]["cases"] if not c.startswith("pjm_")}
     memo["standby_gensets"] = {
         "who": sg["who"], "label": sg["label"],
         "rent_now_b": q(sg_tot, 2), "data_center_part_b": q(sg_dc, 2),
