@@ -51,10 +51,11 @@ def expand(paths):
 def count(spec):
     rel, key = spec.split("::")
     full = os.path.join(ROOT, rel)
-    if key == "rows":
+    # "rows" and "lines" count a CSV or text file; in a JSON file they are ordinary keys.
+    if key == "rows" and not rel.endswith(".json"):
         with open(full, newline="", encoding="utf-8") as fh:
             return sum(1 for _ in csv.reader(fh)) - 1
-    if key == "lines":
+    if key == "lines" and not rel.endswith(".json"):
         with open(full, encoding="utf-8") as fh:
             return sum(1 for line in fh if line.strip()) - 1
     d = load(rel)

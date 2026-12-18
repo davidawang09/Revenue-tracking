@@ -1661,7 +1661,7 @@
    "evidence": "Opened in full: 14 TrendForce pages (26 Feb to 27 Nov 2026). Maker results through press",
    "cross_check": "2027 shortfall: 2.5% here, Gartner 3.6%, Goldman 5.1%, SemiAnalysis low-to-mid teens. 2028: surplus here and in TrendForce's base case; the makers say tight through 2028-2030. Implied 2027 DRAM revenue $1,171B against TrendForce's $1,150B",
    "gap": "Wafer capacity by maker is from press, not filings. The 2028 pace of price declines is an estimate (TrendForce gives the direction).",
-   "fix": "Contract prices each quarter (TrendForce); maker capex guides in late January 2027; Micron on about 17 December 2026",
+   "fix": "Contract prices each quarter (TrendForce); maker capex guides in late January 2027; Micron’s next results (about late March 2027)",
    "assets": [
     "ws24_dram"
    ],

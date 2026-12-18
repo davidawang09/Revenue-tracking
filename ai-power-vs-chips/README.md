@@ -2158,14 +2158,14 @@ Pool P50, $B: 2027 / 2028 / 2030 (2028 by side: chips | power):
 | Money caps chips, power arrives | 1,186 / 1,190 / 912 | 1,113 \| 76 |
 | Money is ample, power arrives | 1,237 / 1,660 / 2,225 | 1,583 \| 76 |
 | Money caps chips, power is slow | 1,125 / 956 / 703 | 894 \| 62 |
-| Money is ample, power is slow | 1,192 / 1,211 / 922 | 1,149 \| 62 |
+| Money is ample, power is slow | 1,192 / 1,211 / 921.5 | 1,149 \| 62 |
 | Reconciled (each draw takes one world) | 1,191 / 1,247 / 1,039 | |
 | Base | 1,189 / 1,190 / 914 | |
 
 - Memory sets the swing: $449B in 2030 where money caps chips and power is
   slow, $1,693B where money is ample and power arrives.
 - Rent that holds in all four worlds (2028 P50 range, $B): Nvidia 129-193,
-  TSMC 36-54, custom chips 44-77, turbines 8.8 (order books are locked),
+  TSMC 35.5-54, custom chips 44-76.5, turbines 8.8 (order books are locked),
   generation owners 12.8 (capacity-market rule), transformers 5.9-6.4.
 - Where power is slow, rent moves to transformers (2030: $9.4B against $6.2B)
   and electricians and contractors (2030: $17.5B against $12.4B). Shells earn
@@ -2187,6 +2187,115 @@ Run order: the gap model, the credit script, the chain script, the catalog,
 the rent script (it reads the credit views), the catalog again, then the
 reconciliation and the summary report. `recon/build_recon.py` gives the same
 output as before (checked).
+
+## Refinements of 2026-12-18: money against the chip makers, on-site evidence, power per chip and the decision page
+
+The user asked: "Use up all my model usage in refining and making this
+better". This pass worked on the weakest points that the test against outside
+reports found (the two sections above), in six work packages (WP1 to WP6).
+
+**Result: the base case of the gap model did not change (v4.11, 76 cases).
+The 2026 call holds, and 2027 and 2028 stay near balance (chips are the limit
+in 46% and 57% of cases after the test). What changed: the disagreement with
+the Street on money is now specific to Nvidia in 2027, the on-site path for
+2026-2028 is inside the outside range, and the credit and rent views come in
+four worlds, not one path.**
+
+**WP1. Money against the chip makers' own outlooks** [E]. Block `vendor_lens`
+in `supply/money/out/money_balance.json`; inputs `vendor_outlooks` in
+`supply/money/inputs/money_inputs.json`. Each vendor's outlook for its AI
+revenue, put on a calendar-year basis, against the spend that buyers fund in
+the model. The block has its own random generator, so no WS4c or WS21 result
+changes.
+
+| | 2027 | 2028 |
+|---|---|---|
+| Nvidia data-center revenue, calendar year, $B: its own outlook (2027), Street compilations (2028) | 671 (656-689) | 838 (700-878) |
+| Nvidia revenue that the buyers fund in the model, $B | 576 (491-675) | 601 (483-732) |
+| Chance that the outlook needs more money than the buyers fund | 89% | 95% |
+| Capex beat on every buyer that funds the outlook | 17% | 35% |
+| Chance that the chips this money buys pass the factories' ceiling | 80% | 24% |
+| Broadcom: XPU share of the custom-chip spend of the buyers it serves (plausible 45-70%) | 59% | 80% |
+| AMD: AI-GPU share of the AMD-cluster spend (plausible 55-80%) | 70% | - |
+
+- 2027: the outlooks of Broadcom and AMD fit the money that the buyers fund.
+  Nvidia's needs capex x 1.17. If it is met, the chips are 47 GW at our
+  prices, above the factories' ceiling (43.8 GW, P50) in 80% of draws: the
+  extra money buys price (rent to the chip makers), not more GW.
+- 2028: the Street's Nvidia numbers and Broadcom's projection (about $230B of
+  AI revenue in fiscal 2028 [F, secondary]) need capex x 1.35. Capex beat the
+  year-ahead consensus by 25-39% in 2024-2026, so the 2027 beat is plausible;
+  the 2028 beat needs the top of that history, and no published capex
+  forecast for 2028 shows it (+9% to +17%; SemiAnalysis's accelerator capex
+  +21%).
+- Reconciliation: the Nvidia figures are now on a calendar basis (we are
+  9-16% lower for 2027, was 12-19% on the fiscal basis); new test
+  `nvidia_2028` (28-32% below the Street's compilations, 14% below FactSet:
+  the largest gap in the money tests); new evidence group `money_camps`;
+  scorecard section 11. The weights did not change.
+
+**WP2. On-site power: forecasts apart from floors and ceilings** [E].
+
+- Each outside figure has a kind: forecast, actual, floor, ceiling, plan or
+  history. Only forecasts and actual counts make the outside median. Floors
+  (plants in operation or under construction) and ceilings (equipment
+  reserved, supply limits) are bounds, shown apart. Plans and history are
+  shown only.
+- New outside figures: forecasts of Enverus (28-32 GW in 2026-2030),
+  Jefferies (about 25 GW), Rystad (about 27 GW, from gas burn), SemiAnalysis
+  (towards 40 GW or more by 2028) and Open Factory (about 15 GW running at the
+  end of 2028); counts of Cleanview (19-21 GW operating or under
+  construction, gas only) and GridGlasses (36-38 GW, wider). The database now
+  has 64 figures from 56 sources (12 read in the original [F], 44 through
+  press reports and search summaries [F, secondary]) and 22 tests, as of
+  2026-12-18.
+- New test `onsite_2026_2028`: ours 36.6 GW (23.2-53.4) against outside
+  forecasts of 13-62 GW on our basis (median 31.5 GW): 16% above the median,
+  inside the range. Conviction low to medium-low. The five-year test stays
+  contested: ours 82.6 GW against forecasts of 14-32 GW, and the equipment
+  reserved (75 GW, SemiAnalysis) is below our five-year total. The gap is in
+  2029-2030 (46 GW from maker capacity and US shares, with fewer named
+  projects). Conviction low.
+- Turbines: Frontier (Shackelford, Texas) moves 0.3 GW of its 2027 mode to
+  2028 (2027: 1.1 GW, was 1.4; 2028: 0.6 GW, was 0.3) on the dated permit and
+  first-building evidence. Only the `onsite_ws7` case of the gap model moves;
+  the base on-site inputs are kept.
+
+**WP3. Power per chip: two GB300-era site pairs** [E]
+(`supply/facility_power/`). Nscale Loughton (plan, IT basis): the model is
+1.3% lower. xAI Colossus 2 (facility basis): the model is 0.4% lower (2% at
+the site's PUE). No input change: GB300 fits. Vera Rubin still has no site
+pair (WORKPLAN row 30, decided with row 26).
+
+**WP4. Grid releases.** The outcome of the Texas PUC open meeting of
+2026-12-17 and Oracle's 10-Q for 30 November 2026 were not found in the
+searches of 2026-12-18. Both stay open (WORKPLAN row 25, items (b) and (a2)).
+PJM's review of the utility load requests (row 29 (a)) is due from
+2026-12-18 22:00 UTC.
+
+**WP5. Credit, rent and lab chains by world**: the section above. The model
+run after WP2 moved only the `onsite_ws7` case; the credit, chain, rent and
+reconciliation outputs did not change.
+
+**WP6. Where it is shown.**
+
+- Main tab of the doc: a decision page for the investment committee at the
+  top (the call, the four worlds, what to do by position, where we differ
+  from the Street, the signposts that select a world) and the seventeenth
+  "What changed" section.
+- Other tabs: "Reconciliation with outside reports" (vendor lens, kinds, the
+  on-site test), "Bottlenecks and rent" (rent in the four worlds, with a
+  chart), "Supply chain, bottom-up" (credit by world, Frontier, the site
+  checks) and "Database and model map" (as of 2026-12-18).
+- Summary report: a decision page before the call; "Rent in the four worlds"
+  in section 4; credit by world in section 6, whose lead now says who pays in
+  each world; the Nvidia catalyst row on a calendar basis ($671B against the
+  $576B that buyers fund); the keys `views`, `worlds` and `vendor_lens` in
+  section 10.
+- Catalog: `catalog/build_catalog.py` counted a JSON key named "rows" as
+  lines of a CSV file, so the permit list showed 705 rows; it has 25. Fixed.
+  The catalog is as of 2026-12-18 (34 assets, 162 files, 49 ledger rows, no
+  problems).
 
 ## Dated releases checked against the model: the log (from 2026-12-14)
 
@@ -3114,12 +3223,12 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/gen_rent_chart.py`, `docgen/static/rent_chart_tmpl.jsx` | Code of the chart in the rent tab (rent pool by group; rent by link), built from `supply/rent/out/rent_balance.json` |
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
-| `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors). The charts are inline SVG. The numbers come from the model outputs (half-up rounding); the sentences, the dated releases and the positioning rules are in the script |
-| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-16): 41 sources, 54 figures on our basis (publisher, date, label, quality grade, value as published, conversion), 28 evidence items, 20 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds |
-| `recon/build_recon.py` | The reconciliation: scores 20 model outputs against the outside figures, blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
+| `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding); the sentences, the dated releases and the positioning rules are in the script |
+| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-18): 56 sources, 64 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 41 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds |
+| `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
-| `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-17 (gap model v4.11, with the test against outside reports). `site_ledger_2027.html`: the evidence for the model's 2027 power switched on (grades, utility documents, permits) and the named-site ledger |
+| `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
@@ -3170,9 +3279,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/logic_wafers/build_logic.py` | Workstream 4b (Monte Carlo): TSMC N3 and N2 starts by month, AI share, lag to shipments, 2026 calibration, 2027 ceiling at the WS2 plan's mix, 2028 ceiling |
 | `supply/logic_wafers/inputs/logic_inputs.json` | N3/N2 capacity anchors, AI shares, packages per wafer, system silicon per package, calibration, each with its source and label |
 | `supply/logic_wafers/run_sensitivity.py` | Workstream 4b sensitivity: 2027 and 2028 logic ceilings under one input change at a time; output `supply/logic_wafers/out/sensitivity.txt` |
-| `supply/money/build_money.py` | Workstream 4c (Monte Carlo): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated to 2026 shipments; physical comparison, Nvidia guide check, funding split, tornado, waterfall, capex cases; (WS21) the `ws21_2029_2030` block: 2029-2030 money by buyer, the growth paths that gap model v4.10 reads, tornado, outside-view checks and the Big-5 funding gap |
+| `supply/money/build_money.py` | Workstream 4c (Monte Carlo): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated to 2026 shipments; physical comparison, Nvidia guide check, funding split, tornado, waterfall, capex cases; (2026-12-18) the `vendor_lens` block: the outlooks of Nvidia, Broadcom and AMD against the money that buyers fund, own generator; (WS21) the `ws21_2029_2030` block: 2029-2030 money by buyer, the growth paths that gap model v4.10 reads, tornado, outside-view checks and the Big-5 funding gap |
 | `supply/money/inputs/money_inputs.json` | Capex by buyer 2026-2028, AI-IT shares, platform mix, prices per GW (Nvidia revenue per GW, custom and AMD cost build-up), each with its source and label; (WS21) the `ws21_2029_2030` block: IG cash-flow and capex/OCF paths, growth ranges by buyer, factor loadings and correlations, share, mix and price steps, outside views, cases and sources |
-| `supply/money/out/money_balance.json` | Output of the money script; `for_chip_model` goes into the 'money' block of `model/inputs/chip_inputs_v4.json`; (WS21) `ws21_2029_2030`, whose `gap_model_cases` feed model v4.10 |
+| `supply/money/out/money_balance.json` | Output of the money script; `for_chip_model` goes into the 'money' block of `model/inputs/chip_inputs_v4.json`; (WS21) `ws21_2029_2030`, whose `gap_model_cases` feed model v4.10; (2026-12-18) `vendor_lens`, which the reconciliation and the report read and the gap model does not |
 | `supply/optics/build_optics.py` | Workstream 5 (Monte Carlo): 800G-eq optical port-ends per facility GW by product (AEC and CPO netted, spares), need vs module supply, GW optics can serve, 2027 plan check, 200G EML and CW lasers, dollars, cases (ports at top, no substitution, supply at bottom, US ban on Chinese modules), module and switch-chip counts |
 | `supply/optics/inputs/optics_inputs.json` | Ports per accelerator, product GW mix, AEC/CPO shares, module forecasts by source, AI share, Chinese AI demand, prices, laser supply, ban-case shares, each with its source and label |
 | `supply/optics/out/optics_balance.json` | Output of the optics script |

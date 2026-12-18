@@ -136,7 +136,7 @@
    "bytes": 41528,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 20,
-    "sites/inputs/onsite_permits.json::rows": 705,
+    "sites/inputs/onsite_permits.json::rows": 25,
     "sites/inputs/utility_evidence.json::cross_checks": 3,
     "sites/inputs/extra_sites.json::sites": 2
    },
@@ -745,25 +745,25 @@
    "title": "Money by buyer: capex, AI-IT share, price per GW",
    "side": "money",
    "link": "money (budgets)",
-   "record": "buyer x year 2026-2030 (capex, AI-IT share, platform mix, price per facility GW)",
+   "record": "buyer x year 2026-2030 (capex, AI-IT share, platform mix, price per facility GW); vendor lens: the money for 2027-2028 against Nvidia's, Broadcom's and AMD's own outlooks",
    "count": [
     "supply/money/inputs/money_inputs.json::buyers"
    ],
    "paths": [
     "supply/money/"
    ],
-   "source": "Company guides and results (10-Q, 10-K, calls) through search results; SemiAnalysis; consensus (Vanguard)",
+   "source": "Company guides and results (10-Q, 10-K, calls) through search results; SemiAnalysis; consensus (Vanguard); the chip makers' outlooks for 2027 (Nvidia, Broadcom of 2026-12-09, AMD) and street estimates through search results",
    "source_type": "company filings through press and research extracts",
    "host": "search snippets",
    "access": "snippet",
-   "as_of": "2026-12-13",
+   "as_of": "2026-12-18",
    "label": "F2 / E",
    "gap": "SEC EDGAR returns 403 to an undeclared client, so filings are read through search results; WS14 refreshes after the 4 Feb 2027 guides",
-   "feeds": "chip model v4.2 (money ceiling 2027-2028); gap model v4.10 (2029-2030 growth); WS17, WS18, WS22",
+   "feeds": "chip model v4.2 (money ceiling 2027-2028); gap model v4.10 (2029-2030 growth); WS17, WS18, WS22; the money tests of the reconciliation (the vendor lens does not feed the gap model)",
    "files": [
     {
      "path": "supply/money/build_money.py",
-     "what": "Workstream 4c (Monte Carlo): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated to 2026 shipments; physical comparison, Nvidia guide check, funding split, tornado, waterfall, capex cases; (WS21) the `ws21_2029_2030` block: 2029-2030 money by buyer, the growth paths that gap model v4.10 reads, tornado, outside-view checks and the Big-5 funding gap"
+     "what": "Workstream 4c (Monte Carlo): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated to 2026 shipments; physical comparison, Nvidia guide check, funding split, tornado, waterfall, capex cases; (2026-12-18) the `vendor_lens` block: the outlooks of Nvidia, Broadcom and AMD against the money that buyers fund, own generator; (WS21) the `ws21_2029_2030` block: 2029-2030 money by buyer, the growth paths that gap model v4.10 reads, tornado, outside-view checks and the Big-5 funding gap"
     },
     {
      "path": "supply/money/inputs/money_inputs.json",
@@ -771,7 +771,7 @@
     },
     {
      "path": "supply/money/out/money_balance.json",
-     "what": "Output of the money script; `for_chip_model` goes into the 'money' block of `model/inputs/chip_inputs_v4.json`; (WS21) `ws21_2029_2030`, whose `gap_model_cases` feed model v4.10"
+     "what": "Output of the money script; `for_chip_model` goes into the 'money' block of `model/inputs/chip_inputs_v4.json`; (WS21) `ws21_2029_2030`, whose `gap_model_cases` feed model v4.10; (2026-12-18) `vendor_lens`, which the reconciliation and the report read and the gap model does not"
     }
    ],
    "n_files": 3,
@@ -886,9 +886,9 @@
    "source_type": "company statements, government survey, tracker extracts",
    "host": "www.eia.gov, www.gevernova.com; search snippets",
    "access": "session",
-   "as_of": "2026-12-13",
+   "as_of": "2026-12-18",
    "label": "F / F2 / E",
-   "feeds": "gap model v4.9 (2029-2030 on-site nameplate); 2026-2028 check of the on-site ramp; WS16",
+   "feeds": "gap model v4.9 (2029-2030 on-site nameplate); 2026-2028 check of the on-site ramp (named projects 2027 13.4 GW, 2028 23.1 GW; the Frontier row moved on 2026-12-18; the gap model's 2026-2028 on-site inputs did not change); WS16",
    "files": [
     {
      "path": "supply/turbines/build_turbines.py",
@@ -1232,7 +1232,7 @@
    "title": "Facility watts per chip watt, product by product",
    "side": "chips",
    "link": "unit conversion (chip TDP to facility GW)",
-   "record": "product (in-rack power, IT outside the rack) and owner type (design peak PUE); 4 site checks",
+   "record": "product (in-rack power, IT outside the rack) and owner type (design peak PUE); 6 site checks (2 GB300-era pairs added 2026-12-18: Nscale Loughton, xAI Colossus 2)",
    "count": [
     "supply/facility_power/inputs/facility_power_inputs.json::products",
     "supply/facility_power/inputs/facility_power_inputs.json::site_checks"
@@ -1245,7 +1245,7 @@
    "host": "epoch.ai; search snippets",
    "access": "open",
    "check": "epoch_sites",
-   "as_of": "2026-12-12",
+   "as_of": "2026-12-18",
    "label": "F / E",
    "feeds": "gap model v4.6",
    "files": [
@@ -1268,7 +1268,7 @@
     "supply/facility_power/inputs/facility_power_inputs.json::products": 20,
     "supply/facility_power/inputs/facility_power_inputs.json::site_checks": 6
    },
-   "last_commit": "2026-12-14",
+   "last_commit": "2026-12-18",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -1323,7 +1323,7 @@
    "title": "Who carries idle chips and idle power",
    "side": "credit",
    "link": "credit",
-   "record": "obligor group x year (5 groups); 12 exposures; market prices; tariff terms",
+   "record": "obligor group x year (5 groups); 12 exposures; market prices; tariff terms; expected cost by world (4 worlds) and by set of weights (inside, reconciled, outside, equal)",
    "count": [
     "supply/credit/inputs/credit_inputs.json::exposures",
     "supply/credit/inputs/credit_inputs.json::groups",
@@ -1336,9 +1336,9 @@
    "source_type": "regulator filings, press",
    "host": "www.scc.virginia.gov, interchange.puc.texas.gov; search snippets",
    "access": "session",
-   "as_of": "2026-12-13",
+   "as_of": "2026-12-18",
    "label": "F / F2 / E",
-   "feeds": "reads the gap model; does not feed it",
+   "feeds": "reads the gap model and its grid of the four worlds; does not feed the gap model",
    "files": [
     {
      "path": "supply/credit/build_credit.py",
@@ -1369,7 +1369,7 @@
    "title": "Lab chains, site by site",
    "side": "credit",
    "link": "sites, money",
-   "record": "site (20 lab-chain sites: power signed, dates, tenant, funder) x chain (OpenAI, Anthropic, xAI)",
+   "record": "site (20 lab-chain sites: power signed, dates, tenant, funder) x chain (OpenAI, Anthropic, xAI); idle stocks by world and by set of weights",
    "count": [
     "supply/chains/inputs/chains_inputs.json::sites",
     "supply/chains/inputs/chains_inputs.json::sources"
@@ -1381,7 +1381,7 @@
    "source_type": "tracker, filings, press",
    "host": "epoch.ai; search snippets",
    "access": "session",
-   "as_of": "2026-12-12",
+   "as_of": "2026-12-18",
    "label": "F / F2 / E",
    "feeds": "WS17 site-ledger case",
    "files": [
@@ -1413,7 +1413,7 @@
    "title": "Economic rent by link (who earns more than a normal margin, and how that moves)",
    "side": "rent",
    "link": "all",
-   "record": "link x year (15 links, 2026-2030; 100,000 draws); parts by company (35); 5 cases; the price valve",
+   "record": "link x year (15 links, 2026-2030; 100,000 draws); parts by company (35); 5 cases; the price valve; 4 worlds (pool, groups and links)",
    "count": [
     "supply/rent/out/rent_balance.json::rent_links",
     "supply/rent/inputs/rent_inputs.json::cases"
@@ -1425,7 +1425,7 @@
    "source_type": "company results, market operator, press",
    "host": "search snippets; www.pjm.com, insidelines.pjm.com",
    "access": "session",
-   "as_of": "2026-12-13",
+   "as_of": "2026-12-18",
    "label": "F2 / E / I",
    "feeds": "reads the gap model, the money model, the memory balance, the ledger and the credit model; joins a rent note to each ledger row; does not feed the gap model",
    "gap": "Every 'normal' margin is from memory of company history (sec.gov is blocked). The split of each memory maker's revenue into standard DRAM, HBM and NAND is an estimate (the maker totals are reported); HBM margins and CXMT are not measured; YMTC, Nanya and Winbond are not counted. Memory is about 74% of the pool. Outside memory in 2027-2028, the path is a rule with stated factors, not a forecast.",
@@ -1505,7 +1505,7 @@
    "title": "Depth check of 2027 and 2028: evidence grade of every input, the move of the gap in every model case, rent by link",
    "side": "all",
    "link": "all",
-   "record": "input x year (19 inputs, 2027-2028); model case (70); rent link x year (15)",
+   "record": "input x year (19 inputs, 2027-2028); model case (76); rent link x year (15)",
    "count": [
     "catalog/out/audit_2027_2028.json::inputs",
     "catalog/out/audit_2027_2028.json::tornado",
@@ -1521,7 +1521,7 @@
    "source_type": "model output",
    "host": "none",
    "access": "open",
-   "as_of": "2026-12-13",
+   "as_of": "2026-12-18",
    "label": "I",
    "feeds": "the Database and model map tab of the doc; the order of the open workstreams (weakest inputs first)",
    "gap": "A grade says how an input was read (page opened, search text, estimate, assumption), by stated rules. It is not a probability that the input is right.",
@@ -1544,7 +1544,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 166475,
+   "bytes": 166515,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 76,
@@ -1655,7 +1655,7 @@
    "title": "Outside reports on our basis: forecasts, counts and reported results that test the model",
    "side": "all",
    "link": "all",
-   "record": "outside figure (publisher, date, what it measures, value as published, conversion to our basis, label, quality grade) + source + evidence item + test + back-test row + revision path",
+   "record": "outside figure (publisher, date, what it measures, kind, value as published, conversion to our basis, label, quality grade) + source + evidence item + test + back-test row + revision path",
    "count": [
     "recon/inputs/outside_reports.json::datapoints",
     "recon/inputs/outside_reports.json::sources",
@@ -1671,17 +1671,18 @@
    "source_type": "government reports and data, industry research, sell-side research as reported",
    "host": "www.eia.gov; www.energy.gov; www.nerc.com; www.census.gov; www.jll.com; epoch.ai; www.utilitydive.com; about.bnef.com; search snippets",
    "access": "session",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-18",
    "label": "F / Fs / E",
-   "feeds": "the reconciliation (recon/build_recon.py): 20 tests, the calls under four sets of weights, break-even power, the 2025-2026 back-test; the doc tab 'Reconciliation with outside reports'; the summary report",
+   "gap": "Sell-side and most industry figures are read through press reports and search summaries (label Fs), not the reports themselves. The factor that puts each figure on our basis is our estimate, and it is stated with the figure.",
+   "feeds": "the reconciliation (recon/build_recon.py): 22 tests (forecasts and actual counts make the outside median; floors and ceilings are bounds), the calls under four sets of weights, break-even power, the 2025-2026 back-test; the doc tab 'Reconciliation with outside reports'; the summary report",
    "files": [
     {
      "path": "recon/build_recon.py",
-     "what": "The reconciliation: scores 20 model outputs against the outside figures, blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own"
+     "what": "The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own"
     },
     {
      "path": "recon/inputs/outside_reports.json",
-     "what": "Hand-kept database of outside reports (2026-12-16): 41 sources, 54 figures on our basis (publisher, date, label, quality grade, value as published, conversion), 28 evidence items, 20 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds"
+     "what": "Hand-kept database of outside reports (2026-12-18): 56 sources, 64 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 41 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds"
     },
     {
      "path": "recon/out/recon.json",
@@ -1726,9 +1727,9 @@
    "source_type": "model",
    "host": "none",
    "access": "open",
-   "as_of": "2026-12-13",
+   "as_of": "2026-12-18",
    "label": "E",
-   "feeds": "the doc's main tab; WS17, WS18, WS0",
+   "feeds": "the doc's main tab; WS17, WS18, WS0; the reconciliation (its grid of 5 power paths x 4 chip cases gives the four worlds)",
    "files": [
     {
      "path": "model/gap_model_v1.py",
@@ -1988,6 +1989,13 @@
    "kind": "test against outside reports",
    "what": "Reconciliation with outside reports (recon/): 54 figures from 41 sources on our basis and 20 tests; six cases added to the gap model (recon_money_x1_1, _x1_2, _x1_3; recon_power_25gw_pace, recon_power_17gw_pace, recon_power_ms_supply; base unchanged, 76 cases) and a grid of 5 power paths x 4 chip cases; the calls under four sets of weights; break-even power; a back-test of 2025-2026",
    "replaces": "the 70/30 weighted view as the only headline odds; scenario weights 50/25/15/10 become 33/35/27/5"
+  },
+  {
+   "version": "v4.11 + worlds",
+   "date": "2026-12-18",
+   "kind": "tests and views by world",
+   "what": "The money ceiling set against the chip makers' own outlooks (vendor lens; does not feed the gap model); each outside figure tagged as a forecast, actual count, floor, ceiling, plan or history; 6 site checks of power per chip (2 GB300-era pairs added); the Frontier row of the on-site list moved (2027 1.4 to 1.1 GW, 2028 0.3 to 0.6 GW; the gap model's on-site inputs did not change); credit, rent and the lab chains by world on the reconciled weights; base unchanged, 76 cases",
+   "replaces": "one path (the base) for credit, rent and the lab chains; the money ceiling tested against capex consensus only; every outside figure read as a forecast"
   }
  ],
  "still_top_down": [
