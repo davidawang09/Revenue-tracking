@@ -775,11 +775,11 @@
     }
    ],
    "n_files": 3,
-   "bytes": 136364,
+   "bytes": 156316,
    "record_counts": {
     "supply/money/inputs/money_inputs.json::buyers": 11
    },
-   "last_commit": "2026-12-14",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -904,12 +904,12 @@
     }
    ],
    "n_files": 3,
-   "bytes": 126053,
+   "bytes": 126550,
    "record_counts": {
     "supply/turbines/inputs/turbines_inputs.json::classes": 5,
     "supply/turbines/inputs/turbines_inputs.json::trackers": 7
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -1263,10 +1263,10 @@
     }
    ],
    "n_files": 3,
-   "bytes": 59873,
+   "bytes": 62797,
    "record_counts": {
     "supply/facility_power/inputs/facility_power_inputs.json::products": 20,
-    "supply/facility_power/inputs/facility_power_inputs.json::site_checks": 4
+    "supply/facility_power/inputs/facility_power_inputs.json::site_checks": 6
    },
    "last_commit": "2026-12-14",
    "access_check": {
@@ -1360,7 +1360,7 @@
     "supply/credit/inputs/credit_inputs.json::groups": 5,
     "supply/credit/inputs/credit_inputs.json::sources": 26
    },
-   "last_commit": "2026-12-15",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -1404,7 +1404,7 @@
     "supply/chains/inputs/chains_inputs.json::sites": 20,
     "supply/chains/inputs/chains_inputs.json::sources": 36
    },
-   "last_commit": "2026-12-15",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -1449,7 +1449,7 @@
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -1544,13 +1544,13 @@
     }
    ],
    "n_files": 4,
-   "bytes": 164519,
+   "bytes": 166475,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
-    "catalog/out/audit_2027_2028.json::tornado": 70,
+    "catalog/out/audit_2027_2028.json::tornado": 76,
     "catalog/out/audit_2027_2028.json::rent_2027_2028.links": 15
    },
-   "last_commit": "2026-12-14",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -1693,16 +1693,16 @@
     }
    ],
    "n_files": 4,
-   "bytes": 258326,
+   "bytes": 315586,
    "record_counts": {
-    "recon/inputs/outside_reports.json::datapoints": 54,
-    "recon/inputs/outside_reports.json::sources": 41,
-    "recon/inputs/outside_reports.json::evidence": 28,
-    "recon/inputs/outside_reports.json::tests": 20,
+    "recon/inputs/outside_reports.json::datapoints": 64,
+    "recon/inputs/outside_reports.json::sources": 56,
+    "recon/inputs/outside_reports.json::evidence": 41,
+    "recon/inputs/outside_reports.json::tests": 22,
     "recon/inputs/outside_reports.json::backtest": 8,
     "recon/inputs/outside_reports.json::revisions": 5
    },
-   "last_commit": "2026-12-17",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -1824,7 +1824,7 @@
    "record_counts": {
     "model/results/gap_results_v4.json::scenarios": 76
    },
-   "last_commit": "2026-12-17",
+   "last_commit": "2026-12-18",
    "access_check": null
   }
  ],

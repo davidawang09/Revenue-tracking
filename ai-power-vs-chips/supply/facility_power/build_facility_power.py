@@ -280,6 +280,10 @@ for s in I["site_checks"]:
         row["model_rack_vs_disclosed_p50"] = round(float(np.median(rack_mw)) / s["mw"] - 1, 3)
     elif s["mw_basis"] == "cooling":
         row["model_it_vs_cooling_p50"] = round(float(np.median(it_mw)) / s["mw"] - 1, 3)
+    elif s["mw_basis"] == "facility":
+        row["model_facility_vs_disclosed_p50"] = round(float(np.median(fac_mw)) / s["mw"] - 1, 3)
+        if s.get("pue_site"):
+            row["model_facility_at_site_pue_vs_disclosed_p50"] = round(float(np.median(it_mw)) * float(s["pue_site"]) / s["mw"] - 1, 3)
     else:
         row["model_facility_vs_floor_p50"] = round(float(np.median(fac_mw)) / s["mw"] - 1, 3)
     checks.append(row)

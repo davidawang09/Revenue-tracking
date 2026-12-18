@@ -1420,6 +1420,62 @@
     0.219
    ],
    "model_rack_vs_disclosed_p50": -0.027
+  },
+  {
+   "site": "Nscale Loughton, UK (for Microsoft; GB300), plan",
+   "chips": 23040,
+   "disclosed_mw": 50,
+   "disclosed_basis": "IT",
+   "model_in_rack_mw": [
+    41.0,
+    44.0,
+    46.0
+   ],
+   "model_it_mw": [
+    47.0,
+    49.0,
+    52.0
+   ],
+   "model_facility_mw": [
+    63.0,
+    68.0,
+    73.0
+   ],
+   "basis_1_9_facility_mw": 61.0,
+   "epoch_flat_facility_mw": 81.0,
+   "note": "Plan: 23,040 GB300 GPUs from Q1 2027 in a 50 MW site that can grow to 90 MW (Nscale release, reported by Fierce Network and RCR Wireless; F, secondary). That is 2.17 kW for each GPU. Read as IT capacity, as UK sites usually quote it; if it were facility power, the model would be high (see model_facility_mw). A plan, not a metered load, so it weighs less than Abilene.",
+   "model_it_vs_disclosed_p50": -0.013
+  },
+  {
+   "site": "Colossus 2 (xAI; GB200), facility",
+   "chips": 110000,
+   "disclosed_mw": 300,
+   "disclosed_basis": "facility",
+   "model_in_rack_mw": [
+    185.0,
+    192.0,
+    199.0
+   ],
+   "model_it_mw": [
+    208.0,
+    218.0,
+    227.0
+   ],
+   "model_facility_mw": [
+    279.0,
+    299.0,
+    319.0
+   ],
+   "basis_1_9_facility_mw": 251.0,
+   "epoch_flat_facility_mw": 330.0,
+   "note": "About 300 MW of facility power for about 110,000 GPUs in rack-scale deployments: a remark attributed to a SpaceX executive on a podcast, as summarized by search (Fs, not verified). The cooling row above tests IT; this row tests the facility. One weak source.",
+   "model_facility_mw_at_site_pue": [
+    281.0,
+    294.0,
+    307.0
+   ],
+   "model_facility_vs_disclosed_p50": -0.004,
+   "model_facility_at_site_pue_vs_disclosed_p50": -0.02
   }
  ],
  "prov_evidence": {

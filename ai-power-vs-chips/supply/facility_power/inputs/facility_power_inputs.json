@@ -92,7 +92,9 @@
   {"site": "Anthropic on Google TPUs (2026)", "product": "tpu7", "owner": "google", "chips": 1000000, "mw": 1000, "mw_basis": "facility, lower bound",
    "note": "Up to 1M TPUs bring 'well over a gigawatt' online in 2026 (Anthropic, 2025-10-23, F).", "pue_site": null},
   {"site": "Microsoft Fairwater Atlanta (GB200/GB300 racks)", "product": "b300", "owner": "hyper", "chips": 72, "mw": 0.140, "mw_basis": "rack",
-   "note": "~140 kW per rack of 72 Blackwell GPUs; 1,360 kW per row (Microsoft, 2025-11-12, F).", "pue_site": 1.35}
+   "note": "~140 kW per rack of 72 Blackwell GPUs; 1,360 kW per row (Microsoft, 2025-11-12, F).", "pue_site": 1.35},
+  {"site": "Nscale Loughton, UK (for Microsoft; GB300), plan", "product": "b300", "owner": "other", "chips": 23040, "mw": 50, "mw_basis": "IT", "note": "Plan: 23,040 GB300 GPUs from Q1 2027 in a 50 MW site that can grow to 90 MW (Nscale release, reported by Fierce Network and RCR Wireless; F, secondary). That is 2.17 kW for each GPU. Read as IT capacity, as UK sites usually quote it; if it were facility power, the model would be high (see model_facility_mw). A plan, not a metered load, so it weighs less than Abilene.", "pue_site": null},
+  {"site": "Colossus 2 (xAI; GB200), facility", "product": "b200", "owner": "other", "chips": 110000, "mw": 300, "mw_basis": "facility", "note": "About 300 MW of facility power for about 110,000 GPUs in rack-scale deployments: a remark attributed to a SpaceX executive on a podcast, as summarized by search (Fs, not verified). The cooling row above tests IT; this row tests the facility. One weak source.", "pue_site": 1.35}
  ],
  "prov_evidence": {
   "polca": "Microsoft POLCA (arXiv 2308.12908, ASPLOS 2024): inference clusters draw at most ~80% of provisioned power, so ~30% more servers fit under capping in simulation; training differs (F).",
