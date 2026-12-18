@@ -4754,6 +4754,135 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Texas: ERCOT restarts energizations for verified base load (WP37; 2026-12-18)
+
+Result [F/I]: ERCOT's presentation for the PUC open meeting of 17 December
+(PUC Project 59142, item 108, filed 16 December) says that "the energization
+process resumes for Large Loads classified as Base Load" that meet the
+conditions of Planning Guide Section 9.6 and complete the energization
+checklist. The pause on approvals to energize (from 3 August 2026) has ended
+for verified base load. We found no commission order by 18 December, 16:20
+UTC. The December classes widen the 2028 ERCOT cover: the data-center base
+load for the 2028 study year is 21.2-23.6 GW (was 13.3-22.4 GW), so the
+ledger's cover holds unless more than 60% of it slips or fails (was 36%).
+The 2028 evidence grades do not change (grades 1 and 2: 22.1 GW, 56%), and
+no model input, base number or case changes. The restart backs the model's
+3.8 GW of ERCOT grid hookups for 2027. The case "ERCOT pause to mid-2027" is
+now less likely; a new stop by the governor-elect (from 19 January 2027)
+would bring it back.
+
+Facts [F] (ERCOT and PUC files, read with plain requests):
+- Batch Zero after verification (audit of 10 December, Table 1): base load
+  208 loads, 72,776 MW; studied load 136 loads, 107,296 MW; 18 loads
+  (11,237 MW) disqualified (12 base, 6 studied); excluded load 321.2 GW
+  (406 projects). Base classes: (a) energized before 25 March 2022, 9,022 MW;
+  (b) energized after, 15,496 MW; (c) in the May 2026 QSA/IVRT or earlier,
+  6,604 MW (17 loads); (d) Permian Basin Reliability Plan, 3,056 MW;
+  (e) Advancing, 31,215 MW (57 loads; 12 more, 7,589 MW, failed);
+  (f) Committed, 6,183 MW; (g) net metering, 1,200 MW.
+- By study year (slide 6, read from the image): classes e+f+g request
+  23,586 MW by 2028, 28,480 by 2029, 31,496 by 2030 and 32,651 by 2031;
+  4,986 MW of (d), (e) and (f) loads wait for a transmission project in 2028.
+  Stored as the cross-check `ercot_batch_zero_by_year_mw` in
+  `supply/grid/inputs/grid_inputs.json`.
+- Schedule: withdrawals and cuts until 29 January 2027; study start cases
+  15-22 January; the commission decides contested cases by 31 March; study
+  report 8 October 2027 (the Planning Guide date was 9 April); commitment
+  deadline 7 December 2027; final transmission plan 6 March 2028; ERCOT
+  board April 2028.
+- ERCOT's large-load page: the energization request forms (standalone and
+  co-located) were revised on 15-17 December. They ask whether the load
+  qualified as base load in Batch Zero and, under Texas Utilities Code
+  37.0561(e), whether on-site backup can serve at least 50% of on-site
+  demand, how fast the load can curtail and how fast the backup starts.
+- Utility Dive (11 December) on ERCOT's data-center report: two-thirds of
+  the 429 sites have no end-use customer under contract; large loads are
+  three times as likely as medium loads to have one (35% against 11%).
+
+Two fixes:
+- The site ledger's stored 2028 outside median was 52.0 GW: the ledger had
+  not run since WP29 added Rystad's outlooks to the reconciliation. It now
+  reads 49.1 GW, the same as `recon/` and the doc. The summary report's 2028
+  bullet and its site check now say 49.1 GW.
+- Two readings of the 10 December audit were wrong. Table 1 gives qualified
+  and disqualified loads in separate columns, so the base load not yet on is
+  48.3 GW (c+d+e+f+g), not 40.7 GW (WS19 took the 7.6 GW that failed out a
+  second time). And 208 loads (72.8 GW) qualify as base load; the 17 loads
+  (6.6 GW) that we gave as base load are only class (c). Fixed in the
+  supply tab, the main tab's swing factors, the WS19 basis in
+  `supply/grid/inputs/grid_inputs.json`, the docstring of
+  `model/gap_model_v4.py` and the ledger's ERCOT region note. Earlier
+  README sections keep their old text.
+
+Side run [I] on the corrected pool (a copy of the tree in the scratchpad,
+not the repo): the WS19 rule (data centers 70-75% of the pool, less WS11's
+8.6 GW, 75-85% of the rest over 2029-2031) gives 6.3-7.8 GW a year on
+48.3 GW, against 5.5-6 GW on 40.7 GW. With the ERCOT 2029-2030 triangles
+x 1.263 (6.9 and 7.6 GW, was 5.5 and 6.0), `supply/grid/build_grid.py` and
+`model/gap_model_v4.py` give:
+
+| | 2029 base | 2029 corrected pool | 2030 base | 2030 corrected pool |
+|---|---|---|---|---|
+| US grid hookups, GW (P50) | 27.6 | 29.0 | 30.3 | 31.9 |
+| P(chips bind), base view | 90.0% | 92.1% | 83.2% | 85.4% |
+| P(chips bind), inside view | 88.2% | 89.7% | 80.8% | 82.4% |
+
+2026-2027 do not move; 2028 moves by 0.002 (92.4% to 92.6%). We keep the
+model's triangles [E]: ERCOT's requests in classes e+f+g grow only 4.9 GW in
+2029 and 3.0 GW in 2030, our adds already reach 36%, 50% and 64% of those
+requests by 2028-2030, only 35% of large-load capacity has a customer under
+contract, and the final transmission plan comes in March 2028. So the
+2029-2030 power line holds about 1.5 GW a year of ERCOT upside that we do not
+take, and the chance that chips bind in 2029-2030 is about 2 points higher
+on the corrected pool. WORKPLAN row 56 (a) tests it against ERCOT's
+project-level data (January 2027).
+
+Changes: `sites/inputs/utility_evidence.json` (hand-kept; ERCOT
+`dated_by_end_2028_gw` [21.2, 23.6], note, basis, caveat, two facts, a Texas
+state-rule entry); `sites/site_ledger.py` (two text lines); the ledger and
+its report; `docgen/gen_summary_report.py` (the 17 December catalyst row and
+the ERCOT Batch Zero row, now "29 Jan to 31 Mar 2027");
+`supply/standby/inputs/standby_inputs.json` (a sentence on the backup
+questions in the forms); `supply/grid/inputs/grid_inputs.json` (basis text
+and the new cross-check; the grid build ran again and only the cross-check
+is new in `grid_balance.json`); `supply/bridge_to_grid/inputs/bridge_inputs.json`
+(the new study dates, text only); the catalog (46 assets in 223 files,
+problems 0). Rent and audit outputs do not change.
+
+Bear case [I]: the governor-elect has promised a stop on new large
+data-center loads; a stop from 19 January into the second half of 2027
+moves Texas load from 2027 into 2028 (the ladder's `ercot_pause_mid2027`
+case), and a stop to the end of 2028 is WP12's 45% reconciled case.
+Withdrawals by 29 January and the contested cases (decided by 31 March) can
+cut the 2028 classes; below 8.5 GW, ERCOT 2028 leaves grade 2 (WORKPLAN row
+34 (b), from 2027-02-01 12:00 UTC). The forms ask about backup; they do not
+require it.
+
+Conviction: unchanged. 2027 low (direction), 2028 medium-low, 2026 high,
+2029-2030 low.
+
+How to run (from `ai-power-vs-chips/`):
+
+```
+python3 -I sites/site_ledger.py data/epoch_20261215
+python3 -I supply/grid/build_grid.py supply/grid/inputs/grid_inputs.json supply/grid/out/grid_balance.json
+python3 -I docgen/gen_summary_report.py && node docgen/render_report_pdf.js --shots <dir>
+python3 -I catalog/build_catalog.py
+python3 -I supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/rent/out/rent_balance.json
+python3 -I catalog/build_catalog.py && python3 -I catalog/build_audit_2027_2028.py
+```
+
+Sources: [PUC Project 59142, item 108 (ERCOT presentation for the open
+meeting of 17 December 2026)](https://interchange.puc.texas.gov/Documents/59142_108_1710810.PDF);
+[ERCOT large-load integration page and forms](https://www.ercot.com/services/rq/large-load-integration);
+[ERCOT Batch Zero verification and audit report (10 December 2026)](https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf)
+and [its cover letter](https://www.ercot.com/files/docs/2026/12/10/Cover-Letter-for-PUC-Filing-of-Batch-Zero-Eligibility-Verification-and-Audit-Report.pdf);
+[ERCOT calendar, PUCT meeting of 17 December 2026](https://www.ercot.com/calendar/12172026-PUCT-Meeting);
+[Utility Dive, 11 December 2026](https://www.utilitydive.com/news/most-data-centers-planned-texas-no-end-use-customer-under-contract-ercot/877057/)
+[F, secondary for the report's figures]; build.inc on the nine Batch Zero
+data centers (search text, not opened):
+https://build.inc/insights/ercot-energize-nine-batch-zero-data-centers
+
 ### Generator-set makers in the rent model (WP36; 2026-12-18)
 
 Result [E/I]: the four large Western makers of standby generator sets

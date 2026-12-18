@@ -482,7 +482,7 @@ t_reg = table(["Region", "Model, GW", "Named sites on the grid, GW", "Share of t
 pj = J("supply/grid/inputs/grid_inputs.json")["pjm"]; pk = GRID["pjm"]["july_dc_peak_gw"]
 BASIS = {
  "PJM": f"Utilities gave PJM their data-center load plans in September 2026. The model starts from a July peak of {hu(pk['2026'][1])} GW in 2026. It adds {hu(pj['inc_2027_mw'][1] / 1000)} GW for 2027 and {hu(pj['inc_2028_mw'][1] / 1000)} GW for 2028, after a cut to the plans. Connected capacity in 2027 is the mean of the two increases, divided by {hu(pj['u_peak'][1], 2)} (peak load for each GW of connected capacity).",
- "ERCOT": "ERCOT approved 9.5 GW of large loads to energize. In October 2026, 5.1 GW of this drew power. ERCOT stopped new energizations of loads of 75 MW or more on 3 August 2026. The audit of 10 December 2026 shows 17 loads (6.6 GW) that completed all steps.",
+ "ERCOT": "ERCOT approved 9.5 GW of large loads to energize. In October 2026, 5.1 GW of this drew power. ERCOT stopped new energizations of loads of 75 MW or more on 3 August 2026 and restarted them for verified base load on 16 December 2026. The audit of 10 December 2026 shows 208 loads (72.8 GW) of base load; 17 of them (6.6 GW) had completed all study steps.",
  "MISO": "MISO forecasts 8 to 14 GW of data centers online in 2026 and 2027. Meter data for 2026 show much less. The model uses 30% to 50% of the forecast.",
  "SERC": "Georgia Power has 16.1 GW of committed large load. Construction started on 10.6 GW of this (third quarter of 2026). Southern expects 7 to 8 GW of large-load contracts through 2029.",
  "WECC": "Data centers are approximately 7% of the APS peak in 2026. SRP serves 10 new data-center customers (approximately 2 GW). Phoenix absorbed 442 MW in the first half of 2026 (JLL).",
@@ -659,7 +659,7 @@ serc8 = (f" SERC: Georgia Power expects its committed customers to draw {hu(SE8[
          if SE8["dated_by_end_2028_gw"] else "")
 ER8 = GE8["ERCOT"]; ercot_thr8 = (ER8["model_2027_gw"] + ER8["no_named_site_mw"] / 1000.0) if ER8["dated_by_end_2028_gw"] else None
 ercot8 = (f" ERCOT: the verified Advancing, Committed and net-metering base load in ERCOT's 2028 study year is {rg(ER8['dated_by_end_2028_gw'])} GW of data-center load"
-          f" (low end: the loads that the audit of December 2026 disqualified all come out of 2028, and 10% comes out for loads that are not data centers)."
+          f" (the classes of December 2026, after the audit; low end: 10% comes out for loads that are not data centers)."
           f" The bridge takes this as capacity, with no increase for peak use, does not count the near-term loads that date 2027, and takes out the model's whole ERCOT number for 2027 ({hu(ER8['model_2027_gw'])} GW)."
           if ER8["dated_by_end_2028_gw"] else "")
 def and_(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]

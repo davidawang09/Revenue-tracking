@@ -45,7 +45,7 @@ results/gap_results_v4_8.json; out["vs_v4_8"] holds the deltas.
 v4.8 (2026-12-13): WS19 replaces the 2029-2030 grid placeholder (v4.2: 29 / 31 GW p50) with a region-by-region
 build (supply/grid/build_grid.py, block ws19_2029_2030; grid_balance.json gap_model_cases.grid_ws19): PJM from July
 data-center peak increments (2026 load forecast, the CRA independent forecast and utility filings, with the 1-in-10
-headroom limit), ERCOT from the Batch Zero audit (40.7 GW of verified base load not yet energized), MISO from its 2026
+headroom limit), ERCOT from the Batch Zero audit (48.3 GW of verified base load not yet energized; 40.7 GW before the WP37 fix), MISO from its 2026
 long-term forecast, the Southeast, SPP and the West from utility contract books. 27.6 (19.1-38.5) GW in 2029 and 30.3
 (20.3-43.1) in 2030. 2026-2028 do not change; no random draw changes (the grid triples move only). New cases:
 grid_v4_7 (reproduces v4.7), grid_pjm_lf (PJM at its 2026 load forecast), grid_pjm_1in10 (PJM at the CRA hard

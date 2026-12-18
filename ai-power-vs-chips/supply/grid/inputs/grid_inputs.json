@@ -381,7 +381,7 @@
           6.0,
           9.5
         ],
-        "basis": "[F] Batch Zero audit (2026-12-10): 40.7 GW of base load (loads of 75 MW and more) not yet energized passes verification (pathways c 6.6, d 3.1, e 31.2 less 7.6 that failed, f 6.2, g 1.2 GW), behind 24.5 GW already energized (15.5 GW of it energized between March 2022 and July 2026, ~3.6 GW a year); 107.3 GW of studied load (3.6 GW failed). [F] Queue (April 2026): 445.8 GW by 2033, 22 GW with requirements met. [F] ERCOT proposes a 22% summer reference reserve margin (13.75% now). [E] Data centers are 70-75% of base load, ~29 GW; WS11 takes 8.6 GW of it in 2027-2028; the rest arrives at 75-85% over 2029-2031, 5.5-6 GW a year; studied load is upside from 2030."
+        "basis": "[F] Batch Zero audit (2026-12-10): 48.3 GW of base load (loads of 75 MW and more) not yet energized passes verification (pathways c 6.6, d 3.1, e 31.2, f 6.2, g 1.2 GW; the 7.6 GW in e that failed is already out of these figures; WP37 corrects the 40.7 GW used before, which took it out twice), behind 24.5 GW already energized (15.5 GW of it energized between March 2022 and July 2026, ~3.6 GW a year); 107.3 GW of studied load (3.6 GW failed). [F] Queue (April 2026): 445.8 GW by 2033, 22 GW with requirements met. [F] ERCOT proposes a 22% summer reference reserve margin (13.75% now). [E] Data centers are 70-75% of base load, ~35 GW (WS19 used ~29 GW, from the 40.7 GW misreading); WS11 takes 8.6 GW of it in 2027-2028; at 75-85% over 2029-2031 the rest gives 6.3-7.8 GW a year (5.5-6 GW a year on the old pool). We keep 5.5 and 6.0 GW (WP37): ERCOT's requested peak in base classes e-g grows only 4.9 GW in 2029 and 3.0 GW in 2030 (23.6, 28.5 and 31.5 GW by 2028-2030; cross-check ercot_batch_zero_by_year_mw), our adds already reach 36%, 50% and 64% of those requests by 2028-2030, only 35% of large-load capacity has a customer under contract (ERCOT, 2026-12-10), and the final transmission plan comes on 2028-03-06. [I] A side run on a copy of the model at 6.9 / 7.6 GW (this triangle x 1.263) puts US grid adds at 29.0 / 31.9 GW and P(chips bind) at 0.921 / 0.854 (base 27.6 / 30.3 GW and 0.900 / 0.832; 2028 moves by 0.002). Studied load is upside from 2030."
       },
       "MISO": {
         "2029": [
@@ -477,6 +477,21 @@
       }
     },
     "cross_checks": {
+      "ercot_batch_zero_by_year_mw": {
+        "_note": "[F] ERCOT, Batch Zero eligibility by year, slide 6 of its presentation for the PUC open meeting of 2026-12-17 (PUC Project 59142, item 108, filed 2026-12-16): requested peak MW by study year after the audit of 2026-12-10. Base 71.3 GW (208 projects) and studied 105.3 GW (136 projects) in this chart, as ERCOT labels them; excluded load (321.2 GW, 406 projects) is not shown; some loads phase in after 2032. Classes: a energized before 2022-03-25; b energized after; c in the May 2026 QSA/IVRT or earlier; d in the Permian Basin Reliability Plan; e Advancing; f Committed; g PURA 39.169 net metering; rpg_pbrp = (d), (e) and (f) loads before RPG or PBRP; studied: wlpun, pclr, firm. Read from the slide image (WP37). [I] Our ERCOT data-center grid adds sum to 8.6, 14.1 and 20.1 GW by 2028-2030 (P50s added): 36%, 50% and 64% of e+f+g. Source: https://interchange.puc.texas.gov/Documents/59142_108_1710810.PDF",
+        "years": [2028, 2029, 2030, 2031, 2032],
+        "a": [8203, 8597, 8608, 8621, 8623],
+        "b": [13806, 14496, 14851, 14991, 15036],
+        "c": [5278, 5490, 5787, 6604, 6604],
+        "d": [310, 1210, 3060, 3060, 3060],
+        "e": [20628, 24515, 26787, 27717, 28011],
+        "f": [2558, 3165, 3709, 3734, 5733],
+        "g": [400, 800, 1000, 1200, 1200],
+        "rpg_pbrp": [4986, 4970, 3924, 3624, 3030],
+        "wlpun": [2016, 4354, 5576, 6211, 7278],
+        "pclr": [7745, 10815, 11665, 11665, 11665],
+        "firm": [29327, 48521, 70889, 80377, 88409]
+      },
       "cra_pjm_dc_peak_gw": {
         "_note": "[F] Read off the CRA chart (LAS 2026-11-02, slide 13), +/-1 GW",
         "soft": {

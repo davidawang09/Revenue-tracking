@@ -1056,19 +1056,19 @@
     "above_the_documents_mw": 0,
     "grade_3_after_the_dated_document_mw": 0,
     "dated_by_end_2028_gw": [
-     13.3,
-     22.4
+     21.2,
+     23.6
     ],
     "document_gw": [
-     9.5,
-     18.6
+     17.4,
+     19.8
     ],
     "model_2027_gw": 3.8,
     "model_share_of_document": [
-     0.258,
-     0.505
+     0.242,
+     0.276
     ],
-    "note": "ERCOT's Batch Zero gives firm load by study year from 2028. The Advancing, Committed and net-metering base loads (paths e to g) are 22.4 GW in the 2028 study year (classes of 2026-09-03). The audit of 2026-12-10 disqualified 12 Advancing loads (7.6 GW). The bridge takes all of this out of 2028 and takes out 10% more for loads that are not data centers, which leaves 13.3 GW. The bridge does not count the near-term loads (paths c and d) that date 2027, and it takes out the model's whole ERCOT number for 2027 (3.8 GW). This leaves 9.5 GW, more than the 4.7 GW of the model's 2028 number that has no named site. The cover holds unless more than 36% of the 13.3 GW slips past 2028 or fails; ERCOT's own cut from the history of computational loads is 32%. ERCOT's pause on new data-center energizations had not ended in public reports at the check of 2026-12-18."
+    "note": "ERCOT's Batch Zero gives firm load by study year from 2028. After the audit, the Advancing, Committed and net-metering base loads (paths e to g) are 23.6 GW in the 2028 study year (classes of 2026-12-10, in ERCOT's presentation of 2026-12-16; was 22.4 GW in the classes of 2026-09-03, before the audit took out 12 Advancing loads of 7.6 GW in all years). The bridge takes out 10% for loads that are not data centers, which leaves 21.2 GW (was 13.3 GW, when all of the 7.6 GW came out of 2028). The bridge does not count the near-term loads (paths c and d) that date 2027, nor the 5.0 GW of path d to f loads that wait for a transmission project in 2028, and it takes out the model's whole ERCOT number for 2027 (3.8 GW). This leaves 17.4 GW (was 9.5 GW), more than the 4.7 GW of the model's 2028 number that has no named site. The cover holds unless more than 60% of the 21.2 GW slips past 2028 or fails (was 36% of 13.3 GW); ERCOT's own cut from the history of computational loads is 32%. On 2026-12-16 ERCOT told the commission that approvals to energize resume now for base loads that meet the energization conditions (WP37)."
    },
    "MISO": {
     "kind": "named",
@@ -1441,7 +1441,7 @@
    },
    "basis": "simple: the base case with power switched on changed in 2028 alone. path_scaled and chips_at_capacity: recon/out/recon.json, breakeven_power (the whole power path scaled; chips from our model, or chips at the capacity of the supply chain)."
   },
-  "outside_median_gw": 52.0,
+  "outside_median_gw": 49.1,
   "outside_range_gw": [
    15.1,
    74.6
@@ -1461,6 +1461,11 @@
     "id": "aix_2028",
     "publisher": "AIxEnergy",
     "mid_gw": 16.6
+   },
+   {
+    "id": "rystad_2028",
+    "publisher": "Rystad Energy",
+    "mid_gw": 46.2
    }
   ],
   "chance_chips_limit_2028": {
