@@ -1,0 +1,911 @@
+{
+ "about": "Dated check of the model's grid hookups by region against NERC's forecasts of peak demand (all loads) by assessment area. GW of facility capacity at the model's peak use; MW of peak. Labels: NERC values [F]; the region map, the data-center shares and the bear case [E].",
+ "as_of": "2026-12-18",
+ "sources": {
+  "ltra_2025": {
+   "title": "NERC, 2025 Long-Term Reliability Assessment (published 2026-01-29)",
+   "date": "2026-01",
+   "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf",
+   "access": "page read (PDF, the 'Demand, Resources, and Reserve Margins' table of each area)",
+   "label": "F",
+   "note": "Built from the utilities' and planners' own forecasts of 2025. Forecast for each year 2026-2035."
+  },
+  "sra_2026": {
+   "title": "NERC, 2026 Summer Reliability Assessment",
+   "date": "2026-05",
+   "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_sra_2026.pdf",
+   "access": "page read (PDF, Demand and Resource Tables)",
+   "label": "F"
+  },
+  "wra_2026_2027": {
+   "title": "NERC, 2026-2027 Winter Reliability Assessment",
+   "date": "2026-11",
+   "url": "https://www.nerc.com/globalassets/programs/rapa/ra/2026-2027_wra.pdf",
+   "access": "page read (PDF, Demand and Resource Tables)",
+   "label": "F",
+   "note": "NERC: 'Changes in modeling and methods may also contribute to year-to-year changes in forecasted net internal demand projections.'"
+  },
+  "utilitydive_2026_01_30": {
+   "title": "Utility Dive, 'NERC forecasts peak demand to rise 24% on new data center loads' (2026-01-30)",
+   "date": "2026-01-30",
+   "url": "https://www.utilitydive.com/news/nerc-10-year-peak-demand-forecast-jumps-24-on-new-data-center-loads/810955/",
+   "access": "page read",
+   "label": "F, secondary",
+   "note": "On the 2025 LTRA: summer peak demand grows by 224 GW over 10 years (24% above the 2025 peak); 'New data centers account for most of the projected increase.' No split by area."
+  }
+ },
+ "u_peak": [
+  0.65,
+  0.75,
+  0.85
+ ],
+ "region_map": {
+  "PJM": [
+   "PJM"
+  ],
+  "ERCOT": [
+   "Texas RE-ERCOT"
+  ],
+  "MISO": [
+   "MISO"
+  ],
+  "SERC": [
+   "SERC-Central",
+   "SERC-East",
+   "SERC-Southeast"
+  ],
+  "SPP": [
+   "MRO-SPP"
+  ],
+  "WECC": [
+   "WECC-Basin",
+   "WECC-Northwest",
+   "WECC-Rocky Mountain",
+   "WECC-Southwest"
+  ],
+  "NY/NE": [
+   "NPCC-New York",
+   "NPCC-New England"
+  ]
+ },
+ "region_map_note": "[E] Florida (SERC-Florida Peninsula) and California (WECC-California) are left out: no AI campus in our site lists is in either state, and NERC gives their growth to population, electrification and heat. Each is shown as a variant. Canada and Mexico areas are left out. SERC-Central also covers parts of Missouri and Kentucky; the model's SERC is the Southeast and TVA.",
+ "method": "Growth in calendar y: for a summer area, (peak y+1 less peak y-1) / 2, the mean of the two summer increases that bracket y; for WECC-Northwest (winter), the winter y/y+1 less the winter y-1/y. Capacity = growth / peak use (0.75; range 0.65-0.85), the model's own conversion of PJM's filings. Share needed = the model's median times 0.75 / NERC's growth.",
+ "regions": {
+  "PJM": {
+   "2027": {
+    "kind": "dated",
+    "model_gw": [
+     4.8,
+     6.7,
+     8.8
+    ],
+    "nerc_growth_mw": 5522,
+    "areas_mw": {
+     "PJM": 5522
+    },
+    "nerc_as_capacity_gw": 7.363,
+    "nerc_as_capacity_range_gw": [
+     6.496,
+     8.495
+    ],
+    "share_needed": 0.91,
+    "share_needed_range": [
+     0.7887,
+     1.0313
+    ],
+    "share_needed_p90": 1.1952
+   },
+   "2028": {
+    "kind": "dated",
+    "model_gw": [
+     5.1,
+     7.5,
+     10.4
+    ],
+    "nerc_growth_mw": 5954,
+    "areas_mw": {
+     "PJM": 5954
+    },
+    "nerc_as_capacity_gw": 7.939,
+    "nerc_as_capacity_range_gw": [
+     7.005,
+     9.16
+    ],
+    "share_needed": 0.9447,
+    "share_needed_range": [
+     0.8188,
+     1.0707
+    ],
+    "share_needed_p90": 1.31
+   }
+  },
+  "ERCOT": {
+   "2027": {
+    "kind": "dated",
+    "model_gw": [
+     2.0,
+     3.8,
+     6.0
+    ],
+    "nerc_growth_mw": 13446,
+    "areas_mw": {
+     "Texas RE-ERCOT": 13446
+    },
+    "nerc_as_capacity_gw": 17.929,
+    "nerc_as_capacity_range_gw": [
+     15.819,
+     20.687
+    ],
+    "share_needed": 0.212,
+    "share_needed_range": [
+     0.1837,
+     0.2402
+    ],
+    "share_needed_p90": 0.3347
+   },
+   "2028": {
+    "kind": "dated",
+    "model_gw": [
+     2.5,
+     4.8,
+     8.0
+    ],
+    "nerc_growth_mw": 12278,
+    "areas_mw": {
+     "Texas RE-ERCOT": 12278
+    },
+    "nerc_as_capacity_gw": 16.371,
+    "nerc_as_capacity_range_gw": [
+     14.445,
+     18.889
+    ],
+    "share_needed": 0.2932,
+    "share_needed_range": [
+     0.2541,
+     0.3323
+    ],
+    "share_needed_p90": 0.4887
+   }
+  },
+  "MISO": {
+   "2027": {
+    "kind": "named",
+    "model_gw": [
+     1.8,
+     3.0,
+     4.8
+    ],
+    "nerc_growth_mw": 4464,
+    "areas_mw": {
+     "MISO": 4464
+    },
+    "nerc_as_capacity_gw": 5.951,
+    "nerc_as_capacity_range_gw": [
+     5.251,
+     6.867
+    ],
+    "share_needed": 0.5041,
+    "share_needed_range": [
+     0.4369,
+     0.5713
+    ],
+    "share_needed_p90": 0.8065
+   },
+   "2028": {
+    "kind": "named",
+    "model_gw": [
+     2.5,
+     4.0,
+     6.5
+    ],
+    "nerc_growth_mw": 3590,
+    "areas_mw": {
+     "MISO": 3590
+    },
+    "nerc_as_capacity_gw": 4.786,
+    "nerc_as_capacity_range_gw": [
+     4.223,
+     5.522
+    ],
+    "share_needed": 0.8358,
+    "share_needed_range": [
+     0.7243,
+     0.9472
+    ],
+    "share_needed_p90": 1.3581
+   }
+  },
+  "SERC": {
+   "2027": {
+    "kind": "undated",
+    "model_gw": [
+     1.6,
+     2.8,
+     4.4
+    ],
+    "nerc_growth_mw": 3612,
+    "areas_mw": {
+     "SERC-Central": 616,
+     "SERC-East": 740,
+     "SERC-Southeast": 2257
+    },
+    "nerc_as_capacity_gw": 4.817,
+    "nerc_as_capacity_range_gw": [
+     4.25,
+     5.558
+    ],
+    "share_needed": 0.5813,
+    "share_needed_range": [
+     0.5038,
+     0.6588
+    ],
+    "share_needed_p90": 0.9135,
+    "with_SERC-Florida Peninsula": {
+     "nerc_growth_mw": 4062,
+     "share_needed": 0.5169
+    }
+   },
+   "2028": {
+    "kind": "dated",
+    "model_gw": [
+     2.0,
+     3.5,
+     5.5
+    ],
+    "nerc_growth_mw": 3211,
+    "areas_mw": {
+     "SERC-Central": 552,
+     "SERC-East": 420,
+     "SERC-Southeast": 2240
+    },
+    "nerc_as_capacity_gw": 4.281,
+    "nerc_as_capacity_range_gw": [
+     3.778,
+     4.94
+    ],
+    "share_needed": 0.8175,
+    "share_needed_range": [
+     0.7085,
+     0.9265
+    ],
+    "share_needed_p90": 1.2846,
+    "with_SERC-Florida Peninsula": {
+     "nerc_growth_mw": 3794,
+     "share_needed": 0.6919
+    }
+   }
+  },
+  "SPP": {
+   "2027": {
+    "kind": "undated",
+    "model_gw": [
+     0.8,
+     1.4,
+     2.3
+    ],
+    "nerc_growth_mw": 1605,
+    "areas_mw": {
+     "MRO-SPP": 1605
+    },
+    "nerc_as_capacity_gw": 2.14,
+    "nerc_as_capacity_range_gw": [
+     1.888,
+     2.469
+    ],
+    "share_needed": 0.6542,
+    "share_needed_range": [
+     0.567,
+     0.7414
+    ],
+    "share_needed_p90": 1.0748
+   },
+   "2028": {
+    "kind": "undated",
+    "model_gw": [
+     1.0,
+     1.8,
+     3.0
+    ],
+    "nerc_growth_mw": 1822,
+    "areas_mw": {
+     "MRO-SPP": 1822
+    },
+    "nerc_as_capacity_gw": 2.43,
+    "nerc_as_capacity_range_gw": [
+     2.144,
+     2.804
+    ],
+    "share_needed": 0.7407,
+    "share_needed_range": [
+     0.642,
+     0.8395
+    ],
+    "share_needed_p90": 1.2346
+   }
+  },
+  "WECC": {
+   "2027": {
+    "kind": "undated",
+    "model_gw": [
+     1.2,
+     2.2,
+     3.5
+    ],
+    "nerc_growth_mw": 2904,
+    "areas_mw": {
+     "WECC-Basin": 609,
+     "WECC-Northwest": 504,
+     "WECC-Rocky Mountain": 280,
+     "WECC-Southwest": 1511
+    },
+    "nerc_as_capacity_gw": 3.873,
+    "nerc_as_capacity_range_gw": [
+     3.417,
+     4.468
+    ],
+    "share_needed": 0.5681,
+    "share_needed_range": [
+     0.4923,
+     0.6438
+    ],
+    "share_needed_p90": 0.9038,
+    "with_WECC-California": {
+     "nerc_growth_mw": 4596,
+     "share_needed": 0.359
+    }
+   },
+   "2028": {
+    "kind": "undated",
+    "model_gw": [
+     1.5,
+     2.8,
+     4.5
+    ],
+    "nerc_growth_mw": 3472,
+    "areas_mw": {
+     "WECC-Basin": 535,
+     "WECC-Northwest": 1108,
+     "WECC-Rocky Mountain": 342,
+     "WECC-Southwest": 1488
+    },
+    "nerc_as_capacity_gw": 4.63,
+    "nerc_as_capacity_range_gw": [
+     4.085,
+     5.342
+    ],
+    "share_needed": 0.6048,
+    "share_needed_range": [
+     0.5241,
+     0.6854
+    ],
+    "share_needed_p90": 0.9719,
+    "with_WECC-California": {
+     "nerc_growth_mw": 5073,
+     "share_needed": 0.414
+    }
+   }
+  },
+  "NY/NE": {
+   "2027": {
+    "kind": "named",
+    "model_gw": [
+     0.1,
+     0.2,
+     0.5
+    ],
+    "nerc_growth_mw": 334,
+    "areas_mw": {
+     "NPCC-New York": 210,
+     "NPCC-New England": 124
+    },
+    "nerc_as_capacity_gw": 0.445,
+    "nerc_as_capacity_range_gw": [
+     0.392,
+     0.513
+    ],
+    "share_needed": 0.4498,
+    "share_needed_range": [
+     0.3898,
+     0.5097
+    ],
+    "share_needed_p90": 1.1244
+   },
+   "2028": {
+    "kind": "named",
+    "model_gw": [
+     0.1,
+     0.3,
+     0.7
+    ],
+    "nerc_growth_mw": 371,
+    "areas_mw": {
+     "NPCC-New York": 170,
+     "NPCC-New England": 201
+    },
+    "nerc_as_capacity_gw": 0.495,
+    "nerc_as_capacity_range_gw": [
+     0.436,
+     0.571
+    ],
+    "share_needed": 0.6065,
+    "share_needed_range": [
+     0.5256,
+     0.6873
+    ],
+    "share_needed_p90": 1.4151
+   }
+  }
+ },
+ "totals": {
+  "2027": {
+   "all_regions": {
+    "nerc_growth_mw": 31887,
+    "nerc_as_capacity_gw": 42.52,
+    "model_p50_sum_gw": 20.1,
+    "share_needed": 0.4728
+   },
+   "undated_regions": {
+    "regions": [
+     "SERC",
+     "SPP",
+     "WECC"
+    ],
+    "nerc_growth_mw": 8121,
+    "nerc_as_capacity_gw": 10.83,
+    "model_p50_sum_gw": 6.4,
+    "share_needed": 0.5911
+   }
+  },
+  "2028": {
+   "all_regions": {
+    "nerc_growth_mw": 30698,
+    "nerc_as_capacity_gw": 40.93,
+    "model_p50_sum_gw": 24.7,
+    "share_needed": 0.6035
+   },
+   "undated_regions": {
+    "regions": [
+     "SPP",
+     "WECC"
+    ],
+    "nerc_growth_mw": 5294,
+    "nerc_as_capacity_gw": 7.06,
+    "model_p50_sum_gw": 4.6,
+    "share_needed": 0.6517
+   }
+  }
+ },
+ "pjm_calibration": {
+  "nerc_pjm_growth_2027_mw": 5522,
+  "pjm_2025_forecast_dc_growth_2027_mw": 5411,
+  "dc_share_of_nerc_growth": 0.9799,
+  "utility_filings_2026_growth_2027_mw": [
+   7281,
+   7860
+  ],
+  "filings_as_share_of_nerc_growth": [
+   1.3185,
+   1.4235
+  ],
+  "model_share_needed": 0.91,
+  "basis": "[E] NERC's PJM numbers rest on PJM's 2025 load forecast. Its data-center July peak (grid_inputs.json, forecast_vintages_mw 2025) grows by about as much as NERC's PJM total. The utilities' filings of 2026-09-29 (utility_evidence.json) grow faster than NERC's total, thus NERC's forecast is a low bar where data centers grow fast."
+ },
+ "dc_part": {
+  "SERC": {
+   "shares": {
+    "SERC-Southeast": 0.9,
+    "SERC-Central": 0.0,
+    "SERC-East": 0.247
+   },
+   "2027": {
+    "dc_growth_mw": 2214,
+    "dc_share_of_growth": 0.6129,
+    "as_capacity_gw": 2.952,
+    "model_as_share": 0.9485
+   },
+   "2028": {
+    "dc_growth_mw": 2119,
+    "dc_share_of_growth": 0.66,
+    "as_capacity_gw": 2.826,
+    "model_as_share": 1.2387
+   }
+  },
+  "WECC": {
+   "shares": {
+    "WECC-Basin": 0.366,
+    "WECC-Northwest": 0.8,
+    "WECC-Rocky Mountain": 0.139,
+    "WECC-Southwest": 0.712
+   },
+   "2027": {
+    "dc_growth_mw": 1741,
+    "dc_share_of_growth": 0.5994,
+    "as_capacity_gw": 2.321,
+    "model_as_share": 0.9478
+   },
+   "2028": {
+    "dc_growth_mw": 2189,
+    "dc_share_of_growth": 0.6304,
+    "as_capacity_gw": 2.919,
+    "model_as_share": 0.9593
+   }
+  },
+  "basis": "SERC-Southeast 0.9: Georgia Power's growth is nearly all data centers (2025 IRP). SERC-East: its large-load adjustment (about 1,100 MW by 2034) as a share of its 2026-2034 growth. SERC-Central 0: data centers are modeled as sensitivities, not in the base forecast. Large-load additions through 2035 (NERC area text) as a share of 2026-2035 growth, times 0.8: data centers are nearly 80% of the large-load queues in the West (WECC's large-load risk assessment, 2025, via search; F2). SPP: NERC gives no data-center split for SPP: its new requests include data centers, pipelines, oil and gas, irrigation, industry and crypto."
+ },
+ "freshness": {
+  "PJM": {
+   "summer_2026_sra_less_ltra_mw": -2564,
+   "summer_areas": [
+    "PJM"
+   ],
+   "winter_change_mw": 1709,
+   "winter_change_share": 0.0121,
+   "by_area": {
+    "PJM": {
+     "winter": [
+      140827,
+      142536
+     ],
+     "winter_change_share": 0.0121,
+     "summer_2026_sra_less_ltra_mw": -2564
+    }
+   }
+  },
+  "ERCOT": {
+   "summer_2026_sra_less_ltra_mw": -11426,
+   "summer_areas": [
+    "Texas RE-ERCOT"
+   ],
+   "winter_change_mw": 2122,
+   "winter_change_share": 0.0274,
+   "by_area": {
+    "Texas RE-ERCOT": {
+     "winter": [
+      77387,
+      79509
+     ],
+     "winter_change_share": 0.0274,
+     "summer_2026_sra_less_ltra_mw": -11426
+    }
+   }
+  },
+  "MISO": {
+   "summer_2026_sra_less_ltra_mw": 753,
+   "summer_areas": [
+    "MISO"
+   ],
+   "winter_change_mw": 1964,
+   "winter_change_share": 0.0187,
+   "by_area": {
+    "MISO": {
+     "winter": [
+      105249,
+      107213
+     ],
+     "winter_change_share": 0.0187,
+     "summer_2026_sra_less_ltra_mw": 753
+    }
+   }
+  },
+  "SERC": {
+   "summer_2026_sra_less_ltra_mw": 1893,
+   "summer_areas": [
+    "SERC-Central",
+    "SERC-East",
+    "SERC-Southeast"
+   ],
+   "winter_change_mw": 6654,
+   "winter_change_share": 0.0491,
+   "by_area": {
+    "SERC-Central": {
+     "winter": [
+      42875,
+      45716
+     ],
+     "winter_change_share": 0.0663,
+     "summer_2026_sra_less_ltra_mw": 1303
+    },
+    "SERC-East": {
+     "winter": [
+      45703,
+      47686
+     ],
+     "winter_change_share": 0.0434,
+     "summer_2026_sra_less_ltra_mw": 351
+    },
+    "SERC-Southeast": {
+     "winter": [
+      47056,
+      48886
+     ],
+     "winter_change_share": 0.0389,
+     "summer_2026_sra_less_ltra_mw": 239
+    }
+   }
+  },
+  "SPP": {
+   "summer_2026_sra_less_ltra_mw": -357,
+   "summer_areas": [
+    "MRO-SPP"
+   ],
+   "winter_change_mw": 1727,
+   "winter_change_share": 0.0366,
+   "by_area": {
+    "MRO-SPP": {
+     "winter": [
+      47168,
+      48895
+     ],
+     "winter_change_share": 0.0366,
+     "summer_2026_sra_less_ltra_mw": -357
+    }
+   }
+  },
+  "WECC": {
+   "summer_2026_sra_less_ltra_mw": 689,
+   "summer_areas": [
+    "WECC-Basin",
+    "WECC-Rocky Mountain",
+    "WECC-Southwest"
+   ],
+   "winter_change_mw": 4640,
+   "winter_change_share": 0.0603,
+   "by_area": {
+    "WECC-Basin": {
+     "winter": [
+      10758,
+      11130
+     ],
+     "winter_change_share": 0.0346,
+     "summer_2026_sra_less_ltra_mw": -230
+    },
+    "WECC-Northwest": {
+     "winter": [
+      33604,
+      34003
+     ],
+     "winter_change_share": 0.0119,
+     "summer_2026_sra_less_ltra_mw": null
+    },
+    "WECC-Rocky Mountain": {
+     "winter": [
+      11501,
+      12280
+     ],
+     "winter_change_share": 0.0677,
+     "summer_2026_sra_less_ltra_mw": -488
+    },
+    "WECC-Southwest": {
+     "winter": [
+      21147,
+      24237
+     ],
+     "winter_change_share": 0.1461,
+     "summer_2026_sra_less_ltra_mw": 1407
+    }
+   }
+  },
+  "NY/NE": {
+   "summer_2026_sra_less_ltra_mw": -61,
+   "summer_areas": [
+    "NPCC-New York",
+    "NPCC-New England"
+   ],
+   "winter_change_mw": 847,
+   "winter_change_share": 0.0191,
+   "by_area": {
+    "NPCC-New York": {
+     "winter": [
+      24200,
+      24620
+     ],
+     "winter_change_share": 0.0174,
+     "summer_2026_sra_less_ltra_mw": -412
+    },
+    "NPCC-New England": {
+     "winter": [
+      20056,
+      20483
+     ],
+     "winter_change_share": 0.0213,
+     "summer_2026_sra_less_ltra_mw": 351
+    }
+   }
+  }
+ },
+ "bear": {
+  "dc_share": 0.5,
+  "basis": "[E] Bear case: data centers are only half of NERC's all-load growth in the regions with no dated data-center document. In PJM the data-center part of the forecast behind NERC's numbers is close to all of the growth (sites/nerc_check.py computes it). NERC says new data centers are most of its 10-year growth for the whole bulk system (Utility Dive, 2026-01-30), thus half is below NERC's own reading.",
+  "cuts": {
+   "2027": {
+    "regions": {
+     "SERC": {
+      "cap_gw": 2.409,
+      "model_p50_gw": 2.8,
+      "cut_gw": 0.391
+     },
+     "SPP": {
+      "cap_gw": 1.07,
+      "model_p50_gw": 1.4,
+      "cut_gw": 0.33
+     },
+     "WECC": {
+      "cap_gw": 1.937,
+      "model_p50_gw": 2.2,
+      "cut_gw": 0.264
+     }
+    },
+    "cut_gw": 0.985
+   },
+   "2028": {
+    "regions": {
+     "SPP": {
+      "cap_gw": 1.215,
+      "model_p50_gw": 1.8,
+      "cut_gw": 0.585
+     },
+     "WECC": {
+      "cap_gw": 2.315,
+      "model_p50_gw": 2.8,
+      "cut_gw": 0.485
+     }
+    },
+    "cut_gw": 1.07
+   }
+  },
+  "grid_p50_gw": {
+   "2027": 20.3,
+   "2028": 25.2
+  },
+  "grid_mult": {
+   "2027": 0.9515,
+   "2028": 0.9575
+  },
+  "runs": [
+   {
+    "id": "base",
+    "grid_mult": {},
+    "2027": {
+     "grid": [
+      14.8,
+      20.3,
+      27.4
+     ],
+     "total_on": [
+      21.9,
+      28.8,
+      37.4
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "chip_us": [
+      24.8,
+      28.6,
+      32.7
+     ],
+     "gap": [
+      -12.8,
+      -3.6,
+      4.2
+     ],
+     "base_p": 0.712,
+     "inside_view": 0.6451,
+     "reconciled": 0.4581
+    },
+    "2028": {
+     "grid": [
+      17.9,
+      25.2,
+      34.6
+     ],
+     "total_on": [
+      29.6,
+      39.8,
+      52.4
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "chip_us": [
+      23.1,
+      29.1,
+      35.9
+     ],
+     "gap": [
+      -25.1,
+      -12.2,
+      -1.2
+     ],
+     "base_p": 0.924,
+     "inside_view": 0.8982,
+     "reconciled": 0.5688
+    }
+   },
+   {
+    "id": "nerc_dc_half",
+    "grid_mult": {
+     "2027": 0.9515,
+     "2028": 0.9575
+    },
+    "2027": {
+     "grid": [
+      14.1,
+      19.3,
+      26.1
+     ],
+     "total_on": [
+      21.1,
+      27.8,
+      36.1
+     ],
+     "power_ai": [
+      23.4,
+      31.0,
+      40.3
+     ],
+     "chip_us": [
+      24.8,
+      28.6,
+      32.7
+     ],
+     "gap": [
+      -11.3,
+      -2.4,
+      5.2
+     ],
+     "base_p": 0.65,
+     "inside_view": 0.5816,
+     "reconciled": 0.4072
+    },
+    "2028": {
+     "grid": [
+      17.2,
+      24.2,
+      33.2
+     ],
+     "total_on": [
+      28.8,
+      38.7,
+      51.0
+     ],
+     "power_ai": [
+      30.1,
+      40.4,
+      53.2
+     ],
+     "chip_us": [
+      23.1,
+      29.1,
+      35.9
+     ],
+     "gap": [
+      -23.9,
+      -11.3,
+      -0.4
+     ],
+     "base_p": 0.91,
+     "inside_view": 0.8821,
+     "reconciled": 0.5489
+    }
+   }
+  ],
+  "stored": {
+   "2027": {
+    "base_p": 0.712,
+    "inside_view": 0.645,
+    "reconciled": 0.4579425
+   },
+   "2028": {
+    "base_p": 0.924,
+    "inside_view": 0.898,
+    "reconciled": 0.56887
+   }
+  },
+  "note": "The cut is a grid multiplier for 2027 and 2028 on the model's own draws (all 20 worlds of the reconciliation; a world with its own power path has that path cut). Break-even power for 2027 and the slip that makes power the limit: sites/out/site_ledger.json, evidence_2027.breakeven."
+ }
+}

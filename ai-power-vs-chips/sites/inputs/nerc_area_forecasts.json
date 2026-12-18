@@ -1,0 +1,107 @@
+{
+ "_about": "NERC forecasts of peak demand (all loads, MW) by assessment area, as published. sites/nerc_check.py tests the model's regional grid numbers for 2027 and 2028 against them. Hand-kept: edit the text, do not re-dump. Values are the 'Total Internal Demand (50/50)' row of each area's table [F]; read from the PDFs (pdftotext) on 2026-12-18.",
+ "as_of": "2026-12-18",
+ "sources": {
+  "ltra_2025": {
+   "title": "NERC, 2025 Long-Term Reliability Assessment (published 2026-01-29)",
+   "date": "2026-01",
+   "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf",
+   "access": "page read (PDF, the 'Demand, Resources, and Reserve Margins' table of each area)",
+   "label": "F",
+   "note": "Built from the utilities' and planners' own forecasts of 2025. Forecast for each year 2026-2035."
+  },
+  "sra_2026": {
+   "title": "NERC, 2026 Summer Reliability Assessment",
+   "date": "2026-05",
+   "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_sra_2026.pdf",
+   "access": "page read (PDF, Demand and Resource Tables)",
+   "label": "F"
+  },
+  "wra_2026_2027": {
+   "title": "NERC, 2026-2027 Winter Reliability Assessment",
+   "date": "2026-11",
+   "url": "https://www.nerc.com/globalassets/programs/rapa/ra/2026-2027_wra.pdf",
+   "access": "page read (PDF, Demand and Resource Tables)",
+   "label": "F",
+   "note": "NERC: 'Changes in modeling and methods may also contribute to year-to-year changes in forecasted net internal demand projections.'"
+  },
+  "utilitydive_2026_01_30": {
+   "title": "Utility Dive, 'NERC forecasts peak demand to rise 24% on new data center loads' (2026-01-30)",
+   "date": "2026-01-30",
+   "url": "https://www.utilitydive.com/news/nerc-10-year-peak-demand-forecast-jumps-24-on-new-data-center-loads/810955/",
+   "access": "page read",
+   "label": "F, secondary",
+   "note": "On the 2025 LTRA: summer peak demand grows by 224 GW over 10 years (24% above the 2025 peak); 'New data centers account for most of the projected increase.' No split by area."
+  }
+ },
+ "ltra_total_internal_demand_mw": {
+  "_note": "Summer peak, except WECC-Northwest: its table is for the winter, and the value under 2026 is the winter of 2026-27. Page: page number of the LTRA PDF.",
+  "PJM": {"page": 90, "season": "summer", "values": {"2026": 158937, "2027": 164186, "2028": 169981, "2029": 176094, "2030": 183883, "2031": 192647, "2032": 200507, "2033": 204197, "2034": 207253, "2035": 209923}},
+  "Texas RE-ERCOT": {"page": 128, "season": "summer", "values": {"2026": 94650, "2027": 104295, "2028": 121543, "2029": 128851, "2030": 138944, "2031": 144522, "2032": 148567, "2033": 149846, "2034": 152230, "2035": 154077}},
+  "MISO": {"page": 42, "season": "summer", "values": {"2026": 127071, "2027": 131107, "2028": 135998, "2029": 138286, "2030": 139631, "2031": 140959, "2032": 142003, "2033": 142789, "2034": 143754, "2035": 143754}},
+  "SERC-Central": {"page": 95, "season": "summer", "values": {"2026": 43066, "2027": 43512, "2028": 44298, "2029": 44616, "2030": 45280, "2031": 45975, "2032": 46034, "2033": 46168, "2034": 46412, "2035": 46619}},
+  "SERC-East": {"page": 102, "season": "summer", "values": {"2026": 44414, "2027": 45289, "2028": 45893, "2029": 46128, "2030": 46646, "2031": 47256, "2032": 47776, "2033": 48445, "2034": 48870, "2035": 49313}},
+  "SERC-Southeast": {"page": 120, "season": "summer", "values": {"2026": 48386, "2027": 50648, "2028": 52900, "2029": 55127, "2030": 56624, "2031": 57544, "2032": 57978, "2033": 58552, "2034": 59004, "2035": 59166}},
+  "SERC-Florida Peninsula": {"page": 112, "season": "summer", "values": {"2026": 54477, "2027": 54933, "2028": 55377, "2029": 56099, "2030": 56666, "2031": 57414, "2032": 58267, "2033": 58972, "2034": 59724, "2035": 60415}},
+  "MRO-SPP": {"page": 59, "season": "summer", "values": {"2026": 57479, "2027": 59121, "2028": 60689, "2029": 62766, "2030": 64475, "2031": 66283, "2032": 66982, "2033": 67570, "2034": 68049, "2035": 68622}},
+  "WECC-Basin": {"page": 138, "season": "summer", "values": {"2026": 14794, "2027": 15326, "2028": 16012, "2029": 16396, "2030": 16762, "2031": 17099, "2032": 17202, "2033": 17268, "2034": 17344, "2035": 17467}},
+  "WECC-Northwest": {"page": 154, "season": "winter", "values": {"2026": 34426, "2027": 34930, "2028": 36038, "2029": 37017, "2030": 37939, "2031": 38821, "2032": 39455, "2033": 40083, "2034": 40563, "2035": 41064}},
+  "WECC-Rocky Mountain": {"page": 159, "season": "summer", "values": {"2026": 14004, "2027": 14338, "2028": 14565, "2029": 15021, "2030": 15442, "2031": 15873, "2032": 16306, "2033": 16764, "2034": 17207, "2035": 17297}},
+  "WECC-Southwest": {"page": 163, "season": "summer", "values": {"2026": 37407, "2027": 38911, "2028": 40429, "2029": 41887, "2030": 43551, "2031": 44772, "2032": 45664, "2033": 46317, "2034": 47226, "2035": 47988}},
+  "WECC-California": {"page": 147, "season": "summer", "values": {"2026": 58165, "2027": 60060, "2028": 61547, "2029": 63261, "2030": 65221, "2031": 66879, "2032": 68315, "2033": 69759, "2034": 71373, "2035": 73017}},
+  "NPCC-New York": {"page": 74, "season": "summer", "values": {"2026": 31990, "2027": 32280, "2028": 32410, "2029": 32620, "2030": 32910, "2031": 33190, "2032": 33520, "2033": 33870, "2034": 34170, "2035": 34500}},
+  "NPCC-New England": {"page": 68, "season": "summer", "values": {"2026": 24877, "2027": 24945, "2028": 25124, "2029": 25347, "2030": 25557, "2031": 25821, "2032": 26123, "2033": 26486, "2034": 26897, "2035": 27331}}
+ },
+ "sra_2026_summer_mw": {
+  "_note": "Total Internal Demand (50/50) for the summer: [2025 SRA forecast of summer 2025, 2026 SRA forecast of summer 2026].",
+  "PJM": [154144, 156373], "Texas RE-ERCOT": [85151, 83224], "MISO": [125313, 127824],
+  "SERC-Central": [42765, 44369], "SERC-East": [44015, 44765], "SERC-Southeast": [47049, 48625], "SERC-Florida Peninsula": [52987, 54477],
+  "MRO-SPP": [56168, 57122],
+  "WECC-Basin": [14214, 14564], "WECC-Northwest": [29157, 30479], "WECC-Rocky Mountain": [13848, 13516], "WECC-Southwest": [35321, 38814], "WECC-California": [54797, 55073],
+  "NPCC-New York": [31471, 31578], "NPCC-New England": [25202, 25228]
+ },
+ "wra_winter_mw": {
+  "_note": "Total Internal Demand (50/50) for the winter: [2025-2026 WRA forecast, 2026-2027 WRA forecast]. WECC-California is 'WECC-CA' in the WRA.",
+  "PJM": [140827, 142536], "Texas RE-ERCOT": [77387, 79509], "MISO": [105249, 107213],
+  "SERC-Central": [42875, 45716], "SERC-East": [45703, 47686], "SERC-Southeast": [47056, 48886], "SERC-Florida Peninsula": [48628, 49209],
+  "MRO-SPP": [47168, 48895],
+  "WECC-Basin": [10758, 11130], "WECC-Northwest": [33604, 34003], "WECC-Rocky Mountain": [11501, 12280], "WECC-Southwest": [21147, 24237], "WECC-California": [36281, 35807],
+  "NPCC-New York": [24200, 24620], "NPCC-New England": [20056, 20483]
+ },
+ "area_text": [
+  {"area": "SERC-East", "page": 107, "label": "F", "large_load_mw": 1100, "growth_years": "2025-2034",
+   "text": "Large new loads, especially data centers and other industrial facilities, 'are accounted for via a post-modeling stochastic adjustment from active projects and are a significant driver, contributing approximately 1,100 MW by 2034.'"},
+  {"area": "SERC-Central", "page": 98, "label": "F", "large_load_mw": 0,
+   "text": "Data centers and large commercial or industrial loads 'can substantially increase demand and are often modeled as sensitivities in reliability studies.' We take this as: few data centers in the base forecast."},
+  {"area": "SERC-Southeast", "page": 124, "label": "F",
+   "text": "'Data centers are a significant and highly uncertain consideration, capable of substantially increasing demand.' Georgia Power's 2025 IRP puts nearly all of its peak growth to the winter of 2031 on data centers (Utility Dive, 2025)."},
+  {"area": "MRO-SPP", "page": 61, "label": "F",
+   "text": "SPP 'has received new load requests for data center, pipeline, oil and gas, irrigation and industrial load', some oil and gas load decreased, and crypto load is a concern. The members' aggregated forecast 'is tracking at a lower demand level than what the BA has seen in recent peak season.' No data-center split."},
+  {"area": "WECC-Basin", "page": 141, "label": "F", "large_load_mw": 1223, "growth_years": "to 2035",
+   "text": "Primary drivers are data centers and semiconductor manufacturing. 'Large-load additions in the forecast are 1,223 MW through 2035.'"},
+  {"area": "WECC-Northwest", "page": 157, "label": "F", "large_load_mw": 7652, "growth_years": "to 2035",
+   "text": "Drivers include data centers and semiconductor manufacturing. 'Large-load additions in the forecast are 7,652 MW through 2035.'"},
+  {"area": "WECC-Rocky Mountain", "page": 161, "label": "F", "large_load_mw": 574, "growth_years": "to 2035",
+   "text": "Primary drivers are data centers, commercial customer growth and industrial customer growth. Large-load additions in the forecast are 574 MW through 2035."},
+  {"area": "WECC-Southwest", "page": 165, "label": "F", "large_load_mw": 9422, "growth_years": "to 2035",
+   "text": "Average growth 3.9% a year. 'The primary drivers are data centers, industrial electrification, residential electrification, and residential customer growth.' Large-load additions in the forecast are 9,422 MW through 2035."},
+  {"area": "WECC-California", "page": 149, "label": "F", "large_load_mw": 4993, "growth_years": "to 2035",
+   "text": "Primary drivers are transportation electrification and load for extreme heat. Large-load additions in the forecast are 4,993 MW through 2035."}
+ ],
+ "region_map": {
+  "PJM": ["PJM"], "ERCOT": ["Texas RE-ERCOT"], "MISO": ["MISO"],
+  "SERC": ["SERC-Central", "SERC-East", "SERC-Southeast"], "SPP": ["MRO-SPP"],
+  "WECC": ["WECC-Basin", "WECC-Northwest", "WECC-Rocky Mountain", "WECC-Southwest"], "NY/NE": ["NPCC-New York", "NPCC-New England"]
+ },
+ "region_map_note": "[E] Florida (SERC-Florida Peninsula) and California (WECC-California) are left out: no AI campus in our site lists is in either state, and NERC gives their growth to population, electrification and heat. Each is shown as a variant. Canada and Mexico areas are left out. SERC-Central also covers parts of Missouri and Kentucky; the model's SERC is the Southeast and TVA.",
+ "dc_share_estimates": {
+  "_note": "[E] Data-center share of NERC's all-load growth near 2027, from NERC's own area text. Used only to show the data-center part of NERC's growth; the bear case uses one share for all three regions.",
+  "SERC": {"parts": {"SERC-Southeast": 0.9, "SERC-East": "large_load_share", "SERC-Central": 0.0},
+           "basis": "SERC-Southeast 0.9: Georgia Power's growth is nearly all data centers (2025 IRP). SERC-East: its large-load adjustment (about 1,100 MW by 2034) as a share of its 2026-2034 growth. SERC-Central 0: data centers are modeled as sensitivities, not in the base forecast."},
+  "WECC": {"large_load_dc_share": 0.8,
+           "basis": "Large-load additions through 2035 (NERC area text) as a share of 2026-2035 growth, times 0.8: data centers are nearly 80% of the large-load queues in the West (WECC's large-load risk assessment, 2025, via search; F2)."},
+  "SPP": {"basis": "NERC gives no data-center split for SPP: its new requests include data centers, pipelines, oil and gas, irrigation, industry and crypto."}
+ },
+ "bear_dc_share": 0.5,
+ "bear_basis": "[E] Bear case: data centers are only half of NERC's all-load growth in the regions with no dated data-center document. In PJM the data-center part of the forecast behind NERC's numbers is close to all of the growth (sites/nerc_check.py computes it). NERC says new data centers are most of its 10-year growth for the whole bulk system (Utility Dive, 2026-01-30), thus half is below NERC's own reading."
+}

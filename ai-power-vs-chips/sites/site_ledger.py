@@ -13,7 +13,8 @@ The ledger joins three lists and counts each site one time:
 It then compares the named capacity with the gap model (grid hookups by region, on-site load) for 2026, 2027 and 2028.
 It also grades the 2027 and 2028 numbers by quality of evidence. The evidence is the named sites, the utility and grid-operator
 documents (sites/inputs/utility_evidence.json) and the air permits of on-site plants (sites/inputs/onsite_permits.json).
-It reads sites/out/texas_freeze_2028.json and sites/out/arrival_base_rates.json (on-time base rates) when they match its own numbers.
+It reads sites/out/texas_freeze_2028.json, sites/out/arrival_base_rates.json (on-time base rates) and sites/out/nerc_check.json (NERC's dated
+forecasts by area, WP27) when they match its own numbers.
 All values are facility MW or GW. No web access. Classes and matches set by hand below are estimates [E].
 """
 import csv, json, os, re, sys, collections, datetime
@@ -559,6 +560,44 @@ t_pjm = table(["Utility", "Measure", "2026, MW", "2027, MW", "2028, MW", "Increa
     [u_row(u) for u in pjm_u] + [["<b>Sum of the nine filings</b>", "", "", "", "", f"<b>{n0(f27[0])} to {n0(f27[1])}</b>", f"<b>{n0(f28)}</b>", ""],
                                  ["The model: increase in the July peak", "", "", "", "", n0(PJ["inc_2027_mw"][1]), n0(PJ["inc_2028_mw"][1]), "After the model's cut to the filings"]], num=(2, 3, 4, 5, 6))
 pjm_other = "<ul>" + "".join(f"<li>{esc(t)}</li>" for t in UTIL["regions"]["PJM"]["other"]) + "</ul>"
+# ---------- WP27: NERC's dated forecasts by area (sites/nerc_check.py) ----------
+def _and(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+NCK_P = f"{out_dir}/nerc_check.json"; nck_ok = False; NCK = {}
+if os.path.exists(NCK_P):
+    NCK = J(NCK_P)
+    nck_ok = (all(NCK["regions"][k][str(y)]["model_gw"] == REG_MODEL[y][k] for k in REGIONS for y in (2027, 2028))
+              and all(abs(NCK["bear"]["stored"][str(y)]["inside_view"] - G["weighted"][str(y)]) < 1e-9 for y in (2027, 2028)))
+if not nck_ok: print("sites/out/nerc_check.json is missing or out of date: run sites/nerc_check.py, then this script again", file=sys.stderr)
+if nck_ok:
+    NR = NCK["regions"]; NT = NCK["totals"]["2027"]; NPC = NCK["pjm_calibration"]; NDP = NCK["dc_part"]; NF = NCK["freshness"]
+    NB0, NB1 = NCK["bear"]["runs"][0], NCK["bear"]["runs"][1]; NBC = NCK["bear"]["cuts"]; und27 = NT["undated_regions"]["regions"]
+    DOCK = {"dated": "dated document", "undated": "document with no year", "named": "named sites"}
+    t_nerc = table(["Region", "Model, GW", "NERC's growth in 2027 as capacity, GW", "Share of NERC's growth that the model needs", "Evidence for the data-center load"],
+        [[k, rng(NR[k]["2027"]["model_gw"]), hu(NR[k]["2027"]["nerc_as_capacity_gw"]), pct(NR[k]["2027"]["share_needed"], 1), DOCK[NR[k]["2027"]["kind"]]] for k in REGIONS]
+        + [["<b>All seven</b>", f"<b>{hu(NT['all_regions']['model_p50_sum_gw'])}</b>", f"<b>{hu(NT['all_regions']['nerc_as_capacity_gw'])}</b>", f"<b>{pct(NT['all_regions']['share_needed'], 1)}</b>", ""]], num=(1, 2, 3))
+    def _p(r, y, k): return pct(r[str(y)][k], 1)
+    _a, _b = pct(NDP['SERC']['2027']['model_as_share'], 1), pct(NDP['WECC']['2027']['model_as_share'], 1)
+    _dcm = f"The model's numbers are {_a} of these parts in both regions" if _a == _b else f"The model's numbers are {_a} and {_b} of these parts"
+    sec3d = (f"<h3>3d. A dated check for every region: NERC's forecast of peak demand</h3>"
+             f"<p>NERC's Long-Term Reliability Assessment (January 2026) forecasts peak demand for each year and each area, from the utilities' own forecasts of 2025 [F]. "
+             f"We turn its growth in calendar 2027 into capacity with the model's own conversion (the mean of the two summer increases that bracket the year, divided by peak use of {hu(NCK['u_peak'][1], 2)}). "
+             f"NERC counts all loads, not only data centers, and its forecast is not a contract. Thus it can show a regional number that is too high; it cannot show one that is too low.</p>{t_nerc}"
+             f"<p class=sub>Areas: SERC = SERC-Central, SERC-East and SERC-Southeast; WECC = Basin, Northwest (a winter table), Rocky Mountain and Southwest; NY/NE = New York and New England. "
+             f"Florida and California are left out (no AI campus in our lists); with them, the share is {pct(NR['SERC']['2027']['with_SERC-Florida Peninsula']['share_needed'], 1)} for SERC and {pct(NR['WECC']['2027']['with_WECC-California']['share_needed'], 1)} for WECC. Source: sites/out/nerc_check.json.</p>"
+             f"<ul><li><b>Every region fits.</b> The model needs {pct(NT['all_regions']['share_needed'], 1)} of NERC's growth in the seven regions, and {pct(NT['undated_regions']['share_needed'], 1)} in {_and(und27)}, which have no dated document for data centers.</li>"
+             f"<li><b>NERC is a low bar where data centers grow fast.</b> In PJM, the data-center forecast behind NERC's numbers (PJM, 2025) is {pct(NPC['dc_share_of_nerc_growth'], 1)} of NERC's growth, and the utilities' filings of 2026-09-29 are {hu(NPC['filings_as_share_of_nerc_growth'][0], 2)} to {hu(NPC['filings_as_share_of_nerc_growth'][1], 2)} times NERC's growth. The model needs {pct(NPC['model_share_needed'], 1)} in PJM.</li>"
+             f"<li><b>The data-center part [E].</b> From NERC's own text, data centers are about {pct(NDP['SERC']['2027']['dc_share_of_growth'], 1)} of the SERC growth (SERC-Southeast mostly data centers; SERC-East about 1.1 GW of large loads by 2034; SERC-Central keeps data centers out of its base forecast) and about {pct(NDP['WECC']['2027']['dc_share_of_growth'], 1)} of the WECC growth (large-load additions by area, times 0.8). "
+             f"{_dcm} ({hu(NDP['SERC']['2027']['as_capacity_gw'])} and {hu(NDP['WECC']['2027']['as_capacity_gw'])} GW). NERC gives no data-center split for SPP, where the model needs {pct(NR['SPP']['2027']['share_needed'], 1)} of the growth, and {pct(NR['SPP']['2027']['share_needed_p90'], 1)} at its P90.</li>"
+             f"<li><b>Later reports moved up in SERC and the West.</b> NERC's winter forecasts for 2026/27 are {pct(NF['SERC']['winter_change_share'], 1)} (SERC), {pct(NF['WECC']['winter_change_share'], 1)} (WECC) and {pct(NF['SPP']['winter_change_share'], 1)} (SPP) above the winter before. In May, NERC's summer 2026 forecast for SPP was {gw(-NF['SPP']['summer_2026_sra_less_ltra_mw'], 2)} GW below January's. NERC: changes in models and methods also move these numbers.</li>"
+             f"<li><b>Bear case [E].</b> If data centers are only {pct(NCK['bear']['dc_share'], 1)} of NERC's growth in the regions with no dated document, the model's power falls by {hu(NBC['2027']['cut_gw'])} GW in 2027 (to {hu(NB1['2027']['total_on'][1])} GW) and by {hu(NBC['2028']['cut_gw'])} GW in 2028 (WECC and SPP; SERC has a dated document for 2028). "
+             f"The chance that chips are the limit in 2027 falls from {_p(NB0, 2027, 'base_p')} to {_p(NB1, 2027, 'base_p')} in the base case, from {_p(NB0, 2027, 'inside_view')} to {_p(NB1, 2027, 'inside_view')} in the inside view and from {_p(NB0, 2027, 'reconciled')} to {_p(NB1, 2027, 'reconciled')} in the reconciled view. "
+             f"In 2028: {_p(NB0, 2028, 'base_p')} to {_p(NB1, 2028, 'base_p')}, {_p(NB0, 2028, 'inside_view')} to {_p(NB1, 2028, 'inside_view')}, and {_p(NB0, 2028, 'reconciled')} to {_p(NB1, 2028, 'reconciled')}. "
+             f"2027 power stays above the break-even of {hu(breakeven)} GW (section 6). "
+             f"This case is harder than NERC's own reading: NERC says new data centers are most of its ten-year growth for the whole system [F, secondary].</li>"
+             f"<li><b>Grades do not change.</b> {_and(und27)} stay in grade 3: NERC's forecast has a year, but it does not count data centers alone and it is not a contract.</li></ul>")
+else:
+    sec3d = "<h3>3d. A dated check for every region</h3><p>This check needs a run of sites/nerc_check.py.</p>"
+nerc_read = (f" NERC's dated forecast has room for the grid line in every region: in {_and(NCK['totals']['2027']['undated_regions']['regions'])}, which have no dated document, the model needs {pct(NCK['totals']['2027']['undated_regions']['share_needed'], 1)} of NERC's growth in 2027 (section 3d)." if nck_ok else "")
 def facts(k): return "<ul>" + "".join(f'<li>{esc(f["text"])} {link(f["url"])}</li>' for f in UTIL["regions"][k]["facts"]) + "</ul>"
 t_cls = table(["Class", "Meaning", "Project list: nameplate in 2027, GW", "Share", "Load in the model, GW", "Permits and owner plans found, GW", "Grade"],
     [[c, esc(v["text"]), gw(v["project_list_nameplate_mw"], 2), pct(v["project_list_nameplate_mw"], np_sum), hu(v["load_gw"], 2), gw(v["permits_found_mw"], 2) if v["permits_found_mw"] else "none", v["grade"]]
@@ -886,6 +925,7 @@ ul{{margin:6px 0 6px 20px;padding:0}} li{{margin:4px 0}} .foot{{color:#5a6474;fo
 <h3>3a. PJM: what each utility filed on 2026-09-29</h3>{t_pjm}{pjm_other}
 <h3>3b. ERCOT: the documents</h3>{facts("ERCOT")}
 <h3>3c. SERC, WECC and SPP: the documents</h3><p><b>SERC.</b></p>{facts("SERC")}<p><b>WECC.</b></p>{facts("WECC")}<p><b>SPP.</b></p>{facts("SPP")}
+{sec3d}
 <h2>4. On-site power: air permits</h2>
 <p>The model's on-site number comes from equipment: the makers' delivery lists and a list of {len(perm_rows)} project rows. This section gives each row a permit class.</p>{t_cls}
 <p>"Load in the model" is the model's on-site load ({hu(on_p50)} GW) multiplied by the share of the class in the project list. "Permits and owner plans found" is the full size of the plants in the list below. A plant can start during more than one year.</p>
@@ -899,7 +939,7 @@ ul{{margin:6px 0 6px 20px;padding:0}} li{{margin:4px 0}} .foot{{color:#5a6474;fo
 <p>The model gives a weight of 70% to the base case and 30% to the case with grid hookups at the pace of the government data. With these weights, the chance that chips are the limit in 2027 is {pct(EV['weighted_chance_chips_limit_2027'], 1)}.</p>
 <p>Texas is at least {hu(TX['total_gw'])} GW of the {hu(tot_p50)} GW ({pct(TX['total_gw'], tot_p50)}): {hu(TX['ercot_grid_gw'])} GW of grid hookups in ERCOT and {hu(TX['onsite_load_gw'])} GW of on-site load at projects in Texas. These rules and decisions can change the number:</p>{rules}
 <p>Dates that can move a number to a different grade: 2026-12-17, the Texas utility commission took up ERCOT's reports (ERCOT's pause; no outcome was found at the check of 2026-12-18). 2026-12-18, PJM reviews the utilities' requests. 2027-01-19, the new Texas governor takes office. The New Mexico decision on the Project Jupiter permit has no date.</p>
-<p><b>The analyst's reading [I].</b> The documents support the grid line. In PJM and ERCOT the dated documents are {hu(min(doc_x))} to {hu(max(doc_x))} times the model's numbers. The on-site line has support between {hu(otp['btm_load'][1])} GW of load (the pace of the project trackers) and {hu(on_p50)} GW (the model). Thus the evidence supports {hu(otp['total_on'][1])} to {hu(tot_p50)} GW for 2027, and the model's median is at the top of this range. The call that chips are the limit in 2027 needs more than approximately {hu(breakeven)} GW.</p>
+<p><b>The analyst's reading [I].</b> The documents support the grid line. In PJM and ERCOT the dated documents are {hu(min(doc_x))} to {hu(max(doc_x))} times the model's numbers.{nerc_read} The on-site line has support between {hu(otp['btm_load'][1])} GW of load (the pace of the project trackers) and {hu(on_p50)} GW (the model). Thus the evidence supports {hu(otp['total_on'][1])} to {hu(tot_p50)} GW for 2027, and the model's median is at the top of this range. The call that chips are the limit in 2027 needs more than approximately {hu(breakeven)} GW.</p>
 {sec8}
 <h2>8. Named sites against the model, by year</h2>{t_sum}
 <p>A company-dated phase moves capacity from 2028 to 2027. This is why its 2028 value is negative. The tracker steps by half-year are: {", ".join(f"{k}: {gw(v)} GW" for k, v in H.items())}.</p>

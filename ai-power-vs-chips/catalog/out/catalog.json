@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 40,
- "n_files": 195,
+ "n_assets": 41,
+ "n_files": 202,
  "assets": [
   {
    "id": "sites_epoch",
@@ -55,6 +55,10 @@
      "what": "Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted"
     },
     {
+     "path": "sites/inputs/nerc_area_forecasts.json",
+     "what": null
+    },
+    {
      "path": "sites/inputs/onsite_permits.json",
      "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application)"
     },
@@ -65,6 +69,10 @@
     {
      "path": "sites/inputs/utility_evidence.json",
      "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region; Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC, and ERCOT's verified Batch Zero base load for the 2028 study year as the 2028 date for ERCOT), checks against independent trackers, and state rules"
+    },
+    {
+     "path": "sites/nerc_check.py",
+     "what": null
     },
     {
      "path": "sites/ontime_backtest.py",
@@ -80,6 +88,10 @@
     },
     {
      "path": "sites/out/epoch_us_sites_rollup.json",
+     "what": null
+    },
+    {
+     "path": "sites/out/nerc_check.json",
      "what": null
     },
     {
@@ -119,8 +131,8 @@
      "what": "Texas-freeze cases for 2028: runs the cases that `sites/site_ledger.py` writes (`evidence_2028.texas.freeze_cases`) on the gap model's draws, with the chance that chips are the limit in the base case, the inside view and the reconciled view. Runs the part of `model/gap_model_v4.py` before the scenario loop and writes none of the model's outputs. Writes `sites/out/texas_freeze_2028.json`. Order: the ledger, this script, the ledger again"
     }
    ],
-   "n_files": 23,
-   "bytes": 575276,
+   "n_files": 26,
+   "bytes": 627746,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -164,6 +176,10 @@
      "what": "Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted"
     },
     {
+     "path": "sites/inputs/nerc_area_forecasts.json",
+     "what": null
+    },
+    {
      "path": "sites/inputs/onsite_permits.json",
      "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application)"
     },
@@ -176,8 +192,8 @@
      "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region; Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC, and ERCOT's verified Batch Zero base load for the 2028 study year as the 2028 date for ERCOT), checks against independent trackers, and state rules"
     }
    ],
-   "n_files": 5,
-   "bytes": 124120,
+   "n_files": 6,
+   "bytes": 135877,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 21,
     "sites/inputs/onsite_permits.json::rows": 25,
@@ -276,6 +292,55 @@
     "sites/inputs/ontime_backtest.json::sources": 57
    },
    "last_commit": "2026-12-18",
+   "access_check": null
+  },
+  {
+   "id": "sites_nerc_check",
+   "ws": "WP27",
+   "title": "NERC's dated forecasts of peak demand by area against the model's grid hookups by region (2027-2028)",
+   "side": "power",
+   "link": "grid, sites",
+   "record": "assessment area (15: summer or winter peak, total internal demand 2026-2035, page) + the summer 2026 and winter 2026/27 forecasts of the later assessments + area text on large loads (page, MW) + region map (7 model regions) + data-center share estimate (SERC and WECC areas) + bear case",
+   "count": [
+    "sites/inputs/nerc_area_forecasts.json::sources",
+    "sites/inputs/nerc_area_forecasts.json::area_text",
+    "sites/inputs/nerc_area_forecasts.json::region_map"
+   ],
+   "paths": [
+    "sites/nerc_check.py",
+    "sites/inputs/nerc_area_forecasts.json",
+    "sites/out/nerc_check.json"
+   ],
+   "source": "NERC 2025 Long-Term Reliability Assessment (published 2026-01-29), 2026 Summer Reliability Assessment (May 2026) and 2026-2027 Winter Reliability Assessment (November 2026), PDFs read in full; Utility Dive on the 2025 assessment (2026-01-30); WECC's large-load risk assessment (2025) through search",
+   "source_type": "reliability body, trade press",
+   "host": "www.nerc.com; www.utilitydive.com; search snippets",
+   "access": "open",
+   "as_of": "2026-12-18",
+   "label": "F / F2 / E / I",
+   "gap": "NERC's numbers are peak demand of all loads, built from the utilities' forecasts of 2025: they date growth, not data centers. The data-center shares for SERC and WECC are our estimates [E]; NERC gives no split for SPP. A dated forecast can show that a regional number is too high, not that it is too low: in PJM the utilities' filings of 2026-09-29 grow 1.32-1.42 times as fast as NERC's PJM numbers.",
+   "feeds": "section 3d and the analyst reading of the site ledger (sites/site_ledger.py); the audit's grid row; the summary report (site check and catalysts); the thirty-second update of the main tab; the supply tab's grid section; the database tab",
+   "files": [
+    {
+     "path": "sites/inputs/nerc_area_forecasts.json",
+     "what": null
+    },
+    {
+     "path": "sites/nerc_check.py",
+     "what": null
+    },
+    {
+     "path": "sites/out/nerc_check.json",
+     "what": null
+    }
+   ],
+   "n_files": 3,
+   "bytes": 45590,
+   "record_counts": {
+    "sites/inputs/nerc_area_forecasts.json::sources": 4,
+    "sites/inputs/nerc_area_forecasts.json::area_text": 9,
+    "sites/inputs/nerc_area_forecasts.json::region_map": 7
+   },
+   "last_commit": null,
    "access_check": null
   },
   {
@@ -1907,7 +1972,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 169591,
+   "bytes": 169944,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 79,
