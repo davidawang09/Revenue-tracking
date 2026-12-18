@@ -150,5 +150,5 @@ Model basis: facility GW = chip TDP x 1.9 (WS15); non-China vendors unless marke
 | ... from a higher inference share | - | 1.29 | 1.10 | 1.09 | 1.00 | 1.06 |
 
 Google check: Google's 3.2 quadrillion tokens a month (May 2026) over its own TPU fleet gives a use factor of 0.256 (0.180-0.379); our 2026 draw is 0.174 (0.113-0.259) (Google / ours = 1.47).
-Demand growth (x a year): Google all surfaces 6.7 (May 2025 to May 2026); Google API 4.0 (Oct 2026, year on year); OpenAI API about 9.0 (annualized, Oct 2025 to Mar 2026); Microsoft about 2.9 (annualized); OpenRouter paid tokens 52x (Jan to Nov 2026).
+Demand growth (x a year): Google all surfaces 6.7 (May 2025 to May 2026); Google API 4.0 (Oct 2026, year on year); OpenAI API about 9.0 (annualized, Oct 2025 to Mar 2026); Microsoft about 2.9 (annualized); OpenRouter paid tokens 52x (Jan to Nov 2026); ByteDance Doubao about 6.0 (Dec 2026, year on year; about 12.2 quadrillion a month; China, outside our basis).
 

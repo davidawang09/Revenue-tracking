@@ -87,6 +87,12 @@ Facts [F]: Morgan Stanley's supply-chain checks, via Economy Tribune and Seoul E
 
 First new Korean or Japanese NAND fab output: 2029. Our NAND bit supply growth at P50 [E]: 2027 27.5%, 2028 20.0%.
 
+## Phones (WP52)
+
+Facts [F]: TrendForce (17 Dec 2026): global smartphone production fell to 263 million units in 3Q26, down about 4.5% QoQ and 19.9% YoY, as low-cost memory stock ran out and memory contract prices kept rising; full-year 2026 production 1.06-1.08 billion units; in 2027, pulled-forward purchases and DRAM prices that may keep rising through 1H27 push phone prices up in every segment, and some buyers turn to used phones or keep phones longer
+
+Our 2027 mobile DRAM bit demand [E]: 0.92 / 0.97 / 1.02 of 2026 (P10 / P50 / P90); mobile is 25% of 2026 standard DRAM bits. 2027 standard DRAM balance at P50 [E]: -2.5% in our base, -1.4% if mobile falls 5 points more, -1.0% if mobile falls 10%.
+
 ## Verdict
 
 - Bit growth [E]: Micron's 'low-20%' view of industry DRAM bit shipments fits our 2027 (20.6% P50) but sits below our 2028 range (32.4% P50; P10 25.1%); only about 3% of our 2028 draws are that low.
@@ -98,6 +104,7 @@ First new Korean or Japanese NAND fab output: 2029. Our NAND bit supply growth a
 - NAND price [E]: our 2028 NAND path (2028 average 0.77 of 2027) is a set pace, not tied to our NAND balance: it implies a price elasticity of 0.15, against 0.3-0.5 in the DRAM rule. At the rule the 2028 average is 0.91 of 2027 at our own surplus (0.88-0.93) and 0.96 at Micron's pace; NAND revenue in calendar 2028 is then 18% or 29% above our base.
 - NAND contract [E]: the November contract price of mainstream 128Gb MLC NAND fell 8.0% on the month, the first fall since late 2024, and TrendForce sees NAND contract prices turn down in 1Q27, with falls that may deepen through 2027. That fits our 2027 NAND path; it is also the main bear case for the 2028 NAND upside above.
 - Micron fabs [E]: Micron's dates (ID1 and Tongluo in mid-2027; Japan and ID2 in mid-2028) are the same fabs as our Micron adds (+50k wafers a month in 2027 and +115k in 2028, or 13% and 27% on the year before) and within about a quarter of our timing. Construction nears half of FY2027 capex (about one-third in FY2026), so capex growth overstates near-term tool adds; this supports reading Micron's low-20% bit view as a capacity limit, not only as discipline [I].
+- Phones [E]: smartphone production fell 19.9% YoY in 3Q26 (263 million) and TrendForce sees more pressure in 2027. Our 2027 mobile DRAM bit demand already falls 3% at P50 (-8% to +2%), so the signal fits our base. Mobile is 25% of 2026 standard DRAM bits, so each 5 points of deeper mobile fall cuts 2027 standard DRAM demand by about 1.25 points of 2026 demand and moves our 2027 P50 balance from -2.5% to -1.4%; a 10% mobile fall moves it to -1.0%. Both stay below zero, so phones soften the 2027 DRAM shortage but do not end it [I].
 - NAND capex [E]: Samsung and SK hynix add little NAND wafer capacity before 2029 (Samsung limited for 18-24 months; SK hynix's M17 runs from 1H29; Kioxia and SanDisk's Kitakami from FY2029), so 2028 NAND bits come mostly from process migration. Our 2028 NAND bit supply growth (20% at P50; 15-27%) is already below 2027 (27.5%), so this fits our supply side; with the makers holding wafers flat, it supports the WP49 read that our 2028 NAND price path (0.77 of 2027) is low. The November contract fall stays the bear case.
 
-Checks: 8 of 8 pass.
+Checks: 10 of 10 pass.

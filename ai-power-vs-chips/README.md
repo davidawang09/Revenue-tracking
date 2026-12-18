@@ -4754,6 +4754,96 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Demand signals: ByteDance tokens, Chinese budgets and phones (WP52; 2026-12-18)
+
+Result [I]: three TrendForce items (2-18 December) test the demand side and
+change no number. (1) Token demand keeps pace with the fleet in 2027: the
+latest counts grow 4-6x a year (Google's API 4.0x in October 2026;
+ByteDance's Doubao 6x in December 2026), against our fleet output growth of
+4.9x in 2027 (3.8-6.3x) and 3.1x in 2028. So the 4x-a-year case in step 8 is
+the live one for 2028: the fleet runs short and token prices hold, which
+helps buyers fund the 2028 outlooks. (2) China's move away from Nvidia is
+small against Nvidia's outlook: Tencent's whole 2027 Nvidia budget (at least
+RMB 30 billion, about $4.2B) is about 0.6% of the $671B outlook in step 5,
+and the part that may move is about 0.3%; our chip count is non-China. (3)
+Weak phones do not end the 2027 DRAM shortage: our 2027 mobile DRAM bits
+already fall 3% at P50, and a 10% fall moves the 2027 standard DRAM balance
+only from -2.5% to -1.0% at P50.
+
+Facts [F] (TrendForce pages opened in full on 18 December 2026):
+- ByteDance (18 December, citing The Paper, the South China Morning Post and
+  Commercial Times): Doubao models process 400 trillion tokens a day, up
+  sixfold year on year (about 12.2 quadrillion a month); the large-model
+  business passed RMB 50 billion of annual recurring revenue by the end of
+  November; Volcano Engine reports a compute shortage, gives GPUs to training
+  and model-as-a-service first and has largely stopped new GPU rental orders;
+  video generation is 1.4% of ByteDance's inference tokens and runs on
+  repurposed chips designed five years ago, without HBM (about $30 a chip).
+- Chinese clouds' 2027 Nvidia budgets (2 December, citing reports): Tencent
+  planned at least RMB 30 billion (US$4.2 billion) for Nvidia chips in 2027 and
+  may move up to half of its budget for buying and renting them to Chinese
+  suppliers; Alibaba's planned Nvidia spending is larger and moves the same
+  way (T-Head); ByteDance's own chips may meet nearly half of its 2027 needs;
+  DeepSeek reserved 160,000 Huawei accelerators. We use only the budget facts
+  of this page.
+- Smartphones (17 December): 3Q26 production 263 million units, down about
+  4.5% QoQ and 19.9% YoY, as low-cost memory stock ran out and contract prices
+  kept rising; 2026 production 1.06-1.08 billion units; in 2027, DRAM prices
+  that may keep rising through 1H27 push phone prices up in every segment.
+
+Method [E]: the ByteDance count is a demand check in
+`chain/inputs/chain_inputs.json` (`tokens.demand.bytedance_doubao_per_day`);
+`chain/build_chain.py` writes its growth and monthly volume to
+`step8_tokens.demand_checks` and reads nothing else from it (China is outside
+our basis). The budget shift is a source of the chain (step 5 context, no
+number read). The phone facts are in `supply/dram/inputs/memory_signals.json`
+(`phones`); `supply/dram/signals_check.py` (test 7) checks that our 2027
+mobile DRAM bit demand falls at P50 and that a 10% mobile fall still leaves
+the 2027 standard DRAM balance short at P50. The balance after a deeper fall
+is (1 + balance) x demand / (demand - cut) - 1 at P50, with the cut = the
+mobile share of 2026 bits (25%) x the extra fall.
+
+Bear case for these reads [I]: (1) the growth rates are slowing (Google's
+all-surface count grew 49x to May 2025 and 6.7x to May 2026; Microsoft's is
+about 2.9x a year), and ByteDance is one Chinese firm, outside our basis;
+cheaper models can cut tokens per task; (2) if US curbs cut China off fully,
+most of the Chinese budgets move to local chips, and Alibaba's larger budget
+is not given; (3) a deeper phone fall plus PC weakness and inventory sales by
+Chinese buyers could take 2027 DRAM to balance, and server demand (+33% at
+P50) carries 2027.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+Changes:
+- `chain/inputs/chain_inputs.json`: the ByteDance demand check and two
+  sources (21 in all).
+- `chain/build_chain.py`: two ByteDance keys in `step8_tokens.demand_checks`
+  and the demand line of `chain/out/chain_table.md`; no other output changes.
+- `supply/dram/inputs/memory_signals.json`: the `phones` item and one source
+  (12 in all).
+- `supply/dram/signals_check.py`: test 7 (two checks), the `phones` key and
+  a verdict line; checks 10 of 10 pass; the earlier outputs do not change.
+- `catalog/registry.json` (memory_street_check, chain_wafers_to_tokens).
+  Catalog: 46 assets in 254 files, problems 0. Rent and audit unchanged.
+- `docgen/gen_summary_report.py` and the report with its PDF: the revenue,
+  token and DRAM-signal bullets (console errors 0).
+- Doc: main tab (rev 1062: fifty-seventh change log, a demand check in step 8
+  of the chip chain, the China budget paragraph after step 5, the phone
+  sentence in the memory bullet; `docgen/check_call_table.py`: bad 0), supply
+  tab (rev 783: a memory paragraph), database tab (rev 189: two rows and the
+  update of 2026-12-18).
+
+How to run: `python3 -I chain/build_chain.py` (under a second) and
+`python3 -I supply/dram/signals_check.py
+supply/dram/inputs/memory_signals.json supply/dram/out` (a few seconds); then
+the catalog chain. No gap-model run.
+
+Sources:
+[TrendForce: ByteDance reportedly runs AI video models on 5-year-old chips; video accounts for just 1.4% of inference tokens (18 December 2026)](https://www.trendforce.com/news/2026/12/18/news-bytedance-reportedly-runs-ai-video-models-on-five-year-old-chips-says-video-accounts-for-just-1-4-of-inference-tokens/)
+[TrendForce: Tencent, Alibaba, ByteDance reportedly shift 2027 NVIDIA budgets toward domestic chips (2 December 2026)](https://www.trendforce.com/news/2026/12/02/news-tencent-alibaba-bytedance-reportedly-shift-2027-nvidia-budgets-toward-domestic-ai-chips-as-u-s-curbs-tighten/)
+[TrendForce: global smartphone production falls 19.9% YoY in 3Q26 amid soaring memory prices (17 December 2026)](https://www.trendforce.com/presscenter/news/20261217-13359.html)
+
 ### Capacitors, NAND capex and custom chips (WP51; 2026-12-18)
 
 Result [I]: four TrendForce items (29 October to 18 December) sharpen three
@@ -7447,7 +7537,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
 | `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws). Reads the workstream outputs and the gap model and feeds nothing back |
-| `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 19 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks |
+| `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 21 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks |
 | `chain/out/chain.json`, `chain/out/chain_table.md` | Output of the chain: the eight steps by year (P50, with P10-P90 for GW and tokens), the checks against WS2, WS3 and WS4b, and the tables of the main tab's section "Chip chain, 2025-2030" |
 | `supply/standby/build_standby.py` | Standby generators for US data centers, 2026-2030 (WP32): need (AI grid halls, AI on-site halls, other data centers, replacement) at today's designs, under grid rules and at one-to-one cover, against US supply by maker; P(short), the break-even cover and the AI grid power that waits for sets (40,000 draws). Reads the gap model and feeds nothing back |
 | `supply/standby/inputs/standby_inputs.json` | Hand-kept inputs of the standby check (2026-12-18): 13 sources; price per GW; seven makers with 2026 data-center revenue, growth and US share; cover by hall type and the two rule cases; US replacement need; the non-US loads (non-AI and China AI) for the world check |
@@ -7584,7 +7674,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
 | `supply/dram/inputs/dram_2030_inputs.json` | WS25 (hand-kept, 2026-12-18): fab adds by maker for 2029-2030 with dates and the basis of each, deferral, HBM gigabytes per kW, HBM plan and take-up, bits per wafer, standard DRAM demand by segment, elasticity and maker discipline, NAND, the makers' and bear cases, outside views and past downturns; 31 web sources and two model files |
 | `supply/dram/street_check.py`, `supply/dram/inputs/memory_street.json` | WP24 and WS25: Micron EPS by fiscal quarter and year to fiscal 2030, SK hynix and Samsung memory operating profit, what Micron's share price implies, value per share with and without rent after fiscal 2030; against the Street (26 sources, hand-kept). Output `supply/dram/out/street_check.json` and `.md` |
-| `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
+| `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |

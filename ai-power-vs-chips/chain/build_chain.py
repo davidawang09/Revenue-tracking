@@ -740,6 +740,9 @@ demand = {
     "openai_api_quadrillion_per_month_2026_03": r(oa[1]["tokens"] * 60 * 24 * 30.44 / 1e15, 2),
     "microsoft_qoq_annualized": r(D["microsoft_token_volume_qoq"]["value"] ** 4, 1),
     "openrouter_paid_tokens_jan_to_nov_2026": OR["growth_jan5_to_nov23"]["paid_tokens"],
+    # WP52: ByteDance (China, outside our basis), a check on the growth rate only
+    "bytedance_doubao_yoy_2026_12": D["bytedance_doubao_per_day"]["yoy"],
+    "bytedance_doubao_quadrillion_per_month_2026_12": r(D["bytedance_doubao_per_day"]["tokens"] * 30.44 / 1e15, 1),
 }
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -982,9 +985,10 @@ for k, lab in (("fleet_mw", "... from more MW"), ("tokens_per_mw", "... from mor
     L.append(row(lab, ["-"] + [fm(tokens["growth_parts_p50"][str(y)][k], 2) for y in YEARS[1:]]))
 L += ["", "Google check: Google's 3.2 quadrillion tokens a month (May 2026) over its own TPU fleet gives a use factor of %s; our 2026 draw is %s (Google / ours = %s)."
       % (fm(google_check["google_implied_use_factor"], 3), fm(google_check["our_2026_use_factor"], 3), google_check["ratio_google_over_ours_p50"]),
-      "Demand growth (x a year): Google all surfaces %s (May 2025 to May 2026); Google API %s (Oct 2026, year on year); OpenAI API about %s (annualized, Oct 2025 to Mar 2026); Microsoft about %s (annualized); OpenRouter paid tokens %sx (Jan to Nov 2026)."
+      "Demand growth (x a year): Google all surfaces %s (May 2025 to May 2026); Google API %s (Oct 2026, year on year); OpenAI API about %s (annualized, Oct 2025 to Mar 2026); Microsoft about %s (annualized); OpenRouter paid tokens %sx (Jan to Nov 2026); ByteDance Doubao about %s (Dec 2026, year on year; about %s quadrillion a month; China, outside our basis)."
       % (demand["google_all_surfaces_2025_05_to_2026_05"], demand["google_api_yoy_2026_10"], demand["openai_api_annualized_2025_10_to_2026_03"],
-         demand["microsoft_qoq_annualized"], demand["openrouter_paid_tokens_jan_to_nov_2026"]), ""]
+         demand["microsoft_qoq_annualized"], demand["openrouter_paid_tokens_jan_to_nov_2026"],
+         demand["bytedance_doubao_yoy_2026_12"], demand["bytedance_doubao_quadrillion_per_month_2026_12"]), ""]
 with open(os.path.join(ROOT, "chain", "out", "chain_table.md"), "w", encoding="utf-8") as fh:
     fh.write("\n".join(L) + "\n")
 

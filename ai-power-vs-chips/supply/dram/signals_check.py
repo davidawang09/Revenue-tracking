@@ -1,4 +1,6 @@
 """WP48 (2026-12-18): memory signals of 17-18 December 2026 against our memory path.
+WP52 (2026-12-18) adds test 7: 3Q26 smartphone production against our 2027 mobile DRAM bit demand, and how much
+a deeper mobile fall adds to the 2027 standard DRAM surplus.
 WP51 (2026-12-18) adds test 6: the NAND makers' capex discipline (no new Korean or Japanese NAND fab makes wafers
 before 2029) against our 2028 NAND bit supply growth.
 WP50 (2026-12-18) adds test 5: Micron's fab dates and capex mix against our Micron wafer adds, and the
@@ -280,6 +282,33 @@ capex_out = {"facts": NMC["what"], "new_fab_output_year": NMC["new_fab_output_ye
              "ours_nand_bit_supply_growth_p50": {"2027": r(ns27_g, 3), "2028": r(ns28_g, 3)},
              "ours_nand_bit_supply_growth_2028_p10_p50_p90": [r(x - 1, 3) for x in SH["nand_bit_supply_growth_2028"]]}
 
+# 7. Phones (WP52) ------------------------------------------------------------------------------------
+PH = MS["phones"]
+mob27 = DI["standard_dram"]["demand_growth_2027"]["mobile"]
+mob_share = DI["standard_dram"]["demand_share_2026"]["mobile"]
+checks.append(["Phones: our 2027 mobile DRAM bit demand falls at P50 (production fell 19.9% YoY in 3Q26)", mob27[1] < 1, mob27, "P50 < 1"])
+# what a deeper mobile fall does to the 2027 standard DRAM balance at P50 (WS24: balance = supply / demand - 1)
+bal27 = suff["2027"][1]
+dem27_p50 = 1 + DB["demand"]["standard_demand_growth"]["2027"][1]
+cut5 = mob_share * 0.05                 # 5 points of deeper mobile fall, in points of 2026 standard demand
+cut10 = mob_share * (mob27[1] - 0.90)   # mobile bits fall 10% in 2027, not our P50
+
+
+def bal_after(cut):
+    return (1 + bal27) * dem27_p50 / (dem27_p50 - cut) - 1
+
+
+phone_sens = {"mobile_share_2026": mob_share, "ours_mobile_2027_p10_p50_p90": mob27,
+              "demand_cut_pts_of_2026_per_5pt_deeper_mobile_fall": r(100 * cut5, 2),
+              "standard_balance_2027_p50": bal27,
+              "standard_balance_2027_if_5pt_deeper": r(bal_after(cut5), 3),
+              "standard_balance_2027_if_mobile_minus_10pct": r(bal_after(cut10), 3),
+              "state_if_mobile_minus_10pct": state(bal_after(cut10))}
+checks.append(["Phones: a 10% fall in 2027 mobile DRAM bits still leaves the 2027 standard DRAM balance short at P50",
+               bal_after(cut10) < 0, r(bal_after(cut10), 3), "< 0"])
+phones_out = {"facts": PH["what"], "q3_2026_units_m": PH["q3_2026_units_m"], "q3_2026_yoy": PH["q3_2026_yoy"],
+              "fy2026_units_bn": PH["fy2026_units_bn"], "sensitivity": phone_sens}
+
 verdict = [
     "Bit growth [E]: Micron's 'low-20%' view of industry DRAM bit shipments fits our 2027 ({:.1f}% P50) but sits below our 2028 range ({:.1f}% P50; P10 {:.1f}%); only about {:.0f}% of our 2028 draws are that low.".format(
         100 * bits["total_supply_growth"]["2027"][1], 100 * gt28, 100 * bits["total_supply_growth"]["2028"][0], 100 * bit_rows["2028"]["micron_p50_percentile_in_ours"]),
@@ -298,6 +327,8 @@ verdict = [
     "NAND contract [E]: the November contract price of mainstream 128Gb MLC NAND fell 8.0% on the month, the first fall since late 2024, and TrendForce sees NAND contract prices turn down in 1Q27, with falls that may deepen through 2027. That fits our 2027 NAND path; it is also the main bear case for the 2028 NAND upside above.",
     "Micron fabs [E]: Micron's dates (ID1 and Tongluo in mid-2027; Japan and ID2 in mid-2028) are the same fabs as our Micron adds (+{:.0f}k wafers a month in 2027 and +{:.0f}k in 2028, or {:.0f}% and {:.0f}% on the year before) and within about a quarter of our timing. Construction nears half of FY2027 capex (about one-third in FY2026), so capex growth overstates near-term tool adds; this supports reading Micron's low-20% bit view as a capacity limit, not only as discipline [I].".format(
         MW["add_2027"][1], MW["add_2028"][1], 100 * mu_g27, 100 * mu_g28),
+    "Phones [E]: smartphone production fell 19.9% YoY in 3Q26 (263 million) and TrendForce sees more pressure in 2027. Our 2027 mobile DRAM bit demand already falls {:.0f}% at P50 ({:+.0f}% to {:+.0f}%), so the signal fits our base. Mobile is {:.0f}% of 2026 standard DRAM bits, so each 5 points of deeper mobile fall cuts 2027 standard DRAM demand by about {:.2f} points of 2026 demand and moves our 2027 P50 balance from {:+.1f}% to {:+.1f}%; a 10% mobile fall moves it to {:+.1f}%. Both stay below zero, so phones soften the 2027 DRAM shortage but do not end it [I].".format(
+        100 * (1 - mob27[1]), 100 * (mob27[0] - 1), 100 * (mob27[2] - 1), 100 * mob_share, 100 * cut5, 100 * bal27, 100 * bal_after(cut5), 100 * bal_after(cut10)),
     "NAND capex [E]: Samsung and SK hynix add little NAND wafer capacity before 2029 (Samsung limited for 18-24 months; SK hynix's M17 runs from 1H29; Kioxia and SanDisk's Kitakami from FY2029), so 2028 NAND bits come mostly from process migration. Our 2028 NAND bit supply growth ({:.0f}% at P50; {:.0f}-{:.0f}%) is already below 2027 ({:.1f}%), so this fits our supply side; with the makers holding wafers flat, it supports the WP49 read that our 2028 NAND price path ({:.2f} of 2027) is low. The November contract fall stays the bear case.".format(
         100 * ns28_g, 100 * (SH["nand_bit_supply_growth_2028"][0] - 1), 100 * (SH["nand_bit_supply_growth_2028"][2] - 1), 100 * ns27_g, NB["avg_2028_vs_avg_2027"][1]),
 ]
@@ -324,6 +355,7 @@ out = {
     "nand": nand_out,
     "micron_fabs": fabs_out,
     "nand_makers_capex": capex_out,
+    "phones": phones_out,
     "china_lta": MS["china_lta"],
     "also_read_no_change": MS["also_read_no_change"],
     "verdict": verdict,
@@ -396,6 +428,10 @@ L += ["", "## Micron fabs and capex mix (WP50)", "",
 L += ["", "## NAND makers' capex (WP51)", "",
       "Facts [F]: " + NMC["what"], "",
       "First new Korean or Japanese NAND fab output: {}. Our NAND bit supply growth at P50 [E]: 2027 {:.1f}%, 2028 {:.1f}%.".format(first_new_fab, 100 * ns27_g, 100 * ns28_g)]
+L += ["", "## Phones (WP52)", "",
+      "Facts [F]: " + PH["what"], "",
+      "Our 2027 mobile DRAM bit demand [E]: {:.2f} / {:.2f} / {:.2f} of 2026 (P10 / P50 / P90); mobile is {:.0f}% of 2026 standard DRAM bits. 2027 standard DRAM balance at P50 [E]: {:+.1f}% in our base, {:+.1f}% if mobile falls 5 points more, {:+.1f}% if mobile falls 10%.".format(
+          mob27[0], mob27[1], mob27[2], 100 * mob_share, 100 * bal27, 100 * bal_after(cut5), 100 * bal_after(cut10))]
 L += ["", "## Verdict", ""] + ["- " + v for v in verdict]
 L += ["", "Checks: {} of {} pass.".format(len(checks) - out["checks_failed"], len(checks))]
 with open(os.path.join(OUT, "signals_check.md"), "w") as f:

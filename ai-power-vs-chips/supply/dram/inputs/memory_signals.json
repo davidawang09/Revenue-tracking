@@ -80,6 +80,7 @@
     "label": "F",
     "src": ["tf_micron_capex", "tf_micron_preview", "tf_micron_dec18"]
   },
+  "phones": {"_about": "WP52: smartphone production against our 2027 mobile DRAM bit demand (dram_inputs.json demand_growth_2027.mobile)", "what": "TrendForce (17 Dec 2026): global smartphone production fell to 263 million units in 3Q26, down about 4.5% QoQ and 19.9% YoY, as low-cost memory stock ran out and memory contract prices kept rising; full-year 2026 production 1.06-1.08 billion units; in 2027, pulled-forward purchases and DRAM prices that may keep rising through 1H27 push phone prices up in every segment, and some buyers turn to used phones or keep phones longer", "q3_2026_units_m": 263, "q3_2026_yoy": -0.199, "fy2026_units_bn": [1.06, 1.08], "label": "F", "src": ["tf_phones_3q26"]},
   "sources": {
     "toms_rdimm": "https://www.tomshardware.com/pc-components/ddr5/finished-32gb-ddr5-rdimm-spot-prices-fall-roughly-38-percent-signaling-possible-downstream-relief-while-contract-pricing-remains-stubbornly-high",
     "toms_china_lta": "https://www.tomshardware.com/pc-components/dram/chinese-ai-hyperscalers-seek-to-reduce-memory-purchases-under-long-term-commitments-3d-nand-and-dram-demand-sinks-due-to-tight-us-chip-export-restrictions",
@@ -90,6 +91,7 @@
     "tf_micron_preview": "https://www.trendforce.com/news/2026/12/11/news-micron-earnings-preview-weakening-nand-prices-challenge-managements-tight-supply-outlook-for-2027-28/",
     "tf_micron_capex": "https://www.trendforce.com/news/2026/12/02/news-micron-claims-2-3-node-dram-and-nand-lead-over-chinese-rivals-construction-to-near-half-of-fy27-capex/",
     "tf_korea_nand_capex": "https://www.trendforce.com/news/2026/12/14/news-korean-giants-turn-cautious-on-nand-capex-samsung-reportedly-sees-limited-wafer-expansion-for-18-24-months/",
+    "tf_phones_3q26": "https://www.trendforce.com/presscenter/news/20261217-13359.html",
     "toms_ssd_japan": "https://www.tomshardware.com/pc-components/ssds/consumer-ssd-prices-finally-start-falling-in-asia-japanese-brand-buffalo-slashes-external-drive-prices-by-up-to-60-percent-as-nand-pricing-falls-globally",
     "toms_nvidia_rental": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
   }

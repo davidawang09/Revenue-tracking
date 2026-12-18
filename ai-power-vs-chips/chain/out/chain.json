@@ -2094,7 +2094,9 @@
    "openai_api_annualized_2025_10_to_2026_03": 9.0,
    "openai_api_quadrillion_per_month_2026_03": 0.66,
    "microsoft_qoq_annualized": 2.9,
-   "openrouter_paid_tokens_jan_to_nov_2026": 52
+   "openrouter_paid_tokens_jan_to_nov_2026": 52,
+   "bytedance_doubao_yoy_2026_12": 6.0,
+   "bytedance_doubao_quadrillion_per_month_2026_12": 12.2
   }
  },
  "checks": {

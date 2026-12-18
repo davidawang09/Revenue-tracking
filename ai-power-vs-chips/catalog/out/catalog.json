@@ -1786,7 +1786,7 @@
    "title": "Memory makers: the Street's earnings estimates and Micron's share price against our memory path (as of 2026-12-18)",
    "side": "chips",
    "link": "dram, hbm, nand",
-   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion; WP48 (2026-12-18): the memory signals of 17-18 December against the path (DRAM bit growth against Micron's view, the 2028 standard DRAM surplus and price at the makers' pace, server module spot against our contract price, contract cover); WP49 (2026-12-18): NAND against the path (NAND bits sold against Micron's view, the 2027 and 2028 NAND surplus at that pace, the 2028 NAND price at the WS24 rule against our set pace, calendar 2028 NAND revenue against the base); WP50 (2026-12-18): Micron's fab dates and capex mix against our Micron wafer adds, and the November NAND contract fall; WP51 (2026-12-18): the NAND makers' capex discipline (Samsung and SK hynix add little NAND wafer capacity before 2029) against our 2028 NAND bit supply growth",
+   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion; WP48 (2026-12-18): the memory signals of 17-18 December against the path (DRAM bit growth against Micron's view, the 2028 standard DRAM surplus and price at the makers' pace, server module spot against our contract price, contract cover); WP49 (2026-12-18): NAND against the path (NAND bits sold against Micron's view, the 2027 and 2028 NAND surplus at that pace, the 2028 NAND price at the WS24 rule against our set pace, calendar 2028 NAND revenue against the base); WP50 (2026-12-18): Micron's fab dates and capex mix against our Micron wafer adds, and the November NAND contract fall; WP51 (2026-12-18): the NAND makers' capex discipline (Samsung and SK hynix add little NAND wafer capacity before 2029) against our 2028 NAND bit supply growth; WP52 (2026-12-18): 3Q26 smartphone production against our 2027 mobile DRAM bit demand, and what a deeper mobile fall does to the 2027 standard DRAM balance",
    "count": [
     "supply/dram/inputs/memory_street.json::micron.street_eps",
     "supply/dram/inputs/memory_street.json::micron.targets",
@@ -1803,7 +1803,7 @@
     "supply/dram/out/signals_check.json",
     "supply/dram/out/signals_check.md"
    ],
-   "source": "Micron's fiscal Q4 2026 release and call, and its fiscal Q1 2027 results as logged on 2026-12-17; broker estimates and targets (Bank of America, Wedbush, RBC, Bernstein, Goldman Sachs, BNP Paribas Exane) and consensus compilations (TIKR) through press pages; the Korean consensus (Money Today); DRAM price views of TrendForce, Bernstein, GF Securities and Omdia through press pages; all as search snippets; WP48: Micron's 17 December call (TrendForce), the server module spot price, Chinese clouds' memory contracts and four chip-side items (Tom's Hardware), pages opened in full; WP49: Micron's NAND view (TrendForce) and Japan SSD prices (Tom's Hardware), pages opened in full; WP50: Micron's UBS remarks of 1 December and the earnings preview of 11 December (TrendForce), pages opened in full; WP51: the Korean NAND capex report of 14 December (TrendForce), page opened in full",
+   "source": "Micron's fiscal Q4 2026 release and call, and its fiscal Q1 2027 results as logged on 2026-12-17; broker estimates and targets (Bank of America, Wedbush, RBC, Bernstein, Goldman Sachs, BNP Paribas Exane) and consensus compilations (TIKR) through press pages; the Korean consensus (Money Today); DRAM price views of TrendForce, Bernstein, GF Securities and Omdia through press pages; all as search snippets; WP48: Micron's 17 December call (TrendForce), the server module spot price, Chinese clouds' memory contracts and four chip-side items (Tom's Hardware), pages opened in full; WP49: Micron's NAND view (TrendForce) and Japan SSD prices (Tom's Hardware), pages opened in full; WP50: Micron's UBS remarks of 1 December and the earnings preview of 11 December (TrendForce), pages opened in full; WP51: the Korean NAND capex report of 14 December (TrendForce), page opened in full; WP52: TrendForce's smartphone production release of 17 December, page opened in full",
    "source_type": "company results, broker estimates, press",
    "host": "search snippets",
    "access": "session",
@@ -1846,7 +1846,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 141811,
+   "bytes": 148742,
    "record_counts": {
     "supply/dram/inputs/memory_street.json::micron.street_eps": 5,
     "supply/dram/inputs/memory_street.json::micron.targets": 6,
@@ -2401,7 +2401,7 @@
     "chain/out/chain.json",
     "chain/out/chain_table.md"
    ],
-   "source": "Our workstream outputs (WS2, WS3, WS4b, WS4c and WS21, WS11 and WS19, WS12 and WS22, WS15, WS24, WS25, gap model v4.11, the rent model); Nvidia, Broadcom and AMD results; DigiTimes, Morgan Stanley (as reported) and TrendForce on CoWoS and HBM; SemiAnalysis InferenceMAX and InferenceX, Nvidia and CoreWeave on tokens per MW; Alphabet, Microsoft and OpenAI token counts; all but the company releases as search results; TrendForce's 3Q26 ranking of fabless chip designers, a cross-check of step 4 (WP51), page opened in full",
+   "source": "Our workstream outputs (WS2, WS3, WS4b, WS4c and WS21, WS11 and WS19, WS12 and WS22, WS15, WS24, WS25, gap model v4.11, the rent model); Nvidia, Broadcom and AMD results; DigiTimes, Morgan Stanley (as reported) and TrendForce on CoWoS and HBM; SemiAnalysis InferenceMAX and InferenceX, Nvidia and CoreWeave on tokens per MW; Alphabet, Microsoft and OpenAI token counts; all but the company releases as search results; TrendForce's 3Q26 ranking of fabless chip designers, a cross-check of step 4 (WP51), page opened in full; ByteDance's token count and the Chinese clouds' 2027 budget shift (TrendForce), demand checks and step 5 context (WP52), pages opened in full",
    "source_type": "model output, company results, benchmarks, press",
    "host": "search snippets; newsletter.semianalysis.com and www.trendforce.com (open)",
    "access": "session",
@@ -2416,7 +2416,7 @@
     },
     {
      "path": "chain/inputs/chain_inputs.json",
-     "what": "Hand-kept inputs of the chain (2026-12-18): 18 sources; 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks"
+     "what": "Hand-kept inputs of the chain (2026-12-18): 19 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks"
     },
     {
      "path": "chain/out/chain.json",
@@ -2428,12 +2428,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 127636,
+   "bytes": 130265,
    "record_counts": {
     "chain/out/chain.json::step1_wafers": 6,
     "chain/out/chain.json::step2_growth_by_supplier": 17,
     "chain/out/chain.json::step4_revenue_b": 7,
-    "chain/inputs/chain_inputs.json::_sources": 19
+    "chain/inputs/chain_inputs.json::_sources": 21
    },
    "last_commit": "2026-12-18",
    "access_check": null
@@ -2604,7 +2604,7 @@
     },
     {
      "path": "supply/screen/inputs/screen_inputs.json",
-     "what": "Hand-kept inputs of the screen (2026-12-18): 53 sources (two on MLCCs and InP substrates added in WP50; five on DOE's backup-generator orders to PJM added in WP43; four on PJM's filings and generator permits added in WP44); SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases)"
+     "what": "Hand-kept inputs of the screen (2026-12-18): 54 sources (TrendForce's MLCC press release added in WP51; two on MLCCs and InP substrates added in WP50; five on DOE's backup-generator orders to PJM added in WP43; four on PJM's filings and generator permits added in WP44); SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34, WP35 and WP42 (the eight shock units, the ladder and the two stored Texas cases)"
     },
     {
      "path": "supply/screen/out/screen.json",
