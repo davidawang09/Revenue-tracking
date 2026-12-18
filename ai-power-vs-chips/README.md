@@ -3642,6 +3642,19 @@ centers (from 2026-08-03) has no public end. ERCOT's request of 2026-12-07 to
 let nine Batch Zero data centers connect (about 5 GW of peak) is in the entry
 of 2026-12-17 above. The next run looks again (rows 25 (b), 29 (b), 34 (a)).
 
+### TSMC, November 2026 sales (reported 2026-12-10; checked 2026-12-18)
+
+Result: no change. [F, secondary] NT$561.9B in November, +63.5% on the year
+and -4.3% on October's record (NT$586.9B); January-November NT$5,047.5B,
++45.3% (TSMC release via search; Focus Taiwan). October and November give
+about 68% of the Q4 guide (FourWeekMBA). [I] Sales track the ramp, with no
+sign that CoWoS or N3 output fell short. Analysts say the BIS remote-access
+rule of 19 November could delay some orders; `supply/us_share/inputs/`
+already carries that rule (WS22). The date of the Q4 results is not
+confirmed (estimates: 14 or 21 January 2027); the summary report now says
+"mid-January (est.)". Doc: main tab, signposts row "TSMC November sales"
+(rev 944).
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
