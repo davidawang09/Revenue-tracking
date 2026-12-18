@@ -1104,7 +1104,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 126550,
+   "bytes": 126939,
    "record_counts": {
     "supply/turbines/inputs/turbines_inputs.json::classes": 5,
     "supply/turbines/inputs/turbines_inputs.json::trackers": 7
@@ -1239,7 +1239,7 @@
    "source_type": "release calendars",
    "host": "mixed",
    "access": "open",
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-18",
    "label": "F",
    "feeds": "signposts; when to re-run each workstream",
    "files": [
@@ -1261,10 +1261,10 @@
     }
    ],
    "n_files": 4,
-   "bytes": 52984,
+   "bytes": 55363,
    "record_counts": {
     "supply/trackers/out/trackers.json::trackers": 13,
-    "supply/trackers/out/trackers.json::calendar": 33
+    "supply/trackers/out/trackers.json::calendar": 32
    },
    "last_commit": "2026-12-12",
    "access_check": null
@@ -1310,7 +1310,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 60369,
+   "bytes": 60931,
    "record_counts": {
     "supply/grid/out/grid_balance.json::regions": 7
    },
@@ -2434,7 +2434,7 @@
    "title": "Screen of more bottlenecks, 2027-2028: local moratoriums cut from the gap model's draws, China's mineral deadlines of January 2027, HBM bonders, 800 V DC gear, PCB and laminate, InP lasers",
    "side": "power",
    "link": "local moratoriums (stress test); screen",
-   "record": "case x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled); 3 China controls; 8 screen rows (the seventh, large-load reliability rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's 2026 large-load orders, in WP35); 20 worlds of the reconciliation",
+   "record": "case x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled); 3 China controls; 9 screen rows (the seventh, large-load reliability rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's 2026 large-load orders, in WP35; the ninth, the federal permitting law BAAJA, in WP38); 20 worlds of the reconciliation",
    "count": [
     "supply/screen/out/screen.json::moratoria",
     "supply/screen/out/screen.json::china_controls",
@@ -2447,13 +2447,13 @@
     "supply/screen/out/screen.json",
     "supply/screen/out/screen_table.md"
    ],
-   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); gap model v4.11, the reconciliation and the site ledger",
+   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); Utility Dive and search summaries on BAAJA (WP38); gap model v4.11, the reconciliation and the site ledger",
    "source_type": "press, industry research, model output",
    "host": "search snippets",
    "access": "session",
    "as_of": "2026-12-18",
    "label": "Fs / E / I",
-   "feeds": "the supply tab's WP33 section; the risk list, signposts and thirty-eighth change-log entry of the main tab; the summary report",
+   "feeds": "the supply tab's WP33 section; the risk list, signposts and thirty-eighth and forty-third change-log entries of the main tab; the summary report",
    "gap": "The share of the moratorium count that was due in 2027 is not known (the cases take all of it, an upper bound); Rystad does not say if its GW are IT or facility power; the China items are a calendar, not a balance. The screen reads the model and feeds nothing back.",
    "files": [
     {
@@ -2474,12 +2474,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 60831,
+   "bytes": 69001,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
-    "supply/screen/out/screen.json::screen": 8,
-    "supply/screen/inputs/screen_inputs.json::_sources": 33
+    "supply/screen/out/screen.json::screen": 9,
+    "supply/screen/inputs/screen_inputs.json::_sources": 37
    },
    "last_commit": "2026-12-18",
    "access_check": null

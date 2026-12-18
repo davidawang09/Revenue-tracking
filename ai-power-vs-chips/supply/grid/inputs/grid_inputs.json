@@ -394,7 +394,7 @@
           5.0,
           8.5
         ],
-        "basis": "[F] MISO 2026 long-term load forecast (April 2026), current trajectory: ~20 GW of data-center demand by 2030, growth above 90% a year to 2030, then ~6%; it expected 8-14 GW in 2026-2027. [F2] Modo: 1.2 GW at the 2026 peak, 12.7 GW (base) or 20.5 GW (current path) by 2030. [F2] Entergy: 7-12 GW data-center pipeline, ~3.5 GW signed in 2025, 23 GW of gas plants in its queue. [E] MISO's path less WS11's 2027-2028 (7.0 GW) leaves ~6.5 GW of peak a year for 2029-2030; MISO's near-term path ran far above the meters, so we take about 60-65%."
+        "basis": "[F] MISO 2026 long-term load forecast (April 2026), current trajectory: ~20 GW of data-center demand by 2030, growth above 90% a year to 2030, then ~6%; it expected 8-14 GW in 2026-2027. [F2] Modo: 1.2 GW at the 2026 peak, 12.7 GW (base) or 20.5 GW (current path) by 2030. [F2] Entergy: 7-12 GW data-center pipeline, ~3.5 GW signed in 2025, 23 GW of gas plants in its queue. [E] MISO's path less WS11's 2027-2028 (7.0 GW) leaves ~6.5 GW of peak a year for 2029-2030; MISO's near-term path ran far above the meters, so we take about 60-65%. [F2] WP38 (2026-12-18): the Louisiana PSC approved Entergy Louisiana's $16B Project Evest on 2026-12-16 (4-1): seven gas plants of about 5.2-5.3 GW, three batteries, a new substation and 240-250 miles of lines for Meta's Richland Parish campus (10 plants, more than 7 GW with the three approved in 2025), with a 20-year minimum bill and more than $4B of Meta money for lines and substations; the first two plants are due by late 2028 and the third by the end of 2029; no dates found for the seven new plants. [I] Supports the MISO path for 2029-2030; no change."
       },
       "SERC": {
         "2029": [

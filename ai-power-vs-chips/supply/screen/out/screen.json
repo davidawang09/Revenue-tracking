@@ -420,9 +420,20 @@
    "rent": "Owners of existing PJM plants (capacity prices at the cap) and builders of new PJM capacity: PJM's backstop procurement (from March 2027) charges new large loads unless they sign five-year deals for new capacity; on-site and backup power makers if states set curtail-first rules (Bloom, GE Vernova, Cummins, Caterpillar); sites already connected [I]",
    "covered_by": "WS11 and WS19 (PJM grid line), WP34 (shock ladder)",
    "label": "[F] / [I]"
+  },
+  {
+   "id": "baaja",
+   "link": "Federal permitting and transmission law (Bipartisan American Affordability and Jobs Act, BAAJA; signed 3 December 2026)",
+   "side": "power",
+   "verdict_2027": "Not a limit, and no new GW in 2027: lawsuits on federal approvals must come within 150 days and NEPA, Clean Water Act and species reviews get narrower, but 2027 sites wait for equipment, crews and utility work, not federal permits. FERC must revise its transmission pricing policy within 90 days (about 3 March 2027) so that data centers pay for the grid costs they cause",
+   "verdict_2028": "Small: fewer lawsuit delays for gas plants and pipelines with federal permits; cost rules and financial assurance for loads of 20 MW or more can thin speculative queue entries, as Texas's Batch Zero audit did. The transmission parts (consolidated planning and hookup studies, FERC backstop siting after a year of state inaction, no federal right of first refusal) need FERC rules first, so new lines from them come mostly after 2030. FERC may fold its large-load show-cause dockets into these rules, so the flexible-hookup upside can come later, but the law gives non-firm service a lower rate",
+   "rent": "Transmission builders, including new entrants (no federal right of first refusal); utilities with large capital plans; makers of transformers, conductors and HV gear as more lines get permits. New data centers pay more for the grid (one rough estimate: about $55B, about 1% of our buyers' AI capex for 2028-2030 of $5.8T at P50) [I]",
+   "covered_by": "WS19 (2029-2030 grid), WS16 (bridge to grid), WS8 (HV gear), WP35 (FERC large-load orders)",
+   "label": "[F, secondary] / [I]"
   }
  ],
  "sources": [
+  "baaja_search",
   "carbon_direct",
   "cra_pjm",
   "cra_pjm_2026_11",
@@ -451,6 +462,9 @@
   "sa_moratoria",
   "tc_bonder_asmpt",
   "tc_bonder_hanmi",
+  "ud_baaja_2106",
+  "ud_baaja_ferc",
+  "ud_baaja_utilities",
   "ud_chills",
   "ud_iras",
   "ud_nerc_alert",

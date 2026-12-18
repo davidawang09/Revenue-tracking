@@ -4754,6 +4754,118 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### News sweep: the federal permitting law, Louisiana's approval for Meta, gas-plant prices and the trackers (WP38; 2026-12-18)
+
+Result [I]: no model input, grade, base number or case changes. The new
+federal permitting law (BAAJA) adds no GW in 2027-2028: equipment, crews and
+utility work set the pace, not federal permits. Its transmission parts need
+FERC rules first, so most new lines from them come after 2030; it lowers the
+risk that lawsuits delay gas plants, pipelines and lines in 2029-2030, which
+supports the WS19 grid path. New data centers pay more for the grid (about
+$55B in one rough estimate, about 1% of our buyers' AI capex for 2028-2030 of
+$5.8T at P50). Louisiana's approval of Entergy's Project Evest backs Meta's
+Richland Parish campus beyond 2028 and supports MISO's 2029-2030 path; we
+found no plant dates, so no number moves.
+
+Facts [F, secondary] (Utility Dive pages read with plain requests; search
+text where marked):
+- BAAJA (Bipartisan American Affordability and Jobs Act): Congress passed it
+  on 1 December 2026 and the President signed it on 3 December. Lawsuits on
+  federal approvals must come within 150 days; NEPA, Clean Water Act,
+  Endangered Species Act and historic reviews get narrower; issued permits
+  are protected. FERC gets backstop siting for interstate lines when a state
+  does not act for a year; incumbents lose the federal right of first
+  refusal; grid operators must join transmission planning and generator
+  hookup studies (Section 2106, on SPP's Consolidated Planning Process). Data
+  centers pay for their use of the existing grid and the upgrades they
+  cause. Search text: FERC must revise its transmission pricing within 90
+  days (about 3 March 2027); loads of 20 MW or more post financial assurance;
+  non-firm service gets a lower rate; states keep authority over how large
+  loads are served; one rough estimate puts the new charges at about $55B.
+  FERC has more than 10 actions to take, with staff limits; stakeholders may
+  ask FERC to delay or narrow its large-load show-cause dockets. Huron (in
+  Utility Dive): permitting is not the binding constraint now; supply chains
+  and labor are.
+- Project Evest: the Louisiana PSC voted 4-1 on 16 December 2026 for Entergy
+  Louisiana's $16B plan: seven gas plants of about 5.3 GW (5.2 GW in the March
+  2026 announcement), three batteries, a new substation and more than 250
+  miles of lines (240 in March) for Meta's Richland Parish campus; a 20-year
+  minimum bill; more than $4B of Meta money for lines and substations; a
+  separate 4-1 vote lets Entergy buy the 1.26 GW Cottonwood plant in Texas.
+  With the three plants approved in 2025 (about 2.3 GW), the campus has 10
+  plants and more than 7 GW; Meta says about 5 GW goes to compute. Search
+  text: the first two plants are due by late 2028 and a third by the end of
+  2029; we found no dates for the seven new plants.
+- Gas-plant prices: LG&E and KU (PPL) put comparable new combined-cycle
+  projects at $3,000-3,200/kW (was $2,800-3,000 two months before); Mill
+  Creek 6 (645 MW) rose 19% to $1.68B (about $2,600/kW) after EPC bids; new
+  units online Q2 2030 (E.W. Brown 12) and Q2 2031 (Mill Creek 6); their
+  load pipeline is 12.4 GW, 11.1 GW of it data centers (filing of 30
+  November).
+- Also seen, no change: the Georgia PSC made large loads pay more of the
+  fuel costs they cause (16 December; base rates frozen through 2028); 13
+  groups asked DOE for transition periods in the foreign grid-equipment
+  rules due by 24 December (row 25 (f)).
+
+Our read [I]:
+- 2027: no effect on GW switched on.
+- 2028: small. Fewer lawsuit delays for plants and pipelines with federal
+  permits; cost rules and financial assurance can thin speculative queue
+  entries, as Texas's Batch Zero audit did, which helps real projects move.
+- 2029-2030: supports the grid path but adds no GW; the law gives non-firm
+  service a lower rate, which backs the flexible-hookup upside of WP35, but
+  FERC may fold its large-load dockets into the new rules, so that upside can
+  come later.
+- Rent: transmission builders (including new entrants), utilities with large
+  capital plans, and makers of transformers, conductors and HV gear gain;
+  new data centers pay more. Utility gas ordered now lands in 2030-2031 at
+  $3,000-3,200/kW, so grid power costs more; the GW we count for 2029-2030
+  do not change.
+
+Changes:
+- `supply/trackers/inputs/trackers_inputs.json` (exact replace): as-of date
+  2026-12-18 (was 2026-12-11); the Texas row (latest, name, watch levels, two
+  new dates: ERCOT withdrawals 2027-01-29, FERC pricing about 2027-03-03);
+  the Micron row (fiscal Q1 2027). The trackers build ran again; only these
+  two rows change in `trackers_table.md`.
+- `supply/screen/inputs/screen_inputs.json` (exact replace): a `baaja` screen
+  row and four sources. The screen build ran again; only the screen rows and
+  sources change. The shock ladder does not read them.
+- `supply/grid/inputs/grid_inputs.json` (MISO 2029-2030 basis, text) and
+  `supply/turbines/inputs/turbines_inputs.json` (combined-cycle prices,
+  text): the grid and turbine builds give the same output.
+- `catalog/registry.json`: trackers as-of date 2026-12-18.
+- Doc: supply tab (trackers table, screen row and its sources, MISO cell),
+  main tab (forty-third change log), database tab (update of 2026-12-18).
+
+Bear case [I]: the law's cost rules raise the price of grid power for new
+data centers and can slow hookups while FERC writes them; if FERC makes new
+loads wait for financial assurance or new studies in 2027-2028, the 2028 PJM
+and MISO lines can slip (test in WORKPLAN row 57 (b)).
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+How to run:
+`python3 -I supply/trackers/build_trackers.py supply/trackers/inputs/trackers_inputs.json supply/trackers/out`;
+`python3 -I supply/screen/build_screen.py` (about 80 s); then the catalog
+chain (catalog, rent, catalog, audit).
+
+Sources:
+[Utility Dive: how the permitting law creates opportunity and risk for electric utilities (15 December 2026)](https://www.utilitydive.com/news/how-the-permitting-law-creates-opportunity-and-risk-for-electric-utilities/877355/);
+[Utility Dive: FERC to flex new transmission powers (11 December 2026)](https://www.utilitydive.com/news/ferc-to-flex-new-transmission-powers-but-staffing-limits-pose-challenge-o/876930/);
+[Utility Dive: the most consequential part of BAAJA (17 December 2026)](https://www.utilitydive.com/news/new-power-plants-wait-years-to-connect-to-the-grid-one-overlooked-provisio/875834/);
+[Baker Donelson: key changes to transmission permitting and large-load customers](https://www.bakerdonelson.com/bipartisan-american-affordability-and-jobs-act-key-changes-to-transmission-permitting-and-large-load-customers);
+[EC&M: Congress passes major permitting reform bill](https://www.ecmweb.com/power-quality-reliability/article/55422525/congress-passes-major-energy-and-infrastructure-permitting-reform-bill);
+[BizPac Review: the $55B estimate](https://www.bizpacreview.com/2026/11/25/senate-deal-headed-to-house-could-make-data-centers-pay-55-billion-for-power-lines-1668976/);
+[Utility Dive: Louisiana regulators greenlight 7 new Entergy gas plants for Meta (17 December 2026)](https://www.utilitydive.com/news/louisiana-psc-approves-52-gw-entergy-gas-plants-for-meta-data-center-campu/886172/);
+[Tom's Hardware: Meta will fund seven new gas plants (28 March 2026)](https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-will-fund-seven-new-gas-plants-to-power-its-7gw-louisiana-data-center);
+[Fortune: Meta's 10 gas plants for Hyperion](https://fortune.com/2026/03/27/meta-hyperion-10-gas-power-plants-louisiana-entergy/);
+[IEEFA: Entergy's natural gas buildout (November 2026)](https://ieefa.org/sites/default/files/2026-11/Entergy%27s%20Natural%20Gas%20Buildout_November%202026.pdf);
+[Utility Dive: PPL utilities disclose 19% cost increase (7 December 2026)](https://www.utilitydive.com/news/ppl-utilities-disclose-19-cost-increase-for-kentucky-gas-fired-power-proje/876540/);
+[Utility Dive: Georgia PSC orders large loads to cover more fuel costs (16 December 2026)](https://www.utilitydive.com/news/georgia-psc-orders-large-load-customers-to-cover-additional-fuel-costs/886040/);
+[Utility Dive: power groups ask DOE to avoid blanket restrictions (14 December 2026)](https://www.utilitydive.com/news/power-groups-call-on-doe-to-avoid-blanket-restrictions-on-foreign-parts/877209/).
+
 ### Texas: ERCOT restarts energizations for verified base load (WP37; 2026-12-18)
 
 Result [F/I]: ERCOT's presentation for the PUC open meeting of 17 December

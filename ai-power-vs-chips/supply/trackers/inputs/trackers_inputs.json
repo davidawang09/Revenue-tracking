@@ -1,6 +1,6 @@
 {
  "_about": "WS10 (2026-12-11): the series that move a number in the doc, with their next release dates and the levels that would change our view. build_trackers.py fills 'latest' from the repo outputs where it can; the rest is entered here with a label. Dates: F = set by the agency or company (page opened), F2 = from search results, E = our estimate from past timing.",
- "as_of": "2026-12-11",
+ "as_of": "2026-12-18",
  "calendar_end": "2027-03-12",
  "groups": {
   "chips": "Chips and money",
@@ -77,8 +77,8 @@
    "name": "Micron fiscal Q1 2027 (HBM); TSMC Q4 2026 and its 2027 capex",
    "frequency": "quarterly",
    "url": "https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026",
-   "latest_text": "HBM: 6.6 EB of 2027 supply against 6.3 EB of need in our count (WS3); TSMC N3 and substrates cap 2027 near 46 GW (WS4, WS4b)",
-   "latest_label": "E",
+   "latest_text": "Micron fiscal Q1 2027 (17 December): revenue $63.6B, non-GAAP gross margin 87.0%; FQ2 guide $68B at about 87%; Micron sees the HBM market about triple in 2027 to near $200B (our base case: about 3.4x). HBM: 6.6 EB of 2027 supply against 6.3 EB of need in our count (WS3); TSMC N3 and substrates cap 2027 near 46 GW (WS4, WS4b)",
+   "latest_label": "F2; E",
    "releases": [
     {
      "date": "2026-12-17",
@@ -147,11 +147,11 @@
    "id": "grid_rules",
    "group": "power",
    "row": "Grid rules: Texas PUC, ERCOT, PJM, DOE",
-   "name": "Texas PUC draft large-load contract; ERCOT data-center RFI report; PJM 2029/30 capacity auction; DOE rules under EO 14421",
+   "name": "ERCOT Batch Zero and Texas PUC large-load rules; PJM 2029/30 capacity auction; DOE rules under EO 14421; FERC rules under BAAJA",
    "frequency": "events",
-   "url": "https://www.ercot.com/files/docs/2026/11/05/Community-Impact-RFI-PUC-Update.pdf",
-   "latest_text": "ERCOT RFI (preliminary, 5 November): 433 of 465 loads answered, about 177 GW requested, 166 GW from loads of 75 MW and more, 33 projects above 1 GW (36% of the GW), West Texas 73 GW. PJM 2028/29 cleared at the $325/MW-day cap, 6,831 MW short; the 2029/30 auction opened 9 December",
-   "latest_label": "F",
+   "url": "https://www.ercot.com/services/rq/large-load-integration",
+   "latest_text": "ERCOT restarted energizations for verified base load on 16 December (stopped since 3 August for loads of 75 MW or more): 208 loads (72.8 GW) qualify as base load, 48.3 GW of it not yet on; the PUC gave no order on 17 December. ERCOT's data-center report (10 December): 429 sites ask for about 177 GW; two-thirds have no end-use customer under contract. PJM 2028/29 cleared at the $325/MW-day cap, 6,831 MW short; the 2029/30 auction window closed 15 December",
+   "latest_label": "F; F2",
    "releases": [
     {
      "date": "2026-12-14",
@@ -172,10 +172,20 @@
      "date": "2026-12-24",
      "covers": "DOE rules under EO 14421 (120 days from 26 August)",
      "label": "F"
+    },
+    {
+     "date": "2027-01-29",
+     "covers": "ERCOT Batch Zero: last day for withdrawals and cuts (contested cases decided by 31 March)",
+     "label": "F"
+    },
+    {
+     "date": "2027-03-03",
+     "covers": "FERC: revised transmission pricing for computational loads (BAAJA, 90 days from 3 December)",
+     "label": "F2"
     }
    ],
-   "toward_power": "PJM clears at the cap with a larger shortfall; Texas freezes new hookups or on-site gas permits; DOE blocks imports broadly",
-   "toward_chips": "PJM draws more than about 2 GW of new supply; ERCOT restarts batch studies; DOE exempts units already on order",
+   "toward_power": "PJM clears at the cap with a larger shortfall; Texas stops hookups again (a new governor takes office on 19 January) or freezes on-site gas permits; DOE blocks imports broadly",
+   "toward_chips": "PJM draws more than about 2 GW of new supply; Batch Zero keeps its schedule (ERCOT restarted energizations on 16 December); DOE exempts units already on order",
    "feeds": "Grid path; cases tx_freeze, ercot_pause, hv_gear_binds",
    "label": "F; F2; E"
   },

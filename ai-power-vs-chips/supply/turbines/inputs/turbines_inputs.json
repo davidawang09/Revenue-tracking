@@ -1340,6 +1340,7 @@
   },
   "prices": {
    "epri_usd_per_kw": "~2,000 to ~3,000 in six months",
+   "ngcc_utility_usd_per_kw_2026_12": "3,000-3,200 for comparable new combined-cycle projects, up from 2,800-3,000 two months before; Mill Creek 6 (645 MW) up 19% to $1.68B (about 2,600) after its EPC bids; EPC prices, not only turbine makers, push costs up; E.W. Brown 12 online Q2 2030 and Mill Creek 6 Q2 2031 (LG&E and KU filing of 2026-11-30; Utility Dive 2026-12-07; F, secondary)",
    "aero_all_in_usd_per_kw": [
     1700,
     2000
