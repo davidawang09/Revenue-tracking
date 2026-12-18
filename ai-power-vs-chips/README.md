@@ -3020,7 +3020,7 @@ effect of the rates alone. No other credit output moves.
 | Cost of idle chips in 2028, $B | 30.1 | 76.85 | 56.1-116.6 |
 | Chip orders deferred in 2028, GW ($B) | 0.26 (6.4) | 0.53 (13.0) | 0.38-1.05 |
 | Charges on idle power in 2028 (cash), $B | 7.0 | 1.8 | 0.4-3.3 |
-| Total idle cost, 2027 / 2028, $B | 35.5 / 40.8 | 61.5 / 79.6 | 51.0-77.8 / 61.1-117.2 |
+| Total idle cost, 2027 / 2028, $B | 35.5 / 40.8 | 61.45 / 79.6 | 51.0-77.8 / 61.1-117.2 |
 
 Who carries it in 2027 at the mid rates (cost P50; share of the group's own
 2027 capex, P50 and P90): Microsoft, Alphabet, Amazon and Meta $25.8B (2.4%,
