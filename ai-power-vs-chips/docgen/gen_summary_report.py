@@ -61,6 +61,7 @@ _MX = J("recon/out/mix_check.json")           # 2027 grid / hybrid / on-site spl
 CHN = J("chain/out/chain.json")               # the chip chain, wafers to tokens, 2025-2030 (chain/build_chain.py; WP31)
 SB = J("supply/standby/out/standby_balance.json")  # standby generators made against needed, 2026-2030 (WP32)
 PB = J("supply/standby/out/pjm_backup_check.json")  # a PJM backup rule on the same draws; DOE's 2026 orders to PJM (WP43)
+VLK = J("supply/grid/out/valley_link_check.json")   # Valley Link's new dates and a Dominion-zone hookup hold, 2029-2030 (WP45)
 NUMW = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 GS = J("supply/gas/out/gas_balance.json")          # gas burned for US AI power against EIA and outside views (WP32)
 SC = J("supply/screen/out/screen.json")             # local moratoriums on the model's draws, China's mineral deadlines, screen (WP33)
@@ -1691,6 +1692,8 @@ def sec_links():
               [[(str(yr), "k")] + [pc(d[k], 1) if d[k] > 0 else "–" for k, _, _, _ in WHO_PARTS] for yr, d in wr],
               num=(1, 2, 3, 4, 5))
     p29, p30 = led[("power", 2029)], led[("power", 2030)]
+    vlr = {r["id"]: r for r in VLK["runs"]}
+    vlf, vfa = vlr["full"], VLK["facility"]
     l27 = {k: led[(k, 2027)]["headroom_ratio_p50"] for k in ("money", "logic", "substrates", "power", "cooling")}
     l28 = {k: led[(k, 2028)]["headroom_ratio_p50"] for k in ("money", "cooling", "logic", "power")}
     return f"""
@@ -1713,7 +1716,7 @@ def sec_links():
 <li><b>2026.</b> Only power binds ({hu(led[('power', 2026)]['headroom_ratio_p50'], 2)}×). Transformers and electricians are loose. Memory is short, which raises prices; AI servers are served first, so it does not cap GW.</li>
 <li><b>2027.</b> Five links sit within about 12% of demand: money {hu(l27['money'], 2)}×, liquid cooling {hu(l27['cooling'], 2)}×, logic wafers {hu(l27['logic'], 2)}×, substrates {hu(l27['substrates'], 2)}× and power {hu(l27['power'], 2)}×. The link that slips first sets the year. This is why conviction for 2027 is the lowest.</li>
 <li><b>2028.</b> Money is at {hu(l28['money'], 2)}×. Every physical link has room: cooling {hu(l28['cooling'], 2)}×, logic {hu(l28['logic'], 2)}×, power {hu(l28['power'], 2)}×.</li>
-<li><b>2029{NDASH}2030.</b> Power stays at {hu(p29['headroom_ratio_p50'], 2)}× and {hu(p30['headroom_ratio_p50'], 2)}× of the chips that money can buy. Power is short in {pc(p30['p_supply_below_demand'])} of 2030 runs.</li>
+<li><b>2029{NDASH}2030.</b> Power stays at {hu(p29['headroom_ratio_p50'], 2)}× and {hu(p30['headroom_ratio_p50'], 2)}× of the chips that money can buy. Power is short in {pc(p30['p_supply_below_demand'])} of 2030 runs. PJM{RSQ}s new 765 kV line into Northern Virginia (Valley Link) now arrives in January 2030{NDASH}May 2031, not June 2029, and costs ${hu(vfa['new_musd'] / 1000, 1)}B (2026 dollars) against ${hu(vfa['orig_musd'] / 1000, 1)}B (2024 dollars) {lb('F')}. If all Dominion-zone data-center growth waits for it, power falls by {hu(vlf['2029']['cut_gw'], 1)} GW in 2029 and {hu(vlf['2030']['cut_gw'], 1)} GW in 2030, and chips still bind in {pc(vlf['2029']['base_p'])} and {pc(vlf['2030']['base_p'])} of runs ({pc(vlf['2029']['reconciled'])} and {pc(vlf['2030']['reconciled'])} reconciled) {lb('E')}. The slip moves where campuses go, not the call. The larger signal is cost: it goes to transmission builders, land owners and 765 kV gear makers (WP45) {lb('I')}.</li>
 </ul>
 {wp32_block()}
 {wp33_block()}

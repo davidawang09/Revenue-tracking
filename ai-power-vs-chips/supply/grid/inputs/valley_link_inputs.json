@@ -1,0 +1,74 @@
+{
+ "_about": "WP45 (2026-12-18): PJM's Valley Link 765 kV backbone into the Dominion zone moved from 1 June 2029 to January 2030 - May 2031, and what a Dominion-zone hookup hold until it arrives does to the 2029-2030 call. Hand-kept: edit with an exact replace and check that the file still parses. Read by supply/grid/valley_link_check.py. Labels: F = read in a PJM document or a company release; E = our arithmetic on F; S = a case we set; I = inference.",
+ "as_of": "2026-12-18",
+ "valley_link": {
+  "label": "F",
+  "source": "teac_1103 (slides 13-14); board_whitepaper_1103 (page 9); il_tx",
+  "what": "Two 765 kV lines and their substations: Amos - Welton Spring - Rocky Point (into the Doubs-Goose Creek, Doubs-Aspen and Woodside-Goose Creek 500 kV lines at Rocky Point, Maryland, next to Loudoun County) and Joshua Falls - Yeat (into the Spotsylvania-Morrisville 500 kV line), plus the Thornburg 500/230 kV substation. PJM: a new extra-high-voltage backbone across the west-to-east corridor for projected load growth and shifting bulk power flows that will lead to future overloads.",
+  "window": "RTEP 2024 Window 1 (proposals 2024-W1-967, 2024-W1-820, 2024-W1-708); Valley Link Transmission = Transource, Dominion Energy and FirstEnergy",
+  "original_isd": "2029-06-01",
+  "cost_total_musd": {"original_2024usd": 2944.03, "updated_2026usd": 5115.0, "proposal_2024usd_with_two_moved_items": 2994.63},
+  "drivers": "Construction labor and outside services (national infrastructure build competes for skilled crews); right-of-way and land costs, which rise at unprecedented multiples; material and equipment costs above the bid assumptions. New dates come from detailed routing, wider stakeholder and regulatory work and permitting.",
+  "facilities": [
+   {"id": "b4000.2", "what": "Amos - Welton Spring 765 kV line, AEP section (30 of 175 miles)", "state": "WV", "orig_musd": 150.0, "new_musd": 277.79, "isd": "2031-05-31"},
+   {"id": "b4000.3", "what": "Amos - Welton Spring 765 kV line, APS/FE section (145 of 175 miles)", "state": "WV", "orig_musd": 725.0, "new_musd": 1356.28, "isd": "2031-05-31"},
+   {"id": "b4000.4", "what": "Welton Spring 765 kV switchyard", "state": "WV", "orig_musd": 92.28, "new_musd": 145.68, "isd": "2031-05-31"},
+   {"id": "b4000.5", "what": "Welton Spring: four 250 MVAR shunt capacitors and a +/-500 MVAR STATCOM", "state": "WV", "orig_musd": 121.54, "new_musd": 193.11, "isd": "2031-05-31"},
+   {"id": "b4000.6", "what": "Welton Spring - Rocky Point 765 kV line, Virginia portion (about 21 of 86 miles)", "state": "VA", "orig_musd": 105.0, "new_musd": 293.0, "isd": "2031-05-31"},
+   {"id": "b4000.7", "what": "Welton Spring - Rocky Point 765 kV line, Dominion local area, Millville - Lovettsville (about 10.5 miles)", "state": "VA", "orig_musd": 52.5, "new_musd": 144.31, "isd": "2031-05-31"},
+   {"id": "b4000.8", "what": "Welton Spring - Rocky Point 765 kV line, Dominion local area to Rocky Point (about 4.8 miles)", "state": "MD", "orig_musd": 24.0, "new_musd": 59.61, "isd": "2031-05-31"},
+   {"id": "b4000.9", "what": "Rocky Point substation (765 and 500 kV yards; loops in Doubs-Goose Creek, Doubs-Aspen and Woodside-Goose Creek 500 kV; two 765/500 kV transformers)", "state": "MD", "orig_musd": 254.7, "new_musd": 316.32, "isd": "2031-05-31"},
+   {"id": "b4000.10", "what": "Rocky Point: four 250 MVAR cap banks and a +/-500 MVAR STATCOM", "state": "MD", "orig_musd": 121.0, "new_musd": 148.86, "isd": "2031-05-31"},
+   {"id": "b4000.15", "what": "Welton Spring - Rocky Point 765 kV line, West Virginia portion (about 50 miles)", "state": "WV", "orig_musd": 248.5, "new_musd": 478.58, "isd": "2031-05-31"},
+   {"id": "b4000.348", "what": "Thornburg 500/230 kV substation (two 1,400 MVA transformers; North Anna - Thornburg 500 kV line terminal)", "state": "VA", "orig_musd": 84.41, "new_musd": 142.8, "isd": "2030-01-18"},
+   {"id": "b4000.355", "what": "Joshua Falls - Yeat 765 kV line, AEP section (about 1 of 115 miles)", "state": "VA", "orig_musd": 341.17, "new_musd": 11.88, "isd": "2031-01-17"},
+   {"id": "b4000.356", "what": "Joshua Falls - Yeat 765 kV line, Dominion section (about 114 of 115 miles)", "state": "VA", "orig_musd": 426.83, "new_musd": 1176.44, "isd": "2031-01-17"},
+   {"id": "b4000.357", "what": "Yeat 765/500 kV substation (two 765/500 kV transformers; cuts in Spotsylvania-Morrisville 500 kV)", "state": "VA", "orig_musd": 197.1, "new_musd": 370.34, "isd": "2031-01-17"}
+  ]
+ },
+ "other_pjm_facts": {
+  "label": "F",
+  "exelon": "Projects awarded to Exelon and subsidiaries in three windows, mostly upgrades needed before the Brandon Shores and Wagner units in Maryland can retire: +$783M to $1.69B; driver: electric utility labor rates (workforce shortages, unprecedented infrastructure investment, competition for skilled resources, wage inflation). If late, the units are more likely to keep running under Reliability Must-Run terms. Some original in-service dates have slipped by nearly two years (il_tx).",
+  "net_rtep_cost_increase_musd": 3512.39,
+  "net_rtep_cost_increase_note": "All scope and cost changes in the November 2026 Board package (board_whitepaper_1103, page 9).",
+  "equipment_quotes": "Vendor quotes for major long-lead equipment came in above the budget estimates of the concept phase: competition for labor, materials, manufacturing capacity and specialized resources from data-center construction, electrification, grid modernization and renewable hookups; constrained global manufacturing capacity (board_whitepaper_1103, pages 8-9, BGE and PEPCO projects).",
+  "window_2026_w1": {"proposals": 72, "entities": 14, "greenfield": 54, "upgrade": 18, "hvdc_proposals": 11, "total_cost_busd": 66.3, "board_approval": "first quarter of 2027", "focus": "near-term (5-year) reliability needs; 8-year models for information only", "source": "teac_1103 slides 4-6"},
+  "interconnection_2026": "Since December 2025 PJM completed 270 System Impact Studies; 615 New Service Requests withdrew; network upgrades for signed agreements rose by a net $1.249B (board_whitepaper_1103, page 9).",
+  "expedited_track": "PJM accepted four Expedited Interconnection Track projects of 2,615 MW nameplate, online by mid-2029; already in grid_inputs.json ws19 (il_eit)."
+ },
+ "dom_zone_filings": {
+  "label": "F",
+  "basis": "July coincident peak demand of data-center load, MW, in the utilities' Large Load Adjustment requests for PJM's 2027 forecast (Load Analysis Subcommittee, 2026-09-29). The same filings feed sites/inputs/utility_evidence.json for 2027-2028.",
+  "utilities": {
+   "dominion_lse": {"2028": 5871, "2029": 6661, "2030": 7777, "2031": 8898, "source": "las_dominion (page 10: Dominion LSE forecast in the DOM zone)"},
+   "novec": {"2028": 3568, "2029": 4403, "2030": 5164, "2031": 5897, "source": "las_novec (page 20: 117 buildings in 2028, 130 in 2029, 139 in 2030, 147 in 2031)"},
+   "rec": {"2028": 869, "2029": 1346, "2030": 1665, "2031": 1871, "source": "las_rec (DOM - REC demand)"}
+  },
+  "left_out": "ODEC (las_odec): 2,644 MW of capacity and 1,851 MW of demand requested, its seven planned data-center projects all non-firm; the yearly path is only in a chart, so it is not added. The Dominion-zone share below is thus on the low side."
+ },
+ "pjm_2026_forecast_dc_increment_mw": {"label": "F", "2029": 6081, "2030": 11444, "2031": 7833, "source": "supply/grid/inputs/grid_inputs.json (_inc_2029, ws19_2029_2030.pjm._inc_2030 and _inc_2031)"},
+ "hold": {
+  "label": "S",
+  "start": "2029-06-01",
+  "rule": "Dominion-zone data-center growth after the original in-service date waits for the backbone. Both 765 kV lines arrive in 2031, so the July-2030 and July-2031 increments wait for all of calendar 2029-2030 and the July-2029 increment does not.",
+  "cases": {
+   "half": {"held_share": 0.5, "basis": "our P50 increments", "name": "Half of the Dominion-zone growth waits; the rest connects on PJM's interim non-firm service or on local upgrades such as Thornburg (January 2030)"},
+   "full": {"held_share": 1.0, "basis": "our P50 increments", "name": "All Dominion-zone growth waits for the backbone (the 2022 Loudoun pause, made two years long)"},
+   "filings": {"held_share": 1.0, "basis": "filings", "name": "All growth in the Dominion-zone filings waits (an upper bound: the filings run above our P50 PJM path)"}
+  }
+ },
+ "supplier_signals": {
+  "gev_shreveport": {"label": "F", "what": "GE Vernova: $34.5M to expand its Shreveport, Louisiana transformer plant (industrial and renewable-energy transformers), 175 new jobs on more than 630, full capacity in 2028; part of about $1.3B of US factory and research spending in 2025-2028.", "use": "[I] Not added to the WS8 large-power-transformer count: the release gives no unit count and the units are not the 765/500 kV class that Valley Link needs (six large units: two 765/500 kV transformers at Rocky Point, two at Yeat and two 1,400 MVA 500/230 kV at Thornburg).", "source": "gev_shreveport"}
+ },
+ "_sources": {
+  "il_tx": {"url": "https://insidelines.pjm.com/pjm-board-approves-transmission-project-changes-to-support-grid-reliability-2/", "date": "2026-11-18", "label": "F"},
+  "teac_1103": {"url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261103/20261103-item-09---reliability-analysis-update.pdf", "date": "2026-11-03", "label": "F"},
+  "board_whitepaper_1103": {"url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261103/20261103-pjm-board-whitepaper---november-2026.pdf", "date": "2026-11", "label": "F"},
+  "las_dominion": {"url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5ai---dominion_energy.pdf", "date": "2026-09-29", "label": "F"},
+  "las_novec": {"url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5b---novec.pdf", "date": "2026-09-29", "label": "F"},
+  "las_rec": {"url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5c---rappahannock.pdf", "date": "2026-09-29", "label": "F"},
+  "las_odec": {"url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5d---odec.pdf", "date": "2026-09-29", "label": "F"},
+  "il_eit": {"url": "https://insidelines.pjm.com/pjm-accepts-first-expedited-interconnection-track-projects/", "date": "2026-11-10", "label": "F"},
+  "gev_shreveport": {"url": "https://www.gevernova.com/news/press-releases/ge-vernova-invest-345-million-shreveport-facility-expansion-meet-growing-grid", "date": "2026-11-10", "label": "F"}
+ }
+}

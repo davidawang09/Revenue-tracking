@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 46,
- "n_files": 239,
+ "n_files": 243,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1311,7 +1311,7 @@
    "title": "Grid hookups for data centers by region",
    "side": "power",
    "link": "grid power",
-   "record": "region x year 2026-2030 (7 regions: PJM, ERCOT, MISO, SERC, SPP, WECC, other)",
+   "record": "region x year 2026-2030 (7 regions: PJM, ERCOT, MISO, SERC, SPP, WECC, other); Valley Link item x new date and a Dominion-zone hold case, 2029-2030 (WP45)",
    "count": [
     "supply/grid/out/grid_balance.json::regions"
    ],
@@ -1319,14 +1319,14 @@
     "supply/grid/",
     "supply/grid_2030/"
    ],
-   "source": "EIA-861M meters, PJM load forecast and utility filings, ERCOT, MISO, SPP, utility IRPs, the PJM capacity auction",
+   "source": "EIA-861M meters, PJM load forecast and utility filings, ERCOT, MISO, SPP, utility IRPs, the PJM capacity auction, PJM TEAC and Board papers on Valley Link",
    "source_type": "government and grid operator data",
    "host": "www.eia.gov, www.pjm.com, www.ercot.com, cdn.misoenergy.org",
    "access": "open",
    "check": "pjm_load_tables",
-   "as_of": "2026-12-13",
+   "as_of": "2026-12-18",
    "label": "F / E",
-   "feeds": "gap model v4.3 (2026-2028) and v4.8 (2029-2030)",
+   "feeds": "gap model v4.3 (2026-2028) and v4.8 (2029-2030); the WP45 check reads the gap model draws and changes no output",
    "files": [
     {
      "path": "supply/grid/build_grid.py",
@@ -1337,16 +1337,32 @@
      "what": "Meter adjustments, PJM data-center peaks (actuals, forecast vintages, 2026 utility parts, 2027-2029 increments, peak per GW, PJM share), region ranges (ERCOT, MISO, SERC, SPP, WECC, NY/NE) with their basis, and tracker anchors, each with its source and label; block `ws19_2029_2030` (WS19): PJM increments 2030-2031, region ranges for 2029-2030, cases and cross-checks (CRA, PJM auctions, MISO, ERCOT, NERC, AEP, Dominion)"
     },
     {
+     "path": "supply/grid/inputs/valley_link_inputs.json",
+     "what": "Hand-kept inputs of the Valley Link check (2026-12-18): PJM's 14 Valley Link items (cost before and after, new in-service dates), the Exelon and Board-package facts, the 2026 RTEP window, the Dominion-zone Large Load Adjustment filings (Dominion LSE, NOVEC, Rappahannock; ODEC left out), PJM's 2026 forecast growth, the three hold cases and GE Vernova's Shreveport expansion; 9 sources"
+    },
+    {
      "path": "supply/grid/out/grid_balance.json",
      "what": "Output of the grid script; `gap_model_cases.grid_ws11` is the grid path in `model/gap_model_v4.py` (v4.3); `gap_model_cases.grid_ws19` adds 2029-2030 from WS19 and is the grid path since v4.8; block `ws19` holds the regions, the PJM peaks, the cases and the cross-checks"
+    },
+    {
+     "path": "supply/grid/out/valley_link_check.json",
+     "what": "Output of the Valley Link check: the items by new date, the Dominion-zone share and, per case, the cut, grid, power on, idle power and chips-bind chances (base draws, inside view, reconciled) for 2029-2030; `valley_link_check.md` gives the same as tables"
+    },
+    {
+     "path": "supply/grid/out/valley_link_check.md",
+     "what": null
+    },
+    {
+     "path": "supply/grid/valley_link_check.py",
+     "what": "WP45 check (2026-12-18): Valley Link's new dates by item and a Dominion-zone hookup hold until the backbone arrives, cut from the grid line of the gap model's own draws for 2029-2030 in the 20 worlds of the reconciliation (the base must give the stored chances); changes no model output"
     },
     {
      "path": "supply/grid_2030/fetch_ws19.sh",
      "what": "Workstream 19 fetch helper: reads a list of name and URL lines, plain HTTP GET, each file in its own new folder with a text copy (pdftotext or a tag strip)"
     }
    ],
-   "n_files": 4,
-   "bytes": 60931,
+   "n_files": 8,
+   "bytes": 96772,
    "record_counts": {
     "supply/grid/out/grid_balance.json::regions": 7
    },

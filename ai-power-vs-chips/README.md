@@ -4754,6 +4754,134 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Valley Link's new dates and a Northern Virginia hold in 2029-2030 (WP45; 2026-12-18)
+
+Result [I]: PJM moved its new 765 kV backbone into the Dominion zone (Valley
+Link) from 1 June 2029 to January 2030-May 2031, and its cost rose from
+$2,944M (2024 dollars) to $5,115M (2026 dollars). If all Dominion-zone
+data-center growth after 1 June 2029 waits for it, US grid power switched on
+falls by 0.8 GW in 2029 and 2.0 GW in 2030, and chips still bind in 88% and
+79% of base runs (90% and 83% with no hold; 56% and 51% reconciled, against
+58% and 55%) [E]. The slip changes where 2029-2030 campuses go, not the call.
+Only the upper bound, which holds all the growth in the utilities' own
+filings, takes 2030 below half in the reconciled view (49%). No model input,
+grade or base number changes.
+
+Facts [F] (PDFs and pages read; plain downloads in `data/wp45_check/` and
+`data/pjm_las_20261214/`, not in git):
+- PJM TEAC, Reliability Analysis Update (3 November 2026), slides 13-14:
+  Valley Link Transmission (Transource, Dominion Energy and FirstEnergy; RTEP
+  2024 Window 1, proposals 2024-W1-967, -820 and -708), 14 items, $2,944.03M
+  (2024 dollars) to $5,115.00M (2026 dollars). All items were due on
+  1 June 2029. New dates: the Thornburg 500/230 kV substation 18 January 2030;
+  the Joshua Falls - Yeat 765 kV line and the Yeat 765/500 kV substation (it
+  cuts in the Spotsylvania-Morrisville 500 kV line) 17 January 2031; the
+  Amos - Welton Spring - Rocky Point 765 kV line and the Rocky Point 765/500 kV
+  substation (it loops in the Doubs-Goose Creek, Doubs-Aspen and
+  Woodside-Goose Creek 500 kV lines) 31 May 2031. Drivers: construction labor
+  and outside services, right-of-way and land costs, material and equipment
+  costs.
+- PJM Board white paper (November 2026): all scope and cost changes in the
+  package add a net $3,512.39M. Vendor quotes for long-lead equipment came in
+  above the concept budgets (competition from data-center construction,
+  electrification, grid modernization and renewable hookups; constrained
+  global manufacturing capacity). Since December 2025 PJM completed 270 System
+  Impact Studies, and 615 New Service Requests withdrew.
+- PJM Inside Lines (18 November 2026): Exelon's projects, needed before the
+  Brandon Shores and Wagner units in Maryland can retire, rose by $783M to
+  $1.69B on utility labor rates; some original dates slipped by nearly two
+  years.
+- PJM TEAC (3 November 2026), slides 4-6: the 2026 RTEP Window 1 drew 72
+  proposals from 14 entities ($66.3B in all; 11 HVDC proposals); Board
+  approvals in the first quarter of 2027.
+- Large Load Adjustment filings for PJM's 2027 forecast (29 September 2026),
+  July coincident peak of data-center load, MW, 2028 / 2029 / 2030 / 2031:
+  Dominion LSE 5,871 / 6,661 / 7,777 / 8,898; NOVEC 3,568 / 4,403 / 5,164 /
+  5,897; Rappahannock 869 / 1,346 / 1,665 / 1,871. ODEC asks 1,851 MW of
+  demand (its seven planned projects all non-firm) with no yearly table, so it
+  is left out.
+- GE Vernova (10 November 2026): $34.5M to expand its Shreveport, Louisiana
+  transformer plant (industrial and renewable-energy transformers), 175 new
+  jobs on more than 630, full capacity in 2028.
+
+Method [E on F] (`supply/grid/valley_link_check.py`; the gap model's own code,
+seed and 200,000 draws; the base run gives the stored chances):
+- Dominion-zone share: the filings' growth (2,102 / 2,196 / 2,060 MW for July
+  2029 / 2030 / 2031) over PJM's 2026 forecast growth (6,081 / 11,444 / 7,833
+  MW): 35% / 19% / 26% (the WP42 method).
+- Hold: from 1 June 2029 until the backbone arrives, so the July-2030 and
+  July-2031 increments wait for all of 2029-2030 and the July-2029 increment
+  does not. Held July peak = share x our P50 increment (6.0 and 7.0 GW) x the
+  held share (half or all); the upper-bound case holds the filings' own growth.
+- The WS19 rule turns July increments into calendar-year hookups (the mean of
+  two July increments, over a peak use of 0.75). Each cut is a grid
+  multiplier on the gap model's draws for 2029 and 2030, in the 20 worlds of
+  the reconciliation (the method of `supply/screen/build_screen.py`).
+
+| Case | Cut 2029 / 2030, GW | Power on 2029 / 2030, GW (P50) | Chips bind, base draws | Weighted | Reconciled | Idle power end-2030, GW (P50) |
+|---|---|---|---|---|---|---|
+| Base, no hold | 0 / 0 | 43.4 / 45.4 | 90% / 83% | 88% / 81% | 58% / 55% | 36.6 |
+| Half of the growth waits | 0.4 / 1.0 | 43.0 / 44.4 | 89% / 81% | 87% / 79% | 57% / 53% | 34.9 |
+| All of the growth waits | 0.8 / 2.0 | 42.6 / 43.4 | 88% / 79% | 87% / 77% | 56% / 51% | 33.1 |
+| The filings' own growth waits (upper bound) | 1.5 / 2.8 | 41.9 / 42.6 | 87% / 78% | 85% / 75% | 55% / 49% | 31.4 |
+
+Our read [I]:
+- The 2029-2030 call does not turn on Northern Virginia: the upper bound moves
+  2030 power on by 2.8 GW, inside a P10-P90 range of 33.8-59.8 GW.
+- The cost signal is larger than the GW signal. The grid that new campuses
+  need costs about 70% more than PJM planned in 2024 (part of it is two years
+  of price change), for the labor, land and gear reasons of WS8, WS9 and
+  WP39-WP40. That rent goes to transmission builders, land owners and 765 kV
+  gear makers; it lands on ratepayers or, under the new large-load tariffs,
+  on data centers.
+- Until mid-2031, Northern Virginia campuses that cannot wait need on-site
+  power or curtailable service: the standby link of WP43-WP44.
+- GE Vernova's Shreveport expansion is not the 765/500 kV class that Valley
+  Link needs (four 765/500 kV transformers at Rocky Point and Yeat, two
+  1,400 MVA 500/230 kV units at Thornburg), so the WS8 count does not change.
+
+Bear case for this read [I]: (1) the hold reaches past the Dominion zone
+(PJM's outage warning of 16 December 2026 also names Maryland and DC, where
+Exelon's projects are late), so the cut is larger than here; (2) Valley Link slips again past mid-2031; our model stops at 2030, so
+the 2031 effect is not in the table; (3) PJM connects the waiting load on
+interim non-firm service instead: the GW cut is then near zero and the cost
+moves to standby sets and curtailment.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+Changes:
+- New `supply/grid/valley_link_check.py` and
+  `supply/grid/inputs/valley_link_inputs.json` (hand-kept; 9 sources); outputs
+  `supply/grid/out/valley_link_check.json` and `.md`.
+- `catalog/registry.json`: ws11_ws19_grid (record, source, as_of, feeds).
+  Catalog: 46 assets in 243 files (was 239), problems 0. Rent and audit
+  unchanged.
+- `docgen/gen_summary_report.py` and the report with its PDF: one sentence
+  on Valley Link in the 2029-2030 bullet of "Where the bottlenecks are"
+  (console errors 0).
+- Doc: main tab (rev 1046: fiftieth change log, a source bullet and a
+  2029-2030 conviction sub-bullet; `docgen/check_call_table.py`: bad 0),
+  supply tab (rev 771: a check section in the 2029-2030 grid section and the
+  PJM screen row), rent tab (rev 49: the grid-side bullet), database tab
+  (rev 169: the grid row, the file count and the update of 2026-12-18).
+
+How to run: `python3 -I supply/grid/valley_link_check.py
+supply/grid/inputs/valley_link_inputs.json supply/grid/out` (about 80
+seconds), after the gap model and `recon/build_recon.py`; then the catalog
+chain. No gap-model run.
+
+Sources:
+[PJM Inside Lines: PJM Board approves transmission project changes to support grid reliability (18 November 2026)](https://insidelines.pjm.com/pjm-board-approves-transmission-project-changes-to-support-grid-reliability-2/) [F];
+[PJM TEAC: Reliability Analysis Update (3 November 2026)](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261103/20261103-item-09---reliability-analysis-update.pdf) [F];
+[PJM Board white paper (November 2026)](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261103/20261103-pjm-board-whitepaper---november-2026.pdf) [F];
+[Dominion: Large Load Adjustment request (29 September 2026)](https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5ai---dominion_energy.pdf) [F];
+[NOVEC: Large Load Adjustment request](https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5b---novec.pdf) [F];
+[Rappahannock: Large Load Adjustment request](https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5c---rappahannock.pdf) [F];
+[ODEC: Large Load Adjustment request](https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5d---odec.pdf) [F];
+[PJM Inside Lines: PJM accepts first Expedited Interconnection Track projects](https://insidelines.pjm.com/pjm-accepts-first-expedited-interconnection-track-projects/) [F];
+[GE Vernova: $34.5 million Shreveport facility expansion (10 November 2026)](https://www.gevernova.com/news/press-releases/ge-vernova-invest-345-million-shreveport-facility-expansion-meet-growing-grid) [F].
+
 ### PJM's filed large-load services, the July load transfer and generator permits (WP44; 2026-12-18)
 
 Result [I]: PJM's FERC filings of 16 November 2026 do not set a backup cover,
@@ -6770,6 +6898,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/grid/build_grid.py` | Workstream 11 (Monte Carlo): grid-connected data-center facility GW that starts to run each year, 2026-2028. 2026 = an equal mix of EIA-861M meters, PJM data-center peaks scaled by PJM's share, and a region sum; 2027-2028 = the region sum. Cross-checks (STEO, BNEF, Sightline, SemiAnalysis, Gerstner), the 2026 chips-vs-power check, and the grid path for gap model v4.3. Workstream 19 (2026-12-13): 2029-2030 by region (PJM July increments over peak per GW; ERCOT, MISO, SERC, SPP, WECC and NY/NE ranges), drawn after every WS11 draw; cases PJM at its 2026 load forecast, PJM at the CRA 1-in-10 limit, all regions at plan; the grid path for gap model v4.8 |
 | `supply/grid/inputs/grid_inputs.json` | Meter adjustments, PJM data-center peaks (actuals, forecast vintages, 2026 utility parts, 2027-2029 increments, peak per GW, PJM share), region ranges (ERCOT, MISO, SERC, SPP, WECC, NY/NE) with their basis, and tracker anchors, each with its source and label; block `ws19_2029_2030` (WS19): PJM increments 2030-2031, region ranges for 2029-2030, cases and cross-checks (CRA, PJM auctions, MISO, ERCOT, NERC, AEP, Dominion) |
 | `supply/grid/out/grid_balance.json` | Output of the grid script; `gap_model_cases.grid_ws11` is the grid path in `model/gap_model_v4.py` (v4.3); `gap_model_cases.grid_ws19` adds 2029-2030 from WS19 and is the grid path since v4.8; block `ws19` holds the regions, the PJM peaks, the cases and the cross-checks |
+| `supply/grid/valley_link_check.py` | WP45 check (2026-12-18): Valley Link's new dates by item and a Dominion-zone hookup hold until the backbone arrives, cut from the grid line of the gap model's own draws for 2029-2030 in the 20 worlds of the reconciliation (the base must give the stored chances); changes no model output |
+| `supply/grid/inputs/valley_link_inputs.json` | Hand-kept inputs of the Valley Link check (2026-12-18): PJM's 14 Valley Link items (cost before and after, new in-service dates), the Exelon and Board-package facts, the 2026 RTEP window, the Dominion-zone Large Load Adjustment filings (Dominion LSE, NOVEC, Rappahannock; ODEC left out), PJM's 2026 forecast growth, the three hold cases and GE Vernova's Shreveport expansion; 9 sources |
+| `supply/grid/out/valley_link_check.json` | Output of the Valley Link check: the items by new date, the Dominion-zone share and, per case, the cut, grid, power on, idle power and chips-bind chances (base draws, inside view, reconciled) for 2029-2030; `valley_link_check.md` gives the same as tables |
 | `supply/grid_2030/fetch_ws19.sh` | Workstream 19 fetch helper: reads a list of name and URL lines, plain HTTP GET, each file in its own new folder with a text copy (pdftotext or a tag strip) |
 | `supply/us_share/fetch_epoch_imports.sh` | Downloads Epoch AI's AI chip imports by country (CC BY 4.0) with a plain HTTP GET |
 | `supply/us_share/extract_epoch_imports.py` | Workstream 12: Epoch chip imports to the US share of chip power and compute by quarter and half-year, world less China's own chips (from `supply/accelerators/out/epoch_rollup.json`) |

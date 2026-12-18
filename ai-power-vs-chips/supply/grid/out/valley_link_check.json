@@ -1,0 +1,461 @@
+{
+ "about": "WP45 (2026-12-18): Valley Link's new dates and a Dominion-zone hookup hold until the backbone arrives, cut from the grid line of the gap model's own draws for 2029 and 2030 (20 worlds; seed and draws of model/gap_model_v4.py). Labels: PJM's table and the filings [F]; the share and the cuts [E on F]; the held share of each case [S].",
+ "as_of": "2026-12-18",
+ "facility": {
+  "n": 14,
+  "orig_musd": 2944.03,
+  "new_musd": 5115.0,
+  "cost_rise_pct": 73.7,
+  "cost_rise_vs_proposal_pct": 70.8,
+  "by_isd": {
+   "2030-01-18": {
+    "orig_musd": 84.41,
+    "new_musd": 142.8,
+    "ids": [
+     "b4000.348"
+    ],
+    "slip_years": 0.63
+   },
+   "2031-01-17": {
+    "orig_musd": 965.1,
+    "new_musd": 1558.66,
+    "ids": [
+     "b4000.355",
+     "b4000.356",
+     "b4000.357"
+    ],
+    "slip_years": 1.63
+   },
+   "2031-05-31": {
+    "orig_musd": 1894.52,
+    "new_musd": 3413.54,
+    "ids": [
+     "b4000.2",
+     "b4000.3",
+     "b4000.4",
+     "b4000.5",
+     "b4000.6",
+     "b4000.7",
+     "b4000.8",
+     "b4000.9",
+     "b4000.10",
+     "b4000.15"
+    ],
+    "slip_years": 2.0
+   }
+  },
+  "last_isd": "2031-05-31",
+  "first_isd": "2030-01-18"
+ },
+ "dom_zone": {
+  "filings_increment_mw": {
+   "2029": 2102,
+   "2030": 2196,
+   "2031": 2060
+  },
+  "pjm_2026_forecast_increment_mw": {
+   "2029": 6081,
+   "2030": 11444,
+   "2031": 7833
+  },
+  "share": {
+   "2029": 0.346,
+   "2030": 0.192,
+   "2031": 0.263
+  },
+  "our_p50_increment_mw": {
+   "2029": 5500,
+   "2030": 6000,
+   "2031": 7000
+  },
+  "u_peak_p50": 0.75,
+  "note": "ODEC (las_odec): 2,644 MW of capacity and 1,851 MW of demand requested, its seven planned data-center projects all non-firm; the yearly path is only in a chart, so it is not added. The Dominion-zone share below is thus on the low side."
+ },
+ "grid_p50_gw": {
+  "2029": 27.6,
+  "2030": 30.4
+ },
+ "runs": [
+  {
+   "id": "base",
+   "name": "Base (no hold)",
+   "label": "E",
+   "2029": {
+    "cut_gw": 0.0,
+    "grid_mult": 1.0,
+    "grid": [
+     19.1,
+     27.6,
+     38.6
+    ],
+    "total_on": [
+     33.3,
+     43.4,
+     55.7
+    ],
+    "chip_us": [
+     22.1,
+     30.6,
+     41.3
+    ],
+    "idle_power_end": [
+     0.0,
+     23.3,
+     56.4
+    ],
+    "idle_chips_end": [
+     0.0,
+     0.0,
+     6.5
+    ],
+    "base_p": 0.9,
+    "inside_view": 0.8823,
+    "reconciled": 0.5841
+   },
+   "2030": {
+    "cut_gw": 0.0,
+    "grid_mult": 1.0,
+    "grid": [
+     20.3,
+     30.4,
+     43.2
+    ],
+    "total_on": [
+     33.8,
+     45.4,
+     59.8
+    ],
+    "chip_us": [
+     21.8,
+     32.5,
+     47.2
+    ],
+    "idle_power_end": [
+     0.0,
+     36.6,
+     81.8
+    ],
+    "idle_chips_end": [
+     0.0,
+     0.0,
+     6.1
+    ],
+    "base_p": 0.832,
+    "inside_view": 0.8083,
+    "reconciled": 0.5503
+   }
+  },
+  {
+   "id": "half",
+   "name": "Half of the Dominion-zone growth waits; the rest connects on PJM's interim non-firm service or on local upgrades such as Thornburg (January 2030)",
+   "label": "S",
+   "2029": {
+    "cut_gw": 0.38,
+    "grid_mult": 0.9861,
+    "grid": [
+     18.9,
+     27.3,
+     38.0
+    ],
+    "total_on": [
+     33.0,
+     43.0,
+     55.2
+    ],
+    "chip_us": [
+     22.1,
+     30.6,
+     41.3
+    ],
+    "idle_power_end": [
+     0.0,
+     22.7,
+     55.7
+    ],
+    "idle_chips_end": [
+     0.0,
+     0.0,
+     7.0
+    ],
+    "base_p": 0.892,
+    "inside_view": 0.874,
+    "reconciled": 0.5736
+   },
+   "2030": {
+    "cut_gw": 1.0,
+    "grid_mult": 0.9672,
+    "grid": [
+     19.7,
+     29.4,
+     41.8
+    ],
+    "total_on": [
+     33.1,
+     44.4,
+     58.4
+    ],
+    "chip_us": [
+     21.8,
+     32.5,
+     47.2
+    ],
+    "idle_power_end": [
+     0.0,
+     34.9,
+     79.6
+    ],
+    "idle_chips_end": [
+     0.0,
+     0.0,
+     7.5
+    ],
+    "base_p": 0.814,
+    "inside_view": 0.7888,
+    "reconciled": 0.5298
+   },
+   "held_share": 0.5,
+   "basis": "our P50 increments",
+   "held_july_peak_mw": {
+    "2030": 576.0,
+    "2031": 920.0
+   }
+  },
+  {
+   "id": "full",
+   "name": "All Dominion-zone growth waits for the backbone (the 2022 Loudoun pause, made two years long)",
+   "label": "S",
+   "2029": {
+    "cut_gw": 0.77,
+    "grid_mult": 0.9722,
+    "grid": [
+     18.6,
+     26.9,
+     37.5
+    ],
+    "total_on": [
+     32.7,
+     42.6,
+     54.7
+    ],
+    "chip_us": [
+     22.1,
+     30.6,
+     41.3
+    ],
+    "idle_power_end": [
+     0.0,
+     22.1,
+     55.0
+    ],
+    "idle_chips_end": [
+     0.0,
+     0.0,
+     7.5
+    ],
+    "base_p": 0.884,
+    "inside_view": 0.8654,
+    "reconciled": 0.5629
+   },
+   "2030": {
+    "cut_gw": 1.99,
+    "grid_mult": 0.9344,
+    "grid": [
+     19.0,
+     28.4,
+     40.4
+    ],
+    "total_on": [
+     32.4,
+     43.4,
+     57.1
+    ],
+    "chip_us": [
+     21.8,
+     32.5,
+     47.2
+    ],
+    "idle_power_end": [
+     0.0,
+     33.1,
+     77.4
+    ],
+    "idle_chips_end": [
+     0.0,
+     0.0,
+     9.0
+    ],
+    "base_p": 0.794,
+    "inside_view": 0.7679,
+    "reconciled": 0.5089
+   },
+   "held_share": 1.0,
+   "basis": "our P50 increments",
+   "held_july_peak_mw": {
+    "2030": 1151.0,
+    "2031": 1841.0
+   }
+  },
+  {
+   "id": "filings",
+   "name": "All growth in the Dominion-zone filings waits (an upper bound: the filings run above our P50 PJM path)",
+   "label": "S",
+   "2029": {
+    "cut_gw": 1.46,
+    "grid_mult": 0.947,
+    "grid": [
+     18.1,
+     26.2,
+     36.5
+    ],
+    "total_on": [
+     32.2,
+     41.9,
+     53.8
+    ],
+    "chip_us": [
+     22.1,
+     30.6,
+     41.3
+    ],
+    "idle_power_end": [
+     0.0,
+     21.2,
+     53.8
+    ],
+    "idle_chips_end": [
+     0.0,
+     0.0,
+     8.2
+    ],
+    "base_p": 0.871,
+    "inside_view": 0.8512,
+    "reconciled": 0.5461
+   },
+   "2030": {
+    "cut_gw": 2.84,
+    "grid_mult": 0.9067,
+    "grid": [
+     18.4,
+     27.5,
+     39.2
+    ],
+    "total_on": [
+     31.8,
+     42.6,
+     55.9
+    ],
+    "chip_us": [
+     21.8,
+     32.5,
+     47.2
+    ],
+    "idle_power_end": [
+     0.0,
+     31.4,
+     75.1
+    ],
+    "idle_chips_end": [
+     0.0,
+     0.0,
+     10.5
+    ],
+    "base_p": 0.777,
+    "inside_view": 0.7503,
+    "reconciled": 0.4923
+   },
+   "held_share": 1.0,
+   "basis": "filings",
+   "held_july_peak_mw": {
+    "2030": 2196.0,
+    "2031": 2060.0
+   }
+  }
+ ],
+ "stored": {
+  "2029": {
+   "base_p": 0.9,
+   "inside_view": 0.882,
+   "reconciled": 0.5840425
+  },
+  "2030": {
+   "base_p": 0.832,
+   "inside_view": 0.808,
+   "reconciled": 0.550375
+  }
+ },
+ "other_pjm_facts": {
+  "label": "F",
+  "exelon": "Projects awarded to Exelon and subsidiaries in three windows, mostly upgrades needed before the Brandon Shores and Wagner units in Maryland can retire: +$783M to $1.69B; driver: electric utility labor rates (workforce shortages, unprecedented infrastructure investment, competition for skilled resources, wage inflation). If late, the units are more likely to keep running under Reliability Must-Run terms. Some original in-service dates have slipped by nearly two years (il_tx).",
+  "net_rtep_cost_increase_musd": 3512.39,
+  "net_rtep_cost_increase_note": "All scope and cost changes in the November 2026 Board package (board_whitepaper_1103, page 9).",
+  "equipment_quotes": "Vendor quotes for major long-lead equipment came in above the budget estimates of the concept phase: competition for labor, materials, manufacturing capacity and specialized resources from data-center construction, electrification, grid modernization and renewable hookups; constrained global manufacturing capacity (board_whitepaper_1103, pages 8-9, BGE and PEPCO projects).",
+  "window_2026_w1": {
+   "proposals": 72,
+   "entities": 14,
+   "greenfield": 54,
+   "upgrade": 18,
+   "hvdc_proposals": 11,
+   "total_cost_busd": 66.3,
+   "board_approval": "first quarter of 2027",
+   "focus": "near-term (5-year) reliability needs; 8-year models for information only",
+   "source": "teac_1103 slides 4-6"
+  },
+  "interconnection_2026": "Since December 2025 PJM completed 270 System Impact Studies; 615 New Service Requests withdrew; network upgrades for signed agreements rose by a net $1.249B (board_whitepaper_1103, page 9).",
+  "expedited_track": "PJM accepted four Expedited Interconnection Track projects of 2,615 MW nameplate, online by mid-2029; already in grid_inputs.json ws19 (il_eit)."
+ },
+ "supplier_signals": {
+  "gev_shreveport": {
+   "label": "F",
+   "what": "GE Vernova: $34.5M to expand its Shreveport, Louisiana transformer plant (industrial and renewable-energy transformers), 175 new jobs on more than 630, full capacity in 2028; part of about $1.3B of US factory and research spending in 2025-2028.",
+   "use": "[I] Not added to the WS8 large-power-transformer count: the release gives no unit count and the units are not the 765/500 kV class that Valley Link needs (six large units: two 765/500 kV transformers at Rocky Point, two at Yeat and two 1,400 MVA 500/230 kV at Thornburg).",
+   "source": "gev_shreveport"
+  }
+ },
+ "sources": {
+  "il_tx": {
+   "url": "https://insidelines.pjm.com/pjm-board-approves-transmission-project-changes-to-support-grid-reliability-2/",
+   "date": "2026-11-18",
+   "label": "F"
+  },
+  "teac_1103": {
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261103/20261103-item-09---reliability-analysis-update.pdf",
+   "date": "2026-11-03",
+   "label": "F"
+  },
+  "board_whitepaper_1103": {
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261103/20261103-pjm-board-whitepaper---november-2026.pdf",
+   "date": "2026-11",
+   "label": "F"
+  },
+  "las_dominion": {
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5ai---dominion_energy.pdf",
+   "date": "2026-09-29",
+   "label": "F"
+  },
+  "las_novec": {
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5b---novec.pdf",
+   "date": "2026-09-29",
+   "label": "F"
+  },
+  "las_rec": {
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5c---rappahannock.pdf",
+   "date": "2026-09-29",
+   "label": "F"
+  },
+  "las_odec": {
+   "url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5d---odec.pdf",
+   "date": "2026-09-29",
+   "label": "F"
+  },
+  "il_eit": {
+   "url": "https://insidelines.pjm.com/pjm-accepts-first-expedited-interconnection-track-projects/",
+   "date": "2026-11-10",
+   "label": "F"
+  },
+  "gev_shreveport": {
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-invest-345-million-shreveport-facility-expansion-meet-growing-grid",
+   "date": "2026-11-10",
+   "label": "F"
+  }
+ }
+}
