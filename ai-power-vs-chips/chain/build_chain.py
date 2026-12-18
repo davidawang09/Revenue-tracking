@@ -196,6 +196,72 @@ for y in (2025, 2026):
         gw_prod[y][name] = v["facility_gw_ours"] * k
 EPOCH_SCALE_2026 = CHIP_GLOBAL[2026][1] / EP["totals"]["2026"]["Non-China vendors"]["facility_gw_ours"]
 
+# WP56: how much of Epoch's 2026 count is measured, and do our fills for the rest match the vendors' latest guides?
+QQ = EP["quarterly_2026"]
+FILLED = set(EP["filled_cells_2026"])
+QCK = IN["vendor_revenue"]["q4_2026_check"]
+M_VEND = ("Nvidia", "Google", "Amazon", "AMD")
+
+
+def _q(v, qn, key):
+    return QQ["Q%d" % qn].get(v, {}).get(key, 0.0)
+
+
+def _is_fill(v, qn):
+    return any(c.startswith("Q%d %s " % (qn, v)) for c in FILLED)
+
+
+meas_by_v, m_tot, f_tot = {}, 0.0, 0.0
+for v in M_VEND:
+    m_ = sum(_q(v, qn, "chip_gw") for qn in (1, 2, 3, 4) if not _is_fill(v, qn))
+    f_ = sum(_q(v, qn, "chip_gw") for qn in (1, 2, 3, 4) if _is_fill(v, qn))
+    m_tot, f_tot = m_tot + m_, f_tot + f_
+    meas_by_v[v] = {"measured_quarters": ["Q%d" % qn for qn in (1, 2, 3, 4) if not _is_fill(v, qn)],
+                    "chip_gw_measured": r(m_, 3), "chip_gw_filled": r(f_, 3), "share_measured": r(m_ / (m_ + f_), 3),
+                    "h2_over_h1_chip_gw": r((_q(v, 3, "chip_gw") + _q(v, 4, "chip_gw")) / (_q(v, 1, "chip_gw") + _q(v, 2, "chip_gw")), 2),
+                    "q4_over_q3_chip_gw": r(_q(v, 4, "chip_gw") / _q(v, 3, "chip_gw"), 3)}
+# Nvidia [E]: calendar Q3 = July (fiscal Q2) + August-September (fiscal Q3); calendar Q4 = October (fiscal Q3) + November-December (fiscal Q4)
+g_nv = _q("Nvidia", 3, "cost_busd") / _q("Nvidia", 2, "cost_busd")
+nv_implied = (1.0 / 3 + 2.0 / 3 * QCK["nvidia_fq4_over_fq3_guide"]) / ((1.0 / g_nv) / 3 + 2.0 / 3)
+nv_fill_value = _q("Nvidia", 4, "cost_busd") / _q("Nvidia", 3, "cost_busd")
+nv_gap = _q("Nvidia", 4, "chip_gw") * (nv_implied / nv_fill_value - 1)
+# Google against Broadcom [E]: calendar H1 = January (fiscal Q1) + fiscal Q2 + May-June (fiscal Q3); H2 = July (fiscal Q3) + fiscal Q4 + November-December (fiscal Q1 FY2027)
+bq, xs = QCK["broadcom_ai_b"], QCK["broadcom_xpu_share"]
+mid_ = bq["fy26"] - bq["q1fy26"] - bq["q4fy26"]
+rq_ = (bq["q4fy26"] / bq["q1fy26"]) ** (1 / 3.0)
+x_mid = (xs["q2fy26"] + xs["q4fy26"]) / 2
+bc_cases, bc_xpu = {}, {}
+for k_, q2_ in (("even_split", mid_ / 2), ("steady_growth", mid_ * rq_ / (rq_ + rq_ ** 2))):
+    q3_ = mid_ - q2_
+    h1_ = bq["q1fy26"] / 3 + q2_ + q3_ * 2 / 3
+    h2_ = q3_ / 3 + bq["q4fy26"] + bq["q1fy27_guide"] * 2 / 3
+    x1_ = (bq["q1fy26"] / 3 + q2_) * xs["q2fy26"] + q3_ * 2 / 3 * x_mid
+    x2_ = q3_ / 3 * x_mid + (bq["q4fy26"] + bq["q1fy27_guide"] * 2 / 3) * xs["q4fy26"]
+    bc_xpu[k_] = x2_ / x1_
+    bc_cases[k_] = {"fiscal_q2_ai_b": r(q2_, 2), "fiscal_q3_ai_b": r(q3_, 2), "ai_h2_over_h1": r(h2_ / h1_, 2), "xpu_h2_over_h1": r(x2_ / x1_, 2)}
+go_fill_value = (_q("Google", 3, "cost_busd") + _q("Google", 4, "cost_busd")) / (_q("Google", 1, "cost_busd") + _q("Google", 2, "cost_busd"))
+go_h2 = _q("Google", 3, "chip_gw") + _q("Google", 4, "chip_gw")
+go_gap = sorted(go_h2 * (bc_xpu[k_] / go_fill_value - 1) for k_ in bc_xpu)
+mi450 = EP["by_year_product"]["2026"].get("AMD Instinct MI450", {}).get("chip_gw", 0.0)
+nc26 = EP["totals"]["2026"]["Non-China vendors"]
+mult26 = nc26["facility_gw_ours"] / nc26["chip_gw"]
+guided = [nc26["facility_gw_ours"] + (nv_gap + g_) * mult26 for g_ in go_gap]
+epoch_measured_2026 = {
+    "label": "F for measured quarters (Epoch); E for our fills and the guide test",
+    "chip_gw_measured": r(m_tot, 2), "chip_gw_filled": r(f_tot, 2), "share_measured": r(m_tot / (m_tot + f_tot), 3),
+    "by_vendor": meas_by_v,
+    "nvidia_guide": {"fiscal_q4_over_q3_guide": QCK["nvidia_fq4_over_fq3_guide"], "calendar_q4_over_q3_implied": r(nv_implied, 3),
+                     "fill_value_q4_over_q3": r(nv_fill_value, 3), "fill_chip_gw_q4_over_q3": meas_by_v["Nvidia"]["q4_over_q3_chip_gw"],
+                     "chip_gw_short_of_guide": r(nv_gap, 2)},
+    "google_vs_broadcom": {"cases": bc_cases, "fill_value_h2_over_h1": r(go_fill_value, 2), "fill_chip_gw_h2_over_h1": meas_by_v["Google"]["h2_over_h1_chip_gw"],
+                           "chip_gw_short_of_xpu_growth": [r(go_gap[0], 2), r(go_gap[-1], 2)]},
+    "amd_sensitivity": {"mi450_chip_gw_in_fill": r(mi450, 3), "chip_gw_if_mi450_units_higher": r(mi450 * QCK["amd_mi450_miss"], 2), "units_higher_by": QCK["amd_mi450_miss"]},
+    "amazon": "no reported Trainium revenue in our sources; the fill stays as in WS2",
+    "facility_gw": {"epoch_filled": nc26["facility_gw_ours"], "epoch_filled_at_guides": [r(g_, 1) for g_ in guided],
+                    "model_p10_p50_p90": CHIP_GLOBAL[2026], "model_p50_over_guided": r(CHIP_GLOBAL[2026][1] / (sum(guided) / len(guided)), 3)},
+    "note": "Epoch covers six chip makers; the model's 29.7 GW also holds chips outside that set (Meta, Microsoft, OpenAI and Intel accelerators), so the x1.097 scale is not all error.",
+}
+
 # Platform GW for 2027-2030 at the model's chip count
 mg = MB["money_gw_by_platform"]
 ws21p = MB["ws21_2029_2030"]["money_gw_by_platform"]
@@ -835,6 +901,7 @@ checks = {
 for k in ("units_m", "hbm_content_eb", "logic_n3_n2_need_k_at_2026_yields_calibrated"):
     a_, b_ = list(checks[k].values())[:2]
     checks[k]["chain_over_workstream"] = r(a_ / b_, 3)
+checks["epoch_measured_2026"] = epoch_measured_2026
 
 # ------------------------------------------------------------------------------------------------------------------
 # Output
@@ -1075,7 +1142,20 @@ L += ["", "Google check: Google's 3.2 quadrillion tokens a month (May 2026) over
          epoch_check["cases"]["inference_trend"]["breakeven_growth_x_a_year"]["2027"][1], epoch_check["cases"]["inference_trend"]["breakeven_growth_x_a_year"]["2028"][1],
          epoch_check["cases"]["compute_trend"]["two_year_growth_2026_to_2028"],
          epoch_check["cases"]["compute_trend"]["breakeven_growth_x_a_year"]["2027"][1], epoch_check["cases"]["compute_trend"]["breakeven_growth_x_a_year"]["2028"][1],
-         epoch_check["cases"]["compute_trend"]["p_short"]["4x"]["2028"]), ""]
+         epoch_check["cases"]["compute_trend"]["p_short"]["4x"]["2028"]),
+      "Measured share (WP56, Epoch AI chip sales): %s of Epoch's 2026 count of non-China chip power is measured (%s of %s GW); the rest is our fill. Nvidia, Q1-Q3 measured: our Q4 fill adds %s in chip value on Q3, against about %s implied by the fiscal Q4 guide (short by %s GW of chip power). Google, Q1-Q2 measured: our H2 TPU value is %sx H1, against %s-%sx for Broadcom's XPU revenue (short by %s-%s GW). AMD: MI450 units 50%% above our fill add %s GW. At the guides, Epoch's count gives %s-%s GW of facility power; ours is %s (%s-%s)."
+      % ("%d%%" % round(epoch_measured_2026["share_measured"] * 100), epoch_measured_2026["chip_gw_measured"],
+         r(epoch_measured_2026["chip_gw_measured"] + epoch_measured_2026["chip_gw_filled"], 2),
+         "%+d%%" % round((epoch_measured_2026["nvidia_guide"]["fill_value_q4_over_q3"] - 1) * 100),
+         "%+d%%" % round((epoch_measured_2026["nvidia_guide"]["calendar_q4_over_q3_implied"] - 1) * 100),
+         epoch_measured_2026["nvidia_guide"]["chip_gw_short_of_guide"],
+         epoch_measured_2026["google_vs_broadcom"]["fill_value_h2_over_h1"],
+         epoch_measured_2026["google_vs_broadcom"]["cases"]["even_split"]["xpu_h2_over_h1"],
+         epoch_measured_2026["google_vs_broadcom"]["cases"]["steady_growth"]["xpu_h2_over_h1"],
+         *epoch_measured_2026["google_vs_broadcom"]["chip_gw_short_of_xpu_growth"],
+         epoch_measured_2026["amd_sensitivity"]["chip_gw_if_mi450_units_higher"],
+         *epoch_measured_2026["facility_gw"]["epoch_filled_at_guides"],
+         CHIP_GLOBAL[2026][1], CHIP_GLOBAL[2026][0], CHIP_GLOBAL[2026][2]), ""]
 with open(os.path.join(ROOT, "chain", "out", "chain_table.md"), "w", encoding="utf-8") as fh:
     fh.write("\n".join(L) + "\n")
 

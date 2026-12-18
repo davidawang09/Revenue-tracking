@@ -2399,6 +2399,108 @@
     53.9,
     53.9
    ]
+  },
+  "epoch_measured_2026": {
+   "label": "F for measured quarters (Epoch); E for our fills and the guide test",
+   "chip_gw_measured": 8.15,
+   "chip_gw_filled": 6.1,
+   "share_measured": 0.572,
+   "by_vendor": {
+    "Nvidia": {
+     "measured_quarters": [
+      "Q1",
+      "Q2",
+      "Q3"
+     ],
+     "chip_gw_measured": 6.502,
+     "chip_gw_filled": 2.775,
+     "share_measured": 0.701,
+     "h2_over_h1_chip_gw": 1.34,
+     "q4_over_q3_chip_gw": 1.09
+    },
+    "Google": {
+     "measured_quarters": [
+      "Q1",
+      "Q2"
+     ],
+     "chip_gw_measured": 1.016,
+     "chip_gw_filled": 1.959,
+     "share_measured": 0.342,
+     "h2_over_h1_chip_gw": 1.93,
+     "q4_over_q3_chip_gw": 1.349
+    },
+    "Amazon": {
+     "measured_quarters": [
+      "Q1",
+      "Q2"
+     ],
+     "chip_gw_measured": 0.366,
+     "chip_gw_filled": 0.695,
+     "share_measured": 0.345,
+     "h2_over_h1_chip_gw": 1.9,
+     "q4_over_q3_chip_gw": 1.663
+    },
+    "AMD": {
+     "measured_quarters": [
+      "Q1",
+      "Q2"
+     ],
+     "chip_gw_measured": 0.262,
+     "chip_gw_filled": 0.673,
+     "share_measured": 0.28,
+     "h2_over_h1_chip_gw": 2.57,
+     "q4_over_q3_chip_gw": 1.629
+    }
+   },
+   "nvidia_guide": {
+    "fiscal_q4_over_q3_guide": 1.12,
+    "calendar_q4_over_q3_implied": 1.142,
+    "fill_value_q4_over_q3": 1.1,
+    "fill_chip_gw_q4_over_q3": 1.09,
+    "chip_gw_short_of_guide": 0.11
+   },
+   "google_vs_broadcom": {
+    "cases": {
+     "even_split": {
+      "fiscal_q2_ai_b": 13.65,
+      "fiscal_q3_ai_b": 13.65,
+      "ai_h2_over_h1": 1.73,
+      "xpu_h2_over_h1": 2.05
+     },
+     "steady_growth": {
+      "fiscal_q2_ai_b": 11.45,
+      "fiscal_q3_ai_b": 15.85,
+      "ai_h2_over_h1": 1.81,
+      "xpu_h2_over_h1": 2.12
+     }
+    },
+    "fill_value_h2_over_h1": 1.98,
+    "fill_chip_gw_h2_over_h1": 1.93,
+    "chip_gw_short_of_xpu_growth": [
+     0.06,
+     0.14
+    ]
+   },
+   "amd_sensitivity": {
+    "mi450_chip_gw_in_fill": 0.391,
+    "chip_gw_if_mi450_units_higher": 0.2,
+    "units_higher_by": 0.5
+   },
+   "amazon": "no reported Trainium revenue in our sources; the fill stays as in WS2",
+   "facility_gw": {
+    "epoch_filled": 27.08,
+    "epoch_filled_at_guides": [
+     27.4,
+     27.5
+    ],
+    "model_p10_p50_p90": [
+     27.5,
+     29.7,
+     32.2
+    ],
+    "model_p50_over_guided": 1.081
+   },
+   "note": "Epoch covers six chip makers; the model's 29.7 GW also holds chips outside that set (Meta, Microsoft, OpenAI and Intel accelerators), so the x1.097 scale is not all error."
   }
  }
 }
