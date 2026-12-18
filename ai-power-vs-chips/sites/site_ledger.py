@@ -13,6 +13,7 @@ The ledger joins three lists and counts each site one time:
 It then compares the named capacity with the gap model (grid hookups by region, on-site load) for 2026, 2027 and 2028.
 It also grades the 2027 and 2028 numbers by quality of evidence. The evidence is the named sites, the utility and grid-operator
 documents (sites/inputs/utility_evidence.json) and the air permits of on-site plants (sites/inputs/onsite_permits.json).
+It reads sites/out/texas_freeze_2028.json and sites/out/arrival_base_rates.json (on-time base rates) when they match its own numbers.
 All values are facility MW or GW. No web access. Classes and matches set by hand below are estimates [E].
 """
 import csv, json, os, re, sys, collections, datetime
@@ -330,8 +331,10 @@ b28 = base[2028]; fixed8 = b28["power_ai"][1] - b28["total_on"][1] * b28["ai_sha
 be8 = (b28["chip_us"][1] - fixed8) / b28["ai_share"][1]                # 2028 changed alone, as for 2027
 RC = J("recon/out/recon.json"); BP = RC["breakeven_power"]
 be8_path = BP["our_chips"]["2028"]["total_on_gw"]; be8_cap = BP["chips_at_capacity"]["2028"]["total_on_gw"]
-t28 = [t for t in RC["tests"] if t["id"] == "power_2028"][0]; mids = sorted(r["mid"] for r in t28["rows"])
-out_med8 = mids[len(mids) // 2] if len(mids) % 2 else (mids[len(mids) // 2 - 1] + mids[len(mids) // 2]) / 2.0
+t28 = [t for t in RC["tests"] if t["id"] == "power_2028"][0]
+used28 = [r for r in t28["rows"] if r["in_outside_range"] and r["kind"] in ("forecast", "actual")]   # the rows in the reconciliation's median
+mids = sorted(r["mid"] for r in used28); out_med8 = t28["outside_median"]
+assert abs((mids[len(mids) // 2] if len(mids) % 2 else (mids[len(mids) // 2 - 1] + mids[len(mids) // 2]) / 2.0) - out_med8) < 0.051, "the 2028 outside median does not match recon/out/recon.json"
 p_rec8 = sum(w["p_world"] * w["p_chips_bind"]["2028"] for w in RC["four_worlds"]["sets"]["reconciled"])
 g12_8 = grades8[1]["total_gw"] + grades8[2]["total_gw"]; g34_8 = grades8[3]["total_gw"] + grades8[4]["total_gw"]
 def need8(b): return dict(power_switched_on_gw=round(b, 2), from_grades_3_and_4_gw=round(b - g12_8, 2), share_of_grades_3_and_4=round((b - g12_8) / g34_8, 4),
@@ -388,6 +391,13 @@ if os.path.exists(TXF_P):
             c["model_power_switched_on_p50_gw"] = f["total_on"][1]
             c["chance_chips_limit"] = dict(model_base_case=f["base_p"], inside_view=f["inside_view"], reconciled=f["reconciled"], chips_at_capacity=f["chips_at_capacity_p"])
 if not txf_ok: print("sites/out/texas_freeze_2028.json is missing or out of date: run sites/texas_freeze.py, then this script again", file=sys.stderr)
+ARR_P = f"{out_dir}/arrival_base_rates.json"; arr_ok = False; ARR = {}
+if os.path.exists(ARR_P):
+    ARR = J(ARR_P)
+    arr_ok = (all(abs(ARR["grades_gw"][str(y)][str(g)][k] - gd[g][k]) < 0.0015 for y, gd in ((2027, grades), (2028, grades8)) for g in (1, 2, 3, 4)
+                  for k in ("grid_gw", "onsite_gw", "total_gw")) and abs(ARR["totals_gw"]["2027"] - tot_p50) < 0.05 and abs(ARR["totals_gw"]["2028"] - tot8) < 0.05)
+if not arr_ok: print("sites/out/arrival_base_rates.json is missing or out of date: run sites/arrival_rates.py, then this script again", file=sys.stderr)
+ARC = {c["id"]: c for c in ARR["cases"]} if arr_ok else {}
 def stored8(k): r = {x["year"]: x for x in G["scenarios"][k]}[Y8]; return dict(p_chips_bind=r["p_chips_bind"], gap=r["gap"], power_ai=r["power_ai"])
 tx8 = dict(
     about="Texas part of the model's 2028 power switched on (GW of facility power), its grades, and cases that take it out. Low case: the ERCOT grid line and the on-site rows at a Texas site. High case: also a Texas share of the rows for more than one site, equal to the Texas share of the rows that have a state [E]. On-site load is the model's 2028 on-site median times the share of the project list, as for the 2028 grades. Chances: sites/out/texas_freeze_2028.json.",
@@ -409,7 +419,7 @@ evidence8 = dict(
              basis="The 2028 increase in the filed summer peak, divided by the peak use. The filings stop at 2028, thus the 2029 increase is taken as equal to the 2028 increase [E]."),
     breakeven=dict(simple=need8(be8), path_scaled=need8(be8_path), chips_at_capacity=need8(be8_cap),
                    basis="simple: the base case with power switched on changed in 2028 alone. path_scaled and chips_at_capacity: recon/out/recon.json, breakeven_power (the whole power path scaled; chips from our model, or chips at the capacity of the supply chain)."),
-    outside_median_gw=round(out_med8, 1), outside_views=[dict(id=r["id"], publisher=r["publisher"], mid_gw=r["mid"]) for r in t28["rows"]],
+    outside_median_gw=round(out_med8, 1), outside_range_gw=t28["outside_range"], outside_views=[dict(id=r["id"], publisher=r["publisher"], mid_gw=r["mid"]) for r in used28],
     chance_chips_limit_2028=dict(inside_view=G["weighted"]["2028"], reconciled=round(p_rec8, 3)), texas=tx8,
     model=dict(grid=MODEL[Y8]["grid"], onsite=MODEL[Y8]["onsite"], total=MODEL[Y8]["total"], overbuild=ob28, chip_us=b28["chip_us"], power_ai=b28["power_ai"], ai_share=b28["ai_share"]))
 out = dict(about="Named-site ledger. Facility MW added in each calendar year, against gap model v4.11 (base case).", tracker_pull_date=pull,
@@ -418,7 +428,16 @@ out = dict(about="Named-site ledger. Facility MW added in each calendar year, ag
            breakeven_2027=dict(power_switched_on_gw=round(breakeven, 1), base_gw=b27["total_on"][1], chips_gw=b27["chip_us"][1], usable_power_gw=b27["power_ai"][1]),
            evidence_2028=evidence8,
            breakeven_2028=dict(power_switched_on_gw=round(be8, 1), path_scaled_gw=be8_path, chips_at_capacity_gw=be8_cap, base_gw=b28["total_on"][1],
-                               chips_gw=b28["chip_us"][1], usable_power_gw=b28["power_ai"][1]))
+                               chips_gw=b28["chip_us"][1], usable_power_gw=b28["power_ai"][1]),
+           on_time_base_rates=(dict(
+               source="sites/out/arrival_base_rates.json (sites/arrival_rates.py; rates and sources in sites/inputs/arrival_base_rates.json)",
+               cases=[dict(id=c["id"], power_gw=c["power_gw"],
+                           chance_chips_limit_2027=dict(our_chips=c["2027"]["p_year"]["ours"], reconciled_chip_mix=c["2027"]["p_year"]["blend"]),
+                           chance_chips_limit_2028=dict(our_chips=c["2028"]["p_year"]["ours"], reconciled_chip_mix=c["2028"]["p_year"]["blend"],
+                                                        chips_at_capacity=c["2028"]["p_year"]["at_capacity"]),
+                           chance_idle_power_end_2028=dict(our_chips=c["2028"]["p_counting_stocks"]["ours"], reconciled_chip_mix=c["2028"]["p_counting_stocks"]["blend"]),
+                           idle_chips_end_2027_gw=c["2027"]["idle_chips_end"], idle_chips_end_2028_gw=c["2028"]["idle_chips_end"],
+                           idle_power_end_2028_gw=c["2028"]["idle_power_end"]) for c in ARR["cases"]]) if arr_ok else None))
 json.dump(out, open(f"{out_dir}/site_ledger.json", "w", encoding="utf-8"), indent=1)
 
 order = {k: i for i, k in enumerate(("tracked site", "company-dated phase", "site from another source", "on-site project", "on-site group", "on-site long tail"))}
@@ -679,6 +698,109 @@ sec8_tx = f"""<h3>7d. Texas in 2028: its share of the number, and a freeze test<
 <p><b>What the test shows [I].</b> In our model, no single Texas action makes power the limit in 2028 at the median. ERCOT's pause to the end of 2028 leaves {hu(EP_['power_left_gw'])} GW, and a permit stop leaves {hu(PS_['power_left_gw'])} GW. With no new Texas power in 2028, {hu(HI_['power_left_gw'])} to {hu(LO_['power_left_gw'])} GW is left, still above the break-even. But the cushion falls from {hu(B0_['above_breakeven_gw'][0])}–{hu(B0_['above_breakeven_gw'][1])} GW to {sg1(HI_['above_breakeven_gw'][0])}–{sg1(LO_['above_breakeven_gw'][1])} GW. Then {rd8(LO_['rest_that_must_arrive'][0], HI_['rest_that_must_arrive'][1])} of the rest with no document must arrive (now {rd8(*B0_['rest_that_must_arrive'])}), and a slip of more than {rd8(HI_['slip_that_makes_power_the_limit'][0], LO_['slip_that_makes_power_the_limit'][1])} makes power the limit (now {rd8(*B0_['slip_that_makes_power_the_limit'])}). At SemiAnalysis's share, {hu(SA_['power_left_gw'])} GW is left, at the break-even. {tx_read8}</p>
 <p><b>Will Texas stop?</b></p>{txfacts8}
 <p>We treat a stop of all new Texas power through 2028 as a tail case, and a pause on new permits in the first half of 2027 as a real chance [I]. A permit pause of some months would move some of the Texas on-site plants from 2028 into 2029; the permit-stop case takes them all out. The signposts: the new governor's first orders to TCEQ (from 2027-01-19), bills for a stop in the Legislature, and the end of ERCOT's pause.</p>"""
+# 7e. On-time base rates (sites/arrival_rates.py; WORKPLAN row 36)
+t27r = [t for t in RC["tests"] if t["id"] == "power_2027"][0]
+used27 = [r for r in t27r["rows"] if r["in_outside_range"] and r["kind"] in ("forecast", "actual")]
+ONM = {"gs_us": "Goldman Sachs's US note", "sa": "SemiAnalysis", "gerstner": "Brad Gerstner of Altimeter", "aix": "AIxEnergy's pace"}
+CHN = {"gs_us": "Goldman Sachs", "sa": "SemiAnalysis", "gerstner": "Gerstner", "aix": "AIxEnergy"}   # short names for the chart rows
+def onm(o): return ONM.get(o["id"].rsplit("_", 1)[0], o["publisher"].split(",")[0])
+def chn(o): return CHN.get(o["id"].rsplit("_", 1)[0], o["publisher"].split(",")[0])
+def ovt(o): return f"{esc(onm(o))} ({hu(o['mid_gw'])} GW)"
+def vsb8(v): return "below" if v < BS["power_switched_on_gw"] else ("above" if v > BP_["power_switched_on_gw"] else "at")
+ov8 = sorted(EV8["outside_views"], key=lambda o: o["mid_gw"])
+abv8 = [o for o in ov8 if o["mid_gw"] > BP_["power_switched_on_gw"]]; blw8 = [o for o in ov8 if o["mid_gw"] < BS["power_switched_on_gw"]]
+out8_txt = (f"The outside views of 2028 power, on our basis, go from {hu(ov8[0]['mid_gw'])} to {hu(ov8[-1]['mid_gw'])} GW, and their median is {hu(EV8['outside_median_gw'])} GW, "
+            f"{vsb8(EV8['outside_median_gw'])} the break-even. " + (f"Above the break-even: {and_([ovt(o) for o in abv8])}. " if abv8 else "")
+            + (f"Below it: {and_([ovt(o) for o in blw8])}." if blw8 else "")).strip()
+box_out8 = (f"The median of the outside views is {hu(EV8['outside_median_gw'])} GW, {vsb8(EV8['outside_median_gw'])} this bar, "
+            f"and the views go from {hu(ov8[0]['mid_gw'])} to {hu(ov8[-1]['mid_gw'])} GW.")
+BRI = J("sites/inputs/arrival_base_rates.json")
+if arr_ok:
+    BM, BL, BH, B0r = ARC["mid"], ARC["low"], ARC["high"], ARC["base"]
+    BNC, BGK = ARC["mid_no_carry_in"], ARC["mid_grid_g3_kept"]
+    def pw(c, y): return c["power_gw"][str(y)]
+    def py(c, y, k="blend"): return c[str(y)]["p_year"][k]
+    def pk(c, y, k="blend"): return c[str(y)]["p_counting_stocks"][k]
+    def p0(v): return f"{hu(100 * v, 0)}%"
+    def bar27(lo, hi): return "below this bar" if hi < breakeven else ("around this bar" if lo < breakeven else "above this bar")
+    def bar28(lo, hi): return "below this bar" if hi < BS["power_switched_on_gw"] else ("around this bar" if lo < BP_["power_switched_on_gw"] else "above this bar")
+    box_br27 = (f" If each grade arrives at the rate that 2025–2026 projects kept, 2027 gets {hu(pw(BM, 2027))} GW ({hu(pw(BL, 2027))} to {hu(pw(BH, 2027))} GW), "
+                f"{bar27(pw(BL, 2027), pw(BH, 2027))} (section 7e).")
+    box_br8 = (f"If each grade arrives at the rate that 2025–2026 projects kept, 2028 gets {hu(pw(BM, 2028))} GW ({hu(pw(BL, 2028))} to {hu(pw(BH, 2028))} GW), "
+               f"{bar28(pw(BL, 2028), pw(BH, 2028))}, and most of the cushion comes from the part of the 2027 slip that arrives in 2028 (section 7e). ")
+    read8_br = (f"If each grade arrives at the rate that 2025–2026 projects kept, 2028 still gets {hu(pw(BM, 2028))} GW ({hu(pw(BL, 2028))} to {hu(pw(BH, 2028))}), "
+                f"{bar28(pw(BL, 2028), pw(BH, 2028)).replace('this bar', 'the bar')}, but 2027 falls to {hu(pw(BM, 2027))} GW, below its bar (section 7e). ")
+    CWN = {"low": "low chips", "ours": "our chips", "money_x1_3": "money × 1.3", "at_capacity": "chips at the capacity of the supply chain"}
+    cw_txt = and_([f"{CWN.get(k, k)} {hu(100 * v, 0)}%" for k, v in ARR["chip_weights"].items()])
+    LABT = {"F": "F", "F2": "F, secondary", "Fs": "F, tracker or company"}
+    br_facts = "<ul>" + "".join(f'<li><b>{esc(e["publisher"])}</b>' + (f' ({esc(e["date"])})' if e.get("date") else "") + f' [{LABT.get(e["label"], e["label"])}]. {esc(e["text"])} {link(e["url"])}</li>'
+                                for e in BRI["evidence"]) + "</ul>"
+    RTN = {"g1": "Grade 1: site and date", "g2_grid": "Grade 2, grid: utility filing with a year", "g2_onsite": "Grade 2, on-site: owner's date under a contract",
+           "g3": "Grade 3: no year, or a permit that is not final", "g4": "Grade 4: no document", "carry_in": "Part of the 2027 slip that arrives in 2028",
+           "lead_2028_g3_g4": "Extra factor on grades 3 and 4 in 2028"}
+    t_br_rates = table(["Rate", "Low", "Mid", "High", "Basis"],
+                       [[esc(RTN.get(k, k)), hu(v["low"], 2), hu(v["mid"], 2), hu(v["high"], 2), esc(v["basis"]) + f" [{v['label']}]"] for k, v in BRI["rates"].items()], num=(1, 2, 3))
+    BRN = {"base": "The model as it is", "mid": "Mid rates; 70% of the 2027 slip arrives in 2028",
+           "low": "Low rates; 50% of the 2027 slip arrives in 2028; grades 3 and 4 in 2028 × 50/60",
+           "high": "High rates; 90% of the 2027 slip arrives in 2028", "mid_no_carry_in": "Mid rates; none of the 2027 slip arrives in 2028",
+           "mid_grid_g3_kept": "Mid rates; the grid part of grade 3 kept as in the model", "mid_slip_to_2029": "Mid rates; 70% of the 2028 slip also arrives in 2029"}
+    t_br_cases = table(["Case", "Power switched on in 2027, GW", "In 2028, GW", "Chance that chips are the limit in 2027: our chips; reconciled chip mix",
+                        "In 2028: our chips; reconciled chip mix; chips at capacity", "Chance that power waits for chips at the end of 2028 (reconciled chip mix)",
+                        "Chips that wait for power at the end of 2027, GW (median)", "At the end of 2028, GW (median)"],
+        [[esc(BRN.get(c["id"], c["text"])), hu(pw(c, 2027)), hu(pw(c, 2028)), f"{p0(py(c, 2027, 'ours'))}; {p0(py(c, 2027))}",
+          f"{p0(py(c, 2028, 'ours'))}; {p0(py(c, 2028))}; {p0(py(c, 2028, 'at_capacity'))}", p0(pk(c, 2028)),
+          hu(c["2027"]["idle_chips_end"][1]), hu(c["2028"]["idle_chips_end"][1])] for c in ARR["cases"]], num=(1, 2, 3, 4, 5, 6, 7))
+    # chart: one panel for each year, the same scale; our model, the base rates, the reconciled mix and the outside views
+    RSC = 80.0; C_OURS, C_BR, C_MIX, C_OUT = "#257de0", "#f47230", "#00b894", "#666666"
+    def rx(v): return f"{100 * v / RSC:.2f}%"
+    def rmk(dot, color, lo=None, hi=None, band=False, tip=""):
+        m = ""
+        if lo is not None:
+            m += f'<div class={"rb" if band else "rw"} style="left:{rx(lo)};width:{100 * (hi - lo) / RSC:.2f}%;background:{color}" title="{esc(tip)}"></div>'
+        return m + (f'<div class=rd style="left:{rx(dot)};background:{color}" title="{esc(tip)}"></div>'
+                    f'<span class="rv{" l" if dot / RSC > 0.85 else ""}" style="left:{rx(dot)}">{hu(dot, 2) if round(dot * 100) % 10 == 5 else hu(dot)}</span>')
+    def rrow(label, marks): return f'<div class=br><div class=bl>{label}</div><div class=bt><div class=rl>{marks}</div></div></div>'
+    def panel(y, be, used):
+        b0 = B0r[str(y)]["total_on"]; mix = ARR["reconciled_power_mix"][str(y)]["weighted_mean_gw"]
+        rows_ = (rrow("Our model", rmk(b0[1], C_OURS, b0[0], b0[2], tip=f"Our model, {y}: median {hu(b0[1])} GW; P10 {hu(b0[0])} GW to P90 {hu(b0[2])} GW"))
+                 + rrow("Base rates", rmk(pw(BM, y), C_BR, pw(BL, y), pw(BH, y), band=True, tip=f"Base rates, {y}: mid {hu(pw(BM, y))} GW; low {hu(pw(BL, y))} GW to high {hu(pw(BH, y))} GW"))
+                 + rrow("Reconciled mix", rmk(mix, C_MIX, tip=f"Reconciled mix of power views, {y}: mean {hu(mix, 2)} GW"))
+                 + "".join(rrow(esc(chn(o)), rmk(o["mid"], C_OUT, tip=f"{onm(o)}, {y}: {hu(o['mid'])} GW, on our basis")) for o in sorted(used, key=lambda o: o["mid"])))
+        ticks_ = "".join(f'<span style="left:{100 * t / RSC:.2f}%">{t}</span>' for t in range(0, int(RSC) + 1, 10))
+        return (f'<p class=sub style="margin:12px 0 0"><b>{y}</b>. Break-even: {be} GW (dashed line).</p><div class=pn>'
+                f'<div class=rk style="left:calc(var(--lw) + (100% - var(--lw)) * {(BS["power_switched_on_gw"] if y == 2028 else breakeven) / RSC:.4f})"></div>'
+                f'{rows_}<div class=br><div class=bl></div><div class="bt ax">{ticks_}</div></div></div>')
+    chart_br = ('<div class=ch><div class=lg>'
+                f'<span><i style="background:{C_OURS};border-radius:50%"></i>Our model: median, and P10 to P90</span>'
+                f'<span><i style="background:{C_BR}"></i>Base rates: mid, and low to high</span>'
+                f'<span><i style="background:{C_MIX};border-radius:50%"></i>Reconciled mix of power views (mean)</span>'
+                f'<span><i style="background:{C_OUT};border-radius:50%"></i>Outside views, on our basis</span></div>'
+                + panel(2027, hu(breakeven), used27) + panel(2028, f"{hu(BS['power_switched_on_gw'])} to {hu(BP_['power_switched_on_gw'])}", used28) + "</div>")
+    gs27 = next((r["mid"] for r in used27 if r["id"].startswith("gs_us")), None); gs28 = next((r["mid"] for r in used28 if r["id"].startswith("gs_us")), None)
+    jr27 = next((r for r in evidence["onsite_rows"] if "Project Jupiter" in r["project"]), None)
+    jr28 = next((r for r in evidence8["onsite_rows"] if "Project Jupiter" in r["project"]), None)
+    jup_txt = (f"<p><b>One named project is already late [F].</b> SemiAnalysis moved the first power of Oracle's Project Jupiter in New Mexico from 2027 to 2029. "
+               f"The new gas pipeline (about 400,000 Dth a day) needs a full FERC review, and the change to fuel cells does not remove the need for the gas. "
+               f"The ledger has {n0(jr27['nameplate_2027_mw'])} MW of Jupiter's nameplate in 2027 and {n0(jr28['nameplate_2028_mw'])} MW in 2028, in class {jr28['permit_class_2028']} "
+               f"(the air permit is pending): about {hu(on_p50 * jr27['nameplate_2027_mw'] / np_sum)} GW and {hu(ld8(jr28['nameplate_2028_mw']))} GW of load. "
+               f"At the mid rates, grade 3 keeps half of it. We check Jupiter again from 2026-12-22 (WORKPLAN row 29).</p>") if (jr27 and jr28) else ""
+    gs_txt = (f"Goldman Sachs already cuts project schedules by its on-time rates, and its US path gives {hu(gs27, 0)} GW in 2027, about the same as our model, "
+              f"and {hu(gs28, 0)} GW in 2028, above our {hu(tot8)} GW. Thus a part of grades 3 and 4 is already an estimate of what arrives, not a schedule. ") if (gs27 and gs28) else ""
+    MX = ARR["reconciled_power_mix"]
+    sec8_br = f"""<h3>7e. On-time base rates: if each grade arrives at the rate that past projects kept</h3>
+<p>The grades show how much of the number has a document. They do not show how much of it arrives on time. Outside trackers measured how many US data-center projects kept their dates in 2025 and 2026. This test gives each grade an on-time rate, moves the part that slips to the next year, and runs the gap model again on its own draws (sites/arrival_rates.py). Only our power path changes. The chips are our model, or the reconciled mix of chip worlds ({cw_txt}).</p>
+<p><b>The evidence on delays.</b></p>{br_facts}
+<p>The rates by grade are estimates [E]. Projects with a site, equipment, a hookup or vertical construction keep their dates, thus grades 1 and 2 keep most of their GW. Projects at the stage of an announcement or a permit application slip, thus grades 3 and 4 lose half or more. The model already takes only a part of the utility filings with a year (grade 2, grid), thus the mid and high cases do not cut them again.</p>{t_br_rates}
+<p class=sub>The low, mid and high cases set every rate at its low, mid or high value. Thus they bound a run in which the rates move together; they are not a draw.</p>{chart_br}
+<p class=sub>GW of facility power switched on in the year. The table shows the same numbers. The outside views are the rows of the reconciliation on our basis.</p>{t_br_cases}
+<p class=sub>The yearly chance compares the chips of one year with the power of the same year. "Power waits for chips" counts the stocks: the chips and the power from earlier years that are not yet in use. Chips at capacity: money is ample, and chips arrive at the capacity of the supply chain.</p>
+<p><b>What the test shows [I].</b> At the base rates, power becomes the more likely limit in 2027. At the mid rates, 2027 gets {hu(pw(BM, 2027))} GW ({hu(pw(BL, 2027))} to {hu(pw(BH, 2027))} GW), below the break-even of {hu(breakeven)} GW. The chance that chips are the limit in 2027 falls from {p0(py(B0r, 2027))} to {p0(py(BM, 2027))} with the reconciled chip mix ({p0(py(BL, 2027))} to {p0(py(BH, 2027))} from the low to the high rates). In 2028, chips stay the more likely limit for the year. 2028 gets {hu(pw(BM, 2028))} GW ({hu(pw(BL, 2028))} to {hu(pw(BH, 2028))} GW), above the break-even of {hu(BS['power_switched_on_gw'])} to {hu(BP_['power_switched_on_gw'])} GW, and the chance is {p0(py(BM, 2028))} ({p0(py(BL, 2028))} to {p0(py(BH, 2028))}; the model as it is: {p0(py(B0r, 2028))}). But the 2028 call now rests on the 2027 slip: if none of it arrives in 2028, 2028 gets {hu(pw(BNC, 2028))} GW and the chance is {p0(py(BNC, 2028))}.</p>
+<p><b>The stocks move more than the yearly flow [I].</b> At the end of 2027, {hu(BM['2027']['idle_chips_end'][1])} GW of chips wait for power at the median (the model as it is: {hu(B0r['2027']['idle_chips_end'][1])} GW). At the end of 2028, {hu(BM['2028']['idle_chips_end'][1])} GW still wait. The chance that power waits for chips at the end of 2028 falls from {p0(pk(B0r, 2028))} to {p0(pk(BM, 2028))}, and the median idle power at the end of 2028 falls from {hu(B0r['2028']['idle_power_end'][1])} GW to {"zero" if BM['2028']['idle_power_end'][1] < 0.05 else hu(BM['2028']['idle_power_end'][1]) + " GW"}. Thus at the base rates, the credit risk moves from idle power at landlords and utilities in 2028 to idle chips at GPU lenders and neoclouds in 2027 and 2028.</p>
+<p><b>Why the weights of the reconciliation stay [I].</b> The base rates can count a delay two times. {gs_txt}If the grid part of grade 3 is kept as in the model, 2027 gets {hu(pw(BGK, 2027))} GW and the chance is {p0(py(BGK, 2027))}. The base-rate mid for 2028 ({hu(pw(BM, 2028))} GW) is at the centre of the reconciled mix of power views (mean {hu(MX['2028']['weighted_mean_gw'], 2)} GW, median {hu(MX['2028']['weighted_median_gw'])} GW). Thus the base rates pull down, Goldman's US note pulls up, and the weights stay. Use the base rates as the downside view for 2027. For 2028, watch the part of the 2027 slip that arrives in 2028.</p>
+{jup_txt}"""
+else:
+    box_br27 = box_br8 = read8_br = ""
+    sec8_br = "<h3>7e. On-time base rates</h3><p>This test needs a run of sites/arrival_rates.py.</p>"
 sec8 = f"""<h2>7. The 2028 number by quality of evidence</h2>
 <p>The grades are the same as for 2027, with a 2028 date in place of a 2027 date. Two rules are new. (1) A document with no year, or with load by the end of 2028 and not by year, counts for 2028 only for the part that is left after the model's 2027 number in the same region. (2) Load above the low end of such a document has no document, and goes to grade 4.</p>{chart8}
 <p class=sub>GW of facility power that starts in 2028 (model median). The scale is the same as in the 2027 chart. The table shows the same numbers.</p>{t_grade8}
@@ -693,9 +815,9 @@ sec8 = f"""<h2>7. The 2028 number by quality of evidence</h2>
 <h3>7c. What the 2028 call needs</h3>
 <p>Chips become the limit in 2028 only if power switched on is more than approximately {hu(BS['power_switched_on_gw'])} GW (the base case with 2028 changed alone) to {hu(BP_['power_switched_on_gw'])} GW (the whole power path scaled down; from the reconciliation). The model's median is {hu(tot8)} GW. Documents with a 2028 date support {hu(g12_8)} GW. Thus {hu(BS['from_grades_3_and_4_gw'])} to {hu(BP_['from_grades_3_and_4_gw'])} GW must come from the {hu(g34_8)} GW in grades 3 and 4 ({pct(BS['from_grades_3_and_4_gw'], g34_8)} to {pct(BP_['from_grades_3_and_4_gw'], g34_8)}). If more than {hu(BP_['slip_that_makes_power_the_limit_gw'])} to {hu(BS['slip_that_makes_power_the_limit_gw'])} GW of grades 3 and 4 slips ({pct(BP_['slip_that_makes_power_the_limit_gw'], g34_8)} to {pct(BS['slip_that_makes_power_the_limit_gw'], g34_8)}), power is the limit in 2028.</p>
 <p>If money is ample and chips arrive at the capacity of the supply chain, the bar is {hu(BC['power_switched_on_gw'])} GW. Then a slip of more than {hu(BC['slip_that_makes_power_the_limit_gw'])} GW ({pct(BC['slip_that_makes_power_the_limit_gw'], g34_8)} of grades 3 and 4) makes power the limit.</p>
-<p>The median of the outside views of 2028 power is {hu(EV8['outside_median_gw'])} GW ({esc(and_([o['publisher'].split(',')[0] for o in EV8['outside_views']]))}, on our basis). This is below the break-even. The model gives a chance of {pct(EV8['chance_chips_limit_2028']['inside_view'], 1)} that chips are the limit in 2028. With the weights of the reconciliation, the chance is {pct(EV8['chance_chips_limit_2028']['reconciled'], 1)}.</p>
-<p><b>The analyst's reading [I].</b> The 2028 number has {cmp8} the 2027 number. Documents with a 2028 date support {pct(g12_8, tot8)} of it, against {pct(g12, tot_p50)} for 2027. The call that chips are the limit in 2028 needs approximately {hu(BS['from_grades_3_and_4_gw'], 0)} to {hu(BP_['from_grades_3_and_4_gw'], 0)} GW of power that no document dates to 2028 today. The grid line has {sup8} support: named sites and {and_([DOCS8[k] for k in dated8 if k in DOCS8])} date {pct(grid12_8, grid8)} of it, and {rest_grid8}. The risk is the on-site line, where {pct(OC8['P5']['project_list_nameplate_mw'], np8_sum)} of the project list has no permit record or no single site. {read8} Texas holds {pct(tx_doc8, g12_8)} of the documented 2028 power, thus a stop of new Texas power is the largest single risk to the call (section 7d). {NUM[len(moves8)]} kinds of document can move the 2028 grades: {'; '.join(moves8[:-1])}; and {moves8[-1]}.</p>
-{sec8_tx}"""
+<p>{out8_txt} The model gives a chance of {pct(EV8['chance_chips_limit_2028']['inside_view'], 1)} that chips are the limit in 2028. With the weights of the reconciliation, the chance is {pct(EV8['chance_chips_limit_2028']['reconciled'], 1)}.</p>
+<p><b>The analyst's reading [I].</b> The 2028 number has {cmp8} the 2027 number. Documents with a 2028 date support {pct(g12_8, tot8)} of it, against {pct(g12, tot_p50)} for 2027. The call that chips are the limit in 2028 needs approximately {hu(BS['from_grades_3_and_4_gw'], 0)} to {hu(BP_['from_grades_3_and_4_gw'], 0)} GW of power that no document dates to 2028 today. The grid line has {sup8} support: named sites and {and_([DOCS8[k] for k in dated8 if k in DOCS8])} date {pct(grid12_8, grid8)} of it, and {rest_grid8}. The risk is the on-site line, where {pct(OC8['P5']['project_list_nameplate_mw'], np8_sum)} of the project list has no permit record or no single site. {read8} Texas holds {pct(tx_doc8, g12_8)} of the documented 2028 power, thus a stop of new Texas power is the largest single risk to the call (section 7d). {read8_br}{NUM[len(moves8)]} kinds of document can move the 2028 grades: {'; '.join(moves8[:-1])}; and {moves8[-1]}.</p>
+{sec8_tx}{sec8_br}"""
 html = f"""<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>US power switched on in 2027 and 2028: the evidence for the model numbers</title><style>
 body{{font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1c2330;background:#fff;margin:0}}
@@ -710,14 +832,18 @@ ul{{margin:6px 0 6px 20px;padding:0}} li{{margin:4px 0}} .foot{{color:#5a6474;fo
 .bb{{display:flex;gap:2px;height:36px;border-radius:0 4px 4px 0;overflow:hidden}} .sg{{display:flex;align-items:center;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden}}
 .sg:hover{{filter:brightness(1.12)}} .sg.s0 span{{display:none}} .ax{{height:20px;font-size:12px;color:#5a6474;border-top:1px solid #e3e7ee}} .ax span{{position:absolute;top:3px;transform:translateX(-50%)}} .ax span:first-child{{transform:none}} .ax span:last-child{{transform:translateX(-100%)}}
 @media screen and (max-width:760px){{.sg.s1 span{{display:none}} .bl{{flex-basis:80px}}}}
+.pn{{position:relative;--lw:112px}} .rl{{position:relative;height:24px}} .rw{{position:absolute;top:11px;height:2px;border-radius:1px}} .rb{{position:absolute;top:6px;height:12px;border-radius:2px;opacity:.45}}
+.rd{{position:absolute;top:12px;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}} .rv{{position:absolute;top:4px;font-size:12px;line-height:16px;white-space:nowrap;background:#fff;padding:0 3px;transform:translateX(8px)}} .rv.l{{transform:translateX(calc(-100% - 8px))}}
+.rk{{position:absolute;top:0;bottom:30px;border-left:2px dashed #191919;pointer-events:none}}
+@media screen and (max-width:760px){{.pn{{--lw:80px}}}}
 </style></head><body><main>
 <h1>US power switched on in 2027 and 2028: the evidence for the model's numbers</h1>
 <p class=sub>Evidence collected on {esc(PERM['as_of'])}. Site tracker downloaded on {esc(pull)}. Model: gap model v4.11, base case. All values are facility power.</p>
 <div class=box><p><b>Result.</b> Documents with a 2027 date support {hu(g12)} GW of the model's {hu(tot_p50)} GW ({pct(g12, tot_p50)}). Documents with no 2027 date, and permits that are not final, support {hu(GR[3]['total_gw'])} GW. No document supports {hu(GR[4]['total_gw'])} GW.</p>
 <p><b>The grid line ({hu(grid_p50)} GW) has good support.</b> PJM utilities filed {hu(pjm_doc[0])} to {hu(pjm_doc[1])} GW of firm load for 2027, and the model uses {hu(REG_MODEL[Y]['PJM'][1])} GW. ERCOT verified {rg(grid_ev['ERCOT']['document_gw'])} GW of loads that are ready, and the model uses {hu(REG_MODEL[Y]['ERCOT'][1])} GW. The risk on this line is a change of rules, not a lack of projects.</p>
 <p><b>The on-site line ({hu(on_p50)} GW of load) has weak support.</b> Plants with an issued permit, a known tenant and a 2027 date are {pct(perm_np['P1'], np_sum)} of the project list. Plants with a permit that is not final are {pct(perm_np['P4'], np_sum)}. Rows with no permit record are {pct(perm_np['P5'], np_sum)}. The model has {npm} GW of nameplate that starts in 2027. The high case of the public tracker is {hu(CC['cleanview_starts_2027_gw'][1])} GW.</p>
-<p><b>What the 2027 call needs.</b> Chips become the limit only if power switched on is more than approximately {hu(breakeven, 0)} GW. If the grid delivers its median, on-site plants must supply {hu(BE['onsite_nameplate_needed_gw'])} GW of nameplate. Plants with a permit, a tenant and a date cover {hu(BE['permits_issued_with_tenant_and_date_gw'][0])} to {hu(BE['permits_issued_with_tenant_and_date_gw'][1])} GW. Plants that the owner dates to 2027 add {hu(BE['owner_dated_gw'])} GW. Thus the call needs {hu(BE['more_needed_gw'][0])} to {hu(BE['more_needed_gw'][1])} GW more, and {hu(BE['pending_permits_gw'])} GW waits for a permit.</p>
-<p><b>2028.</b> Documents with a 2028 date support {hu(g12_8)} GW of the model's {hu(tot8)} GW ({pct(g12_8, tot8)}). Chips become the limit in 2028 only if power switched on is more than approximately {hu(BS['power_switched_on_gw'], 0)} to {hu(BP_['power_switched_on_gw'], 0)} GW. Thus {pct(BS['from_grades_3_and_4_gw'], g34_8)} to {pct(BP_['from_grades_3_and_4_gw'], g34_8)} of the {hu(g34_8)} GW in grades 3 and 4 must arrive. The median of the outside views is {hu(EV8['outside_median_gw'])} GW, below this bar. Texas has {pct(T_low8, tot8)} to {pct(T_high8, tot8)} of the 2028 number and {pct(tx_doc8, g12_8)} of its documented part; with no new Texas power in 2028, {hu(HI_['power_left_gw'])} to {hu(LO_['power_left_gw'])} GW is left, still above the bar{(", but the reconciled chance that chips are the limit falls from " + hu(100 * ch8(B0_, 'reconciled'), 1) + "% to " + hu(100 * ch8(HI_, 'reconciled'), 1) + "–" + hu(100 * ch8(LO_, 'reconciled'), 1) + "%") if txf_ok else ""}. Section 7 has the details.</p>
+<p><b>What the 2027 call needs.</b> Chips become the limit only if power switched on is more than approximately {hu(breakeven, 0)} GW. If the grid delivers its median, on-site plants must supply {hu(BE['onsite_nameplate_needed_gw'])} GW of nameplate. Plants with a permit, a tenant and a date cover {hu(BE['permits_issued_with_tenant_and_date_gw'][0])} to {hu(BE['permits_issued_with_tenant_and_date_gw'][1])} GW. Plants that the owner dates to 2027 add {hu(BE['owner_dated_gw'])} GW. Thus the call needs {hu(BE['more_needed_gw'][0])} to {hu(BE['more_needed_gw'][1])} GW more, and {hu(BE['pending_permits_gw'])} GW waits for a permit.{box_br27}</p>
+<p><b>2028.</b> Documents with a 2028 date support {hu(g12_8)} GW of the model's {hu(tot8)} GW ({pct(g12_8, tot8)}). Chips become the limit in 2028 only if power switched on is more than approximately {hu(BS['power_switched_on_gw'], 0)} to {hu(BP_['power_switched_on_gw'], 0)} GW. Thus {pct(BS['from_grades_3_and_4_gw'], g34_8)} to {pct(BP_['from_grades_3_and_4_gw'], g34_8)} of the {hu(g34_8)} GW in grades 3 and 4 must arrive. {box_out8} Texas has {pct(T_low8, tot8)} to {pct(T_high8, tot8)} of the 2028 number and {pct(tx_doc8, g12_8)} of its documented part; with no new Texas power in 2028, {hu(HI_['power_left_gw'])} to {hu(LO_['power_left_gw'])} GW is left, still above the bar{(", but the reconciled chance that chips are the limit falls from " + hu(100 * ch8(B0_, 'reconciled'), 1) + "% to " + hu(100 * ch8(HI_, 'reconciled'), 1) + "–" + hu(100 * ch8(LO_, 'reconciled'), 1) + "%") if txf_ok else ""}. {box_br8}Section 7 has the details.</p>
 <p><b>Named sites.</b> {gw(S[2027]['named_mw'])} GW ({pct(S[2027]['named_mw'], MODEL[2027]['total'][1] * 1000)}) of the 2027 number has a named site. Sources other than the site tracker add {gw(S[2027]['other_source_mw'])} GW. The site tracker shows {pct(S[2026]['tracker_mw'], MODEL[2026]['total'][1] * 1000)} of the 2026 number and {pct(S[2027]['tracker_mw'], MODEL[2027]['total'][1] * 1000)} of the 2027 number.</p></div>
 <h2>1. Terms</h2><ul>
 <li><b>Power switched on</b>: new data-center power that starts to operate in a calendar year. It is the sum of grid hookups and on-site load.</li>

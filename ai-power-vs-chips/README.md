@@ -2889,6 +2889,94 @@ reading and in the top box), `sites/texas_freeze.py` (new),
 site check, a line under "What to do", a new catalyst row for 19 Jan 2027
 and a longer row for the end of the session) and `catalog/`.
 
+### On-time base rates and Goldman Sachs's US note (WORKPLAN row 36; 2026-12-18)
+
+Result [I]: if each evidence grade arrives at the rate that 2025-2026
+projects kept, the model's 2027 power falls from 28.8 GW to 21.1 GW
+(17.6-23.8), below the break-even of 25.1 GW. The chance that chips are the
+limit in 2027 falls from 69% to 15% (our power path with the reconciled mix
+of chip worlds; 2-33% from the low to the high rates). 2028 gets 33.9 GW
+(28.5-36.6), above the break-even of 26.8-27.9 GW, and the chance is 70%
+(49-77%; the model as it is: 83%). Goldman Sachs's US note of 2026-11-24
+pulls the other way: 28 GW in 2027 and 52 GW in 2028, after its own cut for
+delays. The reconciled weights, the blends and the headline chances (46% for
+2027, 57% for 2028) do not change.
+
+- The rates [E] (`sites/inputs/arrival_base_rates.json`, low / mid / high):
+  grade 1 0.8 / 0.9 / 1.0; grade 2 grid 0.9 / 1.0 / 1.0 (the model already
+  takes only 64-69% of PJM's filings, 70% of Georgia Power's and 26-51% of
+  ERCOT's audited load); grade 2 on-site 0.6 / 0.7 / 0.8; grade 3
+  0.35 / 0.5 / 0.65; grade 4 0.2 / 0.35 / 0.5. Of the 2027 slip, 50 / 70 / 90%
+  arrives in 2028. The low case also multiplies the 2028 rates of grades 3
+  and 4 by 50/60 (Goldman's two-year rate against its one-year rate).
+- The evidence: Goldman Sachs [F, secondary]: about 60% of the capacity due
+  in the next 12 months arrives on time, about 50% over two years, and 72%
+  within four quarters in its record. SemiAnalysis [F] (2026-06-18): its
+  year-end 2026 hyperscaler forecast moved about 1% in six months; the delays
+  cluster in announcements; projects with site control, equipment, a hookup
+  or vertical construction keep to schedule. Currence (formerly Sightline
+  Climate) [F, secondary]: 30-50% of the large 2026 capacity is likely late;
+  more than a quarter of 2025's expected capacity missed its date. Cleanview
+  [F, secondary]: of about 90 GW of on-site plans, 1.2% is under
+  construction. Global Energy Monitor [F, secondary]: about 45 GW of
+  data-center gas plans moved their start year later in the first half of
+  2026. NERC [F]: areas cut their load forecasts for the observed rate of
+  completion (ERCOT's summer peak estimate went from 112 GW to 90.5-98 GW).
+
+| Case | 2027, GW | 2028, GW | Chips the limit, 2027: our chips; reconciled mix | 2028: our chips; mix; chips at capacity | Power waits at end-2028 (mix) | Chips wait at end-2027, GW | At end-2028, GW |
+|---|---|---|---|---|---|---|---|
+| The model as it is | 28.8 | 39.8 | 71%; 69% | 92%; 83%; 66% | 65% | 2.4 | 0.0 |
+| Mid rates; 70% of the 2027 slip in 2028 | 21.1 | 33.9 | 16%; 15% | 83%; 70%; 47% | 31% | 12.0 | 4.2 |
+| Low rates; 50% of the slip; 2028 grades 3-4 x 50/60 | 17.6 | 28.5 | 2%; 2% | 64%; 49%; 25% | 12% | 16.8 | 13.9 |
+| High rates; 90% of the slip | 23.8 | 36.6 | 35%; 33% | 88%; 77%; 56% | 45% | 8.6 | 0.0 |
+| Mid rates; none of the 2027 slip in 2028 | 21.1 | 28.6 | 13%; 12% | 62%; 46%; 23% | 18% | 12.7 | 10.4 |
+| Mid rates; grid part of grade 3 kept | 23.9 | 34.0 | 34%; 32% | 82%; 68%; 45% | 38% | 8.8 | 1.5 |
+| Mid rates; 70% of the 2028 slip in 2029 | 21.1 | 33.9 | 16%; 15% | 86%; 73%; 51% | 34% | 12.0 | 3.2 |
+
+- What it shows [I]: at the base rates, power becomes the more likely limit
+  in 2027, and chips stay the more likely limit for 2028. The stocks move
+  more than the yearly flow: 12 GW of chips wait for power at the end of 2027
+  (median), and the chance that power waits for chips at the end of 2028
+  falls from 65% to 31%. The credit risk moves from idle power (landlords,
+  utilities) in 2028 to idle chips (GPU lenders, neoclouds) in 2027-2028.
+  Most of the 2028 cushion comes from the 2027 slip that arrives in 2028:
+  with none of it, 2028 gets 28.6 GW and the chance is 46%.
+- Why the weights stay [I]: the base rates can count a delay two times.
+  Goldman's risk-adjusted 28 GW for 2027 equals our number, thus a part of
+  our grades 3 and 4 is already an estimate of what arrives. With the grid
+  part of grade 3 kept, 2027 gets 23.9 GW (chance 32%). The base-rate mid for
+  2028 (33.9 GW) is at the centre of the reconciled mix (mean 34.65 GW).
+  Base rates pull down; Goldman's US note pulls up.
+- Reconciliation database: a new source `gs_us_2026_11_24` and four figures
+  (`gs_us_2026` 18, `gs_us_2027` 28, `gs_us_2028` 52, `gs_us_2026_2028`
+  98 GW; quality B). The earlier Goldman figures (a global note read for the
+  US) stay for the record, out of the median. The outside medians move:
+  2027 from 23.2 to 26.5 GW (ours +9%, within 10%); 2028 from 23.3 to
+  52.0 GW (ours -23%; range 15.1-74.6); 2026-2028 from 67.2 to 85.5 GW (ours
+  -2%). Conviction after the test: 2028 Medium to low (was Low); 2026-2028
+  Medium (was Medium to low). The five-year test does not change (+83%).
+- Project Jupiter [F]: SemiAnalysis moved its first power to 2029 (the gas
+  pipeline needs a full FERC review). The ledger has 800 MW of its nameplate
+  in 2027 and 1,400 MW in 2028 (class P4). The re-check from 2026-12-22
+  (row 29) tests a change of class.
+- How to run: `sites/site_ledger.py`, then `sites/arrival_rates.py` (about
+  45 seconds), then `sites/site_ledger.py` again. The ledger shows section 7e
+  only when the grades in `sites/out/arrival_base_rates.json` match its own.
+  The script's base case must give the stored chances (checked to 0.0015).
+  `sites/gap_head.py` is the shared loader of the gap model.
+
+Files: `sites/inputs/arrival_base_rates.json` (new, hand-kept),
+`sites/gap_head.py` (new), `sites/arrival_rates.py` (new),
+`sites/out/arrival_base_rates.json` (new), `sites/site_ledger.py` (the 2028
+outside median now comes from the reconciliation and lists only the views in
+its median; `on_time_base_rates` in the JSON; section 7e with a chart; one
+sentence in the top box for each year and in the analyst's reading),
+`recon/inputs/outside_reports.json`, `recon/out/`,
+`report/site_ledger_2027.html`, the summary report
+(`docgen/gen_summary_report.py`: the call, the decision page, the conviction
+line, the test against outside reports, the site check; ISO dates now keep
+their hyphens) and `catalog/`.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -3624,7 +3712,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
 | `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding); the sentences, the dated releases and the positioning rules are in the script |
-| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-18): 56 sources, 64 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 41 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds |
+| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-18): 57 sources, 68 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 42 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds |
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
@@ -3642,6 +3730,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/site_detail.py` | Named-chip coverage per site and "MW with no named chips" |
 | `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits), and for 2028 it gives the Texas share and the Texas-freeze cases. Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
 | `sites/texas_freeze.py` | Texas-freeze cases for 2028: runs the cases that `sites/site_ledger.py` writes (`evidence_2028.texas.freeze_cases`) on the gap model's draws, with the chance that chips are the limit in the base case, the inside view and the reconciled view. Runs the part of `model/gap_model_v4.py` before the scenario loop and writes none of the model's outputs. Writes `sites/out/texas_freeze_2028.json`. Order: the ledger, this script, the ledger again |
+| `sites/gap_head.py` | Shared loader: runs the part of `model/gap_model_v4.py` before the scenario loop and returns `simulate`, `summarize`, `variant`, the base, the 5 power worlds, the 4 chip worlds and the two sets of weights; writes none of the model's outputs |
+| `sites/arrival_rates.py` | On-time base rates (WORKPLAN row 36): cuts each evidence grade of the 2027 and 2028 power numbers by the rate that 2025-2026 projects kept, moves a part of the 2027 slip into 2028, and runs seven cases on the gap model's draws (about 45 seconds); its base case must give the stored chances; writes `sites/out/arrival_base_rates.json` (power by year, the chance that chips are the limit by chip world and on the reconciled mix, idle chips and idle power at each year end) |
+| `sites/inputs/arrival_base_rates.json` | Hand-kept (2026-12-18): on-time rates by grade (low, mid, high, with basis and label), the seven cases and seven evidence items (Goldman Sachs's US note, SemiAnalysis, Currence, Sightline, Cleanview, Global Energy Monitor, NERC) |
 | `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application) |
 | `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region; Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC, and ERCOT's verified Batch Zero base load for the 2028 study year as the 2028 date for ERCOT), checks against independent trackers, and state rules |
 | `sites/inputs/extra_sites.json` | Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted |

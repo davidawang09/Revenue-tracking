@@ -1,2 +1,4 @@
 # Raw downloads from sites/fetch_epoch.sh and gov/fetch_gov.sh stay out of git
 data/
+# Python bytecode (sites/arrival_rates.py imports sites/gap_head.py)
+__pycache__/

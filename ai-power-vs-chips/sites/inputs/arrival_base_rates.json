@@ -1,0 +1,172 @@
+{
+ "about": "On-time base rates for data-center power, by evidence grade, and the outside evidence for them (WORKPLAN row 36; 2026-12-18). A rate is the share of a grade's GW for a year that is switched on in that year. The grades are those of sites/site_ledger.py (evidence_2027 and evidence_2028 in sites/out/site_ledger.json). Grid grade 2 is not cut again: the model takes 64-69% of PJM's dated filings, 70% of Georgia Power's and 26-51% of ERCOT's audited study-year load, at or below what the base rates deliver from a dated pipeline. Read by sites/arrival_rates.py. Labels: F = read on the publisher's own page; F2 = search summary or secondary report [F, secondary]; E = our estimate; I = our inference. Hand-kept: edit the text, do not re-dump.",
+ "rates": {
+  "g1": {
+   "low": 0.8,
+   "mid": 0.9,
+   "high": 1.0,
+   "label": "E",
+   "basis": "Permit issued and tenant known, or a named site with a dated utility document; most are being built. SemiAnalysis: its year-end 2026 forecast for hyperscaler self-build moved about 1% in six months (colocation under 5%), and projects with site control, equipment on order, a signed hookup or vertical construction keep to schedule. Goldman Sachs: 72% of data centers due within four quarters went online on time in the past (all stages)."
+  },
+  "g2_grid": {
+   "low": 0.9,
+   "mid": 1.0,
+   "high": 1.0,
+   "label": "E",
+   "basis": "Utility filings with a year and no named site. Not cut again in the mid and high cases: the model already takes 64-69% of PJM's filings, 70% of Georgia Power's and 26-51% of ERCOT's audited load; on-time rates of 50-60% plus the slips that land in the next year deliver about 70-85% of a dated pipeline. Low case 0.9: filings can overstate more than project schedules (NERC: areas cut their forecasts for the observed rate of completion; ERCOT's summer 2026 peak estimate went from 112 GW to 90.5-98 GW)."
+  },
+  "g2_onsite": {
+   "low": 0.6,
+   "mid": 0.7,
+   "high": 0.8,
+   "label": "E",
+   "basis": "On-site plant that the owner dates under a signed customer contract, with no final permit: between Goldman's 60% for the next year and its 72% record."
+  },
+  "g3": {
+   "low": 0.35,
+   "mid": 0.5,
+   "high": 0.65,
+   "label": "E",
+   "basis": "A permit with no tenant or date, a pending permit, or a utility document with no year. Goldman: about 50% of scheduled capacity on time over two years. Currence (formerly Sightline Climate): 30-50% of the large projects due in 2026 likely late. Sightline via Bloomberg: about 5 GW of the 12 GW due in 2026 was being built in February 2026; the slips came from the rest [I]."
+  },
+  "g4": {
+   "low": 0.2,
+   "mid": 0.35,
+   "high": 0.5,
+   "label": "E",
+   "basis": "No permit record, or a fleet at more than one site. Cleanview: of about 90 GW of on-site plans, 60% are announcements or early plans, 36% have permits and 1.2% are being built. Global Energy Monitor: about 45 GW of announced or pre-construction gas plans for data centers had their start year pushed back in the first half of 2026. SemiAnalysis: the delays and cancellations cluster in the announcement stage."
+  },
+  "carry_in": {
+   "low": 0.5,
+   "mid": 0.7,
+   "high": 0.9,
+   "label": "I",
+   "basis": "Share of the 2027 slip that is switched on in 2028. Currence: more than a quarter of 2025's expected capacity missed its date, and most slips are months, not years. SemiAnalysis: the projects that die are announcements that never ordered equipment. The rest of the slip goes past 2028 or is cancelled."
+  },
+  "lead_2028_g3_g4": {
+   "low": 0.833,
+   "mid": 1.0,
+   "high": 1.0,
+   "label": "E",
+   "basis": "Goldman: about 60% on time for capacity due in the next 12 months and about 50% over two years. 2028 is two years out, thus the low case multiplies the 2028 rates of grades 3 and 4 by 50 / 60."
+  }
+ },
+ "cases": [
+  {
+   "id": "base",
+   "text": "The model as it is (every rate 1, no carry-in).",
+   "rates": "none"
+  },
+  {
+   "id": "mid",
+   "text": "Mid rates; 70% of the 2027 slip is switched on in 2028.",
+   "rates": "mid"
+  },
+  {
+   "id": "low",
+   "text": "Low rates; 50% of the 2027 slip lands in 2028; the 2028 rates of grades 3 and 4 x 50 / 60.",
+   "rates": "low"
+  },
+  {
+   "id": "high",
+   "text": "High rates; 90% of the 2027 slip lands in 2028.",
+   "rates": "high"
+  },
+  {
+   "id": "mid_no_carry_in",
+   "text": "Mid rates; none of the 2027 slip lands in 2028.",
+   "rates": "mid",
+   "carry_in": 0.0
+  },
+  {
+   "id": "mid_grid_g3_kept",
+   "text": "Mid rates, but grid grade 3 (utility documents with no year) is kept as in the model: for 2027 the model takes only 18-54% of those pipelines.",
+   "rates": "mid",
+   "keep_grid_g3": true
+  },
+  {
+   "id": "mid_slip_to_2029",
+   "text": "Mid rates; 70% of the 2028 slip also lands in 2029 (2029 is otherwise as in the model).",
+   "rates": "mid",
+   "k29_from_2028_slip": true
+  }
+ ],
+ "evidence": [
+  {
+   "id": "semianalysis_2026_06_18",
+   "publisher": "SemiAnalysis",
+   "date": "2026-06-18",
+   "label": "F",
+   "title": "Stop Saying Half of 2026 US Datacenter Capacity Is Canceled (free part read)",
+   "text": "Over six months, its year-end 2026 forecast for North American hyperscaler self-build moved about 1% and colocation less than 5%. Sightline's 5 GW under construction is too low: the top two hyperscalers alone build more. Almost all of the flagged capacity is in the pre-construction announcement stage; projects with site control, equipment on order, a signed hookup or vertical construction keep to schedule. Oracle/STACK in New Mexico (Project Jupiter) is delayed to 2029 for lack of gas pipeline capacity: the turbine applications were withdrawn on 2026-04-27 and fuel cells filed instead, but the site needs about 400,000 Dth/d of gas.",
+   "use": "g1, g4, Jupiter",
+   "url": "https://newsletter.semianalysis.com/p/stop-saying-half-of-2026-us-datacenter"
+  },
+  {
+   "id": "goldman_2026_11_24",
+   "publisher": "Goldman Sachs Research, reported by Blockspace and Magica",
+   "date": "2026-11-24",
+   "label": "F2",
+   "title": "US data-center power capacity additions through 2028",
+   "text": "About 60% of the capacity scheduled for the next 12 months comes online on time and about 50% over two years; in the past about 72% of data centers due within four quarters went online on time. Aterio's project schedules are cut for historical delays and cancellations. US additions of maximum power capacity: 18 GW in 2026, 28 GW in 2027, 52 GW in 2028; about 26 GW of the 2028 additions was not under construction (5 GW of the 2027 additions); 92 GW in total at the end of 2027.",
+   "use": "g1, g2, g3, lead_2028_g3_g4; outside view (recon)",
+   "url": "https://blockspace.media/insight/us-data-center-power-forecast/",
+   "url2": "https://magica.com/news/goldman-sachs-ai-data-center-capacity-delays"
+  },
+  {
+   "id": "currence_2026",
+   "publisher": "Currence (formerly Sightline Climate), reported by Network World",
+   "date": "2026",
+   "label": "F2",
+   "title": "2026 data-center outlook",
+   "text": "30-50% of the large-scale capacity expected online in 2026 is likely to be delayed; in 2025 more than a quarter of the expected capacity missed its projected completion date.",
+   "use": "g3, carry_in",
+   "url": "https://www.networkworld.com/article/4201941/up-to-50-of-data-center-capacity-slated-for-2026-could-be-delayed.html"
+  },
+  {
+   "id": "sightline_bloomberg_2026",
+   "publisher": "Sightline Climate via Bloomberg, reported by Tom's Hardware",
+   "date": "2026-04",
+   "label": "F2",
+   "title": "Half of planned US data-center builds delayed or canceled",
+   "text": "About 12 GW was expected online in the US in 2026 and about 5 GW was under construction; a third to a half of the 2026 capacity is likely delayed or canceled. SemiAnalysis disputes the base (it tracks large announced projects).",
+   "use": "g3",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/half-of-planned-us-data-center-builds-have-been-delayed-or-canceled-growth-limited-by-shortages-of-power-infrastructure-and-parts-from-china-the-ai-build-out-flips-the-breakers"
+  },
+  {
+   "id": "cleanview_2026_btm",
+   "publisher": "Cleanview",
+   "date": "2026",
+   "label": "F2",
+   "title": "Data center developers want to build their own power plants. How many actually will?",
+   "text": "About 2 GW of on-site generation ran at mid-2026 across four projects, 2.8-3.2 GW expected by the end of 2026. High case: 13 GW running at the end of 2027 if every project with a signed tenant keeps its construction timeline (10 GW more in 2027); low case 5 GW; Cleanview doubts the high case. Of about 90 GW of on-site plans, 1.2% is under construction, 36% has permits and 60% is announcements or early plans. Scope: plants that serve data centers off the grid; our on-site power also counts bridge power and fuel cells at grid sites.",
+   "use": "g4; check of the 2027 on-site path",
+   "url": "https://newsletter.cleanview.co/p/data-center-developers-want-to-build"
+  },
+  {
+   "id": "gem_2026_08",
+   "publisher": "Global Energy Monitor",
+   "date": "2026-08",
+   "label": "F2",
+   "title": "US gas power proposals tied to data centers nearly double in six months",
+   "text": "About 45 GW of announced and pre-construction gas capacity tied to data centers had its planned start year pushed back in the first half of 2026.",
+   "use": "g4",
+   "url": "https://globalenergymonitor.org/research/us-gas-power-proposals-tied-data-centers-nearly-double-six-months"
+  },
+  {
+   "id": "nerc_sra_2026",
+   "publisher": "NERC",
+   "date": "2026-05",
+   "label": "F",
+   "title": "2026 Summer Reliability Assessment",
+   "text": "Several assessment areas cut their load forecasts to account for the observed rate of completion of large-load hookups; ERCOT's summer peak estimate went to 90.5-98 GW from 112 GW.",
+   "use": "g2_grid (low case)",
+   "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_sra_2026.pdf"
+  }
+ ],
+ "notes": [
+  "The rates are not a draw: the low, mid and high cases set every rate at its low, mid or high value, thus they bound a run in which the rates move together.",
+  "Grid grade 3 for 2027 is 18-54% of undated pipelines (SERC, WECC, SPP); the grade 3 rate still applies to it, which is a cautious choice.",
+  "The yearly chance that chips are the limit compares one year's chips with one year's power. Chips that wait at the end of 2027 for power also use the 2027 slip that lands in 2028, thus the script also reports the stocks at the end of each year."
+ ]
+}

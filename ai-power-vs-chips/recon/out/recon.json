@@ -6,13 +6,13 @@
   "chip_inputs": "model/results/chip_inputs_v4.json",
   "money": "supply/money/out/money_balance.json",
   "our_basis": "New US facility GW for each calendar year at design peak (IT plus cooling and losses). Chips at 1.9 x chip TDP. IT x 1.2 = facility.",
-  "n_sources": 56,
-  "n_figures": 64,
-  "n_evidence_items": 41,
+  "n_sources": 57,
+  "n_figures": 68,
+  "n_evidence_items": 42,
   "n_tests": 22,
   "sources_by_access": {
    "[F]": 12,
-   "[F, secondary]": 44
+   "[F, secondary]": 45
   }
  },
  "tests": [
@@ -44,7 +44,28 @@
      "mid": 16.7,
      "ratio_to_ours": 1.137,
      "position": "inside our range",
-     "note": "",
+     "note": "Superseded for the US by Goldman's US note of 2026-11-24 (gs_us_*), which is US only and states maximum power capacity, our basis. Kept for the record; not in the median.",
+     "in_outside_range": false,
+     "kind": "forecast"
+    },
+    {
+     "id": "gs_us_2026",
+     "source": "gs_us_2026_11_24",
+     "publisher": "Goldman Sachs Research, reported by Blockspace, Magica and Reuters",
+     "date": "2026-11-24",
+     "label": "[F, secondary]",
+     "quality": "B",
+     "what": "Goldman Sachs (US note): US data-center power capacity added in 2026",
+     "as_published": "18 GW",
+     "factor_note": "Maximum power capacity of the data centers, our basis (facility power at design peak); no conversion. Goldman cuts Aterio's project schedules for past delays and cancellations (about 60% on time over 12 months, about 50% over two years).",
+     "on_our_basis": [
+      18.0,
+      18.0
+     ],
+     "mid": 18.0,
+     "ratio_to_ours": 1.224,
+     "position": "inside our range",
+     "note": "Bottom-up from a project database, cut for delays. Read from press reports of the note.",
      "in_outside_range": true,
      "kind": "forecast"
     },
@@ -141,7 +162,7 @@
    "conviction_after": "High",
    "outside_range": [
     9.5,
-    18.2
+    18.0
    ],
    "outside_median": 12.6,
    "ours_vs_outside_median": 0.167,
@@ -245,7 +266,28 @@
      "mid": 21.3,
      "ratio_to_ours": 0.741,
      "position": "inside our range",
-     "note": "",
+     "note": "Superseded for the US by Goldman's US note of 2026-11-24 (gs_us_*), which is US only and states maximum power capacity, our basis. Kept for the record; not in the median.",
+     "in_outside_range": false,
+     "kind": "forecast"
+    },
+    {
+     "id": "gs_us_2027",
+     "source": "gs_us_2026_11_24",
+     "publisher": "Goldman Sachs Research, reported by Blockspace, Magica and Reuters",
+     "date": "2026-11-24",
+     "label": "[F, secondary]",
+     "quality": "B",
+     "what": "Goldman Sachs (US note): US data-center power capacity added in 2027",
+     "as_published": "28 GW; about 5 GW of it not under construction at the time of the note",
+     "factor_note": "Maximum power capacity of the data centers, our basis (facility power at design peak); no conversion. Goldman cuts Aterio's project schedules for past delays and cancellations (about 60% on time over 12 months, about 50% over two years).",
+     "on_our_basis": [
+      28.0,
+      28.0
+     ],
+     "mid": 28.0,
+     "ratio_to_ours": 0.972,
+     "position": "inside our range",
+     "note": "Bottom-up from a project database, cut for delays. Read from press reports of the note.",
      "in_outside_range": true,
      "kind": "forecast"
     },
@@ -336,17 +378,17 @@
    ],
    "n_outside": 4,
    "n_sources": 3,
-   "verdict": "We are higher than the middle of the outside views (21-25 GW). The low end of our defended range (24.3-28.8 GW) meets it.",
-   "who_is_more_likely_right": "Goldman Sachs, Gerstner and Morgan Stanley sit at 19-25 GW. SemiAnalysis sits at 41-43 GW. Our site ledger backs 16.6 GW with hard evidence and 24.3 GW with all graded evidence. Use the range, not the point.",
+   "verdict": "We are within 10% of the outside median (26.5 GW; 23.2 GW before Goldman Sachs's US note of 2026-11-24). Base rates by evidence grade give less: 17.6-23.8 GW (WORKPLAN row 36).",
+   "who_is_more_likely_right": "AIxEnergy's pace gives 15-18 GW and Gerstner about 25 GW. Goldman Sachs's US note gives 28 GW, cut for past delays, with about 5 GW of it not yet under construction. SemiAnalysis sits at 41-43 GW. Our site ledger backs 16.4 GW with a site or a dated document (grades 1 and 2) and 24.7 GW with grades 1 to 3. If each grade arrives at the rate that 2025-2026 projects kept, 2027 gets 21.1 GW (17.6-23.8). Use the range, not the point.",
    "conviction_before": "Medium",
    "conviction_after": "Medium",
    "outside_range": [
     15.1,
     43.2
    ],
-   "outside_median": 23.2,
-   "ours_vs_outside_median": 0.244,
-   "rule_check": "inside the outside range, 24% above the outside median",
+   "outside_median": 26.5,
+   "ours_vs_outside_median": 0.087,
+   "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": true,
    "floor": {
     "id": "sightline_2027",
@@ -385,7 +427,28 @@
      "mid": 23.3,
      "ratio_to_ours": 0.586,
      "position": "below our range",
-     "note": "",
+     "note": "Superseded for the US by Goldman's US note of 2026-11-24 (gs_us_*), which is US only and states maximum power capacity, our basis. Kept for the record; not in the median.",
+     "in_outside_range": false,
+     "kind": "forecast"
+    },
+    {
+     "id": "gs_us_2028",
+     "source": "gs_us_2026_11_24",
+     "publisher": "Goldman Sachs Research, reported by Blockspace, Magica and Reuters",
+     "date": "2026-11-24",
+     "label": "[F, secondary]",
+     "quality": "B",
+     "what": "Goldman Sachs (US note): US data-center power capacity added in 2028",
+     "as_published": "52 GW; about 26 GW of it not under construction at the time of the note",
+     "factor_note": "Maximum power capacity of the data centers, our basis (facility power at design peak); no conversion. Goldman cuts Aterio's project schedules for past delays and cancellations (about 60% on time over 12 months, about 50% over two years).",
+     "on_our_basis": [
+      52.0,
+      52.0
+     ],
+     "mid": 52.0,
+     "ratio_to_ours": 1.307,
+     "position": "inside our range",
+     "note": "Bottom-up from a project database, cut for delays. Read from press reports of the note.",
      "in_outside_range": true,
      "kind": "forecast"
     },
@@ -434,18 +497,18 @@
    ],
    "n_outside": 3,
    "n_sources": 3,
-   "verdict": "We are higher than every outside view except SemiAnalysis.",
-   "who_is_more_likely_right": "Top-down forecasters give 15-26 GW. Morgan Stanley's supply implies about 34 GW. SemiAnalysis gives 75 GW. Projects under construction (66-80 GW) can support 25-35 GW a year in 2027-2028. Our 39.8 GW also needs 21 GW of on-site power in one year. Our P10 (29.6 GW) is a better planning number than our P50.",
+   "verdict": "We sit between the top-down pace and the two bottom-up views: 23% below the outside median (52.0 GW; 23.3 GW before Goldman Sachs's US note of 2026-11-24). Base rates by evidence grade give less: 28.5-36.6 GW (WORKPLAN row 36).",
+   "who_is_more_likely_right": "AIxEnergy's pace gives 15-18 GW. Goldman Sachs's US note gives 52 GW, cut for past delays, with about 26 GW of it not yet under construction. SemiAnalysis gives 75 GW. Morgan Stanley's supply implies about 34 GW. Projects under construction (66-80 GW) can support 25-35 GW a year in 2027-2028. If each evidence grade arrives at the rate that 2025-2026 projects kept, and 70% of the 2027 slip lands in 2028, 2028 gets 33.9 GW (28.5-36.6). Our 39.8 GW also needs 21 GW of on-site power in one year. Our P10 (29.6 GW) is still a good planning number.",
    "conviction_before": "Medium to low",
-   "conviction_after": "Low",
+   "conviction_after": "Medium to low",
    "outside_range": [
     15.1,
     74.6
    ],
-   "outside_median": 23.3,
-   "ours_vs_outside_median": 0.708,
-   "rule_check": "inside the outside range, 71% above the outside median",
-   "outside_median_inside_our_range": false
+   "outside_median": 52.0,
+   "ours_vs_outside_median": -0.235,
+   "rule_check": "inside the outside range, 23% below the outside median",
+   "outside_median_inside_our_range": true
   },
   {
    "id": "power_2026_2028",
@@ -496,24 +559,45 @@
      "mid": 61.4,
      "ratio_to_ours": 0.733,
      "position": "inside our range",
-     "note": "",
+     "note": "Superseded for the US by Goldman's US note of 2026-11-24 (gs_us_*), which is US only and states maximum power capacity, our basis. Kept for the record; not in the median.",
+     "in_outside_range": false,
+     "kind": "forecast"
+    },
+    {
+     "id": "gs_us_2026_2028",
+     "source": "gs_us_2026_11_24",
+     "publisher": "Goldman Sachs Research, reported by Blockspace, Magica and Reuters",
+     "date": "2026-11-24",
+     "label": "[F, secondary]",
+     "quality": "B",
+     "what": "Goldman Sachs (US note): US data-center power capacity added in 2026-2028",
+     "as_published": "18 + 28 + 52 GW",
+     "factor_note": "Maximum power capacity of the data centers, our basis (facility power at design peak); no conversion. Goldman cuts Aterio's project schedules for past delays and cancellations (about 60% on time over 12 months, about 50% over two years).",
+     "on_our_basis": [
+      98.0,
+      98.0
+     ],
+     "mid": 98.0,
+     "ratio_to_ours": 1.171,
+     "position": "inside our range",
+     "note": "Bottom-up from a project database, cut for delays. Read from press reports of the note.",
      "in_outside_range": true,
      "kind": "forecast"
     }
    ],
    "n_outside": 2,
    "n_sources": 2,
-   "verdict": "We are 15% above Morgan Stanley and 25-50% above Goldman Sachs.",
-   "who_is_more_likely_right": "The gap to Morgan Stanley is small. The gap to Goldman Sachs is its slower pace after 2026.",
+   "verdict": "We are within 10% of the outside median (85.5 GW): 15% above Morgan Stanley's supply (73 GW) and 15% below Goldman Sachs's US path (98 GW).",
+   "who_is_more_likely_right": "The two outside paths bracket ours. Before Goldman Sachs's US note of 2026-11-24 we were 25-50% above its global path read for the US.",
    "conviction_before": "Medium",
-   "conviction_after": "Medium to low",
+   "conviction_after": "Medium",
    "outside_range": [
-    55.8,
-    73.0
+    73.0,
+    98.0
    ],
-   "outside_median": 67.2,
-   "ours_vs_outside_median": 0.246,
-   "rule_check": "above the outside range (25% above the outside median)",
+   "outside_median": 85.5,
+   "ours_vs_outside_median": -0.021,
+   "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": true
   },
   {
@@ -2158,6 +2242,12 @@
   "power_realization": {
    "for": [
     {
+     "publisher": "Goldman Sachs Research, reported by Blockspace, Magica and Reuters",
+     "date": "2026-11-24",
+     "label": "[F, secondary]",
+     "text": "Goldman Sachs's US note (2026-11-24), cut for past delays and cancellations: 18 GW in 2026, 28 GW in 2027 and 52 GW in 2028 of US data-center power capacity; about 26 GW of the 2028 additions was not yet under construction."
+    },
+    {
      "publisher": "Wood Mackenzie",
      "date": "2026-10-28",
      "label": "[F, secondary]",
@@ -2199,7 +2289,7 @@
      "publisher": "Goldman Sachs Research, reported by BigGo Finance",
      "date": "2026-11-02",
      "label": "[F, secondary]",
-     "text": "Goldman Sachs (earlier note): only 50-60% of planned capacity comes online on time."
+     "text": "Goldman Sachs (earlier note): only 50-60% of planned capacity comes online on time. Its US note of 2026-11-24: about 60% of the capacity due in the next 12 months is on time and about 50% over two years, against a record of about 72% within four quarters."
     },
     {
      "publisher": "FERC docket RM26-4, summaries by law and trade sites",
@@ -2305,8 +2395,8 @@
    "sa_like": "SemiAnalysis-like: the grid and on-site paths of the model's sa_like_power case (about 300 GW in five years).",
    "ours": "Our base: 14.7 / 28.8 / 39.8 / 43.4 / 45.4 GW (172 GW in five years).",
    "gov_pace": "The government pace: grid hookups 15-30% lower (EIA meters and STEO); on-site power as in our base (159 GW). Morgan Stanley's 73 GW of supply in 2026-2028 is close to this path (75.6 GW).",
-   "pace_25gw": "About 25 GW a year in 2027-2030 (23.3 / 25.5 / 27.6 / 29.1): Goldman Sachs's path read as IT load, S&P's grid path with little on-site power, Gerstner's 2027 figure, McKinsey's 2030 demand (120 GW).",
-   "pace_17gw": "About 17 GW a year in 2027-2030: BNEF, LBNL's 17.4 GW a year, RAND's 77 GW of new firm power, Goldman Sachs's path at face value (19-24 GW) (82 GW)."
+   "pace_25gw": "About 25 GW a year in 2027-2030 (23.3 / 25.5 / 27.6 / 29.1): Goldman Sachs's earlier global path read as IT load (its US note of 2026-11-24 is far above: 28 GW in 2027, 52 GW in 2028), S&P's grid path with little on-site power, Gerstner's 2027 figure, McKinsey's 2030 demand (120 GW).",
+   "pace_17gw": "About 17 GW a year in 2027-2030: BNEF, LBNL's 17.4 GW a year, RAND's 77 GW of new firm power, Goldman Sachs's earlier global path at face value (19-24 GW; superseded for the US by its note of 2026-11-24) (82 GW)."
   },
   "chips": {
    "low": "Memory takes more of the buyers' money and substrates are 20% short in 2027 (the model's low_2027 case).",
@@ -2967,7 +3057,7 @@
      "at_capacity": 0.2
     }
    },
-   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis is the one view above ours. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large. Checked again on 2026-12-18 with the vendor lens (supply/money, block vendor_lens): Broadcom's and AMD's 2027 outlooks fit our money; Nvidia's needs every buyer's 2027 capex x 1.17; the chip makers' 2028 numbers need x 1.35. The money-ample worlds (money x 1.3 and at capacity, 45%) cover both, so the weights stay. Our base stays on the capex side (consensus); raising it as well would count the same evidence twice.",
+   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis and Goldman Sachs's US note (2026-11-24: 28 GW in 2027, 52 GW in 2028) are the views above ours. Checked again on 2026-12-18 with base rates (WORKPLAN row 36): if each evidence grade arrives at the rate that 2025-2026 projects kept, power is 21.1 GW in 2027 (17.6-23.8) and 33.9 GW in 2028 (28.5-36.6), against a centre of these weights of 26.2 and 34.65 GW. Base rates pull down and Goldman's US note pulls up, thus the weights stay. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large. Checked again on 2026-12-18 with the vendor lens (supply/money, block vendor_lens): Broadcom's and AMD's 2027 outlooks fit our money; Nvidia's needs every buyer's 2027 capex x 1.17; the chip makers' 2028 numbers need x 1.35. The money-ample worlds (money x 1.3 and at capacity, 45%) cover both, so the weights stay. Our base stays on the capex side (consensus); raising it as well would count the same evidence twice.",
    "p_chips_bind": {
     "2026": 0.063,
     "2027": 0.458,
@@ -4197,14 +4287,14 @@
    },
    "ample_arrives": {
     "name": "Money is ample, power arrives",
-    "who": "SemiAnalysis (logic and memory become the limit).",
+    "who": "SemiAnalysis (logic and memory become the limit); Goldman Sachs's US note of 2026-11-24 (52 GW of power in 2028).",
     "short_side": "Chips (factories)",
     "rent": "Rent stays with the chip bottlenecks: leading-edge logic, memory, advanced packaging.",
     "risk": "Data-center oversupply late in the period. The funding need is the largest of the four worlds."
    },
    "ample_slow": {
     "name": "Money is ample, power is slow",
-    "who": "Morgan Stanley, Goldman Sachs, Deutsche Bank, McKinsey, JLL.",
+    "who": "Morgan Stanley, Deutsche Bank, McKinsey, JLL; Goldman Sachs's earlier global note.",
     "short_side": "Power",
     "rent": "Rent stays with power: powered sites, turbines, grid equipment, landlords with capacity.",
     "risk": "Idle chips: loans secured on chips, leases at sites without a firm power date."
@@ -5334,7 +5424,7 @@
  "revisions_note": "Every top-down forecast in this list moved up at each update, by 22% to 149% in 5 to 15 months. This is a reason not to treat the present top-down numbers as a ceiling. It is not proof that the next update also moves up: NERC and ERCOT cut near-term forecasts in 2026 because loads came online late.",
  "not_checked": [
   "We could not read the primary notes of Morgan Stanley, Goldman Sachs, Nomura, Bernstein, JPMorgan, S&P / 451 Research, BloombergNEF (paid parts), Wood Mackenzie, RAND, EPRI and McKinsey. Their numbers come from search summaries and press reports [F, secondary].",
-  "Goldman Sachs's unit (IT load or facility power) is not stated in the summaries. We show both readings.",
+  "Goldman Sachs's global note does not state its unit (IT load or facility power); we show both readings. Its US note of 2026-11-24 states maximum power capacity, our basis.",
   "Morgan Stanley's conversion from chips to GW of US need is not in the summaries.",
   "Nomura's 'computing power capacity' is 1.5 times our count in 2026. We use its own ratio of data-center additions to chip capacity (0.534) to compare.",
   "LBNL does not print its operational power fraction or its unit power by year. Our conversion of its energy to capacity uses 1.0 and is an upper bound on energy.",

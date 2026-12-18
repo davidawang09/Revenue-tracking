@@ -1,16 +1,16 @@
 # Reconciliation with outside reports: scorecard
 
-As of 2026-12-18. 56 sources, 64 outside figures, 22 tests. Written by recon/build_recon.py; do not edit by hand.
+As of 2026-12-18. 57 sources, 68 outside figures, 22 tests. Written by recon/build_recon.py; do not edit by hand.
 
 ## 1. Each headline number against outside reports
 
 | Test | Ours, P50 (P10-P90) | Outside range, our basis | Outside median | Ours vs median | Sources | Verdict | Conviction |
 |---|---|---|---|---|---|---|---|
-| 2026: US data-center power switched on | 14.7 (11.6-18.8) | 9.5-18.2 | 12.6 | +17% | 4 | Inside the outside range, in its upper half. | High -> High |
+| 2026: US data-center power switched on | 14.7 (11.6-18.8) | 9.5-18.0 | 12.6 | +17% | 4 | Inside the outside range, in its upper half. | High -> High |
 | 2026: grid hookups | 12.0 (9.1-15.9) | 17.9 | 17.9 | -33% | 1 | We are lower than the one outside forecast. | Medium -> Medium |
-| 2027: US data-center power switched on | 28.8 (21.9-37.4) | 15.1-43.2 | 23.2 | +24% | 3 | We are higher than the middle of the outside views (21-25 GW). The low end of our defended range (24.3-28.8 GW) meets it. | Medium -> Medium |
-| 2028: US data-center power switched on | 39.8 (29.6-52.4) | 15.1-74.6 | 23.3 | +71% | 3 | We are higher than every outside view except SemiAnalysis. | Medium to low -> Low |
-| 2026-2028: US data-center power switched on, three-year total | 83.7 (65.7-106) | 55.8-73.0 | 67.2 | +25% | 2 | We are 15% above Morgan Stanley and 25-50% above Goldman Sachs. | Medium -> Medium to low |
+| 2027: US data-center power switched on | 28.8 (21.9-37.4) | 15.1-43.2 | 26.5 | +9% | 3 | We are within 10% of the outside median (26.5 GW; 23.2 GW before Goldman Sachs's US note of 2026-11-24). Base rates by evidence grade give less: 17.6-23.8 GW (WORKPLAN row 36). | Medium -> Medium |
+| 2028: US data-center power switched on | 39.8 (29.6-52.4) | 15.1-74.6 | 52.0 | -24% | 3 | We sit between the top-down pace and the two bottom-up views: 23% below the outside median (52.0 GW; 23.3 GW before Goldman Sachs's US note of 2026-11-24). Base rates by evidence grade give less: 28.5-36.6 GW (WORKPLAN row 36). | Medium to low -> Medium to low |
+| 2026-2028: US data-center power switched on, three-year total | 83.7 (65.7-106) | 73.0-98.0 | 85.5 | -2% | 2 | We are within 10% of the outside median (85.5 GW): 15% above Morgan Stanley's supply (73 GW) and 15% below Goldman Sachs's US path (98 GW). | Medium -> Medium |
 | 2026-2028: US chips, three-year total (what Morgan Stanley calls the power need) | 80.0 (69.9-91.4) | 116 | 116 | -31% | 1 | Morgan Stanley is 45% above us, and 29% above our physical ceiling. | Medium -> Medium |
 | 2026-2030: US data-center power switched on, five-year total | 173 (139-214) | 62.0-276 | 94.5 | +83% | 7 | We are above every outside view except SemiAnalysis: 40% above the highest of them and 83% above their median. | Medium to low -> Low |
 | 2026-2030: grid hookups, five-year total | 116 (88.3-152) | 76.5-119 | 91.2 | +28% | 3 | Inside the outside range, at the top. | Medium -> Medium |
@@ -37,7 +37,8 @@ Ours: 14.7 (11.6-18.8) GW, facility power at design peak. Four outside measures 
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
-| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 25 GW of global additions in 2026; US 49 GW (2025) to 152 GW (2030) | 15.2-18.2 | +14%; inside our range | C | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 25 GW of global additions in 2026; US 49 GW (2025) to 152 GW (2030) | 15.2-18.2 | +14%; inside our range | C, not used | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| Goldman Sachs Research, reported by Blockspace, Magica and Reuters (2026-11-24) [F, secondary] | 18 GW | 18.0 | +22%; inside our range | B | Maximum power capacity of the data centers, our basis (facility power at design peak); no conversion. Goldman cuts Aterio's project schedules for past delays and cancellations (about 60% on time over 12 months, about 50% over two years). |
 | Lawrence Berkeley National Laboratory, for the US Department of Energy (2026-06) [F] | +29% in 2026 on about 234 TWh = +68 TWh = +7.75 GW of average load | 11.1-15.5 | -10%; inside our range | A | Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity). |
 | US EIA (2026-11) [F] | +6,955 MW of average load (176,864 MW against 169,909 MW) | 9.9-13.9 | -19%; inside our range | A | Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity). |
 | US EIA (2026-12-08) [F] | 1,561.8 TWh against 1,503.3 TWh = +58.5 TWh = +6.7 GW of average load | 9.5-13.4 | -22%; inside our range | A | Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity). |
@@ -54,11 +55,12 @@ Ours: 12.0 (9.1-15.9) GW. S&P's +17.9 GW is a forecast from December 2025. Since
 
 ### 2027: US data-center power switched on
 
-Ours: 28.8 (21.9-37.4) GW. Goldman Sachs, Gerstner and Morgan Stanley sit at 19-25 GW. SemiAnalysis sits at 41-43 GW. Our site ledger backs 16.6 GW with hard evidence and 24.3 GW with all graded evidence. Use the range, not the point.
+Ours: 28.8 (21.9-37.4) GW. AIxEnergy's pace gives 15-18 GW and Gerstner about 25 GW. Goldman Sachs's US note gives 28 GW, cut for past delays, with about 5 GW of it not yet under construction. SemiAnalysis sits at 41-43 GW. Our site ledger backs 16.4 GW with a site or a dated document (grades 1 and 2) and 24.7 GW with grades 1 to 3. If each grade arrives at the rate that 2025-2026 projects kept, 2027 gets 21.1 GW (17.6-23.8). Use the range, not the point.
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
-| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 32 GW of global additions in 2027 | 19.4-23.3 | -26%; inside our range | C | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 32 GW of global additions in 2027 | 19.4-23.3 | -26%; inside our range | C, not used | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| Goldman Sachs Research, reported by Blockspace, Magica and Reuters (2026-11-24) [F, secondary] | 28 GW; about 5 GW of it not under construction at the time of the note | 28.0 | -3%; inside our range | B | Maximum power capacity of the data centers, our basis (facility power at design peak); no conversion. Goldman cuts Aterio's project schedules for past delays and cancellations (about 60% on time over 12 months, about 50% over two years). |
 | SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | About 25 GW | 25.0 | -13%; inside our range | C | Taken as facility power. |
 | SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | About 34-36 GW of IT | 40.8-43.2 | +46%; above our range | B | IT x 1.2. |
 | Sightline Climate (now Currence), reported by trade press (2026) [F, secondary] | More than 25 GW scheduled; under 10 GW being built | 10.0-25.0 | -39%; inside our range | C, floor (not in the median) | Low = being built; high = scheduled. Basis not stated. |
@@ -66,22 +68,24 @@ Ours: 28.8 (21.9-37.4) GW. Goldman Sachs, Gerstner and Morgan Stanley sit at 19-
 
 ### 2028: US data-center power switched on
 
-Ours: 39.8 (29.6-52.4) GW. Top-down forecasters give 15-26 GW. Morgan Stanley's supply implies about 34 GW. SemiAnalysis gives 75 GW. Projects under construction (66-80 GW) can support 25-35 GW a year in 2027-2028. Our 39.8 GW also needs 21 GW of on-site power in one year. Our P10 (29.6 GW) is a better planning number than our P50.
+Ours: 39.8 (29.6-52.4) GW. AIxEnergy's pace gives 15-18 GW. Goldman Sachs's US note gives 52 GW, cut for past delays, with about 26 GW of it not yet under construction. SemiAnalysis gives 75 GW. Morgan Stanley's supply implies about 34 GW. Projects under construction (66-80 GW) can support 25-35 GW a year in 2027-2028. If each evidence grade arrives at the rate that 2025-2026 projects kept, and 70% of the 2027 slip lands in 2028, 2028 gets 33.9 GW (28.5-36.6). Our 39.8 GW also needs 21 GW of on-site power in one year. Our P10 (29.6 GW) is still a good planning number.
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
-| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 35 GW of global additions in 2028 | 21.2-25.4 | -41%; below our range | C | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 35 GW of global additions in 2028 | 21.2-25.4 | -41%; below our range | C, not used | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| Goldman Sachs Research, reported by Blockspace, Magica and Reuters (2026-11-24) [F, secondary] | 52 GW; about 26 GW of it not under construction at the time of the note | 52.0 | +31%; inside our range | B | Maximum power capacity of the data centers, our basis (facility power at design peak); no conversion. Goldman cuts Aterio's project schedules for past delays and cancellations (about 60% on time over 12 months, about 50% over two years). |
 | SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | 62.2 GW of IT | 74.6 | +88%; above our range | B | IT x 1.2. |
 | AIxEnergy (2026) [F, secondary] | 15.1 GW a year | 15.1-18.1 | -58%; below our range | C | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
 
 ### 2026-2028: US data-center power switched on, three-year total
 
-Ours: 83.7 (65.7-106) GW. The gap to Morgan Stanley is small. The gap to Goldman Sachs is its slower pace after 2026.
+Ours: 83.7 (65.7-106) GW. The two outside paths bracket ours. Before Goldman Sachs's US note of 2026-11-24 we were 25-50% above its global path read for the US.
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
 | Morgan Stanley (S. Byrd), reported by FourWeekMBA and others (2026-11) [F, secondary] | Need 116 GW; net gap 43 GW, so supply = 73 GW (25 GW under construction, 21 GW of grid connections, the rest turbines, fuel cells and converted mining sites) | 73.0 | -13%; inside our range | B | Taken as facility power. |
-| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 25 + 32 + 35 GW of global additions | 55.8-67.0 | -27%; inside our range | C | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 25 + 32 + 35 GW of global additions | 55.8-67.0 | -27%; inside our range | C, not used | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| Goldman Sachs Research, reported by Blockspace, Magica and Reuters (2026-11-24) [F, secondary] | 18 + 28 + 52 GW | 98.0 | +17%; inside our range | B | Maximum power capacity of the data centers, our basis (facility power at design peak); no conversion. Goldman cuts Aterio's project schedules for past delays and cancellations (about 60% on time over 12 months, about 50% over two years). |
 
 ### 2026-2028: US chips, three-year total (what Morgan Stanley calls the power need)
 
@@ -368,7 +372,7 @@ Every top-down forecast in this list moved up at each update, by 22% to 149% in 
 ## 10. What we could not check
 
 - We could not read the primary notes of Morgan Stanley, Goldman Sachs, Nomura, Bernstein, JPMorgan, S&P / 451 Research, BloombergNEF (paid parts), Wood Mackenzie, RAND, EPRI and McKinsey. Their numbers come from search summaries and press reports [F, secondary].
-- Goldman Sachs's unit (IT load or facility power) is not stated in the summaries. We show both readings.
+- Goldman Sachs's global note does not state its unit (IT load or facility power); we show both readings. Its US note of 2026-11-24 states maximum power capacity, our basis.
 - Morgan Stanley's conversion from chips to GW of US need is not in the summaries.
 - Nomura's 'computing power capacity' is 1.5 times our count in 2026. We use its own ratio of data-center additions to chip capacity (0.534) to compare.
 - LBNL does not print its operational power fraction or its unit power by year. Our conversion of its energy to capacity uses 1.0 and is an upper bound on energy.
