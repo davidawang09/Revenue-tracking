@@ -4791,9 +4791,11 @@ power, and the test overstates the shortfall; (2) Broadcom's XPU revenue
 includes customers other than Google; (3) Amazon has no revenue test in our
 sources.
 
-Conviction: unchanged (high for 2026: fewer 2026 chips only add room for
-power; low for the direction in 2027; medium-low for 2028; low for
-2029-2030).
+Conviction: unchanged (high for 2026: power stays the limit, because at the
+guided count US chips, about 20.6 GW of facility power, still exceed the
+14.7 GW of power switched on; a lower count only means fewer idle chips at
+year end and a smaller backlog carried into 2027; low for the direction in
+2027; medium-low for 2028; low for 2029-2030).
 
 Changes:
 - `chain/build_chain.py`: the WP56 block, the `epoch_measured_2026` key under
