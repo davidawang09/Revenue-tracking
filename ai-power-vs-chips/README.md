@@ -4645,6 +4645,113 @@ https://www.publicpower.org/periodical/article/nerc-seeks-ferc-approval-add-two-
 https://www.powermag.com/nerc-pjm-advance-computational-load-reliability-requirements-as-large-load-transfers-raise-stability-concerns/ [F, secondary] .
 The plain downloads are kept in `data/wp34_nerc/` (not in git).
 
+### PJM's capacity shortfall and FERC's 2026 large-load orders (WP35; 2026-12-18)
+
+Result [I]: FERC's 2026 orders keep PJM hookups going, so PJM does not cut
+2027 power; the 2027 risk is how connected sites run in emergencies. The 2028
+risk is a state hold on new hookups. If PJM states hold 2028 hookups to what
+PJM can serve at 1-in-10, CRA's smallest 2028 gap (3.9 GW of peak, 5.2 GW of
+facility power) waits: 2028 power is 34.6 GW and chips still bind in 81% of
+runs (44% reconciled; base 92% and 57%). With WP12's ERCOT pause the two holds
+cut 10.0 GW: 61% (31% reconciled). With the Jupiter slip and generator cover
+at half of load, the hold takes 2027 to 42% and 2028 to 64%. No model input,
+grade, base number or case changes.
+
+Facts [F]:
+- FERC, 197 FERC 61,019 (ER26-3515, 2026-10-09): accepted PJM's Large Load
+  definition (50 MW or more at one site) and registry, effective 2026-10-12;
+  rejected the Interim Resource Adequacy Service (new large loads without new
+  capacity curtailed first), Bring Your Own New Capacity and the removal of new
+  large loads from the 2029/30 demand curve. PJM may refile. FERC said the
+  states should set which retail loads are curtailed first (Utility Dive).
+- PJM's answer (2026-09-23): the 2027/28 auction left PJM more than 6,800 MW
+  short of its reliability requirement, with 7,641 MW of demand resources
+  relied on; on 2026-07-22 nearly 4,000 MW of data-center load tripped offline
+  in Virginia; PJM asked DOE for 202(c) orders to run data-center backup
+  generation in emergencies.
+- CRA's review for PJM's Load Analysis Subcommittee (2026-11-02): deployment
+  may exceed what PJM can serve at 1-in-10 and still occur; in the
+  abundant-power case 3.9 GW of 2028 peak is not served at 1-in-10; the soft
+  and hard views differ by 11.5 GW in 2030.
+- FERC approved SPP's conditional high impact large load service (CHILLS;
+  non-firm service for up to seven years) in June 2026, after HILL and HILLGA
+  in January 2026 [F]. FERC sent section 206 show-cause orders to all six
+  RTOs on 2026-06-18; answers were due 2026-08-17; MISO's large-load study
+  filings drew deficiency letters on 2026-11-30 and 2026-12-01; NYISO
+  (ER27-529) and CAISO (ER27-532) filings are open [F, secondary]. FERC denied
+  the market monitor's complaint (EL26-30) in April 2026 [F, secondary].
+- PJM's backstop filing (ER27-454, 2026-11-09): PJM expects to start its
+  Reliability Backstop Procurement on 2027-03-01; its charges go to the
+  load-serving entities of new large loads (growth from the 2026 summer peak
+  to the expected 2028/29 peak), unless a large load signs five-year deals for
+  new capacity in service before 2032/33. If the 2029/30 auction clears short
+  again, PJM asks to skip a separate backstop auction.
+
+Method [E]: one new unit and three ladder cases in `supply/screen/inputs/`
+`screen_inputs.json`. The PJM hold is CRA's peak gap divided by PJM's peak-to-
+facility ratio (`supply/grid/inputs/grid_inputs.json`, `pjm.u_peak` P50 0.75),
+cut from the 2028 grid line with the install-lag credit (so 2027 moves too).
+The two-holds case adds WP12's ERCOT pause (its 4.8 GW cut in 2028 P50) as a
+unit; WP12's stored case stays in the Texas rows.
+
+| Case | 2027 cut | 2027 power on, P50 (P10-P90) | 2027 P(chips bind) | 2028 cut | 2028 power on, P50 (P10-P90) | 2028 P(chips bind) |
+|---|---|---|---|---|---|---|
+| Base (no cut) | 0.0 | 28.8 (21.9-37.4) | 71%; 65%; 46% | 0.0 | 39.8 (29.6-52.4) | 92%; 90%; 57% |
+| PJM states hold 2028 hookups to 1-in-10 | 0.0 | 28.8 (21.9-37.4) | 68%; 61%; 43% | 5.2 | 34.6 (25.5-45.7) | 81%; 77%; 44% |
+| PJM hold + Jupiter + cover at half | 3.3 | 25.5 (19.3-33.1) | 42%; 36%; 26% | 9.8 | 29.9 (21.8-39.9) | 64%; 61%; 33% |
+| PJM hold + ERCOT pause, 2028 | 0.0 | 28.8 (21.9-37.4) | 64%; 57%; 40% | 10.0 | 29.7 (21.6-39.6) | 61%; 57%; 31% |
+
+(P(chips bind): base draws; inside view; reconciled. The 2027 power line does
+not move when only 2028 is cut; the 2027 chance does, because late-2027 chips
+go live on power switched on early in 2028.)
+
+Investors [I]: owners of existing PJM plants keep earning capacity prices at
+the cap, and builders of new PJM capacity gain from five-year deals that new
+large loads sign to offset the backstop charges; on-site and backup makers (Bloom, GE Vernova, Cummins, Caterpillar)
+gain if PJM states set curtail-first rules; sites already connected gain
+against sites still in the queue. A voluntary non-firm service, like SPP's
+CHILLS, is the upside for hookups, but PJM has no such service yet.
+
+Bear case [I]: a third PJM auction short at the price cap (results about
+2026-12-22), then state holds in Pennsylvania, Ohio or Virginia with WP12's
+ERCOT pause: 2028 at 61% (31% reconciled).
+
+Conviction [I]: unchanged. Low for the direction in 2027; medium-low for 2028.
+High that FERC's orders do not cut 2027 hookups in PJM; low on what the PJM
+states do.
+
+Doc: main tab: the fourth-risk bullet, the sub-section "Added on 2026-12-18:
+PJM's capacity shortfall and FERC's large-load orders (WP35)" with four
+signposts, the shock-ladder chart (three PJM rows) and the fortieth change-log
+entry (rev 998-1001); supply tab: a sixth link in the screen table, the script
+bullet, a pointer and the sources (rev 684-689); database tab: the two asset
+rows, the known gap and the update of 2026-12-18 (rev 122-129). The summary
+report's shock section shows the PJM cases.
+
+Files: `supply/screen/inputs/screen_inputs.json` (33 sources; units
+`pjm_hold` and `ercot_pause`, three ladder cases, the eighth screen row),
+`supply/screen/build_shocks.py`, `supply/screen/out/` (`screen.json`,
+`screen_table.md`, `shocks.json`, `shocks_table.md`), `catalog/registry.json`
+(text of `moratoria_and_minerals_screen` and `shock_ladder`), `catalog/out/`
+(46 assets in 223 files; ledger 58 rows), `docgen/gen_summary_report.py`,
+`report/`.
+
+How to run: as WP34 (`supply/screen/build_screen.py`, then
+`supply/screen/build_shocks.py`, about 3 minutes); then the catalog, rent, the
+catalog again, the audit and the summary report with its PDF. No gap-model run.
+
+Sources: https://www.pjm.com/pjmfiles/directory/etariff/FercOrders/9207/20261009-er26-3515-000.pdf [F] ;
+https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260923-er26-3515-000.pdf [F] ;
+https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20261102/20261102-item-03---charles-river-associates-review-of-data-center-forecast.pdf [F] ;
+https://www.utilitydive.com/news/ferc-pjm-large-load-interconnection-iras-byonc/832716/ [F] ;
+https://www.utilitydive.com/news/ferc-spp-chills-large-load-transmission-service/822211/ [F] ;
+https://www.mcguirewoods.com/client-resources/alerts/2026/6/ferc-issues-section-206-show-cause-orders-directing-all-six-rtos-isos-to-justify-or-reform-large-load-integration-rules/?post_id=107222 [F, secondary] ;
+https://www.hklaw.com/en/insights/publications/2026/11/rtos-isos-answer-fercs-large-load-orders [F, secondary] ;
+https://www.foley.com/insights/publications/2026/12/ferc-large-load-tariffs-compliance-filing-comment-deadlines-imminent/ [F, secondary] ;
+https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies-PJM-LL-Complaint.pdf [F, secondary] ;
+https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
+The plain downloads are kept in `data/wp35_flex/` (not in git).
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -5393,9 +5500,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/gas/build_gas.py` | Gas for AI power, 2026-2030 (WP32): Bcf/d for on-site plants (by technology, from the turbines and bridge outputs) and for the gas share of grid energy, against EIA's December 2026 STEO, the outside 2030 views and six supply regions; the Jupiter slip test (40,000 draws). Reads the gap model, the turbines balance and the bridge balance and feeds nothing back |
 | `supply/gas/inputs/gas_inputs.json` | Hand-kept inputs of the gas check (2026-12-18): EIA STEO numbers, heat rates and load factors by technology, the gas share of marginal grid energy, outside 2030 views, the six regions with their pipeline status and the map of turbines projects to regions |
 | `supply/gas/out/gas_balance.json`, `supply/gas/out/gas_table.md` | Output of the gas check: Bcf/d by year (on-site, grid, total), the checks against EIA (share of dry-output growth, sales growth, power burn), the outside views, the regions and the Jupiter test; feeds the binding map's gas row |
-| `supply/screen/build_screen.py` | Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and seven screen rows (the seventh, NERC's large-load rules, added in WP34). Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds) |
-| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 25 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34 (the five shock units, the ladder and the two stored Texas cases) |
-| `supply/screen/build_shocks.py` | Shock ladder (WP34): each named power shock (the Jupiter slip, generator cover at half of load and in full, SemiAnalysis's and Rystad's moratorium counts) and two combinations cut from the grid line of the gap model's draws in the 20 worlds, with the install-lag credit; adds the two stored Texas cases of WP12. Reads `screen.json`, the standby and gas balances, the gap model and the reconciliation; the base run must give the stored chances; feeds nothing back (about 2 minutes) |
+| `supply/screen/build_screen.py` | Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and eight screen rows (the seventh, NERC's large-load rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's large-load orders, in WP35). Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds) |
+| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 33 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34 and WP35 (the seven shock units, the ladder and the two stored Texas cases) |
+| `supply/screen/build_shocks.py` | Shock ladder (WP34): each named power shock (the Jupiter slip, generator cover at half of load and in full, SemiAnalysis's and Rystad's moratorium counts; a PJM state hold from WP35) and four combinations cut from the grid line of the gap model's draws in the 20 worlds, with the install-lag credit; adds the two stored Texas cases of WP12. Reads `screen.json`, the standby and gas balances, the gap model and the reconciliation; the base run must give the stored chances; feeds nothing back (about 3 minutes) |
 | `supply/screen/out/shocks.json`, `supply/screen/out/shocks_table.md` | Output of the shock ladder: the cut units, cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the Texas cases, the summary of which shocks flip each year and the NERC screen row |
 | `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md` | Output of the screen: cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the China calendar and the screen table |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
@@ -5694,10 +5801,10 @@ python3 -I chain/build_chain.py
 python3 -I sites/nerc_check.py
 python3 -I sites/site_ledger.py data/epoch
 # Screen of more bottlenecks (WP33; about 90 seconds): local moratoriums on the gap model's draws in the 20 worlds, China's
-# mineral deadlines and seven screen rows. It reads the gap results, recon/out/recon.json, sites/out/site_ledger.json and the gas
+# mineral deadlines and eight screen rows. It reads the gap results, recon/out/recon.json, sites/out/site_ledger.json and the gas
 # balance: run it after those. It changes no model output
 python3 -I supply/screen/build_screen.py
-# Shock ladder (WP34; about 2 minutes): named power shocks and two combinations on the same draws, plus the two stored
+# Shock ladder (WP34, PJM cases from WP35; about 3 minutes): named power shocks and four combinations on the same draws, plus the two stored
 # Texas cases. It reads supply/screen/out/screen.json and the standby and gas balances: run it after the screen. It changes
 # no model output
 python3 -I supply/screen/build_shocks.py

@@ -2434,7 +2434,7 @@
    "title": "Screen of more bottlenecks, 2027-2028: local moratoriums cut from the gap model's draws, China's mineral deadlines of January 2027, HBM bonders, 800 V DC gear, PCB and laminate, InP lasers",
    "side": "power",
    "link": "local moratoriums (stress test); screen",
-   "record": "case x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled); 3 China controls; 7 screen rows (the seventh, large-load reliability rules, added in WP34); 20 worlds of the reconciliation",
+   "record": "case x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled); 3 China controls; 8 screen rows (the seventh, large-load reliability rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's 2026 large-load orders, in WP35); 20 worlds of the reconciliation",
    "count": [
     "supply/screen/out/screen.json::moratoria",
     "supply/screen/out/screen.json::china_controls",
@@ -2447,7 +2447,7 @@
     "supply/screen/out/screen.json",
     "supply/screen/out/screen_table.md"
    ],
-   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; gap model v4.11, the reconciliation and the site ledger",
+   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); gap model v4.11, the reconciliation and the site ledger",
    "source_type": "press, industry research, model output",
    "host": "search snippets",
    "access": "session",
@@ -2458,11 +2458,11 @@
    "files": [
     {
      "path": "supply/screen/build_screen.py",
-     "what": "Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and six screen rows. Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds)"
+     "what": "Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and eight screen rows (the seventh, NERC's large-load rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's large-load orders, in WP35). Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds)"
     },
     {
      "path": "supply/screen/inputs/screen_inputs.json",
-     "what": "Hand-kept inputs of the screen (2026-12-18): 20 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows"
+     "what": "Hand-kept inputs of the screen (2026-12-18): 33 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34 and WP35 (the seven shock units, the ladder and the two stored Texas cases)"
     },
     {
      "path": "supply/screen/out/screen.json",
@@ -2474,12 +2474,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 50561,
+   "bytes": 60831,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
-    "supply/screen/out/screen.json::screen": 7,
-    "supply/screen/inputs/screen_inputs.json::_sources": 25
+    "supply/screen/out/screen.json::screen": 8,
+    "supply/screen/inputs/screen_inputs.json::_sources": 33
    },
    "last_commit": "2026-12-18",
    "access_check": null
@@ -2487,10 +2487,10 @@
   {
    "id": "shock_ladder",
    "ws": "WP34",
-   "title": "Shock ladder, 2027-2028: named power shocks (the Jupiter slip, the moratorium counts, generator cover) alone and together, cut from the gap model's draws, against the room to the break-evens; NERC's large-load rules screened",
+   "title": "Shock ladder, 2027-2028: named power shocks (the Jupiter slip, the moratorium counts, generator cover, a PJM state hold) alone and together, cut from the gap model's draws, against the room to the break-evens; NERC's large-load rules screened",
    "side": "power",
    "link": "power shocks (stress test)",
-   "record": "shock x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled, share of the room); 8 cases on the draws (base included) and 2 stored Texas cases; 20 worlds of the reconciliation",
+   "record": "shock x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled, share of the room); 11 cases on the draws (base included; the three PJM cases added in WP35) and 2 stored Texas cases; 20 worlds of the reconciliation",
    "count": [
     "supply/screen/out/shocks.json::cases",
     "supply/screen/out/shocks.json::texas_2028"
@@ -2500,18 +2500,18 @@
     "supply/screen/out/shocks.json",
     "supply/screen/out/shocks_table.md"
    ],
-   "source": "WP32 standby and gas outputs, WP33 moratorium units and WP12 Texas-freeze cases; NERC's Large Loads Action Plan update for Q3 2026 and its Large Loads FAQ (plain downloads); APPA, Utility Dive and POWER magazine on the computational-load rules; gap model v4.11 and the reconciliation",
+   "source": "WP32 standby and gas outputs, WP33 moratorium units, WP12 Texas-freeze cases and CRA's 2028 gap for PJM (WP35); NERC's Large Loads Action Plan update for Q3 2026 and its Large Loads FAQ (plain downloads); APPA, Utility Dive and POWER magazine on the computational-load rules; gap model v4.11 and the reconciliation",
    "source_type": "model output, regulator documents, press",
    "host": "www.nerc.com and www.utilitydive.com (plain downloads); search snippets",
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F / E / I",
-   "feeds": "the main tab's risk list (fourth risk), the shock-ladder chart, the signposts and the thirty-ninth change-log entry; the supply tab's screen table; the summary report",
-   "gap": "Each shock is a fixed cut at its P50 or mean (the generator shortfall is random in WP32 and its mean here). The combinations add their cuts and overlap, so they are upper bounds. NERC's rules are not sized in GW. The ladder reads the model and feeds nothing back.",
+   "feeds": "the main tab's risk list (fourth risk), the shock-ladder chart, the signposts and the thirty-ninth and fortieth change-log entries; the supply tab's screen table; the summary report",
+   "gap": "Each shock is a fixed cut at its P50 or mean (the generator shortfall is random in WP32 and its mean here). The combinations add their cuts and overlap, so they are upper bounds. NERC's rules are not sized in GW. The PJM hold uses CRA's smallest 2028 gap (the abundant-power case) and a 0.75 peak-to-facility ratio; no PJM state has such a rule yet. The ladder reads the model and feeds nothing back.",
    "files": [
     {
      "path": "supply/screen/build_shocks.py",
-     "what": null
+     "what": "Shock ladder (WP34): each named power shock (the Jupiter slip, generator cover at half of load and in full, SemiAnalysis's and Rystad's moratorium counts; a PJM state hold from WP35) and four combinations cut from the grid line of the gap model's draws in the 20 worlds, with the install-lag credit; adds the two stored Texas cases of WP12. Reads `screen.json`, the standby and gas balances, the gap model and the reconciliation; the base run must give the stored chances; feeds nothing back (about 3 minutes)"
     },
     {
      "path": "supply/screen/out/shocks.json",
@@ -2523,12 +2523,12 @@
     }
    ],
    "n_files": 3,
-   "bytes": 25136,
+   "bytes": 33165,
    "record_counts": {
-    "supply/screen/out/shocks.json::cases": 8,
+    "supply/screen/out/shocks.json::cases": 11,
     "supply/screen/out/shocks.json::texas_2028": 2
    },
-   "last_commit": null,
+   "last_commit": "2026-12-18",
    "access_check": null
   }
  ],

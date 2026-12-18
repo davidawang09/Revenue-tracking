@@ -1,6 +1,6 @@
 {
- "about": "WP34 shock ladder (2026-12-18): named power shocks, alone and together, cut from the grid line of the gap model's draws (20 worlds), against the room to the 2027 and 2028 break-evens. It changes no model output.",
- "basis": "GW of facility power switched on in the year (US, P10/P50/P90), as the gap model v4.11. Units from WP32 (Jupiter slip; standby sets) and WP33 (moratoriums); the combinations add units and so are upper bounds [E]. The Texas cases are WP12's, as stored.",
+ "about": "WP34 shock ladder (2026-12-18; the PJM state-hold cases added in WP35): named power shocks, alone and together, cut from the grid line of the gap model's draws (20 worlds), against the room to the 2027 and 2028 break-evens. It changes no model output.",
+ "basis": "GW of facility power switched on in the year (US, P10/P50/P90), as the gap model v4.11. Units from WP32 (Jupiter slip; standby sets), WP33 (moratoriums) and WP35 (PJM state hold: CRA's peak gap / PJM peak-to-facility ratio, P50); the combinations add units and so are upper bounds [E]. The Texas cases are WP12's, as stored.",
  "units_gw": {
   "jupiter": {
    "2027": 0.68,
@@ -21,6 +21,14 @@
   "standby_full": {
    "2027": 9.2,
    "2028": 11.4
+  },
+  "pjm_hold": {
+   "2027": 0.0,
+   "2028": 5.2
+  },
+  "ercot_pause": {
+   "2027": 0.0,
+   "2028": 4.8
   }
  },
  "unit_notes": {
@@ -48,6 +56,22 @@
    "name": "AI halls go back to full generator cover; P50 grid AI GW waiting for sets",
    "from": "supply/standby/out/standby_balance.json: by_year, ai_grid_gw_waiting_for_sets.full_backup.p50",
    "label": "E"
+  },
+  "pjm_hold": {
+   "name": "PJM states hold new data-center hookups in 2028 to what PJM can serve at 1-in-10 (CRA's smallest gap, the abundant-power case)",
+   "from": "peak_gw_not_served (CRA, 2026-11-02) / supply/grid/inputs/grid_inputs.json: pjm.u_peak (P50)",
+   "peak_gw_not_served": {
+    "2027": 0.0,
+    "2028": 3.9
+   },
+   "label": "E on F",
+   "_note": "WP35 (2026-12-18). FERC rejected PJM's curtail-first service (2026-10-09) and denied the market monitor's complaint for authority to reject large loads (April 2026), so PJM itself cannot hold hookups; states can. A policy tail, sized by CRA's smallest 2028 gap; CRA's base gap is larger. No 2027 cut: PJM's 2027/2028 shortfall starts in June 2027 and no state rule is in place."
+  },
+  "ercot_pause": {
+   "name": "ERCOT pauses new grid load to the end of 2028 (WP12's case, as a cut in 2028 power)",
+   "from": "sites/out/texas_freeze_2028.json: total_on P50 in 2028, base minus ercot_pause_to_end_2028",
+   "label": "E",
+   "_note": "WP35 (2026-12-18). Used only in the two-holds combination; WP12's stored case stays in the Texas rows of the ladder."
   }
  },
  "bars_gw": {
@@ -445,6 +469,138 @@
     "above_half_bar_gw": -4.9,
     "above_simple_bar_gw": -3.8
    }
+  },
+  {
+   "id": "pjm_hold",
+   "name": "PJM states hold 2028 hookups to 1-in-10 (WP35)",
+   "label": "E",
+   "units": {
+    "2027": [],
+    "2028": [
+     "pjm_hold"
+    ]
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 0.0,
+    "grid_mult": 1.0,
+    "total_on": [
+     21.9,
+     28.8,
+     37.4
+    ],
+    "base_p": 0.676,
+    "inside_view": 0.6082,
+    "reconciled": 0.4289,
+    "share_of_room_to_half_bar": 0.0,
+    "above_half_bar_gw": 2.9,
+    "above_simple_bar_gw": 3.7
+   },
+   "2028": {
+    "cut_gw": 5.2,
+    "grid_mult": 0.7937,
+    "total_on": [
+     25.5,
+     34.6,
+     45.7
+    ],
+    "base_p": 0.806,
+    "inside_view": 0.7703,
+    "reconciled": 0.4404,
+    "share_of_room_to_half_bar": 0.44,
+    "above_half_bar_gw": 6.7,
+    "above_simple_bar_gw": 7.8
+   }
+  },
+  {
+   "id": "pjm_hold_likely",
+   "name": "PJM hold + Jupiter + cover at half (WP35)",
+   "label": "E",
+   "units": {
+    "2027": [
+     "jupiter",
+     "standby_half"
+    ],
+    "2028": [
+     "pjm_hold",
+     "jupiter",
+     "standby_half"
+    ]
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 3.28,
+    "grid_mult": 0.8384,
+    "total_on": [
+     19.3,
+     25.5,
+     33.1
+    ],
+    "base_p": 0.42,
+    "inside_view": 0.3621,
+    "reconciled": 0.2552,
+    "share_of_room_to_half_bar": 1.13,
+    "above_half_bar_gw": -0.4,
+    "above_simple_bar_gw": 0.4
+   },
+   "2028": {
+    "cut_gw": 9.79,
+    "grid_mult": 0.6115,
+    "total_on": [
+     21.8,
+     29.9,
+     39.9
+    ],
+    "base_p": 0.642,
+    "inside_view": 0.6051,
+    "reconciled": 0.3261,
+    "share_of_room_to_half_bar": 0.82,
+    "above_half_bar_gw": 2.0,
+    "above_simple_bar_gw": 3.1
+   }
+  },
+  {
+   "id": "holds_2028",
+   "name": "PJM hold + ERCOT pause, 2028 (WP35)",
+   "label": "E",
+   "units": {
+    "2027": [],
+    "2028": [
+     "pjm_hold",
+     "ercot_pause"
+    ]
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 0.0,
+    "grid_mult": 1.0,
+    "total_on": [
+     21.9,
+     28.8,
+     37.4
+    ],
+    "base_p": 0.638,
+    "inside_view": 0.5699,
+    "reconciled": 0.3994,
+    "share_of_room_to_half_bar": 0.0,
+    "above_half_bar_gw": 2.9,
+    "above_simple_bar_gw": 3.7
+   },
+   "2028": {
+    "cut_gw": 10.0,
+    "grid_mult": 0.6032,
+    "total_on": [
+     21.6,
+     29.7,
+     39.6
+    ],
+    "base_p": 0.607,
+    "inside_view": 0.5707,
+    "reconciled": 0.3055,
+    "share_of_room_to_half_bar": 0.84,
+    "above_half_bar_gw": 1.8,
+    "above_simple_bar_gw": 2.9
+   }
   }
  ],
  "texas_2028": [
@@ -499,7 +655,8 @@
    ],
    "combinations_that_flip_base": [
     "bear_2027",
-    "bear_2028"
+    "bear_2028",
+    "pjm_hold_likely"
    ]
   },
   "2028": {
@@ -520,6 +677,16 @@
   "verdict_2028": "A study-time risk for loads still in the queue; ride-through rules (PJM, ERCOT NOGRR282 and NPRR1308) and later NERC standards from 2027 add UPS, battery and protection work per site",
   "rent": "UPS, battery and power-electronics makers (Vertiv, Eaton, Schneider Electric); grid studies favor sites already in service [I]",
   "covered_by": "WS6 (racks and power gear), WS11 (grid lead times)",
+  "label": "[F] / [I]"
+ },
+ "pjm_row": {
+  "id": "pjm_capacity_ferc",
+  "link": "PJM's capacity shortfall and FERC's 2026 large-load orders (curtail-first service, flexible service, the six RTOs)",
+  "side": "power",
+  "verdict_2027": "Not a limit on hookups: FERC rejected PJM's plan to curtail new large loads first (9 October 2026) and denied the market monitor's bid for authority to reject large loads, so utilities keep connecting them; PJM is about 6.8 GW short of its reliability requirement from June 2027, so the 2027 risk is emergency cuts and backup-generator runs, not fewer GW switched on",
+  "verdict_2028": "A policy risk: FERC left curtailment order to the states. If PJM states hold hookups to what PJM can serve at 1-in-10, CRA's smallest 2028 gap (3.9 GW of peak, about 5.2 GW of facility power) waits. The upside path is flexible service: SPP's conditional service (approved June 2026) and a voluntary non-firm service that FERC invited PJM to file",
+  "rent": "Owners of existing PJM plants (capacity prices at the cap) and builders of new PJM capacity: PJM's backstop procurement (from March 2027) charges new large loads unless they sign five-year deals for new capacity; on-site and backup power makers if states set curtail-first rules (Bloom, GE Vernova, Cummins, Caterpillar); sites already connected [I]",
+  "covered_by": "WS11 and WS19 (PJM grid line), WP34 (shock ladder)",
   "label": "[F] / [I]"
  }
 }
