@@ -4810,10 +4810,11 @@ Changes:
   254 files, problems 0. Rent and audit unchanged.
 - `docgen/gen_summary_report.py` and the report with its PDF: the token and
   revenue bullets (console errors 0).
-- Doc: main tab (rev 1063: fifty-eighth change log, a token balance
-  paragraph in step 8, a China HBM paragraph after step 5;
-  `docgen/check_call_table.py`: bad 0), database tab (rev 190: the chain row
-  and the update of 2026-12-18).
+- Doc: main tab (rev 1065: fifty-eighth change log, a token balance
+  paragraph and chart in step 8 (break-even growth by year, P50 with
+  P10-P90, against the latest 4-6x; the chance of a shortfall at 4x and 6x),
+  a China HBM paragraph after step 5; `docgen/check_call_table.py`: bad 0),
+  database tab (rev 191: the chain row and the update of 2026-12-18).
 
 How to run: `python3 -I chain/build_chain.py` (under a second); then the
 catalog chain. No gap-model run.
