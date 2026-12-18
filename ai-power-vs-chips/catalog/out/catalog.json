@@ -2401,13 +2401,13 @@
     "chain/out/chain.json",
     "chain/out/chain_table.md"
    ],
-   "source": "Our workstream outputs (WS2, WS3, WS4b, WS4c and WS21, WS11 and WS19, WS12 and WS22, WS15, WS24, WS25, gap model v4.11, the rent model); Nvidia, Broadcom and AMD results; DigiTimes, Morgan Stanley (as reported) and TrendForce on CoWoS and HBM; SemiAnalysis InferenceMAX and InferenceX, Nvidia and CoreWeave on tokens per MW; Alphabet, Microsoft and OpenAI token counts; all but the company releases as search results; TrendForce's 3Q26 ranking of fabless chip designers, a cross-check of step 4 (WP51), page opened in full; ByteDance's token count and the Chinese clouds' 2027 budget shift (TrendForce), demand checks and step 5 context (WP52), pages opened in full; Huawei's HBM limit (Tom's Hardware), step 5 context, and the token balance, our own draws (WP53); Epoch AI's inference capacity and compute additions of chips sold, a step 8 outside check, pages opened in full (WP55); Epoch AI's chip sales by quarter and the vendors' fourth-quarter guides, a step 3 check of how much of the 2026 count is measured (WP56)",
+   "source": "Our workstream outputs (WS2, WS3, WS4b, WS4c and WS21, WS11 and WS19, WS12 and WS22, WS15, WS24, WS25, gap model v4.11, the rent model); Nvidia, Broadcom and AMD results; DigiTimes, Morgan Stanley (as reported) and TrendForce on CoWoS and HBM; SemiAnalysis InferenceMAX and InferenceX, Nvidia and CoreWeave on tokens per MW; Alphabet, Microsoft and OpenAI token counts; all but the company releases as search results; TrendForce's 3Q26 ranking of fabless chip designers, a cross-check of step 4 (WP51), page opened in full; ByteDance's token count and the Chinese clouds' 2027 budget shift (TrendForce), demand checks and step 5 context (WP52), pages opened in full; Huawei's HBM limit (Tom's Hardware), step 5 context, and the token balance, our own draws (WP53); Epoch AI's inference capacity and compute additions of chips sold, a step 8 outside check, pages opened in full (WP55); Epoch AI's chip sales by quarter and the vendors' fourth-quarter guides, a step 3 check of how much of the 2026 count is measured (WP56); the reconciliation's weights and chip-limit odds by world, a step 8 link from the token balance to the money side of the call (WP57)",
    "source_type": "model output, company results, benchmarks, press",
    "host": "search snippets; newsletter.semianalysis.com and www.trendforce.com (open)",
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F / Fs / E / I",
-   "feeds": "the chip chain section of the doc's main tab (8 tables, the chain diagram, the token chart); the thirty-sixth change-log entry; the summary report",
+   "feeds": "the chip chain section of the doc's main tab (8 tables, the chain diagram, the token chart); the thirty-sixth change-log entry; the summary report; the decision page's token item and a signposts row (WP57)",
    "gap": "Tokens per MW come from vendor and SemiAnalysis benchmarks on one model class (DeepSeek-R1, FP4/FP8); 'today's use' is a factor (inference share x load x workload) that Google's count puts about 1.5x low. 2025 packages and HBM by maker are estimates. Revenue for 2029-2030 has no vendor outlook. The chain reads the model and feeds nothing back.",
    "files": [
     {
@@ -2428,7 +2428,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 157438,
+   "bytes": 167182,
    "record_counts": {
     "chain/out/chain.json::step1_wafers": 6,
     "chain/out/chain.json::step2_growth_by_supplier": 17,

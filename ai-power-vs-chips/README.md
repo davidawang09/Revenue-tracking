@@ -4754,6 +4754,70 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Scarce tokens against our money view: the 2028 call by money side (WP57; 2026-12-18)
+
+Result [E] / [I]: scarce tokens are the best case against our view that
+buyers fund less money for chips than the Street expects, and they matter most
+in 2028. At the latest 4-6x a year, token demand outgrows the fleet in 2028 in
+35-86% of draws (break-even 4.36x a year; at 4x on Epoch's trends, 47-74%).
+In 2028 money, not the physical ceiling, caps chips: the money ceiling is
+below the physical ceiling in 93% of draws (46.3 against 59.6 GW of global
+chips, P50). So if scarce tokens bring the Street's money, the US gets
+35.3-37.5 GW of chips instead of 29.1 GW, and Nvidia's 2028 rent is
+$157-193B instead of $129-134B. The 2028 call still leans to chips: in the
+reconciled view chips are the limit in 66% of runs when money caps chips and
+in 46% when it is ample (57% blended). Power becomes the likelier 2028 limit
+only if the money-ample worlds pass 78% (45% now; 2029: 88%; 2030: 73%). In
+2027 the two sides give 50% and 41%. In the base model chips stay the 2028
+limit even at the physical ceiling (65.5% of runs).
+
+Method [E] (`chain/build_chain.py`, block "WP57"; no new draws): from
+`recon/out/recon.json`, the chance that chips are the limit in each of the 20
+worlds (`p_chips_bind_by_world`) and the reconciled weights (power: five
+paths; chips: low 10%, ours 45%, money x 1.3 25%, at capacity 20%). The money
+side groups the chip paths (money caps chips: low and ours; money is ample:
+x 1.3 and at capacity); the power weights and the weights inside each side
+stay. Break-even weight = (P_caps - 0.5) / (P_caps - P_ample). The token rows
+come from the token balance (WP53) and the Epoch check (WP55); the money and
+physical ceilings from `model/results/chip_inputs_v4.json`; Nvidia's rent by
+world from `supply/rent/out/rent_balance.json`. Output:
+`step8_tokens.money_link` in `chain/out/chain.json` and two lines in
+`chain/out/chain_table.md`; no other output moves. The blended values equal
+the reconciliation's in every year (the script asserts it for 2028).
+
+Bear case for this read [I]: (1) token counts mix small and frontier models,
+so 5x growth in tokens can come with flat spend (on OpenRouter, paid tokens
+rose 52x in 2026 and paid spend 8.4x); (2) labs can ration scarce tokens and
+raise prices without new capex; (3) the link from tokens to money is our
+inference, so we do not change the weights on it.
+
+Conviction: unchanged (high for 2026: power is the limit; low for the
+direction in 2027; medium-low for 2028; low for 2029-2030). New signpost:
+Google's and Microsoft's quarterly token counts. Growth of 5x a year or more
+into mid-2027, with the four capex guides above $1,225B, moves weight to the
+money-ample worlds; 3x or less leaves money as the cap.
+
+Changes:
+- `chain/build_chain.py`: the WP57 block, the `money_link` key under
+  `step8_tokens`, a helper for half-up percentages and two lines in
+  `chain/out/chain_table.md`.
+- `catalog/registry.json` (chain_wafers_to_tokens: source and feeds).
+  Catalog, rent and audit as before.
+- `docgen/gen_summary_report.py` and the report with its PDF: a new item in
+  "Where we differ from the Street" and one clause in the Nvidia row of
+  "What to do, by position".
+- Doc: main tab (sixty-first change log; a new item in "Where we differ from
+  the Street"; one clause in the Nvidia row; a token-count row in the
+  signposts table; a pointer paragraph in step 8), database tab (the update of
+  2026-12-18).
+
+How to run: `python3 -I chain/build_chain.py` (after the reconciliation,
+`recon/build_recon.py`, if its inputs moved), then the catalog chain.
+
+Sources: none new. The token counts are those of step 8:
+- [Alphabet Q3 2026 release](https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm)
+- [Futurum on Microsoft's fiscal Q3 2026](https://futurumgroup.com/insights/microsoft-q3-fy-2026-earnings-show-cloud-growth-with-capacity-still-tight/)
+
 ### How much of the 2026 chip count is measured: Epoch AI's chip sales against the vendors' guides (WP56; 2026-12-18)
 
 Result [F] / [E]: 57% of Epoch AI's 2026 count of non-China chip power
@@ -7746,7 +7810,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
-| `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold; WP56 adds a check of how much of the 2026 count is measured, and of our fill against the vendors' guides. Reads the workstream outputs and the gap model and feeds nothing back |
+| `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold; WP56 adds a check of how much of the 2026 count is measured, and of our fill against the vendors' guides; WP57 links the token balance to the money side of the call (the reconciled chance that chips are the limit when money caps chips and when it is ample). Reads the workstream outputs, the gap model and the reconciliation, and feeds nothing back |
 | `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 26 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52; Tom's Hardware on Huawei's HBM limit added in WP53; Epoch AI's inference capacity and compute additions of chips sold added in WP55; Epoch AI's chip-sales data and the vendors' fourth-quarter guides added in WP56); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street, and the fourth-quarter guide check of WP56); tokens per MW by chip class, the use factors and the demand checks |
 | `chain/out/chain.json`, `chain/out/chain_table.md` | Output of the chain: the eight steps by year (P50, with P10-P90 for GW and tokens), the checks against WS2, WS3 and WS4b, and the tables of the main tab's section "Chip chain, 2025-2030" |
 | `supply/standby/build_standby.py` | Standby generators for US data centers, 2026-2030 (WP32): need (AI grid halls, AI on-site halls, other data centers, replacement) at today's designs, under grid rules and at one-to-one cover, against US supply by maker; P(short), the break-even cover and the AI grid power that waits for sets (40,000 draws). Reads the gap model and feeds nothing back |

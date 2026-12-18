@@ -2350,6 +2350,119 @@
      }
     }
    }
+  },
+  "money_link": {
+   "note": "WP57. Reconciled chance that chips are the limit, by money side (power weights and the weights inside each side kept); break-even = the money-ample weight at which that chance is one half. Base model = our power path. US chips = P50 of each chip path. Token rows: WP53 and WP55.",
+   "weights": {
+    "chips": {
+     "low": 0.1,
+     "ours": 0.45,
+     "money_x1_3": 0.25,
+     "at_capacity": 0.2
+    },
+    "money_ample": 0.45
+   },
+   "by_year": {
+    "2027": {
+     "p_chips_limit_reconciled": 0.458,
+     "p_chips_limit_reconciled_check": 0.458,
+     "p_chips_limit_money_caps_chips": 0.501,
+     "p_chips_limit_money_ample": 0.406,
+     "money_ample_weight_for_one_half": 0.01,
+     "p_chips_limit_base_model_by_chip_path": {
+      "low": 0.837,
+      "ours": 0.712,
+      "money_x1_3": 0.63,
+      "at_capacity": 0.615
+     },
+     "us_chips_gw_p50_by_chip_path": {
+      "low": 26.1,
+      "ours": 28.6,
+      "money_x1_3": 30.0,
+      "at_capacity": 30.3
+     }
+    },
+    "2028": {
+     "p_chips_limit_reconciled": 0.569,
+     "p_chips_limit_reconciled_check": 0.569,
+     "p_chips_limit_money_caps_chips": 0.662,
+     "p_chips_limit_money_ample": 0.455,
+     "money_ample_weight_for_one_half": 0.78,
+     "p_chips_limit_base_model_by_chip_path": {
+      "low": 0.929,
+      "ours": 0.924,
+      "money_x1_3": 0.751,
+      "at_capacity": 0.655
+     },
+     "us_chips_gw_p50_by_chip_path": {
+      "low": 28.8,
+      "ours": 29.1,
+      "money_x1_3": 35.3,
+      "at_capacity": 37.5
+     }
+    },
+    "2029": {
+     "p_chips_limit_reconciled": 0.584,
+     "p_chips_limit_reconciled_check": 0.584,
+     "p_chips_limit_money_caps_chips": 0.673,
+     "p_chips_limit_money_ample": 0.475,
+     "money_ample_weight_for_one_half": 0.88,
+     "p_chips_limit_base_model_by_chip_path": {
+      "low": 0.906,
+      "ours": 0.9,
+      "money_x1_3": 0.739,
+      "at_capacity": 0.646
+     },
+     "us_chips_gw_p50_by_chip_path": {
+      "low": 30.3,
+      "ours": 30.6,
+      "money_x1_3": 37.1,
+      "at_capacity": 39.4
+     }
+    },
+    "2030": {
+     "p_chips_limit_reconciled": 0.55,
+     "p_chips_limit_reconciled_check": 0.55,
+     "p_chips_limit_money_caps_chips": 0.633,
+     "p_chips_limit_money_ample": 0.45,
+     "money_ample_weight_for_one_half": 0.73,
+     "p_chips_limit_base_model_by_chip_path": {
+      "low": 0.839,
+      "ours": 0.832,
+      "money_x1_3": 0.67,
+      "at_capacity": 0.596
+     },
+     "us_chips_gw_p50_by_chip_path": {
+      "low": 32.2,
+      "ours": 32.5,
+      "money_x1_3": 39.4,
+      "at_capacity": 41.9
+     }
+    }
+   },
+   "tokens_2028": {
+    "breakeven_growth_x_a_year_p50": 4.36,
+    "p_short_base": {
+     "4x": 0.354,
+     "5x": 0.688,
+     "6x": 0.863
+    },
+    "p_short_at_4x_epoch_trends": [
+     0.735,
+     0.465
+    ]
+   },
+   "money_vs_physical_2028": {
+    "money_ceiling_global_gw_p50": 46.32,
+    "physical_ceiling_global_gw_p50": 59.55,
+    "p_money_below_physical": 0.931
+   },
+   "nvidia_rent_2028_b_by_world": {
+    "caps_arrives": 134.3,
+    "ample_arrives": 193.1,
+    "ample_slow": 156.7,
+    "caps_slow": 128.8
+   }
   }
  },
  "checks": {

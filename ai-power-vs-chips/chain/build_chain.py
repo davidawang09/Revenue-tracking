@@ -39,6 +39,11 @@ def r(x, nd=1):
     return float(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP))
 
 
+def pc(x):
+    """A share as a whole percent, rounded half up (WP57)."""
+    return "%d%%" % int(r(r(x, 2) * 100, 0))
+
+
 def trip(a, nd=2):
     """P10, P50, P90 of a sample, rounded."""
     q = np.percentile(a, [10, 50, 90])
@@ -862,6 +867,48 @@ for name, gy in (("inference_trend", EP["fitted_additions_growth_inference"]), (
                                         "2028": r(float((real_tps[2026] * g ** 2 > most28).mean()), 3)}
     epoch_check["cases"][name] = case
 
+# WP57: tokens and the money side of the call. The reconciliation (recon/out/recon.json) weights five power paths and
+# four chip paths. Group the chip paths by the money side (money caps chips: low, ours; money is ample: money x 1.3,
+# at capacity), keep the power weights and the weights inside each side, and give the chance that chips are the limit
+# on each side, plus the money-ample weight at which that chance is one half. Scarce tokens (WP53, WP55) are how the
+# money-ample worlds would come about: evidence for them, not their weight. No new draws.
+RC = J("recon/out/recon.json")
+RW = RC["blends"]["reconciled"]["weights"]
+MX = RC["p_chips_bind_by_world"]
+SIDES = {"money_caps_chips": ["low", "ours"], "money_ample": ["money_x1_3", "at_capacity"]}
+w_ample = sum(RW["chips"][k] for k in SIDES["money_ample"])
+money_link = {
+    "note": "WP57. Reconciled chance that chips are the limit, by money side (power weights and the weights inside each side kept); break-even = the money-ample weight at which that chance is one half. Base model = our power path. US chips = P50 of each chip path. Token rows: WP53 and WP55.",
+    "weights": {"chips": RW["chips"], "money_ample": r(w_ample, 2)},
+    "by_year": {}}
+for y in ("2027", "2028", "2029", "2030"):
+    side_p = {}
+    for side, ks in SIDES.items():
+        ws = sum(RW["chips"][k] for k in ks)
+        side_p[side] = sum(RW["chips"][k] / ws * sum(RW["power"][pk] * MX[y][pk][k] for pk in RW["power"]) for k in ks)
+    blend = (1 - w_ample) * side_p["money_caps_chips"] + w_ample * side_p["money_ample"]
+    d = side_p["money_caps_chips"] - side_p["money_ample"]
+    money_link["by_year"][y] = {
+        "p_chips_limit_reconciled": r(blend, 3),
+        "p_chips_limit_reconciled_check": RC["blends"]["reconciled"]["p_chips_bind"][y],
+        "p_chips_limit_money_caps_chips": r(side_p["money_caps_chips"], 3),
+        "p_chips_limit_money_ample": r(side_p["money_ample"], 3),
+        "money_ample_weight_for_one_half": (r((side_p["money_caps_chips"] - 0.5) / d, 2)
+                                            if d > 0 and side_p["money_ample"] < 0.5 < side_p["money_caps_chips"] else None),
+        "p_chips_limit_base_model_by_chip_path": {k: MX[y]["ours"][k] for k in RW["chips"]},
+        "us_chips_gw_p50_by_chip_path": {k: RC["worlds"]["paths"]["chip_us_p50"][k][int(y) - 2026] for k in RW["chips"]}}
+money_link["tokens_2028"] = {
+    "breakeven_growth_x_a_year_p50": token_balance["breakeven_growth_x_a_year"]["2028"][1],
+    "p_short_base": {k: token_balance["p_short"][k]["2028"] for k in ("4x", "5x", "6x")},
+    "p_short_at_4x_epoch_trends": [epoch_check["cases"]["compute_trend"]["p_short"]["4x"]["2028"],
+                                   epoch_check["cases"]["inference_trend"]["p_short"]["4x"]["2028"]]}
+money_link["money_vs_physical_2028"] = {
+    "money_ceiling_global_gw_p50": CI["money_2028"]["ceiling_gw_p10_p50_p90"][1],
+    "physical_ceiling_global_gw_p50": CI["capacity_2028"]["ceiling_gw_p10_p50_p90"][1],
+    "p_money_below_physical": CI["money_2028"]["p_money_below_capacity"]}
+money_link["nvidia_rent_2028_b_by_world"] = {w: v["by_link_p50_b"]["nvidia"]["2028"] for w, v in _rent["worlds"]["worlds"].items()}
+assert abs(money_link["by_year"]["2028"]["p_chips_limit_reconciled"] - RC["blends"]["reconciled"]["p_chips_bind"]["2028"]) < 0.002
+
 # Demand growth checks (annualized)
 D = T["demand"]
 ga = D["google_all_surfaces_per_month"]
@@ -972,7 +1019,7 @@ out = {
     "step6_gw": gw_tab,
     "step7_power": {"by_year": power_tab, "grid_by_region": regions, "non_us_destinations_2026h1": dest},
     "step8_tokens": {"reference": T["_note"], "results": tokens, "google_check": google_check, "demand_checks": demand,
-                     "token_balance": token_balance, "epoch_check": epoch_check},
+                     "token_balance": token_balance, "epoch_check": epoch_check, "money_link": money_link},
     "checks": checks,
 }
 os.makedirs(os.path.join(ROOT, "chain", "out"), exist_ok=True)
@@ -1155,7 +1202,21 @@ L += ["", "Google check: Google's 3.2 quadrillion tokens a month (May 2026) over
          *epoch_measured_2026["google_vs_broadcom"]["chip_gw_short_of_xpu_growth"],
          epoch_measured_2026["amd_sensitivity"]["chip_gw_if_mi450_units_higher"],
          *epoch_measured_2026["facility_gw"]["epoch_filled_at_guides"],
-         CHIP_GLOBAL[2026][1], CHIP_GLOBAL[2026][0], CHIP_GLOBAL[2026][2]), ""]
+         CHIP_GLOBAL[2026][1], CHIP_GLOBAL[2026][0], CHIP_GLOBAL[2026][2]),
+      "Tokens and money (WP57, reconciliation weights): chips are the limit in 2028 in %s of reconciled runs; %s if money caps chips, %s if money is ample (US chips %s GW at our money, %s-%s GW when ample). The money-ample weight (%s now) must pass %s for power to be the likelier 2028 limit (2029: %s; 2030: %s). 2027: %s if money caps chips, %s if ample. Base model, 2028: chips the limit in %s at our money, %s at money x 1.3, %s at capacity. Token demand outgrows the fleet in 2028 above %sx a year (P50); P(short) in 2028 at 4x, 5x and 6x a year: %s, %s, %s (4x on Epoch's trends: %s-%s)."
+      % tuple([pc(money_link["by_year"]["2028"][k]) for k in ("p_chips_limit_reconciled", "p_chips_limit_money_caps_chips", "p_chips_limit_money_ample")]
+              + [money_link["by_year"]["2028"]["us_chips_gw_p50_by_chip_path"][k] for k in ("ours", "money_x1_3", "at_capacity")]
+              + [pc(money_link["weights"]["money_ample"])]
+              + [pc(money_link["by_year"][y]["money_ample_weight_for_one_half"]) if money_link["by_year"][y]["money_ample_weight_for_one_half"] is not None else "none in 0-100%" for y in ("2028", "2029", "2030")]
+              + [pc(money_link["by_year"]["2027"][k]) for k in ("p_chips_limit_money_caps_chips", "p_chips_limit_money_ample")]
+              + ["%.1f%%" % (money_link["by_year"]["2028"]["p_chips_limit_base_model_by_chip_path"][k] * 100) for k in ("ours", "money_x1_3", "at_capacity")]
+              + [money_link["tokens_2028"]["breakeven_growth_x_a_year_p50"]]
+              + [pc(money_link["tokens_2028"]["p_short_base"][k]) for k in ("4x", "5x", "6x")]
+              + [pc(v) for v in sorted(money_link["tokens_2028"]["p_short_at_4x_epoch_trends"])]),
+      "Money against the physical ceiling, 2028 (WP57): the money ceiling is %s GW of global chips (P50) against a physical ceiling of %s GW, and below it in %s of draws. Nvidia's 2028 rent by world ($B, P50): %s."
+      % (money_link["money_vs_physical_2028"]["money_ceiling_global_gw_p50"], money_link["money_vs_physical_2028"]["physical_ceiling_global_gw_p50"],
+         pc(money_link["money_vs_physical_2028"]["p_money_below_physical"]),
+         "; ".join("%s %s" % (w, v) for w, v in money_link["nvidia_rent_2028_b_by_world"].items())), ""]
 with open(os.path.join(ROOT, "chain", "out", "chain_table.md"), "w", encoding="utf-8") as fh:
     fh.write("\n".join(L) + "\n")
 

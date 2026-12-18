@@ -892,7 +892,7 @@ def sec_decision():
          f"${span([g[w]['merchant_gpu']['2028'] for w in WORLDS])}B. 2030: Nvidia ${span(nv30_3)}B in three worlds; "
          f"${hue(g['ample_arrives']['merchant_gpu']['2030'])}B only when money is ample and power arrives",
          f"The largest rent, and the one that depends most on the world. The Street’s 2028 Nvidia number needs the "
-         f"money-ample worlds ({pc(ample)}): size to that probability. Memory: through fiscal 2028 the Street fits our base; for fiscal 2029{NDASH}2030 our counted balance (WS25) is above the Street, and Micron’s price pays for it with almost no rent after fiscal 2030, so there is no edge (section 5)"],
+         f"money-ample worlds ({pc(ample)}): size to that probability, and update it each quarter from the token counts. Memory: through fiscal 2028 the Street fits our base; for fiscal 2029{NDASH}2030 our counted balance (WS25) is above the Street, and Micron’s price pays for it with almost no rent after fiscal 2030, so there is no edge (section 5)"],
         [("TSMC, custom chips, gas turbines, generation owners", "kw"), "No world: the rent holds in all four",
          f"2028 rent: TSMC ${span([lk[w]['tsmc']['2028'] for w in WORLDS])}B, custom chips "
          f"${span([lk[w]['custom_asic']['2028'] for w in WORLDS])}B, turbines ${span([lk[w]['turbines']['2028'] for w in WORLDS], lambda x: hu(x, 1))}B, "
@@ -981,6 +981,7 @@ def sec_decision():
 <li>If the money comes, it buys mostly price, not more chips: in 2027 the chips it would fund pass the factories’ ceiling in {pce(t7['p_gw_if_met_above_physical'])} of draws. So a capex beat raises the chip makers’ rent first and the GW count second.</li>
 <li>The test is the 2027 guides of Alphabet, Amazon, Meta and Microsoft: ${hu(cx[1])}B or less says money caps chips; more than ${hu(cx[2])}B says money is ample. Section 9 gives the signposts that select a world: the capex guides, and the 2027 delivery counts from March 2027.</li>
 </ul>
+{street_tokens()}
 {street_credit()}
 </section>"""
 
@@ -1259,6 +1260,22 @@ def link_path(lid, years=("2026", "2027", "2028", "2030")):
         if l["id"] == lid:
             return " → ".join(bn(l["rent_path_b"][y][1]) for y in years)
     raise KeyError(lid)
+
+
+# ---------------------------------------------------------------- tokens and the money side (WP57, 18 December 2026) ----
+def street_tokens():
+    """Street item on the Decision page: scarce tokens are the best case against our money view (chain step 8, WP57)."""
+    ml = CHN["step8_tokens"]["money_link"]
+    y8, tk, mp = ml["by_year"]["2028"], ml["tokens_2028"], ml["money_vs_physical_2028"]
+    us, nv = y8["us_chips_gw_p50_by_chip_path"], ml["nvidia_rent_2028_b_by_world"]
+    cx = RT["capex_2027"]["ours"]
+    return f"""<p>{lb('I')} <b>Scarce tokens are the best case against our money view; they matter most in 2028.</b></p>
+<ul class="pts">
+<li>At the latest 4{NDASH}6× a year, token demand outgrows the fleet in 2028 in {pcr(tk['p_short_base']['4x'], tk['p_short_base']['6x'])} of draws (break-even {hu(tk['breakeven_growth_x_a_year_p50'], 2)}× a year; at 4× on Epoch{RSQ}s trends, {pcr(*sorted(tk['p_short_at_4x_epoch_trends']))}) {lb('E')}. Scarce tokens hold token prices and lab revenue, which fund capex beats {lb('I')}.</li>
+<li>Unlike 2027, money, not the physical ceiling, caps chips in 2028: the money ceiling is below the physical ceiling in {pc(mp['p_money_below_physical'])} of draws ({hu(mp['money_ceiling_global_gw_p50'], 1)} against {hu(mp['physical_ceiling_global_gw_p50'], 1)} GW of global chips). So a beat buys GW as well as price: US chips {hu(us['money_x1_3'], 1)}{NDASH}{hu(us['at_capacity'], 1)} GW against {hu(us['ours'], 1)} GW, and Nvidia{RSQ}s 2028 rent ${span([nv['ample_arrives'], nv['ample_slow']])}B against ${span([nv['caps_arrives'], nv['caps_slow']])}B {lb('E')}.</li>
+<li>The 2028 call still leans to chips. In the reconciled view, chips are the limit in {pc(y8['p_chips_limit_money_caps_chips'])} of runs when money caps chips and in {pc(y8['p_chips_limit_money_ample'])} when it is ample. Power becomes the likelier limit only if the money-ample worlds pass {pc(y8['money_ample_weight_for_one_half'])} ({pc(ml['weights']['money_ample'])} now). In the base model, chips stay the limit even at the physical ceiling ({pce(y8['p_chips_limit_base_model_by_chip_path']['at_capacity'])} of runs) {lb('E')}.</li>
+<li>The test is the token counts that Google and Microsoft report each quarter. Growth of 5× a year or more into mid-2027, with the four capex guides above ${hu(cx[2])}B, moves weight to the money-ample worlds; 3× or less leaves money as the cap {lb('I')}.</li>
+</ul>"""
 
 
 # ---------------------------------------------------------------- market check (WP22, 18 December 2026) ----
