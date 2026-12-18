@@ -1,0 +1,733 @@
+{
+ "_about": "WP59 (2026-12-18): the five cloud sellers' contracted backlog (RPO) against our 2027-2028 money. Hand-kept: edit with exact replaces. Facts are [F, secondary] from search results (results reported 28 Oct to 14 Dec 2026); shares, terms and markups are [E]. Read by supply/money/backlog_check.py; feeds no model.",
+ "inputs": "supply/money/inputs/backlog_inputs.json",
+ "sellers": {
+  "Microsoft": {
+   "what": "Commercial remaining performance obligation (all commercial contracts: Azure, Microsoft 365, Dynamics)",
+   "as_of": "2026-09-30",
+   "backlog_b": 677,
+   "change_12m_b": 286.0,
+   "change_q_b": -1.0,
+   "ai_backlog_b_p10_p50_p90": [
+    288.0,
+    317.0,
+    345.0
+   ],
+   "ai_share_p50": 0.468,
+   "platform_mix_gw_2027": {
+    "nvidia": 0.794,
+    "custom": 0.102,
+    "amd": 0.104
+   },
+   "contract_value_b_per_gw_p10_p50_p90": [
+    57.3,
+    63.2,
+    69.2
+   ],
+   "revenue_b_per_gw_yr_p10_p50_p90": [
+    11.41,
+    12.67,
+    14.0
+   ],
+   "gw_sold_p10_p50_p90": [
+    3.4,
+    4.0,
+    4.6
+   ],
+   "resold_neocloud_gw_p50": 1.03,
+   "contracted_build_gw_p50": {
+    "2026": 2.0,
+    "2027": 2.57,
+    "2028": 2.78
+   },
+   "sold_beyond_2026_2027_build_gw_p10_p50_p90": [
+    -1.4,
+    -0.6,
+    0.3
+   ],
+   "ai_bookings_12m_b_p10_p50_p90": [
+    261.0,
+    284.0,
+    303.0
+   ],
+   "ai_bookings_latest_q_b_p10_p50_p90": [
+    11.0,
+    13.0,
+    15.0
+   ],
+   "gw_booked_per_yr_12m_pace_p10_p50_p90": [
+    3.0,
+    3.5,
+    4.0
+   ],
+   "gw_booked_per_yr_latest_q_pace_p10_p50_p90": [
+    0.7,
+    0.8,
+    1.0
+   ],
+   "k_flow_2028_latest_q_pace_p50": 0.3,
+   "k_flow_2028_12m_pace_p50": 1.24,
+   "k_upper_2028_latest_q_pace_p50": 0.09,
+   "basis": "E. OpenAI's $250B Azure commitment (October 2025) and Anthropic's Azure commitment landed in the last 12 months; Microsoft 365 Copilot seats sit in the same RPO. Contracted share: OpenAI, Anthropic and committed Azure customers against Microsoft's own use (Copilot, its own models) and pay-as-you-go."
+  },
+  "Alphabet": {
+   "what": "Google Cloud backlog",
+   "as_of": "2026-09-30",
+   "backlog_b": 561,
+   "change_12m_b": 406.0,
+   "change_q_b": 47.0,
+   "ai_backlog_b_p10_p50_p90": [
+    374.0,
+    399.0,
+    425.0
+   ],
+   "ai_share_p50": 0.712,
+   "platform_mix_gw_2027": {
+    "nvidia": 0.243,
+    "custom": 0.757,
+    "amd": 0.0
+   },
+   "contract_value_b_per_gw_p10_p50_p90": [
+    42.1,
+    46.6,
+    51.2
+   ],
+   "revenue_b_per_gw_yr_p10_p50_p90": [
+    8.46,
+    9.35,
+    10.28
+   ],
+   "gw_sold_p10_p50_p90": [
+    7.6,
+    8.6,
+    9.6
+   ],
+   "resold_neocloud_gw_p50": 0.0,
+   "contracted_build_gw_p50": {
+    "2026": 2.63,
+    "2027": 4.11,
+    "2028": 4.13
+   },
+   "sold_beyond_2026_2027_build_gw_p10_p50_p90": [
+    0.3,
+    1.9,
+    3.4
+   ],
+   "ai_bookings_12m_b_p10_p50_p90": [
+    366.0,
+    389.0,
+    412.0
+   ],
+   "ai_bookings_latest_q_b_p10_p50_p90": [
+    50.0,
+    54.0,
+    57.0
+   ],
+   "gw_booked_per_yr_12m_pace_p10_p50_p90": [
+    7.5,
+    8.3,
+    9.4
+   ],
+   "gw_booked_per_yr_latest_q_pace_p10_p50_p90": [
+    4.1,
+    4.6,
+    5.2
+   ],
+   "k_flow_2028_latest_q_pace_p50": 1.12,
+   "k_flow_2028_12m_pace_p50": 2.03,
+   "k_upper_2028_latest_q_pace_p50": 1.57,
+   "basis": "E. The backlog rose $406B in 12 months, mostly AI capacity deals (TPU capacity for Anthropic and Meta among them). Contracted share: Alphabet's own use (Search, Gemini, YouTube) takes about half of its AI capacity."
+  },
+  "Amazon": {
+   "what": "AWS backlog",
+   "as_of": "2026-09-30",
+   "backlog_b": 578,
+   "change_12m_b": 378.0,
+   "change_q_b": 82.0,
+   "ai_backlog_b_p10_p50_p90": [
+    358.0,
+    381.0,
+    404.0
+   ],
+   "ai_share_p50": 0.66,
+   "platform_mix_gw_2027": {
+    "nvidia": 0.451,
+    "custom": 0.549,
+    "amd": 0.0
+   },
+   "contract_value_b_per_gw_p10_p50_p90": [
+    52.1,
+    57.6,
+    63.0
+   ],
+   "revenue_b_per_gw_yr_p10_p50_p90": [
+    8.73,
+    9.62,
+    10.51
+   ],
+   "gw_sold_p10_p50_p90": [
+    5.9,
+    6.6,
+    7.4
+   ],
+   "resold_neocloud_gw_p50": 0.0,
+   "contracted_build_gw_p50": {
+    "2026": 2.88,
+    "2027": 3.95,
+    "2028": 4.0
+   },
+   "sold_beyond_2026_2027_build_gw_p10_p50_p90": [
+    -1.6,
+    -0.2,
+    1.3
+   ],
+   "ai_bookings_12m_b_p10_p50_p90": [
+    329.0,
+    351.0,
+    373.0
+   ],
+   "ai_bookings_latest_q_b_p10_p50_p90": [
+    74.0,
+    79.0,
+    84.0
+   ],
+   "gw_booked_per_yr_12m_pace_p10_p50_p90": [
+    5.5,
+    6.1,
+    6.8
+   ],
+   "gw_booked_per_yr_latest_q_pace_p10_p50_p90": [
+    4.9,
+    5.5,
+    6.2
+   ],
+   "k_flow_2028_latest_q_pace_p50": 1.38,
+   "k_flow_2028_12m_pace_p50": 1.53,
+   "k_upper_2028_latest_q_pace_p50": 1.33,
+   "basis": "E. Long contracts (remaining life above 6 years). Contracted share: committed lab and enterprise capacity against on-demand GPU, Bedrock pay-as-you-go and Amazon's own use."
+  },
+  "Oracle": {
+   "what": "Remaining performance obligations (all of Oracle)",
+   "as_of": "2026-11-30",
+   "backlog_b": 638,
+   "change_12m_b": 115.0,
+   "change_q_b": -26.0,
+   "ai_backlog_b_p10_p50_p90": [
+    530.0,
+    549.0,
+    566.0
+   ],
+   "ai_share_p50": 0.861,
+   "platform_mix_gw_2027": {
+    "nvidia": 0.734,
+    "custom": 0.0,
+    "amd": 0.266
+   },
+   "contract_value_b_per_gw_p10_p50_p90": [
+    56.9,
+    62.8,
+    68.8
+   ],
+   "revenue_b_per_gw_yr_p10_p50_p90": [
+    11.35,
+    12.6,
+    13.92
+   ],
+   "gw_sold_p10_p50_p90": [
+    7.9,
+    8.7,
+    9.7
+   ],
+   "resold_neocloud_gw_p50": 0.0,
+   "contracted_build_gw_p50": {
+    "2026": 2.19,
+    "2027": 2.38,
+    "2028": 2.25
+   },
+   "sold_beyond_2026_2027_build_gw_p10_p50_p90": [
+    3.4,
+    4.2,
+    5.1
+   ],
+   "ai_bookings_12m_b_p10_p50_p90": [
+    124.0,
+    130.0,
+    136.0
+   ],
+   "ai_bookings_latest_q_b_p10_p50_p90": [
+    37.0,
+    39.0,
+    41.0
+   ],
+   "gw_booked_per_yr_12m_pace_p10_p50_p90": [
+    1.9,
+    2.1,
+    2.3
+   ],
+   "gw_booked_per_yr_latest_q_pace_p10_p50_p90": [
+    2.3,
+    2.5,
+    2.8
+   ],
+   "k_flow_2028_latest_q_pace_p50": 1.11,
+   "k_flow_2028_12m_pace_p50": 0.92,
+   "k_upper_2028_latest_q_pace_p50": 2.97,
+   "basis": "E. Mostly OpenAI (the $300B, about 4.5 GW, five-year contract), with Meta, xAI and others; the rest is applications and database. Oracle builds only for contracts."
+  },
+  "CoreWeave": {
+   "what": "Revenue backlog",
+   "as_of": "2026-09-30",
+   "backlog_b": 132.5,
+   "change_12m_b": 76.9,
+   "change_q_b": 28.3,
+   "ai_backlog_b_p10_p50_p90": [
+    133.0,
+    133.0,
+    133.0
+   ],
+   "ai_share_p50": 1.0,
+   "platform_mix_gw_2027": {
+    "nvidia": 0.936,
+    "custom": 0.0,
+    "amd": 0.064
+   },
+   "contract_value_b_per_gw_p10_p50_p90": [
+    60.7,
+    66.9,
+    73.2
+   ],
+   "revenue_b_per_gw_yr_p10_p50_p90": [
+    12.06,
+    13.41,
+    14.84
+   ],
+   "gw_sold_p10_p50_p90": [
+    1.8,
+    2.0,
+    2.2
+   ],
+   "resold_neocloud_gw_p50": 0.0,
+   "contracted_build_gw_p50": {
+    "2026": 1.16,
+    "2027": 1.52,
+    "2028": 1.51
+   },
+   "sold_beyond_2026_2027_build_gw_p10_p50_p90": [
+    -1.0,
+    -0.7,
+    -0.3
+   ],
+   "ai_bookings_12m_b_p10_p50_p90": [
+    88.0,
+    89.0,
+    89.0
+   ],
+   "ai_bookings_latest_q_b_p10_p50_p90": [
+    32.0,
+    32.0,
+    32.0
+   ],
+   "gw_booked_per_yr_12m_pace_p10_p50_p90": [
+    1.2,
+    1.3,
+    1.5
+   ],
+   "gw_booked_per_yr_latest_q_pace_p10_p50_p90": [
+    1.7,
+    1.9,
+    2.1
+   ],
+   "k_flow_2028_latest_q_pace_p50": 1.27,
+   "k_flow_2028_12m_pace_p50": 0.88,
+   "k_upper_2028_latest_q_pace_p50": 0.82,
+   "basis": "E. All AI; take-or-pay contracts of about 5 years for new capacity; sold out."
+  }
+ },
+ "five_sellers": {
+  "backlog_b": 2586.5,
+  "change_12m_b": 1261.9,
+  "change_latest_q_b": 130.3,
+  "change_per_q_avg_12m_b": 315.48,
+  "ai_backlog_b_p10_p50_p90": [
+   1732.0,
+   1778.0,
+   1825.0
+  ],
+  "ai_share_p50": 0.687,
+  "gw_sold_p10_p50_p90": [
+   27.4,
+   29.9,
+   32.9
+  ],
+  "contracted_build_gw_p10_p50_p90": {
+   "2026": [
+    10.1,
+    10.9,
+    11.6
+   ],
+   "2027": [
+    13.4,
+    14.5,
+    15.6
+   ],
+   "2028": [
+    13.6,
+    14.7,
+    15.8
+   ]
+  },
+  "money_gw_p50_all_buyers": {
+   "2026": 29.24,
+   "2027": 43.08,
+   "2028": 46.0
+  },
+  "contracted_share_of_money_gw_p50": {
+   "2026": 0.371,
+   "2027": 0.337,
+   "2028": 0.319
+  },
+  "cover_of_2026_2027_build_p10_p50_p90": [
+   1.06,
+   1.18,
+   1.33
+  ],
+  "sold_beyond_2026_2027_build_gw_p10_p50_p90": [
+   1.5,
+   4.6,
+   8.0
+  ],
+  "gw_booked_per_yr_12m_pace_p10_p50_p90": [
+   19.5,
+   21.3,
+   23.5
+  ],
+  "gw_booked_per_yr_latest_q_pace_p10_p50_p90": [
+   14.1,
+   15.3,
+   16.9
+  ],
+  "gw_booked_per_yr_latest_q_pace_oracle_net_of_removals_p10_p50_p90": [
+   10.7,
+   11.7,
+   13.0
+  ],
+  "k_flow_2028_latest_q_pace_p10_p50_p90": [
+   0.93,
+   1.05,
+   1.18
+  ],
+  "k_flow_2028_12m_pace_p10_p50_p90": [
+   1.29,
+   1.45,
+   1.64
+  ],
+  "k_flow_2028_latest_q_pace_oracle_net_p10_p50_p90": [
+   0.71,
+   0.8,
+   0.91
+  ],
+  "k_upper_2028_latest_q_pace_p10_p50_p90": [
+   1.03,
+   1.36,
+   1.75
+  ],
+  "p_k_flow_below_1_latest_q_pace": 0.308,
+  "p_k_flow_below_1_12m_pace": 0.0,
+  "p_k_flow_below_1_latest_q_pace_oracle_net": 0.99,
+  "change_latest_q_b_four_without_oracle": 156.3,
+  "contract_value_b_per_gw_avg_p10_p50_p90": [
+   52.3,
+   57.4,
+   62.2
+  ],
+  "gw_per_100b_of_ai_bookings_p10_p50_p90": [
+   1.61,
+   1.74,
+   1.91
+  ],
+  "contract_value_5yr_b_per_gw_nvidia_custom_p50": [
+   68.3,
+   39.8
+  ],
+  "contract_per_dollar_of_it_5yr_nvidia_custom_p50": [
+   2.18,
+   2.86
+  ],
+  "ai_revenue_q_b_p10_p50_p90": [
+   44.0,
+   48.0,
+   51.0
+  ],
+  "signpost_net_adds_needed_per_q_b_p10_p50_p90": [
+   160.0,
+   188.0,
+   217.0
+  ]
+ },
+ "cases": {
+  "base_2028": {
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "power_ai": [
+    30.8,
+    41.4,
+    54.4
+   ],
+   "gap": [
+    -25.1,
+    -12.2,
+    -1.2
+   ],
+   "p_chips_bind": 0.924,
+   "idle_power_end": [
+    0.0,
+    10.0,
+    33.4
+   ]
+  },
+  "cases": {
+   "q3_pace_p50": {
+    "note": "Bookings stay at the latest quarter's pace (P50)",
+    "k_kind": "flow",
+    "k": 1.047,
+    "money_factor_2028": 1.0149,
+    "chip28_p50_p10_p90": [
+     46.94,
+     38.39,
+     55.48
+    ],
+    "2028": {
+     "chip_us": [
+      23.4,
+      29.5,
+      36.4
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -24.7,
+      -11.8,
+      -0.8
+     ],
+     "p_chips_bind": 0.916,
+     "idle_power_end": [
+      0.0,
+      9.6,
+      33.0
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": 0.4,
+     "gap_p50": 0.4,
+     "p_chips_bind_pts": -0.8,
+     "idle_power_end_p50": -0.4
+    }
+   },
+   "q3_pace_p10": {
+    "note": "Latest quarter's pace, low end (P10)",
+    "k_kind": "flow",
+    "k": 0.934,
+    "money_factor_2028": 0.979,
+    "chip28_p50_p10_p90": [
+     45.32,
+     37.04,
+     53.9
+    ],
+    "2028": {
+     "chip_us": [
+      22.6,
+      28.5,
+      35.3
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -25.6,
+      -12.8,
+      -1.8
+     ],
+     "p_chips_bind": 0.934,
+     "idle_power_end": [
+      0.0,
+      10.5,
+      33.9
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": -0.6,
+     "gap_p50": -0.6,
+     "p_chips_bind_pts": 1.0,
+     "idle_power_end_p50": 0.5
+    }
+   },
+   "pace_12m_p50": {
+    "note": "Bookings return to the 12-month pace (P50); k above 1 raises the money ceiling",
+    "k_kind": "flow",
+    "k": 1.453,
+    "money_factor_2028": 1.1445,
+    "chip28_p50_p10_p90": [
+     52.09,
+     43.27,
+     59.92
+    ],
+    "2028": {
+     "chip_us": [
+      26.3,
+      32.6,
+      39.5
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -21.7,
+      -8.8,
+      2.4
+     ],
+     "p_chips_bind": 0.839,
+     "idle_power_end": [
+      0.0,
+      6.5,
+      30.1
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": 3.5,
+     "gap_p50": 3.4,
+     "p_chips_bind_pts": -8.5,
+     "idle_power_end_p50": -3.5
+    }
+   },
+   "upper_q3_p50": {
+    "note": "Upper bound: the stock sold past 2026-2027 and a year of bookings at the latest pace all land in 2028 (P50)",
+    "k_kind": "upper",
+    "k": 1.359,
+    "money_factor_2028": 1.1146,
+    "chip28_p50_p10_p90": [
+     51.03,
+     42.15,
+     59.04
+    ],
+    "2028": {
+     "chip_us": [
+      25.7,
+      32.0,
+      38.9
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -22.3,
+      -9.4,
+      1.8
+     ],
+     "p_chips_bind": 0.858,
+     "idle_power_end": [
+      0.0,
+      7.2,
+      30.7
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": 2.9,
+     "gap_p50": 2.8,
+     "p_chips_bind_pts": -6.6,
+     "idle_power_end_p50": -2.8
+    }
+   }
+  },
+  "basis": "E. The five sellers' contracted share of the 2028 money GW (P50) is scaled by k, at the stated percentile of the Monte Carlo. Flow k = GW booked a year at the stated pace / the 2028 contracted build (steady state: what is booked in a year is delivered about a year later). Upper-bound k = (GW already sold past the 2026-2027 build + one year of bookings) / the 2028 contracted build (all of it delivered in 2028); the money ceiling for 2028 changes by (k - 1) x that GW / the 2028 money GW (P50). 2027 is unchanged (the stock already covers it). Run through the chip inputs and the gap model with their own draws (common random numbers), as in WP58."
+ },
+ "wp57_link_2028": {
+  "p_chips_limit_money_caps": 0.662,
+  "p_chips_limit_money_ample": 0.455,
+  "pts_per_10pts_off_ample_weight": 2.1
+ },
+ "observed": [
+  {
+   "item": "Microsoft commercial RPO",
+   "value": "$677B at 30 Sep 2026 (+73% y/y; weighted average duration 2.3 years) against $678B at 30 Jun 2026 (+84%); about 45% of the $625B at 31 Dec 2025 was OpenAI (an outside estimate puts it at $281B); Microsoft said all of the June-quarter sequential growth came from customers outside frontier model companies and warned that the large OpenAI contracts make backlog growth bumpy",
+   "as_of": "2026-10-28",
+   "label": "F, secondary",
+   "source": "msft"
+  },
+  {
+   "item": "Google Cloud backlog",
+   "value": "$561B at 30 Sep 2026, up from $514B at 30 Jun, $460B at 31 Mar and $155B at 30 Sep 2025; just over 55% to be recognized within 24 months; Cloud revenue $30.7B, about double a year earlier",
+   "as_of": "2026-10-28",
+   "label": "F, secondary",
+   "source": "googl"
+  },
+  {
+   "item": "AWS backlog",
+   "value": "$578B at 30 Sep 2026 (weighted average remaining life 6.1 years), up from $496B at 30 Jun (6.4 years) and about $200B a year earlier; AWS revenue $46.0B (+39%)",
+   "as_of": "2026-10-29",
+   "label": "F, secondary",
+   "source": "amzn"
+  },
+  {
+   "item": "Oracle RPO",
+   "value": "$638B at 30 Nov 2026, down $26B in the quarter and up $115B in a year; $42B of new contracts in the quarter (Meta and Google named) against contracts removed under the remote-access rule; 15% within 12 months, 39% in months 13-36",
+   "as_of": "2026-12-14",
+   "label": "F, secondary",
+   "source": "orcl"
+  },
+  {
+   "item": "CoreWeave backlog",
+   "value": "$132.5B at 30 Sep 2026, up from $104.2B at 30 Jun and $55.6B at 30 Sep 2025; more than half in contracts that start delivery by the end of 2026; revenue $3.66B (+168%)",
+   "as_of": "2026-11-10",
+   "label": "F, secondary",
+   "source": "crwv"
+  },
+  {
+   "item": "Oracle-OpenAI contract",
+   "value": "about $300B over about five years for about 4.5 GW, service from 2027 (about $60B a year)",
+   "as_of": "2025-09-10",
+   "label": "F, secondary",
+   "source": "orcl_openai"
+  }
+ ],
+ "sources": {
+  "msft": "Zacks https://www.zacks.com/stock/news/3018768/microsoft-q1-earnings-beat-estimates-as-cloud-accelerates ; Redmond https://redmondmag.com/articles/2026/10/30/microsoft-revenue-jumps-as-azure-and-ai-demand--fuel-growth.aspx ; 24/7 Wall St. https://247wallst.com/cards/microsoft-q1-2027-earnings-msft-01m6223bcjxyqzvby9cw8yzzqb ; Motley Fool https://fool.com/investing/2026/07/31/microsoft-has-678-billion-of-revenue-already-under ; Motley Fool Q4 FY2026 transcript https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/ ; FourWeekMBA https://fourweekmba.com/microsofts-625b-commercial-backlog-45-from-openai/ ; The Register https://www.theregister.com/2026/01/29/microsoft_earnings_q2_2026/",
+  "googl": "Zacks https://www.zacks.com/stock/news/3037305/does-alphabet-s-561b-cloud-backlog-give-the-stock-revenue-visibility ; The Next Web https://thenextweb.com/news/google-cloud-revenue-doubles-q3-2026 ; FourWeekMBA https://fourweekmba.com/ai-google-cloud-revenue-doubles-to-30-7b-as-capex-hits-51-4b/ ; 9to5Google https://9to5google.com/2026/10/28/alphabet-q3-2026-earnings/ ; Crypto Briefing https://cryptobriefing.com/alphabet-cloud-backlog-514b-revenue-growth/ ; Yahoo Finance https://finance.yahoo.com/news/460-billion-reasons-buy-alphabet-152000022.html ; Constellation Research https://constellationr.com/insights/news/google-cloud-q3-revenue-surges-34-backlog-hits-155-billion",
+  "amzn": "GeekWire https://geekwire.com/2026/aws-growth-hits-39-its-fastest-in-nearly-five-years-as-amazon-misses-on-earnings/ ; Datastudios https://www.datastudios.org/post/amazon-q3-2026-results-aws-39-percent-growth-46-billion-220-billion-capex ; BeInCrypto https://beincrypto.com/aws-backlog-578-billion-sales-lag/ ; FourWeekMBA https://fourweekmba.com/ai-aws-backlog-now-3-6x-a-year-of-aws-sales-up-from-1-6x/",
+  "orcl": "Crypto Briefing https://cryptobriefing.com/oracle-backlog-revenue-conversion-12-months/ ; Stock Analysis https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/ ; Oracle https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion ; FourWeekMBA https://fourweekmba.com/ai-oracles-664b-backlog-grew-4-8x-the-next-year-slice-1-9x/",
+  "crwv": "FourWeekMBA https://fourweekmba.com/ai-coreweave-tops-its-q3-guide-backlog-jumps-27-to-132-5b/ ; Pulse 2.0 https://pulse2.com/coreweave-record-q3-revenue-reaches-3-66-billion-as-backlog-grows-to-132-5-billion/ ; Let's Data Science https://letsdatascience.com/news/coreweave-beats-q3-revenue-estimates-raises-2026-guidance-ba-f4170a31 ; Benzinga (Q3 2025) https://benzinga.com/markets/earnings/25/11/48767436/coreweave-beats-q3-estimates-as-revenue-backlog-nearly-doubles",
+  "orcl_openai": "Tom's Hardware https://www.tomshardware.com/tech-industry/openai-signs-contract-to-buy-usd300-billion-worth-of-oracle-computing-power-over-the-next-five-years-company-needs-4-5-gigawatts-of-power-enough-to-power-four-million-homes ; SiliconANGLE https://siliconangle.com/2025/09/10/openai-oracle-strike-300b-cloud-computing-deal-power-ai/"
+ },
+ "checks": {
+  "oracle_openai_b_per_gw_yr": 13.33,
+  "revenue_b_per_gw_yr_nvidia_5yr_p50": 13.67,
+  "ai_revenue_vs_contracted_gw_in_service": "AI revenue of about $48B a quarter at about $11.5B per GW-year is 16.6 GW of contracted AI capacity in service (P50)"
+ },
+ "verdict": "[I] The cloud backlog supports our 2027-2028 money for the five cloud sellers; it shows no shortfall. Microsoft, Alphabet, Amazon, Oracle and CoreWeave held $2,587B of contracted backlog at their latest quarter, 69% of it AI ($1,778B), up $1,262B in 12 months. At contract values built from our own costs ($68B per GW for 5 years of Nvidia capacity, $40B for custom chips) the AI backlog pays for 29.9 GW on full contracts: 1.18x the 25.4 GW that our money builds for these sellers under contract in 2026-2027, so 4.6 GW is already sold into 2028. Net adds slowed to $130B in the latest quarter from $315B a quarter over the year. Bookings ran at 21.3 GW a year over 12 months and 15.3 GW a year in the latest quarter, against a 2028 contracted build of 14.7 GW (1.45x and 1.05x). At the latest pace the chance that chips are the limit in 2028 moves -0.8 points (base model; +1.0 at the P10 of that pace); back at the 12-month pace, -8.5 points, with +3.5 GW of US chips. So the risk this test shows for 2028 is on the money-ample side. Microsoft is the weak seller: its RPO was flat in the latest quarter and it books about 0.8 GW a year against a 2.8 GW contracted 2028 build.",
+ "reading_rule": [
+  "[I] Signpost: net backlog adds of about $188B a quarter across the five sellers ($160-217B) keep bookings level with the 2028 contracted build. The latest quarter added $130B (the four without Oracle $156B; Oracle -$26B net, with $42B of new contracts). Two more quarters below about $160B support money short of the 2028 build for these sellers (our base: money caps chips). Two quarters back near the 12-month average ($315B) support the money-ample side, where power is more often the limit in 2028.",
+  "[I] Read Microsoft on its own (10% of the 2028 money GW). If its commercial RPO stays flat for two more quarters, its 2028 AI capex goes to its own use (Copilot, its own models) or falls short of our money.",
+  "[I] Each 10 points moved onto the money-ample weight takes about 2.1 points off the reconciled 2028 chance that chips are the limit (WP57); 2028 changes to power only at a money-ample weight of 78%, against 45% now.",
+  "[I] Rule of thumb: $100B of AI bookings pays for about 1.74 GW on full contracts; each $1 of Nvidia cluster capex sold to a third party needs about $2.18 of 5-year contracts."
+ ],
+ "caveats": [
+  "[E] The test covers the contracted part of the five sellers' build, 32% of the 2028 money GW. Meta, SpaceX/xAI, the labs' own chips, sovereign buyers, other neoclouds and the sellers' own use are outside it.",
+  "[E] Full-term equivalents: older contracts have fewer years left, so the stock understates the GW in service under contract; part of the stock also pays for chips bought before 2026, which the 2026-2027 build leaves out. The two errors run in opposite directions.",
+  "[E] Contract value per GW rests on our IT costs and a markup anchored on Oracle-OpenAI and the GB300 rents; an error of 10% in it moves every GW figure here by about 10%.",
+  "[E] A seller that books more than its contracted build (Alphabet, Amazon) may sell more of the same capacity to others instead of building more, so k above 1 is an upper bound on extra money.",
+  "[F, secondary] Oracle's -$26B includes contracts removed under the November remote-access rule. Counted as negative bookings, the latest quarter books 11.7 GW a year (k 0.80).",
+  "[E] Microsoft rents neocloud capacity (Nscale, Nebius, IREN, CoreWeave) to serve part of its backlog; 1.0 GW comes off Microsoft's GW sold and its 12-month bookings so that capacity is not counted twice."
+ ],
+ "conviction": "Medium-low. The backlogs are reported; the AI shares, contracted shares and contract values are our estimates (each about +/-15-25%). The test covers a third of the 2028 money."
+}

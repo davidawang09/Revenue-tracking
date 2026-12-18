@@ -4754,6 +4754,192 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Contracted cloud backlog against our 2027-2028 money (WP59; 2026-12-18)
+
+Result [E] / [I]: the cloud backlog supports our 2027-2028 money for the five
+cloud sellers; it shows no shortfall so far. Microsoft, Alphabet, Amazon,
+Oracle and CoreWeave held $2,587B of contracted backlog at their latest
+quarter, up $1,262B in 12 months; about 69% of it is AI ($1,778B, P10-P90
+1,732-1,825). At contract values from our own cluster costs ($68.3B per GW
+for 5 years of Nvidia capacity, $39.8B for custom chips; $57.4B blended,
+52.3-62.2), the AI backlog pays for 29.9 GW (27.4-32.9) on full contracts:
+1.18x (1.06-1.33) the 25.4 GW that our money builds for these sellers under
+contract in 2026-2027. So 4.6 GW (1.5-8.0) is already sold into 2028, 4.2 GW
+of it at Oracle. Net adds fell to $130B in the latest quarter from $315B a
+quarter over the year. Bookings sold 21.3 GW a year (19.5-23.5) over 12
+months and 15.3 GW a year (14.1-16.9) in the latest quarter, against a
+contracted 2028 build of 14.7 GW (32% of the 2028 money GW): flow k 1.45 and
+1.05 (k below 1 in 31% of draws at the latest pace). At the latest pace the
+chance that chips are the limit in 2028 moves -0.8 points (base model, base
+92.4%; +1.0 at the P10 of that pace). Back at the 12-month pace it moves -8.5
+points, with +3.5 GW of US chips; at the upper bound (the stock sold past
+2026-2027 and a year of bookings all land in 2028), -6.6 points. So the risk
+this test shows for 2028 is on the money-ample side. Microsoft is the weak
+seller: its RPO was flat in the latest quarter, and it books about 0.8 GW a
+year against a 2.8 GW contracted 2028 build.
+
+| Seller | Backlog $B (as of 2026) | Change $B: 12 months / latest quarter | AI part $B (P50) | GW sold | Contracted build 2026 / 2027 / 2028 GW | GW booked a year: 12-month / latest quarter | Flow k 2028: latest quarter / 12-month |
+|---|---|---|---|---|---|---|---|
+| Microsoft | 677 (30 Sep) | +286 / -1 | 317 | 4.0 | 2.0 / 2.6 / 2.8 | 3.5 / 0.8 | 0.30 / 1.24 |
+| Alphabet | 561 (30 Sep) | +406 / +47 | 399 | 8.6 | 2.6 / 4.1 / 4.1 | 8.3 / 4.6 | 1.12 / 2.03 |
+| Amazon | 578 (30 Sep) | +378 / +82 | 381 | 6.6 | 2.9 / 4.0 / 4.0 | 6.1 / 5.5 | 1.38 / 1.53 |
+| Oracle | 638 (30 Nov) | +115 / -26 | 549 | 8.7 | 2.2 / 2.4 / 2.3 | 2.1 / 2.5 | 1.11 / 0.92 |
+| CoreWeave | 132.5 (30 Sep) | +77 / +28 | 133 | 2.0 | 1.2 / 1.5 / 1.5 | 1.3 / 1.9 | 1.27 / 0.88 |
+| Five sellers | 2,587 | +1,262 / +130 | 1,778 | 29.9 | 10.9 / 14.5 / 14.7 | 21.3 / 15.3 | 1.05 / 1.45 |
+
+What was reported [F, secondary]:
+- Microsoft: commercial RPO $677B at 30 Sep 2026 (+73% y/y; weighted average
+  duration 2.3 years), against $678B at 30 Jun 2026 (+84%). About 45% of the
+  $625B at 31 Dec 2025 was OpenAI. Microsoft said that all of the June-quarter
+  sequential growth came from customers outside frontier model companies, and
+  that the large OpenAI contracts make backlog growth bumpy.
+- Google Cloud: backlog $561B at 30 Sep 2026, from $514B at 30 Jun, $460B at
+  31 Mar and $155B at 30 Sep 2025; just over 55% to be recognized within 24
+  months; Cloud revenue $30.7B, about double a year earlier.
+- AWS: backlog $578B at 30 Sep 2026 (weighted average remaining life 6.1
+  years), from $496B at 30 Jun and about $200B a year earlier; AWS revenue
+  $46.0B (+39%).
+- Oracle: RPO $638B at 30 Nov 2026, down $26B in the quarter and up $115B in
+  a year; $42B of new contracts in the quarter (Meta and Google named) against
+  contracts removed under the November remote-access rule; 15% within 12
+  months and another 39% in months 13-36.
+- CoreWeave: backlog $132.5B at 30 Sep 2026, from $104.2B at 30 Jun and
+  $55.6B a year earlier; more than half in contracts that start delivery by
+  the end of 2026; revenue $3.66B (+168%).
+- Oracle-OpenAI: about $300B over about five years for about 4.5 GW, with
+  service from 2027 (about $60B a year).
+
+Method [E] (`supply/money/backlog_check.py`; 200,000 draws, seed 20261219):
+1. AI backlog per seller = the backlog a year ago x its AI share then + the
+   12-month change x the AI share of the change (triangles by seller; for
+   Microsoft 10-30% and 70-95%; CoreWeave 100%).
+2. Contract value per facility GW over a term of T years = (IT cost per
+   facility GW x CRF(10%, T) + opex per facility GW-year) x markup x T, by
+   platform at the 2027 vintage, blended by each seller's 2027 mix in GW. IT
+   cost from `supply/money/out/money_balance.json` (P50: Nvidia $31.4B,
+   custom $13.9B, AMD $19.0B per facility GW); opex from
+   `supply/credit/out/gpu_rent_check.json` ($2.76B per GW-year at P50);
+   markup 1.05-1.25-1.40 over the 10%-funded break-even (anchors: Oracle-OpenAI
+   at $13.3B per GW-year is 1.36x the 2026 break-even of WP58; the $4.00 GB300
+   rate 1.35x; after a 20% fall 1.08x); terms 4-6 years (Amazon 5-7).
+3. GW sold = AI backlog / contract value per GW (full-term equivalents).
+   Microsoft's figure leaves out the neocloud capacity it rents to serve its
+   backlog ($50-80B of contracts with Nscale, Nebius and IREN, from
+   `supply/chains/inputs/chains_inputs.json`; about 1.0 GW), and its 12-month
+   bookings drop the same amount.
+4. Contracted build = money GW by buyer (P50, `money_balance.json`) x the
+   contracted share of the seller's AI capacity (Microsoft 45-75%, Alphabet
+   30-60%, Amazon 40-80%, Oracle and CoreWeave 90-100%). CoreWeave is also
+   x its share of neocloud money (30-45%).
+5. Bookings = the change in AI backlog + AI revenue recognized (Oracle's
+   latest quarter: its $42B of new contracts x the AI share). GW booked a
+   year at the 12-month pace and at the latest quarter x 4.
+6. Flow k = GW booked a year / the 2028 contracted build (the main measure;
+   what is booked in a year is delivered about a year later). Upper k = (the
+   stock sold past the 2026-2027 build + one year of bookings) / the 2028
+   build. Cases: the 2028 money ceiling x (1 + (k - 1) x the contracted 2028
+   GW / the 2028 money GW), through the heads of `model/chip_inputs_v4.py`
+   and `model/gap_model_v4.py` on common random numbers, after the script
+   asserts that both reproduce the saved base. 2027 does not change (the
+   stock already covers it).
+7. Signpost: net backlog adds a quarter that keep bookings level with the
+   2028 build = (the 2028 build / 4 x contract value per GW - AI revenue a
+   quarter) / the AI share of the change.
+The script writes only its own outputs and feeds no model.
+
+Checks [E]: Oracle-OpenAI is $13.33B per GW-year, against $13.67B of revenue
+per GW-year for 5-year Nvidia capacity at our P50 contract value. AI revenue
+of about $48B a quarter (44-51) at about $11.5B per GW-year is 16.6 GW of
+contracted AI capacity in service.
+
+Bear case for this read [I]: (1) the AI shares, contracted shares and
+contract values are ours, and each moves the GW figures by about 15-25%; a
+10% error in contract value moves every GW figure by about 10%; (2) counted
+as negative bookings, Oracle's contract removals cut the latest pace to 11.7
+GW a year (k 0.80, below 1 in 99% of draws), so a second weak quarter at
+Oracle and Microsoft would leave the 2028 build short of contracts; (3) older
+contracts have fewer years left, so the stock understates the GW in service
+under contract, while part of the stock pays for chips bought before 2026;
+the two errors run in opposite directions; (4) a seller that books more than
+its build (Alphabet, Amazon) may sell more of the same capacity rather than
+build more, so k above 1 is an upper bound on extra money; (5) the test
+covers 32% of the 2028 money GW: Meta, SpaceX/xAI, the labs' own chips,
+sovereign buyers, other neoclouds and the sellers' own use are outside it.
+
+Conviction: the call and its conviction do not change (high for 2026: power
+is the limit; low for the direction in 2027; medium-low for 2028; low for
+2029-2030). On this check: medium-low. New signpost: the five sellers' net
+backlog adds a quarter, from the Q4 2026 results (Microsoft about late
+January 2027, Alphabet and Amazon about early February, CoreWeave about late
+February, Oracle about mid-March).
+Reading rule:
+- Net adds of about $188B a quarter across the five ($160-217B) keep bookings
+  level with the 2028 contracted build. Two more quarters below about $160B
+  support money short of the 2028 build (our base: money caps chips). Two
+  quarters near $315B support the money-ample side, where power binds more
+  often.
+- Read Microsoft on its own (10% of the 2028 money GW). If its commercial RPO
+  stays flat for two more quarters, its 2028 AI capex goes to its own use
+  (Copilot, its own models) or falls short of our money.
+- Each 10 points moved onto the money-ample weight takes about 2.1 points off
+  the reconciled 2028 chance that chips are the limit (WP57); 2028 changes to
+  power only at a money-ample weight of 78%, against 45% now.
+- Rule of thumb: $100B of AI bookings pays for about 1.74 GW on full
+  contracts; each $1 of Nvidia cluster capex sold to a third party needs
+  about $2.18 of 5-year contracts.
+
+Changes:
+- New: `supply/money/inputs/backlog_inputs.json` (hand-kept: the five
+  sellers' backlog by quarter, AI shares, AI revenue, contracted shares,
+  terms, the contract-value markup, 4 cases, 6 observations and sources),
+  `supply/money/backlog_check.py`, and the outputs
+  `supply/money/out/backlog_check.json` and `backlog_check.md`.
+- `catalog/registry.json` (ws4c_ws21_money: title, record, count, source,
+  gap and feeds). The catalog holds 46 assets in 262 files (was 258). Rent
+  and audit: no output change. Dram not run (no memory, money or gap input
+  moved).
+- `docgen/gen_summary_report.py` and the report with its PDF: a sixth bullet
+  in the token item of "Where we differ from the Street", and a cloud backlog
+  block with a table after the GPU rent block (section 1).
+- Doc: main tab (sixty-third change log; a sixth bullet in the token item; a
+  backlog row in the signposts table; a backlog block with a table in the
+  market check), database tab (the WP59 update; the ws4c_ws21_money row and
+  its gap note; 262 files).
+
+How to run: `python3 -I supply/money/backlog_check.py
+supply/money/inputs/backlog_inputs.json supply/money/out` (about 5 seconds),
+then the catalog chain and the summary report with its PDF.
+
+Sources (search text [F, secondary]):
+- [Zacks: Microsoft Q1 FY2027](https://www.zacks.com/stock/news/3018768/microsoft-q1-earnings-beat-estimates-as-cloud-accelerates)
+- [Redmond: Microsoft revenue, Azure and AI demand](https://redmondmag.com/articles/2026/10/30/microsoft-revenue-jumps-as-azure-and-ai-demand--fuel-growth.aspx)
+- [24/7 Wall St.: Microsoft Q1 FY2027](https://247wallst.com/cards/microsoft-q1-2027-earnings-msft-01m6223bcjxyqzvby9cw8yzzqb)
+- [Motley Fool: Microsoft's $678B under contract](https://fool.com/investing/2026/07/31/microsoft-has-678-billion-of-revenue-already-under)
+- [Motley Fool: Microsoft Q4 FY2026 call transcript](https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/)
+- [FourWeekMBA: Microsoft's $625B backlog, 45% from OpenAI](https://fourweekmba.com/microsofts-625b-commercial-backlog-45-from-openai/)
+- [The Register: Microsoft Q2 FY2026](https://www.theregister.com/2026/01/29/microsoft_earnings_q2_2026/)
+- [Zacks: Alphabet's $561B cloud backlog](https://www.zacks.com/stock/news/3037305/does-alphabet-s-561b-cloud-backlog-give-the-stock-revenue-visibility)
+- [The Next Web: Google Cloud revenue doubles](https://thenextweb.com/news/google-cloud-revenue-doubles-q3-2026)
+- [FourWeekMBA: Google Cloud $30.7B](https://fourweekmba.com/ai-google-cloud-revenue-doubles-to-30-7b-as-capex-hits-51-4b/)
+- [9to5Google: Alphabet Q3 2026](https://9to5google.com/2026/10/28/alphabet-q3-2026-earnings/)
+- [Crypto Briefing: Alphabet's $514B backlog](https://cryptobriefing.com/alphabet-cloud-backlog-514b-revenue-growth/)
+- [Yahoo Finance: $460B](https://finance.yahoo.com/news/460-billion-reasons-buy-alphabet-152000022.html)
+- [Constellation Research: Google Cloud backlog $155B](https://constellationr.com/insights/news/google-cloud-q3-revenue-surges-34-backlog-hits-155-billion)
+- [GeekWire: AWS growth 39%](https://geekwire.com/2026/aws-growth-hits-39-its-fastest-in-nearly-five-years-as-amazon-misses-on-earnings/)
+- [Datastudios: Amazon Q3 2026](https://www.datastudios.org/post/amazon-q3-2026-results-aws-39-percent-growth-46-billion-220-billion-capex)
+- [BeInCrypto: AWS backlog $578B](https://beincrypto.com/aws-backlog-578-billion-sales-lag/)
+- [FourWeekMBA: AWS backlog 3.6x a year of sales](https://fourweekmba.com/ai-aws-backlog-now-3-6x-a-year-of-aws-sales-up-from-1-6x/)
+- [Crypto Briefing: Oracle backlog conversion](https://cryptobriefing.com/oracle-backlog-revenue-conversion-12-months/)
+- [Stock Analysis: Oracle Q2 FY2027](https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/)
+- [Oracle: Q2 FY2027 results](https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion)
+- [FourWeekMBA: Oracle's $664B backlog](https://fourweekmba.com/ai-oracles-664b-backlog-grew-4-8x-the-next-year-slice-1-9x/)
+- [FourWeekMBA: CoreWeave backlog $132.5B](https://fourweekmba.com/ai-coreweave-tops-its-q3-guide-backlog-jumps-27-to-132-5b/)
+- [Pulse 2.0: CoreWeave Q3 2026](https://pulse2.com/coreweave-record-q3-revenue-reaches-3-66-billion-as-backlog-grows-to-132-5-billion/)
+- [Let's Data Science: CoreWeave Q3 2026](https://letsdatascience.com/news/coreweave-beats-q3-revenue-estimates-raises-2026-guidance-ba-f4170a31)
+- [Benzinga: CoreWeave Q3 2025](https://benzinga.com/markets/earnings/25/11/48767436/coreweave-beats-q3-estimates-as-revenue-backlog-nearly-doubles)
+- [Tom's Hardware: OpenAI-Oracle $300B, 4.5 GW](https://www.tomshardware.com/tech-industry/openai-signs-contract-to-buy-usd300-billion-worth-of-oracle-computing-power-over-the-next-five-years-company-needs-4-5-gigawatts-of-power-enough-to-power-four-million-homes)
+- [SiliconANGLE: OpenAI and Oracle](https://siliconangle.com/2025/09/10/openai-oracle-strike-300b-cloud-computing-deal-power-ai/)
+
 ### GPU rents against a rented GB300's break-even (WP58; 2026-12-18)
 
 Result [E] / [I]: the fall in Blackwell rents fits the call and moves it
@@ -8074,6 +8260,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and three neocloud money cases on the chip inputs and the gap model (common random numbers; the script asserts the saved base). Inputs hand-kept (6 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
+| `supply/money/backlog_check.py`, `supply/money/inputs/backlog_inputs.json` | WP59: the five cloud sellers' contracted backlog (RPO) against the capacity our money builds for them under contract: AI backlog, GW sold on full contracts, bookings pace against the 2028 contracted build, and four money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (5 sellers, 6 observations). Output `supply/money/out/backlog_check.json` and `.md`; feeds no model |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |
 | `supply/ai_share/inputs/ai_share_inputs.json` | LBNL anchors (Figure 9 read by pixel), non-AI growth, k, JLL weights, lag parts, named reuse projects and pools, the v4.4 inputs, each with its source and label |

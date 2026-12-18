@@ -83,6 +83,7 @@ C = J("supply/credit/out/credit_balance.json")
 MC = J("supply/credit/out/market_check.json")
 GR = J("supply/credit/out/gpu_rent_check.json")      # GPU rents against a rented GB300's break-even (supply/credit/gpu_rent_check.py; WP58)
 GRI = J("supply/credit/inputs/gpu_rent_inputs.json")
+BK = J("supply/money/out/backlog_check.json")      # the five cloud sellers' backlog against our money (supply/money/backlog_check.py; WP59)
 MS = J("supply/dram/out/street_check.json")     # memory makers: the Street and the share price against our memory path (supply/dram/street_check.py; WORKPLAN row 46)     # market prices against our map (supply/credit/market_check.py; WORKPLAN row 45)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
@@ -1273,6 +1274,7 @@ def street_tokens():
     cx = RT["capex_2027"]["ours"]
     r20, be = GR["rent_levels"]["after_20pct"], GR["break_even_usd_per_gpu_hr_at_modes"]
     p10 = GR["money_cases"]["cases"]["neo_p10_path"]
+    bf, bc = BK["five_sellers"], BK["cases"]["cases"]
     return f"""<p>{lb('I')} <b>Scarce tokens are the best case against our money view; they matter most in 2028.</b></p>
 <ul class="pts">
 <li>At the latest 4{NDASH}6× a year, token demand outgrows the fleet in 2028 in {pcr(tk['p_short_base']['4x'], tk['p_short_base']['6x'])} of draws (break-even {hu(tk['breakeven_growth_x_a_year_p50'], 2)}× a year; at 4× on Epoch{RSQ}s trends, {pcr(*sorted(tk['p_short_at_4x_epoch_trends']))}) {lb('E')}. Scarce tokens hold token prices and lab revenue, which fund capex beats {lb('I')}.</li>
@@ -1280,6 +1282,7 @@ def street_tokens():
 <li>The 2028 call still leans to chips. In the reconciled view, chips are the limit in {pc(y8['p_chips_limit_money_caps_chips'])} of runs when money caps chips and in {pc(y8['p_chips_limit_money_ample'])} when it is ample. Power becomes the likelier limit only if the money-ample worlds pass {pc(y8['money_ample_weight_for_one_half'])} ({pc(ml['weights']['money_ample'])} now). In the base model, chips stay the limit even at the physical ceiling ({pce(y8['p_chips_limit_base_model_by_chip_path']['at_capacity'])} of runs) {lb('E')}.</li>
 <li>The test is the token counts that Google and Microsoft report each quarter. Growth of 5× a year or more into mid-2027, with the four capex guides above ${hu(cx[2])}B, moves weight to the money-ample worlds; 3× or less leaves money as the cap {lb('I')}.</li>
 <li>GPU rents give the first price test, and it is mixed. Blackwell rents fell about 10% in November and some multiyear rates 20% or more, while the H100 index and Google{RSQ}s API prices rose {lb('Fs')}. At ${hu(r20['usd_per_gpu_hr'], 2)} an hour a new GB300 still clears backstopped debt (${hu(be['backstopped_ddtl']['5'], 2)} break-even), but it misses a neocloud{RSQ}s own cost of capital in {pc(r20['p_miss_neocloud_funding'])} of draws. Even neocloud capex at its P10 adds only {hu(p10['2028_delta']['p_chips_bind_pts'], 1)} points to the 2028 chance that chips bind {lb('E')} (<a href="#gpurents">section 1</a>).</li>
+<li>Cloud backlogs give the order-book test, and they show no money shortfall. The five cloud sellers{RSQ} AI backlog pays for {hu(bf['gw_sold_p10_p50_p90'][1], 1)} GW on full contracts, {hu(bf['cover_of_2026_2027_build_p10_p50_p90'][1], 2)}{TIMES} what our money builds for them under contract in 2026{NDASH}2027. Bookings in the latest quarter ({hu(bf['gw_booked_per_yr_latest_q_pace_p10_p50_p90'][1], 1)} GW a year) about match their 2028 contracted build. Back at the 12-month pace, the 2028 chance that chips bind falls {hu(-bc['pace_12m_p50']['2028_delta']['p_chips_bind_pts'], 1)} points {lb('E')} (<a href="#backlog">section 1</a>).</li>
 </ul>"""
 
 
@@ -1325,6 +1328,43 @@ def gpu_rent_block():
 <li><b>The 2027 vintage is not at risk from the GB300 rent {lb('E')}.</b> Rubin makes {hu(GR['rubin_over_gb300_tokens_per_mw'], 1)}{TIMES} the tokens per MW of a GB300 (chain), so a 2027 cluster clears 10% money unless the price per token falls more than {pc(tp['max_token_price_fall_10pct'])} from today{RSQ}s GB300 rate at ${hu(rl['after_20pct']['usd_per_gpu_hr'], 2)}.</li>
 <li><b>Nvidia{RSQ}s floor covers the lender, not the owner {lb('E')}.</b> At ${hu(bf['usd_per_gpu_hr'], 2)} an hour the debt service cover is {hu(bf['debt_service_cover_5yr'], 2)}{TIMES} on a {pc(bf['loan_share'])} loan at {pc(rates['backstopped_ddtl'], 1)} over 5 years.</li>
 <li><b>Reading rule {lb('I')}.</b> Rents should keep easing in 2027 as idle chips get power. Multiyear GB300 rents below about ${hu(be['neocloud_p50']['5'], 2)} for two quarters keep money as the cap; rents back above ${hu(rl['gb300_6yr_fixed_before']['usd_per_gpu_hr'], 2)} in 2027 mean power is late or tokens are scarce.</li>
+</ul>"""
+
+
+# ---------------------------------------------------------------- cloud backlog (WP59, 18 December 2026) ----
+def backlog_block():
+    """The five cloud sellers' contracted backlog against the capacity our money builds for them (WP59)."""
+    S, F, cz = BK["sellers"], BK["five_sellers"], BK["cases"]["cases"]
+    day = {"2026-09-30": "30 Sep", "2026-11-30": "30 Nov"}
+    def bk(x):
+        return hu(x, 1 if float(x) % 1 else 0)
+    rows = [[n, f"{bk(s['backlog_b'])} ({day[s['as_of']]})", f"{sg(s['change_12m_b'], 0)} / {sg(s['change_q_b'], 0)}",
+             hu(s["ai_backlog_b_p10_p50_p90"][1]), hu(s["gw_sold_p10_p50_p90"][1], 1), hu(s["contracted_build_gw_p50"]["2028"], 1),
+             f"{hu(s['gw_booked_per_yr_12m_pace_p10_p50_p90'][1], 1)} / {hu(s['gw_booked_per_yr_latest_q_pace_p10_p50_p90'][1], 1)}",
+             hu(s["k_flow_2028_latest_q_pace_p50"], 2) + TIMES] for n, s in S.items()]
+    rows.append([("<b>Five sellers</b>", ""), f"<b>{hu(F['backlog_b'])}</b>", f"<b>{sg(F['change_12m_b'], 0)} / {sg(F['change_latest_q_b'], 0)}</b>",
+                 f"<b>{hu(F['ai_backlog_b_p10_p50_p90'][1])}</b>", f"<b>{hu(F['gw_sold_p10_p50_p90'][1], 1)}</b>",
+                 f"<b>{hu(F['contracted_build_gw_p10_p50_p90']['2028'][1], 1)}</b>",
+                 f"<b>{hu(F['gw_booked_per_yr_12m_pace_p10_p50_p90'][1], 1)} / {hu(F['gw_booked_per_yr_latest_q_pace_p10_p50_p90'][1], 1)}</b>",
+                 f"<b>{hu(F['k_flow_2028_latest_q_pace_p10_p50_p90'][1], 2)}{TIMES}</b>"])
+    t = table(["Seller", "Backlog, $B (as of 2026)", "Change, $B: 12 months / latest quarter", "AI part, $B", "GW sold on full contracts",
+               "Contracted build 2028, GW", "GW booked a year: 12-month pace / latest quarter", "Latest-quarter bookings over the 2028 build"],
+              rows, num=(1, 2, 3, 4, 5, 6, 7), colw=["13%", "12%", "13%", "9%", "11%", "11%", "16%", "15%"])
+    nv, cu = F["contract_value_5yr_b_per_gw_nvidia_custom_p50"]
+    nd = F["signpost_net_adds_needed_per_q_b_p10_p50_p90"]
+    ml = CHN["step8_tokens"]["money_link"]
+    ms = S["Microsoft"]
+    return f"""
+<h3 id="backlog">Contracted cloud backlog against our 2027{NDASH}2028 money (WP59, {AS_OF})</h3>
+<p class="note pre">Conviction: medium-low. The backlogs are reported {lb('Fs')} (<a href="https://www.zacks.com/stock/news/3018768/microsoft-q1-earnings-beat-estimates-as-cloud-accelerates">Zacks, Microsoft</a>; <a href="https://www.zacks.com/stock/news/3037305/does-alphabet-s-561b-cloud-backlog-give-the-stock-revenue-visibility">Zacks, Alphabet</a>; <a href="https://geekwire.com/2026/aws-growth-hits-39-its-fastest-in-nearly-five-years-as-amazon-misses-on-earnings/">GeekWire, AWS</a>; <a href="https://cryptobriefing.com/oracle-backlog-revenue-conversion-12-months/">Crypto Briefing, Oracle</a>; <a href="https://fourweekmba.com/ai-coreweave-tops-its-q3-guide-backlog-jumps-27-to-132-5b/">FourWeekMBA, CoreWeave</a>). The AI shares, the contracted share of each seller{RSQ}s build and the contract value per GW are ours {lb('E')}; each moves the GW figures by about 15{NDASH}25%. The test covers {pc(F['contracted_share_of_money_gw_p50']['2028'])} of the 2028 money GW. Source: <code>supply/money/out/backlog_check.json</code>.</p>
+<p><b>The cloud backlog supports our 2027{NDASH}2028 money for the five cloud sellers; it shows no shortfall.</b> Microsoft, Alphabet, Amazon, Oracle and CoreWeave held ${hu(F['backlog_b'])}B of contracted backlog at their latest quarter, about {pc(F['ai_share_p50'])} of it AI {lb('E')}. Our contract values come from our own cluster costs and a markup set on the Oracle{NDASH}OpenAI contract ($300B for about 4.5 GW over about five years {lb('Fs')}): ${hu(nv)}B per GW for 5 years of Nvidia capacity and ${hu(cu)}B for custom chips {lb('E')}.</p>
+{t}
+<ul>
+<li><b>2026{NDASH}2027 is sold {lb('E')}.</b> The AI backlog pays for {hu(F['gw_sold_p10_p50_p90'][1], 1)} GW ({hu(F['gw_sold_p10_p50_p90'][0], 1)}{NDASH}{hu(F['gw_sold_p10_p50_p90'][2], 1)}) on full contracts: {hu(F['cover_of_2026_2027_build_p10_p50_p90'][1], 2)}{TIMES} what our money builds for these sellers under contract in 2026{NDASH}2027. So {hu(F['sold_beyond_2026_2027_build_gw_p10_p50_p90'][1], 1)} GW is already sold into 2028, most of it at Oracle.</li>
+<li><b>2028 rests on new bookings {lb('E')}.</b> Net adds fell to ${hu(F['change_latest_q_b'])}B in the latest quarter from ${hu(F['change_per_q_avg_12m_b'])}B a quarter over the year. Bookings sold {hu(F['gw_booked_per_yr_12m_pace_p10_p50_p90'][1], 1)} GW a year over 12 months and {hu(F['gw_booked_per_yr_latest_q_pace_p10_p50_p90'][1], 1)} GW a year in the latest quarter, against a 2028 contracted build of {hu(F['contracted_build_gw_p10_p50_p90']['2028'][1], 1)} GW. At the latest pace the 2028 chance that chips bind moves {sg(cz['q3_pace_p50']['2028_delta']['p_chips_bind_pts'], 1)} points ({sg(cz['q3_pace_p10']['2028_delta']['p_chips_bind_pts'], 1)} at its P10); back at the 12-month pace, {sg(cz['pace_12m_p50']['2028_delta']['p_chips_bind_pts'], 1)} points, with {sg(cz['pace_12m_p50']['2028_delta']['chip_us_p50'], 1)} GW of US chips (base model). The risk this test shows is on the money-ample side.</li>
+<li><b>Microsoft is the weak seller.</b> Its commercial RPO was flat at ${hu(ms['backlog_b'])}B in the latest quarter, and all of its June-quarter growth came from customers outside frontier model companies {lb('Fs')}. It books about {hu(ms['gw_booked_per_yr_latest_q_pace_p10_p50_p90'][1], 1)} GW a year against a {hu(ms['contracted_build_gw_p50']['2028'], 1)} GW contracted 2028 build {lb('E')}.</li>
+<li><b>Reading rule {lb('I')}.</b> Net adds of about ${hu(nd[1])}B a quarter across the five (${hu(nd[0])}{NDASH}{hu(nd[2])}B) keep bookings level with the 2028 build. The latest quarter added ${hu(F['change_latest_q_b'])}B (Oracle {MINUS}$26B net, with $42B of new contracts). Two more quarters below ${hu(nd[0])}B support money short of the 2028 build (our base: money caps chips). Two quarters near ${hu(F['change_per_q_avg_12m_b'])}B support the money-ample side. 2028 changes to power only at a money-ample weight of {pc(ml['by_year']['2028']['money_ample_weight_for_one_half'])} ({pc(ml['weights']['money_ample'])} now).</li>
+<li><b>Limits {lb('E')}.</b> Counted as negative bookings, Oracle{RSQ}s contract removals cut the latest pace to {hu(F['gw_booked_per_yr_latest_q_pace_oracle_net_of_removals_p10_p50_p90'][1], 1)} GW a year. Microsoft{RSQ}s GW leave out about {hu(ms['resold_neocloud_gw_p50'], 1)} GW it rents from neoclouds, which those neoclouds build. A seller that books more than its build may sell more of the same capacity rather than build more, so the money-ample case is an upper bound.</li>
 </ul>"""
 
 
@@ -1487,6 +1527,7 @@ def sec_means():
 </div>
 {market_block()}
 {gpu_rent_block()}
+{backlog_block()}
 <h3>Rent by how long it lasts</h3>
 <p class="note pre">Rent = revenue × (operating margin now − normal margin), $B a year at P50 {lb('E')}. “Now” is the latest reported quarter × 4 (mostly Q3 2026). The normal margins are estimates from each company’s history; they are not checked against filings.</p>
 {dur}
