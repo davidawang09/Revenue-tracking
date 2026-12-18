@@ -5,7 +5,8 @@ Reads the hand-kept list of named instruments (supply/credit/inputs/debt_by_site
 sites/out/site_ledger.json), the on-time base rates (sites/inputs/arrival_base_rates.json) and the credit model's idle-chip cost
 (supply/credit/out/credit_balance.json). For each instrument it gives the dollars by the year its site's power steps (on by the end of
 2026, 2027, 2028) and by the evidence grade of that power (the rules of sites/site_ledger.py), then the part that is late at the low,
-mid and high base rates. Writes supply/credit/out/debt_by_site.json.
+mid and high base rates, and at the back-test rates of named 2025-2026 projects (sites/out/ontime_backtest.json, case "backtest";
+WORKPLAN row 39). Writes supply/credit/out/debt_by_site.json.
 
 Run from the project folder: python3 -I supply/credit/debt_by_site.py
 """
@@ -42,6 +43,8 @@ YEARS = (2027, 2028)
 CASES = ("low", "mid", "high")
 KEYS = ("1", "2g", "2o", "3", "4")                                        # grade 2 splits into grid (2g) and on-site (2o): their rates differ
 RT = RB["rates"]
+BT = load("sites/out/ontime_backtest.json")["case_rates"]                # back-test rates of named 2025-2026 projects (WORKPLAN row 39)
+CASES = CASES + ("backtest",)
 PCLS = {2027: {r["project"]: r["permit_class"] for r in LJ["evidence_2027"]["onsite_rows"]},
         2028: {r["project"]: r["permit_class_2028"] for r in LJ["evidence_2028"]["onsite_rows"]}}
 KIND = {y: {k: v["kind"] for k, v in LJ["evidence_%d" % y]["grid_by_region"].items()} for y in YEARS}
@@ -53,6 +56,9 @@ for y in YEARS:
 
 def rate(key, y, case):
     """On-time rate of a grade, as sites/arrival_rates.py applies it (the low case cuts the 2028 rates of grades 3 and 4)."""
+    if case == "backtest":
+        lead = BT["lead_2028_g3_g4"] if y == 2028 else 1.0
+        return {"1": BT["g1_2028"] if y == 2028 else BT["g1"], "2g": BT["g2_grid"], "2o": BT["g2_onsite"], "3": BT["g3"] * lead, "4": BT["g4"] * lead}[key]
     lead = RT["lead_2028_g3_g4"][case] if y == 2028 else 1.0
     return {"1": RT["g1"][case], "2g": RT["g2_grid"][case], "2o": RT["g2_onsite"][case],
             "3": RT["g3"][case] * lead, "4": RT["g4"][case] * lead}[key]
@@ -218,15 +224,17 @@ def r2(d):
     return {str(y): {c: round(v, 2) for c, v in d[y].items()} for y in d}
 
 
-carry_in = RT["carry_in"]
+carry_in = dict(RT["carry_in"], backtest=BT["carry_in"])
 inst_out = []; groups = {"all": empty(), "site": empty(), "chips": empty()}; holders = {}; regions = {}
 carry = {y: 0.0 for y in YEARS}; carry_g = {"site": {y: 0.0 for y in YEARS}, "chips": {y: 0.0 for y in YEARS}}
+carry_bt = {y: 0.0 for y in YEARS}
 for i in D["instruments"]:
     b, reg = inst_eval(i)
     lt = late_of(b); cp, cb = coupon(i)
     end28 = {c: lt[2027][c] * (1.0 - carry_in[c]) + lt[2028][c] for c in CASES}
     for y in YEARS:
         carry[y] += lt[y]["mid"] * cp / 100.0; carry_g[i["collateral"]][y] += lt[y]["mid"] * cp / 100.0
+        carry_bt[y] += lt[y]["backtest"] * cp / 100.0
     add(groups["all"], b); add(groups[i["collateral"]], b)
     holders.setdefault(i["holder"], empty()); add(holders[i["holder"]], b)
     for k, v in reg.items():
@@ -270,7 +278,7 @@ OUTD = dict(
            "A grade applies to the year in which the site's power steps: 'on by end-2026' is power that the site ledger has switched on by "
            "the end of 2026. Late = the share of a grade's power that is not switched on in its year (1 - on-time rate). The grades and "
            "rates are estimates [E]; the instruments are facts [F] or secondary facts [F2], as labelled in the input."),
-    inputs=[IN, "sites/out/site_ledger.tsv", "sites/out/site_ledger.json", "sites/inputs/arrival_base_rates.json", "supply/credit/out/credit_balance.json",
+    inputs=[IN, "sites/out/site_ledger.tsv", "sites/out/site_ledger.json", "sites/inputs/arrival_base_rates.json", "sites/out/ontime_backtest.json", "supply/credit/out/credit_balance.json",
             "supply/credit/inputs/credit_inputs.json"],
     rates={str(y): {c: {k: round(rate(k, y, c), 4) for k in KEYS} for c in CASES} for y in YEARS},
     carry_in=carry_in, miso_model_cap={str(y): round(v, 3) for y, v in MISO_CAP.items()},
@@ -286,6 +294,8 @@ OUTD = dict(
                                      site={str(y): round(v, 2) for y, v in carry_g["site"].items()},
                                      chips={str(y): round(v, 2) for y, v in carry_g["chips"].items()},
                                      basis="One year of interest on the debt whose power is late in its year, at the instrument's coupon (mid rates) [E]."),
+    interest_on_late_debt_backtest_b=dict(total={str(y): round(v, 2) for y, v in carry_bt.items()},
+                                          basis="As interest_on_late_debt_mid_b, at the back-test rates of sites/out/ontime_backtest.json [E]."),
     gpu_collateral=dict(late_gpu_debt_b=r2(chip_late), dep_rate=dep,
                         value_lost_one_year_floor_b={str(y): [round(chip_late[y]["mid"] * d, 2) for d in dep] for y in YEARS},
                         basis=("Chips that wait for power lose value at the credit model's depreciation rate (low, mid, high) and earn no rent. The floor "
@@ -320,6 +330,7 @@ print("regions", OUTD["totals"]["by_region_b"])
 for x in OUTD["top_late_mid"]:
     print("top", x)
 print("interest", OUTD["interest_on_late_debt_mid_b"]["total"], OUTD["interest_on_late_debt_mid_b"]["site"], OUTD["interest_on_late_debt_mid_b"]["chips"])
+print("interest at the back-test rates", OUTD["interest_on_late_debt_backtest_b"]["total"])
 print("gpu", OUTD["gpu_collateral"]["late_gpu_debt_b"], OUTD["gpu_collateral"]["value_lost_one_year_floor_b"])
 print("compare", OUTD["compare_idle_chip_cost"])
 print("fluidstack", OUTD["cross_checks"]["fluidstack_sites_named_debt_b"], "| MISO cap", OUTD["miso_model_cap"])

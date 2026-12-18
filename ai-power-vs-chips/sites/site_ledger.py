@@ -746,7 +746,8 @@ if arr_ok:
     BRN = {"base": "The model as it is", "mid": "Mid rates; 70% of the 2027 slip arrives in 2028",
            "low": "Low rates; 50% of the 2027 slip arrives in 2028; grades 3 and 4 in 2028 × 50/60",
            "high": "High rates; 90% of the 2027 slip arrives in 2028", "mid_no_carry_in": "Mid rates; none of the 2027 slip arrives in 2028",
-           "mid_grid_g3_kept": "Mid rates; the grid part of grade 3 kept as in the model", "mid_slip_to_2029": "Mid rates; 70% of the 2028 slip also arrives in 2029"}
+           "mid_grid_g3_kept": "Mid rates; the grid part of grade 3 kept as in the model", "mid_slip_to_2029": "Mid rates; 70% of the 2028 slip also arrives in 2029",
+           "backtest": "Back-test rates: what named 2025–2026 projects kept (WORKPLAN row 39)"}
     t_br_cases = table(["Case", "Power switched on in 2027, GW", "In 2028, GW", "Chance that chips are the limit in 2027: our chips; reconciled chip mix",
                         "In 2028: our chips; reconciled chip mix; chips at capacity", "Chance that power waits for chips at the end of 2028 (reconciled chip mix)",
                         "Chips that wait for power at the end of 2027, GW (median)", "At the end of 2028, GW (median)"],
@@ -790,6 +791,23 @@ if arr_ok:
     gs_txt = (f"Goldman Sachs already cuts project schedules by its on-time rates, and its US path gives {hu(gs27, 0)} GW in 2027, about the same as our model, "
               f"and {hu(gs28, 0)} GW in 2028, above our {hu(tot8)} GW. Thus a part of grades 3 and 4 is already an estimate of what arrives, not a schedule. ") if (gs27 and gs28) else ""
     MX = ARR["reconciled_power_mix"]
+    BTP = f"{out_dir}/ontime_backtest.json"
+    if "backtest" in ARC and os.path.exists(BTP):         # WORKPLAN row 39: sites/ontime_backtest.py
+        BTO = J(BTP); BTB = ARC["backtest"]; bg = BTO["by_grade"]; bb = BTO["grade1_by_builder"]; cr = BTO["case_rates"]
+        chk = [v["power_gw"]["2027"] for k, v in BTO["variants"].items() if k not in ("central", "raw")]
+        hd = bb["hyperscaler"]["on_time"] + bb["developer"]["on_time"]; hn = bb["hyperscaler"]["n"] + bb["developer"]["n"]
+        bt_txt = (f"<p><b>Back-test with named projects [E].</b> We scored {BTO['n_phases']} named US AI-campus phases that had a first-power date in 2026 "
+                  f"(and some in 2025), by the grade that each phase had at the end of the year before (sites/ontime_backtest.py). Grade 1 switched on "
+                  f"{p0(bg['1']['share_on_time'])} of its phases in the year ({p0(bg['1']['mw_share_on_time'])} of the MW): the phases of hyperscalers and "
+                  f"established developers {hu(hd)} of {hn}, the miner and neocloud phases {p0(bb['miner_neocloud']['share_on_time'])}. Grade 2 on-site switched on "
+                  f"{hu(bg['2o']['on_time'], 0)} of {bg['2o']['n']}, and grade 3 {hu(bg['3']['on_time'], 0)} of {bg['3']['n']}. With a prior at the mid rates "
+                  f"(the weight of {BTO['prior_strength']} phases), the rates are {hu(cr['g1'], 2)} for grade 1 (weighted by the builders of the 2027 grade 1), "
+                  f"{hu(cr['g2_onsite'], 2)} for grade 2 on-site, {hu(cr['g3'], 2)} for grade 3 and {hu(cr['g4'], 2)} for grade 4 (from grade 3). At these rates, "
+                  f"2027 gets {hue(pw(BTB, 2027))} GW ({hue(min(chk))} to {hue(max(chk))} GW in the checks) and 2028 gets {hue(pw(BTB, 2028))} GW, and the chance "
+                  f"that chips are the limit in 2027 is {p0(py(BTB, 2027))} with the reconciled chip mix. Thus the mid rates are a little high for 2027: "
+                  f"the back-test is between the low and the mid case.</p>")
+    else:
+        bt_txt = ""
     sec8_br = f"""<h3>7e. On-time base rates: if each grade arrives at the rate that past projects kept</h3>
 <p>The grades show how much of the number has a document. They do not show how much of it arrives on time. Outside trackers measured how many US data-center projects kept their dates in 2025 and 2026. This test gives each grade an on-time rate, moves the part that slips to the next year, and runs the gap model again on its own draws (sites/arrival_rates.py). Only our power path changes. The chips are our model, or the reconciled mix of chip worlds ({cw_txt}).</p>
 <p><b>The evidence on delays.</b></p>{br_facts}
@@ -800,7 +818,7 @@ if arr_ok:
 <p><b>What the test shows [I].</b> At the base rates, power becomes the more likely limit in 2027. At the mid rates, 2027 gets {hu(pw(BM, 2027))} GW ({hu(pw(BL, 2027))} to {hu(pw(BH, 2027))} GW), below the break-even of {hu(breakeven)} GW. The chance that chips are the limit in 2027 falls from {p0(py(B0r, 2027))} to {p0(py(BM, 2027))} with the reconciled chip mix ({p0(py(BL, 2027))} to {p0(py(BH, 2027))} from the low to the high rates). In 2028, chips stay the more likely limit for the year. 2028 gets {hu(pw(BM, 2028))} GW ({hu(pw(BL, 2028))} to {hu(pw(BH, 2028))} GW), above the break-even of {hu(BS['power_switched_on_gw'])} to {hu(BP_['power_switched_on_gw'])} GW, and the chance is {p0(py(BM, 2028))} ({p0(py(BL, 2028))} to {p0(py(BH, 2028))}; the model as it is: {p0(py(B0r, 2028))}). But the 2028 call now rests on the 2027 slip: if none of it arrives in 2028, 2028 gets {hu(pw(BNC, 2028))} GW and the chance is {p0(py(BNC, 2028))}.</p>
 <p><b>The stocks move more than the yearly flow [I].</b> At the end of 2027, {hu(BM['2027']['idle_chips_end'][1])} GW of chips wait for power at the median (the model as it is: {hu(B0r['2027']['idle_chips_end'][1])} GW). At the end of 2028, {hu(BM['2028']['idle_chips_end'][1])} GW still wait. The chance that power waits for chips at the end of 2028 falls from {p0(pk(B0r, 2028))} to {p0(pk(BM, 2028))}, and the median idle power at the end of 2028 falls from {hu(B0r['2028']['idle_power_end'][1])} GW to {"zero" if BM['2028']['idle_power_end'][1] < 0.05 else hu(BM['2028']['idle_power_end'][1]) + " GW"}. Thus at the base rates, the credit risk moves from idle power at landlords and utilities in 2028 to idle chips at GPU lenders and neoclouds in 2027 and 2028.</p>
 <p><b>Why the weights of the reconciliation stay [I].</b> The base rates can count a delay two times. {gs_txt}If the grid part of grade 3 is kept as in the model, 2027 gets {hu(pw(BGK, 2027))} GW and the chance is {p0(py(BGK, 2027))}. The base-rate mid for 2028 ({hu(pw(BM, 2028))} GW) is at the centre of the reconciled mix of power views (mean {hu(MX['2028']['weighted_mean_gw'], 2)} GW, median {hu(MX['2028']['weighted_median_gw'])} GW). Thus the base rates pull down, Goldman's US note pulls up, and the weights stay. Use the base rates as the downside view for 2027. For 2028, watch the part of the 2027 slip that arrives in 2028.</p>
-{jup_txt}"""
+{bt_txt}{jup_txt}"""
 else:
     box_br27 = box_br8 = read8_br = ""
     sec8_br = "<h3>7e. On-time base rates</h3><p>This test needs a run of sites/arrival_rates.py.</p>"

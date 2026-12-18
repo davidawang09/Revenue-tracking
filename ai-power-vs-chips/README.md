@@ -3149,6 +3149,101 @@ line in "What it means" and a row of the decision page), `report/`,
 `catalog/registry.json` (new asset `credit_debt_by_site`; `ws17_credit` now
 lists its own three files).
 
+### Back-test of the on-time base rates with named projects (WORKPLAN row 39; 2026-12-18)
+
+Question: do the on-time base rates of row 36 hold for named projects? Of
+the named US AI-campus phases that had a first-power date in 2026 (and some
+in 2025) at the end of the year before, how much switched on in that year,
+by the evidence grade that each phase had then?
+
+Answer [E]: the rates hold for grade 1 when the builders are weighted as in
+the ledger, and they are too high for grades 2 on-site and 3. Grade 1 kept
+70% of its 20 phases (80% of the MW). Hyperscalers and established
+developers kept 5.5 of 6 phases; miners and neoclouds kept 66%. Grades 2
+on-site and 3 kept 1 of 7 phases, and none of the 6 that were due in 2026;
+four of the 7 are first projects of new companies. With a prior at the
+row-36 mid rates (the weight of 6 phases) and grade 1 weighted by the
+builders of the ledger, 2027 gets 19.65 GW (mid 21.1 GW) and 2028 gets
+33.1 GW (mid 33.9 GW). We keep the mid rates and add the back-test as a
+case, `backtest`, beside them. The mid for grades 2 on-site and 3 moves if
+the re-score of January 2027 keeps the back-test below it.
+
+| Grade at the anchor | Phases | On time (count) | 90% interval | On time (MW) | Mid rate | Back-test rate |
+|---|---|---|---|---|---|---|
+| 1 | 20 | 70% | 52-84% | 80% | 0.90 | 0.86 in 2027, 0.91 in 2028 |
+| 2 on-site | 3 | 0% | 0-44% | 0% | 0.70 | 0.47 |
+| 3 | 4 | 25% | 5-65% | 10% | 0.50 | 0.40 |
+| 4 | none | - | - | - | 0.35 | 0.28 (grade 3 x 0.7) |
+| 2 on the grid | none | - | - | - | 1.00 | 1.00 (not tested) |
+
+Carry-in (the part of the late power that arrives within 12 months): 0.70
+at the mid; 0.70 in the back-test (by grade, after the prior: grade 1 0.77,
+grade 2 on-site 0.63, grades 3 and 4 0.69, weighted by the 2027 slip).
+
+| Case `backtest` against the mid (reconciled chip mix) | Mid rates | Back-test rates |
+|---|---|---|
+| Power switched on in 2027 / 2028, GW | 21.13 / 33.94 | 19.65 / 33.12 |
+| Chips are the limit in 2027 / 2028 | 15% / 70% | 8% / 68% |
+| Idle chips at the end of 2027, GW (median) | 12.0 | 13.9 |
+| Idle-chip cost in 2027 / 2028, $B (mean) | 61.45 / 76.85 | 67.76 / 88.26 |
+| Named AI debt late in 2027 / 2028, $B | 9.4 / 13.0 | 12.0 / 13.7 |
+| A year of interest on the late debt in 2027, $B | 0.65 | 0.82 |
+
+Variants, 2027 / 2028 GW [E]: grade 1 not weighted by builder 18.79 /
+32.7; prior with the weight of 3 phases 19.07 / 32.74, of 12 phases 20.17 /
+33.45; no prior (raw shares) 17.59 / 31.81; without Joule (its date at the
+anchor is not certain) 20.14 / 33.63; the grid part of grade 3 at the mid
+20.2 / 33.13; the three open phases all late 19.54 / 33.23, all on time
+19.79 / 32.99.
+
+Method: a phase is in the test if, at the end of the year before its due
+year (the anchor), an owner, developer, tenant or tracker gave it first
+power in the due year. It gets the grade that the rules of the site ledger
+give it at the anchor. We score the share of each phase that is switched on
+by 31 December of the due year, the share switched on (or still dated and
+being built) within the next 12 months, and the rest. A phase that is not
+finished at 18 December, but that its owner still dates to the fourth
+quarter, gets a split [E]. Intervals are Jeffreys intervals. The posterior
+is (mid x n0 + on-time phases) / (n0 + phases). Grade 1 is the posterior of
+each builder weighted by that builder's share of the ledger's grade-1 MW in
+2027 and 2028 (hyperscalers 35% and 64%, developers 39% and 35%, miners and
+neoclouds 22% and 1%, new entrants 4% and 0%). Power uses the formula of
+`sites/arrival_rates.py`. 13 projects are left out, each with its reason in
+the input (no dated promise for the site, a date moved before the anchor, a
+hookup and not a data-center phase, and so on).
+
+Limits: 27 phases is a small sample. The grade-2 on-site sample (Frontier,
+Poolside, Jupiter) is not like the ledger's 2027 grade 2 on-site (mostly
+Williams's plants for Meta). The grade-3 sample is on-site plants of new
+companies, while 67% of the ledger's 2027 grade 3 is grid load (the variant
+with the grid part at the mid gives 20.2 GW). Three phases are open at
+2026-12-18 (TeraWulf CB-4, Cipher Barber Lake, IREN Horizons 2-4). Joule's
+date at the anchor is not certain. Outcomes come from company releases and
+press, mostly through search results [F, secondary]. The ledger still holds
+300 MW at Lordstown for 2027; the pilot there did not switch on, and taking
+it out would cut 0.17-0.19 GW at the mid rates (WORKPLAN row 39 (b)).
+
+How to run: `python3 -I sites/ontime_backtest.py` (under a second), after
+`sites/site_ledger.py`; then `sites/arrival_rates.py` (about 56 seconds),
+`sites/site_ledger.py` again, `supply/credit/build_credit.py` (about 69
+seconds) and `supply/credit/debt_by_site.py`; then the report and the
+catalog. The script checks its Beta functions, the builder sums against the
+ledger, every source id in the input (each URL once) and that the row-36 mid
+rates give the stored mid power.
+
+Files: `sites/inputs/ontime_backtest.json` (new, hand-kept: edit the text,
+do not re-dump), `sites/ontime_backtest.py` (new),
+`sites/out/ontime_backtest.json` (new), `sites/arrival_rates.py` (the case
+`backtest`, with its own grade-1 rate for 2028),
+`sites/inputs/arrival_base_rates.json` (the case), `sites/site_ledger.py`
+(a paragraph in section 7e), `supply/credit/debt_by_site.py` (the case, and
+`interest_on_late_debt_backtest_b`), `supply/credit/out/credit_balance.json`
+and `supply/credit/out/debt_by_site.json` (the case),
+`docgen/gen_summary_report.py` (sentences in the call, "What it means", the
+decision page, the test against outside reports and the site check),
+`report/`, `catalog/registry.json` (new asset `sites_ontime_backtest`; model
+map "v4.11 + back-test").
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -3873,7 +3968,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 
 | Path | What it is |
 |---|---|
-| `catalog/registry.json` | Hand-kept registry: 34 data assets (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11, the inputs still top-down, and the sources we cannot read in full |
+| `catalog/registry.json` | Hand-kept registry: 37 data assets (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
 | `catalog/build_catalog.py` | Checks every listed path, counts records, joins the README file descriptions and the access check, and builds the bottleneck ledger from the binding map and gap model v4.11 |
 | `catalog/check_access.sh`, `catalog/access_urls.tsv` | Health check of the data pulls: one plain ranged GET per source file that the fetch scripts use |
 | `catalog/audit_inputs_2027_2028.json` | Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not |
@@ -3903,8 +3998,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits), and for 2028 it gives the Texas share and the Texas-freeze cases. Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
 | `sites/texas_freeze.py` | Texas-freeze cases for 2028: runs the cases that `sites/site_ledger.py` writes (`evidence_2028.texas.freeze_cases`) on the gap model's draws, with the chance that chips are the limit in the base case, the inside view and the reconciled view. Runs the part of `model/gap_model_v4.py` before the scenario loop and writes none of the model's outputs. Writes `sites/out/texas_freeze_2028.json`. Order: the ledger, this script, the ledger again |
 | `sites/gap_head.py` | Shared loader: runs the part of `model/gap_model_v4.py` before the scenario loop and returns `simulate`, `summarize`, `variant`, the base, the 5 power worlds, the 4 chip worlds and the two sets of weights; writes none of the model's outputs |
-| `sites/arrival_rates.py` | On-time base rates (WORKPLAN row 36): cuts each evidence grade of the 2027 and 2028 power numbers by the rate that 2025-2026 projects kept, moves a part of the 2027 slip into 2028, and runs seven cases on the gap model's draws (about 45 seconds); its base case must give the stored chances; writes `sites/out/arrival_base_rates.json` (power by year, the chance that chips are the limit by chip world and on the reconciled mix, idle chips and idle power at each year end); since row 37 also `gap_rows`, the gap model's rows for 2026-2030 in each chip path, for the credit model |
-| `sites/inputs/arrival_base_rates.json` | Hand-kept (2026-12-18): on-time rates by grade (low, mid, high, with basis and label), the seven cases and seven evidence items (Goldman Sachs's US note, SemiAnalysis, Currence, Sightline, Cleanview, Global Energy Monitor, NERC) |
+| `sites/arrival_rates.py` | On-time base rates (WORKPLAN row 36): cuts each evidence grade of the 2027 and 2028 power numbers by the rate that 2025-2026 projects kept, moves a part of the 2027 slip into 2028, and runs eight cases on the gap model's draws (about 56 seconds; the eighth, `backtest`, takes its rates from `sites/out/ontime_backtest.json`); its base case must give the stored chances; writes `sites/out/arrival_base_rates.json` (power by year, the chance that chips are the limit by chip world and on the reconciled mix, idle chips and idle power at each year end); since row 37 also `gap_rows`, the gap model's rows for 2026-2030 in each chip path, for the credit model |
+| `sites/inputs/arrival_base_rates.json` | Hand-kept (2026-12-18): on-time rates by grade (low, mid, high, with basis and label), the eight cases (with `backtest`, row 39) and seven evidence items (Goldman Sachs's US note, SemiAnalysis, Currence, Sightline, Cleanview, Global Energy Monitor, NERC) |
+| `sites/ontime_backtest.py` | WORKPLAN row 39 (2026-12-18): back-test of the on-time base rates with 27 phases of named 2025-2026 projects; shares on time by grade (count and MW, Jeffreys intervals), posteriors with a prior at the row-36 mid, grade 1 weighted by the builders of the ledger, carry-in, power by year and eight variants; writes `sites/out/ontime_backtest.json`, whose `case_rates` are the rates of the case `backtest` in `sites/arrival_rates.py` and `supply/credit/debt_by_site.py`. Order: the ledger, this script, `sites/arrival_rates.py` |
+| `sites/inputs/ontime_backtest.json` | Hand-kept (edit the text, do not re-dump; 2026-12-18): 27 phases (due year, anchor, grade at the anchor and why, builder, power, promise, MW, outcome split and status, sources, label), 13 projects left out with the reason, and 57 sources |
 | `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application) |
 | `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region; Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC, and ERCOT's verified Batch Zero base load for the 2028 study year as the 2028 date for ERCOT), checks against independent trackers, and state rules |
 | `sites/inputs/extra_sites.json` | Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted |
@@ -3997,9 +4094,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/credit/build_credit.py` | Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices; (2026-12-18) order deferral from 2028 and `views`: the same steps on the reconciled weights, the outside view, equal weights and the four worlds of `recon/`; (row 37) `views.base_rates`: the same steps on the base-rate cases of `sites/arrival_rates.py` |
 | `supply/credit/inputs/credit_inputs.json` | Holder and tenant shares, costs of funds, rent, owner, utility-minimum and on-site charges, cancellation shares and costs, exposures, market prices and the obligor map, each with its source and label |
 | `supply/credit/out/credit_balance.json` | Output of the credit script (with `views` by weight set and world from 2026-12-18); it does not feed the gap model |
-| `supply/credit/debt_by_site.py` | WORKPLAN row 38 (2026-12-18): named AI debt by site and power evidence; maps 22 instruments ($165B, 2025-2026) to the site ledger's grades by year and applies the row 37 base rates; it does not feed the gap model |
+| `supply/credit/debt_by_site.py` | WORKPLAN row 38 (2026-12-18): named AI debt by site and power evidence; maps 22 instruments ($165B, 2025-2026) to the site ledger's grades by year and applies the row 37 base rates and the row 39 back-test rates; it does not feed the gap model |
 | `supply/credit/inputs/debt_by_site.json` | Hand-kept (edit the text, do not re-dump): 18 sites (ledger rows, overrides), 22 instruments (size, holder, coupon or SOFR spread, site), cross-checks and 32 sources |
-| `supply/credit/out/debt_by_site.json` | Output of the debt-by-site script: buckets by year and grade, late debt at low / mid / high rates, holders, regions, top exposures and checks |
+| `supply/credit/out/debt_by_site.json` | Output of the debt-by-site script: buckets by year and grade, late debt at low / mid / high rates and at the back-test rates (with a year of interest), holders, regions, top exposures and checks |
 | `supply/chains/build_chains.py` | Workstream 18 (Monte Carlo): lab chains site by site; 20 campuses with dated phases and slips, chips per chain from WS4c money x WS12 US weight x funder shares, the fill order (host, second fillers, bring-your-own-chips, re-letting), where idle power lands, eleven cases and the site-ledger split for WS17; (2026-12-18) `views`: the same decomposition on other weight sets and the four worlds |
 | `supply/chains/inputs/chains_inputs.json` | Campuses (phases, slips, cancel and option odds, chain shares, hosts, carriers), funder shares, fill and re-let rates, the slip copula and sensitivities, each with its source and label |
 | `supply/chains/out/chains_balance.json` | Output of the lab-chain script; `for_credit_model.site_ledger_shares_2028` feeds the WS17 `site_ledger` case (copied into the credit inputs); it does not feed the gap model |
@@ -4021,8 +4118,12 @@ python3 -I sites/site_detail.py sites/out/epoch_us_sites.tsv data/epoch sites/si
 # so run it after those models. It also lists the tracker dates that changed after sites/out/epoch_us_sites.tsv was made.
 # It reads the three hand-kept evidence files in sites/inputs/ and grades the 2027 number by evidence.
 python3 -I sites/site_ledger.py data/epoch
-# Texas-freeze cases for 2028 (about two minutes) and on-time base rates by evidence grade (about 45 seconds). Each one
-# runs the gap model's draws on what the ledger wrote and writes its own file in sites/out/ (texas_freeze_2028.json,
+# Back-test of the on-time base rates with named 2025-2026 projects (row 39; under a second). It reads what the ledger
+# wrote and the hand-kept sites/inputs/ontime_backtest.json, and writes sites/out/ontime_backtest.json, whose case_rates
+# are the rates of the case backtest in the next script, so run it first
+python3 -I sites/ontime_backtest.py
+# Texas-freeze cases for 2028 (about two minutes) and on-time base rates by evidence grade (eight cases, about 56 seconds).
+# Each one runs the gap model's draws on what the ledger wrote and writes its own file in sites/out/ (texas_freeze_2028.json,
 # arrival_base_rates.json). Then run the ledger again: it shows their results (sections 7d and 7e) only when those files
 # match its own cases and grades
 python3 -I sites/texas_freeze.py
@@ -4098,8 +4199,8 @@ python3 -I model/gap_model_v4.py
 # recon/inputs/outside_reports.json (or a 6th argument) and the recon_grid cells of the gap results. Its base_rates block
 # (row 37) reads sites/out/arrival_base_rates.json (or a 7th argument): run sites/arrival_rates.py before it
 python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json
-# Named AI debt by site (row 38): reads the site ledger, the base rates and the credit outputs; run it after
-# sites/site_ledger.py, sites/arrival_rates.py and the credit script
+# Named AI debt by site (row 38): reads the site ledger, the base rates, the back-test (row 39) and the credit outputs;
+# run it after sites/site_ledger.py, sites/ontime_backtest.py, sites/arrival_rates.py and the credit script
 python3 -I supply/credit/debt_by_site.py
 # Lab chains, site by site (workstream 18): reads the WS4c money model, the WS12 US-share inputs, the v4.11 gap results
 # and the WS17 inputs; copy its for_credit_model shares into the credit inputs (idle_power.site_ledger) and re-run

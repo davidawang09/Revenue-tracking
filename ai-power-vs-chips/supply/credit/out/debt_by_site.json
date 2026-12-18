@@ -5,6 +5,7 @@
   "sites/out/site_ledger.tsv",
   "sites/out/site_ledger.json",
   "sites/inputs/arrival_base_rates.json",
+  "sites/out/ontime_backtest.json",
   "supply/credit/out/credit_balance.json",
   "supply/credit/inputs/credit_inputs.json"
  ],
@@ -30,6 +31,13 @@
     "2o": 0.8,
     "3": 0.65,
     "4": 0.5
+   },
+   "backtest": {
+    "1": 0.8629,
+    "2g": 1.0,
+    "2o": 0.4667,
+    "3": 0.4,
+    "4": 0.28
    }
   },
   "2028": {
@@ -53,6 +61,13 @@
     "2o": 0.8,
     "3": 0.65,
     "4": 0.5
+   },
+   "backtest": {
+    "1": 0.9109,
+    "2g": 1.0,
+    "2o": 0.4667,
+    "3": 0.4,
+    "4": 0.28
    }
   }
  },
@@ -61,7 +76,8 @@
   "mid": 0.7,
   "high": 0.9,
   "label": "I",
-  "basis": "Share of the 2027 slip that is switched on in 2028. Currence: more than a quarter of 2025's expected capacity missed its date, and most slips are months, not years. SemiAnalysis: the projects that die are announcements that never ordered equipment. The rest of the slip goes past 2028 or is cancelled."
+  "basis": "Share of the 2027 slip that is switched on in 2028. Currence: more than a quarter of 2025's expected capacity missed its date, and most slips are months, not years. SemiAnalysis: the projects that die are announcements that never ordered equipment. The rest of the slip goes past 2028 or is cancelled.",
+  "backtest": 0.6963
  },
  "miso_model_cap": {
   "2027": 0.821,
@@ -670,18 +686,21 @@
     "2027": {
      "low": 1.39,
      "mid": 0.7,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.96
     },
     "2028": {
      "low": 3.25,
      "mid": 1.63,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 1.45
     }
    },
    "late_at_end_2028_b": {
     "low": 3.95,
     "mid": 1.84,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 1.74
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.043,
@@ -728,18 +747,21 @@
     "2027": {
      "low": 1.47,
      "mid": 0.74,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 1.01
     },
     "2028": {
      "low": 1.47,
      "mid": 0.74,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.66
     }
    },
    "late_at_end_2028_b": {
     "low": 2.21,
     "mid": 0.96,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.96
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.045,
@@ -786,18 +808,21 @@
     "2027": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.0,
     "mid": 0.0,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.0
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.0,
@@ -844,18 +869,21 @@
     "2027": {
      "low": 0.71,
      "mid": 0.35,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.49
     },
     "2028": {
      "low": 2.09,
      "mid": 1.05,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.93
     }
    },
    "late_at_end_2028_b": {
     "low": 2.45,
     "mid": 1.15,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 1.08
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.022,
@@ -902,18 +930,21 @@
     "2027": {
      "low": 2.87,
      "mid": 2.2,
-     "high": 1.54
+     "high": 1.54,
+     "backtest": 2.64
     },
     "2028": {
      "low": 9.63,
      "mid": 6.8,
-     "high": 4.76
+     "high": 4.76,
+     "backtest": 8.16
     }
    },
    "late_at_end_2028_b": {
     "low": 11.06,
     "mid": 7.46,
-    "high": 4.91
+    "high": 4.91,
+    "backtest": 8.96
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.136,
@@ -960,18 +991,21 @@
     "2027": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     },
     "2028": {
      "low": 5.46,
      "mid": 2.73,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 2.43
     }
    },
    "late_at_end_2028_b": {
     "low": 5.46,
     "mid": 2.73,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 2.43
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.0,
@@ -1018,18 +1052,21 @@
     "2027": {
      "low": 2.35,
      "mid": 1.67,
-     "high": 0.98
+     "high": 0.98,
+     "backtest": 2.05
     },
     "2028": {
      "low": 0.09,
      "mid": 0.04,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.04
     }
    },
    "late_at_end_2028_b": {
     "low": 1.26,
     "mid": 0.54,
-    "high": 0.1
+    "high": 0.1,
+    "backtest": 0.66
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.125,
@@ -1076,18 +1113,21 @@
     "2027": {
      "low": 0.65,
      "mid": 0.32,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.45
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.32,
     "mid": 0.1,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.14
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.025,
@@ -1134,18 +1174,21 @@
     "2027": {
      "low": 0.28,
      "mid": 0.14,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.19
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.14,
     "mid": 0.04,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.06
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.011,
@@ -1192,18 +1235,21 @@
     "2027": {
      "low": 0.06,
      "mid": 0.03,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.04
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.03,
     "mid": 0.01,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.01
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.002,
@@ -1250,18 +1296,21 @@
     "2027": {
      "low": 0.44,
      "mid": 0.22,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.3
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.22,
     "mid": 0.07,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.09
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.02,
@@ -1308,18 +1357,21 @@
     "2027": {
      "low": 0.32,
      "mid": 0.16,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.22
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.16,
     "mid": 0.05,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.07
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.011,
@@ -1366,18 +1418,21 @@
     "2027": {
      "low": 0.27,
      "mid": 0.13,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.18
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.13,
     "mid": 0.04,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.06
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.009,
@@ -1424,18 +1479,21 @@
     "2027": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.0,
     "mid": 0.0,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.0
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.0,
@@ -1482,18 +1540,21 @@
     "2027": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.0,
     "mid": 0.0,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.0
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.0,
@@ -1540,18 +1601,21 @@
     "2027": {
      "low": 0.94,
      "mid": 0.47,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.64
     },
     "2028": {
      "low": 0.05,
      "mid": 0.03,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.02
     }
    },
    "late_at_end_2028_b": {
     "low": 0.52,
     "mid": 0.17,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.22
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.028,
@@ -1598,18 +1662,21 @@
     "2027": {
      "low": 0.34,
      "mid": 0.17,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.23
     },
     "2028": {
      "low": 0.02,
      "mid": 0.01,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.01
     }
    },
    "late_at_end_2028_b": {
     "low": 0.19,
     "mid": 0.06,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.08
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.013,
@@ -1656,18 +1723,21 @@
     "2027": {
      "low": 0.29,
      "mid": 0.14,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.2
     },
     "2028": {
      "low": 0.02,
      "mid": 0.01,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.01
     }
    },
    "late_at_end_2028_b": {
     "low": 0.16,
     "mid": 0.05,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.07
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.013,
@@ -1714,18 +1784,21 @@
     "2027": {
      "low": 2.13,
      "mid": 1.64,
-     "high": 1.15
+     "high": 1.15,
+     "backtest": 1.96
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 1.06,
     "mid": 0.49,
-    "high": 0.11
+    "high": 0.11,
+    "backtest": 0.6
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.109,
@@ -1772,18 +1845,21 @@
     "2027": {
      "low": 0.49,
      "mid": 0.35,
-     "high": 0.21
+     "high": 0.21,
+     "backtest": 0.4
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.24,
     "mid": 0.1,
-    "high": 0.02
+    "high": 0.02,
+    "backtest": 0.12
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.035,
@@ -1830,18 +1906,21 @@
     "2027": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.0,
     "mid": 0.0,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.0
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.0,
@@ -1888,18 +1967,21 @@
     "2027": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     },
     "2028": {
      "low": 0.0,
      "mid": 0.0,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.0
     }
    },
    "late_at_end_2028_b": {
     "low": 0.0,
     "mid": 0.0,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.0
    },
    "one_year_interest_on_late_mid_b": {
     "2027": 0.0,
@@ -1931,41 +2013,48 @@
     "2027": {
      "low": 15.0,
      "mid": 9.44,
-     "high": 3.88
+     "high": 3.88,
+     "backtest": 11.97
     },
     "2028": {
      "low": 22.09,
      "mid": 13.03,
-     "high": 4.76
+     "high": 4.76,
+     "backtest": 13.71
     }
    },
    "late_share_of_due": {
     "2027": {
      "low": 0.299,
      "mid": 0.188,
-     "high": 0.077
+     "high": 0.077,
+     "backtest": 0.239
     },
     "2028": {
      "low": 0.291,
      "mid": 0.172,
-     "high": 0.063
+     "high": 0.063,
+     "backtest": 0.181
     }
    },
    "late_at_end_2028_b": {
     "low": 29.59,
     "mid": 15.86,
-    "high": 5.14
+    "high": 5.14,
+    "backtest": 17.34
    },
    "late_with_model_miso_cap_b": {
     "2027": {
      "low": 17.76,
      "mid": 12.54,
-     "high": 7.32
+     "high": 7.32,
+     "backtest": 14.95
     },
     "2028": {
      "low": 28.61,
      "mid": 20.36,
-     "high": 12.91
+     "high": 12.91,
+     "backtest": 21.13
     }
    },
    "late_mid_with_outside_dates_b": {
@@ -2005,41 +2094,48 @@
     "2027": {
      "low": 10.82,
      "mid": 6.67,
-     "high": 2.52
+     "high": 2.52,
+     "backtest": 8.53
     },
     "2028": {
      "low": 22.0,
      "mid": 12.98,
-     "high": 4.76
+     "high": 4.76,
+     "backtest": 13.67
     }
    },
    "late_share_of_due": {
     "2027": {
      "low": 0.286,
      "mid": 0.176,
-     "high": 0.067
+     "high": 0.067,
+     "backtest": 0.225
     },
     "2028": {
      "low": 0.292,
      "mid": 0.172,
-     "high": 0.063
+     "high": 0.063,
+     "backtest": 0.181
     }
    },
    "late_at_end_2028_b": {
     "low": 27.41,
     "mid": 14.98,
-    "high": 5.01
+    "high": 5.01,
+    "backtest": 16.26
    },
    "late_with_model_miso_cap_b": {
     "2027": {
      "low": 13.58,
      "mid": 9.78,
-     "high": 5.97
+     "high": 5.97,
+     "backtest": 11.51
     },
     "2028": {
      "low": 28.52,
      "mid": 20.32,
-     "high": 12.91
+     "high": 12.91,
+     "backtest": 21.09
     }
    },
    "late_mid_with_outside_dates_b": {
@@ -2079,41 +2175,48 @@
     "2027": {
      "low": 4.18,
      "mid": 2.77,
-     "high": 1.35
+     "high": 1.35,
+     "backtest": 3.44
     },
     "2028": {
      "low": 0.09,
      "mid": 0.05,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.04
     }
    },
    "late_share_of_due": {
     "2027": {
      "low": 0.34,
      "mid": 0.225,
-     "high": 0.11
+     "high": 0.11,
+     "backtest": 0.28
     },
     "2028": {
      "low": 0.2,
      "mid": 0.1,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.089
     }
    },
    "late_at_end_2028_b": {
     "low": 2.18,
     "mid": 0.88,
-    "high": 0.14
+    "high": 0.14,
+    "backtest": 1.09
    },
    "late_with_model_miso_cap_b": {
     "2027": {
      "low": 4.18,
      "mid": 2.77,
-     "high": 1.35
+     "high": 1.35,
+     "backtest": 3.44
     },
     "2028": {
      "low": 0.09,
      "mid": 0.05,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.04
     }
    },
    "late_mid_with_outside_dates_b": {
@@ -2154,41 +2257,48 @@
      "2027": {
       "low": 6.44,
       "mid": 3.99,
-      "high": 1.54
+      "high": 1.54,
+      "backtest": 5.1
      },
      "2028": {
       "low": 16.45,
       "mid": 10.21,
-      "high": 4.76
+      "high": 4.76,
+      "backtest": 11.19
      }
     },
     "late_share_of_due": {
      "2027": {
       "low": 0.289,
       "mid": 0.179,
-      "high": 0.069
+      "high": 0.069,
+      "backtest": 0.229
      },
      "2028": {
       "low": 0.345,
       "mid": 0.214,
-      "high": 0.1
+      "high": 0.1,
+      "backtest": 0.235
      }
     },
     "late_at_end_2028_b": {
      "low": 19.67,
      "mid": 11.4,
-     "high": 4.91
+     "high": 4.91,
+     "backtest": 12.74
     },
     "late_with_model_miso_cap_b": {
      "2027": {
       "low": 8.0,
       "mid": 5.75,
-      "high": 3.49
+      "high": 3.49,
+      "backtest": 6.78
      },
      "2028": {
       "low": 19.03,
       "mid": 13.11,
-      "high": 7.98
+      "high": 7.98,
+      "backtest": 14.13
      }
     },
     "late_mid_with_outside_dates_b": {
@@ -2228,41 +2338,48 @@
      "2027": {
       "low": 2.35,
       "mid": 1.67,
-      "high": 0.98
+      "high": 0.98,
+      "backtest": 2.05
      },
      "2028": {
       "low": 5.55,
       "mid": 2.77,
-      "high": 0.0
+      "high": 0.0,
+      "backtest": 2.47
      }
     },
     "late_share_of_due": {
      "2027": {
       "low": 0.431,
       "mid": 0.306,
-      "high": 0.18
+      "high": 0.18,
+      "backtest": 0.375
      },
      "2028": {
       "low": 0.2,
       "mid": 0.1,
-      "high": 0.0
+      "high": 0.0,
+      "backtest": 0.089
      }
     },
     "late_at_end_2028_b": {
      "low": 6.72,
      "mid": 3.27,
-     "high": 0.1
+     "high": 0.1,
+     "backtest": 3.09
     },
     "late_with_model_miso_cap_b": {
      "2027": {
       "low": 2.35,
       "mid": 1.67,
-      "high": 0.98
+      "high": 0.98,
+      "backtest": 2.05
      },
      "2028": {
       "low": 9.49,
       "mid": 7.21,
-      "high": 4.93
+      "high": 4.93,
+      "backtest": 6.96
      }
     },
     "late_mid_with_outside_dates_b": {
@@ -2302,41 +2419,48 @@
      "2027": {
       "low": 2.03,
       "mid": 1.01,
-      "high": 0.0
+      "high": 0.0,
+      "backtest": 1.39
      },
      "2028": {
       "low": 0.0,
       "mid": 0.0,
-      "high": 0.0
+      "high": 0.0,
+      "backtest": 0.0
      }
     },
     "late_share_of_due": {
      "2027": {
       "low": 0.2,
       "mid": 0.1,
-      "high": 0.0
+      "high": 0.0,
+      "backtest": 0.137
      },
      "2028": {
       "low": null,
       "mid": null,
-      "high": null
+      "high": null,
+      "backtest": null
      }
     },
     "late_at_end_2028_b": {
      "low": 1.01,
      "mid": 0.3,
-     "high": 0.0
+     "high": 0.0,
+     "backtest": 0.42
     },
     "late_with_model_miso_cap_b": {
      "2027": {
       "low": 3.22,
       "mid": 2.36,
-      "high": 1.5
+      "high": 1.5,
+      "backtest": 2.68
      },
      "2028": {
       "low": 0.0,
       "mid": 0.0,
-      "high": 0.0
+      "high": 0.0,
+      "backtest": 0.0
      }
     },
     "late_mid_with_outside_dates_b": {
@@ -2376,41 +2500,48 @@
      "2027": {
       "low": 3.69,
       "mid": 2.42,
-      "high": 1.15
+      "high": 1.15,
+      "backtest": 3.04
      },
      "2028": {
       "low": 0.09,
       "mid": 0.05,
-      "high": 0.0
+      "high": 0.0,
+      "backtest": 0.04
      }
     },
     "late_share_of_due": {
      "2027": {
       "low": 0.333,
       "mid": 0.218,
-      "high": 0.103
+      "high": 0.103,
+      "backtest": 0.274
      },
      "2028": {
       "low": 0.2,
       "mid": 0.1,
-      "high": 0.0
+      "high": 0.0,
+      "backtest": 0.089
      }
     },
     "late_at_end_2028_b": {
      "low": 1.94,
      "mid": 0.77,
-     "high": 0.11
+     "high": 0.11,
+     "backtest": 0.96
     },
     "late_with_model_miso_cap_b": {
      "2027": {
       "low": 3.69,
       "mid": 2.42,
-      "high": 1.15
+      "high": 1.15,
+      "backtest": 3.04
      },
      "2028": {
       "low": 0.09,
       "mid": 0.05,
-      "high": 0.0
+      "high": 0.0,
+      "backtest": 0.04
      }
     },
     "late_mid_with_outside_dates_b": {
@@ -2450,41 +2581,48 @@
      "2027": {
       "low": 0.49,
       "mid": 0.35,
-      "high": 0.21
+      "high": 0.21,
+      "backtest": 0.4
      },
      "2028": {
       "low": 0.0,
       "mid": 0.0,
-      "high": 0.0
+      "high": 0.0,
+      "backtest": 0.0
      }
     },
     "late_share_of_due": {
      "2027": {
       "low": 0.404,
       "mid": 0.287,
-      "high": 0.17
+      "high": 0.17,
+      "backtest": 0.335
      },
      "2028": {
       "low": null,
       "mid": null,
-      "high": null
+      "high": null,
+      "backtest": null
      }
     },
     "late_at_end_2028_b": {
      "low": 0.24,
      "mid": 0.1,
-     "high": 0.02
+     "high": 0.02,
+     "backtest": 0.12
     },
     "late_with_model_miso_cap_b": {
      "2027": {
       "low": 0.49,
       "mid": 0.35,
-      "high": 0.21
+      "high": 0.21,
+      "backtest": 0.4
      },
      "2028": {
       "low": 0.0,
       "mid": 0.0,
-      "high": 0.0
+      "high": 0.0,
+      "backtest": 0.0
      }
     },
     "late_mid_with_outside_dates_b": {
@@ -2592,17 +2730,26 @@
   },
   "basis": "One year of interest on the debt whose power is late in its year, at the instrument's coupon (mid rates) [E]."
  },
+ "interest_on_late_debt_backtest_b": {
+  "total": {
+   "2027": 0.82,
+   "2028": 0.85
+  },
+  "basis": "As interest_on_late_debt_mid_b, at the back-test rates of sites/out/ontime_backtest.json [E]."
+ },
  "gpu_collateral": {
   "late_gpu_debt_b": {
    "2027": {
     "low": 4.18,
     "mid": 2.77,
-    "high": 1.35
+    "high": 1.35,
+    "backtest": 3.44
    },
    "2028": {
     "low": 0.09,
     "mid": 0.05,
-    "high": 0.0
+    "high": 0.0,
+    "backtest": 0.04
    }
   },
   "dep_rate": [

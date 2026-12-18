@@ -15,8 +15,11 @@ sites/gap_head.py). For each case it:
 The chip blend weights the four chip paths as the reconciled view does. The power paths of the reconciliation are not used here: the
 slow paths already hold late power, thus the base rates replace them, they do not stack on them.
 
-Order: sites/site_ledger.py, then this script (about half a minute), then sites/site_ledger.py again (section 7e shows the results when
-the grades here match its own).
+The case "backtest" takes its rates from sites/out/ontime_backtest.json (case_rates: the rates of named 2025-2026 projects; WORKPLAN
+row 39), with a grade-1 rate of its own for 2028.
+
+Order: sites/site_ledger.py, sites/ontime_backtest.py, then this script (about half a minute), then sites/site_ledger.py again (section 7e
+shows the results when the grades here match its own).
 
 Usage: python3 sites/arrival_rates.py
 """
@@ -27,7 +30,7 @@ sys.path.insert(0, HERE)
 import gap_head  # noqa: E402
 
 LEDGER = os.path.join(HERE, "out", "site_ledger.json"); INP = os.path.join(HERE, "inputs", "arrival_base_rates.json")
-OUT = os.path.join(HERE, "out", "arrival_base_rates.json")
+OUT = os.path.join(HERE, "out", "arrival_base_rates.json"); BT = os.path.join(HERE, "out", "ontime_backtest.json")
 G_RES = os.path.join(ROOT, "model", "results", "gap_results_v4.json"); RECON = os.path.join(ROOT, "recon", "out", "recon.json")
 
 t0 = time.time()
@@ -42,6 +45,11 @@ RT = R["rates"]
 
 
 def rates(level):
+    if level == "backtest":            # the back-test of WORKPLAN row 39 (sites/ontime_backtest.py)
+        assert os.path.exists(BT), "sites/out/ontime_backtest.json is missing: run sites/ontime_backtest.py first"
+        r = dict(json.load(open(BT, encoding="utf-8"))["case_rates"])
+        assert set(r) == {"g1", "g1_2028", "g2_grid", "g2_onsite", "g3", "g4", "carry_in", "lead_2028_g3_g4"}, sorted(r)
+        return r
     return {k: RT[k][level] for k in ("g1", "g2_grid", "g2_onsite", "g3", "g4", "carry_in", "lead_2028_g3_g4")}
 
 
@@ -49,7 +57,7 @@ def delivered(y, r, keep_grid_g3=False):
     """GW of year y's grades that is switched on in year y, by grade."""
     g = GR[y]; lead = r["lead_2028_g3_g4"] if y == 2028 else 1.0
     g3_grid = g["3"]["grid_gw"] if keep_grid_g3 else g["3"]["grid_gw"] * r["g3"] * lead
-    d = {"1": g["1"]["total_gw"] * r["g1"],
+    d = {"1": g["1"]["total_gw"] * (r.get("g1_2028", r["g1"]) if y == 2028 else r["g1"]),
          "2": g["2"]["grid_gw"] * r["g2_grid"] + g["2"]["onsite_gw"] * r["g2_onsite"],
          "3": g3_grid + g["3"]["onsite_gw"] * r["g3"] * lead,
          "4": g["4"]["total_gw"] * r["g4"] * lead}
@@ -100,6 +108,10 @@ for c in R["cases"]:
           "p 2028", row["2028"]["p_year"]["ours"], row["2028"]["p_year"]["blend"], "stocks 2028", row["2028"]["p_counting_stocks"]["ours"],
           f"{time.time() - t0:.0f}s"); sys.stdout.flush()
 
+for x in cases:                        # the back-test case gives the power of sites/ontime_backtest.py (same formula, same grades)
+    if x["id"] == "backtest":
+        bp = json.load(open(BT, encoding="utf-8"))["variants"]["central"]["power_gw"]
+        assert all(abs(x["power_gw"][y] - bp[y]) < 0.011 for y in ("2027", "2028")), (x["power_gw"], bp)
 b = [x for x in cases if x["id"] == "base"][0]
 for y in (2027, 2028):
     assert abs(b[str(y)]["p_year"]["ours"] - base_rows[y]["p_chips_bind"]) < 0.0015, (y, b[str(y)]["p_year"]["ours"], base_rows[y]["p_chips_bind"])

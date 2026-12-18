@@ -2061,6 +2061,41 @@
      0.0,
      17.0
     ]
+   },
+   {
+    "id": "backtest",
+    "power_gw": {
+     "2027": 19.65,
+     "2028": 33.12
+    },
+    "chance_chips_limit_2027": {
+     "our_chips": 0.089,
+     "reconciled_chip_mix": 0.083
+    },
+    "chance_chips_limit_2028": {
+     "our_chips": 0.816,
+     "reconciled_chip_mix": 0.676,
+     "chips_at_capacity": 0.444
+    },
+    "chance_idle_power_end_2028": {
+     "our_chips": 0.325,
+     "reconciled_chip_mix": 0.257
+    },
+    "idle_chips_end_2027_gw": [
+     3.8,
+     13.9,
+     22.7
+    ],
+    "idle_chips_end_2028_gw": [
+     0.0,
+     6.6,
+     23.7
+    ],
+    "idle_power_end_2028_gw": [
+     0.0,
+     0.0,
+     12.8
+    ]
    }
   ]
  }

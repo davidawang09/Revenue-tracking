@@ -1,0 +1,1346 @@
+{
+ "about": "Back-test of the on-time base rates of WORKPLAN row 36 with named 2025-2026 projects (WORKPLAN row 39). Inputs and sources: sites/inputs/ontime_backtest.json. Shares of phases (count) and of facility MW (MW) switched on by 31 December of the due year, by the grade at the end of the year before. Posterior: a Beta prior at the row-36 mid with the weight of n0 phases. case_rates: the rates that sites/arrival_rates.py uses for its case 'backtest'. power_gw: GW of facility power switched on in the year (the formula of sites/arrival_rates.py, with no gap-model draws).",
+ "as_of": "2026-12-18",
+ "n_phases": 27,
+ "n_excluded": 13,
+ "prior_strength": 6,
+ "it_to_facility": 1.35,
+ "all_grades": {
+  "n": 27,
+  "on_time": 15.03,
+  "share_on_time": 0.5567,
+  "share_late_le_12m": 0.3137,
+  "share_later_or_cancelled": 0.1296,
+  "interval_90": [
+   0.4,
+   0.704
+  ],
+  "n_with_mw": 24,
+  "facility_mw": 7128,
+  "mw_share_on_time": 0.5466,
+  "mw_share_late_le_12m": 0.2788
+ },
+ "by_grade": {
+  "1": {
+   "n": 20,
+   "on_time": 14.03,
+   "share_on_time": 0.7015,
+   "share_late_le_12m": 0.2485,
+   "share_later_or_cancelled": 0.05,
+   "interval_90": [
+    0.52,
+    0.843
+   ],
+   "n_with_mw": 18,
+   "facility_mw": 4692,
+   "mw_share_on_time": 0.8017,
+   "mw_share_late_le_12m": 0.1862,
+   "by_due_year": {
+    "2025": {
+     "n": 3,
+     "on_time": 1.65,
+     "share_on_time": 0.55,
+     "share_late_le_12m": 0.45,
+     "share_later_or_cancelled": 0.0,
+     "interval_90": [
+      0.162,
+      0.889
+     ],
+     "n_with_mw": 2,
+     "facility_mw": 360,
+     "mw_share_on_time": 0.9296,
+     "mw_share_late_le_12m": 0.0704
+    },
+    "2026": {
+     "n": 17,
+     "on_time": 12.38,
+     "share_on_time": 0.7282,
+     "share_late_le_12m": 0.2129,
+     "share_later_or_cancelled": 0.0588,
+     "interval_90": [
+      0.532,
+      0.871
+     ],
+     "n_with_mw": 16,
+     "facility_mw": 4331,
+     "mw_share_on_time": 0.791,
+     "mw_share_late_le_12m": 0.1958
+    }
+   },
+   "bounds_share_on_time": [
+    0.635,
+    0.785
+   ],
+   "row36": {
+    "low": 0.8,
+    "mid": 0.9,
+    "high": 1.0
+   },
+   "posterior": {
+    "3": {
+     "mean": 0.7274,
+     "interval_90": [
+      0.567,
+      0.865
+     ],
+     "n0": 3
+    },
+    "6": {
+     "mean": 0.7473,
+     "interval_90": [
+      0.599,
+      0.873
+     ],
+     "n0": 6
+    },
+    "12": {
+     "mean": 0.7759,
+     "interval_90": [
+      0.647,
+      0.885
+     ],
+     "n0": 12
+    }
+   },
+   "posterior_mw": {
+    "mean": 0.8244,
+    "interval_90": [
+     0.691,
+     0.929
+    ],
+    "n0": 6
+   },
+   "raw_within_row36_range": false
+  },
+  "2o": {
+   "n": 3,
+   "on_time": 0,
+   "share_on_time": 0.0,
+   "share_late_le_12m": 0.5,
+   "share_later_or_cancelled": 0.5,
+   "interval_90": [
+    0.0,
+    0.444
+   ],
+   "n_with_mw": 3,
+   "facility_mw": 1134,
+   "mw_share_on_time": 0.0,
+   "mw_share_late_le_12m": 0.4374,
+   "by_due_year": {
+    "2025": null,
+    "2026": {
+     "n": 3,
+     "on_time": 0,
+     "share_on_time": 0.0,
+     "share_late_le_12m": 0.5,
+     "share_later_or_cancelled": 0.5,
+     "interval_90": [
+      0.0,
+      0.444
+     ],
+     "n_with_mw": 3,
+     "facility_mw": 1134,
+     "mw_share_on_time": 0.0,
+     "mw_share_late_le_12m": 0.4374
+    }
+   },
+   "bounds_share_on_time": [
+    0.0,
+    0.0
+   ],
+   "row36": {
+    "low": 0.6,
+    "mid": 0.7,
+    "high": 0.8
+   },
+   "posterior": {
+    "3": {
+     "mean": 0.35,
+     "interval_90": [
+      0.086,
+      0.675
+     ],
+     "n0": 3
+    },
+    "6": {
+     "mean": 0.4667,
+     "interval_90": [
+      0.211,
+      0.731
+     ],
+     "n0": 6
+    },
+    "12": {
+     "mean": 0.56,
+     "interval_90": [
+      0.351,
+      0.76
+     ],
+     "n0": 12
+    }
+   },
+   "posterior_mw": {
+    "mean": 0.4667,
+    "interval_90": [
+     0.211,
+     0.731
+    ],
+    "n0": 6
+   },
+   "raw_within_row36_range": false
+  },
+  "3": {
+   "n": 4,
+   "on_time": 1,
+   "share_on_time": 0.25,
+   "share_late_le_12m": 0.5,
+   "share_later_or_cancelled": 0.25,
+   "interval_90": [
+    0.046,
+    0.651
+   ],
+   "n_with_mw": 3,
+   "facility_mw": 1303,
+   "mw_share_on_time": 0.1036,
+   "mw_share_late_le_12m": 0.4743,
+   "by_due_year": {
+    "2025": {
+     "n": 1,
+     "on_time": 1,
+     "share_on_time": 1.0,
+     "share_late_le_12m": 0.0,
+     "share_later_or_cancelled": 0.0,
+     "interval_90": [
+      0.229,
+      1.0
+     ],
+     "n_with_mw": 1,
+     "facility_mw": 135,
+     "mw_share_on_time": 1.0,
+     "mw_share_late_le_12m": 0.0
+    },
+    "2026": {
+     "n": 3,
+     "on_time": 0,
+     "share_on_time": 0.0,
+     "share_late_le_12m": 0.6667,
+     "share_later_or_cancelled": 0.3333,
+     "interval_90": [
+      0.0,
+      0.444
+     ],
+     "n_with_mw": 2,
+     "facility_mw": 1168,
+     "mw_share_on_time": 0.0,
+     "mw_share_late_le_12m": 0.5291
+    }
+   },
+   "bounds_share_on_time": [
+    0.25,
+    0.25
+   ],
+   "row36": {
+    "low": 0.35,
+    "mid": 0.5,
+    "high": 0.65
+   },
+   "posterior": {
+    "3": {
+     "mean": 0.3571,
+     "interval_90": [
+      0.104,
+      0.659
+     ],
+     "n0": 3
+    },
+    "6": {
+     "mean": 0.4,
+     "interval_90": [
+      0.169,
+      0.655
+     ],
+     "n0": 6
+    },
+    "12": {
+     "mean": 0.4375,
+     "interval_90": [
+      0.244,
+      0.64
+     ],
+     "n0": 12
+    }
+   },
+   "posterior_mw": {
+    "mean": 0.3414,
+    "interval_90": [
+     0.126,
+     0.595
+    ],
+    "n0": 6
+   },
+   "raw_within_row36_range": false
+  }
+ },
+ "by_grade_without_uncertain_anchor": {
+  "1": {
+   "n": 20,
+   "share_on_time": 0.7015,
+   "posterior": 0.7473
+  },
+  "2o": {
+   "n": 3,
+   "share_on_time": 0.0,
+   "posterior": 0.4667
+  },
+  "3": {
+   "n": 3,
+   "share_on_time": 0.3333,
+   "posterior": 0.4444
+  }
+ },
+ "grade1_by_builder": {
+  "hyperscaler": {
+   "n": 2,
+   "on_time": 2,
+   "share_on_time": 1.0,
+   "share_late_le_12m": 0.0,
+   "share_later_or_cancelled": 0.0,
+   "interval_90": [
+    0.431,
+    1.0
+   ],
+   "n_with_mw": 2,
+   "facility_mw": 1128,
+   "mw_share_on_time": 1.0,
+   "mw_share_late_le_12m": 0.0,
+   "posterior": {
+    "mean": 0.925,
+    "interval_90": [
+     0.741,
+     0.999
+    ],
+    "n0": 6
+   },
+   "phases": [
+    "fairwater_wi_b1",
+    "prometheus_2026"
+   ]
+  },
+  "developer": {
+   "n": 4,
+   "on_time": 3.5,
+   "share_on_time": 0.875,
+   "share_late_le_12m": 0.125,
+   "share_later_or_cancelled": 0.0,
+   "interval_90": [
+    0.473,
+    0.987
+   ],
+   "n_with_mw": 4,
+   "facility_mw": 1554,
+   "mw_share_on_time": 0.9356,
+   "mw_share_late_le_12m": 0.0644,
+   "posterior": {
+    "mean": 0.89,
+    "interval_90": [
+     0.7,
+     0.992
+    ],
+    "n0": 6
+   },
+   "phases": [
+    "abilene_b3_8",
+    "socrates_south",
+    "socrates_north",
+    "abilene_p1_2025"
+   ]
+  },
+  "miner_neocloud": {
+   "n": 13,
+   "on_time": 8.53,
+   "share_on_time": 0.6562,
+   "share_late_le_12m": 0.3438,
+   "share_later_or_cancelled": 0.0,
+   "interval_90": [
+    0.43,
+    0.836
+   ],
+   "n_with_mw": 11,
+   "facility_mw": 1952,
+   "mw_share_on_time": 0.6039,
+   "mw_share_late_le_12m": 0.3961,
+   "posterior": {
+    "mean": 0.7332,
+    "interval_90": [
+     0.557,
+     0.881
+    ],
+    "n0": 6
+   },
+   "phases": [
+    "helios_p1",
+    "apld_pf1_b2",
+    "apld_pf2_b1p1",
+    "iren_h1",
+    "iren_h2_4",
+    "wulf_cb3",
+    "wulf_cb4",
+    "wulf_cb5",
+    "cifr_barber",
+    "cifr_black_pearl",
+    "nebius_vineland",
+    "wulf_core42_2025",
+    "crwv_denton_2025"
+   ]
+  },
+  "new_entrant": {
+   "n": 1,
+   "on_time": 0,
+   "share_on_time": 0.0,
+   "share_late_le_12m": 0.0,
+   "share_later_or_cancelled": 1.0,
+   "interval_90": [
+    0.0,
+    0.771
+   ],
+   "n_with_mw": 1,
+   "facility_mw": 57,
+   "mw_share_on_time": 0.0,
+   "mw_share_late_le_12m": 0.0,
+   "posterior": {
+    "mean": 0.7714,
+    "interval_90": [
+     0.487,
+     0.964
+    ],
+    "n0": 6
+   },
+   "phases": [
+    "lordstown_pilot"
+   ]
+  }
+ },
+ "grade1_builder_mix": {
+  "2027": {
+   "grade1_mw_by_builder": {
+    "hyperscaler": 2590,
+    "developer": 2940,
+    "miner_neocloud": 1646,
+    "new_entrant": 300
+   },
+   "share": {
+    "hyperscaler": 0.3465,
+    "developer": 0.3933,
+    "miner_neocloud": 0.2201,
+    "new_entrant": 0.0401
+   },
+   "g1_posterior_weighted": 0.8629,
+   "g1_raw_weighted": 0.8351
+  },
+  "2028": {
+   "grade1_mw_by_builder": {
+    "hyperscaler": 4253,
+    "developer": 2331,
+    "miner_neocloud": 62,
+    "new_entrant": 0
+   },
+   "share": {
+    "hyperscaler": 0.6399,
+    "developer": 0.3508,
+    "miner_neocloud": 0.0093,
+    "new_entrant": 0.0
+   },
+   "g1_posterior_weighted": 0.9109,
+   "g1_raw_weighted": 0.953
+  }
+ },
+ "carry_in_by_grade": {
+  "1": {
+   "late_mass": 5.97,
+   "within_12m": 4.97,
+   "raw": 0.8325,
+   "posterior": 0.7661,
+   "observed_2025_cohort": {
+    "late_mass": 1.35,
+    "within_12m": 1.35
+   }
+  },
+  "2o": {
+   "late_mass": 3.0,
+   "within_12m": 1.5,
+   "raw": 0.5,
+   "posterior": 0.6333,
+   "observed_2025_cohort": {
+    "late_mass": 0,
+    "within_12m": 0
+   }
+  },
+  "3": {
+   "late_mass": 3.0,
+   "within_12m": 2.0,
+   "raw": 0.6667,
+   "posterior": 0.6889,
+   "observed_2025_cohort": {
+    "late_mass": 0.0,
+    "within_12m": 0
+   }
+  },
+  "4": {
+   "late_mass": 3.0,
+   "within_12m": 2.0,
+   "raw": 0.6667,
+   "posterior": 0.6889,
+   "observed_2025_cohort": {
+    "late_mass": 0.0,
+    "within_12m": 0
+   },
+   "note": "No grade-4 phase in the sample: grade 3's rate [E]."
+  }
+ },
+ "g4_over_g3": 0.7,
+ "case_rates": {
+  "g1": 0.8629,
+  "g1_2028": 0.9109,
+  "g2_grid": 1.0,
+  "g2_onsite": 0.4667,
+  "g3": 0.4,
+  "lead_2028_g3_g4": 1.0,
+  "g4": 0.28,
+  "carry_in": 0.6963
+ },
+ "variants": {
+  "central": {
+   "text": "Posterior (n0 = 6); grade 1 weighted by builder; carry-in from the late phases.",
+   "rates": {
+    "g1": 0.8629,
+    "g1_2028": 0.9109,
+    "g2_grid": 1.0,
+    "g2_onsite": 0.4667,
+    "g3": 0.4,
+    "lead_2028_g3_g4": 1.0,
+    "g4": 0.28,
+    "carry_in": 0.6963
+   },
+   "power_gw": {
+    "2027": 19.65,
+    "2028": 33.12
+   },
+   "slip_2027_gw": 9.15,
+   "carry_in_gw": 6.37,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 6.451,
+     "2": 8.751,
+     "3": 3.288,
+     "4": 1.16
+    },
+    "2028": {
+     "1": 6.054,
+     "2": 14.639,
+     "3": 3.721,
+     "4": 2.339
+    }
+   }
+  },
+  "grade1_not_by_builder": {
+   "text": "As central, but grade 1 at its pooled rate (the sample's own mix of builders).",
+   "rates": {
+    "g1": 0.7473,
+    "g1_2028": 0.7473,
+    "g2_grid": 1.0,
+    "g2_onsite": 0.4667,
+    "g3": 0.4,
+    "lead_2028_g3_g4": 1.0,
+    "g4": 0.28,
+    "carry_in": 0.7023
+   },
+   "power_gw": {
+    "2027": 18.79,
+    "2028": 32.7
+   },
+   "slip_2027_gw": 10.01,
+   "carry_in_gw": 7.03,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 5.587,
+     "2": 8.751,
+     "3": 3.288,
+     "4": 1.16
+    },
+    "2028": {
+     "1": 4.967,
+     "2": 14.639,
+     "3": 3.721,
+     "4": 2.339
+    }
+   }
+  },
+  "n0_low": {
+   "text": "As central, prior of 3 phases.",
+   "rates": {
+    "g1": 0.8556,
+    "g1_2028": 0.9187,
+    "g2_grid": 1.0,
+    "g2_onsite": 0.35,
+    "g3": 0.3571,
+    "lead_2028_g3_g4": 1.0,
+    "g4": 0.25,
+    "carry_in": 0.696
+   },
+   "power_gw": {
+    "2027": 19.07,
+    "2028": 32.74
+   },
+   "slip_2027_gw": 9.73,
+   "carry_in_gw": 6.77,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 6.396,
+     "2": 8.705,
+     "3": 2.935,
+     "4": 1.036
+    },
+    "2028": {
+     "1": 6.106,
+     "2": 14.452,
+     "3": 3.322,
+     "4": 2.088
+    }
+   }
+  },
+  "n0_high": {
+   "text": "As central, prior of 12 phases.",
+   "rates": {
+    "g1": 0.8718,
+    "g1_2028": 0.9058,
+    "g2_grid": 1.0,
+    "g2_onsite": 0.56,
+    "g3": 0.4375,
+    "lead_2028_g3_g4": 1.0,
+    "g4": 0.3062,
+    "carry_in": 0.6963
+   },
+   "power_gw": {
+    "2027": 20.17,
+    "2028": 33.45
+   },
+   "slip_2027_gw": 8.63,
+   "carry_in_gw": 6.01,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 6.518,
+     "2": 8.788,
+     "3": 3.596,
+     "4": 1.269
+    },
+    "2028": {
+     "1": 6.02,
+     "2": 14.789,
+     "3": 4.07,
+     "4": 2.558
+    }
+   }
+  },
+  "raw": {
+   "text": "The sample's raw rates with no prior (grade 1 weighted by builder; builders with no phase drop out). Small samples: a bound, not a view.",
+   "rates": {
+    "g1": 0.8351,
+    "g1_2028": 0.953,
+    "g2_grid": 1.0,
+    "g2_onsite": 0.0,
+    "g3": 0.25,
+    "lead_2028_g3_g4": 1.0,
+    "g4": 0.175,
+    "carry_in": 0.6954
+   },
+   "power_gw": {
+    "2027": 17.59,
+    "2028": 31.81
+   },
+   "slip_2027_gw": 11.21,
+   "carry_in_gw": 7.8,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 6.243,
+     "2": 8.566,
+     "3": 2.055,
+     "4": 0.725
+    },
+    "2028": {
+     "1": 6.334,
+     "2": 13.889,
+     "3": 2.326,
+     "4": 1.462
+    }
+   }
+  },
+  "no_uncertain_anchor": {
+   "text": "As central, without the phases whose date at the anchor is not certain (joule_p1).",
+   "rates": {
+    "g1": 0.8629,
+    "g1_2028": 0.9109,
+    "g2_grid": 1.0,
+    "g2_onsite": 0.4667,
+    "g3": 0.4444,
+    "lead_2028_g3_g4": 1.0,
+    "g4": 0.3111,
+    "carry_in": 0.7169
+   },
+   "power_gw": {
+    "2027": 20.14,
+    "2028": 33.63
+   },
+   "slip_2027_gw": 8.66,
+   "carry_in_gw": 6.21,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 6.451,
+     "2": 8.751,
+     "3": 3.653,
+     "4": 1.289
+    },
+    "2028": {
+     "1": 6.054,
+     "2": 14.639,
+     "3": 4.134,
+     "4": 2.599
+    }
+   }
+  },
+  "grid_grade3_at_mid": {
+   "text": "As central, but the grid part of grade 3 (utility documents with no year) keeps the mid rate: the sample's grade-3 phases are on-site plants.",
+   "rates": {
+    "g1": 0.8629,
+    "g1_2028": 0.9109,
+    "g2_grid": 1.0,
+    "g2_onsite": 0.4667,
+    "g3": 0.4,
+    "lead_2028_g3_g4": 1.0,
+    "g4": 0.28,
+    "g3_grid": 0.5,
+    "carry_in": 0.6967
+   },
+   "power_gw": {
+    "2027": 20.2,
+    "2028": 33.13
+   },
+   "slip_2027_gw": 8.6,
+   "carry_in_gw": 5.99,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 6.451,
+     "2": 8.751,
+     "3": 3.838,
+     "4": 1.16
+    },
+    "2028": {
+     "1": 6.054,
+     "2": 14.639,
+     "3": 4.109,
+     "4": 2.339
+    }
+   }
+  },
+  "pending_all_late": {
+   "text": "As central, with every pending phase late (switched on within 12 months).",
+   "rates": {
+    "g1": 0.8475,
+    "g1_2028": 0.9103,
+    "g2_grid": 1.0,
+    "g2_onsite": 0.4667,
+    "g3": 0.4,
+    "lead_2028_g3_g4": 1.0,
+    "g4": 0.28,
+    "carry_in": 0.7
+   },
+   "power_gw": {
+    "2027": 19.54,
+    "2028": 33.23
+   },
+   "slip_2027_gw": 9.27,
+   "carry_in_gw": 6.49,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 6.336,
+     "2": 8.751,
+     "3": 3.288,
+     "4": 1.16
+    },
+    "2028": {
+     "1": 6.05,
+     "2": 14.639,
+     "3": 3.721,
+     "4": 2.339
+    }
+   }
+  },
+  "pending_all_on_time": {
+   "text": "As central, with every pending phase on time.",
+   "rates": {
+    "g1": 0.8822,
+    "g1_2028": 0.9118,
+    "g2_grid": 1.0,
+    "g2_onsite": 0.4667,
+    "g3": 0.4,
+    "lead_2028_g3_g4": 1.0,
+    "g4": 0.28,
+    "carry_in": 0.6914
+   },
+   "power_gw": {
+    "2027": 19.79,
+    "2028": 32.99
+   },
+   "slip_2027_gw": 9.01,
+   "carry_in_gw": 6.23,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 6.595,
+     "2": 8.751,
+     "3": 3.288,
+     "4": 1.16
+    },
+    "2028": {
+     "1": 6.06,
+     "2": 14.639,
+     "3": 3.721,
+     "4": 2.339
+    }
+   }
+  }
+ },
+ "row36_rates": {
+  "low": {
+   "g1": 0.8,
+   "g2_grid": 0.9,
+   "g2_onsite": 0.6,
+   "g3": 0.35,
+   "g4": 0.2,
+   "carry_in": 0.5,
+   "lead_2028_g3_g4": 0.833
+  },
+  "mid": {
+   "g1": 0.9,
+   "g2_grid": 1.0,
+   "g2_onsite": 0.7,
+   "g3": 0.5,
+   "g4": 0.35,
+   "carry_in": 0.7,
+   "lead_2028_g3_g4": 1.0
+  },
+  "high": {
+   "g1": 1.0,
+   "g2_grid": 1.0,
+   "g2_onsite": 0.8,
+   "g3": 0.65,
+   "g4": 0.5,
+   "carry_in": 0.9,
+   "lead_2028_g3_g4": 1.0
+  }
+ },
+ "row36_power": {
+  "low": {
+   "power_gw": {
+    "2027": 17.64,
+    "2028": 28.47
+   },
+   "slip_2027_gw": 11.16,
+   "carry_in_gw": 5.58,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 5.981,
+     "2": 7.948,
+     "3": 2.877,
+     "4": 0.829
+    },
+    "2028": {
+     "1": 5.317,
+     "2": 13.465,
+     "3": 2.712,
+     "4": 1.392
+    }
+   }
+  },
+  "mid": {
+   "power_gw": {
+    "2027": 21.13,
+    "2028": 33.94
+   },
+   "slip_2027_gw": 7.67,
+   "carry_in_gw": 5.37,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 6.728,
+     "2": 8.844,
+     "3": 4.11,
+     "4": 1.45
+    },
+    "2028": {
+     "1": 5.981,
+     "2": 15.015,
+     "3": 4.652,
+     "4": 2.924
+    }
+   }
+  },
+  "high": {
+   "power_gw": {
+    "2027": 23.77,
+    "2028": 36.57
+   },
+   "slip_2027_gw": 5.03,
+   "carry_in_gw": 4.52,
+   "delivered_by_grade": {
+    "2027": {
+     "1": 7.476,
+     "2": 8.884,
+     "3": 5.342,
+     "4": 2.071
+    },
+    "2028": {
+     "1": 6.646,
+     "2": 15.175,
+     "3": 6.047,
+     "4": 4.177
+    }
+   }
+  }
+ },
+ "totals_gw": {
+  "2027": 28.8,
+  "2028": 39.8
+ },
+ "lordstown": {
+  "ledger_mw_2027": 300.0,
+  "step_date": "2027-03-01",
+  "pjm_model_share_of_filings": [
+   0.639,
+   0.69
+  ],
+  "effect_2027_gw": {
+   "row36_mid": [
+    -0.173,
+    -0.186
+   ],
+   "backtest": [
+    -0.165,
+    -0.179
+   ]
+  },
+  "basis": "If the PJM filings drop the site, the model's PJM number falls by the model's share of the filings; the cut is grade-1 GW at the grade-1 rate. If the filings keep the load, the 300 MW only moves from grade 1 to grade 2 (grid), and the power number does not fall [I]. WSJ (2026-12-12, via Baxtel): OpenAI withdrew from the site."
+ },
+ "limits": [
+  "Small sample: 20 grade-1 phases, 3 grade-2 on-site phases and 4 grade-3 phases; no grade-4 phase.",
+  "3 phases are pending at 2026-12-18 and carry a split [E]. With all of them late, or all on time, 2027 power is 19.54 or 19.79 GW (variants pending_all_late and pending_all_on_time).",
+  "The grade-2 on-site sample (Vantage Frontier, Poolside, Project Jupiter) is not like the 2027 grade 2 on-site of the ledger (Williams's plants for Meta; Williams kept its 2026 date at Socrates South) [I].",
+  "The grade-3 sample is on-site plants of new entrants (Fermi, CloudBurst, Joule) and one grid building (Applied Digital, 2025). 67% of the 2027 grade 3 is grid load with no year: with that part at the mid rate, 2027 gets 20.2 GW (variant grid_grade3_at_mid) [I].",
+  "Selection: the list comes from searches of company releases, trackers and news. Projects that dropped out with no notice are not in it, thus the on-time shares can be too high [I].",
+  "The 12-month outcome of the 2026 late phases rests on their owners' current dates in 2027 [E]; the two late phases of 2025 both arrived within 12 months [F, secondary]."
+ ],
+ "phases": [
+  {
+   "id": "fairwater_wi_b1",
+   "name": "Microsoft Fairwater Wisconsin, building 1 (Mount Pleasant, WI)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "hyperscaler",
+   "power": "grid",
+   "facility_mw": 442,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "abilene_b3_8",
+   "name": "Stargate Abilene, buildings 3-8 (Crusoe for Oracle and OpenAI)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "developer",
+   "power": "both",
+   "facility_mw": 866,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "prometheus_2026",
+   "name": "Meta Prometheus, 2026 buildings (New Albany, OH)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "hyperscaler",
+   "power": "both",
+   "facility_mw": 686,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "helios_p1",
+   "name": "Galaxy Helios Phase I for CoreWeave (Dickens County, TX)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": 200,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "apld_pf1_b2",
+   "name": "Applied Digital Polaris Forge 1, building 2 for CoreWeave (Ellendale, ND)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": 203,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "apld_pf2_b1p1",
+   "name": "Applied Digital Polaris Forge 2, building 1, first 75 MW phase (Harwood, ND)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": 101,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "iren_h1",
+   "name": "IREN Horizon 1 for Microsoft (Childress, TX)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": 68,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "iren_h2_4",
+   "name": "IREN Horizons 2-4 for Microsoft (Childress, TX)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": 203,
+   "on_time": 0.5,
+   "late_le_12m": 0.5,
+   "later_or_cancelled": 0,
+   "status": "pending",
+   "label": "E",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "wulf_cb3",
+   "name": "TeraWulf CB-3 for Fluidstack (Lake Mariner, NY)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": 49,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "wulf_cb4",
+   "name": "TeraWulf CB-4 for Fluidstack (Lake Mariner, NY)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": 196,
+   "on_time": 0.5,
+   "late_le_12m": 0.5,
+   "later_or_cancelled": 0,
+   "status": "pending",
+   "label": "E",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "wulf_cb5",
+   "name": "TeraWulf CB-5 for Fluidstack (Lake Mariner, NY)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": 196,
+   "on_time": 0,
+   "late_le_12m": 1,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "cifr_barber",
+   "name": "Cipher Barber Lake phase I for Fluidstack (Colorado City, TX)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": 244,
+   "on_time": 0.33,
+   "late_le_12m": 0.67,
+   "later_or_cancelled": 0,
+   "status": "pending",
+   "label": "E",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "cifr_black_pearl",
+   "name": "Cipher Black Pearl, first phase for AWS (TX)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": null,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "nebius_vineland",
+   "name": "Nebius Vineland for Microsoft (NJ; third-party operator DataOne)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "both",
+   "facility_mw": 420,
+   "on_time": 0.55,
+   "late_le_12m": 0.45,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "socrates_south",
+   "name": "Williams Socrates South for Meta (New Albany, OH; on-site gas)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "developer",
+   "power": "on-site",
+   "facility_mw": 200,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "socrates_north",
+   "name": "Williams Socrates North for Meta (New Albany, OH; on-site gas)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "developer",
+   "power": "on-site",
+   "facility_mw": 200,
+   "on_time": 0.5,
+   "late_le_12m": 0.5,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "E",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "lordstown_pilot",
+   "name": "SoftBank Stargate Lordstown pilot building for OpenAI (OH)",
+   "year_due": 2026,
+   "grade": "1",
+   "builder": "new_entrant",
+   "power": "grid",
+   "facility_mw": 57,
+   "on_time": 0,
+   "late_le_12m": 0,
+   "later_or_cancelled": 1,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "frontier_b1",
+   "name": "Vantage Frontier, building 1 for Oracle and OpenAI (Shackelford County, TX)",
+   "year_due": 2026,
+   "grade": "2o",
+   "builder": "developer",
+   "power": "on-site",
+   "facility_mw": 196,
+   "on_time": 0,
+   "late_le_12m": 1,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "poolside_p1",
+   "name": "Poolside Project Horizon, first 250 MW for CoreWeave (West Texas; on-site gas)",
+   "year_due": 2026,
+   "grade": "2o",
+   "builder": "new_entrant",
+   "power": "on-site",
+   "facility_mw": 338,
+   "on_time": 0,
+   "late_le_12m": 0,
+   "later_or_cancelled": 1,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "jupiter_p1",
+   "name": "Project Jupiter, first phase for Oracle and OpenAI (Dona Ana County, NM)",
+   "year_due": 2026,
+   "grade": "2o",
+   "builder": "developer",
+   "power": "on-site",
+   "facility_mw": 600,
+   "on_time": 0,
+   "late_le_12m": 0.5,
+   "later_or_cancelled": 0.5,
+   "status": "observed",
+   "label": "E",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "fermi_2026",
+   "name": "Fermi America Project Matador, 1.1 GW by the end of 2026 (Amarillo, TX)",
+   "year_due": 2026,
+   "grade": "3",
+   "builder": "new_entrant",
+   "power": "both",
+   "facility_mw": 1100,
+   "on_time": 0,
+   "late_le_12m": 0.5,
+   "later_or_cancelled": 0.5,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "cloudburst_p1",
+   "name": "CloudBurst San Marcos, first 50 MW (TX; on-site gas)",
+   "year_due": 2026,
+   "grade": "3",
+   "builder": "new_entrant",
+   "power": "on-site",
+   "facility_mw": 68,
+   "on_time": 0,
+   "late_le_12m": 1,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "E",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "joule_p1",
+   "name": "Joule Capital Partners, first phase (Millard County, UT; on-site engines)",
+   "year_due": 2026,
+   "grade": "3",
+   "builder": "new_entrant",
+   "power": "on-site",
+   "facility_mw": null,
+   "on_time": 0,
+   "late_le_12m": 0.5,
+   "later_or_cancelled": 0.5,
+   "status": "observed",
+   "label": "E",
+   "anchor_uncertain": true
+  },
+  {
+   "id": "abilene_p1_2025",
+   "name": "Stargate Abilene, buildings 1-2 (Crusoe for Oracle)",
+   "year_due": 2025,
+   "grade": "1",
+   "builder": "developer",
+   "power": "grid",
+   "facility_mw": 288,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "wulf_core42_2025",
+   "name": "TeraWulf Core42 lease, WULF Den, CB-1 and CB-2 (Lake Mariner, NY)",
+   "year_due": 2025,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": 72.5,
+   "on_time": 0.65,
+   "late_le_12m": 0.35,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "crwv_denton_2025",
+   "name": "CoreWeave at Core Scientific Denton, the delayed powered shell (TX)",
+   "year_due": 2025,
+   "grade": "1",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": null,
+   "on_time": 0,
+   "late_le_12m": 1,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  },
+  {
+   "id": "apld_pf1_b1_2025",
+   "name": "Applied Digital Polaris Forge 1, building 1 (Ellendale, ND)",
+   "year_due": 2025,
+   "grade": "3",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "facility_mw": 135,
+   "on_time": 1,
+   "late_le_12m": 0,
+   "later_or_cancelled": 0,
+   "status": "observed",
+   "label": "F2",
+   "anchor_uncertain": false
+  }
+ ]
+}

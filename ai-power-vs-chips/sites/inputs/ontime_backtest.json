@@ -1,0 +1,1359 @@
+{
+ "_about": "Back-test of the on-time base rates (WORKPLAN row 39; 2026-12-18). Named US AI-campus phases that an owner, developer, tenant or tracker dated for first power in 2026 (and a few in 2025). Each is graded by the evidence it had at the end of the year before (the anchor), with the rules of sites/site_ledger.py and sites/inputs/arrival_base_rates.json, and scored by what happened. Read by sites/ontime_backtest.py. Labels: F = read on the publisher's own page or file; F2 = search summary or secondary report [F, secondary]; E = our estimate; I = our inference. Hand-kept: edit the text, do not re-dump.",
+ "as_of": "2026-12-18",
+ "anchor_rule": "A phase is in the test only if, at the anchor (31 December of the year before the due year), a public statement or tracker gave it a first-power year equal to the due year. A phase whose date had already moved past the due year by the anchor is out (it would sit in the next year in a ledger built at the anchor).",
+ "grade_rules": {
+  "1": "Permit issued (or none needed) and tenant known, being built; or a named site with a dated utility document.",
+  "2o": "On-site plant that the owner dates under a signed customer contract, with no final permit.",
+  "3": "A permit with no tenant or date, a pending permit, or a tracker date with no tenant.",
+  "4": "No permit record. No named 2026 phase of this grade had a date at the anchor, so grade 4 is not tested here.",
+  "2_grid": "Utility filings with a year and no named site: not testable with named phases."
+ },
+ "outcome_rules": "on_time = share of the phase switched on (energized, ready for service or rent start where the company reports it) by 31 December of the due year; late_le_12m = share switched on, or still dated by the owner with work under way, within the next 12 months; later_or_cancelled = the rest. A phase that is not done at 2026-12-18 but that the owner still dates to Q4 2026 is split by evidence [E], with bounds (all late, all on time).",
+ "builders": {
+  "hyperscaler": "The cloud company builds for itself.",
+  "developer": "An established developer or utility partner builds for an investment-grade tenant (Crusoe, Vantage, STACK, Williams).",
+  "miner_neocloud": "A bitcoin-miner conversion or a neocloud on a converted or third-party site (Galaxy, Applied Digital, IREN, TeraWulf, Cipher, Core Scientific, Nebius).",
+  "new_entrant": "A first project of a new company or vehicle (SoftBank's Lordstown, Poolside, Fermi, CloudBurst, Joule)."
+ },
+ "mw_rule": "Facility MW where Epoch gives it; otherwise IT load x 1.35 (E; Epoch's ratio at these sites is 1.17-1.49), on-site nameplate as given. Phases with no size count in the count-weighted share only.",
+ "prior_strength": {
+  "value": 6,
+  "range": [
+   3,
+   12
+  ],
+  "basis": "The WP13 rates rest on outside studies (Goldman Sachs, SemiAnalysis, Currence, Cleanview, GEM) that cover far more projects than this list, but on a looser match to our grades. We weight them as six projects of our own grade, and show 3 and 12."
+ },
+ "phases": [
+  {
+   "id": "fairwater_wi_b1",
+   "name": "Microsoft Fairwater Wisconsin, building 1 (Mount Pleasant, WI)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Owner and tenant are the same; building complete at the anchor (Epoch 2026-01-28); utility service in place.",
+   "builder": "hyperscaler",
+   "power": "grid",
+   "promise": "Online in early 2026 (Microsoft, 2025-09-18).",
+   "mw": {
+    "value": 369,
+    "basis": "IT",
+    "facility_mw": 442
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Epoch: 369 MW of IT load operational on 2026-04-16; Microsoft finished construction on 2026-06-23 and called it ahead of schedule."
+   },
+   "sources": [
+    "msft_2025_09_18",
+    "msft_2026_06_23",
+    "biztimes_fairwater",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "abilene_b3_8",
+   "name": "Stargate Abilene, buildings 3-8 (Crusoe for Oracle and OpenAI)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Tenant known, buildings under construction, 1 GW substation near completion at the anchor, on-site gas plant permitted.",
+   "builder": "developer",
+   "power": "both",
+   "promise": "Phase 2 (six buildings) in mid-2026 (Crusoe, 2025-03-18); the rest of the 1.2 GW online through 2026 (Crusoe via The Register, 2026-03-27).",
+   "mw": {
+    "value": 618,
+    "basis": "IT",
+    "facility_mw": 866
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Epoch: buildings 3-4 on 2026-05-23, 5-6 on 2026-09-10 (Oracle: 6 of 8 live), 7-8 about 2026-11-01; facility power 288 MW at the end of 2025 and 1,154 MW at 2026-11-01. Oracle reported all eight buildings delivered (FQ2 FY2027)."
+   },
+   "sources": [
+    "crusoe_2025_03_18",
+    "register_2026_03_27",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "prometheus_2026",
+   "name": "Meta Prometheus, 2026 buildings (New Albany, OH)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Owner and tenant are the same; buildings under construction; grid service and a permitted on-site plant (Socrates).",
+   "builder": "hyperscaler",
+   "power": "both",
+   "promise": "A 1 GW cluster online in 2026 (Mark Zuckerberg, 2025-07-14).",
+   "mw": {
+    "value": 527,
+    "basis": "IT",
+    "facility_mw": 686
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Epoch: facility power 397 MW at 2025-10-14 and 1,083 MW at 2026-11-30 (833 MW of IT load), so the 1 GW was reached in 2026. The rest of the campus (Socrates North tents, Vantage buildings) is dated to early 2027."
+   },
+   "sources": [
+    "techcrunch_2025_07_14",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "helios_p1",
+   "name": "Galaxy Helios Phase I for CoreWeave (Dickens County, TX)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "15-year CoreWeave lease, construction under way, 800 MW of approved grid power at the site.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "133 MW of IT load in the first half of 2026 (Galaxy).",
+   "mw": {
+    "value": 133,
+    "basis": "IT",
+    "facility_mw": 200
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Galaxy: Phase I delivered on schedule and on budget; rent from Q2 2026; completion announced 2026-07-06."
+   },
+   "sources": [
+    "theblock_helios",
+    "galaxy_helios",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "apld_pf1_b2",
+   "name": "Applied Digital Polaris Forge 1, building 2 for CoreWeave (Ellendale, ND)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "CoreWeave leases signed in 2025, building under construction, grid power at the campus.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "Building 2 (150 MW of IT load) in 2026 under the CoreWeave leases of 2025 (Applied Digital).",
+   "mw": {
+    "value": 150,
+    "basis": "IT",
+    "facility_mw": 203
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Applied Digital: first 75 MW phase, then the second 75 MW phase ready for service on 2026-10-02; 250 MW operating at the campus. (Epoch shows less, because it counts CoreWeave's chips.)"
+   },
+   "sources": [
+    "apld_pf1_b2",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "apld_pf2_b1p1",
+   "name": "Applied Digital Polaris Forge 2, building 1, first 75 MW phase (Harwood, ND)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "200 MW lease with an investment-grade hyperscaler signed in 2025; building under construction.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "First building online in late 2026, full capacity in 2027 (Applied Digital, October 2025 call).",
+   "mw": {
+    "value": 75,
+    "basis": "IT",
+    "facility_mw": 101
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Applied Digital, 2026-11-24: first 25 MW hall ready for service on schedule; base-build commissioning of the first 75 MW done. The mayor says power is available for one and a half of the two planned buildings."
+   },
+   "sources": [
+    "apld_pf2",
+    "apld_pf2_cro"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "iren_h1",
+   "name": "IREN Horizon 1 for Microsoft (Childress, TX)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Microsoft contract signed in 2025; the 750 MW Childress grid connection already energized.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "Horizon 1 handed over in calendar Q3 2026 (IREN).",
+   "mw": {
+    "value": 50,
+    "basis": "IT",
+    "facility_mw": 68
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "IREN: Horizon 1 delivered to and accepted by Microsoft on 2026-08-13."
+   },
+   "sources": [
+    "iren_h1",
+    "theblock_iren"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "iren_h2_4",
+   "name": "IREN Horizons 2-4 for Microsoft (Childress, TX)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Same contract and site as Horizon 1.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "Horizons 2-4 later in 2026 (IREN, 2026-08).",
+   "mw": {
+    "value": 150,
+    "basis": "IT",
+    "facility_mw": 203
+   },
+   "outcome": {
+    "on_time": 0.5,
+    "late_le_12m": 0.5,
+    "later_or_cancelled": 0,
+    "status": "pending",
+    "text": "Not confirmed at 2026-12-18. Aterio (images to 2026-10-21): Horizon 2 on track for Q4, Horizon 3 possible by December, Horizon 4 at risk; Baxtel dates Horizons 2-4 to early 2027. Scored half on time (E).",
+    "on_time_bounds": [
+     0.0,
+     1.0
+    ]
+   },
+   "sources": [
+    "theblock_iren",
+    "aterio_h4"
+   ],
+   "label": "E"
+  },
+  {
+   "id": "wulf_cb3",
+   "name": "TeraWulf CB-3 for Fluidstack (Lake Mariner, NY)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Fluidstack lease with a Google backstop, building under construction, grid power at the campus.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "About 40 MW of IT load in the first half of 2026 (2025); energization in mid-May 2026 (TeraWulf, 2026-02-26).",
+   "mw": {
+    "value": 42,
+    "basis": "IT",
+    "facility_mw": 49
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Delivered and earning lease revenue in early July 2026 (TeraWulf Q2 call); Epoch dates it to about 2026-05-31."
+   },
+   "sources": [
+    "wulf_q4_2025",
+    "wulf_q2_2026_call",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "wulf_cb4",
+   "name": "TeraWulf CB-4 for Fluidstack (Lake Mariner, NY)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Same lease and campus as CB-3.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "The full 200 MW (CB-3 and CB-4) by the end of 2026 (2025); planned for Q3 2026.",
+   "mw": {
+    "value": 168,
+    "basis": "IT",
+    "facility_mw": 196
+   },
+   "outcome": {
+    "on_time": 0.5,
+    "late_le_12m": 0.5,
+    "later_or_cancelled": 0,
+    "status": "pending",
+    "text": "Q3 2026 results (2026-11-06): 102 MW operating at 30 September, as in July; CB-4 'on track for phased delivery and rent commencement during the fourth quarter'. Not confirmed at 2026-12-18. Scored half on time (E).",
+    "on_time_bounds": [
+     0.0,
+     1.0
+    ]
+   },
+   "sources": [
+    "wulf_q3_2026",
+    "wulf_cb5_2025"
+   ],
+   "label": "E"
+  },
+  {
+   "id": "wulf_cb5",
+   "name": "TeraWulf CB-5 for Fluidstack (Lake Mariner, NY)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Lease signed in 2025; same campus.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "Operations from the second half of 2026 (TeraWulf, 2025-08-18).",
+   "mw": {
+    "value": 168,
+    "basis": "IT",
+    "facility_mw": 196
+   },
+   "outcome": {
+    "on_time": 0,
+    "late_le_12m": 1,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Q3 2026 results: CB-5 targeted to begin phased delivery in early 2027."
+   },
+   "sources": [
+    "wulf_cb5_2025",
+    "wulf_q3_2026"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "cifr_barber",
+   "name": "Cipher Barber Lake phase I for Fluidstack (Colorado City, TX)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Fluidstack lease with a Google backstop, construction under way, ERCOT grid power.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "168 MW of IT load by September 2026 (Cipher, 2025-09-25).",
+   "mw": {
+    "value": 168,
+    "basis": "IT",
+    "facility_mw": 244
+   },
+   "outcome": {
+    "on_time": 0.33,
+    "late_le_12m": 0.67,
+    "later_or_cancelled": 0,
+    "status": "pending",
+    "text": "Lease amended in September 2026: halls from Q4 2026 through Q1 2027 (design changes, tenant requirements); Cipher absorbs the first $359.3M of overrun; no delivery confirmed at 2026-12-18; Epoch dates phase I to 2026-12-30 and phase II to 2027-04-30. Scored one third on time (E).",
+    "on_time_bounds": [
+     0.0,
+     1.0
+    ]
+   },
+   "sources": [
+    "cifr_barber_2025",
+    "cifr_barber_2026",
+    "epoch_dl"
+   ],
+   "label": "E"
+  },
+  {
+   "id": "cifr_black_pearl",
+   "name": "Cipher Black Pearl, first phase for AWS (TX)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "AWS lease signed in November 2025; construction under way.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "Initial rent from 2026-10-01 (Cipher 8-K).",
+   "mw": {
+    "value": null,
+    "basis": "IT",
+    "facility_mw": null
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Capacity delivered from early August 2026, two months ahead of schedule; first lease revenue in Q3 2026. The size of the first phase is not given (the lease is 216 MW of IT load)."
+   },
+   "sources": [
+    "cifr_black_pearl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "nebius_vineland",
+   "name": "Nebius Vineland for Microsoft (NJ; third-party operator DataOne)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Microsoft contract, construction under way, temporary on-site generation and a grid connection.",
+   "builder": "miner_neocloud",
+   "power": "both",
+   "promise": "Tranches in 2025 and 2026 (Nebius, September 2025).",
+   "mw": {
+    "value": 300,
+    "basis": "IT",
+    "facility_mw": 420
+   },
+   "outcome": {
+    "on_time": 0.55,
+    "late_le_12m": 0.45,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Nebius (November 2026): just over half of the Microsoft capacity by the end of 2026, the rest in Q2 2027; the operator wound down temporary generation faster than planned and the site moves to Bloom fuel cells. Epoch: 50 MW of IT load from April 2026."
+   },
+   "sources": [
+    "nebius_tc",
+    "nebius_insider",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "socrates_south",
+   "name": "Williams Socrates South for Meta (New Albany, OH; on-site gas)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Ohio Power Siting Board approval on 2025-06-09; tenant Meta; under construction.",
+   "builder": "developer",
+   "power": "on-site",
+   "promise": "In service in Q3 2026 (Williams).",
+   "mw": {
+    "value": 200,
+    "basis": "on-site nameplate",
+    "facility_mw": 200
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "In service in August 2026; delivering 200 MW by 2026-08-28 (Cato); Epoch: fully operational by 2026-11-30."
+   },
+   "sources": [
+    "williams_socrates",
+    "cato_socrates",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "socrates_north",
+   "name": "Williams Socrates North for Meta (New Albany, OH; on-site gas)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Same approval, tenant and builder as Socrates South.",
+   "builder": "developer",
+   "power": "on-site",
+   "promise": "In service in Q3 or Q4 2026 (Williams).",
+   "mw": {
+    "value": 200,
+    "basis": "on-site nameplate",
+    "facility_mw": 200
+   },
+   "outcome": {
+    "on_time": 0.5,
+    "late_le_12m": 0.5,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Epoch: partly operational at 2026-11-30, fully operational about 2027-02-28 (projected). Scored half on time (E)."
+   },
+   "sources": [
+    "williams_socrates",
+    "aterio_socrates",
+    "epoch_dl"
+   ],
+   "label": "E"
+  },
+  {
+   "id": "lordstown_pilot",
+   "name": "SoftBank Stargate Lordstown pilot building for OpenAI (OH)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Tenant named and work under way inside existing buildings at the anchor; graded 1 by the ledger's rules, although the zoning permit was later disputed.",
+   "builder": "new_entrant",
+   "power": "grid",
+   "promise": "On track to be operational next year (SoftBank, September 2025).",
+   "mw": {
+    "value": 42,
+    "basis": "IT",
+    "facility_mw": 57
+   },
+   "outcome": {
+    "on_time": 0,
+    "late_le_12m": 0,
+    "later_or_cancelled": 1,
+    "status": "observed",
+    "text": "Not operational. WSJ (2026-12-12): OpenAI withdrew and SoftBank sold the operator (SkyVault) back to its founders; the zoning permit is disputed and the village has a moratorium on data centers."
+   },
+   "sources": [
+    "bjd_lordstown",
+    "baxtel_lordstown",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "frontier_b1",
+   "name": "Vantage Frontier, building 1 for Oracle and OpenAI (Shackelford County, TX)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "2o",
+   "grade_why": "Tenant signed and the owner dated it; the federal operating permit for the on-site plant was pending.",
+   "builder": "developer",
+   "power": "on-site",
+   "promise": "First data center delivered in the second half of 2026 (Vantage, 2025-08-19).",
+   "mw": {
+    "value": 140,
+    "basis": "IT",
+    "facility_mw": 196
+   },
+   "outcome": {
+    "on_time": 0,
+    "late_le_12m": 1,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Oracle (2026-12-14): deliveries from January 2027. Epoch: TDLR completion date 2027-02-15 for building 1."
+   },
+   "sources": [
+    "vantage_frontier",
+    "onsite_permits_frontier",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "poolside_p1",
+   "name": "Poolside Project Horizon, first 250 MW for CoreWeave (West Texas; on-site gas)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "2o",
+   "grade_why": "15-year CoreWeave lease and an owner date; no final air permit found.",
+   "builder": "new_entrant",
+   "power": "on-site",
+   "promise": "The first 250 MW begins coming online by late 2026 (Bloomberg, 2025-10-15).",
+   "mw": {
+    "value": 250,
+    "basis": "IT",
+    "facility_mw": 338
+   },
+   "outcome": {
+    "on_time": 0,
+    "late_le_12m": 0,
+    "later_or_cancelled": 1,
+    "status": "observed",
+    "text": "The CoreWeave arrangement broke down after Poolside missed the deadline for its first chip cluster (FT, via DCD and Baxtel); Poolside seeks new partners. No phase energized."
+   },
+   "sources": [
+    "bloomberg_poolside",
+    "baxtel_poolside"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "jupiter_p1",
+   "name": "Project Jupiter, first phase for Oracle and OpenAI (Dona Ana County, NM)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "2o",
+   "grade_why": "Tenant signed (Oracle, 18 years) and dated; air permits pending.",
+   "builder": "developer",
+   "power": "on-site",
+   "promise": "Up to four buildings in the first phase, operations before the end of 2026 (project materials, September 2025).",
+   "mw": {
+    "value": 600,
+    "basis": "facility",
+    "facility_mw": 600
+   },
+   "outcome": {
+    "on_time": 0,
+    "late_le_12m": 0.5,
+    "later_or_cancelled": 0.5,
+    "status": "observed",
+    "text": "Not operational. SemiAnalysis (2026-06-18): delayed to 2029 for lack of gas pipeline capacity; turbine applications withdrawn on 2026-04-27 and fuel cells filed. The company plan says 2027; the air permit was still pending at 2026-12-18. Split half and half between 2027 and later (E)."
+   },
+   "sources": [
+    "stack_jupiter",
+    "semianalysis_2026_06_18",
+    "onsite_permits_jupiter"
+   ],
+   "label": "E"
+  },
+  {
+   "id": "fermi_2026",
+   "name": "Fermi America Project Matador, 1.1 GW by the end of 2026 (Amarillo, TX)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "3",
+   "grade_why": "Air permit pending at the anchor (issued 2026-02-25); no tenant.",
+   "builder": "new_entrant",
+   "power": "both",
+   "promise": "1.1 GW online by the end of 2026 (Fermi, 2025).",
+   "mw": {
+    "value": 1100,
+    "basis": "nameplate",
+    "facility_mw": 1100
+   },
+   "outcome": {
+    "on_time": 0,
+    "late_le_12m": 0.5,
+    "later_or_cancelled": 0.5,
+    "status": "observed",
+    "text": "Fermi no longer expects it: no definitive tenant lease and no project financing; revised to about 2.0 GW by the end of 2027, subject to financing and tenants; a first 86 MW of grid power was due in the second half of 2026 (not confirmed). Split half and half between 2027 and later (E)."
+   },
+   "sources": [
+    "fermi_ptech",
+    "fermi_q1_2026"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "cloudburst_p1",
+   "name": "CloudBurst San Marcos, first 50 MW (TX; on-site gas)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "3",
+   "grade_why": "Construction start announced, no tenant; air permit issued only in 2026-11.",
+   "builder": "new_entrant",
+   "power": "on-site",
+   "promise": "Operations in Q3 2026 (Energy Transfer, 2025-02); first 50 MW phase in Q4 2026 (CloudBurst, 2025-11).",
+   "mw": {
+    "value": 50,
+    "basis": "IT",
+    "facility_mw": 68
+   },
+   "outcome": {
+    "on_time": 0,
+    "late_le_12m": 1,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "No first power found at 2026-12-18; trackers show the first building under construction with a 2027 build year. Scored late within 12 months (E)."
+   },
+   "sources": [
+    "powermag_cloudburst",
+    "wmedia_cloudburst"
+   ],
+   "label": "E"
+  },
+  {
+   "id": "joule_p1",
+   "name": "Joule Capital Partners, first phase (Millard County, UT; on-site engines)",
+   "year_due": 2026,
+   "anchor": "2025-12-31",
+   "grade_at_anchor": "3",
+   "grade_why": "Air permit pending at the anchor (issued 2026-01); no tenant.",
+   "builder": "new_entrant",
+   "power": "on-site",
+   "promise": "Initial computing capacity in 2026 (2025 coverage); tracker target Q4 2026.",
+   "mw": {
+    "value": null,
+    "basis": "nameplate",
+    "facility_mw": null
+   },
+   "outcome": {
+    "on_time": 0,
+    "late_le_12m": 0.5,
+    "later_or_cancelled": 0.5,
+    "status": "observed",
+    "text": "No power or computing found live at 2026-12-18; Joule (BNEF interview) gives building pods from Q3 2027; no anchor tenant confirmed. Split half and half (E)."
+   },
+   "sources": [
+    "bnef_joule",
+    "enr_joule",
+    "onsite_permits_joule"
+   ],
+   "label": "E",
+   "anchor_uncertain": "The 2025 reports gave 2026 for the first computing capacity, and the tracker still gives Q4 2026. A BNEF interview of unknown date gives pods from Q3 2027: if it came before the end of 2025, the phase is out of the test (sites/ontime_backtest.py shows the rates without it)."
+  },
+  {
+   "id": "abilene_p1_2025",
+   "name": "Stargate Abilene, buildings 1-2 (Crusoe for Oracle)",
+   "year_due": 2025,
+   "anchor": "2024-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Tenant known, under construction, 200 MW substation built.",
+   "builder": "developer",
+   "power": "grid",
+   "promise": "Phase 1 (two buildings, 200+ MW of IT load) energized in the first half of 2025 (Crusoe).",
+   "mw": {
+    "value": 206,
+    "basis": "IT",
+    "facility_mw": 288
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "Building 1 fully operational in late June to September 2025, building 2 on 2025-12-24 (Epoch); 'live' on 2025-09-30 (Crusoe). On time on a calendar-year basis, months late on the half year."
+   },
+   "sources": [
+    "crusoe_2025_03_18",
+    "crusoe_2025_09_30",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "wulf_core42_2025",
+   "name": "TeraWulf Core42 lease, WULF Den, CB-1 and CB-2 (Lake Mariner, NY)",
+   "year_due": 2025,
+   "anchor": "2024-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "Core42 lease signed, under construction, grid power at the campus.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "60 MW of IT load (72.5 MW gross) phased from Q1 to Q3 2025 (TeraWulf).",
+   "mw": {
+    "value": 60,
+    "basis": "IT",
+    "facility_mw": 72.5
+   },
+   "outcome": {
+    "on_time": 0.65,
+    "late_le_12m": 0.35,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "39 MW of IT load online at the end of 2025 (WULF Den, CB-1, CB-2A); CB-2B in March 2026 (TeraWulf Q4 2025 results)."
+   },
+   "sources": [
+    "wulf_core42_q3",
+    "wulf_q4_2025",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "crwv_denton_2025",
+   "name": "CoreWeave at Core Scientific Denton, the delayed powered shell (TX)",
+   "year_due": 2025,
+   "anchor": "2024-12-31",
+   "grade_at_anchor": "1",
+   "grade_why": "CoreWeave contract, conversion under way, grid power at the site.",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "Delivery in 2025 (CoreWeave's 2025 guidance).",
+   "mw": {
+    "value": null,
+    "basis": "IT",
+    "facility_mw": null
+   },
+   "outcome": {
+    "on_time": 0,
+    "late_le_12m": 1,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "CoreWeave (2025-11-10): a third-party developer behind schedule delayed one data center; 2025 revenue guide cut to $5.05-5.15B; the customer moved its schedule. Denton North fully operational by March 2026 (Epoch)."
+   },
+   "sources": [
+    "crwv_q3_2025",
+    "wsj_denton",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  },
+  {
+   "id": "apld_pf1_b1_2025",
+   "name": "Applied Digital Polaris Forge 1, building 1 (Ellendale, ND)",
+   "year_due": 2025,
+   "anchor": "2024-12-31",
+   "grade_at_anchor": "3",
+   "grade_why": "Under construction with grid power, but no signed tenant at the anchor (CoreWeave signed in 2025-05/06).",
+   "builder": "miner_neocloud",
+   "power": "grid",
+   "promise": "Building 1 (100 MW of IT load) in Q4 2025 (Applied Digital).",
+   "mw": {
+    "value": 100,
+    "basis": "IT",
+    "facility_mw": 135
+   },
+   "outcome": {
+    "on_time": 1,
+    "late_le_12m": 0,
+    "later_or_cancelled": 0,
+    "status": "observed",
+    "text": "First 50 MW ready for service on 2025-10-27; the whole 100 MW building energized in late 2025 (Applied Digital)."
+   },
+   "sources": [
+    "apld_pf1_b1",
+    "epoch_dl"
+   ],
+   "label": "F2"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "Stargate Milam County (SB Energy for OpenAI)",
+   "reason": "No year for this site: SB Energy gave only a portfolio date ('initial facilities from 2026') and OpenAI gave 1.5 GW with Lordstown 'over the next 18 months'. Trackers now date the first building to 2027-2028.",
+   "sources": [
+    "sb_energy_milam"
+   ]
+  },
+  {
+   "name": "Stargate Port Washington (Vantage Lighthouse)",
+   "reason": "No 2026 date; trackers date the first build to 2028; ground broken in December 2025.",
+   "sources": []
+  },
+  {
+   "name": "Crusoe Abilene expansion for Microsoft",
+   "reason": "Dated to mid-2027 (announced 2026-03-27).",
+   "sources": [
+    "register_2026_03_27"
+   ]
+  },
+  {
+   "name": "Hut 8 River Bend for Fluidstack and Anthropic",
+   "reason": "Dated to Q2 2027 (Q1 2027 in October 2026).",
+   "sources": [
+    "hut8_axios"
+   ]
+  },
+  {
+   "name": "New Era Energy & Digital, Texas Critical Data Centers",
+   "reason": "Its 2026 date had moved to 2027 by December 2025 (anchor rule).",
+   "sources": [
+    "newera_ppa"
+   ]
+  },
+  {
+   "name": "Prometheus Hyperscale (Evanston, WY)",
+   "reason": "Dated to 2027 by May 2025 (anchor rule).",
+   "sources": [
+    "prometheus_hyperscale_spg"
+   ]
+  },
+  {
+   "name": "Pacifico Energy GW Ranch",
+   "reason": "Dated to the first half of 2027.",
+   "sources": [
+    "pacifico_permit"
+   ]
+  },
+  {
+   "name": "CoreWeave Lancaster, PA",
+   "reason": "No dated promise found; trackers date building 1 to mid-2027.",
+   "sources": []
+  },
+  {
+   "name": "Lambda Kansas City",
+   "reason": "24 MW at launch; no outcome found.",
+   "sources": [
+    "lambda_kc"
+   ]
+  },
+  {
+   "name": "Amazon Project Rainier (New Carlisle, IN)",
+   "reason": "Opened on 2025-10-29; no earlier dated promise found.",
+   "sources": [
+    "rainier_siliconangle"
+   ]
+  },
+  {
+   "name": "Core Scientific for CoreWeave, 2026",
+   "reason": "Schedule held (485 of 590 MW billing at 2026-09-30, full 590 MW by early 2027 unchanged), but the 2026 share was not dated. It supports grade 1.",
+   "sources": [
+    "corz_q3_2026"
+   ]
+  },
+  {
+   "name": "IREN Sweetwater 1",
+   "reason": "The 1.4 GW substation was energized on its April 2026 date (announced 2026-05-01), but that is a hookup, not a data-center phase; data halls are dated to Q4 2027.",
+   "sources": [
+    "iren_sweetwater"
+   ]
+  },
+  {
+   "name": "xAI Southaven permanent plant for Colossus 2",
+   "reason": "The permanent turbines are late (supply-chain delays), but the site ran on temporary units, so its power was not late.",
+   "sources": []
+  }
+ ],
+ "sources": [
+  {
+   "id": "msft_2025_09_18",
+   "publisher": "Microsoft",
+   "date": "2025-09-18",
+   "title": "Made in Wisconsin: The world's most powerful AI datacenter",
+   "url": "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/",
+   "label": "F2"
+  },
+  {
+   "id": "msft_2026_06_23",
+   "publisher": "Microsoft",
+   "date": "2026-06-23",
+   "title": "Microsoft completes construction on first datacenter facility in Mount Pleasant, Wisconsin",
+   "url": "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/",
+   "label": "F2"
+  },
+  {
+   "id": "biztimes_fairwater",
+   "publisher": "BizTimes",
+   "date": "2026",
+   "title": "Microsoft starts bringing Mount Pleasant data center online",
+   "url": "https://biztimes.com/microsoft-starts-bringing-mount-pleasant-data-center-online/",
+   "label": "F2"
+  },
+  {
+   "id": "epoch_dl",
+   "publisher": "Epoch AI",
+   "date": "2026-12-15",
+   "title": "Frontier Data Centers download: data_center_timelines.csv (local copy data/epoch_20261215)",
+   "url": "https://epoch.ai/data/ai-data-centers",
+   "label": "F"
+  },
+  {
+   "id": "crusoe_2025_03_18",
+   "publisher": "Crusoe",
+   "date": "2025-03-18",
+   "title": "Crusoe expands AI data center campus in Abilene to 1.2 gigawatts",
+   "url": "https://www.crusoe.ai/resources/newsroom/crusoe-expands-ai-data-center-campus-in-abilene-to-1-2-gigawatts",
+   "label": "F2"
+  },
+  {
+   "id": "crusoe_2025_09_30",
+   "publisher": "Crusoe",
+   "date": "2025-09-30",
+   "title": "Crusoe announces flagship Abilene data center is live",
+   "url": "https://crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live",
+   "label": "F2"
+  },
+  {
+   "id": "register_2026_03_27",
+   "publisher": "The Register",
+   "date": "2026-03-27",
+   "title": "Microsoft takes up residence next to OpenAI, Oracle at Crusoe's 900 MW Texas datacenter expansion",
+   "url": "https://www.theregister.com/2026/03/27/microsoft_ai_crusoe/",
+   "label": "F2"
+  },
+  {
+   "id": "techcrunch_2025_07_14",
+   "publisher": "TechCrunch",
+   "date": "2025-07-14",
+   "title": "Mark Zuckerberg says Meta is building a 5GW AI data center",
+   "url": "https://techcrunch.com/2025/07/14/mark-zuckerberg-says-meta-is-building-a-5gw-ai-data-center",
+   "label": "F2"
+  },
+  {
+   "id": "theblock_helios",
+   "publisher": "The Block",
+   "date": "2026-07-07",
+   "title": "Galaxy delivers 133 MW of critical IT load to CoreWeave as Helios bitcoin mine turns AI hub",
+   "url": "https://www.theblock.co/post/407396/galaxy-delivers-133-mw-of-critical-it-load-to-coreweave-as-helios-bitcoin-mine-turns-ai-hub",
+   "label": "F2"
+  },
+  {
+   "id": "galaxy_helios",
+   "publisher": "Galaxy",
+   "date": "2026-07-06",
+   "title": "Galaxy completes Phase I of its Helios data center campus",
+   "url": "https://www.galaxy.com/newsroom/galaxy-completes-phase-i-of-its-helios-data-center-campus",
+   "label": "F2"
+  },
+  {
+   "id": "apld_pf1_b2",
+   "publisher": "Applied Digital via Barchart",
+   "date": "2026-10",
+   "title": "Applied Digital delivers second building at Polaris Forge 1",
+   "url": "https://www.barchart.com/story/news/3082511/applied-digital-delivers-second-building-at-polaris-forge-1",
+   "label": "F2"
+  },
+  {
+   "id": "apld_pf1_b1",
+   "publisher": "Applied Digital via Nasdaq",
+   "date": "2025-11",
+   "title": "Applied Digital completes Phase II ready for service at Polaris Forge 1, fully energizing first 100 MW building",
+   "url": "https://www.nasdaq.com/press-release/applied-digital-completes-phase-ii-ready-service-polaris-forge-1-fully-energizing",
+   "label": "F2"
+  },
+  {
+   "id": "apld_pf2",
+   "publisher": "Valley News Live",
+   "date": "2026-12-02",
+   "title": "Applied Digital says first 25 MW of Harwood data center is ready for service",
+   "url": "https://www.valleynewslive.com/2026/12/02/applied-digital-says-first-25-mw-harwood-data-center-is-ready-service/",
+   "label": "F2"
+  },
+  {
+   "id": "apld_pf2_cro",
+   "publisher": "Construction Review Online",
+   "date": "2026-11-24",
+   "title": "Applied Digital Polaris Forge 2: 25 MW ready, $5B lease",
+   "url": "https://constructionreviewonline.com/applied-digital-polaris-forge-2-25-mw-ready-5b-lease/",
+   "label": "F2"
+  },
+  {
+   "id": "iren_h1",
+   "publisher": "IREN",
+   "date": "2026-08-13",
+   "title": "IREN delivers Horizon 1 to Microsoft and achieves NVIDIA Exemplar Cloud status on GB300 NVL72",
+   "url": "https://irisenergy.gcs-web.com/news-releases/news-release-details/iren-delivers-horizon-1-microsoft-and-achieves-nvidia-exemplar",
+   "label": "F2"
+  },
+  {
+   "id": "theblock_iren",
+   "publisher": "The Block",
+   "date": "2026-08-17",
+   "title": "IREN delivers first of four AI cloud deployments to Microsoft under $9.7 billion deal",
+   "url": "https://theblock.co/news/business/2026-08-17-iren-delivers-first-four-ai-cloud-deployments-microsoft-under-9-7-billion-deal-412016",
+   "label": "F2"
+  },
+  {
+   "id": "aterio_h4",
+   "publisher": "Aterio",
+   "date": "2026-10",
+   "title": "Aterio identifies potential Horizon 4 delivery risk",
+   "url": "https://www.aterio.io/blog/aterio-identifies-potential-horizon-4-delivery-risk",
+   "label": "F2"
+  },
+  {
+   "id": "wulf_q4_2025",
+   "publisher": "TeraWulf via Barchart",
+   "date": "2026-02-26",
+   "title": "TeraWulf reports fourth quarter and full year 2025 results",
+   "url": "https://www.barchart.com/story/news/453189/terawulf-reports-fourth-quarter-and-full-year-2025-results",
+   "label": "F2"
+  },
+  {
+   "id": "wulf_q2_2026_call",
+   "publisher": "The Motley Fool",
+   "date": "2026-08-12",
+   "title": "TeraWulf (WULF) Q2 2026 earnings call transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/08/12/terawulf-wulf-q2-2026-earnings-call-transcript/",
+   "label": "F2"
+  },
+  {
+   "id": "wulf_q3_2026",
+   "publisher": "TeraWulf via FinancialContent",
+   "date": "2026-11-06",
+   "title": "TeraWulf reports third quarter 2026 results",
+   "url": "https://www.financialcontent.com/article/gnwcq-2026-11-6-terawulf-reports-third-quarter-2026-results",
+   "label": "F2"
+  },
+  {
+   "id": "wulf_cb5_2025",
+   "publisher": "TeraWulf via Barchart",
+   "date": "2025-08-18",
+   "title": "TeraWulf announces Fluidstack expansion with 160 MW CB-5 lease at Lake Mariner",
+   "url": "https://www.barchart.com/story/news/34218778/terawulf-announces-fluidstack-expansion-with-160-mw-cb-5-lease-at-lake-mariner",
+   "label": "F2"
+  },
+  {
+   "id": "wulf_core42_q3",
+   "publisher": "TeraWulf via Barchart",
+   "date": "2025-11-10",
+   "title": "TeraWulf reports third quarter 2025 results",
+   "url": "https://www.barchart.com/story/news/36032388/terawulf-reports-third-quarter-2025-results",
+   "label": "F2"
+  },
+  {
+   "id": "cifr_barber_2025",
+   "publisher": "Cipher Mining via Barchart",
+   "date": "2025-09-25",
+   "title": "Cipher Mining signs 168 MW, 10-year AI hosting agreement with Fluidstack",
+   "url": "https://www.barchart.com/story/news/35028078/cipher-mining-signs-168-mw-10-year-ai-hosting-agreement-with-fluidstack",
+   "label": "F2"
+  },
+  {
+   "id": "cifr_barber_2026",
+   "publisher": "Blockspace",
+   "date": "2026-09",
+   "title": "Cipher Digital inks $5.2B 10-year extension with Fluidstack",
+   "url": "https://blockspace.media/insight/cipher-digital-inks-5-2b-10-year-extension-with-fluidstack/",
+   "label": "F2"
+  },
+  {
+   "id": "cifr_black_pearl",
+   "publisher": "Blockspace",
+   "date": "2026-08",
+   "title": "Cipher Digital delivers Black Pearl capacity early, adds 900 MW Apollo option: Q2 earnings",
+   "url": "https://blockspace.media/insight/cipher-digital-delivers-black-pearl-900mw-apollo/",
+   "label": "F2"
+  },
+  {
+   "id": "nebius_tc",
+   "publisher": "TechCrunch",
+   "date": "2026-11-12",
+   "title": "Nebius tests the neocloud playbook with $40 billion in planned spending",
+   "url": "https://techcrunch.com/2026/11/12/nebius-tests-the-neocloud-playbook-with-40-billion-in-planned-spending/",
+   "label": "F2"
+  },
+  {
+   "id": "nebius_insider",
+   "publisher": "The AI Insider",
+   "date": "2026-11-16",
+   "title": "Nebius plans $40B 2027 spend as AI data centre delays test Microsoft deal",
+   "url": "https://theaiinsider.tech/2026/11/16/nebius-plans-40b-2027-spend-as-ai-data-centre-delays-test-microsoft-deal/",
+   "label": "F2"
+  },
+  {
+   "id": "williams_socrates",
+   "publisher": "Williams",
+   "date": "2025-2026",
+   "title": "Socrates Power Solution Facilities",
+   "url": "https://www.williams.com/expansion-project/socrates-power-solution-facilities/",
+   "label": "F2"
+  },
+  {
+   "id": "cato_socrates",
+   "publisher": "Cato Institute",
+   "date": "2026-08-28",
+   "title": "Socrates South shows benefits of consumer-regulated electricity",
+   "url": "https://www.cato.org/blog/socrates-south-shows-benefits-consumer-regulated-electricity",
+   "label": "F2"
+  },
+  {
+   "id": "aterio_socrates",
+   "publisher": "Aterio",
+   "date": "2026",
+   "title": "Socrates: Williams is building a 2 GW off-grid power fleet for Meta in New Albany, Ohio",
+   "url": "https://www.aterio.io/blog/socrates-williams-2gw-behind-the-meter-power-meta-new-albany-ohio",
+   "label": "F2"
+  },
+  {
+   "id": "bjd_lordstown",
+   "publisher": "Business Journal Daily",
+   "date": "2025-09",
+   "title": "Lordstown data center to be operational next year",
+   "url": "https://businessjournaldaily.com/lordstown-data-center-to-be-operational-next-year/",
+   "label": "F2"
+  },
+  {
+   "id": "baxtel_lordstown",
+   "publisher": "Baxtel",
+   "date": "2026-12",
+   "title": "OpenAI's Lordstown Stargate site is down to a 42 MW pilot, and that is in doubt",
+   "url": "https://baxtel.com/news/openai-s-lordstown-stargate-site-is-down-to-a-42-mw-pilot-and-that-is-in-doubt",
+   "label": "F2"
+  },
+  {
+   "id": "vantage_frontier",
+   "publisher": "Vantage Data Centers via Business Wire",
+   "date": "2025-08-19",
+   "title": "Vantage Data Centers unveils plans for Frontier, a $25B mega campus in Texas",
+   "url": "https://www.businesswire.com/news/home/20250819333311/en",
+   "label": "F2"
+  },
+  {
+   "id": "onsite_permits_frontier",
+   "publisher": "This project",
+   "date": "2026-12-18",
+   "title": "sites/inputs/onsite_permits.json, entry frontier (Oracle, 2026-12-14: deliveries from January 2027)",
+   "url": "",
+   "label": "I"
+  },
+  {
+   "id": "bloomberg_poolside",
+   "publisher": "Bloomberg",
+   "date": "2025-10-15",
+   "title": "AI startup Poolside teams with CoreWeave on massive data center",
+   "url": "https://www.bloomberg.com/news/articles/2025-10-15/ai-startup-poolside-teams-with-coreweave-on-massive-data-center",
+   "label": "F2"
+  },
+  {
+   "id": "baxtel_poolside",
+   "publisher": "Baxtel",
+   "date": "2026",
+   "title": "Poolside pursues new partners for Texas data center following CoreWeave deal breakdown",
+   "url": "https://baxtel.com/news/poolside-pursues-new-partners-for-texas-data-center-following-coreweave-deal-breakdown",
+   "label": "F2"
+  },
+  {
+   "id": "stack_jupiter",
+   "publisher": "STACK Infrastructure",
+   "date": "2025-09",
+   "title": "Project Jupiter: investing in Dona Ana's future",
+   "url": "https://www.stackinfra.com/wp-content/uploads/2025/09/Project-Jupiter-Investing-in-Dona-Anas-Future.pdf",
+   "label": "F2"
+  },
+  {
+   "id": "semianalysis_2026_06_18",
+   "publisher": "SemiAnalysis",
+   "date": "2026-06-18",
+   "title": "Stop saying half of 2026 US datacenter capacity is canceled (free part)",
+   "url": "https://newsletter.semianalysis.com/p/stop-saying-half-of-2026-us-datacenter",
+   "label": "F"
+  },
+  {
+   "id": "onsite_permits_jupiter",
+   "publisher": "This project",
+   "date": "2026-12-18",
+   "title": "sites/inputs/onsite_permits.json, entry jupiter (air permit pending; company plan 2027)",
+   "url": "",
+   "label": "I"
+  },
+  {
+   "id": "fermi_ptech",
+   "publisher": "Power Technology",
+   "date": "2026",
+   "title": "Fermi America: construction of the Firebirds power plant",
+   "url": "https://www.power-technology.com/news/fermi-america-construction-firebirds-power-plant/",
+   "label": "F2"
+  },
+  {
+   "id": "fermi_q1_2026",
+   "publisher": "Fermi via Barchart",
+   "date": "2026",
+   "title": "Fermi Inc. outlines Fermi 2.0 strategic evolution and reports first quarter 2026 financial results",
+   "url": "https://www.barchart.com/story/news/1927021/fermi-inc-outlines-fermi-2-0-strategic-evolution-and-reports-first-quarter-2026-financial-results",
+   "label": "F2"
+  },
+  {
+   "id": "powermag_cloudburst",
+   "publisher": "POWER",
+   "date": "2025-02",
+   "title": "Energy Transfer will provide natural gas to Texas data center project",
+   "url": "https://www.powermag.com/energy-transfer-will-provide-natural-gas-to-texas-data-center-project",
+   "label": "F2"
+  },
+  {
+   "id": "wmedia_cloudburst",
+   "publisher": "W.Media",
+   "date": "2025-11",
+   "title": "CloudBurst breaks ground on 1.2 GW AI data center in Texas",
+   "url": "https://w.media/cloudburst-breaks-ground-on-1-2-gw-ai-data-center-in-texas/",
+   "label": "F2"
+  },
+  {
+   "id": "bnef_joule",
+   "publisher": "BloombergNEF",
+   "date": "2025-2026",
+   "title": "US data center builder goes off grid to speed deployments",
+   "url": "https://about.bnef.com/insights/data-centers/us-data-center-builder-goes-off-grid-to-speed-deployments/",
+   "label": "F2"
+  },
+  {
+   "id": "enr_joule",
+   "publisher": "ENR",
+   "date": "2025",
+   "title": "Joule, Caterpillar partner to deliver Utah's largest data center campus",
+   "url": "https://www.enr.com/articles/61225-joule-caterpillar-partner-to-deliver-utahs-largest-data-center-campus",
+   "label": "F2"
+  },
+  {
+   "id": "onsite_permits_joule",
+   "publisher": "This project",
+   "date": "2026-12-18",
+   "title": "sites/inputs/onsite_permits.json, entry joule (permit issued 2026-01; tracker target Q4 2026)",
+   "url": "",
+   "label": "I"
+  },
+  {
+   "id": "crwv_q3_2025",
+   "publisher": "SiliconANGLE",
+   "date": "2025-11-10",
+   "title": "CoreWeave's stock wavers on data center delay, lower revenue forecast",
+   "url": "https://siliconangle.com/2025/11/10/coreweaves-stock-wavers-data-center-delay-lower-revenue-forecast/",
+   "label": "F2"
+  },
+  {
+   "id": "wsj_denton",
+   "publisher": "Yahoo Finance (WSJ report)",
+   "date": "2025-11",
+   "title": "Summer weather delayed CoreWeave Denton site as company sheds $33B: WSJ",
+   "url": "https://finance.yahoo.com/news/summer-weather-delayed-coreweave-denton-161453750.html",
+   "label": "F2"
+  },
+  {
+   "id": "corz_q3_2026",
+   "publisher": "Magica",
+   "date": "2026-11",
+   "title": "Core Scientific Q3 2026 AI colocation revenue",
+   "url": "https://magica.com/news/core-scientific-q3-2026-ai-colocation-revenue",
+   "label": "F2"
+  },
+  {
+   "id": "iren_sweetwater",
+   "publisher": "IREN via GlobeNewswire",
+   "date": "2026-05-01",
+   "title": "IREN announces successful energization of Sweetwater 1",
+   "url": "https://www.globenewswire.com/news-release/2026/05/01/3286213/0/en/index.html",
+   "label": "F2"
+  },
+  {
+   "id": "sb_energy_milam",
+   "publisher": "OpenAI",
+   "date": "2025",
+   "title": "Stargate SB Energy partnership",
+   "url": "https://openai.com/index/stargate-sb-energy-partnership/",
+   "label": "F2"
+  },
+  {
+   "id": "hut8_axios",
+   "publisher": "Axios New Orleans",
+   "date": "2026-10-07",
+   "title": "First look: Hut 8's under-construction Louisiana data center",
+   "url": "https://www.axios.com/local/new-orleans/2026/10/07/data-center-louisiana-hut-8-anthropic",
+   "label": "F2"
+  },
+  {
+   "id": "pacifico_permit",
+   "publisher": "Pacifico Energy via Business Wire",
+   "date": "2026-01-26",
+   "title": "Pacifico Energy secures 7.65 GW power generation permit for GW Ranch project",
+   "url": "https://www.businesswire.com/news/home/20260126236053/en/Pacifico-Energy-Secures-7.65-GW-Power-Generation-Permit-for-GW-Ranch-Project",
+   "label": "F2"
+  },
+  {
+   "id": "newera_ppa",
+   "publisher": "Data Center Dynamics (search text)",
+   "date": "2026",
+   "title": "New Era signs 20-year gas PPA with Vistra subsidiary to power 250MW data center in Ector County, Texas",
+   "url": "https://datacenterdynamics.com/en/news/new-era-signs-20-year-gas-ppa-with-vistra-subsidiary-to-power-250mw-data-center-in-ector-county-texas",
+   "label": "F2"
+  },
+  {
+   "id": "lambda_kc",
+   "publisher": "Lambda",
+   "date": "2025-10-28",
+   "title": "Lambda doubles down on Midwest expansion, to build AI factory in Kansas City, MO",
+   "url": "https://lambda.ai/blog/lambda-to-build-a-100mw-ai-factory-in-kansas-city-mo",
+   "label": "F2"
+  },
+  {
+   "id": "rainier_siliconangle",
+   "publisher": "SiliconANGLE",
+   "date": "2025-10-29",
+   "title": "AWS opens $11B Project Rainier data center campus built for Anthropic",
+   "url": "https://siliconangle.com/2025/10/29/aws-opens-11b-project-rainier-data-center-campus-built-anthropic/",
+   "label": "F2"
+  },
+  {
+   "id": "prometheus_hyperscale_spg",
+   "publisher": "S&P Global Market Intelligence",
+   "date": "2025-05",
+   "title": "Developer looks to CO2 removal to offset gas-powered datacenter in Wyoming",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2025/5/developer-looks-to-co2-removal-to-offset-gaspowered-datacenter-in-wyoming-88827252",
+   "label": "F2"
+  }
+ ]
+}

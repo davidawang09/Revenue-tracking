@@ -89,6 +89,11 @@
    "text": "Mid rates; 70% of the 2028 slip also lands in 2029 (2029 is otherwise as in the model).",
    "rates": "mid",
    "k29_from_2028_slip": true
+  },
+  {
+   "id": "backtest",
+   "text": "Back-test rates: what named 2025-2026 projects kept, by grade, with a prior at the mid rates (sites/out/ontime_backtest.json; WORKPLAN row 39).",
+   "rates": "backtest"
   }
  ],
  "evidence": [
