@@ -3377,7 +3377,9 @@ stress is already priced (Oracle's CDS at 385 bp, about a 27% risk-neutral
 power data adds nothing. New Applied Digital site notes yield 9.6-9.8% in
 December against 7.0% in June. The main tab has the section "What the market
 prices, against our map", with links from the decision page, and the summary
-report has a short version in section 1. Next (row 45): fold Applied Digital's
+report has a short version in section 1. The decision page of both lists the
+finding as the third item of "Where we differ from the Street" ("Credit prices
+the payer, not the power"). Next (row 45): fold Applied Digital's
 Delta Forge 1 notes and TeraWulf's Kentucky notes into `debt_by_site.json` when
 their closings are found, and look for a secondary price for El Paso and DDTL 4.5.
 

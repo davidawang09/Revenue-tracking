@@ -954,6 +954,7 @@ def sec_decision():
 <li>If the money comes, it buys mostly price, not more chips: in 2027 the chips it would fund pass the factories’ ceiling in {pce(t7['p_gw_if_met_above_physical'])} of draws. So a capex beat raises the chip makers’ rent first and the GW count second.</li>
 <li>The test is the 2027 guides of Alphabet, Amazon, Meta and Microsoft: ${hu(cx[1])}B or less says money caps chips; more than ${hu(cx[2])}B says money is ample. Section 9 gives the signposts that select a world: the capex guides, and the 2027 delivery counts from March 2027.</li>
 </ul>
+{street_credit()}
 </section>"""
 
 
@@ -1234,6 +1235,20 @@ def link_path(lid, years=("2026", "2027", "2028", "2030")):
 
 
 # ---------------------------------------------------------------- market check (WP22, 18 December 2026) ----
+def street_credit():
+    """Third Street item on the Decision page: credit prices the payer, not the power (from the market check)."""
+    pr = {p["id"]: p for p in MC["pairs"]}
+    g_lo = pr["pair_meta"]["market_gap_bp"][0] / 100
+    g_hi = pr["pair_coreweave_meta"]["market_gap_bp"][1] / 100
+    l_lo, l_hi = pr["pair_meta"]["late_share_gap_pt"], pr["pair_coreweave_meta"]["late_share_gap_pt"]
+    return f"""<p>{lb('I')} <b>Credit prices the payer, not the power.</b></p>
+<ul class="pts">
+<li>At issue, the leg with weak power evidence cost only {hu(g_lo, 1)}{NDASH}{hu(g_hi, 2)} points more in two pairs with one payer (El Paso over Hyperion for Meta; DDTL 4.5 over DDTL 4 for CoreWeave’s Meta contract). Our map puts {hu(l_lo)}{NDASH}{hu(l_hi)} points more of its 2027{NDASH}2028 dollars late {lb('E')}.</li>
+<li>Where trouble is in the news (Project Jupiter, CoreWeave’s unsecured bonds, Oracle’s CDS), the price already carries it, and power data adds nothing.</li>
+<li>The test is a secondary price for El Paso or DDTL 4.5, and their 2027 power dates. <a href="#market">Section 1</a> sets the prices against our map.</li>
+</ul>"""
+
+
 def market_block():
     """Reported credit prices against our power map: pairs with one payer, and the names where stress is already priced."""
     pr = {p["id"]: p for p in MC["pairs"]}
@@ -1274,7 +1289,7 @@ def market_block():
               colw=["19%", "31%", "31%", "19%"])
     df = dr["apld_new_issue_ytm_pct"]["apld_df1"]
     return f"""
-<h3>What the credit market prices, against our map ({AS_OF})</h3>
+<h3 id="market">What the credit market prices, against our map ({AS_OF})</h3>
 <p class="note pre">Conviction: medium on the pattern, low on the size of any mispricing (we have not seen the draw terms or the long-stop dates). Prices are as reported {lb('Fs')}; yields, default chances and shares are ours {lb('E')}. Source: <code>supply/credit/out/market_check.json</code>.</p>
 <p><b>The market prices who pays and news of trouble, not missing power evidence.</b> In the two pairs with prices at issue, the leg with weak power evidence cost only {hu(g_lo, 1)}{NDASH}{hu(g_hi, 2)} points more, while our map puts {hu(l_lo)}{NDASH}{hu(l_hi)} points more of its 2027{NDASH}2028 dollars late. Project Jupiter fell only after its permit and pipeline delays reached the press.</p>
 {t}
