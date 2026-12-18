@@ -20,9 +20,9 @@ for y in ('2026', '2027', '2028', '2029', '2030'):
     rows.append("{panel:'pool', slug:'y%s', year:%s, mem:%s, nv:%s, fc:%s, oc:%s, pw:%s, p10:%s, p50:%s, p90:%s}" % (
         y, y, h(g['memory'][y], 1), h(g['merchant_gpu'][y], 1), h(g['foundry_custom'][y], 1), h(g['other_chip'][y], 1), h(g['power_side'][y], 1), h(t[0]), h(t[1]), h(t[2])))
 short = {
- 'memory_dram': ('Standard DRAM (DDR5, LPDDR)', '2027 short → 2028 surplus'),
+ 'memory_dram': ('Standard DRAM (DDR5, LPDDR)', '2027 short → surplus 2028–30'),
  'memory_nand': ('NAND flash and SSDs', 'surplus from 2027'),
- 'memory_hbm': ('HBM (SK hynix, Samsung, Micron)', '2027 contracted; 2028 open'),
+ 'memory_hbm': ('HBM (SK hynix, Samsung, Micron)', '2027 contracted; surplus from 2028'),
  'nvidia': ('Merchant accelerators (Nvidia)', '2027 tight → 2028 loose'),
  'tsmc': ('Logic and CoWoS (TSMC)', '2027 binds → 2028 tight'),
  'custom_asic': ('Custom-chip partners (Broadcom)', 'tight; grows with volume'),

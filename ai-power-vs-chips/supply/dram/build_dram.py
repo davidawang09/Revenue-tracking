@@ -15,8 +15,14 @@ Method
   5. Memory inside one facility GW of AI (HBM, host DRAM, SSD) and its share of the AI IT bill.
   6. The memory bill for general-purpose servers at the five US hyperscalers, as a share of their capex, and
      the factors for a 'memory tax' case of the money model (supply/money/build_money.py).
+  7. Bits sold by product, for the rent model.
+  8. WS25 (2026-12-18): 2029-2030, fab by fab (inputs/dram_2030_inputs.json). Wafer adds by maker, slipped when
+     the price fell the year before; HBM bits set by the gap model's chip count (not the makers' plan), so the
+     front-end wafers that HBM does not use go to standard DRAM; demand by use at the year-before price; the
+     price clears the market, with the makers holding back output as it falls and a long-term-agreement floor.
+     Its own random stream, so the 2026-2028 results do not move. Base, makers' and bear cases on the same draws.
 
-Reads: inputs/dram_inputs.json; supply/hbm/out/hbm_balance.json; supply/money/inputs/money_inputs.json;
+Reads: inputs/dram_inputs.json; inputs/dram_2030_inputs.json (WS25); supply/hbm/out/hbm_balance.json; supply/money/inputs/money_inputs.json;
 supply/money/out/money_balance.json; model/results/gap_results_v4.json.
 Run from ai-power-vs-chips/:
   python3 supply/dram/build_dram.py supply/dram/inputs/dram_inputs.json supply/dram/out/dram_balance.json
@@ -65,11 +71,13 @@ W = P["wafers"]
 yld = np.clip(d(W["in_year_yield"]), 0.05, 0.6)
 end, eff, makers_out = {y: np.zeros(N) for y in (2025, 2026, 2027, 2028)}, {y: np.zeros(N) for y in YRS}, {}
 big3_eff = {y: np.zeros(N) for y in YRS}
+ebm = {}                                         # year-end wafers by maker, kept for WS25
 for m, s in W["makers"].items():
     e = {2025: d(s["end_2025"])}
     for y in YRS:
         e[y] = e[y - 1] + np.maximum(d(s["add_%d" % y]), 0.0)
     f = {y: e[y - 1] + yld * (e[y] - e[y - 1]) for y in YRS}
+    ebm[m] = e
     for y in e:
         end[y] = end[y] + e[y]
     for y in YRS:
@@ -158,10 +166,11 @@ def yr_avg(idx, y):
 
 
 cd = d(PR["cost_decline_per_year"])
-price_out, rent_mult = {}, {}
+price_out, rent_mult, cn = {}, {}, {}             # cn: cost share and normal margin by product, kept for WS25
 for prod, key, block in (("standard_dram", "standard_dram_qoq", PR["standard_dram_qoq"]), ("nand", "nand_qoq", PR["nand_qoq"])):
     c0 = d(PR["cost_share_of_price_now"][prod])
     n0 = d(PR["normal_margin"][prod])
+    cn[prod] = (c0, n0)
     for name, qoq in block.items():
         idx = path(qoq)
         a27, a28 = yr_avg(idx, 2027), yr_avg(idx, 2028)
@@ -305,6 +314,362 @@ for_ledger = {
                       "state": state_of(n_ratio[y])} for y in YRS},
 }
 
+# ---------- 8) WS25 (2026-12-18): 2029-2030, fab by fab ----------
+# Reads inputs/dram_2030_inputs.json. Its own random stream (seed, 2029), so every result above stays as it
+# was. All WS25 draws are made first, in a fixed order; the base and the two cases then run on the same draws.
+# Each year's demand curve goes through the year before (last price, last bits wanted x growth); the price is
+# the one at which buyers take the bits on offer. The makers cut wafer starts as the price falls (discipline)
+# and, as a hard floor, below a set operating margin.
+X = json.load(open(os.path.join(HERE, "inputs", "dram_2030_inputs.json")))
+r25 = np.random.default_rng([int(X["seed"]), 2029])
+Y25 = (2029, 2030)
+XW, XH, XS, XN, XC = X["wafers"], X["hbm"], X["standard_dram"], X["nand"], X["cases"]
+MK = list(XW["makers"])
+
+
+def d25(trip):
+    return tp(r25.standard_normal(N), *trip)
+
+
+add25 = {m: {y: np.maximum(d25(XW["makers"][m]["add_%d" % y]), 0.0) for y in Y25} for m in MK}
+DRAWS = {
+    "defer": np.clip(d25(XW["deferral"]), 0.0, 0.9),
+    "gb29": d25(XH["gb_per_kw_vs_2027"]),
+    "gb30": d25(XH["gb_per_kw_growth_2030"]),
+    "spc": d25(XH["ship_per_content_change"]),
+    "plan_g": d25(XH["plan_growth"]),
+    "take29": np.clip(d25(XH["share_of_excess_taken"]["2029"]), 0.0, 1.0),
+    "take30": np.clip(d25(XH["share_of_excess_taken"]["2030"]), 0.0, 1.0),
+    "relh": np.clip(d25(XH["stock_release_share"]), 0.0, 1.0),
+    "bpwh29": d25(XH["bits_per_wafer_growth"]),
+    "bpwh30": d25(XH["bits_per_wafer_growth"]),
+    "talks": d25(XH["talks_factor"]),
+    "beta": d25(XH["pass_through"]),
+    "gen": d25(XH["generation_premium"]),
+    "bpws": d25(XS["bits_per_wafer_growth"]),
+}
+for k_, v_ in XS["demand_growth"].items():
+    for y in Y25:
+        DRAWS["g_%s_%d" % (k_, y)] = d25(v_[str(y)])
+DRAWS.update({
+    "bstock": d25(XS["buyer_stock_change_2029"]),
+    "rels": np.clip(d25(XS["stock_release_2029"]), 0.0, 1.0),
+    "eps": np.clip(d25(XS["elasticity"]), 0.2, 1.5),
+    "kap": np.clip(d25(XS["discipline"]), 0.0, 0.8),
+    "mcut": d25(XS["cut_margin"]),
+    "flta": np.clip(d25(XS["lta_floor_share"]), 0.0, 1.0),
+    "gmf": d25(XS["lta_floor_gross_margin"]),
+    "dep": np.maximum(d25(XS["depreciation_drag"]), 0.0),
+    "mk_g": d25(XC["makers"]["demand_growth"]),
+    "n_sg": d25(XN["bit_supply_growth"]),
+    "n_dg": d25(XN["bit_demand_growth"]),
+    "n_rel": np.clip(d25(XN["stock_release_2029"]), 0.0, 1.0),
+    "n_eps": np.clip(d25(XN["elasticity"]), 0.2, 2.0),
+    "n_kap": np.clip(d25(XN["discipline"]), 0.0, 0.8),
+    "n_mcut": d25(XN["cut_margin"]),
+})
+chips25 = {y: tp(zc, *base[y]["chip_global"]) for y in Y25}          # the WS24 chip draw: a high-chip world stays high
+c0s, n0s = cn["standard_dram"]
+c0n, n0n = cn["nand"]
+FIX, COGS = XS["underuse_fixed_share"], XS["cogs_share_of_unit_cost"]
+SEGS = ("ai_host_content", "general_server", "mobile", "pc", "other")
+
+
+def clear(W, p_prev, sup_, rel_, eps_, kap_, p_ref, p_floor):
+    """Price at which buyers take the bits on offer. Demand: W x (p_prev / p)^eps, W = bits wanted at last
+    year's price. Offer: utilization x sup_ + rel_, utilization = 1 - kap x (fall of p below p_ref). Hard floor:
+    p_floor (the makers cut wafer starts as far as needed). Returns price, bits sold, utilization."""
+    lo, hi = 1e-3 * p_ref, 10.0 * p_ref
+    for _ in range(70):
+        m = np.sqrt(lo * hi)
+        u = 1.0 - kap_ * np.clip(1.0 - m / p_ref, 0.0, 1.0)
+        ex = W * (p_prev / m) ** eps_ - (u * sup_ + rel_)
+        lo, hi = np.where(ex > 0, m, lo), np.where(ex > 0, hi, m)
+    p = np.maximum(np.sqrt(lo * hi), p_floor)
+    sold = np.minimum(W * (p_prev / p) ** eps_, sup_ + rel_)
+    util = np.clip((sold - rel_) / sup_, 0.05, 1.0)
+    return p, sold, util
+
+
+def ws25(case="base", fix=None):
+    """One pass for 2029-2030. case: base, makers or bear (inputs: cases). fix: {draw name: value} holds one
+    driver at a set value in every run (sensitivities)."""
+    cs = XC.get(case, {}) if case != "base" else {}
+    D_ = dict(DRAWS)
+    for k_, key in (("take29", "share_of_excess_taken"), ("take30", "share_of_excess_taken"), ("relh", "hbm_stock_release_share"),
+                    ("defer", "deferral"), ("kap", "discipline"), ("bstock", "buyer_stock_change_2029"), ("talks", "talks_factor"),
+                    ("rels", "std_stock_release")):
+        if key in cs:
+            D_[k_] = np.full(N, float(cs[key]))
+    ch = dict(chips25)
+    for k_, v_ in (fix or {}).items():
+        if k_ == "chips_quantile":
+            zq = {0.1: -Z90, 0.9: Z90}[v_]
+            ch = {y: np.full(N, tp(np.array([zq]), *base[y]["chip_global"])[0]) for y in Y25}
+        else:
+            D_[k_] = np.full(N, float(v_))
+    anc = cs.get("anchor", "base")
+    pr = {2027: rent_mult["standard_dram_" + anc][0], 2028: rent_mult["standard_dram_" + anc][1]}
+    kf = {2028: (1 - cd) ** 2.0}
+    kf[2029] = (1 - cd) ** 3.0 * (1 + D_["dep"])
+    kf[2030] = (1 - cd) ** 4.0 * (1 + 1.5 * D_["dep"])
+
+    # HBM: bits sold = need - buyers' stock used + the share of the plan above need that buyers still take
+    gb = {2029: gbkw_d[2027] * D_["gb29"]}
+    gb[2030] = gb[2029] * D_["gb30"]
+    plan, need, sold_h, hw, bpwh = {2028: plan_i[2028]}, {}, {}, {}, {2028: hb[2028] / hbm_w[2028]}
+    stock = np.maximum(hbm_ship[2027] - need_i[2027], 0.0) + np.maximum(hbm_ship[2028] - need_i[2028], 0.0)
+    stock0 = stock.copy()
+    for y in Y25:
+        plan[y] = plan[y - 1] * D_["plan_g"]
+        need[y] = ch[y] * gb[y] / 1000.0 * spc * D_["spc"] / ship26
+        exc = np.maximum(plan[y] - need[y], 0.0)
+        tk = D_["take%d" % (y - 2000)]
+        use = np.minimum(D_["relh"] * stock, XH["max_share_of_need_from_stock"] * need[y])
+        sold_h[y] = np.clip(need[y] - use + tk * exc, 0.0, plan[y])
+        stock = stock - use + tk * exc
+        bpwh[y] = bpwh[y - 1] * D_["bpwh%d" % (y - 2000)]
+        hw[y] = sold_h[y] * hb[2026] / bpwh[y]
+
+    # demand by use at last year's price (want units: 2026 supply = 1)
+    seg = {k: sh[k] * g27[k] * g28[k] / (1 - u26) for k in sh}
+    ai28 = np.minimum(host_pb[2028] * chips[2028] / 1000.0 / scale, 0.6 * seg["server"])
+    s28 = {"ai_host_content": ai28, "general_server": seg["server"] - ai28, "mobile": seg["mobile"], "pc": seg["pc"], "other": seg["other"]}
+    s29 = {k: s28[k] * D_["g_%s_2029" % k] for k in SEGS}
+    s29["ai_host_content"] = ai28 * (ch[2029] / chips[2028]) * D_["g_ai_host_content_2029"]
+
+    # wafers by maker, year by year (2030 deferral reads the 2029 price)
+    e_m = {m: ebm[m][2028] for m in MK}
+    endy, effy, stdw, sup_, W, p, sold, util, rel, offer, inten = {2028: end[2028]}, {2028: eff[2028]}, {2028: std_w[2028]}, {2028: sup[2028]}, {}, dict(pr), {}, {}, {}, {}, {}
+    adds_m, end_m = {m: {} for m in MK}, {m: {} for m in MK}
+    stock_s = np.maximum(sup[2028] - std_ship[2028], 0.0) if case != "makers" else np.zeros(N)
+    for y in Y25:
+        fall = np.clip(1.0 - p[y - 1] / p[y - 2], 0.0, None)
+        inten[y] = np.clip(fall / XW["deferral_full_at_price_fall"], 0.0, 1.0)
+        tot_end, tot_eff = np.zeros(N), np.zeros(N)
+        for m in MK:
+            a = add25[m][y] * (1.0 - XW["deferral_weight"][m] * D_["defer"] * inten[y])
+            tot_eff = tot_eff + e_m[m] + yld * a
+            e_m[m] = e_m[m] + a
+            tot_end = tot_end + e_m[m]
+            adds_m[m][y], end_m[m][y] = a, e_m[m]
+        endy[y], effy[y] = tot_end, tot_eff
+        stdw[y] = np.maximum(effy[y] - hw[y], 0.3 * effy[y])
+        sup_[y] = sup_[y - 1] * (stdw[y] / stdw[y - 1]) * D_["bpws"]
+        if case == "makers":
+            W[y] = (sup[2028] if y == 2029 else sold[2029]) * D_["mk_g"]
+        elif y == 2029:
+            W[y] = sum(s29[k] for k in SEGS) * (1 + upl) * (1 + D_["bstock"])
+        else:
+            sc = (pr[2028] / p[2029]) ** D_["eps"]                       # 2029 bits at the 2029 price, by use
+            s30 = {k: s29[k] * sc * D_["g_%s_2030" % k] for k in SEGS}
+            s30["ai_host_content"] = s29["ai_host_content"] * sc * (ch[2030] / ch[2029]) * D_["g_ai_host_content_2030"]
+            W[y] = sum(s30[k] for k in SEGS) * (1 + upl)
+        rel[y] = D_["rels"] * stock_s if y == 2029 else (1 - D_["rels"]) * stock_s
+        offer[y] = sup_[y] + rel[y]
+        pcut = c0s * kf[y] / (1 - D_["mcut"])
+        p[y], sold[y], util[y] = clear(W[y], p[y - 1], sup_[y], rel[y], D_["eps"], D_["kap"], pr[2028], pcut)
+
+    out_ = {"p": p, "sold": sold, "util": util, "W": W, "offer": offer, "sup": sup_, "rel": rel, "stdw": stdw, "endy": endy,
+            "effy": effy, "hw": hw, "need": need, "plan": plan, "sold_h": sold_h, "stock_h0": stock0, "gb": gb, "kf": kf,
+            "adds_m": adds_m, "end_m": end_m, "inten": inten, "chips": ch}
+    # prices with the long-term-agreement floor, margins and rent per bit (vs now)
+    pav, om, rpb, rpb_h, asp_h, cost_h, om_h = {}, {}, {}, {}, {2028: asp27 * asp28}, {2028: c0h * hbm_cost27 * (1 - cd)}, {}
+    for y in Y25:
+        floor = COGS * c0s * kf[y] / (1 - D_["gmf"])
+        pav[y] = (1 - D_["flta"]) * p[y] + D_["flta"] * np.maximum(p[y], floor)
+        cost = c0s * kf[y] * (1 + FIX * (1 / util[y] - 1))
+        om[y] = 1 - cost / pav[y]
+        rpb[y] = (pav[y] * (1 - n0s) - cost) / ((1 - n0s) - c0s)
+        tk = np.where(plan[y] > need[y], D_["talks"], 1.0)
+        asp_h[y] = asp_h[y - 1] * (p[y] / p[y - 1]) ** D_["beta"] * D_["gen"] * tk
+        cost_h[y] = cost_h[y - 1] * D_["gen"] * kf[y] / kf[y - 1]       # one more year of cost decline and the depreciation drag
+        om_h[y] = 1 - cost_h[y] / asp_h[y]
+        rpb_h[y] = (asp_h[y] * (1 - n0h) - cost_h[y]) / ((1 - n0h) - c0h)
+    out_.update({"pav": pav, "om": om, "rpb": rpb, "asp_h": asp_h, "cost_h": cost_h, "om_h": om_h, "rpb_h": rpb_h})
+
+    if case == "base":                                                   # NAND: base only (the cases keep the rule)
+        an28 = rent_mult["nand_base"][1]
+        stock_n = np.maximum(n_sup[2028] - nand_ship[2028], 0.0)
+        pn, soldn, utiln, Wn, supn, reln, rpbn, omn = {2028: an28}, {}, {}, {}, {2028: n_sup[2028]}, {}, {}, {}
+        for y in Y25:
+            supn[y] = supn[y - 1] * D_["n_sg"]
+            reln[y] = D_["n_rel"] * stock_n if y == 2029 else (1 - D_["n_rel"]) * stock_n
+            Wn[y] = (n_want[2028] * (1 + upl_n) if y == 2029 else Wn[2029] * (an28 / pn[2029]) ** D_["n_eps"]) * D_["n_dg"]
+            pcut = c0n * kf[y] / (1 - D_["n_mcut"])
+            pn[y], soldn[y], utiln[y] = clear(Wn[y], pn[y - 1], supn[y], reln[y], D_["n_eps"], D_["n_kap"], an28, pcut)
+            cost = c0n * kf[y] * (1 + FIX * (1 / utiln[y] - 1))
+            omn[y] = 1 - cost / pn[y]
+            rpbn[y] = (pn[y] * (1 - n0n) - cost) / ((1 - n0n) - c0n)
+        out_.update({"pn": pn, "soldn": soldn, "utiln": utiln, "Wn": Wn, "supn": supn, "reln": reln, "rpbn": rpbn, "omn": omn})
+    return out_
+
+
+R25 = {c: ws25(c) for c in ("base", "makers", "bear")}
+
+
+# ---------- 8b) WS25 summaries ----------
+B25 = R25["base"]
+RR25 = SR["q3_2026_run_rate_vs_2026_average"]
+
+
+def yy(dct, nd=3, ys=Y25):
+    return {str(y): q(dct[y], nd) for y in ys}
+
+
+hbm_rev = {c: {y: R25[c]["sold_h"][y] * ship26 * hp[2026] * R25[c]["asp_h"][y] for y in Y25} for c in R25}   # $B
+hbm_rev28 = hbm_ship[2028] * ship26 * hp[2028]
+sd25 = {y: p_4q26 * B25["p"][y] / base_idx["4Q26"] for y in Y25}          # server DRAM $ per GB (WS24's basis)
+peak = np.maximum.reduce([base_idx[k] for k in ("1Q27", "2Q27", "3Q27", "4Q27")])
+made28 = sup[2028] + hbm_ship[2028] * hb[2026]                             # 2028 bits made (standard at full use; HBM sold)
+made = {y: B25["util"][y] * B25["sup"][y] + B25["sold_h"][y] * hb[2026] for y in Y25}
+cap_bits = {y: B25["sup"][y] + B25["sold_h"][y] * hb[2026] for y in Y25}
+hw28_sold = hbm_ship[2028] * hb[2026] / (hb[2028] / hbm_w[2028])           # 2028 HBM wafers if set by bits sold
+ratio28_alt = ratio[2028] * (eff[2028] - hw28_sold) / std_w[2028]
+
+
+def rent_idx(c, y, prod):
+    o = R25[c]
+    if prod == "standard_dram":
+        return o["sold"][y] / RR25["standard_dram"] * o["rpb"][y]
+    if prod == "hbm":
+        return o["sold_h"][y] / RR25["hbm"] * o["rpb_h"][y]
+    return o["soldn"][y] / RR25["nand"] * o["rpbn"][y]
+
+
+def state25(r_):
+    return state_of(r_)
+
+
+SENS = [("chips: gap model P10 / P90", {"chips_quantile": 0.1}, {"chips_quantile": 0.9}),
+        ("HBM GB per kW: P10 / P90", {"gb29": XH["gb_per_kw_vs_2027"][0], "gb30": XH["gb_per_kw_growth_2030"][0]},
+         {"gb29": XH["gb_per_kw_vs_2027"][2], "gb30": XH["gb_per_kw_growth_2030"][2]}),
+        ("HBM above need taken by buyers: P10 / P90", {"take29": XH["share_of_excess_taken"]["2029"][0], "take30": XH["share_of_excess_taken"]["2030"][0]},
+         {"take29": XH["share_of_excess_taken"]["2029"][2], "take30": XH["share_of_excess_taken"]["2030"][2]}),
+        ("fab adds deferred: P10 / P90", {"defer": XW["deferral"][0]}, {"defer": XW["deferral"][2]}),
+        ("makers hold back output: P10 / P90", {"kap": XS["discipline"][0]}, {"kap": XS["discipline"][2]}),
+        ("price elasticity of demand: P10 / P90", {"eps": XS["elasticity"][0]}, {"eps": XS["elasticity"][2]}),
+        ("standard bits per wafer growth: P10 / P90", {"bpws": XS["bits_per_wafer_growth"][0]}, {"bpws": XS["bits_per_wafer_growth"][2]}),
+        ("general server demand growth: P10 / P90", {"g_general_server_2029": XS["demand_growth"]["general_server"]["2029"][0], "g_general_server_2030": XS["demand_growth"]["general_server"]["2030"][0]},
+         {"g_general_server_2029": XS["demand_growth"]["general_server"]["2029"][2], "g_general_server_2030": XS["demand_growth"]["general_server"]["2030"][2]})]
+sens_out = []
+for lab, lo_, hi_ in SENS:
+    row = {"driver": lab}
+    for tag, fx in (("low", lo_), ("high", hi_)):
+        o = ws25("base", fx)
+        row[tag] = {"price_2029": round(med(o["p"][2029]), 3), "price_2030": round(med(o["p"][2030]), 3),
+                    "dram_rent_vs_now_2030": round(med(o["sold"][2030] / RR25["standard_dram"] * o["rpb"][2030]), 2),
+                    "hbm_wafers_2029_k": round(med(o["hw"][2029]))}
+    sens_out.append(row)
+
+ws25_out = {
+    "_about": "WS25 (2026-12-18): the memory balance for 2029-2030, fab by fab, after WS24's 2026-2028. Triples are [P10, P50, P90]. Prices are against the 3Q26 contract price (= 1) for standard DRAM and NAND and against the 2026 average for HBM. Bits are against 2026 (standard DRAM and NAND: 2026 supply = 1; HBM: 2026 shipments = 1). 'Wanted' bits are at the year-before price. Inputs: inputs/dram_2030_inputs.json.",
+    "basis": {"draws": N, "seed": int(X["seed"]), "stream": "numpy default_rng([seed, 2029]); WS24 draws are reused for 2026-2028 and the chip count"},
+    "wafers": {
+        "by_maker": {m: {"end_2028_k_wpm_p50": round(med(ebm[m][2028])),
+                         "adds_after_deferral_k_wpm": {str(y): q(B25["adds_m"][m][y], 0) for y in Y25},
+                         "end_k_wpm": {str(y): q(B25["end_m"][m][y], 0) for y in Y25},
+                         "label": XW["makers"][m]["label"], "fabs": XW["makers"][m]["fabs"], "check": XW["makers"][m]["check"]} for m in MK},
+        "total_year_end_k_wpm": yy(B25["endy"], 0), "total_effective_k_wpm": yy(B25["effy"], 0),
+        "effective_growth": {str(y): q(B25["effy"][y] / B25["effy"][y - 1] - 1, 3) for y in Y25},
+        "deferral_intensity": yy(B25["inten"], 2),
+        "hbm_k_wpm": yy(B25["hw"], 0), "hbm_share_of_wafers": {str(y): q(B25["hw"][y] / B25["effy"][y], 3) for y in Y25},
+        "standard_k_wpm": yy(B25["stdw"], 0),
+        "standard_growth": {str(y): q(B25["stdw"][y] / B25["stdw"][y - 1] - 1, 3) for y in Y25},
+        "standard_change_2029_bridge_k_wpm_p50": {
+            "2028_adds_that_produce_from_2029": round(med(end[2028] - eff[2028])),
+            "2029_adds_in_year": round(med(B25["effy"][2029] - end[2028])),
+            "hbm_wafers_freed": round(med(hbm_w[2028] - B25["hw"][2029])),
+            "total": round(med(B25["stdw"][2029] - std_w[2028]))},
+    },
+    "hbm": {
+        "gb_per_facility_kw": yy(B25["gb"], 1),
+        "chips_global_gw": yy(B25["chips"], 1),
+        "needed_bits_index": yy(B25["need"], 2), "planned_bits_index": yy(B25["plan"], 2),
+        "planned_over_needed": {str(y): q(B25["plan"][y] / B25["need"][y] - 1, 3) for y in Y25},
+        "buyer_stock_end_2028_index": q(B25["stock_h0"], 2),
+        "bits_sold_index": {c: yy(R25[c]["sold_h"], 2) for c in R25},
+        "bits_sold_eb": yy({y: B25["sold_h"][y] * ship26 for y in Y25}, 2),
+        "bits_sold_growth": {str(y): q(B25["sold_h"][y] / (B25["sold_h"][y - 1] if y > 2029 else hbm_ship[2028]) - 1, 3) for y in Y25},
+        "asp_vs_2026": {c: yy(R25[c]["asp_h"], 2) for c in R25},
+        "usd_per_gb": yy({y: hp[2026] * B25["asp_h"][y] for y in Y25}, 1),
+        "revenue_b": {c: yy(hbm_rev[c], 0) for c in hbm_rev}, "revenue_2028_b_ws24": q(hbm_rev28, 0),
+        "operating_margin": {c: yy(R25[c]["om_h"], 3) for c in R25},
+        "rent_per_bit_vs_2026": {c: yy(R25[c]["rpb_h"], 2) for c in R25},
+    },
+    "standard_dram": {
+        "supply_full_use_index": yy(B25["sup"], 3),
+        "supply_full_use_growth": {str(y): q(B25["sup"][y] / B25["sup"][y - 1] - 1, 3) for y in Y25},
+        "on_offer_over_wanted_at_last_price": {str(y): q(B25["offer"][y] / B25["W"][y] - 1, 3) for y in Y25},
+        "wanted_growth_at_last_price": {"2029": q(B25["W"][2029] / (std_ship[2028]) - 1, 3), "2030": q(B25["W"][2030] / B25["sold"][2029] - 1, 3)},
+        "price_vs_3q26": {c: yy(R25[c]["p"], 3) for c in R25},
+        "price_change_vs_year_before": {c: {str(y): q(R25[c]["p"][y] / R25[c]["p"][y - 1] - 1, 3) for y in Y25} for c in R25},
+        "average_price_with_lta_floor": {c: yy(R25[c]["pav"], 3) for c in R25},
+        "utilization": {c: yy(R25[c]["util"], 3) for c in R25},
+        "bits_sold_index": {c: yy(R25[c]["sold"], 3) for c in R25},
+        "bits_sold_eb": yy({y: B25["sold"][y] * scale for y in Y25}, 1),
+        "operating_margin": {c: yy(R25[c]["om"], 3) for c in R25},
+        "rent_per_bit_vs_now": {c: yy(R25[c]["rpb"], 2) for c in R25},
+        "server_dram_usd_per_gb": yy(sd25, 1), "server_dram_2026_usd_per_gb": q(sd[2026], 1),
+        "server_dram_2030_over_2026": q(sd25[2030] / sd[2026], 2),
+        "peak_quarter_2027_to_2030_average": q(B25["p"][2030] / peak - 1, 3),
+        "p_price_2029_below_half_of_2028": round(float((B25["p"][2029] < 0.5 * a28b).mean()), 3),
+    },
+    "nand": {
+        "supply_index": yy(B25["supn"], 3), "price_vs_3q26": yy(B25["pn"], 3),
+        "price_change_vs_year_before": {str(y): q(B25["pn"][y] / B25["pn"][y - 1] - 1, 3) for y in Y25},
+        "utilization": yy(B25["utiln"], 3), "bits_sold_index": yy(B25["soldn"], 3),
+        "operating_margin": yy(B25["omn"], 3), "rent_per_bit_vs_now": yy(B25["rpbn"], 2),
+        "on_offer_over_wanted_at_last_price": {str(y): q((B25["supn"][y] + B25["reln"][y]) / B25["Wn"][y] - 1, 3) for y in Y25},
+    },
+    "rent_vs_now_joint": {
+        "_note": "Bits sold against the 3Q26 run rate x rent per bit, drawn together in each run (so price and volume offset). The rent model draws them apart; this is the check on its spread.",
+        **{prod: {c: yy({y: rent_idx(c, y, prod) for y in Y25}, 2) for c in (R25 if prod != "nand" else ["base"])} for prod in ("standard_dram", "hbm", "nand")}},
+    "checks": {
+        "omdia_dram_price_2029_vs_2028": X["outside_views"]["omdia_dec_2026"]["dram_price"]["2029"],
+        "ours_dram_price_2029_vs_2028": q(B25["p"][2029] / a28b - 1, 3),
+        "omdia_dram_output_growth_2029": X["outside_views"]["omdia_dec_2026"]["dram_output_growth"]["2029"],
+        "ours_dram_bits_made_growth_2029_after_cuts": q(made[2029] / made28 - 1, 3),
+        "ours_dram_bits_capacity_growth_2029": q(cap_bits[2029] / made28 - 1, 3),
+        "delloro_server_dram_2030_over_2026": 0.5,
+        "ours_server_dram_2030_over_2026": q(sd25[2030] / sd[2026], 2),
+        "citrini_2030_general_dram_eb": {"demand": 120, "supply": 91},
+        "ours_2030_standard_dram_eb": {"sold": q(B25["sold"][2030] * scale, 1), "full_use_supply": q(B25["sup"][2030] * scale, 1)},
+        "sk_hynix_hbm_growth_a_year": 0.30,
+        "ours_hbm_bits_sold_growth": {str(y): q(B25["sold_h"][y] / (B25["sold_h"][y - 1] if y > 2029 else hbm_ship[2028]) - 1, 3) for y in Y25},
+        "yole_hbm_revenue_2030_b": 98, "ours_hbm_revenue_2030_b": q(hbm_rev["base"][2030], 0),
+        "if_2028_hbm_wafers_had_followed_bits_sold": {
+            "_note": "WS24 kept 2028 HBM wafers at the makers' plan. If the makers had moved the HBM wafers that buyers did not take to standard DRAM in 2028, the 2028 balance would be:",
+            "hbm_k_wpm_2028": q(hw28_sold, 0), "standard_dram_sufficiency_2028": q(ratio28_alt - 1, 3),
+            "ws24_sufficiency_2028": q(ratio[2028] - 1, 3)},
+    },
+    "sensitivity_p50": sens_out,
+    "cases": X["cases"],
+    "outside_views": X["outside_views"], "history": X["history"],
+}
+
+for_rent_25 = {
+    "_note": "WS25 values for the rent model's memory links, 2029-2030 (copied by hand into supply/rent/inputs/rent_inputs.json). Rent per bit: standard DRAM and NAND against 3Q26, HBM against 2026. Volume: bits sold against the 3Q26 run rate. NAND is given for the base only; in the cases it stays on the rule.",
+    "rent_per_bit_vs_now": {"standard_dram": {c: yy(R25[c]["rpb"], 2) for c in R25},
+                            "hbm": {c: yy(R25[c]["rpb_h"], 2) for c in R25},
+                            "nand": {"base": yy(B25["rpbn"], 2)}},
+    "volume_vs_3q26_run_rate": {"standard_dram": {c: yy({y: R25[c]["sold"][y] / RR25["standard_dram"] for y in Y25}, 2) for c in R25},
+                                "hbm": {c: yy({y: R25[c]["sold_h"][y] / RR25["hbm"] for y in Y25}, 2) for c in R25},
+                                "nand": {"base": yy({y: B25["soldn"][y] / RR25["nand"] for y in Y25}, 2)}},
+    "state": {"standard_dram": {str(y): state_of(B25["offer"][y] / B25["W"][y]) for y in Y25},
+              "nand": {str(y): state_of((B25["supn"][y] + B25["reln"][y]) / B25["Wn"][y]) for y in Y25},
+              "hbm": {str(y): state_of(B25["plan"][y] / B25["need"][y]) for y in Y25}},
+}
+
+for y in Y25:                                    # bottleneck ledger rows for 2029-2030 (base case)
+    rr_ = B25["offer"][y] / B25["W"][y]
+    for_ledger["dram"][str(y)] = {"supply": q(B25["offer"][y] * scale, 1), "wanted_p50": round(med(B25["W"][y]) * scale, 1),
+                                  "ratio_p50": round(med(rr_), 3), "p_short": round(float((rr_ < 1).mean()), 3), "state": state_of(rr_)}
+    rn_ = (B25["supn"][y] + B25["reln"][y]) / B25["Wn"][y]
+    for_ledger["nand"][str(y)] = {"supply": q(B25["supn"][y] + B25["reln"][y], 2), "wanted_p50": round(med(B25["Wn"][y]), 2),
+                                  "ratio_p50": round(med(rn_), 3), "p_short": round(float((rn_ < 1).mean()), 3), "state": state_of(rn_)}
+for_ledger["_note_2029_2030"] = "2029-2030 rows (WS25, base case): bits on offer (full use of the wafers, with the 2028 stock) against bits wanted at the year-before price. The price then falls until buyers take what the makers offer after they hold some back; see ws25_2029_2030."
+
 # ---------- output ----------
 out = {
     "_about": "WS24 memory balance 2026-2028 (see build_dram.py). Triples are [P10, P50, P90]. Sufficiency = supply / wanted demand - 1; negative = short.",
@@ -414,8 +779,10 @@ out = {
             "excess_2027_value_b": q(excess_eb27 * hp[2027], 0),
             "chips_global_gw_used": {str(y): q(chips[y], 1) for y in (2027, 2028)},
         },
+        "ws25": for_rent_25,
     },
     "for_ledger": for_ledger,
+    "ws25_2029_2030": ws25_out,
     "lta": P["lta"],
     "context": {"chips_global_gw_p50": {str(y): base[y]["chip_global"][1] for y in YRS},
                 "gap_us_gw_p50": {str(y): base[y]["gap"][1] for y in YRS}},
@@ -440,3 +807,13 @@ print("  hbm", out["ai_content_per_facility_gw_b"]["hbm"], "host", out["ai_conte
 print("general servers, five hyperscalers ($B):", out["general_servers_five_hyperscalers"]["memory_bill_b"],
       "| share of capex:", out["general_servers_five_hyperscalers"]["share_of_capex"])
 print("money case:", out["for_money_case"]["scale"], "| first order:", first_order, "| parts:", out["for_money_case"]["parts_p50"])
+o25 = out["ws25_2029_2030"]
+print("WS25 wafers end k wpm:", o25["wafers"]["total_year_end_k_wpm"], "| HBM:", o25["wafers"]["hbm_k_wpm"], "| standard growth:", o25["wafers"]["standard_growth"])
+print("WS25 2029 standard wafer bridge:", o25["wafers"]["standard_change_2029_bridge_k_wpm_p50"])
+print("WS25 HBM need/plan/sold:", o25["hbm"]["needed_bits_index"], o25["hbm"]["planned_bits_index"], o25["hbm"]["bits_sold_index"]["base"], "| revenue $B:", o25["hbm"]["revenue_b"]["base"])
+for c_ in ("base", "makers", "bear"):
+    print("WS25", c_, "DRAM price:", o25["standard_dram"]["price_vs_3q26"][c_], "| rent/bit:", o25["standard_dram"]["rent_per_bit_vs_now"][c_],
+          "| HBM rent/bit:", o25["hbm"]["rent_per_bit_vs_2026"][c_])
+print("WS25 NAND price:", o25["nand"]["price_vs_3q26"], "| rent/bit:", o25["nand"]["rent_per_bit_vs_now"])
+print("WS25 checks:", {k: v for k, v in o25["checks"].items() if k.startswith("ours_dram") or k.startswith("omdia")})
+print("WS25 2028 check:", o25["checks"]["if_2028_hbm_wafers_had_followed_bits_sold"]["standard_dram_sufficiency_2028"])

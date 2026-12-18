@@ -1458,6 +1458,17 @@ bit come from the memory balance and not from the rule. The numbers below
 replace the first run. The ranking of the links did not change; the size of
 memory did.
 
+Update (2026-12-18, WS25). For 2029 and 2030 the three memory links now take
+volume and rent per bit from the memory balance for 2029-2030 (WS25, two
+sections down), not from the rule. The 2030 numbers in the tables below are the
+run of 2026-12-13. After WS25 [I]: the 2030 pool is $1,085 B (P10-P90
+676-1,572; was $914 B); memory is $765 B (was $594 B), 71% of the pool (was
+65%); the 2029 pool is $986 B (was $1,047 B). 2030 cases: the makers' view
+$2,530 B (was $2,012 B); TrendForce's bear case $699 B (was $769 B); Nvidia
+keeps its margin $1,141 B (was $971 B); TSMC raises prices again $1,093 B (was
+$923 B); idle power stops orders early $1,076 B (was $906 B). 2027 and 2028 do
+not change. The rule still sets every link outside memory after 2028.
+
 How it is measured:
 
 - Rent now = revenue x (operating margin now - normal margin); or (price now -
@@ -1706,6 +1717,120 @@ normal margins are from memory of company history. The base of the money model
 still uses the WS4c cluster prices: the memory tax is a case, to be folded into
 the base with WS14. The 17 sources are in `supply/dram/inputs/dram_inputs.json`
 (`_sources`).
+
+## Memory balance 2029-2030, fab by fab (WS25) (2026-12-18)
+
+Why. Until 2026-12-18 the rent model set memory in 2029 and 2030 by its forward
+rule, and memory is about 70% of the 2030 rent pool. The Street check (row 46,
+2026-12-18) showed that Micron's share price carries a deep fall after 2028. So the 2029-2030 memory path needed a count, not a rule. Section 8
+of `supply/dram/build_dram.py` extends WS24's balance by two years. It reuses
+WS24's 100,000 draws for 2026-2028 and the gap model's chip count run by run,
+and draws the new inputs on its own stream (seed 20261218, 2029), so no WS24
+number moves. Inputs: `supply/dram/inputs/dram_2030_inputs.json` (hand-kept; 31
+web sources, all search results, and two model files). Output: block
+`ws25_2029_2030` in `supply/dram/out/dram_balance.json`.
+
+How it is counted:
+
+- Wafers by maker. End-2028 capacity from WS24, plus the fab adds of 2029 and
+  2030 with their dates: SK hynix (Yongin Y1 and Y2, M15X), Samsung (P4, P5,
+  the Yongin cluster), Micron (Idaho ID1 and ID2, Taiwan, Hiroshima, New York),
+  CXMT and others. Plans and dates are F (press reports through TrendForce,
+  Tom's Hardware and others); size and timing are E. Makers defer adds when the
+  price falls [E].
+- HBM. Need = the gap model's global chip power x HBM gigabytes per kW of
+  chips, which rises with each GPU generation [E, from Nvidia's roadmap]. Plan
+  = the makers' HBM bits, +20% to +40% a year [E; SK hynix sees the AI memory
+  market grow about 30% a year to 2030, and Yole HBM bits +31% a year, F2]. Buyers take
+  part of the HBM above need and use stock carried out of 2028 [E]. HBM wafers
+  = bits sold / bits per wafer; HBM wafers that buyers do not take go back to
+  standard DRAM.
+- Standard DRAM. Bits on offer = (effective wafers - HBM wafers) x bits per
+  wafer. Bits wanted at the year-before price, by segment: AI hosts (from the
+  chip count), general servers, mobile, PCs, other [E; IDC, Dell'Oro and
+  Kiatnakin Phatra as checks]. The price that clears comes from a price
+  elasticity of demand (0.25-0.6) and the makers' discipline: they hold back
+  output as the price falls (0.2-0.7 of the fall; about 0.2-0.3 in 2019 and
+  0.6-0.7 in 2022-2023, F2), and they do not sell below a 20-40% operating
+  margin [E]. Long-term agreements set a floor under part of the volume [F2 for
+  the agreements, E for the size].
+- NAND. A smaller balance of bits on offer and bits wanted with the same price
+  logic [E].
+- Cases on the same draws. Makers: demand grows as the makers expect, buyers
+  take the whole HBM plan, no fab slips (the shortage-to-2030 view of SK Group's
+  chairman). Bear: buyers take no HBM above need and use all their HBM stock in
+  2029; makers keep building and cut little; prices start from WS24's bear
+  path. Eight sensitivities move one input from P10 to P90 with the rest at
+  P50.
+
+Results (P50, P10-P90 in brackets):
+
+| | 2029 | 2030 |
+|---|---|---|
+| Effective DRAM wafers, k a month | 2,863 (2,756-2,970) | 3,147 (3,006-3,292) |
+| HBM wafers, k a month | 501 (318-700) | 593 (356-875) |
+| Standard DRAM wafers, growth | +25.2% (+13.5% to +39.7%) | +7.9% (+0.8% to +14.7%) |
+| Standard DRAM bits on offer at full use, growth | +38.9% | +19.7% |
+| Bits wanted at the year-before price, growth | +8.2% | +14.8% |
+| On offer over wanted | +46.6% (+23.8% to +72.9%) | +19.6% (+4.3% to +38.1%) |
+| DRAM contract price, 3Q26 = 1: base | 0.586 (0.37-0.83) | 0.579 (0.36-0.83) |
+| makers' case / bear case | 1.296 / 0.309 | 1.428 / 0.328 |
+| Standard DRAM operating margin, base | 74% (56-83.5%) | 74.5% (56-84%) |
+| HBM plan over need | +46.3% (-3.9% to +125%) | +60.6% (-3.2% to +173%) |
+| HBM revenue, base, $B | 150 (79-257) | 174 (80-332) |
+| NAND price, 3Q26 = 1 | 0.671 (0.47-0.95) | 0.628 (0.42-0.94) |
+
+Why standard DRAM wafers jump in 2029 (P50, k a month): 2028 adds that produce
+from 2029 (279), 2029 adds (84) and HBM wafers freed when buyers take only what
+the chips need (108): 475 in all.
+
+Sensitivities (2029 DRAM price at P50 with one input at P10 / P90): makers hold
+back output 0.489 / 0.675; price elasticity of demand 0.502 / 0.653; chips (the
+gap model's P10 / P90) 0.527 / 0.652; general-server demand 0.559 / 0.615;
+bits per wafer 0.615 / 0.558; HBM gigabytes per kW 0.565 / 0.611; HBM above
+need taken by buyers 0.571 / 0.601; fab adds deferred 0.581 / 0.590.
+
+Checks against outside views and history:
+
+- Omdia (15 December 2026): 2029 DRAM price -30%, output +27%. Ours: -39%
+  (-60% to -22%); bits made +17.6% after cuts (capacity +37.8%).
+- Citrini: 2030 general DRAM supply 91 EB against demand of 120 EB (short).
+  Ours: 94.0 EB sold, 111.5 EB at full use; no shortfall in the base.
+- SK Group's chairman: wafers short by more than 20% through 2030. That is our
+  makers' case, not our base.
+- Yole: 2030 HBM revenue about $98 B. Ours: $174 B ($80-332 B); our HBM
+  content per chip rises faster.
+- Dell'Oro: server DRAM about $10 per GB in 2026 to about $5 by 2030. Ours:
+  2030 server DRAM per GB at 0.74x 2026 (0.45-1.06).
+- The 2028 check: if the HBM wafers that buyers did not take in 2028 had gone
+  to standard DRAM, WS24's 2028 surplus would be +22.9% (not +11.9%).
+- History: the fall from the peak quarter of 2027 to the 2030 average is
+  -52.5% (-70% to -36%). That is about the 2008-2009 fall (Micron's DRAM
+  average selling price -52% in fiscal 2009) and less than the chained falls of
+  2018-2019 (about -60%) and 2022-2023 (about -70%).
+
+What it changes [I]:
+
+- Rent model: the 2030 pool is $1,085 B (was $914 B under the rule); memory
+  $765 B (was $594 B). 2030 by link: standard DRAM $402 B, NAND $284 B, HBM
+  $59 B (medians, so they do not add to the memory median). Across the four worlds of the reconciliation the 2030 spread is
+  $2,112 B, and memory is 87% of it. The rent-tab section and charts carry it.
+- Micron (`supply/dram/street_check.py`, now to fiscal 2030): base EPS $151.5
+  in fiscal 2029 and $151.6 in fiscal 2030; bear $84.4 and makers $409.3 in
+  fiscal 2030. At $650-727 the share price is about our base value to fiscal
+  2030 ($610 a share with no rent after it) plus EPS of about $28 a year from
+  fiscal 2031. No edge, no position.
+- Credit: no case brings the makers near a loss through fiscal 2030 (lowest
+  fiscal 2030 operating margin 57.5%, bear case).
+- Ledger: four new rows (standard DRAM and NAND in 2029 and 2030; all loose).
+
+Limits. Fab adds after 2028 come from press reports of plans; dates slip, and
+the DRAM share of Samsung P5 and Yongin is an estimate. HBM gigabytes per kW,
+the share of HBM above need that buyers take, the elasticity and the discipline
+are estimates with no history at this scale. NAND is a smaller model and its
+cases stay on the rule. The bear case takes TrendForce's direction, not its
+numbers, after 2028. Next (row 47 f): Samsung's and SK hynix's capex plans in
+late January 2027.
 
 ## Depth check of 2027 and 2028: the audit of every input (2026-12-13)
 
@@ -3413,6 +3538,19 @@ Micron's price carries a much deeper fall than the Street or our rent model.
 - No position from this: our 2029-2030 memory number is the rent model's rule,
   not a balance. Next (row 46 d): a memory balance for 2029-2030, fab by fab.
 
+Update (2026-12-18, row 47). WS25 now counts 2029-2030, and the script runs to
+fiscal 2030 (section "Fiscal 2029-2030" of `street_check.md`). Micron EPS in
+fiscal 2030: base $151.6 (-22.9% on fiscal 2028), bear $84.4, makers $409.3,
+half $87.1; the Street $131.4 (normalized) and $141 (GAAP). The implied $47.5
+needs fiscal 2030 memory prices at 0.504 of our base (0.431-0.636), or
+standard DRAM at about 0.285 of 3Q26. Value per share with no rent after fiscal
+2030: base $610 ($496-718), bear $505, makers $957, half $477. At $678 the price
+pays for EPS of $28.4 from fiscal 2031 in the base (7.3% of the fiscal 2030
+rent kept). Our memory rent in 2030 against 2028, on Micron's mix: P10 -66.2%,
+P50 -16.9%, P90 +47.2% (was -74.3%, -34.2%, +32.2% on the rule). Reading [I]:
+the price pays for our base to fiscal 2030 and little after it. No edge, no
+position.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -4137,7 +4275,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 
 | Path | What it is |
 |---|---|
-| `catalog/registry.json` | Hand-kept registry: 37 data assets (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
+| `catalog/registry.json` | Hand-kept registry: 40 data assets (2026-12-18) (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
 | `catalog/build_catalog.py` | Checks every listed path, counts records, joins the README file descriptions and the access check, and builds the bottleneck ledger from the binding map and gap model v4.11 |
 | `catalog/check_access.sh`, `catalog/access_urls.tsv` | Health check of the data pulls: one plain ranged GET per source file that the fetch scripts use |
 | `catalog/audit_inputs_2027_2028.json` | Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not |
@@ -4245,12 +4383,15 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/us_share/build_us_share.py` | Workstream 12 (Monte Carlo): US share of global AI chips, 2026-2030. 2026 anchored to Epoch's customs data; 2027-2028 from the WS4c buyer mix with each buyer's moves abroad and an ex-US acceleration; 2029-2030 extended by trend (kept as `us_share_ws12`); cases china_reopens and ex_us_surge. Workstream 22 block (seed 20261220): 2029-2030 by buyer (WS21 GW by buyer x US share, moves abroad, a net term with five drivers) and by region (JLL supply growth), base = mean of the two lenses; a 12-region ledger of AI power added outside the US; cases ex-US surge, policy tight, China reopens and the ledger lens; a tornado on the 2030 share |
 | `supply/us_share/inputs/us_share_inputs.json` | Anchor adjustments (H2 shift, Taiwan, undeclared), each buyer's 2026 US share and moves abroad, the ex-US acceleration, later years and cases, each with its source and label; (WS22) the `ws22_2029_2030` block: each buyer's 2029-2030 moves abroad, the five drivers of the net term, JLL's regional growth, the 12-region ledger and the cases |
 | `supply/us_share/out/us_share_balance.json` | Output of the US-share script; `gap_model_cases.us_share_ws22` is the US share in `model/gap_model_v4.py` (v4.11: WS12 for 2026-2028, WS22 for 2029-2030); `gap_model_cases.us_share_ws12` is the v4.4-v4.10 path; the `ws22_2029_2030` block holds the lenses, the ledger, the cases, the tornado and the outside views |
-| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range |
+| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range |
 | `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases |
 | `supply/rent/out/rent_balance.json` | Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks` |
-| `supply/dram/build_dram.py` | Workstream 24 (Monte Carlo, 100,000 draws): the memory balance 2026-2028. Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model |
+| `supply/dram/build_dram.py` | Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model |
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
-| `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context` |
+| `supply/dram/inputs/dram_2030_inputs.json` | WS25 (hand-kept, 2026-12-18): fab adds by maker for 2029-2030 with dates and the basis of each, deferral, HBM gigabytes per kW, HBM plan and take-up, bits per wafer, standard DRAM demand by segment, elasticity and maker discipline, NAND, the makers' and bear cases, outside views and past downturns; 31 web sources and two model files |
+| `supply/dram/street_check.py`, `supply/dram/inputs/memory_street.json` | WP24 and WS25: Micron EPS by fiscal quarter and year to fiscal 2030, SK hynix and Samsung memory operating profit, what Micron's share price implies, value per share with and without rent after fiscal 2030; against the Street (26 sources, hand-kept). Output `supply/dram/out/street_check.json` and `.md` |
+| `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
+| `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |
 | `supply/ai_share/inputs/ai_share_inputs.json` | LBNL anchors (Figure 9 read by pixel), non-AI growth, k, JLL weights, lag parts, named reuse projects and pools, the v4.4 inputs, each with its source and label |
 | `supply/ai_share/out/ai_share_balance.json` | Output of the AI-share script; `gap_model_cases.ws13` is the AI share, lag and reuse in `model/gap_model_v4.py` (v4.5) |
@@ -4403,6 +4544,10 @@ python3 -I supply/dram/build_dram.py supply/dram/inputs/dram_inputs.json supply/
 python3 -I catalog/build_catalog.py
 python3 -I supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/rent/out/rent_balance.json
 python3 -I catalog/build_catalog.py
+# Market checks (no random draws): the memory makers against the Street (reads the memory balance, the rent inputs
+# and output: run it after the rent script) and named AI credits against our risk map. Each prints "checks failed 0"
+python3 -I supply/dram/street_check.py
+python3 -I supply/credit/market_check.py
 # Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output; run it last
 python3 -I catalog/build_audit_2027_2028.py
 # Doc tabs (when a number moved): text of the rent tab and the database tab, and the code of the rent chart.

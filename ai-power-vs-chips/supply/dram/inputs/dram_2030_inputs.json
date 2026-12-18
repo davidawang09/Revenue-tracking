@@ -1,0 +1,156 @@
+{
+ "_about": "WS25 (2026-12-18). Memory balance for 2029-2030, fab by fab, read by supply/dram/build_dram.py after the 2026-2028 balance (WS24). It continues each run of WS24 (the same draws for 2026-2028) and adds its own draws for 2029-2030 from a separate random stream, so the WS24 results do not move. Ranges are [P10, P50, P90]. Labels: F = read on an opened page (TrendForce and Tom's Hardware pages opened 2026-12-18); F2 = seen only in search-result text; E = estimate. Wafer numbers are thousand wafer starts per month (k wpm). EB = 1e9 GB. Hand-kept: edit the text, do not re-dump.",
+ "_sources": {
+  "tf_skh_1m": "https://www.trendforce.com/news/2026/06/05/news-sk-hynix-reportedly-to-double-dram-capacity-to-1m-monthly-wafers-by-2030-speeds-yongin-expansion/",
+  "tf_skh_3x_2034": "https://www.trendforce.com/news/2026/06/11/news-sk-hynix-advances-dram-and-nand-roadmap-targets-3x-wafer-output-by-2034-375-layer-nand-at-year-end/",
+  "tf_new_capacity": "https://www.trendforce.com/news/2026-10-06/news-micron-sees-tighter-memory-supply-through-fy28-when-will-the-big-threes-new-capacity-arrive/",
+  "tf_micron_fabs": "https://www.trendforce.com/news/2026-05-27/news-inside-microns-1-trillion-market-cap-leap-a-global-fab-expansion-overview-across-the-u-s-and-asia/",
+  "tf_micron_hiroshima": "https://www.trendforce.com/news/2026/07/06/news-micron-breaks-ground-on-hiroshima-fab-expansion-scaling-1%CE%B3-dram-and-hbm-output-as-equipment-set-for-2h28/",
+  "tf_samsung_p5": "https://www.trendforce.com/news/?p=62922",
+  "tf_cxmt": "https://www.trendforce.com/news/2026/09/24/news-cxmt-ymtc-ramp-memory-capacity-but-chinas-ai-cloud-boom-could-soak-up-new-supply-through-2027/",
+  "toms_skh_double": "https://www.tomshardware.com/pc-components/dram/sk-hynix-to-double-memory-wafer-capacity-over-five-years",
+  "toms_cxmt_30": "https://www.tomshardware.com/pc-components/dram/chinas-cxmt-targets-30-percent-dram-memory-market-share-by-2030-with-sixth-mega-fab-future-plans-bottlenecked-by-access-to-advanced-chipmaking-tools",
+  "toms_micron_ny": "https://www.tomshardware.com/pc-components/dram/microns-new-york-chipmaking-fabs-by-five-years-but-accelerates-second-fab-in-idaho-and-reallocates-chips-act-funding",
+  "bf_skh_y2": "https://www.blocksandfiles.com/flash/2026/08/07/sk-hynix-building-new-dram-and-nand-fabs/5284568?type=News",
+  "omdia_dec15": "https://www.thestar.com.my/tech/tech-news/2026/12/15/memory-chip-prices-set-to-slide-from-2028-as-supply-outpaces-demand",
+  "chey_2030": "https://www.tomshardware.com/pc-components/dram/sk-group-chairman-says-memory-chip-shortage-will-last-until-2030",
+  "skh_hbm_30pct": "https://www.tomshardware.com/tech-industry/sk-hynix-projects-hbm-market-to-be-worth-tens-of-billions-of-dollars-by-2030-says-ai-memory-industry-will-expand-30-percent-annually-over-five-years",
+  "yole_hbm_2030": "https://eetimes.itmedia.co.jp/ee/articles/2512/05/news029_2.html",
+  "citrini_2030": "https://www.pcgamer.com/hardware/memory/researchers-predict-a-memory-demand-shortfall-so-large-that-half-of-this-years-actual-global-dram-capacity-wouldnt-cover-the-extra-needed/",
+  "delloro_tax": "https://www.delloro.com/the-growing-memory-tax-on-ai-infrastructure/?article_lang=ja",
+  "kiatnakin_cycle": "https://kaohooninternational.com/technology/592239",
+  "idc_devices_dec2": "https://idc.com/resource-center/blog/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027",
+  "tf_micron_sca": "https://www.trendforce.com/news/2026/06/25/news-decoding-microns-scas-reportedly-20-of-dram-output-toward-50-of-long-term-memory-revenue/",
+  "register_sca": "https://www.theregister.com/a/5261854",
+  "tf_skh_no_cap": "https://www.trendforce.com/news/2026/07/02/news-sk-hynix-reportedly-removes-price-cap-in-memory-long-term-agreements-diverging-from-micron/",
+  "samsung_booked_2029": "https://wccftech.com/samsungs-memory-production-reportedly-almost-fully-booked-through-2029-as-customers-seek-supply-deals-until-2031/",
+  "tf_4q22_prices": "https://www.trendforce.com/presscenter/news/20230302-11588.html",
+  "techspot_1q19": "https://www.techspot.com/news/79081-dram-prices-facing-sharpest-decline-since-2011.html",
+  "tf_2023_cuts": "https://www.trendforce.com/news/2023/09/19/continuous-production-cuts-by-memory-manufacturers-when-will-supply-and-demand-find-balance/",
+  "micron_fy2009_10k": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312509000128/fy200910-k.htm",
+  "toms_micron_fq2_2023": "https://www.tomshardware.com/news/micron-loses-dollar2312-billion-as-demand-for-dram-and-3d-nand-nosedives",
+  "toms_nvidia_roadmap": "https://www.tomshardware.com/tech-industry/semiconductors/nvidia-enterprise-roadmap-rubin-rubin-ultra-feynman-and-silicon-photonics",
+  "uct_fab_tracker": "https://s29.q4cdn.com/619069826/files/content_files/UCT-Q3_26-fab-tracker.pdf",
+  "samsung_capex_bofa": "https://letsdatascience.com/news/samsung-dram-capex-set-to-nearly-triple-by-2027-analysts-est-5eb2a5fa",
+  "ws24": "supply/dram/out/dram_balance.json (2026-2028: wafers, HBM wafers and bits, standard DRAM supply and wanted bits, prices, the bits sold)",
+  "gap_model": "model/results/gap_results_v4.json (key base: chip_global by year, facility GW)"
+ },
+ "seed": 20261218,
+ "years": [2029, 2030],
+
+ "wafers": {
+  "_note": "Planned DRAM wafer adds by maker, k wpm, in each year (before deferral). Year-end capacity = end of the year before + adds; output in a year = end of the year before + the in-year share of that year's adds (WS24's in_year_yield, the same draw). The 2028 year-end levels come from WS24, run by run.",
+  "makers": {
+   "SK hynix": {"add_2029": [90, 130, 170], "add_2030": [70, 110, 150], "label": "F plan, E timing",
+    "fabs": "Yongin Y1: six cleanrooms, first tools February 2027, about +360k DRAM wafers a month by 1H 2030 (The Elec via TrendForce, F); WS24 has about 100k of Y1 in by the end of 2028 (E), so about 260k of Y1 lands in 2029 and 1H 2030. Yongin Y2: cleanroom in June 2029 (EBN via TrendForce, F), for HBM and next-generation DRAM, KRW 35.2 trillion (Blocks and Files, F2): first output in 2030 (E). M15X (Cheongju): 80k a month in 2027 and full in 2027 (F); M17 (Cheongju) is a NAND fab (first cleanroom December 2028, F). Wuxi (China, about 200k): no adds (E).",
+    "check": "About 550k a month in mid-2026 to about 1 million by 2030-2031, all new capacity for DRAM (The Elec via TrendForce, F); the chairman: double wafer capacity within five years (Tom's Hardware, F). P50 here: 750k at the end of 2028 (WS24) + 130k + 110k = 990k at the end of 2030."},
+   "Samsung": {"add_2029": [50, 100, 150], "add_2030": [50, 100, 160], "label": "F timing, E split",
+    "fabs": "Pyeongtaek P4: fully running from November 2026 (Chosun via TrendForce, F); much of its new space goes to 1c DRAM for HBM (F). P5: tool orders from 2Q27 for about 150k a month of investment in 2027 (Digital Daily via TrendForce, F); P5-1 ramps in phases from 2028 and P5-2 from 2030 (Chosun via TrendForce, F); a triple-fab design with up to six cleanrooms (more than 1.5 times the capacity), completion in 2030, for HBM and high-end DRAM, V-NAND and foundry (Business Post via TrendForce, F). Yongin national cluster: first fab targeted for 2029 (Korea Herald via TrendForce, F). The DRAM share of P5 and Yongin is E. Hwaseong H1: idle cleanroom space turned to standard DRAM (F; small).",
+    "check": "About 650k a month in 2026 (WS24, F2). P50 here: 870k at the end of 2028 (WS24) + 100k + 100k = 1,070k at the end of 2030. BofA: Samsung DRAM capex $89.4B in 2025-2027 against $32B in 2020-2022 (F2)."},
+   "Micron": {"add_2029": [45, 80, 115], "add_2030": [35, 65, 95], "label": "F timing, E size",
+    "fabs": "Idaho ID1: wafer output from mid-2027 (F), ramps through 2029 (E). Taiwan: the Tongluo fab bought from PSMC gives meaningful DRAM output from 2H 2027 and a twin fab is under construction from mid-2026 (F); Taoyuan Fab 11E, built for EUV, around 2028 (F). Idaho ID2: wafer production from late 2028 (F). Hiroshima: KRW-scale expansion of JPY 1.5 trillion, tools from 2H 2028 (F), so output from 2029 (E). New York Fab 1: construction from late 2026, online around 2030, ramping through the decade (Tom's Hardware from the EIS, F). Seven major facilities in 2027-2030 (Schulz Research via TrendForce, F).",
+    "check": "About 375k a month in 2026 (WS24, F2). P50 here: 540k at the end of 2028 (WS24) + 80k + 65k = 685k at the end of 2030. Fiscal 2027 capex raised to more than $45B (UCT fab tracker, F2)."},
+   "CXMT": {"add_2029": [10, 45, 90], "add_2030": [10, 45, 100], "label": "F plan, E timing",
+    "fabs": "About 320k a month in September 2026 to 420k by 2027 (Commercial Times via TrendForce, F); new fabs near Shanghai and Hefei, and a sixth fab weighed in Beijing (Reuters via Tom's Hardware, F); more than 600k when all run (F). Limits: export controls on tools, the supply of immersion scanners, and engineers (F).",
+    "check": "P50 here: 500k at the end of 2028 (WS24) + 45k + 45k = 590k at the end of 2030. Outside: 500k in 2028 (SemiAnalysis, F2); 950k in 2030 in one model if all goes to plan (F2)."},
+   "Others": {"add_2029": [0, 3, 6], "add_2030": [0, 3, 6], "label": "E", "fabs": "Nanya, Winbond, PSMC and others (E).", "check": ""}
+  },
+  "deferral": [0.1, 0.3, 0.5],
+  "deferral_weight": {"SK hynix": 1.0, "Samsung": 1.0, "Micron": 1.0, "CXMT": 0.5, "Others": 0.0},
+  "deferral_full_at_price_fall": 0.3,
+  "deferral_basis": "E. The share of a year's planned adds that slips by a year or more (tools not moved in), scaled by the fall in the standard DRAM price over the year before: a fall of 30% or more gives the full share (2029 adds: the 2028 average against the 2027 average; 2030 adds: 2029 against 2028). CXMT is state-funded and builds for China's own needs, so half the share. History: in 2023 the makers cut both capex and wafer starts (DRAM utilization 82% at SK hynix in 2Q23 and 84% at Micron, TrendForce, F2). The long-term agreements, with prepayments, hold part of the plan in place (F2). Cleanrooms finished in 2027-2028 make a slip cheap: the tools are the cost."
+ },
+
+ "hbm": {
+  "_note": "HBM is set by need, not by the makers' plan: the bits that the gap model's chip count needs, plus a share of the plan above that need that buyers still take under contract. The wafers that HBM does not use go to standard DRAM (the front-end wafers are the same).",
+  "gb_per_kw_vs_2027": [1.0, 1.15, 1.4],
+  "gb_per_kw_growth_2030": [0.95, 1.08, 1.25],
+  "gb_per_kw_basis": "E. HBM GB per facility kW: 97.1 in 2027 and 82.5 in 2028 in WS24 (8-high stacks on Rubin Ultra in 2028 cut it to 0.55-0.85 of the 12-high level, WS3). 2029 is set against the 2027 level, not 2028: once 12- and 16-high stacks yield, the 2028 cut ends. Per package: B300 288 GB at about 1.4 kW, Rubin 288 GB at about 1.8 kW, Rubin Ultra 1 TB of HBM4E across four dies (Tom's Hardware, F2) at about 3.6 kW; at 1.9 facility kW per kW of chip power that is about 108, 84 and 150 GB per facility kW (E). Feynman uses custom HBM, size not confirmed (F2). Custom chips carry more HBM per kW than Nvidia's (WS3: 120 against 79). Falling HBM prices in 2029-2030 favour larger stacks.",
+  "ship_per_content_change": [0.92, 0.97, 1.02],
+  "ship_per_content_basis": "E. HBM shipped per GB that ends inside an accelerator counted that year: 1.48 in 2026 and 1.29 in the 2027 plan (WS3); WS24 draws 1.2-1.4. In 2029-2030 the same draw times this factor (less loss in packaging and test as the process matures).",
+  "bits_per_wafer_growth": [0.95, 1.05, 1.15],
+  "bits_per_wafer_basis": "E, a year. HBM moves to new DRAM nodes later than standard DRAM, its dies are larger, and 16-high stacks lose more to stack yield. The 2028 level is WS24's: the makers' planned HBM bits over their HBM wafers.",
+  "plan_growth": [1.2, 1.3, 1.4],
+  "plan_growth_basis": "The makers' plan for HBM bits, a year: SK hynix sees the AI memory market grow about 30% a year to 2030 (F2); Yole: HBM bits +31% a year in 2024-2030 (F2).",
+  "share_of_excess_taken": {"2029": [0.0, 0.15, 0.35], "2030": [0.0, 0.1, 0.3]},
+  "share_of_excess_taken_basis": "E. Share of the plan above need that buyers still take (long-term agreements, stock, taller stacks than planned). WS24 used 0.5 for 2027 and 0.2 for 2028.",
+  "stock_release_share": [0.3, 0.6, 0.9],
+  "max_share_of_need_from_stock": 0.5,
+  "stock_release_basis": "E. Buyers' HBM stock: the bits that buyers took in 2027 and 2028 above what the chip count needed (WS24), plus the excess taken in 2029. Each year this share of the stock carried in is used in place of new purchases, up to half of the year's need (the stock is of older generations; E). It cuts the HBM bits sold and the HBM wafers needed. The makers' planned HBM bits that nobody bought in 2028 are taken as not made (E): WS24 kept the 2028 HBM wafers at the plan, so its 2028 standard DRAM supply is low by those wafers (see the 2028 check in the output).",
+  "talks_factor": [0.75, 0.9, 1.0],
+  "talks_basis": "E. The price change in each year's contract talks when the makers' plan is above need (three makers qualified, spare HBM lines). WS24 has -5% for 2028.",
+  "pass_through": [0.2, 0.4, 0.6],
+  "pass_through_basis": "E. HBM price follows the standard DRAM market price change (year average against the year before) with this elasticity: the front-end wafers can move between the two.",
+  "cost_note": "HBM unit cost per bit: WS24's 2028 cost (cost share now x the HBM4 factor x one year of cost decline), then the same yearly cost decline and depreciation drag as standard DRAM, times the generation premium.",
+  "generation_premium": [1.0, 1.05, 1.1],
+  "generation_premium_basis": "E. A new generation each year (HBM4E, HBM5, custom base dies) at a premium; applied to price and unit cost alike."
+ },
+
+ "standard_dram": {
+  "bits_per_wafer_growth": [1.07, 1.11, 1.15],
+  "bits_per_wafer_basis": "E. A year, 2029 and 2030 (one draw): 1c to 1d and 0a; slower than the 14% of WS24 for 2027-2028 as each node gains less. CXMT's G5 node gives more than 50% more dies per wafer (TrendForce, F).",
+  "demand_growth": {
+   "ai_host_content": {"2029": [1.0, 1.1, 1.25], "2030": [1.0, 1.1, 1.25]},
+   "general_server": {"2029": [1.08, 1.15, 1.24], "2030": [1.08, 1.15, 1.24]},
+   "mobile": {"2029": [1.0, 1.07, 1.14], "2030": [1.0, 1.06, 1.12]},
+   "pc": {"2029": [0.98, 1.05, 1.12], "2030": [0.98, 1.04, 1.1]},
+   "other": {"2029": [1.02, 1.07, 1.12], "2030": [1.02, 1.07, 1.12]}
+  },
+  "demand_growth_basis": "E, at a constant price (the price of the year before). AI hosts: the gap model's chip count (facility GW, run by run) x host DRAM per GW, which rises with agent and long-context work (CPU memory, KV-cache tiers). AI hosts are host DRAM per GW (WS24: 110 PB per facility GW in 2028) x chips, about 15% of server bits in 2028; the rest of server DRAM is general and inference CPU servers, where Dell'Oro raised its DRAM bit forecast for agent work (F2) and Gartner has AI servers above 50% of DRAM revenue in 2028 (F2). Phones: IDC has 953 million in 2027 (-12.6%) and 982 million in 2028 (+3.1%); PCs 227 million in 2027 (-11.2%) (F2); content per device comes back as prices fall. The inventory that buyers rebuild in 2028 (WS24) is not demand again in 2029.",
+  "buyer_stock_change_2029": [-0.05, -0.02, 0.0],
+  "buyer_stock_basis": "E. When prices fall, buyers run down the stock they built in 2028 (WS24: +2% of demand) and wait: 2029 purchases fall by this share of demand. 2030 has no change.",
+  "stock_release_2029": [0.4, 0.7, 1.0],
+  "stock_release_basis": "E. Standard DRAM made in 2028 but not sold (WS24: supply above the bits sold) is sold over 2029 and 2030; this share in 2029.",
+  "elasticity": [0.25, 0.4, 0.6],
+  "elasticity_basis": "E. Price elasticity of bit demand within a year (WS24 used 0.3-0.5 for 2028). History argues for the low end: in 2019 the price fell by about half and bit sales still grew only about 20%, near their normal rate, because buyers ran down stock (F2). Each year's demand curve goes through the year before: at last year's price, buyers want last year's bits x the growth above. The price clears the market: wanted bits x (last price / price)^elasticity = bits on offer.",
+  "discipline": [0.2, 0.4, 0.7],
+  "discipline_basis": "E. The makers hold back output as the price falls (wafer starts cut, and stock kept off the market): bits offered = full output x (1 - this x the fall against the 2028 average price). In 2019 Micron cut DRAM wafer starts about 5% and then more, and let its stock rise, as prices fell about 45% while Samsung kept running (about 0.2-0.3); in 2022-2023 all makers cut wafer starts 20-30% and their stock rose above 20 weeks as prices fell about 50% (about 0.6-0.7) (F2). The stock kept off the market is not sold in 2029-2030 here (E; a limit).",
+  "cut_margin": [0.2, 0.3, 0.4],
+  "cut_margin_basis": "E. A hard floor: the makers cut wafer starts as far as needed rather than sell below the price that gives this operating margin (in 2023 they ran at negative margins for a while, F2). With today's margins the floor binds only in the worst runs.",
+  "depreciation_drag": [0.0, 0.08, 0.16],
+  "depreciation_basis": "E. Unit cost in 2029 is the WS24 cost path (cost share now x (1 - yearly cost decline)^3) x (1 + this); 2030: ^4 and (1 + 1.5 x this). The 2026-2028 fab wave (Micron fiscal 2027 capex above $45B, UCT fab tracker, F2; Samsung DRAM capex $89.4B in 2025-2027, BofA, F2) raises depreciation per bit.",
+  "underuse_fixed_share": 0.5,
+  "underuse_basis": "E. Share of unit cost that does not fall with wafer starts (depreciation and fixed fab cost). When the makers cut wafer starts, cost per bit rises by this share x (1 / utilization - 1).",
+  "lta_floor_share": [0.1, 0.2, 0.3],
+  "lta_floor_gross_margin": [0.6, 0.65, 0.7],
+  "cogs_share_of_unit_cost": 0.85,
+  "lta_basis": "Micron's 16 strategic customer agreements cover about 20% of its DRAM output and one third of its NAND, mostly calendar 2026 to 2030, with a floor price that gives a gross margin 'well above our peak quarterly margins in any prior cycle' (61% in 2018) and a ceiling near 2Q26 prices (TrendForce, The Register, F2). SK hynix dropped the price cap from its agreements (F2); Samsung aims to put 60-70% of its capacity under multi-year contracts by 2030, with a yearly price reset (F2). Here the floor applies to this share of the bits sold; cost of goods is taken as 85% of unit cost (E: Micron's operating costs are a few percent of revenue at today's prices). The ceilings are not modelled: in 2029-2030 the market price is below them in nearly every run."
+ },
+
+ "nand": {
+  "bit_supply_growth": [1.18, 1.26, 1.34],
+  "bit_demand_growth": [1.12, 1.18, 1.25],
+  "stock_release_2029": [0.4, 0.7, 1.0],
+  "elasticity": [0.3, 0.45, 0.65],
+  "discipline": [0.2, 0.4, 0.7],
+  "cut_margin": [0.05, 0.15, 0.25],
+  "basis": "E, a year in 2029 and 2030 (one draw each for supply and demand growth). Clearing, discipline and the cost path as for standard DRAM, from the 2028 NAND average price and the NAND bits sold in 2028 (WS24); no long-term-agreement floor (E). Supply: more layers (SK hynix 375 layers from end-2026, then 480 and 604; Kioxia BiCS10 at 332 layers in fiscal 2027, F) and new fabs: Micron's Singapore NAND fab from 2H 2028 (F), SK hynix M17 from December 2028 (F), Samsung P5 V-NAND (F), YMTC's third Wuhan fab from 2027 (F), CXMT's planned NAND line (F). Supply grows faster than in 2023-2025 (about 15-20% a year, when the makers held back capex) because 2026-2028 margins of 75-80% pay for new fabs: layers add about 15-20% a year to bits per wafer, and the new fabs above add about 8-12% to wafers in 2029 (E). WS24 had +27.5% for 2027 and +20% for 2028. Demand: enterprise SSDs for AI inference; phones and PCs recover a little at lower prices. A little more elastic than DRAM (SSDs take share from hard drives as the price falls), but history argues for the low end here too: in 2019 and 2023 NAND prices fell 50-60% from peak to trough (F2)."
+ },
+
+ "cases": {
+  "_note": "Two named cases for the rent model's worlds, on the same draws; standard DRAM and HBM only (NAND stays on the rent model's rule in the cases). The makers' case: demand grows as the makers expect, the makers' HBM plan is all taken (the shortage-to-2030 view of SK hynix's chairman, F2), no stock is carried out of 2028, no fab slips, and HBM prices are not cut in the talks; 2028 is balanced at WS24's makers' price. The bear case: buyers take no HBM above what the chip count needs and use all their HBM stock in 2029, the makers keep building (deferral 0.1) and cut little (discipline 0.1), buyers run their stock down by 5% of 2029 demand; prices start from WS24's bear path (TrendForce's bear case).",
+  "makers": {"demand_growth": [1.18, 1.25, 1.32], "share_of_excess_taken": 1.0, "hbm_stock_release_share": 0.0, "std_stock_release": 0.0, "deferral": 0.0, "talks_factor": 1.0, "anchor": "makers",
+   "demand_basis": "Wanted standard DRAM bits a year at a constant price, in place of the segment build: from high-teens bit growth (Kiatnakin Phatra, F2) to the rate that keeps wafers short by about 20% (SK Group's chairman, F2); Citrini has 2030 demand of 157.5 EB with HBM (F2), about twice this balance's base."},
+  "bear": {"share_of_excess_taken": 0.0, "hbm_stock_release_share": 1.0, "deferral": 0.1, "discipline": 0.1, "buyer_stock_change_2029": -0.05, "anchor": "bear"}
+ },
+
+ "outside_views": {
+  "omdia_dec_2026": {"dram_price": {"2028": -0.12, "2029": -0.30}, "dram_output_growth": {"2027": 0.22, "2028": 0.23, "2029": 0.27}, "label": "F2 (Reuters via The Star, 15 Dec 2026)"},
+  "sk_group_chairman": {"view": "industry wafer supply short by more than 20% through 2030", "label": "F2 (March 2026; repeated at Computex in June)"},
+  "citrini_2030": {"total_demand_eb_incl_hbm": 157.5, "shortfall_eb": 28.7, "general_dram_demand_eb": 120, "general_dram_supply_eb": 91, "label": "F2 (relayed by PC Gamer)"},
+  "kiatnakin_phatra": {"view": "bit growth in the high teens a year; DRAM plus NAND sales +21% a year in 2027-2030; price relief from about 2028", "label": "F2"},
+  "delloro": {"view": "server DRAM about $10 per GB in 2026 falling to about $5 by 2030", "label": "F2"},
+  "sk_hynix_hbm": {"view": "AI memory market +30% a year to 2030", "label": "F2"},
+  "yole_hbm": {"view": "HBM revenue +33% a year in 2024-2030 to about $98B; bits +31% a year", "label": "F2"}
+ },
+
+ "history": {
+  "_note": "Past DRAM downturns, for scale (F2 unless marked).",
+  "rows": [
+   {"cycle": "2008-2009", "what": "Micron's DRAM average selling price -52% in fiscal 2009 against 2008, cost per gigabit -40%; gross margin -9% for the year", "label": "F2 (Micron 10-K for fiscal 2009, search text)"},
+   {"cycle": "2018-2019", "what": "1Q19 contract prices fell close to 30% in one quarter, the sharpest since 2011; makers held about six weeks of stock", "label": "F2 (DRAMeXchange via TechSpot)"},
+   {"cycle": "2022-2023", "what": "average DRAM price -31.4% in 3Q22 and -34.4% in 4Q22; Micron's gross margin from about 47% (fiscal Q2 2022) to -32.7% (fiscal Q2 2023, with stock write-downs); utilization cut to 82-84% at SK hynix and Micron", "label": "F2 (TrendForce; Tom's Hardware)"},
+   {"cycle": "chained", "what": "peak to trough about -60% (4Q18-3Q19) and about -70% (3Q22-2Q23) from the quarterly falls above (E)", "label": "E"}
+  ]
+ }
+}

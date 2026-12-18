@@ -866,7 +866,7 @@ def sec_decision():
          f"${span([g[w]['merchant_gpu']['2028'] for w in WORLDS])}B. 2030: Nvidia ${span(nv30_3)}B in three worlds; "
          f"${hue(g['ample_arrives']['merchant_gpu']['2030'])}B only when money is ample and power arrives",
          f"The largest rent, and the one that depends most on the world. The Street’s 2028 Nvidia number needs the "
-         f"money-ample worlds ({pc(ample)}): size to that probability. Memory: through fiscal 2028 the Street fits our base, and Micron’s price already carries a fall of about three-quarters after 2028 (section 5)"],
+         f"money-ample worlds ({pc(ample)}): size to that probability. Memory: through fiscal 2028 the Street fits our base; for fiscal 2029{NDASH}2030 our counted balance (WS25) is above the Street, and Micron’s price pays for it with almost no rent after fiscal 2030, so there is no edge (section 5)"],
         [("TSMC, custom chips, gas turbines, generation owners", "kw"), "No world: the rent holds in all four",
          f"2028 rent: TSMC ${span([lk[w]['tsmc']['2028'] for w in WORLDS])}B, custom chips "
          f"${span([lk[w]['custom_asic']['2028'] for w in WORLDS])}B, turbines ${span([lk[w]['turbines']['2028'] for w in WORLDS], lambda x: hu(x, 1))}B, "
@@ -1696,17 +1696,29 @@ def memory_street_block():
                f"Against the Street (${hu(st['fy2028'][0])}{NDASH}{hu(st['fy2028'][1])})"], rows, num=(1,), colw=["37%", "17%", "20%", "26%"])
     ck, pe = mu["checks_against_reported"], va["pe_on_fy2028_consensus"]
     ie, fall = va["implied_normalized_eps_from_fy2029"], va["implied_fall_from_fy2028_consensus"]
-    sf, rr = va["street_fy2030_vs_fy2028"], va["our_rule_memory_rent_2030_vs_2028_micron_mix"]
+    sf, rr, rw = va["street_fy2030_vs_fy2028"], va["our_memory_rent_2030_vs_2028_micron_mix"], va["our_memory_rent_2030_vs_2028_was_rule"]
     kb = kr["cases"]["base"]
+    F = MS["fiscal_2029_2030"]; ep, vps, te = F["our_eps"], F["value_per_share"], F["terminal_eps_at_price"]
+    dy = MS["case_prices"]["dram_year_avg_by_case"]; fv = F["our_fy2030_vs_fy2028"]; sfy = F["street_fy2030"]
+    ps, dp, mid = F["price_scale_fy2030_for_implied_eps"], F["dram_price_fy2030"], F["share_prices"][1]
+    nm = F["eps_at_normal_margins"]; lo = F["lowest_fy2030_op_margin"]
+    cn = {"base": "Base: the WS25 balance", "bear": "Bear: the cycle turns in 4Q27", "half": "Half-price DRAM in 2028, then the bear path", "makers": "Makers’ view: short through 2030"}
+    rows2 = [[cn[c], hu(dy[c]['2030'], 2), f"${hue(ep[c]['FY2029'])} / ${hue(ep[c]['FY2030'])}", spc(fv[c], 0), f"${hu(vps['normal'][c]['central'])}", f"${hu(vps['hold'][c]['central'])}"]
+             for c in ("base", "bear", "half", "makers")]
+    rows2.append([f"The Street {lb('Fs')}", "–", f"– / ${hu(sfy['normalized'])}{NDASH}{hu(sfy['gaap'])}", f"{spc(sf['gaap'], 0)} to {spc(sf['normalized'], 0)}", f"Share price ${hu(va['prices'][0])}{NDASH}{hu(va['prices'][-1])}", "–"])
+    t2 = table([f"Case {lb('E')}", "DRAM price, 2030 average (3Q26 = 1)", "Micron EPS, fiscal 2029 / 2030", "Fiscal 2030 against fiscal 2028",
+                "Value a share if no rent is left after fiscal 2030", "Value a share if the fiscal 2030 EPS holds"], rows2, num=(1, 2, 3, 4, 5), colw=["30%", "12%", "15%", "13%", "15%", "15%"])
+    k30 = {c: kr["cases"][c]["2030"]["combined_with_non_memory_krw_t"][1] for c in ("base", "bear")}
     return f"""
 <h3 id="memory-street">What the market prices for memory makers ({AS_OF})</h3>
 <p class="note pre">Conviction: low. Earnings estimates, prices and targets are as reported {lb('Fs')}; the EPS paths and the implied numbers are ours {lb('E')}. Source: <code>supply/dram/out/street_check.json</code>.</p>
-<p><b>Through fiscal 2028 the Street and our memory path agree. After 2028, Micron’s share price prices a fall in earnings of about three-quarters; the Street’s own estimates show about a third, and so does the median of our rent model.</b> We built Micron’s earnings by fiscal year from our memory path (price, bits and cost per bit for standard DRAM, HBM and NAND) and set them against the Street and the share price.</p>
+<p><b>Through fiscal 2028 the Street and our memory path agree. For fiscal 2029{NDASH}2030 our counted memory balance (WS25) is above the Street, and Micron’s share price pays for that path with almost no rent after fiscal 2030.</b> We built Micron’s earnings by fiscal year from our memory path (price, bits and cost per bit for standard DRAM, HBM and NAND) and set them against the Street and the share price. The path runs through fiscal 2030 on the WS25 balance.</p>
 {keep(t)}
+{keep(t2)}
 <ul>
 <li><b>2027 fits.</b> Our base gives fiscal 2027 EPS of ${hu(cs['base']['eps_fy2027_with_actual_fq1'])} (the reported first quarter plus the model) against the Street’s ${hu(st['fy2027'][0])}{NDASH}{hu(st['fy2027'][1])} {lb('Fs')}. For the December quarter the model gives ${hu(ck['fq2_fy2027_revenue_model_b'], 1)}B, inside Micron’s guide of ${hu(ck['fq2_fy2027_guide_b'][0], 1)}{NDASH}{hu(ck['fq2_fy2027_guide_b'][2], 1)}B. For Samsung and SK hynix our base gives {hu(kb['2027']['combined_with_non_memory_krw_t'][1])} trillion won of 2027 operating profit, {pc(kb['2027_over_consensus'] - 1)} above the consensus of {hu(kr['consensus_2027_krw_t'], 1)} trillion won (15 December); the consensus fits our bear case {lb('E')}.</li>
-<li><b>The share price prices a deep fall after 2028.</b> At ${hu(va['prices'][0])}{NDASH}{hu(va['prices'][-1])}, Micron trades at {hu(pe[0], 2)}{NDASH}{hu(pe[-1], 2)}× the fiscal 2028 consensus. The price equals the value of the fiscal 2027{NDASH}2028 consensus plus 10× a normalized EPS of about ${hue(ie['central'])} from fiscal 2029 (range ${hu(ie['low'])}{NDASH}{hu(ie['high'])}): about {pc(-fall['central'])} below the fiscal 2028 peak (range {hu(-fall['high'] * 100)}{NDASH}{pc(-fall['low'])}) {lb('E')}. The Street’s fiscal 2030 estimates are {hu(-sf['gaap'] * 100)}{NDASH}{pc(-sf['normalized'])} below the peak {lb('Fs')}; our rent model puts 2030 memory rent, on Micron’s mix, {pc(-rr['p50'])} below 2028 at the median and {pc(-rr['p10'])} below at P10 {lb('E')}.</li>
-<li><b>What to do.</b> The price sits near our P10 for 2030, so the risk is skewed up if 2029{NDASH}2030 is not a 2019-style glut. But our 2029{NDASH}2030 memory number comes from a rule, not a balance, so we take no position from it. Next work: a memory balance for 2029{NDASH}2030, fab by fab. Watch DRAM contract prices in the first half of 2027, the makers’ capex guides in late January 2027 and the 2028 HBM price talks.</li>
+<li><b>The share price pays for our base through fiscal 2030 and for little after it.</b> At ${hu(va['prices'][0])}{NDASH}{hu(va['prices'][-1])}, Micron trades at {hu(pe[0], 2)}{NDASH}{hu(pe[-1], 2)}× the fiscal 2028 consensus. The price equals the value of the fiscal 2027{NDASH}2028 consensus plus 10× a normalized EPS of about ${hue(ie['central'])} from fiscal 2029 (range ${hu(ie['low'])}{NDASH}{hu(ie['high'])}): about {pc(-fall['central'])} below the fiscal 2028 peak (range {hu(-fall['high'] * 100)}{NDASH}{pc(-fall['low'])}) {lb('E')}. Our base does not fall that far: to earn ${hue(ie['central'])} in fiscal 2030, memory prices would have to be about half of our base ({hu(ps['central'], 2)}×; {hu(ps['low'], 2)}{NDASH}{hu(ps['high'], 2)}×), and standard DRAM about {hu(dp['at_implied_eps_vs_3q26'], 2)}× the 3Q26 price. Run our base to fiscal 2030 instead, and the price leaves about ${hu(te['base']['eps_from_fy2031'])} of EPS a year from fiscal 2031: {pc(te['base']['share_of_fy2030_rent_kept'])} of the fiscal 2030 rent kept, against about ${hu(nm['base']['FY2030'])} at normal margins. With no rent after fiscal 2030 the base is worth about ${hu(vps['normal']['base']['central'])} a share (${hu(vps['normal']['base']['low'])}{NDASH}{hu(vps['normal']['base']['high'])} at a 9{NDASH}12% cost of equity, 8{NDASH}12× and cash conversion of 0.75{NDASH}1.0), {pc(1 - vps['normal']['base']['central'] / mid)} below the ${hu(mid)} central price {lb('E')}. The Street’s fiscal 2030 estimates (${hu(sfy['normalized'])}{NDASH}{hu(sfy['gaap'])}) are {hu(-sf['gaap'] * 100)}{NDASH}{pc(-sf['normalized'])} below the peak {lb('Fs')}; our base is {pc(-fv['base'])} below. Our rent model puts 2030 memory rent, on Micron’s mix, {pc(-rr['p50'])} below 2028 at the median and {pc(-rr['p10'])} below at P10 (was {pc(-rw['p50'])} and {pc(-rw['p10'])} on the rule) {lb('E')}.</li>
+<li><b>What to do.</b> No position. The counted balance (WS25) removes the reason we gave before (the 2029{NDASH}2030 number came from a rule), but it does not give an edge: the price equals our base through fiscal 2030 with almost no rent after it. The stock is cheap only if memory rent lasts past 2030; our model stops at 2030, and the base rate says the rent does not last (each earlier peak reversed in 4{NDASH}6 quarters). The bear case is worth about ${hu(vps['normal']['bear']['central'])} a share with no rent after fiscal 2030. For credit: no case brings the memory makers near a loss through fiscal 2030. The lowest fiscal 2030 operating margin is {pce(lo['margin'])} (the {lo['case']} case), and Samsung and SK hynix together earn {hu(k30['bear'])} trillion won of operating profit in 2030 even in the bear case (base {hu(k30['base'])}). Watch DRAM contract prices in the first half of 2027, the makers’ capex guides and fab dates in late January 2027 (Samsung P5, SK hynix Yongin and Micron’s Idaho fabs set 2029 supply) and the 2028 HBM price talks.</li>
 </ul>"""
 
 
@@ -1729,6 +1741,19 @@ def sec_memory():
     mt = {c["case"]: c for c in A["tornado"]}["memory_tax"]
     exit28 = D["prices"]["standard_dram_base"]["exit_2028_vs_3q26"]
     na = S["if_no_2028_adds"]
+    W5 = D["ws25_2029_2030"]; s5, h5, n5, w5 = W5["standard_dram"], W5["hbm"], W5["nand"], W5["wafers"]
+    c5 = W5["checks"]; br5 = w5["standard_change_2029_bridge_k_wpm_p50"]; t28 = c5["if_2028_hbm_wafers_had_followed_bits_sold"]
+    PL = {o["id"]: o for o in R["rent_links"]}; GB5 = R["pool"]["by_group_b"]["memory"]
+    rng5 = lambda v, f: f"{f(v[1])} <span class='dimr'>({f(v[0])} to {f(v[2])})</span>"
+    r5 = [["Wafers left for standard DRAM, growth"] + [spc(w5['standard_growth'][y][1]) for y in ('2029', '2030')],
+          ["HBM wafers, thousand a month (2028: " + hu(D['wafers']['hbm_k_wpm']['2028'][1]) + ")"] + [hu(w5['hbm_k_wpm'][y][1]) for y in ('2029', '2030')],
+          ["Standard DRAM: bits on offer against bits wanted at the year-before price"] + [rng5(s5['on_offer_over_wanted_at_last_price'][y], spc) for y in ('2029', '2030')],
+          ["Standard DRAM: contract price, 3Q26 = 1"] + [rng5(s5['price_vs_3q26']['base'][y], lambda v: hu(v, 2)) for y in ('2029', '2030')],
+          ["Standard DRAM: operating margin"] + [rng5(s5['operating_margin']['base'][y], pce) for y in ('2029', '2030')],
+          ["HBM: makers’ planned bits over the bits that our chip count needs"] + [rng5(h5['planned_over_needed'][y], lambda v: spc(v, 0)) for y in ('2029', '2030')],
+          ["NAND: contract price, 3Q26 = 1"] + [rng5(n5['price_vs_3q26'][y], lambda v: hu(v, 2)) for y in ('2029', '2030')],
+          ["Memory rent, $B a year (P10{NDASH}P90)".replace('{NDASH}', NDASH)] + [rng5(GB5[y], hu) for y in ('2029', '2030')]]
+    t5 = table([f"WS25, P50 {lb('E')}", "2029", "2030"], r5, num=(1, 2))
     return f"""
 <section>
 {h2('5', 'memory', 'Memory: the part that swings')}
@@ -1746,8 +1771,10 @@ def sec_memory():
 <li><b>Why it turns.</b> HBM takes the new wafers in 2026 and 2027 ({pc(D['wafers']['hbm_share_of_big3_wafers']['2027'][1])} of the big three’s DRAM wafers in 2027). New fabs arrive from mid-2027: SK hynix Yongin and M15X, Micron Idaho, Samsung P5 {lb('F')}. Without the 2028 additions, standard DRAM stays near balance in 2028 ({spc(na['sufficiency_2028'][1])}; short in {pc(na['p_short'])} of runs).</li>
 <li><b>The exit rate matters more than the average.</b> In the base case the standard DRAM contract price leaves 2028 at {hu(exit28[1], 2)} of the 3Q26 level (P10{NDASH}P90 {hu(exit28[0], 2)}{NDASH}{hu(exit28[2], 2)}).</li>
 <li><b>Memory also taxes the build.</b> Memory is {pc(ms['2027'][1])} of the AI IT bill in 2027. If that cost takes budget from accelerators, the 2027 gap is {sg(mt['gap_2027'], 1)} GW against {sg(BASE[2027]['gap'][1], 1)} GW, and chips set the level in {pc(mt['p_chips_bind_2027'])} of base-case runs.</li>
+<li><b>2029{NDASH}2030, counted fab by fab (WS25).</b> 2029 is the surplus year: fabs that start in 2028 run for a full year ({br5['2028_adds_that_produce_from_2029']}k wafers a month), new adds give {br5['2029_adds_in_year']}k and HBM frees {br5['hbm_wafers_freed']}k, because the HBM need grows more slowly than the makers’ plan. The price falls about {pc(-c5['ours_dram_price_2029_vs_2028'][1])} from the 2028 average (Omdia: {spc(c5['omdia_dram_price_2029_vs_2028'], 0)} {lb('F2')}). Rent per bit halves, but bits sold double and the 3Q26 price is far above cost, so memory rent is ${hu(GB5['2029'][1])}B in 2029 and ${hu(GB5['2030'][1])}B in 2030 {lb('E')}. If the makers had moved unsold HBM wafers to standard DRAM in 2028, the 2028 surplus would be {spc(t28['standard_dram_sufficiency_2028'][1])}, not {spc(t28['ws24_sufficiency_2028'][1])}: the 2028 memory rent leans high.</li>
 <li><b>Outside views differ on 2027</b>: Gartner {spc(ov['Gartner (Jun 2026)']['2027'])} {lb('F2')}, Goldman {spc(ov['Goldman']['2027'])} {lb('F2')}, SemiAnalysis “{ov['SemiAnalysis']['2027']}” {lb('F')}, against our {spc(sd['2027'][1])}. If SemiAnalysis is right, the DRAM rent lasts longer and the makers’ case in section 4 applies.</li>
 </ul>
+{t5}
 {memory_street_block()}
 </section>"""
 

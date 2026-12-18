@@ -3682,7 +3682,7 @@
   ],
   "cases": {
    "memory_shortage_to_2030": {
-    "what": "The makers' view: the memory shortage lasts through 2030 (SK hynix; Micron: tighter through fiscal 2028; F). Standard DRAM holds the 2027 price through 2028 and stays tight; buyers take the HBM bits the makers plan; NAND holds its price.",
+    "what": "The makers' view: the memory shortage lasts through 2030 (SK hynix; Micron: tighter through fiscal 2028; F). Standard DRAM holds the 2027 price through 2028 and stays tight; buyers take the HBM bits the makers plan; NAND holds its price. 2029-2030 (WS25 makers' case, since 2026-12-18; was the rule, tight): wanted DRAM bits grow about 25% a year at a constant price, buyers take the whole HBM plan and no fab slips, so the DRAM price is about flat in 2029 and up about 10% in 2030; NAND stays on the rule (tight).",
     "pool_b": {
      "2027": [
       1117.6,
@@ -3701,7 +3701,7 @@
     }
    },
    "memory_turns_in_4q27": {
-    "what": "TrendForce's bear case (27 Nov 2026, F): server makers cut procurement, DRAM contract prices fall from 4Q27 and faster in 2028; the long-term agreements hold price for less volume (lock cap 0.2); buyers take only the HBM bits the chip count needs, and the 2028 HBM price is cut by a quarter (E).",
+    "what": "TrendForce's bear case (27 Nov 2026, F): server makers cut procurement, DRAM contract prices fall from 4Q27 and faster in 2028; the long-term agreements hold price for less volume (lock cap 0.2); buyers take only the HBM bits the chip count needs, and the 2028 HBM price is cut by a quarter (E). 2029-2030 (WS25 bear case, since 2026-12-18; was the rule, loose): buyers take no HBM above need and use their stock in 2029, the makers keep building and hold back little, and the DRAM price falls about 60% in 2029 from the bear 2028 level; NAND stays on the rule (loose).",
     "pool_b": {
      "2027": [
       1023.2,

@@ -183,7 +183,7 @@ def ledger():
                          "supply_p10": r["btm_load"][0], "supply_p50": r["btm_load"][1], "supply_p90": r["btm_load"][2], "demand_p50": None,
                          "headroom_ratio_p50": None, "p_supply_below_demand": None, "p_sets_us_additions": None,
                          "status": "part of usable power", "source": "supply/turbines/out/turbines_balance.json (WS20)"})
-    # memory markets (WS24): supply against wanted bits; a short market raises price, it does not cap the chip count
+    # memory markets (WS24 for 2026-2028, WS25 for 2029-2030): supply against wanted bits; a short market raises price, it does not cap the chip count
     dp = os.path.join(ROOT, "supply", "dram", "out", "dram_balance.json")
     if os.path.exists(dp):
         with open(dp, encoding="utf-8") as fh:
@@ -197,7 +197,7 @@ def ledger():
                              "supply_p10": v["supply"][0], "supply_p50": v["supply"][1], "supply_p90": v["supply"][2],
                              "demand_p50": v["wanted_p50"], "headroom_ratio_p50": float(hu(v["ratio_p50"], 2)),
                              "p_supply_below_demand": v["p_short"], "p_sets_us_additions": None, "status": words[v["state"]],
-                             "decimals": nd, "source": "supply/dram/out/dram_balance.json (WS24)"})
+                             "decimals": nd, "source": "supply/dram/out/dram_balance.json (%s)" % ("WS25" if int(y) >= 2029 else "WS24")})
     if rent:
         for row in rows:
             rr = rent.get(row["link_id"])
@@ -249,7 +249,7 @@ def main():
         json.dump({"_about": "One row per link and year. Chip links in global facility GW, power links in US facility GW. "
                              "headroom_ratio = supply / demand at P50. status: binds (sets US additions in 30% of runs or more, "
                              "or ratio at or below 1.02), tight (ratio below 1.25), loose (the rest; a loose link that is short "
-                             "in 15% of runs or more says so). The two memory-market rows (dram, nand; WS24) use their own words: "
+                             "in 15% of runs or more says so). The two memory-market rows (dram, nand; WS24 to 2028, WS25 for 2029-2030) use their own words: "
                              "short below -3%, loose above +2%; a short memory market raises price and does not cap the chip count. "
                              "All values are estimates [E] from the workstream named in source.",
                    "calls": calls, "rows": rows}, fh, indent=1, ensure_ascii=False)

@@ -1,44 +1,108 @@
 {
- "_about": "WP24 (2026-12-18): memory makers, what the Street prices against our memory path. See street_check.py. Inputs F2; everything computed E.",
+ "_about": "WP24 (2026-12-18): memory makers, what the Street prices against our memory path; WS25 (2026-12-18) extends it to FY2030 on the WS25 memory balance. See street_check.py. Inputs F2; everything computed E.",
  "as_of": "2026-12-18",
  "cost_per_bit_index": {
   "dram": {
    "2027": 0.92,
-   "2028": 0.861
+   "2028": 0.861,
+   "2029": 0.989,
+   "2030": 0.96
   },
   "hbm": {
    "2027": 1.36,
-   "2028": 1.177
+   "2028": 1.177,
+   "2029": 1.145,
+   "2030": 1.153
   },
   "nand": {
    "2027": 0.94,
-   "2028": 0.858
+   "2028": 0.858,
+   "2029": 0.884,
+   "2030": 0.862
   }
  },
  "case_prices": {
-  "hbm_2027_2028": {
+  "hbm_by_year": {
    "base": {
     "2027": 2.21,
-    "2028": 2.02
+    "2028": 2.02,
+    "2029": 1.52,
+    "2030": 1.43
    },
    "bear": {
     "2027": 2.21,
-    "2028": 1.702
+    "2028": 1.702,
+    "2029": 1.31,
+    "2030": 1.26
    },
    "makers": {
     "2027": 2.21,
-    "2028": 2.119
+    "2028": 2.119,
+    "2029": 2.15,
+    "2030": 2.34
    }
   },
   "nand_scale_bear": {
    "2027": 0.923,
-   "2028": 0.839
+   "2028": 0.839,
+   "2029": 0.839,
+   "2030": 0.839
   },
   "nand_scale_makers": {
    "2027": 1.054,
-   "2028": 1.341
+   "2028": 1.341,
+   "2029": 1.341,
+   "2030": 1.341
   },
-  "dram_half_scale_2028": 0.713
+  "dram_half_scale_2028": 0.713,
+  "price_knots_2029_2030": {
+   "dram_base": {
+    "2029": 0.523,
+    "2030": 0.588
+   },
+   "dram_bear": {
+    "2029": 0.247,
+    "2030": 0.353
+   },
+   "dram_makers": {
+    "2029": 1.28,
+    "2030": 1.45
+   },
+   "nand_base": {
+    "2029": 0.672,
+    "2030": 0.622
+   },
+   "dram_half": {
+    "2029": 0.283,
+    "2030": 0.347
+   }
+  },
+  "dram_year_avg_by_case": {
+   "base": {
+    "2027": 1.205,
+    "2028": 0.978,
+    "2029": 0.586,
+    "2030": 0.58
+   },
+   "bear": {
+    "2027": 1.141,
+    "2028": 0.8,
+    "2029": 0.323,
+    "2030": 0.338
+   },
+   "makers": {
+    "2027": 1.229,
+    "2028": 1.259,
+    "2029": 1.296,
+    "2030": 1.428
+   },
+   "half": {
+    "2027": 1.141,
+    "2028": 0.57,
+    "2029": 0.323,
+    "2030": 0.338
+   }
+  }
  },
  "dram_2028_over_2027_by_case": {
   "base": 0.812,
@@ -89,6 +153,16 @@
       "revenue_b": 309.1,
       "op_b": 260.8,
       "eps": 196.54
+     },
+     "FY2029": {
+      "revenue_b": 260.2,
+      "op_b": 201.0,
+      "eps": 151.53
+     },
+     "FY2030": {
+      "revenue_b": 278.3,
+      "op_b": 201.1,
+      "eps": 151.58
      }
     },
     "eps_fy2027_with_actual_fq1": 182.0,
@@ -98,6 +172,22 @@
      "dram": 0.723,
      "hbm": 0.103,
      "nand": 0.173
+    },
+    "eps_fy2030_over_fy2028": 0.771,
+    "op_margin_by_fiscal_year": {
+     "FY2027": 0.846,
+     "FY2028": 0.843,
+     "FY2029": 0.773,
+     "FY2030": 0.723
+    },
+    "revenue_mix_fy2030": {
+     "dram": 0.655,
+     "hbm": 0.111,
+     "nand": 0.233
+    },
+    "eps_at_normal_margins": {
+     "FY2029": 14.16,
+     "FY2030": 18.62
     },
     "exit_4q28_dram_vs_fy2028_avg": 0.756
    },
@@ -130,6 +220,16 @@
       "revenue_b": 262.9,
       "op_b": 215.6,
       "eps": 162.49
+     },
+     "FY2029": {
+      "revenue_b": 187.0,
+      "op_b": 126.6,
+      "eps": 95.39
+     },
+     "FY2030": {
+      "revenue_b": 194.9,
+      "op_b": 112.0,
+      "eps": 84.43
      }
     },
     "eps_fy2027_with_actual_fq1": 174.46,
@@ -139,6 +239,22 @@
      "dram": 0.728,
      "hbm": 0.095,
      "nand": 0.177
+    },
+    "eps_fy2030_over_fy2028": 0.52,
+    "op_margin_by_fiscal_year": {
+     "FY2027": 0.842,
+     "FY2028": 0.82,
+     "FY2029": 0.677,
+     "FY2030": 0.575
+    },
+    "revenue_mix_fy2030": {
+     "dram": 0.591,
+     "hbm": 0.129,
+     "nand": 0.28
+    },
+    "eps_at_normal_margins": {
+     "FY2029": 14.45,
+     "FY2030": 20.25
     },
     "exit_4q28_dram_vs_fy2028_avg": 0.699
    },
@@ -171,6 +287,16 @@
       "revenue_b": 384.9,
       "op_b": 332.3,
       "eps": 250.47
+     },
+     "FY2029": {
+      "revenue_b": 488.6,
+      "op_b": 422.5,
+      "eps": 318.47
+     },
+     "FY2030": {
+      "revenue_b": 627.6,
+      "op_b": 543.1,
+      "eps": 409.33
      }
     },
     "eps_fy2027_with_actual_fq1": 186.14,
@@ -180,6 +306,22 @@
      "dram": 0.715,
      "hbm": 0.112,
      "nand": 0.173
+    },
+    "eps_fy2030_over_fy2028": 1.634,
+    "op_margin_by_fiscal_year": {
+     "FY2027": 0.847,
+     "FY2028": 0.863,
+     "FY2029": 0.865,
+     "FY2030": 0.865
+    },
+    "revenue_mix_fy2030": {
+     "dram": 0.741,
+     "hbm": 0.121,
+     "nand": 0.139
+    },
+    "eps_at_normal_margins": {
+     "FY2029": 16.45,
+     "FY2030": 21.12
     },
     "exit_4q28_dram_vs_fy2028_avg": 1.001
    },
@@ -212,6 +354,16 @@
       "revenue_b": 228.1,
       "op_b": 180.8,
       "eps": 136.24
+     },
+     "FY2029": {
+      "revenue_b": 170.2,
+      "op_b": 109.8,
+      "eps": 82.8
+     },
+     "FY2030": {
+      "revenue_b": 198.4,
+      "op_b": 115.5,
+      "eps": 87.05
      }
     },
     "eps_fy2027_with_actual_fq1": 174.46,
@@ -221,6 +373,22 @@
      "dram": 0.687,
      "hbm": 0.109,
      "nand": 0.204
+    },
+    "eps_fy2030_over_fy2028": 0.639,
+    "op_margin_by_fiscal_year": {
+     "FY2027": 0.842,
+     "FY2028": 0.792,
+     "FY2029": 0.645,
+     "FY2030": 0.582
+    },
+    "revenue_mix_fy2030": {
+     "dram": 0.598,
+     "hbm": 0.127,
+     "nand": 0.275
+    },
+    "eps_at_normal_margins": {
+     "FY2029": 14.45,
+     "FY2030": 20.25
     },
     "exit_4q28_dram_vs_fy2028_avg": 0.604
    }
@@ -301,8 +469,27 @@
       1094.1
      ]
     },
+    "2029": {
+     "sk_hynix_krw_t": 374.2,
+     "samsung_memory_krw_t": 419.6,
+     "combined_with_non_memory_krw_t": [
+      798.8,
+      808.8,
+      818.8
+     ]
+    },
+    "2030": {
+     "sk_hynix_krw_t": 434.4,
+     "samsung_memory_krw_t": 486.0,
+     "combined_with_non_memory_krw_t": [
+      925.4,
+      935.4,
+      945.4
+     ]
+    },
     "2027_over_consensus": 1.08,
-    "2028_over_2027": 0.935
+    "2028_over_2027": 0.935,
+    "2030_over_2028": 0.863
    },
    "bear": {
     "2027": {
@@ -323,8 +510,27 @@
       846.9
      ]
     },
+    "2029": {
+     "sk_hynix_krw_t": 210.3,
+     "samsung_memory_krw_t": 199.8,
+     "combined_with_non_memory_krw_t": [
+      415.1,
+      425.1,
+      435.1
+     ]
+    },
+    "2030": {
+     "sk_hynix_krw_t": 271.5,
+     "samsung_memory_krw_t": 259.3,
+     "combined_with_non_memory_krw_t": [
+      535.8,
+      545.8,
+      555.8
+     ]
+    },
     "2027_over_consensus": 0.997,
-    "2028_over_2027": 0.782
+    "2028_over_2027": 0.782,
+    "2030_over_2028": 0.652
    },
    "makers": {
     "2027": {
@@ -345,8 +551,27 @@
       1620.5
      ]
     },
+    "2029": {
+     "sk_hynix_krw_t": 898.6,
+     "samsung_memory_krw_t": 1080.0,
+     "combined_with_non_memory_krw_t": [
+      1983.6,
+      1993.6,
+      2003.6
+     ]
+    },
+    "2030": {
+     "sk_hynix_krw_t": 1182.9,
+     "samsung_memory_krw_t": 1410.2,
+     "combined_with_non_memory_krw_t": [
+      2598.1,
+      2608.1,
+      2618.1
+     ]
+    },
     "2027_over_consensus": 1.14,
-    "2028_over_2027": 1.317
+    "2028_over_2027": 1.317,
+    "2030_over_2028": 1.619
    },
    "half": {
     "2027": {
@@ -367,8 +592,27 @@
       635.9
      ]
     },
+    "2029": {
+     "sk_hynix_krw_t": 212.5,
+     "samsung_memory_krw_t": 203.0,
+     "combined_with_non_memory_krw_t": [
+      420.5,
+      430.5,
+      440.5
+     ]
+    },
+    "2030": {
+     "sk_hynix_krw_t": 271.3,
+     "samsung_memory_krw_t": 259.0,
+     "combined_with_non_memory_krw_t": [
+      535.3,
+      545.3,
+      555.3
+     ]
+    },
     "2027_over_consensus": 0.997,
-    "2028_over_2027": 0.585
+    "2028_over_2027": 0.585,
+    "2030_over_2028": 0.871
    }
   }
  },
@@ -452,18 +696,213 @@
    "normalized": -0.358,
    "gaap": -0.25
   },
-  "our_rule_memory_rent_2030_vs_2028_micron_mix": {
+  "our_memory_rent_2030_vs_2028_micron_mix": {
+   "p10": -0.662,
+   "p50": -0.169,
+   "p90": 0.472
+  },
+  "our_memory_rent_2030_vs_2028_was_rule": {
    "p10": -0.743,
    "p50": -0.342,
    "p90": 0.322
   },
-  "note": "Our 2029-2030 memory rent comes from the rent model's rule (state loose, commodity), not from a memory balance; WS24 stops at 2028."
+  "note": "Our 2029-2030 memory rent comes from the WS25 memory balance (base case, through the rent model); before WS25 it came from the rent model's rule (state loose, commodity): the 'was_rule' values."
+ },
+ "fiscal_2029_2030": {
+  "_note": "WS25 (2026-12-18). Our Micron EPS for FY2029 (September 2028 - August 2029) and FY2030 from the WS25 memory balance, against the Street's FY2030 and the normalized EPS that the share price implies. E.",
+  "our_eps": {
+   "base": {
+    "FY2028": 196.5,
+    "FY2029": 151.5,
+    "FY2030": 151.6
+   },
+   "bear": {
+    "FY2028": 162.5,
+    "FY2029": 95.4,
+    "FY2030": 84.4
+   },
+   "makers": {
+    "FY2028": 250.5,
+    "FY2029": 318.5,
+    "FY2030": 409.3
+   },
+   "half": {
+    "FY2028": 136.2,
+    "FY2029": 82.8,
+    "FY2030": 87.1
+   }
+  },
+  "our_fy2030_vs_fy2028": {
+   "base": -0.229,
+   "bear": -0.48,
+   "makers": 0.634,
+   "half": -0.361
+  },
+  "eps_at_normal_margins": {
+   "base": {
+    "FY2029": 14.2,
+    "FY2030": 18.6
+   },
+   "bear": {
+    "FY2029": 14.5,
+    "FY2030": 20.3
+   },
+   "makers": {
+    "FY2029": 16.4,
+    "FY2030": 21.1
+   },
+   "half": {
+    "FY2029": 14.5,
+    "FY2030": 20.3
+   }
+  },
+  "street_fy2030": {
+   "normalized": 131.4,
+   "gaap": 141.0
+  },
+  "our_fy2030_over_street_normalized": {
+   "base": 1.154,
+   "bear": 0.643,
+   "makers": 3.115,
+   "half": 0.663
+  },
+  "our_fy2030_over_implied_eps": {
+   "base": 3.19,
+   "bear": 1.78,
+   "makers": 8.61,
+   "half": 1.83
+  },
+  "price_scale_fy2030_for_implied_eps": {
+   "central": 0.504,
+   "low": 0.431,
+   "high": 0.636,
+   "basis": "one scale on the base case's FY2030 prices of all three products, bits and cost per bit unchanged"
+  },
+  "dram_price_fy2030": {
+   "base_avg_vs_3q26": 0.565,
+   "at_implied_eps_vs_3q26": 0.285,
+   "at_implied_eps_vs_2027_avg": -0.764
+  },
+  "value_per_share": {
+   "normal": {
+    "base": {
+     "central": 610.0,
+     "low": 496.0,
+     "high": 718.0
+    },
+    "bear": {
+     "central": 505.0,
+     "low": 409.0,
+     "high": 597.0
+    },
+    "makers": {
+     "central": 957.0,
+     "low": 780.0,
+     "high": 1126.0
+    },
+    "half": {
+     "central": 477.0,
+     "low": 386.0,
+     "high": 564.0
+    }
+   },
+   "hold": {
+    "base": {
+     "central": 1544.0,
+     "low": 1196.0,
+     "high": 1878.0
+    },
+    "bear": {
+     "central": 956.0,
+     "low": 747.0,
+     "high": 1156.0
+    },
+    "makers": {
+     "central": 3686.0,
+     "low": 2822.0,
+     "high": 4513.0
+    },
+    "half": {
+     "central": 947.0,
+     "low": 738.0,
+     "high": 1147.0
+    }
+   }
+  },
+  "value_basis": "Our EPS for the rest of FY2027 and FY2028-FY2030 times the cash conversion, discounted, plus the multiple on the EPS from FY2031, discounted from the end of FY2030 (3.7 years). normal: the EPS at normal margins on the case's FY2030 bits (no rent after FY2030). hold: the FY2030 EPS holds. Central: 10%, 10x, 0.875; range over 9-12%, 8-12x, 0.75-1.0. Net cash left out.",
+  "share_prices": [
+   650.0,
+   678.07,
+   727.0
+  ],
+  "terminal_eps_at_price": {
+   "base": {
+    "eps_from_fy2031": 28.4,
+    "share_of_fy2030_rent_kept": 0.073
+   },
+   "bear": {
+    "eps_from_fy2031": 44.9,
+    "share_of_fy2030_rent_kept": 0.384
+   },
+   "makers": {
+    "eps_from_fy2031": -18.6,
+    "share_of_fy2030_rent_kept": -0.102
+   },
+   "half": {
+    "eps_from_fy2031": 48.8,
+    "share_of_fy2030_rent_kept": 0.428
+   }
+  },
+  "terminal_basis": "the EPS from FY2031 at which the case to FY2030 equals the price 678.07 (10%, 10x, 0.875); share kept = (that EPS - EPS at normal margins) / (FY2030 EPS - EPS at normal margins)",
+  "lowest_fy2030_op_margin": {
+   "case": "bear",
+   "margin": 0.575
+  },
+  "case_rent_per_bit_against_ws25": {
+   "dram_bear_2029": {
+    "ours": 0.15,
+    "ws25": 0.15
+   },
+   "dram_bear_2030": {
+    "ours": 0.17,
+    "ws25": 0.18
+   },
+   "dram_makers_2029": {
+    "ours": 1.38,
+    "ws25": 1.42
+   },
+   "dram_makers_2030": {
+    "ours": 1.55,
+    "ws25": 1.6
+   },
+   "hbm_bear_2029": {
+    "ours": 1.56,
+    "ws25": 1.59
+   },
+   "hbm_bear_2030": {
+    "ours": 1.42,
+    "ws25": 1.45
+   },
+   "hbm_makers_2029": {
+    "ours": 3.68,
+    "ws25": 3.52
+   },
+   "hbm_makers_2030": {
+    "ours": 4.14,
+    "ws25": 3.97
+   }
+  }
  },
  "checks": {
   "fq2_model_inside_guide_plus_minus_5pct": true,
   "fq1_model_within_10pct_of_reported": true,
   "base_case_reproduces_rent_per_bit": true,
   "cases_ordered_fy2028_eps": true,
+  "cases_ordered_fy2029_eps": true,
+  "cases_ordered_fy2030_eps": true,
+  "price_paths_match_ws25_year_averages": true,
+  "case_rent_per_bit_within_10pct_of_ws25": true,
+  "normal_margin_eps_below_case_eps": true,
   "sources_all_known": true,
   "sources_all_used": true,
   "sources_https_or_repo": true

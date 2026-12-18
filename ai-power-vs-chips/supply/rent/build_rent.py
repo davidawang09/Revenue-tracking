@@ -18,7 +18,9 @@ Method
      same money; the script sizes that against the chips-against-power gap.
 
      Since WS24 a link can give its bits sold year by year (vol_path) and its rent per unit for a year
-     (mult_override); the memory links take both from supply/dram for 2027-2028, and the rule applies after.
+     (mult_override); the memory links take both from supply/dram: WS24 for 2027-2028, WS25 for 2029-2030
+     (since 2026-12-18; before, the rule set 2029-2030). In the years listed in contracts_in_override, the
+     override already holds the contract prices, so no volume is locked at the 2026 price.
      Each link has its own random stream; links of one market share part of the pricing draw (z_group).
 
 Reads: inputs/rent_inputs.json; model/results/gap_results_v4.json; supply/money/out/money_balance.json;
@@ -188,6 +190,8 @@ def run(over=None):
                     lock_p[y] = float(np.median(1 - w))
                 else:
                     locked = F.get("lock_cap", 1.0) * np.clip(1.0 - n / cover, 0, 1)
+                    if str(y) in F.get("contracts_in_override", ()) and str(y) in F.get("mult_override", {}):
+                        locked = np.zeros(N)      # WS25: the override's price already holds the contract floor
                     rep = locked * 1.0 + (1 - locked) * spot
                     lock_p[y] = float(np.median(locked))
                 if zv is not None and str(y) in F["vol_path"]:
@@ -316,6 +320,10 @@ def note(o):
     p28, p30 = o["rent_path_b"]["2028"][1], o["rent_path_b"]["2030"][1]
     if b < 0.05:
         return "%s: no excess margin now, and none by the rule in 2028 or 2030" % o["name"]
+    if "2030" in o["years_set_by_ws24"]:
+        return "%s: rent now about $%sB a year (%s-%s); 2027 $%sB and 2028 $%sB on the WS24 bits and prices, 2029 $%sB and 2030 $%sB on the WS25 balance; rent per bit %.2fx in 2028 and %.2fx in 2030 (now = 1)" % (
+            o["name"], fb(b), fb(a), fb(c), fb(o["rent_path_b"]["2027"][1]), fb(p28), fb(o["rent_path_b"]["2029"][1]), fb(p30),
+            o["spot_index_p50"]["2028"], o["spot_index_p50"]["2030"])
     if "2028" in o["years_set_by_ws24"]:
         return "%s: rent now about $%sB a year (%s-%s); 2027 $%sB and 2028 $%sB on the WS24 bits and prices, 2030 $%sB by the rule; rent per bit %.2fx in 2028 (3Q26 = 1)" % (
             o["name"], fb(b), fb(a), fb(c), fb(o["rent_path_b"]["2027"][1]), fb(p28), fb(p30), o["spot_index_p50"]["2028"])
@@ -480,10 +488,11 @@ checks = {
     "gw_by_platform_p50": {str(y): gw_plat[y] for y in YRS},
 }
 
-# WS24: the memory links' 2027-2028 volume and rent-per-bit inputs are copied by hand from supply/dram; check them
+# WS24 and WS25: the memory links' volume and rent-per-bit inputs are copied by hand from supply/dram; check them
 if DRAM:
     fr = DRAM["for_rent_model"]
-    match, rev = {}, {}
+    f25 = fr.get("ws25")
+    match, match25, rev = {}, {}, {}
     for L in P["links"]:
         w = L["forward"].get("ws24")
         if not w:
@@ -495,8 +504,18 @@ if DRAM:
         pi = fr["price_index_year_average_vs_3q26_p50"][w["product"]]
         rev[L["id"]] = {y: round(r0 * L["forward"]["vol_path"][y][1] * pi[y], 0) for y in ("2027", "2028")}
         rev[L["id"]]["now"] = round(r0, 0)
+        if f25:
+            pr_ = w["product"]
+            match25[L["id"]] = all(L["forward"]["mult_override"].get(y) == f25["rent_per_bit_vs_now"][pr_]["base"][y]
+                                   and L["forward"]["vol_path"].get(y) == f25["volume_vs_3q26_run_rate"][pr_]["base"][y] for y in ("2029", "2030"))
+            w25 = DRAM["ws25_2029_2030"]
+            pi25 = {"standard_dram": w25["standard_dram"]["price_vs_3q26"]["base"], "nand": w25["nand"]["price_vs_3q26"],
+                    "hbm": w25["hbm"]["asp_vs_2026"]["base"]}[pr_]
+            for y in ("2029", "2030"):
+                rev[L["id"]][y] = round(r0 * L["forward"]["vol_path"][y][1] * pi25[y][1], 0)
     ov = fr["outside_revenue_2027"]
     checks["ws24_inputs_match"] = match
+    checks["ws25_inputs_match"] = match25
     checks["memory_revenue_implied_b"] = rev
     checks["memory_revenue_2027_against_trendforce"] = {
         "dram_with_hbm_implied_b": rev["memory_dram"]["2027"] + rev["memory_hbm"]["2027"], "dram_trendforce_b": ov["dram_2027_b"],

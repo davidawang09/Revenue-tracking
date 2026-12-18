@@ -1284,6 +1284,207 @@
      55.2
     ]
    }
+  },
+  "ws25": {
+   "_note": "WS25 values for the rent model's memory links, 2029-2030 (copied by hand into supply/rent/inputs/rent_inputs.json). Rent per bit: standard DRAM and NAND against 3Q26, HBM against 2026. Volume: bits sold against the 3Q26 run rate. NAND is given for the base only; in the cases it stays on the rule.",
+   "rent_per_bit_vs_now": {
+    "standard_dram": {
+     "base": {
+      "2029": [
+       0.19,
+       0.48,
+       0.8
+      ],
+      "2030": [
+       0.19,
+       0.48,
+       0.81
+      ]
+     },
+     "makers": {
+      "2029": [
+       1.1,
+       1.42,
+       1.91
+      ],
+      "2030": [
+       1.08,
+       1.6,
+       2.77
+      ]
+     },
+     "bear": {
+      "2029": [
+       0.01,
+       0.15,
+       0.4
+      ],
+      "2030": [
+       0.02,
+       0.18,
+       0.46
+      ]
+     }
+    },
+    "hbm": {
+     "base": {
+      "2029": [
+       0.93,
+       2.09,
+       3.51
+      ],
+      "2030": [
+       0.51,
+       1.85,
+       3.56
+      ]
+     },
+     "makers": {
+      "2029": [
+       2.22,
+       3.52,
+       5.24
+      ],
+      "2030": [
+       2.44,
+       3.97,
+       6.39
+      ]
+     },
+     "bear": {
+      "2029": [
+       0.49,
+       1.59,
+       2.98
+      ],
+      "2030": [
+       0.21,
+       1.45,
+       3.09
+      ]
+     }
+    },
+    "nand": {
+     "base": {
+      "2029": [
+       0.32,
+       0.6,
+       0.98
+      ],
+      "2030": [
+       0.26,
+       0.55,
+       0.97
+      ]
+     }
+    }
+   },
+   "volume_vs_3q26_run_rate": {
+    "standard_dram": {
+     "base": {
+      "2029": [
+       1.7,
+       1.87,
+       2.1
+      ],
+      "2030": [
+       1.94,
+       2.16,
+       2.46
+      ]
+     },
+     "makers": {
+      "2029": [
+       1.68,
+       1.9,
+       2.1
+      ],
+      "2030": [
+       1.91,
+       2.26,
+       2.59
+      ]
+     },
+     "bear": {
+      "2029": [
+       1.88,
+       2.12,
+       2.38
+      ],
+      "2030": [
+       2.15,
+       2.46,
+       2.79
+      ]
+     }
+    },
+    "hbm": {
+     "base": {
+      "2029": [
+       0.99,
+       1.52,
+       2.05
+      ],
+      "2030": [
+       1.17,
+       1.88,
+       2.66
+      ]
+     },
+     "makers": {
+      "2029": [
+       1.79,
+       2.3,
+       2.92
+      ],
+      "2030": [
+       2.24,
+       2.98,
+       3.92
+      ]
+     },
+     "bear": {
+      "2029": [
+       0.64,
+       1.26,
+       1.92
+      ],
+      "2030": [
+       1.14,
+       1.84,
+       2.64
+      ]
+     }
+    },
+    "nand": {
+     "base": {
+      "2029": [
+       1.72,
+       1.84,
+       1.98
+      ],
+      "2030": [
+       2.01,
+       2.24,
+       2.49
+      ]
+     }
+    }
+   },
+   "state": {
+    "standard_dram": {
+     "2029": "loose",
+     "2030": "loose"
+    },
+    "nand": {
+     "2029": "loose",
+     "2030": "loose"
+    },
+    "hbm": {
+     "2029": "loose",
+     "2030": "loose"
+    }
+   }
   }
  },
  "for_ledger": {
@@ -1321,6 +1522,28 @@
     "ratio_p50": 1.119,
     "p_short": 0.109,
     "state": "loose"
+   },
+   "2029": {
+    "supply": [
+     85.2,
+     97.0,
+     109.8
+    ],
+    "wanted_p50": 66.1,
+    "ratio_p50": 1.466,
+    "p_short": 0.002,
+    "state": "loose"
+   },
+   "2030": {
+    "supply": [
+     97.0,
+     113.3,
+     130.4
+    ],
+    "wanted_p50": 93.6,
+    "ratio_p50": 1.196,
+    "p_short": 0.048,
+    "state": "loose"
    }
   },
   "nand": {
@@ -1356,7 +1579,1430 @@
     "ratio_p50": 1.043,
     "p_short": 0.273,
     "state": "loose"
+   },
+   "2029": {
+    "supply": [
+     1.79,
+     1.96,
+     2.17
+    ],
+    "wanted_p50": 1.79,
+    "ratio_p50": 1.091,
+    "p_short": 0.211,
+    "state": "loose"
+   },
+   "2030": {
+    "supply": [
+     2.13,
+     2.45,
+     2.81
+    ],
+    "wanted_p50": 2.22,
+    "ratio_p50": 1.097,
+    "p_short": 0.147,
+    "state": "loose"
    }
+  },
+  "_note_2029_2030": "2029-2030 rows (WS25, base case): bits on offer (full use of the wafers, with the 2028 stock) against bits wanted at the year-before price. The price then falls until buyers take what the makers offer after they hold some back; see ws25_2029_2030."
+ },
+ "ws25_2029_2030": {
+  "_about": "WS25 (2026-12-18): the memory balance for 2029-2030, fab by fab, after WS24's 2026-2028. Triples are [P10, P50, P90]. Prices are against the 3Q26 contract price (= 1) for standard DRAM and NAND and against the 2026 average for HBM. Bits are against 2026 (standard DRAM and NAND: 2026 supply = 1; HBM: 2026 shipments = 1). 'Wanted' bits are at the year-before price. Inputs: inputs/dram_2030_inputs.json.",
+  "basis": {
+   "draws": 100000,
+   "seed": 20261218,
+   "stream": "numpy default_rng([seed, 2029]); WS24 draws are reused for 2026-2028 and the chip count"
+  },
+  "wafers": {
+   "by_maker": {
+    "SK hynix": {
+     "end_2028_k_wpm_p50": 751,
+     "adds_after_deferral_k_wpm": {
+      "2029": [
+       67.0,
+       105.0,
+       147.0
+      ],
+      "2030": [
+       44.0,
+       77.0,
+       117.0
+      ]
+     },
+     "end_k_wpm": {
+      "2029": [
+       796.0,
+       857.0,
+       920.0
+      ],
+      "2030": [
+       862.0,
+       936.0,
+       1013.0
+      ]
+     },
+     "label": "F plan, E timing",
+     "fabs": "Yongin Y1: six cleanrooms, first tools February 2027, about +360k DRAM wafers a month by 1H 2030 (The Elec via TrendForce, F); WS24 has about 100k of Y1 in by the end of 2028 (E), so about 260k of Y1 lands in 2029 and 1H 2030. Yongin Y2: cleanroom in June 2029 (EBN via TrendForce, F), for HBM and next-generation DRAM, KRW 35.2 trillion (Blocks and Files, F2): first output in 2030 (E). M15X (Cheongju): 80k a month in 2027 and full in 2027 (F); M17 (Cheongju) is a NAND fab (first cleanroom December 2028, F). Wuxi (China, about 200k): no adds (E).",
+     "check": "About 550k a month in mid-2026 to about 1 million by 2030-2031, all new capacity for DRAM (The Elec via TrendForce, F); the chairman: double wafer capacity within five years (Tom's Hardware, F). P50 here: 750k at the end of 2028 (WS24) + 130k + 110k = 990k at the end of 2030."
+    },
+    "Samsung": {
+     "end_2028_k_wpm_p50": 870,
+     "adds_after_deferral_k_wpm": {
+      "2029": [
+       38.0,
+       80.0,
+       128.0
+      ],
+      "2030": [
+       32.0,
+       70.0,
+       121.0
+      ]
+     },
+     "end_k_wpm": {
+      "2029": [
+       879.0,
+       951.0,
+       1025.0
+      ],
+      "2030": [
+       939.0,
+       1024.0,
+       1115.0
+      ]
+     },
+     "label": "F timing, E split",
+     "fabs": "Pyeongtaek P4: fully running from November 2026 (Chosun via TrendForce, F); much of its new space goes to 1c DRAM for HBM (F). P5: tool orders from 2Q27 for about 150k a month of investment in 2027 (Digital Daily via TrendForce, F); P5-1 ramps in phases from 2028 and P5-2 from 2030 (Chosun via TrendForce, F); a triple-fab design with up to six cleanrooms (more than 1.5 times the capacity), completion in 2030, for HBM and high-end DRAM, V-NAND and foundry (Business Post via TrendForce, F). Yongin national cluster: first fab targeted for 2029 (Korea Herald via TrendForce, F). The DRAM share of P5 and Yongin is E. Hwaseong H1: idle cleanroom space turned to standard DRAM (F; small).",
+     "check": "About 650k a month in 2026 (WS24, F2). P50 here: 870k at the end of 2028 (WS24) + 100k + 100k = 1,070k at the end of 2030. BofA: Samsung DRAM capex $89.4B in 2025-2027 against $32B in 2020-2022 (F2)."
+    },
+    "Micron": {
+     "end_2028_k_wpm_p50": 538,
+     "adds_after_deferral_k_wpm": {
+      "2029": [
+       34.0,
+       64.0,
+       98.0
+      ],
+      "2030": [
+       22.0,
+       45.0,
+       73.0
+      ]
+     },
+     "end_k_wpm": {
+      "2029": [
+       551.0,
+       603.0,
+       654.0
+      ],
+      "2030": [
+       591.0,
+       649.0,
+       709.0
+      ]
+     },
+     "label": "F timing, E size",
+     "fabs": "Idaho ID1: wafer output from mid-2027 (F), ramps through 2029 (E). Taiwan: the Tongluo fab bought from PSMC gives meaningful DRAM output from 2H 2027 and a twin fab is under construction from mid-2026 (F); Taoyuan Fab 11E, built for EUV, around 2028 (F). Idaho ID2: wafer production from late 2028 (F). Hiroshima: KRW-scale expansion of JPY 1.5 trillion, tools from 2H 2028 (F), so output from 2029 (E). New York Fab 1: construction from late 2026, online around 2030, ramping through the decade (Tom's Hardware from the EIS, F). Seven major facilities in 2027-2030 (Schulz Research via TrendForce, F).",
+     "check": "About 375k a month in 2026 (WS24, F2). P50 here: 540k at the end of 2028 (WS24) + 80k + 65k = 685k at the end of 2030. Fiscal 2027 capex raised to more than $45B (UCT fab tracker, F2)."
+    },
+    "CXMT": {
+     "end_2028_k_wpm_p50": 497,
+     "adds_after_deferral_k_wpm": {
+      "2029": [
+       9.0,
+       41.0,
+       82.0
+      ],
+      "2030": [
+       9.0,
+       39.0,
+       86.0
+      ]
+     },
+     "end_k_wpm": {
+      "2029": [
+       483.0,
+       540.0,
+       600.0
+      ],
+      "2030": [
+       517.0,
+       584.0,
+       657.0
+      ]
+     },
+     "label": "F plan, E timing",
+     "fabs": "About 320k a month in September 2026 to 420k by 2027 (Commercial Times via TrendForce, F); new fabs near Shanghai and Hefei, and a sixth fab weighed in Beijing (Reuters via Tom's Hardware, F); more than 600k when all run (F). Limits: export controls on tools, the supply of immersion scanners, and engineers (F).",
+     "check": "P50 here: 500k at the end of 2028 (WS24) + 45k + 45k = 590k at the end of 2030. Outside: 500k in 2028 (SemiAnalysis, F2); 950k in 2030 in one model if all goes to plan (F2)."
+    },
+    "Others": {
+     "end_2028_k_wpm_p50": 119,
+     "adds_after_deferral_k_wpm": {
+      "2029": [
+       0.0,
+       3.0,
+       6.0
+      ],
+      "2030": [
+       0.0,
+       3.0,
+       6.0
+      ]
+     },
+     "end_k_wpm": {
+      "2029": [
+       106.0,
+       122.0,
+       138.0
+      ],
+      "2030": [
+       109.0,
+       126.0,
+       142.0
+      ]
+     },
+     "label": "E",
+     "fabs": "Nanya, Winbond, PSMC and others (E).",
+     "check": ""
+    }
+   },
+   "total_year_end_k_wpm": {
+    "2029": [
+     2942.0,
+     3075.0,
+     3210.0
+    ],
+    "2030": [
+     3152.0,
+     3321.0,
+     3497.0
+    ]
+   },
+   "total_effective_k_wpm": {
+    "2029": [
+     2756.0,
+     2863.0,
+     2970.0
+    ],
+    "2030": [
+     3006.0,
+     3147.0,
+     3292.0
+    ]
+   },
+   "effective_growth": {
+    "2029": [
+     0.125,
+     0.147,
+     0.169
+    ],
+    "2030": [
+     0.074,
+     0.099,
+     0.126
+    ]
+   },
+   "deferral_intensity": {
+    "2029": [
+     0.19,
+     0.63,
+     1.0
+    ],
+    "2030": [
+     0.72,
+     1.0,
+     1.0
+    ]
+   },
+   "hbm_k_wpm": {
+    "2029": [
+     318.0,
+     501.0,
+     700.0
+    ],
+    "2030": [
+     356.0,
+     593.0,
+     875.0
+    ]
+   },
+   "hbm_share_of_wafers": {
+    "2029": [
+     0.111,
+     0.175,
+     0.245
+    ],
+    "2030": [
+     0.113,
+     0.188,
+     0.279
+    ]
+   },
+   "standard_k_wpm": {
+    "2029": [
+     2137.0,
+     2361.0,
+     2574.0
+    ],
+    "2030": [
+     2241.0,
+     2551.0,
+     2830.0
+    ]
+   },
+   "standard_growth": {
+    "2029": [
+     0.135,
+     0.252,
+     0.397
+    ],
+    "2030": [
+     0.008,
+     0.079,
+     0.147
+    ]
+   },
+   "standard_change_2029_bridge_k_wpm_p50": {
+    "2028_adds_that_produce_from_2029": 279,
+    "2029_adds_in_year": 84,
+    "hbm_wafers_freed": 108,
+    "total": 475
+   }
+  },
+  "hbm": {
+   "gb_per_facility_kw": {
+    "2029": [
+     97.1,
+     111.7,
+     136.0
+    ],
+    "2030": [
+     100.0,
+     122.9,
+     154.1
+    ]
+   },
+   "chips_global_gw": {
+    "2029": [
+     36.9,
+     49.8,
+     65.6
+    ],
+    "2030": [
+     37.0,
+     54.0,
+     76.6
+    ]
+   },
+   "needed_bits_index": {
+    "2029": [
+     1.16,
+     1.66,
+     2.33
+    ],
+    "2030": [
+     1.25,
+     1.97,
+     2.99
+    ]
+   },
+   "planned_bits_index": {
+    "2029": [
+     1.9,
+     2.43,
+     3.1
+    ],
+    "2030": [
+     2.37,
+     3.16,
+     4.16
+    ]
+   },
+   "planned_over_needed": {
+    "2029": [
+     -0.039,
+     0.463,
+     1.254
+    ],
+    "2030": [
+     -0.032,
+     0.606,
+     1.73
+    ]
+   },
+   "buyer_stock_end_2028_index": [
+    0.1,
+    0.3,
+    0.65
+   ],
+   "bits_sold_index": {
+    "base": {
+     "2029": [
+      1.05,
+      1.61,
+      2.17
+     ],
+     "2030": [
+      1.24,
+      2.0,
+      2.82
+     ]
+    },
+    "makers": {
+     "2029": [
+      1.9,
+      2.43,
+      3.1
+     ],
+     "2030": [
+      2.37,
+      3.16,
+      4.16
+     ]
+    },
+    "bear": {
+     "2029": [
+      0.68,
+      1.34,
+      2.04
+     ],
+     "2030": [
+      1.21,
+      1.95,
+      2.8
+     ]
+    }
+   },
+   "bits_sold_eb": {
+    "2029": [
+     4.48,
+     6.87,
+     9.28
+    ],
+    "2030": [
+     5.27,
+     8.52,
+     12.03
+    ]
+   },
+   "bits_sold_growth": {
+    "2029": [
+     -0.185,
+     0.239,
+     0.637
+    ],
+    "2030": [
+     -0.038,
+     0.255,
+     0.559
+    ]
+   },
+   "asp_vs_2026": {
+    "base": {
+     "2029": [
+      1.03,
+      1.52,
+      2.06
+     ],
+     "2030": [
+      0.87,
+      1.43,
+      2.11
+     ]
+    },
+    "makers": {
+     "2029": [
+      1.6,
+      2.15,
+      2.68
+     ],
+     "2030": [
+      1.7,
+      2.34,
+      3.14
+     ]
+    },
+    "bear": {
+     "2029": [
+      0.85,
+      1.31,
+      1.86
+     ],
+     "2030": [
+      0.74,
+      1.26,
+      1.93
+     ]
+    }
+   },
+   "usd_per_gb": {
+    "2029": [
+     14.5,
+     22.5,
+     32.5
+    ],
+    "2030": [
+     12.3,
+     21.1,
+     32.8
+    ]
+   },
+   "revenue_b": {
+    "base": {
+     "2029": [
+      79.0,
+      150.0,
+      257.0
+     ],
+     "2030": [
+      80.0,
+      174.0,
+      332.0
+     ]
+    },
+    "makers": {
+     "2029": [
+      210.0,
+      326.0,
+      488.0
+     ],
+     "2030": [
+      282.0,
+      463.0,
+      757.0
+     ]
+    },
+    "bear": {
+     "2029": [
+      46.0,
+      105.0,
+      210.0
+     ],
+     "2030": [
+      66.0,
+      150.0,
+      300.0
+     ]
+    }
+   },
+   "revenue_2028_b_ws24": [
+    107.0,
+    165.0,
+    242.0
+   ],
+   "operating_margin": {
+    "base": {
+     "2029": [
+      0.574,
+      0.726,
+      0.814
+     ],
+     "2030": [
+      0.49,
+      0.705,
+      0.815
+     ]
+    },
+    "makers": {
+     "2029": [
+      0.72,
+      0.805,
+      0.86
+     ],
+     "2030": [
+      0.733,
+      0.821,
+      0.879
+     ]
+    },
+    "bear": {
+     "2029": [
+      0.486,
+      0.682,
+      0.791
+     ],
+     "2030": [
+      0.406,
+      0.665,
+      0.796
+     ]
+    }
+   },
+   "rent_per_bit_vs_2026": {
+    "base": {
+     "2029": [
+      0.93,
+      2.09,
+      3.51
+     ],
+     "2030": [
+      0.51,
+      1.85,
+      3.56
+     ]
+    },
+    "makers": {
+     "2029": [
+      2.22,
+      3.52,
+      5.24
+     ],
+     "2030": [
+      2.44,
+      3.97,
+      6.39
+     ]
+    },
+    "bear": {
+     "2029": [
+      0.49,
+      1.59,
+      2.98
+     ],
+     "2030": [
+      0.21,
+      1.45,
+      3.09
+     ]
+    }
+   }
+  },
+  "standard_dram": {
+   "supply_full_use_index": {
+    "2029": [
+     1.953,
+     2.183,
+     2.422
+    ],
+    "2030": [
+     2.247,
+     2.613,
+     2.996
+    ]
+   },
+   "supply_full_use_growth": {
+    "2029": [
+     0.252,
+     0.389,
+     0.559
+    ],
+    "2030": [
+     0.107,
+     0.197,
+     0.286
+    ]
+   },
+   "on_offer_over_wanted_at_last_price": {
+    "2029": [
+     0.238,
+     0.466,
+     0.729
+    ],
+    "2030": [
+     0.043,
+     0.196,
+     0.381
+    ]
+   },
+   "wanted_growth_at_last_price": {
+    "2029": [
+     0.025,
+     0.082,
+     0.152
+    ],
+    "2030": [
+     0.096,
+     0.148,
+     0.207
+    ]
+   },
+   "price_vs_3q26": {
+    "base": {
+     "2029": [
+      0.366,
+      0.586,
+      0.833
+     ],
+     "2030": [
+      0.358,
+      0.579,
+      0.829
+     ]
+    },
+    "makers": {
+     "2029": [
+      1.055,
+      1.296,
+      1.677
+     ],
+     "2030": [
+      1.039,
+      1.428,
+      2.338
+     ]
+    },
+    "bear": {
+     "2029": [
+      0.198,
+      0.309,
+      0.507
+     ],
+     "2030": [
+      0.199,
+      0.328,
+      0.547
+     ]
+    }
+   },
+   "price_change_vs_year_before": {
+    "base": {
+     "2029": [
+      -0.601,
+      -0.39,
+      -0.217
+     ],
+     "2030": [
+      -0.156,
+      -0.014,
+      0.16
+     ]
+    },
+    "makers": {
+     "2029": [
+      -0.101,
+      0.002,
+      0.259
+     ],
+     "2030": [
+      -0.056,
+      0.095,
+      0.469
+     ]
+    },
+    "bear": {
+     "2029": [
+      -0.745,
+      -0.596,
+      -0.4
+     ],
+     "2030": [
+      -0.098,
+      0.026,
+      0.269
+     ]
+    }
+   },
+   "average_price_with_lta_floor": {
+    "base": {
+     "2029": [
+      0.371,
+      0.586,
+      0.833
+     ],
+     "2030": [
+      0.363,
+      0.58,
+      0.829
+     ]
+    },
+    "makers": {
+     "2029": [
+      1.055,
+      1.296,
+      1.677
+     ],
+     "2030": [
+      1.039,
+      1.428,
+      2.338
+     ]
+    },
+    "bear": {
+     "2029": [
+      0.221,
+      0.323,
+      0.508
+     ],
+     "2030": [
+      0.22,
+      0.338,
+      0.547
+     ]
+    }
+   },
+   "utilization": {
+    "base": {
+     "2029": [
+      0.746,
+      0.846,
+      0.929
+     ],
+     "2030": [
+      0.741,
+      0.842,
+      0.931
+     ]
+    },
+    "makers": {
+     "2029": [
+      0.961,
+      1.0,
+      1.0
+     ],
+     "2030": [
+      0.946,
+      1.0,
+      1.0
+     ]
+    },
+    "bear": {
+     "2029": [
+      0.825,
+      0.939,
+      0.96
+     ],
+     "2030": [
+      0.852,
+      0.942,
+      0.965
+     ]
+    }
+   },
+   "bits_sold_index": {
+    "base": {
+     "2029": [
+      1.73,
+      1.907,
+      2.146
+     ],
+     "2030": [
+      1.975,
+      2.203,
+      2.508
+     ]
+    },
+    "makers": {
+     "2029": [
+      1.714,
+      1.934,
+      2.141
+     ],
+     "2030": [
+      1.947,
+      2.309,
+      2.641
+     ]
+    },
+    "bear": {
+     "2029": [
+      1.913,
+      2.166,
+      2.432
+     ],
+     "2030": [
+      2.192,
+      2.506,
+      2.843
+     ]
+    }
+   },
+   "bits_sold_eb": {
+    "2029": [
+     73.8,
+     81.4,
+     91.6
+    ],
+    "2030": [
+     84.3,
+     94.0,
+     107.0
+    ]
+   },
+   "operating_margin": {
+    "base": {
+     "2029": [
+      0.56,
+      0.74,
+      0.835
+     ],
+     "2030": [
+      0.558,
+      0.745,
+      0.843
+     ]
+    },
+    "makers": {
+     "2029": [
+      0.853,
+      0.894,
+      0.926
+     ],
+     "2030": [
+      0.856,
+      0.908,
+      0.948
+     ]
+    },
+    "bear": {
+     "2029": [
+      0.32,
+      0.544,
+      0.737
+     ],
+     "2030": [
+      0.339,
+      0.582,
+      0.769
+     ]
+    }
+   },
+   "rent_per_bit_vs_now": {
+    "base": {
+     "2029": [
+      0.19,
+      0.48,
+      0.8
+     ],
+     "2030": [
+      0.19,
+      0.48,
+      0.81
+     ]
+    },
+    "makers": {
+     "2029": [
+      1.1,
+      1.42,
+      1.91
+     ],
+     "2030": [
+      1.08,
+      1.6,
+      2.77
+     ]
+    },
+    "bear": {
+     "2029": [
+      0.01,
+      0.15,
+      0.4
+     ],
+     "2030": [
+      0.02,
+      0.18,
+      0.46
+     ]
+    }
+   },
+   "server_dram_usd_per_gb": {
+    "2029": [
+     8.4,
+     13.5,
+     19.4
+    ],
+    "2030": [
+     8.2,
+     13.4,
+     19.3
+    ]
+   },
+   "server_dram_2026_usd_per_gb": [
+    15.4,
+    18.3,
+    21.4
+   ],
+   "server_dram_2030_over_2026": [
+    0.45,
+    0.74,
+    1.06
+   ],
+   "peak_quarter_2027_to_2030_average": [
+    -0.699,
+    -0.525,
+    -0.356
+   ],
+   "p_price_2029_below_half_of_2028": 0.242
+  },
+  "nand": {
+   "supply_index": {
+    "2029": [
+     1.78,
+     1.934,
+     2.101
+    ],
+    "2030": [
+     2.117,
+     2.438,
+     2.789
+    ]
+   },
+   "price_vs_3q26": {
+    "2029": [
+     0.468,
+     0.671,
+     0.951
+    ],
+    "2030": [
+     0.42,
+     0.628,
+     0.938
+    ]
+   },
+   "price_change_vs_year_before": {
+    "2029": [
+     -0.271,
+     -0.095,
+     0.114
+    ],
+    "2030": [
+     -0.169,
+     -0.063,
+     0.066
+    ]
+   },
+   "utilization": {
+    "2029": [
+     0.891,
+     0.965,
+     1.0
+    ],
+    "2030": [
+     0.853,
+     0.943,
+     1.0
+    ]
+   },
+   "bits_sold_index": {
+    "2029": [
+     1.754,
+     1.878,
+     2.018
+    ],
+    "2030": [
+     2.05,
+     2.285,
+     2.544
+    ]
+   },
+   "operating_margin": {
+    "2029": [
+     0.541,
+     0.708,
+     0.813
+    ],
+    "2030": [
+     0.491,
+     0.696,
+     0.819
+    ]
+   },
+   "rent_per_bit_vs_now": {
+    "2029": [
+     0.32,
+     0.6,
+     0.98
+    ],
+    "2030": [
+     0.26,
+     0.55,
+     0.97
+    ]
+   },
+   "on_offer_over_wanted_at_last_price": {
+    "2029": [
+     -0.048,
+     0.091,
+     0.275
+    ],
+    "2030": [
+     -0.019,
+     0.097,
+     0.247
+    ]
+   }
+  },
+  "rent_vs_now_joint": {
+   "_note": "Bits sold against the 3Q26 run rate x rent per bit, drawn together in each run (so price and volume offset). The rent model draws them apart; this is the check on its spread.",
+   "standard_dram": {
+    "base": {
+     "2029": [
+      0.37,
+      0.9,
+      1.47
+     ],
+     "2030": [
+      0.42,
+      1.03,
+      1.71
+     ]
+    },
+    "makers": {
+     "2029": [
+      2.07,
+      2.69,
+      3.57
+     ],
+     "2030": [
+      2.5,
+      3.65,
+      5.82
+     ]
+    },
+    "bear": {
+     "2029": [
+      0.03,
+      0.32,
+      0.83
+     ],
+     "2030": [
+      0.05,
+      0.45,
+      1.08
+     ]
+    }
+   },
+   "hbm": {
+    "base": {
+     "2029": [
+      1.14,
+      3.04,
+      6.07
+     ],
+     "2030": [
+      0.77,
+      3.3,
+      7.83
+     ]
+    },
+    "makers": {
+     "2029": [
+      4.72,
+      8.01,
+      13.04
+     ],
+     "2030": [
+      6.52,
+      11.72,
+      21.26
+     ]
+    },
+    "bear": {
+     "2029": [
+      0.45,
+      1.84,
+      4.63
+     ],
+     "2030": [
+      0.29,
+      2.5,
+      6.75
+     ]
+    }
+   },
+   "nand": {
+    "base": {
+     "2029": [
+      0.6,
+      1.11,
+      1.78
+     ],
+     "2030": [
+      0.58,
+      1.23,
+      2.14
+     ]
+    }
+   }
+  },
+  "checks": {
+   "omdia_dram_price_2029_vs_2028": -0.3,
+   "ours_dram_price_2029_vs_2028": [
+    -0.601,
+    -0.39,
+    -0.217
+   ],
+   "omdia_dram_output_growth_2029": 0.27,
+   "ours_dram_bits_made_growth_2029_after_cuts": [
+    0.036,
+    0.176,
+    0.32
+   ],
+   "ours_dram_bits_capacity_growth_2029": [
+    0.264,
+    0.378,
+    0.515
+   ],
+   "delloro_server_dram_2030_over_2026": 0.5,
+   "ours_server_dram_2030_over_2026": [
+    0.45,
+    0.74,
+    1.06
+   ],
+   "citrini_2030_general_dram_eb": {
+    "demand": 120,
+    "supply": 91
+   },
+   "ours_2030_standard_dram_eb": {
+    "sold": [
+     84.3,
+     94.0,
+     107.0
+    ],
+    "full_use_supply": [
+     95.9,
+     111.5,
+     127.9
+    ]
+   },
+   "sk_hynix_hbm_growth_a_year": 0.3,
+   "ours_hbm_bits_sold_growth": {
+    "2029": [
+     -0.185,
+     0.239,
+     0.637
+    ],
+    "2030": [
+     -0.038,
+     0.255,
+     0.559
+    ]
+   },
+   "yole_hbm_revenue_2030_b": 98,
+   "ours_hbm_revenue_2030_b": [
+    80.0,
+    174.0,
+    332.0
+   ],
+   "if_2028_hbm_wafers_had_followed_bits_sold": {
+    "_note": "WS24 kept 2028 HBM wafers at the makers' plan. If the makers had moved the HBM wafers that buyers did not take to standard DRAM in 2028, the 2028 balance would be:",
+    "hbm_k_wpm_2028": [
+     323.0,
+     431.0,
+     551.0
+    ],
+    "standard_dram_sufficiency_2028": [
+     0.108,
+     0.229,
+     0.361
+    ],
+    "ws24_sufficiency_2028": [
+     -0.005,
+     0.119,
+     0.249
+    ]
+   }
+  },
+  "sensitivity_p50": [
+   {
+    "driver": "chips: gap model P10 / P90",
+    "low": {
+     "price_2029": 0.527,
+     "price_2030": 0.498,
+     "dram_rent_vs_now_2030": 0.81,
+     "hbm_wafers_2029_k": 387
+    },
+    "high": {
+     "price_2029": 0.652,
+     "price_2030": 0.676,
+     "dram_rent_vs_now_2030": 1.29,
+     "hbm_wafers_2029_k": 617
+    }
+   },
+   {
+    "driver": "HBM GB per kW: P10 / P90",
+    "low": {
+     "price_2029": 0.565,
+     "price_2030": 0.538,
+     "dram_rent_vs_now_2030": 0.94,
+     "hbm_wafers_2029_k": 440
+    },
+    "high": {
+     "price_2029": 0.611,
+     "price_2030": 0.631,
+     "dram_rent_vs_now_2030": 1.14,
+     "hbm_wafers_2029_k": 574
+    }
+   },
+   {
+    "driver": "HBM above need taken by buyers: P10 / P90",
+    "low": {
+     "price_2029": 0.571,
+     "price_2030": 0.571,
+     "dram_rent_vs_now_2030": 1.01,
+     "hbm_wafers_2029_k": 456
+    },
+    "high": {
+     "price_2029": 0.601,
+     "price_2030": 0.59,
+     "dram_rent_vs_now_2030": 1.06,
+     "hbm_wafers_2029_k": 542
+    }
+   },
+   {
+    "driver": "fab adds deferred: P10 / P90",
+    "low": {
+     "price_2029": 0.581,
+     "price_2030": 0.561,
+     "dram_rent_vs_now_2030": 0.99,
+     "hbm_wafers_2029_k": 501
+    },
+    "high": {
+     "price_2029": 0.59,
+     "price_2030": 0.598,
+     "dram_rent_vs_now_2030": 1.07,
+     "hbm_wafers_2029_k": 501
+    }
+   },
+   {
+    "driver": "makers hold back output: P10 / P90",
+    "low": {
+     "price_2029": 0.489,
+     "price_2030": 0.479,
+     "dram_rent_vs_now_2030": 0.84,
+     "hbm_wafers_2029_k": 501
+    },
+    "high": {
+     "price_2029": 0.675,
+     "price_2030": 0.67,
+     "dram_rent_vs_now_2030": 1.2,
+     "hbm_wafers_2029_k": 501
+    }
+   },
+   {
+    "driver": "price elasticity of demand: P10 / P90",
+    "low": {
+     "price_2029": 0.502,
+     "price_2030": 0.495,
+     "dram_rent_vs_now_2030": 0.74,
+     "hbm_wafers_2029_k": 501
+    },
+    "high": {
+     "price_2029": 0.653,
+     "price_2030": 0.646,
+     "dram_rent_vs_now_2030": 1.27,
+     "hbm_wafers_2029_k": 501
+    }
+   },
+   {
+    "driver": "standard bits per wafer growth: P10 / P90",
+    "low": {
+     "price_2029": 0.615,
+     "price_2030": 0.639,
+     "dram_rent_vs_now_2030": 1.16,
+     "hbm_wafers_2029_k": 501
+    },
+    "high": {
+     "price_2029": 0.558,
+     "price_2030": 0.525,
+     "dram_rent_vs_now_2030": 0.91,
+     "hbm_wafers_2029_k": 501
+    }
+   },
+   {
+    "driver": "general server demand growth: P10 / P90",
+    "low": {
+     "price_2029": 0.559,
+     "price_2030": 0.528,
+     "dram_rent_vs_now_2030": 0.86,
+     "hbm_wafers_2029_k": 501
+    },
+    "high": {
+     "price_2029": 0.615,
+     "price_2030": 0.64,
+     "dram_rent_vs_now_2030": 1.25,
+     "hbm_wafers_2029_k": 501
+    }
+   }
+  ],
+  "cases": {
+   "_note": "Two named cases for the rent model's worlds, on the same draws; standard DRAM and HBM only (NAND stays on the rent model's rule in the cases). The makers' case: demand grows as the makers expect, the makers' HBM plan is all taken (the shortage-to-2030 view of SK hynix's chairman, F2), no stock is carried out of 2028, no fab slips, and HBM prices are not cut in the talks; 2028 is balanced at WS24's makers' price. The bear case: buyers take no HBM above what the chip count needs and use all their HBM stock in 2029, the makers keep building (deferral 0.1) and cut little (discipline 0.1), buyers run their stock down by 5% of 2029 demand; prices start from WS24's bear path (TrendForce's bear case).",
+   "makers": {
+    "demand_growth": [
+     1.18,
+     1.25,
+     1.32
+    ],
+    "share_of_excess_taken": 1.0,
+    "hbm_stock_release_share": 0.0,
+    "std_stock_release": 0.0,
+    "deferral": 0.0,
+    "talks_factor": 1.0,
+    "anchor": "makers",
+    "demand_basis": "Wanted standard DRAM bits a year at a constant price, in place of the segment build: from high-teens bit growth (Kiatnakin Phatra, F2) to the rate that keeps wafers short by about 20% (SK Group's chairman, F2); Citrini has 2030 demand of 157.5 EB with HBM (F2), about twice this balance's base."
+   },
+   "bear": {
+    "share_of_excess_taken": 0.0,
+    "hbm_stock_release_share": 1.0,
+    "deferral": 0.1,
+    "discipline": 0.1,
+    "buyer_stock_change_2029": -0.05,
+    "anchor": "bear"
+   }
+  },
+  "outside_views": {
+   "omdia_dec_2026": {
+    "dram_price": {
+     "2028": -0.12,
+     "2029": -0.3
+    },
+    "dram_output_growth": {
+     "2027": 0.22,
+     "2028": 0.23,
+     "2029": 0.27
+    },
+    "label": "F2 (Reuters via The Star, 15 Dec 2026)"
+   },
+   "sk_group_chairman": {
+    "view": "industry wafer supply short by more than 20% through 2030",
+    "label": "F2 (March 2026; repeated at Computex in June)"
+   },
+   "citrini_2030": {
+    "total_demand_eb_incl_hbm": 157.5,
+    "shortfall_eb": 28.7,
+    "general_dram_demand_eb": 120,
+    "general_dram_supply_eb": 91,
+    "label": "F2 (relayed by PC Gamer)"
+   },
+   "kiatnakin_phatra": {
+    "view": "bit growth in the high teens a year; DRAM plus NAND sales +21% a year in 2027-2030; price relief from about 2028",
+    "label": "F2"
+   },
+   "delloro": {
+    "view": "server DRAM about $10 per GB in 2026 falling to about $5 by 2030",
+    "label": "F2"
+   },
+   "sk_hynix_hbm": {
+    "view": "AI memory market +30% a year to 2030",
+    "label": "F2"
+   },
+   "yole_hbm": {
+    "view": "HBM revenue +33% a year in 2024-2030 to about $98B; bits +31% a year",
+    "label": "F2"
+   }
+  },
+  "history": {
+   "_note": "Past DRAM downturns, for scale (F2 unless marked).",
+   "rows": [
+    {
+     "cycle": "2008-2009",
+     "what": "Micron's DRAM average selling price -52% in fiscal 2009 against 2008, cost per gigabit -40%; gross margin -9% for the year",
+     "label": "F2 (Micron 10-K for fiscal 2009, search text)"
+    },
+    {
+     "cycle": "2018-2019",
+     "what": "1Q19 contract prices fell close to 30% in one quarter, the sharpest since 2011; makers held about six weeks of stock",
+     "label": "F2 (DRAMeXchange via TechSpot)"
+    },
+    {
+     "cycle": "2022-2023",
+     "what": "average DRAM price -31.4% in 3Q22 and -34.4% in 4Q22; Micron's gross margin from about 47% (fiscal Q2 2022) to -32.7% (fiscal Q2 2023, with stock write-downs); utilization cut to 82-84% at SK hynix and Micron",
+     "label": "F2 (TrendForce; Tom's Hardware)"
+    },
+    {
+     "cycle": "chained",
+     "what": "peak to trough about -60% (4Q18-3Q19) and about -70% (3Q22-2Q23) from the quarterly falls above (E)",
+     "label": "E"
+    }
+   ]
   }
  },
  "lta": {

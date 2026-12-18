@@ -159,6 +159,14 @@
      "product": "standard_dram",
      "path": "base"
     },
+    "ws25": {
+     "product": "standard_dram",
+     "path": "base",
+     "years": [
+      "2029",
+      "2030"
+     ]
+    },
     "vol_path": {
      "2027": [
       1.1,
@@ -171,14 +179,14 @@
       1.5
      ],
      "2029": [
-      1.44,
-      1.6,
-      1.76
+      1.7,
+      1.87,
+      2.1
      ],
      "2030": [
-      1.58,
-      1.82,
-      2.08
+      1.94,
+      2.16,
+      2.46
      ]
     },
     "mult_override": {
@@ -191,15 +199,29 @@
       0.75,
       1.01,
       1.34
+     ],
+     "2029": [
+      0.19,
+      0.48,
+      0.8
+     ],
+     "2030": [
+      0.19,
+      0.48,
+      0.81
      ]
     },
+    "contracts_in_override": [
+     "2029",
+     "2030"
+    ],
     "status": {
      "2027": "binds",
      "2028": "loose",
      "2029": "loose",
      "2030": "loose"
     },
-    "basis": "WS24 (supply/dram). 2027: short by about 2.5% (short in 70% of runs); contract prices rise through 1H27 and level off (TrendForce base case, F), so rent per bit is about 1.28x the 3Q26 level on the year average. 2028: surplus of about 12% if announced fabs are carried out (surplus in 89% of runs); contract prices fall from 1Q28 (TrendForce base case, F; pace E), so rent per bit is about 1.0x on the year average and about 0.8x at the exit. 2029-2030: the rule (loose, commodity). Volume = bits sold against the 3Q26 run rate (WS24 for 2027-2028; about +14% a year after, E). Locked share: SK hynix says agreements cover more than 50% of 2027 and 2028 capacity (F); some have price ceilings or floors, others reset each year (F, F2), so 40% of the covered volume is treated as price-locked at the 2026 level, running off over 3-5 years (E)."
+    "basis": "WS24 (supply/dram). 2027: short by about 2.5% (short in 70% of runs); contract prices rise through 1H27 and level off (TrendForce base case, F), so rent per bit is about 1.28x the 3Q26 level on the year average. 2028: surplus of about 12% if announced fabs are carried out (surplus in 89% of runs); contract prices fall from 1Q28 (TrendForce base case, F; pace E), so rent per bit is about 1.0x on the year average and about 0.8x at the exit. 2029-2030: WS25 (supply/dram, fab by fab, 2026-12-18): wafers grow by about a quarter in 2029 as 2028's late fab adds run all year and HBM, set by the chip count, frees wafers; the price clears at about 0.59x the 3Q26 level (-39% on 2028) and stays there in 2030, with the makers holding back about 15% of output; rent per bit about 0.48x in both years (was the rule: 0.71x and 0.49x), bits sold about 1.87x and 2.16x the 3Q26 run rate (was 1.6x and 1.82x). The WS25 price holds the long-term-agreement floor, so no volume is locked at the 2026 price in 2029-2030. Volume = bits sold against the 3Q26 run rate. Locked share (2027-2028): SK hynix says agreements cover more than 50% of 2027 and 2028 capacity (F); some have price ceilings or floors, others reset each year (F, F2), so 40% of the covered volume is treated as price-locked at the 2026 level, running off over 3-5 years (E)."
    }
   },
   {
@@ -305,6 +327,14 @@
      "product": "hbm",
      "path": "base"
     },
+    "ws25": {
+     "product": "hbm",
+     "path": "base",
+     "years": [
+      "2029",
+      "2030"
+     ]
+    },
     "vol_path": {
      "2027": [
       1.17,
@@ -317,14 +347,14 @@
       1.56
      ],
      "2029": [
-      0.95,
-      1.34,
-      1.8
+      0.99,
+      1.52,
+      2.05
      ],
      "2030": [
-      0.95,
-      1.45,
-      2.05
+      1.17,
+      1.88,
+      2.66
      ]
     },
     "mult_override": {
@@ -337,6 +367,16 @@
       2.12,
       3.3,
       4.81
+     ],
+     "2029": [
+      0.93,
+      2.09,
+      3.51
+     ],
+     "2030": [
+      0.51,
+      1.85,
+      3.56
      ]
     },
     "status": {
@@ -345,7 +385,7 @@
      "2029": "loose",
      "2030": "loose"
     },
-    "basis": "WS24 and WS3. 2027 is contracted: blended price +121% (TrendForce, F), so rent per bit is about 3.5x the 2026 level after the higher cost of HBM4. The makers plan +50-60% in bits (F); the gap model's chip count needs about +21%, so the plan is about 28% (about $44B at 2027 prices) above the need; bits sold are set between the two (buyers take half of the difference, E). 2028: price -5% (E; talks in 2H 2027), bits follow the chip count, not the makers' capability (+88% on 2026). 2029-2030: the rule (loose, differentiated); bits follow global chips (WS21). The lock is zero because the override already is the contract price."
+    "basis": "WS24 and WS3. 2027 is contracted: blended price +121% (TrendForce, F), so rent per bit is about 3.5x the 2026 level after the higher cost of HBM4. The makers plan +50-60% in bits (F); the gap model's chip count needs about +21%, so the plan is about 28% (about $44B at 2027 prices) above the need; bits sold are set between the two (buyers take half of the difference, E). 2028: price -5% (E; talks in 2H 2027), bits follow the chip count, not the makers' capability (+88% on 2026). 2029-2030: WS25: bits follow the gap model's chip count x HBM per kW (back to 12- and 16-high stacks), less buyers' stock, plus a share of the makers' plan above need (the plan is about 46% above need in 2029); the price follows the standard DRAM price (elasticity 0.4), with a generation premium and a cut in the talks; rent per bit about 2.09x (2029) and 1.85x (2030) the 2026 level (was the rule: 2.87x and 2.5x), bits sold about 1.52x and 1.88x the 3Q26 run rate (was 1.34x and 1.45x). The lock is zero because the override already is the contract price."
    }
   },
   {
@@ -495,6 +535,14 @@
      "product": "nand",
      "path": "base"
     },
+    "ws25": {
+     "product": "nand",
+     "path": "base",
+     "years": [
+      "2029",
+      "2030"
+     ]
+    },
     "vol_path": {
      "2027": [
       1.17,
@@ -507,14 +555,14 @@
       1.53
      ],
      "2029": [
-      1.55,
       1.72,
-      1.88
+      1.84,
+      1.98
      ],
      "2030": [
-      1.75,
-      2.03,
-      2.3
+      2.01,
+      2.24,
+      2.49
      ]
     },
     "mult_override": {
@@ -527,15 +575,29 @@
       0.46,
       0.71,
       1.01
+     ],
+     "2029": [
+      0.32,
+      0.6,
+      0.98
+     ],
+     "2030": [
+      0.26,
+      0.55,
+      0.97
      ]
     },
+    "contracts_in_override": [
+     "2029",
+     "2030"
+    ],
     "status": {
      "2027": "loose",
      "2028": "loose",
      "2029": "loose",
      "2030": "loose"
     },
-    "basis": "WS24 and TrendForce (F): NAND turns a year before DRAM. Bit supply +25-30% in 2027 against demand of about +19% (E); Chinese clouds cut 2027 enterprise-SSD orders; contract prices fall 0-5% in 1Q27 and in every category from 2Q27. Rent per bit: about 0.98x the 3Q26 level on the 2027 average (the 4Q26 rise still counts), about 0.71x in 2028. 2029-2030: the rule (loose, commodity). Locked share: Kioxia is on track for 50% long-term-agreement cover in 2028 (F); 35% of volume treated as price-locked, running off over 2-4 years (E)."
+    "basis": "WS24 and TrendForce (F): NAND turns a year before DRAM. Bit supply +25-30% in 2027 against demand of about +19% (E); Chinese clouds cut 2027 enterprise-SSD orders; contract prices fall 0-5% in 1Q27 and in every category from 2Q27. Rent per bit: about 0.98x the 3Q26 level on the 2027 average (the 4Q26 rise still counts), about 0.71x in 2028. 2029-2030: WS25 (bit growth rates, not fab by fab: supply about +26% a year, demand about +18% at a constant price): the price falls about 10% in 2029 and 6% in 2030; rent per bit about 0.6x and 0.55x (was the rule: 0.5x and 0.35x), bits sold about 1.84x and 2.24x the 3Q26 run rate (was 1.72x and 2.03x). Lower confidence than standard DRAM: margins stay near 70% in the P50, above what NAND has held in past cycles. Locked share: Kioxia is on track for 50% long-term-agreement cover in 2028 (F); 35% of volume treated as price-locked, running off over 2-4 years (E)."
    }
   },
   {
@@ -1510,7 +1572,7 @@
  },
  "cases": {
   "memory_shortage_to_2030": {
-   "what": "The makers' view: the memory shortage lasts through 2030 (SK hynix; Micron: tighter through fiscal 2028; F). Standard DRAM holds the 2027 price through 2028 and stays tight; buyers take the HBM bits the makers plan; NAND holds its price.",
+   "what": "The makers' view: the memory shortage lasts through 2030 (SK hynix; Micron: tighter through fiscal 2028; F). Standard DRAM holds the 2027 price through 2028 and stays tight; buyers take the HBM bits the makers plan; NAND holds its price. 2029-2030 (WS25 makers' case, since 2026-12-18; was the rule, tight): wanted DRAM bits grow about 25% a year at a constant price, buyers take the whole HBM plan and no fab slips, so the DRAM price is about flat in 2029 and up about 10% in 2030; NAND stays on the rule (tight).",
    "over": {
     "memory_dram": {
      "mult_override": {
@@ -1523,6 +1585,16 @@
        1.15,
        1.37,
        1.67
+      ],
+      "2029": [
+       1.1,
+       1.42,
+       1.91
+      ],
+      "2030": [
+       1.08,
+       1.6,
+       2.77
       ]
      },
      "vol_path": {
@@ -1537,14 +1609,14 @@
        1.68
       ],
       "2029": [
-       1.55,
-       1.76,
-       1.96
+       1.68,
+       1.9,
+       2.1
       ],
       "2030": [
-       1.72,
-       2.0,
-       2.3
+       1.91,
+       2.26,
+       2.59
       ]
      },
      "status": {
@@ -1565,6 +1637,16 @@
        2.3,
        3.55,
        5.1
+      ],
+      "2029": [
+       2.22,
+       3.52,
+       5.24
+      ],
+      "2030": [
+       2.44,
+       3.97,
+       6.39
       ]
      },
      "vol_path": {
@@ -1579,14 +1661,14 @@
        2.23
       ],
       "2029": [
-       1.5,
-       2.0,
-       2.6
+       1.79,
+       2.3,
+       2.92
       ],
       "2030": [
-       1.6,
-       2.25,
-       3.0
+       2.24,
+       2.98,
+       3.92
       ]
      },
      "status": {
@@ -1619,7 +1701,7 @@
    }
   },
   "memory_turns_in_4q27": {
-   "what": "TrendForce's bear case (27 Nov 2026, F): server makers cut procurement, DRAM contract prices fall from 4Q27 and faster in 2028; the long-term agreements hold price for less volume (lock cap 0.2); buyers take only the HBM bits the chip count needs, and the 2028 HBM price is cut by a quarter (E).",
+   "what": "TrendForce's bear case (27 Nov 2026, F): server makers cut procurement, DRAM contract prices fall from 4Q27 and faster in 2028; the long-term agreements hold price for less volume (lock cap 0.2); buyers take only the HBM bits the chip count needs, and the 2028 HBM price is cut by a quarter (E). 2029-2030 (WS25 bear case, since 2026-12-18; was the rule, loose): buyers take no HBM above need and use their stock in 2029, the makers keep building and hold back little, and the DRAM price falls about 60% in 2029 from the bear 2028 level; NAND stays on the rule (loose).",
    "over": {
     "memory_dram": {
      "mult_override": {
@@ -1632,6 +1714,38 @@
        0.53,
        0.78,
        1.05
+      ],
+      "2029": [
+       0.01,
+       0.15,
+       0.4
+      ],
+      "2030": [
+       0.02,
+       0.18,
+       0.46
+      ]
+     },
+     "vol_path": {
+      "2027": [
+       1.1,
+       1.14,
+       1.19
+      ],
+      "2028": [
+       1.31,
+       1.4,
+       1.5
+      ],
+      "2029": [
+       1.88,
+       2.12,
+       2.38
+      ],
+      "2030": [
+       2.15,
+       2.46,
+       2.79
       ]
      },
      "lock_cap": 0.2
@@ -1647,6 +1761,16 @@
        1.6,
        2.5,
        3.6
+      ],
+      "2029": [
+       0.49,
+       1.59,
+       2.98
+      ],
+      "2030": [
+       0.21,
+       1.45,
+       3.09
       ]
      },
      "vol_path": {
@@ -1661,14 +1785,14 @@
        1.4
       ],
       "2029": [
-       0.8,
-       1.16,
-       1.6
+       0.64,
+       1.26,
+       1.92
       ],
       "2030": [
-       0.8,
-       1.26,
-       1.8
+       1.14,
+       1.84,
+       2.64
       ]
      }
     },

@@ -1,5 +1,5 @@
 {
- "_about": "One row per link and year. Chip links in global facility GW, power links in US facility GW. headroom_ratio = supply / demand at P50. status: binds (sets US additions in 30% of runs or more, or ratio at or below 1.02), tight (ratio below 1.25), loose (the rest; a loose link that is short in 15% of runs or more says so). The two memory-market rows (dram, nand; WS24) use their own words: short below -3%, loose above +2%; a short memory market raises price and does not cap the chip count. All values are estimates [E] from the workstream named in source.",
+ "_about": "One row per link and year. Chip links in global facility GW, power links in US facility GW. headroom_ratio = supply / demand at P50. status: binds (sets US additions in 30% of runs or more, or ratio at or below 1.02), tight (ratio below 1.25), loose (the rest; a loose link that is short in 15% of runs or more says so). The two memory-market rows (dram, nand; WS24 to 2028, WS25 for 2029-2030) use their own words: short below -3%, loose above +2%; a short memory market raises price and does not cap the chip count. All values are estimates [E] from the workstream named in source.",
  "calls": [
   {
    "year": 2026,
@@ -101,7 +101,7 @@
    "status": "short (raises price; AI servers are served first)",
    "decimals": 1,
    "source": "supply/dram/out/dram_balance.json (WS24)",
-   "rent_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2030 $354B by the rule; rent per bit 1.01x in 2028 (3Q26 = 1)"
+   "rent_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2029 $348B and 2030 $402B on the WS25 balance; rent per bit 1.01x in 2028 and 0.48x in 2030 (now = 1)"
   },
   {
    "link_id": "money",
@@ -138,7 +138,7 @@
    "status": "short (raises price; AI servers are served first)",
    "decimals": 2,
    "source": "supply/dram/out/dram_balance.json (WS24)",
-   "rent_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2030 $160B by the rule; rent per bit 0.71x in 2028 (3Q26 = 1)"
+   "rent_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2029 $254B and 2030 $284B on the WS25 balance; rent per bit 0.71x in 2028 and 0.55x in 2030 (now = 1)"
   },
   {
    "link_id": "optics",
@@ -301,7 +301,7 @@
    "status": "short (raises price; AI servers are served first)",
    "decimals": 1,
    "source": "supply/dram/out/dram_balance.json (WS24)",
-   "rent_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2030 $354B by the rule; rent per bit 1.01x in 2028 (3Q26 = 1)"
+   "rent_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2029 $348B and 2030 $402B on the WS25 balance; rent per bit 1.01x in 2028 and 0.48x in 2030 (now = 1)"
   },
   {
    "link_id": "hbm",
@@ -319,7 +319,7 @@
    "p_sets_us_additions": 0.001,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "HBM: rent now about $18B a year (13-23); 2027 $81B and 2028 $72B on the WS24 bits and prices, 2030 $62B by the rule; rent per bit 3.30x in 2028 (3Q26 = 1)"
+   "rent_note": "HBM: rent now about $18B a year (13-23); 2027 $81B and 2028 $72B on the WS24 bits and prices, 2029 $54B and 2030 $59B on the WS25 balance; rent per bit 3.30x in 2028 and 1.85x in 2030 (now = 1)"
   },
   {
    "link_id": "logic",
@@ -374,7 +374,7 @@
    "status": "loose (surplus)",
    "decimals": 2,
    "source": "supply/dram/out/dram_balance.json (WS24)",
-   "rent_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2030 $160B by the rule; rent per bit 0.71x in 2028 (3Q26 = 1)"
+   "rent_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2029 $254B and 2030 $284B on the WS25 balance; rent per bit 0.71x in 2028 and 0.55x in 2030 (now = 1)"
   },
   {
    "link_id": "optics",
@@ -591,7 +591,7 @@
    "status": "loose (surplus)",
    "decimals": 1,
    "source": "supply/dram/out/dram_balance.json (WS24)",
-   "rent_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2030 $354B by the rule; rent per bit 1.01x in 2028 (3Q26 = 1)"
+   "rent_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2029 $348B and 2030 $402B on the WS25 balance; rent per bit 1.01x in 2028 and 0.48x in 2030 (now = 1)"
   },
   {
    "link_id": "hbm",
@@ -609,7 +609,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "HBM: rent now about $18B a year (13-23); 2027 $81B and 2028 $72B on the WS24 bits and prices, 2030 $62B by the rule; rent per bit 3.30x in 2028 (3Q26 = 1)"
+   "rent_note": "HBM: rent now about $18B a year (13-23); 2027 $81B and 2028 $72B on the WS24 bits and prices, 2029 $54B and 2030 $59B on the WS25 balance; rent per bit 3.30x in 2028 and 1.85x in 2030 (now = 1)"
   },
   {
    "link_id": "logic",
@@ -664,7 +664,7 @@
    "status": "loose (surplus)",
    "decimals": 2,
    "source": "supply/dram/out/dram_balance.json (WS24)",
-   "rent_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2030 $160B by the rule; rent per bit 0.71x in 2028 (3Q26 = 1)"
+   "rent_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2029 $254B and 2030 $284B on the WS25 balance; rent per bit 0.71x in 2028 and 0.55x in 2030 (now = 1)"
   },
   {
    "link_id": "optics",
@@ -829,6 +829,25 @@
    "rent_note": "Transformers and high-voltage gear: rent now about $4.9B a year (3.4-6.9); 2028 $5.9B, 2030 $6.2B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
+   "link_id": "dram",
+   "link": "Standard DRAM (bits made against bits wanted)",
+   "side": "chips",
+   "who": "Samsung, SK hynix, Micron, CXMT",
+   "year": 2029,
+   "unit": "EB of standard DRAM (without HBM)",
+   "supply_p10": 85.2,
+   "supply_p50": 97.0,
+   "supply_p90": 109.8,
+   "demand_p50": 66.1,
+   "headroom_ratio_p50": 1.47,
+   "p_supply_below_demand": 0.002,
+   "p_sets_us_additions": null,
+   "status": "loose (surplus)",
+   "decimals": 1,
+   "source": "supply/dram/out/dram_balance.json (WS25)",
+   "rent_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2029 $348B and 2030 $402B on the WS25 balance; rent per bit 1.01x in 2028 and 0.48x in 2030 (now = 1)"
+  },
+  {
    "link_id": "money",
    "link": "Money (what buyers can pay for)",
    "side": "chips",
@@ -845,6 +864,25 @@
    "status": "sets the chip level (physical ceilings not built for 2029-2030)",
    "source": "supply/money/out/money_balance.json (WS21) through gap model v4.11",
    "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+  },
+  {
+   "link_id": "nand",
+   "link": "NAND flash (bits made against bits wanted)",
+   "side": "chips",
+   "who": "Samsung, SK hynix, Kioxia, Micron, SanDisk",
+   "year": 2029,
+   "unit": "bit index (2026 supply = 1)",
+   "supply_p10": 1.79,
+   "supply_p50": 1.96,
+   "supply_p90": 2.17,
+   "demand_p50": 1.79,
+   "headroom_ratio_p50": 1.09,
+   "p_supply_below_demand": 0.211,
+   "p_sets_us_additions": null,
+   "status": "loose (surplus)",
+   "decimals": 2,
+   "source": "supply/dram/out/dram_balance.json (WS25)",
+   "rent_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2029 $254B and 2030 $284B on the WS25 balance; rent per bit 0.71x in 2028 and 0.55x in 2030 (now = 1)"
   },
   {
    "link_id": "grid",
@@ -901,6 +939,25 @@
    "rent_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
   },
   {
+   "link_id": "dram",
+   "link": "Standard DRAM (bits made against bits wanted)",
+   "side": "chips",
+   "who": "Samsung, SK hynix, Micron, CXMT",
+   "year": 2030,
+   "unit": "EB of standard DRAM (without HBM)",
+   "supply_p10": 97.0,
+   "supply_p50": 113.3,
+   "supply_p90": 130.4,
+   "demand_p50": 93.6,
+   "headroom_ratio_p50": 1.2,
+   "p_supply_below_demand": 0.048,
+   "p_sets_us_additions": null,
+   "status": "loose (surplus)",
+   "decimals": 1,
+   "source": "supply/dram/out/dram_balance.json (WS25)",
+   "rent_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2029 $348B and 2030 $402B on the WS25 balance; rent per bit 1.01x in 2028 and 0.48x in 2030 (now = 1)"
+  },
+  {
    "link_id": "money",
    "link": "Money (what buyers can pay for)",
    "side": "chips",
@@ -917,6 +974,25 @@
    "status": "sets the chip level (physical ceilings not built for 2029-2030)",
    "source": "supply/money/out/money_balance.json (WS21) through gap model v4.11",
    "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+  },
+  {
+   "link_id": "nand",
+   "link": "NAND flash (bits made against bits wanted)",
+   "side": "chips",
+   "who": "Samsung, SK hynix, Kioxia, Micron, SanDisk",
+   "year": 2030,
+   "unit": "bit index (2026 supply = 1)",
+   "supply_p10": 2.13,
+   "supply_p50": 2.45,
+   "supply_p90": 2.81,
+   "demand_p50": 2.22,
+   "headroom_ratio_p50": 1.1,
+   "p_supply_below_demand": 0.147,
+   "p_sets_us_additions": null,
+   "status": "loose (surplus)",
+   "decimals": 2,
+   "source": "supply/dram/out/dram_balance.json (WS25)",
+   "rent_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2029 $254B and 2030 $284B on the WS25 balance; rent per bit 0.71x in 2028 and 0.55x in 2030 (now = 1)"
   },
   {
    "link_id": "grid",
