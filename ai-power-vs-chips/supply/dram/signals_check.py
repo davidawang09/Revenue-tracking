@@ -1,0 +1,271 @@
+"""WP48 (2026-12-18): memory signals of 17-18 December 2026 against our memory path.
+
+Question: do the new signals move the memory path that the rent model and the street check use?
+Three tests, all on outputs that exist (no model input moves):
+  1. Bit growth: Micron's view of industry DRAM bit shipments ("low-20% range" in 2027 and 2028)
+     against our total DRAM bit supply growth (WS24).
+  2. The 2028 standard DRAM surplus if total bits grow at that pace, and the price fall that the
+     WS24 rule (price elasticity of demand 0.3-0.5) then needs, against our base, bear and makers'
+     cases; standard DRAM revenue in calendar 2028 against the base.
+  3. Spot against contract: the 32 GB DDR5 RDIMM spot price against our server DRAM price per GB,
+     and the spot price at which spot meets our 2027 contract price.
+It also lists the contract cover (Micron's fiscal 2027-2028), the Chinese buyers' push to cut
+long-term agreements and four items read with no effect on 2026-2030.
+
+Usage (from ai-power-vs-chips/):
+  python3 -I supply/dram/signals_check.py supply/dram/inputs/memory_signals.json supply/dram/out
+Reads supply/dram/out/dram_balance.json, supply/dram/inputs/dram_inputs.json and
+supply/dram/out/street_check.json. Writes signals_check.json and signals_check.md.
+"""
+import json
+import math
+import os
+import sys
+from decimal import Decimal, ROUND_HALF_UP
+
+HERE = os.getcwd()
+
+
+def J(p):
+    with open(os.path.join(HERE, p)) as f:
+        return json.load(f)
+
+
+def r(x, n=3):
+    q = Decimal(1).scaleb(-n)
+    return float(Decimal(repr(x)).quantize(q, rounding=ROUND_HALF_UP))
+
+
+def pct(x, n=1):
+    return r(100 * x, n)
+
+
+MS = json.load(open(sys.argv[1]))
+OUT = sys.argv[2]
+DB = J("supply/dram/out/dram_balance.json")
+DI = J("supply/dram/inputs/dram_inputs.json")
+SC = J("supply/dram/out/street_check.json")
+
+bits = DB["bits"]
+suff = DB["sufficiency"]["standard_dram"]
+thr = DI["standard_dram"]["state_thresholds"]
+P = DB["prices"]
+low20 = MS["low_20s"]
+EL = MS["elasticity"]
+
+
+def state(s):
+    if s < thr["binds_below"]:
+        return "binds"
+    if s > thr["loose_above"]:
+        return "loose"
+    return "tight"
+
+
+def pctile(x, tri):
+    """Where x sits in a P10/P50/P90 triple, by a normal fit (E)."""
+    sd = (tri[2] - tri[0]) / (2 * 1.2815515655446004)
+    z = (x - tri[1]) / sd
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+
+checks = []
+
+# 1. Bit growth -----------------------------------------------------------------------------
+bit_rows = {}
+for y in ("2027", "2028"):
+    ours = bits["total_supply_growth"][y]
+    bit_rows[y] = {
+        "ours_total_dram_bit_supply_growth": ours,
+        "micron_industry_bit_shipment_growth": low20,
+        "gap_p50_pts": r(100 * (ours[1] - low20[1]), 1),
+        "micron_p50_percentile_in_ours": r(pctile(low20[1], ours), 3),
+    }
+tf27 = bits["checks"]["trendforce_total_bit_growth_2027"]
+
+# 2. The 2028 surplus at the makers' pace -------------------------------------------------------
+s27 = bits["hbm_share_of_bits"]["2027"][1]
+gh28 = bits["hbm_bit_growth"]["2028"][1]
+gs28 = bits["standard_supply_growth"]["2028"][1]
+gt28 = bits["total_supply_growth"]["2028"][1]
+suff28 = suff["2028"][1]
+
+
+def g_std(g_tot):
+    return (g_tot - s27 * gh28) / (1 - s27)
+
+
+rec = g_std(gt28)
+checks.append(["standard growth from total growth gives the model's own 2028 standard growth", abs(rec - gs28) < 0.01, r(rec, 4), gs28])
+alt = []
+for g in low20:
+    gs = g_std(g)
+    s = (1 + suff28) * (1 + gs) / (1 + gs28) - 1
+    alt.append({"total_growth": g, "standard_growth": r(gs, 3), "surplus_2028": r(s, 4), "state": state(s)})
+
+# price fall that clears the surplus, shaped like the base path
+base = P["standard_dram_base"]
+idx = base["index_by_quarter_p50"]
+avg27 = base["avg_2027_vs_3q26"][1]
+exit_fall_base = 1 - idx["4Q28"] / avg27
+avg_fall_base = 1 - base["avg_2028_vs_avg_2027"][1]
+shape = avg_fall_base / exit_fall_base
+eps_base_implied = suff28 / exit_fall_base
+checks.append(["the base path's 2028 exit fall implies an elasticity inside 0.3-0.5", 0.3 <= eps_base_implied <= 0.5, r(eps_base_implied, 3), [0.3, 0.5]])
+checks.append(["shape (average fall / exit fall) between 0.4 and 0.8", 0.4 < shape < 0.8, r(shape, 3), [0.4, 0.8]])
+
+s_mid = alt[1]["surplus_2028"]
+s_lo, s_hi = alt[0]["surplus_2028"], alt[2]["surplus_2028"]
+price_rows = []
+for e in EL:
+    f = max(0.0, s_mid) / e
+    price_rows.append({"elasticity": e, "exit_fall": r(f, 3), "avg_2028_over_avg_2027": r(1 - shape * f, 3)})
+ratio_mid = 1 - shape * max(0.0, s_mid) / EL[1]
+ratio_lo = 1 - shape * max(0.0, s_hi) / EL[0]   # widest fall: highest surplus, lowest elasticity
+ratio_hi = 1 - shape * max(0.0, s_lo) / EL[2]   # smallest fall
+cases = SC["dram_2028_over_2027_by_case"]
+pos = (ratio_mid - cases["base"]) / (cases["makers"] - cases["base"])
+
+# calendar-2028 standard DRAM revenue against the base (price x bits)
+rev_base = cases["base"] * (1 + gs28)
+rev_alt = ratio_mid * (1 + alt[1]["standard_growth"])
+rev_alt_lo = ratio_lo * (1 + alt[2]["standard_growth"])
+rev_alt_hi = ratio_hi * (1 + alt[0]["standard_growth"])
+
+eps = {c: SC["micron"]["cases"][c]["fiscal_years"]["FY2028"]["eps"] for c in ("base", "bear", "makers")}
+
+# calendar-2028 standard DRAM operating profit against the base (price less cost, times bits).
+# Cost per bit in 3Q26 price units = the base 2028 average price x (1 - the base 2028 operating margin).
+p28_base = base["avg_2028_vs_3q26"][1]
+cost28 = p28_base * (1 - base["operating_margin_2028_p50"])
+op_base = (p28_base - cost28) * (1 + gs28)
+
+
+def op_alt(ratio, g_std_growth):
+    return (ratio * avg27 - cost28) * (1 + g_std_growth)
+
+
+op_mid = op_alt(ratio_mid, alt[1]["standard_growth"]) / op_base
+op_lo = op_alt(ratio_lo, alt[2]["standard_growth"]) / op_base
+op_hi = op_alt(ratio_hi, alt[0]["standard_growth"]) / op_base
+
+# 3. Spot against contract ------------------------------------------------------------------
+sp = MS["spot"]
+gb = sp["gb_per_module"]
+spot_now = sp["latest_usd"] / gb
+spot_peak = sp["peak_usd"] / gb
+c27 = DB["ai_content_per_facility_gw_b"]["server_dram_usd_gb"]["2027"]
+k4q26 = idx["4Q26"] / avg27
+c4q26 = [x * k4q26 for x in c27]
+meet = [x * gb for x in c27]
+spot_rows = {
+    "spot_usd_per_gb": {"peak": r(spot_peak, 2), "latest": r(spot_now, 2)},
+    "fall_from_peak": r(1 - sp["latest_usd"] / sp["peak_usd"], 3),
+    "contract_usd_per_gb_4q26": [r(x, 1) for x in c4q26],
+    "contract_usd_per_gb_2027_avg": c27,
+    "spot_over_contract_4q26": {"peak": r(spot_peak / c4q26[1], 2), "latest": r(spot_now / c4q26[1], 2)},
+    "spot_over_contract_2027_avg": {"peak": r(spot_peak / c27[1], 2), "latest": r(spot_now / c27[1], 2)},
+    "module_spot_that_meets_2027_contract_usd": [round(x) for x in meet],
+    "further_fall_to_meet": r(1 - meet[1] / sp["latest_usd"], 3),
+}
+
+# Commitments and the Chinese push ------------------------------------------------------------
+mc = MS["micron_fq1_call"]
+commit = {
+    "micron_fy2027_committed": mc["fy2027_volume_committed"],
+    "micron_fy2028_committed": mc["fy2028_volume_committed"],
+    "micron_scas": mc["sca_count"],
+    "micron_scas_with_china": mc["sca_with_china_customers"],
+    "model_hbm_share_of_excess_taken": DI["shipments_for_rent"]["hbm_share_of_excess_taken"],
+    "lta_rows_in_model": len(DI["lta"]["rows"]),
+    "fq1_dram_price_qoq": mc["fq1_dram"]["price_qoq"],
+    "model_4q26_contract_qoq_p50": DI["prices"]["standard_dram_qoq"]["base"]["4Q26"][1],
+}
+
+verdict = [
+    "Bit growth [E]: Micron's 'low-20%' view of industry DRAM bit shipments fits our 2027 ({:.1f}% P50) but sits below our 2028 range ({:.1f}% P50; P10 {:.1f}%); only about {:.0f}% of our 2028 draws are that low.".format(
+        100 * bits["total_supply_growth"]["2027"][1], 100 * gt28, 100 * bits["total_supply_growth"]["2028"][0], 100 * bit_rows["2028"]["micron_p50_percentile_in_ours"]),
+    "2028 at the makers' pace [E]: the standard DRAM surplus falls from {:+.1f}% to {:+.1f}% ({:+.1f}% to {:+.1f}%), at the line between tight and loose ({}); the price that clears falls about {:.0f}% on the 2027 average, not {:.0f}% (base), near the makers' case ({:.3f} against {:.3f}).".format(
+        100 * suff28, 100 * s_mid, 100 * s_lo, 100 * s_hi, alt[1]["state"], 100 * (1 - ratio_mid), 100 * (1 - cases["base"]), ratio_mid, cases["makers"]),
+    "Revenue and profit [E]: standard DRAM revenue in calendar 2028 is {:.0f}% above our base at that pace (range {:+.0f}% to {:+.0f}%) and operating profit {:.0f}% above ({:+.0f}% to {:+.0f}%): fewer bits, much higher price.".format(
+        100 * (rev_alt / rev_base - 1), 100 * (rev_alt_lo / rev_base - 1), 100 * (rev_alt_hi / rev_base - 1), 100 * (op_mid - 1), 100 * (op_lo - 1), 100 * (op_hi - 1)),
+    "Spot [E]: server module spot fell {:.0f}% but is still {:.2f}x our 4Q26 contract price per GB; it meets our 2027 contract price near ${:,} a module, {:.0f}% below 7 December.".format(
+        100 * spot_rows["fall_from_peak"], spot_rows["spot_over_contract_4q26"]["latest"], spot_rows["module_spot_that_meets_2027_contract_usd"][1], 100 * spot_rows["further_fall_to_meet"]),
+]
+
+out = {
+    "about": "WP48: memory signals of 17-18 December 2026 against the WS24/WS25 memory path and the WP24 street check. No model input moves.",
+    "as_of": MS["as_of"],
+    "bit_growth": bit_rows,
+    "trendforce_total_bit_growth_2027": tf27,
+    "surplus_2028": {"base": suff28, "base_state": state(suff28), "at_makers_pace": alt,
+                     "hbm_share_2027": s27, "hbm_growth_2028": gh28, "standard_growth_2028_base": gs28},
+    "price_2028": {"shape_avg_over_exit_fall": r(shape, 3), "base_exit_fall": r(exit_fall_base, 3),
+                   "base_implied_elasticity": r(eps_base_implied, 3), "by_elasticity": price_rows,
+                   "avg_2028_over_avg_2027": {"at_makers_pace": [r(ratio_lo, 3), r(ratio_mid, 3), r(ratio_hi, 3)],
+                                               "cases": cases},
+                   "position_base_to_makers": r(pos, 3)},
+    "revenue_2028_standard_dram_vs_base": [r(rev_alt_lo / rev_base, 3), r(rev_alt / rev_base, 3), r(rev_alt_hi / rev_base, 3)],
+    "operating_profit_2028_standard_dram_vs_base": [r(op_lo, 3), r(op_mid, 3), r(op_hi, 3)],
+    "cost_per_bit_2028_in_3q26_price_units": r(cost28, 3),
+    "micron_fy2028_eps_by_case": eps,
+    "micron_fy2028_street_range": SC["micron"]["street_range"]["fy2028"],
+    "spot_vs_contract": spot_rows,
+    "commitments": commit,
+    "china_lta": MS["china_lta"],
+    "also_read_no_change": MS["also_read_no_change"],
+    "verdict": verdict,
+    "checks": checks,
+    "checks_failed": sum(1 for c in checks if not c[1]),
+}
+os.makedirs(OUT, exist_ok=True)
+with open(os.path.join(OUT, "signals_check.json"), "w") as f:
+    json.dump(out, f, indent=1)
+
+L = ["# Memory signals of 17-18 December 2026 against our path (WP48, as of {})".format(MS["as_of"]), "",
+     "Inputs: supply/dram/inputs/memory_signals.json (F, pages opened in full); every number computed here is E. No model input moves.", "",
+     "## Bit growth: Micron's view against ours", "",
+     "| Year | Ours: total DRAM bit supply growth, P10 / P50 / P90 | Micron: industry DRAM bit shipments | Gap at P50, points | Micron's 22% in our draws |",
+     "|---|---|---|---|---|"]
+for y in ("2027", "2028"):
+    b = bit_rows[y]
+    o = b["ours_total_dram_bit_supply_growth"]
+    L.append("| {} | {:.1f}% / {:.1f}% / {:.1f}% | low-20% range (20-24%) | {:+.1f} | {:.0f}% of our draws are this low or lower |".format(
+        y, 100 * o[0], 100 * o[1], 100 * o[2], b["gap_p50_pts"], 100 * b["micron_p50_percentile_in_ours"]))
+L += ["", "TrendForce sees +{:.0f}% for 2027.".format(100 * tf27), "",
+      "## 2028 at the makers' pace", "",
+      "| Total DRAM bit growth 2028 | Standard DRAM bit growth | Standard DRAM surplus 2028 | State |",
+      "|---|---|---|---|",
+      "| Ours (P50) {:.1f}% | {:.1f}% | {:+.1f}% | {} |".format(100 * gt28, 100 * gs28, 100 * suff28, state(suff28))]
+for a in alt:
+    L.append("| {:.0f}% | {:.1f}% | {:+.1f}% | {} |".format(100 * a["total_growth"], 100 * a["standard_growth"], 100 * a["surplus_2028"], a["state"]))
+L += ["", "Price fall that clears the 2028 surplus at 22% growth (WS24 rule; the base path's own shape, average fall / exit fall = {:.2f}):".format(shape), "",
+      "| Price elasticity of demand | Exit fall, 4Q28 on the 2027 average | 2028 average / 2027 average |", "|---|---|---|"]
+for p in price_rows:
+    L.append("| {:.1f} | {:.1f}% | {:.3f} |".format(p["elasticity"], 100 * p["exit_fall"], p["avg_2028_over_avg_2027"]))
+L += ["", "Our cases, 2028 average / 2027 average: base {:.3f}, bear {:.3f}, makers {:.3f}; at the makers' pace {:.3f} ({:.3f}-{:.3f}), {:.0f}% of the way from the base to the makers' case.".format(
+    cases["base"], cases["bear"], cases["makers"], ratio_mid, ratio_lo, ratio_hi, 100 * pos),
+      "Standard DRAM revenue in calendar 2028 against the base: {:.3f} ({:.3f}-{:.3f}).".format(rev_alt / rev_base, rev_alt_lo / rev_base, rev_alt_hi / rev_base),
+      "Standard DRAM operating profit in calendar 2028 against the base: {:.3f} ({:.3f}-{:.3f}); cost per bit {:.3f} of the 3Q26 price (from the base 2028 margin).".format(op_mid, op_lo, op_hi, cost28),
+      "Micron FY2028 EPS in the street check: base {:.1f}, bear {:.1f}, makers {:.1f}; the Street {:.1f}-{:.2f}.".format(eps["base"], eps["bear"], eps["makers"], *SC["micron"]["street_range"]["fy2028"]),
+      "", "## Spot against contract", "",
+      "| Measure | Value |", "|---|---|",
+      "| 32 GB DDR5 RDIMM spot, $ per GB: autumn peak / 7 December | {:.2f} / {:.2f} |".format(spot_peak, spot_now),
+      "| Our server DRAM contract, $ per GB: 4Q26 / 2027 average (P50) | {:.1f} / {:.1f} |".format(c4q26[1], c27[1]),
+      "| Spot over our 4Q26 contract: peak / now | {:.2f}x / {:.2f}x |".format(spot_rows["spot_over_contract_4q26"]["peak"], spot_rows["spot_over_contract_4q26"]["latest"]),
+      "| Module spot that meets our 2027 contract price, $ (P10-P90) | {:,} ({:,}-{:,}) |".format(meet_p50 := spot_rows["module_spot_that_meets_2027_contract_usd"][1], spot_rows["module_spot_that_meets_2027_contract_usd"][0], spot_rows["module_spot_that_meets_2027_contract_usd"][2]),
+      "| Further fall from 7 December to meet it | {:.0f}% |".format(100 * spot_rows["further_fall_to_meet"]),
+      "", "## Contract cover", "",
+      "- Micron: {:.0f}% of fiscal 2027 volume and about {:.0f}% of fiscal 2028 committed; {} SCAs, {} with China-based customers. FQ1 DRAM price about +{:.0f}% on the quarter (our 4Q26 contract path: +{:.1f}%).".format(
+          100 * commit["micron_fy2027_committed"], 100 * commit["micron_fy2028_committed"], commit["micron_scas"], commit["micron_scas_with_china"], 100 * commit["fq1_dram_price_qoq"], 100 * commit["model_4q26_contract_qoq_p50"]),
+      "- Chinese clouds (Alibaba, ByteDance, Tencent): {}; {}".format(MS["china_lta"]["what"], MS["china_lta"]["status"]),
+      "", "## Also read, no change in 2026-2030", ""]
+for a in MS["also_read_no_change"]:
+    L.append("- {}: {}.".format(a["what"], a["effect"]))
+L += ["", "## Verdict", ""] + ["- " + v for v in verdict]
+L += ["", "Checks: {} of {} pass.".format(len(checks) - out["checks_failed"], len(checks))]
+with open(os.path.join(OUT, "signals_check.md"), "w") as f:
+    f.write("\n".join(L) + "\n")
+print("checks failed", out["checks_failed"])
+for v in verdict:
+    print(v)

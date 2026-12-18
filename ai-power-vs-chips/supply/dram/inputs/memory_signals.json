@@ -1,0 +1,65 @@
+{
+  "_about": "WP48 (2026-12-18): memory signals of 17-18 December 2026 against our memory path (WS24, WS25 and the WP24 street check). Hand-kept: edit the text, do not re-dump. Read by supply/dram/signals_check.py. Labels: F = a page opened in full (the page names its own source); E = ours. No model input moves.",
+  "as_of": "2026-12-18",
+  "spot": {
+    "item": "32 GB DDR5 RDIMM (server module), spot price",
+    "gb_per_module": 32,
+    "peak_usd": 2200,
+    "peak_when": "autumn 2026",
+    "latest_usd": 1364,
+    "latest_basis": "E: the $2,200 peak less the reported 38%; the page says 'just over $1,300'.",
+    "latest_date": "2026-12-07",
+    "fall_reported": 0.38,
+    "label": "F",
+    "src": ["toms_rdimm"],
+    "note": "A TrendForce graph posted by the analyst Jukan: about $2,200 at the autumn peak to 'just over $1,300' on 7 December. Server DRAM contract prices 'remain stubbornly high'. TrendForce: spot fell on a lack of orders, weak restocking and buyers using stock. 16 GB desktop UDIMM spot barely moved."
+  },
+  "contract_usd_per_gb": {
+    "basis": "E: our server DRAM price per GB (dram_balance.json, ai_content_per_facility_gw_b.server_dram_usd_gb, yearly average, P10/P50/P90) and the base contract index by quarter (3Q26 = 1). 4Q26 = the 2027 average x 1.125 / 1.205 (the base index). A module price per GB and a contract price per GB are not the same basis; read the ratio as a rough gap."
+  },
+  "china_lta": {
+    "who": ["Alibaba", "ByteDance", "Tencent"],
+    "what": "seek to buy less DRAM and NAND than agreed under long-term agreements with Samsung, SK hynix, CXMT and YMTC; some also want lower prices",
+    "why": "US export rules in force from 19 November 2026 (TSMC and Samsung Foundry may no longer self-certify Chinese designs; affected 16/14 nm and finer wafer starts are suspended pending US approval); Nvidia halted H200 shipments to China in November and some smaller parts after; more output from CXMT (now the fourth-largest DRAM maker) and YMTC (a third Wuhan NAND fab starts to ramp)",
+    "status": "talks; none of the seven companies confirmed (The Information, via Tom's Hardware). The first test of the agreements signed since 2H25.",
+    "already_in_model": "TrendForce: some Chinese clouds cut 2027 contract orders outside long-term agreements from early 4Q26, and North American clouds took that supply (dram_inputs.json, demand_growth_2027_basis).",
+    "label": "F",
+    "src": ["toms_china_lta", "tf_micron_dec18"]
+  },
+  "micron_fq1_call": {
+    "date": "2026-12-17",
+    "sca_count": 29,
+    "sca_count_before": {"end_of_august": 19, "september_call": 26},
+    "sca_with_china_customers": 0,
+    "fy2027_volume_committed": 0.8,
+    "fy2028_volume_committed": 0.5,
+    "committed_basis": "80% of fiscal 2027 volume under SCAs, annual contracts and other commitments; 'roughly half' of fiscal 2028 volume under contract.",
+    "hbm_2027": "price and volume final for all of 2027; HBM4 shipments pass HBM3E in early 2027; first custom HBM5 program",
+    "industry_dram_bit_shipment_growth_text": "high-20% range in 2026; low-20% range in both 2027 and 2028",
+    "industry_nand_bit_growth_text": "low-to-mid-20% range, slower in 2027 than in 2028; Micron's own NAND below the industry in 2027",
+    "risks_named": "export licensing, data-center rules and financing, consumer weakness; NAND inventories high among some Chinese consumer customers",
+    "fq1_dram": {"revenue_b": 46.5, "share_of_sales": 0.73, "bits_qoq": "mid-single digits", "price_qoq": 0.10},
+    "fq1_nand": {"revenue_b": 16.6, "price_qoq": "low-20% range", "bits_qoq": "slight decline"},
+    "label": "F",
+    "src": ["tf_micron_dec18"]
+  },
+  "low_20s": [0.20, 0.22, 0.24],
+  "low_20s_basis": "E: 'low-20% range' read as 20-24% (P10 20, P50 22, P90 24).",
+  "elasticity": [0.3, 0.4, 0.5],
+  "elasticity_basis": "The WS24 rule (dram_inputs.json, standard_dram_basis): a short-run price elasticity of demand of 0.3-0.5 sets the price fall that lets demand take a surplus.",
+  "also_read_no_change": [
+    {"id": "micron_ny_hbm", "what": "Micron: a $25B HBM packaging plant in Marcy, New York; output from 2031; a pilot line in leased Wolfspeed cleanroom space by 2028", "effect": "none in 2026-2030 (output from 2031)", "label": "F", "src": ["toms_micron_ny"]},
+    {"id": "samsung_taylor", "what": "Samsung: three more Taylor, Texas fabs (up to $133B in all); Fab 1 runs, 2 nm volume targeted for 2027; Fab 2 from 2030; the new fabs have no dates; 2 nm and finer logic, HBM base dies and packaging support", "effect": "none in 2026-2029; Fab 2 can add base dies from 2030", "label": "F", "src": ["toms_samsung_taylor"]},
+    {"id": "ast_glass", "what": "AST (Broadcom and TOPPAN's Singapore substrate venture): a glass-substrate pilot line of about 15,000 sheets a month targeted for 2027; Phase 2 (larger, higher-layer FC-BGA, thick and glass cores) from TOPPAN's fiscal 2028 (April 2028-March 2029); Phase 1 standard FC-BGA started in December 2026", "effect": "none on the 2026-2028 substrate ceiling (WS4); Phase 2 adds advanced substrates from 2028-2029", "label": "F", "src": ["toms_ast_glass"]},
+    {"id": "nvidia_rental", "what": "Nvidia (Bloomberg, via Tom's Hardware): multiyear offers to regional cloud partners outside the US to keep ownership of Vera Rubin servers and take about the first $5 per GPU-hour (the partner keeps $5-8; above $8 they split); may extend to some US sites; terms may change", "effect": "chips, power and the gap do not change; where it applies, Nvidia's revenue per GPU moves from a sale to a rent stream, and Nvidia keeps rent that now goes to the cloud layer", "label": "F", "src": ["toms_nvidia_rental"]}
+  ],
+  "sources": {
+    "toms_rdimm": "https://www.tomshardware.com/pc-components/ddr5/finished-32gb-ddr5-rdimm-spot-prices-fall-roughly-38-percent-signaling-possible-downstream-relief-while-contract-pricing-remains-stubbornly-high",
+    "toms_china_lta": "https://www.tomshardware.com/pc-components/dram/chinese-ai-hyperscalers-seek-to-reduce-memory-purchases-under-long-term-commitments-3d-nand-and-dram-demand-sinks-due-to-tight-us-chip-export-restrictions",
+    "tf_micron_dec18": "https://www.trendforce.com/news/2026/12/18/news-micron-flags-near-term-nand-risks-and-elevated-consumer-inventories-in-china-lands-first-custom-hbm5-program/",
+    "toms_micron_ny": "https://www.tomshardware.com/tech-industry/semiconductors/micron-announces-usd25-billion-hbm-packaging-facility-in-new-york-state-site-expected-to-begin-production-in-2031-create-18-000-jobs",
+    "toms_samsung_taylor": "https://www.tomshardware.com/tech-industry/semiconductors/samsung-expands-taylor-texas-site-to-five-fabs-in-up-to-usd133-billion-plan-adds-2nm-and-below-logic-hbm-base-dies-and-packaging-support",
+    "toms_ast_glass": "https://www.tomshardware.com/tech-industry/manufacturing/broadcom-is-reportedly-adding-a-glass-substrate-pilot-line-to-its-ai-chip-supply-chain-toppan-joint-venture-plans-a-15-000-sheet-a-month-line-in-singapore-for-2027",
+    "toms_nvidia_rental": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+  }
+}

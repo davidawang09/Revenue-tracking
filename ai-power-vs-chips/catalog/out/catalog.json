@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 46,
- "n_files": 250,
+ "n_files": 254,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1338,7 +1338,7 @@
     },
     {
      "path": "supply/grid/inputs/room_2029_2030_inputs.json",
-     "what": "Hand-kept inputs of the room check (2026-12-18): the ladder cuts and years, the shortfall cases, the hold cases and the rent rule; PJM's auction numbers come from `grid_inputs.json` and the rent numbers from `rent_inputs.json`"
+     "what": "Hand-kept inputs of the room check (2026-12-18): the ladder cuts and years, the shortfall cases, the hold cases and the rent rule; PJM's auction numbers come from `grid_inputs.json` and the rent numbers from `rent_inputs.json`; since WP47 also the named risks (`named_risks`: 14 risks and 2 pairs) and the cases the other way (`offsets`: 6) of the named-risk check"
     },
     {
      "path": "supply/grid/inputs/valley_link_inputs.json",
@@ -1350,7 +1350,7 @@
     },
     {
      "path": "supply/grid/out/risks_2029_2030.json",
-     "what": null
+     "what": "Output of the named-risk check: per case, the moves for 2028-2030, the chances by view, the change from the base in points and the years below half; `risks_2029_2030.md` gives the same as two tables"
     },
     {
      "path": "supply/grid/out/risks_2029_2030.md",
@@ -1374,7 +1374,7 @@
     },
     {
      "path": "supply/grid/risks_2029_2030.py",
-     "what": null
+     "what": "WP47 check (2026-12-18): 16 named risks to the 2029-2030 call (14 single, 2 pairs) and six named cases the other way, each as a GW move a year (power short plus chips above the base, P50) cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation; chips-bind chances (base draws, inside view, reconciled) and, for stored gap cases, a check against the case's own run (the base must give the stored chances); changes no model output"
     },
     {
      "path": "supply/grid/room_2029_2030.py",
@@ -1786,7 +1786,7 @@
    "title": "Memory makers: the Street's earnings estimates and Micron's share price against our memory path (as of 2026-12-18)",
    "side": "chips",
    "link": "dram, hbm, nand",
-   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion",
+   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion; WP48 (2026-12-18): the memory signals of 17-18 December against the path (DRAM bit growth against Micron's view, the 2028 standard DRAM surplus and price at the makers' pace, server module spot against our contract price, contract cover)",
    "count": [
     "supply/dram/inputs/memory_street.json::micron.street_eps",
     "supply/dram/inputs/memory_street.json::micron.targets",
@@ -1797,19 +1797,35 @@
     "supply/dram/street_check.py",
     "supply/dram/inputs/memory_street.json",
     "supply/dram/out/street_check.json",
-    "supply/dram/out/street_check.md"
+    "supply/dram/out/street_check.md",
+    "supply/dram/signals_check.py",
+    "supply/dram/inputs/memory_signals.json",
+    "supply/dram/out/signals_check.json",
+    "supply/dram/out/signals_check.md"
    ],
-   "source": "Micron's fiscal Q4 2026 release and call, and its fiscal Q1 2027 results as logged on 2026-12-17; broker estimates and targets (Bank of America, Wedbush, RBC, Bernstein, Goldman Sachs, BNP Paribas Exane) and consensus compilations (TIKR) through press pages; the Korean consensus (Money Today); DRAM price views of TrendForce, Bernstein, GF Securities and Omdia through press pages; all as search snippets",
+   "source": "Micron's fiscal Q4 2026 release and call, and its fiscal Q1 2027 results as logged on 2026-12-17; broker estimates and targets (Bank of America, Wedbush, RBC, Bernstein, Goldman Sachs, BNP Paribas Exane) and consensus compilations (TIKR) through press pages; the Korean consensus (Money Today); DRAM price views of TrendForce, Bernstein, GF Securities and Omdia through press pages; all as search snippets; WP48: Micron's 17 December call (TrendForce), the server module spot price, Chinese clouds' memory contracts and four chip-side items (Tom's Hardware), pages opened in full",
    "source_type": "company results, broker estimates, press",
    "host": "search snippets",
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F2 / E / I",
    "gap": "No estimates feed: consensus and broker numbers are as reported and come from different dates; the share-price move after the 17 December results was not found. Micron's product mix and the Korean makers' mix are the rent model's estimates. Cost per bit is set so that the base case gives the rent model's rent per bit. Net cash is left out of the implied EPS. Since 2026-12-18 fiscal 2029-2030 come from the WS25 memory balance (was the rent model's rule); WS25 has NAND for the base only, so NAND in the other cases is scaled from the base.",
-   "feeds": "reads the WS24 and WS25 memory balance and the rent model; does not feed the gap model; the main tab's memory-check section and position table; the summary report (section 5)",
+   "feeds": "reads the WS24 and WS25 memory balance and the rent model; does not feed the gap model; the main tab's memory-check section and position table; the summary report (section 5); the WP48 signals check reads the memory balance and this check and changes no output",
    "files": [
     {
+     "path": "supply/dram/inputs/memory_signals.json",
+     "what": null
+    },
+    {
      "path": "supply/dram/inputs/memory_street.json",
+     "what": null
+    },
+    {
+     "path": "supply/dram/out/signals_check.json",
+     "what": null
+    },
+    {
+     "path": "supply/dram/out/signals_check.md",
      "what": null
     },
     {
@@ -1821,12 +1837,16 @@
      "what": null
     },
     {
+     "path": "supply/dram/signals_check.py",
+     "what": null
+    },
+    {
      "path": "supply/dram/street_check.py",
      "what": null
     }
    ],
-   "n_files": 4,
-   "bytes": 73595,
+   "n_files": 8,
+   "bytes": 108389,
    "record_counts": {
     "supply/dram/inputs/memory_street.json::micron.street_eps": 5,
     "supply/dram/inputs/memory_street.json::micron.targets": 6,

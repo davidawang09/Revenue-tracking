@@ -4754,6 +4754,116 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Memory signals of 17-18 December against our path (WP48; 2026-12-18)
+
+Result [I]: two new memory signals pull 2028 in opposite directions, and our
+base stays between them. Micron sees industry DRAM bit shipments grow in the
+low-20% range in both 2027 and 2028. That fits our 2027 (20.6%) but sits
+below our 2028 (32.4%; P10 25.1%; only about 3% of our draws are as low as
+22%). At 22%, the 2028 standard DRAM surplus falls from +11.9% to +2.1%, the
+price that clears it falls about 3% on the 2027 average (not 19%), and
+calendar 2028 standard DRAM operating profit is 12% above our base (revenue
++9%). The other way: 32 GB server module spot fell 38% from its autumn peak,
+and Alibaba, ByteDance and Tencent seek to cut their long-term memory
+contracts (not confirmed). Spot is still 1.63x our 4Q26 contract price a GB
+[E]. No model input, grade or base number changes.
+
+Facts [F] (pages opened in full on 18 December 2026; the inputs are in
+`supply/dram/inputs/memory_signals.json`):
+- Micron (fiscal Q1 2027 call, 17 December, via TrendForce): industry DRAM
+  bit shipments grow in the high-20% range in 2026 and in the low-20% range
+  in both 2027 and 2028; 80% of fiscal 2027 volume and about half of fiscal
+  2028 under contract; 29 strategic customer agreements, none with
+  China-based customers; the fiscal Q1 DRAM price rose about 10% on the
+  quarter (our 4Q26 contract path: +12.5%).
+- Tom's Hardware (from a TrendForce graph): 32 GB DDR5 RDIMM spot fell about
+  38%, from about $2,200 at the autumn peak to just over $1,300 on 7
+  December; server DRAM contract prices stay high.
+- Tom's Hardware (from The Information): Alibaba, ByteDance and Tencent seek
+  to buy less DRAM and NAND than agreed under long-term agreements with
+  Samsung, SK hynix, CXMT and YMTC, and some want lower prices; none of the
+  seven companies confirmed.
+- Read with no change in 2026-2030: Micron's $25B HBM packaging plant in
+  Marcy, New York (output from 2031); three more Samsung fabs in Taylor,
+  Texas (up to $133B in all; Fab 2 from 2030); a Broadcom-TOPPAN
+  glass-substrate pilot line in Singapore (about 15,000 sheets a month in
+  2027; Phase 2 from April 2028); Nvidia's offer to rent Vera Rubin servers
+  to clouds outside the US (it keeps ownership and takes about the first $5
+  a GPU-hour).
+
+Method [E] (`supply/dram/signals_check.py`; it reads
+`supply/dram/out/dram_balance.json`, `supply/dram/inputs/dram_inputs.json`
+and `supply/dram/out/street_check.json`):
+- "Low-20% range" is read as 20-24% (P50 22%).
+- Standard DRAM bit growth comes from total growth with HBM held on our path:
+  g_s = (g_t - s * g_h) / (1 - s), with s = 0.116 (the HBM share of 2027
+  bits) and g_h = 0.211 (HBM bit growth in 2028).
+- The price that clears the surplus uses the WS24 rule (a short-run price
+  elasticity of demand of 0.3-0.5) and the base path's own shape (the 2028
+  average fall is 0.60 of the exit fall).
+- Calendar 2028 operating profit against the base uses the base 2028 cost
+  per bit (0.137 of the 3Q26 price).
+- Spot against contract: the module price over 32 GB against our server
+  contract price a GB (4Q26 $26.1; 2027 average $28.0).
+
+| Test | Our path [E] | With the new signal [E] |
+|---|---|---|
+| DRAM bit growth, 2027 | 20.6% (16.4-24.8%) | Low-20% range: fits |
+| DRAM bit growth, 2028 | 32.4% (25.1-39.6%) | Low-20% range: 3% of our draws are this low |
+| Standard DRAM surplus, 2028 | +11.9% (loose) | +2.1% at 22% (+0.2% to +4.0%) |
+| 2028 average price against 2027 | 0.812 (bear 0.702; makers 1.025) | 0.968 (0.919-0.997): 73% of the way to the makers' case |
+| Calendar 2028 standard DRAM against the base | 1.00 | Revenue 1.088 (1.052-1.100); operating profit 1.115 (1.072-1.133) |
+| 32 GB server module spot | Our contract price $26.1/GB (4Q26) | $42.6/GB, 1.63x (2.63x at the peak); meets our 2027 price near $896 a module (781-1,014), 34% lower |
+
+Our read [I]:
+- If the makers hold bit growth near 22%, 2028 is tight, not loose, and the
+  memory part of the rent pool stays larger in 2028 than our base has it.
+- Spot leads contract, and the Chinese talks are the first test of the
+  long-term agreements signed since the second half of 2025. Both point to
+  an earlier turn, as in our bear case (Micron fiscal 2028 EPS $162.5,
+  against base $196.5 and makers $250.5; the Street $188-231).
+- Contract cover limits both: most of 2027 is locked, and about half of
+  2028 is open.
+
+Bear case for this read [I]: (1) the low-20% figure is Micron's view of
+shipments, not of output; makers can ship fewer bits than they make and
+build stock, so the 2028 surplus can be larger than +2%; (2) Samsung's and
+SK hynix's own 2028 plans, due in late January, may differ from Micron's;
+(3) the spot fall comes from one TrendForce graph, and spot is a small part
+of server DRAM sales.
+
+Conviction: unchanged (low on the 2028 memory price; high for 2026; low for
+the direction in 2027; medium-low for 2028; low for 2029-2030).
+
+Changes:
+- New `supply/dram/inputs/memory_signals.json` (hand-kept; 7 sources).
+- New `supply/dram/signals_check.py`; outputs
+  `supply/dram/out/signals_check.json` and `.md` (checks: 3 of 3 pass).
+- `catalog/registry.json`: memory_street_check (four files; record, source,
+  feeds). Catalog: 46 assets in 254 files (was 250), problems 0. Rent and
+  audit unchanged.
+- `docgen/gen_summary_report.py` and the report with its PDF: one bullet in
+  "What the market prices for memory makers" (console errors 0).
+- Doc: main tab (rev 1056: fifty-third change log, a bullet and two
+  conviction triggers in the memory-makers section;
+  `docgen/check_call_table.py`: bad 0), supply tab (rev 777: a check section
+  and two signposts), database tab (rev 178: the memory row, the file count
+  and the update of 2026-12-18).
+
+How to run: `python3 -I supply/dram/signals_check.py
+supply/dram/inputs/memory_signals.json supply/dram/out` (a few seconds),
+after `supply/dram/build_dram.py` and `supply/dram/street_check.py`; then
+the catalog chain. No gap-model run.
+
+Sources:
+[TrendForce: Micron flags near-term NAND risks, high consumer inventories in China; lands first custom HBM5 program (18 December 2026)](https://www.trendforce.com/news/2026/12/18/news-micron-flags-near-term-nand-risks-and-elevated-consumer-inventories-in-china-lands-first-custom-hbm5-program/) [F];
+[Tom's Hardware: Finished 32GB DDR5 RDIMM spot prices fall roughly 38%](https://www.tomshardware.com/pc-components/ddr5/finished-32gb-ddr5-rdimm-spot-prices-fall-roughly-38-percent-signaling-possible-downstream-relief-while-contract-pricing-remains-stubbornly-high) [F];
+[Tom's Hardware: Chinese AI hyperscalers seek to reduce memory purchases under long-term commitments](https://www.tomshardware.com/pc-components/dram/chinese-ai-hyperscalers-seek-to-reduce-memory-purchases-under-long-term-commitments-3d-nand-and-dram-demand-sinks-due-to-tight-us-chip-export-restrictions) [F];
+[Tom's Hardware: Micron announces $25 billion HBM packaging facility in New York state](https://www.tomshardware.com/tech-industry/semiconductors/micron-announces-usd25-billion-hbm-packaging-facility-in-new-york-state-site-expected-to-begin-production-in-2031-create-18-000-jobs) [F];
+[Tom's Hardware: Samsung expands Taylor, Texas site to five fabs in up to $133 billion plan](https://www.tomshardware.com/tech-industry/semiconductors/samsung-expands-taylor-texas-site-to-five-fabs-in-up-to-usd133-billion-plan-adds-2nm-and-below-logic-hbm-base-dies-and-packaging-support) [F];
+[Tom's Hardware: Broadcom is reportedly adding a glass substrate pilot line to its AI chip supply chain](https://www.tomshardware.com/tech-industry/manufacturing/broadcom-is-reportedly-adding-a-glass-substrate-pilot-line-to-its-ai-chip-supply-chain-toppan-joint-venture-plans-a-15-000-sheet-a-month-line-in-singapore-for-2027) [F];
+[Tom's Hardware: Nvidia will charge $5 per GPU-hour to rent AI servers to its customers](https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership) [F].
+
 ### Named 2029-2030 risks against the room, both ways (WP47; 2026-12-18)
 
 Result [I]: of 16 named risks to the 2029-2030 call (14 single, 2 pairs),
@@ -7176,6 +7286,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
 | `supply/dram/inputs/dram_2030_inputs.json` | WS25 (hand-kept, 2026-12-18): fab adds by maker for 2029-2030 with dates and the basis of each, deferral, HBM gigabytes per kW, HBM plan and take-up, bits per wafer, standard DRAM demand by segment, elasticity and maker discipline, NAND, the makers' and bear cases, outside views and past downturns; 31 web sources and two model files |
 | `supply/dram/street_check.py`, `supply/dram/inputs/memory_street.json` | WP24 and WS25: Micron EPS by fiscal quarter and year to fiscal 2030, SK hynix and Samsung memory operating profit, what Micron's share price implies, value per share with and without rent after fiscal 2030; against the Street (26 sources, hand-kept). Output `supply/dram/out/street_check.json` and `.md` |
+| `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |
@@ -7352,6 +7463,8 @@ python3 -I catalog/build_catalog.py
 # Market checks (no random draws): the memory makers against the Street (reads the memory balance, the rent inputs
 # and output: run it after the rent script) and named AI credits against our risk map. Each prints "checks failed 0"
 python3 -I supply/dram/street_check.py
+# WP48 memory signals against our path (reads the memory balance, the dram inputs and the street check)
+python3 -I supply/dram/signals_check.py supply/dram/inputs/memory_signals.json supply/dram/out
 python3 -I supply/credit/market_check.py
 # Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output; run it last
 python3 -I catalog/build_audit_2027_2028.py

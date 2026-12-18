@@ -1,0 +1,257 @@
+{
+ "about": "WP48: memory signals of 17-18 December 2026 against the WS24/WS25 memory path and the WP24 street check. No model input moves.",
+ "as_of": "2026-12-18",
+ "bit_growth": {
+  "2027": {
+   "ours_total_dram_bit_supply_growth": [
+    0.164,
+    0.206,
+    0.248
+   ],
+   "micron_industry_bit_shipment_growth": [
+    0.2,
+    0.22,
+    0.24
+   ],
+   "gap_p50_pts": -1.4,
+   "micron_p50_percentile_in_ours": 0.665
+  },
+  "2028": {
+   "ours_total_dram_bit_supply_growth": [
+    0.251,
+    0.324,
+    0.396
+   ],
+   "micron_industry_bit_shipment_growth": [
+    0.2,
+    0.22,
+    0.24
+   ],
+   "gap_p50_pts": 10.4,
+   "micron_p50_percentile_in_ours": 0.033
+  }
+ },
+ "trendforce_total_bit_growth_2027": 0.24,
+ "surplus_2028": {
+  "base": 0.119,
+  "base_state": "loose",
+  "at_makers_pace": [
+   {
+    "total_growth": 0.2,
+    "standard_growth": 0.199,
+    "surplus_2028": 0.0024,
+    "state": "tight"
+   },
+   {
+    "total_growth": 0.22,
+    "standard_growth": 0.221,
+    "surplus_2028": 0.0213,
+    "state": "loose"
+   },
+   {
+    "total_growth": 0.24,
+    "standard_growth": 0.244,
+    "surplus_2028": 0.0402,
+    "state": "loose"
+   }
+  ],
+  "hbm_share_2027": 0.116,
+  "hbm_growth_2028": 0.211,
+  "standard_growth_2028_base": 0.338
+ },
+ "price_2028": {
+  "shape_avg_over_exit_fall": 0.604,
+  "base_exit_fall": 0.311,
+  "base_implied_elasticity": 0.382,
+  "by_elasticity": [
+   {
+    "elasticity": 0.3,
+    "exit_fall": 0.071,
+    "avg_2028_over_avg_2027": 0.957
+   },
+   {
+    "elasticity": 0.4,
+    "exit_fall": 0.053,
+    "avg_2028_over_avg_2027": 0.968
+   },
+   {
+    "elasticity": 0.5,
+    "exit_fall": 0.043,
+    "avg_2028_over_avg_2027": 0.974
+   }
+  ],
+  "avg_2028_over_avg_2027": {
+   "at_makers_pace": [
+    0.919,
+    0.968,
+    0.997
+   ],
+   "cases": {
+    "base": 0.812,
+    "bear": 0.702,
+    "makers": 1.025,
+    "half": 0.5
+   }
+  },
+  "position_base_to_makers": 0.732
+ },
+ "revenue_2028_standard_dram_vs_base": [
+  1.052,
+  1.088,
+  1.1
+ ],
+ "operating_profit_2028_standard_dram_vs_base": [
+  1.072,
+  1.115,
+  1.133
+ ],
+ "cost_per_bit_2028_in_3q26_price_units": 0.137,
+ "micron_fy2028_eps_by_case": {
+  "base": 196.54,
+  "bear": 162.49,
+  "makers": 250.47
+ },
+ "micron_fy2028_street_range": [
+  188.0,
+  230.55
+ ],
+ "spot_vs_contract": {
+  "spot_usd_per_gb": {
+   "peak": 68.75,
+   "latest": 42.63
+  },
+  "fall_from_peak": 0.38,
+  "contract_usd_per_gb_4q26": [
+   22.8,
+   26.1,
+   29.6
+  ],
+  "contract_usd_per_gb_2027_avg": [
+   24.4,
+   28.0,
+   31.7
+  ],
+  "spot_over_contract_4q26": {
+   "peak": 2.63,
+   "latest": 1.63
+  },
+  "spot_over_contract_2027_avg": {
+   "peak": 2.46,
+   "latest": 1.52
+  },
+  "module_spot_that_meets_2027_contract_usd": [
+   781,
+   896,
+   1014
+  ],
+  "further_fall_to_meet": 0.343
+ },
+ "commitments": {
+  "micron_fy2027_committed": 0.8,
+  "micron_fy2028_committed": 0.5,
+  "micron_scas": 29,
+  "micron_scas_with_china": 0,
+  "model_hbm_share_of_excess_taken": {
+   "2027": [
+    0.2,
+    0.5,
+    0.8
+   ],
+   "2028": [
+    0.0,
+    0.2,
+    0.5
+   ]
+  },
+  "lta_rows_in_model": 5,
+  "fq1_dram_price_qoq": 0.1,
+  "model_4q26_contract_qoq_p50": 0.125
+ },
+ "china_lta": {
+  "who": [
+   "Alibaba",
+   "ByteDance",
+   "Tencent"
+  ],
+  "what": "seek to buy less DRAM and NAND than agreed under long-term agreements with Samsung, SK hynix, CXMT and YMTC; some also want lower prices",
+  "why": "US export rules in force from 19 November 2026 (TSMC and Samsung Foundry may no longer self-certify Chinese designs; affected 16/14 nm and finer wafer starts are suspended pending US approval); Nvidia halted H200 shipments to China in November and some smaller parts after; more output from CXMT (now the fourth-largest DRAM maker) and YMTC (a third Wuhan NAND fab starts to ramp)",
+  "status": "talks; none of the seven companies confirmed (The Information, via Tom's Hardware). The first test of the agreements signed since 2H25.",
+  "already_in_model": "TrendForce: some Chinese clouds cut 2027 contract orders outside long-term agreements from early 4Q26, and North American clouds took that supply (dram_inputs.json, demand_growth_2027_basis).",
+  "label": "F",
+  "src": [
+   "toms_china_lta",
+   "tf_micron_dec18"
+  ]
+ },
+ "also_read_no_change": [
+  {
+   "id": "micron_ny_hbm",
+   "what": "Micron: a $25B HBM packaging plant in Marcy, New York; output from 2031; a pilot line in leased Wolfspeed cleanroom space by 2028",
+   "effect": "none in 2026-2030 (output from 2031)",
+   "label": "F",
+   "src": [
+    "toms_micron_ny"
+   ]
+  },
+  {
+   "id": "samsung_taylor",
+   "what": "Samsung: three more Taylor, Texas fabs (up to $133B in all); Fab 1 runs, 2 nm volume targeted for 2027; Fab 2 from 2030; the new fabs have no dates; 2 nm and finer logic, HBM base dies and packaging support",
+   "effect": "none in 2026-2029; Fab 2 can add base dies from 2030",
+   "label": "F",
+   "src": [
+    "toms_samsung_taylor"
+   ]
+  },
+  {
+   "id": "ast_glass",
+   "what": "AST (Broadcom and TOPPAN's Singapore substrate venture): a glass-substrate pilot line of about 15,000 sheets a month targeted for 2027; Phase 2 (larger, higher-layer FC-BGA, thick and glass cores) from TOPPAN's fiscal 2028 (April 2028-March 2029); Phase 1 standard FC-BGA started in December 2026",
+   "effect": "none on the 2026-2028 substrate ceiling (WS4); Phase 2 adds advanced substrates from 2028-2029",
+   "label": "F",
+   "src": [
+    "toms_ast_glass"
+   ]
+  },
+  {
+   "id": "nvidia_rental",
+   "what": "Nvidia (Bloomberg, via Tom's Hardware): multiyear offers to regional cloud partners outside the US to keep ownership of Vera Rubin servers and take about the first $5 per GPU-hour (the partner keeps $5-8; above $8 they split); may extend to some US sites; terms may change",
+   "effect": "chips, power and the gap do not change; where it applies, Nvidia's revenue per GPU moves from a sale to a rent stream, and Nvidia keeps rent that now goes to the cloud layer",
+   "label": "F",
+   "src": [
+    "toms_nvidia_rental"
+   ]
+  }
+ ],
+ "verdict": [
+  "Bit growth [E]: Micron's 'low-20%' view of industry DRAM bit shipments fits our 2027 (20.6% P50) but sits below our 2028 range (32.4% P50; P10 25.1%); only about 3% of our 2028 draws are that low.",
+  "2028 at the makers' pace [E]: the standard DRAM surplus falls from +11.9% to +2.1% (+0.2% to +4.0%), at the line between tight and loose (loose); the price that clears falls about 3% on the 2027 average, not 19% (base), near the makers' case (0.968 against 1.025).",
+  "Revenue and profit [E]: standard DRAM revenue in calendar 2028 is 9% above our base at that pace (range +5% to +10%) and operating profit 12% above (+7% to +13%): fewer bits, much higher price.",
+  "Spot [E]: server module spot fell 38% but is still 1.63x our 4Q26 contract price per GB; it meets our 2027 contract price near $896 a module, 34% below 7 December."
+ ],
+ "checks": [
+  [
+   "standard growth from total growth gives the model's own 2028 standard growth",
+   true,
+   0.3388,
+   0.338
+  ],
+  [
+   "the base path's 2028 exit fall implies an elasticity inside 0.3-0.5",
+   true,
+   0.382,
+   [
+    0.3,
+    0.5
+   ]
+  ],
+  [
+   "shape (average fall / exit fall) between 0.4 and 0.8",
+   true,
+   0.604,
+   [
+    0.4,
+    0.8
+   ]
+  ]
+ ],
+ "checks_failed": 0
+}
