@@ -60,7 +60,7 @@
     },
     {
      "path": "sites/inputs/onsite_permits.json",
-     "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application)"
+     "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 22 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application)"
     },
     {
      "path": "sites/inputs/ontime_backtest.json",
@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 628052,
+   "bytes": 637821,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -149,7 +149,7 @@
    "title": "Evidence for the 2027 and 2028 power numbers: air permits, utility documents, other named sites",
    "side": "power",
    "link": "sites, grid, on-site power",
-   "record": "air permit or siting approval (21 on-site plants) + permit class for 2027 and for 2028 (25 rows of the WS7 project list) + utility or grid-operator document (9 PJM filings, ERCOT, 4 other regions; a kind for 2028 in each region, and load by the end of 2028 for SERC and ERCOT) + named site from another source + Texas 2028 block (SemiAnalysis's Texas share; 3 facts on the Texas stop)",
+   "record": "air permit or siting approval (22 on-site plants) + permit class for 2027 and for 2028 (25 rows of the WS7 project list) + utility or grid-operator document (9 PJM filings, ERCOT, 4 other regions; a kind for 2028 in each region, and load by the end of 2028 for SERC and ERCOT) + named site from another source + Texas 2028 block (SemiAnalysis's Texas share; 3 facts on the Texas stop)",
    "count": [
     "sites/inputs/onsite_permits.json::permits",
     "sites/inputs/onsite_permits.json::rows",
@@ -181,7 +181,7 @@
     },
     {
      "path": "sites/inputs/onsite_permits.json",
-     "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application)"
+     "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 22 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application)"
     },
     {
      "path": "sites/inputs/ontime_backtest.json",
@@ -193,9 +193,9 @@
     }
    ],
    "n_files": 6,
-   "bytes": 136006,
+   "bytes": 142591,
    "record_counts": {
-    "sites/inputs/onsite_permits.json::permits": 21,
+    "sites/inputs/onsite_permits.json::permits": 22,
     "sites/inputs/onsite_permits.json::rows": 25,
     "sites/inputs/utility_evidence.json::cross_checks": 3,
     "sites/inputs/extra_sites.json::sites": 2
@@ -237,7 +237,7 @@
     }
    ],
    "n_files": 2,
-   "bytes": 152953,
+   "bytes": 152973,
    "record_counts": {
     "sites/inputs/arrival_base_rates.json::cases": 8,
     "sites/inputs/arrival_base_rates.json::evidence": 7
@@ -285,7 +285,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 100301,
+   "bytes": 100303,
    "record_counts": {
     "sites/inputs/ontime_backtest.json::phases": 27,
     "sites/inputs/ontime_backtest.json::excluded": 13,
@@ -1568,7 +1568,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 433525,
+   "bytes": 433511,
    "record_counts": {
     "supply/credit/inputs/credit_inputs.json::exposures": 12,
     "supply/credit/inputs/credit_inputs.json::groups": 5,

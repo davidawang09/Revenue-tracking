@@ -450,15 +450,15 @@
    },
    "3": {
     "grid_gw": 5.503,
-    "onsite_gw": 2.716,
-    "total_gw": 8.219,
-    "share": 0.2854
+    "onsite_gw": 2.914,
+    "total_gw": 8.417,
+    "share": 0.2923
    },
    "4": {
     "grid_gw": 0.204,
-    "onsite_gw": 3.939,
-    "total_gw": 4.143,
-    "share": 0.1438
+    "onsite_gw": 3.74,
+    "total_gw": 3.944,
+    "share": 0.137
    }
   },
   "grid_by_region": {
@@ -620,17 +620,17 @@
    "P4": {
     "text": "The permit is pending or in draft.",
     "grade": 3,
-    "project_list_nameplate_mw": 2406,
-    "share": 0.1872,
-    "load_gw": 1.591,
-    "permits_found_mw": 5423
+    "project_list_nameplate_mw": 2706,
+    "share": 0.2106,
+    "load_gw": 1.79,
+    "permits_found_mw": 6035
    },
    "P5": {
     "text": "No permit record was found, or the row is a fleet at more than one site.",
     "grade": 4,
-    "project_list_nameplate_mw": 5654,
-    "share": 0.44,
-    "load_gw": 3.74,
+    "project_list_nameplate_mw": 5354,
+    "share": 0.4167,
+    "load_gw": 3.542,
     "permits_found_mw": 0
    },
    "P6": {
@@ -669,21 +669,21 @@
     "state": "",
     "nameplate_2027_mw": 350,
     "permit_class": "P5",
-    "why": "Engine orders for more than one site."
+    "why": "Engine orders for more than one site. Crusoe's release of 2026-06-03: about 750 MW from Bergen (438 MW firm and 310 MW under a letter of intent), delivered to more than one Crusoe site and phased through 2027. No site is named, thus no permit can be matched (check of 2026-12-18)."
    },
    {
     "project": "E-Finity / Bergen (400 MW)",
     "state": "",
     "nameplate_2027_mw": 300,
     "permit_class": "P5",
-    "why": "Engine orders for more than one site."
+    "why": "One islanded plant of 400 MW (36 Bergen engines) at an East Coast data-center site that is not named. Bergen shipped the first engines in December 2025 and dated up to 400 MW to the first quarter of 2027 (reports of 2025). No report of 2026 and no permit record was found (check of 2026-12-18; was 'engine orders for more than one site')."
    },
    {
     "project": "Liberty / PowerBridge West Texas (Bergen 500 MW)",
     "state": "TX",
     "nameplate_2027_mw": 150,
     "permit_class": "P5",
-    "why": "No permit record was found."
+    "why": "No permit record was found (check of 2026-12-18). Liberty and PowerBridge formed a joint venture in July 2026 for a 2 GW West Texas campus; the first phase has about 300 MW of generation, with first power expected in the fourth quarter of 2027 (Liberty's release). Bergen delivers the engines (more than 500 MW) from the second half of 2027. No tenant is named."
    },
    {
     "project": "Meta El Paso (ERock 366 MW)",
@@ -704,7 +704,7 @@
     "state": "",
     "nameplate_2027_mw": 400,
     "permit_class": "P5",
-    "why": "Leases at more than one site."
+    "why": "Leases at more than one site (SemiAnalysis: more than 2 GW of on-site power through leases in 2026). Crusoe's 900 MW Abilene campus for Microsoft (Crusoe, 2026-03-27) is the Crusoe Abilene expansion row, thus this row must not count it. If the leases of more than 2 GW include Abilene, the other leases are more than 1.1 GW, against 1.4 GW in this row for 2027 and 2028 [I]. No permit for another named lease was found (check of 2026-12-18)."
    },
    {
     "project": "Google Armstrong County aeros (930 MW)",
@@ -753,14 +753,14 @@
     "state": "",
     "nameplate_2027_mw": 800,
     "permit_class": "P5",
-    "why": "A maker's orders for more than one site."
+    "why": "A maker's orders for more than one site. The four US data-center orders that Wartsila announced in 2026 date operation to 2028 or later: 412 MW for an Ohio project (early 2028), 429 MW for a utility plant (late 2028 to early 2029), 282 MW for an IPP's data center (deliveries in 2028, full operation in 2029) and Liberty Energy's order (deliveries in 2029 and 2030). No order with a 2027 date was found, thus the model's 0.8 GW in 2027 rests on earlier orders with no public dates [I] (check of 2026-12-18)."
    },
    {
     "project": "Nexus Hubbard TX (~750 MW of engines ordered)",
     "state": "TX",
     "nameplate_2027_mw": 300,
-    "permit_class": "P5",
-    "why": "No permit record was found."
+    "permit_class": "P4",
+    "why": "TCEQ is reviewing the air permit for the gas plant: a public comment period ran from 2026-09-24 to 2026-10-23, and the permit was not among the approvals of November 2026 (Public Citizen). The first phase is 500 to 612 MW of engines. No tenant is named (check of 2026-12-18; was P5)."
    },
    {
     "project": "Bloom sites outside Jupiter (Oracle firm 1.2 GW, AEP, Nebius 328 MW, Equinix, others)",
@@ -849,7 +849,7 @@
     0.69,
     1.48
    ],
-   "pending_permits_gw": 5.42
+   "pending_permits_gw": 6.04
   },
   "texas": {
    "ercot_grid_gw": 3.8,
@@ -1005,15 +1005,15 @@
    },
    "3": {
     "grid_gw": 3.874,
-    "onsite_gw": 5.429,
-    "total_gw": 9.303,
-    "share": 0.2337
+    "onsite_gw": 5.687,
+    "total_gw": 9.561,
+    "share": 0.2402
    },
    "4": {
     "grid_gw": 1.21,
-    "onsite_gw": 7.044,
-    "total_gw": 8.354,
-    "share": 0.2099
+    "onsite_gw": 6.786,
+    "total_gw": 8.096,
+    "share": 0.2034
    }
   },
   "grid_by_region": {
@@ -1215,16 +1215,16 @@
    "P4": {
     "text": "The permit is pending or in draft.",
     "grade": 3,
-    "project_list_nameplate_mw": 3007,
-    "share": 0.1337,
-    "load_gw": 1.939
+    "project_list_nameplate_mw": 3407,
+    "share": 0.1515,
+    "load_gw": 2.197
    },
    "P5": {
     "text": "No permit record was found, or the row is a fleet at more than one site.",
     "grade": 4,
-    "project_list_nameplate_mw": 10920,
-    "share": 0.4858,
-    "load_gw": 7.044
+    "project_list_nameplate_mw": 10520,
+    "share": 0.468,
+    "load_gw": 6.786
    },
    "P6": {
     "text": "The owner dates first power after 2028.",
@@ -1261,21 +1261,21 @@
     "state": "",
     "nameplate_2028_mw": 200,
     "permit_class_2028": "P5",
-    "why": "Engine orders for more than one site."
+    "why": "Engine orders for more than one site. The deliveries are phased through 2027 (Crusoe, 2026-06-03), thus the 2028 step is engines that arrive late in 2027. No site is named (check of 2026-12-18)."
    },
    {
     "project": "E-Finity / Bergen (400 MW)",
     "state": "",
     "nameplate_2028_mw": 100,
     "permit_class_2028": "P5",
-    "why": "Engine orders for more than one site."
+    "why": "One plant of 400 MW; Bergen dated the last engines to the first quarter of 2027 (reports of 2025). No report of 2026 and no permit record was found (check of 2026-12-18)."
    },
    {
     "project": "Liberty / PowerBridge West Texas (Bergen 500 MW)",
     "state": "TX",
     "nameplate_2028_mw": 400,
     "permit_class_2028": "P5",
-    "why": "No permit record was found."
+    "why": "No permit record was found (check of 2026-12-18). The first phase (about 300 MW) is dated to the fourth quarter of 2027, and the engine deliveries start in the second half of 2027. No tenant is named."
    },
    {
     "project": "Meta El Paso (ERock 366 MW)",
@@ -1296,7 +1296,7 @@
     "state": "",
     "nameplate_2028_mw": 1000,
     "permit_class_2028": "P5",
-    "why": "Leases at more than one site."
+    "why": "Leases at more than one site. Crusoe's Abilene campus for Microsoft has its own row. No permit for another named lease was found (check of 2026-12-18)."
    },
    {
     "project": "Google Armstrong County aeros (930 MW)",
@@ -1345,14 +1345,14 @@
     "state": "",
     "nameplate_2028_mw": 900,
     "permit_class_2028": "P5",
-    "why": "A maker's orders for more than one site."
+    "why": "A maker's orders for more than one site. Of the four US data-center orders that Wartsila announced in 2026, the Ohio project (412 MW, early 2028) and the utility plant (429 MW, late 2028 to early 2029) can add power in 2028; the other two run from 2029 (check of 2026-12-18)."
    },
    {
     "project": "Nexus Hubbard TX (~750 MW of engines ordered)",
     "state": "TX",
     "nameplate_2028_mw": 400,
-    "permit_class_2028": "P5",
-    "why": "No permit record was found."
+    "permit_class_2028": "P4",
+    "why": "The air permit is pending (public comment period of 2026-09-24 to 2026-10-23; no final permit found at the check of 2026-12-18). No tenant is named (was P5)."
    },
    {
     "project": "Bloom sites outside Jupiter (Oracle firm 1.2 GW, AEP, Nebius 328 MW, Equinix, others)",
@@ -1401,7 +1401,7 @@
     "state": "WY",
     "nameplate_2028_mw": 210,
     "permit_class_2028": "P3",
-    "why": "A permit tracker shows Wyoming's air permit P0040709 as final on 2026-07-02 (modified on 2026-08-31); other trackers still show a draft. Google said that it will buy power from the plant. No first-power date is given: phase 1 has two Mitsubishi M501JAC units (about 1,150 MW), allocated on 2026-05-15, and a frame needs 24 to 30 months from delivery to power. Thus the model's 0.21 GW in 2028 can move to 2029 [I] (was P5 until 2026-12-18)."
+    "why": "A permit tracker shows Wyoming's air permit P0040709 as final on 2026-07-02 (modified on 2026-08-31); other trackers still show a draft. Google said that it will buy power from the plant. Tallgrass has not dated first power: phase 1 has two Mitsubishi M501JAC units (about 1,150 MW), allocated on 2026-05-15, and the installation of the first unit was to start as early as July 2026 (Tallgrass and Mitsubishi Power); one report expects the first phase to run in 2027. Thus the model's 0.21 GW in 2028 is plausible (was: can move to 2029 [I]). The row stays P3 until the owner gives a date (was P5 until 2026-12-18; check of 2026-12-18)."
    },
    {
     "project": "Others (Pacifico GW Ranch, Fermi America, Crusoe/Tallgrass Wyoming, others)",
@@ -1505,7 +1505,7 @@
     {
      "project": "Nexus Hubbard TX (~750 MW of engines ordered)",
      "nameplate_2028_mw": 400,
-     "permit_class_2028": "P5"
+     "permit_class_2028": "P4"
     },
     {
      "project": "Crusoe Abilene expansion (~19 LM2500, 933 MW permit)",
@@ -1523,8 +1523,8 @@
    "onsite_by_grade": {
     "1": 0.419,
     "2": 0.968,
-    "3": 1.036,
-    "4": 0.516
+    "3": 1.294,
+    "4": 0.258
    },
    "total_gw": 7.739,
    "share": 0.1944,
@@ -1855,12 +1855,12 @@
    {
     "id": "mid",
     "power_gw": {
-     "2027": 21.13,
-     "2028": 33.94
+     "2027": 21.16,
+     "2028": 33.96
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.161,
-     "reconciled_chip_mix": 0.15
+     "our_chips": 0.163,
+     "reconciled_chip_mix": 0.152
     },
     "chance_chips_limit_2028": {
      "our_chips": 0.832,
@@ -1868,48 +1868,48 @@
      "chips_at_capacity": 0.469
     },
     "chance_idle_power_end_2028": {
-     "our_chips": 0.388,
-     "reconciled_chip_mix": 0.312
+     "our_chips": 0.389,
+     "reconciled_chip_mix": 0.313
     },
     "idle_chips_end_2027_gw": [
      1.5,
      12.0,
-     21.2
+     21.1
     ],
     "idle_chips_end_2028_gw": [
      0.0,
-     4.2,
-     21.8
+     4.1,
+     21.7
     ],
     "idle_power_end_2028_gw": [
      0.0,
      0.0,
-     15.7
+     15.8
     ]
    },
    {
     "id": "low",
     "power_gw": {
-     "2027": 17.64,
-     "2028": 28.47
+     "2027": 17.66,
+     "2028": 28.49
     },
     "chance_chips_limit_2027": {
      "our_chips": 0.024,
      "reconciled_chip_mix": 0.023
     },
     "chance_chips_limit_2028": {
-     "our_chips": 0.644,
-     "reconciled_chip_mix": 0.487,
-     "chips_at_capacity": 0.247
+     "our_chips": 0.645,
+     "reconciled_chip_mix": 0.488,
+     "chips_at_capacity": 0.248
     },
     "chance_idle_power_end_2028": {
-     "our_chips": 0.153,
-     "reconciled_chip_mix": 0.115
+     "our_chips": 0.154,
+     "reconciled_chip_mix": 0.116
     },
     "idle_chips_end_2027_gw": [
-     7.4,
-     16.8,
-     25.1
+     7.3,
+     16.7,
+     25.0
     ],
     "idle_chips_end_2028_gw": [
      0.0,
@@ -1919,27 +1919,27 @@
     "idle_power_end_2028_gw": [
      0.0,
      0.0,
-     3.7
+     3.8
     ]
    },
    {
     "id": "high",
     "power_gw": {
-     "2027": 23.77,
-     "2028": 36.57
+     "2027": 23.8,
+     "2028": 36.58
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.353,
-     "reconciled_chip_mix": 0.33
+     "our_chips": 0.355,
+     "reconciled_chip_mix": 0.332
     },
     "chance_chips_limit_2028": {
      "our_chips": 0.884,
      "reconciled_chip_mix": 0.767,
-     "chips_at_capacity": 0.564
+     "chips_at_capacity": 0.565
     },
     "chance_idle_power_end_2028": {
-     "our_chips": 0.536,
-     "reconciled_chip_mix": 0.449
+     "our_chips": 0.537,
+     "reconciled_chip_mix": 0.45
     },
     "idle_chips_end_2027_gw": [
      0.0,
@@ -1949,32 +1949,32 @@
     "idle_chips_end_2028_gw": [
      0.0,
      0.0,
-     17.2
+     17.1
     ],
     "idle_power_end_2028_gw": [
      0.0,
      1.4,
-     22.7
+     22.8
     ]
    },
    {
     "id": "mid_no_carry_in",
     "power_gw": {
-     "2027": 21.13,
-     "2028": 28.57
+     "2027": 21.16,
+     "2028": 28.61
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.13,
-     "reconciled_chip_mix": 0.12
+     "our_chips": 0.131,
+     "reconciled_chip_mix": 0.122
     },
     "chance_chips_limit_2028": {
-     "our_chips": 0.617,
-     "reconciled_chip_mix": 0.462,
-     "chips_at_capacity": 0.225
+     "our_chips": 0.619,
+     "reconciled_chip_mix": 0.463,
+     "chips_at_capacity": 0.226
     },
     "chance_idle_power_end_2028": {
-     "our_chips": 0.227,
-     "reconciled_chip_mix": 0.175
+     "our_chips": 0.229,
+     "reconciled_chip_mix": 0.177
     },
     "idle_chips_end_2027_gw": [
      2.3,
@@ -1984,37 +1984,37 @@
     "idle_chips_end_2028_gw": [
      0.0,
      10.4,
-     26.9
+     26.8
     ],
     "idle_power_end_2028_gw": [
      0.0,
      0.0,
-     8.0
+     8.1
     ]
    },
    {
     "id": "mid_grid_g3_kept",
     "power_gw": {
-     "2027": 23.88,
-     "2028": 33.95
+     "2027": 23.91,
+     "2028": 33.97
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.339,
-     "reconciled_chip_mix": 0.316
+     "our_chips": 0.341,
+     "reconciled_chip_mix": 0.318
     },
     "chance_chips_limit_2028": {
      "our_chips": 0.817,
-     "reconciled_chip_mix": 0.677,
+     "reconciled_chip_mix": 0.678,
      "chips_at_capacity": 0.446
     },
     "chance_idle_power_end_2028": {
-     "our_chips": 0.46,
-     "reconciled_chip_mix": 0.377
+     "our_chips": 0.461,
+     "reconciled_chip_mix": 0.378
     },
     "idle_chips_end_2027_gw": [
      0.0,
      8.8,
-     18.6
+     18.5
     ],
     "idle_chips_end_2028_gw": [
      0.0,
@@ -2024,36 +2024,36 @@
     "idle_power_end_2028_gw": [
      0.0,
      0.0,
-     19.0
+     19.1
     ]
    },
    {
     "id": "mid_slip_to_2029",
     "power_gw": {
-     "2027": 21.13,
-     "2028": 33.94
+     "2027": 21.16,
+     "2028": 33.96
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.161,
-     "reconciled_chip_mix": 0.15
+     "our_chips": 0.163,
+     "reconciled_chip_mix": 0.152
     },
     "chance_chips_limit_2028": {
-     "our_chips": 0.858,
-     "reconciled_chip_mix": 0.73,
+     "our_chips": 0.859,
+     "reconciled_chip_mix": 0.731,
      "chips_at_capacity": 0.513
     },
     "chance_idle_power_end_2028": {
-     "our_chips": 0.415,
-     "reconciled_chip_mix": 0.336
+     "our_chips": 0.416,
+     "reconciled_chip_mix": 0.337
     },
     "idle_chips_end_2027_gw": [
      1.5,
      12.0,
-     21.2
+     21.1
     ],
     "idle_chips_end_2028_gw": [
      0.0,
-     3.2,
+     3.1,
      20.9
     ],
     "idle_power_end_2028_gw": [
@@ -2065,12 +2065,12 @@
    {
     "id": "backtest",
     "power_gw": {
-     "2027": 19.65,
-     "2028": 33.12
+     "2027": 19.67,
+     "2028": 33.14
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.089,
-     "reconciled_chip_mix": 0.083
+     "our_chips": 0.09,
+     "reconciled_chip_mix": 0.084
     },
     "chance_chips_limit_2028": {
      "our_chips": 0.816,
@@ -2078,23 +2078,23 @@
      "chips_at_capacity": 0.444
     },
     "chance_idle_power_end_2028": {
-     "our_chips": 0.325,
-     "reconciled_chip_mix": 0.257
+     "our_chips": 0.326,
+     "reconciled_chip_mix": 0.258
     },
     "idle_chips_end_2027_gw": [
-     3.8,
-     13.9,
-     22.7
+     3.7,
+     13.8,
+     22.6
     ],
     "idle_chips_end_2028_gw": [
      0.0,
-     6.6,
+     6.5,
      23.7
     ],
     "idle_power_end_2028_gw": [
      0.0,
      0.0,
-     12.8
+     12.9
     ]
    }
   ]

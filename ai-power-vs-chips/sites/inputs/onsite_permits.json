@@ -56,27 +56,27 @@
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "Engine orders for more than one site.",
+   "why": "Engine orders for more than one site. Crusoe's release of 2026-06-03: about 750 MW from Bergen (438 MW firm and 310 MW under a letter of intent), delivered to more than one Crusoe site and phased through 2027. No site is named, thus no permit can be matched (check of 2026-12-18).",
    "cls_2028": "P5",
-   "why_2028": "Engine orders for more than one site."
+   "why_2028": "Engine orders for more than one site. The deliveries are phased through 2027 (Crusoe, 2026-06-03), thus the 2028 step is engines that arrive late in 2027. No site is named (check of 2026-12-18)."
   },
   {
    "row": "E-Finity / Bergen",
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "Engine orders for more than one site.",
+   "why": "One islanded plant of 400 MW (36 Bergen engines) at an East Coast data-center site that is not named. Bergen shipped the first engines in December 2025 and dated up to 400 MW to the first quarter of 2027 (reports of 2025). No report of 2026 and no permit record was found (check of 2026-12-18; was 'engine orders for more than one site').",
    "cls_2028": "P5",
-   "why_2028": "Engine orders for more than one site."
+   "why_2028": "One plant of 400 MW; Bergen dated the last engines to the first quarter of 2027 (reports of 2025). No report of 2026 and no permit record was found (check of 2026-12-18)."
   },
   {
    "row": "Liberty / PowerBridge",
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "No permit record was found.",
+   "why": "No permit record was found (check of 2026-12-18). Liberty and PowerBridge formed a joint venture in July 2026 for a 2 GW West Texas campus; the first phase has about 300 MW of generation, with first power expected in the fourth quarter of 2027 (Liberty's release). Bergen delivers the engines (more than 500 MW) from the second half of 2027. No tenant is named.",
    "cls_2028": "P5",
-   "why_2028": "No permit record was found."
+   "why_2028": "No permit record was found (check of 2026-12-18). The first phase (about 300 MW) is dated to the fourth quarter of 2027, and the engine deliveries start in the second half of 2027. No tenant is named."
   },
   {
    "row": "Meta El Paso",
@@ -105,9 +105,9 @@
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "Leases at more than one site.",
+   "why": "Leases at more than one site (SemiAnalysis: more than 2 GW of on-site power through leases in 2026). Crusoe's 900 MW Abilene campus for Microsoft (Crusoe, 2026-03-27) is the Crusoe Abilene expansion row, thus this row must not count it. If the leases of more than 2 GW include Abilene, the other leases are more than 1.1 GW, against 1.4 GW in this row for 2027 and 2028 [I]. No permit for another named lease was found (check of 2026-12-18).",
    "cls_2028": "P5",
-   "why_2028": "Leases at more than one site."
+   "why_2028": "Leases at more than one site. Crusoe's Abilene campus for Microsoft has its own row. No permit for another named lease was found (check of 2026-12-18)."
   },
   {
    "row": "Google Armstrong County",
@@ -181,18 +181,20 @@
    "part": "",
    "cls": "P5",
    "permits": [],
-   "why": "A maker's orders for more than one site.",
+   "why": "A maker's orders for more than one site. The four US data-center orders that Wartsila announced in 2026 date operation to 2028 or later: 412 MW for an Ohio project (early 2028), 429 MW for a utility plant (late 2028 to early 2029), 282 MW for an IPP's data center (deliveries in 2028, full operation in 2029) and Liberty Energy's order (deliveries in 2029 and 2030). No order with a 2027 date was found, thus the model's 0.8 GW in 2027 rests on earlier orders with no public dates [I] (check of 2026-12-18).",
    "cls_2028": "P5",
-   "why_2028": "A maker's orders for more than one site."
+   "why_2028": "A maker's orders for more than one site. Of the four US data-center orders that Wartsila announced in 2026, the Ohio project (412 MW, early 2028) and the utility plant (429 MW, late 2028 to early 2029) can add power in 2028; the other two run from 2029 (check of 2026-12-18)."
   },
   {
    "row": "Nexus Hubbard",
    "part": "",
-   "cls": "P5",
-   "permits": [],
-   "why": "No permit record was found.",
-   "cls_2028": "P5",
-   "why_2028": "No permit record was found."
+   "cls": "P4",
+   "permits": [
+    "nexus"
+   ],
+   "why": "TCEQ is reviewing the air permit for the gas plant: a public comment period ran from 2026-09-24 to 2026-10-23, and the permit was not among the approvals of November 2026 (Public Citizen). The first phase is 500 to 612 MW of engines. No tenant is named (check of 2026-12-18; was P5).",
+   "cls_2028": "P4",
+   "why_2028": "The air permit is pending (public comment period of 2026-09-24 to 2026-10-23; no final permit found at the check of 2026-12-18). No tenant is named (was P5)."
   },
   {
    "row": "Bloom sites outside Jupiter",
@@ -264,7 +266,7 @@
    ],
    "why": "A permit tracker shows Wyoming's air permit for Tallgrass's plant (P0040709) as final on 2026-07-02, and Google said that it will buy power from the plant. No first-power date is given. The model has no capacity from this plant in 2027 (was P5 until 2026-12-18).",
    "cls_2028": "P3",
-   "why_2028": "A permit tracker shows Wyoming's air permit P0040709 as final on 2026-07-02 (modified on 2026-08-31); other trackers still show a draft. Google said that it will buy power from the plant. No first-power date is given: phase 1 has two Mitsubishi M501JAC units (about 1,150 MW), allocated on 2026-05-15, and a frame needs 24 to 30 months from delivery to power. Thus the model's 0.21 GW in 2028 can move to 2029 [I] (was P5 until 2026-12-18)."
+   "why_2028": "A permit tracker shows Wyoming's air permit P0040709 as final on 2026-07-02 (modified on 2026-08-31); other trackers still show a draft. Google said that it will buy power from the plant. Tallgrass has not dated first power: phase 1 has two Mitsubishi M501JAC units (about 1,150 MW), allocated on 2026-05-15, and the installation of the first unit was to start as early as July 2026 (Tallgrass and Mitsubishi Power); one report expects the first phase to run in 2027. Thus the model's 0.21 GW in 2028 is plausible (was: can move to 2029 [I]). The row stays P3 until the owner gives a date (was P5 until 2026-12-18; check of 2026-12-18)."
   },
   {
    "row": "Others (Pacifico",
@@ -670,10 +672,12 @@
    "nameplate_mw": 1150,
    "equipment": "two Mitsubishi M501JAC units in combined cycle (phase 1) and 40 smaller turbines",
    "tenant": "Google (Google's Wyoming announcement)",
-   "first_power": "not dated",
+   "first_power": "not dated by the owner; installation of the first unit from as early as July 2026 (Tallgrass and Mitsubishi Power, 2026-05-15); one report expects the first phase to run in 2027",
    "cls": "P3",
    "label": "Fs",
    "sources": [
+    "https://www.businesswire.com/news/home/20260515439891/en/",
+    "https://cowboystatedaily.com/2026/06/11/partner-pulling-out-doesnt-slow-huge-2-7gw-cheyenne-project-jade-data-center/",
     "https://oilandgaswatch.org/alert/be90f260-887b-40d9-acb4-8fdcbeeaf12c",
     "https://measuredai.substack.com/p/google-wyoming-data-centers",
     "https://www.compute-atlas.com/facilities/tallgrass-cheyenne-power-hub-wy",
@@ -723,6 +727,28 @@
     "https://www.sec.gov/Archives/edgar/data/107263/000010726326000036/wmb-20260930.htm"
    ],
    "note": "From the site tracker (pull of 2026-12-15). Williams' 10-Q for the third quarter of 2026 lists 340 MW of gross capacity. The plant replaces a temporary grid supply; it adds no load in 2027."
+  },
+  {
+   "id": "nexus",
+   "project": "Nexus Data Centers, Hubbard campus (on-site gas plant, first phase)",
+   "place": "Hubbard, Hill County",
+   "state": "TX",
+   "agency": "TCEQ",
+   "permit": "application under review (number not found)",
+   "status": "pending",
+   "date": "2026-09-24",
+   "nameplate_mw": 612,
+   "equipment": "gas engines (a filing lists 30 Everllence 18V51/60G of 20.4 MW) and diesel generators",
+   "tenant": "not named",
+   "first_power": "not given",
+   "cls": "P4",
+   "label": "F2",
+   "sources": [
+    "https://www.citizen.org/wp-content/uploads/Summary_-Data-Center-Permits-Issued-by-TCEQ-After-9_21_2026.pdf",
+    "https://www.citizen.org/article/public-citizen-comments-to-the-texas-senate-water-agriculture-rural-affairs-committee-regarding-assessing-water-demands-of-energy-intensive-technologies/",
+    "https://baxtel.com/data-center/nexus-hubbard-texas"
+   ],
+   "note": "Public Citizen lists the permit as the largest of three that TCEQ advanced after the stop of 2026-09-21, with a public comment period from 2026-09-24 to 2026-10-23; it was not among the approvals of November 2026. The first phase is 500 to 612 MW; the plan for the full campus is 7.2 GW of on-site gas generation. The buildings are under construction (Baxtel). Check of 2026-12-18 (WORKPLAN row 33 (b))."
   }
  ],
  "trackers": [
@@ -809,6 +835,7 @@
   "Some sites ran turbines before a permit was issued (xAI: up to 27 units). A permit class shows the paper record, not a hard limit.",
   "New Albany, Ohio (site tracker, pull of 2026-12-15). Williams' Socrates South (200 MW) was placed in service in late July 2026 (Williams' 10-Q). Socrates North (200 MW) ran in part on 2026-12-01; the tracker dates full operation to February 2027. EdgeConneX PowerConneX 1 (120 MW, Ohio case 25-0090-EL-BLN) started its first engines in September 2026 and is due to have all engines by February 2027. AEP Ohio supplies up to 250 MW from the Green Chapel substation from March 2026 to December 2028 (Ohio case 25-1096-EL-AEC). These three plants are in the 2026 base. The two entries of the permit list are the plants with later dates.",
   "Fuel cells (check of 2026-12-18). A fuel-cell plant needs only a minor permit in most states, and some states exempt it: Ohio issued a minor-source permit for AEP's fuel cells for AWS in October 2025, Bloom says that New Jersey exempts its units, and the Bay Area air district exempts most units and reviews health risk from about 20 MW. Larger plants do get permits: New Mexico's draft permit for Project Jupiter (2026-07-29) and a draft county permit for a 1.2 GW fuel-cell plant at a planned data center in Casa Grande, Arizona. Thus a permit record is a weak test for a fuel-cell row. The test that we use is a customer contract with a date (class P2), as for AEP's Wyoming plant for Google.",
-  "SpaceX applied to TCEQ on 2026-11-13 for up to 4.3 GW of Bloom fuel cells at Starbase, Texas; with the site's gas turbines, the site passes the 250-ton major-source threshold (reports of the application). The project list has no row for it. The next refresh of the list should test it for 2028 (class P4 while the application is pending)."
+  "SpaceX applied to TCEQ on 2026-11-13 for up to 4.3 GW of Bloom fuel cells at Starbase, Texas; with the site's gas turbines, the site passes the 250-ton major-source threshold (reports of the application). The project list has no row for it. The next refresh of the list should test it for 2028 (class P4 while the application is pending). Public Citizen lists SpaceX's Boca Chica plant among the gas-plant approvals of November 2026; whether that approval covers the fuel cells was not found (check of 2026-12-18).",
+  "Row checks of 2026-12-18 (WORKPLAN row 33 (b), (d)), sources of the rows with no permit record. Wartsila: releases of 2026-01-29 (https://www.wartsila.com/usa/media/news/29-01-2026-wartsila-chosen-for-a-major-u-s-power-plant-project-addressing-critical-energy-demand-driven-by-data-center-development-3711601), 2026-04-16 (https://www.wartsila.com/gbr/media/news/16-04-2026-wartsila-s-34sg-engine-makes-its-data-center-debut-with-new-412-mw-u-s-project-3740972), 2026-06-29 (https://www.wartsila.com/gbr/media/news/29-06-2026-wartsila-secures-new-order-to-power-next-wave-of-ai-driven-data-center-growth-in-the-u-s--3767555) and 2026-10-05 (https://www.wartsila.com/jpn/en/media/news/05-10-2026-wartsila-to-supply-282-mw-onsite-power-solution-for-a-u-s-data-center-as-ai-growth-intensifies-demand-for-reliable-power-3797450). Liberty and PowerBridge: https://www.businesswire.com/news/home/20260722652604/en/. Crusoe and Bergen: https://www.crusoe.ai/resources/newsroom/bergen-engines-signs-approx-750mw-u-s-power-agreement-with-crusoe-for-ai-data-centers. E-Finity and Bergen (2025): https://www.piller.com/bergen-engines-secures-400mw-contract-for-us-ai-data-center-power-plant/ and https://www.modernpowersystems.com/news/bergen-ships-first-engines-for-400-mw-us-ai-project/. Crusoe's Abilene campus for Microsoft: https://crusoe.ai/resources/newsroom/crusoe-announces-new-900-mw-ai-factory-campus-in-abilene-texas-to-support-microsoft-ai-infrastructure. Still none found: a Wyoming air permit for AEP's fuel cells; a permit for xAI's Doosan units."
  ]
 }

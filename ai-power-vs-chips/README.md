@@ -3889,6 +3889,143 @@ model and `recon/build_recon.py`; then `sites/site_ledger.py` and the summary
 report. Next: NERC's 2026 assessment (December 2026 to January 2027,
 estimated; WORKPLAN row 49 (a)).
 
+### On-site rows with no permit or date, 2027 and 2028 (WORKPLAN row 33 (b) and (d); 2026-12-18)
+
+Result: one class moves. The Texas air regulator (TCEQ) is reviewing an air
+permit for the gas plant of Nexus Hubbard, so that row moves from P5 (no
+permit record) to P4 (permit pending) in 2027 and 2028, thus from grade 4 to
+grade 3. The other rows that row 33 (b) names stay P5: each has dated orders
+or a dated plan, but no tenant and no permit that we could find. The gap
+model, its cases, the weights and the call do not change. On-time 2027 power
+at the mid rates rises by 0.03 GW, to 21.16 GW (shown as 21.2 GW; was 21.13
+GW, shown as 21.1 GW).
+
+Grades [E] (`sites/out/site_ledger.json`, `evidence_2027` and `evidence_2028`):
+
+| Year | Grade 3, GW (share) | Grade 4, GW (share) | Grades 1 and 2, GW (share) |
+|---|---|---|---|
+| 2027 | 8.42 (29.2%; was 8.22, 28.5%) | 3.94 (13.7%; was 4.14, 14.4%) | 16.44 (57%; no change) |
+| 2028 | 9.56 (24.0%; was 9.30, 23.4%) | 8.10 (20.3%; was 8.35, 21.0%) | 22.14 (56%; no change) |
+
+- On-site list, 2027: P4 2,706 MW, 21.1% of the nameplate (was 2,406 MW,
+  18.7%); P5 5,354 MW, 41.7% (was 5,654 MW, 44.0%). 2028: P4 3,407 MW (was
+  3,007 MW); P5 10,520 MW, 46.8% (was 10,920 MW, 48.6%).
+- Pending permits (permit records of class P4): 6.04 GW of nameplate (was
+  5.42 GW).
+- Texas, 2028 on-site: grade 3 1.29 GW and grade 4 0.26 GW (was 1.04 and
+  0.52 GW). The Texas-freeze cases do not change.
+
+Search results by row (one search batch; [F] for a company release, [F,
+secondary] for the rest; each row's text and sources are in
+`sites/inputs/onsite_permits.json`):
+
+- Nexus Hubbard, Hill County, TX (0.3 GW of 2027 nameplate, 0.4 GW of 2028;
+  P5 to P4) [F, secondary]: a public comment period on the air permit ran from
+  2026-09-24 to 2026-10-23, and the permit is not on Public Citizen's list of
+  the data-center permits that TCEQ issued after its halt (November 2026).
+  Baxtel shows the permit as pending. A filing lists 30 Everllence 18V51/60G
+  engines of 20.4 MW (612 MW) and diesel generators. The first phase is
+  500-612 MW; no tenant is named. New permit record `nexus` (612 MW, status
+  pending). The full plan (7.2 GW) is a note, not in the model.
+- Wartsila US (0.8 / 0.9 GW; stays P5) [F]: the four US orders of 2026 that
+  serve data centers date operation to 2028 or later: 412 MW in Ohio (early
+  2028), a 429 MW utility plant (late 2028 to early 2029), 282 MW for an
+  independent producer (deliveries 2028, full operation 2029) and Liberty
+  Energy's order (deliveries 2029-2030). No order with a 2027 date was found,
+  thus the 0.8 GW in 2027 rests on earlier orders with no public date [I].
+- Liberty / PowerBridge (0.15 / 0.4 GW; stays P5) [F]: a joint venture of
+  July 2026 for a 2 GW West Texas campus; the first phase of about 300 MW
+  expects first power in the fourth quarter of 2027; Bergen delivers more than
+  500 MW from the second half of 2027. No tenant, no permit.
+- Crusoe / Bergen (0.35 / 0.2 GW; stays P5) [F]: about 750 MW (438 MW firm,
+  310 MW letter of intent) for more than one site, phased through 2027; no
+  site is named.
+- E-Finity / Bergen (0.3 / 0.1 GW; stays P5) [F, secondary]: one islanded
+  400 MW plant (36 engines) at an East Coast site with no name; first engines
+  shipped in December 2025; up to 400 MW in the first quarter of 2027 (reports
+  of 2025); no report in 2026 and no permit. The row text said "engine orders
+  for more than one site"; it is corrected.
+- Microsoft other BTM (0.4 / 1.0 GW; stays P5) [F]: Crusoe's 900 MW Abilene
+  campus for Microsoft (2026-03-27) is the Crusoe Abilene expansion row, so
+  this row must not count it. If SemiAnalysis's "more than 2 GW through
+  leases" includes Abilene, the other leases are more than 1.1 GW, against
+  1.4 GW in this row for 2027 and 2028 [I].
+- Google Wyoming, J-class (0 / 0.21 GW; stays P3) [F, secondary]: Tallgrass
+  has not dated first power. Installation of the first M501JAC was to start as
+  early as July 2026 (Tallgrass and Mitsubishi Power), and one report expects
+  the first phase to run in 2027. The 0.21 GW in 2028 is plausible; the note
+  of row 33 (a) that it can move to 2029 is withdrawn [I].
+- Row 33 (d) and other checks: still no Wyoming air permit for AEP's fuel
+  cells and no permit for xAI's Doosan units. Project Jupiter: no decision
+  found after the hearing of 2026-12-07 (stays P4). Crusoe Abilene: permit
+  182126 is still a draft, and a separate application (182267, Abilene Data
+  Center Campus Master Association) exists; the row already holds this.
+  Anthropic: a 710 MW plant has a pending air permit and the sites are not
+  public (stays P4). Public Citizen lists SpaceX's Boca Chica plant among the
+  November 2026 approvals; whether that covers the fuel cells was not found.
+
+On-time base rates [E] (`sites/out/arrival_base_rates.json`; the back-test in
+`sites/out/ontime_backtest.json`; the rates themselves do not change, only the
+grade mix):
+
+| Case | 2027 power, GW | 2028 power, GW |
+|---|---|---|
+| mid | 21.16 (was 21.13) | 33.96 (was 33.94) |
+| low | 17.66 (was 17.64) | 28.49 (was 28.47) |
+| high | 23.80 (was 23.77) | 36.58 (was 36.57) |
+| back-test | 19.67 (was 19.65) | 33.14 (was 33.12) |
+
+- Chance that chips are the limit at base rates, 2027: 0.152 (was 0.150),
+  back-test 0.084 (was 0.083); 2028 does not change (0.696; back-test 0.676).
+- Idle chips at the end of the year (median, mid rates): 12.0 GW in 2027 (no
+  change) and 4.1 GW in 2028 (was 4.2 GW); back-test 13.8 and 6.5 GW (was 13.9
+  and 6.6 GW).
+- Credit (`supply/credit/out/credit_balance.json`, `views.base_rates`): the
+  mean idle-chip cost is $61.37B in 2027 and $76.65B in 2028 at the mid rates
+  (was $61.45B and $76.85B), and $67.59B and $87.95B at the back-test rates
+  (was $67.76B and $88.26B). P10-P90 of idle chips at the end of 2027:
+  1.8-21.7 GW (was 1.8-21.8). The IG four's P50 cost in 2027 is $25.74B (was
+  $25.76B). The labs' SPVs at the back-test rates: 12.9% of 2027 capex (was
+  13.0%). In `supply/credit/out/debt_by_site.json` only the idle-chip cost
+  moves; the late named debt does not change ($9.4B and $13.0B at the mid
+  rates). The rent and audit outputs do not change.
+
+Two flags for row 33 (c) and the turbine review of row 26 [I]: (1) the 0.8 GW
+of Wartsila nameplate in 2027 has no order with a 2027 date; (2) the
+Microsoft other row may double count up to 0.3 GW with the Crusoe Abilene
+row. Bear case: if both are right and all of it falls in 2027, the 2027
+on-site line is too high by up to 1.1 GW of nameplate, about 0.7 GW of power
+(at the ledger's ratio of load to list nameplate, 0.66), so 2027 power is
+about 28.1 GW, still above the break-even of 25.1 GW. That is a smaller cut
+than the NERC bear case of row 49 (1.0 GW). The inputs stay until the model
+run of row 26, because the project list sits in
+`supply/turbines/inputs/turbines_inputs.json`.
+
+Doc: main tab (the decision lines, the call table, the credit bullets and the
+conviction text, with "(was ...)"; the thirty-third change-log entry; rev
+973), reconciliation tab (rev 93), supply tab (the credit view at base rates,
+its table and the back-test section; rev 675), rent tab (rev 42), database
+tab (the `sites_evidence_2027` row; rev 111). `docgen/check_call_table.py`
+gives "bad 0". Summary report: the base-rate numbers and the on-site permit
+share ("21% waits for a permit"; was 19%).
+
+Files: `sites/inputs/onsite_permits.json` (hand-kept: seven row texts, the new
+permit record `nexus`, the Wyoming record `cheyenne`, two notes),
+`sites/out/site_ledger.json` and `.tsv`, `sites/out/arrival_base_rates.json`,
+`sites/out/ontime_backtest.json`, `report/site_ledger_2027.html`,
+`supply/credit/out/credit_balance.json`, `supply/credit/out/debt_by_site.json`,
+`catalog/registry.json` (22 on-site plants), `catalog/out/`, `report/`. No
+code changes.
+
+How to run: `sites/site_ledger.py`, `sites/ontime_backtest.py`,
+`sites/arrival_rates.py` (about 50 seconds), the ledger again,
+`supply/credit/build_credit.py` (about 66 seconds),
+`supply/credit/debt_by_site.py`, the catalog, rent, the catalog again, the
+audit, `docgen/gen_db_tab.py` and the summary report. No gap-model run: the
+on-site model inputs do not change. Next: row 33 (c) with row 26 (from
+2027-01-14); row 33 (e), the TCEQ decision on Nexus Hubbard, with the Abilene
+and Jupiter check of row 29 (from 2026-12-22).
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -4650,7 +4787,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/nerc_check.py` | WORKPLAN row 49 (WP27, 2026-12-18): dated check of the 2027-2028 grid numbers by region against NERC's forecasts of peak demand (all loads) by assessment area: NERC's growth in each calendar year as capacity (peak use 0.75; 0.65-0.85 for the range), the share of it that each region's median and P90 need, a PJM calibration (the data-center forecast behind NERC's numbers and the utilities' filings of 2026-09-29), the data-center part in SERC and WECC, the summer and winter updates, and a bear case (data centers are only half of NERC's growth in the regions with no dated document) run on the gap model's draws in the 20 worlds of the reconciliation (about 59 seconds; its base must give the stored chances). Changes no model output; writes `sites/out/nerc_check.json`. Order: the gap model, `recon/build_recon.py`, this script, the ledger, the summary report |
 | `sites/inputs/nerc_area_forecasts.json` | Hand-kept (edit the text, do not re-dump; 2026-12-18): NERC's total internal demand by assessment area and year from the 2025 Long-Term Reliability Assessment (15 areas, 2026-2035), the 2026 summer and 2026/27 winter forecasts, 9 area texts on data-center and large loads, the map of 7 regions to areas, the data-center shares [E] for SERC and WECC, the bear-case share and its basis, and 4 sources |
 | `sites/out/nerc_check.json` | Output of `sites/nerc_check.py`: by region and year, NERC's growth (MW and as capacity, with the range), the share needed at the median and P90, the totals (all seven regions; the regions with no dated document), the PJM calibration, the data-center part, the freshness of the forecasts and the bear-case runs (`base`, `nerc_dc_half`) with the stored chances |
-| `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application) |
+| `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 22 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application) |
 | `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region; Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC, and ERCOT's verified Batch Zero base load for the 2028 study year as the 2028 date for ERCOT), checks against independent trackers, and state rules |
 | `sites/inputs/extra_sites.json` | Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted |
 | `sites/epoch_explore.py` | Quick look at the Epoch files |
