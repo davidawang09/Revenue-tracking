@@ -2569,6 +2569,63 @@ Files: `sites/inputs/onsite_permits.json`, `sites/inputs/utility_evidence.json`,
 `gov/out/gov_ledger.json`, `report/site_ledger_2027.html`, the summary report
 and `catalog/`.
 
+### Evidence grades for 2028 power (extension of WORKPLAN row 29; 2026-12-18)
+
+Result: documents with a 2028 date support 13.7 GW, 34% of the 39.8 GW that
+the model switches on in 2028 (57% for 2027). The grades are: 1, site and
+date, 6.6 GW (17%); 2, firm contract and date, 7.0 GW (18%); 3, document with
+no 2028 date, 17.4 GW (44%); 4, no document, 8.7 GW (22%). The grid line has
+fair support (47% of its 25.2 GW is in grades 1 and 2). The on-site line has
+little (12% of its 14.5 GW). The gap model and the call do not change.
+
+- Method. The grades are those of 2027, with a 2028 date. Two rules are new:
+  a document with no year counts for 2028 only for the part that is left
+  after the model's 2027 number in the same region, and load above the low
+  end of such a document goes to grade 4. The PJM filings stop at 2028, so
+  the conversion to calendar 2028 takes the 2029 increase as equal to the
+  2028 increase [E].
+- Grid [F, secondary]: PJM utilities filed a rise of 8,157 MW in summer peak
+  from 2027 to 2028: 10.9 GW of capacity at the model's peak use of 0.75,
+  against the model's 7.5 GW. The part with no named site (5.65 GW) is grade
+  2. MISO's named sites with a 2028 step (4.9 GW) cover the model's 4.0 GW
+  (grade 1). ERCOT (Batch Zero, 8.8-9.7 GW, less the model's 3.8 GW for
+  2027), SERC (15.6 GW less 2.8 GW), WECC (4.9 GW less 2.2 GW) and SPP
+  (2.6 GW less 1.4 GW) are grade 3. What is left in SPP (1.2 GW) is 0.4 GW
+  short of the model's need, and NY/NE (0.3 GW) has no document. Both go to
+  grade 4, with the 0.5 GW difference between the grid median and the sum of
+  the regional medians.
+- On-site [F, secondary]: each row of the project list has a 2028 class
+  (`cls_2028`). P1: 0.65 GW of nameplate (Frontier, Meta El Paso). P2:
+  2.1 GW (Meta and Williams 0.6 GW; Chevron and Microsoft at Kilby 1.5 GW).
+  P3: 5.2 GW. P4: 3.0 GW. P5: 11.5 GW (51%). P6: none. Two rows change class.
+  Kilby is P6 for 2027 and P2 for 2028: Chevron's Energy Forge One signed a
+  20-year power purchase agreement with Microsoft on 2026-06-22 for a 2.67 GW
+  off-grid plant near Pecos, with first power targeted for 2028; the
+  investment decision is due by the end of 2026, construction has not
+  started and no Texas permit was found. xAI Mississippi is P1 for 2027 and
+  P5 for 2028: no permit was found for the 2028 additions.
+- What the call needs [I]: chips are the limit in 2028 only above about
+  26.8 GW of power switched on (the base case with 2028 changed alone) or
+  27.9 GW (the whole power path scaled; `recon/out/recon.json`,
+  `breakeven_power`). That needs 13.1-14.3 GW of the 26.1 GW in grades 3 and
+  4 (50-54%). A slip of more than 11.9-13.0 GW (46-50%) makes power the
+  limit. If money is ample, the bar is 36.1 GW, and a slip of more than
+  3.7 GW (14%) makes power the limit. The outside median for 2028 is
+  23.3 GW, below the bar.
+- Weights [I]: no change. The reconciled weights give 35% to the worlds in
+  which power is slow, and the chance that chips are the limit in 2028 is
+  57% (90% in the inside view). A further cut would count the same weak
+  point twice. Trigger: grade 2028 again after PJM's 2027 load forecast
+  (January 2027) and at the end of June 2027. If documents with a 2028 date
+  then support less than half of the 2028 number, cut the power-arrives
+  worlds by 5 points.
+
+Files: `sites/inputs/onsite_permits.json` (`classes_2028`, `cls_2028`,
+`why_2028`), `sites/inputs/utility_evidence.json` (`kind_2028`,
+`note_2028`), `sites/site_ledger.py`, `sites/out/site_ledger.json`
+(`evidence_2028`, `breakeven_2028`), `report/site_ledger_2027.html`
+(section 7), the summary report and `catalog/`.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -3308,7 +3365,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
-| `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 power switched on (grades, utility documents, permits) and the named-site ledger |
+| `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 and 2028 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
 | `model/gap_model_v3.py` | Version 3 (2026-12-09): v2 base, plus the ERCOT-pause and government-pace cases and a weighted view |
@@ -3320,9 +3377,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/epoch_sites.py` | Builds a per-site table of US AI campuses |
 | `sites/site_rollup.py` | Rolls the sites up by grid region and buyer group (New Carlisle in PJM from 2026-12-18; it was in MISO) |
 | `sites/site_detail.py` | Named-chip coverage per site and "MW with no named chips" |
-| `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 it grades the model's number by evidence (named sites, utility documents, air permits). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
-| `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 20 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules |
-| `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy; checked again 2026-12-18), checks against independent trackers, and state rules |
+| `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
+| `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 20 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, and the Texas permit rules |
+| `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy; checked again 2026-12-18; a kind and a note for 2028 in each region), checks against independent trackers, and state rules |
 | `sites/inputs/extra_sites.json` | Hand-kept: named sites with dated capacity from sources other than Epoch, and sites that were found and not counted |
 | `sites/epoch_explore.py` | Quick look at the Epoch files |
 | `sites/out/` | Derived site tables (Epoch data as of 2026-12) |

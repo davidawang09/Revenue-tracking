@@ -44,11 +44,11 @@
     },
     {
      "path": "sites/inputs/onsite_permits.json",
-     "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 20 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules"
+     "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 20 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, and the Texas permit rules"
     },
     {
      "path": "sites/inputs/utility_evidence.json",
-     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy; checked again 2026-12-18), checks against independent trackers, and state rules"
+     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy; checked again 2026-12-18; a kind and a note for 2028 in each region), checks against independent trackers, and state rules"
     },
     {
      "path": "sites/out/epoch_us_sites.tsv",
@@ -76,7 +76,7 @@
     },
     {
      "path": "sites/site_ledger.py",
-     "what": "Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 it grades the model's number by evidence (named sites, utility documents, air permits). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html`"
+     "what": "Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits). Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html`"
     },
     {
      "path": "sites/site_rollup.py",
@@ -84,11 +84,11 @@
     }
    ],
    "n_files": 14,
-   "bytes": 189276,
+   "bytes": 227403,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
-   "last_commit": "2026-12-15",
+   "last_commit": "2026-12-18",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -98,10 +98,10 @@
   {
    "id": "sites_evidence_2027",
    "ws": "sites",
-   "title": "Evidence for the 2027 power number: air permits, utility documents, other named sites",
+   "title": "Evidence for the 2027 and 2028 power numbers: air permits, utility documents, other named sites",
    "side": "power",
    "link": "sites, grid, on-site power",
-   "record": "air permit or siting approval (20 on-site plants) + permit class (25 rows of the WS7 project list) + utility or grid-operator document (9 PJM filings, ERCOT, 4 other regions) + named site from another source",
+   "record": "air permit or siting approval (20 on-site plants) + permit class for 2027 and for 2028 (25 rows of the WS7 project list) + utility or grid-operator document (9 PJM filings, ERCOT, 4 other regions; a kind for 2028 in each region) + named site from another source",
    "count": [
     "sites/inputs/onsite_permits.json::permits",
     "sites/inputs/onsite_permits.json::rows",
@@ -111,13 +111,13 @@
    "paths": [
     "sites/inputs/"
    ],
-   "source": "State permit notices and reports of them (Texas, Mississippi, New Mexico, West Virginia, Pennsylvania, Utah), PJM Load Analysis Subcommittee filings of 2026-09-29, ERCOT reports of 2026-12-10, utility results and plans (Evergy Q3 2026 call, NV Energy 2026 IRP, Georgia Power Q3 2026), company statements; permit and utility re-check of 2026-12-18",
+   "source": "State permit notices and reports of them (Texas, Mississippi, New Mexico, West Virginia, Pennsylvania, Utah), PJM Load Analysis Subcommittee filings of 2026-09-29, ERCOT reports of 2026-12-10, utility results and plans (Evergy Q3 2026 call, NV Energy 2026 IRP, Georgia Power Q3 2026), company statements, the Chevron and Microsoft power agreement for Kilby (2026-06-22) through press; permit and utility re-check and the 2028 classes of 2026-12-18",
    "source_type": "regulator documents, utility filings, grid-operator reports, press",
    "host": "www.pjm.com; www.ercot.com; search snippets",
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F / F2 / Fs / E",
-   "feeds": "named-site ledger (sites/site_ledger.py): evidence grades of the model's 2027 power switched on",
+   "feeds": "named-site ledger (sites/site_ledger.py): evidence grades of the model's 2027 and 2028 power switched on",
    "files": [
     {
      "path": "sites/inputs/extra_sites.json",
@@ -125,22 +125,22 @@
     },
     {
      "path": "sites/inputs/onsite_permits.json",
-     "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 20 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list, trackers of on-site power, and the Texas permit rules"
+     "what": "Hand-kept (checked again 2026-12-18): air permits and siting approvals for 20 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, and the Texas permit rules"
     },
     {
      "path": "sites/inputs/utility_evidence.json",
-     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy; checked again 2026-12-18), checks against independent trackers, and state rules"
+     "what": "Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy; checked again 2026-12-18; a kind and a note for 2028 in each region), checks against independent trackers, and state rules"
     }
    ],
    "n_files": 3,
-   "bytes": 44389,
+   "bytes": 49553,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 20,
     "sites/inputs/onsite_permits.json::rows": 25,
     "sites/inputs/utility_evidence.json::cross_checks": 3,
     "sites/inputs/extra_sites.json::sites": 2
    },
-   "last_commit": "2026-12-15",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -368,7 +368,7 @@
     "gov/inputs/manual_facts.json::ERCOT": 11,
     "gov/out/gov_ledger.json::regions": 7
    },
-   "last_commit": "2026-12-15",
+   "last_commit": "2026-12-18",
    "access_check": {
     "http_code": "206",
     "checked_utc": "2026-12-13T17:20Z",
