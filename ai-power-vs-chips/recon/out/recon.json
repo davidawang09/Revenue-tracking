@@ -1,18 +1,18 @@
 {
  "basis": {
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-18",
   "inputs": "recon/inputs/outside_reports.json",
   "gap_results": "model/results/gap_results_v4.json",
   "chip_inputs": "model/results/chip_inputs_v4.json",
   "money": "supply/money/out/money_balance.json",
   "our_basis": "New US facility GW for each calendar year at design peak (IT plus cooling and losses). Chips at 1.9 x chip TDP. IT x 1.2 = facility.",
-  "n_sources": 41,
-  "n_figures": 54,
-  "n_evidence_items": 28,
-  "n_tests": 20,
+  "n_sources": 51,
+  "n_figures": 62,
+  "n_evidence_items": 35,
+  "n_tests": 21,
   "sources_by_access": {
    "[F]": 12,
-   "[F, secondary]": 29
+   "[F, secondary]": 39
   }
  },
  "tests": [
@@ -45,7 +45,8 @@
      "ratio_to_ours": 1.137,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "lbnl_2026",
@@ -65,7 +66,8 @@
      "ratio_to_ours": 0.904,
      "position": "inside our range",
      "note": "Built from server shipments, not from meters.",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "eia861m_2026",
@@ -85,7 +87,8 @@
      "ratio_to_ours": 0.811,
      "position": "inside our range",
      "note": "All commercial customers. Sales exclude on-site generation. Meters lag switch-on.",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "steo_2026",
@@ -105,7 +108,8 @@
      "ratio_to_ours": 0.779,
      "position": "inside our range",
      "note": "All commercial customers. Sales exclude on-site generation.",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "sightline_2026",
@@ -125,7 +129,8 @@
      "ratio_to_ours": 0.456,
      "position": "below our range",
      "note": "A subset of all additions, so it is a floor.",
-     "in_outside_range": false
+     "in_outside_range": false,
+     "kind": "floor"
     }
    ],
    "n_outside": 4,
@@ -172,7 +177,8 @@
      "ratio_to_ours": 1.492,
      "position": "above our range",
      "note": "A forecast made a year ago, not an actual.",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "bnef_record",
@@ -192,7 +198,8 @@
      "ratio_to_ours": 0.651,
      "position": "below our range",
      "note": "History, not a forecast. Our earlier source (Utility Dive) said about 10 GW.",
-     "in_outside_range": false
+     "in_outside_range": false,
+     "kind": "history"
     }
    ],
    "n_outside": 1,
@@ -239,7 +246,8 @@
      "ratio_to_ours": 0.741,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "gerstner_2027",
@@ -259,7 +267,8 @@
      "ratio_to_ours": 0.868,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "sa_2027",
@@ -279,7 +288,8 @@
      "ratio_to_ours": 1.458,
      "position": "above our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "sightline_2027",
@@ -299,7 +309,8 @@
      "ratio_to_ours": 0.608,
      "position": "inside our range",
      "note": "A subset of all additions.",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "floor"
     },
     {
      "id": "aix_2027",
@@ -319,23 +330,32 @@
      "ratio_to_ours": 0.577,
      "position": "below our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
-   "n_outside": 5,
-   "n_sources": 4,
+   "n_outside": 4,
+   "n_sources": 3,
    "verdict": "We are higher than the middle of the outside views (21-25 GW). The low end of our defended range (24.3-28.8 GW) meets it.",
    "who_is_more_likely_right": "Goldman Sachs, Gerstner and Morgan Stanley sit at 19-25 GW. SemiAnalysis sits at 41-43 GW. Our site ledger backs 16.6 GW with hard evidence and 24.3 GW with all graded evidence. Use the range, not the point.",
    "conviction_before": "Medium",
    "conviction_after": "Medium",
    "outside_range": [
-    10.0,
+    15.1,
     43.2
    ],
-   "outside_median": 21.3,
-   "ours_vs_outside_median": 0.352,
-   "rule_check": "inside the outside range, 35% above the outside median",
-   "outside_median_inside_our_range": false
+   "outside_median": 23.2,
+   "ours_vs_outside_median": 0.244,
+   "rule_check": "inside the outside range, 24% above the outside median",
+   "outside_median_inside_our_range": true,
+   "floor": {
+    "id": "sightline_2027",
+    "on_our_basis": [
+     10.0,
+     25.0
+    ],
+    "ours_below_floor": false
+   }
   },
   {
    "id": "power_2028",
@@ -366,7 +386,8 @@
      "ratio_to_ours": 0.586,
      "position": "below our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "sa_2028",
@@ -386,7 +407,8 @@
      "ratio_to_ours": 1.875,
      "position": "above our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "aix_2028",
@@ -406,7 +428,8 @@
      "ratio_to_ours": 0.417,
      "position": "below our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 3,
@@ -453,7 +476,8 @@
      "ratio_to_ours": 0.872,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "gs_2026_2028",
@@ -473,7 +497,8 @@
      "ratio_to_ours": 0.733,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 2,
@@ -520,7 +545,8 @@
      "ratio_to_ours": 1.45,
      "position": "above our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 1,
@@ -567,7 +593,8 @@
      "ratio_to_ours": 0.654,
      "position": "below our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "bnef_5y",
@@ -587,7 +614,8 @@
      "ratio_to_ours": 0.451,
      "position": "below our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "lbnl_5y",
@@ -607,7 +635,8 @@
      "ratio_to_ours": 0.545,
      "position": "below our range",
      "note": "A demand figure from chip shipments. LBNL does not model power or supply-chain limits.",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "mck_5y",
@@ -627,7 +656,8 @@
      "ratio_to_ours": 0.584,
      "position": "below our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "aix_5y",
@@ -647,7 +677,8 @@
      "ratio_to_ours": 0.469,
      "position": "below our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "sa_5y",
@@ -667,7 +698,8 @@
      "ratio_to_ours": 1.593,
      "position": "above our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "rand_5y",
@@ -687,7 +719,29 @@
      "ratio_to_ours": 0.444,
      "position": "below our range",
      "note": "A supply-side limit, not a forecast of data-center capacity.",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "ceiling"
+    },
+    {
+     "id": "enverus_dc_5y",
+     "source": "enverus_2026",
+     "publisher": "Enverus Intelligence Research",
+     "date": "2026",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "Enverus Intelligence Research: new Lower 48 data-center capacity, five years to 2030",
+     "as_published": "About 62 GW (behind the meter about 36% of it)",
+     "factor_note": "Unit not stated: as facility power (x1.0) or as IT (x1.2).",
+     "on_our_basis": [
+      62.0,
+      74.4
+     ],
+     "mid": 68.2,
+     "ratio_to_ours": 0.394,
+     "position": "below our range",
+     "note": "",
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 7,
@@ -697,13 +751,21 @@
    "conviction_before": "Medium to low",
    "conviction_after": "Low",
    "outside_range": [
-    71.0,
+    62.0,
     276.0
    ],
    "outside_median": 94.5,
    "ours_vs_outside_median": 0.834,
-   "rule_check": "inside the outside range, 83% above the outside median",
-   "outside_median_inside_our_range": false
+   "rule_check": "inside the outside range, 83% above the outside median; above the ceiling",
+   "outside_median_inside_our_range": false,
+   "ceiling": {
+    "id": "rand_5y",
+    "on_our_basis": [
+     77.0,
+     77.0
+    ],
+    "ours_above_ceiling": true
+   }
   },
   {
    "id": "grid_5y",
@@ -734,7 +796,8 @@
      "ratio_to_ours": 0.951,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "gridstrat_5y",
@@ -754,7 +817,8 @@
      "ratio_to_ours": 0.783,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "gs_util_grid",
@@ -774,7 +838,8 @@
      "ratio_to_ours": 0.782,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 3,
@@ -821,7 +886,8 @@
      "ratio_to_ours": 0.895,
      "position": "inside our range",
      "note": "Gas only. Fuel cells and batteries are extra.",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 1,
@@ -868,7 +934,8 @@
      "ratio_to_ours": 0.169,
      "position": "below our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "cleanview_uc",
@@ -888,7 +955,8 @@
      "ratio_to_ours": 0.238,
      "position": "below our range",
      "note": "A floor: already operating or being built in October 2026.",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "floor"
     },
     {
      "id": "sa_reserved",
@@ -908,7 +976,8 @@
      "ratio_to_ours": 0.908,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "ceiling"
     },
     {
      "id": "cleanview_plan",
@@ -928,23 +997,222 @@
      "ratio_to_ours": 1.392,
      "position": "above our range",
      "note": "",
-     "in_outside_range": false
+     "in_outside_range": false,
+     "kind": "plan"
+    },
+    {
+     "id": "enverus_btm_5y",
+     "source": "enverus_2026",
+     "publisher": "Enverus Intelligence Research",
+     "date": "2026",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "Enverus Intelligence Research: new behind-the-meter generation for US data centers, 2026-2030",
+     "as_published": "31.6 GW of new behind-the-meter generation; 25.5 GW of demand served, of which data centers 22.5 GW (88%), about 36% of US data-center additions",
+     "factor_note": "Low: 88% (the data-center share of the demand) of the 31.6 GW of new generation. High: 22.5 GW of data-center demand x our nameplate-to-load ratio of 1.43 (82.6 / 57.9).",
+     "on_our_basis": [
+      27.8,
+      32.1
+     ],
+     "mid": 30.0,
+     "ratio_to_ours": 0.363,
+     "position": "below our range",
+     "note": "Subscriber report; figures from Enverus releases and trade press. High-confidence projects cover about 96% of the forecast in 2028 and 26% in 2030.",
+     "in_outside_range": true,
+     "kind": "forecast"
+    },
+    {
+     "id": "jefferies_btm_5y",
+     "source": "jefferies_2026_02",
+     "publisher": "Jefferies (reported by Utility Dive)",
+     "date": "2026-02",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "Jefferies: growth of behind-the-meter power at US data centers to 2030",
+     "as_published": "About +25 GW by 2030; behind-the-meter makers about 65% booked for 2028 and 33% for 2029 (large frames above 90% and 70%)",
+     "factor_note": "As published; the basis (nameplate or load) is not stated.",
+     "on_our_basis": [
+      25.0,
+      25.0
+     ],
+     "mid": 25.0,
+     "ratio_to_ours": 0.303,
+     "position": "below our range",
+     "note": "",
+     "in_outside_range": true,
+     "kind": "forecast"
+    },
+    {
+     "id": "rystad_btm_5y",
+     "source": "rystad_2026_12",
+     "publisher": "Rystad Energy",
+     "date": "2026-12-01",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "Rystad Energy: risked gas burn of on-site power at US data centers in 2030, as nameplate",
+     "as_published": "3.0 Bcf/d risked by 2030 (about 140 GW of on-site plans, more than 95% gas)",
+     "factor_note": "Gas burn to nameplate in supply/turbines (heat rate 8,800 Btu/kWh, 1,037 Btu/cf, average load 0.75 of peak, overbuild 1.43) = 28.5 GW in service in 2030, less about 1.3 GW in service before 2026.",
+     "on_our_basis": [
+      27.2,
+      27.2
+     ],
+     "mid": 27.2,
+     "ratio_to_ours": 0.329,
+     "position": "below our range",
+     "note": "Our conversion; Rystad gives gas, not GW.",
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
-   "n_outside": 3,
-   "n_sources": 3,
-   "verdict": "Contested. We are 4 times what operates or is being built, and above what is reserved.",
-   "who_is_more_likely_right": "Goldman Sachs's 14 GW is already below the 19-21 GW that operates or is under construction. SemiAnalysis counts 75 GW of equipment reserved. Cleanview counts more than 115 GW planned. Ours is 83 GW.",
+   "n_outside": 4,
+   "n_sources": 4,
+   "verdict": "Contested, and the gap is in 2029-2030. The outside forecasts for 2026-2030 (14-32 GW) are about a third of ours, and below our 2026-2028 sum alone; the equipment reserved (75 GW) is below our five-year total.",
+   "who_is_more_likely_right": "Goldman Sachs (14 GW), Jefferies (about 25 GW), Rystad (about 27 GW, from gas burn) and Enverus (28-32 GW) all see less in five years than our 2026-2028 alone (37 GW). Our 2029-2030 adds (46 GW) come from maker capacity and US shares, with fewer named projects. Ours is 83 GW.",
    "conviction_before": "Low",
    "conviction_after": "Low",
    "outside_range": [
     14.0,
-    75.0
+    32.1
    ],
-   "outside_median": 19.7,
-   "ours_vs_outside_median": 3.193,
-   "rule_check": "above the outside range (319% above the outside median)",
-   "outside_median_inside_our_range": false
+   "outside_median": 26.1,
+   "ours_vs_outside_median": 2.165,
+   "rule_check": "above the outside range (216% above the outside median); above the ceiling",
+   "outside_median_inside_our_range": false,
+   "floor": {
+    "id": "cleanview_uc",
+    "on_our_basis": [
+     18.7,
+     20.7
+    ],
+    "ours_below_floor": false
+   },
+   "ceiling": {
+    "id": "sa_reserved",
+    "on_our_basis": [
+     75.0,
+     75.0
+    ],
+    "ours_above_ceiling": true
+   }
+  },
+  {
+   "id": "onsite_2026_2028",
+   "name": "2026-2028: on-site power added (nameplate), three-year total",
+   "unit": "GW",
+   "ours": [
+    23.2,
+    36.6,
+    53.4
+   ],
+   "ours_kind": "p10_p50_p90",
+   "rows": [
+    {
+     "id": "sa_btm_2028",
+     "source": "semianalysis_btm_2026",
+     "publisher": "SemiAnalysis",
+     "date": "2026",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "SemiAnalysis: US data centers behind the meter by 2028 ('towards 40 GW+')",
+     "as_published": "40 GW or more by 2028; more than half of new US data centers behind the meter from 2028; about 3 GW of IT behind the meter at end-2026",
+     "factor_note": "Low: 40 GW read as nameplate, less about 2 GW in service before 2026. High: 40 GW read as IT x 1.6 (SemiAnalysis's 3 GW of IT at end-2026 against Cleanview's 4.9 GW of nameplate in October 2026), less 2 GW.",
+     "on_our_basis": [
+      38.0,
+      62.0
+     ],
+     "mid": 50.0,
+     "ratio_to_ours": 1.366,
+     "position": "inside our range",
+     "note": "The headline is a question; the unit is not stated in the free part.",
+     "in_outside_range": true,
+     "kind": "forecast"
+    },
+    {
+     "id": "openfactory_2028",
+     "source": "openfactory_2026",
+     "publisher": "Open Factory",
+     "date": "2026",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "Open Factory (base case): on-site power running at US data centers at end-2028",
+     "as_published": "About 15 GW running at end-2028 (90 GW announced, about 2 GW running at mid-2026)",
+     "factor_note": "Less about 2 GW in service before 2026.",
+     "on_our_basis": [
+      13.0,
+      13.0
+     ],
+     "mid": 13.0,
+     "ratio_to_ours": 0.355,
+     "position": "below our range",
+     "note": "",
+     "in_outside_range": true,
+     "kind": "forecast"
+    },
+    {
+     "id": "cleanview_uc_3y",
+     "source": "cleanview_2026",
+     "publisher": "Cleanview",
+     "date": "2026-10",
+     "label": "[F, secondary]",
+     "quality": "B",
+     "what": "Cleanview: on-site gas plants operating or under construction (October 2026)",
+     "as_published": "4.9 GW operating + 15.8 GW under construction (1.1 GW under construction and 2.0 GW operating at mid-2026)",
+     "factor_note": "Low = less 2 GW that operated before 2026.",
+     "on_our_basis": [
+      18.7,
+      20.7
+     ],
+     "mid": 19.7,
+     "ratio_to_ours": 0.538,
+     "position": "below our range",
+     "note": "A floor: gas only (fuel cells extra), already operating or being built.",
+     "in_outside_range": true,
+     "kind": "floor"
+    },
+    {
+     "id": "gridglasses_uc_3y",
+     "source": "gridglasses_2026",
+     "publisher": "GridGlasses",
+     "date": "2026",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "GridGlasses: on-site power operating or under construction",
+     "as_published": "12.9 GW operating + 24.7 GW under construction (105.6 GW announced)",
+     "factor_note": "Low = less 2 GW that operated before 2026.",
+     "on_our_basis": [
+      35.6,
+      37.6
+     ],
+     "mid": 36.6,
+     "ratio_to_ours": 1.0,
+     "position": "inside our range",
+     "note": "A floor with a wider definition than Cleanview's (it may hold bridge power and sites that are not data centers).",
+     "in_outside_range": true,
+     "kind": "floor"
+    }
+   ],
+   "n_outside": 2,
+   "n_sources": 2,
+   "verdict": "Inside the outside range. Ours is between Open Factory and SemiAnalysis, and near what GridGlasses counts as operating or being built.",
+   "who_is_more_likely_right": "Plants that operate or are being built (Cleanview 19-21 GW, gas only; GridGlasses 36-38 GW, wider) and the maker data (GE Vernova aeroderivative orders up six times in Q3 2026; Caterpillar power-generation sales to users +75%) support a large 2027-2028 build. Open Factory's 13 GW is below what is already being built.",
+   "conviction_before": "Low",
+   "conviction_after": "Medium-low",
+   "outside_range": [
+    13.0,
+    62.0
+   ],
+   "outside_median": 31.5,
+   "ours_vs_outside_median": 0.162,
+   "rule_check": "inside the outside range, 16% above the outside median",
+   "outside_median_inside_our_range": true,
+   "floor": {
+    "id": "gridglasses_uc_3y",
+    "on_our_basis": [
+     35.6,
+     37.6
+    ],
+    "ours_below_floor": false
+   }
   },
   {
    "id": "chips_2026",
@@ -975,7 +1243,8 @@
      "ratio_to_ours": 0.976,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "nom_2026",
@@ -995,7 +1264,8 @@
      "ratio_to_ours": 0.964,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "gv_2026",
@@ -1015,7 +1285,8 @@
      "ratio_to_ours": 0.741,
      "position": "below our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 3,
@@ -1062,7 +1333,8 @@
      "ratio_to_ours": 1.06,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "bern_2027",
@@ -1082,7 +1354,8 @@
      "ratio_to_ours": 0.967,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "gv_2027",
@@ -1102,7 +1375,8 @@
      "ratio_to_ours": 0.912,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 3,
@@ -1149,7 +1423,8 @@
      "ratio_to_ours": 1.333,
      "position": "above our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "bern_2028",
@@ -1169,7 +1444,8 @@
      "ratio_to_ours": 1.236,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "sa_chips_2028",
@@ -1189,7 +1465,8 @@
      "ratio_to_ours": 1.157,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "gv_2028",
@@ -1209,7 +1486,8 @@
      "ratio_to_ours": 1.198,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 4,
@@ -1256,7 +1534,8 @@
      "ratio_to_ours": 1.113,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 1,
@@ -1303,7 +1582,8 @@
      "ratio_to_ours": 0.818,
      "position": "inside our range",
      "note": "LBNL's own range is 521-843 TWh around 649 TWh.",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 1,
@@ -1350,7 +1630,8 @@
      "ratio_to_ours": 1.043,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "gs_capex_2027",
@@ -1370,7 +1651,8 @@
      "ratio_to_ours": 1.137,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 2,
@@ -1417,7 +1699,8 @@
      "ratio_to_ours": 1.1,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 1,
@@ -1464,7 +1747,8 @@
      "ratio_to_ours": 1.212,
      "position": "above our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 1,
@@ -1511,7 +1795,8 @@
      "ratio_to_ours": 1.193,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "nvda_consensus",
@@ -1531,7 +1816,8 @@
      "ratio_to_ours": 1.182,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 2,
@@ -1578,7 +1864,8 @@
      "ratio_to_ours": 0.981,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "sp_twh",
@@ -1598,7 +1885,8 @@
      "ratio_to_ours": 1.047,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "epri_twh",
@@ -1618,7 +1906,8 @@
      "ratio_to_ours": 0.842,
      "position": "inside our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     },
     {
      "id": "iea_twh",
@@ -1638,7 +1927,8 @@
      "ratio_to_ours": 0.615,
      "position": "below our range",
      "note": "",
-     "in_outside_range": true
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
    "n_outside": 4,
@@ -1847,6 +2137,54 @@
      "date": "2026-12",
      "label": "[F, secondary]",
      "text": "FERC has no final rule on large-load interconnection (docket RM26-4). Texas paused new large-load permits in September 2026; Wood Mackenzie says more than 60 GW is under review."
+    }
+   ]
+  },
+  "onsite_pace": {
+   "for": [
+    {
+     "publisher": "Cleanview",
+     "date": "2026-10",
+     "label": "[F, secondary]",
+     "text": "Under construction rose from 1.1 GW at mid-2026 to 15.8 GW in October 2026, and operating from 2.0 GW to 4.9 GW. Cleanview's mid-2026 view of 2.8-3.2 GW operating at end-2026 was passed by October (the tracker also added plants, so part of the rise is scope)."
+    },
+    {
+     "publisher": "GE Vernova (10-Q for Q3 2026, through a secondary report)",
+     "date": "2026-10",
+     "label": "[F, secondary]",
+     "text": "GE Vernova booked 57 aeroderivative turbines in Q3 2026 against 9 a year earlier, and 127 in the first nine months against 45; it sold 39 in nine months against 16."
+    },
+    {
+     "publisher": "Caterpillar (Q3 2026 results, reported by Utility Dive)",
+     "date": "2026-10-29",
+     "label": "[F, secondary]",
+     "text": "Caterpillar's power-generation sales rose 30% to $3.42B in Q3 2026, mainly turbines and large engines for data centers; sales to users rose 75%; the company backlog is $78B. Management calls capacity 'the top pacing factor'."
+    },
+    {
+     "publisher": "Bloom Energy (Q3 2026 results)",
+     "date": "2026-10",
+     "label": "[F, secondary]",
+     "text": "Bloom Energy: Q3 2026 revenue $1.24B (+138%); 2026 guide raised to $4.4-4.6B; the Oracle agreement is up to 2.8 GW (1.2 GW contracted and deploying); the factory grows past 5 GW a year."
+    }
+   ],
+   "against": [
+    {
+     "publisher": "Wärtsilä (interim report January-September 2026)",
+     "date": "2026-10-27",
+     "label": "[F, secondary]",
+     "text": "Wärtsilä's newest US data-center order (282 MW, 15 engines) is delivered in 2028 and runs in 2029. Large orders placed now land after 2028. Wärtsilä has sold more than 3 GW for US data centers in seven orders."
+    },
+    {
+     "publisher": "Enverus Intelligence Research",
+     "date": "2026",
+     "label": "[F, secondary]",
+     "text": "Enverus: high-confidence projects cover about 96% of its behind-the-meter forecast in 2028 but only 26% in 2030. Its five-year total (about 28-32 GW of nameplate) is below our 2026-2028 sum alone."
+    },
+    {
+     "publisher": "Cleanview",
+     "date": "2026-10",
+     "label": "[F, secondary]",
+     "text": "Permitting delays have spread (Cleanview). Frontier (Shackelford County) had 115 MW online in June 2026; its first data-center building is due in August 2027."
     }
    ]
   }

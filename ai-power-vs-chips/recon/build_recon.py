@@ -139,8 +139,12 @@ for t in DB["tests"]:
         rows.append({"id": d["id"], "source": d["source"], "publisher": SRC[d["source"]]["publisher"], "date": SRC[d["source"]]["date"],
                      "label": SRC[d["source"]]["label"], "quality": d["quality"], "what": d["what"], "as_published": d["as_published"],
                      "factor_note": d["factor_note"], "on_our_basis": [r1(olo), r1(ohi)], "mid": r1(om),
-                     "ratio_to_ours": r3(om / ref), "position": pos, "note": d["note"], "in_outside_range": d["in_outside_range"]})
-    used = [r for r in rows if r["in_outside_range"]]
+                     "ratio_to_ours": r3(om / ref), "position": pos, "note": d["note"], "in_outside_range": d["in_outside_range"],
+                     "kind": d.get("kind", "forecast")})
+    # forecasts and actuals set the outside range and median; floors and ceilings are bounds (2026-12-18)
+    used = [r for r in rows if r["in_outside_range"] and r["kind"] in ("forecast", "actual")]
+    floors = [r for r in rows if r["kind"] == "floor" and r["in_outside_range"]]
+    ceils = [r for r in rows if r["kind"] == "ceiling" and r["in_outside_range"]]
     res = {"id": t["id"], "name": t["name"], "unit": t["unit"], "ours": [r1(lo), r1(mid), r1(hi)], "ours_kind": kind, "rows": rows,
            "n_outside": len(used), "n_sources": len({r["source"] for r in used}),
            "verdict": t["verdict"], "who_is_more_likely_right": t["who"],
@@ -159,6 +163,15 @@ for t in DB["tests"]:
                                                                               "above" if diff > 0 else "below")
         res.update({"outside_range": [r1(olo), r1(ohi)], "outside_median": r1(om), "ours_vs_outside_median": r3(diff), "rule_check": rule,
                     "outside_median_inside_our_range": bool(lo <= om <= hi)})
+    if floors:
+        f = max(floors, key=lambda r: r["mid"])
+        res["floor"] = {"id": f["id"], "on_our_basis": f["on_our_basis"], "ours_below_floor": bool((mid if kind != "lbnl_use__high_inference__70pct_load_factor" else lo) < f["on_our_basis"][0])}
+    if ceils:
+        c = min(ceils, key=lambda r: r["mid"])
+        res["ceiling"] = {"id": c["id"], "on_our_basis": c["on_our_basis"], "ours_above_ceiling": bool((mid if kind != "lbnl_use__high_inference__70pct_load_factor" else lo) > c["on_our_basis"][1])}
+    if (floors or ceils) and "rule_check" in res:
+        res["rule_check"] += "".join(["; below the floor" if res.get("floor", {}).get("ours_below_floor") else "",
+                                      "; above the ceiling" if res.get("ceiling", {}).get("ours_above_ceiling") else ""])
     TESTS.append(res)
 
 # ---------------------------------------------------------------- the grid of worlds, blended
@@ -442,7 +455,9 @@ for t in TESTS:
     for r in t["rows"]:
         M.append("| %s (%s) %s | %s | %s | %s | %s | %s |" % (r["publisher"], r["date"], r["label"], r["as_published"],
                  fmt(r["on_our_basis"][0]) if r["on_our_basis"][0] == r["on_our_basis"][1] else "%s-%s" % tuple(fmt(x) for x in r["on_our_basis"]),
-                 "%+d%%; %s" % (round((r["ratio_to_ours"] - 1) * 100), r["position"]), r["quality"], r["factor_note"]))
+                 "%+d%%; %s" % (round((r["ratio_to_ours"] - 1) * 100), r["position"]),
+                 r["quality"] + ("" if r["kind"] in ("forecast", "actual") else ", %s (not in the median)" % r["kind"]) + ("" if r["in_outside_range"] or r["kind"] not in ("forecast", "actual") else ", not used"),
+                 r["factor_note"]))
     M.append("")
 PN = {"sa_like": "SemiAnalysis-like (about 300 GW in five years)", "ours": "Ours (172 GW)", "gov_pace": "Government pace (159 GW)",
       "pace_25gw": "About 25 GW a year (120 GW)", "pace_17gw": "About 17 GW a year (82 GW)"}

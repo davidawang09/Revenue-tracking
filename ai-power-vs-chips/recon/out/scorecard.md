@@ -1,6 +1,6 @@
 # Reconciliation with outside reports: scorecard
 
-As of 2026-12-16. 41 sources, 54 outside figures, 20 tests. Written by recon/build_recon.py; do not edit by hand.
+As of 2026-12-18. 51 sources, 62 outside figures, 21 tests. Written by recon/build_recon.py; do not edit by hand.
 
 ## 1. Each headline number against outside reports
 
@@ -8,14 +8,15 @@ As of 2026-12-16. 41 sources, 54 outside figures, 20 tests. Written by recon/bui
 |---|---|---|---|---|---|---|---|
 | 2026: US data-center power switched on | 14.7 (11.6-18.8) | 9.5-18.2 | 12.6 | +17% | 4 | Inside the outside range, in its upper half. | High -> High |
 | 2026: grid hookups | 12.0 (9.1-15.9) | 17.9 | 17.9 | -33% | 1 | We are lower than the one outside forecast. | Medium -> Medium |
-| 2027: US data-center power switched on | 28.8 (21.9-37.4) | 10.0-43.2 | 21.3 | +35% | 4 | We are higher than the middle of the outside views (21-25 GW). The low end of our defended range (24.3-28.8 GW) meets it. | Medium -> Medium |
+| 2027: US data-center power switched on | 28.8 (21.9-37.4) | 15.1-43.2 | 23.2 | +24% | 3 | We are higher than the middle of the outside views (21-25 GW). The low end of our defended range (24.3-28.8 GW) meets it. | Medium -> Medium |
 | 2028: US data-center power switched on | 39.8 (29.6-52.4) | 15.1-74.6 | 23.3 | +71% | 3 | We are higher than every outside view except SemiAnalysis. | Medium to low -> Low |
 | 2026-2028: US data-center power switched on, three-year total | 83.7 (65.7-106) | 55.8-73.0 | 67.2 | +25% | 2 | We are 15% above Morgan Stanley and 25-50% above Goldman Sachs. | Medium -> Medium to low |
 | 2026-2028: US chips, three-year total (what Morgan Stanley calls the power need) | 80.0 (69.9-91.4) | 116 | 116 | -31% | 1 | Morgan Stanley is 45% above us, and 29% above our physical ceiling. | Medium -> Medium |
-| 2026-2030: US data-center power switched on, five-year total | 173 (139-214) | 71.0-276 | 94.5 | +83% | 7 | We are above every outside view except SemiAnalysis: 40% above the highest of them and 83% above their median. | Medium to low -> Low |
+| 2026-2030: US data-center power switched on, five-year total | 173 (139-214) | 62.0-276 | 94.5 | +83% | 7 | We are above every outside view except SemiAnalysis: 40% above the highest of them and 83% above their median. | Medium to low -> Low |
 | 2026-2030: grid hookups, five-year total | 116 (88.3-152) | 76.5-119 | 91.2 | +28% | 3 | Inside the outside range, at the top. | Medium -> Medium |
 | 2026: on-site power added (nameplate) | 3.8 (2.8-5.0) | 2.9-3.9 | 3.4 | +12% | 1 | Inside the outside range. | Medium -> Medium to high |
-| 2026-2030: on-site power added (nameplate), five-year total | 82.6 (59.0-111) | 14.0-75.0 | 19.7 | +319% | 3 | Contested. We are 4 times what operates or is being built, and above what is reserved. | Low -> Low |
+| 2026-2030: on-site power added (nameplate), five-year total | 82.6 (59.0-111) | 14.0-32.1 | 26.1 | +216% | 4 | Contested, and the gap is in 2029-2030. The outside forecasts for 2026-2030 (14-32 GW) are about a third of ours, and below our 2026-2028 sum alone; the equipment reserved (75 GW) is below our five-year total. | Low -> Low |
+| 2026-2028: on-site power added (nameplate), three-year total | 36.6 (23.2-53.4) | 13.0-62.0 | 31.5 | +16% | 2 | Inside the outside range. Ours is between Open Factory and SemiAnalysis, and near what GridGlasses counts as operating or being built. | Low -> Medium-low |
 | 2026: global AI chips shipped | 29.7 (27.5-32.2) | 20.0-29.0 | 28.6 | +4% | 3 | Confirmed. | High -> High |
 | 2027: global AI chips shipped | 41.1 (36.3-46.2) | 35.0-43.6 | 39.8 | +3% | 3 | Confirmed: within 3% of the outside median. | Medium -> Medium |
 | 2028: global AI chips shipped | 45.9 (37.3-55.2) | 45.6-63.5 | 55.9 | -18% | 4 | We are lower than the sell-side supply models, and we match SemiAnalysis after its cut. | Medium -> Medium |
@@ -39,7 +40,7 @@ Ours: 14.7 (11.6-18.8) GW, facility power at design peak. Four outside measures 
 | Lawrence Berkeley National Laboratory, for the US Department of Energy (2026-06) [F] | +29% in 2026 on about 234 TWh = +68 TWh = +7.75 GW of average load | 11.1-15.5 | -10%; inside our range | A | Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity). |
 | US EIA (2026-11) [F] | +6,955 MW of average load (176,864 MW against 169,909 MW) | 9.9-13.9 | -19%; inside our range | A | Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity). |
 | US EIA (2026-12-08) [F] | 1,561.8 TWh against 1,503.3 TWh = +58.5 TWh = +6.7 GW of average load | 9.5-13.4 | -22%; inside our range | A | Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity). |
-| Sightline Climate (now Currence), reported by trade press (2026) [F, secondary] | About 12 GW slated for 2026; 30-50% may slip; later, about 7 of 12 GW delayed or cancelled | 5.0-8.4 | -54%; below our range | C | Announced projects with public dates only. Basis (IT or facility) not stated. |
+| Sightline Climate (now Currence), reported by trade press (2026) [F, secondary] | About 12 GW slated for 2026; 30-50% may slip; later, about 7 of 12 GW delayed or cancelled | 5.0-8.4 | -54%; below our range | C, floor (not in the median) | Announced projects with public dates only. Basis (IT or facility) not stated. |
 
 ### 2026: grid hookups
 
@@ -48,7 +49,7 @@ Ours: 12.0 (9.1-15.9) GW. S&P's +17.9 GW is a forecast from December 2025. Since
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
 | S&P Global Market Intelligence / 451 Research (2026-04) [F, secondary] | 82.3 GW in 2026 against 64.4 GW in 2025 (forecast of December 2025) | 17.9 | +49%; above our range | B | Grid-supplied power at facility level; no conversion. |
-| BloombergNEF, reported by Latitude Media (2026-07-21) [F, secondary] | 7.1 GW (record) | 7.1-8.5 | -35%; below our range | B | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| BloombergNEF, reported by Latitude Media (2026-07-21) [F, secondary] | 7.1 GW (record) | 7.1-8.5 | -35%; below our range | B, history (not in the median) | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
 
 ### 2027: US data-center power switched on
 
@@ -59,7 +60,7 @@ Ours: 28.8 (21.9-37.4) GW. Goldman Sachs, Gerstner and Morgan Stanley sit at 19-
 | Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 32 GW of global additions in 2027 | 19.4-23.3 | -26%; inside our range | C | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
 | SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | About 25 GW | 25.0 | -13%; inside our range | C | Taken as facility power. |
 | SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | About 34-36 GW of IT | 40.8-43.2 | +46%; above our range | B | IT x 1.2. |
-| Sightline Climate (now Currence), reported by trade press (2026) [F, secondary] | More than 25 GW scheduled; under 10 GW being built | 10.0-25.0 | -39%; inside our range | C | Low = being built; high = scheduled. Basis not stated. |
+| Sightline Climate (now Currence), reported by trade press (2026) [F, secondary] | More than 25 GW scheduled; under 10 GW being built | 10.0-25.0 | -39%; inside our range | C, floor (not in the median) | Low = being built; high = scheduled. Basis not stated. |
 | AIxEnergy (2026) [F, secondary] | 48.4 GW at end-2026 to 108.9 GW by 2030 = 15.1 GW a year | 15.1-18.1 | -42%; below our range | C | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
 
 ### 2028: US data-center power switched on
@@ -101,7 +102,8 @@ Ours: 173 (139-214) GW. Outside views other than SemiAnalysis give 71-124 GW (me
 | McKinsey (2026-07-31) [F, secondary] | About 121 GW of IT by 2030, growing 27% a year (so about 37 GW in 2025) | 101 | -42%; below our range | C | IT x 1.2. The 2025 base is our inference from the growth rate. |
 | AIxEnergy (2026) [F, secondary] | 108.9 GW by 2030 against 48.4 GW at end-2026 = +60.5 GW in 2027-2030; plus our 14.7 GW for 2026 | 75.2-87.2 | -53%; below our range | C | High = the 2027-2030 part x 1.2. |
 | SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | 39 GW to 269 GW = +230 GW of IT | 276 | +59%; above our range | B | IT x 1.2. |
-| RAND (2026) [F, secondary] | About 77 GW, from about 1,086 GW planned | 77.0 | -56%; below our range | B | New firm generation. Existing headroom is not counted. |
+| RAND (2026) [F, secondary] | About 77 GW, from about 1,086 GW planned | 77.0 | -56%; below our range | B, ceiling (not in the median) | New firm generation. Existing headroom is not counted. |
+| Enverus Intelligence Research (2026) [F, secondary] | About 62 GW (behind the meter about 36% of it) | 62.0-74.4 | -61%; below our range | C | Unit not stated: as facility power (x1.0) or as IT (x1.2). |
 
 ### 2026-2030: grid hookups, five-year total
 
@@ -123,14 +125,28 @@ Ours: 3.8 (2.8-5.0) GW. Cleanview counts 4.9 GW of on-site gas operating by abou
 
 ### 2026-2030: on-site power added (nameplate), five-year total
 
-Ours: 82.6 (59.0-111) GW. Goldman Sachs's 14 GW is already below the 19-21 GW that operates or is under construction. SemiAnalysis counts 75 GW of equipment reserved. Cleanview counts more than 115 GW planned. Ours is 83 GW.
+Ours: 82.6 (59.0-111) GW. Goldman Sachs (14 GW), Jefferies (about 25 GW), Rystad (about 27 GW, from gas burn) and Enverus (28-32 GW) all see less in five years than our 2026-2028 alone (37 GW). Our 2029-2030 adds (46 GW) come from maker capacity and US shares, with fewer named projects. Ours is 83 GW.
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
 | Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 14 GW | 14.0 | -83%; below our range | C | As published. |
-| Cleanview (2026-10) [F, secondary] | 4.9 GW operating + 15.8 GW under construction | 18.7-20.7 | -76%; below our range | B | Low = less 2 GW that operated before 2026. |
-| SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | About 75 GW | 75.0 | -9%; inside our range | B | As published. |
-| Cleanview (2026-10) [F, secondary] | More than 115 GW across more than 100 plants | 115 | +39%; above our range | B | As published. Plans, not commitments. |
+| Cleanview (2026-10) [F, secondary] | 4.9 GW operating + 15.8 GW under construction | 18.7-20.7 | -76%; below our range | B, floor (not in the median) | Low = less 2 GW that operated before 2026. |
+| SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | About 75 GW | 75.0 | -9%; inside our range | B, ceiling (not in the median) | As published. |
+| Cleanview (2026-10) [F, secondary] | More than 115 GW across more than 100 plants | 115 | +39%; above our range | B, plan (not in the median) | As published. Plans, not commitments. |
+| Enverus Intelligence Research (2026) [F, secondary] | 31.6 GW of new behind-the-meter generation; 25.5 GW of demand served, of which data centers 22.5 GW (88%), about 36% of US data-center additions | 27.8-32.1 | -64%; below our range | C | Low: 88% (the data-center share of the demand) of the 31.6 GW of new generation. High: 22.5 GW of data-center demand x our nameplate-to-load ratio of 1.43 (82.6 / 57.9). |
+| Jefferies (reported by Utility Dive) (2026-02) [F, secondary] | About +25 GW by 2030; behind-the-meter makers about 65% booked for 2028 and 33% for 2029 (large frames above 90% and 70%) | 25.0 | -70%; below our range | C | As published; the basis (nameplate or load) is not stated. |
+| Rystad Energy (2026-12-01) [F, secondary] | 3.0 Bcf/d risked by 2030 (about 140 GW of on-site plans, more than 95% gas) | 27.2 | -67%; below our range | C | Gas burn to nameplate in supply/turbines (heat rate 8,800 Btu/kWh, 1,037 Btu/cf, average load 0.75 of peak, overbuild 1.43) = 28.5 GW in service in 2030, less about 1.3 GW in service before 2026. |
+
+### 2026-2028: on-site power added (nameplate), three-year total
+
+Ours: 36.6 (23.2-53.4) GW. Plants that operate or are being built (Cleanview 19-21 GW, gas only; GridGlasses 36-38 GW, wider) and the maker data (GE Vernova aeroderivative orders up six times in Q3 2026; Caterpillar power-generation sales to users +75%) support a large 2027-2028 build. Open Factory's 13 GW is below what is already being built.
+
+| Source | As published | On our basis | Against ours | Quality | Conversion |
+|---|---|---|---|---|---|
+| SemiAnalysis (2026) [F, secondary] | 40 GW or more by 2028; more than half of new US data centers behind the meter from 2028; about 3 GW of IT behind the meter at end-2026 | 38.0-62.0 | +37%; inside our range | C | Low: 40 GW read as nameplate, less about 2 GW in service before 2026. High: 40 GW read as IT x 1.6 (SemiAnalysis's 3 GW of IT at end-2026 against Cleanview's 4.9 GW of nameplate in October 2026), less 2 GW. |
+| Open Factory (2026) [F, secondary] | About 15 GW running at end-2028 (90 GW announced, about 2 GW running at mid-2026) | 13.0 | -64%; below our range | C | Less about 2 GW in service before 2026. |
+| Cleanview (2026-10) [F, secondary] | 4.9 GW operating + 15.8 GW under construction (1.1 GW under construction and 2.0 GW operating at mid-2026) | 18.7-20.7 | -46%; below our range | B, floor (not in the median) | Low = less 2 GW that operated before 2026. |
+| GridGlasses (2026) [F, secondary] | 12.9 GW operating + 24.7 GW under construction (105.6 GW announced) | 35.6-37.6 | +0%; inside our range | C, floor (not in the median) | Low = less 2 GW that operated before 2026. |
 
 ### 2026: global AI chips shipped
 

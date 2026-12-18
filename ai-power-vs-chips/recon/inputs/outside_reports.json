@@ -1,6 +1,6 @@
 {
- "_about": "Reconciliation with outside reports (2026-12-16). Each outside figure is kept as published, with its source, and is put on our basis with a stated factor. recon/build_recon.py reads this file and the model outputs and writes recon/out/recon.json and recon/out/scorecard.md. Labels: [F] a page or data file we read; [F, secondary] a search summary of a named report (we could not read the report); quality A = primary document read, B = a named report through a summary, C = basis unclear or derived by us.",
- "as_of": "2026-12-16",
+ "_about": "Reconciliation with outside reports (2026-12-16). Each outside figure is kept as published, with its source, and is put on our basis with a stated factor. recon/build_recon.py reads this file and the model outputs and writes recon/out/recon.json and recon/out/scorecard.md. Labels: [F] a page or data file we read; [F, secondary] a search summary of a named report (we could not read the report); quality A = primary document read, B = a named report through a summary, C = basis unclear or derived by us. Kind (2026-12-18): forecast or actual (used for the outside range and median), floor (already operating or being built, or a subset of all projects), ceiling (equipment reserved or a supply limit), plan and history (shown, not used). Floors and ceilings are shown as bounds.",
+ "as_of": "2026-12-18",
  "our_basis": "New US facility GW for each calendar year at design peak (IT plus cooling and losses). Chips at 1.9 x chip TDP. IT x 1.2 = facility.",
  "conversions": {
   "it_to_facility": 1.2,
@@ -680,6 +680,106 @@
    "access": "search summary",
    "label": "[F, secondary]",
    "url": ""
+  },
+  {
+   "id": "enverus_2026",
+   "publisher": "Enverus Intelligence Research",
+   "title": "Behind-the-meter generation forecast: skipping the queue; Off the grid, on the gas",
+   "date": "2026",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.enverus.com/newsroom/behind-the-meter-generation-forecast-skipping-the-queue/"
+  },
+  {
+   "id": "jefferies_2026_02",
+   "publisher": "Jefferies (reported by Utility Dive)",
+   "title": "Natural gas equipment bottleneck is easing",
+   "date": "2026-02",
+   "type": "sell-side",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": ""
+  },
+  {
+   "id": "rystad_2026_12",
+   "publisher": "Rystad Energy",
+   "title": "Gas-to-power: fueling behind-the-meter data centers",
+   "date": "2026-12-01",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": ""
+  },
+  {
+   "id": "semianalysis_btm_2026",
+   "publisher": "SemiAnalysis",
+   "title": "US grid constraints: towards 40 GW+ of behind-the-meter data centers by 2028?",
+   "date": "2026",
+   "type": "industry research",
+   "access": "free part read",
+   "label": "[F, secondary]",
+   "url": "https://newsletter.semianalysis.com/p/us-grid-constraints-towards-40gw"
+  },
+  {
+   "id": "openfactory_2026",
+   "publisher": "Open Factory",
+   "title": "Behind the Meter, In Front of the Queue: 90 GW Announced, 2 GW Running",
+   "date": "2026",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://open-factory.com/articles/behind-meter-90gw/"
+  },
+  {
+   "id": "gridglasses_2026",
+   "publisher": "GridGlasses",
+   "title": "Behind-the-meter data-center power brief",
+   "date": "2026",
+   "type": "industry research",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": ""
+  },
+  {
+   "id": "gev_2026_q3",
+   "publisher": "GE Vernova (10-Q for Q3 2026, through a secondary report)",
+   "title": "Aeroderivative turbine orders and sales, Q3 2026",
+   "date": "2026-10",
+   "type": "company",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://fourweekmba.com/ai-ge-vernova-filing-buyers-ordered-57-jet-turbines-up-from-9/"
+  },
+  {
+   "id": "cat_2026_q3",
+   "publisher": "Caterpillar (Q3 2026 results, reported by Utility Dive)",
+   "title": "Caterpillar posts highest sales quarter ever on data centers",
+   "date": "2026-10-29",
+   "type": "company",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.utilitydive.com/news/caterpillar-posts-highest-sales-quarter-ever-data-centers-q3-2026/873586/"
+  },
+  {
+   "id": "bloom_2026_q3",
+   "publisher": "Bloom Energy (Q3 2026 results)",
+   "title": "Bloom Energy reports record third quarter 2026 results and raises full-year 2026 guidance",
+   "date": "2026-10",
+   "type": "company",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://finviz.com/news/406808/bloom-energy-reports-record-third-quarter-2026-financial-results-and-raises-full-year-2026-guidance"
+  },
+  {
+   "id": "wartsila_2026_q3",
+   "publisher": "Wärtsilä (interim report January-September 2026)",
+   "title": "Interim report January-September 2026; 282 MW US data-center order (5 October 2026)",
+   "date": "2026-10-27",
+   "type": "company",
+   "access": "search summary",
+   "label": "[F, secondary]",
+   "url": "https://www.wartsila.com/usa/media/news/27-10-2026-wartsila-s-interim-report-january-september-2026-3806530"
   }
  ],
  "datapoints": [
@@ -761,6 +861,7 @@
    "factor_note": "Announced projects with public dates only. Basis (IT or facility) not stated.",
    "quality": "C",
    "note": "A subset of all additions, so it is a floor.",
+   "kind": "floor",
    "in_outside_range": false
   },
   {
@@ -793,6 +894,7 @@
    "factor_note": "Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
    "quality": "B",
    "note": "History, not a forecast. Our earlier source (Utility Dive) said about 10 GW.",
+   "kind": "history",
    "in_outside_range": false
   },
   {
@@ -857,6 +959,7 @@
    "factor_note": "Low = being built; high = scheduled. Basis not stated.",
    "quality": "C",
    "note": "A subset of all additions.",
+   "kind": "floor",
    "in_outside_range": true
   },
   {
@@ -1081,6 +1184,24 @@
    "factor_note": "New firm generation. Existing headroom is not counted.",
    "quality": "B",
    "note": "A supply-side limit, not a forecast of data-center capacity.",
+   "kind": "ceiling",
+   "in_outside_range": true
+  },
+  {
+   "id": "enverus_dc_5y",
+   "source": "enverus_2026",
+   "test": "power_5y",
+   "what": "Enverus Intelligence Research: new Lower 48 data-center capacity, five years to 2030",
+   "as_published": "About 62 GW (behind the meter about 36% of it)",
+   "lo": 62.0,
+   "hi": 62.0,
+   "unit": "GW",
+   "factor_lo": 1.0,
+   "factor_hi": 1.2,
+   "factor_note": "Unit not stated: as facility power (x1.0) or as IT (x1.2).",
+   "quality": "C",
+   "note": "",
+   "kind": "forecast",
    "in_outside_range": true
   },
   {
@@ -1177,6 +1298,7 @@
    "factor_note": "Low = less 2 GW that operated before 2026.",
    "quality": "B",
    "note": "A floor: already operating or being built in October 2026.",
+   "kind": "floor",
    "in_outside_range": true
   },
   {
@@ -1193,6 +1315,7 @@
    "factor_note": "As published.",
    "quality": "B",
    "note": "",
+   "kind": "ceiling",
    "in_outside_range": true
   },
   {
@@ -1209,7 +1332,127 @@
    "factor_note": "As published. Plans, not commitments.",
    "quality": "B",
    "note": "",
+   "kind": "plan",
    "in_outside_range": false
+  },
+  {
+   "id": "enverus_btm_5y",
+   "source": "enverus_2026",
+   "test": "onsite_5y",
+   "what": "Enverus Intelligence Research: new behind-the-meter generation for US data centers, 2026-2030",
+   "as_published": "31.6 GW of new behind-the-meter generation; 25.5 GW of demand served, of which data centers 22.5 GW (88%), about 36% of US data-center additions",
+   "lo": 27.8,
+   "hi": 32.1,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Low: 88% (the data-center share of the demand) of the 31.6 GW of new generation. High: 22.5 GW of data-center demand x our nameplate-to-load ratio of 1.43 (82.6 / 57.9).",
+   "quality": "C",
+   "note": "Subscriber report; figures from Enverus releases and trade press. High-confidence projects cover about 96% of the forecast in 2028 and 26% in 2030.",
+   "kind": "forecast",
+   "in_outside_range": true
+  },
+  {
+   "id": "jefferies_btm_5y",
+   "source": "jefferies_2026_02",
+   "test": "onsite_5y",
+   "what": "Jefferies: growth of behind-the-meter power at US data centers to 2030",
+   "as_published": "About +25 GW by 2030; behind-the-meter makers about 65% booked for 2028 and 33% for 2029 (large frames above 90% and 70%)",
+   "lo": 25.0,
+   "hi": 25.0,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "As published; the basis (nameplate or load) is not stated.",
+   "quality": "C",
+   "note": "",
+   "kind": "forecast",
+   "in_outside_range": true
+  },
+  {
+   "id": "rystad_btm_5y",
+   "source": "rystad_2026_12",
+   "test": "onsite_5y",
+   "what": "Rystad Energy: risked gas burn of on-site power at US data centers in 2030, as nameplate",
+   "as_published": "3.0 Bcf/d risked by 2030 (about 140 GW of on-site plans, more than 95% gas)",
+   "lo": 27.2,
+   "hi": 27.2,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Gas burn to nameplate in supply/turbines (heat rate 8,800 Btu/kWh, 1,037 Btu/cf, average load 0.75 of peak, overbuild 1.43) = 28.5 GW in service in 2030, less about 1.3 GW in service before 2026.",
+   "quality": "C",
+   "note": "Our conversion; Rystad gives gas, not GW.",
+   "kind": "forecast",
+   "in_outside_range": true
+  },
+  {
+   "id": "sa_btm_2028",
+   "source": "semianalysis_btm_2026",
+   "test": "onsite_2026_2028",
+   "what": "SemiAnalysis: US data centers behind the meter by 2028 ('towards 40 GW+')",
+   "as_published": "40 GW or more by 2028; more than half of new US data centers behind the meter from 2028; about 3 GW of IT behind the meter at end-2026",
+   "lo": 38.0,
+   "hi": 62.0,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Low: 40 GW read as nameplate, less about 2 GW in service before 2026. High: 40 GW read as IT x 1.6 (SemiAnalysis's 3 GW of IT at end-2026 against Cleanview's 4.9 GW of nameplate in October 2026), less 2 GW.",
+   "quality": "C",
+   "note": "The headline is a question; the unit is not stated in the free part.",
+   "kind": "forecast",
+   "in_outside_range": true
+  },
+  {
+   "id": "openfactory_2028",
+   "source": "openfactory_2026",
+   "test": "onsite_2026_2028",
+   "what": "Open Factory (base case): on-site power running at US data centers at end-2028",
+   "as_published": "About 15 GW running at end-2028 (90 GW announced, about 2 GW running at mid-2026)",
+   "lo": 13.0,
+   "hi": 13.0,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Less about 2 GW in service before 2026.",
+   "quality": "C",
+   "note": "",
+   "kind": "forecast",
+   "in_outside_range": true
+  },
+  {
+   "id": "cleanview_uc_3y",
+   "source": "cleanview_2026",
+   "test": "onsite_2026_2028",
+   "what": "Cleanview: on-site gas plants operating or under construction (October 2026)",
+   "as_published": "4.9 GW operating + 15.8 GW under construction (1.1 GW under construction and 2.0 GW operating at mid-2026)",
+   "lo": 18.7,
+   "hi": 20.7,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Low = less 2 GW that operated before 2026.",
+   "quality": "B",
+   "note": "A floor: gas only (fuel cells extra), already operating or being built.",
+   "kind": "floor",
+   "in_outside_range": true
+  },
+  {
+   "id": "gridglasses_uc_3y",
+   "source": "gridglasses_2026",
+   "test": "onsite_2026_2028",
+   "what": "GridGlasses: on-site power operating or under construction",
+   "as_published": "12.9 GW operating + 24.7 GW under construction (105.6 GW announced)",
+   "lo": 35.6,
+   "hi": 37.6,
+   "unit": "GW nameplate",
+   "factor_lo": 1.0,
+   "factor_hi": 1.0,
+   "factor_note": "Low = less 2 GW that operated before 2026.",
+   "quality": "C",
+   "note": "A floor with a wider definition than Cleanview's (it may hold bridge power and sites that are not data centers).",
+   "kind": "floor",
+   "in_outside_range": true
   },
   {
    "id": "bern_2026",
@@ -1716,6 +1959,48 @@
    "side": "for",
    "source": "sp_451",
    "text": "Outside forecasts moved up at each update: S&P's 2030 grid figure went from 117 GW (June 2025) to 167 GW (December 2025) to 183 GW (April 2026); Goldman's 2030 US figure from 125 GW to 152 GW; BNEF's 2035 figure from 78 GW to 106 GW to 194 GW."
+  },
+  {
+   "test": "onsite_pace",
+   "side": "for",
+   "source": "cleanview_2026",
+   "text": "Under construction rose from 1.1 GW at mid-2026 to 15.8 GW in October 2026, and operating from 2.0 GW to 4.9 GW. Cleanview's mid-2026 view of 2.8-3.2 GW operating at end-2026 was passed by October (the tracker also added plants, so part of the rise is scope)."
+  },
+  {
+   "test": "onsite_pace",
+   "side": "for",
+   "source": "gev_2026_q3",
+   "text": "GE Vernova booked 57 aeroderivative turbines in Q3 2026 against 9 a year earlier, and 127 in the first nine months against 45; it sold 39 in nine months against 16."
+  },
+  {
+   "test": "onsite_pace",
+   "side": "for",
+   "source": "cat_2026_q3",
+   "text": "Caterpillar's power-generation sales rose 30% to $3.42B in Q3 2026, mainly turbines and large engines for data centers; sales to users rose 75%; the company backlog is $78B. Management calls capacity 'the top pacing factor'."
+  },
+  {
+   "test": "onsite_pace",
+   "side": "for",
+   "source": "bloom_2026_q3",
+   "text": "Bloom Energy: Q3 2026 revenue $1.24B (+138%); 2026 guide raised to $4.4-4.6B; the Oracle agreement is up to 2.8 GW (1.2 GW contracted and deploying); the factory grows past 5 GW a year."
+  },
+  {
+   "test": "onsite_pace",
+   "side": "against",
+   "source": "wartsila_2026_q3",
+   "text": "Wärtsilä's newest US data-center order (282 MW, 15 engines) is delivered in 2028 and runs in 2029. Large orders placed now land after 2028. Wärtsilä has sold more than 3 GW for US data centers in seven orders."
+  },
+  {
+   "test": "onsite_pace",
+   "side": "against",
+   "source": "enverus_2026",
+   "text": "Enverus: high-confidence projects cover about 96% of its behind-the-meter forecast in 2028 but only 26% in 2030. Its five-year total (about 28-32 GW of nameplate) is below our 2026-2028 sum alone."
+  },
+  {
+   "test": "onsite_pace",
+   "side": "against",
+   "source": "cleanview_2026",
+   "text": "Permitting delays have spread (Cleanview). Frontier (Shackelford County) had 115 MW online in June 2026; its first data-center building is due in August 2027."
   }
  ],
  "tests": [
@@ -1814,10 +2099,20 @@
    "name": "2026-2030: on-site power added (nameplate), five-year total",
    "unit": "GW",
    "ours": "sums.btm_nameplate.2026_2030",
-   "verdict": "Contested. We are 4 times what operates or is being built, and above what is reserved.",
-   "who": "Goldman Sachs's 14 GW is already below the 19-21 GW that operates or is under construction. SemiAnalysis counts 75 GW of equipment reserved. Cleanview counts more than 115 GW planned. Ours is 83 GW.",
+   "verdict": "Contested, and the gap is in 2029-2030. The outside forecasts for 2026-2030 (14-32 GW) are about a third of ours, and below our 2026-2028 sum alone; the equipment reserved (75 GW) is below our five-year total.",
+   "who": "Goldman Sachs (14 GW), Jefferies (about 25 GW), Rystad (about 27 GW, from gas burn) and Enverus (28-32 GW) all see less in five years than our 2026-2028 alone (37 GW). Our 2029-2030 adds (46 GW) come from maker capacity and US shares, with fewer named projects. Ours is 83 GW.",
    "conviction_before": "Low",
    "conviction_after": "Low"
+  },
+  {
+   "id": "onsite_2026_2028",
+   "name": "2026-2028: on-site power added (nameplate), three-year total",
+   "unit": "GW",
+   "ours": "sums.btm_nameplate.2026_2028",
+   "verdict": "Inside the outside range. Ours is between Open Factory and SemiAnalysis, and near what GridGlasses counts as operating or being built.",
+   "who": "Plants that operate or are being built (Cleanview 19-21 GW, gas only; GridGlasses 36-38 GW, wider) and the maker data (GE Vernova aeroderivative orders up six times in Q3 2026; Caterpillar power-generation sales to users +75%) support a large 2027-2028 build. Open Factory's 13 GW is below what is already being built.",
+   "conviction_before": "Low",
+   "conviction_after": "Medium-low"
   },
   {
    "id": "chips_2026",

@@ -1052,28 +1052,28 @@
  "project_lens": {
   "energized_gw_p10_p50_p90": {
    "2027": [
-    8.26,
-    13.62,
-    19.71
+    8.04,
+    13.37,
+    19.48
    ],
    "2028": [
-    13.83,
-    22.85,
-    32.92
+    14.0,
+    23.1,
+    33.21
    ]
   },
   "rows": [
    {
     "project": "OpenAI/Oracle/Vantage Frontier, Shackelford TX (VoltaGrid, 2.3-2.58 GW)",
     "2027": [
-     0.8,
-     1.4,
-     1.9
+     0.6,
+     1.1,
+     1.7
     ],
     "2028": [
-     0.0,
-     0.3,
-     0.8
+     0.1,
+     0.6,
+     1.1
     ]
    },
    {
@@ -1356,22 +1356,22 @@
     13.03
    ],
    "project_lens_p10_p50_p90": [
-    8.26,
-    13.62,
-    19.71
+    8.04,
+    13.37,
+    19.48
    ],
    "ws7_blend_p10_p50_p90": [
-    8.92,
-    12.15,
-    15.84
+    8.8,
+    12.03,
+    15.73
    ],
-   "p_blend_below_model_p50": 0.478,
-   "blend_minus_model_p50_nameplate_gw_p50": 0.15,
-   "blend_minus_model_p50_facility_gw_p50": 0.1,
+   "p_blend_below_model_p50": 0.496,
+   "blend_minus_model_p50_nameplate_gw_p50": 0.03,
+   "blend_minus_model_p50_facility_gw_p50": 0.02,
    "ws7_blend_facility_load_gw_p10_p50_p90": [
-    5.86,
-    8.11,
-    10.76
+    5.79,
+    8.03,
+    10.67
    ]
   },
   "2028": {
@@ -1386,22 +1386,22 @@
     25.63
    ],
    "project_lens_p10_p50_p90": [
-    13.83,
-    22.85,
-    32.92
+    14.0,
+    23.1,
+    33.21
    ],
    "ws7_blend_p10_p50_p90": [
-    15.7,
-    21.84,
-    28.68
+    15.78,
+    21.96,
+    28.82
    ],
-   "p_blend_below_model_p50": 0.435,
-   "blend_minus_model_p50_nameplate_gw_p50": 0.84,
-   "blend_minus_model_p50_facility_gw_p50": 0.55,
+   "p_blend_below_model_p50": 0.426,
+   "blend_minus_model_p50_nameplate_gw_p50": 0.96,
+   "blend_minus_model_p50_facility_gw_p50": 0.64,
    "ws7_blend_facility_load_gw_p10_p50_p90": [
-    10.34,
-    14.57,
-    19.46
+    10.39,
+    14.66,
+    19.56
    ]
   }
  },
@@ -1414,14 +1414,14 @@
      4.6
     ],
     "2027": [
-     12.2,
-     8.9,
-     15.8
+     12.0,
+     8.8,
+     15.7
     ],
     "2028": [
-     21.8,
-     15.7,
-     28.7
+     22.0,
+     15.8,
+     28.8
     ]
    },
    "_note": "[p50, p10, p90] new on-site nameplate; 2029-2030 left at the base."
@@ -2695,25 +2695,25 @@
   },
   "cumulative_onsite_nameplate_end_year_gw_p10_p50_p90": {
    "2028": [
-    30.66,
+    30.62,
     39.34,
-    49.01
+    49.04
    ],
    "2029": [
-    48.54,
-    62.51,
-    77.98
+    48.51,
+    62.5,
+    78.01
    ],
    "2030": [
-    65.8,
+    65.79,
     85.64,
-    107.6
+    107.62
    ]
   },
   "gas_burn_check": {
    "bcfd_if_all_run_p10_p50_p90": {
     "2028": [
-     3.02,
+     3.01,
      4.09,
      5.4
     ],
@@ -2729,9 +2729,9 @@
     ]
    },
    "onsite_load_end_2030_gw_p10_p50_p90": [
-    44.88,
-    58.8,
-    74.52
+    44.87,
+    58.79,
+    74.54
    ],
    "rystad_risked_bcfd_2030": 3.0,
    "nameplate_implied_by_rystad_gw": 28.5,

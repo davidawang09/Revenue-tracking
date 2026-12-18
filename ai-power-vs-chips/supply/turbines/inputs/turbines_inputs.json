@@ -919,17 +919,18 @@
   "rows": {
    "OpenAI/Oracle/Vantage Frontier, Shackelford TX (VoltaGrid, 2.3-2.58 GW)": {
     "2027": [
-     1.4,
-     0.8,
-     1.9
+     1.1,
+     0.6,
+     1.7
     ],
     "2028": [
-     0.3,
-     0.0,
-     0.8
+     0.6,
+     0.1,
+     1.1
     ],
     "anchors": [
-     "F: 115 MW online by Jun 2026 (Oracle); permit for 210 generators (700 MW); full build 2,582 MW; first customer delivery 1H 2027; more than 500 J624 engines (SemiAnalysis)."
+     "F: 115 MW online by Jun 2026 (Oracle); permit for 210 generators (700 MW); full build 2,582 MW; first customer delivery 1H 2027; more than 500 J624 engines (SemiAnalysis).",
+     "E (2026-12-18): 0.3 GW of the 2027 mode moved to 2028 (the 2027-2028 total is unchanged at 1.7 GW). The first data-center building is due in August 2027 and Oracle tested the engine plant with a 10 MW load bank in October 2026 (F2, trade press and Substack summaries of Oracle's calls); INNIO's 1.5 GW order of 300 engines for VoltaGrid (February 2026) delivers through 2028 (F2). The permit of 2026-11-19 (2,582 MW: 250 J620 and 370 J624 engines) raises the full build, not the 2027 pace."
     ]
    },
    "Oracle/OpenAI Project Jupiter NM (Bloom 2.45 GW)": {
