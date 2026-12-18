@@ -2069,7 +2069,8 @@ industry researchers; their numbers are [F, secondary]. Goldman Sachs's unit
 (IT load or facility power) and Morgan Stanley's conversion from chips to US
 power are not in the summaries. The weights are judgment; equal weights give
 54% for 2028. The credit, rent and lab-chain models were not re-run on the
-reconciled weights: WORKPLAN row 31.
+reconciled weights: WORKPLAN row 31 (done on 2026-12-18; see the next
+section).
 
 Where it is shown: the doc tab "Reconciliation with outside reports" (12
 sections, 5 charts), the main tab (bottom line, call table, scenario weights,
@@ -2077,6 +2078,115 @@ conviction, credit view, signposts, and the sixteenth "What changed" section),
 and the summary report (the call, the test section, sections 1, 2, 6, 7, 8
 and 9). Run `recon/build_recon.py` after each gap-model run, and then the
 summary report.
+
+## Credit, rent and lab chains by world (WORKPLAN row 31 (a), 2026-12-18)
+
+The test against outside reports (previous section) changed the weights of
+the gap model's 20 worlds. This step carries those weights through the three
+models that come after the gap model: credit (who carries idle capacity),
+rent (who earns the scarcity rent) and the lab chains (which campuses stand
+empty). The base results of the three models did not change, except for one
+new credit rule (below). Each output has a new block: `views` in
+`supply/credit/out/credit_balance.json` and `supply/chains/out/chains_balance.json`,
+`worlds` in `supply/rent/out/rent_balance.json`.
+
+**How** [E].
+
+- The gap model now saves the cumulative gap of each world (`cum_gap` in the
+  `recon_grid` cells; nothing else in the results changed). The credit and
+  chain scripts rebuild each draw's cumulative gap from the cell's P10, P50
+  and P90 with the two-piece rule that they already use for the base. Each
+  draw takes one cell with the cell's weight. Check: the inside view (our
+  power path 70%, the government pace 30%, our chips) gives back the base
+  exactly in both scripts.
+- Credit, one new input (`chip_deferral` in `supply/credit/inputs/credit_inputs.json`):
+  when chips wait for power, buyers take only part of the next year's chips
+  (50-90% in 2028, 25-65% in 2029, 15-45% in 2030); the rest are orders
+  deferred. This is the mirror of the rule for idle power. It changes the base
+  from 2028: the mean economic cost of idle chips goes from $29.2B to $28.7B
+  in 2028, $19.8B to $18.0B in 2029 and $19.5B to $14.4B in 2030 (a year).
+- Rent: each world's chip and power paths are the weighted P50s of its cells,
+  with chips less the orders deferred (credit views). Status rule: where power
+  is slow, the power links are one step tighter from 2028 and the chip links
+  one step looser; where money is ample, the chip links are one step tighter
+  from 2028; 2027 stays as in the base. Memory: the makers' case (shortage to
+  2030) where money is ample and power arrives; TrendForce's bear case (the
+  turn in 4Q27) where money caps chips and power is slow. Like the base rule,
+  this is a scenario tool, not a forecast.
+- Lab chains: chips, sites, slips and fills do not change. Only the model's
+  idle power (the cap in step 5) and the split of the pipeline move.
+
+**Credit: the risk changes place by world.** Mean expected economic cost,
+$B a year, idle chips | idle power:
+
+| World or view (weight) | 2028 | 2029 | 2030 |
+|---|---|---|---|
+| Money caps chips, power arrives (36%) | 26.6 \| 15.4 | 17.1 \| 39.8 | 13.9 \| 54.9 |
+| Money is ample, power arrives (29%) | 42.2 \| 10.7 | 42.6 \| 25.2 | 43.4 \| 34.3 |
+| Money caps chips, power is slow (19%) | 101.4 \| 0.9 | 127.5 \| 2.1 | 143.9 \| 3.4 |
+| Money is ample, power is slow (16%) | 131.0 \| 0.4 | 186.3 \| 0.5 | 223.0 \| 0.8 |
+| Reconciled weights | 62.1 \| 8.9 | 72.6 \| 22.1 | 80.7 \| 30.4 |
+| Inside view (before the test) | 28.7 \| 10.8 | 18.0 \| 30.3 | 14.4 \| 42.9 |
+
+- With the reconciled weights the expected cost of idle capacity is $71B in
+  2028 (inside view $40B), $95B in 2029 ($48B) and $111B in 2030 ($57B).
+  Idle chips cost about seven times idle power in 2028 (inside view: about
+  2.7 times).
+- Who holds the idle chips (reconciled, 2028, mean $B): the four large
+  buyers 26.0, neoclouds 18.3, labs 10.4, Oracle 5.8, others 1.7.
+- Idle chips held at the end of 2028, P50 (P90): reconciled 3.9 GW
+  (28.4 GW; $96B and $697B of IT); money caps chips and power is slow
+  16.5 GW ($404B); money is ample and power is slow 23.5 GW ($576B).
+- Orders deferred (reconciled, mean): $30B (1.2 GW) in 2028, $60B (2.5 GW) in
+  2029, $98B (4.0 GW) in 2030. Where power is slow: $50-97B in 2028 and
+  $157-276B in 2030. This is a risk for the suppliers' order books as well as
+  for the buyers.
+- Idle power is worst where money caps chips and power arrives (our base):
+  cash charges $10B in 2028 and $26B in 2030 (mean, base allocation), and
+  Oracle's charges are above 10% of its 2028 operating cash flow in 12% of
+  runs in 2028 and 34% in 2030 (reconciled: 7% and 18%).
+- [I] The two risks almost exclude each other: where power is slow, idle power
+  is near zero; where power arrives, idle chips cost three to ten times less.
+  A book that lends to both chip holders and landlords is hedged against the
+  world, not against the cycle.
+
+**Rent: the chip side keeps the pool in every world; memory makes the swing.**
+Pool P50, $B: 2027 / 2028 / 2030 (2028 by side: chips | power):
+
+| World | Pool | 2028 by side |
+|---|---|---|
+| Money caps chips, power arrives | 1,186 / 1,190 / 912 | 1,113 \| 76 |
+| Money is ample, power arrives | 1,237 / 1,660 / 2,225 | 1,583 \| 76 |
+| Money caps chips, power is slow | 1,125 / 956 / 703 | 894 \| 62 |
+| Money is ample, power is slow | 1,192 / 1,211 / 922 | 1,149 \| 62 |
+| Reconciled (each draw takes one world) | 1,191 / 1,247 / 1,039 | |
+| Base | 1,189 / 1,190 / 914 | |
+
+- Memory sets the swing: $449B in 2030 where money caps chips and power is
+  slow, $1,693B where money is ample and power arrives.
+- Rent that holds in all four worlds (2028 P50 range, $B): Nvidia 129-193,
+  TSMC 36-54, custom chips 44-77, turbines 8.8 (order books are locked),
+  generation owners 12.8 (capacity-market rule), transformers 5.9-6.4.
+- Where power is slow, rent moves to transformers (2030: $9.4B against $6.2B)
+  and electricians and contractors (2030: $17.5B against $12.4B). Shells earn
+  less in total (2030: $18B against $27B) because fewer GW are delivered,
+  although each GW earns more.
+
+**Lab chains: the split by holder does not change; the size does.** In every
+world the four large buyers hold 46-48% of the idle power at the end of 2028,
+neoclouds 21%, Oracle 15-16%, others 16% and the labs less than 1%. The
+model's idle power at the end of 2028 (mean) is 16.3 GW where money caps chips
+and power arrives, 10.8 GW where money is ample and power arrives, and
+0.2-0.9 GW where power is slow (reconciled 9.2 GW; inside view 11.9 GW).
+Oracle's run-rate charges at the end of 2028 are above 10% of its 2028
+operating cash flow in 18% of runs where money caps chips and power arrives,
+10% with the reconciled weights (inside view 13.5%) and less than 1% where
+power is slow.
+
+Run order: the gap model, the credit script, the chain script, the catalog,
+the rent script (it reads the credit views), the catalog again, then the
+reconciliation and the summary report. `recon/build_recon.py` gives the same
+output as before (checked).
 
 ## Dated releases checked against the model: the log (from 2026-12-14)
 
@@ -3096,9 +3206,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/us_share/build_us_share.py` | Workstream 12 (Monte Carlo): US share of global AI chips, 2026-2030. 2026 anchored to Epoch's customs data; 2027-2028 from the WS4c buyer mix with each buyer's moves abroad and an ex-US acceleration; 2029-2030 extended by trend (kept as `us_share_ws12`); cases china_reopens and ex_us_surge. Workstream 22 block (seed 20261220): 2029-2030 by buyer (WS21 GW by buyer x US share, moves abroad, a net term with five drivers) and by region (JLL supply growth), base = mean of the two lenses; a 12-region ledger of AI power added outside the US; cases ex-US surge, policy tight, China reopens and the ledger lens; a tornado on the 2030 share |
 | `supply/us_share/inputs/us_share_inputs.json` | Anchor adjustments (H2 shift, Taiwan, undeclared), each buyer's 2026 US share and moves abroad, the ex-US acceleration, later years and cases, each with its source and label; (WS22) the `ws22_2029_2030` block: each buyer's 2029-2030 moves abroad, the five drivers of the net term, JLL's regional growth, the 12-region ledger and the cases |
 | `supply/us_share/out/us_share_balance.json` | Output of the US-share script; `gap_model_cases.us_share_ws22` is the US share in `model/gap_model_v4.py` (v4.11: WS12 for 2026-2028, WS22 for 2029-2030); `gap_model_cases.us_share_ws12` is the v4.4-v4.10 path; the `ws22_2029_2030` block holds the lenses, the ledger, the cases, the tornado and the outside views |
-| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model |
+| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range |
 | `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases |
-| `supply/rent/out/rent_balance.json` | Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `valve`, `memo` (clouds and neoclouds) and `checks` |
+| `supply/rent/out/rent_balance.json` | Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks` |
 | `supply/dram/build_dram.py` | Workstream 24 (Monte Carlo, 100,000 draws): the memory balance 2026-2028. Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model |
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context` |
@@ -3111,10 +3221,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/bridge_to_grid/build_bridge.py` | Workstream 16 (Monte Carlo): on-site nameplate per GW of facility peak load (overbuild ob) by technology (spare units, hot-day and altitude derates, part-load margin, auxiliaries) and by year over the WS7 delivery mix; the bridge-to-grid double count (bridge share, switch lag, share of equipment that stays); named bridges, rules and gap-model cases; since WS20 its 2029-2030 mix and frames share come from the `ws20` block of the turbines output |
 | `supply/bridge_to_grid/inputs/bridge_inputs.json` | Derate and spare ranges by technology, bridge shares and switch lags, named bridge and on-site sites, and the rules (EPA NSPS KKKKa, PJM CIFP large-load additions, ERCOT Batch Zero), each with its source and label |
 | `supply/bridge_to_grid/out/bridge_balance.json` | Output of the bridge-to-grid script; `gap_model_cases.ws16` feeds `model/gap_model_v4.py` (v4.7) |
-| `supply/credit/build_credit.py` | Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices |
+| `supply/credit/build_credit.py` | Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices; (2026-12-18) order deferral from 2028 and `views`: the same steps on the reconciled weights, the outside view, equal weights and the four worlds of `recon/` |
 | `supply/credit/inputs/credit_inputs.json` | Holder and tenant shares, costs of funds, rent, owner, utility-minimum and on-site charges, cancellation shares and costs, exposures, market prices and the obligor map, each with its source and label |
-| `supply/credit/out/credit_balance.json` | Output of the credit script; it does not feed the gap model |
-| `supply/chains/build_chains.py` | Workstream 18 (Monte Carlo): lab chains site by site; 20 campuses with dated phases and slips, chips per chain from WS4c money x WS12 US weight x funder shares, the fill order (host, second fillers, bring-your-own-chips, re-letting), where idle power lands, eleven cases and the site-ledger split for WS17 |
+| `supply/credit/out/credit_balance.json` | Output of the credit script (with `views` by weight set and world from 2026-12-18); it does not feed the gap model |
+| `supply/chains/build_chains.py` | Workstream 18 (Monte Carlo): lab chains site by site; 20 campuses with dated phases and slips, chips per chain from WS4c money x WS12 US weight x funder shares, the fill order (host, second fillers, bring-your-own-chips, re-letting), where idle power lands, eleven cases and the site-ledger split for WS17; (2026-12-18) `views`: the same decomposition on other weight sets and the four worlds |
 | `supply/chains/inputs/chains_inputs.json` | Campuses (phases, slips, cancel and option odds, chain shares, hosts, carriers), funder shares, fill and re-let rates, the slip copula and sensitivities, each with its source and label |
 | `supply/chains/out/chains_balance.json` | Output of the lab-chain script; `for_credit_model.site_ledger_shares_2028` feeds the WS17 `site_ledger` case (copied into the credit inputs); it does not feed the gap model |
 | `supply/binding_map/build_binding_map.py` | Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws |
@@ -3201,11 +3311,12 @@ python3 -I supply/facility_power/build_facility_power.py supply/facility_power/i
 python3 -I supply/bridge_to_grid/build_bridge.py supply/bridge_to_grid/inputs/bridge_inputs.json supply/turbines/out/turbines_balance.json supply/bridge_to_grid/out/bridge_balance.json
 python3 -I model/gap_model_v4.py
 # Who carries idle capacity (credit view, workstream 17): reads the v4.11 gap results and the WS4c money model;
-# it does not feed the gap model, so run it after the gap model
+# it does not feed the gap model, so run it after the gap model. Its views block (row 31 (a)) also reads
+# recon/inputs/outside_reports.json (or a 6th argument) and the recon_grid cells of the gap results
 python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json
 # Lab chains, site by site (workstream 18): reads the WS4c money model, the WS12 US-share inputs, the v4.11 gap results
 # and the WS17 inputs; copy its for_credit_model shares into the credit inputs (idle_power.site_ledger) and re-run
-# the credit script if they change
+# the credit script if they change. Its views block also reads recon/inputs/outside_reports.json
 python3 -I supply/chains/build_chains.py supply/chains/inputs/chains_inputs.json supply/money/inputs/money_inputs.json supply/money/out/money_balance.json supply/us_share/inputs/us_share_inputs.json model/results/gap_results_v4.json supply/credit/inputs/credit_inputs.json supply/chains/out/chains_balance.json
 # The optics ban case and the racks inputs take US chips over global chips and the 2027 US power headroom from the
 # gap-model results by hand (model v4.7: 0.758 / 0.698 / 0.635 on the chip-count basis, which WS15, WS16, WS19 and WS20 leave
@@ -3223,7 +3334,8 @@ python3 -I supply/trackers/build_trackers.py supply/trackers/inputs/trackers_inp
 python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out
 # Economic rent by link (workstream 23): reads the gap results, the money model, the credit and US-share outputs and
 # the bottleneck ledger; it does not feed the gap model. After a model change run the catalog first (it rebuilds the
-# ledger), then this script, then the catalog again (it joins the rent notes to the ledger rows).
+# ledger), then this script, then the catalog again (it joins the rent notes to the ledger rows). Its worlds block
+# reads recon/inputs/outside_reports.json, the recon_grid cells and the credit views: run it after the credit script.
 # Memory balance (workstream 24): reads the HBM balance, the money inputs and output and the gap results; run it before
 # the catalog and the rent script. It does not change the base. Its for_money_case factors are copied by hand into the
 # 'money' block of model/inputs/chip_inputs_v4.json (memory_tax_factor), and its for_rent_model block into

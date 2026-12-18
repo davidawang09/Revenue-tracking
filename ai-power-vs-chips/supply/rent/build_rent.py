@@ -159,8 +159,9 @@ def run(over=None):
             add_scale = p0["stock_gw"][1]     # GW of IT in the 2026 stock (P50)
             eff = np.ones(N)                  # stock weighted by the yield multiplier of its signing year
             stock = np.ones(N)
+            pw_path = {y: (F["power_path"][str(y)] if "power_path" in F else power_us[y]) for y in YRS}   # world cases
             for y in YRS[1:]:
-                add = ls * power_us[y] / F["facility_to_it"] / add_scale
+                add = ls * pw_path[y] / F["facility_to_it"] / add_scale
                 stock = stock + add
                 eff = eff + add * sign[y - F["sign_lead_years"]]
                 path[y] = tot * eff
@@ -192,7 +193,11 @@ def run(over=None):
                 if zv is not None and str(y) in F["vol_path"]:
                     vol = tp(zv, *F["vol_path"][str(y)])
                 else:
-                    vol = g ** n if g is not None else 1.0 + ai * (DRV[F["driver"]][y] - 1.0)
+                    if g is not None:
+                        vol = g ** n
+                    else:
+                        dv = F["drv_path"][str(y)] if "drv_path" in F else DRV[F["driver"]][y]   # world cases give their own path
+                        vol = 1.0 + ai * (dv - 1.0)
                 path[y] = tot * vol * rep
                 # order-book links: the index is against 2026 ORDER prices, not against today's income statement
                 spot_p[y] = float(np.median(spot / B)) if B is not None else float(np.median(spot))
@@ -340,6 +345,121 @@ for name, c in CASES.items():
         "group_share_p50": {g: {str(y): round(float(np.median(v[y] / pl[y])), 3) for y in (2027, 2028, 2030)} for g, v in gp.items()},
     }
 
+# ---------- worlds (WORKPLAN row 31 (a), 2026-12-18): rent in the four worlds of the reconciliation ----------
+# Volume: each world's P50 paths = weighted mean of its cells' medians (gap results, recon_grid; reconciled weights
+# from recon/inputs/outside_reports.json). Chip volume is less the US orders that buyers defer when chips wait for
+# power (credit model views, mean GW). Status [E]: where power is slow, the power links stay one step tighter from 2028
+# and the chip links one step looser (chips wait for power, so buyers cut orders); where money is ample, the chip links
+# stay one step tighter from 2028. 2027 keeps the base states (2027 is mostly contracted). Memory: the makers' case
+# (shortage to 2030) where money is ample and power arrives; TrendForce's bear case (turn in 4Q27) where money caps chips
+# and power is slow; the base elsewhere. Generation owners keep the capacity-market rule. A scenario tool, like the
+# rule itself: not a forecast. All worlds use the same draws (common random numbers).
+STEPS = ["loose", "tight", "binds"]
+CHIP_LINKS = ("tsmc", "substrates", "optics", "racks", "nvidia", "custom_asic")
+POWER_LINKS = ("cooling_electrical", "turbines", "transformers", "shells", "labor_contractors")
+MEM_CASE = {"ample_arrives": "memory_shortage_to_2030", "caps_slow": "memory_turns_in_4q27"}
+_rp = os.path.join(ROOT, "recon", "inputs", "outside_reports.json")
+worlds_out = None
+if GAP.get("recon_grid") and os.path.exists(_rp):
+    RO = json.load(open(_rp))
+    RW = RO["weights"]["reconciled"]
+    FW = RO["four_worlds"]
+    CVW = CREDIT.get("views", {}).get("worlds", {})
+    cells = GAP["recon_grid"]["cells"]
+    base_lnk = {L["id"]: L for L in P["links"]}
+
+    def shift(state, k):
+        if state not in STEPS:          # capped / open (generation owners): set by the capacity-market rule
+            return state
+        return STEPS[max(0, min(2, STEPS.index(state) + k))]
+
+    worlds_out = {"basis": "Rent by link in the four worlds of the reconciliation (recon/). Volume: each world's P50 chip and "
+                           "power paths (weighted mean of its cells' medians in the gap model's recon_grid, reconciled weights), "
+                           "chips less the US orders that buyers defer when chips wait for power (credit model views). Status "
+                           "[E]: power slow -> power links one step tighter from 2028 and chip links one step looser; money "
+                           "ample -> chip links one step tighter from 2028; 2027 as in the base. Memory: makers' case where "
+                           "money is ample and power arrives, TrendForce's bear case where money caps chips and power is slow. "
+                           "Same draws in every world.", "worlds": {}}
+    wdraws = {}
+    for wd in FW["worlds"]:
+        kp, kc = FW["power"][wd["power"]], FW["chips"][wd["chips"]]
+        wts = {(a, b): RW["power"][a] * RW["chips"][b] for a in kp for b in kc
+               if RW["power"].get(a, 0) * RW["chips"].get(b, 0) > 0}
+        tw = sum(wts.values())
+        rows = {c: {r["year"]: r for r in cells[c[0]][c[1]]} for c in wts}
+        chip_w = {y: sum(w * rows[c][y]["chip_global"][1] for c, w in wts.items()) / tw for y in YRS}
+        pow_w = {y: sum(w * rows[c][y]["power_ai"][1] for c, w in wts.items()) / tw for y in YRS}
+        dfr = {y: float(CVW.get(wd["id"], {}).get("idle_chips", {}).get(str(y), {}).get("mean_orders_deferred_gw") or 0.0) for y in YRS}
+        chip_b = {y: chip_w[y] - dfr[y] for y in YRS}
+        ratio = {y: chip_b[y] / chips_global[y] for y in YRS}
+        drv = {"chips_global": {str(y): chip_b[y] / chips_global[2026] for y in YRS},
+               "nvidia_rev": {str(y): DRV["nvidia_rev"][y] * ratio[y] for y in YRS},
+               "custom_spend": {str(y): DRV["custom_spend"][y] * ratio[y] for y in YRS},
+               "power_us": {str(y): pow_w[y] / power_us[2026] for y in YRS}}
+        ch = (1 if wd["chips"] == "ample" else 0) + (-1 if wd["power"] == "slow" else 0)
+        pw = 1 if wd["power"] == "slow" else 0
+        over = {}
+        for lid, L in base_lnk.items():
+            F0 = L["forward"]
+            o = {}
+            if F0["driver"] in drv:
+                o["drv_path"] = drv[F0["driver"]]
+            if F0["driver"] == "lease_stock":
+                o["power_path"] = {str(y): pow_w[y] for y in YRS}
+            k = ch if lid in CHIP_LINKS else (pw if lid in POWER_LINKS else 0)
+            if k:
+                o["status"] = {**F0["status"], **{str(y): shift(F0["status"][str(y)], k) for y in (2028, 2029, 2030)}}
+            if o:
+                over[lid] = o
+        mc = MEM_CASE.get(wd["id"])
+        if mc:
+            for lid, o in CASES[mc]["over"].items():
+                over[lid] = {**over.get(lid, {}), **o}
+        ol, rd, ad, gpw, _ = run(over)
+        pl = {y: sum(rd[k][y] for k in rd) for y in YRS}
+        p_world = sum(RW["power"].get(a, 0) for a in kp) * sum(RW["chips"].get(b, 0) for b in kc)
+        wdraws[wd["id"]] = (p_world, pl, rd)
+        worlds_out["worlds"][wd["id"]] = {
+            "name": wd["name"], "p_world": round(p_world, 4), "memory_case": mc or "base",
+            "chip_status_shift_2028_2030": ch, "power_status_shift_2028_2030": pw,
+            "drivers_p50": {k: {y: round(v, 2) for y, v in d.items()} for k, d in drv.items()},
+            "chip_global_p50_gw": {str(y): round(chip_w[y], 1) for y in YRS},
+            "chip_global_bought_gw": {str(y): round(chip_b[y], 1) for y in YRS},
+            "power_ai_p50_gw": {str(y): round(pow_w[y], 1) for y in YRS},
+            "orders_deferred_mean_gw": {str(y): round(dfr[y], 2) for y in YRS},
+            "pool_b": {str(y): q(pl[y]) for y in YRS},
+            "by_side_p50_b": {s_: {str(y): round(float(np.median(sum(rd[L["id"]][y] for L in P["links"] if L["side"] == s_))), 1)
+                                   for y in YRS} for s_ in ("chips", "power")},
+            "by_link_p50_b": {lid: {str(y): round(float(np.median(rd[lid][y])), 1) for y in YRS} for lid in rd},
+            "group_p50_b": {g: {str(y): round(float(np.median(v[y])), 1) for y in YRS} for g, v in gpw.items()},
+            "status_used": {o_["id"]: o_["state_used"] for o_ in ol},
+        }
+    # link by link across the worlds: P50 in each world, the probability-weighted mean of those, min and max
+    pws = {w: worlds_out["worlds"][w]["p_world"] for w in worlds_out["worlds"]}
+    rob = {}
+    for lid in base_lnk:
+        r_ = {}
+        for y in (2027, 2028, 2030):
+            vals = {w: worlds_out["worlds"][w]["by_link_p50_b"][lid][str(y)] for w in worlds_out["worlds"]}
+            r_[str(y)] = {"by_world_p50_b": vals,
+                          "weighted_b": round(sum(vals[w] * pws[w] for w in vals) / sum(pws.values()), 1),
+                          "min_b": min(vals.values()), "max_b": max(vals.values()),
+                          "base_p50_b": round(float(np.median(rent_draws[lid][y])), 1)}
+        rob[lid] = r_
+    worlds_out["by_link"] = rob
+    # the pool across worlds: each draw takes one world with p_world (own stream); the same draws in every world
+    _ids = list(wdraws)
+    _cw = np.cumsum([wdraws[w][0] for w in _ids])
+    _cw = _cw / _cw[-1]
+    _pick = np.minimum(np.searchsorted(_cw, np.random.default_rng([SEED, 31]).random(N), side="right"), len(_ids) - 1)
+    mix = {y: np.zeros(N) for y in YRS}
+    for i_, w in enumerate(_ids):
+        sel = _pick == i_
+        for y in YRS:
+            mix[y][sel] = wdraws[w][1][y][sel]
+    worlds_out["pool_reconciled_b"] = {str(y): q(mix[y]) for y in YRS}
+    worlds_out["pool_base_b"] = {str(y): q(pool[y]) for y in YRS}
+
 # ---------- checks ----------
 cr = CREDIT["idle_power"]
 checks = {
@@ -399,6 +519,7 @@ res = {
     "rent_links": out_links,
     "links": links_for_ledger,
     "cases": case_out,
+    "worlds": worlds_out,
     "valve": valve,
     "memo": memo,
     "checks": checks,
@@ -425,3 +546,12 @@ print("group P50", json.dumps(res["pool"]["by_group_p50_b"]))
 for k, v in case_out.items():
     print("case %-26s pool 2028 %s 2030 %s | group 2030 %s" % (k, v["pool_b"]["2028"], v["pool_b"]["2030"], json.dumps({g: x["2030"] for g, x in v["group_p50_b"].items()})))
 print("memo", json.dumps({k: {kk: vv for kk, vv in v.items() if kk not in ("parts", "price_evidence", "note")} for k, v in memo.items()}))
+
+if worlds_out:
+    print("worlds: pool P50 2027 / 2028 / 2030 and by side 2028 (chips | power)")
+    for k, v in worlds_out["worlds"].items():
+        print("  %-14s p %.3f pool %s %s %s | 2028 %s | %s" % (k, v["p_world"], v["pool_b"]["2027"][1], v["pool_b"]["2028"][1], v["pool_b"]["2030"][1],
+              v["by_side_p50_b"]["chips"]["2028"], v["by_side_p50_b"]["power"]["2028"]))
+    print("  reconciled pool", worlds_out["pool_reconciled_b"], "base", worlds_out["pool_base_b"])
+    for lid, r in worlds_out["by_link"].items():
+        print("  %-20s 2028 %s  | 2030 %s" % (lid, json.dumps(r["2028"]["by_world_p50_b"]), json.dumps(r["2030"]["by_world_p50_b"])))

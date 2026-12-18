@@ -25,7 +25,7 @@ Method (per Monte Carlo draw, US facility GW at design peak, cumulative addition
     (chips in the pool would move); the rest of the model's idle power is in the pool, split by the pool's share
     of the 2027-2028 pipeline. This gives the 'site_ledger' allocation for WS17.
 """
-import json, math, sys
+import json, math, os, sys
 import numpy as np
 
 inp, mi_path, mb_path, us_path, gap_path, cr_path, out_path = sys.argv[1:8]
@@ -118,7 +118,8 @@ U_relet = rng.random(N)
 DC = I["decomposition"]
 z26 = rng.standard_normal(N)
 e_gap = {t: rng.standard_normal(N) for t in YRS}
-pick_base = rng.random(N) < float(DC["gap_model_weights"]["base"])
+U_pick = rng.random(N)                  # kept: the views by world pick their cells with the same uniform
+pick_base = U_pick < float(DC["gap_model_weights"]["base"])
 IPc = CR["idle_power"]
 U_pi = {g: rng.random(N) for g in GR}
 U_cost = {k: rng.random(N) for k in ["pue", "rent", "om", "td", "gen", "cov", "ons", "onsf"] + ["lease_" + g for g in GR]}
@@ -461,6 +462,55 @@ cases["jupiter_on_time"] = summ(run(slip_overrides={"jupiter": [0.5, 3]}))
 cases["all_sites_on_time"] = summ(run(no_slip=True))
 cases["anthropic_signs_2gw_more_for_2028"] = summ(run(sites=SITES + EXTRA))
 
+# ---------------- views by world (WORKPLAN row 31 (a), 2026-12-18) ----------------
+# The same decomposition on the cumulative gap of other weight sets: the inside view (our base 0.7 / the government
+# pace 0.3, which must equal the base above), the reconciled weights, and each of the four worlds of the
+# reconciliation (recon/inputs/outside_reports.json; cells of the gap model's recon_grid). Each draw takes one cell
+# with the cell's weight, by the same uniform that picks base or government pace above (common random numbers);
+# the cell's P10/P50/P90 rebuild the cumulative gap with the same two-piece rule. The pipeline is the weighted
+# energized P50 of the cells. Chips, sites, slips and fills do not change: only the model's idle power (the cap in
+# step 5) and the pipeline split move.
+views = None
+_rp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "recon", "inputs", "outside_reports.json")
+if G.get("recon_grid") and os.path.exists(_rp):
+    RO = json.load(open(_rp))
+    RWS = RO["weights"]
+    FW = RO["four_worlds"]
+    CELLS = G["recon_grid"]["cells"]
+
+    def view_inputs(wp, wc):
+        cw = [((a, b), float(wp[a]) * float(wc[b])) for a in wp for b in wc if float(wp[a]) * float(wc[b]) > 0]
+        tw = sum(w for _, w in cw)
+        cumw = np.cumsum([w / tw for _, w in cw])
+        pick = np.minimum(np.searchsorted(cumw, U_pick, side="right"), len(cw) - 1)
+        rows = {c: {r["year"]: r for r in CELLS[c[0]][c[1]]} for c, _ in cw}
+        cg = {}
+        for t in YRS:
+            arr = np.zeros(N)
+            for i, (c, _) in enumerate(cw):
+                sel = pick == i
+                arr[sel] = two_piece_lin(zg[t][sel], rows[c][t]["cum_gap"])
+            cg[t] = arr
+        pt = {2027: sum(w * rows[c][2027]["energized"][1] for c, w in cw) / tw}
+        pt[2028] = pt[2027] + sum(w * rows[c][2028]["energized"][1] for c, w in cw) / tw
+        return cg, pt, {"%s|%s" % c: round(w / tw, 4) for c, w in cw}
+
+    _cg0, _pt0 = cum_gap, pipe_total
+    views = {"basis": "The decomposition on the cumulative gap of other weight sets (recon/inputs/outside_reports.json; cells of "
+                      "the gap model's recon_grid). Chips, sites, slips and fills do not change; the model's idle power (the cap "
+                      "of step 5) and the pipeline split move. Each draw takes one cell by the same uniform that picks base or "
+                      "government pace in the base run.", "sets": {}, "worlds": {}}
+    for name in ("inside_view", "reconciled", "outside_view"):
+        cum_gap, pipe_total, wts = view_inputs({k: v for k, v in RWS[name]["power"].items()}, RWS[name]["chips"])
+        views["sets"][name] = {"weights": wts, **summ(run())}
+    for wd in FW["worlds"]:
+        wp = {a: RWS["reconciled"]["power"][a] for a in FW["power"][wd["power"]] if RWS["reconciled"]["power"].get(a, 0) > 0}
+        wc = {b: RWS["reconciled"]["chips"][b] for b in FW["chips"][wd["chips"]] if RWS["reconciled"]["chips"].get(b, 0) > 0}
+        cum_gap, pipe_total, wts = view_inputs(wp, wc)
+        views["worlds"][wd["id"]] = {"name": wd["name"], "weights": wts, **summ(run())}
+    cum_gap, pipe_total = _cg0, _pt0
+    views["check_inside_view_equals_base"] = all(views["sets"]["inside_view"][str(Y)] == cases["base"][str(Y)] for Y in YRS)
+
 # ---------------- checks ----------------
 checks = {}
 plan_openai_27_28 = sum(sum(mw for mw, d in s["phases"] if 2027 < d <= 2029) * s["chain_share"].get("OpenAI", [0, 0, 0])[1]
@@ -488,6 +538,7 @@ out = {
     "us_chips_2027_2028_gw": pct(us_total[2027] + us_total[2028], 1),
     "sites": site_rows,
     "cases": cases,
+    "views": views,
     "for_credit_model": {"site_ledger_shares_2028": {g: [BASE[2028]["site_ledger_shares"][g]["p10_p50_p90_when_idle"][0],
                                                           BASE[2028]["site_ledger_shares"][g]["idle_weighted"],
                                                           BASE[2028]["site_ledger_shares"][g]["p10_p50_p90_when_idle"][2]] for g in GR},
@@ -500,3 +551,9 @@ print(json.dumps(BASE[2028]["idle_dedicated_by_carrier"], indent=1))
 print(json.dumps(BASE[2028]["idle_dedicated_total"]), BASE[2028]["model_idle_power_end_gw"])
 print(json.dumps(out["for_credit_model"]))
 print(json.dumps(checks))
+if views:
+    print("views: 2028 model idle mean | Oracle dedicated idle P50 | idle by group mean")
+    for k, v in list(views["sets"].items()) + list(views["worlds"].items()):
+        x = v["2028"]
+        print("  %-14s %6.2f | %s | %s" % (k, x["model_idle_mean"], x["oracle_dedicated_idle_gw"][1], json.dumps(x["idle_by_group_mean"])))
+    print("  inside view equals base:", views["check_inside_view_equals_base"])

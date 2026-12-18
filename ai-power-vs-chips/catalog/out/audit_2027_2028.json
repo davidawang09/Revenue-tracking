@@ -1841,6 +1841,17 @@
    "d_p_2028": 0.076
   },
   {
+   "case": "recon_power_17gw_pace",
+   "gap_2027": 11.7,
+   "d_gap_2027": 15.3,
+   "p_chips_bind_2027": 0.005,
+   "d_p_2027": -0.707,
+   "gap_2028": 12.3,
+   "d_gap_2028": 24.5,
+   "p_chips_bind_2028": 0.011,
+   "d_p_2028": -0.913
+  },
+  {
    "case": "epoch_flat",
    "gap_2027": 5.8,
    "d_gap_2027": 9.4,
@@ -1850,6 +1861,17 @@
    "d_gap_2028": 9.5,
    "p_chips_bind_2028": 0.61,
    "d_p_2028": -0.314
+  },
+  {
+   "case": "recon_power_25gw_pace",
+   "gap_2027": 4.1,
+   "d_gap_2027": 7.7,
+   "p_chips_bind_2027": 0.226,
+   "d_p_2027": -0.486,
+   "gap_2028": 3.4,
+   "d_gap_2028": 15.6,
+   "p_chips_bind_2028": 0.305,
+   "d_p_2028": -0.619
   },
   {
    "case": "supply_delivers",
@@ -1883,6 +1905,17 @@
    "d_gap_2028": 5.4,
    "p_chips_bind_2028": 0.773,
    "d_p_2028": -0.151
+  },
+  {
+   "case": "recon_power_ms_supply",
+   "gap_2027": 1.7,
+   "d_gap_2027": 5.3,
+   "p_chips_bind_2027": 0.38,
+   "d_p_2027": -0.332,
+   "gap_2028": -7.0,
+   "d_gap_2028": 5.2,
+   "p_chips_bind_2028": 0.809,
+   "d_p_2028": -0.115
   },
   {
    "case": "gerstner_like_build",
@@ -2083,6 +2116,17 @@
    "d_p_2028": -0.052
   },
   {
+   "case": "recon_money_x1_3",
+   "gap_2027": -2.1,
+   "d_gap_2027": 1.5,
+   "p_chips_bind_2027": 0.63,
+   "d_p_2027": -0.082,
+   "gap_2028": -6.1,
+   "d_gap_2028": 6.1,
+   "p_chips_bind_2028": 0.751,
+   "d_p_2028": -0.173
+  },
+  {
    "case": "pue_1_2",
    "gap_2027": -5.0,
    "d_gap_2027": -1.4,
@@ -2114,6 +2158,17 @@
    "d_gap_2028": -0.3,
    "p_chips_bind_2028": 0.929,
    "d_p_2028": 0.005
+  },
+  {
+   "case": "recon_money_x1_2",
+   "gap_2027": -2.2,
+   "d_gap_2027": 1.4,
+   "p_chips_bind_2027": 0.635,
+   "d_p_2027": -0.077,
+   "gap_2028": -7.7,
+   "d_gap_2028": 4.5,
+   "p_chips_bind_2028": 0.805,
+   "d_p_2028": -0.119
   },
   {
    "case": "lbnl_cpu_flat",
@@ -2158,6 +2213,17 @@
    "d_gap_2028": 0.9,
    "p_chips_bind_2028": 0.902,
    "d_p_2028": -0.022
+  },
+  {
+   "case": "recon_money_x1_1",
+   "gap_2027": -2.6,
+   "d_gap_2027": 1.0,
+   "p_chips_bind_2027": 0.655,
+   "d_p_2027": -0.057,
+   "gap_2028": -9.7,
+   "d_gap_2028": 2.5,
+   "p_chips_bind_2028": 0.867,
+   "d_p_2028": -0.057
   },
   {
    "case": "ws13_share_only",
@@ -2603,21 +2669,21 @@
  "case_stats": {
   "2027": {
    "gap_p50_min": -21.7,
-   "gap_p50_max": 5.8,
+   "gap_p50_max": 11.7,
    "gap_p50_base": -3.6,
-   "cases_within_2gw_of_base": 56,
-   "p_chips_bind_min": 0.202,
+   "cases_within_2gw_of_base": 59,
+   "p_chips_bind_min": 0.005,
    "p_chips_bind_max": 1.0,
-   "cases_p_chips_bind_above_half": 64
+   "cases_p_chips_bind_above_half": 67
   },
   "2028": {
    "gap_p50_min": -49.3,
-   "gap_p50_max": 5.4,
+   "gap_p50_max": 12.3,
    "gap_p50_base": -12.2,
    "cases_within_2gw_of_base": 46,
-   "p_chips_bind_min": 0.307,
+   "p_chips_bind_min": 0.011,
    "p_chips_bind_max": 1.0,
-   "cases_p_chips_bind_above_half": 69
+   "cases_p_chips_bind_above_half": 73
   }
  },
  "sign_flips": {
@@ -2628,15 +2694,20 @@
     "gerstner_like_build",
     "onsite_tracker_pace",
     "power_at_gov_pace",
+    "recon_power_17gw_pace",
+    "recon_power_25gw_pace",
+    "recon_power_ms_supply",
     "supply_delivers"
    ],
-   "n_cases": 70
+   "n_cases": 76
   },
   "2028": {
    "power_binds_at_p50": [
+    "recon_power_17gw_pace",
+    "recon_power_25gw_pace",
     "supply_delivers"
    ],
-   "n_cases": 70
+   "n_cases": 76
   }
  },
  "rent_2027_2028": {

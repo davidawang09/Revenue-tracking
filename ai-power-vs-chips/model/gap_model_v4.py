@@ -613,7 +613,8 @@ if "recon_money" in CI and "low_2027" in CI:
             _rows = summarize(_r)
             RECON_GRID["cells"][_p][_c] = [
                 {"year": y, "chip_global": _rows[t]["chip_global"], "chip_us": _rows[t]["chip_us"], "total_on": _rows[t]["total_on"],
-                 "power_ai": _rows[t]["power_ai"], "gap": _rows[t]["gap"], "p_chips_bind": _rows[t]["p_chips_bind"],
+                 "power_ai": _rows[t]["power_ai"], "gap": _rows[t]["gap"], "cum_gap": _rows[t]["cum_gap"],
+                 "p_chips_bind": _rows[t]["p_chips_bind"],
                  "energized": _rows[t]["energized"], "cum_energized": _rows[t]["cum_energized"],
                  "idle_power_end": _rows[t]["idle_power_end"], "idle_chips_end": _rows[t]["idle_chips_end"],
                  "mean_idle_power_end": round(float(np.maximum(-_cum[:, t], 0).mean()), 2),

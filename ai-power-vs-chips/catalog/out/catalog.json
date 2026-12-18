@@ -1342,7 +1342,7 @@
    "files": [
     {
      "path": "supply/credit/build_credit.py",
-     "what": "Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices"
+     "what": "Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices; (2026-12-18) order deferral from 2028 and `views`: the same steps on the reconciled weights, the outside view, equal weights and the four worlds of `recon/`"
     },
     {
      "path": "supply/credit/inputs/credit_inputs.json",
@@ -1350,11 +1350,11 @@
     },
     {
      "path": "supply/credit/out/credit_balance.json",
-     "what": "Output of the credit script; it does not feed the gap model"
+     "what": "Output of the credit script (with `views` by weight set and world from 2026-12-18); it does not feed the gap model"
     }
    ],
    "n_files": 3,
-   "bytes": 150345,
+   "bytes": 272052,
    "record_counts": {
     "supply/credit/inputs/credit_inputs.json::exposures": 12,
     "supply/credit/inputs/credit_inputs.json::groups": 5,
@@ -1387,7 +1387,7 @@
    "files": [
     {
      "path": "supply/chains/build_chains.py",
-     "what": "Workstream 18 (Monte Carlo): lab chains site by site; 20 campuses with dated phases and slips, chips per chain from WS4c money x WS12 US weight x funder shares, the fill order (host, second fillers, bring-your-own-chips, re-letting), where idle power lands, eleven cases and the site-ledger split for WS17"
+     "what": "Workstream 18 (Monte Carlo): lab chains site by site; 20 campuses with dated phases and slips, chips per chain from WS4c money x WS12 US weight x funder shares, the fill order (host, second fillers, bring-your-own-chips, re-letting), where idle power lands, eleven cases and the site-ledger split for WS17; (2026-12-18) `views`: the same decomposition on other weight sets and the four worlds"
     },
     {
      "path": "supply/chains/inputs/chains_inputs.json",
@@ -1399,7 +1399,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 123677,
+   "bytes": 150321,
    "record_counts": {
     "supply/chains/inputs/chains_inputs.json::sites": 20,
     "supply/chains/inputs/chains_inputs.json::sources": 36
@@ -1432,7 +1432,7 @@
    "files": [
     {
      "path": "supply/rent/build_rent.py",
-     "what": "Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model"
+     "what": "Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range"
     },
     {
      "path": "supply/rent/inputs/rent_inputs.json",
@@ -1440,11 +1440,11 @@
     },
     {
      "path": "supply/rent/out/rent_balance.json",
-     "what": "Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `valve`, `memo` (clouds and neoclouds) and `checks`"
+     "what": "Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks`"
     }
    ],
    "n_files": 3,
-   "bytes": 145787,
+   "bytes": 192512,
    "record_counts": {
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
@@ -1677,11 +1677,11 @@
    "files": [
     {
      "path": "recon/build_recon.py",
-     "what": null
+     "what": "The reconciliation: scores 20 model outputs against the outside figures, blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own"
     },
     {
      "path": "recon/inputs/outside_reports.json",
-     "what": null
+     "what": "Hand-kept database of outside reports (2026-12-16): 41 sources, 54 figures on our basis (publisher, date, label, quality grade, value as published, conversion), 28 evidence items, 20 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds"
     },
     {
      "path": "recon/out/recon.json",
@@ -1820,7 +1820,7 @@
     }
    ],
    "n_files": 22,
-   "bytes": 1653123,
+   "bytes": 1659810,
    "record_counts": {
     "model/results/gap_results_v4.json::scenarios": 76
    },
