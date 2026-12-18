@@ -1,0 +1,101 @@
+{
+  "_about": "WP31 (2026-12-18): inputs for the chip chain, wafers to tokens, 2025-2030 (chain/build_chain.py). Most values come from the workstream outputs that the script reads; this file holds only what those outputs do not: 2025 references, per-product packages per logic wafer and HBM per package for 2025-2026 products, vendor revenue actuals, token throughput by chip class, the use factors for tokens, and the token-demand checks. Hand-kept: edit the text, do not re-dump. Ranges are [low, mode, high] for triangular draws. Labels: F = company release or primary page; Fs = search text or a second-hand report; E = our estimate.",
+  "_sources": {
+    "nvidia_q4fy26": "Nvidia Q4 and fiscal 2026 results (search text): Q4 data center $62.3B, up 75% on a year earlier; fiscal 2026 data center $193.7B; total $215.9B. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+    "broadcom_fy25": "Broadcom Q4 and fiscal 2025 (search text): AI revenue about $20B in fiscal 2025 (+65%); Q4 AI semiconductor revenue $6.5B; Q1 fiscal 2026 AI guide $8.2B, double a year earlier. https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2025 ; https://www.fool.com/earnings/call-transcripts/2025/12/12/broadcom-avgo-q4-2025-earnings-call-transcript/",
+    "amd_2025": "AMD fourth quarter and full year 2025 (search text): data center segment $16.6B (+32%), Instinct not broken out; Q4 MI308 sales to China about $0.39B. https://ir.amd.com/news-events/press-releases/detail/1276/amd-reports-fourth-quarter-and-full-year-2025-financial-results",
+    "cowos_2025": "TSMC CoWoS about 35k wafers a month in late 2024 and about 80k by the end of 2025 (search text); DigiTimes: CoWoS and CoWoS-like capacity +48% in 2026 to 1.313M wafers; UBS: Nvidia 678k CoWoS wafers in 2026, almost +40% on 2025. https://apps.digitimes.com/news/a20251210PD218.html ; https://wccftech.com/nvidias-cowos-demand-is-expected-to-see-a-massive-yearly-rise-driven-by-strong-orders/amp/",
+    "cowos_ms_2027": "Morgan Stanley via Wccftech (search text): industry CoWoS demand +93% to 2.7M wafers in 2027; Nvidia 1.2M (+57%), 45.6% of the total (53.4% in 2026); AMD 530k (+308% from 130k), with CPUs. https://wccftech.com/nvidias-cowos-ai-chip-packaging-demand-to-be-foreshadowed-in-2027-by-amd-due-to-agentic-ai-cpu-ramp-says-morgan-stanley",
+    "hbm_tf": "TrendForce (search text): AI chips lift HBM demand more than 130% in 2025 and more than 70% in 2026; HBM shipments above 30 billion Gb (3.75 EB) in 2026, a May 2025 forecast. https://www.trendforce.com/presscenter/news/20251030-12762.html ; https://trendforce.com/presscenter/news/20250522-12589.html",
+    "inferencemax": "SemiAnalysis InferenceMAX (search text): throughput per all-in provisioned utility MW, facility overhead included; HGX H100 about 0.9M tokens/s per MW and HGX B200 about 2.8M on gpt-oss-120B (October 2025); H100 on DeepSeek-R1 about 0.54M at 45 tokens/s per user and 0.11M at 97 tokens/s per user; MI300X 0.75M and MI355X 2.55M at 90 tokens/s per user. https://newsletter.semianalysis.com/p/inferencemax-open-source-inference",
+    "inferencemax_count": "InferenceMAX issue 293: the per-MW figures count processed plus generated tokens (input and output). https://github.com/InferenceMAX/InferenceMAX/issues/293",
+    "inferencex_gb200_b200": "InferenceX blog (search text): DeepSeek-R1 FP4, 1k/1k, Dynamo TRT-LLM: GB200 NVL72 about 4,130 tokens/s per GPU at 125 tokens/s per user against about 941 on HGX B200 (4.4x). https://inferencex.semianalysis.com/blog/gb200-nvl72-vs-b200-disagg-deepseek-r1-fp4-dynamo-trt",
+    "inferencex_gb200_mi355x": "InferenceX comparison (search text): DeepSeek-R1, 8k/1k: GB200 about 11,532 tokens/s per chip at 93 tokens/s per user against 7,706 on MI355X; 4,192 against 2,021 at 162 tokens/s per user. https://inferencex.semianalysis.com/compare/deepseek-r1-gb200-vs-mi355x/8k-1k",
+    "nvidia_gb300_hopper": "Nvidia developer blog (search text), citing InferenceX: GB300 NVL72 up to 50x the throughput per MW of Hopper and 35x lower token cost on DeepSeek-R1. https://developer.nvidia.com/blog/scaling-token-factory-revenue-and-ai-efficiency-by-maximizing-performance-per-watt/",
+    "nvidia_rubin_gb300": "Nvidia developer blog (search text): Vera Rubin NVL72 up to 30x the AI-factory throughput per MW of GB300 NVL72 at 160 tokens/s per user (DeepSeek V4-Pro agentic workload); GB300 NVL72 about 80x H200 NVL8 per MW. A vendor peak claim. https://developer.nvidia.com/blog/nvidia-vera-rubin-and-blackwell-set-a-new-standard-for-agentic-ai-performance-per-watt/",
+    "coreweave_rubin": "CoreWeave (search text): measured Vera Rubin NVL72 at 10x the tokens per second per MW of GB200 NVL72 on DeepSeek-R1 at a matched interactivity target. https://www.coreweave.com/blog/nvidia-vera-rubin-nvl72-on-coreweave-10x-more-tokens-per-megawatt-than-blackwell",
+    "sa_rubin": "SemiAnalysis benchmark as reported (search text): Rubin NVL72 nearly 37M tokens/s per MW at 150 tokens/s per user, about 7.2x the best GB300 setup; 2.72x at 200 tokens/s per user; pre-release software. https://news.lavx.hu/article/rubin-nvl72-delivers-67x-performance-per-dollar-on-agentic-inference-semianalysis-benchmark-finds",
+    "google_tokens": "Alphabet: 3.2 quadrillion tokens a month across surfaces (I/O, May 2026; June 2026 investor presentation: 9.7 trillion a month two years earlier, more than 300x); 480 trillion a month at I/O 2025. First-party model APIs: 22 billion tokens a minute (Q2 2026 release); nearly 32 billion a minute, more than 4x a year earlier and +40% on the quarter (Q3 2026 release, 2026-10-28). All search text. https://blog.google/alphabet/investor-presentation-june-2026/ ; https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000066/googexhibit991q22026.htm ; https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm ; https://techjacksolutions.com/ai-brief/google-reports-32-quadrillion-monthly-tokens-at-io-2026-the/",
+    "openai_tokens": "OpenAI API (search text, second-hand): about 6 billion tokens a minute at DevDay 2025 (October 2025); more than 15 billion a minute in March 2026. https://businessanalytics.substack.com/p/openais-api-hits-15-billion-tokens",
+    "microsoft_tokens": "Microsoft Q3 FY2026 call (search text): more than 300 Foundry customers on track to process over a trillion tokens a year; token volumes up 30% on the quarter. https://futurumgroup.com/insights/microsoft-q3-fy-2026-earnings-show-cloud-growth-with-capacity-still-tight/",
+    "inference_share": "Inference share of AI compute (search text): Deloitte forecasts about two-thirds in 2026 (about one third in 2023); an Epoch-based view has training at about 70% of compute in 2026-2028; Epoch put OpenAI's 2024 compute at about $2B of inference against $5B of research and training. Wide disagreement. https://cryptobriefing.com/epoch-ai-inference-surpass-training-2030/ ; https://presenc.ai/research/inference-vs-training-compute-split-2026"
+  },
+  "ref_2025": {
+    "cowos_tsmc_m_wafers": {"range": [0.62, 0.69, 0.76], "label": "E from Fs", "basis": "A straight line from about 35k wafers a month at the end of 2024 to about 80k at the end of 2025 averages about 57k a month (cowos_2025)"},
+    "cowos_industry_m_wafers": {"value": 0.887, "label": "E from Fs", "basis": "DigiTimes: CoWoS and CoWoS-like capacity of 1.313M wafers in 2026 is +48% on 2025 (cowos_2025)"},
+    "hbm_supply_eb": {"range": [2.3, 2.5, 2.7], "label": "E from Fs", "basis": "Our 2026 supply (4.27 EB, WS3) / TrendForce's 'more than 70%' growth in 2026 (hbm_tf)"},
+    "hbm_share_of_dram_wafers_end_2025": {"value": 0.18, "label": "Fs", "basis": "TrendForce, as in supply/hbm/inputs/hbm_inputs.json"},
+    "us_power_added_gw": {"value": 12.4, "label": "E", "basis": "The model's 2025 base (recon back-test bt_2025_adds: S&P / 451 Research +12.9 GW of grid power)"},
+    "pre_2024_fleet_gw": {"range": [2.5, 4.0, 6.0], "label": "E", "basis": "Accelerators shipped before 2024 that still run (A100, early H100, TPU v4 and v5e), facility GW on the model's basis; Epoch's counts start in 2024. Out of service by 2029: half in 2028, all in 2029"}
+  },
+  "logic_ppw": {
+    "_note": "Accelerator packages per logic wafer start (tracker basis, as WS4b), for the products that WS4b does not list. P50 values; the WS4b list is read from supply/logic_wafers/inputs/logic_inputs.json. Node is the leading-edge die only (IO dies on N6 and host chips are not counted here).",
+    "Nvidia H100/H200": {"ppw": 22, "node": "N4", "label": "E", "basis": "One 814 mm2 die per package; about half the textbook good dies, as the trackers count Blackwell"},
+    "Nvidia H20": {"ppw": 22, "node": "N4", "label": "E", "basis": "Same die as H100"},
+    "Google TPU v5e": {"ppw": 40, "node": "N5", "label": "E", "basis": "Small single die"},
+    "Google TPU v5p": {"ppw": 25, "node": "N5", "label": "E", "basis": "Large single die"},
+    "Google TPU v6e": {"ppw": 32, "node": "N4", "label": "E", "basis": "Single die, smaller than H100"},
+    "AMD MI300X": {"ppw": 55, "node": "N5", "label": "E", "basis": "Eight ~115 mm2 XCDs per package on N5; four IODs on N6 not counted"},
+    "AMD MI300A": {"ppw": 70, "node": "N5", "label": "E", "basis": "Six XCDs and three CPU dies"},
+    "AMD MI325X": {"ppw": 55, "node": "N5", "label": "E", "basis": "As MI300X"},
+    "AMD MI308X": {"ppw": 70, "node": "N5", "label": "E", "basis": "Cut-down MI300 for China"},
+    "AMD MI350X": {"ppw": 50, "node": "N3", "label": "E", "basis": "As MI355X in WS4b"},
+    "Amazon Trainium2": {"ppw": 36, "node": "N5", "label": "Fs", "basis": "WS4b: Morgan Stanley about 30k wafers and Epoch 1.08M units in 2025"}
+  },
+  "hbm_gb_per_package": {
+    "_note": "HBM per package for products outside WS3's 2027 list; public spec values (E: not re-opened in this session). WS3 values are used for its 13 products.",
+    "Nvidia H100/H200": 110, "Nvidia H20": 96, "Nvidia B200": 192, "Nvidia B300": 288, "Nvidia R200": 288,
+    "Google TPU v5e": 16, "Google TPU v5p": 95, "Google TPU v6e": 32, "Google TPU v7": 192, "Google TPU v8i": 288,
+    "AMD MI300X": 192, "AMD MI300A": 128, "AMD MI325X": 256, "AMD MI308X": 192, "AMD MI350X": 288, "AMD MI355X": 288, "AMD Instinct MI450": 432,
+    "Amazon Trainium2": 96, "Amazon Trainium3": 144,
+    "Huawei Ascend 910B": 64, "Huawei Ascend 910C": 128, "Huawei Ascend 950PR": 128, "Cambricon Siyuan 590": 64,
+    "vr300_2028_on": 384, "other_2026": 200
+  },
+  "vendor_revenue": {
+    "nvidia": {"fy26_dc_b": 193.7, "q4fy26_dc_b": 62.3, "q4fy26_dc_yoy": 0.75, "label": "Fs", "basis": "nvidia_q4fy26. CY2025 = FY26 (Feb 2025-Jan 2026) - January 2026 (1/3 of Q4 FY26) + January 2025 (1/3 of Q4 FY25 = 62.3 / 1.75)"},
+    "broadcom": {"fy25_ai_b": 20.0, "q1fy26_ai_b": 8.4, "q1fy26_guide_yoy": 2.0, "label": "Fs", "basis": "broadcom_fy25; Q1 FY26 AI revenue $8.4B as in money_inputs (cy2026_basis). Q1 FY25 = the Q1 FY26 guide $8.2B / 2. CY2025 = FY25 (Nov 2024-Oct 2025) - Nov-Dec 2024 (2/3 of Q1 FY25) + Nov-Dec 2025 (2/3 of Q1 FY26)"},
+    "amd": {"dc_2025_b": 16.6, "ai_gpu_2025_b": [5.5, 6.5, 7.5], "label": "Fs and E", "basis": "amd_2025: data center $16.6B; Instinct not broken out. AI GPU revenue about $6.5B (E): more than $5B in 2024, the MI308 export charge in Q2 2025, the MI350 ramp in Q4"}
+  },
+  "tokens": {
+    "_note": "Fleet token capacity. Reference workload: a frontier mixture-of-experts model (DeepSeek-R1 class, about 37B active of 671B parameters) served at about 100-150 tokens/s per user. Tokens are processed plus generated (input and output), as InferenceMAX counts them and as the token counts of Google and OpenAI are stated. Throughput is per all-in MW (facility overhead included), which is the model's facility-GW basis (WS15: facility W is about 1.9x chip TDP).",
+    "tokens_per_s_per_mw_m": {
+      "hopper": {"range": [0.1, 0.3, 0.55], "label": "E from Fs", "basis": "H100 on DeepSeek-R1: 0.54M at 45 and 0.11M at 97 tokens/s per user (inferencemax). H100 0.9M and MI300X 0.75M on gpt-oss-120B or at 90 tokens/s per user are on a model with about 7x fewer active parameters, so above this class's range"},
+      "blackwell": {"range": [1.0, 2.5, 5.5], "label": "E from Fs", "basis": "GB200 NVL72 4,130 tokens/s per GPU at 125 tokens/s per user over 2.6 kW all-in (WS15) = 1.6M (inferencex_gb200_b200, early software); GB300 NVL72 about 5M (Rubin's 37M is 7.2x the best GB300, sa_rubin; 50x Hopper's 0.11M, nvidia_gb300_hopper); HGX B200 0.36M at 125 tokens/s per user (941 per GPU). The class mixes NVL72 racks, 8-GPU servers, TPU v7, MI355X and Trainium3, so the mode sits below GB300"},
+      "rubin": {"range": [6.0, 12.0, 37.0], "label": "E from Fs", "basis": "CoreWeave measured 10x GB200 NVL72 per MW at matched interactivity (coreweave_rubin): 12-16M at GB200's 1.2-1.6M; SemiAnalysis 37M at 150 tokens/s per user on pre-release software (sa_rubin) as the top; Nvidia's 'up to 30x GB300' (nvidia_rubin_gb300) is a peak claim and is left out"},
+      "annual_gain_after_2028": {"range": [1.1, 1.4, 1.8], "label": "E", "basis": "Tokens per MW of each new year's chips against the year before, from 2029 (Rubin Ultra in Kyber racks, Feynman, TPU 9, Trainium 5, MI500): Nvidia's yearly cadence; the gains at fixed interactivity are smaller than the vendors' peak claims. VR300 (Rubin Ultra) takes one year of gain"},
+      "pre_2024_vs_hopper": {"value": 0.5, "label": "E", "basis": "A100, TPU v4 and early H100 on older software"}
+    },
+    "product_class": {
+      "_note": "Class of each product for tokens per MW (E). Custom chips of 2027 (TPU 8t, TPU 8i, Trainium4) are put with Rubin; MTIA, Maia and OpenAI's first XPU with Blackwell. China's chips are with Hopper.",
+      "hopper": ["h100", "tpu6e", "trn2", "mi300", "Nvidia H100/H200", "Nvidia H20", "Google TPU v5e", "Google TPU v5p", "Google TPU v6e", "AMD MI300X", "AMD MI300A", "AMD MI325X", "AMD MI308X", "Amazon Trainium2", "Huawei Ascend 910B", "Huawei Ascend 910C", "Huawei Ascend 950PR", "Cambricon Siyuan 590"],
+      "blackwell": ["b200", "b300", "tpu7", "trn3", "mi350", "mi355", "other_2026", "mtia", "maia", "openai_xpu", "Nvidia B200", "Nvidia B300", "Google TPU v7", "AMD MI350X", "AMD MI355X", "Amazon Trainium3"],
+      "rubin": ["r200", "mi450", "tpu8t", "tpu8i", "trn4", "Nvidia R200", "AMD Instinct MI450", "Google TPU v8i"],
+      "rubin_next": ["vr300"]
+    },
+    "service_life_years": {"value": 6, "label": "E", "basis": "A chip shipped in year v serves from v (half the year) to v+5 and is out from v+6; H100s of 2023 still rent in 2026"},
+    "in_year_share": {"value": 0.5, "label": "E", "basis": "Chips shipped during a year serve on average half of it"},
+    "use": {
+      "inference_share": {
+        "2025": {"range": [0.3, 0.4, 0.5]}, "2026": {"range": [0.4, 0.5, 0.65]}, "2027": {"range": [0.45, 0.55, 0.7]},
+        "2028": {"range": [0.5, 0.6, 0.75]}, "2029": {"range": [0.5, 0.6, 0.75]}, "2030": {"range": [0.5, 0.65, 0.8]},
+        "label": "E from Fs", "basis": "inference_share: Deloitte about two-thirds in 2026; an Epoch-based view 30% in 2026-2028; OpenAI 2024 about 30%. The rest of the fleet trains, runs research and post-training (RL), and sits in reserve"
+      },
+      "average_load": {"range": [0.35, 0.5, 0.65], "label": "E", "basis": "Serving fleets are sized for the daily peak; the OpenRouter bridge uses 0.4-0.5"},
+      "workload_factor": {"range": [0.3, 0.6, 1.2], "label": "E", "basis": "Real requests against the reference: long agentic contexts and larger models cost more per token; small models (Flash class) and cached reads cost less. Checked against Google below"}
+    },
+    "google_check": {
+      "tokens_per_month": 3.2e15, "date": "2026-05", "label": "F", "basis": "google_tokens (all surfaces)",
+      "fleet_from_epoch": "Google TPUs shipped 2024, 2025, Q1 2026 and half of Q2 2026 (supply/accelerators/out/epoch_rollup.json), plus pre-2024 TPUs",
+      "pre_2024_tpu_gw": {"range": [0.5, 0.8, 1.2], "label": "E", "basis": "TPU v4 and v5e before 2024"},
+      "share_used_for_google_tokens": {"range": [0.6, 0.75, 0.9], "label": "E", "basis": "Part of the TPU fleet serves Anthropic and other cloud customers, whose tokens are not in Google's count"}
+    },
+    "demand": {
+      "google_all_surfaces_per_month": [{"date": "2024-06", "tokens": 9.7e12}, {"date": "2025-05", "tokens": 4.8e14}, {"date": "2026-05", "tokens": 3.2e15}],
+      "google_api_per_minute": [{"date": "2026-07", "tokens": 2.2e10}, {"date": "2026-10", "tokens": 3.2e10, "yoy": 4.0, "qoq": 1.4}],
+      "openai_api_per_minute": [{"date": "2025-10", "tokens": 6e9}, {"date": "2026-03", "tokens": 1.5e10}],
+      "microsoft_token_volume_qoq": {"value": 1.3, "date": "2026-03 quarter"},
+      "openrouter_paid_tokens_jan_to_nov_2026": {"value": 52, "file": "demand/out/openrouter_bridge.json"},
+      "label": "F and Fs", "basis": "google_tokens, openai_tokens, microsoft_tokens; OpenRouter State of AI 2026"
+    }
+  }
+}

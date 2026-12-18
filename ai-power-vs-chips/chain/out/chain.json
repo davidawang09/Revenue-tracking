@@ -1,0 +1,2149 @@
+{
+ "_about": "WP31 (2026-12-18): the chip chain, wafers to tokens, 2025-2030, on the model's basis (facility GW = chip TDP x 1.9; non-China vendors unless marked). Triples are [P10, P50, P90]. Steps 1-7 read the workstream outputs; step 8 draws the token inputs and the fleet. See chain/build_chain.py.",
+ "basis": {
+  "seed": 2026121831,
+  "draws": 40000,
+  "inputs": "chain/inputs/chain_inputs.json",
+  "gap_model": "model/results/gap_results_v4.json (v4.11)",
+  "units_2026": "Epoch's 2026 count by product scaled to the model's 29.7 GW (x1.097)",
+  "units_2027_2030": "platform GW (2027: mean of the money split and the after-caps split; 2028-2030: money split) x WS15 product mix / (1.9 x TDP)",
+  "platform_share": {
+   "2027": {
+    "nvidia": 0.586,
+    "custom": 0.349,
+    "amd": 0.065
+   },
+   "2028": {
+    "nvidia": 0.494,
+    "custom": 0.433,
+    "amd": 0.074
+   },
+   "2029": {
+    "nvidia": 0.444,
+    "custom": 0.48,
+    "amd": 0.076
+   },
+   "2030": {
+    "nvidia": 0.403,
+    "custom": 0.519,
+    "amd": 0.078
+   }
+  }
+ },
+ "step1_wafers": {
+  "2025": {
+   "accelerator_logic_dies_k": 594.0,
+   "by_node_k": {
+    "N3": 22.0,
+    "N4": 529.0,
+    "N5": 43.0
+   },
+   "n3_n2_need_with_hosts_switches_nics_k": 29.0,
+   "n3_n2_need_calibrated_ws4b_k": 33.0,
+   "tsmc_ai_n3_starts_2025_k": 203.0,
+   "_note_2025": "2025 AI starts on N3 (15% of N3) were mostly for 2026 chips; 2025's accelerators were on N4 and N5",
+   "tsmc_n3_all_k": 1353.0,
+   "tsmc_n2_all_k": 103.0,
+   "cowos_capacity_k": {
+    "tsmc": [
+     620.0,
+     690.0,
+     760.0
+    ],
+    "emib": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "label": "E from Fs",
+    "industry_p50": 887.0
+   },
+   "dram_k_wpm_year_end": [
+    1856.0,
+    1907.0,
+    1957.0
+   ],
+   "hbm_k_wpm": [
+    334.0,
+    343.0,
+    352.0
+   ],
+   "hbm_wafers_m_per_year": 4.12,
+   "hbm_share_of_dram_wafers": 0.18
+  },
+  "2026": {
+   "accelerator_logic_dies_k": 1239.0,
+   "by_node_k": {
+    "N2": 7.0,
+    "N3": 382.0,
+    "N4": 817.0,
+    "N5": 33.0
+   },
+   "n3_n2_need_with_hosts_switches_nics_k": 514.0,
+   "n3_n2_need_calibrated_ws4b_k": 581.0,
+   "tsmc_ai_n3_n2_supply_k": 718.0,
+   "logic_use_of_ai_supply": 0.81,
+   "tsmc_n3_all_k": 1873.0,
+   "tsmc_n2_all_k": 766.0,
+   "cowos_capacity_k": {
+    "tsmc": [
+     1275.0,
+     1275.0,
+     1275.0
+    ],
+    "emib": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "label": "Fs (Goldman; DigiTimes)",
+    "industry_p50": 1313.0
+   },
+   "cowos_for_accelerators_k": 1148.0,
+   "cowos_needed_at_chip_count_k": 1159.0,
+   "kw_per_cowos_wafer": 25.6,
+   "dram_k_wpm_year_end": [
+    2041.0,
+    2100.0,
+    2160.0
+   ],
+   "dram_wafers_m_per_year": 23.6,
+   "hbm_k_wpm": [
+    375.0,
+    407.0,
+    440.0
+   ],
+   "hbm_wafers_m_per_year": 4.88,
+   "hbm_share_of_dram_wafers": 0.194,
+   "nand_bit_supply_index_2026_1": 1.0
+  },
+  "2027": {
+   "accelerator_logic_dies_k": 1419.0,
+   "by_node_k": {
+    "N2": 36.0,
+    "N3": 1094.0,
+    "N4": 289.0
+   },
+   "n3_n2_need_with_hosts_switches_nics_k": 1493.0,
+   "n3_n2_need_calibrated_ws4b_k": 1687.0,
+   "tsmc_ai_n3_n2_supply_k": 1878.0,
+   "logic_use_of_ai_supply": 0.9,
+   "tsmc_n3_all_k": 2491.0,
+   "tsmc_n2_all_k": 1529.0,
+   "cowos_capacity_k": {
+    "tsmc": [
+     2040.0,
+     2400.0,
+     2730.0
+    ],
+    "emib": [
+     120.0,
+     180.0,
+     240.0
+    ],
+    "label": "Fs (TrendForce +60% low, Goldman 2.73M high; Intel EMIB-T)"
+   },
+   "cowos_for_accelerators_k": 2323.0,
+   "cowos_needed_at_chip_count_k": 1575.0,
+   "kw_per_cowos_wafer": 26.1,
+   "dram_k_wpm_year_end": [
+    2307.0,
+    2380.0,
+    2453.0
+   ],
+   "dram_wafers_m_per_year": 26.2,
+   "hbm_k_wpm": [
+    536.0,
+    582.0,
+    629.0
+   ],
+   "hbm_wafers_m_per_year": 6.98,
+   "hbm_share_of_dram_wafers": 0.245,
+   "nand_bit_supply_index_2026_1": 1.28
+  },
+  "2028": {
+   "accelerator_logic_dies_k": 1499.0,
+   "by_node_k": {
+    "N2": 108.0,
+    "N3": 1335.0,
+    "N4": 56.0
+   },
+   "n3_n2_need_with_hosts_switches_nics_k": 1906.0,
+   "n3_n2_need_calibrated_ws4b_k": 2154.0,
+   "tsmc_ai_n3_n2_supply_k": 2744.0,
+   "logic_use_of_ai_supply": 0.78,
+   "tsmc_n3_all_k": 2857.0,
+   "tsmc_n2_all_k": 2684.0,
+   "cowos_capacity_k": {
+    "tsmc": [
+     2800.0,
+     3100.0,
+     3480.0
+    ],
+    "emib": [
+     360.0,
+     450.0,
+     540.0
+    ],
+    "label": "Fs (TrendForce path to Goldman 3.48M; EMIB-T 40-45k a month)"
+   },
+   "cowos_for_accelerators_k": 3176.0,
+   "cowos_needed_at_chip_count_k": 1765.0,
+   "kw_per_cowos_wafer": 26.0,
+   "dram_k_wpm_year_end": [
+    2676.0,
+    2775.0,
+    2873.0
+   ],
+   "dram_wafers_m_per_year": 29.9,
+   "hbm_k_wpm": [
+    486.0,
+    612.0,
+    767.0
+   ],
+   "hbm_wafers_m_per_year": 7.34,
+   "hbm_share_of_dram_wafers": 0.221,
+   "nand_bit_supply_index_2026_1": 1.53
+  },
+  "2029": {
+   "accelerator_logic_dies_k": 1631.0,
+   "by_node_k": {
+    "N2": 127.0,
+    "N3": 1449.0,
+    "N4": 55.0
+   },
+   "n3_n2_need_with_hosts_switches_nics_k": 2082.0,
+   "n3_n2_need_calibrated_ws4b_k": 2353.0,
+   "cowos_needed_at_chip_count_k": 1912.0,
+   "kw_per_cowos_wafer": 26.0,
+   "dram_k_wpm_year_end": [
+    2942.0,
+    3075.0,
+    3210.0
+   ],
+   "dram_wafers_m_per_year": 34.4,
+   "hbm_k_wpm": [
+    318.0,
+    501.0,
+    700.0
+   ],
+   "hbm_wafers_m_per_year": 6.01,
+   "hbm_share_of_dram_wafers": 0.163,
+   "nand_bit_supply_index_2026_1": 1.934
+  },
+  "2030": {
+   "accelerator_logic_dies_k": 1776.0,
+   "by_node_k": {
+    "N2": 147.0,
+    "N3": 1575.0,
+    "N4": 54.0
+   },
+   "n3_n2_need_with_hosts_switches_nics_k": 2275.0,
+   "n3_n2_need_calibrated_ws4b_k": 2570.0,
+   "cowos_needed_at_chip_count_k": 2073.0,
+   "kw_per_cowos_wafer": 26.0,
+   "dram_k_wpm_year_end": [
+    3152.0,
+    3321.0,
+    3497.0
+   ],
+   "dram_wafers_m_per_year": 37.8,
+   "hbm_k_wpm": [
+    356.0,
+    593.0,
+    875.0
+   ],
+   "hbm_wafers_m_per_year": 7.12,
+   "hbm_share_of_dram_wafers": 0.179,
+   "nand_bit_supply_index_2026_1": 2.438
+  }
+ },
+ "step2_growth_by_supplier": {
+  "TSMC N3 starts a month, December (k)": {
+   "values": {
+    "2025": 125.0,
+    "2026": 185.0,
+    "2027": 222.0,
+    "2028": 251.0
+   },
+   "growth": {
+    "2026": 1.48,
+    "2027": 1.2,
+    "2028": 1.13
+   },
+   "label": "WS4b (F/Fs anchors)"
+  },
+  "TSMC N2 starts a month, December (k)": {
+   "values": {
+    "2025": 40.0,
+    "2026": 94.0,
+    "2027": 181.0,
+    "2028": 260.0
+   },
+   "growth": {
+    "2026": 2.35,
+    "2027": 1.93,
+    "2028": 1.44
+   },
+   "label": "WS4b (F/Fs anchors)"
+  },
+  "TSMC N3 and N2 starts for AI chips (k)": {
+   "values": {
+    "2026": 718.0,
+    "2027": 1878.0,
+    "2028": 2744.0
+   },
+   "growth": {
+    "2027": 2.62,
+    "2028": 1.46
+   },
+   "label": "WS4b"
+  },
+  "Accelerator dies at our chip count, all nodes (k)": {
+   "values": {
+    "2025": 594.0,
+    "2026": 1239.0,
+    "2027": 1419.0,
+    "2028": 1499.0,
+    "2029": 1631.0,
+    "2030": 1776.0
+   },
+   "growth": {
+    "2026": 2.09,
+    "2027": 1.15,
+    "2028": 1.06,
+    "2029": 1.09,
+    "2030": 1.09
+   },
+   "label": "E"
+  },
+  "TSMC CoWoS capacity (k)": {
+   "values": {
+    "2025": 690.0,
+    "2026": 1275.0,
+    "2027": 2400.0,
+    "2028": 3100.0
+   },
+   "growth": {
+    "2026": 1.85,
+    "2027": 1.88,
+    "2028": 1.29
+   },
+   "label": "Fs and E"
+  },
+  "Intel EMIB-T, CoWoS-equivalent (k)": {
+   "values": {
+    "2025": 0.0,
+    "2026": 0.0,
+    "2027": 180.0,
+    "2028": 450.0
+   },
+   "growth": {
+    "2028": 2.5
+   },
+   "label": "Fs"
+  },
+  "CoWoS-class wafers needed at our chip count (k)": {
+   "values": {
+    "2026": 1159.0,
+    "2027": 1575.0,
+    "2028": 1765.0,
+    "2029": 1912.0,
+    "2030": 2073.0
+   },
+   "growth": {
+    "2027": 1.36,
+    "2028": 1.12,
+    "2029": 1.08,
+    "2030": 1.08
+   },
+   "label": "E"
+  },
+  "DRAM wafers a month, year end, all makers (k)": {
+   "values": {
+    "2025": 1907.0,
+    "2026": 2100.0,
+    "2027": 2380.0,
+    "2028": 2775.0,
+    "2029": 3075.0,
+    "2030": 3321.0
+   },
+   "growth": {
+    "2026": 1.1,
+    "2027": 1.13,
+    "2028": 1.17,
+    "2029": 1.11,
+    "2030": 1.08
+   },
+   "label": "WS24/WS25"
+  },
+  "HBM wafers a month (k)": {
+   "values": {
+    "2026": 407.0,
+    "2027": 582.0,
+    "2028": 612.0,
+    "2029": 501.0,
+    "2030": 593.0,
+    "2025": 343.0
+   },
+   "growth": {
+    "2026": 1.19,
+    "2027": 1.43,
+    "2028": 1.05,
+    "2029": 0.82,
+    "2030": 1.18
+   },
+   "label": "WS3/WS24/WS25 (2025: E)"
+  },
+  "DRAM wafers a month, year end: Samsung (k)": {
+   "values": {
+    "2025": 650,
+    "2026": 690,
+    "2027": 760,
+    "2028": 870,
+    "2029": 951.0,
+    "2030": 1024.0
+   },
+   "growth": {
+    "2026": 1.06,
+    "2027": 1.1,
+    "2028": 1.14,
+    "2029": 1.09,
+    "2030": 1.08
+   },
+   "label": "WS24/WS25"
+  },
+  "DRAM wafers a month, year end: SK hynix (k)": {
+   "values": {
+    "2025": 510,
+    "2026": 590,
+    "2027": 661,
+    "2028": 751,
+    "2029": 857.0,
+    "2030": 936.0
+   },
+   "growth": {
+    "2026": 1.16,
+    "2027": 1.12,
+    "2028": 1.14,
+    "2029": 1.14,
+    "2030": 1.09
+   },
+   "label": "WS24/WS25"
+  },
+  "DRAM wafers a month, year end: Micron (k)": {
+   "values": {
+    "2025": 360,
+    "2026": 375,
+    "2027": 425,
+    "2028": 538,
+    "2029": 603.0,
+    "2030": 649.0
+   },
+   "growth": {
+    "2026": 1.04,
+    "2027": 1.13,
+    "2028": 1.27,
+    "2029": 1.12,
+    "2030": 1.08
+   },
+   "label": "WS24/WS25"
+  },
+  "DRAM wafers a month, year end: CXMT (k)": {
+   "values": {
+    "2025": 280,
+    "2026": 333,
+    "2027": 418,
+    "2028": 497,
+    "2029": 540.0,
+    "2030": 584.0
+   },
+   "growth": {
+    "2026": 1.19,
+    "2027": 1.26,
+    "2028": 1.19,
+    "2029": 1.09,
+    "2030": 1.08
+   },
+   "label": "WS24/WS25"
+  },
+  "DRAM wafers a month, year end: Others (k)": {
+   "values": {
+    "2025": 110,
+    "2026": 113,
+    "2027": 116,
+    "2028": 119,
+    "2029": 122.0,
+    "2030": 126.0
+   },
+   "growth": {
+    "2026": 1.03,
+    "2027": 1.03,
+    "2028": 1.03,
+    "2029": 1.03,
+    "2030": 1.03
+   },
+   "label": "WS24/WS25"
+  },
+  "HBM wafers a month: SK hynix (k)": {
+   "values": {
+    "2026": 166.0,
+    "2027": 221.0,
+    "2025": 150.0
+   },
+   "growth": {
+    "2026": 1.11,
+    "2027": 1.33
+   },
+   "label": "WS3 (2025: Fs and E)"
+  },
+  "HBM wafers a month: Samsung (k)": {
+   "values": {
+    "2026": 169.0,
+    "2027": 242.0,
+    "2025": 148.0
+   },
+   "growth": {
+    "2026": 1.14,
+    "2027": 1.43
+   },
+   "label": "WS3 (2025: Fs and E)"
+  },
+  "HBM wafers a month: Micron (k)": {
+   "values": {
+    "2026": 72.0,
+    "2027": 119.0,
+    "2025": 45.0
+   },
+   "growth": {
+    "2026": 1.6,
+    "2027": 1.65
+   },
+   "label": "WS3 (2025: Fs and E)"
+  }
+ },
+ "step3_chips_and_hbm": {
+  "2025": {
+   "units_m": 8.7,
+   "units_by_vendor_m": {
+    "Nvidia": 4.48,
+    "Google": 2.7,
+    "Amazon": 1.08,
+    "AMD": 0.44
+   },
+   "gw_by_vendor": {
+    "Nvidia": 9.27,
+    "Google": 2.25,
+    "Amazon": 1.02,
+    "AMD": 0.77
+   },
+   "facility_gw": 13.3,
+   "hbm_in_chips_eb": 1.23,
+   "hbm_made_eb": [
+    2.3,
+    2.5,
+    2.7
+   ],
+   "chips_per_logic_wafer": 14.6,
+   "hbm_gb_per_chip": 142.0,
+   "china_units_m": 0.91
+  },
+  "2026": {
+   "units_m": 13.33,
+   "units_by_vendor_m": {
+    "Nvidia": 7.14,
+    "Google": 3.52,
+    "Amazon": 1.98,
+    "AMD": 0.7
+   },
+   "gw_by_vendor": {
+    "Nvidia": 19.32,
+    "Google": 6.21,
+    "Amazon": 2.22,
+    "AMD": 1.94
+   },
+   "facility_gw": 29.7,
+   "hbm_in_chips_eb": 3.05,
+   "hbm_made_eb": [
+    4.14,
+    4.27,
+    4.41
+   ],
+   "chips_per_logic_wafer": 10.8,
+   "hbm_gb_per_chip": 229.0,
+   "chips_per_cowos_wafer": 11.5,
+   "gb_per_hbm_wafer": 874.0,
+   "china_units_m": 1.38,
+   "epoch_count_scale": 1.097
+  },
+  "2027": {
+   "units_m": 14.76,
+   "units_by_vendor_m": {
+    "Nvidia": 6.34,
+    "Google": 3.92,
+    "Amazon": 2.52,
+    "Other ASICs": 1.31,
+    "AMD": 0.67
+   },
+   "gw_by_vendor": {
+    "Nvidia": 24.1,
+    "Google": 7.74,
+    "Amazon": 3.73,
+    "Other ASICs": 2.87,
+    "AMD": 2.67
+   },
+   "facility_gw": 41.1,
+   "hbm_in_chips_eb": 3.81,
+   "hbm_made_eb": [
+    6.4,
+    6.62,
+    6.83
+   ],
+   "chips_per_logic_wafer": 10.4,
+   "hbm_gb_per_chip": 258.0,
+   "chips_per_cowos_wafer": 9.4,
+   "gb_per_hbm_wafer": 948.0,
+   "hbm_shipment_basis_eb": 4.92
+  },
+  "2028": {
+   "units_m": 15.6,
+   "units_by_vendor_m": {
+    "Google": 5.43,
+    "Nvidia": 5.03,
+    "Amazon": 2.58,
+    "Other ASICs": 1.79,
+    "AMD": 0.77
+   },
+   "gw_by_vendor": {
+    "Nvidia": 22.65,
+    "Google": 10.86,
+    "Amazon": 5.1,
+    "Other ASICs": 3.91,
+    "AMD": 3.38
+   },
+   "facility_gw": 45.9,
+   "hbm_in_chips_eb": 4.44,
+   "hbm_made_eb": [
+    6.32,
+    8.01,
+    10.07
+   ],
+   "chips_per_logic_wafer": 10.4,
+   "hbm_gb_per_chip": 285.0,
+   "chips_per_cowos_wafer": 8.8,
+   "gb_per_hbm_wafer": 1091.0,
+   "hbm_shipment_basis_eb": 5.73
+  },
+  "2029": {
+   "units_m": 17.53,
+   "units_by_vendor_m": {
+    "Google": 6.52,
+    "Nvidia": 4.9,
+    "Amazon": 3.1,
+    "Other ASICs": 2.15,
+    "AMD": 0.87
+   },
+   "gw_by_vendor": {
+    "Nvidia": 22.06,
+    "Google": 13.04,
+    "Amazon": 6.13,
+    "Other ASICs": 4.69,
+    "AMD": 3.79
+   },
+   "facility_gw": 49.7,
+   "hbm_in_chips_eb": 4.95,
+   "hbm_made_eb": [
+    4.48,
+    6.87,
+    9.28
+   ],
+   "chips_per_logic_wafer": 10.7,
+   "hbm_gb_per_chip": 282.0,
+   "chips_per_cowos_wafer": 9.2,
+   "gb_per_hbm_wafer": 1143.0,
+   "hbm_shipment_basis_eb": 6.38
+  },
+  "2030": {
+   "units_m": 19.58,
+   "units_by_vendor_m": {
+    "Google": 7.64,
+    "Nvidia": 4.83,
+    "Amazon": 3.63,
+    "Other ASICs": 2.51,
+    "AMD": 0.96
+   },
+   "gw_by_vendor": {
+    "Nvidia": 21.74,
+    "Google": 15.28,
+    "Amazon": 7.18,
+    "Other ASICs": 5.49,
+    "AMD": 4.21
+   },
+   "facility_gw": 53.9,
+   "hbm_in_chips_eb": 5.49,
+   "hbm_made_eb": [
+    5.27,
+    8.52,
+    12.03
+   ],
+   "chips_per_logic_wafer": 11.0,
+   "hbm_gb_per_chip": 280.0,
+   "chips_per_cowos_wafer": 9.4,
+   "gb_per_hbm_wafer": 1197.0,
+   "hbm_shipment_basis_eb": 7.08
+  }
+ },
+ "step4_revenue_b": {
+  "Nvidia data center": {
+   "2025": {
+    "value": 184.8,
+    "kind": "reported (CY from FY26)",
+    "label": "Fs and E"
+   },
+   "2026": {
+    "value": 370.0,
+    "kind": "reported and guided",
+    "label": "F and E"
+   },
+   "2027": {
+    "value": [
+     656.0,
+     671.0,
+     689.0
+    ],
+    "kind": "outlook (FY28 on a CY basis)",
+    "funded": [
+     491.0,
+     576.0,
+     675.0
+    ],
+    "label": "F/Fs and E"
+   },
+   "2028": {
+    "value": [
+     700.0,
+     838.0,
+     878.0
+    ],
+    "kind": "Street FY29 on a CY basis",
+    "funded": [
+     483.0,
+     601.0,
+     732.0
+    ],
+    "label": "Fs and E"
+   },
+   "2029": {
+    "value": null,
+    "street_fy2030_total_b": 1089,
+    "kind": "Street FY2030 total revenue (thin)",
+    "funded": [
+     475.0,
+     606.0,
+     767.0
+    ],
+    "label": "Fs and E"
+   },
+   "2030": {
+    "value": null,
+    "funded": [
+     451.0,
+     613.0,
+     833.0
+    ],
+    "label": "E"
+   }
+  },
+  "Broadcom AI (XPUs and AI networking)": {
+   "2025": {
+    "value": 22.9,
+    "kind": "reported (CY from FY25)",
+    "label": "Fs and E"
+   },
+   "2026": {
+    "value": 70.0,
+    "kind": "reported and guided",
+    "label": "Fs and E"
+   },
+   "2027": {
+    "value": [
+     132.0,
+     137.0,
+     142.0
+    ],
+    "kind": "outlook ($125B FY27 on a CY basis)",
+    "label": "F and E"
+   },
+   "2028": {
+    "value": [
+     222.0,
+     245.0,
+     265.0
+    ],
+    "kind": "projection (~$230B FY28 on a CY basis)",
+    "label": "Fs and E"
+   }
+  },
+  "AMD AI GPUs": {
+   "2025": {
+    "value": [
+     5.5,
+     6.5,
+     7.5
+    ],
+    "kind": "estimate (data center $16.6B reported)",
+    "label": "E"
+   },
+   "2026": {
+    "value": [
+     12.0,
+     14.0,
+     16.0
+    ],
+    "kind": "estimate",
+    "label": "E"
+   },
+   "2027": {
+    "value": [
+     41.0,
+     42.0,
+     44.0
+    ],
+    "kind": "outlook ('low $40 billions')",
+    "label": "Fs"
+   }
+  },
+  "HBM makers (inside the chip price)": {
+   "2026": {
+    "value": [
+     57.0,
+     64.0,
+     71.0
+    ],
+    "kind": "WS3 (4.27 EB x $15/GB)",
+    "label": "E"
+   },
+   "2027": {
+    "value": 190.0,
+    "kind": "rent model (3Q26 run rate x bits x price index)",
+    "label": "E"
+   },
+   "2028": {
+    "value": 163.0,
+    "kind": "rent model",
+    "label": "E"
+   },
+   "2029": {
+    "value": 150.0,
+    "kind": "rent model",
+    "label": "E"
+   },
+   "2030": {
+    "value": 175.0,
+    "kind": "rent model",
+    "label": "E"
+   }
+  },
+  "Custom-chip clusters, AI IT spend buyers fund": {
+   "2026": {
+    "value": 107.0,
+    "label": "E"
+   },
+   "2027": {
+    "value": 229.0,
+    "label": "E"
+   },
+   "2028": {
+    "value": 296.0,
+    "label": "E"
+   },
+   "2029": {
+    "value": 363.0,
+    "label": "E"
+   },
+   "2030": {
+    "value": 432.0,
+    "label": "E"
+   }
+  },
+  "AMD clusters, AI IT spend buyers fund": {
+   "2026": {
+    "value": 29.0,
+    "label": "E"
+   },
+   "2027": {
+    "value": 61.0,
+    "label": "E"
+   },
+   "2028": {
+    "value": 69.0,
+    "label": "E"
+   },
+   "2029": {
+    "value": 79.0,
+    "label": "E"
+   },
+   "2030": {
+    "value": 90.0,
+    "label": "E"
+   }
+  },
+  "Nvidia clusters, AI IT spend buyers fund": {
+   "2026": {
+    "value": 497.0,
+    "label": "E"
+   },
+   "2027": {
+    "value": 738.0,
+    "label": "E"
+   },
+   "2028": {
+    "value": 768.0,
+    "label": "E"
+   },
+   "2029": {
+    "value": 776.0,
+    "label": "E"
+   },
+   "2030": {
+    "value": 788.0,
+    "label": "E"
+   }
+  }
+ },
+ "step5_reconciliation": {
+  "2026": {
+   "ai_it_spend_funded_b": [
+    587.0,
+    631.0,
+    679.0
+   ],
+   "money_gw_p50": 29.3,
+   "chip_gw_p50": 29.7,
+   "cluster_spend_funded_p50_b": {
+    "nvidia": 497.0,
+    "custom": 107.0,
+    "amd": 29.0
+   },
+   "vendor_ai_revenue_b_p50": 454.0,
+   "nvidia_booked_over_funded": [
+    0.889,
+    0.957,
+    1.029
+   ],
+   "amd_share_of_funded_amd_cluster": [
+    0.424,
+    0.49,
+    0.568
+   ],
+   "vendor_take_of_funded_spend": [
+    0.669,
+    0.719,
+    0.774
+   ],
+   "nvidia_funded_b": 387.0
+  },
+  "2027": {
+   "ai_it_spend_funded_b": [
+    886.0,
+    1030.0,
+    1196.0
+   ],
+   "money_gw_p50": 43.3,
+   "chip_gw_p50": 41.1,
+   "cluster_spend_funded_p50_b": {
+    "nvidia": 738.0,
+    "custom": 229.0,
+    "amd": 61.0
+   },
+   "physical_ceiling_gw_p50": 43.8,
+   "spend_physical_ceiling_could_absorb_b": 1102.0,
+   "nvidia_outlook_over_funded": [
+    0.992,
+    1.166,
+    1.37
+   ],
+   "p_nvidia_outlook_above_funded": 0.889,
+   "nvidia_gw_outlook_vs_funded": [
+    27.4,
+    23.5
+   ],
+   "broadcom_xpu_share_of_served_custom_spend": [
+    0.506,
+    0.59,
+    0.692
+   ],
+   "broadcom_p_share_above_band": 0.085,
+   "spend_needed_if_nvidia_outlook_met_b": [
+    1056.0,
+    1126.0,
+    1215.0
+   ],
+   "money_gw_if_nvidia_outlook_met": [
+    44.1,
+    47.2,
+    51.0
+   ],
+   "vendor_ai_revenue_b": [
+    834.0,
+    850.0,
+    869.0
+   ],
+   "vendor_take_of_funded_spend": [
+    0.71,
+    0.826,
+    0.961
+   ],
+   "amd_share_of_funded_amd_cluster": [
+    0.578,
+    0.698,
+    0.847
+   ],
+   "amd_p_share_above_band": 0.184,
+   "capex_scale_to_fund_nvidia_outlook": 1.166
+  },
+  "2028": {
+   "ai_it_spend_funded_b": [
+    925.0,
+    1136.0,
+    1371.0
+   ],
+   "money_gw_p50": 46.3,
+   "chip_gw_p50": 45.9,
+   "cluster_spend_funded_p50_b": {
+    "nvidia": 768.0,
+    "custom": 296.0,
+    "amd": 69.0
+   },
+   "physical_ceiling_gw_p50": 59.55,
+   "spend_physical_ceiling_could_absorb_b": 1459.0,
+   "nvidia_outlook_over_funded": [
+    1.063,
+    1.348,
+    1.707
+   ],
+   "p_nvidia_outlook_above_funded": 0.946,
+   "nvidia_gw_outlook_vs_funded": [
+    31.2,
+    22.8
+   ],
+   "broadcom_xpu_share_of_served_custom_spend": [
+    0.645,
+    0.804,
+    1.016
+   ],
+   "broadcom_p_share_above_band": 0.785,
+   "spend_needed_if_nvidia_outlook_met_b": [
+    1206.0,
+    1353.0,
+    1488.0
+   ],
+   "money_gw_if_nvidia_outlook_met": [
+    48.3,
+    54.5,
+    60.5
+   ],
+   "vendor_ai_revenue_b_nvidia_broadcom": 1083.0,
+   "capex_scale_to_fund_nvidia_outlook": 1.348
+  },
+  "2029": {
+   "ai_it_spend_funded_b": [
+    965.0,
+    1219.0,
+    1532.0
+   ],
+   "money_gw_p50": 50.0,
+   "chip_gw_p50": 49.7,
+   "cluster_spend_funded_p50_b": {
+    "nvidia": 776.0,
+    "custom": 363.0,
+    "amd": 79.0
+   },
+   "physical_ceiling_gw_p50": 69.4,
+   "spend_physical_ceiling_could_absorb_b": 1693.0,
+   "nvidia_street_fy2030_dc_b": 1038.0,
+   "nvidia_street_fy2030_dc_over_funded_2029": 1.71
+  },
+  "2030": {
+   "ai_it_spend_funded_b": [
+    972.0,
+    1311.0,
+    1762.0
+   ],
+   "money_gw_p50": 54.1,
+   "chip_gw_p50": 53.9,
+   "cluster_spend_funded_p50_b": {
+    "nvidia": 788.0,
+    "custom": 432.0,
+    "amd": 90.0
+   },
+   "physical_ceiling_gw_p50": 80.8,
+   "spend_physical_ceiling_could_absorb_b": 1963.0
+  },
+  "_note_physical_spend": "2027: WS4c's spend at the lowest physical ceiling, at the vendors' plan mix. 2028-2030: the physical ceiling x the blended IT price per GW at the funded mix (E)",
+  "by_vendor_2027": {
+   "Nvidia": {
+    "plan_gw": 28.2,
+    "outlook_needs_gw": 27.4,
+    "funded_gw": 23.5,
+    "model_ships_gw": 24.1,
+    "outlook_b": 671.0,
+    "funded_b": 576.0,
+    "reads": "wafers and packaging booked cover the outlook; buyers fund about 86% of it"
+   },
+   "Custom chips (Google, Amazon, Meta, Microsoft, OpenAI)": {
+    "plan_gw": 18.14,
+    "funded_gw": 16.5,
+    "model_ships_gw": 14.34,
+    "broadcom_ai_b": 137.0,
+    "broadcom_xpu_b": 103.0,
+    "custom_spend_of_buyers_broadcom_serves_b": 174.0,
+    "xpu_share_of_served_spend": [
+     0.506,
+     0.59,
+     0.692
+    ],
+    "plausible_band": [
+     0.45,
+     0.7
+    ],
+    "reads": "Broadcom's outlook fits inside what its buyers fund"
+   },
+   "AMD": {
+    "plan_gw": 3.64,
+    "funded_gw": 3.2,
+    "model_ships_gw": 2.67,
+    "outlook_b": 42.0,
+    "funded_cluster_b": 61.0,
+    "gpu_share_of_funded_cluster": [
+     0.578,
+     0.698,
+     0.847
+    ],
+    "plausible_band": [
+     0.55,
+     0.8
+    ],
+    "reads": "AMD's 'low $40 billions' fits inside what its buyers fund"
+   }
+  },
+  "by_vendor_2028": {
+   "Nvidia": {
+    "outlook_needs_gw": 31.2,
+    "funded_gw": 22.8,
+    "model_ships_gw": 22.65,
+    "outlook_b": 838.0,
+    "funded_b": 601.0
+   },
+   "Broadcom": {
+    "ai_b": 245.0,
+    "xpu_b": 183.0,
+    "custom_spend_of_buyers_served_b": 227.0,
+    "xpu_share_of_served_spend": [
+     0.645,
+     0.804,
+     1.016
+    ],
+    "p_share_above_band": 0.785
+   }
+  }
+ },
+ "step4_check_revenue_per_package": {
+  "nvidia_k_usd": {
+   "2025": 41.0,
+   "2026": 52.0,
+   "2027_funded": 91.0,
+   "2028_funded": 119.0
+  },
+  "nvidia_b_per_gw": {
+   "2025": 19.9,
+   "2026": 19.2,
+   "2027_funded": 24.5
+  },
+  "note": "Nvidia data-center revenue (with networking and systems) over Nvidia packages shipped (k$), and over facility GW ($B)"
+ },
+ "step6_gw": {
+  "2026": {
+   "chip_global": [
+    27.5,
+    29.7,
+    32.2
+   ],
+   "chip_us": [
+    20.4,
+    22.3,
+    24.3
+   ],
+   "non_us_p50": 7.4,
+   "us_share": [
+    0.74,
+    0.765,
+    0.788
+   ],
+   "by_platform_p50": {
+    "nvidia": 19.32,
+    "amd": 1.94,
+    "custom": 8.43
+   },
+   "kw_per_accelerator": 2.23,
+   "china_domestic_epoch": 1.56
+  },
+  "2027": {
+   "chip_global": [
+    36.3,
+    41.1,
+    46.2
+   ],
+   "chip_us": [
+    24.8,
+    28.6,
+    32.7
+   ],
+   "non_us_p50": 12.5,
+   "us_share": [
+    0.7,
+    0.737,
+    0.769
+   ],
+   "by_platform_p50": {
+    "nvidia": 24.1,
+    "custom": 14.3,
+    "amd": 2.7
+   },
+   "kw_per_accelerator": 2.78
+  },
+  "2028": {
+   "chip_global": [
+    37.3,
+    45.9,
+    55.2
+   ],
+   "chip_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "non_us_p50": 16.8,
+   "us_share": [
+    0.644,
+    0.695,
+    0.74
+   ],
+   "by_platform_p50": {
+    "nvidia": 22.7,
+    "custom": 19.9,
+    "amd": 3.4
+   },
+   "kw_per_accelerator": 2.94
+  },
+  "2029": {
+   "chip_global": [
+    36.8,
+    49.7,
+    65.5
+   ],
+   "chip_us": [
+    22.1,
+    30.6,
+    41.3
+   ],
+   "non_us_p50": 19.1,
+   "us_share": [
+    0.637,
+    0.689,
+    0.736
+   ],
+   "by_platform_p50": {
+    "nvidia": 22.1,
+    "custom": 23.9,
+    "amd": 3.8
+   },
+   "kw_per_accelerator": 2.84
+  },
+  "2030": {
+   "chip_global": [
+    36.9,
+    53.9,
+    76.5
+   ],
+   "chip_us": [
+    21.8,
+    32.5,
+    47.2
+   ],
+   "non_us_p50": 21.4,
+   "us_share": [
+    0.626,
+    0.683,
+    0.734
+   ],
+   "by_platform_p50": {
+    "nvidia": 21.7,
+    "custom": 28.0,
+    "amd": 4.2
+   },
+   "kw_per_accelerator": 2.75
+  },
+  "2025": {
+   "chip_global_epoch": 13.31,
+   "china_domestic": 0.99,
+   "chip_us": 8.6,
+   "non_us_p50": 4.7,
+   "us_share_power_ex_china_domestic": 0.718,
+   "by_platform_p50": {
+    "nvidia": 9.27,
+    "amd": 0.77,
+    "custom": 3.27
+   },
+   "kw_per_accelerator": 1.53,
+   "note": "2025 uses Epoch's shipment count (13.3 GW) and WS12's measured US arrivals (8.6 GW); on WS12's own world count the US share is 72% (ex China domestic)"
+  }
+ },
+ "step7_power": {
+  "by_year": {
+   "2026": {
+    "us_power_on": [
+     11.6,
+     14.7,
+     18.8
+    ],
+    "grid": [
+     9.1,
+     12.0,
+     15.9
+    ],
+    "on_site": [
+     2.0,
+     2.7,
+     3.6
+    ],
+    "power_for_ai": [
+     12.4,
+     16.2,
+     21.1
+    ],
+    "us_chips": [
+     20.4,
+     22.3,
+     24.3
+    ],
+    "gap_chips_less_power": [
+     1.3,
+     6.1,
+     10.0
+    ],
+    "p_chips_bind": 0.056,
+    "idle_chips_end": [
+     1.3,
+     6.1,
+     10.0
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "on_site_share_of_new": 0.18
+   },
+   "2027": {
+    "us_power_on": [
+     21.9,
+     28.8,
+     37.4
+    ],
+    "grid": [
+     14.8,
+     20.3,
+     27.4
+    ],
+    "on_site": [
+     5.0,
+     8.5,
+     12.9
+    ],
+    "power_for_ai": [
+     24.3,
+     32.1,
+     41.8
+    ],
+    "us_chips": [
+     24.8,
+     28.6,
+     32.7
+    ],
+    "gap_chips_less_power": [
+     -12.8,
+     -3.6,
+     4.2
+    ],
+    "p_chips_bind": 0.712,
+    "idle_chips_end": [
+     0.0,
+     2.4,
+     13.4
+    ],
+    "idle_power_end": [
+     0.0,
+     0.0,
+     10.6
+    ],
+    "on_site_share_of_new": 0.29
+   },
+   "2028": {
+    "us_power_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "grid": [
+     17.9,
+     25.2,
+     34.6
+    ],
+    "on_site": [
+     8.3,
+     14.5,
+     22.2
+    ],
+    "power_for_ai": [
+     30.8,
+     41.4,
+     54.4
+    ],
+    "us_chips": [
+     23.1,
+     29.1,
+     35.9
+    ],
+    "gap_chips_less_power": [
+     -25.1,
+     -12.2,
+     -1.2
+    ],
+    "p_chips_bind": 0.924,
+    "idle_chips_end": [
+     0.0,
+     0.0,
+     10.2
+    ],
+    "idle_power_end": [
+     0.0,
+     10.0,
+     33.4
+    ],
+    "on_site_share_of_new": 0.36
+   },
+   "2029": {
+    "us_power_on": [
+     33.3,
+     43.4,
+     55.7
+    ],
+    "grid": [
+     19.1,
+     27.6,
+     38.6
+    ],
+    "on_site": [
+     11.4,
+     16.0,
+     21.5
+    ],
+    "power_for_ai": [
+     33.6,
+     43.8,
+     56.4
+    ],
+    "us_chips": [
+     22.1,
+     30.6,
+     41.3
+    ],
+    "gap_chips_less_power": [
+     -26.7,
+     -13.1,
+     -0.0
+    ],
+    "p_chips_bind": 0.9,
+    "idle_chips_end": [
+     0.0,
+     0.0,
+     6.5
+    ],
+    "idle_power_end": [
+     0.0,
+     23.3,
+     56.4
+    ],
+    "on_site_share_of_new": 0.37
+   },
+   "2030": {
+    "us_power_on": [
+     33.8,
+     45.4,
+     59.8
+    ],
+    "grid": [
+     20.3,
+     30.4,
+     43.2
+    ],
+    "on_site": [
+     10.8,
+     16.0,
+     22.3
+    ],
+    "power_for_ai": [
+     32.9,
+     45.7,
+     62.2
+    ],
+    "us_chips": [
+     21.8,
+     32.5,
+     47.2
+    ],
+    "gap_chips_less_power": [
+     -31.0,
+     -12.9,
+     4.5
+    ],
+    "p_chips_bind": 0.832,
+    "idle_chips_end": [
+     0.0,
+     0.0,
+     6.1
+    ],
+    "idle_power_end": [
+     0.0,
+     36.6,
+     81.8
+    ],
+    "on_site_share_of_new": 0.35
+   },
+   "2025": {
+    "us_power_on_p50": 12.4,
+    "us_chips_p50": 8.6
+   }
+  },
+  "grid_by_region": {
+   "PJM": {
+    "2026": [
+     3.8,
+     4.9,
+     6.3
+    ],
+    "2027": [
+     4.8,
+     6.7,
+     8.8
+    ],
+    "2028": [
+     5.1,
+     7.5,
+     10.4
+    ],
+    "2029": [
+     4.9,
+     7.7,
+     11.5
+    ],
+    "2030": [
+     5.3,
+     8.7,
+     13.3
+    ]
+   },
+   "ERCOT": {
+    "2026": [
+     1.0,
+     1.6,
+     2.4
+    ],
+    "2027": [
+     2.0,
+     3.8,
+     6.0
+    ],
+    "2028": [
+     2.5,
+     4.8,
+     8.0
+    ],
+    "2029": [
+     3.0,
+     5.5,
+     8.5
+    ],
+    "2030": [
+     3.0,
+     6.0,
+     9.5
+    ]
+   },
+   "MISO": {
+    "2026": [
+     0.8,
+     1.3,
+     2.0
+    ],
+    "2027": [
+     1.8,
+     3.0,
+     4.8
+    ],
+    "2028": [
+     2.5,
+     4.0,
+     6.5
+    ],
+    "2029": [
+     2.5,
+     4.5,
+     7.5
+    ],
+    "2030": [
+     2.5,
+     5.0,
+     8.5
+    ]
+   },
+   "SERC": {
+    "2026": [
+     1.1,
+     1.7,
+     2.5
+    ],
+    "2027": [
+     1.6,
+     2.8,
+     4.4
+    ],
+    "2028": [
+     2.0,
+     3.5,
+     5.5
+    ],
+    "2029": [
+     2.3,
+     4.0,
+     6.5
+    ],
+    "2030": [
+     2.3,
+     4.3,
+     7.0
+    ]
+   },
+   "SPP": {
+    "2026": [
+     0.6,
+     0.9,
+     1.4
+    ],
+    "2027": [
+     0.8,
+     1.4,
+     2.3
+    ],
+    "2028": [
+     1.0,
+     1.8,
+     3.0
+    ],
+    "2029": [
+     1.0,
+     2.0,
+     3.5
+    ],
+    "2030": [
+     1.0,
+     2.2,
+     4.0
+    ]
+   },
+   "WECC": {
+    "2026": [
+     0.8,
+     1.3,
+     2.0
+    ],
+    "2027": [
+     1.2,
+     2.2,
+     3.5
+    ],
+    "2028": [
+     1.5,
+     2.8,
+     4.5
+    ],
+    "2029": [
+     1.6,
+     3.0,
+     4.8
+    ],
+    "2030": [
+     1.6,
+     3.2,
+     5.2
+    ]
+   },
+   "NY/NE": {
+    "2026": [
+     0.0,
+     0.1,
+     0.2
+    ],
+    "2027": [
+     0.1,
+     0.2,
+     0.5
+    ],
+    "2028": [
+     0.1,
+     0.3,
+     0.7
+    ],
+    "2029": [
+     0.1,
+     0.3,
+     0.8
+    ],
+    "2030": [
+     0.1,
+     0.4,
+     0.9
+    ]
+   }
+  },
+  "non_us_destinations_2026h1": {
+   "United States": 0.786,
+   "European Union": 0.0534,
+   "Malaysia": 0.0282,
+   "India": 0.0266,
+   "China": 0.022,
+   "Australia": 0.0181,
+   "Indonesia": 0.0124,
+   "Japan": 0.0099,
+   "United Kingdom": 0.007,
+   "Norway": 0.0063,
+   "Canada": 0.0061,
+   "Thailand": 0.005,
+   "South Korea": 0.0046,
+   "Brazil": 0.0028,
+   "Iceland": 0.0026
+  }
+ },
+ "step8_tokens": {
+  "reference": "Fleet token capacity. Reference workload: a frontier mixture-of-experts model (DeepSeek-R1 class, about 37B active of 671B parameters) served at about 100-150 tokens/s per user. Tokens are processed plus generated (input and output), as InferenceMAX counts them and as the token counts of Google and OpenAI are stated. Throughput is per all-in MW (facility overhead included), which is the model's facility-GW basis (WS15: facility W is about 1.9x chip TDP).",
+  "results": {
+   "fleet_in_service_gw": {
+    "2025": [
+     17.2,
+     18.1,
+     19.1
+    ],
+    "2026": [
+     35.1,
+     36.6,
+     38.1
+    ],
+    "2027": [
+     66.7,
+     70.8,
+     75.3
+    ],
+    "2028": [
+     105.9,
+     115.4,
+     125.4
+    ],
+    "2029": [
+     144.4,
+     162.6,
+     182.0
+    ],
+    "2030": [
+     177.4,
+     208.0,
+     241.7
+    ]
+   },
+   "tokens_per_s_per_mw_fleet_m": {
+    "2025": [
+     0.67,
+     0.97,
+     1.35
+    ],
+    "2026": [
+     1.69,
+     2.36,
+     3.14
+    ],
+    "2027": [
+     3.74,
+     5.4,
+     7.78
+    ],
+    "2028": [
+     6.0,
+     9.26,
+     14.24
+    ],
+    "2029": [
+     7.93,
+     12.67,
+     19.99
+    ],
+    "2030": [
+     10.36,
+     17.06,
+     27.65
+    ]
+   },
+   "capacity_quadrillion_per_month": {
+    "2025": [
+     32.0,
+     46.0,
+     64.0
+    ],
+    "2026": [
+     162.0,
+     227.0,
+     304.0
+    ],
+    "2027": [
+     689.0,
+     1005.0,
+     1462.0
+    ],
+    "2028": [
+     1789.0,
+     2801.0,
+     4366.0
+    ],
+    "2029": [
+     3295.0,
+     5401.0,
+     8697.0
+    ],
+    "2030": [
+     5435.0,
+     9294.0,
+     15637.0
+    ]
+   },
+   "realized_quadrillion_per_month": {
+    "2025": [
+     3.5,
+     6.2,
+     10.3
+    ],
+    "2026": [
+     22.7,
+     39.0,
+     64.0
+    ],
+    "2027": [
+     108.6,
+     191.0,
+     328.2
+    ],
+    "2028": [
+     314.7,
+     578.4,
+     1038.7
+    ],
+    "2029": [
+     587.3,
+     1114.4,
+     2060.5
+    ],
+    "2030": [
+     1026.7,
+     2016.3,
+     3875.6
+    ]
+   },
+   "realized_quadrillion_per_year": {
+    "2025": [
+     42.0,
+     74.0,
+     123.0
+    ],
+    "2026": [
+     273.0,
+     467.0,
+     769.0
+    ],
+    "2027": [
+     1303.0,
+     2292.0,
+     3938.0
+    ],
+    "2028": [
+     3776.0,
+     6940.0,
+     12463.0
+    ],
+    "2029": [
+     7047.0,
+     13371.0,
+     24724.0
+    ],
+    "2030": [
+     12319.0,
+     24193.0,
+     46503.0
+    ]
+   },
+   "growth_realized": {
+    "2026": [
+     5.35,
+     6.24,
+     7.72
+    ],
+    "2027": [
+     3.84,
+     4.92,
+     6.3
+    ],
+    "2028": [
+     2.67,
+     3.06,
+     3.42
+    ],
+    "2029": [
+     1.76,
+     1.92,
+     2.11
+    ],
+    "2030": [
+     1.62,
+     1.81,
+     2.04
+    ]
+   },
+   "growth_capacity": {
+    "2026": [
+     4.14,
+     4.83,
+     5.98
+    ],
+    "2027": [
+     3.5,
+     4.48,
+     5.74
+    ],
+    "2028": [
+     2.45,
+     2.81,
+     3.14
+    ],
+    "2029": [
+     1.76,
+     1.92,
+     2.11
+    ],
+    "2030": [
+     1.54,
+     1.72,
+     1.93
+    ]
+   },
+   "growth_parts_p50": {
+    "2026": {
+     "fleet_mw": 2.02,
+     "tokens_per_mw": 2.38,
+     "inference_share": 1.29
+    },
+    "2027": {
+     "fleet_mw": 1.94,
+     "tokens_per_mw": 2.31,
+     "inference_share": 1.1
+    },
+    "2028": {
+     "fleet_mw": 1.63,
+     "tokens_per_mw": 1.73,
+     "inference_share": 1.09
+    },
+    "2029": {
+     "fleet_mw": 1.41,
+     "tokens_per_mw": 1.36,
+     "inference_share": 1.0
+    },
+    "2030": {
+     "fleet_mw": 1.28,
+     "tokens_per_mw": 1.34,
+     "inference_share": 1.06
+    }
+   },
+   "vintage_tokens_per_s_per_mw_m": {
+    "2024": [
+     0.35,
+     0.48,
+     0.62
+    ],
+    "2025": [
+     1.29,
+     2.0,
+     2.93
+    ],
+    "2026": [
+     3.3,
+     4.65,
+     6.23
+    ],
+    "2027": [
+     8.15,
+     13.06,
+     20.59
+    ],
+    "2028": [
+     10.12,
+     16.7,
+     26.93
+    ],
+    "2029": [
+     13.87,
+     23.42,
+     38.52
+    ],
+    "2030": [
+     18.53,
+     32.93,
+     57.03
+    ]
+   },
+   "vintage_class_shares": {
+    "2024": {
+     "blackwell": 0.063,
+     "hopper": 0.937
+    },
+    "2025": {
+     "blackwell": 0.651,
+     "hopper": 0.349
+    },
+    "2026": {
+     "blackwell": 0.82,
+     "hopper": 0.058,
+     "rubin": 0.122
+    },
+    "2027": {
+     "blackwell": 0.325,
+     "rubin": 0.629,
+     "rubin_next": 0.047
+    },
+    "2028": {
+     "blackwell": 0.135,
+     "rubin": 0.692,
+     "rubin_next": 0.173
+    },
+    "2029": {
+     "blackwell": 0.144,
+     "rubin": 0.7,
+     "rubin_next": 0.156
+    },
+    "2030": {
+     "blackwell": 0.152,
+     "rubin": 0.707,
+     "rubin_next": 0.142
+    }
+   },
+   "growth_2026_to_2028_realized": [
+    10.4,
+    15.1,
+    21.2
+   ],
+   "growth_2026_to_2030_realized": [
+    33.0,
+    53.0,
+    81.0
+   ]
+  },
+  "google_check": {
+   "google_tpu_fleet_gw_p50": 5.71,
+   "google_actual_tokens_per_s": 1.22,
+   "google_benchmark_tokens_per_s_bn": [
+    4.4,
+    6.4,
+    9.0
+   ],
+   "google_tokens_per_installed_mw_m": 0.213,
+   "google_implied_use_factor": [
+    0.18,
+    0.256,
+    0.379
+   ],
+   "our_2026_use_factor": [
+    0.113,
+    0.174,
+    0.259
+   ],
+   "ratio_google_over_ours_p50": 1.47,
+   "note": "use factor = inference share x average load x workload factor. Google's is its token count over its TPU fleet's benchmark capacity (the part not rented out)."
+  },
+  "demand_checks": {
+   "google_all_surfaces_2025_05_to_2026_05": 6.7,
+   "google_all_surfaces_2024_06_to_2025_05": 49.0,
+   "google_all_surfaces_latest_quadrillion_per_month": 3.2,
+   "google_api_yoy_2026_10": 4.0,
+   "google_api_qoq_annualized": 3.8,
+   "google_api_quadrillion_per_month_2026_10": 1.4,
+   "openai_api_annualized_2025_10_to_2026_03": 9.0,
+   "openai_api_quadrillion_per_month_2026_03": 0.66,
+   "microsoft_qoq_annualized": 2.9,
+   "openrouter_paid_tokens_jan_to_nov_2026": 52
+  }
+ },
+ "checks": {
+  "scale_to_plan_2027": 1.218,
+  "units_m": {
+   "chain_at_plan": 17.99,
+   "ws2_plan": 18.72,
+   "chain_over_workstream": 0.961
+  },
+  "hbm_content_eb": {
+   "chain_at_plan": 4.65,
+   "ws3_plan": 4.86,
+   "chain_over_workstream": 0.957
+  },
+  "logic_n3_n2_need_k_at_2026_yields_calibrated": {
+   "chain_at_plan": 2234.0,
+   "ws4b_plan": 2234.0,
+   "chain_over_workstream": 1.0
+  },
+  "cowos_need_k": {
+   "chain_at_plan": 1918.0,
+   "ws2_plan": 1918.47,
+   "note": "same kW per wafer by construction"
+  },
+  "gw_by_vendor_sums_to_chip_count": {
+   "2025": [
+    13.3,
+    13.3
+   ],
+   "2026": [
+    29.7,
+    29.7
+   ],
+   "2027": [
+    41.1,
+    41.1
+   ],
+   "2028": [
+    45.9,
+    45.9
+   ],
+   "2029": [
+    49.7,
+    49.7
+   ],
+   "2030": [
+    53.9,
+    53.9
+   ]
+  }
+ }
+}

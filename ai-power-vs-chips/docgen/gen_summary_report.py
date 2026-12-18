@@ -58,6 +58,7 @@ _DSJ_LATE = _DSJ["late_b"]["2027"]["mid"] + _DSJ["late_b"]["2028"]["mid"]
 _DS_MISO = _DS["totals"]["by_region_b"]["MISO"] / _DSA["total_b"]
 _BT = J("sites/out/ontime_backtest.json")     # back-test of the on-time base rates with named projects (sites/ontime_backtest.py; WORKPLAN row 39)
 _MX = J("recon/out/mix_check.json")           # 2027 grid / hybrid / on-site split against Rystad and PJM's preview (recon/mix_check.py; WP30)
+CHN = J("chain/out/chain.json")               # the chip chain, wafers to tokens, 2025-2030 (chain/build_chain.py; WP31)
 assert "backtest" in _BRC, "run sites/ontime_backtest.py, then sites/arrival_rates.py and sites/site_ledger.py, before this report"
 _BTG = _BT["by_grade"]
 _BT23 = (_BTG["2o"]["on_time"] + _BTG["3"]["on_time"], _BTG["2o"]["n"] + _BTG["3"]["n"])   # grades 2 on-site and 3: phases on time, phases
@@ -98,6 +99,7 @@ def _ncdm():
     return a if a == b else f"{a} and {b}"
 
 MINUS, NDASH, TIMES, DOT = chr(0x2212), chr(0x2013), chr(0xD7), chr(0xB7)
+HELLIP, RSQ, LDQ, RDQ = chr(0x2026), chr(0x2019), chr(0x201C), chr(0x201D)
 E = html.escape
 
 
@@ -1507,6 +1509,85 @@ def heat_cell(row):
     return (f"{ratio} {DOT} loose", "c")
 
 
+def chain_block():
+    """Section 3 opens with the chip chain: wafers, chips and HBM, vendor revenue, GW, US power and tokens, 2025-2030 (WP31)."""
+    ys = ["2025", "2026", "2027", "2028", "2029", "2030"]
+    s1, s3, s4 = CHN["step1_wafers"], CHN["step3_chips_and_hbm"], CHN["step4_revenue_b"]
+    s5, s6, s7 = CHN["step5_reconciliation"], CHN["step6_gw"], CHN["step7_power"]["by_year"]
+    tk, dm = CHN["step8_tokens"]["results"], CHN["step8_tokens"]["demand_checks"]
+    nv, bc, am = s4["Nvidia data center"], s4["Broadcom AI (XPUs and AI networking)"], s4["AMD AI GPUs"]
+    v27, v28 = VL["years"]["2027"], VL["years"]["2028"]
+
+    def mid(v):
+        return v[1] if isinstance(v, list) else v
+
+    def cells(f):
+        return [NDASH if f(y) is None else f(y) for y in ys]
+
+    def num(f, nd=0):
+        return cells(lambda y: None if f(y) is None else hu(f(y), nd))
+
+    def money(d):
+        return cells(lambda y: None if d.get(y, {}).get("value") is None else bn(mid(d[y]["value"])))
+
+    def custom(y):
+        return sum(Decimal(str(v)) for k, v in s3[y]["units_by_vendor_m"].items() if k not in ("Nvidia", "AMD"))
+
+    rows = ["Wafers, thousand in the year",
+            ["N3/N2 logic wafers needed for AI chips " + lb("E")] + num(lambda y: None if y == "2025" else s1[y]["n3_n2_need_calibrated_ws4b_k"]),
+            ["TSMC N3/N2 starts for AI chips " + lb("E")] + num(lambda y: s1[y].get("tsmc_ai_n3_n2_supply_k")),
+            ["CoWoS-class wafers needed " + lb("E")] + num(lambda y: s1[y].get("cowos_needed_at_chip_count_k")),
+            ["CoWoS-class capacity for accelerators " + lb("Fs")] + num(lambda y: s1[y].get("cowos_for_accelerators_k")),
+            ["HBM wafers a month " + lb("E")] + num(lambda y: mid(s1[y]["hbm_k_wpm"])),
+            "Chips and HBM",
+            ["Accelerator packages, millions " + lb("E")] + num(lambda y: s3[y]["units_m"], 1),
+            [f"{HELLIP} Nvidia"] + num(lambda y: s3[y]["units_by_vendor_m"]["Nvidia"], 2),
+            [f"{HELLIP} custom chips (Google, Amazon, others)"] + num(custom, 2),
+            [f"{HELLIP} AMD"] + num(lambda y: s3[y]["units_by_vendor_m"]["AMD"], 2),
+            ["HBM in the chips, EB " + lb("E")] + num(lambda y: s3[y]["hbm_in_chips_eb"], 2),
+            "Revenue and money, $B",
+            ["Nvidia data center: reported, guided, outlook " + lb("F") + " " + lb("Fs")]
+            + cells(lambda y: None if nv[y].get("value") is None else bn(mid(nv[y]["value"])) + (" (Street)" if y == "2028" else "")),
+            ["Nvidia: what its buyers fund " + lb("E")]
+            + cells(lambda y: bn(s5["2026"]["nvidia_funded_b"]) if y == "2026" else (bn(mid(nv[y]["funded"])) if nv[y].get("funded") else None)),
+            ["Broadcom AI (XPUs and networking) " + lb("F") + " " + lb("Fs")] + money(bc),
+            ["AMD AI GPUs " + lb("E") + " " + lb("Fs")] + money(am),
+            ["AI IT spend that buyers fund " + lb("E")] + num(lambda y: mid(s5[y]["ai_it_spend_funded_b"]) if y in s5 else None),
+            "GW of facility power",
+            ["AI chips shipped worldwide " + lb("E")] + num(lambda y: s6[y]["chip_global_epoch"] if y == "2025" else s6[y]["chip_global"][1], 1),
+            [f"{HELLIP} to US sites " + lb("E")] + num(lambda y: s6[y]["chip_us"] if y == "2025" else s6[y]["chip_us"][1], 1),
+            ["US data-center power switched on " + lb("E")] + num(lambda y: s7[y]["us_power_on_p50"] if y == "2025" else s7[y]["us_power_on"][1], 1),
+            "Tokens",
+            ["Tokens at today" + RSQ + "s use, quadrillion a month " + lb("E")]
+            + cells(lambda y: hu(tk["realized_quadrillion_per_month"][y][1], 1 if y == "2025" else 0)),
+            ["Growth, " + TIMES + " the year before (P10" + NDASH + "P90) " + lb("E")]
+            + cells(lambda y: None if y not in tk["growth_realized"] else
+                    f'{hu(tk["growth_realized"][y][1], 1)} ({hu(tk["growth_realized"][y][0], 1)}{NDASH}{hu(tk["growth_realized"][y][2], 1)})')]
+    t = table(["P50"] + ys, rows, num=(1, 2, 3, 4, 5, 6), colw=["31%"] + ["11.5%"] * 6)
+
+    a27, c27 = s1["2027"], s3["2027"]
+    sl_logic = 1 - a27["n3_n2_need_calibrated_ws4b_k"] / a27["tsmc_ai_n3_n2_supply_k"]
+    sl_pack = 1 - a27["cowos_needed_at_chip_count_k"] / a27["cowos_for_accelerators_k"]
+    sl_hbm = 1 - c27["hbm_shipment_basis_eb"] / c27["hbm_made_eb"][1]
+    tot, nvl, bro, amd = v27["total"], v27["nvidia"], v27["broadcom"], v27["amd"]
+    b28 = v28["broadcom"]
+    pk = CHN["step4_check_revenue_per_package"]["nvidia_k_usd"]
+    cross = next(y for y in ys[1:] if s6[y]["by_platform_p50"]["custom"] > s6[y]["by_platform_p50"]["nvidia"])
+    gr = tk["growth_realized"]
+    first = sorted([dm["microsoft_qoq_annualized"], dm["google_api_yoy_2026_10"], dm["google_all_surfaces_2025_05_to_2026_05"]])
+    return f"""
+<h3>The chip chain, 2025{NDASH}2030: wafers to chips, revenue, GW and tokens</h3>
+<p>In 2027 the wafers can make more AI chips than buyers will pay for, so money, not wafers, sets the count {lb('E')}. Logic wafers have {pc(sl_logic)} slack, packaging {pc(sl_pack)} and HBM {pc(sl_hbm)}. Buyers fund {hu(tot['money_gw_funded_p10_p50_p90'][1], 1)} GW against {hu(tot['physical_ceiling_gw_p10_p50_p90'][1], 1)} GW at the tightest physical link, and the model ships {hu(s5['2027']['chip_gw_p50'], 1)} GW: {hu(c27['units_m'], 1)} million packages with {hu(c27['hbm_in_chips_eb'], 1)} EB of HBM. Scaled to the vendors{RSQ} 2027 plan, the chain gives the counts of the accelerator, HBM and logic-wafer workstreams within 5%.</p>
+{keep(t)}
+<ul>
+<li><b>Revenue against the outlooks.</b> Nvidia{RSQ}s 2027 outlook (${hu(nvl['outlook_cy_b_p10_p50_p90'][1])}B) needs {hu(nvl['gw_outlook_p10_p50_p90'][1], 1)} GW; its buyers fund {hu(nvl['gw_funded_p10_p50_p90'][1], 1)} GW (${hu(nvl['funded_b_p10_p50_p90'][1])}B), so the outlook is {hu(nvl['outlook_over_funded_p10_p50_p90'][1], 2)}{TIMES} what they fund ({pc(nvl['p_outlook_above_funded'])} of draws above 1). Broadcom (${hu(bro['ai_revenue_cy_b_p10_p50_p90'][1])}B) and AMD (${hu(amd['ai_gpu_revenue_b_p10_p50_p90'][1])}B) fit inside what their buyers fund; Broadcom{RSQ}s 2028 path (${hu(b28['ai_revenue_cy_b_p10_p50_p90'][1])}B) needs {pc(b28['xpu_share_of_served_custom_spend_p10_p50_p90'][1])} of its buyers{RSQ} custom-chip spend, above the {hu(Decimal(str(b28['plausible_band'][0])) * 100)}{NDASH}{pc(b28['plausible_band'][1])} band in {pc(b28['p_share_above_band'])} of draws {lb('E')}.</li>
+<li><b>The mix.</b> Nvidia ships fewer packages from 2027 ({hu(s3['2026']['units_by_vendor_m']['Nvidia'], 1)} million in 2026, {hu(s3['2030']['units_by_vendor_m']['Nvidia'], 1)} million in 2030), and its revenue per package rises (${hu(pk['2026'])} thousand in 2026, ${hu(pk['2027_funded'])} thousand in 2027 at what buyers fund). Custom chips pass Nvidia in GW in {cross} {lb('E')}.</li>
+<li><b>Tokens.</b> The fleet makes {hu(tk['realized_quadrillion_per_month']['2027'][1])} quadrillion tokens a month in 2027 at today{RSQ}s use, {hu(gr['2027'][1], 1)}{TIMES} 2026. Growth falls to {hu(gr['2028'][1], 1)}{TIMES} in 2028 and to {hu(gr['2029'][1], 1)}{TIMES} and {hu(gr['2030'][1], 1)}{TIMES} in 2029{NDASH}2030, below the {hu(first[0], 1)}{NDASH}{hu(first[-1], 1)}{TIMES} that Microsoft and Google showed in 2026. Unless token demand slows to about 2{TIMES} a year by 2029, the fleet falls behind it {lb('I')}.</li>
+<li><b>Bear case.</b> If buyers fund Nvidia{RSQ}s outlook (capex about {pc(VL['capex_scale_to_fund_nvidia_outlook']['2027']['capex_scale_on_all_buyers'] - 1)} higher), the chips wanted rise to {hu(tot['money_gw_if_nvidia_outlook_met_p10_p50_p90'][1], 1)} GW, above the tightest physical link in {pc(tot['p_gw_if_met_above_physical'])} of draws, and logic and substrates, not money, set 2027 {lb('E')}. The token levels rest on benchmarks of one model class; Google{RSQ}s own count puts our use factor about {hu(CHN['step8_tokens']['google_check']['ratio_google_over_ours_p50'], 1)}{TIMES} too low. The growth rates are firmer than the levels.</li>
+</ul>
+<p class="note">Source: <code>chain/build_chain.py</code> on the model outputs and <code>chain/inputs/chain_inputs.json</code>; 2025 is a reference year. Full tables: <code>chain/out/chain_table.md</code>; in the doc, the main tab{RSQ}s section {LDQ}Chip chain, 2025{NDASH}2030{RDQ}.</p>"""
+
+
 def sec_links():
     led = {(r["link_id"], r["year"]): r for r in LEDGER}
     rows = []
@@ -1529,6 +1610,7 @@ def sec_links():
     return f"""
 <section>
 {h2('3', 'links', 'Where the bottlenecks are')}
+{chain_block()}
 <figure class="viz-root">
 <p class="ft">The limit moves from power (2026) to no single link (2027) to money (2028)</p>
 <p class="fs">Share of model runs in which each link sets US AI additions (weighted view).</p>

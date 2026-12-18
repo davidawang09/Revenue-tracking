@@ -4209,6 +4209,116 @@ and https://www.pv-magazine.com/2026/12/10/rystad-forecasts-159-gw-of-new-batter
 [F, secondary]; PJM Load Analysis Subcommittee, 2026-12-18, item 4,
 https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20261218/20261218-item-04---pjm-large-load-adjustments-2027-load-forecast-presentation.pdf [F].
 
+### The chip chain, wafers to tokens (WP31; 2026-12-18)
+
+Result [I]: in 2027 money, not wafers, sets how many AI chips ship. Logic,
+packaging and HBM all have slack in 2027 (10%, 32% and 26% at P50). Nvidia's
+2027 outlook ($671B) needs buyers' capex about 17% above what they fund now
+($576B for Nvidia). The fleet's token output grows 4.9x in 2027 and falls below
+2x a year by 2029. The call holds; no model input changes.
+
+The user asked for one chain, by year, 2025-2030 (2025 and 2026 for reference):
+wafers, growth by supplier, chips and HBM, vendor AI revenue, the reconciliation
+with the vendors' outlooks, GW, where and when the power is ready, and tokens.
+`chain/build_chain.py` builds it from the workstream outputs; only step 8 (tokens)
+has new inputs.
+
+| Step | 2027 answer (P50; P10-P90) | Label |
+|---|---|---|
+| 1. Wafers | Logic: 1,687k N3/N2 wafers needed with host CPUs, switches and NICs, against 1,878k TSMC starts for AI chips (90% used). Packaging: 1,575k CoWoS-class wafers needed, against 2,323k of CoWoS-class capacity for accelerators (TSMC 2,400k and Intel EMIB-T 180k, less other uses; 68% used). Memory: 582k HBM wafers a month (7.0M in the year), 24% of DRAM wafers | E |
+| 2. Growth by supplier | TSMC N3/N2 starts for AI chips 2.62x; TSMC CoWoS 1.88x; HBM wafers 1.43x (SK hynix 1.33x, Samsung 1.43x, Micron 1.65x); DRAM wafers 1.13x (CXMT 1.26x) | F, secondary / E |
+| 3. Chips and HBM | 14.8M accelerator packages (Nvidia 6.34M, Google 3.92M, Amazon 2.52M, other ASICs 1.31M, AMD 0.67M); 258 GB of HBM a package; 3.81 EB in the chips shipped; 4.92 EB needed with yield, spares and channel stock, against 6.62 EB made | E |
+| 4. AI revenue | Nvidia data center $671B (656-689) on its outlook; Broadcom AI $137B (132-142); AMD AI GPUs $42B (41-44); HBM makers $190B inside the chip price | F, secondary / E |
+| 5. Reconciliation | Buyers fund $1,030B of AI IT spend (43.3 GW); the outlooks need $1,126B (47.2 GW); the tightest physical link takes $1,102B (43.8 GW). Nvidia outlook / funded = 1.17 (P 0.889 that the outlook is above what is funded) | I |
+| 6. GW | 41.1 GW of AI chips (36.3-46.2): Nvidia 24.1, custom 14.3, AMD 2.7; US 28.6 GW (74%) | E |
+| 7. Power, where and when | 28.8 GW switched on in the US: grid 20.3 (PJM 6.7, ERCOT 3.8, MISO 3.0, SERC 2.8, WECC 2.2, SPP 1.4, NY/NE 0.2) and on site 8.5; 32.1 GW ready for AI chips with reused halls; P(chips are the limit) 0.71; 2.4 GW of chips still wait for power at year end | E |
+| 8. Tokens | 191 quadrillion a month at today's use (109-328), 4.92x 2026 (3.84-6.30); 1,005 quadrillion at benchmark | E / I |
+
+The chain by year (P50):
+
+| | 2025 | 2026 | 2027 | 2028 | 2029 | 2030 |
+|---|---:|---:|---:|---:|---:|---:|
+| N3/N2 wafers needed (k) | - | 581 | 1,687 | 2,154 | 2,353 | 2,570 |
+| CoWoS-class wafers needed (k) | - | 1,159 | 1,575 | 1,765 | 1,912 | 2,073 |
+| HBM wafers a month (k) | 343 | 407 | 582 | 612 | 501 | 593 |
+| Accelerator packages (M) | 8.7 | 13.3 | 14.8 | 15.6 | 17.5 | 19.6 |
+| HBM in the chips shipped (EB) | 1.23 | 3.05 | 3.81 | 4.44 | 4.95 | 5.49 |
+| Nvidia data center ($B) | 185 | 370 | 671 | 838 | - | - |
+| AI IT spend buyers fund ($B) | - | 631 | 1,030 | 1,136 | 1,219 | 1,311 |
+| Global AI chips (GW) | 13.3 | 29.7 | 41.1 | 45.9 | 49.7 | 53.9 |
+| US power switched on (GW) | 12.4 | 14.7 | 28.8 | 39.8 | 43.4 | 45.4 |
+| Tokens at today's use (quadrillion a month) | 6.2 | 39 | 191 | 578 | 1,114 | 2,016 |
+
+- It ties to the workstreams. At WS2's plan the chain counts 17.99M units against
+  18.72M (0.961), 4.65 EB of HBM against WS3's 4.86 EB (0.957) and 2,234k N3/N2
+  wafers against WS4b's 2,234k (1.000). GW by vendor adds to the chip count in
+  every year.
+- Revenue against the outlooks. Nvidia's revenue per package goes from $41k
+  (2025) and $52k (2026) to $91k (2027, funded) and $119k (2028, funded). In 2028
+  the outlook is 1.35x what buyers fund and Broadcom's $245B needs 80% of the
+  custom-chip spend at its buyers (band 45-70%; P 0.785 above the band).
+- The mix moves. Custom chips pass Nvidia in GW in 2029 (23.9 GW against 22.1).
+- Tokens. Benchmark tokens a second per all-in MW (InferenceMAX/InferenceX,
+  Nvidia, CoreWeave): Hopper 0.1-0.55M, Blackwell 1-5.5M, Rubin 6-37M. The fleet
+  is six years of vintages less idle US chips. "Today's use" = inference share x
+  load x workload; Google's own token count over its TPU fleet gives 0.256
+  against our 0.174 (ratio 1.47), so our level is likely low and the growth path
+  is the stronger number. Demand grew 2.9x (Microsoft) to 6.7x (Google, all
+  surfaces) in 2026; the fleet grows 4.92x in 2027, 3.06x in 2028 and 1.92x in 2029.
+
+Bear case [I]: if buyers fund Nvidia's outlook (capex about 17% higher), the
+chips wanted rise to 47.2 GW, above the tightest physical link in 80% of draws,
+and logic and substrates, not money, set 2027. If buyers fund only today's plans,
+Nvidia's 2027 data-center revenue is about $95B (14%) below its outlook. The
+token levels rest on vendor and SemiAnalysis benchmarks and on a use factor that
+Google's count puts about 1.5x too low; the growth rates are firmer than the
+levels.
+
+Conviction: high that wafers and packaging do not set the 2027 count; medium on
+the vendor split; low on token levels; medium on token growth.
+
+Doc: main tab (section "Chip chain, 2025-2030" with the diagram and the token
+chart, rev 988-992; the thirty-sixth change-log entry, rev 993), database tab
+(asset row, known gap and the update of 2026-12-18; rev 114).
+`docgen/check_call_table.py` gives "bad 0". Summary report: a new sub-section at
+the top of section 3 ("The chip chain, 2025-2030").
+
+Files: `chain/build_chain.py` (new), `chain/inputs/chain_inputs.json` (new,
+hand-kept), `chain/out/chain.json` and `chain/out/chain_table.md` (new),
+`catalog/registry.json` (asset `chain_wafers_to_tokens`), `catalog/out/` (42
+assets in 208 files), `docgen/gen_summary_report.py` (the sub-section),
+`report/`.
+
+How to run: `python3 -I chain/build_chain.py` (no arguments; 40,000 token draws,
+under a second) after the workstreams, the money script, the memory balance and
+the gap model; then the catalog, rent, the catalog again, the audit and the
+summary report with its PDF. No gap-model run.
+
+Sources [F, secondary unless marked]:
+https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026 ;
+https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2025 ;
+https://www.fool.com/earnings/call-transcripts/2025/12/12/broadcom-avgo-q4-2025-earnings-call-transcript/ ;
+https://ir.amd.com/news-events/press-releases/detail/1276/amd-reports-fourth-quarter-and-full-year-2025-financial-results ;
+https://apps.digitimes.com/news/a20251210PD218.html ;
+https://wccftech.com/nvidias-cowos-demand-is-expected-to-see-a-massive-yearly-rise-driven-by-strong-orders/amp/ ;
+https://wccftech.com/nvidias-cowos-ai-chip-packaging-demand-to-be-foreshadowed-in-2027-by-amd-due-to-agentic-ai-cpu-ramp-says-morgan-stanley ;
+https://www.trendforce.com/presscenter/news/20251030-12762.html ;
+https://trendforce.com/presscenter/news/20250522-12589.html ;
+https://newsletter.semianalysis.com/p/inferencemax-open-source-inference ;
+https://github.com/InferenceMAX/InferenceMAX/issues/293 ;
+https://inferencex.semianalysis.com/blog/gb200-nvl72-vs-b200-disagg-deepseek-r1-fp4-dynamo-trt ;
+https://inferencex.semianalysis.com/compare/deepseek-r1-gb200-vs-mi355x/8k-1k ;
+https://developer.nvidia.com/blog/scaling-token-factory-revenue-and-ai-efficiency-by-maximizing-performance-per-watt/ ;
+https://developer.nvidia.com/blog/nvidia-vera-rubin-and-blackwell-set-a-new-standard-for-agentic-ai-performance-per-watt/ ;
+https://www.coreweave.com/blog/nvidia-vera-rubin-nvl72-on-coreweave-10x-more-tokens-per-megawatt-than-blackwell ;
+https://news.lavx.hu/article/rubin-nvl72-delivers-67x-performance-per-dollar-on-agentic-inference-semianalysis-benchmark-finds ;
+https://blog.google/alphabet/investor-presentation-june-2026/ ;
+https://techjacksolutions.com/ai-brief/google-reports-32-quadrillion-monthly-tokens-at-io-2026-the/ ;
+https://businessanalytics.substack.com/p/openais-api-hits-15-billion-tokens ;
+https://futurumgroup.com/insights/microsoft-q3-fy-2026-earnings-show-cloud-growth-with-capacity-still-tight/ ;
+https://cryptobriefing.com/epoch-ai-inference-surpass-training-2030/ ;
+https://presenc.ai/research/inference-vs-training-compute-split-2026
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -4933,7 +5043,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 
 | Path | What it is |
 |---|---|
-| `catalog/registry.json` | Hand-kept registry: 40 data assets (2026-12-18) (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
+| `catalog/registry.json` | Hand-kept registry: 42 data assets (2026-12-18) (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
 | `catalog/build_catalog.py` | Checks every listed path, counts records, joins the README file descriptions and the access check, and builds the bottleneck ledger from the binding map and gap model v4.11 |
 | `catalog/check_access.sh`, `catalog/access_urls.tsv` | Health check of the data pulls: one plain ranged GET per source file that the fetch scripts use |
 | `catalog/audit_inputs_2027_2028.json` | Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not |
@@ -4948,6 +5058,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
+| `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws). Reads the workstream outputs and the gap model and feeds nothing back |
+| `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 18 sources; 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks |
+| `chain/out/chain.json`, `chain/out/chain_table.md` | Output of the chain: the eight steps by year (P50, with P10-P90 for GW and tokens), the checks against WS2, WS3 and WS4b, and the tables of the main tab's section "Chip chain, 2025-2030" |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
 | `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 and 2028 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
@@ -5228,6 +5341,10 @@ python3 -I docgen/gen_rent_chart.py <out_dir>
 python3 -I recon/build_recon.py recon/inputs/outside_reports.json model/results/gap_results_v4.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json recon/out/recon.json recon/out/scorecard.md
 # The 2027 mix: grid, hybrid and on-site against Rystad's shares and PJM's preview (WP30). Run it after the recon line
 python3 -I recon/mix_check.py
+# The chip chain, wafers to tokens, 2025-2030 (WP31; 40,000 token draws, under a second). It reads chain/inputs/chain_inputs.json
+# and the outputs of WS2, WS3, WS4b, the money script, the memory balance, facility power, grid, US share, the OpenRouter bridge,
+# the rent model and the gap model: run it after those. It changes no model output
+python3 -I chain/build_chain.py
 # NERC's dated forecasts by area against the regional grid numbers (WP27, WORKPLAN row 49; about 59 seconds). It reads the
 # hand-kept sites/inputs/nerc_area_forecasts.json, the grid inputs and output, sites/inputs/utility_evidence.json, the gap
 # results and the reconciliation, and runs its bear case on the gap model's draws. Run it after the gap model and the recon

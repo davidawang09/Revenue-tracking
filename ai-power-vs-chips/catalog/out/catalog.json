@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 41,
- "n_files": 204,
+ "n_assets": 42,
+ "n_files": 208,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2262,6 +2262,62 @@
     "model/results/gap_results_v4.json::scenarios": 79
    },
    "last_commit": "2026-12-18",
+   "access_check": null
+  },
+  {
+   "id": "chain_wafers_to_tokens",
+   "ws": "WP31",
+   "title": "Chip chain 2025-2030: wafers for logic, packaging and memory; growth by supplier; chips and HBM; vendor AI revenue against outlooks; GW; US power by region; tokens",
+   "side": "chips",
+   "link": "all chip links, inference demand",
+   "record": "year x step (8 steps, 2025-2030); supplier x year (growth); vendor x year (revenue, funded spend, GW); 40,000 token draws",
+   "count": [
+    "chain/out/chain.json::step1_wafers",
+    "chain/out/chain.json::step2_growth_by_supplier",
+    "chain/out/chain.json::step4_revenue_b",
+    "chain/inputs/chain_inputs.json::_sources"
+   ],
+   "paths": [
+    "chain/build_chain.py",
+    "chain/inputs/chain_inputs.json",
+    "chain/out/chain.json",
+    "chain/out/chain_table.md"
+   ],
+   "source": "Our workstream outputs (WS2, WS3, WS4b, WS4c and WS21, WS11 and WS19, WS12 and WS22, WS15, WS24, WS25, gap model v4.11, the rent model); Nvidia, Broadcom and AMD results; DigiTimes, Morgan Stanley (as reported) and TrendForce on CoWoS and HBM; SemiAnalysis InferenceMAX and InferenceX, Nvidia and CoreWeave on tokens per MW; Alphabet, Microsoft and OpenAI token counts; all but the company releases as search results",
+   "source_type": "model output, company results, benchmarks, press",
+   "host": "search snippets; newsletter.semianalysis.com and www.trendforce.com (open)",
+   "access": "session",
+   "as_of": "2026-12-18",
+   "label": "F / Fs / E / I",
+   "feeds": "the chip chain section of the doc's main tab (8 tables, the chain diagram, the token chart); the thirty-sixth change-log entry; the summary report",
+   "gap": "Tokens per MW come from vendor and SemiAnalysis benchmarks on one model class (DeepSeek-R1, FP4/FP8); 'today's use' is a factor (inference share x load x workload) that Google's count puts about 1.5x low. 2025 packages and HBM by maker are estimates. Revenue for 2029-2030 has no vendor outlook. The chain reads the model and feeds nothing back.",
+   "files": [
+    {
+     "path": "chain/build_chain.py",
+     "what": "The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws). Reads the workstream outputs and the gap model and feeds nothing back"
+    },
+    {
+     "path": "chain/inputs/chain_inputs.json",
+     "what": "Hand-kept inputs of the chain (2026-12-18): 18 sources; 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street); tokens per MW by chip class, the use factors and the demand checks"
+    },
+    {
+     "path": "chain/out/chain.json",
+     "what": null
+    },
+    {
+     "path": "chain/out/chain_table.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 126727,
+   "record_counts": {
+    "chain/out/chain.json::step1_wafers": 6,
+    "chain/out/chain.json::step2_growth_by_supplier": 17,
+    "chain/out/chain.json::step4_revenue_b": 7,
+    "chain/inputs/chain_inputs.json::_sources": 18
+   },
+   "last_commit": null,
    "access_check": null
   }
  ],
