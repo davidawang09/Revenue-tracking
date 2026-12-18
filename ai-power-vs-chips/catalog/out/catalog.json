@@ -1726,7 +1726,7 @@
    "as_of": "2026-12-18",
    "label": "F2 / E / I",
    "feeds": "reads the gap model, the money model, the memory balance, the ledger and the credit model; joins a rent note to each ledger row; does not feed the gap model",
-   "gap": "Every 'normal' margin is from memory of company history (sec.gov is blocked). The split of each memory maker's revenue into standard DRAM, HBM and NAND is an estimate (the maker totals are reported); HBM margins and CXMT are not measured; YMTC, Nanya and Winbond are not counted. Memory is about 74% of the pool. Outside memory in 2027-2028, the path is a rule with stated factors, not a forecast.",
+   "gap": "Every 'normal' margin is from memory of company history (sec.gov is blocked). The split of each memory maker's revenue into standard DRAM, HBM and NAND is an estimate (the maker totals are reported); HBM margins and CXMT are not measured; YMTC, Nanya and Winbond are not counted. Memory is about 74% of the pool. Outside memory, the path is a rule with stated factors, not a forecast; memory comes from the counted balances (WS24 for 2027-2028, WS25 for 2029-2030).",
    "files": [
     {
      "path": "supply/rent/build_rent.py",
@@ -1796,7 +1796,7 @@
     "supply/dram/inputs/dram_inputs.json::_sources": 17,
     "supply/dram/inputs/dram_inputs.json::lta.rows": 5
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
@@ -1847,7 +1847,7 @@
     "supply/dram/out/dram_balance.json::ws25_2029_2030.sensitivity_p50": 8,
     "supply/dram/out/dram_balance.json::ws25_2029_2030.history.rows": 4
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-18",
    "access_check": null
   },
   {
