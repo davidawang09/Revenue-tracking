@@ -1,0 +1,779 @@
+{
+ "about": "WP22 market check (WORKPLAN row 45). Market prices are Fs/F as given in the input; yields, default chances, shares and gaps are E.",
+ "as_of": "2026-12-18",
+ "inputs": [
+  "supply/credit/inputs/market_prices.json",
+  "supply/credit/out/debt_by_site.json",
+  "supply/credit/out/credit_balance.json"
+ ],
+ "cds_basis": "Risk-neutral chance of default within 5 years from a par CDS spread s with a flat hazard: 1 - exp(-5 s / (1 - R)), R = 40% (the market's usual recovery for senior unsecured debt) [E]. It includes the risk premium, so it is higher than a real-world default rate. It is a way to put two CDS levels on one scale, not a forecast.",
+ "ytm_basis": "Yield to maturity of a fixed-coupon bond with semiannual coupons, from the clean price and an assumed settlement date; where the maturity month is not known we give the range for maturities from January to December of the year [E].",
+ "cds": [
+  {
+   "id": "oracle_cds_nov24",
+   "obligor": "Oracle",
+   "date": "2026-11-24",
+   "spread_bp": 356,
+   "label": "Fs",
+   "sources": [
+    "fwmba_orcl356"
+   ],
+   "note": "A record at the time; up about 7% on the day.",
+   "pd_5y_risk_neutral": 0.257
+  },
+  {
+   "id": "oracle_cds_nov30",
+   "obligor": "Oracle",
+   "date": "2026-11-30",
+   "spread_bp": 371,
+   "label": "Fs",
+   "sources": [
+    "kotak_orcl"
+   ],
+   "note": "As given in the report of 4 December.",
+   "pd_5y_risk_neutral": 0.266
+  },
+  {
+   "id": "oracle_cds_dec4",
+   "obligor": "Oracle",
+   "date": "2026-12-04",
+   "spread_bp": 384.87,
+   "label": "Fs",
+   "sources": [
+    "kotak_orcl",
+    "roic_orcl"
+   ],
+   "note": "Record high (Markit, up 21.27 bp on the day); the 2031 bond yield reached 8.47%. Ratings BBB- (S&P) and Baa2 (Moody's). Reports of more than 400 bp within days are not confirmed.",
+   "pd_5y_risk_neutral": 0.274
+  },
+  {
+   "id": "coreweave_cds_jun",
+   "obligor": "CoreWeave",
+   "date": "2026-06 (early)",
+   "spread_bp": 452,
+   "label": "Fs",
+   "sources": [
+    "friedman_cds"
+   ],
+   "note": "The low of 2026 in this source (about 881 bp in December 2025).",
+   "pd_5y_risk_neutral": 0.314
+  },
+  {
+   "id": "coreweave_cds_jul",
+   "obligor": "CoreWeave",
+   "date": "2026-07 (late)",
+   "spread_bp": 855,
+   "label": "Fs",
+   "sources": [
+    "friedman_cds"
+   ],
+   "note": "",
+   "pd_5y_risk_neutral": 0.51
+  },
+  {
+   "id": "coreweave_cds_nov_low",
+   "obligor": "CoreWeave",
+   "date": "2026-11 (late)",
+   "spread_bp": 1155,
+   "label": "Fs",
+   "sources": [
+    "bgov_crwv",
+    "investinglive_crwv_distress"
+   ],
+   "note": "Range about 1,155-1,314 bp, as in credit_inputs.json (market_prices).",
+   "pd_5y_risk_neutral": 0.618
+  },
+  {
+   "id": "coreweave_cds_nov_high",
+   "obligor": "CoreWeave",
+   "date": "2026-11 (late)",
+   "spread_bp": 1314,
+   "label": "Fs",
+   "sources": [
+    "bgov_crwv",
+    "investinglive_crwv_distress"
+   ],
+   "note": "Top of the same range.",
+   "pd_5y_risk_neutral": 0.665
+  }
+ ],
+ "bonds": [
+  {
+   "id": "crwv_975_2031_nov24",
+   "name": "CoreWeave 9.75% senior notes due 1 Oct 2031 (unsecured; $1.0B, priced April 2026)",
+   "coupon_pct": 9.75,
+   "price": 76.3,
+   "settle": "2026-11-24",
+   "maturity": [
+    "2031-10-01",
+    "2031-10-01"
+   ],
+   "label": "Fs",
+   "sources": [
+    "fwmba_crwv_lows",
+    "crwv_975_pricing"
+   ],
+   "reported_yield_pct": null,
+   "note": "Record low on 24 November (TRACE, as reported).",
+   "ytm_pct": [
+    17.12,
+    17.12
+   ]
+  },
+  {
+   "id": "crwv_975_2031_late_nov",
+   "name": "CoreWeave 9.75% senior notes due 1 Oct 2031, late November",
+   "coupon_pct": 9.75,
+   "price": 74.23,
+   "settle": "2026-11-28",
+   "maturity": [
+    "2031-10-01",
+    "2031-10-01"
+   ],
+   "label": "Fs",
+   "sources": [
+    "bgov_crwv",
+    "investinglive_crwv_distress"
+   ],
+   "reported_yield_pct": 17.9,
+   "note": "As in credit_inputs.json; the report gives a 17.9% yield. Settlement date assumed.",
+   "ytm_pct": [
+    17.92,
+    17.92
+   ],
+   "ytm_vs_reported_pt": 0.02
+  },
+  {
+   "id": "apld_cc1",
+   "name": "Applied Digital ComputeCo 9.25% senior secured notes due December 2030 (CoreWeave tenant)",
+   "coupon_pct": 9.25,
+   "price": 97.0,
+   "settle": "2025-11-20",
+   "maturity": [
+    "2030-12-01",
+    "2030-12-31"
+   ],
+   "label": "F",
+   "sources": [
+    "apld_235"
+   ],
+   "reported_yield_pct": null,
+   "note": "Issue price; priced 14 November 2025. Settlement date assumed.",
+   "ytm_pct": [
+    10.01,
+    10.02
+   ]
+  },
+  {
+   "id": "apld_cc2",
+   "name": "Applied Digital 6.75% senior secured notes due 2031 (an investment-grade hyperscaler tenant, Polaris Forge 2)",
+   "coupon_pct": 6.75,
+   "price": 98.0,
+   "settle": "2026-03-20",
+   "maturity": [
+    "2031-01-15",
+    "2031-12-15"
+   ],
+   "label": "F",
+   "sources": [
+    "apld_215"
+   ],
+   "reported_yield_pct": null,
+   "note": "Issue price; March 2026. Maturity month not found; settlement date assumed.",
+   "ytm_pct": [
+    7.18,
+    7.25
+   ]
+  },
+  {
+   "id": "apld_cc3",
+   "name": "Applied Digital 7.0% senior secured notes due 2031 (CoreWeave tenant, fourth building at Polaris Forge 1)",
+   "coupon_pct": 7.0,
+   "price": 100.0,
+   "settle": "2026-06-20",
+   "maturity": [
+    "2031-01-15",
+    "2031-12-15"
+   ],
+   "label": "F",
+   "sources": [
+    "apld_159"
+   ],
+   "reported_yield_pct": null,
+   "note": "Issue price not found; par assumed, so the yield equals the coupon. June 2026.",
+   "ytm_pct": [
+    7.0,
+    7.0
+   ]
+  },
+  {
+   "id": "apld_df1",
+   "name": "APLD ComputeCo 4: 8.500% senior secured notes due 2031, $1.49B (Delta Forge 1; a 'high investment-grade' US hyperscaler tenant)",
+   "coupon_pct": 8.5,
+   "price": 95.607,
+   "settle": "2026-12-15",
+   "maturity": [
+    "2031-01-15",
+    "2031-12-15"
+   ],
+   "label": "F",
+   "sources": [
+    "gnw_apld_df1",
+    "cb_apld_df1"
+   ],
+   "reported_yield_pct": null,
+   "note": "Issue price; priced 8 December 2026. Lease $7.5B over 15 years for 300 MW; first operations mid-2027; one report names Meta. Not in debt_by_site.json yet (its scope needs a closing).",
+   "ytm_pct": [
+    9.63,
+    9.83
+   ]
+  },
+  {
+   "id": "meta_beignet_jul",
+   "name": "Beignet Investor (Meta Hyperion) 6.581% notes due 2049, A+",
+   "coupon_pct": 6.581,
+   "price": 96.0,
+   "settle": "2026-07-28",
+   "maturity": [
+    "2049-01-15",
+    "2049-12-15"
+   ],
+   "label": "Fs",
+   "sources": [
+    "ibt_meta",
+    "protos_meta"
+   ],
+   "reported_yield_pct": null,
+   "note": "About 96 cents in late July 2026, when the El Paso notes priced. Maturity month and settlement date assumed.",
+   "ytm_pct": [
+    6.93,
+    6.93
+   ]
+  }
+ ],
+ "yields": [
+  {
+   "id": "crwv_9625_2032",
+   "name": "CoreWeave 9.625% notes due 2032 (unsecured)",
+   "date": "2026-11-11",
+   "yield_pct": 14.21,
+   "label": "Fs",
+   "sources": [
+    "fwmba_borrow"
+   ],
+   "note": "One TRACE trade."
+  },
+  {
+   "id": "crwv_unsecured_range",
+   "name": "CoreWeave unsecured bonds, range of reported yields",
+   "date": "2026-11 (late)",
+   "yield_pct": [
+    17.0,
+    19.0
+   ],
+   "label": "Fs",
+   "sources": [
+    "investinglive_crwv19",
+    "magica_crwv17"
+   ],
+   "note": "Reports of yields above 17% and near 19%."
+  },
+  {
+   "id": "iren_msft",
+   "name": "IREN GPU financing anchored by Microsoft",
+   "date": "2026-11",
+   "yield_pct": 6.0,
+   "label": "Fs",
+   "sources": [
+    "fwmba_borrow"
+   ],
+   "note": "About 6.00% (the notes in debt_by_site.json are 5.96%)."
+  },
+  {
+   "id": "oracle_2031",
+   "name": "Oracle 2031 bonds",
+   "date": "2026-12-04",
+   "yield_pct": 8.47,
+   "label": "Fs",
+   "sources": [
+    "kotak_orcl"
+   ],
+   "note": ""
+  },
+  {
+   "id": "meta_elpaso",
+   "name": "Sopaipilla (Meta El Paso) notes, $12.4B",
+   "date": "2026-07 (late)",
+   "yield_pct": 7.5,
+   "label": "Fs",
+   "sources": [
+    "ibt_meta",
+    "nova_meta"
+   ],
+   "note": "About 287.5 bp over 10-year Treasuries; about 0.4 percentage points over the Hyperion bonds (Financial Times)."
+  },
+  {
+   "id": "wulf_ky",
+   "name": "Raylan Finance (TeraWulf, Hawesville, Kentucky) senior secured notes due 2031, $5.25B",
+   "date": "2026-12",
+   "yield_pct": null,
+   "label": "Fs",
+   "sources": [
+    "tnw_wulf",
+    "cb_wulf"
+   ],
+   "note": "TeraWulf pays at most about 8.6%; Anthropic pays any yield above that. Market talk of about 10.25% at a 97.5 issue price is not confirmed. Not in debt_by_site.json yet."
+  }
+ ],
+ "spreads": [
+  {
+   "id": "gpu_ig_offtaker",
+   "name": "GPU-backed loans with an investment-grade offtaker",
+   "date": "2026-09",
+   "spread_bp": 225,
+   "label": "Fs",
+   "sources": [
+    "wing_gpu"
+   ],
+   "note": "About SOFR + 225 bp at best."
+  },
+  {
+   "id": "gpu_no_ig",
+   "name": "GPU-backed loans of small neoclouds with no investment-grade customer",
+   "date": "2026-09",
+   "spread_bp": [
+    800,
+    900
+   ],
+   "label": "Fs",
+   "sources": [
+    "wing_gpu"
+   ],
+   "note": "SOFR + 800-900 bp."
+  },
+  {
+   "id": "sasb_dc_jun",
+   "name": "Fixed-rate data-center SASB CMBS spread",
+   "date": "2026-06 (late)",
+   "spread_bp": 128,
+   "label": "Fs",
+   "sources": [
+    "credaily_sasb"
+   ],
+   "note": "Other SASB 122 bp."
+  },
+  {
+   "id": "sasb_dc_oct",
+   "name": "Fixed-rate data-center SASB CMBS spread",
+   "date": "2026-10-16",
+   "spread_bp": 161,
+   "label": "Fs",
+   "sources": [
+    "credaily_sasb"
+   ],
+   "note": "Other SASB 133 bp; AAA data-center CMBS about 60 bp wider than at the end of 2025."
+  }
+ ],
+ "prices": [
+  {
+   "id": "jupiter_ft",
+   "name": "Project Jupiter loan ($18B; STACK, for Oracle and OpenAI)",
+   "date": "2026-09-18",
+   "price": [
+    89,
+    91
+   ],
+   "label": "Fs",
+   "sources": [
+    "kfgo_jupiter"
+   ],
+   "note": "Quoted 89-91 cents (Financial Times, via Reuters)."
+  },
+  {
+   "id": "jupiter_hsbc",
+   "name": "Project Jupiter loan, one sale",
+   "date": "2026-09",
+   "price": [
+    84,
+    86
+   ],
+   "label": "Fs",
+   "sources": [
+    "ctol_jupiter"
+   ],
+   "note": "HSBC sold about $300M in the mid-80s; not confirmed."
+  },
+  {
+   "id": "xai_takeout",
+   "name": "xAI 12.5% notes due 2030",
+   "date": "2026",
+   "price": [
+    117,
+    117
+   ],
+   "label": "Fs",
+   "sources": [
+    "cb_xai"
+   ],
+   "note": "To be repaid early at about 117 after SpaceX bought xAI (February 2026): a new payer, not new power."
+  }
+ ],
+ "terms": [
+  {
+   "id": "jupiter_fm",
+   "what": "Oracle sent a force majeure notice to Stack Infrastructure for Project Jupiter (air permit and power).",
+   "date": "2026-09-24",
+   "effect": "If accepted, Oracle could defer its rent for up to three years. Blue Owl says it is not an event of default. The Energy Transfer gas line is due 1 February 2027.",
+   "label": "Fs",
+   "sources": [
+    "tc_fm",
+    "bglaw_fm",
+    "abqj_fm"
+   ]
+  },
+  {
+   "id": "google_backstop_ky",
+   "what": "Google credit support for the Anthropic leases at TeraWulf's Kentucky campus (announced 4 November 2026).",
+   "date": "2026-11-04",
+   "effect": "Each credit-support agreement takes effect only on the start date of the final data hall under its lease. Delivery is phased from late 2027 to Q2 2028.",
+   "label": "Fs",
+   "sources": [
+    "blockspace_goog",
+    "unite_goog"
+   ]
+  },
+  {
+   "id": "wulf_ky_subsidy",
+   "what": "Interest on the Raylan Finance notes (TeraWulf, Kentucky).",
+   "date": "2026-12",
+   "effect": "TeraWulf pays at most about 8.6%; Anthropic pays any yield above that.",
+   "label": "Fs",
+   "sources": [
+    "tnw_wulf"
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "id": "pair_meta",
+   "payer": "Meta",
+   "legs": [
+    "meta_beignet",
+    "meta_sopaipilla"
+   ],
+   "market": "El Paso priced at about 7.5% (late July 2026), about 0.4 points over Hyperion (FT); Hyperion at about 96 cents then.",
+   "market_gap_bp": [
+    40,
+    60
+   ],
+   "market_gap_basis": "0.4 points (FT) to about 0.6 points (7.5% against our yield for Hyperion at 96 cents) [E].",
+   "map": [
+    {
+     "id": "meta_beignet",
+     "name": "Beignet Investor LLC senior secured bonds (Hyperion)",
+     "size_b": 27.3,
+     "tenant": "Meta",
+     "price_in_ledger": "6.581%, A+",
+     "on_by_end_2026_b": 0.0,
+     "due_2027_b": 0.0,
+     "due_2028_b": 27.3,
+     "grade_1_2027_2028_b": 27.3,
+     "grade_3_4_2027_2028_b": 0.0,
+     "after_2028_b": 0.0,
+     "unmapped_b": 0.0,
+     "late_mid_2027_b": 0.0,
+     "late_mid_2028_b": 2.73,
+     "late_mid_2027_share_of_2027_due": null,
+     "late_mid_2027_2028_share_of_size": 0.1,
+     "weak_or_later_share_of_size": 0.0,
+     "grade_1_share_of_2027_2028_due": 1.0,
+     "late_mid_2027_2028_share_of_due": 0.1
+    },
+    {
+     "id": "meta_sopaipilla",
+     "name": "Sopaipilla Investor senior secured notes (El Paso)",
+     "size_b": 12.4,
+     "tenant": "Meta",
+     "price_in_ledger": "about 7.5%",
+     "on_by_end_2026_b": 0.0,
+     "due_2027_b": 5.46,
+     "due_2028_b": 0.43,
+     "grade_1_2027_2028_b": 3.08,
+     "grade_3_4_2027_2028_b": 2.8,
+     "after_2028_b": 6.51,
+     "unmapped_b": 0.0,
+     "late_mid_2027_b": 1.67,
+     "late_mid_2028_b": 0.04,
+     "late_mid_2027_share_of_2027_due": 0.306,
+     "late_mid_2027_2028_share_of_size": 0.138,
+     "weak_or_later_share_of_size": 0.751,
+     "grade_1_share_of_2027_2028_due": 0.523,
+     "late_mid_2027_2028_share_of_due": 0.29
+    }
+   ],
+   "late_share_gap_pt": 19.0,
+   "weak_share_gap_pt": 75.1
+  },
+  {
+   "id": "pair_coreweave_meta",
+   "payer": "Meta (offtaker; CoreWeave borrows)",
+   "legs": [
+    "crwv_ddtl4",
+    "crwv_ddtl45"
+   ],
+   "market": "DDTL 4 at SOFR + 225 bp (A3; 30 March 2026); DDTL 4.5 at SOFR + 300 bp (A- Fitch, Baa1 Moody's; 14 December 2026).",
+   "market_gap_bp": [
+    75,
+    75
+   ],
+   "market_gap_basis": "300 - 225 bp, at issue, nine months apart [F].",
+   "map": [
+    {
+     "id": "crwv_ddtl4",
+     "name": "CoreWeave DDTL 4.0",
+     "size_b": 8.5,
+     "tenant": "Meta",
+     "price_in_ledger": "SOFR + 225 bp; A3",
+     "on_by_end_2026_b": 3.54,
+     "due_2027_b": 4.68,
+     "due_2028_b": 0.27,
+     "grade_1_2027_2028_b": 4.95,
+     "grade_3_4_2027_2028_b": 0.0,
+     "after_2028_b": 0.0,
+     "unmapped_b": 0.0,
+     "late_mid_2027_b": 0.47,
+     "late_mid_2028_b": 0.03,
+     "late_mid_2027_share_of_2027_due": 0.1,
+     "late_mid_2027_2028_share_of_size": 0.059,
+     "weak_or_later_share_of_size": 0.0,
+     "grade_1_share_of_2027_2028_due": 1.0,
+     "late_mid_2027_2028_share_of_due": 0.101
+    },
+    {
+     "id": "crwv_ddtl45",
+     "name": "CoreWeave DDTL 4.5",
+     "size_b": 4.3,
+     "tenant": "an investment-grade customer (Meta in secondary reports)",
+     "price_in_ledger": "SOFR + 300 bp; A- (Fitch), Baa1 (Moody's)",
+     "on_by_end_2026_b": 1.03,
+     "due_2027_b": 3.27,
+     "due_2028_b": 0.0,
+     "grade_1_2027_2028_b": 0.0,
+     "grade_3_4_2027_2028_b": 3.27,
+     "after_2028_b": 0.0,
+     "unmapped_b": 0.0,
+     "late_mid_2027_b": 1.64,
+     "late_mid_2028_b": 0.0,
+     "late_mid_2027_share_of_2027_due": 0.502,
+     "late_mid_2027_2028_share_of_size": 0.381,
+     "weak_or_later_share_of_size": 0.76,
+     "grade_1_share_of_2027_2028_due": 0.0,
+     "late_mid_2027_2028_share_of_due": 0.502
+    }
+   ],
+   "late_share_gap_pt": 40.1,
+   "weak_share_gap_pt": 76.0
+  },
+  {
+   "id": "pair_oracle_sites",
+   "payer": "Oracle (tenant, for OpenAI)",
+   "legs": [
+    "vantage_frontier",
+    "jupiter_loan"
+   ],
+   "market": "Frontier at about SOFR + 250 bp at launch (no later price found); Jupiter quoted 89-91 cents in September 2026, after its permit and pipeline delays (spread at issue not found).",
+   "market_gap_bp": null,
+   "market_gap_basis": "No like-for-like spreads.",
+   "map": [
+    {
+     "id": "vantage_frontier",
+     "name": "Vantage Frontier construction loan",
+     "size_b": 23.25,
+     "tenant": "Oracle (for OpenAI)",
+     "price_in_ledger": "about SOFR + 250 bp",
+     "on_by_end_2026_b": 0.0,
+     "due_2027_b": 6.97,
+     "due_2028_b": 16.27,
+     "grade_1_2027_2028_b": 23.24,
+     "grade_3_4_2027_2028_b": 0.0,
+     "after_2028_b": 0.0,
+     "unmapped_b": 0.0,
+     "late_mid_2027_b": 0.7,
+     "late_mid_2028_b": 1.63,
+     "late_mid_2027_share_of_2027_due": 0.1,
+     "late_mid_2027_2028_share_of_size": 0.1,
+     "weak_or_later_share_of_size": 0.0,
+     "grade_1_share_of_2027_2028_due": 1.0,
+     "late_mid_2027_2028_share_of_due": 0.1
+    },
+    {
+     "id": "jupiter_loan",
+     "name": "Project Jupiter project loan",
+     "size_b": 18.0,
+     "tenant": "Oracle (for OpenAI)",
+     "price_in_ledger": "quoted 89-91 cents (FT, 2026-09); HSBC sold about $300M at about 85 cents",
+     "on_by_end_2026_b": 0.0,
+     "due_2027_b": 4.41,
+     "due_2028_b": 13.59,
+     "grade_1_2027_2028_b": 0.0,
+     "grade_3_4_2027_2028_b": 18.0,
+     "after_2028_b": 0.0,
+     "unmapped_b": 0.0,
+     "late_mid_2027_b": 2.2,
+     "late_mid_2028_b": 6.8,
+     "late_mid_2027_share_of_2027_due": 0.499,
+     "late_mid_2027_2028_share_of_size": 0.5,
+     "weak_or_later_share_of_size": 1.0,
+     "grade_1_share_of_2027_2028_due": 0.0,
+     "late_mid_2027_2028_share_of_due": 0.5
+    }
+   ],
+   "late_share_gap_pt": 40.0,
+   "weak_share_gap_pt": 100.0
+  }
+ ],
+ "oracle": {
+  "measure": "Chance that Oracle's cash charges for idle power pass 10% of its operating cash flow [E]; a stress measure, not a default chance.",
+  "inside_view_base": {
+   "2028": 0.071,
+   "2029": 0.213,
+   "2030": 0.292
+  },
+  "reconciled": {
+   "2028": 0.068,
+   "2029": 0.145,
+   "2030": 0.183
+  },
+  "caps_arrives_world": {
+   "2028": 0.12,
+   "2029": 0.266,
+   "2030": 0.339
+  },
+  "base_rates_mid": {
+   "2028": 0.007,
+   "2029": 0.062,
+   "2030": 0.124
+  },
+  "lab_chain_first": {
+   "2028": 0.263,
+   "2029": 0.454,
+   "2030": 0.525
+  },
+  "idle_chip_cost_2027_b_p10_p50_p90": [
+   1.37,
+   5.64,
+   9.9
+  ]
+ },
+ "neoclouds": {
+  "group": "Neoclouds and SpaceX/xAI (base-rate mid case, 2027)",
+  "economic_carry_b_p10_p50_p90": [
+   4.34,
+   17.89,
+   31.21
+  ],
+  "cash_carry_b_p10_p50_p90": [
+   1.46,
+   6.0,
+   11.05
+  ],
+  "economic_carry_pct_of_capex_p10_p50_p90": [
+   1.47,
+   5.75,
+   10.53
+  ]
+ },
+ "drift_2026": {
+  "sasb_data_center_bp": 33,
+  "sasb_premium_over_other_bp": {
+   "2026-06": 6,
+   "2026-10-16": 28
+  },
+  "apld_new_issue_ytm_pct": {
+   "apld_cc1": [
+    10.01,
+    10.02
+   ],
+   "apld_cc2": [
+    7.18,
+    7.25
+   ],
+   "apld_cc3": [
+    7.0,
+    7.0
+   ],
+   "apld_df1": [
+    9.63,
+    9.83
+   ]
+  },
+  "apld_change_jun_to_dec_pt": [
+   2.63,
+   2.83
+  ],
+  "coreweave_cds_bp": {
+   "2026-06 (early)": 452,
+   "2026-07 (late)": 855,
+   "2026-11 (late)": 1314
+  },
+  "gpu_payer_gap_bp": [
+   575,
+   675
+  ]
+ },
+ "checks": [
+  {
+   "check": "crwv_975_2031_late_nov: our yield within 0.5 point of the reported 17.9%",
+   "ok": true,
+   "value": 17.92
+  },
+  {
+   "check": "pair_meta: legs found in debt_by_site",
+   "ok": true,
+   "value": [
+    "meta_beignet",
+    "meta_sopaipilla"
+   ]
+  },
+  {
+   "check": "pair_coreweave_meta: legs found in debt_by_site",
+   "ok": true,
+   "value": [
+    "crwv_ddtl4",
+    "crwv_ddtl45"
+   ]
+  },
+  {
+   "check": "pair_oracle_sites: legs found in debt_by_site",
+   "ok": true,
+   "value": [
+    "vantage_frontier",
+    "jupiter_loan"
+   ]
+  },
+  {
+   "check": "every source id is in the sources map",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "every source has an https URL",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "no unused sources",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "Oracle CDS-implied chance rises with the spread",
+   "ok": true,
+   "value": [
+    0.257,
+    0.266,
+    0.274
+   ]
+  }
+ ]
+}

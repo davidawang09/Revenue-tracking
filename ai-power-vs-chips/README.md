@@ -3354,6 +3354,33 @@ signpost a line. The summary report's "Where we differ" has the same form.
 No number changed: the checks are a number-token diff of the tab, the change
 log compared byte for byte, the chip count and `docgen/check_call_table.py`.
 
+### What the credit market prices, against our map (WORKPLAN row 45; 2026-12-18)
+
+`supply/credit/market_check.py` sets the reported prices of named AI credits
+(`supply/credit/inputs/market_prices.json`, hand-kept, as of 2026-12-18) next
+to our power map (`supply/credit/out/debt_by_site.json`) and the credit model
+(`supply/credit/out/credit_balance.json`). It computes yields to maturity
+(semiannual coupons; a range where the maturity month is not known) and
+CDS-implied 5-year default chances (1 - exp(-5 s / (1 - R)), R = 40%; they are
+risk-neutral, so they are not forecasts). It joins three pairs of instruments
+with one payer each to the grades and late shares of the map, and writes
+`supply/credit/out/market_check.json` and `market_check.md`.
+
+Result [I]: the credit market prices who pays and news of trouble, not missing
+power evidence. For Meta (Hyperion against El Paso) and for CoreWeave's loans
+against its Meta contract (DDTL 4 against DDTL 4.5), the leg with weak power
+evidence cost only 0.4-0.75 points more at issue, while our map puts 19-40
+points more of its 2027-2028 dollars late at mid rates. Project Jupiter fell to
+89-91 cents only after its permit and pipeline delays reached the press. Where
+stress is already priced (Oracle's CDS at 385 bp, about a 27% risk-neutral
+5-year default chance; CoreWeave's unsecured 2031 notes at 74-76 cents, 17-18%),
+power data adds nothing. New Applied Digital site notes yield 9.6-9.8% in
+December against 7.0% in June. The main tab has the section "What the market
+prices, against our map", with links from the decision page, and the summary
+report has a short version in section 1. Next (row 45): fold Applied Digital's
+Delta Forge 1 notes and TeraWulf's Kentucky notes into `debt_by_site.json` when
+their closings are found, and look for a secondary price for El Paso and DDTL 4.5.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;

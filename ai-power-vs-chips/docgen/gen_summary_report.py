@@ -66,6 +66,7 @@ R = J("supply/rent/out/rent_balance.json")
 D = J("supply/dram/out/dram_balance.json")
 A = J("catalog/out/audit_2027_2028.json")
 C = J("supply/credit/out/credit_balance.json")
+MC = J("supply/credit/out/market_check.json")     # market prices against our map (supply/credit/market_check.py; WORKPLAN row 45)
 CH = J("supply/chains/out/chains_balance.json")
 U = J("supply/us_share/out/us_share_balance.json")
 CAT = J("catalog/out/catalog.json")
@@ -700,7 +701,7 @@ def sec_call():
 <h3>What this report is, and what it is not</h3>
 <ul>
 <li><b>It is</b> a bottom-up map of supply, demand, economic rent and credit exposure along the US AI build, from wafers to energized sites. It tells you where the fundamentals point, with ranges and with the evidence grade of each input.</li>
-<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets and no expected returns here. A few quoted prices from published sources are shown for context only. The open question for each position is how much of this path the price already carries.</li>
+<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets and no expected returns here. For credit, section 1 sets prices reported in the press (to 18 December 2026) against our map. For equity, the open question is how much of this path the price already carries.</li>
 <li><b>Desk research only.</b> We did no expert calls and no channel checks. Primary research on grid energization dates and on HBM allocations would raise conviction most.</li>
 <li><b>Sections 1 to 7 describe the base case of the model.</b> The rent and credit numbers are conditional on it. After the test against outside reports, that case is the most likely of four, not the only one. The decision page and sections 4 and 6 also give the rent and the credit cost in each of the four worlds.</li>
 <li><b>Labels:</b> {lb('F')} fact from a document that we opened in full {DOT} {lb('F2')} or {lb('Fs')} reported number from a secondary source or from search-result text {DOT} {lb('E')} our estimate {DOT} {lb('I')} inference {DOT} {lb('S')} speculation.</li>
@@ -1232,6 +1233,58 @@ def link_path(lid, years=("2026", "2027", "2028", "2030")):
     raise KeyError(lid)
 
 
+# ---------------------------------------------------------------- market check (WP22, 18 December 2026) ----
+def market_block():
+    """Reported credit prices against our power map: pairs with one payer, and the names where stress is already priced."""
+    pr = {p["id"]: p for p in MC["pairs"]}
+    hy, ep = pr["pair_meta"]["map"]
+    d4, d45 = pr["pair_coreweave_meta"]["map"]
+    fr, jp = pr["pair_oracle_sites"]["map"]
+    bd = {b["id"]: b for b in MC["bonds"]}
+    cd = {q["id"]: q for q in MC["cds"]}
+    orc, neo, dr = MC["oracle"], MC["neoclouds"], MC["drift_2026"]
+    g_lo = pr["pair_meta"]["market_gap_bp"][0] / 100
+    g_hi = pr["pair_coreweave_meta"]["market_gap_bp"][1] / 100
+    l_lo, l_hi = pr["pair_meta"]["late_share_gap_pt"], pr["pair_coreweave_meta"]["late_share_gap_pt"]
+    o = lambda k: ", ".join(pc(orc[k][y]) for y in ("2028", "2029", "2030"))
+    cw = [bd["crwv_975_2031_nov24"]["ytm_pct"][0], bd["crwv_975_2031_late_nov"]["ytm_pct"][0]]
+    rows = [
+        ["Meta SPV bonds: Hyperion ($27.3B) and El Paso ($12.4B)",
+         f"Hyperion 6.581% (A+, October 2025), about 96 cents in late July 2026 ({hu(bd['meta_beignet_jul']['ytm_pct'][0], 1)}% to maturity {lb('E')}). El Paso about 7.5% (July 2026), about 0.4 points over Hyperion (FT)",
+         f"Hyperion: {pc(hy['grade_1_share_of_2027_2028_due'])} of its 2027{NDASH}2028 dollars on grade-1 power, {pc(hy['late_mid_2027_2028_share_of_due'])} late at mid rates. El Paso: {pc(ep['grade_1_share_of_2027_2028_due'])} on grade 1, {pc(ep['late_mid_2027_2028_share_of_due'])} late; ${bn(ep['after_2028_b'])}B funds 2029 load with no named power source",
+         "Priced on Meta’s name. Own Hyperion over El Paso"],
+        ["CoreWeave GPU loans against its Meta contract: DDTL 4 ($8.5B) and DDTL 4.5 ($4.3B)",
+         "SOFR + 225 bp (A3, 30 March 2026); SOFR + 300 bp (A- Fitch, Baa1 Moody’s; 14 December 2026)",
+         f"DDTL 4: grade 1; {pc(d4['late_mid_2027_share_of_2027_due'])} of its 2027 draw late. DDTL 4.5: no utility document dated 2027 at the Dalton site; {pc(d45['late_mid_2027_share_of_2027_due'])} of its 2027 draw (${bn(d45['late_mid_2027_b'])}B) late",
+         "75 bp is no more than the sector’s widening in 2026. No premium for power. Prefer DDTL 4"],
+        ["Oracle-tenant site loans: Vantage Frontier ($23.25B) and Project Jupiter ($18B)",
+         f"Frontier about SOFR + 250 bp at launch; no later price found. Jupiter 89{NDASH}91 cents (FT, 18 September 2026); one sale near 85. Oracle’s force majeure notice could defer the rent by up to three years",
+         f"Frontier: grade 1, {pc(fr['late_mid_2027_2028_share_of_due'])} late. Jupiter: grade 3, {pc(jp['late_mid_2027_2028_share_of_due'])} late (${bn(jp['late_mid_2027_b'] + jp['late_mid_2028_b'])}B); first power in 2029",
+         "The news is in Jupiter’s price, and we agree. Ask for a Frontier price"],
+        ["Oracle (BBB-, Baa2)",
+         f"5-year CDS {hu(cd['oracle_cds_nov24']['spread_bp'])} bp (24 November) to a record {hu(cd['oracle_cds_dec4']['spread_bp'], 2)} bp (4 December). Implied 5-year default chance {hu(cd['oracle_cds_nov24']['pd_5y_risk_neutral'] * 100)}{NDASH}{pc(cd['oracle_cds_dec4']['pd_5y_risk_neutral'])} {lb('E')}",
+         f"Chance that its charges on idle power pass 10% of operating cash flow in 2028, 2029 and 2030: {o('inside_view_base')} (base); {o('caps_arrives_world')} if chips stay capped and power arrives",
+         "The CDS prices the funding gap and OpenAI, not idle power. No edge from power data"],
+        ["CoreWeave unsecured bonds",
+         f"9.75% notes due 2031 at 74{NDASH}76 cents in late November ({hu(min(cw), 1)}{NDASH}{hu(max(cw), 1)}% {lb('E')}); 5-year CDS 1,155{NDASH}1,314 bp (452 bp in early June). Implied default chance {hu(cd['coreweave_cds_nov_low']['pd_5y_risk_neutral'] * 100)}{NDASH}{pc(cd['coreweave_cds_nov_high']['pd_5y_risk_neutral'])} {lb('E')}",
+         f"Neoclouds and SpaceX/xAI: ${hu(neo['economic_carry_b_p10_p50_p90'][1], 1)}B of idle-chip cost in 2027 (P50; ${hu(neo['economic_carry_b_p10_p50_p90'][2], 1)}B at P90), {hu(neo['economic_carry_pct_of_capex_p10_p50_p90'][1], 2)}% of their capex",
+         "The price is about leverage and refinancing, which our map does not model. Prefer secured loans with an investment-grade offtaker on grade-1 power"],
+    ]
+    t = table([f"Credit (payer)", f"Market price and date {lb('Fs')}", f"Our map {lb('E')}", f"Read {lb('I')}"], rows,
+              colw=["19%", "31%", "31%", "19%"])
+    df = dr["apld_new_issue_ytm_pct"]["apld_df1"]
+    return f"""
+<h3>What the credit market prices, against our map ({AS_OF})</h3>
+<p class="note pre">Conviction: medium on the pattern, low on the size of any mispricing (we have not seen the draw terms or the long-stop dates). Prices are as reported {lb('Fs')}; yields, default chances and shares are ours {lb('E')}. Source: <code>supply/credit/out/market_check.json</code>.</p>
+<p><b>The market prices who pays and news of trouble, not missing power evidence.</b> In the two pairs with prices at issue, the leg with weak power evidence cost only {hu(g_lo, 1)}{NDASH}{hu(g_hi, 2)} points more, while our map puts {hu(l_lo)}{NDASH}{hu(l_hi)} points more of its 2027{NDASH}2028 dollars late. Project Jupiter fell only after its permit and pipeline delays reached the press.</p>
+{t}
+<ul>
+<li><b>What to do.</b> In each pair, own the grade-1 leg for a give-up of {hu(g_lo, 1)}{NDASH}{hu(g_hi, 2)} points. For a new deal with an investment-grade payer on a grade-3 site, ask for draws only against energized halls, rent from financial close, or a long-stop date after the site’s realistic power date.</li>
+<li><b>Two questions for every AI credit.</b> When does the payer’s support start: at close, at energization or at the start of the final hall? (Google’s backstop for TeraWulf’s Kentucky campus starts at the final hall {lb('Fs')}.) When can the payer walk away, and what is the collateral worth then?</li>
+<li><b>The sector premium rose for every site.</b> Applied Digital’s new site notes yield {hu(df[0], 1)}{NDASH}{hu(df[1], 1)}% (December) against 7.0% (June), base rates included {lb('E')}; data-center CMBS spreads widened {hu(dr['sasb_data_center_bp'])} bp from June to October {lb('Fs')}. Grade-1 paper now pays more for the same map risk.</li>
+</ul>"""
+
+
 def sec_means():
     w28 = WHO[2028]
     rb = RB["reconciled"]["p_chips_bind"]            # after the test against outside reports
@@ -1338,6 +1391,7 @@ def sec_means():
 </ul>
 </div>
 </div>
+{market_block()}
 <h3>Rent by how long it lasts</h3>
 <p class="note pre">Rent = revenue × (operating margin now − normal margin), $B a year at P50 {lb('E')}. “Now” is the latest reported quarter × 4 (mostly Q3 2026). The normal margins are estimates from each company’s history; they are not checked against filings.</p>
 {dur}
@@ -1880,7 +1934,7 @@ def sec_solid():
 <li>TSMC N3 and N2 capacity rests on search-result text. It is the least well read of the links that can set 2027.</li>
 <li>Correlations (0.7 from year to year, 0.3 between chips and power) and the 30% weight on the government-pace case are set by judgment.</li>
 <li>The weights of the reconciled view are set by judgment too. With equal weight on each of the 20 worlds the 2028 figure is {pce(RB['equal_weights']['p_chips_bind']['2028'])}, against {pce(RB['reconciled']['p_chips_bind']['2028'])}. Most outside figures came from press reports and search summaries, not from the primary notes.</li>
-<li>No market prices: the work cannot say what is in the price.</li>
+<li>No market-price feed. The credit check in section 1 uses prices reported in the press; for equity the work cannot say what is in the price.</li>
 </ul>
 </div>
 </div>

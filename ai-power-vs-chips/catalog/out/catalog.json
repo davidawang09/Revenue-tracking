@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 37,
- "n_files": 181,
+ "n_assets": 38,
+ "n_files": 185,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1547,6 +1547,62 @@
     "supply/credit/inputs/debt_by_site.json::sources": 32
    },
    "last_commit": "2026-12-18",
+   "access_check": null
+  },
+  {
+   "id": "credit_market_check",
+   "ws": "WP22",
+   "title": "Market prices of named AI credits against our power map (as of 2026-12-18)",
+   "side": "credit",
+   "link": "credit, sites",
+   "record": "CDS quote (7: obligor, date, spread; implied 5-year default chance) + bond (7: coupon, price, settlement, maturity; yield to maturity) + reported yields, spreads, prices and contract terms + pair with one payer (3: two instruments of debt_by_site each, with the grade-1 share, the late share at mid rates and the weak or later share) + Oracle stress by case + neocloud idle-chip cost + drift over 2026",
+   "count": [
+    "supply/credit/inputs/market_prices.json::cds",
+    "supply/credit/inputs/market_prices.json::bonds",
+    "supply/credit/inputs/market_prices.json::pairs",
+    "supply/credit/inputs/market_prices.json::sources"
+   ],
+   "paths": [
+    "supply/credit/market_check.py",
+    "supply/credit/inputs/market_prices.json",
+    "supply/credit/out/market_check.json",
+    "supply/credit/out/market_check.md"
+   ],
+   "source": "Press reports of market prices (Bloomberg Government, the FT via Reuters and Agenzia Nova, FourWeekMBA, Kotak Neo, ROIC.ai, investingLive, Magica, Wing VC, CRE Daily, IBTimes, Protos, TechCrunch, Bloomberg Law, Albuquerque Journal, The Next Web, Blockspace, Unite.AI, Crypto Briefing, CTOL Digital, a Substack note) and issuer releases (CoreWeave, Applied Digital) through search snippets",
+   "source_type": "press, issuer releases",
+   "host": "search snippets",
+   "access": "session",
+   "as_of": "2026-12-18",
+   "label": "F / Fs / E / I",
+   "gap": "No price feed or trading screen: prices are as reported, some from one trade or from market talk. Yields assume semiannual coupons and an assumed settlement date; where the maturity month was not found they are a range. CDS-implied default chances include the risk premium (recovery 40%). The pairs compare prices at issue that are months apart, so part of each gap is market drift. Draw terms and long-stop dates are not known. Applied Digital's Delta Forge 1 notes and TeraWulf's Kentucky notes are not in debt_by_site yet.",
+   "feeds": "reads debt_by_site and the credit model; does not feed the gap model; the main tab's market-check section and decision page; the summary report (section 1)",
+   "files": [
+    {
+     "path": "supply/credit/inputs/market_prices.json",
+     "what": null
+    },
+    {
+     "path": "supply/credit/market_check.py",
+     "what": null
+    },
+    {
+     "path": "supply/credit/out/market_check.json",
+     "what": null
+    },
+    {
+     "path": "supply/credit/out/market_check.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 54030,
+   "record_counts": {
+    "supply/credit/inputs/market_prices.json::cds": 7,
+    "supply/credit/inputs/market_prices.json::bonds": 7,
+    "supply/credit/inputs/market_prices.json::pairs": 3,
+    "supply/credit/inputs/market_prices.json::sources": 31
+   },
+   "last_commit": null,
    "access_check": null
   },
   {
