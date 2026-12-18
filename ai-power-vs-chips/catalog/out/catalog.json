@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 46,
- "n_files": 254,
+ "n_files": 258,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1727,37 +1727,58 @@
   {
    "id": "credit_market_check",
    "ws": "WP22",
-   "title": "Market prices of named AI credits against our power map (as of 2026-12-18)",
+   "title": "Market prices of named AI credits and GPU rents against our power map (as of 2026-12-18)",
    "side": "credit",
    "link": "credit, sites",
-   "record": "CDS quote (7: obligor, date, spread; implied 5-year default chance) + bond (7: coupon, price, settlement, maturity; yield to maturity) + reported yields, spreads, prices and contract terms + pair with one payer (3: two instruments of debt_by_site each, with the grade-1 share, the late share at mid rates and the weak or later share) + Oracle stress by case + neocloud idle-chip cost + drift over 2026",
+   "record": "CDS quote (7: obligor, date, spread; implied 5-year default chance) + bond (7: coupon, price, settlement, maturity; yield to maturity) + reported yields, spreads, prices and contract terms + pair with one payer (3: two instruments of debt_by_site each, with the grade-1 share, the late share at mid rates and the weak or later share) + Oracle stress by case + neocloud idle-chip cost + drift over 2026 + GPU rent observation (WP58: item, value, date, label, source) with a rented GB300's break-even by funding rate and life, the buyer's room over our cluster price and neocloud money cases on the gap model",
    "count": [
     "supply/credit/inputs/market_prices.json::cds",
     "supply/credit/inputs/market_prices.json::bonds",
     "supply/credit/inputs/market_prices.json::pairs",
-    "supply/credit/inputs/market_prices.json::sources"
+    "supply/credit/inputs/market_prices.json::sources",
+    "supply/credit/inputs/gpu_rent_inputs.json::observed"
    ],
    "paths": [
     "supply/credit/market_check.py",
     "supply/credit/inputs/market_prices.json",
     "supply/credit/out/market_check.json",
-    "supply/credit/out/market_check.md"
+    "supply/credit/out/market_check.md",
+    "supply/credit/gpu_rent_check.py",
+    "supply/credit/inputs/gpu_rent_inputs.json",
+    "supply/credit/out/gpu_rent_check.json",
+    "supply/credit/out/gpu_rent_check.md"
    ],
-   "source": "Press reports of market prices (Bloomberg Government, the FT via Reuters and Agenzia Nova, FourWeekMBA, Kotak Neo, ROIC.ai, investingLive, Magica, Wing VC, CRE Daily, IBTimes, Protos, TechCrunch, Bloomberg Law, Albuquerque Journal, The Next Web, Blockspace, Unite.AI, Crypto Briefing, CTOL Digital, a Substack note) and issuer releases (CoreWeave, Applied Digital) through search snippets",
+   "source": "Press reports of market prices (Bloomberg Government, the FT via Reuters and Agenzia Nova, FourWeekMBA, Kotak Neo, ROIC.ai, investingLive, Magica, Wing VC, CRE Daily, IBTimes, Protos, TechCrunch, Bloomberg Law, Albuquerque Journal, The Next Web, Blockspace, Unite.AI, Crypto Briefing, CTOL Digital, a Substack note) and issuer releases (CoreWeave, Applied Digital) through search snippets; GPU rents and API prices (WP58) from Dealroom (SemiAnalysis data; The Information), AI Weekly, Gadget Review, Silicon Data, GPU Smith, Runtime Wire and Forkast through search snippets, and EIA Table 5.6.A (page fetched)",
    "source_type": "press, issuer releases",
    "host": "search snippets",
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F / Fs / E / I",
-   "gap": "No price feed or trading screen: prices are as reported, some from one trade or from market talk. Yields assume semiannual coupons and an assumed settlement date; where the maturity month was not found they are a range. CDS-implied default chances include the risk premium (recovery 40%). The pairs compare prices at issue that are months apart, so part of each gap is market drift. Draw terms and long-stop dates are not known. Applied Digital's Delta Forge 1 notes and TeraWulf's Kentucky notes are not in debt_by_site yet.",
-   "feeds": "reads debt_by_site and the credit model; does not feed the gap model; the main tab's market-check section and decision page; the summary report (section 1)",
+   "gap": "No price feed or trading screen: prices are as reported, some from one trade or from market talk. Yields assume semiannual coupons and an assumed settlement date; where the maturity month was not found they are a range. CDS-implied default chances include the risk premium (recovery 40%). The pairs compare prices at issue that are months apart, so part of each gap is market drift. Draw terms and long-stop dates are not known. Applied Digital's Delta Forge 1 notes and TeraWulf's Kentucky notes are not in debt_by_site yet. WP58: nobody publishes the new 6-year GB300 rate, so the rent levels apply the reported falls to the $4.00 rate.",
+   "feeds": "reads debt_by_site and the credit model; does not feed the gap model; the main tab's market-check section and decision page; the summary report (section 1); WP58 (reads the money and credit inputs, the chip inputs and the gap model, and writes nothing back): a bullet on the decision page's token item, a signposts row and the Nvidia stance",
    "files": [
+    {
+     "path": "supply/credit/gpu_rent_check.py",
+     "what": null
+    },
+    {
+     "path": "supply/credit/inputs/gpu_rent_inputs.json",
+     "what": null
+    },
     {
      "path": "supply/credit/inputs/market_prices.json",
      "what": null
     },
     {
      "path": "supply/credit/market_check.py",
+     "what": null
+    },
+    {
+     "path": "supply/credit/out/gpu_rent_check.json",
+     "what": null
+    },
+    {
+     "path": "supply/credit/out/gpu_rent_check.md",
      "what": null
     },
     {
@@ -1769,13 +1790,14 @@
      "what": null
     }
    ],
-   "n_files": 4,
-   "bytes": 55490,
+   "n_files": 8,
+   "bytes": 111645,
    "record_counts": {
     "supply/credit/inputs/market_prices.json::cds": 7,
     "supply/credit/inputs/market_prices.json::bonds": 7,
     "supply/credit/inputs/market_prices.json::pairs": 3,
-    "supply/credit/inputs/market_prices.json::sources": 34
+    "supply/credit/inputs/market_prices.json::sources": 34,
+    "supply/credit/inputs/gpu_rent_inputs.json::observed": 6
    },
    "last_commit": "2026-12-18",
    "access_check": null
@@ -2412,7 +2434,7 @@
    "files": [
     {
      "path": "chain/build_chain.py",
-     "what": "The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold; WP56 adds a check of how much of the 2026 count is measured, and of our fill against the vendors' guides. Reads the workstream outputs and the gap model and feeds nothing back"
+     "what": "The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold; WP56 adds a check of how much of the 2026 count is measured, and of our fill against the vendors' guides; WP57 links the token balance to the money side of the call (the reconciled chance that chips are the limit when money caps chips and when it is ample). Reads the workstream outputs, the gap model and the reconciliation, and feeds nothing back"
     },
     {
      "path": "chain/inputs/chain_inputs.json",

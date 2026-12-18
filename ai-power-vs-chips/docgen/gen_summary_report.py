@@ -81,6 +81,8 @@ _HYT = {c["case"]: c for c in A["tornado"]}
 assert all(c in _HYT for c in ("hybrid_ercot", "hybrid_us_x2", "hybrid_us_flat")), "run model/gap_model_v4.py, then catalog/build_audit_2027_2028.py, before this report"
 C = J("supply/credit/out/credit_balance.json")
 MC = J("supply/credit/out/market_check.json")
+GR = J("supply/credit/out/gpu_rent_check.json")      # GPU rents against a rented GB300's break-even (supply/credit/gpu_rent_check.py; WP58)
+GRI = J("supply/credit/inputs/gpu_rent_inputs.json")
 MS = J("supply/dram/out/street_check.json")     # memory makers: the Street and the share price against our memory path (supply/dram/street_check.py; WORKPLAN row 46)     # market prices against our map (supply/credit/market_check.py; WORKPLAN row 45)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
@@ -892,7 +894,7 @@ def sec_decision():
          f"${span([g[w]['merchant_gpu']['2028'] for w in WORLDS])}B. 2030: Nvidia ${span(nv30_3)}B in three worlds; "
          f"${hue(g['ample_arrives']['merchant_gpu']['2030'])}B only when money is ample and power arrives",
          f"The largest rent, and the one that depends most on the world. The Street’s 2028 Nvidia number needs the "
-         f"money-ample worlds ({pc(ample)}): size to that probability, and update it each quarter from the token counts. Memory: through fiscal 2028 the Street fits our base; for fiscal 2029{NDASH}2030 our counted balance (WS25) is above the Street, and Micron’s price pays for it with almost no rent after fiscal 2030, so there is no edge (section 5)"],
+         f"money-ample worlds ({pc(ample)}): size to that probability, and update it each quarter from the token counts and GPU rents. Memory: through fiscal 2028 the Street fits our base; for fiscal 2029{NDASH}2030 our counted balance (WS25) is above the Street, and Micron’s price pays for it with almost no rent after fiscal 2030, so there is no edge (section 5)"],
         [("TSMC, custom chips, gas turbines, generation owners", "kw"), "No world: the rent holds in all four",
          f"2028 rent: TSMC ${span([lk[w]['tsmc']['2028'] for w in WORLDS])}B, custom chips "
          f"${span([lk[w]['custom_asic']['2028'] for w in WORLDS])}B, turbines ${span([lk[w]['turbines']['2028'] for w in WORLDS], lambda x: hu(x, 1))}B, "
@@ -1269,12 +1271,15 @@ def street_tokens():
     y8, tk, mp = ml["by_year"]["2028"], ml["tokens_2028"], ml["money_vs_physical_2028"]
     us, nv = y8["us_chips_gw_p50_by_chip_path"], ml["nvidia_rent_2028_b_by_world"]
     cx = RT["capex_2027"]["ours"]
+    r20, be = GR["rent_levels"]["after_20pct"], GR["break_even_usd_per_gpu_hr_at_modes"]
+    p10 = GR["money_cases"]["cases"]["neo_p10_path"]
     return f"""<p>{lb('I')} <b>Scarce tokens are the best case against our money view; they matter most in 2028.</b></p>
 <ul class="pts">
 <li>At the latest 4{NDASH}6× a year, token demand outgrows the fleet in 2028 in {pcr(tk['p_short_base']['4x'], tk['p_short_base']['6x'])} of draws (break-even {hu(tk['breakeven_growth_x_a_year_p50'], 2)}× a year; at 4× on Epoch{RSQ}s trends, {pcr(*sorted(tk['p_short_at_4x_epoch_trends']))}) {lb('E')}. Scarce tokens hold token prices and lab revenue, which fund capex beats {lb('I')}.</li>
 <li>Unlike 2027, money, not the physical ceiling, caps chips in 2028: the money ceiling is below the physical ceiling in {pc(mp['p_money_below_physical'])} of draws ({hu(mp['money_ceiling_global_gw_p50'], 1)} against {hu(mp['physical_ceiling_global_gw_p50'], 1)} GW of global chips). So a beat buys GW as well as price: US chips {hu(us['money_x1_3'], 1)}{NDASH}{hu(us['at_capacity'], 1)} GW against {hu(us['ours'], 1)} GW, and Nvidia{RSQ}s 2028 rent ${span([nv['ample_arrives'], nv['ample_slow']])}B against ${span([nv['caps_arrives'], nv['caps_slow']])}B {lb('E')}.</li>
 <li>The 2028 call still leans to chips. In the reconciled view, chips are the limit in {pc(y8['p_chips_limit_money_caps_chips'])} of runs when money caps chips and in {pc(y8['p_chips_limit_money_ample'])} when it is ample. Power becomes the likelier limit only if the money-ample worlds pass {pc(y8['money_ample_weight_for_one_half'])} ({pc(ml['weights']['money_ample'])} now). In the base model, chips stay the limit even at the physical ceiling ({pce(y8['p_chips_limit_base_model_by_chip_path']['at_capacity'])} of runs) {lb('E')}.</li>
 <li>The test is the token counts that Google and Microsoft report each quarter. Growth of 5× a year or more into mid-2027, with the four capex guides above ${hu(cx[2])}B, moves weight to the money-ample worlds; 3× or less leaves money as the cap {lb('I')}.</li>
+<li>GPU rents give the first price test, and it is mixed. Blackwell rents fell about 10% in November and some multiyear rates 20% or more, while the H100 index and Google{RSQ}s API prices rose {lb('Fs')}. At ${hu(r20['usd_per_gpu_hr'], 2)} an hour a new GB300 still clears backstopped debt (${hu(be['backstopped_ddtl']['5'], 2)} break-even), but it misses a neocloud{RSQ}s own cost of capital in {pc(r20['p_miss_neocloud_funding'])} of draws. Even neocloud capex at its P10 adds only {hu(p10['2028_delta']['p_chips_bind_pts'], 1)} points to the 2028 chance that chips bind {lb('E')} (<a href="#gpurents">section 1</a>).</li>
 </ul>"""
 
 
@@ -1290,6 +1295,36 @@ def street_credit():
 <li>At issue, the leg with weak power evidence cost only {hu(g_lo, 1)}{NDASH}{hu(g_hi, 2)} points more in two pairs with one payer (El Paso over Hyperion for Meta; DDTL 4.5 over DDTL 4 for CoreWeave’s Meta contract). Our map puts {hu(l_lo)}{NDASH}{hu(l_hi)} points more of its 2027{NDASH}2028 dollars late {lb('E')}.</li>
 <li>Where trouble is in the news (Project Jupiter, CoreWeave’s unsecured bonds, Oracle’s CDS), the price already carries it, and power data adds nothing.</li>
 <li>The test is a secondary price for El Paso or DDTL 4.5, and their 2027 power dates. <a href="#market">Section 1</a> sets the prices against our map.</li>
+</ul>"""
+
+
+# ---------------------------------------------------------------- GPU rents (WP58, 18 December 2026) ----
+def gpu_rent_block():
+    """GPU rents against a rented GB300's break-even, and what a fall in rents does to the money side (WP58)."""
+    be, rl, op = GR["break_even_usd_per_gpu_hr_at_modes"], GR["rent_levels"], GR["opex"]
+    mc, bf = GR["money_cases"], GR["backstop_floor"]
+    c20, c10 = mc["cases"]["neo_minus_20"], mc["cases"]["neo_p10_path"]
+    rates = GRI["capital"]["named_rates"]
+    lift = Decimal(str(op["credit_model_implied_usd_per_gpu_hr"])) - Decimal(str(op["usd_per_gpu_hr_at_modes"]))
+    names = [("gb300_6yr_fixed_before", "6-year rate before the fall"), ("after_10pct_nov", f"After November{RSQ}s 10% fall"),
+             ("after_20pct", "After a 20% fall"), ("after_35pct", "After a 35% fall"), ("nvidia_backstop_floor", f"Nvidia{RSQ}s backstop floor")]
+    rows = [[n, hu(rl[k]["usd_per_gpu_hr"], 2), hu(rl[k]["revenue_b_per_facility_gw_yr"], 2), pc(rl[k]["p_miss_neocloud_funding"]),
+             pc(rl[k]["p_miss_backstopped_funding"]), spc(rl[k]["buyer_room_5yr"]["neocloud_p50"]["room_vs_it_cost"], 0)] for k, n in names]
+    t = table(["GB300 rent", "$ per GPU-hour", "Revenue, $B per facility GW-year", "Misses, neocloud money (share of draws)",
+               "Misses, backstopped money (share of draws)", "Buyer’s room over our cluster price (10%, 5 years)"], rows,
+              num=(1, 2, 3, 4, 5), colw=["24%", "12%", "16%", "16%", "16%", "16%"])
+    sh = mc["neocloud_share_of_money_gw_p50"]
+    tp = GR["token_price_room_2027_vintage"]["after_20pct"]
+    return f"""
+<h3 id="gpurents">GPU rents against a rented GB300{RSQ}s break-even (WP58, {AS_OF})</h3>
+<p class="note pre">Conviction: medium on the break-evens (our cluster price, EIA power prices); low on the rent level, because nobody publishes the new 6-year GB300 rate and the 20% fall rests on one report. Rents are as reported {lb('Fs')} (<a href="https://dealroom.co/news/179144-blackwell-gpu-rental-prices-fall-10-in-november-the-first-monthly-drop-a/">Dealroom, SemiAnalysis data</a>; <a href="https://dealroom.co/news/177299-nvidia-gpu-rental-rates-slide-20-as-servers-pile-up/">Dealroom, The Information</a>; <a href="https://www.silicondata.com/products/silicon-index/h100">Silicon Data</a>); break-evens, shares and cases are ours {lb('E')}. At the credit model{RSQ}s running cost the break-evens rise by ${hu(lift, 2)} an hour. Source: <code>supply/credit/out/gpu_rent_check.json</code>.</p>
+<p><b>The fall in Blackwell rents fits the call and moves it little.</b> Blackwell rents fell about 10% in November and some multiyear rates 20% or more {lb('Fs')}. At our 2026 cluster price (${hu(GR['it_cost']['b_per_facility_gw_mode']['2026'], 1)}B per facility GW), a new GB300 earns its cost of capital at ${hu(be['backstopped_ddtl']['5'], 2)} an hour on backstopped debt ({pc(rates['backstopped_ddtl'], 1)}, 5 years), ${hu(be['neocloud_p50']['5'], 2)} at a neocloud{RSQ}s {pc(rates['neocloud_p50'])} and ${hu(be['coreweave_bonds_nov26']['5'], 2)} at CoreWeave{RSQ}s bond yield ({pc(rates['coreweave_bonds_nov26'], 1)}) {lb('E')}.</p>
+{t}
+<ul>
+<li><b>Read-through to the call {lb('E')}.</b> Neoclouds are about {pc(sh['2027'])} of the money GW. Neocloud capex 20% lower adds {hu(c20['2027_delta']['p_chips_bind_pts'], 1)} points to the chance that chips bind in 2027 and {hu(c20['2028_delta']['p_chips_bind_pts'], 1)} in 2028; at its P10 path, {hu(c10['2027_delta']['p_chips_bind_pts'], 1)} and {hu(c10['2028_delta']['p_chips_bind_pts'], 1)} points (base model).</li>
+<li><b>The 2027 vintage is not at risk from the GB300 rent {lb('E')}.</b> Rubin makes {hu(GR['rubin_over_gb300_tokens_per_mw'], 1)}{TIMES} the tokens per MW of a GB300 (chain), so a 2027 cluster clears 10% money unless the price per token falls more than {pc(tp['max_token_price_fall_10pct'])} from today{RSQ}s GB300 rate at ${hu(rl['after_20pct']['usd_per_gpu_hr'], 2)}.</li>
+<li><b>Nvidia{RSQ}s floor covers the lender, not the owner {lb('E')}.</b> At ${hu(bf['usd_per_gpu_hr'], 2)} an hour the debt service cover is {hu(bf['debt_service_cover_5yr'], 2)}{TIMES} on a {pc(bf['loan_share'])} loan at {pc(rates['backstopped_ddtl'], 1)} over 5 years.</li>
+<li><b>Reading rule {lb('I')}.</b> Rents should keep easing in 2027 as idle chips get power. Multiyear GB300 rents below about ${hu(be['neocloud_p50']['5'], 2)} for two quarters keep money as the cap; rents back above ${hu(rl['gb300_6yr_fixed_before']['usd_per_gpu_hr'], 2)} in 2027 mean power is late or tokens are scarce.</li>
 </ul>"""
 
 
@@ -1451,6 +1486,7 @@ def sec_means():
 </div>
 </div>
 {market_block()}
+{gpu_rent_block()}
 <h3>Rent by how long it lasts</h3>
 <p class="note pre">Rent = revenue × (operating margin now − normal margin), $B a year at P50 {lb('E')}. “Now” is the latest reported quarter × 4 (mostly Q3 2026). The normal margins are estimates from each company’s history; they are not checked against filings.</p>
 {dur}

@@ -1,0 +1,582 @@
+{
+ "_about": "WP58 (2026-12-18): GPU rents against the unit economics of a rented GB300, and what a fall in rents does to the money side of the call. Inputs for supply/credit/gpu_rent_check.py. Hand-kept: edit with an exact replace, then json.loads. Capex, lease rent, PUE, economic life, funding costs and the money by buyer are read from the model's own inputs (money_inputs.json, credit_inputs.json, money_balance.json), not copied here.",
+ "inputs": "supply/credit/inputs/gpu_rent_inputs.json",
+ "gpu": {
+  "name": "GB300",
+  "per_facility_gw": 375940.0,
+  "gpu_hours_b_per_gw_yr": 3.2932
+ },
+ "it_cost": {
+  "b_per_facility_gw_2026_p10_p50_p90": [
+   24.8,
+   26.7,
+   28.6
+  ],
+  "b_per_facility_gw_mode": {
+   "2026": 26.92,
+   "2027": 31.41,
+   "2028": 33.33
+  },
+  "usd_per_gb300_mode": 71600.0
+ },
+ "opex": {
+  "b_per_facility_gw_yr_p10_p50_p90": [
+   2.46,
+   2.76,
+   3.09
+  ],
+  "at_modes_b": {
+   "lease": 1.23,
+   "power": 0.56,
+   "other": 0.9,
+   "total": 2.69
+  },
+  "usd_per_gpu_hr_at_modes": 0.82,
+  "credit_model_implied_b": 3.84,
+  "credit_model_implied_usd_per_gpu_hr": 1.17
+ },
+ "break_even_usd_per_gpu_hr_at_modes": {
+  "ig_hyperscaler": {
+   "4": 3.13,
+   "5": 2.71,
+   "6": 2.44
+  },
+  "backstopped_ddtl": {
+   "4": 3.17,
+   "5": 2.75,
+   "6": 2.47
+  },
+  "neocloud_p50": {
+   "4": 3.39,
+   "5": 2.97,
+   "6": 2.69
+  },
+  "neocloud_p90": {
+   "4": 3.74,
+   "5": 3.31,
+   "6": 3.03
+  },
+  "coreweave_bonds_nov26": {
+   "4": 3.85,
+   "5": 3.42,
+   "6": 3.15
+  }
+ },
+ "break_even_usd_per_gpu_hr_mc": {
+  "neocloud_funding": [
+   2.76,
+   3.03,
+   3.34
+  ],
+  "backstopped_ddtl": [
+   2.54,
+   2.76,
+   3.02
+  ],
+  "coreweave_bond_yield": [
+   3.17,
+   3.43,
+   3.72
+  ]
+ },
+ "rent_levels": {
+  "gb300_6yr_fixed_before": {
+   "usd_per_gpu_hr": 4.0,
+   "revenue_b_per_facility_gw_yr": 13.17,
+   "p_miss_neocloud_funding": 0.0,
+   "p_miss_backstopped_funding": 0.0,
+   "p_miss_at_coreweave_bond_yield": 0.006,
+   "buyer_room_5yr": {
+    "backstopped_ddtl": {
+     "max_it_b_per_gw": 44.3,
+     "room_vs_it_cost": 0.645
+    },
+    "neocloud_p50": {
+     "max_it_b_per_gw": 39.8,
+     "room_vs_it_cost": 0.477
+    },
+    "coreweave_bonds_nov26": {
+     "max_it_b_per_gw": 32.9,
+     "room_vs_it_cost": 0.221
+    }
+   }
+  },
+  "after_10pct_nov": {
+   "usd_per_gpu_hr": 3.6,
+   "revenue_b_per_facility_gw_yr": 11.86,
+   "p_miss_neocloud_funding": 0.009,
+   "p_miss_backstopped_funding": 0.0,
+   "p_miss_at_coreweave_bond_yield": 0.225,
+   "buyer_room_5yr": {
+    "backstopped_ddtl": {
+     "max_it_b_per_gw": 38.7,
+     "room_vs_it_cost": 0.439
+    },
+    "neocloud_p50": {
+     "max_it_b_per_gw": 34.8,
+     "room_vs_it_cost": 0.291
+    },
+    "coreweave_bonds_nov26": {
+     "max_it_b_per_gw": 28.7,
+     "room_vs_it_cost": 0.068
+    }
+   }
+  },
+  "after_20pct": {
+   "usd_per_gpu_hr": 3.2,
+   "revenue_b_per_facility_gw_yr": 10.54,
+   "p_miss_neocloud_funding": 0.235,
+   "p_miss_backstopped_funding": 0.016,
+   "p_miss_at_coreweave_bond_yield": 0.875,
+   "buyer_room_5yr": {
+    "backstopped_ddtl": {
+     "max_it_b_per_gw": 33.2,
+     "room_vs_it_cost": 0.232
+    },
+    "neocloud_p50": {
+     "max_it_b_per_gw": 29.8,
+     "room_vs_it_cost": 0.106
+    },
+    "coreweave_bonds_nov26": {
+     "max_it_b_per_gw": 24.6,
+     "room_vs_it_cost": -0.086
+    }
+   }
+  },
+  "after_35pct": {
+   "usd_per_gpu_hr": 2.6,
+   "revenue_b_per_facility_gw_yr": 8.56,
+   "p_miss_neocloud_funding": 0.983,
+   "p_miss_backstopped_funding": 0.817,
+   "p_miss_at_coreweave_bond_yield": 1.0,
+   "buyer_room_5yr": {
+    "backstopped_ddtl": {
+     "max_it_b_per_gw": 24.8,
+     "room_vs_it_cost": -0.078
+    },
+    "neocloud_p50": {
+     "max_it_b_per_gw": 22.3,
+     "room_vs_it_cost": -0.173
+    },
+    "coreweave_bonds_nov26": {
+     "max_it_b_per_gw": 18.4,
+     "room_vs_it_cost": -0.316
+    }
+   }
+  },
+  "nvidia_backstop_floor": {
+   "usd_per_gpu_hr": 2.36,
+   "revenue_b_per_facility_gw_yr": 7.77,
+   "p_miss_neocloud_funding": 1.0,
+   "p_miss_backstopped_funding": 0.993,
+   "p_miss_at_coreweave_bond_yield": 1.0,
+   "buyer_room_5yr": {
+    "backstopped_ddtl": {
+     "max_it_b_per_gw": 21.5,
+     "room_vs_it_cost": -0.202
+    },
+    "neocloud_p50": {
+     "max_it_b_per_gw": 19.3,
+     "room_vs_it_cost": -0.284
+    },
+    "coreweave_bonds_nov26": {
+     "max_it_b_per_gw": 15.9,
+     "room_vs_it_cost": -0.408
+    }
+   }
+  }
+ },
+ "vintages": {
+  "2026": {
+   "it_cost_b_per_facility_gw": 26.9,
+   "break_even_revenue_b_per_gw_yr_10pct_5yr": 9.79,
+   "break_even_revenue_b_per_gw_yr_17_9pct_5yr": 11.28,
+   "gb300_equivalent_rent_10pct_5yr": 2.97
+  },
+  "2027": {
+   "it_cost_b_per_facility_gw": 31.4,
+   "break_even_revenue_b_per_gw_yr_10pct_5yr": 10.97,
+   "break_even_revenue_b_per_gw_yr_17_9pct_5yr": 12.71,
+   "gb300_equivalent_rent_10pct_5yr": 3.33
+  },
+  "2028": {
+   "it_cost_b_per_facility_gw": 33.3,
+   "break_even_revenue_b_per_gw_yr_10pct_5yr": 11.48,
+   "break_even_revenue_b_per_gw_yr_17_9pct_5yr": 13.32,
+   "gb300_equivalent_rent_10pct_5yr": 3.49
+  }
+ },
+ "rubin_over_gb300_tokens_per_mw": 2.4,
+ "token_price_room_2027_vintage": {
+  "after_20pct": {
+   "rubin_revenue_b_per_gw_yr_same_token_price": 25.3,
+   "max_token_price_fall_10pct": 0.566,
+   "max_token_price_fall_17_9pct": 0.497
+  },
+  "after_35pct": {
+   "rubin_revenue_b_per_gw_yr_same_token_price": 20.5,
+   "max_token_price_fall_10pct": 0.466,
+   "max_token_price_fall_17_9pct": 0.382
+  }
+ },
+ "money_cases": {
+  "neocloud_share_of_money_gw_p50": {
+   "2027": 0.097,
+   "2028": 0.091
+  },
+  "base": {
+   "2027": {
+    "chip_us": [
+     24.8,
+     28.6,
+     32.7
+    ],
+    "power_ai": [
+     24.3,
+     32.1,
+     41.8
+    ],
+    "gap": [
+     -12.8,
+     -3.6,
+     4.2
+    ],
+    "p_chips_bind": 0.712,
+    "idle_power_end": [
+     0.0,
+     0.0,
+     10.6
+    ]
+   },
+   "2028": {
+    "chip_us": [
+     23.1,
+     29.1,
+     35.9
+    ],
+    "power_ai": [
+     30.8,
+     41.4,
+     54.4
+    ],
+    "gap": [
+     -25.1,
+     -12.2,
+     -1.2
+    ],
+    "p_chips_bind": 0.924,
+    "idle_power_end": [
+     0.0,
+     10.0,
+     33.4
+    ]
+   }
+  },
+  "cases": {
+   "neo_minus_20": {
+    "note": "Neocloud capex 20% below our draw in 2027 and 2028",
+    "money_factor": {
+     "2027": 0.9805,
+     "2028": 0.9818
+    },
+    "chip27_p50_p10_p90": [
+     40.97,
+     36.46,
+     45.24
+    ],
+    "chip28_p50_p10_p90": [
+     45.44,
+     37.14,
+     54.03
+    ],
+    "2027": {
+     "chip_us": [
+      24.5,
+      28.3,
+      32.5
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -13.1,
+      -3.9,
+      3.9
+     ],
+     "p_chips_bind": 0.729,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      10.8
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": -0.3,
+     "gap_p50": -0.3,
+     "p_chips_bind_pts": 1.7,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      22.7,
+      28.6,
+      35.4
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -25.5,
+      -12.7,
+      -1.7
+     ],
+     "p_chips_bind": 0.933,
+     "idle_power_end": [
+      0.0,
+      10.8,
+      34.2
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": -0.5,
+     "gap_p50": -0.5,
+     "p_chips_bind_pts": 0.9,
+     "idle_power_end_p50": 0.8
+    }
+   },
+   "neo_p10_path": {
+    "note": "Neocloud capex at its P10 in both years ($110B of $150B in 2027; $80B of $160B in 2028)",
+    "money_factor": {
+     "2027": 0.974,
+     "2028": 0.9545
+    },
+    "chip27_p50_p10_p90": [
+     40.83,
+     36.26,
+     45.12
+    ],
+    "chip28_p50_p10_p90": [
+     44.2,
+     36.11,
+     52.75
+    ],
+    "2027": {
+     "chip_us": [
+      24.3,
+      28.2,
+      32.4
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -13.2,
+      -4.0,
+      3.8
+     ],
+     "p_chips_bind": 0.734,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      10.9
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": -0.4,
+     "gap_p50": -0.4,
+     "p_chips_bind_pts": 2.2,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      22.0,
+      27.8,
+      34.5
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -26.2,
+      -13.5,
+      -2.5
+     ],
+     "p_chips_bind": 0.945,
+     "idle_power_end": [
+      0.0,
+      11.6,
+      35.0
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": -1.3,
+     "gap_p50": -1.3,
+     "p_chips_bind_pts": 2.1,
+     "idle_power_end_p50": 1.6
+    }
+   },
+   "neo_minus_50": {
+    "note": "Bound: half the neocloud money gone in both years",
+    "money_factor": {
+     "2027": 0.9513,
+     "2028": 0.9545
+    },
+    "chip27_p50_p10_p90": [
+     40.24,
+     35.51,
+     44.67
+    ],
+    "chip28_p50_p10_p90": [
+     44.2,
+     36.11,
+     52.75
+    ],
+    "2027": {
+     "chip_us": [
+      23.9,
+      27.8,
+      32.0
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -13.6,
+      -4.4,
+      3.4
+     ],
+     "p_chips_bind": 0.757,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      11.3
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": -0.8,
+     "gap_p50": -0.8,
+     "p_chips_bind_pts": 4.5,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      22.0,
+      27.8,
+      34.5
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -26.2,
+      -13.5,
+      -2.5
+     ],
+     "p_chips_bind": 0.945,
+     "idle_power_end": [
+      0.0,
+      12.0,
+      35.4
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": -1.3,
+     "gap_p50": -1.3,
+     "p_chips_bind_pts": 2.1,
+     "idle_power_end_p50": 2.0
+    }
+   }
+  },
+  "basis": "E. A cut in neocloud capex lowers the money ceiling by the cut x the neoclouds' share of the money GW at P50 (money_balance.json money_gw_by_buyer_p50: 4.20 of 43.08 GW in 2027, 4.19 of 46.0 GW in 2028). The physical ceilings do not move. The script reruns the chip inputs and the gap model on their own draws (common random numbers) and writes nothing to the model's results."
+ },
+ "wp57_link_2028": {
+  "p_chips_limit_money_caps": 0.662,
+  "p_chips_limit_money_ample": 0.455,
+  "pts_per_10pts_off_ample_weight": 2.1
+ },
+ "observed": [
+  {
+   "item": "Blackwell contract rents, November 2026",
+   "value": "B300 and GB300 contract prices fell about 10% month on month in November, as new supply freed up short-term contracts (SemiAnalysis); SpaceX cut spot prices on smaller Blackwell clusters from about $15 to $10-12 a GPU-hour, while its average price per GPU rose (large clusters)",
+   "as_of": "2026-12",
+   "label": "F, secondary",
+   "source": "rents_nov"
+  },
+  {
+   "item": "Multiyear Nvidia GPU rents, late November 2026",
+   "value": "Multiyear rates for some leading Nvidia GPUs fell 20% or more in a few weeks (one inference-provider executive: 30-40%); sellers of GPU servers offered discounts and faster delivery; Chinese customers cancelled reserved capacity after the US rules of 19 November, and some of it is being resold; most existing contracts keep their rates (The Information, about 30 November 2026)",
+   "as_of": "2026-11-30",
+   "label": "F, secondary",
+   "source": "rents_slide"
+  },
+  {
+   "item": "H100 rent index",
+   "value": "Silicon Data H100 neocloud index $3.19 an hour on 8 December 2026, against $2.88 on 24 October and $2.00 in December 2025; Ornn, Silicon Data's neocloud series and CF Benchmarks spanned $2.93-3.65 in December",
+   "as_of": "2026-12-10",
+   "label": "F, secondary",
+   "source": "h100_index"
+  },
+  {
+   "item": "Nvidia's view, November 2026",
+   "value": "Nvidia said on its Q3 FY2027 call that GPU rental prices are rising across generations",
+   "as_of": "2026-11",
+   "label": "F, secondary",
+   "source": "nvidia_rents"
+  },
+  {
+   "item": "Token prices and spend",
+   "value": "a16z: average per-token inference prices fell 67% from May to October 2026 while total token spend rose 122-160%",
+   "as_of": "2026-10-30",
+   "label": "F, secondary",
+   "source": "a16z_tokens"
+  },
+  {
+   "item": "API list prices",
+   "value": "Google doubled Gemini 4 Carbon and Argon API prices on 1 December 2026 as launch discounts ended ($2 to $4 per million input tokens; $10 to $20 output); Gemini 3.8 and 3.6 Flash go from $0.75 to $1.50 input and $3.75 to $7.50 output on 1 January 2027",
+   "as_of": "2026-12",
+   "label": "F, secondary",
+   "source": "gemini_prices"
+  }
+ ],
+ "sources": {
+  "rents_nov": "Dealroom (SemiAnalysis data) https://dealroom.co/news/179144-blackwell-gpu-rental-prices-fall-10-in-november-the-first-monthly-drop-a/",
+  "rents_slide": "Dealroom (The Information) https://dealroom.co/news/177299-nvidia-gpu-rental-rates-slide-20-as-servers-pile-up/ ; AI Weekly https://aiweekly.co/alerts/multiyear-nvidia-gpu-rental-rates-slide-20-as-servers-pile-up ; FourWeekMBA https://fourweekmba.com/ai-nvidia-chip-rents-fell-30-40-in-weeks-one-executive-says/ ; Gadget Review https://www.gadgetreview.com/nvidia-gpu-rental-rates-drop-up-to-40-as-export-controls-disrupt-some-china-linked-capacity",
+  "h100_index": "Silicon Data https://www.silicondata.com/products/silicon-index/h100 ; GPU Smith (11 December 2026) https://gpusmith.com/articles/en/h100-rental-price-index-methodology-comparison ; FourWeekMBA https://fourweekmba.com/ai-nvidia-h100-rent-hits-2-88-an-hour-up-44-since-december/",
+  "nvidia_rents": "FourWeekMBA https://fourweekmba.com/ai-nvidia-says-gpu-rents-rose-8-gpu-h100s-list-at-4-50-6-16/",
+  "a16z_tokens": "Crypto Briefing https://cryptobriefing.com/a16z-ai-token-spending-surges-prices-fall/ ; Runtime Wire https://runtimewire.com/article/a16z-token-prices-down-spend-up-rack-spread",
+  "gemini_prices": "The Next Web https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash ; Forkast https://forkast.news/google-schedules-gemini-3-8-and-3-6-flash-api-price-increases-for-january-1-2027/",
+  "eia_prices": "EIA Electric Power Monthly, Table 5.6.A https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+  "sa_backstop": "credit_inputs.json sources.sa_backstop (SemiAnalysis on Nvidia's GPU debt backstop)"
+ },
+ "backstop_floor": {
+  "usd_per_gpu_hr": 2.36,
+  "loan_share": 0.75,
+  "debt_service_cover_5yr": 1.06,
+  "equity_return_at_floor": "below zero at every funding rate in the table"
+ },
+ "verdict": "[I] The fall in Blackwell rents fits the call and moves it little. At our 2026 cluster price ($26.9B per facility GW, about $71,615 per GB300) a new GB300 earns its cost of capital at $2.75 an hour on backstopped debt (5.9%, 5 years), $2.97 at the neocloud P50 rate (10%) and $3.42 at CoreWeave's bond yield (17.9%). The 6-year rate before the fall ($4.00) cleared all three. After a 20% fall ($3.20) the new GB300 misses its cost of capital in 2% of draws on backstopped money, 24% at a neocloud's own cost of capital and 88% at CoreWeave's bond yield; after 35% ($2.60), in 82%, 98% and 100%. Nvidia's floor ($2.36) covers the lender (debt service cover 1.06x on a 75% loan) but not the owner. Before the fall a buyer at 10% could pay +48% over our cluster price; at $3.20, +11%; at $2.60, -17%. Even neocloud capex at its P10 in 2027 and 2028 moves the chance that chips are the limit by +2.2 points in 2027 and +2.1 in 2028 (base model). The 2027 vintage is not at risk from the GB300 rent: at the chain's throughput (Rubin 2.4x GB300 per MW) it clears 10% money unless the price per token falls more than 57% from today's GB300 rate.",
+ "reading_rule": [
+  "[I] 2027: the model has 5.9 GW of US chips waiting for power at the end of 2026 and 3.5 GW at the end of 2027 (P50, credit model). As that stock gets power, rentable supply grows, so GB300 and B300 rents should keep easing through 2027. If 1-year and multiyear Blackwell rents rise back above the $4.00 6-year rate, either power is later than our 28.8 GW or tokens are scarce (the money-ample side of WP57).",
+  "[I] 2028: multiyear GB300 rents that stay below about $2.97 (the neocloud break-even at 10%, 5 years) for two quarters would push neocloud orders to backstopped deals and toward the P10 of our neocloud capex; that supports money caps chips (our base). Each 10 points taken off the money-ample weight adds about 2.1 points to the reconciled chance that chips are the limit in 2028 (WP57).",
+  "[I] Nvidia: GPU rents are the price that funds Nvidia's price. The buyer's room over our cluster price (at 10% money, 5 years) went from +48% at $4.00 to +11% at $3.20. Below about $2.97 the room is gone for the levered buyers (neoclouds and SpaceX/xAI, 16% of the 2028 money GW)."
+ ],
+ "caveats": [
+  "[E] Nobody publishes the new 6-year GB300 rate. The rent levels apply the reported falls to the $4.00 6-year rate.",
+  "[E] The IT cost is the 2026 Nvidia cluster price per facility GW from our money inputs; a buyer who paid less (an earlier or bigger order) has a lower break-even.",
+  "[E] No value at the end of the economic life, and every contracted hour billed. A residual value lowers the break-even; short contracts with idle hours raise it.",
+  "[E] The opex here ($2.69B per facility GW-year at the modes) is below the credit model's revenue x (1 - margin) ($3.84B), which also carries short contracts at lower use. At the credit model's figure the break-evens rise by $0.35 an hour.",
+  "[F, secondary] The 20% and 30-40% falls rest on one report and one executive; SemiAnalysis's 10% is a monthly index figure. Older chips (H100) kept rising into December."
+ ]
+}

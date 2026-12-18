@@ -1,0 +1,73 @@
+{
+  "_about": "WP58 (2026-12-18): GPU rents against the unit economics of a rented GB300, and what a fall in rents does to the money side of the call. Inputs for supply/credit/gpu_rent_check.py. Hand-kept: edit with an exact replace, then json.loads. Capex, lease rent, PUE, economic life, funding costs and the money by buyer are read from the model's own inputs (money_inputs.json, credit_inputs.json, money_balance.json), not copied here.",
+  "seed": 20261218,
+  "draws": 200000,
+  "gpu": {
+    "name": "GB300",
+    "chip_tdp_kw": 1.4,
+    "facility_factor": 1.9,
+    "vintage_price_year": "2026",
+    "basis": "Model basis: facility kW = chip TDP x 1.9 (WS15). 1.4 kW x 1.9 = 2.66 kW, so about 376,000 GB300 per facility GW, the same count the credit model uses (credit_inputs.json idle_chips.rev_basis)."
+  },
+  "opex": {
+    "power_usd_per_kwh": [0.065, 0.085, 0.105],
+    "power_basis": "E from F. EIA Electric Power Monthly Table 5.6.A, September 2026 (preliminary), average industrial price in cents per kWh: US 9.52; Texas 6.99; Louisiana 6.55; Georgia 8.81; Indiana 9.41; Virginia 9.86; Ohio 10.19; Pennsylvania 10.31 (F, page fetched 2026-12-18). Large loads in Texas and Louisiana pay near the low end; PJM states near the top.",
+    "load_factor": [0.65, 0.75, 0.85],
+    "load_factor_basis": "E. Average draw over the year / facility design peak (the model's facility GW is design peak at 1.9 x TDP).",
+    "other_b_per_gw_yr": [0.5, 0.9, 1.5],
+    "other_basis": "E. Staff, network transit, software, insurance, spares and SG&A (ex stock pay), $B per facility GW-year: about 2-5% of the cluster's IT cost. The lease (credit_inputs idle_power.rent_usd_per_kw_it_month on IT kW = facility kW / PUE) and the power bill are counted on their own.",
+    "cross_check_basis": "The credit model's revenue x (1 - EBITDA margin) at P50 (12 x 0.32 = $3.84B per facility GW-year) is above the build here; it also carries short-term contracts at lower use. The script reports both."
+  },
+  "capital": {
+    "life_years": [4, 5, 6],
+    "life_basis": "E. 1 / the credit model's dep_rate (0.167-0.25): economic life 4-6 years, no value at the end. A contract shorter than the life leaves the residual risk with the owner.",
+    "named_rates": {
+      "ig_hyperscaler": 0.052,
+      "backstopped_ddtl": 0.059,
+      "neocloud_p50": 0.1,
+      "neocloud_p90": 0.16,
+      "coreweave_bonds_nov26": 0.179
+    },
+    "backstop_loan_share": 0.75,
+    "backstop_loan_basis": "E. GPU-backed loans fund about 70-80% of the GPU's cost (credit_inputs.json fin_basis; SemiAnalysis on the backstop); 75% at the middle, repaid in level payments over 5 years at the backstopped rate.",
+    "named_rates_basis": "credit_inputs.json fin_rate and fin_basis: IG hyperscaler bonds about 4.5-6% (P50 5.2%); hyperscaler-backstopped DDTL at SOFR+225 bp, about 5.9% (SemiAnalysis); neocloud P50 10%, P90 16%; CoreWeave's October 2031 bonds at 17.9% (74.23 cents, late November 2026). Lenders fund 70-80% of a GPU's cost; equity takes the rest at a higher cost, so the named debt rates are a floor on the cost of capital."
+  },
+  "vintage": {
+    "gb300_tokens_per_s_per_mw_m": 5.0,
+    "basis": "E from Fs. chain_inputs.json tokens.tokens_per_s_per_mw_m: GB300 NVL72 about 5M tokens/s per all-in MW on the reference workload (blackwell basis); Rubin's mode (12M) is read from the same file."
+  },
+  "rent_levels_usd_per_gpu_hr": {
+    "gb300_6yr_fixed_before": 4.0,
+    "after_10pct_nov": 3.6,
+    "after_20pct": 3.2,
+    "after_35pct": 2.6,
+    "nvidia_backstop_floor": 2.36
+  },
+  "rent_levels_basis": "F, secondary / E. GB300 at about $4.00 an hour on 6-year fixed terms and $6.75 on 1-year terms; Nvidia-backstop floor about $2.36 (SemiAnalysis; credit_inputs.json idle_chips.rev_basis, source sa_backstop). The lower levels apply the reported falls (10% in November; 20% or more; 30-40% in one executive's account, 35% at the middle) to the $4.00 6-year rate (E): nobody publishes the new 6-year GB300 rate.",
+  "observed": [
+    {"item": "Blackwell contract rents, November 2026", "value": "B300 and GB300 contract prices fell about 10% month on month in November, as new supply freed up short-term contracts (SemiAnalysis); SpaceX cut spot prices on smaller Blackwell clusters from about $15 to $10-12 a GPU-hour, while its average price per GPU rose (large clusters)", "as_of": "2026-12", "label": "F, secondary", "source": "rents_nov"},
+    {"item": "Multiyear Nvidia GPU rents, late November 2026", "value": "Multiyear rates for some leading Nvidia GPUs fell 20% or more in a few weeks (one inference-provider executive: 30-40%); sellers of GPU servers offered discounts and faster delivery; Chinese customers cancelled reserved capacity after the US rules of 19 November, and some of it is being resold; most existing contracts keep their rates (The Information, about 30 November 2026)", "as_of": "2026-11-30", "label": "F, secondary", "source": "rents_slide"},
+    {"item": "H100 rent index", "value": "Silicon Data H100 neocloud index $3.19 an hour on 8 December 2026, against $2.88 on 24 October and $2.00 in December 2025; Ornn, Silicon Data's neocloud series and CF Benchmarks spanned $2.93-3.65 in December", "as_of": "2026-12-10", "label": "F, secondary", "source": "h100_index"},
+    {"item": "Nvidia's view, November 2026", "value": "Nvidia said on its Q3 FY2027 call that GPU rental prices are rising across generations", "as_of": "2026-11", "label": "F, secondary", "source": "nvidia_rents"},
+    {"item": "Token prices and spend", "value": "a16z: average per-token inference prices fell 67% from May to October 2026 while total token spend rose 122-160%", "as_of": "2026-10-30", "label": "F, secondary", "source": "a16z_tokens"},
+    {"item": "API list prices", "value": "Google doubled Gemini 4 Carbon and Argon API prices on 1 December 2026 as launch discounts ended ($2 to $4 per million input tokens; $10 to $20 output); Gemini 3.8 and 3.6 Flash go from $0.75 to $1.50 input and $3.75 to $7.50 output on 1 January 2027", "as_of": "2026-12", "label": "F, secondary", "source": "gemini_prices"}
+  ],
+  "money_cases": {
+    "basis": "E. A cut in neocloud capex lowers the money ceiling by the cut x the neoclouds' share of the money GW at P50 (money_balance.json money_gw_by_buyer_p50: 4.20 of 43.08 GW in 2027, 4.19 of 46.0 GW in 2028). The physical ceilings do not move. The script reruns the chip inputs and the gap model on their own draws (common random numbers) and writes nothing to the model's results.",
+    "cases": {
+      "neo_minus_20": {"2027": 0.2, "2028": 0.2, "note": "Neocloud capex 20% below our draw in 2027 and 2028"},
+      "neo_p10_path": {"2027": 0.2667, "2028": 0.5, "note": "Neocloud capex at its P10 in both years ($110B of $150B in 2027; $80B of $160B in 2028)"},
+      "neo_minus_50": {"2027": 0.5, "2028": 0.5, "note": "Bound: half the neocloud money gone in both years"}
+    }
+  },
+  "sources": {
+    "rents_nov": "Dealroom (SemiAnalysis data) https://dealroom.co/news/179144-blackwell-gpu-rental-prices-fall-10-in-november-the-first-monthly-drop-a/",
+    "rents_slide": "Dealroom (The Information) https://dealroom.co/news/177299-nvidia-gpu-rental-rates-slide-20-as-servers-pile-up/ ; AI Weekly https://aiweekly.co/alerts/multiyear-nvidia-gpu-rental-rates-slide-20-as-servers-pile-up ; FourWeekMBA https://fourweekmba.com/ai-nvidia-chip-rents-fell-30-40-in-weeks-one-executive-says/ ; Gadget Review https://www.gadgetreview.com/nvidia-gpu-rental-rates-drop-up-to-40-as-export-controls-disrupt-some-china-linked-capacity",
+    "h100_index": "Silicon Data https://www.silicondata.com/products/silicon-index/h100 ; GPU Smith (11 December 2026) https://gpusmith.com/articles/en/h100-rental-price-index-methodology-comparison ; FourWeekMBA https://fourweekmba.com/ai-nvidia-h100-rent-hits-2-88-an-hour-up-44-since-december/",
+    "nvidia_rents": "FourWeekMBA https://fourweekmba.com/ai-nvidia-says-gpu-rents-rose-8-gpu-h100s-list-at-4-50-6-16/",
+    "a16z_tokens": "Crypto Briefing https://cryptobriefing.com/a16z-ai-token-spending-surges-prices-fall/ ; Runtime Wire https://runtimewire.com/article/a16z-token-prices-down-spend-up-rack-spread",
+    "gemini_prices": "The Next Web https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash ; Forkast https://forkast.news/google-schedules-gemini-3-8-and-3-6-flash-api-price-increases-for-january-1-2027/",
+    "eia_prices": "EIA Electric Power Monthly, Table 5.6.A https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+    "sa_backstop": "credit_inputs.json sources.sa_backstop (SemiAnalysis on Nvidia's GPU debt backstop)"
+  }
+}

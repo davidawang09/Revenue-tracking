@@ -4754,6 +4754,129 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### GPU rents against a rented GB300's break-even (WP58; 2026-12-18)
+
+Result [E] / [I]: the fall in Blackwell rents fits the call and moves it
+little. At our 2026 cluster price ($26.9B per facility GW, about $71,600 per
+GB300), a new GB300 earns its cost of capital at $2.75 an hour on backstopped
+debt (5.9%, 5 years), $2.97 at the neocloud P50 rate (10%) and $3.42 at
+CoreWeave's bond yield (17.9%). The 6-year rate before the fall ($4.00)
+cleared all three. After a 20% fall ($3.20) the new GB300 misses its cost of
+capital in 2% of draws on backstopped money, 24% at a neocloud's own cost of
+capital and 88% at CoreWeave's bond yield; after 35% ($2.60), in 82%, 98% and
+100%. Nvidia's floor ($2.36) covers the lender (debt service cover 1.06x on a
+75% loan at 5.9% over 5 years) but not the owner. A buyer at 10% could pay
+48% over our cluster price at $4.00, 11% at $3.20 and 17% less at $2.60.
+Neocloud capex at its P10 in 2027 and 2028 moves the chance that chips are
+the limit by +2.2 points in 2027 and +2.1 in 2028 (base model; base 71.2% and
+92.4%); 20% lower moves it by +1.7 and +0.9. The 2027 vintage is not at risk
+from the GB300 rent: at the chain's throughput (Rubin 2.4x a GB300's tokens
+per MW) it clears 10% money unless the price per token falls more than 57%
+from today's GB300 rate at $3.20 (50% at CoreWeave's yield).
+
+What was reported [F, secondary]: B300 and GB300 contract prices fell about
+10% month on month in November as new supply freed short-term contracts
+(SemiAnalysis); multiyear rates for some leading Nvidia GPUs fell 20% or more
+in a few weeks in late November (one inference-provider executive: 30-40%),
+and most existing contracts keep their rates (The Information). Older chips
+and token prices moved the other way: the Silicon Data H100 index was $3.19
+an hour on 8 December ($2.88 on 24 October; $2.00 in December 2025), Nvidia
+said on its Q3 FY2027 call that GPU rental prices are rising across
+generations, and Google doubled its Gemini 4 Carbon and Argon API prices on
+1 December as launch discounts ended. a16z: per-token prices fell 67% from May
+to October 2026 while token spend rose 122-160%.
+
+Method [E] (`supply/credit/gpu_rent_check.py`; 200,000 draws, seed
+20261218): break-even rent per GB300-hour = (IT cost per facility GW x
+CRF(rate, life) + running cost per facility GW-year) / (GB300 per facility GW
+x 8,760 hours), with no value at the end of life and every contracted hour
+billed. GB300 per facility GW = 1 GW / (1.4 kW x 1.9) = 375,940. IT cost =
+Nvidia revenue per facility GW / Nvidia's share of cluster IT, from
+`supply/money/inputs/money_inputs.json` (2026: 21.0 / 0.78 = $26.9B; 2027
+$31.4B; 2028 $33.3B). Running cost at the modes, $2.69B per facility
+GW-year: lease 1.23 (the credit inputs' $135 per kW of IT a month / PUE
+1.32), power 0.56 (EIA industrial price $0.085 per kWh x load 0.75; Table
+5.6.A, September 2026: US 9.52 cents, Texas 6.99, Virginia 9.86) and other
+0.90. Draws: life 4-6 years, power price, load, other costs and the IT cost
+(triangles); funding rates from the credit inputs (neocloud P50 10%, P90 16%;
+backstopped DDTL 5.9%) and CoreWeave's bond yield (17.9%, WP22). Rent levels
+apply the reported falls to the $4.00 6-year rate; nobody publishes the new
+one. Money cases: the neocloud part of the money GW (9.7% in 2027 and 9.1% in
+2028, P50, from `supply/money/out/money_balance.json`) cut by 20%, along its
+P10 path (27% and 50%) and by 50%. The script runs the head of
+`model/chip_inputs_v4.py` and `model/gap_model_v4.py` with the money factor
+on common random numbers, after it asserts that both reproduce the saved
+base. It writes only its own outputs and feeds no model.
+
+Bear case for this read [I]: (1) one report and one executive carry the 20%
+and 30-40% falls; SemiAnalysis's 10% is a monthly index figure; (2) the
+running cost here is below the credit model's implied $3.84B per GW-year; at
+that figure every break-even rises by $0.35 an hour, and the neocloud P50
+break-even (draws) moves from $3.03 to about $3.38, above $3.20; (3) the H100
+index and API list prices rose, so part of the Blackwell fall may be a supply
+wave (new clusters and resold capacity that Chinese customers cancelled after
+the US rules of 19 November), not a demand turn; (4) a buyer that paid less
+than our cluster price, or that keeps a residual value, has a lower
+break-even.
+
+Conviction: the call and its conviction do not change (high for 2026: power
+is the limit; low for the direction in 2027; medium-low for 2028; low for
+2029-2030). On this check: medium on the break-evens, low on the rent level.
+New signpost: GPU rents (Blackwell multiyear; H100 index), monthly.
+Reading rule:
+- 2027: the model has 5.9 GW of US chips waiting for power at the end of 2026
+  and 3.5 GW at the end of 2027 (P50, credit model). As that stock gets
+  power, rents should keep easing. Blackwell rents back above the $4.00
+  6-year rate mean power is later than our 28.8 GW, or tokens are scarce
+  (the money-ample side, WP57).
+- 2028: multiyear GB300 rents below about $2.97 (the neocloud break-even at
+  10%, 5 years) for two quarters push neocloud orders to backstopped deals
+  and toward the P10 of our neocloud capex; that supports money capping chips.
+- Nvidia: GPU rents are the price that funds Nvidia's price. The buyer's room
+  over our cluster price at 10% fell from +48% at $4.00 to +11% at $3.20;
+  below about $2.97 it is gone for the levered buyers (neoclouds and
+  SpaceX/xAI, 16% of the 2028 money GW).
+
+Changes:
+- New: `supply/credit/inputs/gpu_rent_inputs.json` (hand-kept: 6
+  observations, funding rates, running costs, rent levels, money cases and
+  sources), `supply/credit/gpu_rent_check.py`, and the outputs
+  `supply/credit/out/gpu_rent_check.json` and `gpu_rent_check.md`.
+- `catalog/registry.json` (credit_market_check: title, record, count, paths,
+  source, gap and feeds). The catalog holds 46 assets in 258 files (was 254).
+  Rent and audit: no output change. Dram not run (no memory, money or gap
+  input moved).
+- `docgen/gen_summary_report.py` and the report with its PDF: a fifth bullet
+  in the token item of "Where we differ from the Street", a GPU rent block
+  with a table after the credit market check (section 1), and "and GPU
+  rents" in the Nvidia row of "What to do, by position".
+- Doc: main tab (sixty-second change log; a fifth bullet in the token item;
+  "and GPU rents" in the Nvidia stance; a GPU rent row in the signposts
+  table; a GPU rent block with a table in the market check), database tab
+  (the WP58 update; the credit_market_check row and its gap note; 258 files).
+
+How to run: `python3 -I supply/credit/gpu_rent_check.py
+supply/credit/inputs/gpu_rent_inputs.json supply/credit/out` (about 4
+seconds), then the catalog chain and the summary report with its PDF.
+
+Sources (search text [F, secondary] unless marked):
+- [Dealroom, SemiAnalysis data: Blackwell rents -10% in November](https://dealroom.co/news/179144-blackwell-gpu-rental-prices-fall-10-in-november-the-first-monthly-drop-a/)
+- [Dealroom, The Information: multiyear rates -20%](https://dealroom.co/news/177299-nvidia-gpu-rental-rates-slide-20-as-servers-pile-up/)
+- [AI Weekly](https://aiweekly.co/alerts/multiyear-nvidia-gpu-rental-rates-slide-20-as-servers-pile-up)
+- [FourWeekMBA: 30-40% in weeks, one executive](https://fourweekmba.com/ai-nvidia-chip-rents-fell-30-40-in-weeks-one-executive-says/)
+- [Gadget Review](https://www.gadgetreview.com/nvidia-gpu-rental-rates-drop-up-to-40-as-export-controls-disrupt-some-china-linked-capacity)
+- [Silicon Data H100 index](https://www.silicondata.com/products/silicon-index/h100)
+- [GPU Smith: H100 index methods](https://gpusmith.com/articles/en/h100-rental-price-index-methodology-comparison)
+- [FourWeekMBA: H100 $2.88](https://fourweekmba.com/ai-nvidia-h100-rent-hits-2-88-an-hour-up-44-since-december/)
+- [FourWeekMBA: Nvidia says GPU rents rose](https://fourweekmba.com/ai-nvidia-says-gpu-rents-rose-8-gpu-h100s-list-at-4-50-6-16/)
+- [Crypto Briefing: a16z on token prices and spend](https://cryptobriefing.com/a16z-ai-token-spending-surges-prices-fall/)
+- [Runtime Wire: a16z](https://runtimewire.com/article/a16z-token-prices-down-spend-up-rack-spread)
+- [The Next Web: Gemini API prices double](https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash)
+- [Forkast: Gemini Flash prices from 1 January 2027](https://forkast.news/google-schedules-gemini-3-8-and-3-6-flash-api-price-increases-for-january-1-2027/)
+- [EIA Electric Power Monthly, Table 5.6.A](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a) [F, page fetched]
+The EIA page and the SemiAnalysis feed are kept in `data/wp58_eia/` and
+`data/wp58_feeds/` (not in git).
+
 ### Scarce tokens against our money view: the 2028 call by money side (WP57; 2026-12-18)
 
 Result [E] / [I]: scarce tokens are the best case against our view that
@@ -7950,6 +8073,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/dram/street_check.py`, `supply/dram/inputs/memory_street.json` | WP24 and WS25: Micron EPS by fiscal quarter and year to fiscal 2030, SK hynix and Samsung memory operating profit, what Micron's share price implies, value per share with and without rent after fiscal 2030; against the Street (26 sources, hand-kept). Output `supply/dram/out/street_check.json` and `.md` |
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
+| `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and three neocloud money cases on the chip inputs and the gap model (common random numbers; the script asserts the saved base). Inputs hand-kept (6 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |
 | `supply/ai_share/inputs/ai_share_inputs.json` | LBNL anchors (Figure 9 read by pixel), non-AI growth, k, JLL weights, lag parts, named reuse projects and pools, the v4.4 inputs, each with its source and label |
