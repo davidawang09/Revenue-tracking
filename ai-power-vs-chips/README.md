@@ -3383,6 +3383,36 @@ the payer, not the power"). Next (row 45): fold Applied Digital's
 Delta Forge 1 notes and TeraWulf's Kentucky notes into `debt_by_site.json` when
 their closings are found, and look for a secondary price for El Paso and DDTL 4.5.
 
+### Memory makers: what the Street prices, against our path (WORKPLAN row 46; 2026-12-18)
+
+`supply/dram/street_check.py` builds Micron's earnings by fiscal year, and the
+operating profit of SK hynix and Samsung memory by calendar year, from our
+memory path: WS24's contract-price paths and bits, and the rent model's rent
+per bit and maker split. It sets them against the Street's estimates and
+Micron's share price (`supply/dram/inputs/memory_street.json`, hand-kept, 26
+sources, all search results). Four cases: base; bear (TrendForce: the turn in
+4Q27); makers (the shortage lasts through 2030); half (the 2028 DRAM average at
+half of 2027, the size of the GF Securities and Bernstein calls). Output:
+`supply/dram/out/street_check.json` and `street_check.md`.
+
+Result [I]: through fiscal 2028 the Street and our path agree; after 2028
+Micron's price carries a much deeper fall than the Street or our rent model.
+
+- Micron fiscal 2028 EPS: base $197 (+8% on fiscal 2027), bear $162, half
+  $136, makers $250, against the Street's $188-231 (consensus about $205).
+  Base fiscal 2027: $182 against $163-175. The model's December quarter
+  ($69.3B) is inside Micron's guide ($66.5-69.5B); its September quarter
+  ($60.1B) is below the $63.6B reported, so actual prices rose faster.
+- Samsung plus SK hynix: base 2027 operating profit 1,159 trillion won, 8%
+  above the consensus of 1,072.9 trillion won; the consensus fits our bear case.
+- At $650-727 Micron trades at 3.18-3.55x the fiscal 2028 consensus. The price
+  implies a normalized EPS of about $47.5 from fiscal 2029 (range $32-75), 77%
+  below the fiscal 2028 peak (63-84%). The Street's fiscal 2030 is 25-36%
+  below the peak; the rent model's 2030 memory rent, on Micron's mix, is 34%
+  below 2028 at P50 and 74% below at P10.
+- No position from this: our 2029-2030 memory number is the rent model's rule,
+  not a balance. Next (row 46 d): a memory balance for 2029-2030, fab by fab.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;

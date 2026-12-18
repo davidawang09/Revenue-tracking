@@ -1,0 +1,472 @@
+{
+ "_about": "WP24 (2026-12-18): memory makers, what the Street prices against our memory path. See street_check.py. Inputs F2; everything computed E.",
+ "as_of": "2026-12-18",
+ "cost_per_bit_index": {
+  "dram": {
+   "2027": 0.92,
+   "2028": 0.861
+  },
+  "hbm": {
+   "2027": 1.36,
+   "2028": 1.177
+  },
+  "nand": {
+   "2027": 0.94,
+   "2028": 0.858
+  }
+ },
+ "case_prices": {
+  "hbm_2027_2028": {
+   "base": {
+    "2027": 2.21,
+    "2028": 2.02
+   },
+   "bear": {
+    "2027": 2.21,
+    "2028": 1.702
+   },
+   "makers": {
+    "2027": 2.21,
+    "2028": 2.119
+   }
+  },
+  "nand_scale_bear": {
+   "2027": 0.923,
+   "2028": 0.839
+  },
+  "nand_scale_makers": {
+   "2027": 1.054,
+   "2028": 1.341
+  },
+  "dram_half_scale_2028": 0.713
+ },
+ "dram_2028_over_2027_by_case": {
+  "base": 0.812,
+  "bear": 0.702,
+  "makers": 1.025,
+  "half": 0.5
+ },
+ "micron": {
+  "shares_b": 1.1488,
+  "f_net_income_per_op": 0.8659,
+  "run_rate_fq4_fy2026": {
+   "revenue_b": 54.23,
+   "op_b": 44.34,
+   "op_margin": 0.818
+  },
+  "mix_3q26": {
+   "dram": 0.721,
+   "hbm": 0.056,
+   "nand": 0.223
+  },
+  "cases": {
+   "base": {
+    "fiscal_quarters": {
+     "FQ1_FY27": {
+      "revenue_b": 60.1,
+      "eps": 37.65
+     },
+     "FQ2_FY27": {
+      "revenue_b": 69.3,
+      "eps": 44.26
+     },
+     "FQ3_FY27": {
+      "revenue_b": 74.9,
+      "eps": 48.06
+     },
+     "FQ4_FY27": {
+      "revenue_b": 77.6,
+      "eps": 49.75
+     }
+    },
+    "fiscal_years": {
+     "FY2027": {
+      "revenue_b": 282.0,
+      "op_b": 238.4,
+      "eps": 179.72
+     },
+     "FY2028": {
+      "revenue_b": 309.1,
+      "op_b": 260.8,
+      "eps": 196.54
+     }
+    },
+    "eps_fy2027_with_actual_fq1": 182.0,
+    "eps_fy2028_over_fy2027": 1.08,
+    "eps_fy2028_if_street_fy2027": 189.1,
+    "revenue_mix_fy2028": {
+     "dram": 0.723,
+     "hbm": 0.103,
+     "nand": 0.173
+    },
+    "exit_4q28_dram_vs_fy2028_avg": 0.756
+   },
+   "bear": {
+    "fiscal_quarters": {
+     "FQ1_FY27": {
+      "revenue_b": 60.0,
+      "eps": 37.62
+     },
+     "FQ2_FY27": {
+      "revenue_b": 67.3,
+      "eps": 42.83
+     },
+     "FQ3_FY27": {
+      "revenue_b": 70.9,
+      "eps": 45.24
+     },
+     "FQ4_FY27": {
+      "revenue_b": 72.9,
+      "eps": 46.45
+     }
+    },
+    "fiscal_years": {
+     "FY2027": {
+      "revenue_b": 271.3,
+      "op_b": 228.4,
+      "eps": 172.14
+     },
+     "FY2028": {
+      "revenue_b": 262.9,
+      "op_b": 215.6,
+      "eps": 162.49
+     }
+    },
+    "eps_fy2027_with_actual_fq1": 174.46,
+    "eps_fy2028_over_fy2027": 0.931,
+    "eps_fy2028_if_street_fy2027": 163.1,
+    "revenue_mix_fy2028": {
+     "dram": 0.728,
+     "hbm": 0.095,
+     "nand": 0.177
+    },
+    "exit_4q28_dram_vs_fy2028_avg": 0.699
+   },
+   "makers": {
+    "fiscal_quarters": {
+     "FQ1_FY27": {
+      "revenue_b": 60.2,
+      "eps": 37.68
+     },
+     "FQ2_FY27": {
+      "revenue_b": 70.2,
+      "eps": 44.84
+     },
+     "FQ3_FY27": {
+      "revenue_b": 76.7,
+      "eps": 49.29
+     },
+     "FQ4_FY27": {
+      "revenue_b": 81.0,
+      "eps": 52.08
+     }
+    },
+    "fiscal_years": {
+     "FY2027": {
+      "revenue_b": 288.1,
+      "op_b": 244.0,
+      "eps": 183.88
+     },
+     "FY2028": {
+      "revenue_b": 384.9,
+      "op_b": 332.3,
+      "eps": 250.47
+     }
+    },
+    "eps_fy2027_with_actual_fq1": 186.14,
+    "eps_fy2028_over_fy2027": 1.346,
+    "eps_fy2028_if_street_fy2027": 235.6,
+    "revenue_mix_fy2028": {
+     "dram": 0.715,
+     "hbm": 0.112,
+     "nand": 0.173
+    },
+    "exit_4q28_dram_vs_fy2028_avg": 1.001
+   },
+   "half": {
+    "fiscal_quarters": {
+     "FQ1_FY27": {
+      "revenue_b": 60.0,
+      "eps": 37.62
+     },
+     "FQ2_FY27": {
+      "revenue_b": 67.3,
+      "eps": 42.83
+     },
+     "FQ3_FY27": {
+      "revenue_b": 70.9,
+      "eps": 45.24
+     },
+     "FQ4_FY27": {
+      "revenue_b": 72.9,
+      "eps": 46.45
+     }
+    },
+    "fiscal_years": {
+     "FY2027": {
+      "revenue_b": 271.3,
+      "op_b": 228.4,
+      "eps": 172.14
+     },
+     "FY2028": {
+      "revenue_b": 228.1,
+      "op_b": 180.8,
+      "eps": 136.24
+     }
+    },
+    "eps_fy2027_with_actual_fq1": 174.46,
+    "eps_fy2028_over_fy2027": 0.781,
+    "eps_fy2028_if_street_fy2027": 136.7,
+    "revenue_mix_fy2028": {
+     "dram": 0.687,
+     "hbm": 0.109,
+     "nand": 0.204
+    },
+    "exit_4q28_dram_vs_fy2028_avg": 0.604
+   }
+  },
+  "checks_against_reported": {
+   "fq1_fy2027_revenue_model_b": 60.1,
+   "fq1_fy2027_revenue_reported_b": 63.6,
+   "fq1_fy2027_eps_model": 37.65,
+   "fq1_fy2027_eps_reported": 39.93,
+   "fq2_fy2027_revenue_model_b": 69.3,
+   "fq2_fy2027_guide_b": [
+    66.5,
+    68.0,
+    69.5
+   ]
+  },
+  "street": [
+   {
+    "who": "Consensus, normalized (TIKR compilation)",
+    "fy2027": 175.08,
+    "fy2028": 204.72,
+    "fy2030": 131.4,
+    "fy2028_over_fy2027": 1.169
+   },
+   {
+    "who": "Consensus, GAAP (TIKR compilation)",
+    "fy2028": 188.0,
+    "fy2030": 141.0
+   },
+   {
+    "who": "Bank of America",
+    "fy2027": 172.0,
+    "fy2028": 198.0,
+    "fy2028_over_fy2027": 1.151
+   },
+   {
+    "who": "Wedbush",
+    "fy2028": 230.55
+   },
+   {
+    "who": "RBC Capital Markets",
+    "fy2027": 162.91
+   }
+  ],
+  "street_range": {
+   "fy2027": [
+    162.91,
+    175.08
+   ],
+   "fy2028": [
+    188.0,
+    230.55
+   ]
+  }
+ },
+ "korea": {
+  "fx_krw_per_usd": 1335,
+  "run_rate_3q26_combined_krw_t": 774.3,
+  "consensus_2027_krw_t": 1072.9,
+  "consensus_2027_over_run_rate": 1.386,
+  "cases": {
+   "base": {
+    "2027": {
+     "sk_hynix_krw_t": 519.4,
+     "samsung_memory_krw_t": 624.7,
+     "combined_with_non_memory_krw_t": [
+      1149.1,
+      1159.1,
+      1169.1
+     ]
+    },
+    "2028": {
+     "sk_hynix_krw_t": 485.9,
+     "samsung_memory_krw_t": 583.2,
+     "combined_with_non_memory_krw_t": [
+      1074.1,
+      1084.1,
+      1094.1
+     ]
+    },
+    "2027_over_consensus": 1.08,
+    "2028_over_2027": 0.935
+   },
+   "bear": {
+    "2027": {
+     "sk_hynix_krw_t": 478.3,
+     "samsung_memory_krw_t": 576.9,
+     "combined_with_non_memory_krw_t": [
+      1060.2,
+      1070.2,
+      1080.2
+     ]
+    },
+    "2028": {
+     "sk_hynix_krw_t": 374.3,
+     "samsung_memory_krw_t": 447.6,
+     "combined_with_non_memory_krw_t": [
+      826.9,
+      836.9,
+      846.9
+     ]
+    },
+    "2027_over_consensus": 0.997,
+    "2028_over_2027": 0.782
+   },
+   "makers": {
+    "2027": {
+     "sk_hynix_krw_t": 550.5,
+     "samsung_memory_krw_t": 657.2,
+     "combined_with_non_memory_krw_t": [
+      1212.8,
+      1222.8,
+      1232.8
+     ]
+    },
+    "2028": {
+     "sk_hynix_krw_t": 720.7,
+     "samsung_memory_krw_t": 874.8,
+     "combined_with_non_memory_krw_t": [
+      1600.5,
+      1610.5,
+      1620.5
+     ]
+    },
+    "2027_over_consensus": 1.14,
+    "2028_over_2027": 1.317
+   },
+   "half": {
+    "2027": {
+     "sk_hynix_krw_t": 478.3,
+     "samsung_memory_krw_t": 576.9,
+     "combined_with_non_memory_krw_t": [
+      1060.2,
+      1070.2,
+      1080.2
+     ]
+    },
+    "2028": {
+     "sk_hynix_krw_t": 288.4,
+     "samsung_memory_krw_t": 322.5,
+     "combined_with_non_memory_krw_t": [
+      615.9,
+      625.9,
+      635.9
+     ]
+    },
+    "2027_over_consensus": 0.997,
+    "2028_over_2027": 0.585
+   }
+  }
+ },
+ "price_views": [
+  {
+   "who": "TrendForce, base case",
+   "date": "2026-11-27",
+   "dram": "Contract prices level off in 2H27 and fall in every category from 1Q28",
+   "dram_2028_over_2027": null,
+   "our_case": "base",
+   "our_case_dram_2028_over_2027": 0.812
+  },
+  {
+   "who": "TrendForce, bear case",
+   "date": "2026-11-27",
+   "dram": "The turn moves to 4Q27 if server shipments stall",
+   "dram_2028_over_2027": null,
+   "our_case": "bear",
+   "our_case_dram_2028_over_2027": 0.702
+  },
+  {
+   "who": "Bernstein (Mark Li)",
+   "date": "2026-12-07",
+   "dram": "SK hynix DRAM ASP +43.2% to $2.23 per Gb in 2027, then -52.9% to $1.05 in 2028; NAND $0.32 to $0.10 per GB (-68.8%) in 2028",
+   "dram_2028_over_2027": 0.471,
+   "our_case": "half",
+   "our_case_dram_2028_over_2027": 0.5
+  },
+  {
+   "who": "GF Securities (Jeff Pu)",
+   "date": "2026-11-30",
+   "dram": "Conventional DRAM $16 per GB in 2027 to $8 in 2028 (base); scenarios $4-$12",
+   "dram_2028_over_2027": 0.5,
+   "our_case": "half",
+   "our_case_dram_2028_over_2027": 0.5
+  },
+  {
+   "who": "Omdia",
+   "date": "late 2026",
+   "dram": "Commodity DRAM prices start to fall in 2028 as supply overtakes demand",
+   "dram_2028_over_2027": null,
+   "our_case": "base",
+   "our_case_dram_2028_over_2027": 0.812
+  },
+  {
+   "who": "SK hynix and Micron",
+   "date": "October-December 2026",
+   "dram": "Shortage through 2030 (SK hynix); tighter through fiscal 2028 (Micron)",
+   "dram_2028_over_2027": null,
+   "our_case": "makers",
+   "our_case_dram_2028_over_2027": 1.025
+  }
+ ],
+ "valuation": {
+  "prices": [
+   650.0,
+   678.07,
+   727.0
+  ],
+  "pe_on_fy2028_consensus": [
+   3.18,
+   3.31,
+   3.55
+  ],
+  "pe_on_fy2028_street_range": [
+   2.82,
+   3.87
+  ],
+  "implied_normalized_eps_from_fy2029": {
+   "central": 47.5,
+   "low": 32.3,
+   "high": 75.1,
+   "central_basis": "price 678.07 (4 Dec close less the 7 Dec move), 10% a year, 10x, cash conversion 0.875"
+  },
+  "implied_fall_from_fy2028_consensus": {
+   "central": -0.768,
+   "low": -0.842,
+   "high": -0.633
+  },
+  "street_fy2030_vs_fy2028": {
+   "normalized": -0.358,
+   "gaap": -0.25
+  },
+  "our_rule_memory_rent_2030_vs_2028_micron_mix": {
+   "p10": -0.743,
+   "p50": -0.342,
+   "p90": 0.322
+  },
+  "note": "Our 2029-2030 memory rent comes from the rent model's rule (state loose, commodity), not from a memory balance; WS24 stops at 2028."
+ },
+ "checks": {
+  "fq2_model_inside_guide_plus_minus_5pct": true,
+  "fq1_model_within_10pct_of_reported": true,
+  "base_case_reproduces_rent_per_bit": true,
+  "cases_ordered_fy2028_eps": true,
+  "sources_all_known": true,
+  "sources_all_used": true,
+  "sources_https_or_repo": true
+ },
+ "checks_failed": []
+}

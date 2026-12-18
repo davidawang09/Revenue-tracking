@@ -66,7 +66,8 @@ R = J("supply/rent/out/rent_balance.json")
 D = J("supply/dram/out/dram_balance.json")
 A = J("catalog/out/audit_2027_2028.json")
 C = J("supply/credit/out/credit_balance.json")
-MC = J("supply/credit/out/market_check.json")     # market prices against our map (supply/credit/market_check.py; WORKPLAN row 45)
+MC = J("supply/credit/out/market_check.json")
+MS = J("supply/dram/out/street_check.json")     # memory makers: the Street and the share price against our memory path (supply/dram/street_check.py; WORKPLAN row 46)     # market prices against our map (supply/credit/market_check.py; WORKPLAN row 45)
 CH = J("supply/chains/out/chains_balance.json")
 U = J("supply/us_share/out/us_share_balance.json")
 CAT = J("catalog/out/catalog.json")
@@ -701,7 +702,7 @@ def sec_call():
 <h3>What this report is, and what it is not</h3>
 <ul>
 <li><b>It is</b> a bottom-up map of supply, demand, economic rent and credit exposure along the US AI build, from wafers to energized sites. It tells you where the fundamentals point, with ranges and with the evidence grade of each input.</li>
-<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets and no expected returns here. For credit, section 1 sets prices reported in the press (to 18 December 2026) against our map. For equity, the open question is how much of this path the price already carries.</li>
+<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets and no expected returns here. For credit, section 1 sets prices reported in the press (to 18 December 2026) against our map; for the memory makers, section 5 does the same with earnings estimates and the share price. For other equity, the open question is how much of this path the price already carries.</li>
 <li><b>Desk research only.</b> We did no expert calls and no channel checks. Primary research on grid energization dates and on HBM allocations would raise conviction most.</li>
 <li><b>Sections 1 to 7 describe the base case of the model.</b> The rent and credit numbers are conditional on it. After the test against outside reports, that case is the most likely of four, not the only one. The decision page and sections 4 and 6 also give the rent and the credit cost in each of the four worlds.</li>
 <li><b>Labels:</b> {lb('F')} fact from a document that we opened in full {DOT} {lb('F2')} or {lb('Fs')} reported number from a secondary source or from search-result text {DOT} {lb('E')} our estimate {DOT} {lb('I')} inference {DOT} {lb('S')} speculation.</li>
@@ -865,7 +866,7 @@ def sec_decision():
          f"${span([g[w]['merchant_gpu']['2028'] for w in WORLDS])}B. 2030: Nvidia ${span(nv30_3)}B in three worlds; "
          f"${hue(g['ample_arrives']['merchant_gpu']['2030'])}B only when money is ample and power arrives",
          f"The largest rent, and the one that depends most on the world. The Street’s 2028 Nvidia number needs the "
-         f"money-ample worlds ({pc(ample)}): size to that probability"],
+         f"money-ample worlds ({pc(ample)}): size to that probability. Memory: through fiscal 2028 the Street fits our base, and Micron’s price already carries a fall of about three-quarters after 2028 (section 5)"],
         [("TSMC, custom chips, gas turbines, generation owners", "kw"), "No world: the rent holds in all four",
          f"2028 rent: TSMC ${span([lk[w]['tsmc']['2028'] for w in WORLDS])}B, custom chips "
          f"${span([lk[w]['custom_asic']['2028'] for w in WORLDS])}B, turbines ${span([lk[w]['turbines']['2028'] for w in WORLDS], lambda x: hu(x, 1))}B, "
@@ -937,7 +938,7 @@ def sec_decision():
 <h3>What to do, by position</h3>
 <p class="kn">Each exposure is hurt in a different world. Numbers are model outputs {lb('E')} across the four worlds; the stance is our inference {lb('I')}.</p>
 {pos}
-<p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it: we have not valued the stocks.</p>
+<p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1 and 5 compare it with prices for credit and for the memory makers; we have not done this for the other stocks.</p>
 <h3>Where we differ from the Street</h3>
 <p>{lb('E')} <b>We see less money for chips than the Street does.</b> Buyers’ budgets fund about ${hue(n7['funded_b_p10_p50_p90'][1])}B of Nvidia data-center revenue in calendar 2027 and ${hue(n8['funded_b_p10_p50_p90'][1])}B in 2028.</p>
 <ul class="pts">
@@ -1673,6 +1674,42 @@ def sec_rent():
 </section>"""
 
 
+def memory_street_block():
+    """WP24: Micron and the Korean makers, the Street and the share price against our memory path."""
+    mu, kr, va = MS["micron"], MS["korea"], MS["valuation"]
+    cs, st = mu["cases"], mu["street_range"]
+    cons = next(e for e in mu["street"] if e["who"].startswith("Consensus, normalized"))
+    wb = next(e for e in mu["street"] if e["who"] == "Wedbush")
+    dr = MS["dram_2028_over_2027_by_case"]
+    e28 = lambda c: cs[c]["fiscal_years"]["FY2028"]["eps"]
+    below = lambda c: pc(1 - e28(c) / cons["fy2028"])
+    rows = [
+        ["Base: TrendForce’s direction (prices fall from 1Q28), our pace", hu(dr["base"], 2),
+         f"${hu(e28('base'))} (+{hu((cs['base']['eps_fy2028_over_fy2027'] - 1) * 100)}% on fiscal 2027)",
+         f"At the low end; the consensus is about ${hu(cons['fy2028'])}"],
+        ["Bear: TrendForce’s bear case (the turn in 4Q27)", hu(dr["bear"], 2), f"${hu(e28('bear'))}", f"{below('bear')} below the consensus"],
+        ["Half-price DRAM in 2028 (the size of the GF Securities and Bernstein calls)", hu(dr["half"], 2), f"${hu(e28('half'))}", f"{below('half')} below the consensus"],
+        ["Makers’ view: the shortage lasts through 2030 (SK hynix)", hu(dr["makers"], 2), f"${hu(e28('makers'))}",
+         f"Above; Wedbush’s ${hu(wb['fy2028'])} needs this case"],
+    ]
+    t = table([f"Case {lb('E')}", "DRAM price, 2028 average against 2027", "Micron EPS, fiscal 2028 (to August)",
+               f"Against the Street (${hu(st['fy2028'][0])}{NDASH}{hu(st['fy2028'][1])})"], rows, num=(1,), colw=["37%", "17%", "20%", "26%"])
+    ck, pe = mu["checks_against_reported"], va["pe_on_fy2028_consensus"]
+    ie, fall = va["implied_normalized_eps_from_fy2029"], va["implied_fall_from_fy2028_consensus"]
+    sf, rr = va["street_fy2030_vs_fy2028"], va["our_rule_memory_rent_2030_vs_2028_micron_mix"]
+    kb = kr["cases"]["base"]
+    return f"""
+<h3 id="memory-street">What the market prices for memory makers ({AS_OF})</h3>
+<p class="note pre">Conviction: low. Earnings estimates, prices and targets are as reported {lb('Fs')}; the EPS paths and the implied numbers are ours {lb('E')}. Source: <code>supply/dram/out/street_check.json</code>.</p>
+<p><b>Through fiscal 2028 the Street and our memory path agree. After 2028, Micron’s share price prices a fall in earnings of about three-quarters; the Street’s own estimates show about a third, and so does the median of our rent model.</b> We built Micron’s earnings by fiscal year from our memory path (price, bits and cost per bit for standard DRAM, HBM and NAND) and set them against the Street and the share price.</p>
+{keep(t)}
+<ul>
+<li><b>2027 fits.</b> Our base gives fiscal 2027 EPS of ${hu(cs['base']['eps_fy2027_with_actual_fq1'])} (the reported first quarter plus the model) against the Street’s ${hu(st['fy2027'][0])}{NDASH}{hu(st['fy2027'][1])} {lb('Fs')}. For the December quarter the model gives ${hu(ck['fq2_fy2027_revenue_model_b'], 1)}B, inside Micron’s guide of ${hu(ck['fq2_fy2027_guide_b'][0], 1)}{NDASH}{hu(ck['fq2_fy2027_guide_b'][2], 1)}B. For Samsung and SK hynix our base gives {hu(kb['2027']['combined_with_non_memory_krw_t'][1])} trillion won of 2027 operating profit, {pc(kb['2027_over_consensus'] - 1)} above the consensus of {hu(kr['consensus_2027_krw_t'], 1)} trillion won (15 December); the consensus fits our bear case {lb('E')}.</li>
+<li><b>The share price prices a deep fall after 2028.</b> At ${hu(va['prices'][0])}{NDASH}{hu(va['prices'][-1])}, Micron trades at {hu(pe[0], 2)}{NDASH}{hu(pe[-1], 2)}× the fiscal 2028 consensus. The price equals the value of the fiscal 2027{NDASH}2028 consensus plus 10× a normalized EPS of about ${hue(ie['central'])} from fiscal 2029 (range ${hu(ie['low'])}{NDASH}{hu(ie['high'])}): about {pc(-fall['central'])} below the fiscal 2028 peak (range {hu(-fall['high'] * 100)}{NDASH}{pc(-fall['low'])}) {lb('E')}. The Street’s fiscal 2030 estimates are {hu(-sf['gaap'] * 100)}{NDASH}{pc(-sf['normalized'])} below the peak {lb('Fs')}; our rent model puts 2030 memory rent, on Micron’s mix, {pc(-rr['p50'])} below 2028 at the median and {pc(-rr['p10'])} below at P10 {lb('E')}.</li>
+<li><b>What to do.</b> The price sits near our P10 for 2030, so the risk is skewed up if 2029{NDASH}2030 is not a 2019-style glut. But our 2029{NDASH}2030 memory number comes from a rule, not a balance, so we take no position from it. Next work: a memory balance for 2029{NDASH}2030, fab by fab. Watch DRAM contract prices in the first half of 2027, the makers’ capex guides in late January 2027 and the 2028 HBM price talks.</li>
+</ul>"""
+
+
 def sec_memory():
     S = D["sufficiency"]
     sd = S["standard_dram"]
@@ -1711,6 +1748,7 @@ def sec_memory():
 <li><b>Memory also taxes the build.</b> Memory is {pc(ms['2027'][1])} of the AI IT bill in 2027. If that cost takes budget from accelerators, the 2027 gap is {sg(mt['gap_2027'], 1)} GW against {sg(BASE[2027]['gap'][1], 1)} GW, and chips set the level in {pc(mt['p_chips_bind_2027'])} of base-case runs.</li>
 <li><b>Outside views differ on 2027</b>: Gartner {spc(ov['Gartner (Jun 2026)']['2027'])} {lb('F2')}, Goldman {spc(ov['Goldman']['2027'])} {lb('F2')}, SemiAnalysis “{ov['SemiAnalysis']['2027']}” {lb('F')}, against our {spc(sd['2027'][1])}. If SemiAnalysis is right, the DRAM rent lasts longer and the makers’ case in section 4 applies.</li>
 </ul>
+{memory_street_block()}
 </section>"""
 
 
@@ -1949,7 +1987,7 @@ def sec_solid():
 <li>TSMC N3 and N2 capacity rests on search-result text. It is the least well read of the links that can set 2027.</li>
 <li>Correlations (0.7 from year to year, 0.3 between chips and power) and the 30% weight on the government-pace case are set by judgment.</li>
 <li>The weights of the reconciled view are set by judgment too. With equal weight on each of the 20 worlds the 2028 figure is {pce(RB['equal_weights']['p_chips_bind']['2028'])}, against {pce(RB['reconciled']['p_chips_bind']['2028'])}. Most outside figures came from press reports and search summaries, not from the primary notes.</li>
-<li>No market-price feed. The credit check in section 1 uses prices reported in the press; for equity the work cannot say what is in the price.</li>
+<li>No market-price feed. The credit check (section 1) and the memory check (section 5) use prices and estimates reported in the press; for other equity the work cannot say what is in the price.</li>
 </ul>
 </div>
 </div>

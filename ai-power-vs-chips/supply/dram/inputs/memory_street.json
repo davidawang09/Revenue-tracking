@@ -1,0 +1,93 @@
+{
+  "_about": "WP24 (2026-12-18): what the Street prices for the memory makers, against our memory path (WS24 memory balance and the rent model). Hand-kept: edit the text, do not re-dump. Every figure here is as reported in search results (F2 = F, secondary); no page was opened, and no primary filing was read. Read by supply/dram/street_check.py.",
+  "as_of": "2026-12-18",
+  "fx_krw_per_usd": 1335,
+  "fx_note": "The rate that supply/rent/inputs/rent_inputs.json used to turn reported KRW into USD. Using the same rate to turn the model back into KRW keeps the comparison on the model's own basis.",
+  "micron": {
+    "fiscal_year": "Ends in late August or early September. FQ1 = September-November, FQ2 = December-February, FQ3 = March-May, FQ4 = June-August.",
+    "fq4_fy2026": {"months": "June-August 2026", "revenue_b": 54.23, "eps_non_gaap": 33.42, "label": "F2", "src": ["mu_fq4_release", "mu_fq4_call"]},
+    "fy2026": {"net_income_non_gaap_b": 86.76, "eps_non_gaap": 75.52, "label": "F2", "src": ["mu_fq4_release", "mfn_fq4"],
+      "note": "Diluted shares = 86.76 / 75.52 = 1.1488B."},
+    "fq1_fy2027": {"months": "September-November 2026", "revenue_b": 63.6, "gross_margin": 0.87, "eps_non_gaap": 39.93, "label": "F2", "src": ["repo_readme_fq1"],
+      "note": "Reported 17 December 2026; taken from the README log of that day (search results). Searches on 18 December did not find the release again."},
+    "fq2_fy2027_guide": {"months": "December 2026-February 2027", "revenue_b": 68.0, "range_b": 1.5, "gross_margin": 0.87, "label": "F2", "src": ["repo_readme_fq1"]},
+    "street_eps": [
+      {"id": "consensus_normalized", "who": "Consensus, normalized (TIKR compilation)", "fy2027": 175.08, "fy2028": 204.72, "fy2030": 131.4, "date": "before 17 December 2026", "label": "F2", "src": ["tikr_ceo_dec17", "tikr_dawson"],
+        "note": "Search snippets of the two TIKR pages; the snippet does not say which page carries which figure. Few analysts (four to six) publish fiscal 2029-2030 estimates."},
+      {"id": "consensus_gaap", "who": "Consensus, GAAP (TIKR compilation)", "fy2028": 188.0, "fy2030": 141.0, "gross_margin_fy2028": 0.84, "gross_margin_fy2030": 0.65, "date": "before 17 December 2026", "label": "F2", "src": ["tikr_dawson", "tikr_ceo_dec17"],
+        "note": "EPS peaks in fiscal 2028 and falls about 25% by fiscal 2030; gross margin from about 84% to about 65%."},
+      {"id": "bofa", "who": "Bank of America", "fy2027": 172.0, "fy2028": 198.0, "date": "after 30 September 2026", "label": "F2", "src": ["proactive_mu"],
+        "note": "Buy, target $1,550; fiscal 2027 and 2028 sales estimates raised 20% and 30%."},
+      {"id": "wedbush", "who": "Wedbush", "fy2028": 230.55, "fy2028_before": 148.55, "date": "1 October 2026", "label": "F2", "src": ["proactive_mu"],
+        "note": "Noted that the shares traded at under 5x its out-year estimate. Target later cut to $1,200 from $1,400."},
+      {"id": "rbc", "who": "RBC Capital Markets", "fy2027": 162.91, "fy2027_before": 145.78, "date": "after 30 September 2026", "label": "F2", "src": ["benzinga_mu_fq4"],
+        "note": "Target later cut to $1,000 from $1,500."}
+    ],
+    "share_price": {"close_2026_12_04": 727.0, "move_2026_12_07": -0.0673, "early_low_2026_12_07": 660.85, "range_after_downgrade": [650.0, 680.0], "label": "F2", "src": ["fool_mu_dec07", "ibtimes_mu_dec07", "tradersunion_mu"],
+      "note": "Bernstein's downgrade on 7 December: -6.73% at the close, about -9% early. The move after the 17 December results was not found."},
+    "targets": [
+      {"who": "Bernstein (Mark Li)", "rating": "Market Perform (from Outperform)", "target": 760, "before": 1300, "date": "2026-12-07", "why": "DRAM and NAND prices peak within 6-12 months, then normalize or fall into 2028; Micron's high share of standard DRAM", "src": ["edgex_bernstein", "cryptobriefing_bernstein"]},
+      {"who": "Goldman Sachs", "rating": "Buy (upgrade)", "target": 1100, "date": "2026-12-03", "src": ["cryptobriefing_gs_bern"]},
+      {"who": "Wedbush", "rating": "Outperform", "target": 1200, "before": 1400, "date": "late 2026", "src": ["cryptobriefing_wedbush"]},
+      {"who": "BNP Paribas Exane", "rating": "Neutral (downgrade)", "target": 775, "date": "November 2026", "src": ["cryptobriefing_gs_bern"]},
+      {"who": "RBC", "target": 1000, "before": 1500, "date": "late 2026", "src": ["tikr_rbc_cut"]},
+      {"who": "Bank of America", "rating": "Buy", "target": 1550, "date": "after 30 September 2026", "src": ["proactive_mu"]}
+    ]
+  },
+  "korea": {
+    "combined_op_2027_krw_t": {"value": 1072.9, "month_before": 1067.0, "date": "2026-12-15", "what": "Consensus operating profit for 2027, Samsung Electronics (all businesses) plus SK hynix", "label": "F2", "src": ["mt_dec15"]},
+    "sk_hynix_op_2027_krw_t_brokers": {"low": 358.0, "high": 481.0, "note": "KB 358 (older), Macquarie 447, Hana 465, LS 465.8, Meritz 481 (November 2026). FnGuide's average was reported as above 300.", "label": "F2", "src": ["mt_dec15", "bloomingbit_hynix"]},
+    "run_rate_3q26_krw_t": {"sk_hynix_op_quarter": 83.33, "samsung_ds_op_quarter": 106.5, "label": "F2", "src": ["repo_rent_inputs"],
+      "note": "As used in supply/rent/inputs/rent_inputs.json (SK hynix release; Samsung release)."},
+    "samsung_non_memory_op_krw_t_year": {"value": 15.0, "range": [5.0, 25.0], "label": "E",
+      "basis": "Mobile, TV and appliances, display and Harman less the foundry and System LSI loss, at about the 2024-2025 run rate. The consensus above is for all of Samsung Electronics; the model covers memory only."}
+  },
+  "price_views": [
+    {"id": "trendforce_base", "who": "TrendForce, base case", "date": "2026-11-27", "dram": "Contract prices level off in 2H27 and fall in every category from 1Q28", "dram_2028_over_2027": null, "our_case": "base", "label": "F2", "src": ["hwbusters_tf", "fwmba_tf"]},
+    {"id": "trendforce_bear", "who": "TrendForce, bear case", "date": "2026-11-27", "dram": "The turn moves to 4Q27 if server shipments stall", "dram_2028_over_2027": null, "our_case": "bear", "label": "F2", "src": ["hwbusters_tf", "fwmba_tf"]},
+    {"id": "bernstein", "who": "Bernstein (Mark Li)", "date": "2026-12-07", "dram": "SK hynix DRAM ASP +43.2% to $2.23 per Gb in 2027, then -52.9% to $1.05 in 2028; NAND $0.32 to $0.10 per GB (-68.8%) in 2028", "dram_2028_over_2027": 0.471, "nand_2028_over_2027": 0.3125, "our_case": "half", "label": "F2", "src": ["notebookcheck_bern", "pcgamer_bern"]},
+    {"id": "gf_securities", "who": "GF Securities (Jeff Pu)", "date": "2026-11-30", "dram": "Conventional DRAM $16 per GB in 2027 to $8 in 2028 (base); scenarios $4-$12", "dram_2028_over_2027": 0.5, "dram_2028_over_2027_range": [0.25, 0.75], "our_case": "half", "label": "F2", "src": ["windowslatest_gf", "xenospectrum_gf"]},
+    {"id": "omdia", "who": "Omdia", "date": "late 2026", "dram": "Commodity DRAM prices start to fall in 2028 as supply overtakes demand", "dram_2028_over_2027": null, "our_case": "base", "label": "F2", "src": ["digitaltoday_omdia"]},
+    {"id": "makers", "who": "SK hynix and Micron", "date": "October-December 2026", "dram": "Shortage through 2030 (SK hynix); tighter through fiscal 2028 (Micron)", "dram_2028_over_2027": null, "our_case": "makers", "label": "F2", "src": ["repo_rent_inputs"]}
+  ],
+  "valuation": {
+    "_note": "What the share price implies (E). Value = remaining FY2027 consensus EPS (less FQ1, already earned) + FY2028 consensus EPS, each times a cash conversion (capex above depreciation takes the rest), discounted, + a multiple on normalized EPS from fiscal 2029, discounted from the end of fiscal 2028. Net cash on the balance sheet is left out, which makes the implied fall smaller than it is.",
+    "valuation_date": "2026-12-18",
+    "years_to_fy2027_rest_mid": 0.37,
+    "years_to_fy2028_mid": 1.2,
+    "years_to_fy2028_end": 1.7,
+    "discount_rate": [0.09, 0.1, 0.12],
+    "terminal_pe": [8.0, 10.0, 12.0],
+    "cash_conversion": [0.75, 0.875, 1.0],
+    "cash_conversion_basis": "Fiscal 2027 capex above $50B (F2, broker estimates) against about $200B of net income; depreciation unknown here (E).",
+    "eps_basis": "consensus_normalized"
+  },
+  "sources": {
+    "mu_fq4_release": "https://seekingalpha.com/pr/20670174",
+    "mfn_fq4": "https://mfn.se/all/a/micron-technology/micron-technology-inc-reports-record-fiscal-fourth-quarter-and-full-year-2026-results-f7e81d66",
+    "mu_fq4_call": "https://www.webull.com/news/15672802111996928",
+    "repo_readme_fq1": "repo:ai-power-vs-chips/README.md (section 'Micron, fiscal Q1 2027', 2026-12-17)",
+    "repo_rent_inputs": "repo:ai-power-vs-chips/supply/rent/inputs/rent_inputs.json",
+    "tikr_ceo_dec17": "https://www.tikr.com/blog/microns-ceo-micron-is-in-the-strongest-position-its-ever-been-in-its-december-17-report-has-to-prove-it",
+    "tikr_dawson": "https://www.tikr.com/blog/cameron-dawson-says-microns-margins-fall-a-lot-in-a-downturn-analysts-already-pencil-in-a-22-point-drop",
+    "tikr_rbc_cut": "https://www.tikr.com/blog/rbc-just-cut-its-micron-target-from-1500-to-1000-it-still-sees-35-upside",
+    "proactive_mu": "https://www.proactiveinvestors.com/companies/news/1099469",
+    "benzinga_mu_fq4": "https://www.benzinga.com/node/62112141",
+    "fool_mu_dec07": "https://fool.com/investing/2026/12/07/why-micron-stock-just-dropped",
+    "ibtimes_mu_dec07": "https://www.ibtimes.com/micron-shares-fall-bernstein-ai-memory-boom-3810612",
+    "tradersunion_mu": "https://tradersunion.com/news/stocks/show/4592387-micron-dram-pricing-peak-risk/",
+    "edgex_bernstein": "https://pro.edgex.exchange/en-US/news/article/bernstein-downgrades-micron-price-target-760",
+    "cryptobriefing_bernstein": "https://cryptobriefing.com/bernstein-downgrades-micron-2028-memory-pricing/",
+    "cryptobriefing_gs_bern": "https://cryptobriefing.com/micron-bernstein-downgrade-goldman-upgrade/",
+    "cryptobriefing_wedbush": "https://cryptobriefing.com/wedbush-cuts-micron-price-target-1200",
+    "mt_dec15": "https://www.mt.co.kr/en/industry/2026/12/15/2026121514123364980",
+    "bloomingbit_hynix": "https://en.bloomingbit.io/feed/news/126330",
+    "hwbusters_tf": "https://hwbusters.com/news/trendforce-sees-dram-contract-prices-peaking-in-2027-and-falling-from-early-2028-or-sooner-if-servers-stall/",
+    "fwmba_tf": "https://fourweekmba.com/ai-trendforce-dram-prices-could-fall-in-2028-or-by-late-2027/",
+    "notebookcheck_bern": "https://www.notebookcheck.net/DRAM-crisis-Analysts-expect-drastic-price-drop-in-2028.1337992.0.html",
+    "pcgamer_bern": "https://pcgamer.com/hardware/memory/analysts-think-sk-hynixs-dram-and-nand-prices-will-finally-drop-by-the-end-of-2028-but-not-before-a-huge-rise-over-the-next-year/",
+    "windowslatest_gf": "https://www.windowslatest.com/2026/11/30/ram-prices-could-be-cut-in-half-in-2028-and-even-hit-pre-ai-pricing-analysts-say/",
+    "xenospectrum_gf": "https://xenospectrum.com/en/dram-price-gf-2027-2028-halve/",
+    "digitaltoday_omdia": "https://www.digitaltoday.co.kr/en/view/140181/samsung-electronics-sk-hynix-warn-of-dram-shortage-research-firms-see-prices-falling-from-2028"
+  }
+}
