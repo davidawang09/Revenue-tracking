@@ -7,6 +7,38 @@
   "y2030": {"name": "Cut in 2030 only", "years": [2030]},
   "both": {"name": "The same cut in 2029 and in 2030", "years": [2029, 2030]}
  },
+ "named_risks": {
+  "_note": "WP47 (2026-12-18). Each named risk to the 2029-2030 call as a GW move against it, per year 2028-2030: power that does not switch on (the P50 of total_on below the base) plus chips above the base (the P50 of chip_us above the base). The move comes from a stored case of the gap model (gap:, model/results/gap_results_v4.json), a run of the Valley Link check (vl:, supply/grid/out/valley_link_check.json) or a hold case of the room check (room:, supply/grid/out/room_2029_2030.json). It runs as a cut on the grid line of the gap model's draws in the 20 worlds of the reconciliation (a negative move adds grid power); for gap cases the cut's base-draw chance is checked against the case's own. The reconciliation's own worlds (the government pace, the 25 and 17 GW paces, money x1.1-x1.3) are left out, because the reconciled view already weights them. Labels: [E] a case read from evidence; [S] a scenario.",
+  "risks": [
+   {"id": "onsite_outside", "src": "gap:onsite_outside_views", "side": "power", "label": "E", "name": "On-site power at the outside trackers' pace, about 6 GW a year (WS20)"},
+   {"id": "onsite_low_fill", "src": "gap:onsite_ws20_low_fill", "side": "power", "label": "S", "name": "Buyers fill 30% of the open on-site slots (WS20)"},
+   {"id": "pjm_1in10", "src": "gap:grid_pjm_1in10", "side": "power", "label": "E", "name": "PJM hookups at CRA's hard 1-in-10 limit (WS19)"},
+   {"id": "bridge_fast", "src": "gap:bridge_fast", "side": "power", "label": "S", "name": "The grid reaches bridge sites fast, so more on-site units are counted twice (WS16)"},
+   {"id": "hybrid_flat", "src": "gap:hybrid_us_flat", "side": "power", "label": "S", "name": "Hybrid sites counted twice across the US, extreme bound (WP26)"},
+   {"id": "valley_link_full", "src": "vl:full", "side": "power", "label": "S", "name": "All Dominion-zone growth waits for Valley Link (WP45)"},
+   {"id": "valley_link_filings", "src": "vl:filings", "side": "power", "label": "S", "name": "The Dominion-zone filings' own growth waits for Valley Link (WP45)"},
+   {"id": "pjm_hold_2029", "src": "room:all_2029", "side": "power", "label": "S", "name": "States hold all PJM data-center growth for July 2029 (WP46)"},
+   {"id": "pjm_hold_3y", "src": "room:all_2029_2031", "side": "power", "label": "S", "name": "States hold all PJM data-center growth for July 2029-2031 (WP46)"},
+   {"id": "lab_beat", "src": "gap:ws21_lab_beat", "side": "chips", "label": "S", "name": "Lab revenue at or above plan (WS21)"},
+   {"id": "money_top", "src": "gap:ws21_top_of_ranges", "side": "chips", "label": "S", "name": "Every money growth input at P90 (WS21)"},
+   {"id": "us_share_ledger", "src": "gap:ws22_ledger_lens", "side": "chips", "label": "E", "name": "US share from the ledger of named sites abroad (WS22)"},
+   {"id": "us_share_policy", "src": "gap:ws22_policy_tight", "side": "chips", "label": "S", "name": "Tight export rules keep more chips in the US (WS22)"},
+   {"id": "unit_epoch", "src": "gap:epoch_site", "side": "unit", "label": "E", "name": "Epoch AI's facility basis, 2.23x chip TDP (WS15)"}
+  ],
+  "combos": [
+   {"id": "pjm_hold_and_vl", "parts": ["pjm_hold_2029", "valley_link_full"], "label": "S", "name": "The PJM July-2029 hold and the Valley Link hold together"},
+   {"id": "low_fill_and_lab_beat", "parts": ["onsite_low_fill", "lab_beat"], "label": "S", "name": "Low on-site fill and labs at plan together"}
+  ],
+  "_offsets_note": "The other way: named cases that firm the call (fewer chips or more power than the base). Same method; the move is negative, so the run adds grid power. Each comes from a stored case of the gap model.",
+  "offsets": [
+   {"id": "lab_bust", "src": "gap:ws21_lab_miss_credit_tight", "side": "chips", "label": "S", "name": "Lab revenue misses and credit tightens, both at P10 (WS21)"},
+   {"id": "capex_plateau", "src": "gap:ws21_capex_plateau", "side": "chips", "label": "S", "name": "Every buyer's capex flat in 2029 and 2030 (WS21)"},
+   {"id": "street_capex", "src": "gap:ws21_consensus_path", "side": "chips", "label": "E", "name": "The Street's capex path for the four big cloud buyers and Oracle (WS21)"},
+   {"id": "ex_us_top", "src": "gap:ws22_ex_us_surge", "side": "chips", "label": "S", "name": "Campuses abroad at the top of their range (WS22)"},
+   {"id": "pjm_load_forecast", "src": "gap:grid_pjm_lf", "side": "power", "label": "S", "name": "PJM hookups at PJM's own 2026 load forecast (WS19)"},
+   {"id": "onsite_ceiling", "src": "gap:onsite_ws20_supply_ceiling", "side": "power", "label": "S", "name": "US data centers take every open on-site slot (WS20)"}
+  ]
+ },
  "auction": {
   "_note": "PJM's 2029/30 Base Residual Auction. The shortfall S is the cleared UCAP below the reliability requirement. Forecast pool requirement FPR = reliability requirement / forecast peak (both from the 2029/30 planning parameters), so S / FPR is the forecast peak that would have to wait for the requirement to hold. FERC left the curtailment order to the states and rejected PJM's curtail-first service (WP35), and WS19's base connects PJM data centers through a shortfall on curtailable terms, so the auction number alone does not cut the base: only a state or PJM hold does. A hold falls on PJM's July data-center increments (our P50); by the WS19 rule (energized calendar year Y = (inc_Y + inc_Y+1) / 2 / u_peak), a hold of the July-2029 increment cuts half from calendar 2028 and half from 2029. Held load stays out through 2030.",
   "shortfalls_gw_ucap": [

@@ -1,0 +1,1765 @@
+{
+ "about": "WP47: named 2029-2030 risks as GW moves against the call (power short plus chips above the base), run as cuts on the gap model's draws in the 20 worlds of the reconciliation; base, inside-view and reconciled chances that chips bind.",
+ "as_of": "2026-12-18",
+ "basis": "facility GW at design peak, non-China, P50 moves; v4.11 draws",
+ "stored": {
+  "2028": {
+   "base_p": 0.924,
+   "inside_view": 0.898,
+   "reconciled": 0.56887
+  },
+  "2029": {
+   "base_p": 0.9,
+   "inside_view": 0.882,
+   "reconciled": 0.5840425
+  },
+  "2030": {
+   "base_p": 0.832,
+   "inside_view": 0.808,
+   "reconciled": 0.550375
+  }
+ },
+ "base": {
+  "2028": {
+   "move_gw": 0.0,
+   "total_on": [
+    29.6,
+    39.8,
+    52.4
+   ],
+   "base_p": 0.924,
+   "inside_view": 0.8982,
+   "reconciled": 0.5688
+  },
+  "2029": {
+   "move_gw": 0.0,
+   "total_on": [
+    33.3,
+    43.4,
+    55.7
+   ],
+   "base_p": 0.9,
+   "inside_view": 0.8823,
+   "reconciled": 0.5841
+  },
+  "2030": {
+   "move_gw": 0.0,
+   "total_on": [
+    33.8,
+    45.4,
+    59.8
+   ],
+   "base_p": 0.832,
+   "inside_view": 0.8083,
+   "reconciled": 0.5503
+  }
+ },
+ "room_reconciled_gw": {
+  "2029": 4.0,
+  "2030": 2.2
+ },
+ "room_base_gw": {
+  "2029": 13.3,
+  "2030": 10.7
+ },
+ "rows": [
+  {
+   "id": "money_top",
+   "name": "Every money growth input at P90 (WS21)",
+   "label": "S",
+   "side": "chips",
+   "src": "gap:ws21_top_of_ranges",
+   "own_case": {
+    "2028": {
+     "base_p": 0.924,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.75,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 6.1
+    },
+    "2030": {
+     "base_p": 0.483,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 13.8
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.91,
+    "inside_view": 0.8818,
+    "reconciled": 0.5483
+   },
+   "2029": {
+    "move_gw": 6.1,
+    "total_on": [
+     28.8,
+     37.3,
+     47.5
+    ],
+    "base_p": 0.712,
+    "inside_view": 0.6874,
+    "reconciled": 0.3983
+   },
+   "2030": {
+    "move_gw": 13.8,
+    "total_on": [
+     23.8,
+     31.6,
+     41.0
+    ],
+    "base_p": 0.414,
+    "inside_view": 0.3915,
+    "reconciled": 0.2316
+   },
+   "check_base_p_gap_pts": {
+    "2028": -1.4,
+    "2029": -3.8,
+    "2030": -6.9
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -1.4,
+     "inside_view": -1.6,
+     "reconciled": -2.0
+    },
+    "2029": {
+     "base_p": -18.8,
+     "inside_view": -19.5,
+     "reconciled": -18.6
+    },
+    "2030": {
+     "base_p": -41.8,
+     "inside_view": -41.7,
+     "reconciled": -31.9
+    }
+   },
+   "flips_reconciled": [
+    "2029",
+    "2030"
+   ],
+   "flips_base": [
+    "2030"
+   ],
+   "max_move_2029_2030_gw": 13.8
+  },
+  {
+   "id": "onsite_outside",
+   "name": "On-site power at the outside trackers' pace, about 6 GW a year (WS20)",
+   "label": "E",
+   "side": "power",
+   "src": "gap:onsite_outside_views",
+   "own_case": {
+    "2028": {
+     "base_p": 0.89,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.494,
+     "power_short_gw": 11.9,
+     "chips_above_gw": 0.0
+    },
+    "2030": {
+     "base_p": 0.549,
+     "power_short_gw": 11.8,
+     "chips_above_gw": 0.0
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.893,
+    "inside_view": 0.8627,
+    "reconciled": 0.5262
+   },
+   "2029": {
+    "move_gw": 11.9,
+    "total_on": [
+     24.4,
+     31.4,
+     39.8
+    ],
+    "base_p": 0.492,
+    "inside_view": 0.4698,
+    "reconciled": 0.2582
+   },
+   "2030": {
+    "move_gw": 11.8,
+    "total_on": [
+     25.3,
+     33.6,
+     43.7
+    ],
+    "base_p": 0.559,
+    "inside_view": 0.532,
+    "reconciled": 0.3196
+   },
+   "check_base_p_gap_pts": {
+    "2028": 0.3,
+    "2029": -0.2,
+    "2030": 1.0
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -3.1,
+     "inside_view": -3.5,
+     "reconciled": -4.3
+    },
+    "2029": {
+     "base_p": -40.8,
+     "inside_view": -41.3,
+     "reconciled": -32.6
+    },
+    "2030": {
+     "base_p": -27.3,
+     "inside_view": -27.6,
+     "reconciled": -23.1
+    }
+   },
+   "flips_reconciled": [
+    "2029",
+    "2030"
+   ],
+   "flips_base": [
+    "2029"
+   ],
+   "max_move_2029_2030_gw": 11.9
+  },
+  {
+   "id": "pjm_hold_3y",
+   "name": "States hold all PJM data-center growth for July 2029-2031 (WP46)",
+   "label": "S",
+   "side": "power",
+   "src": "room:all_2029_2031",
+   "own_case": null,
+   "2028": {
+    "move_gw": 3.67,
+    "total_on": [
+     26.7,
+     36.1,
+     47.6
+    ],
+    "base_p": 0.82,
+    "inside_view": 0.7846,
+    "reconciled": 0.4521
+   },
+   "2029": {
+    "move_gw": 7.67,
+    "total_on": [
+     27.6,
+     35.7,
+     45.4
+    ],
+    "base_p": 0.706,
+    "inside_view": 0.6811,
+    "reconciled": 0.3929
+   },
+   "2030": {
+    "move_gw": 8.67,
+    "total_on": [
+     27.6,
+     36.7,
+     47.9
+    ],
+    "base_p": 0.642,
+    "inside_view": 0.6141,
+    "reconciled": 0.3784
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -10.4,
+     "inside_view": -11.4,
+     "reconciled": -11.7
+    },
+    "2029": {
+     "base_p": -19.4,
+     "inside_view": -20.1,
+     "reconciled": -19.1
+    },
+    "2030": {
+     "base_p": -19.0,
+     "inside_view": -19.4,
+     "reconciled": -17.2
+    }
+   },
+   "flips_reconciled": [
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 8.7
+  },
+  {
+   "id": "low_fill_and_lab_beat",
+   "name": "Low on-site fill and labs at plan together",
+   "label": "S",
+   "side": "combination",
+   "src": "onsite_low_fill+lab_beat",
+   "own_case": null,
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.916,
+    "inside_view": 0.8887,
+    "reconciled": 0.5571
+   },
+   "2029": {
+    "move_gw": 3.6,
+    "total_on": [
+     30.7,
+     39.8,
+     50.9
+    ],
+    "base_p": 0.811,
+    "inside_view": 0.7882,
+    "reconciled": 0.4819
+   },
+   "2030": {
+    "move_gw": 7.9,
+    "total_on": [
+     28.2,
+     37.5,
+     49.0
+    ],
+    "base_p": 0.637,
+    "inside_view": 0.6091,
+    "reconciled": 0.3744
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -0.8,
+     "inside_view": -0.9,
+     "reconciled": -1.2
+    },
+    "2029": {
+     "base_p": -8.9,
+     "inside_view": -9.4,
+     "reconciled": -10.2
+    },
+    "2030": {
+     "base_p": -19.5,
+     "inside_view": -19.9,
+     "reconciled": -17.6
+    }
+   },
+   "flips_reconciled": [
+    "2029",
+    "2030"
+   ],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 7.9
+  },
+  {
+   "id": "unit_epoch",
+   "name": "Epoch AI's facility basis, 2.23x chip TDP (WS15)",
+   "label": "E",
+   "side": "unit",
+   "src": "gap:epoch_site",
+   "own_case": {
+    "2028": {
+     "base_p": 0.773,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 5.5
+    },
+    "2029": {
+     "base_p": 0.75,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 5.8
+    },
+    "2030": {
+     "base_p": 0.684,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 6.1
+    }
+   },
+   "2028": {
+    "move_gw": 5.5,
+    "total_on": [
+     25.3,
+     34.3,
+     45.3
+    ],
+    "base_p": 0.77,
+    "inside_view": 0.7325,
+    "reconciled": 0.4106
+   },
+   "2029": {
+    "move_gw": 5.8,
+    "total_on": [
+     29.0,
+     37.6,
+     47.9
+    ],
+    "base_p": 0.785,
+    "inside_view": 0.7607,
+    "reconciled": 0.4564
+   },
+   "2030": {
+    "move_gw": 6.1,
+    "total_on": [
+     29.5,
+     39.3,
+     51.4
+    ],
+    "base_p": 0.714,
+    "inside_view": 0.6864,
+    "reconciled": 0.4356
+   },
+   "check_base_p_gap_pts": {
+    "2028": -0.3,
+    "2029": 3.5,
+    "2030": 3.0
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -15.4,
+     "inside_view": -16.6,
+     "reconciled": -15.8
+    },
+    "2029": {
+     "base_p": -11.5,
+     "inside_view": -12.2,
+     "reconciled": -12.8
+    },
+    "2030": {
+     "base_p": -11.8,
+     "inside_view": -12.2,
+     "reconciled": -11.5
+    }
+   },
+   "flips_reconciled": [
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 6.1
+  },
+  {
+   "id": "lab_beat",
+   "name": "Lab revenue at or above plan (WS21)",
+   "label": "S",
+   "side": "chips",
+   "src": "gap:ws21_lab_beat",
+   "own_case": {
+    "2028": {
+     "base_p": 0.924,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.852,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 2.5
+    },
+    "2030": {
+     "base_p": 0.711,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 5.5
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.918,
+    "inside_view": 0.8913,
+    "reconciled": 0.5606
+   },
+   "2029": {
+    "move_gw": 2.5,
+    "total_on": [
+     31.5,
+     40.9,
+     52.3
+    ],
+    "base_p": 0.844,
+    "inside_view": 0.8224,
+    "reconciled": 0.5152
+   },
+   "2030": {
+    "move_gw": 5.5,
+    "total_on": [
+     29.9,
+     39.9,
+     52.2
+    ],
+    "base_p": 0.709,
+    "inside_view": 0.6811,
+    "reconciled": 0.4312
+   },
+   "check_base_p_gap_pts": {
+    "2028": -0.6,
+    "2029": -0.8,
+    "2030": -0.2
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -0.6,
+     "inside_view": -0.7,
+     "reconciled": -0.8
+    },
+    "2029": {
+     "base_p": -5.6,
+     "inside_view": -6.0,
+     "reconciled": -6.9
+    },
+    "2030": {
+     "base_p": -12.3,
+     "inside_view": -12.7,
+     "reconciled": -11.9
+    }
+   },
+   "flips_reconciled": [
+    "2030"
+   ],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 5.5
+  },
+  {
+   "id": "pjm_hold_and_vl",
+   "name": "The PJM July-2029 hold and the Valley Link hold together",
+   "label": "S",
+   "side": "combination",
+   "src": "pjm_hold_2029+valley_link_full",
+   "own_case": null,
+   "2028": {
+    "move_gw": 3.67,
+    "total_on": [
+     26.7,
+     36.1,
+     47.6
+    ],
+    "base_p": 0.835,
+    "inside_view": 0.8002,
+    "reconciled": 0.4649
+   },
+   "2029": {
+    "move_gw": 4.44,
+    "total_on": [
+     30.0,
+     38.9,
+     49.7
+    ],
+    "base_p": 0.827,
+    "inside_view": 0.8042,
+    "reconciled": 0.4961
+   },
+   "2030": {
+    "move_gw": 1.99,
+    "total_on": [
+     32.4,
+     43.4,
+     57.1
+    ],
+    "base_p": 0.814,
+    "inside_view": 0.7891,
+    "reconciled": 0.5301
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -8.9,
+     "inside_view": -9.8,
+     "reconciled": -10.4
+    },
+    "2029": {
+     "base_p": -7.3,
+     "inside_view": -7.8,
+     "reconciled": -8.8
+    },
+    "2030": {
+     "base_p": -1.8,
+     "inside_view": -1.9,
+     "reconciled": -2.0
+    }
+   },
+   "flips_reconciled": [
+    "2028",
+    "2029"
+   ],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 4.4
+  },
+  {
+   "id": "pjm_1in10",
+   "name": "PJM hookups at CRA's hard 1-in-10 limit (WS19)",
+   "label": "E",
+   "side": "power",
+   "src": "gap:grid_pjm_1in10",
+   "own_case": {
+    "2028": {
+     "base_p": 0.915,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.833,
+     "power_short_gw": 3.8,
+     "chips_above_gw": 0.0
+    },
+    "2030": {
+     "base_p": 0.854,
+     "power_short_gw": -0.2,
+     "chips_above_gw": 0.0
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.915,
+    "inside_view": 0.888,
+    "reconciled": 0.5563
+   },
+   "2029": {
+    "move_gw": 3.8,
+    "total_on": [
+     30.5,
+     39.6,
+     50.6
+    ],
+    "base_p": 0.834,
+    "inside_view": 0.8121,
+    "reconciled": 0.5049
+   },
+   "2030": {
+    "move_gw": -0.2,
+    "total_on": [
+     33.9,
+     45.6,
+     60.1
+    ],
+    "base_p": 0.853,
+    "inside_view": 0.8305,
+    "reconciled": 0.5756
+   },
+   "check_base_p_gap_pts": {
+    "2028": 0.0,
+    "2029": 0.1,
+    "2030": -0.1
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -0.9,
+     "inside_view": -1.0,
+     "reconciled": -1.2
+    },
+    "2029": {
+     "base_p": -6.6,
+     "inside_view": -7.0,
+     "reconciled": -7.9
+    },
+    "2030": {
+     "base_p": 2.1,
+     "inside_view": 2.2,
+     "reconciled": 2.5
+    }
+   },
+   "flips_reconciled": [],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 3.8
+  },
+  {
+   "id": "pjm_hold_2029",
+   "name": "States hold all PJM data-center growth for July 2029 (WP46)",
+   "label": "S",
+   "side": "power",
+   "src": "room:all_2029",
+   "own_case": null,
+   "2028": {
+    "move_gw": 3.67,
+    "total_on": [
+     26.7,
+     36.1,
+     47.6
+    ],
+    "base_p": 0.837,
+    "inside_view": 0.8028,
+    "reconciled": 0.4677
+   },
+   "2029": {
+    "move_gw": 3.67,
+    "total_on": [
+     30.6,
+     39.7,
+     50.8
+    ],
+    "base_p": 0.848,
+    "inside_view": 0.8267,
+    "reconciled": 0.5196
+   },
+   "2030": {
+    "move_gw": 0.0,
+    "total_on": [
+     33.8,
+     45.4,
+     59.8
+    ],
+    "base_p": 0.849,
+    "inside_view": 0.8262,
+    "reconciled": 0.5704
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -8.7,
+     "inside_view": -9.5,
+     "reconciled": -10.1
+    },
+    "2029": {
+     "base_p": -5.2,
+     "inside_view": -5.6,
+     "reconciled": -6.5
+    },
+    "2030": {
+     "base_p": 1.7,
+     "inside_view": 1.8,
+     "reconciled": 2.0
+    }
+   },
+   "flips_reconciled": [
+    "2028"
+   ],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 3.7
+  },
+  {
+   "id": "us_share_policy",
+   "name": "Tight export rules keep more chips in the US (WS22)",
+   "label": "S",
+   "side": "chips",
+   "src": "gap:ws22_policy_tight",
+   "own_case": {
+    "2028": {
+     "base_p": 0.924,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.866,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 1.6
+    },
+    "2030": {
+     "base_p": 0.753,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 3.4
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.92,
+    "inside_view": 0.8936,
+    "reconciled": 0.5637
+   },
+   "2029": {
+    "move_gw": 1.6,
+    "total_on": [
+     32.1,
+     41.8,
+     53.6
+    ],
+    "base_p": 0.867,
+    "inside_view": 0.8469,
+    "reconciled": 0.5415
+   },
+   "2030": {
+    "move_gw": 3.4,
+    "total_on": [
+     31.4,
+     42.0,
+     55.1
+    ],
+    "base_p": 0.764,
+    "inside_view": 0.737,
+    "reconciled": 0.4796
+   },
+   "check_base_p_gap_pts": {
+    "2028": -0.4,
+    "2029": 0.1,
+    "2030": 1.1
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -0.4,
+     "inside_view": -0.5,
+     "reconciled": -0.5
+    },
+    "2029": {
+     "base_p": -3.3,
+     "inside_view": -3.5,
+     "reconciled": -4.3
+    },
+    "2030": {
+     "base_p": -6.8,
+     "inside_view": -7.1,
+     "reconciled": -7.1
+    }
+   },
+   "flips_reconciled": [
+    "2030"
+   ],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 3.4
+  },
+  {
+   "id": "bridge_fast",
+   "name": "The grid reaches bridge sites fast, so more on-site units are counted twice (WS16)",
+   "label": "S",
+   "side": "power",
+   "src": "gap:bridge_fast",
+   "own_case": {
+    "2028": {
+     "base_p": 0.913,
+     "power_short_gw": 0.5,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.87,
+     "power_short_gw": 1.5,
+     "chips_above_gw": 0.0
+    },
+    "2030": {
+     "base_p": 0.766,
+     "power_short_gw": 3.0,
+     "chips_above_gw": 0.0
+    }
+   },
+   "2028": {
+    "move_gw": 0.5,
+    "total_on": [
+     29.2,
+     39.3,
+     51.8
+    ],
+    "base_p": 0.913,
+    "inside_view": 0.8854,
+    "reconciled": 0.5528
+   },
+   "2029": {
+    "move_gw": 1.5,
+    "total_on": [
+     32.2,
+     41.9,
+     53.7
+    ],
+    "base_p": 0.871,
+    "inside_view": 0.8512,
+    "reconciled": 0.5465
+   },
+   "2030": {
+    "move_gw": 3.0,
+    "total_on": [
+     31.7,
+     42.4,
+     55.7
+    ],
+    "base_p": 0.773,
+    "inside_view": 0.7463,
+    "reconciled": 0.4887
+   },
+   "check_base_p_gap_pts": {
+    "2028": 0.0,
+    "2029": 0.1,
+    "2030": 0.7
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -1.1,
+     "inside_view": -1.3,
+     "reconciled": -1.6
+    },
+    "2029": {
+     "base_p": -2.9,
+     "inside_view": -3.1,
+     "reconciled": -3.8
+    },
+    "2030": {
+     "base_p": -5.9,
+     "inside_view": -6.2,
+     "reconciled": -6.2
+    }
+   },
+   "flips_reconciled": [
+    "2030"
+   ],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 3.0
+  },
+  {
+   "id": "us_share_ledger",
+   "name": "US share from the ledger of named sites abroad (WS22)",
+   "label": "E",
+   "side": "chips",
+   "src": "gap:ws22_ledger_lens",
+   "own_case": {
+    "2028": {
+     "base_p": 0.924,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.831,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 2.9
+    },
+    "2030": {
+     "base_p": 0.769,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 2.7
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.917,
+    "inside_view": 0.8903,
+    "reconciled": 0.5593
+   },
+   "2029": {
+    "move_gw": 2.9,
+    "total_on": [
+     31.2,
+     40.5,
+     51.8
+    ],
+    "base_p": 0.844,
+    "inside_view": 0.8227,
+    "reconciled": 0.5156
+   },
+   "2030": {
+    "move_gw": 2.7,
+    "total_on": [
+     31.9,
+     42.7,
+     56.1
+    ],
+    "base_p": 0.789,
+    "inside_view": 0.7626,
+    "reconciled": 0.504
+   },
+   "check_base_p_gap_pts": {
+    "2028": -0.7,
+    "2029": 1.3,
+    "2030": 2.0
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -0.7,
+     "inside_view": -0.8,
+     "reconciled": -0.9
+    },
+    "2029": {
+     "base_p": -5.6,
+     "inside_view": -6.0,
+     "reconciled": -6.9
+    },
+    "2030": {
+     "base_p": -4.3,
+     "inside_view": -4.6,
+     "reconciled": -4.6
+    }
+   },
+   "flips_reconciled": [],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 2.9
+  },
+  {
+   "id": "valley_link_filings",
+   "name": "The Dominion-zone filings' own growth waits for Valley Link (WP45)",
+   "label": "S",
+   "side": "power",
+   "src": "vl:filings",
+   "own_case": null,
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.921,
+    "inside_view": 0.8946,
+    "reconciled": 0.5643
+   },
+   "2029": {
+    "move_gw": 1.46,
+    "total_on": [
+     32.2,
+     41.9,
+     53.8
+    ],
+    "base_p": 0.871,
+    "inside_view": 0.8512,
+    "reconciled": 0.5462
+   },
+   "2030": {
+    "move_gw": 2.84,
+    "total_on": [
+     31.8,
+     42.6,
+     55.9
+    ],
+    "base_p": 0.777,
+    "inside_view": 0.7503,
+    "reconciled": 0.4923
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -0.3,
+     "inside_view": -0.4,
+     "reconciled": -0.4
+    },
+    "2029": {
+     "base_p": -2.9,
+     "inside_view": -3.1,
+     "reconciled": -3.8
+    },
+    "2030": {
+     "base_p": -5.5,
+     "inside_view": -5.8,
+     "reconciled": -5.8
+    }
+   },
+   "flips_reconciled": [
+    "2030"
+   ],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 2.8
+  },
+  {
+   "id": "onsite_low_fill",
+   "name": "Buyers fill 30% of the open on-site slots (WS20)",
+   "label": "S",
+   "side": "power",
+   "src": "gap:onsite_ws20_low_fill",
+   "own_case": {
+    "2028": {
+     "base_p": 0.921,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.876,
+     "power_short_gw": 1.1,
+     "chips_above_gw": 0.0
+    },
+    "2030": {
+     "base_p": 0.781,
+     "power_short_gw": 2.4,
+     "chips_above_gw": 0.0
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.921,
+    "inside_view": 0.8949,
+    "reconciled": 0.5653
+   },
+   "2029": {
+    "move_gw": 1.1,
+    "total_on": [
+     32.5,
+     42.3,
+     54.3
+    ],
+    "base_p": 0.878,
+    "inside_view": 0.8588,
+    "reconciled": 0.5551
+   },
+   "2030": {
+    "move_gw": 2.4,
+    "total_on": [
+     32.1,
+     43.0,
+     56.5
+    ],
+    "base_p": 0.786,
+    "inside_view": 0.7596,
+    "reconciled": 0.501
+   },
+   "check_base_p_gap_pts": {
+    "2028": 0.0,
+    "2029": 0.2,
+    "2030": 0.5
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -0.3,
+     "inside_view": -0.3,
+     "reconciled": -0.3
+    },
+    "2029": {
+     "base_p": -2.2,
+     "inside_view": -2.3,
+     "reconciled": -2.9
+    },
+    "2030": {
+     "base_p": -4.6,
+     "inside_view": -4.9,
+     "reconciled": -4.9
+    }
+   },
+   "flips_reconciled": [],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 2.4
+  },
+  {
+   "id": "valley_link_full",
+   "name": "All Dominion-zone growth waits for Valley Link (WP45)",
+   "label": "S",
+   "side": "power",
+   "src": "vl:full",
+   "own_case": null,
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.922,
+    "inside_view": 0.8959,
+    "reconciled": 0.5662
+   },
+   "2029": {
+    "move_gw": 0.77,
+    "total_on": [
+     32.7,
+     42.6,
+     54.7
+    ],
+    "base_p": 0.884,
+    "inside_view": 0.8654,
+    "reconciled": 0.5629
+   },
+   "2030": {
+    "move_gw": 1.99,
+    "total_on": [
+     32.4,
+     43.4,
+     57.1
+    ],
+    "base_p": 0.794,
+    "inside_view": 0.7679,
+    "reconciled": 0.5089
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -0.2,
+     "inside_view": -0.2,
+     "reconciled": -0.3
+    },
+    "2029": {
+     "base_p": -1.6,
+     "inside_view": -1.7,
+     "reconciled": -2.1
+    },
+    "2030": {
+     "base_p": -3.8,
+     "inside_view": -4.0,
+     "reconciled": -4.1
+    }
+   },
+   "flips_reconciled": [],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 2.0
+  },
+  {
+   "id": "hybrid_flat",
+   "name": "Hybrid sites counted twice across the US, extreme bound (WP26)",
+   "label": "S",
+   "side": "power",
+   "src": "gap:hybrid_us_flat",
+   "own_case": {
+    "2028": {
+     "base_p": 0.9,
+     "power_short_gw": 1.2,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.875,
+     "power_short_gw": 1.5,
+     "chips_above_gw": 0.0
+    },
+    "2030": {
+     "base_p": 0.803,
+     "power_short_gw": 1.6,
+     "chips_above_gw": 0.0
+    }
+   },
+   "2028": {
+    "move_gw": 1.2,
+    "total_on": [
+     28.7,
+     38.6,
+     50.9
+    ],
+    "base_p": 0.9,
+    "inside_view": 0.8712,
+    "reconciled": 0.5364
+   },
+   "2029": {
+    "move_gw": 1.5,
+    "total_on": [
+     32.2,
+     41.9,
+     53.7
+    ],
+    "base_p": 0.876,
+    "inside_view": 0.8568,
+    "reconciled": 0.5531
+   },
+   "2030": {
+    "move_gw": 1.6,
+    "total_on": [
+     32.7,
+     43.8,
+     57.6
+    ],
+    "base_p": 0.807,
+    "inside_view": 0.7815,
+    "reconciled": 0.522
+   },
+   "check_base_p_gap_pts": {
+    "2028": 0.0,
+    "2029": 0.1,
+    "2030": 0.4
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": -2.4,
+     "inside_view": -2.7,
+     "reconciled": -3.2
+    },
+    "2029": {
+     "base_p": -2.4,
+     "inside_view": -2.5,
+     "reconciled": -3.1
+    },
+    "2030": {
+     "base_p": -2.5,
+     "inside_view": -2.7,
+     "reconciled": -2.8
+    }
+   },
+   "flips_reconciled": [],
+   "flips_base": [],
+   "max_move_2029_2030_gw": 1.6
+  }
+ ],
+ "offsets": [
+  {
+   "id": "lab_bust",
+   "name": "Lab revenue misses and credit tightens, both at P10 (WS21)",
+   "label": "S",
+   "side": "chips",
+   "src": "gap:ws21_lab_miss_credit_tight",
+   "own_case": {
+    "2028": {
+     "base_p": 0.924,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.966,
+     "power_short_gw": 0.0,
+     "chips_above_gw": -3.8
+    },
+    "2030": {
+     "base_p": 0.961,
+     "power_short_gw": 0.0,
+     "chips_above_gw": -7.1
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.931,
+    "inside_view": 0.9064,
+    "reconciled": 0.5805
+   },
+   "2029": {
+    "move_gw": -3.8,
+    "total_on": [
+     36.1,
+     47.2,
+     60.9
+    ],
+    "base_p": 0.95,
+    "inside_view": 0.9374,
+    "reconciled": 0.668
+   },
+   "2030": {
+    "move_gw": -7.1,
+    "total_on": [
+     38.8,
+     52.5,
+     69.7
+    ],
+    "base_p": 0.918,
+    "inside_view": 0.9012,
+    "reconciled": 0.6689
+   },
+   "check_base_p_gap_pts": {
+    "2028": 0.7,
+    "2029": -1.6,
+    "2030": -4.3
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": 0.7,
+     "inside_view": 0.8,
+     "reconciled": 1.2
+    },
+    "2029": {
+     "base_p": 5.0,
+     "inside_view": 5.5,
+     "reconciled": 8.4
+    },
+    "2030": {
+     "base_p": 8.6,
+     "inside_view": 9.3,
+     "reconciled": 11.9
+    }
+   }
+  },
+  {
+   "id": "pjm_load_forecast",
+   "name": "PJM hookups at PJM's own 2026 load forecast (WS19)",
+   "label": "S",
+   "side": "power",
+   "src": "gap:grid_pjm_lf",
+   "own_case": {
+    "2028": {
+     "base_p": 0.932,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.95,
+     "power_short_gw": -4.1,
+     "chips_above_gw": 0.0
+    },
+    "2030": {
+     "base_p": 0.885,
+     "power_short_gw": -4.2,
+     "chips_above_gw": 0.0
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.931,
+    "inside_view": 0.9067,
+    "reconciled": 0.5812
+   },
+   "2029": {
+    "move_gw": -4.1,
+    "total_on": [
+     36.3,
+     47.5,
+     61.3
+    ],
+    "base_p": 0.949,
+    "inside_view": 0.9364,
+    "reconciled": 0.6662
+   },
+   "2030": {
+    "move_gw": -4.2,
+    "total_on": [
+     36.7,
+     49.6,
+     65.6
+    ],
+    "base_p": 0.884,
+    "inside_view": 0.8639,
+    "reconciled": 0.6164
+   },
+   "check_base_p_gap_pts": {
+    "2028": -0.1,
+    "2029": -0.1,
+    "2030": -0.1
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": 0.7,
+     "inside_view": 0.8,
+     "reconciled": 1.2
+    },
+    "2029": {
+     "base_p": 4.9,
+     "inside_view": 5.4,
+     "reconciled": 8.2
+    },
+    "2030": {
+     "base_p": 5.2,
+     "inside_view": 5.6,
+     "reconciled": 6.6
+    }
+   }
+  },
+  {
+   "id": "capex_plateau",
+   "name": "Every buyer's capex flat in 2029 and 2030 (WS21)",
+   "label": "S",
+   "side": "chips",
+   "src": "gap:ws21_capex_plateau",
+   "own_case": {
+    "2028": {
+     "base_p": 0.924,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.946,
+     "power_short_gw": 0.0,
+     "chips_above_gw": -1.9
+    },
+    "2030": {
+     "base_p": 0.925,
+     "power_short_gw": 0.0,
+     "chips_above_gw": -3.8
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.927,
+    "inside_view": 0.9018,
+    "reconciled": 0.5746
+   },
+   "2029": {
+    "move_gw": -1.9,
+    "total_on": [
+     34.7,
+     45.3,
+     58.3
+    ],
+    "base_p": 0.929,
+    "inside_view": 0.914,
+    "reconciled": 0.6288
+   },
+   "2030": {
+    "move_gw": -3.8,
+    "total_on": [
+     36.5,
+     49.2,
+     65.1
+    ],
+    "base_p": 0.886,
+    "inside_view": 0.8659,
+    "reconciled": 0.6191
+   },
+   "check_base_p_gap_pts": {
+    "2028": 0.3,
+    "2029": -1.7,
+    "2030": -3.9
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": 0.3,
+     "inside_view": 0.4,
+     "reconciled": 0.6
+    },
+    "2029": {
+     "base_p": 2.9,
+     "inside_view": 3.2,
+     "reconciled": 4.5
+    },
+    "2030": {
+     "base_p": 5.4,
+     "inside_view": 5.8,
+     "reconciled": 6.9
+    }
+   }
+  },
+  {
+   "id": "ex_us_top",
+   "name": "Campuses abroad at the top of their range (WS22)",
+   "label": "S",
+   "side": "chips",
+   "src": "gap:ws22_ex_us_surge",
+   "own_case": {
+    "2028": {
+     "base_p": 0.924,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.931,
+     "power_short_gw": 0.0,
+     "chips_above_gw": -1.7
+    },
+    "2030": {
+     "base_p": 0.904,
+     "power_short_gw": 0.0,
+     "chips_above_gw": -3.7
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.927,
+    "inside_view": 0.9018,
+    "reconciled": 0.5741
+   },
+   "2029": {
+    "move_gw": -1.7,
+    "total_on": [
+     34.5,
+     45.1,
+     58.1
+    ],
+    "base_p": 0.927,
+    "inside_view": 0.9117,
+    "reconciled": 0.6251
+   },
+   "2030": {
+    "move_gw": -3.7,
+    "total_on": [
+     36.4,
+     49.1,
+     64.9
+    ],
+    "base_p": 0.885,
+    "inside_view": 0.8649,
+    "reconciled": 0.618
+   },
+   "check_base_p_gap_pts": {
+    "2028": 0.3,
+    "2029": -0.4,
+    "2030": -1.9
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": 0.3,
+     "inside_view": 0.4,
+     "reconciled": 0.5
+    },
+    "2029": {
+     "base_p": 2.7,
+     "inside_view": 2.9,
+     "reconciled": 4.1
+    },
+    "2030": {
+     "base_p": 5.3,
+     "inside_view": 5.7,
+     "reconciled": 6.8
+    }
+   }
+  },
+  {
+   "id": "onsite_ceiling",
+   "name": "US data centers take every open on-site slot (WS20)",
+   "label": "S",
+   "side": "power",
+   "src": "gap:onsite_ws20_supply_ceiling",
+   "own_case": {
+    "2028": {
+     "base_p": 0.927,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.924,
+     "power_short_gw": -0.9,
+     "chips_above_gw": 0.0
+    },
+    "2030": {
+     "base_p": 0.884,
+     "power_short_gw": -2.6,
+     "chips_above_gw": 0.0
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.925,
+    "inside_view": 0.8998,
+    "reconciled": 0.5716
+   },
+   "2029": {
+    "move_gw": -0.9,
+    "total_on": [
+     34.0,
+     44.3,
+     57.0
+    ],
+    "base_p": 0.916,
+    "inside_view": 0.8998,
+    "reconciled": 0.6081
+   },
+   "2030": {
+    "move_gw": -2.6,
+    "total_on": [
+     35.6,
+     48.0,
+     63.4
+    ],
+    "base_p": 0.873,
+    "inside_view": 0.852,
+    "reconciled": 0.6006
+   },
+   "check_base_p_gap_pts": {
+    "2028": -0.2,
+    "2029": -0.8,
+    "2030": -1.1
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": 0.1,
+     "inside_view": 0.2,
+     "reconciled": 0.3
+    },
+    "2029": {
+     "base_p": 1.6,
+     "inside_view": 1.8,
+     "reconciled": 2.4
+    },
+    "2030": {
+     "base_p": 4.1,
+     "inside_view": 4.4,
+     "reconciled": 5.0
+    }
+   }
+  },
+  {
+   "id": "street_capex",
+   "name": "The Street's capex path for the four big cloud buyers and Oracle (WS21)",
+   "label": "E",
+   "side": "chips",
+   "src": "gap:ws21_consensus_path",
+   "own_case": {
+    "2028": {
+     "base_p": 0.924,
+     "power_short_gw": 0.0,
+     "chips_above_gw": 0.0
+    },
+    "2029": {
+     "base_p": 0.944,
+     "power_short_gw": 0.0,
+     "chips_above_gw": -2.1
+    },
+    "2030": {
+     "base_p": 0.875,
+     "power_short_gw": 0.0,
+     "chips_above_gw": -1.4
+    }
+   },
+   "2028": {
+    "move_gw": 0.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.928,
+    "inside_view": 0.9028,
+    "reconciled": 0.5753
+   },
+   "2029": {
+    "move_gw": -2.1,
+    "total_on": [
+     34.8,
+     45.5,
+     58.6
+    ],
+    "base_p": 0.927,
+    "inside_view": 0.912,
+    "reconciled": 0.6262
+   },
+   "2030": {
+    "move_gw": -1.4,
+    "total_on": [
+     34.8,
+     46.8,
+     61.7
+    ],
+    "base_p": 0.848,
+    "inside_view": 0.8252,
+    "reconciled": 0.5696
+   },
+   "check_base_p_gap_pts": {
+    "2028": 0.4,
+    "2029": -1.7,
+    "2030": -2.7
+   },
+   "change_pts": {
+    "2028": {
+     "base_p": 0.4,
+     "inside_view": 0.5,
+     "reconciled": 0.7
+    },
+    "2029": {
+     "base_p": 2.7,
+     "inside_view": 3.0,
+     "reconciled": 4.2
+    },
+    "2030": {
+     "base_p": 1.6,
+     "inside_view": 1.7,
+     "reconciled": 1.9
+    }
+   }
+  }
+ ],
+ "note": "WP47 (2026-12-18). Each named risk to the 2029-2030 call as a GW move against it, per year 2028-2030: power that does not switch on (the P50 of total_on below the base) plus chips above the base (the P50 of chip_us above the base). The move comes from a stored case of the gap model (gap:, model/results/gap_results_v4.json), a run of the Valley Link check (vl:, supply/grid/out/valley_link_check.json) or a hold case of the room check (room:, supply/grid/out/room_2029_2030.json). It runs as a cut on the grid line of the gap model's draws in the 20 worlds of the reconciliation (a negative move adds grid power); for gap cases the cut's base-draw chance is checked against the case's own. The reconciliation's own worlds (the government pace, the 25 and 17 GW paces, money x1.1-x1.3) are left out, because the reconciled view already weights them. Labels: [E] a case read from evidence; [S] a scenario.",
+ "offsets_note": "The other way: named cases that firm the call (fewer chips or more power than the base). Same method; the move is negative, so the run adds grid power. Each comes from a stored case of the gap model."
+}

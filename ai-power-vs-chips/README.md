@@ -4754,6 +4754,123 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Named 2029-2030 risks against the room, both ways (WP47; 2026-12-18)
+
+Result [I]: of 16 named risks to the 2029-2030 call (14 single, 2 pairs),
+only two take the gap model's own draws below half: on-site power at the
+outside trackers' pace (chips bind in 49% of 2029 runs) and every money
+growth input at P90 (41% in 2030; 48% in the case's own run). In the
+reconciled view (58% and 55% now), 10 of the 16 take 2029 or 2030 below
+half; the largest cuts are 33 points (on-site at the outside pace, 2029) and
+32 points (money at P90, 2030). Six named cases the other way lift the
+reconciled view by 2 to 12 points, to 67% at most. So the 2029-2030 call has
+negative skew [E]. No model input, grade or base number changes.
+
+Facts: no new download. The cases are the gap model's stored cases
+(`model/results/gap_results_v4.json`), the Valley Link check (WP45) and the
+room check's hold cases (WP46); their sources are in those sections.
+
+Method [E] (`supply/grid/risks_2029_2030.py`; the gap model's own code, seed
+and 200,000 draws in the 20 worlds of the reconciliation; the base run gives
+the stored chances):
+- Each case becomes a GW move a year, 2028-2030: the P50 of total power on
+  below the base, plus the P50 of US chips above the base. A pair adds its
+  two moves. A negative move (the other way) adds power.
+- The move runs as a cut on the grid line of the draws (multiplier
+  k = 1 - move / grid P50; k stays above 0.2), as in WP45 and WP46.
+- For stored gap cases, the cut's base-draw chance is checked against the
+  case's own run: power cases agree within about 1 point, chip and unit
+  cases within about 4 points, except money at P90 in 2030 (41% here, 48% in
+  its own run). A P50 move does not carry the wider chip draws of that case,
+  so the check reads it about 7 points too low.
+- The reconciliation's own worlds (the government pace, the 25 and 17 GW
+  paces, money x1.1-x1.3) are not named risks, because the reconciled view
+  already weights them.
+
+Risks against the call (move = GW against the call; chances that chips bind):
+
+| Case | Side | Move 2029 / 2030, GW | Base draws 2029 / 2030 | Reconciled 2029 / 2030 |
+|---|---|---|---|---|
+| Base (no move) | - | 0 / 0 | 90% / 83% | 58% / 55% |
+| Every money growth input at P90 (WS21) [S] | chips | 6.1 / 13.8 | 71% / 41% | 40% / 23% |
+| On-site power at the outside trackers' pace, about 6 GW a year (WS20) [E] | power | 11.9 / 11.8 | 49% / 56% | 26% / 32% |
+| States hold all PJM data-center growth for July 2029-2031 (WP46) [S] | power | 7.7 / 8.7 | 71% / 64% | 39% / 38% |
+| Low on-site fill and labs at plan together [S] | combination | 3.6 / 7.9 | 81% / 64% | 48% / 37% |
+| Epoch AI's facility basis, 2.23x chip TDP (WS15) [E] | unit | 5.8 / 6.1 | 79% / 71% | 46% / 44% |
+| Lab revenue at or above plan (WS21) [S] | chips | 2.5 / 5.5 | 84% / 71% | 52% / 43% |
+| The PJM July-2029 hold and the Valley Link hold together [S] | combination | 4.4 / 2.0 | 83% / 81% | 50% / 53% |
+| PJM hookups at CRA's hard 1-in-10 limit (WS19) [E] | power | 3.8 / -0.2 | 83% / 85% | 50% / 58% |
+| States hold all PJM data-center growth for July 2029 (WP46) [S] | power | 3.7 / 0 | 85% / 85% | 52% / 57% |
+| Tight export rules keep more chips in the US (WS22) [S] | chips | 1.6 / 3.4 | 87% / 76% | 54% / 48% |
+| The grid reaches bridge sites fast, so more on-site units are counted twice (WS16) [S] | power | 1.5 / 3.0 | 87% / 77% | 55% / 49% |
+| US share from the ledger of named sites abroad (WS22) [E] | chips | 2.9 / 2.7 | 84% / 79% | 52% / 50% |
+| The Dominion-zone filings' own growth waits for Valley Link (WP45) [S] | power | 1.5 / 2.8 | 87% / 78% | 55% / 49% |
+| Buyers fill 30% of the open on-site slots (WS20) [S] | power | 1.1 / 2.4 | 88% / 79% | 56% / 50% |
+| All Dominion-zone growth waits for Valley Link (WP45) [S] | power | 0.8 / 2.0 | 88% / 79% | 56% / 51% |
+| Hybrid sites counted twice across the US, extreme bound (WP26) [S] | power | 1.5 / 1.6 | 88% / 81% | 55% / 52% |
+
+The other way (cases that firm the call):
+
+| Case | Side | Move 2029 / 2030, GW | Base draws 2029 / 2030 | Reconciled 2029 / 2030 | Change, reconciled, points |
+|---|---|---|---|---|---|
+| Lab revenue misses and credit tightens, both at P10 (WS21) [S] | chips | -3.8 / -7.1 | 95% / 92% | 67% / 67% | +8.4 / +11.9 |
+| PJM hookups at PJM's own 2026 load forecast (WS19) [S] | power | -4.1 / -4.2 | 95% / 88% | 67% / 62% | +8.2 / +6.6 |
+| Every buyer's capex flat in 2029 and 2030 (WS21) [S] | chips | -1.9 / -3.8 | 93% / 89% | 63% / 62% | +4.5 / +6.9 |
+| Campuses abroad at the top of their range (WS22) [S] | chips | -1.7 / -3.7 | 93% / 89% | 63% / 62% | +4.1 / +6.8 |
+| US data centers take every open on-site slot (WS20) [S] | power | -0.9 / -2.6 | 92% / 87% | 61% / 60% | +2.4 / +5.0 |
+| The Street's capex path for the four big cloud buyers and Oracle (WS21) [E] | chips | -2.1 / -1.4 | 93% / 85% | 63% / 57% | +4.2 / +1.9 |
+
+Our read [I]:
+- Two paths break the call even in the model's own draws: on-site power at
+  about 6 GW of nameplate a year (the base has about 23 GW) and capex growth
+  at the top of every range. Both show early: in maker orders for turbines,
+  engines and fuel cells, and in the 2027 capex guides.
+- PJM holds matter less than their headlines: one year of PJM data-center
+  growth held (3.7 GW) moves reconciled 2029 by 6 points; it takes three
+  years held to bring 2029-2030 to 39% and 38%.
+- The skew has two causes: the 25 and 17 GW pace worlds hold 35% of the
+  reconciled weight (in them chips bind in 39% and 4% of 2030 runs), and the
+  chip draws have a long right tail (2030 US chips P10-P90 21.8-47.2 GW about
+  a P50 of 32.5 GW).
+
+Bear case for this read [I]: (1) a P50 move run as a grid cut misses changes
+in the spread; the money case reads about 7 points worse here than in its own
+run; (2) the deepest stored case the other way is flat capex or a lab and
+credit bust at P10; a real capex cut in 2029 is not stored, and it would lift
+the call by more than 12 points; (3) the skew depends on the reconciled
+weights: in the inside view the same risks cut more points, but from 88%
+and 81%, so only on-site at the outside pace (47% in 2029) and money at P90
+(39% in 2030) go below half.
+
+Conviction: unchanged (high for 2026; low for the direction in 2027;
+medium-low for 2028; low for 2029-2030).
+
+Changes:
+- `supply/grid/inputs/room_2029_2030_inputs.json` (hand-kept): new
+  `named_risks` (14 risks, 2 pairs) and `offsets` (6 cases) blocks.
+- New `supply/grid/risks_2029_2030.py`; outputs
+  `supply/grid/out/risks_2029_2030.json` and `.md`.
+- `catalog/registry.json`: ws11_ws19_grid (record, feeds). Catalog: 46
+  assets in 250 files (was 247), problems 0. Rent and audit unchanged.
+- `docgen/gen_summary_report.py` and the report with its PDF: one sentence on
+  the named risks in the 2029-2030 bullet of "Where the bottlenecks are"
+  (console errors 0).
+- Doc: main tab (rev 1054: fifty-second change log, a 2029-2030 conviction
+  sub-bullet, the 2029-2030 on-site bullet and four signpost cells;
+  `docgen/check_call_table.py`: bad 0), supply tab (rev 775: a check section
+  with a chart and a table in the 2029-2030 grid section), database tab
+  (rev 175: the grid row, the file count and the update of 2026-12-18).
+
+How to run: `python3 -I supply/grid/risks_2029_2030.py
+supply/grid/inputs/room_2029_2030_inputs.json supply/grid/out` (about 5.5
+minutes), after the gap model, `recon/build_recon.py`, the Valley Link check
+and the room check; then the catalog chain. No gap-model run.
+
+Sources: no new source. Each case's sources are in its own section: WS15
+(Epoch AI's facility basis), WS16 (bridge sites), WS19 (PJM's load forecast,
+CRA's 1-in-10 limit), WS20 (maker slots and outside trackers), WS21 (money),
+WS22 (US share), WP26 (hybrid sites), WP45 (Valley Link) and WP46 (PJM holds).
+
 ### The room in 2029-2030 and a reading rule for PJM's 2029/30 auction (WP46; 2026-12-18)
 
 Result [I]: in the gap model's own draws, 2029 and 2030 have wide room:
@@ -7038,8 +7155,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/grid/inputs/valley_link_inputs.json` | Hand-kept inputs of the Valley Link check (2026-12-18): PJM's 14 Valley Link items (cost before and after, new in-service dates), the Exelon and Board-package facts, the 2026 RTEP window, the Dominion-zone Large Load Adjustment filings (Dominion LSE, NOVEC, Rappahannock; ODEC left out), PJM's 2026 forecast growth, the three hold cases and GE Vernova's Shreveport expansion; 9 sources |
 | `supply/grid/out/valley_link_check.json` | Output of the Valley Link check: the items by new date, the Dominion-zone share and, per case, the cut, grid, power on, idle power and chips-bind chances (base draws, inside view, reconciled) for 2029-2030; `valley_link_check.md` gives the same as tables |
 | `supply/grid/room_2029_2030.py` | WP46 check (2026-12-18): cut ladders for 2029-2030 (2029 only, 2030 only, both) on the gap model's own draws in the 20 worlds of the reconciliation, the room where chips bind in half of the runs (base draws, inside view, reconciled), the PJM 2029/30 shortfall in years of data-center growth, three PJM hold cases and the capacity payments at the cap (the base must give the stored chances); changes no model output |
-| `supply/grid/inputs/room_2029_2030_inputs.json` | Hand-kept inputs of the room check (2026-12-18): the ladder cuts and years, the shortfall cases, the hold cases and the rent rule; PJM's auction numbers come from `grid_inputs.json` and the rent numbers from `rent_inputs.json` |
+| `supply/grid/inputs/room_2029_2030_inputs.json` | Hand-kept inputs of the room check (2026-12-18): the ladder cuts and years, the shortfall cases, the hold cases and the rent rule; PJM's auction numbers come from `grid_inputs.json` and the rent numbers from `rent_inputs.json`; since WP47 also the named risks (`named_risks`: 14 risks and 2 pairs) and the cases the other way (`offsets`: 6) of the named-risk check |
 | `supply/grid/out/room_2029_2030.json` | Output of the room check: the ladders (2028-2030 power on, grid, idle power and chips-bind chances per cut), the room by view, the shortfall table, the hold cases and the payments at the cap; `room_2029_2030.md` gives the same as tables |
+| `supply/grid/risks_2029_2030.py` | WP47 check (2026-12-18): 16 named risks to the 2029-2030 call (14 single, 2 pairs) and six named cases the other way, each as a GW move a year (power short plus chips above the base, P50) cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation; chips-bind chances (base draws, inside view, reconciled) and, for stored gap cases, a check against the case's own run (the base must give the stored chances); changes no model output |
+| `supply/grid/out/risks_2029_2030.json` | Output of the named-risk check: per case, the moves for 2028-2030, the chances by view, the change from the base in points and the years below half; `risks_2029_2030.md` gives the same as two tables |
 | `supply/grid_2030/fetch_ws19.sh` | Workstream 19 fetch helper: reads a list of name and URL lines, plain HTTP GET, each file in its own new folder with a text copy (pdftotext or a tag strip) |
 | `supply/us_share/fetch_epoch_imports.sh` | Downloads Epoch AI's AI chip imports by country (CC BY 4.0) with a plain HTTP GET |
 | `supply/us_share/extract_epoch_imports.py` | Workstream 12: Epoch chip imports to the US share of chip power and compute by quarter and half-year, world less China's own chips (from `supply/accelerators/out/epoch_rollup.json`) |

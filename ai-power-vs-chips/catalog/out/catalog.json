@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 46,
- "n_files": 247,
+ "n_files": 250,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1311,7 +1311,7 @@
    "title": "Grid hookups for data centers by region",
    "side": "power",
    "link": "grid power",
-   "record": "region x year 2026-2030 (7 regions: PJM, ERCOT, MISO, SERC, SPP, WECC, other); Valley Link item x new date and a Dominion-zone hold case, 2029-2030 (WP45); cut ladders, the room and PJM hold cases, 2028-2030 (WP46)",
+   "record": "region x year 2026-2030 (7 regions: PJM, ERCOT, MISO, SERC, SPP, WECC, other); Valley Link item x new date and a Dominion-zone hold case, 2029-2030 (WP45); cut ladders, the room and PJM hold cases, 2028-2030 (WP46); named 2029-2030 risks against the room, 2028-2030 (WP47)",
    "count": [
     "supply/grid/out/grid_balance.json::regions"
    ],
@@ -1326,7 +1326,7 @@
    "check": "pjm_load_tables",
    "as_of": "2026-12-18",
    "label": "F / E",
-   "feeds": "gap model v4.3 (2026-2028) and v4.8 (2029-2030); the WP45 and WP46 checks read the gap model draws and change no output",
+   "feeds": "gap model v4.3 (2026-2028) and v4.8 (2029-2030); the WP45, WP46 and WP47 checks read the gap model draws and change no output",
    "files": [
     {
      "path": "supply/grid/build_grid.py",
@@ -1349,6 +1349,14 @@
      "what": "Output of the grid script; `gap_model_cases.grid_ws11` is the grid path in `model/gap_model_v4.py` (v4.3); `gap_model_cases.grid_ws19` adds 2029-2030 from WS19 and is the grid path since v4.8; block `ws19` holds the regions, the PJM peaks, the cases and the cross-checks"
     },
     {
+     "path": "supply/grid/out/risks_2029_2030.json",
+     "what": null
+    },
+    {
+     "path": "supply/grid/out/risks_2029_2030.md",
+     "what": null
+    },
+    {
      "path": "supply/grid/out/room_2029_2030.json",
      "what": "Output of the room check: the ladders (2028-2030 power on, grid, idle power and chips-bind chances per cut), the room by view, the shortfall table, the hold cases and the payments at the cap; `room_2029_2030.md` gives the same as tables"
     },
@@ -1365,6 +1373,10 @@
      "what": null
     },
     {
+     "path": "supply/grid/risks_2029_2030.py",
+     "what": null
+    },
+    {
      "path": "supply/grid/room_2029_2030.py",
      "what": "WP46 check (2026-12-18): cut ladders for 2029-2030 (2029 only, 2030 only, both) on the gap model's own draws in the 20 worlds of the reconciliation, the room where chips bind in half of the runs (base draws, inside view, reconciled), the PJM 2029/30 shortfall in years of data-center growth, three PJM hold cases and the capacity payments at the cap (the base must give the stored chances); changes no model output"
     },
@@ -1377,8 +1389,8 @@
      "what": "Workstream 19 fetch helper: reads a list of name and URL lines, plain HTTP GET, each file in its own new folder with a text copy (pdftotext or a tag strip)"
     }
    ],
-   "n_files": 12,
-   "bytes": 172286,
+   "n_files": 15,
+   "bytes": 225511,
    "record_counts": {
     "supply/grid/out/grid_balance.json::regions": 7
    },
