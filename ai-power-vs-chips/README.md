@@ -3560,7 +3560,10 @@ are cross-checks in `supply/grid/inputs/grid_inputs.json`
 two keys are new in `supply/grid/out/grid_balance.json`. Doc: main tab,
 signposts table (rev 942): the rows "PJM 2027 load forecast", "ERCOT Batch
 Zero studies; MISO 2027 load forecast", "Texas PUC large-load contract" and
-"Later: FERC final rule, ERCOT Batch Zero restart, Texas on-site gas permits".
+"Later: FERC final rule, ERCOT Batch Zero restart, Texas on-site gas permits";
+the bullet "What to watch next" of the 2028 evidence section (rev 943). Supply
+tab, grid section (rev 661): the signpost bullets for PJM's review and the PUC
+meeting, and a source line for this check.
 
 PJM, Load Analysis Subcommittee, 2026-12-18, item 4 [F] (plain download from
 pjm.com):
