@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 45,
- "n_files": 220,
+ "n_assets": 46,
+ "n_files": 223,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2434,7 +2434,7 @@
    "title": "Screen of more bottlenecks, 2027-2028: local moratoriums cut from the gap model's draws, China's mineral deadlines of January 2027, HBM bonders, 800 V DC gear, PCB and laminate, InP lasers",
    "side": "power",
    "link": "local moratoriums (stress test); screen",
-   "record": "case x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled); 3 China controls; 6 screen rows; 20 worlds of the reconciliation",
+   "record": "case x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled); 3 China controls; 7 screen rows (the seventh, large-load reliability rules, added in WP34); 20 worlds of the reconciliation",
    "count": [
     "supply/screen/out/screen.json::moratoria",
     "supply/screen/out/screen.json::china_controls",
@@ -2458,11 +2458,11 @@
    "files": [
     {
      "path": "supply/screen/build_screen.py",
-     "what": null
+     "what": "Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and six screen rows. Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds)"
     },
     {
      "path": "supply/screen/inputs/screen_inputs.json",
-     "what": null
+     "what": "Hand-kept inputs of the screen (2026-12-18): 20 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows"
     },
     {
      "path": "supply/screen/out/screen.json",
@@ -2474,12 +2474,59 @@
     }
    ],
    "n_files": 4,
-   "bytes": 42638,
+   "bytes": 50561,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
-    "supply/screen/out/screen.json::screen": 6,
-    "supply/screen/inputs/screen_inputs.json::_sources": 20
+    "supply/screen/out/screen.json::screen": 7,
+    "supply/screen/inputs/screen_inputs.json::_sources": 25
+   },
+   "last_commit": "2026-12-18",
+   "access_check": null
+  },
+  {
+   "id": "shock_ladder",
+   "ws": "WP34",
+   "title": "Shock ladder, 2027-2028: named power shocks (the Jupiter slip, the moratorium counts, generator cover) alone and together, cut from the gap model's draws, against the room to the break-evens; NERC's large-load rules screened",
+   "side": "power",
+   "link": "power shocks (stress test)",
+   "record": "shock x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled, share of the room); 8 cases on the draws (base included) and 2 stored Texas cases; 20 worlds of the reconciliation",
+   "count": [
+    "supply/screen/out/shocks.json::cases",
+    "supply/screen/out/shocks.json::texas_2028"
+   ],
+   "paths": [
+    "supply/screen/build_shocks.py",
+    "supply/screen/out/shocks.json",
+    "supply/screen/out/shocks_table.md"
+   ],
+   "source": "WP32 standby and gas outputs, WP33 moratorium units and WP12 Texas-freeze cases; NERC's Large Loads Action Plan update for Q3 2026 and its Large Loads FAQ (plain downloads); APPA, Utility Dive and POWER magazine on the computational-load rules; gap model v4.11 and the reconciliation",
+   "source_type": "model output, regulator documents, press",
+   "host": "www.nerc.com and www.utilitydive.com (plain downloads); search snippets",
+   "access": "session",
+   "as_of": "2026-12-18",
+   "label": "F / E / I",
+   "feeds": "the main tab's risk list (fourth risk), the shock-ladder chart, the signposts and the thirty-ninth change-log entry; the supply tab's screen table; the summary report",
+   "gap": "Each shock is a fixed cut at its P50 or mean (the generator shortfall is random in WP32 and its mean here). The combinations add their cuts and overlap, so they are upper bounds. NERC's rules are not sized in GW. The ladder reads the model and feeds nothing back.",
+   "files": [
+    {
+     "path": "supply/screen/build_shocks.py",
+     "what": null
+    },
+    {
+     "path": "supply/screen/out/shocks.json",
+     "what": null
+    },
+    {
+     "path": "supply/screen/out/shocks_table.md",
+     "what": null
+    }
+   ],
+   "n_files": 3,
+   "bytes": 25136,
+   "record_counts": {
+    "supply/screen/out/shocks.json::cases": 8,
+    "supply/screen/out/shocks.json::texas_2028": 2
    },
    "last_commit": null,
    "access_check": null

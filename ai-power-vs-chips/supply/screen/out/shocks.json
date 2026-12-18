@@ -1,0 +1,525 @@
+{
+ "about": "WP34 shock ladder (2026-12-18): named power shocks, alone and together, cut from the grid line of the gap model's draws (20 worlds), against the room to the 2027 and 2028 break-evens. It changes no model output.",
+ "basis": "GW of facility power switched on in the year (US, P10/P50/P90), as the gap model v4.11. Units from WP32 (Jupiter slip; standby sets) and WP33 (moratoriums); the combinations add units and so are upper bounds [E]. The Texas cases are WP12's, as stored.",
+ "units_gw": {
+  "jupiter": {
+   "2027": 0.68,
+   "2028": 1.19
+  },
+  "sa": {
+   "2027": 2.88,
+   "2028": 0.0
+  },
+  "rystad": {
+   "2027": 2.5,
+   "2028": 12.0
+  },
+  "standby_half": {
+   "2027": 2.6,
+   "2028": 3.4
+  },
+  "standby_full": {
+   "2027": 9.2,
+   "2028": 11.4
+  }
+ },
+ "unit_notes": {
+  "jupiter": {
+   "name": "Project Jupiter (Bloom fuel cells, New Mexico) slips a year",
+   "from": "supply/gas/out/gas_balance.json: jupiter_slip_test, load_lost_gw (P50)",
+   "label": "E"
+  },
+  "sa": {
+   "name": "SemiAnalysis's moratorium count, all due in 2027",
+   "from": "supply/screen/out/screen.json: moratoria.unit_cuts_gw.sa (2027 only)",
+   "label": "E on F, secondary"
+  },
+  "rystad": {
+   "name": "Rystad: moratoriums run into 2028",
+   "from": "supply/screen/out/screen.json: moratoria.unit_cuts_gw.rystad",
+   "label": "F, secondary"
+  },
+  "standby_half": {
+   "name": "Generator cover pushed to half of load (grid rules); mean grid AI GW waiting for sets",
+   "from": "supply/standby/out/standby_balance.json: by_year, ai_grid_gw_waiting_for_sets.grid_rules.mean",
+   "label": "E"
+  },
+  "standby_full": {
+   "name": "AI halls go back to full generator cover; P50 grid AI GW waiting for sets",
+   "from": "supply/standby/out/standby_balance.json: by_year, ai_grid_gw_waiting_for_sets.full_backup.p50",
+   "label": "E"
+  }
+ },
+ "bars_gw": {
+  "2027": {
+   "simple": 25.1,
+   "half": 25.9
+  },
+  "2028": {
+   "simple": 26.8,
+   "half": 27.9
+  }
+ },
+ "room_gw": {
+  "2027": {
+   "to_half_bar_gw": 2.9,
+   "to_simple_bar_gw": 3.7,
+   "sa_count_facility_gw": [
+    2.6,
+    2.9,
+    3.2
+   ]
+  },
+  "2028": {
+   "to_half_bar_gw": 11.9,
+   "to_simple_bar_gw": 13.0,
+   "sa_count_facility_gw": [
+    2.6,
+    2.9,
+    3.2
+   ]
+  }
+ },
+ "stored_chances": {
+  "2027": {
+   "base_p": 0.712,
+   "inside_view": 0.645,
+   "reconciled": 0.4579
+  },
+  "2028": {
+   "base_p": 0.924,
+   "inside_view": 0.898,
+   "reconciled": 0.5689
+  }
+ },
+ "cases": [
+  {
+   "id": "base",
+   "name": "Base (no cut)",
+   "label": "-",
+   "units": {
+    "2027": [],
+    "2028": []
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 0.0,
+    "grid_mult": 1.0,
+    "total_on": [
+     21.9,
+     28.8,
+     37.4
+    ],
+    "base_p": 0.712,
+    "inside_view": 0.6451,
+    "reconciled": 0.4581,
+    "share_of_room_to_half_bar": 0.0,
+    "above_half_bar_gw": 2.9,
+    "above_simple_bar_gw": 3.7
+   },
+   "2028": {
+    "cut_gw": 0.0,
+    "grid_mult": 1.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.924,
+    "inside_view": 0.8982,
+    "reconciled": 0.5688,
+    "share_of_room_to_half_bar": 0.0,
+    "above_half_bar_gw": 11.9,
+    "above_simple_bar_gw": 13.0
+   }
+  },
+  {
+   "id": "jupiter",
+   "name": "Jupiter slips a year",
+   "label": "E",
+   "units": {
+    "2027": [
+     "jupiter"
+    ],
+    "2028": [
+     "jupiter"
+    ]
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 0.68,
+    "grid_mult": 0.9665,
+    "total_on": [
+     21.3,
+     28.1,
+     36.5
+    ],
+    "base_p": 0.667,
+    "inside_view": 0.5989,
+    "reconciled": 0.4207,
+    "share_of_room_to_half_bar": 0.23,
+    "above_half_bar_gw": 2.2,
+    "above_simple_bar_gw": 3.0
+   },
+   "2028": {
+    "cut_gw": 1.19,
+    "grid_mult": 0.9528,
+    "total_on": [
+     28.7,
+     38.6,
+     50.9
+    ],
+    "base_p": 0.907,
+    "inside_view": 0.8788,
+    "reconciled": 0.5447,
+    "share_of_room_to_half_bar": 0.1,
+    "above_half_bar_gw": 10.7,
+    "above_simple_bar_gw": 11.8
+   }
+  },
+  {
+   "id": "standby_half",
+   "name": "Generator cover at half of load (mean)",
+   "label": "E",
+   "units": {
+    "2027": [
+     "standby_half"
+    ],
+    "2028": [
+     "standby_half"
+    ]
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 2.6,
+    "grid_mult": 0.8719,
+    "total_on": [
+     19.8,
+     26.2,
+     34.0
+    ],
+    "base_p": 0.526,
+    "inside_view": 0.4609,
+    "reconciled": 0.3199,
+    "share_of_room_to_half_bar": 0.9,
+    "above_half_bar_gw": 0.3,
+    "above_simple_bar_gw": 1.1
+   },
+   "2028": {
+    "cut_gw": 3.4,
+    "grid_mult": 0.8651,
+    "total_on": [
+     26.9,
+     36.4,
+     48.0
+    ],
+    "base_p": 0.868,
+    "inside_view": 0.8362,
+    "reconciled": 0.4993,
+    "share_of_room_to_half_bar": 0.29,
+    "above_half_bar_gw": 8.5,
+    "above_simple_bar_gw": 9.6
+   }
+  },
+  {
+   "id": "rystad",
+   "name": "Rystad: moratoriums into 2028",
+   "label": "F, secondary",
+   "units": {
+    "2027": [
+     "rystad"
+    ],
+    "2028": [
+     "rystad"
+    ]
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 2.5,
+    "grid_mult": 0.8768,
+    "total_on": [
+     19.9,
+     26.3,
+     34.1
+    ],
+    "base_p": 0.454,
+    "inside_view": 0.3934,
+    "reconciled": 0.2756,
+    "share_of_room_to_half_bar": 0.86,
+    "above_half_bar_gw": 0.4,
+    "above_simple_bar_gw": 1.2
+   },
+   "2028": {
+    "cut_gw": 12.0,
+    "grid_mult": 0.5238,
+    "total_on": [
+     20.0,
+     27.7,
+     37.1
+    ],
+    "base_p": 0.522,
+    "inside_view": 0.4887,
+    "reconciled": 0.2605,
+    "share_of_room_to_half_bar": 1.01,
+    "above_half_bar_gw": -0.2,
+    "above_simple_bar_gw": 0.9
+   }
+  },
+  {
+   "id": "sa",
+   "name": "SemiAnalysis moratorium count in 2027",
+   "label": "E",
+   "units": {
+    "2027": [
+     "sa"
+    ],
+    "2028": []
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 2.88,
+    "grid_mult": 0.8581,
+    "total_on": [
+     19.6,
+     25.9,
+     33.6
+    ],
+    "base_p": 0.535,
+    "inside_view": 0.4693,
+    "reconciled": 0.3253,
+    "share_of_room_to_half_bar": 0.99,
+    "above_half_bar_gw": 0.0,
+    "above_simple_bar_gw": 0.8
+   },
+   "2028": {
+    "cut_gw": 0.0,
+    "grid_mult": 1.0,
+    "total_on": [
+     29.6,
+     39.8,
+     52.4
+    ],
+    "base_p": 0.931,
+    "inside_view": 0.9064,
+    "reconciled": 0.5806,
+    "share_of_room_to_half_bar": 0.0,
+    "above_half_bar_gw": 11.9,
+    "above_simple_bar_gw": 13.0
+   }
+  },
+  {
+   "id": "bear_2027",
+   "name": "SemiAnalysis count + Jupiter + cover at half",
+   "label": "E",
+   "units": {
+    "2027": [
+     "sa",
+     "jupiter",
+     "standby_half"
+    ],
+    "2028": [
+     "jupiter",
+     "standby_half"
+    ]
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 6.16,
+    "grid_mult": 0.6966,
+    "total_on": [
+     17.0,
+     22.6,
+     29.4
+    ],
+    "base_p": 0.266,
+    "inside_view": 0.2237,
+    "reconciled": 0.1702,
+    "share_of_room_to_half_bar": 2.12,
+    "above_half_bar_gw": -3.3,
+    "above_simple_bar_gw": -2.5
+   },
+   "2028": {
+    "cut_gw": 4.59,
+    "grid_mult": 0.8179,
+    "total_on": [
+     26.0,
+     35.2,
+     46.5
+    ],
+    "base_p": 0.855,
+    "inside_view": 0.822,
+    "reconciled": 0.4857,
+    "share_of_room_to_half_bar": 0.39,
+    "above_half_bar_gw": 7.3,
+    "above_simple_bar_gw": 8.4
+   }
+  },
+  {
+   "id": "standby_full",
+   "name": "Full generator cover (P50)",
+   "label": "E",
+   "units": {
+    "2027": [
+     "standby_full"
+    ],
+    "2028": [
+     "standby_full"
+    ]
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 9.2,
+    "grid_mult": 0.5468,
+    "total_on": [
+     14.6,
+     19.5,
+     25.6
+    ],
+    "base_p": 0.076,
+    "inside_view": 0.0625,
+    "reconciled": 0.074,
+    "share_of_room_to_half_bar": 3.17,
+    "above_half_bar_gw": -6.4,
+    "above_simple_bar_gw": -5.6
+   },
+   "2028": {
+    "cut_gw": 11.4,
+    "grid_mult": 0.5476,
+    "total_on": [
+     20.5,
+     28.3,
+     37.9
+    ],
+    "base_p": 0.61,
+    "inside_view": 0.5743,
+    "reconciled": 0.3081,
+    "share_of_room_to_half_bar": 0.96,
+    "above_half_bar_gw": 0.4,
+    "above_simple_bar_gw": 1.5
+   }
+  },
+  {
+   "id": "bear_2028",
+   "name": "Rystad + Jupiter + cover at half",
+   "label": "E",
+   "units": {
+    "2027": [
+     "rystad",
+     "jupiter",
+     "standby_half"
+    ],
+    "2028": [
+     "rystad",
+     "jupiter",
+     "standby_half"
+    ]
+   },
+   "source": "gap model draws (this script)",
+   "2027": {
+    "cut_gw": 5.78,
+    "grid_mult": 0.7153,
+    "total_on": [
+     17.3,
+     23.0,
+     29.9
+    ],
+    "base_p": 0.195,
+    "inside_view": 0.1626,
+    "reconciled": 0.1349,
+    "share_of_room_to_half_bar": 1.99,
+    "above_half_bar_gw": -2.9,
+    "above_simple_bar_gw": -2.1
+   },
+   "2028": {
+    "cut_gw": 16.59,
+    "grid_mult": 0.3417,
+    "total_on": [
+     16.1,
+     23.0,
+     31.6
+    ],
+    "base_p": 0.295,
+    "inside_view": 0.2755,
+    "reconciled": 0.1594,
+    "share_of_room_to_half_bar": 1.39,
+    "above_half_bar_gw": -4.9,
+    "above_simple_bar_gw": -3.8
+   }
+  }
+ ],
+ "texas_2028": [
+  {
+   "id": "ercot_pause_to_end_2028",
+   "name": "ERCOT pauses new grid load to the end of 2028 (WP12)",
+   "label": "E",
+   "source": "sites/out/texas_freeze_2028.json (WP12)",
+   "2028": {
+    "cut_gw": 4.8,
+    "total_on": [
+     25.8,
+     35.0,
+     46.2
+    ],
+    "base_p": 0.819,
+    "inside_view": 0.7836,
+    "reconciled": 0.4511,
+    "share_of_room_to_half_bar": 0.4,
+    "above_half_bar_gw": 7.1,
+    "above_simple_bar_gw": 8.2
+   }
+  },
+  {
+   "id": "no_new_texas_power_pro_rata",
+   "name": "No new Texas power in 2028, pro rata (WP12)",
+   "label": "E",
+   "source": "sites/out/texas_freeze_2028.json (WP12)",
+   "2028": {
+    "cut_gw": 10.4,
+    "total_on": [
+     21.9,
+     29.4,
+     38.7
+    ],
+    "base_p": 0.598,
+    "inside_view": 0.5512,
+    "reconciled": 0.2894,
+    "share_of_room_to_half_bar": 0.87,
+    "above_half_bar_gw": 1.5,
+    "above_simple_bar_gw": 2.6
+   }
+  }
+ ],
+ "summary": {
+  "2027": {
+   "room_to_half_bar_gw": 2.9,
+   "room_to_simple_bar_gw": 3.7,
+   "single_shocks_that_flip_base": [
+    "rystad",
+    "standby_full"
+   ],
+   "combinations_that_flip_base": [
+    "bear_2027",
+    "bear_2028"
+   ]
+  },
+  "2028": {
+   "room_to_half_bar_gw": 11.9,
+   "room_to_simple_bar_gw": 13.0,
+   "single_shocks_that_flip_base": [],
+   "combinations_that_flip_base": [
+    "bear_2028"
+   ],
+   "texas_cases_that_flip_base": []
+  }
+ },
+ "nerc_row": {
+  "id": "nerc_large_loads",
+  "link": "Large-load reliability rules (NERC computational-load standards; PJM and ERCOT ride-through)",
+  "side": "power",
+  "verdict_2027": "Not a 2027 limit: the first NERC standards (CLO-001 to CLO-003) cover studies, data and protection for sites of 50 MW or more on lines of 100 kV or more; they go to FERC by 31 December 2026, and approval and phase-in come after",
+  "verdict_2028": "A study-time risk for loads still in the queue; ride-through rules (PJM, ERCOT NOGRR282 and NPRR1308) and later NERC standards from 2027 add UPS, battery and protection work per site",
+  "rent": "UPS, battery and power-electronics makers (Vertiv, Eaton, Schneider Electric); grid studies favor sites already in service [I]",
+  "covered_by": "WS6 (racks and power gear), WS11 (grid lead times)",
+  "label": "[F] / [I]"
+ }
+}

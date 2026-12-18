@@ -4549,6 +4549,102 @@ https://www.trendforce.com/news/2025/12/12/news-sk-hynix-reportedly-places-hbm4-
 https://www.trendforce.com/news/2025/07/16/news-hanmi-reportedly-eyes-hybrid-bonders-by-2027-says-tc-bonders-sufficient-for-hbm4-hbm5/ .
 CRA's count of local moratoriums [F] is held in `sites/inputs/utility_evidence.json`.
 
+### Shock ladder: which power shocks flip 2027 and 2028, and NERC's large-load rules (WP34; 2026-12-18)
+
+Result [I]: no likely shock flips 2027 alone, but two or three together do.
+The larger single shocks take 2027 to a coin flip: SemiAnalysis's moratorium
+count (2.9 GW) leaves chips binding in 54% of runs, generator cover at half of
+load (2.6 GW) 53%, the Jupiter slip (0.7 GW) 67% (base: 71%). Rystad's freeze
+into 2028 flips 2027 alone (45%), because it also cuts the power switched on
+early in 2028. SemiAnalysis's count, the Jupiter slip and half cover together
+cut 6.2 GW: 2027 power is 22.6 GW, under the 25.1 GW break-even, and chips bind
+in 27% of runs (17% reconciled). In 2028 no single shock flips the base runs;
+Rystad's freeze with the Jupiter slip and half cover takes 2028 to 30% (16%
+reconciled). NERC's large-load rules are not a 2027 limit. No model input,
+grade, base number or case changes.
+
+Why [I]: WP32 and WP33 tested each shock alone against the room. The room is
+2.9 GW in 2027 (to the line where chips bind in half of the runs) and 11.9 GW
+in 2028. The shocks are not exclusive: the same 2027 can have a moratorium
+count, a gas-limited Jupiter and a backup rule.
+
+Shock ladder on the gap model's draws (US facility GW; P(chips bind) in the
+base draws; the inside view; reconciled):
+
+| Shock | Label | 2027 cut | 2027 power on, P50 (P10-P90) | 2027 P(chips bind) | 2028 cut | 2028 power on, P50 (P10-P90) | 2028 P(chips bind) |
+|---|---|---|---|---|---|---|---|
+| Base (no cut) | - | 0.0 | 28.8 (21.9-37.4) | 71%; 65%; 46% | 0.0 | 39.8 (29.6-52.4) | 92%; 90%; 57% |
+| Jupiter slips a year (WP32) | [E] | 0.7 | 28.1 (21.3-36.5) | 67%; 60%; 42% | 1.2 | 38.6 (28.7-50.9) | 91%; 88%; 54% |
+| Generator cover at half of load, mean (WP32) | [E] | 2.6 | 26.2 (19.8-34.0) | 53%; 46%; 32% | 3.4 | 36.4 (26.9-48.0) | 87%; 84%; 50% |
+| Rystad: moratoriums into 2028 (WP33) | [F, secondary] | 2.5 | 26.3 (19.9-34.1) | 45%; 39%; 28% | 12.0 | 27.7 (20.0-37.1) | 52%; 49%; 26% |
+| SemiAnalysis moratorium count in 2027 (WP33) | [E] | 2.9 | 25.9 (19.6-33.6) | 54%; 47%; 33% | 0.0 | 39.8 (29.6-52.4) | 93%; 91%; 58% |
+| SemiAnalysis count + Jupiter + cover at half | [E] | 6.2 | 22.6 (17.0-29.4) | 27%; 22%; 17% | 4.6 | 35.2 (26.0-46.5) | 86%; 82%; 49% |
+| Full generator cover, P50 (tail) | [E] | 9.2 | 19.5 (14.6-25.6) | 8%; 6%; 7% | 11.4 | 28.3 (20.5-37.9) | 61%; 57%; 31% |
+| Rystad + Jupiter + cover at half | [E] | 5.8 | 23.0 (17.3-29.9) | 20%; 16%; 13% | 16.6 | 23.0 (16.1-31.6) | 30%; 28%; 16% |
+| ERCOT pauses new grid load to the end of 2028 (WP12, stored) | [E] | - | - | - | 4.8 | 35.0 (25.8-46.2) | 82%; 78%; 45% |
+| No new Texas power in 2028, pro rata (WP12, stored) | [E] | - | - | - | 10.4 | 29.4 (21.9-38.7) | 60%; 55%; 29% |
+
+- Each cut is a grid multiplier on the draws of its year in all 20 worlds of
+  the reconciliation, with the install-lag credit (a 2028 cut also lowers
+  2027), the method of `sites/nerc_check.py` and `supply/screen/build_screen.py`.
+  The base run must give the stored chances (within 0.0015). The cut sizes come
+  from the WP32 and WP33 outputs: the Jupiter slip from the gas balance, the
+  generator cover from the standby balance (grid-rule mean and full cover,
+  P50), the moratorium counts from the screen.
+- The combinations add their cuts, so they are upper bounds: a site that a
+  moratorium holds up needs no generator set, and Jupiter may be inside the
+  moratorium count.
+- The two Texas cases are read from `sites/out/texas_freeze_2028.json` (WP12);
+  their cut is the base P50 less the case P50.
+- NERC [F]: the board approved two new registry entities (computational load
+  owner and operator; 50 MW or more on lines of 100 kV or more) on
+  2026-10-08. FERC's order of 2026-07-16 sets 2026-12-31 for the standards and
+  registry criteria, and March 2027 for an action plan. The first standards
+  (CLO-001-1 to CLO-003-1) cover studies, data and protection; more come from
+  2027. NERC's Level 3 alert (May 2026) has no ride-through standard yet; PJM
+  and ERCOT (NOGRR282, NPRR1308) work on their own ride-through rules
+  [F, secondary]. Our read [I]: not a 2027 limit; a 2028 study-time and cost
+  risk for loads still in the queue.
+- Investors [I]: generator cover is the largest single lever in both years,
+  and grid rules set it (Texas SB 6 counts backup that can serve half of a
+  site's load). Cummins, Caterpillar, mtu and Generac earn the rent if cover
+  goes up; UPS, battery and protection makers (Vertiv, Eaton, Schneider
+  Electric) if ride-through rules come.
+
+Bear case [I]: the 2027 combination (27%; 17% reconciled), or Rystad's freeze
+with the Jupiter slip and half cover, which takes 2028 to 30%.
+
+Conviction [I]: unchanged. Low for the direction in 2027 (two or three
+plausible shocks flip it); medium-low for 2028 (it holds against any single
+shock in the base runs, but the reconciled chance is near the line); high that
+NERC's first standards do not bind 2027.
+
+Doc: main tab: a fourth risk with the shock-ladder chart in the conviction
+list, the sub-section "Added on 2026-12-18: shocks that land together and
+NERC's large-load rules (WP34)" with two signposts, and the thirty-ninth
+change-log entry (rev 996-997); supply tab: a fifth link in the screen table
+(NERC's large-load rules), a pointer under the moratorium chart, the script
+bullet and the sources (rev 682-683); database tab: asset row, known gap and
+the update of 2026-12-18 (rev 121). The summary report has a sub-section in section 3.
+
+Files: `supply/screen/build_shocks.py`, `supply/screen/out/shocks.json` and
+`shocks_table.md` (all new); `supply/screen/inputs/screen_inputs.json` (25
+sources; the `shocks` block and the seventh screen row), `supply/screen/out/`
+`screen.json` and `screen_table.md`; `catalog/registry.json` (asset
+`shock_ladder`), `catalog/out/` (46 assets in 223 files; ledger 58 rows),
+`docgen/gen_summary_report.py`, `report/`.
+
+How to run: `python3 -I supply/screen/build_shocks.py` (no arguments; about 2
+minutes) after `supply/screen/build_screen.py`; then the catalog, rent, the
+catalog again, the audit and the summary report with its PDF. No gap-model run.
+
+Sources: https://www.nerc.com/globalassets/initiatives/large-loads-action-plan/llap-quarterly-update-q3-2026.pdf [F] ;
+https://www.nerc.com/globalassets/initiatives/large-loads-action-plan/large-loads-faqs.pdf [F] ;
+https://www.utilitydive.com/news/data-center-load-disruptions-nerc-alert-recommendations/818036/ [F] ;
+https://www.publicpower.org/periodical/article/nerc-seeks-ferc-approval-add-two-new-entities-registry-criteria-tied-large-computation-loads [F, secondary] ;
+https://www.powermag.com/nerc-pjm-advance-computational-load-reliability-requirements-as-large-load-transfers-raise-stability-concerns/ [F, secondary] .
+The plain downloads are kept in `data/wp34_nerc/` (not in git).
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -5297,8 +5393,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/gas/build_gas.py` | Gas for AI power, 2026-2030 (WP32): Bcf/d for on-site plants (by technology, from the turbines and bridge outputs) and for the gas share of grid energy, against EIA's December 2026 STEO, the outside 2030 views and six supply regions; the Jupiter slip test (40,000 draws). Reads the gap model, the turbines balance and the bridge balance and feeds nothing back |
 | `supply/gas/inputs/gas_inputs.json` | Hand-kept inputs of the gas check (2026-12-18): EIA STEO numbers, heat rates and load factors by technology, the gas share of marginal grid energy, outside 2030 views, the six regions with their pipeline status and the map of turbines projects to regions |
 | `supply/gas/out/gas_balance.json`, `supply/gas/out/gas_table.md` | Output of the gas check: Bcf/d by year (on-site, grid, total), the checks against EIA (share of dry-output growth, sales growth, power burn), the outside views, the regions and the Jupiter test; feeds the binding map's gas row |
-| `supply/screen/build_screen.py` | Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and six screen rows. Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds) |
-| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 20 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows |
+| `supply/screen/build_screen.py` | Screen of more bottlenecks (WP33): local moratoriums cut from the grid line of the gap model's own draws in the 20 worlds of the reconciliation (four cases; the base run must give the stored chances), China's mineral deadlines of January 2027 and seven screen rows (the seventh, NERC's large-load rules, added in WP34). Reads the gap model, the reconciliation, the site ledger and the gas balance; feeds nothing back (about 90 seconds) |
+| `supply/screen/inputs/screen_inputs.json` | Hand-kept inputs of the screen (2026-12-18): 25 sources; SemiAnalysis's and Rystad's moratorium counts, the IT-to-facility factor and the four cases; three China controls; the screen rows; the `shocks` block of WP34 (the five shock units, the ladder and the two stored Texas cases) |
+| `supply/screen/build_shocks.py` | Shock ladder (WP34): each named power shock (the Jupiter slip, generator cover at half of load and in full, SemiAnalysis's and Rystad's moratorium counts) and two combinations cut from the grid line of the gap model's draws in the 20 worlds, with the install-lag credit; adds the two stored Texas cases of WP12. Reads `screen.json`, the standby and gas balances, the gap model and the reconciliation; the base run must give the stored chances; feeds nothing back (about 2 minutes) |
+| `supply/screen/out/shocks.json`, `supply/screen/out/shocks_table.md` | Output of the shock ladder: the cut units, cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the Texas cases, the summary of which shocks flip each year and the NERC screen row |
 | `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md` | Output of the screen: cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the China calendar and the screen table |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
 | `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 and 2028 power switched on (grades, utility documents, permits) and the named-site ledger |
@@ -5596,9 +5694,13 @@ python3 -I chain/build_chain.py
 python3 -I sites/nerc_check.py
 python3 -I sites/site_ledger.py data/epoch
 # Screen of more bottlenecks (WP33; about 90 seconds): local moratoriums on the gap model's draws in the 20 worlds, China's
-# mineral deadlines and six screen rows. It reads the gap results, recon/out/recon.json, sites/out/site_ledger.json and the gas
+# mineral deadlines and seven screen rows. It reads the gap results, recon/out/recon.json, sites/out/site_ledger.json and the gas
 # balance: run it after those. It changes no model output
 python3 -I supply/screen/build_screen.py
+# Shock ladder (WP34; about 2 minutes): named power shocks and two combinations on the same draws, plus the two stored
+# Texas cases. It reads supply/screen/out/screen.json and the standby and gas balances: run it after the screen. It changes
+# no model output
+python3 -I supply/screen/build_shocks.py
 # Summary report for the investor (HTML, then the PDF copy). Run both after any model re-run; they write to report/.
 # The PDF holds its creation time, so its bytes change from run to run; the HTML does not change
 python3 -I docgen/gen_summary_report.py

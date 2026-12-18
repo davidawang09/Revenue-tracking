@@ -400,6 +400,16 @@
    "rent": "Lumentum, Coherent; Sumitomo Electric and AXT [I]",
    "covered_by": "WS5 (optics and lasers)",
    "label": "[F] / [I]"
+  },
+  {
+   "id": "nerc_large_loads",
+   "link": "Large-load reliability rules (NERC computational-load standards; PJM and ERCOT ride-through)",
+   "side": "power",
+   "verdict_2027": "Not a 2027 limit: the first NERC standards (CLO-001 to CLO-003) cover studies, data and protection for sites of 50 MW or more on lines of 100 kV or more; they go to FERC by 31 December 2026, and approval and phase-in come after",
+   "verdict_2028": "A study-time risk for loads still in the queue; ride-through rules (PJM, ERCOT NOGRR282 and NPRR1308) and later NERC standards from 2027 add UPS, battery and protection work per site",
+   "rent": "UPS, battery and power-electronics makers (Vertiv, Eaton, Schneider Electric); grid studies favor sites already in service [I]",
+   "covered_by": "WS6 (racks and power gear), WS11 (grid lead times)",
+   "label": "[F] / [I]"
   }
  ],
  "sources": [
@@ -414,13 +424,18 @@
   "modo",
   "mofcom_gagesb",
   "mofcom_re",
+  "nerc_faq",
+  "nerc_llap_q3",
+  "nerc_petition",
   "nvidia_800v",
   "ny_order",
+  "regional_ride_through",
   "rystad_moratoria",
   "sa_backlash",
   "sa_moratoria",
   "tc_bonder_asmpt",
   "tc_bonder_hanmi",
+  "ud_nerc_alert",
   "vertiv_800v",
   "yttrium"
  ]

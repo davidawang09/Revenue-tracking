@@ -62,6 +62,7 @@ CHN = J("chain/out/chain.json")               # the chip chain, wafers to tokens
 SB = J("supply/standby/out/standby_balance.json")  # standby generators made against needed, 2026-2030 (WP32)
 GS = J("supply/gas/out/gas_balance.json")          # gas burned for US AI power against EIA and outside views (WP32)
 SC = J("supply/screen/out/screen.json")             # local moratoriums on the model's draws, China's mineral deadlines, screen (WP33)
+SK = J("supply/screen/out/shocks.json")             # shock ladder: named power shocks alone and together against the room (WP34)
 assert "backtest" in _BRC, "run sites/ontime_backtest.py, then sites/arrival_rates.py and sites/site_ledger.py, before this report"
 _BTG = _BT["by_grade"]
 _BT23 = (_BTG["2o"]["on_time"] + _BTG["3"]["on_time"], _BTG["2o"]["n"] + _BTG["3"]["n"])   # grades 2 on-site and 3: phases on time, phases
@@ -1627,6 +1628,39 @@ def wp33_block():
 <p class="note">Source: <code>supply/screen/build_screen.py</code> (four cases on the gap model{RSQ}s draws in the 20 worlds of the reconciliation) on SemiAnalysis, Rystad, Data Center Watch, Modo Energy and press reports. In the doc: the supply tab{RSQ}s section {LDQ}Local moratoriums, China{RSQ}s mineral deadlines and four more links (WP33){RDQ}.</p>"""
 
 
+def wp34_block():
+    """Shock ladder: named power shocks alone and together against the 2027 and 2028 room (WP34)."""
+    cs = {c["id"]: c for c in SK["cases"]}
+    b, ju, sh, ry, sa, b27, sf, b28 = (cs[k] for k in ("base", "jupiter", "standby_half", "rystad", "sa",
+                                                     "bear_2027", "standby_full", "bear_2028"))
+    room, bars = SK["room_gw"], SK["bars_gw"]
+    short = {"base": "Base (no cut)", "jupiter": "Jupiter slips a year", "standby_half": "Generator cover at half of load",
+             "sa": "SemiAnalysis moratorium count", "rystad": "Rystad: moratoriums into 2028",
+             "bear_2027": "SemiAnalysis + Jupiter + half cover", "bear_2028": "Rystad + Jupiter + half cover",
+             "standby_full": "Full generator cover (tail)"}
+
+    def yr(c, y):
+        d = c[y]
+        return [hu(d["cut_gw"], 1), hu(d["total_on"][1], 1), f"{pc(d['base_p'])} ({pc(d['reconciled'])})"]
+
+    rows = [[E(short[c["id"]])] + yr(c, "2027") + yr(c, "2028") for c in (b, ju, sh, sa, ry, b27, b28, sf)]
+    t = keep(table(["Shock", "2027 cut, GW", "2027 power on, GW", "2027 chips bind", "2028 cut, GW",
+                    "2028 power on, GW", "2028 chips bind"], rows, num=(1, 2, 3, 4, 5, 6)))
+    tx = {c["id"]: c for c in SK["texas_2028"]}["no_new_texas_power_pro_rata"]["2028"]
+    return f"""
+<h3>Shocks that land together</h3>
+<p>No likely shock flips 2027 on its own, except Rystad{RSQ}s freeze into 2028; two or three together do {lb('E')}. The room before chips stop binding in half of the runs is {hu(room['2027']['to_half_bar_gw'], 1)} GW in 2027 and {hu(room['2028']['to_half_bar_gw'], 1)} GW in 2028. The shocks are not exclusive: the same year can have a moratorium count, a gas-limited Jupiter and a backup rule.</p>
+{t}
+<p class="note">Chips bind = share of the base runs in which chips, not power, set US additions; in brackets, the reconciled weights. Power on = P50 of US facility GW switched on.</p>
+<ul>
+<li><b>One shock at a time.</b> SemiAnalysis{RSQ}s count ({hu(sa['2027']['cut_gw'], 1)} GW) and generator cover at half of load ({hu(sh['2027']['cut_gw'], 1)} GW) take 2027 to a coin flip ({pc(sa['2027']['base_p'])} and {pc(sh['2027']['base_p'])}; base {pc(b['2027']['base_p'])}). Rystad{RSQ}s freeze flips 2027 alone ({pc(ry['2027']['base_p'])}), because it also cuts the power switched on early in 2028 that takes late-2027 chips {lb('E')}.</li>
+<li><b>Shocks together.</b> SemiAnalysis{RSQ}s count, the Jupiter slip and half cover cut {hu(b27['2027']['cut_gw'], 1)} GW: 2027 power is {hu(b27['2027']['total_on'][1], 1)} GW, under the {hu(bars['2027']['simple'], 1)} GW break-even, and chips bind in {pc(b27['2027']['base_p'])} of runs ({pc(b27['2027']['reconciled'])} reconciled). Rystad{RSQ}s freeze with the Jupiter slip and half cover takes 2028 to {pc(b28['2028']['base_p'])} ({pc(b28['2028']['reconciled'])}) {lb('E')}. The cuts are added, so the combinations are upper bounds.</li>
+<li><b>2028.</b> No single shock flips 2028 in the base runs; Texas with no new power in 2028 (WP12) gives {pc(tx['base_p'])}. Full generator cover ({hu(sf['2027']['cut_gw'], 1)} GW in 2027, {hu(sf['2028']['cut_gw'], 1)} GW in 2028) is the tail and the largest single lever {lb('I')}.</li>
+<li><b>NERC{RSQ}s large-load rules.</b> NERC{RSQ}s first standards for computational loads of 50 MW or more (studies, data and protection) go to FERC by 31 December 2026 {lb('F')}. Not a 2027 limit; a study-time and cost risk for 2028 hookups still in the queue {lb('I')}.</li>
+</ul>
+<p class="note">Source: <code>supply/screen/build_shocks.py</code> (eight cases on the gap model{RSQ}s draws in the 20 worlds of the reconciliation, with the install-lag credit; the two Texas cases from WP12) on the WP32 and WP33 outputs and NERC{RSQ}s Large Loads Action Plan. In the doc: the main tab{RSQ}s fourth risk and its chart.</p>"""
+
+
 def sec_links():
     led = {(r["link_id"], r["year"]): r for r in LEDGER}
     rows = []
@@ -1670,6 +1704,7 @@ def sec_links():
 </ul>
 {wp32_block()}
 {wp33_block()}
+{wp34_block()}
 </section>"""
 
 
