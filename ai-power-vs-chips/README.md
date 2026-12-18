@@ -3293,6 +3293,17 @@ two basis notes and the source `oracle_q2fy27_10q`),
 `docgen/gen_summary_report.py` (the watch list and the catalyst row) and
 `report/`.
 
+### The main tab's change log moved to the end (WORKPLAN row 41; 2026-12-18)
+
+The 31 dated "What changed" sections of the main tab (154 blocks, about half
+of the tab) sat between the Bottom line and the analysis. They now sit, in the
+same order, at the end of the tab under "Change log, newest first", and a line
+under the date line links to them. The tab now reads: Decision page, Bottom
+line, then the analysis (chips side, power side, the gap by year, sites,
+bottlenecks, government data, credit, signposts, CIO key, method), then the
+change log. No number changed; a markdown export before and after shows the
+moved text unchanged. New dated sections go at the top of the log.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
