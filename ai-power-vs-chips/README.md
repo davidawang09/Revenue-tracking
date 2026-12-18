@@ -2552,9 +2552,10 @@ was fixed: Amazon's New Carlisle campus is in PJM, not MISO.
   closed.
 - The 60% rule of row 29 [I]: grades 1 and 2 are 57%. PJM's review (item (a))
   cannot raise them, because the PJM line is grade 2 already. The reconciled
-  weights already lower the base case: the base world has 36% of the weight
-  (70% in the inside view), and the worlds in which power arrives on our path
-  have 65% (70%). A further cut would count the same weak point twice: the
+  weights already lower the base case: the base world has 36% of the weight,
+  and the worlds in which power arrives have 65%. The inside view put all of
+  the weight in that world; our own power path alone fell from 70% to 35%.
+  A further cut would count the same weak point twice: the
   outside-reports test that set those weights rests on it (on-site plants
   with no permit, tenant or date). Trigger for a further cut of 5 points from
   the power-arrives worlds: PJM accepts less than the model's 6.7 GW for 2027,
