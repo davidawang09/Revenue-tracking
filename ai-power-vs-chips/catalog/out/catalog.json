@@ -28,7 +28,7 @@
    "files": [
     {
      "path": "sites/arrival_rates.py",
-     "what": "On-time base rates (WORKPLAN row 36): cuts each evidence grade of the 2027 and 2028 power numbers by the rate that 2025-2026 projects kept, moves a part of the 2027 slip into 2028, and runs seven cases on the gap model's draws (about 45 seconds); its base case must give the stored chances; writes `sites/out/arrival_base_rates.json` (power by year, the chance that chips are the limit by chip world and on the reconciled mix, idle chips and idle power at each year end)"
+     "what": "On-time base rates (WORKPLAN row 36): cuts each evidence grade of the 2027 and 2028 power numbers by the rate that 2025-2026 projects kept, moves a part of the 2027 slip into 2028, and runs seven cases on the gap model's draws (about 45 seconds); its base case must give the stored chances; writes `sites/out/arrival_base_rates.json` (power by year, the chance that chips are the limit by chip world and on the reconciled mix, idle chips and idle power at each year end); since row 37 also `gap_rows`, the gap model's rows for 2026-2030 in each chip path, for the credit model"
     },
     {
      "path": "sites/epoch_explore.py",
@@ -108,7 +108,7 @@
     }
    ],
    "n_files": 20,
-   "bytes": 342778,
+   "bytes": 453296,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -193,7 +193,7 @@
    "as_of": "2026-12-18",
    "label": "F / F2 / E / I",
    "gap": "The rates are our estimates [E]: the outside records give on-time rates for all projects or by stage, not for our grades, and Goldman's note is read through press reports. The low, mid and high cases move every rate together; they bound a run and are not a draw.",
-   "feeds": "on-time base-rate runs on the gap model's draws (sites/arrival_rates.py): power by year, the chance that chips are the limit by chip world and on the reconciled mix, idle chips and idle power at each year end; section 7e of the site ledger; the summary report; the reconciliation's 2027-2028 verdicts and the reason for its weights",
+   "feeds": "on-time base-rate runs on the gap model's draws (sites/arrival_rates.py): power by year, the chance that chips are the limit by chip world and on the reconciled mix, idle chips and idle power at each year end; section 7e of the site ledger; the credit model's views at these rates (supply/credit/build_credit.py, views.base_rates); the summary report; the reconciliation's 2027-2028 verdicts and the reason for its weights",
    "files": [
     {
      "path": "sites/inputs/arrival_base_rates.json",
@@ -205,7 +205,7 @@
     }
    ],
    "n_files": 2,
-   "bytes": 25529,
+   "bytes": 135146,
    "record_counts": {
     "sites/inputs/arrival_base_rates.json::cases": 7,
     "sites/inputs/arrival_base_rates.json::evidence": 7
@@ -1393,7 +1393,7 @@
    "title": "Who carries idle chips and idle power",
    "side": "credit",
    "link": "credit",
-   "record": "obligor group x year (5 groups); 12 exposures; market prices; tariff terms; expected cost by world (4 worlds) and by set of weights (inside, reconciled, outside, equal)",
+   "record": "obligor group x year (5 groups); 12 exposures; market prices; tariff terms; expected cost by world (4 worlds) and by set of weights (inside, reconciled, outside, equal); idle-chip carry by holder at on-time base rates (7 cases)",
    "count": [
     "supply/credit/inputs/credit_inputs.json::exposures",
     "supply/credit/inputs/credit_inputs.json::groups",
@@ -1408,11 +1408,11 @@
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F / F2 / E",
-   "feeds": "reads the gap model and its grid of the four worlds; does not feed the gap model",
+   "feeds": "reads the gap model and its grid of the four worlds, and the base-rate cases of sites/arrival_rates.py; does not feed the gap model",
    "files": [
     {
      "path": "supply/credit/build_credit.py",
-     "what": "Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices; (2026-12-18) order deferral from 2028 and `views`: the same steps on the reconciled weights, the outside view, equal weights and the four worlds of `recon/`"
+     "what": "Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices; (2026-12-18) order deferral from 2028 and `views`: the same steps on the reconciled weights, the outside view, equal weights and the four worlds of `recon/`; (row 37) `views.base_rates`: the same steps on the base-rate cases of `sites/arrival_rates.py`"
     },
     {
      "path": "supply/credit/inputs/credit_inputs.json",
@@ -1424,7 +1424,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 272052,
+   "bytes": 412974,
    "record_counts": {
     "supply/credit/inputs/credit_inputs.json::exposures": 12,
     "supply/credit/inputs/credit_inputs.json::groups": 5,
@@ -2078,7 +2078,7 @@
    "version": "v4.11 + base rates",
    "date": "2026-12-18",
    "kind": "test on the model's draws, and outside reports",
-   "what": "On-time base rates by evidence grade (sites/arrival_rates.py): each grade of the 2027 and 2028 power numbers cut by the rate that 2025-2026 projects kept, 50-90% of the 2027 slip in 2028, seven cases on the gap model's draws (2027 21.1 GW, 17.6-23.8; 2028 33.9 GW, 28.5-36.6; chance that chips are the limit 15% in 2027 and 70% in 2028 on the reconciled chip mix); Goldman Sachs's US note of 2026-11-24 in the reconciliation (18/28/52 GW; outside medians 26.5 GW for 2027 and 52.0 GW for 2028); weights and blends unchanged; base unchanged, 76 cases",
+   "what": "On-time base rates by evidence grade (sites/arrival_rates.py): each grade of the 2027 and 2028 power numbers cut by the rate that 2025-2026 projects kept, 50-90% of the 2027 slip in 2028, seven cases on the gap model's draws (2027 21.1 GW, 17.6-23.8; 2028 33.9 GW, 28.5-36.6; chance that chips are the limit 15% in 2027 and 70% in 2028 on the reconciled chip mix); Goldman Sachs's US note of 2026-11-24 in the reconciliation (18/28/52 GW; outside medians 26.5 GW for 2027 and 52.0 GW for 2028); weights and blends unchanged; base unchanged, 76 cases. Credit at these rates (supply/credit/build_credit.py, views.base_rates): idle-chip cost $61.45B in 2027 and $76.85B in 2028 (mean, reconciled chip mix; $35.5B and $30.1B at the model's power); idle-power charges in 2028 $1.8B ($7.0B)",
    "replaces": "the grades as a count of documents only, with no rate of arrival; Goldman's global note read for the US as its US figure"
   }
  ],

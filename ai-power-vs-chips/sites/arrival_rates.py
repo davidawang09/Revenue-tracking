@@ -57,6 +57,8 @@ def delivered(y, r, keep_grid_g3=False):
 
 
 H = gap_head.load()
+GAP_ROW_KEYS = ("year", "chip_global", "chip_us", "power_ai", "total_on", "gap", "cum_gap", "energized", "cum_energized",
+                "p_chips_bind", "p_idle_power_end", "idle_chips_end", "idle_power_end")
 simulate, summarize, variant, BASE, CW = H["simulate"], H["summarize"], H["variant"], H["BASE"], H["CW"]
 WCH = H["WEIGHTS"]["reconciled"]["chips"]
 print(f"model head loaded {time.time() - t0:.0f}s"); sys.stdout.flush()
@@ -91,6 +93,8 @@ for c in R["cases"]:
                       idle_chips_end=o[t]["idle_chips_end"], idle_power_end=o[t]["idle_power_end"])
         row[y]["p_year"]["blend"] = round(sum(WCH[ch] * row[y]["p_year"][ch] for ch in CW), 3)
         row[y]["p_counting_stocks"]["blend"] = round(sum(WCH[ch] * row[y]["p_counting_stocks"][ch] for ch in CW), 3)
+    # the gap model's rows for 2026-2030 in each chip path (WORKPLAN row 37): the credit model runs its steps on them
+    row["gap_rows"] = {ch: [{k: rr[k] for k in GAP_ROW_KEYS} for rr in cell[ch]] for ch in CW}
     cases.append(row)
     print(c["id"], row["k"][1:4], row["power_gw"], "p 2027", row["2027"]["p_year"]["ours"], row["2027"]["p_year"]["blend"],
           "p 2028", row["2028"]["p_year"]["ours"], row["2028"]["p_year"]["blend"], "stocks 2028", row["2028"]["p_counting_stocks"]["ours"],
@@ -100,6 +104,10 @@ b = [x for x in cases if x["id"] == "base"][0]
 for y in (2027, 2028):
     assert abs(b[str(y)]["p_year"]["ours"] - base_rows[y]["p_chips_bind"]) < 0.0015, (y, b[str(y)]["p_year"]["ours"], base_rows[y]["p_chips_bind"])
     assert abs(b[str(y)]["p_counting_stocks"]["ours"] - base_rows[y]["p_idle_power_end"]) < 0.0015
+# the base case's rows in our chip path are the model's base rows (same draws): the credit model's base-rate views rest on this
+for rr in b["gap_rows"]["ours"]:
+    for k in ("cum_gap", "gap", "energized"):
+        assert max(abs(u - v) for u, v in zip(rr[k], base_rows[rr["year"]][k])) < 0.05, (rr["year"], k, rr[k], base_rows[rr["year"]][k])
 
 # the centre of the reconciled power paths, for comparison (weights of the reconciled view; P50 path of each world)
 paths = RC["worlds"]["paths"]["power_total_on_p50"]; wp = H["WEIGHTS"]["reconciled"]["power"]
@@ -118,7 +126,8 @@ res = dict(
            "sites/inputs/arrival_base_rates.json. Grades: sites/out/site_ledger.json. power_gw: the power switched on in the year after the rates "
            "and the carry-in. k: power_mult factors on the model for 2026-2030. p_year: chance that the year's chips are less than the year's usable "
            "power (the model's yearly measure), by chip path; blend: the reconciled chip weights. p_counting_stocks: chance that power waits at the "
-           "end of the year, counting chips and power that wait from earlier years. total_on, power_ai, chip_us and the stocks: our chips (p10, p50, p90)."),
+           "end of the year, counting chips and power that wait from earlier years. total_on, power_ai, chip_us and the stocks: our chips (p10, p50, p90). "
+           "gap_rows: the gap model's rows for 2026-2030 (p10, p50, p90) in each chip path, for the credit model's base-rate views."),
     grades_gw={str(y): {g: GR[y][g] for g in "1234"} for y in GR}, totals_gw={str(y): T[y] for y in T}, total_2029_gw=T29,
     break_even={"2027": L["breakeven_2027"], "2028": L["breakeven_2028"]},
     reconciled_power_mix=mix, chip_weights=WCH, cases=cases)

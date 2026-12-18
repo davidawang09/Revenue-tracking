@@ -1,7 +1,7 @@
 """WS17 (2026-12-12): who carries idle chips (2026-2027) and idle power (2028-2030), for a credit reader.
 
 Usage: python3 -I supply/credit/build_credit.py <credit_inputs.json> <gap_results_v4.json> <money_balance.json>
-       <money_inputs.json> <out.json>
+       <money_inputs.json> <out.json> [<outside_reports.json>] [<arrival_base_rates.json>]
 
 1) How much is idle comes from the gap model's current results file (v4.11 since WS22; v4.10 after WS21, v4.9 after WS20). Per scenario (base, power at gov pace) and year, the cum gap (US chips
    minus power for AI, facility GW at design peak) is a two-piece normal fitted to the model's P10 / P50 / P90. Years
@@ -497,6 +497,49 @@ if G.get("recon_grid") and os.path.exists(RECON_PATH):
         t: {"base_total_mean_b": chart[t]["total_mean_b"], "cells_total_mean_b": views["sets"]["inside_view"]["chart_expected_cost_b"][t]["total_mean_b"]}
         for t in chart}
     out["views"] = views
+
+# ---------------- 6) views at on-time base rates (WORKPLAN row 37, 2026-12-18) ----------------
+# The same steps 1-4, run on the gap model's rows for each case of sites/arrival_rates.py (each evidence grade of the 2027
+# and 2028 power cut by the share of 2025-2026 projects that came online on time, and part of the 2027 slip switched on
+# in 2028): our power path with the case's factors, and the four chip paths of the reconciliation with the reconciled chip
+# weights. The case 'base' is the same mix with the model's power as it is, so the move from it is the effect of the rates
+# alone. As in the other views, the tenant shares of idle power use the money model's capex draws, and the 2027 holders of
+# idle chips are the 2027 buyers.
+ARR_PATH = sys.argv[7] if len(sys.argv) > 7 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                                                             "sites", "out", "arrival_base_rates.json")
+if views is not None and os.path.exists(ARR_PATH):
+    ARR = json.load(open(ARR_PATH))
+    if all("gap_rows" in _c for _c in ARR["cases"]):
+        _WCH = ARR["chip_weights"]
+        _br = {"basis": "Steps 1-4 run on the gap model's rows for each case of sites/arrival_rates.py: our power path times the "
+                        "case's factors, the four chip paths of the reconciliation with the reconciled chip weights. 'base' = the "
+                        "same mix with the model's power as it is. Holders of idle chips: the 2027 buyers (money model funding "
+                        "split x US weight x delay tilt), as in the base view.",
+               "source": "sites/out/arrival_base_rates.json", "chip_weights": _WCH, "cases": {}}
+        for _c in ARR["cases"]:
+            _SCb = {_c["id"] + "|" + _ch: {_r["year"]: _r for _r in _rows} for _ch, _rows in _c["gap_rows"].items()}
+            _Wb = {_c["id"] + "|" + _ch: float(_WCH[_ch]) for _ch in _c["gap_rows"] if float(_WCH.get(_ch, 0)) > 0}
+            _Rb = compute(_Wb, _SCb)
+            _s = view_summary(_Rb, _Wb)
+            _s["text"] = _c["text"]
+            _s["power_gw"] = _c["power_gw"]
+            _s["p_chips_limit_blend"] = {_y: _c[_y]["p_year"]["blend"] for _y in ("2027", "2028")}
+            _s["idle_chips_by_holder"] = {_t: {_g: {_k: _Rb["idle_chips"][_t]["by_holder"][_g][_k]
+                                                    for _k in ("share_of_idle", "economic_carry_b", "cash_carry_b",
+                                                               "economic_carry_pct_of_capex", "ebitda_delayed_b")}
+                                               for _g in _Rb["GR"]} for _t in ("2027", "2028")}
+            _br["cases"][_c["id"]] = _s
+        _b0 = _br["cases"].get("base")
+        if _b0:
+            _br["change_from_base"] = {
+                _k: {_t: {"idle_chips_end_p50_gw": round(_v["idle_chips"][_t]["idle_stock_end_gw"][1] - _b0["idle_chips"][_t]["idle_stock_end_gw"][1], 1),
+                          "mean_economic_carry_b": round(_v["idle_chips"][_t]["mean_economic_carry_b"] - _b0["idle_chips"][_t]["mean_economic_carry_b"], 2),
+                          "total_mean_b": round(_v["chart_expected_cost_b"][_t]["total_mean_b"] - _b0["chart_expected_cost_b"][_t]["total_mean_b"], 1)}
+                     for _t in ("2027", "2028", "2029", "2030")}
+                for _k, _v in _br["cases"].items() if _k != "base"}
+        views["base_rates"] = _br
+    else:
+        print("sites/out/arrival_base_rates.json has no gap_rows: run sites/arrival_rates.py again", file=sys.stderr)
 json.dump(out, open(out_path, "w"), indent=1)
 
 # ---------------- console summary ----------------
@@ -546,3 +589,10 @@ if views:
               " ".join("%s: %.1f | %.1f" % (t, sum(_v["chart_expected_cost_b"][t]["chips_by_group_mean_b"].values()),
                                            sum(_v["chart_expected_cost_b"][t]["power_by_group_mean_b"].values())) for t in _v["chart_expected_cost_b"]))
     print("check inside view vs base:", json.dumps(views["check_inside_view_vs_base"]))
+    if views.get("base_rates"):
+        print("views at on-time base rates (idle chips end P50 GW; mean econ carry $B; total mean $B), 2027 | 2028:")
+        for _k, _v in views["base_rates"]["cases"].items():
+            _ic = _v["idle_chips"]
+            print("  %-17s" % _k, " | ".join("%s end %s econ %.2f total %.1f" % (t, _ic[t]["idle_stock_end_gw"], _ic[t]["mean_economic_carry_b"],
+                                                                                 _v["chart_expected_cost_b"][t]["total_mean_b"]) for t in ("2027", "2028")),
+                  "| chips by group 2027", _v["chart_expected_cost_b"]["2027"]["chips_by_group_mean_b"])

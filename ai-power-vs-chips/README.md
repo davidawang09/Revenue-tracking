@@ -2989,6 +2989,77 @@ edge with two decimals. The case that keeps the grid part of grade 3 gets
 from the grade totals is 33.950). `sites/site_ledger.py` has the new helper
 `hue`; no other cell moves.
 
+### Credit at on-time base rates (WORKPLAN row 37; 2026-12-18)
+
+Question: at the on-time rates of row 36, who carries the chips that wait
+for power, and what does it cost?
+
+Answer [E]: at the mid rates the cost of idle chips (depreciation and
+financing) in 2027 is $61.45B (mean), against $35.5B at the model's power on
+the same chip mix. In 2028 it is $76.85B ($30.1B), because the chips that
+wait at the end of 2027 are still waiting for part of 2028. The charges on
+idle power in 2028 fall from $7.0B to $1.8B. So at base rates the cost of the
+build moves forward and changes sides: in 2027-2028 it sits with the holders
+of chips, not with landlords and plant owners.
+
+Method: `sites/arrival_rates.py` now also writes the gap model's rows for
+2026-2030 for each case and chip path (`gap_rows` in
+`sites/out/arrival_base_rates.json`). `supply/credit/build_credit.py` runs
+its steps 1-4 on them (key `views.base_rates`): our power path times each
+case's factors, and the four chip paths with the reconciled chip weights
+(low 0.1, ours 0.45, money x 1.3 0.25, at capacity 0.2). The case `base` is
+the same mix with the model's power as it is, so the move from it is the
+effect of the rates alone. No other credit output moves.
+
+| Mean unless noted; reconciled chip mix | Model's power | Mid rates | Low to high rates |
+|---|---|---|---|
+| Idle chips at end-2027, P50 (P10-P90), GW | 2.8 (0-14.0) | 12.4 (1.8-21.8) | 9.0-17.2 |
+| Hardware value of those chips, P50, $B | 66 | 295 | 214-409 |
+| Cost of idle chips in 2027, $B | 35.5 | 61.45 | 51.0-77.8 |
+| of which financing (cash), P50, $B | 7.9 | 17.3 | 14.0-21.9 |
+| Cost of idle chips in 2028, $B | 30.1 | 76.85 | 56.1-116.6 |
+| Chip orders deferred in 2028, GW ($B) | 0.26 (6.4) | 0.53 (13.0) | 0.38-1.05 |
+| Charges on idle power in 2028 (cash), $B | 7.0 | 1.8 | 0.4-3.3 |
+| Total idle cost, 2027 / 2028, $B | 35.5 / 40.8 | 61.5 / 79.6 | 51.0-77.8 / 61.1-117.2 |
+
+Who carries it in 2027 at the mid rates (cost P50; share of the group's own
+2027 capex, P50 and P90): Microsoft, Alphabet, Amazon and Meta $25.8B (2.4%,
+4.1%); neoclouds and SpaceX/xAI $17.9B (5.75%, 10.5%); OpenAI and Anthropic
+with their SPVs $10.2B (11.7%, 21.4%); Oracle $5.6B (5.6%, 10.0%); sovereign
+and other $1.6B (1.1%, 2.1%). The neoclouds' delayed EBITDA in 2027 is $19.6B
+(P50; $9.1B at the model's power).
+
+Reading [I]: against capex, the labs' SPVs are the most exposed, then the
+levered neoclouds and Oracle; in dollars the four investment-grade buyers
+carry the most, but at about 2% of capex. For a credit book this makes
+2027 energization dates the first test of GPU-backed loans and lab-chain
+compute contracts. Rent: no new run. The rent model's 2027 states already
+have turbines and shells binding and the other power links tight, and in
+2028 chips are still the limit in 70% of runs at the mid rates, so the
+states do not move. Base rates cut the power links' volume in 2027 (the
+work slips with the power), not their margin.
+
+Limits: the holders of idle chips are the 2027 buyers in the money model's
+funding split (x US weight x delay tilt), as in the base view. Chips bought
+for 2027 are not cut when power is late (2027 orders are mostly contracted);
+if buyers defer them or send them abroad, the carry is lower and the risk
+moves to the chip makers' 2028 orders. The credit model fits a two-piece
+normal to each case's quantiles, so its idle-chip P50 (12.4 GW on the chip
+mix) differs a little from the gap model's (12.0 GW in our chip path).
+
+How to run: `sites/arrival_rates.py`, then `supply/credit/build_credit.py`
+(about 70 seconds), then the report. The credit script reads
+`sites/out/arrival_base_rates.json` (an optional 7th argument); without
+`gap_rows` it skips the block and says so.
+
+Files: `sites/arrival_rates.py` (`gap_rows`, and a check that the base
+case's rows in our chip path are the model's base rows),
+`sites/out/arrival_base_rates.json`, `supply/credit/build_credit.py`
+(section 6), `supply/credit/out/credit_balance.json` (`views.base_rates`),
+`docgen/gen_summary_report.py` (the credit line of "What it means", and
+the GPU-lender row of the decision page), `report/` and
+`catalog/`.
+
 ## Model v4: the chip side, counted bottom-up (2026-12-10)
 
 `model/chip_inputs_v4.py` turns workstreams 2-4 into chip inputs;
@@ -3743,7 +3814,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `sites/site_ledger.py` | Named-site ledger and evidence grades: joins the Epoch sites, the WS18 campus phases, the WS7 on-site projects and the sites of `extra_sites.json`, counts each site one time, and compares the result with the model's grid and on-site lines for 2026-2028. For 2027 and 2028 it grades the model's numbers by evidence (named sites, utility documents, air permits), and for 2028 it gives the Texas share and the Texas-freeze cases. Writes `sites/out/site_ledger.tsv`, `sites/out/site_ledger.json` and `report/site_ledger_2027.html` |
 | `sites/texas_freeze.py` | Texas-freeze cases for 2028: runs the cases that `sites/site_ledger.py` writes (`evidence_2028.texas.freeze_cases`) on the gap model's draws, with the chance that chips are the limit in the base case, the inside view and the reconciled view. Runs the part of `model/gap_model_v4.py` before the scenario loop and writes none of the model's outputs. Writes `sites/out/texas_freeze_2028.json`. Order: the ledger, this script, the ledger again |
 | `sites/gap_head.py` | Shared loader: runs the part of `model/gap_model_v4.py` before the scenario loop and returns `simulate`, `summarize`, `variant`, the base, the 5 power worlds, the 4 chip worlds and the two sets of weights; writes none of the model's outputs |
-| `sites/arrival_rates.py` | On-time base rates (WORKPLAN row 36): cuts each evidence grade of the 2027 and 2028 power numbers by the rate that 2025-2026 projects kept, moves a part of the 2027 slip into 2028, and runs seven cases on the gap model's draws (about 45 seconds); its base case must give the stored chances; writes `sites/out/arrival_base_rates.json` (power by year, the chance that chips are the limit by chip world and on the reconciled mix, idle chips and idle power at each year end) |
+| `sites/arrival_rates.py` | On-time base rates (WORKPLAN row 36): cuts each evidence grade of the 2027 and 2028 power numbers by the rate that 2025-2026 projects kept, moves a part of the 2027 slip into 2028, and runs seven cases on the gap model's draws (about 45 seconds); its base case must give the stored chances; writes `sites/out/arrival_base_rates.json` (power by year, the chance that chips are the limit by chip world and on the reconciled mix, idle chips and idle power at each year end); since row 37 also `gap_rows`, the gap model's rows for 2026-2030 in each chip path, for the credit model |
 | `sites/inputs/arrival_base_rates.json` | Hand-kept (2026-12-18): on-time rates by grade (low, mid, high, with basis and label), the seven cases and seven evidence items (Goldman Sachs's US note, SemiAnalysis, Currence, Sightline, Cleanview, Global Energy Monitor, NERC) |
 | `sites/inputs/onsite_permits.json` | Hand-kept (checked again 2026-12-18): air permits and siting approvals for 21 on-site plants (agency, permit, status, MW, tenant, first power, sources), a permit class for each row of the WS7 project list (for 2027 and for 2028), trackers of on-site power, the Texas permit rules, the Texas block for 2028 (SemiAnalysis's Texas share and three facts on a Texas stop), and notes (among them the fuel-cell rule and SpaceX's Starbase application) |
 | `sites/inputs/utility_evidence.json` | Hand-kept: documents of utilities and grid operators by region (nine PJM filings of 2026-09-29 with MW by year, ERCOT's audit and survey, Georgia Power, Duke, APS, Evergy, NV Energy, SRP, OG&E, TVA; checked again 2026-12-18; a kind and a note for 2028 in each region; Georgia Power's load by the winter of 2028/29 as the 2028 date for SERC, and ERCOT's verified Batch Zero base load for the 2028 study year as the 2028 date for ERCOT), checks against independent trackers, and state rules |
@@ -3834,7 +3905,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/bridge_to_grid/build_bridge.py` | Workstream 16 (Monte Carlo): on-site nameplate per GW of facility peak load (overbuild ob) by technology (spare units, hot-day and altitude derates, part-load margin, auxiliaries) and by year over the WS7 delivery mix; the bridge-to-grid double count (bridge share, switch lag, share of equipment that stays); named bridges, rules and gap-model cases; since WS20 its 2029-2030 mix and frames share come from the `ws20` block of the turbines output |
 | `supply/bridge_to_grid/inputs/bridge_inputs.json` | Derate and spare ranges by technology, bridge shares and switch lags, named bridge and on-site sites, and the rules (EPA NSPS KKKKa, PJM CIFP large-load additions, ERCOT Batch Zero), each with its source and label |
 | `supply/bridge_to_grid/out/bridge_balance.json` | Output of the bridge-to-grid script; `gap_model_cases.ws16` feeds `model/gap_model_v4.py` (v4.7) |
-| `supply/credit/build_credit.py` | Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices; (2026-12-18) order deferral from 2028 and `views`: the same steps on the reconciled weights, the outside view, equal weights and the four worlds of `recon/` |
+| `supply/credit/build_credit.py` | Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices; (2026-12-18) order deferral from 2028 and `views`: the same steps on the reconciled weights, the outside view, equal weights and the four worlds of `recon/`; (row 37) `views.base_rates`: the same steps on the base-rate cases of `sites/arrival_rates.py` |
 | `supply/credit/inputs/credit_inputs.json` | Holder and tenant shares, costs of funds, rent, owner, utility-minimum and on-site charges, cancellation shares and costs, exposures, market prices and the obligor map, each with its source and label |
 | `supply/credit/out/credit_balance.json` | Output of the credit script (with `views` by weight set and world from 2026-12-18); it does not feed the gap model |
 | `supply/chains/build_chains.py` | Workstream 18 (Monte Carlo): lab chains site by site; 20 campuses with dated phases and slips, chips per chain from WS4c money x WS12 US weight x funder shares, the fill order (host, second fillers, bring-your-own-chips, re-letting), where idle power lands, eleven cases and the site-ledger split for WS17; (2026-12-18) `views`: the same decomposition on other weight sets and the four worlds |
@@ -3932,7 +4003,8 @@ python3 -I supply/bridge_to_grid/build_bridge.py supply/bridge_to_grid/inputs/br
 python3 -I model/gap_model_v4.py
 # Who carries idle capacity (credit view, workstream 17): reads the v4.11 gap results and the WS4c money model;
 # it does not feed the gap model, so run it after the gap model. Its views block (row 31 (a)) also reads
-# recon/inputs/outside_reports.json (or a 6th argument) and the recon_grid cells of the gap results
+# recon/inputs/outside_reports.json (or a 6th argument) and the recon_grid cells of the gap results. Its base_rates block
+# (row 37) reads sites/out/arrival_base_rates.json (or a 7th argument): run sites/arrival_rates.py before it
 python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json
 # Lab chains, site by site (workstream 18): reads the WS4c money model, the WS12 US-share inputs, the v4.11 gap results
 # and the WS17 inputs; copy its for_credit_model shares into the credit inputs (idle_power.site_ledger) and re-run
