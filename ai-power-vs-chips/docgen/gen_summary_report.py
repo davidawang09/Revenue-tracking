@@ -98,6 +98,8 @@ NV = J("supply/power_street/out/nvda_check.json")          # Nvidia: what the sh
 NVI = J("supply/power_street/inputs/nvda_street.json")     # its hand-kept inputs (price, results, guide, Street EPS, signals)
 AV = J("supply/power_street/out/avgo_check.json")          # Broadcom: what the share price pays for, against our money path (supply/power_street/avgo_check.py; WP73)
 AVI = J("supply/power_street/inputs/avgo_street.json")     # its hand-kept inputs (price, results, guides, outlooks, Street EPS, financing, signals)
+VR = J("supply/power_street/out/vrt_check.json")           # Vertiv: what the share price pays for, against the rent model's cooling-gear link (supply/power_street/vrt_check.py; WP75)
+VRI = J("supply/power_street/inputs/vrt_street.json")      # its hand-kept inputs (price, results, guides, frame, Street targets, signals)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
 U = J("supply/us_share/out/us_share_balance.json")
@@ -749,7 +751,7 @@ def sec_call():
 <h3>What this report is, and what it is not</h3>
 <ul>
 <li><b>It is</b> a bottom-up map of supply, demand, economic rent and credit exposure along the US AI build, from wafers to energized sites. It tells you where the fundamentals point, with ranges and with the evidence grade of each input.</li>
-<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets here; the returns in section 4 are what today’s price earns on each path, not a forecast. For credit, section 1 sets prices reported in the press (to 18 December 2026) against our map; for the memory makers, section 5 does the same with earnings estimates and the share price; for the turbine makers, the PJM plant owners, Nvidia and Broadcom, section 4 does it with the share price (19 December 2026). For other equity, the open question is how much of this path the price already carries.</li>
+<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets here; the returns in section 4 are what today’s price earns on each path, not a forecast. For credit, section 1 sets prices reported in the press (to 18 December 2026) against our map; for the memory makers, section 5 does the same with earnings estimates and the share price; for the turbine makers, the PJM plant owners, Nvidia, Broadcom and Vertiv, section 4 does it with the share price (19 December 2026). For other equity, the open question is how much of this path the price already carries.</li>
 <li><b>Desk research only.</b> We did no expert calls and no channel checks. Primary research on grid energization dates and on HBM allocations would raise conviction most.</li>
 <li><b>Sections 1 to 7 describe the base case of the model.</b> The rent and credit numbers are conditional on it. After the test against outside reports, that case is the most likely of four, not the only one. The decision page and sections 4 and 6 also give the rent and the credit cost in each of the four worlds.</li>
 <li><b>Labels:</b> {lb('F')} fact from a document that we opened in full {DOT} {lb('F2')} or {lb('Fs')} reported number from a secondary source or from search-result text {DOT} {lb('E')} our estimate {DOT} {lb('I')} inference {DOT} {lb('S')} speculation.</li>
@@ -932,6 +934,16 @@ def sec_decision():
          f"(${hu(lk['caps_arrives']['labor_contractors']['2030'], 1)}B); shells fall to ${hue(lk['caps_slow']['shells']['2030'])}B "
          f"(${hue(lk['caps_arrives']['shells']['2030'])}B)",
          "A small hedge for the power-slow worlds"],
+        [("Cooling and electrical gear (Vertiv)", "kw"), f"Power is slow ({pc(slow)})",
+         f"Cooling-gear rent: ${hu(lk['caps_arrives']['cooling_electrical']['2027'], 1)}B in 2027 and ${hu(lk['caps_arrives']['cooling_electrical']['2028'], 1)}B in 2028 when power arrives, "
+         f"${hu(lk['caps_slow']['cooling_electrical']['2027'], 1)}B and ${hu(lk['caps_slow']['cooling_electrical']['2028'], 1)}B when it is slow; "
+         f"${span([lk[w]['cooling_electrical']['2030'] for w in WORLDS], lambda x: hu(x, 1))}B in 2030. On our link path Vertiv{RSQ}s 2027 sales are "
+         f"${hu(VR['display']['revenue_b']['w_arrives']['2027'], 1)}B when power arrives and ${hu(VR['display']['revenue_b']['w_slow']['2027'], 1)}B when it is slow, and the shares are worth "
+         f"${hu(VR['display']['value_per_share']['w_arrives']['k0'])}{NDASH}{hu(VR['display']['value_per_share']['w_arrives']['k1'])} and "
+         f"${hu(VR['display']['value_per_share']['w_slow']['k0'])}{NDASH}{hu(VR['display']['value_per_share']['w_slow']['k1'])} (k = 0 to k = 1)",
+         f"At ${hu(VR['display']['price'])} Vertiv{RSQ}s price pays for its own 2030 frame (about ${hu(VR['display']['frame_end_2030_b'], 1)}B of sales at a 27% margin, kept for good). "
+         f"On our link path a buyer earns {hu(VR['display']['irr_pct']['lead']['k0'], 1)}{NDASH}{hu(VR['display']['irr_pct']['lead']['k1'], 1)}% a year: no long. No short before the 2027 sales guide (February 2027), because our 2027 sales "
+         f"(${hu(VR['display']['revenue_b']['lead']['2027'], 1)}B) are above the frame{RSQ}s (${hu(VR['display']['rule_2027_sales_b']['frame_rate'], 1)}B); the gap is in 2029{NDASH}2030 (section 4)"],
     ]
     pos = table(["Position", "Hurt most when", f"Numbers by world {lb('E')}", f"Stance {lb('I')}"], prow,
                 colw=["18%", "15%", "36%", "31%"])
@@ -991,7 +1003,7 @@ def sec_decision():
 <h3>What to do, by position</h3>
 <p class="kn">Each exposure is hurt in a different world. Numbers are model outputs {lb('E')} across the four worlds; the stance is our inference {lb('I')}.</p>
 {pos}
-<p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1, 4 and 5 compare it with prices for credit, for the turbine makers, the PJM plant owners, Nvidia and Broadcom, and for the memory makers; we have not done this for the other stocks.</p>
+<p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1, 4 and 5 compare it with prices for credit, for the turbine makers, the PJM plant owners, Nvidia, Broadcom and Vertiv, and for the memory makers; we have not done this for the other stocks.</p>
 <h3>Where we differ from the Street</h3>
 <p>{lb('E')} <b>We see less money for chips than the Street does.</b> Buyers’ budgets fund about ${hue(n7['funded_b_p10_p50_p90'][1])}B of Nvidia data-center revenue in calendar 2027 and ${hue(n8['funded_b_p10_p50_p90'][1])}B in 2028.</p>
 <ul class="pts">
@@ -1014,6 +1026,7 @@ def sec_decision():
 {street_plant_owners()}
 {street_nvidia()}
 {street_broadcom()}
+{street_vertiv()}
 </section>"""
 
 
@@ -1640,6 +1653,98 @@ def avgo_street_block():
 <li><b>Conviction: low to medium</b> that the price is rich against our path. The valuation settings move k more than our P10{NDASH}P90 does ({hu(k['money_p90'], 2)}{NDASH}{hu(k['money_p10'], 2)}): across {gm['points']} cases (cost of equity {pcr(va['cost_of_equity'][0], va['cost_of_equity'][-1])}, growth {pcr(va['growth'][0], va['growth'][-1])}, normal margin {pcr(rm['normal'][0], rm['normal'][-1])}, cash conversion {hu(va['cash_conversion'][0], 2)}{NDASH}{hu(va['cash_conversion'][-1], 2)}, price {chr(0xB1)}{pc(va['price_band'])}), k runs from {hu(d['grid_k'][0], 2)} to {hu(d['grid_k'][1], 2)} (median {hu(d['grid_k_median'], 2)}), with k {chr(0x2265)} 1 in {hu(d['grid_share_k_ge_1_pct'])}% {lb('E')}. At a {pc(rm['normal'][0])} normal margin k is {hu(nk['0.2'], 2)}; at {pc(rm['normal'][-1])} it is {hu(nk['0.3'], 2)}. With no fade after 2030 (growth at {pc(va['growth'][1])} from 2031), k is {hu(nf['money'], 2)} and a buyer earns {hu(inf['money']['k0'], 1)}{NDASH}{hu(inf['money']['k1'], 1)}%. What would change it: the Q2 FY2027 AI guide against ${hu(rg['money_p10'], 1)}B, ${hu(rg['money'], 1)}B and ${hu(rg['money_p90'], 1)}B; Broadcom{RSQ}s next FY2028 view against ${hu(f8['broadcom_view'])}B; Google{RSQ}s TPU orders; and the AI margin as rack systems carry more memory.</li>
 </ul>
 <p class="note aft">Method {lb('E')}: value = owner cash flow for 2027{NDASH}2030, then five fade years (2031{NDASH}2035) in which AI growth falls in a straight line to {pc(va['growth'][1])}, then a perpetuity that grows {pc(va['growth'][1])} a year; less net debt (${hu(d['net_debt_b'], 1)}B), plus the cash from 2 November to 31 December less the December dividend (${hu(d['stub_cash_b'], 1)}B). The fade is ours: on every path AI revenue still grows {pcr(min(gr), max(gr))} in 2030. Owner cash flow = (AI revenue {TIMES} AI margin + other chips {TIMES} {pc(co['other_semis_margin'])} + software {TIMES} {pc(co['software_margin'])}) {TIMES} (1 {MINUS} {pc(va['tax_rate'])} tax) {TIMES} {hu(va['cash_conversion'][1], 2)} cash conversion. The AI margin is the normal {pc(rm['normal'][1])} plus the rent model{RSQ}s excess margin (rent {chr(0xF7)} revenue): {hu(xs['2027'], 1)}%, {hu(xs['2028'], 1)}%, {hu(xs['2029'], 1)}% and {hu(xs['2030'], 1)}% in 2027{NDASH}2030 ({hu(d['excess_now_pct'], 1)}% now). After 2030 it is the normal margin plus k {TIMES} the 2030 excess margin. AI revenue = the custom-chip spend of the buyers Broadcom serves (Alphabet, Meta, Anthropic and OpenAI) {TIMES} a {pc(d['xpu_share_2027'])} XPU share (the share that Broadcom{RSQ}s own 2027 outlook takes) + AI networking. The price, the guides, the outlooks and the Street{RSQ}s EPS come from search snippets {lb('Fs')}. The share count ({hu(sh['value'])} million; {hu(sh['range'][0])}{NDASH}{hu(sh['range'][1])} in the range) moves k by {hu(dk, 2)} at most.</p>"""
+
+# ---------------------------------------------------------------- Vertiv (WP75, 19 December 2026) ----
+_VR_ROWS = (("lead", f"The rent model{RSQ}s link path (half a year ahead of our power path; AI share 60%, P50)"),
+            ("lead_ai_p10", "The link path at an AI share of 45%"),
+            ("lead_ai_p90", "The link path at an AI share of 75%"),
+            ("w_arrives", None), ("w_slow", None),
+            ("global_chips", "The link path on the global AI chip build (non-China), not US power"),
+            ("same_year", "The link path counted in the same year as the power (the rule before WP74)"),
+            ("lead_frame_margin", f"The link path{RSQ}s sales at Vertiv{RSQ}s margin frame (27% in 2030)"),
+            ("frame_end", f"Vertiv{RSQ}s frame, end point: its 2030 level from 2025 at 21% a year"),
+            ("frame_rate", f"Vertiv{RSQ}s frame, rate: 21% a year from 2026"))
+
+
+def _vr_label(pid, lab):
+    """Row label: a path name, or one of the two power worlds with its reconciled weight (the money worlds do not move
+    the link's sales)."""
+    if lab:
+        return lab
+    name = "Power arrives" if pid == "w_arrives" else "Power is slow"
+    return f"{name} (both money worlds, {hu(VR['display']['world_prob_pct'][pid])}%)"
+
+
+def _vr_sales_share():
+    """Share of the k = 1 value gap (price less the link path) that the frame's end-point sales close; the rest is the
+    margin frame on the link path's sales. From the raw bridge, rounded once."""
+    b = VR["bridge_k1_per_share"]
+    gap = D_(b["price"]) - D_(b["link_path"])
+    share = (D_(b["sales_to_frame_end"]) - D_(b["margin_to_frame"])) / gap
+    assert Decimal("0.6") <= share <= Decimal("0.73"), share     # the text says "about two thirds"
+    return share
+
+
+def street_vertiv():
+    """Eighth Street item on the Decision page: Vertiv, whose price pays for its own 2030 frame; our cooling-gear link
+    path is worth less, from 2029 (from the display block of vrt_check.json, rounded once from the raw values)."""
+    d = VR["display"]
+    i, k, v, rs, r = d["irr_pct"], d["k_at_10pct"], d["value_per_share"], d["revenue_b"], d["rule_2027_sales_b"]
+    co = VRI["company"]
+    _vr_sales_share()
+    return f"""<p>{lb('I')} <b>Vertiv: the share price pays for Vertiv{RSQ}s own 2030 frame; our cooling-gear path is worth less, from 2029.</b></p>
+<ul class="pts">
+<li>At ${hu(d['price'])} ({_ts_date(co['price']['date'])}) the price is the value of Vertiv{RSQ}s frame end point: about ${hu(d['frame_end_2030_b'], 1)}B of sales in 2030 (21% a year from 2025) at a 27% margin kept for good (k = {hu(k['frame_end'], 2)}) {lb('E')}.</li>
+<li>Our cooling-gear link path (the rent model{RSQ}s P50, half a year ahead of our power path) gives ${hu(rs['lead']['2027'], 1)}B of sales in 2027 and ${hu(rs['lead']['2030'], 1)}B in 2030, with the margin falling from {hu(d['m_now_pct'], 1)}% to {hu(d['margin_pct']['lead']['2030'], 1)}% as idle power slows new orders. On it the shares are worth ${hu(v['lead']['k0'])}{NDASH}{hu(v['lead']['k1'])} and a buyer earns {hu(i['lead']['k0'], 1)}{NDASH}{hu(i['lead']['k1'], 1)}% a year {lb('E')}.</li>
+<li>The gap is after 2028, not in 2027: our 2027 sales are above the frame{RSQ}s (${hu(r['frame_rate'], 1)}B). About two thirds of the gap in value is sales after 2028 and one third is margin {lb('E')}. The Street{RSQ}s average target is ${hu(d['street_avg_target'], 2)} ({d['street_n']} analysts, about 2 December) {lb('Fs')}; we have no citable Street EPS for 2027.</li>
+<li>So there is no long on our path, and no short before the data turn: the near-term data favor the company {lb('I')}.</li>
+<li>The test is the 2027 sales guide (February 2027): about ${hu(r['lead'], 1)}B tracks our link path, about ${hu(r['q4_run_rate_flat'], 1)}B the Q4 run rate held flat (and the frame), ${hu(r['same_year'], 1)}B or more the gear counted in the same year as the power. <a href="#vrt-street">Section 4</a> gives the check.</li>
+</ul>"""
+
+
+def vrt_street_block():
+    """What Vertiv's share price pays for, against the rent model's cooling-gear link (WP75)."""
+    d = VR["display"]
+    i, k, v, ww = d["irr_pct"], d["k_at_10pct"], d["value_per_share"], d["worlds_weighted_irr_pct"]
+    rs, mg, pp, pq, sm = d["revenue_b"], d["margin_pct"], d["parts_b"], d["parts_pct"], d["steady_margin_pct"]
+    br, ng, n30, nr = d["bridge_per_share"], d["need_growth_pct"], d["need_2030_sales_b"], d["need_growth_by_rate_pct"]
+    ep, pe, r, rq, nk = d["eps"], d["pe"], d["rule_2027_sales_b"], d["rule_q_growth_pct"], d["normal_k"]
+    va, rm, gl, co = VR["valuation"], VR["rent_model"], VR["grid_lead"], VR["company"]
+    ci = VRI["company"]
+    q4, sh = ci["q4_2026_guide"]["sales_b"], ci["shares_m"]
+    rows = []
+    for pid, lab in _VR_ROWS:
+        rows.append([_vr_label(pid, lab), f"{hu(rs[pid]['2027'], 1)} / {hu(rs[pid]['2028'], 1)} / {hu(rs[pid]['2030'], 1)}",
+                     f"{hu(mg[pid]['2027'], 1)}% / {hu(mg[pid]['2030'], 1)}%",
+                     f"{hu(i[pid]['k0'], 1)}% / {hu(i[pid]['k1'], 1)}%", hu(k[pid], 2),
+                     f"${hu(v[pid]['k0'])} / ${hu(v[pid]['k1'])}"])
+    t = table([f"Path {lb('E')}", "Sales 2027 / 2028 / 2030 ($B)", "Adjusted operating margin 2027 / 2030",
+               f"Return at ${hu(d['price'])}: k = 0 / k = 1", "k the price pays for at a 10% cost of equity",
+               "Value a share, k = 0 / k = 1"],
+              rows, num=(1, 2, 3, 4, 5), colw=["30%", "16%", "13%", "14%", "13%", "14%"])
+    ss = _vr_sales_share()
+    assert va['fade_years'] == 5, va['fade_years']           # the text says "five fade years"
+    lg = ((D_(VR["paths"]["lead"]["revenue_b"]["2030"]) / D_(co["sales_2026_guide_mid_b"])) ** (D_(1) / D_(4)) - 1)
+    dk = max(abs(D_(x["k"]) - D_(VR["paths"]["lead"]["k_at_hurdle"])) for x in VR["shares_sensitivity"].values())
+    le = chr(0x2264)
+    return f"""
+<h3 id="vrt-street">What the market prices for Vertiv (19 December 2026)</h3>
+<p class="note pre">Conviction: low. Vertiv{RSQ}s results, guides and frame, the share price and the Street{RSQ}s targets come from search results {lb('Fs')}; the paths, values and k are ours {lb('E')}. Source: <code>supply/power_street/out/vrt_check.json</code>.</p>
+<p><b>Vertiv{RSQ}s share price pays for Vertiv{RSQ}s own 2030 frame, not for our cooling-gear path. At ${hu(d['price'])} a buyer earns {hu(i['lead']['k0'], 1)}% a year on our path if the margin goes back to normal after 2030, and {hu(i['lead']['k1'], 1)}% if the 2030 margin is kept for good. On the frame{RSQ}s end point (about ${hu(d['frame_end_2030_b'], 1)}B of sales in 2030 at a 27% margin) the price is fair: {hu(i['frame_end']['k1'], 1)}% at k = 1.</b> We valued Vertiv on its sales by path: the rent model{RSQ}s cooling-gear link (its P50 margin, half a year ahead of our power path, WP74), Vertiv{RSQ}s own long-range frame and the two power worlds. Then we asked how much of the 2030 excess margin (the margin above a normal {pc(rm['normal'][1])}) the price keeps after 2030. k = 0 means the margin goes back to normal; k = 1 means the 2030 margin is kept for good.</p>
+{keep(t)}
+<p class="note aft">Calendar years. The money worlds do not change the link{RSQ}s sales, so the four worlds become two. Weighted over them, a buyer earns {hu(ww['k0'], 1)}% (k = 0) to {hu(ww['k1'], 1)}% (k = 1). Value a share is at a {pc(va['hurdle'])} cost of equity.</p>
+<ul>
+<li><b>Parts of the price</b> {lb('E')}. On the link path at {pc(va['hurdle'])}, the normal business (a {pc(rm['normal'][1])} margin in every year) is worth ${hu(pp['normal_business_b'])}B, {hu(pq['normal_business_b'])}% of the ${hu(d['market_value_b'])}B market value. The excess margin of 2027{NDASH}2030 adds ${hu(pp['rent_2027_2030_b'])}B ({hu(pq['rent_2027_2030_b'])}%). The other ${hu(pp['rent_after_2030_priced_b'])}B ({hu(pq['rent_after_2030_priced_b'])}%) is excess margin after 2030: on the link path{RSQ}s sales the price needs a steady margin of {hu(sm['lead'])}% after 2030, against {hu(mg['lead']['2030'], 1)}% in 2030 on our path. So the price needs more sales than our path, not only a margin that lasts.</li>
+<li><b>Bridge, a share at k = 1</b> {lb('E')}. Our link path gives ${hu(br['link_path'])}. Vertiv{RSQ}s margin frame on the same sales gives ${hu(br['margin_to_frame'])}; the frame{RSQ}s end-point sales give ${hu(br['sales_to_frame_end'])}, the price. Sales after 2028 make up about two thirds of the gap ({pc(ss)}), and the margin about one third.</li>
+<li><b>Growth the price needs</b> {lb('E')}. At k = 1 and a {pc(va['hurdle'])} cost of equity, the price needs sales to grow {hu(ng['frame_margin'], 1)}% a year from 2026 at Vertiv{RSQ}s margin frame (${hu(n30['frame_margin'], 1)}B in 2030), or {hu(ng['rent_margin'], 1)}% at the rent model{RSQ}s margin path (${hu(n30['rent_margin'], 1)}B). Our link path grows {pc(lg, 1)} a year (to ${hu(rs['lead']['2030'], 1)}B). At a 9% or 11% cost of equity the frame needs {hu(nr['frame_0.09'], 1)}% or {hu(nr['frame_0.11'], 1)}%.</li>
+<li><b>Earnings</b> {lb('E')}. On the link path our EPS is ${hu(ep['lead']['2027'], 2)} in 2027 and ${hu(ep['lead']['2028'], 2)} in 2028; on the frame rate ${hu(ep['frame_rate']['2027'], 2)} and ${hu(ep['frame_rate']['2028'], 2)}. At ${hu(d['price'])} the stock trades at {hu(pe['guide_2026'], 1)}{TIMES} the FY2026 guide{RSQ}s adjusted EPS (${hu(d['eps_2026_guide'], 2)}), {hu(pe['lead_2027'], 1)}{TIMES} our 2027 EPS and {hu(pe['lead_2028'], 1)}{TIMES} our 2028 EPS ({hu(pe['frame_rate_2027'], 1)}{TIMES} the frame{RSQ}s 2027). Our EPS falls after 2028 (${hu(ep['lead']['2030'], 2)} in 2030), while the frame{RSQ}s rises to ${hu(ep['frame_rate']['2030'], 2)}. On the 2026 guide our formula gives ${hu(d['eps_2026_formula'], 2)} against Vertiv{RSQ}s ${hu(d['eps_2026_guide'], 2)}. We have no citable Street EPS for 2027 after the Q3 raise; the Street{RSQ}s average target is ${hu(d['street_avg_target'], 2)} ({d['street_n']} analysts, about 2 December) {lb('Fs')}.</li>
+<li><b>What the price pays for</b> {lb('I')}. The price is Vertiv{RSQ}s frame end point with its 27% margin kept for good (k = {hu(k['frame_end'], 2)}). On our link path the price needs {hu(k['lead'], 2)} times the 2030 excess margin kept for good, a steady margin of {hu(sm['lead'])}%: that is a question of sales, not of margin. Only the frame rate (k = {hu(k['frame_rate'], 2)}) leaves room.</li>
+<li><b>What to do.</b> {lb('I')} No long: on our link path a buyer earns {hu(i['lead']['k0'], 1)}{NDASH}{hu(i['lead']['k1'], 1)}% a year ({hu(ww['k0'], 1)}{NDASH}{hu(ww['k1'], 1)}% weighted over the worlds), below the {pc(va['hurdle'])} cost of equity even if the 2030 margin lasts, and the shares are worth ${hu(v['lead']['k0'])}{NDASH}{hu(v['lead']['k1'])}. No short before the 2027 guide: our 2027 sales (${hu(rs['lead']['2027'], 1)}B) are above the frame{RSQ}s (${hu(r['frame_rate'], 1)}B), and organic orders more than doubled in Q3, so the near-term data favor the company. Our case against the price is about 2029{NDASH}2030, when idle power slows new orders; Vertiv{RSQ}s orders and backlog through 2027 are the first test of it. The shares have already fallen {hu(d['fall_from_high_pct'])}% from their high close (about ${hu(d['high_close'])} in May) {lb('Fs')}.</li>
+<li><b>The test in numbers: the 2027 sales guide (with the Q4 2026 results, February 2027).</b> Vertiv guides Q4 2026 sales at ${hu(q4[0], 2)}{NDASH}{hu(q4[1], 2)}B, about {hu(d['rule_over_2026']['q4_run_rate_flat'], 1)}{TIMES} the 2026 average, and expects {ci['outlook_2027']['text']} {lb('Fs')}. From the Q4 guide{RSQ}s midpoint (${hu(co['q4_2026_guide_mid_b'], 2)}B), a 2027 sales guide of about ${hu(r['lead'], 1)}B ({hu(rq['lead'], 1)}% growth a quarter) tracks our link path; about ${hu(r['q4_run_rate_flat'], 1)}B (the Q4 run rate held flat, which is also the frame{RSQ}s 21%) is below it; ${hu(r['lead_ai_p10'], 1)}{NDASH}{hu(r['lead_ai_p90'], 1)}B is our AI-share range (45{NDASH}75%); ${hu(r['same_year'], 1)}B or more ({hu(rq['same_year'], 1)}% a quarter) says the gear tracks the power build in the same year, and we would re-run the rent model with a shorter lead {lb('E')}.</li>
+<li><b>Bear and bull</b> {lb('E')}. Bear: when power is slow, sales are ${hu(rs['w_slow']['2027'], 1)}B in 2027 and ${hu(rs['w_slow']['2030'], 1)}B in 2030, and a buyer earns {hu(i['w_slow']['k0'], 1)}{NDASH}{hu(i['w_slow']['k1'], 1)}%; on the global chip build (not US power) {hu(i['global_chips']['k0'], 1)}{NDASH}{hu(i['global_chips']['k1'], 1)}%. Bull: Vertiv{RSQ}s frame rate gives {hu(i['frame_rate']['k0'], 1)}{NDASH}{hu(i['frame_rate']['k1'], 1)}%; the link counted in the same year {hu(i['same_year']['k0'], 1)}{NDASH}{hu(i['same_year']['k1'], 1)}%. More liquid-cooling content per GW, or faster growth abroad, would lift Vertiv above the link path: the link holds content per GW flat and counts US power only.</li>
+<li><b>Conviction: low</b> that the price is rich against our path. Across {gl['points']} cases (cost of equity {pcr(va['cost_of_equity'][0], va['cost_of_equity'][-1])}, growth {pcr(va['growth'][0], va['growth'][-1])}, normal margin {pcr(rm['normal'][0], rm['normal'][-1])}, cash conversion {hu(va['cash_conversion'][0], 2)}{NDASH}{hu(va['cash_conversion'][-1], 2)}, price {chr(0xB1)}{pc(va['price_band'])}), k runs from {hu(d['grid_k'][0], 2)} to {hu(d['grid_k'][1], 2)} (median {hu(d['grid_k_median'], 2)}); k {le} 1 in {hu(d['grid_share_k_le_1_pct'])}% of cases and k {le} 2 in {hu(d['grid_share_k_le_2_pct'])}% {lb('E')}. The return at k = 1 runs from {hu(d['grid_irr_k1_pct'][0], 1)}% to {hu(d['grid_irr_k1_pct'][1], 1)}%: below {pc(va['hurdle'])} in every case. At a {pc(rm['normal'][0])} normal margin k is {hu(nk['0.09'], 2)}; at {pc(rm['normal'][-1])} it is {hu(nk['0.15'], 2)}. The share count ({hu(sh['value'])} million, our estimate; {hu(sh['range'][0])}{NDASH}{hu(sh['range'][1])} million) moves k by {hu(dk, 2)} at most. Conviction is low because the link{RSQ}s volume is a proxy: it holds content per GW flat and Vertiv{RSQ}s sales outside AI data centers flat. What would change it: the 2027 sales guide against ${hu(r['q4_run_rate_flat'], 1)}B, ${hu(r['lead'], 1)}B and ${hu(r['same_year'], 1)}B; organic orders in Q4 2026; and the 2027 margin guide against the frame{RSQ}s rise.</li>
+</ul>
+<p class="note aft">Method {lb('E')}: value = owner cash flow for 2027{NDASH}2030, then five fade years (2031{NDASH}2035) in which sales growth falls in a straight line to {pc(va['growth'][1])}, then a perpetuity that grows {pc(va['growth'][1])} a year; plus net cash (${hu(d['net_cash_b'], 2)}B at 30 September) and the cash of Q4 2026 (${hu(d['stub_cash_b'], 2)}B). Owner cash flow = sales {TIMES} adjusted operating margin {TIMES} (1 {MINUS} {pc(va['tax_rate'])} tax) {TIMES} {hu(va['cash_conversion'][1], 2)} cash conversion. On the link path, sales = the 2026 guide midpoint (${hu(d['r26_b'], 2)}B) {TIMES} (1 + AI share {TIMES} (the link{RSQ}s volume index {MINUS} 1)); the volume index comes from the rent model (the US power build, half a year ahead), and the margin is the rent model{RSQ}s P50 ({hu(d['m_now_pct'], 1)}% now, {hu(mg['lead']['2030'], 1)}% in 2030). The price, the results, the guides and the frame come from search snippets {lb('Fs')}; the share count is ours.</p>"""
 
 
 # ---------------------------------------------------------------- GPU rents (WP58, 18 December 2026) ----
@@ -2585,6 +2690,7 @@ def sec_rent():
 {ipp_street_block()}
 {nvda_street_block()}
 {avgo_street_block()}
+{vrt_street_block()}
 <h3>What moves the pool</h3>
 {tc}
 <h3>The price valve: what a fall in chip prices buys when money binds</h3>
@@ -2941,7 +3047,7 @@ def sec_solid():
 <li>TSMC N3 and N2 capacity rests on search-result text. It is the least well read of the links that can set 2027.</li>
 <li>Correlations (0.7 from year to year, 0.3 between chips and power) and the 30% weight on the government-pace case are set by judgment.</li>
 <li>The weights of the reconciled view are set by judgment too. With equal weight on each of the 20 worlds the 2028 figure is {pce(RB['equal_weights']['p_chips_bind']['2028'])}, against {pce(RB['reconciled']['p_chips_bind']['2028'])}. Most outside figures came from press reports and search summaries, not from the primary notes.</li>
-<li>No market-price feed. The credit check (section 1), the turbine, plant-owner, Nvidia and Broadcom checks (section 4) and the memory check (section 5) use prices and estimates reported in the press; for other equity the work cannot say what is in the price.</li>
+<li>No market-price feed. The credit check (section 1), the turbine, plant-owner, Nvidia, Broadcom and Vertiv checks (section 4) and the memory check (section 5) use prices and estimates reported in the press; for other equity the work cannot say what is in the price.</li>
 </ul>
 </div>
 </div>
@@ -2987,6 +3093,9 @@ CATALYSTS = [
     ("Mid-Feb 2027 (est.)", "Georgia Power’s quarterly large-load report for the fourth quarter of 2026 (Georgia PSC)",
      "The load that committed customers will draw by the winter of 2028/29: " + hu(_SE8["dated_by_end_2028_gw"][0], 1) + " GW in the reports of November 2025 and May 2026, against " + hu(_SE8_THR, 1) + " GW of SERC grid hookups in our model for 2027 and 2028",
      "Below " + hu(_SE8_THR, 1) + " GW: SERC leaves grade 2 for 2028, and the dated share of 2028 power falls from " + pc(EV28["grades"]["1"]["share"] + EV28["grades"]["2"]["share"]) + " to about " + pc(_SE8_LOW)),
+    ("Mid-Feb 2027 (est.)", "Vertiv Q4 2026 results and the 2027 guide",
+     "The 2027 sales guide against about $" + hu(VR["display"]["rule_2027_sales_b"]["lead"], 1) + "B (the rent model’s cooling-gear link, half a year ahead of our power path), about $" + hu(VR["display"]["rule_2027_sales_b"]["q4_run_rate_flat"], 1) + "B (the Q4 run rate held flat; also Vertiv’s 21% frame) and $" + hu(VR["display"]["rule_2027_sales_b"]["same_year"], 1) + "B (the gear counted in the same year as the power); organic orders and the 2027 margin guide",
+     "Near $" + hu(VR["display"]["rule_2027_sales_b"]["lead"], 1) + "B: the link path holds, and the price still needs Vertiv’s 2030 frame. Near $" + hu(VR["display"]["rule_2027_sales_b"]["q4_run_rate_flat"], 1) + "B or below: fewer halls are fitted for late 2027 and 2028, a sign that power arrives below our path. $" + hu(VR["display"]["rule_2027_sales_b"]["same_year"], 1) + "B or more: the gear tracks the power build in the same year; re-run the rent model with a shorter lead (section 4)"),
     ("Late Feb 2027 (est. 24 Feb)", "Nvidia Q4 FY2027 results and the Q1 FY2028 guide", "Gross margin against the 71–72% guide; the fiscal 2028 outlook, about $" + hue(_NVL["outlook_cy_b_p10_p50_p90"][1]) + "B of data-center revenue in calendar 2027, against the $" + hue(_NVL["funded_b_p10_p50_p90"][1]) + "B that our buyers fund; the Q1 FY2028 revenue guide against about $" + hu(NV["display"]["rule_q1_guide_b"]["money"]) + "B (our money path) and about $" + hu(NV["display"]["rule_q1_guide_b"]["outlook"]) + "B (Nvidia’s outlook)",
      "A lower margin is the price valve at work. An outlook at or above that level says that money is ample. At $" + hu(NV["display"]["price"], 2) + " the share price already pays for our money path; a guide of $140B or more says money is above our P50 (section 4)"),
     ("Feb–Mar 2027, quarterly", "Year-end counts of JLL, Wood Mackenzie and CBRE", "US data-center capacity delivered and under construction. A 2027 pace of 26 GW or more (about 6.5 GW a quarter) supports our power path; 23 GW or less supports the outside median", "Decides whether power arrives or is slow. With the capex guides it selects one of the four worlds in the table above"),

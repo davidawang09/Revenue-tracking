@@ -4754,6 +4754,149 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Vertiv: what the share price pays for, against the rent model's cooling-gear link (WP75; 2026-12-19)
+
+Result [I]: at about $181 (16 December 2026) Vertiv's price pays for Vertiv's
+own long-range frame: sales of about $26.5B in 2030 (about 16% a year from
+2026) at a 27% adjusted operating margin kept for good (k 1.00 at a 10% cost
+of equity). On the rent model's link path (sales follow the US power build
+half a year ahead: $19.2B in 2027 and $22.9B in 2030; the margin holds at
+25.2% to 2028 and falls to 22% in 2030, when idle power slows new orders)
+the shares are worth $78-116, and a buyer at today's price earns 4.9-7.0% a
+year. The price needs 2.75 times the 2030 excess margin kept for good. With
+Vertiv's margin frame on our sales the value is still $136 a share. On our
+model the price leaves no margin of safety: no long. Not a short before
+February 2027 either: our 2027 path ($19.2B) is above the frame's ($17.7B),
+so the 2027 guide is more likely to beat the frame than to miss it. Our case
+against the price is about 2029-2030. Conviction in the reading: low. The
+call, its weights and its conviction do not change, and no model number
+moves.
+
+Method [E] (`supply/power_street/vrt_check.py`):
+- Sales paths for 2027-2030 from the 2026 guide midpoint ($14.65B): the rent
+  model's link path, $14.65B x (1 + a x (D - 1)), with D the US power build
+  half a year on (WP74) and a the link's AI share (45% / 60% / 75%); the
+  same-year path (the rule before WP74); the two power cases of the
+  reconciliation's worlds (the two money worlds of each case share one power
+  path); the link path on the global (non-China) chip build; and Vertiv's
+  frame as a rate (21% a year from 2026) and as an end point (its 2030 level
+  from 2025, about $26.5B, in equal steps).
+- Margin on the rent model's paths: the normal 12% + (25.2% - 12%) x the
+  cooling link's reported multiplier (1.0 in 2027-2028, 0.87 in 2029, 0.76
+  in 2030). In the worlds the multiplier moves with the world's link rent per
+  unit of volume: where power is slow the link stays tight and the multiplier
+  is 1.56x the base's by 2030. Frame paths: 24.0% (the 2026 guide midpoint)
+  to 27% in 2030 in a straight line.
+- Owner cash flow = sales x margin x (1 - 20% tax) x 0.85 cash conversion
+  (grid 0.75-0.95; in Q3 2026 adjusted free cash flow of $652M was 0.75 of
+  about $0.87B of after-tax adjusted operating profit). After 2030 sales
+  growth fades over five years to g = 2%, then a perpetuity with the normal
+  margin + k x the 2030 excess margin. Plus net cash ($0.78B at 30
+  September 2026) and the cash of Q4 2026 ($0.76B, E). Mid-year discounting.
+
+The return at today's price, by path [E] (sales in $B, adjusted operating
+margin in brackets):
+
+| Path | 2027 | 2030 | Return, k = 0 | Return, k = 1 | k at 10% | Value a share, k = 0 / 1 |
+|---|---|---|---|---|---|---|
+| The link path, AI share 45% | 18.1 (25.2%) | 20.8 (22.0%) | 4.6% | 6.5% | 3.25 | $72 / $105 |
+| The link path (P50, AI share 60%) | 19.2 (25.2%) | 22.9 (22.0%) | 4.9% | 7.0% | 2.75 | $78 / $116 |
+| The link path, AI share 75% | 20.4 (25.2%) | 24.9 (22.0%) | 5.2% | 7.5% | 2.34 | $85 / $126 |
+| The same-year path (before WP74) | 23.3 (25.2%) | 30.7 (22.0%) | 6.1% | 8.7% | 1.55 | $103 / $153 |
+| World: power is slow | 14.1 (25.4%) | 15.5 (27.7%) | 3.9% | 6.1% | 3.15 | $57 / $97 |
+| World: power arrives | 19.5 (25.3%) | 23.3 (22.1%) | 5.0% | 7.0% | 2.70 | $79 / $117 |
+| The link path on the global chip build | 16.7 (25.2%) | 19.8 (22.0%) | 4.6% | 6.5% | 3.28 | $70 / $104 |
+| The link path's sales at Vertiv's margin frame | 19.2 (24.8%) | 22.9 (27.0%) | 5.0% | 8.0% | 1.80 | $81 / $136 |
+| Vertiv's frame, end point | 17.0 (24.8%) | 26.5 (27.0%) | 6.1% | 10.0% | 1.00 | $100 / $181 |
+| Vertiv's frame, rate (21% a year) | 17.7 (24.8%) | 31.4 (27.0%) | 7.3% | 11.9% | 0.55 | $123 / $228 |
+
+- Weighted over the worlds (power arrives 65%, power is slow 35%): 4.6%
+  (k = 0) and 6.7% (k = 1).
+- The parts of the $70B price on the link path at 10%: the normal business
+  $25B (35%); the excess margin of 2027-2030 $6B (8%); the excess margin
+  after 2030 that the price pays for $40B (57%).
+- Bridge at k = 1, a share: the link path $116; with Vertiv's margin frame
+  on the same sales $136; with the frame's end-point sales $181, which is
+  the price. Sales after 2028 make up about two thirds of the gap ($45 of
+  $65) and the margin about one third ($21).
+- The growth the price needs at k = 1: 15.9% a year from 2026 at Vertiv's
+  margin frame (2030 sales $26.4B), or 19.9% at the rent model's margin path
+  ($30.3B). At a 9% or 11% cost of equity: 12.9% or 18.7% at the frame
+  margin. The link path grows 11.8% a year to 2030, most of it in 2027.
+- EPS and P/E at $181: 25.3x the FY2026 guide's adjusted EPS ($7.15); 18.1x
+  our 2027 EPS on the link path ($10.00) and 16.3x in 2028 ($11.11); 20.0x
+  the frame's 2027 EPS ($9.05). Our 2027 EPS is above the frame's; our
+  2029-2030 EPS falls ($10.73 and $10.39) while the frame's rises ($14.05
+  and $17.49 on the rate path).
+- Grid (243 points: cost of equity 9-11%, growth 1-3%, normal margin 9-15%,
+  cash conversion 0.75-0.95, price +/-15%): k from 0.69 to 7.03 (median
+  2.71); k is 1 or less in 1% of the points. Returns: 2.7-7.7% at k = 0 and
+  4.8-9.6% at k = 1, below 10% in every point.
+
+Reading rule [E]: calendar-2027 sales = the Q4 2026 guide midpoint ($4.41B)
+x (q + q^2 + q^3 + q^4). A 2027 sales guide (February 2027) of about $19.2B
+tracks the link path (3.5% a quarter; $18.1-20.4B over the AI-share range);
+about $17.7B is the Q4 run rate held flat, which is also the frame's 21%;
+$23.3B or more points to the same-year path (11.4% a quarter), which WP74
+replaced. A guide at or above $19.2B fits our 2027 and says little about
+2029-2030: the test of our case against the price is the order trend in
+2028 and the US power build for 2029-2030.
+
+What else bears on it [F, secondary]:
+- The price fell about 52% from a 12-month high close of about $376 (May
+  2026) and about 43% over six months; it rose 7.7% on 16 December
+  (Trefis).
+- The Street's average target is $308.68 from 25 analysts (21 Buy, 3 Hold,
+  1 Sell; Benzinga, about 2 December). No citable 2027 EPS consensus after
+  the Q3 raise is in hand.
+- Q3 2026: sales +61% (organic +55%); organic orders more than doubled;
+  adjusted operating margin 25.2%; the FY2026 sales guide raised by $650M;
+  the adjusted EPS guide $7.10-7.20. For 2027 Vertiv said "continued
+  significant above-market organic sales growth and further margin
+  expansion".
+- Net cash about $0.78B and liquidity $6.2B at 30 September 2026.
+
+Limits: the link volume follows the US power build only. It holds content
+per GW flat and Vertiv's sales outside AI data centers flat, and it gives
+sales outside the US no path of their own (on the global chip build the
+path is lower: $19.8B in 2030). The margin path is the rent model's P50.
+The price is an estimate from a reported move; the share count (388
+million) is our estimate; the fade after 2030 is ours.
+
+Files: `supply/power_street/inputs/vrt_street.json` (hand-kept: valuation
+settings, company facts, the Q3 2026 results, the FY2026 and Q4 2026
+guides, the 2027 outlook in words, the long-range frame, the Street's
+average target, the reading-rule basis, 7 signals and 10 sources, each with
+its label), `supply/power_street/vrt_check.py` (22 checks; "checks failed
+0"), the outputs `supply/power_street/out/vrt_check.json` (with a `display`
+block rounded once from the raw values) and `.md`; `catalog/registry.json`
+(new asset `vrt_street_check`: 51 assets), `catalog/out/` (51 assets in 301
+files; ledger 58 rows), `docgen/gen_rent_tab.py` (the market-check note),
+`docgen/gen_db_tab.py` (the model map now names the market checks of
+WP68-WP75), `docgen/gen_summary_report.py` (the Vertiv block, the position
+row and the dated events), `report/`.
+
+A fix from WP74: the main tab's position table still gave the contractor
+rent by world from before WP74. It now gives $12.5B when power is slow and
+$8.6B when it arrives, in 2030 (the rent model's output; was $17.4B and
+$12.3B). The summary report already had the WP74 numbers.
+
+How to run: the rent chain (section "How to run"), then
+`python3 -I supply/power_street/vrt_check.py` from `ai-power-vs-chips/`
+(under 1 second; it reads the rent inputs and output and the gap results, so
+run it after the rent script). No gap-model run.
+
+Sources: https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Third-Quarter-2026-with-Net-Sales-Growth-of-61-Organic-Orders-Growth-over-100-and-Diluted-EPS-Growth-of-91-Adjusted-Diluted-EPS-Growth-of-78-Raises-Full-Year-2026-Guidance-Across-All-Key-Metrics/ [F, secondary] ;
+https://www.sec.gov/Archives/edgar/data/0001674101/000162828026067707/q32026exhibit991vrt10282026.htm [F, secondary] ;
+https://www.benzinga.com/node/62664061 [F, secondary] ;
+https://cryptobriefing.com/vertiv-20-22-revenue-growth-2030/ [F, secondary] ;
+https://quartr.com/events/vertiv-holdings-co-vrt-q3-2026_ozNH5KWH [F, secondary] ;
+https://www.earningswhispers.com/article/VRT/2610281445 [F, secondary] ;
+https://www.trefis.com/stock/vrt/articles/635902/what-is-behind-the-move-in-vertiv-stock-2/2026-12-17 [F, secondary] ;
+https://www.fool.com/investing/2026/10/28/why-vertiv-stock-soared-today/ [F, secondary] ;
+https://jp.benzinga.com/quote/VRT/price-targets [F, secondary] ;
+https://fourweekmba.com/ai-vertiv-lifts-2026-sales-guide-by-650m-as-its-orders-double/ [F, secondary] .
+
 ### Rent model: the cooling-gear and contractor links lead the power build (WP74; 2026-12-19)
 
 Result [E]: the cooling-gear link and the contractor link now count their
@@ -10424,6 +10567,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/power_street/inputs/avgo_street.json` | WP73 inputs (hand-kept): valuation settings, company facts (price, shares, cash, debt, Q4 FY2026 results by segment, the Q1 FY2027 guide, the fiscal 2027 AI outlook and the fiscal 2028 view, capital return), the Street's FY2027 EPS and targets, the Anthropic vehicle and its residual-value support, the reading-rule settings, 7 signals and 25 sources, each with its label |
 | `supply/power_street/out/avgo_check.json` | Output of the WP73 check: paths, returns, k, parts of the price, EPS and P/E, grid, sensitivities, reading rules, the vehicle, signals, checks and a `display` block |
 | `supply/power_street/out/avgo_check.md` | Summary tables of the WP73 check |
+| `supply/power_street/vrt_check.py` | WP75 check (2026-12-19; no random draws): what Vertiv's share price pays for, against the rent model's cooling-gear link (with the half-year lead of WP74) and Vertiv's long-range frame. Sales on ten paths (the link path at AI share 45% / 60% / 75%; the same-year path; the two power cases of the worlds; the link path on the global chip build; the link path's sales at Vertiv's margin frame; the frame as an end point and as a rate); margin = normal + the rent model's excess margin times the link's multiplier, or the frame's margin; owner cash flow to 2030, a five-year fade to g, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; a bridge from the link path to the price; the growth the price needs; EPS and P/E; a grid; a reading rule for the 2027 sales guide. Output `supply/power_street/out/vrt_check.json` and `.md`; feeds no model |
+| `supply/power_street/inputs/vrt_street.json` | WP75 inputs (hand-kept): valuation settings, company facts (price, shares, cash, debt, the Q3 2026 results, the FY2026 and Q4 2026 guides, the 2027 outlook in words, the long-range frame, 2025 sales), the frame's reading, the Street's average target, the reading-rule basis, 7 signals and 10 sources, each with its label |
+| `supply/power_street/out/vrt_check.json` | Output of the WP75 check: paths, returns, k, parts of the price, the bridge, the growth needed, EPS and P/E, grid, sensitivities, reading rule, signals, checks and a `display` block |
+| `supply/power_street/out/vrt_check.md` | Summary tables of the WP75 check |
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and three neocloud money cases on the chip inputs and the gap model (common random numbers; the script asserts the saved base). Inputs hand-kept (6 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
@@ -10627,6 +10774,8 @@ python3 -I supply/power_street/ipp_check.py
 python3 -I supply/power_street/nvda_check.py
 # WP73: Broadcom against our money path (reads the money output and the rent inputs and output: run it after the rent script)
 python3 -I supply/power_street/avgo_check.py
+# WP75: Vertiv against the rent model's cooling-gear link (reads the rent inputs and output and the gap results: run it after the rent script)
+python3 -I supply/power_street/vrt_check.py
 # Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output; run it last
 python3 -I catalog/build_audit_2027_2028.py
 # Doc tabs (when a number moved): text of the rent tab and the database tab, and the code of the rent chart.

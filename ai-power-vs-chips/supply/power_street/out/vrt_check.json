@@ -1,0 +1,1511 @@
+{
+ "_about": "WP75: what Vertiv's share price pays for, against the rent model's cooling-gear link (with the half-year lead of WP74) and Vertiv's own long-range frame. Every number here is E (computed); inputs carry their own labels in vrt_street.json.",
+ "as_of": "2026-12-19",
+ "valuation_date": "2026-12-16",
+ "valuation": {
+  "cost_of_equity": [
+   0.09,
+   0.1,
+   0.11
+  ],
+  "growth": [
+   0.01,
+   0.02,
+   0.03
+  ],
+  "tax_rate": 0.2,
+  "cash_conversion": [
+   0.75,
+   0.85,
+   0.95
+  ],
+  "hurdle": 0.1,
+  "price_band": 0.15,
+  "fade_years": 5,
+  "basis": "Value of the shares = owner cash flow for 2027-2030 on each path, then five fade years (2031-2035) in which sales growth falls in a straight line from the path's 2030 growth to g, then a perpetuity that grows at g; plus net cash at 30 September 2026 and the cash of Q4 2026. Owner cash flow = sales x adjusted operating margin x (1 - tax) x cash conversion. Margin on the rent model's paths = the normal margin + the excess margin, where the excess margin = (the margin now - the normal margin) x the cooling link's reported multiplier (P50) for each year; after 2030 = the normal margin + k x the 2030 excess margin. k = 0: the margin returns to normal after 2030; k = 1: the 2030 excess margin is kept for good. Mid-year discounting from the valuation date. Tax 20% (E): the FY2026 guide of $3,475-3,555M of adjusted operating profit and $7.10-7.20 of adjusted EPS on about 388M shares gives about 20% after small net interest. Cash conversion 0.75-0.95, central 0.85 (E): Q3 2026 adjusted free cash flow of $652M against about $0.87B of after-tax adjusted operating profit is 0.75 in a quarter of 55% organic growth; slower growth frees working capital. Growth after the fade 1-3%, central 2% (E). Cost of equity 9-11% (E). Net interest for EPS: 5% on the debt less 4% on the cash (E). Price band +/-15% around the price for the grid, wider than for Nvidia and Broadcom because the 17-18 December closes are not in hand (E)."
+ },
+ "company": {
+  "price": 181.0,
+  "price_date": "2026-12-16",
+  "shares_m": 388.0,
+  "market_value_b": 70.2,
+  "net_cash_b": 0.78,
+  "net_interest_b": -0.0019,
+  "stub_cash_b": 0.756,
+  "sales_2026_guide_mid_b": 14.649999999999999,
+  "margin_2026_guide_mid": 0.24,
+  "eps_2026_guide_mid": 7.15,
+  "q4_2026_guide_mid_b": 4.413
+ },
+ "rent_model": {
+  "run_rate_b": 17.25,
+  "run_rate_over_2026": 1.178,
+  "margin_now": [
+   0.245,
+   0.252,
+   0.258
+  ],
+  "normal": [
+   0.09,
+   0.12,
+   0.15
+  ],
+  "ai_share": [
+   0.45,
+   0.6,
+   0.75
+  ],
+  "lead_years": 0.5,
+  "reported_multiplier_p50": {
+   "2027": 1.0,
+   "2028": 1.0,
+   "2029": 0.87,
+   "2030": 0.76
+  },
+  "rent_path_p50_b": {
+   "2027": 5.5,
+   "2028": 6.1,
+   "2029": 5.4,
+   "2030": 4.8
+  },
+  "volume_index_p50": {
+   "2027": 1.21,
+   "2028": 1.34,
+   "2029": 1.39,
+   "2030": 1.44
+  },
+  "state_used": {
+   "2027": "tight",
+   "2028": "tight",
+   "2029": "loose",
+   "2030": "loose"
+  },
+  "power_build_base": {
+   "2026": 1.0,
+   "2027": 1.98148,
+   "2028": 2.55556,
+   "2029": 2.7037,
+   "2030": 2.82099
+  },
+  "driver_lead_base": {
+   "2027": 1.52174,
+   "2028": 1.76398,
+   "2029": 1.853,
+   "2030": 1.93338
+  },
+  "driver_same_year_base": {
+   "2027": 1.98148,
+   "2028": 2.55556,
+   "2029": 2.7037,
+   "2030": 2.82099
+  },
+  "world_power_build": {
+   "w_arrives": {
+    "2026": 1.0432,
+    "2027": 1.9815,
+    "2028": 2.642,
+    "2029": 2.8025,
+    "2030": 2.9012
+   },
+   "w_slow": {
+    "2026": 0.9506,
+    "2027": 1.3765,
+    "2028": 1.4198,
+    "2029": 1.537,
+    "2030": 1.6049
+   }
+  },
+  "world_multiplier_ratio": {
+   "w_arrives": {
+    "2027": 1.0049,
+    "2028": 0.9911,
+    "2029": 0.9948,
+    "2030": 1.0027
+   },
+   "w_slow": {
+    "2027": 1.0167,
+    "2028": 1.1533,
+    "2029": 1.356,
+    "2030": 1.5634
+   }
+  },
+  "world_groups": {
+   "w_arrives": [
+    "caps_arrives",
+    "ample_arrives"
+   ],
+   "w_slow": [
+    "ample_slow",
+    "caps_slow"
+   ]
+  },
+  "world_prob": {
+   "w_arrives": 0.65,
+   "w_slow": 0.35
+  }
+ },
+ "frame": {
+  "growth": 0.21,
+  "sales_2025_b": 10.2,
+  "end_2030_b": 26.456,
+  "step_end": 1.15924,
+  "margin": {
+   "2027": 0.2475,
+   "2028": 0.255,
+   "2029": 0.2625,
+   "2030": 0.27
+  },
+  "basis": "Two readings of Vertiv's frame (F2 inputs, E paths). (1) Rate: sales grow 21% a year (the middle of 20-22%) from the 2026 guide midpoint ($14.65B) to 2030. (2) End point: the frame's 2030 level from 2025 (about $10.2B x 1.21^5 = about $26.5B), reached in equal steps from 2026; 2026 already grew about 44%, so the end point needs less growth after 2026 than the rate. Margin on both: from the 2026 guide midpoint (24.0%) in a straight line to 27% in 2030."
+ },
+ "paths": {
+  "lead_ai_p10": {
+   "label": "the rent model's link path, AI share 45%",
+   "revenue_b": {
+    "2027": 18.09,
+    "2028": 19.69,
+    "2029": 20.27,
+    "2030": 20.8
+   },
+   "margin": {
+    "2027": 0.252,
+    "2028": 0.252,
+    "2029": 0.2348,
+    "2030": 0.2203
+   },
+   "excess_margin": {
+    "2027": 0.132,
+    "2028": 0.132,
+    "2029": 0.1148,
+    "2030": 0.1003
+   },
+   "rent_b": {
+    "2027": 2.39,
+    "2028": 2.6,
+    "2029": 2.33,
+    "2030": 2.09
+   },
+   "op_income_b": {
+    "2027": 4.56,
+    "2028": 4.96,
+    "2029": 4.76,
+    "2030": 4.58
+   },
+   "growth_2027": 0.2348,
+   "growth_2030": 0.0261,
+   "irr_k0": 0.0462,
+   "irr_k1": 0.0649,
+   "k_at_hurdle": 3.251,
+   "k_reading": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "value_k0_b": 27.8,
+   "value_k1_b": 40.8,
+   "value_normal_b": 22.5,
+   "value_k0_per_share": 71.6,
+   "value_k1_per_share": 105.2,
+   "steady_margin": 0.4461,
+   "eps": {
+    "2027": 9.403,
+    "2028": 10.233,
+    "2029": 9.82,
+    "2030": 9.454
+   }
+  },
+  "lead": {
+   "label": "the rent model's link path (half-year lead, AI share 60%)",
+   "revenue_b": {
+    "2027": 19.24,
+    "2028": 21.37,
+    "2029": 22.15,
+    "2030": 22.85
+   },
+   "margin": {
+    "2027": 0.252,
+    "2028": 0.252,
+    "2029": 0.2348,
+    "2030": 0.2203
+   },
+   "excess_margin": {
+    "2027": 0.132,
+    "2028": 0.132,
+    "2029": 0.1148,
+    "2030": 0.1003
+   },
+   "rent_b": {
+    "2027": 2.54,
+    "2028": 2.82,
+    "2029": 2.54,
+    "2030": 2.29
+   },
+   "op_income_b": {
+    "2027": 4.85,
+    "2028": 5.38,
+    "2029": 5.2,
+    "2030": 5.04
+   },
+   "growth_2027": 0.313,
+   "growth_2030": 0.0319,
+   "irr_k0": 0.0493,
+   "irr_k1": 0.0697,
+   "k_at_hurdle": 2.748,
+   "k_reading": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "value_k0_b": 30.4,
+   "value_k1_b": 44.9,
+   "value_normal_b": 24.6,
+   "value_k0_per_share": 78.3,
+   "value_k1_per_share": 115.7,
+   "steady_margin": 0.3957,
+   "eps": {
+    "2027": 9.999,
+    "2028": 11.105,
+    "2029": 10.728,
+    "2030": 10.386
+   }
+  },
+  "lead_ai_p90": {
+   "label": "the rent model's link path, AI share 75%",
+   "revenue_b": {
+    "2027": 20.38,
+    "2028": 23.04,
+    "2029": 24.02,
+    "2030": 24.91
+   },
+   "margin": {
+    "2027": 0.252,
+    "2028": 0.252,
+    "2029": 0.2348,
+    "2030": 0.2203
+   },
+   "excess_margin": {
+    "2027": 0.132,
+    "2028": 0.132,
+    "2029": 0.1148,
+    "2030": 0.1003
+   },
+   "rent_b": {
+    "2027": 2.69,
+    "2028": 3.04,
+    "2029": 2.76,
+    "2030": 2.5
+   },
+   "op_income_b": {
+    "2027": 5.14,
+    "2028": 5.81,
+    "2029": 5.64,
+    "2030": 5.49
+   },
+   "growth_2027": 0.3913,
+   "growth_2030": 0.0368,
+   "irr_k0": 0.0524,
+   "irr_k1": 0.0746,
+   "k_at_hurdle": 2.336,
+   "k_reading": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "value_k0_b": 33.0,
+   "value_k1_b": 48.9,
+   "value_normal_b": 26.8,
+   "value_k0_per_share": 85.1,
+   "value_k1_per_share": 126.1,
+   "steady_margin": 0.3544,
+   "eps": {
+    "2027": 10.594,
+    "2028": 11.977,
+    "2029": 11.636,
+    "2030": 11.318
+   }
+  },
+  "same_year": {
+   "label": "the link path counted in the same year (the rule before WP74)",
+   "revenue_b": {
+    "2027": 23.28,
+    "2028": 28.32,
+    "2029": 29.63,
+    "2030": 30.66
+   },
+   "margin": {
+    "2027": 0.252,
+    "2028": 0.252,
+    "2029": 0.2348,
+    "2030": 0.2203
+   },
+   "excess_margin": {
+    "2027": 0.132,
+    "2028": 0.132,
+    "2029": 0.1148,
+    "2030": 0.1003
+   },
+   "rent_b": {
+    "2027": 3.07,
+    "2028": 3.74,
+    "2029": 3.4,
+    "2030": 3.08
+   },
+   "op_income_b": {
+    "2027": 5.87,
+    "2028": 7.14,
+    "2029": 6.96,
+    "2030": 6.75
+   },
+   "growth_2027": 0.5889,
+   "growth_2030": 0.0348,
+   "irr_k0": 0.0605,
+   "irr_k1": 0.0871,
+   "k_at_hurdle": 1.552,
+   "k_reading": "more than the 2030 excess margin kept for good",
+   "value_k0_b": 39.9,
+   "value_k1_b": 59.4,
+   "value_normal_b": 32.4,
+   "value_k0_per_share": 102.8,
+   "value_k1_per_share": 153.2,
+   "steady_margin": 0.2757,
+   "eps": {
+    "2027": 12.098,
+    "2028": 14.72,
+    "2029": 14.349,
+    "2030": 13.93
+   }
+  },
+  "w_slow": {
+   "label": "world: power is slow (both money worlds)",
+   "revenue_b": {
+    "2027": 14.1,
+    "2028": 14.58,
+    "2029": 15.12,
+    "2030": 15.53
+   },
+   "margin": {
+    "2027": 0.2542,
+    "2028": 0.2722,
+    "2029": 0.2757,
+    "2030": 0.2768
+   },
+   "excess_margin": {
+    "2027": 0.1342,
+    "2028": 0.1522,
+    "2029": 0.1557,
+    "2030": 0.1568
+   },
+   "rent_b": {
+    "2027": 1.89,
+    "2028": 2.22,
+    "2029": 2.36,
+    "2030": 2.44
+   },
+   "op_income_b": {
+    "2027": 3.59,
+    "2028": 3.97,
+    "2029": 4.17,
+    "2030": 4.3
+   },
+   "growth_2027": -0.0373,
+   "growth_2030": 0.0271,
+   "irr_k0": 0.0395,
+   "irr_k1": 0.0614,
+   "k_at_hurdle": 3.147,
+   "k_reading": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "value_k0_b": 22.2,
+   "value_k1_b": 37.4,
+   "value_normal_b": 17.2,
+   "value_k0_per_share": 57.2,
+   "value_k1_per_share": 96.5,
+   "steady_margin": 0.6136,
+   "eps": {
+    "2027": 7.396,
+    "2028": 8.186,
+    "2029": 8.602,
+    "2030": 8.87
+   }
+  },
+  "w_arrives": {
+   "label": "world: power arrives (both money worlds)",
+   "revenue_b": {
+    "2027": 19.49,
+    "2028": 21.91,
+    "2029": 22.68,
+    "2030": 23.27
+   },
+   "margin": {
+    "2027": 0.2526,
+    "2028": 0.2508,
+    "2029": 0.2342,
+    "2030": 0.2206
+   },
+   "excess_margin": {
+    "2027": 0.1326,
+    "2028": 0.1308,
+    "2029": 0.1142,
+    "2030": 0.1006
+   },
+   "rent_b": {
+    "2027": 2.59,
+    "2028": 2.87,
+    "2029": 2.59,
+    "2030": 2.34
+   },
+   "op_income_b": {
+    "2027": 4.92,
+    "2028": 5.5,
+    "2029": 5.31,
+    "2030": 5.13
+   },
+   "growth_2027": 0.3304,
+   "growth_2030": 0.0261,
+   "irr_k0": 0.0496,
+   "irr_k1": 0.0703,
+   "k_at_hurdle": 2.697,
+   "k_reading": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "value_k0_b": 30.7,
+   "value_k1_b": 45.4,
+   "value_normal_b": 24.9,
+   "value_k0_per_share": 79.2,
+   "value_k1_per_share": 117.0,
+   "steady_margin": 0.3913,
+   "eps": {
+    "2027": 10.157,
+    "2028": 11.335,
+    "2029": 10.956,
+    "2030": 10.587
+   }
+  },
+  "global_chips": {
+   "label": "the link path on the global AI chip build (non-China), not US power",
+   "revenue_b": {
+    "2027": 16.66,
+    "2028": 17.73,
+    "2029": 18.72,
+    "2030": 19.81
+   },
+   "margin": {
+    "2027": 0.252,
+    "2028": 0.252,
+    "2029": 0.2348,
+    "2030": 0.2203
+   },
+   "excess_margin": {
+    "2027": 0.132,
+    "2028": 0.132,
+    "2029": 0.1148,
+    "2030": 0.1003
+   },
+   "rent_b": {
+    "2027": 2.2,
+    "2028": 2.34,
+    "2029": 2.15,
+    "2030": 1.99
+   },
+   "op_income_b": {
+    "2027": 4.2,
+    "2028": 4.47,
+    "2029": 4.4,
+    "2030": 4.36
+   },
+   "growth_2027": 0.1373,
+   "growth_2030": 0.0581,
+   "irr_k0": 0.0461,
+   "irr_k1": 0.0647,
+   "k_at_hurdle": 3.276,
+   "k_reading": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "value_k0_b": 27.1,
+   "value_k1_b": 40.3,
+   "value_normal_b": 22.2,
+   "value_k0_per_share": 69.8,
+   "value_k1_per_share": 103.8,
+   "steady_margin": 0.4486,
+   "eps": {
+    "2027": 8.661,
+    "2028": 9.216,
+    "2029": 9.069,
+    "2030": 9.003
+   }
+  },
+  "lead_frame_margin": {
+   "label": "the link path's sales at Vertiv's margin frame (to 27% in 2030)",
+   "revenue_b": {
+    "2027": 19.24,
+    "2028": 21.37,
+    "2029": 22.15,
+    "2030": 22.85
+   },
+   "margin": {
+    "2027": 0.2475,
+    "2028": 0.255,
+    "2029": 0.2625,
+    "2030": 0.27
+   },
+   "excess_margin": {
+    "2027": 0.1275,
+    "2028": 0.135,
+    "2029": 0.1425,
+    "2030": 0.15
+   },
+   "rent_b": {
+    "2027": 2.45,
+    "2028": 2.88,
+    "2029": 3.16,
+    "2030": 3.43
+   },
+   "op_income_b": {
+    "2027": 4.76,
+    "2028": 5.45,
+    "2029": 5.81,
+    "2030": 6.17
+   },
+   "growth_2027": 0.313,
+   "growth_2030": 0.0319,
+   "irr_k0": 0.0498,
+   "irr_k1": 0.0797,
+   "k_at_hurdle": 1.799,
+   "k_reading": "more than the 2030 excess margin kept for good",
+   "value_k0_b": 31.2,
+   "value_k1_b": 52.9,
+   "value_normal_b": 24.6,
+   "value_k0_per_share": 80.5,
+   "value_k1_per_share": 136.4,
+   "steady_margin": 0.3898,
+   "eps": {
+    "2027": 9.82,
+    "2028": 11.237,
+    "2029": 11.991,
+    "2030": 12.727
+   }
+  },
+  "frame_end": {
+   "label": "Vertiv's frame, end point: its 2030 level from 2025 at 21% a year",
+   "revenue_b": {
+    "2027": 16.98,
+    "2028": 19.69,
+    "2029": 22.82,
+    "2030": 26.46
+   },
+   "margin": {
+    "2027": 0.2475,
+    "2028": 0.255,
+    "2029": 0.2625,
+    "2030": 0.27
+   },
+   "excess_margin": {
+    "2027": 0.1275,
+    "2028": 0.135,
+    "2029": 0.1425,
+    "2030": 0.15
+   },
+   "rent_b": {
+    "2027": 2.17,
+    "2028": 2.66,
+    "2029": 3.25,
+    "2030": 3.97
+   },
+   "op_income_b": {
+    "2027": 4.2,
+    "2028": 5.02,
+    "2029": 5.99,
+    "2030": 7.14
+   },
+   "growth_2027": 0.1592,
+   "growth_2030": 0.1592,
+   "irr_k0": 0.0615,
+   "irr_k1": 0.1001,
+   "k_at_hurdle": 0.997,
+   "k_reading": "about the 2030 excess margin kept for good",
+   "value_k0_b": 39.0,
+   "value_k1_b": 70.3,
+   "value_normal_b": 32.3,
+   "value_k0_per_share": 100.4,
+   "value_k1_per_share": 181.2,
+   "steady_margin": 0.2696,
+   "eps": {
+    "2027": 8.67,
+    "2028": 10.355,
+    "2029": 12.356,
+    "2030": 14.732
+   }
+  },
+  "frame_rate": {
+   "label": "Vertiv's frame, rate: 21% a year from 2026",
+   "revenue_b": {
+    "2027": 17.73,
+    "2028": 21.45,
+    "2029": 25.95,
+    "2030": 31.4
+   },
+   "margin": {
+    "2027": 0.2475,
+    "2028": 0.255,
+    "2029": 0.2625,
+    "2030": 0.27
+   },
+   "excess_margin": {
+    "2027": 0.1275,
+    "2028": 0.135,
+    "2029": 0.1425,
+    "2030": 0.15
+   },
+   "rent_b": {
+    "2027": 2.26,
+    "2028": 2.9,
+    "2029": 3.7,
+    "2030": 4.71
+   },
+   "op_income_b": {
+    "2027": 4.39,
+    "2028": 5.47,
+    "2029": 6.81,
+    "2030": 8.48
+   },
+   "growth_2027": 0.21,
+   "growth_2030": 0.21,
+   "irr_k0": 0.0728,
+   "irr_k1": 0.1188,
+   "k_at_hurdle": 0.554,
+   "k_reading": "part of the 2030 excess margin after 2030",
+   "value_k0_b": 47.8,
+   "value_k1_b": 88.3,
+   "value_normal_b": 40.3,
+   "value_k0_per_share": 123.1,
+   "value_k1_per_share": 227.5,
+   "steady_margin": 0.2032,
+   "eps": {
+    "2027": 9.05,
+    "2028": 11.281,
+    "2029": 14.051,
+    "2030": 17.486
+   }
+  }
+ },
+ "worlds_irr": {
+  "w_arrives": {
+   "p_world": 0.65,
+   "irr_k0": 0.0496,
+   "irr_k1": 0.0703
+  },
+  "w_slow": {
+   "p_world": 0.35,
+   "irr_k0": 0.0395,
+   "irr_k1": 0.0614
+  }
+ },
+ "worlds_weighted_irr": {
+  "irr_k0": 0.046,
+  "irr_k1": 0.0672
+ },
+ "parts_of_price_b": {
+  "normal_business_b": 24.6,
+  "rent_2027_2030_b": 5.8,
+  "rent_after_2030_priced_b": 39.8
+ },
+ "bridge_k1_b": {
+  "link_path": 44.9,
+  "margin_to_frame": 52.9,
+  "sales_to_frame_end": 70.3,
+  "price": 70.2
+ },
+ "bridge_k1_per_share": {
+  "link_path": 115.7,
+  "margin_to_frame": 136.4,
+  "sales_to_frame_end": 181.2,
+  "price": 181.0
+ },
+ "growth_needed_k1": {
+  "frame_margin": 0.159,
+  "rent_margin": 0.1989
+ },
+ "growth_needed_k1_2030_sales_b": {
+  "frame_margin": 26.43,
+  "rent_margin": 30.26
+ },
+ "growth_needed_k1_by_rate": {
+  "frame_0.09": 0.1288,
+  "frame_0.10": 0.159,
+  "frame_0.11": 0.1869,
+  "rent_0.09": 0.1677,
+  "rent_0.10": 0.1989,
+  "rent_0.11": 0.2278
+ },
+ "eps_2026_formula_check": 7.253,
+ "pe": {
+  "guide_2026": 25.31,
+  "lead_2027": 18.1,
+  "lead_2028": 16.3,
+  "frame_rate_2027": 20.0,
+  "frame_rate_2028": 16.04,
+  "same_year_2027": 14.96
+ },
+ "street": {
+  "avg_target": 308.68,
+  "n": 25,
+  "buy": 21,
+  "hold": 3,
+  "sell": 1,
+  "date": "about 2 December 2026",
+  "label": "F2",
+  "basis": "Average analyst price target $308.68 from 25 analysts (21 Buy, 3 Hold, 1 Sell) (Benzinga price targets). No citable 2027 EPS consensus after the Q3 raise is in hand."
+ },
+ "grid_lead": {
+  "points": 243,
+  "k_min": 0.687,
+  "k_p10": 1.5757,
+  "k_median": 2.7069,
+  "k_p90": 4.282,
+  "k_max": 7.034,
+  "share_k_at_or_below_1": 0.0123,
+  "share_k_at_or_below_2": 0.2305,
+  "irr_points": 81,
+  "irr_none": 0,
+  "irr_k0": [
+   0.0274,
+   0.0766
+  ],
+  "irr_k1": [
+   0.0482,
+   0.0957
+  ]
+ },
+ "shares_sensitivity": {
+  "380": {
+   "k": 2.6486,
+   "irr_k1": 0.0708
+  },
+  "395": {
+   "k": 2.8359,
+   "irr_k1": 0.0688
+  }
+ },
+ "normal_sensitivity": {
+  "0.09": {
+   "normal": 0.09,
+   "k": 2.4902,
+   "steady_margin": 0.3966,
+   "irr_k0": 0.0425,
+   "irr_k1": 0.0683
+  },
+  "0.12": {
+   "normal": 0.12,
+   "k": 2.7485,
+   "steady_margin": 0.3957,
+   "irr_k0": 0.0493,
+   "irr_k1": 0.0697
+  },
+  "0.15": {
+   "normal": 0.15,
+   "k": 3.1586,
+   "steady_margin": 0.3949,
+   "irr_k0": 0.0558,
+   "irr_k1": 0.0712
+  }
+ },
+ "reading_rule": {
+  "rows": {
+   "q4_run_rate_flat": {
+    "cy2027_sales_b": 17.652,
+    "q_growth": 1.0,
+    "over_2026": 1.2049
+   },
+   "frame_end": {
+    "cy2027_sales_b": 16.9828,
+    "q_growth": 0.9846,
+    "over_2026": 1.1592
+   },
+   "frame_rate": {
+    "cy2027_sales_b": 17.7265,
+    "q_growth": 1.0017,
+    "over_2026": 1.21
+   },
+   "lead_ai_p10": {
+    "cy2027_sales_b": 18.0896,
+    "q_growth": 1.0098,
+    "over_2026": 1.2348
+   },
+   "lead": {
+    "cy2027_sales_b": 19.2361,
+    "q_growth": 1.0347,
+    "over_2026": 1.313
+   },
+   "lead_ai_p90": {
+    "cy2027_sales_b": 20.3826,
+    "q_growth": 1.0584,
+    "over_2026": 1.3913
+   },
+   "same_year": {
+    "cy2027_sales_b": 23.2772,
+    "q_growth": 1.1138,
+    "over_2026": 1.5889
+   }
+  },
+  "q4_2026_guide_mid_b": 4.413,
+  "basis": "Calendar-2027 sales = the Q4 2026 sales guide midpoint ($4.413B) x (q + q^2 + q^3 + q^4), where q is a steady quarter-on-quarter growth (E). Solve q for each 2027 path. Vertiv's 2027 sales guide (with the Q4 2026 results, February 2027) is read against these: the Q4 run rate held flat ($17.65B), the frame rate (21%), the rent model's link path at AI share 45% / 60% / 75% (the half-year lead) and the same-year path (before WP74)."
+ },
+ "signals": [
+  {
+   "id": "q3_beat_raise",
+   "what": "Q3 2026 sales $4.31B (+61%; organic +55%); adjusted operating margin 25.2% (+290 bp); organic orders more than doubled; FY2026 sales guide raised by $650M to $14.45-14.85B and adjusted EPS to $7.10-7.20 (Vertiv; Benzinga; FourWeekMBA)",
+   "label": "F2",
+   "reading": "The rent model's margin now (25.2%) is this quarter's margin. Orders that more than double point to 2027 sales above the Q4 run rate held flat."
+  },
+  {
+   "id": "q4_guide",
+   "what": "Q4 2026 sales guide $4.31-4.51B, organic growth about 50% (Vertiv)",
+   "label": "F2",
+   "reading": "x4 = about 1.2x the 2026 average. The same-year path (1.59x) needs about 11% more sales each quarter through 2027; the half-year lead (1.31x) needs about 3.5% (WP74)."
+  },
+  {
+   "id": "outlook_2027",
+   "what": "2027: continued significant above-market organic sales growth and further margin expansion (Q3 2026 call; Quartr)",
+   "label": "F2",
+   "reading": "Qualitative. It fits the lead path (+31% in 2027 at a held 25.2% margin) and the frame (+21%, margin up). The February 2027 guide is the test."
+  },
+  {
+   "id": "long_range",
+   "what": "Long-range frame (May 2026): organic growth 20-22% a year 2025-2030; adjusted operating margin 27% or more in 2030 (Crypto Briefing)",
+   "label": "F2",
+   "reading": "The frame's margin rises to 2030; the rent model's falls from 2029 (22% in 2030), when idle power slows new orders. The bridge in the check shows that sales after 2028 make up more of the gap in value than the margin does."
+  },
+  {
+   "id": "price_fall",
+   "what": "Shares about $181 on 16 December (+7.7% that day) against a 12-month high close of about $376 (May); down about 43% over six months (Trefis)",
+   "label": "F2",
+   "reading": "The market has taken out about half of the peak value. What the price still pays for is the question of this check."
+  },
+  {
+   "id": "street_targets",
+   "what": "Average target $308.68 from 25 analysts (21 Buy, 3 Hold, 1 Sell), about 2 December (Benzinga)",
+   "label": "F2",
+   "reading": "The targets sit about 70% above the price; no citable 2027 EPS consensus after the Q3 raise is in hand, so the check reads the price against paths, not against the Street's EPS."
+  },
+  {
+   "id": "balance_sheet",
+   "what": "Net cash at 30 September 2026: cash $3.51B and short-term investments $0.20B against long-term debt of $2.93B; liquidity $6.2B (Earnings Whispers)",
+   "label": "F2",
+   "reading": "No balance-sheet limit on the case; net cash is about $2 a share."
+  }
+ ],
+ "display": {
+  "price": 181.0,
+  "market_value_b": 70.0,
+  "net_cash_b": 0.78,
+  "stub_cash_b": 0.76,
+  "r26_b": 14.65,
+  "high_close": 376.0,
+  "fall_from_high_pct": 52.0,
+  "irr_pct": {
+   "lead_ai_p10": {
+    "k0": 4.6,
+    "k1": 6.5
+   },
+   "lead": {
+    "k0": 4.9,
+    "k1": 7.0
+   },
+   "lead_ai_p90": {
+    "k0": 5.2,
+    "k1": 7.5
+   },
+   "same_year": {
+    "k0": 6.1,
+    "k1": 8.7
+   },
+   "w_slow": {
+    "k0": 3.9,
+    "k1": 6.1
+   },
+   "w_arrives": {
+    "k0": 5.0,
+    "k1": 7.0
+   },
+   "global_chips": {
+    "k0": 4.6,
+    "k1": 6.5
+   },
+   "lead_frame_margin": {
+    "k0": 5.0,
+    "k1": 8.0
+   },
+   "frame_end": {
+    "k0": 6.1,
+    "k1": 10.0
+   },
+   "frame_rate": {
+    "k0": 7.3,
+    "k1": 11.9
+   }
+  },
+  "worlds_weighted_irr_pct": {
+   "k0": 4.6,
+   "k1": 6.7
+  },
+  "k_at_10pct": {
+   "lead_ai_p10": 3.25,
+   "lead": 2.75,
+   "lead_ai_p90": 2.34,
+   "same_year": 1.55,
+   "w_slow": 3.15,
+   "w_arrives": 2.7,
+   "global_chips": 3.28,
+   "lead_frame_margin": 1.8,
+   "frame_end": 1.0,
+   "frame_rate": 0.55
+  },
+  "k_reading": {
+   "lead_ai_p10": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "lead": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "lead_ai_p90": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "same_year": "more than the 2030 excess margin kept for good",
+   "w_slow": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "w_arrives": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "global_chips": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
+   "lead_frame_margin": "more than the 2030 excess margin kept for good",
+   "frame_end": "about the 2030 excess margin kept for good",
+   "frame_rate": "part of the 2030 excess margin after 2030"
+  },
+  "steady_margin_pct": {
+   "lead_ai_p10": 45.0,
+   "lead": 40.0,
+   "lead_ai_p90": 35.0,
+   "same_year": 28.0,
+   "w_slow": 61.0,
+   "w_arrives": 39.0,
+   "global_chips": 45.0,
+   "lead_frame_margin": 39.0,
+   "frame_end": 27.0,
+   "frame_rate": 20.0
+  },
+  "margin_pct": {
+   "lead_ai_p10": {
+    "2027": 25.2,
+    "2028": 25.2,
+    "2029": 23.5,
+    "2030": 22.0
+   },
+   "lead": {
+    "2027": 25.2,
+    "2028": 25.2,
+    "2029": 23.5,
+    "2030": 22.0
+   },
+   "lead_ai_p90": {
+    "2027": 25.2,
+    "2028": 25.2,
+    "2029": 23.5,
+    "2030": 22.0
+   },
+   "same_year": {
+    "2027": 25.2,
+    "2028": 25.2,
+    "2029": 23.5,
+    "2030": 22.0
+   },
+   "w_slow": {
+    "2027": 25.4,
+    "2028": 27.2,
+    "2029": 27.6,
+    "2030": 27.7
+   },
+   "w_arrives": {
+    "2027": 25.3,
+    "2028": 25.1,
+    "2029": 23.4,
+    "2030": 22.1
+   },
+   "global_chips": {
+    "2027": 25.2,
+    "2028": 25.2,
+    "2029": 23.5,
+    "2030": 22.0
+   },
+   "lead_frame_margin": {
+    "2027": 24.8,
+    "2028": 25.5,
+    "2029": 26.3,
+    "2030": 27.0
+   },
+   "frame_end": {
+    "2027": 24.8,
+    "2028": 25.5,
+    "2029": 26.3,
+    "2030": 27.0
+   },
+   "frame_rate": {
+    "2027": 24.8,
+    "2028": 25.5,
+    "2029": 26.3,
+    "2030": 27.0
+   }
+  },
+  "revenue_b": {
+   "lead_ai_p10": {
+    "2027": 18.1,
+    "2028": 19.7,
+    "2029": 20.3,
+    "2030": 20.8
+   },
+   "lead": {
+    "2027": 19.2,
+    "2028": 21.4,
+    "2029": 22.1,
+    "2030": 22.9
+   },
+   "lead_ai_p90": {
+    "2027": 20.4,
+    "2028": 23.0,
+    "2029": 24.0,
+    "2030": 24.9
+   },
+   "same_year": {
+    "2027": 23.3,
+    "2028": 28.3,
+    "2029": 29.6,
+    "2030": 30.7
+   },
+   "w_slow": {
+    "2027": 14.1,
+    "2028": 14.6,
+    "2029": 15.1,
+    "2030": 15.5
+   },
+   "w_arrives": {
+    "2027": 19.5,
+    "2028": 21.9,
+    "2029": 22.7,
+    "2030": 23.3
+   },
+   "global_chips": {
+    "2027": 16.7,
+    "2028": 17.7,
+    "2029": 18.7,
+    "2030": 19.8
+   },
+   "lead_frame_margin": {
+    "2027": 19.2,
+    "2028": 21.4,
+    "2029": 22.1,
+    "2030": 22.9
+   },
+   "frame_end": {
+    "2027": 17.0,
+    "2028": 19.7,
+    "2029": 22.8,
+    "2030": 26.5
+   },
+   "frame_rate": {
+    "2027": 17.7,
+    "2028": 21.4,
+    "2029": 26.0,
+    "2030": 31.4
+   }
+  },
+  "revenue_b0": {
+   "lead_ai_p10": {
+    "2027": 18.0,
+    "2028": 20.0,
+    "2029": 20.0,
+    "2030": 21.0
+   },
+   "lead": {
+    "2027": 19.0,
+    "2028": 21.0,
+    "2029": 22.0,
+    "2030": 23.0
+   },
+   "lead_ai_p90": {
+    "2027": 20.0,
+    "2028": 23.0,
+    "2029": 24.0,
+    "2030": 25.0
+   },
+   "same_year": {
+    "2027": 23.0,
+    "2028": 28.0,
+    "2029": 30.0,
+    "2030": 31.0
+   },
+   "w_slow": {
+    "2027": 14.0,
+    "2028": 15.0,
+    "2029": 15.0,
+    "2030": 16.0
+   },
+   "w_arrives": {
+    "2027": 19.0,
+    "2028": 22.0,
+    "2029": 23.0,
+    "2030": 23.0
+   },
+   "global_chips": {
+    "2027": 17.0,
+    "2028": 18.0,
+    "2029": 19.0,
+    "2030": 20.0
+   },
+   "lead_frame_margin": {
+    "2027": 19.0,
+    "2028": 21.0,
+    "2029": 22.0,
+    "2030": 23.0
+   },
+   "frame_end": {
+    "2027": 17.0,
+    "2028": 20.0,
+    "2029": 23.0,
+    "2030": 26.0
+   },
+   "frame_rate": {
+    "2027": 18.0,
+    "2028": 21.0,
+    "2029": 26.0,
+    "2030": 31.0
+   }
+  },
+  "growth_2027_pct": {
+   "lead_ai_p10": 23.0,
+   "lead": 31.0,
+   "lead_ai_p90": 39.0,
+   "same_year": 59.0,
+   "w_slow": -4.0,
+   "w_arrives": 33.0,
+   "global_chips": 14.0,
+   "lead_frame_margin": 31.0,
+   "frame_end": 16.0,
+   "frame_rate": 21.0
+  },
+  "growth_2030_pct": {
+   "lead_ai_p10": 3.0,
+   "lead": 3.0,
+   "lead_ai_p90": 4.0,
+   "same_year": 3.0,
+   "w_slow": 3.0,
+   "w_arrives": 3.0,
+   "global_chips": 6.0,
+   "lead_frame_margin": 3.0,
+   "frame_end": 16.0,
+   "frame_rate": 21.0
+  },
+  "value_per_share": {
+   "lead_ai_p10": {
+    "k0": 72.0,
+    "k1": 105.0
+   },
+   "lead": {
+    "k0": 78.0,
+    "k1": 116.0
+   },
+   "lead_ai_p90": {
+    "k0": 85.0,
+    "k1": 126.0
+   },
+   "same_year": {
+    "k0": 103.0,
+    "k1": 153.0
+   },
+   "w_slow": {
+    "k0": 57.0,
+    "k1": 97.0
+   },
+   "w_arrives": {
+    "k0": 79.0,
+    "k1": 117.0
+   },
+   "global_chips": {
+    "k0": 70.0,
+    "k1": 104.0
+   },
+   "lead_frame_margin": {
+    "k0": 81.0,
+    "k1": 136.0
+   },
+   "frame_end": {
+    "k0": 100.0,
+    "k1": 181.0
+   },
+   "frame_rate": {
+    "k0": 123.0,
+    "k1": 228.0
+   }
+  },
+  "parts_b": {
+   "normal_business_b": 25.0,
+   "rent_2027_2030_b": 6.0,
+   "rent_after_2030_priced_b": 40.0
+  },
+  "bridge_per_share": {
+   "link_path": 116.0,
+   "margin_to_frame": 136.0,
+   "sales_to_frame_end": 181.0,
+   "price": 181.0
+  },
+  "parts_pct": {
+   "normal_business_b": 35.0,
+   "rent_2027_2030_b": 8.0,
+   "rent_after_2030_priced_b": 57.0
+  },
+  "need_growth_pct": {
+   "frame_margin": 15.9,
+   "rent_margin": 19.9
+  },
+  "need_2030_sales_b": {
+   "frame_margin": 26.4,
+   "rent_margin": 30.3
+  },
+  "need_growth_by_rate_pct": {
+   "frame_0.09": 12.9,
+   "frame_0.10": 15.9,
+   "frame_0.11": 18.7,
+   "rent_0.09": 16.8,
+   "rent_0.10": 19.9,
+   "rent_0.11": 22.8
+  },
+  "eps": {
+   "lead": {
+    "2027": 10.0,
+    "2028": 11.11,
+    "2029": 10.73,
+    "2030": 10.39
+   },
+   "same_year": {
+    "2027": 12.1,
+    "2028": 14.72,
+    "2029": 14.35,
+    "2030": 13.93
+   },
+   "frame_rate": {
+    "2027": 9.05,
+    "2028": 11.28,
+    "2029": 14.05,
+    "2030": 17.49
+   },
+   "frame_end": {
+    "2027": 8.67,
+    "2028": 10.35,
+    "2029": 12.36,
+    "2030": 14.73
+   },
+   "lead_ai_p10": {
+    "2027": 9.4,
+    "2028": 10.23,
+    "2029": 9.82,
+    "2030": 9.45
+   },
+   "lead_ai_p90": {
+    "2027": 10.59,
+    "2028": 11.98,
+    "2029": 11.64,
+    "2030": 11.32
+   }
+  },
+  "eps_2026_guide": 7.15,
+  "eps_2026_formula": 7.25,
+  "pe": {
+   "guide_2026": 25.3,
+   "lead_2027": 18.1,
+   "lead_2028": 16.3,
+   "frame_rate_2027": 20.0,
+   "frame_rate_2028": 16.0,
+   "same_year_2027": 15.0
+  },
+  "street_avg_target": 308.68,
+  "street_n": 25,
+  "grid_k": [
+   0.69,
+   7.03
+  ],
+  "grid_k_median": 2.71,
+  "grid_share_k_le_1_pct": 1.0,
+  "grid_share_k_le_2_pct": 23.0,
+  "grid_irr_k0_pct": [
+   2.7,
+   7.7
+  ],
+  "grid_irr_k1_pct": [
+   4.8,
+   9.6
+  ],
+  "normal_k": {
+   "0.09": 2.49,
+   "0.12": 2.75,
+   "0.15": 3.16
+  },
+  "rule_2027_sales_b": {
+   "q4_run_rate_flat": 17.7,
+   "frame_end": 17.0,
+   "frame_rate": 17.7,
+   "lead_ai_p10": 18.1,
+   "lead": 19.2,
+   "lead_ai_p90": 20.4,
+   "same_year": 23.3
+  },
+  "rule_q_growth_pct": {
+   "q4_run_rate_flat": 0.0,
+   "frame_end": -1.5,
+   "frame_rate": 0.2,
+   "lead_ai_p10": 1.0,
+   "lead": 3.5,
+   "lead_ai_p90": 5.8,
+   "same_year": 11.4
+  },
+  "rule_over_2026": {
+   "q4_run_rate_flat": 1.2,
+   "frame_end": 1.16,
+   "frame_rate": 1.21,
+   "lead_ai_p10": 1.23,
+   "lead": 1.31,
+   "lead_ai_p90": 1.39,
+   "same_year": 1.59
+  },
+  "world_prob_pct": {
+   "w_arrives": 65.0,
+   "w_slow": 35.0
+  },
+  "m_now_pct": 25.2,
+  "normal_pct": 12.0,
+  "frame_end_2030_b": 26.5,
+  "_about": "Rounded half-up once from the raw values, to the places that the doc and the summary report show."
+ },
+ "checks": [
+  {
+   "check": "the rent model's Vertiv run rate is 4 x the Q3 2026 sales",
+   "ok": true,
+   "detail": [
+    17.25,
+    4.313
+   ]
+  },
+  {
+   "check": "the run rate / the run-rate factor is the 2026 guide midpoint",
+   "ok": true,
+   "detail": [
+    14.643,
+    14.649999999999999
+   ]
+  },
+  {
+   "check": "the rent model's margin now (P50) is the Q3 2026 adjusted operating margin",
+   "ok": true,
+   "detail": [
+    0.252,
+    0.252
+   ]
+  },
+  {
+   "check": "WP74: the cooling link leads the power build by half a year",
+   "ok": true,
+   "detail": 0.5
+  },
+  {
+   "check": "the link's reported volume index / (1 + a x (D - 1)) is the same in every year (the WP72 restatement), so the driver recomputed here is the rent model's",
+   "ok": true,
+   "detail": {
+    "2027": 0.9215,
+    "2028": 0.9188,
+    "2029": 0.9194,
+    "2030": 0.9231
+   }
+  },
+  {
+   "check": "WP74 numbers: the lead path's 2027 sales are 1.31x the 2026 average and the same-year path's 1.59x",
+   "ok": true,
+   "detail": [
+    1.313,
+    1.5889
+   ]
+  },
+  {
+   "check": "the Q4 2026 guide midpoint x4 is about 1.2x the 2026 average",
+   "ok": true,
+   "detail": 1.2049
+  },
+  {
+   "check": "the two money worlds of each power case share one power path and one cooling rent path",
+   "ok": true,
+   "detail": {
+    "w_arrives": [
+     "caps_arrives",
+     "ample_arrives"
+    ],
+    "w_slow": [
+     "ample_slow",
+     "caps_slow"
+    ]
+   }
+  },
+  {
+   "check": "the worlds' probabilities sum to 1",
+   "ok": true,
+   "detail": 1.0
+  },
+  {
+   "check": "our EPS formula on the FY2026 guide midpoint is within 3% of the guide's adjusted EPS midpoint",
+   "ok": true,
+   "detail": [
+    7.253,
+    7.15
+   ]
+  },
+  {
+   "check": "the frame's 2030 end point is 2025 sales x 1.21^5",
+   "ok": true,
+   "detail": 26.456
+  },
+  {
+   "check": "value is linear in k",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the value at the solved k equals the market value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the return at the solved k equals the cost of equity used to solve it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the return is higher at k = 1 than at k = 0 on every path (the 2030 excess margin is positive)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the parts of the price add up to the market value",
+   "ok": true,
+   "detail": 70.228
+  },
+  {
+   "check": "growth below the cost of equity on the whole grid",
+   "ok": true,
+   "detail": [
+    0.03,
+    0.09
+   ]
+  },
+  {
+   "check": "the reading rule's growth solves calendar 2027 for each target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the growth the price needs solves the market value at k = 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the bridge ends at the frame's end point, whose k at 10% is about 1 (the price)",
+   "ok": true,
+   "detail": 0.997
+  },
+  {
+   "check": "the global chip build grows less than the US power build from 2026 to 2030 (so it does not lift the link path)",
+   "ok": true,
+   "detail": [
+    1.8148,
+    2.821
+   ]
+  },
+  {
+   "check": "in a world where power is slow the link stays tighter, so its multiplier is at least the base's from 2029",
+   "ok": true,
+   "detail": {
+    "2027": 1.017,
+    "2028": 1.153,
+    "2029": 1.18,
+    "2030": 1.188
+   }
+  }
+ ],
+ "checks_failed": []
+}

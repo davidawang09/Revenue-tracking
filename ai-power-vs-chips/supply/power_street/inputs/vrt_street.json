@@ -1,0 +1,285 @@
+{
+ "_about": "Hand-kept inputs for the Vertiv market check (WP75): what Vertiv's share price pays for, against the rent model's cooling-gear link (cooling_electrical, with the half-year lead of WP74) and Vertiv's own long-range frame. Labels: F = page or PDF read in full; F2 = search result text; E = our estimate; S = scenario. Edit with an exact replace and an assert that the old text occurs once; never re-dump.",
+ "as_of": "2026-12-19",
+ "valuation_date": "2026-12-16",
+ "valuation": {
+  "cost_of_equity": [
+   0.09,
+   0.1,
+   0.11
+  ],
+  "growth": [
+   0.01,
+   0.02,
+   0.03
+  ],
+  "tax_rate": 0.2,
+  "cash_conversion": [
+   0.75,
+   0.85,
+   0.95
+  ],
+  "price_band": 0.15,
+  "fade_years": 5,
+  "coupon_on_debt": 0.05,
+  "yield_on_cash": 0.04,
+  "basis": "Value of the shares = owner cash flow for 2027-2030 on each path, then five fade years (2031-2035) in which sales growth falls in a straight line from the path's 2030 growth to g, then a perpetuity that grows at g; plus net cash at 30 September 2026 and the cash of Q4 2026. Owner cash flow = sales x adjusted operating margin x (1 - tax) x cash conversion. Margin on the rent model's paths = the normal margin + the excess margin, where the excess margin = (the margin now - the normal margin) x the cooling link's reported multiplier (P50) for each year; after 2030 = the normal margin + k x the 2030 excess margin. k = 0: the margin returns to normal after 2030; k = 1: the 2030 excess margin is kept for good. Mid-year discounting from the valuation date. Tax 20% (E): the FY2026 guide of $3,475-3,555M of adjusted operating profit and $7.10-7.20 of adjusted EPS on about 388M shares gives about 20% after small net interest. Cash conversion 0.75-0.95, central 0.85 (E): Q3 2026 adjusted free cash flow of $652M against about $0.87B of after-tax adjusted operating profit is 0.75 in a quarter of 55% organic growth; slower growth frees working capital. Growth after the fade 1-3%, central 2% (E). Cost of equity 9-11% (E). Net interest for EPS: 5% on the debt less 4% on the cash (E). Price band +/-15% around the price for the grid, wider than for Nvidia and Broadcom because the 17-18 December closes are not in hand (E)."
+ },
+ "company": {
+  "name": "Vertiv Holdings Co",
+  "price": {
+   "central": 181.0,
+   "date": "2026-12-16",
+   "label": "F2",
+   "basis": "Trefis (17 December 2026): the shares rose 7.7% on 16 December, to about $181; the highest close of the past 12 months was about $376 (May 2026), and the shares were down about 43% over six months. The 17-18 December closes are not in hand (the search budget ran out); the grid covers +/-15%."
+  },
+  "high_close_12m": {
+   "value": 376.0,
+   "label": "F2",
+   "basis": "Trefis (17 December 2026)."
+  },
+  "shares_m": {
+   "value": 388.0,
+   "range": [
+    380.0,
+    395.0
+   ],
+   "label": "E",
+   "basis": "Diluted shares, our estimate: the FY2026 guide's adjusted operating profit midpoint ($3,515M) x (1 - 20% tax) / the adjusted EPS midpoint ($7.15) = 393M before net interest; about 388M with a small interest charge; range 380-395M (E from F2 inputs). Not read from a filing."
+  },
+  "cash_b": {
+   "value": 3.71,
+   "date": "2026-09-30",
+   "label": "F2",
+   "basis": "Cash $3.51B and short-term investments $0.20B at 30 September 2026 (the Q3 2026 balance sheet, from search text; Earnings Whispers reports a net cash position and liquidity of $6.2B)."
+  },
+  "debt_b": {
+   "value": 2.93,
+   "principal_b": 2.93,
+   "date": "2026-09-30",
+   "label": "F2",
+   "basis": "Long-term debt $2.93B at 30 September 2026 (the Q3 2026 balance sheet, from search text)."
+  },
+  "liquidity_b": {
+   "value": 6.2,
+   "label": "F2",
+   "basis": "Liquidity $6.2B at 30 September 2026 (Earnings Whispers)."
+  },
+  "q3_2026": {
+   "sales_b": 4.313,
+   "growth": 0.61,
+   "organic_growth": 0.55,
+   "adj_operating_margin": 0.252,
+   "adj_operating_margin_change_bp": 290,
+   "adj_eps": 2.21,
+   "diluted_eps": 1.95,
+   "adj_fcf_b": 0.652,
+   "organic_orders": "more than doubled (organic orders growth over 100%)",
+   "label": "F2",
+   "basis": "Vertiv Q3 2026 release (28 October 2026): net sales $4,313M, +61% (organic +55%); adjusted operating margin 25.2% (+290 bp); diluted EPS $1.95 (+91%); adjusted diluted EPS $2.21 (+78%); adjusted free cash flow $652M (+50%); organic orders growth over 100%."
+  },
+  "fy2026_guide": {
+   "sales_b": [
+    14.45,
+    14.85
+   ],
+   "organic_growth": [
+    0.37,
+    0.39
+   ],
+   "adj_operating_margin": [
+    0.235,
+    0.245
+   ],
+   "adj_operating_profit_b": [
+    3.475,
+    3.555
+   ],
+   "adj_eps": [
+    7.1,
+    7.2
+   ],
+   "adj_eps_before": [
+    6.65,
+    6.75
+   ],
+   "sales_raise_b": 0.65,
+   "label": "F2",
+   "basis": "Raised with the Q3 results (28 October 2026): net sales $14.45-14.85B (up $650M); organic growth 37-39%; adjusted operating margin 23.5-24.5%; adjusted operating profit $3,475-3,555M; adjusted diluted EPS $7.10-7.20 (was $6.65-6.75) (Vertiv; Benzinga; FourWeekMBA)."
+  },
+  "q4_2026_guide": {
+   "sales_b": [
+    4.313,
+    4.513
+   ],
+   "organic_growth": 0.5,
+   "label": "F2",
+   "basis": "Q4 2026 net sales $4,313-4,513M, organic growth about 50% (Vertiv Q3 2026 release)."
+  },
+  "outlook_2027": {
+   "text": "continued significant above-market organic sales growth and further margin expansion in 2027",
+   "label": "F2",
+   "basis": "Q3 2026 call (Quartr). Qualitative; no 2027 numbers until the Q4 2026 results in February 2027."
+  },
+  "long_range": {
+   "organic_growth": [
+    0.2,
+    0.22
+   ],
+   "years": "2025-2030",
+   "adj_operating_margin_2030_min": 0.27,
+   "label": "F2",
+   "basis": "Investor conference, May 2026 (Crypto Briefing): organic sales growth of 20-22% a year from 2025 to 2030 and an adjusted operating margin of 27% or more in 2030. Set before the 2026 guide was raised."
+  },
+  "sales_2025_b": {
+   "value": 10.2,
+   "label": "E",
+   "basis": "About $10.2B: the 2026 guide midpoint ($14.65B) is about 44% above 2025 with organic growth of 37-39% plus acquisitions (E)."
+  },
+  "q4_2025_results_date": {
+   "value": "2026-02-11",
+   "label": "F2",
+   "basis": "Q4 2025 results were reported on 11 February 2026 (the name of the SEC exhibit); the Q4 2026 results are due in February 2027 (E: date not set)."
+  }
+ },
+ "frame": {
+  "growth": 0.21,
+  "growth_range": [
+   0.2,
+   0.22
+  ],
+  "margin_2026": 0.24,
+  "margin_2030": 0.27,
+  "label": "F2 / E",
+  "basis": "Two readings of Vertiv's frame (F2 inputs, E paths). (1) Rate: sales grow 21% a year (the middle of 20-22%) from the 2026 guide midpoint ($14.65B) to 2030. (2) End point: the frame's 2030 level from 2025 (about $10.2B x 1.21^5 = about $26.5B), reached in equal steps from 2026; 2026 already grew about 44%, so the end point needs less growth after 2026 than the rate. Margin on both: from the 2026 guide midpoint (24.0%) in a straight line to 27% in 2030."
+ },
+ "street": {
+  "avg_target": 308.68,
+  "n": 25,
+  "buy": 21,
+  "hold": 3,
+  "sell": 1,
+  "date": "about 2 December 2026",
+  "label": "F2",
+  "basis": "Average analyst price target $308.68 from 25 analysts (21 Buy, 3 Hold, 1 Sell) (Benzinga price targets). No citable 2027 EPS consensus after the Q3 raise is in hand."
+ },
+ "reading_rule": {
+  "basis": "Calendar-2027 sales = the Q4 2026 sales guide midpoint ($4.413B) x (q + q^2 + q^3 + q^4), where q is a steady quarter-on-quarter growth (E). Solve q for each 2027 path. Vertiv's 2027 sales guide (with the Q4 2026 results, February 2027) is read against these: the Q4 run rate held flat ($17.65B), the frame rate (21%), the rent model's link path at AI share 45% / 60% / 75% (the half-year lead) and the same-year path (before WP74)."
+ },
+ "signals": [
+  {
+   "id": "q3_beat_raise",
+   "what": "Q3 2026 sales $4.31B (+61%; organic +55%); adjusted operating margin 25.2% (+290 bp); organic orders more than doubled; FY2026 sales guide raised by $650M to $14.45-14.85B and adjusted EPS to $7.10-7.20 (Vertiv; Benzinga; FourWeekMBA)",
+   "label": "F2",
+   "reading": "The rent model's margin now (25.2%) is this quarter's margin. Orders that more than double point to 2027 sales above the Q4 run rate held flat."
+  },
+  {
+   "id": "q4_guide",
+   "what": "Q4 2026 sales guide $4.31-4.51B, organic growth about 50% (Vertiv)",
+   "label": "F2",
+   "reading": "x4 = about 1.2x the 2026 average. The same-year path (1.59x) needs about 11% more sales each quarter through 2027; the half-year lead (1.31x) needs about 3.5% (WP74)."
+  },
+  {
+   "id": "outlook_2027",
+   "what": "2027: continued significant above-market organic sales growth and further margin expansion (Q3 2026 call; Quartr)",
+   "label": "F2",
+   "reading": "Qualitative. It fits the lead path (+31% in 2027 at a held 25.2% margin) and the frame (+21%, margin up). The February 2027 guide is the test."
+  },
+  {
+   "id": "long_range",
+   "what": "Long-range frame (May 2026): organic growth 20-22% a year 2025-2030; adjusted operating margin 27% or more in 2030 (Crypto Briefing)",
+   "label": "F2",
+   "reading": "The frame's margin rises to 2030; the rent model's falls from 2029 (22% in 2030), when idle power slows new orders. The bridge in the check shows that sales after 2028 make up more of the gap in value than the margin does."
+  },
+  {
+   "id": "price_fall",
+   "what": "Shares about $181 on 16 December (+7.7% that day) against a 12-month high close of about $376 (May); down about 43% over six months (Trefis)",
+   "label": "F2",
+   "reading": "The market has taken out about half of the peak value. What the price still pays for is the question of this check."
+  },
+  {
+   "id": "street_targets",
+   "what": "Average target $308.68 from 25 analysts (21 Buy, 3 Hold, 1 Sell), about 2 December (Benzinga)",
+   "label": "F2",
+   "reading": "The targets sit about 70% above the price; no citable 2027 EPS consensus after the Q3 raise is in hand, so the check reads the price against paths, not against the Street's EPS."
+  },
+  {
+   "id": "balance_sheet",
+   "what": "Net cash at 30 September 2026: cash $3.51B and short-term investments $0.20B against long-term debt of $2.93B; liquidity $6.2B (Earnings Whispers)",
+   "label": "F2",
+   "reading": "No balance-sheet limit on the case; net cash is about $2 a share."
+  }
+ ],
+ "sources": [
+  {
+   "id": "vrt_q3_2026_ir",
+   "who": "Vertiv investor relations",
+   "what": "Vertiv Reports Strong Third Quarter 2026 with Net Sales Growth of 61%, Organic Orders Growth over 100% ... Raises Full-Year 2026 Guidance Across All Key Metrics (28 October 2026; not fetched)",
+   "url": "https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Third-Quarter-2026-with-Net-Sales-Growth-of-61-Organic-Orders-Growth-over-100-and-Diluted-EPS-Growth-of-91-Adjusted-Diluted-EPS-Growth-of-78-Raises-Full-Year-2026-Guidance-Across-All-Key-Metrics/",
+   "access": "F2"
+  },
+  {
+   "id": "vrt_q3_2026_sec",
+   "who": "SEC EDGAR",
+   "what": "Vertiv Q3 2026 Form 8-K, exhibit 99.1 (not fetched; the host refuses plain requests)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001674101/000162828026067707/q32026exhibit991vrt10282026.htm",
+   "access": "F2"
+  },
+  {
+   "id": "benzinga_eps_guide",
+   "who": "Benzinga",
+   "what": "Vertiv raises its FY2026 adjusted EPS guide to $7.10-7.20 from $6.65-6.75 (28 October 2026)",
+   "url": "https://www.benzinga.com/node/62664061",
+   "access": "F2"
+  },
+  {
+   "id": "cryptobriefing_frame",
+   "who": "Crypto Briefing",
+   "what": "Vertiv targets 20-22% revenue growth to 2030 (organic growth 2025-2030; adjusted operating margin of 27% or more in 2030)",
+   "url": "https://cryptobriefing.com/vertiv-20-22-revenue-growth-2030/",
+   "access": "F2"
+  },
+  {
+   "id": "quartr_q3",
+   "who": "Quartr",
+   "what": "Vertiv Holdings Co Q3 2026 event page (the 2027 outlook in words)",
+   "url": "https://quartr.com/events/vertiv-holdings-co-vrt-q3-2026_ozNH5KWH",
+   "access": "F2"
+  },
+  {
+   "id": "earningswhispers_q3",
+   "who": "Earnings Whispers",
+   "what": "Vertiv Q3 2026 results: net cash position; liquidity $6.2B",
+   "url": "https://www.earningswhispers.com/article/VRT/2610281445",
+   "access": "F2"
+  },
+  {
+   "id": "trefis_1217",
+   "who": "Trefis",
+   "what": "What is behind the move in Vertiv stock (17 December 2026): +7.7% on 16 December; 12-month high close; six-month fall (price facts only)",
+   "url": "https://www.trefis.com/stock/vrt/articles/635902/what-is-behind-the-move-in-vertiv-stock-2/2026-12-17",
+   "access": "F2"
+  },
+  {
+   "id": "fool_q3",
+   "who": "The Motley Fool",
+   "what": "Why Vertiv stock soared today (28 October 2026)",
+   "url": "https://www.fool.com/investing/2026/10/28/why-vertiv-stock-soared-today/",
+   "access": "F2"
+  },
+  {
+   "id": "benzinga_targets",
+   "who": "Benzinga",
+   "what": "Vertiv price targets: average $308.68 from 25 analysts",
+   "url": "https://jp.benzinga.com/quote/VRT/price-targets",
+   "access": "F2"
+  },
+  {
+   "id": "fourweekmba_q3",
+   "who": "FourWeekMBA (third-party analysis)",
+   "what": "Vertiv lifts its 2026 sales guide by $650M as its orders double",
+   "url": "https://fourweekmba.com/ai-vertiv-lifts-2026-sales-guide-by-650m-as-its-orders-double/",
+   "access": "F2"
+  }
+ ]
+}
