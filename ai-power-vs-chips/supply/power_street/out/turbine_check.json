@@ -1,0 +1,1543 @@
+{
+ "_about": "WP68: what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. Every number here is E (computed); inputs carry their own labels in turbine_street.json.",
+ "as_of": "2026-12-19",
+ "valuation_date": "2026-12-18",
+ "valuation": {
+  "discount_rate": [
+   0.08,
+   0.09,
+   0.1
+  ],
+  "growth": [
+   0.02,
+   0.03,
+   0.04
+  ],
+  "services_growth_case": 0.05,
+  "lock_years_after_2030": 2,
+  "basis": "Value of the business = free cash flow (earnings x cash conversion) on the path for 2027-2030; then two more years with the 2030 rent held (the order book: GE Vernova says it will be sold out through 2032 by the end of 2027; Siemens Energy's gas backlog is about 5 years of its FY2026 gas revenue); then a perpetuity from the end of the lock that grows at g, on the 2030 earnings at normal margins plus k x the 2030 rent. Rent = revenue x (margin - normal margin) in the segments the rent model covers (gas power equipment and services; grid gear). k solves value = enterprise value: k = 0 means no rent after the order book, k = 1 means the 2030 rent kept for good. Mid-year discounting from the valuation date. Net cash: central = none (the cash is held against equipment still owed to customers who paid in advance); alternative = market value less cash. (E)"
+ },
+ "rent_model": {
+  "turbine_multiplier": {
+   "p10": {
+    "2027": 1.212,
+    "2028": 1.377,
+    "2029": 1.525,
+    "2030": 1.484
+   },
+   "p50": {
+    "2027": 1.236,
+    "2028": 1.455,
+    "2029": 1.684,
+    "2030": 1.671
+   },
+   "p90": {
+    "2027": 1.273,
+    "2028": 1.589,
+    "2029": 1.92,
+    "2030": 1.939
+   }
+  },
+  "transformer_multiplier": {
+   "p10": {
+    "2027": 0.989,
+    "2028": 0.972,
+    "2029": 0.907,
+    "2030": 0.705
+   },
+   "p50": {
+    "2027": 1.002,
+    "2028": 0.995,
+    "2029": 0.997,
+    "2030": 0.867
+   },
+   "p90": {
+    "2027": 1.001,
+    "2028": 1.018,
+    "2029": 1.057,
+    "2030": 1.003
+   }
+  },
+  "orders_stop_2028_scale": 0.4286,
+  "turbine_spot_index_p50": {
+   "2026": 1.0,
+   "2027": 1.15,
+   "2028": 1.0,
+   "2029": 0.87,
+   "2030": 0.76
+  },
+  "turbine_state": {
+   "2027": "binds",
+   "2028": "loose",
+   "2029": "loose",
+   "2030": "loose"
+  },
+  "parts_mid": {
+   "GE Vernova Power": [
+    0.214,
+    0.11
+   ],
+   "Siemens Energy Gas Services": [
+    0.164,
+    0.1
+   ],
+   "Siemens Energy Grid Technologies": [
+    0.189,
+    0.08
+   ],
+   "GE Vernova Electrification": [
+    0.195,
+    0.09
+   ]
+  },
+  "part_rent_p50_b": {
+   "GE Vernova Power": {
+    "2027": 3.44,
+    "2028": 4.45,
+    "2029": 5.66,
+    "2030": 6.17
+   },
+   "Siemens Energy Gas Services": {
+    "2027": 1.39,
+    "2028": 1.8,
+    "2029": 2.29,
+    "2030": 2.49
+   },
+   "note": "The rent model's part rent at the P50: rent now x volume index x multiplier, in $B (Siemens Energy at EUR/USD 1.10). It grows revenue with the maker's capacity (10% a year) only; the revenue paths here also carry price, so the rent on our margin path is larger (GE Vernova Power 2030: $6.77B here)."
+  }
+ },
+ "case_text": {
+  "ours_p50": "Our turbine path (P50); other segments at the company's targets",
+  "ours_p10": "Our turbine path (P10)",
+  "ours_p90": "Our turbine path (P90)",
+  "ours_both_links": "Our turbine and grid-gear paths (P50)",
+  "orders_stop_2028": "Rent model case: power orders stop in 2028 (order-book multiple 1.3, not 1.7)",
+  "company": "The company's own margins (held after its last target year)"
+ },
+ "gev": {
+  "name": "GE Vernova",
+  "market_value_b": 194.93,
+  "enterprise_value_central_b": 194.93,
+  "enterprise_value_less_cash_b": 180.93,
+  "cases": {
+   "ours_p50": {
+    "k": 0.938,
+    "value_per_share_k0": 525.0,
+    "value_per_share_k1": 758.6,
+    "price": 744.0,
+    "price_over_value_k0": 1.417,
+    "segment": "power",
+    "margin_2030": 0.2838,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.273,
+    "implied_steady_margin_by_segment": {
+     "power": 0.273
+    },
+    "rent_2030_b": 6.766,
+    "normal_earnings_2030_b": 9.39
+   },
+   "ours_p10": {
+    "k": 1.09,
+    "value_per_share_k0": 517.9,
+    "value_per_share_k1": 725.3,
+    "price": 744.0,
+    "price_over_value_k0": 1.436,
+    "segment": "power",
+    "margin_2030": 0.2643,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.2782,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2782
+    },
+    "rent_2030_b": 6.008,
+    "normal_earnings_2030_b": 9.39
+   },
+   "ours_p90": {
+    "k": 0.77,
+    "value_per_share_k0": 535.4,
+    "value_per_share_k1": 806.4,
+    "price": 744.0,
+    "price_over_value_k0": 1.39,
+    "segment": "power",
+    "margin_2030": 0.3116,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.2652,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2652
+    },
+    "rent_2030_b": 7.85,
+    "normal_earnings_2030_b": 9.39
+   },
+   "ours_both_links": {
+    "k": 1.087,
+    "value_per_share_k0": 409.5,
+    "value_per_share_k1": 717.1,
+    "price": 744.0,
+    "price_over_value_k0": 1.817,
+    "segment": "power",
+    "margin_2030": 0.2838,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.299,
+    "implied_steady_margin_by_segment": {
+     "power": 0.299,
+     "electrification": 0.189
+    },
+    "rent_2030_b": 8.912,
+    "normal_earnings_2030_b": 6.324
+   },
+   "orders_stop_2028": {
+    "k": 1.31,
+    "value_per_share_k0": 508.3,
+    "value_per_share_k1": 688.2,
+    "price": 744.0,
+    "price_over_value_k0": 1.464,
+    "segment": "power",
+    "margin_2030": 0.2439,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.2854,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2854
+    },
+    "rent_2030_b": 5.213,
+    "normal_earnings_2030_b": 9.39
+   },
+   "company": {
+    "k": 1.665,
+    "value_per_share_k0": 497.9,
+    "value_per_share_k1": 645.8,
+    "price": 744.0,
+    "price_over_value_k0": 1.494,
+    "segment": "power",
+    "margin_2030": 0.22,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.2931,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2931
+    },
+    "rent_2030_b": 4.282,
+    "normal_earnings_2030_b": 9.39
+   }
+  },
+  "sensitivities": {
+   "net_cash_counted": {
+    "k": 0.709,
+    "value_per_share_k0": 578.4,
+    "value_per_share_k1": 812.0,
+    "price": 744.0,
+    "price_over_value_k0": 1.286,
+    "segment": "power",
+    "margin_2030": 0.2838,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.2332,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2332
+    },
+    "rent_2030_b": 6.766,
+    "normal_earnings_2030_b": 9.39
+   },
+   "services_tail_g5": {
+    "k": 0.073,
+    "value_per_share_k0": 717.1,
+    "value_per_share_k1": 1088.2,
+    "price": 744.0,
+    "price_over_value_k0": 1.038,
+    "segment": "power",
+    "margin_2030": 0.2838,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.1226,
+    "implied_steady_margin_by_segment": {
+     "power": 0.1226
+    },
+    "rent_2030_b": 6.766,
+    "normal_earnings_2030_b": 9.39
+   },
+   "price_low": {
+    "k": 0.714,
+    "value_per_share_k0": 525.0,
+    "value_per_share_k1": 758.6,
+    "price": 691.76,
+    "price_over_value_k0": 1.318,
+    "segment": "power",
+    "margin_2030": 0.2838,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.2341,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2341
+    },
+    "rent_2030_b": 6.766,
+    "normal_earnings_2030_b": 9.39
+   },
+   "price_high": {
+    "k": 0.938,
+    "value_per_share_k0": 525.0,
+    "value_per_share_k1": 758.6,
+    "price": 744.0,
+    "price_over_value_k0": 1.417,
+    "segment": "power",
+    "margin_2030": 0.2838,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.273,
+    "implied_steady_margin_by_segment": {
+     "power": 0.273
+    },
+    "rent_2030_b": 6.766,
+    "normal_earnings_2030_b": 9.39
+   },
+   "conversion_low": {
+    "k": 1.15,
+    "value_per_share_k0": 492.2,
+    "value_per_share_k1": 711.1,
+    "price": 744.0,
+    "price_over_value_k0": 1.512,
+    "segment": "power",
+    "margin_2030": 0.2838,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.3099,
+    "implied_steady_margin_by_segment": {
+     "power": 0.3099
+    },
+    "rent_2030_b": 6.766,
+    "normal_earnings_2030_b": 9.39
+   },
+   "conversion_high": {
+    "k": 0.75,
+    "value_per_share_k0": 557.8,
+    "value_per_share_k1": 806.0,
+    "price": 744.0,
+    "price_over_value_k0": 1.334,
+    "segment": "power",
+    "margin_2030": 0.2838,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.2404,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2404
+    },
+    "rent_2030_b": 6.766,
+    "normal_earnings_2030_b": 9.39
+   },
+   "record_price_on_todays_path": {
+    "k": 2.783,
+    "value_per_share_k0": 525.0,
+    "value_per_share_k1": 758.6,
+    "price": 1174.86,
+    "price_over_value_k0": 2.238,
+    "segment": "power",
+    "margin_2030": 0.2838,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.5936,
+    "implied_steady_margin_by_segment": {
+     "power": 0.5936
+    },
+    "rent_2030_b": 6.766,
+    "normal_earnings_2030_b": 9.39
+   },
+   "normal_at_2024_margin": {
+    "k": 1.015,
+    "value_per_share_k0": 541.1,
+    "value_per_share_k1": 740.9,
+    "price": 744.0,
+    "price_over_value_k0": 1.375,
+    "segment": "power",
+    "margin_2030": 0.2737,
+    "normal_margin": 0.125,
+    "implied_steady_margin": 0.276,
+    "implied_steady_margin_by_segment": {
+     "power": 0.276
+    },
+    "rent_2030_b": 5.79,
+    "normal_earnings_2030_b": 9.974,
+    "margin_path": {
+     "2026": 0.2,
+     "2027": 0.235,
+     "2028": 0.2545,
+     "2029": 0.2749,
+     "2030": 0.2737
+    },
+    "growth_needed_no_rent_after_lock": 0.0499
+   },
+   "normal_at_2025_margin": {
+    "k": 1.193,
+    "value_per_share_k0": 564.6,
+    "value_per_share_k1": 715.0,
+    "price": 744.0,
+    "price_over_value_k0": 1.318,
+    "segment": "power",
+    "margin_2030": 0.259,
+    "normal_margin": 0.147,
+    "implied_steady_margin": 0.2805,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2805
+    },
+    "rent_2030_b": 4.359,
+    "normal_earnings_2030_b": 10.83,
+    "margin_path": {
+     "2026": 0.2,
+     "2027": 0.2298,
+     "2028": 0.2445,
+     "2029": 0.2598,
+     "2030": 0.259
+    },
+    "growth_needed_no_rent_after_lock": 0.0473
+   }
+  },
+  "grid_ours_p50": {
+   "points": 486,
+   "min": -0.371,
+   "p10": 0.031,
+   "median": 0.739,
+   "p90": 1.617,
+   "max": 2.39,
+   "share_at_or_above_1": 0.335
+  },
+  "grid_company": {
+   "points": 486,
+   "min": -0.469,
+   "p10": 0.178,
+   "median": 1.356,
+   "p90": 2.775,
+   "max": 4.032,
+   "share_at_or_above_1": 0.642
+  },
+  "k_by_rate_and_growth_ours_p50": {
+   "8%": {
+    "2%": 0.87,
+    "3%": 0.43,
+    "4%": 0.03,
+    "5%": -0.36
+   },
+   "9%": {
+    "2%": 1.41,
+    "3%": 0.94,
+    "4%": 0.49,
+    "5%": 0.07
+   },
+   "10%": {
+    "2%": 2.01,
+    "3%": 1.5,
+    "4%": 1.01,
+    "5%": 0.55
+   }
+  },
+  "growth_needed": {
+   "ours_p50": {
+    "no_rent_after_lock": 0.0518,
+    "full_rent_kept": 0.0286,
+    "no_rent_after_lock_net_cash_counted": 0.0481
+   },
+   "ours_both_links": {
+    "no_rent_after_lock": 0.0638,
+    "full_rent_kept": 0.0325,
+    "no_rent_after_lock_net_cash_counted": 0.0612
+   },
+   "company": {
+    "no_rent_after_lock": 0.0534,
+    "full_rent_kept": 0.039,
+    "no_rent_after_lock_net_cash_counted": 0.05
+   }
+  },
+  "paths": {
+   "ours_p50": {
+    "earnings_b": {
+     "2026": 6.695,
+     "2027": 9.647,
+     "2028": 12.771,
+     "2029": 14.908,
+     "2030": 16.156
+    },
+    "margins": {
+     "power": {
+      "2026": 0.2,
+      "2027": 0.2386,
+      "2028": 0.2613,
+      "2029": 0.2852,
+      "2030": 0.2838
+     },
+     "electrification": {
+      "2026": 0.195,
+      "2027": 0.21,
+      "2028": 0.22,
+      "2029": 0.22,
+      "2030": 0.22
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "power": 6.766
+    }
+   },
+   "ours_p10": {
+    "earnings_b": {
+     "2026": 6.695,
+     "2027": 9.576,
+     "2028": 12.51,
+     "2029": 14.316,
+     "2030": 15.398
+    },
+    "margins": {
+     "power": {
+      "2026": 0.2,
+      "2027": 0.2361,
+      "2028": 0.2533,
+      "2029": 0.2686,
+      "2030": 0.2643
+     },
+     "electrification": {
+      "2026": 0.195,
+      "2027": 0.21,
+      "2028": 0.22,
+      "2029": 0.22,
+      "2030": 0.22
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "power": 6.008
+    }
+   },
+   "ours_p90": {
+    "earnings_b": {
+     "2026": 6.695,
+     "2027": 9.752,
+     "2028": 13.226,
+     "2029": 15.785,
+     "2030": 17.24
+    },
+    "margins": {
+     "power": {
+      "2026": 0.2,
+      "2027": 0.2424,
+      "2028": 0.2753,
+      "2029": 0.3097,
+      "2030": 0.3116
+     },
+     "electrification": {
+      "2026": 0.195,
+      "2027": 0.21,
+      "2028": 0.22,
+      "2029": 0.22,
+      "2030": 0.22
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "power": 7.85
+    }
+   },
+   "ours_both_links": {
+    "earnings_b": {
+     "2026": 6.695,
+     "2027": 9.391,
+     "2028": 12.264,
+     "2029": 14.357,
+     "2030": 15.237
+    },
+    "margins": {
+     "power": {
+      "2026": 0.2,
+      "2027": 0.2386,
+      "2028": 0.2613,
+      "2029": 0.2852,
+      "2030": 0.2838
+     },
+     "electrification": {
+      "2026": 0.195,
+      "2027": 0.1952,
+      "2028": 0.1945,
+      "2029": 0.1947,
+      "2030": 0.181
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "power": 6.766,
+     "electrification": 2.146
+    }
+   },
+   "orders_stop_2028": {
+    "earnings_b": {
+     "2026": 6.695,
+     "2027": 9.253,
+     "2028": 11.893,
+     "2029": 13.456,
+     "2030": 14.603
+    },
+    "margins": {
+     "power": {
+      "2026": 0.2,
+      "2027": 0.2245,
+      "2028": 0.2343,
+      "2029": 0.2445,
+      "2030": 0.2439
+     },
+     "electrification": {
+      "2026": 0.195,
+      "2027": 0.21,
+      "2028": 0.22,
+      "2029": 0.22,
+      "2030": 0.22
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "power": 5.213
+    }
+   },
+   "company": {
+    "earnings_b": {
+     "2026": 6.695,
+     "2027": 8.846,
+     "2028": 11.43,
+     "2029": 12.581,
+     "2030": 13.672
+    },
+    "margins": {
+     "power": {
+      "2026": 0.2,
+      "2027": 0.21,
+      "2028": 0.22,
+      "2029": 0.22,
+      "2030": 0.22
+     },
+     "electrification": {
+      "2026": 0.195,
+      "2027": 0.21,
+      "2028": 0.22,
+      "2029": 0.22,
+      "2030": 0.22
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "power": 4.282
+    }
+   }
+  },
+  "timing": {
+   "flows_years": {
+    "2027": 0.534,
+    "2028": 1.536,
+    "2029": 2.535,
+    "2030": 3.535
+   },
+   "first_year_share": 1.0,
+   "note": "calendar years; mid-year flows from the valuation date; the lock ends on 31 December 2032"
+  }
+ },
+ "siemens_energy": {
+  "name": "Siemens Energy",
+  "market_value_b": 103.95,
+  "enterprise_value_central_b": 103.95,
+  "enterprise_value_less_cash_b": 95.95,
+  "cases": {
+   "ours_p50": {
+    "k": -1.249,
+    "value_per_share_k0": 160.8,
+    "value_per_share_k1": 191.0,
+    "price": 123.02,
+    "price_over_value_k0": 0.765,
+    "segment": "gas_services",
+    "margin_2030": 0.207,
+    "normal_margin": 0.1,
+    "implied_steady_margin": -0.0336,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.0336
+    },
+    "rent_2030_b": 2.949,
+    "normal_earnings_2030_b": 11.062
+   },
+   "ours_p10": {
+    "k": -1.374,
+    "value_per_share_k0": 159.9,
+    "value_per_share_k1": 186.7,
+    "price": 123.02,
+    "price_over_value_k0": 0.769,
+    "segment": "gas_services",
+    "margin_2030": 0.195,
+    "normal_margin": 0.1,
+    "implied_steady_margin": -0.0305,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.0305
+    },
+    "rent_2030_b": 2.619,
+    "normal_earnings_2030_b": 11.062
+   },
+   "ours_p90": {
+    "k": -1.114,
+    "value_per_share_k0": 162.1,
+    "value_per_share_k1": 197.2,
+    "price": 123.02,
+    "price_over_value_k0": 0.759,
+    "segment": "gas_services",
+    "margin_2030": 0.2241,
+    "normal_margin": 0.1,
+    "implied_steady_margin": -0.0383,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.0383
+    },
+    "rent_2030_b": 3.421,
+    "normal_earnings_2030_b": 11.062
+   },
+   "ours_both_links": {
+    "k": -0.03,
+    "value_per_share_k0": 124.6,
+    "value_per_share_k1": 177.0,
+    "price": 123.02,
+    "price_over_value_k0": 0.987,
+    "segment": "gas_services",
+    "margin_2030": 0.207,
+    "normal_margin": 0.1,
+    "implied_steady_margin": 0.0968,
+    "implied_steady_margin_by_segment": {
+     "gas_services": 0.0968,
+     "grid_technologies": 0.0771
+    },
+    "rent_2030_b": 5.11,
+    "normal_earnings_2030_b": 7.859
+   },
+   "orders_stop_2028": {
+    "k": -1.533,
+    "value_per_share_k0": 158.7,
+    "value_per_share_k1": 182.0,
+    "price": 123.02,
+    "price_over_value_k0": 0.775,
+    "segment": "gas_services",
+    "margin_2030": 0.1824,
+    "normal_margin": 0.1,
+    "implied_steady_margin": -0.0263,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.0263
+    },
+    "rent_2030_b": 2.272,
+    "normal_earnings_2030_b": 11.062
+   },
+   "company": {
+    "k": -0.961,
+    "value_per_share_k0": 163.8,
+    "value_per_share_k1": 206.2,
+    "price": 123.02,
+    "price_over_value_k0": 0.751,
+    "segment": "gas_services",
+    "margin_2030": 0.25,
+    "normal_margin": 0.1,
+    "implied_steady_margin": -0.0442,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.0442
+    },
+    "rent_2030_b": 4.135,
+    "normal_earnings_2030_b": 11.062
+   }
+  },
+  "sensitivities": {
+   "net_cash_counted": {
+    "k": -1.563,
+    "value_per_share_k0": 170.3,
+    "value_per_share_k1": 200.5,
+    "price": 123.02,
+    "price_over_value_k0": 0.723,
+    "segment": "gas_services",
+    "margin_2030": 0.207,
+    "normal_margin": 0.1,
+    "implied_steady_margin": -0.0671,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.0671
+    },
+    "rent_2030_b": 2.949,
+    "normal_earnings_2030_b": 11.062
+   },
+   "services_tail_g5": {
+    "k": -2.185,
+    "value_per_share_k0": 228.0,
+    "value_per_share_k1": 276.0,
+    "price": 123.02,
+    "price_over_value_k0": 0.54,
+    "segment": "gas_services",
+    "margin_2030": 0.207,
+    "normal_margin": 0.1,
+    "implied_steady_margin": -0.1337,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.1337
+    },
+    "rent_2030_b": 2.949,
+    "normal_earnings_2030_b": 11.062
+   },
+   "price_low": {
+    "k": -1.249,
+    "value_per_share_k0": 160.8,
+    "value_per_share_k1": 191.0,
+    "price": 123.02,
+    "price_over_value_k0": 0.765,
+    "segment": "gas_services",
+    "margin_2030": 0.207,
+    "normal_margin": 0.1,
+    "implied_steady_margin": -0.0336,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.0336
+    },
+    "rent_2030_b": 2.949,
+    "normal_earnings_2030_b": 11.062
+   },
+   "price_high": {
+    "k": -1.061,
+    "value_per_share_k0": 160.8,
+    "value_per_share_k1": 191.0,
+    "price": 128.7,
+    "price_over_value_k0": 0.8,
+    "segment": "gas_services",
+    "margin_2030": 0.207,
+    "normal_margin": 0.1,
+    "implied_steady_margin": -0.0135,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.0135
+    },
+    "rent_2030_b": 2.949,
+    "normal_earnings_2030_b": 11.062
+   },
+   "conversion_low": {
+    "k": -0.959,
+    "value_per_share_k0": 150.1,
+    "value_per_share_k1": 178.3,
+    "price": 123.02,
+    "price_over_value_k0": 0.82,
+    "segment": "gas_services",
+    "margin_2030": 0.207,
+    "normal_margin": 0.1,
+    "implied_steady_margin": -0.0025,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.0025
+    },
+    "rent_2030_b": 2.949,
+    "normal_earnings_2030_b": 11.062
+   },
+   "conversion_high": {
+    "k": -1.504,
+    "value_per_share_k0": 171.5,
+    "value_per_share_k1": 203.7,
+    "price": 123.02,
+    "price_over_value_k0": 0.717,
+    "segment": "gas_services",
+    "margin_2030": 0.207,
+    "normal_margin": 0.1,
+    "implied_steady_margin": -0.0608,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.0608
+    },
+    "rent_2030_b": 2.949,
+    "normal_earnings_2030_b": 11.062
+   },
+   "record_price_on_todays_path": {
+    "k": 0.888,
+    "value_per_share_k0": 160.8,
+    "value_per_share_k1": 191.0,
+    "price": 187.62,
+    "price_over_value_k0": 1.167,
+    "segment": "gas_services",
+    "margin_2030": 0.207,
+    "normal_margin": 0.1,
+    "implied_steady_margin": 0.195,
+    "implied_steady_margin_by_segment": {
+     "gas_services": 0.195
+    },
+    "rent_2030_b": 2.949,
+    "normal_earnings_2030_b": 11.062
+   },
+   "normal_at_fy2025_margin": {
+    "k": -2.777,
+    "value_per_share_k0": 167.6,
+    "value_per_share_k1": 183.7,
+    "price": 123.02,
+    "price_over_value_k0": 0.734,
+    "segment": "gas_services",
+    "margin_2030": 0.1868,
+    "normal_margin": 0.13,
+    "implied_steady_margin": -0.0278,
+    "implied_steady_margin_by_segment": {
+     "gas_services": -0.0278
+    },
+    "rent_2030_b": 1.567,
+    "normal_earnings_2030_b": 11.889,
+    "margin_path": {
+     "2026": 0.164,
+     "2027": 0.172,
+     "2028": 0.1795,
+     "2029": 0.1873,
+     "2030": 0.1868
+    },
+    "growth_needed_no_rent_after_lock": 0.0032
+   }
+  },
+  "grid_ours_p50": {
+   "points": 486,
+   "min": -2.625,
+   "p10": -2.177,
+   "median": -1.362,
+   "p90": -0.387,
+   "max": 0.758,
+   "share_at_or_above_1": 0.0
+  },
+  "grid_company": {
+   "points": 486,
+   "min": -1.917,
+   "p10": -1.608,
+   "median": -1.041,
+   "p90": -0.36,
+   "max": 0.442,
+   "share_at_or_above_1": 0.0
+  },
+  "k_by_rate_and_growth_ours_p50": {
+   "8%": {
+    "2%": -1.33,
+    "3%": -1.8,
+    "4%": -2.24,
+    "5%": -2.65
+   },
+   "9%": {
+    "2%": -0.74,
+    "3%": -1.25,
+    "4%": -1.73,
+    "5%": -2.19
+   },
+   "10%": {
+    "2%": -0.08,
+    "3%": -0.64,
+    "4%": -1.16,
+    "5%": -1.66
+   }
+  },
+  "growth_needed": {
+   "ours_p50": {
+    "no_rent_after_lock": 0.0065,
+    "full_rent_kept": -0.0101,
+    "no_rent_after_lock_net_cash_counted": -0.0025
+   },
+   "ours_both_links": {
+    "no_rent_after_lock": 0.029,
+    "full_rent_kept": -0.0015,
+    "no_rent_after_lock_net_cash_counted": 0.0221
+   },
+   "company": {
+    "no_rent_after_lock": 0.0039,
+    "full_rent_kept": -0.0195,
+    "no_rent_after_lock_net_cash_counted": -0.0058
+   }
+  },
+  "paths": {
+   "ours_p50": {
+    "earnings_b": {
+     "2026": 5.481,
+     "2027": 7.427,
+     "2028": 9.368,
+     "2029": 11.69,
+     "2030": 14.011
+    },
+    "margins": {
+     "gas_services": {
+      "2026": 0.164,
+      "2027": 0.1791,
+      "2028": 0.1931,
+      "2029": 0.2078,
+      "2030": 0.207
+     },
+     "grid_technologies": {
+      "2026": 0.189,
+      "2027": 0.22,
+      "2028": 0.22,
+      "2029": 0.22,
+      "2030": 0.22
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "gas_services": 2.949
+    }
+   },
+   "ours_p10": {
+    "earnings_b": {
+     "2026": 5.481,
+     "2027": 7.399,
+     "2028": 9.265,
+     "2029": 11.446,
+     "2030": 13.681
+    },
+    "margins": {
+     "gas_services": {
+      "2026": 0.164,
+      "2027": 0.1776,
+      "2028": 0.1882,
+      "2029": 0.1976,
+      "2030": 0.195
+     },
+     "grid_technologies": {
+      "2026": 0.189,
+      "2027": 0.22,
+      "2028": 0.22,
+      "2029": 0.22,
+      "2030": 0.22
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "gas_services": 2.619
+    }
+   },
+   "ours_p90": {
+    "earnings_b": {
+     "2026": 5.481,
+     "2027": 7.47,
+     "2028": 9.548,
+     "2029": 12.052,
+     "2030": 14.483
+    },
+    "margins": {
+     "gas_services": {
+      "2026": 0.164,
+      "2027": 0.1815,
+      "2028": 0.2017,
+      "2029": 0.2229,
+      "2030": 0.2241
+     },
+     "grid_technologies": {
+      "2026": 0.189,
+      "2027": 0.22,
+      "2028": 0.22,
+      "2029": 0.22,
+      "2030": 0.22
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "gas_services": 3.421
+    }
+   },
+   "ours_both_links": {
+    "earnings_b": {
+     "2026": 5.481,
+     "2027": 6.932,
+     "2028": 8.798,
+     "2029": 11.054,
+     "2030": 12.969
+    },
+    "margins": {
+     "gas_services": {
+      "2026": 0.164,
+      "2027": 0.1791,
+      "2028": 0.1931,
+      "2029": 0.2078,
+      "2030": 0.207
+     },
+     "grid_technologies": {
+      "2026": 0.189,
+      "2027": 0.1892,
+      "2028": 0.1885,
+      "2029": 0.1887,
+      "2030": 0.1745
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "gas_services": 2.949,
+     "grid_technologies": 2.161
+    }
+   },
+   "orders_stop_2028": {
+    "earnings_b": {
+     "2026": 5.481,
+     "2027": 7.271,
+     "2028": 9.021,
+     "2029": 11.091,
+     "2030": 13.334
+    },
+    "margins": {
+     "gas_services": {
+      "2026": 0.164,
+      "2027": 0.1705,
+      "2028": 0.1765,
+      "2029": 0.1828,
+      "2030": 0.1824
+     },
+     "grid_technologies": {
+      "2026": 0.189,
+      "2027": 0.22,
+      "2028": 0.22,
+      "2029": 0.22,
+      "2030": 0.22
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "gas_services": 2.272
+    }
+   },
+   "company": {
+    "earnings_b": {
+     "2026": 5.481,
+     "2027": 7.625,
+     "2028": 9.721,
+     "2029": 12.223,
+     "2030": 15.198
+    },
+    "margins": {
+     "gas_services": {
+      "2026": 0.164,
+      "2027": 0.19,
+      "2028": 0.21,
+      "2029": 0.23,
+      "2030": 0.25
+     },
+     "grid_technologies": {
+      "2026": 0.189,
+      "2027": 0.22,
+      "2028": 0.22,
+      "2029": 0.22,
+      "2030": 0.22
+     }
+    },
+    "rent_2030_by_segment_b": {
+     "gas_services": 4.135
+    }
+   }
+  },
+  "timing": {
+   "flows_years": {
+    "2027": 0.392,
+    "2028": 1.287,
+    "2029": 2.286,
+    "2030": 3.285
+   },
+   "first_year_share": 0.784,
+   "note": "fiscal years to September; FY2027 counts only the part after the valuation date, at its mid-point; the lock ends on 30 September 2032"
+  }
+ },
+ "multiples": {
+  "gev": {
+   "pe_on_street_eps": {
+    "2026 (Barchart 14.99)": 49.6,
+    "2027 (Barchart 24.38)": 30.5,
+    "2027 (Erste 24.02)": 31.0
+   },
+   "ev_ebitda_street_2027": 20.8,
+   "ev_ebitda_company_outlook_2028": 17.4,
+   "ev_ebitda_company_case": {
+    "2027": 22.0,
+    "2028": 17.1,
+    "2030": 14.3
+   },
+   "ev_ebitda_ours_p50": {
+    "2027": 20.2,
+    "2028": 15.3,
+    "2030": 12.1
+   },
+   "ebitda_b": {
+    "street_2027": 9.386,
+    "company_outlook_2028": 11.2,
+    "company_case": {
+     "2027": 8.85,
+     "2028": 11.43,
+     "2030": 13.67
+    },
+    "ours_p50": {
+     "2027": 9.65,
+     "2028": 12.77,
+     "2030": 16.16
+    }
+   }
+  },
+  "se": {
+   "pe_on_fy2027_net_income_guide": 20.8,
+   "ev_profit_company_case": {
+    "2027": 13.6,
+    "2028": 10.7,
+    "2030": 6.8
+   },
+   "ev_profit_ours_p50": {
+    "2027": 14.0,
+    "2028": 11.1,
+    "2030": 7.4
+   },
+   "profit_b": {
+    "company_case": {
+     "2027": 7.62,
+     "2028": 9.72,
+     "2030": 15.2
+    },
+    "ours_p50": {
+     "2027": 7.43,
+     "2028": 9.37,
+     "2030": 14.01
+    }
+   }
+  }
+ },
+ "orders_floor_2027_gw": 42.0,
+ "signals": [
+  {
+   "id": "gev_price_new_contracts",
+   "what": "GE Vernova: gas pricing on new contracts up 10-20 points on a like-for-like basis against the end of 2025, still the case on 3 December 2026",
+   "label": "F",
+   "against": "spot_index",
+   "year": "2027",
+   "reading": "New-order prices still rise into 2027, as our spot index does (1.15 in 2027). From 2028 our index is flat, then falls (0.87 in 2029, 0.76 in 2030) as idle power builds; the test is the order price index GE Vernova gives in 2027-2028.",
+   "ours": "Spot index (new-order price, 2026 = 1): 2027 1.15, 2028 1.00, 2029 0.87, 2030 0.76."
+  },
+  {
+   "id": "gev_contracts_2027",
+   "what": "GE Vernova: at least 130 GW on contract at end-2026 and at least 150 GW at end-2027; 11 GW of new gas contracts in Q3 2026 and 15-20 GW expected in Q4",
+   "label": "F / E",
+   "against": "orders",
+   "reading": "With about 22 GW shipped in 2027 (E: 20 GW a year from mid-2026, toward 24 GW in 2028), the end-2027 floor needs at least about 40 GW of new contracts in 2027 (E): about the Q3 2026 pace (11 GW a quarter) and below the Q4 2026 pace (15-20 GW). The floor does not need the Q4 pace to last: the 'peak orders' debate. Our model has power binding in 2027 and loose from 2028, so new orders slow (I).",
+   "ours": "Floor on 2027 new contracts: 150 - 130 + 22 shipped = about 42 GW (E)."
+  },
+  {
+   "id": "gev_backlog_margin",
+   "what": "GE Vernova: the contribution margin in Power's equipment backlog rose 11 points in 2025, after 3 points in each of 2023 and 2024; the majority of the 2024-2025 orders deliver in 2027 and later",
+   "label": "F",
+   "against": "reported_multiplier",
+   "reading": "This is the order-book lag the rent model uses: reported excess margin rises toward the order-book level over about three years whatever new orders do (multiplier 1.23 in 2027, 1.47 in 2028, 1.7 in 2029-2030 at the P50). The January 2027 call gives the 2026 change: a rise of 10 points or more supports the path; a small rise says the 2026 price gains went to cost.",
+   "ours": "Our reported multiplier (P50): 2027 1.24, 2028 1.45, 2029 1.68, 2030 1.67."
+  },
+  {
+   "id": "gev_lock",
+   "what": "GE Vernova: sold out through 2032 by end-2027; customers pay about 20% of a contract about 6 years ahead; one buyer's charge on power equipment left its contract (a little under 8 GW) in place with more than half the cash paid",
+   "label": "F / F2",
+   "against": "lock",
+   "reading": "Turbine earnings through 2032 rest on orders already signed and part-paid. Idle power from 2028 in our model reaches the income statement only after the order book, unless buyers walk away from their deposits.",
+   "ours": "Locked share of the turbine rent (P50): 2027 1.00, 2028 1.00, 2029 1.00, 2030 1.00."
+  },
+  {
+   "id": "gev_margin_2028",
+   "what": "GE Vernova: 2028 Power margin outlook 22% (January 2026), against Q3 2026 at 21.4% and the 2026 guide of 19-21%",
+   "label": "F",
+   "against": "power_margin",
+   "reading": "Our P50 Power margin for 2028 is above the stale outlook; the January 2027 call (2027 Power guide and the change in margin in backlog) and the spring Capital Markets Day (2030 floor) test it.",
+   "ours": "Our Power margin (P50): 2027 23.9%, 2028 26.1%, 2029 28.5%, 2030 28.4%; company case 2027 21.0%, 2028 22.0%, 2029 22.0%, 2030 22.0%."
+  },
+  {
+   "id": "se_margin_fy2027",
+   "what": "Siemens Energy: Gas Services margin guide of 18-20% for FY2027 (one source), from 16.4% in FY2026; group margin target 20-22% by FY2030",
+   "label": "F2",
+   "against": "gs_margin",
+   "reading": "Siemens Energy's own FY2027 Gas Services guide sits at or above our P50 path; its FY2030 targets sit above our path for both gas and grid.",
+   "ours": "Our Gas Services margin (P50): FY2027 17.9%, FY2028 19.3%, FY2029 20.8%, FY2030 20.7%; company case FY2027 19.0%, FY2028 21.0%, FY2029 23.0%, FY2030 25.0%."
+  },
+  {
+   "id": "prices_fell",
+   "what": "Both shares fell about a third from their 2026 records (GE Vernova -37% from 30 June to 16 December; Siemens Energy -34% from 24 April to 11 December), on doubts about data-center financing and a buyer's charge on power equipment",
+   "label": "F2",
+   "against": "worlds",
+   "reading": "The market's fear is our 'money caps chips' worlds (55% of the reconciled weight: 36% with power arriving, 19% with power slow). In our map it reaches turbine earnings after the order book, through new-order prices, not before.",
+   "ours": "k at each record price on today's path: GE Vernova 2.78, Siemens Energy 0.89."
+  }
+ ],
+ "display": {
+  "_about": "Rounded half-up once from the raw values, to the places that the doc and the summary report show.",
+  "gev": {
+   "k": {
+    "ours_p50": 0.94,
+    "ours_p10": 1.09,
+    "ours_p90": 0.77,
+    "ours_both_links": 1.09,
+    "orders_stop_2028": 1.31,
+    "company": 1.66
+   },
+   "value_per_share_k0": {
+    "ours_p50": 525.0,
+    "ours_p10": 518.0,
+    "ours_p90": 535.0,
+    "ours_both_links": 409.0,
+    "orders_stop_2028": 508.0,
+    "company": 498.0
+   },
+   "value_per_share_k1": {
+    "ours_p50": 759.0,
+    "ours_p10": 725.0,
+    "ours_p90": 806.0,
+    "ours_both_links": 717.0,
+    "orders_stop_2028": 688.0,
+    "company": 646.0
+   },
+   "price_over_value_k0": {
+    "ours_p50": 1.42,
+    "ours_p10": 1.44,
+    "ours_p90": 1.39,
+    "ours_both_links": 1.82,
+    "orders_stop_2028": 1.46,
+    "company": 1.49
+   },
+   "steady_margin_pct": {
+    "ours_p50": 27.3,
+    "ours_p10": 27.8,
+    "ours_p90": 26.5,
+    "ours_both_links": 29.9,
+    "orders_stop_2028": 28.5,
+    "company": 29.3
+   },
+   "steady_margin_pct_six_cases": [
+    26.5,
+    29.9
+   ],
+   "steady_margin_pct_whole": {
+    "ours_p50": 27.0,
+    "ours_p10": 28.0,
+    "ours_p90": 27.0,
+    "ours_both_links": 30.0,
+    "orders_stop_2028": 29.0,
+    "company": 29.0
+   },
+   "sensitivity_k": {
+    "net_cash_counted": 0.71,
+    "services_tail_g5": 0.07,
+    "price_low": 0.71,
+    "price_high": 0.94,
+    "conversion_low": 1.15,
+    "conversion_high": 0.75,
+    "record_price_on_todays_path": 2.78,
+    "normal_at_2024_margin": 1.02,
+    "normal_at_2025_margin": 1.19
+   },
+   "sensitivity_steady_margin_pct": {
+    "net_cash_counted": 23.3,
+    "services_tail_g5": 12.3,
+    "price_low": 23.4,
+    "price_high": 27.3,
+    "conversion_low": 31.0,
+    "conversion_high": 24.0,
+    "record_price_on_todays_path": 59.4,
+    "normal_at_2024_margin": 27.6,
+    "normal_at_2025_margin": 28.1
+   },
+   "growth_no_rent_pct": {
+    "ours_p50": 5.2,
+    "ours_both_links": 6.4,
+    "company": 5.3
+   },
+   "growth_full_rent_pct": {
+    "ours_p50": 2.9,
+    "ours_both_links": 3.2,
+    "company": 3.9
+   },
+   "k_range_rates_8_10_growth_2_4": [
+    0.03,
+    2.01
+   ],
+   "k_range_rates_8_10_growth_3_4": [
+    0.03,
+    1.5
+   ],
+   "grid_points": 486,
+   "grid_share_k_at_or_above_1_pct": 34.0,
+   "margin_path_pct": {
+    "2026": 20.0,
+    "2027": 23.9,
+    "2028": 26.1,
+    "2029": 28.5,
+    "2030": 28.4
+   },
+   "earnings_b": {
+    "2026": 6.7,
+    "2027": 9.6,
+    "2028": 12.8,
+    "2029": 14.9,
+    "2030": 16.2
+   },
+   "earnings_company_b": {
+    "2026": 6.7,
+    "2027": 8.8,
+    "2028": 11.4,
+    "2029": 12.6,
+    "2030": 13.7
+   },
+   "market_value_b": 194.9
+  },
+  "siemens_energy": {
+   "k": {
+    "ours_p50": -1.25,
+    "ours_p10": -1.37,
+    "ours_p90": -1.11,
+    "ours_both_links": -0.03,
+    "orders_stop_2028": -1.53,
+    "company": -0.96
+   },
+   "value_per_share_k0": {
+    "ours_p50": 161.0,
+    "ours_p10": 160.0,
+    "ours_p90": 162.0,
+    "ours_both_links": 125.0,
+    "orders_stop_2028": 159.0,
+    "company": 164.0
+   },
+   "value_per_share_k1": {
+    "ours_p50": 191.0,
+    "ours_p10": 187.0,
+    "ours_p90": 197.0,
+    "ours_both_links": 177.0,
+    "orders_stop_2028": 182.0,
+    "company": 206.0
+   },
+   "price_over_value_k0": {
+    "ours_p50": 0.77,
+    "ours_p10": 0.77,
+    "ours_p90": 0.76,
+    "ours_both_links": 0.99,
+    "orders_stop_2028": 0.78,
+    "company": 0.75
+   },
+   "steady_margin_pct": {
+    "ours_p50": -3.4,
+    "ours_p10": -3.0,
+    "ours_p90": -3.8,
+    "ours_both_links": 9.7,
+    "orders_stop_2028": -2.6,
+    "company": -4.4
+   },
+   "steady_margin_pct_six_cases": [
+    -4.4,
+    9.7
+   ],
+   "steady_margin_pct_whole": {
+    "ours_p50": -3.0,
+    "ours_p10": -3.0,
+    "ours_p90": -4.0,
+    "ours_both_links": 10.0,
+    "orders_stop_2028": -3.0,
+    "company": -4.0
+   },
+   "sensitivity_k": {
+    "net_cash_counted": -1.56,
+    "services_tail_g5": -2.19,
+    "price_low": -1.25,
+    "price_high": -1.06,
+    "conversion_low": -0.96,
+    "conversion_high": -1.5,
+    "record_price_on_todays_path": 0.89,
+    "normal_at_fy2025_margin": -2.78
+   },
+   "sensitivity_steady_margin_pct": {
+    "net_cash_counted": -6.7,
+    "services_tail_g5": -13.4,
+    "price_low": -3.4,
+    "price_high": -1.4,
+    "conversion_low": -0.3,
+    "conversion_high": -6.1,
+    "record_price_on_todays_path": 19.5,
+    "normal_at_fy2025_margin": -2.8
+   },
+   "growth_no_rent_pct": {
+    "ours_p50": 0.7,
+    "ours_both_links": 2.9,
+    "company": 0.4
+   },
+   "growth_full_rent_pct": {
+    "ours_p50": -1.0,
+    "ours_both_links": -0.2,
+    "company": -2.0
+   },
+   "k_range_rates_8_10_growth_2_4": [
+    -2.24,
+    -0.08
+   ],
+   "k_range_rates_8_10_growth_3_4": [
+    -2.24,
+    -0.64
+   ],
+   "grid_points": 486,
+   "grid_share_k_at_or_above_1_pct": 0.0,
+   "margin_path_pct": {
+    "2026": 16.4,
+    "2027": 17.9,
+    "2028": 19.3,
+    "2029": 20.8,
+    "2030": 20.7
+   },
+   "earnings_b": {
+    "2026": 5.5,
+    "2027": 7.4,
+    "2028": 9.4,
+    "2029": 11.7,
+    "2030": 14.0
+   },
+   "earnings_company_b": {
+    "2026": 5.5,
+    "2027": 7.6,
+    "2028": 9.7,
+    "2029": 12.2,
+    "2030": 15.2
+   },
+   "market_value_b": 104.0
+  },
+  "turbine_multiplier_p50": {
+   "2027": 1.24,
+   "2028": 1.45,
+   "2029": 1.68,
+   "2030": 1.67
+  },
+  "orders_floor_2027_gw": 42.0
+ },
+ "checks": [
+  {
+   "check": "turbine multiplier P50 matches the rent model's reported multiplier within 0.03",
+   "ok": true,
+   "detail": {
+    "2027": [
+     1.236,
+     1.23
+    ],
+    "2028": [
+     1.455,
+     1.47
+    ],
+    "2029": [
+     1.684,
+     1.7
+    ],
+    "2030": [
+     1.671,
+     1.7
+    ]
+   }
+  },
+  {
+   "check": "our 2026 Power margin is the company guide mid (2026 is nearly done)",
+   "ok": true,
+   "detail": 0.2
+  },
+  {
+   "check": "company case 2028 adjusted EBITDA within 5% of the 2028 outlook (revenue x 20%)",
+   "ok": true,
+   "detail": [
+    11.43,
+    11.2
+   ]
+  },
+  {
+   "check": "company case 2026 revenue inside the 2026 guide",
+   "ok": true,
+   "detail": 47.12
+  },
+  {
+   "check": "company case 2026 adjusted EBITDA margin inside the 2026 guide",
+   "ok": true,
+   "detail": 0.1421
+  },
+  {
+   "check": "Siemens Energy FY2026 profit in the path matches the reported EUR 5.48B within 2%",
+   "ok": true,
+   "detail": 5.481
+  },
+  {
+   "check": "Siemens Energy FY2027 share left matches the input within 0.01",
+   "ok": true,
+   "detail": 0.784
+  },
+  {
+   "check": "value rises with k for every case",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "GE Vernova: k rises as the normal margin rises (11% < 12.5% < 14.7%)",
+   "ok": true,
+   "detail": [
+    0.938,
+    1.015,
+    1.193
+   ]
+  },
+  {
+   "check": "terminal growth below the discount rate on the whole grid",
+   "ok": true,
+   "detail": [
+    0.05,
+    0.08
+   ]
+  }
+ ],
+ "checks_failed": []
+}

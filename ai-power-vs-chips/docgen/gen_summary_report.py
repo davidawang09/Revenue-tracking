@@ -90,6 +90,8 @@ MLD = J("supply/money/out/money_ladder.json")     # the money tests together, be
 FB = J("supply/optics/out/fiber_check.json")      # fiber, cable and connectivity against the AI build, 2026-2028 (supply/optics/fiber_check.py; WP63)
 FG = J("supply/optics/out/fiber_gap_run.json")    # the fiber test inside the gap model's 20 reconciliation worlds, 2027-2029 (supply/optics/fiber_gap_run.py; WP64)
 MS = J("supply/dram/out/street_check.json")     # memory makers: the Street and the share price against our memory path (supply/dram/street_check.py; WORKPLAN row 46)     # market prices against our map (supply/credit/market_check.py; WORKPLAN row 45)
+TS = J("supply/power_street/out/turbine_check.json")      # turbine makers: what the share prices pay for, against our turbine path (supply/power_street/turbine_check.py; WP68)
+TSI = J("supply/power_street/inputs/turbine_street.json")  # its hand-kept inputs (prices, records, outlooks)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
 U = J("supply/us_share/out/us_share_balance.json")
@@ -736,7 +738,7 @@ def sec_call():
 <h3>What this report is, and what it is not</h3>
 <ul>
 <li><b>It is</b> a bottom-up map of supply, demand, economic rent and credit exposure along the US AI build, from wafers to energized sites. It tells you where the fundamentals point, with ranges and with the evidence grade of each input.</li>
-<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets and no expected returns here. For credit, section 1 sets prices reported in the press (to 18 December 2026) against our map; for the memory makers, section 5 does the same with earnings estimates and the share price. For other equity, the open question is how much of this path the price already carries.</li>
+<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets and no expected returns here. For credit, section 1 sets prices reported in the press (to 18 December 2026) against our map; for the memory makers, section 5 does the same with earnings estimates and the share price; for the turbine makers, section 4 does it with the share price (19 December 2026). For other equity, the open question is how much of this path the price already carries.</li>
 <li><b>Desk research only.</b> We did no expert calls and no channel checks. Primary research on grid energization dates and on HBM allocations would raise conviction most.</li>
 <li><b>Sections 1 to 7 describe the base case of the model.</b> The rent and credit numbers are conditional on it. After the test against outside reports, that case is the most likely of four, not the only one. The decision page and sections 4 and 6 also give the rent and the credit cost in each of the four worlds.</li>
 <li><b>Labels:</b> {lb('F')} fact from a document that we opened in full {DOT} {lb('F2')} or {lb('Fs')} reported number from a secondary source or from search-result text {DOT} {lb('E')} our estimate {DOT} {lb('I')} inference {DOT} {lb('S')} speculation.</li>
@@ -905,7 +907,8 @@ def sec_decision():
          f"2028 rent: TSMC ${span([lk[w]['tsmc']['2028'] for w in WORLDS])}B, custom chips "
          f"${span([lk[w]['custom_asic']['2028'] for w in WORLDS])}B, turbines ${span([lk[w]['turbines']['2028'] for w in WORLDS], lambda x: hu(x, 1))}B, "
          f"generation owners ${span([lk[w]['generation_owners']['2028'] for w in WORLDS], lambda x: hu(x, 1))}B",
-         "Rent that does not depend on which side is short: the steadiest way to own the theme. PJM’s auction "
+         "Rent that does not depend on which side is short: the steadiest way to own the theme. The turbine rent is steady to 2032, but GE Vernova’s price already pays for our "
+         "2030 turbine rent kept for good; Siemens Energy’s pays for none of it after its order book (section 4). PJM’s auction "
          "(about 22 December) tests the generation owners’ number"],
         [("Transformers, electrical contractors", "kw"), "They gain when power is slow",
          f"2030 rent when power is slow: transformers ${hu(lk['caps_slow']['transformers']['2030'], 1)}B (against "
@@ -972,7 +975,7 @@ def sec_decision():
 <h3>What to do, by position</h3>
 <p class="kn">Each exposure is hurt in a different world. Numbers are model outputs {lb('E')} across the four worlds; the stance is our inference {lb('I')}.</p>
 {pos}
-<p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1 and 5 compare it with prices for credit and for the memory makers; we have not done this for the other stocks.</p>
+<p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1, 4 and 5 compare it with prices for credit, for the turbine makers and for the memory makers; we have not done this for the other stocks.</p>
 <h3>Where we differ from the Street</h3>
 <p>{lb('E')} <b>We see less money for chips than the Street does.</b> Buyers’ budgets fund about ${hue(n7['funded_b_p10_p50_p90'][1])}B of Nvidia data-center revenue in calendar 2027 and ${hue(n8['funded_b_p10_p50_p90'][1])}B in 2028.</p>
 <ul class="pts">
@@ -991,6 +994,7 @@ def sec_decision():
 </ul>
 {street_tokens()}
 {street_credit()}
+{street_turbines()}
 </section>"""
 
 
@@ -1312,6 +1316,76 @@ def street_credit():
 <li>Where trouble is in the news (Project Jupiter, CoreWeave’s unsecured bonds, Oracle’s CDS), the price already carries it, and power data adds nothing.</li>
 <li>The test is a secondary price for El Paso or DDTL 4.5, and their 2027 power dates. <a href="#market">Section 1</a> sets the prices against our map.</li>
 </ul>"""
+
+
+# ---------------------------------------------------------------- turbine makers (WP68, 19 December 2026) ----
+def _ts_date(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')[int(m) - 1]}"
+
+
+def street_turbines():
+    """Fourth Street item on the Decision page: turbine makers, above the Street on earnings to 2028 and below the share
+    price after 2032 (from the display block of turbine_check.json, rounded once from the raw values)."""
+    g = TS["display"]["gev"]
+    sp = TS["rent_model"]["turbine_spot_index_p50"]
+    eb = TS["multiples"]["gev"]["ebitda_b"]
+    o28 = TSI["gev"]["outlook_2028"]
+    return f"""<p>{lb('I')} <b>Turbine makers: we are above the company and the Street on earnings to 2028, and below the share price after 2032.</b></p>
+<ul class="pts">
+<li>To 2028 the order books carry 2025{NDASH}2026 prices into revenue. Our GE Vernova Power margin is {hu(g['margin_path_pct']['2028'], 1)}% in 2028, against the company’s {pc(o28['power_margin'])} outlook (set in January 2026). Our adjusted EBITDA is ${hu(g['earnings_b']['2027'], 1)}B in 2027 and ${hu(g['earnings_b']['2028'], 1)}B in 2028, against the Street’s ${hu(eb['street_2027'], 1)}B for 2027 and the company’s ${hu(eb['company_outlook_2028'], 1)}B outlook for 2028 {lb('E')}.</li>
+<li>After the order book (2033 on), our map has new-order prices falling as power turns loose (spot index {hu(sp['2030'], 2)} in 2030; 2026 = 1). GE Vernova’s price already pays for our 2030 turbine rent kept for good (k = {hu(g['k']['ours_p50'], 2)}); Siemens Energy’s pays for none of it {lb('E')}.</li>
+<li>The test is GE Vernova’s January 2027 call (the 2027 Power guide and the 2026 change in the margin in its equipment backlog) and its spring 2027 Capital Markets Day (a 2030 floor). <a href="#turbine-street">Section 4</a> gives the check.</li>
+</ul>"""
+
+
+def turbine_street_block():
+    """What the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path (WP68)."""
+    d = TS["display"]
+    g, s = d["gev"], d["siemens_energy"]
+    sp = TS["rent_model"]["turbine_spot_index_p50"]
+    gi, si = TSI["gev"], TSI["siemens_energy"]
+    pe = next((k, v) for k, v in TS["multiples"]["gev"]["pe_on_street_eps"].items() if k.startswith("2027 (Barchart"))
+    eps27 = pe[0].split()[-1].rstrip(")")
+    caps = D_(RWW["caps_arrives"]["p_world"]) + D_(RWW["caps_slow"]["p_world"])
+    gr, sr = gi["record_close"], si["record_close"]
+    gs_normal = TS["rent_model"]["parts_mid"]["Siemens Energy Gas Services"][1]
+    s_need = (f"{hu(s['steady_margin_pct_whole']['ours_p50'])}% ({hu(s['steady_margin_pct_six_cases'][0], 1)}{NDASH}{hu(s['steady_margin_pct_six_cases'][1], 1)}%)"
+              if s["k"]["ours_p50"] > 0 else f"below the {pc(gs_normal)} normal")
+    rows = [
+        ["Share of our 2030 gas-turbine rent kept after 2032 (k), our P50 path; below 0, the price is below the value with no rent",
+         hu(g["k"]["ours_p50"], 2), hu(s["k"]["ours_p50"], 2)],
+        ["k on our turbine and grid-gear paths", hu(g["k"]["ours_both_links"], 2), hu(s["k"]["ours_both_links"], 2)],
+        ["k on the company’s own margins", hu(g["k"]["company"], 2), hu(s["k"]["company"], 2)],
+        ["Value a share with no rent after the order book; with the 2030 rent kept for good",
+         f"${hu(g['value_per_share_k0']['ours_p50'])}; ${hu(g['value_per_share_k1']['ours_p50'])}",
+         f"€{hu(s['value_per_share_k0']['ours_p50'])}; €{hu(s['value_per_share_k1']['ours_p50'])}"],
+        ["Gas margin the price needs for good after 2032, our P50 path (range in six cases)",
+         f"{hu(g['steady_margin_pct_whole']['ours_p50'])}% ({hu(g['steady_margin_pct_six_cases'][0], 1)}{NDASH}{hu(g['steady_margin_pct_six_cases'][1], 1)}%)", s_need],
+        ["Long-run growth the price needs with no rent after the order book",
+         f"{hu(g['growth_no_rent_pct']['ours_p50'], 1)}% a year", f"{hu(s['growth_no_rent_pct']['ours_p50'], 1)}% a year"],
+        [f"k at the 2026 record close (${hu(gr['value'], 2)} on {_ts_date(gr['date'])}; €{hu(sr['value'], 2)} on {_ts_date(sr['date'])}), on today’s path",
+         hu(g["sensitivity_k"]["record_price_on_todays_path"], 2), hu(s["sensitivity_k"]["record_price_on_todays_path"], 2)],
+    ]
+    t = table([f"What the price pays for {lb('E')}", f"GE Vernova (about ${hu(gi['price']['central'])}; ${hu(g['market_value_b'], 1)}B)",
+               f"Siemens Energy (€{hu(si['price']['central'], 2)}; €{hu(s['market_value_b'], 1)}B)"], rows, num=(1, 2),
+              colw=["56%", "22%", "22%"])
+    mp = g["margin_path_pct"]
+    mu = d["turbine_multiplier_p50"]
+    return f"""
+<h3 id="turbine-street">What the market prices for turbine makers (19 December 2026)</h3>
+<p class="note pre">Conviction: medium that GE Vernova’s price is full against our path; low on Siemens Energy as the cheaper way to own the same rent. GE Vernova’s results documents and its 3 December conference transcript are read in full {lb('F')}; Siemens Energy’s figures, the share prices and the Street come from search results {lb('Fs')}; the earnings paths and k are ours {lb('E')}. Source: <code>supply/power_street/out/turbine_check.json</code>.</p>
+<p><b>GE Vernova’s share price already pays for our 2030 turbine rent kept for good. Siemens Energy’s price pays for none of it after its order book.</b> We built each maker’s earnings to 2030 on our turbine path: the rent model’s margin path for the gas business, and the company’s own targets for the other segments. Then we asked how much of the 2030 rent the price keeps after the order books run out in 2032. k = 0 means none of it; k = 1 means all of it, for good.</p>
+{keep(t)}
+<ul>
+<li><b>The rent to 2032 is steady in all four worlds.</b> The order books are full and part-paid: GE Vernova expects to be sold out through 2032 by the end of 2027, and its customers pay about 20% of a contract about six years before delivery {lb('F')}. In our model idle power from 2028 cuts new-order prices (spot index {hu(sp['2027'], 2)} in 2027, {hu(sp['2028'], 2)} in 2028, {hu(sp['2029'], 2)} in 2029 and {hu(sp['2030'], 2)} in 2030; 2026 = 1), but those orders reach revenue only after 2032 {lb('I')}.</li>
+<li><b>GE Vernova: the price is full against our path.</b> It needs a Power margin of about {hu(g['steady_margin_pct_whole']['ours_p50'])}% held for good after 2032. Compare 12.5% in 2024, 14.7% in 2025 and 21.4% in Q3 2026 {lb('F')}, the company’s {pc(gi['outlook_2028']['power_margin'])} outlook for 2028 and our 2030 P50 of {hu(mp['2030'], 1)}%. With no rent after 2032 it needs growth of {hu(g['growth_no_rent_pct']['ours_p50'], 1)}% a year for good. k is {hu(g['k_range_rates_8_10_growth_3_4'][0], 2)}{NDASH}{hu(g['k_range_rates_8_10_growth_3_4'][1], 2)} at discount rates of 8{NDASH}10% and growth of 3{NDASH}4%, and 1 or more in {hu(g['grid_share_k_at_or_above_1_pct'])}% of a {g['grid_points']}-point grid. The stock trades at {hu(pe[1], 1)}{TIMES} the Street’s 2027 EPS (${eps27}) and {hu(TS['multiples']['gev']['ev_ebitda_ours_p50']['2028'], 1)}{TIMES} our 2028 EBITDA {lb('E')}.</li>
+<li><b>Siemens Energy: the price pays for less than its own plan.</b> On our gas path, with the company’s targets for the rest of the group, the price is {hu(s['price_over_value_k0']['ours_p50'], 2)} of the value with no gas-turbine rent after FY2032 ({hu(s['price_over_value_k0']['company'], 2)} on its own plan). On our paths for both gas and grid gear, k is about 0: the price pays for the order book and nothing after. The discount sits on the plan (wind, the grid targets, special items), not on the turbine rent {lb('I')}. The stock trades at {hu(TS['multiples']['se']['pe_on_fy2027_net_income_guide'], 1)}{TIMES} its FY2027 net income guide and {hu(TS['multiples']['se']['ev_profit_ours_p50']['2030'], 1)}{TIMES} our FY2030 profit {lb('E')}.</li>
+<li><b>What to do.</b> No new long on the turbine rent at these prices. On our P50 path GE Vernova’s price would pay for the order book alone at about ${hu(g['value_per_share_k0']['ours_p50'])} a share. Siemens Energy over GE Vernova has low conviction: wind, the plan risk and data from search results. For credit: the deposits and the order books make both makers’ earnings to 2032 steady in all four worlds.</li>
+<li><b>The fall from the records came on our money fear, timed early.</b> Both shares fell about a third from their 2026 records, on doubts about data-center financing and a buyer’s charge on power equipment {lb('Fs')}. That is our “money caps chips” worlds ({pc(caps)} of the reconciled weight). Our map agrees on new-order prices after 2028 but puts the effect after the order book. At its June record, GE Vernova’s price paid for {hu(g['sensitivity_k']['record_price_on_todays_path'], 2)} times our 2030 rent kept for good {lb('E')}.</li>
+<li><b>What would change it.</b> GE Vernova’s 4Q26 call (late January 2027): the 2027 Power guide and the 2026 change in the margin in its equipment backlog (+11 points in Power in 2025, after +3 in each of 2023 and 2024 {lb('F')}); a rise of 10 points or more supports our path. Its Capital Markets Day (spring 2027), with a 2030 floor. New gas contracts in 2027: the end-2027 goal of at least 150 GW on contract needs at least about {r10(d['orders_floor_2027_gw'])} GW of new contracts {lb('E')}, against 11 GW in Q3 2026. Siemens Energy’s Q1 FY2027 (February 2027). Any cancellation in which a buyer gives up its deposit.</li>
+</ul>
+<p class="note aft">Method {lb('E')}: our margin = normal + (now − normal) × the rent model’s excess-margin multiplier (turbines at the P50: {hu(mu['2027'], 2)}, {hu(mu['2028'], 2)}, {hu(mu['2029'], 2)} and {hu(mu['2030'], 2)} in 2027{NDASH}2030), so GE Vernova Power runs at {hu(mp['2027'], 1)}%, {hu(mp['2028'], 1)}%, {hu(mp['2029'], 1)}% and {hu(mp['2030'], 1)}%. Value = cash conversion × earnings to 2030, then 2031{NDASH}2032 with the 2030 rent held, then a perpetuity on normal earnings plus k × the 2030 rent; 9% discount rate, 3% growth, no net cash. With the normal Power margin at the 2024 or 2025 level (12.5% or 14.7%, not 11%), GE Vernova’s k is {hu(g['sensitivity_k']['normal_at_2024_margin'], 2)} or {hu(g['sensitivity_k']['normal_at_2025_margin'], 2)}: the read holds. The prices are search results (no close for 17{NDASH}18 December).</p>"""
 
 
 # ---------------------------------------------------------------- GPU rents (WP58, 18 December 2026) ----
@@ -1782,7 +1856,7 @@ def sec_means():
 <li><b>Rank each holding by how long its rent lasts</b>, not by how large it is now. The table below gives that order.</li>
 <li><b>When money binds, chip prices become the lever.</b> In 2028 a 10% cut in Nvidia’s prices buys {hu(v10, 1)} GW more US capacity. Chip-supplier margins and power-side utilization then pull in opposite directions (section 4).</li>
 <li><b>Custom chips take the growth.</b> By our count Nvidia ships {nv_rng} a year from 2027 to 2030 worldwide. Custom accelerators grow from {hu(cu26, 1)} to {hu(cu30, 1)} GW between 2026 and 2030 (about {hu(cu30 / cu26, 1)}{TIMES}).</li>
-<li><b>The pair that the model points to</b> {lb('I')}: contracted and volume-linked rent (TSMC, custom-chip partners, turbine and transformer makers) against spot rent that turns (NAND first, then standard DRAM, then merchant accelerators). We could not test it against prices.</li>
+<li><b>The pair that the model points to</b> {lb('I')}: contracted and volume-linked rent (TSMC, custom-chip partners, turbine and transformer makers) against spot rent that turns (NAND first, then standard DRAM, then merchant accelerators). Two legs are now tested against prices: GE Vernova’s price already pays for its turbine rent kept for good (section 4), and Micron’s price pays for our memory path through fiscal 2030 with almost no rent after it (section 5). At today’s prices neither leg gives an edge.</li>
 <li><b>The rent paths are for the base case.</b> After the test against outside reports that case has about {pc(fw['caps_arrives'])} of the weight {lb('E')}. If money is ample ({pc(fw['ample_arrives'] + fw['ample_slow'])} weight), global chips in 2028 are {hu(cg['money_x1_3'][2], 1)}{NDASH}{hu(cg['at_capacity'][2], 1)} GW, not {hu(cg['ours'][2], 1)} GW, and the chip-side rent turns later. If power is slow ({pc(fw['ample_slow'] + fw['caps_slow'])} weight), the power side stays scarce beyond 2028, but fewer GW are built, so its rent does not rise: the rent moves inside the power side, to transformers and contractors. Section 4 gives the pool in each world.</li>
 </ul>
 </div>
@@ -2253,6 +2327,7 @@ def sec_rent():
 <li>{lb('E')} <b>{pc(ck['measured_share_of_pool_now'])} of the pool now is measured</b> from reported margins of named companies. The rest is estimated for companies that do not report the segment.</li>
 </ul>
 {rw_html}
+{turbine_street_block()}
 <h3>What moves the pool</h3>
 {tc}
 <h3>The price valve: what a fall in chip prices buys when money binds</h3>
@@ -2609,7 +2684,7 @@ def sec_solid():
 <li>TSMC N3 and N2 capacity rests on search-result text. It is the least well read of the links that can set 2027.</li>
 <li>Correlations (0.7 from year to year, 0.3 between chips and power) and the 30% weight on the government-pace case are set by judgment.</li>
 <li>The weights of the reconciled view are set by judgment too. With equal weight on each of the 20 worlds the 2028 figure is {pce(RB['equal_weights']['p_chips_bind']['2028'])}, against {pce(RB['reconciled']['p_chips_bind']['2028'])}. Most outside figures came from press reports and search summaries, not from the primary notes.</li>
-<li>No market-price feed. The credit check (section 1) and the memory check (section 5) use prices and estimates reported in the press; for other equity the work cannot say what is in the price.</li>
+<li>No market-price feed. The credit check (section 1), the turbine check (section 4) and the memory check (section 5) use prices and estimates reported in the press; for other equity the work cannot say what is in the price.</li>
 </ul>
 </div>
 </div>
@@ -2643,7 +2718,8 @@ CATALYSTS = [
      "Corning’s Optical Communications margin against 22.4% of sales in Q3 2026 and Enterprise growth (+84% in Q3); new multi-year fiber deals; Fujikura’s operating margin",
      "A margin that falls while volumes grow says the fiber rent passes to buyers. More multi-year deals and price rises say the shortage runs into 2027 deliveries: fiber caps US chips in " + pc(FB["by_year"]["2027"]["bottom_up"]["p_ceiling_below_chips_us"]) + " of 2027 draws on our fiber per GW and " + pc(FB["by_year"]["2027"]["trendforce_intensity"]["p_ceiling_below_chips_us"]) + " at TrendForce’s shares (WP63); in the gap model’s own draws, in all 20 reconciliation worlds, that puts 2027 at " + pcr(FG["cases"]["bottom_up|queue"]["reconciled"]["2027"], FG["cases"]["bottom_up|own"]["reconciled"]["2027"]) + " chips on our fiber per GW and " + pcr(FG["cases"]["trendforce_intensity|queue"]["reconciled"]["2027"], FG["cases"]["trendforce_intensity|own"]["reconciled"]["2027"]) + " at TrendForce’s shares, against " + pc(FG["base_reconciled"]["2027"]) + " in the call (WP64)"),
     ("28 Jan and 4 Feb 2027", "Hyperscaler results: 2027 capex guides", "Growth against the +41% in our base; any word on 2028. For Alphabet, Amazon, Meta and Microsoft together: $" + hu(_CX[1]) + "B or less says that money caps chips; more than $" + hu(_CX[2]) + "B says that money is ample", "The largest single input: sets money for 2027 and 2028. Global chips in 2028 are about " + hu(_CG["ours"][2]) + " GW if money caps them and " + hu(_CG["money_x1_3"][2]) + "–" + hu(_CG["at_capacity"][2]) + " GW if it does not"),
-    ("28 Jan 2027", "GE Vernova orders", "Price per kW of new orders; slot reservations (58 GW in Q3)", "Falling reservations say that power-side orders slow before 2028"),
+    ("Late Jan 2027 (est.)", "GE Vernova Q4 2026 results and orders (date not yet set; the 4Q25 call was on 28 January 2026)", "Price per kW of new orders; slot reservations (58 GW in Q3); the 2027 Power guide and the 2026 change in the margin in its equipment backlog (+11 points in 2025); new gas contracts in 2027 (its end-2027 goal needs at least about " + r10(TS["display"]["orders_floor_2027_gw"]) + " GW)",
+     "Falling reservations say that power-side orders slow before 2028. A backlog-margin rise of 10 points or more supports our turbine path; a small rise says the 2026 price gains went to cost. The share price already pays for our 2030 turbine rent kept for good (section 4)"),
     ("29 Jan to 31 Mar 2027", "ERCOT: the final Batch Zero classes (withdrawals and cuts until 29 January; the commission decides contested cases by 31 March), then the Batch Zero study (report on 8 October 2027)",
      "The verified data-center base load in ERCOT’s 2028 study year (Advancing, Committed and net-metering loads): " + hu(_ER8["dated_by_end_2028_gw"][0], 1) + "–" + hu(_ER8["dated_by_end_2028_gw"][1], 1) + " GW after the December audit, against " + hu(_ER8_THR, 1) + " GW of ERCOT grid hookups in our model for 2027 and 2028",
      "Below " + hu(_ER8_THR, 1) + " GW: ERCOT leaves grade 2 for 2028, and the dated share of 2028 power falls from " + pc(EV28["grades"]["1"]["share"] + EV28["grades"]["2"]["share"]) + " to about " + pc(_ER8_LOW) + ". A new stop into the second half of 2027 moves Texas load from 2027 into 2028"),

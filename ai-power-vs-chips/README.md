@@ -4754,6 +4754,179 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Turbine makers: what the share prices pay for, against our turbine path (WP68; 2026-12-19)
+
+Result [I]: GE Vernova's share price already pays for our 2030 turbine rent
+kept for good. Siemens Energy's price pays for none of it after its order
+book. The turbine rent to 2032 is steady in all four worlds, because the
+order books are full and part-paid; at GE Vernova that steadiness is in the
+price. No model input or output moves, and the call is unchanged.
+
+Question: the rent model has the gas-turbine rent rising to 2029-2030 as
+orders priced in 2025-2027 reach revenue, while new-order prices fall from
+2028, when power turns loose (spot index 1.15 in 2027, 1.0 in 2028, 0.87 in
+2029, 0.76 in 2030). How much of that rent does each maker's share price
+already pay for, and for how long? Until now the market checks covered
+credit and the memory makers only.
+
+Method [E] (`supply/power_street/turbine_check.py`):
+- Our margin in a covered segment = normal margin + (margin now - normal) x
+  the rent model's excess-margin multiplier (turbines at the P50: 1.24,
+  1.45, 1.68, 1.67 for 2027-2030). GE Vernova Power: 23.9%, 26.1%, 28.5%,
+  28.4% (normal 11%, now 21.4%). Siemens Energy Gas Services: 17.9%, 19.3%,
+  20.8%, 20.7% for FY2027-FY2030 (normal 10%, now 16.4%).
+- Earnings 2026-2030: every segment at the company's guides and targets
+  (the company case), or the covered segment on our path and every other
+  segment at the company's targets (our cases). GE Vernova: adjusted EBITDA;
+  Siemens Energy: profit before special items, fiscal years to September.
+- Value = cash conversion x earnings for 2027-2030; then 2031-2032 with the
+  2030 rent held (GE Vernova expects to be sold out through 2032 by the end
+  of 2027); then a perpetuity on the normal earnings plus k x the 2030 rent,
+  growing at g. k solves value = market value: k = 0 means no rent after
+  the order book, k = 1 means the 2030 rent kept for good. Central: discount
+  rate 9%, growth 3%, cash conversion 0.80 of adjusted EBITDA (GE Vernova)
+  and 0.75 of profit (Siemens Energy), no net cash (the cash is held
+  against equipment that customers paid for in advance). The grid has 486
+  points (discount rate, growth, conversion, price, shares, net cash).
+
+What the prices pay for [E]:
+
+| | GE Vernova | Siemens Energy |
+|---|---|---|
+| Price; market value | about $744 (16 December); $194.9B | EUR 123.02 (11 December); EUR 104.0B |
+| k on our P50 turbine path | 0.94 | -1.25 |
+| k on our turbine and grid-gear paths | 1.09 | -0.03 |
+| k on the company's own margins | 1.66 | -0.96 |
+| Value a share at k = 0 and k = 1 (our P50 path) | $525 and $759 | EUR 161 and EUR 191 |
+| Long-run growth the price needs with no rent after the order book (our P50 path) | 5.2% a year | 0.7% a year |
+| k at discount rates of 8-10% and growth of 2-4% (our P50 path) | 0.03 to 2.01 | -2.24 to -0.08 |
+| k at the 2026 record price, on today's path | 2.78 ($1,174.86, 30 June) | 0.89 (EUR 187.62, 24 April) |
+
+- GE Vernova: at about $744 the price needs a Power margin of about 27%
+  (26.5-29.9% in the six cases) held for good after 2032. Compare: 12.5%
+  in 2024, 14.7% in 2025 and 21.4% in Q3 2026 [F], the company's 22%
+  outlook for 2028 (set in January 2026) and our 2030 P50 of 28.4%. With
+  no rent after 2032, it needs growth of 5.2% a year for good.
+- Siemens Energy: on our gas path, with the company's targets for the rest
+  of the group, the price is 0.77 of the value with no gas-turbine rent
+  after FY2032 (0.75 on its own plan). On our paths for both gas and grid gear,
+  the price pays for the order book and nothing after (k about 0). The
+  discount is on the plan (wind, the grid targets, special items), not on
+  the turbine rent.
+- Multiples: GE Vernova 30.5x the Street's 2027 EPS ($24.38, Barchart),
+  20.8x the Street's 2027 EBITDA (MarketScreener) and 15.3x our 2028
+  EBITDA. Siemens Energy 20.8x its FY2027 net income guide (about EUR 5bn)
+  and 7.4x our FY2030 profit before special items.
+
+Reading [I]:
+1. The turbine rent is steady to 2032 in all four worlds: the order books
+   are full, and customers pay about 20% of a contract about six years
+   before delivery (GE Vernova). Idle power from 2028 reaches the makers'
+   income through new-order prices, after the order book.
+2. GE Vernova's price already pays for about all of that rent kept after
+   2032 (k = 0.94). On our map new-order prices fall from 2028, so the
+   price is full: it needs the
+   power side to stay short after 2028 (against our call), long-run growth
+   near 5% (services on a larger fleet), or a lower discount rate. The
+   steadiness is in the earnings to 2032, not in the stock.
+3. Siemens Energy prices less than its own plan even on our lower gas path.
+   The turbine rent costs less there, but it comes with the wind business
+   and the plan risk, and its data are search snippets.
+4. Both shares fell about a third from their 2026 records on doubts about
+   data-center financing and a buyer's charge on power equipment: the
+   market's fear is our "money caps chips" worlds (55% of the reconciled
+   weight). Our map agrees on the direction for new orders after 2028, but
+   puts the effect after the order book.
+
+Conviction: medium that GE Vernova's price is full against our path (k is
+0.94 at the central settings, 0.03-1.50 at discount rates of 8-10% and
+growth of 3-4%, and 1 or more in 34% of the grid); low on Siemens Energy as
+the cheaper way to own the same rent.
+
+Signals with dates:
+- GE Vernova's January 2027 call: the 2027 Power guide and the 2026 change
+  in the margin in equipment backlog (2025: +11 points in Power, after +3
+  in 2023 and in 2024). A rise of 10 points or more supports our path; a
+  small rise says the 2026 price gains went to cost.
+- GE Vernova's Capital Markets Day (spring 2027): the 2027-2030 guide and a
+  2030 floor.
+- New gas contracts in 2027: the end-2027 floor (at least 150 GW on
+  contract, against at least 130 GW at end-2026, with about 22 GW shipped)
+  needs at least about 40 GW (E), against 11 GW in Q3 2026 and 15-20 GW
+  expected in Q4. A slower pace tests the price, not the earnings to 2032.
+- Siemens Energy's Q1 FY2027 (February 2027): the Gas Services margin
+  against the 18-20% guide (one source).
+- Any cancellation or deferral where a buyer gives up its deposit.
+
+Changed:
+- New: `supply/power_street/inputs/turbine_street.json` (hand-kept),
+  `supply/power_street/turbine_check.py`, and its outputs
+  `supply/power_street/out/turbine_check.json` and `.md`.
+- `catalog/registry.json`: a new asset, `power_street_check` (47 assets,
+  285 files). Catalog, rent, catalog and audit re-run: no number moved.
+- The doc: a turbine-check section on the main tab, the position table and
+  the note under it, the seventy-second change log; the database tab (an
+  asset row, its counts and a dated paragraph).
+- The summary report (`docgen/gen_summary_report.py`): a turbine section in
+  section 4 (after the rent in the four worlds), the turbine sentence in the
+  position table, a turbine item under "Where we differ from the Street", the
+  GE Vernova row of the dated events, and the four sentences that said only
+  credit and memory were checked against prices. The PDF is 61 pages (was 59).
+- The output JSON keeps a `display` block: the numbers that the doc and the
+  report show, rounded half-up once from the raw values. The report reads
+  them as they are. A first draft printed some numbers from the 3-place JSON
+  values, which rounds twice: GE Vernova's k on the company's margins showed
+  1.67 (raw 1.6647), k with the 2024 normal margin 1.01 (raw 1.0155) and the
+  2028 multiplier 1.46 (raw 1.4545). The markdown now rounds once from the raw
+  values too.
+
+Limits:
+- The normal margins are the rent model's: GE Vernova Power 11% and
+  Siemens Energy Gas Services 10%. Both segments earned more lately: Power
+  12.5% in 2024 and 14.7% in 2025 [F], Gas Services 13% in FY2025
+  [F, secondary]. With the normal at those levels (our P50 path), k is 1.02
+  or 1.19 for GE Vernova, and the steady Power margin the price needs is
+  27.6% or 28.1% (27.3% at 11%); for Siemens Energy k is -2.78. A higher
+  normal makes GE Vernova's price look fuller, not emptier.
+- The prices are search snippets: no close for 17-18 December was found.
+  The GE Vernova price of about $744 is the 15 December close of about
+  $706 (39.9% below the record of $1,174.86) plus the 16 December move of
+  about 5.3% (StockStory).
+- The 2027-2030 revenue paths and the 2029-2030 company margins are our
+  estimates. Siemens Energy's FY2027 segment guides come from one source;
+  its net cash (EUR 8B) and share count (845M) are estimates.
+- The rent model's multiplier is applied here to revenue paths that also
+  carry price, so the 2030 rent here (GE Vernova Power $6.8B) is above the
+  rent model's own part rent ($6.2B, which grows with capacity only).
+- The rent inputs' text says GE Vernova's 2026 orders are priced about 50%
+  above 2025's. GE Vernova's own figure is +10-20 points like-for-like
+  against the end of 2025 [F]. The rent path does not use the 50% directly:
+  its multiplier of 1.7 needs about 8-10% more net price with unit costs
+  flat. The dated input text is left as it is.
+
+How to run: `python3 -I supply/power_street/turbine_check.py` from
+`ai-power-vs-chips/` (under a second; it prints "checks failed 0"), after the
+rent script; then the catalog, the audit and the summary report. The GE Vernova documents are
+kept in `data/wp68_gev/` (not in git).
+
+Sources: https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf [F] ;
+https://www.gevernova.com/sites/default/files/gev_webcast_presentation_10282026.pdf [F] ;
+https://www.gevernova.com/sites/default/files/gev_webcast_presentation_01282026.pdf [F] ;
+https://www.gevernova.com/sites/default/files/goldman-sachs-industrials-and-materials-conference-2026-ge-vernova-transcript.pdf [F] ;
+https://www.gevernova.com/news/press-releases [F] ;
+https://247wallst.com/investing/2026/12/16/ge-vernova-doubles-its-dividend-for-the-second-time-in-12-months/ [F, secondary] ;
+https://stockstory.org/us/stocks/nyse/gev/news/why-up-down/why-ge-vernova-stock-is-up-today [F, secondary] ;
+https://swingtradebot.com/news-articles/22849038-heres-why-ge-vernova-gev-fell [F, secondary] ;
+https://www.barchart.com/story/news/3073231/earnings-preview-what-to-expect-from-ge-vernovas-report [F, secondary] ;
+https://uk.marketscreener.com/quote/stock/GE-VERNOVA-INC-167654523/finances/ [F, secondary] ;
+https://energynews.pro/en/ge-vernova-shares-fall-after-softbank-loss-on-power-equipment-orders [F, secondary] ;
+https://www.siemens-energy.com/us/en/home/press-releases/earnings-release-q4-fy-2026--siemens-energy-reports-a-record-yea.html [F, secondary] ;
+https://morningstar.com/news/dow-jones/202611111319/siemens-energy-targets-steeper-profit-gains-through-2030 [F, secondary] ;
+https://greentechlead.com/wind/siemens-energy-revenue-jumps-15-5-to-e44-2-billion-orders-hit-e68-1-billion-backlog-reaches-record-e164-billion-56470 [F, secondary] ;
+https://www.turbomachinerymag.com/view/siemens-energy-fy2026-record-backlog-164-billion-gas-services-orders [F, secondary] ;
+https://aktiencheck.de/artikel/siemens-energy-aktie-dax-verlierer-des-tages-2026-12-11 [F, secondary] .
+The other sources (buyback notices, share counts) are listed in the input file.
+
 ### BloombergNEF's own outlook page in the reconciliation (WP67; 2026-12-19)
 
 Result [F] / [I]: our 2026 grid number sits closer to the record year than
@@ -9290,7 +9463,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 
 | Path | What it is |
 |---|---|
-| `catalog/registry.json` | Hand-kept registry: 42 data assets (2026-12-18) (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
+| `catalog/registry.json` | Hand-kept registry: 47 data assets (2026-12-19) (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
 | `catalog/build_catalog.py` | Checks every listed path, counts records, joins the README file descriptions and the access check, and builds the bottleneck ledger from the binding map and gap model v4.11 |
 | `catalog/check_access.sh`, `catalog/access_urls.tsv` | Health check of the data pulls: one plain ranged GET per source file that the fetch scripts use |
 | `catalog/audit_inputs_2027_2028.json` | Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not |
@@ -9444,6 +9617,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
 | `supply/dram/inputs/dram_2030_inputs.json` | WS25 (hand-kept, 2026-12-18): fab adds by maker for 2029-2030 with dates and the basis of each, deferral, HBM gigabytes per kW, HBM plan and take-up, bits per wafer, standard DRAM demand by segment, elasticity and maker discipline, NAND, the makers' and bear cases, outside views and past downturns; 31 web sources and two model files |
 | `supply/dram/street_check.py`, `supply/dram/inputs/memory_street.json` | WP24 and WS25: Micron EPS by fiscal quarter and year to fiscal 2030, SK hynix and Samsung memory operating profit, what Micron's share price implies, value per share with and without rent after fiscal 2030; against the Street (26 sources, hand-kept). Output `supply/dram/out/street_check.json` and `.md` |
+| `supply/power_street/turbine_check.py` | WP68 check (2026-12-19; no random draws): what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. Our margin path in a covered segment (normal + (now - normal) x the rent model's excess-margin multiplier), earnings 2026-2030 by case (our P10, P50 and P90 paths; turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's margins), the share of the 2030 rent that the price keeps after the order book (k), value per share at k = 0 and 1, the implied steady margin, the long-run growth the price needs, a grid of 486 points, multiples and signals. Output `supply/power_street/out/turbine_check.json` and `.md`; feeds no model |
+| `supply/power_street/inputs/turbine_street.json` | WP68 inputs (hand-kept): prices, shares, cash and cash conversion of GE Vernova and Siemens Energy; reported segment numbers, guides and targets; the 2026-2030 revenue and margin paths with their basis; the company statements of 3 December 2026 (GE Vernova); Street estimates; signals; 24 sources, each with its label |
+| `supply/power_street/out/turbine_check.json` | Output of the WP68 check: margin and earnings paths by case, k by case, sensitivities and grid, values per share, multiples, signals and checks |
+| `supply/power_street/out/turbine_check.md` | Summary tables of the WP68 check |
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and three neocloud money cases on the chip inputs and the gap model (common random numbers; the script asserts the saved base). Inputs hand-kept (6 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
@@ -9639,6 +9816,8 @@ python3 -I supply/dram/street_check.py
 # WP48 memory signals against our path (reads the memory balance, the dram inputs and the street check)
 python3 -I supply/dram/signals_check.py supply/dram/inputs/memory_signals.json supply/dram/out
 python3 -I supply/credit/market_check.py
+# WP68: the turbine makers against our turbine path (reads the rent inputs and output: run it after the rent script)
+python3 -I supply/power_street/turbine_check.py
 # Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output; run it last
 python3 -I catalog/build_audit_2027_2028.py
 # Doc tabs (when a number moved): text of the rent tab and the database tab, and the code of the rent chart.
