@@ -4754,6 +4754,187 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### PJM plant owners: what the share prices pay for, against our capacity path (WP70; 2026-12-19)
+
+Result [I]: at a 10% cost of equity, the share prices of Vistra and Talen
+pay for the PJM capacity rent at the cap until the price collar ends (31 May
+2030) and about none of it after (k -0.10 and -0.48). The rent model's P50 keeps
+0.9 of it in 2030, so on this rent our view is above these two prices. If
+our P50 holds, a buyer at today's price earns 1.3 points a year more on
+Vistra and 2.4 on Talen than if the price goes back to normal. Constellation's
+price rests on its nuclear contracts and growth, and NRG's on its retail
+business: for these two, k is not a useful reading, and the return on each
+path is. No model number moves; the call, its weights and its conviction do
+not change. Conviction in the reading: low (prices, guides and share counts
+from search snippets; k moves more with one point of cost of equity than
+across our P10-P90).
+
+The question: the rent model counts PJM capacity payments above the
+pre-2025 level as rent (`generation_owners`, part 1: P50 $11.5B a year). The
+collar holds the price at the cap through May 2030. After it, the rent
+model's 2030 multiplier is 0.5 / 0.9 / 1.5 (P10 / P50 / P90). What do the
+prices of the four largest PJM plant owners pay for?
+
+What PJM said [F] (2028/29 auction report, 14 July 2026):
+- 138,317.8 MW UCAP cleared, plus 10,863.8 MW of FRR; 6,831.3 MW below the
+  reliability requirement (6,516 MW for 2027/28). All of PJM cleared at the
+  cap of $325.00; 2027/28 cleared at $333.44. New generation and uprates:
+  524.7 MW. Total $16.4B.
+- Without the collar, on the same offers, 2028/29 would have cleared at
+  $554.72 ($776.69 in ComEd; about $29.7B). PJM says that it does not know
+  how offers would have changed.
+- It cleared at a 14.4% installed reserve margin against 20%: the second
+  auction in a row more than one point below. The tariff (Attachment DD,
+  section 16) requires a Reliability Backstop Auction after three in a row.
+  PJM has asked FERC to waive it for a third short year and to run its
+  Reliability Backstop Procurement instead, from 1 March 2027; its charges
+  go to the load-serving entities of new large loads (filing ER27-454, 9
+  November 2026).
+- FERC accepted the collar (cap about $325, floor $175) for 2028/29 and
+  2029/30 on 28 April 2026 as a "time-limited price collar" (PJM Inside
+  Lines). The 2029/30 window ran 9-15 December 2026; PJM posts the result
+  on 22 December after 4 p.m. Eastern.
+
+The four companies [F, secondary, and E]:
+
+| Company | Price (close) | Market value ($B) | 2027 cash-flow guide, mid ($B) | Yield | Cleared MW used | Capacity rent at the cap ($B a year, before tax) | Rent after tax / 2027 cash flow |
+|---|---|---|---|---|---|---|---|
+| Constellation | $243.23 (7 Dec) | 87.9 | 4.2 | 4.8% | 18,875 | 1.58 | 29% |
+| Vistra | $137.04 (9 Dec) | 46.5 | 4.7 | 10.1% | 13,074 | 1.10 | 18% |
+| Talen | $378.56 (9 Dec) | 16.5 | 1.625 | 9.9% | 10,180 | 0.85 | 41% |
+| NRG | $97.08 (9 Dec) | 20.4 | 3.15 | 15.4% | 6,839 | 0.57 | 14% |
+
+Together they hold 34% of PJM's cleared 2028/29 capacity; their capacity
+rent at the cap is $4.1B a year before tax, 36% of the rent model's P50 for
+this part.
+
+Method [E] (`supply/power_street/ipp_check.py`):
+- Capacity rent = cleared MW x (price - normal) x days, by delivery year:
+  2026/27 $329.17, 2027/28 $333.44, 2028/29 $325.00, and 2029/30 at the cap
+  until the result (S). Normal = $95 (the rent model's mid). After the
+  collar the price = normal + k x (cap - normal).
+- Value of the shares = the companies' own free-cash-flow guides for
+  2027-2030 (cash to shareholders after interest, before growth spending)
+  with each year's rent, then a perpetuity from 2031 on the cash flow
+  without rent plus k x the full-year rent; mid-year discounting; tax 25%;
+  growth 1% after the last guide. Talen's capacity cash sold on 1 October
+  2026 ($1.5B, a third-party schedule) is a claim ahead of the shares.
+- Readings: the return (IRR) at today's price on six paths; the k the price
+  pays for at a 10% cost of equity; the value at stake after the collar
+  (k = 1 less k = 0) as a share of market value. Grid: cost of equity
+  9/10/11%, growth 0/1/2%, price +/-7%, the cleared-MW basis (Vistra) and
+  the sold capacity cash (Talen).
+
+The return at today's price, by the path after the collar [E]:
+
+| Company | k = 0 (normal) | Our 2030 P10 (k 0.5) | Our P50 (k 0.9) | Cap held (k 1) | Our P90 (k 1.5) | PJM uncapped (k 2.0) | P50 less k = 0 (points) |
+|---|---|---|---|---|---|---|---|
+| Constellation | 6.8% | 7.4% | 7.8% | 7.9% | 8.5% | 9.0% | +1.0 |
+| Vistra | 10.2% | 10.9% | 11.4% | 11.6% | 12.2% | 12.9% | +1.3 |
+| Talen | 11.4% | 12.8% | 13.9% | 14.1% | 15.4% | 16.5% | +2.4 |
+| NRG | 16.1% | 16.8% | 17.4% | 17.6% | 18.3% | 18.9% | +1.3 |
+
+What the price pays for at a 10% cost of equity [E]:
+
+| Company | k | Steady capacity price | Value at stake after the collar (share of market value) | Each $10/MW-day after the collar | AI part of the stake (x 0.64) | Grid k |
+|---|---|---|---|---|---|---|
+| Constellation | 2.98 | $781 | 11% | 0.5% | 7% | 0.69 to 5.70 |
+| Vistra | -0.10 | $71 | 15% | 0.6% | 10% | -2.37 to 2.09 |
+| Talen | -0.48 | below $0 | 33% | 1.4% | 21% | -1.41 to 0.41 |
+| NRG | -3.39 | below $0 | 18% | 0.8% | 11% | -4.69 to -1.83 |
+
+Reading rule for the 22 December result [E] (k after the collar on the
+signal = 0.9 x (price - 95) / (325 - 95)):
+
+| Company | Rent change for 2029/30 at $300 / $250 / $175 ($M, before tax) | Return at $325 / $300 / $250 / $175, k on the signal |
+|---|---|---|
+| Constellation | -172 / -517 / -1,033 | 7.8% / 7.7% / 7.5% / 7.1% |
+| Vistra | -119 / -358 / -716 | 11.4% / 11.3% / 11.0% / 10.5% |
+| Talen | -93 / -279 / -557 | 13.9% / 13.6% / 13.0% / 12.1% |
+| NRG | -62 / -187 / -374 | 17.4% / 17.2% / 16.9% / 16.4% |
+
+- At the cap with a shortfall of up to about 7 GW (WP46): no change. A
+  third clear more than one point below the reserve margin triggers the
+  tariff's backstop auction, or (if FERC grants PJM's waiver) leaves the
+  backstop procurement of 1 March 2027 to buy the new supply. Either way
+  new supply comes outside the auction, which pushes k down.
+- Below about $300, or more than about 2 GW of new generation: the rent
+  model's 2029 plant-owner rent goes from capped to open (WP46), and the
+  lower price is also a signal for the price after the collar.
+
+Private-market cross-check [I, rough]: Constellation's five PJM gas plants
+sold to LS Power for about $1,136 per kW (a sale required by FERC and DOJ);
+Cogentrix (about 56% in PJM) went to Vistra for about $727 per kW; NRG's six
+plants outside PJM go to LS Power for about $816 per kW. The PJM premium is
+$320 per kW against NRG's plants and $409 against Cogentrix ($930 scaled to a
+fleet with no PJM plants). The capacity rent to May 2030 is worth about $159
+per kW after tax; after the collar, kept for good, about $411. So the
+private buyers paid for k of about 0.4-1.9: above the k of the Vistra and
+Talen prices. Deal prices are enterprise values for fleets of different
+age, efficiency and market, so this is a rough check only.
+
+What it means [I]:
+- Our rent model's P50 (k 0.9) is a variant view against the prices of
+  Vistra and Talen. The case for it: PJM's own uncapped run (k about 2.0),
+  the shortfall (6.8 GW and growing), and Aurora Energy Research's view that
+  new plants need "significantly more" than $325 (Utility Dive).
+- The case against it: the collar is "time-limited" but was extended once;
+  a backstop auction, or the reforms "toward a continuing operating cost
+  model with materially lower prices" that Jefferies equity analysts expect
+  (Utility Dive), take k toward 0.
+- Talen has the most at stake: the rent is 41% of its 2027 cash flow, and
+  33% of its market value rests on the rent after the collar. The AI part
+  (x 0.64) is 21% of its market value.
+- The guides also carry energy margins that rose with AI load; the check
+  treats them as lasting. If part of them is also temporary, the prices
+  pay for even less after the collar.
+
+Files: `supply/power_street/inputs/ipp_street.json` (hand-kept: valuation
+settings, PJM facts, four companies, three plant sales, 6 signals, 30
+sources, each with its label), `supply/power_street/ipp_check.py` (13
+checks; "checks failed 0"), the outputs
+`supply/power_street/out/ipp_check.json` (with a `display` block rounded
+once from the raw values) and `.md`; `catalog/registry.json` (new asset
+`ipp_street_check`: 48 assets); `docgen/gen_rent_tab.py` (the market-check
+note); `docgen/gen_summary_report.py` (the plant-owner block in section 4,
+the Street item, the dated events). The PJM report and pages are kept in
+`data/wp70_ipp/` (not in git).
+
+How to run: `python3 -I supply/power_street/ipp_check.py` from
+`ai-power-vs-chips/` (about 1 second; it reads the rent inputs and output,
+so run it after the rent script).
+
+Sources: https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf [F] ;
+https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/ [F] ;
+https://insidelines.pjm.com/ferc-approves-capacity-auction-price-collar-to-next-two-capacity-auctions/ [F] ;
+https://insidelines.pjm.com/pjm-capacity-auction-for-2029-2030-delivery-year-opens/ [F] ;
+https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] ;
+https://www.utilitydive.com/news/pjm-capacity-prices-hit-price-cap-reserve-shortfall/825282/ [F] ;
+https://www.utilitydive.com/news/pjm-board-backstop-auction-data-center-interconnection/809967/ [F] ;
+https://www.constellationenergy.com/news/2026/11/constellation-reports-third-quarter-2026-results.html [F, secondary] ;
+https://www.fool.com/earnings/call-transcripts/2026/05/11/constellation-ceg-q1-2026-earnings-transcript/ [F, secondary] ;
+https://fortune.com/company-assets/1449/quartr/quarterly-report-10-q-1e93c-2026-05-11-16-47-27.pdf [F, secondary] ;
+https://massive.com/quote/ceg.md [F, secondary] ;
+https://www.coinglass.com/stocks/CEG [F, secondary] ;
+https://pro.stockalarm.io/quote/CEG.md [F, secondary] ;
+https://www.constellationenergy.com/news/2026/11/constellation-completes-divestiture-of-legacy-calpine-pjm-generation-assets-to-ls-power.html [F, secondary] ;
+https://www.powermag.com/constellation-to-sell-4-4-gw-of-pjm-gas-power-assets-to-ls-power-for-5b-in-regulatory-divestiture/ [F, secondary] ;
+https://investor.vistracorp.com/news-events/news-releases/detail/346/vistra-reports-third-quarter-2026-results [F, secondary] ;
+https://investor.vistracorp.com/news-events/news-releases/detail/345/vistra-completes-acquisition-of-cogentrix-energy-expanding-diverse-generation-fleet [F, secondary] ;
+https://investor.vistracorp.com/2026-01-05-Vistra-Adds-to-its-Industry-Leading-Generation-Portfolio-with-Acquisition-of-Cogentrix?asPDF=1 [F, secondary] ;
+https://www.aaii.com/investingideas/article/572873-why-vistra-corp8217s-vst-stock-is-up-856 [F, secondary] ;
+https://kalshi.com/stocks/vst [F, secondary] ;
+https://finviz.com/news/414066/talen-energy-reports-third-quarter-2026-results-reaffirms-2026-guidance-and-introduces-2027-guidance [F, secondary] ;
+https://www.webull.com/news/15860275687810048 [F, secondary] ;
+https://fourweekmba.com/ai-talen-filing-1-5b-of-pjm-capacity-cash-sold-for-buybacks/ [F, secondary] ;
+https://markets.financialcontent.com/wss/quote?Symbol=nq%3Atln [F, secondary] ;
+https://finviz.com/news/418862/nrg-energy-reports-third-quarter-2026-results-reaffirms-2026-financial-guidance-and-initiates-2027-guidance [F, secondary] ;
+https://www.sec.gov/Archives/edgar/data/0001013871/000101387126000025/nrg-20260930.htm [F, secondary] ;
+https://www.nrg.com/assets/documents/insights/white-papers-and-webinars/pjm-bra-results-july2026.pdf [F, secondary] ;
+https://upstox.com/us-stocks/nrg-share-price/ [F, secondary] ;
+https://fool.com/investing/2026/11/10/constellation-and-vistra-get-the-headlines-these-2 [F, secondary] ;
+https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/10/pjm-auction-delay-complicates-independent-power-producers-stock-price-recovery-106494914 [F, secondary] .
+
 ### GE Vernova's January test: the 2026 change in the margin in Power's backlog (WP69; 2026-12-19)
 
 Result [I]: our turbine path needs GE Vernova's 2026 change in the margin
@@ -9558,7 +9739,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 
 | Path | What it is |
 |---|---|
-| `catalog/registry.json` | Hand-kept registry: 47 data assets (2026-12-19) (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
+| `catalog/registry.json` | Hand-kept registry: 48 data assets (2026-12-19) (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
 | `catalog/build_catalog.py` | Checks every listed path, counts records, joins the README file descriptions and the access check, and builds the bottleneck ledger from the binding map and gap model v4.11 |
 | `catalog/check_access.sh`, `catalog/access_urls.tsv` | Health check of the data pulls: one plain ranged GET per source file that the fetch scripts use |
 | `catalog/audit_inputs_2027_2028.json` | Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not |
@@ -9716,6 +9897,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/power_street/inputs/turbine_street.json` | WP68 inputs (hand-kept): prices, shares, cash and cash conversion of GE Vernova and Siemens Energy; reported segment numbers, guides and targets; the 2026-2030 revenue and margin paths with their basis; the company statements of 3 December 2026 and of the 3Q 2026 call of 28 October 2026 (GE Vernova); the backlog-reading settings (WP69); Street estimates; signals (8); 25 sources, each with its label |
 | `supply/power_street/out/turbine_check.json` | Output of the WP68 check: margin and earnings paths by case, k by case, sensitivities and grid, values per share, multiples, signals and checks; the WP69 backlog reading (`backlog_reading`, `display.backlog_reading`) |
 | `supply/power_street/out/turbine_check.md` | Summary tables of the WP68 check and the WP69 backlog reading |
+| `supply/power_street/ipp_check.py` | WP70 check (2026-12-19; no random draws): what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path. Capacity rent by delivery year under the collar (to 31 May 2030) and k x the rent at the cap after it; the companies' free-cash-flow guides with and without the rent; the return at today's price on six paths (k = 0, the rent model's 2030 P10 / P50 / P90 held, the cap held, PJM's uncapped 2028/29 price held); the k that the price pays for at a 10% cost of equity; the value at stake after the collar; a grid; a normal-price test; a reading rule for the 2029/30 result; a private-market cross-check (2026 plant sales per kW). Output `supply/power_street/out/ipp_check.json` and `.md`; feeds no model |
+| `supply/power_street/inputs/ipp_street.json` | WP70 inputs (hand-kept): valuation settings, PJM facts (auction results, the uncapped simulation, the backstop trigger, the collar), the four companies (prices, shares, cash-flow guides, cleared MW, contracts, Talen's sold capacity cash), three 2026 plant sales, 6 signals and 30 sources, each with its label |
+| `supply/power_street/out/ipp_check.json` | Output of the WP70 check: paths, returns, k, grid, normal-price test, reading rule, private cross-check, signals, checks and a `display` block |
+| `supply/power_street/out/ipp_check.md` | Summary tables of the WP70 check |
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and three neocloud money cases on the chip inputs and the gap model (common random numbers; the script asserts the saved base). Inputs hand-kept (6 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
@@ -9913,6 +10098,8 @@ python3 -I supply/dram/signals_check.py supply/dram/inputs/memory_signals.json s
 python3 -I supply/credit/market_check.py
 # WP68: the turbine makers against our turbine path (reads the rent inputs and output: run it after the rent script)
 python3 -I supply/power_street/turbine_check.py
+# WP70: the PJM plant owners against our capacity path (reads the rent inputs and output: run it after the rent script)
+python3 -I supply/power_street/ipp_check.py
 # Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output; run it last
 python3 -I catalog/build_audit_2027_2028.py
 # Doc tabs (when a number moved): text of the rent tab and the database tab, and the code of the rent chart.

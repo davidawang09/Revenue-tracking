@@ -1,0 +1,984 @@
+{
+ "_about": "WP70: what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path. Every number here is E (computed); inputs carry their own labels in ipp_street.json.",
+ "as_of": "2026-12-19",
+ "valuation_date": "2026-12-18",
+ "valuation": {
+  "cost_of_equity": [
+   0.09,
+   0.1,
+   0.11
+  ],
+  "growth": [
+   0.0,
+   0.01,
+   0.02
+  ],
+  "tax_rate": 0.25,
+  "hurdle": 0.1,
+  "price_band": 0.07,
+  "basis": "Value of the shares = the companies' own free-cash-flow guides (cash to shareholders after interest and before growth spending) for 2027-2030, with the capacity rent of each year, then a perpetuity from 2031 on the cash flow without rent plus k x the full-year capacity rent at the cap; mid-year discounting from the valuation date; years after the last guide grow at g. k = 0: the capacity price returns to normal when the collar ends (31 May 2030); k = 1: it stays at the cap for good. Rent after tax at 25% (E). The cost of equity of 9-11% is our estimate for these companies (E); the readings that need no cost of equity are the return (IRR) on each path and the share of value at stake. Price band: +/-7% around the central close for the grid (E)."
+ },
+ "rent_model": {
+  "normal": [
+   50.0,
+   95.0,
+   140.0
+  ],
+  "k_2030": {
+   "p10": 0.5,
+   "p50": 0.9,
+   "p90": 1.5
+  },
+  "ai_share": [
+   0.5,
+   0.64,
+   0.8
+  ],
+  "capacity_part_rent_b": [
+   9.3,
+   11.5,
+   13.7
+  ],
+  "link_rent_now_b": [
+   10.5,
+   12.8,
+   15.3
+  ],
+  "link_rent_2030_b": [
+   6.1,
+   11.6,
+   19.7
+  ],
+  "state_used": {
+   "2027": "capped",
+   "2028": "capped",
+   "2029": "capped",
+   "2030": "open"
+  }
+ },
+ "pjm": {
+  "cap": 325.0,
+  "floor": 175.0,
+  "collar_end": "2030-05-31",
+  "p2930_used": 325.0,
+  "p2930_label": "S",
+  "uncapped_2028_29": 554.72,
+  "k_uncapped": 1.999
+ },
+ "paths": {
+  "k0": {
+   "k": 0.0,
+   "text": "normal after the collar (k = 0)"
+  },
+  "ours_p10": {
+   "k": 0.5,
+   "text": "rent model 2030 P10 held (k = 0.5)"
+  },
+  "ours_p50": {
+   "k": 0.9,
+   "text": "rent model 2030 P50 held (k = 0.9)"
+  },
+  "k1": {
+   "k": 1.0,
+   "text": "cap held for good (k = 1)"
+  },
+  "ours_p90": {
+   "k": 1.5,
+   "text": "rent model 2030 P90 held (k = 1.5)"
+  },
+  "pjm_uncapped": {
+   "k": 1.999,
+   "text": "PJM's uncapped 2028/29 price held (k = 2.00)"
+  }
+ },
+ "companies": {
+  "ceg": {
+   "name": "Constellation",
+   "price": 243.23,
+   "price_date": "2026-12-07",
+   "shares_m": 361.190063,
+   "market_value_b": 87.85,
+   "mw_reported": 18875.0,
+   "mw_used": 18875.0,
+   "fcf_guide_path_b": {
+    "2027": 4.2,
+    "2028": 6.125,
+    "2029": 6.125
+   },
+   "fcf_without_rent_b": {
+    "2027": 2.977,
+    "2028": 4.915,
+    "2029": 4.937,
+    "2030": 4.986
+   },
+   "fcf_yield_2027": 0.0478,
+   "rent_2027_pre_tax_b": 1.631,
+   "rent_full_year_pre_tax_b": 1.585,
+   "rent_share_of_2027_fcf": 0.2912,
+   "k_at_hurdle": 2.984,
+   "k_reading": "more than the cap held for good; k is not a useful reading",
+   "reading_note": "Constellation's price rests on its nuclear contracts, its growth outlook and a low required return more than on the capacity rent: at a 10% cost of equity it needs far more than the cap held for good, so k is not a useful reading; read the return on each path.",
+   "steady_price": 781.3,
+   "value_k0_b": 57.95,
+   "value_k1_b": 67.97,
+   "stake_share": 0.1141,
+   "per_10_share": 0.005,
+   "stake_ai_share_p50": 0.073,
+   "irr": {
+    "k0": 0.0681,
+    "ours_p10": 0.0738,
+    "ours_p50": 0.0783,
+    "k1": 0.0794,
+    "ours_p90": 0.0848,
+    "pjm_uncapped": 0.09
+   },
+   "grid_k": {
+    "points": 27,
+    "min": 0.694,
+    "p10": 1.402,
+    "median": 2.984,
+    "p90": 4.765,
+    "max": 5.699,
+    "share_at_or_above_0": 1.0,
+    "share_at_or_above_ours_p50": 0.963
+   },
+   "grid_irr": {
+    "points": 9,
+    "k0": [
+     0.0549,
+     0.0817
+    ],
+    "ours_p50": [
+     0.0648,
+     0.0924
+    ],
+    "k1": [
+     0.0658,
+     0.0935
+    ]
+   },
+   "normal_sensitivity": {
+    "50": {
+     "normal": 50.0,
+     "k": 2.661,
+     "steady_price": 781.7625,
+     "irr_k0": 0.0657,
+     "irr_k1": 0.0794,
+     "stake_share": 0.1364
+    },
+    "95": {
+     "normal": 95.0,
+     "k": 2.9839,
+     "steady_price": 781.2968,
+     "irr_k0": 0.0681,
+     "irr_k1": 0.0794,
+     "stake_share": 0.1141
+    },
+    "140": {
+     "normal": 140.0,
+     "k": 3.464,
+     "steady_price": 780.831,
+     "irr_k0": 0.0703,
+     "irr_k1": 0.0794,
+     "stake_share": 0.0917
+    }
+   },
+   "reading_rule_2029_30": {
+    "325": {
+     "price": 325.0,
+     "rent_change_2029_30_m": 0.0,
+     "irr_k0": 0.0681,
+     "irr_ours_p50": 0.0783,
+     "k_signal": 0.9,
+     "irr_signal": 0.0783
+    },
+    "300": {
+     "price": 300.0,
+     "rent_change_2029_30_m": -172.2344,
+     "irr_k0": 0.068,
+     "irr_ours_p50": 0.0782,
+     "k_signal": 0.8022,
+     "irr_signal": 0.0771
+    },
+    "250": {
+     "price": 250.0,
+     "rent_change_2029_30_m": -516.7031,
+     "irr_k0": 0.0678,
+     "irr_ours_p50": 0.078,
+     "k_signal": 0.6065,
+     "irr_signal": 0.0748
+    },
+    "175": {
+     "price": 175.0,
+     "rent_change_2029_30_m": -1033.4063,
+     "irr_k0": 0.0676,
+     "irr_ours_p50": 0.0778,
+     "k_signal": 0.313,
+     "irr_signal": 0.0712
+    }
+   }
+  },
+  "vst": {
+   "name": "Vistra",
+   "price": 137.04,
+   "price_date": "2026-12-09",
+   "shares_m": 339.0,
+   "market_value_b": 46.46,
+   "mw_reported": 10924.0,
+   "mw_used": 13074.0,
+   "fcf_guide_path_b": {
+    "2027": 4.7
+   },
+   "fcf_without_rent_b": {
+    "2027": 3.853,
+    "2028": 3.891,
+    "2029": 3.93,
+    "2030": 3.97
+   },
+   "fcf_yield_2027": 0.1012,
+   "rent_2027_pre_tax_b": 1.129,
+   "rent_full_year_pre_tax_b": 1.098,
+   "rent_share_of_2027_fcf": 0.1802,
+   "k_at_hurdle": -0.103,
+   "k_reading": "about none of the rent after the collar",
+   "reading_note": null,
+   "steady_price": 71.3,
+   "value_k0_b": 47.17,
+   "value_k1_b": 54.11,
+   "stake_share": 0.1494,
+   "per_10_share": 0.0065,
+   "stake_ai_share_p50": 0.0956,
+   "irr": {
+    "k0": 0.1015,
+    "ours_p10": 0.1087,
+    "ours_p50": 0.1142,
+    "k1": 0.1155,
+    "ours_p90": 0.1222,
+    "pjm_uncapped": 0.1286
+   },
+   "grid_k": {
+    "points": 54,
+    "min": -2.369,
+    "p10": -1.567,
+    "median": -0.217,
+    "p90": 1.144,
+    "max": 2.09,
+    "share_at_or_above_0": 0.407,
+    "share_at_or_above_ours_p50": 0.148
+   },
+   "grid_irr": {
+    "points": 18,
+    "k0": [
+     0.0847,
+     0.1221
+    ],
+    "ours_p50": [
+     0.097,
+     0.133
+    ],
+    "k1": [
+     0.0983,
+     0.1341
+    ]
+   },
+   "normal_sensitivity": {
+    "50": {
+     "normal": 50.0,
+     "k": 0.0832,
+     "steady_price": 72.8701,
+     "irr_k0": 0.0985,
+     "irr_k1": 0.1154,
+     "stake_share": 0.1786
+    },
+    "95": {
+     "normal": 95.0,
+     "k": -0.1029,
+     "steady_price": 71.3411,
+     "irr_k0": 0.1015,
+     "irr_k1": 0.1155,
+     "stake_share": 0.1494
+    },
+    "140": {
+     "normal": 140.0,
+     "k": -0.3794,
+     "steady_price": 69.812,
+     "irr_k0": 0.1044,
+     "irr_k1": 0.1156,
+     "stake_share": 0.1202
+    }
+   },
+   "reading_rule_2029_30": {
+    "325": {
+     "price": 325.0,
+     "rent_change_2029_30_m": 0.0,
+     "irr_k0": 0.1015,
+     "irr_ours_p50": 0.1142,
+     "k_signal": 0.9,
+     "irr_signal": 0.1142
+    },
+    "300": {
+     "price": 300.0,
+     "rent_change_2029_30_m": -119.3003,
+     "irr_k0": 0.1014,
+     "irr_ours_p50": 0.114,
+     "k_signal": 0.8022,
+     "irr_signal": 0.1127
+    },
+    "250": {
+     "price": 250.0,
+     "rent_change_2029_30_m": -357.9008,
+     "irr_k0": 0.1011,
+     "irr_ours_p50": 0.1137,
+     "k_signal": 0.6065,
+     "irr_signal": 0.1097
+    },
+    "175": {
+     "price": 175.0,
+     "rent_change_2029_30_m": -715.8015,
+     "irr_k0": 0.1006,
+     "irr_ours_p50": 0.1133,
+     "k_signal": 0.313,
+     "irr_signal": 0.1051
+    }
+   }
+  },
+  "tln": {
+   "name": "Talen",
+   "price": 378.56,
+   "price_date": "2026-12-09",
+   "shares_m": 43.51,
+   "market_value_b": 16.47,
+   "mw_reported": 10180.0,
+   "mw_used": 10180.0,
+   "fcf_guide_path_b": {
+    "2027": 1.625,
+    "2028": 1.988,
+    "2029": 2.35
+   },
+   "fcf_without_rent_b": {
+    "2027": 0.965,
+    "2028": 1.335,
+    "2029": 1.709,
+    "2030": 1.726
+   },
+   "fcf_yield_2027": 0.0987,
+   "rent_2027_pre_tax_b": 0.879,
+   "rent_full_year_pre_tax_b": 0.855,
+   "rent_share_of_2027_fcf": 0.4059,
+   "k_at_hurdle": -0.477,
+   "k_reading": "about none of the rent after the collar",
+   "reading_note": null,
+   "steady_price": -14.8,
+   "value_k0_b": 19.05,
+   "value_k1_b": 24.45,
+   "stake_share": 0.3281,
+   "per_10_share": 0.0143,
+   "stake_ai_share_p50": 0.21,
+   "irr": {
+    "k0": 0.1143,
+    "ours_p10": 0.1283,
+    "ours_p50": 0.1388,
+    "k1": 0.1413,
+    "ours_p90": 0.1535,
+    "pjm_uncapped": 0.1651
+   },
+   "grid_k": {
+    "points": 54,
+    "min": -1.406,
+    "p10": -1.123,
+    "median": -0.631,
+    "p90": -0.04,
+    "max": 0.413,
+    "share_at_or_above_0": 0.093,
+    "share_at_or_above_ours_p50": 0.0
+   },
+   "grid_irr": {
+    "points": 18,
+    "k0": [
+     0.0988,
+     0.1408
+    ],
+    "ours_p50": [
+     0.1224,
+     0.1672
+    ],
+    "k1": [
+     0.1249,
+     0.1699
+    ]
+   },
+   "normal_sensitivity": {
+    "50": {
+     "normal": 50.0,
+     "k": -0.2339,
+     "steady_price": -14.3194,
+     "irr_k0": 0.1085,
+     "irr_k1": 0.1412,
+     "stake_share": 0.3923
+    },
+    "95": {
+     "normal": 95.0,
+     "k": -0.4773,
+     "steady_price": -14.7851,
+     "irr_k0": 0.1143,
+     "irr_k1": 0.1413,
+     "stake_share": 0.3281
+    },
+    "140": {
+     "normal": 140.0,
+     "k": -0.8392,
+     "steady_price": -15.2509,
+     "irr_k0": 0.12,
+     "irr_k1": 0.1414,
+     "stake_share": 0.2639
+    }
+   },
+   "reading_rule_2029_30": {
+    "325": {
+     "price": 325.0,
+     "rent_change_2029_30_m": 0.0,
+     "irr_k0": 0.1143,
+     "irr_ours_p50": 0.1388,
+     "k_signal": 0.9,
+     "irr_signal": 0.1388
+    },
+    "300": {
+     "price": 300.0,
+     "rent_change_2029_30_m": -92.8925,
+     "irr_k0": 0.114,
+     "irr_ours_p50": 0.1384,
+     "k_signal": 0.8022,
+     "irr_signal": 0.1359
+    },
+    "250": {
+     "price": 250.0,
+     "rent_change_2029_30_m": -278.6775,
+     "irr_k0": 0.1134,
+     "irr_ours_p50": 0.1377,
+     "k_signal": 0.6065,
+     "irr_signal": 0.1301
+    },
+    "175": {
+     "price": 175.0,
+     "rent_change_2029_30_m": -557.355,
+     "irr_k0": 0.1124,
+     "irr_ours_p50": 0.1367,
+     "k_signal": 0.313,
+     "irr_signal": 0.1212
+    }
+   }
+  },
+  "nrg": {
+   "name": "NRG",
+   "price": 97.08,
+   "price_date": "2026-12-09",
+   "shares_m": 210.02128,
+   "market_value_b": 20.39,
+   "mw_reported": 6839.0,
+   "mw_used": 6839.0,
+   "fcf_guide_path_b": {
+    "2027": 3.15
+   },
+   "fcf_without_rent_b": {
+    "2027": 2.707,
+    "2028": 2.734,
+    "2029": 2.761,
+    "2030": 2.789
+   },
+   "fcf_yield_2027": 0.1545,
+   "rent_2027_pre_tax_b": 0.591,
+   "rent_full_year_pre_tax_b": 0.574,
+   "rent_share_of_2027_fcf": 0.1407,
+   "k_at_hurdle": -3.393,
+   "k_reading": "below the value with no rent after the collar; k is not a useful reading",
+   "reading_note": "Most of NRG's cash flow is retail power and home services, which the market prices at a higher return than plants: the price is below the value with no capacity rent after the collar, so k is not a useful reading; read the return on each path.",
+   "steady_price": -685.3,
+   "value_k0_b": 32.71,
+   "value_k1_b": 36.34,
+   "stake_share": 0.1781,
+   "per_10_share": 0.0077,
+   "stake_ai_share_p50": 0.114,
+   "irr": {
+    "k0": 0.1609,
+    "ours_p10": 0.1684,
+    "ours_p50": 0.1741,
+    "k1": 0.1756,
+    "ours_p90": 0.1825,
+    "pjm_uncapped": 0.1892
+   },
+   "grid_k": {
+    "points": 27,
+    "min": -4.69,
+    "p10": -4.327,
+    "median": -3.393,
+    "p90": -2.368,
+    "max": -1.826,
+    "share_at_or_above_0": 0.0,
+    "share_at_or_above_ours_p50": 0.0
+   },
+   "grid_irr": {
+    "points": 9,
+    "k0": [
+     0.1395,
+     0.1841
+    ],
+    "ours_p50": [
+     0.1525,
+     0.1977
+    ],
+    "k1": [
+     0.1538,
+     0.1992
+    ]
+   },
+   "normal_sensitivity": {
+    "50": {
+     "normal": 50.0,
+     "k": -2.6683,
+     "steady_price": -683.7804,
+     "irr_k0": 0.1578,
+     "irr_k1": 0.1755,
+     "stake_share": 0.2129
+    },
+    "95": {
+     "normal": 95.0,
+     "k": -3.3926,
+     "steady_price": -685.3095,
+     "irr_k0": 0.1609,
+     "irr_k1": 0.1756,
+     "stake_share": 0.1781
+    },
+    "140": {
+     "normal": 140.0,
+     "k": -4.4694,
+     "steady_price": -686.8385,
+     "irr_k0": 0.1639,
+     "irr_k1": 0.1757,
+     "stake_share": 0.1432
+    }
+   },
+   "reading_rule_2029_30": {
+    "325": {
+     "price": 325.0,
+     "rent_change_2029_30_m": 0.0,
+     "irr_k0": 0.1609,
+     "irr_ours_p50": 0.1741,
+     "k_signal": 0.9,
+     "irr_signal": 0.1741
+    },
+    "300": {
+     "price": 300.0,
+     "rent_change_2029_30_m": -62.4059,
+     "irr_k0": 0.1606,
+     "irr_ours_p50": 0.1739,
+     "k_signal": 0.8022,
+     "irr_signal": 0.1725
+    },
+    "250": {
+     "price": 250.0,
+     "rent_change_2029_30_m": -187.2176,
+     "irr_k0": 0.1601,
+     "irr_ours_p50": 0.1734,
+     "k_signal": 0.6065,
+     "irr_signal": 0.1692
+    },
+    "175": {
+     "price": 175.0,
+     "rent_change_2029_30_m": -374.4353,
+     "irr_k0": 0.1594,
+     "irr_ours_p50": 0.1726,
+     "k_signal": 0.313,
+     "irr_signal": 0.1641
+    }
+   }
+  }
+ },
+ "together": {
+  "mw_reported": 46818.0,
+  "mw_used": 48968.0,
+  "share_of_pjm_cleared": 0.3385,
+  "rent_full_year_pre_tax_b": 4.111,
+  "rent_model_capacity_part_p50_b": 11.5,
+  "share_of_rent_model_capacity_part": 0.3575,
+  "market_value_b": 171.17
+ },
+ "private_market": {
+  "per_kw": {
+   "ceg_plants_to_ls_power": 1136.0,
+   "cogentrix_to_vistra": 727.0,
+   "nrg_plants_to_ls_power": 816.0
+  },
+  "pjm_premium_per_kw": {
+   "cogentrix_to_vistra": 409.0,
+   "nrg_plants_to_ls_power": 320.0
+  },
+  "rent_per_kw_year_pre_tax": 63.0,
+  "lock_rent_pv_per_kw_after_tax": 159.0,
+  "rent_after_collar_pv_per_kw_after_tax_k1": 411.0,
+  "pjm_premium_scaled_per_kw": {
+   "cogentrix_to_vistra": 930.0,
+   "nrg_plants_to_ls_power": 320.0
+  },
+  "premium_over_lock_pv": {
+   "cogentrix_to_vistra": 2.57,
+   "nrg_plants_to_ls_power": 2.01
+  },
+  "rough_k_private": {
+   "cogentrix_to_vistra": 0.61,
+   "nrg_plants_to_ls_power": 0.39
+  },
+  "rough_k_private_scaled": {
+   "cogentrix_to_vistra": 1.87,
+   "nrg_plants_to_ls_power": 0.39
+  },
+  "rough_k_private_range": [
+   0.39,
+   1.87
+  ],
+  "basis": "Rough (I): deal prices are enterprise values for fleets of different age, efficiency and market, and the PJM sale was required by FERC and DOJ (a forced sale may be cheap). The scaled premium divides by the other fleet's share outside PJM (Cogentrix is about 56% PJM). Capacity rent per kW = (cap - normal) x 365 x 0.75 (accredited factor, E); after tax 25%; discounted at 9% from 2026-03-18; the rent after the collar kept for good grows at 1%."
+ },
+ "signals": [
+  {
+   "id": "pjm_uncapped_2028_29",
+   "what": "PJM: without the collar, 2028/29 would have cleared at $554.72 ($776.69 in ComEd), on the same offers",
+   "label": "F",
+   "reading": "On PJM's own numbers the uncapped price is about 2x the cap rent (k about 2.0 on a $95 normal). Compare the k that each share price pays for, in the check."
+  },
+  {
+   "id": "new_entry_needs_more",
+   "what": "Aurora Energy Research: new generation needs 'significantly more' than the $325 cap to be built (Utility Dive, 15 July 2026)",
+   "label": "F",
+   "reading": "If prices after the collar must pay for new plants, k is above 1."
+  },
+  {
+   "id": "reform_lower_prices",
+   "what": "Jefferies equity analysts expect long-term reforms of the auction 'toward a continuing operating cost model with materially lower prices' (Utility Dive, 15 July 2026)",
+   "label": "F",
+   "reading": "A reform of this kind takes k toward 0; on 19 December 2026 the Vistra and Talen prices paid for about this path at a 10% cost of equity (E)."
+  },
+  {
+   "id": "backstop_supply",
+   "what": "PJM's board started a reliability backstop procurement in January 2026 as a 'transitional measure'; Jefferies estimated that more than 12.5 GW of gas combined-cycle plants could be built to cover the 2028/29 and 2029/30 shortfalls (Utility Dive, 20 January 2026)",
+   "label": "F",
+   "reading": "New supply paid for by large loads lowers the price after the collar; the timing (plants built in 2029-2032) matters more than the size."
+  },
+  {
+   "id": "collar_time_limited",
+   "what": "FERC: a 'time-limited price collar' for 2028/29 and 2029/30, backed by all 13 governors, the White House council and DOE (PJM Inside Lines)",
+   "label": "F",
+   "reading": "The collar ends after 31 May 2030 unless it is extended again; a third extension is the main risk to k above 0."
+  },
+  {
+   "id": "shares_fell",
+   "what": "In the 12 months to late September 2026 the shares of Vistra, Constellation, NRG and Talen fell 30%, 22%, 41% and 28% (S&P Global, 1 October 2026)",
+   "label": "F2",
+   "reading": "The fall came while the auctions cleared at the cap, so the market did not price the cap as lasting (I)."
+  }
+ ],
+ "display": {
+  "_about": "Rounded half-up once from the raw values, to the places that the doc and the summary report show.",
+  "companies": {
+   "ceg": {
+    "market_value_b": 87.9,
+    "fcf_yield_2027_pct": 4.8,
+    "mw_used": 18875.0,
+    "rent_full_year_b": 1.58,
+    "rent_share_of_2027_fcf_pct": 29.0,
+    "irr_pct": {
+     "k0": 6.8,
+     "ours_p10": 7.4,
+     "ours_p50": 7.8,
+     "k1": 7.9,
+     "ours_p90": 8.5,
+     "pjm_uncapped": 9.0
+    },
+    "irr_gain_k0_to_ours_p50_points": 1.0,
+    "k_at_10pct": 2.98,
+    "k_reading": "more than the cap held for good; k is not a useful reading",
+    "steady_price": 781.0,
+    "stake_pct": 11.0,
+    "per_10_pct": 0.5,
+    "stake_ai_pct": 7.0,
+    "grid_k": [
+     0.69,
+     5.7
+    ],
+    "grid_k_share_at_or_above_0_pct": 100.0,
+    "grid_irr_k0_pct": [
+     5.5,
+     8.2
+    ],
+    "rule_rent_change_m": {
+     "325": 0.0,
+     "300": -172.0,
+     "250": -517.0,
+     "175": -1033.0
+    },
+    "rule_irr_signal_pct": {
+     "325": 7.8,
+     "300": 7.7,
+     "250": 7.5,
+     "175": 7.1
+    }
+   },
+   "vst": {
+    "market_value_b": 46.5,
+    "fcf_yield_2027_pct": 10.1,
+    "mw_used": 13074.0,
+    "rent_full_year_b": 1.1,
+    "rent_share_of_2027_fcf_pct": 18.0,
+    "irr_pct": {
+     "k0": 10.2,
+     "ours_p10": 10.9,
+     "ours_p50": 11.4,
+     "k1": 11.6,
+     "ours_p90": 12.2,
+     "pjm_uncapped": 12.9
+    },
+    "irr_gain_k0_to_ours_p50_points": 1.3,
+    "k_at_10pct": -0.1,
+    "k_reading": "about none of the rent after the collar",
+    "steady_price": 71.0,
+    "stake_pct": 15.0,
+    "per_10_pct": 0.6,
+    "stake_ai_pct": 10.0,
+    "grid_k": [
+     -2.37,
+     2.09
+    ],
+    "grid_k_share_at_or_above_0_pct": 41.0,
+    "grid_irr_k0_pct": [
+     8.5,
+     12.2
+    ],
+    "rule_rent_change_m": {
+     "325": 0.0,
+     "300": -119.0,
+     "250": -358.0,
+     "175": -716.0
+    },
+    "rule_irr_signal_pct": {
+     "325": 11.4,
+     "300": 11.3,
+     "250": 11.0,
+     "175": 10.5
+    }
+   },
+   "tln": {
+    "market_value_b": 16.5,
+    "fcf_yield_2027_pct": 9.9,
+    "mw_used": 10180.0,
+    "rent_full_year_b": 0.85,
+    "rent_share_of_2027_fcf_pct": 41.0,
+    "irr_pct": {
+     "k0": 11.4,
+     "ours_p10": 12.8,
+     "ours_p50": 13.9,
+     "k1": 14.1,
+     "ours_p90": 15.4,
+     "pjm_uncapped": 16.5
+    },
+    "irr_gain_k0_to_ours_p50_points": 2.4,
+    "k_at_10pct": -0.48,
+    "k_reading": "about none of the rent after the collar",
+    "steady_price": -15.0,
+    "stake_pct": 33.0,
+    "per_10_pct": 1.4,
+    "stake_ai_pct": 21.0,
+    "grid_k": [
+     -1.41,
+     0.41
+    ],
+    "grid_k_share_at_or_above_0_pct": 9.0,
+    "grid_irr_k0_pct": [
+     9.9,
+     14.1
+    ],
+    "rule_rent_change_m": {
+     "325": 0.0,
+     "300": -93.0,
+     "250": -279.0,
+     "175": -557.0
+    },
+    "rule_irr_signal_pct": {
+     "325": 13.9,
+     "300": 13.6,
+     "250": 13.0,
+     "175": 12.1
+    }
+   },
+   "nrg": {
+    "market_value_b": 20.4,
+    "fcf_yield_2027_pct": 15.4,
+    "mw_used": 6839.0,
+    "rent_full_year_b": 0.57,
+    "rent_share_of_2027_fcf_pct": 14.0,
+    "irr_pct": {
+     "k0": 16.1,
+     "ours_p10": 16.8,
+     "ours_p50": 17.4,
+     "k1": 17.6,
+     "ours_p90": 18.3,
+     "pjm_uncapped": 18.9
+    },
+    "irr_gain_k0_to_ours_p50_points": 1.3,
+    "k_at_10pct": -3.39,
+    "k_reading": "below the value with no rent after the collar; k is not a useful reading",
+    "steady_price": -685.0,
+    "stake_pct": 18.0,
+    "per_10_pct": 0.8,
+    "stake_ai_pct": 11.0,
+    "grid_k": [
+     -4.69,
+     -1.83
+    ],
+    "grid_k_share_at_or_above_0_pct": 0.0,
+    "grid_irr_k0_pct": [
+     13.9,
+     18.4
+    ],
+    "rule_rent_change_m": {
+     "325": 0.0,
+     "300": -62.0,
+     "250": -187.0,
+     "175": -374.0
+    },
+    "rule_irr_signal_pct": {
+     "325": 17.4,
+     "300": 17.2,
+     "250": 16.9,
+     "175": 16.4
+    }
+   }
+  },
+  "k_uncapped": 2.0,
+  "k_ours": {
+   "p10": 0.5,
+   "p50": 0.9,
+   "p90": 1.5
+  },
+  "together": {
+   "share_of_pjm_cleared_pct": 34.0,
+   "rent_full_year_b": 4.1,
+   "share_of_rent_model_capacity_part_pct": 36.0
+  },
+  "private": {
+   "per_kw": {
+    "ceg_plants_to_ls_power": 1136.0,
+    "cogentrix_to_vistra": 727.0,
+    "nrg_plants_to_ls_power": 816.0
+   },
+   "lock_pv_per_kw": 159.0,
+   "post_pv_per_kw": 411.0,
+   "premium_per_kw": {
+    "cogentrix_to_vistra": 409.0,
+    "nrg_plants_to_ls_power": 320.0
+   },
+   "premium_scaled_per_kw": {
+    "cogentrix_to_vistra": 930.0,
+    "nrg_plants_to_ls_power": 320.0
+   },
+   "rough_k": {
+    "cogentrix_to_vistra": 0.6,
+    "nrg_plants_to_ls_power": 0.4
+   },
+   "rough_k_scaled": {
+    "cogentrix_to_vistra": 1.9,
+    "nrg_plants_to_ls_power": 0.4
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "2028/29 capacity revenue (cleared MW x $325 x 365) within 5% of the company figure (Utility Dive)",
+   "ok": true,
+   "detail": {
+    "ceg": [
+     2.239,
+     2.2
+    ],
+    "vst": [
+     1.296,
+     1.3
+    ],
+    "tln": [
+     1.208,
+     1.2
+    ]
+   }
+  },
+  {
+   "check": "the four hold 25-45% of PJM's cleared 2028/29 capacity",
+   "ok": true,
+   "detail": 0.3385
+  },
+  {
+   "check": "the rent model's capacity part at the P50 is qty x (price now - normal) x 365",
+   "ok": true,
+   "detail": [
+    11.48,
+    11.5
+   ]
+  },
+  {
+   "check": "2030 has 151 days under the collar and 214 after it",
+   "ok": true,
+   "detail": [
+    151,
+    214
+   ]
+  },
+  {
+   "check": "the return rises with k for every company",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "value is linear in k",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the value at the solved k equals the market value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the return at the solved k equals the cost of equity used to solve it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Talen's sold capacity cash sums to the $1.5B face",
+   "ok": true,
+   "detail": 1.5
+  },
+  {
+   "check": "growth below the cost of equity on the whole grid",
+   "ok": true,
+   "detail": [
+    0.02,
+    0.09
+   ]
+  },
+  {
+   "check": "PJM's uncapped 2028/29 price means a k between 1.5 and 2.5",
+   "ok": true,
+   "detail": 1.999
+  },
+  {
+   "check": "the rent model's P50 for 2030 matches its own 2030 rent path within 0.03",
+   "ok": true,
+   "detail": [
+    0.906,
+    0.9
+   ]
+  },
+  {
+   "check": "a lower 2029/30 price lowers the return at every k",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "checks_failed": []
+}

@@ -1,0 +1,616 @@
+#!/usr/bin/env python3
+"""
+WP70 (2026-12-19): the owners of PJM power plants. What the share prices of Constellation, Vistra, Talen and NRG pay
+for, against the rent model's PJM capacity path (the generation_owners link).
+
+Question: the rent model counts the PJM capacity payments above the pre-2025 level as rent (P50 $11.5B a year, plus
+$1.2B from nuclear contracts). The price collar holds the capacity price at the cap until 31 May 2030 (the end of the
+2029/30 delivery year); after that the price is open (the rent model's 2030 multiplier: 0.5 / 0.9 / 1.5 at P10 / P50 /
+P90). How much of the capacity rent after the collar does each share price pay for, and what return does a buyer at
+today's price earn on each path?
+
+Method
+  1. Capacity rent of each company = cleared MW (2028/29 auction, UCAP; for Vistra plus the PJM plants of Cogentrix)
+     x (price - normal) x days, by delivery year: 2026/27 $329.17, 2027/28 $333.44, 2028/29 $325.00, 2029/30 at the cap
+     until the result of 22 December 2026 (S). Normal = the rent model's mid ($95). After the collar (from 1 June 2030)
+     the price = normal + k x (cap - normal).
+  2. Cash flow to shareholders = the company's own free-cash-flow guide (2027 for all; 2028-2029 for Constellation and
+     Talen; a straight line between guided years); the cash flow without rent = the guide less the after-tax capacity
+     rent in it (the guides assume the cap for 2029/30); years after the last guide grow at g. Value = 2027-2030 cash
+     flow with each year's rent (in 2030, k x the rent after 31 May), then a perpetuity from 2031 on (the cash flow
+     without rent + k x the full-year rent at the cap) growing at g; mid-year discounting from the valuation date;
+     tax 25%. Talen: the capacity cash it sold on 1 October 2026 is a claim ahead of the shares.
+  3. Readings: (a) the return (IRR) at today's price for each k: 0, the rent model's 2030 P10 / P50 / P90 held for good,
+     1, and the k of PJM's own uncapped simulation for 2028/29; (b) the k that the price pays for at a 10% cost of
+     equity, and the steady capacity price that k means; (c) the value at stake after the collar (k = 1 less k = 0) as
+     a share of the market value, and the value of each $10/MW-day of steady price after the collar.
+  4. Grid: cost of equity x growth x price x the cleared-MW basis (Vistra) x the sold capacity cash (Talen).
+  5. Reading rule for the 2029/30 auction result (22 December 2026): the lock effect (rent for June 2029-May 2030) and
+     the signal effect (k after the collar scaled to where the price clears between normal and the cap).
+  6. Private-market cross-check: 2026 prices per kW for PJM gas plants and for fleets partly or wholly outside PJM,
+     against the capacity rent per kW.
+
+Labels: inputs carry their own labels in ipp_street.json (F, F2, E, S); every number computed here is E.
+Reads: supply/power_street/inputs/ipp_street.json; supply/rent/inputs/rent_inputs.json;
+supply/rent/out/rent_balance.json.
+Writes: supply/power_street/out/ipp_check.json and supply/power_street/out/ipp_check.md.
+Run from ai-power-vs-chips/:  python3 -I supply/power_street/ipp_check.py
+"""
+import itertools
+import json
+import os
+import statistics
+from datetime import date, timedelta
+from decimal import Decimal, ROUND_HALF_UP
+
+ROOT = os.getcwd()
+
+
+def J(p):
+    with open(os.path.join(ROOT, p), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def r(x, n=3):
+    return float(Decimal(str(x)).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
+
+
+def hu(x, n):
+    """Half-up rounding to n places, as text, from the raw value: the markdown rounds once, from RAW, never from the
+    rounded numbers kept in the JSON."""
+    return str(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
+
+
+def pct(x, n=1):
+    return hu(100 * x, n) + "%"
+
+
+S = J("supply/power_street/inputs/ipp_street.json")
+RI = J("supply/rent/inputs/rent_inputs.json")
+RB = J("supply/rent/out/rent_balance.json")
+
+VAL = date.fromisoformat(S["valuation_date"])
+V = S["valuation"]
+RATES, GROWTHS, TAX, BAND = V["cost_of_equity"], V["growth"], V["tax_rate"], V["price_band"]
+R_MID, G_MID = RATES[1], GROWTHS[1]
+HURDLE = R_MID
+P = S["pjm"]
+CAP, FLOOR = P["cap"], P["floor"]
+COLLAR_END = date.fromisoformat(P["collar_end"])
+DYS = P["delivery_years"]
+YEARS = (2027, 2028, 2029, 2030)
+
+GO_IN = next(x for x in RI["links"] if x["id"] == "generation_owners")
+GO_OUT = next(x for x in RB["rent_links"] if x["id"] == "generation_owners")
+CAP_PART = next(p for p in GO_IN["parts"] if p["type"] == "price")
+CAP_PART_OUT = next(p for p in GO_OUT["parts"] if p["measured"])
+NORMALS = CAP_PART["price_normal"]
+NORMAL = NORMALS[1]
+K_OURS = dict(zip(("p10", "p50", "p90"), GO_IN["forward"]["mult_override"]["2030"]))
+AI_SHARE = GO_IN["ai_share"]
+UNC = P["uncapped_simulation"]
+K_UNCAPPED = (UNC["2028/29"] - NORMAL) / (CAP - NORMAL)
+P2930_INPUT = next(d for d in DYS if d["dy"] == "2029/30")["price"]
+
+
+def years_to(d):
+    return (d - VAL).days / 365.25
+
+
+T = {y: years_to(date(y, 7, 1)) for y in YEARS}
+
+
+# ------------------------------------------------------------------ days under the collar and after it
+def overlap_days(y, a, b):
+    s, e = max(a, date(y, 1, 1)), min(b, date(y, 12, 31))
+    return max(0, (e - s).days + 1)
+
+
+def lock_price_days(y, p2930, normal):
+    """Sum over the delivery years under the collar of (days in calendar year y) x (price - normal)."""
+    tot = 0.0
+    for d in DYS:
+        a, b = date.fromisoformat(d["start"]), min(date.fromisoformat(d["end"]), COLLAR_END)
+        price = p2930 if d["dy"] == "2029/30" else d["price"]
+        tot += overlap_days(y, a, b) * (price - normal)
+    return tot
+
+
+def after_days(y):
+    return overlap_days(y, COLLAR_END + timedelta(days=1), date(y, 12, 31))
+
+
+# ------------------------------------------------------------------ the four companies
+CO = {}
+for cid, c in S["companies"].items():
+    fg = {int(y): (v[0] + v[1]) / 2.0 for y, v in c["fcf_guide_b"].items()}
+    CO[cid] = {"name": c["name"], "price": c["price"]["central"], "price_date": c["price"]["date"],
+               "shares": c["shares_m"]["value"], "mw_reported": c["cleared_mw"]["reported"],
+               "mw_used": c["cleared_mw"]["reported"] + c["cleared_mw"]["adjust"],
+               "revenue_2028_29_b": c["cleared_mw"].get("revenue_2028_29_b"),
+               "fcf_guide": fg, "fcf_guide_range": {int(y): v for y, v in c["fcf_guide_b"].items()},
+               "debt_like": {int(y): v for y, v in ((c["debt_like_b"] or {}).get("flows") or {}).items()}}
+
+
+def mv(co, price=None):
+    c = CO[co]
+    return (c["price"] if price is None else price) * c["shares"] / 1000.0
+
+
+def guide_path(co):
+    """The guide by year up to the last guided year, on a straight line between guided years."""
+    g = CO[co]["fcf_guide"]
+    ys = sorted(g)
+    out = {}
+    for y in range(ys[0], ys[-1] + 1):
+        if y in g:
+            out[y] = g[y]
+        else:
+            lo, hi = max(x for x in ys if x < y), min(x for x in ys if x > y)
+            out[y] = g[lo] + (g[hi] - g[lo]) * (y - lo) / (hi - lo)
+    return out
+
+
+def fcf_without_rent(co, g, mw, normal=NORMAL):
+    """Cash flow without the capacity rent, 2027-2030: the guide less the after-tax rent in it (the guides assume the
+    cap for 2029/30); after the last guided year the cash flow without rent grows at g."""
+    gp = guide_path(co)
+    fn = {}
+    for y in YEARS:
+        if y in gp:
+            fn[y] = gp[y] - (1 - TAX) * mw * lock_price_days(y, CAP, normal) / 1e9
+        else:
+            fn[y] = fn[y - 1] * (1 + g)
+    return fn
+
+
+def rent_pre_tax(mw, y, k, p2930, normal=NORMAL):
+    """Capacity rent before tax in calendar year y ($B): the collar part plus k x (cap - normal) after it."""
+    return mw * (lock_price_days(y, p2930, normal) + after_days(y) * k * (CAP - normal)) / 1e9
+
+
+def full_year_rent(mw, normal=NORMAL):
+    return mw * 365 * (CAP - normal) / 1e9
+
+
+def value(co, k, rate, g, mw=None, normal=NORMAL, p2930=None, debt_like=True):
+    """Value of the shares ($B): 2027-2030 cash flow with each year's rent, then the perpetuity from 2031, less the
+    present value of a claim ahead of the shares (Talen's sold capacity cash)."""
+    c = CO[co]
+    mw = c["mw_used"] if mw is None else mw
+    p2930 = P2930_INPUT if p2930 is None else p2930
+    fn = fcf_without_rent(co, g, mw, normal)
+    v = 0.0
+    for y in YEARS:
+        v += (fn[y] + (1 - TAX) * rent_pre_tax(mw, y, k, p2930, normal)) / (1 + rate) ** T[y]
+    f31 = (fn[2030] + (1 - TAX) * k * full_year_rent(mw, normal)) * (1 + g)
+    v += f31 / (rate - g) / (1 + rate) ** T[2030]
+    if debt_like:
+        v -= sum(x / (1 + rate) ** T[y] for y, x in c["debt_like"].items())
+    return v
+
+
+def solve_k(co, rate=HURDLE, g=G_MID, price=None, **kw):
+    v0, v1 = value(co, 0.0, rate, g, **kw), value(co, 1.0, rate, g, **kw)
+    return (mv(co, price) - v0) / (v1 - v0), v0, v1
+
+
+def irr(co, k, g=G_MID, price=None, **kw):
+    """The cost of equity at which the value equals the market value (the return a buyer at the price earns on the
+    path). Bisection; None if the root is outside (g + 0.5 points, 60%)."""
+    target = mv(co, price)
+    lo, hi = g + 0.005, 0.60
+    f_lo, f_hi = value(co, k, lo, g, **kw) - target, value(co, k, hi, g, **kw) - target
+    if f_lo < 0 or f_hi > 0:
+        return None
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if value(co, k, mid, g, **kw) - target > 0:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def variants(co):
+    """The grid's discrete variants: the cleared-MW basis (only Vistra differs) and the sold capacity cash (only Talen)."""
+    c = CO[co]
+    mws = sorted({c["mw_reported"], c["mw_used"]})
+    dls = [True, False] if c["debt_like"] else [True]
+    return [{"mw": m, "debt_like": d} for m in mws for d in dls]
+
+
+PATHS = {"k0": 0.0, "ours_p10": K_OURS["p10"], "ours_p50": K_OURS["p50"], "k1": 1.0, "ours_p90": K_OURS["p90"],
+         "pjm_uncapped": K_UNCAPPED}
+PATH_TEXT = {"k0": "normal after the collar (k = 0)", "ours_p10": "rent model 2030 P10 held (k = %s)" % K_OURS["p10"],
+             "ours_p50": "rent model 2030 P50 held (k = %s)" % K_OURS["p50"], "k1": "cap held for good (k = 1)",
+             "ours_p90": "rent model 2030 P90 held (k = %s)" % K_OURS["p90"],
+             "pjm_uncapped": "PJM's uncapped 2028/29 price held (k = %s)" % hu(K_UNCAPPED, 2)}
+
+def k_reading(k):
+    """Plain reading of the k that a price pays for at the hurdle. Far outside 0-1 the price is set by other things."""
+    if k < -1.0:
+        return "below the value with no rent after the collar; k is not a useful reading"
+    if k < 0.25:
+        return "about none of the rent after the collar"
+    if k < 0.75:
+        return "part of the rent after the collar"
+    if k <= 1.25:
+        return "about the cap held for good"
+    return "more than the cap held for good; k is not a useful reading"
+
+
+RAW, RESULTS = {}, {}
+for co, c in CO.items():
+    m = mv(co)
+    mw = c["mw_used"]
+    gp = guide_path(co)
+    fn = fcf_without_rent(co, G_MID, mw)
+    rent27 = rent_pre_tax(mw, 2027, 0.0, P2930_INPUT)
+    full = full_year_rent(mw)
+    k_star, v0, v1 = solve_k(co)
+    stake = (v1 - v0) / m
+    per10 = (v1 - v0) * 10.0 / (CAP - NORMAL) / m
+    irrs = {pid: irr(co, kk) for pid, kk in PATHS.items()}
+    # grid
+    kpts, i0pts, i1pts, i50pts = [], [], [], []
+    for rate, g, band in itertools.product(RATES, GROWTHS, (-BAND, 0.0, BAND)):
+        price = c["price"] * (1 + band)
+        for vv in variants(co):
+            kpts.append(solve_k(co, rate, g, price, **vv)[0])
+    for g, band in itertools.product(GROWTHS, (-BAND, 0.0, BAND)):
+        price = c["price"] * (1 + band)
+        for vv in variants(co):
+            i0pts.append(irr(co, 0.0, g, price, **vv))
+            i50pts.append(irr(co, K_OURS["p50"], g, price, **vv))
+            i1pts.append(irr(co, 1.0, g, price, **vv))
+    qs = statistics.quantiles(kpts, n=10)
+    # normal sensitivity (k and the price it means are redefined around each normal)
+    normal_rows = {}
+    for nm in NORMALS:
+        kn, vn0, vn1 = solve_k(co, normal=nm)
+        normal_rows[str(int(nm))] = {"normal": nm, "k": kn, "steady_price": nm + kn * (CAP - nm),
+                                     "irr_k0": irr(co, 0.0, normal=nm), "irr_k1": irr(co, 1.0, normal=nm),
+                                     "stake_share": (vn1 - vn0) / m}
+    # reading rule for the 2029/30 result
+    rule = {}
+    for p in (CAP, 300.0, 250.0, FLOOR):
+        k_sig = K_OURS["p50"] * (p - NORMAL) / (CAP - NORMAL)
+        rule[str(int(p))] = {"price": p, "rent_change_2029_30_m": -mw * (CAP - p) * 365 / 1e6 + 0.0,
+                             "irr_k0": irr(co, 0.0, p2930=p), "irr_ours_p50": irr(co, K_OURS["p50"], p2930=p),
+                             "k_signal": k_sig, "irr_signal": irr(co, k_sig, p2930=p)}
+    RAW[co] = {"market_value_b": m, "fcf_guide_path_b": gp, "fcf_without_rent_b": fn,
+               "fcf_yield_2027": gp[2027] / m, "rent_2027_pre_tax_b": rent27, "rent_full_year_pre_tax_b": full,
+               "rent_share_of_2027_fcf": (1 - TAX) * rent27 / gp[2027],
+               "k_at_hurdle": k_star, "steady_price": NORMAL + k_star * (CAP - NORMAL), "value_k0_b": v0, "value_k1_b": v1,
+               "stake_share": stake, "per_10_share": per10, "stake_ai_share_p50": stake * AI_SHARE[1],
+               "irr": irrs,
+               "grid_k": {"points": len(kpts), "min": min(kpts), "p10": qs[0], "median": statistics.median(kpts),
+                          "p90": qs[-1], "max": max(kpts), "share_at_or_above_0": sum(1 for x in kpts if x >= 0) / len(kpts),
+                          "share_at_or_above_ours_p50": sum(1 for x in kpts if x >= K_OURS["p50"]) / len(kpts)},
+               "grid_irr": {"points": len(i0pts), "k0": [min(i0pts), max(i0pts)], "ours_p50": [min(i50pts), max(i50pts)],
+                            "k1": [min(i1pts), max(i1pts)]},
+               "normal_sensitivity": normal_rows, "reading_rule_2029_30": rule}
+    RESULTS[co] = {"name": c["name"], "price": c["price"], "price_date": c["price_date"], "shares_m": c["shares"],
+                   "market_value_b": r(m, 2), "mw_reported": c["mw_reported"], "mw_used": mw,
+                   "fcf_guide_path_b": {str(y): r(v, 3) for y, v in gp.items()},
+                   "fcf_without_rent_b": {str(y): r(v, 3) for y, v in fn.items()},
+                   "fcf_yield_2027": r(gp[2027] / m, 4), "rent_2027_pre_tax_b": r(rent27, 3),
+                   "rent_full_year_pre_tax_b": r(full, 3), "rent_share_of_2027_fcf": r((1 - TAX) * rent27 / gp[2027], 4),
+                   "k_at_hurdle": r(k_star, 3), "k_reading": k_reading(k_star),
+                   "reading_note": (S["companies"][co].get("reading_note") or {}).get("text"),
+                   "steady_price": r(NORMAL + k_star * (CAP - NORMAL), 1),
+                   "value_k0_b": r(v0, 2), "value_k1_b": r(v1, 2), "stake_share": r(stake, 4), "per_10_share": r(per10, 4),
+                   "stake_ai_share_p50": r(stake * AI_SHARE[1], 4),
+                   "irr": {pid: None if v is None else r(v, 4) for pid, v in irrs.items()},
+                   "grid_k": {k_: (r(v, 3) if isinstance(v, float) else v) for k_, v in RAW[co]["grid_k"].items()},
+                   "grid_irr": {k_: (v if k_ == "points" else [r(x, 4) for x in v]) for k_, v in RAW[co]["grid_irr"].items()},
+                   "normal_sensitivity": {nm: {k_: (None if v is None else r(v, 4)) for k_, v in row.items()}
+                                          for nm, row in normal_rows.items()},
+                   "reading_rule_2029_30": {p: {k_: (None if v is None else r(v, 4)) for k_, v in row.items()}
+                                            for p, row in rule.items()}}
+
+# ------------------------------------------------------------------ the four together, and the rent model
+mw_rep_total = sum(c["mw_reported"] for c in CO.values())
+mw_used_total = sum(c["mw_used"] for c in CO.values())
+full_total = sum(full_year_rent(c["mw_used"]) for c in CO.values())
+cap_part_p50 = CAP_PART_OUT["rent_b"][1]
+TOGETHER = {"mw_reported": mw_rep_total, "mw_used": mw_used_total,
+            "share_of_pjm_cleared": r(mw_rep_total / P["auction_2028_29"]["cleared_mw"], 4),
+            "rent_full_year_pre_tax_b": r(full_total, 3), "rent_model_capacity_part_p50_b": cap_part_p50,
+            "share_of_rent_model_capacity_part": r(full_total / cap_part_p50, 4),
+            "market_value_b": r(sum(mv(co) for co in CO), 2)}
+
+# ------------------------------------------------------------------ private-market cross-check (rough)
+pr = P["private_rate"]
+elcc = P["elcc_gas_cc"]
+deals = {d["id"]: d for d in S["private_deals"]}
+d_pjm = deals["ceg_plants_to_ls_power"]
+t0 = date.fromisoformat(d_pjm["agreed"])
+rent_kw_year = (CAP - NORMAL) * 365 * elcc / 1000.0          # $/kW of nameplate a year, before tax
+lock_pv_kw = 0.0
+for d in DYS:
+    a, b = date.fromisoformat(d["start"]), min(date.fromisoformat(d["end"]), COLLAR_END)
+    days = (b - a).days + 1
+    mid = a + (b - a) / 2
+    lock_pv_kw += (1 - TAX) * (d["price"] - NORMAL) * days * elcc / 1000.0 / (1 + pr) ** ((mid - t0).days / 365.25)
+post_pv_kw = (1 - TAX) * rent_kw_year / (pr - G_MID) / (1 + pr) ** ((COLLAR_END - t0).days / 365.25)
+per_kw = {k_: 1000.0 * d["price_b"] / d["gw"] for k_, d in deals.items()}
+prem = {k_: per_kw["ceg_plants_to_ls_power"] - v for k_, v in per_kw.items() if k_ != "ceg_plants_to_ls_power"}
+# the other fleet's own PJM share carries part of the PJM value: scale the premium to all-PJM against no PJM
+prem_scaled = {k_: v / (1.0 - deals[k_]["in_pjm_share"]) for k_, v in prem.items()}
+k_private = {k_: (v - lock_pv_kw) / post_pv_kw for k_, v in prem.items()}
+k_private_scaled = {k_: (v - lock_pv_kw) / post_pv_kw for k_, v in prem_scaled.items()}
+PRIVATE = {"per_kw": {k_: r(v, 0) for k_, v in per_kw.items()},
+           "pjm_premium_per_kw": {k_: r(v, 0) for k_, v in prem.items()},
+           "rent_per_kw_year_pre_tax": r(rent_kw_year, 1), "lock_rent_pv_per_kw_after_tax": r(lock_pv_kw, 0),
+           "rent_after_collar_pv_per_kw_after_tax_k1": r(post_pv_kw, 0),
+           "pjm_premium_scaled_per_kw": {k_: r(v, 0) for k_, v in prem_scaled.items()},
+           "premium_over_lock_pv": {k_: r(v / lock_pv_kw, 2) for k_, v in prem.items()},
+           "rough_k_private": {k_: r(v, 2) for k_, v in k_private.items()},
+           "rough_k_private_scaled": {k_: r(v, 2) for k_, v in k_private_scaled.items()},
+           "rough_k_private_range": [r(min(list(k_private.values()) + list(k_private_scaled.values())), 2),
+                                     r(max(list(k_private.values()) + list(k_private_scaled.values())), 2)],
+           "basis": "Rough (I): deal prices are enterprise values for fleets of different age, efficiency and market, and "
+                    "the PJM sale was required by FERC and DOJ (a forced sale may be cheap). The scaled premium divides by the other "
+                    "fleet's share outside PJM (Cogentrix is about 56%% PJM). Capacity rent per kW = (cap - normal) x 365 x %s (accredited "
+                    "factor, E); after tax %s; discounted at %s from %s; the rent after the collar kept for good grows at %s."
+                    % (elcc, pct(TAX, 0), pct(pr, 0), d_pjm["agreed"], pct(G_MID, 0))}
+
+# ------------------------------------------------------------------ checks
+checks = []
+
+
+def check(name, ok, detail):
+    checks.append({"check": name, "ok": bool(ok), "detail": detail})
+
+
+rev = {co: (c["mw_reported"] * CAP * 365 / 1e9, c["revenue_2028_29_b"]) for co, c in CO.items() if c["revenue_2028_29_b"]}
+check("2028/29 capacity revenue (cleared MW x $325 x 365) within 5% of the company figure (Utility Dive)",
+      all(abs(a / b - 1) < 0.05 for a, b in rev.values()), {co: [r(a, 3), b] for co, (a, b) in rev.items()})
+check("the four hold 25-45% of PJM's cleared 2028/29 capacity", 0.25 <= mw_rep_total / P["auction_2028_29"]["cleared_mw"] <= 0.45,
+      r(mw_rep_total / P["auction_2028_29"]["cleared_mw"], 4))
+_cp = CAP_PART["qty"] * (CAP_PART["price_now"][1] - NORMAL) * 365 / 1e9
+check("the rent model's capacity part at the P50 is qty x (price now - normal) x 365", abs(_cp - cap_part_p50) < 0.06,
+      [r(_cp, 3), cap_part_p50])
+check("2030 has 151 days under the collar and 214 after it", overlap_days(2030, date(2029, 6, 1), COLLAR_END) == 151
+      and after_days(2030) == 214, [overlap_days(2030, date(2029, 6, 1), COLLAR_END), after_days(2030)])
+check("the return rises with k for every company",
+      all(all(a is not None and b is not None and a < b for a, b in zip(
+          [RAW[co]["irr"][p_] for p_ in ("k0", "ours_p10", "ours_p50", "k1", "ours_p90", "pjm_uncapped")],
+          [RAW[co]["irr"][p_] for p_ in ("ours_p10", "ours_p50", "k1", "ours_p90", "pjm_uncapped")][:5])) for co in CO), "")
+check("value is linear in k", all(abs(value(co, 0.5, HURDLE, G_MID) - (RAW[co]["value_k0_b"] + RAW[co]["value_k1_b"]) / 2) < 1e-9
+                                 for co in CO), "")
+check("the value at the solved k equals the market value", all(abs(value(co, RAW[co]["k_at_hurdle"], HURDLE, G_MID) - mv(co)) < 1e-6
+                                                             for co in CO), "")
+check("the return at the solved k equals the cost of equity used to solve it",
+      all(abs(irr(co, RAW[co]["k_at_hurdle"]) - HURDLE) < 1e-6 for co in CO), "")
+check("Talen's sold capacity cash sums to the $1.5B face", abs(sum(CO["tln"]["debt_like"].values()) - 1.5) < 1e-9,
+      sum(CO["tln"]["debt_like"].values()))
+check("growth below the cost of equity on the whole grid", max(GROWTHS) < min(RATES), [max(GROWTHS), min(RATES)])
+check("PJM's uncapped 2028/29 price means a k between 1.5 and 2.5", 1.5 <= K_UNCAPPED <= 2.5, r(K_UNCAPPED, 3))
+check("the rent model's P50 for 2030 matches its own 2030 rent path within 0.03",
+      abs(GO_OUT["rent_path_b"]["2030"][1] / GO_OUT["rent_now_b"][1] - K_OURS["p50"]) < 0.03,
+      [r(GO_OUT["rent_path_b"]["2030"][1] / GO_OUT["rent_now_b"][1], 3), K_OURS["p50"]])
+check("a lower 2029/30 price lowers the return at every k", all(
+    RAW[co]["reading_rule_2029_30"]["325"]["irr_ours_p50"] > RAW[co]["reading_rule_2029_30"]["175"]["irr_ours_p50"] for co in CO), "")
+failed = [c_["check"] for c_ in checks if not c_["ok"]]
+
+
+# ------------------------------------------------------------------ display values
+def show(co):
+    """The numbers that the doc and the summary report show, rounded half-up once from the raw values to the places
+    shown. Readers format these and never round the JSON numbers again."""
+    rw = RAW[co]
+    return {
+        "market_value_b": r(rw["market_value_b"], 1), "fcf_yield_2027_pct": r(100 * rw["fcf_yield_2027"], 1),
+        "mw_used": r(CO[co]["mw_used"], 0), "rent_full_year_b": r(rw["rent_full_year_pre_tax_b"], 2),
+        "rent_share_of_2027_fcf_pct": r(100 * rw["rent_share_of_2027_fcf"], 0),
+        "irr_pct": {p_: None if v is None else r(100 * v, 1) for p_, v in rw["irr"].items()},
+        "irr_gain_k0_to_ours_p50_points": r(100 * (rw["irr"]["ours_p50"] - rw["irr"]["k0"]), 1),
+        "k_at_10pct": r(rw["k_at_hurdle"], 2), "k_reading": k_reading(rw["k_at_hurdle"]),
+        "steady_price": r(rw["steady_price"], 0),
+        "stake_pct": r(100 * rw["stake_share"], 0), "per_10_pct": r(100 * rw["per_10_share"], 1),
+        "stake_ai_pct": r(100 * rw["stake_ai_share_p50"], 0),
+        "grid_k": [r(rw["grid_k"]["min"], 2), r(rw["grid_k"]["max"], 2)],
+        "grid_k_share_at_or_above_0_pct": r(100 * rw["grid_k"]["share_at_or_above_0"], 0),
+        "grid_irr_k0_pct": [r(100 * rw["grid_irr"]["k0"][0], 1), r(100 * rw["grid_irr"]["k0"][1], 1)],
+        "rule_rent_change_m": {p_: r(row["rent_change_2029_30_m"], 0) for p_, row in rw["reading_rule_2029_30"].items()},
+        "rule_irr_signal_pct": {p_: None if row["irr_signal"] is None else r(100 * row["irr_signal"], 1)
+                                for p_, row in rw["reading_rule_2029_30"].items()},
+    }
+
+
+DISPLAY = {"_about": "Rounded half-up once from the raw values, to the places that the doc and the summary report show.",
+           "companies": {co: show(co) for co in CO}, "k_uncapped": r(K_UNCAPPED, 1), "k_ours": K_OURS,
+           "together": {"share_of_pjm_cleared_pct": r(100 * mw_rep_total / P["auction_2028_29"]["cleared_mw"], 0),
+                        "rent_full_year_b": r(full_total, 1),
+                        "share_of_rent_model_capacity_part_pct": r(100 * full_total / cap_part_p50, 0)},
+           "private": {"per_kw": {k_: r(v, 0) for k_, v in per_kw.items()}, "lock_pv_per_kw": r(lock_pv_kw, 0),
+                       "post_pv_per_kw": r(post_pv_kw, 0), "premium_per_kw": {k_: r(v, 0) for k_, v in prem.items()},
+                       "premium_scaled_per_kw": {k_: r(v, 0) for k_, v in prem_scaled.items()},
+                       "rough_k": {k_: r(v, 1) for k_, v in k_private.items()},
+                       "rough_k_scaled": {k_: r(v, 1) for k_, v in k_private_scaled.items()}}}
+
+OUT = {
+    "_about": "WP70: what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM "
+              "capacity path. Every number here is E (computed); inputs carry their own labels in ipp_street.json.",
+    "as_of": S["as_of"], "valuation_date": S["valuation_date"],
+    "valuation": {"cost_of_equity": RATES, "growth": GROWTHS, "tax_rate": TAX, "hurdle": HURDLE, "price_band": BAND,
+                  "basis": V["basis"]},
+    "rent_model": {"normal": NORMALS, "k_2030": K_OURS, "ai_share": AI_SHARE, "capacity_part_rent_b": CAP_PART_OUT["rent_b"],
+                   "link_rent_now_b": GO_OUT["rent_now_b"], "link_rent_2030_b": GO_OUT["rent_path_b"]["2030"],
+                   "state_used": GO_OUT["state_used"]},
+    "pjm": {"cap": CAP, "floor": FLOOR, "collar_end": P["collar_end"], "p2930_used": P2930_INPUT,
+            "p2930_label": next(d for d in DYS if d["dy"] == "2029/30")["label"],
+            "uncapped_2028_29": UNC["2028/29"], "k_uncapped": r(K_UNCAPPED, 3)},
+    "paths": {p_: {"k": r(v, 3), "text": PATH_TEXT[p_]} for p_, v in PATHS.items()},
+    "companies": RESULTS, "together": TOGETHER, "private_market": PRIVATE, "signals": S["signals"], "display": DISPLAY,
+    "checks": checks, "checks_failed": failed,
+}
+os.makedirs(os.path.join(ROOT, "supply/power_street/out"), exist_ok=True)
+with open(os.path.join(ROOT, "supply/power_street/out/ipp_check.json"), "w", encoding="utf-8") as f:
+    json.dump(OUT, f, indent=1, ensure_ascii=False)
+
+
+# ------------------------------------------------------------------ markdown summary
+def ip(x, n=1):
+    return "n/a" if x is None else pct(x, n)
+
+
+def money(x, n=0):
+    """$ text; a steady price below zero means nothing as a price, so it reads 'below $0'."""
+    return "below $0" if x < 0 else "$" + hu(x, n)
+
+
+def hu_c(x):
+    """Whole number, half-up once from the raw value, with thousands separators."""
+    return "{:,}".format(int(Decimal(hu(x, 0))))
+
+
+def signed(x, n=1):
+    return ("+" if x >= 0 else "-") + hu(abs(x), n)
+
+
+P2930_LABEL = next(d for d in DYS if d["dy"] == "2029/30")["label"]
+gain = {co: RAW[co]["irr"]["ours_p50"] - RAW[co]["irr"]["k0"] for co in CO}
+most = max(CO, key=lambda co: RAW[co]["stake_share"])
+k_priv = PRIVATE["rough_k_private_range"]
+near0 = [CO[co]["name"] for co in CO if -1.0 <= RAW[co]["k_at_hurdle"] < 0.25]
+below_outside = [n_ for n_ in near0 if all(RAW[co]["k_at_hurdle"] < min(k_priv[0], K_UNCAPPED) for co in CO
+                                           if CO[co]["name"] == n_)]
+L = ["# PJM plant owners: what the share prices pay for, against our capacity path (as of %s)" % S["as_of"], "",
+     "Inputs: supply/power_street/inputs/ipp_street.json (labels F, F2, E, S there); every number computed here is E. "
+     "Source: supply/power_street/ipp_check.py. Numbers here are rounded half-up once, from the raw values.", "",
+     "k = the share of the capacity rent at the cap that lasts after the collar ends on %s. k = 0: the price returns to "
+     "normal ($%s/MW-day); k = 1: it stays at the cap ($%s) for good. The rent model's 2030 multiplier is %s / %s / %s "
+     "(P10 / P50 / P90); PJM's own run of the 2028/29 auction without the collar cleared at $%s, which is k = %s. "
+     "Central: cost of equity %s, growth %s, tax %s. The 2029/30 price is $%s (%s) until the result of 22 December."
+     % (P["collar_end"], hu(NORMAL, 0), hu(CAP, 0), K_OURS["p10"], K_OURS["p50"], K_OURS["p90"], hu(UNC["2028/29"], 2),
+        hu(K_UNCAPPED, 2), pct(R_MID, 0), pct(G_MID, 0), pct(TAX, 0), hu(P2930_INPUT, 2), P2930_LABEL), "",
+     "## Result (E)", "",
+     "- The return at today's price if the rent model's P50 holds after the collar (k = %s), against a return to normal "
+     "(k = 0): %s." % (K_OURS["p50"], "; ".join("%s %s against %s (%s points)" % (
+         CO[co]["name"], ip(RAW[co]["irr"]["ours_p50"]), ip(RAW[co]["irr"]["k0"]), signed(100 * gain[co])) for co in CO)),
+     "- What each price pays for at a %s cost of equity: %s." % (pct(HURDLE, 0), "; ".join(
+         "%s k = %s (%s)" % (CO[co]["name"], hu(RAW[co]["k_at_hurdle"], 2), k_reading(RAW[co]["k_at_hurdle"])) for co in CO)),
+     "- Most exposed: %s. The capacity rent is %s of its 2027 cash flow, and %s of its market value rests on the rent "
+     "after the collar (the value at k = 1 less the value at k = 0)." % (
+         CO[most]["name"], pct(RAW[most]["rent_share_of_2027_fcf"], 0), pct(RAW[most]["stake_share"], 0)),
+     "- Outside readings: PJM's own uncapped run of 2028/29 means k = %s; the 2026 private plant sales mean k of about "
+     "%s to %s (rough). %s" % (hu(K_UNCAPPED, 1), hu(k_priv[0], 1), hu(k_priv[1], 1),
+                               ("Both are above the k that the prices of %s pay for." % " and ".join(below_outside))
+                               if below_outside else "Compare them with the k of each price below."), "",
+     "## The four companies", "",
+     "| Company | Price (date) | Market value ($B) | 2027 cash-flow guide, mid ($B) | Yield | Cleared MW used | "
+     "Capacity rent at the cap ($B a year, before tax) | Rent after tax / 2027 cash flow |",
+     "|---|---|---|---|---|---|---|---|"]
+for co, c in CO.items():
+    rw = RAW[co]
+    L.append("| %s | $%s (%s) | %s | %s | %s | %s | %s | %s |" % (
+        c["name"], hu(c["price"], 2), c["price_date"], hu(rw["market_value_b"], 1), hu(rw["fcf_guide_path_b"][2027], 3),
+        pct(rw["fcf_yield_2027"]), "{:,}".format(int(round(c["mw_used"]))), hu(rw["rent_full_year_pre_tax_b"], 2),
+        pct(rw["rent_share_of_2027_fcf"], 0)))
+L += ["", "Together: %s MW reported, %s of PJM's cleared 2028/29 capacity; capacity rent at the cap $%sB a year before tax, "
+      "%s of the rent model's P50 capacity rent ($%sB)." % (
+          "{:,}".format(int(mw_rep_total)), pct(mw_rep_total / P["auction_2028_29"]["cleared_mw"], 0), hu(full_total, 2),
+          pct(full_total / cap_part_p50, 0), hu(cap_part_p50, 1)), "",
+      "## The return at today's price, by the path after the collar", "",
+      "| Company | " + " | ".join(PATH_TEXT[p_] for p_ in PATHS) + " |", "|---|" + "---|" * len(PATHS)]
+for co, c in CO.items():
+    L.append("| %s | %s |" % (c["name"], " | ".join(ip(RAW[co]["irr"][p_]) for p_ in PATHS)))
+L += ["", "Grid of returns (growth %s, price +/-%s, variants): %s." % (
+    " / ".join(pct(g, 0) for g in GROWTHS), pct(BAND, 0),
+    "; ".join("%s k = 0 %s to %s, our P50 %s to %s" % (
+        CO[co]["name"], ip(RAW[co]["grid_irr"]["k0"][0]), ip(RAW[co]["grid_irr"]["k0"][1]),
+        ip(RAW[co]["grid_irr"]["ours_p50"][0]), ip(RAW[co]["grid_irr"]["ours_p50"][1])) for co in CO)), "",
+      "## What the price pays for at a %s cost of equity" % pct(HURDLE, 0), "",
+      "| Company | k | Reading | Steady capacity price ($/MW-day) | Value at stake after the collar (share of market value) | "
+      "Each $10/MW-day after the collar | AI part of the stake (x %s) | Grid k (%d points) | Share of grid points at k >= 0 |" % (
+          AI_SHARE[1], RAW["ceg"]["grid_k"]["points"]),
+      "|---|---|---|---|---|---|---|---|---|"]
+for co, c in CO.items():
+    rw = RAW[co]
+    L.append("| %s | %s | %s | %s | %s | %s | %s | %s to %s | %s |" % (
+        c["name"], hu(rw["k_at_hurdle"], 2), k_reading(rw["k_at_hurdle"]), money(rw["steady_price"]),
+        pct(rw["stake_share"], 0), pct(rw["per_10_share"]), pct(rw["stake_ai_share_p50"], 0), hu(rw["grid_k"]["min"], 2),
+        hu(rw["grid_k"]["max"], 2), pct(rw["grid_k"]["share_at_or_above_0"], 0)))
+notes = [(CO[co]["name"], RESULTS[co]["reading_note"]) for co in CO if RESULTS[co]["reading_note"]]
+if notes:
+    L += [""] + ["- %s (I): %s" % (n_, txt) for n_, txt in notes]
+L += ["", "Normal sensitivity (k and the steady price are redefined around each normal):", ""]
+for co, c in CO.items():
+    L.append("- %s: %s." % (c["name"], "; ".join(
+        "normal $%s: k %s, steady price %s, return %s (k = 0) to %s (k = 1), stake %s" % (
+            nm, hu(row["k"], 2), money(row["steady_price"]), ip(row["irr_k0"]), ip(row["irr_k1"]), pct(row["stake_share"], 0))
+        for nm, row in RAW[co]["normal_sensitivity"].items())))
+L += ["", "## Reading rule for the 2029/30 result (22 December 2026)", "",
+      "Lock effect: the rent for June 2029 to May 2030 at the clearing price. Signal effect: k after the collar = our P50 "
+      "(%s) x (price - normal) / (cap - normal) (S)." % K_OURS["p50"], "",
+      "| Company | Clearing price | Rent change for 2029/30 ($M, before tax) | Return, k = 0 | Return, our P50 held | "
+      "k after the collar on the signal | Return on the signal |", "|---|---|---|---|---|---|---|"]
+for co, c in CO.items():
+    for p_, row in RAW[co]["reading_rule_2029_30"].items():
+        L.append("| %s | $%s | %s | %s | %s | %s | %s |" % (
+            c["name"], p_, hu_c(row["rent_change_2029_30_m"]), ip(row["irr_k0"]), ip(row["irr_ours_p50"]),
+            hu(row["k_signal"], 2), ip(row["irr_signal"])))
+L += ["",
+      "- Backstop (F): if 2029/30 also clears more than one percentage point below the installed reserve margin (2027/28 "
+      "and 2028/29 both did), PJM's tariff requires a Reliability Backstop Auction. PJM has asked FERC to waive it and to "
+      "run its Reliability Backstop Procurement instead, from 1 March 2027 (filing ER27-454, 9 November 2026): charges go "
+      "to the load-serving entities of new large loads, which can offset them with contracts of five years or more for "
+      "new capacity. Either way new supply comes outside the auction, which lowers k.",
+      "- The rent model's own rule (WP46, README): at the cap with a shortfall of up to about 7 GW, no change; 10-15 GW "
+      "short, the risk of a state hold rises; below about $300/MW-day, or more than about 2 GW of new generation, the plant "
+      "owners' 2029 rent goes from capped to open.",
+      "- After the result: put the clearing price in ipp_street.json (delivery year 2029/30, label F) and each company's "
+      "cleared MW when they report it, then re-run.", "",
+      "## Private-market cross-check (rough)", "",
+      "Prices per kW (deal value over nameplate): %s." % "; ".join(
+          "%s $%s" % (deals[k_]["short"], hu_c(v)) for k_, v in per_kw.items()),
+      "",
+      "PJM premium of the all-PJM plants: %s." % "; ".join(
+          ("against %s $%s per kW (scaled to a fleet with no PJM plants: $%s)" % (deals[k_]["short"], hu_c(v),
+                                                                                  hu_c(prem_scaled[k_])))
+          if deals[k_]["in_pjm_share"] > 0 else "against %s $%s per kW" % (deals[k_]["short"], hu_c(v))
+          for k_, v in prem.items()),
+      "",
+      "Capacity rent per kW of nameplate: $%s a year before tax; to May 2030, worth $%s per kW after tax at the deal date; "
+      "after the collar, kept for good, $%s per kW. Rough k paid by the private buyers (premium less the rent to May 2030, "
+      "over the rent after it): %s; range %s to %s. %s" % (
+          hu(rent_kw_year, 1), hu(lock_pv_kw, 0), hu(post_pv_kw, 0), "; ".join(
+              ("against %s %s (scaled %s)" % (deals[k_]["short"], hu(k_private[k_], 2), hu(k_private_scaled[k_], 2)))
+              if deals[k_]["in_pjm_share"] > 0 else "against %s %s" % (deals[k_]["short"], hu(k_private[k_], 2))
+              for k_ in prem), hu(k_priv[0], 2), hu(k_priv[1], 2), PRIVATE["basis"]), "",
+      "## Signals", "", "| Signal | Label | Reading |", "|---|---|---|"]
+for sg in S["signals"]:
+    L.append("| %s | %s | %s |" % (sg["what"], sg["label"], sg["reading"]))
+L += ["", "## Limits", "",
+      "- The cash-flow guides include energy margins that rose with AI load (higher forward power prices) and nuclear "
+      "contract premiums; the check treats all cash flow other than the capacity rent as lasting. If part of it is also "
+      "temporary, the price pays for even less rent after the collar than k shows.",
+      "- k depends on the cost of equity: one point on the cost of equity moves k more than the whole gap between our P10 "
+      "and P90 for Vistra and Talen (see the grid). The return on each path needs no cost of equity; read it first.",
+      "- Prices are closes of 7-9 December 2026 from quote pages (F2); share counts are from the latest filings found "
+      "(Constellation's is from 30 April 2026).",
+      "- Constellation's and Talen's later-year cash flows are their own outlooks (F2) with our splits (E); Vistra's and "
+      "NRG's later years grow at g from the 2027 guide (E).",
+      "- Cleared MW for 2028/29 stands in for every year; Vistra's figure adds an estimate for the Cogentrix plants (E).",
+      "", "Checks failed: %d" % len(failed)]
+with open(os.path.join(ROOT, "supply/power_street/out/ipp_check.md"), "w", encoding="utf-8") as f:
+    f.write("\n".join(L) + "\n")
+
+for co in CO:
+    rw = RAW[co]
+    print(CO[co]["name"], "| mv", r(rw["market_value_b"], 2), "| yield", r(rw["fcf_yield_2027"], 4), "| rent full",
+          r(rw["rent_full_year_pre_tax_b"], 3), "| rent share", r(rw["rent_share_of_2027_fcf"], 3), "| k", r(rw["k_at_hurdle"], 3),
+          "| P*", r(rw["steady_price"], 1), "| stake", r(rw["stake_share"], 3), "| per10", r(rw["per_10_share"], 4))
+    print("   irr:", {p_: None if v is None else r(v, 4) for p_, v in rw["irr"].items()})
+    print("   grid k:", {k_: (r(v, 3) if isinstance(v, float) else v) for k_, v in rw["grid_k"].items()},
+          "| grid irr:", {k_: (v if k_ == "points" else [r(x, 4) for x in v]) for k_, v in rw["grid_irr"].items()})
+    print("   normal:", {nm: (r(row["k"], 3), r(row["steady_price"], 1)) for nm, row in rw["normal_sensitivity"].items()})
+    print("   rule:", {p_: (r(row["rent_change_2029_30_m"], 1), r(row["irr_signal"], 4)) for p_, row in rw["reading_rule_2029_30"].items()})
+print("together:", TOGETHER)
+print("private:", {k_: v for k_, v in PRIVATE.items() if k_ != "basis"})
+print("k uncapped", r(K_UNCAPPED, 3), "| k ours", K_OURS)
+print("checks failed %d" % len(failed), failed)

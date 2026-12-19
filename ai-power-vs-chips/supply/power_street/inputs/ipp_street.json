@@ -1,0 +1,125 @@
+{
+  "_about": "Hand-kept inputs for the plant-owner market check (WP70): what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path (the generation_owners link). Labels: F = page or PDF read in full; F2 = search result text; E = our estimate; S = scenario. Edit with an exact replace and an assert that the old text occurs once; never re-dump.",
+  "as_of": "2026-12-19",
+  "valuation_date": "2026-12-18",
+  "valuation": {
+    "cost_of_equity": [0.09, 0.10, 0.11],
+    "growth": [0.0, 0.01, 0.02],
+    "tax_rate": 0.25,
+    "price_band": 0.07,
+    "basis": "Value of the shares = the companies' own free-cash-flow guides (cash to shareholders after interest and before growth spending) for 2027-2030, with the capacity rent of each year, then a perpetuity from 2031 on the cash flow without rent plus k x the full-year capacity rent at the cap; mid-year discounting from the valuation date; years after the last guide grow at g. k = 0: the capacity price returns to normal when the collar ends (31 May 2030); k = 1: it stays at the cap for good. Rent after tax at 25% (E). The cost of equity of 9-11% is our estimate for these companies (E); the readings that need no cost of equity are the return (IRR) on each path and the share of value at stake. Price band: +/-7% around the central close for the grid (E)."
+  },
+  "pjm": {
+    "cap": 325.0,
+    "floor": 175.0,
+    "collar_end": "2030-05-31",
+    "collar_label": "F",
+    "collar_basis": "FERC accepted on 28 April 2026 a cap of about $325/MW-day and a floor of $175/MW-day (UCAP) for the auctions of 2028/29 (closed 7 July) and 2029/30 (closed 15 December); FERC called it a time-limited collar; the collar was also applied to 2026/27 and 2027/28 (PJM Inside Lines). PJM proposed to keep the collar through the 2029/30 delivery year, until it completes a reliability backstop procurement (F2).",
+    "delivery_years": [
+      {"dy": "2026/27", "start": "2026-06-01", "end": "2027-05-31", "price": 329.17, "label": "F2", "basis": "The rent model's part 1 (2026/27 auction at the cap)."},
+      {"dy": "2027/28", "start": "2027-06-01", "end": "2028-05-31", "price": 333.44, "label": "F", "basis": "The 2027/28 auction cleared at the cap of $333.44 (PJM 2028/29 auction report)."},
+      {"dy": "2028/29", "start": "2028-06-01", "end": "2029-05-31", "price": 325.0, "label": "F", "basis": "All of PJM cleared at the cap of $325.00 (PJM 2028/29 auction report)."},
+      {"dy": "2029/30", "start": "2029-06-01", "end": "2030-05-31", "price": 325.0, "label": "S", "basis": "Placeholder at the cap. The bidding window ran 9-15 December 2026; PJM reports the results on 22 December after 4 p.m. Eastern (PJM Inside Lines, F). Put the clearing price here and re-run."}
+    ],
+    "auction_2028_29": {"cleared_mw": 138317.8, "frr_mw": 10863.8, "short_mw": 6831.3, "short_prior_mw": 6516.0, "new_gen_mw": 524.7, "irm_cleared": 0.144, "irm_target": 0.20, "value_b": 16.4, "label": "F", "basis": "PJM 2028/29 auction report (14 July 2026): 138,317.8 MW UCAP cleared plus 10,863.8 MW of FRR, 6,831.3 MW below the reliability requirement (6,516 MW in 2027/28); new generation and uprates 524.7 MW UCAP; cleared at a 14.4% installed reserve margin against 20%; $16.4B."},
+    "uncapped_simulation": {"2026/27": 388.57, "2027/28": 529.80, "2028/29": 554.72, "comed_2028_29": 776.69, "dom_2027_28": 542.83, "value_b_2028_29": 29.7, "label": "F", "basis": "PJM 2028/29 auction report, appendix: the auction cleared again without the cap and floor, on the same offers: $554.72 for 2028/29 ($776.69 in ComEd), $529.80 for 2027/28, $388.57 for 2026/27; $29.7B for 2028/29 against $16.4B. PJM does not know how offers would have changed without the collar."},
+    "backstop_trigger": {"label": "F", "basis": "PJM's tariff (OATT Attachment DD, section 16) requires a Reliability Backstop Auction if three consecutive auctions clear more than one percentage point below the installed reserve margin; 2027/28 and 2028/29 both did (PJM 2028/29 auction report). PJM's board started a reliability backstop procurement in January 2026 as a 'transitional measure' (Utility Dive, F). PJM's filing of 9 November 2026 (ER27-454) asks FERC, if 2029/30 clears short a third time, to waive the declaration of a capacity shortage and the Reliability Backstop Auction; its Reliability Backstop Procurement starts on 1 March 2027 (FERC suspended the rules to 28 February 2027), with charges to the load-serving entities of new large loads, which can offset them with contracts of at least five delivery years for new capacity (F)."},
+    "results_2029_30": {"window": "2026-12-09 to 2026-12-15", "posted": "2026-12-22 after 4 p.m. Eastern", "label": "F"},
+    "elcc_gas_cc": 0.75,
+    "private_rate": 0.09,
+    "elcc_basis": "Accredited factor for a gas combined-cycle plant, used only to put the capacity rent per kW of nameplate in the private-market cross-check (E). private_rate: the discount rate for a plant buyer in the same cross-check (E)."
+  },
+  "companies": {
+    "ceg": {
+      "name": "Constellation",
+      "price": {"central": 243.23, "date": "2026-12-07", "label": "F2", "basis": "Close of 7 December 2026: $243.23 (Massive). Close of 11 December: $225.93, -3.1%, near the 52-week low of $225.43 (CoinGlass); 16 December: $252.00, +4.0% (Stock Alarm; 52-week range $225.43-378.50)."},
+      "shares_m": {"value": 361.190063, "date": "2026-04-30", "label": "F2", "basis": "361,190,063 shares at 30 April 2026 (first-quarter 10-Q cover); the 50 million shares issued for Calpine in January 2026 are in it. No later count found."},
+      "fcf_guide_b": {"2027": [4.2, 4.2], "2028": [5.75, 6.5], "2029": [5.75, 6.5]},
+      "fcf_label": "F2 / E",
+      "fcf_basis": "About $8.4B of free cash flow in 2026 and 2027 together, and $11.5-13B in 2028 and 2029 together before growth spending (Constellation's first-quarter 2026 call, F2). 2027 = half of $8.4B (E); 2028 and 2029 = half of the range each. The outlook came before two raises of the 2026 guide (adjusted operating EPS now $12.50-12.80, 9 November 2026), so it may be low (E).",
+      "cleared_mw": {"reported": 18875.0, "adjust": 0.0, "revenue_2028_29_b": 2.2, "label": "F", "basis": "2028/29 auction: 18,875 MW (up from 17,950 MW), about $2.2B of revenue for 2028/29, per Constellation's SEC filing (Utility Dive). The figure and the cash-flow outlook both include the five PJM gas plants sold to LS Power on 25 November 2026 (about 4.4 GW, $5.0B); the check treats that sale as value-neutral (E)."},
+      "contracts": "Nuclear contracts with data-center buyers (Microsoft at Crane; Meta at Clinton; a 20-year, 690 MW contract with Amazon announced on 9 November 2026, F2) are in the cash-flow outlook; the rent model counts their premium in its part 2.",
+      "reading_note": {"label": "I", "text": "Constellation's price rests on its nuclear contracts, its growth outlook and a low required return more than on the capacity rent: at a 10% cost of equity it needs far more than the cap held for good, so k is not a useful reading; read the return on each path."},
+      "debt_like_b": null
+    },
+    "vst": {
+      "name": "Vistra",
+      "price": {"central": 137.04, "date": "2026-12-09", "label": "F2", "basis": "Close of 9 December 2026: $137.04, up 4.57% from $131.05 (AAII); close of 8 December $131.04 (Kalshi)."},
+      "shares_m": {"value": 339.0, "date": "2026-11-02", "label": "F2", "basis": "About 339 million shares at 2 November 2026, after the 5 million shares issued for Cogentrix on 30 October (Vistra's third-quarter release, in a reprint)."},
+      "fcf_guide_b": {"2027": [4.3, 5.1]},
+      "fcf_label": "F2",
+      "fcf_basis": "Ongoing Operations Adjusted FCFbG guide for 2027: $4.3-5.1B, with Cogentrix and the Meta contract at Perry (6 November 2026); 2026 guide $4.3-4.7B; about $14 a share in 2027 (Vistra). Years after 2027: the 2027 mid without rent grows at g (E).",
+      "cleared_mw": {"reported": 10924.0, "adjust": 2150.0, "revenue_2028_29_b": 1.3, "label": "F / E", "basis": "2028/29 auction: 10,924 MW (up from 10,566 MW), about $1.3B, per Vistra's SEC filing (Utility Dive, F). Plus about 2,150 MW UCAP for the PJM plants of Cogentrix, which Vistra has owned since 30 October 2026 and whose cash flow is in the 2027 guide: more than 3.1 GW (Patriot 881 MW, Hamilton-Liberty 881 MW and Lakewood 286 MW combined-cycle; two combustion-turbine plants) at accredited factors of about 0.74 and 0.60 (E)."},
+      "contracts": "The Meta contract at the Perry and other nuclear plants is in the 2027 guide (F2).",
+      "debt_like_b": null
+    },
+    "tln": {
+      "name": "Talen",
+      "price": {"central": 378.56, "date": "2026-12-09", "label": "F2", "basis": "Close of 9 December 2026: $378.56; 52-week range $279.77-449.84 (FinancialContent). Another quote page gives a prior close of $365.47; $385.01 on 4 December."},
+      "shares_m": {"value": 43.51, "date": "2026-12", "label": "F2 / E", "basis": "43.51 million shares (quote page, F2); matches 47,914,259 shares at 5 August 2026 less about 0.6 million bought in the third quarter and about 3.8 million retired from the accelerated buyback on 1 October (F2). The rest of the accelerated buyback settles by the first quarter of 2027."},
+      "fcf_guide_b": {"2027": [1.5, 1.75], "2029": [2.27, 2.43]},
+      "fcf_label": "F2 / E",
+      "fcf_basis": "Adjusted free cash flow guide for 2027: $1.50-1.75B; 2026 guide $1.225-1.325B (3 November 2026, F2). 2029 outlook: $56-60 of adjusted free cash flow a share, with no new large-load deals (third-party transcript of the third-quarter call, F2) x about 40.5 million shares after the rest of the buyback authorization (E). 2028: on a straight line (E).",
+      "cleared_mw": {"reported": 10180.0, "adjust": 0.0, "revenue_2028_29_b": 1.2, "label": "F", "basis": "2028/29 auction: 10,180 MW (up from 8,745 MW), about $1.2B, per Talen's SEC filing (Utility Dive)."},
+      "contracts": "The Amazon contract at Susquehanna (1.9 GW) ramps through 2032 (F2); it is in the 2029 outlook.",
+      "debt_like_b": {"flows": {"2027": 0.432, "2028": 0.757, "2029": 0.311}, "label": "F2 (third-party analysis)", "basis": "Talen sold the rights to about $1.5B of PJM capacity cash for 2027/28 and 2028/29 on 1 October 2026, for $1.3B net, and used it to buy back shares (Talen release, F2). The advance is carried as a liability: $432M in 2027, $757M in 2028 and $311M in 2029 (FourWeekMBA's reading of the 10-Q, F2). Central: the cash-flow guides count this capacity cash, so its present value is a claim ahead of the shares (E); the variant without the claim is in the grid."}
+    },
+    "nrg": {
+      "name": "NRG",
+      "price": {"central": 97.08, "date": "2026-12-09", "label": "F2", "basis": "Close of 9 December 2026: $97.08, after $98.67 (Upstox; 52-week range $79.65-189.50); 7 December close $98.69 (Motley Fool)."},
+      "shares_m": {"value": 210.02128, "date": "2026-10-31", "label": "F2", "basis": "210,021,280 shares at 31 October 2026 (third-quarter 10-Q cover); $977M of buybacks done through 31 October."},
+      "fcf_guide_b": {"2027": [2.9, 3.4]},
+      "fcf_label": "F2",
+      "fcf_basis": "Free cash flow before growth guide for 2027: $2.9-3.4B (third-quarter 2026 release). The sale of six gas plants outside PJM (4.9 GW) to LS Power for $4B, due in the second quarter of 2027, funds $1B of buybacks and $2B of debt cuts; the check treats it as value-neutral (E). Years after 2027: the 2027 mid without rent grows at g (E).",
+      "cleared_mw": {"reported": 6839.0, "adjust": 0.0, "revenue_2028_29_b": null, "label": "F2", "basis": "2028/29 auction: 6,839 MW at $325 (NRG's slides of 14 July 2026)."},
+      "contracts": "Most of NRG's cash flow comes from retail power and home services, not from PJM plants (F2).",
+      "reading_note": {"label": "I", "text": "Most of NRG's cash flow is retail power and home services, which the market prices at a higher return than plants: the price is below the value with no capacity rent after the collar, so k is not a useful reading; read the return on each path."},
+      "debt_like_b": null
+    }
+  },
+  "private_deals": [
+    {"id": "ceg_plants_to_ls_power", "short": "Constellation's five PJM gas plants (to LS Power)", "what": "Five PJM gas plants in Delaware and Pennsylvania (Bethlehem, York 1 and 2, Hay Road, Edge Moor), sold by Constellation to LS Power under the FERC and DOJ terms for Calpine", "gw": 4.4, "price_b": 5.0, "in_pjm_share": 1.0, "agreed": "2026-03-18", "closed": "2026-11-25", "label": "F2", "basis": "About $1,142 per kW (POWER Magazine); completed 25 November 2026 (Constellation). A required sale, so the price may be low."},
+    {"id": "cogentrix_to_vistra", "short": "Cogentrix (to Vistra; about 56% in PJM)", "what": "Cogentrix: ten gas plants, more than 3.1 GW of them in PJM", "gw": 5.5, "price_b": 4.0, "in_pjm_share": 0.56, "agreed": "2026-01-05", "closed": "2026-10-30", "label": "F2", "basis": "About $4.0B net, about $730 per kW and about 7.25x 2027 EBITDA at the January 2026 announcement (Vistra); closed 30 October 2026 for about $2.2B in cash, $1.7B of debt taken on and 5 million shares."},
+    {"id": "nrg_plants_to_ls_power", "short": "NRG's six plants outside PJM (to LS Power)", "what": "Six gas plants outside PJM (New York, New England, Texas), sold by NRG to LS Power", "gw": 4.9, "price_b": 4.0, "in_pjm_share": 0.0, "agreed": "2026-11", "closed": null, "label": "F2", "basis": "$4B in cash for 4.9 GW, due in the second quarter of 2027 (NRG's third-quarter release)."}
+  ],
+  "signals": [
+    {"id": "pjm_uncapped_2028_29", "what": "PJM: without the collar, 2028/29 would have cleared at $554.72 ($776.69 in ComEd), on the same offers", "label": "F", "reading": "On PJM's own numbers the uncapped price is about 2x the cap rent (k about 2.0 on a $95 normal). Compare the k that each share price pays for, in the check."},
+    {"id": "new_entry_needs_more", "what": "Aurora Energy Research: new generation needs 'significantly more' than the $325 cap to be built (Utility Dive, 15 July 2026)", "label": "F", "reading": "If prices after the collar must pay for new plants, k is above 1."},
+    {"id": "reform_lower_prices", "what": "Jefferies equity analysts expect long-term reforms of the auction 'toward a continuing operating cost model with materially lower prices' (Utility Dive, 15 July 2026)", "label": "F", "reading": "A reform of this kind takes k toward 0; on 19 December 2026 the Vistra and Talen prices paid for about this path at a 10% cost of equity (E)."},
+    {"id": "backstop_supply", "what": "PJM's board started a reliability backstop procurement in January 2026 as a 'transitional measure'; Jefferies estimated that more than 12.5 GW of gas combined-cycle plants could be built to cover the 2028/29 and 2029/30 shortfalls (Utility Dive, 20 January 2026)", "label": "F", "reading": "New supply paid for by large loads lowers the price after the collar; the timing (plants built in 2029-2032) matters more than the size."},
+    {"id": "collar_time_limited", "what": "FERC: a 'time-limited price collar' for 2028/29 and 2029/30, backed by all 13 governors, the White House council and DOE (PJM Inside Lines)", "label": "F", "reading": "The collar ends after 31 May 2030 unless it is extended again; a third extension is the main risk to k above 0."},
+    {"id": "shares_fell", "what": "In the 12 months to late September 2026 the shares of Vistra, Constellation, NRG and Talen fell 30%, 22%, 41% and 28% (S&P Global, 1 October 2026)", "label": "F2", "reading": "The fall came while the auctions cleared at the cap, so the market did not price the cap as lasting (I)."}
+  ],
+  "sources": [
+    {"id": "pjm_bra_2028_29_report", "who": "PJM", "what": "2028/2029 Base Residual Auction Report (14 July 2026), with the simulation without the cap and floor", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf", "access": "F"},
+    {"id": "pjm_bra_2028_29_release", "who": "PJM Inside Lines", "what": "PJM Capacity Auction Procures 138,318 MW of Generation Resources (14 July 2026)", "url": "https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/", "access": "F"},
+    {"id": "pjm_collar_ferc", "who": "PJM Inside Lines", "what": "FERC Approves Capacity Auction Price Collar to Next Two Capacity Auctions", "url": "https://insidelines.pjm.com/ferc-approves-capacity-auction-price-collar-to-next-two-capacity-auctions/", "access": "F"},
+    {"id": "pjm_2029_30_opens", "who": "PJM Inside Lines", "what": "PJM Capacity Auction for 2029/2030 Delivery Year Opens (9 December 2026)", "url": "https://insidelines.pjm.com/pjm-capacity-auction-for-2029-2030-delivery-year-opens/", "access": "F"},
+    {"id": "pjm_rbp_filing", "who": "PJM", "what": "Proposed Amendments to the Reliability Backstop Procurement, Docket ER27-454 (9 November 2026): start on 1 March 2027, charges to new large loads, and the waiver asked for a third short auction", "url": "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf", "access": "F"},
+    {"id": "utilitydive_bra_2028_29", "who": "Utility Dive", "what": "PJM capacity prices hit price cap, reserve shortfall grows (15 July 2026): cleared MW by company, the uncapped price, views on reform", "url": "https://www.utilitydive.com/news/pjm-capacity-prices-hit-price-cap-reserve-shortfall/825282/", "access": "F"},
+    {"id": "utilitydive_backstop", "who": "Utility Dive", "what": "PJM board calls for backstop auction in data center interconnection plan (20 January 2026)", "url": "https://www.utilitydive.com/news/pjm-board-backstop-auction-data-center-interconnection/809967/", "access": "F"},
+    {"id": "ceg_q3_2026", "who": "Constellation", "what": "Third quarter 2026 results (9 November 2026): 2026 guide $12.50-12.80 a share; Amazon 690 MW contract", "url": "https://www.constellationenergy.com/news/2026/11/constellation-reports-third-quarter-2026-results.html", "access": "F2"},
+    {"id": "ceg_q1_2026_call", "who": "Motley Fool (transcript)", "what": "Constellation first-quarter 2026 call: free cash flow 2026-2027 and 2028-2029", "url": "https://www.fool.com/earnings/call-transcripts/2026/05/11/constellation-ceg-q1-2026-earnings-transcript/", "access": "F2"},
+    {"id": "ceg_10q_q1_2026", "who": "Constellation", "what": "Form 10-Q for the quarter to 31 March 2026 (cover: shares at 30 April 2026)", "url": "https://fortune.com/company-assets/1449/quartr/quarterly-report-10-q-1e93c-2026-05-11-16-47-27.pdf", "access": "F2"},
+    {"id": "ceg_price_massive", "who": "Massive", "what": "Constellation quote: close of 7 December 2026", "url": "https://massive.com/quote/ceg.md", "access": "F2"},
+    {"id": "ceg_price_coinglass", "who": "CoinGlass", "what": "Constellation quote: close of 11 December 2026", "url": "https://www.coinglass.com/stocks/CEG", "access": "F2"},
+    {"id": "ceg_price_stockalarm", "who": "Stock Alarm", "what": "Constellation quote: 16 December 2026 and the 52-week range", "url": "https://pro.stockalarm.io/quote/CEG.md", "access": "F2"},
+    {"id": "ceg_plants_sale_close", "who": "Constellation", "what": "Completion of the sale of legacy Calpine PJM plants to LS Power (25 November 2026)", "url": "https://www.constellationenergy.com/news/2026/11/constellation-completes-divestiture-of-legacy-calpine-pjm-generation-assets-to-ls-power.html", "access": "F2"},
+    {"id": "ceg_plants_sale_deal", "who": "POWER Magazine", "what": "Constellation to sell 4.4 GW of PJM gas power assets to LS Power for $5B", "url": "https://www.powermag.com/constellation-to-sell-4-4-gw-of-pjm-gas-power-assets-to-ls-power-for-5b-in-regulatory-divestiture/", "access": "F2"},
+    {"id": "vst_q3_2026", "who": "Vistra", "what": "Third quarter 2026 results (6 November 2026): 2027 guides, buybacks, shares", "url": "https://investor.vistracorp.com/news-events/news-releases/detail/346/vistra-reports-third-quarter-2026-results", "access": "F2"},
+    {"id": "vst_cogentrix_close", "who": "Vistra", "what": "Vistra completes acquisition of Cogentrix Energy (30 October 2026)", "url": "https://investor.vistracorp.com/news-events/news-releases/detail/345/vistra-completes-acquisition-of-cogentrix-energy-expanding-diverse-generation-fleet", "access": "F2"},
+    {"id": "vst_cogentrix_deal", "who": "Vistra", "what": "Vistra adds to its generation portfolio with acquisition of Cogentrix (5 January 2026)", "url": "https://investor.vistracorp.com/2026-01-05-Vistra-Adds-to-its-Industry-Leading-Generation-Portfolio-with-Acquisition-of-Cogentrix?asPDF=1", "access": "F2"},
+    {"id": "vst_price_aaii", "who": "AAII", "what": "Vistra quote: close of 9 December 2026", "url": "https://www.aaii.com/investingideas/article/572873-why-vistra-corp8217s-vst-stock-is-up-856", "access": "F2"},
+    {"id": "vst_price_kalshi", "who": "Kalshi", "what": "Vistra quote: close of 8 December 2026", "url": "https://kalshi.com/stocks/vst", "access": "F2"},
+    {"id": "tln_q3_2026", "who": "Talen (via Finviz)", "what": "Third quarter 2026 results, 2027 guidance and the capacity monetization (3 November 2026)", "url": "https://finviz.com/news/414066/talen-energy-reports-third-quarter-2026-results-reaffirms-2026-guidance-and-introduces-2027-guidance", "access": "F2"},
+    {"id": "tln_q3_call", "who": "Webull (transcript)", "what": "Talen third-quarter 2026 call: 2029 adjusted free cash flow a share", "url": "https://www.webull.com/news/15860275687810048", "access": "F2"},
+    {"id": "tln_monetization_analysis", "who": "FourWeekMBA (third-party analysis)", "what": "Talen filing: $1.5B of PJM capacity cash sold for buybacks (schedule by year)", "url": "https://fourweekmba.com/ai-talen-filing-1-5b-of-pjm-capacity-cash-sold-for-buybacks/", "access": "F2"},
+    {"id": "tln_price", "who": "FinancialContent", "what": "Talen quote: close of 9 December 2026 and the 52-week range", "url": "https://markets.financialcontent.com/wss/quote?Symbol=nq%3Atln", "access": "F2"},
+    {"id": "nrg_q3_2026", "who": "NRG (via Finviz)", "what": "Third quarter 2026 results, 2027 guidance and the sale of six plants to LS Power", "url": "https://finviz.com/news/418862/nrg-energy-reports-third-quarter-2026-results-reaffirms-2026-financial-guidance-and-initiates-2027-guidance", "access": "F2"},
+    {"id": "nrg_10q_q3_2026", "who": "NRG", "what": "Form 10-Q for the quarter to 30 September 2026 (cover: shares at 31 October 2026)", "url": "https://www.sec.gov/Archives/edgar/data/0001013871/000101387126000025/nrg-20260930.htm", "access": "F2"},
+    {"id": "nrg_bra_slides", "who": "NRG", "what": "PJM BRA results, July 2026 (slides)", "url": "https://www.nrg.com/assets/documents/insights/white-papers-and-webinars/pjm-bra-results-july2026.pdf", "access": "F2"},
+    {"id": "nrg_price_upstox", "who": "Upstox", "what": "NRG quote: close of 9 December 2026", "url": "https://upstox.com/us-stocks/nrg-share-price/", "access": "F2"},
+    {"id": "nrg_price_fool", "who": "Motley Fool", "what": "NRG quote in an article: close of 7 December 2026", "url": "https://fool.com/investing/2026/11/10/constellation-and-vistra-get-the-headlines-these-2", "access": "F2"},
+    {"id": "sp_ipp_shares", "who": "S&P Global Market Intelligence", "what": "PJM auction delay complicates independent power producers' stock price recovery (1 October 2026)", "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/10/pjm-auction-delay-complicates-independent-power-producers-stock-price-recovery-106494914", "access": "F2"}
+  ]
+}

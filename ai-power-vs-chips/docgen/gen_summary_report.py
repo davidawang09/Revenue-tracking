@@ -92,6 +92,8 @@ FG = J("supply/optics/out/fiber_gap_run.json")    # the fiber test inside the ga
 MS = J("supply/dram/out/street_check.json")     # memory makers: the Street and the share price against our memory path (supply/dram/street_check.py; WORKPLAN row 46)     # market prices against our map (supply/credit/market_check.py; WORKPLAN row 45)
 TS = J("supply/power_street/out/turbine_check.json")      # turbine makers: what the share prices pay for, against our turbine path (supply/power_street/turbine_check.py; WP68)
 TSI = J("supply/power_street/inputs/turbine_street.json")  # its hand-kept inputs (prices, records, outlooks)
+IP = J("supply/power_street/out/ipp_check.json")           # PJM plant owners: what the share prices pay for, against the rent model's PJM capacity path (supply/power_street/ipp_check.py; WP70)
+IPI = J("supply/power_street/inputs/ipp_street.json")      # its hand-kept inputs (prices, guides, PJM facts, plant sales)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
 U = J("supply/us_share/out/us_share_balance.json")
@@ -738,7 +740,7 @@ def sec_call():
 <h3>What this report is, and what it is not</h3>
 <ul>
 <li><b>It is</b> a bottom-up map of supply, demand, economic rent and credit exposure along the US AI build, from wafers to energized sites. It tells you where the fundamentals point, with ranges and with the evidence grade of each input.</li>
-<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets and no expected returns here. For credit, section 1 sets prices reported in the press (to 18 December 2026) against our map; for the memory makers, section 5 does the same with earnings estimates and the share price; for the turbine makers, section 4 does it with the share price (19 December 2026). For other equity, the open question is how much of this path the price already carries.</li>
+<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets here; the returns in section 4 are what today’s price earns on each path, not a forecast. For credit, section 1 sets prices reported in the press (to 18 December 2026) against our map; for the memory makers, section 5 does the same with earnings estimates and the share price; for the turbine makers and the PJM plant owners, section 4 does it with the share price (19 December 2026). For other equity, the open question is how much of this path the price already carries.</li>
 <li><b>Desk research only.</b> We did no expert calls and no channel checks. Primary research on grid energization dates and on HBM allocations would raise conviction most.</li>
 <li><b>Sections 1 to 7 describe the base case of the model.</b> The rent and credit numbers are conditional on it. After the test against outside reports, that case is the most likely of four, not the only one. The decision page and sections 4 and 6 also give the rent and the credit cost in each of the four worlds.</li>
 <li><b>Labels:</b> {lb('F')} fact from a document that we opened in full {DOT} {lb('F2')} or {lb('Fs')} reported number from a secondary source or from search-result text {DOT} {lb('E')} our estimate {DOT} {lb('I')} inference {DOT} {lb('S')} speculation.</li>
@@ -908,8 +910,9 @@ def sec_decision():
          f"${span([lk[w]['custom_asic']['2028'] for w in WORLDS])}B, turbines ${span([lk[w]['turbines']['2028'] for w in WORLDS], lambda x: hu(x, 1))}B, "
          f"generation owners ${span([lk[w]['generation_owners']['2028'] for w in WORLDS], lambda x: hu(x, 1))}B",
          "Rent that does not depend on which side is short: the steadiest way to own the theme. The turbine rent is steady to 2032, but GE Vernova’s price already pays for our "
-         "2030 turbine rent kept for good; Siemens Energy’s pays for none of it after its order book (section 4). PJM’s auction "
-         "(about 22 December) tests the generation owners’ number"],
+         "2030 turbine rent kept for good; Siemens Energy’s pays for none of it after its order book (section 4). The PJM plant owners’ "
+         f"capacity rent is locked to May 2030; after it, the prices of Vistra and Talen pay for about none of it, against {hu(IP['display']['k_ours']['p50'], 1)} "
+         "of it at our P50 (section 4). PJM’s 2029/30 result (22 December) tests it"],
         [("Transformers, electrical contractors", "kw"), "They gain when power is slow",
          f"2030 rent when power is slow: transformers ${hu(lk['caps_slow']['transformers']['2030'], 1)}B (against "
          f"${hu(lk['caps_arrives']['transformers']['2030'], 1)}B), contractors ${hu(lk['caps_slow']['labor_contractors']['2030'], 1)}B "
@@ -975,7 +978,7 @@ def sec_decision():
 <h3>What to do, by position</h3>
 <p class="kn">Each exposure is hurt in a different world. Numbers are model outputs {lb('E')} across the four worlds; the stance is our inference {lb('I')}.</p>
 {pos}
-<p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1, 4 and 5 compare it with prices for credit, for the turbine makers and for the memory makers; we have not done this for the other stocks.</p>
+<p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1, 4 and 5 compare it with prices for credit, for the turbine makers and the PJM plant owners, and for the memory makers; we have not done this for the other stocks.</p>
 <h3>Where we differ from the Street</h3>
 <p>{lb('E')} <b>We see less money for chips than the Street does.</b> Buyers’ budgets fund about ${hue(n7['funded_b_p10_p50_p90'][1])}B of Nvidia data-center revenue in calendar 2027 and ${hue(n8['funded_b_p10_p50_p90'][1])}B in 2028.</p>
 <ul class="pts">
@@ -995,6 +998,7 @@ def sec_decision():
 {street_tokens()}
 {street_credit()}
 {street_turbines()}
+{street_plant_owners()}
 </section>"""
 
 
@@ -1392,6 +1396,80 @@ def turbine_street_block():
 <li><b>The January test, in numbers (WP69).</b> GE Vernova said on 28 October that the margin in backlog will grow {LDQ}substantially more{RDQ} in 2026 than in 2025 {lb('F')}. Its prepared remarks give that in dollars (2025: about ${hu(bq['margin_dollars_in_equipment_backlog_2025_b'])}B), and the equipment backlog grew {pc(bq['equipment_backlog_yoy_q3_2026'])} in a year, so the words do not fix the points; read in points, they put k below {hu(br['k_at_2025_pace'], 2)} {lb('I')}. With the company’s {pc(gi['outlook_2028']['power_margin'])} outlook as the base, k is {hu(b5['k'], 2)} at +5 points, {hu(b15['k'], 2)} at +15 and {hu(b20['k'], 2)} at +20, with a Power margin of {hu(b20['power_margin_pct']['2029'], 1)}% in 2029 and {hu(b20['power_margin_pct']['2030'], 1)}% in 2030 {lb('E')}. Even at +20 the price needs a Power margin of about {hu(b20['steady_margin_pct_whole'])}% for good after 2032, and the value of the order book alone moves only from ${hu(b5['value_per_share_k0'])} to ${hu(b20['value_per_share_k0'])} a share, against a price of about ${hu(gi['price']['central'])}. The print tests the path to 2032; the price rests on the rent after 2032 {lb('I')}.</li>
 </ul>
 <p class="note aft">Method {lb('E')}: our margin = normal + (now − normal) × the rent model’s excess-margin multiplier (turbines at the P50: {hu(mu['2027'], 2)}, {hu(mu['2028'], 2)}, {hu(mu['2029'], 2)} and {hu(mu['2030'], 2)} in 2027{NDASH}2030), so GE Vernova Power runs at {hu(mp['2027'], 1)}%, {hu(mp['2028'], 1)}%, {hu(mp['2029'], 1)}% and {hu(mp['2030'], 1)}%. Value = cash conversion × earnings to 2030, then 2031{NDASH}2032 with the 2030 rent held, then a perpetuity on normal earnings plus k × the 2030 rent; 9% discount rate, 3% growth, no net cash. With the normal Power margin at the 2024 or 2025 level (12.5% or 14.7%, not 11%), GE Vernova’s k is {hu(g['sensitivity_k']['normal_at_2024_margin'], 2)} or {hu(g['sensitivity_k']['normal_at_2025_margin'], 2)}: the read holds. The prices are search results (no close for 17{NDASH}18 December). GE Vernova gives two 2026 price figures {lb('F')}: full-year gas orders about {pc(bq['price_per_kw_full_year_vs_2025'])} above 2025’s per kW, with the mix and the rise during 2025 included, and new contracts {bq['guide_2026_orders_vs_4q25_pts'][0]}{NDASH}{bq['guide_2026_orders_vs_4q25_pts'][1]} points above the end of 2025 like for like. The rent model quotes the first; our path uses neither directly. The January test (WP69) starts from the company’s path ({pc(gi['outlook_2028']['power_margin'])} from 2028) and adds the 2026 change × the equipment share of Power revenue ({hu(es['2027'])}{NDASH}{hu(es['2030'])}% in 2027{NDASH}2030), at weights {', '.join('%g' % bw[y] for y in ('2027', '2028', '2029'))} and {'%g' % bw['2030']} in 2027{NDASH}2030; the company’s own 2028 outlook implies {hu(br['company_outlook_pass_through'], 2)} a point, close to the 2028 equipment share of {hu(es['2028'])}%.</p>"""
+
+
+# ---------------------------------------------------------------- PJM plant owners (WP70, 19 December 2026) ----
+_IP_NAMES = (("ceg", "Constellation"), ("vst", "Vistra"), ("tln", "Talen"), ("nrg", "NRG"))
+
+
+def _ip_k(c):
+    """k at a 10% cost of equity, with the reading when k is not a useful reading."""
+    k = hu(c["k_at_10pct"], 2)
+    return f"{k} (not a useful reading)" if "not a useful reading" in c["k_reading"] else k
+
+
+def _ip_m(c, prices=("300", "250", "175")):
+    """Cut in the 2029/30 capacity rent at the given clearing prices, $M before tax (from the display block)."""
+    v = [f"${hu(abs(c['rule_rent_change_m'][p]))}M" for p in prices]
+    return f"{v[0]}, {v[1]} or {v[2]}"
+
+
+def street_plant_owners():
+    """Fifth Street item on the Decision page: PJM plant owners, above the prices of Vistra and Talen on the capacity rent
+    after the collar (from the display block of ipp_check.json, rounded once from the raw values)."""
+    d = IP["display"]
+    v, t, ko = d["companies"]["vst"], d["companies"]["tln"], d["k_ours"]
+    return f"""<p>{lb('I')} <b>PJM plant owners: on the capacity rent after the collar we are above the prices of Vistra and Talen.</b></p>
+<ul class="pts">
+<li>The collar holds PJM’s capacity price at the ${hu(IPI['pjm']['cap'])} cap to 31 May 2030. Our rent model keeps {hu(ko['p50'], 1)} of the capacity rent at the cap after it (P50; {hu(ko['p10'], 1)}{NDASH}{hu(ko['p90'], 1)} at P10{NDASH}P90).</li>
+<li>At a 10% cost of equity the prices of Vistra and Talen pay for about none of it after the collar (k {hu(v['k_at_10pct'], 2)} and {hu(t['k_at_10pct'], 2)}). If our P50 holds, a buyer at today’s price earns {hu(v['irr_gain_k0_to_ours_p50_points'], 1)} points a year more on Vistra and {hu(t['irr_gain_k0_to_ours_p50_points'], 1)} on Talen than if the price goes back to normal {lb('E')}.</li>
+<li>The test is PJM’s 2029/30 result (22 December), FERC’s order on PJM’s backstop rules and any filing to extend the collar. <a href="#ipp-street">Section 4</a> gives the check.</li>
+</ul>"""
+
+
+def ipp_street_block():
+    """What the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path (WP70)."""
+    d = IP["display"]
+    cs, ko, tg, pv = d["companies"], d["k_ours"], d["together"], d["private"]
+    rm, va = IP["rent_model"], IP["valuation"]
+    pj = IPI["pjm"]
+    a8, un = pj["auction_2028_29"], pj["uncapped_simulation"]
+    dy = {r["dy"]: r["price"] for r in pj["delivery_years"]}
+    ceg, vst, tln, nrg = (cs[k] for k, _ in _IP_NAMES)
+    rows = []
+    for k, n in _IP_NAMES:
+        c, pr = cs[k], IPI["companies"][k]["price"]
+        i = c["irr_pct"]
+        dd, mm = _ts_date(pr["date"]).split()
+        rows.append([n, f"${hu(pr['central'], 2)} ({dd} {mm[:3]}); ${hu(c['market_value_b'], 1)}B",
+                     f"{hu(c['rent_share_of_2027_fcf_pct'])}%",
+                     f"{hu(i['k0'], 1)}% / {hu(i['ours_p50'], 1)}% / {hu(i['pjm_uncapped'], 1)}%",
+                     _ip_k(c), f"{hu(c['stake_pct'])}%"])
+    t = table([f"Company {lb('E')}", "Price (close); market value", "Capacity rent after tax, share of 2027 cash flow",
+               f"Return at today’s price: k = 0 / our P50 (k = {hu(ko['p50'], 1)}) / PJM uncapped (k = {hu(d['k_uncapped'], 1)})",
+               "k the price pays for at a 10% cost of equity", "Value at stake after the collar (share of market value)"],
+              rows, num=(2, 3, 4, 5), colw=["14%", "20%", "14%", "22%", "15%", "15%"])
+    plo = min(pv["premium_per_kw"].values())
+    phi = max(pv["premium_scaled_per_kw"].values())
+    klo = min(pv["rough_k"].values())
+    khi = max(pv["rough_k_scaled"].values())
+    tq = IPI["companies"]["tln"]["debt_like_b"]["flows"]
+    tsold = sum(tq.values())
+    return f"""
+<h3 id="ipp-street">What the market prices for PJM plant owners (19 December 2026)</h3>
+<p class="note pre">Conviction: low. PJM’s 2028/29 auction report, its pages on the result, the price collar and the 2029/30 auction, and its backstop filing of 9 November 2026 are read in full {lb('F')}; the company guides, share prices and plant sales come from search results {lb('Fs')}; the values and k are ours {lb('E')}. Source: <code>supply/power_street/out/ipp_check.json</code>.</p>
+<p><b>The share prices of Vistra and Talen pay for PJM’s capacity rent at the cap until the price collar ends in May 2030, and about none of it after. Our rent model keeps {hu(ko['p50'], 1)} of it.</b> We valued the four largest PJM plant owners on their own free-cash-flow guides, with the capacity rent above the pre-2025 normal (${hu(rm['normal'][1])} a MW-day) taken out and put back by path. k = 0 means the price goes back to normal after 31 May 2030; k = 1 means it stays at the cap (${hu(pj['cap'])}) for good.</p>
+{keep(t)}
+<ul>
+<li><b>The collar locks the rent to May 2030.</b> PJM cleared 2028/29 at the ${hu(dy['2028/29'], 2)} cap in every zone (2027/28 at ${hu(dy['2027/28'], 2)}), {hu(a8['short_mw'])} MW short of its reliability requirement and at a {pc(a8['irm_cleared'], 1)} reserve margin against {pc(a8['irm_target'])} {lb('F')}. The four hold {hu(tg['share_of_pjm_cleared_pct'])}% of the cleared capacity. Their capacity rent at the cap is about ${hu(tg['rent_full_year_b'], 1)}B a year before tax, {hu(tg['share_of_rent_model_capacity_part_pct'])}% of the rent model’s P50 for PJM capacity (${hu(rm['capacity_part_rent_b'][1], 1)}B) {lb('E')}.</li>
+<li><b>Vistra and Talen: the price pays for a return to normal.</b> At a 10% cost of equity k is {hu(vst['k_at_10pct'], 2)} for Vistra and {hu(tln['k_at_10pct'], 2)} for Talen. If our P50 holds, a buyer at today’s price earns {hu(vst['irr_pct']['ours_p50'], 1)}% a year on Vistra ({hu(vst['irr_pct']['k0'], 1)}% at k = 0) and {hu(tln['irr_pct']['ours_p50'], 1)}% on Talen ({hu(tln['irr_pct']['k0'], 1)}%) {lb('E')}. Talen has the most at stake: the rent is {hu(tln['rent_share_of_2027_fcf_pct'])}% of its 2027 cash flow, and {hu(tln['stake_pct'])}% of its market value rests on the rent after the collar ({hu(tln['stake_ai_pct'])}% from AI load, at the rent model’s AI share of {hu(rm['ai_share'][1], 2)}) {lb('E')}.</li>
+<li><b>Constellation and NRG: k is not the reading.</b> Constellation’s price returns only {hu(ceg['irr_pct']['k0'], 1)}{NDASH}{hu(ceg['irr_pct']['k1'], 1)}% a year on its own outlook: it rests on its nuclear contracts with data-center buyers and its growth, not on the capacity rent. NRG’s price returns {hu(nrg['irr_pct']['k0'], 1)}% a year even with no rent after the collar: most of its cash flow is retail, which the market prices at a higher return {lb('I')}.</li>
+<li><b>Outside readings put k above 0.</b> PJM’s own run of 2028/29 without the collar cleared at ${hu(un['2028/29'], 2)} on the same offers (${hu(un['comed_2028_29'], 2)} in ComEd), which is k = {hu(d['k_uncapped'], 1)}; PJM says it does not know how offers would have changed {lb('F')}. Aurora Energy Research says new plants need {LDQ}significantly more{RDQ} than ${hu(pj['cap'])} {lb('F')}. The 2026 plant sales put a premium of about ${hu(plo)}{NDASH}{hu(phi)} per kW on PJM gas plants, which pays for k of about {hu(klo, 1)}{NDASH}{hu(khi, 1)} (rough) {lb('I')}.</li>
+<li><b>The case for k near 0 is policy.</b> FERC accepted the collar as {LDQ}time-limited{RDQ} but has already extended it once (28 April 2026) {lb('F')}. PJM’s backstop procurement for new capacity starts on 1 March 2027, with its charges on the load-serving entities of new large loads; if 2029/30 clears short a third time, PJM asks FERC to waive the tariff’s backstop auction and use that procurement instead {lb('F')}. Jefferies equity analysts expect reforms {LDQ}toward a continuing operating cost model with materially lower prices{RDQ} {lb('F')}. Each takes k toward 0.</li>
+<li><b>What to do.</b> The variant is in Vistra and Talen: our P50 adds {hu(vst['irr_gain_k0_to_ours_p50_points'], 1)} and {hu(tln['irr_gain_k0_to_ours_p50_points'], 1)} points a year to the return at today’s price. But k is set by policy, not by the shortfall, so the signals are the 22 December result, FERC’s order on the backstop rules (PJM asked for it by 29 January 2027) and any filing to extend the collar. No change to the call. Conviction is low: prices, guides and share counts come from search snippets, and one point on the cost of equity moves k more than our whole P10{NDASH}P90 {lb('I')}.</li>
+<li><b>The 22 December test.</b> At the cap again, the lock runs to May 2030 and nothing changes. A clear at $300, $250 or $175 cuts Talen’s 2029/30 rent by {_ip_m(tln)} before tax ({_ip_m(vst)} at Vistra). Read as a signal for after the collar, it takes Talen’s return on our path from {hu(tln['rule_irr_signal_pct']['325'], 1)}% to {hu(tln['rule_irr_signal_pct']['300'], 1)}%, {hu(tln['rule_irr_signal_pct']['250'], 1)}% or {hu(tln['rule_irr_signal_pct']['175'], 1)}% {lb('E')}. Below about $300, or with more than about 2 GW of new generation, the rent model’s 2029 plant-owner rent goes from capped to open (WP46).</li>
+</ul>
+<p class="note aft">Method {lb('E')}: value = the companies’ free-cash-flow guides for 2027{NDASH}2030 (after interest, before growth spending), each year with its capacity rent, then a perpetuity on the cash flow without rent plus k {TIMES} the full-year rent at the cap; {pc(va['hurdle'])} cost of equity ({hu(Decimal(str(va['cost_of_equity'][0])) * 100)}{NDASH}{pc(va['cost_of_equity'][-1])} in the grid), {pc(va['growth'][1])} growth, {pc(va['tax_rate'])} tax. Talen’s sold capacity cash (${hu(tsold, 1)}B; a third-party schedule) is a claim ahead of the shares. The guides’ energy margins, which rose with AI load, are treated as lasting; if they are temporary too, the prices pay for even less after the collar. Prices are closes of 7{NDASH}9 December from quote pages {lb('Fs')}. The 2029/30 price is a placeholder at the cap until PJM posts the result on 22 December; the check then runs again.</p>"""
 
 
 # ---------------------------------------------------------------- GPU rents (WP58, 18 December 2026) ----
@@ -1807,7 +1885,7 @@ def sec_means():
          [("Capped, then open", "kw"),
           lk(("Owners of existing power plants (PJM generators; nuclear contracts)", link_path("generation_owners"))),
           "Capacity prices cleared through 2028/29, with the PJM price collar to mid-2030.",
-          "PJM 2029/30 auction (closes 15 December; results 22 December 2026)"],
+          "PJM 2029/30 auction (the window closed on 15 December; results 22 December 2026); FERC’s order on PJM’s backstop rules (PJM asked for it by 29 January 2027)"],
          [("Rising with volume", "kw"),
           lk(("Custom-chip partners (Broadcom; Marvell, MediaTek, Alchip, GUC)", link_path("custom_asic")),
              ("TSMC (leading-edge logic, CoWoS)", link_path("tsmc"))),
@@ -2334,6 +2412,7 @@ def sec_rent():
 </ul>
 {rw_html}
 {turbine_street_block()}
+{ipp_street_block()}
 <h3>What moves the pool</h3>
 {tc}
 <h3>The price valve: what a fall in chip prices buys when money binds</h3>
@@ -2690,7 +2769,7 @@ def sec_solid():
 <li>TSMC N3 and N2 capacity rests on search-result text. It is the least well read of the links that can set 2027.</li>
 <li>Correlations (0.7 from year to year, 0.3 between chips and power) and the 30% weight on the government-pace case are set by judgment.</li>
 <li>The weights of the reconciled view are set by judgment too. With equal weight on each of the 20 worlds the 2028 figure is {pce(RB['equal_weights']['p_chips_bind']['2028'])}, against {pce(RB['reconciled']['p_chips_bind']['2028'])}. Most outside figures came from press reports and search summaries, not from the primary notes.</li>
-<li>No market-price feed. The credit check (section 1), the turbine check (section 4) and the memory check (section 5) use prices and estimates reported in the press; for other equity the work cannot say what is in the price.</li>
+<li>No market-price feed. The credit check (section 1), the turbine and plant-owner checks (section 4) and the memory check (section 5) use prices and estimates reported in the press; for other equity the work cannot say what is in the price.</li>
 </ul>
 </div>
 </div>
@@ -2706,7 +2785,8 @@ _CV = {r["id"]: r for r in RT["onsite_5y"]["rows"]}["cleanview_uc"]["on_our_basi
 
 CATALYSTS = [
     ("14 Dec 2026", "Oracle results (reported)", "Capex guide kept at $90–95B; backlog down to $638B; customers and vendors pay for $110B of outlays", "No change for 2027. More of the chip risk moves to Oracle’s customers and vendors. The 10-Q shows $263B of leases not yet started (was $288B at 31 August), well below the $300B trigger of the credit view"),
-    ("15 and 22 Dec 2026", "PJM 2029/30 capacity auction closes; results", "A clear at the cap again", "Keeps the plant owners’ rent through mid-2030"),
+    ("22 Dec 2026", "PJM 2029/30 capacity auction results (the window closed on 15 December)", "A clear at the $325 cap again; the shortfall, the reserve margin and new generation; any filing to extend the collar",
+     "At the cap: the plant owners’ rent is locked to May 2030 and nothing changes. At $300, $250 or $175: Talen’s 2029/30 rent falls by " + _ip_m(IP["display"]["companies"]["tln"]) + " before tax, and the lower price is a signal for after the collar (section 4). Below about $300, or more than about 2 GW of new generation: the rent model’s 2029 plant-owner rent opens (WP46)"),
     ("17 Dec 2026", "Micron results (reported); ERCOT report at the Texas PUC", "Micron: gross margin 87.0%; FQ2 guide $68B at about 87%; the HBM market about triples in 2027 to near $200B, with 2027 HBM prices and volumes set. Texas: ERCOT’s filing for the meeting (16 December) says that approvals to energize resume now for verified base loads that meet the energization conditions; it does not name the nine Batch Zero data centers (about 5 GW of peak load) that ERCOT had asked to connect, and we found no commission order by 18 December. The TCEQ permit pause had ended by 28 November. ERCOT’s data-center report (10 December): 429 facilities ask for 177.4 GW; their combined peak is 85 GW in 2028 and 155 GW in 2030 (self-reported; ERCOT calls it an upper bound)", "Micron is inside our range (our 2027 HBM revenue is about 3.4× 2026): no change. The ERCOT requests are many times our ERCOT hookups (about 20 GW in 2027–2030): no change. The restart backs our ERCOT hookups for 2027 (3.8 GW, against 8.8–9.7 GW of verified near-term loads, as approved capacity). The Texas rules still move 2027–2028 grid hookups by several GW"),
     ("18 Dec 2026 and 15 Jan 2027", "PJM review of utility load requests (done), then the 2027 load forecast", "Preview: CRA’s data-center path for PJM is 16.2 GW in 2027 (a step of about 4.7 GW of July peak, above our 4.3 GW) and 37.7 GW in 2030, at about our P70–P80; PJM’s own path is higher. The forecast sets the large-load additions that PJM accepts for 2027, against the 9.7–10.5 GW that utilities filed and the 6.7 GW in our model", "Less than 6.7 GW: power is slower, and we cut the power-arrives worlds by 5 points. The preview points the other way, toward chips as the limit"),
     ("21 Dec 2026", "Texas public meeting on the Abilene draft air permits; New Mexico decision on Jupiter (no date yet)", "A final permit or a refusal for the on-site plants at Abilene and Jupiter (0.5 GW and 0.8 GW of 2027 on-site nameplate)", "A refusal of either: power is slower, and we cut the power-arrives worlds by 5 points"),
@@ -2726,6 +2806,9 @@ CATALYSTS = [
     ("28 Jan and 4 Feb 2027", "Hyperscaler results: 2027 capex guides", "Growth against the +41% in our base; any word on 2028. For Alphabet, Amazon, Meta and Microsoft together: $" + hu(_CX[1]) + "B or less says that money caps chips; more than $" + hu(_CX[2]) + "B says that money is ample", "The largest single input: sets money for 2027 and 2028. Global chips in 2028 are about " + hu(_CG["ours"][2]) + " GW if money caps them and " + hu(_CG["money_x1_3"][2]) + "–" + hu(_CG["at_capacity"][2]) + " GW if it does not"),
     ("Late Jan 2027 (est.)", "GE Vernova Q4 2026 results and orders (date not yet set; the 4Q25 call was on 28 January 2026)", "Price per kW of new orders; slot reservations (58 GW in Q3); the 2027 Power guide and the 2026 change in the margin in its equipment backlog (+11 points in 2025); new gas contracts in 2027 (its end-2027 goal needs at least about " + r10(TS["display"]["orders_floor_2027_gw"]) + " GW)",
      "Falling reservations say that power-side orders slow before 2028. Our 2029–2030 turbine path needs a backlog-margin rise of about " + hu(TS["display"]["backlog_reading"]["x_bar_whole"][0]) + "–" + hu(TS["display"]["backlog_reading"]["x_bar_whole"][1]) + " points, the 2025 pace; a small rise says the 2026 price gains went to cost. The share price already pays for our 2030 turbine rent kept for good (section 4)"),
+    ("By 29 Jan 2027 (asked)", "FERC’s order on PJM’s Reliability Backstop Procurement rules (filing ER27-454; the procurement starts on 1 March 2027)",
+     "Whether FERC accepts the rules, with their charges on the load-serving entities of new large loads, and PJM’s waiver of the tariff’s backstop auction if 2029/30 clears short",
+     "New supply bought outside the auction takes the plant owners’ rent after the collar toward none (k toward 0). The prices of Vistra and Talen already pay for about that; our P50 keeps " + hu(IP["display"]["k_ours"]["p50"], 1) + " of it (section 4)"),
     ("29 Jan to 31 Mar 2027", "ERCOT: the final Batch Zero classes (withdrawals and cuts until 29 January; the commission decides contested cases by 31 March), then the Batch Zero study (report on 8 October 2027)",
      "The verified data-center base load in ERCOT’s 2028 study year (Advancing, Committed and net-metering loads): " + hu(_ER8["dated_by_end_2028_gw"][0], 1) + "–" + hu(_ER8["dated_by_end_2028_gw"][1], 1) + " GW after the December audit, against " + hu(_ER8_THR, 1) + " GW of ERCOT grid hookups in our model for 2027 and 2028",
      "Below " + hu(_ER8_THR, 1) + " GW: ERCOT leaves grade 2 for 2028, and the dated share of 2028 power falls from " + pc(EV28["grades"]["1"]["share"] + EV28["grades"]["2"]["share"]) + " to about " + pc(_ER8_LOW) + ". A new stop into the second half of 2027 moves Texas load from 2027 into 2028"),
