@@ -4754,6 +4754,56 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Stale-number check of the supply, reconciliation and main tabs after WP67-WP81 (WP82; 2026-12-19)
+
+Result [I]: no current-state number on the three tabs is stale. Four dates
+were behind and are now current, and the supply tab has a new note on model
+versions. No model number moves and the call is unchanged.
+
+How we checked [E]:
+- `docgen/stale_scan.py` with base d552b70 (WP66) against the outputs that
+  changed since then: the chain, the reconciliation, the site ledger, the
+  memory street check, the labor outside check, the rent balance and the
+  screen. (The six market checks and the raw rent file are new since the base,
+  so the scan skips them.) It found 1,591 places where an old value could
+  stand: 619 on the main tab (before the change logs), 847 on the supply tab
+  and 125 on the reconciliation tab.
+- Two filters kept the matches to read by hand: each match near words for
+  rent, pool or labor, and every reconciliation and chain match (168); and
+  each match whose nearby words name the same link and year as the output
+  that moved (98).
+- Every match is another value that rounds to the same figure (for example,
+  76.5% is the US share of 2026 chips; the scan matched it to an old
+  custom-chip rent of $76.5B in one world), or an old value given on purpose
+  in a "(was ...)" note or a change log. The rent numbers that the supply tab
+  shows match `supply/rent/out/rent_balance.json`: memory $670B in 2029 and
+  $765B in 2030; the labor link $15B and $17B in 2027 and 2028, its wage part
+  $9B and $10B; the fiber makers' $3.3B ($2.1B on data-center sales); the
+  generator-set makers' $3.1B ($1.4B).
+- We compared the base results of model v4.9, v4.10 and v4.11
+  (`model/results/gap_results_v4_9.json`, `gap_results_v4_10.json` and
+  `gap_results_v4.json`): no 2026-2028 value moves. So the supply tab's
+  2026-2028 numbers labeled model v4.9 or v4.10 hold for v4.11.
+
+What changed [F]:
+- Main tab: the header now says updated 2026-12-19 (was 2026-12-18), and the
+  call line says "as of 19 December 2026" (was 2026-12-18), as the summary
+  report does.
+- Supply tab: the header said "Data as of 11 December 2026". It now says that
+  each section gives the date of its data, from 11 to 19 December 2026, and
+  that model v4.10 and v4.11 changed only 2029-2030.
+- Summary report: the test section said that the outside figures are as of
+  18 December 2026. It now reads the date from `recon/out/recon.json`
+  (`basis.as_of`, 2026-12-19 since WP67) through a new helper, `iso_long`, in
+  `docgen/gen_summary_report.py`. The PDF is regenerated (75 pages).
+- Main tab: the eighty-sixth change log. No database-tab paragraph: the
+  registry does not change.
+
+Files: `docgen/gen_summary_report.py`, `report/ai_power_vs_chips_summary.html`
+and `.pdf`.
+
+How to run: the report (section "How to run"). No model run.
+
 ### News sweep after WP80: small sites, a West Virginia halt, Texas phantom load and Colossus 3 (WP81; 2026-12-19)
 
 Result [F] / [I]: no model number moves and the call is unchanged. Since WP79
