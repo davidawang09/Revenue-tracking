@@ -4754,6 +4754,224 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Lab payers: OpenAI's and Anthropic's compute bills against their plans (WP60; 2026-12-19)
+
+Result [E] / [I]: the labs' own plans pay for most of our 2027 lab build and
+for about three quarters of our 2028 lab build. On our money view 37-40% of
+the chips bought in 2027-2028 serve OpenAI or Anthropic (WS18 shares; 37.4%
+and 39.9% of the money GW at P50). Their compute bills grow 4.2x (OpenAI) and
+4.5x (Anthropic) from 2026 to 2028, to about $224B and $191B; their plans grow
+spend (revenue plus cash burn) 3.1x and 3.4x. Scaled so that each lab's 2026
+bill is paid, the plans cover 0.91 (0.81-1.01) of the two labs' 2027 bill and
+0.74 (0.64-0.85) of the 2028 bill (below 1 in 87% and in more than 99% of
+draws). OpenAI is short in both years (0.76 and 0.74). Anthropic pays for 2027
+(1.09; below 1 in 26% of draws) but not for 2028 (0.74): its plan takes burn
+to about zero in 2028 while its own TPU purchases rise by more than half. If
+the hosts cut purchases for the capacity the labs cannot pay for, our money
+falls 1.7 GW in 2027 (4%) and 4.8 GW in 2028 (10%; P10-P90 2.6-6.6 GW). The
+base chance that chips are the limit then rises 3.6 points in 2027 (71% to
+75%) and 4.3 points in 2028 (92% to 97%), with 3.0 GW fewer US chips and 3.5
+GW more idle power at the end of 2028 (P50). This supports money capping
+chips (our base); it flips no year.
+
+| Lab | Year | Purchases GW (P50) | Live GW (P50) | Bill $B (P10-P50-P90) | Plans can pay $B (P50) | Coverage, scaled to 2026 (P10-P90) | Revenue needed $B (plan) |
+|---|---|---|---|---|---|---|---|
+| OpenAI | 2026 | 5.8 | 4.6 | 47-53-60 | 60 | 1 (scaled) | - |
+| OpenAI | 2027 | 8.2 | 10.8 | 119-131-144 | 113 | 0.76 (0.67-0.86) | 150 (105) |
+| OpenAI | 2028 | 8.6 | 18.9 | 205-224-244 | 186 | 0.74 (0.62-0.86) | 252 (165) |
+| Anthropic | 2026 | 4.9 | 3.4 | 38-42-46 | 50 | 1 (scaled) | - |
+| Anthropic | 2027 | 7.9 | 9.1 | 96-105-114 | 135 | 1.09 (0.92-1.28) | 128 (140) |
+| Anthropic | 2028 | 9.8 | 17.5 | 175-191-207 | 168 | 0.74 (0.59-0.92) | 278 (195) |
+| Both labs | 2027 | 16.1 | - | 218-236-255 | 248 | 0.91 (0.81-1.01) | - |
+| Both labs | 2028 | 18.3 | - | 386-414-444 | 354 | 0.74 (0.64-0.85) | - |
+
+| Case (base model) | Money cut 2027 / 2028, GW | Chips the limit, change 2027 / 2028 (points) | US chips 2028 P50, GW | Idle power end-2028 P50, GW |
+|---|---|---|---|---|
+| Median cut (spend scaled to 2026) | 1.71 / 4.82 | +3.6 / +4.3 | -3.0 | +3.5 |
+| Labs fall short: P90 of the cut | 2.45 / 6.61 | +5.3 / +5.3 | -4.1 | +5.0 |
+| Labs at the good end: P10 of the cut | 1.00 / 2.55 | +2.0 / +2.5 | -1.6 | +1.8 |
+| Median cut without the 2026 scaling | 0.98 / 2.70 | +2.0 / +2.6 | -1.7 | +1.9 |
+| OpenAI raises no new money (burn at most $40B in 2027 and $25B in 2028) | 1.95 / 6.59 | +4.2 / +5.3 | -4.1 | +4.8 |
+| Both labs raise more (burn at the top of its range: OpenAI $70B and $115B, Anthropic $60B and $45B) | 0.79 / 2.82 | +1.6 / +2.8 | -1.8 | +1.9 |
+
+What was reported [F, secondary] (search text, reported January to December 2026):
+- OpenAI, 2026 and the 2027 plan (The Information, through The Next Web and
+  others, 1-3 Dec 2026): about $45B of cash burn in 2026, 80% above the $25B
+  plan; 2026 revenue about $35B (raised about 16% during the year); 2027
+  plan: revenue about $105B and burn about $40B; the IPO targeted for the
+  first half of 2027.
+- OpenAI, five-year plan (FT, September 2026): $278B of negative free cash
+  flow over 2026-2030 (about $305B in May); revenue from $36B (2026) to $350B
+  (2030); $856B of compute and infrastructure; the cash raised could run out
+  by 2028 without a new round.
+- OpenAI funding: $122B of committed capital closed on 31 Mar 2026 at $852B
+  post-money; a revolving credit line of about $4.7B; a confidential IPO
+  filing on 8 Jun 2026.
+- OpenAI capacity: about 1.9 GW of compute at the end of 2025 (0.6 GW in
+  2024); annual recurring revenue near $70B in late September 2026 (Axios),
+  about $50B by the FT's count (8 Oct).
+- Anthropic revenue: $16.3B in H1 2026 and $17B in Q3 ($11.5B in Q2); run
+  rate above $65B at the end of July and about $81B at 31 Oct, with more than
+  $100B expected by the end of 2026; an internal 2028 projection of
+  $190-200B.
+- Anthropic compute: 58% of revenue in Q3 2026 (48% in Q2): $10B in the
+  quarter, $5.0B of it under short-term commitments at a higher unit cost.
+- Anthropic commitments (amended S-1): about $895B of purchase commitments
+  and leases; $69.8B due in the 12 months after 30 Sep 2026; $447.5B before
+  the end of 2030; about $213.8B subject to termination rights or
+  conditions; $125-150B more of Google TPU expected for 2028-2031 outside
+  the table.
+- Anthropic IPO: priced on 18 Nov 2026 at $83; $81.3B plus a $26B private
+  placement (about $107B).
+- Epoch AI [F] (WP55): Anthropic's compute and infrastructure spend grows
+  about 4x a year, about $39B a year in Q3 2026; OpenAI's about 3x a year.
+
+Method [E] (`supply/money/lab_payer_check.py`; 200,000 draws, seed 6060):
+1. Purchases for a lab by host and year = the host's money GW (P50,
+   `supply/money/out/money_balance.json`) x the lab's share of the host's
+   chips (WS18 funder shares in `supply/chains/inputs/chains_inputs.json`,
+   drawn; the 2027-2028 shares also for 2026). The labs' own chips ("OpenAI
+   (direct)", "Anthropic (direct)") count in full.
+2. Live GW in a year = live at the end of 2025 (OpenAI 1.6-1.9-2.4 GW,
+   Anthropic 0.8-1.2-1.6 GW) + purchases two years before + the year
+   before's purchases x 0.80-0.90-0.97 + the year's purchases x
+   0.30-0.45-0.60.
+3. Bill (cash) = rented live GW x the host's rent per GW-year (the WP59
+   5-year contract values in `supply/money/out/backlog_check.json`;
+   neoclouds, SpaceX/xAI and other hosts at CoreWeave's rate) x the vintage
+   factor (the IT cost per facility GW of the purchase year over 2027's;
+   capacity live before 2026 at the 2026 factor and a base host mix). For
+   chips a lab buys itself, the cash part pays the price in the purchase
+   year (`money_balance.json`, by platform) plus the hosting opex while live
+   ($2.76B per GW-year at P50, WP58); the financed part (OpenAI 30-50-70%,
+   Anthropic 0-15-30%) pays the 10%, 5-year break-even rent (price x CRF +
+   opex) while live.
+4. What a lab can pay = (revenue + cash burn) x the compute share of its
+   cash spend (OpenAI 0.65-0.75-0.85, Anthropic 0.70-0.80-0.88), which
+   drifts linearly to 2028 (OpenAI -0.05 to +0.08, Anthropic -0.08 to
+   +0.06).
+5. Coverage = what the lab can pay / the bill. Per draw each lab's spend is
+   scaled so that its 2026 coverage is 1 (2026 was paid; the scale is 0.89
+   for OpenAI and 0.84 for Anthropic at P50). With a fixed compute share the
+   scaled coverage is the growth of the lab's spend over the growth of its
+   bill: a growth test, free of the 2026 level errors.
+6. Money link: the shortfall (bill - scaled spend) / the year's average
+   cash cost per live GW = the excess live GW, capped at the year's
+   purchases. The hosts cut that many GW of the lab's purchases in the same
+   year, spread over hosts by the lab's purchases with each, x the host's
+   pass-through (Oracle 0.6-0.8-1.0, neoclouds 0.5-0.7-0.9, Microsoft,
+   Amazon and Alphabet 0.1-0.3-0.5, SpaceX/xAI 0.2-0.4-0.6, sovereign and
+   other 0.3-0.5-0.7, the labs' own chips 1). 2027 first; then 2028 with the
+   2027 excess removed. Money factor = 1 - cut / money GW (P50).
+7. Cases through the heads of `model/chip_inputs_v4.py` and
+   `model/gap_model_v4.py` on common random numbers, after the script
+   asserts that both reproduce the saved base (as in WP58-WP59).
+8. Signposts: the revenue each lab needs for a scaled coverage of 1 at its
+   planned burn, and the burn it needs at its planned revenue.
+The script writes only its own outputs and feeds no model.
+
+Checks [E]:
+- Anthropic's bill for the 12 months to September 2027 is $89B (82-97) on
+  our view; the $69.8B of S-1 commitments due in that period is 78% of it,
+  and short-term compute ($5.0B of its $10B Q3 compute bill) fits the rest.
+- Epoch AI's $39B a year for Anthropic in Q3 2026 lies between our 2026 bill
+  without the cash price of Anthropic's own chips ($25B) and our full 2026
+  bill ($42B).
+- OpenAI's 2026-2028 bill on our view is $408B (373-447); its plans can pay
+  $358B (313-407). The bill is 48% of the FT's $856B of compute and
+  infrastructure for 2026-2030.
+- Capacity live before 2026 is kept through 2028 at the 2026 rent: $31B of
+  the two labs' 2028 bill (7%).
+
+Bear case for this read [I]: (1) the 2026 scaling assumes that 2026's ratio
+of spend to our bill holds; if part of the 2026 gap is short-term compute
+bought at a premium (half of Anthropic's Q3 compute), the scaling is too
+harsh, and without it the 2028 cut is 2.7 GW, not 4.8 GW; (2) the plans are
+reported second hand and change often: OpenAI raised its 2026 revenue about
+16% during the year, and Anthropic's run rate rose from above $65B to about
+$81B in three months; a repeat in 2027-2028 closes much of the gap; (3) new
+money from the IPOs and private rounds funds burns above plan, although the
+"both labs raise more" case still cuts 2.8 GW of 2028 money; (4) a host may
+carry unpaid capacity idle or re-let it at lower rents (WP58) instead of
+cutting purchases one for one; (5) the WS18 shares are set for 2027-2028,
+and the bill moves one for one with them; (6) rents are WP59's contract
+values, and discounts, prepayments or equity-for-compute terms change the
+cash timing.
+
+Conviction: the call and its conviction do not change (high for 2026: power
+is the limit; low for the direction in 2027; medium-low for 2028; low for
+2029-2030). On this check: low-medium. The direction (the labs' plans pay for
+less than our 2028 lab build) holds in more than 99% of draws within the
+plan ranges and in all six cases; the size (2.6-6.6 GW of 2028 money) does
+not. New signpost: OpenAI's and Anthropic's revenue and cash burn (OpenAI's
+IPO filing, targeted for the first half of 2027; Anthropic's first annual
+report, by about the end of March 2027).
+Reading rule:
+- OpenAI, 2027: our money view needs about $150B of 2027 revenue at the
+  planned $40B burn (plan about $105B), or a burn of about $93B at the
+  planned revenue. Revenue on a path toward $150B, or a raise that funds a
+  burn near $93B, pays for our OpenAI build; a burn held near $40B supports
+  the cut (1.6 GW of money in 2027 and 1.8 GW in 2028 at P50).
+- Anthropic, 2028: 2028 guidance near $278B, or a plan to burn about $84B
+  in 2028, pays for our 2028 build; burn held near zero supports the cut
+  (3.0 GW of 2028 money at P50).
+- Each 10 points taken off the money-ample weight adds 2.1 points to the
+  reconciled 2028 chance that chips are the limit (WP57). This test argues
+  for less weight on the money-ample side; we keep 45% until the labs' 2027
+  results show whether they beat their plans again.
+
+Changes:
+- New: `supply/money/inputs/lab_payer_inputs.json` (hand-kept: the labs'
+  revenue and burn plans, compute shares, capacity at the end of 2025,
+  timing, the host mix, the financed share of own chips, pass-through, 6
+  cases, 4 checks, 9 observations and sources),
+  `supply/money/lab_payer_check.py`, and the outputs
+  `supply/money/out/lab_payer_check.json` and `lab_payer_check.md`.
+- `catalog/registry.json` (ws4c_ws21_money: title, record, count, source,
+  gap and feeds). The catalog holds 46 assets in 266 files (was 262). Rent
+  and audit: no output change. Dram not run (no memory, money or gap input
+  moved).
+- `docgen/gen_summary_report.py` and the report with its PDF: a seventh
+  bullet in the token item of "Where we differ from the Street", and a lab
+  payer block with a table after the cloud backlog block (section 1).
+- Doc: main tab (sixty-fourth change log; a seventh bullet in the token
+  item; a lab payer row in the signposts table; a lab payer block with a
+  table in the market check), database tab (the WP60 update; the
+  ws4c_ws21_money row and its gap note; 266 files).
+
+How to run: `python3 -I supply/money/lab_payer_check.py
+supply/money/inputs/lab_payer_inputs.json supply/money/out` (about 7
+seconds), then the catalog chain and the summary report with its PDF.
+
+Sources (search text [F, secondary]; Epoch AI [F]):
+- [The Next Web: OpenAI's 2026 cash burn](https://thenextweb.com/news/openai-cash-burn-45-billion-2026-the-information)
+- [Dealroom: OpenAI's 2026 cash burn 80% above plan](https://dealroom.co/news/177750-openai-s-2026-cash-burn-hits-45b-80-above-plan/)
+- [FourWeekMBA: OpenAI's 2026 cash burn about 1.8x its plan](https://fourweekmba.com/ai-openais-2026-cash-burn-seen-at-45b-about-1-8x-its-plan/)
+- [TechNews: OpenAI's 2026 cash burn](https://finance.technews.tw/2026/12/03/openai-expects-to-burn-45bn-in-cash-this-year/)
+- [Tom's Hardware: OpenAI's $278B cash burn through 2030](https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-projections-point-to-a-massive-usd278-billion-cash-burn-through-2030-that-exceeds-the-national-budgets-of-indonesia-and-norway-usd856-billion-compute-tab-outpaces-tenfold-revenue-surge)
+- [TechRepublic: OpenAI compute costs](https://www.techrepublic.com/article/news-openai-compute-costs-280-billion-cash-burn/)
+- [Crypto Briefing: OpenAI's $278B cash burn](https://cryptobriefing.com/openai-projects-278b-cash-burn-through-2030/)
+- [The Decoder: OpenAI's cash burn forecast](https://the-decoder.com/openai-adds-111-billion-to-its-cash-burn-forecast-as-ai-costs-spiral-beyond-projections/)
+- [OpenAI: funding](https://openai.com/index/accelerating-the-next-phase-ai/)
+- [Yahoo Finance: OpenAI closes its $122B round](https://finance.yahoo.com/markets/stocks/articles/openai-closes-122bn-funding-round-093126735.html)
+- [TechCrunch: OpenAI files confidentially for an IPO](https://techcrunch.com/2026/06/08/following-anthropic-openai-files-confidentially-for-ipo/)
+- [SiliconANGLE: OpenAI's capacity, 1.9 GW in 2025](https://siliconangle.com/2026/01/19/openai-reveals-data-center-capacity-tripled-1-9gw-2025/)
+- [Yahoo Finance: OpenAI's capacity triples](https://finance.yahoo.com/news/openai-computing-capacity-triples-1-183801881.html)
+- [Axios: OpenAI's ARR near $70B](https://axios.com/2026/09/29/scoop-openais-annual-recurring-revenue-nears-70b)
+- [Bloomberg Law: OpenAI's annualized revenue near $50B (FT)](https://news.bloomberglaw.com/states-of-play/openais-annualized-revenue-nears-50-billion-ft-says)
+- [Axios: Anthropic's run rate](https://axios.com/2026/08/17/anthropic-revenue-run-rate-ipo-openai)
+- [Gulf News: Anthropic above a $100B pace](https://gulfnews.com/world/americas/anthropic-on-track-to-top-100-billion-revenue-pace-ahead-of-potential-ipo-1.500680887)
+- [Stocktwits (Reuters): Anthropic's 2028 projection](https://stocktwits.com/news-articles/markets/equity/anthropic-reportedly-projects-up-to-200-b-in-2028-revenue-as-ipo-draws-near/cZo6sAZRJKn)
+- [Yahoo Finance: Anthropic's IPO valuation and $190B](https://finance.yahoo.com/technology/ai/articles/anthropic-ipo-valuation-hinges-190b-180823607.html)
+- [TechCrunch: Anthropic and the economics of compute](https://techcrunch.com/2026/11/03/anthropic-is-still-grappling-with-the-economics-of-compute/)
+- [FourWeekMBA: Anthropic's compute bill, 48% of revenue](https://fourweekmba.com/ai-anthropic-runs-compute-as-one-pool-bill-is-48-of-revenue/)
+- [FourWeekMBA: Anthropic's $895B of commitments](https://fourweekmba.com/ai-anthropics-895b-compute-commitments-69-8b-due-in-a-year/)
+- [Bloomberg Law: Anthropic's IPO filing](https://news.bloomberglaw.com/financial-accounting/anthropic-ipo-filing-reveals-nearly-900-billion-in-future-debt)
+- [Fortune: Anthropic's S-1 and its compute obligations](https://fortune.com/2026/10/26/anthropics-s-1-makes-clear-its-on-the-hook-for-billions-in-compute-its-customers-can-walk-at-any-time-2/)
+- [Unite.AI: Anthropic's compute commitments](https://www.unite.ai/anthropic-details-long-term-compute-commitments-in-amended-ipo-filing/)
+- [The Next Web: Anthropic's IPO prices at $83](https://thenextweb.com/news/anthropic-ipo-prices-83-share-1-5-trillion-record-raise)
+- [Epoch AI: Anthropic's and OpenAI's compute spend growth](https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth) [F]
+
 ### Contracted cloud backlog against our 2027-2028 money (WP59; 2026-12-18)
 
 Result [E] / [I]: the cloud backlog supports our 2027-2028 money for the five
@@ -8261,6 +8479,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and three neocloud money cases on the chip inputs and the gap model (common random numbers; the script asserts the saved base). Inputs hand-kept (6 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
 | `supply/money/backlog_check.py`, `supply/money/inputs/backlog_inputs.json` | WP59: the five cloud sellers' contracted backlog (RPO) against the capacity our money builds for them under contract: AI backlog, GW sold on full contracts, bookings pace against the 2028 contracted build, and four money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (5 sellers, 6 observations). Output `supply/money/out/backlog_check.json` and `.md`; feeds no model |
+| `supply/money/lab_payer_check.py`, `supply/money/inputs/lab_payer_inputs.json` | WP60: OpenAI's and Anthropic's 2026-2028 compute bills on our money view (purchases by host from the WS18 shares, live GW, rents from the WP59 contract values, their own chips at cash price or break-even rent) against what their own plans can pay (revenue plus cash burn x the compute share): coverage scaled to 2026, the money cut, the revenue and burn each lab needs, and six money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (2 labs, 9 observations). Output `supply/money/out/lab_payer_check.json` and `.md`; feeds no model |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |
 | `supply/ai_share/inputs/ai_share_inputs.json` | LBNL anchors (Figure 9 read by pixel), non-AI growth, k, JLL weights, lag parts, named reuse projects and pools, the v4.4 inputs, each with its source and label |

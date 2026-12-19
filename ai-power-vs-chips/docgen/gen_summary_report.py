@@ -19,7 +19,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-AS_OF = "18 December 2026"
+AS_OF = "19 December 2026"
 DOC = "https://claude.ai/artifact/R99aBXCYACC5Cx6ohLAihD"
 
 
@@ -84,6 +84,7 @@ MC = J("supply/credit/out/market_check.json")
 GR = J("supply/credit/out/gpu_rent_check.json")      # GPU rents against a rented GB300's break-even (supply/credit/gpu_rent_check.py; WP58)
 GRI = J("supply/credit/inputs/gpu_rent_inputs.json")
 BK = J("supply/money/out/backlog_check.json")      # the five cloud sellers' backlog against our money (supply/money/backlog_check.py; WP59)
+LP = J("supply/money/out/lab_payer_check.json")    # the labs' compute bills against their plans (supply/money/lab_payer_check.py; WP60)
 MS = J("supply/dram/out/street_check.json")     # memory makers: the Street and the share price against our memory path (supply/dram/street_check.py; WORKPLAN row 46)     # market prices against our map (supply/credit/market_check.py; WORKPLAN row 45)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
@@ -1275,6 +1276,8 @@ def street_tokens():
     r20, be = GR["rent_levels"]["after_20pct"], GR["break_even_usd_per_gpu_hr_at_modes"]
     p10 = GR["money_cases"]["cases"]["neo_p10_path"]
     bf, bc = BK["five_sellers"], BK["cases"]["cases"]
+    lc, lk = LP["both_labs"]["coverage_scaled_p10_p50_p90"], LP["both_labs"]["money_cut_gw_p10_p50_p90"]
+    lpc = LP["cases"]["cases"]["p50"]
     return f"""<p>{lb('I')} <b>Scarce tokens are the best case against our money view; they matter most in 2028.</b></p>
 <ul class="pts">
 <li>At the latest 4{NDASH}6× a year, token demand outgrows the fleet in 2028 in {pcr(tk['p_short_base']['4x'], tk['p_short_base']['6x'])} of draws (break-even {hu(tk['breakeven_growth_x_a_year_p50'], 2)}× a year; at 4× on Epoch{RSQ}s trends, {pcr(*sorted(tk['p_short_at_4x_epoch_trends']))}) {lb('E')}. Scarce tokens hold token prices and lab revenue, which fund capex beats {lb('I')}.</li>
@@ -1283,6 +1286,7 @@ def street_tokens():
 <li>The test is the token counts that Google and Microsoft report each quarter. Growth of 5× a year or more into mid-2027, with the four capex guides above ${hu(cx[2])}B, moves weight to the money-ample worlds; 3× or less leaves money as the cap {lb('I')}.</li>
 <li>GPU rents give the first price test, and it is mixed. Blackwell rents fell about 10% in November and some multiyear rates 20% or more, while the H100 index and Google{RSQ}s API prices rose {lb('Fs')}. At ${hu(r20['usd_per_gpu_hr'], 2)} an hour a new GB300 still clears backstopped debt (${hu(be['backstopped_ddtl']['5'], 2)} break-even), but it misses a neocloud{RSQ}s own cost of capital in {pc(r20['p_miss_neocloud_funding'])} of draws. Even neocloud capex at its P10 adds only {hu(p10['2028_delta']['p_chips_bind_pts'], 1)} points to the 2028 chance that chips bind {lb('E')} (<a href="#gpurents">section 1</a>).</li>
 <li>Cloud backlogs give the order-book test, and they show no money shortfall. The five cloud sellers{RSQ} AI backlog pays for {hu(bf['gw_sold_p10_p50_p90'][1], 1)} GW on full contracts, {hu(bf['cover_of_2026_2027_build_p10_p50_p90'][1], 2)}{TIMES} what our money builds for them under contract in 2026{NDASH}2027. Bookings in the latest quarter ({hu(bf['gw_booked_per_yr_latest_q_pace_p10_p50_p90'][1], 1)} GW a year) about match their 2028 contracted build. Back at the 12-month pace, the 2028 chance that chips bind falls {hu(-bc['pace_12m_p50']['2028_delta']['p_chips_bind_pts'], 1)} points {lb('E')} (<a href="#backlog">section 1</a>).</li>
+<li>The labs{RSQ} own plans give the payer test, and they fall short in 2028. OpenAI{RSQ}s and Anthropic{RSQ}s plans cover {hu(lc['2027'][1], 2)} of the compute bill our money view implies for them in 2027 and {hu(lc['2028'][1], 2)} in 2028 (scaled so that 2026 is paid). Unless they beat their plans or raise more, our 2028 money falls {hu(lk['2028'][1], 1)} GW and the 2028 chance that chips bind rises {hu(lpc['2028_delta']['p_chips_bind_pts'], 1)} points {lb('E')} (<a href="#labpayer">section 1</a>).</li>
 </ul>"""
 
 
@@ -1319,7 +1323,7 @@ def gpu_rent_block():
     sh = mc["neocloud_share_of_money_gw_p50"]
     tp = GR["token_price_room_2027_vintage"]["after_20pct"]
     return f"""
-<h3 id="gpurents">GPU rents against a rented GB300{RSQ}s break-even (WP58, {AS_OF})</h3>
+<h3 id="gpurents">GPU rents against a rented GB300{RSQ}s break-even (WP58, 18 December 2026)</h3>
 <p class="note pre">Conviction: medium on the break-evens (our cluster price, EIA power prices); low on the rent level, because nobody publishes the new 6-year GB300 rate and the 20% fall rests on one report. Rents are as reported {lb('Fs')} (<a href="https://dealroom.co/news/179144-blackwell-gpu-rental-prices-fall-10-in-november-the-first-monthly-drop-a/">Dealroom, SemiAnalysis data</a>; <a href="https://dealroom.co/news/177299-nvidia-gpu-rental-rates-slide-20-as-servers-pile-up/">Dealroom, The Information</a>; <a href="https://www.silicondata.com/products/silicon-index/h100">Silicon Data</a>); break-evens, shares and cases are ours {lb('E')}. At the credit model{RSQ}s running cost the break-evens rise by ${hu(lift, 2)} an hour. Source: <code>supply/credit/out/gpu_rent_check.json</code>.</p>
 <p><b>The fall in Blackwell rents fits the call and moves it little.</b> Blackwell rents fell about 10% in November and some multiyear rates 20% or more {lb('Fs')}. At our 2026 cluster price (${hu(GR['it_cost']['b_per_facility_gw_mode']['2026'], 1)}B per facility GW), a new GB300 earns its cost of capital at ${hu(be['backstopped_ddtl']['5'], 2)} an hour on backstopped debt ({pc(rates['backstopped_ddtl'], 1)}, 5 years), ${hu(be['neocloud_p50']['5'], 2)} at a neocloud{RSQ}s {pc(rates['neocloud_p50'])} and ${hu(be['coreweave_bonds_nov26']['5'], 2)} at CoreWeave{RSQ}s bond yield ({pc(rates['coreweave_bonds_nov26'], 1)}) {lb('E')}.</p>
 {t}
@@ -1355,7 +1359,7 @@ def backlog_block():
     ml = CHN["step8_tokens"]["money_link"]
     ms = S["Microsoft"]
     return f"""
-<h3 id="backlog">Contracted cloud backlog against our 2027{NDASH}2028 money (WP59, {AS_OF})</h3>
+<h3 id="backlog">Contracted cloud backlog against our 2027{NDASH}2028 money (WP59, 18 December 2026)</h3>
 <p class="note pre">Conviction: medium-low. The backlogs are reported {lb('Fs')} (<a href="https://www.zacks.com/stock/news/3018768/microsoft-q1-earnings-beat-estimates-as-cloud-accelerates">Zacks, Microsoft</a>; <a href="https://www.zacks.com/stock/news/3037305/does-alphabet-s-561b-cloud-backlog-give-the-stock-revenue-visibility">Zacks, Alphabet</a>; <a href="https://geekwire.com/2026/aws-growth-hits-39-its-fastest-in-nearly-five-years-as-amazon-misses-on-earnings/">GeekWire, AWS</a>; <a href="https://cryptobriefing.com/oracle-backlog-revenue-conversion-12-months/">Crypto Briefing, Oracle</a>; <a href="https://fourweekmba.com/ai-coreweave-tops-its-q3-guide-backlog-jumps-27-to-132-5b/">FourWeekMBA, CoreWeave</a>). The AI shares, the contracted share of each seller{RSQ}s build and the contract value per GW are ours {lb('E')}; each moves the GW figures by about 15{NDASH}25%. The test covers {pc(F['contracted_share_of_money_gw_p50']['2028'])} of the 2028 money GW. Source: <code>supply/money/out/backlog_check.json</code>.</p>
 <p><b>The cloud backlog supports our 2027{NDASH}2028 money for the five cloud sellers; it shows no shortfall.</b> Microsoft, Alphabet, Amazon, Oracle and CoreWeave held ${hu(F['backlog_b'])}B of contracted backlog at their latest quarter, about {pc(F['ai_share_p50'])} of it AI {lb('E')}. Our contract values come from our own cluster costs and a markup set on the Oracle{NDASH}OpenAI contract ($300B for about 4.5 GW over about five years {lb('Fs')}): ${hu(nv)}B per GW for 5 years of Nvidia capacity and ${hu(cu)}B for custom chips {lb('E')}.</p>
 {t}
@@ -1365,6 +1369,48 @@ def backlog_block():
 <li><b>Microsoft is the weak seller.</b> Its commercial RPO was flat at ${hu(ms['backlog_b'])}B in the latest quarter, and all of its June-quarter growth came from customers outside frontier model companies {lb('Fs')}. It books about {hu(ms['gw_booked_per_yr_latest_q_pace_p10_p50_p90'][1], 1)} GW a year against a {hu(ms['contracted_build_gw_p50']['2028'], 1)} GW contracted 2028 build {lb('E')}.</li>
 <li><b>Reading rule {lb('I')}.</b> Net adds of about ${hu(nd[1])}B a quarter across the five (${hu(nd[0])}{NDASH}{hu(nd[2])}B) keep bookings level with the 2028 build. The latest quarter added ${hu(F['change_latest_q_b'])}B (Oracle {MINUS}$26B net, with $42B of new contracts). Two more quarters below ${hu(nd[0])}B support money short of the 2028 build (our base: money caps chips). Two quarters near ${hu(F['change_per_q_avg_12m_b'])}B support the money-ample side. 2028 changes to power only at a money-ample weight of {pc(ml['by_year']['2028']['money_ample_weight_for_one_half'])} ({pc(ml['weights']['money_ample'])} now).</li>
 <li><b>Limits {lb('E')}.</b> Counted as negative bookings, Oracle{RSQ}s contract removals cut the latest pace to {hu(F['gw_booked_per_yr_latest_q_pace_oracle_net_of_removals_p10_p50_p90'][1], 1)} GW a year. Microsoft{RSQ}s GW leave out about {hu(ms['resold_neocloud_gw_p50'], 1)} GW it rents from neoclouds, which those neoclouds build. A seller that books more than its build may sell more of the same capacity rather than build more, so the money-ample case is an upper bound.</li>
+</ul>"""
+
+
+# ---------------------------------------------------------------- lab payer check (WP60, 19 December 2026) ----
+def lab_payer_block():
+    """OpenAI's and Anthropic's compute bills on our money view against what their own plans can pay (WP60)."""
+    LB, BL, cz = LP["labs"], LP["both_labs"], LP["cases"]["cases"]
+    ck, base = LP["checks"], LP["cases"]["base"]
+    p50, nm = cz["p50"], cz["new_money"]
+    oa, an = LB["OpenAI"], LB["Anthropic"]
+    rows = []
+    for nme, d in (("OpenAI", oa), ("Anthropic", an)):
+        for y in ("2026", "2027", "2028"):
+            cov = d["coverage_scaled_p10_p50_p90"].get(y)
+            need = d["revenue_needed_b_p10_p50_p90"].get(y)
+            rows.append([nme if y == "2026" else "", y, hu(d["purchases_gw_p10_p50_p90"][y][1], 1), hu(d["live_gw_p10_p50_p90"][y][1], 1),
+                         hu(d["bill_b_p10_p50_p90"][y][1]), hu(d["can_pay_b_p10_p50_p90"][y][1]),
+                         f"{hu(cov[1], 2)} ({hu(cov[0], 2)}{NDASH}{hu(cov[2], 2)})" if cov else "1 (scaled)",
+                         f"{hu(need[1])} ({hu(d['revenue_plan_b_mode'][y])})" if need else NDASH])
+    for y in ("2027", "2028"):
+        cov = BL["coverage_scaled_p10_p50_p90"][y]
+        rows.append([("<b>Both labs</b>", "") if y == "2027" else "", f"<b>{y}</b>", f"<b>{hu(BL['purchases_gw_p10_p50_p90'][y][1], 1)}</b>", NDASH,
+                     f"<b>{hu(BL['bill_b_p10_p50_p90'][y][1])}</b>", f"<b>{hu(BL['can_pay_b_p10_p50_p90'][y][1])}</b>",
+                     f"<b>{hu(cov[1], 2)} ({hu(cov[0], 2)}{NDASH}{hu(cov[2], 2)})</b>", NDASH])
+    t = table(["Lab", "Year", "Chips bought for it, GW", "Live, GW (average)", "Compute bill, $B", "Plans can pay, $B",
+               "Coverage, scaled to 2026", "Revenue needed, $B (plan)"],
+              rows, num=(2, 3, 4, 5, 6, 7), colw=["11%", "7%", "12%", "11%", "12%", "12%", "19%", "16%"])
+    ls = ck["lab_share_of_money_gw_p50"]
+    m = BL["money_gw_p50_all_buyers"]
+    lk = BL["money_cut_gw_p10_p50_p90"]
+    return f"""
+<h3 id="labpayer">Who pays in the end: the labs{RSQ} compute bills against their plans (WP60, {AS_OF})</h3>
+<p class="note pre">Conviction: low-medium. The labs{RSQ} plans are reported second hand and change often {lb('Fs')} (<a href="https://thenextweb.com/news/openai-cash-burn-45-billion-2026-the-information">The Next Web, OpenAI{RSQ}s 2026 burn and 2027 plan</a>; <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-projections-point-to-a-massive-usd278-billion-cash-burn-through-2030-that-exceeds-the-national-budgets-of-indonesia-and-norway-usd856-billion-compute-tab-outpaces-tenfold-revenue-surge">Tom{RSQ}s Hardware, the FT{RSQ}s 2026{NDASH}2030 figures</a>; <a href="https://techcrunch.com/2026/11/03/anthropic-is-still-grappling-with-the-economics-of-compute/">TechCrunch, Anthropic{RSQ}s Q3 compute</a>; <a href="https://fourweekmba.com/ai-anthropics-895b-compute-commitments-69-8b-due-in-a-year/">FourWeekMBA, Anthropic{RSQ}s commitments</a>; <a href="https://stocktwits.com/news-articles/markets/equity/anthropic-reportedly-projects-up-to-200-b-in-2028-revenue-as-ipo-draws-near/cZo6sAZRJKn">Stocktwits (Reuters), Anthropic{RSQ}s 2028 projection</a>). The shares of each buyer{RSQ}s chips that serve each lab (WS18), the rents, the timing and the 2026 scaling are ours {lb('E')}. Source: <code>supply/money/out/lab_payer_check.json</code>.</p>
+<p><b>The two labs{RSQ} own plans pay for most of our 2027 lab build but for only about three quarters of our 2028 lab build.</b> {pc(ls['2027'])[:-1]}{NDASH}{pc(ls['2028'])} of the chips our money buys in 2027{NDASH}2028 serve OpenAI or Anthropic {lb('E')}. On our money view their compute bills grow {hu(oa['bill_growth_2026_2028_p50'], 1)}{TIMES} (OpenAI) and {hu(an['bill_growth_2026_2028_p50'], 1)}{TIMES} (Anthropic) from 2026 to 2028; their plans grow spend (revenue plus cash burn) {hu(oa['spend_growth_2026_2028_p50'], 1)}{TIMES} and {hu(an['spend_growth_2026_2028_p50'], 1)}{TIMES} {lb('E')}. Coverage is what the plans can pay over the bill, scaled per draw so that each lab{RSQ}s 2026 bill is paid.</p>
+{t}
+<ul>
+<li><b>OpenAI is short in both years {lb('E')}.</b> Our view needs about ${hu(oa['revenue_needed_b_p10_p50_p90']['2027'][1])}B of 2027 revenue at its planned ${hu(oa['burn_plan_b_mode']['2027'])}B burn (plan about ${hu(oa['revenue_plan_b_mode']['2027'])}B {lb('Fs')}), or a burn of about ${hu(oa['burn_needed_b_p10_p50_p90']['2027'][1])}B. Its 2026 burn already ran 80% above plan {lb('Fs')}.</li>
+<li><b>Anthropic pays for 2027 but not for 2028 {lb('E')}.</b> Its plan takes burn to about zero in 2028 while its own TPU purchases rise by more than half. It needs about ${hu(an['revenue_needed_b_p10_p50_p90']['2028'][1])}B of 2028 revenue (its projection: $190{NDASH}200B {lb('Fs')}) or a burn of about ${hu(an['burn_needed_b_p10_p50_p90']['2028'][1])}B.</li>
+<li><b>Read-through to the call {lb('E')}.</b> If the hosts cut purchases for the capacity the labs cannot pay for, our money falls {hu(lk['2027'][1], 1)} GW in 2027 ({pc(lk['2027'][1] / m['2027'])}) and {hu(lk['2028'][1], 1)} GW in 2028 ({pc(lk['2028'][1] / m['2028'])}; {hu(lk['2028'][0], 1)}{NDASH}{hu(lk['2028'][2], 1)} GW). The base chance that chips bind rises {hu(p50['2027_delta']['p_chips_bind_pts'], 1)} points in 2027 ({pc(base['2027']['p_chips_bind'])} to {pc(p50['2027']['p_chips_bind'])}) and {hu(p50['2028_delta']['p_chips_bind_pts'], 1)} points in 2028 ({pc(base['2028']['p_chips_bind'])} to {pc(p50['2028']['p_chips_bind'])}). With new money (burn at the top of its range) the 2028 cut is still {hu(nm['cut_gw']['2028'], 1)} GW. This supports money capping chips, our base; it flips no year.</li>
+<li><b>Checks {lb('E')}.</b> Anthropic{RSQ}s amended S-1 lists $69.8B of commitments due in the 12 months to September 2027 {lb('Fs')}: {pc(ck['anthropic_commitments_12m_over_our_bill_p50'])} of our bill for that period; short-term compute ($5.0B of its $10B Q3 compute bill {lb('Fs')}) fits the rest. OpenAI{RSQ}s 2026{NDASH}2028 bill on our view (${hu(ck['openai_bill_2026_2028_b_p10_p50_p90'][1])}B) is {pc(ck['openai_bill_2026_2028_share_of_ft_five_years_p50'])} of the FT{RSQ}s $856B of compute and infrastructure for 2026{NDASH}2030 {lb('Fs')}.</li>
+<li><b>Reading rule {lb('I')}.</b> Watch OpenAI{RSQ}s IPO (targeted for the first half of 2027) and Anthropic{RSQ}s first annual report (by about the end of March 2027). OpenAI revenue toward ${hu(oa['revenue_needed_b_p10_p50_p90']['2027'][1])}B in 2027, or Anthropic 2028 guidance near ${hu(an['revenue_needed_b_p10_p50_p90']['2028'][1])}B, pays for our lab build and supports the money-ample side; burns held near plan support the cut. Each 10 points off the money-ample weight adds {hu(LP['wp57_link_2028']['pts_per_10pts_off_ample_weight'], 1)} points to the reconciled 2028 chance that chips are the limit (WP57); we keep 45%.</li>
+<li><b>Limits {lb('E')}.</b> The 2026 scaling assumes that 2026{RSQ}s ratio of spend to our bill holds; without it the 2028 cut is {hu(cz['raw_p50']['cut_gw']['2028'], 1)} GW. Capacity live before 2026 stays in the 2028 bill (${hu(ck['pre_2026_capacity_bill_2028_b_p50'])}B). A host may carry unpaid capacity idle or re-let it instead of cutting purchases.</li>
 </ul>"""
 
 
@@ -1408,7 +1454,7 @@ def market_block():
               colw=["19%", "31%", "31%", "19%"])
     df = dr["apld_new_issue_ytm_pct"]["apld_df1"]
     return f"""
-<h3 id="market">What the credit market prices, against our map ({AS_OF})</h3>
+<h3 id="market">What the credit market prices, against our map (18 December 2026)</h3>
 <p class="note pre">Conviction: medium on the pattern, low on the size of any mispricing (we have not seen the draw terms or the long-stop dates). Prices are as reported {lb('Fs')}; yields, default chances and shares are ours {lb('E')}. Source: <code>supply/credit/out/market_check.json</code>.</p>
 <p><b>The market prices who pays and news of trouble, not missing power evidence.</b> In the two pairs with prices at issue, the leg with weak power evidence cost only {hu(g_lo, 1)}{NDASH}{hu(g_hi, 2)} points more, while our map puts {hu(l_lo)}{NDASH}{hu(l_hi)} points more of its 2027{NDASH}2028 dollars late. Project Jupiter fell only after its permit and pipeline delays reached the press.</p>
 {t}
@@ -1528,6 +1574,7 @@ def sec_means():
 {market_block()}
 {gpu_rent_block()}
 {backlog_block()}
+{lab_payer_block()}
 <h3>Rent by how long it lasts</h3>
 <p class="note pre">Rent = revenue × (operating margin now − normal margin), $B a year at P50 {lb('E')}. “Now” is the latest reported quarter × 4 (mostly Q3 2026). The normal margins are estimates from each company’s history; they are not checked against filings.</p>
 {dur}
@@ -2004,7 +2051,7 @@ def memory_street_block():
     op22 = SG["operating_profit_2028_standard_dram_vs_base"][1]
     meet = int(_q(Decimal(str(sv["module_spot_that_meets_2027_contract_usd"][1])) / 100, 0)) * 100
     return f"""
-<h3 id="memory-street">What the market prices for memory makers ({AS_OF})</h3>
+<h3 id="memory-street">What the market prices for memory makers (18 December 2026)</h3>
 <p class="note pre">Conviction: low. Earnings estimates, prices and targets are as reported {lb('Fs')}; the EPS paths and the implied numbers are ours {lb('E')}. Source: <code>supply/dram/out/street_check.json</code>.</p>
 <p><b>Through fiscal 2028 the Street and our memory path agree. For fiscal 2029{NDASH}2030 our counted memory balance (WS25) is above the Street, and Micron’s share price pays for that path with almost no rent after fiscal 2030.</b> We built Micron’s earnings by fiscal year from our memory path (price, bits and cost per bit for standard DRAM, HBM and NAND) and set them against the Street and the share price. The path runs through fiscal 2030 on the WS25 balance.</p>
 {keep(t)}
@@ -2149,7 +2196,7 @@ def sec_credit():
 <section>
 {h2('6', 'credit', 'Credit: who carries the cost')}
 <p><b>Who carries the cost depends on the pace of power and on money {lb('I')}.</b> When power arrives and money caps chips, the cost moves from chips (2026{NDASH}2027) to power (2028{NDASH}2030), and from balance sheets that can carry it to tenants on long leases that cannot. When power is slow, it stays on chips and on the neoclouds and labs that hold them. With ample money and power that arrives, it splits (2030: ${hue(aa0[2])}B on chips, ${hue(aa0[3])}B on power). Conviction: high on who carries the cost in each world, low on which world comes, medium on the size.</p>
-<p class="upd"><b>Re-run on the reconciled weights ({AS_OF}).</b> The credit model now runs in each of the four worlds of the test against outside reports, on the same draws (table below). The cost changes sides with the pace of power. The rest of this section uses the inside view of the model (70% base case, 30% government pace), in which power waits for chips from 2028.</p>
+<p class="upd"><b>Re-run on the reconciled weights (18 December 2026).</b> The credit model now runs in each of the four worlds of the test against outside reports, on the same draws (table below). The cost changes sides with the pace of power. The rest of this section uses the inside view of the model (70% base case, 30% government pace), in which power waits for chips from 2028.</p>
 {cwt}
 <ul>
 <li>{lb('I')} <b>Who pays.</b> When power is slow, more than 99% of the 2028 cost sits on chips, with the holders of chips. With ample money and slow power, neoclouds carry {hu(neo_x, 1)}{TIMES} and the labs {hu(lab_x, 1)}{TIMES} the cost that they carry when money caps chips and power arrives. In that last world the cost moves to power assets by 2030 (${hue(ca0[3])}B of ${hue(ca0[0])}B).</li>
