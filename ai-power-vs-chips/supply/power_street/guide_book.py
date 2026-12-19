@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 WP99 (2026-12-19): what the January capex guides do to the book.
+WP100 (2026-12-19): Micron's memory case now moves inside each world with the guide's chips (step 4).
 
 Question: the 2027 capex guides of Alphabet, Amazon, Meta and Microsoft (about 28 January to 4 February 2027) are the
 first hard money signal. WP98 (recon/capex_guide_reading.py) measured what their sum does to the call. What does it do
@@ -20,22 +21,31 @@ Method (reading A of WP98, the central reading: the guide moves chips, not the p
      return code (run without its output step) solves the return and the level. Variant: no change after 2028.
   3. Our map. The book's groups read our P50 path, the 'ours' chip world; at each guide sum it moves by that world's
      ratios.
-  4. Micron's world returns are the rent model's memory cases (one case per world), so only the weights move them. The
-     power-side names (Vertiv, the turbine makers, the plant owners) do not move in reading A: their returns differ only
-     by power world, or not at all (checked).
+  4. Micron (WP100). Each world carries one case of the memory check (supply/dram/street_check.py: base, makers or bear).
+     Inside each world the case now moves with its money group's chip ratio, at the memory model's own response to the
+     chip count (supply/dram/build_dram.py, chip_response_by_case: the arc elasticity of each series from the gap model's
+     P10 to its P90 chips, by case): in 2029-2030 the standard DRAM price and bits sold and the HBM bits sold and price;
+     2027-2028 stay on contracts and the makers' plans (TrendForce's price paths, the planned HBM bits), except the bear
+     case's HBM bits, which follow the chip count one for one (as that case defines them). The makers' case does not
+     respond (its demand and its HBM take are set by the makers' view). Our map moves the base case by the 'ours' ratios.
+     The memory check's own value and return code (run without its output step) solves each return and level. Variants:
+     weights only (WP99) and the 2029 response from 2027 (an upper bound). The power-side names (Vertiv, the turbine
+     makers, the plant owners) do not move in reading A: their returns differ only by power world, or not at all (checked).
   5. Crossings: the guide sum at which a return crosses the 10% hurdle, by linear interpolation on WP98's $25B grid.
   6. Predictive: our weights' distribution of the guide sum, rebuilt for each chip world from WP98's implied-capex
      triples (a split normal in log space with the guide error added), checked against the nine points WP98 stores. The
      chance of each crossing. The mean of w_ample over that distribution must equal the prior weight (a check of the
      rebuild and of the grid).
 Limits: reading B (a weak guide also slows the power build) is not mapped here; the excess margin per unit stays as it
-is in each world; the 2029-2030 revenue holds the 2028 ratio (the variant drops it).
+is in each world; the 2029-2030 revenue holds the 2028 ratio (the variant drops it). Micron: the cost per bit stays on
+the memory check's one path, NAND does not move, and each calendar year's response is one factor on that year's months.
 Labels: returns, weights, levels, crossings and chances E; the stances in the doc are I.
 Reads: recon/out/capex_guide_reading.json, recon/inputs/outside_reports.json, model/results/chip_inputs_v4.json,
 model/results/gap_results_v4.json, supply/rent/out/rent_balance.json, supply/power_street/out/{book,nvda,avgo}_check.json,
-and supply/power_street/{nvda,avgo}_check.py with their inputs.
+and supply/power_street/{nvda,avgo}_check.py with their inputs; WP100: supply/dram/out/{dram_balance,street_check}.json and
+supply/dram/street_check.py with its inputs.
 Writes: supply/power_street/out/guide_book.json and supply/power_street/out/guide_book.md.
-Run from ai-power-vs-chips/:  python3 -I supply/power_street/guide_book.py   (after WP98 and book_check.py)
+Run from ai-power-vs-chips/:  python3 -I supply/power_street/guide_book.py   (after WP98, book_check.py and the memory model)
 """
 import contextlib
 import io
@@ -184,9 +194,9 @@ def state(g):
 
 
 # ---------------------------------------------------------------- 2. the Nvidia and Broadcom checks, run without their output step
-def check_ns(rel):
+def check_ns(rel, marker='with open(os.path.join(ROOT, "supply/power_street/out/'):
     src = open(os.path.join(ROOT, rel), encoding="utf-8").read()
-    cut = src.index('with open(os.path.join(ROOT, "supply/power_street/out/')
+    cut = src.index(marker)
     ns = {"__name__": "wp99_prefix", "__file__": os.path.join(ROOT, rel)}
     with contextlib.redirect_stdout(io.StringIO()):
         exec(compile(src[:cut], rel, "exec"), ns)
@@ -225,6 +235,83 @@ for nid in NS:
     check(f"{nid}: the unscaled money path gives the book's return on our map",
           r4(m["k0"]) == r4(BK["names"][nid]["k0"]) and r4(m["kept"]) == r4(BK["names"][nid]["kept"]))
 
+# ---------------------------------------------------------------- 2b. WP100: the memory check, run without its output step
+MU_NS = check_ns("supply/dram/street_check.py", 'with open(os.path.join(ROOT, "supply/dram/out/street_check.json")')
+MEMJ = J("supply/dram/out/street_check.json")
+CR = J("supply/dram/out/dram_balance.json")["ws25_2029_2030"]["chip_response_by_case"]
+MU_WC = MU_NS["WORLD_CASE"]
+assert set(MU_WC) == set(WORLDS)
+_BYC = MEMJ["fiscal_2029_2030"]["buyer_return_at_price"]["by_case"]
+check("micron: the memory check run here gives its stored case returns",
+      all(r4(MU_NS["IRR"][c][a]) == r4(_BYC[c][a]) for c in _BYC for a in ("normal", "hold")))
+MU_SERIES = {"dram_price": ("price", "dram"), "dram_bits_sold": ("vol", "dram"), "hbm_bits_sold": ("vol", "hbm"),
+             "hbm_price": ("price", "hbm")}
+assert all(set(CR["cases"][c][y]) == set(MU_SERIES) for c in CR["cases"] for y in CR["cases"][c])
+check("the memory model's makers' case does not respond to the chip count (all its elasticities are 0)",
+      all(v["elasticity"] == 0 for yv in CR["cases"]["makers"].values() for v in yv.values()))
+MU_MODES = ("weights_only", "within", "from_2027")
+
+
+def mu_el(case, y, series, mode):
+    """The memory model's response to the chip count (arc elasticity). 2029-2030: chip_response_by_case. 2027-2028: none
+    (contracts and plans), except the bear case's HBM bits, which follow the chip count. mode 'from_2027': the 2029
+    response from 2027 (an upper bound)."""
+    if y >= 2029:
+        return CR["cases"][case][str(y)][series]["elasticity"]
+    if mode == "from_2027":
+        return CR["cases"][case]["2029"][series]["elasticity"]
+    return 1.0 if (case == "bear" and series == "hbm_bits_sold") else 0.0
+
+
+def year_of(t):
+    return 2026 + (t + 6) // 12          # t = 0 is July 2026 (supply/dram/street_check.py)
+
+
+assert year_of(MU_NS["t_of"](2026, 12)) == 2026 and year_of(MU_NS["t_of"](2027, 1)) == 2027 and year_of(MU_NS["N_MONTHS"] - 1) == 2030
+
+
+def mu_solve(case, r27, r28, mode="within"):
+    """Micron in one memory case with the chips moved by r27 (2027) and r28 (2028, held for 2029-2030): the return (k = 0
+    and kept), the level at the hurdle (k = 0) and the EPS. mode: 'within' (WP100), 'from_2027' (the upper bound) or
+    'weights_only' (WP99: the case does not move)."""
+    ns, tag = MU_NS, "_wp100"
+    c = ns["CASES"][case]
+    new = {k: {pr: list(c[k][pr]) for pr in ns["PRODUCTS"]} for k in ("price", "vol")}
+    if mode != "weights_only":
+        for t in range(ns["N_MONTHS"]):
+            y = year_of(t)
+            if y < 2027:
+                continue
+            r = r27 if y == 2027 else r28
+            for series, (kind, prod) in MU_SERIES.items():
+                e = mu_el(case, y, series, mode)
+                if e:
+                    new[kind][prod][t] = c[kind][prod][t] * r ** e
+    ns["CASES"][tag] = new
+    try:
+        _, op, _ = ns["maker_months"]("micron", tag)
+        f_, sh, tot = ns["F_EPS"], ns["SHARES"], ns["total"]
+        ns["RAW"][tag] = {k: tot(op, ts) * f_ / sh for k, ts in ns["FY"].items()}
+        ns["RAW"][tag]["FY2027_rest"] = sum(tot(op, ns["FQ"][k]) for k in ("FQ2_FY27", "FQ3_FY27", "FQ4_FY27")) * f_ / sh
+        ns["NORMAL"][tag] = {k: ns["normal_op"]("micron", tag, ns["FY"][k]) * f_ / sh for k in ("FY2029", "FY2030")}
+        out = {"k0": ns["irr_ours"](tag, "normal"), "kept": ns["irr_ours"](tag, "hold"),
+               "level_k0": ns["value_ours"](tag, *ns["CEN"], "normal"),
+               "eps": {k: ns["RAW"][tag][k] for k in ("FY2028", "FY2029", "FY2030")}}
+    finally:
+        for d_ in (ns["CASES"], ns["RAW"], ns["NORMAL"]):
+            d_.pop(tag, None)
+    return out
+
+
+_M1 = {w: mu_solve(MU_WC[w], 1.0, 1.0) for w in WORLDS}
+_MB = BK["names"]["mu"]
+check("micron: unmoved cases give the book's world returns and levels",
+      all(r4(_M1[w]["k0"]) == r4(_MB["worlds"][w]["k0"]) and r4(_M1[w]["kept"]) == r4(_MB["worlds"][w]["kept"])
+          and abs(_M1[w]["level_k0"] - _MB["lv"]["worlds_k0"][w]) < 1e-3 for w in WORLDS))
+_UP = {c: mu_solve(c, 1.05, 1.05)["level_k0"] - mu_solve(c, 1.0, 1.0)["level_k0"] for c in ("base", "bear", "makers")}
+check("micron: 5% more chips raise the base and bear cases' value and leave the makers' case as it is",
+      _UP["base"] > 0 and _UP["bear"] > 0 and abs(_UP["makers"]) < 1e-9, {c: r4(v) for c, v in _UP.items()})
+
 # ---------------------------------------------------------------- 3. every name at a guide sum
 NAMES = list(BK["names"])
 SCALED = ("nvda", "avgo")
@@ -234,7 +321,7 @@ def group_of(k0, kept):
     return "clears" if k0 >= HURDLE else ("only_if_rent_lasts" if kept >= HURDLE else "does_not_clear")
 
 
-def at(g, after_2028=True):
+def at(g, after_2028=True, mu_mode="within"):
     s = state(g)
     wt = s["weights"]
     names = {}
@@ -244,6 +331,12 @@ def at(g, after_2028=True):
             wr = {w: solve(nid, "w_" + w, s["ratio"]["caps" if w.startswith("caps") else "ample"]["2027"],
                            s["ratio"]["caps" if w.startswith("caps") else "ample"]["2028"], after_2028) for w in WORLDS}
             mp = solve(nid, "money", s["ratio"]["ours"]["2027"], s["ratio"]["ours"]["2028"], after_2028)
+            p50 = {"k0": mp["k0"], "kept": mp["kept"]}
+            lvl = sum(wt[w] * wr[w]["level_k0"] for w in WORLDS)
+        elif nid == "mu" and mu_mode != "weights_only":
+            grp = {w: ("caps" if w.startswith("caps") else "ample") for w in WORLDS}
+            wr = {w: mu_solve(MU_WC[w], s["ratio"][grp[w]]["2027"], s["ratio"][grp[w]]["2028"], mu_mode) for w in WORLDS}
+            mp = mu_solve("base", s["ratio"]["ours"]["2027"], s["ratio"]["ours"]["2028"], mu_mode)
             p50 = {"k0": mp["k0"], "kept": mp["kept"]}
             lvl = sum(wt[w] * wr[w]["level_k0"] for w in WORLDS)
         else:
@@ -377,6 +470,35 @@ for hk in CROSS_BAND:
         for x in CROSS_BAND[hk][n]:
             x["p_above_hurdle_side"] = p_beyond(x["guide_sum_b"], x["direction"])
 
+# ---------------------------------------------------------------- 5b. WP100: Micron in each mode, on the grid
+# weights_only = WP99 (the memory case does not move inside a world); within = WP100; from_2027 = the upper bound
+MU_GRID = {"within": [x["names"]["mu"] for x in GRID]}
+for md in ("weights_only", "from_2027"):
+    MU_GRID[md] = [at(g, mu_mode=md)["names"]["mu"] for g in GS]
+
+
+def cross_list(vals, h):
+    out = []
+    for i in range(len(GS) - 1):
+        a, b = vals[i] - h, vals[i + 1] - h
+        if a == 0 or (a < 0) != (b < 0):
+            t = 0.0 if a == 0 else a / (a - b)
+            g_ = GS[i] + t * (GS[i + 1] - GS[i])
+            d_ = "rises above" if b > a else "falls below"
+            pa = p_beyond(g_, d_)
+            out.append({"guide_sum_b": g_, "direction": d_, "p_above_hurdle_side": pa, "p_below_hurdle_side": 1.0 - pa})
+    return out
+
+
+MU_CROSS = {md: {blk + " " + k: cross_list([x[blk][k] for x in MU_GRID[md]], HURDLE) for blk, k in MEASURES} for md in MU_MODES}
+check("micron: the within-world grid is the main grid's Micron",
+      all(abs(MU_CROSS["within"]["weighted k0"][i]["guide_sum_b"] - x["guide_sum_b"]) < 1e-9
+          for i, x in enumerate(c for c in CROSS["mu"] if c["measure"] == "weighted k0")))
+MU_MOVE = {k: max(abs(a["weighted"][k] - b["weighted"][k]) for a, b in zip(MU_GRID["within"], MU_GRID["weights_only"]))
+           for k in ("k0", "kept")}
+MU_MOVE_MID = {k: max(abs(a["weighted"][k] - b["weighted"][k]) for g, a, b in zip(GS, MU_GRID["within"], MU_GRID["weights_only"])
+                      if 1000.0 <= g <= 1300.0) for k in ("k0", "kept")}
+
 # ---------------------------------------------------------------- 6. named points
 POINTS = [("no_guide", None, "no guide (the book now)"),
           ("g950", 950.0, "a weak guide"),
@@ -394,6 +516,7 @@ for pid, g, lab in POINTS:
     a["label"] = lab
     b = at(g, after_2028=False)
     a["variant_no_change_after_2028"] = {n: {"weighted": b["names"][n]["weighted"], "p50": b["names"][n]["p50"]} for n in SCALED}
+    a["mu_modes"] = {"within": a["names"]["mu"], **{md: at(g, mu_mode=md)["names"]["mu"] for md in ("weights_only", "from_2027")}}
     PTS[pid] = a
 
 # Micron's weighted return at k = 0 sits near the hurdle with no guide: say so
@@ -472,11 +595,51 @@ def rnd(o):
     return o
 
 
+def mu_disp(x):
+    return {"weighted_pct": {k: disp_ret(v) for k, v in x["weighted"].items()},
+            "p50_pct": {k: disp_ret(v) for k, v in x["p50"].items()},
+            "level_weighted_k0": hu(x["level_weighted_k0"], 2), "group_weighted": x["group_weighted"]}
+
+
+DISPLAY["micron_modes"] = {
+    "points": {pid: {md: mu_disp(PTS[pid]["mu_modes"][md]) for md in MU_MODES} for pid, _, _ in POINTS},
+    "crossings": {md: {m_: [{"guide_sum_b": hu(x["guide_sum_b"], 0), "direction": x["direction"],
+                             "p_pct": disp_chances(x)[0], "p_other_side_pct": disp_chances(x)[1]} for x in xs]
+                       for m_, xs in MU_CROSS[md].items()} for md in MU_MODES},
+    "max_within_move_pts": {k: hu(Decimal(str(v)) * 100, 1) for k, v in MU_MOVE.items()},
+    "max_within_move_1000_1300_pts": {k: hu(Decimal(str(v)) * 100, 1) for k, v in MU_MOVE_MID.items()}}
+check("micron: with no guide the three modes show the same returns",
+      len({str(DISPLAY["micron_modes"]["points"]["no_guide"][md]["weighted_pct"]) for md in MU_MODES}) == 1)
+check("micron: the within-world points are the main table's Micron",
+      all(DISPLAY["micron_modes"]["points"][pid]["within"]["weighted_pct"] == DISPLAY["points"][pid]["names"]["mu"]["weighted_pct"]
+          for pid, _, _ in POINTS))
+
+MU_OUT = {
+    "_about": "WP100 (2026-12-19): Micron's memory case moves inside each world with the guide's chips, at the memory model's "
+              "own response to the chip count (supply/dram/out/dram_balance.json, ws25_2029_2030.chip_response_by_case). "
+              "Modes: weights_only (WP99), within (WP100, the main tables), from_2027 (the 2029 response from 2027: an upper "
+              "bound). E.",
+    "rule": "Each world's memory case (caps_arrives and ample_slow: base; ample_arrives: makers; caps_slow: bear) with its money "
+            "group's chip ratio r (2027; 2028 held for 2029-2030): each series times r to the case's elasticity. 2029-2030: "
+            "standard DRAM average price and bits sold, HBM bits sold and price. 2027-2028: no move (contracts and plans), "
+            "except the bear case's HBM bits (elasticity 1). Our map: the base case with the 'ours' ratios.",
+    "world_case": MU_WC,
+    "elasticities_used": {md: {c: {str(y): {sr: mu_el(c, y, sr, md) for sr in MU_SERIES} for y in (2027, 2028, 2029, 2030)}
+                               for c in ("base", "bear", "makers")} for md in ("within", "from_2027")},
+    "grid": rnd({md: [{"guide_sum_b": g, "weighted": x["weighted"], "p50": x["p50"], "level_weighted_k0": x["level_weighted_k0"]}
+                      for g, x in zip(GS, MU_GRID[md])] for md in MU_MODES}),
+    "crossings": rnd(MU_CROSS),
+    "max_within_move": rnd(MU_MOVE),
+    "max_within_move_1000_1300": rnd(MU_MOVE_MID),
+}
+
+
 OUT = {
     "_about": "WP99 (2026-12-19): what the January capex guides do to the book. Reading A of WP98 (the guide moves chips, not "
               "the power build) mapped into the book check's four worlds: the weights move on the money axis; inside each "
-              "world the money path of Nvidia and Broadcom moves with WP98's posterior chips. Returns, weights, levels, "
-              "crossings and chances E. See supply/power_street/guide_book.py.",
+              "world the money path of Nvidia and Broadcom moves with WP98's posterior chips, and (WP100) Micron's memory "
+              "case moves at the memory model's response to the chip count. Returns, weights, levels, crossings and "
+              "chances E. See supply/power_street/guide_book.py.",
     "as_of": "2026-12-19",
     "hurdle": HURDLE,
     "basis": {"reading": "A (central) of recon/capex_guide_reading.py", "p_power_arrives": r4(P_ARR), "w_ample_prior": W_AMPLE0,
@@ -484,12 +647,16 @@ OUT = {
                          "model/results/gap_results_v4.json", "supply/rent/out/rent_balance.json",
                          "supply/power_street/out/book_check.json", "supply/power_street/out/nvda_check.json",
                          "supply/power_street/out/avgo_check.json", "supply/power_street/nvda_check.py",
-                         "supply/power_street/avgo_check.py"],
+                         "supply/power_street/avgo_check.py", "supply/dram/out/dram_balance.json",
+                         "supply/dram/out/street_check.json", "supply/dram/street_check.py"],
               "inside_worlds": "Nvidia and Broadcom: each world's revenue path times the ratio of its money group's posterior "
-                               "chip mean to the prior (2027; 2028 held for 2029-2030), excess margin kept. Micron: weights only "
-                               "(one memory case per world). Power-side names: no move in reading A.",
+                               "chip mean to the prior (2027; 2028 held for 2029-2030), excess margin kept. Micron (WP100): "
+                               "each world's memory case moves with the same ratio at the memory model's response to the chip "
+                               "count (2029-2030; in 2027-2028 only the bear case's HBM bits); see micron_inside_worlds. "
+                               "Power-side names: no move in reading A.",
               "limits": "Reading B (a weak guide also slows power) is not mapped. The margin per unit stays as in each world. "
-                        "The variant holds the revenue after 2028 at the world's path."},
+                        "The variant holds the revenue after 2028 at the world's path. Micron: one cost path per bit; NAND "
+                        "does not move; one factor per calendar year."},
     "movers": MOVERS,
     "still": STILL,
     "group_means_prior_gw": {str(y): {m: r4(v) for m, v in GM0[y].items()} for y in GM0},
@@ -508,6 +675,7 @@ OUT = {
                        "book_weighted": {n: BK["names"][n]["weighted"] for n in EXP_BOTH},
                        "x1_3_world_implied_p50_b": TRI["money_x1_3"][1],
                        "micron_weighted_k0_minus_hurdle_no_guide": MU_GAP}),
+    "micron_inside_worlds": MU_OUT,
     "display": DISPLAY,
     "checks": CHECKS,
     "checks_failed": [k for k, v in CHECKS.items() if not v["ok"]],
@@ -525,7 +693,7 @@ def f1(x):
     """One decimal, or more where the rounding-edge rule gave more."""
     return f"{x:.1f}" if abs(x * 10 - round(x * 10)) < 1e-9 else f"{x}"
 
-L = ["# What the January capex guides do to the book (WP99, 2026-12-19)", "",
+L = ["# What the January capex guides do to the book (WP99 and WP100, 2026-12-19)", "",
      "Reading A of WP98: the guide sum moves the weight on the money-ample worlds and the money path inside each world. "
      "Returns a year at today's price against the 10% hurdle [E]. Weighted = over the four worlds at the weights after the "
      "guide; our map = our P50 path after the guide. Power-side names do not move: " + ", ".join(NM[n] for n in STILL) + ".", "",
@@ -564,6 +732,24 @@ for hk, by in DISPLAY["crossings_band"].items():
         for x in by[n]:
             parts.append(f"{NM[n]} {x['measure']} ${x['guide_sum_b']:,.0f}B ({x['p_pct']:g}%)")
     L.append(f"- {float(hk) * 100:.0f}%: " + ("; ".join(parts) if parts else "no crossing in the grid") + ".")
+MM = DISPLAY["micron_modes"]
+L += ["", "Micron inside each world (WP100): each world's memory case moves with its money group's chips at the memory model's "
+      "own response to the chip count (2029-2030 standard DRAM price and bits, HBM bits and price; 2027-2028 only the bear "
+      "case's HBM bits). Weighted k=0 / kept and the buy level [E]:", "",
+      "| Guide sum | Weights only (WP99) | Inside worlds (WP100) | The 2029 response from 2027 (upper bound) |",
+      "| --- | --- | --- | --- |"]
+for pid, _, lab in POINTS:
+    d = MM["points"][pid]
+    gtxt = lab if DISPLAY["points"][pid]["guide_sum_b"] is None else f"${DISPLAY['points'][pid]['guide_sum_b']:,.0f}B"
+    L.append(f"| {gtxt} | " + " | ".join(f"{f1(d[md]['weighted_pct']['k0'])}% / {f1(d[md]['weighted_pct']['kept'])}% "
+                                         f"({d[md]['level_weighted_k0']:,.2f})" for md in MU_MODES) + " |")
+for md, lab in (("weights_only", "weights only (WP99)"), ("within", "inside worlds (WP100)"), ("from_2027", "from 2027 (upper bound)")):
+    xs = MM["crossings"][md]["weighted k0"]
+    L.append(f"- Weighted k=0 crosses 10%, {lab}: " + ("; ".join(f"{x['direction']} at ${x['guide_sum_b']:,.0f}B (chance {x['p_pct']:g}%)"
+                                                                  for x in xs) or "no crossing") + ".")
+L.append(f"- Largest move inside the worlds on the grid: {MM['max_within_move_pts']['k0']:.1f} points at k=0, "
+         f"{MM['max_within_move_pts']['kept']:.1f} points kept; from $1,000B to $1,300B: "
+         f"{MM['max_within_move_1000_1300_pts']['k0']:.1f} and {MM['max_within_move_1000_1300_pts']['kept']:.1f} points.")
 L += ["", "Variant (the guide moves 2027-2028 revenue only; 2029-2030 stay on each world's path), weighted k=0 / kept:", ""]
 for pid, _, lab in POINTS:
     v = DISPLAY["variant_no_change_after_2028_pct"][pid]
@@ -584,4 +770,6 @@ for pid, _, lab in POINTS:
 for n in MOVERS:
     print(n, DISPLAY["crossings"][n])
 print("expected both channels", DISPLAY["expected_both_channels_pct"])
+print("micron modes crossings", {md: DISPLAY["micron_modes"]["crossings"][md]["weighted k0"] for md in MU_MODES},
+      "| max move", DISPLAY["micron_modes"]["max_within_move_pts"])
 print("checks failed", len(OUT["checks_failed"]), OUT["checks_failed"])

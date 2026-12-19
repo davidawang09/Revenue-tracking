@@ -141,7 +141,7 @@ assert all(_CGB[k]["2027"]["turn"] is None for k in _CGB) and _CGB8 and max(_CGB
 assert _CGT["2027"] < 1055 < 1100 < _CGT["2028"], "WP98 text assumes the $1,055B signpost and the consensus sit between the turns"
 assert CGR["rows"][0]["guide_sum_b"] == 800 and CGR["rows"][-1]["guide_sum_b"] == 1500
 GB = J("supply/power_street/out/guide_book.json")  # what the January capex guides do to the book (supply/power_street/guide_book.py; WP99)
-assert not GB["checks_failed"] and GB["movers"] == ["nvda", "mu", "avgo"], "WP99 text assumes three moving names and no failed check"
+assert not GB["checks_failed"] and GB["movers"] == ["nvda", "mu", "avgo"] and "micron_inside_worlds" in GB, "WP99/WP100 text assumes three moving names, the WP100 Micron block and no failed check"
 
 YEARS = [2026, 2027, 2028, 2029, 2030]
 BASE = {r["year"]: r for r in G["base"]}
@@ -2108,7 +2108,8 @@ def band_block():
 def guide_book_block():
     """What the January capex guides do to the book (WP99): the world-weighted returns and buy levels of the three names that
     move, by guide sum, on the central reading of WP98 (from the display block of guide_book.json, each number rounded once
-    from the raw values; the 'about' sums are rounded to $10B from the raw crossings)."""
+    from the raw values; the 'about' sums are rounded to $10B from the raw crossings). WP100: Micron's memory case moves
+    inside each world at the memory model's response to the chip count (display.micron_modes)."""
     D, N, h = GB["display"], BOOK["names"], BOOK["hurdle"]
     P, X = D["points"], {n: {x["measure"]: x for x in GB["crossings"][n]} for n in GB["movers"]}
     XD = {n: {x["measure"]: x for x in D["crossings"][n]} for n in GB["movers"]}
@@ -2158,15 +2159,26 @@ def guide_book_block():
     pd = lambda n, m: XD[n][m]["p_pct"]
     po = lambda n, m: XD[n][m]["p_other_side_pct"]
     mu_map = P["no_guide"]["names"]["mu"]["p50_pct"]
-    assert all(P[pid]["names"]["mu"]["p50_pct"] == mu_map for pid, _ in ROWS), "WP99 text assumes Micron does not move on our map"
+    mu_lo, mu_hi = P["g1000"]["names"]["mu"]["p50_pct"], P["g1300"]["names"]["mu"]["p50_pct"]
+    mk = [P[pid]["names"]["mu"]["p50_pct"]["k0"] for pid in rng]
+    assert all(b >= a for a, b in zip(mk, mk[1:])), "WP100 text assumes Micron on our map rises with the guide sum"
+    MM = D["micron_modes"]
+    MX = {md: GB["micron_inside_worlds"]["crossings"][md]["weighted k0"] for md in ("weights_only", "within", "from_2027")}
+    assert all(len(v) == 1 and v[0]["direction"] == "rises above" for v in MX.values())
+    assert abs(MX["within"][0]["guide_sum_b"] - mu_x["guide_sum_b"]) < 1e-6, "the main crossing is the within-world one"
+    mxd = {md: MM["crossings"][md]["weighted k0"][0] for md in MX}
+    EL29 = GB["micron_inside_worlds"]["elasticities_used"]["within"]["base"]["2029"]
+    up10 = lambda e: f"{(1.1 ** e - 1) * 100:.1f}%"
+    assert EL29["dram_price"] > 0 and EL29["hbm_bits_sold"] > 0, "WP100 text assumes more chips lift the DRAM price and HBM bits"
     return f"""
 <h3 id="guides-book">What the January capex guides do to the book (as of {AS_OF})</h3>
 <p>{lb('E')} <b>The guide sum moves three of the ten names, and Micron most. With no guide, Micron{RSQ}s world-weighted return with no rent after our path is {rp(P['no_guide']['names']['mu']['weighted_pct']['k0'])}, on the hurdle. A sum of about ${r10(mu_x['guide_sum_b'])}B or more lifts it over {pc(h)} (a {pd('mu', 'weighted k0'):g}% chance on our weights); at about the consensus ($1,100B) it falls to {rp(P['consensus']['names']['mu']['weighted_pct']['k0'])}. Nvidia stays at {rr(min(wk('nvda', 'k0')), max(wk('nvda', 'k0')))} for sums from $1,000B to $1,300B and clears {pc(h)} only at about ${r10(nv_x['guide_sum_b'])}B or more ({pd('nvda', 'weighted k0'):g}%). Broadcom stays at {rr(min(wk('avgo', 'k0')), max(wk('avgo', 'k0')))}.</b> We read each sum of the four 2027 capex guides with the central reading of section 9: the guide moves the chips, not the power build. So it moves the weight on the money-ample worlds ({P['no_guide']['w_ample_pct']:.0f}% before the guide) and the chips inside each world, and the seven power-side names do not move. Each return is world-weighted, a year, at today{RSQ}s price, from the name{RSQ}s own market check.</p>
 {t}
-<p class="note aft">Each cell: the return a year with no rent after our path / with the rent kept; below it, the buy level (the world-weighted value per share at {pc(h)} with no rent after our path). Inside each world, Nvidia{RSQ}s and Broadcom{RSQ}s revenue moves with the world{RSQ}s chips after the guide (2028 held through 2030), with the margin per unit kept. Micron moves by the weights only (one memory case per world); on our map it stays at {rp(mu_map['k0'])} / {rp(mu_map['kept'])}. Source: <code>supply/power_street/out/guide_book.json</code>.</p>
+<p class="note aft">Each cell: the return a year with no rent after our path / with the rent kept; below it, the buy level (the world-weighted value per share at {pc(h)} with no rent after our path). Inside each world, Nvidia{RSQ}s and Broadcom{RSQ}s revenue moves with the world{RSQ}s chips after the guide (2028 held through 2030), with the margin per unit kept. Micron{RSQ}s memory case moves too, at the memory model{RSQ}s own response to the chip count (2029{NDASH}2030 prices and bits; in 2027{NDASH}2028 only the bear case{RSQ}s HBM bits); on our map it runs from {rp(mu_lo['k0'])} / {rp(mu_lo['kept'])} at $1,000B to {rp(mu_hi['k0'])} / {rp(mu_hi['kept'])} at $1,300B ({rp(mu_map['k0'])} / {rp(mu_map['kept'])} now). Source: <code>supply/power_street/out/guide_book.json</code>.</p>
 <ul>
 <li><b>The guide spreads the returns; it does not move their mean</b> {lb('E')}. Over the spread of guide sums that our weights expect, the mean weighted returns are the book{RSQ}s: Nvidia {rp(E_['nvda']['k0'])}, Broadcom {rp(E_['avgo']['k0'])} and Micron {rp(E_['mu']['k0'])} with no rent after our path.</li>
 <li><b>Micron is the name the guide decides</b> {lb('I')}. Its weighted buy level moves from ${P['g1000']['names']['mu']['level_weighted_k0']:,.2f} at $1,000B to ${P['consensus']['names']['mu']['level_weighted_k0']:,.2f} at $1,100B and ${P['turn_2028']['names']['mu']['level_weighted_k0']:,.2f} at ${gsum('turn_2028')}B, against a price of ${N['mu']['price']:,.2f}. The most likely sums, near the consensus, put its weighted case under the hurdle: a {po('mu', 'weighted k0'):g}% chance of a sum under about ${r10(mu_x['guide_sum_b'])}B.</li>
+<li><b>Micron{RSQ}s memory response inside each world is small next to the weights</b> {lb('E')}. With the weights alone, the crossing is at about ${r10(MX['weights_only'][0]['guide_sum_b'])}B ({mxd['weights_only']['p_pct']:g}%); with each world{RSQ}s memory case moving at the memory model{RSQ}s response to the chip count, it is about ${r10(MX['within'][0]['guide_sum_b'])}B ({mxd['within']['p_pct']:g}%), and about ${r10(MX['from_2027'][0]['guide_sum_b'])}B ({mxd['from_2027']['p_pct']:g}%) with that response from 2027 (an upper bound). The response is small: in the base case, 10% more chips in 2029 lift the standard DRAM price about {up10(EL29['dram_price'])} and HBM bits about {up10(EL29['hbm_bits_sold'])}. From $1,000B to $1,300B it moves Micron{RSQ}s weighted return by {MM['max_within_move_1000_1300_pts']['k0']:.1f} points or less with no rent after our path ({MM['max_within_move_pts']['k0']:.1f} points at the low end of the grid, $800B); the makers{RSQ} case, which the money-ample world where power arrives carries, does not respond in the memory model.</li>
 <li><b>Nvidia needs a lower price, not a stronger guide</b> {lb('I')}. Its weighted buy level stays under the price for every sum up to $1,300B (${P['g1300']['names']['nvda']['level_weighted_k0']:,.2f} there). A $1,300B guide makes the money-ample worlds almost certain ({P['g1300']['w_ample_pct']:.0f}%), but it is below the about ${r10(x13)}B that the 30%-more-money world needs, so the chips inside those worlds fall a little. With the rent kept, its return drops under {pc(h)} only on a sum under about ${r10(nv_k['guide_sum_b'])}B ({po('nvda', 'weighted kept'):g}%).</li>
 <li><b>Broadcom: the guide decides only whether the rent-kept case clears</b> {lb('I')}. Its weighted return with the rent kept passes {pc(h)} at a sum of about ${r10(av_k['guide_sum_b'])}B or more ({pd('avgo', 'weighted kept'):g}%). With no rent after our path it stays at {rr(min(wk('avgo', 'k0')), max(wk('avgo', 'k0')))}, and its buy level stays {-max(mv('avgo')):.1f}{NDASH}{-min(mv('avgo')):.1f}% under the price.</li>
 <li><b>What to do</b> {lb('I')}. The stances do not change before the guides (late January to early February 2027): no position in Micron or Nvidia, and no new long in Broadcom. On a sum of about ${r10(mu_x['guide_sum_b'])}B or more, re-test a Micron long on the money-ample worlds; on our map it still needs the memory rent to last. On a sum near the consensus or below, Micron{RSQ}s weighted case is under the hurdle at today{RSQ}s price. <b>Conviction:</b> medium on the direction of each move; low on the sums, which rest on the central reading and on each check{RSQ}s inputs.</li>

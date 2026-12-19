@@ -2913,6 +2913,159 @@
     }
    }
   ],
+  "chip_response_by_case": {
+   "_note": "WP100 (2026-12-19). For each case, 2029-2030: the median of each series with the chip count held at the gap model's P10 and P90, and the arc elasticity to the chip count (4 decimals, from the raw medians). dram_price is the yearly average with the long-term-agreement floor (against 3Q26); hbm_price against 2026; bits sold as indexes. Read by supply/power_street/guide_book.py. E.",
+   "chips_global_gw": {
+    "2029": [
+     36.8,
+     65.5
+    ],
+    "2030": [
+     36.9,
+     76.5
+    ]
+   },
+   "cases": {
+    "base": {
+     "2029": {
+      "dram_price": {
+       "at_p10": 0.5277,
+       "at_p90": 0.6525,
+       "elasticity": 0.3682
+      },
+      "dram_bits_sold": {
+       "at_p10": 1.9398,
+       "at_p90": 1.8777,
+       "elasticity": -0.0564
+      },
+      "hbm_bits_sold": {
+       "at_p10": 1.2433,
+       "at_p90": 1.9804,
+       "elasticity": 0.8074
+      },
+      "hbm_price": {
+       "at_p10": 1.4358,
+       "at_p90": 1.6382,
+       "elasticity": 0.2288
+      }
+     },
+     "2030": {
+      "dram_price": {
+       "at_p10": 0.4989,
+       "at_p90": 0.676,
+       "elasticity": 0.4167
+      },
+      "dram_bits_sold": {
+       "at_p10": 2.2605,
+       "at_p90": 2.1519,
+       "elasticity": -0.0676
+      },
+      "hbm_bits_sold": {
+       "at_p10": 1.3989,
+       "at_p90": 2.6046,
+       "elasticity": 0.8526
+      },
+      "hbm_price": {
+       "at_p10": 1.299,
+       "at_p90": 1.6189,
+       "elasticity": 0.3019
+      }
+     }
+    },
+    "makers": {
+     "2029": {
+      "dram_price": {
+       "at_p10": 1.2959,
+       "at_p90": 1.2959,
+       "elasticity": 0.0
+      },
+      "dram_bits_sold": {
+       "at_p10": 1.9337,
+       "at_p90": 1.9337,
+       "elasticity": 0.0
+      },
+      "hbm_bits_sold": {
+       "at_p10": 2.4342,
+       "at_p90": 2.4342,
+       "elasticity": 0.0
+      },
+      "hbm_price": {
+       "at_p10": 2.1455,
+       "at_p90": 2.1455,
+       "elasticity": 0.0
+      }
+     },
+     "2030": {
+      "dram_price": {
+       "at_p10": 1.4277,
+       "at_p90": 1.4277,
+       "elasticity": 0.0
+      },
+      "dram_bits_sold": {
+       "at_p10": 2.3093,
+       "at_p90": 2.3093,
+       "elasticity": 0.0
+      },
+      "hbm_bits_sold": {
+       "at_p10": 3.1584,
+       "at_p90": 3.1584,
+       "elasticity": 0.0
+      },
+      "hbm_price": {
+       "at_p10": 2.3424,
+       "at_p90": 2.3424,
+       "elasticity": 0.0
+      }
+     }
+    },
+    "bear": {
+     "2029": {
+      "dram_price": {
+       "at_p10": 0.2884,
+       "at_p90": 0.375,
+       "elasticity": 0.4556
+      },
+      "dram_bits_sold": {
+       "at_p10": 2.2403,
+       "at_p90": 2.0875,
+       "elasticity": -0.1225
+      },
+      "hbm_bits_sold": {
+       "at_p10": 0.9106,
+       "at_p90": 1.8086,
+       "elasticity": 1.1902
+      },
+      "hbm_price": {
+       "at_p10": 1.2191,
+       "at_p90": 1.4314,
+       "elasticity": 0.2785
+      }
+     },
+     "2030": {
+      "dram_price": {
+       "at_p10": 0.2866,
+       "at_p90": 0.4231,
+       "elasticity": 0.5344
+      },
+      "dram_bits_sold": {
+       "at_p10": 2.6253,
+       "at_p90": 2.3816,
+       "elasticity": -0.1336
+      },
+      "hbm_bits_sold": {
+       "at_p10": 1.3185,
+       "at_p90": 2.6091,
+       "elasticity": 0.9362
+      },
+      "hbm_price": {
+       "at_p10": 1.1261,
+       "at_p90": 1.4595,
+       "elasticity": 0.3557
+      }
+     }
+    }
+   }
+  },
   "cases": {
    "_note": "Two named cases for the rent model's worlds, on the same draws; standard DRAM and HBM only (NAND stays on the rent model's rule in the cases). The makers' case: demand grows as the makers expect, the makers' HBM plan is all taken (the shortage-to-2030 view of SK hynix's chairman, F2), no stock is carried out of 2028, no fab slips, and HBM prices are not cut in the talks; 2028 is balanced at WS24's makers' price. The bear case: buyers take no HBM above what the chip count needs and use all their HBM stock in 2029, the makers keep building (deferral 0.1) and cut little (discipline 0.1), buyers run their stock down by 5% of 2029 demand; prices start from WS24's bear path (TrendForce's bear case).",
    "makers": {

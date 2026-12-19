@@ -562,6 +562,29 @@ for lab, lo_, hi_ in SENS:
                     "hbm_wafers_2029_k": round(med(o["hw"][2029]))}
     sens_out.append(row)
 
+# WP100 (2026-12-19): the chip-count response of each case, for the guide-to-book reading
+# (supply/power_street/guide_book.py). Each case runs again with the chip count held at the gap model's P10 and then its
+# P90 (every other draw as in the case). For each series that the memory check reads for 2029-2030 (standard DRAM:
+# average price with the long-term-agreement floor and bits sold; HBM: bits sold and price), the median at each chip
+# count and the arc elasticity: ln(median at P90 / median at P10) / ln(chips at P90 / chips at P10). Extra passes on the
+# same draws: no result above moves.
+CHIP_SERIES = (("dram_price", "pav"), ("dram_bits_sold", "sold"), ("hbm_bits_sold", "sold_h"), ("hbm_price", "asp_h"))
+CHIP_RESP = {"_note": "WP100 (2026-12-19). For each case, 2029-2030: the median of each series with the chip count held at "
+                      "the gap model's P10 and P90, and the arc elasticity to the chip count (4 decimals, from the raw "
+                      "medians). dram_price is the yearly average with the long-term-agreement floor (against 3Q26); "
+                      "hbm_price against 2026; bits sold as indexes. Read by supply/power_street/guide_book.py. E.",
+             "chips_global_gw": {}, "cases": {}}
+for c_ in ("base", "makers", "bear"):
+    lo_r, hi_r = ws25(c_, {"chips_quantile": 0.1}), ws25(c_, {"chips_quantile": 0.9})
+    CHIP_RESP["cases"][c_] = {}
+    for y in Y25:
+        c_lo, c_hi = med(lo_r["chips"][y]), med(hi_r["chips"][y])
+        CHIP_RESP["chips_global_gw"][str(y)] = [round(c_lo, 4), round(c_hi, 4)]
+        CHIP_RESP["cases"][c_][str(y)] = {
+            nm_: {"at_p10": round(med(lo_r[k_][y]), 4), "at_p90": round(med(hi_r[k_][y]), 4),
+                  "elasticity": round(float(np.log(med(hi_r[k_][y]) / med(lo_r[k_][y])) / np.log(c_hi / c_lo)), 4)}
+            for nm_, k_ in CHIP_SERIES}
+
 ws25_out = {
     "_about": "WS25 (2026-12-18): the memory balance for 2029-2030, fab by fab, after WS24's 2026-2028. Triples are [P10, P50, P90]. Prices are against the 3Q26 contract price (= 1) for standard DRAM and NAND and against the 2026 average for HBM. Bits are against 2026 (standard DRAM and NAND: 2026 supply = 1; HBM: 2026 shipments = 1). 'Wanted' bits are at the year-before price. Inputs: inputs/dram_2030_inputs.json.",
     "basis": {"draws": N, "seed": int(X["seed"]), "stream": "numpy default_rng([seed, 2029]); WS24 draws are reused for 2026-2028 and the chip count"},
@@ -644,6 +667,7 @@ ws25_out = {
             "ws24_sufficiency_2028": q(ratio[2028] - 1, 3)},
     },
     "sensitivity_p50": sens_out,
+    "chip_response_by_case": CHIP_RESP,
     "cases": X["cases"],
     "outside_views": X["outside_views"], "history": X["history"],
 }
