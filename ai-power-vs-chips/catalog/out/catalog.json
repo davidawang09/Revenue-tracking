@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 646756,
+   "bytes": 647191,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -193,7 +193,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 150234,
+   "bytes": 150447,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 22,
     "sites/inputs/onsite_permits.json::rows": 25,
@@ -1885,7 +1885,7 @@
    "record_counts": {
     "supply/grid/out/grid_balance.json::regions": 7
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": {
     "http_code": "206",
     "checked_utc": "2026-12-13T17:20Z",

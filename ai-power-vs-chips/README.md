@@ -4754,6 +4754,64 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Stale check after WP84-WP95: past December signposts read as results (WP96; 2026-12-19)
+
+Result [I]: no current number in the doc, the summary report or the site
+ledger was stale. Some text still spoke of mid-December events as future; it
+now gives their results. No model number moves.
+
+How we checked [E]:
+- We listed each numeric leaf that changed in the model outputs since WP83
+  (commit 11f36f8): `catalog/out/catalog.json`, `recon/out/recon.json`,
+  `sites/out/nerc_check.json`, `sites/out/ontime_backtest.json` and
+  `supply/credit/out/gpu_rent_check.json`; and since WP92 (commit bb53a21)
+  for the three gov outputs that WP93 stored at four decimals
+  (`gov/out/nerc_margins.json`, `gov/out/pjm_newer_lists.json` and
+  `gov/out/miso_spp_newer_lists.json`). Outputs that are new since WP83 have
+  no older value to look for.
+- `docgen/stale_scan.py` wrote each old value the way the doc shows numbers
+  and searched the exports of all five tabs, the summary report and the
+  ledger (as text): 198 old renderings for the first set and 93 for the
+  second. A scratch filter (not in the repo) kept a hit only when nearby
+  words named the same region or link and year.
+- Every hit was a different number that shows the same, a dated paragraph
+  or an existing "(was ...)" note. The counts match the outputs: 75 figures
+  from 60 sources and 22 tests (recon); 59 assets in 336 files (catalog).
+- Hand reads of the time words near past dates found the stale text below.
+
+What was stale [F] (text, not numbers):
+- Main tab: the signposts intro and the old signposts chart still showed
+  2026-12-08 as today and Oracle (2026-12-14) as the next test; the method
+  section gave the first recon counts (54 figures, 20 tests) and a data date
+  of 2026-12-18.
+- Supply tab: the trackers intro and "The first window" still listed
+  14-17 December as ahead.
+- Site ledger: the ERCOT evidence item said that no outcome was found, and
+  the dated-events paragraph still listed 2026-12-17 and 2026-12-18 as
+  ahead.
+
+What changed:
+- Doc: the signposts intro (the reported tests, the next power tests and the
+  later chip and money tests), the old chart (the six reported signposts in
+  grey; PJM's auction, about 2026-12-22, next; as of 2026-12-19) and its
+  caption, the method counts (first and current), the data date
+  (2026-12-19), the trackers intro and three result sentences, and the
+  ninety-ninth change log.
+- Repo: one evidence text in `sites/inputs/onsite_permits.json` (ERCOT's
+  filing of 2026-12-16 for the meeting of 2026-12-17, PUC Project 59142 item
+  108: approvals to energize resume for verified base loads; no commission
+  order found by 2026-12-18) and the dated-events paragraph in
+  `sites/site_ledger.py` (next: the Abilene permit meeting on 2026-12-21,
+  PJM's 2027 load forecast by 2027-01-15 and the new Texas governor on
+  2027-01-19).
+
+Outputs that change: `report/site_ledger_2027.html` (text only) and
+`catalog/out/catalog.json` (file sizes and dates). `sites/out/site_ledger.json`,
+the summary report (HTML and PDF) and every model output stay the same.
+
+How to run: `python3 -I sites/site_ledger.py data/epoch_20261215`, then the
+catalog, rent, the catalog again and the audit.
+
 ### SemiAnalysis's 2026 figure in the 2026 tests: the 2026 call inverted (WP95; 2026-12-19)
 
 Result [I]: the 2026 call holds (power is the limit; conviction high). Its
