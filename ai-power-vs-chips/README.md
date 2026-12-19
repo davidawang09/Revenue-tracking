@@ -4754,6 +4754,69 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Where and when grid power is available, by region, 2027-2030: one table (WP89; 2026-12-19)
+
+Result [I]: grid power for our 2027-2028 path is there outside Texas,
+thinnest in PJM. From 2029 it runs out first in PJM, then in MISO in 2030;
+together they carry 45-46% of our grid adds in those years. In Texas the
+limits are approvals to energize and curtailment at the summer peak; in SERC,
+SPP and the West it is the hookup work (substations, lines, queues), not
+plants. No new data and no new script. No model number moves and the call is
+unchanged.
+
+| Region | Our DC grid adds, P50, 2027 / 2028 (GW) | New plants to Oct 2027 / Oct 2028 (GW, net) | Room on our P50 path, summers 2028 / 2029 / 2030 (GW) | First summer short, P50 / P90 |
+| --- | --: | --: | --: | --- |
+| PJM | 6.7 / 7.5 | 0.1 / 0.0 | 3.9 / -6.1 / -15.4 | 2029 / 2029 |
+| ERCOT (ERCOT's own lists) | 3.8 / 4.8 | 3.7 / 1.7 | 0.0 / 0.1 / -1.9 | 2030 (about even in 2028-2029) / 2028 |
+| MISO | 3.0 / 4.0 | 0.0 / 2.3 | 5.3 / 3.3 / -4.3 | 2030 / 2029 |
+| SERC | 2.8 / 3.5 | 2.5 / 0.0 | 14.4 / 11.6 / 8.9 | none to 2030 / none to 2030 |
+| WECC | 2.2 / 2.8 | 2.8 / 3.3 | 18.2 / 15.0 / 12.0 | none to 2030 / none to 2030 |
+| SPP | 1.4 / 1.8 | 1.1 / 0.5 | 4.8 / 3.3 / 1.8 | none to 2030 / 2030 |
+| NY/NE | 0.2 / 0.3 | 0.2 / 0.0 | 5.4 / 5.1 / 4.9 | none to 2030 / none to 2030 |
+
+Bases: our adds are facility GW (WS11 for 2027-2028). New plants are net
+summer GW: firm plants that arrive on time, storage at half credit, less the
+retirements that go ahead (WP87). Room is GW of summer peak load at the
+region's reference reserve margin, less our data-center load above the
+data-center growth that NERC's forecast already holds (WP88). For ERCOT the
+room is on ERCOT's own resource lists with last year's drift, at its 13.75%
+reference margin (WP86); NERC's table shows 13-14 GW of room for ERCOT,
+because it counts most new large load as curtailed at the summer peak.
+
+What changed:
+- `docgen/gen_summary_report.py`: a new part of the gap section, "Where and
+  when grid power is available, by region, 2027-2030". It holds the table
+  above with a sixth column, what limits grid power in each region [I]: PJM,
+  plants (the auctions clear short now, and NERC's margin falls below the
+  reference level in 2029); ERCOT, approvals to energize, then curtailment at
+  the summer peak; MISO, plants from 2030 (its winter is tighter) unless the
+  expedited (ERAS) projects arrive; SERC, WECC and SPP, the hookup work
+  (SERC-East plans to a 22% winter target; two WECC areas show high
+  loss-of-load hours in 2029; SPP is thin at P90 by 2030); NY/NE, a small path
+  with room to 2030. Under the table: a note on the bases and four bullets
+  (new plants; PJM and MISO; ERCOT; SERC, SPP and the West). They hold the
+  EIA, NERC and ERCOT text that was in the Site check bullet. The Site check
+  now keeps the site-ledger evidence (about 2,100 characters; it was about
+  11,000). In print, the heading, the lead and the table stay on one page.
+- The script asserts the first summer short in each region (PJM 2029 / 2029,
+  MISO 2030 / 2029, SPP none / 2030; SERC, WECC and NY/NE none to 2030), the
+  NERC quotes that the limits column rests on (SERC-East's 22% winter target,
+  PJM short in 2029), and that the table's regions are the grid model's
+  regions.
+- ERCOT's first summer short uses the WP86 rooms on the drifted list, in MW:
+  short when our load is more than 250 MW above the room, "about even" within
+  250 MW. Our P50 load is about even with the room in 2028 and 2029 and
+  1.9 GW above it in 2030; our P90 load is above it from 2028. The room shown
+  is the difference of the two shown values.
+- The doc: the same table in chain step 7 of the main tab, with the note on
+  the bases and one paragraph; they replace the WP87 and WP88 paragraphs, and
+  no number in them changes. The ninety-third change log.
+
+Open: re-run the report with each run of `gov/nerc_margins.py`,
+`gov/eia_pipeline.py`, `gov/ercot_gis.py` or the grid model (the report
+asserts the first summer short in each region, so a change stops the report
+until the text is checked).
+
 ### Reserve margins by region from NERC's long-term assessment: where grid power runs out, 2027-2030 (WP88; 2026-12-19)
 
 Result [I]: on NERC's 2025 numbers, power for our 2027-2028 grid path is there
