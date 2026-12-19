@@ -40,6 +40,10 @@ Money cases (base model; neocloud share of the money GW at P50: 2027 9.7%, 2028 
 | neo p10 path | 2028 | 0.9545 | 27.8 | -13.5 | 94.5% | +2.1 |
 | neo minus 50 | 2027 | 0.9513 | 27.8 | -4.4 | 75.7% | +4.5 |
 | neo minus 50 | 2028 | 0.9545 | 27.8 | -13.5 | 94.5% | +2.1 |
+| neo delay q | 2027 | 0.9756 | 28.2 | -3.9 | 73.3% | +2.1 |
+| neo delay q | 2028 | 1.0 | 29.1 | -12.2 | 92.4% | +0.0 |
+| neo delay q once | 2027 | 0.9756 | 28.2 | -3.9 | 73.3% | +2.1 |
+| neo delay q once | 2028 | 1.0228 | 29.7 | -11.6 | 91.2% | -1.2 |
 
 Reading rule:
 - [I] 2027: the model has 5.9 GW of US chips waiting for power at the end of 2026 and 3.5 GW at the end of 2027 (P50, credit model). As that stock gets power, rentable supply grows, so GB300 and B300 rents should keep easing through 2027. If 1-year and multiyear Blackwell rents rise back above the $4.00 6-year rate, either power is later than our 28.8 GW or tokens are scarce (the money-ample side of WP57).
@@ -53,6 +57,7 @@ Observed:
 - Nvidia's view, November 2026 [F, secondary]: Nvidia said on its Q3 FY2027 call that GPU rental prices are rising across generations
 - Token prices and spend [F, secondary]: a16z: average per-token inference prices fell 67% from May to October 2026 while total token spend rose 122-160%
 - API list prices [F, secondary]: Google doubled Gemini 4 Carbon and Argon API prices on 1 December 2026 as launch discounts ended ($2 to $4 per million input tokens; $10 to $20 output); Gemini 3.8 and 3.6 Flash go from $0.75 to $1.50 input and $3.75 to $7.50 output on 1 January 2027
+- Nvidia's customer checks for AI clouds, December 2026 [F]: Nvidia asks AI cloud providers to check their customers and the companies that buy compute through them, keep the records, show them to Nvidia on request, and report found or possible breaches of the US remote-access rule of 19 November 2026; two people told CNBC that neoclouds expect slower Nvidia deliveries because of the checks
 
 Caveats:
 - [E] Nobody publishes the new 6-year GB300 rate. The rent levels apply the reported falls to the $4.00 6-year rate.

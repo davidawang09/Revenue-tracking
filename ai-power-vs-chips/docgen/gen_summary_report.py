@@ -2126,6 +2126,8 @@ def gpu_rent_block():
     be, rl, op = GR["break_even_usd_per_gpu_hr_at_modes"], GR["rent_levels"], GR["opex"]
     mc, bf = GR["money_cases"], GR["backstop_floor"]
     c20, c10 = mc["cases"]["neo_minus_20"], mc["cases"]["neo_p10_path"]
+    dq, do = mc["cases"]["neo_delay_q"], mc["cases"]["neo_delay_q_once"]   # WP90: neocloud deliveries a quarter late
+    assert dq["2028_delta"]["p_chips_bind_pts"] == 0 and dq["2028_delta"]["chip_us_p50"] == 0 and do["2028_delta"]["chip_us_p50"] > 0, "re-read the WP90 delay sentence"
     rates = GRI["capital"]["named_rates"]
     lift = Decimal(str(op["credit_model_implied_usd_per_gpu_hr"])) - Decimal(str(op["usd_per_gpu_hr_at_modes"]))
     names = [("gb300_6yr_fixed_before", "6-year rate before the fall"), ("after_10pct_nov", f"After November{RSQ}s 10% fall"),
@@ -2144,6 +2146,7 @@ def gpu_rent_block():
 {t}
 <ul>
 <li><b>Read-through to the call {lb('E')}.</b> Neoclouds are about {pc(sh['2027'])} of the money GW. Neocloud capex 20% lower adds {hu(c20['2027_delta']['p_chips_bind_pts'], 1)} points to the chance that chips bind in 2027 and {hu(c20['2028_delta']['p_chips_bind_pts'], 1)} in 2028; at its P10 path, {hu(c10['2027_delta']['p_chips_bind_pts'], 1)} and {hu(c10['2028_delta']['p_chips_bind_pts'], 1)} points (base model).</li>
+<li><b>Nvidia{RSQ}s customer checks (WP90) {lb('F')}.</b> Nvidia now asks AI clouds to check their customers and the companies that buy compute through them, keep the records and report possible breaches of the US remote-access rule of 19 November 2026; two people told CNBC that neoclouds expect slower deliveries (<a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays">Tom{RSQ}s Hardware, 19 December 2026</a>). If every neocloud delivery slips a quarter, 2027 US chips fall {hu(-dq['2027_delta']['chip_us_p50'], 1)} GW at P50 and the 2027 chance that chips bind rises {hu(dq['2027_delta']['p_chips_bind_pts'], 1)} points; 2028 does not move {lb('E')}. A one-time slip gives 2028 {hu(do['2028_delta']['chip_us_p50'], 1)} GW back.</li>
 <li><b>The 2027 vintage is not at risk from the GB300 rent {lb('E')}.</b> Rubin makes {hu(GR['rubin_over_gb300_tokens_per_mw'], 1)}{TIMES} the tokens per MW of a GB300 (chain), so a 2027 cluster clears 10% money unless the price per token falls more than {pc(tp['max_token_price_fall_10pct'])} from today{RSQ}s GB300 rate at ${hu(rl['after_20pct']['usd_per_gpu_hr'], 2)}.</li>
 <li><b>Nvidia{RSQ}s floor covers the lender, not the owner {lb('E')}.</b> At ${hu(bf['usd_per_gpu_hr'], 2)} an hour the debt service cover is {hu(bf['debt_service_cover_5yr'], 2)}{TIMES} on a {pc(bf['loan_share'])} loan at {pc(rates['backstopped_ddtl'], 1)} over 5 years.</li>
 <li><b>Reading rule {lb('I')}.</b> Rents should keep easing in 2027 as idle chips get power. Multiyear GB300 rents below about ${hu(be['neocloud_p50']['5'], 2)} for two quarters keep money as the cap; rents back above ${hu(rl['gb300_6yr_fixed_before']['usd_per_gpu_hr'], 2)} in 2027 mean power is late or tokens are scarce.</li>

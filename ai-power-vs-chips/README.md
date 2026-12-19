@@ -4754,6 +4754,75 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Nvidia's customer checks for AI clouds, and a neocloud delivery-delay case (WP90; 2026-12-19)
+
+Result [I]: a small step toward chips in 2027, inside the money cases that
+are already on the decision page. If Nvidia's new customer checks hold every
+neocloud delivery back by a quarter, US chips in 2027 fall 0.4 GW at P50 and
+the 2027 chance that chips are the limit rises 2.1 points (base model); 2028
+does not move, and idle power at the end of 2028 rises 0.4 GW. If the slip
+happens only once, 2028 gets 0.6 GW back (-1.2 points). No model number
+moves and the call is unchanged.
+
+The fact [F]: Nvidia asks AI cloud providers to check their customers and
+the companies that buy compute through them, keep the records, show them to
+Nvidia on request, and report found or possible breaches of the US
+remote-access rule of 19 November 2026. Two people told CNBC that neoclouds
+expect slower Nvidia deliveries because of the checks (Tom's Hardware,
+19 December 2026, citing CNBC; page fetched):
+https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays
+Nobody has reported how long the delay is; a quarter is our assumption [E].
+
+| Case (base model) | Money factor 2027 / 2028 | US chips, P50, 2027 / 2028 (GW) | Chance that chips are the limit, 2027 / 2028 | Idle power at end-2028, P50 (GW) |
+| --- | --: | --: | --: | --: |
+| Base | 1 / 1 | 28.6 / 29.1 | 71.2% / 92.4% | 10.0 |
+| Every neocloud delivery a quarter late (`neo_delay_q`) | 0.9756 / 1.0 | 28.2 / 29.1 | 73.3% / 92.4% | 10.4 |
+| One slip of a quarter (`neo_delay_q_once`) | 0.9756 / 1.0228 | 28.2 / 29.7 | 73.3% / 91.2% | 9.7 |
+
+How the cases work [E]: neoclouds hold 9.7% of our money GW in 2027 and 9.1%
+in 2028 at P50 (4.20 of 43.08 GW and 4.19 of 46.0 GW). In the quarter-late
+case a quarter of each year's neocloud GW moves into the next year, so 2027
+loses about 2.4% of its money GW and 2028 gets back what it loses (factor
+1.0). In the one-slip case a quarter of the 2027 neocloud GW arrives in 2028
+on top of 2028's own (factor 1.0228). The physical ceilings do not move. The
+script reruns the chip inputs and the gap model on their own draws (common
+random numbers) and writes nothing to the model's results. In 2027 the
+quarter-late case sits between the WP58 cases for a 20% cut in neocloud
+capex (+1.7 points) and the P10 rent path (+2.2 points); unlike them, it
+gives 2028 back.
+
+What changed:
+- `supply/credit/inputs/gpu_rent_inputs.json` (hand-kept): a seventh
+  observation (the customer checks [F]), its source, and the two money cases.
+- `supply/credit/out/gpu_rent_check.json` and `gpu_rent_check.md`: re-run
+  with five money cases; the base and the three WP58 cases do not change (the
+  script asserts the saved base).
+- `docgen/gen_summary_report.py`: a bullet in the GPU-rent part of the
+  report. The script asserts that the quarter-late case does not move 2028
+  and that the one-slip case adds to 2028.
+- `catalog/registry.json`: credit_market_check gains the source, the limit
+  (the length of the delay is not reported) and the doc places; the catalog
+  counts 7 observations. Still 57 assets in 328 files; the ledger keeps 58
+  rows.
+- The doc: a bullet in the GPU-rent section of the main tab, a signposts row
+  ("Neocloud deliveries under Nvidia's customer checks"), the ninety-fourth
+  change log, and the database tab (the row count, the limit and a dated
+  paragraph).
+
+The sweep: the feeds after WP89 (PJM Inside Lines, Utility Dive, EIA Today
+in Energy, DOE news, Epoch AI data insights, GE Vernova, TrendForce news and
+press center, SemiAnalysis, ERCOT news and Tom's Hardware). Only Tom's
+Hardware had new items that bear on the analysis. Also noted [F]: a Japanese
+PC builder now ships new PCs with used memory, one more sign of the consumer
+DRAM squeeze that our memory balance already holds. No other item moves a
+number. The plain downloads are kept in `data/wp90_sweep/` (not in git).
+
+Open: Nvidia's Q4 FY2027 data-center revenue (late February 2027) and the
+neoclouds' Q4 results (February-March 2027) will show the length of the
+delay. If they report one, set it in the case and re-run
+`supply/credit/gpu_rent_check.py`, then the report and the doc's GPU-rent
+bullet and signposts row (WORKPLAN row 108).
+
 ### Where and when grid power is available, by region, 2027-2030: one table (WP89; 2026-12-19)
 
 Result [I]: grid power for our 2027-2028 path is there outside Texas,
@@ -11913,7 +11982,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/power_street/out/book_check.md` | Summary tables of the WP77 check and (WP78) the entry levels; (WP79) the hurdle band |
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
-| `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and three neocloud money cases on the chip inputs and the gap model (common random numbers; the script asserts the saved base). Inputs hand-kept (6 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
+| `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and five neocloud money cases on the chip inputs and the gap model (three for capex cuts and the P10 rent path, WP58; two for deliveries a quarter late, WP90; common random numbers; the script asserts the saved base). Inputs hand-kept (7 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
 | `supply/money/backlog_check.py`, `supply/money/inputs/backlog_inputs.json` | WP59: the five cloud sellers' contracted backlog (RPO) against the capacity our money builds for them under contract: AI backlog, GW sold on full contracts, bookings pace against the 2028 contracted build, and four money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (5 sellers, 6 observations). Output `supply/money/out/backlog_check.json` and `.md`; feeds no model |
 | `supply/money/lab_payer_check.py`, `supply/money/inputs/lab_payer_inputs.json` | WP60: OpenAI's and Anthropic's 2026-2028 compute bills on our money view (purchases by host from the WS18 shares, live GW, rents from the WP59 contract values, their own chips at cash price or break-even rent) against what their own plans can pay (revenue plus cash burn x the compute share): coverage scaled to 2026, the money cut, the revenue and burn each lab needs, and six money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (2 labs, 9 observations). Output `supply/money/out/lab_payer_check.json` and `.md`; feeds no model |
 | `supply/money/funding_check.py`, `supply/money/inputs/funding_inputs.json` | WP61: the five big cloud buyers' (Alphabet, Amazon, Microsoft, Meta, Oracle) 2026-2028 capex on our money view against their operating cash flow, payouts, cash and debt room: the outside money needed, the money they cannot raise with debt at rating limits (ability) or with bond and stock markets shut (closed), Oracle at its guided pace, free cash flow held at zero (the choice cases), eight money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base) and the 2027 cases in the reconciled view. Inputs hand-kept (5 companies, 10 observations). Output `supply/money/out/funding_check.json` and `.md`; feeds no model |

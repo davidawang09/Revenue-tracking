@@ -2131,14 +2131,14 @@
     "supply/credit/out/gpu_rent_check.json",
     "supply/credit/out/gpu_rent_check.md"
    ],
-   "source": "Press reports of market prices (Bloomberg Government, the FT via Reuters and Agenzia Nova, FourWeekMBA, Kotak Neo, ROIC.ai, investingLive, Magica, Wing VC, CRE Daily, IBTimes, Protos, TechCrunch, Bloomberg Law, Albuquerque Journal, The Next Web, Blockspace, Unite.AI, Crypto Briefing, CTOL Digital, a Substack note) and issuer releases (CoreWeave, Applied Digital) through search snippets; GPU rents and API prices (WP58) from Dealroom (SemiAnalysis data; The Information), AI Weekly, Gadget Review, Silicon Data, GPU Smith, Runtime Wire and Forkast through search snippets, and EIA Table 5.6.A (page fetched)",
+   "source": "Press reports of market prices (Bloomberg Government, the FT via Reuters and Agenzia Nova, FourWeekMBA, Kotak Neo, ROIC.ai, investingLive, Magica, Wing VC, CRE Daily, IBTimes, Protos, TechCrunch, Bloomberg Law, Albuquerque Journal, The Next Web, Blockspace, Unite.AI, Crypto Briefing, CTOL Digital, a Substack note) and issuer releases (CoreWeave, Applied Digital) through search snippets; GPU rents and API prices (WP58) from Dealroom (SemiAnalysis data; The Information), AI Weekly, Gadget Review, Silicon Data, GPU Smith, Runtime Wire and Forkast through search snippets, and EIA Table 5.6.A (page fetched); Nvidia's customer checks for AI clouds (WP90) from Tom's Hardware citing CNBC (page fetched)",
    "source_type": "press, issuer releases",
    "host": "search snippets",
    "access": "session",
    "as_of": "2026-12-18",
    "label": "F / Fs / E / I",
-   "gap": "No price feed or trading screen: prices are as reported, some from one trade or from market talk. Yields assume semiannual coupons and an assumed settlement date; where the maturity month was not found they are a range. CDS-implied default chances include the risk premium (recovery 40%). The pairs compare prices at issue that are months apart, so part of each gap is market drift. Draw terms and long-stop dates are not known. Applied Digital's Delta Forge 1 notes and TeraWulf's Kentucky notes are not in debt_by_site yet. WP58: nobody publishes the new 6-year GB300 rate, so the rent levels apply the reported falls to the $4.00 rate.",
-   "feeds": "reads debt_by_site and the credit model; does not feed the gap model; the main tab's market-check section and decision page; the summary report (section 1); WP58 (reads the money and credit inputs, the chip inputs and the gap model, and writes nothing back): a bullet on the decision page's token item, a signposts row and the Nvidia stance",
+   "gap": "No price feed or trading screen: prices are as reported, some from one trade or from market talk. Yields assume semiannual coupons and an assumed settlement date; where the maturity month was not found they are a range. CDS-implied default chances include the risk premium (recovery 40%). The pairs compare prices at issue that are months apart, so part of each gap is market drift. Draw terms and long-stop dates are not known. Applied Digital's Delta Forge 1 notes and TeraWulf's Kentucky notes are not in debt_by_site yet. WP58: nobody publishes the new 6-year GB300 rate, so the rent levels apply the reported falls to the $4.00 rate. WP90: nobody has reported how long the customer checks hold back neocloud deliveries; the quarter-late cases are our assumption.",
+   "feeds": "reads debt_by_site and the credit model; does not feed the gap model; the main tab's market-check section and decision page; the summary report (section 1); WP58 (reads the money and credit inputs, the chip inputs and the gap model, and writes nothing back): a bullet on the decision page's token item, a signposts row and the Nvidia stance; WP90 (two delivery-delay cases on the same run): a bullet in the GPU-rent section and a signposts row",
    "files": [
     {
      "path": "supply/credit/gpu_rent_check.py",
@@ -2174,13 +2174,13 @@
     }
    ],
    "n_files": 8,
-   "bytes": 111645,
+   "bytes": 116759,
    "record_counts": {
     "supply/credit/inputs/market_prices.json::cds": 7,
     "supply/credit/inputs/market_prices.json::bonds": 7,
     "supply/credit/inputs/market_prices.json::pairs": 3,
     "supply/credit/inputs/market_prices.json::sources": 34,
-    "supply/credit/inputs/gpu_rent_inputs.json::observed": 6
+    "supply/credit/inputs/gpu_rent_inputs.json::observed": 7
    },
    "last_commit": "2026-12-18",
    "access_check": null

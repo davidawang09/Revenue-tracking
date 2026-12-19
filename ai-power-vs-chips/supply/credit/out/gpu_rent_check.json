@@ -497,6 +497,156 @@
      "p_chips_bind_pts": 2.1,
      "idle_power_end_p50": 2.0
     }
+   },
+   "neo_delay_q": {
+    "note": "Nvidia's customer checks hold every neocloud delivery back by a quarter (WP90): a quarter of the 2027 neocloud GW moves into 2028, and a quarter of 2028's moves into 2029",
+    "money_factor": {
+     "2027": 0.9756,
+     "2028": 1.0
+    },
+    "chip27_p50_p10_p90": [
+     40.86,
+     36.31,
+     45.15
+    ],
+    "chip28_p50_p10_p90": [
+     46.26,
+     37.83,
+     54.83
+    ],
+    "2027": {
+     "chip_us": [
+      24.4,
+      28.2,
+      32.4
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -13.2,
+      -3.9,
+      3.8
+     ],
+     "p_chips_bind": 0.733,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      10.9
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": -0.4,
+     "gap_p50": -0.3,
+     "p_chips_bind_pts": 2.1,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      23.1,
+      29.1,
+      35.9
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -25.1,
+      -12.2,
+      -1.2
+     ],
+     "p_chips_bind": 0.924,
+     "idle_power_end": [
+      0.0,
+      10.4,
+      33.8
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": 0.0,
+     "gap_p50": 0.0,
+     "p_chips_bind_pts": 0.0,
+     "idle_power_end_p50": 0.4
+    }
+   },
+   "neo_delay_q_once": {
+    "note": "A one-time delay of a quarter (WP90): a quarter of the 2027 neocloud GW arrives in 2028, on top of 2028's own (4.20 and 4.19 GW at P50)",
+    "money_factor": {
+     "2027": 0.9756,
+     "2028": 1.0228
+    },
+    "chip27_p50_p10_p90": [
+     40.86,
+     36.31,
+     45.15
+    ],
+    "chip28_p50_p10_p90": [
+     47.29,
+     38.69,
+     55.79
+    ],
+    "2027": {
+     "chip_us": [
+      24.4,
+      28.2,
+      32.4
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -13.2,
+      -3.9,
+      3.8
+     ],
+     "p_chips_bind": 0.733,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      10.9
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": -0.4,
+     "gap_p50": -0.3,
+     "p_chips_bind_pts": 2.1,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      23.6,
+      29.7,
+      36.6
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -24.5,
+      -11.6,
+      -0.5
+     ],
+     "p_chips_bind": 0.912,
+     "idle_power_end": [
+      0.0,
+      9.7,
+      33.2
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": 0.6,
+     "gap_p50": 0.6,
+     "p_chips_bind_pts": -1.2,
+     "idle_power_end_p50": -0.3
+    }
    }
   },
   "basis": "E. A cut in neocloud capex lowers the money ceiling by the cut x the neoclouds' share of the money GW at P50 (money_balance.json money_gw_by_buyer_p50: 4.20 of 43.08 GW in 2027, 4.19 of 46.0 GW in 2028). The physical ceilings do not move. The script reruns the chip inputs and the gap model on their own draws (common random numbers) and writes nothing to the model's results."
@@ -548,6 +698,13 @@
    "as_of": "2026-12",
    "label": "F, secondary",
    "source": "gemini_prices"
+  },
+  {
+   "item": "Nvidia's customer checks for AI clouds, December 2026",
+   "value": "Nvidia asks AI cloud providers to check their customers and the companies that buy compute through them, keep the records, show them to Nvidia on request, and report found or possible breaches of the US remote-access rule of 19 November 2026; two people told CNBC that neoclouds expect slower Nvidia deliveries because of the checks",
+   "as_of": "2026-12-19",
+   "label": "F",
+   "source": "nv_checks"
   }
  ],
  "sources": {
@@ -558,7 +715,8 @@
   "a16z_tokens": "Crypto Briefing https://cryptobriefing.com/a16z-ai-token-spending-surges-prices-fall/ ; Runtime Wire https://runtimewire.com/article/a16z-token-prices-down-spend-up-rack-spread",
   "gemini_prices": "The Next Web https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash ; Forkast https://forkast.news/google-schedules-gemini-3-8-and-3-6-flash-api-price-increases-for-january-1-2027/",
   "eia_prices": "EIA Electric Power Monthly, Table 5.6.A https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
-  "sa_backstop": "credit_inputs.json sources.sa_backstop (SemiAnalysis on Nvidia's GPU debt backstop)"
+  "sa_backstop": "credit_inputs.json sources.sa_backstop (SemiAnalysis on Nvidia's GPU debt backstop)",
+  "nv_checks": "Tom's Hardware, 19 December 2026 (citing CNBC) https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays"
  },
  "backstop_floor": {
   "usd_per_gpu_hr": 2.36,

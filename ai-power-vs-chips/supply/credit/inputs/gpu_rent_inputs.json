@@ -50,14 +50,17 @@
     {"item": "H100 rent index", "value": "Silicon Data H100 neocloud index $3.19 an hour on 8 December 2026, against $2.88 on 24 October and $2.00 in December 2025; Ornn, Silicon Data's neocloud series and CF Benchmarks spanned $2.93-3.65 in December", "as_of": "2026-12-10", "label": "F, secondary", "source": "h100_index"},
     {"item": "Nvidia's view, November 2026", "value": "Nvidia said on its Q3 FY2027 call that GPU rental prices are rising across generations", "as_of": "2026-11", "label": "F, secondary", "source": "nvidia_rents"},
     {"item": "Token prices and spend", "value": "a16z: average per-token inference prices fell 67% from May to October 2026 while total token spend rose 122-160%", "as_of": "2026-10-30", "label": "F, secondary", "source": "a16z_tokens"},
-    {"item": "API list prices", "value": "Google doubled Gemini 4 Carbon and Argon API prices on 1 December 2026 as launch discounts ended ($2 to $4 per million input tokens; $10 to $20 output); Gemini 3.8 and 3.6 Flash go from $0.75 to $1.50 input and $3.75 to $7.50 output on 1 January 2027", "as_of": "2026-12", "label": "F, secondary", "source": "gemini_prices"}
+    {"item": "API list prices", "value": "Google doubled Gemini 4 Carbon and Argon API prices on 1 December 2026 as launch discounts ended ($2 to $4 per million input tokens; $10 to $20 output); Gemini 3.8 and 3.6 Flash go from $0.75 to $1.50 input and $3.75 to $7.50 output on 1 January 2027", "as_of": "2026-12", "label": "F, secondary", "source": "gemini_prices"},
+    {"item": "Nvidia's customer checks for AI clouds, December 2026", "value": "Nvidia asks AI cloud providers to check their customers and the companies that buy compute through them, keep the records, show them to Nvidia on request, and report found or possible breaches of the US remote-access rule of 19 November 2026; two people told CNBC that neoclouds expect slower Nvidia deliveries because of the checks", "as_of": "2026-12-19", "label": "F", "source": "nv_checks"}
   ],
   "money_cases": {
     "basis": "E. A cut in neocloud capex lowers the money ceiling by the cut x the neoclouds' share of the money GW at P50 (money_balance.json money_gw_by_buyer_p50: 4.20 of 43.08 GW in 2027, 4.19 of 46.0 GW in 2028). The physical ceilings do not move. The script reruns the chip inputs and the gap model on their own draws (common random numbers) and writes nothing to the model's results.",
     "cases": {
       "neo_minus_20": {"2027": 0.2, "2028": 0.2, "note": "Neocloud capex 20% below our draw in 2027 and 2028"},
       "neo_p10_path": {"2027": 0.2667, "2028": 0.5, "note": "Neocloud capex at its P10 in both years ($110B of $150B in 2027; $80B of $160B in 2028)"},
-      "neo_minus_50": {"2027": 0.5, "2028": 0.5, "note": "Bound: half the neocloud money gone in both years"}
+      "neo_minus_50": {"2027": 0.5, "2028": 0.5, "note": "Bound: half the neocloud money gone in both years"},
+      "neo_delay_q": {"2027": 0.25, "2028": 0.0, "note": "Nvidia's customer checks hold every neocloud delivery back by a quarter (WP90): a quarter of the 2027 neocloud GW moves into 2028, and a quarter of 2028's moves into 2029"},
+      "neo_delay_q_once": {"2027": 0.25, "2028": -0.2506, "note": "A one-time delay of a quarter (WP90): a quarter of the 2027 neocloud GW arrives in 2028, on top of 2028's own (4.20 and 4.19 GW at P50)"}
     }
   },
   "sources": {
@@ -68,6 +71,7 @@
     "a16z_tokens": "Crypto Briefing https://cryptobriefing.com/a16z-ai-token-spending-surges-prices-fall/ ; Runtime Wire https://runtimewire.com/article/a16z-token-prices-down-spend-up-rack-spread",
     "gemini_prices": "The Next Web https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash ; Forkast https://forkast.news/google-schedules-gemini-3-8-and-3-6-flash-api-price-increases-for-january-1-2027/",
     "eia_prices": "EIA Electric Power Monthly, Table 5.6.A https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
-    "sa_backstop": "credit_inputs.json sources.sa_backstop (SemiAnalysis on Nvidia's GPU debt backstop)"
+    "sa_backstop": "credit_inputs.json sources.sa_backstop (SemiAnalysis on Nvidia's GPU debt backstop)",
+    "nv_checks": "Tom's Hardware, 19 December 2026 (citing CNBC) https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays"
   }
 }
