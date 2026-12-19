@@ -96,6 +96,8 @@ IP = J("supply/power_street/out/ipp_check.json")           # PJM plant owners: w
 IPI = J("supply/power_street/inputs/ipp_street.json")      # its hand-kept inputs (prices, guides, PJM facts, plant sales)
 NV = J("supply/power_street/out/nvda_check.json")          # Nvidia: what the share price pays for, against our money path (supply/power_street/nvda_check.py; WP71)
 NVI = J("supply/power_street/inputs/nvda_street.json")     # its hand-kept inputs (price, results, guide, Street EPS, signals)
+AV = J("supply/power_street/out/avgo_check.json")          # Broadcom: what the share price pays for, against our money path (supply/power_street/avgo_check.py; WP73)
+AVI = J("supply/power_street/inputs/avgo_street.json")     # its hand-kept inputs (price, results, guides, outlooks, Street EPS, financing, signals)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
 U = J("supply/us_share/out/us_share_balance.json")
@@ -742,7 +744,7 @@ def sec_call():
 <h3>What this report is, and what it is not</h3>
 <ul>
 <li><b>It is</b> a bottom-up map of supply, demand, economic rent and credit exposure along the US AI build, from wafers to energized sites. It tells you where the fundamentals point, with ranges and with the evidence grade of each input.</li>
-<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets here; the returns in section 4 are what today’s price earns on each path, not a forecast. For credit, section 1 sets prices reported in the press (to 18 December 2026) against our map; for the memory makers, section 5 does the same with earnings estimates and the share price; for the turbine makers, the PJM plant owners and Nvidia, section 4 does it with the share price (19 December 2026). For other equity, the open question is how much of this path the price already carries.</li>
+<li><b>It is not a valuation.</b> No market-price feed was available. There are no price targets here; the returns in section 4 are what today’s price earns on each path, not a forecast. For credit, section 1 sets prices reported in the press (to 18 December 2026) against our map; for the memory makers, section 5 does the same with earnings estimates and the share price; for the turbine makers, the PJM plant owners, Nvidia and Broadcom, section 4 does it with the share price (19 December 2026). For other equity, the open question is how much of this path the price already carries.</li>
 <li><b>Desk research only.</b> We did no expert calls and no channel checks. Primary research on grid energization dates and on HBM allocations would raise conviction most.</li>
 <li><b>Sections 1 to 7 describe the base case of the model.</b> The rent and credit numbers are conditional on it. After the test against outside reports, that case is the most likely of four, not the only one. The decision page and sections 4 and 6 also give the rent and the credit cost in each of the four worlds.</li>
 <li><b>Labels:</b> {lb('F')} fact from a document that we opened in full {DOT} {lb('F2')} or {lb('Fs')} reported number from a secondary source or from search-result text {DOT} {lb('E')} our estimate {DOT} {lb('I')} inference {DOT} {lb('S')} speculation.</li>
@@ -911,7 +913,11 @@ def sec_decision():
          f"2028 rent: TSMC ${span([lk[w]['tsmc']['2028'] for w in WORLDS])}B, custom chips "
          f"${span([lk[w]['custom_asic']['2028'] for w in WORLDS])}B, turbines ${span([lk[w]['turbines']['2028'] for w in WORLDS], lambda x: hu(x, 1))}B, "
          f"generation owners ${span([lk[w]['generation_owners']['2028'] for w in WORLDS], lambda x: hu(x, 1))}B",
-         "Rent that does not depend on which side is short: the steadiest way to own the theme. The turbine rent is steady to 2032, but GE Vernova’s price already pays for our "
+         "Rent that does not depend on which side is short: the steadiest way to own the theme. "
+         f"Broadcom’s price (${hu(AV['display']['price'], 2)}) pays for our custom-chip path only if about all of the 2030 AI rent is kept for good: a buyer earns "
+         f"{hu(AV['display']['irr_pct']['money']['k0'], 1)}{NDASH}{hu(AV['display']['irr_pct']['money']['k1'], 1)}% a year on our P50, against "
+         f"{hu(NV['display']['irr_pct']['money']['k0'], 1)}{NDASH}{hu(NV['display']['irr_pct']['money']['k1'], 1)}% for Nvidia (section 4). "
+         "The turbine rent is steady to 2032, but GE Vernova’s price already pays for our "
          "2030 turbine rent kept for good; Siemens Energy’s pays for none of it after its order book (section 4). The PJM plant owners’ "
          f"capacity rent is locked to May 2030; after it, the prices of Vistra and Talen pay for about none of it, against {hu(IP['display']['k_ours']['p50'], 1)} "
          "of it at our P50 (section 4). PJM’s 2029/30 result (22 December) tests it"],
@@ -980,7 +986,7 @@ def sec_decision():
 <h3>What to do, by position</h3>
 <p class="kn">Each exposure is hurt in a different world. Numbers are model outputs {lb('E')} across the four worlds; the stance is our inference {lb('I')}.</p>
 {pos}
-<p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1, 4 and 5 compare it with prices for credit, for the turbine makers, the PJM plant owners and Nvidia, and for the memory makers; we have not done this for the other stocks.</p>
+<p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1, 4 and 5 compare it with prices for credit, for the turbine makers, the PJM plant owners, Nvidia and Broadcom, and for the memory makers; we have not done this for the other stocks.</p>
 <h3>Where we differ from the Street</h3>
 <p>{lb('E')} <b>We see less money for chips than the Street does.</b> Buyers’ budgets fund about ${hue(n7['funded_b_p10_p50_p90'][1])}B of Nvidia data-center revenue in calendar 2027 and ${hue(n8['funded_b_p10_p50_p90'][1])}B in 2028.</p>
 <ul class="pts">
@@ -1002,6 +1008,7 @@ def sec_decision():
 {street_turbines()}
 {street_plant_owners()}
 {street_nvidia()}
+{street_broadcom()}
 </section>"""
 
 
@@ -1551,6 +1558,85 @@ def nvda_street_block():
 <p class="note aft">Method {lb('E')}: value = owner cash flow for 2027{NDASH}2030, then a perpetuity from 2031, plus net cash (${hu(d['net_cash_b'], 1)}B) and the cash from 26 October to 31 December less the December dividend (${hu(d['stub_cash_b'], 1)}B). Owner cash flow = (data-center revenue {TIMES} (normal margin + the rent model{RSQ}s excess margin) + Edge Computing {TIMES} normal margin) {TIMES} (1 {MINUS} {pc(va['tax_rate'])} tax) {TIMES} {hu(va['cash_conversion'][1], 2)} cash conversion. The excess margin is the rent model{RSQ}s P50 rent {chr(0xF7)} its revenue: {hu(xs['2027'], 1)}%, {hu(xs['2028'], 1)}%, {hu(xs['2029'], 1)}% and {hu(xs['2030'], 1)}% in 2027{NDASH}2030 ({hu(d['excess_now_pct'], 1)}% now). The perpetuity carries the normal margin plus k {TIMES} the 2030 excess margin and grows {pc(va['growth'][1])} a year, between our path{RSQ}s own growth in 2029{NDASH}2030 (about 1%) and nominal GDP. The price, the guide and the Street{RSQ}s EPS come from search snippets {lb('Fs')}; the Street{RSQ}s EPS is from before the fall. The share count ({hu(sh['value'])} million; {hu(sh['range'][0])}{NDASH}{hu(sh['range'][1])} in the range) moves k by 0.04. The check has no line for businesses that our model does not count.</p>"""
 
 
+# ---------------------------------------------------------------- Broadcom (WP73, 19 December 2026) ----
+_AV_ROWS = (("money", "Our money path (served custom-chip spend, P50)"), ("money_p10", "Our money path at P10"),
+            ("money_p90", "Our money path at P90"),
+            ("w_caps_arrives", None), ("w_caps_slow", None), ("w_ample_slow", None), ("w_ample_arrives", None),
+            ("rent_link", f"The rent model{RSQ}s link path (Broadcom keeps its 2026 share of all custom-chip spend)"),
+            ("outlook", f"Broadcom{RSQ}s outlook for 2027{NDASH}2028, then all buyers{RSQ} custom-chip spend"))
+
+
+def _pts(x):
+    """'4 points', '1 point': half-up once from the raw difference."""
+    t = hu(x)
+    return f"{t} point" + ("" if t == "1" else "s")
+
+
+def street_broadcom():
+    """Seventh Street item on the Decision page: Broadcom, a little below the Street on 2027 earnings, with a share price
+    that needs the AI rent to last (from the display block of avgo_check.json, rounded once from the raw values)."""
+    d = AV["display"]
+    i, k, e, g = d["irr_pct"], d["k_at_10pct"], d["eps_2027"], d["eps_gap_money_vs_street_pct"]
+    rg, f8, se, sc = d["rule_q2_ai_guide_b"], d["rule_fy2028_ai_b"], d["street_fy2027_eps"], d["street_cy2027_eps"]
+    co = AVI["company"]
+    return f"""<p>{lb('I')} <b>Broadcom: we are a little below the Street on 2027 earnings, and the share price needs the AI rent to last.</b></p>
+<ul class="pts">
+<li>Our money path funds ${hu(d['revenue_money_b']['2027'])}B of Broadcom AI revenue in calendar 2027, the same as Broadcom{RSQ}s FY2027 outlook (${hu(co['fy27_ai_outlook_b']['value'])}B) put on a calendar basis. Our 2027 EPS (${hu(e['money'], 2)}) is {hu(-g[1])}{NDASH}{hu(-g[0])}% below the Street{RSQ}s FY2027 EPS (${hu(se[0], 2)}{NDASH}{hu(se[1], 2)}) put on a calendar basis (${hu(sc[0], 2)}{NDASH}{hu(sc[1], 2)}) {lb('E')}.</li>
+<li>The gap is in 2028: our money path gives about ${hu(f8['money'])}B of FY2028 AI revenue, against Broadcom{RSQ}s September view of about ${hu(f8['broadcom_view'])}B (first item above) {lb('E')}.</li>
+<li>At ${hu(d['price'], 2)} ({_ts_date(co['price']['date'])}) the price pays for our P50 only if about all of the 2030 AI rent is kept for good (k = {hu(k['money'], 2)}). A buyer earns {hu(i['money']['k0'], 1)}% a year on our P50 if the AI margin goes back to normal after 2030, and {hu(i['money']['k1'], 1)}% if the rent lasts: below the {pc(AV['valuation']['hurdle'])} cost of equity at both ends {lb('E')}.</li>
+<li>So on our money view Nvidia is the better buy of the two: Nvidia{RSQ}s price is at our path, and Broadcom{RSQ}s is above it unless the AI rent lasts for good {lb('I')}.</li>
+<li>The test is the Q2 FY2027 AI revenue guide (early March 2027): about ${hu(rg['money'], 1)}B tracks our money path and Broadcom{RSQ}s own outlook, about ${hu(rg['money_p10'], 1)}B our P10 and about ${hu(rg['money_p90'], 1)}B our P90. <a href="#avgo-street">Section 4</a> gives the check.</li>
+</ul>"""
+
+
+def avgo_street_block():
+    """What Broadcom's share price pays for, against our money path and the rent model's custom-chip rent (WP73)."""
+    d = AV["display"]
+    i, k, pt, ww = d["irr_pct"], d["k_at_10pct"], d["paths_table"], d["worlds_weighted_irr_pct"]
+    pp, pq, e, pe = d["parts_b"], d["parts_pct"], d["eps_2027"], d["pe"]
+    rg, rq, f8, xs = d["rule_q2_ai_guide_b"], d["rule_q_growth_pct"], d["rule_fy2028_ai_b"], d["excess_pct_money"]
+    se, sc, g = d["street_fy2027_eps"], d["street_cy2027_eps"], d["eps_gap_money_vs_street_pct"]
+    va, rm, co, fi, gm = AV["valuation"], AV["rent_model"], AV["company"], AV["financing"], AV["grid_money"]
+    ci = AVI["company"]
+    q1, sh, ol = ci["q1_fy27_guide"], ci["shares_m"], ci["fy27_ai_outlook_b"]
+    nk, nf, inf = d["normal_k"], d["k_no_fade"], d["irr_no_fade_pct"]
+    raw, nvi = AV["paths"], NV["display"]["irr_pct"]["money"]
+    m = pt["money"]
+    rows = []
+    for pid, lab in _AV_ROWS:
+        p = pt[pid]
+        rows.append([_nv_label(pid, lab), f"{hu(p['rev_2027_b'])} / {hu(p['rev_2028_b'])} / {hu(p['rev_2030_b'])}",
+                     f"{hu(p['margin_2027_pct'])}% / {hu(p['margin_2030_pct'])}%",
+                     f"{hu(i[pid]['k0'], 1)}% / {hu(i[pid]['k1'], 1)}%", hu(k[pid], 2)])
+    t = table([f"Path {lb('E')}", "AI revenue 2027 / 2028 / 2030 ($B)", "AI operating margin 2027 / 2030",
+               f"Return at ${hu(d['price'], 2)}: k = 0 / k = 1", "k the price pays for at a 10% cost of equity"],
+              rows, num=(1, 2, 3, 4), colw=["32%", "20%", "14%", "17%", "17%"])
+    p10, p90, cs, aa = pt["money_p10"], pt["money_p90"], pt["w_caps_slow"], pt["w_ample_arrives"]
+    gr = [D_(v["ai_growth_2030"]) for v in raw.values()]
+    dk = max(abs(D_(v["k"]) - D_(raw["money"]["k_at_hurdle"])) for v in AV["shares_sensitivity"].values())
+    below = (D_(va["hurdle"]) - D_(raw["money_p10"]["irr_k0"])) * 100
+    above = (D_(raw["money_p90"]["irr_k1"]) - D_(va["hurdle"])) * 100
+    rvs = D_(fi["first_lien_b"]) / D_(co["market_value_b"])
+    return f"""
+<h3 id="avgo-street">What the market prices for Broadcom (19 December 2026)</h3>
+<p class="note pre">Conviction: low to medium. Broadcom{RSQ}s results, guides and outlooks, the share price and the Street{RSQ}s estimates come from search results {lb('Fs')}; the paths, values and k are ours {lb('E')}. Source: <code>supply/power_street/out/avgo_check.json</code>.</p>
+<p><b>Broadcom{RSQ}s share price pays for our custom-chip path only if about all of the 2030 AI rent is kept for good. At ${hu(d['price'], 2)} a buyer earns less than the cost of equity on our P50: {hu(i['money']['k0'], 1)}% a year if the AI margin goes back to normal after 2030, and {hu(i['money']['k1'], 1)}% if the 2030 AI rent is kept for good.</b> We valued Broadcom on its AI revenue by path, with the rent model{RSQ}s custom-chip margin: an AI operating margin of {hu(m['margin_2027_pct'])}% in 2027 and {hu(m['margin_2030_pct'])}% in 2030 on our P50. Then we asked how much of the 2030 AI rent the price keeps after 2030. k = 0 means the AI margin goes back to normal ({pc(rm['normal'][1])}); k = 1 means the 2030 AI margin is kept for good.</p>
+{keep(t)}
+<p class="note aft">Calendar years; Broadcom{RSQ}s fiscal year ends in early November. Weighted over the four worlds, a buyer earns {hu(ww['k0'], 1)}% (k = 0) to {hu(ww['k1'], 1)}% (k = 1). Other chips (${hu(co['other_semis_b'], 1)}B a year) and software (${hu(co['software_b']['2027'], 1)}B in 2027, +{pc(ci['software']['growth_to_2030'])} a year) are valued at their own margins ({pc(co['other_semis_margin'])} and {pc(co['software_margin'])}) on every path.</p>
+<ul>
+<li><b>Parts of the price</b> {lb('E')}. On our money path at {pc(va['hurdle'])}, the normal business (a {pc(rm['normal'][1])} AI margin in every year, with other chips and software at their own margins) is worth ${hu(pp['normal_business_b'])}B, {hu(pq['normal_business_b'])}% of the ${hu(d['market_value_b'])}B market value. The AI rent of 2027{NDASH}2030 adds ${hu(pp['rent_2027_2030_b'])}B ({hu(pq['rent_2027_2030_b'])}%). The other ${hu(pp['rent_after_2030_priced_b'])}B ({hu(pq['rent_after_2030_priced_b'])}%) is AI rent after 2030: the price needs a steady AI operating margin of {hu(d['steady_ai_margin_pct']['money'])}% after 2030, against {hu(m['margin_2030_pct'])}% in 2030 on our path.</li>
+<li><b>Earnings: we are a little below the Street.</b> Our calendar-2027 EPS is ${hu(e['money'], 2)} on the money path (${hu(e['money_p10'], 2)} at P10, ${hu(e['money_p90'], 2)} at P90) {lb('E')}. The Street{RSQ}s FY2027 EPS after the results is ${hu(se[0], 2)}{NDASH}{hu(se[1], 2)} {lb('Fs')}. Put on a calendar basis (${hu(sc[0], 2)}{NDASH}{hu(sc[1], 2)}), ours is {hu(-g[1])}{NDASH}{hu(-g[0])}% below it. At ${hu(d['price'], 2)} the stock trades at {hu(pe['money_2027'], 1)}{TIMES} our 2027 EPS and {hu(pe['street_fy2027'][0], 1)}{NDASH}{hu(pe['street_fy2027'][1], 1)}{TIMES} the Street{RSQ}s FY2027 EPS. On 2028 it trades at {hu(pe['money_2028'], 1)}{TIMES} our EPS (${hu(d['eps_2028']['money'], 2)}) and {hu(pe['broadcom_fy2028_view'], 1)}{TIMES} Broadcom{RSQ}s September view of FY2028 EPS (above ${hu(ci['fy28_ai_view_b']['eps_above'])}) {lb('E')}.</li>
+<li><b>What the price pays for</b> {lb('I')}. On our P50 a buyer reaches {pc(va['hurdle'])} a year only if about all of the 2030 AI rent is kept for good (k = {hu(k['money'], 2)}). Only Broadcom{RSQ}s own outlook (k = {hu(k['outlook'], 2)}) and the world where money is ample and power arrives (k = {hu(k['w_ample_arrives'], 2)}) leave room. When money caps chips and power is slow, the price needs {hu(raw['w_caps_slow']['k_at_hurdle'], 1)} times the 2030 AI rent kept for good.</li>
+<li><b>What to do.</b> {lb('I')} No new long on our money view: a buyer earns {hu(i['money']['k0'], 1)}{NDASH}{hu(i['money']['k1'], 1)}% a year on our P50, below the {pc(va['hurdle'])} cost of equity even if the rent lasts. On the same money view Nvidia gives {hu(nvi['k0'], 1)}{NDASH}{hu(nvi['k1'], 1)}%, so Nvidia is the better buy of the two. A short needs Broadcom to cut its FY2028 view of about ${hu(f8['broadcom_view'])}B toward our ${hu(f8['money'])}B, and we have no date for that; Broadcom{RSQ}s outlook gives {hu(i['outlook']['k0'], 1)}{NDASH}{hu(i['outlook']['k1'], 1)}%, and the world where money is ample and power arrives {hu(i['w_ample_arrives']['k0'], 1)}{NDASH}{hu(i['w_ample_arrives']['k1'], 1)}%. So we do not short on valuation alone. The skew is mildly negative: our P10 ({hu(i['money_p10']['k0'], 1)}% at k = 0) is about {_pts(below)} below the {pc(va['hurdle'])} cost of equity, and our P90 ({hu(i['money_p90']['k1'], 1)}% at k = 1) only about {_pts(above)} above it.</li>
+<li><b>The test in numbers: the Q2 FY2027 AI revenue guide (early March 2027).</b> Broadcom guides Q1 FY2027 AI revenue at ${hu(q1['ai_revenue_b'])}B (+209%) and raised its FY2027 AI outlook to ${hu(ol['value'])}B from ${hu(ol['before'])}B {lb('Fs')}. On a calendar basis that outlook is about ${hu(d['revenue_outlook_b']['2027'])}B, the same as our money path {lb('E')}. A Q2 FY2027 AI guide of about ${hu(rg['money'], 1)}B ({hu(rq['money'], 1)}% a quarter) tracks both; about ${hu(rg['money_p10'], 1)}B tracks our P10 and about ${hu(rg['money_p90'], 1)}B our P90 {lb('E')}. For 2028 the test is Broadcom{RSQ}s next FY2028 view: our money path gives about ${hu(f8['money'])}B of FY2028 AI revenue (${hu(f8['money_p10'])}{NDASH}{hu(f8['money_p90'])}B at P10{NDASH}P90), against its September view of about ${hu(f8['broadcom_view'])}B {lb('Fs')}. The ${hu(f8['broadcom_view'])}B needs Broadcom{RSQ}s XPUs to take about {pc(d['xpu_share_2028_outlook'])} of the custom-chip spend of the buyers it serves, above the plausible {pcr(*d['share_band'])} in {pc(d['p_above_band_2028'], 1)} of draws {lb('E')}.</li>
+<li><b>Bear and bull</b> {lb('E')}. Bear: on our P10 path (${hu(p10['rev_2027_b'])}B in 2027, ${hu(p10['rev_2030_b'])}B in 2030) a buyer earns {hu(i['money_p10']['k0'], 1)}{NDASH}{hu(i['money_p10']['k1'], 1)}%. When money caps chips and power is slow, the 2030 AI margin falls to {hu(cs['margin_2030_pct'])}% and a buyer earns {hu(i['w_caps_slow']['k0'], 1)}{NDASH}{hu(i['w_caps_slow']['k1'], 1)}%. Bull: on our P90 path (${hu(p90['rev_2027_b'])}B in 2027, ${hu(p90['rev_2030_b'])}B in 2030) a buyer earns {hu(i['money_p90']['k0'], 1)}{NDASH}{hu(i['money_p90']['k1'], 1)}%, and on Broadcom{RSQ}s outlook {hu(i['outlook']['k0'], 1)}{NDASH}{hu(i['outlook']['k1'], 1)}%. When money is ample and power arrives, the 2030 AI margin rises to {hu(aa['margin_2030_pct'])}% and a buyer earns {hu(i['w_ample_arrives']['k0'], 1)}{NDASH}{hu(i['w_ample_arrives']['k1'], 1)}%. Rack systems that carry more memory would lower the AI margin on every path; the first sign is the Q1 FY2027 gross margin guide (about {pc(q1['gross_margin'])}, from 73%) {lb('Fs')}.</li>
+<li><b>Vendor credit</b> {lb('Fs')} / {lb('I')}. Bank of America, Blackstone, Citi and Morgan Stanley committed ${hu(fi['spv_b'])}B to a vehicle that buys Broadcom{RSQ}s XPUs and networking and leases them to Anthropic, with deliveries from 2027. Broadcom gives the vehicle residual-value support equal to the first-lien part, reported at about ${hu(fi['first_lien_b'], 1)}B. If lease demand or chip values fall (as <a href="#gpurents">GPU rents</a> did in November), Broadcom pays up to that amount, about {pc(rvs)} of its market value. That is small against the price, but it shows that one large buyer needs vendor credit to buy. It sits in our worlds where money caps chips, not in our P50.</li>
+<li><b>Google</b> {lb('Fs')} / {lb('I')}. A November report said that Google cut its planned 2027 TPU orders from Broadcom. Citi said in December that Google is asking for more, not less, and puts Broadcom{RSQ}s sales to Google at $34.4B in FY2027 and $43.6B in FY2028. Alphabet is the largest buyer in our vendor lens. If Google moves part of its design work to another partner, Broadcom moves toward our P10, but the custom-chip spend does not change.</li>
+<li><b>Conviction: low to medium</b> that the price is rich against our path. The valuation settings move k more than our P10{NDASH}P90 does ({hu(k['money_p90'], 2)}{NDASH}{hu(k['money_p10'], 2)}): across {gm['points']} cases (cost of equity {pcr(va['cost_of_equity'][0], va['cost_of_equity'][-1])}, growth {pcr(va['growth'][0], va['growth'][-1])}, normal margin {pcr(rm['normal'][0], rm['normal'][-1])}, cash conversion {hu(va['cash_conversion'][0], 2)}{NDASH}{hu(va['cash_conversion'][-1], 2)}, price {chr(0xB1)}{pc(va['price_band'])}), k runs from {hu(d['grid_k'][0], 2)} to {hu(d['grid_k'][1], 2)} (median {hu(d['grid_k_median'], 2)}), with k {chr(0x2265)} 1 in {hu(d['grid_share_k_ge_1_pct'])}% {lb('E')}. At a {pc(rm['normal'][0])} normal margin k is {hu(nk['0.2'], 2)}; at {pc(rm['normal'][-1])} it is {hu(nk['0.3'], 2)}. With no fade after 2030 (growth at {pc(va['growth'][1])} from 2031), k is {hu(nf['money'], 2)} and a buyer earns {hu(inf['money']['k0'], 1)}{NDASH}{hu(inf['money']['k1'], 1)}%. What would change it: the Q2 FY2027 AI guide against ${hu(rg['money_p10'], 1)}B, ${hu(rg['money'], 1)}B and ${hu(rg['money_p90'], 1)}B; Broadcom{RSQ}s next FY2028 view against ${hu(f8['broadcom_view'])}B; Google{RSQ}s TPU orders; and the AI margin as rack systems carry more memory.</li>
+</ul>
+<p class="note aft">Method {lb('E')}: value = owner cash flow for 2027{NDASH}2030, then five fade years (2031{NDASH}2035) in which AI growth falls in a straight line to {pc(va['growth'][1])}, then a perpetuity that grows {pc(va['growth'][1])} a year; less net debt (${hu(d['net_debt_b'], 1)}B), plus the cash from 2 November to 31 December less the December dividend (${hu(d['stub_cash_b'], 1)}B). The fade is ours: on every path AI revenue still grows {pcr(min(gr), max(gr))} in 2030. Owner cash flow = (AI revenue {TIMES} AI margin + other chips {TIMES} {pc(co['other_semis_margin'])} + software {TIMES} {pc(co['software_margin'])}) {TIMES} (1 {MINUS} {pc(va['tax_rate'])} tax) {TIMES} {hu(va['cash_conversion'][1], 2)} cash conversion. The AI margin is the normal {pc(rm['normal'][1])} plus the rent model{RSQ}s excess margin (rent {chr(0xF7)} revenue): {hu(xs['2027'], 1)}%, {hu(xs['2028'], 1)}%, {hu(xs['2029'], 1)}% and {hu(xs['2030'], 1)}% in 2027{NDASH}2030 ({hu(d['excess_now_pct'], 1)}% now). After 2030 it is the normal margin plus k {TIMES} the 2030 excess margin. AI revenue = the custom-chip spend of the buyers Broadcom serves (Alphabet, Meta, Anthropic and OpenAI) {TIMES} a {pc(d['xpu_share_2027'])} XPU share (the share that Broadcom{RSQ}s own 2027 outlook takes) + AI networking. The price, the guides, the outlooks and the Street{RSQ}s EPS come from search snippets {lb('Fs')}. The share count ({hu(sh['value'])} million; {hu(sh['range'][0])}{NDASH}{hu(sh['range'][1])} in the range) moves k by {hu(dk, 2)} at most.</p>"""
+
+
 # ---------------------------------------------------------------- GPU rents (WP58, 18 December 2026) ----
 def gpu_rent_block():
     """GPU rents against a rented GB300's break-even, and what a fall in rents does to the money side (WP58)."""
@@ -1940,7 +2026,7 @@ def sec_means():
           "2027 capex guides (28 January and 4 February 2027). TSMC results (14 January). Power delivered in 2027 (the counts of JLL, Wood Mackenzie and CBRE, each quarter). Energization data each month (EIA-860M)."],
          ["Scarcity pays the whole chain. Memory and Nvidia earn the most, so they are the way to own the theme.",
           f"Memory and Nvidia earn {pc(mem_nv)} of the rent now. It is also the part that turns first. NAND goes to surplus in 2027 ({pc(nand['p_surplus'])} of runs). Standard DRAM contract prices fall from 1Q 2028 in the base case. Nvidia’s rent falls when money binds: ${bn(nv['2027'][1])}B in 2027, ${bn(nv['2030'][1])}B in 2030. The part that still rises is contracted or grows with volume: TSMC, the custom-chip partners and the power side. Its share rises from {pc(rise26)} to {pc(rise30)} by 2030.",
-          f"TrendForce contract prices each quarter. SK hynix and Samsung results (late January). Nvidia’s gross margin against the 71{NDASH}72% guide and its Q1 FY2028 revenue guide against about ${hu(NV['display']['rule_q1_guide_b']['money'])}B (late February). The 2028 HBM talks (2H 2027)."],
+          f"TrendForce contract prices each quarter. SK hynix and Samsung results (late January). Nvidia’s gross margin against the 71{NDASH}72% guide and its Q1 FY2028 revenue guide against about ${hu(NV['display']['rule_q1_guide_b']['money'])}B (late February). Broadcom’s Q2 FY2027 AI revenue guide against about ${hu(AV['display']['rule_q2_ai_guide_b']['money'], 1)}B (early March). The 2028 HBM talks (2H 2027)."],
          ["If AI is overbuilt, the hyperscalers pay for it.",
           f"They carry the largest share and can afford it: their idle-power charges in 2030 are {hu(ip30['ig4']['cash_pct_of_2028_ocf'][1], 1)}% of operating cash flow at P50 and {hu(ip30['ig4']['cash_pct_of_2028_ocf'][2], 1)}% at P90. The weak points are Oracle ({hu(ip30['oracle']['cash_pct_of_2028_ocf'][1], 1)}% at P50, {hu(ip30['oracle']['cash_pct_of_2028_ocf'][2], 1)}% at P90) and every paper that depends on the labs’ ability to pay: neocloud bonds, loans on lab sites, landlord CMBS and ABS.",
           "Oracle lease commitments: $263B not yet started at 30 November, against $288B at 31 August (10-Q); the next 10-Q is due in March 2027. Stargate delivery against plan. OpenAI and Anthropic funding rounds."]],
@@ -1969,7 +2055,7 @@ def sec_means():
           lk(("Custom-chip partners (Broadcom; Marvell, MediaTek, Alchip, GUC)", link_path("custom_asic")),
              ("TSMC (leading-edge logic, CoWoS)", link_path("tsmc"))),
           f"Custom accelerators grow from {hu(cu26, 1)} GW in 2026 to {hu(cu30, 1)} GW in 2030 worldwide. Nvidia stays at {nv_rng} a year from 2027 {lb('E')}. TSMC is the only source at the leading edge; reports point to price rises of up to 10% from January 2027 {lb('Fs')}.",
-          f"Broadcom’s fiscal 2027 AI revenue guide ($125B) {lb('F2')}; TSMC results and 2027 prices (January)"],
+          f"Broadcom’s Q2 FY2027 AI revenue guide (early March 2027) against about ${hu(AV['display']['rule_q2_ai_guide_b']['money'], 1)}B, our money path {lb('E')}; TSMC results and 2027 prices (January)"],
          [("Contracted one more year", "kw"), lk(("HBM (SK hynix, Samsung, Micron)", link_path("memory_hbm"))),
           f"2027 is under contract: the blended price rises 121% (TrendForce) {lb('F')}. The makers’ 2027 bits are {pc(hb['planned_over_needed']['2027'][1])} above what our chip count needs (about ${hu(hb['excess_2027_value_b'][1])}B of product).",
           "The 2028 HBM talks in 2H 2027: a price cut or a volume cut says that buyers hold stock"],
@@ -2493,6 +2579,7 @@ def sec_rent():
 {turbine_street_block()}
 {ipp_street_block()}
 {nvda_street_block()}
+{avgo_street_block()}
 <h3>What moves the pool</h3>
 {tc}
 <h3>The price valve: what a fall in chip prices buys when money binds</h3>
@@ -2849,7 +2936,7 @@ def sec_solid():
 <li>TSMC N3 and N2 capacity rests on search-result text. It is the least well read of the links that can set 2027.</li>
 <li>Correlations (0.7 from year to year, 0.3 between chips and power) and the 30% weight on the government-pace case are set by judgment.</li>
 <li>The weights of the reconciled view are set by judgment too. With equal weight on each of the 20 worlds the 2028 figure is {pce(RB['equal_weights']['p_chips_bind']['2028'])}, against {pce(RB['reconciled']['p_chips_bind']['2028'])}. Most outside figures came from press reports and search summaries, not from the primary notes.</li>
-<li>No market-price feed. The credit check (section 1), the turbine, plant-owner and Nvidia checks (section 4) and the memory check (section 5) use prices and estimates reported in the press; for other equity the work cannot say what is in the price.</li>
+<li>No market-price feed. The credit check (section 1), the turbine, plant-owner, Nvidia and Broadcom checks (section 4) and the memory check (section 5) use prices and estimates reported in the press; for other equity the work cannot say what is in the price.</li>
 </ul>
 </div>
 </div>
@@ -2898,6 +2985,9 @@ CATALYSTS = [
     ("Late Feb 2027 (est. 24 Feb)", "Nvidia Q4 FY2027 results and the Q1 FY2028 guide", "Gross margin against the 71–72% guide; the fiscal 2028 outlook, about $" + hue(_NVL["outlook_cy_b_p10_p50_p90"][1]) + "B of data-center revenue in calendar 2027, against the $" + hue(_NVL["funded_b_p10_p50_p90"][1]) + "B that our buyers fund; the Q1 FY2028 revenue guide against about $" + hu(NV["display"]["rule_q1_guide_b"]["money"]) + "B (our money path) and about $" + hu(NV["display"]["rule_q1_guide_b"]["outlook"]) + "B (Nvidia’s outlook)",
      "A lower margin is the price valve at work. An outlook at or above that level says that money is ample. At $" + hu(NV["display"]["price"], 2) + " the share price already pays for our money path; a guide of $140B or more says money is above our P50 (section 4)"),
     ("Feb–Mar 2027, quarterly", "Year-end counts of JLL, Wood Mackenzie and CBRE", "US data-center capacity delivered and under construction. A 2027 pace of 26 GW or more (about 6.5 GW a quarter) supports our power path; 23 GW or less supports the outside median", "Decides whether power arrives or is slow. With the capex guides it selects one of the four worlds in the table above"),
+    ("Early Mar 2027 (est.)", "Broadcom Q1 FY2027 results, the Q2 FY2027 AI revenue guide and the fiscal 2028 view",
+     "The Q2 FY2027 AI revenue guide against about $" + hu(AV["display"]["rule_q2_ai_guide_b"]["money"], 1) + "B (our money path and Broadcom’s own outlook), about $" + hu(AV["display"]["rule_q2_ai_guide_b"]["money_p10"], 1) + "B (our P10) and about $" + hu(AV["display"]["rule_q2_ai_guide_b"]["money_p90"], 1) + "B (our P90); the fiscal 2028 AI view against about $" + hu(AV["display"]["rule_fy2028_ai_b"]["broadcom_view"]) + "B (our money path gives about $" + hu(AV["display"]["rule_fy2028_ai_b"]["money"]) + "B); the gross margin as rack systems carry more memory",
+     "Near $" + hu(AV["display"]["rule_q2_ai_guide_b"]["money_p10"], 1) + "B, or a fiscal 2028 view cut toward $" + hu(AV["display"]["rule_fy2028_ai_b"]["money"]) + "B: toward chips (money) as the limit. Above about $" + hu(AV["display"]["rule_q2_ai_guide_b"]["money_p90"], 1) + "B with about $" + hu(AV["display"]["rule_fy2028_ai_b"]["broadcom_view"]) + "B held: the buyers Broadcom serves fund more custom chips than our money path. At $" + hu(AV["display"]["price"], 2) + " the share price needs about all of the 2030 AI rent kept for good (section 4)"),
     ("Each quarter of 2027", "TrendForce contract prices", "NAND should fall from 1Q 2027; standard DRAM first falls in 1Q 2028", "A DRAM fall in 4Q 2027 is the bear case (2028 pool about $" + hu(R["cases"]["memory_turns_in_4q27"]["pool_b"]["2028"][1]) + "B)"),
     ("31 May 2027", "Texas legislative session ends", "Rules for large loads and on-site gas; any stop on new data-center power", "Decides whether Texas on-site projects are financeable, and whether a stop reaches 2028 power (Texas is " + pcr(_TX8["share"], _TX8["share_high"]) + " of it)"),
     ("2H 2027", "The 2028 HBM talks", "Volume and price for 2028", "A cut says that buyers hold stock from the 2027 contracts"),

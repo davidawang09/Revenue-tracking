@@ -119,7 +119,7 @@
    "p_sets_us_additions": null,
    "status": "calibrated to 2026 shipments (not a limit)",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+   "rent_note": "Buyers pay the rent: about 36% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
   },
   {
    "link_id": "nand",
@@ -390,7 +390,7 @@
    "p_sets_us_additions": 0.325,
    "status": "binds",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+   "rent_note": "Buyers pay the rent: about 36% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
   },
   {
    "link_id": "nand",
@@ -445,7 +445,7 @@
    "p_sets_us_additions": 0.05,
    "status": "tight",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Merchant accelerators: rent now about $122B a year (88-145); 2028 $121B, 2030 $92B by the rule; new-business pricing index 0.74 in 2028 (2026 = 1); Custom-chip design partners: rent now about $20B a year (12-27); 2028 $42B, 2030 $60B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Merchant accelerators: rent now about $122B a year (88-145); 2028 $121B, 2030 $92B by the rule; new-business pricing index 0.74 in 2028 (2026 = 1); Custom-chip design partners: rent now about $31B a year (26-36); 2028 $67B, 2030 $98B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "racks",
@@ -715,7 +715,7 @@
    "p_sets_us_additions": 0.841,
    "status": "binds",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+   "rent_note": "Buyers pay the rent: about 36% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
   },
   {
    "link_id": "nand",
@@ -770,7 +770,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Merchant accelerators: rent now about $122B a year (88-145); 2028 $121B, 2030 $92B by the rule; new-business pricing index 0.74 in 2028 (2026 = 1); Custom-chip design partners: rent now about $20B a year (12-27); 2028 $42B, 2030 $60B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Merchant accelerators: rent now about $122B a year (88-145); 2028 $121B, 2030 $92B by the rule; new-business pricing index 0.74 in 2028 (2026 = 1); Custom-chip design partners: rent now about $31B a year (26-36); 2028 $67B, 2030 $98B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "racks",
@@ -951,7 +951,7 @@
    "p_sets_us_additions": null,
    "status": "sets the chip level (physical ceilings not built for 2029-2030)",
    "source": "supply/money/out/money_balance.json (WS21) through gap model v4.11",
-   "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+   "rent_note": "Buyers pay the rent: about 36% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
   },
   {
    "link_id": "nand",
@@ -1061,7 +1061,7 @@
    "p_sets_us_additions": null,
    "status": "sets the chip level (physical ceilings not built for 2029-2030)",
    "source": "supply/money/out/money_balance.json (WS21) through gap model v4.11",
-   "rent_note": "Buyers pay the rent: about 35% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+   "rent_note": "Buyers pay the rent: about 36% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
   },
   {
    "link_id": "nand",

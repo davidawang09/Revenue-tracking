@@ -1,0 +1,1316 @@
+{
+ "_about": "WP73: what Broadcom's share price pays for, against our money path for its AI revenue and the rent model's custom-chip rent. Every number here is E (computed); inputs carry their own labels in avgo_street.json.",
+ "as_of": "2026-12-19",
+ "valuation_date": "2026-12-18",
+ "valuation": {
+  "cost_of_equity": [
+   0.09,
+   0.1,
+   0.11
+  ],
+  "growth": [
+   0.01,
+   0.02,
+   0.03
+  ],
+  "tax_rate": 0.17,
+  "cash_conversion": [
+   0.72,
+   0.8,
+   0.88
+  ],
+  "hurdle": 0.1,
+  "price_band": 0.1,
+  "fade_years": 5,
+  "basis": "Value of the shares = owner cash flow for 2027-2030 on each path, then five fade years (2031-2035) in which AI revenue growth falls in a straight line from the path's 2030 growth to g, then a perpetuity that grows at g; less net debt, plus the cash earned from 2 November to 31 December 2026 less the December dividend. Owner cash flow = (AI revenue x AI operating margin + other semiconductor revenue x its margin + software revenue x its margin) x (1 - tax) x cash conversion. AI operating margin = the normal margin + the excess margin of the rent model (rent / revenue) for each year; after 2030 = the normal margin + k x the 2030 excess margin. k = 0: the AI margin returns to normal after 2030; k = 1: the 2030 excess margin is kept for good. Mid-year discounting from the valuation date. The fade is ours (E): on every path Broadcom's AI revenue still grows about 13-19% in 2030 (custom chips take share), so a perpetuity at g from 2031 would cut the value in an abrupt way; the check also shows the value with no fade. Tax 17%: Q4 FY2026 non-GAAP net income $19.27B against non-GAAP operating income of $23.6B less about $0.34B of net interest (E from F2). Cash conversion 0.72-0.88, central 0.80: FY2026 free cash flow $45.3B against non-GAAP net income $57.9B is 0.78 before stock pay, in a year of large working-capital growth; stock pay is a larger share of profit at Broadcom than at Nvidia (E). Growth after the fade 1-3%, central 2% (E). Cost of equity 9-11% (E). Net interest for EPS: 4% on the $58.8B of debt principal less 3.5% on the cash (E). Price band +/-10% around the close for the grid (E)."
+ },
+ "company": {
+  "price": 391.05,
+  "price_date": "2026-12-18",
+  "shares_m": 4930.0,
+  "market_value_b": 1927.9,
+  "net_debt_b": 28.6,
+  "net_interest_b": 1.351,
+  "stub_cash_b": 7.74,
+  "other_semis_b": 16.936,
+  "other_semis_margin": 0.6627,
+  "software_b": {
+   "2027": 35.63,
+   "2028": 37.41,
+   "2029": 39.28,
+   "2030": 41.25
+  },
+  "software_margin": 0.83,
+  "ai_margin_allowed_by_segment": [
+   0.5739,
+   0.6309
+  ]
+ },
+ "rent_model": {
+  "run_rate_b": 89.2,
+  "run_rate_over_2026": 1.274,
+  "margin_now": [
+   0.58,
+   0.6,
+   0.62
+  ],
+  "normal": [
+   0.2,
+   0.25,
+   0.3
+  ],
+  "rent_now_b": 31.2,
+  "rent_path_p50_b": {
+   "2027": 52.3,
+   "2028": 67.0,
+   "2029": 82.0,
+   "2030": 97.6
+  },
+  "volume_index_p50": {
+   "2027": 1.6875981161695446,
+   "2028": 2.17425431711146,
+   "2029": 2.668759811616954,
+   "2030": 3.178963893249607
+  },
+  "reported_multiplier_p50": {
+   "2027": 1.0,
+   "2028": 1.0,
+   "2029": 1.0,
+   "2030": 1.0
+  },
+  "excess_now": 0.35,
+  "state_used": {
+   "2027": "tight",
+   "2028": "tight",
+   "2029": "tight",
+   "2030": "tight"
+  }
+ },
+ "money_view": {
+  "xpu_share_held": 0.59,
+  "networking_ratio": {
+   "2027": 0.3301,
+   "2028": 0.3388,
+   "2029": 0.3388,
+   "2030": 0.3388
+  },
+  "served_spend_b": [
+   {
+    "2027": 150.0,
+    "2028": 183.0,
+    "2029": 224.6,
+    "2030": 267.6
+   },
+   {
+    "2027": 174.0,
+    "2028": 227.0,
+    "2029": 278.6,
+    "2030": 331.9
+   },
+   {
+    "2027": 201.0,
+    "2028": 277.0,
+    "2029": 340.0,
+    "2030": 405.0
+   }
+  ],
+  "vendor_lens_ai_b": {
+   "2027": [
+    132.0,
+    137.0,
+    142.0
+   ],
+   "2028": [
+    222.0,
+    245.0,
+    265.0
+   ]
+  },
+  "outlook_xpu_share_2028": 0.804,
+  "p_share_above_band": {
+   "2027": 0.085,
+   "2028": 0.785
+  },
+  "band": [
+   0.45,
+   0.7
+  ],
+  "basis": "Broadcom AI revenue = XPU revenue + AI networking. XPU revenue = the custom-chip spend of the buyers that Broadcom serves (the vendor lens: Alphabet, Meta, Anthropic, OpenAI) x the XPU share of that spend held at its 2027 P50 (0.59, the share that Broadcom's own calendar-2027 outlook takes, inside the plausible 0.45-0.70). Networking = XPU revenue x the vendor lens's networking-to-XPU ratio for the year (2027 and 2028; 2029-2030 at 2028's). 2029-2030 served spend = 2028's x the growth of all buyers' custom spend (the rent model's custom_spend driver). P10 and P90 use the served spend at P10 and P90 with the same share (E)."
+ },
+ "paths": {
+  "money": {
+   "label": "our money path (served custom spend, P50)",
+   "revenue_b": {
+    "2027": 136.5,
+    "2028": 179.3,
+    "2029": 220.1,
+    "2030": 262.2
+   },
+   "excess_margin": {
+    "2027": 0.3474,
+    "2028": 0.3455,
+    "2029": 0.3445,
+    "2030": 0.3442
+   },
+   "ai_margin": {
+    "2027": 0.5974,
+    "2028": 0.5955,
+    "2029": 0.5945,
+    "2030": 0.5942
+   },
+   "ai_rent_b": {
+    "2027": 47.4,
+    "2028": 61.9,
+    "2029": 75.8,
+    "2030": 90.2
+   },
+   "op_income_b": {
+    "2027": 122.4,
+    "2028": 149.0,
+    "2029": 174.7,
+    "2030": 201.2
+   },
+   "ai_growth_2030": 0.1912,
+   "irr_k0": 0.0661,
+   "irr_k1": 0.0979,
+   "k_at_hurdle": 1.076,
+   "k_reading": "about the 2030 AI rent kept for good",
+   "value_k0_b": 1137.1,
+   "value_k1_b": 1872.3,
+   "value_normal_b": 989.3,
+   "steady_ai_margin": 0.6202,
+   "no_fade": {
+    "k_at_hurdle": 1.7025,
+    "irr_k0": 0.0591,
+    "irr_k1": 0.0844
+   }
+  },
+  "money_p10": {
+   "label": "our money path, served custom spend at P10",
+   "revenue_b": {
+    "2027": 117.7,
+    "2028": 144.5,
+    "2029": 177.4,
+    "2030": 211.3
+   },
+   "excess_margin": {
+    "2027": 0.3474,
+    "2028": 0.3455,
+    "2029": 0.3445,
+    "2030": 0.3442
+   },
+   "ai_margin": {
+    "2027": 0.5974,
+    "2028": 0.5955,
+    "2029": 0.5945,
+    "2030": 0.5942
+   },
+   "ai_rent_b": {
+    "2027": 40.9,
+    "2028": 49.9,
+    "2029": 61.1,
+    "2030": 72.7
+   },
+   "op_income_b": {
+    "2027": 111.1,
+    "2028": 128.4,
+    "2029": 149.3,
+    "2030": 171.0
+   },
+   "ai_growth_2030": 0.1912,
+   "irr_k0": 0.0599,
+   "irr_k1": 0.0864,
+   "k_at_hurdle": 1.587,
+   "k_reading": "more than the 2030 AI rent kept for good",
+   "value_k0_b": 987.1,
+   "value_k1_b": 1579.8,
+   "value_normal_b": 866.3,
+   "steady_ai_margin": 0.7964,
+   "no_fade": {
+    "k_at_hurdle": 2.3922,
+    "irr_k0": 0.0542,
+    "irr_k1": 0.075
+   }
+  },
+  "money_p90": {
+   "label": "our money path, served custom spend at P90",
+   "revenue_b": {
+    "2027": 157.7,
+    "2028": 218.8,
+    "2029": 268.6,
+    "2030": 319.9
+   },
+   "excess_margin": {
+    "2027": 0.3474,
+    "2028": 0.3455,
+    "2029": 0.3445,
+    "2030": 0.3442
+   },
+   "ai_margin": {
+    "2027": 0.5974,
+    "2028": 0.5955,
+    "2029": 0.5945,
+    "2030": 0.5942
+   },
+   "ai_rent_b": {
+    "2027": 54.8,
+    "2028": 75.6,
+    "2029": 92.5,
+    "2030": 110.1
+   },
+   "op_income_b": {
+    "2027": 135.0,
+    "2028": 172.6,
+    "2029": 203.5,
+    "2030": 235.5
+   },
+   "ai_growth_2030": 0.1912,
+   "irr_k0": 0.0733,
+   "irr_k1": 0.1105,
+   "k_at_hurdle": 0.692,
+   "k_reading": "part of the 2030 AI rent after 2030",
+   "value_k0_b": 1307.5,
+   "value_k1_b": 2204.6,
+   "value_normal_b": 1129.1,
+   "steady_ai_margin": 0.488,
+   "no_fade": {
+    "k_at_hurdle": 1.1848,
+    "irr_k0": 0.0648,
+    "irr_k1": 0.095
+   }
+  },
+  "rent_link": {
+   "label": "the rent model's link path (Broadcom keeps its 2026 share of all custom spend)",
+   "revenue_b": {
+    "2027": 150.5,
+    "2028": 193.9,
+    "2029": 238.1,
+    "2030": 283.6
+   },
+   "excess_margin": {
+    "2027": 0.3474,
+    "2028": 0.3455,
+    "2029": 0.3445,
+    "2030": 0.3442
+   },
+   "ai_margin": {
+    "2027": 0.5974,
+    "2028": 0.5955,
+    "2029": 0.5945,
+    "2030": 0.5942
+   },
+   "ai_rent_b": {
+    "2027": 52.3,
+    "2028": 67.0,
+    "2029": 82.0,
+    "2030": 97.6
+   },
+   "op_income_b": {
+    "2027": 130.7,
+    "2028": 157.8,
+    "2029": 185.3,
+    "2030": 214.0
+   },
+   "ai_growth_2030": 0.1912,
+   "irr_k0": 0.0688,
+   "irr_k1": 0.1027,
+   "k_at_hurdle": 0.912,
+   "k_reading": "about the 2030 AI rent kept for good",
+   "value_k0_b": 1202.6,
+   "value_k1_b": 1997.8,
+   "value_normal_b": 1042.1,
+   "steady_ai_margin": 0.5639,
+   "no_fade": {
+    "k_at_hurdle": 1.4821,
+    "irr_k0": 0.0613,
+    "irr_k1": 0.0884
+   }
+  },
+  "w_caps_arrives": {
+   "label": "world: Money caps chips, power arrives",
+   "revenue_b": {
+    "2027": 134.0,
+    "2028": 178.7,
+    "2029": 218.8,
+    "2030": 258.3
+   },
+   "excess_margin": {
+    "2027": 0.3486,
+    "2028": 0.3446,
+    "2029": 0.344,
+    "2030": 0.344
+   },
+   "ai_margin": {
+    "2027": 0.5986,
+    "2028": 0.5946,
+    "2029": 0.594,
+    "2030": 0.594
+   },
+   "ai_rent_b": {
+    "2027": 46.7,
+    "2028": 61.6,
+    "2029": 75.3,
+    "2030": 88.8
+   },
+   "op_income_b": {
+    "2027": 121.0,
+    "2028": 148.5,
+    "2029": 173.8,
+    "2030": 198.9
+   },
+   "ai_growth_2030": 0.1805,
+   "irr_k0": 0.0652,
+   "irr_k1": 0.0961,
+   "k_at_hurdle": 1.14,
+   "k_reading": "about the 2030 AI rent kept for good",
+   "value_k0_b": 1117.1,
+   "value_k1_b": 1828.1,
+   "value_normal_b": 971.0,
+   "steady_ai_margin": 0.6423,
+   "no_fade": {
+    "k_at_hurdle": 1.7451,
+    "irr_k0": 0.0587,
+    "irr_k1": 0.0837
+   }
+  },
+  "w_ample_arrives": {
+   "label": "world: Money is ample, power arrives",
+   "revenue_b": {
+    "2027": 143.5,
+    "2028": 221.4,
+    "2029": 269.3,
+    "2030": 313.9
+   },
+   "excess_margin": {
+    "2027": 0.3482,
+    "2028": 0.4009,
+    "2029": 0.4638,
+    "2030": 0.5351
+   },
+   "ai_margin": {
+    "2027": 0.5982,
+    "2028": 0.6509,
+    "2029": 0.7138,
+    "2030": 0.7851
+   },
+   "ai_rent_b": {
+    "2027": 50.0,
+    "2028": 88.8,
+    "2029": 124.9,
+    "2030": 168.0
+   },
+   "op_income_b": {
+    "2027": 126.7,
+    "2028": 186.4,
+    "2029": 236.1,
+    "2030": 291.9
+   },
+   "ai_growth_2030": 0.1659,
+   "irr_k0": 0.0728,
+   "irr_k1": 0.1259,
+   "k_at_hurdle": 0.467,
+   "k_reading": "part of the 2030 AI rent after 2030",
+   "value_k0_b": 1315.1,
+   "value_k1_b": 2626.8,
+   "value_normal_b": 1087.9,
+   "steady_ai_margin": 0.5,
+   "no_fade": {
+    "k_at_hurdle": 0.7398,
+    "irr_k0": 0.0657,
+    "irr_k1": 0.1104
+   }
+  },
+  "w_ample_slow": {
+   "label": "world: Money is ample, power is slow",
+   "revenue_b": {
+    "2027": 143.5,
+    "2028": 208.4,
+    "2029": 240.2,
+    "2030": 271.2
+   },
+   "excess_margin": {
+    "2027": 0.3482,
+    "2028": 0.3446,
+    "2029": 0.3442,
+    "2030": 0.3446
+   },
+   "ai_margin": {
+    "2027": 0.5982,
+    "2028": 0.5946,
+    "2029": 0.5942,
+    "2030": 0.5946
+   },
+   "ai_rent_b": {
+    "2027": 50.0,
+    "2028": 71.8,
+    "2029": 82.7,
+    "2030": 93.5
+   },
+   "op_income_b": {
+    "2027": 126.7,
+    "2028": 166.2,
+    "2029": 186.5,
+    "2030": 206.7
+   },
+   "ai_growth_2030": 0.1294,
+   "irr_k0": 0.0648,
+   "irr_k1": 0.0953,
+   "k_at_hurdle": 1.175,
+   "k_reading": "about the 2030 AI rent kept for good",
+   "value_k0_b": 1122.0,
+   "value_k1_b": 1807.8,
+   "value_normal_b": 961.8,
+   "steady_ai_margin": 0.655,
+   "no_fade": {
+    "k_at_hurdle": 1.5815,
+    "irr_k0": 0.0603,
+    "irr_k1": 0.0866
+   }
+  },
+  "w_caps_slow": {
+   "label": "world: Money caps chips, power is slow",
+   "revenue_b": {
+    "2027": 134.0,
+    "2028": 170.9,
+    "2029": 201.3,
+    "2030": 230.4
+   },
+   "excess_margin": {
+    "2027": 0.3486,
+    "2028": 0.2997,
+    "2029": 0.2595,
+    "2030": 0.2251
+   },
+   "ai_margin": {
+    "2027": 0.5986,
+    "2028": 0.5497,
+    "2029": 0.5095,
+    "2030": 0.4751
+   },
+   "ai_rent_b": {
+    "2027": 46.7,
+    "2028": 51.2,
+    "2029": 52.2,
+    "2030": 51.9
+   },
+   "op_income_b": {
+    "2027": 121.0,
+    "2028": 136.2,
+    "2029": 146.4,
+    "2030": 154.9
+   },
+   "ai_growth_2030": 0.1447,
+   "irr_k0": 0.0601,
+   "irr_k1": 0.0781,
+   "k_at_hurdle": 2.395,
+   "k_reading": "more than the 2030 AI rent kept for good",
+   "value_k0_b": 992.2,
+   "value_k1_b": 1382.8,
+   "value_normal_b": 881.5,
+   "steady_ai_margin": 0.7891,
+   "no_fade": {
+    "k_at_hurdle": 3.258,
+    "irr_k0": 0.0556,
+    "irr_k1": 0.0707
+   }
+  },
+  "outlook": {
+   "label": "Broadcom's outlook for 2027-2028, then all buyers' custom spend",
+   "revenue_b": {
+    "2027": 137.0,
+    "2028": 245.0,
+    "2029": 300.7,
+    "2030": 358.2
+   },
+   "excess_margin": {
+    "2027": 0.3474,
+    "2028": 0.3455,
+    "2029": 0.3445,
+    "2030": 0.3442
+   },
+   "ai_margin": {
+    "2027": 0.5974,
+    "2028": 0.5955,
+    "2029": 0.5945,
+    "2030": 0.5942
+   },
+   "ai_rent_b": {
+    "2027": 47.6,
+    "2028": 84.6,
+    "2029": 103.6,
+    "2030": 123.3
+   },
+   "op_income_b": {
+    "2027": 122.6,
+    "2028": 188.2,
+    "2029": 222.6,
+    "2030": 258.3
+   },
+   "ai_growth_2030": 0.1912,
+   "irr_k0": 0.0776,
+   "irr_k1": 0.1181,
+   "k_at_hurdle": 0.518,
+   "k_reading": "part of the 2030 AI rent after 2030",
+   "value_k0_b": 1407.4,
+   "value_k1_b": 2411.9,
+   "value_normal_b": 1216.4,
+   "steady_ai_margin": 0.4283,
+   "no_fade": {
+    "k_at_hurdle": 0.951,
+    "irr_k0": 0.0684,
+    "irr_k1": 0.1015
+   }
+  }
+ },
+ "worlds_irr": {
+  "caps_arrives": {
+   "p_world": 0.3575,
+   "irr_k0": 0.0652,
+   "irr_k1": 0.0961
+  },
+  "ample_arrives": {
+   "p_world": 0.2925,
+   "irr_k0": 0.0728,
+   "irr_k1": 0.1259
+  },
+  "ample_slow": {
+   "p_world": 0.1575,
+   "irr_k0": 0.0648,
+   "irr_k1": 0.0953
+  },
+  "caps_slow": {
+   "p_world": 0.1925,
+   "irr_k0": 0.0601,
+   "irr_k1": 0.0781
+  }
+ },
+ "worlds_weighted_irr": {
+  "irr_k0": 0.0664,
+  "irr_k1": 0.1012
+ },
+ "parts_of_price_b": {
+  "normal_business_b": 989.3,
+  "rent_2027_2030_b": 147.8,
+  "rent_after_2030_priced_b": 790.8
+ },
+ "eps_2027": {
+  "money": 20.375,
+  "money_p10": 18.481,
+  "money_p90": 22.506,
+  "outlook": 20.421,
+  "rent_link": 21.782
+ },
+ "eps_2028": {
+  "money": 24.865,
+  "outlook": 31.451
+ },
+ "street": {
+  "fy2027_eps": [
+   {
+    "who": "Citi",
+    "value": 19.96,
+    "date": "December 2026",
+    "label": "F2",
+    "note": "raised 8%; FY2027 revenue $179B (raised 6%); FY2028 unchanged; target $515"
+   },
+   {
+    "who": "Bernstein",
+    "value": 19.48,
+    "date": "December 2026",
+    "label": "F2",
+    "note": "from $18.63; FY2027 revenue $176.1B (from $167.2B); target cut to $475 from $575"
+   }
+  ],
+  "fy2027_revenue_b": [
+   {
+    "who": "Citi",
+    "value": 179.0,
+    "label": "F2"
+   },
+   {
+    "who": "Bernstein",
+    "value": 176.1,
+    "label": "F2"
+   }
+  ],
+  "fy2028_eps": {
+   "who": "Broadcom (September view)",
+   "value": 30.0,
+   "note": "above $30",
+   "label": "F2"
+  },
+  "targets": [
+   {
+    "who": "Citi",
+    "value": 515.0,
+    "label": "F2"
+   },
+   {
+    "who": "Bernstein",
+    "value": 475.0,
+    "before": 575.0,
+    "label": "F2"
+   },
+   {
+    "who": "Melius",
+    "value": 420.0,
+    "fy2029_eps": 34.25,
+    "multiple": 12.0,
+    "label": "F2"
+   }
+  ],
+  "cy_factor_2027": 1.08,
+  "basis": "FY2027 runs from November 2026 to October 2027; calendar 2027 drops November-December 2026 and adds November-December 2027. On the vendor lens, calendar-2027 AI revenue is about 10% above the FY2027 outlook ($137B against $125B) and AI is about 70% of revenue, so calendar-2027 EPS is about 8% above FY2027 EPS (E). Citi named Broadcom its top compute chip pick for 2027 (Stocktwits). Melius's $420 target is about 12x its FY2029 EPS of $34.25 (Investing.com)."
+ },
+ "eps_gap_money_vs_street_cy": [
+  -0.0548,
+  -0.0315
+ ],
+ "pe": {
+  "money_2027": 19.19,
+  "street_fy2027": [
+   19.59,
+   20.07
+  ],
+  "broadcom_fy2028_view": 13.04,
+  "money_2028": 15.73,
+  "outlook_2028": 12.43
+ },
+ "grid_money": {
+  "points": 243,
+  "k_min": -0.0425,
+  "k_p10": 0.4766,
+  "k_median": 1.0709,
+  "k_p90": 1.7995,
+  "k_max": 2.649,
+  "share_k_at_or_above_0": 0.9959,
+  "share_k_at_or_above_1": 0.5309,
+  "irr_points": 81,
+  "irr_none": 0,
+  "irr_k0": [
+   0.0439,
+   0.0917
+  ],
+  "irr_k1": [
+   0.0724,
+   0.1267
+  ]
+ },
+ "shares_sensitivity": {
+  "4880": {
+   "k": 1.049,
+   "irr_k0": 0.0666
+  },
+  "4940": {
+   "k": 1.0809,
+   "irr_k0": 0.066
+  }
+ },
+ "normal_sensitivity": {
+  "0.2": {
+   "normal": 0.2,
+   "k": 1.25,
+   "steady_ai_margin": 0.6302,
+   "irr_k0": 0.0604,
+   "irr_k1": 0.0929
+  },
+  "0.25": {
+   "normal": 0.25,
+   "k": 1.0756,
+   "steady_ai_margin": 0.6202,
+   "irr_k0": 0.0661,
+   "irr_k1": 0.0979
+  },
+  "0.3": {
+   "normal": 0.3,
+   "k": 0.9012,
+   "steady_ai_margin": 0.6102,
+   "irr_k0": 0.0718,
+   "irr_k1": 0.1028
+  }
+ },
+ "reading_rule": {
+  "q2_fy27": {
+   "money_p10": {
+    "cy2027_ai_b": 117.7136,
+    "q_growth": 1.0577,
+    "q2_fy27_ai_b": 27.5003,
+    "fy2027_ai_b": 113.3529
+   },
+   "money": {
+    "cy2027_ai_b": 136.5478,
+    "q_growth": 1.1283,
+    "q2_fy27_ai_b": 29.3364,
+    "fy2027_ai_b": 125.7862
+   },
+   "money_p90": {
+    "cy2027_ai_b": 157.7362,
+    "q_growth": 1.1986,
+    "q2_fy27_ai_b": 31.1641,
+    "fy2027_ai_b": 139.2913
+   },
+   "outlook": {
+    "cy2027_ai_b": 137.0,
+    "q_growth": 1.1299,
+    "q2_fy27_ai_b": 29.3779,
+    "fy2027_ai_b": 126.0795
+   }
+  },
+  "fy2028_ai_b": {
+   "money_p10": 133.8,
+   "money": 166.0,
+   "money_p90": 202.6,
+   "broadcom_view": 230.0
+  },
+  "basis": "Calendar-2027 AI revenue = Q1 FY2027 AI revenue ($26B guide) x (1/3 for January 2027 + q + q^2 + q^3 + 2/3 x q^4 for November-December 2027), where q is a steady quarter-on-quarter growth (E). Solve q for each 2027 path; the Q2 FY2027 AI revenue guide (early March 2027) that each path needs = $26B x q. For 2028 the test is Broadcom's next FY2028 AI view: our money path's calendar-2028 AI revenue / 1.08 (the money model's FY2028-to-calendar factor, E) against the $230B of September."
+ },
+ "financing": {
+  "spv_b": 63.0,
+  "first_lien_b": 43.5,
+  "label": "F2",
+  "what": "Bank of America, Blackstone, Citi and Morgan Stanley committed $63B to a special-purpose vehicle that buys Broadcom's XPUs and networking products and leases them to Anthropic, with deliveries from 2027; Broadcom gives the vehicle residual-value support equal to the first-lien part, reported at about $43.5B (October 2026; Benzinga; InvestTimes; Yahoo Finance).",
+  "reading": "Broadcom carries part of the value risk of the chips it sells to one buyer: if lease demand or chip values fall (as GPU rents did in November, WP58), Broadcom pays up to the support amount. At $43.5B it is 2% of the market value: small against the price, large as a sign that the buyer needs vendor credit to buy. It sits in our money caps chips worlds, not in our P50."
+ },
+ "signals": [
+  {
+   "id": "q4_beat_and_raise",
+   "what": "Q4 FY2026 revenue $35.4B and AI revenue $22.3B (+245%); FY2027 AI outlook raised to $125B from $115B; Q1 FY2027 AI guide $26B (+209%) (Broadcom; Futurum)",
+   "label": "F2",
+   "reading": "On a calendar basis the FY2027 outlook is about our 2027 path: the money model's vendor lens puts it at $137B, inside the plausible share of the custom-chip spend of the buyers Broadcom serves (0.59; P(above the band) 8.5%)."
+  },
+  {
+   "id": "fy28_view",
+   "what": "Broadcom's September view of about $230B of FY2028 AI revenue and FY2028 EPS above $30; not restated in December (Dataconomy; AI Stock Wire)",
+   "label": "F2",
+   "reading": "The 2028 test. On our money path the XPUs take 59% of the served buyers' custom-chip spend; the $230B needs about 80%, above the plausible 45-70% in 78.5% of draws (vendor lens). Our path gives about $166B for FY2028."
+  },
+  {
+   "id": "margin_mix",
+   "what": "Gross margin 73% in Q4 FY2026 and about 71% guided for Q1 FY2027 as more AI revenue carries memory content; operating margin held at about 66% (Broadcom; Futurum)",
+   "label": "F2",
+   "reading": "The segment figures put the AI operating margin near 60% now (E), not the 40-54% that the rent model used before WP73. Rack systems with more pass-through memory would take it lower; the check's normal-margin grid covers part of that."
+  },
+  {
+   "id": "anthropic_spv",
+   "what": "A $63B vehicle buys Broadcom XPUs and networking for lease to Anthropic from 2027; Broadcom gives residual-value support equal to the first lien, reported at about $43.5B (Benzinga; InvestTimes)",
+   "label": "F2",
+   "reading": "Vendor credit: the buyer's money is not all its own. It fits our money caps chips worlds; it is a tail risk of up to about 2% of the market value, not a P50 cost."
+  },
+  {
+   "id": "google_orders",
+   "what": "A November report said Google cut its planned 2027 TPU orders from Broadcom; Citi said in December that Google is asking for more, not less, and puts Broadcom's sales to Google at $34.4B in FY2027 and $43.6B in FY2028 (Stocktwits)",
+   "label": "F2",
+   "reading": "Alphabet is the largest served buyer in the vendor lens. Our path holds the XPU share of served spend at 0.59; a share lost to another design partner at Google moves Broadcom toward the money P10, not the custom-chip spend."
+  },
+  {
+   "id": "street_after_results",
+   "what": "After the results: FY2027 EPS $19.96 (Citi, raised 8%) and $19.48 (Bernstein, from $18.63); FY2027 revenue $179B and $176.1B; targets $515 (Citi), $475 (Bernstein, cut from $575), $420 (Melius, about 12x its FY2029 EPS of $34.25) (Stocktwits; TechFlow Post; Investing.com)",
+   "label": "F2",
+   "reading": "The Street raised its estimates and cut its multiples. Compare our calendar-2027 EPS and the P/E in the check."
+  },
+  {
+   "id": "capital_return",
+   "what": "FY2026 free cash flow $45.3B; dividend up 11% to $0.72 a quarter; a new $20B buyback through 2027; $8.3B of debt repaid in FY2026; net debt about $28.6B (Broadcom; GuruFocus)",
+   "label": "F2",
+   "reading": "The payout does not change the path. Net debt is about 1.5% of the market value."
+  }
+ ],
+ "display": {
+  "price": 391.05,
+  "market_value_b": 1928.0,
+  "net_debt_b": 28.6,
+  "stub_cash_b": 7.7,
+  "irr_pct": {
+   "money": {
+    "k0": 6.6,
+    "k1": 9.8
+   },
+   "money_p10": {
+    "k0": 6.0,
+    "k1": 8.6
+   },
+   "money_p90": {
+    "k0": 7.3,
+    "k1": 11.1
+   },
+   "rent_link": {
+    "k0": 6.9,
+    "k1": 10.3
+   },
+   "w_caps_arrives": {
+    "k0": 6.5,
+    "k1": 9.6
+   },
+   "w_ample_arrives": {
+    "k0": 7.3,
+    "k1": 12.6
+   },
+   "w_ample_slow": {
+    "k0": 6.5,
+    "k1": 9.5
+   },
+   "w_caps_slow": {
+    "k0": 6.0,
+    "k1": 7.8
+   },
+   "outlook": {
+    "k0": 7.8,
+    "k1": 11.8
+   }
+  },
+  "irr_no_fade_pct": {
+   "money": {
+    "k0": 5.9,
+    "k1": 8.4
+   },
+   "outlook": {
+    "k0": 6.8,
+    "k1": 10.1
+   }
+  },
+  "k_no_fade": {
+   "money": 1.7,
+   "outlook": 0.95
+  },
+  "worlds_weighted_irr_pct": {
+   "k0": 6.6,
+   "k1": 10.1
+  },
+  "k_at_10pct": {
+   "money": 1.08,
+   "money_p10": 1.59,
+   "money_p90": 0.69,
+   "rent_link": 0.91,
+   "w_caps_arrives": 1.14,
+   "w_ample_arrives": 0.47,
+   "w_ample_slow": 1.18,
+   "w_caps_slow": 2.4,
+   "outlook": 0.52
+  },
+  "k_reading_money": "about the 2030 AI rent kept for good",
+  "steady_ai_margin_pct": {
+   "money": 62.0,
+   "outlook": 43.0
+  },
+  "ai_margin_pct_money": {
+   "2027": 60.0,
+   "2028": 60.0,
+   "2029": 59.0,
+   "2030": 59.0
+  },
+  "excess_pct_money": {
+   "2027": 34.7,
+   "2028": 34.5,
+   "2029": 34.4,
+   "2030": 34.4
+  },
+  "excess_now_pct": 35.0,
+  "margin_now_pct": 60.0,
+  "normal_pct": 25.0,
+  "m_nai_pct": 66.0,
+  "ai_margin_allowed_pct": [
+   57.0,
+   63.0
+  ],
+  "paths_table": {
+   "money": {
+    "label": "our money path (served custom spend, P50)",
+    "rev_2027_b": 137.0,
+    "rev_2028_b": 179.0,
+    "rev_2029_b": 220.0,
+    "rev_2030_b": 262.0,
+    "margin_2027_pct": 60.0,
+    "margin_2030_pct": 59.0,
+    "growth_2030_pct": 19.0
+   },
+   "money_p10": {
+    "label": "our money path, served custom spend at P10",
+    "rev_2027_b": 118.0,
+    "rev_2028_b": 145.0,
+    "rev_2029_b": 177.0,
+    "rev_2030_b": 211.0,
+    "margin_2027_pct": 60.0,
+    "margin_2030_pct": 59.0,
+    "growth_2030_pct": 19.0
+   },
+   "money_p90": {
+    "label": "our money path, served custom spend at P90",
+    "rev_2027_b": 158.0,
+    "rev_2028_b": 219.0,
+    "rev_2029_b": 269.0,
+    "rev_2030_b": 320.0,
+    "margin_2027_pct": 60.0,
+    "margin_2030_pct": 59.0,
+    "growth_2030_pct": 19.0
+   },
+   "rent_link": {
+    "label": "the rent model's link path (Broadcom keeps its 2026 share of all custom spend)",
+    "rev_2027_b": 151.0,
+    "rev_2028_b": 194.0,
+    "rev_2029_b": 238.0,
+    "rev_2030_b": 284.0,
+    "margin_2027_pct": 60.0,
+    "margin_2030_pct": 59.0,
+    "growth_2030_pct": 19.0
+   },
+   "w_caps_arrives": {
+    "label": "world: Money caps chips, power arrives",
+    "rev_2027_b": 134.0,
+    "rev_2028_b": 179.0,
+    "rev_2029_b": 219.0,
+    "rev_2030_b": 258.0,
+    "margin_2027_pct": 60.0,
+    "margin_2030_pct": 59.0,
+    "growth_2030_pct": 18.0
+   },
+   "w_ample_arrives": {
+    "label": "world: Money is ample, power arrives",
+    "rev_2027_b": 144.0,
+    "rev_2028_b": 221.0,
+    "rev_2029_b": 269.0,
+    "rev_2030_b": 314.0,
+    "margin_2027_pct": 60.0,
+    "margin_2030_pct": 79.0,
+    "growth_2030_pct": 17.0
+   },
+   "w_ample_slow": {
+    "label": "world: Money is ample, power is slow",
+    "rev_2027_b": 144.0,
+    "rev_2028_b": 208.0,
+    "rev_2029_b": 240.0,
+    "rev_2030_b": 271.0,
+    "margin_2027_pct": 60.0,
+    "margin_2030_pct": 59.0,
+    "growth_2030_pct": 13.0
+   },
+   "w_caps_slow": {
+    "label": "world: Money caps chips, power is slow",
+    "rev_2027_b": 134.0,
+    "rev_2028_b": 171.0,
+    "rev_2029_b": 201.0,
+    "rev_2030_b": 230.0,
+    "margin_2027_pct": 60.0,
+    "margin_2030_pct": 48.0,
+    "growth_2030_pct": 14.0
+   },
+   "outlook": {
+    "label": "Broadcom's outlook for 2027-2028, then all buyers' custom spend",
+    "rev_2027_b": 137.0,
+    "rev_2028_b": 245.0,
+    "rev_2029_b": 301.0,
+    "rev_2030_b": 358.0,
+    "margin_2027_pct": 60.0,
+    "margin_2030_pct": 59.0,
+    "growth_2030_pct": 19.0
+   }
+  },
+  "revenue_money_b": {
+   "2027": 137.0,
+   "2028": 179.0,
+   "2029": 220.0,
+   "2030": 262.0
+  },
+  "revenue_rent_link_b": {
+   "2027": 151.0,
+   "2028": 194.0,
+   "2029": 238.0,
+   "2030": 284.0
+  },
+  "revenue_outlook_b": {
+   "2027": 137.0,
+   "2028": 245.0,
+   "2029": 301.0,
+   "2030": 358.0
+  },
+  "rent_money_b": {
+   "2027": 47.0,
+   "2028": 62.0,
+   "2029": 76.0,
+   "2030": 90.0
+  },
+  "parts_b": {
+   "normal_business_b": 989.0,
+   "rent_2027_2030_b": 148.0,
+   "rent_after_2030_priced_b": 791.0
+  },
+  "parts_pct": {
+   "normal_business_b": 51.0,
+   "rent_2027_2030_b": 8.0,
+   "rent_after_2030_priced_b": 41.0
+  },
+  "eps_2027": {
+   "money": 20.38,
+   "money_p10": 18.48,
+   "money_p90": 22.51,
+   "outlook": 20.42,
+   "rent_link": 21.78
+  },
+  "eps_2028": {
+   "money": 24.87,
+   "outlook": 31.45
+  },
+  "street_fy2027_eps": [
+   19.48,
+   19.96
+  ],
+  "street_cy2027_eps": [
+   21.04,
+   21.56
+  ],
+  "eps_gap_money_vs_street_pct": [
+   -5.0,
+   -3.0
+  ],
+  "pe": {
+   "money_2027": 19.2,
+   "street_fy2027": [
+    19.6,
+    20.1
+   ],
+   "broadcom_fy2028_view": 13.0,
+   "money_2028": 15.7,
+   "outlook_2028": 12.4
+  },
+  "company_2027": {
+   "revenue_b": 189.0,
+   "op_margin_pct": 65.0
+  },
+  "grid_k": [
+   -0.04,
+   2.65
+  ],
+  "grid_k_median": 1.07,
+  "grid_share_k_ge_0_pct": 100.0,
+  "grid_share_k_ge_1_pct": 53.0,
+  "grid_irr_k0_pct": [
+   4.4,
+   9.2
+  ],
+  "grid_irr_k1_pct": [
+   7.2,
+   12.7
+  ],
+  "normal_k": {
+   "0.2": 1.25,
+   "0.25": 1.08,
+   "0.3": 0.9
+  },
+  "normal_irr_k0_pct": {
+   "0.2": 6.0,
+   "0.25": 6.6,
+   "0.3": 7.2
+  },
+  "rule_q2_ai_guide_b": {
+   "money_p10": 27.5,
+   "money": 29.3,
+   "money_p90": 31.2,
+   "outlook": 29.4
+  },
+  "rule_q_growth_pct": {
+   "money_p10": 5.8,
+   "money": 12.8,
+   "money_p90": 19.9,
+   "outlook": 13.0
+  },
+  "rule_fy2028_ai_b": {
+   "money_p10": 134.0,
+   "money": 166.0,
+   "money_p90": 203.0,
+   "broadcom_view": 230.0
+  },
+  "xpu_share_2027": 0.59,
+  "xpu_share_2028_outlook": 0.804,
+  "p_above_band_2028": 0.785,
+  "p_above_band_2027": 0.085,
+  "share_band": [
+   0.45,
+   0.7
+  ],
+  "_about": "Rounded half-up once from the raw values, to the places that the doc and the summary report show."
+ },
+ "checks": [
+  {
+   "check": "the rent model's run rate is 4 x the Q4 FY2026 AI revenue",
+   "ok": true,
+   "detail": [
+    89.2,
+    22.3
+   ]
+  },
+  {
+   "check": "WP73: the rent model's AI margin now (P10-P90) lies inside what the reported 61% segment margin allows for other semiconductors at 50-80%",
+   "ok": true,
+   "detail": {
+    "margin_now": [
+     0.58,
+     0.6,
+     0.62
+    ],
+    "allowed": [
+     0.5739,
+     0.6309
+    ]
+   }
+  },
+  {
+   "check": "the other-semiconductor margin implied at the P50 AI margin lies in 50-80%",
+   "ok": true,
+   "detail": 0.6627
+  },
+  {
+   "check": "the money path's 2027 AI revenue is within 1% of the vendor lens's calendar-2027 P50",
+   "ok": true,
+   "detail": [
+    136.55,
+    137.0
+   ]
+  },
+  {
+   "check": "the money path holds the XPU share of served spend inside the plausible band",
+   "ok": true,
+   "detail": [
+    0.59,
+    [
+     0.45,
+     0.7
+    ]
+   ]
+  },
+  {
+   "check": "the outlook's 2028 XPU share of served spend is above the band (vendor lens)",
+   "ok": true,
+   "detail": [
+    0.804,
+    [
+     0.45,
+     0.7
+    ],
+    0.785
+   ]
+  },
+  {
+   "check": "the money path's AI revenue grows every year",
+   "ok": true,
+   "detail": {
+    "2027": 136.5,
+    "2028": 179.3,
+    "2029": 220.1,
+    "2030": 262.2
+   }
+  },
+  {
+   "check": "the excess margin from the rent path is within 0.01 of (margin now - normal) x the multiplier",
+   "ok": true,
+   "detail": {
+    "2027": [
+     0.3474,
+     0.35
+    ],
+    "2028": [
+     0.3455,
+     0.35
+    ],
+    "2029": [
+     0.3445,
+     0.35
+    ],
+    "2030": [
+     0.3442,
+     0.35
+    ]
+   }
+  },
+  {
+   "check": "the rent model's reported volume index is the driver / the run-rate factor",
+   "ok": true,
+   "detail": {
+    "2027": [
+     1.69,
+     1.688
+    ],
+    "2028": [
+     2.18,
+     2.174
+    ],
+    "2029": [
+     2.67,
+     2.669
+    ],
+    "2030": [
+     3.18,
+     3.179
+    ]
+   }
+  },
+  {
+   "check": "our calendar-2027 operating margin on the money path is within 2 points of the Q1 FY2027 guide",
+   "ok": true,
+   "detail": [
+    0.6471,
+    0.66
+   ]
+  },
+  {
+   "check": "value is linear in k",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the value at the solved k equals the market value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the return at the solved k equals the cost of equity used to solve it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the return is higher at k = 1 than at k = 0 on every path",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the parts of the price add up to the market value",
+   "ok": true,
+   "detail": 1927.877
+  },
+  {
+   "check": "growth below the cost of equity on the whole grid",
+   "ok": true,
+   "detail": [
+    0.03,
+    0.09
+   ]
+  },
+  {
+   "check": "with no fade the value equals one perpetuity from 2031 (the Nvidia check's form), and the fade adds value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the reading rule's growth solves calendar 2027 for each target",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the Q2 FY2027 AI guide rises from the money P10 to the money P90",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Q1 FY2027 has 91 days and 60 of them fall in 2026",
+   "ok": true,
+   "detail": [
+    91,
+    60
+   ]
+  },
+  {
+   "check": "the worlds' probabilities sum to 1",
+   "ok": true,
+   "detail": 1.0
+  }
+ ],
+ "checks_failed": []
+}

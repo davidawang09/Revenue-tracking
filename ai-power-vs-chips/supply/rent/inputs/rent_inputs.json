@@ -694,9 +694,9 @@
       89.2
      ],
      "margin_now": [
-      0.4,
-      0.47,
-      0.54
+      0.58,
+      0.6,
+      0.62
      ],
      "margin_normal": [
       0.2,
@@ -705,7 +705,7 @@
      ],
      "measured": true,
      "label": "F2 revenue, E margin",
-     "basis": "Q4 FY2026 AI revenue $22.3B x4 (F2). Margin: semiconductor gross margin about 65% (F2); custom accelerators carry a lower gross margin than the rest, so the AI operating margin is taken at 40-54% (E). Normal: design-service peers at 20-30% (E)."
+     "basis": "Q4 FY2026 AI revenue $22.3B x4 (F2). Margin (WP73, 2026-12-19): the semiconductor segment earned an operating margin of 61% on $26.5B of revenue in Q4 FY2026, at a gross margin of about 65% (F2). With the other $4.2B of semiconductors at 50-80%, the AI operating margin is 57-63% (E); taken at 58-62%, P50 60%. Before WP73 it was taken at 40-54%, below what the segment allows. XPUs carry a lower gross margin than networking, and more memory content in AI revenue takes the Q1 FY2027 gross margin guide about 2 points lower, to about 71% (F2). Normal: design-service peers at 20-30% (E)."
     }
    ],
    "forward": {

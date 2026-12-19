@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 49,
- "n_files": 293,
+ "n_assets": 50,
+ "n_files": 297,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1354,7 +1354,7 @@
     "supply/labor/inputs/outside_check_inputs.json::semianalysis.state_peaks": 3,
     "supply/labor/inputs/mechanical_inputs.json::occupations": 3
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
@@ -2051,7 +2051,7 @@
     },
     {
      "path": "supply/rent/inputs/rent_inputs.json",
-     "what": "Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers; from WP43, three PJM backup-rule cases in their forward rent); from WP72, for seven parts, `run_rate_over_2026` (the run rate over the 2026 average) with its range and basis"
+     "what": "Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers; from WP43, three PJM backup-rule cases in their forward rent); from WP72, for seven parts, `run_rate_over_2026` (the run rate over the 2026 average) with its range and basis; from WP73, the custom-chip margin now at 58-62% (P50 60%), from Broadcom's 61% chip-segment margin"
     },
     {
      "path": "supply/rent/out/rent_balance.json",
@@ -2059,7 +2059,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 236704,
+   "bytes": 237416,
    "record_counts": {
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
@@ -2212,13 +2212,13 @@
     }
    ],
    "n_files": 4,
-   "bytes": 170624,
+   "bytes": 170631,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 79,
     "catalog/out/audit_2027_2028.json::rent_2027_2028.links": 15
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
@@ -2557,7 +2557,7 @@
     "chain/out/chain.json::step4_revenue_b": 7,
     "chain/inputs/chain_inputs.json::_sources": 26
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
@@ -2957,6 +2957,60 @@
     "supply/power_street/inputs/nvda_street.json::street.fy2028_eps": 3
    },
    "last_commit": "2026-12-19",
+   "access_check": null
+  },
+  {
+   "id": "avgo_street_check",
+   "ws": "WP73",
+   "title": "Broadcom: what the share price pays for, against our money path for its AI revenue and the rent model's custom-chip rent (as of 2026-12-19)",
+   "side": "chips",
+   "link": "custom-chip design partners (custom_asic)",
+   "record": "path (9: our money path at P10, P50 and P90 of the served buyers' custom-chip spend; the rent model's link path; the four worlds of the reconciliation; Broadcom's outlook for 2027-2028, then all buyers' custom spend) x year (2027-2030, five fade years, then a perpetuity): AI revenue, AI operating margin (normal + the rent model's excess margin), other semiconductors and software, owner cash flow, the return at today's price for k = 0 and k = 1 (k = the share of the 2030 AI excess margin kept after 2030), with and without the fade, the k that the price pays for at a 10% cost of equity and the steady AI margin it means; the parts of the price (normal business, 2027-2030 AI rent, AI rent after 2030); calendar-2027 and 2028 EPS and P/E against the Street's FY2027 EPS and Broadcom's FY2028 view; a grid (cost of equity, growth, normal margin, cash conversion, price); the AI margin that the reported segment margin allows; reading rules for the Q2 FY2027 AI guide (early March 2027) and the FY2028 AI view; the vendor financing for Anthropic; signals (7)",
+   "count": [
+    "supply/power_street/inputs/avgo_street.json::sources",
+    "supply/power_street/inputs/avgo_street.json::signals",
+    "supply/power_street/inputs/avgo_street.json::street.fy2027_eps"
+   ],
+   "paths": [
+    "supply/power_street/avgo_check.py",
+    "supply/power_street/inputs/avgo_street.json",
+    "supply/power_street/out/avgo_check.json",
+    "supply/power_street/out/avgo_check.md"
+   ],
+   "source": "Broadcom's Q4 FY2026 results, segment margins, balance sheet and Q1 FY2027 guide (9 December 2026), its FY2027 AI outlook and its September FY2028 view, the 18 December close, the Street's FY2027 EPS and targets after the results, and the October 2026 financing vehicle for Anthropic, as search snippets (Broadcom, SEC 8-K, PR Newswire, TelecomTV, Benzinga, Yahoo Finance, FourWeekMBA, guptadeepak.com, GuruFocus, Futurum, The Next Platform, Dataconomy, Crypto Briefing, AI Stock Wire, Stock Analysis, Chip Dispatch, Stocktwits, TechFlow Post, Investing.com, InvestTimes); the money model (vendor lens) and the rent model (custom-chip link, worlds)",
+   "source_type": "company results and guides, filings, press, quote and estimate pages; model outputs",
+   "host": "search snippets (no page opened in full)",
+   "access": "session",
+   "as_of": "2026-12-19",
+   "label": "F2 / E / S",
+   "gap": "No price feed: the close of 18 December 2026 from quote pages. The diluted share count (4,930 million) is our estimate from reported net income and EPS. The segment margins come from summaries of the release, not the release itself. The Street's FY2028 EPS is Broadcom's own September view; the FY2027 EPS figures are from two banks. The cost of equity (9-11%), growth (1-3%), cash conversion (0.72-0.88), the five-year fade and the stub cash are estimates; the rent model's margin path is P50 only. The residual-value support for the Anthropic vehicle is not valued.",
+   "feeds": "reads the money model and the rent model (inputs and output) and feeds nothing back; the main tab's Broadcom section, position table and seventy-seventh change log; the rent tab's market-check note; the database tab",
+   "files": [
+    {
+     "path": "supply/power_street/avgo_check.py",
+     "what": "WP73 check (2026-12-19; no random draws): what Broadcom's share price pays for, against our money path and the rent model's custom-chip rent. AI revenue on nine paths (our money path at P10 / P50 / P90 of the served buyers' custom-chip spend x the XPU share, plus networking; the rent model's link path; the four worlds; Broadcom's outlook for 2027-2028, then all buyers' custom spend); AI operating margin = normal + the rent model's excess margin; other chips at the margin that gives the reported 61% segment margin and software at 83%; owner cash flow to 2030, a five-year fade of AI growth to g, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; EPS and P/E against the Street's FY2027 EPS; a grid; reading rules for the Q2 FY2027 AI guide and the next fiscal 2028 AI view; a check that the rent model's AI margin fits the segment margin. Output `supply/power_street/out/avgo_check.json` and `.md`; feeds no model"
+    },
+    {
+     "path": "supply/power_street/inputs/avgo_street.json",
+     "what": "WP73 inputs (hand-kept): valuation settings, company facts (price, shares, cash, debt, Q4 FY2026 results by segment, the Q1 FY2027 guide, the fiscal 2027 AI outlook and the fiscal 2028 view, capital return), the Street's FY2027 EPS and targets, the Anthropic vehicle and its residual-value support, the reading-rule settings, 7 signals and 25 sources, each with its label"
+    },
+    {
+     "path": "supply/power_street/out/avgo_check.json",
+     "what": "Output of the WP73 check: paths, returns, k, parts of the price, EPS and P/E, grid, sensitivities, reading rules, the vehicle, signals, checks and a `display` block"
+    },
+    {
+     "path": "supply/power_street/out/avgo_check.md",
+     "what": "Summary tables of the WP73 check"
+    }
+   ],
+   "n_files": 4,
+   "bytes": 104984,
+   "record_counts": {
+    "supply/power_street/inputs/avgo_street.json::sources": 25,
+    "supply/power_street/inputs/avgo_street.json::signals": 7,
+    "supply/power_street/inputs/avgo_street.json::street.fy2027_eps": 2
+   },
+   "last_commit": null,
    "access_check": null
   }
  ],

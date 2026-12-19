@@ -4754,6 +4754,187 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Broadcom: what the share price pays for, and the rent model's custom-chip margin (WP73; 2026-12-19)
+
+Result [I]: at $391.05 (close of 18 December 2026) a buyer of Broadcom earns
+about 6.6% a year if our P50 money path holds and the AI margin goes back to
+normal after 2030, and 9.8% if the 2030 AI rent is kept for good. Both are
+below our 10% cost of equity. The price pays for our path with about all of
+the 2030 AI rent kept for good (k 1.08 at 10%), or for Broadcom's own outlook
+(fiscal 2027 AI revenue $125B; about $230B in fiscal 2028) with about half of
+it (k 0.52). Our calendar-2027 EPS ($20.38) is only 3-5% below the Street's
+FY2027 EPS put on a calendar basis, so we differ from the Street on 2028 and
+after, not on 2027. On our model the price leaves no margin of safety: no new
+long. Of the two chip makers, Nvidia (8.9-10.8% at $119.22, WP71) is the
+better buy on our path. Conviction in the reading: low to medium. The call,
+its weights and its conviction do not change; the rent model does (below).
+
+The fix [E]: the check found that the rent model's custom-chip margin was
+too low. The rent model took Broadcom's AI operating margin at 40-54% (P50
+47%). In Q4 FY2026 Broadcom's semiconductor segment earned a 61% operating
+margin on $26.5B of revenue, and $22.3B of that revenue was AI [F, secondary].
+If the other $4.2B of chip revenue earns 50-80%, the AI margin is 57-63%. At
+47%, the other chips would need a margin of about 135%, which is not
+possible. The consolidated figures agree: a gross margin of 73%, software at
+a 94% gross and 83% operating margin, and $23.6B of non-GAAP operating
+income give a chip-segment operating margin of about 61% and a gross margin
+of about 66%. The rent model now uses 58-62% (P50 60%), in
+`supply/rent/inputs/rent_inputs.json` (the part "Broadcom AI semiconductors"
+of `custom_asic`, with the derivation in its basis). The normal margin stays at 20-30% (P50
+25%). With the fix our calendar-2027 EPS is 3-5% below the Street's; at 47%
+it was 8-10% below.
+
+Rent by link, P50, $B (was -> now):
+
+| Line | 2026 (now) | 2027 | 2028 | 2030 |
+| --- | --- | --- | --- | --- |
+| Custom chips (Broadcom) | 19.7 -> 31.2 | 32.9 -> 52.3 | 41.7 -> 67.0 | 59.6 -> 97.6 |
+| Foundry and custom (group) | 50.4 -> 62.1 | 69.2 -> 88.7 | 81.5 -> 106.7 | 103.5 -> 140.8 |
+| Pool | 852.9 -> 864.5 | 1,161.2 -> 1,180.6 | 1,160.7 -> 1,185.5 | 1,052.6 -> 1,089.6 |
+| Inside the AI bill | 268.8 -> 280.5 | 395.8 -> 415.2 | 394.0 -> 418.9 | 375.4 -> 412.7 |
+| Reconciled over the four worlds | 852.9 -> 864.5 | 1,162.4 -> 1,182.1 | 1,216.4 -> 1,242.4 | 1,154.9 -> 1,191.5 |
+
+What it means [I]:
+- Custom chips now earn as much rent as TSMC: $31B a year now (P10-P90
+  $26-36B). Their rent passes Nvidia's in 2030 in the inside view ($98B
+  against $92B). In the four worlds the 2028
+  custom-chip rent runs from $55B to $96B (was $34-60B).
+- Memory's share of the pool falls from 73% in 2026 to 70% in 2030 (was 74%
+  and 73%). The share of custom chips, the foundry and the power side rises
+  from 12% to 20% (was 11% and 18%).
+- The chip side earns 94-95% of the 2028 pool in each world (was 93-95%).
+  By 2030 foundry and custom earn more than Nvidia in all four worlds; where
+  money caps chips and power is slow, the two are about level ($82B and
+  $81B).
+- The cases keep their order. 2028: memory shortage to 2030 $1,553.8B,
+  memory turns in 4Q27 $987.8B, Nvidia keeps pricing $1,204.8B, TSMC
+  reprices twice $1,192.5B, power orders stop $1,175.4B. 2030: memory
+  shortage $2,534.3B (was $2,497.3B).
+- The money model, the gap model and the call do not read the rent model,
+  so they do not change. The Nvidia, memory, turbine and plant-owner checks
+  keep their numbers (the Nvidia check reads only the merchant-GPU link).
+
+Method [E] (`supply/power_street/avgo_check.py`):
+- AI revenue paths for 2027-2030: our money path (the custom-chip spend of
+  the buyers Broadcom serves, from the money model's vendor lens, x the XPU
+  share 0.59, plus networking at the Q4 FY2026 ratio; P10 / P50 / P90:
+  $118 / 137 / 158B in 2027); the rent model's link path (Broadcom keeps its
+  2026 share of all custom spend: $151B); the four worlds of the
+  reconciliation; Broadcom's outlook for 2027-2028, then all buyers' custom
+  spend ($137B in 2027, $245B in calendar 2028).
+- AI operating margin = the normal 25% + the rent model's excess margin: 60%
+  in 2027 to 59% in 2030 on our path (48% in 2030 where money caps chips and
+  power is slow; 79% where money is ample and power arrives). Other chips
+  ($16.9B a year) earn the margin that, with the AI margin, gives the
+  reported 61% segment margin (66%); software ($35.6B, +5% a year to 2030)
+  earns 83%.
+- Owner cash flow = operating income x (1 - 17% tax) x 0.80 cash
+  conversion (grid 0.72-0.88). After 2030, AI growth fades over five years
+  from the path's 2030 growth (about 19%) to g = 2%, then a perpetuity with
+  the normal margin + k x the 2030 excess margin. Less net debt ($28.6B),
+  plus the cash from 2 November to 31 December 2026 less the December
+  dividend ($7.7B). Mid-year discounting.
+
+The return at today's price, by path [E] (AI revenue in $B, AI operating
+margin in brackets):
+
+| Path | 2027 | 2030 | Return, k = 0 | Return, k = 1 | k at 10% |
+|---|---|---|---|---|---|
+| Our money path at P10 | 118 (60%) | 211 (59%) | 6.0% | 8.6% | 1.59 |
+| Our money path (P50) | 137 (60%) | 262 (59%) | 6.6% | 9.8% | 1.08 |
+| Our money path at P90 | 158 (60%) | 320 (59%) | 7.3% | 11.1% | 0.69 |
+| The rent model's link path | 151 (60%) | 284 (59%) | 6.9% | 10.3% | 0.91 |
+| World: money caps chips, power is slow | 134 (60%) | 230 (48%) | 6.0% | 7.8% | 2.40 |
+| World: money caps chips, power arrives | 134 (60%) | 258 (59%) | 6.5% | 9.6% | 1.14 |
+| World: money is ample, power is slow | 144 (60%) | 271 (59%) | 6.5% | 9.5% | 1.18 |
+| World: money is ample, power arrives | 144 (60%) | 314 (79%) | 7.3% | 12.6% | 0.47 |
+| Broadcom's outlook, then all buyers' custom spend | 137 (60%) | 358 (59%) | 7.8% | 11.8% | 0.52 |
+
+- Weighted over the four worlds: 6.6% (k = 0) and 10.1% (k = 1).
+- The parts of the $1,928B price on our money path at 10%: the normal
+  business $989B (51%); the AI rent of 2027-2030 $148B (8%); the AI rent
+  after 2030 that the price pays for $791B (41%). The price needs a steady
+  AI operating margin of 62% after 2030, against 59% in 2030 on our path.
+- With no fade (one perpetuity at g from 2031, the Nvidia check's form): k
+  1.70 and 5.9-8.4% on our path.
+- EPS and P/E at $391.05: 19.2x our calendar-2027 EPS ($20.38; P10 $18.48,
+  P90 $22.51); 19.6-20.1x the Street's FY2027 EPS ($19.48-19.96); 13.0x
+  Broadcom's fiscal 2028 view of EPS above $30; 15.7x our calendar-2028 EPS
+  ($24.87), 12.4x on the outlook path ($31.45).
+- Grid (243 points: cost of equity 9-11%, growth 1-3%, normal margin
+  20-30%, cash conversion 0.72-0.88, price +/-10%): k from -0.04 to 2.65
+  (median 1.07); k is 0 or more in nearly all points and 1 or more in 53%.
+  Returns: 4.4-9.2% at k = 0 and 7.2-12.7% at k = 1. Normal margin 20% /
+  30%: k 1.25 / 0.90.
+
+Reading rules [E]: calendar-2027 AI revenue = Q1 FY2027 AI revenue ($26B
+guide) x (1/3 + q + q^2 + q^3 + 2/3 x q^4), with q a steady growth a
+quarter. A Q2 FY2027 AI revenue guide (early March 2027) of about $29.3B
+tracks our money path and Broadcom's outlook (they agree in 2027); about
+$27.5B points to our P10 and about $31.2B to our P90. For 2028 the test is
+Broadcom's next fiscal 2028 AI view: our path means about $166B (P10 $134B,
+P90 $203B), against $230B in September. The vendor lens puts the $230B at
+80% of the served buyers' custom-chip spend, above the plausible 45-70% in
+78.5% of draws.
+
+What else bears on it [F, secondary]:
+- Vendor financing: banks and Blackstone committed $63B to a vehicle that
+  buys Broadcom XPUs and networking and leases them to Anthropic from 2027.
+  Broadcom gives residual-value support equal to the first lien, reported at
+  about $43.5B. It is not in the value: a tail cost of up to about 2% of the
+  market value, in the money-caps-chips worlds. It also says that a large
+  buyer needs vendor credit to buy.
+- Google: a November report said Google cut its planned 2027 TPU orders;
+  Citi said in December that Google asks for more, and put Broadcom's sales
+  to Google at $34.4B in FY2027 and $43.6B in FY2028.
+- The Street after the results: FY2027 EPS $19.96 (Citi) and $19.48
+  (Bernstein); targets $515 (Citi), $475 (Bernstein, cut from $575) and $420
+  (Melius, about 12x its FY2029 EPS of $34.25). The Street raised its
+  estimates and cut its multiples.
+- Capital return: FY2026 free cash flow $45.3B; the dividend up 11% to
+  $0.72 a quarter; a new $20B buyback through 2027. Net debt about $28.6B.
+
+Limits: AI revenue is calendar-year and Broadcom's fiscal year ends in early
+November (one factor puts the Street's FY2027 EPS on a calendar basis); the
+rent model's margin path is P50 only; a shift to rack systems with more
+pass-through memory would lower the AI margin; the fade after 2030 is ours;
+the residual-value support is not in the value; the price, the guide and
+the Street's numbers come from search snippets.
+
+Files: `supply/power_street/inputs/avgo_street.json` (hand-kept: valuation
+settings, company facts, Q4 FY2026 results by segment, the Q1 FY2027 guide,
+the fiscal 2027 and 2028 AI views, capital return, the Street, the vehicle,
+the reading-rule settings, 7 signals and 25 sources, each with its label),
+`supply/power_street/avgo_check.py` (21 checks; "checks failed 0"), the
+outputs `supply/power_street/out/avgo_check.json` (with a `display` block
+rounded once from the raw values) and `.md`;
+`supply/rent/inputs/rent_inputs.json` (the custom-chip margin now and its
+basis), `supply/rent/out/rent_balance.json`, `docgen/gen_rent_tab.py` (the
+custom-chip basis, the market-check note, the "Rising with volume" bullet
+and an early-March signpost), `docgen/gen_summary_report.py` (the Broadcom
+block, the position row and the dated events), `report/`,
+`catalog/registry.json` (new asset `avgo_street_check`: 50 assets),
+`catalog/out/` (50 assets in 297 files; ledger 58 rows). The chain and the
+labor outside check read the rent output; they do not change.
+
+How to run: the rent chain (section "How to run"), then
+`python3 -I supply/power_street/avgo_check.py` from `ai-power-vs-chips/`
+(about 1 second; it reads the money output and the rent inputs and output,
+so run it after the rent script). No gap-model run.
+
+Sources: https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026 [F, secondary] ;
+https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm [F, secondary] ;
+https://futurumgroup.com/insights/broadcom-raises-fy-2027-ai-guidance-to-125-billion-as-xpus-take-share/ [F, secondary] ;
+https://dataconomy.com/2026/12/08/broadcom-targets-230-billion-in-ai-chip-revenue-by-2028/ [F, secondary] ;
+https://aistockwire.com/blog/broadcom-avgo-q4-fy2026-earnings-ai-target-125-billion-december-2026 [F, secondary] ;
+https://www.benzinga.com/markets/tech/26/10/62608696/broadcom-anthropic-63-billion-financing-banks-blackstone-ai-chips [F, secondary] ;
+https://www.investtimes.com/article/broadcom-63-billion-anthropic-chip-financing-vendor-credit-risk [F, secondary] ;
+https://www.benzinga.com/content/64020567/broadcom-q4-2026-earnings-call-transcript [F, secondary] ;
+https://guptadeepak.com/earnings/broadcom-q4-fy2026/ [F, secondary] ;
+https://www.gurufocus.com/news/9249090 [F, secondary] .
+The other sources (the price history, the Street notes and the segment
+pages) are listed in `avgo_street.json`.
+
 ### Rent model: forward volume counted against the run rate (WP72; 2026-12-19)
 
 Result [E]: the rent model counted part of the 2026 ramp twice for seven
@@ -9989,7 +10170,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 
 | Path | What it is |
 |---|---|
-| `catalog/registry.json` | Hand-kept registry: 49 data assets (2026-12-19) (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
+| `catalog/registry.json` | Hand-kept registry: 50 data assets (2026-12-19) (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
 | `catalog/build_catalog.py` | Checks every listed path, counts records, joins the README file descriptions and the access check, and builds the bottleneck ledger from the binding map and gap model v4.11 |
 | `catalog/check_access.sh`, `catalog/access_urls.tsv` | Health check of the data pulls: one plain ranged GET per source file that the fetch scripts use |
 | `catalog/audit_inputs_2027_2028.json` | Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not |
@@ -10137,7 +10318,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/us_share/inputs/bis_check_inputs.json` | Hand-kept inputs of the BIS check: the region's share of H1 2026 chip power (Epoch), the non-US-parent and redirect shares (E), the cases, the rule facts and the sources |
 | `supply/us_share/out/bis_check.json` | Output of the BIS check (base reproduced, US share, US chips, gap, P(chips bind) and idle power by case and year, with deltas; ex_us_surge for scale; verdict and caveats); `bis_check.md` holds its table |
 | `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance); (2026-12-19, WP72) a part measured on the latest quarter's run rate is restated to the 2026 average before the volume index goes on, so the 2026 ramp is not counted twice |
-| `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers; from WP43, three PJM backup-rule cases in their forward rent); from WP72, for seven parts, `run_rate_over_2026` (the run rate over the 2026 average) with its range and basis |
+| `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers; from WP43, three PJM backup-rule cases in their forward rent); from WP72, for seven parts, `run_rate_over_2026` (the run rate over the 2026 average) with its range and basis; from WP73, the custom-chip margin now at 58-62% (P50 60%), from Broadcom's 61% chip-segment margin |
 | `supply/rent/out/rent_balance.json` | Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, rent now on the 2026 average (WP72), path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks` |
 | `supply/dram/build_dram.py` | Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model |
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
@@ -10155,6 +10336,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/power_street/inputs/nvda_street.json` | WP71 inputs (hand-kept): valuation settings, company facts (price, shares, cash, debt, Q3 FY2027 results, the Q4 guide, the FY2028 outlook, supply commitments, Edge Computing), the Street's FY2028 EPS, the China halt, the reading-rule settings, 7 signals and 19 sources, each with its label |
 | `supply/power_street/out/nvda_check.json` | Output of the WP71 check: paths, returns, k, parts of the price, EPS and P/E, grid, sensitivities, reading rule, signals, checks and a `display` block |
 | `supply/power_street/out/nvda_check.md` | Summary tables of the WP71 check |
+| `supply/power_street/avgo_check.py` | WP73 check (2026-12-19; no random draws): what Broadcom's share price pays for, against our money path and the rent model's custom-chip rent. AI revenue on nine paths (our money path at P10 / P50 / P90 of the served buyers' custom-chip spend x the XPU share, plus networking; the rent model's link path; the four worlds; Broadcom's outlook for 2027-2028, then all buyers' custom spend); AI operating margin = normal + the rent model's excess margin; other chips at the margin that gives the reported 61% segment margin and software at 83%; owner cash flow to 2030, a five-year fade of AI growth to g, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; EPS and P/E against the Street's FY2027 EPS; a grid; reading rules for the Q2 FY2027 AI guide and the next fiscal 2028 AI view; a check that the rent model's AI margin fits the segment margin. Output `supply/power_street/out/avgo_check.json` and `.md`; feeds no model |
+| `supply/power_street/inputs/avgo_street.json` | WP73 inputs (hand-kept): valuation settings, company facts (price, shares, cash, debt, Q4 FY2026 results by segment, the Q1 FY2027 guide, the fiscal 2027 AI outlook and the fiscal 2028 view, capital return), the Street's FY2027 EPS and targets, the Anthropic vehicle and its residual-value support, the reading-rule settings, 7 signals and 25 sources, each with its label |
+| `supply/power_street/out/avgo_check.json` | Output of the WP73 check: paths, returns, k, parts of the price, EPS and P/E, grid, sensitivities, reading rules, the vehicle, signals, checks and a `display` block |
+| `supply/power_street/out/avgo_check.md` | Summary tables of the WP73 check |
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and three neocloud money cases on the chip inputs and the gap model (common random numbers; the script asserts the saved base). Inputs hand-kept (6 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
@@ -10356,6 +10541,8 @@ python3 -I supply/power_street/turbine_check.py
 python3 -I supply/power_street/ipp_check.py
 # WP71: Nvidia against our money path (reads the money output and the rent inputs and output: run it after the rent script)
 python3 -I supply/power_street/nvda_check.py
+# WP73: Broadcom against our money path (reads the money output and the rent inputs and output: run it after the rent script)
+python3 -I supply/power_street/avgo_check.py
 # Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output; run it last
 python3 -I catalog/build_audit_2027_2028.py
 # Doc tabs (when a number moved): text of the rent tab and the database tab, and the code of the rent chart.

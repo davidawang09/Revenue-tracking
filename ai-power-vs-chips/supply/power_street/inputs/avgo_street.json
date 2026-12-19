@@ -1,0 +1,425 @@
+{
+ "_about": "Hand-kept inputs for the Broadcom market check (WP73): what Broadcom's share price pays for, against our money path for its AI revenue and the rent model's custom-chip rent (the custom_asic link). Labels: F = page or PDF read in full; F2 = search result text; E = our estimate; S = scenario. Edit with an exact replace and an assert that the old text occurs once; never re-dump.",
+ "as_of": "2026-12-19",
+ "valuation_date": "2026-12-18",
+ "valuation": {
+  "cost_of_equity": [
+   0.09,
+   0.1,
+   0.11
+  ],
+  "growth": [
+   0.01,
+   0.02,
+   0.03
+  ],
+  "tax_rate": 0.17,
+  "cash_conversion": [
+   0.72,
+   0.8,
+   0.88
+  ],
+  "price_band": 0.1,
+  "fade_years": 5,
+  "coupon_on_debt": 0.04,
+  "yield_on_cash": 0.035,
+  "basis": "Value of the shares = owner cash flow for 2027-2030 on each path, then five fade years (2031-2035) in which AI revenue growth falls in a straight line from the path's 2030 growth to g, then a perpetuity that grows at g; less net debt, plus the cash earned from 2 November to 31 December 2026 less the December dividend. Owner cash flow = (AI revenue x AI operating margin + other semiconductor revenue x its margin + software revenue x its margin) x (1 - tax) x cash conversion. AI operating margin = the normal margin + the excess margin of the rent model (rent / revenue) for each year; after 2030 = the normal margin + k x the 2030 excess margin. k = 0: the AI margin returns to normal after 2030; k = 1: the 2030 excess margin is kept for good. Mid-year discounting from the valuation date. The fade is ours (E): on every path Broadcom's AI revenue still grows about 13-19% in 2030 (custom chips take share), so a perpetuity at g from 2031 would cut the value in an abrupt way; the check also shows the value with no fade. Tax 17%: Q4 FY2026 non-GAAP net income $19.27B against non-GAAP operating income of $23.6B less about $0.34B of net interest (E from F2). Cash conversion 0.72-0.88, central 0.80: FY2026 free cash flow $45.3B against non-GAAP net income $57.9B is 0.78 before stock pay, in a year of large working-capital growth; stock pay is a larger share of profit at Broadcom than at Nvidia (E). Growth after the fade 1-3%, central 2% (E). Cost of equity 9-11% (E). Net interest for EPS: 4% on the $58.8B of debt principal less 3.5% on the cash (E). Price band +/-10% around the close for the grid (E)."
+ },
+ "company": {
+  "name": "Broadcom",
+  "price": {
+   "central": 391.05,
+   "date": "2026-12-18",
+   "label": "F2",
+   "basis": "Close of 18 December 2026: $391.05, up 0.51% on the day, day range $381.96-395.00 (Yahoo Finance history; Stock Analysis). Close of 17 December: $389.05, up 7.87% (Chip Dispatch)."
+  },
+  "shares_m": {
+   "value": 4930.0,
+   "range": [
+    4880.0,
+    4940.0
+   ],
+   "label": "F2 / E",
+   "basis": "Diluted shares implied by the reported figures: Q4 FY2026 non-GAAP net income $19,272M / non-GAAP EPS $3.91 = 4,929M; GAAP $15,719M / $3.22 = 4,882M; FY2026 non-GAAP $57,903M / $11.72 = 4,941M (F2 inputs, E division). Central 4,930M (E)."
+  },
+  "cash_b": {
+   "value": 28.6,
+   "date": "2026-11-01",
+   "label": "F2",
+   "basis": "Cash and cash equivalents $28.6B at the end of FY2026 (1 November 2026), from $24.0B a quarter before (Broadcom release)."
+  },
+  "debt_b": {
+   "value": 57.2,
+   "principal_b": 58.8,
+   "date": "2026-11-01",
+   "label": "F2",
+   "basis": "Long-term debt $57,223M on the balance sheet at 1 November 2026 and no short-term debt (8-K exhibit 99.1); fixed-rate principal $58.8B at a 4% average coupon and 7.3 years to maturity (Q4 call); $8.3B repaid in FY2026, $2.3B of it in Q4."
+  },
+  "q4_fy26": {
+   "revenue_b": 35.4,
+   "ai_revenue_b": 22.3,
+   "semis_revenue_b": 26.534,
+   "software_revenue_b": 8.908,
+   "semis_operating_margin": 0.61,
+   "semis_gross_margin": 0.65,
+   "software_operating_margin": 0.83,
+   "non_gaap_operating_income_b": 23.6,
+   "non_gaap_net_income_b": 19.272,
+   "non_gaap_eps": 3.91,
+   "gaap_net_income_b": 15.719,
+   "gaap_eps": 3.22,
+   "xpu_share_of_ai": 0.75,
+   "label": "F2",
+   "basis": "Quarter to 1 November 2026, reported 9 December 2026: revenue $35.4B (+97% y/y); AI semiconductors $22.3B (+245%), XPUs about 75% of it (XPU revenue +270%); semiconductor solutions $26,534M (+140%) at a segment operating margin of 61% (+2.1 points y/y) and a gross margin of about 65%; infrastructure software $8,908M (+28%) at an operating margin of 83% and a gross margin of 94%; non-GAAP operating income $23.6B (66.4% of revenue); non-GAAP net income $19,272M, EPS $3.91; GAAP net income $15,719M, EPS $3.22 (Broadcom release and call, through search summaries)."
+  },
+  "fy26": {
+   "revenue_b": 106.531,
+   "ai_revenue_b": 58.0,
+   "non_gaap_net_income_b": 57.903,
+   "non_gaap_eps": 11.72,
+   "gaap_net_income_b": 45.466,
+   "gaap_eps": 9.31,
+   "fcf_b": 45.3,
+   "ocf_b": 47.2,
+   "label": "F2",
+   "basis": "FY2026 (to 1 November 2026): revenue $106,531M (+67%); AI revenue about $58B; non-GAAP net income $57,903M, EPS $11.72; GAAP net income $45,466M, EPS $9.31; cash from operations $47.2B; free cash flow $45.3B (+68%) (Broadcom release)."
+  },
+  "q1_fy27_guide": {
+   "revenue_b": 38.7,
+   "ai_revenue_b": 26.0,
+   "gross_margin": 0.71,
+   "operating_margin": 0.66,
+   "start": "2026-11-02",
+   "end": "2027-01-31",
+   "label": "F2",
+   "basis": "Q1 FY2027 (2 November 2026 to 31 January 2027, 13 weeks) guide: revenue about $38.7B (+100% y/y); AI semiconductors $26B (+209%); gross margin about 71%, down about 2 points as more of the AI revenue carries memory content; operating margin about 66%. Broadcom did not give a longer gross-margin path (Broadcom; Futurum; GuruFocus)."
+  },
+  "fy27_ai_outlook_b": {
+   "value": 125.0,
+   "before": 115.0,
+   "label": "F2",
+   "basis": "FY2027 (November 2026 to October 2027) AI revenue outlook raised to $125B from $115B on 9 December 2026 (Broadcom; Futurum; The Next Platform)."
+  },
+  "fy28_ai_view_b": {
+   "value": 230.0,
+   "eps_above": 30.0,
+   "label": "F2",
+   "basis": "Broadcom's three-year view of September 2026: AI revenue of about $58B in FY2026, $115B in FY2027 and $230B in FY2028, with FY2028 EPS above $30 (Dataconomy; Crypto Briefing). In December Broadcom raised FY2027 to $125B and did not restate the $230B (AI Stock Wire)."
+  },
+  "capital_return": {
+   "dividend_q": 0.72,
+   "dividend_fy27": 2.88,
+   "basic_shares_m": 4779.0,
+   "buyback_b": 20.0,
+   "label": "F2",
+   "basis": "Quarterly dividend up 11% to $0.72 a share, paid 31 December 2026 ($2.88 for FY2027); a new buyback of up to $20B through 31 December 2027; 4,779M basic weighted shares (Broadcom; GuruFocus; FourWeekMBA)."
+  },
+  "non_ai_semis": {
+   "annual_b": 16.936,
+   "label": "F2 / E",
+   "basis": "Q4 FY2026 semiconductor revenue less AI ($26.534B - $22.3B = $4.234B) x 4 = $16.9B a year, held from 2027 and growing at g after 2030 (E). Its operating margin is the one that, with the rent model's AI margin, gives the reported 61% for the segment (E)."
+  },
+  "software": {
+   "annual_b": 35.632,
+   "growth_to_2030": 0.05,
+   "label": "F2 / E",
+   "basis": "Q4 FY2026 $8.908B x 4 = $35.6B in 2027, growing 5% a year to 2030, then g (E). Software grew 28% y/y in Q4 as VMware customers moved to the new licences; that rate falls as the move ends. Operating margin 83% held (F2 for Q4)."
+  }
+ },
+ "money_path": {
+  "xpu_share": "2027 P50",
+  "basis": "Broadcom AI revenue = XPU revenue + AI networking. XPU revenue = the custom-chip spend of the buyers that Broadcom serves (the vendor lens: Alphabet, Meta, Anthropic, OpenAI) x the XPU share of that spend held at its 2027 P50 (0.59, the share that Broadcom's own calendar-2027 outlook takes, inside the plausible 0.45-0.70). Networking = XPU revenue x the vendor lens's networking-to-XPU ratio for the year (2027 and 2028; 2029-2030 at 2028's). 2029-2030 served spend = 2028's x the growth of all buyers' custom spend (the rent model's custom_spend driver). P10 and P90 use the served spend at P10 and P90 with the same share (E)."
+ },
+ "street": {
+  "fy2027_eps": [
+   {
+    "who": "Citi",
+    "value": 19.96,
+    "date": "December 2026",
+    "label": "F2",
+    "note": "raised 8%; FY2027 revenue $179B (raised 6%); FY2028 unchanged; target $515"
+   },
+   {
+    "who": "Bernstein",
+    "value": 19.48,
+    "date": "December 2026",
+    "label": "F2",
+    "note": "from $18.63; FY2027 revenue $176.1B (from $167.2B); target cut to $475 from $575"
+   }
+  ],
+  "fy2027_revenue_b": [
+   {
+    "who": "Citi",
+    "value": 179.0,
+    "label": "F2"
+   },
+   {
+    "who": "Bernstein",
+    "value": 176.1,
+    "label": "F2"
+   }
+  ],
+  "fy2028_eps": {
+   "who": "Broadcom (September view)",
+   "value": 30.0,
+   "note": "above $30",
+   "label": "F2"
+  },
+  "targets": [
+   {
+    "who": "Citi",
+    "value": 515.0,
+    "label": "F2"
+   },
+   {
+    "who": "Bernstein",
+    "value": 475.0,
+    "before": 575.0,
+    "label": "F2"
+   },
+   {
+    "who": "Melius",
+    "value": 420.0,
+    "fy2029_eps": 34.25,
+    "multiple": 12.0,
+    "label": "F2"
+   }
+  ],
+  "cy_factor_2027": 1.08,
+  "basis": "FY2027 runs from November 2026 to October 2027; calendar 2027 drops November-December 2026 and adds November-December 2027. On the vendor lens, calendar-2027 AI revenue is about 10% above the FY2027 outlook ($137B against $125B) and AI is about 70% of revenue, so calendar-2027 EPS is about 8% above FY2027 EPS (E). Citi named Broadcom its top compute chip pick for 2027 (Stocktwits). Melius's $420 target is about 12x its FY2029 EPS of $34.25 (Investing.com)."
+ },
+ "financing": {
+  "spv_b": 63.0,
+  "first_lien_b": 43.5,
+  "label": "F2",
+  "what": "Bank of America, Blackstone, Citi and Morgan Stanley committed $63B to a special-purpose vehicle that buys Broadcom's XPUs and networking products and leases them to Anthropic, with deliveries from 2027; Broadcom gives the vehicle residual-value support equal to the first-lien part, reported at about $43.5B (October 2026; Benzinga; InvestTimes; Yahoo Finance).",
+  "reading": "Broadcom carries part of the value risk of the chips it sells to one buyer: if lease demand or chip values fall (as GPU rents did in November, WP58), Broadcom pays up to the support amount. At $43.5B it is 2% of the market value: small against the price, large as a sign that the buyer needs vendor credit to buy. It sits in our money caps chips worlds, not in our P50."
+ },
+ "reading_rule": {
+  "jan_2027_share_of_q1": 0.3333,
+  "novdec_2027_share_of_q1_fy28": 0.6667,
+  "cy_factor_2028": 1.08,
+  "basis": "Calendar-2027 AI revenue = Q1 FY2027 AI revenue ($26B guide) x (1/3 for January 2027 + q + q^2 + q^3 + 2/3 x q^4 for November-December 2027), where q is a steady quarter-on-quarter growth (E). Solve q for each 2027 path; the Q2 FY2027 AI revenue guide (early March 2027) that each path needs = $26B x q. For 2028 the test is Broadcom's next FY2028 AI view: our money path's calendar-2028 AI revenue / 1.08 (the money model's FY2028-to-calendar factor, E) against the $230B of September."
+ },
+ "signals": [
+  {
+   "id": "q4_beat_and_raise",
+   "what": "Q4 FY2026 revenue $35.4B and AI revenue $22.3B (+245%); FY2027 AI outlook raised to $125B from $115B; Q1 FY2027 AI guide $26B (+209%) (Broadcom; Futurum)",
+   "label": "F2",
+   "reading": "On a calendar basis the FY2027 outlook is about our 2027 path: the money model's vendor lens puts it at $137B, inside the plausible share of the custom-chip spend of the buyers Broadcom serves (0.59; P(above the band) 8.5%)."
+  },
+  {
+   "id": "fy28_view",
+   "what": "Broadcom's September view of about $230B of FY2028 AI revenue and FY2028 EPS above $30; not restated in December (Dataconomy; AI Stock Wire)",
+   "label": "F2",
+   "reading": "The 2028 test. On our money path the XPUs take 59% of the served buyers' custom-chip spend; the $230B needs about 80%, above the plausible 45-70% in 78.5% of draws (vendor lens). Our path gives about $166B for FY2028."
+  },
+  {
+   "id": "margin_mix",
+   "what": "Gross margin 73% in Q4 FY2026 and about 71% guided for Q1 FY2027 as more AI revenue carries memory content; operating margin held at about 66% (Broadcom; Futurum)",
+   "label": "F2",
+   "reading": "The segment figures put the AI operating margin near 60% now (E), not the 40-54% that the rent model used before WP73. Rack systems with more pass-through memory would take it lower; the check's normal-margin grid covers part of that."
+  },
+  {
+   "id": "anthropic_spv",
+   "what": "A $63B vehicle buys Broadcom XPUs and networking for lease to Anthropic from 2027; Broadcom gives residual-value support equal to the first lien, reported at about $43.5B (Benzinga; InvestTimes)",
+   "label": "F2",
+   "reading": "Vendor credit: the buyer's money is not all its own. It fits our money caps chips worlds; it is a tail risk of up to about 2% of the market value, not a P50 cost."
+  },
+  {
+   "id": "google_orders",
+   "what": "A November report said Google cut its planned 2027 TPU orders from Broadcom; Citi said in December that Google is asking for more, not less, and puts Broadcom's sales to Google at $34.4B in FY2027 and $43.6B in FY2028 (Stocktwits)",
+   "label": "F2",
+   "reading": "Alphabet is the largest served buyer in the vendor lens. Our path holds the XPU share of served spend at 0.59; a share lost to another design partner at Google moves Broadcom toward the money P10, not the custom-chip spend."
+  },
+  {
+   "id": "street_after_results",
+   "what": "After the results: FY2027 EPS $19.96 (Citi, raised 8%) and $19.48 (Bernstein, from $18.63); FY2027 revenue $179B and $176.1B; targets $515 (Citi), $475 (Bernstein, cut from $575), $420 (Melius, about 12x its FY2029 EPS of $34.25) (Stocktwits; TechFlow Post; Investing.com)",
+   "label": "F2",
+   "reading": "The Street raised its estimates and cut its multiples. Compare our calendar-2027 EPS and the P/E in the check."
+  },
+  {
+   "id": "capital_return",
+   "what": "FY2026 free cash flow $45.3B; dividend up 11% to $0.72 a quarter; a new $20B buyback through 2027; $8.3B of debt repaid in FY2026; net debt about $28.6B (Broadcom; GuruFocus)",
+   "label": "F2",
+   "reading": "The payout does not change the path. Net debt is about 1.5% of the market value."
+  }
+ ],
+ "sources": [
+  {
+   "id": "avgo_q4fy26_ir",
+   "who": "Broadcom investor relations",
+   "what": "Broadcom Inc. Announces Fourth Quarter and Fiscal Year 2026 Financial Results and Quarterly Dividend (9 December 2026; not fetched)",
+   "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
+   "access": "F2"
+  },
+  {
+   "id": "avgo_q4fy26_pdf",
+   "who": "Broadcom investor relations",
+   "what": "The same release as a PDF: free cash flow, cash from operations, cash (not fetched)",
+   "url": "https://investors.broadcom.com/node/64871/pdf",
+   "access": "F2"
+  },
+  {
+   "id": "avgo_8k_q4fy26",
+   "who": "Broadcom (SEC)",
+   "what": "Form 8-K exhibit 99.1 for the quarter to 1 November 2026: balance sheet and buyback (not fetched)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
+   "access": "F2"
+  },
+  {
+   "id": "prn_q4fy26",
+   "who": "PR Newswire",
+   "what": "The Q4 FY2026 release",
+   "url": "https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html",
+   "access": "F2"
+  },
+  {
+   "id": "telecomtv_q4fy26",
+   "who": "TelecomTV",
+   "what": "The Q4 FY2026 release: dividend",
+   "url": "https://www.telecomtv.com/content/digital-platforms-services/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-56870/",
+   "access": "F2"
+  },
+  {
+   "id": "benzinga_call",
+   "who": "Benzinga",
+   "what": "Broadcom Q4 2026 earnings call transcript: semiconductor gross margin, debt principal and coupon",
+   "url": "https://www.benzinga.com/content/64020567/broadcom-q4-2026-earnings-call-transcript",
+   "access": "F2"
+  },
+  {
+   "id": "yahoo_call",
+   "who": "Yahoo Finance",
+   "what": "Broadcom (AVGO) Q4 2026 earnings call transcript",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-q4-2026-earnings-153026247.html",
+   "access": "F2"
+  },
+  {
+   "id": "fwm_segments",
+   "who": "FourWeekMBA",
+   "what": "Broadcom chips grew 140% in Q4; its software grew 28% (segment summary)",
+   "url": "https://fourweekmba.com/ai-broadcom-chips-grew-140-in-q4-its-software-grew-28/",
+   "access": "F2"
+  },
+  {
+   "id": "gupta_segments",
+   "who": "guptadeepak.com",
+   "what": "Broadcom Q4 FY2026 earnings page (segment margins, search text)",
+   "url": "https://guptadeepak.com/earnings/broadcom-q4-fy2026/",
+   "access": "F2"
+  },
+  {
+   "id": "gurufocus_call",
+   "who": "GuruFocus",
+   "what": "Broadcom Q4 2026 earnings call highlights: gross margin, debt repaid, FY2027 dividend",
+   "url": "https://www.gurufocus.com/news/9249090",
+   "access": "F2"
+  },
+  {
+   "id": "fwm_dividend",
+   "who": "FourWeekMBA",
+   "what": "Broadcom lifts dividend 11% to 72 cents, adds $20B buyback (basic shares)",
+   "url": "https://fourweekmba.com/ai-broadcom-lifts-dividend-11-to-72-cents-adds-20b-buyback/",
+   "access": "F2"
+  },
+  {
+   "id": "futurum_q4",
+   "who": "Futurum",
+   "what": "Broadcom raises FY 2027 AI guidance to $125 billion as XPUs take share",
+   "url": "https://futurumgroup.com/insights/broadcom-raises-fy-2027-ai-guidance-to-125-billion-as-xpus-take-share/",
+   "access": "F2"
+  },
+  {
+   "id": "nextplatform_q4",
+   "who": "The Next Platform",
+   "what": "The AI XPU business is still accelerating at Broadcom (11 December 2026)",
+   "url": "https://www.nextplatform.com/compute/2026/12/11/the-ai-xpu-business-is-still-accelerating-at-broadcom/5315969",
+   "access": "F2"
+  },
+  {
+   "id": "dataconomy_fy28",
+   "who": "Dataconomy",
+   "what": "Broadcom targets $230 billion in AI chip revenue by 2028 (FY2028 EPS above $30)",
+   "url": "https://dataconomy.com/2026/12/08/broadcom-targets-230-billion-in-ai-chip-revenue-by-2028/",
+   "access": "F2"
+  },
+  {
+   "id": "cryptobriefing_fy28",
+   "who": "Crypto Briefing",
+   "what": "Broadcom expects AI chip revenue to reach $230 billion by 2028",
+   "url": "https://cryptobriefing.com/broadcom-ai-chip-revenue-230-billion-2028/",
+   "access": "F2"
+  },
+  {
+   "id": "aistockwire_q4",
+   "who": "AI Stock Wire",
+   "what": "Broadcom lifts 2027 AI target to $125B, won't restate $230B",
+   "url": "https://aistockwire.com/blog/broadcom-avgo-q4-fy2026-earnings-ai-target-125-billion-december-2026",
+   "access": "F2"
+  },
+  {
+   "id": "yahoo_history",
+   "who": "Yahoo Finance",
+   "what": "AVGO historical prices (close of 18 December 2026)",
+   "url": "https://finance.yahoo.com/quote/AVGO/history/",
+   "access": "F2"
+  },
+  {
+   "id": "stockanalysis_avgo",
+   "who": "Stock Analysis",
+   "what": "Broadcom (AVGO) stock price",
+   "url": "https://stockanalysis.com/stocks/avgo/",
+   "access": "F2"
+  },
+  {
+   "id": "chipdispatch_dec17",
+   "who": "Chip Dispatch",
+   "what": "Broadcom (AVGO) jumps 7.87% to $389.05",
+   "url": "https://chipdispatch.com/articles/broadcom-jumps-7-87-to-389-05-and-reclaims-its-200-day-average",
+   "access": "F2"
+  },
+  {
+   "id": "stocktwits_citi",
+   "who": "Stocktwits",
+   "what": "Citi names Broadcom its top 2027 chip pick (FY2027 revenue $179B, EPS $19.96; sales to Google)",
+   "url": "https://stocktwits.com/news-articles/markets/equity/broadcom-could-benefit-from-google-asking-for-more-not-less-citi-says-naming-avgo-stock-its-top-2027-chip-pick/cN5NT5DR9xf",
+   "access": "F2"
+  },
+  {
+   "id": "techflow_bernstein",
+   "who": "TechFlow Post",
+   "what": "Bernstein on Broadcom's Q4: FY2027 estimates raised, target lowered to $475",
+   "url": "https://www.techflowpost.com/en-US/article/36123/bernstein-broadcom-q4-ai-revenue-guidance-up-to-125b-target-down-to-475",
+   "access": "F2"
+  },
+  {
+   "id": "investing_melius",
+   "who": "Investing.com",
+   "what": "Broadcom price target raised to $420 by Melius (about 12x FY2029 EPS of $34.25)",
+   "url": "https://www.investing.com/news/analyst-ratings/broadcom-stock-price-target-raised-to-420-by-melius-on-ai-demand-93CH-5078869",
+   "access": "F2"
+  },
+  {
+   "id": "benzinga_spv",
+   "who": "Benzinga",
+   "what": "Broadcom chips for Anthropic get $63 billion financing (October 2026)",
+   "url": "https://www.benzinga.com/markets/tech/26/10/62608696/broadcom-anthropic-63-billion-financing-banks-blackstone-ai-chips",
+   "access": "F2"
+  },
+  {
+   "id": "investtimes_spv",
+   "who": "InvestTimes",
+   "what": "Broadcom's $63bn Anthropic vehicle shows who really carries AI chip credit risk",
+   "url": "https://www.investtimes.com/article/broadcom-63-billion-anthropic-chip-financing-vendor-credit-risk",
+   "access": "F2"
+  },
+  {
+   "id": "yahoo_spv",
+   "who": "Yahoo Finance",
+   "what": "Broadcom partners with Wall Street banks on a $63B deal for Anthropic's AI hardware",
+   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-partners-wall-street-bigwigs-225016666.html",
+   "access": "F2"
+  }
+ ]
+}
