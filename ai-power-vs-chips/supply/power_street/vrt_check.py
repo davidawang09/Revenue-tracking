@@ -465,6 +465,22 @@ check("WP78: the price is at or below a path's level exactly when the return on 
       all((PRICE <= LEVELS[pid][k_]) == (RAW["paths"][pid]["irr_" + k_] is not None and RAW["paths"][pid]["irr_" + k_] >= HURDLE)
           for pid in PATHS for k_ in ("k0", "k1")),
       {pid: [r(LEVELS[pid]["k0"], 2), r(LEVELS[pid]["k1"], 2)] for pid in PATHS})
+# WP79: the hurdle band. The value per share on the link path (P50) at hurdles of 8-12% a year, with k = 0 and
+# k = 1, the same construction as the levels at 10% above. The price is at or below the level at hurdle h exactly
+# when the return is at or above h, so the group at each hurdle follows from the two returns. The levels fall as the
+# hurdle rises.
+HBAND = (0.08, 0.09, 0.10, 0.11, 0.12)
+HB_PATH = "lead"
+HB_LEVELS = {"%.2f" % h: {k_: value(HB_PATH, kk, h, G_MID) * 1000.0 / SHARES for k_, kk in (("k0", 0.0), ("k1", 1.0))}
+             for h in HBAND}
+check("WP79: at the 10% hurdle the band's levels equal the entry levels",
+      all(abs(HB_LEVELS["%.2f" % HURDLE][k_] - LEVELS[HB_PATH][k_]) < 1e-6 for k_ in ("k0", "k1")), "")
+check("WP79: on each hurdle of the band the price is at or below the level exactly when the return is at or above it",
+      all((PRICE <= HB_LEVELS["%.2f" % h][k_]) == (RAW["paths"][HB_PATH]["irr_" + k_] is not None and
+                                                   RAW["paths"][HB_PATH]["irr_" + k_] >= h) for h in HBAND for k_ in ("k0", "k1")),
+      {h_: [r(v_["k0"], 2), r(v_["k1"], 2)] for h_, v_ in HB_LEVELS.items()})
+check("WP79: the levels fall as the hurdle rises",
+      all(HB_LEVELS["%.2f" % a][k_] > HB_LEVELS["%.2f" % b][k_] for a, b in zip(HBAND, HBAND[1:]) for k_ in ("k0", "k1")), "")
 
 
 def usd(x):
@@ -508,6 +524,7 @@ def show():
         "k_at_10pct": {pid: r(P_[pid]["k_at_hurdle"], 2) for pid in PATHS},
         "levels": {pid: {k_: r(v_, 0) for k_, v_ in LEVELS[pid].items()} for pid in PATHS},
         "levels_worlds_weighted": {k_: r(v_, 0) for k_, v_ in LEVEL_W.items()},
+        "levels_by_hurdle": {h_: {k_: r(v_, 0) for k_, v_ in d_.items()} for h_, d_ in HB_LEVELS.items()},
         "k_reading": {pid: k_reading(P_[pid]["k_at_hurdle"]) for pid in PATHS},
         "steady_margin_pct": {pid: r(100 * P_[pid]["steady_margin"], 0) for pid in PATHS},
         "margin_pct": {pid: {y: r(100 * P_[pid]["margin"][y], 1) for y in YS} for pid in PATHS},
@@ -574,6 +591,11 @@ OUT = {
                                    "least 10% a year on that path. It does not depend on the price. E.",
                          "per_share": {pid: {k_: r(v_, 4) for k_, v_ in LEVELS[pid].items()} for pid in PATHS},
                          "worlds_weighted": {k_: r(v_, 4) for k_, v_ in LEVEL_W.items()}, "worst_world_k0": LEVEL_WORST},
+    "levels_by_hurdle": {"_about": "WP79: the value per share on the link path (P50) at hurdles of 8-12% a year, with k = 0 "
+                                   "and k = 1: the price at or below which a buyer earns at least that hurdle a year on "
+                                   "it. It does not depend on the price. E.",
+                         "path": HB_PATH,
+                         "per_share": {h_: {k_: r(v_, 4) for k_, v_ in d_.items()} for h_, d_ in HB_LEVELS.items()}},
     "parts_of_price_b": {k_: r(v_, 1) for k_, v_ in PARTS.items()},
     "bridge_k1_b": {k_: r(v_, 1) for k_, v_ in BRIDGE.items()},
     "bridge_k1_per_share": {k_: r(v_, 1) for k_, v_ in BRIDGE_PS.items()},
@@ -635,6 +657,8 @@ L = ["# Vertiv: what the share price pays for, against the rent model's cooling-
      "2030 margin kept for good. A buyer at or below a level earns at least %s a year on it." % (
          pct(HURDLE, 0), usd(LEVELS["lead"]["k0"]), usd(LEVEL_W["k0"]), usd(LEVELS[LEVEL_WORST]["k0"]),
          usd(LEVELS["lead"]["k1"]), pct(HURDLE, 0)),
+     "- Entry levels by hurdle (WP79; the link path, k = 0 / k = 1): %s." % "; ".join(
+         "%s %s / %s" % (pct(float(h_), 0), usd(d_["k0"]), usd(d_["k1"])) for h_, d_ in HB_LEVELS.items()),
      "- Parts of the %s price on the link path at %s: the normal business (a %s margin in every year) %s (%s); the "
      "excess margin of 2027-2030 %s (%s); the excess margin after 2030 that the price pays for %s (%s)." % (
          b(M), pct(HURDLE, 0), pct(NORMAL, 0), b(PARTS["normal_business_b"]), pct(PARTS["normal_business_b"] / M, 0),

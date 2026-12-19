@@ -534,6 +534,10 @@ IRR_W = {a: {"weighted_mean": sum(P_WORLD[w] * IRR[WORLD_CASE[w]][a] for w in WO
 # least 10% a year in that case. It does not depend on the price.
 LEVELS = {c: {a: value_ours(c, *CEN, a) for a in ("normal", "hold")} for c in CASES}
 LEVEL_W = {a: sum(P_WORLD[w] * LEVELS[WORLD_CASE[w]][a] for w in WORLD_CASE) for a in ("normal", "hold")}
+# WP79: the hurdle band. The value per share in the base case at hurdles of 8-12% a year (the central multiple and
+# cash conversion), with no rent after FY2030 (normal) and with the FY2030 EPS held (hold).
+HBAND = (0.08, 0.09, 0.10, 0.11, 0.12)
+HB_LEVELS = {"%.2f" % h: {a: value_ours("base", h, CEN[1], CEN[2], a) for a in ("normal", "hold")} for h in HBAND}
 fiscal_2029_2030 = {
     "_note": "WS25 (2026-12-18). Our Micron EPS for FY2029 (September 2028 - August 2029) and FY2030 from the WS25 memory balance, "
              "against the Street's FY2030 and the normalized EPS that the share price implies. E.",
@@ -604,6 +608,11 @@ fiscal_2029_2030["buyer_return_at_price"] = {
                                      "by_world": {w: {a: r(LEVELS[WORLD_CASE[w]][a], 0) for a in ("normal", "hold")}
                                                   for w in WORLD_CASE},
                                      "worlds_weighted": {a: r(v, 0) for a, v in LEVEL_W.items()}}},
+    "levels_by_hurdle": {"_about": "WP79: the value per share in the base case at hurdles of 8-12% a year (the central "
+                                   "multiple and cash conversion), with no rent after FY2030 (normal) and with the FY2030 "
+                                   "EPS held (hold). It does not depend on the price. E.",
+                         "base": {h_: {a: r(v, 4) for a, v in d_.items()} for h_, d_ in HB_LEVELS.items()},
+                         "display": {h_: {a: r(v, 0) for a, v in d_.items()} for h_, d_ in HB_LEVELS.items()}},
     "worlds_note": "by_world: the rent model's memory case in each world (base; the shortage to 2030 = makers; the turn in "
                    "4Q27 = bear). weighted_mean: the probability-weighted mean of the four returns, as the Nvidia, Broadcom "
                    "and Vertiv checks show it; of_weighted_value: the rate at which the probability-weighted value equals "
@@ -650,6 +659,10 @@ for blk in (MU["fq4_fy2026"], MU["fy2026"], MU["fq1_fy2027"], MU["fq2_fy2027_gui
 checks["sources_all_known"] = used <= set(S["sources"])
 checks["sources_all_used"] = set(S["sources"]) <= used
 checks["sources_https_or_repo"] = all(u.startswith("https://") or u.startswith("repo:") for u in S["sources"].values())
+checks["wp79_hurdle_band_levels_match_the_returns"] = (
+    all(abs(HB_LEVELS["%.2f" % CEN[0]][a] - LEVELS["base"][a]) < 1e-9 for a in ("normal", "hold"))
+    and all((p_after <= HB_LEVELS["%.2f" % h][a]) == (IRR["base"][a] >= h) for h in HBAND for a in ("normal", "hold"))
+    and all(HB_LEVELS["%.2f" % x][a] > HB_LEVELS["%.2f" % y][a] for x, y in zip(HBAND, HBAND[1:]) for a in ("normal", "hold")))
 failed = [k for k, v in checks.items() if not v]
 
 OUT = {
@@ -736,6 +749,8 @@ L += ["## Fiscal 2029-2030 on the WS25 memory balance", "",
           ", ".join("%s %.0f / %.0f" % (c, r(LEVELS[c]["normal"], 0), r(LEVELS[c]["hold"], 0)) for c in CASES),
           ", ".join("%s %.0f / %.0f" % (w, r(LEVELS[WORLD_CASE[w]]["normal"], 0), r(LEVELS[WORLD_CASE[w]]["hold"], 0))
                     for w in WORLD_CASE), r(LEVEL_W["normal"], 0), r(LEVEL_W["hold"], 0)),
+      "- Entry levels by hurdle (WP79; base case, no rent after FY2030 / FY2030 EPS holds): %s." % "; ".join(
+          "%.0f%% %.0f / %.0f" % (100 * float(h_), r(d_["normal"], 0), r(d_["hold"], 0)) for h_, d_ in HB_LEVELS.items()),
       "- Lowest FY2030 operating margin across the cases: %.1f%% (%s)." % (100 * F2930["lowest_fy2030_op_margin"]["margin"],
                                                                          F2930["lowest_fy2030_op_margin"]["case"]),
       "", "Checks failed: %d" % len(failed)]

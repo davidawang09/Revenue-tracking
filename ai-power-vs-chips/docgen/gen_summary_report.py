@@ -1007,6 +1007,7 @@ def sec_decision():
 <p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1, 4 and 5 compare it with prices for credit, for the turbine makers, the PJM plant owners, Nvidia, Broadcom and Vertiv, and for the memory makers; we have not done this for the other stocks.</p>
 {book_block()}
 {levels_block()}
+{band_block()}
 <h3>Where we differ from the Street</h3>
 <p>{lb('E')} <b>We see less money for chips than the Street does.</b> Buyers’ budgets fund about ${hue(n7['funded_b_p10_p50_p90'][1])}B of Nvidia data-center revenue in calendar 2027 and ${hue(n8['funded_b_p10_p50_p90'][1])}B in 2028.</p>
 <ul class="pts">
@@ -1746,7 +1747,7 @@ def book_block():
 <li><b>The world view sits on the chip side</b> {lb('I')}. At k = 0 the three chip names (Nvidia, Broadcom, Micron) average {p1(side['chips']['ample_arrives'])} a year when money is ample and power arrives, and {p1(side['chips']['caps_slow'])} when money caps chips and power is slow. The seven power-side names average {hu(min(pw), 1)}{NDASH}{p1(max(pw))} in every world: the rent model gives the turbine and capacity rent the same in all four worlds, and Vertiv moves {hu(R['vrt']['world_spread_k0_pct'], 1)} points.</li>
 <li><b>Two pairs hold in every world on our map</b> {lb('I')}. Nvidia over Broadcom: {hu(na['min_gap_pct']['k0'], 1)}{NDASH}{hu(na['max_gap_k0_pct'], 1)} points a year at k = 0 in each world, and {hu(na['company_views_pct']['k0'], 1)} points on each company{RSQ}s own outlook; it fails when Broadcom meets its own outlook with the rent kept ({p1(av['company_pct']['kept'])}, against {p1(nv['kept_pct'])} for Nvidia on our path). Siemens Energy over GE Vernova: {hu(sg_['min_gap_pct']['k0'], 1)} points in every world and {hu(sg_['company_views_pct']['k0'], 1)} on their own margins, and it holds when GE Vernova meets its own margins. Conviction is low on both.</li>
 <li><b>Micron has the most torque to the world</b> {lb('I')}: {p1(mu['k0_pct'])} a year at k = 0 on our P50, {p1(mu['worlds_pct']['ample_arrives']['k0'])} when money is ample and power arrives (the memory shortage lasts to 2030) and {p1(mu['worlds_pct']['caps_slow']['k0'])} when money caps chips and power is slow. The weighted mean is {p1(mu['weighted_pct']['k0'])}, but one world carries it (a spread of {hu(mu['world_spread_k0_pct'], 1)} points), so the stance stays no position.</li>
-<li><b>What to do</b> {lb('I')}. No new outright long in the {WORD[len(BOOK['groups']['only_if_rent_lasts']['names']) + len(BOOK['groups']['does_not_clear']['names'])].lower()} names that miss 10% with no rent after our path: {names('only_if_rent_lasts')} need part of their rent to last, and {names('does_not_clear')} miss 10% even with it kept. The {WORD[len(BOOK['groups']['clears']['names'])].lower()} that clear do so on locked rent and other businesses: Siemens Energy only as a pair over GE Vernova, and the plant owners{RSQ} variant (Vistra, Talen) waits on PJM{RSQ}s result of 22 December. Refresh the old prices before acting on any row. <b>Conviction:</b> medium that the three groups hold; low on each pair.</li>
+<li><b>What to do</b> {lb('I')}. No new outright long in the {WORD[len(BOOK['groups']['only_if_rent_lasts']['names']) + len(BOOK['groups']['does_not_clear']['names'])].lower()} names that miss 10% with no rent after our path: {names('only_if_rent_lasts')} need part of their rent to last, and {names('does_not_clear')} miss 10% even with it kept. The {WORD[len(BOOK['groups']['clears']['names'])].lower()} that clear do so on locked rent and other businesses: Siemens Energy only as a pair over GE Vernova, and the plant owners{RSQ} variant (Vistra, Talen) waits on PJM{RSQ}s result of 22 December. Refresh the old prices before acting on any row. <b>Conviction:</b> medium that the three groups hold at a {pc(BOOK['hurdle'])} hurdle ({WORD[sum(1 for x in d['rows'] if not x['band_holds'])].lower()} of the ten change group between {pc(BOOK['hurdle_band']['hurdles'][0])} and {pc(BOOK['hurdle_band']['hurdles'][-1])}: see <a href="#band">the hurdle band</a>); low on each pair.</li>
 </ul>"""
 
 
@@ -1834,6 +1835,127 @@ def levels_block():
 <li><b>Four names are far from their levels</b> {lb('I')}. {nm(G['does_not_clear'])} need falls of {hu(min(far), 0)}{NDASH}{hu(max(far), 0)}% to reach their buy levels, and {nm([i for i in G['does_not_clear'] if i != 'avgo'])} need falls of {hu(min(far_kept), 0)}{NDASH}{hu(max(far_kept), 0)}% only to reach their walk-away levels. A stock can stay above its walk-away level for years when the market asks less than 10% a year; Constellation{RSQ}s nuclear contracts are the clear case. So these are not short signals on their own: the stances above stand.</li>
 <li><b>PJM{RSQ}s result on 22 December moves the plant owners{RSQ} buy levels by ${hu(dmax, 0)} a share or less</b> {lb('E')}. A clear at the ${flo_} floor in place of the ${cap_} cap takes Vistra from {rl('vst', 'rule_level_k0', cap_)} to {rl('vst', 'rule_level_k0', flo_)} (its price: ${hu(vs['price'], 2)}), Talen from {rl('tln', 'rule_level_k0', cap_)} to {rl('tln', 'rule_level_k0', flo_)}, NRG from {rl('nrg', 'rule_level_k0', cap_)} to {rl('nrg', 'rule_level_k0', flo_)} and Constellation from {rl('ceg', 'rule_level_k0', cap_)} to {rl('ceg', 'rule_level_k0', flo_)}. A low clear also signals less rent after the collar, and on that signal the walk-away levels fall more: Vistra from {rl('vst', 'rule_level_signal', cap_)} to {rl('vst', 'rule_level_signal', flo_)} and Talen from {rl('tln', 'rule_level_signal', cap_)} to {rl('tln', 'rule_level_signal', flo_)}. No clearing price from ${flo_} to ${cap_} moves a plant owner into another group.</li>
 <li><b>What to do</b> {lb('I')}. Use the levels as limit prices on our map, not as price targets; the stances do not change. <b>Conviction:</b> medium on the order of the names; low on each level, because each level rests on its own check{RSQ}s inputs (mostly from search text) and on one {pc(BOOK['hurdle'])} hurdle.</li>
+</ul>"""
+
+
+def band_block():
+    """The hurdle band (WP79): the groups and entry levels of the ten checked names at hurdles of 8, 9, 10, 11 and 12% a year
+    (from the display rows and the hurdle_band block of book_check.json, each number rounded once from the raw values; the
+    Micron sentence reads the valuation settings of memory_street.json and the levels of street_check.json)."""
+    d, HB = BOOK["display"], BOOK["hurdle_band"]
+    R = {x["id"]: x for x in d["rows"]}
+    LINK = {"nvda": "nvda-street", "avgo": "avgo-street", "vrt": "vrt-street", "gev": "turbine-street", "sie": "turbine-street",
+            "ceg": "ipp-street", "vst": "ipp-street", "tln": "ipp-street", "nrg": "ipp-street", "mu": "memory-street"}
+    WORD = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine"}
+    HS = HB["hurdles"]
+    HK = ["%.2f" % h for h in HS]
+    assert HK == ["0.08", "0.09", "0.10", "0.11", "0.12"] and BOOK["hurdle"] == 0.10
+    lo, mid, hi = HK[0], HK[2], HK[-1]
+    GW = {"clears": "clears", "only_if_rent_lasts": "needs rent", "does_not_clear": "misses"}
+
+    def p1(x):
+        return hu(x, 1) + "%"
+
+    def cur(i):
+        return "EUR " if R[i]["currency"].startswith("EUR") else "$"
+
+    def price(i):
+        x = R[i]
+        v = Decimal(str(x["price"]))
+        txt = cur(i) + hu(v, 0 if v == v.to_integral_value() else 2)
+        return f"{txt} ({_ts_date(x['price_date'])}{', estimate' if BOOK['names'][i]['price_label'] == 'E' else ''})"
+
+    def lv(i, h, k):
+        return cur(i) + hu(R[i]["band_levels"][h][k], 0)
+
+    def lv3(i, k):
+        a, b, c = (hu(R[i]["band_levels"][h][k], 0) for h in (lo, mid, hi))
+        if cur(i) == "$":
+            return f"${a} / ${b} / ${c}"
+        return f"{cur(i)}{a} / {b} / {c}"
+
+    def mv(i, h, k):
+        return sg(R[i]["band_move_pct"][h][k], 0) + "%"
+
+    def runs(i):
+        g = [R[i]["band_groups"][h] for h in HK]
+        if len(set(g)) == 1:
+            return f"{GW[g[0]]} at all five"
+        out, s = [], 0
+        for j in range(1, len(g) + 1):
+            if j == len(g) or g[j] != g[s]:
+                a, b = HS[s], HS[j - 1]
+                rng = pc(a) if s == j - 1 else f"{hu(Decimal(str(a)) * 100, 0)}{NDASH}{pc(b)}"
+                out.append(f"{GW[g[s]]} at {rng}")
+                s = j
+        return "; ".join(out)
+
+    for x in d["rows"]:                     # the group at 10% is the WP77 group; holding means one group at all five
+        assert x["band_groups"][mid] == x["group"], x["id"]
+        assert x["band_holds"] == (len(set(x["band_groups"].values())) == 1), x["id"]
+    band = f"{hu(Decimal(str(HS[0])) * 100, 0)}{NDASH}{pc(HS[-1])}"
+    hold = [x["id"] for x in d["rows"] if x["band_holds"]]
+    move = [x["id"] for x in d["rows"] if not x["band_holds"]]
+    hold_in = [x["id"] for x in d["rows"] if x["band_holds_inner"]]
+    assert hold == ["nrg", "mu", "ceg", "vrt"] and len(move) == 6 and set(hold_in) == set(hold) | {"tln"}
+    C = HB["counts"]
+    cl = lambda h: [x["id"] for x in d["rows"] if x["band_groups"][h] == "clears"]
+    assert cl(hi) == ["nrg"] and set(cl(lo)) == set(cl(mid)) | {"nvda"} and "nvda" not in cl(mid)
+    assert all(C[h]["clears"] == len(cl(h)) for h in HK) and not HB["on_a_line"]
+    rows = []
+    for title, ids in ((f"Holds its group across {band}", hold), (f"Changes group inside {band}", move)):
+        rows.append(title)
+        for i in ids:
+            x = R[i]
+            rows.append([f'<a href="#{LINK[i]}">{x["name"]}</a>, {price(i)}', f"{p1(x['k0_pct'])} / {p1(x['kept_pct'])}",
+                         runs(i), lv3(i, "k0"), lv3(i, "kept") + ("*" if i in ("ceg", "vst", "tln", "nrg", "mu") else "")])
+    t = table(["Name, price (date)", f"Return a year: no rent after our path / rent kept {lb('E')}",
+               f"Group at {hu(Decimal(str(HS[0])) * 100, 0)}{NDASH}{pc(HS[-1])} {lb('I')}",
+               f"Buy level at {hu(Decimal(str(HS[0])) * 100, 0)} / {hu(Decimal(str(HS[2])) * 100, 0)} / {pc(HS[-1])} {lb('E')}",
+               f"Walk-away level at {hu(Decimal(str(HS[0])) * 100, 0)} / {hu(Decimal(str(HS[2])) * 100, 0)} / {pc(HS[-1])} {lb('E')}"],
+              rows, num=(1, 3, 4), colw=["23%", "14%", "25%", "19%", "19%"])
+    # two points on the hurdle against the move from the price to the buy level at 10%
+    nine = [i for i in R if i != "mu"]
+    up = [R[i]["band_level_change_pct"]["k0"][0] for i in nine]
+    dn = [R[i]["band_level_change_pct"]["k0"][1] for i in nine]
+    small = [x["id"] for x in d["rows"] if abs(x["move_pct"]["k0"]) < min(x["band_level_change_pct"]["k0"][0],
+                                                                          -x["band_level_change_pct"]["k0"][1])]
+    assert small == ["tln", "sie", "vst", "nvda"], small
+    for x in d["rows"]:                     # the shown move at 10% is the WP78 move
+        assert x["band_move_pct"][mid]["k0"] == x["move_pct"]["k0"] and x["band_move_pct"][mid]["kept"] == x["move_pct"]["kept"]
+    mu = R["mu"]
+    mch = mu["band_level_change_pct"]
+    assert mch["k0"] == [4.0, -4.0] and max(abs(v) for v in mch["kept"]) <= 6 and min(abs(v) for v in mch["kept"]) >= 5
+    MSV = J("supply/dram/inputs/memory_street.json")["valuation"]
+    lvl = MS["fiscal_2029_2030"]["buyer_return_at_price"]["levels_by_hurdle"]["base"][mid]["normal"]
+    term = (MSV["terminal_pe"][1] * MS["fiscal_2029_2030"]["eps_at_normal_margins"]["base"]["FY2030"]
+            / (1 + MSV["discount_rate"][1]) ** (MSV["years_to_fy2028_end"] + 2))
+    cash = 1 - term / lvl
+    assert MSV["terminal_pe"][1] == 10.0 and MSV["discount_rate"][1] == 0.10 and 0.75 <= cash <= 0.85, cash
+    nv, vs, ts, se, gv, av, ce = R["nvda"], R["vst"], R["tln"], R["sie"], R["gev"], R["avgo"], R["ceg"]
+    assert [nv["band_groups"][h] for h in HK] == ["clears", "only_if_rent_lasts", "only_if_rent_lasts", "does_not_clear", "does_not_clear"]
+    assert nv["band_move_pct"]["0.09"]["k0"] == -1.0 and nv["price"] > nv["band_levels"]["0.11"]["kept"]
+    assert vs["band_groups"]["0.11"] == "only_if_rent_lasts" and vs["band_groups"][hi] == "does_not_clear"
+    for i in ("gev", "avgo"):
+        assert R[i]["band_groups"]["0.09"] == "only_if_rent_lasts" and R[i]["band_groups"][mid] == "does_not_clear"
+        assert R[i]["band_move_pct"]["0.09"]["kept"] > 0
+    assert ce["kept_pct"] < 8.0 and -3 < ce["band_move_pct"][lo]["kept"] < 0
+    edge = {i: min(abs(R[i][k] - h * 100) for k in ("k0_pct", "kept_pct") for h in HS) for i in ("nrg", "mu", "vrt")}
+    assert min(edge.values()) >= 1.0, edge
+    nm = lambda ids: ", ".join(R[i]["name"] for i in ids[:-1]) + " and " + R[ids[-1]]["name"]
+    cnt = "; ".join(f"{pc(h)} {C[k]['clears']}/{C[k]['only_if_rent_lasts']}/{C[k]['does_not_clear']}" for h, k in zip(HS, HK))
+    hlist = ", ".join(hu(Decimal(str(h)) * 100, 0) for h in HS[:-1]) + " and " + pc(HS[-1])
+    return f"""
+<h3 id="band">The hurdle band: groups and levels at {hu(Decimal(str(HS[0])) * 100, 0)}{NDASH}{pc(HS[-1])} (as of {AS_OF})</h3>
+<p>{lb('I')} <b>{WORD[len(move)]} of the ten groups change between hurdles of {pc(HS[0])} and {pc(HS[-1])} a year. {WORD[len(hold)]} hold: NRG clears, Micron clears only if the rent lasts, and Constellation and Vertiv miss even with the rent kept. {WORD[len(cl(lo))]} names clear at {pc(HS[0])} (Nvidia joins); only NRG clears at {pc(HS[-1])}.</b> The groups and levels above use one {pc(BOOK['hurdle'])} hurdle. Here the same ten names are read at {hlist} a year: the range of rates that the six checks use themselves (9{NDASH}11% for Nvidia, Broadcom, Vertiv and the plant owners; 8{NDASH}10% for the turbine makers; 9{NDASH}12% for Micron). A name clears a hurdle when its return with no rent after our path is at or above it, so each return is also the highest hurdle that the name clears.</p>
+{t}
+<p class="note aft">{LDQ}Needs rent{RDQ}: clears the hurdle only if the rent lasts. Each level is the value per share at that hurdle from the name{RSQ}s own market check, rounded once from the raw value. * For the plant owners the walk-away level is our P50 held; Micron{RSQ}s is an upper bound. Count (clears / needs rent / misses): {cnt}. No return is within 0.05 points of a band hurdle. Source: <code>supply/power_street/out/book_check.json</code>.</p>
+<ul>
+<li><b>For {WORD[len(small)].lower()} names the hurdle decides the call more than the price does</b> {lb('I')}. Two points on the hurdle (from {pc(BOOK['hurdle'])} to {pc(HS[0])} or {pc(HS[-1])}) move the buy level of nine names by {sg(min(up), 0)}% to {sg(max(up), 0)}% and {sg(max(dn), 0)}% to {sg(min(dn), 0)}%. For Vistra ({sg(vs['move_pct']['k0'], 0)}%), Siemens Energy ({sg(se['move_pct']['k0'], 0)}%), Talen ({sg(ts['move_pct']['k0'], 0)}%) and Nvidia ({sg(nv['move_pct']['k0'], 0)}%), the move from the price to the buy level at {pc(BOOK['hurdle'])} is smaller than either change. Micron is the exception: its buy level moves only {hu(mch['k0'][0], 0)}% each way, because its check ends in a fixed {hu(MSV['terminal_pe'][1], 0)}{TIMES} multiple on the earnings after fiscal 2030, and about four-fifths of its buy level is cash to fiscal 2030.</li>
+<li><b>Nvidia is the hurdle call</b> {lb('I')}. Its buy level on our P50 is {lv('nvda', '0.08', 'k0')} at 8%, {lv('nvda', '0.09', 'k0')} at 9%, {lv('nvda', '0.10', 'k0')} at 10%, {lv('nvda', '0.11', 'k0')} at 11% and {lv('nvda', '0.12', 'k0')} at 12%. At 9% the price (${hu(nv['price'], 2)}) is {hu(-nv['band_move_pct']['0.09']['k0'], 0)}% above the buy level; at 11% and above it is above even the walk-away level ({lv('nvda', '0.11', 'kept')} at 11%). The zone of ${hu(nv['levels']['worst_k0'], 0)}{NDASH}{hu(nv['levels']['weighted_k0'], 0)} above is a zone at {pc(BOOK['hurdle'])}.</li>
+<li><b>The long side of the power layer is the most exposed</b> {lb('I')}. With no rent after our path, Vistra clears only up to {p1(vs['k0_pct'])}, Siemens Energy up to {p1(se['k0_pct'])} and Talen up to {p1(ts['k0_pct'])}. With the rent kept, Vistra misses above {p1(vs['kept_pct'])}. NRG clears at every hurdle in the band, but on retail power, which our map does not test.</li>
+<li><b>At 9%, Broadcom and GE Vernova clear only if the rent lasts</b> {lb('I')}: their returns with the rent kept are {p1(av['kept_pct'])} and {p1(gv['kept_pct'])}. GE Vernova{RSQ}s walk-away level at 9% is {lv('gev', '0.09', 'kept')}, {hu(gv['band_move_pct']['0.09']['kept'], 0)}% above its price; Broadcom{RSQ}s is {lv('avgo', '0.09', 'kept')}, {hu(av['band_move_pct']['0.09']['kept'], 0)}% above. Constellation holds only just: with the rent kept its return is {p1(ce['kept_pct'])}, so at {pc(HS[0])} its walk-away level ({lv('ceg', lo, 'kept')}) is {hu(-ce['band_move_pct'][lo]['kept'], 0)}% below its price.</li>
+<li><b>What to do</b> {lb('I')}. State the hurdle first. Read the groups at {pc(BOOK['hurdle'])} as before, but treat only the {WORD[len(hold)].lower()} names that hold across {band} as firm readings. For the other {WORD[len(move)].lower()}, a group says as much about the hurdle as about the stock. The stances and the levels above do not change. <b>Conviction:</b> medium that the {WORD[len(hold)].lower()} hold (Constellation only just); low on the other {WORD[len(move)].lower()} groups across hurdles.</li>
 </ul>"""
 
 

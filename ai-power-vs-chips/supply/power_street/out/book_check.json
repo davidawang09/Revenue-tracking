@@ -1,5 +1,5 @@
 {
- "_about": "WP77 (2026-12-19): one view across the ten names of the market checks: the buyer's return a year at today's price on our map, k = 0 and kept, against a 10% hurdle; by world; pairs that hold in every world. WP78 adds the entry levels (lv: the value per share at the hurdle; move_pct: the price move to each level). See book_check.py. Returns E (from the check outputs); groups, pairs and stances I.",
+ "_about": "WP77 (2026-12-19): one view across the ten names of the market checks: the buyer's return a year at today's price on our map, k = 0 and kept, against a 10% hurdle; by world; pairs that hold in every world. WP78 adds the entry levels (lv: the value per share at the hurdle; move_pct: the price move to each level). WP79 adds the hurdle band (hb: the levels at 8-12%; hb_group: the group at each hurdle). See book_check.py. Returns E (from the check outputs); groups, pairs and stances I.",
  "as_of": "2026-12-19",
  "hurdle": 0.1,
  "hurdle_basis": "The cost of equity that the Nvidia, Broadcom, Vertiv, plant-owner and memory checks use (10%). The turbine check values the enterprise at a central 9% and also gives k at 10% (WP77). One rate for all ten names: a screen, not each company's cost of capital (I). The plant owners carry debt and NRG is mostly retail power, which the market prices at a higher return.",
@@ -98,6 +98,69 @@
     "kept": 76.0,
     "weighted_k0": 60.0,
     "worst_k0": 60.0
+   },
+   "hb": {
+    "0.08": {
+     "k0": 197.0508,
+     "kept": 218.1583
+    },
+    "0.09": {
+     "k0": 173.8179,
+     "kept": 191.7947
+    },
+    "0.10": {
+     "k0": 155.7263,
+     "kept": 171.284
+    },
+    "0.11": {
+     "k0": 141.2344,
+     "kept": 154.8703
+    },
+    "0.12": {
+     "k0": 129.3611,
+     "kept": 141.4365
+    }
+   },
+   "hb_group": {
+    "0.08": "clears",
+    "0.09": "clears",
+    "0.10": "clears",
+    "0.11": "clears",
+    "0.12": "clears"
+   },
+   "hb_holds": true,
+   "hb_holds_inner": true,
+   "hb_level_change_pct": {
+    "k0": [
+     27.0,
+     -17.0
+    ],
+    "kept": [
+     27.0,
+     -17.0
+    ]
+   },
+   "hb_move_pct": {
+    "0.08": {
+     "k0": 103.0,
+     "kept": 125.0
+    },
+    "0.09": {
+     "k0": 79.0,
+     "kept": 98.0
+    },
+    "0.10": {
+     "k0": 60.0,
+     "kept": 76.0
+    },
+    "0.11": {
+     "k0": 45.0,
+     "kept": 60.0
+    },
+    "0.12": {
+     "k0": 33.0,
+     "kept": 46.0
+    }
    }
   },
   "tln": {
@@ -182,6 +245,69 @@
     "kept": 45.0,
     "weighted_k0": 16.0,
     "worst_k0": 16.0
+   },
+   "hb": {
+    "0.08": {
+     "k0": 560.9492,
+     "kept": 712.6075
+    },
+    "0.09": {
+     "k0": 491.7181,
+     "kept": 620.8824
+    },
+    "0.10": {
+     "k0": 437.8453,
+     "kept": 549.6277
+    },
+    "0.11": {
+     "k0": 394.7249,
+     "kept": 492.6995
+    },
+    "0.12": {
+     "k0": 359.4261,
+     "kept": 446.1881
+    }
+   },
+   "hb_group": {
+    "0.08": "clears",
+    "0.09": "clears",
+    "0.10": "clears",
+    "0.11": "clears",
+    "0.12": "only_if_rent_lasts"
+   },
+   "hb_holds": false,
+   "hb_holds_inner": true,
+   "hb_level_change_pct": {
+    "k0": [
+     28.0,
+     -18.0
+    ],
+    "kept": [
+     30.0,
+     -19.0
+    ]
+   },
+   "hb_move_pct": {
+    "0.08": {
+     "k0": 48.0,
+     "kept": 88.0
+    },
+    "0.09": {
+     "k0": 30.0,
+     "kept": 64.0
+    },
+    "0.10": {
+     "k0": 16.0,
+     "kept": 45.0
+    },
+    "0.11": {
+     "k0": 4.0,
+     "kept": 30.0
+    },
+    "0.12": {
+     "k0": -5.0,
+     "kept": 18.0
+    }
    }
   },
   "sie": {
@@ -269,6 +395,69 @@
     "kept": 33.0,
     "weighted_k0": 13.0,
     "worst_k0": 13.0
+   },
+   "hb": {
+    "0.08": {
+     "k0": 191.6004,
+     "kept": 229.6843
+    },
+    "0.09": {
+     "k0": 160.7853,
+     "kept": 191.0129
+    },
+    "0.10": {
+     "k0": 138.7211,
+     "kept": 163.4095
+    },
+    "0.11": {
+     "k0": 122.1295,
+     "kept": 142.7229
+    },
+    "0.12": {
+     "k0": 109.1891,
+     "kept": 126.6469
+    }
+   },
+   "hb_group": {
+    "0.08": "clears",
+    "0.09": "clears",
+    "0.10": "clears",
+    "0.11": "only_if_rent_lasts",
+    "0.12": "only_if_rent_lasts"
+   },
+   "hb_holds": false,
+   "hb_holds_inner": false,
+   "hb_level_change_pct": {
+    "k0": [
+     38.0,
+     -21.0
+    ],
+    "kept": [
+     41.0,
+     -22.0
+    ]
+   },
+   "hb_move_pct": {
+    "0.08": {
+     "k0": 56.0,
+     "kept": 87.0
+    },
+    "0.09": {
+     "k0": 31.0,
+     "kept": 55.0
+    },
+    "0.10": {
+     "k0": 13.0,
+     "kept": 33.0
+    },
+    "0.11": {
+     "k0": -1.0,
+     "kept": 16.0
+    },
+    "0.12": {
+     "k0": -11.0,
+     "kept": 3.0
+    }
    }
   },
   "vst": {
@@ -353,6 +542,69 @@
     "kept": 15.0,
     "weighted_k0": 2.0,
     "worst_k0": 2.0
+   },
+   "hb": {
+    "0.08": {
+     "k0": 175.644,
+     "kept": 200.6426
+    },
+    "0.09": {
+     "k0": 155.1277,
+     "kept": 176.4185
+    },
+    "0.10": {
+     "k0": 139.146,
+     "kept": 157.5716
+    },
+    "0.11": {
+     "k0": 126.3393,
+     "kept": 142.489
+    },
+    "0.12": {
+     "k0": 115.8427,
+     "kept": 130.1441
+    }
+   },
+   "hb_group": {
+    "0.08": "clears",
+    "0.09": "clears",
+    "0.10": "clears",
+    "0.11": "only_if_rent_lasts",
+    "0.12": "does_not_clear"
+   },
+   "hb_holds": false,
+   "hb_holds_inner": false,
+   "hb_level_change_pct": {
+    "k0": [
+     26.0,
+     -17.0
+    ],
+    "kept": [
+     27.0,
+     -17.0
+    ]
+   },
+   "hb_move_pct": {
+    "0.08": {
+     "k0": 28.0,
+     "kept": 46.0
+    },
+    "0.09": {
+     "k0": 13.0,
+     "kept": 29.0
+    },
+    "0.10": {
+     "k0": 2.0,
+     "kept": 15.0
+    },
+    "0.11": {
+     "k0": -8.0,
+     "kept": 4.0
+    },
+    "0.12": {
+     "k0": -15.0,
+     "kept": -5.0
+    }
    }
   },
   "nvda": {
@@ -440,6 +692,69 @@
     "kept": 9.0,
     "weighted_k0": -8.0,
     "worst_k0": -20.0
+   },
+   "hb": {
+    "0.08": {
+     "k0": 134.9741,
+     "kept": 169.6429
+    },
+    "0.09": {
+     "k0": 118.0807,
+     "kept": 146.8443
+    },
+    "0.10": {
+     "k0": 105.3672,
+     "kept": 129.7359
+    },
+    "0.11": {
+     "k0": 95.442,
+     "kept": 116.4212
+    },
+    "0.12": {
+     "k0": 87.4702,
+     "kept": 105.7623
+    }
+   },
+   "hb_group": {
+    "0.08": "clears",
+    "0.09": "only_if_rent_lasts",
+    "0.10": "only_if_rent_lasts",
+    "0.11": "does_not_clear",
+    "0.12": "does_not_clear"
+   },
+   "hb_holds": false,
+   "hb_holds_inner": false,
+   "hb_level_change_pct": {
+    "k0": [
+     28.0,
+     -17.0
+    ],
+    "kept": [
+     31.0,
+     -18.0
+    ]
+   },
+   "hb_move_pct": {
+    "0.08": {
+     "k0": 13.0,
+     "kept": 42.0
+    },
+    "0.09": {
+     "k0": -1.0,
+     "kept": 23.0
+    },
+    "0.10": {
+     "k0": -12.0,
+     "kept": 9.0
+    },
+    "0.11": {
+     "k0": -20.0,
+     "kept": -2.0
+    },
+    "0.12": {
+     "k0": -27.0,
+     "kept": -11.0
+    }
    }
   },
   "mu": {
@@ -524,6 +839,69 @@
     "kept": 128.0,
     "weighted_k0": 2.0,
     "worst_k0": -26.0
+   },
+   "hb": {
+    "0.08": {
+     "k0": 633.2895,
+     "kept": 1633.4147
+    },
+    "0.09": {
+     "k0": 621.1981,
+     "kept": 1587.7925
+    },
+    "0.10": {
+     "k0": 609.5234,
+     "kept": 1544.002
+    },
+    "0.11": {
+     "k0": 598.2465,
+     "kept": 1501.9527
+    },
+    "0.12": {
+     "k0": 587.3495,
+     "kept": 1461.5592
+    }
+   },
+   "hb_group": {
+    "0.08": "only_if_rent_lasts",
+    "0.09": "only_if_rent_lasts",
+    "0.10": "only_if_rent_lasts",
+    "0.11": "only_if_rent_lasts",
+    "0.12": "only_if_rent_lasts"
+   },
+   "hb_holds": true,
+   "hb_holds_inner": true,
+   "hb_level_change_pct": {
+    "k0": [
+     4.0,
+     -4.0
+    ],
+    "kept": [
+     6.0,
+     -5.0
+    ]
+   },
+   "hb_move_pct": {
+    "0.08": {
+     "k0": -7.0,
+     "kept": 141.0
+    },
+    "0.09": {
+     "k0": -8.0,
+     "kept": 134.0
+    },
+    "0.10": {
+     "k0": -10.0,
+     "kept": 128.0
+    },
+    "0.11": {
+     "k0": -12.0,
+     "kept": 122.0
+    },
+    "0.12": {
+     "k0": -13.0,
+     "kept": 116.0
+    }
    }
   },
   "gev": {
@@ -611,6 +989,69 @@
     "kept": -13.0,
     "weighted_k0": -38.0,
     "worst_k0": -38.0
+   },
+   "hb": {
+    "0.08": {
+     "k0": 615.9848,
+     "kept": 910.9014
+    },
+    "0.09": {
+     "k0": 525.0092,
+     "kept": 758.5509
+    },
+    "0.10": {
+     "k0": 459.4725,
+     "kept": 649.7846
+    },
+    "0.11": {
+     "k0": 409.8682,
+     "kept": 568.2561
+    },
+    "0.12": {
+     "k0": 370.9126,
+     "kept": 504.8841
+    }
+   },
+   "hb_group": {
+    "0.08": "only_if_rent_lasts",
+    "0.09": "only_if_rent_lasts",
+    "0.10": "does_not_clear",
+    "0.11": "does_not_clear",
+    "0.12": "does_not_clear"
+   },
+   "hb_holds": false,
+   "hb_holds_inner": false,
+   "hb_level_change_pct": {
+    "k0": [
+     34.0,
+     -19.0
+    ],
+    "kept": [
+     40.0,
+     -22.0
+    ]
+   },
+   "hb_move_pct": {
+    "0.08": {
+     "k0": -17.0,
+     "kept": 22.0
+    },
+    "0.09": {
+     "k0": -29.0,
+     "kept": 2.0
+    },
+    "0.10": {
+     "k0": -38.0,
+     "kept": -13.0
+    },
+    "0.11": {
+     "k0": -45.0,
+     "kept": -24.0
+    },
+    "0.12": {
+     "k0": -50.0,
+     "kept": -32.0
+    }
    }
   },
   "ceg": {
@@ -695,6 +1136,69 @@
     "kept": -24.0,
     "weighted_k0": -34.0,
     "worst_k0": -34.0
+   },
+   "hb": {
+    "0.08": {
+     "k0": 203.4717,
+     "kept": 237.3451
+    },
+    "0.09": {
+     "k0": 179.2896,
+     "kept": 208.1389
+    },
+    "0.10": {
+     "k0": 160.4534,
+     "kept": 185.4204
+    },
+    "0.11": {
+     "k0": 145.3603,
+     "kept": 167.2433
+    },
+    "0.12": {
+     "k0": 132.9906,
+     "kept": 152.3692
+    }
+   },
+   "hb_group": {
+    "0.08": "does_not_clear",
+    "0.09": "does_not_clear",
+    "0.10": "does_not_clear",
+    "0.11": "does_not_clear",
+    "0.12": "does_not_clear"
+   },
+   "hb_holds": true,
+   "hb_holds_inner": true,
+   "hb_level_change_pct": {
+    "k0": [
+     27.0,
+     -17.0
+    ],
+    "kept": [
+     28.0,
+     -18.0
+    ]
+   },
+   "hb_move_pct": {
+    "0.08": {
+     "k0": -16.0,
+     "kept": -2.0
+    },
+    "0.09": {
+     "k0": -26.0,
+     "kept": -14.0
+    },
+    "0.10": {
+     "k0": -34.0,
+     "kept": -24.0
+    },
+    "0.11": {
+     "k0": -40.0,
+     "kept": -31.0
+    },
+    "0.12": {
+     "k0": -45.0,
+     "kept": -37.0
+    }
    }
   },
   "avgo": {
@@ -782,6 +1286,69 @@
     "kept": -3.0,
     "weighted_k0": -40.0,
     "worst_k0": -49.0
+   },
+   "hb": {
+    "0.08": {
+     "k0": 303.5809,
+     "kept": 516.7836
+    },
+    "0.09": {
+     "k0": 261.9394,
+     "kept": 438.3855
+    },
+    "0.10": {
+     "k0": 230.6516,
+     "kept": 379.7739
+    },
+    "0.11": {
+     "k0": 206.2684,
+     "kept": 334.3437
+    },
+    "0.12": {
+     "k0": 186.7201,
+     "kept": 298.1324
+    }
+   },
+   "hb_group": {
+    "0.08": "only_if_rent_lasts",
+    "0.09": "only_if_rent_lasts",
+    "0.10": "does_not_clear",
+    "0.11": "does_not_clear",
+    "0.12": "does_not_clear"
+   },
+   "hb_holds": false,
+   "hb_holds_inner": false,
+   "hb_level_change_pct": {
+    "k0": [
+     32.0,
+     -19.0
+    ],
+    "kept": [
+     36.0,
+     -21.0
+    ]
+   },
+   "hb_move_pct": {
+    "0.08": {
+     "k0": -22.0,
+     "kept": 32.0
+    },
+    "0.09": {
+     "k0": -33.0,
+     "kept": 12.0
+    },
+    "0.10": {
+     "k0": -41.0,
+     "kept": -3.0
+    },
+    "0.11": {
+     "k0": -47.0,
+     "kept": -15.0
+    },
+    "0.12": {
+     "k0": -52.0,
+     "kept": -24.0
+    }
    }
   },
   "vrt": {
@@ -869,6 +1436,69 @@
     "kept": -36.0,
     "weighted_k0": -60.0,
     "worst_k0": -68.0
+   },
+   "hb": {
+    "0.08": {
+     "k0": 98.3148,
+     "kept": 151.4911
+    },
+    "0.09": {
+     "k0": 86.9199,
+     "kept": 131.0281
+    },
+    "0.10": {
+     "k0": 78.3176,
+     "kept": 115.6777
+    },
+    "0.11": {
+     "k0": 71.5795,
+     "kept": 103.7356
+    },
+    "0.12": {
+     "k0": 66.1482,
+     "kept": 94.1794
+    }
+   },
+   "hb_group": {
+    "0.08": "does_not_clear",
+    "0.09": "does_not_clear",
+    "0.10": "does_not_clear",
+    "0.11": "does_not_clear",
+    "0.12": "does_not_clear"
+   },
+   "hb_holds": true,
+   "hb_holds_inner": true,
+   "hb_level_change_pct": {
+    "k0": [
+     26.0,
+     -16.0
+    ],
+    "kept": [
+     31.0,
+     -19.0
+    ]
+   },
+   "hb_move_pct": {
+    "0.08": {
+     "k0": -46.0,
+     "kept": -16.0
+    },
+    "0.09": {
+     "k0": -52.0,
+     "kept": -28.0
+    },
+    "0.10": {
+     "k0": -57.0,
+     "kept": -36.0
+    },
+    "0.11": {
+     "k0": -60.0,
+     "kept": -43.0
+    },
+    "0.12": {
+     "k0": -63.0,
+     "kept": -48.0
+    }
    }
   }
  },
@@ -1495,6 +2125,70 @@
   "mu",
   "ceg"
  ],
+ "hurdle_band": {
+  "_about": "WP79: the groups at hurdles of 8-12% a year from the two returns (checked against the levels at each hurdle); holds: the group is the same at every hurdle of the band; holds_inner: the same at 9-11%. Groups I; levels E.",
+  "hurdles": [
+   0.08,
+   0.09,
+   0.1,
+   0.11,
+   0.12
+  ],
+  "inner": [
+   0.09,
+   0.11
+  ],
+  "basis": "WP79 (2026-12-19): the 10% hurdle plus and minus 2 points. The band covers each check's own range of rates: 9-11% for Nvidia, Broadcom, Vertiv and the plant owners, 8-10% for the turbine makers and 9-12% for Micron. The inner band, 9-11%, is the range that most of the checks use. A test of the screen, not a model of each company's cost of capital (I).",
+  "counts": {
+   "0.08": {
+    "clears": 5,
+    "only_if_rent_lasts": 3,
+    "does_not_clear": 2
+   },
+   "0.09": {
+    "clears": 4,
+    "only_if_rent_lasts": 4,
+    "does_not_clear": 2
+   },
+   "0.10": {
+    "clears": 4,
+    "only_if_rent_lasts": 2,
+    "does_not_clear": 4
+   },
+   "0.11": {
+    "clears": 2,
+    "only_if_rent_lasts": 3,
+    "does_not_clear": 5
+   },
+   "0.12": {
+    "clears": 1,
+    "only_if_rent_lasts": 3,
+    "does_not_clear": 6
+   }
+  },
+  "holds": [
+   "nrg",
+   "mu",
+   "ceg",
+   "vrt"
+  ],
+  "moves": [
+   "tln",
+   "sie",
+   "vst",
+   "nvda",
+   "gev",
+   "avgo"
+  ],
+  "holds_inner": [
+   "nrg",
+   "tln",
+   "mu",
+   "ceg",
+   "vrt"
+  ],
+  "on_a_line": []
+ },
  "display": {
   "_about": "The numbers the doc and the summary report show: each check's display values (rounded half-up once from its raw values); points and gaps are differences of the shown values.",
   "rows": [
@@ -1572,6 +2266,69 @@
      "kept": 76.0,
      "weighted_k0": 60.0,
      "worst_k0": 60.0
+    },
+    "band_levels": {
+     "0.08": {
+      "k0": 197.0,
+      "kept": 218.0
+     },
+     "0.09": {
+      "k0": 174.0,
+      "kept": 192.0
+     },
+     "0.10": {
+      "k0": 156.0,
+      "kept": 171.0
+     },
+     "0.11": {
+      "k0": 141.0,
+      "kept": 155.0
+     },
+     "0.12": {
+      "k0": 129.0,
+      "kept": 141.0
+     }
+    },
+    "band_groups": {
+     "0.08": "clears",
+     "0.09": "clears",
+     "0.10": "clears",
+     "0.11": "clears",
+     "0.12": "clears"
+    },
+    "band_holds": true,
+    "band_holds_inner": true,
+    "band_level_change_pct": {
+     "k0": [
+      27.0,
+      -17.0
+     ],
+     "kept": [
+      27.0,
+      -17.0
+     ]
+    },
+    "band_move_pct": {
+     "0.08": {
+      "k0": 103.0,
+      "kept": 125.0
+     },
+     "0.09": {
+      "k0": 79.0,
+      "kept": 98.0
+     },
+     "0.10": {
+      "k0": 60.0,
+      "kept": 76.0
+     },
+     "0.11": {
+      "k0": 45.0,
+      "kept": 60.0
+     },
+     "0.12": {
+      "k0": 33.0,
+      "kept": 46.0
+     }
     },
     "kept_range_pct": [
      16.8,
@@ -1653,6 +2410,69 @@
      "kept": 45.0,
      "weighted_k0": 16.0,
      "worst_k0": 16.0
+    },
+    "band_levels": {
+     "0.08": {
+      "k0": 561.0,
+      "kept": 713.0
+     },
+     "0.09": {
+      "k0": 492.0,
+      "kept": 621.0
+     },
+     "0.10": {
+      "k0": 438.0,
+      "kept": 550.0
+     },
+     "0.11": {
+      "k0": 395.0,
+      "kept": 493.0
+     },
+     "0.12": {
+      "k0": 359.0,
+      "kept": 446.0
+     }
+    },
+    "band_groups": {
+     "0.08": "clears",
+     "0.09": "clears",
+     "0.10": "clears",
+     "0.11": "clears",
+     "0.12": "only_if_rent_lasts"
+    },
+    "band_holds": false,
+    "band_holds_inner": true,
+    "band_level_change_pct": {
+     "k0": [
+      28.0,
+      -18.0
+     ],
+     "kept": [
+      30.0,
+      -19.0
+     ]
+    },
+    "band_move_pct": {
+     "0.08": {
+      "k0": 48.0,
+      "kept": 88.0
+     },
+     "0.09": {
+      "k0": 30.0,
+      "kept": 64.0
+     },
+     "0.10": {
+      "k0": 16.0,
+      "kept": 45.0
+     },
+     "0.11": {
+      "k0": 4.0,
+      "kept": 30.0
+     },
+     "0.12": {
+      "k0": -5.0,
+      "kept": 18.0
+     }
     },
     "kept_range_pct": [
      12.8,
@@ -1737,6 +2557,69 @@
      "kept": 33.0,
      "weighted_k0": 13.0,
      "worst_k0": 13.0
+    },
+    "band_levels": {
+     "0.08": {
+      "k0": 192.0,
+      "kept": 230.0
+     },
+     "0.09": {
+      "k0": 161.0,
+      "kept": 191.0
+     },
+     "0.10": {
+      "k0": 139.0,
+      "kept": 163.0
+     },
+     "0.11": {
+      "k0": 122.0,
+      "kept": 143.0
+     },
+     "0.12": {
+      "k0": 109.0,
+      "kept": 127.0
+     }
+    },
+    "band_groups": {
+     "0.08": "clears",
+     "0.09": "clears",
+     "0.10": "clears",
+     "0.11": "only_if_rent_lasts",
+     "0.12": "only_if_rent_lasts"
+    },
+    "band_holds": false,
+    "band_holds_inner": false,
+    "band_level_change_pct": {
+     "k0": [
+      38.0,
+      -21.0
+     ],
+     "kept": [
+      41.0,
+      -22.0
+     ]
+    },
+    "band_move_pct": {
+     "0.08": {
+      "k0": 56.0,
+      "kept": 87.0
+     },
+     "0.09": {
+      "k0": 31.0,
+      "kept": 55.0
+     },
+     "0.10": {
+      "k0": 13.0,
+      "kept": 33.0
+     },
+     "0.11": {
+      "k0": -1.0,
+      "kept": 16.0
+     },
+     "0.12": {
+      "k0": -11.0,
+      "kept": 3.0
+     }
     }
    },
    {
@@ -1813,6 +2696,69 @@
      "kept": 15.0,
      "weighted_k0": 2.0,
      "worst_k0": 2.0
+    },
+    "band_levels": {
+     "0.08": {
+      "k0": 176.0,
+      "kept": 201.0
+     },
+     "0.09": {
+      "k0": 155.0,
+      "kept": 176.0
+     },
+     "0.10": {
+      "k0": 139.0,
+      "kept": 158.0
+     },
+     "0.11": {
+      "k0": 126.0,
+      "kept": 142.0
+     },
+     "0.12": {
+      "k0": 116.0,
+      "kept": 130.0
+     }
+    },
+    "band_groups": {
+     "0.08": "clears",
+     "0.09": "clears",
+     "0.10": "clears",
+     "0.11": "only_if_rent_lasts",
+     "0.12": "does_not_clear"
+    },
+    "band_holds": false,
+    "band_holds_inner": false,
+    "band_level_change_pct": {
+     "k0": [
+      26.0,
+      -17.0
+     ],
+     "kept": [
+      27.0,
+      -17.0
+     ]
+    },
+    "band_move_pct": {
+     "0.08": {
+      "k0": 28.0,
+      "kept": 46.0
+     },
+     "0.09": {
+      "k0": 13.0,
+      "kept": 29.0
+     },
+     "0.10": {
+      "k0": 2.0,
+      "kept": 15.0
+     },
+     "0.11": {
+      "k0": -8.0,
+      "kept": 4.0
+     },
+     "0.12": {
+      "k0": -15.0,
+      "kept": -5.0
+     }
     },
     "kept_range_pct": [
      10.9,
@@ -1897,6 +2843,69 @@
      "kept": 9.0,
      "weighted_k0": -8.0,
      "worst_k0": -20.0
+    },
+    "band_levels": {
+     "0.08": {
+      "k0": 135.0,
+      "kept": 170.0
+     },
+     "0.09": {
+      "k0": 118.0,
+      "kept": 147.0
+     },
+     "0.10": {
+      "k0": 105.0,
+      "kept": 130.0
+     },
+     "0.11": {
+      "k0": 95.0,
+      "kept": 116.0
+     },
+     "0.12": {
+      "k0": 87.0,
+      "kept": 106.0
+     }
+    },
+    "band_groups": {
+     "0.08": "clears",
+     "0.09": "only_if_rent_lasts",
+     "0.10": "only_if_rent_lasts",
+     "0.11": "does_not_clear",
+     "0.12": "does_not_clear"
+    },
+    "band_holds": false,
+    "band_holds_inner": false,
+    "band_level_change_pct": {
+     "k0": [
+      28.0,
+      -17.0
+     ],
+     "kept": [
+      31.0,
+      -18.0
+     ]
+    },
+    "band_move_pct": {
+     "0.08": {
+      "k0": 13.0,
+      "kept": 42.0
+     },
+     "0.09": {
+      "k0": -1.0,
+      "kept": 23.0
+     },
+     "0.10": {
+      "k0": -12.0,
+      "kept": 9.0
+     },
+     "0.11": {
+      "k0": -20.0,
+      "kept": -2.0
+     },
+     "0.12": {
+      "k0": -27.0,
+      "kept": -11.0
+     }
     }
    },
    {
@@ -1973,6 +2982,69 @@
      "kept": 128.0,
      "weighted_k0": 2.0,
      "worst_k0": -26.0
+    },
+    "band_levels": {
+     "0.08": {
+      "k0": 633.0,
+      "kept": 1633.0
+     },
+     "0.09": {
+      "k0": 621.0,
+      "kept": 1588.0
+     },
+     "0.10": {
+      "k0": 610.0,
+      "kept": 1544.0
+     },
+     "0.11": {
+      "k0": 598.0,
+      "kept": 1502.0
+     },
+     "0.12": {
+      "k0": 587.0,
+      "kept": 1462.0
+     }
+    },
+    "band_groups": {
+     "0.08": "only_if_rent_lasts",
+     "0.09": "only_if_rent_lasts",
+     "0.10": "only_if_rent_lasts",
+     "0.11": "only_if_rent_lasts",
+     "0.12": "only_if_rent_lasts"
+    },
+    "band_holds": true,
+    "band_holds_inner": true,
+    "band_level_change_pct": {
+     "k0": [
+      4.0,
+      -4.0
+     ],
+     "kept": [
+      6.0,
+      -5.0
+     ]
+    },
+    "band_move_pct": {
+     "0.08": {
+      "k0": -7.0,
+      "kept": 141.0
+     },
+     "0.09": {
+      "k0": -8.0,
+      "kept": 134.0
+     },
+     "0.10": {
+      "k0": -10.0,
+      "kept": 128.0
+     },
+     "0.11": {
+      "k0": -12.0,
+      "kept": 122.0
+     },
+     "0.12": {
+      "k0": -13.0,
+      "kept": 116.0
+     }
     },
     "weighted_value_pct": {
      "k0": 11.0,
@@ -2056,6 +3128,69 @@
      "kept": -13.0,
      "weighted_k0": -38.0,
      "worst_k0": -38.0
+    },
+    "band_levels": {
+     "0.08": {
+      "k0": 616.0,
+      "kept": 911.0
+     },
+     "0.09": {
+      "k0": 525.0,
+      "kept": 759.0
+     },
+     "0.10": {
+      "k0": 459.0,
+      "kept": 650.0
+     },
+     "0.11": {
+      "k0": 410.0,
+      "kept": 568.0
+     },
+     "0.12": {
+      "k0": 371.0,
+      "kept": 505.0
+     }
+    },
+    "band_groups": {
+     "0.08": "only_if_rent_lasts",
+     "0.09": "only_if_rent_lasts",
+     "0.10": "does_not_clear",
+     "0.11": "does_not_clear",
+     "0.12": "does_not_clear"
+    },
+    "band_holds": false,
+    "band_holds_inner": false,
+    "band_level_change_pct": {
+     "k0": [
+      34.0,
+      -19.0
+     ],
+     "kept": [
+      40.0,
+      -22.0
+     ]
+    },
+    "band_move_pct": {
+     "0.08": {
+      "k0": -17.0,
+      "kept": 22.0
+     },
+     "0.09": {
+      "k0": -29.0,
+      "kept": 2.0
+     },
+     "0.10": {
+      "k0": -38.0,
+      "kept": -13.0
+     },
+     "0.11": {
+      "k0": -45.0,
+      "kept": -24.0
+     },
+     "0.12": {
+      "k0": -50.0,
+      "kept": -32.0
+     }
     }
    },
    {
@@ -2132,6 +3267,69 @@
      "kept": -24.0,
      "weighted_k0": -34.0,
      "worst_k0": -34.0
+    },
+    "band_levels": {
+     "0.08": {
+      "k0": 203.0,
+      "kept": 237.0
+     },
+     "0.09": {
+      "k0": 179.0,
+      "kept": 208.0
+     },
+     "0.10": {
+      "k0": 160.0,
+      "kept": 185.0
+     },
+     "0.11": {
+      "k0": 145.0,
+      "kept": 167.0
+     },
+     "0.12": {
+      "k0": 133.0,
+      "kept": 152.0
+     }
+    },
+    "band_groups": {
+     "0.08": "does_not_clear",
+     "0.09": "does_not_clear",
+     "0.10": "does_not_clear",
+     "0.11": "does_not_clear",
+     "0.12": "does_not_clear"
+    },
+    "band_holds": true,
+    "band_holds_inner": true,
+    "band_level_change_pct": {
+     "k0": [
+      27.0,
+      -17.0
+     ],
+     "kept": [
+      28.0,
+      -18.0
+     ]
+    },
+    "band_move_pct": {
+     "0.08": {
+      "k0": -16.0,
+      "kept": -2.0
+     },
+     "0.09": {
+      "k0": -26.0,
+      "kept": -14.0
+     },
+     "0.10": {
+      "k0": -34.0,
+      "kept": -24.0
+     },
+     "0.11": {
+      "k0": -40.0,
+      "kept": -31.0
+     },
+     "0.12": {
+      "k0": -45.0,
+      "kept": -37.0
+     }
     },
     "kept_range_pct": [
      7.4,
@@ -2216,6 +3414,69 @@
      "kept": -3.0,
      "weighted_k0": -40.0,
      "worst_k0": -49.0
+    },
+    "band_levels": {
+     "0.08": {
+      "k0": 304.0,
+      "kept": 517.0
+     },
+     "0.09": {
+      "k0": 262.0,
+      "kept": 438.0
+     },
+     "0.10": {
+      "k0": 231.0,
+      "kept": 380.0
+     },
+     "0.11": {
+      "k0": 206.0,
+      "kept": 334.0
+     },
+     "0.12": {
+      "k0": 187.0,
+      "kept": 298.0
+     }
+    },
+    "band_groups": {
+     "0.08": "only_if_rent_lasts",
+     "0.09": "only_if_rent_lasts",
+     "0.10": "does_not_clear",
+     "0.11": "does_not_clear",
+     "0.12": "does_not_clear"
+    },
+    "band_holds": false,
+    "band_holds_inner": false,
+    "band_level_change_pct": {
+     "k0": [
+      32.0,
+      -19.0
+     ],
+     "kept": [
+      36.0,
+      -21.0
+     ]
+    },
+    "band_move_pct": {
+     "0.08": {
+      "k0": -22.0,
+      "kept": 32.0
+     },
+     "0.09": {
+      "k0": -33.0,
+      "kept": 12.0
+     },
+     "0.10": {
+      "k0": -41.0,
+      "kept": -3.0
+     },
+     "0.11": {
+      "k0": -47.0,
+      "kept": -15.0
+     },
+     "0.12": {
+      "k0": -52.0,
+      "kept": -24.0
+     }
     }
    },
    {
@@ -2295,6 +3556,69 @@
      "kept": -36.0,
      "weighted_k0": -60.0,
      "worst_k0": -68.0
+    },
+    "band_levels": {
+     "0.08": {
+      "k0": 98.0,
+      "kept": 151.0
+     },
+     "0.09": {
+      "k0": 87.0,
+      "kept": 131.0
+     },
+     "0.10": {
+      "k0": 78.0,
+      "kept": 116.0
+     },
+     "0.11": {
+      "k0": 72.0,
+      "kept": 104.0
+     },
+     "0.12": {
+      "k0": 66.0,
+      "kept": 94.0
+     }
+    },
+    "band_groups": {
+     "0.08": "does_not_clear",
+     "0.09": "does_not_clear",
+     "0.10": "does_not_clear",
+     "0.11": "does_not_clear",
+     "0.12": "does_not_clear"
+    },
+    "band_holds": true,
+    "band_holds_inner": true,
+    "band_level_change_pct": {
+     "k0": [
+      26.0,
+      -16.0
+     ],
+     "kept": [
+      31.0,
+      -19.0
+     ]
+    },
+    "band_move_pct": {
+     "0.08": {
+      "k0": -46.0,
+      "kept": -16.0
+     },
+     "0.09": {
+      "k0": -52.0,
+      "kept": -28.0
+     },
+     "0.10": {
+      "k0": -57.0,
+      "kept": -36.0
+     },
+     "0.11": {
+      "k0": -60.0,
+      "kept": -43.0
+     },
+     "0.12": {
+      "k0": -63.0,
+      "kept": -48.0
+     }
     }
    }
   ],
@@ -2317,6 +3641,33 @@
    "ample_arrives": 0,
    "ample_slow": 1,
    "caps_slow": 3
+  },
+  "band_counts": {
+   "0.08": {
+    "clears": 5,
+    "only_if_rent_lasts": 3,
+    "does_not_clear": 2
+   },
+   "0.09": {
+    "clears": 4,
+    "only_if_rent_lasts": 4,
+    "does_not_clear": 2
+   },
+   "0.10": {
+    "clears": 4,
+    "only_if_rent_lasts": 2,
+    "does_not_clear": 4
+   },
+   "0.11": {
+    "clears": 2,
+    "only_if_rent_lasts": 3,
+    "does_not_clear": 5
+   },
+   "0.12": {
+    "clears": 1,
+    "only_if_rent_lasts": 3,
+    "does_not_clear": 6
+   }
   }
  },
  "checks": {
@@ -2337,7 +3688,14 @@
   "wp78_lowest_level_in_the_worst_return_world": true,
   "wp78_kept_level_above_the_k0_level": true,
   "wp78_weighted_level_inside_the_world_range": true,
-  "wp78_shown_levels_match_the_raw": true
+  "wp78_shown_levels_match_the_raw": true,
+  "wp79_band_groups_from_the_levels_match_the_returns": true,
+  "wp79_band_at_the_hurdle_gives_the_entry_levels_and_groups": true,
+  "wp79_band_levels_fall_as_the_hurdle_rises": true,
+  "wp79_band_moves_at_the_hurdle_equal_the_entry_level_moves": true,
+  "wp79_band_kept_level_above_the_k0_level": true,
+  "wp79_band_shown_levels_match_the_raw": true,
+  "wp79_inner_band_inside_the_band_and_a_name_that_holds_holds_inside": true
  },
  "checks_failed": []
 }

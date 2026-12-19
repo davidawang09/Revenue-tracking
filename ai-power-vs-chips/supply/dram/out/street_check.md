@@ -44,6 +44,7 @@ Consensus 2027: 1072.9 (3Q26 run rate 774.3).
 - Buyer's return a year at 678.07 (WP77; 10x and 0.875; sold at 10x the EPS from FY2031 at the end of FY2030), no rent after FY2030 / FY2030 EPS holds: base 4.6% / 46.8%, bear -3.9% / 24.7%, makers 29.0% / 92.0%, half -5.9% / 23.9%.
 - The same by world (the rent model's memory case in each): caps_arrives (base, 35.8%) 4.6% / 46.8%, ample_arrives (makers, 29.3%) 29.0% / 92.0%, ample_slow (base, 15.8%) 4.6% / 46.8%, caps_slow (bear, 19.3%) -3.9% / 24.7%; probability-weighted mean 10.1% / 55.8%; the return on the probability-weighted value 11.0% / 60.5%.
 - Entry levels at 10% (WP78; the value per share at the hurdle, which does not depend on the price), no rent after FY2030 / FY2030 EPS holds: base 610 / 1544, bear 505 / 956, makers 957 / 3686, half 477 / 947; by world caps_arrives 610 / 1544, ample_arrives 957 / 3686, ample_slow 610 / 1544, caps_slow 505 / 956; probability-weighted 691 / 2057.
+- Entry levels by hurdle (WP79; base case, no rent after FY2030 / FY2030 EPS holds): 8% 633 / 1633; 9% 621 / 1588; 10% 610 / 1544; 11% 598 / 1502; 12% 587 / 1462.
 - Lowest FY2030 operating margin across the cases: 57.5% (bear).
 
 Checks failed: 0

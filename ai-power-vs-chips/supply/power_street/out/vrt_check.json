@@ -735,6 +735,32 @@
   },
   "worst_world_k0": "w_slow"
  },
+ "levels_by_hurdle": {
+  "_about": "WP79: the value per share on the link path (P50) at hurdles of 8-12% a year, with k = 0 and k = 1: the price at or below which a buyer earns at least that hurdle a year on it. It does not depend on the price. E.",
+  "path": "lead",
+  "per_share": {
+   "0.08": {
+    "k0": 98.3148,
+    "k1": 151.4911
+   },
+   "0.09": {
+    "k0": 86.9199,
+    "k1": 131.0281
+   },
+   "0.10": {
+    "k0": 78.3176,
+    "k1": 115.6777
+   },
+   "0.11": {
+    "k0": 71.5795,
+    "k1": 103.7356
+   },
+   "0.12": {
+    "k0": 66.1482,
+    "k1": 94.1794
+   }
+  }
+ },
  "parts_of_price_b": {
   "normal_business_b": 24.6,
   "rent_2027_2030_b": 5.8,
@@ -1036,6 +1062,28 @@
   "levels_worlds_weighted": {
    "k0": 71.0,
    "k1": 110.0
+  },
+  "levels_by_hurdle": {
+   "0.08": {
+    "k0": 98.0,
+    "k1": 151.0
+   },
+   "0.09": {
+    "k0": 87.0,
+    "k1": 131.0
+   },
+   "0.10": {
+    "k0": 78.0,
+    "k1": 116.0
+   },
+   "0.11": {
+    "k0": 72.0,
+    "k1": 104.0
+   },
+   "0.12": {
+    "k0": 66.0,
+    "k1": 94.0
+   }
   },
   "k_reading": {
    "lead_ai_p10": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
@@ -1647,6 +1695,42 @@
      227.55
     ]
    }
+  },
+  {
+   "check": "WP79: at the 10% hurdle the band's levels equal the entry levels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "WP79: on each hurdle of the band the price is at or below the level exactly when the return is at or above it",
+   "ok": true,
+   "detail": {
+    "0.08": [
+     98.31,
+     151.49
+    ],
+    "0.09": [
+     86.92,
+     131.03
+    ],
+    "0.10": [
+     78.32,
+     115.68
+    ],
+    "0.11": [
+     71.58,
+     103.74
+    ],
+    "0.12": [
+     66.15,
+     94.18
+    ]
+   }
+  },
+  {
+   "check": "WP79: the levels fall as the hurdle rises",
+   "ok": true,
+   "detail": ""
   }
  ],
  "checks_failed": []

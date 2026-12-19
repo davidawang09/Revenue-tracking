@@ -1138,6 +1138,53 @@
      }
     }
    },
+   "levels_by_hurdle": {
+    "_about": "WP79: the value per share in the base case at hurdles of 8-12% a year (the central multiple and cash conversion), with no rent after FY2030 (normal) and with the FY2030 EPS held (hold). It does not depend on the price. E.",
+    "base": {
+     "0.08": {
+      "normal": 633.2895,
+      "hold": 1633.4147
+     },
+     "0.09": {
+      "normal": 621.1981,
+      "hold": 1587.7925
+     },
+     "0.10": {
+      "normal": 609.5234,
+      "hold": 1544.002
+     },
+     "0.11": {
+      "normal": 598.2465,
+      "hold": 1501.9527
+     },
+     "0.12": {
+      "normal": 587.3495,
+      "hold": 1461.5592
+     }
+    },
+    "display": {
+     "0.08": {
+      "normal": 633.0,
+      "hold": 1633.0
+     },
+     "0.09": {
+      "normal": 621.0,
+      "hold": 1588.0
+     },
+     "0.10": {
+      "normal": 610.0,
+      "hold": 1544.0
+     },
+     "0.11": {
+      "normal": 598.0,
+      "hold": 1502.0
+     },
+     "0.12": {
+      "normal": 587.0,
+      "hold": 1462.0
+     }
+    }
+   },
    "worlds_note": "by_world: the rent model's memory case in each world (base; the shortage to 2030 = makers; the turn in 4Q27 = bear). weighted_mean: the probability-weighted mean of the four returns, as the Nvidia, Broadcom and Vertiv checks show it; of_weighted_value: the rate at which the probability-weighted value equals the price."
   }
  },
@@ -1156,7 +1203,8 @@
   "buyer_return_worlds_cover_the_rent_model": true,
   "sources_all_known": true,
   "sources_all_used": true,
-  "sources_https_or_repo": true
+  "sources_https_or_repo": true,
+  "wp79_hurdle_band_levels_match_the_returns": true
  },
  "checks_failed": []
 }

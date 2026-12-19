@@ -410,7 +410,20 @@ check("WP78: the price is at or below a path's level exactly when the return on 
       all((CO[co]["price"] <= LEVELS[co][p_]) == (RAW[co]["irr"][p_] is not None and RAW[co]["irr"][p_] >= HURDLE)
           for co in CO for p_ in PATHS),
       {co: {p_: r(v, 2) for p_, v in LEVELS[co].items()} for co in CO})
-failed = [c_["check"] for c_ in checks if not c_["ok"]]
+# WP79: the hurdle band. The value per share at hurdles of 8-12% a year with no capacity rent after the collar (k = 0)
+# and with our P50 held (k = 0.9), the same construction as the levels at 10% above.
+HBAND = (0.08, 0.09, 0.10, 0.11, 0.12)
+HB_LEVELS = {co: {"%.2f" % h: {p_: value(co, PATHS[p_], h, G_MID) * 1000.0 / CO[co]["shares"] for p_ in ("k0", "ours_p50")}
+                  for h in HBAND} for co in CO}
+check("WP79: at the 10% hurdle the band's levels equal the entry levels",
+      all(abs(HB_LEVELS[co]["%.2f" % HURDLE][p_] - LEVELS[co][p_]) < 1e-6 for co in CO for p_ in ("k0", "ours_p50")), "")
+check("WP79: on each hurdle of the band the price is at or below the level exactly when the return is at or above it",
+      all((CO[co]["price"] <= HB_LEVELS[co]["%.2f" % h][p_]) == (RAW[co]["irr"][p_] is not None and RAW[co]["irr"][p_] >= h)
+          for co in CO for h in HBAND for p_ in ("k0", "ours_p50")),
+      {co: {h_: [r(v["k0"], 2), r(v["ours_p50"], 2)] for h_, v in HB_LEVELS[co].items()} for co in CO})
+check("WP79: the levels fall as the hurdle rises",
+      all(HB_LEVELS[co]["%.2f" % a][p_] > HB_LEVELS[co]["%.2f" % b][p_]
+          for co in CO for a, b in zip(HBAND, HBAND[1:]) for p_ in ("k0", "ours_p50")), "")
 
 
 # ------------------------------------------------------------------ display values
@@ -426,6 +439,8 @@ check("WP78: on each clearing price of the rule, the price is at or below the le
           for co in CO for row in RAW[co]["reading_rule_2029_30"].values()),
       {co: {p_: [r(row["level_k0"], 2), r(row["level_signal"], 2)] for p_, row in RAW[co]["reading_rule_2029_30"].items()}
        for co in CO})
+# WP79: the failed list is taken after every check (the two WP78 checks of the reading rule above came after it).
+failed = [c_["check"] for c_ in checks if not c_["ok"]]
 
 
 def show(co):
@@ -440,6 +455,7 @@ def show(co):
         "irr_gain_k0_to_ours_p50_points": r(100 * (rw["irr"]["ours_p50"] - rw["irr"]["k0"]), 1),
         "k_at_10pct": r(rw["k_at_hurdle"], 2), "k_reading": k_reading(rw["k_at_hurdle"]),
         "levels": {p_: r(v, 0) for p_, v in LEVELS[co].items()},
+        "levels_by_hurdle": {h_: {p_: r(v, 0) for p_, v in d.items()} for h_, d in HB_LEVELS[co].items()},
         "steady_price": r(rw["steady_price"], 0),
         "stake_pct": r(100 * rw["stake_share"], 0), "per_10_pct": r(100 * rw["per_10_share"], 1),
         "stake_ai_pct": r(100 * rw["stake_ai_share_p50"], 0),
@@ -482,6 +498,11 @@ OUT = {
                                    "or below which a buyer earns at least 10% a year on that path. It does not depend on the "
                                    "price. E.",
                          "per_share": {co: {p_: r(v, 4) for p_, v in LEVELS[co].items()} for co in CO}},
+    "levels_by_hurdle": {"_about": "WP79: the value per share at hurdles of 8-12% a year with no capacity rent after the "
+                                   "collar (k0) and with our P50 held (ours_p50, k = 0.9). It does not depend on the "
+                                   "price. E.",
+                         "per_share": {co: {h_: {p_: r(v, 4) for p_, v in d.items()} for h_, d in HB_LEVELS[co].items()}
+                                       for co in CO}},
     "companies": RESULTS, "together": TOGETHER, "private_market": PRIVATE, "signals": S["signals"], "display": DISPLAY,
     "checks": checks, "checks_failed": failed,
 }
@@ -567,6 +588,13 @@ L += ["", "Grid of returns (growth %s, price +/-%s, variants): %s." % (
       "| Company | Price | " + " | ".join(PATH_TEXT[p_] for p_ in PATHS) + " |", "|---|---|" + "---|" * len(PATHS)]
 for co, c in CO.items():
     L.append("| %s | $%s | %s |" % (c["name"], hu(c["price"], 2), " | ".join("$" + hu(LEVELS[co][p_], 0) for p_ in PATHS)))
+L += ["", "## Entry levels by hurdle (WP79)", "",
+      "The value per share at hurdles of 8-12%% a year with no capacity rent after the collar (k = 0) and with our P50 "
+      "held (k = %s): k = 0 / our P50." % K_OURS["p50"], "",
+      "| Company | Price | " + " | ".join(pct(h, 0) for h in HBAND) + " |", "|---|---|" + "---|" * len(HBAND)]
+for co, c in CO.items():
+    L.append("| %s | $%s | %s |" % (c["name"], hu(c["price"], 2), " | ".join(
+        "$%s / $%s" % (hu(HB_LEVELS[co]["%.2f" % h]["k0"], 0), hu(HB_LEVELS[co]["%.2f" % h]["ours_p50"], 0)) for h in HBAND)))
 L += ["", "## What the price pays for at a %s cost of equity" % pct(HURDLE, 0), "",
       "| Company | k | Reading | Steady capacity price ($/MW-day) | Value at stake after the collar (share of market value) | "
       "Each $10/MW-day after the collar | AI part of the stake (x %s) | Grid k (%d points) | Share of grid points at k >= 0 |" % (

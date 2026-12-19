@@ -46,6 +46,26 @@ The value per share at the hurdle, from each check. At or below the buy level (k
 | Broadcom | $391.05 | $231 ($234; $201) | -41% | $380 | -3% |
 | Vertiv | $181.00 | $78 ($71; $57) | -57% | $116 | -36% |
 
+## The hurdle band (WP79)
+
+The groups and the levels at hurdles of 8% / 9% / 10% / 11% / 12% a year. WP79 (2026-12-19): the 10% hurdle plus and minus 2 points. The band covers each check's own range of rates: 9-11% for Nvidia, Broadcom, Vertiv and the plant owners, 8-10% for the turbine makers and 9-12% for Micron. The inner band, 9-11%, is the range that most of the checks use. A test of the screen, not a model of each company's cost of capital (I). A name's group changes at its two returns: it clears with no rent up to its k = 0 return and clears only if the rent lasts up to its kept return. Holds: the same group at every hurdle of the band (in brackets: at 9-11%). Level change: from 10% to 8% and to 12%, from the raw levels.
+
+| Name | Price | Return, k = 0 / kept | Group at 8% / 9% / 10% / 11% / 12% | Buy level at 8% / 10% / 12% | Walk-away level at 8% / 10% / 12% | Buy level change, 10% to 8% / 12% | Holds (9-11%) |
+|---|---|---|---|---|---|---|---|
+| NRG | $97.08 | 16.1% / 17.4% | clears / clears / clears / clears / clears | $197 / $156 / $129 | $218 / $171 / $141 | +27% / -17% | yes (yes) |
+| Talen | $378.56 | 11.4% / 13.9% | clears / clears / clears / clears / needs rent | $561 / $438 / $359 | $713 / $550 / $446 | +28% / -18% | no (yes) |
+| Siemens Energy | EUR 123.02 | 10.9% / 12.3% | clears / clears / clears / needs rent / needs rent | EUR 192 / EUR 139 / EUR 109 | EUR 230 / EUR 163 / EUR 127 | +38% / -21% | no (no) |
+| Vistra | $137.04 | 10.2% / 11.4% | clears / clears / clears / needs rent / misses | $176 / $139 / $116 | $201 / $158 / $130 | +26% / -17% | no (no) |
+| Nvidia | $119.22 | 8.9% / 10.8% | clears / needs rent / needs rent / misses / misses | $135 / $105 / $87 | $170 / $130 / $106 | +28% / -17% | no (no) |
+| Micron | $678.07 | 4.6% / 46.8% | needs rent / needs rent / needs rent / needs rent / needs rent | $633 / $610 / $587 | $1,633 / $1,544 / $1,462 | +4% / -4% | yes (yes) |
+| GE Vernova | $744.00 | 7.0% / 9.1% | needs rent / needs rent / misses / misses / misses | $616 / $459 / $371 | $911 / $650 / $505 | +34% / -19% | no (no) |
+| Constellation | $243.23 | 6.8% / 7.8% | misses / misses / misses / misses / misses | $203 / $160 / $133 | $237 / $185 / $152 | +27% / -17% | yes (yes) |
+| Broadcom | $391.05 | 6.6% / 9.8% | needs rent / needs rent / misses / misses / misses | $304 / $231 / $187 | $517 / $380 / $298 | +32% / -19% | no (no) |
+| Vertiv | $181.00 | 4.9% / 7.0% | misses / misses / misses / misses / misses | $98 / $78 / $66 | $151 / $116 / $94 | +26% / -16% | yes (yes) |
+
+Names by group at each hurdle (clears / clears only if the rent lasts / does not clear): 8% 5/3/2; 9% 4/4/2; 10% 4/2/4; 11% 2/3/5; 12% 1/3/6.
+Hold their group across the band: NRG, Micron, Constellation, Vertiv. Across 9-11%: NRG, Talen, Micron, Constellation, Vertiv. Returns within 0.05 points of a hurdle of the band: none.
+
 ## By world, k = 0
 
 | Name | caps_arrives (35.8%) | ample_arrives (29.2%) | ample_slow (15.8%) | caps_slow (19.2%) | Weighted | Basis |

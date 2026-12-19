@@ -488,6 +488,32 @@
   },
   "worst_world_k0": "caps_slow"
  },
+ "levels_by_hurdle": {
+  "_about": "WP79: the value per share on our money path (P50) at hurdles of 8-12% a year, with k = 0 and k = 1: the price at or below which a buyer earns at least that hurdle a year on it. It does not depend on the price. E.",
+  "path": "money",
+  "per_share": {
+   "0.08": {
+    "k0": 134.9741,
+    "k1": 169.6429
+   },
+   "0.09": {
+    "k0": 118.0807,
+    "k1": 146.8443
+   },
+   "0.10": {
+    "k0": 105.3672,
+    "k1": 129.7359
+   },
+   "0.11": {
+    "k0": 95.442,
+    "k1": 116.4212
+   },
+   "0.12": {
+    "k0": 87.4702,
+    "k1": 105.7623
+   }
+  }
+ },
  "parts_of_price_b": {
   "normal_business_b": 2279.2,
   "rent_2027_2030_b": 270.6,
@@ -773,6 +799,28 @@
   "levels_worlds_weighted": {
    "k0": 110.0,
    "k1": 140.0
+  },
+  "levels_by_hurdle": {
+   "0.08": {
+    "k0": 135.0,
+    "k1": 170.0
+   },
+   "0.09": {
+    "k0": 118.0,
+    "k1": 147.0
+   },
+   "0.10": {
+    "k0": 105.0,
+    "k1": 130.0
+   },
+   "0.11": {
+    "k0": 95.0,
+    "k1": 116.0
+   },
+   "0.12": {
+    "k0": 87.0,
+    "k1": 106.0
+   }
   },
   "k_reading_money": "part of the 2030 rent after 2030",
   "steady_margin_pct": {
@@ -1181,6 +1229,42 @@
      160.71
     ]
    }
+  },
+  {
+   "check": "WP79: at the 10% hurdle the band's levels equal the entry levels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "WP79: on each hurdle of the band the price is at or below the level exactly when the return is at or above it",
+   "ok": true,
+   "detail": {
+    "0.08": [
+     134.97,
+     169.64
+    ],
+    "0.09": [
+     118.08,
+     146.84
+    ],
+    "0.10": [
+     105.37,
+     129.74
+    ],
+    "0.11": [
+     95.44,
+     116.42
+    ],
+    "0.12": [
+     87.47,
+     105.76
+    ]
+   }
+  },
+  {
+   "check": "WP79: the levels fall as the hurdle rises",
+   "ok": true,
+   "detail": ""
   }
  ],
  "checks_failed": []

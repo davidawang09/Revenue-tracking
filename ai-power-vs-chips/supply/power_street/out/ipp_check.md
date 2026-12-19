@@ -44,6 +44,17 @@ The value per share at the hurdle on each path: the price at or below which a bu
 | Talen | $378.56 | $438 | $500 | $550 | $562 | $624 | $686 |
 | NRG | $97.08 | $156 | $164 | $171 | $173 | $182 | $190 |
 
+## Entry levels by hurdle (WP79)
+
+The value per share at hurdles of 8-12% a year with no capacity rent after the collar (k = 0) and with our P50 held (k = 0.9): k = 0 / our P50.
+
+| Company | Price | 8% | 9% | 10% | 11% | 12% |
+|---|---|---|---|---|---|---|
+| Constellation | $243.23 | $203 / $237 | $179 / $208 | $160 / $185 | $145 / $167 | $133 / $152 |
+| Vistra | $137.04 | $176 / $201 | $155 / $176 | $139 / $158 | $126 / $142 | $116 / $130 |
+| Talen | $378.56 | $561 / $713 | $492 / $621 | $438 / $550 | $395 / $493 | $359 / $446 |
+| NRG | $97.08 | $197 / $218 | $174 / $192 | $156 / $171 | $141 / $155 | $129 / $141 |
+
 ## What the price pays for at a 10% cost of equity
 
 | Company | k | Reading | Steady capacity price ($/MW-day) | Value at stake after the collar (share of market value) | Each $10/MW-day after the collar | AI part of the stake (x 0.64) | Grid k (27 points) | Share of grid points at k >= 0 |

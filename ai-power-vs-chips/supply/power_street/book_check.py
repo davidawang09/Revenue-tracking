@@ -35,6 +35,12 @@ Method
      for good. Also the probability-weighted level over the four worlds and the worst world's level, at k = 0. The
      levels do not depend on the price; the groups from the levels must match the groups from the returns. The move to
      a level is level / price - 1, from the raw levels (4 places in each check's JSON), rounded half-up once.
+  9. The hurdle band (WP79): the groups and the levels at hurdles of 8-12% a year (book_inputs.json, "hurdle_band"),
+     from each check's value per share on our P50 at each hurdle. A name's group changes at its two returns: it clears
+     with no rent up to its k = 0 return and clears only if the rent lasts up to its kept return. The groups from the
+     levels at each hurdle must match the groups from the returns; at 10% the band gives the entry levels and groups
+     above. A name holds if its group is the same at every hurdle of the band (and of the inner band, 9-11%). The
+     change of a level from 10% to 8% and to 12% is from the raw levels, rounded half-up once.
   Numbers shown are each check's display values (rounded half-up once from its raw values); the points that a
   return depends on the rent lasting are the difference of the two shown returns.
 
@@ -295,6 +301,53 @@ for i, x in ROWS.items():
     lv, pr = x["lv"], x["price"]
     x["level_group"] = "clears" if pr <= lv["k0"] else ("only_if_rent_lasts" if pr <= lv["kept"] else "does_not_clear")
     x["move_pct"] = {k: r(100 * (lv[k] / pr - 1), 0) for k in LV_KEYS}
+# WP79: the hurdle band. Each check's value per share on our P50 at hurdles of 8-12% a year, k = 0 and kept. The group
+# at hurdle h follows from the two returns and must match the group from the levels at h.
+HB = IN["hurdle_band"]
+HB_KEYS = ["%.2f" % h for h in HB]
+HB_10 = "%.2f" % H
+HB_INNER = [hk for hk, h in zip(HB_KEYS, HB) if IN["hurdle_band_inner"][0] - 1e-9 <= h <= IN["hurdle_band_inner"][1] + 1e-9]
+GROUP_SHORT = {"clears": "clears", "only_if_rent_lasts": "needs rent", "does_not_clear": "misses"}
+
+
+def band_of(nm):
+    """WP79: the levels at each hurdle of the band, k = 0 and kept: raw (4 places in each check's JSON) and shown (each
+    check's display values, rounded half-up once from its raw values)."""
+    c = nm["check"]
+    if c in ("nvda", "avgo", "vrt"):
+        d, ds, kk = CHK[c]["levels_by_hurdle"]["per_share"], CHK[c]["display"]["levels_by_hurdle"], "k1"
+    elif c == "turbine":
+        d, ds, kk = CHK["turbine"][nm["co"]]["levels_by_hurdle"], CHK["turbine"]["display"][nm["co"]]["levels_by_hurdle"], "k1"
+    elif c == "ipp":
+        d = CHK["ipp"]["levels_by_hurdle"]["per_share"][nm["co"]]
+        ds, kk = CHK["ipp"]["display"]["companies"][nm["co"]]["levels_by_hurdle"], "ours_p50"
+    else:
+        lb = MEM["fiscal_2029_2030"]["buyer_return_at_price"]["levels_by_hurdle"]
+        d = {h: {"k0": v["normal"], "kept": v["hold"]} for h, v in lb["base"].items()}
+        ds = {h: {"k0": v["normal"], "kept": v["hold"]} for h, v in lb["display"].items()}
+        kk = "kept"
+    return ({h: {"k0": d[h]["k0"], "kept": d[h][kk]} for h in HB_KEYS},
+            {h: {"k0": ds[h]["k0"], "kept": ds[h][kk]} for h in HB_KEYS})
+
+
+def group_at(k0, kept, h):
+    return "clears" if k0 >= h else ("only_if_rent_lasts" if kept >= h else "does_not_clear")
+
+
+NM_BY_ID = {nm["id"]: nm for nm in IN["names"]}
+for i, x in ROWS.items():
+    x["hb"], x["hb_disp"] = band_of(NM_BY_ID[i])
+    x["hb_group"] = {hk: group_at(x["k0"], x["kept"], h) for hk, h in zip(HB_KEYS, HB)}
+    x["hb_group_levels"] = {hk: ("clears" if x["price"] <= x["hb"][hk]["k0"] else
+                                 ("only_if_rent_lasts" if x["price"] <= x["hb"][hk]["kept"] else "does_not_clear")) for hk in HB_KEYS}
+    x["hb_holds"] = len(set(x["hb_group"].values())) == 1
+    x["hb_holds_inner"] = len({x["hb_group"][hk] for hk in HB_INNER}) == 1
+    x["hb_level_change_pct"] = {k: [r(100 * (x["hb"][HB_KEYS[0]][k] / x["hb"][HB_10][k] - 1), 0),
+                                    r(100 * (x["hb"][HB_KEYS[-1]][k] / x["hb"][HB_10][k] - 1), 0)] for k in ("k0", "kept")}
+    x["hb_move_pct"] = {hk: {k: r(100 * (x["hb"][hk][k] / x["price"] - 1), 0) for k in ("k0", "kept")} for hk in HB_KEYS}
+HB_COUNTS = {hk: {g: sum(1 for x in ROWS.values() if x["hb_group"][hk] == g) for g, _ in GROUPS} for hk in HB_KEYS}
+HB_ON_A_LINE = [[i, hk, k] for i, x in ROWS.items() for hk, h in zip(HB_KEYS, HB) for k in ("k0", "kept")
+                if abs(x[k] - h) < IN["near_hurdle"]]
 
 
 def beats(a, b):
@@ -360,6 +413,19 @@ checks["wp78_kept_level_above_the_k0_level"] = all(x["lv"]["kept"] > x["lv"]["k0
 checks["wp78_weighted_level_inside_the_world_range"] = all(
     min(x["lv"]["worlds_k0"].values()) - 1e-3 <= x["lv"]["weighted_k0"] <= max(x["lv"]["worlds_k0"].values()) + 1e-3 for x in ROWS.values())
 checks["wp78_shown_levels_match_the_raw"] = all(abs(x["lv_disp"][k] - x["lv"][k]) <= 0.5 + 1e-6 for x in ROWS.values() for k in LV_KEYS)
+checks["wp79_band_groups_from_the_levels_match_the_returns"] = all(x["hb_group_levels"] == x["hb_group"] for x in ROWS.values())
+checks["wp79_band_at_the_hurdle_gives_the_entry_levels_and_groups"] = HB_10 in HB_KEYS and all(
+    abs(x["hb"][HB_10][k] - x["lv"][k]) < 1.5e-4 for x in ROWS.values() for k in ("k0", "kept")) and all(
+    x["hb_group"][HB_10] == x["group"] for x in ROWS.values())
+checks["wp79_band_levels_fall_as_the_hurdle_rises"] = all(
+    x["hb"][a][k] > x["hb"][b][k] for x in ROWS.values() for a, b in zip(HB_KEYS, HB_KEYS[1:]) for k in ("k0", "kept"))
+checks["wp79_band_moves_at_the_hurdle_equal_the_entry_level_moves"] = all(
+    x["hb_move_pct"][HB_10][k] == x["move_pct"][k] for x in ROWS.values() for k in ("k0", "kept"))
+checks["wp79_band_kept_level_above_the_k0_level"] = all(x["hb"][hk]["kept"] > x["hb"][hk]["k0"] for x in ROWS.values() for hk in HB_KEYS)
+checks["wp79_band_shown_levels_match_the_raw"] = all(
+    abs(x["hb_disp"][hk][k] - x["hb"][hk][k]) <= 0.5 + 1e-6 for x in ROWS.values() for hk in HB_KEYS for k in ("k0", "kept"))
+checks["wp79_inner_band_inside_the_band_and_a_name_that_holds_holds_inside"] = (
+    set(HB_INNER) <= set(HB_KEYS) and HB_10 in HB_INNER and all(x["hb_holds_inner"] for x in ROWS.values() if x["hb_holds"]))
 failed = [k for k, v in checks.items() if not v]
 
 # ------------------------------------------------------------------ outputs
@@ -374,11 +440,13 @@ worst_world_count = {w: sum(1 for i in ROWS if ROWS[i]["worst_world"] == w and R
 KEEP = ("rank", "ticker", "name", "side", "layer", "rent_link", "group", "price", "currency", "price_date", "price_label", "price_age_days",
         "price_stale", "k0", "kept", "kept_k", "range", "range_basis", "worlds", "weighted", "world_basis", "worst_world", "worst_label", "best_world", "best_label",
         "k_hurdle", "k_scale", "company", "company_basis", "construction", "hurt_most", "next_test", "next_test_when", "next_test_month",
-        "stance", "section", "on_the_line", "stance_short", "test_short", "lv", "level_group", "move_pct")
+        "stance", "section", "on_the_line", "stance_short", "test_short", "lv", "level_group", "move_pct",
+        "hb", "hb_group", "hb_holds", "hb_holds_inner", "hb_level_change_pct", "hb_move_pct")
 OUT = {
     "_about": "WP77 (2026-12-19): one view across the ten names of the market checks: the buyer's return a year at today's price on "
               "our map, k = 0 and kept, against a 10% hurdle; by world; pairs that hold in every world. WP78 adds the entry levels "
-              "(lv: the value per share at the hurdle; move_pct: the price move to each level). See book_check.py. "
+              "(lv: the value per share at the hurdle; move_pct: the price move to each level). WP79 adds the hurdle band (hb: the "
+              "levels at 8-12%; hb_group: the group at each hurdle). See book_check.py. "
               "Returns E (from the check outputs); groups, pairs and stances I.",
     "as_of": IN["as_of"], "hurdle": H, "hurdle_basis": IN["hurdle_basis"],
     "world_weights": P_WORLD, "world_names": WNAME,
@@ -387,6 +455,13 @@ OUT = {
     "pairs_every_world": PAIRS, "key_pairs": key_pairs,
     "world_flat_links": {link: {y: r(v, 4) for y, v in d.items()} for link, d in FLAT.items()},
     "stale_prices": stale,
+    "hurdle_band": {"_about": "WP79: the groups at hurdles of 8-12% a year from the two returns (checked against the levels at "
+                              "each hurdle); holds: the group is the same at every hurdle of the band; holds_inner: the same "
+                              "at 9-11%. Groups I; levels E.",
+                    "hurdles": HB, "inner": IN["hurdle_band_inner"], "basis": IN["hurdle_band_basis"],
+                    "counts": HB_COUNTS, "holds": [i for i in ORDER if ROWS[i]["hb_holds"]],
+                    "moves": [i for i in ORDER if not ROWS[i]["hb_holds"]],
+                    "holds_inner": [i for i in ORDER if ROWS[i]["hb_holds_inner"]], "on_a_line": HB_ON_A_LINE},
     "display": {
         "_about": "The numbers the doc and the summary report show: each check's display values (rounded half-up once from its raw "
                   "values); points and gaps are differences of the shown values.",
@@ -403,13 +478,17 @@ OUT = {
                   "world_spread_k0_pct": ROWS[i]["world_spread_k0_pct"], "worlds_pct": ROWS[i]["worlds_pct"],
                   "k_hurdle": ROWS[i]["k_hurdle_disp"], "k_scale": ROWS[i]["k_scale"],
                   "company_pct": ROWS[i]["company_pct"], "next_test_when": ROWS[i]["next_test_when"],
-                  "levels": ROWS[i]["lv_disp"], "move_pct": ROWS[i]["move_pct"]}
+                  "levels": ROWS[i]["lv_disp"], "move_pct": ROWS[i]["move_pct"],
+                  "band_levels": ROWS[i]["hb_disp"], "band_groups": ROWS[i]["hb_group"], "band_holds": ROWS[i]["hb_holds"],
+                  "band_holds_inner": ROWS[i]["hb_holds_inner"], "band_level_change_pct": ROWS[i]["hb_level_change_pct"],
+                  "band_move_pct": ROWS[i]["hb_move_pct"]}
                  | ({"kept_range_pct": ROWS[i]["kept_range_pct"]} if "kept_range_pct" in ROWS[i] else {})
                  | ({"stake_ai_pct": ROWS[i]["stake_ai_pct"]} if "stake_ai_pct" in ROWS[i] else {})
                  | ({"weighted_value_pct": ROWS[i]["weighted_value_pct"]} if "weighted_value_pct" in ROWS[i] else {})
                  for i in ORDER],
         "side_mean_k0_by_world_pct": side_worlds,
         "worst_world_count": worst_world_count,
+        "band_counts": HB_COUNTS,
     },
     "checks": checks, "checks_failed": failed,
 }
@@ -454,6 +533,29 @@ for i in ORDER:
     L.append("| %s | %s | %s%s (%s%s; %s%s) | %+d%% | %s%s | %+d%% |" % (
         x["name"], money(x), cu, "{:,.0f}".format(sh["k0"]), cu, "{:,.0f}".format(sh["weighted_k0"]), cu, "{:,.0f}".format(sh["worst_k0"]),
         x["move_pct"]["k0"], cu, "{:,.0f}".format(sh["kept"]), x["move_pct"]["kept"]))
+L += ["", "## The hurdle band (WP79)", "",
+      "The groups and the levels at hurdles of %s a year. %s A name's group changes at its two returns: it clears with no "
+      "rent up to its k = 0 return and clears only if the rent lasts up to its kept return. Holds: the same group at every "
+      "hurdle of the band (in brackets: at 9-11%%). Level change: from 10%% to 8%% and to 12%%, from the raw levels." % (
+          " / ".join("%.0f%%" % (100 * h) for h in HB), IN["hurdle_band_basis"]), "",
+      "| Name | Price | Return, k = 0 / kept | Group at %s | Buy level at 8%% / 10%% / 12%% | Walk-away level at 8%% / 10%% / 12%% | "
+      "Buy level change, 10%% to 8%% / 12%% | Holds (9-11%%) |" % " / ".join("%.0f%%" % (100 * h) for h in HB),
+      "|---|---|---|---|---|---|---|---|"]
+for i in ORDER:
+    x = ROWS[i]
+    cu, sh = x["currency"], x["hb_disp"]
+    L.append("| %s | %s | %s / %s | %s | %s | %s | %+d%% / %+d%% | %s (%s) |" % (
+        x["name"], money(x), pct1(x["k0_pct"]), pct1(x["kept_pct"]), " / ".join(GROUP_SHORT[x["hb_group"][hk]] for hk in HB_KEYS),
+        " / ".join(cu + "{:,.0f}".format(sh[hk]["k0"]) for hk in (HB_KEYS[0], HB_10, HB_KEYS[-1])),
+        " / ".join(cu + "{:,.0f}".format(sh[hk]["kept"]) for hk in (HB_KEYS[0], HB_10, HB_KEYS[-1])),
+        x["hb_level_change_pct"]["k0"][0], x["hb_level_change_pct"]["k0"][1],
+        "yes" if x["hb_holds"] else "no", "yes" if x["hb_holds_inner"] else "no"))
+L += ["", "Names by group at each hurdle (clears / clears only if the rent lasts / does not clear): %s." % "; ".join(
+    "%.0f%% %s" % (100 * h, "/".join(str(HB_COUNTS[hk][g]) for g, _ in GROUPS)) for hk, h in zip(HB_KEYS, HB)),
+      "Hold their group across the band: %s. Across 9-11%%: %s. Returns within %.2f points of a hurdle of the band: %s." % (
+          ", ".join(ROWS[i]["name"] for i in ORDER if ROWS[i]["hb_holds"]),
+          ", ".join(ROWS[i]["name"] for i in ORDER if ROWS[i]["hb_holds_inner"]), 100 * IN["near_hurdle"],
+          HB_ON_A_LINE if HB_ON_A_LINE else "none")]
 L += ["", "## By world, k = 0", "", "| Name | " + " | ".join("%s (%.1f%%)" % (w, 100 * P_WORLD[w]) for w in WORLDS) + " | Weighted | Basis |",
       "|---|" + "---|" * (len(WORLDS) + 2)]
 for i in ORDER:
@@ -500,4 +602,9 @@ print("side means k0 by world:", side_worlds)
 print("entry levels (k0 P50 / weighted / worst / kept; move to k0 and kept):",
       {i: [ROWS[i]["lv_disp"][k] for k in ("k0", "weighted_k0", "worst_k0", "kept")] + [ROWS[i]["move_pct"]["k0"], ROWS[i]["move_pct"]["kept"]]
        for i in ORDER})
+print("hurdle band (groups at 8-12%; holds; buy / walk-away levels at 8 / 10 / 12%):",
+      {i: [[GROUP_SHORT[ROWS[i]["hb_group"][hk]] for hk in HB_KEYS], ROWS[i]["hb_holds"],
+           [ROWS[i]["hb_disp"][hk]["k0"] for hk in (HB_KEYS[0], HB_10, HB_KEYS[-1])],
+           [ROWS[i]["hb_disp"][hk]["kept"] for hk in (HB_KEYS[0], HB_10, HB_KEYS[-1])]] for i in ORDER})
+print("counts by hurdle:", HB_COUNTS)
 print("checks failed %d" % len(failed), failed)

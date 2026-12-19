@@ -357,6 +357,11 @@ K_HURDLE = {co: {cid: case_row(co, cid, rate=HURDLE, raw=True)["k"] for cid in C
 # price.
 LEVELS = {co: {cid: {kk: row["value_per_share_" + kk] for kk in ("k0", "k1")}
                for cid, row in ((cid, case_row(co, cid, rate=HURDLE, raw=True)) for cid in CASES[co])} for co in CO}
+# WP79: the hurdle band. The value per share in our P50 case at hurdles of 8-12% a year, k = 0 and k = 1 (no net cash,
+# as above). The turbine check's own discount rates are 8-10%; the band is the book check's.
+HBAND = (0.08, 0.09, 0.10, 0.11, 0.12)
+HB_LEVELS = {co: {"%.2f" % h: {kk: row["value_per_share_" + kk] for kk in ("k0", "k1")}
+                  for h, row in ((h, case_row(co, "ours_p50", rate=h, raw=True)) for h in HBAND)} for co in CO}
 
 
 def grid(co, cid, raw=False):
@@ -425,6 +430,7 @@ for co in CO:
                    "irr": {cid: {kk: None if v is None else r(v, 4) for kk, v in d.items()} for cid, d in IRR[co].items()},
                    "k_at_10pct": {cid: r(v, 3) for cid, v in K_HURDLE[co].items()},
                    "levels_at_hurdle": {cid: {kk: r(v, 4) for kk, v in d.items()} for cid, d in LEVELS[co].items()},
+                   "levels_by_hurdle": {h_: {kk: r(v, 4) for kk, v in d.items()} for h_, d in HB_LEVELS[co].items()},
                    "paths": paths, "timing": {"flows_years": {y: r(t, 3) for y, t in c["tm"]["flows"].items()},
                                               "first_year_share": r(c["tm"]["first_share"], 3), "note": c["tm"]["note"]}}
 
@@ -601,6 +607,16 @@ check("WP78: the price is at or below a case's level exactly when the return in 
       all((CO[co]["price"]["central"] <= LEVELS[co][cid][kk]) == (IRR[co][cid][kk] is not None and IRR[co][cid][kk] >= HURDLE)
           for co in CO for cid in CASES[co] for kk in ("k0", "k1")),
       {co: {cid: [r(v["k0"], 2), r(v["k1"], 2)] for cid, v in LEVELS[co].items()} for co in CO})
+check("WP79: at the 10% hurdle the band's levels equal the entry levels in our P50 case",
+      all(abs(HB_LEVELS[co]["%.2f" % HURDLE][kk] - LEVELS[co]["ours_p50"][kk]) < 1e-6 for co in CO for kk in ("k0", "k1")), "")
+check("WP79: on each hurdle of the band the price is at or below the level exactly when the return is at or above it",
+      all((CO[co]["price"]["central"] <= HB_LEVELS[co]["%.2f" % h][kk]) ==
+          (IRR[co]["ours_p50"][kk] is not None and IRR[co]["ours_p50"][kk] >= h)
+          for co in CO for h in HBAND for kk in ("k0", "k1")),
+      {co: {h_: [r(v["k0"], 2), r(v["k1"], 2)] for h_, v in HB_LEVELS[co].items()} for co in CO})
+check("WP79: the levels fall as the hurdle rises",
+      all(HB_LEVELS[co]["%.2f" % a][kk] > HB_LEVELS[co]["%.2f" % b][kk]
+          for co in CO for a, b in zip(HBAND, HBAND[1:]) for kk in ("k0", "k1")), "")
 failed = [c["check"] for c in checks if not c["ok"]]
 
 
@@ -639,6 +655,7 @@ def show(co):
         "irr_pct": {cid: {kk: None if v is None else r(100 * v, 1) for kk, v in IRR[co][cid].items()} for cid in cs},
         "k_at_10pct": {cid: r(K_HURDLE[co][cid], 2) for cid in cs},
         "levels": {cid: {kk: r(v, 0) for kk, v in LEVELS[co][cid].items()} for cid in cs},
+        "levels_by_hurdle": {h_: {kk: r(v, 0) for kk, v in d.items()} for h_, d in HB_LEVELS[co].items()},
     }
 
 
@@ -714,7 +731,10 @@ for co in CO:
               "%s %s" % (cid, hu(v, 2)) for cid, v in K_HURDLE[co].items()),
           "Entry levels at 10%% (WP78; the value per share at the hurdle, which does not depend on the price), k = 0 / "
           "k = 1: %s." % "; ".join("%s %s%s / %s%s" % (cid, cur, hu(v["k0"], 0), cur, hu(v["k1"], 0))
-                                   for cid, v in LEVELS[co].items())]
+                                   for cid, v in LEVELS[co].items()),
+          "Entry levels by hurdle (WP79; our P50 case, k = 0 / k = 1): %s." % "; ".join(
+              "%s %s%s / %s%s" % (pct(float(h_), 0), cur, hu(v["k0"], 0), cur, hu(v["k1"], 0))
+              for h_, v in HB_LEVELS[co].items())]
     gn = rw["growth_needed"]
     L += ["", "Long-run growth at which the price needs no rent after the order book (and the full 2030 rent), at r = %s: %s." % (
         pct(R_MID, 0), "; ".join("%s %s (%s)" % (cid, "n/a" if v["no_rent_after_lock"] is None else pct(v["no_rent_after_lock"]),
