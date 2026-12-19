@@ -290,6 +290,12 @@
      "value_mw": null,
      "url": "https://www.utilitydive.com/news/tva-proposes-7-to-26-gw-natural-gas-2026-irp/823520/",
      "label": "F2"
+    },
+    {
+     "text": "TVA: short of winter reserve. TVA told DOE on 30 November 2026 that, without an emergency order, it expects to miss its target planning reserve margin this winter by about 1,000 MW. DOE's emergency order of 15 December 2026 keeps both coal units at Cumberland (2,210 MW nameplate; Unit 1 was to close at the end of 2026, Unit 2 at the end of 2028) available to 14 March 2027; the air permit lets only one unit run at a time, which cuts winter capacity by up to 1,055 MW. No load by year, so no number moves (WP65, 2026-12-19).",
+     "value_mw": null,
+     "url": "https://www.energy.gov/articles/energy-department-keeps-tennessee-coal-plant-online-prevent-blackouts",
+     "label": "F"
     }
    ]
   },

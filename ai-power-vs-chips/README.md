@@ -4754,6 +4754,62 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### News sweep after WP64: TVA's winter reserve and DOE's coal orders (WP65; 2026-12-19)
+
+Result [F] / [I]: one new item touches our numbers, and it moves none.
+TVA told DOE on 30 November 2026 that, without an emergency order, it
+expects to miss its winter planning reserve margin by about 1,000 MW. DOE's
+emergency order of 15 December keeps both coal units at Cumberland (2,210 MW
+nameplate; Unit 1 was to close at the end of 2026, Unit 2 at the end of 2028)
+available to 14 March 2027. The air permit lets only one unit run at a time,
+which cuts winter capacity by up to 1,055 MW [F]. TVA gives no load by year,
+so no evidence grade moves, and Colossus 2 has on-site turbines and batteries.
+The read of SERC changes: adequate for Georgia Power's sites, tight at TVA in
+winter, so Colossus 2's grid draw is at risk in cold snaps [I]. In the
+2029-2030 table, TVA's part of SERC (about 1 GW a year with others) is the
+softest [I].
+
+Checked and not folded [F]:
+- DOE's order of 12 December keeps Centralia Unit 2 (730 MW, Washington)
+  available to 11 March 2027. It renews an order in place since the end of
+  2025. DOE cites NERC: WECC-Northwest expects to need 527 MW of imports at
+  the winter peak. Our WECC sites are mostly in Arizona, New Mexico and
+  Oregon; no number moves.
+- DOE's conditional loan of up to $4.3B to Fervo (16 December): about 400 MW
+  of enhanced geothermal in Utah in two phases, with 600 MW more possible;
+  hyperscalers cover the full cost of the contracted power. No dates; too
+  small for 2027-2028.
+- EIA (18 December): planned nuclear uprates add about 1,049 MW by 2034,
+  about 60% of it in PJM. Too small and too late for 2027-2028.
+- Utility Dive, PJM Inside Lines, SemiAnalysis, Tom's Hardware, TrendForce,
+  Epoch AI, GE Vernova and ERCOT: nothing new since WP48-WP56 that bears on
+  a bottleneck (the newest items are already in this README).
+
+Conviction: the call and its conviction do not change.
+
+Changes:
+- `sites/inputs/utility_evidence.json` (hand-kept): a TVA fact in SERC.
+- `report/site_ledger_2027.html`: the SERC list. `sites/out/site_ledger.json`
+  and `.tsv` do not change.
+- Doc: main tab (the SERC and TVA row of the grid-by-region table: supply
+  signal, tightest item and read; the sixty-ninth change log), supply tab
+  (the SERC row of the 2029-2030 by-region table).
+- WORKPLAN row 83. Open (a): an energy emergency or a curtailment of large
+  loads at TVA before 14 March 2027, or a renewal of the Cumberland order,
+  would mark SERC-Central as short in 2027 (from 2027-03-15).
+
+How to run:
+```
+python3 -I sites/site_ledger.py data/epoch_20261215
+```
+
+Sources:
+https://www.energy.gov/articles/energy-department-keeps-tennessee-coal-plant-online-prevent-blackouts [F] ;
+https://www.energy.gov/articles/energy-secretary-keeps-northwest-coal-electric-generating-unit-online [F] ;
+https://www.energy.gov/articles/energy-department-announces-43-billion-loan-fervo-energy-worlds-largest-enhanced [F] ;
+https://www.eia.gov/todayinenergy/detail.php?id=68644 [F] .
+The plain downloads are kept in `data/wp65_sweep/` (not in git).
+
 ### Fiber inside the gap model: the 20 reconciliation worlds, 2027-2029 (WP64; 2026-12-19)
 
 Result [E] / [I]: counted, fiber puts 2027 at about a coin toss and leans 2028

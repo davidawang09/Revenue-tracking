@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 641237,
+   "bytes": 641951,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -193,7 +193,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 145582,
+   "bytes": 146296,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 22,
     "sites/inputs/onsite_permits.json::rows": 25,
