@@ -172,9 +172,9 @@
    "permits": [
     "monarch"
    ],
-   "why": "West Virginia issued the final air permit (R14-0042) on 2026-12-04 for a 2.16 GW off-grid gas plant of 864 engine generator sets. No tenant is named and no first-power date is given (check of 2026-12-18; was P4).",
+   "why": "West Virginia issued the final air permit (R14-0042) on 2026-12-04 for a 2.16 GW off-grid gas plant of 864 engine generator sets. No tenant is named and no first-power date is given (check of 2026-12-18; was P4). Check of 2026-12-19 (WP81): Tom's Hardware reports that Nscale will halt construction of its West Virginia data center because of financing problems (2026-12-11, citing Bloomberg), and earlier reported an Anthropic deal of about $45B for about 460 MW at a West Virginia development of Nscale (2026-09-22) [F]. The class stays P3 until a second source confirms the halt; as grade 4 in 2027, the row would move the back-test's 2027 power from 19.67 to 19.65 GW [E].",
    "cls_2028": "P3",
-   "why_2028": "The final air permit (R14-0042) is issued. No tenant is named and no first-power date is given."
+   "why_2028": "The final air permit (R14-0042) is issued. No tenant is named and no first-power date is given. Construction is reported halted for lack of financing (Tom's Hardware, 2026-12-11, citing Bloomberg) [F]; the 2028 step needs new money (WP81)."
   },
   {
    "row": "Wartsila US",
@@ -614,7 +614,7 @@
     "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/monarch",
     "https://www.newsfromthestates.com/node/440108"
    ],
-   "note": "The agency also issued an erosion enforcement order at the site. Check of 2026-12-18: the final permit was issued on 2026-12-04 to Monarch Cloud Campus LLC, an affiliate of Nscale (Herald-Dispatch and Gazette-Mail: https://www.wvgazettemail.com/news/energy_and_environment/dep-issues-key-permit-for-mason-county-gas-fired-plant-to-support-data-center-campus/article_211c0687-bb27-4ebd-969e-77361d0b24f4.html)."
+   "note": "The agency also issued an erosion enforcement order at the site. Check of 2026-12-18: the final permit was issued on 2026-12-04 to Monarch Cloud Campus LLC, an affiliate of Nscale (Herald-Dispatch and Gazette-Mail: https://www.wvgazettemail.com/news/energy_and_environment/dep-issues-key-permit-for-mason-county-gas-fired-plant-to-support-data-center-campus/article_211c0687-bb27-4ebd-969e-77361d0b24f4.html). Check of 2026-12-19 (WP81): Tom's Hardware reports that Nscale will halt construction of its West Virginia data center because of financing problems (2026-12-11, citing Bloomberg: https://www.tomshardware.com/tech-industry/data-centers/400-megawatt-texas-ai-data-center-pauses-construction-amid-uncertainty-about-electrical-grid-connection-operator-complains-of-unfair-ercot-reclassification-following-governor-abbot-moratorium) and an Anthropic agreement of about $45B for about 460 MW at a West Virginia development of Nscale (2026-09-22: https://www.tomshardware.com/tech-industry/data-centers/openai-and-anthropic-are-reportedly-seeking-out-smaller-data-center-deals-to-meet-current-demand-20-30-mw-facilities-to-provide-capacity-as-mega-structures-undergo-construction) [F]."
   },
   {
    "id": "anthropic_tx",

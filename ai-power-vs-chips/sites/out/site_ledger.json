@@ -746,7 +746,7 @@
     "state": "WV",
     "nameplate_2027_mw": 300,
     "permit_class": "P3",
-    "why": "West Virginia issued the final air permit (R14-0042) on 2026-12-04 for a 2.16 GW off-grid gas plant of 864 engine generator sets. No tenant is named and no first-power date is given (check of 2026-12-18; was P4)."
+    "why": "West Virginia issued the final air permit (R14-0042) on 2026-12-04 for a 2.16 GW off-grid gas plant of 864 engine generator sets. No tenant is named and no first-power date is given (check of 2026-12-18; was P4). Check of 2026-12-19 (WP81): Tom's Hardware reports that Nscale will halt construction of its West Virginia data center because of financing problems (2026-12-11, citing Bloomberg), and earlier reported an Anthropic deal of about $45B for about 460 MW at a West Virginia development of Nscale (2026-09-22) [F]. The class stays P3 until a second source confirms the halt; as grade 4 in 2027, the row would move the back-test's 2027 power from 19.67 to 19.65 GW [E]."
    },
    {
     "project": "Wartsila US data-center plants (BTM part)",
@@ -1338,7 +1338,7 @@
     "state": "WV",
     "nameplate_2028_mw": 700,
     "permit_class_2028": "P3",
-    "why": "The final air permit (R14-0042) is issued. No tenant is named and no first-power date is given."
+    "why": "The final air permit (R14-0042) is issued. No tenant is named and no first-power date is given. Construction is reported halted for lack of financing (Tom's Hardware, 2026-12-11, citing Bloomberg) [F]; the 2028 step needs new money (WP81)."
    },
    {
     "project": "Wartsila US data-center plants (BTM part)",

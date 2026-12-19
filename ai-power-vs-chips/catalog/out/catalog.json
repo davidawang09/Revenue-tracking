@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 641951,
+   "bytes": 645308,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -193,7 +193,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 146296,
+   "bytes": 149045,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 22,
     "sites/inputs/onsite_permits.json::rows": 25,
@@ -2702,7 +2702,7 @@
    "title": "Screen of more bottlenecks, 2027-2028: local moratoriums cut from the gap model's draws, China's mineral deadlines of January 2027, HBM bonders, 800 V DC gear, PCB and laminate, InP lasers",
    "side": "power",
    "link": "local moratoriums (stress test); screen",
-   "record": "case x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled); 3 China controls; 11 screen rows (the seventh, large-load reliability rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's 2026 large-load orders, in WP35; the ninth, the federal permitting law BAAJA, in WP38; the tenth, high-capacitance MLCCs for AI servers, in WP50; the eleventh, optical fiber, cable and data-center connectivity, in WP63); 20 worlds of the reconciliation",
+   "record": "case x year (cut, power on, P(chips bind) in the base draws, the inside view and reconciled); 3 China controls; 12 screen rows (the seventh, large-load reliability rules, added in WP34; the eighth, PJM's capacity shortfall and FERC's 2026 large-load orders, in WP35; the ninth, the federal permitting law BAAJA, in WP38; the tenth, high-capacitance MLCCs for AI servers, in WP50; the eleventh, optical fiber, cable and data-center connectivity, in WP63; the twelfth, small sites for inference, in WP81); 20 worlds of the reconciliation",
    "count": [
     "supply/screen/out/screen.json::moratoria",
     "supply/screen/out/screen.json::china_controls",
@@ -2715,7 +2715,7 @@
     "supply/screen/out/screen.json",
     "supply/screen/out/screen_table.md"
    ],
-   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); Utility Dive and search summaries on BAAJA (WP38); TrendForce on EML and CW-DFB lasers (WP41); DOE's 202(c) backup-generator orders to PJM and PJM's behind-the-meter procedure (WP43); PJM's FERC filings ER27-522 and ER27-531, Utility Dive on generator permits and Virginia's HB 507 (WP44); gap model v4.11, the reconciliation and the site ledger; TrendForce on MLCCs and on Daqing Yitai's InP substrates (WP50); TrendForce's MLCC press release of 29 October (WP51)",
+   "source": "SemiAnalysis on moratoriums (via AI Weekly and Benzinga); Rystad's outlook of 2026-12-09; Data Center Watch, Modo Energy, Carbon Direct and CRA counts; S&P Global, Thomson Reuters and IBTimes on China's suspensions; Reuters, IEEE Spectrum and Mining.com on yttrium; Nvidia, Vertiv and IEEE Spectrum on 800 V DC; TrendForce on TC bonders; FERC's order in ER26-3515, PJM's answer, PJM's backstop filing ER27-454 and CRA's review for PJM (plain downloads), Utility Dive and law-firm summaries on FERC's large-load orders (WP35); Utility Dive and search summaries on BAAJA (WP38); TrendForce on EML and CW-DFB lasers (WP41); DOE's 202(c) backup-generator orders to PJM and PJM's behind-the-meter procedure (WP43); PJM's FERC filings ER27-522 and ER27-531, Utility Dive on generator permits and Virginia's HB 507 (WP44); gap model v4.11, the reconciliation and the site ledger; TrendForce on MLCCs and on Daqing Yitai's InP substrates (WP50); TrendForce's MLCC press release of 29 October (WP51); TrendForce and Tom's Hardware on optical fiber (WP63); Tom's Hardware on small sites (self-storage via Semafor, telco buildings, the labs' 20-30 MW deals) and on public comments at local meetings (WP81)",
    "source_type": "press, industry research, model output",
    "host": "search snippets",
    "access": "session",
@@ -2742,12 +2742,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 104433,
+   "bytes": 112641,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
-    "supply/screen/out/screen.json::screen": 11,
-    "supply/screen/inputs/screen_inputs.json::_sources": 55
+    "supply/screen/out/screen.json::screen": 12,
+    "supply/screen/inputs/screen_inputs.json::_sources": 59
    },
    "last_commit": "2026-12-19",
    "access_check": null

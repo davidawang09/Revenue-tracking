@@ -4754,6 +4754,148 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### News sweep after WP80: small sites, a West Virginia halt, Texas phantom load and Colossus 3 (WP81; 2026-12-19)
+
+Result [F] / [I]: no model number moves and the call is unchanged. Since WP79
+the feeds have one new data-center item (Tom's Hardware on small sites, 19
+December). Its links and the Tom's data-centers tag led to older items that
+were not yet in the repo. Four go into the inputs as text or as a screen row:
+
+- Small sites for inference (the twelfth screen row) [F] / [E]. Microsoft and
+  Prime Group Holdings, the largest US self-storage operator, plan to turn 347
+  self-storage sites into small inference data centers. The first (Marietta,
+  Georgia; 18 MW) is due to start in December 2026, and the whole plan takes
+  about 10 years. Nvidia is in talks with Brightspeed to fit out about 130 old
+  telco buildings (about 1 GW in all; cooling and local permits still
+  needed). OpenAI and Anthropic seek 20-30 MW deals while gigawatt campuses
+  lag. Sites this small are below the large-load lists of WS11 and the site
+  ledger, so the model does not count them [I]. We put 0.05-1.0 GW of extra
+  power in 2027 (about 0.3 GW) and 0.2-2.5 GW by the end of 2028 (about
+  0.8 GW) [E]. At the shock ladder's slopes near the base (about 5 points a
+  GW in 2027 and about 2.5 in 2028), that adds about 1.5 points to the
+  reconciled 2027 chance that chips are the limit and about 2 points in 2028
+  [E]. We do not fold it in: the pace is a guess, and small sites meet the
+  same local opposition as large ones (90.5% of 10,202 public comments at 906
+  local meetings in 2026 were against data centers [F]). Who earns the rent
+  [I]: owners of buildings that already have power and fiber, the hosts that
+  fit them out, and makers of small, fan-cooled and closed-loop gear.
+- A West Virginia halt (the Monarch row of the on-site ledger) [F]. Tom's
+  Hardware reports (2026-12-11, citing Bloomberg) that Nscale will halt
+  construction of its West Virginia data center because of financing
+  problems. In September it reported an Anthropic deal of about $45B for
+  about 460 MW at a West Virginia development of Nscale. The Monarch row
+  (300 MW of nameplate in 2027, 700 MW in 2028) keeps class P3 [I]: the final
+  air permit is still the record, the base rates already cut grade 3 by half
+  or more, and the halt has one secondhand source. As grade 4 in 2027 (a test
+  on a copy of the repo), the row moves the base-rate cases by 0.03 GW or
+  less: the back-test's 2027 power from 19.67 to 19.65 GW, the mid case from
+  21.16 to 21.13 GW and the low case from 17.66 to 17.64 GW; the odds move by
+  0.2 points or less [E]. The shown mid and low cases would each fall by
+  0.1 GW (21.2 to 21.1; 17.7 to 17.6). The row's 2028 text now says that the
+  2028 step needs new money.
+- ERCOT's audit (the ERCOT facts of the utility evidence) [F]. ERCOT's audit
+  of 2026-12-10 reclassified 18 of the 252 Batch Zero loads. One of them, a
+  400 MW data center under construction in Temple, paused construction until
+  its developer's complaint about the reclassification is settled (Tom's
+  Hardware, 11 and 12 December, citing Bloomberg).
+- Phantom load (the same facts) [F] / [I]. Wood Mackenzie estimates that
+  about two-thirds of the power that AI data centers ask of utilities and
+  grid operators will not be built: developers file at several utilities, or
+  several projects chase one customer. If one-third of the developers' own
+  plans in ERCOT's December report is built (8.6 GW of the 25.8 GW of peak in
+  2027; 28.3 GW of the 85.0 GW in 2028), the model's ERCOT grid adds (3.8 GW
+  in 2027; 8.6 GW by the end of 2028) are 44% and 30% of it [I]. Our ERCOT
+  numbers come from verified loads and studies, not from requests, so the
+  phantom share does not reach them.
+
+Checked and not folded:
+- Colossus 3 [F] / [I]. SpaceX won a 7-2 zoning vote in Cochise County,
+  Arizona, on 9 December 2026 for a $50B, 6 GW campus. It still needs permits
+  and final approval, aims to finish construction by the end of 2028, and
+  promised $3.6B for substations, transmission lines and batteries (Tom's
+  Hardware, 2026-12-10, citing Bloomberg). No power source, utility contract
+  or generation permit is public. Arizona's interstate gas pipelines are full
+  until the Transwestern / Desert Southwest expansion in late 2029 (the WP32
+  gas balance), so on-site gas power at this scale is at best a 2029 claim
+  on the same turbine and engine makers [I]. It is not in the 2027-2028
+  numbers. Watch its power source (WORKPLAN row 99 (b)).
+- SpaceX's "10 GW in 2027" (Tom's Hardware, 2026-11-05, on SemiAnalysis):
+  already in the money inputs (our 2027 mode for SpaceX/xAI is about 2-3 GW
+  added; SemiAnalysis's 6-8 GW case sits at and above the high end).
+  Colossus 2's temporary turbines and their phase-out by July 2027 are in
+  WS16.
+- More than 300 local bans that delayed three projects, with 2.3 GW held up
+  against 38 GW due online in 2027 (Tom's Hardware, 2026-10-18, on
+  SemiAnalysis): already in the WP33 moratorium cases.
+- Texas permits (Tom's Hardware, 2026-10-24 and 2026-11-27): TCEQ suspended 17
+  stormwater construction permits for data centers and shut its automatic
+  filing portal in October; in late November the state lifted the freeze on
+  approvals for more than 1,800 projects (about 474 GW of requests) before the
+  governor-elect takes office. Already in this README: the TCEQ pause ended
+  (status of 28 November), ERCOT restarted energizations for verified base
+  load (WP37), the governor-elect's promised stop, and the Texas-freeze test
+  of WORKPLAN row 35.
+- New York's year-long ban on new data centers above 50 MW (the same Tom's
+  pages): our NY/NE row already carries a moratorium; small.
+- Amazon dropped plans for four Northern Virginia data centers after local
+  opposition; the land goes to housing (the same Tom's pages). No names or
+  dates are given, so the item cannot be matched to the ledger. PJM's January
+  2027 load forecast is where such drops show [I].
+- H.R. 9340, the Ratepayer Protection Act (passed by the House; Tom's
+  Hardware, 2026-09-18): loads of 100 MW or more would pay the full
+  incremental cost of grid upgrades made for them, also if they leave; states
+  have two years after enactment to consider it. Cost allocation is in the
+  BAAJA screen row and the credit view; no 2027-2028 effect [I].
+- SemiAnalysis, Utility Dive, PJM Inside Lines, EIA, DOE, ERCOT, GE Vernova,
+  TrendForce and Epoch AI: no new item since the WP79 sweep.
+
+Conviction: the call and its conviction do not change. The halt points the
+same way as the base rates (late power); the small sites point the other way
+(a little more power). Both are small next to the room (2.9 GW to the half bar
+in 2027, 11.9 GW in 2028).
+
+Changes:
+- `supply/screen/inputs/screen_inputs.json` (hand-kept): the small_sites row
+  and four Tom's Hardware sources. `supply/screen/out/screen.json` and
+  `screen_table.md` gain the row; the moratorium cases do not change.
+- `sites/inputs/onsite_permits.json` (hand-kept): the Monarch row's 2027 and
+  2028 texts and the permit note (class P3 in both years, unchanged).
+- `sites/inputs/utility_evidence.json` (hand-kept): two ERCOT facts (the
+  Temple pause; the phantom-load estimate with the 44% and 30% comparison).
+- `sites/out/site_ledger.json` and `report/site_ledger_2027.html`: the Monarch
+  texts. No number changes; the base rates and the back-test are not re-run
+  (they read grades only).
+- `catalog/registry.json`: the screen's record (12 screen rows) and sources
+  (WP63's fiber sources were missing and are added). Catalog: 52 assets, 306
+  files, ledger rows 58, problems 0. The rent model, the audit and the
+  summary report do not change.
+- Doc: supply tab (the screen table gains the small-sites row), main tab (the
+  eighty-fifth change log), database tab (the screen's row and a dated
+  paragraph).
+- WORKPLAN row 99.
+
+How to run:
+```
+python3 -I sites/site_ledger.py data/epoch_20261215
+python3 -I supply/screen/build_screen.py
+python3 -I catalog/build_catalog.py
+```
+
+Sources:
+https://www.tomshardware.com/tech-industry/data-centers/firm-plans-to-turn-self-storage-sites-into-tiny-ai-data-centers-with-microsoft-partnership-residents-protest-proposed-sites-as-developer-says-projects-are-solely-for-that-local-community [F] ;
+https://www.tomshardware.com/tech-industry/data-centers/nvidia-wants-to-repurpose-over-130-old-telco-buildings-as-tiny-data-centers-report-claims-company-in-talks-with-brightspeed-after-pitching-idea-to-parent-company-apollo-global-management [F] ;
+https://www.tomshardware.com/tech-industry/data-centers/openai-and-anthropic-are-reportedly-seeking-out-smaller-data-center-deals-to-meet-current-demand-20-30-mw-facilities-to-provide-capacity-as-mega-structures-undergo-construction [F] ;
+https://www.tomshardware.com/tech-industry/data-centers/america-hates-data-centers-new-database-reveals-more-than-90-percent-of-10-000-public-comments-are-negative-only-21-percent-mention-ai-73-percent-of-meetings-had-no-data-center-supporters-water-is-the-number-one-concern [F] ;
+https://www.tomshardware.com/tech-industry/data-centers/two-thirds-of-planned-texas-data-centers-dont-have-customers-yet-as-phantom-ai-projects-increase-power-requests-risk-driving-homeowners-utility-prices-much-higher [F] ;
+https://www.tomshardware.com/tech-industry/data-centers/spacex-wins-vote-for-controversial-usd50-billion-6-gigawatt-colossus-3-ai-data-center-in-arizona-despite-huge-public-opposition-residents-boo-approval-after-nearly-10-hour-hearing-which-saw-concerns-raised-over-water-power-and-wildlife [F] ;
+https://www.tomshardware.com/tech-industry/data-centers/spacex-plans-to-build-more-data-center-compute-than-googles-entire-lifetime-capacity-in-just-1-5-years-analysts-say-target-is-realistic-spacex-to-build-staggering-10-gigawatts-of-compute-in-2027-alone [F] ;
+https://www.tomshardware.com/tech-industry/data-centers/300-plus-local-data-center-bans-have-only-delayed-just-three-us-projects-bans-much-more-bark-than-bite-only-2-3-gigawatts-of-data-centers-are-held-up-versus-38-gigawatts-expected-online-in-2027 [F] ;
+https://www.tomshardware.com/tech-industry/data-centers/house-passes-act-to-make-ai-data-centers-pay-for-grid-upgrades-to-minimize-impact-on-residents-measure-directs-states-to-consider-adoption-of-federal-standard-within-two-years-of-passing [F] .
+The Nscale halt is cited in `sites/inputs/onsite_permits.json`.
+The Texas permit pages of 24 October and 27 November were read but are not
+cited by address here. The plain downloads are kept in `data/wp81_sweep/` and
+`data/wp81_sweep2/` (not in git).
+
 ### The decision page read again: a line for equity and one stale share (WP80; 2026-12-19)
 
 Result [I]: no model number moves and the call is unchanged. The top of the

@@ -228,6 +228,18 @@
      "value_mw": null,
      "url": "https://www.ercot.com/services/rq/large-load-integration",
      "label": "F"
+    },
+    {
+     "text": "ERCOT's audit of 2026-12-10 reclassified 18 of the 252 Batch Zero loads. One of them, a 400 MW data center under construction in Temple, paused construction until its developer's complaint about the reclassification is settled (Tom's Hardware, 2026-12-11 and 2026-12-12, citing Bloomberg; WP81).",
+     "value_mw": 400,
+     "url": "https://www.tomshardware.com/tech-industry/data-centers/two-thirds-of-planned-texas-data-centers-dont-have-customers-yet-as-phantom-ai-projects-increase-power-requests-risk-driving-homeowners-utility-prices-much-higher",
+     "label": "F"
+    },
+    {
+     "text": "Wood Mackenzie: about two-thirds of the power that AI data centers ask of utilities and grid operators will not be built; developers file at several utilities, or several projects chase one customer (Tom's Hardware, 2026-12-12; WP81). If one-third of the developers' own plans is built (8.6 GW of the 25.8 GW of peak in 2027; 28.3 GW of the 85.0 GW in 2028), the model's ERCOT grid adds (3.8 GW in 2027; 8.6 GW by the end of 2028) are 44% and 30% of it [I].",
+     "value_mw": null,
+     "url": "https://www.tomshardware.com/tech-industry/data-centers/two-thirds-of-planned-texas-data-centers-dont-have-customers-yet-as-phantom-ai-projects-increase-power-requests-risk-driving-homeowners-utility-prices-much-higher",
+     "label": "F"
     }
    ]
   },

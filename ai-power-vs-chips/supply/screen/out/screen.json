@@ -450,6 +450,16 @@
    "rent": "Transmission builders, including new entrants (no federal right of first refusal); utilities with large capital plans; makers of transformers, conductors and HV gear as more lines get permits. New data centers pay more for the grid (one rough estimate: about $55B, about 1% of our buyers' AI capex for 2028-2030 of $5.8T at P50) [I]",
    "covered_by": "WS19 (2029-2030 grid), WS16 (bridge to grid), WS8 (HV gear), WP35 (FERC large-load orders)",
    "label": "[F, secondary] / [I]"
+  },
+  {
+   "id": "small_sites",
+   "link": "Small sites for inference: self-storage buildings, old telco buildings and the labs' 20-30 MW deals",
+   "side": "power",
+   "verdict_2027": "Not a limit, and small: Microsoft and the largest US self-storage operator plan to turn 347 self-storage sites into small inference data centers; the first (Marietta, Georgia; 18 MW) is due to start in December 2026, and the whole plan takes about 10 years [F]. Nvidia is in talks to fit out about 130 old telco buildings (about 1 GW in all; cooling and permits still needed), and OpenAI and Anthropic seek 20-30 MW deals while gigawatt campuses lag [F]. We put 0.05-1.0 GW of extra power in 2027 (about 0.3 GW) [E]. At the shock ladder's slope near the base (about 5 points a GW), 0.3 GW raises the reconciled 2027 chance that chips are the limit by about 1.5 points [E]",
+   "verdict_2028": "0.2-2.5 GW by the end of 2028 (about 0.8 GW) [E]: if every self-storage site were the size of Marietta, the plan would be 6.2 GW over 10 years; at a third of that size, about 0.2 GW a year [E]. At the 2028 slope (about 2.5 points a GW), 0.8 GW adds about 2 points [E]. Small sites meet the same local opposition as large ones (Marietta and Holly Springs, Georgia; Surfside Beach, South Carolina; Swansea, Massachusetts), and 90.5% of 10,202 public comments at 906 local meetings in 2026 were against data centers [F], so the pace is a guess [I]",
+   "rent": "Owners of buildings that already have power and fiber (self-storage, telco central offices) and the hosts that fit them out; makers of small, fan-cooled and closed-loop gear. For inference, the premium for a large grid hookup falls a little [I]",
+   "covered_by": "Screen only (WP81): sites this small are below the large-load lists of WS11 and the site ledger, so the model does not count them (some may sit in utility base forecasts) [I]",
+   "label": "[F] / [E] / [I]"
   }
  ],
  "sources": [
@@ -496,6 +506,10 @@
   "tf_inp_daqing",
   "tf_mlcc",
   "tf_mlcc_pr",
+  "toms_lab_small",
+  "toms_sentiment",
+  "toms_small_sites",
+  "toms_telco",
   "ud_822508",
   "ud_baaja_2106",
   "ud_baaja_ferc",
