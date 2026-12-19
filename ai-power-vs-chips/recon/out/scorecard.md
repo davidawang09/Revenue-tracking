@@ -1,16 +1,16 @@
 # Reconciliation with outside reports: scorecard
 
-As of 2026-12-19. 60 sources, 73 outside figures, 22 tests. Written by recon/build_recon.py; do not edit by hand.
+As of 2026-12-19. 60 sources, 75 outside figures, 22 tests. Written by recon/build_recon.py; do not edit by hand.
 
 ## 1. Each headline number against outside reports
 
 | Test | Ours, P50 (P10-P90) | Outside range, our basis | Outside median | Ours vs median | Sources | Verdict | Conviction |
 |---|---|---|---|---|---|---|---|
-| 2026: US data-center power switched on | 14.7 (11.6-18.8) | 9.5-18.0 | 12.6 | +17% | 4 | Inside the outside range, in its upper half. | High -> High |
+| 2026: US data-center power switched on | 14.7 (11.6-18.8) | 9.5-25.2 | 13.3 | +11% | 5 | Inside the outside range, above its median. | High -> High |
 | 2026: grid hookups | 12.0 (9.1-15.9) | 17.9 | 17.9 | -33% | 1 | We are lower than the one outside forecast. | Medium -> Medium |
 | 2027: US data-center power switched on | 28.8 (21.9-37.4) | 15.1-43.2 | 28.0 | +3% | 4 | We are within 10% of the outside median (28.0 GW; 26.5 GW before Rystad's outlook of 2026-12-09, and 23.2 GW before Goldman Sachs's US note of 2026-11-24). Base rates by evidence grade give less: 17.7-23.8 GW (WORKPLAN row 36). | Medium -> Medium |
 | 2028: US data-center power switched on | 39.8 (29.6-52.4) | 15.1-74.6 | 49.1 | -19% | 4 | We sit between the top-down pace and the bottom-up views: 19% below the outside median (49.1 GW; 52.0 GW before Rystad's outlooks of 2026-11-20 and 2026-12-09, and 23.3 GW before Goldman Sachs's US note of 2026-11-24). Base rates by evidence grade give less: 28.5-36.6 GW (WORKPLAN row 36). | Medium to low -> Medium to low |
-| 2026-2028: US data-center power switched on, three-year total | 83.7 (65.7-106) | 73.0-101 | 93.9 | -11% | 3 | Inside the outside range, 11% below its median (93.9 GW; 85.5 GW before Rystad's outlook of 2026-11-20): 15% above Morgan Stanley's supply (73 GW), 3-17% below Rystad's risked path with our 2026 (87-101 GW) and 15% below Goldman Sachs's US path (98 GW). | Medium -> Medium |
+| 2026-2028: US data-center power switched on, three-year total | 83.7 (65.7-106) | 73.0-143 | 95.9 | -13% | 4 | Inside the outside range, 13% below its median (95.9 GW; 85.5 GW before Rystad's outlook of 2026-11-20): 15% above Morgan Stanley's supply (73 GW), 3-17% below Rystad's risked path with our 2026 (87-101 GW), 15% below Goldman Sachs's US path (98 GW) and 39-41% below SemiAnalysis's sum (136-143 GW). | Medium -> Medium |
 | 2026-2028: US chips, three-year total (what Morgan Stanley calls the power need) | 80.0 (69.9-91.4) | 116 | 116 | -31% | 1 | Morgan Stanley is 45% above us, and 29% above our physical ceiling. | Medium -> Medium |
 | 2026-2030: US data-center power switched on, five-year total | 173 (139-214) | 62.0-276 | 97.9 | +77% | 8 | We are above every outside view except SemiAnalysis: 8% above the highest of them (Rystad's risked path, read as IT; 40% above Goldman Sachs before Rystad's outlook of 2026-11-20) and 77% above their median (was 83%). | Medium to low -> Low |
 | 2026-2030: grid hookups, five-year total | 116 (88.3-152) | 76.5-119 | 91.2 | +28% | 3 | Inside the outside range, at the top. | Medium -> Medium |
@@ -33,7 +33,7 @@ As of 2026-12-19. 60 sources, 73 outside figures, 22 tests. Written by recon/bui
 
 ### 2026: US data-center power switched on
 
-Ours: 14.7 (11.6-18.8) GW, facility power at design peak. Four outside measures give 10-18 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. Sightline is lower still (5-8 GW), but it counts only projects with public dates.
+Ours: 14.7 (11.6-18.8) GW, facility power at design peak. Five outside measures give 10-25 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. The highest is SemiAnalysis's forecast of June 2026: 21 GW, or 25 GW if the figure is IT. It counts buildings as they finish, so a finished hall that waits for power counts. In the SemiAnalysis-like world of the reconciliation grid (19.7 GW in 2026), 2026 is a tie: chips are the limit in 58% of runs. The measures made late in the year sit below it: Goldman Sachs's US note of November (18 GW, cut for past delays) and the meters through September. Sightline is lower still (5-8 GW), but it counts only projects with public dates.
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
@@ -43,6 +43,7 @@ Ours: 14.7 (11.6-18.8) GW, facility power at design peak. Four outside measures 
 | US EIA (2026-11) [F] | +6,955 MW of average load (176,864 MW against 169,909 MW) | 9.9-13.9 | -19%; inside our range | A | Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity). |
 | US EIA (2026-12-08) [F] | 1,561.8 TWh against 1,503.3 TWh = +58.5 TWh = +6.7 GW of average load | 9.5-13.4 | -22%; inside our range | A | Average load / 0.7 (the doc's load factor for a full site) to / 0.5 (LBNL: about 50% use of interconnection capacity). |
 | Sightline Climate (now Currence), reported by trade press (2026) [F, secondary] | About 12 GW slated for 2026; 30-50% may slip; later, about 7 of 12 GW delayed or cancelled | 5.0-8.4 | -54%; below our range | C, floor (not in the median) | Announced projects with public dates only. Basis (IT or facility) not stated. |
+| SemiAnalysis (2026) [F, secondary] | +21 GW in 2026, rising to +84 GW a year by 2030 (post of 2026-06-25) | 21.0-25.2 | +57%; above our range | B | The chart is labeled gross power demand, so low = at face value, as facility power; high = x 1.2, as if IT. The free part of the post does not state the unit. |
 
 ### 2026: grid hookups
 
@@ -81,7 +82,7 @@ Ours: 39.8 (29.6-52.4) GW. AIxEnergy's pace gives 15-18 GW. Rystad's risked path
 
 ### 2026-2028: US data-center power switched on, three-year total
 
-Ours: 83.7 (65.7-106) GW. The outside paths bracket ours. At face value Rystad's 2027-2028 (about 72 GW) is 5% above ours (68.6 GW); only its reading as IT (x 1.2) puts the median 11% above us. Before Goldman Sachs's US note of 2026-11-24 we were 25-50% above its global path read for the US.
+Ours: 83.7 (65.7-106) GW. The outside paths bracket ours: Morgan Stanley's supply is below us; Rystad's risked path with our 2026, Goldman Sachs's US path and SemiAnalysis's sum are above. At face value Rystad's 2027-2028 (about 72 GW) is 5% above ours (68.6 GW), and with it at face value we are within 10% of the median (9% below). SemiAnalysis's sum joins its June 2026 figure for 2026 to its November-December figures for 2027-2028. Before Goldman Sachs's US note of 2026-11-24 we were 25-50% above its global path read for the US.
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
@@ -89,6 +90,7 @@ Ours: 83.7 (65.7-106) GW. The outside paths bracket ours. At face value Rystad's
 | Goldman Sachs Research, reported by BigGo Finance (2026-11-02) [F, secondary] | 25 + 32 + 35 GW of global additions | 55.8-67.0 | -27%; inside our range | C, not used | US share of Goldman's 2025-2030 global growth = 103 / 170 GW = 61%, applied to its global additions by year. Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
 | Goldman Sachs Research, reported by Blockspace, Magica and Reuters (2026-11-24) [F, secondary] | 18 + 28 + 52 GW | 98.0 | +17%; inside our range | B | Maximum power capacity of the data centers, our basis (facility power at design peak); no conversion. Goldman cuts Aterio's project schedules for past delays and cancellations (about 60% on time over 12 months, about 50% over two years). |
 | Rystad Energy (2026-11-20) [F, secondary] | About 72 GW in 2027-2028 (121 GW risked for 2027-2030 less about 49 GW in 2029-2030); plus our 14.7 GW for 2026 | 86.7-101 | +12%; inside our range | C | High = the 2027-2028 part x 1.2, as if IT. |
+| SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | +21 GW in 2026 (2026-06-25); about 34-36 GW of IT in 2027 and 62.2 GW of IT in 2028 (November-December 2026) | 136-143 | +67%; above our range | C | Our arithmetic, already on our basis: 2026 at face value (21 GW) or x 1.2 if IT (25.2 GW), plus 34-36 GW (2027) and 62.2 GW (2028) of IT x 1.2. |
 
 ### 2026-2028: US chips, three-year total (what Morgan Stanley calls the power need)
 

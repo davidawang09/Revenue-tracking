@@ -4754,6 +4754,85 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### SemiAnalysis's 2026 figure in the 2026 tests: the 2026 call inverted (WP95; 2026-12-19)
+
+Result [I]: the 2026 call holds (power is the limit; conviction high). Its
+strongest outside challenge was not in our 2026 test: SemiAnalysis's forecast
+of June 2026 (+21 GW of US data-center power in 2026, above our P90 of 18.8
+GW), although SemiAnalysis was already in the 2027, 2028 and 2026-2030 tests.
+We added it to the 2026 and 2026-2028 power tests. Ours stays inside both
+ranges. No model number moves.
+
+What we added [F] (the free part of the post of 2026-06-25, read in full on
+2026-12-19):
+- "record datacenter buildout in the US, going from +21GW in 2026 to +84GW by
+  2030", from a chart named "Expected Datacenter US Gross Power Demand". The
+  free part does not state the unit, so low = 21 GW as facility power and
+  high = x 1.2 = 25.2 GW as if IT. Grade B. Datapoint `sa_2026` in
+  `recon/inputs/outside_reports.json` (source semianalysis_btm_2026; the source
+  label stays [F, secondary] because its "3 GW of IT at end-2026" is not on the
+  page).
+- Our sum for 2026-2028, already on our basis: 21 or 25.2 GW (2026), plus
+  34-36 GW of IT x 1.2 (2027), plus 62.2 GW of IT x 1.2 (2028) = 136.4-143.0
+  GW. Grade C (three figures of different dates, the same ones as in the 2026,
+  2027 and 2028 tests). Datapoint `sa_2026_2028`.
+
+Results [I] (`recon/out/recon.json`, `recon/out/scorecard.md`):
+- 2026 power switched on: 5 outside measures (was 4), range 9.5-25.2 GW (was
+  9.5-18.0), median 13.3 GW (was 12.6). Ours, 14.7 GW, is 11% above the
+  median (was 17%): inside the range and above its median.
+- 2026-2028 power switched on: 4 outside measures (was 3), range 73.0-143.0 GW
+  (was 73.0-101.1), median 95.9 GW (was 93.9). Ours, 83.7 GW, is 13% below the
+  median (was 11%): 15% above Morgan Stanley's supply (73 GW), 3-17% below
+  Rystad's risked path with our 2026 (87-101 GW), 15% below Goldman Sachs's US
+  path (98 GW) and 39-41% below SemiAnalysis's sum.
+- 75 outside figures (was 73) from 60 sources; 22 tests. The three groups
+  (within 10%, 10-35%, more than 50% from the median) keep their counts.
+
+The call, inverted [E]: the reconciliation grid already has a world like
+SemiAnalysis's. In it, 19.7 GW is switched on in 2026 (P10-P90 17.5-22.4),
+usable power is 22.9 GW against 22.3 GW of US chips, the gap is -0.6 GW (-4.1
+to +2.7) and chips are the limit in 58% of runs: a tie. Why the call holds:
+- the measures made late in 2026 sit below that world: Goldman Sachs's US note
+  of 2026-11-24 (18 GW, after a cut for past delays) and the EIA meter series
+  through September;
+- vacancy is 1-2%, and the four large buyers said they are short of capacity;
+- SemiAnalysis counts buildings as they finish, so a finished hall that waits
+  for power counts [I].
+So the weight on the SemiAnalysis-like world stays 5%, and the reconciled
+chance that chips are the limit in 2026 stays 6.3% (5.6% in the base model).
+The weights are hand-set in the inputs; they are not computed from the tests.
+What would change it [I]: a measured 2026 count near 20 GW switched on would
+make 2026 a tie and cut the 2026 conviction to medium. The next readings are
+the EIA meter data for October-December 2026 (early 2027) and SemiAnalysis's
+next count.
+
+Rounding fixed [E]: `recon/build_recon.py` took each test's median from mids
+that it had already rounded to one decimal. It now takes the median from raw
+mids (round once, the WP93 rule). Only the new 2026-2028 median is affected
+(95.948 shows 95.9; it would have shown 96.0). Three unshown 3-decimal ratios
+also move (grid_5y, chips_2026, chips_2027); no shown number moves.
+
+Wording fixed [F]: the sightline_us_2026_gw note in
+`supply/grid/inputs/grid_inputs.json` now matches the Tom's Hardware page
+(about 12 GW due in 2026, about a third of it, about 4 GW, under active
+construction; SemiAnalysis read the same data as about 5 GW).
+`supply/grid/build_grid.py` reads only the number (12), so no output moves.
+
+Outputs that change: `recon/out/recon.json`, `recon/out/scorecard.md`,
+`catalog/out/CATALOG.md` and `catalog/out/catalog.json` (75 datapoints), and
+the summary report (HTML and PDF: the two test rows, the figure count in four
+places and the weights note). Doc: the reconciliation tab (chart, tables and
+text), the main tab (the figure count, the 2026 conviction note and the
+ninety-eighth change log) and the database tab.
+
+How to run: the recon with its 7 arguments, then the catalog, rent, the
+catalog again and the audit; then `docgen/gen_summary_report.py` and the PDF
+render.
+
+Source [F] (page read on 2026-12-19):
+https://newsletter.semianalysis.com/p/us-grid-constraints-towards-40gw
+
 ### Evidence upgrade: the pages behind search-text facts, read in full (WP94; 2026-12-19)
 
 Result [F]: we opened 14 pages behind 12 facts that came from search text and

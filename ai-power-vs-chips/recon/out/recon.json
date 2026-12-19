@@ -7,7 +7,7 @@
   "money": "supply/money/out/money_balance.json",
   "our_basis": "New US facility GW for each calendar year at design peak (IT plus cooling and losses). Chips at 1.9 x chip TDP. IT x 1.2 = facility.",
   "n_sources": 60,
-  "n_figures": 73,
+  "n_figures": 75,
   "n_evidence_items": 45,
   "n_tests": 22,
   "sources_by_access": {
@@ -152,22 +152,43 @@
      "note": "A subset of all additions, so it is a floor.",
      "in_outside_range": false,
      "kind": "floor"
+    },
+    {
+     "id": "sa_2026",
+     "source": "semianalysis_btm_2026",
+     "publisher": "SemiAnalysis",
+     "date": "2026",
+     "label": "[F, secondary]",
+     "quality": "B",
+     "what": "SemiAnalysis: US data-center power added in 2026 (its chart 'Expected Datacenter US Gross Power Demand')",
+     "as_published": "+21 GW in 2026, rising to +84 GW a year by 2030 (post of 2026-06-25)",
+     "factor_note": "The chart is labeled gross power demand, so low = at face value, as facility power; high = x 1.2, as if IT. The free part of the post does not state the unit.",
+     "on_our_basis": [
+      21.0,
+      25.2
+     ],
+     "mid": 23.1,
+     "ratio_to_ours": 1.571,
+     "position": "above our range",
+     "note": "A building-by-building forecast of June 2026, in the free part of the post that we read in full on 2026-12-19. It counts buildings as they finish, so a finished hall that waits for power counts [I]. Added on 2026-12-19 (WP95): until then SemiAnalysis was in the 2027, 2028 and 2026-2030 tests but not in this one.",
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
-   "n_outside": 4,
-   "n_sources": 4,
-   "verdict": "Inside the outside range, in its upper half.",
-   "who_is_more_likely_right": "Four outside measures give 10-18 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. Sightline is lower still (5-8 GW), but it counts only projects with public dates.",
+   "n_outside": 5,
+   "n_sources": 5,
+   "verdict": "Inside the outside range, above its median.",
+   "who_is_more_likely_right": "Five outside measures give 10-25 GW. Ours is 14.7 GW. The lowest ones are meter readings at a 70% load factor, and meters lag switch-on. The highest is SemiAnalysis's forecast of June 2026: 21 GW, or 25 GW if the figure is IT. It counts buildings as they finish, so a finished hall that waits for power counts. In the SemiAnalysis-like world of the reconciliation grid (19.7 GW in 2026), 2026 is a tie: chips are the limit in 58% of runs. The measures made late in the year sit below it: Goldman Sachs's US note of November (18 GW, cut for past delays) and the meters through September. Sightline is lower still (5-8 GW), but it counts only projects with public dates.",
    "conviction_before": "High",
    "conviction_after": "High",
    "outside_range": [
     9.5,
-    18.0
+    25.2
    ],
-   "outside_median": 12.6,
-   "ours_vs_outside_median": 0.167,
-   "ours_vs_outside_median_pct": 17,
-   "rule_check": "inside the outside range, 17% above the outside median",
+   "outside_median": 13.3,
+   "ours_vs_outside_median": 0.106,
+   "ours_vs_outside_median_pct": 11,
+   "rule_check": "inside the outside range, 11% above the outside median",
    "outside_median_inside_our_range": true
   },
   {
@@ -650,22 +671,43 @@
      "note": "Our arithmetic from Rystad's published totals.",
      "in_outside_range": true,
      "kind": "forecast"
+    },
+    {
+     "id": "sa_2026_2028",
+     "source": "semianalysis_2026_12",
+     "publisher": "SemiAnalysis, newsletter and coverage by Data Center Frontier",
+     "date": "2026-12",
+     "label": "[F, secondary]",
+     "quality": "C",
+     "what": "SemiAnalysis: US data-center power added in 2026-2028 (our sum of three of its figures)",
+     "as_published": "+21 GW in 2026 (2026-06-25); about 34-36 GW of IT in 2027 and 62.2 GW of IT in 2028 (November-December 2026)",
+     "factor_note": "Our arithmetic, already on our basis: 2026 at face value (21 GW) or x 1.2 if IT (25.2 GW), plus 34-36 GW (2027) and 62.2 GW (2028) of IT x 1.2.",
+     "on_our_basis": [
+      136.4,
+      143.0
+     ],
+     "mid": 139.7,
+     "ratio_to_ours": 1.67,
+     "position": "above our range",
+     "note": "Three figures of different dates, the same ones as in the 2026, 2027 and 2028 tests. Added on 2026-12-19 (WP95).",
+     "in_outside_range": true,
+     "kind": "forecast"
     }
    ],
-   "n_outside": 3,
-   "n_sources": 3,
-   "verdict": "Inside the outside range, 11% below its median (93.9 GW; 85.5 GW before Rystad's outlook of 2026-11-20): 15% above Morgan Stanley's supply (73 GW), 3-17% below Rystad's risked path with our 2026 (87-101 GW) and 15% below Goldman Sachs's US path (98 GW).",
-   "who_is_more_likely_right": "The outside paths bracket ours. At face value Rystad's 2027-2028 (about 72 GW) is 5% above ours (68.6 GW); only its reading as IT (x 1.2) puts the median 11% above us. Before Goldman Sachs's US note of 2026-11-24 we were 25-50% above its global path read for the US.",
+   "n_outside": 4,
+   "n_sources": 4,
+   "verdict": "Inside the outside range, 13% below its median (95.9 GW; 85.5 GW before Rystad's outlook of 2026-11-20): 15% above Morgan Stanley's supply (73 GW), 3-17% below Rystad's risked path with our 2026 (87-101 GW), 15% below Goldman Sachs's US path (98 GW) and 39-41% below SemiAnalysis's sum (136-143 GW).",
+   "who_is_more_likely_right": "The outside paths bracket ours: Morgan Stanley's supply is below us; Rystad's risked path with our 2026, Goldman Sachs's US path and SemiAnalysis's sum are above. At face value Rystad's 2027-2028 (about 72 GW) is 5% above ours (68.6 GW), and with it at face value we are within 10% of the median (9% below). SemiAnalysis's sum joins its June 2026 figure for 2026 to its November-December figures for 2027-2028. Before Goldman Sachs's US note of 2026-11-24 we were 25-50% above its global path read for the US.",
    "conviction_before": "Medium",
    "conviction_after": "Medium",
    "outside_range": [
     73.0,
-    101.1
+    143.0
    ],
-   "outside_median": 93.9,
-   "ours_vs_outside_median": -0.109,
-   "ours_vs_outside_median_pct": -11,
-   "rule_check": "inside the outside range, 11% below the outside median",
+   "outside_median": 95.9,
+   "ours_vs_outside_median": -0.128,
+   "ours_vs_outside_median_pct": -13,
+   "rule_check": "inside the outside range, 13% below the outside median",
    "outside_median_inside_our_range": true
   },
   {
@@ -1028,7 +1070,7 @@
     118.8
    ],
    "outside_median": 91.2,
-   "ours_vs_outside_median": 0.276,
+   "ours_vs_outside_median": 0.277,
    "ours_vs_outside_median_pct": 28,
    "rule_check": "inside the outside range, 28% above the outside median",
    "outside_median_inside_our_range": true
@@ -1500,7 +1542,7 @@
     29.0
    ],
    "outside_median": 28.6,
-   "ours_vs_outside_median": 0.038,
+   "ours_vs_outside_median": 0.037,
    "ours_vs_outside_median_pct": 4,
    "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": true
@@ -1591,7 +1633,7 @@
     43.6
    ],
    "outside_median": 39.8,
-   "ours_vs_outside_median": 0.033,
+   "ours_vs_outside_median": 0.034,
    "ours_vs_outside_median_pct": 3,
    "rule_check": "within 10% of the outside median",
    "outside_median_inside_our_range": true
@@ -3202,7 +3244,7 @@
      "at_capacity": 0.2
     }
    },
-   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis and Goldman Sachs's US note (2026-11-24: 28 GW in 2027, 52 GW in 2028) are the views above ours. Checked again on 2026-12-18 with base rates (WORKPLAN row 36): if each evidence grade arrives at the rate that 2025-2026 projects kept, power is 21.2 GW in 2027 (17.7-23.8) and 34.0 GW in 2028 (28.5-36.6) (21.1 and 33.9 GW before the Nexus Hubbard permit, WORKPLAN row 33), against a centre of these weights of 26.2 and 34.65 GW. Base rates pull down and Goldman's US note pulls up, thus the weights stay. Checked again on 2026-12-18 with Rystad's outlooks (2026-11-20 and 2026-12-09): more than 30 GW in 2027 and about 42 GW in 2028, risked, are above that centre in both years, but Rystad also puts about 30% of the pipeline at high risk of delay and keeps only about 49 GW for 2029-2030; thus the weights stay. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large. Checked again on 2026-12-18 with the vendor lens (supply/money, block vendor_lens): Broadcom's and AMD's 2027 outlooks fit our money; Nvidia's needs every buyer's 2027 capex x 1.17; the chip makers' 2028 numbers need x 1.35. The money-ample worlds (money x 1.3 and at capacity, 45%) cover both, so the weights stay. Our base stays on the capex side (consensus); raising it as well would count the same evidence twice.",
+   "why": "[E] Our judgment after the reconciliation. Power: projects under construction (66-80 GW) support 25-35 GW a year in 2027-2028, so most weight goes to our path, the government pace and the 25 GW pace; the 17 GW pace needs half of the projects under construction to slip past 2028; SemiAnalysis and Goldman Sachs's US note (2026-11-24: 28 GW in 2027, 52 GW in 2028) are the views above ours. Checked again on 2026-12-18 with base rates (WORKPLAN row 36): if each evidence grade arrives at the rate that 2025-2026 projects kept, power is 21.2 GW in 2027 (17.7-23.8) and 34.0 GW in 2028 (28.5-36.6) (21.1 and 33.9 GW before the Nexus Hubbard permit, WORKPLAN row 33), against a centre of these weights of 26.2 and 34.65 GW. Base rates pull down and Goldman's US note pulls up, thus the weights stay. Checked again on 2026-12-18 with Rystad's outlooks (2026-11-20 and 2026-12-09): more than 30 GW in 2027 and about 42 GW in 2028, risked, are above that centre in both years, but Rystad also puts about 30% of the pipeline at high risk of delay and keeps only about 49 GW for 2029-2030; thus the weights stay. Chips: capex beat the year-ahead consensus three years in a row, but the 2027 consensus already implies +50% and the funding gap is large. Checked again on 2026-12-18 with the vendor lens (supply/money, block vendor_lens): Broadcom's and AMD's 2027 outlooks fit our money; Nvidia's needs every buyer's 2027 capex x 1.17; the chip makers' 2028 numbers need x 1.35. The money-ample worlds (money x 1.3 and at capacity, 45%) cover both, so the weights stay. Our base stays on the capex side (consensus); raising it as well would count the same evidence twice. Checked again on 2026-12-19 with SemiAnalysis's 2026 figure (21 GW, June 2026; WP95): in the SemiAnalysis-like world 2026 is a tie (chips are the limit in 58% of runs), but the measures made late in the year (Goldman Sachs's US note, 18 GW; the meters through September) sit below it, and vacancy of 1-2% and the four large buyers' statements point to power as the 2026 limit; thus the weights stay.",
    "p_chips_bind": {
     "2026": 0.063,
     "2027": 0.458,

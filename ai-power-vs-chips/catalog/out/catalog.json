@@ -242,7 +242,7 @@
     "sites/inputs/arrival_base_rates.json::cases": 8,
     "sites/inputs/arrival_base_rates.json::evidence": 7
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
@@ -291,7 +291,7 @@
     "sites/inputs/ontime_backtest.json::excluded": 13,
     "sites/inputs/ontime_backtest.json::sources": 57
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
@@ -340,7 +340,7 @@
     "sites/inputs/nerc_area_forecasts.json::area_text": 9,
     "sites/inputs/nerc_area_forecasts.json::region_map": 7
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
@@ -1881,7 +1881,7 @@
     }
    ],
    "n_files": 15,
-   "bytes": 225511,
+   "bytes": 225614,
    "record_counts": {
     "supply/grid/out/grid_balance.json::regions": 7
    },
@@ -2765,9 +2765,9 @@
     }
    ],
    "n_files": 6,
-   "bytes": 375056,
+   "bytes": 382732,
    "record_counts": {
-    "recon/inputs/outside_reports.json::datapoints": 73,
+    "recon/inputs/outside_reports.json::datapoints": 75,
     "recon/inputs/outside_reports.json::sources": 60,
     "recon/inputs/outside_reports.json::evidence": 45,
     "recon/inputs/outside_reports.json::tests": 22,

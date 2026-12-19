@@ -135,6 +135,7 @@ TESTS = []
 for t in DB["tests"]:
     lo, mid, hi, kind = ours(t["ours"])
     rows = []
+    raw_mid = {}   # WP95 (2026-12-19): medians from raw mids, not from the rounded ones (round once)
     for d in DB["datapoints"] + ([dict(COMPUTED[t["computed"]], test=t["id"])] if t.get("computed") else []):
         if d["test"] != t["id"]:
             continue
@@ -142,6 +143,7 @@ for t in DB["tests"]:
         if olo > ohi:
             olo, ohi = ohi, olo
         om = 0.5 * (olo + ohi)
+        raw_mid[d["id"]] = om
         ref = mid if kind != "lbnl_use__high_inference__70pct_load_factor" else lo
         pos = "below our range" if ohi < lo else ("above our range" if olo > hi else "inside our range")
         rows.append({"id": d["id"], "source": d["source"], "publisher": SRC[d["source"]]["publisher"], "date": SRC[d["source"]]["date"],
@@ -159,7 +161,7 @@ for t in DB["tests"]:
            "conviction_before": t["conviction_before"], "conviction_after": t["conviction_after"]}
     if used:
         olo, ohi = min(r["on_our_basis"][0] for r in used), max(r["on_our_basis"][1] for r in used)
-        om = median([r["mid"] for r in used])
+        om = median([raw_mid[r["id"]] for r in used])
         ref = mid if kind != "lbnl_use__high_inference__70pct_load_factor" else lo
         diff = ref / om - 1
         if abs(diff) <= 0.10:
