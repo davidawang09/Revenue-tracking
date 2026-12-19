@@ -1,0 +1,746 @@
+{
+ "about": "Units held open by DOE's 202(c) emergency orders against NERC's 2029-2030 room on our data-center path (WP101). Totals only; no plant, owner or county names.",
+ "label": "F (DOE's and NERC's text, EIA-860M October 2025 and 2026 lists); E (room arithmetic on WP88's basis); S (the held-units case and the no-retirement bound, which assume the orders or the owners keep the units to 2030); I (reading)",
+ "as_of": "2026-12-19",
+ "sources": {
+  "doe_minnesota": {
+   "url": "https://www.energy.gov/articles/energy-department-keeps-minnesota-coal-plant-online-prevent-blackouts",
+   "what": "DOE, 19 December 2026: emergency order for one coal unit in Minnesota (MISO); local copy data/wp101_sweep/doe_mn.html.",
+   "local": "doe_mn.html",
+   "label": "F"
+  },
+  "doe_newsroom": {
+   "url": "https://www.energy.gov/newsroom",
+   "what": "DOE newsroom, 19 December 2026: emergency orders for two Indiana coal plants (MISO; renewals) and one Colorado coal unit (dispatched by SPP; renewal). Local copies data/wp101_sweep/doe_in.html and doe_co.html.",
+   "local": [
+    "doe_in.html",
+    "doe_co.html"
+   ],
+   "label": "F"
+  },
+  "nerc_sra_2026": {
+   "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_sra_2026.pdf",
+   "what": "NERC, 2026 Summer Reliability Assessment (May 2026), printed page 8 (PDF page 13): the plants under 202(c) orders are not in the anticipated resources; local copy data/nerc_ltra_20261218/nerc_sra_2026.pdf.",
+   "local": "nerc_sra_2026.pdf",
+   "label": "F"
+  },
+  "nerc_wra_2026_2027": {
+   "url": "https://www.nerc.com/globalassets/programs/rapa/ra/2026-2027_wra.pdf",
+   "what": "NERC, 2026-2027 Winter Reliability Assessment, printed page 11 (PDF page 16), Table 5: plants under 202(c) orders by assessment area, nameplate and winter MW, order expiration; local copy data/nerc_ltra_20261218/nerc_wra_2026_2027.pdf.",
+   "local": "nerc_wra_2026_2027.pdf",
+   "label": "F"
+  },
+  "nerc_ltra_2025": {
+   "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf",
+   "what": "NERC, 2025 Long-Term Reliability Assessment, resource categories (PDF page 168): anticipated resources less confirmed retirements; local copy data/nerc_ltra_20261218/nerc_ltra_2025.pdf.",
+   "local": "nerc_ltra_2025.pdf",
+   "label": "F"
+  },
+  "eia860m_2026": {
+   "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
+   "what": "EIA-860M, October 2026 list (operating and planned sheets): summer MW and planned retirement dates of the held units; new units at the same plants; local copy data/wp87_eia860m/october_generator2026.xlsx.",
+   "label": "F"
+  },
+  "eia860m_2025": {
+   "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/october_generator2025.xlsx",
+   "what": "EIA-860M, October 2025 list (operating and planned sheets): the held units' planned retirement dates a year earlier; local copy data/wp87_eia860m/october_generator2025.xlsx.",
+   "label": "F"
+  }
+ },
+ "nerc_text_checked_against_pdf": true,
+ "doe_text_checked_against_pages": true,
+ "nerc_quotes": [
+  {
+   "id": "sra_six_plants",
+   "doc": "nerc_sra_2026",
+   "page": 13,
+   "quote": "requiring that six different power plants maintain operational availability",
+   "label": "F"
+  },
+  {
+   "id": "sra_not_in",
+   "doc": "nerc_sra_2026",
+   "page": 13,
+   "quote": "These plants and units were not incorporated into the anticipated resources of their corresponding assessment areas for Summer 2026 but may be called upon within the orders’ time frames.",
+   "label": "F"
+  },
+  {
+   "id": "wra_renewed",
+   "doc": "nerc_wra_2026_2027",
+   "page": 16,
+   "quote": "extending availability requirements into December",
+   "label": "F"
+  },
+  {
+   "id": "wra_not_in",
+   "doc": "nerc_wra_2026_2027",
+   "page": 16,
+   "quote": "These plants and units were not incorporated into the anticipated resources of their corresponding assessment areas for Winter 2026–2027 but may be called upon within the orders’ time frames.",
+   "label": "F"
+  },
+  {
+   "id": "ltra_notices",
+   "doc": "nerc_ltra_2025",
+   "page": 168,
+   "quote": "Projections are dependent on official retirement notices to system operators.",
+   "label": "F"
+  },
+  {
+   "id": "ltra_no_notice",
+   "doc": "nerc_ltra_2025",
+   "page": 168,
+   "quote": "If no notice is given, capacity projections assume no retirements",
+   "label": "F"
+  },
+  {
+   "id": "ltra_confirmed",
+   "doc": "nerc_ltra_2025",
+   "page": 168,
+   "quote": "Generators that have formally announced retirement plans.",
+   "label": "F"
+  }
+ ],
+ "doe_quotes": [
+  {
+   "id": "mn_nameplate",
+   "page": "doe_mn.html",
+   "quote": "combined nameplate capacity of 1,703 megawatts (MW)",
+   "label": "F"
+  },
+  {
+   "id": "mn_window",
+   "page": "doe_mn.html",
+   "quote": "The order is in effect from December 31, 2026, through March 31, 2027.",
+   "label": "F"
+  },
+  {
+   "id": "doe_25gw",
+   "page": "doe_mn.html",
+   "quote": "nearly 25 gigawatts of coal-fired electric generating and other dispatchable resources have been saved from going offline",
+   "label": "F"
+  },
+  {
+   "id": "in_950",
+   "page": "doe_in.html",
+   "quote": "Together, these orders are keeping more than 950 MW of coal-fired generation available",
+   "label": "F"
+  },
+  {
+   "id": "in_end_2025",
+   "page": "doe_in.html",
+   "quote": "Certain generation units at these coal plants were scheduled to shut down at the end of 2025.",
+   "label": "F"
+  },
+  {
+   "id": "in_since",
+   "page": "doe_in.html",
+   "quote": "original orders were issued on December 23, 2025",
+   "label": "F"
+  },
+  {
+   "id": "in_window",
+   "page": "doe_in.html",
+   "quote": "These orders are in effect beginning on December 19, 2026, through March 18, 2027.",
+   "label": "F"
+  },
+  {
+   "id": "co_446",
+   "page": "doe_co.html",
+   "quote": "was originally scheduled to shut down at the end of 2025 and has a nameplate capacity of more than 446 megawatts (MW)",
+   "label": "F"
+  },
+  {
+   "id": "co_mwh",
+   "page": "doe_co.html",
+   "quote": "generated 77,260 megawatt-hours (MWh) of electricity",
+   "label": "F"
+  },
+  {
+   "id": "co_window",
+   "page": "doe_co.html",
+   "quote": "The order is in effect from December 26, 2026, through March 24, 2027.",
+   "label": "F"
+  }
+ ],
+ "orders": {
+  "michigan_miso": {
+   "name": "Michigan (MISO)",
+   "region": "MISO",
+   "nerc_area": "MISO",
+   "counted": true,
+   "units": 3,
+   "nameplate_mw": 1560.8,
+   "summer_mw": 1330.5,
+   "winter_mw": 1329.3,
+   "dated_before_summer_2026_on_2025_list_mw": 1330.5,
+   "listed_retirement_2025": [
+    "2026-02"
+   ],
+   "listed_retirement_2026": [
+    "2026-11"
+   ],
+   "moved_later_mw": 1330.5,
+   "moved_months_mw_weighted": 9.0,
+   "since": "2025",
+   "in_force_to": "2027-02-12",
+   "in_force_basis": "NERC Table 5 (winter assessment)"
+  },
+  "indiana_miso_small": {
+   "name": "Indiana (MISO), smaller plant",
+   "region": "MISO",
+   "nerc_area": "MISO",
+   "counted": true,
+   "units": 1,
+   "nameplate_mw": 103.7,
+   "summer_mw": 90.0,
+   "winter_mw": 90.0,
+   "dated_before_summer_2026_on_2025_list_mw": 90.0,
+   "listed_retirement_2025": [
+    "2025-12"
+   ],
+   "listed_retirement_2026": [
+    "2026-12"
+   ],
+   "moved_later_mw": 90.0,
+   "moved_months_mw_weighted": 12.0,
+   "since": "2025-12-23",
+   "in_force_to": "2027-03-18",
+   "in_force_basis": "DOE, 19 December 2026 (renewal)"
+  },
+  "indiana_miso_large": {
+   "name": "Indiana (MISO), larger plant",
+   "region": "MISO",
+   "nerc_area": "MISO",
+   "counted": true,
+   "units": 2,
+   "nameplate_mw": 847.0,
+   "summer_mw": 722.0,
+   "winter_mw": 722.0,
+   "dated_before_summer_2026_on_2025_list_mw": 722.0,
+   "listed_retirement_2025": [
+    "2025-12"
+   ],
+   "listed_retirement_2026": [
+    "2026-12"
+   ],
+   "moved_later_mw": 722.0,
+   "moved_months_mw_weighted": 12.0,
+   "since": "2025-12-23",
+   "in_force_to": "2027-03-18",
+   "in_force_basis": "DOE, 19 December 2026 (renewal)"
+  },
+  "minnesota_miso": {
+   "name": "Minnesota (MISO)",
+   "region": "MISO",
+   "nerc_area": "MISO",
+   "counted": true,
+   "units": 1,
+   "nameplate_mw": 765.3,
+   "summer_mw": 680.0,
+   "winter_mw": 680.0,
+   "dated_before_summer_2026_on_2025_list_mw": 0.0,
+   "listed_retirement_2025": [
+    "2026-12"
+   ],
+   "listed_retirement_2026": [
+    "2026-12"
+   ],
+   "moved_later_mw": 0,
+   "moved_months_mw_weighted": 0.0,
+   "since": "2026-12-31",
+   "in_force_to": "2027-03-31",
+   "in_force_basis": "DOE, 19 December 2026 (new order)"
+  },
+  "pennsylvania_pjm": {
+   "name": "Pennsylvania (PJM)",
+   "region": "PJM",
+   "nerc_area": "PJM",
+   "counted": true,
+   "units": 2,
+   "nameplate_mw": 782.0,
+   "summer_mw": 760.0,
+   "winter_mw": 760.0,
+   "dated_before_summer_2026_on_2025_list_mw": 760.0,
+   "listed_retirement_2025": [
+    "2025-11"
+   ],
+   "listed_retirement_2026": [
+    "2026-11"
+   ],
+   "moved_later_mw": 760.0,
+   "moved_months_mw_weighted": 12.0,
+   "since": "2025",
+   "in_force_to": "2026-11-20",
+   "in_force_basis": "NERC Table 5 (winter assessment); a renewal after 20 November 2026 was not read"
+  },
+  "washington_wecc": {
+   "name": "Washington (WECC)",
+   "region": "WECC",
+   "nerc_area": "WECC-Northwest",
+   "counted": true,
+   "units": 1,
+   "nameplate_mw": 729.9,
+   "summer_mw": 670.0,
+   "winter_mw": 670.0,
+   "dated_before_summer_2026_on_2025_list_mw": 0.0,
+   "listed_retirement_2025": [],
+   "listed_retirement_2026": [],
+   "moved_later_mw": 0,
+   "moved_months_mw_weighted": 0.0,
+   "since": "2025",
+   "in_force_to": "2027-03-11",
+   "in_force_basis": "DOE, 12 December 2026 (renewal; WP65)"
+  },
+  "colorado_wecc": {
+   "name": "Colorado (WECC; dispatched by SPP)",
+   "region": "WECC",
+   "nerc_area": "WECC-Rocky Mountain",
+   "counted": true,
+   "units": 1,
+   "nameplate_mw": 446.4,
+   "summer_mw": 427.0,
+   "winter_mw": 427.0,
+   "dated_before_summer_2026_on_2025_list_mw": 427.0,
+   "listed_retirement_2025": [
+    "2025-12"
+   ],
+   "listed_retirement_2026": [
+    "2026-12"
+   ],
+   "moved_later_mw": 427.0,
+   "moved_months_mw_weighted": 12.0,
+   "since": "2025",
+   "in_force_to": "2027-03-24",
+   "in_force_basis": "DOE, 19 December 2026 (renewal; the order directs SPP, while EIA codes the unit in a western balancing area and NERC lists it in WECC-Rocky Mountain)"
+  },
+  "tennessee_serc": {
+   "name": "Tennessee (SERC)",
+   "region": "SERC",
+   "nerc_area": "SERC-Central",
+   "counted": false,
+   "units": 2,
+   "nameplate_mw": 2600.0,
+   "summer_mw": 2470.0,
+   "winter_mw": 2522.0,
+   "dated_before_summer_2026_on_2025_list_mw": 0.0,
+   "listed_retirement_2025": [
+    "2026-12",
+    "2028-12"
+   ],
+   "listed_retirement_2026": [
+    "2028-12",
+    "2034-12"
+   ],
+   "moved_later_mw": 1231.0,
+   "moved_months_mw_weighted": 96.0,
+   "since": "2026-12-15",
+   "in_force_to": "2027-03-14",
+   "in_force_basis": "DOE, 15 December 2026 (WP65)"
+  }
+ },
+ "held_by_region": {
+  "MISO": {
+   "orders": 4,
+   "units": 7,
+   "summer_mw": 2822.5,
+   "dated_before_summer_2026_mw": 2142.5,
+   "moved_later_mw": 2142.5
+  },
+  "PJM": {
+   "orders": 1,
+   "units": 2,
+   "summer_mw": 760.0,
+   "dated_before_summer_2026_mw": 760.0,
+   "moved_later_mw": 760.0
+  },
+  "SPP": {
+   "orders": 0,
+   "units": 0,
+   "summer_mw": 0,
+   "dated_before_summer_2026_mw": 0,
+   "moved_later_mw": 0
+  },
+  "WECC": {
+   "orders": 2,
+   "units": 2,
+   "summer_mw": 1097.0,
+   "dated_before_summer_2026_mw": 427.0,
+   "moved_later_mw": 427.0
+  },
+  "SERC": {
+   "orders": 0,
+   "units": 0,
+   "summer_mw": 0,
+   "dated_before_summer_2026_mw": 0,
+   "moved_later_mw": 0
+  }
+ },
+ "held_total_summer_gw": 4.6795,
+ "miso_coal_dated_2026_on_oct_2026_list_mw": 2822.5,
+ "miso_coal_dated_2026_held_share": 1.0,
+ "miso_coal_listed_to_retire_by_year_mw": {
+  "2026": 2822.5,
+  "2027": 2368.0,
+  "2028": 4745.0,
+  "2029": 1128.3,
+  "2030": 876.0
+ },
+ "same_plant_new_firm_mw": {
+  "MISO": 383.2,
+  "PJM": 0.0,
+  "SPP": 0.0
+ },
+ "same_plant_new_firm_dates": [
+  "2027-12"
+ ],
+ "nerc_existing_certain_drop_since_2026_mw": {
+  "MISO": {
+   "2029": 9370.0,
+   "2030": 14877.0
+  },
+  "PJM": {
+   "2029": 1823.0,
+   "2030": 1823.0
+  },
+  "SPP": {
+   "2029": 288.0,
+   "2030": 269.0
+  }
+ },
+ "nerc_area": {
+  "MISO": {
+   "area": "MISO",
+   "reference_margin": {
+    "2029": 0.085,
+    "2030": 0.085
+   }
+  },
+  "PJM": {
+   "area": "PJM",
+   "reference_margin": {
+    "2029": 0.239,
+    "2030": 0.263
+   }
+  },
+  "SPP": {
+   "area": "MRO-SPP",
+   "reference_margin": {
+    "2029": 0.19,
+    "2030": 0.19
+   }
+  }
+ },
+ "adds_gw": {
+  "MISO": {
+   "2029": {
+    "held_gw": 2.2482,
+    "no_retire_gw": 10.6106
+   },
+   "2030": {
+    "held_gw": 2.2482,
+    "no_retire_gw": 15.6862
+   }
+  },
+  "PJM": {
+   "2029": {
+    "held_gw": 0.6134,
+    "no_retire_gw": 2.0847
+   },
+   "2030": {
+    "held_gw": 0.6017,
+    "no_retire_gw": 2.0451
+   }
+  },
+  "SPP": {
+   "2029": {
+    "held_gw": 0.0,
+    "no_retire_gw": 0.242
+   },
+   "2030": {
+    "held_gw": 0.0,
+    "no_retire_gw": 0.2261
+   }
+  }
+ },
+ "cases": {
+  "MISO": {
+   "nerc": {
+    "name": "NERC as printed (WP88)",
+    "label": "F/E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 3.2549,
+      "p90": -1.3576
+     },
+     "2030": {
+      "p50": -4.2621,
+      "p90": -11.3121
+     }
+    }
+   },
+   "as_dated": {
+    "name": "Newer lists as dated (WP91, WP92)",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 8.5371,
+      "p90": 3.9246
+     },
+     "2030": {
+      "p50": 4.7515,
+      "p90": -2.2985
+     }
+    }
+   },
+   "at_rates": {
+    "name": "Newer lists at WP87's arrival rates (WP91, WP92)",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 7.4315,
+      "p90": 2.819
+     },
+     "2030": {
+      "p50": 2.7349,
+      "p90": -4.3151
+     }
+    }
+   },
+   "as_dated_held": {
+    "name": "As dated, units under DOE orders kept (net of new units at the same plants)",
+    "label": "S",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 10.7853,
+      "p90": 6.1728
+     },
+     "2030": {
+      "p50": 6.9997,
+      "p90": -0.0503
+     }
+    }
+   },
+   "at_rates_held": {
+    "name": "At the rates, units under DOE orders kept",
+    "label": "S",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 9.6797,
+      "p90": 5.0672
+     },
+     "2030": {
+      "p50": 4.9831,
+      "p90": -2.0669
+     }
+    }
+   },
+   "as_dated_no_retire": {
+    "name": "As dated, no retirements after summer 2026 (upper bound)",
+    "label": "S",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 19.1477,
+      "p90": 14.5352
+     },
+     "2030": {
+      "p50": 20.4377,
+      "p90": 13.3877
+     }
+    }
+   }
+  },
+  "PJM": {
+   "nerc": {
+    "name": "NERC as printed (WP88)",
+    "label": "F/E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": -6.0537,
+      "p90": -11.7537
+     },
+     "2030": {
+      "p50": -15.4003,
+      "p90": -24.2503
+     }
+    }
+   },
+   "as_dated": {
+    "name": "Newer lists as dated (WP91, WP92)",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": -2.5729,
+      "p90": -8.2729
+     },
+     "2030": {
+      "p50": -11.9195,
+      "p90": -20.7695
+     }
+    }
+   },
+   "at_rates": {
+    "name": "Newer lists at WP87's arrival rates (WP91, WP92)",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": -4.299,
+      "p90": -9.999
+     },
+     "2030": {
+      "p50": -12.7706,
+      "p90": -21.6206
+     }
+    }
+   },
+   "as_dated_held": {
+    "name": "As dated, units under DOE orders kept (net of new units at the same plants)",
+    "label": "S",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": -1.9595,
+      "p90": -7.6595
+     },
+     "2030": {
+      "p50": -11.3178,
+      "p90": -20.1678
+     }
+    }
+   },
+   "at_rates_held": {
+    "name": "At the rates, units under DOE orders kept",
+    "label": "S",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": -3.6856,
+      "p90": -9.3856
+     },
+     "2030": {
+      "p50": -12.1689,
+      "p90": -21.0189
+     }
+    }
+   },
+   "as_dated_no_retire": {
+    "name": "As dated, no retirements after summer 2026 (upper bound)",
+    "label": "S",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": -0.4882,
+      "p90": -6.1882
+     },
+     "2030": {
+      "p50": -9.8744,
+      "p90": -18.7244
+     }
+    }
+   }
+  },
+  "SPP": {
+   "nerc": {
+    "name": "NERC as printed (WP88)",
+    "label": "F/E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 3.2859,
+      "p90": 0.9609
+     },
+     "2030": {
+      "p50": 1.7738,
+      "p90": -1.7887
+     }
+    }
+   },
+   "as_dated": {
+    "name": "Newer lists as dated (WP91, WP92)",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 5.6875,
+      "p90": 3.3626
+     },
+     "2030": {
+      "p50": 6.0249,
+      "p90": 2.4624
+     }
+    }
+   },
+   "at_rates": {
+    "name": "Newer lists at WP87's arrival rates (WP91, WP92)",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 4.9836,
+      "p90": 2.6586
+     },
+     "2030": {
+      "p50": 4.8965,
+      "p90": 1.334
+     }
+    }
+   },
+   "as_dated_held": {
+    "name": "As dated, units under DOE orders kept (net of new units at the same plants)",
+    "label": "S",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 5.6875,
+      "p90": 3.3626
+     },
+     "2030": {
+      "p50": 6.0249,
+      "p90": 2.4624
+     }
+    }
+   },
+   "at_rates_held": {
+    "name": "At the rates, units under DOE orders kept",
+    "label": "S",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 4.9836,
+      "p90": 2.6586
+     },
+     "2030": {
+      "p50": 4.8965,
+      "p90": 1.334
+     }
+    }
+   },
+   "as_dated_no_retire": {
+    "name": "As dated, no retirements after summer 2026 (upper bound)",
+    "label": "S",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 5.9295,
+      "p90": 3.6046
+     },
+     "2030": {
+      "p50": 6.251,
+      "p90": 2.6885
+     }
+    }
+   }
+  }
+ },
+ "reading": [
+  "[F] DOE's three orders of 19 December 2026 keep 1.49 GW of MISO coal (summer, EIA) and 0.43 GW in Colorado available into March 2027; the Indiana and Colorado orders renew orders in place since the end of 2025. Adding the orders that NERC lists for Michigan, Pennsylvania and Washington, 4.68 GW of summer capacity is held open in all: 2.82 GW in MISO, 0.76 GW in PJM, 1.10 GW in the West, none in SPP.",
+  "[F] The held MISO units are 100% of the MISO coal that EIA's October 2026 list dates to retire in 2026 (2.82 GW). On the October 2025 list, 2.14 GW of them had earlier dates (end of 2025 or early 2026); the owners moved the dates to late 2026 as the orders ran on.",
+  "[F] NERC leaves the units under these orders out of its anticipated resources (summer 2026 and winter 2026-2027), and its long-term table counts a retirement once a formal notice is given. So the held units are outside NERC's 2029-2030 room as long as the notices stand [I].",
+  "[S] If the orders keep running to 2030, MISO gains 2.2 GW of room on our path (net of 0.38 GW of new gas at one of the held plants), which about closes its 2030 P90 gap as dated (−2.3 GW becomes −0.1 GW); at the arrival rates MISO stays 2.1 GW short at P90. PJM gains 0.6 GW if its order was renewed; SPP gains nothing.",
+  "[I] Retirements drive MISO's tightening, not PJM's. NERC's MISO existing-certain capacity falls 14.9 GW from summer 2026 to 2030 (123.5 to 108.6 GW); PJM's falls 1.8 GW and SPP's 0.27 GW. With no retirements at all after summer 2026 and the held units kept, PJM is still 9.9 GW short in 2030 at P50 (as dated): PJM's gap is load growth, and orders that keep old plants open cannot close it.",
+  "[I] No model number moves and the call is unchanged. The orders add room where our path already has it (MISO at P50, SPP) and leave PJM, the binding region for 2029-2030, short. For the PJM plant owners, the 2029-2030 scarcity does not rest on retirements, so DOE's retirement orders do not weaken it."
+ ],
+ "basis": [
+  "[E] Room is NERC's: GW of summer peak load at each region's reference margin, less our data-center load above the data-center growth that NERC's forecast holds (WP88), on WP91's (PJM) and WP92's (MISO, SPP) newer lists. A held unit adds its EIA net summer MW, divided by one plus the area's reference margin.",
+  "[E] New units at a held plant are netted out of the held case: 0.38 GW of new gas turbines at one held MISO plant (dated 2027-12; approved, not started) may use the held units' grid connection. The 1.52 GW of WP92's new MISO units at plants with coal to retire is the wider form of the same caveat.",
+  "[S] The held case assumes each 90-day order is renewed to summer 2030, past the change of administration in January 2029. The no-retirement bound adds back NERC's whole fall in existing-certain capacity from summer 2026 (retirements and any other drop) and the held units dated before summer 2026 (2.14 GW in MISO, 0.76 GW in PJM); it does not net out new units at retiring plants.",
+  "[F] Units are matched on EIA plant and generator codes; nameplate and winter MW agree with NERC's Table 5 within 1 MW for every listed plant, and with DOE's figures (1,703 MW for the Minnesota plant's two units; more than 950 MW in Indiana; more than 446 MW in Colorado).",
+  "[F] Left out: the Tennessee order of 15 December 2026 (WP65), because the air permit lets one of its two units run at a time and EIA's list already dates their retirements to the end of 2028 and 2034. DOE's own figure, nearly 25 GW 'saved from going offline' since January 2025, is wider than the units under orders that NERC leaves out; we count only the latter."
+ ],
+ "signposts": [
+  "Order renewals: Michigan by 12 February 2027; Indiana by 18 March, Colorado by 24 March and Minnesota by 31 March 2027; Washington by 11 March 2027 (WP65). Renewals through summer 2027 keep the held case live; a lapse or a court ruling against an order moves MISO back to the as-dated rows.",
+  "Pennsylvania: NERC lists that order to 20 November 2026; a renewal was not read.",
+  "NERC's 2026 Long-Term Reliability Assessment (about January 2027): whether NERC counts units under orders in its long-term table.",
+  "EIA-860M each month from 23 December 2026: the held units' planned retirement dates (do the owners move them past 2026 again?)."
+ ]
+}

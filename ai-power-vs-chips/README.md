@@ -4754,6 +4754,146 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Units held open by DOE's emergency orders against the 2029-2030 room (WP101; 2026-12-19)
+
+Result [I]: retirements drive MISO's tightening, load growth drives PJM's,
+and DOE's coal orders only help the first. DOE's three orders of 19 December
+2026 keep 1.49 GW of MISO coal (summer) and 0.43 GW in Colorado available into
+March 2027. With the orders that NERC lists for Michigan, Pennsylvania and
+Washington, 4.68 GW of summer capacity is held open: 2.82 GW in MISO,
+0.76 GW in PJM, 1.10 GW in the West and none in SPP. NERC leaves these units
+out of its resources. If the orders run to 2030, MISO's 2030 P90 gap on our
+path as dated about closes (-2.3 GW becomes -0.1 GW) [S]. PJM stays 9.9 GW
+short in 2030 at P50 even if nothing retires after summer 2026. No model
+number moves and the call is unchanged.
+
+Facts [F] (pages read; each quote is checked by the script against the saved
+page or the PDF):
+- DOE, 19 December 2026: a new order keeps one unit of a two-unit Minnesota
+  coal plant (1,703 MW nameplate for both units) available from 31 December
+  2026 to 31 March 2027 (MISO). Renewals keep more than 950 MW of coal at two
+  Indiana plants (due to shut at the end of 2025; under orders since 23
+  December 2025) available from 19 December 2026 to 18 March 2027 (MISO), and a
+  Colorado unit (more than 446 MW; due to shut at the end of 2025; 77,260 MWh
+  in January-September 2026) from 26 December 2026 to 24 March 2027 (the order
+  directs SPP; EIA and NERC place the unit in the West). DOE says nearly 25 GW
+  of coal and other dispatchable plant has been "saved from going offline"
+  since January 2025; that figure is wider than the units under orders.
+- NERC, 2026 Summer and 2026-2027 Winter Reliability Assessments: six plants
+  are under 202(c) orders (Michigan, Indiana twice, Pennsylvania, Washington,
+  Colorado; Table 5 gives the order ends), and "These plants and units were
+  not incorporated into the anticipated resources" of their areas. NERC's
+  2025 long-term table drops a unit once its owner gives a formal retirement
+  notice (resource categories, PDF page 168), so we read the held units as
+  outside its 2029-2030 room too [I].
+- EIA-860M (October 2025 and 2026 lists; matched on plant and generator codes,
+  totals only): the held MISO units are 2.82 GW of summer capacity, which is
+  all of the MISO coal that the October 2026 list dates to retire in 2026.
+  2.14 GW of them had dates at the end of 2025 or early 2026 on the October 2025
+  list; the owners moved the dates to late 2026 as the orders ran on. MISO
+  coal listed to retire later: 2.37 GW in 2027, 4.75 GW in 2028, 1.13 GW in 2029
+  and 0.88 GW in 2030. EIA's nameplate and winter MW agree with NERC's Table 5
+  within 1 MW for every listed plant.
+
+Room on our path at the reference margin, GW (below zero is short) [E] / [S]:
+
+| Case | MISO 2029, P50 / P90 | MISO 2030, P50 / P90 | PJM 2029, P50 / P90 | PJM 2030, P50 / P90 |
+| --- | --: | --: | --: | --: |
+| NERC as printed (WP88) | 3.3 / -1.4 | -4.3 / -11.3 | -6.1 / -11.8 | -15.4 / -24.3 |
+| Newer lists as dated (WP91, WP92) [E] | 8.5 / 3.9 | 4.8 / -2.3 | -2.6 / -8.3 | -11.9 / -20.8 |
+| At WP87's arrival rates [E] | 7.4 / 2.8 | 2.7 / -4.3 | -4.3 / -10.0 | -12.8 / -21.6 |
+| As dated, units under DOE orders kept [S] | 10.8 / 6.2 | 7.0 / -0.1 | -2.0 / -7.7 | -11.3 / -20.2 |
+| At the rates, units under DOE orders kept [S] | 9.7 / 5.1 | 5.0 / -2.1 | -3.7 / -9.4 | -12.2 / -21.0 |
+| As dated, no retirements after summer 2026 (upper bound) [S] | 19.1 / 14.5 | 20.4 / 13.4 | -0.5 / -6.2 | -9.9 / -18.7 |
+
+How the cases work [E]: a held unit adds its EIA net summer MW, divided by one
+plus the area's reference margin, to WP91's (PJM) and WP92's (MISO) newer-list
+cases. 0.38 GW of new gas turbines at one held MISO plant (dated December 2027;
+approved, not started) may use the held units' grid connection, so the held
+case nets it out. The upper bound adds back NERC's whole fall in
+existing-certain capacity from summer 2026 (MISO 14.9 GW by 2030, from 123.5 to
+108.6 GW; PJM 1.8 GW; SPP 0.27 GW) and the held units dated before summer 2026
+(MISO 2.14 GW, PJM 0.76 GW). SPP has no held unit, so its rows do not move
+except in the upper bound (+0.2 GW); they stay as in WP92.
+
+Reading [I]:
+- MISO: the held units are about the size of MISO's 2030 P90 gap as dated, and
+  the fall in NERC's MISO existing-certain capacity (14.9 GW to 2030) is
+  larger than our P50 MISO data-center add to 2030 (11.0 GW). So in MISO the
+  federal tool works: renewals to 2030 make MISO the region with the most room for the
+  2029-2030 build. At WP87's arrival rates MISO is still 2.1 GW short at P90
+  with the held units; the new gas arriving on time matters more.
+- PJM: NERC's PJM existing-certain capacity falls only 1.8 GW from 2026 to
+  2030, so no retirement order can close its 12-13 GW gap at P50 (as dated
+  and at the rates). PJM's
+  2029-2030 shortage is load growth against slow new build. For the PJM plant
+  owners, the 2029-2030 scarcity does not rest on retirements, so DOE's
+  retirement orders do not weaken it.
+- The call: unchanged. Power has room in MISO and SPP in most cases, and PJM,
+  the binding region, stays short. That supports "chips bind" in 2029-2030 at
+  the national level and says where the build can go when PJM cannot take it.
+- Policy risk [S]: each order runs about 90 days. The held case needs
+  renewals past January 2029, when the administration changes, and no court
+  ruling against them.
+
+Conviction: unchanged. The held case is [S]; the as-dated and at-the-rates
+rows of WP91 and WP92 stay the central reading for 2029-2030.
+
+Checked and not folded:
+- DOE's Tennessee order of 15 December 2026 (WP65): the air permit lets one of
+  its two units run at a time, and EIA's October 2026 list already dates the
+  units' retirements to the end of 2028 and 2034, so it adds nothing to NERC's
+  table.
+- The Pennsylvania order: NERC lists it to 20 November 2026; a renewal was not
+  read, so its 0.6 GW in PJM is shown only in the held rows.
+- Feeds swept at about 23:00 UTC (PJM Inside Lines, SemiAnalysis, Tom's
+  Hardware, Utility Dive, EIA Today in Energy, Epoch AI, GE Vernova,
+  TrendForce, ERCOT): nothing new since the 19:28 UTC sweep (WP96) that bears
+  on a bottleneck.
+
+What changed:
+- `gov/doe_held_units.py` (new) reads EIA's October 2025 and 2026 workbooks
+  (operating and planned sheets), NERC's three assessments (pdftotext; each
+  quote and Table 5 value checked against its page), DOE's saved pages (each
+  quote checked) and the WP88, WP91 and WP92 outputs. It asserts the held
+  totals, the match with NERC's and DOE's figures, the held share of MISO's
+  2026 coal retirements, the same-plant units, each sentence of the reading,
+  and that no plant, owner or county name reaches the outputs.
+- `gov/inputs/doe_held_units.json` (new, hand-kept): the eight orders (state,
+  market, EIA codes, NERC Table 5 values, order dates), the 7 NERC and 10 DOE
+  quotes, the cut-off date and the check values.
+- `gov/out/doe_held_units.json` and `gov/out/doe_held_units.md` (new): the
+  held units, the cases, the reading and the signposts.
+- `catalog/registry.json`: a new asset, gov_doe_held_units. The catalog has
+  60 assets in 349 files; the ledger keeps 58 rows.
+- The doc: a new MISO and PJM bullet in "Reserve margins by region", a
+  signpost row in "Added on 2026-12-09", the 104th change log and the
+  database tab (an asset row, its limit, a dated
+  paragraph and the count). The summary report: two sentences in the PJM and
+  MISO bullet of the where-and-when section.
+
+Open: the order renewals (Michigan by 12 February 2027; Washington by 11
+March; Indiana by 18 March; Colorado by 24 March; Minnesota by 31 March), the
+Pennsylvania renewal, NERC's 2026 assessment (about January 2027; does it
+count units under orders?) and the held units' dates on each EIA-860M list
+from 23 December 2026 (WORKPLAN row 119).
+
+How to run (from `ai-power-vs-chips/`; about 15 seconds):
+```
+python3 -I gov/doe_held_units.py gov/inputs/doe_held_units.json gov/out/doe_held_units.json gov/out/nerc_margins.json gov/out/pjm_newer_lists.json gov/out/miso_spp_newer_lists.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218 data/wp101_sweep
+```
+
+Sources:
+https://www.energy.gov/articles/energy-department-keeps-minnesota-coal-plant-online-prevent-blackouts [F] ;
+https://www.energy.gov/newsroom [F] (the Indiana and Colorado orders of 19 December 2026) ;
+https://www.nerc.com/globalassets/our-work/assessments/nerc_sra_2026.pdf [F] ;
+https://www.nerc.com/globalassets/programs/rapa/ra/2026-2027_wra.pdf [F] ;
+https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf [F] ;
+https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx [F] ;
+https://www.eia.gov/electricity/data/eia860m/archive/xls/october_generator2025.xlsx [F] .
+The plain downloads are kept in `data/wp101_sweep/`, `data/nerc_ltra_20261218/`
+and `data/wp87_eia860m/` (not in git).
+
 ### Micron's memory case inside each world of the guide reading (WP100; 2026-12-19)
 
 Result [E]: in WP99, Micron moved with the January guide sum by the world
@@ -12674,6 +12814,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `gov/inputs/pjm_newer_lists.json` | PJM's four approved EIT requests (request number, status, fuel, state, zone, MW and dates; no names), PJM's queue totals of 18 November 2026, the NERC quotes, the check values for EIA's list, the arrival-rate cohorts and the summer month |
 | `gov/miso_spp_newer_lists.py` | MISO's and SPP's expedited projects and EIA's newer list (EIA-860M October 2025 and 2026 planned units new on the list, NERC's 2025 LTRA text checked against its pages) against NERC's 2029-2030 MISO and SPP shortfall on our data-center path: cases as dated, at WP87's arrival rates, firm only, with retirements a year late, and NERC's expedited figures as an upper bound; totals only, no names (WP92) |
 | `gov/inputs/miso_spp_newer_lists.json` | The 17 NERC quotes with pages, NERC's expedited figures for the upper bound, the check values for EIA's list, the arrival-rate cohorts, the summer month and the years |
+| `gov/doe_held_units.py` | Units held open by DOE's 202(c) emergency orders (EIA-860M October 2025 and 2026 operating and planned sheets, NERC's 2026 seasonal assessments and 2025 LTRA text, DOE's order pages, each checked) against NERC's 2029-2030 room on our data-center path in MISO, PJM and SPP: cases with the held units kept and with no retirements after summer 2026; totals only, no names (WP101) |
+| `gov/inputs/doe_held_units.json` | The eight orders (state, market, EIA plant and generator codes, NERC Table 5 values, order dates; no names), the 7 NERC and 10 DOE quotes with pages, the cut-off date, the same-plant rule and the check values |
 | `gov/eia_peek.py`, `gov/pjm_ll.py`, `gov/pjm_mid.py` | Helpers that print a quick look at a file |
 | `gov/inputs/manual_facts.json` | Facts read by hand from PDFs and filings, each with its source and a label (F fact, F2 secondary, E estimate) |
 | `gov/out/` | Outputs of the scripts above (data downloaded on 2026-12-09) |
@@ -12878,6 +13020,9 @@ python3 -I gov/pjm_newer_lists.py gov/inputs/pjm_newer_lists.json gov/out/pjm_ne
 # MISO's and SPP's expedited projects and EIA's newer list against NERC's 2029-2030 shortfall (WP92); run after gov/eia_pipeline.py
 # and gov/nerc_margins.py (the script checks each NERC quote against its page of the PDF; it needs pdftotext)
 python3 -I gov/miso_spp_newer_lists.py gov/inputs/miso_spp_newer_lists.json gov/out/miso_spp_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218/nerc_ltra_2025.pdf
+# Units held open by DOE's emergency orders against the 2029-2030 room (WP101); run after gov/pjm_newer_lists.py and
+# gov/miso_spp_newer_lists.py (with the NERC and DOE folders it checks each quote against its page; it needs pdftotext)
+python3 -I gov/doe_held_units.py gov/inputs/doe_held_units.json gov/out/doe_held_units.json gov/out/nerc_margins.json gov/out/pjm_newer_lists.json gov/out/miso_spp_newer_lists.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218 data/wp101_sweep
 
 # Census imports (supply chain, workstream 1)
 supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610

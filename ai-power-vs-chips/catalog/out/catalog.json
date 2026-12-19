@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 59,
- "n_files": 345,
+ "n_assets": 60,
+ "n_files": 349,
  "assets": [
   {
    "id": "sites_epoch",
@@ -964,6 +964,60 @@
     "gov/out/miso_spp_newer_lists.json::signposts": 3
    },
    "last_commit": "2026-12-19",
+   "access_check": null
+  },
+  {
+   "id": "gov_doe_held_units",
+   "ws": "gov",
+   "title": "Units held open by DOE's 202(c) emergency orders against NERC's 2029-2030 room: EIA-860M summer MW of the held units by region, their listed retirement dates a year apart, new units at the same plants, and the room on our path with the units kept and with no retirements after summer 2026 (WP101)",
+   "side": "power",
+   "link": "grid power",
+   "record": "order (state and market; EIA plant and generator codes, no names) x units x nameplate, summer and winter MW x listed retirement date on EIA's October 2025 and 2026 lists x order in force to x counted; held MW by region; MISO coal dated to retire by year and the held share; new firm units at the held plants; NERC text facts x page and Table 5 values (each checked against the PDF); DOE text facts (each checked against the saved page); NERC existing-certain change from summer 2026 by region; case (NERC as printed; newer lists as dated; at WP87's arrival rates; each with the held units kept; no retirements after summer 2026) x region (MISO, PJM, SPP) x summer 2029-2030 x our P50 and P90 path",
+   "count": [
+    "gov/inputs/doe_held_units.json::orders",
+    "gov/out/doe_held_units.json::reading",
+    "gov/out/doe_held_units.json::signposts"
+   ],
+   "paths": [
+    "gov/doe_held_units.py",
+    "gov/inputs/doe_held_units.json",
+    "gov/out/doe_held_units.json",
+    "gov/out/doe_held_units.md"
+   ],
+   "source": "DOE newsroom and the Minnesota order page (19 December 2026); NERC 2026 Summer and 2026-2027 Winter Reliability Assessments (the plants under 202(c) orders and their treatment) and 2025 Long-Term Reliability Assessment (resource categories); EIA-860M October 2025 and 2026 lists (operating and planned sheets); WP88, WP91 and WP92 room",
+   "source_type": "government (DOE orders, EIA-860M), reliability body (seasonal and annual assessments), model outputs",
+   "host": "www.energy.gov, www.nerc.com, www.eia.gov",
+   "access": "open",
+   "as_of": "2026-12-19",
+   "label": "F / E / S / I",
+   "gap": "Each order runs about 90 days; the held case assumes renewals to summer 2030, past the change of administration in January 2029 [S]. NERC says the units under orders are outside its seasonal anticipated resources; that its long-term table also leaves them out is our reading of its resource rules [I]. The Pennsylvania order's renewal after 20 November 2026 was not read. The Tennessee order is left out (one unit at a time under its air permit). New units at the held plants are netted out; the no-retirement bound adds NERC's whole fall in existing-certain capacity, which may include drops that are not retirements. DOE's figure of nearly 25 GW saved is wider than the units counted. Totals only; no plant, owner or county names.",
+   "feeds": "WS19 regional check (2029-2030 room in MISO, PJM and SPP with the units held by DOE orders); chain step 7 and the reserve-margin section of the main tab; signposts (order renewals in February and March 2027; NERC's 2026 assessment; EIA-860M monthly); reads the WP88, WP91 and WP92 outputs and feeds nothing back to the model",
+   "files": [
+    {
+     "path": "gov/doe_held_units.py",
+     "what": "Units held open by DOE's 202(c) emergency orders (EIA-860M October 2025 and 2026 operating and planned sheets, NERC's 2026 seasonal assessments and 2025 LTRA text, DOE's order pages, each checked) against NERC's 2029-2030 room on our data-center path in MISO, PJM and SPP: cases with the held units kept and with no retirements after summer 2026; totals only, no names (WP101)"
+    },
+    {
+     "path": "gov/inputs/doe_held_units.json",
+     "what": "The eight orders (state, market, EIA plant and generator codes, NERC Table 5 values, order dates; no names), the 7 NERC and 10 DOE quotes with pages, the cut-off date, the same-plant rule and the check values"
+    },
+    {
+     "path": "gov/out/doe_held_units.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/doe_held_units.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 69538,
+   "record_counts": {
+    "gov/inputs/doe_held_units.json::orders": 8,
+    "gov/out/doe_held_units.json::reading": 6,
+    "gov/out/doe_held_units.json::signposts": 4
+   },
+   "last_commit": null,
    "access_check": null
   },
   {
@@ -2508,7 +2562,7 @@
     "supply/dram/inputs/dram_inputs.json::_sources": 17,
     "supply/dram/inputs/dram_inputs.json::lta.rows": 5
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
@@ -2559,7 +2613,7 @@
     "supply/dram/out/dram_balance.json::ws25_2029_2030.sensitivity_p50": 8,
     "supply/dram/out/dram_balance.json::ws25_2029_2030.history.rows": 4
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
