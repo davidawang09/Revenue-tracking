@@ -4754,6 +4754,102 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### ERCOT's generation side for 2027-2028: reserve margins rebuilt on each resource list (WP85; 2026-12-19)
+
+Result [I]: generation does not stop our ERCOT path in 2027-2028; approvals
+do. On ERCOT's resource list of 30 November 2026, the summer net peak has room
+for 15.1 GW of new load after November 2026 in 2027 and 20.1 GW in 2028 before
+the reserve margin reaches zero, against our new ERCOT load of 2.0 GW (P90 3.1
+GW) and 6.5 GW (P90 10.3 GW) by each summer peak. To ERCOT's 13.75% reference
+margin the room is 4.3 GW in 2027 (it covers our P90) and 8.6 GW in 2028 (it
+covers our P50, not our P90). The risk is in ERCOT's own load case: at ERCOT's
+December 2025 load forecast the summer net-peak margin is 4.8% in 2027 and
+-6.7% in 2028, and SB6 lets ERCOT curtail large loads before and during grid
+emergencies. That favors on-site and standby power at Texas sites. No model
+number moves and the call is unchanged.
+
+What we read [F]:
+- ERCOT's Report on the Capacity, Demand and Reserves (CDR) of December 2025,
+  workbook and PDF: the last CDR with a load forecast and reserve margins
+  (https://www.ercot.com/files/docs/2025/12/19/CapacityDemandandReservesReport_December2025.xlsx).
+- ERCOT's generation resource reports of May 2026 (April snapshot) and
+  December 2026 (30 November snapshot), issued in place of the May and December
+  2026 CDRs, with no load forecast and no reserve margin
+  (https://www.ercot.com/files/docs/2026/05/18/Generation_Resource_Forecast_May2026.xlsx;
+  https://www.ercot.com/files/docs/2026/12/18/Generation_Resource_Forecast_December2026.xlsx;
+  both linked from https://www.ercot.com/gridinfo/resource).
+- PUCT Project No. 55999: ERCOT's requests of 18 May and 17 November 2026 to
+  skip the CDRs, and the commission's order of 17 December 2026
+  (https://interchange.puc.texas.gov/Documents/55999_240_1645523.PDF;
+  https://interchange.puc.texas.gov/Documents/55999_313_1703163.PDF;
+  https://interchange.puc.texas.gov/Documents/55999_325_1711283.PDF). ERCOT has
+  no long-term load forecast until the Batch Zero list is final ("at least
+  early 2027"); the next CDR is due in May 2027.
+- ERCOT's Monthly Operational Overviews of 2026 (the WP84 downloads): the
+  queue by fuel and the monthly peaks.
+
+How the rebuild works [E]:
+- `gov/ercot_gen_forecast.py` rebuilds ERCOT's protocol capacity for each
+  season, year and hour (summer peak HE17, net peak HE21; winter HE8 and HE19)
+  from the unit lists: thermal units (operating, unconfirmed retirements at
+  the year's value, planned), switchable units net of those not available,
+  mothballed units with return dates, RMR, hydro, private networks and DC ties
+  as in the CDR, and each wind, solar and storage class times ERCOT's capacity
+  credit (ELCC) share. On the December 2025 list the rebuild matches ERCOT's
+  own totals (largest difference 0.0 MW), so we use the same method on the 2026
+  lists with ERCOT's December 2025 load cases.
+- Load cases: ERCOT's December 2025 forecast, its SB6 curtailment case, its two
+  bookends, and our actuals-based path. The path: ERCOT's firm load less its
+  own new large-load forecast; plus the large load at the July 2026 peak
+  (ERCOT's 2026 large-load forecast, 7.6 GW, less the 3.0 GW by which the 2026
+  peak of 91.1 GW fell short of ERCOT's forecast: 4.6 GW, close to the 4.4 GW
+  drawn in July in ERCOT's own count); plus drawn growth to November 2026
+  (WP84); plus half of each year's ERCOT data-center adds by each summer peak
+  at full draw, and non-data-center large load at the 2026 pace. A 2 GW weather
+  band. Tight case: every add of the year drawing by the peak, and a peak 2 GW
+  hotter (our P90 still fits, at margins of 8.4% in 2027 and 4.1% in 2028).
+- The units planned for summer 2027 and 2028 in the December 2025 CDR are
+  matched in the December 2026 list by interconnection number, then by name
+  and name prefix (two thermal plants run under new unit names); 109 MW of
+  thermal is not found.
+
+What it shows (summer reserve margins on the December 2026 list) [E]:
+
+| Summer | ERCOT forecast | SB6 curtailment | TSP loads + SB6 | Actuals path P50 (P10-P90) |
+|---|---:|---:|---:|---:|
+| 2027 peak hour | 5.2% | 20.8% | 11.5% | 15.8% (17.0-14.4%) |
+| 2027 net-peak hour | 4.8% | 23.0% | 12.1% | 17.1% (18.5-15.5%) |
+| 2028 peak hour | -1.9% | 28.2% | 17.4% | 19.4% (23.2-14.8%) |
+| 2028 net-peak hour | -6.7% | 26.6% | 14.4% | 16.6% (21.0-11.5%) |
+
+ERCOT's published December 2025 margins at its own forecast: 2027 11.4% /
+10.5%, 2028 -1.3% / -6.2% [F].
+
+- Capability for summer 2027 fell from the December 2025 list to the December
+  2026 list: storage -4.2 GW, solar -5.2 GW, wind -1.0 GW, dispatchable -2.4
+  GW; counted ERCOT's way, -6.1 GW at the peak hour and -4.9 GW at the
+  net-peak hour. Summer 2028: -0.7 / -0.5 GW. Summer 2029: +8.1 / +5.3 GW
+  [F] / [E].
+- Of 29.4 GW of storage, solar and wind planned for summer 2027, 43% is in
+  service, 13% is still due by June 2027, 35% has a later date and 9% is not
+  on the list. Of the thermal units, 79% is in service [F].
+- Since December 2025: Sandy Creek 1 (933 MW) is out until 2028, Gregory Power
+  (365 MW) is mothballed, and switchable capacity available fell from 1,338 MW
+  to 623 MW [F].
+- Planned thermal on the December 2026 list (summer MW, cumulative): 426 by
+  2027, 3,001 by 2028 (2,472 MW of it with Texas Energy Fund loans), 5,963 by
+  2029. Gas in ERCOT's queue grew from 57.4 GW (January 2026) to 94.4 GW
+  (November), about 15 times the 6.3 GW of gas on the planned list; battery
+  fell from 178.7 to 160.1 GW and solar from 162.1 to 155.8 GW [F].
+- Winter at ERCOT's forecast on the December 2026 list: 2027/28 0.1% at the
+  morning peak and 4.4% at the net peak; 2028/29 -4.8% and -1.2% [E].
+
+Signposts: ERCOT's May 2027 CDR (the 2027 summer margin at 10% or more and the
+2028 margin above zero, against a 2027 margin below zero); the next resource
+list (how much of the 3.7 GW of storage, solar and wind still due by June 2027
+is in service); gas in the queue against gas with signed agreements. The
+downloads are in `data/wp85_ercot_cdr/` and `data/wp85_puct/` (not in git).
+
 ### ERCOT's own monthly count of approved and drawn large load (WP84; 2026-12-19)
 
 Result [I]: ERCOT's own monthly reports show less new large load in 2026 than
@@ -11291,6 +11387,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `gov/ercot_moo.py` | ERCOT Monthly Operational Overview: large load approved to energize and drawn, by month, and the queue table by start year (WP84) |
 | `gov/ercot_side_run.py` | ERCOT's 2026 count and three 2027 cases through copies of the grid build, the gap model and the reconciliation (WP84) |
 | `gov/inputs/ercot_llis_2026.json` | The links to ERCOT's eleven monthly overviews of 2026, the queue tables read from the page images (January-July 2026) and the side-run cases |
+| `gov/ercot_gen_forecast.py` | ERCOT's resource lists (December 2025 CDR; May and December 2026 reports): reserve margins rebuilt on each list, unit slips, planned thermal, the queue by fuel, and the room against our ERCOT path (WP85) |
+| `gov/inputs/ercot_gen_forecast.json` | The links to ERCOT's three resource workbooks and the commission's orders on the skipped CDRs, the 2026 peak, the load-path settings, the reference margins and the signposts |
 | `gov/eia_peek.py`, `gov/pjm_ll.py`, `gov/pjm_mid.py` | Helpers that print a quick look at a file |
 | `gov/inputs/manual_facts.json` | Facts read by hand from PDFs and filings, each with its source and a label (F fact, F2 secondary, E estimate) |
 | `gov/out/` | Outputs of the scripts above (data downloaded on 2026-12-09) |
@@ -11473,6 +11571,9 @@ python3 -I gov/pjm_b9b.py data/gov/pjm_zone/total-load-adjustments-breakdown.xls
 mkdir -p data/wp84_ercot && python3 -I -c "import json,sys; print('\n'.join(json.load(open(sys.argv[1]))['overviews'].values()))" gov/inputs/ercot_llis_2026.json | while read u; do curl -sSL -o "data/wp84_ercot/$(basename "$u")" "$u"; done
 python3 -I gov/ercot_moo.py gov/inputs/ercot_llis_2026.json gov/out/ercot_large_load_monthly.json data/wp84_ercot/*.pdf
 python3 -I gov/ercot_side_run.py
+# ERCOT's generation side for 2027-2028 (WP85); run after gov/ercot_moo.py
+mkdir -p data/wp85_ercot_cdr && for u in $(python3 -I -c "import json,sys; d=json.load(open(sys.argv[1]))['sources']; print(' '.join(d[k]['url'] for k in ('dec2025_cdr','may2026','dec2026')))" gov/inputs/ercot_gen_forecast.json); do curl -sSL -o "data/wp85_ercot_cdr/$(basename "$u")" "$u"; done
+python3 -I gov/ercot_gen_forecast.py gov/inputs/ercot_gen_forecast.json gov/out/ercot_gen_forecast.json data/wp85_ercot_cdr/CapacityDemandandReservesReport_December2025.xlsx data/wp85_ercot_cdr/Generation_Resource_Forecast_May2026.xlsx data/wp85_ercot_cdr/Generation_Resource_Forecast_December2026.xlsx data/wp84_ercot/*.pdf
 
 # Census imports (supply chain, workstream 1)
 supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610

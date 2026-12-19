@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 53,
- "n_files": 312,
+ "n_assets": 54,
+ "n_files": 316,
  "assets": [
   {
    "id": "sites_epoch",
@@ -634,6 +634,62 @@
     "gov/out/ercot_large_load_monthly.json::months": 11,
     "gov/out/ercot_large_load_monthly.json::queue_snapshots": 7,
     "gov/out/ercot_side_run.json::cases": 5
+   },
+   "last_commit": "2026-12-19",
+   "access_check": null
+  },
+  {
+   "id": "gov_ercot_gen_forecast",
+   "ws": "gov",
+   "title": "ERCOT's generation side for 2027-2028: reserve margins rebuilt on each resource list (December 2025 CDR; May and December 2026 lists), unit slips, planned gas, the queue by fuel, and the room against our ERCOT path",
+   "side": "power",
+   "link": "grid power",
+   "record": "rebuilt capacity and reserve margin x list (December 2025, May 2026, December 2026) x season, year and hour x load case (ERCOT's December 2025 forecast, SB6 curtailment, its two bookends, our actuals-based path P10-P90 with a weather band); units planned for summer 2027 and 2028 in the December 2025 CDR x class (in service, still due, now later, not found); planned thermal units in the December 2026 list; ERCOT's queue by fuel x month (January-November 2026); monthly peak demand 2026; room at the summer net peak against our new ERCOT load, with a tight case",
+   "count": [
+    "gov/out/ercot_gen_forecast.json::loads_mw",
+    "gov/out/ercot_gen_forecast.json::thermal_pipeline_dec2026.units",
+    "gov/out/ercot_gen_forecast.json::queue_by_fuel_2026.months",
+    "gov/out/ercot_gen_forecast.json::monthly_peak_mw_2026"
+   ],
+   "paths": [
+    "gov/ercot_gen_forecast.py",
+    "gov/inputs/ercot_gen_forecast.json",
+    "gov/out/ercot_gen_forecast.json",
+    "gov/out/ercot_gen_forecast.md"
+   ],
+   "source": "ERCOT Report on the Capacity, Demand and Reserves (December 2025, workbook and PDF); ERCOT Generation Resource Capacity Forecast reports of May and December 2026 (the limited reports issued in place of a CDR); ERCOT Monthly Operational Overview, January-November 2026; PUCT Project No. 55999 filings (ERCOT's requests of May and November 2026; the PUCT order of 17 December 2026)",
+   "source_type": "grid operator reports and regulator filings",
+   "host": "www.ercot.com; interchange.puc.texas.gov",
+   "access": "open",
+   "as_of": "2026-12-19",
+   "label": "F / E / I",
+   "gap": "ERCOT has published no reserve margin since December 2025: the margins on the 2026 lists are our rebuild with ERCOT's December 2025 load cases and capacity-credit (ELCC) shares; the rebuild matches ERCOT's own December 2025 totals exactly, but the 2027 shares may change. The actuals path reads the 2026 peak shortfall (3.0 GW below ERCOT's forecast) as large load that did not come; weather is not split out (a 2 GW band). Units are matched by interconnection number, then by name; 109 MW of planned thermal is not found.",
+   "feeds": "WS11 ERCOT check (the generation side: room at the summer net peak against our new ERCOT load, 2027-2028); signposts (ERCOT's May 2027 CDR and resource list; gas in the queue); reads the WP84 output and feeds nothing back to the model",
+   "files": [
+    {
+     "path": "gov/ercot_gen_forecast.py",
+     "what": null
+    },
+    {
+     "path": "gov/inputs/ercot_gen_forecast.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/ercot_gen_forecast.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/ercot_gen_forecast.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 164323,
+   "record_counts": {
+    "gov/out/ercot_gen_forecast.json::loads_mw": 20,
+    "gov/out/ercot_gen_forecast.json::thermal_pipeline_dec2026.units": 17,
+    "gov/out/ercot_gen_forecast.json::queue_by_fuel_2026.months": 11,
+    "gov/out/ercot_gen_forecast.json::monthly_peak_mw_2026": 11
    },
    "last_commit": null,
    "access_check": null

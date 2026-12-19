@@ -1,0 +1,4185 @@
+{
+ "about": "ERCOT's resource lists (December 2025 CDR; May 2026 and December 2026 generation resource reports) rebuilt on the CDR's own method, against ERCOT's load cases and an actuals-based load path with our ERCOT data-center adds (WP85).",
+ "label": "F for ERCOT's numbers and filings; E for the rebuild with carried ELCC shares, the actuals-based load path and the room; I for the reading",
+ "sources": {
+  "resource_page": "https://www.ercot.com/gridinfo/resource",
+  "dec2025_cdr": {
+   "file": "CapacityDemandandReservesReport_December2025.xlsx",
+   "url": "https://www.ercot.com/files/docs/2025/12/19/CapacityDemandandReservesReport_December2025.xlsx",
+   "pdf": "https://www.ercot.com/files/docs/2025/12/19/CapacityDemandandReservesReport_December2025.pdf",
+   "posted": "2025-12-19",
+   "what": "ERCOT's last full Capacity, Demand and Reserves report (CDR): load forecast, resource list and planning reserve margins, 2026-2030",
+   "label": "F"
+  },
+  "may2026": {
+   "file": "Generation_Resource_Forecast_May2026.xlsx",
+   "url": "https://www.ercot.com/files/docs/2026/05/18/Generation_Resource_Forecast_May2026.xlsx",
+   "posted": "2026-05-18",
+   "what": "ERCOT's May 2026 Generation Resource report, released in place of the May 2026 CDR (April 2026 snapshot; no load forecast and no reserve margin)",
+   "label": "F"
+  },
+  "dec2026": {
+   "file": "Generation_Resource_Forecast_December2026.xlsx",
+   "url": "https://www.ercot.com/files/docs/2026/12/18/Generation_Resource_Forecast_December2026.xlsx",
+   "posted": "2026-12-18",
+   "what": "ERCOT's December 2026 Generation Resource Capacity Forecast, released in place of the December 2026 CDR (snapshot of 30 November 2026; no load forecast and no reserve margin)",
+   "label": "F"
+  },
+  "puct_motion_2026_11_17": {
+   "url": "https://interchange.puc.texas.gov/Documents/55999_313_1703163.PDF",
+   "what": "ERCOT's motion for good cause exceptions for the December 2026 CDR (PUCT Project No. 55999, item 313, filed 17 November 2026)",
+   "label": "F"
+  },
+  "puct_order_2026_12_17": {
+   "url": "https://interchange.puc.texas.gov/Documents/55999_325_1711283.PDF",
+   "what": "PUCT order granting the good cause exceptions (Project No. 55999, item 325, filed 17 December 2026)",
+   "label": "F"
+  },
+  "puct_request_2026_05_18": {
+   "url": "https://interchange.puc.texas.gov/Documents/55999_240_1645523.PDF",
+   "what": "ERCOT's request for good cause exceptions for the May 2026 CDR and the 2026 Regional Transmission Plan (Project No. 55999, item 240, filed 18 May 2026)",
+   "label": "F"
+  }
+ },
+ "filings": {
+  "no_cdr_since": "2025-12-19",
+  "skipped": [
+   "May 2026 CDR (PUCT order of 18 June 2026)",
+   "December 2026 CDR (PUCT order of 17 December 2026)"
+  ],
+  "reason": "ERCOT has no long-term load forecast (LTLF): the forecast waits for the Batch Zero list of large loads. In May 2026 ERCOT expected the Batch Zero load forecast in mid-August 2026; in November 2026 it said the LTLF will not be final until at least early 2027.",
+  "next_cdr": "May 2027 (the PUCT order: the LTLF will be final close to the time the May 2027 CDR is prepared)",
+  "label": "F"
+ },
+ "descriptions": {
+  "may2026": "This report provides an April 2026 data snapshot of installed generation resource capacity typically prepared for the Report on the Capacity, Demand and Reserves in the ERCOT Region (CDR). This limited report—containing no load forecast or planning reserve margin data—is being released in lieu of a May CDR due to ERCOT's request to the Public Utility Commission of Texas (PUCT) to adjust the Preliminary Long-Term Load Forecast (LTLF). Because of the time involved in developing the adjusted LTLF and receiving the PUCT's formal forecast approval, ERCOT also filed a good cause exception with the PUCT to request not releasing a May 2026 CDR.",
+  "dec2026": "This report provides a data snapshot, as of November 30, 2026, of installed Generation Resource capacity typically prepared for the Report on the Capacity, Demand and Reserves in the ERCOT Region (CDR). This limited report—containing no load forecast or planning reserve margin data—is being released in lieu of a December 2026 CDR in accordance with the Public Utility Commission of Texas' (PUCT) approval on December 17, 2026 in PUCT Project No. 55999 of a good cause exception to not release that CDR."
+ },
+ "dec2025_cdr": {
+  "published": {
+   "summer 2026 net": {
+    "firm_load_mw": 75971.5,
+    "capacity_mw": 91874.6,
+    "margin_protocol": 0.20933,
+    "margin_sb6_curtailment": 0.20933,
+    "margin_high_bookend": 0.20933,
+    "margin_low_bookend": 0.198326,
+    "capacity_all_tef_mw": 91874.6,
+    "capacity_tef_delayed_mw": 91038.6
+   },
+   "summer 2026 peak": {
+    "firm_load_mw": 88639.1,
+    "capacity_mw": 104850.0,
+    "margin_protocol": 0.182887,
+    "margin_sb6_curtailment": 0.182887,
+    "margin_high_bookend": 0.182887,
+    "margin_low_bookend": 0.173455,
+    "capacity_all_tef_mw": 104850.0,
+    "capacity_tef_delayed_mw": 104014.0
+   },
+   "summer 2027 net": {
+    "firm_load_mw": 85583.2,
+    "capacity_mw": 94582.1,
+    "margin_protocol": 0.105148,
+    "margin_sb6_curtailment": 0.297546,
+    "margin_high_bookend": 0.331221,
+    "margin_low_bookend": 0.175047,
+    "capacity_all_tef_mw": 95910.6,
+    "capacity_tef_delayed_mw": 94038.3
+   },
+   "summer 2027 peak": {
+    "firm_load_mw": 98134.6,
+    "capacity_mw": 109349.8,
+    "margin_protocol": 0.114284,
+    "margin_sb6_curtailment": 0.279777,
+    "margin_high_bookend": 0.308278,
+    "margin_low_bookend": 0.175255,
+    "capacity_all_tef_mw": 110678.3,
+    "capacity_tef_delayed_mw": 108806.0
+   },
+   "summer 2028 net": {
+    "firm_load_mw": 102744.4,
+    "capacity_mw": 96348.0,
+    "margin_protocol": -0.062256,
+    "margin_sb6_curtailment": 0.273278,
+    "margin_high_bookend": 0.343344,
+    "margin_low_bookend": 0.136679,
+    "capacity_all_tef_mw": 99952.9,
+    "capacity_tef_delayed_mw": 95252.0
+   },
+   "summer 2028 peak": {
+    "firm_load_mw": 115225.1,
+    "capacity_mw": 113693.2,
+    "margin_protocol": -0.013295,
+    "margin_sb6_curtailment": 0.28977,
+    "margin_high_bookend": 0.350011,
+    "margin_low_bookend": 0.169486,
+    "capacity_all_tef_mw": 117298.1,
+    "capacity_tef_delayed_mw": 112597.2
+   },
+   "summer 2029 net": {
+    "firm_load_mw": 109892.4,
+    "capacity_mw": 97029.4,
+    "margin_protocol": -0.11705,
+    "margin_sb6_curtailment": 0.260202,
+    "margin_high_bookend": 0.336452,
+    "margin_low_bookend": 0.092034,
+    "capacity_all_tef_mw": 101074.3,
+    "capacity_tef_delayed_mw": 94633.4
+   },
+   "summer 2029 peak": {
+    "firm_load_mw": 122195.3,
+    "capacity_mw": 115079.6,
+    "margin_protocol": -0.058232,
+    "margin_sb6_curtailment": 0.288713,
+    "margin_high_bookend": 0.354737,
+    "margin_low_bookend": 0.138668,
+    "capacity_all_tef_mw": 119124.5,
+    "capacity_tef_delayed_mw": 112683.6
+   },
+   "summer 2030 net": {
+    "firm_load_mw": 120483.0,
+    "capacity_mw": 97408.4,
+    "margin_protocol": -0.191517,
+    "margin_sb6_curtailment": 0.229936,
+    "margin_high_bookend": 0.321708,
+    "margin_low_bookend": 0.087167,
+    "capacity_all_tef_mw": 102529.6,
+    "capacity_tef_delayed_mw": 96312.4
+   },
+   "summer 2030 peak": {
+    "firm_load_mw": 132240.5,
+    "capacity_mw": 115501.3,
+    "margin_protocol": -0.126581,
+    "margin_sb6_curtailment": 0.269868,
+    "margin_high_bookend": 0.350287,
+    "margin_low_bookend": 0.140089,
+    "capacity_all_tef_mw": 120622.5,
+    "capacity_tef_delayed_mw": 114405.3
+   },
+   "winter 2026/2027 net": {
+    "firm_load_mw": 73550.7,
+    "capacity_mw": 94656.7,
+    "margin_protocol": 0.286958,
+    "margin_sb6_curtailment": 0.286958,
+    "margin_high_bookend": 0.286958,
+    "margin_low_bookend": 0.274803,
+    "capacity_all_tef_mw": 94656.7,
+    "capacity_tef_delayed_mw": 93762.7
+   },
+   "winter 2026/2027 peak": {
+    "firm_load_mw": 78123.6,
+    "capacity_mw": 95388.4,
+    "margin_protocol": 0.220994,
+    "margin_sb6_curtailment": 0.220994,
+    "margin_high_bookend": 0.220994,
+    "margin_low_bookend": 0.209551,
+    "capacity_all_tef_mw": 95388.4,
+    "capacity_tef_delayed_mw": 94494.4
+   },
+   "winter 2027/2028 net": {
+    "firm_load_mw": 89065.4,
+    "capacity_mw": 96825.5,
+    "margin_protocol": 0.087128,
+    "margin_sb6_curtailment": 0.422275,
+    "margin_high_bookend": 0.474273,
+    "margin_low_bookend": 0.273747,
+    "capacity_all_tef_mw": 98677.4,
+    "capacity_tef_delayed_mw": 96247.7
+   },
+   "winter 2027/2028 peak": {
+    "firm_load_mw": 93575.2,
+    "capacity_mw": 97611.5,
+    "margin_protocol": 0.043134,
+    "margin_sb6_curtailment": 0.34474,
+    "margin_high_bookend": 0.392213,
+    "margin_low_bookend": 0.211825,
+    "capacity_all_tef_mw": 99463.4,
+    "capacity_tef_delayed_mw": 97033.7
+   },
+   "winter 2028/2029 net": {
+    "firm_load_mw": 103662.7,
+    "capacity_mw": 98648.9,
+    "margin_protocol": -0.048366,
+    "margin_sb6_curtailment": 0.394026,
+    "margin_high_bookend": 0.479943,
+    "margin_low_bookend": 0.244755,
+    "capacity_all_tef_mw": 102706.8,
+    "capacity_tef_delayed_mw": 96145.9
+   },
+   "winter 2028/2029 peak": {
+    "firm_load_mw": 108443.3,
+    "capacity_mw": 99491.5,
+    "margin_protocol": -0.082548,
+    "margin_sb6_curtailment": 0.316965,
+    "margin_high_bookend": 0.395925,
+    "margin_low_bookend": 0.182477,
+    "capacity_all_tef_mw": 103549.4,
+    "capacity_tef_delayed_mw": 96988.5
+   },
+   "winter 2029/2030 net": {
+    "firm_load_mw": 114986.3,
+    "capacity_mw": 98473.0,
+    "margin_protocol": -0.143611,
+    "margin_sb6_curtailment": 0.336111,
+    "margin_high_bookend": 0.422523,
+    "margin_low_bookend": 0.192011,
+    "capacity_all_tef_mw": 102530.9,
+    "capacity_tef_delayed_mw": 97320.0
+   },
+   "winter 2029/2030 peak": {
+    "firm_load_mw": 120024.7,
+    "capacity_mw": 99292.4,
+    "margin_protocol": -0.172734,
+    "margin_sb6_curtailment": 0.261021,
+    "margin_high_bookend": 0.340206,
+    "margin_low_bookend": 0.132177,
+    "capacity_all_tef_mw": 103350.3,
+    "capacity_tef_delayed_mw": 98139.4
+   },
+   "winter 2030/2031 net": {
+    "firm_load_mw": 121531.6,
+    "capacity_mw": 98888.0,
+    "margin_protocol": -0.186318,
+    "margin_sb6_curtailment": 0.299239,
+    "margin_high_bookend": 0.405721,
+    "margin_low_bookend": 0.155144,
+    "capacity_all_tef_mw": 104573.2,
+    "capacity_tef_delayed_mw": 97735.0
+   },
+   "winter 2030/2031 peak": {
+    "firm_load_mw": 126839.0,
+    "capacity_mw": 99707.4,
+    "margin_protocol": -0.213905,
+    "margin_sb6_curtailment": 0.224612,
+    "margin_high_bookend": 0.322392,
+    "margin_low_bookend": 0.096074,
+    "capacity_all_tef_mw": 105392.6,
+    "capacity_tef_delayed_mw": 98554.4
+   }
+  },
+  "new_large_load_forecast_mw": {
+   "contracted": {
+    "2026": 4893.9254,
+    "2027": 8653.7616,
+    "2028": 15335.7588,
+    "2029": 17129.7096,
+    "2030": 19559.6158
+   },
+   "officer_letter": {
+    "2026": 2733.468611764,
+    "2027": 7420.348333564,
+    "2028": 16792.363794028,
+    "2029": 21232.665065204,
+    "2030": 28223.04190938
+   },
+   "total": {
+    "2026": 7627.3940117639995,
+    "2027": 16074.109933564,
+    "2028": 32128.122594028,
+    "2029": 38362.374665204,
+    "2030": 47782.65770938
+   }
+  },
+  "base_summer_forecast_mw": {
+   "2026": {
+    "peak_load": 94159.05715657717,
+    "peak_net_load": 81411.46955108315
+   },
+   "2027": {
+    "peak_load": 103724.644984216,
+    "peak_net_load": 91088.19875630898
+   },
+   "2028": {
+    "peak_load": 120875.1452527718,
+    "peak_net_load": 108314.4289099863
+   },
+   "2029": {
+    "peak_load": 127905.3032797216,
+    "peak_net_load": 115532.3506053764
+   },
+   "2030": {
+    "peak_load": 138010.4599315101,
+    "peak_net_load": 126198.0097011562
+   }
+  },
+  "scenario_labels": {
+   "summer": {
+    "load_ercot_adjusted": "Firm Peak Load -- ERCOT Adjusted, MW",
+    "load_s1": "Scenario 1: Base Case with Senate Bill 6 Large Load curtailment impact",
+    "load_s2": "Scenario 2: Base Case with 25% decrease in Large Load + Senate Bill 6 Large Load curtailment impact",
+    "load_s3": "Scenario 3: Base Case with TSP Provided Large Loads replacing ERCOT Adjusted Large Loads + Senate Bill 6 Large Load curtailment impact",
+    "capacity_protocol": "Total Capacity -- Protocol Prescribed, MW",
+    "capacity_s2": "Scenario 2: Includes all Texas Energy Fund projects (regardless of Planning Guide Sec. 6.9(1) milestone conditions)",
+    "capacity_s3": "Scenario 3: One-year TEF project delays for those meeting Planning Guide Sec. 6.9(1) conditions (excluding \"brownfield\" sites)",
+    "margin_protocol": "Protocol-prescribed",
+    "margin_s1": "Scenario 1: Base Case with SB6 Large Load curtailment impact",
+    "margin_s2": "Scenario 2: High Reserve Margin Bookend with SB6 Large Load curtailment impact, lower Large Load growth, maximum TEF capacity",
+    "margin_s3": "Scenario 3: Low Reserve Margin Bookend with SB6 Large Load curtailment impact, higher Large Load growth, TEF capacity delays"
+   },
+   "winter": {
+    "load_ercot_adjusted": "Firm Peak Load -- ERCOT Adjusted, MW",
+    "load_s1": "Scenario 1: Base Case with Senate Bill 6 Large Load curtailment impact",
+    "load_s2": "Scenario 2: Base Case with 25% decrease in Large Load + Senate Bill 6 Large Load curtailment impact",
+    "load_s3": "Scenario 3: Base Case with TSP Provided Large Loads replacing ERCOT Adjusted Large Loads + Senate Bill 6 Large Load curtailment impact",
+    "capacity_protocol": "Total Capacity -- Protocol Prescribed, MW",
+    "capacity_s2": "Scenario 2: Includes all Texas Energy Fund projects (regardless of Planning Guide Sec. 6.9(1) milestone conditions)",
+    "capacity_s3": "Scenario 3: One-year TEF project delays for those meeting Planning Guide Sec. 6.9(1) conditions (excluding \"brownfield\" sites)",
+    "margin_protocol": "Protocol-prescribed",
+    "margin_s1": "Scenario 1: Base Case with Senate Bill 6 Large Load curtailment impact",
+    "margin_s2": "Scenario 2: High Reserve Margin Bookend with SB6 Large Load curtailment impact, lower Large Load growth, maximum TEF capacity",
+    "margin_s3": "Scenario 3: Low Reserve Margin Bookend with SB6 Large Load curtailment impact, higher Large Load growth, TEF capacity delays"
+   }
+  }
+ },
+ "rebuild_check": {
+  "worst_abs_diff_mw": 0.0,
+  "by_column": {
+   "summer 2026 net": {
+    "rebuilt_mw": 91874.6,
+    "published_mw": 91874.6,
+    "diff_mw": -0.0
+   },
+   "summer 2026 peak": {
+    "rebuilt_mw": 104850.0,
+    "published_mw": 104850.0,
+    "diff_mw": -0.0
+   },
+   "summer 2027 net": {
+    "rebuilt_mw": 94582.1,
+    "published_mw": 94582.1,
+    "diff_mw": -0.0
+   },
+   "summer 2027 peak": {
+    "rebuilt_mw": 109349.8,
+    "published_mw": 109349.8,
+    "diff_mw": -0.0
+   },
+   "summer 2028 net": {
+    "rebuilt_mw": 96348.0,
+    "published_mw": 96348.0,
+    "diff_mw": -0.0
+   },
+   "summer 2028 peak": {
+    "rebuilt_mw": 113693.2,
+    "published_mw": 113693.2,
+    "diff_mw": -0.0
+   },
+   "summer 2029 net": {
+    "rebuilt_mw": 97029.4,
+    "published_mw": 97029.4,
+    "diff_mw": -0.0
+   },
+   "summer 2029 peak": {
+    "rebuilt_mw": 115079.6,
+    "published_mw": 115079.6,
+    "diff_mw": -0.0
+   },
+   "summer 2030 net": {
+    "rebuilt_mw": 97408.4,
+    "published_mw": 97408.4,
+    "diff_mw": -0.0
+   },
+   "summer 2030 peak": {
+    "rebuilt_mw": 115501.3,
+    "published_mw": 115501.3,
+    "diff_mw": -0.0
+   },
+   "winter 2026/2027 net": {
+    "rebuilt_mw": 94656.7,
+    "published_mw": 94656.7,
+    "diff_mw": -0.0
+   },
+   "winter 2026/2027 peak": {
+    "rebuilt_mw": 95388.4,
+    "published_mw": 95388.4,
+    "diff_mw": -0.0
+   },
+   "winter 2027/2028 net": {
+    "rebuilt_mw": 96825.5,
+    "published_mw": 96825.5,
+    "diff_mw": -0.0
+   },
+   "winter 2027/2028 peak": {
+    "rebuilt_mw": 97611.5,
+    "published_mw": 97611.5,
+    "diff_mw": -0.0
+   },
+   "winter 2028/2029 net": {
+    "rebuilt_mw": 98648.9,
+    "published_mw": 98648.9,
+    "diff_mw": -0.0
+   },
+   "winter 2028/2029 peak": {
+    "rebuilt_mw": 99491.5,
+    "published_mw": 99491.5,
+    "diff_mw": -0.0
+   },
+   "winter 2029/2030 net": {
+    "rebuilt_mw": 98473.0,
+    "published_mw": 98473.0,
+    "diff_mw": -0.0
+   },
+   "winter 2029/2030 peak": {
+    "rebuilt_mw": 99292.4,
+    "published_mw": 99292.4,
+    "diff_mw": -0.0
+   },
+   "winter 2030/2031 net": {
+    "rebuilt_mw": 98888.0,
+    "published_mw": 98888.0,
+    "diff_mw": -0.0
+   },
+   "winter 2030/2031 peak": {
+    "rebuilt_mw": 99707.4,
+    "published_mw": 99707.4,
+    "diff_mw": -0.0
+   }
+  }
+ },
+ "elcc_shares_dec2025": {
+  "summer 2026 net": {
+   "wind_c": 0.168506,
+   "wind_p": 0.1835,
+   "wind_o": 0.085681,
+   "solar_fw": 0.0543,
+   "solar_w": 0.0543,
+   "solar_o": 0.040882,
+   "storage": 0.600178
+  },
+  "summer 2026 peak": {
+   "wind_c": 0.311948,
+   "wind_p": 0.339706,
+   "wind_o": 0.158618,
+   "solar_fw": 0.336441,
+   "solar_w": 0.336441,
+   "solar_o": 0.253305,
+   "storage": 0.600178
+  },
+  "summer 2027 net": {
+   "wind_c": 0.171812,
+   "wind_p": 0.1871,
+   "wind_o": 0.087362,
+   "solar_fw": 0.0231,
+   "solar_w": 0.0231,
+   "solar_o": 0.017392,
+   "storage": 0.538621
+  },
+  "summer 2027 peak": {
+   "wind_c": 0.31661,
+   "wind_p": 0.344783,
+   "wind_o": 0.160988,
+   "solar_fw": 0.283623,
+   "solar_w": 0.283623,
+   "solar_o": 0.213538,
+   "storage": 0.538621
+  },
+  "summer 2028 net": {
+   "wind_c": 0.160609,
+   "wind_p": 0.1749,
+   "wind_o": 0.081665,
+   "solar_fw": 0.0,
+   "solar_w": 0.0,
+   "solar_o": 0.0,
+   "storage": 0.491806
+  },
+  "summer 2028 peak": {
+   "wind_c": 0.322984,
+   "wind_p": 0.351724,
+   "wind_o": 0.164229,
+   "solar_fw": 0.252358,
+   "solar_w": 0.252358,
+   "solar_o": 0.19,
+   "storage": 0.491806
+  },
+  "summer 2029 net": {
+   "wind_c": 0.156568,
+   "wind_p": 0.1705,
+   "wind_o": 0.079611,
+   "solar_fw": 0.0,
+   "solar_w": 0.0,
+   "solar_o": 0.0,
+   "storage": 0.458531
+  },
+  "summer 2029 peak": {
+   "wind_c": 0.324758,
+   "wind_p": 0.353656,
+   "wind_o": 0.165131,
+   "solar_fw": 0.245225,
+   "solar_w": 0.245225,
+   "solar_o": 0.184629,
+   "storage": 0.458531
+  },
+  "summer 2030 net": {
+   "wind_c": 0.156568,
+   "wind_p": 0.1705,
+   "wind_o": 0.079611,
+   "solar_fw": 0.0,
+   "solar_w": 0.0,
+   "solar_o": 0.0,
+   "storage": 0.458531
+  },
+  "summer 2030 peak": {
+   "wind_c": 0.324758,
+   "wind_p": 0.353656,
+   "wind_o": 0.165131,
+   "solar_fw": 0.244274,
+   "solar_w": 0.244274,
+   "solar_o": 0.183913,
+   "storage": 0.458531
+  },
+  "winter 2026/2027 net": {
+   "wind_c": 0.292982,
+   "wind_p": 0.319052,
+   "wind_o": 0.148974,
+   "solar_fw": 0.021693,
+   "solar_w": 0.021693,
+   "solar_o": 0.016332,
+   "storage": 0.318949
+  },
+  "winter 2026/2027 peak": {
+   "wind_c": 0.292982,
+   "wind_p": 0.319052,
+   "wind_o": 0.148974,
+   "solar_fw": 0.021693,
+   "solar_w": 0.021693,
+   "solar_o": 0.016332,
+   "storage": 0.343639
+  },
+  "winter 2027/2028 net": {
+   "wind_c": 0.292795,
+   "wind_p": 0.318849,
+   "wind_o": 0.148879,
+   "solar_fw": 0.017818,
+   "solar_w": 0.017818,
+   "solar_o": 0.013415,
+   "storage": 0.28548
+  },
+  "winter 2027/2028 peak": {
+   "wind_c": 0.292795,
+   "wind_p": 0.318849,
+   "wind_o": 0.148879,
+   "solar_fw": 0.017818,
+   "solar_w": 0.017818,
+   "solar_o": 0.013415,
+   "storage": 0.305396
+  },
+  "winter 2028/2029 net": {
+   "wind_c": 0.294084,
+   "wind_p": 0.320253,
+   "wind_o": 0.149534,
+   "solar_fw": 0.016573,
+   "solar_w": 0.016573,
+   "solar_o": 0.012477,
+   "storage": 0.262674
+  },
+  "winter 2028/2029 peak": {
+   "wind_c": 0.294084,
+   "wind_p": 0.320253,
+   "wind_o": 0.149534,
+   "solar_fw": 0.016573,
+   "solar_w": 0.016573,
+   "solar_o": 0.012477,
+   "storage": 0.281715
+  },
+  "winter 2029/2030 net": {
+   "wind_c": 0.294084,
+   "wind_p": 0.320253,
+   "wind_o": 0.149534,
+   "solar_fw": 0.016221,
+   "solar_w": 0.016221,
+   "solar_o": 0.012213,
+   "storage": 0.25558
+  },
+  "winter 2029/2030 peak": {
+   "wind_c": 0.294084,
+   "wind_p": 0.320253,
+   "wind_o": 0.149534,
+   "solar_fw": 0.016221,
+   "solar_w": 0.016221,
+   "solar_o": 0.012213,
+   "storage": 0.273438
+  },
+  "winter 2030/2031 net": {
+   "wind_c": 0.294084,
+   "wind_p": 0.320253,
+   "wind_o": 0.149534,
+   "solar_fw": 0.016221,
+   "solar_w": 0.016221,
+   "solar_o": 0.012213,
+   "storage": 0.25558
+  },
+  "winter 2030/2031 peak": {
+   "wind_c": 0.294084,
+   "wind_p": 0.320253,
+   "wind_o": 0.149534,
+   "solar_fw": 0.016221,
+   "solar_w": 0.016221,
+   "solar_o": 0.012213,
+   "storage": 0.273438
+  }
+ },
+ "capability_summer": {
+  "dec2025": {
+   "2027": {
+    "thermal_operational_mw": 65943.1,
+    "thermal_planned_mw": 1334.8,
+    "switchable_net_mw": 1338.0,
+    "storage_operational_mw": 15432.9,
+    "storage_planned_mw": 13236.5,
+    "solar_operational_mw": 35492.1,
+    "solar_planned_mw": 14857.4,
+    "wind_operational_mw": 40420.0,
+    "wind_planned_mw": 1340.4,
+    "dispatchable_mw": 68615.9,
+    "storage_total_mw": 28669.4,
+    "solar_total_mw": 50349.5,
+    "wind_total_mw": 41760.4
+   },
+   "2028": {
+    "thermal_operational_mw": 65943.1,
+    "thermal_planned_mw": 2008.8,
+    "switchable_net_mw": 1489.0,
+    "storage_operational_mw": 15432.9,
+    "storage_planned_mw": 19913.5,
+    "solar_operational_mw": 35492.1,
+    "solar_planned_mw": 24869.4,
+    "wind_operational_mw": 40420.0,
+    "wind_planned_mw": 4553.0,
+    "dispatchable_mw": 69440.9,
+    "storage_total_mw": 35346.4,
+    "solar_total_mw": 60361.5,
+    "wind_total_mw": 44973.0
+   },
+   "2029": {
+    "thermal_operational_mw": 64973.1,
+    "thermal_planned_mw": 3308.8,
+    "switchable_net_mw": 1489.0,
+    "storage_operational_mw": 15432.9,
+    "storage_planned_mw": 22912.5,
+    "solar_operational_mw": 35492.1,
+    "solar_planned_mw": 28928.9,
+    "wind_operational_mw": 40420.0,
+    "wind_planned_mw": 4793.0,
+    "dispatchable_mw": 69770.9,
+    "storage_total_mw": 38345.4,
+    "solar_total_mw": 64421.0,
+    "wind_total_mw": 45213.0
+   },
+   "2030": {
+    "thermal_operational_mw": 65043.1,
+    "thermal_planned_mw": 3308.8,
+    "switchable_net_mw": 1798.0,
+    "storage_operational_mw": 15432.9,
+    "storage_planned_mw": 22912.5,
+    "solar_operational_mw": 35492.1,
+    "solar_planned_mw": 29441.4,
+    "wind_operational_mw": 40420.0,
+    "wind_planned_mw": 4793.0,
+    "dispatchable_mw": 70149.9,
+    "storage_total_mw": 38345.4,
+    "solar_total_mw": 64933.5,
+    "wind_total_mw": 45213.0
+   }
+  },
+  "may2026": {
+   "2027": {
+    "thermal_operational_mw": 66263.6,
+    "thermal_planned_mw": 847.9,
+    "switchable_net_mw": 1338.0,
+    "storage_operational_mw": 19626.3,
+    "storage_planned_mw": 6667.8,
+    "solar_operational_mw": 37962.4,
+    "solar_planned_mw": 9660.1,
+    "wind_operational_mw": 40566.5,
+    "wind_planned_mw": 932.8,
+    "dispatchable_mw": 68449.5,
+    "storage_total_mw": 26294.1,
+    "solar_total_mw": 47622.5,
+    "wind_total_mw": 41499.3
+   },
+   "2028": {
+    "thermal_operational_mw": 66115.6,
+    "thermal_planned_mw": 1521.9,
+    "switchable_net_mw": 1338.0,
+    "storage_operational_mw": 19626.3,
+    "storage_planned_mw": 14952.2,
+    "solar_operational_mw": 37962.4,
+    "solar_planned_mw": 23533.7,
+    "wind_operational_mw": 40566.5,
+    "wind_planned_mw": 4988.1,
+    "dispatchable_mw": 68975.5,
+    "storage_total_mw": 34578.5,
+    "solar_total_mw": 61496.1,
+    "wind_total_mw": 45554.6
+   },
+   "2029": {
+    "thermal_operational_mw": 65145.6,
+    "thermal_planned_mw": 3026.6,
+    "switchable_net_mw": 1338.0,
+    "storage_operational_mw": 19626.3,
+    "storage_planned_mw": 19847.2,
+    "solar_operational_mw": 37962.4,
+    "solar_planned_mw": 31739.3,
+    "wind_operational_mw": 40566.5,
+    "wind_planned_mw": 8950.2,
+    "dispatchable_mw": 69510.2,
+    "storage_total_mw": 39473.5,
+    "solar_total_mw": 69701.7,
+    "wind_total_mw": 49516.7
+   },
+   "2030": {
+    "thermal_operational_mw": 65145.6,
+    "thermal_planned_mw": 3026.6,
+    "switchable_net_mw": 1647.0,
+    "storage_operational_mw": 19626.3,
+    "storage_planned_mw": 19847.2,
+    "solar_operational_mw": 37962.4,
+    "solar_planned_mw": 32658.3,
+    "wind_operational_mw": 40566.5,
+    "wind_planned_mw": 9302.1,
+    "dispatchable_mw": 69819.2,
+    "storage_total_mw": 39473.5,
+    "solar_total_mw": 70620.7,
+    "wind_total_mw": 49868.6
+   }
+  },
+  "dec2026": {
+   "2027": {
+    "thermal_operational_mw": 65178.2,
+    "thermal_planned_mw": 425.9,
+    "switchable_net_mw": 623.0,
+    "storage_operational_mw": 22176.3,
+    "storage_planned_mw": 2265.3,
+    "solar_operational_mw": 42284.5,
+    "solar_planned_mw": 2877.3,
+    "wind_operational_mw": 40756.0,
+    "wind_planned_mw": 0.0,
+    "dispatchable_mw": 66227.1,
+    "storage_total_mw": 24441.6,
+    "solar_total_mw": 45161.8,
+    "wind_total_mw": 40756.0
+   },
+   "2028": {
+    "thermal_operational_mw": 66720.0,
+    "thermal_planned_mw": 3000.9,
+    "switchable_net_mw": 471.0,
+    "storage_operational_mw": 22176.3,
+    "storage_planned_mw": 10771.6,
+    "solar_operational_mw": 42284.5,
+    "solar_planned_mw": 17693.8,
+    "wind_operational_mw": 40756.0,
+    "wind_planned_mw": 3272.5,
+    "dispatchable_mw": 70191.9,
+    "storage_total_mw": 32947.9,
+    "solar_total_mw": 59978.3,
+    "wind_total_mw": 44028.5
+   },
+   "2029": {
+    "thermal_operational_mw": 66720.0,
+    "thermal_planned_mw": 5962.6,
+    "switchable_net_mw": 471.0,
+    "storage_operational_mw": 22176.3,
+    "storage_planned_mw": 19502.4,
+    "solar_operational_mw": 42284.5,
+    "solar_planned_mw": 33220.5,
+    "wind_operational_mw": 40756.0,
+    "wind_planned_mw": 8313.7,
+    "dispatchable_mw": 73153.6,
+    "storage_total_mw": 41678.7,
+    "solar_total_mw": 75505.0,
+    "wind_total_mw": 49069.7
+   },
+   "2030": {
+    "thermal_operational_mw": 65890.0,
+    "thermal_planned_mw": 5962.6,
+    "switchable_net_mw": 780.0,
+    "storage_operational_mw": 22176.3,
+    "storage_planned_mw": 20901.4,
+    "solar_operational_mw": 42284.5,
+    "solar_planned_mw": 36045.8,
+    "wind_operational_mw": 40756.0,
+    "wind_planned_mw": 9265.6,
+    "dispatchable_mw": 72632.6,
+    "storage_total_mw": 43077.7,
+    "solar_total_mw": 78330.3,
+    "wind_total_mw": 50021.6
+   }
+  }
+ },
+ "change_dec2025_to_dec2026": {
+  "2027": {
+   "dispatchable_mw": -2388.8,
+   "storage_total_mw": -4227.8,
+   "solar_total_mw": -5187.7,
+   "wind_total_mw": -1004.4,
+   "protocol_capacity_peak_mw": -6107.1,
+   "protocol_capacity_net_peak_mw": -4901.0
+  },
+  "2028": {
+   "dispatchable_mw": 751.0,
+   "storage_total_mw": -2398.5,
+   "solar_total_mw": -383.2,
+   "wind_total_mw": -944.5,
+   "protocol_capacity_peak_mw": -688.3,
+   "protocol_capacity_net_peak_mw": -524.1
+  },
+  "2029": {
+   "dispatchable_mw": 3382.7,
+   "storage_total_mw": 3333.3,
+   "solar_total_mw": 11084.0,
+   "wind_total_mw": 3856.7,
+   "protocol_capacity_peak_mw": 8123.4,
+   "protocol_capacity_net_peak_mw": 5275.5
+  },
+  "2030": {
+   "dispatchable_mw": 2482.7,
+   "storage_total_mw": 4732.3,
+   "solar_total_mw": 13396.8,
+   "wind_total_mw": 4808.6,
+   "protocol_capacity_peak_mw": 8598.4,
+   "protocol_capacity_net_peak_mw": 5147.3
+  }
+ },
+ "rebuilt": {
+  "dec2025": {
+   "summer 2027 net": {
+    "capacity_mw": {
+     "thermal": 67277.9,
+     "thermal_planned": 1334.8,
+     "switchable_net": 1338.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3539.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 1041.368,
+     "wind_c_capability": 6061.1,
+     "wind_p_elcc": 952.04,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 2674.225,
+     "wind_o_capability": 30610.9,
+     "solar_fw_elcc": 146.812,
+     "solar_fw_capability": 6355.5,
+     "solar_w_elcc": 234.514,
+     "solar_w_capability": 10152.1,
+     "solar_o_elcc": 588.575,
+     "solar_o_capability": 33841.9,
+     "storage_elcc": 15441.948,
+     "storage_capability": 28669.39,
+     "wind_elcc": 4667.633,
+     "solar_elcc": 969.9,
+     "dispatchable": 68615.9,
+     "total": 94582.065
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.105148,
+     "sb6_curtailment": 0.297546,
+     "large_load_minus_25pct_sb6": 0.312782,
+     "tsp_large_loads_sb6": 0.181842,
+     "actuals_path_p10": 0.249938,
+     "actuals_path_p50": 0.235246,
+     "actuals_path_p90": 0.217752,
+     "actuals_path_p10_weather_band": [
+      0.217752,
+      0.283871
+     ],
+     "actuals_path_p50_weather_band": [
+      0.203802,
+      0.268376
+     ],
+     "actuals_path_p90_weather_band": [
+      0.187181,
+      0.249938
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 20007.639,
+     "our_new_load_by_summer": {
+      "p10": 1095.0,
+      "p50": 1995.0,
+      "p90": 3095.0
+     }
+    }
+   },
+   "summer 2027 peak": {
+    "capacity_mw": {
+     "thermal": 67277.9,
+     "thermal_planned": 1334.8,
+     "switchable_net": 1338.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3431.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 1919.005,
+     "wind_c_capability": 6061.1,
+     "wind_p_elcc": 1754.394,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 4927.992,
+     "wind_o_capability": 30610.9,
+     "solar_fw_elcc": 1802.564,
+     "solar_fw_capability": 6355.5,
+     "solar_w_elcc": 2879.366,
+     "solar_w_capability": 10152.1,
+     "solar_o_elcc": 7226.543,
+     "solar_o_capability": 33841.9,
+     "storage_elcc": 15441.948,
+     "storage_capability": 28669.39,
+     "wind_elcc": 8601.391,
+     "solar_elcc": 11908.473,
+     "dispatchable": 68615.9,
+     "total": 109349.848
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.114284,
+     "sb6_curtailment": 0.279777,
+     "large_load_minus_25pct_sb6": 0.292574,
+     "tsp_large_loads_sb6": 0.181129,
+     "actuals_path_p10": 0.239501,
+     "actuals_path_p50": 0.226984,
+     "actuals_path_p90": 0.212024,
+     "actuals_path_p10_weather_band": [
+      0.212024,
+      0.268253
+     ],
+     "actuals_path_p50_weather_band": [
+      0.200053,
+      0.255151
+     ],
+     "actuals_path_p90_weather_band": [
+      0.185739,
+      0.239501
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 22223.977,
+     "our_new_load_by_summer": {
+      "p10": 1095.0,
+      "p50": 1995.0,
+      "p90": 3095.0
+     }
+    }
+   },
+   "summer 2028 net": {
+    "capacity_mw": {
+     "thermal": 67951.9,
+     "thermal_planned": 2008.8,
+     "switchable_net": 1489.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3539.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 996.191,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 889.961,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 2750.653,
+     "wind_o_capability": 33682.0,
+     "solar_fw_elcc": 0.0,
+     "solar_fw_capability": 6355.5,
+     "solar_w_elcc": 0.0,
+     "solar_w_capability": 14383.7,
+     "solar_o_elcc": 0.0,
+     "solar_o_capability": 39622.3,
+     "storage_elcc": 17383.596,
+     "storage_capability": 35346.45,
+     "wind_elcc": 4636.805,
+     "solar_elcc": 0.0,
+     "dispatchable": 69440.9,
+     "total": 96347.985
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.062256,
+     "sb6_curtailment": 0.273278,
+     "large_load_minus_25pct_sb6": 0.294895,
+     "tsp_large_loads_sb6": 0.149758,
+     "actuals_path_p10": 0.216259,
+     "actuals_path_p50": 0.172592,
+     "actuals_path_p90": 0.12076,
+     "actuals_path_p10_weather_band": [
+      0.186308,
+      0.247762
+     ],
+     "actuals_path_p50_weather_band": [
+      0.144729,
+      0.201846
+     ],
+     "actuals_path_p90_weather_band": [
+      0.095279,
+      0.147455
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 20666.342,
+     "our_new_load_by_summer": {
+      "p10": 3535.0,
+      "p50": 6485.0,
+      "p90": 10285.0
+     }
+    }
+   },
+   "summer 2028 peak": {
+    "capacity_mw": {
+     "thermal": 67951.9,
+     "thermal_planned": 2008.8,
+     "switchable_net": 1489.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3431.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 2003.342,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1789.715,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 5531.571,
+     "wind_o_capability": 33682.0,
+     "solar_fw_elcc": 1603.864,
+     "solar_fw_capability": 6355.5,
+     "solar_w_elcc": 3629.849,
+     "solar_w_capability": 14383.7,
+     "solar_o_elcc": 7528.222,
+     "solar_o_capability": 39622.3,
+     "storage_elcc": 17383.596,
+     "storage_capability": 35346.45,
+     "wind_elcc": 9324.628,
+     "solar_elcc": 12761.935,
+     "dispatchable": 69440.9,
+     "total": 113693.197
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.013295,
+     "sb6_curtailment": 0.28977,
+     "large_load_minus_25pct_sb6": 0.308522,
+     "tsp_large_loads_sb6": 0.18087,
+     "actuals_path_p10": 0.239874,
+     "actuals_path_p50": 0.201229,
+     "actuals_path_p90": 0.154863,
+     "actuals_path_p10_weather_band": [
+      0.213409,
+      0.26752
+     ],
+     "actuals_path_p50_weather_band": [
+      0.176371,
+      0.227161
+     ],
+     "actuals_path_p90_weather_band": [
+      0.131868,
+      0.178811
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 25530.837,
+     "our_new_load_by_summer": {
+      "p10": 3535.0,
+      "p50": 6485.0,
+      "p90": 10285.0
+     }
+    }
+   },
+   "summer 2029 net": {
+    "capacity_mw": {
+     "thermal": 68281.9,
+     "thermal_planned": 3308.8,
+     "switchable_net": 1489.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3789.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 971.129,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 867.572,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 2700.561,
+     "wind_o_capability": 33922.0,
+     "solar_fw_elcc": 0.0,
+     "solar_fw_capability": 6912.5,
+     "solar_w_elcc": 0.0,
+     "solar_w_capability": 15935.8,
+     "solar_o_elcc": 0.0,
+     "solar_o_capability": 41572.7,
+     "storage_elcc": 17582.565,
+     "storage_capability": 38345.4,
+     "wind_elcc": 4539.262,
+     "solar_elcc": 0.0,
+     "dispatchable": 69770.9,
+     "total": 97029.411
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.11705,
+     "sb6_curtailment": 0.260202,
+     "large_load_minus_25pct_sb6": 0.282968,
+     "tsp_large_loads_sb6": 0.119683
+    }
+   },
+   "summer 2029 peak": {
+    "capacity_mw": {
+     "thermal": 68281.9,
+     "thermal_planned": 3308.8,
+     "switchable_net": 1489.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3681.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 2014.345,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1799.544,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 5601.583,
+     "wind_o_capability": 33922.0,
+     "solar_fw_elcc": 1695.121,
+     "solar_fw_capability": 6912.5,
+     "solar_w_elcc": 3907.864,
+     "solar_w_capability": 15935.8,
+     "solar_o_elcc": 7675.535,
+     "solar_o_capability": 41572.7,
+     "storage_elcc": 17582.565,
+     "storage_capability": 38345.4,
+     "wind_elcc": 9415.472,
+     "solar_elcc": 13278.521,
+     "dispatchable": 69770.9,
+     "total": 115079.594
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.058232,
+     "sb6_curtailment": 0.288713,
+     "large_load_minus_25pct_sb6": 0.308737,
+     "tsp_large_loads_sb6": 0.16288
+    }
+   },
+   "summer 2030 net": {
+    "capacity_mw": {
+     "thermal": 68351.9,
+     "thermal_planned": 3308.8,
+     "switchable_net": 1798.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3789.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 971.129,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 867.572,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 2700.561,
+     "wind_o_capability": 33922.0,
+     "solar_fw_elcc": 0.0,
+     "solar_fw_capability": 6912.5,
+     "solar_w_elcc": 0.0,
+     "solar_w_capability": 15935.8,
+     "solar_o_elcc": 0.0,
+     "solar_o_capability": 42085.2,
+     "storage_elcc": 17582.565,
+     "storage_capability": 38345.4,
+     "wind_elcc": 4539.262,
+     "solar_elcc": 0.0,
+     "dispatchable": 70149.9,
+     "total": 97408.411
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.191517,
+     "sb6_curtailment": 0.229936,
+     "large_load_minus_25pct_sb6": 0.255691,
+     "tsp_large_loads_sb6": 0.099538
+    }
+   },
+   "summer 2030 peak": {
+    "capacity_mw": {
+     "thermal": 68351.9,
+     "thermal_planned": 3308.8,
+     "switchable_net": 1798.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3681.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 2014.345,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1799.544,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 5601.583,
+     "wind_o_capability": 33922.0,
+     "solar_fw_elcc": 1688.544,
+     "solar_fw_capability": 6912.5,
+     "solar_w_elcc": 3892.701,
+     "solar_w_capability": 15935.8,
+     "solar_o_elcc": 7740.007,
+     "solar_o_capability": 42085.2,
+     "storage_elcc": 17582.565,
+     "storage_capability": 38345.4,
+     "wind_elcc": 9415.472,
+     "solar_elcc": 13321.251,
+     "dispatchable": 70149.9,
+     "total": 115501.325
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.126581,
+     "sb6_curtailment": 0.269868,
+     "large_load_minus_25pct_sb6": 0.292959,
+     "tsp_large_loads_sb6": 0.151011
+    }
+   },
+   "winter 2027/2028 net": {
+    "capacity_mw": {
+     "thermal": 70782.2,
+     "thermal_planned": 1304.8,
+     "switchable_net": 2467.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4014.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1774.659,
+     "wind_c_capability": 6061.1,
+     "wind_p_elcc": 1622.43,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 4751.987,
+     "wind_o_capability": 31918.5,
+     "solar_fw_elcc": 113.239,
+     "solar_fw_capability": 6355.5,
+     "solar_w_elcc": 224.36,
+     "solar_w_capability": 12592.1,
+     "solar_o_elcc": 500.855,
+     "solar_o_capability": 37336.1,
+     "storage_elcc": 9337.092,
+     "storage_capability": 32706.69,
+     "wind_elcc": 8149.076,
+     "solar_elcc": 838.455,
+     "dispatchable": 73249.2,
+     "total": 96825.468
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.087128,
+     "sb6_curtailment": 0.422275,
+     "large_load_minus_25pct_sb6": 0.446605,
+     "tsp_large_loads_sb6": 0.281394
+    }
+   },
+   "winter 2027/2028 peak": {
+    "capacity_mw": {
+     "thermal": 70782.2,
+     "thermal_planned": 1304.8,
+     "switchable_net": 2467.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4150.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1774.659,
+     "wind_c_capability": 6061.1,
+     "wind_p_elcc": 1622.43,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 4751.987,
+     "wind_o_capability": 31918.5,
+     "solar_fw_elcc": 113.239,
+     "solar_fw_capability": 6355.5,
+     "solar_w_elcc": 224.36,
+     "solar_w_capability": 12592.1,
+     "solar_o_elcc": 500.855,
+     "solar_o_capability": 37336.1,
+     "storage_elcc": 9988.488,
+     "storage_capability": 32706.69,
+     "wind_elcc": 8149.076,
+     "solar_elcc": 838.455,
+     "dispatchable": 73249.2,
+     "total": 97611.465
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.043134,
+     "sb6_curtailment": 0.34474,
+     "large_load_minus_25pct_sb6": 0.366291,
+     "tsp_large_loads_sb6": 0.219041
+    }
+   },
+   "winter 2028/2029 net": {
+    "capacity_mw": {
+     "thermal": 72269.2,
+     "thermal_planned": 3351.8,
+     "switchable_net": 1952.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4014.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1629.574,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 5077.901,
+     "wind_o_capability": 33958.1,
+     "solar_fw_elcc": 114.559,
+     "solar_fw_capability": 6912.5,
+     "solar_w_elcc": 254.016,
+     "solar_w_capability": 15327.4,
+     "solar_o_elcc": 508.0,
+     "solar_o_capability": 40713.3,
+     "storage_elcc": 9767.905,
+     "storage_capability": 37186.35,
+     "wind_elcc": 8531.561,
+     "solar_elcc": 876.574,
+     "dispatchable": 74221.2,
+     "total": 98648.886
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.048366,
+     "sb6_curtailment": 0.394026,
+     "large_load_minus_25pct_sb6": 0.421471,
+     "tsp_large_loads_sb6": 0.27716
+    }
+   },
+   "winter 2028/2029 peak": {
+    "capacity_mw": {
+     "thermal": 72269.2,
+     "thermal_planned": 3351.8,
+     "switchable_net": 1952.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4150.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1629.574,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 5077.901,
+     "wind_o_capability": 33958.1,
+     "solar_fw_elcc": 114.559,
+     "solar_fw_capability": 6912.5,
+     "solar_w_elcc": 254.016,
+     "solar_w_capability": 15327.4,
+     "solar_o_elcc": 508.0,
+     "solar_o_capability": 40713.3,
+     "storage_elcc": 10475.947,
+     "storage_capability": 37186.35,
+     "wind_elcc": 8531.561,
+     "solar_elcc": 876.574,
+     "dispatchable": 74221.2,
+     "total": 99491.529
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.082548,
+     "sb6_curtailment": 0.316965,
+     "large_load_minus_25pct_sb6": 0.341222,
+     "tsp_large_loads_sb6": 0.212994
+    }
+   },
+   "winter 2029/2030 net": {
+    "capacity_mw": {
+     "thermal": 71859.2,
+     "thermal_planned": 3351.8,
+     "switchable_net": 1896.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4264.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1629.574,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 5077.901,
+     "wind_o_capability": 33958.1,
+     "solar_fw_elcc": 112.128,
+     "solar_fw_capability": 6912.5,
+     "solar_w_elcc": 258.496,
+     "solar_w_capability": 15935.8,
+     "solar_o_elcc": 513.598,
+     "solar_o_capability": 42054.2,
+     "storage_elcc": 9800.406,
+     "storage_capability": 38345.7,
+     "wind_elcc": 8531.561,
+     "solar_elcc": 884.222,
+     "dispatchable": 73755.2,
+     "total": 98473.034
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.143611,
+     "sb6_curtailment": 0.336111,
+     "large_load_minus_25pct_sb6": 0.366223,
+     "tsp_large_loads_sb6": 0.206133
+    }
+   },
+   "winter 2029/2030 peak": {
+    "capacity_mw": {
+     "thermal": 71859.2,
+     "thermal_planned": 3351.8,
+     "switchable_net": 1896.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4400.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1629.574,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 5077.901,
+     "wind_o_capability": 33958.1,
+     "solar_fw_elcc": 112.128,
+     "solar_fw_capability": 6912.5,
+     "solar_w_elcc": 258.496,
+     "solar_w_capability": 15935.8,
+     "solar_o_elcc": 513.598,
+     "solar_o_capability": 42054.2,
+     "storage_elcc": 10485.185,
+     "storage_capability": 38345.7,
+     "wind_elcc": 8531.561,
+     "solar_elcc": 884.222,
+     "dispatchable": 73755.2,
+     "total": 99292.415
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.172734,
+     "sb6_curtailment": 0.261021,
+     "large_load_minus_25pct_sb6": 0.287584,
+     "tsp_large_loads_sb6": 0.145479
+    }
+   },
+   "winter 2030/2031 net": {
+    "capacity_mw": {
+     "thermal": 71934.2,
+     "thermal_planned": 3351.8,
+     "switchable_net": 2236.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4264.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1629.574,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 5077.901,
+     "wind_o_capability": 33958.1,
+     "solar_fw_elcc": 112.128,
+     "solar_fw_capability": 6912.5,
+     "solar_w_elcc": 258.496,
+     "solar_w_capability": 15935.8,
+     "solar_o_elcc": 513.598,
+     "solar_o_capability": 42054.2,
+     "storage_elcc": 9800.406,
+     "storage_capability": 38345.7,
+     "wind_elcc": 8531.561,
+     "solar_elcc": 884.222,
+     "dispatchable": 74170.2,
+     "total": 98888.034
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.186318,
+     "sb6_curtailment": 0.299239,
+     "large_load_minus_25pct_sb6": 0.329298,
+     "tsp_large_loads_sb6": 0.168771
+    }
+   },
+   "winter 2030/2031 peak": {
+    "capacity_mw": {
+     "thermal": 71934.2,
+     "thermal_planned": 3351.8,
+     "switchable_net": 2236.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4400.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1629.574,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 5077.901,
+     "wind_o_capability": 33958.1,
+     "solar_fw_elcc": 112.128,
+     "solar_fw_capability": 6912.5,
+     "solar_w_elcc": 258.496,
+     "solar_w_capability": 15935.8,
+     "solar_o_elcc": 513.598,
+     "solar_o_capability": 42054.2,
+     "storage_elcc": 10485.185,
+     "storage_capability": 38345.7,
+     "wind_elcc": 8531.561,
+     "solar_elcc": 884.222,
+     "dispatchable": 74170.2,
+     "total": 99707.415
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.213905,
+     "sb6_curtailment": 0.224612,
+     "large_load_minus_25pct_sb6": 0.251058,
+     "tsp_large_loads_sb6": 0.108897
+    }
+   }
+  },
+  "may2026": {
+   "summer 2027 net": {
+    "capacity_mw": {
+     "thermal": 67111.5,
+     "thermal_planned": 847.9,
+     "switchable_net": 1338.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3539.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 1041.368,
+     "wind_c_capability": 6061.1,
+     "wind_p_elcc": 903.543,
+     "wind_p_capability": 4829.2,
+     "wind_o_elcc": 2674.059,
+     "wind_o_capability": 30609.0,
+     "solar_fw_elcc": 139.674,
+     "solar_fw_capability": 6046.5,
+     "solar_w_elcc": 218.886,
+     "solar_w_capability": 9475.6,
+     "solar_o_elcc": 558.287,
+     "solar_o_capability": 32100.4,
+     "storage_elcc": 14162.55,
+     "storage_capability": 26294.07,
+     "wind_elcc": 4618.97,
+     "solar_elcc": 916.847,
+     "dispatchable": 68449.5,
+     "total": 93034.551
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.087066,
+     "sb6_curtailment": 0.276316,
+     "large_load_minus_25pct_sb6": 0.291303,
+     "tsp_large_loads_sb6": 0.162506,
+     "actuals_path_p10": 0.229487,
+     "actuals_path_p50": 0.215035,
+     "actuals_path_p90": 0.197827,
+     "actuals_path_p10_weather_band": [
+      0.197827,
+      0.262865
+     ],
+     "actuals_path_p50_weather_band": [
+      0.184106,
+      0.247623
+     ],
+     "actuals_path_p90_weather_band": [
+      0.167757,
+      0.229487
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 18460.126,
+     "our_new_load_by_summer": {
+      "p10": 1095.0,
+      "p50": 1995.0,
+      "p90": 3095.0
+     }
+    }
+   },
+   "summer 2027 peak": {
+    "capacity_mw": {
+     "thermal": 67111.5,
+     "thermal_planned": 847.9,
+     "switchable_net": 1338.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3431.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 1919.005,
+     "wind_c_capability": 6061.1,
+     "wind_p_elcc": 1665.026,
+     "wind_p_capability": 4829.2,
+     "wind_o_elcc": 4927.686,
+     "wind_o_capability": 30609.0,
+     "solar_fw_elcc": 1714.925,
+     "solar_fw_capability": 6046.5,
+     "solar_w_elcc": 2687.495,
+     "solar_w_capability": 9475.6,
+     "solar_o_elcc": 6854.666,
+     "solar_o_capability": 32100.4,
+     "storage_elcc": 14162.55,
+     "storage_capability": 26294.07,
+     "wind_elcc": 8511.717,
+     "solar_elcc": 11257.086,
+     "dispatchable": 68449.5,
+     "total": 107162.989
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.092,
+     "sb6_curtailment": 0.254183,
+     "large_load_minus_25pct_sb6": 0.266724,
+     "tsp_large_loads_sb6": 0.157508,
+     "actuals_path_p10": 0.214712,
+     "actuals_path_p50": 0.202445,
+     "actuals_path_p90": 0.187785,
+     "actuals_path_p10_weather_band": [
+      0.187785,
+      0.242889
+     ],
+     "actuals_path_p50_weather_band": [
+      0.176053,
+      0.23005
+     ],
+     "actuals_path_p90_weather_band": [
+      0.162025,
+      0.214712
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 20037.118,
+     "our_new_load_by_summer": {
+      "p10": 1095.0,
+      "p50": 1995.0,
+      "p90": 3095.0
+     }
+    }
+   },
+   "summer 2028 net": {
+    "capacity_mw": {
+     "thermal": 67637.5,
+     "thermal_planned": 1521.9,
+     "switchable_net": 1338.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3539.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 996.191,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 889.961,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 2798.15,
+     "wind_o_capability": 34263.6,
+     "solar_fw_elcc": 0.0,
+     "solar_fw_capability": 6523.7,
+     "solar_w_elcc": 0.0,
+     "solar_w_capability": 15789.3,
+     "solar_o_elcc": 0.0,
+     "solar_o_capability": 39183.1,
+     "storage_elcc": 17005.899,
+     "storage_capability": 34578.47,
+     "wind_elcc": 4684.301,
+     "solar_elcc": 0.0,
+     "dispatchable": 68975.5,
+     "total": 95552.385
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.069999,
+     "sb6_curtailment": 0.262763,
+     "large_load_minus_25pct_sb6": 0.284202,
+     "tsp_large_loads_sb6": 0.140264,
+     "actuals_path_p10": 0.206216,
+     "actuals_path_p50": 0.16291,
+     "actuals_path_p90": 0.111505,
+     "actuals_path_p10_weather_band": [
+      0.176512,
+      0.237458
+     ],
+     "actuals_path_p50_weather_band": [
+      0.135276,
+      0.191922
+     ],
+     "actuals_path_p90_weather_band": [
+      0.086234,
+      0.13798
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 19870.741,
+     "our_new_load_by_summer": {
+      "p10": 3535.0,
+      "p50": 6485.0,
+      "p90": 10285.0
+     }
+    }
+   },
+   "summer 2028 peak": {
+    "capacity_mw": {
+     "thermal": 67637.5,
+     "thermal_planned": 1521.9,
+     "switchable_net": 1338.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3431.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 2003.342,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1789.715,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 5627.087,
+     "wind_o_capability": 34263.6,
+     "solar_fw_elcc": 1646.311,
+     "solar_fw_capability": 6523.7,
+     "solar_w_elcc": 3984.564,
+     "solar_w_capability": 15789.3,
+     "solar_o_elcc": 7444.774,
+     "solar_o_capability": 39183.1,
+     "storage_elcc": 17005.899,
+     "storage_capability": 34578.47,
+     "wind_elcc": 9420.144,
+     "solar_elcc": 13075.649,
+     "dispatchable": 68975.5,
+     "total": 113259.329
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.017061,
+     "sb6_curtailment": 0.284848,
+     "large_load_minus_25pct_sb6": 0.303528,
+     "tsp_large_loads_sb6": 0.176363,
+     "actuals_path_p10": 0.235143,
+     "actuals_path_p50": 0.196645,
+     "actuals_path_p90": 0.150456,
+     "actuals_path_p10_weather_band": [
+      0.208778,
+      0.262683
+     ],
+     "actuals_path_p50_weather_band": [
+      0.171882,
+      0.222478
+     ],
+     "actuals_path_p90_weather_band": [
+      0.127549,
+      0.174312
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 25096.97,
+     "our_new_load_by_summer": {
+      "p10": 3535.0,
+      "p50": 6485.0,
+      "p90": 10285.0
+     }
+    }
+   },
+   "summer 2029 net": {
+    "capacity_mw": {
+     "thermal": 68172.2,
+     "thermal_planned": 3026.6,
+     "switchable_net": 1338.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3789.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 971.129,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 973.555,
+     "wind_p_capability": 5710.0,
+     "wind_o_elcc": 2993.696,
+     "wind_o_capability": 37604.1,
+     "solar_fw_elcc": 0.0,
+     "solar_fw_capability": 7733.7,
+     "solar_w_elcc": 0.0,
+     "solar_w_capability": 19867.6,
+     "solar_o_elcc": 0.0,
+     "solar_o_capability": 42100.4,
+     "storage_elcc": 18099.825,
+     "storage_capability": 39473.48,
+     "wind_elcc": 4938.38,
+     "solar_elcc": 0.0,
+     "dispatchable": 69510.2,
+     "total": 97685.089
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.111084,
+     "sb6_curtailment": 0.268718,
+     "large_load_minus_25pct_sb6": 0.291638,
+     "tsp_large_loads_sb6": 0.127249
+    }
+   },
+   "summer 2029 peak": {
+    "capacity_mw": {
+     "thermal": 68172.2,
+     "thermal_planned": 3026.6,
+     "switchable_net": 1338.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3681.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 2014.345,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 2019.376,
+     "wind_p_capability": 5710.0,
+     "wind_o_elcc": 6209.613,
+     "wind_o_capability": 37604.1,
+     "solar_fw_elcc": 1896.5,
+     "solar_fw_capability": 7733.7,
+     "solar_w_elcc": 4872.042,
+     "solar_w_capability": 19867.6,
+     "solar_o_elcc": 7772.964,
+     "solar_o_capability": 42100.4,
+     "storage_elcc": 18099.825,
+     "storage_capability": 39473.48,
+     "wind_elcc": 10243.334,
+     "solar_elcc": 14541.506,
+     "dispatchable": 69510.2,
+     "total": 117427.002
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.039022,
+     "sb6_curtailment": 0.315,
+     "large_load_minus_25pct_sb6": 0.335433,
+     "tsp_large_loads_sb6": 0.1866
+    }
+   },
+   "summer 2030 net": {
+    "capacity_mw": {
+     "thermal": 68172.2,
+     "thermal_planned": 3026.6,
+     "switchable_net": 1647.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3789.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 971.129,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 973.555,
+     "wind_p_capability": 5710.0,
+     "wind_o_elcc": 3021.711,
+     "wind_o_capability": 37956.0,
+     "solar_fw_elcc": 0.0,
+     "solar_fw_capability": 7733.7,
+     "solar_w_elcc": 0.0,
+     "solar_w_capability": 19867.6,
+     "solar_o_elcc": 0.0,
+     "solar_o_capability": 43019.4,
+     "storage_elcc": 18099.825,
+     "storage_capability": 39473.48,
+     "wind_elcc": 4966.395,
+     "solar_elcc": 0.0,
+     "dispatchable": 69819.2,
+     "total": 98022.104
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.186424,
+     "sb6_curtailment": 0.237685,
+     "large_load_minus_25pct_sb6": 0.263602,
+     "tsp_large_loads_sb6": 0.106466
+    }
+   },
+   "summer 2030 peak": {
+    "capacity_mw": {
+     "thermal": 68172.2,
+     "thermal_planned": 3026.6,
+     "switchable_net": 1647.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3681.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 2014.345,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 2019.376,
+     "wind_p_capability": 5710.0,
+     "wind_o_elcc": 6267.722,
+     "wind_o_capability": 37956.0,
+     "solar_fw_elcc": 1889.141,
+     "solar_fw_capability": 7733.7,
+     "solar_w_elcc": 4853.137,
+     "solar_w_capability": 19867.6,
+     "solar_o_elcc": 7911.819,
+     "solar_o_capability": 43019.4,
+     "storage_elcc": 18099.825,
+     "storage_capability": 39473.48,
+     "wind_elcc": 10301.444,
+     "solar_elcc": 14654.097,
+     "dispatchable": 69819.2,
+     "total": 117906.702
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.108392,
+     "sb6_curtailment": 0.296313,
+     "large_load_minus_25pct_sb6": 0.319886,
+     "tsp_large_loads_sb6": 0.174981
+    }
+   },
+   "winter 2027/2028 net": {
+    "capacity_mw": {
+     "thermal": 70631.0,
+     "thermal_planned": 881.9,
+     "switchable_net": 2467.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4014.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1774.659,
+     "wind_c_capability": 6061.1,
+     "wind_p_elcc": 1622.43,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 4792.929,
+     "wind_o_capability": 32193.5,
+     "solar_fw_elcc": 110.863,
+     "solar_fw_capability": 6222.1,
+     "solar_w_elcc": 235.044,
+     "solar_w_capability": 13191.7,
+     "solar_o_elcc": 480.778,
+     "solar_o_capability": 35839.5,
+     "storage_elcc": 8831.987,
+     "storage_capability": 30937.37,
+     "wind_elcc": 8190.018,
+     "solar_elcc": 826.685,
+     "dispatchable": 73098.0,
+     "total": 96198.335
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.080086,
+     "sb6_curtailment": 0.413063,
+     "large_load_minus_25pct_sb6": 0.437236,
+     "tsp_large_loads_sb6": 0.273094
+    }
+   },
+   "winter 2027/2028 peak": {
+    "capacity_mw": {
+     "thermal": 70631.0,
+     "thermal_planned": 881.9,
+     "switchable_net": 2467.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4150.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1774.659,
+     "wind_c_capability": 6061.1,
+     "wind_p_elcc": 1622.43,
+     "wind_p_capability": 5088.4,
+     "wind_o_elcc": 4792.929,
+     "wind_o_capability": 32193.5,
+     "solar_fw_elcc": 110.863,
+     "solar_fw_capability": 6222.1,
+     "solar_w_elcc": 235.044,
+     "solar_w_capability": 13191.7,
+     "solar_o_elcc": 480.778,
+     "solar_o_capability": 35839.5,
+     "storage_elcc": 9448.145,
+     "storage_capability": 30937.37,
+     "wind_elcc": 8190.018,
+     "solar_elcc": 826.685,
+     "dispatchable": 73098.0,
+     "total": 96949.094
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.036056,
+     "sb6_curtailment": 0.335615,
+     "large_load_minus_25pct_sb6": 0.35702,
+     "tsp_large_loads_sb6": 0.210769
+    }
+   },
+   "winter 2028/2029 net": {
+    "capacity_mw": {
+     "thermal": 71933.0,
+     "thermal_planned": 2928.9,
+     "switchable_net": 1767.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4014.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1828.643,
+     "wind_p_capability": 5710.0,
+     "wind_o_elcc": 5518.594,
+     "wind_o_capability": 36905.2,
+     "solar_fw_elcc": 128.168,
+     "solar_fw_capability": 7733.7,
+     "solar_w_elcc": 304.256,
+     "solar_w_capability": 18358.9,
+     "solar_o_elcc": 512.8,
+     "solar_o_capability": 41098.0,
+     "storage_elcc": 10051.969,
+     "storage_capability": 38267.78,
+     "wind_elcc": 9171.323,
+     "solar_elcc": 945.224,
+     "dispatchable": 73700.0,
+     "total": 99120.161
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.04382,
+     "sb6_curtailment": 0.400686,
+     "large_load_minus_25pct_sb6": 0.428262,
+     "tsp_large_loads_sb6": 0.283261
+    }
+   },
+   "winter 2028/2029 peak": {
+    "capacity_mw": {
+     "thermal": 71933.0,
+     "thermal_planned": 2928.9,
+     "switchable_net": 1767.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4150.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1828.643,
+     "wind_p_capability": 5710.0,
+     "wind_o_elcc": 5518.594,
+     "wind_o_capability": 36905.2,
+     "solar_fw_elcc": 128.168,
+     "solar_fw_capability": 7733.7,
+     "solar_w_elcc": 304.256,
+     "solar_w_capability": 18358.9,
+     "solar_o_elcc": 512.8,
+     "solar_o_capability": 41098.0,
+     "storage_elcc": 10780.601,
+     "storage_capability": 38267.78,
+     "wind_elcc": 9171.323,
+     "solar_elcc": 945.224,
+     "dispatchable": 73700.0,
+     "total": 99983.395
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.078012,
+     "sb6_curtailment": 0.323476,
+     "large_load_minus_25pct_sb6": 0.347852,
+     "tsp_large_loads_sb6": 0.218991
+    }
+   },
+   "winter 2029/2030 net": {
+    "capacity_mw": {
+     "thermal": 71727.7,
+     "thermal_planned": 3133.6,
+     "switchable_net": 1711.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4264.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1828.643,
+     "wind_p_capability": 5710.0,
+     "wind_o_elcc": 5681.123,
+     "wind_o_capability": 37992.1,
+     "solar_fw_elcc": 125.449,
+     "solar_fw_capability": 7733.7,
+     "solar_w_elcc": 322.273,
+     "solar_w_capability": 19867.6,
+     "solar_o_elcc": 525.007,
+     "solar_o_capability": 42988.4,
+     "storage_elcc": 10088.721,
+     "storage_capability": 39473.78,
+     "wind_elcc": 9333.852,
+     "solar_elcc": 972.73,
+     "dispatchable": 73438.7,
+     "total": 99335.647
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.136109,
+     "sb6_curtailment": 0.347815,
+     "large_load_minus_25pct_sb6": 0.378191,
+     "tsp_large_loads_sb6": 0.216699
+    }
+   },
+   "winter 2029/2030 peak": {
+    "capacity_mw": {
+     "thermal": 71727.7,
+     "thermal_planned": 3133.6,
+     "switchable_net": 1711.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4400.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1828.643,
+     "wind_p_capability": 5710.0,
+     "wind_o_elcc": 5681.123,
+     "wind_o_capability": 37992.1,
+     "solar_fw_elcc": 125.449,
+     "solar_fw_capability": 7733.7,
+     "solar_w_elcc": 322.273,
+     "solar_w_capability": 19867.6,
+     "solar_o_elcc": 525.007,
+     "solar_o_capability": 42988.4,
+     "storage_elcc": 10793.646,
+     "storage_capability": 39473.78,
+     "wind_elcc": 9333.852,
+     "solar_elcc": 972.73,
+     "dispatchable": 73438.7,
+     "total": 100175.173
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.165379,
+     "sb6_curtailment": 0.272232,
+     "large_load_minus_25pct_sb6": 0.299032,
+     "tsp_large_loads_sb6": 0.155663
+    }
+   },
+   "winter 2030/2031 net": {
+    "capacity_mw": {
+     "thermal": 71802.7,
+     "thermal_planned": 3133.6,
+     "switchable_net": 2051.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4264.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1828.643,
+     "wind_p_capability": 5710.0,
+     "wind_o_elcc": 5905.424,
+     "wind_o_capability": 39492.1,
+     "solar_fw_elcc": 125.449,
+     "solar_fw_capability": 7733.7,
+     "solar_w_elcc": 322.273,
+     "solar_w_capability": 19867.6,
+     "solar_o_elcc": 525.007,
+     "solar_o_capability": 42988.4,
+     "storage_elcc": 10088.721,
+     "storage_capability": 39473.78,
+     "wind_elcc": 9558.153,
+     "solar_elcc": 972.73,
+     "dispatchable": 73853.7,
+     "total": 99974.949
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.177375,
+     "sb6_curtailment": 0.313519,
+     "large_load_minus_25pct_sb6": 0.343909,
+     "tsp_large_loads_sb6": 0.181618
+    }
+   },
+   "winter 2030/2031 peak": {
+    "capacity_mw": {
+     "thermal": 71802.7,
+     "thermal_planned": 3133.6,
+     "switchable_net": 2051.0,
+     "mothballed_available": 0.0,
+     "rmr": 0.0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4400.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1824.086,
+     "wind_c_capability": 6202.6,
+     "wind_p_elcc": 1828.643,
+     "wind_p_capability": 5710.0,
+     "wind_o_elcc": 5905.424,
+     "wind_o_capability": 39492.1,
+     "solar_fw_elcc": 125.449,
+     "solar_fw_capability": 7733.7,
+     "solar_w_elcc": 322.273,
+     "solar_w_capability": 19867.6,
+     "solar_o_elcc": 525.007,
+     "solar_o_capability": 42988.4,
+     "storage_elcc": 10793.646,
+     "storage_capability": 39473.78,
+     "wind_elcc": 9558.153,
+     "solar_elcc": 972.73,
+     "dispatchable": 73853.7,
+     "total": 100814.475
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.205177,
+     "sb6_curtailment": 0.238209,
+     "large_load_minus_25pct_sb6": 0.264948,
+     "tsp_large_loads_sb6": 0.121209
+    }
+   }
+  },
+  "dec2026": {
+   "summer 2027 net": {
+    "capacity_mw": {
+     "thermal": 65604.1,
+     "thermal_planned": 425.9,
+     "switchable_net": 623.0,
+     "mothballed_available": 0.0,
+     "rmr": 0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3539.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 990.511,
+     "wind_c_capability": 5765.1,
+     "wind_p_elcc": 903.712,
+     "wind_p_capability": 4830.1,
+     "wind_o_elcc": 2634.906,
+     "wind_o_capability": 30160.83,
+     "solar_fw_elcc": 138.801,
+     "solar_fw_capability": 6008.7,
+     "solar_w_elcc": 216.782,
+     "solar_w_capability": 9384.5,
+     "solar_o_elcc": 517.732,
+     "solar_o_capability": 29768.6,
+     "storage_elcc": 13164.791,
+     "storage_capability": 24441.64,
+     "wind_elcc": 4529.13,
+     "solar_elcc": 873.315,
+     "dispatchable": 66227.1,
+     "total": 89681.02
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.047881,
+     "sb6_curtailment": 0.23031,
+     "large_load_minus_25pct_sb6": 0.244756,
+     "tsp_large_loads_sb6": 0.120602,
+     "actuals_path_p10": 0.185169,
+     "actuals_path_p50": 0.171238,
+     "actuals_path_p90": 0.15465,
+     "actuals_path_p10_weather_band": [
+      0.15465,
+      0.217344
+     ],
+     "actuals_path_p50_weather_band": [
+      0.141424,
+      0.202651
+     ],
+     "actuals_path_p90_weather_band": [
+      0.125664,
+      0.185169
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 15106.594,
+     "our_new_load_by_summer": {
+      "p10": 1095.0,
+      "p50": 1995.0,
+      "p90": 3095.0
+     }
+    }
+   },
+   "summer 2027 peak": {
+    "capacity_mw": {
+     "thermal": 65604.1,
+     "thermal_planned": 425.9,
+     "switchable_net": 623.0,
+     "mothballed_available": 0.0,
+     "rmr": 0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3431.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 1825.288,
+     "wind_c_capability": 5765.1,
+     "wind_p_elcc": 1665.336,
+     "wind_p_capability": 4830.1,
+     "wind_o_elcc": 4855.536,
+     "wind_o_capability": 30160.83,
+     "solar_fw_elcc": 1704.204,
+     "solar_fw_capability": 6008.7,
+     "solar_w_elcc": 2661.657,
+     "solar_w_capability": 9384.5,
+     "solar_o_elcc": 6356.737,
+     "solar_o_capability": 29768.6,
+     "storage_elcc": 13164.791,
+     "storage_capability": 24441.64,
+     "wind_elcc": 8346.161,
+     "solar_elcc": 10722.598,
+     "dispatchable": 66227.1,
+     "total": 103242.787
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.052052,
+     "sb6_curtailment": 0.208302,
+     "large_load_minus_25pct_sb6": 0.220386,
+     "tsp_large_loads_sb6": 0.115164,
+     "actuals_path_p10": 0.170276,
+     "actuals_path_p50": 0.158458,
+     "actuals_path_p90": 0.144334,
+     "actuals_path_p10_weather_band": [
+      0.144334,
+      0.197422
+     ],
+     "actuals_path_p50_weather_band": [
+      0.133031,
+      0.185052
+     ],
+     "actuals_path_p90_weather_band": [
+      0.119516,
+      0.170276
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 16116.915,
+     "our_new_load_by_summer": {
+      "p10": 1095.0,
+      "p50": 1995.0,
+      "p90": 3095.0
+     }
+    }
+   },
+   "summer 2028 net": {
+    "capacity_mw": {
+     "thermal": 69355.9,
+     "thermal_planned": 3000.9,
+     "switchable_net": 471.0,
+     "mothballed_available": 365.0,
+     "rmr": 0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3539.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 958.416,
+     "wind_c_capability": 5967.4,
+     "wind_p_elcc": 890.451,
+     "wind_p_capability": 5091.2,
+     "wind_o_elcc": 2692.502,
+     "wind_o_capability": 32969.93,
+     "solar_fw_elcc": 0.0,
+     "solar_fw_capability": 6112.4,
+     "solar_w_elcc": 0.0,
+     "solar_w_capability": 14708.6,
+     "solar_o_elcc": 0.0,
+     "solar_o_capability": 39157.3,
+     "storage_elcc": 16203.97,
+     "storage_capability": 32947.89,
+     "wind_elcc": 4541.368,
+     "solar_elcc": 0.0,
+     "dispatchable": 70191.9,
+     "total": 95823.922
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.067357,
+     "sb6_curtailment": 0.266352,
+     "large_load_minus_25pct_sb6": 0.287852,
+     "tsp_large_loads_sb6": 0.143504,
+     "actuals_path_p10": 0.209644,
+     "actuals_path_p50": 0.166214,
+     "actuals_path_p90": 0.114664,
+     "actuals_path_p10_weather_band": [
+      0.179856,
+      0.240975
+     ],
+     "actuals_path_p50_weather_band": [
+      0.138502,
+      0.195309
+     ],
+     "actuals_path_p90_weather_band": [
+      0.089321,
+      0.141214
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 20142.279,
+     "our_new_load_by_summer": {
+      "p10": 3535.0,
+      "p50": 6485.0,
+      "p90": 10285.0
+     }
+    }
+   },
+   "summer 2028 peak": {
+    "capacity_mw": {
+     "thermal": 69355.9,
+     "thermal_planned": 3000.9,
+     "switchable_net": 471.0,
+     "mothballed_available": 365.0,
+     "rmr": 0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3431.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 1927.376,
+     "wind_c_capability": 5967.4,
+     "wind_p_elcc": 1790.699,
+     "wind_p_capability": 5091.2,
+     "wind_o_elcc": 5414.629,
+     "wind_o_capability": 32969.93,
+     "solar_fw_elcc": 1542.516,
+     "solar_fw_capability": 6112.4,
+     "solar_w_elcc": 3711.84,
+     "solar_w_capability": 14708.6,
+     "solar_o_elcc": 7439.872,
+     "solar_o_capability": 39157.3,
+     "storage_elcc": 16203.97,
+     "storage_capability": 32947.89,
+     "wind_elcc": 9132.704,
+     "solar_elcc": 12694.228,
+     "dispatchable": 70191.9,
+     "total": 113004.94
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.019268,
+     "sb6_curtailment": 0.281962,
+     "large_load_minus_25pct_sb6": 0.3006,
+     "tsp_large_loads_sb6": 0.173721,
+     "actuals_path_p10": 0.232369,
+     "actuals_path_p50": 0.193958,
+     "actuals_path_p90": 0.147872,
+     "actuals_path_p10_weather_band": [
+      0.206063,
+      0.259847
+     ],
+     "actuals_path_p50_weather_band": [
+      0.16925,
+      0.219732
+     ],
+     "actuals_path_p90_weather_band": [
+      0.125017,
+      0.171675
+     ]
+    },
+    "room_mw": {
+     "to_zero_margin_for_new_load_after_2026-11": 24842.58,
+     "our_new_load_by_summer": {
+      "p10": 3535.0,
+      "p50": 6485.0,
+      "p90": 10285.0
+     }
+    }
+   },
+   "summer 2029 net": {
+    "capacity_mw": {
+     "thermal": 72317.6,
+     "thermal_planned": 5962.6,
+     "switchable_net": 471.0,
+     "mothballed_available": 365.0,
+     "rmr": 0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3789.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 965.493,
+     "wind_c_capability": 6166.6,
+     "wind_p_elcc": 980.256,
+     "wind_p_capability": 5749.3,
+     "wind_o_elcc": 2957.85,
+     "wind_o_capability": 37153.83,
+     "solar_fw_elcc": 0.0,
+     "solar_fw_capability": 7324.8,
+     "solar_w_elcc": 0.0,
+     "solar_w_capability": 22291.3,
+     "solar_o_elcc": 0.0,
+     "solar_o_capability": 45888.9,
+     "storage_elcc": 19110.996,
+     "storage_capability": 41678.72,
+     "wind_elcc": 4903.598,
+     "solar_elcc": 0.0,
+     "dispatchable": 73153.6,
+     "total": 102304.878
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.069045,
+     "sb6_curtailment": 0.328719,
+     "large_load_minus_25pct_sb6": 0.352723,
+     "tsp_large_loads_sb6": 0.18056
+    }
+   },
+   "summer 2029 peak": {
+    "capacity_mw": {
+     "thermal": 72317.6,
+     "thermal_planned": 5962.6,
+     "switchable_net": 471.0,
+     "mothballed_available": 365.0,
+     "rmr": 0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3681.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 2002.654,
+     "wind_c_capability": 6166.6,
+     "wind_p_elcc": 2033.275,
+     "wind_p_capability": 5749.3,
+     "wind_o_elcc": 6135.259,
+     "wind_o_capability": 37153.83,
+     "solar_fw_elcc": 1796.228,
+     "solar_fw_capability": 7324.8,
+     "solar_w_elcc": 5466.395,
+     "solar_w_capability": 22291.3,
+     "solar_o_elcc": 8472.432,
+     "solar_o_capability": 45888.9,
+     "storage_elcc": 19110.996,
+     "storage_capability": 41678.72,
+     "wind_elcc": 10171.188,
+     "solar_elcc": 15735.054,
+     "dispatchable": 73153.6,
+     "total": 123202.975
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.008246,
+     "sb6_curtailment": 0.379682,
+     "large_load_minus_25pct_sb6": 0.40112,
+     "tsp_large_loads_sb6": 0.244966
+    }
+   },
+   "summer 2030 net": {
+    "capacity_mw": {
+     "thermal": 71487.6,
+     "thermal_planned": 5962.6,
+     "switchable_net": 780.0,
+     "mothballed_available": 365.0,
+     "rmr": 0,
+     "hydro_carried": 530.284,
+     "private_networks_carried": 3789.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 965.493,
+     "wind_c_capability": 6166.6,
+     "wind_p_elcc": 1082.556,
+     "wind_p_capability": 6349.3,
+     "wind_o_elcc": 2985.865,
+     "wind_o_capability": 37505.73,
+     "solar_fw_elcc": 0.0,
+     "solar_fw_capability": 7324.8,
+     "solar_w_elcc": 0.0,
+     "solar_w_capability": 23077.2,
+     "solar_o_elcc": 0.0,
+     "solar_o_capability": 47928.3,
+     "storage_elcc": 19752.481,
+     "storage_capability": 43077.72,
+     "wind_elcc": 5033.913,
+     "solar_elcc": 0.0,
+     "dispatchable": 72632.6,
+     "total": 102555.679
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.148796,
+     "sb6_curtailment": 0.294928,
+     "large_load_minus_25pct_sb6": 0.322044,
+     "tsp_large_loads_sb6": 0.15764
+    }
+   },
+   "summer 2030 peak": {
+    "capacity_mw": {
+     "thermal": 71487.6,
+     "thermal_planned": 5962.6,
+     "switchable_net": 780.0,
+     "mothballed_available": 365.0,
+     "rmr": 0,
+     "hydro_carried": 533.737,
+     "private_networks_carried": 3681.0,
+     "dc_ties_carried": 817.4,
+     "wind_c_elcc": 2002.654,
+     "wind_c_capability": 6166.6,
+     "wind_p_elcc": 2245.469,
+     "wind_p_capability": 6349.3,
+     "wind_o_elcc": 6193.369,
+     "wind_o_capability": 37505.73,
+     "solar_fw_elcc": 1789.258,
+     "solar_fw_capability": 7324.8,
+     "solar_w_elcc": 5637.158,
+     "solar_w_capability": 23077.2,
+     "solar_o_elcc": 8814.628,
+     "solar_o_capability": 47928.3,
+     "storage_elcc": 19752.481,
+     "storage_capability": 43077.72,
+     "wind_elcc": 10441.491,
+     "solar_elcc": 16241.044,
+     "dispatchable": 72632.6,
+     "total": 124099.754
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.06156,
+     "sb6_curtailment": 0.364402,
+     "large_load_minus_25pct_sb6": 0.389213,
+     "tsp_large_loads_sb6": 0.236697
+    }
+   },
+   "winter 2027/2028 net": {
+    "capacity_mw": {
+     "thermal": 69708.0,
+     "thermal_planned": 883.9,
+     "switchable_net": 1377.0,
+     "mothballed_available": 0.0,
+     "rmr": 0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4014.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1747.224,
+     "wind_c_capability": 5967.4,
+     "wind_p_elcc": 1623.322,
+     "wind_p_capability": 5091.2,
+     "wind_o_elcc": 4659.106,
+     "wind_o_capability": 31294.63,
+     "solar_fw_elcc": 108.908,
+     "solar_fw_capability": 6112.4,
+     "solar_w_elcc": 226.664,
+     "solar_w_capability": 12721.4,
+     "solar_o_elcc": 462.258,
+     "solar_o_capability": 34458.9,
+     "storage_elcc": 7858.804,
+     "storage_capability": 27528.43,
+     "wind_elcc": 8029.653,
+     "solar_elcc": 797.83,
+     "dispatchable": 71085.0,
+     "total": 93022.933
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.044434,
+     "sb6_curtailment": 0.36642,
+     "large_load_minus_25pct_sb6": 0.389794,
+     "tsp_large_loads_sb6": 0.231071
+    }
+   },
+   "winter 2027/2028 peak": {
+    "capacity_mw": {
+     "thermal": 69708.0,
+     "thermal_planned": 883.9,
+     "switchable_net": 1377.0,
+     "mothballed_available": 0.0,
+     "rmr": 0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4150.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1747.224,
+     "wind_c_capability": 5967.4,
+     "wind_p_elcc": 1623.322,
+     "wind_p_capability": 5091.2,
+     "wind_o_elcc": 4659.106,
+     "wind_o_capability": 31294.63,
+     "solar_fw_elcc": 108.908,
+     "solar_fw_capability": 6112.4,
+     "solar_w_elcc": 226.664,
+     "solar_w_capability": 12721.4,
+     "solar_o_elcc": 462.258,
+     "solar_o_capability": 34458.9,
+     "storage_elcc": 8407.068,
+     "storage_capability": 27528.43,
+     "wind_elcc": 8029.653,
+     "solar_elcc": 797.83,
+     "dispatchable": 71085.0,
+     "total": 93705.798
+    },
+    "margin": {
+     "ercot_dec2025_forecast": 0.001396,
+     "sb6_curtailment": 0.290934,
+     "large_load_minus_25pct_sb6": 0.311623,
+     "tsp_large_loads_sb6": 0.170264
+    }
+   },
+   "winter 2028/2029 net": {
+    "capacity_mw": {
+     "thermal": 75820.9,
+     "thermal_planned": 6064.2,
+     "switchable_net": 822.0,
+     "mothballed_available": 405.0,
+     "rmr": 0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4014.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1754.918,
+     "wind_c_capability": 5967.4,
+     "wind_p_elcc": 1841.229,
+     "wind_p_capability": 5749.3,
+     "wind_o_elcc": 5378.784,
+     "wind_o_capability": 35970.23,
+     "solar_fw_elcc": 121.391,
+     "solar_fw_capability": 7324.8,
+     "solar_w_elcc": 339.41,
+     "solar_w_capability": 20480.1,
+     "solar_o_elcc": 539.209,
+     "solar_o_capability": 43214.5,
+     "storage_elcc": 10115.441,
+     "storage_capability": 38509.42,
+     "wind_elcc": 8974.93,
+     "solar_elcc": 1000.01,
+     "dispatchable": 77047.9,
+     "total": 102389.927
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.012278,
+     "sb6_curtailment": 0.446892,
+     "large_load_minus_25pct_sb6": 0.475377,
+     "tsp_large_loads_sb6": 0.325593
+    }
+   },
+   "winter 2028/2029 peak": {
+    "capacity_mw": {
+     "thermal": 75820.9,
+     "thermal_planned": 6064.2,
+     "switchable_net": 822.0,
+     "mothballed_available": 405.0,
+     "rmr": 0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4150.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1754.918,
+     "wind_c_capability": 5967.4,
+     "wind_p_elcc": 1841.229,
+     "wind_p_capability": 5749.3,
+     "wind_o_elcc": 5378.784,
+     "wind_o_capability": 35970.23,
+     "solar_fw_elcc": 121.391,
+     "solar_fw_capability": 7324.8,
+     "solar_w_elcc": 339.41,
+     "solar_w_capability": 20480.1,
+     "solar_o_elcc": 539.209,
+     "solar_o_capability": 43214.5,
+     "storage_elcc": 10848.675,
+     "storage_capability": 38509.42,
+     "wind_elcc": 8974.93,
+     "solar_elcc": 1000.01,
+     "dispatchable": 77047.9,
+     "total": 103257.762
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.047818,
+     "sb6_curtailment": 0.366818,
+     "large_load_minus_25pct_sb6": 0.391993,
+     "tsp_large_loads_sb6": 0.258912
+    }
+   },
+   "winter 2029/2030 net": {
+    "capacity_mw": {
+     "thermal": 75195.6,
+     "thermal_planned": 6268.9,
+     "switchable_net": 766.0,
+     "mothballed_available": 405.0,
+     "rmr": 0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4264.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1813.499,
+     "wind_c_capability": 6166.6,
+     "wind_p_elcc": 1841.229,
+     "wind_p_capability": 5749.3,
+     "wind_o_elcc": 5613.792,
+     "wind_o_capability": 37541.83,
+     "solar_fw_elcc": 118.816,
+     "solar_fw_capability": 7324.8,
+     "solar_w_elcc": 372.695,
+     "solar_w_capability": 22976.0,
+     "solar_o_elcc": 578.914,
+     "solar_o_capability": 47402.4,
+     "storage_elcc": 10984.08,
+     "storage_capability": 42977.02,
+     "wind_elcc": 9268.52,
+     "solar_elcc": 1070.425,
+     "dispatchable": 76366.6,
+     "total": 103191.27
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.102578,
+     "sb6_curtailment": 0.400129,
+     "large_load_minus_25pct_sb6": 0.431684,
+     "tsp_large_loads_sb6": 0.263924
+    }
+   },
+   "winter 2029/2030 peak": {
+    "capacity_mw": {
+     "thermal": 75195.6,
+     "thermal_planned": 6268.9,
+     "switchable_net": 766.0,
+     "mothballed_available": 405.0,
+     "rmr": 0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4400.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1813.499,
+     "wind_c_capability": 6166.6,
+     "wind_p_elcc": 1841.229,
+     "wind_p_capability": 5749.3,
+     "wind_o_elcc": 5613.792,
+     "wind_o_capability": 37541.83,
+     "solar_fw_elcc": 118.816,
+     "solar_fw_capability": 7324.8,
+     "solar_w_elcc": 372.695,
+     "solar_w_capability": 22976.0,
+     "solar_o_elcc": 578.914,
+     "solar_o_capability": 47402.4,
+     "storage_elcc": 11751.566,
+     "storage_capability": 42977.02,
+     "wind_elcc": 9268.52,
+     "solar_elcc": 1070.425,
+     "dispatchable": 76366.6,
+     "total": 104093.358
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.132734,
+     "sb6_curtailment": 0.321994,
+     "large_load_minus_25pct_sb6": 0.349841,
+     "tsp_large_loads_sb6": 0.200864
+    }
+   },
+   "winter 2030/2031 net": {
+    "capacity_mw": {
+     "thermal": 75270.6,
+     "thermal_planned": 6268.9,
+     "switchable_net": 1106.0,
+     "mothballed_available": 405.0,
+     "rmr": 0,
+     "hydro_carried": 517.845,
+     "private_networks_carried": 4264.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1813.499,
+     "wind_c_capability": 6166.6,
+     "wind_p_elcc": 2033.38,
+     "wind_p_capability": 6349.3,
+     "wind_o_elcc": 5838.093,
+     "wind_o_capability": 39041.83,
+     "solar_fw_elcc": 135.086,
+     "solar_fw_capability": 8327.8,
+     "solar_w_elcc": 374.337,
+     "solar_w_capability": 23077.2,
+     "solar_o_elcc": 584.958,
+     "solar_o_capability": 47897.3,
+     "storage_elcc": 11103.27,
+     "storage_capability": 43443.37,
+     "wind_elcc": 9684.973,
+     "solar_elcc": 1094.381,
+     "dispatchable": 76781.6,
+     "total": 104165.869
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.142891,
+     "sb6_curtailment": 0.368582,
+     "large_load_minus_25pct_sb6": 0.400246,
+     "tsp_large_loads_sb6": 0.231151
+    }
+   },
+   "winter 2030/2031 peak": {
+    "capacity_mw": {
+     "thermal": 75270.6,
+     "thermal_planned": 6268.9,
+     "switchable_net": 1106.0,
+     "mothballed_available": 405.0,
+     "rmr": 0,
+     "hydro_carried": 516.447,
+     "private_networks_carried": 4400.0,
+     "dc_ties_carried": 719.8,
+     "wind_c_elcc": 1813.499,
+     "wind_c_capability": 6166.6,
+     "wind_p_elcc": 2033.38,
+     "wind_p_capability": 6349.3,
+     "wind_o_elcc": 5838.093,
+     "wind_o_capability": 39041.83,
+     "solar_fw_elcc": 135.086,
+     "solar_fw_capability": 8327.8,
+     "solar_w_elcc": 374.337,
+     "solar_w_capability": 23077.2,
+     "solar_o_elcc": 584.958,
+     "solar_o_capability": 47897.3,
+     "storage_elcc": 11879.084,
+     "storage_capability": 43443.37,
+     "wind_elcc": 9684.973,
+     "solar_elcc": 1094.381,
+     "dispatchable": 76781.6,
+     "total": 105076.284
+    },
+    "margin": {
+     "ercot_dec2025_forecast": -0.171577,
+     "sb6_curtailment": 0.290552,
+     "large_load_minus_25pct_sb6": 0.318423,
+     "tsp_large_loads_sb6": 0.168607
+    }
+   }
+  }
+ },
+ "loads_mw": {
+  "summer 2026 net": {
+   "ercot_dec2025_forecast": 75971.47,
+   "sb6_curtailment": 75971.47,
+   "large_load_minus_25pct_sb6": 75971.47,
+   "tsp_large_loads_sb6": 75971.47
+  },
+  "summer 2026 peak": {
+   "ercot_dec2025_forecast": 88639.057,
+   "sb6_curtailment": 88639.057,
+   "large_load_minus_25pct_sb6": 88639.057,
+   "tsp_large_loads_sb6": 88639.057
+  },
+  "summer 2027 net": {
+   "ercot_dec2025_forecast": 85583.199,
+   "sb6_curtailment": 72893.041,
+   "large_load_minus_25pct_sb6": 72047.053,
+   "tsp_large_loads_sb6": 80029.332,
+   "actuals_path_p10": 75669.426,
+   "actuals_path_p50": 76569.426,
+   "actuals_path_p90": 77669.426,
+   "actuals_path_base_mw": 69509.089
+  },
+  "summer 2027 peak": {
+   "ercot_dec2025_forecast": 98134.645,
+   "sb6_curtailment": 85444.487,
+   "large_load_minus_25pct_sb6": 84598.499,
+   "tsp_large_loads_sb6": 92580.778,
+   "actuals_path_p10": 88220.872,
+   "actuals_path_p50": 89120.872,
+   "actuals_path_p90": 90220.872,
+   "actuals_path_base_mw": 82060.535
+  },
+  "summer 2028 net": {
+   "ercot_dec2025_forecast": 102744.429,
+   "sb6_curtailment": 75669.272,
+   "large_load_minus_25pct_sb6": 74406.031,
+   "tsp_large_loads_sb6": 83798.504,
+   "actuals_path_p10": 79216.643,
+   "actuals_path_p50": 82166.643,
+   "actuals_path_p90": 85966.643,
+   "actuals_path_base_mw": 70616.306
+  },
+  "summer 2028 peak": {
+   "ercot_dec2025_forecast": 115225.145,
+   "sb6_curtailment": 88149.989,
+   "large_load_minus_25pct_sb6": 86886.747,
+   "tsp_large_loads_sb6": 96279.221,
+   "actuals_path_p10": 91697.36,
+   "actuals_path_p50": 94647.36,
+   "actuals_path_p90": 98447.36,
+   "actuals_path_base_mw": 83097.023
+  },
+  "summer 2029 net": {
+   "ercot_dec2025_forecast": 109892.351,
+   "sb6_curtailment": 76995.133,
+   "large_load_minus_25pct_sb6": 75628.844,
+   "tsp_large_loads_sb6": 86657.927
+  },
+  "summer 2029 peak": {
+   "ercot_dec2025_forecast": 122195.303,
+   "sb6_curtailment": 89298.085,
+   "large_load_minus_25pct_sb6": 87931.796,
+   "tsp_large_loads_sb6": 98960.88
+  },
+  "summer 2030 net": {
+   "ercot_dec2025_forecast": 120483.01,
+   "sb6_curtailment": 79197.958,
+   "large_load_minus_25pct_sb6": 77573.557,
+   "tsp_large_loads_sb6": 88590.271
+  },
+  "summer 2030 peak": {
+   "ercot_dec2025_forecast": 132240.46,
+   "sb6_curtailment": 90955.408,
+   "large_load_minus_25pct_sb6": 89331.007,
+   "tsp_large_loads_sb6": 100347.721
+  },
+  "winter 2026/2027 net": {
+   "ercot_dec2025_forecast": 73550.734,
+   "sb6_curtailment": 73550.734,
+   "large_load_minus_25pct_sb6": 73550.734,
+   "tsp_large_loads_sb6": 73550.734
+  },
+  "winter 2026/2027 peak": {
+   "ercot_dec2025_forecast": 78123.558,
+   "sb6_curtailment": 78123.558,
+   "large_load_minus_25pct_sb6": 78123.558,
+   "tsp_large_loads_sb6": 78123.558
+  },
+  "winter 2027/2028 net": {
+   "ercot_dec2025_forecast": 89065.406,
+   "sb6_curtailment": 68077.862,
+   "large_load_minus_25pct_sb6": 66932.896,
+   "tsp_large_loads_sb6": 75562.607
+  },
+  "winter 2027/2028 peak": {
+   "ercot_dec2025_forecast": 93575.159,
+   "sb6_curtailment": 72587.615,
+   "large_load_minus_25pct_sb6": 71442.649,
+   "tsp_large_loads_sb6": 80072.359
+  },
+  "winter 2028/2029 net": {
+   "ercot_dec2025_forecast": 103662.662,
+   "sb6_curtailment": 70765.444,
+   "large_load_minus_25pct_sb6": 69399.155,
+   "tsp_large_loads_sb6": 77240.827
+  },
+  "winter 2028/2029 peak": {
+   "ercot_dec2025_forecast": 108443.295,
+   "sb6_curtailment": 75546.077,
+   "large_load_minus_25pct_sb6": 74179.788,
+   "tsp_large_loads_sb6": 82021.46
+  },
+  "winter 2029/2030 net": {
+   "ercot_dec2025_forecast": 114986.289,
+   "sb6_curtailment": 73701.238,
+   "large_load_minus_25pct_sb6": 72076.836,
+   "tsp_large_loads_sb6": 81643.594
+  },
+  "winter 2029/2030 peak": {
+   "ercot_dec2025_forecast": 120024.727,
+   "sb6_curtailment": 78739.675,
+   "large_load_minus_25pct_sb6": 77115.274,
+   "tsp_large_loads_sb6": 86682.031
+  },
+  "winter 2030/2031 net": {
+   "ercot_dec2025_forecast": 121531.622,
+   "sb6_curtailment": 76112.276,
+   "large_load_minus_25pct_sb6": 74391.147,
+   "tsp_large_loads_sb6": 84608.537
+  },
+  "winter 2030/2031 peak": {
+   "ercot_dec2025_forecast": 126838.966,
+   "sb6_curtailment": 81419.62,
+   "large_load_minus_25pct_sb6": 79698.491,
+   "tsp_large_loads_sb6": 89915.881
+  }
+ },
+ "actuals_path": {
+  "peak_2026": {
+   "mw": 91134,
+   "date": "2026-07-22",
+   "hour_ending": 18,
+   "ercot_word": "unofficial all-time peak demand record",
+   "previous_record_mw": 85508,
+   "source": "july",
+   "label": "F",
+   "parsed": {
+    "mw": 91134,
+    "hour_ending": 18,
+    "date": "2026-07-22",
+    "file": "ERCOT-Monthly-Operational-Overview-July-2026.pdf"
+   }
+  },
+  "forecast_2026_peak_net_of_rooftop_mw": 94159.057,
+  "shortfall_2026_mw": 3025.057,
+  "ercot_new_large_load_2026_mw": 7627.3940117639995,
+  "large_load_at_peak_2026_mw": 4602.337,
+  "drawn_growth_after_july_mw": 463,
+  "drawn_last_month": "2026-11",
+  "non_dc_large_load_mw_per_year": 190.0,
+  "settings": {
+   "dc_draw_at_peak": 1.0,
+   "share_of_year_by_summer_peak": 0.5,
+   "weather_band_gw": 2.0,
+   "label": "E"
+  },
+  "note": "Actuals-based load path (E). Base load = ERCOT's December 2025 firm load less its own new large-load forecast. New large load at the July 2026 peak = ERCOT's 2026 large-load forecast less the 2026 peak shortfall (forecast less actual, both net of rooftop solar), so the shortfall is read as large load that did not come; weather is not split out (the weather band moves the shortfall by the stated GW). From August 2026: drawn large-load growth in ERCOT's own overviews to the last month we hold, then half of each year's data-center adds by each summer peak, at full draw, plus non-data-center large load at the 2026 pace (WP84)."
+ },
+ "slip_summer_2027": {
+  "thermal": {
+   "planned_mw_dec2025": 1334.8,
+   "mw": {
+    "in_service": 1054.2,
+    "still_due": 171.6,
+    "now_later": 0,
+    "not_found": 109.0
+   },
+   "share": {
+    "in_service": 0.7898,
+    "still_due": 0.1286,
+    "now_later": 0.0,
+    "not_found": 0.0817
+   },
+   "largest_later_or_not_found": [
+    {
+     "unit": "WISE COUNTY POWER REPOWER (CT1, CT2)",
+     "inr": "20INR0286",
+     "old_date": "2026-05-01",
+     "old_mw": 109.0,
+     "class": "not_found",
+     "new_date": null,
+     "new_mw": 0.0,
+     "matched_by": null
+    }
+   ]
+  },
+  "storage": {
+   "planned_mw_dec2025": 13236.5,
+   "mw": {
+    "in_service": 6355.4,
+    "still_due": 1232.3,
+    "now_later": 4318.1,
+    "not_found": 1330.7
+   },
+   "share": {
+    "in_service": 0.4801,
+    "still_due": 0.0931,
+    "now_later": 0.3262,
+    "not_found": 0.1005
+   },
+   "largest_later_or_not_found": [
+    {
+     "unit": "TEHUACANA CREEK BESS SLF",
+     "inr": "24INR0189",
+     "old_date": "2027-03-10",
+     "old_mw": 419.0,
+     "class": "not_found",
+     "new_date": null,
+     "new_mw": 0.0,
+     "matched_by": null
+    },
+    {
+     "unit": "MCCAMEY'S CASTLE BATTERY",
+     "inr": "25INR0557",
+     "old_date": "2027-03-31",
+     "old_mw": 409.6,
+     "class": "now_later",
+     "new_date": "2029-06-03",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "RED EGRET BESS",
+     "inr": "24INR0281",
+     "old_date": "2026-08-31",
+     "old_mw": 310.6,
+     "class": "now_later",
+     "new_date": "2027-11-17",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "FIRST CAPITOL BESS",
+     "inr": "26INR0226",
+     "old_date": "2027-05-01",
+     "old_mw": 257.5,
+     "class": "now_later",
+     "new_date": "2028-11-30",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "ZEYA BESS",
+     "inr": "23INR0290",
+     "old_date": "2026-12-01",
+     "old_mw": 255.3,
+     "class": "now_later",
+     "new_date": null,
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "ANATOLE RENEWABLE ENERGY STORAGE",
+     "inr": "24INR0355",
+     "old_date": "2027-03-31",
+     "old_mw": 207.8,
+     "class": "now_later",
+     "new_date": "2028-06-30",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "ROCKEFELLER STORAGE",
+     "inr": "22INR0239",
+     "old_date": "2027-06-01",
+     "old_mw": 206.8,
+     "class": "now_later",
+     "new_date": "2030-06-15",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "SOWERS STORAGE",
+     "inr": "22INR0552",
+     "old_date": "2026-12-29",
+     "old_mw": 203.9,
+     "class": "now_later",
+     "new_date": "2029-06-11",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    }
+   ]
+  },
+  "solar": {
+   "planned_mw_dec2025": 14857.4,
+   "mw": {
+    "in_service": 5482.1,
+    "still_due": 2512.8,
+    "now_later": 5639.6,
+    "not_found": 1222.9
+   },
+   "share": {
+    "in_service": 0.369,
+    "still_due": 0.1691,
+    "now_later": 0.3796,
+    "not_found": 0.0823
+   },
+   "largest_later_or_not_found": [
+    {
+     "unit": "RENEGADE PROJECT",
+     "inr": "20INR0255",
+     "old_date": "2027-04-17",
+     "old_mw": 515.7,
+     "class": "now_later",
+     "new_date": "2028-11-01",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "AUSTIN BAYOU SOLAR",
+     "inr": "25INR0102",
+     "old_date": "2027-06-01",
+     "old_mw": 502.5,
+     "class": "now_later",
+     "new_date": "2029-06-01",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "CALICHE MOUND SOLAR",
+     "inr": "23INR0056",
+     "old_date": "2026-10-10",
+     "old_mw": 406.6,
+     "class": "now_later",
+     "new_date": "2027-10-26",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "TORMES SOLAR",
+     "inr": "22INR0437",
+     "old_date": "2027-03-31",
+     "old_mw": 356.6,
+     "class": "now_later",
+     "new_date": "2027-06-30",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "ROWDY CREEK SOLAR",
+     "inr": "24INR0186",
+     "old_date": "2027-04-01",
+     "old_mw": 351.8,
+     "class": "now_later",
+     "new_date": "2027-12-29",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "NABATOTO SOLAR NORTH",
+     "inr": "21INR0428",
+     "old_date": "2027-05-01",
+     "old_mw": 321.3,
+     "class": "now_later",
+     "new_date": "2027-06-15",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "SISTERS SOLAR",
+     "inr": "21INR0265",
+     "old_date": "2027-05-31",
+     "old_mw": 301.6,
+     "class": "now_later",
+     "new_date": "2028-09-23",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "JAGUAR SOLAR",
+     "inr": "24INR0038",
+     "old_date": "2027-02-11",
+     "old_mw": 300.0,
+     "class": "now_later",
+     "new_date": "2028-03-01",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    }
+   ]
+  },
+  "wind": {
+   "planned_mw_dec2025": 1340.4,
+   "mw": {
+    "in_service": 881.7,
+    "still_due": 0,
+    "now_later": 458.7,
+    "not_found": 0
+   },
+   "share": {
+    "in_service": 0.6578,
+    "still_due": 0.0,
+    "now_later": 0.3422,
+    "not_found": 0.0
+   },
+   "largest_later_or_not_found": [
+    {
+     "unit": "GOODNIGHT WIND II",
+     "inr": "23INR0637",
+     "old_date": "2027-01-09",
+     "old_mw": 259.2,
+     "class": "now_later",
+     "new_date": "2027-06-06",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "MONTE ALTO 2 WIND",
+     "inr": "19INR0023",
+     "old_date": "2027-06-01",
+     "old_mw": 199.5,
+     "class": "now_later",
+     "new_date": "2028-12-31",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    }
+   ]
+  },
+  "storage_solar_wind": {
+   "planned_mw_dec2025": 29434.3,
+   "mw": {
+    "in_service": 12719.2,
+    "still_due": 3745.1,
+    "now_later": 10416.4,
+    "not_found": 2553.6
+   },
+   "share": {
+    "in_service": 0.4321,
+    "still_due": 0.1272,
+    "now_later": 0.3539,
+    "not_found": 0.0868
+   }
+  }
+ },
+ "slip_summer_2028": {
+  "thermal": {
+   "planned_mw_dec2025": 2008.8,
+   "mw": {
+    "in_service": 1054.2,
+    "still_due": 845.6,
+    "now_later": 0,
+    "not_found": 109.0
+   },
+   "share": {
+    "in_service": 0.5248,
+    "still_due": 0.4209,
+    "now_later": 0.0,
+    "not_found": 0.0543
+   },
+   "largest_later_or_not_found": [
+    {
+     "unit": "WISE COUNTY POWER REPOWER (CT1, CT2)",
+     "inr": "20INR0286",
+     "old_date": "2026-05-01",
+     "old_mw": 109.0,
+     "class": "not_found",
+     "new_date": null,
+     "new_mw": 0.0,
+     "matched_by": null
+    }
+   ]
+  },
+  "storage": {
+   "planned_mw_dec2025": 19913.6,
+   "mw": {
+    "in_service": 6355.4,
+    "still_due": 6654.3,
+    "now_later": 4501.1,
+    "not_found": 2402.7
+   },
+   "share": {
+    "in_service": 0.3191,
+    "still_due": 0.3342,
+    "now_later": 0.226,
+    "not_found": 0.1207
+   },
+   "largest_later_or_not_found": [
+    {
+     "unit": "TEHUACANA CREEK BESS SLF",
+     "inr": "24INR0189",
+     "old_date": "2027-03-10",
+     "old_mw": 419.0,
+     "class": "not_found",
+     "new_date": null,
+     "new_mw": 0.0,
+     "matched_by": null
+    },
+    {
+     "unit": "OPERATION SUNSHINE STORAGE",
+     "inr": "26INR0357",
+     "old_date": "2028-03-12",
+     "old_mw": 409.8,
+     "class": "now_later",
+     "new_date": "2029-04-01",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "MCCAMEY'S CASTLE BATTERY",
+     "inr": "25INR0557",
+     "old_date": "2027-03-31",
+     "old_mw": 409.6,
+     "class": "now_later",
+     "new_date": "2029-06-03",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "IRON BELT ENERGY STORAGE",
+     "inr": "25INR0208",
+     "old_date": "2027-07-31",
+     "old_mw": 401.9,
+     "class": "not_found",
+     "new_date": null,
+     "new_mw": 0.0,
+     "matched_by": null
+    },
+    {
+     "unit": "ELIO BESS",
+     "inr": "25INR0103",
+     "old_date": "2027-08-05",
+     "old_mw": 317.2,
+     "class": "now_later",
+     "new_date": "2028-12-31",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "TWO FORKS BESS",
+     "inr": "24INR0198",
+     "old_date": "2027-06-30",
+     "old_mw": 309.8,
+     "class": "now_later",
+     "new_date": "2028-08-01",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "FIRST CAPITOL BESS",
+     "inr": "26INR0226",
+     "old_date": "2027-05-01",
+     "old_mw": 257.5,
+     "class": "now_later",
+     "new_date": "2028-11-30",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "SHEPARD ENERGY STORAGE",
+     "inr": "25INR0262",
+     "old_date": "2027-07-01",
+     "old_mw": 256.8,
+     "class": "now_later",
+     "new_date": "2028-06-30",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    }
+   ]
+  },
+  "solar": {
+   "planned_mw_dec2025": 24869.4,
+   "mw": {
+    "in_service": 6489.8,
+    "still_due": 11047.6,
+    "now_later": 5150.9,
+    "not_found": 2181.1
+   },
+   "share": {
+    "in_service": 0.261,
+    "still_due": 0.4442,
+    "now_later": 0.2071,
+    "not_found": 0.0877
+   },
+   "largest_later_or_not_found": [
+    {
+     "unit": "OPERATION SUNSHINE",
+     "inr": "26INR0255",
+     "old_date": "2028-03-12",
+     "old_mw": 603.2,
+     "class": "now_later",
+     "new_date": "2029-04-01",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "RENEGADE PROJECT",
+     "inr": "20INR0255",
+     "old_date": "2027-04-17",
+     "old_mw": 515.7,
+     "class": "now_later",
+     "new_date": "2028-11-01",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "AUSTIN BAYOU SOLAR",
+     "inr": "25INR0102",
+     "old_date": "2027-06-01",
+     "old_mw": 502.5,
+     "class": "now_later",
+     "new_date": "2029-06-01",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "HOLLOW BRANCH CREEK SOLAR",
+     "inr": "24INR0422",
+     "old_date": "2027-12-31",
+     "old_mw": 460.0,
+     "class": "now_later",
+     "new_date": "2028-06-30",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "MIDDLEBROOK SOLAR LIMITED LIABILITY COMPANY",
+     "inr": "24INR0418",
+     "old_date": "2027-08-13",
+     "old_mw": 316.2,
+     "class": "not_found",
+     "new_date": null,
+     "new_mw": 0.0,
+     "matched_by": null
+    },
+    {
+     "unit": "SISTERS SOLAR",
+     "inr": "21INR0265",
+     "old_date": "2027-05-31",
+     "old_mw": 301.6,
+     "class": "now_later",
+     "new_date": "2028-09-23",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "FELIX EAST SOLAR",
+     "inr": "27INR0007",
+     "old_date": "2027-07-31",
+     "old_mw": 301.4,
+     "class": "now_later",
+     "new_date": "2028-06-16",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "ALILA SOLAR",
+     "inr": "23INR0093",
+     "old_date": "2028-04-20",
+     "old_mw": 256.5,
+     "class": "not_found",
+     "new_date": null,
+     "new_mw": 0.0,
+     "matched_by": null
+    }
+   ]
+  },
+  "wind": {
+   "planned_mw_dec2025": 4553.0,
+   "mw": {
+    "in_service": 881.7,
+    "still_due": 2484.5,
+    "now_later": 1045.3,
+    "not_found": 141.5
+   },
+   "share": {
+    "in_service": 0.1937,
+    "still_due": 0.5457,
+    "now_later": 0.2296,
+    "not_found": 0.0311
+   },
+   "largest_later_or_not_found": [
+    {
+     "unit": "SIETE",
+     "inr": "20INR0047",
+     "old_date": "2028-01-03",
+     "old_mw": 492.8,
+     "class": "now_later",
+     "new_date": "2029-03-31",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "MONTE ALTO 2 WIND",
+     "inr": "19INR0023",
+     "old_date": "2027-06-01",
+     "old_mw": 199.5,
+     "class": "now_later",
+     "new_date": "2028-12-31",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "WATER VALLEY WIND ENERGY",
+     "inr": "20INR0247",
+     "old_date": "2027-12-15",
+     "old_mw": 180.0,
+     "class": "now_later",
+     "new_date": "2028-11-15",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "BLUEBONNET PRAIRIE WIND",
+     "inr": "25INR0247",
+     "old_date": "2027-07-15",
+     "old_mw": 173.0,
+     "class": "now_later",
+     "new_date": "2028-07-15",
+     "new_mw": 0.0,
+     "matched_by": "interconnection request number"
+    },
+    {
+     "unit": "MONTE ALTO I WIND",
+     "inr": "19INR0022",
+     "old_date": "2028-06-01",
+     "old_mw": 141.5,
+     "class": "not_found",
+     "new_date": null,
+     "new_mw": 0.0,
+     "matched_by": null
+    }
+   ]
+  },
+  "storage_solar_wind": {
+   "planned_mw_dec2025": 49335.9,
+   "mw": {
+    "in_service": 13726.9,
+    "still_due": 20186.4,
+    "now_later": 10697.3,
+    "not_found": 4725.3
+   },
+   "share": {
+    "in_service": 0.2782,
+    "still_due": 0.4092,
+    "now_later": 0.2168,
+    "not_found": 0.0958
+   }
+  }
+ },
+ "thermal_pipeline_dec2026": {
+  "units": [
+   {
+    "unit": "ENCHANTED ROCK NEWPP",
+    "inr": "22INR0546",
+    "tech": "IC",
+    "fuel": "GAS",
+    "county": "HARRIS",
+    "zone": "HOUSTON",
+    "in_service": "2026-02-28",
+    "installed_mw": 30.0,
+    "tef": false,
+    "summer_mw": {
+     "2027": 30.0,
+     "2028": 30.0,
+     "2029": 30.0,
+     "2030": 30.0,
+     "2031": 30.0
+    }
+   },
+   {
+    "unit": "COYOTE SPRINGS AGR1",
+    "inr": "24INR0645",
+    "tech": "IC",
+    "fuel": "DIESEL",
+    "county": "REEVES",
+    "zone": "WEST",
+    "in_service": "2026-06-23",
+    "installed_mw": 9.9,
+    "tef": false,
+    "summer_mw": {
+     "2027": 9.9,
+     "2028": 9.9,
+     "2029": 9.9,
+     "2030": 9.9,
+     "2031": 9.9
+    }
+   },
+   {
+    "unit": "SADDLEBACK AGR1",
+    "inr": "24INR0646",
+    "tech": "IC",
+    "fuel": "DIESEL",
+    "county": "REEVES",
+    "zone": "WEST",
+    "in_service": "2026-06-23",
+    "installed_mw": 9.9,
+    "tef": false,
+    "summer_mw": {
+     "2027": 9.9,
+     "2028": 9.9,
+     "2029": 9.9,
+     "2030": 9.9,
+     "2031": 9.9
+    }
+   },
+   {
+    "unit": "ELK UNIT 4",
+    "inr": "27INR0181",
+    "tech": "GT",
+    "fuel": "GAS",
+    "county": "HALE",
+    "zone": "PANHANDLE",
+    "in_service": "2027-02-28",
+    "installed_mw": 210.0,
+    "tef": false,
+    "summer_mw": {
+     "2027": 201.0,
+     "2028": 201.0,
+     "2029": 201.0,
+     "2030": 201.0,
+     "2031": 201.0
+    }
+   },
+   {
+    "unit": "GRAPHIC PACKAGING GAS",
+    "inr": "26INR0111",
+    "tech": "GT",
+    "fuel": "GAS",
+    "county": "MCLENNAN",
+    "zone": "NORTH",
+    "in_service": "2027-03-04",
+    "installed_mw": 43.4,
+    "tef": false,
+    "summer_mw": {
+     "2027": 43.4,
+     "2028": 43.4,
+     "2029": 43.4,
+     "2030": 43.4,
+     "2031": 43.4
+    }
+   },
+   {
+    "unit": "COYANOSA GAS",
+    "inr": "25INR0711",
+    "tech": "IC",
+    "fuel": "GAS",
+    "county": "WINKLER",
+    "zone": "WEST",
+    "in_service": "2027-03-05",
+    "installed_mw": 9.9,
+    "tef": false,
+    "summer_mw": {
+     "2027": 9.9,
+     "2028": 9.9,
+     "2029": 9.9,
+     "2030": 9.9,
+     "2031": 9.9
+    }
+   },
+   {
+    "unit": "ROCK ISLAND GENERATING (TEF)",
+    "inr": "27INR0321",
+    "tech": "IC",
+    "fuel": "GAS",
+    "county": "COLORADO",
+    "zone": "SOUTH",
+    "in_service": "2027-06-01",
+    "installed_mw": 121.8,
+    "tef": true,
+    "summer_mw": {
+     "2027": 121.8,
+     "2028": 121.8,
+     "2029": 121.8,
+     "2030": 121.8,
+     "2031": 121.8
+    }
+   },
+   {
+    "unit": "TOLIVAR POWER PLANT (TEF)",
+    "inr": "27INR0297",
+    "tech": "IC",
+    "fuel": "GAS",
+    "county": "REEVES",
+    "zone": "WEST",
+    "in_service": "2027-06-11",
+    "installed_mw": 224.5,
+    "tef": true,
+    "summer_mw": {
+     "2027": 0.0,
+     "2028": 224.5,
+     "2029": 224.5,
+     "2030": 224.5,
+     "2031": 224.5
+    }
+   },
+   {
+    "unit": "TOLIVAR POWER PLANT PHASE 2",
+    "inr": "28INR0413",
+    "tech": "IC",
+    "fuel": "GAS",
+    "county": "REEVES",
+    "zone": "WEST",
+    "in_service": "2027-09-29",
+    "installed_mw": 224.5,
+    "tef": false,
+    "summer_mw": {
+     "2027": 0.0,
+     "2028": 224.5,
+     "2029": 224.5,
+     "2030": 224.5,
+     "2031": 224.5
+    }
+   },
+   {
+    "unit": "RAYBURN ENERGY STATION II GAS (TEF)",
+    "inr": "28INR0108",
+    "tech": "GT",
+    "fuel": "GAS",
+    "county": "GRAYSON",
+    "zone": "NORTH",
+    "in_service": "2028-02-26",
+    "installed_mw": 570.0,
+    "tef": true,
+    "summer_mw": {
+     "2027": 0.0,
+     "2028": 570.0,
+     "2029": 570.0,
+     "2030": 570.0,
+     "2031": 570.0
+    }
+   },
+   {
+    "unit": "CEDAR BAYOU 5 (TEF)",
+    "inr": "23INR0029",
+    "tech": "CC",
+    "fuel": "GAS",
+    "county": "CHAMBERS",
+    "zone": "HOUSTON",
+    "in_service": "2028-03-31",
+    "installed_mw": 721.0,
+    "tef": true,
+    "summer_mw": {
+     "2027": 0.0,
+     "2028": 674.0,
+     "2029": 674.0,
+     "2030": 674.0,
+     "2031": 674.0
+    }
+   },
+   {
+    "unit": "NRG GREENS BAYOU 6 (TEF)",
+    "inr": "24INR0410",
+    "tech": "GT",
+    "fuel": "GAS",
+    "county": "HARRIS",
+    "zone": "HOUSTON",
+    "in_service": "2028-05-01",
+    "installed_mw": 455.0,
+    "tef": true,
+    "summer_mw": {
+     "2027": 0.0,
+     "2028": 442.0,
+     "2029": 442.0,
+     "2030": 442.0,
+     "2031": 442.0
+    }
+   },
+   {
+    "unit": "VAST SANDS POWER I (TEF)",
+    "inr": "28INR0105",
+    "tech": "GT",
+    "fuel": "GAS",
+    "county": "WARD",
+    "zone": "WEST",
+    "in_service": "2028-05-01",
+    "installed_mw": 440.0,
+    "tef": true,
+    "summer_mw": {
+     "2027": 0.0,
+     "2028": 440.0,
+     "2029": 440.0,
+     "2030": 440.0,
+     "2031": 440.0
+    }
+   },
+   {
+    "unit": "VAST SANDS POWER II (TEF)",
+    "inr": "28INR0109",
+    "tech": "GT",
+    "fuel": "GAS",
+    "county": "WARD",
+    "zone": "WEST",
+    "in_service": "2028-06-30",
+    "installed_mw": 440.0,
+    "tef": true,
+    "summer_mw": {
+     "2027": 0.0,
+     "2028": 0.0,
+     "2029": 440.0,
+     "2030": 440.0,
+     "2031": 440.0
+    }
+   },
+   {
+    "unit": "BASRANCH (TEF)",
+    "inr": "25INR0008",
+    "tech": "CC",
+    "fuel": "GAS",
+    "county": "WARD",
+    "zone": "WEST",
+    "in_service": "2028-12-01",
+    "installed_mw": 1390.0,
+    "tef": true,
+    "summer_mw": {
+     "2027": 0.0,
+     "2028": 0.0,
+     "2029": 1300.0,
+     "2030": 1300.0,
+     "2031": 1300.0
+    }
+   },
+   {
+    "unit": "LIMITLESS ENERGY HUB II",
+    "inr": "27INR0582",
+    "tech": "CC",
+    "fuel": "GAS",
+    "county": "WILBARGER",
+    "zone": "WEST",
+    "in_service": "2028-12-01",
+    "installed_mw": 1238.2,
+    "tef": false,
+    "summer_mw": {
+     "2027": 0.0,
+     "2028": 0.0,
+     "2029": 1017.0,
+     "2030": 1017.0,
+     "2031": 1017.0
+    }
+   },
+   {
+    "unit": "LIATRIS FLEXIBLE GAS",
+    "inr": "26INR0408",
+    "tech": "GT",
+    "fuel": "GAS",
+    "county": "BRAZORIA",
+    "zone": "COASTAL",
+    "in_service": "2029-02-01",
+    "installed_mw": 204.7,
+    "tef": false,
+    "summer_mw": {
+     "2027": 0.0,
+     "2028": 0.0,
+     "2029": 204.7,
+     "2030": 204.7,
+     "2031": 204.7
+    }
+   }
+  ],
+  "by_summer": {
+   "2027": {
+    "all_mw": 425.9,
+    "gas_mw": 406.1,
+    "tef_mw": 121.8
+   },
+   "2028": {
+    "all_mw": 3000.9,
+    "gas_mw": 2981.1,
+    "tef_mw": 2472.3
+   },
+   "2029": {
+    "all_mw": 5962.6,
+    "gas_mw": 5942.8,
+    "tef_mw": 4212.3
+   },
+   "2030": {
+    "all_mw": 5962.6,
+    "gas_mw": 5942.8,
+    "tef_mw": 4212.3
+   },
+   "2031": {
+    "all_mw": 5962.6,
+    "gas_mw": 5942.8,
+    "tef_mw": 4212.3
+   }
+  },
+  "gas_installed_mw": 6323.0
+ },
+ "queue_by_fuel_2026": {
+  "months": {
+   "2026-04": {
+    "requests": 1965,
+    "total_mw": 453168,
+    "solar_mw": 163479,
+    "wind_mw": 48349,
+    "battery_mw": 171106,
+    "gas_mw": 64746,
+    "file": "ERCOT-Monthly-Operational-Overview-April-2026.pdf"
+   },
+   "2026-08": {
+    "requests": 1890,
+    "total_mw": 454471,
+    "solar_mw": 156289,
+    "wind_mw": 48131,
+    "battery_mw": 164417,
+    "gas_mw": 81704,
+    "file": "ERCOT-Monthly-Operational-Overview-August-2026.pdf"
+   },
+   "2026-02": {
+    "requests": 2008,
+    "total_mw": 453562,
+    "solar_mw": 162927,
+    "wind_mw": 47793,
+    "battery_mw": 177642,
+    "gas_mw": 60715,
+    "file": "ERCOT-Monthly-Operational-Overview-February-2026.pdf"
+   },
+   "2026-05": {
+    "requests": 1960,
+    "total_mw": 458301,
+    "solar_mw": 163091,
+    "wind_mw": 48275,
+    "battery_mw": 171567,
+    "gas_mw": 70679,
+    "file": "ERCOT-Monthly-Operational-Overview-Final-May-2026.pdf"
+   },
+   "2026-01": {
+    "requests": 2008,
+    "total_mw": 450306,
+    "solar_mw": 162067,
+    "wind_mw": 47961,
+    "battery_mw": 178703,
+    "gas_mw": 57403,
+    "file": "ERCOT-Monthly-Operational-Overview-January-2026.pdf"
+   },
+   "2026-07": {
+    "requests": 1906,
+    "total_mw": 456578,
+    "solar_mw": 157953,
+    "wind_mw": 48782,
+    "battery_mw": 165734,
+    "gas_mw": 80180,
+    "file": "ERCOT-Monthly-Operational-Overview-July-2026.pdf"
+   },
+   "2026-06": {
+    "requests": 1949,
+    "total_mw": 462785,
+    "solar_mw": 161554,
+    "wind_mw": 47991,
+    "battery_mw": 170945,
+    "gas_mw": 77607,
+    "file": "ERCOT-Monthly-Operational-Overview-June-2026.pdf"
+   },
+   "2026-03": {
+    "requests": 2013,
+    "total_mw": 458156,
+    "solar_mw": 165251,
+    "wind_mw": 48089,
+    "battery_mw": 176745,
+    "gas_mw": 63900,
+    "file": "ERCOT-Monthly-Operational-Overview-March-2026.pdf"
+   },
+   "2026-11": {
+    "requests": 1855,
+    "total_mw": 465774,
+    "solar_mw": 155782,
+    "wind_mw": 50813,
+    "battery_mw": 160098,
+    "gas_mw": 94431,
+    "file": "ERCOT-Monthly-Operational-Overview-November-2026.pdf"
+   },
+   "2026-10": {
+    "requests": 1847,
+    "total_mw": 461414,
+    "solar_mw": 151798,
+    "wind_mw": 49781,
+    "battery_mw": 160102,
+    "gas_mw": 95032,
+    "file": "ERCOT-Monthly-Operational-Overview-October-2026.pdf"
+   },
+   "2026-09": {
+    "requests": 1874,
+    "total_mw": 453782,
+    "solar_mw": 155123,
+    "wind_mw": 49746,
+    "battery_mw": 162580,
+    "gas_mw": 81034,
+    "file": "ERCOT-Monthly-Operational-Overview-September.pdf"
+   }
+  },
+  "first": "2026-01",
+  "last": "2026-11",
+  "change_mw": {
+   "total_mw": 15468,
+   "solar_mw": -6285,
+   "wind_mw": 2852,
+   "battery_mw": -18605,
+   "gas_mw": 37028
+  }
+ },
+ "monthly_peak_mw_2026": {
+  "2026-01": 75572,
+  "2026-02": 69612,
+  "2026-03": 66515,
+  "2026-04": 74603,
+  "2026-05": 77822,
+  "2026-06": 82772,
+  "2026-07": 91134,
+  "2026-08": 90817,
+  "2026-09": 86647,
+  "2026-10": 81487,
+  "2026-11": 66103
+ },
+ "model_check": {
+  "ours_gw": {
+   "2026": [
+    1.0,
+    1.6,
+    2.4
+   ],
+   "2027": [
+    2.0,
+    3.8,
+    6.0
+   ],
+   "2028": [
+    2.5,
+    4.8,
+    8.0
+   ]
+  },
+  "our_new_load_by_summer_mw": {
+   "2027": {
+    "p10": 1095.0,
+    "p50": 1995.0,
+    "p90": 3095.0
+   },
+   "2028": {
+    "p10": 3535.0,
+    "p50": 6485.0,
+    "p90": 10285.0
+   }
+  },
+  "room_at_summer_net_peak_mw": {
+   "2027": 15106.594,
+   "2028": 20142.279
+  },
+  "room_covers_our_p90": {
+   "2027": true,
+   "2028": true
+  },
+  "tight_case": {
+   "share_of_year_by_summer_peak": 1.0,
+   "weather_band_mw": 2000.0,
+   "2027": {
+    "our_new_load_p90_mw": 6190.0,
+    "room_less_weather_band_mw": 13106.594,
+    "covers": true,
+    "net_peak_margin_p90": 0.08357
+   },
+   "2028": {
+    "our_new_load_p90_mw": 14380.0,
+    "room_less_weather_band_mw": 18142.279,
+    "covers": true,
+    "net_peak_margin_p90": 0.040867
+   }
+  },
+  "room_at_reference_margins": {
+   "2027": {
+    "zero": {
+     "margin": 0.0,
+     "room_mw": 15106.594,
+     "covers_p50": true,
+     "covers_p90": true
+    },
+    "reference_now": {
+     "margin": 0.1375,
+     "room_mw": 4266.031,
+     "covers_p50": true,
+     "covers_p90": true
+    },
+    "reference_proposed": {
+     "margin": 0.22,
+     "room_mw": -1065.393,
+     "covers_p50": false,
+     "covers_p90": false
+    }
+   },
+   "2028": {
+    "zero": {
+     "margin": 0.0,
+     "room_mw": 20142.279,
+     "covers_p50": true,
+     "covers_p90": true
+    },
+    "reference_now": {
+     "margin": 0.1375,
+     "room_mw": 8559.168,
+     "covers_p50": true,
+     "covers_p90": false
+    },
+    "reference_proposed": {
+     "margin": 0.22,
+     "room_mw": 2862.555,
+     "covers_p50": false,
+     "covers_p90": false
+    }
+   }
+  },
+  "reference_margins": {
+   "now": 0.1375,
+   "proposed": 0.22,
+   "label": "F",
+   "source": "supply/grid/inputs/grid_inputs.json, ERCOT basis (WS19, WP37): ERCOT proposes a 22% summer reference reserve margin (13.75% now)",
+   "_note": "ERCOT's approvals rest on transmission studies (Batch Zero), not on the reserve margin [I]; a margin below the reference raises the odds of emergency events, in which SB6 lets ERCOT curtail new large loads."
+  },
+  "dispatchable_planned_by_summer_mw": {
+   "2027": 425.9,
+   "2028": 3000.9,
+   "2029": 5962.6
+  },
+  "our_ercot_dc_adds_2027_2028_p50_mw": 8600.0,
+  "gas_queue_to_gas_planned": 14.935,
+  "basis": "[E] Room = rebuilt capacity at the summer net-peak hour (HE21) on the December 2026 list less the actuals-based load held at 2026-11 (base load, the large load drawn at the July 2026 peak, and drawn growth to 2026-11); our new load = half of each year's ERCOT data-center adds by the summer peak at full draw, plus non-data-center large load at the 2026 pace. [I] If the room is larger than our P90 new load, generation is not what limits our ERCOT path in that year at a zero margin; the margins say how thin it gets."
+ },
+ "signposts": [
+  "ERCOT's May 2027 CDR: the first reserve margin since December 2025, on the LTLF built from the Batch Zero list",
+  "ERCOT's next generation resource list (May 2027): how much of the storage and solar now due by June 2027 is in service",
+  "Gas projects in ERCOT's interconnection queue (monthly overview) against gas with signed agreements in the resource list"
+ ]
+}

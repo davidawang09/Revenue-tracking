@@ -1,0 +1,82 @@
+{
+ "_note": "Hand-kept inputs for gov/ercot_gen_forecast.py (WP85). The three ERCOT workbooks and the monthly overview PDFs are read by the script; this file holds their URLs, the filing facts that are not in the workbooks, and the few assumptions of the actuals-based load path. Labels: F = read from the named ERCOT or PUCT document; E = our estimate.",
+ "sources": {
+  "resource_page": "https://www.ercot.com/gridinfo/resource",
+  "dec2025_cdr": {
+   "file": "CapacityDemandandReservesReport_December2025.xlsx",
+   "url": "https://www.ercot.com/files/docs/2025/12/19/CapacityDemandandReservesReport_December2025.xlsx",
+   "pdf": "https://www.ercot.com/files/docs/2025/12/19/CapacityDemandandReservesReport_December2025.pdf",
+   "posted": "2025-12-19",
+   "what": "ERCOT's last full Capacity, Demand and Reserves report (CDR): load forecast, resource list and planning reserve margins, 2026-2030",
+   "label": "F"
+  },
+  "may2026": {
+   "file": "Generation_Resource_Forecast_May2026.xlsx",
+   "url": "https://www.ercot.com/files/docs/2026/05/18/Generation_Resource_Forecast_May2026.xlsx",
+   "posted": "2026-05-18",
+   "what": "ERCOT's May 2026 Generation Resource report, released in place of the May 2026 CDR (April 2026 snapshot; no load forecast and no reserve margin)",
+   "label": "F"
+  },
+  "dec2026": {
+   "file": "Generation_Resource_Forecast_December2026.xlsx",
+   "url": "https://www.ercot.com/files/docs/2026/12/18/Generation_Resource_Forecast_December2026.xlsx",
+   "posted": "2026-12-18",
+   "what": "ERCOT's December 2026 Generation Resource Capacity Forecast, released in place of the December 2026 CDR (snapshot of 30 November 2026; no load forecast and no reserve margin)",
+   "label": "F"
+  },
+  "puct_motion_2026_11_17": {
+   "url": "https://interchange.puc.texas.gov/Documents/55999_313_1703163.PDF",
+   "what": "ERCOT's motion for good cause exceptions for the December 2026 CDR (PUCT Project No. 55999, item 313, filed 17 November 2026)",
+   "label": "F"
+  },
+  "puct_order_2026_12_17": {
+   "url": "https://interchange.puc.texas.gov/Documents/55999_325_1711283.PDF",
+   "what": "PUCT order granting the good cause exceptions (Project No. 55999, item 325, filed 17 December 2026)",
+   "label": "F"
+  },
+  "puct_request_2026_05_18": {
+   "url": "https://interchange.puc.texas.gov/Documents/55999_240_1645523.PDF",
+   "what": "ERCOT's request for good cause exceptions for the May 2026 CDR and the 2026 Regional Transmission Plan (Project No. 55999, item 240, filed 18 May 2026)",
+   "label": "F"
+  }
+ },
+ "filings": {
+  "no_cdr_since": "2025-12-19",
+  "skipped": ["May 2026 CDR (PUCT order of 18 June 2026)", "December 2026 CDR (PUCT order of 17 December 2026)"],
+  "reason": "ERCOT has no long-term load forecast (LTLF): the forecast waits for the Batch Zero list of large loads. In May 2026 ERCOT expected the Batch Zero load forecast in mid-August 2026; in November 2026 it said the LTLF will not be final until at least early 2027.",
+  "next_cdr": "May 2027 (the PUCT order: the LTLF will be final close to the time the May 2027 CDR is prepared)",
+  "label": "F"
+ },
+ "peak_2026": {
+  "mw": 91134,
+  "date": "2026-07-22",
+  "hour_ending": 18,
+  "ercot_word": "unofficial all-time peak demand record",
+  "previous_record_mw": 85508,
+  "source": "july",
+  "label": "F"
+ },
+ "path": {
+  "_note": "Actuals-based load path (E). Base load = ERCOT's December 2025 firm load less its own new large-load forecast. New large load at the July 2026 peak = ERCOT's 2026 large-load forecast less the 2026 peak shortfall (forecast less actual, both net of rooftop solar), so the shortfall is read as large load that did not come; weather is not split out (the weather band moves the shortfall by the stated GW). From August 2026: drawn large-load growth in ERCOT's own overviews to the last month we hold, then half of each year's data-center adds by each summer peak, at full draw, plus non-data-center large load at the 2026 pace (WP84).",
+  "dc_draw_at_peak": 1.0,
+  "share_of_year_by_summer_peak": 0.5,
+  "weather_band_gw": 2.0,
+  "label": "E"
+ },
+ "hours": {
+  "summer": {"peak": "HE17 (5 p.m. CST)", "net": "HE21 (9 p.m. CST)"},
+  "winter": {"peak": "HE8 (8 a.m. CST)", "net": "HE19 (7 p.m. CST)"}
+ },
+ "reference_margins": {
+  "now": 0.1375,
+  "proposed": 0.22,
+  "label": "F",
+  "source": "supply/grid/inputs/grid_inputs.json, ERCOT basis (WS19, WP37): ERCOT proposes a 22% summer reference reserve margin (13.75% now)",
+  "_note": "ERCOT's approvals rest on transmission studies (Batch Zero), not on the reserve margin [I]; a margin below the reference raises the odds of emergency events, in which SB6 lets ERCOT curtail new large loads."
+ },
+ "signposts": [
+  "ERCOT's May 2027 CDR: the first reserve margin since December 2025, on the LTLF built from the Batch Zero list",
+  "ERCOT's next generation resource list (May 2027): how much of the storage and solar now due by June 2027 is in service",
+  "Gas projects in ERCOT's interconnection queue (monthly overview) against gas with signed agreements in the resource list"
+ ]
+}
