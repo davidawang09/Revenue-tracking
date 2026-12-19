@@ -1,0 +1,25 @@
+{
+  "_about": "WP62 (2026-12-19): the money tests together, beside the power shocks. The four money tests of WP58-WP61 each moved one part of our 2027-2028 money; this file names their median cases as units, says how they combine buyer by buyer, and lists the upside cases. Hand-kept: edit with exact replaces. Every number comes from an earlier output (named per unit); the combination rules are [E]. Read by supply/money/money_ladder.py; feeds no model.",
+  "units": {
+    "oracle_plan": {"name": "Oracle builds at its guided pace", "test": "WP61", "source": "supply/money/out/funding_check.json", "path": ["cases", "cases", "oracle_plan"], "label": "E"},
+    "closed": {"name": "Bond and stock markets shut in 2027-2028 (median)", "test": "WP61", "source": "supply/money/out/funding_check.json", "path": ["cases", "cases", "closed_p50"], "label": "E"},
+    "neo_p10": {"name": "Neocloud capex at its P10 after the rent turn", "test": "WP58", "source": "supply/credit/out/gpu_rent_check.json", "path": ["money_cases", "cases", "neo_p10_path"], "label": "E"},
+    "bookings_p10": {"name": "Cloud bookings at the low end of the latest quarter's pace (2028)", "test": "WP59", "source": "supply/money/out/backlog_check.json", "path": ["cases", "cases", "q3_pace_p10"], "label": "E"},
+    "labs_p50": {"name": "OpenAI and Anthropic pay only what their plans allow; hosts cut purchases (median)", "test": "WP60", "source": "supply/money/out/lab_payer_check.json", "path": ["cases", "cases", "p50"], "label": "E"},
+    "labs_p90": {"name": "The labs fall short: 90th percentile of the cut", "test": "WP60", "source": "supply/money/out/lab_payer_check.json", "path": ["cases", "cases", "labs_short"], "label": "E"},
+    "fcf_zero_2028": {"name": "Alphabet, Amazon, Microsoft and Meta hold free cash flow at zero in 2028; Oracle at its pace", "test": "WP61", "source": "supply/money/out/funding_check.json", "path": ["cases", "cases", "fcf_zero_2028"], "label": "E"},
+    "fcf_zero_2027_2028": {"name": "The same choice from 2027", "test": "WP61", "source": "supply/money/out/funding_check.json", "path": ["cases", "cases", "fcf_zero_2027_2028"], "label": "E"},
+    "bookings_12m": {"name": "Cloud bookings back at the 12-month pace (2028)", "test": "WP59", "source": "supply/money/out/backlog_check.json", "path": ["cases", "cases", "pace_12m_p50"], "label": "E", "side": "up"}
+  },
+  "combos": {
+    "weak_no_choice": {"name": "Money weak, no capex choice: labs pay their plans, Oracle at its pace, neocloud capex at P10", "units": ["labs_p50", "oracle_plan", "neo_p10"], "fcf_years": []},
+    "disappoint_2028": {"name": "Returns disappoint in 2028: the weak case plus the four holding free cash flow at zero in 2028", "units": ["labs_p50", "oracle_plan", "neo_p10", "fcf_zero_2028"], "fcf_years": ["2028"]},
+    "disappoint_2027": {"name": "Returns disappoint from 2027: the weak case plus the four holding free cash flow at zero in 2027 and 2028", "units": ["labs_p50", "oracle_plan", "neo_p10", "fcf_zero_2027_2028"], "fcf_years": ["2027", "2028"]}
+  },
+  "combo_rule": "E. By buyer and year, medians. Each lab's median cut (WP60) is spread over its hosts by its purchases that year, scaled so the two labs sum to WP60's median for both. At Alphabet, Amazon, Microsoft and Meta the cut is the larger of the labs' cut there and the free-cash-flow cut (WP61 company median) plus the labs' unpaid bill at that host, turned into GW at the host's cash capex (only where the free-cash-flow rule cuts at the median). At Oracle it is the larger of the labs' cut there and the guided-pace cut plus the unpaid bill (Oracle's outside money is capped, so a lower cash flow lowers its capex). At the neoclouds it is the larger of the labs' cut and the neocloud P10 cut. Other hosts take the labs' cut. Each lab's unpaid bill is its median bill x (1 - its median scaled coverage), as in WP61's link to WP60.",
+  "hosts_map": {"Oracle": "Oracle", "Microsoft": "Microsoft", "Amazon": "Amazon", "Alphabet": "Alphabet", "Neoclouds": "Neoclouds", "OpenAI (direct)": "OpenAI (direct)", "Anthropic (direct)": "Anthropic (direct)", "SpaceX/xAI": "SpaceX/xAI", "Sovereign, enterprise, other": "Sovereign, enterprise, other"},
+  "ig4": ["Alphabet", "Amazon", "Microsoft", "Meta"],
+  "room": {"target": 0.5, "f_low": 0.6, "f_high": 1.6, "iterations": 14, "basis": "E. The money factor on our chip path (2027 alone or 2028 alone) at which the reconciled chance that chips are the limit crosses one half, found by bisection; the base model's flips are searched the same way."},
+  "power_ladder": {"source": "supply/screen/out/shocks.json", "basis": "As stored (WP34, WP35, WP42): each power shock cuts the grid line of the gap model's draws in the 20 worlds of the reconciliation; combinations add units and are upper bounds."},
+  "ample_side": {"source": "chain/out/chain.json step8_tokens.money_link", "basis": "WP57: the reconciled chance when money is ample (the reconciliation's money x 1.3 and physical-ceiling chip paths), for reference."}
+}

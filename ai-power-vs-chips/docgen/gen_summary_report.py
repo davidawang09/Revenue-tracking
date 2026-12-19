@@ -86,6 +86,7 @@ GRI = J("supply/credit/inputs/gpu_rent_inputs.json")
 BK = J("supply/money/out/backlog_check.json")      # the five cloud sellers' backlog against our money (supply/money/backlog_check.py; WP59)
 LP = J("supply/money/out/lab_payer_check.json")    # the labs' compute bills against their plans (supply/money/lab_payer_check.py; WP60)
 FC = J("supply/money/out/funding_check.json")      # the five big cloud buyers' capex against their cash flow and funding room (supply/money/funding_check.py; WP61)
+MLD = J("supply/money/out/money_ladder.json")     # the money tests together, beside the power shocks (supply/money/money_ladder.py; WP62)
 MS = J("supply/dram/out/street_check.json")     # memory makers: the Street and the share price against our memory path (supply/dram/street_check.py; WORKPLAN row 46)     # market prices against our map (supply/credit/market_check.py; WORKPLAN row 45)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
@@ -1280,6 +1281,8 @@ def street_tokens():
     lc, lk = LP["both_labs"]["coverage_scaled_p10_p50_p90"], LP["both_labs"]["money_cut_gw_p10_p50_p90"]
     lpc = LP["cases"]["cases"]["p50"]
     fcz, fcl = FC["cases"]["cases"], FC["cuts"]["closed"]["total_gw_p10_p50_p90"]
+    mwk, md27, mbs = MLD["combos"]["weak_no_choice"], MLD["combos"]["disappoint_2027"], MLD["base"]
+    mr28, mpr = MLD["room"]["reconciled_2028_to_power"], _mlad_ranges()["power"]
     return f"""<p>{lb('I')} <b>Scarce tokens are the best case against our money view; they matter most in 2028.</b></p>
 <ul class="pts">
 <li>At the latest 4{NDASH}6× a year, token demand outgrows the fleet in 2028 in {pcr(tk['p_short_base']['4x'], tk['p_short_base']['6x'])} of draws (break-even {hu(tk['breakeven_growth_x_a_year_p50'], 2)}× a year; at 4× on Epoch{RSQ}s trends, {pcr(*sorted(tk['p_short_at_4x_epoch_trends']))}) {lb('E')}. Scarce tokens hold token prices and lab revenue, which fund capex beats {lb('I')}.</li>
@@ -1290,6 +1293,7 @@ def street_tokens():
 <li>Cloud backlogs give the order-book test, and they show no money shortfall. The five cloud sellers{RSQ} AI backlog pays for {hu(bf['gw_sold_p10_p50_p90'][1], 1)} GW on full contracts, {hu(bf['cover_of_2026_2027_build_p10_p50_p90'][1], 2)}{TIMES} what our money builds for them under contract in 2026{NDASH}2027. Bookings in the latest quarter ({hu(bf['gw_booked_per_yr_latest_q_pace_p10_p50_p90'][1], 1)} GW a year) about match their 2028 contracted build. Back at the 12-month pace, the 2028 chance that chips bind falls {hu(-bc['pace_12m_p50']['2028_delta']['p_chips_bind_pts'], 1)} points {lb('E')} (<a href="#backlog">section 1</a>).</li>
 <li>The labs{RSQ} own plans give the payer test, and they fall short in 2028. OpenAI{RSQ}s and Anthropic{RSQ}s plans cover {hu(lc['2027'][1], 2)} of the compute bill our money view implies for them in 2027 and {hu(lc['2028'][1], 2)} in 2028 (scaled so that 2026 is paid). Unless they beat their plans or raise more, our 2028 money falls {hu(lk['2028'][1], 1)} GW and the 2028 chance that chips bind rises {hu(lpc['2028_delta']['p_chips_bind_pts'], 1)} points {lb('E')} (<a href="#labpayer">section 1</a>).</li>
 <li>The cloud buyers{RSQ} cash flow gives the funding test: they can pay, so the risk is choice. Even with bond and stock markets shut in 2027{NDASH}2028, Alphabet, Amazon, Microsoft, Meta and Oracle leave only {hu(fcl['2027'][1], 1)} GW (2027) and {hu(fcl['2028'][1], 1)} GW (2028) of our money unpaid (P50). If the four investment-grade names hold free cash flow at zero in 2028, our 2028 money falls {hu(fcz['fcf_zero_2028']['cut_gw']['2028'], 1)} GW and the 2028 chance that chips bind rises {hu(fcz['fcf_zero_2028']['2028_delta']['p_chips_bind_pts'], 1)} points; if they also do it in 2027, the 2027 chance rises {hu(fcz['fcf_zero_2027_2028']['2027_delta']['p_chips_bind_pts'], 1)} points and the reconciled 2027 view turns to chips ({pc(FC['reconciled_2027']['now'])} to {pc(FC['reconciled_2027']['by_case']['fcf_zero_2027_2028']['p_chips_limit_reconciled'])}) {lb('E')} (<a href="#funding">section 1</a>).</li>
+<li>Taken together, the money tests lean the call but power decides it. With no capex choice (the labs pay only what their plans allow, Oracle builds at its guided pace, neocloud capex at its P10), our money falls {hu(mwk['cut_gw']['2027'], 1)} GW in 2027 and {hu(mwk['cut_gw']['2028'], 1)} GW in 2028, and the reconciled chance that chips are the limit goes from {pc(mbs['2027']['reconciled'])} to {pc(mwk['2027']['reconciled'])} (2027) and from {pc(mbs['2028']['reconciled'])} to {pc(mwk['2028']['reconciled'])} (2028). The named power shocks move it {hu(mpr['2027'][0])}{NDASH}{hu(mpr['2027'][1])} points in 2027 and {hu(mpr['2028'][0])}{NDASH}{hu(mpr['2028'][1])} points in 2028. Only a free-cash-flow choice from 2027 by the big four clouds turns 2027 to chips ({pc(md27['2027']['reconciled'])} with the weak case); 2028 turns to power only with about {pc(mr28['money_change_gw'] / MLD['money_gw_p50_all_buyers']['2028'])} more money {lb('E')} (<a href="#moneyladder">section 1</a>).</li>
 </ul>"""
 
 
@@ -1418,6 +1422,155 @@ def lab_payer_block():
 
 
 # ---------------------------------------------------------------- funding check (WP61, 19 December 2026) ----
+# ---------------------------------------------------------------- money against power (WP62) ----
+LADDER_POWER = [("standby_full", "Full generator cover (tail case)", "WP34", "alone", ("2027",)),
+                ("rystad", "Rystad: moratoriums into 2028", "WP34", "alone", ()),
+                ("no_new_texas_power_pro_rata", "No new Texas power in 2028", "WP12", "alone", ()),
+                ("standby_half", "Generator cover at half of load", "WP34", "alone", ()),
+                ("pjm_hold", "PJM states hold 2028 hookups", "WP35", "alone", ()),
+                ("sa", "SemiAnalysis moratorium count in 2027", "WP34", "alone", ()),
+                ("nova_hold", "Northern Virginia holds hookups, 2027" + NDASH + "28", "WP42", "alone", ()),
+                ("ercot_pause_to_end_2028", "ERCOT pauses new load to end-2028", "WP12", "alone", ()),
+                ("jupiter", "Jupiter slips a year", "WP34", "alone", ()),
+                ("bear_2028", "Rystad + Jupiter + half cover", "WP34", "together", ("2028",)),
+                ("pjm_hold_likely", "PJM hold + Jupiter + half cover", "WP35", "together", ()),
+                ("bear_2027", "SemiAnalysis count + Jupiter + half cover", "WP34", "together", ()),
+                ("holds_2028", "PJM hold + ERCOT pause, 2028", "WP35", "together", ())]
+LADDER_MONEY = [("fcf_zero_2027_2028", "Big four: free cash flow at zero from 2027", "alone", ()),
+                ("labs_p90", "Labs fall further short (P90)", "alone", ()),
+                ("labs_p50", "Labs pay only what their plans allow", "alone", ()),
+                ("fcf_zero_2028", "Big four: free cash flow at zero in 2028", "alone", ()),
+                ("neo_p10", "Neocloud capex at its P10", "alone", ()),
+                ("closed", "Bond and stock markets shut", "alone", ()),
+                ("oracle_plan", "Oracle builds at its guided pace", "alone", ()),
+                ("bookings_p10", "Cloud bookings at the low pace (2028)", "alone", ()),
+                ("bookings_12m", "Bookings back at the 12-month pace (upside)", "alone", ()),
+                ("disappoint_2027", "Weak case + free cash flow at zero from 2027", "together", ("2027", "2028")),
+                ("disappoint_2028", "Weak case + free cash flow at zero in 2028", "together", ()),
+                ("weak_no_choice", "Weak case: labs + Oracle + neoclouds", "together", ())]
+LAG_NOTE = {"pjm_hold": "a 2028 cut; the 2027 move comes through the install lag",
+            "holds_2028": "a 2028 cut; the 2027 move comes through the install lag",
+            "sa": "a 2027 cut; the 2028 move comes through the install lag"}
+
+
+def _mlad_ranges():
+    """Point ranges of the named shocks that cut each year (power: how far down; money: how far up), as in money_ladder.py."""
+    b = {y: MLD["base"][y]["reconciled"] for y in ("2027", "2028")}
+    out = {"power": {}, "money": {}, "combos": {}}
+    for y in ("2027", "2028"):
+        pw = [(b[y] - c["reconciled"][y]) * 100 for c in MLD["power_ladder"]["cases"] if c["cut_gw"].get(y, 0) > 0]
+        mn = [(c[y]["reconciled"] - b[y]) * 100 for c in MLD["singles"].values() if c["side"] == "down" and c["cut_gw"][y] > 0]
+        out["power"][y] = (min(pw), max(pw))
+        out["money"][y] = (min(mn), max(mn))
+        out["combos"][y] = max((c[y]["reconciled"] - b[y]) * 100 for c in MLD["combos"].values())
+    return out
+
+
+def _ladder_rows():
+    P = {c["id"]: c for c in MLD["power_ladder"]["cases"]}
+    S, C = MLD["singles"], MLD["combos"]
+    rows = []
+    for pid, nm, ts, kind, lab in LADDER_POWER:
+        c = P[pid]
+        rows.append(dict(side="power", kind=kind, name=nm, test=ts, v={y: c["reconciled"].get(y) for y in ("2027", "2028")},
+                         lab=lab, note=LAG_NOTE.get(pid)))
+    for mid, nm, kind, lab in LADDER_MONEY:
+        c = (C if kind == "together" else S)[mid]
+        rows.append(dict(side="money", kind=kind, name=nm, test="WP62" if kind == "together" else c["test"],
+                         v={y: (c[y]["reconciled"] if c["cut_gw"][y] != 0 else None) for y in ("2027", "2028")}, lab=lab, note=None))
+    return rows
+
+
+def chart_ladder():
+    """Each named shock's reconciled chance that chips are the limit, 2027 and 2028: power shocks grey, money shocks blue (WP62)."""
+    rows = _ladder_rows()
+    b = {y: MLD["base"][y]["reconciled"] for y in ("2027", "2028")}
+    W, rh, y0, pw, dmax = 880, 18, 84, 236, 0.75
+    X0 = {"2027": 330, "2028": 626}
+
+    def px(y, v):
+        return X0[y] + v / dmax * pw
+    ys, yy, prev = [], y0, None
+    for r in rows:
+        if prev is not None and r["side"] != prev["side"]:
+            yy += 36
+        elif prev is not None and r["kind"] != prev["kind"]:
+            yy += 8
+        ys.append(yy)
+        yy += rh
+        prev = r
+    yend = ys[-1] + 12
+    H = yend + 26
+    col = {"power": ("f-grey", "#b7bcc4"), "money": ("f-blue", "var(--s-blue)")}
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Reconciled chance that chips are the limit in 2027 and 2028 '
+         f'for each named power and money shock. The text around the chart gives the ranges.">']
+    mfirst = ys[[r["side"] for r in rows].index("money")]
+    for side, yh, txt in (("power", y0 - 22, f"Power shocks (WP12, WP34{NDASH}WP42)"), ("money", mfirst - 22, f"Money shocks (WP58{NDASH}WP62)")):
+        o.append(f'<circle class="{col[side][0]}" cx="16" cy="{yh - 4}" r="4.5"/>')
+        o.append(f'<text class="xl" x="27" y="{yh}">{txt}</text>')
+    for y in ("2027", "2028"):
+        x0 = X0[y]
+        o.append(f'<text class="xl" x="{x0}" y="18">{y}</text>')
+        for t in (0.25, 0.75):
+            o.append(f'<line class="grid" x1="{px(y, t):.1f}" x2="{px(y, t):.1f}" y1="{y0 - 34}" y2="{yend}"/>')
+        for t in (0, 0.25, 0.5, 0.75):
+            o.append(f'<text class="tick" x="{px(y, t):.1f}" y="{yend + 18}" text-anchor="middle">{pc(t)}</text>')
+        xh, xb = px(y, 0.5), px(y, b[y])
+        o.append(f'<line class="ref" x1="{xh:.1f}" x2="{xh:.1f}" y1="{y0 - 40}" y2="{yend}"/>')
+        o.append(f'<line style="stroke:var(--ink2);stroke-width:1.5" x1="{xb:.1f}" x2="{xb:.1f}" y1="{y0 - 40}" y2="{yend}"/>')
+        lo = b[y] < 0.5
+        o.append(f'<text class="xs" x="{xb + (-5 if lo else 5):.1f}" y="{y0 - 46}" text-anchor="{"end" if lo else "start"}">base {pc(b[y])}</text>')
+        o.append(f'<text class="xs" x="{xh + (5 if lo else -5):.1f}" y="{y0 - 46}" text-anchor="{"start" if lo else "end"}">50%</text>')
+    for r, yv in zip(rows, ys):
+        o.append(f'<text class="dl" x="12" y="{yv + 4}">{E(r["name"])}</text>')
+        for y in ("2027", "2028"):
+            v = r["v"][y]
+            if v is None:
+                continue
+            xb, xv = px(y, b[y]), px(y, v)
+            d = _q((v - b[y]) * 100, 0)
+            tip = "|".join([f"{r['name']} ({r['test']}), {y}",
+                            f"{pc(v)} {DOT} chance that chips are the limit, reconciled (base {pc(b[y])}; {sg(d, 0) if d else '0'} points)"]
+                           + ([r["note"][0].upper() + r["note"][1:]] if r["note"] else []))
+            o.append('<g class="q">')
+            o.append(f'<line style="stroke:{col[r["side"]][1]};stroke-width:2" x1="{xb:.1f}" x2="{xv:.1f}" y1="{yv}" y2="{yv}"/>')
+            o.append(f'<circle class="{col[r["side"]][0]} dot" cx="{xv:.1f}" cy="{yv}" r="5"/>')
+            if y in r["lab"]:
+                left = v < b[y]
+                o.append(f'<text class="cap" x="{xv + (-9 if left else 9):.1f}" y="{yv + 4}" text-anchor="{"end" if left else "start"}">{pc(v)}</text>')
+            o.append(hit(X0[y] - 8, yv - rh / 2, pw + 16, rh, tip))
+            o.append("</g>")
+    o.append("</svg>")
+    return "".join(o)
+
+
+def moneyladder_block():
+    """The money tests of WP58-WP61 alone and together, beside the stored power shocks (WP62)."""
+    S, C, b, rm = MLD["singles"], MLD["combos"], MLD["base"], MLD["room"]
+    wk, d28, d27 = C["weak_no_choice"], C["disappoint_2028"], C["disappoint_2027"]
+    r27, r28 = rm["reconciled_2027_to_chips"], rm["reconciled_2028_to_power"]
+    tot, up, rg_ = MLD["money_gw_p50_all_buyers"], S["bookings_12m"], _mlad_ranges()
+    pw, mn, cb = rg_["power"], rg_["money"], rg_["combos"]
+    wkly = {y: max((S[k][y]["reconciled"] - b[y]["reconciled"]) * 100 for k in ("labs_p90", "neo_p10")) for y in ("2027", "2028")}
+    return f"""
+<h3 id="moneyladder">Money against power: the money tests together, beside the power shocks (WP62, {AS_OF})</h3>
+<p class="note pre">Conviction: medium-high that money alone does not turn 2027 or 2028 unless Alphabet, Amazon, Microsoft and Meta choose free-cash-flow discipline from 2027, which their signals so far run against; high that no single named money signal turns 2028 toward power. No new source: this block combines the money balance, the WP58{NDASH}WP61 tests, the WP34{NDASH}WP42 shock ladder and the reconciliation {lb('E')}. Source: <code>supply/money/out/money_ladder.json</code>.</p>
+<p><b>Money shocks lean the call; power shocks decide it.</b> Each named power shock lowers the reconciled chance that chips are the limit by {hu(pw['2027'][0])} to {hu(pw['2027'][1])} points in 2027 and by {hu(pw['2028'][0])} to {hu(pw['2028'][1])} points in 2028. Each named money shortfall raises it by {hu(mn['2027'][0])} to {hu(mn['2027'][1])} points in 2027 and {hu(mn['2028'][0])} to {hu(mn['2028'][1])} points in 2028, and the combined money cases by up to {hu(cb['2027'])} and {hu(cb['2028'])} points {lb('E')}. Only one money choice turns a year: if the big four clouds hold free cash flow at zero from 2027, the 2027 chance passes one half ({pc(d27['2027']['reconciled'])} with the weak case) {lb('E')}.</p>
+<figure class="viz-root keep">
+<p class="ft">Power shocks move the call by up to {hu(max(pw['2027'][1], pw['2028'][1]))} points; money shocks by up to {hu(max(cb['2027'], cb['2028']))}</p>
+<p class="fs">Reconciled chance that chips are the limit, by named shock (20 worlds). Solid line: base; dashed line: 50%, where the likelier limit flips.</p>
+{chart_ladder()}
+<figcaption>Grey: power shocks as stored (WP34{NDASH}WP42; the Texas cases from WP12); their combinations add cuts, so they are upper bounds, and a cut in one year can move the other through the install lag. Blue: money shocks re-run in gap model v4.11; each changes only our chip path. Source: <code>supply/money/out/money_ladder.json</code> and <code>supply/screen/out/shocks.json</code>.</figcaption>
+</figure>
+<ul>
+<li><b>The weak case {lb('E')}.</b> With no capex choice (the labs pay only what their plans allow, Oracle builds at its guided pace, neocloud capex at its P10), our money falls {hu(wk['cut_gw']['2027'], 1)} GW in 2027 and {hu(wk['cut_gw']['2028'], 1)} GW in 2028 ({pc(wk['share_of_money']['2027'])} and {pc(wk['share_of_money']['2028'])}). Chips are then the limit in {pc(wk['2027']['p_chips_bind'])} and {pc(wk['2028']['p_chips_bind'])} of base runs ({pc(b['2027']['p_chips_bind'])} and {pc(b['2028']['p_chips_bind'])} now). With the free-cash-flow choice in 2028 the 2028 cut is {hu(d28['cut_gw']['2028'], 1)} GW; from 2027 the 2027 cut is {hu(d27['cut_gw']['2027'], 1)} GW.</li>
+<li><b>The money room {lb('E')}.</b> 2027 turns to chips if our 2027 money falls {hu(-r27['money_change_gw'], 1)} GW ({pc(-r27['money_change_gw'] / tot['2027'])}). 2028 turns to power only if our 2028 money rises {hu(r28['money_change_gw'], 1)} GW ({pc(r28['money_change_gw'] / tot['2028'])}), close to the money-ample world that we already weight at 45%; cloud bookings back at the 12-month pace give {hu(-up['cut_gw']['2028'], 1)} GW of it. In the base model no money rise flips either year: at 1.6 times our money, chips are still the limit in {pc(rm['base_2027_to_power']['p_chips_bind_at_f_high'])} (2027) and {pc(rm['base_2028_to_power']['p_chips_bind_at_f_high'])} (2028) of runs, because the physical ceilings bind.</li>
+<li><b>Who carries it {lb('I')}.</b> A money shock cuts chips, not the power build, so power waits for chips: {hu(wk['2028_delta']['idle_power_end_p50'], 1)}{NDASH}{hu(d27['2028_delta']['idle_power_end_p50'], 1)} GW more idle power at end-2028 in the combined cases. That hurts landlords and plant owners in the money-caps worlds and does not raise the chip makers{RSQ} rent.</li>
+<li><b>Reading rule {lb('I')}.</b> The Q4 2026 capex guides (late January to early February 2027) are the one money signal that can turn 2027 by itself. The labs{RSQ} own plans (from February 2027) and GPU rents (monthly) set the weak case; each moves the reconciled chance by {hu(wkly['2027'])} points or less in 2027 and {hu(wkly['2028'])} points or less in 2028. For 2028 the money signal that matters is the upside: the 2028 capex guides (from the second half of 2027) and cloud bookings. Power stays the main test of both years: PJM{RSQ}s auction (about 22 December), the EIA-860M (23 December) and the 2027 delivery counts (from March 2027) move the call more than any money signal except the 2027 capex choice.</li>
+<li><b>Limits {lb('E')}.</b> The combination works on medians buyer by buyer, so the combined cases are central values, not a joint distribution; where two tests cut the same buyer the larger cut counts, plus the labs{RSQ} unpaid bill where a cash-flow rule binds. The {LDQ}low{RDQ} chip path and the two money-ample paths keep their stored values, so the moves toward chips are, if anything, a little small. For the free-cash-flow choice from 2027 alone, this re-run and WP61{RSQ}s line method both give about 52.5% for 2027; it shows as {pc(S['fcf_zero_2027_2028']['2027']['reconciled'])} here and {pc(MLD['wp61_line_method_2027']['fcf_zero_2027_2028'])} in WP61.</li>
+</ul>"""
+
+
 def funding_block():
     """Can the five big cloud buyers pay for the 2027-2028 capex on our money view, and what if they choose not to (WP61)."""
     CO, FV, CT, cz = FC["companies"], FC["five"], FC["cuts"], FC["cases"]["cases"]
@@ -1635,6 +1788,7 @@ def sec_means():
 {backlog_block()}
 {lab_payer_block()}
 {funding_block()}
+{moneyladder_block()}
 <h3>Rent by how long it lasts</h3>
 <p class="note pre">Rent = revenue × (operating margin now − normal margin), $B a year at P50 {lb('E')}. “Now” is the latest reported quarter × 4 (mostly Q3 2026). The normal margins are estimates from each company’s history; they are not checked against filings.</p>
 {dur}

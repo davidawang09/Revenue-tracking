@@ -4754,6 +4754,181 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Money against power: the money tests together, beside the power shocks (WP62; 2026-12-19)
+
+Result [E] / [I]: money shocks lean the call; power shocks decide it. WP58-WP61
+each tested one part of our 2027-2028 money (GPU rents and the neoclouds,
+cloud bookings, the labs' ability to pay, the big cloud buyers' cash flow),
+and each moved the call by a few points. The risks behind them are linked
+(weak AI returns would show in all four at once), so this test puts them
+together. With no capex choice (the labs pay only what their plans allow,
+Oracle builds at its guided pace, neocloud capex at its P10), our money falls
+3.07 GW in 2027 and 7.33 GW in 2028 (7% and 16% of 43.08 and 46.00 GW).
+Chips are then the limit in 78% and 98% of base runs (71% and 92% now), and
+the reconciled chance goes from 46% to 49% (2027) and from 57% to 62%
+(2028). If Alphabet, Amazon, Microsoft and Meta also hold free cash flow at
+zero in 2028, 2028 money falls 10.68 GW (23%; reconciled 64%). If they start
+in 2027, 2027 money falls 8.29 GW (19%) and the reconciled 2027 chance
+reaches 56%: 2027 turns to chips. That free-cash-flow choice from 2027 is the
+only money path that turns a year (alone it gives 52.5%). Beside it, each
+named power shock lowers the reconciled chance by 4 to 38 points in 2027 and
+by 2 to 41 points in 2028; each named money shortfall raises it by 1 to 7
+points in 2027 and 1 to 5 points in 2028, and the combined money cases by up
+to 10 and 8 points. The room: 2027 turns to chips if our 2027 money falls
+4.17 GW (10%); 2028 turns to power only if our 2028 money rises 11.26 GW
+(24%). In the base model no money rise flips either year: at 1.6 times our
+money, chips are still the limit in 63% (2027) and 67% (2028) of runs,
+because the physical ceilings bind. The call, the weights and the conviction
+do not change.
+
+| Money case | Test | Money cut 2027 / 2028, GW | Chips the limit, base runs 2027 / 2028 (71% / 92% now) | Reconciled 2027 / 2028 (46% / 57% now) | Move, points 2027 / 2028 | Idle power end-2028, change, GW |
+|---|---|---|---|---|---|---|
+| Oracle builds at its guided pace | WP61 | 0.74 / 0.89 | 73% / 93% | 46% / 58% | +1 / +1 | +0.8 |
+| Bond and stock markets shut in 2027-2028 (median) | WP61 | 0.65 / 1.13 | 73% / 94% | 46% / 58% | +1 / +1 | +0.9 |
+| Neocloud capex at its P10 after the rent turn | WP58 | 1.12 / 2.09 | 73% / 95% | 47% / 58% | +1 / +2 | +1.6 |
+| Cloud bookings at the low end of the latest quarter's pace (2028) | WP59 | 0 / 0.97 | 71% / 93% | 46% / 58% | 0 / +1 | +0.5 |
+| OpenAI and Anthropic pay only what their plans allow; hosts cut purchases (median) | WP60 | 1.71 / 4.82 | 75% / 97% | 47% / 60% | +1 / +4 | +3.5 |
+| The labs fall short: P90 of the cut | WP60 | 2.45 / 6.61 | 77% / 98% | 48% / 62% | +2 / +5 | +5.0 |
+| The four hold free cash flow at zero in 2028; Oracle at its pace | WP61 | 0 / 4.91 | 71% / 97% | 46% / 60% | 0 / +4 | +3.0 |
+| The same choice from 2027 | WP61 | 6.08 / 4.91 | 86% / 97% | 52% / 60% | +7 / +4 | +5.9 |
+| Upside: cloud bookings back at the 12-month pace (2028) | WP59 | 0 / -6.65 | 71% / 84% | 46% / 52% | 0 / -4 | -3.5 |
+| Weak case, no capex choice: labs + Oracle + neoclouds (sum of units 3.6 / 7.8) | combined | 3.07 / 7.33 | 78% / 98% | 49% / 62% | +3 / +5 | +5.7 |
+| Returns disappoint in 2028: the weak case + the four at zero free cash flow in 2028 (sum of units 3.6 / 12.7) | combined | 3.07 / 10.68 | 78% / 99% | 49% / 64% | +3 / +8 | +7.9 |
+| Returns disappoint from 2027: the weak case + the four at zero free cash flow in 2027-2028 (sum of units 9.7 / 12.7) | combined | 8.29 / 10.68 | 91% / 99% | 56% / 64% | +10 / +8 | +10.9 |
+
+| Power shock (stored, `supply/screen/out/shocks.json`) | Test | Power cut 2027 / 2028, GW | Reconciled 2027 (move, points) | Reconciled 2028 (move, points) |
+|---|---|---|---|---|
+| Jupiter slips a year | WP34 | 0.68 / 1.19 | 42% (-4) | 54% (-2) |
+| Generator cover at half of load (mean) | WP34 | 2.6 / 3.4 | 32% (-14) | 50% (-7) |
+| Rystad: moratoriums into 2028 | WP34 | 2.5 / 12.0 | 28% (-18) | 26% (-31) |
+| SemiAnalysis moratorium count in 2027 | WP34 | 2.88 / 0 | 33% (-13) | 58% (+1)* |
+| SemiAnalysis count + Jupiter + cover at half | WP34 | 6.16 / 4.59 | 17% (-29) | 49% (-8) |
+| Full generator cover (P50; a tail case) | WP34 | 9.2 / 11.4 | 7% (-38) | 31% (-26) |
+| Rystad + Jupiter + cover at half | WP34 | 5.78 / 16.59 | 13% (-32) | 16% (-41) |
+| PJM states hold 2028 hookups to 1-in-10 | WP35 | 0 / 5.2 | 43% (-3)* | 44% (-13) |
+| PJM hold + Jupiter + cover at half | WP35 | 3.28 / 9.79 | 26% (-20) | 33% (-24) |
+| PJM hold + ERCOT pause, 2028 | WP35 | 0 / 10.0 | 40% (-6)* | 31% (-26) |
+| Northern Virginia holds new hookups, 2027-2028 | WP42 | 1.2 / 2.51 | 39% (-7) | 52% (-5) |
+| ERCOT pauses new grid load to the end of 2028 | WP12 | - / 4.8 | - | 45% (-12) |
+| No new Texas power in 2028, pro rata | WP12 | - / 10.4 | - | 29% (-28) |
+
+\* No cut in that year: the move comes through the install lag of the gap
+model. The ranges in the result count only the shocks that cut the year. The
+power moves are against the WP62 base (45.81% and 56.88%); the ladder's stored
+base is 45.79% and 56.89%.
+
+Method [E] (`supply/money/money_ladder.py`):
+1. Units: the median case of each money test as a money factor on our chip
+   path by year (the factor each test used; 1 - cut / total money where a
+   test gives the cut), so each single reproduces its own test. Upside: cloud
+   bookings back at the 12-month pace (WP59).
+2. Combinations, buyer by buyer (medians). Each lab's median cut (WP60) is
+   spread over its hosts by its purchases that year, scaled so the two labs
+   sum to WP60's median for both. At Alphabet, Amazon, Microsoft and Meta the
+   cut is the larger of the labs' cut there and the free-cash-flow cut (WP61
+   company median) plus the labs' unpaid bill at that host, turned into GW at
+   the host's cash capex (only where the free-cash-flow rule cuts at the
+   median). At Oracle it is the larger of the labs' cut there and the
+   guided-pace cut plus the unpaid bill (Oracle's outside money is capped, so
+   a lower cash flow lowers its capex). At the neoclouds it is the larger of
+   the labs' cut and the neocloud P10 cut (WP58). Other hosts take the labs'
+   cut. Each lab's unpaid bill is its median bill x (1 - its median scaled
+   coverage), as in WP61's link to WP60.
+3. Each case runs through the heads of `model/chip_inputs_v4.py` and
+   `model/gap_model_v4.py` on their own draws (common random numbers) under
+   the five power paths of the reconciliation. The case replaces our chip
+   path; the 'low', money x 1.3 and physical-ceiling chip paths keep their
+   stored values (`recon/out/recon.json`), and the weights are kept.
+4. Room: the money factor on our chip path (2027 alone or 2028 alone) at which
+   the reconciled chance that chips are the limit crosses one half (bisection,
+   14 steps, factors 0.6-1.6); the base model's flips are searched the same
+   way.
+5. The power ladder (`supply/screen/out/shocks.json`) and WP57's money-ample
+   side (`chain/out/chain.json`) are read as stored.
+The script writes only its own outputs and feeds no model.
+
+Checks [E]:
+- The script asserts that the base runs reproduce the saved chip inputs, the
+  saved gap model and the stored worlds of the reconciliation, and that each
+  single reproduces its own test's base chance within 0.2 points.
+- The combined cuts are below the sums of their units (weak case 3.07 / 7.33
+  GW against 3.57 / 7.80 GW), because the labs' cut and the Oracle and
+  neocloud cuts fall on the same buyers. By buyer, the 2028 weak-case cut is
+  neoclouds 2.09, Anthropic (direct) 1.53, Oracle 1.19, Amazon 1.00,
+  Microsoft 0.47, OpenAI (direct) 0.44, Alphabet 0.39 and others 0.21 GW.
+- The free-cash-flow choice from 2027 alone gives a reconciled 2027 chance of
+  0.5248 in this re-run and 0.525 by WP61's line between our chip path and
+  the 'low' path. Both are 52.5% to one decimal; this test shows 52% and WP61
+  53%.
+
+Bear case for this read [I]: (1) the combination uses medians, but in a real
+downturn the units would come at their tails together. With the labs at P90,
+the 2027 sum of units is 4.31 GW (2.45 + 0.74 + 1.12), past the 4.17 GW room,
+so a joint tail could turn 2027 without a capex choice (the sum is an upper
+bound); (2) the two sides are not like for like: the money side is medians of
+tested cases, the power side is named scenarios (some of them tails, such as
+full generator cover) and its combinations are upper bounds, so the ladder
+shows reach, not probability; (3) a money case moves only our chip path; the
+'low' path would fall too, so the moves toward chips are a little small; (4)
+on the upside, cloud bookings back at the 12-month pace take the reconciled
+2028 chance to 52% (59% of the 11.26 GW room); a 2028 capex guide well above
+our path would turn 2028 to power, which is the money-ample world that we
+weight at 45% (WP57).
+
+Conviction: the call and its conviction do not change (high for 2026: power
+is the limit; low for the direction in 2027; medium-low for 2028; low for
+2029-2030). On this test: medium-high that money alone does not turn 2027 or
+2028 unless Alphabet, Amazon, Microsoft and Meta choose free-cash-flow
+discipline from 2027, which their signals so far run against; high that no
+single named money signal turns 2028 toward power (it takes money about a
+quarter above our path, close to the money-ample world that we already weight
+at 45%).
+Reading rule:
+- Q4 2026 calls (late January to early February 2027), with WP61's reading
+  rule: a guide that holds capex near operating cash flow after dividends is
+  the one money signal that turns 2027 by itself (reconciled 52.5% for the
+  choice alone, 56% with the weak case).
+- The labs' own plans (from February 2027) and GPU rents (monthly) set the
+  weak case. Each moves the reconciled 2027 chance by 2 points or less and the
+  2028 chance by 5 points or less.
+- For 2028 the money signal that matters is the upside: the 2028 capex guides
+  (from the second half of 2027) and cloud bookings. Our 2028 money would have
+  to rise 11.26 GW (24%) to make power the likelier limit; bookings back at
+  the 12-month pace give 6.65 GW of it.
+- Power stays the main test of both years: PJM's auction (about 22
+  December), the EIA-860M (23 December) and the 2027 delivery counts (from
+  March 2027) move the call more than any money signal except the 2027 capex
+  choice.
+
+Changes:
+- New: `supply/money/inputs/money_ladder_inputs.json` (hand-kept: 9 units
+  with their source paths, 3 combinations, the combination rule, the host map,
+  the room search and the power-ladder and money-ample references),
+  `supply/money/money_ladder.py`, and the outputs
+  `supply/money/out/money_ladder.json` and `money_ladder.md`.
+- `catalog/registry.json` (ws4c_ws21_money: title, record, count, source,
+  gap and feeds). The catalog holds 46 assets in 274 files (was 270). Rent
+  and audit: no output change. Dram not run (no memory, money or gap input
+  moved).
+- `docgen/gen_summary_report.py` and the report with its PDF: a ninth bullet
+  in the token item of "Where we differ from the Street", and a
+  money-against-power block with a chart after the funding block (section 1).
+- Doc: main tab (sixty-sixth change log; a ninth bullet in the token item; a
+  money-against-power paragraph, chart and three bullets after the WP34 shock
+  ladder in the conviction section), database tab (the WP62 update; the
+  ws4c_ws21_money row and its gap note; 274 files).
+
+How to run: `python3 -I supply/money/money_ladder.py
+supply/money/inputs/money_ladder_inputs.json supply/money/out` (about 3
+minutes), then the catalog chain and the summary report with its PDF.
+
+Sources: no new source. The units come from
+`supply/credit/out/gpu_rent_check.json` (WP58),
+`supply/money/out/backlog_check.json` (WP59), `lab_payer_check.json` (WP60)
+and `funding_check.json` (WP61); the power ladder from
+`supply/screen/out/shocks.json`; the base and the worlds from
+`recon/out/recon.json` and `chain/out/chain.json`.
+
 ### Hyperscaler funding: can the five big cloud buyers pay for our 2027-2028 capex? (WP61; 2026-12-19)
 
 Result [E] / [I]: the five big cloud buyers can pay for our 2027-2028 capex;
@@ -8731,6 +8906,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/money/backlog_check.py`, `supply/money/inputs/backlog_inputs.json` | WP59: the five cloud sellers' contracted backlog (RPO) against the capacity our money builds for them under contract: AI backlog, GW sold on full contracts, bookings pace against the 2028 contracted build, and four money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (5 sellers, 6 observations). Output `supply/money/out/backlog_check.json` and `.md`; feeds no model |
 | `supply/money/lab_payer_check.py`, `supply/money/inputs/lab_payer_inputs.json` | WP60: OpenAI's and Anthropic's 2026-2028 compute bills on our money view (purchases by host from the WS18 shares, live GW, rents from the WP59 contract values, their own chips at cash price or break-even rent) against what their own plans can pay (revenue plus cash burn x the compute share): coverage scaled to 2026, the money cut, the revenue and burn each lab needs, and six money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (2 labs, 9 observations). Output `supply/money/out/lab_payer_check.json` and `.md`; feeds no model |
 | `supply/money/funding_check.py`, `supply/money/inputs/funding_inputs.json` | WP61: the five big cloud buyers' (Alphabet, Amazon, Microsoft, Meta, Oracle) 2026-2028 capex on our money view against their operating cash flow, payouts, cash and debt room: the outside money needed, the money they cannot raise with debt at rating limits (ability) or with bond and stock markets shut (closed), Oracle at its guided pace, free cash flow held at zero (the choice cases), eight money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base) and the 2027 cases in the reconciled view. Inputs hand-kept (5 companies, 10 observations). Output `supply/money/out/funding_check.json` and `.md`; feeds no model |
+| `supply/money/money_ladder.py`, `supply/money/inputs/money_ladder_inputs.json` | WP62: the money tests of WP58-WP61 alone and together, beside the stored power shocks: 9 money units (median cases, one upside) and 3 combinations made buyer by buyer (medians; the larger cut where two tests cut the same buyer, plus the labs' unpaid bill where a cash-flow rule binds), each run through the chip inputs and the gap model under the five power paths of the reconciliation (common random numbers; the script asserts the saved base and the stored worlds); the money room that flips each year (bisection); and the power ladder as stored. Inputs hand-kept. Output `supply/money/out/money_ladder.json` and `.md`; feeds no model |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |
 | `supply/ai_share/inputs/ai_share_inputs.json` | LBNL anchors (Figure 9 read by pixel), non-AI growth, k, JLL weights, lag parts, named reuse projects and pools, the v4.4 inputs, each with its source and label |
