@@ -1,0 +1,664 @@
+{
+ "_about": "WP61 (2026-12-19): hyperscaler funding test. Can Alphabet, Amazon, Microsoft, Meta and Oracle fund the 2027-2028 capex on our money view (money_inputs.json capex_b) from operating cash flow, cash on hand, new debt within rating limits and new stock? And if they choose to hold free cash flow at zero instead, how much of our money falls away? Hand-kept: edit with exact replaces. Facts are [F, secondary] from search results (reported Jan to Dec 2026), or [F] where we opened the page (Epoch AI); cash-flow paths, balances at the end of 2026, limits and triangles are [E]. Read by supply/money/funding_check.py; feeds no model.",
+ "seed": 6161,
+ "draws": 200000,
+ "companies": [
+  "Alphabet",
+  "Amazon",
+  "Microsoft",
+  "Meta",
+  "Oracle"
+ ],
+ "capex": {
+  "source": "supply/money/inputs/money_inputs.json buyers.<company>.capex_b, calendar years, gross; Microsoft includes finance leases",
+  "basis": "E. The same triangles as the money view, drawn with the money view's structure: one capex-cycle factor per year shared by the five (cycle_rho), the 2028 factor carrying year_rho of the 2027 one, and company noise that also carries year_rho from 2027 to 2028. Only the capex level is drawn here; the GW at stake per company is its P50 money GW (money_balance.json money_gw_by_buyer_p50), cut in proportion to the capex it cannot fund."
+ },
+ "cash_share_of_capex": {
+  "Microsoft": [
+   0.75,
+   0.8,
+   0.85
+  ],
+  "basis": "E from F, secondary. Microsoft's capex figure includes finance leases, which are paid over the lease term: in FY2026 (to June 2026) cash spent on property and equipment was $115.95B against about $145.3B including finance leases (0.80). The other four report cash capex (Meta includes finance-lease principal paid), share 1."
+ },
+ "ocf_b": {
+  "Alphabet": {
+   "2026": [
+    178,
+    184,
+    190
+   ],
+   "2027": [
+    220,
+    245,
+    275
+   ],
+   "2028": [
+    245,
+    278,
+    315
+   ]
+  },
+  "Amazon": {
+   "2026": [
+    170,
+    178,
+    186
+   ],
+   "2027": [
+    205,
+    230,
+    260
+   ],
+   "2028": [
+    230,
+    262,
+    295
+   ]
+  },
+  "Microsoft": {
+   "2026": [
+    196,
+    204,
+    212
+   ],
+   "2027": [
+    230,
+    252,
+    275
+   ],
+   "2028": [
+    260,
+    290,
+    325
+   ]
+  },
+  "Meta": {
+   "2026": [
+    116,
+    126,
+    134
+   ],
+   "2027": [
+    135,
+    152,
+    167
+   ],
+   "2028": [
+    145,
+    168,
+    190
+   ]
+  },
+  "Oracle": {
+   "2026": [
+    38,
+    46,
+    54
+   ],
+   "2027": [
+    52,
+    65,
+    80
+   ],
+   "2028": [
+    65,
+    85,
+    105
+   ]
+  }
+ },
+ "ocf_basis": {
+  "Alphabet": "E from F, secondary. Nine months of 2026: $127.1B (+13%; Q3 $42.3B, down 13% on a TPU inventory build and a $5.2B European fine); 2026 about $184B. 2027: the S&P Global Ratings estimates (capex $357B, free cash flow -$82.7B) imply about $274B, our high side; mode +33% as the inventory build turns and depreciation rises. 2028 +13%.",
+  "Amazon": "E from F, secondary. Twelve months to September 2026: $168.3B (+29%); 2026 about $178B. 2027: the S&P estimates (capex $319B, free cash flow -$60.1B) imply about $259B, our high side; mode +29% (AWS +39% in Q3, above 40% expected in 2027-2028). 2028 +14%.",
+  "Microsoft": "E from F, secondary. FY2026 (to June 2026) $182.9B; April-June 2026 $55.4B; July-September 2026 $58.0B (+29%); calendar 2026 about $204B. 2027 +24%, 2028 +15%. Microsoft expects to stay free-cash-flow positive in FY2027.",
+  "Meta": "E from F, secondary. Q3 2026 $32.8B (+9%); 2026 about $126B, after settlement payments of up to about $18.6B agreed in August 2026 ($9.9B charged in Q3). 2027: the S&P estimates (capex $164B, free cash flow -$3.5B) imply about $160B, near our mode +21%; 2028 +11%.",
+  "Oracle": "E from F, secondary. Calendar years from fiscal years ending in May: the first half of FY2027 (June-November 2026) $29.5B (capex $59.3B less free cash flow -$29.8B), including large customer prepayments; the guided second half of FY2027 about $28B (capex less free cash flow of about -$5B). Positive free cash flow from the second half of FY2028 and at least $30B in FY2029 with lower capex put calendar 2028 near $85B.",
+  "checks": "Sum of modes: 2026 $738B, 2027 $944B, 2028 $1,083B. The LSEG consensus (July 2026) has the five's operating cash flow up about $340B from 2025 ($602.8B, Epoch AI) to about $943B in 2027; money_inputs ws21 big5_ocf_2028_b is [950, 1050, 1150]. Epoch AI's trend (+23% a year) gives $900.5B for calendar 2027."
+ },
+ "ocf_corr": {
+  "capex_link": 0.4,
+  "company_common": 0.5,
+  "year": 0.8,
+  "basis": "E. A common operating-cash-flow factor per year loads 0.4 on the capex-cycle factor (a year with more AI spend is also a year with more cloud revenue) and is shared by the five with weight 0.5; each company's noise and the common factor carry 0.8 from 2027 into 2028. 2026 is drawn on its own (it is nearly known)."
+ },
+ "dividends_b": {
+  "Alphabet": {
+   "2026": 11.0,
+   "2027": [
+    11,
+    12,
+    13
+   ],
+   "2028": [
+    12,
+    13,
+    14.5
+   ]
+  },
+  "Amazon": {
+   "2026": 0,
+   "2027": [
+    0,
+    0,
+    0
+   ],
+   "2028": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Microsoft": {
+   "2026": 27.5,
+   "2027": [
+    27,
+    29,
+    31
+   ],
+   "2028": [
+    29,
+    31.5,
+    34
+   ]
+  },
+  "Meta": {
+   "2026": 5.4,
+   "2027": [
+    5.4,
+    5.7,
+    6.2
+   ],
+   "2028": [
+    5.6,
+    6.1,
+    6.8
+   ]
+  },
+  "Oracle": {
+   "2026": 5.7,
+   "2027": [
+    5.6,
+    6.2,
+    7.0
+   ],
+   "2028": [
+    5.8,
+    6.5,
+    7.5
+   ]
+  },
+  "basis": "E from F, secondary. Alphabet paid $8.2B in the first nine months of 2026 ($0.234B of it on preferred stock in Q3); Meta $4.06B in nine months ($1.36B in Q3); Amazon pays none. Microsoft returned $10.2B in July-September 2026 (dividends and buybacks; we take about $6.9B a quarter of dividends). Oracle about $5.7B a year (E), plus preferred dividends on its mandatory convertible stock. Growth about 5-10% a year (E)."
+ },
+ "buybacks_2026_b": {
+  "Alphabet": 0,
+  "Amazon": 0,
+  "Microsoft": 14.0,
+  "Meta": 0,
+  "Oracle": 0.5,
+  "basis": "F, secondary / E. Alphabet bought back no stock in the first nine months of 2026 ($45.7B in 2025); Meta bought back none in nine months ($26.32B in the same months of 2025), with $25.03B of authorization unused; Amazon does not buy back; Microsoft about $3-4B a quarter (E, from the $10.2B returned); Oracle small (E)."
+ },
+ "buyback_floor_b": {
+  "Alphabet": [
+   0,
+   0,
+   15
+  ],
+  "Amazon": [
+   0,
+   0,
+   0
+  ],
+  "Microsoft": [
+   8,
+   14,
+   18
+  ],
+  "Meta": [
+   0,
+   0,
+   10
+  ],
+  "Oracle": [
+   0,
+   0,
+   2
+  ],
+  "basis": "E. Buybacks the company keeps paying while it funds capex (per year, 2027 and 2028). 2026 shows that Alphabet and Meta stop buybacks before they cut capex; Microsoft has kept about $3-4B a quarter."
+ },
+ "cash_end_2026_b": {
+  "Alphabet": [
+   245,
+   262,
+   280
+  ],
+  "Amazon": [
+   115,
+   135,
+   155
+  ],
+  "Microsoft": [
+   50,
+   60,
+   70
+  ],
+  "Meta": [
+   100,
+   117,
+   135
+  ],
+  "Oracle": [
+   10,
+   18,
+   28
+  ],
+  "basis": "E from F, secondary. Cash and marketable securities. Alphabet $265.1B at 30 September 2026. Amazon $123.0B at 30 June (cash $78.2B, short-term investments $44.8B) plus $24.9B of July notes and the $13B December convertible, less a second-half shortfall. Microsoft $64.5B at 30 September less fourth-quarter returns. Meta $82.45B at 30 September plus about $25B of November bonds and $12.5B of mandatory convertible preferred stock; the $22.5B of Class A stock sold on forward contracts is counted when settled (2027). Oracle: not found; small (E)."
+ },
+ "debt_end_2026_b": {
+  "Alphabet": [
+   120,
+   127,
+   135
+  ],
+  "Amazon": [
+   160,
+   171,
+   180
+  ],
+  "Microsoft": [
+   33,
+   35.5,
+   38
+  ],
+  "Meta": [
+   100,
+   109,
+   115
+  ],
+  "Oracle": [
+   128,
+   135,
+   142
+  ],
+  "basis": "E from F, secondary. Gross debt, leases excluded. Alphabet long-term debt $125.1B at 30 September 2026. Amazon $133.0B at face at 30 June ($128.9B carried) plus July and December issues. Microsoft $35.5B at 30 September (current $4.4B, long-term $31.1B). Meta $28.8B at 30 September 2025, plus $30B (October 2025), $24.9B of net long-term debt raised in the first nine months of 2026, and $15B plus EUR 9B in November 2026. Oracle notes payable and other borrowings $125.34B at 31 August 2026 plus $10B of notes in September-November."
+ },
+ "cash_floor_b": {
+  "Alphabet": [
+   20,
+   30,
+   45
+  ],
+  "Amazon": [
+   25,
+   35,
+   50
+  ],
+  "Microsoft": [
+   20,
+   30,
+   40
+  ],
+  "Meta": [
+   10,
+   20,
+   30
+  ],
+  "Oracle": [
+   5,
+   10,
+   15
+  ],
+  "basis": "E. Operating cash each company keeps (working capital, taxes held abroad, debt due within a year)."
+ },
+ "net_debt_cap_x_ocf": {
+  "Alphabet": [
+   0.75,
+   1.0,
+   1.5
+  ],
+  "Amazon": [
+   0.75,
+   1.0,
+   1.5
+  ],
+  "Microsoft": [
+   0.75,
+   1.0,
+   1.5
+  ],
+  "Meta": [
+   0.5,
+   0.8,
+   1.2
+  ],
+  "Oracle": [
+   2.0,
+   2.5,
+   3.0
+  ],
+  "basis": "E. The net debt (debt less cash) each company can carry at the end of a year without a rating change it would not accept, as a multiple of that year's operating cash flow. AA-class rating limits sit near 1-1.5x debt to EBITDA, and operating cash flow is close to EBITDA for these companies; Meta (AA-, no cloud backlog) lower. Oracle was cut to BBB- by S&P on 9 July 2026, one notch above high yield; its net debt is already about 2.5x its 2026 operating cash flow. Leases are left out on both sides (Amazon carried $109.8B of lease liabilities in June 2026)."
+ },
+ "equity_b": {
+  "Alphabet": {
+   "2027": [
+    0,
+    15,
+    45
+   ],
+   "2028": [
+    0,
+    15,
+    45
+   ]
+  },
+  "Amazon": {
+   "2027": [
+    0,
+    5,
+    20
+   ],
+   "2028": [
+    0,
+    5,
+    20
+   ]
+  },
+  "Microsoft": {
+   "2027": [
+    0,
+    0,
+    10
+   ],
+   "2028": [
+    0,
+    0,
+    10
+   ]
+  },
+  "Meta": {
+   "2027": [
+    22.5,
+    35,
+    60
+   ],
+   "2028": [
+    0,
+    25,
+    50
+   ]
+  },
+  "Oracle": {
+   "2027": [
+    0,
+    5,
+    15
+   ],
+   "2028": [
+    0,
+    5,
+    15
+   ]
+  },
+  "committed": {
+   "Meta": {
+    "2027": 22.5
+   }
+  },
+  "basis": "E from F, secondary. New stock a company can sell in a year. Alphabet sold $84.75B in June 2026 (the largest equity offering on record, incl. a $40B at-the-market part and a $10B placement with Berkshire Hathaway). Meta sold about $35-37.5B in November 2026 ($22.5B of Class A stock on forward contracts, settled later, and $12.5B of mandatory convertible preferred) and set up a $60B at-the-market program of non-voting Class C stock from about January 2027. Oracle's plan limits new outside capital through FY2030 to $20B ($10B equity, $10B gross debt), raised in September-November 2026; more stock is possible but not planned. Committed: Meta's forward sale settles in 2027."
+ },
+ "other_funding_b": {
+  "Oracle": {
+   "2027": [
+    3,
+    6,
+    10
+   ],
+   "2028": [
+    3,
+    6,
+    10
+   ]
+  },
+  "basis": "E from F, secondary. Oracle says about $110B of outlays are deferred: $40B of customer prepayments (in operating cash flow), $45B of customer-provided hardware (not in Oracle's capex) and $25B of vendor financing, all contracted. The vendor financing pays part of Oracle's capex: about $6B a year (E)."
+ },
+ "oracle_plan_capex_b": {
+  "2027": [
+   61,
+   70,
+   80
+  ],
+  "2028": [
+   50,
+   62,
+   75
+  ],
+  "basis": "I from F, secondary. Oracle guides FY2027 capex at $90-95B gross; the second-half pace is $61-71B a year; free cash flow turns positive in the second half of FY2028 and reaches at least $30B in FY2029 with a capex step-down. Calendar 2027 near the second-half pace; 2028 lower. money_inputs.json already notes that this pace sits below its $100B medians."
+ },
+ "raised_2026": {
+  "Alphabet": {
+   "stock_b": 84.75,
+   "bonds_b": null,
+   "note": "Stock priced in June ($80B upsized to $84.75B); bonds incl. a 100-year sterling bond in February; total bonds not found"
+  },
+  "Amazon": {
+   "stock_b": 0,
+   "bonds_b": 95.3,
+   "note": "$37B and EUR 14.5B (about $16.8B) in March, CHF 2.82B (about $3.6B) in May, $24.9B in July, $13B three-year convertible on 2 December"
+  },
+  "Microsoft": {
+   "stock_b": 0,
+   "bonds_b": 0,
+   "note": "No bond sale found; Microsoft grows leases instead ($329.1B of data-centre leases signed but not started)"
+  },
+  "Meta": {
+   "stock_b": 35.0,
+   "bonds_b": 50.4,
+   "note": "Bonds $25B (April), $15B and EUR 9B (November); stock about $35-37.5B in November ($22.5B on forwards), plus a $60B at-the-market program from January 2027"
+  },
+  "Oracle": {
+   "stock_b": null,
+   "bonds_b": null,
+   "note": "Calendar-2026 plan of $45-50B (1 February: about half stock incl. mandatory convertible preferred and an at-the-market program up to $20B, half a single bond of about $20-25B); $20B in September-November ($10B stock, $10B notes)"
+  },
+  "five_total_b": [
+   330,
+   370,
+   410
+  ],
+  "basis": "E from F, secondary. S&P Global (via Axios, 29 October 2026): the five raised $326B so far in 2026 by selling stock and bonds; Meta's November deals ($50B or more), Amazon's December convertible and Oracle's late-2026 raises come after. Bond-only counts: $159B in the first five months; above $370.7B of hyperscaler bonds by later in the year (about a fifth of US investment-grade issuance; related issuers included)."
+ },
+ "sp_2027": {
+  "capex_b": {
+   "Alphabet": 357,
+   "Amazon": 319,
+   "Microsoft": 189,
+   "Meta": 164,
+   "Oracle": 95
+  },
+  "fcf_b": {
+   "Alphabet": -82.7,
+   "Amazon": -60.1,
+   "Meta": -3.5
+  },
+  "basis": "F, secondary. S&P Global Ratings, 27 August 2026 (before the Q3 results): capex above $1.3T in 2027 for six hyperscalers (SpaceX included); negative free operating cash flow at all six in 2026 and 2027, recovery not before 2029. The per-company figures are from summaries of the report; one summary says Microsoft stays free-cash-flow positive. Microsoft's $189B is taken as cash capex."
+ },
+ "lseg_2027": {
+  "ocf_2025_b": 602.8,
+  "ocf_change_2025_2027_b": 340,
+  "capex_2025_b": 411.6,
+  "capex_change_2025_2027_b": 534,
+  "basis": "F, secondary (Reuters analysis with LSEG data, July 2026) on the 2025 base of Epoch AI [F]. The consensus then had 2027 operating cash flow of about $943B and cash capex of about $946B for the five: free cash flow near zero."
+ },
+ "epoch_trend": {
+  "ocf_q": {
+   "2026Q1": 157.9,
+   "2026Q2": 177.5,
+   "2026Q3": 187.1,
+   "2026Q4": 197.2,
+   "2027Q1": 207.8,
+   "2027Q2": 218.9,
+   "2027Q3": 230.7,
+   "2027Q4": 243.1
+  },
+  "capex_q": {
+   "2026Q1": 148.4,
+   "2026Q2": 162.6,
+   "2026Q3": 185.7,
+   "2026Q4": 212.0,
+   "2027Q1": 242.0,
+   "2027Q2": 276.3,
+   "2027Q3": 315.5,
+   "2027Q4": 360.2
+  },
+  "basis": "F. Epoch AI data insight (16 June 2026): the five's operating cash flow and cash capex from XBRL filings, 2026 Q1 actual, later quarters on the Q2 2023-Q1 2026 trend (cash flow +23% a year, capex +70% a year); the two cross about Q3 2026; by company Oracle already, Amazon now, Alphabet about Q1 2027, Meta about Q3 2027, Microsoft about Q3 2028."
+ },
+ "factset_debt_share": {
+  "value": 0.32,
+  "basis": "F, secondary. FactSet (23 July 2026): new debt paid for 32% of the five's capex in the 12 months to June 2026."
+ },
+ "cases": {
+  "ability_p50": {
+   "kind": "ability",
+   "pct": 50,
+   "note": "Ability: cash flow, cash, debt to the rating limit, new stock (median cut)"
+  },
+  "ability_p90": {
+   "kind": "ability",
+   "pct": 90,
+   "note": "Ability, 90th percentile of the cut"
+  },
+  "closed_p50": {
+   "kind": "closed",
+   "pct": 50,
+   "note": "Markets shut in 2027-2028: no new bonds or stock beyond what is contracted (median cut)"
+  },
+  "closed_p90": {
+   "kind": "closed",
+   "pct": 90,
+   "note": "Markets shut in 2027-2028, 90th percentile of the cut"
+  },
+  "oracle_plan": {
+   "kind": "oracle_plan",
+   "pct": 50,
+   "note": "Oracle builds at its guided pace; the other four as in our view (median cut)"
+  },
+  "fcf_half_2028": {
+   "kind": "fcf",
+   "years": [
+    "2028"
+   ],
+   "share": 0.5,
+   "pct": 50,
+   "note": "2028: the four close half of their cash gap after payouts by cutting capex; Oracle at its guided pace (median cut)"
+  },
+  "fcf_zero_2028": {
+   "kind": "fcf",
+   "years": [
+    "2028"
+   ],
+   "share": 1.0,
+   "pct": 50,
+   "note": "2028: the four fund capex and payouts from operating cash flow alone; Oracle at its guided pace (median cut)"
+  },
+  "fcf_zero_2027_2028": {
+   "kind": "fcf",
+   "years": [
+    "2027",
+    "2028"
+   ],
+   "share": 1.0,
+   "pct": 50,
+   "note": "2027 and 2028: the four fund capex and payouts from operating cash flow alone; Oracle at its guided pace (median cut)"
+  },
+  "basis": "E. 'Ability' asks whether the money exists: each year a company pays capex (cash part), dividends and its buyback floor from operating cash flow, then new stock and other contracted funding, then more net debt up to its limit (net debt cap x that year's cash flow); what is left cannot be funded and is cut from capex. 'Closed' replaces the debt limit with cash above the floor and allows only contracted stock and funding. The 'fcf' cases ask about choice, not ability: the four IG companies hold capex to what operating cash flow pays after dividends and buyback floors (or close a share of the gap). A capex cut removes the same share of the company's P50 money GW. Cases run through the chip inputs and the gap model on their own draws (common random numbers), as in WP58-WP60; both bases are reproduced exactly first."
+ },
+ "checks": {
+  "microsoft_fy2027_fcf_positive": "Microsoft expects to stay free-cash-flow positive in FY2027 (F, secondary)",
+  "oracle_new_capital_through_fy2030_b": 20,
+  "meta_forward_equity_b": 22.5
+ },
+ "observed": [
+  {
+   "item": "Five hyperscalers: cash flow and capex",
+   "value": "Operating cash flow $602.8B and cash capex $411.6B in 2025; Q1 2026 $157.9B and $148.4B; trend +23% and +70% a year; capex passes cash flow about Q3 2026 (Oracle already, Amazon now, Alphabet about Q1 2027, Meta about Q3 2027, Microsoft about Q3 2028)",
+   "as_of": "2026-06-16",
+   "label": "F",
+   "source": "epoch_cf"
+  },
+  {
+   "item": "Consensus 2025-2027 (LSEG)",
+   "value": "The five's operating cash flow up about $340B from 2025 to 2027, capex up about $534B: free cash flow near zero in 2027",
+   "as_of": "2026-07",
+   "label": "F, secondary",
+   "source": "lseg"
+  },
+  {
+   "item": "S&P Global Ratings",
+   "value": "Capex above $1.3T in 2027 for six hyperscalers (SpaceX included); negative free operating cash flow at all six in 2026 and 2027, recovery not before 2029; 2027 capex Alphabet $357B, Amazon $319B, Microsoft $189B, Meta $164B, Oracle $95B",
+   "as_of": "2026-08-27",
+   "label": "F, secondary",
+   "source": "sp"
+  },
+  {
+   "item": "Alphabet Q3 2026",
+   "value": "Operating cash flow $42.3B (-13%) and $127.1B in nine months (+13%); capex $51.4B; free cash flow -$9.1B; no buybacks in 2026 ($45.7B in 2025); dividends $8.2B in nine months; cash and securities $265.1B; long-term debt $125.1B",
+   "as_of": "2026-10-28",
+   "label": "F, secondary",
+   "source": "goog_q3"
+  },
+  {
+   "item": "Alphabet stock sale",
+   "value": "$84.75B priced in early June 2026 (upsized from $80B; incl. a $40B at-the-market part and a $10B placement with Berkshire Hathaway); a 100-year sterling bond in February",
+   "as_of": "2026-06-03",
+   "label": "F, secondary",
+   "source": "goog_raise"
+  },
+  {
+   "item": "Amazon Q3 2026 and bonds",
+   "value": "Twelve-month operating cash flow $168.3B (+29%), free cash flow -$42.4B; cash and short-term investments $123.0B and long-term debt $133.0B at face at 30 June; bonds about $54B in March, CHF 2.82B in May, $24.9B in July, a $13B three-year convertible on 2 December",
+   "as_of": "2026-12-02",
+   "label": "F, secondary",
+   "source": "amzn"
+  },
+  {
+   "item": "Microsoft FY2026 and FQ1 FY2027",
+   "value": "FY2026 operating cash flow $182.9B, cash capex $115.95B, free cash flow $67.0B; July-September 2026 operating cash flow $58.0B, cash capex $39.4B, free cash flow $18.6B, $10.2B returned; cash and short-term investments $64.5B, debt $35.5B; expects positive free cash flow in FY2027",
+   "as_of": "2026-10-28",
+   "label": "F, secondary",
+   "source": "msft"
+  },
+  {
+   "item": "Meta Q3 2026 and raises",
+   "value": "Operating cash flow $32.8B, capex $34.9B, free cash flow -$2.1B; no buybacks in nine months; cash $82.45B; bonds $25B (April) and $15B plus EUR 9B (November); stock about $35-37.5B in November and a $60B at-the-market program from January 2027 (up to $97.5B in all)",
+   "as_of": "2026-11-04",
+   "label": "F, secondary",
+   "source": "meta"
+  },
+  {
+   "item": "Oracle FQ2 FY2027 and funding plan",
+   "value": "Operating cash flow $6.4B, capex $30.8B, free cash flow -$24.4B; FY2027 capex $90-95B gross, about $70B net; free cash flow about -$5B in the second half of FY2027, positive from the second half of FY2028, at least $30B in FY2029; $110B of outlays deferred; new outside capital through FY2030 limited to $20B; S&P BBB- since 9 July 2026",
+   "as_of": "2026-12-14",
+   "label": "F, secondary",
+   "source": "orcl"
+  },
+  {
+   "item": "Raised in 2026",
+   "value": "The five sold $326B of stock and bonds in 2026 to late October (S&P Global); hyperscaler bonds above $370.7B by later in the year; FactSet: new debt paid for 32% of capex in the 12 months to June 2026",
+   "as_of": "2026-10-29",
+   "label": "F, secondary",
+   "source": "raised"
+  }
+ ],
+ "sources": {
+  "epoch_cf": "Epoch AI https://epoch.ai/data-insights/hyperscaler-capex-vs-cash-flow (page and chart data opened on 2026-12-19)",
+  "lseg": "Reuters analysis via Euronext https://live.euronext.com/en/financial-news/analysis-ai-investment-boom-puts-big-techs-free-cash-flow-under-pressure",
+  "sp": "S&P Global Ratings https://press.spglobal.com/2026-08-27-AI-Infrastructure-Investment-To-Exceed-1-3-Trillion-By-2027,-S-P-Global-Ratings-Says ; Barchart https://www.barchart.com/story/news/4202571/ai-infrastructure-investment-to-exceed-1-3-trillion-by-2027-sp-global-ratings-says ; Motley Fool https://fool.com/investing/2026/09/06/hyperscalers-driving-ai-capex-cash-flow",
+  "goog_q3": "PPC Land https://ppc.land/alphabets-free-cash-flow-drops-to-negative-9-1bn-despite-26-2bn-profit/ ; FourWeekMBA https://fourweekmba.com/ai-google-parents-buybacks-hit-0-in-2026-as-capex-hits-51-4b/ ; Neoteo https://www.neoteo.com/en/alphabets-q3-2026-results-search-and-cloud-grow-free-cash-flow-is-negative ; Let's Data Science https://letsdatascience.com/blog/google-cloud-doubled-alphabet-burned-9-billion-cash",
+  "goog_raise": "The Star https://www.thestar.com.my/tech/tech-news/2026/06/03/alphabet-to-raise-8475-billion-in-upsized-equity-offering-to-fund-ai-ambitions ; The Next Web https://thenextweb.com/news/alphabet-just-raised-85-billion-for-ai-smashing-the-largest-equity-offering-in-history ; Fortune https://www.fortune.com/2026/03/07/big-tech-trillion-dollar-borrowing-ai-century-bonds",
+  "amzn": "Constellation Research https://www.constellationr.com/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow ; Neoteo https://www.neoteo.com/en/amazon-q3-2026-earnings-aws-grew-39-12-month-free-cash-flow-turned-negative ; Blofin https://blofin.com/academy/education/amznx/how-amazon-is-financing-the-ai-build ; Yahoo Finance https://finance.yahoo.com/news/amazon-raises-54b-record-bond-144705950.html ; Bloomberg Law https://news.bloomberglaw.com/capital-markets/amazon-sells-swiss-franc-bond-offering-in-record-six-parts-2 ; Bloomberg Government https://news.bgov.com/capital-markets/amazon-com-raises-13-billion-in-convertible-bond-offering-2",
+  "msft": "Microsoft https://news.microsoft.com/source/2026/10/28/microsoft-announces-first-quarter-results-2/ ; StockAnalysis https://stockanalysis.com/stocks/msft/financials/cash-flow-statement/ ; Winbuzzer https://winbuzzer.com/2026/10/29/microsofts-free-cash-flow-beats-forecasts-despite-ai-spending-xcxwbn/ ; Zacks https://www.zacks.com/stock/news/3018768/microsoft-q1-earnings-beat-estimates-as-cloud-accelerates ; investingLive https://investinglive.com/stocks/microsoft-sees-170bn-capex-in-fiscal-2027-but-says-it-will-stay-cash-flow-positive/",
+  "meta": "Meta Q3 2026 release (Morningstar) https://www.morningstar.com/news/pr-newswire/20261021sf75627/meta-reports-third-quarter-2026-results ; Bloomberg Government https://news.bgov.com/capital-markets/meta-looks-to-raise-as-much-as-25-billion-with-jumbo-bond-sale ; PPC Land https://ppc.land/meta-borrows-eur9bn-in-euros-at-up-to-6-4-until-2065/ ; IFR https://www.ifre.com/equities/2505746/meta-sells-stock-that-doesnt-exist-in-us97.5bn-ai-funding-push ; Semafor https://semafor.com/article/10/21/2026/meta-plans-nonvoting-shares-eyeing-more-stock-sales-to-fund-its-ai-dreams",
+  "orcl": "Oracle https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Equity-and-Debt-Financing-Plan-for-Calendar-Year-2026/ ; Oracle Q2 FY2027 https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx ; Motley Fool https://fool.com/investing/2026/12/15/5-things-oracle-revealed-on-its-q2-earnings-call ; Constellation Research https://www.constellationr.com/insights/news/oracles-q2-better-expected-negative-free-cash-flow-stings ; IBTimes https://www.ibtimes.co.uk/oracle-shares-fall-ai-funding-debt-concerns-1829864",
+  "raised": "Axios https://axios.com/2026/10/29/ai-hyperscalers-stock-debt ; Crypto Briefing https://cryptobriefing.com/big-tech-corporate-bond-surge-ai-investments/ ; Tech Insider https://tech-insider.org/?p=54154 ; FactSet https://insight.factset.com/hyperscalers-tap-external-financing-as-ai-capex-outruns-cash-flow"
+ }
+}

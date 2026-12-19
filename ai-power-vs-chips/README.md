@@ -4754,6 +4754,256 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Hyperscaler funding: can the five big cloud buyers pay for our 2027-2028 capex? (WP61; 2026-12-19)
+
+Result [E] / [I]: the five big cloud buyers can pay for our 2027-2028 capex;
+whether they choose to is the open question. Alphabet, Amazon, Microsoft,
+Meta and Oracle buy 63% of the chips in our 2027 money view (27.3 of 43.1 GW
+at P50) and about 60% in 2028. On our view their cash capex runs ahead of their
+operating cash flow (1.18x in 2027 and 1.08x in 2028 at P50). After dividends
+and the buybacks they keep, they need about $244B of outside money in 2027
+(P10-P90 $171-318B) and $164B in 2028 ($48-273B): 22% and 14% of their cash
+capex, against 32% of capex paid with new debt in the 12 months to June 2026
+(FactSet). They raised about $370B of bonds and stock in 2026 against a 2026
+need of about $113B, so they enter 2027 with about $465B of cash above
+operating needs. With debt held to rating limits, the money they cannot raise
+is nil in 2027 and 2028 at P50 (0.31 GW in 2027 at P90, all Oracle). With
+bond and stock markets shut for both years, 0.65 GW goes unpaid in 2027 and
+1.13 GW in 2028 (P90 1.02 and 2.46 GW): Oracle in 2027, Amazon and Oracle in
+2028. The balance sheets do not cap chips. The risk is choice: if the four
+investment-grade names pay for capex and dividends from operating cash flow
+alone in 2028 and Oracle builds at its guided pace, our 2028 money falls 4.91
+GW (11%) and the base chance that chips are the limit rises 4.3 points (92%
+to 97%). If they do it in 2027 as well, our 2027 money falls 6.08 GW (14%)
+and the 2027 chance rises 14.5 points (71% to 86%); in the reconciled view
+the 2027 chance goes from 46% to about 53%, so the 2027 lean turns to chips.
+In the base model no case flips a year.
+
+| Company | Money GW 2027 / 2028 (P50) | Cash capex $B 2027 / 2028 | Operating cash flow $B 2027 / 2028 | Payouts $B 2027 / 2028 | Outside money needed $B 2027 / 2028 | Cash above floor, end 2026, $B | Net debt, end 2026, $B | Net debt / cash flow, end 2028 | Unpaid with markets shut $B 2027 / 2028 (P50; P90) |
+|---|---|---|---|---|---|---|---|---|---|
+| Alphabet | 9.13 / 9.19 | 319 / 332 | 246 / 279 | 16.4 / 17.6 | 90 / 70 | 231 | -135 | 0.09 | 0 / 0; 0 / 0 |
+| Amazon | 6.58 / 6.67 | 308 / 319 | 231 / 262 | 0 / 0 | 76 / 55 | 98 | 35 | 0.64 | 0 / 33.0; 6.8 / 82.1 |
+| Microsoft (capex 235 / 266 with finance leases) | 4.28 / 4.64 | 188 / 212 | 252 / 291 | 42.4 / 44.9 | -22 / -35 | 30 | -24 | net cash | 0 / 0; 0 / 0 |
+| Meta | 4.82 / 4.98 | 200 / 212 | 151 / 168 | 8.7 / 9.1 | 58 / 53 | 97 | -9 | 0.47 | 0 / 0; 0 / 19.6 |
+| Oracle | 2.48 / 2.35 | 100 / 100 | 66 / 85 | 6.9 / 7.2 | 41 / 22 | 9 | 116 | 1.92 | 25.6 / 15.3; 42.8 / 42.3 |
+| The five | 27.29 / 27.83 | 1,116 / 1,171 | 947 / 1,086 | 75 / 79 | 244 / 164 | 465 | - | - | GW: 0.65 / 1.13; 1.02 / 2.46 |
+
+| Case (base model) | Money cut 2027 / 2028, GW | Chips the limit, change 2027 / 2028 (points) | US chips 2028 P50, GW | Idle power end-2028 P50, GW | Reconciled 2027 (46% now) |
+|---|---|---|---|---|---|
+| Ability: cash flow, cash, debt to the rating limit, new stock (median) | 0 / 0 | 0 / 0 | 0 | 0 | 46% |
+| Ability, P90 of the cut | 0.31 / 0 | +0.6 / 0 | 0 | +0.1 | 46% |
+| Markets shut in 2027-2028 (median) | 0.65 / 1.13 | +1.3 / +1.2 | -0.7 | +0.9 | 46% |
+| Markets shut, P90 of the cut | 1.02 / 2.46 | +2.0 / +2.4 | -1.5 | +1.8 | 47% |
+| Oracle at its guided pace (median) | 0.74 / 0.89 | +1.5 / +0.9 | -0.6 | +0.7 | 46% |
+| 2028: the four close half of their cash gap after payouts; Oracle at its pace | 0 / 2.89 | 0 / +2.8 | -1.8 | +1.7 | 46% |
+| 2028: the four hold free cash flow at zero; Oracle at its pace | 0 / 4.91 | 0 / +4.3 | -3.1 | +3.0 | 46% |
+| 2027 and 2028: the four hold free cash flow at zero; Oracle at its pace | 6.08 / 4.91 | +14.5 / +4.3 | -3.1 | +5.9 | 53% |
+
+What was reported [F, secondary] (search text unless marked):
+- Epoch AI [F] (page and chart data opened on 2026-12-19): the five's
+  operating cash flow $602.8B and cash capex $411.6B in 2025; Q1 2026
+  $157.9B and $148.4B; trend +23% and +70% a year; capex passes cash flow
+  about Q3 2026 (Oracle already, Amazon now, Alphabet about Q1 2027, Meta
+  about Q3 2027, Microsoft about Q3 2028).
+- LSEG consensus (Reuters, July 2026): the five's operating cash flow up
+  about $340B from 2025 to 2027 and capex up about $534B, so free cash flow
+  near zero in 2027.
+- S&P Global Ratings (27 Aug 2026, before the Q3 results): capex above $1.3T
+  in 2027 for six hyperscalers (SpaceX included); negative free operating
+  cash flow at all six in 2026 and 2027, recovery not before 2029; 2027
+  capex Alphabet $357B, Amazon $319B, Microsoft $189B, Meta $164B, Oracle
+  $95B. One summary says Microsoft stays free-cash-flow positive.
+- Alphabet Q3 2026 (28 Oct): operating cash flow $42.3B (-13%) and $127.1B
+  in nine months (+13%); capex $51.4B; free cash flow -$9.1B; no buybacks in
+  2026 ($45.7B in 2025); cash and securities $265.1B; long-term debt
+  $125.1B. Stock sale of $84.75B priced in early June 2026; a 100-year
+  sterling bond in February.
+- Amazon (Q3 2026 and bonds): twelve-month operating cash flow $168.3B
+  (+29%), free cash flow -$42.4B; bonds of about $54B in March, CHF 2.82B in
+  May, $24.9B in July and a $13B three-year convertible on 2 December.
+- Microsoft (FY2026 and FQ1 FY2027): FY2026 operating cash flow $182.9B,
+  cash capex $115.95B, free cash flow $67.0B; July-September 2026 operating
+  cash flow $58.0B, cash capex $39.4B, free cash flow $18.6B, $10.2B
+  returned; expects positive free cash flow in FY2027.
+- Meta (Q3 2026 and raises): operating cash flow $32.8B, capex $34.9B, free
+  cash flow -$2.1B; no buybacks in nine months; bonds of $25B (April) and $15B
+  plus EUR 9B (November); stock of about $35-37.5B in November and a $60B
+  at-the-market program from January 2027.
+- Oracle (FQ2 FY2027 and its funding plan): operating cash flow $6.4B, capex
+  $30.8B, free cash flow -$24.4B; FY2027 capex $90-95B gross, about $70B net;
+  free cash flow about -$5B in the second half of FY2027, positive from the
+  second half of FY2028; new outside capital through FY2030 limited to $20B;
+  S&P BBB- since 9 July 2026.
+- Raised in 2026: the five sold $326B of stock and bonds to late October (S&P
+  Global); hyperscaler bonds above $370.7B by later in the year; FactSet: new
+  debt paid for 32% of capex in the 12 months to June 2026.
+
+Method [E] (`supply/money/funding_check.py`; 200,000 draws, seed 6161):
+1. Capex by company and year = the money view's triangles
+   (`supply/money/inputs/money_inputs.json`, capex_b) with the money view's
+   structure (a common cycle factor, year persistence, company noise).
+   Microsoft's capex includes finance leases; 75-80-85% of it is cash in the
+   year.
+2. Operating cash flow = our triangles by company and year (anchored on the
+   2026 results, S&P Global's 2027 estimates and the LSEG consensus). A common
+   factor per year loads 0.4 on the capex cycle (a year with more AI spend is
+   also a year with more cloud revenue) and has weight 0.5 in each company's
+   draw; company noise and the common factor carry 0.8 from 2027 into 2028;
+   2026 is drawn on its own.
+3. Need = cash capex + dividends + the buyback floor - operating cash flow.
+4. Ability case: contracted stock and other funding first; then net debt up
+   to the rating limit (net debt at most 0.75-1.0-1.5x operating cash flow
+   for the AA-class names, 0.5-0.8-1.2x for Meta, 2.0-2.5-3.0x for Oracle)
+   less the net debt already held; then the rest of the new stock; what is
+   left is unfunded. Net debt carries from year to year.
+5. Closed case: no new bonds or stock beyond what is contracted (Meta's 2027
+   at-the-market $22.5B and Oracle's vendor financing); buybacks stop; the
+   need is paid from cash above a floor (Alphabet 20-30-45, Amazon 25-35-50,
+   Microsoft 20-30-40, Meta 10-20-30, Oracle 5-10-15 $B).
+6. GW cut = the company's money GW x min(1, unfunded / cash capex). Oracle
+   plan case: Oracle's money GW x max(0, capex - plan) / capex, with plan
+   paces of 61-70-80 (2027) and 50-62-75 (2028) $B. Free-cash-flow cases: the
+   four investment-grade names cut capex by share x max(0, cash capex +
+   dividends - operating cash flow); Oracle at its guided pace.
+7. Cases through the heads of `model/chip_inputs_v4.py` and
+   `model/gap_model_v4.py` on common random numbers, after the script asserts
+   that both reproduce the saved base (as in WP58-WP60).
+8. Reconciled 2027: the WP57 grouping of `recon/out/recon.json`. Our chip
+   path's US P50 falls by the case's 2027 change; under each power path the
+   chance moves along the line from the 'ours' to the 'low' chip path (US
+   P50 28.6 and 26.1 GW); the 'low' and money-ample paths and all weights are
+   kept. Under our power path the line gives 86.2% against the gap model's
+   85.7% for the 2027 case.
+The script writes only its own outputs and feeds no model.
+
+Checks [E]:
+- S&P Global's 2027 capex for the five is $1,124B against our $1,116B
+  (Microsoft on a cash basis); the mix differs (Alphabet $357B against $319B;
+  Amazon $319B against $308B; Meta $164B against $200B; Oracle $95B against
+  $100B). Its 2027 free cash flow: Alphabet -$82.7B (ours -$73B), Amazon
+  -$60.1B (-$76B), Meta -$3.5B (-$49B).
+- The July LSEG consensus for 2027: operating cash flow $942.8B (ours
+  $947B), cash capex $945.6B (ours $1,116B, about $170B more), free cash
+  flow -$2.8B (ours -$168B before payouts).
+- Epoch AI's trend puts 2027 capex at 1.33x operating cash flow; ours is
+  1.18x.
+- WS21's 2028 operating cash flow for the big five is $950-1,050-1,150B;
+  ours is $1,027-1,086-1,146B.
+- 2026: a need of $113B (96-132) against about $370B raised, so about $257B
+  of cash built.
+- Microsoft's 2027 free cash flow is positive in all draws, as Microsoft
+  guides for FY2027.
+- Oracle's capex is above its guided pace in 99.5% (2027) and 96.5% (2028)
+  of draws, by $30B and $38B at P50.
+- WP60 link: OpenAI's 2028 shortfall ($58B, 58% of it with the five) and
+  Anthropic's ($50B, 41%) take about $54B off the five's 2028 operating cash
+  flow (Amazon $20.0B, Microsoft $14.0B, Oracle $12.6B, Alphabet $7.2B). The
+  2028 need rises to $218B; the money they cannot raise stays nil at P50
+  (0.77 GW at P90).
+
+Bear case for this read [I]: (1) our cash-flow paths may be too high if AI
+revenue lags; a 10% miss on the five's 2027 operating cash flow raises the
+2027 need by about $95B, which does not change who can fund; (2) the choice:
+after two years of negative free cash flow, boards may hold it near zero,
+above all if returns on the 2026-2027 build disappoint; that takes 4.9 GW in
+2028, and 6.1 GW in 2027 if it starts a year early; (3) leases and
+partner-funded campuses move building costs off the balance sheet, while the
+test counts the chips at cash; (4) a cut of Oracle below BBB- or a negative
+outlook at Meta (AA-) makes the debt limits bind earlier; (5) the capex cut
+falls on AI and other capex in proportion; a company that cuts AI first loses
+more chips; (6) Oracle's guided pace is $30-38B below our medians; if
+customer-provided hardware buys the difference outside Oracle's capex, the
+Oracle plan case cuts no chips.
+
+Conviction: the call and its conviction do not change (high for 2026: power
+is the limit; low for the direction in 2027; medium-low for 2028; low for
+2029-2030). On this check: high that the five can pay (with markets shut, 2.5
+GW or less goes unpaid in each year at P90, and they pre-funded 2027 in 2026);
+medium-low on whether they choose to. Holding free cash flow at zero in 2028
+needs capex cuts that neither the companies' signals so far nor S&P Global
+(no recovery in free cash flow before 2029) point to, but it is a real path
+if returns on the 2026-2027 build disappoint. New signpost: the five's capex
+guides, buybacks and bond and stock sales.
+Reading rule:
+- Q4 2026 calls (late January to early February 2027): 2027 capex guides at
+  or above our modes (Alphabet $315B, Amazon $305B, Microsoft $235B with
+  finance leases, Meta $200B) with buybacks still off support our view and
+  its funding. A guide that holds capex near operating cash flow after
+  dividends points to the 2027 choice case (6.1 GW; reconciled 2027 from 46%
+  to about 53%).
+- Issuance in the first half of 2027: our view needs about $244B of outside
+  money in 2027. Use of Meta's $60B at-the-market program, more Alphabet
+  stock or bonds, and Amazon's bond pace show the money arriving. A quiet
+  half with no capex cut means cash on hand is paying, as the closed case
+  allows.
+- Oracle: capex in its third and fourth FY2027 quarters (about March and June
+  2027) against its $61-71B a year pace. Oracle at its pace takes 0.7 GW off
+  our 2027 money and 0.9 GW off 2028.
+- Each 10 points taken off the money-ample weight adds 2.1 points to the
+  reconciled 2028 chance that chips are the limit (WP57); we keep 45%.
+
+Changes:
+- New: `supply/money/inputs/funding_inputs.json` (hand-kept: capex basis,
+  Microsoft's cash share of capex, operating cash flow paths and their links,
+  dividends, buybacks and buyback floors, cash and debt at the end of 2026,
+  cash floors, debt limits, new stock and other funding, Oracle's guided
+  pace, the 2026 raises, the S&P Global, LSEG, Epoch AI and FactSet checks, 8
+  cases, 10 observations and sources), `supply/money/funding_check.py`, and
+  the outputs `supply/money/out/funding_check.json` and `funding_check.md`.
+- `catalog/registry.json` (ws4c_ws21_money: title, record, count, source,
+  gap and feeds). The catalog holds 46 assets in 270 files (was 266). Rent
+  and audit: no output change. Dram not run (no memory, money or gap input
+  moved).
+- `docgen/gen_summary_report.py` and the report with its PDF: an eighth
+  bullet in the token item of "Where we differ from the Street", and a
+  funding block with a table after the lab payer block (section 1).
+- Doc: main tab (sixty-fifth change log; an eighth bullet in the token item;
+  a funding row in the signposts table; a funding block with a table in the
+  market check), database tab (the WP61 update; the ws4c_ws21_money row and
+  its gap note; 270 files).
+
+How to run: `python3 -I supply/money/funding_check.py
+supply/money/inputs/funding_inputs.json supply/money/out` (about 9
+seconds), then the catalog chain and the summary report with its PDF.
+
+Sources (search text [F, secondary]; Epoch AI [F]):
+- [Epoch AI: hyperscaler capex against cash flow](https://epoch.ai/data-insights/hyperscaler-capex-vs-cash-flow) [F]
+- [Reuters analysis via Euronext: free cash flow under pressure (LSEG consensus)](https://live.euronext.com/en/financial-news/analysis-ai-investment-boom-puts-big-techs-free-cash-flow-under-pressure)
+- [S&P Global Ratings: AI infrastructure investment above $1.3T by 2027](https://press.spglobal.com/2026-08-27-AI-Infrastructure-Investment-To-Exceed-1-3-Trillion-By-2027,-S-P-Global-Ratings-Says)
+- [Barchart: the S&P Global Ratings report](https://www.barchart.com/story/news/4202571/ai-infrastructure-investment-to-exceed-1-3-trillion-by-2027-sp-global-ratings-says)
+- [Motley Fool: hyperscaler capex and cash flow](https://fool.com/investing/2026/09/06/hyperscalers-driving-ai-capex-cash-flow)
+- [PPC Land: Alphabet's free cash flow](https://ppc.land/alphabets-free-cash-flow-drops-to-negative-9-1bn-despite-26-2bn-profit/)
+- [FourWeekMBA: Alphabet's buybacks in 2026](https://fourweekmba.com/ai-google-parents-buybacks-hit-0-in-2026-as-capex-hits-51-4b/)
+- [Neoteo: Alphabet's Q3 2026](https://www.neoteo.com/en/alphabets-q3-2026-results-search-and-cloud-grow-free-cash-flow-is-negative)
+- [Let's Data Science: Alphabet's cash burn](https://letsdatascience.com/blog/google-cloud-doubled-alphabet-burned-9-billion-cash)
+- [The Star: Alphabet's $84.75B stock sale](https://www.thestar.com.my/tech/tech-news/2026/06/03/alphabet-to-raise-8475-billion-in-upsized-equity-offering-to-fund-ai-ambitions)
+- [The Next Web: Alphabet's equity offering](https://thenextweb.com/news/alphabet-just-raised-85-billion-for-ai-smashing-the-largest-equity-offering-in-history)
+- [Fortune: big tech borrowing and century bonds](https://www.fortune.com/2026/03/07/big-tech-trillion-dollar-borrowing-ai-century-bonds)
+- [Constellation Research: Amazon's Q3 cash flow](https://www.constellationr.com/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow)
+- [Neoteo: Amazon's Q3 2026](https://www.neoteo.com/en/amazon-q3-2026-earnings-aws-grew-39-12-month-free-cash-flow-turned-negative)
+- [Blofin: how Amazon finances the AI build](https://blofin.com/academy/education/amznx/how-amazon-is-financing-the-ai-build)
+- [Yahoo Finance: Amazon's record bond](https://finance.yahoo.com/news/amazon-raises-54b-record-bond-144705950.html)
+- [Bloomberg Law: Amazon's Swiss franc bond](https://news.bloomberglaw.com/capital-markets/amazon-sells-swiss-franc-bond-offering-in-record-six-parts-2)
+- [Bloomberg Government: Amazon's convertible bond](https://news.bgov.com/capital-markets/amazon-com-raises-13-billion-in-convertible-bond-offering-2)
+- [Microsoft: FQ1 FY2027 results](https://news.microsoft.com/source/2026/10/28/microsoft-announces-first-quarter-results-2/)
+- [StockAnalysis: Microsoft's cash flow statement](https://stockanalysis.com/stocks/msft/financials/cash-flow-statement/)
+- [Winbuzzer: Microsoft's free cash flow](https://winbuzzer.com/2026/10/29/microsofts-free-cash-flow-beats-forecasts-despite-ai-spending-xcxwbn/)
+- [Zacks: Microsoft's Q1](https://www.zacks.com/stock/news/3018768/microsoft-q1-earnings-beat-estimates-as-cloud-accelerates)
+- [investingLive: Microsoft's FY2027 capex and cash flow](https://investinglive.com/stocks/microsoft-sees-170bn-capex-in-fiscal-2027-but-says-it-will-stay-cash-flow-positive/)
+- [Meta: Q3 2026 results (Morningstar)](https://www.morningstar.com/news/pr-newswire/20261021sf75627/meta-reports-third-quarter-2026-results)
+- [Bloomberg Government: Meta's bond sale](https://news.bgov.com/capital-markets/meta-looks-to-raise-as-much-as-25-billion-with-jumbo-bond-sale)
+- [PPC Land: Meta's euro bonds](https://ppc.land/meta-borrows-eur9bn-in-euros-at-up-to-6-4-until-2065/)
+- [IFR: Meta's stock sales](https://www.ifre.com/equities/2505746/meta-sells-stock-that-doesnt-exist-in-us97.5bn-ai-funding-push)
+- [Semafor: Meta's nonvoting shares](https://semafor.com/article/10/21/2026/meta-plans-nonvoting-shares-eyeing-more-stock-sales-to-fund-its-ai-dreams)
+- [Oracle: equity and debt financing plan for 2026](https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Equity-and-Debt-Financing-Plan-for-Calendar-Year-2026/)
+- [Oracle: Q2 FY2027 results](https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx)
+- [Motley Fool: Oracle's Q2 call](https://fool.com/investing/2026/12/15/5-things-oracle-revealed-on-its-q2-earnings-call)
+- [Constellation Research: Oracle's Q2 free cash flow](https://www.constellationr.com/insights/news/oracles-q2-better-expected-negative-free-cash-flow-stings)
+- [Axios: hyperscalers' stock and debt](https://axios.com/2026/10/29/ai-hyperscalers-stock-debt)
+- [Crypto Briefing: big tech bond surge](https://cryptobriefing.com/big-tech-corporate-bond-surge-ai-investments/)
+- [Tech Insider: hyperscaler bonds](https://tech-insider.org/?p=54154)
+- [FactSet: hyperscalers tap external financing](https://insight.factset.com/hyperscalers-tap-external-financing-as-ai-capex-outruns-cash-flow)
+
 ### Lab payers: OpenAI's and Anthropic's compute bills against their plans (WP60; 2026-12-19)
 
 Result [E] / [I]: the labs' own plans pay for most of our 2027 lab build and
@@ -8480,6 +8730,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and three neocloud money cases on the chip inputs and the gap model (common random numbers; the script asserts the saved base). Inputs hand-kept (6 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
 | `supply/money/backlog_check.py`, `supply/money/inputs/backlog_inputs.json` | WP59: the five cloud sellers' contracted backlog (RPO) against the capacity our money builds for them under contract: AI backlog, GW sold on full contracts, bookings pace against the 2028 contracted build, and four money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (5 sellers, 6 observations). Output `supply/money/out/backlog_check.json` and `.md`; feeds no model |
 | `supply/money/lab_payer_check.py`, `supply/money/inputs/lab_payer_inputs.json` | WP60: OpenAI's and Anthropic's 2026-2028 compute bills on our money view (purchases by host from the WS18 shares, live GW, rents from the WP59 contract values, their own chips at cash price or break-even rent) against what their own plans can pay (revenue plus cash burn x the compute share): coverage scaled to 2026, the money cut, the revenue and burn each lab needs, and six money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (2 labs, 9 observations). Output `supply/money/out/lab_payer_check.json` and `.md`; feeds no model |
+| `supply/money/funding_check.py`, `supply/money/inputs/funding_inputs.json` | WP61: the five big cloud buyers' (Alphabet, Amazon, Microsoft, Meta, Oracle) 2026-2028 capex on our money view against their operating cash flow, payouts, cash and debt room: the outside money needed, the money they cannot raise with debt at rating limits (ability) or with bond and stock markets shut (closed), Oracle at its guided pace, free cash flow held at zero (the choice cases), eight money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base) and the 2027 cases in the reconciled view. Inputs hand-kept (5 companies, 10 observations). Output `supply/money/out/funding_check.json` and `.md`; feeds no model |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |
 | `supply/ai_share/inputs/ai_share_inputs.json` | LBNL anchors (Figure 9 read by pixel), non-AI growth, k, JLL weights, lag parts, named reuse projects and pools, the v4.4 inputs, each with its source and label |

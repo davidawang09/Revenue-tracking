@@ -85,6 +85,7 @@ GR = J("supply/credit/out/gpu_rent_check.json")      # GPU rents against a rente
 GRI = J("supply/credit/inputs/gpu_rent_inputs.json")
 BK = J("supply/money/out/backlog_check.json")      # the five cloud sellers' backlog against our money (supply/money/backlog_check.py; WP59)
 LP = J("supply/money/out/lab_payer_check.json")    # the labs' compute bills against their plans (supply/money/lab_payer_check.py; WP60)
+FC = J("supply/money/out/funding_check.json")      # the five big cloud buyers' capex against their cash flow and funding room (supply/money/funding_check.py; WP61)
 MS = J("supply/dram/out/street_check.json")     # memory makers: the Street and the share price against our memory path (supply/dram/street_check.py; WORKPLAN row 46)     # market prices against our map (supply/credit/market_check.py; WORKPLAN row 45)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
@@ -1278,6 +1279,7 @@ def street_tokens():
     bf, bc = BK["five_sellers"], BK["cases"]["cases"]
     lc, lk = LP["both_labs"]["coverage_scaled_p10_p50_p90"], LP["both_labs"]["money_cut_gw_p10_p50_p90"]
     lpc = LP["cases"]["cases"]["p50"]
+    fcz, fcl = FC["cases"]["cases"], FC["cuts"]["closed"]["total_gw_p10_p50_p90"]
     return f"""<p>{lb('I')} <b>Scarce tokens are the best case against our money view; they matter most in 2028.</b></p>
 <ul class="pts">
 <li>At the latest 4{NDASH}6× a year, token demand outgrows the fleet in 2028 in {pcr(tk['p_short_base']['4x'], tk['p_short_base']['6x'])} of draws (break-even {hu(tk['breakeven_growth_x_a_year_p50'], 2)}× a year; at 4× on Epoch{RSQ}s trends, {pcr(*sorted(tk['p_short_at_4x_epoch_trends']))}) {lb('E')}. Scarce tokens hold token prices and lab revenue, which fund capex beats {lb('I')}.</li>
@@ -1287,6 +1289,7 @@ def street_tokens():
 <li>GPU rents give the first price test, and it is mixed. Blackwell rents fell about 10% in November and some multiyear rates 20% or more, while the H100 index and Google{RSQ}s API prices rose {lb('Fs')}. At ${hu(r20['usd_per_gpu_hr'], 2)} an hour a new GB300 still clears backstopped debt (${hu(be['backstopped_ddtl']['5'], 2)} break-even), but it misses a neocloud{RSQ}s own cost of capital in {pc(r20['p_miss_neocloud_funding'])} of draws. Even neocloud capex at its P10 adds only {hu(p10['2028_delta']['p_chips_bind_pts'], 1)} points to the 2028 chance that chips bind {lb('E')} (<a href="#gpurents">section 1</a>).</li>
 <li>Cloud backlogs give the order-book test, and they show no money shortfall. The five cloud sellers{RSQ} AI backlog pays for {hu(bf['gw_sold_p10_p50_p90'][1], 1)} GW on full contracts, {hu(bf['cover_of_2026_2027_build_p10_p50_p90'][1], 2)}{TIMES} what our money builds for them under contract in 2026{NDASH}2027. Bookings in the latest quarter ({hu(bf['gw_booked_per_yr_latest_q_pace_p10_p50_p90'][1], 1)} GW a year) about match their 2028 contracted build. Back at the 12-month pace, the 2028 chance that chips bind falls {hu(-bc['pace_12m_p50']['2028_delta']['p_chips_bind_pts'], 1)} points {lb('E')} (<a href="#backlog">section 1</a>).</li>
 <li>The labs{RSQ} own plans give the payer test, and they fall short in 2028. OpenAI{RSQ}s and Anthropic{RSQ}s plans cover {hu(lc['2027'][1], 2)} of the compute bill our money view implies for them in 2027 and {hu(lc['2028'][1], 2)} in 2028 (scaled so that 2026 is paid). Unless they beat their plans or raise more, our 2028 money falls {hu(lk['2028'][1], 1)} GW and the 2028 chance that chips bind rises {hu(lpc['2028_delta']['p_chips_bind_pts'], 1)} points {lb('E')} (<a href="#labpayer">section 1</a>).</li>
+<li>The cloud buyers{RSQ} cash flow gives the funding test: they can pay, so the risk is choice. Even with bond and stock markets shut in 2027{NDASH}2028, Alphabet, Amazon, Microsoft, Meta and Oracle leave only {hu(fcl['2027'][1], 1)} GW (2027) and {hu(fcl['2028'][1], 1)} GW (2028) of our money unpaid (P50). If the four investment-grade names hold free cash flow at zero in 2028, our 2028 money falls {hu(fcz['fcf_zero_2028']['cut_gw']['2028'], 1)} GW and the 2028 chance that chips bind rises {hu(fcz['fcf_zero_2028']['2028_delta']['p_chips_bind_pts'], 1)} points; if they also do it in 2027, the 2027 chance rises {hu(fcz['fcf_zero_2027_2028']['2027_delta']['p_chips_bind_pts'], 1)} points and the reconciled 2027 view turns to chips ({pc(FC['reconciled_2027']['now'])} to {pc(FC['reconciled_2027']['by_case']['fcf_zero_2027_2028']['p_chips_limit_reconciled'])}) {lb('E')} (<a href="#funding">section 1</a>).</li>
 </ul>"""
 
 
@@ -1411,6 +1414,62 @@ def lab_payer_block():
 <li><b>Checks {lb('E')}.</b> Anthropic{RSQ}s amended S-1 lists $69.8B of commitments due in the 12 months to September 2027 {lb('Fs')}: {pc(ck['anthropic_commitments_12m_over_our_bill_p50'])} of our bill for that period; short-term compute ($5.0B of its $10B Q3 compute bill {lb('Fs')}) fits the rest. OpenAI{RSQ}s 2026{NDASH}2028 bill on our view (${hu(ck['openai_bill_2026_2028_b_p10_p50_p90'][1])}B) is {pc(ck['openai_bill_2026_2028_share_of_ft_five_years_p50'])} of the FT{RSQ}s $856B of compute and infrastructure for 2026{NDASH}2030 {lb('Fs')}.</li>
 <li><b>Reading rule {lb('I')}.</b> Watch OpenAI{RSQ}s IPO (targeted for the first half of 2027) and Anthropic{RSQ}s first annual report (by about the end of March 2027). OpenAI revenue toward ${hu(oa['revenue_needed_b_p10_p50_p90']['2027'][1])}B in 2027, or Anthropic 2028 guidance near ${hu(an['revenue_needed_b_p10_p50_p90']['2028'][1])}B, pays for our lab build and supports the money-ample side; burns held near plan support the cut. Each 10 points off the money-ample weight adds {hu(LP['wp57_link_2028']['pts_per_10pts_off_ample_weight'], 1)} points to the reconciled 2028 chance that chips are the limit (WP57); we keep 45%.</li>
 <li><b>Limits {lb('E')}.</b> The 2026 scaling assumes that 2026{RSQ}s ratio of spend to our bill holds; without it the 2028 cut is {hu(cz['raw_p50']['cut_gw']['2028'], 1)} GW. Capacity live before 2026 stays in the 2028 bill (${hu(ck['pre_2026_capacity_bill_2028_b_p50'])}B). A host may carry unpaid capacity idle or re-let it instead of cutting purchases.</li>
+</ul>"""
+
+
+# ---------------------------------------------------------------- funding check (WP61, 19 December 2026) ----
+def funding_block():
+    """Can the five big cloud buyers pay for the 2027-2028 capex on our money view, and what if they choose not to (WP61)."""
+    CO, FV, CT, cz = FC["companies"], FC["five"], FC["cuts"], FC["cases"]["cases"]
+    ck, base = FC["checks"], FC["cases"]["base"]
+    sp, cl, fz = ck["sp_2027_capex_b"], CT["closed"]["by_company_gw_p50"], CT["fcf_zero_2027_2028"]["by_company_gw_p50"]
+
+    def gw(x):
+        return "nil" if _q(x, 1) == 0 else hu(x, 1)
+
+    rows = []
+    for n, c in CO.items():
+        nd = c["net_debt_to_ocf_2028_p50"]
+        rows.append([n + (" (cash capex)" if sp[n]["ours_basis"] == "cash capex" else ""), hu(c["money_gw_p50"]["2027"], 1),
+                     f"{hu(sp[n]['ours_p10_p50_p90'][1])} ({hu(sp[n]['sp'])})",
+                     hu(c["ocf_b_p10_p50_p90"]["2027"][1]),
+                     f"{hu(c['need_b_p10_p50_p90']['2027'][1])} / {hu(c['need_b_p10_p50_p90']['2028'][1])}",
+                     hu(c["cash_above_floor_end_2026_b_p50"]), "net cash" if nd < 0 else hu(nd, 2) + TIMES,
+                     f"{gw(cl[n]['2027'])} / {gw(cl[n]['2028'])}", f"{gw(fz[n]['2027'])} / {gw(fz[n]['2028'])}"])
+    tc = CT["closed"]["total_gw_p10_p50_p90"]
+    tz = CT["fcf_zero_2027_2028"]["total_gw_p10_p50_p90"]
+    rows.append([("<b>The five</b>", ""), f"<b>{hu(FV['money_gw_p50']['2027'], 1)}</b>",
+                 f"<b>{hu(ck['sp_2027_capex_sum_b']['ours_p50'])} ({hu(ck['sp_2027_capex_sum_b']['sp'])})</b>",
+                 f"<b>{hu(FV['ocf_b_p10_p50_p90']['2027'][1])}</b>",
+                 f"<b>{hu(FV['need_b_p10_p50_p90']['2027'][1])} / {hu(FV['need_b_p10_p50_p90']['2028'][1])}</b>",
+                 f"<b>{hu(FV['cash_above_floor_end_2026_b_p50'])}</b>", NDASH,
+                 f"<b>{gw(tc['2027'][1])} / {gw(tc['2028'][1])}</b>", f"<b>{gw(tz['2027'][1])} / {gw(tz['2028'][1])}</b>"])
+    t = table(["Company", "Money GW, 2027", "Capex 2027, $B (S&P Global)", "Operating cash flow 2027, $B", f"Outside money needed, $B: 2027 / 2028 ({MINUS} is a surplus)",
+               "Cash above needs, end 2026, $B", "Net debt over cash flow, end 2028", "GW unpaid, markets shut: 2027 / 2028",
+               "GW cut, free cash flow at zero: 2027 / 2028"],
+              rows, num=(1, 2, 3, 4, 5, 6, 7, 8), colw=["11%", "8%", "12%", "10%", "12%", "10%", "11%", "13%", "13%"])
+    ab, ap = CT["ability"]["total_gw_p10_p50_p90"], CT["ability"]["p_any_cut"]
+    c50, c90, op = cz["closed_p50"], cz["closed_p90"], cz["oracle_plan"]
+    h8, z8, z78 = cz["fcf_half_2028"], cz["fcf_zero_2028"], cz["fcf_zero_2027_2028"]
+    al = FV["money_gw_p50_all_buyers"]
+    ls, lt, le = ck["lseg_2027_ocf_b"], ck["lseg_2027_cash_capex_b"], ck["epoch_trend_2027_b"]
+    w6 = ck["wp60_link_2028"]
+    ws = ck["ws21_big5_ocf_2028_b"]
+    oc = ck["oracle_capex_over_plan_b_p50"]
+    nd, sh = FV["need_b_p10_p50_p90"], FV["need_share_of_cash_capex_p50"]
+    return f"""
+<h3 id="funding">Can the big cloud buyers pay? Capex against cash flow and funding room (WP61, {AS_OF})</h3>
+<p class="note pre">Conviction: high that the five can pay for our 2027{NDASH}2028 capex; medium-low on whether they choose to. The 2026 results, payouts, balances and fund raising are reported {lb('Fs')} (<a href="https://news.microsoft.com/source/2026/10/28/microsoft-announces-first-quarter-results-2/">Microsoft</a>; <a href="https://ppc.land/alphabets-free-cash-flow-drops-to-negative-9-1bn-despite-26-2bn-profit/">PPC Land, Alphabet</a>; <a href="https://www.constellationr.com/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow">Constellation Research, Amazon</a>; <a href="https://www.morningstar.com/news/pr-newswire/20261021sf75627/meta-reports-third-quarter-2026-results">Meta</a>; <a href="https://www.constellationr.com/insights/news/oracles-q2-better-expected-negative-free-cash-flow-stings">Constellation Research, Oracle</a>; <a href="https://axios.com/2026/10/29/ai-hyperscalers-stock-debt">Axios</a>; <a href="https://insight.factset.com/hyperscalers-tap-external-financing-as-ai-capex-outruns-cash-flow">FactSet</a>), and so are the outside estimates (<a href="https://www.barchart.com/story/news/4202571/ai-infrastructure-investment-to-exceed-1-3-trillion-by-2027-sp-global-ratings-says">S&amp;P Global Ratings, via Barchart</a>; <a href="https://live.euronext.com/en/financial-news/analysis-ai-investment-boom-puts-big-techs-free-cash-flow-under-pressure">LSEG consensus, via Reuters</a>). Epoch AI{RSQ}s cash-flow series we opened {lb('F')} (<a href="https://epoch.ai/data-insights/hyperscaler-capex-vs-cash-flow">Epoch AI</a>). The capex is our money view; the cash-flow paths, year-end balances, cash floors and debt limits are ours {lb('E')}. Source: <code>supply/money/out/funding_check.json</code>.</p>
+<p><b>The five big cloud buyers can pay for our 2027{NDASH}2028 capex; the risk is that they choose not to.</b> Alphabet, Amazon, Microsoft, Meta and Oracle buy {pc(FV['share_of_money_gw']['2027'])} of the chips in our 2027 money view ({hu(FV['money_gw_p50']['2027'], 1)} of {hu(al['2027'], 1)} GW). After dividends and the buybacks they keep, they need about ${hu(nd['2027'][1])}B of outside money in 2027 (${hu(nd['2027'][0])}{NDASH}{hu(nd['2027'][2])}B) and ${hu(nd['2028'][1])}B in 2028 (${hu(nd['2028'][0])}{NDASH}{hu(nd['2028'][2])}B): {pc(sh['2027'])} and {pc(sh['2028'])} of their cash capex {lb('E')}. New debt paid for {pc(ck['factset_debt_share_of_capex'])} of their capex in the 12 months to June 2026 {lb('Fs')}. They raised about ${hu(ck['raised_2026_b'][1])}B of bonds and stock in 2026 against a 2026 need of about ${hu(ck['need_2026_b_p10_p50_p90'][1])}B, so they enter 2027 with about ${hu(FV['cash_above_floor_end_2026_b_p50'])}B of cash above operating needs {lb('E')}.</p>
+{t}
+<ul>
+<li><b>They can pay {lb('E')}.</b> With debt held to rating limits, the money they cannot raise is nil in 2027 and in 2028 at P50 ({gw(ab['2027'][2])} GW in 2027 at P90, all Oracle; some cut in {pc(ap['2027'])} of draws). With bond and stock markets shut for both years, {hu(c50['cut_gw']['2027'], 1)} GW goes unpaid in 2027 and {hu(c50['cut_gw']['2028'], 1)} GW in 2028 (P90 {hu(c90['cut_gw']['2027'], 1)} and {hu(c90['cut_gw']['2028'], 1)} GW): Oracle in 2027, Amazon and Oracle in 2028. The base chance that chips bind rises {hu(c50['2027_delta']['p_chips_bind_pts'], 1)} points in 2027 and {hu(c50['2028_delta']['p_chips_bind_pts'], 1)} in 2028. Oracle at its guided pace takes {hu(op['cut_gw']['2027'], 1)} GW in 2027 and {hu(op['cut_gw']['2028'], 1)} GW in 2028. The balance sheets do not cap chips.</li>
+<li><b>Choice is the risk {lb('E')}.</b> If the four investment-grade names pay for capex and dividends from operating cash flow alone in 2028 (no buybacks, no new money) and Oracle builds at its guided pace, our 2028 money falls {hu(z8['cut_gw']['2028'], 1)} GW ({pc(z8['cut_gw']['2028'] / al['2028'])}) and the 2028 chance that chips bind rises {hu(z8['2028_delta']['p_chips_bind_pts'], 1)} points ({pc(base['2028']['p_chips_bind'])} to {pc(z8['2028']['p_chips_bind'])}); half that discipline takes {hu(h8['cut_gw']['2028'], 1)} GW. If they also do it in 2027, our 2027 money falls {hu(z78['cut_gw']['2027'], 1)} GW ({pc(z78['cut_gw']['2027'] / al['2027'])}) and the 2027 chance rises {hu(z78['2027_delta']['p_chips_bind_pts'], 1)} points ({pc(base['2027']['p_chips_bind'])} to {pc(z78['2027']['p_chips_bind'])}). In the base model no year flips. In the reconciled view the 2027 case takes the 2027 chance that chips are the limit from {pc(FC['reconciled_2027']['now'])} to about {pc(FC['reconciled_2027']['by_case']['fcf_zero_2027_2028']['p_chips_limit_reconciled'])}, so the 2027 lean turns to chips (2028 already leans to chips).</li>
+<li><b>The signals so far run the other way {lb('Fs')}.</b> Alphabet and Amazon guide 2027 capex up {LDQ}significantly{RDQ} and {LDQ}meaningfully{RDQ}. Alphabet and Meta stopped buybacks and sold stock rather than cut capex. Microsoft guides positive free cash flow for FY2027, and Oracle from the second half of FY2028.</li>
+<li><b>Checks {lb('E')}.</b> Our 2027 capex for the five (${hu(ck['sp_2027_capex_sum_b']['ours_p50'])}B, Microsoft on a cash basis) matches S&amp;P Global{RSQ}s estimate (${hu(ck['sp_2027_capex_sum_b']['sp'])}B) in total but not in mix. It is about ${hu(lt['ours_p10_p50_p90'][1] - lt['lseg'])}B above the July LSEG consensus (${hu(lt['lseg'])}B), which had the five{RSQ}s 2027 free cash flow near zero; our operating cash flow matches it (${hu(ls['ours_p10_p50_p90'][1])}B against ${hu(ls['lseg'])}B). Epoch AI{RSQ}s trend gives capex at {hu(le['capex_over_ocf'], 2)}{TIMES} operating cash flow in 2027; ours is {hu(le['ours_capex_over_ocf_p50'], 2)}{TIMES}. Our 2028 cash flow (${hu(FV['ocf_b_p10_p50_p90']['2028'][0])}{NDASH}{hu(FV['ocf_b_p10_p50_p90']['2028'][2])}B) sits inside the WS21 range (${hu(ws['ws21'][0])}{NDASH}{hu(ws['ws21'][2])}B).</li>
+<li><b>Link to the lab test (WP60) {lb('E')}.</b> If the hosts build anyway and OpenAI and Anthropic pay only what their plans allow, the five{RSQ}s 2028 operating cash flow falls by about ${hu(w6['five_2028_cash_flow_hit_b'])}B and their 2028 need rises to about ${hu(w6['need_2028_with_hit_b_p50'])}B. The money they cannot raise stays nil at P50 ({hu(w6['ability_cut_2028_gw_p50_p90'][1], 1)} GW at P90).</li>
+<li><b>Reading rule {lb('I')}.</b> On the Q4 2026 calls (late January to early February 2027), 2027 capex guides at or above our modes (Alphabet ${hu(CO['Alphabet']['capex_mode_b']['2027'])}B, Amazon ${hu(CO['Amazon']['capex_mode_b']['2027'])}B, Microsoft ${hu(CO['Microsoft']['capex_mode_b']['2027'])}B with finance leases, Meta ${hu(CO['Meta']['capex_mode_b']['2027'])}B) with buybacks still off support our view. A guide that holds capex near operating cash flow after dividends points to the 2027 choice case ({hu(z78['cut_gw']['2027'], 1)} GW). Oracle{RSQ}s capex in its third and fourth FY2027 quarters (about March and June 2027) tests its $61{NDASH}71B a year pace, about ${hu(oc['2027'])}B below our 2027 median. Each 10 points off the money-ample weight adds {hu(FC['wp57_link_2028']['pts_per_10pts_off_ample_weight'], 1)} points to the reconciled 2028 chance that chips are the limit (WP57); we keep 45%.</li>
+<li><b>Limits {lb('E')}.</b> A 10% miss on the five{RSQ}s 2027 operating cash flow moves the 2027 need by about $95B; it does not change who can pay. Leases are left out on both sides. The debt limits decide the {LDQ}ability{RDQ} case only for Oracle. A capex cut removes the same share of each company{RSQ}s AI chips; one that cuts non-AI capex first loses fewer chips.</li>
 </ul>"""
 
 
@@ -1575,6 +1634,7 @@ def sec_means():
 {gpu_rent_block()}
 {backlog_block()}
 {lab_payer_block()}
+{funding_block()}
 <h3>Rent by how long it lasts</h3>
 <p class="note pre">Rent = revenue × (operating margin now − normal margin), $B a year at P50 {lb('E')}. “Now” is the latest reported quarter × 4 (mostly Q3 2026). The normal margins are estimates from each company’s history; they are not checked against filings.</p>
 {dur}

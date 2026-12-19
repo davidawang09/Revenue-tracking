@@ -1,0 +1,1951 @@
+{
+ "_about": "WP61 (2026-12-19): hyperscaler funding test. Can Alphabet, Amazon, Microsoft, Meta and Oracle fund the 2027-2028 capex on our money view (money_inputs.json capex_b) from operating cash flow, cash on hand, new debt within rating limits and new stock? And if they choose to hold free cash flow at zero instead, how much of our money falls away? Hand-kept: edit with exact replaces. Facts are [F, secondary] from search results (reported Jan to Dec 2026), or [F] where we opened the page (Epoch AI); cash-flow paths, balances at the end of 2026, limits and triangles are [E]. Read by supply/money/funding_check.py; feeds no model.",
+ "inputs": "supply/money/inputs/funding_inputs.json",
+ "companies": {
+  "Alphabet": {
+   "money_gw_p50": {
+    "2026": 5.85,
+    "2027": 9.13,
+    "2028": 9.19
+   },
+   "capex_mode_b": {
+    "2026": 200,
+    "2027": 315,
+    "2028": 340
+   },
+   "capex_b_p10_p50_p90": {
+    "2026": [
+     197.0,
+     200.0,
+     203.0
+    ],
+    "2027": [
+     292.0,
+     319.0,
+     350.0
+    ],
+    "2028": [
+     287.0,
+     332.0,
+     370.0
+    ]
+   },
+   "cash_capex_b_p50": {
+    "2026": 200.0,
+    "2027": 319.0,
+    "2028": 332.0
+   },
+   "ocf_b_p10_p50_p90": {
+    "2026": [
+     181.0,
+     184.0,
+     187.0
+    ],
+    "2027": [
+     232.0,
+     246.0,
+     262.0
+    ],
+    "2028": [
+     260.0,
+     279.0,
+     299.0
+    ]
+   },
+   "payouts_b_p50": {
+    "2026": 11.0,
+    "2027": 16.4,
+    "2028": 17.6
+   },
+   "fcf_b_p10_p50_p90": {
+    "2026": [
+     -20.0,
+     -16.0,
+     -12.0
+    ],
+    "2027": [
+     -103.0,
+     -73.0,
+     -45.0
+    ],
+    "2028": [
+     -91.0,
+     -52.0,
+     -8.0
+    ]
+   },
+   "need_b_p10_p50_p90": {
+    "2026": [
+     23.0,
+     27.0,
+     31.0
+    ],
+    "2027": [
+     61.0,
+     90.0,
+     120.0
+    ],
+    "2028": [
+     26.0,
+     70.0,
+     109.0
+    ]
+   },
+   "capex_over_ocf_p50": {
+    "2026": 1.09,
+    "2027": 1.3,
+    "2028": 1.19
+   },
+   "cash_above_floor_end_2026_b_p50": 231.0,
+   "net_debt_end_2026_b_p50": -135.0,
+   "debt_room_b_p50": {
+    "2027": 399.0,
+    "2028": 344.0
+   },
+   "net_debt_end_2028_b_p10_p50_p90": [
+    -41.0,
+    25.0,
+    88.0
+   ],
+   "net_debt_to_ocf_2028_p50": 0.09,
+   "ability_unfunded_b_p50_p90": {
+    "2027": [
+     0.0,
+     0.0
+    ],
+    "2028": [
+     0.0,
+     0.0
+    ]
+   },
+   "ability_p_unfunded": {
+    "2027": 0.0,
+    "2028": 0.0
+   },
+   "closed_unfunded_b_p50_p90": {
+    "2027": [
+     0.0,
+     0.0
+    ],
+    "2028": [
+     0.0,
+     0.0
+    ]
+   },
+   "closed_p_unfunded": {
+    "2027": 0.0,
+    "2028": 0.047
+   }
+  },
+  "Amazon": {
+   "money_gw_p50": {
+    "2026": 4.8,
+    "2027": 6.58,
+    "2028": 6.67
+   },
+   "capex_mode_b": {
+    "2026": 222,
+    "2027": 305,
+    "2028": 325
+   },
+   "capex_b_p10_p50_p90": {
+    "2026": [
+     219.0,
+     224.0,
+     230.0
+    ],
+    "2027": [
+     284.0,
+     308.0,
+     334.0
+    ],
+    "2028": [
+     281.0,
+     319.0,
+     350.0
+    ]
+   },
+   "cash_capex_b_p50": {
+    "2026": 224.0,
+    "2027": 308.0,
+    "2028": 319.0
+   },
+   "ocf_b_p10_p50_p90": {
+    "2026": [
+     174.0,
+     178.0,
+     182.0
+    ],
+    "2027": [
+     217.0,
+     231.0,
+     247.0
+    ],
+    "2028": [
+     244.0,
+     262.0,
+     280.0
+    ]
+   },
+   "payouts_b_p50": {
+    "2026": 0.0,
+    "2027": 0.0,
+    "2028": 0.0
+   },
+   "fcf_b_p10_p50_p90": {
+    "2026": [
+     -53.0,
+     -46.0,
+     -39.0
+    ],
+    "2027": [
+     -102.0,
+     -76.0,
+     -51.0
+    ],
+    "2028": [
+     -88.0,
+     -55.0,
+     -19.0
+    ]
+   },
+   "need_b_p10_p50_p90": {
+    "2026": [
+     39.0,
+     46.0,
+     53.0
+    ],
+    "2027": [
+     51.0,
+     76.0,
+     102.0
+    ],
+    "2028": [
+     19.0,
+     55.0,
+     88.0
+    ]
+   },
+   "capex_over_ocf_p50": {
+    "2026": 1.26,
+    "2027": 1.33,
+    "2028": 1.21
+   },
+   "cash_above_floor_end_2026_b_p50": 98.0,
+   "net_debt_end_2026_b_p50": 35.0,
+   "debt_room_b_p50": {
+    "2027": 212.0,
+    "2028": 169.0
+   },
+   "net_debt_end_2028_b_p10_p50_p90": [
+    110.0,
+    167.0,
+    220.0
+   ],
+   "net_debt_to_ocf_2028_p50": 0.64,
+   "ability_unfunded_b_p50_p90": {
+    "2027": [
+     0.0,
+     0.0
+    ],
+    "2028": [
+     0.0,
+     0.0
+    ]
+   },
+   "ability_p_unfunded": {
+    "2027": 0.0,
+    "2028": 0.019
+   },
+   "closed_unfunded_b_p50_p90": {
+    "2027": [
+     0.0,
+     6.8
+    ],
+    "2028": [
+     33.0,
+     82.1
+    ]
+   },
+   "closed_p_unfunded": {
+    "2027": 0.165,
+    "2028": 0.769
+   }
+  },
+  "Microsoft": {
+   "money_gw_p50": {
+    "2026": 3.34,
+    "2027": 4.28,
+    "2028": 4.64
+   },
+   "capex_mode_b": {
+    "2026": 172,
+    "2027": 235,
+    "2028": 270
+   },
+   "capex_b_p10_p50_p90": {
+    "2026": [
+     168.0,
+     172.0,
+     177.0
+    ],
+    "2027": [
+     216.0,
+     235.0,
+     254.0
+    ],
+    "2028": [
+     229.0,
+     266.0,
+     297.0
+    ]
+   },
+   "cash_capex_b_p50": {
+    "2026": 138.0,
+    "2027": 188.0,
+    "2028": 212.0
+   },
+   "ocf_b_p10_p50_p90": {
+    "2026": [
+     200.0,
+     204.0,
+     208.0
+    ],
+    "2027": [
+     240.0,
+     252.0,
+     265.0
+    ],
+    "2028": [
+     274.0,
+     291.0,
+     310.0
+    ]
+   },
+   "payouts_b_p50": {
+    "2026": 41.5,
+    "2027": 42.4,
+    "2028": 44.9
+   },
+   "fcf_b_p10_p50_p90": {
+    "2026": [
+     59.0,
+     66.0,
+     73.0
+    ],
+    "2027": [
+     46.0,
+     64.0,
+     82.0
+    ],
+    "2028": [
+     51.0,
+     80.0,
+     110.0
+    ]
+   },
+   "need_b_p10_p50_p90": {
+    "2026": [
+     -32.0,
+     -25.0,
+     -18.0
+    ],
+    "2027": [
+     -40.0,
+     -22.0,
+     -4.0
+    ],
+    "2028": [
+     -65.0,
+     -35.0,
+     -6.0
+    ]
+   },
+   "capex_over_ocf_p50": {
+    "2026": 0.68,
+    "2027": 0.74,
+    "2028": 0.73
+   },
+   "cash_above_floor_end_2026_b_p50": 30.0,
+   "net_debt_end_2026_b_p50": -24.0,
+   "debt_room_b_p50": {
+    "2027": 294.0,
+    "2028": 359.0
+   },
+   "net_debt_end_2028_b_p10_p50_p90": [
+    -126.0,
+    -82.0,
+    -37.0
+   ],
+   "net_debt_to_ocf_2028_p50": -0.28,
+   "ability_unfunded_b_p50_p90": {
+    "2027": [
+     0.0,
+     0.0
+    ],
+    "2028": [
+     0.0,
+     0.0
+    ]
+   },
+   "ability_p_unfunded": {
+    "2027": 0.0,
+    "2028": 0.0
+   },
+   "closed_unfunded_b_p50_p90": {
+    "2027": [
+     0.0,
+     0.0
+    ],
+    "2028": [
+     0.0,
+     0.0
+    ]
+   },
+   "closed_p_unfunded": {
+    "2027": 0.0,
+    "2028": 0.0
+   }
+  },
+  "Meta": {
+   "money_gw_p50": {
+    "2026": 3.36,
+    "2027": 4.82,
+    "2028": 4.98
+   },
+   "capex_mode_b": {
+    "2026": 140,
+    "2027": 200,
+    "2028": 220
+   },
+   "capex_b_p10_p50_p90": {
+    "2026": [
+     137.0,
+     140.0,
+     143.0
+    ],
+    "2027": [
+     186.0,
+     200.0,
+     214.0
+    ],
+    "2028": [
+     183.0,
+     212.0,
+     234.0
+    ]
+   },
+   "cash_capex_b_p50": {
+    "2026": 140.0,
+    "2027": 200.0,
+    "2028": 212.0
+   },
+   "ocf_b_p10_p50_p90": {
+    "2026": [
+     120.0,
+     125.0,
+     130.0
+    ],
+    "2027": [
+     142.0,
+     151.0,
+     160.0
+    ],
+    "2028": [
+     155.0,
+     168.0,
+     180.0
+    ]
+   },
+   "payouts_b_p50": {
+    "2026": 5.4,
+    "2027": 8.7,
+    "2028": 9.1
+   },
+   "fcf_b_p10_p50_p90": {
+    "2026": [
+     -20.0,
+     -15.0,
+     -9.0
+    ],
+    "2027": [
+     -63.0,
+     -49.0,
+     -34.0
+    ],
+    "2028": [
+     -66.0,
+     -44.0,
+     -16.0
+    ]
+   },
+   "need_b_p10_p50_p90": {
+    "2026": [
+     15.0,
+     20.0,
+     26.0
+    ],
+    "2027": [
+     43.0,
+     58.0,
+     72.0
+    ],
+    "2028": [
+     25.0,
+     53.0,
+     76.0
+    ]
+   },
+   "capex_over_ocf_p50": {
+    "2026": 1.12,
+    "2027": 1.32,
+    "2028": 1.26
+   },
+   "cash_above_floor_end_2026_b_p50": 97.0,
+   "net_debt_end_2026_b_p50": -9.0,
+   "debt_room_b_p50": {
+    "2027": 134.0,
+    "2028": 113.0
+   },
+   "net_debt_end_2028_b_p10_p50_p90": [
+    39.0,
+    79.0,
+    112.0
+   ],
+   "net_debt_to_ocf_2028_p50": 0.47,
+   "ability_unfunded_b_p50_p90": {
+    "2027": [
+     0.0,
+     0.0
+    ],
+    "2028": [
+     0.0,
+     0.0
+    ]
+   },
+   "ability_p_unfunded": {
+    "2027": 0.0,
+    "2028": 0.014
+   },
+   "closed_unfunded_b_p50_p90": {
+    "2027": [
+     0.0,
+     0.0
+    ],
+    "2028": [
+     0.0,
+     19.6
+    ]
+   },
+   "closed_p_unfunded": {
+    "2027": 0.0,
+    "2028": 0.289
+   }
+  },
+  "Oracle": {
+   "money_gw_p50": {
+    "2026": 2.28,
+    "2027": 2.48,
+    "2028": 2.35
+   },
+   "capex_mode_b": {
+    "2026": 85,
+    "2027": 100,
+    "2028": 100
+   },
+   "capex_b_p10_p50_p90": {
+    "2026": [
+     79.0,
+     85.0,
+     91.0
+    ],
+    "2027": [
+     83.0,
+     100.0,
+     117.0
+    ],
+    "2028": [
+     72.0,
+     100.0,
+     128.0
+    ]
+   },
+   "cash_capex_b_p50": {
+    "2026": 85.0,
+    "2027": 100.0,
+    "2028": 100.0
+   },
+   "ocf_b_p10_p50_p90": {
+    "2026": [
+     42.0,
+     46.0,
+     50.0
+    ],
+    "2027": [
+     58.0,
+     66.0,
+     74.0
+    ],
+    "2028": [
+     74.0,
+     85.0,
+     96.0
+    ]
+   },
+   "payouts_b_p50": {
+    "2026": 6.2,
+    "2027": 6.9,
+    "2028": 7.2
+   },
+   "fcf_b_p10_p50_p90": {
+    "2026": [
+     -46.0,
+     -39.0,
+     -32.0
+    ],
+    "2027": [
+     -51.0,
+     -34.0,
+     -18.0
+    ],
+    "2028": [
+     -42.0,
+     -15.0,
+     12.0
+    ]
+   },
+   "need_b_p10_p50_p90": {
+    "2026": [
+     38.0,
+     45.0,
+     52.0
+    ],
+    "2027": [
+     25.0,
+     41.0,
+     58.0
+    ],
+    "2028": [
+     -5.0,
+     22.0,
+     49.0
+    ]
+   },
+   "capex_over_ocf_p50": {
+    "2026": 1.85,
+    "2027": 1.52,
+    "2028": 1.18
+   },
+   "cash_above_floor_end_2026_b_p50": 9.0,
+   "net_debt_end_2026_b_p50": 116.0,
+   "debt_room_b_p50": {
+    "2027": 47.0,
+    "2028": 62.0
+   },
+   "net_debt_end_2028_b_p10_p50_p90": [
+    126.0,
+    162.0,
+    195.0
+   ],
+   "net_debt_to_ocf_2028_p50": 1.92,
+   "ability_unfunded_b_p50_p90": {
+    "2027": [
+     0.0,
+     13.2
+    ],
+    "2028": [
+     0.0,
+     0.0
+    ]
+   },
+   "ability_p_unfunded": {
+    "2027": 0.23,
+    "2028": 0.051
+   },
+   "closed_unfunded_b_p50_p90": {
+    "2027": [
+     25.6,
+     42.8
+    ],
+    "2028": [
+     15.3,
+     42.3
+    ]
+   },
+   "closed_p_unfunded": {
+    "2027": 0.975,
+    "2028": 0.758
+   }
+  }
+ },
+ "five": {
+  "capex_b_p10_p50_p90": {
+   "2026": [
+    806.0,
+    821.0,
+    837.0
+   ],
+   "2027": [
+    1086.0,
+    1163.0,
+    1242.0
+   ],
+   "2028": [
+    1095.0,
+    1224.0,
+    1341.0
+   ]
+  },
+  "cash_capex_b_p10_p50_p90": {
+   "2026": [
+    771.0,
+    787.0,
+    803.0
+   ],
+   "2027": [
+    1041.0,
+    1116.0,
+    1193.0
+   ],
+   "2028": [
+    1048.0,
+    1171.0,
+    1284.0
+   ]
+  },
+  "ocf_b_p10_p50_p90": {
+   "2026": [
+    728.0,
+    737.0,
+    747.0
+   ],
+   "2027": [
+    903.0,
+    947.0,
+    993.0
+   ],
+   "2028": [
+    1027.0,
+    1086.0,
+    1146.0
+   ]
+  },
+  "fcf_b_p10_p50_p90": {
+   "2026": [
+    -68.0,
+    -49.0,
+    -31.0
+   ],
+   "2027": [
+    -242.0,
+    -168.0,
+    -96.0
+   ],
+   "2028": [
+    -193.0,
+    -84.0,
+    32.0
+   ]
+  },
+  "payouts_b_p50": {
+   "2026": 64.0,
+   "2027": 75.0,
+   "2028": 79.0
+  },
+  "need_b_p10_p50_p90": {
+   "2026": [
+    96.0,
+    113.0,
+    132.0
+   ],
+   "2027": [
+    171.0,
+    244.0,
+    318.0
+   ],
+   "2028": [
+    48.0,
+    164.0,
+    273.0
+   ]
+  },
+  "need_2027_2028_b_p10_p50_p90": [
+   235.0,
+   407.0,
+   574.0
+  ],
+  "need_share_of_cash_capex_p50": {
+   "2027": 0.219,
+   "2028": 0.14
+  },
+  "need_ig4_b_p10_p50_p90": {
+   "2027": [
+    139.0,
+    202.0,
+    267.0
+   ],
+   "2028": [
+    42.0,
+    142.0,
+    234.0
+   ]
+  },
+  "cash_above_floor_end_2026_b_p50": 465.0,
+  "capex_over_ocf_p50": {
+   "2026": 1.07,
+   "2027": 1.18,
+   "2028": 1.08
+  },
+  "money_gw_p50": {
+   "2026": 19.63,
+   "2027": 27.29,
+   "2028": 27.83
+  },
+  "money_gw_p50_all_buyers": {
+   "2026": 29.24,
+   "2027": 43.08,
+   "2028": 46.0
+  },
+  "share_of_money_gw": {
+   "2026": 0.671,
+   "2027": 0.633,
+   "2028": 0.605
+  }
+ },
+ "cuts": {
+  "ability": {
+   "total_gw_p10_p50_p90": {
+    "2027": [
+     0.0,
+     0.0,
+     0.31
+    ],
+    "2028": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "by_company_gw_p50": {
+    "Alphabet": {
+     "2027": 0.0,
+     "2028": 0.0
+    },
+    "Amazon": {
+     "2027": 0.0,
+     "2028": 0.0
+    },
+    "Microsoft": {
+     "2027": 0.0,
+     "2028": 0.0
+    },
+    "Meta": {
+     "2027": 0.0,
+     "2028": 0.0
+    },
+    "Oracle": {
+     "2027": 0.0,
+     "2028": 0.0
+    }
+   },
+   "p_any_cut": {
+    "2027": 0.228,
+    "2028": 0.077
+   }
+  },
+  "closed": {
+   "total_gw_p10_p50_p90": {
+    "2027": [
+     0.25,
+     0.65,
+     1.02
+    ],
+    "2028": [
+     0.05,
+     1.13,
+     2.46
+    ]
+   },
+   "by_company_gw_p50": {
+    "Alphabet": {
+     "2027": 0.0,
+     "2028": 0.0
+    },
+    "Amazon": {
+     "2027": 0.0,
+     "2028": 0.69
+    },
+    "Microsoft": {
+     "2027": 0.0,
+     "2028": 0.0
+    },
+    "Meta": {
+     "2027": 0.0,
+     "2028": 0.0
+    },
+    "Oracle": {
+     "2027": 0.63,
+     "2028": 0.36
+    }
+   },
+   "p_any_cut": {
+    "2027": 0.976,
+    "2028": 0.912
+   }
+  },
+  "fcf_zero_2027_2028": {
+   "total_gw_p10_p50_p90": {
+    "2027": [
+     4.81,
+     6.08,
+     7.24
+    ],
+    "2028": [
+     2.83,
+     4.91,
+     6.55
+    ]
+   },
+   "by_company_gw_p50": {
+    "Alphabet": {
+     "2027": 2.43,
+     "2028": 1.8
+    },
+    "Amazon": {
+     "2027": 1.63,
+     "2028": 1.16
+    },
+    "Microsoft": {
+     "2027": 0.0,
+     "2028": 0.0
+    },
+    "Meta": {
+     "2027": 1.31,
+     "2028": 1.17
+    },
+    "Oracle": {
+     "2027": 0.74,
+     "2028": 0.89
+    }
+   },
+   "p_any_cut": {
+    "2027": 1.0,
+    "2028": 1.0
+   }
+  }
+ },
+ "cases": {
+  "base": {
+   "2027": {
+    "chip_us": [
+     24.8,
+     28.6,
+     32.7
+    ],
+    "power_ai": [
+     24.3,
+     32.1,
+     41.8
+    ],
+    "gap": [
+     -12.8,
+     -3.6,
+     4.2
+    ],
+    "p_chips_bind": 0.712,
+    "idle_power_end": [
+     0.0,
+     0.0,
+     10.6
+    ]
+   },
+   "2028": {
+    "chip_us": [
+     23.1,
+     29.1,
+     35.9
+    ],
+    "power_ai": [
+     30.8,
+     41.4,
+     54.4
+    ],
+    "gap": [
+     -25.1,
+     -12.2,
+     -1.2
+    ],
+    "p_chips_bind": 0.924,
+    "idle_power_end": [
+     0.0,
+     10.0,
+     33.4
+    ]
+   }
+  },
+  "cases": {
+   "ability_p50": {
+    "note": "Ability: cash flow, cash, debt to the rating limit, new stock (median cut)",
+    "cut_gw": {
+     "2027": 0.0,
+     "2028": 0.0
+    },
+    "money_factor": {
+     "2027": 1.0,
+     "2028": 1.0
+    },
+    "chip27_p50_p10_p90": [
+     41.38,
+     37.0,
+     45.55
+    ],
+    "chip28_p50_p10_p90": [
+     46.26,
+     37.83,
+     54.83
+    ],
+    "2027": {
+     "chip_us": [
+      24.8,
+      28.6,
+      32.7
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -12.8,
+      -3.6,
+      4.2
+     ],
+     "p_chips_bind": 0.712,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      10.6
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": 0.0,
+     "gap_p50": 0.0,
+     "p_chips_bind_pts": 0.0,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      23.1,
+      29.1,
+      35.9
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -25.1,
+      -12.2,
+      -1.2
+     ],
+     "p_chips_bind": 0.924,
+     "idle_power_end": [
+      0.0,
+      10.0,
+      33.4
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": 0.0,
+     "gap_p50": 0.0,
+     "p_chips_bind_pts": 0.0,
+     "idle_power_end_p50": 0.0
+    }
+   },
+   "ability_p90": {
+    "note": "Ability, 90th percentile of the cut",
+    "cut_gw": {
+     "2027": 0.31,
+     "2028": 0.0
+    },
+    "money_factor": {
+     "2027": 0.9927,
+     "2028": 1.0
+    },
+    "chip27_p50_p10_p90": [
+     41.24,
+     36.81,
+     45.44
+    ],
+    "chip28_p50_p10_p90": [
+     46.26,
+     37.83,
+     54.83
+    ],
+    "2027": {
+     "chip_us": [
+      24.7,
+      28.5,
+      32.6
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -12.9,
+      -3.7,
+      4.1
+     ],
+     "p_chips_bind": 0.718,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      10.7
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": -0.1,
+     "gap_p50": -0.1,
+     "p_chips_bind_pts": 0.6,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      23.1,
+      29.1,
+      35.9
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -25.1,
+      -12.2,
+      -1.2
+     ],
+     "p_chips_bind": 0.924,
+     "idle_power_end": [
+      0.0,
+      10.1,
+      33.5
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": 0.0,
+     "gap_p50": 0.0,
+     "p_chips_bind_pts": 0.0,
+     "idle_power_end_p50": 0.1
+    }
+   },
+   "closed_p50": {
+    "note": "Markets shut in 2027-2028: no new bonds or stock beyond what is contracted (median cut)",
+    "cut_gw": {
+     "2027": 0.65,
+     "2028": 1.13
+    },
+    "money_factor": {
+     "2027": 0.9848,
+     "2028": 0.9754
+    },
+    "chip27_p50_p10_p90": [
+     41.07,
+     36.58,
+     45.3
+    ],
+    "chip28_p50_p10_p90": [
+     45.15,
+     36.9,
+     53.72
+    ],
+    "2027": {
+     "chip_us": [
+      24.5,
+      28.4,
+      32.5
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -13.0,
+      -3.8,
+      4.0
+     ],
+     "p_chips_bind": 0.725,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      10.8
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": -0.2,
+     "gap_p50": -0.2,
+     "p_chips_bind_pts": 1.3,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      22.5,
+      28.4,
+      35.2
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -25.7,
+      -12.9,
+      -1.9
+     ],
+     "p_chips_bind": 0.936,
+     "idle_power_end": [
+      0.0,
+      10.9,
+      34.3
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": -0.7,
+     "gap_p50": -0.7,
+     "p_chips_bind_pts": 1.2,
+     "idle_power_end_p50": 0.9
+    }
+   },
+   "closed_p90": {
+    "note": "Markets shut in 2027-2028, 90th percentile of the cut",
+    "cut_gw": {
+     "2027": 1.02,
+     "2028": 2.46
+    },
+    "money_factor": {
+     "2027": 0.9763,
+     "2028": 0.9466
+    },
+    "chip27_p50_p10_p90": [
+     40.88,
+     36.33,
+     45.16
+    ],
+    "chip28_p50_p10_p90": [
+     43.83,
+     35.81,
+     52.38
+    ],
+    "2027": {
+     "chip_us": [
+      24.4,
+      28.2,
+      32.4
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -13.1,
+      -3.9,
+      3.8
+     ],
+     "p_chips_bind": 0.732,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      10.9
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": -0.4,
+     "gap_p50": -0.3,
+     "p_chips_bind_pts": 2.0,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      21.9,
+      27.6,
+      34.3
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -26.5,
+      -13.7,
+      -2.7
+     ],
+     "p_chips_bind": 0.948,
+     "idle_power_end": [
+      0.0,
+      11.8,
+      35.2
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": -1.5,
+     "gap_p50": -1.5,
+     "p_chips_bind_pts": 2.4,
+     "idle_power_end_p50": 1.8
+    }
+   },
+   "oracle_plan": {
+    "note": "Oracle builds at its guided pace; the other four as in our view (median cut)",
+    "cut_gw": {
+     "2027": 0.74,
+     "2028": 0.89
+    },
+    "money_factor": {
+     "2027": 0.9829,
+     "2028": 0.9808
+    },
+    "chip27_p50_p10_p90": [
+     41.03,
+     36.53,
+     45.27
+    ],
+    "chip28_p50_p10_p90": [
+     45.4,
+     37.1,
+     53.98
+    ],
+    "2027": {
+     "chip_us": [
+      24.5,
+      28.3,
+      32.5
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -13.0,
+      -3.8,
+      4.0
+     ],
+     "p_chips_bind": 0.727,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      10.8
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": -0.3,
+     "gap_p50": -0.2,
+     "p_chips_bind_pts": 1.5,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      22.6,
+      28.5,
+      35.3
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -25.6,
+      -12.7,
+      -1.7
+     ],
+     "p_chips_bind": 0.933,
+     "idle_power_end": [
+      0.0,
+      10.7,
+      34.1
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": -0.6,
+     "gap_p50": -0.5,
+     "p_chips_bind_pts": 0.9,
+     "idle_power_end_p50": 0.7
+    }
+   },
+   "fcf_half_2028": {
+    "note": "2028: the four close half of their cash gap after payouts by cutting capex; Oracle at its guided pace (median cut)",
+    "cut_gw": {
+     "2027": 0.0,
+     "2028": 2.89
+    },
+    "money_factor": {
+     "2027": 1.0,
+     "2028": 0.9373
+    },
+    "chip27_p50_p10_p90": [
+     41.38,
+     37.0,
+     45.55
+    ],
+    "chip28_p50_p10_p90": [
+     43.4,
+     35.46,
+     51.91
+    ],
+    "2027": {
+     "chip_us": [
+      24.8,
+      28.6,
+      32.7
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -12.8,
+      -3.6,
+      4.2
+     ],
+     "p_chips_bind": 0.712,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      10.6
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": 0.0,
+     "gap_p50": 0.0,
+     "p_chips_bind_pts": 0.0,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      21.6,
+      27.3,
+      34.0
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -26.7,
+      -13.9,
+      -3.0
+     ],
+     "p_chips_bind": 0.952,
+     "idle_power_end": [
+      0.0,
+      11.7,
+      35.1
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": -1.8,
+     "gap_p50": -1.7,
+     "p_chips_bind_pts": 2.8,
+     "idle_power_end_p50": 1.7
+    }
+   },
+   "fcf_zero_2028": {
+    "note": "2028: the four fund capex and payouts from operating cash flow alone; Oracle at its guided pace (median cut)",
+    "cut_gw": {
+     "2027": 0.0,
+     "2028": 4.91
+    },
+    "money_factor": {
+     "2027": 1.0,
+     "2028": 0.8932
+    },
+    "chip27_p50_p10_p90": [
+     41.38,
+     37.0,
+     45.55
+    ],
+    "chip28_p50_p10_p90": [
+     41.37,
+     33.79,
+     49.62
+    ],
+    "2027": {
+     "chip_us": [
+      24.8,
+      28.6,
+      32.7
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -12.8,
+      -3.6,
+      4.2
+     ],
+     "p_chips_bind": 0.712,
+     "idle_power_end": [
+      0.0,
+      0.0,
+      10.6
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": 0.0,
+     "gap_p50": 0.0,
+     "p_chips_bind_pts": 0.0,
+     "idle_power_end_p50": 0.0
+    },
+    "2028": {
+     "chip_us": [
+      20.6,
+      26.0,
+      32.4
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -27.9,
+      -15.2,
+      -4.3
+     ],
+     "p_chips_bind": 0.967,
+     "idle_power_end": [
+      0.0,
+      13.0,
+      36.3
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": -3.1,
+     "gap_p50": -3.0,
+     "p_chips_bind_pts": 4.3,
+     "idle_power_end_p50": 3.0
+    }
+   },
+   "fcf_zero_2027_2028": {
+    "note": "2027 and 2028: the four fund capex and payouts from operating cash flow alone; Oracle at its guided pace (median cut)",
+    "cut_gw": {
+     "2027": 6.08,
+     "2028": 4.91
+    },
+    "money_factor": {
+     "2027": 0.8589,
+     "2028": 0.8932
+    },
+    "chip27_p50_p10_p90": [
+     37.08,
+     32.17,
+     42.1
+    ],
+    "chip28_p50_p10_p90": [
+     41.37,
+     33.79,
+     49.62
+    ],
+    "2027": {
+     "chip_us": [
+      21.7,
+      25.6,
+      30.0
+     ],
+     "power_ai": [
+      24.3,
+      32.1,
+      41.8
+     ],
+     "gap": [
+      -15.6,
+      -6.5,
+      1.2
+     ],
+     "p_chips_bind": 0.857,
+     "idle_power_end": [
+      0.0,
+      0.5,
+      13.4
+     ]
+    },
+    "2027_delta": {
+     "chip_us_p50": -3.0,
+     "gap_p50": -2.9,
+     "p_chips_bind_pts": 14.5,
+     "idle_power_end_p50": 0.5
+    },
+    "2028": {
+     "chip_us": [
+      20.6,
+      26.0,
+      32.4
+     ],
+     "power_ai": [
+      30.8,
+      41.4,
+      54.4
+     ],
+     "gap": [
+      -27.9,
+      -15.2,
+      -4.3
+     ],
+     "p_chips_bind": 0.967,
+     "idle_power_end": [
+      0.0,
+      15.9,
+      39.1
+     ]
+    },
+    "2028_delta": {
+     "chip_us_p50": -3.1,
+     "gap_p50": -3.0,
+     "p_chips_bind_pts": 4.3,
+     "idle_power_end_p50": 5.9
+    }
+   }
+  }
+ },
+ "wp57_link_2028": {
+  "p_chips_limit_money_caps": 0.662,
+  "p_chips_limit_money_ample": 0.455,
+  "pts_per_10pts_off_ample_weight": 2.1
+ },
+ "reconciled_2027": {
+  "basis": "E. WP57 grouping of the reconciliation (recon/out/recon.json): our chip path's US P50 falls by the case's 2027 change; under each power path the chance moves along the line from the 'ours' to the 'low' chip path (US P50 28.6 and 26.1 GW); the 'low' and money-ample paths and all weights are kept.",
+  "now": 0.458,
+  "money_caps_side_now": 0.501,
+  "money_ample_side": 0.406,
+  "by_case": {
+   "ability_p90": {
+    "us_chips_2027_change_gw": -0.1,
+    "p_chips_limit_reconciled": 0.461,
+    "money_caps_side": 0.505,
+    "check_our_power_path": {
+     "line": 0.717,
+     "gap_model": 0.718
+    }
+   },
+   "closed_p50": {
+    "us_chips_2027_change_gw": -0.2,
+    "p_chips_limit_reconciled": 0.463,
+    "money_caps_side": 0.509,
+    "check_our_power_path": {
+     "line": 0.722,
+     "gap_model": 0.725
+    }
+   },
+   "closed_p90": {
+    "us_chips_2027_change_gw": -0.4,
+    "p_chips_limit_reconciled": 0.467,
+    "money_caps_side": 0.517,
+    "check_our_power_path": {
+     "line": 0.732,
+     "gap_model": 0.732
+    }
+   },
+   "oracle_plan": {
+    "us_chips_2027_change_gw": -0.3,
+    "p_chips_limit_reconciled": 0.465,
+    "money_caps_side": 0.513,
+    "check_our_power_path": {
+     "line": 0.727,
+     "gap_model": 0.727
+    }
+   },
+   "fcf_zero_2027_2028": {
+    "us_chips_2027_change_gw": -3.0,
+    "p_chips_limit_reconciled": 0.525,
+    "money_caps_side": 0.623,
+    "check_our_power_path": {
+     "line": 0.862,
+     "gap_model": 0.857
+    }
+   }
+  }
+ },
+ "checks": {
+  "sp_2027_capex_b": {
+   "Alphabet": {
+    "sp": 357,
+    "ours_p10_p50_p90": [
+     292.0,
+     319.0,
+     350.0
+    ],
+    "ours_basis": "capex"
+   },
+   "Amazon": {
+    "sp": 319,
+    "ours_p10_p50_p90": [
+     284.0,
+     308.0,
+     334.0
+    ],
+    "ours_basis": "capex"
+   },
+   "Microsoft": {
+    "sp": 189,
+    "ours_p10_p50_p90": [
+     172.0,
+     188.0,
+     204.0
+    ],
+    "ours_basis": "cash capex"
+   },
+   "Meta": {
+    "sp": 164,
+    "ours_p10_p50_p90": [
+     186.0,
+     200.0,
+     214.0
+    ],
+    "ours_basis": "capex"
+   },
+   "Oracle": {
+    "sp": 95,
+    "ours_p10_p50_p90": [
+     83.0,
+     100.0,
+     117.0
+    ],
+    "ours_basis": "capex"
+   }
+  },
+  "sp_2027_capex_sum_b": {
+   "sp": 1124,
+   "ours_p50": 1116.0
+  },
+  "sp_2027_fcf_b": {
+   "Alphabet": {
+    "sp": -82.7,
+    "ours_p10_p50_p90": [
+     -103.0,
+     -73.0,
+     -45.0
+    ]
+   },
+   "Amazon": {
+    "sp": -60.1,
+    "ours_p10_p50_p90": [
+     -102.0,
+     -76.0,
+     -51.0
+    ]
+   },
+   "Meta": {
+    "sp": -3.5,
+    "ours_p10_p50_p90": [
+     -63.0,
+     -49.0,
+     -34.0
+    ]
+   }
+  },
+  "lseg_2027_ocf_b": {
+   "lseg": 942.8,
+   "ours_p10_p50_p90": [
+    903.0,
+    947.0,
+    993.0
+   ]
+  },
+  "lseg_2027_cash_capex_b": {
+   "lseg": 945.6,
+   "ours_p10_p50_p90": [
+    1041.0,
+    1116.0,
+    1193.0
+   ]
+  },
+  "lseg_2027_fcf_b": {
+   "lseg": -2.8,
+   "ours_p10_p50_p90": [
+    -242.0,
+    -168.0,
+    -96.0
+   ]
+  },
+  "epoch_trend_2027_b": {
+   "ocf": 900.5,
+   "cash_capex": 1194.0,
+   "capex_over_ocf": 1.33,
+   "ours_capex_over_ocf_p50": 1.18
+  },
+  "ws21_big5_ocf_2028_b": {
+   "ws21": [
+    950,
+    1050,
+    1150
+   ],
+   "ours_p10_p50_p90": [
+    1027.0,
+    1086.0,
+    1146.0
+   ]
+  },
+  "need_2026_b_p10_p50_p90": [
+   96.0,
+   113.0,
+   132.0
+  ],
+  "raised_2026_b": [
+   330,
+   370,
+   410
+  ],
+  "cash_built_2026_b_p50": 257.0,
+  "factset_debt_share_of_capex": 0.32,
+  "microsoft_fcf_2027_positive_share": 1.0,
+  "oracle_capex_over_plan_b_p50": {
+   "2027": 30.0,
+   "2028": 38.0
+  },
+  "oracle_p_capex_above_plan": {
+   "2027": 0.995,
+   "2028": 0.965
+  },
+  "wp60_link_2028": {
+   "labs": {
+    "OpenAI": {
+     "shortfall_b_p50": 58.0,
+     "share_with_five": 0.576
+    },
+    "Anthropic": {
+     "shortfall_b_p50": 50.0,
+     "share_with_five": 0.408
+    }
+   },
+   "five_2028_cash_flow_hit_b": 54.0,
+   "by_company_b": {
+    "Alphabet": 7.2,
+    "Amazon": 20.0,
+    "Microsoft": 14.0,
+    "Meta": 0.0,
+    "Oracle": 12.6
+   },
+   "need_2028_with_hit_b_p50": 218.0,
+   "ability_cut_2028_gw_p50_p90": [
+    0.0,
+    0.77
+   ],
+   "basis": "E. Each lab's 2028 shortfall is WP60's P50 bill x (1 - its P50 scaled coverage); the part with the five follows the lab's 2028 purchases by host. Taken off the hosts' 2028 operating cash flow; the ability test is run again."
+  }
+ },
+ "observed": [
+  {
+   "item": "Five hyperscalers: cash flow and capex",
+   "value": "Operating cash flow $602.8B and cash capex $411.6B in 2025; Q1 2026 $157.9B and $148.4B; trend +23% and +70% a year; capex passes cash flow about Q3 2026 (Oracle already, Amazon now, Alphabet about Q1 2027, Meta about Q3 2027, Microsoft about Q3 2028)",
+   "as_of": "2026-06-16",
+   "label": "F",
+   "source": "epoch_cf"
+  },
+  {
+   "item": "Consensus 2025-2027 (LSEG)",
+   "value": "The five's operating cash flow up about $340B from 2025 to 2027, capex up about $534B: free cash flow near zero in 2027",
+   "as_of": "2026-07",
+   "label": "F, secondary",
+   "source": "lseg"
+  },
+  {
+   "item": "S&P Global Ratings",
+   "value": "Capex above $1.3T in 2027 for six hyperscalers (SpaceX included); negative free operating cash flow at all six in 2026 and 2027, recovery not before 2029; 2027 capex Alphabet $357B, Amazon $319B, Microsoft $189B, Meta $164B, Oracle $95B",
+   "as_of": "2026-08-27",
+   "label": "F, secondary",
+   "source": "sp"
+  },
+  {
+   "item": "Alphabet Q3 2026",
+   "value": "Operating cash flow $42.3B (-13%) and $127.1B in nine months (+13%); capex $51.4B; free cash flow -$9.1B; no buybacks in 2026 ($45.7B in 2025); dividends $8.2B in nine months; cash and securities $265.1B; long-term debt $125.1B",
+   "as_of": "2026-10-28",
+   "label": "F, secondary",
+   "source": "goog_q3"
+  },
+  {
+   "item": "Alphabet stock sale",
+   "value": "$84.75B priced in early June 2026 (upsized from $80B; incl. a $40B at-the-market part and a $10B placement with Berkshire Hathaway); a 100-year sterling bond in February",
+   "as_of": "2026-06-03",
+   "label": "F, secondary",
+   "source": "goog_raise"
+  },
+  {
+   "item": "Amazon Q3 2026 and bonds",
+   "value": "Twelve-month operating cash flow $168.3B (+29%), free cash flow -$42.4B; cash and short-term investments $123.0B and long-term debt $133.0B at face at 30 June; bonds about $54B in March, CHF 2.82B in May, $24.9B in July, a $13B three-year convertible on 2 December",
+   "as_of": "2026-12-02",
+   "label": "F, secondary",
+   "source": "amzn"
+  },
+  {
+   "item": "Microsoft FY2026 and FQ1 FY2027",
+   "value": "FY2026 operating cash flow $182.9B, cash capex $115.95B, free cash flow $67.0B; July-September 2026 operating cash flow $58.0B, cash capex $39.4B, free cash flow $18.6B, $10.2B returned; cash and short-term investments $64.5B, debt $35.5B; expects positive free cash flow in FY2027",
+   "as_of": "2026-10-28",
+   "label": "F, secondary",
+   "source": "msft"
+  },
+  {
+   "item": "Meta Q3 2026 and raises",
+   "value": "Operating cash flow $32.8B, capex $34.9B, free cash flow -$2.1B; no buybacks in nine months; cash $82.45B; bonds $25B (April) and $15B plus EUR 9B (November); stock about $35-37.5B in November and a $60B at-the-market program from January 2027 (up to $97.5B in all)",
+   "as_of": "2026-11-04",
+   "label": "F, secondary",
+   "source": "meta"
+  },
+  {
+   "item": "Oracle FQ2 FY2027 and funding plan",
+   "value": "Operating cash flow $6.4B, capex $30.8B, free cash flow -$24.4B; FY2027 capex $90-95B gross, about $70B net; free cash flow about -$5B in the second half of FY2027, positive from the second half of FY2028, at least $30B in FY2029; $110B of outlays deferred; new outside capital through FY2030 limited to $20B; S&P BBB- since 9 July 2026",
+   "as_of": "2026-12-14",
+   "label": "F, secondary",
+   "source": "orcl"
+  },
+  {
+   "item": "Raised in 2026",
+   "value": "The five sold $326B of stock and bonds in 2026 to late October (S&P Global); hyperscaler bonds above $370.7B by later in the year; FactSet: new debt paid for 32% of capex in the 12 months to June 2026",
+   "as_of": "2026-10-29",
+   "label": "F, secondary",
+   "source": "raised"
+  }
+ ],
+ "sources": {
+  "epoch_cf": "Epoch AI https://epoch.ai/data-insights/hyperscaler-capex-vs-cash-flow (page and chart data opened on 2026-12-19)",
+  "lseg": "Reuters analysis via Euronext https://live.euronext.com/en/financial-news/analysis-ai-investment-boom-puts-big-techs-free-cash-flow-under-pressure",
+  "sp": "S&P Global Ratings https://press.spglobal.com/2026-08-27-AI-Infrastructure-Investment-To-Exceed-1-3-Trillion-By-2027,-S-P-Global-Ratings-Says ; Barchart https://www.barchart.com/story/news/4202571/ai-infrastructure-investment-to-exceed-1-3-trillion-by-2027-sp-global-ratings-says ; Motley Fool https://fool.com/investing/2026/09/06/hyperscalers-driving-ai-capex-cash-flow",
+  "goog_q3": "PPC Land https://ppc.land/alphabets-free-cash-flow-drops-to-negative-9-1bn-despite-26-2bn-profit/ ; FourWeekMBA https://fourweekmba.com/ai-google-parents-buybacks-hit-0-in-2026-as-capex-hits-51-4b/ ; Neoteo https://www.neoteo.com/en/alphabets-q3-2026-results-search-and-cloud-grow-free-cash-flow-is-negative ; Let's Data Science https://letsdatascience.com/blog/google-cloud-doubled-alphabet-burned-9-billion-cash",
+  "goog_raise": "The Star https://www.thestar.com.my/tech/tech-news/2026/06/03/alphabet-to-raise-8475-billion-in-upsized-equity-offering-to-fund-ai-ambitions ; The Next Web https://thenextweb.com/news/alphabet-just-raised-85-billion-for-ai-smashing-the-largest-equity-offering-in-history ; Fortune https://www.fortune.com/2026/03/07/big-tech-trillion-dollar-borrowing-ai-century-bonds",
+  "amzn": "Constellation Research https://www.constellationr.com/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow ; Neoteo https://www.neoteo.com/en/amazon-q3-2026-earnings-aws-grew-39-12-month-free-cash-flow-turned-negative ; Blofin https://blofin.com/academy/education/amznx/how-amazon-is-financing-the-ai-build ; Yahoo Finance https://finance.yahoo.com/news/amazon-raises-54b-record-bond-144705950.html ; Bloomberg Law https://news.bloomberglaw.com/capital-markets/amazon-sells-swiss-franc-bond-offering-in-record-six-parts-2 ; Bloomberg Government https://news.bgov.com/capital-markets/amazon-com-raises-13-billion-in-convertible-bond-offering-2",
+  "msft": "Microsoft https://news.microsoft.com/source/2026/10/28/microsoft-announces-first-quarter-results-2/ ; StockAnalysis https://stockanalysis.com/stocks/msft/financials/cash-flow-statement/ ; Winbuzzer https://winbuzzer.com/2026/10/29/microsofts-free-cash-flow-beats-forecasts-despite-ai-spending-xcxwbn/ ; Zacks https://www.zacks.com/stock/news/3018768/microsoft-q1-earnings-beat-estimates-as-cloud-accelerates ; investingLive https://investinglive.com/stocks/microsoft-sees-170bn-capex-in-fiscal-2027-but-says-it-will-stay-cash-flow-positive/",
+  "meta": "Meta Q3 2026 release (Morningstar) https://www.morningstar.com/news/pr-newswire/20261021sf75627/meta-reports-third-quarter-2026-results ; Bloomberg Government https://news.bgov.com/capital-markets/meta-looks-to-raise-as-much-as-25-billion-with-jumbo-bond-sale ; PPC Land https://ppc.land/meta-borrows-eur9bn-in-euros-at-up-to-6-4-until-2065/ ; IFR https://www.ifre.com/equities/2505746/meta-sells-stock-that-doesnt-exist-in-us97.5bn-ai-funding-push ; Semafor https://semafor.com/article/10/21/2026/meta-plans-nonvoting-shares-eyeing-more-stock-sales-to-fund-its-ai-dreams",
+  "orcl": "Oracle https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Equity-and-Debt-Financing-Plan-for-Calendar-Year-2026/ ; Oracle Q2 FY2027 https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx ; Motley Fool https://fool.com/investing/2026/12/15/5-things-oracle-revealed-on-its-q2-earnings-call ; Constellation Research https://www.constellationr.com/insights/news/oracles-q2-better-expected-negative-free-cash-flow-stings ; IBTimes https://www.ibtimes.co.uk/oracle-shares-fall-ai-funding-debt-concerns-1829864",
+  "raised": "Axios https://axios.com/2026/10/29/ai-hyperscalers-stock-debt ; Crypto Briefing https://cryptobriefing.com/big-tech-corporate-bond-surge-ai-investments/ ; Tech Insider https://tech-insider.org/?p=54154 ; FactSet https://insight.factset.com/hyperscalers-tap-external-financing-as-ai-capex-outruns-cash-flow"
+ },
+ "verdict": [
+  "[I] The five big cloud buyers can fund our 2027-2028 capex; whether they choose to is the open question. Alphabet, Amazon, Microsoft, Meta and Oracle buy 63% of the chips in our 2027 money view, and their capex on our view runs ahead of their operating cash flow. After dividends and the buybacks they keep, they need about $244B of outside money in 2027 (P10-P90 $171-318B) and $164B in 2028 ($48-273B): 22% and 14% of their cash capex, against 32% paid with new debt in the 12 months to June 2026. They raised about $370B of bonds and stock in 2026 against a 2026 need of about $113B, so they enter 2027 with about $465B of cash above operating needs. With debt held to rating limits, the money they cannot raise is nil in 2027 and nil in 2028 at P50 (0.3 GW and nil at P90, Oracle). With bond and stock markets shut for both years, it is 0.7 GW and 1.1 GW (P90 1.0 GW and 2.5 GW; 2027: Oracle; 2028: Amazon and Oracle). The balance sheets do not cap chips.",
+  "[I] Choice is the risk. If the four IG names pay for capex and dividends from operating cash flow alone in 2028 (buybacks to zero, no new money) and Oracle builds at its guided pace, our 2028 money falls 4.9 GW (11%) and the base chance that chips bind rises 4.3 points (92% to 97%); half that discipline takes 2.9 GW. If they do it in 2027 as well, our 2027 money falls 6.1 GW (14%) and the 2027 chance rises 14.5 points (71% to 86%). The signals so far run the other way: Alphabet and Amazon guide 2027 capex up 'significantly' and 'meaningfully'; Alphabet and Meta stopped buybacks and sold stock rather than cut capex; Microsoft guides positive free cash flow for FY2027 and Oracle from the second half of FY2028. In the base model no case flips a year. In the reconciled view the 2027 case would take the 2027 chance that chips are the limit from 46% to about 53%, so the 2027 lean would turn to chips (2028 already leans to chips). We keep the call and the 45% money-ample weight; 2028 capex guidance (from the second half of 2027) is the test.",
+  "[F, secondary] / [I] Our 2027 capex for the five ($1,116B, Microsoft on a cash basis) matches S&P Global's pre-Q3 estimate ($1,124B) in total but not in mix: Alphabet $319B against $357B, Meta $200B against $164B. It is about $170B above the July LSEG consensus, which had the five's 2027 free cash flow near zero; ours is -$168B before payouts (P50)."
+ ],
+ "reading_rule": [
+  "[I] Q4 2026 calls (late January to early February 2027): 2027 capex guides at or above our modes (Alphabet $315B, Amazon $305B, Microsoft $235B incl. finance leases, Meta $200B) with buybacks still off support our view and its funding. A guide that holds capex near operating cash flow after dividends points to the 2027 choice case (6.1 GW).",
+  "[I] Issuance in the first half of 2027: our view needs about $244B of outside money in 2027. Use of Meta's $60B at-the-market program, more Alphabet stock or bonds, and Amazon's bond pace show the money arriving. A quiet half with no capex cut means cash on hand is paying, as our 'closed' case allows.",
+  "[I] Oracle: capex in its third and fourth FY2027 quarters (reported about March and June 2027) against its $61-71B a year pace. Our $100B calendar medians sit above that pace (by about $30B in 2027 and $38B in 2028 at P50); customer-provided hardware may buy the difference outside Oracle's capex. Oracle at its pace takes 0.7 GW off our 2027 money and 0.9 GW off 2028.",
+  "[I] Ratings: a negative outlook at Meta (AA-) or a cut at Oracle below BBB- makes the debt limits bind earlier. Our 'ability' case already holds Oracle near 2.5x net debt to operating cash flow."
+ ],
+ "caveats": [
+  "[E] The operating cash flow paths are ours, anchored on the 2026 results, S&P Global's 2027 estimates and the LSEG consensus. A 10% miss on the five's 2027 cash flow moves the 2027 need by about $95B; it does not change who can fund.",
+  "[E] Leases are left out on both sides. Microsoft's capex includes finance leases, of which we count 80% as cash in the year; its $329.1B of signed data-centre leases, and the partner-funded campuses of Meta and Oracle, move building costs off the balance sheet. The chips are mostly paid in cash, so the money view does not change.",
+  "[E] The debt limits (net debt of 1.0x operating cash flow for the AA-class names, 0.8x for Meta, 2.5x for Oracle) are ours. They decide the 'ability' case only for Oracle.",
+  "[I] WP60 link: if the hosts build anyway and OpenAI and Anthropic pay only what their plans allow, the five's 2028 operating cash flow falls by about $54B, the 2028 need rises to about $218B, and the money the five cannot raise stays at nil (P50; 0.8 GW at P90). If the hosts cut the build instead, that is WP60's cut, not an extra one.",
+  "[E] A capex cut removes the same share of a company's AI chips. A company that cuts non-AI capex first (offices, general servers, fibre) loses fewer chips; one that cuts AI first loses more.",
+  "[F, secondary] Sources differ on Microsoft: one summary of S&P Global says all six have negative free operating cash flow in 2026 and 2027; another says Microsoft stays positive, as Microsoft itself guides for FY2027."
+ ],
+ "conviction": "High that the five can fund our 2027-2028 capex: with markets shut the money they cannot raise is 2.5 GW or less in each year at P90, and they pre-funded 2027 in 2026. Medium-low on the choice: holding free cash flow at zero in 2028 (4.9 GW) needs capex cuts that neither the companies' signals so far nor S&P Global (no recovery in free cash flow before 2029) point to, but it is a real path if returns on the 2026-2027 build disappoint."
+}
