@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 57,
- "n_files": 328,
+ "n_assets": 58,
+ "n_files": 332,
  "assets": [
   {
    "id": "sites_epoch",
@@ -856,6 +856,60 @@
     "gov/out/nerc_margins.json::margin_disagreements": 11
    },
    "last_commit": "2026-12-19",
+   "access_check": null
+  },
+  {
+   "id": "gov_pjm_newer_lists",
+   "ws": "gov",
+   "title": "PJM's newer supply lists against NERC's 2029-2030 PJM shortfall: EIA-860M shared-grid firm units for 2029 (new since October 2025, and the ones that slipped), PJM's Expedited Interconnection Track (four approved requests, 2.5 GW of capacity rights for 31 July 2029) and PJM's queue totals (WP91)",
+   "side": "power",
+   "link": "grid power",
+   "record": "EIT request x (status, fuel, state, transmission zone, MFO, MWE and MWC, application, acceptance and requested in-service dates; no names); EIA-860M PJM planned units for November 2028 to October 2030 x group x status x whether new on the list since October 2025 (totals only); PJM queue totals x group (projects with agreements, under study) x fuel (project counts); NERC text facts x page; case (NERC as printed; newer lists as dated; at WP87's arrival rates; each with retirements a year late; undated upper bound with all of NERC's later Tier 1) x summer 2029-2030 x our P50 and P90 path (room at PJM's reference margin, first summer short)",
+   "count": [
+    "gov/inputs/pjm_newer_lists.json::eit.requests",
+    "gov/out/pjm_newer_lists.json::cases",
+    "gov/out/pjm_newer_lists.json::reading"
+   ],
+   "paths": [
+    "gov/pjm_newer_lists.py",
+    "gov/inputs/pjm_newer_lists.json",
+    "gov/out/pjm_newer_lists.json",
+    "gov/out/pjm_newer_lists.md"
+   ],
+   "source": "PJM, Expedited Interconnection Track page and request-status workbook (fetched 2026-12-19); PJM, Interconnection Queue Update, state-level statistics as of 18 November 2026; EIA-860M October 2024, 2025 and 2026 lists (planned sheets); NERC 2025 Long-Term Reliability Assessment (pages 8, 17 and 93); WP87 arrival rates and WP88 PJM room",
+   "source_type": "grid operator (queue lists and statistics), government (EIA-860M), reliability body (annual assessment), model outputs",
+   "host": "www.pjm.com, www.eia.gov, www.nerc.com",
+   "access": "open",
+   "as_of": "2026-12-19",
+   "label": "F / E / I / S",
+   "gap": "Neither list has dates past July 2029 for most of PJM's later projects: NERC's 8.3 GW of later Tier 1 has no dates, and PJM's queue statistics give MW by fuel only in charts. The EIT list shows four approved requests of eight numbered; the other four are not listed. The arrival rates come from units due 12-24 months out; no cohort measures 24-36 months. Units that were on EIA's 2025 list may be in NERC's Tier 1 already, so the cases leave them out (0.56 GW). Storage credit (50%) is our assumption. Totals only; no project, plant, developer or county names.",
+   "feeds": "WS19 regional check (where and when PJM's grid power runs out, 2029-2030); chain step 7 and the reserve-margin section of the main tab; the reading of PJM's 2029/30 auction (WP46 rule); signposts (the 22 December 2026 auction, EIA-860M monthly, the EIT workbook, NERC's 2026 assessment); reads the WP87 and WP88 outputs and feeds nothing back to the model",
+   "files": [
+    {
+     "path": "gov/inputs/pjm_newer_lists.json",
+     "what": "PJM's four approved EIT requests (request number, status, fuel, state, zone, MW and dates; no names), PJM's queue totals of 18 November 2026, the NERC quotes, the check values for EIA's list, the arrival-rate cohorts and the summer month"
+    },
+    {
+     "path": "gov/out/pjm_newer_lists.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/pjm_newer_lists.md",
+     "what": null
+    },
+    {
+     "path": "gov/pjm_newer_lists.py",
+     "what": "PJM's newer supply lists (EIA-860M October 2024-2026 planned units, PJM's Expedited Interconnection Track workbook, PJM's queue statistics) against NERC's 2029-2030 PJM shortfall on our data-center path: cases as dated, at WP87's arrival rates, with retirements a year late, and an undated upper bound; totals only, no names (WP91)"
+    }
+   ],
+   "n_files": 4,
+   "bytes": 52509,
+   "record_counts": {
+    "gov/inputs/pjm_newer_lists.json::eit.requests": 4,
+    "gov/out/pjm_newer_lists.json::cases": 6,
+    "gov/out/pjm_newer_lists.json::reading": 6
+   },
+   "last_commit": null,
    "access_check": null
   },
   {
@@ -2182,7 +2236,7 @@
     "supply/credit/inputs/market_prices.json::sources": 34,
     "supply/credit/inputs/gpu_rent_inputs.json::observed": 7
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {

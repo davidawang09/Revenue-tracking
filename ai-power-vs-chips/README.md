@@ -4754,6 +4754,104 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### PJM's newer supply lists against NERC's 2029-2030 PJM shortfall (WP91; 2026-12-19)
+
+Result [I]: PJM still runs out first, from summer 2029, but the 2029 gap is
+smaller than NERC's table shows, and 2030 is the year PJM binds. NERC's 2025
+assessment puts PJM 6.1 GW short of its reference margin on our P50 path in
+summer 2029 and 15.4 GW short in 2030 (WP88). On PJM's newer lists the 2029
+shortfall is 2.6 GW as dated and 4.3 GW at the EIA-860M arrival rates
+(1.4-3.1 GW if planned retirements run a year late); 2030 stays 11.9-12.8 GW
+short. No model number moves and the call is unchanged.
+
+Why NERC's table is out of date [F]: it was set on PJM's 2025 data. Its PJM
+Tier 1 goes from 14,521 MW (2028) to 14,709 MW (2029) and does not grow in
+2030, and it leaves out PJM's expedited projects. NERC says that since that
+data PJM "projected an additional 8.3 GW of Tier 1 summer resource capacity
+over the next seven years" and that "many of these projects continue to be
+slowed or stopped" (page 17); the expedited projects "were not far enough
+along to include" (page 8).
+
+The newer lists [F]:
+- EIA-860M, October 2026 (planned sheet): 2.74 GW of shared-grid firm units
+  in PJM (net summer) dated November 2028 to October 2029, all not started
+  (0.5 GW combined cycle, 2.1 GW turbines and engines, 0.1 GW other), all
+  dated by July 2029. 2.18 GW is new on the list since October 2025; 0.56 GW
+  was on the 2024 and 2025 lists, and 0.52 GW of it moved a year later on
+  each list. Units built for named data-center campuses (2.5 GW in that
+  window) are left out, as in WP87.
+- PJM's Expedited Interconnection Track (EIT) workbook, fetched 2026-12-19:
+  four approved requests, 2.53 GW of capacity rights (0.37 GW gas, 2.16 GW
+  batteries), all for 31 July 2029; applied July-August 2026 and accepted
+  September-October 2026. None of the four sites is on EIA's list (checked
+  by name in a scratch run; the repo keeps no names). The request numbers run
+  to ET26-0008, so four requests are not listed.
+- PJM's queue statistics (18 November 2026): 430 projects with signed
+  agreements (47.5 GW; 22 of them gas) and 801 in study (194.5 GW; 150 gas).
+
+| Case | Summer 2029, P50 / P90 (GW) | Summer 2030, P50 / P90 (GW) | First summer short, P50 / P90 |
+| --- | --: | --: | --- |
+| NERC as printed (WP88) | -6.1 / -11.8 | -15.4 / -24.3 | 2029 / 2029 |
+| Newer lists as dated [E] | -2.6 / -8.3 | -11.9 / -20.8 | 2029 / 2029 |
+| Newer lists at WP87's arrival rates [E] | -4.3 / -10.0 | -12.8 / -21.6 | 2029 / 2029 |
+| As dated, retirements a year late [E] | -1.4 / -7.1 | -11.9 / -20.8 | 2029 / 2029 |
+| At the rates, retirements a year late [E] | -3.1 / -8.8 | -12.8 / -21.6 | 2029 / 2029 |
+| Upper bound: all of NERC's later PJM Tier 1 (8.3 GW) and the EIT projects by the year [S] | 3.7 / -2.0 | -5.7 / -14.5 | 2030 / 2029 |
+
+Room is GW of summer peak load at PJM's reference margin on our path, on
+WP88's basis. How the cases work [E]: an EIA unit counts only if it is new on
+the list since October 2025 (units on the 2025 list had 2027-2028 dates then
+and may be in NERC's Tier 1 already; counting them too moves each case by
+0.56 GW), less NERC's own 2029 Tier 1 rise (0.19 GW). Storage counts at half
+credit (30% and 80% tested: -3.0 and -1.9 GW in 2029 as dated). The arrival
+rates are WP87's for units not yet started: 64% of firm MW and 21% of storage
+MW due in 12-24 months ran on time; two years on, 94% and 36%. No cohort
+measures units due 24-36 months out. On WP87's cohorts, units still not
+started within 12 months of their date almost never run on time, so the
+October 2027 and 2028 lists will show which 2029 units are real.
+
+The auction [I]: up to 5.27 GW of new capacity on these lists could offer in
+PJM's 2029/30 auction (about 22 December 2026): 2.74 GW on EIA's list and
+2.53 GW of EIT capacity rights. The 2028/29 auction cleared 0.5 GW of new and
+uprated plants. WP46's rule opens the plant owners' 2029 rent if more than
+about 2 GW of new generation clears.
+
+What changed:
+- `gov/pjm_newer_lists.py` (new) reads the three October EIA-860M workbooks
+  (planned sheets; PJM only; totals by group, status and whether a unit is new
+  on the list), WP87's rates (`gov/out/eia_pipeline.json`) and WP88's PJM room
+  (`gov/out/nerc_margins.json`), and checks the EIT workbook against the
+  hand-kept rows. It asserts the check values, that every dated case is short
+  from 2029 at P50 and P90, and that no name token reaches the outputs.
+- `gov/inputs/pjm_newer_lists.json` (new, hand-kept): the four EIT rows
+  (request number, status, fuel, state, zone, MW and dates; no names), the
+  queue totals, the NERC quotes, the EIA check values and the rate cohorts.
+- `gov/out/pjm_newer_lists.json` and `gov/out/pjm_newer_lists.md` (new): the
+  cases, the lists' totals, the reading and the signposts.
+- `docgen/gen_summary_report.py`: the PJM limit in the where-and-when table
+  and two sentences in the PJM and MISO bullet; it asserts the WP91 cases.
+- `catalog/registry.json`: a new asset, gov_pjm_newer_lists. The catalog has
+  58 assets in 332 files; the ledger keeps 58 rows.
+- The doc: the PJM row of the chain step 7 table and the paragraph under it,
+  a bullet in "Reserve margins by region", a signposts row in "Added on
+  2026-12-09", the ninety-fifth change log, and the database tab (an asset
+  row, its limit, a dated paragraph and the count).
+
+Sources [F]:
+https://www.pjm.com/planning/service-requests/non-cycle-study-request/expedited-interconnection-track ;
+https://www.pjm.com/-/media/DotCom/planning/services-requests/eit-request-status.xlsx ;
+https://www.pjm.com/-/media/DotCom/planning/services-requests/interconnection-state-level-statistics.pdf ;
+https://www.eia.gov/electricity/data/eia860m/ ;
+https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf .
+The plain downloads are kept in `data/wp91_pjm/` (not in git).
+
+Open: PJM's 2029/30 auction (22 December 2026); the EIA-860M list each month
+from 23 December 2026 (do PJM's 2029 units move to approved or building?);
+the EIT workbook (more approved requests or new dates); and NERC's 2026
+assessment (about January 2027). Re-run `gov/pjm_newer_lists.py` after
+`gov/eia_pipeline.py` or `gov/nerc_margins.py`, then the report (WORKPLAN
+row 109).
+
 ### Nvidia's customer checks for AI clouds, and a neocloud delivery-delay case (WP90; 2026-12-19)
 
 Result [I]: a small step toward chips in 2027, inside the money cases that
@@ -11870,6 +11968,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `gov/inputs/eia_pipeline.json` | The links to the EIA-860M page and its three October workbooks, the sheets, the region map, the technology groups, the status classes, the rate thresholds, the storage credit, the two data-center name tokens and the signposts |
 | `gov/nerc_margins.py` | NERC's 2025 Long-Term Reliability Assessment, all 23 area tables and Table 2: reserve-margin room by region for the summers of 2027-2030 against our data-center grid path, with late cases at the EIA-860M rates, ERCOT's large-load curtailment, PJM against its auctions, and a PJM plus MISO hold case on the gap model's own draws (WP88) |
 | `gov/inputs/nerc_margins.json` | The link to NERC's assessment, the years and areas expected, the table heading and row labels, the summary-table page, the margin tolerance and rule, the data-center shares (SPP and NY/NE set here), NERC's MISO data-center figures and ERCOT large-load settings, the late-case and hold-case settings, and 24 quotes from NERC's text, each with its page |
+| `gov/pjm_newer_lists.py` | PJM's newer supply lists (EIA-860M October 2024-2026 planned units, PJM's Expedited Interconnection Track workbook, PJM's queue statistics) against NERC's 2029-2030 PJM shortfall on our data-center path: cases as dated, at WP87's arrival rates, with retirements a year late, and an undated upper bound; totals only, no names (WP91) |
+| `gov/inputs/pjm_newer_lists.json` | PJM's four approved EIT requests (request number, status, fuel, state, zone, MW and dates; no names), PJM's queue totals of 18 November 2026, the NERC quotes, the check values for EIA's list, the arrival-rate cohorts and the summer month |
 | `gov/eia_peek.py`, `gov/pjm_ll.py`, `gov/pjm_mid.py` | Helpers that print a quick look at a file |
 | `gov/inputs/manual_facts.json` | Facts read by hand from PDFs and filings, each with its source and a label (F fact, F2 secondary, E estimate) |
 | `gov/out/` | Outputs of the scripts above (data downloaded on 2026-12-09) |
@@ -12064,6 +12164,10 @@ python3 -I gov/eia_pipeline.py gov/inputs/eia_pipeline.json gov/out/eia_pipeline
 # Reserve margins by region from NERC's 2025 assessment (WP88); run after the grid model, sites/nerc_check.py,
 # gov/ercot_gen_forecast.py, gov/eia_pipeline.py and supply/grid/room_2029_2030.py (the PDF is the WORKPLAN row 49 download)
 python3 -I gov/nerc_margins.py gov/inputs/nerc_margins.json gov/out/nerc_margins.json data/nerc_ltra_20261218/nerc_ltra_2025.pdf
+# PJM's newer supply lists against NERC's 2029-2030 PJM shortfall (WP91); run after gov/eia_pipeline.py and gov/nerc_margins.py
+# (the script asserts that the EIT workbook still matches the hand-kept rows in gov/inputs/pjm_newer_lists.json)
+mkdir -p data/wp91_pjm && curl -sSL -o data/wp91_pjm/eit-request-status.xlsx https://www.pjm.com/-/media/DotCom/planning/services-requests/eit-request-status.xlsx
+python3 -I gov/pjm_newer_lists.py gov/inputs/pjm_newer_lists.json gov/out/pjm_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/wp91_pjm/eit-request-status.xlsx
 
 # Census imports (supply chain, workstream 1)
 supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610

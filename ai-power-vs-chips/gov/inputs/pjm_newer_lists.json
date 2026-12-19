@@ -1,0 +1,44 @@
+{
+ "_about": "PJM's newer supply lists against NERC's 2029-2030 PJM shortfall (WP91, 2026-12-19). Hand-kept. Totals only: no project, plant, developer or county names.",
+ "label": "F (PJM's expedited-track list, PJM's queue statistics, NERC's text, EIA-860M October 2026); E (storage credit, arrival rates, cases); I (reading)",
+ "sources": {
+  "eit_page": {"url": "https://www.pjm.com/planning/service-requests/non-cycle-study-request/expedited-interconnection-track", "what": "PJM, Expedited Interconnection Track (EIT): a temporary, expedited process to interconnect advanced projects of significant size on an accelerated basis, and to let states accelerate select projects for their resource adequacy needs (Tariff Part X; Manual 14H section 16). Page fetched 2026-12-19.", "label": "F"},
+  "eit_workbook": {"url": "https://www.pjm.com/-/media/DotCom/planning/services-requests/eit-request-status.xlsx", "what": "PJM, EIT request status workbook, fetched 2026-12-19: one row per listed request (request number, status, fuel, MFO, MWE, MWC, application and acceptance dates, requested in-service date).", "label": "F"},
+  "queue_stats": {"url": "https://www.pjm.com/-/media/DotCom/planning/services-requests/interconnection-state-level-statistics.pdf", "what": "PJM, Interconnection Queue Update, State-Level Statistics, as of 18 November 2026 (pages 7-8: PJM totals by fuel, projects with agreements and projects under study). Fetched 2026-12-19.", "label": "F"},
+  "nerc_ltra": {"url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf", "what": "NERC, 2025 Long-Term Reliability Assessment (published 2026-01-29); PJM text on pages 8, 17 and 93; local copy data/nerc_ltra_20261218/nerc_ltra_2025.pdf.", "label": "F"},
+  "eia860m": {"url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx", "what": "EIA-860M, October 2026 list (planned sheet), read by this script for PJM's 2029 and 2030 windows; local copy data/wp87_eia860m/october_generator2026.xlsx.", "label": "F"}
+ },
+ "eit": {
+  "_basis": "[F] PJM's EIT workbook as fetched on 2026-12-19. Four requests are listed, all approved; the numbers run to ET26-0008, so four other requests are not listed. MWC is the capacity interconnection right (MW that may count as capacity); MWE is the energy right; MFO is the maximum facility output. Rows hold no names.",
+  "requests": [
+   {"request": "ET26-0001", "status": "Approved", "fuel": "Natural Gas", "state": "PA", "to_zone": "ME", "mfo_mw": 1285, "mwe_mw": 455, "mwc_mw": 366.8, "applied": "2026-07-31", "accepted": "2026-09-30", "requested_in_service": "2029-07-31"},
+   {"request": "ET26-0002", "status": "Approved", "fuel": "Storage", "state": "OH", "to_zone": "ATSI", "mfo_mw": 800, "mwe_mw": 800, "mwc_mw": 800, "applied": "2026-07-31", "accepted": "2026-09-30", "requested_in_service": "2029-07-31"},
+   {"request": "ET26-0003", "status": "Approved", "fuel": "Storage", "state": "PA", "to_zone": "PENELEC", "mfo_mw": 860, "mwe_mw": 860, "mwc_mw": 860, "applied": "2026-07-31", "accepted": "2026-09-30", "requested_in_service": "2029-07-31"},
+   {"request": "ET26-0008", "status": "Approved", "fuel": "Storage", "state": "PA", "to_zone": "ATSI", "mfo_mw": 500, "mwe_mw": 500, "mwc_mw": 500, "applied": "2026-08-21", "accepted": "2026-10-27", "requested_in_service": "2029-07-31"}
+  ],
+  "overlap_with_eia": {"value": "none", "checked": "2026-12-19", "basis": "[E] Checked in a scratch run against the October 2026 EIA-860M planned list by plant and site name (names kept out of the repo): none of the four EIT sites has a planned unit on EIA's list, so the EIT rights add to EIA's list rather than repeat it."}
+ },
+ "queue_stats": {
+  "_basis": "[F] PJM's state-level statistics, as of 18 November 2026, PJM pages (7 and 8). Project counts by fuel; MW totals by group (the MW by fuel is shown only in charts).",
+  "as_of": "2026-11-18",
+  "with_agreements": {"projects": 430, "gw": 47.5, "by_fuel_projects": {"coal": 1, "natural gas": 22, "nuclear": 1, "hydro": 1, "solar": 294, "storage": 57, "wind": 29, "hybrid": 23, "other": 2}},
+  "under_study": {"projects": 801, "gw": 194.5, "by_fuel_projects": {"coal": 5, "natural gas": 150, "nuclear": 31, "hydro": 6, "solar": 198, "storage": 305, "wind": 62, "hybrid": 38, "other": 6}},
+  "transition_cycle_2": {"projects": 179, "gw": 23.2, "natural_gas_projects": 25},
+  "cycle_1": {"projects": 617, "gw": 168.8, "natural_gas_projects": 124}
+ },
+ "nerc_quotes": [
+  {"id": "pjm_later_tier1", "page": 17, "quote": "PJM projected an additional 8.3 GW of Tier 1 summer resource capacity over the next seven years", "value_gw": 8.3, "label": "F"},
+  {"id": "pjm_rri_nameplate", "page": 17, "quote": "which attracted 11,000 MW of nameplate capacity in proposed, shovel-ready generation", "value_gw": 11.0, "label": "F"},
+  {"id": "pjm_slowed", "page": 93, "quote": "many of these projects continue to be slowed or stopped by factors", "label": "F"},
+  {"id": "pjm_rri_not_in", "page": 8, "quote": "Reliability Resource Initiative were not far enough along to include in the LTRA risk analysis", "label": "F"}
+ ],
+ "eia_check": {"pjm_h3_shared_firm_mw": 2743.0, "pjm_h3_new_since_2025_mw": 2182.0, "_basis": "[F] Shared-grid firm MW (net summer) on EIA's October 2026 list due November 2028 to October 2029 in PJM, and the part of it not on the October 2025 list (matched on plant and generator codes), from the scratch run on 2026-12-19; the script recomputes both from the workbooks and asserts them."},
+ "rates": {
+  "_basis": "[E] Arrival rates for units that were not started, from WP87's cohorts (gov/out/eia_pipeline.json, fate): due in 12-24 months on the October 2024 list and operating by October 2026 (one cohort; firm 64%, storage 21%), and due within 12 months and operating two years on (firm 94%, storage 36%). Every PJM unit on EIA's list for 2029 is not started, and so are the EIT projects (accepted in September and October 2026). No cohort measures units due 24-36 months out; the 12-24 month rate is the nearest.",
+  "summer_1": {"cohort": "due_12_24m_2024_list", "status": "not_started"},
+  "summer_2": {"cohort": "due_12m_2024_list_two_years_on", "status": "not_started"}
+ },
+ "summer_month": 7,
+ "about_even_gw": 0.25,
+ "years": ["2029", "2030"]
+}
