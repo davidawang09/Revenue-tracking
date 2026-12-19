@@ -2458,10 +2458,10 @@
     "p_money_below_physical": 0.931
    },
    "nvidia_rent_2028_b_by_world": {
-    "caps_arrives": 134.3,
-    "ample_arrives": 193.1,
-    "ample_slow": 156.7,
-    "caps_slow": 128.8
+    "caps_arrives": 120.7,
+    "ample_arrives": 173.5,
+    "ample_slow": 140.8,
+    "caps_slow": 115.7
    }
   }
  },

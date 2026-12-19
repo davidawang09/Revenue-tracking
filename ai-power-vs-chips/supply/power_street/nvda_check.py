@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
 WP71 (2026-12-19): Nvidia. What the share price pays for, against our money path and the rent model's merchant-GPU
-rent (the nvidia link).
+rent (the nvidia link). WP72 (2026-12-19): the rent model now counts volume from the run rate, so its own Nvidia
+path is the money path; that path is gone from the table, and a check holds the two together.
 
 Question: the rent model counts Nvidia's data-center operating margin above a normal margin as rent (P50 $122B a year
-at the Q3 FY2027 run rate). On our path, money caps chips from 2028, so the rent falls to $102.5B in 2030 (P50; the
+at the Q3 FY2027 run rate). On our path, money caps chips from 2028, so the rent falls to $92B in 2030 (P50; the
 excess margin falls from 0.28 of revenue to 0.15). The price fell by half from its October record. Does today's price
 pay for more or less than our path? How much of the 2030 rent does it pay for after 2030, and what return does a buyer
 at today's price earn on each path?
@@ -13,13 +14,15 @@ Method
   1. Revenue paths for data-center revenue by calendar year, 2027-2030:
        money     = the money model's funded Nvidia revenue (P50; vendor lens for 2027, WS21 for 2028-2030);
        money_p10 / money_p90 = its P10 and P90 (the same margins);
-       rent      = the rent model's own path: the Q3 FY2027 run rate ($430.4B) x the volume index;
-       worlds    = the money path x (the world's Nvidia volume index / the base index), for the four worlds of the
+       worlds    = the money path x (the world's Nvidia driver / the base driver), for the four worlds of the
                    reconciliation;
+     (Until WP72 a 'rent' path, the Q3 FY2027 run rate x the driver's growth from the 2026 average, sat about 11% above
+     the money path because it counted the 2026 ramp twice. The rent model now divides that growth by 1.113, the run
+     rate over the funded 2026 revenue, so its path is the money path.)
        outlook   = Nvidia's own calendar-2027 outlook (vendor lens, P50) held flat, at the 2027 margin, for good (a
                    high bar, not a forecast).
   2. Operating margin = the normal margin (P50 0.39) + the excess margin; excess margin = the rent model's P50 rent /
-     (the run rate x the volume index) for each year (base and each world). After 2030: normal + k x the 2030 excess
+     (the run rate x the driver / the run-rate factor) for each year (base and each world). After 2030: normal + k x the 2030 excess
      margin, on revenue that grows at g. Edge Computing revenue ($32.8B a year, growing at g) earns the normal margin.
   3. Owner cash flow = operating income x (1 - tax) x cash conversion. Value = 2027-2030 cash flow + the perpetuity
      from 2031 + net cash + the cash from 26 October to 31 December 2026 less the December dividend (E). Mid-year
@@ -88,10 +91,12 @@ NV_IN = next(x for x in RI["links"] if x["id"] == "nvidia")
 NV_OUT = next(x for x in RB["rent_links"] if x["id"] == "nvidia")
 PART = NV_IN["parts"][0]
 RUN_RATE = PART["revenue"][1]
+RRF = float(PART.get("run_rate_over_2026", 1.0))         # WP72: the run rate over the funded 2026 revenue
+DRV_NV = RB["checks"]["drivers_p50"]["nvidia_rev"]        # the money model's growth from the 2026 average (P50)
 M_NOW = PART["margin_now"][1]
 NORMALS = PART["margin_normal"]
 NORMAL = NORMALS[1]
-VOL = {y: NV_OUT["volume_index_p50"][y] for y in YS}
+VOL = {y: DRV_NV[y] / RRF for y in YS}   # volume against the run rate, unrounded (the rent model rounds its index)
 RENT = {y: NV_OUT["rent_path_b"][y][1] for y in YS}
 RENT_NOW = NV_OUT["rent_now_b"][1]
 MULT = {y: NV_OUT["reported_multiplier_p50"][y] for y in YS}
@@ -141,12 +146,12 @@ PATHS = {
     "money": path({y: FUNDED[y][1] for y in YS}, EXCESS_BASE, "our money path (funded revenue, P50)"),
     "money_p10": path({y: FUNDED[y][0] for y in YS}, EXCESS_BASE, "our money path, funded revenue at P10"),
     "money_p90": path({y: FUNDED[y][2] for y in YS}, EXCESS_BASE, "our money path, funded revenue at P90"),
-    "rent": path({y: RUN_RATE * VOL[y] for y in YS}, EXCESS_BASE, "rent model path (Q3 run rate x volume index)"),
 }
 for wid, w in WORLDS.items():
     widx = {y: w["drivers_p50"]["nvidia_rev"][y] for y in YS}
     wrent = {y: w["by_link_p50_b"]["nvidia"][y] for y in YS}
-    PATHS["w_" + wid] = path({y: FUNDED[y][1] * widx[y] / VOL[y] for y in YS}, excess_from(wrent, widx),
+    PATHS["w_" + wid] = path({y: FUNDED[y][1] * widx[y] / DRV_NV[y] for y in YS},
+                             excess_from(wrent, {y: widx[y] / RRF for y in YS}),
                              "world: " + w["name"])
 OUT_EXCESS_2027 = EXCESS_BASE["2027"]
 PATHS["outlook"] = path({y: OUTLOOK_2027 for y in YS}, {y: OUT_EXCESS_2027 for y in YS},
@@ -239,11 +244,11 @@ def eps(pid, y="2027"):
     return (RAW["paths"][pid]["op_income_b"][y] + INT) * (1 - TAX) / SHARES * 1000.0
 
 
-EPS = {pid: eps(pid) for pid in ("money", "money_p10", "money_p90", "rent", "outlook")}
+EPS = {pid: eps(pid) for pid in ("money", "money_p10", "money_p90", "outlook")}
 STREET = S["street"]["fy2028_eps"]
 ST_VALUES = [s_["value"] for s_ in STREET]
 CYF = S["street"]["cy_factor_2027"]
-PE = {"money_2027": PRICE / EPS["money"], "rent_2027": PRICE / EPS["rent"], "outlook_2027": PRICE / EPS["outlook"],
+PE = {"money_2027": PRICE / EPS["money"], "outlook_2027": PRICE / EPS["outlook"],
       "street_fy2028": [PRICE / max(ST_VALUES), PRICE / min(ST_VALUES)]}
 ST_CY = [v_ * CYF for v_ in ST_VALUES]
 EPS_GAP = [EPS["money"] / max(ST_CY) - 1, EPS["money"] / min(ST_CY) - 1]
@@ -347,6 +352,12 @@ check("the Q1 FY2028 guide rises from the money P10 to Nvidia's outlook",
       RULE["money_p10"]["q1_fy28_revenue_b"] < RULE["money"]["q1_fy28_revenue_b"] < RULE["money_p90"]["q1_fy28_revenue_b"]
       and RULE["money"]["q1_fy28_revenue_b"] < RULE["outlook"]["q1_fy28_revenue_b"], "")
 check("Q4 FY2027 has 98 days and 67 of them fall in 2026", Q4_DAYS == 98 and STUB_DAYS == 67, [Q4_DAYS, STUB_DAYS])
+check("WP72: the rent model's Nvidia path (run rate x volume against the run rate) is within 1.5% of the money path",
+      all(abs(RUN_RATE * VOL[y] / FUNDED[y][1] - 1) < 0.015 for y in YS),
+      {y: [r(RUN_RATE * VOL[y], 1), FUNDED[y][1]] for y in YS})
+check("WP72: the rent model's reported volume index is the driver / the run-rate factor",
+      all(abs(NV_OUT["volume_index_p50"][y] - DRV_NV[y] / RRF) < 0.011 for y in YS),
+      {y: [NV_OUT["volume_index_p50"][y], r(DRV_NV[y] / RRF, 3)] for y in YS})
 check("the worlds' probabilities sum to 1", abs(sum(w["p_world"] for w in WORLDS.values()) - 1) < 1e-9,
       sum(w["p_world"] for w in WORLDS.values()))
 failed = [c_["check"] for c_ in checks if not c_["ok"]]
@@ -384,7 +395,7 @@ def show():
         "worlds_weighted_irr_pct": {"k0": r(100 * W_MEAN["irr_k0"], 1), "k1": r(100 * W_MEAN["irr_k1"], 1)},
         "k_at_10pct": {pid: r(P_[pid]["k_at_hurdle"], 2) for pid in PATHS},
         "k_reading_money": k_reading(P_["money"]["k_at_hurdle"]),
-        "steady_margin_pct": {pid: r(100 * P_[pid]["steady_margin"], 0) for pid in ("money", "rent")},
+        "steady_margin_pct": {pid: r(100 * P_[pid]["steady_margin"], 0) for pid in ("money",)},
         "margin_pct_money": {y: r(100 * P_["money"]["margin"][y], 0) for y in YS},
         "excess_pct_money": {y: r(100 * P_["money"]["excess"][y], 1) for y in YS},
         "excess_now_pct": r(100 * EXCESS_NOW, 1),
@@ -394,7 +405,7 @@ def show():
                               "margin_2027_pct": r(100 * P_[pid]["margin"]["2027"], 0),
                               "margin_2030_pct": r(100 * P_[pid]["margin"]["2030"], 0)} for pid in PATHS},
         "revenue_money_b": {y: r(P_["money"]["revenue"][y], 0) for y in YS},
-        "revenue_rent_b": {y: r(P_["rent"]["revenue"][y], 0) for y in YS},
+        "rent_model_revenue_b": {y: r(RUN_RATE * VOL[y], 0) for y in YS},
         "rent_money_b": {y: r(P_["money"]["rent_b"][y], 0) for y in YS},
         "parts_b": {k_: r(v_, 0) for k_, v_ in PARTS.items()},
         "parts_pct": {k_: r(100 * v_ / M, 0) for k_, v_ in PARTS.items()},
@@ -402,7 +413,7 @@ def show():
         "street_fy2028_eps": [min(ST_VALUES), max(ST_VALUES)],
         "street_cy2027_eps": [r(min(ST_CY), 2), r(max(ST_CY), 2)],
         "eps_gap_money_vs_street_pct": [r(100 * EPS_GAP[0], 0), r(100 * EPS_GAP[1], 0)],
-        "pe": {"money_2027": r(PE["money_2027"], 1), "rent_2027": r(PE["rent_2027"], 1),
+        "pe": {"money_2027": r(PE["money_2027"], 1),
                "outlook_2027": r(PE["outlook_2027"], 1), "street_fy2028": [r(PE["street_fy2028"][0], 1), r(PE["street_fy2028"][1], 1)]},
         "grid_k": [r(GRID["k_min"], 2), r(GRID["k_max"], 2)], "grid_k_median": r(GRID["k_median"], 2),
         "grid_share_k_ge_0_pct": r(100 * GRID["share_k_at_or_above_0"], 0),
@@ -466,7 +477,7 @@ def b(x, n=0):
 
 
 P_ = RAW["paths"]
-ORDER = ["money_p10", "money", "money_p90", "rent", "w_caps_slow", "w_caps_arrives", "w_ample_slow", "w_ample_arrives", "outlook"]
+ORDER = ["money_p10", "money", "money_p90", "w_caps_slow", "w_caps_arrives", "w_ample_slow", "w_ample_arrives", "outlook"]
 L = ["# Nvidia: what the share price pays for, against our money path (as of %s)" % S["as_of"], "",
      "Inputs: supply/power_street/inputs/nvda_street.json (labels F2, E, S there); every number computed here is E. "
      "Source: supply/power_street/nvda_check.py. Numbers here are rounded half-up once, from the raw values.", "",
@@ -482,18 +493,18 @@ L = ["# Nvidia: what the share price pays for, against our money path (as of %s)
          pct(HURDLE, 0), hu(P_["money"]["k_at_hurdle"], 2), k_reading(P_["money"]["k_at_hurdle"]),
          pct(P_["money"]["steady_margin"], 0), pct(NORMAL, 0), pct(P_["money"]["margin"]["2030"], 0)),
      "- The return at today's price on our money path: %s if the margin returns to normal after 2030; %s if the 2030 "
-     "rent is kept for good. On the rent model's own path (higher revenue): %s and %s. Weighted over the four worlds: "
-     "%s and %s." % (ip(P_["money"]["irr_k0"]), ip(P_["money"]["irr_k1"]), ip(P_["rent"]["irr_k0"]), ip(P_["rent"]["irr_k1"]),
-                     ip(W_MEAN["irr_k0"]), ip(W_MEAN["irr_k1"])),
+     "rent is kept for good. Weighted over the four worlds: %s and %s. (The rent model's own path is now the money "
+     "path: %s in 2027 against %s, WP72.)" % (ip(P_["money"]["irr_k0"]), ip(P_["money"]["irr_k1"]),
+                     ip(W_MEAN["irr_k0"]), ip(W_MEAN["irr_k1"]), b(RUN_RATE * VOL["2027"]), b(FUNDED["2027"][1])),
      "- Parts of the %s price on our money path at %s: the normal business (normal margin in every year) %s (%s); the "
      "rent of 2027-2030 %s (%s); the rent after 2030 that the price pays for %s (%s)." % (
          b(M), pct(HURDLE, 0), b(PARTS["normal_business_b"]), pct(PARTS["normal_business_b"] / M, 0),
          b(PARTS["rent_2027_2030_b"]), pct(PARTS["rent_2027_2030_b"] / M, 0), b(PARTS["rent_after_2030_priced_b"]),
          pct(PARTS["rent_after_2030_priced_b"] / M, 0)),
-     "- P/E at $%s: %sx our 2027 EPS on the money path ($%s); %sx on the rent model's path ($%s); %s-%sx the Street's "
+     "- P/E at $%s: %sx our 2027 EPS on the money path ($%s); %sx on Nvidia's outlook ($%s); %s-%sx the Street's "
      "FY2028 EPS ($%s-%s, before the fall). Our 2027 EPS is %s to %s below the Street's put on a calendar basis "
      "($%s-%s)." % (
-         hu(PRICE, 2), hu(PE["money_2027"], 1), hu(EPS["money"], 2), hu(PE["rent_2027"], 1), hu(EPS["rent"], 2),
+         hu(PRICE, 2), hu(PE["money_2027"], 1), hu(EPS["money"], 2), hu(PE["outlook_2027"], 1), hu(EPS["outlook"], 2),
          hu(PE["street_fy2028"][0], 1), hu(PE["street_fy2028"][1], 1), hu(min(ST_VALUES), 2), hu(max(ST_VALUES), 2),
          pct(-EPS_GAP[1], 0), pct(-EPS_GAP[0], 0), hu(min(ST_CY), 2), hu(max(ST_CY), 2)),
      "- Reading rule for the Q1 FY2028 revenue guide (late February 2027): about %s tracks our money path; about %s "

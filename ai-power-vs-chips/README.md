@@ -4754,6 +4754,123 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Rent model: forward volume counted against the run rate (WP72; 2026-12-19)
+
+Result [E]: the rent model counted part of the 2026 ramp twice for seven
+parts by company. With the fix, forward rent is $28B lower in 2027 and $32B
+lower in 2030: the pool is $1,161B in 2027 (P10-P90 $1,055-1,278B) and
+$1,053B in 2030 ($645-1,540B), was $1,189B and $1,085B. Memory does not
+change, so its share of the pool goes up (77% in 2027 and 73% in 2030; was
+75% and 71%). The rent model feeds no model of the call, so the call, its
+weights and its conviction do not change. The Nvidia check (WP71) keeps every
+number that the doc and the report show; it drops the rent model's own
+revenue path, because that path now equals our money path.
+
+The fault: "rent now" is the latest quarter x 4 (the run rate) x the margin
+above normal. For the years after 2026 the script multiplies rent now by a
+volume index. On four drivers (global chips, US power, Nvidia revenue and
+custom-chip spend) that index is the growth from the calendar-2026 average.
+Revenue grew in each quarter of 2026, so the last run rate is above the 2026
+average, and the growth from the average to 2027 went on a base that already
+held part of it. Nvidia: the run rate is $430.4B (Q3 FY2027 x 4), the money
+model's funded 2026 revenue is $386.6B and the 2027 driver is 1.49. The old
+path gave $641B of 2027 revenue, 11% above our money path ($576B), which puts
+the same driver on the 2026 average. Broadcom: the custom-chip volume index
+(2.15 in 2027) on the Q4 FY2026 run rate ($89.2B) gave about $192B of 2027 AI
+revenue, against Broadcom's fiscal 2027 AI outlook of $125B (raised on
+9 December 2026) [F, secondary]. We found the fault when we scoped a Broadcom
+check.
+
+The fix [E] (`supply/rent/build_rent.py`, section 2):
+- Each of the seven parts has a fixed factor in
+  `supply/rent/inputs/rent_inputs.json`: `run_rate_over_2026` (the run rate
+  over the 2026 average), with `run_rate_over_2026_range` and
+  `run_rate_basis` (the numbers and their labels).
+- Before the volume index goes on, the script restates the link's rent now to
+  the 2026 average (each such part's rent / its factor). So 2027 = the 2026
+  average x the driver, as in the money model.
+- Rent now (2026) does not change. The factor is fixed, not drawn, so the
+  other draws stay the same and the range is for reading. A part with no
+  factor does not change: memory (it comes from the counted balances), the
+  links on an order book or a status path, and the other parts of a link.
+- New output per link in `supply/rent/out/rent_balance.json`:
+  `rent_now_on_2026_average_b`.
+
+The factors:
+
+| Part (link) | Run rate | 2026 average | Factor (range) | Label |
+| --- | --- | --- | --- | --- |
+| Nvidia data center (merchant GPU) | $430.4B (Q3 FY2027 x 4) | $386.6B (money model, funded: $370B booked / 0.957) | 1.113 (1.09-1.163) | E; 1.163 on the booked base |
+| Broadcom AI (custom chips) | $89.2B (Q4 FY2026 x 4) | about $70B (fiscal 2026 about $58B, moved to the calendar year) | 1.274 (1.24-1.31) | Fs and E |
+| TSMC (foundry) | Q3 2026 x 4 | 2026 revenue | 1.07 (1.03-1.12) | E; no TSMC data used |
+| Innolight (optics) | RMB 111.2B (Q3 2026 RMB 27.8B x 4) | about RMB 99B (H1 RMB 41.8B, Q3, Q4 RMB 26-33B) | 1.13 (1.10-1.17) | F2, Fs and E |
+| Eoptolink (optics) | Q3 2026 x 4 | near the run rate (Q3 revenue fell 13% q/q) | 0.99 (0.95-1.04) | F2 and E |
+| Vertiv (cooling and electrical) | $17.25B (Q3 2026 $4.313B x 4) | $14.65B (midpoint of the raised 2026 guide, $14.45-14.85B) | 1.178 (1.162-1.194) | F2 |
+| EMCOR (contractors) | Q3 2026 x 4 | the 2026 year | 1.08 (1.03-1.13) | E |
+
+Rent by link, P50, $B (was -> now):
+
+| Link | 2027 | 2028 | 2030 |
+| --- | --- | --- | --- |
+| Merchant GPU (Nvidia) | 152.5 -> 137.0 | 135.0 -> 121.3 | 102.5 -> 92.1 |
+| Custom chips | 41.9 -> 32.9 | 53.1 -> 41.7 | 76.0 -> 59.6 |
+| TSMC | 39.0 -> 36.5 | 42.0 -> 39.2 | 44.7 -> 41.8 |
+| Optics | 6.4 -> 6.0 | 5.0 -> 4.7 | 2.8 -> 2.7 |
+| Cooling and electrical | 7.2 -> 6.7 | 8.7 -> 8.0 | 6.9 -> 6.4 |
+| Contractors | 18.7 -> 18.7 | 23.4 -> 23.3 | 12.1 -> 12.0 |
+| Pool | 1,189.3 -> 1,161.2 | 1,189.9 -> 1,160.7 | 1,084.5 -> 1,052.6 |
+| Inside the AI bill | 422.0 -> 395.8 | 421.4 -> 394.0 | 405.2 -> 375.4 |
+| Reconciled over the four worlds | 1,190.7 -> 1,162.4 | 1,246.7 -> 1,216.4 | 1,185.9 -> 1,154.9 |
+
+What it means [I]:
+- The order of who earns the rent does not change: memory first, then
+  Nvidia. Nvidia's rent peaks in 2027 ($137.0B) and falls when money binds
+  ($92.1B in 2030).
+- The part that still rises (TSMC, the custom-chip partners and the power
+  side) is smaller: foundry and custom $69.2B in 2027 and $103.5B in 2030
+  (was $80.7B and $122.9B). Its share of the pool goes from 11% in 2026 to
+  18% in 2030 (was 19%).
+- The cases keep their order. Power orders stop in 2028: $1,150.6B in 2028
+  (was $1,179.7B). Nvidia keeps pricing: $1,179.9B in 2028 (was $1,211.3B).
+  Memory shortage to 2030: $2,497.3B in 2030 (was $2,529.7B).
+
+Effect on the Nvidia check (WP71) [E]:
+- The rent model's Nvidia revenue path now equals the money path ($576B
+  against $576B in 2027, $599B against $601B in 2028; a new check holds it
+  within 1.5%). The check drops that path: 8 paths (was 9). The doc's WP71
+  table loses its row, and the P/E line shows Nvidia's outlook ($14.96, 8.0x)
+  in its place.
+- The returns (8.9% and 10.8% on the money path), k (0.57), our 2027 EPS
+  ($12.91) and the reading rule do not change. The rent model's Nvidia path in
+  the check's summary is now $137.0B in 2027 and $92.1B in 2030. In the
+  check's display block the 2029 rent on the money path rounds to $105B (was
+  $106B); neither the doc nor the report uses it.
+
+The doc: the rent tab (tables, text, both charts and a correction note),
+the main tab (position rows, the scarce-tokens item, the Nvidia section and
+the seventy-sixth change log) and the database tab (the nvda_street_check row
+and a dated note).
+
+Files: `supply/rent/build_rent.py`, `supply/rent/inputs/rent_inputs.json`,
+`supply/rent/out/rent_balance.json`, `supply/power_street/nvda_check.py` and
+`out/nvda_check.json` and `.md`, `docgen/gen_rent_tab.py`,
+`docgen/gen_summary_report.py`, `report/`, `catalog/registry.json` (the path
+count of nvda_street_check), `catalog/out/` (49 assets in 293 files; ledger
+58 rows), `chain/out/` and `supply/labor/out/labor_outside_check.json` (they
+read the rent output).
+
+How to run (section "How to run"): the catalog, the rent script, the catalog
+again and the audit; then the chain, the labor outside check, the market
+checks (memory, turbines, plant owners, Nvidia) and the summary report with
+its PDF. No gap-model run.
+
+Sources: https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Third-Quarter-2026-with-Net-Sales-Growth-of-61-Organic-Orders-Growth-over-100-and-Diluted-EPS-Growth-of-91-Adjusted-Diluted-EPS-Growth-of-78-Raises-Full-Year-2026-Guidance-Across-All-Key-Metrics/ [F, secondary] ;
+https://www.rttnews.com/3704234/vertiv-raises-2026-guidance.aspx [F, secondary] ;
+https://www.thestandard.com.hk/finance/article/340637/Zhongji-Innolights-H1-2026-net-profit-surges-24-times-to-13-bln-yuan-on-growing-overseas-demand [F, secondary] ;
+https://quartr.com/events/zhongji-innolight-co-300308-q3-2026_F9u9zq70 [F, secondary] .
+The other numbers come from the rent inputs and the money model, with the
+sources named there.
+
 ### Nvidia: what the share price pays for, against our money path (WP71; 2026-12-19)
 
 Result [I]: at $119.22 (close of 15 December 2026), a buyer of Nvidia earns
@@ -10019,9 +10136,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/us_share/bis_check.py` | WP41: the BIS remote-access rule of 19 November 2026 on 2027-2028; loads the head of `model/gap_model_v4.py` (no writes), asserts its base equals `model/results/gap_results_v4.json`, and re-runs the model's draws with the 2027-2028 US share shifted up (central +1.2, half region +2.4, whole region +4.8 points) |
 | `supply/us_share/inputs/bis_check_inputs.json` | Hand-kept inputs of the BIS check: the region's share of H1 2026 chip power (Epoch), the non-US-parent and redirect shares (E), the cases, the rule facts and the sources |
 | `supply/us_share/out/bis_check.json` | Output of the BIS check (base reproduced, US share, US chips, gap, P(chips bind) and idle power by case and year, with deltas; ex_us_surge for scale; verdict and caveats); `bis_check.md` holds its table |
-| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance) |
-| `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers; from WP43, three PJM backup-rule cases in their forward rent) |
-| `supply/rent/out/rent_balance.json` | Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks` |
+| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance); (2026-12-19, WP72) a part measured on the latest quarter's run rate is restated to the 2026 average before the volume index goes on, so the 2026 ramp is not counted twice |
+| `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers; from WP43, three PJM backup-rule cases in their forward rent); from WP72, for seven parts, `run_rate_over_2026` (the run rate over the 2026 average) with its range and basis |
+| `supply/rent/out/rent_balance.json` | Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, rent now on the 2026 average (WP72), path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks` |
 | `supply/dram/build_dram.py` | Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model |
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
 | `supply/dram/inputs/dram_2030_inputs.json` | WS25 (hand-kept, 2026-12-18): fab adds by maker for 2029-2030 with dates and the basis of each, deferral, HBM gigabytes per kW, HBM plan and take-up, bits per wafer, standard DRAM demand by segment, elasticity and maker discipline, NAND, the makers' and bear cases, outside views and past downturns; 31 web sources and two model files |
@@ -10034,7 +10151,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/power_street/inputs/ipp_street.json` | WP70 inputs (hand-kept): valuation settings, PJM facts (auction results, the uncapped simulation, the backstop trigger, the collar), the four companies (prices, shares, cash-flow guides, cleared MW, contracts, Talen's sold capacity cash), three 2026 plant sales, 6 signals and 30 sources, each with its label |
 | `supply/power_street/out/ipp_check.json` | Output of the WP70 check: paths, returns, k, grid, normal-price test, reading rule, private cross-check, signals, checks and a `display` block |
 | `supply/power_street/out/ipp_check.md` | Summary tables of the WP70 check |
-| `supply/power_street/nvda_check.py` | WP71 check (2026-12-19; no random draws): what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent. Data-center revenue on nine paths (our money path at P10 / P50 / P90 of funded revenue, the rent model's own path, the four worlds, Nvidia's 2027 outlook held flat); operating margin = normal + the rent model's excess margin; owner cash flow to 2030, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; P/E against the Street's FY2028 EPS; a grid; a reading rule for the Q1 FY2028 guide. Output `supply/power_street/out/nvda_check.json` and `.md`; feeds no model |
+| `supply/power_street/nvda_check.py` | WP71 check (2026-12-19; no random draws): what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent. Data-center revenue on eight paths (our money path at P10 / P50 / P90 of funded revenue, the four worlds, Nvidia's 2027 outlook held flat; since WP72 the rent model's own path equals the money path, and a check holds it there); operating margin = normal + the rent model's excess margin; owner cash flow to 2030, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; P/E against the Street's FY2028 EPS; a grid; a reading rule for the Q1 FY2028 guide. Output `supply/power_street/out/nvda_check.json` and `.md`; feeds no model |
 | `supply/power_street/inputs/nvda_street.json` | WP71 inputs (hand-kept): valuation settings, company facts (price, shares, cash, debt, Q3 FY2027 results, the Q4 guide, the FY2028 outlook, supply commitments, Edge Computing), the Street's FY2028 EPS, the China halt, the reading-rule settings, 7 signals and 19 sources, each with its label |
 | `supply/power_street/out/nvda_check.json` | Output of the WP71 check: paths, returns, k, parts of the price, EPS and P/E, grid, sensitivities, reading rule, signals, checks and a `display` block |
 | `supply/power_street/out/nvda_check.md` | Summary tables of the WP71 check |

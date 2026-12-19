@@ -619,6 +619,9 @@
    "parts": [
     {
      "who": "Nvidia data center",
+     "run_rate_over_2026": 1.113,
+     "run_rate_over_2026_range": [1.09, 1.163],
+     "run_rate_basis": "WP72 (2026-12-19): the Q3 FY2027 run rate ($430.4B) against the money model's funded 2026 Nvidia data-center revenue ($370B booked / 0.957 booked-over-funded = $386.6B), so the 2027-2030 revenue path meets the money path (E). On the booked 2026 base ($370B) the factor is 1.163 (F2 and E).",
      "type": "margin",
      "revenue": [
       430.4,
@@ -681,6 +684,9 @@
    "parts": [
     {
      "who": "Broadcom AI semiconductors",
+     "run_rate_over_2026": 1.274,
+     "run_rate_over_2026_range": [1.24, 1.31],
+     "run_rate_basis": "WP72 (2026-12-19): the Q4 FY2026 run rate ($89.2B) against calendar-2026 AI revenue of about $70B: FY2026 about $58B, less November-December 2025 (2/3 of the $8.4B Q1 FY2026), plus November-December 2026 (2/3 of the $26B Q1 FY2027 guide, about $17B) (Fs and E). Range: 2026 revenue $68-72B.",
      "type": "margin",
      "revenue": [
       89.2,
@@ -739,6 +745,9 @@
    "parts": [
     {
      "who": "TSMC",
+     "run_rate_over_2026": 1.07,
+     "run_rate_over_2026_range": [1.03, 1.12],
+     "run_rate_basis": "WP72 (2026-12-19): the Q3 2026 run rate against 2026 revenue (E; no TSMC data used). The AI part (about 35%) at the chip vendors' calendar-Q3 ramp (Nvidia data center about 1.10 and Broadcom AI about 1.15 against 2026; wafers lead the chips, so up to about 1.18), the rest near flat (1.00-1.05).",
      "type": "margin",
      "revenue": [
       186.9,
@@ -796,6 +805,9 @@
    "parts": [
     {
      "who": "Innolight",
+     "run_rate_over_2026": 1.13,
+     "run_rate_over_2026_range": [1.1, 1.17],
+     "run_rate_basis": "WP72 (2026-12-19): Q3 2026 revenue RMB 27.8B x4 against 2026 revenue of about RMB 99B: Q1 about RMB 19.5B and Q2 about RMB 22.3B (H1 RMB 41.8B, Fs), Q3 RMB 27.8B, Q4 RMB 26-33B (E).",
      "type": "margin",
      "revenue": [
       15.7,
@@ -818,6 +830,9 @@
     },
     {
      "who": "Eoptolink",
+     "run_rate_over_2026": 0.99,
+     "run_rate_over_2026_range": [0.95, 1.04],
+     "run_rate_basis": "WP72 (2026-12-19): Q3 2026 revenue fell 13% q/q (F2), so the Q3 run rate sits near the 2026 average (E).",
      "type": "margin",
      "revenue": [
       5.2,
@@ -991,6 +1006,9 @@
    "parts": [
     {
      "who": "Vertiv",
+     "run_rate_over_2026": 1.178,
+     "run_rate_over_2026_range": [1.162, 1.194],
+     "run_rate_basis": "WP72 (2026-12-19): Q3 2026 sales $4.313B x4 ($17.25B) against the raised 2026 sales guide of $14.45-14.85B (midpoint $14.65B) (F2: Vertiv Q3 2026 release, 28 October 2026).",
      "type": "margin",
      "revenue": [
       17.25,
@@ -1446,6 +1464,9 @@
    "parts": [
     {
      "who": "EMCOR Electrical Construction",
+     "run_rate_over_2026": 1.08,
+     "run_rate_over_2026_range": [1.03, 1.13],
+     "run_rate_basis": "WP72 (2026-12-19): Q3 2026 revenue rose 44% y/y; Q3 x4 against the 2026 year (E).",
      "type": "margin",
      "revenue": [
       7.4,

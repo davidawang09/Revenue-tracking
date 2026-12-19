@@ -7,9 +7,9 @@ Price $119.22 (close of 2026-12-15), 24,200 million shares (E): market value $2,
 ## Result (E)
 
 - What the price pays for at a 10% cost of equity, on our money path: k = 0.57 (part of the 2030 rent after 2030); a steady operating margin after 2030 of 48%, against the normal 39% and 54% in 2030 on our path.
-- The return at today's price on our money path: 8.9% if the margin returns to normal after 2030; 10.8% if the 2030 rent is kept for good. On the rent model's own path (higher revenue): 9.8% and 11.8%. Weighted over the four worlds: 9.3% and 11.5%.
+- The return at today's price on our money path: 8.9% if the margin returns to normal after 2030; 10.8% if the 2030 rent is kept for good. Weighted over the four worlds: 9.3% and 11.5%. (The rent model's own path is now the money path: $576B in 2027 against $576B, WP72.)
 - Parts of the $2,885B price on our money path at 10%: the normal business (normal margin in every year) $2,279B (79%); the rent of 2027-2030 $271B (9%); the rent after 2030 that the price pays for $335B (12%).
-- P/E at $119.22: 9.2x our 2027 EPS on the money path ($12.91); 8.3x on the rent model's path ($14.32); 7.2-7.8x the Street's FY2028 EPS ($15.33-16.65, before the fall). Our 2027 EPS is 13% to 20% below the Street's put on a calendar basis ($14.84-16.12).
+- P/E at $119.22: 9.2x our 2027 EPS on the money path ($12.91); 8.0x on Nvidia's outlook ($14.96); 7.2-7.8x the Street's FY2028 EPS ($15.33-16.65, before the fall). Our 2027 EPS is 13% to 20% below the Street's put on a calendar basis ($14.84-16.12).
 - Reading rule for the Q1 FY2028 revenue guide (late February 2027): about $134B tracks our money path; about $142B tracks Nvidia's own 2027 outlook ($576B and $671B of calendar-2027 data-center revenue).
 
 ## Paths (data-center revenue $B and operating margin)
@@ -19,14 +19,13 @@ Price $119.22 (close of 2026-12-15), 24,200 million shares (E): market value $2,
 | our money path, funded revenue at P10 | 491 (63%) | 483 (59%) | 475 (56%) | 451 (54%) | 7.1% | 8.6% | 2.08 |
 | our money path (funded revenue, P50) | 576 (63%) | 601 (59%) | 606 (56%) | 613 (54%) | 8.9% | 10.8% | 0.57 |
 | our money path, funded revenue at P90 | 675 (63%) | 732 (59%) | 767 (56%) | 833 (54%) | 11.3% | 13.6% | -0.52 |
-| rent model path (Q3 run rate x volume index) | 641 (63%) | 667 (59%) | 671 (56%) | 684 (54%) | 9.8% | 11.8% | 0.10 |
 | world: Money caps chips, power is slow | 564 (63%) | 574 (59%) | 555 (56%) | 536 (54%) | 8.1% | 9.8% | 1.12 |
 | world: Money caps chips, power arrives | 564 (63%) | 597 (59%) | 602 (56%) | 601 (54%) | 8.8% | 10.6% | 0.64 |
 | world: Money is ample, power is slow | 603 (63%) | 698 (59%) | 660 (56%) | 632 (54%) | 9.3% | 11.2% | 0.36 |
 | world: Money is ample, power arrives | 603 (63%) | 741 (62%) | 742 (62%) | 733 (62%) | 10.6% | 13.8% | -0.16 |
 | Nvidia's 2027 outlook held flat at the 2027 margin | 671 (63%) | 671 (63%) | 671 (63%) | 671 (63%) | 9.9% | 13.0% | 0.02 |
 
-Rent model (P50): rent now $122.1B; path 2027 $152.5B, 2028 $135.0B, 2029 $116.9B, 2030 $102.5B; excess margin now 28.3%, then 2027 23.8%, 2028 20.2%, 2029 17.4%, 2030 15.0%.
+Rent model (P50): rent now $122.1B; path 2027 $137.0B, 2028 $121.3B, 2029 $105.0B, 2030 $92.1B; excess margin now 28.3%, then 2027 23.8%, 2028 20.2%, 2029 17.4%, 2030 15.0%.
 
 Worlds (probability; return at k = 0 / k = 1): Money caps chips, power arrives (35.8%): 8.8% / 10.6%; Money is ample, power arrives (29.3%): 10.6% / 13.8%; Money is ample, power is slow (15.8%): 9.3% / 11.2%; Money caps chips, power is slow (19.3%): 8.1% / 9.8%.
 

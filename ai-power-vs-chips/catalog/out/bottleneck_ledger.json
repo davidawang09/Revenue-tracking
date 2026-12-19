@@ -156,7 +156,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Optical modules and lasers: rent now about $7.0B a year (5.3-9.4); 2028 $5.0B, 2030 $2.8B by the rule; new-business pricing index 0.49 in 2028 (2026 = 1); Fiber, cable and connectivity makers (memo, not in the pool): margin above normal about $3.3B a year (2.9-3.7), about $2.1B of it on data-center sales; the data-center part in 2028 is $4.5B on our fiber per GW and $5.7B at TrendForce's data-center shares (the world fiber market stays short in both)"
+   "rent_note": "Optical modules and lasers: rent now about $7.0B a year (5.3-9.4); 2028 $4.7B, 2030 $2.7B by the rule; new-business pricing index 0.49 in 2028 (2026 = 1); Fiber, cable and connectivity makers (memo, not in the pool): margin above normal about $3.3B a year (2.9-3.7), about $2.1B of it on data-center sales; the data-center part in 2028 is $4.5B on our fiber per GW and $5.7B at TrendForce's data-center shares (the world fiber market stays short in both)"
   },
   {
    "link_id": "gas",
@@ -299,7 +299,7 @@
    "p_sets_us_additions": null,
    "status": "tight",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Cooling and in-building electrical gear: rent now about $4.6B a year (3.0-6.8); 2028 $8.7B, 2030 $6.9B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Cooling and in-building electrical gear: rent now about $4.6B a year (3.0-6.8); 2028 $8.0B, 2030 $6.4B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "cowos",
@@ -317,7 +317,7 @@
    "p_sets_us_additions": 0.0,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $39B, 2030 $42B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
   },
   {
    "link_id": "dram",
@@ -372,7 +372,7 @@
    "p_sets_us_additions": 0.112,
    "status": "tight",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $39B, 2030 $42B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
   },
   {
    "link_id": "money",
@@ -427,7 +427,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Optical modules and lasers: rent now about $7.0B a year (5.3-9.4); 2028 $5.0B, 2030 $2.8B by the rule; new-business pricing index 0.49 in 2028 (2026 = 1); Fiber, cable and connectivity makers (memo, not in the pool): margin above normal about $3.3B a year (2.9-3.7), about $2.1B of it on data-center sales; the data-center part in 2028 is $4.5B on our fiber per GW and $5.7B at TrendForce's data-center shares (the world fiber market stays short in both)"
+   "rent_note": "Optical modules and lasers: rent now about $7.0B a year (5.3-9.4); 2028 $4.7B, 2030 $2.7B by the rule; new-business pricing index 0.49 in 2028 (2026 = 1); Fiber, cable and connectivity makers (memo, not in the pool): margin above normal about $3.3B a year (2.9-3.7), about $2.1B of it on data-center sales; the data-center part in 2028 is $4.5B on our fiber per GW and $5.7B at TrendForce's data-center shares (the world fiber market stays short in both)"
   },
   {
    "link_id": "plans",
@@ -445,7 +445,7 @@
    "p_sets_us_additions": 0.05,
    "status": "tight",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Merchant accelerators: rent now about $122B a year (88-145); 2028 $135B, 2030 $103B by the rule; new-business pricing index 0.74 in 2028 (2026 = 1); Custom-chip design partners: rent now about $20B a year (12-27); 2028 $53B, 2030 $76B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Merchant accelerators: rent now about $122B a year (88-145); 2028 $121B, 2030 $92B by the rule; new-business pricing index 0.74 in 2028 (2026 = 1); Custom-chip design partners: rent now about $20B a year (12-27); 2028 $42B, 2030 $60B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "racks",
@@ -624,7 +624,7 @@
    "p_sets_us_additions": null,
    "status": "tight",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Cooling and in-building electrical gear: rent now about $4.6B a year (3.0-6.8); 2028 $8.7B, 2030 $6.9B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Cooling and in-building electrical gear: rent now about $4.6B a year (3.0-6.8); 2028 $8.0B, 2030 $6.4B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "cowos",
@@ -642,7 +642,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $39B, 2030 $42B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
   },
   {
    "link_id": "dram",
@@ -697,7 +697,7 @@
    "p_sets_us_additions": 0.034,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+   "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $39B, 2030 $42B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
   },
   {
    "link_id": "money",
@@ -752,7 +752,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Optical modules and lasers: rent now about $7.0B a year (5.3-9.4); 2028 $5.0B, 2030 $2.8B by the rule; new-business pricing index 0.49 in 2028 (2026 = 1); Fiber, cable and connectivity makers (memo, not in the pool): margin above normal about $3.3B a year (2.9-3.7), about $2.1B of it on data-center sales; the data-center part in 2028 is $4.5B on our fiber per GW and $5.7B at TrendForce's data-center shares (the world fiber market stays short in both)"
+   "rent_note": "Optical modules and lasers: rent now about $7.0B a year (5.3-9.4); 2028 $4.7B, 2030 $2.7B by the rule; new-business pricing index 0.49 in 2028 (2026 = 1); Fiber, cable and connectivity makers (memo, not in the pool): margin above normal about $3.3B a year (2.9-3.7), about $2.1B of it on data-center sales; the data-center part in 2028 is $4.5B on our fiber per GW and $5.7B at TrendForce's data-center shares (the world fiber market stays short in both)"
   },
   {
    "link_id": "plans",
@@ -770,7 +770,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Merchant accelerators: rent now about $122B a year (88-145); 2028 $135B, 2030 $103B by the rule; new-business pricing index 0.74 in 2028 (2026 = 1); Custom-chip design partners: rent now about $20B a year (12-27); 2028 $53B, 2030 $76B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Merchant accelerators: rent now about $122B a year (88-145); 2028 $121B, 2030 $92B by the rule; new-business pricing index 0.74 in 2028 (2026 = 1); Custom-chip design partners: rent now about $20B a year (12-27); 2028 $42B, 2030 $60B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "racks",

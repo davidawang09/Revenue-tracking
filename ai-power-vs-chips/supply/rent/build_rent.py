@@ -11,8 +11,12 @@ Method
      (mostly Q3 2026 x 4). Each input is a (P10, P50, P90) triple; draws are independent across inputs.
   2. Rent path 2027-2030 (a rule, not a forecast). Each year the pricing power on NEW business (spot
      index, 2026 = 1) is multiplied by a factor set by the link's state that year (binds, tight, loose).
-     Reported rent = 2026 rent x volume index x reported multiplier, where the reported multiplier blends
-     prices locked by contract cover with the spot index. Order-book links (turbines) ramp to the margin
+     Reported rent = rent now x volume index x reported multiplier, where the reported multiplier blends
+     prices locked by contract cover with the spot index. The volume index counts from the run rate of now.
+     The money, chip and power drivers grow from the 2026 AVERAGE, so a part measured on the latest quarter's
+     run rate is first restated to the 2026 average (its run_rate_over_2026 factor), then grown (WP72,
+     2026-12-19; before, those parts grew from the run rate at the 2026-average growth, which counted the
+     2026 ramp twice). Order-book links (turbines) ramp to the margin
      in the order book. Leases carry the yield of the year they were signed.
   3. The price valve. When money sets the chip count (2028-2030), a price cut buys more chips with the
      same money; the script sizes that against the chips-against-power gap.
@@ -132,13 +136,24 @@ def run(over=None):
         F = dict(L["forward"])
         F.update(over.get(L["id"], {}))
         parts, tot, meas = [], np.zeros(N), np.zeros(N)
+        rr_parts = []                        # WP72: parts measured on the latest quarter's run rate
         for p in L["parts"]:
             r = part_rent(p)
             tot = tot + r
             if p.get("measured"):
                 meas = meas + r
-            parts.append({"who": p["who"], "rent_b": q(r), "measured": bool(p.get("measured")), "label": p["label"], "basis": p["basis"]})
+            if "run_rate_over_2026" in p:
+                rr_parts.append((r, p["run_rate_over_2026"]))
+            parts.append({"who": p["who"], "rent_b": q(r), "measured": bool(p.get("measured")), "label": p["label"], "basis": p["basis"],
+                          **({"run_rate_over_2026": p["run_rate_over_2026"]} if "run_rate_over_2026" in p else {})})
         meas_all = meas_all + meas
+        # WP72: rent now restated to the 2026 average (the base the money, chip and power drivers grow from).
+        # A fixed factor per part (its range is in the inputs): each such part's forward rent is the old one / factor.
+        tot_2026 = tot.copy()
+        for r_, f_ in rr_parts:
+            tot_2026 = tot_2026 - r_ + r_ / float(f_)
+        nz = np.abs(tot) > 1e-9
+        rr_ratio = np.where(nz, tot_2026 / np.where(nz, tot, 1.0), 1.0)
         ai = draw(L["ai_share"])
         z = rng.standard_normal(N)           # one draw per link: a link that prices well keeps doing so
         if F.get("z_group"):
@@ -201,7 +216,7 @@ def run(over=None):
                         vol = g ** n
                     else:
                         dv = F["drv_path"][str(y)] if "drv_path" in F else DRV[F["driver"]][y]   # world cases give their own path
-                        vol = 1.0 + ai * (dv - 1.0)
+                        vol = (1.0 + ai * (dv - 1.0)) * rr_ratio    # WP72: grown from the 2026 average, counted against now
                 path[y] = tot * vol * rep
                 # order-book links: the index is against 2026 ORDER prices, not against today's income statement
                 spot_p[y] = float(np.median(spot / B)) if B is not None else float(np.median(spot))
@@ -217,6 +232,7 @@ def run(over=None):
             "id": L["id"], "name": L["name"], "who": L["who"], "side": L["side"], "group": L["group"],
             "ledger_ids": L["ledger_ids"],
             "rent_now_b": q(tot), "rent_now_measured_b": q(meas), "rent_now_in_ai_bill_b": q(tot * ai),
+            "rent_now_on_2026_average_b": q(tot_2026),
             "revenue_now_p50_b": (round(sum(p["revenue"][1] for p in L["parts"]), 1)
                                   if all(p["type"] == "margin" for p in L["parts"]) else None),
             "ai_share": L["ai_share"], "ai_share_basis": L["ai_share_basis"], "parts": parts,
