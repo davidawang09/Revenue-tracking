@@ -4754,6 +4754,81 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The January capex guides as a reading (WP98; 2026-12-19)
+
+Result [E]: we read the January 2027 capex guides of Alphabet, Amazon, Meta
+and Microsoft as one number, their sum (each on the company's own
+definition; Microsoft's on a calendar year), and measured which sum turns
+each year. In reading A (central), a sum of $1,033B or less turns 2027 to
+chips ($986-1,042B for a guide error of 10% to 3%), and a sum of $1,212B or
+more turns 2028 to power ($1,171-1,316B for an error of 3% to 10%). Between
+the two, neither year turns. In reading B (the bound), no sum turns 2027
+(41% to 49.6% from $800B to $1,500B) and 2028 turns at $1,227B. No model
+number moves; the call, its weights and its conviction stay the same.
+
+The link [E]:
+- In the money model the four companies' 2027 capex sums to $996B (P10),
+  $1,062B (P50) and $1,131B (P90). Its normal score correlates 0.70 with the
+  score of the 2027 money ceiling; the 2028 ceiling adds nothing once the
+  2027 ceiling is known.
+- Each chip world implies its own sum: ours and the low case take the money
+  model's draws; money x 1.3 needs $1,295-1,471B; the at-capacity world
+  needs $1,039-1,225B (the capex that pays for every chip that supply can
+  make in 2027, at our prices and shares).
+- A guide has a lognormal error s_g around the sum that each draw implies
+  (0.05 central; 0.03 and 0.10 for the ranges). A guide read 10% low is the
+  face reading at G/0.9, so its turns are 0.9 times the face turns (the
+  script asserts this).
+
+Two readings [E]:
+- Reading A (central): the guide moves chips only. Each chip world's chip
+  triple (P50, P10, P90 for 2027 and 2028) moves to its posterior given the
+  guide, and the chip-world weights move by the mean likelihood. The power
+  draws stay. This is the method of WP62's money ladder. A January guide
+  changes chip orders within the year, while most of the power that
+  switches on in 2027 is built or under way [I].
+- Reading B (bound): the guide moves chips and power together. The gap
+  model's runs are read by their chip ranks, so the model's link between
+  the chip and power draws (0.3) carries a weak guide into slower power as
+  well. In our power and chip worlds the chance that chips bind in 2027 is
+  flat across the deciles of the global chip draw (0.71 at the bottom, 0.73
+  at the top, in a diagnostic run that is not stored), so no sum turns 2027.
+- The script checks that each re-run world equals the stored results, that
+  reading A with no guide equals the reconciled blend, and that a flat
+  likelihood moves nothing.
+
+Check against WP62 [E]: at reading A's 2027 turn ($1,033B), our 2027 money
+median falls 2.2% (43.3 to 42.3 GW) and the weight on the money-ample
+worlds falls from 45% to 18.5%. WP62 turns 2027 with a money factor of
+0.9032 and the weights fixed. So WP98 confirms WP62's reading rule (a low
+guide can turn 2027 by itself) under reading A, and reading B bounds it.
+
+What our weights expect [E]: P10 $991B, P50 $1,110B, P90 $1,407B. The sum is
+at or below the 2027 turn in 22% of outcomes and at or above the 2028 turn
+in 29% (reading B: 27.5%). If the guides run 10% below the year's actual
+capex, the reading-A turns are $930B and $1,091B. We have not yet measured
+that gap for 2024-2026 (WORKPLAN row 116 (b)).
+
+With the 2027 count of WP97 [E]: in reading A, guides of $1,100B and a count
+of 23 GW leave 2028 at 52%; guides of $1,200B, 42%. Guides of $1,000B and a
+count of 26 GW put 2027 at 56%.
+
+Outputs: `recon/out/capex_guide_reading.json` (4 decimals) and
+`recon/out/capex_guide_reading.md`. Doc: recon tab section 6 (paragraph,
+chart with both readings, table and notes), the rule in section 11, the
+top list and the files table; main tab top box, signposts intro,
+conviction paragraph, the 2028 money item of the token test, the WP61
+reading rule, the capex row of the signposts chart and the
+hundred-and-first change log; database tab (dated paragraph). Report: the
+conviction list, section 9, the catalysts row for the guides and the build
+notes.
+
+How to run (about 7-8 minutes), after `recon/build_recon.py` and
+`recon/weights_breakeven.py`; it also reads the money ladder of WP62
+(`supply/money/out/money_ladder.json`):
+`python3 -I recon/capex_guide_reading.py . recon/out/capex_guide_reading.json
+recon/out/capex_guide_reading.md`
+
 ### Break-even weights and the 2027 power count (WP97; 2026-12-19)
 
 Result [E]: the world weights of the reconciled view are our judgment, so we

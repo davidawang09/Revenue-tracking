@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 59,
- "n_files": 339,
+ "n_files": 342,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2737,11 +2737,15 @@
    "as_of": "2026-12-19",
    "label": "F / Fs / E",
    "gap": "Sell-side and most industry figures are read through press reports and search summaries (label Fs), not the reports themselves. The factor that puts each figure on our basis is our estimate, and it is stated with the figure.",
-   "feeds": "the reconciliation (recon/build_recon.py): 22 tests (forecasts and actual counts make the outside median; floors and ceilings are bounds), the calls under four sets of weights, break-even power, the 2025-2026 back-test; the weight test and the reading of a measured 2027 count (recon/weights_breakeven.py, WP97); the doc tab 'Reconciliation with outside reports'; the summary report",
+   "feeds": "the reconciliation (recon/build_recon.py): 22 tests (forecasts and actual counts make the outside median; floors and ceilings are bounds), the calls under four sets of weights, break-even power, the 2025-2026 back-test; the weight test and the reading of a measured 2027 count (recon/weights_breakeven.py, WP97); the reading of the January capex guides (recon/capex_guide_reading.py, WP98); the doc tab 'Reconciliation with outside reports'; the summary report",
    "files": [
     {
      "path": "recon/build_recon.py",
      "what": "The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own"
+    },
+    {
+     "path": "recon/capex_guide_reading.py",
+     "what": null
     },
     {
      "path": "recon/inputs/outside_reports.json",
@@ -2749,6 +2753,14 @@
     },
     {
      "path": "recon/mix_check.py",
+     "what": null
+    },
+    {
+     "path": "recon/out/capex_guide_reading.json",
+     "what": null
+    },
+    {
+     "path": "recon/out/capex_guide_reading.md",
      "what": null
     },
     {
@@ -2776,8 +2788,8 @@
      "what": null
     }
    ],
-   "n_files": 9,
-   "bytes": 539974,
+   "n_files": 12,
+   "bytes": 680269,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 75,
     "recon/inputs/outside_reports.json::sources": 60,
