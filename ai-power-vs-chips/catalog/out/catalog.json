@@ -2059,7 +2059,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 231791,
+   "bytes": 232027,
    "record_counts": {
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
@@ -2797,11 +2797,11 @@
   },
   {
    "id": "power_street_check",
-   "ws": "WP68",
+   "ws": "WP68, WP69",
    "title": "Turbine makers: what the share prices of GE Vernova and Siemens Energy pay for, against our turbine path (as of 2026-12-19)",
    "side": "power",
    "link": "turbines, transformers",
-   "record": "company (2: GE Vernova, Siemens Energy) x case (6: our turbine path at the P10, P50 and P90; our turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's own margins) x year (2026-2030): segment revenue, margin and earnings (GE Vernova adjusted EBITDA; Siemens Energy profit before special items by fiscal year); k (the share of the 2030 rent that the price keeps after the order book), value per share at k = 0 and k = 1, the implied steady margin and the long-run growth the price needs; a grid of 486 points (discount rate, growth, cash conversion, price, shares, net cash); a normal-margin test (the covered segment's normal margin at its own recent level); multiples on the Street's, the company's and our numbers; company signals (7) against the rent model",
+   "record": "company (2: GE Vernova, Siemens Energy) x case (6: our turbine path at the P10, P50 and P90; our turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's own margins) x year (2026-2030): segment revenue, margin and earnings (GE Vernova adjusted EBITDA; Siemens Energy profit before special items by fiscal year); k (the share of the 2030 rent that the price keeps after the order book), value per share at k = 0 and k = 1, the implied steady margin and the long-run growth the price needs; a grid of 486 points (discount rate, growth, cash conversion, price, shares, net cash); a normal-margin test (the covered segment's normal margin at its own recent level); multiples on the Street's, the company's and our numbers; company signals (8) against the rent model; a backlog reading for GE Vernova's January 2027 call (the 2026 change in the margin in Power's equipment backlog at 5, 11, 15 and 20 points: Power margin path, k, steady margin and value, and the change our path needs)",
    "count": [
     "supply/power_street/inputs/turbine_street.json::sources",
     "supply/power_street/inputs/turbine_street.json::signals",
@@ -2813,40 +2813,40 @@
     "supply/power_street/out/turbine_check.json",
     "supply/power_street/out/turbine_check.md"
    ],
-   "source": "GE Vernova's 3Q26 results release and presentation (28 October 2026), its 4Q25 presentation (28 January 2026: the 2026 guide, the by-2028 outlook, the margin in equipment backlog), its transcript of the Goldman Sachs Industrials and Materials Conference (3 December 2026) and its dividend release of 15 December 2026, opened in full; Siemens Energy's Q4 FY2026 results (11 November 2026), segment guides (GreentechLead, Turbomachinery Magazine), buyback notices and share prices (aktiencheck), as search snippets; GE Vernova's share price and consensus (247wallst, StockStory, Zacks, Barchart, MarketScreener, MarketBeat), as search snippets",
+   "source": "GE Vernova's 3Q26 results release and presentation (28 October 2026), its 4Q25 presentation (28 January 2026: the 2026 guide, the by-2028 outlook, the margin in equipment backlog), its 3Q 2026 call transcript (28 October 2026: gas order pricing per kW, the margin in backlog), its transcript of the Goldman Sachs Industrials and Materials Conference (3 December 2026) and its dividend release of 15 December 2026, opened in full; Siemens Energy's Q4 FY2026 results (11 November 2026), segment guides (GreentechLead, Turbomachinery Magazine), buyback notices and share prices (aktiencheck), as search snippets; GE Vernova's share price and consensus (247wallst, StockStory, Zacks, Barchart, MarketScreener, MarketBeat), as search snippets",
    "source_type": "company results and transcripts, consensus, press",
    "host": "www.gevernova.com (opened in full); search snippets",
    "access": "session",
    "as_of": "2026-12-19",
    "label": "F / F2 / E / I",
-   "gap": "No price feed: GE Vernova's price is about $744 (16 December: the 15 December close of about $706 plus the day's move of about 5.3%) and Siemens Energy's is EUR 123.02 (11 December). Siemens Energy's segment guides come from one source; its net cash at 30 September 2026 (EUR 8B) and share count (845M) are estimates. No citable 2028 consensus. The 2027-2030 revenue paths and the 2029-2030 company margins are our estimates: GE Vernova gives a 2027 Power guide in January 2027 and a 2030 floor at a Capital Markets Day in spring 2027. The rent model's margin multiplier is applied to revenue paths that also carry price, so the rent in dollars here is above the rent model's own part rent (GE Vernova Power 2030: $6.8B against $6.2B).",
-   "feeds": "reads the rent model (inputs and output) and feeds nothing back; the main tab's turbine-check section, position table and seventy-second change log; the database tab",
+   "gap": "No price feed: GE Vernova's price is about $744 (16 December: the 15 December close of about $706 plus the day's move of about 5.3%) and Siemens Energy's is EUR 123.02 (11 December). Siemens Energy's segment guides come from one source; its net cash at 30 September 2026 (EUR 8B) and share count (845M) are estimates. No citable 2028 consensus. The 2027-2030 revenue paths and the 2029-2030 company margins are our estimates: GE Vernova gives a 2027 Power guide in January 2027 and a 2030 floor at a Capital Markets Day in spring 2027. The rent model's margin multiplier is applied to revenue paths that also carry price, so the rent in dollars here is above the rent model's own part rent (GE Vernova Power 2030: $6.8B against $6.2B). The backlog reading (WP69) takes the company's margin path as the base and a pass-through equal to the equipment share of Power revenue (the company's own 2028 outlook implies about the same), and leaves a 2027 change at 0.",
+   "feeds": "reads the rent model (inputs and output) and feeds nothing back; the main tab's turbine-check section, position table and seventy-second and seventy-third change logs; the database tab",
    "files": [
     {
      "path": "supply/power_street/inputs/turbine_street.json",
-     "what": "WP68 inputs (hand-kept): prices, shares, cash and cash conversion of GE Vernova and Siemens Energy; reported segment numbers, guides and targets; the 2026-2030 revenue and margin paths with their basis; the company statements of 3 December 2026 (GE Vernova); Street estimates; signals; 24 sources, each with its label"
+     "what": "WP68 inputs (hand-kept): prices, shares, cash and cash conversion of GE Vernova and Siemens Energy; reported segment numbers, guides and targets; the 2026-2030 revenue and margin paths with their basis; the company statements of 3 December 2026 and of the 3Q 2026 call of 28 October 2026 (GE Vernova); the backlog-reading settings (WP69); Street estimates; signals (8); 25 sources, each with its label"
     },
     {
      "path": "supply/power_street/out/turbine_check.json",
-     "what": "Output of the WP68 check: margin and earnings paths by case, k by case, sensitivities and grid, values per share, multiples, signals and checks"
+     "what": "Output of the WP68 check: margin and earnings paths by case, k by case, sensitivities and grid, values per share, multiples, signals and checks; the WP69 backlog reading (`backlog_reading`, `display.backlog_reading`)"
     },
     {
      "path": "supply/power_street/out/turbine_check.md",
-     "what": "Summary tables of the WP68 check"
+     "what": "Summary tables of the WP68 check and the WP69 backlog reading"
     },
     {
      "path": "supply/power_street/turbine_check.py",
-     "what": "WP68 check (2026-12-19; no random draws): what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. Our margin path in a covered segment (normal + (now - normal) x the rent model's excess-margin multiplier), earnings 2026-2030 by case (our P10, P50 and P90 paths; turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's margins), the share of the 2030 rent that the price keeps after the order book (k), value per share at k = 0 and 1, the implied steady margin, the long-run growth the price needs, a grid of 486 points, multiples and signals. Output `supply/power_street/out/turbine_check.json` and `.md`; feeds no model"
+     "what": "WP68 check (2026-12-19; no random draws): what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. Our margin path in a covered segment (normal + (now - normal) x the rent model's excess-margin multiplier), earnings 2026-2030 by case (our P10, P50 and P90 paths; turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's margins), the share of the 2030 rent that the price keeps after the order book (k), value per share at k = 0 and 1, the implied steady margin, the long-run growth the price needs, a grid of 486 points, multiples and signals; and (WP69) a backlog reading for GE Vernova's January 2027 call: the 2026 change in the margin in Power's equipment backlog at 5, 11, 15 and 20 points, and the change our path needs. Output `supply/power_street/out/turbine_check.json` and `.md`; feeds no model"
     }
    ],
    "n_files": 4,
-   "bytes": 111308,
+   "bytes": 132218,
    "record_counts": {
-    "supply/power_street/inputs/turbine_street.json::sources": 24,
-    "supply/power_street/inputs/turbine_street.json::signals": 7,
+    "supply/power_street/inputs/turbine_street.json::sources": 25,
+    "supply/power_street/inputs/turbine_street.json::signals": 8,
     "supply/power_street/inputs/turbine_street.json::gev.street": 3
    },
-   "last_commit": null,
+   "last_commit": "2026-12-19",
    "access_check": null
   }
  ],

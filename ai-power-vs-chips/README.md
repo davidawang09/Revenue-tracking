@@ -4754,6 +4754,101 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### GE Vernova's January test: the 2026 change in the margin in Power's backlog (WP69; 2026-12-19)
+
+Result [I]: our turbine path needs GE Vernova's 2026 change in the margin
+in Power's equipment backlog to be about 11-12 points, the 2025 pace. A
+smaller change makes the price fuller against our path; a larger change
+makes it less full. Across 5-20 points, k goes from 1.27 to 0.68, but the
+value of the order book alone moves only from $508 to $540 a share, against
+a price of about $744. The January print tests the path to 2032; the price
+rests on the rent after 2032. No model input or output moves, the call is
+unchanged, and "no new long on the turbine rent at these prices" holds.
+
+Correction to WP68 [F]: the WP68 limits note said the rent inputs' "about
+50%" did not match GE Vernova's "+10-20 points like-for-like". GE Vernova's
+3Q 2026 call (28 October 2026) gives both figures:
+- "Full year 2026 Gas orders pricing per kW will be approximately 50%
+  higher than full year 2025 orders": full year against full year, per kW,
+  with the mix and the rise during 2025 included;
+- orders "up 10 to 20 points relative to the fourth quarter" of 2025: like
+  for like. Q3 alone was more than 20% above 4Q 2025, on higher-priced
+  turbines and more aeroderivatives; the 4Q price per kW is expected below
+  Q3 (fewer aeroderivatives, more 50 Hz units).
+The two figures have different bases, so there is no conflict. The rent
+inputs' text now says so (no rent number moves); the doc's rent tab and
+main tab are corrected. The dated WP68 text above is left as it was.
+
+What GE Vernova said about the margin in backlog [F]:
+- Prepared remarks: in 2026 "the growth in equipment margin and backlog"
+  will be "substantially larger than that of 2025, which was approximately
+  $8 billion at improved margin rates". This is in dollars, not points.
+- Q&A: the margin in backlog for 2026 "is going to grow substantially more
+  this year than last year", with a reference back to the prepared
+  remarks; the change in Power is shown on the January 2027 call.
+- The equipment backlog was $104B at 30 September 2026, up 92% in a year
+  (Prolec's backlog included). Growth of that size alone adds margin
+  dollars, so the dollars do not fix the points. Read in points (above
+  +11), the words put k below 0.96 [I].
+
+Method [E] (`supply/power_street/turbine_check.py`, "backlog reading"):
+- X = the 2026 change in the average contribution margin of Power's
+  equipment backlog, in points (2023: +3; 2024: +3; 2025: +11 [F]).
+- Power margin = the company's path (21% in 2027; 22% in 2028-2030, set in
+  January 2026 with the 2025 change known) + equipment share x weight x X.
+  Services margins and the fixed-cost ratio are held.
+- Equipment share = 1 - services / Power revenue on the path. Services grow
+  5% a year from FY2025's $13.08B (first nine months of 2026: +4.7% [F]),
+  so the share is 42%, 48%, 53%, 55% and 57% in 2026-2030.
+- Weight of the 2026 change in each year's shipments: 0 in 2027 (the 2026
+  orders are not for 2027 delivery, GE Vernova, 3 December [F]), 0.5 in
+  2028, 1 in 2029-2030 [E]. A 2027 change is left at 0.
+- Check: the company's own 2028 outlook implies a pass-through of
+  (22% - 14.7%) / (3 + 11 points) = 0.52 a point, against a 2028 equipment
+  share of 0.53. The rule fits the company's own numbers.
+- The bar: the X that puts the company's path on our P50 path is 11.7
+  points in 2029 and 11.2 points in 2030. In 2028 it is about 15 points,
+  because only half of the 2028 shipments carry the 2026 change; 2028 is a
+  small part of the value.
+
+| X (points) | Power margin 2028 / 2029 / 2030 | Adjusted EBITDA 2028 / 2030 ($B) | k | Steady Power margin the price needs | Value a share, k = 0 | Growth needed with no rent after the order book |
+|---|---|---|---|---|---|---|
+| 5 | 23.3% / 24.8% / 24.9% | 11.9 / 14.8 | 1.27 | 28.5% | $508 | 5.3% |
+| 11 | 24.9% / 28.1% / 28.3% | 12.4 / 16.1 | 0.96 | 27.6% | $521 | 5.2% |
+| 15 | 26.0% / 30.3% / 30.6% | 12.7 / 17.0 | 0.82 | 27.0% | $529 | 5.2% |
+| 20 | 27.3% / 33.1% / 33.4% | 13.2 / 18.1 | 0.68 | 26.2% | $540 | 5.1% |
+
+Our P50 path: 26.1% / 28.5% / 28.4%; k 0.94. The Power margin in 2027 is
+21% in every row (the company path; ours is 23.9%).
+
+What it means [I]:
+- The print decides whether our 2029-2030 Power margins are right. It does
+  not decide the stock: even at +20 points the price needs a Power margin
+  of about 26% held for good after 2032, against 12.5% in 2024 and 14.7% in
+  2025.
+- A change near +5 points says the 2026 price gains went to cost; then our
+  rent path is too high, the rent model's turbine multiplier for 2029-2030
+  should be tested, and the price is fuller still (k about 1.27).
+- A change of +15 points or more says the order book carries more margin
+  than our path; k falls to 0.82 or less, but the order book alone is
+  still worth only about $529-540 a share.
+
+Files: `supply/power_street/inputs/turbine_street.json` (gev:
+`q3_call_2026_10_28`, `backlog_reading`; a new signal
+`gev_price_full_year`; 25 sources, 8 signals), `turbine_check.py` (the
+backlog block, three new checks; "checks failed 0"), the outputs
+`supply/power_street/out/turbine_check.json` (`backlog_reading`;
+`display.backlog_reading`) and `.md`; the rent inputs' turbine basis
+(text); `docgen/gen_rent_tab.py` (text matching the doc);
+`docgen/gen_summary_report.py` (the January test in section 4, the Street
+item and the dated events). The transcript is kept in `data/wp69_gev/`
+(not in git).
+
+Sources: https://www.gevernova.com/sites/default/files/gev_webcast_transcript_10282026.pdf [F] ;
+https://www.gevernova.com/sites/default/files/gev_webcast_presentation_10282026.pdf [F] ;
+https://www.gevernova.com/sites/default/files/gev_webcast_presentation_01282026.pdf [F] ;
+https://www.gevernova.com/sites/default/files/goldman-sachs-industrials-and-materials-conference-2026-ge-vernova-transcript.pdf [F] .
+
 ### Turbine makers: what the share prices pay for, against our turbine path (WP68; 2026-12-19)
 
 Result [I]: GE Vernova's share price already pays for our 2030 turbine rent
@@ -9617,10 +9712,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
 | `supply/dram/inputs/dram_2030_inputs.json` | WS25 (hand-kept, 2026-12-18): fab adds by maker for 2029-2030 with dates and the basis of each, deferral, HBM gigabytes per kW, HBM plan and take-up, bits per wafer, standard DRAM demand by segment, elasticity and maker discipline, NAND, the makers' and bear cases, outside views and past downturns; 31 web sources and two model files |
 | `supply/dram/street_check.py`, `supply/dram/inputs/memory_street.json` | WP24 and WS25: Micron EPS by fiscal quarter and year to fiscal 2030, SK hynix and Samsung memory operating profit, what Micron's share price implies, value per share with and without rent after fiscal 2030; against the Street (26 sources, hand-kept). Output `supply/dram/out/street_check.json` and `.md` |
-| `supply/power_street/turbine_check.py` | WP68 check (2026-12-19; no random draws): what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. Our margin path in a covered segment (normal + (now - normal) x the rent model's excess-margin multiplier), earnings 2026-2030 by case (our P10, P50 and P90 paths; turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's margins), the share of the 2030 rent that the price keeps after the order book (k), value per share at k = 0 and 1, the implied steady margin, the long-run growth the price needs, a grid of 486 points, multiples and signals. Output `supply/power_street/out/turbine_check.json` and `.md`; feeds no model |
-| `supply/power_street/inputs/turbine_street.json` | WP68 inputs (hand-kept): prices, shares, cash and cash conversion of GE Vernova and Siemens Energy; reported segment numbers, guides and targets; the 2026-2030 revenue and margin paths with their basis; the company statements of 3 December 2026 (GE Vernova); Street estimates; signals; 24 sources, each with its label |
-| `supply/power_street/out/turbine_check.json` | Output of the WP68 check: margin and earnings paths by case, k by case, sensitivities and grid, values per share, multiples, signals and checks |
-| `supply/power_street/out/turbine_check.md` | Summary tables of the WP68 check |
+| `supply/power_street/turbine_check.py` | WP68 check (2026-12-19; no random draws): what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. Our margin path in a covered segment (normal + (now - normal) x the rent model's excess-margin multiplier), earnings 2026-2030 by case (our P10, P50 and P90 paths; turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's margins), the share of the 2030 rent that the price keeps after the order book (k), value per share at k = 0 and 1, the implied steady margin, the long-run growth the price needs, a grid of 486 points, multiples and signals; and (WP69) a backlog reading for GE Vernova's January 2027 call: the 2026 change in the margin in Power's equipment backlog at 5, 11, 15 and 20 points, and the change our path needs. Output `supply/power_street/out/turbine_check.json` and `.md`; feeds no model |
+| `supply/power_street/inputs/turbine_street.json` | WP68 inputs (hand-kept): prices, shares, cash and cash conversion of GE Vernova and Siemens Energy; reported segment numbers, guides and targets; the 2026-2030 revenue and margin paths with their basis; the company statements of 3 December 2026 and of the 3Q 2026 call of 28 October 2026 (GE Vernova); the backlog-reading settings (WP69); Street estimates; signals (8); 25 sources, each with its label |
+| `supply/power_street/out/turbine_check.json` | Output of the WP68 check: margin and earnings paths by case, k by case, sensitivities and grid, values per share, multiples, signals and checks; the WP69 backlog reading (`backlog_reading`, `display.backlog_reading`) |
+| `supply/power_street/out/turbine_check.md` | Summary tables of the WP68 check and the WP69 backlog reading |
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and three neocloud money cases on the chip inputs and the gap model (common random numbers; the script asserts the saved base). Inputs hand-kept (6 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |

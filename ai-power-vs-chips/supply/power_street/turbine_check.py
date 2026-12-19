@@ -31,6 +31,12 @@ Method
      10%) is set instead at the segment's own recent margin (GE Vernova Power 12.5% in 2024 and 14.7% in
      2025; Gas Services 13% in FY2025), on our P50 path. A higher normal lowers our margin path (the
      multiplier is above 1) and the rent, so k rises; the steady margin the price needs moves less.
+  6. Backlog reading (WP69, for the January 2027 call): X = the 2026 change in the average contribution margin of
+     Power's equipment backlog, in points (2025: +11). Power margin = the company's path + equipment share x weight x X,
+     with services margins and the fixed-cost ratio held (weights 0, 0.5, 1 and 1 in 2027-2030: the 2026 change is not
+     for 2027 deliveries). The bar is the X at which the 2029-2030 Power margin meets our P50 path; k, the steady margin
+     and the value follow for each X in the input. Check: the company's own 2028 outlook implies a pass-through near
+     the 2028 equipment share.
 
 Labels: inputs carry their own labels in turbine_street.json (F, F2, E); every number computed here is E.
 Reads: supply/power_street/inputs/turbine_street.json; supply/rent/inputs/rent_inputs.json;
@@ -383,6 +389,51 @@ for co in CO:
                    "paths": paths, "timing": {"flows_years": {y: r(t, 3) for y, t in c["tm"]["flows"].items()},
                                               "first_year_share": r(c["tm"]["first_share"], 3), "note": c["tm"]["note"]}}
 
+# ------------------------------------------------------------------ backlog reading (WP69)
+BR = G["backlog_reading"]
+SVC_B = {}
+_svc = G["fy2025"]["power_services_revenue_b"]
+for _y in YALL:
+    _svc *= 1.0 + BR["services_growth"]
+    SVC_B[_y] = _svc
+EQ_SHARE = {y: 1.0 - SVC_B[y] / GP["power_revenue_b"][y] for y in YALL}
+W26 = BR["weight_2026_change"]
+
+
+def backlog_path(x):
+    """GE Vernova Power margin by year if the 2026 change in the equipment-backlog margin is x points."""
+    return {y: GP["power_margin_company"][y] + EQ_SHARE[y] * W26[y] * x / 100.0 for y in YEARS}
+
+
+BACKLOG_CASES = {x: gev_case(power_m=backlog_path(x)) for x in BR["x_points"]}
+_pm_ours = GEV_CASES["ours_p50"]["margins"]["power"]
+X_BAR = {y: 100.0 * (_pm_ours[y] - GP["power_margin_company"][y]) / (EQ_SHARE[y] * W26[y]) for y in ("2029", "2030")}
+_bm = G["backlog_margin_expansion_pts"]["power"]
+PASS_OUTLOOK = (G["outlook_2028"]["power_margin"] - G["fy2025"]["power_margin"]) / ((_bm["FY2024"] + _bm["FY2025"]) / 100.0)
+
+
+def backlog_rows(raw=False):
+    q = keep if raw else r
+    rows = {}
+    for x, case in BACKLOG_CASES.items():
+        row = case_row("gev", "ours_p50", case=case, raw=raw)
+        row["power_margin"] = {y: q(v, 4) for y, v in case["margins"]["power"].items()}
+        row["earnings_b"] = {y: q(v, 3) for y, v in case["earnings_b"].items()}
+        row["growth_needed_no_rent_after_lock"] = growth_for("gev", "ours_p50", 0.0, case=case, raw=raw)
+        rows[str(x)] = row
+    return rows
+
+
+BACKLOG_RAW = backlog_rows(raw=True)
+QC = G["q3_call_2026_10_28"]
+# k if the 2026 change equals the 2025 change (+11 points): the company's words, read in points, put the change above it
+K_AT_2025_PACE = case_row("gev", "ours_p50", case=gev_case(power_m=backlog_path(_bm["FY2025"])), raw=True)["k"]
+BACKLOG = {"x_points": BR["x_points"], "services_revenue_b": {y: r(v, 3) for y, v in SVC_B.items()},
+           "equipment_share": {y: r(v, 4) for y, v in EQ_SHARE.items()}, "weight_2026_change": W26,
+           "x_bar_points": {y: r(v, 2) for y, v in X_BAR.items()}, "company_outlook_pass_through": r(PASS_OUTLOOK, 3),
+           "k_at_2025_pace": r(K_AT_2025_PACE, 3),
+           "rows": backlog_rows(), "basis": BR["basis"]}
+
 # ------------------------------------------------------------------ multiples
 street = {x["who"]: x for x in G["street"]}
 bar = street["Barchart (consensus)"]["values"]
@@ -433,7 +484,10 @@ ours_signal = {
     "gev_price_new_contracts": "Spot index (new-order price, 2026 = 1): %s." % ", ".join("%s %.2f" % (y, spot[y]) for y in YEARS),
     "gev_contracts_2027": "Floor on 2027 new contracts: %.0f - %.0f + %.0f shipped = about %.0f GW (E)." % (
         tr["contracted_gw_end_2027"], tr["contracted_gw_end_2026"], ship_2027, orders_floor_2027),
-    "gev_backlog_margin": "Our reported multiplier (P50): %s." % ", ".join("%s %.2f" % (y, MT["p50"][y]) for y in YEARS),
+    "gev_price_full_year": "Spot index (new-order price, 2026 = 1): %s." % ", ".join("%s %.2f" % (y, spot[y]) for y in YEARS),
+    "gev_backlog_margin": "Our reported multiplier (P50): %s. The 2026 change our 2029-2030 Power margin needs on the company's "
+                          "path (backlog reading): %s-%s points (E)." % (", ".join("%s %.2f" % (y, MT["p50"][y]) for y in YEARS),
+                                                                    hu(min(X_BAR.values()), 0), hu(max(X_BAR.values()), 0)),
     "gev_lock": "Locked share of the turbine rent (P50): %s." % ", ".join("%s %.2f" % (y, v) for y, v in TL["locked_share_p50"].items()),
     "gev_margin_2028": "Our Power margin (P50): %s; company case %s." % (
         ", ".join("%s %.1f%%" % (y, 100 * GEV_CASES["ours_p50"]["margins"]["power"][y]) for y in YEARS),
@@ -482,6 +536,12 @@ kn = [case_row("gev", "ours_p50")["k"]] + [case_row("gev", "ours_p50", case=NORM
                                             for sid in ("normal_at_2024_margin", "normal_at_2025_margin")]
 check("GE Vernova: k rises as the normal margin rises (11% < 12.5% < 14.7%)", kn[0] < kn[1] < kn[2], kn)
 check("terminal growth below the discount rate on the whole grid", max(GROWTHS + [G_TAIL]) < min(RATES), [max(GROWTHS + [G_TAIL]), min(RATES)])
+check("backlog reading: the company's 2028 outlook implies a pass-through within 0.1 of the 2028 equipment share",
+      abs(PASS_OUTLOOK - EQ_SHARE["2028"]) <= 0.1, [r(PASS_OUTLOOK, 3), r(EQ_SHARE["2028"], 3)])
+_kx = [BACKLOG_RAW[str(x)]["k"] for x in BR["x_points"]]
+check("backlog reading: k falls as X rises", all(a > b for a, b in zip(_kx, _kx[1:])), [r(v, 3) for v in _kx])
+check("backlog reading: X = 0 gives the company case",
+      all(abs(gev_case(power_m=backlog_path(0))["earnings_b"][y] - GEV_CASES["company"]["earnings_b"][y]) < 1e-9 for y in YALL), "")
 failed = [c["check"] for c in checks if not c["ok"]]
 
 
@@ -523,7 +583,21 @@ def show(co):
 DISPLAY = {"_about": "Rounded half-up once from the raw values, to the places that the doc and the summary report show.",
            "gev": show("gev"), "siemens_energy": show("se"),
            "turbine_multiplier_p50": {y: r(MT["p50"][y], 2) for y in YEARS},
-           "orders_floor_2027_gw": r(orders_floor_2027, 0)}
+           "orders_floor_2027_gw": r(orders_floor_2027, 0),
+           "backlog_reading": {
+               "x_bar_points": {y: r(v, 1) for y, v in X_BAR.items()},
+               "x_bar_whole": [r(min(X_BAR.values()), 0), r(max(X_BAR.values()), 0)],
+               "equipment_share_pct": {y: r(100 * v, 0) for y, v in EQ_SHARE.items()},
+               "company_outlook_pass_through": r(PASS_OUTLOOK, 2),
+               "k_at_2025_pace": r(K_AT_2025_PACE, 2),
+               "rows": {x: {"k": r(row["k"], 2), "power_margin_pct": {y: r(100 * v, 1) for y, v in row["power_margin"].items()},
+                            "steady_margin_pct": r(100 * row["implied_steady_margin"], 1),
+                            "steady_margin_pct_whole": r(100 * row["implied_steady_margin"], 0),
+                            "ebitda_b": {y: r(row["earnings_b"][y], 1) for y in ("2028", "2030")},
+                            "value_per_share_k0": r(row["value_per_share_k0"], 0),
+                            "growth_no_rent_pct": None if row["growth_needed_no_rent_after_lock"] is None
+                            else r(100 * row["growth_needed_no_rent_after_lock"], 1)}
+                        for x, row in BACKLOG_RAW.items()}}}
 
 OUT = {
     "_about": "WP68: what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. "
@@ -541,7 +615,7 @@ OUT = {
                    "part_rent_p50_b": rent_model_parts},
     "case_text": CASE_TEXT,
     "gev": RESULTS["gev"], "siemens_energy": RESULTS["se"], "multiples": MULT,
-    "orders_floor_2027_gw": r(orders_floor_2027, 1), "signals": signals, "display": DISPLAY,
+    "orders_floor_2027_gw": r(orders_floor_2027, 1), "backlog_reading": BACKLOG, "signals": signals, "display": DISPLAY,
     "checks": checks, "checks_failed": failed,
 }
 os.makedirs(os.path.join(ROOT, "supply/power_street/out"), exist_ok=True)
@@ -608,7 +682,31 @@ L += ["## Multiples", "",
       "- Siemens Energy P/E on the FY2027 net income guide: %.1fx; EV/profit before special items, company case %s; our P50 %s." % (
           MULT["se"]["pe_on_fy2027_net_income_guide"], ", ".join("FY%s %.1fx" % (y, v) for y, v in MULT["se"]["ev_profit_company_case"].items()),
           ", ".join("FY%s %.1fx" % (y, v) for y, v in MULT["se"]["ev_profit_ours_p50"].items())), "",
-      "## Signals", "", "| Signal | Label | Ours | Reading |", "|---|---|---|---|"]
+      ]
+L += ["## Backlog reading for the January 2027 call (WP69)", "",
+      "X = the 2026 change in the average contribution margin of Power's equipment backlog (2025: +%d points; 2024: +%d). "
+      "Power margin = the company's path + equipment share x weight x X, services margins and the fixed-cost ratio held. "
+      "Weights %s; equipment share %s. The company's own 2028 outlook implies a pass-through of %s per point, against a 2028 "
+      "equipment share of %s. Bar for our P50 path: %s points (2029) and %s points (2030)." % (
+          _bm["FY2025"], _bm["FY2024"], ", ".join("%s %s" % (y, W26[y]) for y in YEARS),
+          ", ".join("%s %s" % (y, pct(EQ_SHARE[y], 0)) for y in YALL), hu(PASS_OUTLOOK, 2), hu(EQ_SHARE["2028"], 2),
+          hu(X_BAR["2029"], 1), hu(X_BAR["2030"], 1)), "",
+      "| X (points) | Power margin 2027 / 2028 / 2029 / 2030 | Adjusted EBITDA 2028 / 2030 ($B) | k | Implied steady margin | "
+      "Value a share, k = 0 | Growth needed, no rent after the order book |", "|---|---|---|---|---|---|---|"]
+for x, row in BACKLOG_RAW.items():
+    gnx = row["growth_needed_no_rent_after_lock"]
+    L.append("| %s | %s | %s / %s | %s | %s | $%s | %s |" % (
+        x, " / ".join(pct(row["power_margin"][y]) for y in YEARS), hu(row["earnings_b"]["2028"], 1), hu(row["earnings_b"]["2030"], 1),
+        hu(row["k"], 2), pct(row["implied_steady_margin"]), hu(row["value_per_share_k0"], 0), "n/a" if gnx is None else pct(gnx)))
+L += ["", "Our P50 path for comparison: Power margin %s; k %s." % (
+    " / ".join(pct(_pm_ours[y]) for y in YEARS), hu(RAW["gev"]["cases"]["ours_p50"]["k"], 2)), ""]
+L += ["GE Vernova's words (28 October 2026, F): the 2026 growth in margin dollars in its equipment backlog will be "
+      "'substantially larger' than 2025's (about $%dB), and in the Q&A the margin in backlog will 'grow substantially more this "
+      "year than last year'. The equipment backlog was $%dB at 30 September 2026, up %s in a year (Prolec included), so the "
+      "dollars do not fix the points. Read in points (above +%d), k is below %s (I)." % (
+          QC["margin_dollars_in_equipment_backlog_2025_b"], QC["equipment_backlog_q3_2026_b"],
+          pct(QC["equipment_backlog_yoy_q3_2026"], 0), _bm["FY2025"], hu(K_AT_2025_PACE, 2)), ""]
+L += ["## Signals", "", "| Signal | Label | Ours | Reading |", "|---|---|---|---|"]
 for sg in signals:
     L.append("| %s | %s | %s | %s |" % (sg["what"], sg["label"], sg["ours"], sg["reading"]))
 L += ["", "Rent model part rent at the P50 ($B): %s." % "; ".join(
@@ -617,6 +715,8 @@ L += ["", "Rent model part rent at the P50 ($B): %s." % "; ".join(
 with open(os.path.join(ROOT, "supply/power_street/out/turbine_check.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(L) + "\n")
 
+print("backlog reading: bar (points)", {y: r(v, 2) for y, v in X_BAR.items()}, "| pass-through", r(PASS_OUTLOOK, 3),
+      "| k by X", {x: r(v["k"], 3) for x, v in BACKLOG_RAW.items()})
 for co in CO:
     res = RESULTS[co]
     print(res["name"], "| market value", res["market_value_b"], "| k by case:", {c: v["k"] for c, v in res["cases"].items()})

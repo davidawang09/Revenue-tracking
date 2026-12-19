@@ -1157,6 +1157,167 @@
   }
  },
  "orders_floor_2027_gw": 42.0,
+ "backlog_reading": {
+  "x_points": [
+   5,
+   11,
+   15,
+   20
+  ],
+  "services_revenue_b": {
+   "2026": 13.735,
+   "2027": 14.422,
+   "2028": 15.143,
+   "2029": 15.9,
+   "2030": 16.695
+  },
+  "equipment_share": {
+   "2026": 0.421,
+   "2027": 0.4848,
+   "2028": 0.5336,
+   "2029": 0.5549,
+   "2030": 0.5712
+  },
+  "weight_2026_change": {
+   "2027": 0.0,
+   "2028": 0.5,
+   "2029": 1.0,
+   "2030": 1.0
+  },
+  "x_bar_points": {
+   "2029": 11.74,
+   "2030": 11.17
+  },
+  "company_outlook_pass_through": 0.521,
+  "k_at_2025_pace": 0.96,
+  "rows": {
+   "5": {
+    "k": 1.265,
+    "value_per_share_k0": 508.4,
+    "value_per_share_k1": 694.6,
+    "price": 744.0,
+    "price_over_value_k0": 1.463,
+    "segment": "power",
+    "margin_2030": 0.2486,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.2853,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2853
+    },
+    "rent_2030_b": 5.394,
+    "normal_earnings_2030_b": 9.39,
+    "power_margin": {
+     "2026": 0.2,
+     "2027": 0.21,
+     "2028": 0.2333,
+     "2029": 0.2477,
+     "2030": 0.2486
+    },
+    "earnings_b": {
+     "2026": 6.695,
+     "2027": 8.846,
+     "2028": 11.864,
+     "2029": 13.572,
+     "2030": 14.784
+    },
+    "growth_needed_no_rent_after_lock": 0.0528
+   },
+   "11": {
+    "k": 0.96,
+    "value_per_share_k0": 521.0,
+    "value_per_share_k1": 753.3,
+    "price": 744.0,
+    "price_over_value_k0": 1.428,
+    "segment": "power",
+    "margin_2030": 0.2828,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.2759,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2759
+    },
+    "rent_2030_b": 6.728,
+    "normal_earnings_2030_b": 9.39,
+    "power_margin": {
+     "2026": 0.2,
+     "2027": 0.21,
+     "2028": 0.2493,
+     "2029": 0.281,
+     "2030": 0.2828
+    },
+    "earnings_b": {
+     "2026": 6.695,
+     "2027": 8.846,
+     "2028": 12.383,
+     "2029": 14.761,
+     "2030": 16.118
+    },
+    "growth_needed_no_rent_after_lock": 0.052
+   },
+   "15": {
+    "k": 0.816,
+    "value_per_share_k0": 529.4,
+    "value_per_share_k1": 792.4,
+    "price": 744.0,
+    "price_over_value_k0": 1.405,
+    "segment": "power",
+    "margin_2030": 0.3057,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.2697,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2697
+    },
+    "rent_2030_b": 7.618,
+    "normal_earnings_2030_b": 9.39,
+    "power_margin": {
+     "2026": 0.2,
+     "2027": 0.21,
+     "2028": 0.26,
+     "2029": 0.3032,
+     "2030": 0.3057
+    },
+    "earnings_b": {
+     "2026": 6.695,
+     "2027": 8.846,
+     "2028": 12.73,
+     "2029": 15.554,
+     "2030": 17.007
+    },
+    "growth_needed_no_rent_after_lock": 0.0515
+   },
+   "20": {
+    "k": 0.677,
+    "value_per_share_k0": 539.9,
+    "value_per_share_k1": 841.2,
+    "price": 744.0,
+    "price_over_value_k0": 1.378,
+    "segment": "power",
+    "margin_2030": 0.3342,
+    "normal_margin": 0.11,
+    "implied_steady_margin": 0.2619,
+    "implied_steady_margin_by_segment": {
+     "power": 0.2619
+    },
+    "rent_2030_b": 8.729,
+    "normal_earnings_2030_b": 9.39,
+    "power_margin": {
+     "2026": 0.2,
+     "2027": 0.21,
+     "2028": 0.2734,
+     "2029": 0.331,
+     "2030": 0.3342
+    },
+    "earnings_b": {
+     "2026": 6.695,
+     "2027": 8.846,
+     "2028": 13.163,
+     "2029": 16.545,
+     "2030": 18.119
+    },
+    "growth_needed_no_rent_after_lock": 0.0508
+   }
+  },
+  "basis": "WP69 reading rule for the January 2027 call. X = the 2026 change in the average estimated contribution margin of Power's equipment backlog, in points (2025: +11, F). Power margin = the company's path (22% from 2028, set in January 2026 with the 2025 change known) + equipment share x weight x X, with services margins and the fixed-cost ratio held. Equipment share = 1 - services / Power revenue on the path; services grow 5% a year from FY2025's $13.08B (first nine months of 2026: +4.7%, F). Weight of the 2026 change in each year's shipments: 0 in 2027 ('isn't for 27 fulfillment', F, 3 December), 0.5 in 2028, 1 in 2029-2030 (E). A 2027 change is left at 0. Check: the company's own 2028 outlook implies a pass-through of (22% - 14.7%) / (3 + 11 points), about the 2028 equipment share."
+ },
  "signals": [
   {
    "id": "gev_price_new_contracts",
@@ -1165,6 +1326,15 @@
    "against": "spot_index",
    "year": "2027",
    "reading": "New-order prices still rise into 2027, as our spot index does (1.15 in 2027). From 2028 our index is flat, then falls (0.87 in 2029, 0.76 in 2030) as idle power builds; the test is the order price index GE Vernova gives in 2027-2028.",
+   "ours": "Spot index (new-order price, 2026 = 1): 2027 1.15, 2028 1.00, 2029 0.87, 2030 0.76."
+  },
+  {
+   "id": "gev_price_full_year",
+   "what": "GE Vernova, 28 October 2026: full-year 2026 gas orders priced about 50% per kW above full-year 2025 orders; Q3 orders more than 20% above 4Q 2025 orders, on higher-priced turbines and more aeroderivatives; the 4Q price per kW expected below Q3; the year's guide 10-20 points above 4Q 2025",
+   "label": "F",
+   "against": "spot_index",
+   "year": "2026",
+   "reading": "Both price figures are the company's own, on different bases: the 50% compares full years per kW and carries the mix and the price rise during 2025; the 10-20 points compare like for like against 4Q 2025. The rent model's text quotes the first. Neither enters our path directly: the backlog multiplier and the spot index do (I).",
    "ours": "Spot index (new-order price, 2026 = 1): 2027 1.15, 2028 1.00, 2029 0.87, 2030 0.76."
   },
   {
@@ -1180,8 +1350,8 @@
    "what": "GE Vernova: the contribution margin in Power's equipment backlog rose 11 points in 2025, after 3 points in each of 2023 and 2024; the majority of the 2024-2025 orders deliver in 2027 and later",
    "label": "F",
    "against": "reported_multiplier",
-   "reading": "This is the order-book lag the rent model uses: reported excess margin rises toward the order-book level over about three years whatever new orders do (multiplier 1.23 in 2027, 1.47 in 2028, 1.7 in 2029-2030 at the P50). The January 2027 call gives the 2026 change: a rise of 10 points or more supports the path; a small rise says the 2026 price gains went to cost.",
-   "ours": "Our reported multiplier (P50): 2027 1.24, 2028 1.45, 2029 1.68, 2030 1.67."
+   "reading": "This is the order-book lag the rent model uses: reported excess margin rises toward the order-book level over about three years whatever new orders do (multiplier 1.23 in 2027, 1.47 in 2028, 1.7 in 2029-2030 at the P50). The January 2027 call gives the 2026 change; the backlog reading (WP69) sets the bar our path needs (Ours). A small rise says the 2026 price gains went to cost.",
+   "ours": "Our reported multiplier (P50): 2027 1.24, 2028 1.45, 2029 1.68, 2030 1.67. The 2026 change our 2029-2030 Power margin needs on the company's path (backlog reading): 11-12 points (E)."
   },
   {
    "id": "gev_lock",
@@ -1458,7 +1628,100 @@
    "2029": 1.68,
    "2030": 1.67
   },
-  "orders_floor_2027_gw": 42.0
+  "orders_floor_2027_gw": 42.0,
+  "backlog_reading": {
+   "x_bar_points": {
+    "2029": 11.7,
+    "2030": 11.2
+   },
+   "x_bar_whole": [
+    11.0,
+    12.0
+   ],
+   "equipment_share_pct": {
+    "2026": 42.0,
+    "2027": 48.0,
+    "2028": 53.0,
+    "2029": 55.0,
+    "2030": 57.0
+   },
+   "company_outlook_pass_through": 0.52,
+   "k_at_2025_pace": 0.96,
+   "rows": {
+    "5": {
+     "k": 1.27,
+     "power_margin_pct": {
+      "2026": 20.0,
+      "2027": 21.0,
+      "2028": 23.3,
+      "2029": 24.8,
+      "2030": 24.9
+     },
+     "steady_margin_pct": 28.5,
+     "steady_margin_pct_whole": 29.0,
+     "ebitda_b": {
+      "2028": 11.9,
+      "2030": 14.8
+     },
+     "value_per_share_k0": 508.0,
+     "growth_no_rent_pct": 5.3
+    },
+    "11": {
+     "k": 0.96,
+     "power_margin_pct": {
+      "2026": 20.0,
+      "2027": 21.0,
+      "2028": 24.9,
+      "2029": 28.1,
+      "2030": 28.3
+     },
+     "steady_margin_pct": 27.6,
+     "steady_margin_pct_whole": 28.0,
+     "ebitda_b": {
+      "2028": 12.4,
+      "2030": 16.1
+     },
+     "value_per_share_k0": 521.0,
+     "growth_no_rent_pct": 5.2
+    },
+    "15": {
+     "k": 0.82,
+     "power_margin_pct": {
+      "2026": 20.0,
+      "2027": 21.0,
+      "2028": 26.0,
+      "2029": 30.3,
+      "2030": 30.6
+     },
+     "steady_margin_pct": 27.0,
+     "steady_margin_pct_whole": 27.0,
+     "ebitda_b": {
+      "2028": 12.7,
+      "2030": 17.0
+     },
+     "value_per_share_k0": 529.0,
+     "growth_no_rent_pct": 5.2
+    },
+    "20": {
+     "k": 0.68,
+     "power_margin_pct": {
+      "2026": 20.0,
+      "2027": 21.0,
+      "2028": 27.3,
+      "2029": 33.1,
+      "2030": 33.4
+     },
+     "steady_margin_pct": 26.2,
+     "steady_margin_pct_whole": 26.0,
+     "ebitda_b": {
+      "2028": 13.2,
+      "2030": 18.1
+     },
+     "value_per_share_k0": 540.0,
+     "growth_no_rent_pct": 5.1
+    }
+   }
+  }
  },
  "checks": [
   {
@@ -1537,6 +1800,29 @@
     0.05,
     0.08
    ]
+  },
+  {
+   "check": "backlog reading: the company's 2028 outlook implies a pass-through within 0.1 of the 2028 equipment share",
+   "ok": true,
+   "detail": [
+    0.521,
+    0.534
+   ]
+  },
+  {
+   "check": "backlog reading: k falls as X rises",
+   "ok": true,
+   "detail": [
+    1.265,
+    0.96,
+    0.816,
+    0.677
+   ]
+  },
+  {
+   "check": "backlog reading: X = 0 gives the company case",
+   "ok": true,
+   "detail": ""
   }
  ],
  "checks_failed": []
