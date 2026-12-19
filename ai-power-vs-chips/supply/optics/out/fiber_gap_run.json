@@ -1,0 +1,1543 @@
+{
+ "_about": "WP64 (2026-12-19): the US fiber ceiling of WP63 inside the gap model's own draws, in the 20 reconciliation worlds, with chips that wait carried into the next year; and named checks on fiber per GW. A check; not a cap in the gap model.",
+ "basis": {
+  "draws": 200000,
+  "fiber_seed": 20261219,
+  "gap_model": "model/gap_model_v4.py head (to the reconciliation grid); base asserted against model/results/gap_results_v4.json; all 100 stored cells (5 power x 4 chip paths x 5 years) asserted against recon/out/recon.json",
+  "reads": [
+   "supply/optics/inputs/fiber_inputs.json",
+   "supply/optics/out/optics_balance.json",
+   "chain/out/chain.json (step6_gw: the check against fiber_check)",
+   "supply/optics/out/fiber_check.json (check and the straight-line read)",
+   "recon/out/recon.json (cells and weights)",
+   "supply/money/out/money_ladder.json (base reconciled)",
+   "sites/out/site_detail.json (Fairwater Wisconsin)"
+  ],
+  "weights": {
+   "power": {
+    "sa_like": 0.05,
+    "ours": 0.35,
+    "gov_pace": 0.25,
+    "pace_25gw": 0.25,
+    "pace_17gw": 0.1
+   },
+   "chips": {
+    "low": 0.1,
+    "ours": 0.45,
+    "money_x1_3": 0.25,
+    "at_capacity": 0.2
+   }
+  },
+  "anchor_and_scale": "The 2026 anchor (US share of non-Chinese output) and TrendForce's scale are set per draw on our chip path and kept in every world.",
+  "placement": {
+   "own": "the shortfall falls on the year's own installs (WP63's reading)",
+   "queue": "the shortfall falls first on fiber bought ahead for next year's halls"
+  },
+  "carry": "chips that wait leave the year and join the next; the fiber they lack is owed next year; 2029 gets the 2028 chips that waited, with no fiber test"
+ },
+ "check_against_fiber_check": {
+  "bottom_up": {
+   "2027": {
+    "p_ceiling_below_chips_us": 0.273,
+    "us_gw_cut_mean": 0.74,
+    "us_gw_cut_p90": 3.04
+   },
+   "2028": {
+    "p_ceiling_below_chips_us": 0.12,
+    "us_gw_cut_mean": 0.51,
+    "us_gw_cut_p90": 0.96
+   }
+  },
+  "trendforce_intensity": {
+   "2027": {
+    "p_ceiling_below_chips_us": 0.951,
+    "us_gw_cut_mean": 5.64,
+    "us_gw_cut_p90": 9.55
+   },
+   "2028": {
+    "p_ceiling_below_chips_us": 0.539,
+    "us_gw_cut_mean": 2.51,
+    "us_gw_cut_p90": 7.68
+   }
+  }
+ },
+ "base_reconciled": {
+  "2026": 0.0634,
+  "2027": 0.4581,
+  "2028": 0.5688,
+  "2029": 0.5841,
+  "2030": 0.5503
+ },
+ "base_ours_ours": {
+  "2026": 0.056,
+  "2027": 0.712,
+  "2028": 0.924,
+  "2029": 0.9,
+  "2030": 0.832
+ },
+ "straight_line_read_2027_wp63": {
+  "bottom_up": 0.475,
+  "trendforce_intensity": 0.589
+ },
+ "cases": {
+  "bottom_up|own": {
+   "reconciled": {
+    "2026": 0.0634,
+    "2027": 0.5178,
+    "2028": 0.5947,
+    "2029": 0.5446,
+    "2030": 0.5503
+   },
+   "ours_ours": {
+    "2026": 0.056,
+    "2027": 0.746,
+    "2028": 0.927,
+    "2029": 0.869,
+    "2030": 0.832
+   },
+   "points_by_chip_path": {
+    "2027": {
+     "low": 0.15,
+     "ours": 1.58,
+     "money_x1_3": 2.09,
+     "at_capacity": 2.15
+    },
+    "2028": {
+     "low": 0.1,
+     "ours": 0.27,
+     "money_x1_3": 0.91,
+     "at_capacity": 1.3
+    }
+   },
+   "cells": {
+    "2026": {
+     "sa_like": {
+      "low": 0.584,
+      "ours": 0.584,
+      "money_x1_3": 0.584,
+      "at_capacity": 0.584
+     },
+     "ours": {
+      "low": 0.056,
+      "ours": 0.056,
+      "money_x1_3": 0.056,
+      "at_capacity": 0.056
+     },
+     "gov_pace": {
+      "low": 0.01,
+      "ours": 0.01,
+      "money_x1_3": 0.01,
+      "at_capacity": 0.01
+     },
+     "pace_25gw": {
+      "low": 0.039,
+      "ours": 0.039,
+      "money_x1_3": 0.039,
+      "at_capacity": 0.039
+     },
+     "pace_17gw": {
+      "low": 0.023,
+      "ours": 0.023,
+      "money_x1_3": 0.023,
+      "at_capacity": 0.023
+     }
+    },
+    "2027": {
+     "sa_like": {
+      "low": 1.0,
+      "ours": 1.0,
+      "money_x1_3": 1.0,
+      "at_capacity": 1.0
+     },
+     "ours": {
+      "low": 0.848,
+      "ours": 0.746,
+      "money_x1_3": 0.717,
+      "at_capacity": 0.726
+     },
+     "gov_pace": {
+      "low": 0.673,
+      "ours": 0.536,
+      "money_x1_3": 0.509,
+      "at_capacity": 0.523
+     },
+     "pace_25gw": {
+      "low": 0.401,
+      "ours": 0.27,
+      "money_x1_3": 0.261,
+      "at_capacity": 0.28
+     },
+     "pace_17gw": {
+      "low": 0.021,
+      "ours": 0.009,
+      "money_x1_3": 0.012,
+      "at_capacity": 0.017
+     }
+    },
+    "2028": {
+     "sa_like": {
+      "low": 1.0,
+      "ours": 1.0,
+      "money_x1_3": 1.0,
+      "at_capacity": 1.0
+     },
+     "ours": {
+      "low": 0.936,
+      "ours": 0.927,
+      "money_x1_3": 0.788,
+      "at_capacity": 0.736
+     },
+     "gov_pace": {
+      "low": 0.858,
+      "ours": 0.844,
+      "money_x1_3": 0.65,
+      "at_capacity": 0.593
+     },
+     "pace_25gw": {
+      "low": 0.34,
+      "ours": 0.318,
+      "money_x1_3": 0.129,
+      "at_capacity": 0.111
+     },
+     "pace_17gw": {
+      "low": 0.015,
+      "ours": 0.013,
+      "money_x1_3": 0.003,
+      "at_capacity": 0.003
+     }
+    },
+    "2029": {
+     "sa_like": {
+      "low": 0.999,
+      "ours": 0.998,
+      "money_x1_3": 0.987,
+      "at_capacity": 0.959
+     },
+     "ours": {
+      "low": 0.882,
+      "ours": 0.869,
+      "money_x1_3": 0.646,
+      "at_capacity": 0.538
+     },
+     "gov_pace": {
+      "low": 0.825,
+      "ours": 0.81,
+      "money_x1_3": 0.554,
+      "at_capacity": 0.452
+     },
+     "pace_25gw": {
+      "low": 0.381,
+      "ours": 0.364,
+      "money_x1_3": 0.125,
+      "at_capacity": 0.096
+     },
+     "pace_17gw": {
+      "low": 0.023,
+      "ours": 0.021,
+      "money_x1_3": 0.002,
+      "at_capacity": 0.001
+     }
+    },
+    "2030": {
+     "sa_like": {
+      "low": 0.998,
+      "ours": 0.998,
+      "money_x1_3": 0.992,
+      "at_capacity": 0.981
+     },
+     "ours": {
+      "low": 0.839,
+      "ours": 0.832,
+      "money_x1_3": 0.67,
+      "at_capacity": 0.596
+     },
+     "gov_pace": {
+      "low": 0.761,
+      "ours": 0.753,
+      "money_x1_3": 0.561,
+      "at_capacity": 0.489
+     },
+     "pace_25gw": {
+      "low": 0.404,
+      "ours": 0.392,
+      "money_x1_3": 0.193,
+      "at_capacity": 0.16
+     },
+     "pace_17gw": {
+      "low": 0.041,
+      "ours": 0.038,
+      "money_x1_3": 0.007,
+      "at_capacity": 0.006
+     }
+    }
+   },
+   "ours_world_fiber": {
+    "2027": {
+     "p_fiber_short": 0.271,
+     "us_gw_short_mean": 0.73,
+     "us_gw_wait_mean": 0.73,
+     "us_gw_wait_p90": 3.01,
+     "ceiling_us_gw": [
+      25.9,
+      31.9,
+      41.8
+     ]
+    },
+    "2028": {
+     "p_fiber_short": 0.155,
+     "us_gw_short_mean": 0.98,
+     "us_gw_wait_mean": 0.98,
+     "us_gw_wait_p90": 3.23,
+     "ceiling_us_gw": [
+      30.2,
+      41.1,
+      59.6
+     ]
+    }
+   },
+   "wait_mean_by_chip_path": {
+    "low": {
+     "2027": 0.33,
+     "2028": 0.74
+    },
+    "ours": {
+     "2027": 0.73,
+     "2028": 0.98
+    },
+    "money_x1_3": {
+     "2027": 1.76,
+     "2028": 3.09
+    },
+    "at_capacity": {
+     "2027": 2.3,
+     "2028": 4.75
+    }
+   },
+   "p_fiber_short_by_chip_path": {
+    "low": {
+     "2027": 0.155,
+     "2028": 0.129
+    },
+    "ours": {
+     "2027": 0.271,
+     "2028": 0.155
+    },
+    "money_x1_3": {
+     "2027": 0.478,
+     "2028": 0.358
+    },
+    "at_capacity": {
+     "2027": 0.535,
+     "2028": 0.442
+    }
+   },
+   "flips_ours_ours": {
+    "2027": {
+     "power_to_chips": 0.034,
+     "chips_to_power": 0.0
+    },
+    "2028": {
+     "power_to_chips": 0.01,
+     "chips_to_power": 0.006
+    },
+    "2029": {
+     "power_to_chips": 0.0,
+     "chips_to_power": 0.031
+    }
+   },
+   "energized_change_mean_gw_ours_ours": {
+    "2027": -0.33,
+    "2028": -0.4,
+    "2029": 0.74
+   },
+   "energized_end_2028_change_mean_gw_ours_ours": -0.74
+  },
+  "bottom_up|queue": {
+   "reconciled": {
+    "2026": 0.0634,
+    "2027": 0.4608,
+    "2028": 0.5794,
+    "2029": 0.5758,
+    "2030": 0.5503
+   },
+   "ours_ours": {
+    "2026": 0.056,
+    "2027": 0.714,
+    "2028": 0.926,
+    "2029": 0.895,
+    "2030": 0.832
+   },
+   "points_by_chip_path": {
+    "2027": {
+     "low": 0.01,
+     "ours": 0.1,
+     "money_x1_3": 0.08,
+     "at_capacity": 0.08
+    },
+    "2028": {
+     "low": 0.02,
+     "ours": 0.14,
+     "money_x1_3": 0.37,
+     "at_capacity": 0.53
+    }
+   },
+   "cells": {
+    "2026": {
+     "sa_like": {
+      "low": 0.584,
+      "ours": 0.584,
+      "money_x1_3": 0.584,
+      "at_capacity": 0.584
+     },
+     "ours": {
+      "low": 0.056,
+      "ours": 0.056,
+      "money_x1_3": 0.056,
+      "at_capacity": 0.056
+     },
+     "gov_pace": {
+      "low": 0.01,
+      "ours": 0.01,
+      "money_x1_3": 0.01,
+      "at_capacity": 0.01
+     },
+     "pace_25gw": {
+      "low": 0.039,
+      "ours": 0.039,
+      "money_x1_3": 0.039,
+      "at_capacity": 0.039
+     },
+     "pace_17gw": {
+      "low": 0.023,
+      "ours": 0.023,
+      "money_x1_3": 0.023,
+      "at_capacity": 0.023
+     }
+    },
+    "2027": {
+     "sa_like": {
+      "low": 1.0,
+      "ours": 1.0,
+      "money_x1_3": 0.999,
+      "at_capacity": 0.999
+     },
+     "ours": {
+      "low": 0.837,
+      "ours": 0.714,
+      "money_x1_3": 0.634,
+      "at_capacity": 0.62
+     },
+     "gov_pace": {
+      "low": 0.655,
+      "ours": 0.492,
+      "money_x1_3": 0.403,
+      "at_capacity": 0.388
+     },
+     "pace_25gw": {
+      "low": 0.379,
+      "ours": 0.229,
+      "money_x1_3": 0.165,
+      "at_capacity": 0.156
+     },
+     "pace_17gw": {
+      "low": 0.017,
+      "ours": 0.005,
+      "money_x1_3": 0.003,
+      "at_capacity": 0.002
+     }
+    },
+    "2028": {
+     "sa_like": {
+      "low": 1.0,
+      "ours": 1.0,
+      "money_x1_3": 1.0,
+      "at_capacity": 1.0
+     },
+     "ours": {
+      "low": 0.931,
+      "ours": 0.926,
+      "money_x1_3": 0.768,
+      "at_capacity": 0.69
+     },
+     "gov_pace": {
+      "low": 0.849,
+      "ours": 0.841,
+      "money_x1_3": 0.622,
+      "at_capacity": 0.538
+     },
+     "pace_25gw": {
+      "low": 0.324,
+      "ours": 0.311,
+      "money_x1_3": 0.1,
+      "at_capacity": 0.076
+     },
+     "pace_17gw": {
+      "low": 0.013,
+      "ours": 0.012,
+      "money_x1_3": 0.001,
+      "at_capacity": 0.001
+     }
+    },
+    "2029": {
+     "sa_like": {
+      "low": 1.0,
+      "ours": 1.0,
+      "money_x1_3": 0.998,
+      "at_capacity": 0.989
+     },
+     "ours": {
+      "low": 0.903,
+      "ours": 0.895,
+      "money_x1_3": 0.719,
+      "at_capacity": 0.62
+     },
+     "gov_pace": {
+      "low": 0.846,
+      "ours": 0.836,
+      "money_x1_3": 0.62,
+      "at_capacity": 0.521
+     },
+     "pace_25gw": {
+      "low": 0.389,
+      "ours": 0.374,
+      "money_x1_3": 0.138,
+      "at_capacity": 0.107
+     },
+     "pace_17gw": {
+      "low": 0.023,
+      "ours": 0.021,
+      "money_x1_3": 0.002,
+      "at_capacity": 0.002
+     }
+    },
+    "2030": {
+     "sa_like": {
+      "low": 0.998,
+      "ours": 0.998,
+      "money_x1_3": 0.992,
+      "at_capacity": 0.981
+     },
+     "ours": {
+      "low": 0.839,
+      "ours": 0.832,
+      "money_x1_3": 0.67,
+      "at_capacity": 0.596
+     },
+     "gov_pace": {
+      "low": 0.761,
+      "ours": 0.753,
+      "money_x1_3": 0.561,
+      "at_capacity": 0.489
+     },
+     "pace_25gw": {
+      "low": 0.404,
+      "ours": 0.392,
+      "money_x1_3": 0.193,
+      "at_capacity": 0.16
+     },
+     "pace_17gw": {
+      "low": 0.041,
+      "ours": 0.038,
+      "money_x1_3": 0.007,
+      "at_capacity": 0.006
+     }
+    }
+   },
+   "ours_world_fiber": {
+    "2027": {
+     "p_fiber_short": 0.271,
+     "us_gw_short_mean": 0.73,
+     "us_gw_wait_mean": 0.04,
+     "us_gw_wait_p90": 0.0,
+     "ceiling_us_gw": [
+      25.9,
+      31.9,
+      41.8
+     ]
+    },
+    "2028": {
+     "p_fiber_short": 0.155,
+     "us_gw_short_mean": 0.98,
+     "us_gw_wait_mean": 0.16,
+     "us_gw_wait_p90": 0.0,
+     "ceiling_us_gw": [
+      30.2,
+      41.1,
+      59.6
+     ]
+    }
+   },
+   "wait_mean_by_chip_path": {
+    "low": {
+     "2027": 0.01,
+     "2028": 0.1
+    },
+    "ours": {
+     "2027": 0.04,
+     "2028": 0.16
+    },
+    "money_x1_3": {
+     "2027": 0.08,
+     "2028": 0.62
+    },
+    "at_capacity": {
+     "2027": 0.09,
+     "2028": 1.09
+    }
+   },
+   "p_fiber_short_by_chip_path": {
+    "low": {
+     "2027": 0.155,
+     "2028": 0.129
+    },
+    "ours": {
+     "2027": 0.271,
+     "2028": 0.155
+    },
+    "money_x1_3": {
+     "2027": 0.478,
+     "2028": 0.358
+    },
+    "at_capacity": {
+     "2027": 0.535,
+     "2028": 0.442
+    }
+   },
+   "flips_ours_ours": {
+    "2027": {
+     "power_to_chips": 0.002,
+     "chips_to_power": 0.0
+    },
+    "2028": {
+     "power_to_chips": 0.003,
+     "chips_to_power": 0.0
+    },
+    "2029": {
+     "power_to_chips": 0.0,
+     "chips_to_power": 0.005
+    }
+   },
+   "energized_change_mean_gw_ours_ours": {
+    "2027": -0.02,
+    "2028": -0.09,
+    "2029": 0.11
+   },
+   "energized_end_2028_change_mean_gw_ours_ours": -0.11
+  },
+  "trendforce_intensity|own": {
+   "reconciled": {
+    "2026": 0.0634,
+    "2027": 0.7673,
+    "2028": 0.6735,
+    "2029": 0.3742,
+    "2030": 0.5503
+   },
+   "ours_ours": {
+    "2026": 0.056,
+    "2027": 0.921,
+    "2028": 0.938,
+    "2029": 0.697,
+    "2030": 0.832
+   },
+   "points_by_chip_path": {
+    "2027": {
+     "low": 1.69,
+     "ours": 11.66,
+     "money_x1_3": 9.42,
+     "at_capacity": 8.15
+    },
+    "2028": {
+     "low": 0.35,
+     "ours": 1.24,
+     "money_x1_3": 4.23,
+     "at_capacity": 4.64
+    }
+   },
+   "cells": {
+    "2026": {
+     "sa_like": {
+      "low": 0.584,
+      "ours": 0.584,
+      "money_x1_3": 0.584,
+      "at_capacity": 0.584
+     },
+     "ours": {
+      "low": 0.056,
+      "ours": 0.056,
+      "money_x1_3": 0.056,
+      "at_capacity": 0.056
+     },
+     "gov_pace": {
+      "low": 0.01,
+      "ours": 0.01,
+      "money_x1_3": 0.01,
+      "at_capacity": 0.01
+     },
+     "pace_25gw": {
+      "low": 0.039,
+      "ours": 0.039,
+      "money_x1_3": 0.039,
+      "at_capacity": 0.039
+     },
+     "pace_17gw": {
+      "low": 0.023,
+      "ours": 0.023,
+      "money_x1_3": 0.023,
+      "at_capacity": 0.023
+     }
+    },
+    "2027": {
+     "sa_like": {
+      "low": 1.0,
+      "ours": 1.0,
+      "money_x1_3": 1.0,
+      "at_capacity": 1.0
+     },
+     "ours": {
+      "low": 0.943,
+      "ours": 0.921,
+      "money_x1_3": 0.946,
+      "at_capacity": 0.954
+     },
+     "gov_pace": {
+      "low": 0.848,
+      "ours": 0.809,
+      "money_x1_3": 0.861,
+      "at_capacity": 0.879
+     },
+     "pace_25gw": {
+      "low": 0.666,
+      "ours": 0.611,
+      "money_x1_3": 0.699,
+      "at_capacity": 0.732
+     },
+     "pace_17gw": {
+      "low": 0.13,
+      "ours": 0.102,
+      "money_x1_3": 0.164,
+      "at_capacity": 0.201
+     }
+    },
+    "2028": {
+     "sa_like": {
+      "low": 1.0,
+      "ours": 1.0,
+      "money_x1_3": 1.0,
+      "at_capacity": 1.0
+     },
+     "ours": {
+      "low": 0.949,
+      "ours": 0.938,
+      "money_x1_3": 0.907,
+      "at_capacity": 0.903
+     },
+     "gov_pace": {
+      "low": 0.881,
+      "ours": 0.864,
+      "money_x1_3": 0.819,
+      "at_capacity": 0.814
+     },
+     "pace_25gw": {
+      "low": 0.395,
+      "ours": 0.366,
+      "money_x1_3": 0.319,
+      "at_capacity": 0.318
+     },
+     "pace_17gw": {
+      "low": 0.023,
+      "ours": 0.02,
+      "money_x1_3": 0.018,
+      "at_capacity": 0.018
+     }
+    },
+    "2029": {
+     "sa_like": {
+      "low": 0.994,
+      "ours": 0.992,
+      "money_x1_3": 0.941,
+      "at_capacity": 0.866
+     },
+     "ours": {
+      "low": 0.745,
+      "ours": 0.697,
+      "money_x1_3": 0.315,
+      "at_capacity": 0.227
+     },
+     "gov_pace": {
+      "low": 0.673,
+      "ours": 0.62,
+      "money_x1_3": 0.243,
+      "at_capacity": 0.171
+     },
+     "pace_25gw": {
+      "low": 0.271,
+      "ours": 0.231,
+      "money_x1_3": 0.035,
+      "at_capacity": 0.023
+     },
+     "pace_17gw": {
+      "low": 0.017,
+      "ours": 0.014,
+      "money_x1_3": 0.0,
+      "at_capacity": 0.0
+     }
+    },
+    "2030": {
+     "sa_like": {
+      "low": 0.998,
+      "ours": 0.998,
+      "money_x1_3": 0.992,
+      "at_capacity": 0.981
+     },
+     "ours": {
+      "low": 0.839,
+      "ours": 0.832,
+      "money_x1_3": 0.67,
+      "at_capacity": 0.596
+     },
+     "gov_pace": {
+      "low": 0.761,
+      "ours": 0.753,
+      "money_x1_3": 0.561,
+      "at_capacity": 0.489
+     },
+     "pace_25gw": {
+      "low": 0.404,
+      "ours": 0.392,
+      "money_x1_3": 0.193,
+      "at_capacity": 0.16
+     },
+     "pace_17gw": {
+      "low": 0.041,
+      "ours": 0.038,
+      "money_x1_3": 0.007,
+      "at_capacity": 0.006
+     }
+    }
+   },
+   "ours_world_fiber": {
+    "2027": {
+     "p_fiber_short": 0.945,
+     "us_gw_short_mean": 5.63,
+     "us_gw_wait_mean": 5.63,
+     "us_gw_wait_p90": 9.67,
+     "ceiling_us_gw": [
+      18.6,
+      23.0,
+      28.5
+     ]
+    },
+    "2028": {
+     "p_fiber_short": 0.753,
+     "us_gw_short_mean": 6.82,
+     "us_gw_wait_mean": 6.82,
+     "us_gw_wait_p90": 16.03,
+     "ceiling_us_gw": [
+      22.8,
+      29.0,
+      36.8
+     ]
+    }
+   },
+   "wait_mean_by_chip_path": {
+    "low": {
+     "2027": 3.98,
+     "2028": 5.41
+    },
+    "ours": {
+     "2027": 5.63,
+     "2028": 6.82
+    },
+    "money_x1_3": {
+     "2027": 8.37,
+     "2028": 14.49
+    },
+    "at_capacity": {
+     "2027": 9.28,
+     "2028": 17.76
+    }
+   },
+   "p_fiber_short_by_chip_path": {
+    "low": {
+     "2027": 0.869,
+     "2028": 0.677
+    },
+    "ours": {
+     "2027": 0.945,
+     "2028": 0.753
+    },
+    "money_x1_3": {
+     "2027": 0.988,
+     "2028": 0.951
+    },
+    "at_capacity": {
+     "2027": 0.992,
+     "2028": 0.972
+    }
+   },
+   "flips_ours_ours": {
+    "2027": {
+     "power_to_chips": 0.208,
+     "chips_to_power": 0.0
+    },
+    "2028": {
+     "power_to_chips": 0.035,
+     "chips_to_power": 0.021
+    },
+    "2029": {
+     "power_to_chips": 0.0,
+     "chips_to_power": 0.203
+    }
+   },
+   "energized_change_mean_gw_ours_ours": {
+    "2027": -3.03,
+    "2028": -2.48,
+    "2029": 5.51
+   },
+   "energized_end_2028_change_mean_gw_ours_ours": -5.51
+  },
+  "trendforce_intensity|queue": {
+   "reconciled": {
+    "2026": 0.0634,
+    "2027": 0.4963,
+    "2028": 0.6455,
+    "2029": 0.5077,
+    "2030": 0.5503
+   },
+   "ours_ours": {
+    "2026": 0.056,
+    "2027": 0.743,
+    "2028": 0.941,
+    "2029": 0.849,
+    "2030": 0.832
+   },
+   "points_by_chip_path": {
+    "2027": {
+     "low": 0.13,
+     "ours": 1.47,
+     "money_x1_3": 1.2,
+     "at_capacity": 1.02
+    },
+    "2028": {
+     "low": 0.23,
+     "ours": 1.23,
+     "money_x1_3": 2.93,
+     "at_capacity": 3.28
+    }
+   },
+   "cells": {
+    "2026": {
+     "sa_like": {
+      "low": 0.584,
+      "ours": 0.584,
+      "money_x1_3": 0.584,
+      "at_capacity": 0.584
+     },
+     "ours": {
+      "low": 0.056,
+      "ours": 0.056,
+      "money_x1_3": 0.056,
+      "at_capacity": 0.056
+     },
+     "gov_pace": {
+      "low": 0.01,
+      "ours": 0.01,
+      "money_x1_3": 0.01,
+      "at_capacity": 0.01
+     },
+     "pace_25gw": {
+      "low": 0.039,
+      "ours": 0.039,
+      "money_x1_3": 0.039,
+      "at_capacity": 0.039
+     },
+     "pace_17gw": {
+      "low": 0.023,
+      "ours": 0.023,
+      "money_x1_3": 0.023,
+      "at_capacity": 0.023
+     }
+    },
+    "2027": {
+     "sa_like": {
+      "low": 1.0,
+      "ours": 1.0,
+      "money_x1_3": 1.0,
+      "at_capacity": 0.999
+     },
+     "ours": {
+      "low": 0.847,
+      "ours": 0.743,
+      "money_x1_3": 0.681,
+      "at_capacity": 0.671
+     },
+     "gov_pace": {
+      "low": 0.67,
+      "ours": 0.532,
+      "money_x1_3": 0.462,
+      "at_capacity": 0.45
+     },
+     "pace_25gw": {
+      "low": 0.399,
+      "ours": 0.268,
+      "money_x1_3": 0.217,
+      "at_capacity": 0.209
+     },
+     "pace_17gw": {
+      "low": 0.021,
+      "ours": 0.01,
+      "money_x1_3": 0.008,
+      "at_capacity": 0.007
+     }
+    },
+    "2028": {
+     "sa_like": {
+      "low": 1.0,
+      "ours": 1.0,
+      "money_x1_3": 1.0,
+      "at_capacity": 1.0
+     },
+     "ours": {
+      "low": 0.943,
+      "ours": 0.941,
+      "money_x1_3": 0.866,
+      "at_capacity": 0.84
+     },
+     "gov_pace": {
+      "low": 0.871,
+      "ours": 0.867,
+      "money_x1_3": 0.757,
+      "at_capacity": 0.729
+     },
+     "pace_25gw": {
+      "low": 0.365,
+      "ours": 0.359,
+      "money_x1_3": 0.234,
+      "at_capacity": 0.223
+     },
+     "pace_17gw": {
+      "low": 0.017,
+      "ours": 0.017,
+      "money_x1_3": 0.009,
+      "at_capacity": 0.009
+     }
+    },
+    "2029": {
+     "sa_like": {
+      "low": 0.999,
+      "ours": 0.999,
+      "money_x1_3": 0.989,
+      "at_capacity": 0.964
+     },
+     "ours": {
+      "low": 0.872,
+      "ours": 0.849,
+      "money_x1_3": 0.568,
+      "at_capacity": 0.45
+     },
+     "gov_pace": {
+      "low": 0.811,
+      "ours": 0.784,
+      "money_x1_3": 0.471,
+      "at_capacity": 0.364
+     },
+     "pace_25gw": {
+      "low": 0.363,
+      "ours": 0.335,
+      "money_x1_3": 0.089,
+      "at_capacity": 0.064
+     },
+     "pace_17gw": {
+      "low": 0.021,
+      "ours": 0.019,
+      "money_x1_3": 0.001,
+      "at_capacity": 0.001
+     }
+    },
+    "2030": {
+     "sa_like": {
+      "low": 0.998,
+      "ours": 0.998,
+      "money_x1_3": 0.992,
+      "at_capacity": 0.981
+     },
+     "ours": {
+      "low": 0.839,
+      "ours": 0.832,
+      "money_x1_3": 0.67,
+      "at_capacity": 0.596
+     },
+     "gov_pace": {
+      "low": 0.761,
+      "ours": 0.753,
+      "money_x1_3": 0.561,
+      "at_capacity": 0.489
+     },
+     "pace_25gw": {
+      "low": 0.404,
+      "ours": 0.392,
+      "money_x1_3": 0.193,
+      "at_capacity": 0.16
+     },
+     "pace_17gw": {
+      "low": 0.041,
+      "ours": 0.038,
+      "money_x1_3": 0.007,
+      "at_capacity": 0.006
+     }
+    }
+   },
+   "ours_world_fiber": {
+    "2027": {
+     "p_fiber_short": 0.945,
+     "us_gw_short_mean": 5.63,
+     "us_gw_wait_mean": 0.66,
+     "us_gw_wait_p90": 2.73,
+     "ceiling_us_gw": [
+      18.6,
+      23.0,
+      28.5
+     ]
+    },
+    "2028": {
+     "p_fiber_short": 0.753,
+     "us_gw_short_mean": 6.82,
+     "us_gw_wait_mean": 1.72,
+     "us_gw_wait_p90": 6.65,
+     "ceiling_us_gw": [
+      22.8,
+      29.0,
+      36.8
+     ]
+    }
+   },
+   "wait_mean_by_chip_path": {
+    "low": {
+     "2027": 0.28,
+     "2028": 1.14
+    },
+    "ours": {
+     "2027": 0.66,
+     "2028": 1.72
+    },
+    "money_x1_3": {
+     "2027": 0.99,
+     "2028": 5.14
+    },
+    "at_capacity": {
+     "2027": 1.06,
+     "2028": 6.99
+    }
+   },
+   "p_fiber_short_by_chip_path": {
+    "low": {
+     "2027": 0.869,
+     "2028": 0.677
+    },
+    "ours": {
+     "2027": 0.945,
+     "2028": 0.753
+    },
+    "money_x1_3": {
+     "2027": 0.988,
+     "2028": 0.951
+    },
+    "at_capacity": {
+     "2027": 0.992,
+     "2028": 0.972
+    }
+   },
+   "flips_ours_ours": {
+    "2027": {
+     "power_to_chips": 0.031,
+     "chips_to_power": 0.0
+    },
+    "2028": {
+     "power_to_chips": 0.02,
+     "chips_to_power": 0.002
+    },
+    "2029": {
+     "power_to_chips": 0.0,
+     "chips_to_power": 0.051
+    }
+   },
+   "energized_change_mean_gw_ours_ours": {
+    "2027": -0.31,
+    "2028": -0.99,
+    "2029": 1.3
+   },
+   "energized_end_2028_change_mean_gw_ours_ours": -1.3
+  }
+ },
+ "no_carry": {
+  "bottom_up": {
+   "reconciled": {
+    "2026": 0.0634,
+    "2027": 0.5178,
+    "2028": 0.6051,
+    "2029": 0.5841,
+    "2030": 0.5503
+   },
+   "ours_ours": {
+    "2026": 0.056,
+    "2027": 0.746,
+    "2028": 0.934,
+    "2029": 0.9,
+    "2030": 0.832
+   },
+   "points_by_chip_path": {
+    "2027": {
+     "low": 0.15,
+     "ours": 1.58,
+     "money_x1_3": 2.09,
+     "at_capacity": 2.15
+    },
+    "2028": {
+     "low": 0.13,
+     "ours": 0.65,
+     "money_x1_3": 1.26,
+     "at_capacity": 1.58
+    }
+   }
+  },
+  "trendforce_intensity": {
+   "reconciled": {
+    "2026": 0.0634,
+    "2027": 0.7673,
+    "2028": 0.7051,
+    "2029": 0.5841,
+    "2030": 0.5503
+   },
+   "ours_ours": {
+    "2026": 0.056,
+    "2027": 0.921,
+    "2028": 0.962,
+    "2029": 0.9,
+    "2030": 0.832
+   },
+   "points_by_chip_path": {
+    "2027": {
+     "low": 1.69,
+     "ours": 11.66,
+     "money_x1_3": 9.42,
+     "at_capacity": 8.15
+    },
+    "2028": {
+     "low": 0.63,
+     "ours": 3.01,
+     "money_x1_3": 4.87,
+     "at_capacity": 5.13
+    }
+   }
+  }
+ },
+ "anchor_per_world": {
+  "bottom_up": {
+   "reconciled": {
+    "2026": 0.0634,
+    "2027": 0.5137,
+    "2028": 0.5938,
+    "2029": 0.5465,
+    "2030": 0.5503
+   },
+   "ours_ours": {
+    "2026": 0.056,
+    "2027": 0.746,
+    "2028": 0.927,
+    "2029": 0.869,
+    "2030": 0.832
+   },
+   "points_by_chip_path": {
+    "2027": {
+     "low": 0.2,
+     "ours": 1.58,
+     "money_x1_3": 1.87,
+     "at_capacity": 1.91
+    },
+    "2028": {
+     "low": 0.11,
+     "ours": 0.27,
+     "money_x1_3": 0.88,
+     "at_capacity": 1.25
+    }
+   }
+  },
+  "trendforce_intensity": {
+   "reconciled": {
+    "2026": 0.0634,
+    "2027": 0.7636,
+    "2028": 0.6703,
+    "2029": 0.3763,
+    "2030": 0.5503
+   },
+   "ours_ours": {
+    "2026": 0.056,
+    "2027": 0.921,
+    "2028": 0.938,
+    "2029": 0.697,
+    "2030": 0.832
+   },
+   "points_by_chip_path": {
+    "2027": {
+     "low": 1.86,
+     "ours": 11.66,
+     "money_x1_3": 9.13,
+     "at_capacity": 7.9
+    },
+    "2028": {
+     "low": 0.41,
+     "ours": 1.24,
+     "money_x1_3": 4.04,
+     "at_capacity": 4.46
+    }
+   }
+  }
+ },
+ "weighted": {
+  "weights": {
+   "intensity": {
+    "bottom_up": 0.75,
+    "trendforce_intensity": 0.25
+   },
+   "placement": {
+    "own": 0.5,
+    "queue": 0.5
+   },
+   "_basis": "[E] For one fiber-adjusted reading. TrendForce's data-center shares imply fiber per accelerator rising much faster than Corning's 1.3-1.5x for optical content per GPU by 2028 (fiber_gap_run.json gives the ratios); the shares likely hold fiber bought ahead and other data-center building, so TrendForce's case gets a quarter. Who waits in a shortage turns on contracts: buyers with multi-year deals get this year's and next year's fiber, and buyers without them wait for this year's halls, so the two placements get half each."
+  },
+  "reconciled": {
+   "2026": 0.0634,
+   "2027": 0.5249,
+   "2028": 0.6051,
+   "2029": 0.5304,
+   "2030": 0.5503
+  },
+  "ours_ours": {
+   "2026": 0.056,
+   "2027": 0.756,
+   "2028": 0.93,
+   "2029": 0.855,
+   "2030": 0.832
+  },
+  "energized_end_2028_change_mean_gw_ours_ours": -1.17
+ },
+ "sweep": {
+  "basis": "[E] Fiber per GW in 2027 and 2028 times g, with 2026 unchanged: the 2026 anchor fixes the level, so what moves the test is how fast fiber per GW grows after 2026 against output and the share other users give up.",
+  "own": {
+   "0.8": {
+    "2027": 0.462,
+    "2028": 0.5768,
+    "world_dc_fiber_growth_2027_p50": 1.09
+   },
+   "0.9": {
+    "2027": 0.4792,
+    "2028": 0.5845,
+    "world_dc_fiber_growth_2027_p50": 1.22
+   },
+   "1.0": {
+    "2027": 0.5178,
+    "2028": 0.5947,
+    "world_dc_fiber_growth_2027_p50": 1.36
+   },
+   "1.1": {
+    "2027": 0.5746,
+    "2028": 0.6081,
+    "world_dc_fiber_growth_2027_p50": 1.5
+   },
+   "1.2": {
+    "2027": 0.6393,
+    "2028": 0.6264,
+    "world_dc_fiber_growth_2027_p50": 1.63
+   },
+   "1.3": {
+    "2027": 0.7026,
+    "2028": 0.6494,
+    "world_dc_fiber_growth_2027_p50": 1.77
+   },
+   "1.4": {
+    "2027": 0.759,
+    "2028": 0.6765,
+    "world_dc_fiber_growth_2027_p50": 1.9
+   },
+   "1.5": {
+    "2027": 0.8066,
+    "2028": 0.7043,
+    "world_dc_fiber_growth_2027_p50": 2.04
+   }
+  },
+  "queue": {
+   "0.8": {
+    "2027": 0.4581,
+    "2028": 0.5699,
+    "world_dc_fiber_growth_2027_p50": 1.09
+   },
+   "0.9": {
+    "2027": 0.459,
+    "2028": 0.5727,
+    "world_dc_fiber_growth_2027_p50": 1.22
+   },
+   "1.0": {
+    "2027": 0.4608,
+    "2028": 0.5794,
+    "world_dc_fiber_growth_2027_p50": 1.36
+   },
+   "1.1": {
+    "2027": 0.4655,
+    "2028": 0.5916,
+    "world_dc_fiber_growth_2027_p50": 1.5
+   },
+   "1.2": {
+    "2027": 0.4746,
+    "2028": 0.6097,
+    "world_dc_fiber_growth_2027_p50": 1.63
+   },
+   "1.3": {
+    "2027": 0.4883,
+    "2028": 0.6328,
+    "world_dc_fiber_growth_2027_p50": 1.77
+   },
+   "1.4": {
+    "2027": 0.5067,
+    "2028": 0.6599,
+    "world_dc_fiber_growth_2027_p50": 1.9
+   },
+   "1.5": {
+    "2027": 0.5291,
+    "2028": 0.6882,
+    "world_dc_fiber_growth_2027_p50": 2.04
+   }
+  },
+  "turns_2027_to_chips": {
+   "own": {
+    "g": 0.95,
+    "world_dc_fiber_growth_2027_p50": 1.3
+   },
+   "queue": {
+    "g": 1.36,
+    "world_dc_fiber_growth_2027_p50": 1.85
+   }
+  },
+  "turns_2028_to_chips": {
+   "own": {
+    "g": null,
+    "note": "above one half at the lowest g (0.8)"
+   },
+   "queue": {
+    "g": null,
+    "note": "above one half at the lowest g (0.8)"
+   }
+  },
+  "world_dc_fiber_growth_2027_p50": {
+   "ours": 1.36,
+   "trendforce": 1.83
+  }
+ },
+ "named_checks": {
+  "fairwater_wisconsin": {
+   "fiber_km_stated": 180338.0,
+   "if_strand_km": {
+    "fkm_per_accelerator": 1.02,
+    "m_fkm_per_gw": 0.41
+   },
+   "if_cable_km_8_fibers": {
+    "fkm_per_accelerator": 8.2,
+    "m_fkm_per_gw": 3.26
+   },
+   "if_cable_km_16_fibers": {
+    "fkm_per_accelerator": 16.4,
+    "m_fkm_per_gw": 6.53
+   },
+   "ours_2026_fkm_per_accelerator": [
+    1.6,
+    3.7,
+    7.4
+   ],
+   "ours_2026_m_fkm_per_gw_inside_halls": [
+    0.74,
+    1.66,
+    3.31
+   ],
+   "read": "Read as strand-km, Fairwater has about 1.02 fkm per accelerator (0.41M fkm per GW), below our P10 (1.6); read as cable-km of 8-16 fibers a cable, it has 8.2-16.4, at or above our P90 (7.4). The statement brackets our range on both sides and does not narrow it [I]."
+  },
+  "corning": {
+   "corning_scale_out_fibers_per_gpu": 16,
+   "corning_all_optical_fibers_per_gpu": 160,
+   "corning_content_growth_by_2028": [
+    1.3,
+    1.5
+   ],
+   "ours_fibers_per_accelerator_without_spares": {
+    "2026": [
+     16,
+     25,
+     34
+    ],
+    "2027": [
+     20,
+     30,
+     42
+    ],
+    "2028": [
+     22,
+     35,
+     51
+    ]
+   },
+   "ours_fibers_per_accelerator_with_spares": {
+    "2026": [
+     21,
+     33,
+     48
+    ],
+    "2027": [
+     26,
+     40,
+     58
+    ],
+    "2028": [
+     28,
+     45,
+     67
+    ]
+   },
+   "ours_fkm_per_accelerator_inside_halls": {
+    "2026": [
+     1.6,
+     3.7,
+     7.4
+    ],
+    "2027": [
+     2.3,
+     5.1,
+     10.3
+    ],
+    "2028": [
+     2.7,
+     6.1,
+     12.6
+    ]
+   },
+   "growth_fkm_per_accelerator_p50": {
+    "ours_2026_2027": 1.38,
+    "ours_2026_2028": 1.64,
+    "trendforce_case_2026_2027": 1.86,
+    "trendforce_case_2026_2028": 2.23
+   },
+   "ours_growth_2026_2028_fibers_per_accelerator_p50": 1.31,
+   "read": "Our links give about 25 fibers per accelerator in 2026 before spare fibers (33 with spares), for scale-out, front-end and storage together; Corning's 16 per GPU is scale-out alone, so the two agree [I]. Our fiber-km per accelerator rises 1.64x from 2026 to 2028 (fibers 1.31x; the rest is longer links and optical scale-up), a little above Corning's 1.3-1.5x for optical content per GPU. TrendForce's shares imply 1.86x by 2027 and 2.23x by 2028, well above both: we read them as holding fiber bought ahead and other data-center building, and weight that case at 25% [I]."
+  }
+ },
+ "verdict": "Counting fiber moves 2027 toward chips more than WP63's straight line said, and moves 2028 toward chips in every case [E]. Inside the gap model's own draws, on our bottom-up fiber per GW, the 2027 reconciled chance that chips bind goes from 46% to 52% when the shortfall falls on the year's own installs (the line said 48%), and to 46% when buyers put this year's halls first and the shortfall falls on fiber bought ahead for 2028. At TrendForce's data-center shares it goes to 77% and 50% (the line said 59%). The line read only our chip path, and there it was about right (1.6 points against 1.7). But fiber caps every chip path, and caps hardest the paths with the most chips: on the money x1.3 and at-capacity paths 1.8 and 2.3 GW of US chips wait on average in 2027 (0.7 GW on ours), and those two paths add 4.2 points. In 2028 the chance goes to 58%-67% (from 57%): the chips that wait arrive, but 2028 owes the fiber they lack and has its own shortfall. Weighted (bottom-up 75%, TrendForce 25%; each placement half), fiber puts 2027 at 52% and 2028 at 61%, against 46% and 57% without fiber: about a coin toss in 2027 instead of a lean to power. The chips that wait cost about 1.2 GW of energized US AI load by the end of 2028 on our path (mean, weighted); they arrive in 2029, which has no fiber test here.",
+ "reading_rule": "The 2026 anchor fixes the level of fiber per GW, so the test turns on how fast fiber per GW and the data-center build grow after 2026 against fiber output. Watch the growth of data-center fiber demand in 2027 (TrendForce, CRU) and preform and draw starts. When the shortfall falls on the year's own installs, 2027 is past one half already on our path (52%). When buyers put this year's halls first, 2027 turns to chips if fiber per GW in 2027 runs about 36% above our path, that is if world data-center fiber demand grows about 1.85x in 2027 (our path 1.36x; TrendForce's shares 1.83x). New preform lines that lift 2027-2028 output more than about 15% a year, or a data-center share at or under our path, keep fiber a price story.",
+ "caveats": [
+  "Fiber per GW is known within about 2x either way; the named checks (Fairwater, Corning) bracket it and do not narrow it. The level matters less than its growth after 2026, because the 2026 anchor fixes the level.",
+  "Where the shortfall falls drives the 2027 answer: on the year's own installs it moves 2027 by 6.0 points (bottom-up) and 30.9 (TrendForce); on fiber bought ahead first, by 0.3 and 3.8.",
+  "Not counted as valves: fewer spare fibers, more copper and higher lane rates, Chinese makers' plants outside China, and US cable makers buying bare fiber abroad. Each makes a cap less likely than shown.",
+  "The 2026 anchor is set on our chip path and kept in every world. If each chip path keeps its own (its 2027 halls' fiber bought ahead in 2026 counts as served), 2027 is 51% (bottom-up) and 76% (TrendForce): the answer does not turn on this choice.",
+  "Power does not depend on chips in the gap model, so chips that wait for fiber do not free power for other users; idle power waits for them.",
+  "Chips that wait join the next year's installs (with the fiber they lack). If instead each year is tested on its own (WP63's reading), 2028 is 61% (bottom-up) and 71% (TrendForce); 2027 is the same.",
+  "2029 gets the 2028 chips that waited, with no fiber test: if fiber is still short in 2029, 2029 leans less to power than shown.",
+  "A check only: fiber is not a cap in the gap model, and the call's numbers do not include it. This run replaces WP63's straight-line read."
+ ],
+ "conviction": "Medium that counting fiber leans 2027 and 2028 toward chips on the reconciled view (all four cases move both years that way). Low on the size: 2027 runs from 46% to 77% across the four cases, and where the shortfall falls matters as much as fiber per GW."
+}

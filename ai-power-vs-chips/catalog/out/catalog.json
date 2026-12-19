@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 46,
- "n_files": 278,
+ "n_files": 281,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1060,20 +1060,20 @@
    "title": "Optics and lasers by product",
    "side": "chips",
    "link": "optics",
-   "record": "accelerator product (ports per unit, transceiver mix) and laser type; from WP63, fiber per GW inside halls and between sites (2026-2028; 200,000 draws) against world and non-Chinese fiber output",
+   "record": "accelerator product (ports per unit, transceiver mix) and laser type; from WP63, fiber per GW inside halls and between sites (2026-2028; 200,000 draws) against world and non-Chinese fiber output; from WP64, the US fiber test on the gap model's draws in the 20 reconciliation worlds (2027-2029) and named checks on fiber per GW",
    "count": [
     "supply/optics/inputs/optics_inputs.json::products"
    ],
    "paths": [
     "supply/optics/"
    ],
-   "source": "Innolight, Eoptolink, Coherent, Lumentum statements; LightCounting and TrendForce extracts; TrendForce's laser release of 16 December 2026 (WP41); for the fiber check (WP63), TrendForce's fiber release of 19 October 2026, Tom's Hardware (16 May 2026), Huatai through SCMP, Lumen, and Corning, Fujikura and Prysmian results",
+   "source": "Innolight, Eoptolink, Coherent, Lumentum statements; LightCounting and TrendForce extracts; TrendForce's laser release of 16 December 2026 (WP41); for the fiber check (WP63), TrendForce's fiber release of 19 October 2026, Tom's Hardware (16 May 2026), Huatai through SCMP, Lumen, and Corning, Fujikura and Prysmian results; for WP64, Microsoft's Fairwater Wisconsin statement (Tom's Hardware) and Corning's fiber-per-GPU model (Converge Digest)",
    "source_type": "press and research extracts",
    "host": "search snippets; www.trendforce.com, www.tomshardware.com",
    "access": "snippet",
    "as_of": "2026-12-19",
    "label": "F2 / E / I",
-   "feeds": "check only (not a cap in the model); the fiber check gives a linear read of the 2027 call",
+   "feeds": "check only (not a cap in the model); the fiber gap run (WP64) reads the 2027-2028 call in the gap model's own draws",
    "files": [
     {
      "path": "supply/optics/build_optics.py",
@@ -1082,6 +1082,10 @@
     {
      "path": "supply/optics/fiber_check.py",
      "what": null
+    },
+    {
+     "path": "supply/optics/fiber_gap_run.py",
+     "what": "WP64 check (200,000 draws; fiber seed 20261219): WP63's US fiber test inside the gap model's own draws, in the 20 worlds of the reconciliation (5 power paths x 4 chip paths), 2027-2029. Runs the gap model head and asserts the base, the 100 stored cells and the blends; repeats the fiber check's draws (fed the chain's chips, it gives the fiber check's results exactly); two fiber-per-GW cases (bottom-up; TrendForce's shares) and two placements of the shortfall (own installs; fiber bought ahead first); chips that wait carried into the next year with the fiber they lack; sensitivities (no carry, the anchor per world, a sweep of 2027-2028 fiber per GW); named checks (Microsoft's Fairwater Wisconsin, Corning's fibers per GPU) from `calibration_wp64` in `supply/optics/inputs/fiber_inputs.json`. Output `supply/optics/out/fiber_gap_run.json` and `.md`; feeds the summary report and the screen text, not the gap model"
     },
     {
      "path": "supply/optics/inputs/fiber_inputs.json",
@@ -1100,16 +1104,24 @@
      "what": null
     },
     {
+     "path": "supply/optics/out/fiber_gap_run.json",
+     "what": null
+    },
+    {
+     "path": "supply/optics/out/fiber_gap_run.md",
+     "what": null
+    },
+    {
      "path": "supply/optics/out/optics_balance.json",
      "what": "Output of the optics script"
     }
    ],
-   "n_files": 7,
-   "bytes": 110762,
+   "n_files": 10,
+   "bytes": 196872,
    "record_counts": {
     "supply/optics/inputs/optics_inputs.json::products": 19
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
@@ -2052,7 +2064,7 @@
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
@@ -2726,14 +2738,14 @@
     }
    ],
    "n_files": 4,
-   "bytes": 103347,
+   "bytes": 104433,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
     "supply/screen/out/screen.json::screen": 11,
     "supply/screen/inputs/screen_inputs.json::_sources": 55
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {

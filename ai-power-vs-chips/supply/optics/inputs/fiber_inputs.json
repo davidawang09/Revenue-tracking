@@ -100,6 +100,32 @@
  "germanium": {
   "_basis": "Germanium (as GeCl4) dopes the core of the preform. China's ban on US-bound gallium, germanium and antimony is suspended to 2027-01-27 (screen_inputs.json china_controls ga_ge_sb). The tonnage per fiber-km is tiny, and Umicore and Teck supply germanium outside China, so a return of the ban raises cost for US preform makers before it cuts output [I]"
  },
+ "calibration_wp64": {
+  "_basis": "WP64 (2026-12-19): named checks on fiber per GW and per accelerator inside the halls. No source we found gives fiber-km per GW; these anchors test the range, they do not set it. supply/optics/fiber_gap_run.py reads them.",
+  "fairwater_wisconsin": {
+   "earth_circumference_km": 40075,
+   "times_around_earth": 4.5,
+   "site_mw_2026": 442,
+   "accelerators_2026_k": 176,
+   "fibers_per_cable_if_cable_km": [8, 16],
+   "_basis": "Microsoft said its Fairwater AI data center in Mount Pleasant, Wisconsin (315 acres, three buildings, 1.2M sq ft) links hundreds of thousands of GB200 and GB300 GPUs with enough fiber to circle the Earth 4.5 times (Tom's Hardware, page read [F]; some reports say four times). Site power and chips are our site ledger's (sites/out/site_detail.json: 442 MW in 2026, 176k B200-class accelerators). Microsoft did not say whether the figure counts strand-km (one fiber one km) or cable-km (a cable of many fibers one km); 8 and 16 fibers a cable are our readings for the cable case [E]."
+  },
+  "corning_per_gpu": {
+   "scale_out_fibers_per_gpu": 16,
+   "all_optical_fibers_per_gpu": 160,
+   "content_growth_by_2028": [1.3, 1.5],
+   "fibers_per_rack_now_more_than": 1000,
+   "fibers_per_rack_future_up_to": 5000,
+   "_basis": "Corning's model of a 576-GPU scale-up design (via Converge Digest) [F, secondary]: about 16 fibers per GPU for scale-out when scale-up stays on copper; about 160 per GPU if scale-up goes all-optical (Corning expects a mix of copper and optics); optical content per GPU up 1.3-1.5x by 2028. Corning's 2026 data-center predictions [F, secondary]: more than 1,000 fibers per rack, and future designs may push toward 5,000. Our count per accelerator also holds front-end and storage links and spare fibers."
+  },
+  "case_weights": {
+   "intensity": {"bottom_up": 0.75, "trendforce_intensity": 0.25},
+   "placement": {"own": 0.5, "queue": 0.5},
+   "_basis": "[E] For one fiber-adjusted reading. TrendForce's data-center shares imply fiber per accelerator rising much faster than Corning's 1.3-1.5x for optical content per GPU by 2028 (fiber_gap_run.json gives the ratios); the shares likely hold fiber bought ahead and other data-center building, so TrendForce's case gets a quarter. Who waits in a shortage turns on contracts: buyers with multi-year deals get this year's and next year's fiber, and buyers without them wait for this year's halls, so the two placements get half each."
+  },
+  "sweep_extra_growth_2027": [0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5],
+  "sweep_basis": "[E] Fiber per GW in 2027 and 2028 times g, with 2026 unchanged: the 2026 anchor fixes the level, so what moves the test is how fast fiber per GW grows after 2026 against output and the share other users give up."
+ },
  "_sources": {
   "tf_fiber": "TrendForce press release, 19 Oct 2026 (page read [F]): https://www.trendforce.com/presscenter/news/20261019-13275.html",
   "toms_fiber": "Tom's Hardware, 16 May 2026, 'AI data centers are consuming fiber optic cable faster than suppliers can make it' (page read [F]; cites DigiTimes, CRU, STL, Rebio Group and Data Center Dynamics): https://www.tomshardware.com/tech-industry/ai-data-centers-are-consuming-fiber-optic-cable-faster-than-suppliers-can-make-it",
@@ -113,6 +139,8 @@
   "microsoft_wan": "Microsoft, Fairwater AI superfactory: 120,000 new fiber miles on its AI WAN [F, secondary]: https://news.microsoft.com/source/features/ai/from-wisconsin-to-atlanta-microsoft-connects-datacenters-to-build-its-first-ai-superfactory/",
   "fujikura": "Fujikura: up to JPY 300B to triple SWR/WTC cable capacity (up to JPY 260B in the US); price increases; H1 FY2026 operating profit JPY 235.0B (+160.6%), margin 27.1% (16.1% a year before); full-year forecast JPY 429B [F, secondary]: https://w.media/fujikura-to-triple-fiber-capacity-with-%c2%a5300bn-ai-push/ ; https://thenextweb.com/news/fujikura-fibre-optic-cable-price-hike-data-centres",
   "prysmian": "Prysmian Q3 2026: Digital Solutions revenue EUR 566M (+17.3%), adjusted EBITDA EUR 134M, margin 25.0% (19.6% a year before); US fiber production an edge [F, secondary]: https://www.prysmian.com/en/media/press-releases/prysmian-to-exceed-2028-financial-targets-two-years-early-raises-2026-guidance-again-after-its-best-quarter-to-date",
+  "toms_fairwater": "Tom's Hardware on Microsoft's Fairwater AI data center in Wisconsin (page read [F]): https://www.tomshardware.com/tech-industry/artificial-intelligence/microsoft-announces-worlds-most-powerful-ai-data-center-315-acre-site-to-house-hundreds-of-thousands-of-nvidia-gpus-and-enough-fiber-to-circle-the-earth-4-5-times",
+  "corning_per_gpu": "Converge Digest on Corning's fiber-per-GPU model [F, secondary]: https://convergedigest.com/?p=114229 ; Corning, 2026 data-center predictions [F, secondary]: https://www.corning.com/optical-communications/worldwide/en/home/the-signal-network-blog/2026-data-center-predictions.html",
   "bead": "Broadband builders: ribbon-cable lead times above 60 weeks and prices up as much as 50% (CoBank); BEAD fiber must be US-made; one builder slowed builds [F, secondary]: https://www.cobank.com/knowledge-exchange/ais-growing-pull-on-the-supply-chain-creates-challenges-for-broadband-operators ; https://broadbandbreakfast.com/some-bead-winners-seeing-tight-fiber-market/ ; https://www.lightreading.com/fttx/conexon-slows-some-builds-citing-severely-constrained-fiber-supply"
  }
 }

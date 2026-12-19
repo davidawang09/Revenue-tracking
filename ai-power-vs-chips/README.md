@@ -4754,6 +4754,171 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Fiber inside the gap model: the 20 reconciliation worlds, 2027-2029 (WP64; 2026-12-19)
+
+Result [E] / [I]: counted, fiber puts 2027 at about a coin toss and leans 2028
+further to chips. It does not change the call's numbers. WP63 read the fiber
+cap through a straight line on WP62's room, on our chip path only. WP64 runs
+the same fiber test inside the gap model's own draws, in all 20 worlds of the
+reconciliation (5 power paths x 4 chip paths), and carries the chips that
+wait into the next year. On our bottom-up fiber per GW, the 2027 reconciled
+chance that chips are the limit goes from 46% to 52% when the shortfall falls
+on the year's own installs (the line said 48%), and to 46% when buyers put
+this year's halls first and the shortfall falls on fiber bought ahead for
+2028. At TrendForce's data-center shares it goes to 77% and 50% (the line said
+59%). The line was about right on our chip path (1.6 points against 1.7), but
+fiber caps every chip path and caps hardest the paths with the most chips: on
+the money x1.3 and at-capacity paths 1.8 and 2.3 GW of US chips wait on
+average in 2027 (0.7 GW on ours), and those two paths add 4.2 of the 6.0
+points. 2028 goes to 58-67% (from 57%): the chips that wait arrive, but 2028
+owes the fiber they lack and has its own shortfall. Weighted (bottom-up 75%,
+TrendForce 25%; each placement half), fiber puts 2027 at 52% and 2028 at 61%,
+against 46% and 57% without it. In our own world (our power, our chips) the
+chips that wait cost about 1.2 GW of energized US AI load by the end of 2028
+(mean, weighted); they arrive in 2029. The call, the weights and the
+conviction do not change: fiber is a check, not a cap in the gap model.
+
+| Reconciled chance that chips are the limit | 2027 | 2028 | 2029 |
+|---|---|---|---|
+| Base (no fiber test; the call) | 46% | 57% | 58% |
+| WP63 straight-line read, bottom-up / TrendForce | 48% / 59% | no read | no read |
+| Bottom-up fiber per GW, shortfall on own installs | 52% | 59% | 54% |
+| Bottom-up, shortfall on fiber bought ahead first | 46% | 58% | 58% |
+| TrendForce's shares, shortfall on own installs | 77% | 67% | 37% |
+| TrendForce's shares, shortfall on fiber bought ahead first | 50% | 65% | 51% |
+| Weighted (bottom-up 75%, TrendForce 25%; placements half each) | 52% | 61% | 53% |
+
+| Our world (our power, our chips) | Chips bind 2027 / 2028 / 2029 | US GW that wait, mean 2027 (P90) | 2028 (P90) | Draws that flip to chips, 2027 | Energized US AI GW by end-2028, change (mean) |
+|---|---|---|---|---|---|
+| Base | 71% / 92% / 90% | - | - | - | - |
+| Bottom-up, own installs | 75% / 93% / 87% | 0.73 (3.01) | 0.98 (3.23) | 3% | -0.74 |
+| Bottom-up, bought ahead first | 71% / 93% / 90% | 0.04 (0.0) | 0.16 (0.0) | 0% | -0.11 |
+| TrendForce's shares, own installs | 92% / 94% / 70% | 5.63 (9.67) | 6.82 (16.03) | 21% | -5.51 |
+| TrendForce's shares, bought ahead first | 74% / 94% / 85% | 0.66 (2.73) | 1.72 (6.65) | 3% | -1.30 |
+
+| US chips that wait for fiber, mean GW (own installs) | Bottom-up 2027 | Bottom-up 2028 | TrendForce 2027 | TrendForce 2028 |
+|---|---|---|---|---|
+| Low chip path | 0.33 | 0.74 | 3.98 | 5.41 |
+| Our chip path | 0.73 | 0.98 | 5.63 | 6.82 |
+| Money x1.3 | 1.76 | 3.09 | 8.37 | 14.49 |
+| At capacity | 2.30 | 4.75 | 9.28 | 17.76 |
+
+Method [E] (`supply/optics/fiber_gap_run.py`, 200,000 draws, fiber seed
+20261219):
+1. The gap model: the script runs the head of `model/gap_model_v4.py` (to the
+   reconciliation grid) and the 20 worlds. It asserts the base against
+   `model/results/gap_results_v4.json`, all 100 stored cells (5 power x 4
+   chip paths x 5 years) against `recon/out/recon.json`, and the blended
+   chances against the reconciliation and the money ladder.
+2. The fiber draws: the same draws, in the same order, as
+   `supply/optics/fiber_check.py`. Fed the chip chain's draws in place of the
+   gap model's, the test gives the fiber check's results exactly (27.3% and
+   12.0% of draws capped in 2027 and 2028 on our fiber per GW; 95.1% and
+   53.9% at TrendForce's shares).
+3. The US test, each year: the fiber the US build can get (its 2026 share of
+   non-Chinese output, plus the share other users give up each year, times
+   output) against the fiber the year's chips need plus the fiber owed for
+   chips that waited.
+4. Where the shortfall falls: on the year's own installs (WP63's reading), or
+   first on fiber bought ahead for next year's halls (the part of next year's
+   chips whose cabling goes in this year), before this year's halls.
+5. Carry: chips that wait leave the year and join the next, and the fiber
+   they lack is owed next year. 2029 gets the 2028 chips that waited, with no
+   fiber test.
+6. The 2026 anchor and TrendForce's scale are set per draw on our chip path
+   and kept in every world. Power does not depend on chips in the gap model
+   (asserted), so chips that wait do not free power for other users.
+7. Weighted case: bottom-up 75%, TrendForce's shares 25%; each placement
+   half. Sensitivities: no carry (each year on its own), the anchor per world,
+   and a sweep of fiber per GW in 2027-2028 times g (0.8-1.5).
+The script reads the gap model, the reconciliation, the money ladder, the
+fiber check, the chain, the optics balance and the site detail, and writes
+only its own outputs.
+
+Checks [E] / [I]:
+- Microsoft said its Fairwater site in Wisconsin has enough fiber to circle
+  the Earth 4.5 times (about 180,000 km) [F]. On our site row (442 MW and
+  about 176,000 accelerators in 2026), read as strand-km that is about 1.0
+  fkm per accelerator (0.41M fkm per GW), below our P10 (1.6); read as
+  cable-km of 8-16 fibers a cable, it is 8.2-16.4, at or above our P90 (7.4).
+  The statement brackets our range on both sides and does not narrow it.
+- Corning models about 16 fibers per GPU for scale-out in a 576-GPU scale-up
+  design (about 160 if scale-up goes all-optical) and optical content per GPU
+  up 1.3-1.5x by 2028 [F, secondary]. Our links give about 25 fibers per
+  accelerator in 2026 before spares (16-34; 33 with spares), for scale-out,
+  front-end and storage together: the two agree. Our fiber-km per accelerator
+  rises 1.38x by 2027 and 1.64x by 2028 (fibers 1.31x by 2028; the rest is
+  longer links and optical scale-up). TrendForce's shares imply 1.86x and 2.23x, well
+  above both, which is why that case gets a quarter of the weight.
+- Sweep: with the shortfall on own installs, 2027 turns to chips at g 0.95
+  (world data-center fiber demand up 1.30x in 2027); with fiber bought ahead
+  first, at g 1.36 (1.85x). Our path is 1.36x; TrendForce's shares imply
+  1.83x. 2028 is above one half at every g from 0.8 to 1.5.
+- No carry (each year tested on its own, WP63's reading): 2028 is 61%
+  (bottom-up) and 71% (TrendForce); 2027 does not change. The anchor per
+  world: 2027 is 51% and 76%.
+
+Bear case for this read [I]: (1) where the shortfall falls drives 2027 as
+much as fiber per GW does (on our fiber per GW, 6.0 points with the
+shortfall on own installs against 0.3 with fiber bought ahead first; at
+TrendForce's shares, 30.9 against 3.8), and we have no data on which buyers
+wait; (2) the valves are not counted: fewer spare fibers, more copper, higher
+lane rates, Chinese makers' plants outside China and US cable makers buying
+bare fiber abroad each make a cap less likely than shown; (3) 2029 gets the
+2028 chips that waited with no fiber test, so if fiber is still short in
+2029, 2029 leans less to power than shown.
+
+Conviction: the call and its conviction do not change. On this check: medium
+that counting fiber leans 2027 and 2028 toward chips on the reconciled view
+(all four cases move both years that way); low on the size (2027 runs from
+46% to 77% across the four cases).
+
+Reading rule:
+- The 2026 anchor fixes the level of fiber per GW, so the test turns on how
+  fast data-center fiber demand grows after 2026 against output. When the
+  shortfall falls on fiber bought ahead first, 2027 turns to chips if world
+  data-center fiber demand grows about 1.85x in 2027 (our path 1.36x;
+  TrendForce's shares 1.83x).
+- Who waits: reports of AI halls or GPU deliveries that wait for cabling in
+  2027 point to the own-installs case (2027 at 52-77% chips); reports that
+  only telecom builds and orders for later years wait point to the
+  bought-ahead-first case (46-50%).
+- New preform lines that lift 2027-2028 output more than about 15% a year, or
+  a data-center share at or under our path, keep fiber a price story.
+
+Changes:
+- New: `supply/optics/fiber_gap_run.py` and the outputs
+  `supply/optics/out/fiber_gap_run.json` and `fiber_gap_run.md`.
+- `supply/optics/inputs/fiber_inputs.json` (hand-kept): a `calibration_wp64`
+  block (Fairwater Wisconsin, Corning's fibers per GPU, the case weights, the
+  sweep) and two sources; `supply/optics/fiber_check.py` re-run with no
+  output change.
+- `supply/screen/inputs/screen_inputs.json`: the fiber row's 2027 and 2028
+  text and its coverage; `supply/screen/out/screen.json` and
+  `screen_table.md` re-run (only that row moved).
+- `catalog/registry.json` (ws5_optics). The catalog holds 46 assets in 281
+  files (was 278). Rent and the audit: no output change. Dram not run (no
+  memory, money or gap input moved).
+- `docgen/gen_summary_report.py` and the report with its PDF: the fiber
+  block in section 3 gives the gap-model result, the named checks and the
+  sweep; the Corning and Fujikura catalyst row adds the WP64 range.
+- Doc: supply tab (the WP63 subsection retitled, with the WP64 table, the
+  named checks, signposts and sources; the screen row), main tab (the fiber
+  row in the bottleneck table, the fiber signpost bullet and the sixty-eighth
+  change log), database tab (the WP64 update, the ws5_optics row, 281 files).
+
+How to run: `python3 -I supply/optics/fiber_gap_run.py
+supply/optics/inputs/fiber_inputs.json supply/optics/out` (about 21 seconds),
+after the fiber check. Re-run it after the gap model, the reconciliation, the
+fiber check or the money ladder change; its asserts stop it if the stored
+cells move.
+
+Sources: page read [F]:
+https://www.tomshardware.com/tech-industry/artificial-intelligence/microsoft-announces-worlds-most-powerful-ai-data-center-315-acre-site-to-house-hundreds-of-thousands-of-nvidia-gpus-and-enough-fiber-to-circle-the-earth-4-5-times .
+Search text [F, secondary]: https://convergedigest.com/?p=114229 ;
+https://www.corning.com/optical-communications/worldwide/en/home/the-signal-network-blog/2026-data-center-predictions.html .
+The page read is kept in `data/wp64_fiber/` (not in git).
+
 ### Fiber, cable and connectivity: optical fiber for the AI build against fiber output (WP63; 2026-12-19)
 
 Result [E] / [I]: fiber is a price and lead-time bottleneck now and a
@@ -9100,6 +9265,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/money/funding_check.py`, `supply/money/inputs/funding_inputs.json` | WP61: the five big cloud buyers' (Alphabet, Amazon, Microsoft, Meta, Oracle) 2026-2028 capex on our money view against their operating cash flow, payouts, cash and debt room: the outside money needed, the money they cannot raise with debt at rating limits (ability) or with bond and stock markets shut (closed), Oracle at its guided pace, free cash flow held at zero (the choice cases), eight money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base) and the 2027 cases in the reconciled view. Inputs hand-kept (5 companies, 10 observations). Output `supply/money/out/funding_check.json` and `.md`; feeds no model |
 | `supply/money/money_ladder.py`, `supply/money/inputs/money_ladder_inputs.json` | WP62: the money tests of WP58-WP61 alone and together, beside the stored power shocks: 9 money units (median cases, one upside) and 3 combinations made buyer by buyer (medians; the larger cut where two tests cut the same buyer, plus the labs' unpaid bill where a cash-flow rule binds), each run through the chip inputs and the gap model under the five power paths of the reconciliation (common random numbers; the script asserts the saved base and the stored worlds); the money room that flips each year (bisection); and the power ladder as stored. Inputs hand-kept. Output `supply/money/out/money_ladder.json` and `.md`; feeds no model |
 | `supply/optics/fiber_check.py`, `supply/optics/inputs/fiber_inputs.json` | WP63 check (Monte Carlo, 200,000 draws): optical fiber for AI data centers, 2026-2028. Fiber per facility GW inside the halls from the WS5 port-ends (fibers per 800G-eq link, link lengths, structured-cabling factor, optical scale-up) plus fiber between sites; need for US, other non-Chinese and Chinese AI chips and non-AI data centers (with a lead into the next year) against world and non-Chinese fiber output; the 2026 anchor (2026 served; other users give up share points each year); a TrendForce-intensity case; the chance fiber caps US chips and the GW that wait; lead-time slips between years; cost per GW against the IT price; Corning's Enterprise sales as a cross-check; a linear read of WP62's 2027 room; and a `for_rent` block for the rent memo. Inputs hand-kept. Output `supply/optics/out/fiber_check.json` and `.md`; feeds the rent memo `fiber_makers`, not the gap model |
+| `supply/optics/fiber_gap_run.py` | WP64 check (200,000 draws; fiber seed 20261219): WP63's US fiber test inside the gap model's own draws, in the 20 worlds of the reconciliation (5 power paths x 4 chip paths), 2027-2029. Runs the gap model head and asserts the base, the 100 stored cells and the blends; repeats the fiber check's draws (fed the chain's chips, it gives the fiber check's results exactly); two fiber-per-GW cases (bottom-up; TrendForce's shares) and two placements of the shortfall (own installs; fiber bought ahead first); chips that wait carried into the next year with the fiber they lack; sensitivities (no carry, the anchor per world, a sweep of 2027-2028 fiber per GW); named checks (Microsoft's Fairwater Wisconsin, Corning's fibers per GPU) from `calibration_wp64` in `supply/optics/inputs/fiber_inputs.json`. Output `supply/optics/out/fiber_gap_run.json` and `.md`; feeds the summary report and the screen text, not the gap model |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |
 | `supply/ai_share/inputs/ai_share_inputs.json` | LBNL anchors (Figure 9 read by pixel), non-AI growth, k, JLL weights, lag parts, named reuse projects and pools, the v4.4 inputs, each with its source and label |
@@ -9246,6 +9412,10 @@ python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json
 # and the money ladder as stored, and the rent script's fiber-makers memo reads its output. After a change in the chain
 # (chain/build_chain.py, below) or the money ladder, re-run it and then the rent script
 python3 -I supply/optics/fiber_check.py supply/optics/inputs/fiber_inputs.json supply/optics/out
+# Fiber inside the gap model (WP64; about 21 seconds): runs the gap model head and reads recon/out/recon.json, the fiber
+# check, supply/money/out/money_ladder.json, chain/out/chain.json, the optics balance and sites/out/site_detail.json as
+# stored. Re-run it after the gap model, the reconciliation, the fiber check or the money ladder change
+python3 -I supply/optics/fiber_gap_run.py supply/optics/inputs/fiber_inputs.json supply/optics/out
 python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/racks/out/racks_balance.json
 # Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
 python3 -I supply/substrates/run_sensitivity.py
