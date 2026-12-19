@@ -1054,6 +1054,11 @@
    ],
    "forward": {
     "driver": "power_us",
+    "lead_years": 0.5,
+    "lead_years_range": [
+     0.25,
+     1.0
+    ],
     "class": "differentiated",
     "cover": [
      1.0,
@@ -1067,7 +1072,7 @@
      "2029": "loose",
      "2030": "loose"
     },
-    "basis": "Ledger: liquid cooling tight in 2027 (1.10). Deliveries follow the power build, which still grows in 2028. From 2029 the model has 23-37 GW of idle power, so new orders slow (I)."
+    "basis": "Ledger: liquid cooling tight in 2027 (1.10). Deliveries follow the power build, which still grows in 2028, half a year ahead of it (WP74, 2026-12-19: makers ship the gear before the power comes on. Counted in the same year, Vertiv's 2027 sales came to 1.59x its 2026 average; its Q4 2026 sales guide is about 1.2x (F2), so 2027 would need about 11% more each quarter, against 2% from Q3 to Q4 2026. With the lead, 1.31x and about 3.5% a quarter) (E). From 2029 the model has 23-37 GW of idle power, so new orders slow (I)."
    }
   },
   {
@@ -1519,11 +1524,16 @@
      ],
      "measured": false,
      "label": "E",
-     "basis": "Data-center jobs pay about 32% more than other construction (Skillit, in WS9). On the electricians alone (47,900 FTE at a loaded $125 an hour) the premium is about $2.9B a year; other trades add to it (E). Check (WP39): SemiAnalysis (2026-12-12) puts the on-site premium at +142% over the state median electrician wage (with overtime and per diem), about $0.78M per MW of IT for the electrical and mechanical crews (F2); at 40-60% of it as rent, our build gives $6-11B in 2027 and $9-16B in 2028, around this part after volume ($11B and $14B at P50) (E; supply/labor/out/labor_outside_check.json)."
+     "basis": "Data-center jobs pay about 32% more than other construction (Skillit, in WS9). On the electricians alone (47,900 FTE at a loaded $125 an hour) the premium is about $2.9B a year; other trades add to it (E). Check (WP39): SemiAnalysis (2026-12-12) puts the on-site premium at +142% over the state median electrician wage (with overtime and per diem), about $0.78M per MW of IT for the electrical and mechanical crews (F2); at 40-60% of it as rent, our build gives $6-11B in 2027 and $9-16B in 2028, around this part after volume ($9B and $10B at P50 with the half-year lead of WP74; $11B and $14B before it) (E; supply/labor/out/labor_outside_check.json)."
     }
    ],
    "forward": {
     "driver": "power_us",
+    "lead_years": 0.5,
+    "lead_years_range": [
+     0.25,
+     1.0
+    ],
     "class": "commodity",
     "cover": [
      0.8,
@@ -1537,7 +1547,7 @@
      "2029": "loose",
      "2030": "loose"
     },
-    "basis": "Ledger: electricians at 1.70x the need in 2027 and 1.44x in 2028 (short in 20% of runs). Work follows the power build; it slows when idle power grows (I)."
+    "basis": "Ledger: electricians at 1.70x the need in 2027 and 1.44x in 2028 (short in 20% of runs). Work follows the power build, half a year ahead of it (WP74, 2026-12-19: contractors earn revenue as they build, before the power comes on) (E); it slows when idle power grows (I)."
    }
   }
  ],

@@ -1347,7 +1347,7 @@
     }
    ],
    "n_files": 13,
-   "bytes": 105172,
+   "bytes": 105168,
    "record_counts": {
     "supply/labor/inputs/state_customers.json::states": 51,
     "supply/labor/inputs/labor_inputs.json::site_evidence": 6,
@@ -2059,7 +2059,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 237416,
+   "bytes": 239795,
    "record_counts": {
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
@@ -2212,7 +2212,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 170631,
+   "bytes": 170624,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 79,
@@ -3010,7 +3010,7 @@
     "supply/power_street/inputs/avgo_street.json::signals": 7,
     "supply/power_street/inputs/avgo_street.json::street.fy2027_eps": 2
    },
-   "last_commit": null,
+   "last_commit": "2026-12-19",
    "access_check": null
   }
  ],

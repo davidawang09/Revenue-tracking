@@ -6,7 +6,7 @@
 | Electricians needed in 2028 | 160,000 in November 2028, its busiest month, on its own build (its 2027 additions are 1.4-1.7x ours) | 87,000-121,000 | 92,000 (54,000-153,000) |
 | Electricians sites can draw at today's pay | 128,000 (low travel), 146,000 (central), 160,000 or more (high travel) | same | 133,000 (99,000-185,000), the cap |
 | Need over draw, 2028 | 1.10 (central): 14,000 seats empty at today's pay | 0.54-0.94 | 0.69 at P50; labor binds in 20% of 2028 runs |
-| Wage-premium rent, 2027 / 2028 ($B a year) | +142% over the state median now; $0.78M per MW of IT for electrical and mechanical crews | 6-11 / 9-16 (40-60% of the premium as rent) | 11 / 14 at P50 (whole labor link: 19 / 23) |
+| Wage-premium rent, 2027 / 2028 ($B a year) | +142% over the state median now; $0.78M per MW of IT for electrical and mechanical crews | 6-11 / 9-16 (40-60% of the premium as rent) | 9 / 10 at P50 (whole labor link: 15 / 17) |
 
 Verdict: Agree: SemiAnalysis's numbers, put on our build, fall inside our ranges for intensity, need, the draw at today's pay and the wage rent. Labor stays a cost and a local delay risk in 2027-2028, not a GW limit. No model change.
 

@@ -105,11 +105,11 @@ why = {
  'tsmc': "Earns little for a sole source. Reports say prices rise by up to 10% from January 2027 [Fs], while N3 is tight (1.11).",
  'custom_asic': "The margin holds and volume grows from 8.9 GW to 27.9 GW (WS21).",
  'generation_owners': "Locked by the cleared auctions and the $175–325 collar through 2029/30. Open in both directions after that.",
- 'labor_contractors': "Follows the power build. Falls when idle power slows new starts.",
+ 'labor_contractors': "Follows the power build, half a year ahead. Falls when idle power slows new starts.",
  'optics': "Supply is 1.6× demand in 2027 and 2.6× in 2028, and margins are three times normal. The first link to lose its rent.",
  'turbines': "GE Vernova prices its 2026 orders about 50% above 2025's per kW (10–20 points like for like), and the book covers 5–6 years [F]. Reported rent rises whatever new orders do.",
  'transformers': "Makers hold 4–5 years of orders. New plants arrive in 2027–2029.",
- 'cooling_electrical': "Tight in 2027 (1.10) and 2028 (1.22). New orders slow when idle power builds.",
+ 'cooling_electrical': "Tight in 2027 (1.10) and 2028 (1.22). Ships half a year ahead of the power build. New orders slow when idle power builds.",
  'shells': "Grows as leases signed in 2025–2027 deliver. It holds only if the tenant pays (WS17, WS18).",
  'substrates': "Tight in 2027 (1.11). Loose in 2028, after T-glass capacity triples.",
  'racks': "No rent to lose."}
@@ -223,7 +223,7 @@ md.append("- **2027, four links share the limit, and memory is contracted.** The
 md.append("- **2028–2030, money binds and power sits idle.** Every physical chip link has headroom, and custom chips cost the buyer about $15B per GW against about $34B for an Nvidia cluster (WS21). Rent falls first where supply is loose and the product is easy to replace: optics and NAND from 2027, standard DRAM from 1Q28, then Nvidia's margin. On the power side the model has %s GW of idle power at the end of 2028 and %s GW at the end of 2030, so new orders and new leases lose their premium, but the income statements keep rising on what was signed before." % (h(LG['calls'][2]['idle_power_end_gw_p50'], 1), h(LG['calls'][4]['idle_power_end_gw_p50'], 1)))
 
 md.append("## 2027 and 2028 in detail")
-md.append("[E] Rent in a year = rent now × volume × rent per unit. Volume is units sold against the run rate of now. Rent per unit is the excess profit on one unit at that year's market price (now = 1). Contracts hold part of the volume at older prices (the locked share), so reported rent lags the market in both directions.")
+md.append("[E] Rent in a year = rent now × volume × rent per unit. Volume is units sold against the run rate of now. Where a volume driver starts at the 2026 average, the run rate is first restated to that average, so the 2026 growth is not counted twice (WP72). The cooling-gear and contractor links lead the power build by half a year: their volume in a year follows the average of the power build in that year and the next, because makers ship the gear and contractors do the work before the power comes on (WP74). Rent per unit is the excess profit on one unit at that year's market price (now = 1). Contracts hold part of the volume at older prices (the locked share), so reported rent lags the market in both directions.")
 md.append("| Link | 2027, $B (P10–P90) | 2028, $B (P10–P90) | Volume: 2027, 2028 | Rent per unit: 2027, 2028 | Locked: 2027, 2028 | What is fixed, and what is open |\n|---|---|---|---|---|---|---|")
 for k in order:
     o = L[k]; p = o['rent_path_b']

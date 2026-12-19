@@ -2773,14 +2773,14 @@
     913.8
    ],
    "2027": [
-    1075.1,
-    1180.6,
-    1296.5
+    1070.0,
+    1175.3,
+    1291.3
    ],
    "2028": [
-    975.3,
-    1185.5,
-    1433.3
+    966.4,
+    1176.4,
+    1424.0
    ]
   },
   "pool_in_ai_bill_b": {
@@ -2790,14 +2790,14 @@
     311.2
    ],
    "2027": [
-    358.0,
-    415.2,
-    476.2
+    354.0,
+    411.0,
+    471.9
    ],
    "2028": [
-    350.8,
-    418.9,
-    497.8
+    343.8,
+    411.6,
+    490.1
    ]
   },
   "by_group_b": {
@@ -2876,14 +2876,14 @@
      46.9
     ],
     "2027": [
-     49.0,
-     58.9,
-     70.2
+     45.0,
+     53.6,
+     63.5
     ],
     "2028": [
-     60.1,
-     74.4,
-     91.6
+     53.2,
+     65.4,
+     80.2
     ]
    }
   },
@@ -2912,14 +2912,14 @@
      46.9
     ],
     "2027": [
-     49.0,
-     58.9,
-     70.2
+     45.0,
+     53.6,
+     63.5
     ],
     "2028": [
-     60.1,
-     74.4,
-     91.6
+     53.2,
+     65.4,
+     80.2
     ]
    }
   },
@@ -2948,7 +2948,7 @@
       "reported_multiplier": 1.2,
       "locked_share": 0.3,
       "state": "binds",
-      "share_of_pool": 0.45,
+      "share_of_pool": 0.452,
       "in_ai_bill_b": [
        31.1,
        45.0,
@@ -2968,7 +2968,7 @@
       "reported_multiplier": 1.01,
       "locked_share": 0.2,
       "state": "loose",
-      "share_of_pool": 0.464,
+      "share_of_pool": 0.467,
       "in_ai_bill_b": [
        29.8,
        46.1,
@@ -3056,7 +3056,7 @@
       "reported_multiplier": 0.98,
       "locked_share": 0.23,
       "state": "loose",
-      "share_of_pool": 0.233,
+      "share_of_pool": 0.234,
       "in_ai_bill_b": [
        26.8,
        40.9,
@@ -3076,7 +3076,7 @@
       "reported_multiplier": 0.74,
       "locked_share": 0.12,
       "state": "loose",
-      "share_of_pool": 0.209,
+      "share_of_pool": 0.21,
       "in_ai_bill_b": [
        20.8,
        36.2,
@@ -3184,7 +3184,7 @@
       "reported_multiplier": 1.0,
       "locked_share": 0.0,
       "state": "tight",
-      "share_of_pool": 0.056,
+      "share_of_pool": 0.057,
       "in_ai_bill_b": [
        51.7,
        67.0,
@@ -3424,41 +3424,41 @@
     "by_year": {
      "2027": {
       "rent_b": [
-       4.1,
-       6.7,
-       10.3
+       3.4,
+       5.5,
+       8.5
       ],
-      "vs_now": 1.46,
-      "volume_index": 1.46,
+      "vs_now": 1.2,
+      "volume_index": 1.21,
       "spot_index": 1.0,
       "reported_multiplier": 1.0,
       "locked_share": 0.33,
       "state": "tight",
-      "share_of_pool": 0.006,
+      "share_of_pool": 0.005,
       "in_ai_bill_b": [
-       2.1,
-       3.9,
-       6.8
+       1.8,
+       3.3,
+       5.5
       ],
       "set_by_ws24": false
      },
      "2028": {
       "rent_b": [
-       4.8,
-       8.0,
-       12.9
+       3.6,
+       6.1,
+       9.6
       ],
-      "vs_now": 1.74,
-      "volume_index": 1.78,
+      "vs_now": 1.33,
+      "volume_index": 1.34,
       "spot_index": 1.0,
       "reported_multiplier": 1.0,
       "locked_share": 0.0,
       "state": "tight",
-      "share_of_pool": 0.007,
+      "share_of_pool": 0.005,
       "in_ai_bill_b": [
-       2.5,
-       4.7,
-       8.5
+       1.9,
+       3.6,
+       6.3
       ],
       "set_by_ws24": false
      }
@@ -3694,41 +3694,41 @@
     "by_year": {
      "2027": {
       "rent_b": [
-       11.7,
-       18.7,
-       27.0
+       9.2,
+       14.7,
+       21.2
       ],
-      "vs_now": 1.82,
-      "volume_index": 1.83,
+      "vs_now": 1.43,
+      "volume_index": 1.44,
       "spot_index": 1.0,
       "reported_multiplier": 1.0,
       "locked_share": 0.17,
       "state": "tight",
-      "share_of_pool": 0.016,
+      "share_of_pool": 0.012,
       "in_ai_bill_b": [
-       9.6,
-       15.8,
-       23.6
+       7.6,
+       12.4,
+       18.5
       ],
       "set_by_ws24": false
      },
      "2028": {
       "rent_b": [
-       14.1,
-       23.3,
-       35.1
+       10.1,
+       16.6,
+       24.9
       ],
-      "vs_now": 2.26,
-      "volume_index": 2.31,
+      "vs_now": 1.61,
+      "volume_index": 1.64,
       "spot_index": 1.0,
       "reported_multiplier": 1.0,
       "locked_share": 0.0,
       "state": "tight",
-      "share_of_pool": 0.02,
+      "share_of_pool": 0.014,
       "in_ai_bill_b": [
-       11.6,
-       19.7,
-       30.7
+       8.3,
+       14.0,
+       21.7
       ],
       "set_by_ws24": false
      }
@@ -3740,14 +3740,14 @@
     "what": "The makers' view: the memory shortage lasts through 2030 (SK hynix; Micron: tighter through fiscal 2028; F). Standard DRAM holds the 2027 price through 2028 and stays tight; buyers take the HBM bits the makers plan; NAND holds its price. 2029-2030 (WS25 makers' case, since 2026-12-18; was the rule, tight): wanted DRAM bits grow about 25% a year at a constant price, buyers take the whole HBM plan and no fab slips, so the DRAM price is about flat in 2029 and up about 10% in 2030; NAND stays on the rule (tight).",
     "pool_b": {
      "2027": [
-      1111.2,
-      1216.8,
-      1332.0
+      1106.1,
+      1211.5,
+      1326.6
      ],
      "2028": [
-      1353.5,
-      1553.8,
-      1798.4
+      1344.3,
+      1544.6,
+      1789.5
      ]
     },
     "memory_p50_b": {
@@ -3759,14 +3759,14 @@
     "what": "TrendForce's bear case (27 Nov 2026, F): server makers cut procurement, DRAM contract prices fall from 4Q27 and faster in 2028; the long-term agreements hold price for less volume (lock cap 0.2); buyers take only the HBM bits the chip count needs, and the 2028 HBM price is cut by a quarter (E). 2029-2030 (WS25 bear case, since 2026-12-18; was the rule, loose): buyers take no HBM above need and use their stock in 2029, the makers keep building and hold back little, and the DRAM price falls about 60% in 2029 from the bear 2028 level; NAND stays on the rule (loose).",
     "pool_b": {
      "2027": [
-      1017.0,
-      1128.4,
-      1245.3
+      1011.9,
+      1123.2,
+      1240.0
      ],
      "2028": [
-      792.5,
-      987.8,
-      1207.0
+      783.6,
+      978.7,
+      1197.8
      ]
     },
     "memory_p50_b": {
@@ -3778,14 +3778,14 @@
     "what": "Nvidia holds its excess margin at the Q4 FY2027 guide level through 2030 (tight in every year).",
     "pool_b": {
      "2027": [
-      1075.1,
-      1180.6,
-      1296.5
+      1070.0,
+      1175.3,
+      1291.3
      ],
      "2028": [
-      993.5,
-      1204.8,
-      1453.0
+      984.5,
+      1195.7,
+      1443.8
      ]
     },
     "memory_p50_b": {
@@ -3797,14 +3797,14 @@
     "what": "TSMC raises prices again for 2028 (binds in 2027 and 2028).",
     "pool_b": {
      "2027": [
-      1075.1,
-      1180.6,
-      1296.5
+      1070.0,
+      1175.3,
+      1291.3
      ],
      "2028": [
-      982.2,
-      1192.5,
-      1440.4
+      973.4,
+      1183.3,
+      1431.1
      ]
     },
     "memory_p50_b": {
@@ -3816,14 +3816,14 @@
     "what": "Idle power stops new power-side orders a year early: cooling and labor turn loose in 2028, transformers in 2029, and turbine order-book margins stop at 1.3x today's.",
     "pool_b": {
      "2027": [
-      1074.4,
-      1179.9,
-      1295.8
+      1069.3,
+      1174.6,
+      1290.6
      ],
      "2028": [
-      965.3,
-      1175.4,
-      1423.1
+      958.7,
+      1168.7,
+      1416.4
      ]
     },
     "memory_p50_b": {

@@ -196,6 +196,11 @@ def bn(x):
     return hu(x, 1) if abs(float(x)) < 9.95 else hu(x, 0)
 
 
+def bne(x):
+    """As bn, but with one decimal when a value of 10 or more sits on a rounding edge (73.5), so it is not rounded twice."""
+    return hu(x, 1) if abs(float(x)) < 9.95 else hue(x)
+
+
 def lb(s):
     return f'<span class="lb">{s}</span>'
 
@@ -2480,7 +2485,7 @@ def sec_rent():
     rows = []
     for gname, gid, ids in RENT_LINK_ORDER:
         gp = P["by_group_p50_b"][gid]
-        rows.append(f"{gname}: {bn(gp['2026'])} → {bn(gp['2027'])} → {bn(gp['2028'])} → {bn(gp['2030'])} "
+        rows.append(f"{gname}: {bne(gp['2026'])} → {bne(gp['2027'])} → {bne(gp['2028'])} → {bne(gp['2030'])} "
                     f"({pcs(P['group_share_p50'][gid]['2026'])} of the pool now, {pcs(P['group_share_p50'][gid]['2030'])} in 2030)")
         for i in ids:
             l = links[i]

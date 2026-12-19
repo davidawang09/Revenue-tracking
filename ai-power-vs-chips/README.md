@@ -4754,6 +4754,90 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Rent model: the cooling-gear and contractor links lead the power build (WP74; 2026-12-19)
+
+Result [E]: the cooling-gear link and the contractor link now count their
+volume half a year ahead of the US power build. The power side earns $54B
+in 2027, $65B in 2028 and $73B in 2030 (was $59B, $74B and $79B). The pool
+is $1,175B, $1,176B and $1,084B (was $1,181B, $1,186B and $1,090B). The
+call, its weights and its conviction do not change: the money model, the
+gap model and the call do not read the rent model.
+
+The fix [F, secondary] / [E]: the two links used the US power build of the
+same year as their volume driver (`power_us`: 1.0 in 2026, 1.98 in 2027,
+2.56 in 2028, 2.70 in 2029, 2.82 in 2030). But makers ship cooling and
+electrical gear before the power comes on, and contractors earn their
+revenue as they build. We found the error while we scoped a check of
+Vertiv:
+- Counted in the same year, the cooling link put Vertiv's 2027 sales at
+  1.59x its 2026 average (P50 AI share 60%), about $23.3B on the $14.65B
+  midpoint of its 2026 guide.
+- Vertiv's Q4 2026 guide ($4.31-4.51B; midpoint $4.41B) x4 is about 1.2x
+  the 2026 average [F, secondary]. To reach $23.3B, sales must grow about
+  11% each quarter through 2027, against 2% from Q3 to Q4 2026 [E].
+- With a lead of half a year, 2027 is 1.31x ($19.2B), about 3.5% a quarter
+  [E]. That is still above the Q4 run rate held flat ($17.7B) and above
+  20-22% growth on 2026 ($17.6-17.9B), the rate of Vertiv's long-range
+  frame of May 2026 [F, secondary].
+
+The rule [E] (`supply/rent/build_rent.py`, function `drv_at`): for a link
+with `lead_years` f, the volume driver in year y is
+((1 - f) x P(y) + f x P(y+1)) / ((1 - f) x P(2026) + f x P(2027)), with P
+the power build; P(2031) = P(2030)^2 / P(2029). The four worlds use their
+own power path over the base 2026 value. f = 0.5 (range 0.25-1.0) on
+`cooling_electrical` and `labor_contractors` in
+`supply/rent/inputs/rent_inputs.json`. No other link uses the power build,
+so no other link moves.
+
+Rent by link, P50, $B (was -> now):
+
+| Line | 2026 (now) | 2027 | 2028 | 2030 |
+| --- | --- | --- | --- | --- |
+| Cooling and electrical gear | 4.6 -> 4.6 | 6.7 -> 5.5 | 8.0 -> 6.1 | 6.4 -> 4.8 |
+| Site labor and contractors | 10.3 -> 10.3 | 18.7 -> 14.7 | 23.3 -> 16.6 | 12.0 -> 8.5 |
+| Power side (group) | 40.7 -> 40.7 | 58.9 -> 53.6 | 74.4 -> 65.4 | 79.3 -> 73.5 |
+| Pool | 864.5 -> 864.5 | 1,180.6 -> 1,175.3 | 1,185.5 -> 1,176.4 | 1,089.6 -> 1,084.1 |
+| Inside the AI bill | 280.5 -> 280.5 | 415.2 -> 411.0 | 418.9 -> 411.6 | 412.7 -> 408.0 |
+| Reconciled over the four worlds | 864.5 -> 864.5 | 1,182.1 -> 1,177.2 | 1,242.4 -> 1,234.3 | 1,191.5 -> 1,185.3 |
+
+What it means [I]:
+- The power side is a smaller part of the pool: 5.6% in 2028 and 6.9% in
+  2030 (was 6.3% and 7.3%). The chip side earns 94-96% of the 2028 pool in
+  each world (was 94-95%).
+- The lead lowers every later year, not only 2027: rent now (2026) already
+  pays for gear shipped for the 2027 power build, so the growth from 2026
+  is smaller. The cooling volume is 1.44x the 2026 level in 2030 (was
+  1.93x); the contractor volume is 1.79x (was 2.54x).
+- In the worlds, slow power cuts the 2028 power side to $55B, against $66B
+  when power arrives (was $61B and $76B). The 2030 pool runs from $625B to
+  $2,750B (was $632B to $2,756B).
+- The labor check still agrees: our wage-premium rent for site labor is $9B
+  in 2027 and $10B in 2028 at P50 (was $11B and $14B), inside
+  SemiAnalysis's $6-11B and $9-16B (`supply/labor/out/labor_outside_check.md`).
+- The chip links, rent now, memory and the Nvidia, Broadcom, turbine and
+  plant-owner checks do not change (none of them reads these two links).
+
+Limits: one lead for all makers and contractors; the lead is ours (E), from
+the gap between the same-year path and Vertiv's Q4 guide; Vertiv is the only
+measured cooling maker, so the check rests on one company's guide.
+
+Files: `supply/rent/build_rent.py` (`drv_at`, the docstring and the
+`lead_years` field in the output), `supply/rent/inputs/rent_inputs.json`
+(`lead_years` and its range on the two links, the forward bases and the
+labor part basis), `supply/rent/out/rent_balance.json`,
+`supply/labor/out/labor_outside_check.json` and `.md`,
+`docgen/gen_rent_tab.py` (the two link notes and the method line),
+`docgen/gen_summary_report.py` (new helper `bne`, so the power side in 2030
+shows 73.5 and is not rounded twice), `report/`, `catalog/out/` (50 assets
+in 297 files; ledger 58 rows).
+
+How to run: the rent chain (section "How to run"; about 15 seconds). No
+gap-model run.
+
+Sources: https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Third-Quarter-2026-with-Net-Sales-Growth-of-61-Organic-Orders-Growth-over-100-and-Diluted-EPS-Growth-of-91-Adjusted-Diluted-EPS-Growth-of-78-Raises-Full-Year-2026-Guidance-Across-All-Key-Metrics/ [F, secondary] ;
+https://www.benzinga.com/node/62664061 [F, secondary] ;
+https://cryptobriefing.com/vertiv-20-22-revenue-growth-2030/ [F, secondary] .
+
 ### Broadcom: what the share price pays for, and the rent model's custom-chip margin (WP73; 2026-12-19)
 
 Result [I]: at $391.05 (close of 18 December 2026) a buyer of Broadcom earns
@@ -10317,8 +10401,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/us_share/bis_check.py` | WP41: the BIS remote-access rule of 19 November 2026 on 2027-2028; loads the head of `model/gap_model_v4.py` (no writes), asserts its base equals `model/results/gap_results_v4.json`, and re-runs the model's draws with the 2027-2028 US share shifted up (central +1.2, half region +2.4, whole region +4.8 points) |
 | `supply/us_share/inputs/bis_check_inputs.json` | Hand-kept inputs of the BIS check: the region's share of H1 2026 chip power (Epoch), the non-US-parent and redirect shares (E), the cases, the rule facts and the sources |
 | `supply/us_share/out/bis_check.json` | Output of the BIS check (base reproduced, US share, US chips, gap, P(chips bind) and idle power by case and year, with deltas; ex_us_surge for scale; verdict and caveats); `bis_check.md` holds its table |
-| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance); (2026-12-19, WP72) a part measured on the latest quarter's run rate is restated to the 2026 average before the volume index goes on, so the 2026 ramp is not counted twice |
-| `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers; from WP43, three PJM backup-rule cases in their forward rent); from WP72, for seven parts, `run_rate_over_2026` (the run rate over the 2026 average) with its range and basis; from WP73, the custom-chip margin now at 58-62% (P50 60%), from Broadcom's 61% chip-segment margin |
+| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance); (2026-12-19, WP72) a part measured on the latest quarter's run rate is restated to the 2026 average before the volume index goes on, so the 2026 ramp is not counted twice; (2026-12-19, WP74) a link with `lead_years` follows the power build ahead of time (function `drv_at`) |
+| `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers; from WP43, three PJM backup-rule cases in their forward rent); from WP72, for seven parts, `run_rate_over_2026` (the run rate over the 2026 average) with its range and basis; from WP73, the custom-chip margin now at 58-62% (P50 60%), from Broadcom's 61% chip-segment margin; from WP74, `lead_years` 0.5 (range 0.25-1.0) on the cooling-gear and contractor links |
 | `supply/rent/out/rent_balance.json` | Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, rent now on the 2026 average (WP72), path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks` |
 | `supply/dram/build_dram.py` | Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model |
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |

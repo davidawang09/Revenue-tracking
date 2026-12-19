@@ -209,7 +209,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.5-15); 2028 $23B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.5-15); 2028 $17B, 2030 $8.5B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "onsite",
@@ -299,7 +299,7 @@
    "p_sets_us_additions": null,
    "status": "tight",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Cooling and in-building electrical gear: rent now about $4.6B a year (3.0-6.8); 2028 $8.0B, 2030 $6.4B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Cooling and in-building electrical gear: rent now about $4.6B a year (3.0-6.8); 2028 $6.1B, 2030 $4.8B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "cowos",
@@ -534,7 +534,7 @@
    "p_sets_us_additions": null,
    "status": "loose",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.5-15); 2028 $23B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.5-15); 2028 $17B, 2030 $8.5B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "onsite",
@@ -624,7 +624,7 @@
    "p_sets_us_additions": null,
    "status": "tight",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Cooling and in-building electrical gear: rent now about $4.6B a year (3.0-6.8); 2028 $8.0B, 2030 $6.4B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Cooling and in-building electrical gear: rent now about $4.6B a year (3.0-6.8); 2028 $6.1B, 2030 $4.8B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "cowos",
@@ -842,7 +842,7 @@
    "p_sets_us_additions": null,
    "status": "loose (short in 20% of runs)",
    "source": "supply/binding_map/out/binding_map.json",
-   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.5-15); 2028 $23B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+   "rent_note": "Site labor and electrical contractors: rent now about $10B a year (6.5-15); 2028 $17B, 2030 $8.5B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
   },
   {
    "link_id": "onsite",

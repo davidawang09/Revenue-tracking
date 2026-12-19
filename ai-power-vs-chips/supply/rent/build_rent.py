@@ -16,7 +16,10 @@ Method
      The money, chip and power drivers grow from the 2026 AVERAGE, so a part measured on the latest quarter's
      run rate is first restated to the 2026 average (its run_rate_over_2026 factor), then grown (WP72,
      2026-12-19; before, those parts grew from the run rate at the 2026-average growth, which counted the
-     2026 ramp twice). Order-book links (turbines) ramp to the margin
+     2026 ramp twice). A link may lead its driver (lead_years f; WP74, 2026-12-19): the volume of year y follows
+     (1 - f) x the driver of y + f x the driver of y + 1, against the base path's 2026 value (2026 is measured); the
+     cooling-gear and contractor links lead the power build by half a year, as makers ship the gear and contractors do
+     the work before the power comes on. Order-book links (turbines) ramp to the margin
      in the order book. Leases carry the yield of the year they were signed.
   3. The price valve. When money sets the chip count (2028-2030), a price cut buys more chips with the
      same money; the script sizes that against the chips-against-power gap.
@@ -93,6 +96,21 @@ DRV = {
     "custom_spend": {y: spend_plat[y]["custom"] / spend_plat[2026]["custom"] for y in YRS},
     "flat": {y: 1.0 for y in YRS},
 }
+
+
+
+def drv_at(F, y):
+    """The driver for year y against the base path's 2026 (= 1). WP74: with lead_years f, the volume of year y follows the
+    driver half a year on, (1 - f) x P(y) + f x P(y + 1), over the base path's (1 - f) x P(2026) + f x P(2027): the 2026
+    volume is measured, so every world counts from the same base. P(2031) carries the 2029-2030 growth (E)."""
+    src = {int(k): float(v) for k, v in F["drv_path"].items()} if "drv_path" in F else DRV[F["driver"]]
+    f = float(F.get("lead_years", 0.0))
+    if not f:
+        return src[y]
+    nxt = src[y + 1] if (y + 1) in src else src[y] * src[y] / src[y - 1]
+    b = DRV[F["driver"]]
+    return ((1.0 - f) * src[y] + f * nxt) / ((1.0 - f) * b[2026] + f * b[2027])
+
 
 # ledger state by link id and year (to print beside the state used for rent)
 led = {}
@@ -215,7 +233,7 @@ def run(over=None):
                     if g is not None:
                         vol = g ** n
                     else:
-                        dv = F["drv_path"][str(y)] if "drv_path" in F else DRV[F["driver"]][y]   # world cases give their own path
+                        dv = drv_at(F, y)   # world cases give their own path; WP74: a link may lead its driver
                         vol = (1.0 + ai * (dv - 1.0)) * rr_ratio    # WP72: grown from the 2026 average, counted against now
                 path[y] = tot * vol * rep
                 # order-book links: the index is against 2026 ORDER prices, not against today's income statement
@@ -239,6 +257,7 @@ def run(over=None):
             "state_used": {str(y): st.get(str(y)) for y in YRS[1:]},
             "ledger_state": {i: {str(y): led.get(i, {}).get(y) for y in YRS if led.get(i, {}).get(y)} for i in L["ledger_ids"]},
             "class": cls, "forward_basis": F["basis"],
+            **({"lead_years": F["lead_years"]} if F.get("lead_years") else {}),
             "rent_path_b": {str(y): q(path[y]) for y in YRS},
             "rent_path_in_ai_bill_b": {str(y): q(path[y] * ai) for y in YRS},
             "spot_index_p50": {str(y): round(spot_p[y], 2) for y in YRS},
