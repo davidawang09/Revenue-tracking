@@ -100,6 +100,7 @@ AV = J("supply/power_street/out/avgo_check.json")          # Broadcom: what the 
 AVI = J("supply/power_street/inputs/avgo_street.json")     # its hand-kept inputs (price, results, guides, outlooks, Street EPS, financing, signals)
 VR = J("supply/power_street/out/vrt_check.json")           # Vertiv: what the share price pays for, against the rent model's cooling-gear link (supply/power_street/vrt_check.py; WP75)
 VRI = J("supply/power_street/inputs/vrt_street.json")      # its hand-kept inputs (price, results, guides, frame, Street targets, signals)
+BOOK = J("supply/power_street/out/book_check.json")          # one view across the checked names: the buyer's return at today's price, by world, against one 10% hurdle (supply/power_street/book_check.py; WP77)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
 U = J("supply/us_share/out/us_share_balance.json")
@@ -1004,6 +1005,7 @@ def sec_decision():
 <p class="kn">Each exposure is hurt in a different world. Numbers are model outputs {lb('E')} across the four worlds; the stance is our inference {lb('I')}.</p>
 {pos}
 <p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1, 4 and 5 compare it with prices for credit, for the turbine makers, the PJM plant owners, Nvidia, Broadcom and Vertiv, and for the memory makers; we have not done this for the other stocks.</p>
+{book_block()}
 <h3>Where we differ from the Street</h3>
 <p>{lb('E')} <b>We see less money for chips than the Street does.</b> Buyers’ budgets fund about ${hue(n7['funded_b_p10_p50_p90'][1])}B of Nvidia data-center revenue in calendar 2027 and ${hue(n8['funded_b_p10_p50_p90'][1])}B in 2028.</p>
 <ul class="pts">
@@ -1684,6 +1686,67 @@ def _vr_sales_share():
     share = (D_(b["sales_to_frame_end"]) - D_(b["margin_to_frame"])) / gap
     assert Decimal("0.6") <= share <= Decimal("0.73"), share     # the text says "about two thirds"
     return share
+
+
+def book_block():
+    """One view across the checked names (WP77): the buyer's return a year at today's price on our P50 map, with no rent after
+    our path (k = 0) and with the last path-year rent kept, in each world, against one 10% hurdle (from the display block of
+    book_check.json, each number rounded once from the raw values; the short stances and tests are hand-kept in book_inputs.json)."""
+    d, N = BOOK["display"], BOOK["names"]
+    R = {x["id"]: x for x in d["rows"]}
+    WL = {"Money caps chips, power is slow": "when money caps chips and power is slow", "power is slow": "when power is slow"}
+    LINK = {"nvda": "nvda-street", "avgo": "avgo-street", "vrt": "vrt-street", "gev": "turbine-street", "sie": "turbine-street",
+            "ceg": "ipp-street", "vst": "ipp-street", "tln": "ipp-street", "nrg": "ipp-street", "mu": "memory-street"}
+    IPP = ("ceg", "vst", "tln", "nrg")
+    WORD = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine"}
+
+    def p1(x):
+        return hu(x, 1) + "%"
+
+    def price(i):
+        x = R[i]
+        cur = "EUR " if x["currency"].startswith("EUR") else "$"
+        v = Decimal(str(x["price"]))
+        txt = cur + hu(v, 0 if v == v.to_integral_value() else 2)
+        return f"{txt} ({_ts_date(x['price_date'])}{', estimate' if N[i]['price_label'] == 'E' else ''})"
+
+    def names(g):
+        ns = [R[i]["name"] for i in BOOK["groups"][g]["names"]]
+        return ", ".join(ns[:-1]) + " and " + ns[-1]
+
+    rows = []
+    for x in d["rows"]:
+        i = x["id"]
+        if x["worst_label"] == "the same in all four":
+            w = f"{p1(x['weighted_pct']['k0'])} (the same in all four)"
+        else:
+            w = f"{p1(x['weighted_pct']['k0'])} ({p1(x['worst_pct']['k0'])} {WL[x['worst_label']]})"
+        rows.append([f'<a href="#{LINK[i]}">{x["name"]}</a>, {price(i)}', f"{p1(x['k0_pct'])} / {p1(x['kept_pct'])}", w,
+                     hu(x["k_hurdle"], 2) + ("*" if i in IPP else ""), N[i]["test_short"].replace("'", RSQ),
+                     N[i]["stance_short"].replace("'", RSQ)])
+    t = table(["Name, price (date)", f"Return a year on our P50, k = 0 / rent kept {lb('E')}",
+               f"Over the four worlds, k = 0: weighted (worst) {lb('E')}", f"Rent kept that 10% needs (k) {lb('E')}",
+               "Next dated test", f"Stance {lb('I')}"],
+              rows, num=(1, 3), colw=["19%", "13%", "20%", "10%", "18%", "20%"])
+    side = d["side_mean_k0_by_world_pct"]
+    pw = side["power"].values()
+    pr = {(q["long"], q["short"]): q for q in BOOK["pairs_every_world"]}
+    na, sg_ = pr[("nvda", "avgo")], pr[("sie", "gev")]
+    assert na["fails_on_cross_case"] and not sg_["fails_on_cross_case"]
+    assert sg_["min_gap_pct"]["k0"] == sg_["max_gap_k0_pct"]       # the text says "in every world" with one number
+    mu, nv, av = R["mu"], R["nvda"], R["avgo"]
+    st = len(BOOK["stale_prices"])
+    return f"""
+<h3 id="book">One view across the checked names (as of {AS_OF})</h3>
+<p>{lb('I')} <b>At today{RSQ}s prices {WORD[len(BOOK['groups']['clears']['names'])].lower()} of the ten checked names clear 10% a year with no scarcity rent after our path: {names('clears')}. Their return comes from their other businesses and from rent that is already locked (PJM{RSQ}s price collar to May 2030; Siemens Energy{RSQ}s order book). {names('only_if_rent_lasts')} clear 10% only if part of their rent lasts after our path. {names('does_not_clear')} miss 10% even if the rent is kept for good.</b> Each market check now gives the same measure: the return a year that a buyer earns at today{RSQ}s price on our P50 map (the discount rate at which the value equals the price), with no rent after our path (k = 0) and with the last path-year rent kept for good. One hurdle for all ten names: {pc(BOOK['hurdle'])} a year, the cost of equity that most of the checks use. It is a screen, not each company{RSQ}s cost of capital: the plant owners carry debt, and NRG is mostly retail power, which the market prices at a higher return.</p>
+{keep(t)}
+<p class="note aft">* The plant owners{RSQ} k is a share of the capacity rent at the cap. Our P50 keeps 0.9 of it, so {LDQ}rent kept{RDQ} for them is our P50 held. For Constellation and NRG, k is not a useful reading: their prices rest on other businesses. Micron{RSQ}s {LDQ}rent kept{RDQ} is a sale at the end of fiscal 2030 at 10{TIMES} earnings that stay at the fiscal 2030 level, about eight times its EPS at normal margins: an upper bound, not a case. {WORD[st]} of the ten prices are more than a week old. Source: <code>supply/power_street/out/book_check.json</code>.</p>
+<ul>
+<li><b>The world view sits on the chip side</b> {lb('I')}. At k = 0 the three chip names (Nvidia, Broadcom, Micron) average {p1(side['chips']['ample_arrives'])} a year when money is ample and power arrives, and {p1(side['chips']['caps_slow'])} when money caps chips and power is slow. The seven power-side names average {hu(min(pw), 1)}{NDASH}{p1(max(pw))} in every world: the rent model gives the turbine and capacity rent the same in all four worlds, and Vertiv moves {hu(R['vrt']['world_spread_k0_pct'], 1)} points.</li>
+<li><b>Two pairs hold in every world on our map</b> {lb('I')}. Nvidia over Broadcom: {hu(na['min_gap_pct']['k0'], 1)}{NDASH}{hu(na['max_gap_k0_pct'], 1)} points a year at k = 0 in each world, and {hu(na['company_views_pct']['k0'], 1)} points on each company{RSQ}s own outlook; it fails when Broadcom meets its own outlook with the rent kept ({p1(av['company_pct']['kept'])}, against {p1(nv['kept_pct'])} for Nvidia on our path). Siemens Energy over GE Vernova: {hu(sg_['min_gap_pct']['k0'], 1)} points in every world and {hu(sg_['company_views_pct']['k0'], 1)} on their own margins, and it holds when GE Vernova meets its own margins. Conviction is low on both.</li>
+<li><b>Micron has the most torque to the world</b> {lb('I')}: {p1(mu['k0_pct'])} a year at k = 0 on our P50, {p1(mu['worlds_pct']['ample_arrives']['k0'])} when money is ample and power arrives (the memory shortage lasts to 2030) and {p1(mu['worlds_pct']['caps_slow']['k0'])} when money caps chips and power is slow. The weighted mean is {p1(mu['weighted_pct']['k0'])}, but one world carries it (a spread of {hu(mu['world_spread_k0_pct'], 1)} points), so the stance stays no position.</li>
+<li><b>What to do</b> {lb('I')}. No new outright long in the {WORD[len(BOOK['groups']['only_if_rent_lasts']['names']) + len(BOOK['groups']['does_not_clear']['names'])].lower()} names that miss 10% with no rent after our path: {names('only_if_rent_lasts')} need part of their rent to last, and {names('does_not_clear')} miss 10% even with it kept. The {WORD[len(BOOK['groups']['clears']['names'])].lower()} that clear do so on locked rent and other businesses: Siemens Energy only as a pair over GE Vernova, and the plant owners{RSQ} variant (Vistra, Talen) waits on PJM{RSQ}s result of 22 December. Refresh the old prices before acting on any row. <b>Conviction:</b> medium that the three groups hold; low on each pair.</li>
+</ul>"""
 
 
 def street_vertiv():

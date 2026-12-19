@@ -41,6 +41,8 @@ Consensus 2027: 1072.9 (3Q26 run rate 774.3).
 - Value per share, no rent after FY2030: base 610 (496-718), bear 505 (409-597), makers 957 (780-1126), half 477 (386-564).
 - Value per share, FY2030 EPS holds: base 1544 (1196-1878), bear 956 (747-1156), makers 3686 (2822-4513), half 947 (738-1147).
 - At 678.07 the price pays for this EPS from FY2031 (share of the case's FY2030 rent kept): base 28.4 (7.3%), bear 44.9 (38.4%), makers -18.6 (-10.2%), half 48.8 (42.8%).
+- Buyer's return a year at 678.07 (WP77; 10x and 0.875; sold at 10x the EPS from FY2031 at the end of FY2030), no rent after FY2030 / FY2030 EPS holds: base 4.6% / 46.8%, bear -3.9% / 24.7%, makers 29.0% / 92.0%, half -5.9% / 23.9%.
+- The same by world (the rent model's memory case in each): caps_arrives (base, 35.8%) 4.6% / 46.8%, ample_arrives (makers, 29.3%) 29.0% / 92.0%, ample_slow (base, 15.8%) 4.6% / 46.8%, caps_slow (bear, 19.3%) -3.9% / 24.7%; probability-weighted mean 10.1% / 55.8%; the return on the probability-weighted value 11.0% / 60.5%.
 - Lowest FY2030 operating margin across the cases: 57.5% (bear).
 
 Checks failed: 0

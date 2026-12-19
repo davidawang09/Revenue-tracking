@@ -1,0 +1,81 @@
+# One view across the checked names: the buyer's return at today's price on our map (as of 2026-12-19)
+
+Reads the six market-check outputs (supply/power_street/out/*_check.json and supply/dram/out/street_check.json). Returns are E, each check's display value (rounded half-up once from its raw value); the groups, pairs and stances are I. Source: supply/power_street/book_check.py.
+
+k = 0: no scarcity rent after our path. Kept: the last path year's rent kept for good (k = 1; for the plant owners k = 0.9, the rent model's 2030 P50, as their k is a share of the rent at the cap). Hurdle: 10% for all ten names. The cost of equity that the Nvidia, Broadcom, Vertiv, plant-owner and memory checks use (10%). The turbine check values the enterprise at a central 9% and also gives k at 10% (WP77). One rate for all ten names: a screen, not each company's cost of capital (I). The plant owners carry debt and NRG is mostly retail power, which the market prices at a higher return.
+
+## Clears 10% with no rent after the path
+
+| Rank | Name | Price (date) | Return, k = 0 / kept | Range at k = 0 | Worlds, weighted (worst), k = 0 | k for 10% | Next dated test |
+|---|---|---|---|---|---|---|---|
+| 1 | NRG (NRG) | $97.08 (2026-12-09, old) | 16.1% / 17.4% | none (locked to May 2030) | 16.1% (the same in all four) | -3.39 | 22 December 2026, after 4 p.m. ET |
+| 2 | Talen (TLN) | $378.56 (2026-12-09, old) | 11.4% / 13.9% | none (locked to May 2030) | 11.4% (the same in all four) | -0.48 | 22 December 2026, after 4 p.m. ET |
+| 3 | Siemens Energy (ENR) | EUR 123.02 (2026-12-11, old) | 10.9% / 12.3% | 10.9% to 11.0% | 10.9% (the same in all four) | -0.64 | February 2027 (date not set) |
+| 4 | Vistra (VST) | $137.04 (2026-12-09, old) | 10.2% / 11.4% | none (locked to May 2030) | 10.2% (the same in all four) | -0.10 | 22 December 2026, after 4 p.m. ET |
+
+## Clears 10% only if the rent lasts
+
+| Rank | Name | Price (date) | Return, k = 0 / kept | Range at k = 0 | Worlds, weighted (worst), k = 0 | k for 10% | Next dated test |
+|---|---|---|---|---|---|---|---|
+| 5 | Nvidia (NVDA) | $119.22 (2026-12-15) | 8.9% / 10.8% | 7.1% to 11.3% | 9.3% (Money caps chips, power is slow: 8.1%) | 0.57 | late February 2027 (date not set) |
+| 6 | Micron (MU) | $678.07 (2026-12-07, old) | 4.6% / 46.8% | -3.9% to 29.0% | 10.1% (Money caps chips, power is slow: -3.9%) | 0.07 | from 22 December 2026; FQ2 in late March 2027 |
+
+## Does not clear 10% even if the rent is kept for good
+
+| Rank | Name | Price (date) | Return, k = 0 / kept | Range at k = 0 | Worlds, weighted (worst), k = 0 | k for 10% | Next dated test |
+|---|---|---|---|---|---|---|---|
+| 7 | GE Vernova (GEV) | $744.00 (2026-12-16) | 7.0% / 9.1% | 7.0% to 7.1% | 7.0% (the same in all four) | 1.50 | from 28 January 2027 (date not set) |
+| 8 | Constellation (CEG) | $243.23 (2026-12-07, old) | 6.8% / 7.8% | none (locked to May 2030) | 6.8% (the same in all four) | 2.98 | 22 December 2026, after 4 p.m. ET |
+| 9 | Broadcom (AVGO) | $391.05 (2026-12-18) | 6.6% / 9.8% | 6.0% to 7.3% | 6.6% (Money caps chips, power is slow: 6.0%) | 1.08 | early March 2027 (date not set) |
+| 10 | Vertiv (VRT) | $181.00 (2026-12-16) | 4.9% / 7.0% | 4.6% to 5.2% | 4.6% (power is slow: 3.9%) | 2.75 | February 2027 (date not set) |
+
+## By world, k = 0
+
+| Name | caps_arrives (35.8%) | ample_arrives (29.2%) | ample_slow (15.8%) | caps_slow (19.2%) | Weighted | Basis |
+|---|---|---|---|---|---|---|
+| NRG | 16.1% | 16.1% | 16.1% | 16.1% | 16.1% | the same in all four worlds (the rent model's capacity rent) |
+| Talen | 11.4% | 11.4% | 11.4% | 11.4% | 11.4% | the same in all four worlds (the rent model's capacity rent) |
+| Siemens Energy | 10.9% | 10.9% | 10.9% | 10.9% | 10.9% | the same in all four worlds (the rent model's turbine rent) |
+| Vistra | 10.2% | 10.2% | 10.2% | 10.2% | 10.2% | the same in all four worlds (the rent model's capacity rent) |
+| Nvidia | 8.8% | 10.6% | 9.3% | 8.1% | 9.3% | the check's four worlds |
+| Micron | 4.6% | 29.0% | 4.6% | -3.9% | 10.1% | the rent model's memory case in each world |
+| GE Vernova | 7.0% | 7.0% | 7.0% | 7.0% | 7.0% | the same in all four worlds (the rent model's turbine rent) |
+| Constellation | 6.8% | 6.8% | 6.8% | 6.8% | 6.8% | the same in all four worlds (the rent model's capacity rent) |
+| Broadcom | 6.5% | 7.3% | 6.5% | 6.0% | 6.6% | the check's four worlds |
+| Vertiv | 5.0% | 5.0% | 3.9% | 3.9% | 4.6% | power arrives / power is slow (both money worlds in each) |
+
+Mean of the chip-side names by world, k = 0: caps_arrives 6.6%, ample_arrives 15.6%, ample_slow 6.8%, caps_slow 3.4%; power-side names: caps_arrives 9.6%, ample_arrives 9.6%, ample_slow 9.5%, caps_slow 9.5%.
+Micron, the return on the probability-weighted value (not the mean of the returns): 11.0% at k = 0, 60.5% kept.
+
+## Pairs that hold in every world (I)
+
+A beats B in all four worlds, at k = 0 and kept, within the same layer of the chain (all pairs across layers are in the JSON). Smallest gap by world (points), and the gap on the companies' own views where both have one.
+
+| Long | Short | Smallest gap, k = 0 / kept | Largest gap, k = 0 | On the company views, k = 0 / kept | Cross case: long on our path, short on its own view |
+|---|---|---|---|---|---|
+| Nvidia | Broadcom | 2.1 / 1.0 | 3.3 | 2.1 / 1.2 | 1.1 / -1.0 |
+| Siemens Energy | GE Vernova | 3.9 / 3.2 | 3.9 | 4.2 / 4.8 | 4.0 / 4.1 |
+| Vistra | Constellation | 3.4 / 3.6 | 3.4 | n/a | n/a |
+| Talen | Constellation | 4.6 / 6.1 | 4.6 | n/a | n/a |
+| Talen | Vistra | 1.2 / 2.5 | 1.2 | n/a | n/a |
+| NRG | Constellation | 9.3 / 9.6 | 9.3 | n/a | n/a |
+| NRG | Vistra | 5.9 / 6.0 | 5.9 | n/a | n/a |
+| NRG | Talen | 4.7 / 3.5 | 4.7 | n/a | n/a |
+
+## Stances (I) and constructions
+
+- NRG: No position on the capacity rent: most of the cash flow is retail power and home services, which the market prices at a higher return (k is not a useful reading). Construction: as Constellation. Hurt most: No world: the rent model gives the capacity rent in all four worlds; the risk is policy (the collar, the backstop). Next test: PJM's 2029/30 auction result, then the 4Q26 results and 2027-2028 guides (WORKPLAN row 88 (a), (c)) (22 December 2026, after 4 p.m. ET).
+- Talen: The variant, and the most exposed: the rent is 41% of its 2027 cash flow; low conviction, no change to the call. Construction: as Constellation. Hurt most: No world: the rent model gives the capacity rent in all four worlds; the risk is policy (the collar, the backstop). Next test: PJM's 2029/30 auction result; FERC's order on the backstop rules; any filing to extend the collar (WORKPLAN row 88 (a)) (22 December 2026, after 4 p.m. ET).
+- Siemens Energy: The same order-book rent at k of about 0; a relative position over GE Vernova has low conviction (the wind business, the plan risk, search-text data). Construction: as GE Vernova, on the Gas Services segment. Hurt most: No world: the rent model gives the turbine rent in all four worlds. Next test: Q1 FY2027 results: the Gas Services margin against the 18-20% guide (WORKPLAN row 86 (g)) (February 2027 (date not set)).
+- Vistra: The variant: the price pays for about none of the rent after the collar, our P50 keeps 0.9 of it; but k is set by policy; low conviction, no change to the call. Construction: as Constellation. Hurt most: No world: the rent model gives the capacity rent in all four worlds; the risk is policy (the collar, the backstop). Next test: PJM's 2029/30 auction result; FERC's order on the backstop rules; any filing to extend the collar (WORKPLAN row 88 (a)) (22 December 2026, after 4 p.m. ET).
+- Nvidia: No position on our money view alone: the short side is in the price, and a long needs Nvidia's outlook or the money-ample worlds; the edge is small. Construction: data-center revenue on our money path with the rent model's margin to 2030, then a perpetuity at 2% growth; k = the share of the 2030 rent kept after 2030. Hurt most: Money caps chips and power is slow. Next test: Q4 FY2027 results and the Q1 FY2028 guide: about $134B on our money path, about $142B on Nvidia's outlook (WORKPLAN row 89 (a)) (late February 2027 (date not set)).
+- Micron: No position: the price pays for our base with almost no rent after fiscal 2030, so the stock is cheap only if memory rent lasts; each earlier peak reversed in 4-6 quarters. Construction: our EPS by fiscal year on the memory path to FY2030 (times a cash conversion of 0.875), then a sale at 10x the EPS from FY2031; k = 0: that EPS at normal margins, k = 1: the FY2030 EPS held. The four worlds carry the rent model's memory case (base, the shortage to 2030, the turn in 4Q27). Hurt most: Money caps chips and power is slow (the memory turn in 4Q27). Next test: the share price after the 17 December results and the consensus after them (WORKPLAN row 46 (e)); then the FQ2 FY2027 results (from 22 December 2026; FQ2 in late March 2027).
+- GE Vernova: No new long on the turbine rent at this price: the price already pays for our 2030 turbine rent kept for good. Construction: cash flow on our turbine path to 2030 (other segments at the company's targets), two more order-book years with the 2030 rent, then a perpetuity at 3% growth on the enterprise value with no net cash; k = the share of the 2030 rent kept after the order book. Hurt most: No world: the rent model gives the turbine rent in all four worlds. Next test: Q4 2026 results: the 2027 Power guide and the 2026 change in the margin in the equipment backlog against the bar of 11.2-11.7 points (WORKPLAN rows 86 (f), 87 (e), (f)) (from 28 January 2027 (date not set)).
+- Constellation: No position: the price rests on nuclear contracts, growth and a low required return, not on the capacity rent (k is not a useful reading). Construction: the company's free-cash-flow guides with PJM capacity rent by path to May 2030, then a perpetuity at 1% growth; k = the share of the rent at the cap kept after the collar ends (our P50 keeps 0.9 of it). Hurt most: No world: the rent model gives the capacity rent in all four worlds; the risk is policy (the collar, the backstop). Next test: PJM's 2029/30 auction result, then the 4Q26 results and 2027-2028 guides (WORKPLAN row 88 (a), (c)) (22 December 2026, after 4 p.m. ET).
+- Broadcom: No new long on our money view; no short on valuation alone: a short needs Broadcom to cut its fiscal 2028 view toward ours. Construction: AI revenue on our money path with the rent model's custom-chip margin to 2030, then a 5-year fade; k = the share of the 2030 AI rent kept after 2030. Hurt most: Money caps chips and power is slow. Next test: Q1 FY2027 results and the Q2 AI guide: about $29.3B on our money path; the fiscal 2028 AI view against $166B (ours) and $230B (its September view) (WORKPLAN row 91 (a), (b)) (early March 2027 (date not set)).
+- Vertiv: No long; no short before the 2027 sales guide, because our 2027 sales are above the frame's; the gap is in 2029-2030. Construction: sales on the rent model's cooling-gear link (half a year ahead of our power path) with its margin to 2030, then a 5-year fade; k = the share of the 2030 excess margin kept after 2030. Hurt most: Power is slow. Next test: Q4 2026 results and the 2027 sales guide: about $19.2B on our link path, about $17.7B for the frame (WORKPLAN row 93 (a)) (February 2027 (date not set)).
+
+Prices older than 7 days at 2026-12-19: NRG (2026-12-09), Talen (2026-12-09), Siemens Energy (2026-12-11), Vistra (2026-12-09), Micron (2026-12-07), Constellation (2026-12-07).
+Rent by world in the rent model, max / min - 1 (the links taken as the same in all four worlds): generation_owners 2027 0.0%, 2028 0.0%, 2030 0.0%; turbines 2027 0.0%, 2028 0.0%, 2030 0.8%.
+
+Checks failed: 0 []

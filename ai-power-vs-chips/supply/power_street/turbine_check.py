@@ -37,6 +37,11 @@ Method
      for 2027 deliveries). The bar is the X at which the 2029-2030 Power margin meets our P50 path; k, the steady margin
      and the value follow for each X in the input. Check: the company's own 2028 outlook implies a pass-through near
      the 2028 equipment share.
+  7. Buyer's return (WP77): the discount rate at which the value with k = 0 (no rent after the order book) and
+     with k = 1 (the 2030 rent kept for good) equals the enterprise value, at central growth and cash conversion,
+     no net cash. It needs no discount rate as an input, so the book check (book_check.py) can set it beside the
+     other market checks. The book check also reads k at a 10% rate (HURDLE), the rate the other checks use; the
+     central rate here stays 9%.
 
 Labels: inputs carry their own labels in turbine_street.json (F, F2, E); every number computed here is E.
 Reads: supply/power_street/inputs/turbine_street.json; supply/rent/inputs/rent_inputs.json;
@@ -323,6 +328,32 @@ def growth_for(co, cid, k_target, rate=R_MID, net="none", case=None, raw=False):
     return (lo + hi) / 2 if raw else r((lo + hi) / 2, 4)
 
 
+def irr_for(co, cid, k, g=G_MID, net="none", case=None):
+    """WP77: the discount rate at which the value with k equals the enterprise value (the buyer's return a year at
+    today's price), at central growth and cash conversion. Bisection between g + 0.5 point and 60%; None outside."""
+    c = CO[co]
+    case = CASES[co][cid] if case is None else case
+    ev = ev_of(co, net=net)
+    lo, hi = g + 0.005, 0.60
+
+    def f(rate):
+        return value(case["earnings_b"], case["rent_2030_b"], k, rate, g, c["conv"][1], c["tm"]) - ev
+    if f(lo) < 0 or f(hi) > 0:
+        return None
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if f(mid) > 0:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+IRR = {co: {cid: {"k0": irr_for(co, cid, 0.0), "k1": irr_for(co, cid, 1.0)} for cid in CASES[co]} for co in CO}
+HURDLE = 0.10   # WP77: the hurdle of the other market checks (Nvidia, Broadcom, Vertiv, plant owners, Micron)
+K_HURDLE = {co: {cid: case_row(co, cid, rate=HURDLE, raw=True)["k"] for cid in CASES[co]} for co in CO}
+
+
 def grid(co, cid, raw=False):
     c = CO[co]
     case = CASES[co][cid]
@@ -386,6 +417,8 @@ for co in CO:
                    "cases": T["cases"], "sensitivities": T["sensitivities"], "grid_ours_p50": T["grid_ours_p50"],
                    "grid_company": T["grid_company"], "k_by_rate_and_growth_ours_p50": rate_growth_table(co, "ours_p50"),
                    "growth_needed": T["growth_needed"],
+                   "irr": {cid: {kk: None if v is None else r(v, 4) for kk, v in d.items()} for cid, d in IRR[co].items()},
+                   "k_at_10pct": {cid: r(v, 3) for cid, v in K_HURDLE[co].items()},
                    "paths": paths, "timing": {"flows_years": {y: r(t, 3) for y, t in c["tm"]["flows"].items()},
                                               "first_year_share": r(c["tm"]["first_share"], 3), "note": c["tm"]["note"]}}
 
@@ -535,6 +568,22 @@ check("value rises with k for every case", all(case_row(co, cid)["value_per_shar
 kn = [case_row("gev", "ours_p50")["k"]] + [case_row("gev", "ours_p50", case=NORMAL_CASES["gev"][sid])["k"]
                                             for sid in ("normal_at_2024_margin", "normal_at_2025_margin")]
 check("GE Vernova: k rises as the normal margin rises (11% < 12.5% < 14.7%)", kn[0] < kn[1] < kn[2], kn)
+_irr_ok = []
+for co in CO:
+    for cid in CASES[co]:
+        i0, i1, k_ = IRR[co][cid]["k0"], IRR[co][cid]["k1"], case_row(co, cid, raw=True)["k"]
+        _irr_ok.append(i0 is not None and i1 is not None and i1 > i0
+                       and ((i0 <= R_MID <= i1) if 0 <= k_ <= 1 else (i1 < R_MID if k_ > 1 else i0 > R_MID)))
+check("buyer's return (WP77): k = 1 above k = 0 in every case, and the two bracket the central rate as k does", all(_irr_ok),
+      {co: {cid: [r(IRR[co][cid]["k0"], 4), r(IRR[co][cid]["k1"], 4)] for cid in CASES[co]} for co in CO})
+_k10_ok = []
+for co in CO:
+    for cid in CASES[co]:
+        k9, k10 = case_row(co, cid, raw=True)["k"], K_HURDLE[co][cid]
+        i0, i1 = IRR[co][cid]["k0"], IRR[co][cid]["k1"]
+        _k10_ok.append(k10 > k9 and ((i0 <= HURDLE <= i1) if 0 <= k10 <= 1 else (i1 < HURDLE if k10 > 1 else i0 > HURDLE)))
+check("k at the 10% hurdle (WP77): above k at the central 9% in every case, and on the side of the buyer's return", all(_k10_ok),
+      {co: {cid: r(K_HURDLE[co][cid], 3) for cid in CASES[co]} for co in CO})
 check("terminal growth below the discount rate on the whole grid", max(GROWTHS + [G_TAIL]) < min(RATES), [max(GROWTHS + [G_TAIL]), min(RATES)])
 check("backlog reading: the company's 2028 outlook implies a pass-through within 0.1 of the 2028 equipment share",
       abs(PASS_OUTLOOK - EQ_SHARE["2028"]) <= 0.1, [r(PASS_OUTLOOK, 3), r(EQ_SHARE["2028"], 3)])
@@ -577,6 +626,8 @@ def show(co):
         "earnings_b": {y: r(v, 1) for y, v in case["ours_p50"]["earnings_b"].items()},
         "earnings_company_b": {y: r(v, 1) for y, v in case["company"]["earnings_b"].items()},
         "market_value_b": r(ev_of(co), 1),
+        "irr_pct": {cid: {kk: None if v is None else r(100 * v, 1) for kk, v in IRR[co][cid].items()} for cid in cs},
+        "k_at_10pct": {cid: r(K_HURDLE[co][cid], 2) for cid in cs},
     }
 
 
@@ -645,6 +696,11 @@ for co in CO:
             CASE_TEXT[cid], pct(row["margin_2030"]), hu(row["rent_2030_b"], 2), hu(row["k"], 2),
             ", ".join("%s %s" % (s_, pct(v_)) for s_, v_ in row["implied_steady_margin_by_segment"].items()),
             cur, hu(row["value_per_share_k0"], 0), cur, hu(row["value_per_share_k1"], 0), hu(row["price_over_value_k0"], 2)))
+    L += ["", "Buyer's return a year at today's price (WP77; central growth and cash conversion, no net cash), k = 0 / k = 1: %s." % (
+        "; ".join("%s %s / %s" % (cid, "n/a" if v["k0"] is None else pct(v["k0"]), "n/a" if v["k1"] is None else pct(v["k1"]))
+                  for cid, v in IRR[co].items())),
+          "k at a 10%% rate (the hurdle of the other market checks; WP77): %s." % "; ".join(
+              "%s %s" % (cid, hu(v, 2)) for cid, v in K_HURDLE[co].items())]
     gn = rw["growth_needed"]
     L += ["", "Long-run growth at which the price needs no rent after the order book (and the full 2030 rent), at r = %s: %s." % (
         pct(R_MID, 0), "; ".join("%s %s (%s)" % (cid, "n/a" if v["no_rent_after_lock"] is None else pct(v["no_rent_after_lock"]),
@@ -727,4 +783,6 @@ for co in CO:
 print("multiples:", json.dumps(MULT))
 print("growth needed:", {co: RESULTS[co]["growth_needed"] for co in CO})
 print("orders floor 2027 GW:", r(orders_floor_2027, 1))
+print("buyer's return k0/k1:", {co: {cid: [r(v["k0"], 4), r(v["k1"], 4)] for cid, v in IRR[co].items()} for co in CO})
+print("k at 10%:", {co: {cid: r(v, 3) for cid, v in K_HURDLE[co].items()} for co in CO})
 print("checks failed %d" % len(failed), failed)

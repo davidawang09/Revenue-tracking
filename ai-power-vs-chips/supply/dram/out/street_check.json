@@ -891,6 +891,169 @@
     "ours": 4.14,
     "ws25": 3.97
    }
+  },
+  "buyer_return_at_price": {
+   "_note": "WP77 (2026-12-19). The buyer's return a year at the price 678.07: the discount rate at which the value from our case (10x, cash conversion 0.875) equals the price. normal = no rent after FY2030 (k = 0); hold = the FY2030 EPS holds (k = 1). The buyer holds to the end of FY2030 and sells at 10x the EPS from FY2031. at_price_range: the same at the 4 Dec close (727.00; lower return) and at the low of the range after the downgrade (650.00; higher return). E.",
+   "by_case": {
+    "base": {
+     "normal": 0.0458,
+     "hold": 0.4683
+    },
+    "bear": {
+     "normal": -0.0389,
+     "hold": 0.2473
+    },
+    "makers": {
+     "normal": 0.2898,
+     "hold": 0.9197
+    },
+    "half": {
+     "normal": -0.0593,
+     "hold": 0.2392
+    }
+   },
+   "at_price_range": {
+    "base": {
+     "normal": [
+      0.0128,
+      0.0667
+     ],
+     "hold": [
+      0.43,
+      0.4923
+     ]
+    },
+    "bear": {
+     "normal": [
+      -0.0673,
+      -0.0209
+     ],
+     "hold": [
+      0.2149,
+      0.2676
+     ]
+    },
+    "makers": {
+     "normal": [
+      0.2475,
+      0.3167
+     ],
+     "hold": [
+      0.8704,
+      0.9506
+     ]
+    },
+    "half": {
+     "normal": [
+      -0.0861,
+      -0.0423
+     ],
+     "hold": [
+      0.2079,
+      0.2589
+     ]
+    }
+   },
+   "price": 678.07,
+   "price_basis": "4 Dec close less the 7 Dec move; an old price (the check is as of 2026-12-18)",
+   "by_world": {
+    "caps_arrives": {
+     "p_world": 0.3575,
+     "case": "base",
+     "normal": 0.0458,
+     "hold": 0.4683
+    },
+    "ample_arrives": {
+     "p_world": 0.2925,
+     "case": "makers",
+     "normal": 0.2898,
+     "hold": 0.9197
+    },
+    "ample_slow": {
+     "p_world": 0.1575,
+     "case": "base",
+     "normal": 0.0458,
+     "hold": 0.4683
+    },
+    "caps_slow": {
+     "p_world": 0.1925,
+     "case": "bear",
+     "normal": -0.0389,
+     "hold": 0.2473
+    }
+   },
+   "worlds_weighted": {
+    "normal": {
+     "weighted_mean": 0.1009,
+     "of_weighted_value": 0.1098
+    },
+    "hold": {
+     "weighted_mean": 0.5577,
+     "of_weighted_value": 0.6047
+    }
+   },
+   "k_at_10pct": {
+    "base": 0.0734,
+    "bear": 0.3839,
+    "makers": -0.1024,
+    "half": 0.4278
+   },
+   "display_pct": {
+    "_about": "Rounded half-up once from the raw values, to the places that the book check, the doc and the report show.",
+    "by_case": {
+     "base": {
+      "normal": 4.6,
+      "hold": 46.8
+     },
+     "bear": {
+      "normal": -3.9,
+      "hold": 24.7
+     },
+     "makers": {
+      "normal": 29.0,
+      "hold": 92.0
+     },
+     "half": {
+      "normal": -5.9,
+      "hold": 23.9
+     }
+    },
+    "by_world": {
+     "caps_arrives": {
+      "normal": 4.6,
+      "hold": 46.8
+     },
+     "ample_arrives": {
+      "normal": 29.0,
+      "hold": 92.0
+     },
+     "ample_slow": {
+      "normal": 4.6,
+      "hold": 46.8
+     },
+     "caps_slow": {
+      "normal": -3.9,
+      "hold": 24.7
+     }
+    },
+    "worlds_weighted": {
+     "normal": {
+      "weighted_mean": 10.1,
+      "of_weighted_value": 11.0
+     },
+     "hold": {
+      "weighted_mean": 55.8,
+      "of_weighted_value": 60.5
+     }
+    },
+    "k_at_10pct": {
+     "base": 0.07,
+     "bear": 0.38,
+     "makers": -0.1,
+     "half": 0.43
+    }
+   },
+   "worlds_note": "by_world: the rent model's memory case in each world (base; the shortage to 2030 = makers; the turn in 4Q27 = bear). weighted_mean: the probability-weighted mean of the four returns, as the Nvidia, Broadcom and Vertiv checks show it; of_weighted_value: the rate at which the probability-weighted value equals the price."
   }
  },
  "checks": {
@@ -903,6 +1066,8 @@
   "price_paths_match_ws25_year_averages": true,
   "case_rent_per_bit_within_10pct_of_ws25": true,
   "normal_margin_eps_below_case_eps": true,
+  "buyer_return_hold_above_normal_and_matches_value": true,
+  "buyer_return_worlds_cover_the_rent_model": true,
   "sources_all_known": true,
   "sources_all_used": true,
   "sources_https_or_repo": true

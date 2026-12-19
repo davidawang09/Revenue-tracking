@@ -38,6 +38,14 @@ Method
      memory price that gives the implied EPS in FY2030, and the rent model's 2030 memory rent (WS25
      base; was the rule). Value per share from our cases: our EPS to FY2030 (times the cash
      conversion), then 10x either the EPS at normal margins or the FY2030 EPS, on the same grid.
+  6. WP77 (2026-12-19): the buyer's return a year at the price (4 Dec close less the 7 Dec move): the discount
+     rate at which the value from our case (central multiple and cash conversion) equals the price, with no
+     rent after FY2030 (normal) or with the FY2030 EPS held (hold). It is the return to a buyer who holds to the
+     end of FY2030 and then sells at 10x the EPS from FY2031; the other market checks use a perpetuity. By world:
+     each of the rent model's four worlds carries a memory case (build_rent.py: the shortage to 2030 where money
+     is ample and power arrives, the turn in 4Q27 where money caps chips and power is slow, the base elsewhere),
+     which are the makers, bear and base cases here; the probability-weighted mean of the four returns, and the
+     return on the probability-weighted value.
 
 Labels: inputs from memory_street.json are F2 (search results); everything computed here is E.
 Reads: supply/dram/inputs/memory_street.json; supply/dram/out/dram_balance.json (WS24 and ws25_2029_2030);
@@ -472,6 +480,55 @@ GRID3 = list(itertools.product(VAL["discount_rate"], VAL["terminal_pe"], VAL["ca
 sc_c = price_scale_for_eps("base", "FY2030", central)
 dr30 = total(CASES["base"]["price"]["dram"], FY["FY2030"]) / 12
 TERM = {c: terminal_eps_at(c, p_after, *CEN) for c in CASES}
+
+
+def irr_ours(case, after, price=None):
+    """WP77: the discount rate at which value_ours (central multiple and cash conversion) equals the share price: the
+    buyer's return a year at that price. Bisection between -50% and 200%; None outside."""
+    price = p_after if price is None else price
+    lo, hi = -0.50, 2.00
+
+    def f(rate):
+        return value_ours(case, rate, CEN[1], CEN[2], after) - price
+    if f(lo) < 0 or f(hi) > 0:
+        return None
+    for _ in range(200):
+        m = (lo + hi) / 2
+        if f(m) > 0:
+            lo = m
+        else:
+            hi = m
+    return (lo + hi) / 2
+
+
+IRR = {c: {a: irr_ours(c, a) for a in ("normal", "hold")} for c in CASES}
+IRR_RANGE = {c: {a: [irr_ours(c, a, prices[-1]), irr_ours(c, a, prices[0])] for a in ("normal", "hold")} for c in CASES}
+# WP77: the memory case of each world (build_rent.py MEM_CASE); makers and bear here are built from these two rent-model
+# cases (OV_MAK, OV_BEAR above).
+CASE_OF_RENT_CASE = {"base": "base", "memory_shortage_to_2030": "makers", "memory_turns_in_4q27": "bear"}
+WORLD_CASE = {w: CASE_OF_RENT_CASE[v["memory_case"]] for w, v in RB["worlds"]["worlds"].items()}
+P_WORLD = {w: v["p_world"] for w, v in RB["worlds"]["worlds"].items()}
+
+
+def irr_of_weighted_value(after):
+    """WP77: the discount rate at which the probability-weighted value over the four worlds equals the price."""
+    lo, hi = -0.50, 2.00
+
+    def f(rate):
+        return sum(P_WORLD[w] * value_ours(WORLD_CASE[w], rate, CEN[1], CEN[2], after) for w in WORLD_CASE) - p_after
+    if f(lo) < 0 or f(hi) > 0:
+        return None
+    for _ in range(200):
+        m = (lo + hi) / 2
+        if f(m) > 0:
+            lo = m
+        else:
+            hi = m
+    return (lo + hi) / 2
+
+
+IRR_W = {a: {"weighted_mean": sum(P_WORLD[w] * IRR[WORLD_CASE[w]][a] for w in WORLD_CASE),
+             "of_weighted_value": irr_of_weighted_value(a)} for a in ("normal", "hold")}
 fiscal_2029_2030 = {
     "_note": "WS25 (2026-12-18). Our Micron EPS for FY2029 (September 2028 - August 2029) and FY2030 from the WS25 memory balance, "
              "against the Street's FY2030 and the normalized EPS that the share price implies. E.",
@@ -514,6 +571,29 @@ for p in ("dram", "hbm"):
                 "ours": r(((1 - mp["n"]) * pr_ - K[p][y] * (1 - mp["m0"])) / (mp["m0"] - mp["n"]), 2),
                 "ws25": mid(FR25["rent_per_bit_vs_now"][LONG[p]][c][y])}
 fiscal_2029_2030["case_rent_per_bit_against_ws25"] = rpb_case
+fiscal_2029_2030["buyer_return_at_price"] = {
+    "_note": "WP77 (2026-12-19). The buyer's return a year at the price %.2f: the discount rate at which the value from our case "
+             "(10x, cash conversion 0.875) equals the price. normal = no rent after FY2030 (k = 0); hold = the FY2030 EPS holds "
+             "(k = 1). The buyer holds to the end of FY2030 and sells at 10x the EPS from FY2031. at_price_range: the same at "
+             "the 4 Dec close (%.2f; lower return) and at the low of the range after the downgrade (%.2f; higher return). E." % (
+                 p_after, prices[-1], prices[0]),
+    "by_case": {c: {a: r(IRR[c][a], 4) for a in ("normal", "hold")} for c in CASES},
+    "at_price_range": {c: {a: [r(x, 4) for x in IRR_RANGE[c][a]] for a in ("normal", "hold")} for c in CASES},
+    "price": r(p_after, 2), "price_basis": "4 Dec close less the 7 Dec move; an old price (the check is as of %s)" % S["as_of"],
+    "by_world": {w: {"p_world": P_WORLD[w], "case": WORLD_CASE[w], "normal": r(IRR[WORLD_CASE[w]]["normal"], 4),
+                     "hold": r(IRR[WORLD_CASE[w]]["hold"], 4)} for w in WORLD_CASE},
+    "worlds_weighted": {a: {k: r(v, 4) for k, v in d.items()} for a, d in IRR_W.items()},
+    "k_at_10pct": {c: r((TERM[c] - NORMAL[c]["FY2030"]) / (RAW[c]["FY2030"] - NORMAL[c]["FY2030"]), 4) for c in CASES},
+    "display_pct": {"_about": "Rounded half-up once from the raw values, to the places that the book check, the doc and the report show.",
+                    "by_case": {c: {a: r(100 * IRR[c][a], 1) for a in ("normal", "hold")} for c in CASES},
+                    "by_world": {w: {a: r(100 * IRR[WORLD_CASE[w]][a], 1) for a in ("normal", "hold")} for w in WORLD_CASE},
+                    "worlds_weighted": {a: {k: r(100 * v, 1) for k, v in d.items()} for a, d in IRR_W.items()},
+                    "k_at_10pct": {c: r((TERM[c] - NORMAL[c]["FY2030"]) / (RAW[c]["FY2030"] - NORMAL[c]["FY2030"]), 2) for c in CASES}},
+    "worlds_note": "by_world: the rent model's memory case in each world (base; the shortage to 2030 = makers; the turn in "
+                   "4Q27 = bear). weighted_mean: the probability-weighted mean of the four returns, as the Nvidia, Broadcom "
+                   "and Vertiv checks show it; of_weighted_value: the rate at which the probability-weighted value equals "
+                   "the price.",
+}
 
 # ------------------------------------------------------------------ checks
 checks = {}
@@ -532,6 +612,15 @@ checks["price_paths_match_ws25_year_averages"] = all(
                                                             (NAND_BASE, P25["nand"]["base"])) for y in Y25)
 checks["case_rent_per_bit_within_10pct_of_ws25"] = all(abs(v["ours"] / v["ws25"] - 1) <= 0.10 for v in rpb_case.values())
 checks["normal_margin_eps_below_case_eps"] = all(NORMAL[c][k] < RAW[c][k] for c in CASES for k in ("FY2029", "FY2030"))
+checks["buyer_return_hold_above_normal_and_matches_value"] = all(
+    IRR[c]["normal"] is not None and IRR[c]["hold"] is not None and IRR[c]["hold"] > IRR[c]["normal"]
+    and all((IRR[c][a] > CEN[0]) == (value_ours(c, *CEN, a) > p_after) for a in ("normal", "hold"))
+    and all(None not in IRR_RANGE[c][a] and IRR_RANGE[c][a][0] <= IRR[c][a] <= IRR_RANGE[c][a][1] for a in ("normal", "hold"))
+    for c in CASES)
+checks["buyer_return_worlds_cover_the_rent_model"] = (abs(sum(P_WORLD.values()) - 1) < 1e-9 and set(WORLD_CASE.values()) <= set(CASES)
+    and all(IRR_W[a]["of_weighted_value"] is not None
+            and min(IRR[WORLD_CASE[w]][a] for w in WORLD_CASE) <= IRR_W[a]["of_weighted_value"] <= max(IRR[WORLD_CASE[w]][a] for w in WORLD_CASE)
+            for a in ("normal", "hold")))
 used = set()
 for blk in (MU["street_eps"], MU["targets"], S["price_views"]):
     for e in blk:
@@ -614,6 +703,15 @@ L += ["## Fiscal 2029-2030 on the WS25 memory balance", "",
       "- At %.2f the price pays for this EPS from FY2031 (share of the case's FY2030 rent kept): %s." % (
           p_after, ", ".join("%s %.1f (%.1f%%)" % (c, F2930["terminal_eps_at_price"][c]["eps_from_fy2031"],
                                                   100 * F2930["terminal_eps_at_price"][c]["share_of_fy2030_rent_kept"]) for c in CASES)),
+      "- Buyer's return a year at %.2f (WP77; 10x and 0.875; sold at 10x the EPS from FY2031 at the end of FY2030), "
+      "no rent after FY2030 / FY2030 EPS holds: %s." % (
+          p_after, ", ".join("%s %.1f%% / %.1f%%" % (c, r(100 * IRR[c]["normal"], 1), r(100 * IRR[c]["hold"], 1)) for c in CASES)),
+      "- The same by world (the rent model's memory case in each): %s; probability-weighted mean %.1f%% / %.1f%%; "
+      "the return on the probability-weighted value %.1f%% / %.1f%%." % (
+          ", ".join("%s (%s, %.1f%%) %.1f%% / %.1f%%" % (w, WORLD_CASE[w], r(100 * P_WORLD[w], 1), r(100 * IRR[WORLD_CASE[w]]["normal"], 1),
+                                                      r(100 * IRR[WORLD_CASE[w]]["hold"], 1)) for w in WORLD_CASE),
+          r(100 * IRR_W["normal"]["weighted_mean"], 1), r(100 * IRR_W["hold"]["weighted_mean"], 1),
+          r(100 * IRR_W["normal"]["of_weighted_value"], 1), r(100 * IRR_W["hold"]["of_weighted_value"], 1)),
       "- Lowest FY2030 operating margin across the cases: %.1f%% (%s)." % (100 * F2930["lowest_fy2030_op_margin"]["margin"],
                                                                          F2930["lowest_fy2030_op_margin"]["case"]),
       "", "Checks failed: %d" % len(failed)]
@@ -626,4 +724,6 @@ print("micron FY2029 / FY2030 EPS by case:", {c: (F2930["our_eps"][c]["FY2029"],
       "| normal-margin FY2030:", {c: F2930["eps_at_normal_margins"][c]["FY2030"] for c in CASES})
 print("price scale for implied EPS:", F2930["price_scale_fy2030_for_implied_eps"], "| value per share:", VPS,
       "| terminal at price:", F2930["terminal_eps_at_price"])
+print("buyer's return normal/hold:", {c: (r(IRR[c]["normal"], 4), r(IRR[c]["hold"], 4)) for c in CASES},
+      "| worlds:", {a: {k: r(v, 4) for k, v in d.items()} for a, d in IRR_W.items()})
 print("checks failed %d" % len(failed), failed)

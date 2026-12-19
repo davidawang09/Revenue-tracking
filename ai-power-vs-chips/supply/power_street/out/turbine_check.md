@@ -15,6 +15,9 @@ k = the share of the covered segments' 2030 rent that the price keeps for good a
 | Rent model case: power orders stop in 2028 (order-book multiple 1.3, not 1.7) | 24.4% | 5.21 | 1.31 | power 28.5% | $508 | $688 | 1.46 |
 | The company's own margins (held after its last target year) | 22.0% | 4.28 | 1.66 | power 29.3% | $498 | $646 | 1.49 |
 
+Buyer's return a year at today's price (WP77; central growth and cash conversion, no net cash), k = 0 / k = 1: ours_p50 7.0% / 9.1%; ours_p10 7.0% / 8.8%; ours_p90 7.1% / 9.5%; ours_both_links 5.9% / 8.8%; orders_stop_2028 6.9% / 8.6%; company 6.9% / 8.2%.
+k at a 10% rate (the hurdle of the other market checks; WP77): ours_p50 1.50; ours_p10 1.72; ours_p90 1.24; ours_both_links 1.52; orders_stop_2028 2.05; company 2.58.
+
 Long-run growth at which the price needs no rent after the order book (and the full 2030 rent), at r = 9%: ours_p50 5.2% (2.9%); ours_both_links 6.4% (3.2%); company 5.3% (3.9%).
 
 Sensitivities on our P50 path:
@@ -49,6 +52,9 @@ k by discount rate (rows) and growth (columns), our P50 path:
 | Our turbine and grid-gear paths (P50) | 20.7% | 5.11 | -0.03 | gas_services 9.7%, grid_technologies 7.7% | EUR 125 | EUR 177 | 0.99 |
 | Rent model case: power orders stop in 2028 (order-book multiple 1.3, not 1.7) | 18.2% | 2.27 | -1.53 | gas_services -2.6% | EUR 159 | EUR 182 | 0.78 |
 | The company's own margins (held after its last target year) | 25.0% | 4.14 | -0.96 | gas_services -4.4% | EUR 164 | EUR 206 | 0.75 |
+
+Buyer's return a year at today's price (WP77; central growth and cash conversion, no net cash), k = 0 / k = 1: ours_p50 10.9% / 12.3%; ours_p10 10.9% / 12.1%; ours_p90 11.0% / 12.5%; ours_both_links 9.1% / 11.6%; orders_stop_2028 10.8% / 11.8%; company 11.1% / 13.0%.
+k at a 10% rate (the hurdle of the other market checks; WP77): ours_p50 -0.64; ours_p10 -0.68; ours_p90 -0.59; ours_both_links 0.34; orders_stop_2028 -0.72; company -0.54.
 
 Long-run growth at which the price needs no rent after the order book (and the full 2030 rent), at r = 9%: ours_p50 0.7% (-1.0%); ours_both_links 2.9% (-0.2%); company 0.4% (-2.0%).
 

@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+"""
+WP77 (2026-12-19): the book check. One view across the ten names that the market checks cover: what a buyer earns a
+year at today's price on our map, against one 10% hurdle.
+
+Question: of the names we checked against their prices (Nvidia, Broadcom, Vertiv, GE Vernova, Siemens Energy,
+Constellation, Vistra, Talen, NRG, Micron), which clear 10% a year on our P50 map with no scarcity rent after our
+path, which clear it only if the rent lasts, and which do not clear it even then? Which readings hold in all four
+worlds, and which pairs hold in all of them?
+
+Method
+  1. One measure: the buyer's return a year at today's price, the discount rate at which the value on our path equals
+     the price. Each check solves it on its own construction (book_inputs.json, "construction"), for k = 0 (no rent
+     after the path) and for the last path year's rent kept for good: k = 1, or for the plant owners k = 0.9 (the rent
+     model's 2030 P50 held; their k is a share of the rent at the cap). The return needs no discount rate as an input.
+  2. Three groups against the hurdle (I): clears with no rent after the path (k = 0 at or above 10%); clears only if
+     the rent lasts (k = 0 below 10%, kept at or above); does not clear even if the rent is kept for good.
+  3. Range on our map at k = 0: our P10 and P90 (Vertiv: the AI-share range of its link; GE Vernova and Siemens Energy:
+     the turbine path; the plant owners: none, because the collar locks the rent to May 2030; Micron: the bear and
+     makers cases).
+  4. Worlds: the probability-weighted mean of the four world returns and the worst world, at k = 0 and kept. Nvidia and
+     Broadcom split all four worlds; Vertiv splits power arrives / power is slow (both money worlds in each); Micron
+     takes the rent model's memory case in each world. The turbine and plant-owner links have the same rent in all four
+     worlds in the rent model (checked here: within world_flat_tolerance in 2027, 2028 and 2030), so their world
+     returns equal P50.
+  5. k for 10%: the share of the last path year's rent that the price needs kept for a 10% return, from each check.
+  6. Pairs (I): name A beats name B in every world, at k = 0 and kept, by at least the smallest gap shown. Where both
+     names have a company view (Nvidia and Broadcom: their outlooks; Vertiv: its frame's end point; GE Vernova and
+     Siemens Energy: their own margins), the pair is also read on the company views, and on the cross case (A on our
+     path, B on its own view), which is the way the pair fails.
+  7. Prices older than stale_days at as_of are flagged; a deciding return within near_hurdle of 10% is flagged.
+  Numbers shown are each check's display values (rounded half-up once from its raw values); the points that a
+  return depends on the rent lasting are the difference of the two shown returns.
+
+Labels: every return, k and range is E (from the check outputs); the groups, the pairs and the stances are I.
+Reads: supply/power_street/inputs/book_inputs.json; supply/power_street/out/{nvda,avgo,vrt,turbine,ipp}_check.json;
+supply/dram/out/street_check.json; supply/rent/out/rent_balance.json (world weights and the rent by world).
+Writes: supply/power_street/out/book_check.json and supply/power_street/out/book_check.md.
+Run from ai-power-vs-chips/:  python3 -I supply/power_street/book_check.py
+"""
+import itertools
+import json
+import os
+from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
+
+ROOT = os.getcwd()
+
+
+def J(p):
+    with open(os.path.join(ROOT, p), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def r(x, n=3):
+    return float(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
+
+
+def pct1(x):
+    """A shown return (already rounded once by its check) as text with one decimal."""
+    return "%.1f%%" % x
+
+
+IN = J("supply/power_street/inputs/book_inputs.json")
+H = IN["hurdle"]
+AS_OF = date.fromisoformat(IN["as_of"])
+RB = J("supply/rent/out/rent_balance.json")
+WORLDS = list(RB["worlds"]["worlds"])
+P_WORLD = {w: RB["worlds"]["worlds"][w]["p_world"] for w in WORLDS}
+WNAME = {w: RB["worlds"]["worlds"][w]["name"] for w in WORLDS}
+CHK = {k: J("supply/power_street/out/%s_check.json" % k) for k in ("nvda", "avgo", "vrt", "turbine", "ipp")}
+MEM = J("supply/dram/out/street_check.json")
+checks = {}
+
+
+def world_flat(link):
+    """Spread of the rent model's P50 rent across the four worlds, by year: max / min - 1."""
+    bl = RB["worlds"]["by_link"][link]
+    return {y: v["max_b"] / v["min_b"] - 1 for y, v in bl.items()}
+
+
+def read_money(cid):
+    d, D = CHK[cid], CHK[cid]["display"]
+    P = d["paths"]
+    return {
+        "price": d["company"]["price"], "price_date": d["company"]["price_date"], "price_label": "F2", "currency": "$",
+        "k0": P["money"]["irr_k0"], "kept": P["money"]["irr_k1"],
+        "k0_pct": D["irr_pct"]["money"]["k0"], "kept_pct": D["irr_pct"]["money"]["k1"], "kept_k": 1.0,
+        "range": [P["money_p10"]["irr_k0"], P["money_p90"]["irr_k0"]],
+        "range_pct": [D["irr_pct"]["money_p10"]["k0"], D["irr_pct"]["money_p90"]["k0"]],
+        "range_basis": "our money path P10 to P90, k = 0",
+        "worlds": {w: {"k0": d["worlds_irr"][w]["irr_k0"], "kept": d["worlds_irr"][w]["irr_k1"]} for w in WORLDS},
+        "worlds_pct": {w: {"k0": D["irr_pct"]["w_" + w]["k0"], "kept": D["irr_pct"]["w_" + w]["k1"]} for w in WORLDS},
+        "world_p_check": {w: d["worlds_irr"][w]["p_world"] for w in WORLDS},
+        "weighted": {"k0": d["worlds_weighted_irr"]["irr_k0"], "kept": d["worlds_weighted_irr"]["irr_k1"]},
+        "weighted_pct": {"k0": D["worlds_weighted_irr_pct"]["k0"], "kept": D["worlds_weighted_irr_pct"]["k1"]},
+        "world_basis": "the check's four worlds",
+        "k_hurdle": P["money"]["k_at_hurdle"], "k_hurdle_disp": D["k_at_10pct"]["money"], "k_scale": "the 2030 rent",
+        "company": {"k0": P["outlook"]["irr_k0"], "kept": P["outlook"]["irr_k1"]},
+        "company_pct": {"k0": D["irr_pct"]["outlook"]["k0"], "kept": D["irr_pct"]["outlook"]["k1"]},
+        "company_basis": "the company's own outlook",
+    }
+
+
+def read_vrt():
+    d, D = CHK["vrt"], CHK["vrt"]["display"]
+    P = d["paths"]
+    grp = d["rent_model"]["world_groups"]
+    of = {w: g for g, ws in grp.items() for w in ws}
+    checks["vrt_world_groups_cover_the_four_worlds_with_their_weights"] = (
+        set(of) == set(WORLDS) and all(abs(d["rent_model"]["world_prob"][g] - sum(P_WORLD[w] for w in ws)) < 1e-9 for g, ws in grp.items()))
+    return {
+        "price": d["company"]["price"], "price_date": d["company"]["price_date"], "price_label": "E", "currency": "$",
+        "k0": P["lead"]["irr_k0"], "kept": P["lead"]["irr_k1"],
+        "k0_pct": D["irr_pct"]["lead"]["k0"], "kept_pct": D["irr_pct"]["lead"]["k1"], "kept_k": 1.0,
+        "range": [P["lead_ai_p10"]["irr_k0"], P["lead_ai_p90"]["irr_k0"]],
+        "range_pct": [D["irr_pct"]["lead_ai_p10"]["k0"], D["irr_pct"]["lead_ai_p90"]["k0"]],
+        "range_basis": "the link's AI share 45% to 75%, k = 0",
+        "worlds": {w: {"k0": P[of[w]]["irr_k0"], "kept": P[of[w]]["irr_k1"]} for w in WORLDS},
+        "worlds_pct": {w: {"k0": D["irr_pct"][of[w]]["k0"], "kept": D["irr_pct"][of[w]]["k1"]} for w in WORLDS},
+        "world_p_check": dict(P_WORLD),
+        "weighted": {"k0": d["worlds_weighted_irr"]["irr_k0"], "kept": d["worlds_weighted_irr"]["irr_k1"]},
+        "weighted_pct": {"k0": D["worlds_weighted_irr_pct"]["k0"], "kept": D["worlds_weighted_irr_pct"]["k1"]},
+        "world_basis": "power arrives / power is slow (both money worlds in each)",
+        "k_hurdle": P["lead"]["k_at_hurdle"], "k_hurdle_disp": D["k_at_10pct"]["lead"], "k_scale": "the 2030 excess margin",
+        "company": {"k0": P["frame_end"]["irr_k0"], "kept": P["frame_end"]["irr_k1"]},
+        "company_pct": {"k0": D["irr_pct"]["frame_end"]["k0"], "kept": D["irr_pct"]["frame_end"]["k1"]},
+        "company_basis": "Vertiv's frame, end point ($26.5B of 2030 sales at 27%)",
+    }
+
+
+def flat_worlds(k0, kept, k0_pct, kept_pct):
+    return ({w: {"k0": k0, "kept": kept} for w in WORLDS}, {w: {"k0": k0_pct, "kept": kept_pct} for w in WORLDS})
+
+
+def read_turbine(co, nm):
+    d, D = CHK["turbine"], CHK["turbine"]["display"][co]
+    res = d[co]
+    irr, ip = res["irr"], D["irr_pct"]
+    w, wp = flat_worlds(irr["ours_p50"]["k0"], irr["ours_p50"]["k1"], ip["ours_p50"]["k0"], ip["ours_p50"]["k1"])
+    return {
+        "price": res["cases"]["ours_p50"]["price"], "price_date": nm["price_date"], "price_label": nm["price_label"],
+        "currency": "$" if co == "gev" else "EUR ",
+        "k0": irr["ours_p50"]["k0"], "kept": irr["ours_p50"]["k1"],
+        "k0_pct": ip["ours_p50"]["k0"], "kept_pct": ip["ours_p50"]["k1"], "kept_k": 1.0,
+        "range": [irr["ours_p10"]["k0"], irr["ours_p90"]["k0"]], "range_pct": [ip["ours_p10"]["k0"], ip["ours_p90"]["k0"]],
+        "range_basis": "our turbine path P10 to P90, k = 0",
+        "worlds": w, "worlds_pct": wp, "world_p_check": dict(P_WORLD),
+        "weighted": {"k0": irr["ours_p50"]["k0"], "kept": irr["ours_p50"]["k1"]},
+        "weighted_pct": {"k0": ip["ours_p50"]["k0"], "kept": ip["ours_p50"]["k1"]},
+        "world_basis": "the same in all four worlds (the rent model's turbine rent)",
+        "k_hurdle": res["k_at_10pct"]["ours_p50"], "k_hurdle_disp": D["k_at_10pct"]["ours_p50"], "k_scale": "the 2030 rent",
+        "company": {"k0": irr["company"]["k0"], "kept": irr["company"]["k1"]},
+        "company_pct": {"k0": ip["company"]["k0"], "kept": ip["company"]["k1"]},
+        "company_basis": "the company's own margins",
+    }
+
+
+def read_ipp(co):
+    d = CHK["ipp"]
+    c, D = d["companies"][co], d["display"]["companies"][co]
+    irr, ip = c["irr"], D["irr_pct"]
+    kept_k = d["paths"]["ours_p50"]["k"]
+    w, wp = flat_worlds(irr["k0"], irr["ours_p50"], ip["k0"], ip["ours_p50"])
+    return {
+        "price": c["price"], "price_date": c["price_date"], "price_label": "F2", "currency": "$",
+        "k0": irr["k0"], "kept": irr["ours_p50"], "k0_pct": ip["k0"], "kept_pct": ip["ours_p50"], "kept_k": kept_k,
+        "range": [irr["k0"], irr["k0"]], "range_pct": [ip["k0"], ip["k0"]],
+        "range_basis": "none at k = 0: the collar locks the rent to May 2030 (after it, our P10-P90 is k = 0.5-1.5)",
+        "kept_range_pct": [ip["ours_p10"], ip["ours_p90"]],
+        "worlds": w, "worlds_pct": wp, "world_p_check": dict(P_WORLD),
+        "weighted": {"k0": irr["k0"], "kept": irr["ours_p50"]}, "weighted_pct": {"k0": ip["k0"], "kept": ip["ours_p50"]},
+        "world_basis": "the same in all four worlds (the rent model's capacity rent)",
+        "k_hurdle": c["k_at_hurdle"], "k_hurdle_disp": D["k_at_10pct"], "k_scale": "the rent at the cap (our P50 keeps 0.9)",
+        "k_reading": c["k_reading"],
+        "stake_ai_pct": D["stake_ai_pct"], "stake_pct": D["stake_pct"],
+        "company": None, "company_pct": None, "company_basis": "the check is on the company's own cash-flow guides",
+    }
+
+
+def read_memory(nm):
+    B = MEM["fiscal_2029_2030"]["buyer_return_at_price"]
+    D = B["display_pct"]
+    bc, bw = B["by_case"], B["by_world"]
+    return {
+        "price": B["price"], "price_date": nm["price_date"], "price_label": nm["price_label"], "currency": "$",
+        "k0": bc["base"]["normal"], "kept": bc["base"]["hold"],
+        "k0_pct": D["by_case"]["base"]["normal"], "kept_pct": D["by_case"]["base"]["hold"], "kept_k": 1.0,
+        "range": [bc["bear"]["normal"], bc["makers"]["normal"]],
+        "range_pct": [D["by_case"]["bear"]["normal"], D["by_case"]["makers"]["normal"]],
+        "range_basis": "the bear case to the makers' case, k = 0 (cases, not quantiles)",
+        "worlds": {w: {"k0": bw[w]["normal"], "kept": bw[w]["hold"]} for w in WORLDS},
+        "worlds_pct": {w: {"k0": D["by_world"][w]["normal"], "kept": D["by_world"][w]["hold"]} for w in WORLDS},
+        "world_p_check": {w: bw[w]["p_world"] for w in WORLDS},
+        "weighted": {"k0": B["worlds_weighted"]["normal"]["weighted_mean"], "kept": B["worlds_weighted"]["hold"]["weighted_mean"]},
+        "weighted_pct": {"k0": D["worlds_weighted"]["normal"]["weighted_mean"], "kept": D["worlds_weighted"]["hold"]["weighted_mean"]},
+        "weighted_value_pct": {"k0": D["worlds_weighted"]["normal"]["of_weighted_value"], "kept": D["worlds_weighted"]["hold"]["of_weighted_value"]},
+        "world_basis": "the rent model's memory case in each world",
+        "k_hurdle": B["k_at_10pct"]["base"], "k_hurdle_disp": D["k_at_10pct"]["base"], "k_scale": "the FY2030 rent (EPS above normal)",
+        "company": None, "company_pct": None, "company_basis": "no company view of FY2030 in hand",
+    }
+
+
+ROWS = {}
+for nm in IN["names"]:
+    if nm["check"] in ("nvda", "avgo"):
+        x = read_money(nm["check"])
+    elif nm["check"] == "vrt":
+        x = read_vrt()
+    elif nm["check"] == "turbine":
+        x = read_turbine(nm["co"], nm)
+    elif nm["check"] == "ipp":
+        x = read_ipp(nm["co"])
+    else:
+        x = read_memory(nm)
+    x.update({k: nm[k] for k in ("ticker", "name", "side", "layer", "rent_link", "construction", "hurt_most", "next_test", "next_test_when",
+                                 "next_test_month", "stance", "section", "stance_short", "test_short")})
+    if "price_note" in nm:
+        x["price_note"] = nm["price_note"]
+    ROWS[nm["id"]] = x
+
+# ------------------------------------------------------------------ groups, worlds, pairs
+GROUPS = [("clears", "Clears 10% with no rent after the path"),
+          ("only_if_rent_lasts", "Clears 10% only if the rent lasts"),
+          ("does_not_clear", "Does not clear 10% even if the rent is kept for good")]
+for i, x in ROWS.items():
+    x["group"] = "clears" if x["k0"] >= H else ("only_if_rent_lasts" if x["kept"] >= H else "does_not_clear")
+    x["points_from_rent_lasting"] = r(x["kept_pct"] - x["k0_pct"], 1)
+    wk = {w: x["worlds"][w]["k0"] for w in WORLDS}
+    x["worst_world"] = min(wk, key=wk.get)
+    x["best_world"] = max(wk, key=wk.get)
+    if wk[x["worst_world"]] == wk[x["best_world"]]:
+        x["worst_label"] = x["best_label"] = "the same in all four"
+    elif i == "vrt":
+        x["worst_label"], x["best_label"] = "power is slow", "power arrives"
+    else:
+        x["worst_label"], x["best_label"] = WNAME[x["worst_world"]], WNAME[x["best_world"]]
+    x["world_spread_k0_pct"] = r(x["worlds_pct"][x["best_world"]]["k0"] - x["worlds_pct"][x["worst_world"]]["k0"], 1)
+    x["price_age_days"] = (AS_OF - date.fromisoformat(x["price_date"])).days
+    x["price_stale"] = x["price_age_days"] > IN["stale_days"]
+    x["on_the_line"] = min(abs(x["k0"] - H), abs(x["kept"] - H)) < IN["near_hurdle"]
+ORDER = sorted(ROWS, key=lambda i: ([g for g, _ in GROUPS].index(ROWS[i]["group"]), -ROWS[i]["k0"], -ROWS[i]["kept"]))
+for n, i in enumerate(ORDER, 1):
+    ROWS[i]["rank"] = n
+
+
+def beats(a, b):
+    """a beats b in every world at k = 0 and kept: the smallest gap (shown values), or None."""
+    A, B = ROWS[a], ROWS[b]
+    if not all(A["worlds"][w][k] > B["worlds"][w][k] for w in WORLDS for k in ("k0", "kept")):
+        return None
+    return {k: r(min(A["worlds_pct"][w][k] - B["worlds_pct"][w][k] for w in WORLDS), 1) for k in ("k0", "kept")} | {
+        "max_k0": r(max(A["worlds_pct"][w]["k0"] - B["worlds_pct"][w]["k0"] for w in WORLDS), 1)}
+
+
+PAIRS = []
+for a, b in itertools.permutations(ROWS, 2):
+    g = beats(a, b)
+    if g is None:
+        continue
+    A, B = ROWS[a], ROWS[b]
+    p = {"long": a, "short": b, "same_side": A["side"] == B["side"], "same_layer": A["layer"] == B["layer"],
+         "same_link": A["rent_link"] == B["rent_link"],
+         "min_gap_pct": {"k0": g["k0"], "kept": g["kept"]}, "max_gap_k0_pct": g["max_k0"]}
+    if A["company"] and B["company"]:
+        p["company_views_pct"] = {k: r(A["company_pct"][k] - B["company_pct"][k], 1) for k in ("k0", "kept")}
+        p["cross_case_pct"] = {k: r(A[k + "_pct"] - B["company_pct"][k], 1) for k in ("k0", "kept")}
+        p["holds_on_company_views"] = all(A["company"][k] > B["company"][k] for k in ("k0", "kept"))
+        p["fails_on_cross_case"] = any(B["company"][k] > A[k] for k in ("k0", "kept"))
+    PAIRS.append(p)
+KEY_PAIRS = [("nvda", "avgo"), ("sie", "gev"), ("vst", "ceg"), ("tln", "ceg"), ("nvda", "vrt"), ("avgo", "vrt")]
+key_pairs = []
+for a, b in KEY_PAIRS:
+    p = next((q for q in PAIRS if q["long"] == a and q["short"] == b), None)
+    key_pairs.append({"long": a, "short": b, "holds_in_every_world": p is not None, "pair": p})
+
+# ------------------------------------------------------------------ checks
+checks["every_name_read"] = len(ROWS) == len(IN["names"]) and len({x["ticker"] for x in ROWS.values()}) == len(ROWS)
+checks["kept_above_k0_for_every_name"] = all(x["kept"] > x["k0"] for x in ROWS.values())
+checks["kept_above_k0_in_every_world"] = all(x["worlds"][w]["kept"] > x["worlds"][w]["k0"] for x in ROWS.values() for w in WORLDS)
+
+
+def k_side_ok(x):
+    k, kk = x["k_hurdle"], x["kept_k"]
+    return {"clears": k <= 0, "only_if_rent_lasts": 0 < k <= kk, "does_not_clear": k > kk}[x["group"]]
+
+
+checks["group_agrees_with_k_at_the_hurdle"] = all(k_side_ok(x) for x in ROWS.values())
+checks["shown_returns_match_the_raw_values"] = all(
+    abs(x[k + "_pct"] - 100 * x[k]) <= 0.051 for x in ROWS.values() for k in ("k0", "kept")) and all(
+    abs(x["worlds_pct"][w][k] - 100 * x["worlds"][w][k]) <= 0.051 for x in ROWS.values() for w in WORLDS for k in ("k0", "kept"))
+checks["world_weights_sum_to_one_and_match_the_checks"] = abs(sum(P_WORLD.values()) - 1) < 1e-9 and all(
+    abs(x["world_p_check"][w] - P_WORLD[w]) < 1e-9 for x in ROWS.values() for w in WORLDS)
+checks["weighted_mean_inside_the_world_range"] = all(
+    min(x["worlds"][w][k] for w in WORLDS) - 1e-4 <= x["weighted"][k] <= max(x["worlds"][w][k] for w in WORLDS) + 1e-4
+    for x in ROWS.values() for k in ("k0", "kept"))
+FLAT = {link: world_flat(link) for link in sorted({x["rent_link"] for x in ROWS.values() if "same in all four" in x["world_basis"]})}
+checks["world_flat_links_are_flat_in_the_rent_model"] = all(v <= IN["world_flat_tolerance"] for d in FLAT.values() for v in d.values())
+checks["no_deciding_return_on_the_hurdle"] = not any(x["on_the_line"] for x in ROWS.values())
+checks["next_tests_not_before_as_of"] = all(x["next_test_month"] >= IN["as_of"][:7] for x in ROWS.values())
+checks["range_brackets_p50_at_k0"] = all(x["range"][0] - 1e-9 <= x["k0"] <= x["range"][1] + 1e-9 for x in ROWS.values())
+checks["pairs_are_strict_in_every_world"] = all(p["min_gap_pct"]["k0"] >= 0 and p["min_gap_pct"]["kept"] >= 0 for p in PAIRS)
+failed = [k for k, v in checks.items() if not v]
+
+# ------------------------------------------------------------------ outputs
+group_of = {g: [i for i in ORDER if ROWS[i]["group"] == g] for g, _ in GROUPS}
+stale = [i for i in ORDER if ROWS[i]["price_stale"]]
+side_worlds = {}
+for side in ("chips", "power"):
+    ids = [i for i in ORDER if ROWS[i]["side"] == side]
+    side_worlds[side] = {w: r(sum(ROWS[i]["worlds_pct"][w]["k0"] for i in ids) / len(ids), 1) for w in WORLDS}
+worst_world_count = {w: sum(1 for i in ROWS if ROWS[i]["worst_world"] == w and ROWS[i]["world_spread_k0_pct"] > 0) for w in WORLDS}
+
+KEEP = ("rank", "ticker", "name", "side", "layer", "rent_link", "group", "price", "currency", "price_date", "price_label", "price_age_days",
+        "price_stale", "k0", "kept", "kept_k", "range", "range_basis", "worlds", "weighted", "world_basis", "worst_world", "worst_label", "best_world", "best_label",
+        "k_hurdle", "k_scale", "company", "company_basis", "construction", "hurt_most", "next_test", "next_test_when", "next_test_month",
+        "stance", "section", "on_the_line", "stance_short", "test_short")
+OUT = {
+    "_about": "WP77 (2026-12-19): one view across the ten names of the market checks: the buyer's return a year at today's price on "
+              "our map, k = 0 and kept, against a 10% hurdle; by world; pairs that hold in every world. See book_check.py. "
+              "Returns E (from the check outputs); groups, pairs and stances I.",
+    "as_of": IN["as_of"], "hurdle": H, "hurdle_basis": IN["hurdle_basis"],
+    "world_weights": P_WORLD, "world_names": WNAME,
+    "names": {i: {k: ROWS[i][k] for k in KEEP if k in ROWS[i]} for i in ORDER},
+    "groups": {g: {"text": t, "names": group_of[g]} for g, t in GROUPS},
+    "pairs_every_world": PAIRS, "key_pairs": key_pairs,
+    "world_flat_links": {link: {y: r(v, 4) for y, v in d.items()} for link, d in FLAT.items()},
+    "stale_prices": stale,
+    "display": {
+        "_about": "The numbers the doc and the summary report show: each check's display values (rounded half-up once from its raw "
+                  "values); points and gaps are differences of the shown values.",
+        "rows": [{"id": i, "rank": ROWS[i]["rank"], "ticker": ROWS[i]["ticker"], "name": ROWS[i]["name"], "group": ROWS[i]["group"],
+                  "price": ROWS[i]["price"], "currency": ROWS[i]["currency"], "price_date": ROWS[i]["price_date"],
+                  "price_stale": ROWS[i]["price_stale"],
+                  "k0_pct": ROWS[i]["k0_pct"], "kept_pct": ROWS[i]["kept_pct"], "points_from_rent_lasting": ROWS[i]["points_from_rent_lasting"],
+                  "range_pct": ROWS[i]["range_pct"], "weighted_pct": ROWS[i]["weighted_pct"],
+                  "worst_world": ROWS[i]["worst_world"], "worst_label": ROWS[i]["worst_label"],
+                  "worst_pct": ROWS[i]["worlds_pct"][ROWS[i]["worst_world"]],
+                  "best_world": ROWS[i]["best_world"], "best_label": ROWS[i]["best_label"],
+                  "best_pct": ROWS[i]["worlds_pct"][ROWS[i]["best_world"]],
+                  "range_locked": ROWS[i]["range"][0] == ROWS[i]["range"][1],
+                  "world_spread_k0_pct": ROWS[i]["world_spread_k0_pct"], "worlds_pct": ROWS[i]["worlds_pct"],
+                  "k_hurdle": ROWS[i]["k_hurdle_disp"], "k_scale": ROWS[i]["k_scale"],
+                  "company_pct": ROWS[i]["company_pct"], "next_test_when": ROWS[i]["next_test_when"]}
+                 | ({"kept_range_pct": ROWS[i]["kept_range_pct"]} if "kept_range_pct" in ROWS[i] else {})
+                 | ({"stake_ai_pct": ROWS[i]["stake_ai_pct"]} if "stake_ai_pct" in ROWS[i] else {})
+                 | ({"weighted_value_pct": ROWS[i]["weighted_value_pct"]} if "weighted_value_pct" in ROWS[i] else {})
+                 for i in ORDER],
+        "side_mean_k0_by_world_pct": side_worlds,
+        "worst_world_count": worst_world_count,
+    },
+    "checks": checks, "checks_failed": failed,
+}
+os.makedirs(os.path.join(ROOT, "supply/power_street/out"), exist_ok=True)
+with open(os.path.join(ROOT, "supply/power_street/out/book_check.json"), "w", encoding="utf-8") as f:
+    json.dump(OUT, f, indent=1, ensure_ascii=False)
+
+# ------------------------------------------------------------------ markdown
+def money(x):
+    return "%s%s" % (x["currency"], ("%.2f" % x["price"]))
+
+
+L = ["# One view across the checked names: the buyer's return at today's price on our map (as of %s)" % IN["as_of"], "",
+     "Reads the six market-check outputs (supply/power_street/out/*_check.json and supply/dram/out/street_check.json). Returns are E, "
+     "each check's display value (rounded half-up once from its raw value); the groups, pairs and stances are I. "
+     "Source: supply/power_street/book_check.py.", "",
+     "k = 0: no scarcity rent after our path. Kept: the last path year's rent kept for good (k = 1; for the plant owners k = 0.9, "
+     "the rent model's 2030 P50, as their k is a share of the rent at the cap). Hurdle: %.0f%% for all ten names. %s" % (100 * H, IN["hurdle_basis"]), ""]
+for g, t in GROUPS:
+    L += ["## %s" % t, "", "| Rank | Name | Price (date) | Return, k = 0 / kept | Range at k = 0 | Worlds, weighted (worst), k = 0 | k for 10% | Next dated test |",
+          "|---|---|---|---|---|---|---|---|"]
+    for i in group_of[g]:
+        x = ROWS[i]
+        rng = ("none (locked to May 2030)" if x["range"][0] == x["range"][1]
+               else "%s to %s" % (pct1(x["range_pct"][0]), pct1(x["range_pct"][1])))
+        wst = ("%s (the same in all four)" % pct1(x["weighted_pct"]["k0"]) if x["worst_label"] == "the same in all four"
+               else "%s (%s: %s)" % (pct1(x["weighted_pct"]["k0"]), x["worst_label"], pct1(x["worlds_pct"][x["worst_world"]]["k0"])))
+        L.append("| %d | %s (%s) | %s (%s%s) | %s / %s | %s | %s | %.2f | %s |" % (
+            x["rank"], x["name"], x["ticker"], money(x), x["price_date"], ", old" if x["price_stale"] else "",
+            pct1(x["k0_pct"]), pct1(x["kept_pct"]), rng, wst, x["k_hurdle_disp"], x["next_test_when"]))
+    L.append("")
+L += ["## By world, k = 0", "", "| Name | " + " | ".join("%s (%.1f%%)" % (w, 100 * P_WORLD[w]) for w in WORLDS) + " | Weighted | Basis |",
+      "|---|" + "---|" * (len(WORLDS) + 2)]
+for i in ORDER:
+    x = ROWS[i]
+    L.append("| %s | %s | %s | %s |" % (x["name"], " | ".join(pct1(x["worlds_pct"][w]["k0"]) for w in WORLDS), pct1(x["weighted_pct"]["k0"]),
+                                       x["world_basis"]))
+L += ["", "Mean of the chip-side names by world, k = 0: %s; power-side names: %s." % (
+    ", ".join("%s %s" % (w, pct1(v)) for w, v in side_worlds["chips"].items()),
+    ", ".join("%s %s" % (w, pct1(v)) for w, v in side_worlds["power"].items())),
+      "Micron, the return on the probability-weighted value (not the mean of the returns): %s at k = 0, %s kept." % (
+          pct1(ROWS["mu"]["weighted_value_pct"]["k0"]), pct1(ROWS["mu"]["weighted_value_pct"]["kept"])), "",
+      "## Pairs that hold in every world (I)", "",
+      "A beats B in all four worlds, at k = 0 and kept, within the same layer of the chain (all pairs across layers are in the JSON). "
+      "Smallest gap by world (points), and the gap on the companies' own views where both have one.", "",
+      "| Long | Short | Smallest gap, k = 0 / kept | Largest gap, k = 0 | On the company views, k = 0 / kept | Cross case: long on our path, short on its own view |",
+      "|---|---|---|---|---|---|"]
+for p in PAIRS:
+    if not p["same_layer"]:
+        continue
+    cv = p.get("company_views_pct")
+    cc = p.get("cross_case_pct")
+    L.append("| %s | %s | %.1f / %.1f | %.1f | %s | %s |" % (
+        ROWS[p["long"]]["name"], ROWS[p["short"]]["name"], p["min_gap_pct"]["k0"], p["min_gap_pct"]["kept"], p["max_gap_k0_pct"],
+        "%.1f / %.1f" % (cv["k0"], cv["kept"]) if cv else "n/a", "%.1f / %.1f" % (cc["k0"], cc["kept"]) if cc else "n/a"))
+L += ["", "## Stances (I) and constructions", ""]
+for i in ORDER:
+    x = ROWS[i]
+    L.append("- %s: %s. Construction: %s. Hurt most: %s. Next test: %s (%s)." % (
+        x["name"], x["stance"], x["construction"], x["hurt_most"], x["next_test"], x["next_test_when"]))
+L += ["", "Prices older than %d days at %s: %s." % (IN["stale_days"], IN["as_of"], ", ".join("%s (%s)" % (ROWS[i]["name"], ROWS[i]["price_date"]) for i in stale)),
+      "Rent by world in the rent model, max / min - 1 (the links taken as the same in all four worlds): %s." % "; ".join(
+          "%s %s" % (link, ", ".join("%s %.1f%%" % (y, 100 * v) for y, v in d.items())) for link, d in FLAT.items()),
+      "", "Checks failed: %d %s" % (len(failed), failed)]
+with open(os.path.join(ROOT, "supply/power_street/out/book_check.md"), "w", encoding="utf-8") as f:
+    f.write("\n".join(L) + "\n")
+
+for i in ORDER:
+    x = ROWS[i]
+    print("%2d %-15s %-20s k0 %5.1f kept %5.1f range %s weighted %s worst %s %s k10 %s%s" % (
+        x["rank"], x["name"], x["group"], x["k0_pct"], x["kept_pct"], x["range_pct"], x["weighted_pct"], x["worst_world"],
+        x["worlds_pct"][x["worst_world"]], x["k_hurdle_disp"], " OLD PRICE" if x["price_stale"] else ""))
+print("pairs (same layer):", [(p["long"], p["short"], p["min_gap_pct"], p.get("company_views_pct"), p.get("cross_case_pct")) for p in PAIRS if p["same_layer"]])
+print("side means k0 by world:", side_worlds)
+print("checks failed %d" % len(failed), failed)
