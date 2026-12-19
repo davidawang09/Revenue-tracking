@@ -4754,6 +4754,68 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Break-even weights and the 2027 power count (WP97; 2026-12-19)
+
+Result [E]: the world weights of the reconciled view are our judgment, so we
+measured how far they must move to turn each year, and what one measured 2027
+count of US power switched on does to them. 2028 turns to power when the
+weight on the slow power worlds rises from 35% to 46%, or with a full-year
+2027 count of 23 GW or less on our basis (22.2-23.4 GW for a count error of
+10-25%). Money alone turns 2028 only if the weight on the money-ample chip
+worlds rises from 45% to 78%. 2027 turns to chips when the slow weight falls
+to 26%, or at a count of about 27 GW (26.7-27.2). No model number moves; the
+call, its weights and its conviction stay the same.
+
+Part A, the weights [E]:
+- The reconciled odds are linear in the 20 world weights. We group the worlds
+  as in the four-worlds table (power arrives: SemiAnalysis-like, ours,
+  government pace; power is slow: 25 GW and 17 GW a year; money caps chips:
+  low, ours; money is ample: money x 1.3, at capacity), keep the reconciled
+  mix inside each group, and solve P(a, b) = 50% for a (the slow weight, now
+  35%) with b held at 45%, and for b (the ample weight) with a held at 35%.
+  The script checks that P(35%, 45%) equals the reconciled blend in
+  `recon/out/recon.json`.
+- Turn weights by year: 2027 a 26% (b 1%); 2028 a 46% (b 78%); 2029 a 49%
+  (b 87.6%); 2030 a 45% (b 72.6%). No weight turns 2026.
+- The smallest single moves of weight: 2027, 4.2 points from the 17 GW pace
+  to the SemiAnalysis-like path; 2028-2030, 7.0-10.6 points from our power
+  path to the 17 GW pace. On the chip side the smallest moves are 21.8-36.2
+  points. So power evidence, not money evidence, settles 2028.
+
+Part B, one 2027 count [E]:
+- The script runs the model source up to the grid build (nothing is written)
+  and re-runs the 20 worlds with the model's own seed. Each world's chance
+  that chips bind, power P50 and chip P50 must equal the stored results; all
+  20 do.
+- The likelihood of a count R in each run is lognormal around that run's
+  2027 power switched on, with error s_m (0.10, 0.15 central, 0.25). The
+  posterior reweights the runs, so a low count also lowers the later years
+  inside each world. With world-level lognormals only (no link between the
+  years), the 2028 turn would be 21.6 GW.
+- At 23 GW the slow weight rises only from 35% to 39%, and 2028 sits at 50%.
+  The hand-set signpost of 2026-12-17 marks the 2028 turn, but one count does
+  not select the slow world. So the rule in section 11 of the recon tab now
+  moves the weights by what each reading shows, not straight to one cell.
+- The reconciled weights expect a count of 25.7 GW (P10 16.9, P90 38.4). A
+  count turns one of the two years in 81% of outcomes (36% below the 2028
+  turn, 45% at or above the 2027 turn).
+- A 2027 count of global chips moves 2028 less: 2028 turns at 57.6 GW, above
+  the expected P90 of 52.4 GW (a 3.5% chance).
+
+Outputs: `recon/out/weights_breakeven.json` (4 decimals) and
+`recon/out/weights_breakeven.md`. Doc: recon tab section 6 (table, chart and
+notes), sections 11 and 13 and the top list; main tab top box, signposts
+intro, conviction paragraph and the hundredth change log; database tab
+(dated paragraph; 59 assets in 339 files). Report: the conviction list,
+section 9, the catalysts row for the delivery counts (it now says that 23 GW
+or less supports the slower pace, as the doc does, not the outside median)
+and the build notes.
+
+How to run (about 10 s), after `recon/build_recon.py`:
+`python3 -I recon/weights_breakeven.py recon/inputs/outside_reports.json
+model/results/gap_results_v4.json recon/out/recon.json model/gap_model_v4.py
+recon/out/weights_breakeven.json recon/out/weights_breakeven.md`
+
 ### Stale check after WP84-WP95: past December signposts read as results (WP96; 2026-12-19)
 
 Result [I]: no current number in the doc, the summary report or the site
