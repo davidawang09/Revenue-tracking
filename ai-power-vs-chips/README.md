@@ -4754,6 +4754,77 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Rent display: each shown number rounded once from the model's value (WP76; 2026-12-19)
+
+Result [I]: no model number moves and the call is unchanged. Some rent
+numbers in the doc and the summary report were rounded twice: the rent
+script stores most results at one decimal, and the doc scripts then rounded
+the stored values again. A value just below a half was stored as a half and
+then shown one step too high. For example, DRAM rent now is $386.488B: it
+was stored as $386.5B and shown as $387B.
+
+The fix [E]: `supply/rent/build_rent.py` now also writes
+`supply/rent/out/rent_balance_raw.json`: the same structure as
+`rent_balance.json`, with every rounded value at six decimals (the means
+over the four worlds by weight are taken over the raw world values). Only
+the three scripts that write the doc and the report read it:
+`docgen/gen_rent_tab.py`, `docgen/gen_rent_chart.py` and
+`docgen/gen_summary_report.py`. So each shown number is rounded once,
+half-up, from the model's own value. `rent_balance.json` is byte for byte
+the same as before, so the scripts that compute from it (the five market
+checks, the chip chain, the audit, the catalog, the labor and memory
+checks) get the same inputs and give the same results.
+
+How it works: in `build_rent.py`, `q()` returns the rounded P10, P50 and P90
+as a list that also keeps them at six decimals, and `_rf()` does the same
+for each other rounded number; after the main output, `_raw()` writes the
+same tree with the six-decimal values. `gen_rent_chart.py` writes the chart
+data at six decimals (function `r6`, which stops if a value sits on a tie
+for the chart's own rounding to 0 or 1 decimal) and now also writes the
+data rows of the chart by world (`rent_worlds_rows.txt`), which were typed
+by hand before. `gen_summary_report.py` takes Nvidia's 2028 rent by world
+from the rent output, not from the chain output (which keeps the stored
+copy).
+
+Shown numbers that change [E] (before -> now):
+- Rent tab (from `gen_rent_tab.py`): standard DRAM rent now 387 -> 386
+  (bottom line, rent-now table, path table and text); NAND's share of
+  memory rent now 27% -> 26%; existing PJM plant owners now (11-15) ->
+  (10-15) and 2% -> 1% of the pool, and (11-15) -> (10-15) in 2027 and
+  2028; data-center developers 14 -> 13 in 2028 and 27 -> 26 in 2030 (and
+  "$26B" twice in the text); 2028 ranges: NAND (171-339) -> (170-339), HBM
+  (50-123) -> (49-122), turbines (6.0-13) -> (6.0-12). The script's output
+  also moved where the doc already had the right number from an earlier
+  hand edit: inside the AI bill now 281 -> 280, TSMC in 2027 37 (28-45) ->
+  36 (27-45), custom-chip growth 68% -> 67%, the power side in 2030 $74B ->
+  $73B and the case counts 1,790 -> 1,789 and 985 -> 984.
+- Main tab: Nvidia's 2028 rent across the worlds $116-173.5B -> $116-174B
+  and TSMC's $33-50.5B -> $33-50B (position table); the Nvidia item in
+  "Where we differ from the Street" $141-173.5B -> $141-174B; a new
+  eightieth change log.
+- Charts: the rent chart by link takes six-decimal values (it already had
+  two hand-set values, 73.48 and 36.45); in the chart by world the
+  high-to-low ratio in 2030 is x3.9 for optical modules (was x3.8) and x1.4
+  for site labor (was x1.5), and the 2030 means over the worlds in the
+  tooltips are 12.3 for turbines (was 12.2) and 4.9 for cooling gear (was
+  5.0).
+- Summary report: the same main-tab fixes; the TSMC path 31, 37, 39, 42 ->
+  31, 36, 39, 42; DRAM rent now 387 -> 386; the developers' path 2.5, 7.3,
+  14, 27 -> 2.5, 7.3, 13, 26 (10.6x -> 10.7x); the power side in 2030 73.5
+  -> 73; turbine growth 2.4x -> 2.5x and transformer growth 1.3x -> 1.2x;
+  inside the AI bill now 281 -> 280; memory 2029 P10 340 -> 339.
+
+Files: `supply/rent/build_rent.py`, the new
+`supply/rent/out/rent_balance_raw.json` (`rent_balance.json` unchanged),
+`docgen/gen_rent_tab.py`, `docgen/gen_rent_chart.py`,
+`docgen/gen_summary_report.py`, `report/`, `catalog/out/` (51 assets in 302
+files; ledger 58 rows); doc: the rent tab (tables and text), its two charts,
+the main tab (three numbers and the eightieth change log) and the database
+tab (a dated paragraph and the file count).
+
+How to run: the rent chain (section "How to run"); the rent script writes
+both files. Then the doc scripts and the summary report. No gap-model run.
+
 ### Vertiv: what the share price pays for, against the rent model's cooling-gear link (WP75; 2026-12-19)
 
 Result [I]: at about $181 (16 December 2026) Vertiv's price pays for Vertiv's
@@ -10403,11 +10474,11 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `catalog/audit_inputs_2027_2028.json` | Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not |
 | `catalog/build_audit_2027_2028.py` | Depth check of 2027 and 2028: joins the audit sheet to the ledger, the gap results (70 cases), the memory balance and the rent output; writes the depth score, every input by year, the move of the gap in every case and rent by link for 2027-2028; no random draws; exit code 1 if a check fails |
 | `catalog/out/` | `CATALOG.md`, `catalog.json`, `bottleneck_ledger.csv`, `bottleneck_ledger.json`, `access_check.tsv`, `audit_2027_2028.md`, `audit_2027_2028.json` |
-| `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py` | Text of the doc tabs "Bottlenecks and rent" and "Database and model map", built from the rent, memory, catalog and audit outputs. The numbers come from the JSON files (half-up rounding); the sentences are in the scripts |
-| `docgen/gen_rent_chart.py`, `docgen/static/rent_chart_tmpl.jsx` | Code of the chart in the rent tab (rent pool by group; rent by link), built from `supply/rent/out/rent_balance.json` |
+| `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py` | Text of the doc tabs "Bottlenecks and rent" and "Database and model map", built from the rent, memory, catalog and audit outputs. The numbers come from the JSON files (half-up rounding; from WP76 the rent tab reads `supply/rent/out/rent_balance_raw.json`, so each rent number is rounded once); the sentences are in the scripts |
+| `docgen/gen_rent_chart.py`, `docgen/static/rent_chart_tmpl.jsx` | Code of the chart in the rent tab (rent pool by group; rent by link) and, from WP76, the data rows of the chart by world (`rent_worlds_rows.txt`), built from `supply/rent/out/rent_balance_raw.json` (six decimals, so each label and tooltip is rounded once; the function `r6` stops at a rounding tie) |
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
-| `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding); the sentences, the dated releases and the positioning rules are in the script |
+| `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding; from WP76 the rent numbers come from `supply/rent/out/rent_balance_raw.json`, so each is rounded once); the sentences, the dated releases and the positioning rules are in the script |
 | `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-19): 60 sources, 73 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it) |
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
@@ -10544,9 +10615,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/us_share/bis_check.py` | WP41: the BIS remote-access rule of 19 November 2026 on 2027-2028; loads the head of `model/gap_model_v4.py` (no writes), asserts its base equals `model/results/gap_results_v4.json`, and re-runs the model's draws with the 2027-2028 US share shifted up (central +1.2, half region +2.4, whole region +4.8 points) |
 | `supply/us_share/inputs/bis_check_inputs.json` | Hand-kept inputs of the BIS check: the region's share of H1 2026 chip power (Epoch), the non-US-parent and redirect shares (E), the cases, the rule facts and the sources |
 | `supply/us_share/out/bis_check.json` | Output of the BIS check (base reproduced, US share, US chips, gap, P(chips bind) and idle power by case and year, with deltas; ex_us_surge for scale; verdict and caveats); `bis_check.md` holds its table |
-| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance); (2026-12-19, WP72) a part measured on the latest quarter's run rate is restated to the 2026 average before the volume index goes on, so the 2026 ramp is not counted twice; (2026-12-19, WP74) a link with `lead_years` follows the power build ahead of time (function `drv_at`) |
+| `supply/rent/build_rent.py` | Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance); (2026-12-19, WP72) a part measured on the latest quarter's run rate is restated to the 2026 average before the volume index goes on, so the 2026 ramp is not counted twice; (2026-12-19, WP74) a link with `lead_years` follows the power build ahead of time (function `drv_at`); (2026-12-19, WP76) it also writes `rent_balance_raw.json`, the same results with every rounded value at six decimals, for the doc scripts only |
 | `supply/rent/inputs/rent_inputs.json` | Per link: who, the parts (revenue, margin now, normal margin, or price, yield or direct ranges, each with its source and label), the AI share, the state by year, contract cover and lock, order-book and lease terms; the rule factors; the valve inputs; the cases; the memo rows outside the pool (cloud owners, a neocloud and, from WP36, the generator-set makers; from WP43, three PJM backup-rule cases in their forward rent); from WP72, for seven parts, `run_rate_over_2026` (the run rate over the 2026 average) with its range and basis; from WP73, the custom-chip margin now at 58-62% (P50 60%), from Broadcom's 61% chip-segment margin; from WP74, `lead_years` 0.5 (range 0.25-1.0) on the cooling-gear and contractor links |
 | `supply/rent/out/rent_balance.json` | Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, rent now on the 2026 average (WP72), path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks` |
+| `supply/rent/out/rent_balance_raw.json` | (WP76) The same structure as `rent_balance.json`, with every rounded value at six decimals (the means over the four worlds by weight are taken over the raw world values). Only the scripts that write the doc and the report read it (`docgen/gen_rent_tab.py`, `docgen/gen_rent_chart.py`, `docgen/gen_summary_report.py`), so each shown number is rounded once, half-up, from the model's own value; the scripts that compute (the market checks, the chain, the audit, the catalog) read `rent_balance.json` |
 | `supply/dram/build_dram.py` | Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model |
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
 | `supply/dram/inputs/dram_2030_inputs.json` | WS25 (hand-kept, 2026-12-18): fab adds by maker for 2029-2030 with dates and the basis of each, deferral, HBM gigabytes per kW, HBM plan and take-up, bits per wafer, standard DRAM demand by segment, elasticity and maker discipline, NAND, the makers' and bear cases, outside views and past downturns; 31 web sources and two model files |
@@ -10758,6 +10830,7 @@ python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out
 # low_2027_memory_and_substrates), the racks script and the binding map (2028 cooling row), then the lines below
 python3 -I supply/dram/build_dram.py supply/dram/inputs/dram_inputs.json supply/dram/out/dram_balance.json
 python3 -I catalog/build_catalog.py
+# The rent script also writes supply/rent/out/rent_balance_raw.json (the same results at six decimals, WP76): only the doc scripts read it
 python3 -I supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/rent/out/rent_balance.json
 python3 -I catalog/build_catalog.py
 # Market checks (no random draws): the memory makers against the Street (reads the memory balance, the rent inputs
@@ -10778,7 +10851,9 @@ python3 -I supply/power_street/avgo_check.py
 python3 -I supply/power_street/vrt_check.py
 # Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output; run it last
 python3 -I catalog/build_audit_2027_2028.py
-# Doc tabs (when a number moved): text of the rent tab and the database tab, and the code of the rent chart.
+# Doc tabs (when a number moved): text of the rent tab and the database tab, the code of the rent chart and (WP76) the data
+# rows of the chart by world (rent_worlds_rows.txt). The rent tab, the two charts and the summary report read
+# supply/rent/out/rent_balance_raw.json, so each shown rent number is rounded once.
 # <out_dir> is a scratch folder outside the repo. WORKPLAN.md says how the text goes into the doc
 python3 -I docgen/gen_rent_tab.py <out_dir>
 python3 -I docgen/gen_db_tab.py <out_dir>

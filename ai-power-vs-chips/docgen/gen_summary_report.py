@@ -73,7 +73,7 @@ _BTG = _BT["by_grade"]
 _BT23 = (_BTG["2o"]["on_time"] + _BTG["3"]["on_time"], _BTG["2o"]["n"] + _BTG["3"]["n"])   # grades 2 on-site and 3: phases on time, phases
 _OV8 = sorted(o["mid_gw"] for o in EV28["outside_views"])     # the outside views of 2028 power that make the median, on our basis
 LEDGER = J("catalog/out/bottleneck_ledger.json")["rows"]
-R = J("supply/rent/out/rent_balance.json")
+R = J("supply/rent/out/rent_balance_raw.json")  # WP76: raw values, so each shown number is rounded once
 D = J("supply/dram/out/dram_balance.json")
 A = J("catalog/out/audit_2027_2028.json")
 _HY = J("supply/bridge_to_grid/out/hybrid_check_ercot.json")   # on-site plant beside a grid hookup (ERCOT survey; supply/bridge_to_grid/check_hybrid_ercot.py)
@@ -1311,7 +1311,8 @@ def street_tokens():
     """Street item on the Decision page: scarce tokens are the best case against our money view (chain step 8, WP57)."""
     ml = CHN["step8_tokens"]["money_link"]
     y8, tk, mp = ml["by_year"]["2028"], ml["tokens_2028"], ml["money_vs_physical_2028"]
-    us, nv = y8["us_chips_gw_p50_by_chip_path"], ml["nvidia_rent_2028_b_by_world"]
+    us = y8["us_chips_gw_p50_by_chip_path"]
+    nv = {w: v["by_link_p50_b"]["nvidia"]["2028"] for w, v in R["worlds"]["worlds"].items()}  # WP76: raw values (the chain keeps the stored copy)
     cx = RT["capex_2027"]["ours"]
     r20, be = GR["rent_levels"]["after_20pct"], GR["break_even_usd_per_gpu_hr_at_modes"]
     p10 = GR["money_cases"]["cases"]["neo_p10_path"]

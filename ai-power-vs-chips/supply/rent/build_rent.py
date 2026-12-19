@@ -66,9 +66,38 @@ def tp(z, lo, med, hi):
     return med + np.where(z < 0, z * (med - lo) / Z90, z * (hi - med) / Z90)
 
 
+class _RL(list):
+    """P10, P50, P90 as stored (rounded); .raw keeps them at six decimals for rent_balance_raw.json (WP76)."""
+
+
+class _RF(float):
+    """A number as stored (rounded); .raw keeps it at six decimals for rent_balance_raw.json (WP76)."""
+
+
+def _rf(x, nd, raw=None):
+    v = _RF(round(float(x), nd))
+    v.raw = round(float(x if raw is None else raw), 6)
+    return v
+
+
+def _raw(o):
+    """The output with each rounded value replaced by its six-decimal value (WP76)."""
+    if isinstance(o, _RL):
+        return list(o.raw)
+    if isinstance(o, _RF):
+        return o.raw
+    if isinstance(o, dict):
+        return {k: _raw(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_raw(v) for v in o]
+    return o
+
+
 def q(x, nd=1):
     p10, p50, p90 = np.percentile(x, [10, 50, 90])
-    return [round(float(p10), nd), round(float(p50), nd), round(float(p90), nd)]
+    out = _RL([round(float(p10), nd), round(float(p50), nd), round(float(p90), nd)])
+    out.raw = [round(float(v), 6) for v in (p10, p50, p90)]
+    return out
 
 
 # ---------- volume drivers (P50 paths from the models) ----------
@@ -251,7 +280,7 @@ def run(over=None):
             "ledger_ids": L["ledger_ids"],
             "rent_now_b": q(tot), "rent_now_measured_b": q(meas), "rent_now_in_ai_bill_b": q(tot * ai),
             "rent_now_on_2026_average_b": q(tot_2026),
-            "revenue_now_p50_b": (round(sum(p["revenue"][1] for p in L["parts"]), 1)
+            "revenue_now_p50_b": (_rf(sum(p["revenue"][1] for p in L["parts"]), 1)
                                   if all(p["type"] == "margin" for p in L["parts"]) else None),
             "ai_share": L["ai_share"], "ai_share_basis": L["ai_share_basis"], "parts": parts,
             "state_used": {str(y): st.get(str(y)) for y in YRS[1:]},
@@ -260,10 +289,10 @@ def run(over=None):
             **({"lead_years": F["lead_years"]} if F.get("lead_years") else {}),
             "rent_path_b": {str(y): q(path[y]) for y in YRS},
             "rent_path_in_ai_bill_b": {str(y): q(path[y] * ai) for y in YRS},
-            "spot_index_p50": {str(y): round(spot_p[y], 2) for y in YRS},
-            "reported_multiplier_p50": {str(y): round(rep_p[y], 2) for y in YRS},
-            "volume_index_p50": {str(y): round(vol_p[y], 2) for y in YRS},
-            "locked_share_p50": {str(y): round(lock_p[y], 2) for y in YRS[1:] if y in lock_p},
+            "spot_index_p50": {str(y): _rf(spot_p[y], 2) for y in YRS},
+            "reported_multiplier_p50": {str(y): _rf(rep_p[y], 2) for y in YRS},
+            "volume_index_p50": {str(y): _rf(vol_p[y], 2) for y in YRS},
+            "locked_share_p50": {str(y): _rf(lock_p[y], 2) for y in YRS[1:] if y in lock_p},
             "years_set_by_ws24": sorted(F.get("mult_override", {}).keys()) if F.get("ws24") else [],
         })
     return out_links, rent_draws, ai_draws, grp, meas_all
@@ -277,8 +306,8 @@ pool_ai = {y: sum(ai_draws[k][y] for k in ai_draws) for y in YRS}
 side = {s: {y: sum(rent_draws[L["id"]][y] for L in P["links"] if L["side"] == s) for y in YRS} for s in ("chips", "power")}
 side_ai = {s: {y: sum(ai_draws[L["id"]][y] for L in P["links"] if L["side"] == s) for y in YRS} for s in ("chips", "power")}
 for o in out_links:
-    o["share_of_pool_p50"] = {str(y): round(float(np.median(rent_draws[o["id"]][y] / pool[y])), 3) for y in YRS}
-    o["share_of_ai_part_p50"] = {str(y): round(float(np.median(ai_draws[o["id"]][y] / pool_ai[y])), 3) for y in YRS}
+    o["share_of_pool_p50"] = {str(y): _rf(np.median(rent_draws[o["id"]][y] / pool[y]), 3) for y in YRS}
+    o["share_of_ai_part_p50"] = {str(y): _rf(np.median(ai_draws[o["id"]][y] / pool_ai[y]), 3) for y in YRS}
 
 # AI IT spend at the Q3 2026 run rate: Nvidia data-center revenue x4 / Nvidia's share of its clusters' IT /
 # Nvidia clusters' share of 2026 AI IT spend (WS4c)
@@ -311,14 +340,14 @@ for y in (2028, 2030):
     }
     cases["nvidia_to_normal_and_memory_halves"] = cases["nvidia_excess_margin_to_normal"] + cases["memory_price_halves"]
     valve[str(y)] = {
-        "ai_it_spend_p50_b": round(ai_it_spend[y], 0), "nvidia_cluster_spend_p50_b": round(nv_cluster, 0),
-        "blended_price_per_gw_b": round(blended[y], 1), "us_share": us_share[y], "gap_gw_p50": gap_p50[y],
+        "ai_it_spend_p50_b": _rf(ai_it_spend[y], 0), "nvidia_cluster_spend_p50_b": _rf(nv_cluster, 0),
+        "blended_price_per_gw_b": _rf(blended[y], 1), "us_share": us_share[y], "gap_gw_p50": gap_p50[y],
         "memory_share_of_ai_it_bill": mem_share,
         "idle_power_end_gw_p50": idle_power_end[y],
-        "cases": {k: {"freed_b": round(v, 0),
-                      "extra_global_gw": round(v / (ai_it_spend[y] - v) * sum(gw_plat[y].values()), 1),
-                      "extra_us_gw": round(v / (ai_it_spend[y] - v) * sum(gw_plat[y].values()) * us_share[y], 1),
-                      "share_of_gap_closed": round(v / (ai_it_spend[y] - v) * sum(gw_plat[y].values()) * us_share[y] / abs(gap_p50[y]), 2)}
+        "cases": {k: {"freed_b": _rf(v, 0),
+                      "extra_global_gw": _rf(v / (ai_it_spend[y] - v) * sum(gw_plat[y].values()), 1),
+                      "extra_us_gw": _rf(v / (ai_it_spend[y] - v) * sum(gw_plat[y].values()) * us_share[y], 1),
+                      "share_of_gap_closed": _rf(v / (ai_it_spend[y] - v) * sum(gw_plat[y].values()) * us_share[y] / abs(gap_p50[y]), 2)}
                   for k, v in cases.items()},
     }
 
@@ -329,13 +358,13 @@ co_gain = sum(p["revenue"] * (p["margin_now"] - p["margin_year_ago"]) for p in c
 nc = M["neocloud"]
 memo = {
     "compute_owners": {"who": co["who"], "label": co["label"],
-                       "operating_margin_gain_vs_year_ago_b": round(co_gain, 1),
+                       "operating_margin_gain_vs_year_ago_b": _rf(co_gain, 1),
                        "parts": co["parts"], "price_evidence": co["price_evidence"],
                        "note": "Margin change against a year ago x annualized revenue; not against a normal margin, and scale explains part of it. Not in the pool."},
     "neocloud": {"who": nc["who"], "label": nc["label"],
-                 "adj_operating_income_q_b": round(nc["revenue_q"] * nc["adj_operating_margin"], 3),
+                 "adj_operating_income_q_b": _rf(nc["revenue_q"] * nc["adj_operating_margin"], 3),
                  "net_interest_q_b": nc["net_interest_q"],
-                 "interest_cover_x": round(nc["revenue_q"] * nc["adj_operating_margin"] / nc["net_interest_q"], 2),
+                 "interest_cover_x": _rf(nc["revenue_q"] * nc["adj_operating_margin"] / nc["net_interest_q"], 2),
                  "adj_operating_margin": nc["adj_operating_margin"], "adj_operating_margin_year_ago": nc["adj_operating_margin_year_ago"],
                  "note": nc["note"]},
 }
@@ -398,7 +427,7 @@ if sg:
     memo["standby_gensets"] = {
         "who": sg["who"], "label": sg["label"],
         "rent_now_b": q(sg_tot, 2), "data_center_part_b": q(sg_dc, 2),
-        "p50_against_power_side_rent_now": round(float(np.median(sg_tot)) / float(np.median(side["power"][2026])), 3),   # ratio of P50s
+        "p50_against_power_side_rent_now": _rf(float(np.median(sg_tot)) / float(np.median(side["power"][2026])), 3),   # ratio of P50s
         "parts": sg_parts,
         "forward_data_center_b": sg_fwd,
         "check_supply_vs_need_2026_2028_gw": {"supply_global_sum_p50": round(sup3, 1),
@@ -448,7 +477,7 @@ if fm:
     memo["fiber_makers"] = {
         "who": fm["who"], "label": fm["label"],
         "rent_now_b": q(fm_tot, 2), "data_center_part_b": q(fm_dc, 2),
-        "p50_against_optics_rent_now": round(float(np.median(fm_tot)) / optics_now, 3),   # ratio of P50s
+        "p50_against_optics_rent_now": _rf(float(np.median(fm_tot)) / optics_now, 3),   # ratio of P50s
         "parts": fm_parts,
         "forward_data_center_b": fm_fwd,
         "not_measured": fm["not_measured"],
@@ -518,8 +547,8 @@ for name, c in CASES.items():
     case_out[name] = {
         "what": c["what"],
         "pool_b": {str(y): q(pl[y]) for y in (2027, 2028, 2030)},
-        "group_p50_b": {g: {str(y): round(float(np.median(v[y])), 1) for y in (2027, 2028, 2030)} for g, v in gp.items()},
-        "group_share_p50": {g: {str(y): round(float(np.median(v[y] / pl[y])), 3) for y in (2027, 2028, 2030)} for g, v in gp.items()},
+        "group_p50_b": {g: {str(y): _rf(np.median(v[y]), 1) for y in (2027, 2028, 2030)} for g, v in gp.items()},
+        "group_share_p50": {g: {str(y): _rf(np.median(v[y] / pl[y]), 3) for y in (2027, 2028, 2030)} for g, v in gp.items()},
     }
 
 # ---------- worlds (WORKPLAN row 31 (a), 2026-12-18): rent in the four worlds of the reconciliation ----------
@@ -599,16 +628,16 @@ if GAP.get("recon_grid") and os.path.exists(_rp):
         worlds_out["worlds"][wd["id"]] = {
             "name": wd["name"], "p_world": round(p_world, 4), "memory_case": mc or "base",
             "chip_status_shift_2028_2030": ch, "power_status_shift_2028_2030": pw,
-            "drivers_p50": {k: {y: round(v, 2) for y, v in d.items()} for k, d in drv.items()},
-            "chip_global_p50_gw": {str(y): round(chip_w[y], 1) for y in YRS},
-            "chip_global_bought_gw": {str(y): round(chip_b[y], 1) for y in YRS},
-            "power_ai_p50_gw": {str(y): round(pow_w[y], 1) for y in YRS},
-            "orders_deferred_mean_gw": {str(y): round(dfr[y], 2) for y in YRS},
+            "drivers_p50": {k: {y: _rf(v, 2) for y, v in d.items()} for k, d in drv.items()},
+            "chip_global_p50_gw": {str(y): _rf(chip_w[y], 1) for y in YRS},
+            "chip_global_bought_gw": {str(y): _rf(chip_b[y], 1) for y in YRS},
+            "power_ai_p50_gw": {str(y): _rf(pow_w[y], 1) for y in YRS},
+            "orders_deferred_mean_gw": {str(y): _rf(dfr[y], 2) for y in YRS},
             "pool_b": {str(y): q(pl[y]) for y in YRS},
-            "by_side_p50_b": {s_: {str(y): round(float(np.median(sum(rd[L["id"]][y] for L in P["links"] if L["side"] == s_))), 1)
+            "by_side_p50_b": {s_: {str(y): _rf(np.median(sum(rd[L["id"]][y] for L in P["links"] if L["side"] == s_)), 1)
                                    for y in YRS} for s_ in ("chips", "power")},
-            "by_link_p50_b": {lid: {str(y): round(float(np.median(rd[lid][y])), 1) for y in YRS} for lid in rd},
-            "group_p50_b": {g: {str(y): round(float(np.median(v[y])), 1) for y in YRS} for g, v in gpw.items()},
+            "by_link_p50_b": {lid: {str(y): _rf(np.median(rd[lid][y]), 1) for y in YRS} for lid in rd},
+            "group_p50_b": {g: {str(y): _rf(np.median(v[y]), 1) for y in YRS} for g, v in gpw.items()},
             "status_used": {o_["id"]: o_["state_used"] for o_ in ol},
         }
     # link by link across the worlds: P50 in each world, the probability-weighted mean of those, min and max
@@ -619,9 +648,11 @@ if GAP.get("recon_grid") and os.path.exists(_rp):
         for y in (2027, 2028, 2030):
             vals = {w: worlds_out["worlds"][w]["by_link_p50_b"][lid][str(y)] for w in worlds_out["worlds"]}
             r_[str(y)] = {"by_world_p50_b": vals,
-                          "weighted_b": round(sum(vals[w] * pws[w] for w in vals) / sum(pws.values()), 1),
-                          "min_b": min(vals.values()), "max_b": max(vals.values()),
-                          "base_p50_b": round(float(np.median(rent_draws[lid][y])), 1)}
+                          "weighted_b": _rf(sum(vals[w] * pws[w] for w in vals) / sum(pws.values()), 1,
+                                            raw=sum(vals[w].raw * pws[w] for w in vals) / sum(pws.values())),
+                          "min_b": _rf(min(vals.values()), 1, raw=min(v_.raw for v_ in vals.values())),
+                          "max_b": _rf(max(vals.values()), 1, raw=max(v_.raw for v_ in vals.values())),
+                          "base_p50_b": _rf(np.median(rent_draws[lid][y]), 1)}
         rob[lid] = r_
     worlds_out["by_link"] = rob
     # the pool across worlds: each draw takes one world with p_world (own stream); the same draws in every world
@@ -640,20 +671,20 @@ if GAP.get("recon_grid") and os.path.exists(_rp):
 # ---------- checks ----------
 cr = CREDIT["idle_power"]
 checks = {
-    "ai_it_spend_q3_2026_run_rate_b": round(ai_it_run_rate, 0),
-    "nvidia_cluster_share_of_ai_it_spend_2026": round(nv_cluster_share, 3),
+    "ai_it_spend_q3_2026_run_rate_b": _rf(ai_it_run_rate, 0),
+    "nvidia_cluster_share_of_ai_it_spend_2026": _rf(nv_cluster_share, 3),
     "chip_side_rent_in_ai_bill_now_b": q(chips_ai_now),
-    "chip_side_rent_in_ai_bill_share_of_ai_it_spend": round(float(np.median(chips_ai_now)) / ai_it_run_rate, 3),
-    "nvidia_excess_share_of_its_revenue": round(nv_excess_pts, 3),
+    "chip_side_rent_in_ai_bill_share_of_ai_it_spend": _rf(float(np.median(chips_ai_now)) / ai_it_run_rate, 3),
+    "nvidia_excess_share_of_its_revenue": _rf(nv_excess_pts, 3),
     "power_side_rent_now_b": q(side["power"][2026]),
-    "power_side_share_of_pool_now": round(float(np.median(side["power"][2026] / pool[2026])), 3),
-    "power_side_share_of_ai_part_now": round(float(np.median(side_ai["power"][2026] / pool_ai[2026])), 3),
-    "measured_share_of_pool_now": round(float(np.median(meas_all / pool[2026])), 3),
+    "power_side_share_of_pool_now": _rf(np.median(side["power"][2026] / pool[2026]), 3),
+    "power_side_share_of_ai_part_now": _rf(np.median(side_ai["power"][2026] / pool_ai[2026]), 3),
+    "measured_share_of_pool_now": _rf(np.median(meas_all / pool[2026]), 3),
     "developer_rent_2030_b": by_id["shells"]["rent_path_b"]["2030"],
     "ws17_idle_power_cash_charges_2030_b": cr["2030"]["cases"]["base"]["cash_fixed_charges_b"],
     "ws17_idle_power_built_end_2030_gw": cr["2030"]["idle_end_gw_built"],
-    "drivers_p50": {k: {str(y): round(v[y], 2) for y in YRS} for k, v in DRV.items()},
-    "ai_it_spend_p50_b": {str(y): round(ai_it_spend[y], 0) for y in YRS},
+    "drivers_p50": {k: {str(y): _rf(v[y], 2) for y in YRS} for k, v in DRV.items()},
+    "ai_it_spend_p50_b": {str(y): _rf(ai_it_spend[y], 0) for y in YRS},
     "gw_by_platform_p50": {str(y): gw_plat[y] for y in YRS},
 }
 
@@ -701,8 +732,8 @@ res = {
         "by_side_b": {s: {str(y): q(side[s][y]) for y in YRS} for s in side},
         "by_side_in_ai_bill_b": {s: {str(y): q(side_ai[s][y]) for y in YRS} for s in side_ai},
         "by_group_b": {g: {str(y): q(v[y]) for y in YRS} for g, v in grp.items()},
-        "by_group_p50_b": {g: {str(y): round(float(np.median(v[y])), 1) for y in YRS} for g, v in grp.items()},
-        "group_share_p50": {g: {str(y): round(float(np.median(v[y] / pool[y])), 3) for y in YRS} for g, v in grp.items()},
+        "by_group_p50_b": {g: {str(y): _rf(np.median(v[y]), 1) for y in YRS} for g, v in grp.items()},
+        "group_share_p50": {g: {str(y): _rf(np.median(v[y] / pool[y]), 3) for y in YRS} for g, v in grp.items()},
     },
     "rent_links": out_links,
     "links": links_for_ledger,
@@ -715,6 +746,10 @@ res = {
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 with open(out_path, "w") as fh:
     json.dump(res, fh, indent=1)
+# WP76: the same structure with the rounded values at six decimals, for the doc generators only
+# (each shown number is then rounded once, half-up, from the raw value). Scripts that compute read out_path.
+with open(os.path.splitext(out_path)[0] + "_raw.json", "w") as fh:
+    json.dump(_raw(res), fh, indent=1)
 
 print("link                  now P10/P50/P90      measured   in AI bill   2027    2028    2029    2030   spot28  share26 share30")
 for o in out_links:

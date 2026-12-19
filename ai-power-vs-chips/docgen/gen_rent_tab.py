@@ -9,7 +9,7 @@ import json, re, os, sys
 from decimal import Decimal, ROUND_HALF_UP
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 HERE = (sys.argv[1].rstrip('/') + '/') if len(sys.argv) > 1 else './'
-R = json.load(open(ROOT + 'supply/rent/out/rent_balance.json'))
+R = json.load(open(ROOT + 'supply/rent/out/rent_balance_raw.json'))  # WP76: raw values, so each shown number is rounded once
 LG = json.load(open(ROOT + 'catalog/out/bottleneck_ledger.json'))
 D = json.load(open(ROOT + 'supply/dram/out/dram_balance.json'))
 G = json.load(open(ROOT + 'model/results/gap_results_v4.json'))

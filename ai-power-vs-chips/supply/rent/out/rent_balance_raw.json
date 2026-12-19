@@ -1,0 +1,6431 @@
+{
+ "_about": "WS23 (2026-12-13), with the memory links from WS24 (supply/dram; standard DRAM, HBM and NAND apart). Economic rent by link of the AI build: who earns more than a normal margin, how much, and how that moves with the bottlenecks in the ledger (catalog/out/bottleneck_ledger.json). Rent = revenue x (operating margin now - normal margin), or (price now - normal price) x quantity. 'Now' = the latest reported quarter x 4 (mostly Q3 2026). 'Normal' = the margin or price before the AI build, from each company's or market's own history. Labels: F2 = reported number read from a press page or search snippet; E = estimate; I = inference. Every 'normal' margin is E (from memory of the history named; not re-checked against filings, because sec.gov is blocked from this environment).",
+ "basis": {
+  "draws": 100000,
+  "seed": 20261213,
+  "run_rate": "latest reported quarter x 4 (mostly Q3 2026)",
+  "unit": "$B a year",
+  "fx_note": "KRW 1,335 per USD (press conversions of SK hynix's KRW 83.3T profit to $62-63B, F2); EUR/USD 1.10, RMB 7.1, JPY 150 (E). FX moves the rent by a few percent; the margin gaps matter far more.",
+  "rule": {
+   "_note": "Forward rule (E; a scenario tool, not a forecast). Each year a link's pricing power on NEW business (spot index; 2026 = start_mult, default 1.0) is multiplied by a factor set by the link's state that year. 'binds' = the link, or its market, is short; 'tight' = sold out but not short; 'loose' = buyers have a choice. A loose state hurts a commodity-like seller more than a differentiated one. Reported rent = 2026 rent x volume index x reported multiplier, where the reported multiplier blends locked prices (contract cover) with the spot index.",
+   "binds": [
+    1.05,
+    1.15,
+    1.3
+   ],
+   "tight": [
+    0.9,
+    1.0,
+    1.08
+   ],
+   "loose_commodity": [
+    0.5,
+    0.7,
+    0.85
+   ],
+   "loose_differentiated": [
+    0.75,
+    0.87,
+    0.95
+   ]
+  },
+  "gap_model": "v4.11"
+ },
+ "pool": {
+  "total_b": {
+   "2026": [
+    814.040437,
+    864.518736,
+    913.767513
+   ],
+   "2027": [
+    1069.950915,
+    1175.342239,
+    1291.261695
+   ],
+   "2028": [
+    966.371064,
+    1176.418473,
+    1424.025302
+   ],
+   "2029": [
+    645.032289,
+    979.056931,
+    1365.201059
+   ],
+   "2030": [
+    676.36253,
+    1084.060735,
+    1571.301686
+   ]
+  },
+  "in_ai_bill_b": {
+   "2026": [
+    243.68951,
+    280.454054,
+    311.154447
+   ],
+   "2027": [
+    353.988761,
+    410.975327,
+    471.856548
+   ],
+   "2028": [
+    343.845007,
+    411.613001,
+    490.083212
+   ],
+   "2029": [
+    302.056349,
+    384.25523,
+    481.429478
+   ],
+   "2030": [
+    304.567943,
+    408.040925,
+    534.914657
+   ]
+  },
+  "by_side_b": {
+   "chips": {
+    "2026": [
+     773.678659,
+     823.730228,
+     872.58054
+    ],
+    "2027": [
+     1016.504764,
+     1121.464558,
+     1237.001809
+    ],
+    "2028": [
+     900.574515,
+     1109.948027,
+     1357.659566
+    ],
+    "2029": [
+     572.599194,
+     906.669901,
+     1291.445144
+    ],
+    "2030": [
+     600.517468,
+     1008.316963,
+     1495.127675
+    ]
+   },
+   "power": {
+    "2026": [
+     35.059318,
+     40.734976,
+     46.866222
+    ],
+    "2027": [
+     45.045142,
+     53.632839,
+     63.515997
+    ],
+    "2028": [
+     53.219945,
+     65.384295,
+     80.243503
+    ],
+    "2029": [
+     55.158017,
+     71.112408,
+     91.967816
+    ],
+    "2030": [
+     53.593119,
+     73.478957,
+     99.998265
+    ]
+   }
+  },
+  "by_side_in_ai_bill_b": {
+   "chips": {
+    "2026": [
+     218.285644,
+     254.778712,
+     284.938712
+    ],
+    "2027": [
+     318.426793,
+     374.654787,
+     435.030771
+    ],
+    "2028": [
+     298.664805,
+     365.366319,
+     442.978689
+    ],
+    "2029": [
+     252.54545,
+     332.814196,
+     428.340056
+    ],
+    "2030": [
+     251.961453,
+     353.340896,
+     478.487236
+    ]
+   },
+   "power": {
+    "2026": [
+     20.794507,
+     25.602081,
+     30.967968
+    ],
+    "2027": [
+     28.264122,
+     35.886789,
+     44.967047
+    ],
+    "2028": [
+     34.254593,
+     45.236065,
+     59.334871
+    ],
+    "2029": [
+     35.148579,
+     49.66913,
+     69.64352
+    ],
+    "2030": [
+     34.460108,
+     52.213551,
+     77.338829
+    ]
+   }
+  },
+  "by_group_b": {
+   "memory": {
+    "2026": [
+     594.995094,
+     633.558116,
+     673.875852
+    ],
+    "2027": [
+     791.80139,
+     888.725083,
+     998.116947
+    ],
+    "2028": [
+     670.486465,
+     874.588466,
+     1117.97776
+    ],
+    "2029": [
+     339.498666,
+     669.794621,
+     1052.153057
+    ],
+    "2030": [
+     362.374724,
+     765.081472,
+     1249.298243
+    ]
+   },
+   "merchant_gpu": {
+    "2026": [
+     88.236326,
+     122.129545,
+     145.119311
+    ],
+    "2027": [
+     98.197979,
+     137.043712,
+     170.67662
+    ],
+    "2028": [
+     82.09883,
+     121.283583,
+     162.030408
+    ],
+    "2029": [
+     64.518485,
+     105.034627,
+     151.605629
+    ],
+    "2030": [
+     50.28452,
+     92.120519,
+     143.651262
+    ]
+   },
+   "foundry_custom": {
+    "2026": [
+     53.372232,
+     62.107501,
+     70.060502
+    ],
+    "2027": [
+     76.340088,
+     88.670462,
+     100.88613
+    ],
+    "2028": [
+     87.639373,
+     106.652238,
+     127.144751
+    ],
+    "2029": [
+     95.467161,
+     123.294322,
+     154.806602
+    ],
+    "2030": [
+     101.751595,
+     140.815175,
+     187.067481
+    ]
+   },
+   "other_chip": {
+    "2026": [
+     6.241976,
+     8.14404,
+     10.599313
+    ],
+    "2027": [
+     5.111203,
+     7.41261,
+     10.330385
+    ],
+    "2028": [
+     3.217953,
+     5.684007,
+     8.98066
+    ],
+    "2029": [
+     1.961348,
+     4.299003,
+     7.86101
+    ],
+    "2030": [
+     1.220147,
+     3.282791,
+     6.995981
+    ]
+   },
+   "power_side": {
+    "2026": [
+     35.059318,
+     40.734976,
+     46.866222
+    ],
+    "2027": [
+     45.045142,
+     53.632839,
+     63.515997
+    ],
+    "2028": [
+     53.219945,
+     65.384295,
+     80.243503
+    ],
+    "2029": [
+     55.158017,
+     71.112408,
+     91.967816
+    ],
+    "2030": [
+     53.593119,
+     73.478957,
+     99.998265
+    ]
+   }
+  },
+  "by_group_p50_b": {
+   "memory": {
+    "2026": 633.558116,
+    "2027": 888.725083,
+    "2028": 874.588466,
+    "2029": 669.794621,
+    "2030": 765.081472
+   },
+   "merchant_gpu": {
+    "2026": 122.129545,
+    "2027": 137.043712,
+    "2028": 121.283583,
+    "2029": 105.034627,
+    "2030": 92.120519
+   },
+   "foundry_custom": {
+    "2026": 62.107501,
+    "2027": 88.670462,
+    "2028": 106.652238,
+    "2029": 123.294322,
+    "2030": 140.815175
+   },
+   "other_chip": {
+    "2026": 8.14404,
+    "2027": 7.41261,
+    "2028": 5.684007,
+    "2029": 4.299003,
+    "2030": 3.282791
+   },
+   "power_side": {
+    "2026": 40.734976,
+    "2027": 53.632839,
+    "2028": 65.384295,
+    "2029": 71.112408,
+    "2030": 73.478957
+   }
+  },
+  "group_share_p50": {
+   "memory": {
+    "2026": 0.732195,
+    "2027": 0.756803,
+    "2028": 0.744726,
+    "2029": 0.685123,
+    "2030": 0.707675
+   },
+   "merchant_gpu": {
+    "2026": 0.140408,
+    "2027": 0.116051,
+    "2028": 0.10249,
+    "2029": 0.107483,
+    "2030": 0.085131
+   },
+   "foundry_custom": {
+    "2026": 0.071801,
+    "2027": 0.075299,
+    "2028": 0.090404,
+    "2029": 0.126118,
+    "2030": 0.130362
+   },
+   "other_chip": {
+    "2026": 0.00944,
+    "2027": 0.006303,
+    "2028": 0.004826,
+    "2029": 0.004426,
+    "2030": 0.003065
+   },
+   "power_side": {
+    "2026": 0.047156,
+    "2027": 0.045649,
+    "2028": 0.055695,
+    "2029": 0.073364,
+    "2030": 0.068533
+   }
+  }
+ },
+ "rent_links": [
+  {
+   "id": "memory_dram",
+   "name": "Standard DRAM (DDR5, LPDDR; without HBM)",
+   "who": "Samsung, SK hynix, Micron, CXMT",
+   "side": "chips",
+   "group": "memory",
+   "ledger_ids": [
+    "dram"
+   ],
+   "rent_now_b": [
+    351.732656,
+    386.488289,
+    423.654627
+   ],
+   "rent_now_measured_b": [
+    321.183778,
+    353.135076,
+    387.037257
+   ],
+   "rent_now_in_ai_bill_b": [
+    22.89778,
+    32.835413,
+    43.111648
+   ],
+   "rent_now_on_2026_average_b": [
+    351.732656,
+    386.488289,
+    423.654627
+   ],
+   "revenue_now_p50_b": 714.0,
+   "ai_share": [
+    0.06,
+    0.085,
+    0.11
+   ],
+   "ai_share_basis": "Host DRAM inside AI servers against standard-DRAM revenue (WS24): about $43B of $616B in 2026 (7%), about $97B of $963B in 2027 (10%), about 10% in 2028. General servers, phones and PCs pay the rest.",
+   "parts": [
+    {
+     "who": "SK hynix",
+     "rent_b": [
+      99.756842,
+      114.479651,
+      131.019463
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "Q3 2026 revenue KRW 104.62T x4 at KRW 1,335 = $313.5B; DRAM 75% of revenue, NAND 24% (F2) -> DRAM $235B; less HBM about $34B. Margin: set so that standard DRAM, HBM (62%) and NAND (77%) add up to the reported operating profit, KRW 83.33T x4 (79.7%). Normal: DRAM operating margins through the 2015-2024 cycles average about 28% (E). The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "Samsung memory",
+     "rent_b": [
+      125.182765,
+      149.139864,
+      175.826662
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "Memory revenue about KRW 137T x4 = $410B (Q3 2026 Device Solutions revenue KRW 147.1T and operating profit KRW 106.5T, Samsung release; memory about 99% of that profit at about a 77% margin, press estimates). Split about 76% DRAM, 24% NAND (E); less HBM about $19B. TrendForce's 2Q26 DRAM revenue shares (Samsung 39.4%, SK hynix 24.9%, Micron 23.3%, CXMT 9.5%; F) point to a larger DRAM share for Samsung than this split. Margin: set so that the parts add up to memory profit of about $316B. The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "Micron",
+     "rent_b": [
+      75.328491,
+      88.380285,
+      103.039761
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "Fiscal Q4 2026 (June-August) revenue $54.2B x4 = $216.8B; gross margin 87.0%; operating margin about 81% (F2, third-party calculation from the release). DRAM about 77% of revenue (E, the FY2025 share); less HBM about $12B. One month earlier than the Korean makers' quarter, in a rising market. The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "CXMT (not measured)",
+     "rent_b": [
+      19.463463,
+      32.658651,
+      48.415611
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "TrendForce (F): 9.5% of 2Q26 DRAM revenue (7.6% in 1Q26), behind Samsung, SK hynix and Micron; about 320k wafers a month, mostly sold in China. Revenue sized at 8-10% of an industry run rate of about $780B. Margin is E (older nodes and lower yields than the big three; no reported number)."
+    }
+   ],
+   "state_used": {
+    "2027": "binds",
+    "2028": "loose",
+    "2029": "loose",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "dram": {
+     "2026": {
+      "ratio": 0.95,
+      "status": "short (raises price; AI servers are served first)"
+     },
+     "2027": {
+      "ratio": 0.98,
+      "status": "short (raises price; AI servers are served first)"
+     },
+     "2028": {
+      "ratio": 1.12,
+      "status": "loose (surplus)"
+     },
+     "2029": {
+      "ratio": 1.47,
+      "status": "loose (surplus)"
+     },
+     "2030": {
+      "ratio": 1.2,
+      "status": "loose (surplus)"
+     }
+    }
+   },
+   "class": "commodity",
+   "forward_basis": "WS24 (supply/dram). 2027: short by about 2.5% (short in 70% of runs); contract prices rise through 1H27 and level off (TrendForce base case, F), so rent per bit is about 1.28x the 3Q26 level on the year average. 2028: surplus of about 12% if announced fabs are carried out (surplus in 89% of runs); contract prices fall from 1Q28 (TrendForce base case, F; pace E), so rent per bit is about 1.0x on the year average and about 0.8x at the exit. 2029-2030: WS25 (supply/dram, fab by fab, 2026-12-18): wafers grow by about a quarter in 2029 as 2028's late fab adds run all year and HBM, set by the chip count, frees wafers; the price clears at about 0.59x the 3Q26 level (-39% on 2028) and stays there in 2030, with the makers holding back about 15% of output; rent per bit about 0.48x in both years (was the rule: 0.71x and 0.49x), bits sold about 1.87x and 2.16x the 3Q26 run rate (was 1.6x and 1.82x). The WS25 price holds the long-term-agreement floor, so no volume is locked at the 2026 price in 2029-2030. Volume = bits sold against the 3Q26 run rate. Locked share (2027-2028): SK hynix says agreements cover more than 50% of 2027 and 2028 capacity (F); some have price ceilings or floors, others reset each year (F, F2), so 40% of the covered volume is treated as price-locked at the 2026 level, running off over 3-5 years (E).",
+   "rent_path_b": {
+    "2026": [
+     351.732656,
+     386.488289,
+     423.654627
+    ],
+    "2027": [
+     468.083891,
+     530.139058,
+     600.833233
+    ],
+    "2028": [
+     419.8094,
+     547.623457,
+     708.163169
+    ],
+    "2029": [
+     136.621929,
+     347.73702,
+     592.843619
+    ],
+    "2030": [
+     157.514146,
+     402.337408,
+     695.051579
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     22.89778,
+     32.835413,
+     43.111648
+    ],
+    "2027": [
+     31.084618,
+     45.012267,
+     60.021287
+    ],
+    "2028": [
+     29.784269,
+     46.113225,
+     66.885943
+    ],
+    "2029": [
+     10.494333,
+     28.536593,
+     53.179875
+    ],
+    "2030": [
+     12.099626,
+     33.060669,
+     62.283945
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 1.279723,
+    "2028": 1.009345,
+    "2029": 0.479269,
+    "2030": 0.479269
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 1.197316,
+    "2028": 1.007579,
+    "2029": 0.479269,
+    "2030": 0.479269
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.139749,
+    "2028": 1.399436,
+    "2029": 1.868934,
+    "2030": 2.15862
+   },
+   "locked_share_p50": {
+    "2027": 0.29994,
+    "2028": 0.199881,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "share_of_pool_p50": {
+    "2026": 0.447471,
+    "2027": 0.451719,
+    "2028": 0.467228,
+    "2029": 0.354972,
+    "2030": 0.370784
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.117751,
+    "2027": 0.109586,
+    "2028": 0.112144,
+    "2029": 0.074037,
+    "2030": 0.080622
+   }
+  },
+  {
+   "id": "memory_hbm",
+   "name": "HBM",
+   "who": "SK hynix, Samsung, Micron",
+   "side": "chips",
+   "group": "memory",
+   "ledger_ids": [
+    "hbm"
+   ],
+   "rent_now_b": [
+    13.198628,
+    18.010629,
+    23.156812
+   ],
+   "rent_now_measured_b": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rent_now_in_ai_bill_b": [
+    12.875262,
+    17.584948,
+    22.645508
+   ],
+   "rent_now_on_2026_average_b": [
+    13.198628,
+    18.010629,
+    23.156812
+   ],
+   "revenue_now_p50_b": 65.0,
+   "ai_share": [
+    0.95,
+    0.98,
+    1.0
+   ],
+   "ai_share_basis": "HBM goes into AI accelerators only.",
+   "parts": [
+    {
+     "who": "SK hynix HBM (not measured)",
+     "rent_b": [
+      6.386517,
+      10.136607,
+      14.191945
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "WS3: 2026 shipments 4.27 EB at about $15 per GB = $64B, SK hynix 52%; cross-check: HBM revenue KRW 9.4T in 2Q26 (S&P Global, F2), about KRW 11T in 3Q26 (E). Margin: 2026 HBM prices were fixed before the DRAM price rise, so HBM now earns less per wafer than standard DRAM (E; WS24 cost share 38%). Normal: about 32% (E; a contracted, qualified product)."
+    },
+    {
+     "who": "Samsung HBM (not measured)",
+     "rent_b": [
+      2.223625,
+      4.551231,
+      7.339148
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "WS3: 30% of 2026 HBM bits, at a lower price mix than SK hynix (more HBM3E for custom chips)."
+    },
+    {
+     "who": "Micron HBM (not measured)",
+     "rent_b": [
+      1.633884,
+      3.115663,
+      4.871288
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "WS3: 18% of 2026 HBM bits."
+    }
+   ],
+   "state_used": {
+    "2027": "binds",
+    "2028": "tight",
+    "2029": "loose",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "hbm": {
+     "2027": {
+      "ratio": 1.38,
+      "status": "loose"
+     },
+     "2028": {
+      "ratio": 1.6,
+      "status": "loose"
+     }
+    }
+   },
+   "class": "differentiated",
+   "forward_basis": "WS24 and WS3. 2027 is contracted: blended price +121% (TrendForce, F), so rent per bit is about 3.5x the 2026 level after the higher cost of HBM4. The makers plan +50-60% in bits (F); the gap model's chip count needs about +21%, so the plan is about 28% (about $44B at 2027 prices) above the need; bits sold are set between the two (buyers take half of the difference, E). 2028: price -5% (E; talks in 2H 2027), bits follow the chip count, not the makers' capability (+88% on 2026). 2029-2030: WS25: bits follow the gap model's chip count x HBM per kW (back to 12- and 16-high stacks), less buyers' stock, plus a share of the makers' plan above need (the plan is about 46% above need in 2029); the price follows the standard DRAM price (elasticity 0.4), with a generation premium and a cut in the talks; rent per bit about 2.09x (2029) and 1.85x (2030) the 2026 level (was the rule: 2.87x and 2.5x), bits sold about 1.52x and 1.88x the 3Q26 run rate (was 1.34x and 1.45x). The lock is zero because the override already is the contract price.",
+   "rent_path_b": {
+    "2026": [
+     13.198628,
+     18.010629,
+     23.156812
+    ],
+    "2027": [
+     49.497204,
+     80.824199,
+     122.47733
+    ],
+    "2028": [
+     39.281842,
+     72.071794,
+     121.390373
+    ],
+    "2029": [
+     20.244368,
+     53.868959,
+     107.699798
+    ],
+    "2030": [
+     14.054239,
+     58.615561,
+     134.652251
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     12.875262,
+     17.584948,
+     22.645508
+    ],
+    "2027": [
+     48.302596,
+     78.954638,
+     119.82224
+    ],
+    "2028": [
+     38.369035,
+     70.349405,
+     118.718731
+    ],
+    "2029": [
+     19.751206,
+     52.576219,
+     105.243249
+    ],
+    "2030": [
+     13.703282,
+     57.219141,
+     131.591911
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 3.501376,
+    "2028": 3.301717,
+    "2029": 2.091615,
+    "2030": 1.851945
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 3.501376,
+    "2028": 3.301717,
+    "2029": 2.091615,
+    "2030": 1.851945
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.320078,
+    "2028": 1.240226,
+    "2029": 1.520374,
+    "2030": 1.88055
+   },
+   "locked_share_p50": {
+    "2027": 0.0,
+    "2028": 0.0,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "share_of_pool_p50": {
+    "2026": 0.020853,
+    "2027": 0.068858,
+    "2028": 0.061303,
+    "2029": 0.055418,
+    "2030": 0.054225
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.063133,
+    "2027": 0.193421,
+    "2028": 0.172338,
+    "2029": 0.137957,
+    "2030": 0.141733
+   }
+  },
+  {
+   "id": "memory_nand",
+   "name": "NAND flash and SSDs",
+   "who": "Samsung, SK hynix, Kioxia, Micron, SanDisk",
+   "side": "chips",
+   "group": "memory",
+   "ledger_ids": [
+    "nand"
+   ],
+   "rent_now_b": [
+    213.422436,
+    228.571039,
+    244.609335
+   ],
+   "rent_now_measured_b": [
+    213.422436,
+    228.571039,
+    244.609335
+   ],
+   "rent_now_in_ai_bill_b": [
+    22.729975,
+    34.216116,
+    46.013682
+   ],
+   "rent_now_on_2026_average_b": [
+    213.422436,
+    228.571039,
+    244.609335
+   ],
+   "revenue_now_p50_b": 331.1,
+   "ai_share": [
+    0.1,
+    0.15,
+    0.2
+   ],
+   "ai_share_basis": "SSDs inside AI clusters against NAND revenue (WS24): about $48B of about $325B in 2026 (15%).",
+   "parts": [
+    {
+     "who": "Samsung NAND",
+     "rent_b": [
+      54.167988,
+      65.241721,
+      77.479851
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "About 24% of Samsung's memory revenue of $410B (E). Margin E, below Kioxia's reported 80%. Normal: NAND operating margins through the 2016-2024 cycles average about 8% (E; two loss-making troughs). The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "SK hynix NAND (with Solidigm)",
+     "rent_b": [
+      44.910514,
+      51.232275,
+      57.741433
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "24% of Q3 2026 revenue (F2) x4 = $75B. Margin E. The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "Micron NAND",
+     "rent_b": [
+      27.577705,
+      32.854979,
+      38.552384
+     ],
+     "measured": true,
+     "label": "F2 total, E split",
+     "basis": "About 22% of fiscal Q4 2026 revenue x4 (E, the FY2025 share). The split of each maker's revenue into standard DRAM, HBM and NAND is E; the maker's total profit is the reported one, and the parts are set so that they add up to it. A different split moves rent between the three memory links, not the total."
+    },
+    {
+     "who": "Kioxia",
+     "rent_b": [
+      42.784178,
+      47.729933,
+      53.16676
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "July-September 2026 revenue about JPY 2.48T and operating profit JPY 1,994.7B (80.4%), x4, at JPY 150 +/- 10 per USD. April-June: revenue JPY 1.767T, operating margin 75% (TrendForce, F)."
+    },
+    {
+     "who": "SanDisk",
+     "rent_b": [
+      28.244119,
+      31.1079,
+      33.944305
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "Fiscal Q1 2027 (July-September 2026) revenue $11.0B x4; GAAP gross margin 85.0% (F2); operating cost about 6% of revenue (E). YMTC is not counted (no reported number)."
+    }
+   ],
+   "state_used": {
+    "2027": "loose",
+    "2028": "loose",
+    "2029": "loose",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "nand": {
+     "2026": {
+      "ratio": 0.97,
+      "status": "short (raises price; AI servers are served first)"
+     },
+     "2027": {
+      "ratio": 1.04,
+      "status": "loose (surplus)"
+     },
+     "2028": {
+      "ratio": 1.04,
+      "status": "loose (surplus)"
+     },
+     "2029": {
+      "ratio": 1.09,
+      "status": "loose (surplus)"
+     },
+     "2030": {
+      "ratio": 1.1,
+      "status": "loose (surplus)"
+     }
+    }
+   },
+   "class": "commodity",
+   "forward_basis": "WS24 and TrendForce (F): NAND turns a year before DRAM. Bit supply +25-30% in 2027 against demand of about +19% (E); Chinese clouds cut 2027 enterprise-SSD orders; contract prices fall 0-5% in 1Q27 and in every category from 2Q27. Rent per bit: about 0.98x the 3Q26 level on the 2027 average (the 4Q26 rise still counts), about 0.71x in 2028. 2029-2030: WS25 (bit growth rates, not fab by fab: supply about +26% a year, demand about +18% at a constant price): the price falls about 10% in 2029 and 6% in 2030; rent per bit about 0.6x and 0.55x (was the rule: 0.5x and 0.35x), bits sold about 1.84x and 2.24x the 3Q26 run rate (was 1.72x and 2.03x). Lower confidence than standard DRAM: margins stay near 70% in the P50, above what NAND has held in past cycles. Locked share: Kioxia is on track for 50% long-term-agreement cover in 2028 (F); 35% of volume treated as price-locked, running off over 2-4 years (E).",
+   "rent_path_b": {
+    "2026": [
+     213.422436,
+     228.571039,
+     244.609335
+    ],
+    "2027": [
+     240.144879,
+     274.692344,
+     312.429559
+    ],
+    "2028": [
+     170.453046,
+     247.509603,
+     339.281347
+    ],
+    "2029": [
+     134.632635,
+     254.203733,
+     416.07568
+    ],
+    "2030": [
+     132.592073,
+     283.860609,
+     502.045814
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     22.729975,
+     34.216116,
+     46.013682
+    ],
+    "2027": [
+     26.817158,
+     40.919342,
+     56.451608
+    ],
+    "2028": [
+     20.844812,
+     36.189042,
+     56.584197
+    ],
+    "2029": [
+     17.141039,
+     36.974477,
+     67.017203
+    ],
+    "2030": [
+     17.053324,
+     41.193941,
+     80.092838
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 0.979782,
+    "2028": 0.709582,
+    "2029": 0.599531,
+    "2030": 0.549515
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 0.984377,
+    "2028": 0.742878,
+    "2029": 0.599531,
+    "2030": 0.549515
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.230037,
+    "2028": 1.460087,
+    "2029": 1.840174,
+    "2030": 2.240311
+   },
+   "locked_share_p50": {
+    "2027": 0.23348,
+    "2028": 0.11696,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "share_of_pool_p50": {
+    "2026": 0.264637,
+    "2027": 0.233573,
+    "2028": 0.210207,
+    "2029": 0.264391,
+    "2030": 0.268068
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.122626,
+    "2027": 0.099765,
+    "2028": 0.088033,
+    "2029": 0.096665,
+    "2030": 0.101626
+   }
+  },
+  {
+   "id": "nvidia",
+   "name": "Merchant accelerators",
+   "who": "Nvidia (data center)",
+   "side": "chips",
+   "group": "merchant_gpu",
+   "ledger_ids": [
+    "plans",
+    "money"
+   ],
+   "rent_now_b": [
+    88.236326,
+    122.129545,
+    145.119311
+   ],
+   "rent_now_measured_b": [
+    88.236326,
+    122.129545,
+    145.119311
+   ],
+   "rent_now_in_ai_bill_b": [
+    88.236326,
+    122.129545,
+    145.119311
+   ],
+   "rent_now_on_2026_average_b": [
+    79.277921,
+    109.73005,
+    130.385725
+   ],
+   "revenue_now_p50_b": 430.4,
+   "ai_share": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ai_share_basis": "All of it is in the AI bill.",
+   "parts": [
+    {
+     "who": "Nvidia data center",
+     "rent_b": [
+      88.236326,
+      122.129545,
+      145.119311
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "Q3 FY2027 data-center revenue $107.6B x4. Margin: company non-GAAP operating income $77.9B on revenue $115.8B (67.3%). Normal: FY2020-FY2023 non-GAAP operating margins of about 34-47% (E).",
+     "run_rate_over_2026": 1.113
+    }
+   ],
+   "state_used": {
+    "2027": "tight",
+    "2028": "loose",
+    "2029": "loose",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "plans": {
+     "2027": {
+      "ratio": 1.21,
+      "status": "tight"
+     },
+     "2028": {
+      "ratio": 1.65,
+      "status": "loose"
+     }
+    },
+    "money": {
+     "2026": {
+      "ratio": 1.0,
+      "status": "calibrated to 2026 shipments (not a limit)"
+     },
+     "2027": {
+      "ratio": 1.05,
+      "status": "binds"
+     },
+     "2028": {
+      "ratio": 1.0,
+      "status": "binds"
+     },
+     "2029": {
+      "ratio": null,
+      "status": "sets the chip level (physical ceilings not built for 2029-2030)"
+     },
+     "2030": {
+      "ratio": null,
+      "status": "sets the chip level (physical ceilings not built for 2029-2030)"
+     }
+    }
+   },
+   "class": "differentiated",
+   "forward_basis": "Start: the Q4 FY2027 guide (revenue $130B, gross margin 71-72%, non-GAAP operating cost $10.7B) gives an operating margin near 63%, so the excess margin starts 2027 at about 0.86 of the Q3 level (F2 inputs; I: memory cost and the Rubin ramp). 2027: N3 logic and substrates are tight (1.11), so chips stay allocated. 2028-2030: money sets the chip count in 84% of runs and every physical chip link has 34-158% headroom; custom chips pass Nvidia in GW in 2029 (WS21). Volume = Nvidia GW x price per GW from the money model.",
+   "rent_path_b": {
+    "2026": [
+     88.236326,
+     122.129545,
+     145.119311
+    ],
+    "2027": [
+     98.197979,
+     137.043712,
+     170.67662
+    ],
+    "2028": [
+     82.09883,
+     121.283583,
+     162.030408
+    ],
+    "2029": [
+     64.518485,
+     105.034627,
+     151.605629
+    ],
+    "2030": [
+     50.28452,
+     92.120519,
+     143.651262
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     88.236326,
+     122.129545,
+     145.119311
+    ],
+    "2027": [
+     98.197979,
+     137.043712,
+     170.67662
+    ],
+    "2028": [
+     82.09883,
+     121.283583,
+     162.030408
+    ],
+    "2029": [
+     64.518485,
+     105.034627,
+     151.605629
+    ],
+    "2030": [
+     50.28452,
+     92.120519,
+     143.651262
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 0.854907,
+    "2028": 0.741182,
+    "2029": 0.644017,
+    "2030": 0.559772
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 0.855154,
+    "2028": 0.74125,
+    "2029": 0.644068,
+    "2030": 0.559866
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.33499,
+    "2028": 1.390098,
+    "2029": 1.403395,
+    "2030": 1.425105
+   },
+   "locked_share_p50": {
+    "2027": 0.0,
+    "2028": 0.0,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.140408,
+    "2027": 0.116051,
+    "2028": 0.10249,
+    "2029": 0.107483,
+    "2030": 0.085131
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.431095,
+    "2027": 0.331079,
+    "2028": 0.293795,
+    "2029": 0.273538,
+    "2030": 0.226255
+   }
+  },
+  {
+   "id": "custom_asic",
+   "name": "Custom-chip design partners",
+   "who": "Broadcom (measured); Marvell, MediaTek, Alchip, GUC (not measured)",
+   "side": "chips",
+   "group": "foundry_custom",
+   "ledger_ids": [
+    "plans"
+   ],
+   "rent_now_b": [
+    26.449246,
+    31.249534,
+    36.047047
+   ],
+   "rent_now_measured_b": [
+    26.449246,
+    31.249534,
+    36.047047
+   ],
+   "rent_now_in_ai_bill_b": [
+    26.449246,
+    31.249534,
+    36.047047
+   ],
+   "rent_now_on_2026_average_b": [
+    20.76079,
+    24.528676,
+    28.294385
+   ],
+   "revenue_now_p50_b": 89.2,
+   "ai_share": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ai_share_basis": "AI revenue only.",
+   "parts": [
+    {
+     "who": "Broadcom AI semiconductors",
+     "rent_b": [
+      26.449246,
+      31.249534,
+      36.047047
+     ],
+     "measured": true,
+     "label": "F2 revenue, E margin",
+     "basis": "Q4 FY2026 AI revenue $22.3B x4 (F2). Margin (WP73, 2026-12-19): the semiconductor segment earned an operating margin of 61% on $26.5B of revenue in Q4 FY2026, at a gross margin of about 65% (F2). With the other $4.2B of semiconductors at 50-80%, the AI operating margin is 57-63% (E); taken at 58-62%, P50 60%. Before WP73 it was taken at 40-54%, below what the segment allows. XPUs carry a lower gross margin than networking, and more memory content in AI revenue takes the Q1 FY2027 gross margin guide about 2 points lower, to about 71% (F2). Normal: design-service peers at 20-30% (E).",
+     "run_rate_over_2026": 1.274
+    }
+   ],
+   "state_used": {
+    "2027": "tight",
+    "2028": "tight",
+    "2029": "tight",
+    "2030": "tight"
+   },
+   "ledger_state": {
+    "plans": {
+     "2027": {
+      "ratio": 1.21,
+      "status": "tight"
+     },
+     "2028": {
+      "ratio": 1.65,
+      "status": "loose"
+     }
+    }
+   },
+   "class": "differentiated",
+   "forward_basis": "Margins are already thin against Nvidia's, the buyers are the largest and best informed, and volume is contracted (FY2027 AI revenue guide $125B). Rent moves with volume: custom GW x price per GW from the money model (2026-2030: 8.9, 16.5, 20.0, 23.9, 27.9 GW).",
+   "rent_path_b": {
+    "2026": [
+     26.449246,
+     31.249534,
+     36.047047
+    ],
+    "2027": [
+     43.762721,
+     52.339732,
+     61.251448
+    ],
+    "2028": [
+     51.7429,
+     66.971854,
+     83.620938
+    ],
+    "2029": [
+     57.913546,
+     82.00593,
+     109.07808
+    ],
+    "2030": [
+     62.617496,
+     97.585002,
+     138.882677
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     26.449246,
+     31.249534,
+     36.047047
+    ],
+    "2027": [
+     43.762721,
+     52.339732,
+     61.251448
+    ],
+    "2028": [
+     51.7429,
+     66.971854,
+     83.620938
+    ],
+    "2029": [
+     57.913546,
+     82.00593,
+     109.07808
+    ],
+    "2030": [
+     62.617496,
+     97.585002,
+     138.882677
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 0.999957,
+    "2028": 0.999914,
+    "2029": 0.999871,
+    "2030": 0.999828
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 0.999975,
+    "2028": 0.999927,
+    "2029": 0.999886,
+    "2030": 0.999848
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.685614,
+    "2028": 2.17546,
+    "2029": 2.669936,
+    "2030": 3.178302
+   },
+   "locked_share_p50": {
+    "2027": 0.33166,
+    "2028": 0.0,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.036148,
+    "2027": 0.044462,
+    "2028": 0.0568,
+    "2029": 0.083858,
+    "2030": 0.090102
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.111804,
+    "2027": 0.127306,
+    "2028": 0.162515,
+    "2029": 0.213268,
+    "2030": 0.239285
+   }
+  },
+  {
+   "id": "tsmc",
+   "name": "Leading-edge logic and CoWoS",
+   "who": "TSMC",
+   "side": "chips",
+   "group": "foundry_custom",
+   "ledger_ids": [
+    "logic",
+    "cowos"
+   ],
+   "rent_now_b": [
+    23.537403,
+    31.09284,
+    37.086001
+   ],
+   "rent_now_measured_b": [
+    23.537403,
+    31.09284,
+    37.086001
+   ],
+   "rent_now_in_ai_bill_b": [
+    7.872842,
+    10.715671,
+    13.553436
+   ],
+   "rent_now_on_2026_average_b": [
+    21.997573,
+    29.058729,
+    34.659814
+   ],
+   "revenue_now_p50_b": 186.9,
+   "ai_share": [
+    0.3,
+    0.35,
+    0.4
+   ],
+   "ai_share_basis": "AI accelerators and their networking as a share of revenue (E): HPC is 68% of revenue (F2) and AI is about half of HPC.",
+   "parts": [
+    {
+     "who": "TSMC",
+     "rent_b": [
+      23.537403,
+      31.09284,
+      37.086001
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "Q3 2026 revenue $46.72B x4; operating margin 58.7% (60.3% in Q2; Q4 guide 56.5-58.5%). Normal: 2017-2023 operating margins of about 37-50% (E).",
+     "run_rate_over_2026": 1.07
+    }
+   ],
+   "state_used": {
+    "2027": "binds",
+    "2028": "tight",
+    "2029": "tight",
+    "2030": "tight"
+   },
+   "ledger_state": {
+    "logic": {
+     "2027": {
+      "ratio": 1.11,
+      "status": "tight"
+     },
+     "2028": {
+      "ratio": 1.34,
+      "status": "loose"
+     }
+    },
+    "cowos": {
+     "2027": {
+      "ratio": 1.47,
+      "status": "loose"
+     },
+     "2028": {
+      "ratio": 1.78,
+      "status": "loose"
+     }
+    }
+   },
+   "class": "differentiated",
+   "forward_basis": "2027: the ledger has N3/N2 logic tight (1.11) and reports say prices rise by up to 10% from January 2027, with a 10-15% premium for HPC capacity above commitments (Fs; TSMC declined to comment). 2028-2030: logic is loose in the ledger (1.34) but TSMC is the only source, so the state is held at tight (I).",
+   "rent_path_b": {
+    "2026": [
+     23.537403,
+     31.09284,
+     37.086001
+    ],
+    "2027": [
+     27.456358,
+     36.452939,
+     44.618293
+    ],
+    "2028": [
+     28.239777,
+     39.22434,
+     51.746193
+    ],
+    "2029": [
+     27.156886,
+     40.374023,
+     57.01388
+    ],
+    "2030": [
+     25.906453,
+     41.76337,
+     63.218136
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     7.872842,
+     10.715671,
+     13.553436
+    ],
+    "2027": [
+     9.110656,
+     12.6009,
+     16.368453
+    ],
+    "2028": [
+     9.410029,
+     13.630179,
+     18.809128
+    ],
+    "2029": [
+     9.110054,
+     14.026683,
+     20.618381
+    ],
+    "2030": [
+     8.712245,
+     14.482594,
+     22.72906
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 1.150212,
+    "2028": 1.150341,
+    "2029": 1.150471,
+    "2030": 1.150601
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 1.102678,
+    "2028": 1.148864,
+    "2029": 1.150471,
+    "2030": 1.150601
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.060109,
+    "2028": 1.112964,
+    "2029": 1.154807,
+    "2030": 1.201055
+   },
+   "locked_share_p50": {
+    "2027": 0.333599,
+    "2028": 0.0,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.03589,
+    "2027": 0.030878,
+    "2028": 0.033258,
+    "2029": 0.041508,
+    "2030": 0.038908
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.038384,
+    "2027": 0.030649,
+    "2028": 0.033056,
+    "2029": 0.036541,
+    "2030": 0.035609
+   }
+  },
+  {
+   "id": "optics",
+   "name": "Optical modules and lasers",
+   "who": "Innolight, Eoptolink (measured); Coherent, Lumentum, Fabrinet and DSP makers (not measured)",
+   "side": "chips",
+   "group": "other_chip",
+   "ledger_ids": [
+    "optics"
+   ],
+   "rent_now_b": [
+    5.271115,
+    7.043839,
+    9.402681
+   ],
+   "rent_now_measured_b": [
+    2.986012,
+    3.769925,
+    4.556712
+   ],
+   "rent_now_in_ai_bill_b": [
+    4.581495,
+    6.227584,
+    8.397029
+   ],
+   "rent_now_on_2026_average_b": [
+    4.893002,
+    6.620046,
+    8.956211
+   ],
+   "revenue_now_p50_b": 39.9,
+   "ai_share": [
+    0.8,
+    0.9,
+    0.95
+   ],
+   "ai_share_basis": "High-speed data-center modules are mostly for AI clusters (E).",
+   "parts": [
+    {
+     "who": "Innolight",
+     "rent_b": [
+      2.986012,
+      3.769925,
+      4.556712
+     ],
+     "measured": true,
+     "label": "F2 revenue, E margin",
+     "basis": "Q3 2026 revenue RMB 27.8B x4 at RMB 7.1; net margin 31% and H1 gross margin 46.6% (F2) -> operating margin about 36% (E). Normal: about 12% before 2023 (E).",
+     "run_rate_over_2026": 1.13
+    },
+    {
+     "who": "Eoptolink",
+     "rent_b": [
+      1.053362,
+      1.517522,
+      2.028563
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "Q3 2026 revenue +80% y/y and -13% q/q (F2); level about RMB 11B a quarter (E); H1 module gross margin 48.5% (F2).",
+     "run_rate_over_2026": 0.99
+    },
+    {
+     "who": "Other module, laser and DSP makers",
+     "rent_b": [
+      0.256407,
+      1.693757,
+      3.904682
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "Not measured."
+    }
+   ],
+   "state_used": {
+    "2027": "loose",
+    "2028": "loose",
+    "2029": "loose",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "optics": {
+     "2026": {
+      "ratio": 1.26,
+      "status": "loose"
+     },
+     "2027": {
+      "ratio": 1.61,
+      "status": "loose"
+     },
+     "2028": {
+      "ratio": 2.58,
+      "status": "loose"
+     }
+    }
+   },
+   "class": "commodity",
+   "forward_basis": "The ledger has module supply at 1.26x demand in 2026, 1.61x in 2027 and 2.58x in 2028 (WS5). Orders are short (quarters). Eoptolink's revenue already fell 13% q/q in Q3 2026 (F2).",
+   "rent_path_b": {
+    "2026": [
+     5.271115,
+     7.043839,
+     9.402681
+    ],
+    "2027": [
+     3.900309,
+     6.047849,
+     8.8307
+    ],
+    "2028": [
+     2.286798,
+     4.66034,
+     7.847773
+    ],
+    "2029": [
+     1.260556,
+     3.507295,
+     6.986704
+    ],
+    "2030": [
+     0.689502,
+     2.652062,
+     6.288283
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     4.581495,
+     6.227584,
+     8.397029
+    ],
+    "2027": [
+     3.39546,
+     5.334701,
+     7.912037
+    ],
+    "2028": [
+     1.999137,
+     4.103679,
+     7.011303
+    ],
+    "2029": [
+     1.102702,
+     3.08958,
+     6.230306
+    ],
+    "2030": [
+     0.605291,
+     2.333038,
+     5.598007
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 0.700491,
+    "2028": 0.490688,
+    "2029": 0.343722,
+    "2030": 0.240774
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 0.700809,
+    "2028": 0.490795,
+    "2029": 0.343835,
+    "2030": 0.24088
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.261272,
+    "2028": 1.397088,
+    "2029": 1.504795,
+    "2030": 1.623734
+   },
+   "locked_share_p50": {
+    "2027": 0.0,
+    "2028": 0.0,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.008164,
+    "2027": 0.005144,
+    "2028": 0.00395,
+    "2029": 0.003599,
+    "2030": 0.002461
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.022414,
+    "2027": 0.013006,
+    "2028": 0.009945,
+    "2029": 0.008016,
+    "2030": 0.005709
+   }
+  },
+  {
+   "id": "substrates",
+   "name": "Substrates, T-glass and laminates",
+   "who": "Nittobo, Ibiden, Unimicron, Resonac, MGC",
+   "side": "chips",
+   "group": "other_chip",
+   "ledger_ids": [
+    "substrates"
+   ],
+   "rent_now_b": [
+    0.498606,
+    0.997139,
+    1.794377
+   ],
+   "rent_now_measured_b": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rent_now_in_ai_bill_b": [
+    0.303678,
+    0.649736,
+    1.201488
+   ],
+   "rent_now_on_2026_average_b": [
+    0.498606,
+    0.997139,
+    1.794377
+   ],
+   "revenue_now_p50_b": null,
+   "ai_share": [
+    0.5,
+    0.65,
+    0.8
+   ],
+   "ai_share_basis": "AI packages take most of the large-body ABF and T-glass (E).",
+   "parts": [
+    {
+     "who": "T-glass, ABF substrates and laminates",
+     "rent_b": [
+      0.498606,
+      0.997139,
+      1.794377
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "Nittobo raised T-glass prices 30% in 2026 and its electronic-materials profit target by JPY 12B (about $0.1B) (F2). ABF substrates for AI about $6-8B a year at 5-10 points of excess margin; laminates +30% in price on about $5B (E)."
+    }
+   ],
+   "state_used": {
+    "2027": "tight",
+    "2028": "loose",
+    "2029": "loose",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "substrates": {
+     "2027": {
+      "ratio": 1.11,
+      "status": "tight"
+     },
+     "2028": {
+      "ratio": 1.41,
+      "status": "loose"
+     }
+    }
+   },
+   "class": "commodity",
+   "forward_basis": "Ledger: tight in 2027 (1.11), loose in 2028 (1.41) after Nittobo's capacity reaches 3.0x. Nittobo plans no more price rises (F2, Aug 2026).",
+   "rent_path_b": {
+    "2026": [
+     0.498606,
+     0.997139,
+     1.794377
+    ],
+    "2027": [
+     0.614674,
+     1.249106,
+     2.243744
+    ],
+    "2028": [
+     0.397954,
+     0.921075,
+     1.790826
+    ],
+    "2029": [
+     0.231164,
+     0.66945,
+     1.487614
+    ],
+    "2030": [
+     0.129056,
+     0.490733,
+     1.277202
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     0.303678,
+     0.649736,
+     1.201488
+    ],
+    "2027": [
+     0.367832,
+     0.805901,
+     1.527646
+    ],
+    "2028": [
+     0.239504,
+     0.587258,
+     1.216633
+    ],
+    "2029": [
+     0.141135,
+     0.425211,
+     1.005161
+    ],
+    "2030": [
+     0.079439,
+     0.311748,
+     0.859113
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 1.000038,
+    "2028": 0.700098,
+    "2029": 0.490118,
+    "2030": 0.343117
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 1.0,
+    "2028": 0.701268,
+    "2029": 0.491426,
+    "2030": 0.344419
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.24988,
+    "2028": 1.355093,
+    "2029": 1.438386,
+    "2030": 1.530447
+   },
+   "locked_share_p50": {
+    "2027": 0.007412,
+    "2028": 0.0,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.001163,
+    "2027": 0.001068,
+    "2028": 0.000783,
+    "2029": 0.000694,
+    "2030": 0.00046
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.002345,
+    "2027": 0.001967,
+    "2028": 0.001429,
+    "2029": 0.001109,
+    "2030": 0.000765
+   }
+  },
+  {
+   "id": "racks",
+   "name": "Rack and server assembly",
+   "who": "Quanta, Wiwynn, Foxconn",
+   "side": "chips",
+   "group": "other_chip",
+   "ledger_ids": [
+    "racks"
+   ],
+   "rent_now_b": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rent_now_measured_b": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rent_now_in_ai_bill_b": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rent_now_on_2026_average_b": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "revenue_now_p50_b": null,
+   "ai_share": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ai_share_basis": "AI racks.",
+   "parts": [
+    {
+     "who": "ODMs",
+     "rent_b": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "Gross margins fell as AI racks grew: Quanta 4.75% in Q3 2026 (6.84% a year before); Foxconn 6.02% (6.35%). Wiwynn's operating margin is 7.5%. No excess margin."
+    }
+   ],
+   "state_used": {
+    "2027": "loose",
+    "2028": "loose",
+    "2029": "loose",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "racks": {
+     "2027": {
+      "ratio": 1.29,
+      "status": "loose"
+     },
+     "2028": {
+      "ratio": 1.42,
+      "status": "loose"
+     }
+    }
+   },
+   "class": "commodity",
+   "forward_basis": "Ledger: 1.29x in 2027 and 1.42x in 2028.",
+   "rent_path_b": {
+    "2026": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2027": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2028": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2029": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2030": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2027": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2028": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2029": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2030": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 0.699636,
+    "2028": 0.489491,
+    "2029": 0.342465,
+    "2030": 0.239601
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 0.700103,
+    "2028": 0.489635,
+    "2029": 0.342617,
+    "2030": 0.239743
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.383838,
+    "2028": 1.545455,
+    "2029": 1.673401,
+    "2030": 1.814815
+   },
+   "locked_share_p50": {
+    "2027": 0.0,
+    "2028": 0.0,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.0,
+    "2027": 0.0,
+    "2028": 0.0,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.0,
+    "2027": 0.0,
+    "2028": 0.0,
+    "2029": 0.0,
+    "2030": 0.0
+   }
+  },
+  {
+   "id": "cooling_electrical",
+   "name": "Cooling and in-building electrical gear",
+   "who": "Vertiv (measured); Schneider, Eaton, nVent, Delta (not measured)",
+   "side": "power",
+   "group": "power_side",
+   "ledger_ids": [
+    "cooling"
+   ],
+   "rent_now_b": [
+    2.975847,
+    4.587142,
+    6.788908
+   ],
+   "rent_now_measured_b": [
+    1.742215,
+    2.270495,
+    2.799405
+   ],
+   "rent_now_in_ai_bill_b": [
+    1.612747,
+    2.706065,
+    4.312842
+   ],
+   "rent_now_on_2026_average_b": [
+    2.657178,
+    4.241356,
+    6.426499
+   ],
+   "revenue_now_p50_b": 57.25,
+   "ai_share": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "ai_share_basis": "AI data centers as a share of these sales (E).",
+   "parts": [
+    {
+     "who": "Vertiv",
+     "rent_b": [
+      1.742215,
+      2.270495,
+      2.799405
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "Q3 2026 sales $4.313B x4; adjusted operating margin 25.2% (+290 bp y/y). Normal: about 8-13% in 2019-2022 (E).",
+     "run_rate_over_2026": 1.178
+    },
+    {
+     "who": "Other makers",
+     "rent_b": [
+      0.789675,
+      2.306146,
+      4.448267
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "Not measured."
+    }
+   ],
+   "state_used": {
+    "2027": "tight",
+    "2028": "tight",
+    "2029": "loose",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "cooling": {
+     "2027": {
+      "ratio": 1.1,
+      "status": "tight"
+     },
+     "2028": {
+      "ratio": 1.22,
+      "status": "tight"
+     }
+    }
+   },
+   "class": "differentiated",
+   "forward_basis": "Ledger: liquid cooling tight in 2027 (1.10). Deliveries follow the power build, which still grows in 2028, half a year ahead of it (WP74, 2026-12-19: makers ship the gear before the power comes on. Counted in the same year, Vertiv's 2027 sales came to 1.59x its 2026 average; its Q4 2026 sales guide is about 1.2x (F2), so 2027 would need about 11% more each quarter, against 2% from Q3 to Q4 2026. With the lead, 1.31x and about 3.5% a quarter) (E). From 2029 the model has 23-37 GW of idle power, so new orders slow (I).",
+   "lead_years": 0.5,
+   "rent_path_b": {
+    "2026": [
+     2.975847,
+     4.587142,
+     6.788908
+    ],
+    "2027": [
+     3.439259,
+     5.531866,
+     8.479385
+    ],
+    "2028": [
+     3.638603,
+     6.060903,
+     9.612311
+    ],
+    "2029": [
+     3.013545,
+     5.386152,
+     8.988527
+    ],
+    "2030": [
+     2.436131,
+     4.778889,
+     8.485062
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     1.612747,
+     2.706065,
+     4.312842
+    ],
+    "2027": [
+     1.817162,
+     3.258604,
+     5.511617
+    ],
+    "2028": [
+     1.91696,
+     3.574357,
+     6.273794
+    ],
+    "2029": [
+     1.604109,
+     3.173612,
+     5.834036
+    ],
+    "2030": [
+     1.314223,
+     2.808895,
+     5.466039
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 1.000131,
+    "2028": 1.000263,
+    "2029": 0.87036,
+    "2030": 0.757327
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 1.000074,
+    "2028": 1.000239,
+    "2029": 0.870377,
+    "2030": 0.757348
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.21114,
+    "2028": 1.344589,
+    "2029": 1.393568,
+    "2030": 1.437933
+   },
+   "locked_share_p50": {
+    "2027": 0.333274,
+    "2028": 0.0,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.005314,
+    "2027": 0.004703,
+    "2028": 0.005159,
+    "2029": 0.005569,
+    "2030": 0.004468
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.009743,
+    "2027": 0.007945,
+    "2028": 0.008702,
+    "2029": 0.008276,
+    "2030": 0.006897
+   }
+  },
+  {
+   "id": "turbines",
+   "name": "Gas turbines, engines and fuel cells",
+   "who": "GE Vernova, Siemens Energy (measured); MHI, Caterpillar, Bloom (not measured)",
+   "side": "power",
+   "group": "power_side",
+   "ledger_ids": [
+    "onsite",
+    "power"
+   ],
+   "rent_now_b": [
+    3.616072,
+    4.980459,
+    6.528295
+   ],
+   "rent_now_measured_b": [
+    2.710583,
+    3.537633,
+    4.358976
+   ],
+   "rent_now_in_ai_bill_b": [
+    0.895023,
+    1.697722,
+    2.726563
+   ],
+   "rent_now_on_2026_average_b": [
+    3.616072,
+    4.980459,
+    6.528295
+   ],
+   "revenue_now_p50_b": 70.25,
+   "ai_share": [
+    0.2,
+    0.35,
+    0.5
+   ],
+   "ai_share_basis": "GE Vernova: about 20% of gas demand is data centers directly (F2); utilities that order for data-center load add to it (E).",
+   "parts": [
+    {
+     "who": "GE Vernova Power",
+     "rent_b": [
+      1.753317,
+      2.507415,
+      3.256235
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "Q3 2026 Power EBITDA $1.3B at a 21.4% margin (+800 bp y/y) -> revenue about $6.1B, x4. Normal: 8-14% in 2023-2025 (E)."
+    },
+    {
+     "who": "Siemens Energy Gas Services",
+     "rent_b": [
+      0.700436,
+      1.027746,
+      1.365325
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "FY2026 revenue EUR 14.5B, profit before special items EUR 2.4B (16.4%; 13% a year before), at EUR/USD 1.10."
+    },
+    {
+     "who": "MHI, Caterpillar, Wartsila, Bloom and others",
+     "rent_b": [
+      0.369198,
+      1.414293,
+      2.758207
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "Not measured."
+    }
+   ],
+   "state_used": {
+    "2027": "binds",
+    "2028": "loose",
+    "2029": "loose",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "onsite": {
+     "2026": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2027": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2028": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2029": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2030": {
+      "ratio": null,
+      "status": "part of usable power"
+     }
+    },
+    "power": {
+     "2026": {
+      "ratio": 0.73,
+      "status": "binds"
+     },
+     "2027": {
+      "ratio": 1.12,
+      "status": "binds"
+     },
+     "2028": {
+      "ratio": 1.42,
+      "status": "loose"
+     },
+     "2029": {
+      "ratio": 1.43,
+      "status": "loose"
+     },
+     "2030": {
+      "ratio": 1.41,
+      "status": "loose (short in 19% of runs)"
+     }
+    }
+   },
+   "class": "differentiated",
+   "forward_basis": "The income statement lags the order book. GE Vernova's 2026 gas orders are priced about 50% above 2025's per kW (full year, mix included; 10-20 points like for like, both GE Vernova's own figures of 28 October 2026, F); backlog plus slots is 122 GW (5-6 years of output) with reservations out to 2032; Siemens Energy's gas backlog is EUR 74B (5 years) and it targets a 20-22% group margin by 2030 against 12.4% now (F2). So the reported excess margin rises toward the order-book level (1.3-2.2x today's, E) over about three years, whatever new orders do. New-order pricing: usable power binds in 2027; from 2028 the model has idle power (10 GW, then 23 and 37 GW), so new orders lose pricing power (I). Volume = maker capacity growth (WS7, WS20).",
+   "rent_path_b": {
+    "2026": [
+     3.616072,
+     4.980459,
+     6.528295
+    ],
+    "2027": [
+     4.817469,
+     6.764947,
+     9.147787
+    ],
+    "2028": [
+     6.003719,
+     8.813139,
+     12.498733
+    ],
+    "2029": [
+     7.256385,
+     11.196133,
+     16.592916
+    ],
+    "2030": [
+     7.842495,
+     12.24434,
+     18.407528
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     0.895023,
+     1.697722,
+     2.726563
+    ],
+    "2027": [
+     1.200428,
+     2.306503,
+     3.770945
+    ],
+    "2028": [
+     1.525459,
+     3.001786,
+     5.072871
+    ],
+    "2029": [
+     1.87604,
+     3.800096,
+     6.631497
+    ],
+    "2030": [
+     2.033476,
+     4.157918,
+     7.330996
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 1.150778,
+    "2028": 1.001655,
+    "2029": 0.871855,
+    "2030": 0.758876
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 1.234301,
+    "2028": 1.468601,
+    "2029": 1.702691,
+    "2030": 1.696554
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.100046,
+    "2028": 1.210102,
+    "2029": 1.331168,
+    "2030": 1.464347
+   },
+   "locked_share_p50": {
+    "2027": 1.0,
+    "2028": 1.0,
+    "2029": 1.0,
+    "2030": 1.0
+   },
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.005769,
+    "2027": 0.005753,
+    "2028": 0.007488,
+    "2029": 0.011545,
+    "2030": 0.011421
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.006103,
+    "2027": 0.005615,
+    "2028": 0.007274,
+    "2029": 0.009869,
+    "2030": 0.010167
+   }
+  },
+  {
+   "id": "transformers",
+   "name": "Transformers and high-voltage gear",
+   "who": "HD Hyundai Electric, Siemens Energy Grid Technologies, Hyosung (measured); Hitachi Energy, GE Vernova Electrification, Eaton (not measured)",
+   "side": "power",
+   "group": "power_side",
+   "ledger_ids": [
+    "transformers"
+   ],
+   "rent_now_b": [
+    3.409202,
+    4.933916,
+    6.930415
+   ],
+   "rent_now_measured_b": [
+    1.927754,
+    2.284806,
+    2.643309
+   ],
+   "rent_now_in_ai_bill_b": [
+    0.641062,
+    1.199499,
+    1.972565
+   ],
+   "rent_now_on_2026_average_b": [
+    3.409202,
+    4.933916,
+    6.930415
+   ],
+   "revenue_now_p50_b": 63.54,
+   "ai_share": [
+    0.15,
+    0.25,
+    0.35
+   ],
+   "ai_share_basis": "Data centers as a share of grid-equipment demand (E); utilities and renewables take the rest.",
+   "parts": [
+    {
+     "who": "HD Hyundai Electric",
+     "rent_b": [
+      0.499912,
+      0.608974,
+      0.717559
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "Q3 2026 revenue KRW 1,179.9B x4; operating margin 24.1%. Q3 orders fell 31.9% q/q."
+    },
+    {
+     "who": "Siemens Energy Grid Technologies",
+     "rent_b": [
+      1.337257,
+      1.675039,
+      2.017432
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "FY2026 revenue EUR 14.1B, profit EUR 2.66B (18.9%, own division of two reported numbers)."
+    },
+    {
+     "who": "Hyosung Heavy",
+     "rent_b": [
+      0.261603,
+      0.378476,
+      0.515074
+     ],
+     "measured": false,
+     "label": "F2 margin, E revenue",
+     "basis": "Operating margin 13.6% (F2); revenue level E."
+    },
+    {
+     "who": "Hitachi Energy, GE Vernova Electrification, Eaton and others",
+     "rent_b": [
+      0.788149,
+      2.257228,
+      4.227496
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "Not measured."
+    }
+   ],
+   "state_used": {
+    "2027": "tight",
+    "2028": "tight",
+    "2029": "tight",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "transformers": {
+     "2026": {
+      "ratio": 3.12,
+      "status": "loose"
+     },
+     "2027": {
+      "ratio": 1.94,
+      "status": "loose (short in 16% of runs)"
+     },
+     "2028": {
+      "ratio": 1.66,
+      "status": "loose (short in 22% of runs)"
+     }
+    }
+   },
+   "class": "differentiated",
+   "forward_basis": "The ledger row is loose because it compares supply with the data-center need only (3.1x, 1.9x, 1.7x). The whole market is tight: lead times of 128 weeks and 4-5 years of orders at the Korean makers (F2). Orders at HD Hyundai Electric fell 32% q/q in Q3 2026, and new plants arrive in 2027-2029, so the state turns loose in 2030 (I).",
+   "rent_path_b": {
+    "2026": [
+     3.409202,
+     4.933916,
+     6.930415
+    ],
+    "2027": [
+     3.73208,
+     5.416037,
+     7.627681
+    ],
+    "2028": [
+     4.008275,
+     5.92699,
+     8.47982
+    ],
+    "2029": [
+     4.135345,
+     6.465759,
+     9.716542
+    ],
+    "2030": [
+     3.491595,
+     6.153415,
+     10.095907
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     0.641062,
+     1.199499,
+     1.972565
+    ],
+    "2027": [
+     0.703908,
+     1.314793,
+     2.167536
+    ],
+    "2028": [
+     0.762942,
+     1.436928,
+     2.402778
+    ],
+    "2029": [
+     0.802352,
+     1.561354,
+     2.72051
+    ],
+    "2030": [
+     0.698203,
+     1.475468,
+     2.777633
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 0.99977,
+    "2028": 0.99954,
+    "2029": 0.99931,
+    "2030": 0.869123
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 0.999942,
+    "2028": 0.999769,
+    "2029": 0.999481,
+    "2030": 0.877679
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.100006,
+    "2028": 1.210014,
+    "2029": 1.331023,
+    "2030": 1.464133
+   },
+   "locked_share_p50": {
+    "2027": 0.749808,
+    "2028": 0.499616,
+    "2029": 0.249423,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.005713,
+    "2027": 0.004605,
+    "2028": 0.005039,
+    "2029": 0.006676,
+    "2030": 0.005747
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.004315,
+    "2027": 0.003209,
+    "2028": 0.00349,
+    "2029": 0.004066,
+    "2030": 0.003618
+   }
+  },
+  {
+   "id": "generation_owners",
+   "name": "Owners of existing power plants",
+   "who": "PJM generators (Constellation, Vistra, Talen and others); nuclear contracts",
+   "side": "power",
+   "group": "power_side",
+   "ledger_ids": [
+    "grid",
+    "power"
+   ],
+   "rent_now_b": [
+    10.454593,
+    12.843079,
+    15.306863
+   ],
+   "rent_now_measured_b": [
+    9.276772,
+    11.476377,
+    13.682071
+   ],
+   "rent_now_in_ai_bill_b": [
+    5.922312,
+    8.175943,
+    10.896963
+   ],
+   "rent_now_on_2026_average_b": [
+    10.454593,
+    12.843079,
+    15.306863
+   ],
+   "revenue_now_p50_b": null,
+   "ai_share": [
+    0.5,
+    0.64,
+    0.8
+   ],
+   "ai_share_basis": "PJM's market monitor: data-center load added $29.4B over the last four capacity auctions, about $7.35B a year, which is 64% of the capacity uplift measured here (F2).",
+   "parts": [
+    {
+     "who": "PJM capacity payments above the pre-2025 level",
+     "rent_b": [
+      9.276772,
+      11.476377,
+      13.682071
+     ],
+     "measured": true,
+     "label": "F2 price, E normal",
+     "basis": "2026/27 delivery year: $329.17 per MW-day on 134,311 MW ($16.1B). Normal: clearing prices for 2015/16-2024/25 averaged about $91 (E). factor = 365 days / 1e9."
+    },
+    {
+     "who": "Nuclear and other plant contracts with data-center buyers",
+     "rent_b": [
+      0.498762,
+      1.200043,
+      2.50147
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "Meta-Clinton about $20/MWh above the Illinois market on 1.1 GW; Microsoft-Crane $98-115/MWh (analyst estimates, F2); Talen-AWS 1.9 GW; Vistra-Meta 2.1 GW. Most start in 2027-2028."
+    }
+   ],
+   "state_used": {
+    "2027": "capped",
+    "2028": "capped",
+    "2029": "capped",
+    "2030": "open"
+   },
+   "ledger_state": {
+    "grid": {
+     "2026": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2027": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2028": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2029": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2030": {
+      "ratio": null,
+      "status": "part of usable power"
+     }
+    },
+    "power": {
+     "2026": {
+      "ratio": 0.73,
+      "status": "binds"
+     },
+     "2027": {
+      "ratio": 1.12,
+      "status": "binds"
+     },
+     "2028": {
+      "ratio": 1.42,
+      "status": "loose"
+     },
+     "2029": {
+      "ratio": 1.43,
+      "status": "loose"
+     },
+     "2030": {
+      "ratio": 1.41,
+      "status": "loose (short in 19% of runs)"
+     }
+    }
+   },
+   "class": "differentiated",
+   "forward_basis": "PJM cleared at the cap for 2026/27 ($329), 2027/28 ($333) and 2028/29 ($325), and the $175-325 collar runs through 2029/30 (F2), so the rent holds to mid-2030. After the collar the price is open both ways: Modo puts the uncapped 2028/29 price 18-71% above the cap, but the model's idle power says the load forecast is too high (I). The 2029/30 auction closes on 15 Dec 2026.",
+   "rent_path_b": {
+    "2026": [
+     10.454593,
+     12.843079,
+     15.306863
+    ],
+    "2027": [
+     10.454593,
+     12.843079,
+     15.306863
+    ],
+    "2028": [
+     10.454593,
+     12.843079,
+     15.306863
+    ],
+    "2029": [
+     10.454593,
+     12.843079,
+     15.306863
+    ],
+    "2030": [
+     6.128732,
+     11.636292,
+     19.748505
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     5.922312,
+     8.175943,
+     10.896963
+    ],
+    "2027": [
+     5.922312,
+     8.175943,
+     10.896963
+    ],
+    "2028": [
+     5.922312,
+     8.175943,
+     10.896963
+    ],
+    "2029": [
+     5.922312,
+     8.175943,
+     10.896963
+    ],
+    "2030": [
+     3.717275,
+     7.387441,
+     13.13212
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 1.0,
+    "2028": 1.0,
+    "2029": 1.0,
+    "2030": 0.902253
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 1.0,
+    "2028": 1.0,
+    "2029": 1.0,
+    "2030": 0.902253
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.0,
+    "2028": 1.0,
+    "2029": 1.0,
+    "2030": 1.0
+   },
+   "locked_share_p50": {
+    "2027": 0.705765,
+    "2028": 0.41153,
+    "2029": 0.117294,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.014866,
+    "2027": 0.010906,
+    "2028": 0.010877,
+    "2029": 0.013104,
+    "2030": 0.010886
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.029402,
+    "2027": 0.019917,
+    "2028": 0.019842,
+    "2029": 0.021269,
+    "2030": 0.018192
+   }
+  },
+  {
+   "id": "shells",
+   "name": "Data-center developers and landlords",
+   "who": "Digital Realty and private developers with powered sites",
+   "side": "power",
+   "group": "power_side",
+   "ledger_ids": [
+    "grid",
+    "power"
+   ],
+   "rent_now_b": [
+    1.111191,
+    2.483787,
+    4.43855
+   ],
+   "rent_now_measured_b": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rent_now_in_ai_bill_b": [
+    1.111191,
+    2.483787,
+    4.43855
+   ],
+   "rent_now_on_2026_average_b": [
+    1.111191,
+    2.483787,
+    4.43855
+   ],
+   "revenue_now_p50_b": null,
+   "ai_share": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ai_share_basis": "AI leases.",
+   "parts": [
+    {
+     "who": "Leases that deliver now at 2024-2026 yields",
+     "rent_b": [
+      1.111191,
+      2.483787,
+      4.43855
+     ],
+     "measured": false,
+     "label": "F2 yield and cost, E stock",
+     "basis": "Digital Realty Q3 2026: 1.5 GW pipeline at $22B ($14.7M per MW), 63% pre-leased, expected stabilized yield 11.6%; renewals +11.8% cash (F2). Normal yield 7-9% (E). Stock of AI leases that deliver at these yields today: 3-7.5 GW of IT (E)."
+    }
+   ],
+   "state_used": {
+    "2027": "binds",
+    "2028": "loose",
+    "2029": "loose",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "grid": {
+     "2026": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2027": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2028": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2029": {
+      "ratio": null,
+      "status": "part of usable power"
+     },
+     "2030": {
+      "ratio": null,
+      "status": "part of usable power"
+     }
+    },
+    "power": {
+     "2026": {
+      "ratio": 0.73,
+      "status": "binds"
+     },
+     "2027": {
+      "ratio": 1.12,
+      "status": "binds"
+     },
+     "2028": {
+      "ratio": 1.42,
+      "status": "loose"
+     },
+     "2029": {
+      "ratio": 1.43,
+      "status": "loose"
+     },
+     "2030": {
+      "ratio": 1.41,
+      "status": "loose (short in 19% of runs)"
+     }
+    }
+   },
+   "class": "commodity",
+   "forward_basis": "Each year's deliveries carry the yield of the year they were signed (about two years before). The stock grows by the leased share of usable power added (30-50%, E). Usable power binds through 2027; from 2028 the model has idle power, so new leases lose their premium. The rent on signed leases holds only if the tenant pays (WS17, WS18).",
+   "rent_path_b": {
+    "2026": [
+     1.111191,
+     2.483787,
+     4.43855
+    ],
+    "2027": [
+     3.21307,
+     7.307282,
+     13.379023
+    ],
+    "2028": [
+     5.868576,
+     13.480914,
+     24.979286
+    ],
+    "2029": [
+     9.112314,
+     21.078529,
+     39.356228
+    ],
+    "2030": [
+     11.373341,
+     26.474574,
+     50.094602
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     1.111191,
+     2.483787,
+     4.43855
+    ],
+    "2027": [
+     3.21307,
+     7.307282,
+     13.379023
+    ],
+    "2028": [
+     5.868576,
+     13.480914,
+     24.979286
+    ],
+    "2029": [
+     9.112314,
+     21.078529,
+     39.356228
+    ],
+    "2030": [
+     11.373341,
+     26.474574,
+     50.094602
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 1.149695,
+    "2028": 0.804086,
+    "2029": 0.56237,
+    "2030": 0.393317
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 1.0,
+    "2028": 1.0,
+    "2029": 1.048972,
+    "2030": 0.98669
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 2.972161,
+    "2028": 5.515696,
+    "2029": 8.206682,
+    "2030": 11.0144
+   },
+   "locked_share_p50": {},
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.002876,
+    "2027": 0.006215,
+    "2028": 0.01143,
+    "2029": 0.021686,
+    "2030": 0.024658
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.008926,
+    "2027": 0.01783,
+    "2028": 0.032817,
+    "2029": 0.055021,
+    "2030": 0.065165
+   }
+  },
+  {
+   "id": "labor_contractors",
+   "name": "Site labor and electrical contractors",
+   "who": "Electricians and other trades; EMCOR (measured), Quanta, IES, MYR (not measured)",
+   "side": "power",
+   "group": "power_side",
+   "ledger_ids": [
+    "labor"
+   ],
+   "rent_now_b": [
+    6.527228,
+    10.28272,
+    14.718777
+   ],
+   "rent_now_measured_b": [
+    0.312997,
+    0.425117,
+    0.512217
+   ],
+   "rent_now_in_ai_bill_b": [
+    5.43566,
+    8.707846,
+    12.673658
+   ],
+   "rent_now_on_2026_average_b": [
+    6.496947,
+    10.251778,
+    14.687997
+   ],
+   "revenue_now_p50_b": null,
+   "ai_share": [
+    0.75,
+    0.85,
+    0.95
+   ],
+   "ai_share_basis": "Parts are sized on data-center work, except EMCOR's whole electrical segment.",
+   "parts": [
+    {
+     "who": "EMCOR Electrical Construction",
+     "rent_b": [
+      0.312997,
+      0.425117,
+      0.512217
+     ],
+     "measured": true,
+     "label": "F2",
+     "basis": "Q3 2026 revenue $1.85B x4 (+44%); operating margin 13.3% (+200 bp); data-center backlog a record $8.74B. Normal: 2017-2022 (E).",
+     "run_rate_over_2026": 1.08
+    },
+    {
+     "who": "Other electrical and mechanical contractors on data centers",
+     "rent_b": [
+      1.746858,
+      3.591059,
+      5.943727
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "US AI shell-and-core build of about $140B a year ($11.3M per MW, JLL) of which electrical and mechanical work is 55-60% (E). SemiAnalysis (2026-12-12): Sterling, Comfort Systems and EMCOR grew backlogs about 60% and operating margins about 170 bp from March 2026, and Sterling hires about 80 electricians a week in Texas (F2)."
+    },
+    {
+     "who": "Wage premium for data-center trades",
+     "rent_b": [
+      3.004537,
+      6.003437,
+      10.013637
+     ],
+     "measured": false,
+     "label": "E",
+     "basis": "Data-center jobs pay about 32% more than other construction (Skillit, in WS9). On the electricians alone (47,900 FTE at a loaded $125 an hour) the premium is about $2.9B a year; other trades add to it (E). Check (WP39): SemiAnalysis (2026-12-12) puts the on-site premium at +142% over the state median electrician wage (with overtime and per diem), about $0.78M per MW of IT for the electrical and mechanical crews (F2); at 40-60% of it as rent, our build gives $6-11B in 2027 and $9-16B in 2028, around this part after volume ($9B and $10B at P50 with the half-year lead of WP74; $11B and $14B before it) (E; supply/labor/out/labor_outside_check.json)."
+    }
+   ],
+   "state_used": {
+    "2027": "tight",
+    "2028": "tight",
+    "2029": "loose",
+    "2030": "loose"
+   },
+   "ledger_state": {
+    "labor": {
+     "2026": {
+      "ratio": 2.61,
+      "status": "loose"
+     },
+     "2027": {
+      "ratio": 1.7,
+      "status": "loose"
+     },
+     "2028": {
+      "ratio": 1.44,
+      "status": "loose (short in 20% of runs)"
+     }
+    }
+   },
+   "class": "commodity",
+   "forward_basis": "Ledger: electricians at 1.70x the need in 2027 and 1.44x in 2028 (short in 20% of runs). Work follows the power build, half a year ahead of it (WP74, 2026-12-19: contractors earn revenue as they build, before the power comes on) (E); it slows when idle power grows (I).",
+   "lead_years": 0.5,
+   "rent_path_b": {
+    "2026": [
+     6.527228,
+     10.28272,
+     14.718777
+    ],
+    "2027": [
+     9.240515,
+     14.68149,
+     21.240974
+    ],
+    "2028": [
+     10.065377,
+     16.568269,
+     24.85928
+    ],
+    "2029": [
+     5.863284,
+     11.777844,
+     20.319436
+    ],
+    "2030": [
+     3.202501,
+     8.467552,
+     17.170547
+    ]
+   },
+   "rent_path_in_ai_bill_b": {
+    "2026": [
+     5.43566,
+     8.707846,
+     12.673658
+    ],
+    "2027": [
+     7.607559,
+     12.418157,
+     18.486644
+    ],
+    "2028": [
+     8.299417,
+     13.99284,
+     21.661055
+    ],
+    "2029": [
+     4.875186,
+     9.941786,
+     17.619852
+    ],
+    "2030": [
+     2.676703,
+     7.148354,
+     14.837346
+    ]
+   },
+   "spot_index_p50": {
+    "2026": 1.0,
+    "2027": 0.999971,
+    "2028": 0.999942,
+    "2029": 0.699902,
+    "2030": 0.489891
+   },
+   "reported_multiplier_p50": {
+    "2026": 1.0,
+    "2027": 0.999983,
+    "2028": 0.999955,
+    "2029": 0.699923,
+    "2030": 0.489914
+   },
+   "volume_index_p50": {
+    "2026": 1.0,
+    "2027": 1.438757,
+    "2028": 1.644056,
+    "2029": 1.719507,
+    "2030": 1.787622
+   },
+   "locked_share_p50": {
+    "2027": 0.166036,
+    "2028": 0.0,
+    "2029": 0.0,
+    "2030": 0.0
+   },
+   "years_set_by_ws24": [],
+   "share_of_pool_p50": {
+    "2026": 0.011913,
+    "2027": 0.012492,
+    "2028": 0.014063,
+    "2029": 0.012131,
+    "2030": 0.007879
+   },
+   "share_of_ai_part_p50": {
+    "2026": 0.031311,
+    "2027": 0.030232,
+    "2028": 0.033963,
+    "2029": 0.025868,
+    "2030": 0.017505
+   }
+  }
+ ],
+ "links": {
+  "dram": {
+   "ledger_note": "Standard DRAM (DDR5, LPDDR; without HBM): rent now about $387B a year (352-424); 2027 $530B and 2028 $548B on the WS24 bits and prices, 2029 $348B and 2030 $402B on the WS25 balance; rent per bit 1.01x in 2028 and 0.48x in 2030 (now = 1)"
+  },
+  "hbm": {
+   "ledger_note": "HBM: rent now about $18B a year (13-23); 2027 $81B and 2028 $72B on the WS24 bits and prices, 2029 $54B and 2030 $59B on the WS25 balance; rent per bit 3.30x in 2028 and 1.85x in 2030 (now = 1)"
+  },
+  "nand": {
+   "ledger_note": "NAND flash and SSDs: rent now about $229B a year (213-245); 2027 $275B and 2028 $248B on the WS24 bits and prices, 2029 $254B and 2030 $284B on the WS25 balance; rent per bit 0.71x in 2028 and 0.55x in 2030 (now = 1)"
+  },
+  "plans": {
+   "ledger_note": "Merchant accelerators: rent now about $122B a year (88-145); 2028 $121B, 2030 $92B by the rule; new-business pricing index 0.74 in 2028 (2026 = 1); Custom-chip design partners: rent now about $31B a year (26-36); 2028 $67B, 2030 $98B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+  },
+  "money": {
+   "ledger_note": "Buyers pay the rent: about 36% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"
+  },
+  "logic": {
+   "ledger_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $39B, 2030 $42B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+  },
+  "cowos": {
+   "ledger_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $39B, 2030 $42B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
+  },
+  "optics": {
+   "ledger_note": "Optical modules and lasers: rent now about $7.0B a year (5.3-9.4); 2028 $4.7B, 2030 $2.7B by the rule; new-business pricing index 0.49 in 2028 (2026 = 1); Fiber, cable and connectivity makers (memo, not in the pool): margin above normal about $3.3B a year (2.9-3.7), about $2.1B of it on data-center sales; the data-center part in 2028 is $4.5B on our fiber per GW and $5.7B at TrendForce's data-center shares (the world fiber market stays short in both)"
+  },
+  "substrates": {
+   "ledger_note": "Substrates, T-glass and laminates: rent now about $1.0B a year (0.5-1.8); 2028 $0.9B, 2030 $0.5B by the rule; new-business pricing index 0.70 in 2028 (2026 = 1)"
+  },
+  "racks": {
+   "ledger_note": "Rack and server assembly: no excess margin now, and none by the rule in 2028 or 2030"
+  },
+  "cooling": {
+   "ledger_note": "Cooling and in-building electrical gear: rent now about $4.6B a year (3.0-6.8); 2028 $6.1B, 2030 $4.8B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+  },
+  "onsite": {
+   "ledger_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+  },
+  "power": {
+   "ledger_note": "Gas turbines, engines and fuel cells: rent now about $5.0B a year (3.6-6.5); 2028 $8.8B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+  },
+  "transformers": {
+   "ledger_note": "Transformers and high-voltage gear: rent now about $4.9B a year (3.4-6.9); 2028 $5.9B, 2030 $6.2B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+  },
+  "grid": {
+   "ledger_note": "Owners of existing power plants: rent now about $13B a year (11-15); 2028 $13B, 2030 $12B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1); Data-center developers and landlords: rent now about $2.5B a year (1.1-4.4); 2028 $14B, 2030 $27B by the rule; new-business pricing index 0.80 in 2028 (2026 = 1)"
+  },
+  "labor": {
+   "ledger_note": "Site labor and electrical contractors: rent now about $10B a year (6.5-15); 2028 $17B, 2030 $8.5B by the rule; new-business pricing index 1.00 in 2028 (2026 = 1)"
+  },
+  "standby": {
+   "ledger_note": "Generator-set makers (memo, not in the pool): margin above normal about $3.1B a year (2.6-3.6), about $1.4B of it on data-center sales; the data-center part in 2028 is $1.5B at the base cover (the rule cuts price on a loose market) and $2.7B at the grid-rules cover (binds)"
+  }
+ },
+ "cases": {
+  "memory_shortage_to_2030": {
+   "what": "The makers' view: the memory shortage lasts through 2030 (SK hynix; Micron: tighter through fiscal 2028; F). Standard DRAM holds the 2027 price through 2028 and stays tight; buyers take the HBM bits the makers plan; NAND holds its price. 2029-2030 (WS25 makers' case, since 2026-12-18; was the rule, tight): wanted DRAM bits grow about 25% a year at a constant price, buyers take the whole HBM plan and no fab slips, so the DRAM price is about flat in 2029 and up about 10% in 2030; NAND stays on the rule (tight).",
+   "pool_b": {
+    "2027": [
+     1106.076198,
+     1211.543598,
+     1326.624918
+    ],
+    "2028": [
+     1344.344559,
+     1544.602758,
+     1789.461534
+    ],
+    "2030": [
+     1817.757904,
+     2528.520252,
+     3751.126102
+    ]
+   },
+   "group_p50_b": {
+    "memory": {
+     "2027": 924.930148,
+     "2028": 1243.227545,
+     "2030": 2209.157837
+    },
+    "merchant_gpu": {
+     "2027": 137.043712,
+     "2028": 121.283583,
+     "2030": 92.120519
+    },
+    "foundry_custom": {
+     "2027": 88.670462,
+     "2028": 106.652238,
+     "2030": 140.815175
+    },
+    "other_chip": {
+     "2027": 7.41261,
+     "2028": 5.684007,
+     "2030": 3.282791
+    },
+    "power_side": {
+     "2027": 53.632839,
+     "2028": 65.384295,
+     "2030": 73.478957
+    }
+   },
+   "group_share_p50": {
+    "memory": {
+     "2027": 0.764018,
+     "2028": 0.806006,
+     "2030": 0.876579
+    },
+    "merchant_gpu": {
+     "2027": 0.112653,
+     "2028": 0.078016,
+     "2030": 0.035337
+    },
+    "foundry_custom": {
+     "2027": 0.073067,
+     "2028": 0.068806,
+     "2030": 0.054765
+    },
+    "other_chip": {
+     "2027": 0.006115,
+     "2028": 0.003662,
+     "2030": 0.001263
+    },
+    "power_side": {
+     "2027": 0.044283,
+     "2028": 0.042333,
+     "2030": 0.028752
+    }
+   }
+  },
+  "memory_turns_in_4q27": {
+   "what": "TrendForce's bear case (27 Nov 2026, F): server makers cut procurement, DRAM contract prices fall from 4Q27 and faster in 2028; the long-term agreements hold price for less volume (lock cap 0.2); buyers take only the HBM bits the chip count needs, and the 2028 HBM price is cut by a quarter (E). 2029-2030 (WS25 bear case, since 2026-12-18; was the rule, loose): buyers take no HBM above need and use their stock in 2029, the makers keep building and hold back little, and the DRAM price falls about 60% in 2029 from the bear 2028 level; NAND stays on the rule (loose).",
+   "pool_b": {
+    "2027": [
+     1011.897564,
+     1123.151794,
+     1239.997169
+    ],
+    "2028": [
+     783.567884,
+     978.74337,
+     1197.781669
+    ],
+    "2030": [
+     420.439825,
+     698.149011,
+     1112.75432
+    ]
+   },
+   "group_p50_b": {
+    "memory": {
+     "2027": 836.678443,
+     "2028": 677.16535,
+     "2030": 378.746626
+    },
+    "merchant_gpu": {
+     "2027": 137.043712,
+     "2028": 121.283583,
+     "2030": 92.120519
+    },
+    "foundry_custom": {
+     "2027": 88.670462,
+     "2028": 106.652238,
+     "2030": 140.815175
+    },
+    "other_chip": {
+     "2027": 7.41261,
+     "2028": 5.684007,
+     "2030": 3.282791
+    },
+    "power_side": {
+     "2027": 53.632839,
+     "2028": 65.384295,
+     "2030": 73.478957
+    }
+   },
+   "group_share_p50": {
+    "memory": {
+     "2027": 0.745327,
+     "2028": 0.692761,
+     "2030": 0.546012
+    },
+    "merchant_gpu": {
+     "2027": 0.121523,
+     "2028": 0.123434,
+     "2030": 0.130696
+    },
+    "foundry_custom": {
+     "2027": 0.078873,
+     "2028": 0.108873,
+     "2030": 0.201449
+    },
+    "other_chip": {
+     "2027": 0.006606,
+     "2028": 0.005817,
+     "2030": 0.004664
+    },
+    "power_side": {
+     "2027": 0.047838,
+     "2028": 0.067101,
+     "2030": 0.105916
+    }
+   }
+  },
+  "nvidia_keeps_pricing": {
+   "what": "Nvidia holds its excess margin at the Q4 FY2027 guide level through 2030 (tight in every year).",
+   "pool_b": {
+    "2027": [
+     1069.950915,
+     1175.342239,
+     1291.261695
+    ],
+    "2028": [
+     984.485453,
+     1195.656519,
+     1443.764344
+    ],
+    "2030": [
+     724.407681,
+     1135.284377,
+     1624.209973
+    ]
+   },
+   "group_p50_b": {
+    "memory": {
+     "2027": 888.725083,
+     "2028": 874.588466,
+     "2030": 765.081472
+    },
+    "merchant_gpu": {
+     "2027": 137.043712,
+     "2028": 140.65013,
+     "2030": 141.792833
+    },
+    "foundry_custom": {
+     "2027": 88.670462,
+     "2028": 106.652238,
+     "2030": 140.815175
+    },
+    "other_chip": {
+     "2027": 7.41261,
+     "2028": 5.684007,
+     "2030": 3.282791
+    },
+    "power_side": {
+     "2027": 53.632839,
+     "2028": 65.384295,
+     "2030": 73.478957
+    }
+   },
+   "group_share_p50": {
+    "memory": {
+     "2027": 0.756803,
+     "2028": 0.732888,
+     "2030": 0.676137
+    },
+    "merchant_gpu": {
+     "2027": 0.116051,
+     "2028": 0.116897,
+     "2030": 0.125683
+    },
+    "foundry_custom": {
+     "2027": 0.075299,
+     "2028": 0.088932,
+     "2030": 0.124461
+    },
+    "other_chip": {
+     "2027": 0.006303,
+     "2028": 0.004747,
+     "2030": 0.002921
+    },
+    "power_side": {
+     "2027": 0.045649,
+     "2028": 0.054801,
+     "2030": 0.065407
+    }
+   }
+  },
+  "tsmc_reprices_twice": {
+   "what": "TSMC raises prices again for 2028 (binds in 2027 and 2028).",
+   "pool_b": {
+    "2027": [
+     1069.950915,
+     1175.342239,
+     1291.261695
+    ],
+    "2028": [
+     973.377921,
+     1183.260217,
+     1431.148853
+    ],
+    "2030": [
+     683.843596,
+     1091.697216,
+     1579.712214
+    ]
+   },
+   "group_p50_b": {
+    "memory": {
+     "2027": 888.725083,
+     "2028": 874.588466,
+     "2030": 765.081472
+    },
+    "merchant_gpu": {
+     "2027": 137.043712,
+     "2028": 121.283583,
+     "2030": 92.120519
+    },
+    "foundry_custom": {
+     "2027": 88.670462,
+     "2028": 113.316493,
+     "2030": 148.197001
+    },
+    "other_chip": {
+     "2027": 7.41261,
+     "2028": 5.684007,
+     "2030": 3.282791
+    },
+    "power_side": {
+     "2027": 53.632839,
+     "2028": 65.384295,
+     "2030": 73.478957
+    }
+   },
+   "group_share_p50": {
+    "memory": {
+     "2027": 0.756803,
+     "2028": 0.74043,
+     "2030": 0.70272
+    },
+    "merchant_gpu": {
+     "2027": 0.116051,
+     "2028": 0.101887,
+     "2030": 0.084495
+    },
+    "foundry_custom": {
+     "2027": 0.075299,
+     "2028": 0.095605,
+     "2030": 0.136356
+    },
+    "other_chip": {
+     "2027": 0.006303,
+     "2028": 0.004797,
+     "2030": 0.003041
+    },
+    "power_side": {
+     "2027": 0.045649,
+     "2028": 0.055372,
+     "2030": 0.068038
+    }
+   }
+  },
+  "power_orders_stop_in_2028": {
+   "what": "Idle power stops new power-side orders a year early: cooling and labor turn loose in 2028, transformers in 2029, and turbine order-book margins stop at 1.3x today's.",
+   "pool_b": {
+    "2027": [
+     1069.265923,
+     1174.60405,
+     1290.560725
+    ],
+    "2028": [
+     958.729126,
+     1168.675164,
+     1416.434635
+    ],
+    "2030": [
+     669.319456,
+     1077.002486,
+     1564.045892
+    ]
+   },
+   "group_p50_b": {
+    "memory": {
+     "2027": 888.725083,
+     "2028": 874.588466,
+     "2030": 765.081472
+    },
+    "merchant_gpu": {
+     "2027": 137.043712,
+     "2028": 121.283583,
+     "2030": 92.120519
+    },
+    "foundry_custom": {
+     "2027": 88.670462,
+     "2028": 106.652238,
+     "2030": 140.815175
+    },
+    "other_chip": {
+     "2027": 7.41261,
+     "2028": 5.684007,
+     "2030": 3.282791
+    },
+    "power_side": {
+     "2027": 52.890449,
+     "2028": 57.628281,
+     "2030": 66.327343
+    }
+   },
+   "group_share_p50": {
+    "memory": {
+     "2027": 0.757291,
+     "2028": 0.749724,
+     "2030": 0.712353
+    },
+    "merchant_gpu": {
+     "2027": 0.116126,
+     "2028": 0.103167,
+     "2030": 0.0857
+    },
+    "foundry_custom": {
+     "2027": 0.075349,
+     "2028": 0.091011,
+     "2030": 0.131206
+    },
+    "other_chip": {
+     "2027": 0.006307,
+     "2028": 0.004858,
+     "2030": 0.003086
+    },
+    "power_side": {
+     "2027": 0.045039,
+     "2028": 0.049447,
+     "2030": 0.062377
+    }
+   }
+  }
+ },
+ "worlds": {
+  "basis": "Rent by link in the four worlds of the reconciliation (recon/). Volume: each world's P50 chip and power paths (weighted mean of its cells' medians in the gap model's recon_grid, reconciled weights), chips less the US orders that buyers defer when chips wait for power (credit model views). Status [E]: power slow -> power links one step tighter from 2028 and chip links one step looser; money ample -> chip links one step tighter from 2028; 2027 as in the base. Memory: makers' case where money is ample and power arrives, TrendForce's bear case where money caps chips and power is slow. Same draws in every world.",
+  "worlds": {
+   "caps_arrives": {
+    "name": "Money caps chips, power arrives",
+    "p_world": 0.3575,
+    "memory_case": "base",
+    "chip_status_shift_2028_2030": 0,
+    "power_status_shift_2028_2030": 0,
+    "drivers_p50": {
+     "chips_global": {
+      "2026": 1.0,
+      "2027": 1.3618,
+      "2028": 1.538017,
+      "2029": 1.661586,
+      "2030": 1.787236
+     },
+     "nvidia_rev": {
+      "2026": 1.0,
+      "2027": 1.462181,
+      "2028": 1.539733,
+      "2029": 1.550951,
+      "2030": 1.562039
+     },
+     "custom_spend": {
+      "2026": 1.0,
+      "2027": 2.113272,
+      "2028": 2.758197,
+      "2029": 3.377482,
+      "2030": 3.987624
+     },
+     "power_us": {
+      "2026": 1.043685,
+      "2027": 1.980532,
+      "2028": 2.641975,
+      "2029": 2.80057,
+      "2030": 2.898386
+     }
+    },
+    "chip_global_p50_gw": {
+     "2026": 29.7,
+     "2027": 40.445455,
+     "2028": 45.809091,
+     "2029": 49.609091,
+     "2030": 53.790909
+    },
+    "chip_global_bought_gw": {
+     "2026": 29.7,
+     "2027": 40.445455,
+     "2028": 45.679091,
+     "2029": 49.349091,
+     "2030": 53.080909
+    },
+    "power_ai_p50_gw": {
+     "2026": 16.907692,
+     "2027": 32.084615,
+     "2028": 42.8,
+     "2029": 45.369231,
+     "2030": 46.953846
+    },
+    "orders_deferred_mean_gw": {
+     "2026": 0.0,
+     "2027": 0.0,
+     "2028": 0.13,
+     "2029": 0.26,
+     "2030": 0.71
+    },
+    "pool_b": {
+     "2026": [
+      814.040437,
+      864.518736,
+      913.767513
+     ],
+     "2027": [
+      1067.228161,
+      1172.314563,
+      1288.084414
+     ],
+     "2028": [
+      966.28813,
+      1176.375997,
+      1423.931805
+     ],
+     "2029": [
+      644.496316,
+      978.573959,
+      1364.694408
+     ],
+     "2030": [
+      674.132913,
+      1081.671573,
+      1568.783396
+     ]
+    },
+    "by_side_p50_b": {
+     "chips": {
+      "2026": 823.730228,
+      "2027": 1118.063497,
+      "2028": 1108.925893,
+      "2029": 905.139639,
+      "2030": 1004.892902
+     },
+     "power": {
+      "2026": 40.734976,
+      "2027": 53.961721,
+      "2028": 66.2951,
+      "2029": 72.103253,
+      "2030": 74.404702
+     }
+    },
+    "by_link_p50_b": {
+     "memory_dram": {
+      "2026": 386.488289,
+      "2027": 530.139058,
+      "2028": 547.623457,
+      "2029": 347.73702,
+      "2030": 402.337408
+     },
+     "memory_hbm": {
+      "2026": 18.010629,
+      "2027": 80.824199,
+      "2028": 72.071794,
+      "2029": 53.868959,
+      "2030": 58.615561
+     },
+     "memory_nand": {
+      "2026": 228.571039,
+      "2027": 274.692344,
+      "2028": 247.509603,
+      "2029": 254.203733,
+      "2030": 283.860609
+     },
+     "nvidia": {
+      "2026": 122.129545,
+      "2027": 134.861198,
+      "2028": 120.699865,
+      "2029": 104.293025,
+      "2030": 90.72061
+     },
+     "custom_asic": {
+      "2026": 31.249534,
+      "2027": 51.506186,
+      "2028": 66.649529,
+      "2029": 81.426924,
+      "2030": 96.102052
+     },
+     "tsmc": {
+      "2026": 31.09284,
+      "2027": 36.20819,
+      "2028": 39.138266,
+      "2029": 40.240918,
+      "2030": 41.448311
+     },
+     "optics": {
+      "2026": 7.043839,
+      "2027": 5.959281,
+      "2028": 4.639661,
+      "2029": 3.484087,
+      "2030": 2.614507
+     },
+     "substrates": {
+      "2026": 0.997139,
+      "2027": 1.234728,
+      "2028": 0.917781,
+      "2029": 0.665956,
+      "2030": 0.485109
+     },
+     "racks": {
+      "2026": 0.0,
+      "2027": 0.0,
+      "2028": 0.0,
+      "2029": 0.0,
+      "2030": 0.0
+     },
+     "cooling_electrical": {
+      "2026": 4.587142,
+      "2027": 5.603619,
+      "2028": 6.211702,
+      "2029": 5.510203,
+      "2030": 4.859911
+     },
+     "turbines": {
+      "2026": 4.980459,
+      "2027": 6.764947,
+      "2028": 8.813139,
+      "2029": 11.196133,
+      "2030": 12.24434
+     },
+     "transformers": {
+      "2026": 4.933916,
+      "2027": 5.416037,
+      "2028": 5.92699,
+      "2029": 6.465759,
+      "2030": 6.153415
+     },
+     "generation_owners": {
+      "2026": 12.843079,
+      "2027": 12.843079,
+      "2028": 12.843079,
+      "2029": 12.843079,
+      "2030": 11.636292
+     },
+     "shells": {
+      "2026": 2.483787,
+      "2027": 7.304977,
+      "2028": 13.687512,
+      "2029": 21.561066,
+      "2030": 27.100386
+     },
+     "labor_contractors": {
+      "2026": 10.28272,
+      "2027": 14.928155,
+      "2028": 17.093471,
+      "2029": 12.115937,
+      "2030": 8.646832
+     }
+    },
+    "group_p50_b": {
+     "memory": {
+      "2026": 633.558116,
+      "2027": 888.725083,
+      "2028": 874.588466,
+      "2029": 669.794621,
+      "2030": 765.081472
+     },
+     "merchant_gpu": {
+      "2026": 122.129545,
+      "2027": 134.861198,
+      "2028": 120.699865,
+      "2029": 104.293025,
+      "2030": 90.72061
+     },
+     "foundry_custom": {
+      "2026": 62.107501,
+      "2027": 87.594016,
+      "2028": 106.237679,
+      "2029": 122.57759,
+      "2030": 138.994312
+     },
+     "other_chip": {
+      "2026": 8.14404,
+      "2027": 7.309104,
+      "2028": 5.659571,
+      "2029": 4.271835,
+      "2030": 3.237876
+     },
+     "power_side": {
+      "2026": 40.734976,
+      "2027": 53.961721,
+      "2028": 66.2951,
+      "2029": 72.103253,
+      "2030": 74.404702
+     }
+    },
+    "status_used": {
+     "memory_dram": {
+      "2027": "binds",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "memory_hbm": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "memory_nand": {
+      "2027": "loose",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "nvidia": {
+      "2027": "tight",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "custom_asic": {
+      "2027": "tight",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "tsmc": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "optics": {
+      "2027": "loose",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "substrates": {
+      "2027": "tight",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "racks": {
+      "2027": "loose",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "cooling_electrical": {
+      "2027": "tight",
+      "2028": "tight",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "turbines": {
+      "2027": "binds",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "transformers": {
+      "2027": "tight",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "loose"
+     },
+     "generation_owners": {
+      "2027": "capped",
+      "2028": "capped",
+      "2029": "capped",
+      "2030": "open"
+     },
+     "shells": {
+      "2027": "binds",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "labor_contractors": {
+      "2027": "tight",
+      "2028": "tight",
+      "2029": "loose",
+      "2030": "loose"
+     }
+    }
+   },
+   "ample_arrives": {
+    "name": "Money is ample, power arrives",
+    "p_world": 0.2925,
+    "memory_case": "memory_shortage_to_2030",
+    "chip_status_shift_2028_2030": 1,
+    "power_status_shift_2028_2030": 0,
+    "drivers_p50": {
+     "chips_global": {
+      "2026": 1.0,
+      "2027": 1.457164,
+      "2028": 1.906435,
+      "2029": 2.045267,
+      "2030": 2.173999
+     },
+     "nvidia_rev": {
+      "2026": 1.0,
+      "2027": 1.564575,
+      "2028": 1.908562,
+      "2029": 1.909085,
+      "2030": 1.900068
+     },
+     "custom_spend": {
+      "2026": 1.0,
+      "2027": 2.261261,
+      "2028": 3.418898,
+      "2029": 4.157387,
+      "2030": 4.850558
+     },
+     "power_us": {
+      "2026": 1.043685,
+      "2027": 1.980532,
+      "2028": 2.641975,
+      "2029": 2.80057,
+      "2030": 2.898386
+     }
+    },
+    "chip_global_p50_gw": {
+     "2026": 29.7,
+     "2027": 43.277778,
+     "2028": 57.211111,
+     "2029": 61.944444,
+     "2030": 67.077778
+    },
+    "chip_global_bought_gw": {
+     "2026": 29.7,
+     "2027": 43.277778,
+     "2028": 56.621111,
+     "2029": 60.744444,
+     "2030": 64.567778
+    },
+    "power_ai_p50_gw": {
+     "2026": 16.907692,
+     "2027": 32.084615,
+     "2028": 42.8,
+     "2029": 45.369231,
+     "2030": 46.953846
+    },
+    "orders_deferred_mean_gw": {
+     "2026": 0.0,
+     "2027": 0.0,
+     "2028": 0.59,
+     "2029": 1.2,
+     "2030": 2.51
+    },
+    "pool_b": {
+     "2026": [
+      814.040437,
+      864.518736,
+      913.767513
+     ],
+     "2027": [
+      1116.895503,
+      1223.127701,
+      1338.870813
+     ],
+     "2028": [
+      1439.446345,
+      1644.843667,
+      1892.096587
+     ],
+     "2029": [
+      1725.534711,
+      2111.637121,
+      2618.834578
+     ],
+     "2030": [
+      2026.764195,
+      2750.351133,
+      3974.982597
+     ]
+    },
+    "by_side_p50_b": {
+     "chips": {
+      "2026": 823.730228,
+      "2027": 1168.757255,
+      "2028": 1577.661362,
+      "2029": 2038.496025,
+      "2030": 2673.185746
+     },
+     "power": {
+      "2026": 40.734976,
+      "2027": 53.961721,
+      "2028": 66.2951,
+      "2029": 72.103253,
+      "2030": 74.404702
+     }
+    },
+    "by_link_p50_b": {
+     "memory_dram": {
+      "2026": 386.488289,
+      "2027": 541.697759,
+      "2028": 773.946197,
+      "2029": 1046.94229,
+      "2030": 1428.79353
+     },
+     "memory_hbm": {
+      "2026": 18.010629,
+      "2027": 90.747963,
+      "2028": 111.479277,
+      "2029": 143.901359,
+      "2030": 213.402214
+     },
+     "memory_nand": {
+      "2026": 228.571039,
+      "2027": 289.574725,
+      "2028": 350.087511,
+      "2029": 442.769592,
+      "2030": 536.739201
+     },
+     "nvidia": {
+      "2026": 122.129545,
+      "2027": 144.305287,
+      "2028": 173.502541,
+      "2029": 171.757402,
+      "2030": 169.85618
+     },
+     "custom_asic": {
+      "2026": 31.249534,
+      "2027": 55.113072,
+      "2028": 96.042631,
+      "2029": 135.067005,
+      "2030": 181.655995
+     },
+     "tsmc": {
+      "2026": 31.09284,
+      "2027": 37.279553,
+      "2028": 50.463954,
+      "2029": 60.238573,
+      "2030": 71.49302
+     },
+     "optics": {
+      "2026": 7.043839,
+      "2027": 6.340365,
+      "2028": 8.125117,
+      "2029": 8.686624,
+      "2030": 9.203067
+     },
+     "substrates": {
+      "2026": 0.997139,
+      "2027": 1.296678,
+      "2028": 1.581976,
+      "2029": 1.659918,
+      "2030": 1.728202
+     },
+     "racks": {
+      "2026": 0.0,
+      "2027": 0.0,
+      "2028": 0.0,
+      "2029": 0.0,
+      "2030": 0.0
+     },
+     "cooling_electrical": {
+      "2026": 4.587142,
+      "2027": 5.603619,
+      "2028": 6.211702,
+      "2029": 5.510203,
+      "2030": 4.859911
+     },
+     "turbines": {
+      "2026": 4.980459,
+      "2027": 6.764947,
+      "2028": 8.813139,
+      "2029": 11.196133,
+      "2030": 12.24434
+     },
+     "transformers": {
+      "2026": 4.933916,
+      "2027": 5.416037,
+      "2028": 5.92699,
+      "2029": 6.465759,
+      "2030": 6.153415
+     },
+     "generation_owners": {
+      "2026": 12.843079,
+      "2027": 12.843079,
+      "2028": 12.843079,
+      "2029": 12.843079,
+      "2030": 11.636292
+     },
+     "shells": {
+      "2026": 2.483787,
+      "2027": 7.304977,
+      "2028": 13.687512,
+      "2029": 21.561066,
+      "2030": 27.100386
+     },
+     "labor_contractors": {
+      "2026": 10.28272,
+      "2027": 14.928155,
+      "2028": 17.093471,
+      "2029": 12.115937,
+      "2030": 8.646832
+     }
+    },
+    "group_p50_b": {
+     "memory": {
+      "2026": 633.558116,
+      "2027": 924.930148,
+      "2028": 1243.227545,
+      "2029": 1647.978374,
+      "2030": 2209.157837
+     },
+     "merchant_gpu": {
+      "2026": 122.129545,
+      "2027": 144.305287,
+      "2028": 173.502541,
+      "2029": 171.757402,
+      "2030": 169.85618
+     },
+     "foundry_custom": {
+      "2026": 62.107501,
+      "2027": 92.26247,
+      "2028": 147.691223,
+      "2029": 198.695658,
+      "2030": 260.438395
+     },
+     "other_chip": {
+      "2026": 8.14404,
+      "2027": 7.758191,
+      "2028": 9.855037,
+      "2029": 10.51482,
+      "2030": 11.149511
+     },
+     "power_side": {
+      "2026": 40.734976,
+      "2027": 53.961721,
+      "2028": 66.2951,
+      "2029": 72.103253,
+      "2030": 74.404702
+     }
+    },
+    "status_used": {
+     "memory_dram": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "memory_hbm": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "memory_nand": {
+      "2027": "tight",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "nvidia": {
+      "2027": "tight",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "custom_asic": {
+      "2027": "tight",
+      "2028": "binds",
+      "2029": "binds",
+      "2030": "binds"
+     },
+     "tsmc": {
+      "2027": "binds",
+      "2028": "binds",
+      "2029": "binds",
+      "2030": "binds"
+     },
+     "optics": {
+      "2027": "loose",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "substrates": {
+      "2027": "tight",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "racks": {
+      "2027": "loose",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "cooling_electrical": {
+      "2027": "tight",
+      "2028": "tight",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "turbines": {
+      "2027": "binds",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "transformers": {
+      "2027": "tight",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "loose"
+     },
+     "generation_owners": {
+      "2027": "capped",
+      "2028": "capped",
+      "2029": "capped",
+      "2030": "open"
+     },
+     "shells": {
+      "2027": "binds",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "labor_contractors": {
+      "2027": "tight",
+      "2028": "tight",
+      "2029": "loose",
+      "2030": "loose"
+     }
+    }
+   },
+   "ample_slow": {
+    "name": "Money is ample, power is slow",
+    "p_world": 0.1575,
+    "memory_case": "base",
+    "chip_status_shift_2028_2030": 0,
+    "power_status_shift_2028_2030": 1,
+    "drivers_p50": {
+     "chips_global": {
+      "2026": 1.0,
+      "2027": 1.457164,
+      "2028": 1.79364,
+      "2029": 1.825065,
+      "2030": 1.879723
+     },
+     "nvidia_rev": {
+      "2026": 1.0,
+      "2027": 1.564575,
+      "2028": 1.795641,
+      "2029": 1.703545,
+      "2030": 1.642872
+     },
+     "custom_spend": {
+      "2026": 1.0,
+      "2027": 2.261261,
+      "2028": 3.216618,
+      "2029": 3.709785,
+      "2030": 4.193979
+     },
+     "power_us": {
+      "2026": 0.950617,
+      "2027": 1.376543,
+      "2028": 1.421517,
+      "2029": 1.534392,
+      "2030": 1.602293
+     }
+    },
+    "chip_global_p50_gw": {
+     "2026": 29.7,
+     "2027": 43.277778,
+     "2028": 57.211111,
+     "2029": 61.944444,
+     "2030": 67.077778
+    },
+    "chip_global_bought_gw": {
+     "2026": 29.7,
+     "2027": 43.277778,
+     "2028": 53.271111,
+     "2029": 54.204444,
+     "2030": 55.827778
+    },
+    "power_ai_p50_gw": {
+     "2026": 15.4,
+     "2027": 22.3,
+     "2028": 23.028571,
+     "2029": 24.857143,
+     "2030": 25.957143
+    },
+    "orders_deferred_mean_gw": {
+     "2026": 0.0,
+     "2027": 0.0,
+     "2028": 3.94,
+     "2029": 7.74,
+     "2030": 11.25
+    },
+    "pool_b": {
+     "2026": [
+      814.040437,
+      864.518736,
+      913.767513
+     ],
+     "2027": [
+      1072.343823,
+      1178.294347,
+      1294.700802
+     ],
+     "2028": [
+      989.016347,
+      1200.386366,
+      1448.913336
+     ],
+     "2029": [
+      656.842064,
+      992.06052,
+      1378.048319
+     ],
+     "2030": [
+      682.827807,
+      1090.781668,
+      1577.834298
+     ]
+    },
+    "by_side_p50_b": {
+     "chips": {
+      "2026": 823.730228,
+      "2027": 1132.678738,
+      "2028": 1144.423193,
+      "2029": 925.952339,
+      "2030": 1016.37204
+     },
+     "power": {
+      "2026": 40.734976,
+      "2027": 45.448967,
+      "2028": 55.340915,
+      "2029": 65.256652,
+      "2030": 72.907129
+     }
+    },
+    "by_link_p50_b": {
+     "memory_dram": {
+      "2026": 386.488289,
+      "2027": 530.139058,
+      "2028": 547.623457,
+      "2029": 347.73702,
+      "2030": 402.337408
+     },
+     "memory_hbm": {
+      "2026": 18.010629,
+      "2027": 80.824199,
+      "2028": 72.071794,
+      "2029": 53.868959,
+      "2030": 58.615561
+     },
+     "memory_nand": {
+      "2026": 228.571039,
+      "2027": 274.692344,
+      "2028": 247.509603,
+      "2029": 254.203733,
+      "2030": 283.860609
+     },
+     "nvidia": {
+      "2026": 122.129545,
+      "2027": 144.305287,
+      "2028": 140.760593,
+      "2029": 114.554197,
+      "2030": 95.415285
+     },
+     "custom_asic": {
+      "2026": 31.249534,
+      "2027": 55.113072,
+      "2028": 77.726907,
+      "2029": 89.438348,
+      "2030": 101.075209
+     },
+     "tsmc": {
+      "2026": 31.09284,
+      "2027": 37.279553,
+      "2028": 42.075661,
+      "2029": 42.095546,
+      "2030": 42.492144
+     },
+     "optics": {
+      "2026": 7.043839,
+      "2027": 6.340365,
+      "2028": 5.349433,
+      "2029": 3.802058,
+      "2030": 2.739189
+     },
+     "substrates": {
+      "2026": 0.997139,
+      "2027": 1.296678,
+      "2028": 1.029605,
+      "2029": 0.714436,
+      "2030": 0.504204
+     },
+     "racks": {
+      "2026": 0.0,
+      "2027": 0.0,
+      "2028": 0.0,
+      "2029": 0.0,
+      "2030": 0.0
+     },
+     "cooling_electrical": {
+      "2026": 4.587142,
+      "2027": 4.059794,
+      "2028": 4.843885,
+      "2029": 4.985228,
+      "2030": 5.080916
+     },
+     "turbines": {
+      "2026": 4.980459,
+      "2027": 6.764947,
+      "2028": 8.813139,
+      "2029": 11.197697,
+      "2030": 12.330716
+     },
+     "transformers": {
+      "2026": 4.933916,
+      "2027": 5.416037,
+      "2028": 6.447444,
+      "2029": 8.239641,
+      "2030": 9.394474
+     },
+     "generation_owners": {
+      "2026": 12.843079,
+      "2027": 12.843079,
+      "2028": 12.843079,
+      "2029": 12.843079,
+      "2030": 11.636292
+     },
+     "shells": {
+      "2026": 2.483787,
+      "2027": 5.83869,
+      "2028": 9.278353,
+      "2029": 13.594328,
+      "2030": 18.075855
+     },
+     "labor_contractors": {
+      "2026": 10.28272,
+      "2027": 9.642957,
+      "2028": 11.663943,
+      "2029": 12.147258,
+      "2030": 12.509808
+     }
+    },
+    "group_p50_b": {
+     "memory": {
+      "2026": 633.558116,
+      "2027": 888.725083,
+      "2028": 874.588466,
+      "2029": 669.794621,
+      "2030": 765.081472
+     },
+     "merchant_gpu": {
+      "2026": 122.129545,
+      "2027": 144.305287,
+      "2028": 140.760593,
+      "2029": 114.554197,
+      "2030": 95.415285
+     },
+     "foundry_custom": {
+      "2026": 62.107501,
+      "2027": 92.26247,
+      "2028": 120.323074,
+      "2029": 132.525307,
+      "2030": 145.074881
+     },
+     "other_chip": {
+      "2026": 8.14404,
+      "2027": 7.758191,
+      "2028": 6.496752,
+      "2029": 4.647666,
+      "2030": 3.388744
+     },
+     "power_side": {
+      "2026": 40.734976,
+      "2027": 45.448967,
+      "2028": 55.340915,
+      "2029": 65.256652,
+      "2030": 72.907129
+     }
+    },
+    "status_used": {
+     "memory_dram": {
+      "2027": "binds",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "memory_hbm": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "memory_nand": {
+      "2027": "loose",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "nvidia": {
+      "2027": "tight",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "custom_asic": {
+      "2027": "tight",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "tsmc": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "optics": {
+      "2027": "loose",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "substrates": {
+      "2027": "tight",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "racks": {
+      "2027": "loose",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "cooling_electrical": {
+      "2027": "tight",
+      "2028": "binds",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "turbines": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "transformers": {
+      "2027": "tight",
+      "2028": "binds",
+      "2029": "binds",
+      "2030": "tight"
+     },
+     "generation_owners": {
+      "2027": "capped",
+      "2028": "capped",
+      "2029": "capped",
+      "2030": "open"
+     },
+     "shells": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "labor_contractors": {
+      "2027": "tight",
+      "2028": "binds",
+      "2029": "tight",
+      "2030": "tight"
+     }
+    }
+   },
+   "caps_slow": {
+    "name": "Money caps chips, power is slow",
+    "p_world": 0.1925,
+    "memory_case": "memory_turns_in_4q27",
+    "chip_status_shift_2028_2030": -1,
+    "power_status_shift_2028_2030": 1,
+    "drivers_p50": {
+     "chips_global": {
+      "2026": 1.0,
+      "2027": 1.3618,
+      "2028": 1.474043,
+      "2029": 1.531956,
+      "2030": 1.59599
+     },
+     "nvidia_rev": {
+      "2026": 1.0,
+      "2027": 1.462181,
+      "2028": 1.475688,
+      "2029": 1.429952,
+      "2030": 1.39489
+     },
+     "custom_spend": {
+      "2026": 1.0,
+      "2027": 2.113272,
+      "2028": 2.643471,
+      "2029": 3.113985,
+      "2030": 3.560923
+     },
+     "power_us": {
+      "2026": 0.950617,
+      "2027": 1.376543,
+      "2028": 1.421517,
+      "2029": 1.534392,
+      "2030": 1.602293
+     }
+    },
+    "chip_global_p50_gw": {
+     "2026": 29.7,
+     "2027": 40.445455,
+     "2028": 45.809091,
+     "2029": 49.609091,
+     "2030": 53.790909
+    },
+    "chip_global_bought_gw": {
+     "2026": 29.7,
+     "2027": 40.445455,
+     "2028": 43.779091,
+     "2029": 45.499091,
+     "2030": 47.400909
+    },
+    "power_ai_p50_gw": {
+     "2026": 15.4,
+     "2027": 22.3,
+     "2028": 23.028571,
+     "2029": 24.857143,
+     "2030": 25.957143
+    },
+    "orders_deferred_mean_gw": {
+     "2026": 0.0,
+     "2027": 0.0,
+     "2028": 2.03,
+     "2029": 4.11,
+     "2030": 6.39
+    },
+    "pool_b": {
+     "2026": [
+      814.040437,
+      864.518736,
+      913.767513
+     ],
+     "2027": [
+      1000.615592,
+      1111.421422,
+      1227.974286
+     ],
+     "2028": [
+      750.175533,
+      944.57098,
+      1162.699932
+     ],
+     "2029": [
+      376.913496,
+      596.244199,
+      908.327585
+     ],
+     "2030": [
+      350.603545,
+      625.086333,
+      1038.243843
+     ]
+    },
+    "by_side_p50_b": {
+     "chips": {
+      "2026": 823.730228,
+      "2027": 1065.644777,
+      "2028": 888.659018,
+      "2029": 529.688761,
+      "2030": 550.777753
+     },
+     "power": {
+      "2026": 40.734976,
+      "2027": 45.448967,
+      "2028": 55.340915,
+      "2029": 65.256652,
+      "2030": 72.907129
+     }
+    },
+    "by_link_p50_b": {
+     "memory_dram": {
+      "2026": 386.488289,
+      "2027": 514.98553,
+      "2028": 432.83241,
+      "2029": 124.736749,
+      "2030": 173.616819
+     },
+     "memory_hbm": {
+      "2026": 18.010629,
+      "2027": 70.579317,
+      "2028": 47.339804,
+      "2029": 32.825188,
+      "2030": 44.960138
+     },
+     "memory_nand": {
+      "2026": 228.571039,
+      "2027": 247.893194,
+      "2028": 190.653832,
+      "2029": 165.254492,
+      "2030": 137.661835
+     },
+     "nvidia": {
+      "2026": 122.129545,
+      "2027": 134.861198,
+      "2028": 115.679411,
+      "2029": 96.15654,
+      "2030": 81.012919
+     },
+     "custom_asic": {
+      "2026": 31.249534,
+      "2027": 51.506186,
+      "2028": 55.380018,
+      "2029": 56.473154,
+      "2030": 56.079806
+     },
+     "tsmc": {
+      "2026": 31.09284,
+      "2027": 36.20819,
+      "2028": 33.182883,
+      "2029": 29.037974,
+      "2030": 25.534545
+     },
+     "optics": {
+      "2026": 7.043839,
+      "2027": 5.959281,
+      "2028": 4.462923,
+      "2029": 3.23244,
+      "2030": 2.352831
+     },
+     "substrates": {
+      "2026": 0.997139,
+      "2027": 1.234728,
+      "2028": 0.889968,
+      "2029": 0.626878,
+      "2030": 0.445767
+     },
+     "racks": {
+      "2026": 0.0,
+      "2027": 0.0,
+      "2028": 0.0,
+      "2029": 0.0,
+      "2030": 0.0
+     },
+     "cooling_electrical": {
+      "2026": 4.587142,
+      "2027": 4.059794,
+      "2028": 4.843885,
+      "2029": 4.985228,
+      "2030": 5.080916
+     },
+     "turbines": {
+      "2026": 4.980459,
+      "2027": 6.764947,
+      "2028": 8.813139,
+      "2029": 11.197697,
+      "2030": 12.330716
+     },
+     "transformers": {
+      "2026": 4.933916,
+      "2027": 5.416037,
+      "2028": 6.447444,
+      "2029": 8.239641,
+      "2030": 9.394474
+     },
+     "generation_owners": {
+      "2026": 12.843079,
+      "2027": 12.843079,
+      "2028": 12.843079,
+      "2029": 12.843079,
+      "2030": 11.636292
+     },
+     "shells": {
+      "2026": 2.483787,
+      "2027": 5.83869,
+      "2028": 9.278353,
+      "2029": 13.594328,
+      "2030": 18.075855
+     },
+     "labor_contractors": {
+      "2026": 10.28272,
+      "2027": 9.642957,
+      "2028": 11.663943,
+      "2029": 12.147258,
+      "2030": 12.509808
+     }
+    },
+    "group_p50_b": {
+     "memory": {
+      "2026": 633.558116,
+      "2027": 836.678443,
+      "2028": 677.16535,
+      "2029": 339.244502,
+      "2030": 378.746626
+     },
+     "merchant_gpu": {
+      "2026": 122.129545,
+      "2027": 134.861198,
+      "2028": 115.679411,
+      "2029": 96.15654,
+      "2030": 81.012919
+     },
+     "foundry_custom": {
+      "2026": 62.107501,
+      "2027": 87.594016,
+      "2028": 88.911095,
+      "2029": 85.982326,
+      "2030": 82.3881
+     },
+     "other_chip": {
+      "2026": 8.14404,
+      "2027": 7.309104,
+      "2028": 5.451239,
+      "2029": 3.973572,
+      "2030": 2.927305
+     },
+     "power_side": {
+      "2026": 40.734976,
+      "2027": 45.448967,
+      "2028": 55.340915,
+      "2029": 65.256652,
+      "2030": 72.907129
+     }
+    },
+    "status_used": {
+     "memory_dram": {
+      "2027": "binds",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "memory_hbm": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "memory_nand": {
+      "2027": "loose",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "nvidia": {
+      "2027": "tight",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "custom_asic": {
+      "2027": "tight",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "tsmc": {
+      "2027": "binds",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "optics": {
+      "2027": "loose",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "substrates": {
+      "2027": "tight",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "racks": {
+      "2027": "loose",
+      "2028": "loose",
+      "2029": "loose",
+      "2030": "loose"
+     },
+     "cooling_electrical": {
+      "2027": "tight",
+      "2028": "binds",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "turbines": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "transformers": {
+      "2027": "tight",
+      "2028": "binds",
+      "2029": "binds",
+      "2030": "tight"
+     },
+     "generation_owners": {
+      "2027": "capped",
+      "2028": "capped",
+      "2029": "capped",
+      "2030": "open"
+     },
+     "shells": {
+      "2027": "binds",
+      "2028": "tight",
+      "2029": "tight",
+      "2030": "tight"
+     },
+     "labor_contractors": {
+      "2027": "tight",
+      "2028": "binds",
+      "2029": "tight",
+      "2030": "tight"
+     }
+    }
+   }
+  },
+  "by_link": {
+   "memory_dram": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 530.139058,
+      "ample_arrives": 541.697759,
+      "ample_slow": 530.139058,
+      "caps_slow": 514.98553
+     },
+     "weighted_b": 530.602924,
+     "min_b": 514.98553,
+     "max_b": 541.697759,
+     "base_p50_b": 530.139058
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 547.623457,
+      "ample_arrives": 773.946197,
+      "ample_slow": 547.623457,
+      "caps_slow": 432.83241
+     },
+     "weighted_b": 591.725582,
+     "min_b": 432.83241,
+     "max_b": 773.946197,
+     "base_p50_b": 547.623457
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 402.337408,
+      "ample_arrives": 1428.79353,
+      "ample_slow": 402.337408,
+      "caps_slow": 173.616819
+     },
+     "weighted_b": 658.54711,
+     "min_b": 173.616819,
+     "max_b": 1428.79353,
+     "base_p50_b": 402.337408
+    }
+   },
+   "memory_hbm": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 80.824199,
+      "ample_arrives": 90.747963,
+      "ample_slow": 80.824199,
+      "caps_slow": 70.579317
+     },
+     "weighted_b": 81.75476,
+     "min_b": 70.579317,
+     "max_b": 90.747963,
+     "base_p50_b": 80.824199
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 72.071794,
+      "ample_arrives": 111.479277,
+      "ample_slow": 72.071794,
+      "caps_slow": 47.339804
+     },
+     "weighted_b": 78.837575,
+     "min_b": 47.339804,
+     "max_b": 111.479277,
+     "base_p50_b": 72.071794
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 58.615561,
+      "ample_arrives": 213.402214,
+      "ample_slow": 58.615561,
+      "caps_slow": 44.960138
+     },
+     "weighted_b": 101.261988,
+     "min_b": 44.960138,
+     "max_b": 213.402214,
+     "base_p50_b": 58.615561
+    }
+   },
+   "memory_nand": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 274.692344,
+      "ample_arrives": 289.574725,
+      "ample_slow": 274.692344,
+      "caps_slow": 247.893194
+     },
+     "weighted_b": 273.886604,
+     "min_b": 247.893194,
+     "max_b": 289.574725,
+     "base_p50_b": 274.692344
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 247.509603,
+      "ample_arrives": 350.087511,
+      "ample_slow": 247.509603,
+      "caps_slow": 190.653832
+     },
+     "weighted_b": 266.568905,
+     "min_b": 190.653832,
+     "max_b": 350.087511,
+     "base_p50_b": 247.509603
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 283.860609,
+      "ample_arrives": 536.739201,
+      "ample_slow": 283.860609,
+      "caps_slow": 137.661835
+     },
+     "weighted_b": 329.684333,
+     "min_b": 137.661835,
+     "max_b": 536.739201,
+     "base_p50_b": 283.860609
+    }
+   },
+   "nvidia": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 134.861198,
+      "ample_arrives": 144.305287,
+      "ample_slow": 144.305287,
+      "caps_slow": 134.861198
+     },
+     "weighted_b": 139.111038,
+     "min_b": 134.861198,
+     "max_b": 144.305287,
+     "base_p50_b": 137.043712
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 120.699865,
+      "ample_arrives": 173.502541,
+      "ample_slow": 140.760593,
+      "caps_slow": 115.679411
+     },
+     "weighted_b": 138.337775,
+     "min_b": 115.679411,
+     "max_b": 173.502541,
+     "base_p50_b": 121.283583
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 90.72061,
+      "ample_arrives": 169.85618,
+      "ample_slow": 95.415285,
+      "caps_slow": 81.012919
+     },
+     "weighted_b": 112.738445,
+     "min_b": 81.012919,
+     "max_b": 169.85618,
+     "base_p50_b": 92.120519
+    }
+   },
+   "custom_asic": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 51.506186,
+      "ample_arrives": 55.113072,
+      "ample_slow": 55.113072,
+      "caps_slow": 51.506186
+     },
+     "weighted_b": 53.129285,
+     "min_b": 51.506186,
+     "max_b": 55.113072,
+     "base_p50_b": 52.339732
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 66.649529,
+      "ample_arrives": 96.042631,
+      "ample_slow": 77.726907,
+      "caps_slow": 55.380018
+     },
+     "weighted_b": 74.822318,
+     "min_b": 55.380018,
+     "max_b": 96.042631,
+     "base_p50_b": 66.971854
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 96.102052,
+      "ample_arrives": 181.655995,
+      "ample_slow": 101.075209,
+      "caps_slow": 56.079806
+     },
+     "weighted_b": 114.20557,
+     "min_b": 56.079806,
+     "max_b": 181.655995,
+     "base_p50_b": 97.585002
+    }
+   },
+   "tsmc": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 36.20819,
+      "ample_arrives": 37.279553,
+      "ample_slow": 37.279553,
+      "caps_slow": 36.20819
+     },
+     "weighted_b": 36.690303,
+     "min_b": 36.20819,
+     "max_b": 37.279553,
+     "base_p50_b": 36.452939
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 39.138266,
+      "ample_arrives": 50.463954,
+      "ample_slow": 42.075661,
+      "caps_slow": 33.182883
+     },
+     "weighted_b": 41.767258,
+     "min_b": 33.182883,
+     "max_b": 50.463954,
+     "base_p50_b": 39.22434
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 41.448311,
+      "ample_arrives": 71.49302,
+      "ample_slow": 42.492144,
+      "caps_slow": 25.534545
+     },
+     "weighted_b": 47.337392,
+     "min_b": 25.534545,
+     "max_b": 71.49302,
+     "base_p50_b": 41.76337
+    }
+   },
+   "optics": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 5.959281,
+      "ample_arrives": 6.340365,
+      "ample_slow": 6.340365,
+      "caps_slow": 5.959281
+     },
+     "weighted_b": 6.130769,
+     "min_b": 5.959281,
+     "max_b": 6.340365,
+     "base_p50_b": 6.047849
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 4.639661,
+      "ample_arrives": 8.125117,
+      "ample_slow": 5.349433,
+      "caps_slow": 4.462923
+     },
+     "weighted_b": 5.736924,
+     "min_b": 4.462923,
+     "max_b": 8.125117,
+     "base_p50_b": 4.66034
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 2.614507,
+      "ample_arrives": 9.203067,
+      "ample_slow": 2.739189,
+      "caps_slow": 2.352831
+     },
+     "weighted_b": 4.510926,
+     "min_b": 2.352831,
+     "max_b": 9.203067,
+     "base_p50_b": 2.652062
+    }
+   },
+   "substrates": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 1.234728,
+      "ample_arrives": 1.296678,
+      "ample_slow": 1.296678,
+      "caps_slow": 1.234728
+     },
+     "weighted_b": 1.262606,
+     "min_b": 1.234728,
+     "max_b": 1.296678,
+     "base_p50_b": 1.249106
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 0.917781,
+      "ample_arrives": 1.581976,
+      "ample_slow": 1.029605,
+      "caps_slow": 0.889968
+     },
+     "weighted_b": 1.124316,
+     "min_b": 0.889968,
+     "max_b": 1.581976,
+     "base_p50_b": 0.921075
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 0.485109,
+      "ample_arrives": 1.728202,
+      "ample_slow": 0.504204,
+      "caps_slow": 0.445767
+     },
+     "weighted_b": 0.844148,
+     "min_b": 0.445767,
+     "max_b": 1.728202,
+     "base_p50_b": 0.490733
+    }
+   },
+   "racks": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 0.0,
+      "ample_arrives": 0.0,
+      "ample_slow": 0.0,
+      "caps_slow": 0.0
+     },
+     "weighted_b": 0.0,
+     "min_b": 0.0,
+     "max_b": 0.0,
+     "base_p50_b": 0.0
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 0.0,
+      "ample_arrives": 0.0,
+      "ample_slow": 0.0,
+      "caps_slow": 0.0
+     },
+     "weighted_b": 0.0,
+     "min_b": 0.0,
+     "max_b": 0.0,
+     "base_p50_b": 0.0
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 0.0,
+      "ample_arrives": 0.0,
+      "ample_slow": 0.0,
+      "caps_slow": 0.0
+     },
+     "weighted_b": 0.0,
+     "min_b": 0.0,
+     "max_b": 0.0,
+     "base_p50_b": 0.0
+    }
+   },
+   "cooling_electrical": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 5.603619,
+      "ample_arrives": 5.603619,
+      "ample_slow": 4.059794,
+      "caps_slow": 4.059794
+     },
+     "weighted_b": 5.06328,
+     "min_b": 4.059794,
+     "max_b": 5.603619,
+     "base_p50_b": 5.531866
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 6.211702,
+      "ample_arrives": 6.211702,
+      "ample_slow": 4.843885,
+      "caps_slow": 4.843885
+     },
+     "weighted_b": 5.732966,
+     "min_b": 4.843885,
+     "max_b": 6.211702,
+     "base_p50_b": 6.060903
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 4.859911,
+      "ample_arrives": 4.859911,
+      "ample_slow": 5.080916,
+      "caps_slow": 5.080916
+     },
+     "weighted_b": 4.937263,
+     "min_b": 4.859911,
+     "max_b": 5.080916,
+     "base_p50_b": 4.778889
+    }
+   },
+   "turbines": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 6.764947,
+      "ample_arrives": 6.764947,
+      "ample_slow": 6.764947,
+      "caps_slow": 6.764947
+     },
+     "weighted_b": 6.764947,
+     "min_b": 6.764947,
+     "max_b": 6.764947,
+     "base_p50_b": 6.764947
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 8.813139,
+      "ample_arrives": 8.813139,
+      "ample_slow": 8.813139,
+      "caps_slow": 8.813139
+     },
+     "weighted_b": 8.813139,
+     "min_b": 8.813139,
+     "max_b": 8.813139,
+     "base_p50_b": 8.813139
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 12.24434,
+      "ample_arrives": 12.24434,
+      "ample_slow": 12.330716,
+      "caps_slow": 12.330716
+     },
+     "weighted_b": 12.274572,
+     "min_b": 12.24434,
+     "max_b": 12.330716,
+     "base_p50_b": 12.24434
+    }
+   },
+   "transformers": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 5.416037,
+      "ample_arrives": 5.416037,
+      "ample_slow": 5.416037,
+      "caps_slow": 5.416037
+     },
+     "weighted_b": 5.416037,
+     "min_b": 5.416037,
+     "max_b": 5.416037,
+     "base_p50_b": 5.416037
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 5.92699,
+      "ample_arrives": 5.92699,
+      "ample_slow": 6.447444,
+      "caps_slow": 6.447444
+     },
+     "weighted_b": 6.109149,
+     "min_b": 5.92699,
+     "max_b": 6.447444,
+     "base_p50_b": 5.92699
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 6.153415,
+      "ample_arrives": 6.153415,
+      "ample_slow": 9.394474,
+      "caps_slow": 9.394474
+     },
+     "weighted_b": 7.287786,
+     "min_b": 6.153415,
+     "max_b": 9.394474,
+     "base_p50_b": 6.153415
+    }
+   },
+   "generation_owners": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 12.843079,
+      "ample_arrives": 12.843079,
+      "ample_slow": 12.843079,
+      "caps_slow": 12.843079
+     },
+     "weighted_b": 12.843079,
+     "min_b": 12.843079,
+     "max_b": 12.843079,
+     "base_p50_b": 12.843079
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 12.843079,
+      "ample_arrives": 12.843079,
+      "ample_slow": 12.843079,
+      "caps_slow": 12.843079
+     },
+     "weighted_b": 12.843079,
+     "min_b": 12.843079,
+     "max_b": 12.843079,
+     "base_p50_b": 12.843079
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 11.636292,
+      "ample_arrives": 11.636292,
+      "ample_slow": 11.636292,
+      "caps_slow": 11.636292
+     },
+     "weighted_b": 11.636292,
+     "min_b": 11.636292,
+     "max_b": 11.636292,
+     "base_p50_b": 11.636292
+    }
+   },
+   "shells": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 7.304977,
+      "ample_arrives": 7.304977,
+      "ample_slow": 5.83869,
+      "caps_slow": 5.83869
+     },
+     "weighted_b": 6.791777,
+     "min_b": 5.83869,
+     "max_b": 7.304977,
+     "base_p50_b": 7.307282
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 13.687512,
+      "ample_arrives": 13.687512,
+      "ample_slow": 9.278353,
+      "caps_slow": 9.278353
+     },
+     "weighted_b": 12.144306,
+     "min_b": 9.278353,
+     "max_b": 13.687512,
+     "base_p50_b": 13.480914
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 27.100386,
+      "ample_arrives": 27.100386,
+      "ample_slow": 18.075855,
+      "caps_slow": 18.075855
+     },
+     "weighted_b": 23.9418,
+     "min_b": 18.075855,
+     "max_b": 27.100386,
+     "base_p50_b": 26.474574
+    }
+   },
+   "labor_contractors": {
+    "2027": {
+     "by_world_p50_b": {
+      "caps_arrives": 14.928155,
+      "ample_arrives": 14.928155,
+      "ample_slow": 9.642957,
+      "caps_slow": 9.642957
+     },
+     "weighted_b": 13.078336,
+     "min_b": 9.642957,
+     "max_b": 14.928155,
+     "base_p50_b": 14.68149
+    },
+    "2028": {
+     "by_world_p50_b": {
+      "caps_arrives": 17.093471,
+      "ample_arrives": 17.093471,
+      "ample_slow": 11.663943,
+      "caps_slow": 11.663943
+     },
+     "weighted_b": 15.193136,
+     "min_b": 11.663943,
+     "max_b": 17.093471,
+     "base_p50_b": 16.568269
+    },
+    "2030": {
+     "by_world_p50_b": {
+      "caps_arrives": 8.646832,
+      "ample_arrives": 8.646832,
+      "ample_slow": 12.509808,
+      "caps_slow": 12.509808
+     },
+     "weighted_b": 9.998874,
+     "min_b": 8.646832,
+     "max_b": 12.509808,
+     "base_p50_b": 8.467552
+    }
+   }
+  },
+  "pool_reconciled_b": {
+   "2026": [
+    814.040437,
+    864.518736,
+    913.767513
+   ],
+   "2027": [
+    1058.692018,
+    1177.22511,
+    1301.87282
+   ],
+   "2028": [
+    906.327448,
+    1234.270184,
+    1720.982644
+   ],
+   "2029": [
+    546.131301,
+    1059.380972,
+    2254.673099
+   ],
+   "2030": [
+    558.407073,
+    1185.285214,
+    3073.811362
+   ]
+  },
+  "pool_base_b": {
+   "2026": [
+    814.040437,
+    864.518736,
+    913.767513
+   ],
+   "2027": [
+    1069.950915,
+    1175.342239,
+    1291.261695
+   ],
+   "2028": [
+    966.371064,
+    1176.418473,
+    1424.025302
+   ],
+   "2029": [
+    645.032289,
+    979.056931,
+    1365.201059
+   ],
+   "2030": [
+    676.36253,
+    1084.060735,
+    1571.301686
+   ]
+  }
+ },
+ "valve": {
+  "2028": {
+   "ai_it_spend_p50_b": 1133.04,
+   "nvidia_cluster_spend_p50_b": 768.36,
+   "blended_price_per_gw_b": 24.524675,
+   "us_share": 0.695,
+   "gap_gw_p50": -12.2,
+   "memory_share_of_ai_it_bill": 0.244,
+   "idle_power_end_gw_p50": 10.0,
+   "cases": {
+    "nvidia_price_minus_10pct": {
+     "freed_b": 59.93208,
+     "extra_global_gw": 2.580227,
+     "extra_us_gw": 1.793258,
+     "share_of_gap_closed": 0.146988
+    },
+    "nvidia_excess_margin_to_normal": {
+     "freed_b": 170.062214,
+     "extra_global_gw": 8.158936,
+     "extra_us_gw": 5.670461,
+     "share_of_gap_closed": 0.464792
+    },
+    "memory_price_halves": {
+     "freed_b": 138.23088,
+     "extra_global_gw": 6.41959,
+     "extra_us_gw": 4.461615,
+     "share_of_gap_closed": 0.365706
+    },
+    "nvidia_to_normal_and_memory_halves": {
+     "freed_b": 308.293094,
+     "extra_global_gw": 17.269711,
+     "extra_us_gw": 12.002449,
+     "share_of_gap_closed": 0.983807
+    }
+   }
+  },
+  "2030": {
+   "ai_it_spend_p50_b": 1310.46,
+   "nvidia_cluster_spend_p50_b": 787.71,
+   "blended_price_per_gw_b": 24.357993,
+   "us_share": 0.683,
+   "gap_gw_p50": -12.9,
+   "memory_share_of_ai_it_bill": 0.2,
+   "idle_power_end_gw_p50": 36.6,
+   "cases": {
+    "nvidia_price_minus_10pct": {
+     "freed_b": 61.44138,
+     "extra_global_gw": 2.646515,
+     "extra_us_gw": 1.80757,
+     "share_of_gap_closed": 0.140122
+    },
+    "nvidia_excess_margin_to_normal": {
+     "freed_b": 174.344977,
+     "extra_global_gw": 8.255995,
+     "extra_us_gw": 5.638844,
+     "share_of_gap_closed": 0.43712
+    },
+    "memory_price_halves": {
+     "freed_b": 131.046,
+     "extra_global_gw": 5.977778,
+     "extra_us_gw": 4.082822,
+     "share_of_gap_closed": 0.316498
+    },
+    "nvidia_to_normal_and_memory_halves": {
+     "freed_b": 305.390977,
+     "extra_global_gw": 16.34717,
+     "extra_us_gw": 11.165117,
+     "share_of_gap_closed": 0.865513
+    }
+   }
+  }
+ },
+ "memo": {
+  "compute_owners": {
+   "who": "Google Cloud, AWS (Q3 2026; secondary pages, provisional)",
+   "label": "F2",
+   "operating_margin_gain_vs_year_ago_b": 22.894,
+   "parts": [
+    {
+     "who": "Google Cloud",
+     "revenue": 122.8,
+     "margin_now": 0.362,
+     "margin_year_ago": 0.237
+    },
+    {
+     "who": "AWS",
+     "revenue": 184.0,
+     "margin_now": 0.387,
+     "margin_year_ago": 0.346
+    }
+   ],
+   "price_evidence": "H100 one-year contract $1.70 an hour (Oct 2025) -> $2.35 (Mar 2026) (SemiAnalysis); Ornn H100 $2.92 on 1 Oct 2026; B200 $6.58 -> $9.76 from late July to late October 2026 (Ornn) (F2).",
+   "note": "Margin change against a year ago x annualized revenue; not against a normal margin, and scale explains part of it. Not in the pool."
+  },
+  "neocloud": {
+   "who": "CoreWeave (Q3 2026)",
+   "label": "F2",
+   "adj_operating_income_q_b": 0.3661,
+   "net_interest_q_b": 0.846,
+   "interest_cover_x": 0.432742,
+   "adj_operating_margin": 0.1,
+   "adj_operating_margin_year_ago": 0.16,
+   "note": "Fixed-price contracts on the sell side; Nvidia prices, lease rents and interest on the cost side. Net interest ($846M) is 2.3x adjusted operating income (about $366M)."
+  },
+  "standby_gensets": {
+   "who": "Cummins Power Systems, Caterpillar power generation, Rolls-Royce Power Systems (mtu), Generac commercial and industrial (Q3 2026; Rolls-Royce H1 2026)",
+   "label": "F2 for sales and margins now; E for normal margins, data-center shares and the forward",
+   "rent_now_b": [
+    2.615132,
+    3.112359,
+    3.595507
+   ],
+   "data_center_part_b": [
+    1.139881,
+    1.436957,
+    1.756273
+   ],
+   "p50_against_power_side_rent_now": 0.076405,
+   "parts": [
+    {
+     "who": "Cummins Power Systems",
+     "rent_now_b": [
+      0.849971,
+      1.042116,
+      1.238962
+     ],
+     "data_center_part_b": [
+      0.337279,
+      0.463105,
+      0.609587
+     ],
+     "label": "F2 / E",
+     "basis": "Q3 2026 Power Systems sales $2.29B (+15%) x4; EBITDA $582M, 25.4% of sales (22.9% a year before); full-year guide sales +15-18% and EBITDA 25.1-25.6%; about $200M of sales moved from Q3 to Q4 on supply limits [F2]. Data centers $3-5B of Power Systems' $8.5-9B a year (Wells Fargo conference) [F2]; normal margin [E]"
+    },
+    {
+     "who": "Caterpillar power generation",
+     "rent_now_b": [
+      0.855048,
+      1.261482,
+      1.641909
+     ],
+     "data_center_part_b": [
+      0.443747,
+      0.681953,
+      0.946715
+     ],
+     "label": "F2 / E",
+     "basis": "Q3 2026 power generation sales $3.42B (+30%, fueled by data-center customers) x4; Power & Energy segment sales $8.78B (+18%) and profit $2.14B, 24.4% of sales (21.9% a year before), used as the margin; company backlog $78B, nearly double a year before; large-engine capacity to nearly 3x 2024 levels; capacity is 'the top pacing factor' [F2]. Data-center share holds sets, on-site engines and Solar turbines [E]; normal margin [E]"
+    },
+    {
+     "who": "Rolls-Royce Power Systems (mtu)",
+     "rent_now_b": [
+      0.606542,
+      0.804066,
+      1.017983
+     ],
+     "data_center_part_b": [
+      0.17907,
+      0.276098,
+      0.396606
+     ],
+     "label": "F2 / E",
+     "basis": "H1 2026 underlying operating margin 20.3% (15.3% a year before), organic revenue +28%, data-center order book up more than half, orders taken for 2028 [F2]; 2026 revenue about EUR 7B at about 1.15 USD [E]; power generation about half of revenue and data centers about 65% of that (WP32) [E]; normal margin [E]"
+    },
+    {
+     "who": "Generac commercial and industrial",
+     "rent_now_b": [
+      -0.06233,
+      0.002981,
+      0.066204
+     ],
+     "data_center_part_b": [
+      -0.027713,
+      0.001237,
+      0.029758
+     ],
+     "label": "F2 / E",
+     "basis": "Q3 2026 net sales $1.29B (+16%), commercial and industrial $553M (+28%) x4; adjusted EBITDA $256M, 19.8% of sales (company margin used); data-center backlog about $4.5B, part an Amazon agreement for 2027-2028 deliveries [F2]. It wins share on price: rent about nil [I]; normal margin [E]"
+    }
+   ],
+   "forward_data_center_b": {
+    "base": {
+     "2027": {
+      "ratio_us_p50": 1.28,
+      "p_short_us": 0.214,
+      "state": "loose",
+      "rent_per_unit_index_p50": 0.87,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.139383,
+       1.499186,
+       1.897255
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 1.29,
+      "p_short_us": 0.219,
+      "state": "loose",
+      "rent_per_unit_index_p50": 0.76,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.032689,
+       1.499806,
+       2.03152
+      ]
+     }
+    },
+    "grid_rules": {
+     "2027": {
+      "ratio_us_p50": 1.02,
+      "p_short_us": 0.469,
+      "state": "binds",
+      "rent_per_unit_index_p50": 1.15,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.564012,
+       2.031835,
+       2.569368
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 1.02,
+      "p_short_us": 0.467,
+      "state": "binds",
+      "rent_per_unit_index_p50": 1.32,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.973921,
+       2.730067,
+       3.734749
+      ]
+     }
+    },
+    "full_backup": {
+     "2027": {
+      "ratio_us_p50": 0.63,
+      "p_short_us": 0.963,
+      "state": "binds",
+      "rent_per_unit_index_p50": 1.15,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.564012,
+       2.031835,
+       2.569368
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 0.63,
+      "p_short_us": 0.951,
+      "state": "binds",
+      "rent_per_unit_index_p50": 1.32,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.973921,
+       2.730067,
+       3.734749
+      ]
+     }
+    },
+    "pjm_grid_rules": {
+     "2027": {
+      "ratio_us_p50": 1.22,
+      "p_short_us": 0.241,
+      "state": "tight",
+      "rent_per_unit_index_p50": 1.0,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.340268,
+       1.738496,
+       2.175502
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 1.18,
+      "p_short_us": 0.278,
+      "state": "tight",
+      "rent_per_unit_index_p50": 1.0,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.454532,
+       2.005999,
+       2.651649
+      ]
+     }
+    },
+    "pjm_one_to_one": {
+     "2027": {
+      "ratio_us_p50": 1.09,
+      "p_short_us": 0.379,
+      "state": "tight",
+      "rent_per_unit_index_p50": 1.0,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.340268,
+       1.738496,
+       2.175502
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 0.97,
+      "p_short_us": 0.54,
+      "state": "binds",
+      "rent_per_unit_index_p50": 1.15,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.695535,
+       2.341092,
+       3.14409
+      ]
+     }
+    },
+    "pjm_one_to_one_with_batteries": {
+     "2027": {
+      "ratio_us_p50": 1.13,
+      "p_short_us": 0.331,
+      "state": "tight",
+      "rent_per_unit_index_p50": 1.0,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.12,
+       "Caterpillar": 1.17,
+       "Rolls-Royce mtu": 1.5,
+       "Generac": 4.0
+      },
+      "data_center_rent_b": [
+       1.340268,
+       1.738496,
+       2.175502
+      ]
+     },
+     "2028": {
+      "ratio_us_p50": 1.04,
+      "p_short_us": 0.449,
+      "state": "tight",
+      "rent_per_unit_index_p50": 1.0,
+      "unit_growth_p50_by_maker": {
+       "Cummins": 1.25,
+       "Caterpillar": 1.37,
+       "Rolls-Royce mtu": 1.8,
+       "Generac": 6.8
+      },
+      "data_center_rent_b": [
+       1.454532,
+       2.005999,
+       2.651649
+      ]
+     }
+    }
+   },
+   "check_supply_vs_need_2026_2028_gw": {
+    "supply_global_sum_p50": 121.5,
+    "need_global_sum_p50": {
+     "base": 92.0,
+     "grid_rules": 101.8,
+     "full_backup": 131.5
+    },
+    "supply_over_need": {
+     "base": 1.32,
+     "grid_rules": 1.19,
+     "full_backup": 0.92
+    },
+    "us_cover_at_which_supply_meets_need_p50": {
+     "2026": 0.81,
+     "2027": 0.65,
+     "2028": 0.65
+    },
+    "base_cover_us_ai_grid_p50": 0.35
+   },
+   "not_measured": "Rehlko (private), the Chinese makers (Weichai/Baudouin, Yuchai), Mitsubishi Heavy, Doosan, HiMoinsa and rental fleets; makers of engines inside other makers' sets (Liebherr, MTU for others).",
+   "note": "Excess margin over a normal margin on the Q3 2026 run rate; a proxy margin for three of the four makers. The forward keeps the margin rule of the pool: binds raises the rent per unit about 15% a year, loose cuts it about 13%; it does not scale with the depth of a shortage, so full_backup equals grid_rules in price. Not in the pool."
+  },
+  "fiber_makers": {
+   "who": "Corning Optical Communications, Fujikura, Prysmian Digital Solutions (Q3 2026; Fujikura's FY2026 forecast)",
+   "label": "F2 for sales and margins now; E for normal margins, data-center shares and the forward",
+   "rent_now_b": [
+    2.887878,
+    3.273331,
+    3.701049
+   ],
+   "data_center_part_b": [
+    1.667208,
+    2.061854,
+    2.511472
+   ],
+   "p50_against_optics_rent_now": 0.467619,
+   "parts": [
+    {
+     "who": "Corning Optical Communications",
+     "rent_now_b": [
+      0.68896,
+      0.898395,
+      1.111314
+     ],
+     "data_center_part_b": [
+      0.423621,
+      0.57793,
+      0.752776
+     ],
+     "label": "F2 / E",
+     "basis": "Q3 2026 Optical Communications sales $2.38B (+44%) x4; segment net income $532M, 22.4% of sales ($295M, about 17.9%, a year before); Enterprise $1.53B (+84%) and carrier $854M (+4%); four multibillion multi-year deals in the quarter [F2]. Data-center share of the excess margin [E]; normal margin [E]"
+    },
+    {
+     "who": "Fujikura",
+     "rent_now_b": [
+      1.771606,
+      2.083977,
+      2.457061
+     ],
+     "data_center_part_b": [
+      0.99225,
+      1.348604,
+      1.762271
+     ],
+     "label": "F2 / E",
+     "basis": "FY2026 (to March 2027) forecast operating profit JPY 429B on sales of about JPY 1,755B (24.4%); H1 operating margin 27.1% (16.1% a year before); price increases, and up to JPY 300B to triple its high-density cable capacity [F2]. At JPY 150 per USD [E]; data-center share of the excess margin [E]; normal margin [E]"
+    },
+    {
+     "who": "Prysmian Digital Solutions",
+     "rent_now_b": [
+      0.227943,
+      0.284081,
+      0.342781
+     ],
+     "data_center_part_b": [
+      0.079791,
+      0.125861,
+      0.179725
+     ],
+     "label": "F2 / E",
+     "basis": "Q3 2026 Digital Solutions revenue EUR 566M (+17.3%) x4 at 1.10 USD [E]; adjusted EBITDA EUR 134M, 25.0% (19.6% a year before; 23.7% of reported revenue) [F2]; its US fiber output is an edge [F2]. Data-center share [E]; normal margin [E]"
+    }
+   ],
+   "forward_data_center_b": {
+    "base": {
+     "2027": {
+      "market_ratio_p50": 0.73,
+      "state": "binds",
+      "rent_per_fkm_index_p50": 1.15,
+      "dc_fiber_served_index_p50": 1.33,
+      "data_center_rent_b": [
+       2.508642,
+       3.180051,
+       3.989901
+      ]
+     },
+     "2028": {
+      "market_ratio_p50": 0.79,
+      "state": "binds",
+      "rent_per_fkm_index_p50": 1.32,
+      "dc_fiber_served_index_p50": 1.62,
+      "data_center_rent_b": [
+       3.342658,
+       4.477347,
+       6.052485
+      ]
+     }
+    },
+    "trendforce": {
+     "2027": {
+      "market_ratio_p50": 0.65,
+      "state": "binds",
+      "rent_per_fkm_index_p50": 1.15,
+      "dc_fiber_served_index_p50": 1.52,
+      "data_center_rent_b": [
+       2.867019,
+       3.634344,
+       4.559887
+      ]
+     },
+     "2028": {
+      "market_ratio_p50": 0.69,
+      "state": "binds",
+      "rent_per_fkm_index_p50": 1.32,
+      "dc_fiber_served_index_p50": 2.05,
+      "data_center_rent_b": [
+       4.229907,
+       5.665779,
+       7.659009
+      ]
+     }
+    }
+   },
+   "not_measured": "Sumitomo Electric, Furukawa Electric (OFS), Amphenol (CommScope's former connectivity business), YOFC, Hengtong, FiberHome, ZTT, STL, HFCL, the preform-glass makers (Shin-Etsu, Heraeus), Panduit and Belden.",
+   "note": "Excess margin over a normal margin on the latest run rate; proxy margins (Corning segment net income, Fujikura company operating margin, Prysmian segment adjusted EBITDA). The forward keeps the margin rule of the pool: binds raises the rent per fiber-km about 15% a year; it does not scale with the depth of the shortage. Not in the pool."
+  }
+ },
+ "checks": {
+  "ai_it_spend_q3_2026_run_rate_b": 702.460138,
+  "nvidia_cluster_share_of_ai_it_spend_2026": 0.785518,
+  "chip_side_rent_in_ai_bill_now_b": [
+   218.285644,
+   254.778712,
+   284.938712
+  ],
+  "chip_side_rent_in_ai_bill_share_of_ai_it_spend": 0.362695,
+  "nvidia_excess_share_of_its_revenue": 0.283758,
+  "power_side_rent_now_b": [
+   35.059318,
+   40.734976,
+   46.866222
+  ],
+  "power_side_share_of_pool_now": 0.047156,
+  "power_side_share_of_ai_part_now": 0.091901,
+  "measured_share_of_pool_now": 0.911538,
+  "developer_rent_2030_b": [
+   11.373341,
+   26.474574,
+   50.094602
+  ],
+  "ws17_idle_power_cash_charges_2030_b": [
+   0.0,
+   16.0,
+   45.9
+  ],
+  "ws17_idle_power_built_end_2030_gw": [
+   0.0,
+   18.0,
+   49.7
+  ],
+  "drivers_p50": {
+   "chips_global": {
+    "2026": 1.0,
+    "2027": 1.383838,
+    "2028": 1.545455,
+    "2029": 1.673401,
+    "2030": 1.814815
+   },
+   "power_us": {
+    "2026": 1.0,
+    "2027": 1.981481,
+    "2028": 2.555556,
+    "2029": 2.703704,
+    "2030": 2.820988
+   },
+   "nvidia_rev": {
+    "2026": 1.0,
+    "2027": 1.485844,
+    "2028": 1.547179,
+    "2029": 1.561979,
+    "2030": 1.586142
+   },
+   "custom_spend": {
+    "2026": 1.0,
+    "2027": 2.147472,
+    "2028": 2.771536,
+    "2029": 3.401498,
+    "2030": 4.049157
+   },
+   "flat": {
+    "2026": 1.0,
+    "2027": 1.0,
+    "2028": 1.0,
+    "2029": 1.0,
+    "2030": 1.0
+   }
+  },
+  "ai_it_spend_p50_b": {
+   "2026": 632.22,
+   "2027": 1028.05,
+   "2028": 1133.04,
+   "2029": 1218.41,
+   "2030": 1310.46
+  },
+  "gw_by_platform_p50": {
+   "2026": {
+    "nvidia": 18.6,
+    "custom": 8.9,
+    "amd": 1.8
+   },
+   "2027": {
+    "nvidia": 23.5,
+    "custom": 16.5,
+    "amd": 3.2
+   },
+   "2028": {
+    "nvidia": 22.8,
+    "custom": 20.0,
+    "amd": 3.4
+   },
+   "2029": {
+    "nvidia": 22.1,
+    "custom": 23.9,
+    "amd": 3.8
+   },
+   "2030": {
+    "nvidia": 21.7,
+    "custom": 27.9,
+    "amd": 4.2
+   }
+  },
+  "ws24_inputs_match": {
+   "memory_dram": true,
+   "memory_hbm": true,
+   "memory_nand": true
+  },
+  "ws25_inputs_match": {
+   "memory_dram": true,
+   "memory_hbm": true,
+   "memory_nand": true
+  },
+  "memory_revenue_implied_b": {
+   "memory_dram": {
+    "2027": 981.0,
+    "2028": 979.0,
+    "now": 714.0,
+    "2029": 782.0,
+    "2030": 893.0
+   },
+   "memory_hbm": {
+    "2027": 190.0,
+    "2028": 163.0,
+    "now": 65.0,
+    "2029": 150.0,
+    "2030": 175.0
+   },
+   "memory_nand": {
+    "2027": 395.0,
+    "2028": 361.0,
+    "now": 331.0,
+    "2029": 409.0,
+    "2030": 466.0
+   }
+  },
+  "memory_revenue_2027_against_trendforce": {
+   "dram_with_hbm_implied_b": 1171.0,
+   "dram_trendforce_b": 1150,
+   "nand_implied_b": 395.0,
+   "nand_trendforce_b": 419.3,
+   "note": "Implied = revenue at the 3Q26 run rate x bits sold x the year-average price index (no lock). The links leave out Nanya, Winbond and YMTC (a few percent). TrendForce: F (TrendForce, 25 Nov 2026)"
+  }
+ }
+}

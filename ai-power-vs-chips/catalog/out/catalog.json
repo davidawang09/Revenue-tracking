@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 51,
- "n_files": 301,
+ "n_files": 302,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2047,7 +2047,7 @@
    "files": [
     {
      "path": "supply/rent/build_rent.py",
-     "what": "Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance); (2026-12-19, WP72) a part measured on the latest quarter's run rate is restated to the 2026 average before the volume index goes on, so the 2026 ramp is not counted twice; (2026-12-19, WP74) a link with `lead_years` follows the power build ahead of time (function `drv_at`)"
+     "what": "Workstream 23 (Monte Carlo, 100,000 draws): economic rent by link. Rent now from reported margins against a normal margin (15 links, 35 parts by company; memory in three links), the 2027-2030 path by a stated rule on the ledger states (the memory links take 2027-2028 from the memory balance, WS24, and 2029-2030 from WS25), the price valve (what a price cut buys when money binds), five cases on common random numbers, and a rent note per ledger link. Reads the gap results, the money model, the credit and US-share outputs, the bottleneck ledger and the memory balance; does not feed the gap model; (2026-12-18) `worlds`: rent in the four worlds of the reconciliation, with a link-by-link range; (2026-12-18, WP36) the memo row `standby_gensets` (the generator-set makers, outside the pool; reads the WP32 standby balance); (2026-12-19, WP72) a part measured on the latest quarter's run rate is restated to the 2026 average before the volume index goes on, so the 2026 ramp is not counted twice; (2026-12-19, WP74) a link with `lead_years` follows the power build ahead of time (function `drv_at`); (2026-12-19, WP76) it also writes `rent_balance_raw.json`, the same results with every rounded value at six decimals, for the doc scripts only"
     },
     {
      "path": "supply/rent/inputs/rent_inputs.json",
@@ -2056,10 +2056,14 @@
     {
      "path": "supply/rent/out/rent_balance.json",
      "what": "Output of the rent script: `pool` (total, inside the AI bill, by side, by group, shares), `rent_links` (15 links: rent now, measured part, rent now on the 2026 average (WP72), path to 2030, volume, rent-per-unit and locked-share indices), `links` (the rent note that the catalog joins to the ledger), `cases`, `worlds` (from 2026-12-18), `valve`, `memo` (clouds and neoclouds) and `checks`"
+    },
+    {
+     "path": "supply/rent/out/rent_balance_raw.json",
+     "what": "(WP76) The same structure as `rent_balance.json`, with every rounded value at six decimals (the means over the four worlds by weight are taken over the raw world values). Only the scripts that write the doc and the report read it (`docgen/gen_rent_tab.py`, `docgen/gen_rent_chart.py`, `docgen/gen_summary_report.py`), so each shown number is rounded once, half-up, from the model's own value; the scripts that compute (the market checks, the chain, the audit, the catalog) read `rent_balance.json`"
     }
    ],
-   "n_files": 3,
-   "bytes": 239795,
+   "n_files": 4,
+   "bytes": 386998,
    "record_counts": {
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
@@ -3057,12 +3061,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 99137,
+   "bytes": 99113,
    "record_counts": {
     "supply/power_street/inputs/vrt_street.json::sources": 10,
     "supply/power_street/inputs/vrt_street.json::signals": 7
    },
-   "last_commit": null,
+   "last_commit": "2026-12-19",
    "access_check": null
   }
  ],
