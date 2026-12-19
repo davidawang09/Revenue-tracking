@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 56,
- "n_files": 324,
+ "n_assets": 57,
+ "n_files": 328,
  "assets": [
   {
    "id": "sites_epoch",
@@ -798,6 +798,62 @@
     "gov/out/eia_pipeline.json::vintages": 3,
     "gov/out/eia_pipeline.json::fate": 4,
     "gov/out/eia_pipeline.json::pipeline_2026": 4
+   },
+   "last_commit": "2026-12-19",
+   "access_check": null
+  },
+  {
+   "id": "gov_nerc_margins",
+   "ws": "gov",
+   "title": "Reserve-margin room by region, 2027-2030, from NERC's 2025 Long-Term Reliability Assessment (all 23 area tables and its numerical summary) against our data-center path, with late cases at the EIA-860M rates and a PJM plus MISO hold stress case",
+   "side": "power",
+   "link": "grid power",
+   "record": "assessment area x year 2026-2030 (total and net internal demand, demand response, existing-certain and Tier 1 resources, anticipated and reference margins; the area table, the rows and NERC's summary table checked against each other, the lowest margin used where they disagree); region (our seven) x summer 2027-2030 x case (NERC as printed, Tier 1 late, retirements late, both) x our P50 and P90 path and a bear data-center share (load room at the reference margin less our new load above NERC's own data-center part); first summer with no room x region x case; ERCOT large loads x summer (in NERC's forecast, curtailed at the peak, margin with no curtailment, curtailment that holds 13.75%); PJM's NERC surplus against the 2027/28 and 2028/29 auction shortfalls; NERC text facts x page (risk categories, expedited projects, MISO ERAS, ERCOT demand response); gap-model hold case (PJM; PJM plus MISO) x 2028-2030",
+   "count": [
+    "gov/out/nerc_margins.json::areas",
+    "gov/out/nerc_margins.json::regions",
+    "gov/out/nerc_margins.json::facts",
+    "gov/out/nerc_margins.json::margin_disagreements"
+   ],
+   "paths": [
+    "gov/nerc_margins.py",
+    "gov/inputs/nerc_margins.json",
+    "gov/out/nerc_margins.json",
+    "gov/out/nerc_margins.md"
+   ],
+   "source": "NERC 2025 Long-Term Reliability Assessment (published 29 January 2026; area tables and Table 2, PDF read in full); WS11 and WS19 regional data-center adds; WP27, WP85, WP87 and WP46 outputs; the gap model's own draws",
+   "source_type": "reliability body (annual assessment), model outputs",
+   "host": "www.nerc.com",
+   "access": "open",
+   "as_of": "2026-12-19",
+   "label": "F / E / I / S",
+   "gap": "NERC's numbers are the utilities' and grid operators' own 2025 lists: demand already holds their data-center forecasts, and Tier 1 counts plants that may not arrive. Our path counts only above NERC's own data-center part, which is our estimate outside MISO and ERCOT (PJM calibration, WP27 shares in SERC and WECC, 75% in SPP and NY/NE). The late cases apply the EIA-860M rates (32% of Tier 1, 73% of planned retirements) to every area alike. Three areas (two of them in SERC) print margins that their own rows do not give; the lowest margin is used. ERCOT's margins assume that new large loads curtail at the summer peak, so ERCOT room rests on curtailment; WP85 stays our ERCOT test. Summer peaks only: SERC-East plans to a winter target, and two WECC areas show high loss-of-load hours in 2029 despite their margins. Area totals only; no plant names.",
+   "feeds": "WS11 and WS19 regional checks (where and when grid power runs out, 2027-2030); the PJM hold case on the 2029-2030 risk list; signposts (NERC's 2026 assessment about January 2027, PJM's 2029/30 auction, MISO's ERAS projects); reads the WS11 and WS19 grid balance and the WP27, WP85, WP87 and WP46 outputs and feeds nothing back to the model",
+   "files": [
+    {
+     "path": "gov/inputs/nerc_margins.json",
+     "what": "The link to NERC's assessment, the years and areas expected, the table heading and row labels, the summary-table page, the margin tolerance and rule, the data-center shares (SPP and NY/NE set here), NERC's MISO data-center figures and ERCOT large-load settings, the late-case and hold-case settings, and 24 quotes from NERC's text, each with its page"
+    },
+    {
+     "path": "gov/nerc_margins.py",
+     "what": "NERC's 2025 Long-Term Reliability Assessment, all 23 area tables and Table 2: reserve-margin room by region for the summers of 2027-2030 against our data-center grid path, with late cases at the EIA-860M rates, ERCOT's large-load curtailment, PJM against its auctions, and a PJM plus MISO hold case on the gap model's own draws (WP88)"
+    },
+    {
+     "path": "gov/out/nerc_margins.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/nerc_margins.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 167448,
+   "record_counts": {
+    "gov/out/nerc_margins.json::areas": 23,
+    "gov/out/nerc_margins.json::regions": 7,
+    "gov/out/nerc_margins.json::facts": 23,
+    "gov/out/nerc_margins.json::margin_disagreements": 11
    },
    "last_commit": null,
    "access_check": null

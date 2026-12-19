@@ -1,0 +1,6615 @@
+{
+ "about": "Reserve-margin room by region, 2026-2030: NERC's 2025 LTRA (area tables and Table 2) against our data-center grid path (WP88). MW and GW of peak load or resources; our path in facility GW x peak use. Winter areas (WECC-Northwest in our map): the year y is the winter y/y+1.",
+ "label": "F for NERC's numbers and text; E for the margin rule, the data-center shares, the timing and the late cases; I for the reading; S for the hold case",
+ "as_of": "2026-12-19",
+ "source": {
+  "title": "NERC, 2025 Long-Term Reliability Assessment (published 2026-01-29)",
+  "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf",
+  "local": "data/nerc_ltra_20261218/nerc_ltra_2025.pdf",
+  "label": "F",
+  "next": "[E] NERC's 2026 LTRA: the 2025 edition came out on 2026-01-29, so the next is due about January 2027."
+ },
+ "u_peak": 0.75,
+ "region_map": {
+  "PJM": [
+   "PJM"
+  ],
+  "ERCOT": [
+   "Texas RE-ERCOT"
+  ],
+  "MISO": [
+   "MISO"
+  ],
+  "SERC": [
+   "SERC-Central",
+   "SERC-East",
+   "SERC-Southeast"
+  ],
+  "SPP": [
+   "MRO-SPP"
+  ],
+  "WECC": [
+   "WECC-Basin",
+   "WECC-Northwest",
+   "WECC-Rocky Mountain",
+   "WECC-Southwest"
+  ],
+  "NY/NE": [
+   "NPCC-New York",
+   "NPCC-New England"
+  ]
+ },
+ "data_center_shares": {
+  "PJM": 0.9799,
+  "SERC-Southeast": 0.9,
+  "SERC-Central": 0.0,
+  "SERC-East": 0.247,
+  "WECC-Basin": 0.366,
+  "WECC-Northwest": 0.8,
+  "WECC-Rocky Mountain": 0.139,
+  "WECC-Southwest": 0.712,
+  "MISO": 0.9385,
+  "MRO-SPP": 0.75,
+  "NPCC-New York": 0.75,
+  "NPCC-New England": 0.75
+ },
+ "margin_rule": "[E] Anticipated resources = existing-certain and net firm transfers + Tier 1 (the area table's rows). Where NERC's printed margins (the area table's margin row or Table 2) disagree with the rows by more than the tolerance, the lowest of the three margins sets the resources (resources = net internal demand x (1 + margin)). The script lists every such case.",
+ "margin_disagreements": [
+  {
+   "area": "MRO-Manitoba Hydro",
+   "year": 2026,
+   "margin_from_rows": 0.165534,
+   "area_table_margin": 0.166,
+   "table2_margin": 0.139,
+   "used": 0.139,
+   "resources_change_mw": -133.0
+  },
+  {
+   "area": "SERC-Central",
+   "year": 2026,
+   "margin_from_rows": 0.201973,
+   "area_table_margin": 0.191,
+   "table2_margin": 0.191,
+   "used": 0.191,
+   "resources_change_mw": -442.0
+  },
+  {
+   "area": "SERC-Central",
+   "year": 2027,
+   "margin_from_rows": 0.18448,
+   "area_table_margin": 0.208,
+   "table2_margin": 0.208,
+   "used": 0.18448,
+   "resources_change_mw": 0.0
+  },
+  {
+   "area": "SERC-Central",
+   "year": 2028,
+   "margin_from_rows": 0.23045,
+   "area_table_margin": 0.197,
+   "table2_margin": 0.197,
+   "used": 0.197,
+   "resources_change_mw": -1372.0
+  },
+  {
+   "area": "SERC-Central",
+   "year": 2029,
+   "margin_from_rows": 0.210325,
+   "area_table_margin": 0.185,
+   "table2_margin": 0.185,
+   "used": 0.185,
+   "resources_change_mw": -1045.0
+  },
+  {
+   "area": "SERC-Central",
+   "year": 2030,
+   "margin_from_rows": 0.166834,
+   "area_table_margin": 0.165,
+   "table2_margin": 0.165,
+   "used": 0.165,
+   "resources_change_mw": -77.0
+  },
+  {
+   "area": "SERC-Southeast",
+   "year": 2026,
+   "margin_from_rows": 0.400974,
+   "area_table_margin": 0.401,
+   "table2_margin": 0.359,
+   "used": 0.359,
+   "resources_change_mw": -1974.0
+  },
+  {
+   "area": "SERC-Southeast",
+   "year": 2027,
+   "margin_from_rows": 0.353209,
+   "area_table_margin": 0.353,
+   "table2_margin": 0.295,
+   "used": 0.295,
+   "resources_change_mw": -2867.0
+  },
+  {
+   "area": "SERC-Southeast",
+   "year": 2028,
+   "margin_from_rows": 0.33713,
+   "area_table_margin": 0.337,
+   "table2_margin": 0.298,
+   "used": 0.298,
+   "resources_change_mw": -2006.0
+  },
+  {
+   "area": "SERC-Southeast",
+   "year": 2029,
+   "margin_from_rows": 0.298488,
+   "area_table_margin": 0.298,
+   "table2_margin": 0.249,
+   "used": 0.249,
+   "resources_change_mw": -2647.0
+  },
+  {
+   "area": "SERC-Southeast",
+   "year": 2030,
+   "margin_from_rows": 0.264713,
+   "area_table_margin": 0.265,
+   "table2_margin": 0.209,
+   "used": 0.209,
+   "resources_change_mw": -3063.0
+  }
+ ],
+ "cases": {
+  "nerc": "NERC as printed",
+  "tier1_late": "[E] Each year's new Tier 1 capacity (from 2027) arrives a year late at WP87's measured rate: the share of planned capacity due within 12 months that was not running a year later (1 - on_time_share_due_12m, gov/out/eia_pipeline.json). Not applied to MISO: NERC's MISO Tier 1 already runs signed agreements through a three-year delay ramp (page 47).",
+  "retire_late": "[E] Each year's drop in existing-certain capacity without transfers (from 2027) comes a year late at WP87's measured rate (1 - retirements_on_time_share, gov/out/eia_pipeline.json).",
+  "both": "Tier 1 late and retirements late together"
+ },
+ "dc_share_note": "[E] Share of NERC's net-internal-demand growth since summer 2026 that is data centers, by area: the data-center load already in NERC's forecast, which our path replaces. PJM, SERC and WECC areas: WP27 (sites/out/nerc_check.json: PJM's 2025 data-center forecast against NERC's PJM growth; the SERC and WECC shares from NERC's area text). MISO: NERC's MISO text (6 GW of data-center load additions by 2027, 14 GW by 2030) over NERC's MISO growth in total internal demand 2027-2030, at most 1. MRO-SPP and NPCC: NERC gives no split; 0.75, the middle of WP27's bear share (0.5) and all of the growth (1.0). The bear case puts 0.5 on every area.",
+ "regions": {
+  "PJM": {
+   "areas": [
+    "PJM"
+   ],
+   "by_year": {
+    "2026": {
+     "nid_mw": 150753.0,
+     "resources_mw": 195554.0,
+     "margin": 0.2972,
+     "reference_margin": 0.186,
+     "surplus_gw": {
+      "nerc": 16.76,
+      "tier1_late": 16.76,
+      "retire_late": 16.76,
+      "both": 16.76
+     },
+     "load_room_gw": {
+      "nerc": 14.13,
+      "tier1_late": 14.13,
+      "retire_late": 14.13,
+      "both": 14.13
+     },
+     "ours_added_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "nerc_dc_added_gw": 0.0,
+     "nerc_dc_added_bear_gw": 0.0,
+     "extra_load_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 14.13,
+       "p90": 14.13
+      },
+      "tier1_late": {
+       "p50": 14.13,
+       "p90": 14.13
+      },
+      "retire_late": {
+       "p50": 14.13,
+       "p90": 14.13
+      },
+      "both": {
+       "p50": 14.13,
+       "p90": 14.13
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 14.13,
+      "p90": 14.13
+     }
+    },
+    "2027": {
+     "nid_mw": 155747.0,
+     "resources_mw": 199821.0,
+     "margin": 0.283,
+     "reference_margin": 0.201,
+     "surplus_gw": {
+      "nerc": 12.77,
+      "tier1_late": 11.4,
+      "retire_late": 12.79,
+      "both": 11.42
+     },
+     "load_room_gw": {
+      "nerc": 10.63,
+      "tier1_late": 9.49,
+      "retire_late": 10.65,
+      "both": 9.51
+     },
+     "ours_added_gw": {
+      "p10": 3.22,
+      "p50": 4.35,
+      "p90": 5.66
+     },
+     "nerc_dc_added_gw": 4.89,
+     "nerc_dc_added_bear_gw": 2.5,
+     "extra_load_gw": {
+      "p10": -1.67,
+      "p50": -0.54,
+      "p90": 0.77
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 11.18,
+       "p90": 9.86
+      },
+      "tier1_late": {
+       "p50": 10.03,
+       "p90": 8.72
+      },
+      "retire_late": {
+       "p50": 11.19,
+       "p90": 9.88
+      },
+      "both": {
+       "p50": 10.05,
+       "p90": 8.74
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 8.78,
+      "p90": 7.47
+     }
+    },
+    "2028": {
+     "nid_mw": 161278.0,
+     "resources_mw": 200526.0,
+     "margin": 0.2434,
+     "reference_margin": 0.219,
+     "surplus_gw": {
+      "nerc": 3.93,
+      "tier1_late": 2.55,
+      "retire_late": 3.93,
+      "both": 2.55
+     },
+     "load_room_gw": {
+      "nerc": 3.22,
+      "tier1_late": 2.09,
+      "retire_late": 3.22,
+      "both": 2.09
+     },
+     "ours_added_gw": {
+      "p10": 6.94,
+      "p50": 9.68,
+      "p90": 12.86
+     },
+     "nerc_dc_added_gw": 10.31,
+     "nerc_dc_added_bear_gw": 5.26,
+     "extra_load_gw": {
+      "p10": -3.38,
+      "p50": -0.64,
+      "p90": 2.55
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 3.86,
+       "p90": 0.67
+      },
+      "tier1_late": {
+       "p50": 2.73,
+       "p90": -0.46
+      },
+      "retire_late": {
+       "p50": 3.86,
+       "p90": 0.67
+      },
+      "both": {
+       "p50": 2.73,
+       "p90": -0.46
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": -1.19,
+      "p90": -4.38
+     }
+    },
+    "2029": {
+     "nid_mw": 167092.0,
+     "resources_mw": 198739.0,
+     "margin": 0.1894,
+     "reference_margin": 0.239,
+     "surplus_gw": {
+      "nerc": -8.29,
+      "tier1_late": -8.35,
+      "retire_late": -6.85,
+      "both": -6.91
+     },
+     "load_room_gw": {
+      "nerc": -6.69,
+      "tier1_late": -6.74,
+      "retire_late": -5.53,
+      "both": -5.58
+     },
+     "ours_added_gw": {
+      "p10": 10.69,
+      "p50": 15.38,
+      "p90": 21.08
+     },
+     "nerc_dc_added_gw": 16.01,
+     "nerc_dc_added_bear_gw": 8.17,
+     "extra_load_gw": {
+      "p10": -5.32,
+      "p50": -0.64,
+      "p90": 5.06
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": -6.05,
+       "p90": -11.75
+      },
+      "tier1_late": {
+       "p50": -6.1,
+       "p90": -11.8
+      },
+      "retire_late": {
+       "p50": -4.89,
+       "p90": -10.59
+      },
+      "both": {
+       "p50": -4.94,
+       "p90": -10.64
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": -13.89,
+      "p90": -19.59
+     }
+    },
+    "2030": {
+     "nid_mw": 174485.0,
+     "resources_mw": 198739.0,
+     "margin": 0.139,
+     "reference_margin": 0.263,
+     "surplus_gw": {
+      "nerc": -21.64,
+      "tier1_late": -21.64,
+      "retire_late": -21.64,
+      "both": -21.64
+     },
+     "load_room_gw": {
+      "nerc": -17.13,
+      "tier1_late": -17.13,
+      "retire_late": -17.13,
+      "both": -17.13
+     },
+     "ours_added_gw": {
+      "p10": 14.51,
+      "p50": 21.53,
+      "p90": 30.38
+     },
+     "nerc_dc_added_gw": 23.25,
+     "nerc_dc_added_bear_gw": 11.87,
+     "extra_load_gw": {
+      "p10": -8.74,
+      "p50": -1.73,
+      "p90": 7.12
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": -15.4,
+       "p90": -24.25
+      },
+      "tier1_late": {
+       "p50": -15.4,
+       "p90": -24.25
+      },
+      "retire_late": {
+       "p50": -15.4,
+       "p90": -24.25
+      },
+      "both": {
+       "p50": -15.4,
+       "p90": -24.25
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": -26.79,
+      "p90": -35.64
+     }
+    }
+   },
+   "first_summer_short": {
+    "nerc": {
+     "p50": 2029,
+     "p90": 2029
+    },
+    "tier1_late": {
+     "p50": 2029,
+     "p90": 2028
+    },
+    "retire_late": {
+     "p50": 2029,
+     "p90": 2029
+    },
+    "both": {
+     "p50": 2029,
+     "p90": 2028
+    },
+    "bear": {
+     "p50": 2028,
+     "p90": 2028
+    }
+   }
+  },
+  "ERCOT": {
+   "areas": [
+    "Texas RE-ERCOT"
+   ],
+   "by_year": {
+    "2026": {
+     "nid_mw": 81304.0,
+     "resources_mw": 104247.0,
+     "margin": 0.2822,
+     "reference_margin": 0.1375,
+     "surplus_gw": {
+      "nerc": 11.76,
+      "tier1_late": 11.76,
+      "retire_late": 11.76,
+      "both": 11.76
+     },
+     "load_room_gw": {
+      "nerc": 10.34,
+      "tier1_late": 10.34,
+      "retire_late": 10.34,
+      "both": 10.34
+     },
+     "ours_added_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "nerc_dc_added_gw": 0.0,
+     "basis": "NERC's basis: our data-center load is curtailable at the peak in the same share as NERC's large loads",
+     "extra_load_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 10.34,
+       "p90": 10.34
+      },
+      "tier1_late": {
+       "p50": 10.34,
+       "p90": 10.34
+      },
+      "retire_late": {
+       "p50": 10.34,
+       "p90": 10.34
+      },
+      "both": {
+       "p50": 10.34,
+       "p90": 10.34
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 10.34,
+      "p90": 10.34
+     }
+    },
+    "2027": {
+     "nid_mw": 82168.0,
+     "resources_mw": 107224.0,
+     "margin": 0.3049,
+     "reference_margin": 0.1375,
+     "surplus_gw": {
+      "nerc": 13.76,
+      "tier1_late": 12.22,
+      "retire_late": 15.22,
+      "both": 13.69
+     },
+     "load_room_gw": {
+      "nerc": 12.09,
+      "tier1_late": 10.74,
+      "retire_late": 13.38,
+      "both": 12.03
+     },
+     "ours_added_gw": {
+      "p10": 1.13,
+      "p50": 2.03,
+      "p90": 3.15
+     },
+     "nerc_dc_added_gw": 3.35,
+     "basis": "NERC's basis: our data-center load is curtailable at the peak in the same share as NERC's large loads",
+     "extra_load_gw": {
+      "p10": -0.46,
+      "p50": -0.27,
+      "p90": -0.04
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 12.37,
+       "p90": 12.14
+      },
+      "tier1_late": {
+       "p50": 11.02,
+       "p90": 10.78
+      },
+      "retire_late": {
+       "p50": 13.66,
+       "p90": 13.43
+      },
+      "both": {
+       "p50": 12.31,
+       "p90": 12.07
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 12.37,
+      "p90": 12.14
+     }
+    },
+    "2028": {
+     "nid_mw": 83871.0,
+     "resources_mw": 110573.0,
+     "margin": 0.3184,
+     "reference_margin": 0.1375,
+     "surplus_gw": {
+      "nerc": 15.17,
+      "tier1_late": 14.12,
+      "retire_late": 15.48,
+      "both": 14.43
+     },
+     "load_room_gw": {
+      "nerc": 13.34,
+      "tier1_late": 12.41,
+      "retire_late": 13.61,
+      "both": 12.68
+     },
+     "ours_added_gw": {
+      "p10": 2.81,
+      "p50": 5.25,
+      "p90": 8.4
+     },
+     "nerc_dc_added_gw": 7.74,
+     "basis": "NERC's basis: our data-center load is curtailable at the peak in the same share as NERC's large loads",
+     "extra_load_gw": {
+      "p10": -0.75,
+      "p50": -0.38,
+      "p90": 0.1
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 13.71,
+       "p90": 13.24
+      },
+      "tier1_late": {
+       "p50": 12.79,
+       "p90": 12.31
+      },
+      "retire_late": {
+       "p50": 13.99,
+       "p90": 13.51
+      },
+      "both": {
+       "p50": 13.06,
+       "p90": 12.58
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 13.71,
+      "p90": 13.24
+     }
+    },
+    "2029": {
+     "nid_mw": 84963.0,
+     "resources_mw": 111150.0,
+     "margin": 0.3082,
+     "reference_margin": 0.1375,
+     "surplus_gw": {
+      "nerc": 14.5,
+      "tier1_late": 14.34,
+      "retire_late": 14.5,
+      "both": 14.34
+     },
+     "load_room_gw": {
+      "nerc": 12.75,
+      "tier1_late": 12.61,
+      "retire_late": 12.75,
+      "both": 12.61
+     },
+     "ours_added_gw": {
+      "p10": 4.88,
+      "p50": 9.11,
+      "p90": 14.59
+     },
+     "nerc_dc_added_gw": 13.17,
+     "basis": "NERC's basis: our data-center load is curtailable at the peak in the same share as NERC's large loads",
+     "extra_load_gw": {
+      "p10": -1.23,
+      "p50": -0.6,
+      "p90": 0.21
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 13.35,
+       "p90": 12.54
+      },
+      "tier1_late": {
+       "p50": 13.21,
+       "p90": 12.4
+      },
+      "retire_late": {
+       "p50": 13.35,
+       "p90": 12.54
+      },
+      "both": {
+       "p50": 13.21,
+       "p90": 12.4
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 13.35,
+      "p90": 12.54
+     }
+    },
+    "2030": {
+     "nid_mw": 85813.0,
+     "resources_mw": 111438.0,
+     "margin": 0.2986,
+     "reference_margin": 0.1375,
+     "surplus_gw": {
+      "nerc": 13.83,
+      "tier1_late": 13.83,
+      "retire_late": 13.83,
+      "both": 13.83
+     },
+     "load_room_gw": {
+      "nerc": 12.15,
+      "tier1_late": 12.15,
+      "retire_late": 12.15,
+      "both": 12.15
+     },
+     "ours_added_gw": {
+      "p10": 7.13,
+      "p50": 13.42,
+      "p90": 21.34
+     },
+     "nerc_dc_added_gw": 18.61,
+     "basis": "NERC's basis: our data-center load is curtailable at the peak in the same share as NERC's large loads",
+     "extra_load_gw": {
+      "p10": -1.6,
+      "p50": -0.72,
+      "p90": 0.38
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 12.88,
+       "p90": 11.77
+      },
+      "tier1_late": {
+       "p50": 12.88,
+       "p90": 11.77
+      },
+      "retire_late": {
+       "p50": 12.88,
+       "p90": 11.77
+      },
+      "both": {
+       "p50": 12.88,
+       "p90": 11.77
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 12.88,
+      "p90": 11.77
+     }
+    }
+   },
+   "first_summer_short": {
+    "nerc": {
+     "p50": null,
+     "p90": null
+    },
+    "tier1_late": {
+     "p50": null,
+     "p90": null
+    },
+    "retire_late": {
+     "p50": null,
+     "p90": null
+    },
+    "both": {
+     "p50": null,
+     "p90": null
+    },
+    "bear": {
+     "p50": null,
+     "p90": null
+    }
+   }
+  },
+  "MISO": {
+   "areas": [
+    "MISO"
+   ],
+   "by_year": {
+    "2026": {
+     "nid_mw": 118791.0,
+     "resources_mw": 131839.0,
+     "margin": 0.1098,
+     "reference_margin": 0.081,
+     "surplus_gw": {
+      "nerc": 3.43,
+      "tier1_late": 3.43,
+      "retire_late": 3.43,
+      "both": 3.43
+     },
+     "load_room_gw": {
+      "nerc": 3.17,
+      "tier1_late": 3.17,
+      "retire_late": 3.17,
+      "both": 3.17
+     },
+     "ours_added_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "nerc_dc_added_gw": 0.0,
+     "nerc_dc_added_bear_gw": 0.0,
+     "extra_load_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 3.17,
+       "p90": 3.17
+      },
+      "tier1_late": {
+       "p50": 3.17,
+       "p90": 3.17
+      },
+      "retire_late": {
+       "p50": 3.17,
+       "p90": 3.17
+      },
+      "both": {
+       "p50": 3.17,
+       "p90": 3.17
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 3.17,
+      "p90": 3.17
+     }
+    },
+    "2027": {
+     "nid_mw": 122827.0,
+     "resources_mw": 136544.0,
+     "margin": 0.1117,
+     "reference_margin": 0.083,
+     "surplus_gw": {
+      "nerc": 3.52,
+      "tier1_late": 3.52,
+      "retire_late": 5.64,
+      "both": 5.64
+     },
+     "load_room_gw": {
+      "nerc": 3.25,
+      "tier1_late": 3.25,
+      "retire_late": 5.21,
+      "both": 5.21
+     },
+     "ours_added_gw": {
+      "p10": 0.98,
+      "p50": 1.61,
+      "p90": 2.55
+     },
+     "nerc_dc_added_gw": 3.79,
+     "nerc_dc_added_bear_gw": 2.02,
+     "extra_load_gw": {
+      "p10": -2.81,
+      "p50": -2.18,
+      "p90": -1.24
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 5.43,
+       "p90": 4.49
+      },
+      "tier1_late": {
+       "p50": 5.43,
+       "p90": 4.49
+      },
+      "retire_late": {
+       "p50": 7.39,
+       "p90": 6.45
+      },
+      "both": {
+       "p50": 7.39,
+       "p90": 6.45
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 3.66,
+      "p90": 2.72
+     }
+    },
+    "2028": {
+     "nid_mw": 127718.0,
+     "resources_mw": 139831.0,
+     "margin": 0.0948,
+     "reference_margin": 0.085,
+     "surplus_gw": {
+      "nerc": 1.26,
+      "tier1_late": 1.26,
+      "retire_late": 4.59,
+      "both": 4.59
+     },
+     "load_room_gw": {
+      "nerc": 1.16,
+      "tier1_late": 1.16,
+      "retire_late": 4.23,
+      "both": 4.23
+     },
+     "ours_added_gw": {
+      "p10": 2.59,
+      "p50": 4.24,
+      "p90": 6.79
+     },
+     "nerc_dc_added_gw": 8.38,
+     "nerc_dc_added_bear_gw": 4.46,
+     "extra_load_gw": {
+      "p10": -5.79,
+      "p50": -4.14,
+      "p90": -1.59
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 5.3,
+       "p90": 2.75
+      },
+      "tier1_late": {
+       "p50": 5.3,
+       "p90": 2.75
+      },
+      "retire_late": {
+       "p50": 8.37,
+       "p90": 5.82
+      },
+      "both": {
+       "p50": 8.37,
+       "p90": 5.82
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 1.38,
+      "p90": -1.17
+     }
+    },
+    "2029": {
+     "nid_mw": 130006.0,
+     "resources_mw": 141224.0,
+     "margin": 0.0863,
+     "reference_margin": 0.085,
+     "surplus_gw": {
+      "nerc": 0.17,
+      "tier1_late": 0.17,
+      "retire_late": 1.54,
+      "both": 1.54
+     },
+     "load_room_gw": {
+      "nerc": 0.15,
+      "tier1_late": 0.15,
+      "retire_late": 1.42,
+      "both": 1.42
+     },
+     "ours_added_gw": {
+      "p10": 4.46,
+      "p50": 7.43,
+      "p90": 12.04
+     },
+     "nerc_dc_added_gw": 10.53,
+     "nerc_dc_added_bear_gw": 5.61,
+     "extra_load_gw": {
+      "p10": -6.06,
+      "p50": -3.1,
+      "p90": 1.51
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 3.25,
+       "p90": -1.36
+      },
+      "tier1_late": {
+       "p50": 3.25,
+       "p90": -1.36
+      },
+      "retire_late": {
+       "p50": 4.52,
+       "p90": -0.09
+      },
+      "both": {
+       "p50": 4.52,
+       "p90": -0.09
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": -1.66,
+      "p90": -6.28
+     }
+    },
+    "2030": {
+     "nid_mw": 131351.0,
+     "resources_mw": 137023.0,
+     "margin": 0.0432,
+     "reference_margin": 0.085,
+     "surplus_gw": {
+      "nerc": -5.49,
+      "tier1_late": -5.49,
+      "retire_late": -1.48,
+      "both": -1.48
+     },
+     "load_room_gw": {
+      "nerc": -5.06,
+      "tier1_late": -5.06,
+      "retire_late": -1.36,
+      "both": -1.36
+     },
+     "ours_added_gw": {
+      "p10": 6.34,
+      "p50": 10.99,
+      "p90": 18.04
+     },
+     "nerc_dc_added_gw": 11.79,
+     "nerc_dc_added_bear_gw": 6.28,
+     "extra_load_gw": {
+      "p10": -5.45,
+      "p50": -0.8,
+      "p90": 6.25
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": -4.26,
+       "p90": -11.31
+      },
+      "tier1_late": {
+       "p50": -4.26,
+       "p90": -11.31
+      },
+      "retire_late": {
+       "p50": -0.56,
+       "p90": -7.61
+      },
+      "both": {
+       "p50": -0.56,
+       "p90": -7.61
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": -9.77,
+      "p90": -16.82
+     }
+    }
+   },
+   "first_summer_short": {
+    "nerc": {
+     "p50": 2030,
+     "p90": 2029
+    },
+    "tier1_late": {
+     "p50": 2030,
+     "p90": 2029
+    },
+    "retire_late": {
+     "p50": 2030,
+     "p90": 2029
+    },
+    "both": {
+     "p50": 2030,
+     "p90": 2029
+    },
+    "bear": {
+     "p50": 2029,
+     "p90": 2028
+    }
+   }
+  },
+  "SERC": {
+   "areas": [
+    "SERC-Central",
+    "SERC-East",
+    "SERC-Southeast"
+   ],
+   "by_year": {
+    "2026": {
+     "nid_mw": 130082.0,
+     "resources_mw": 167769.0,
+     "margin": 0.2897,
+     "reference_margin": 0.15,
+     "surplus_gw": {
+      "nerc": 18.18,
+      "tier1_late": 18.18,
+      "retire_late": 18.18,
+      "both": 18.18
+     },
+     "load_room_gw": {
+      "nerc": 15.8,
+      "tier1_late": 15.8,
+      "retire_late": 15.8,
+      "both": 15.8
+     },
+     "ours_added_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "nerc_dc_added_gw": 0.0,
+     "nerc_dc_added_bear_gw": 0.0,
+     "extra_load_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 15.8,
+       "p90": 15.8
+      },
+      "tier1_late": {
+       "p50": 15.8,
+       "p90": 15.8
+      },
+      "retire_late": {
+       "p50": 15.8,
+       "p90": 15.8
+      },
+      "both": {
+       "p50": 15.8,
+       "p90": 15.8
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 15.8,
+      "p90": 15.8
+     }
+    },
+    "2027": {
+     "nid_mw": 133391.0,
+     "resources_mw": 168707.0,
+     "margin": 0.2648,
+     "reference_margin": 0.15,
+     "surplus_gw": {
+      "nerc": 15.31,
+      "tier1_late": 14.44,
+      "retire_late": 15.62,
+      "both": 14.76
+     },
+     "load_room_gw": {
+      "nerc": 13.31,
+      "tier1_late": 12.56,
+      "retire_late": 13.59,
+      "both": 12.83
+     },
+     "ours_added_gw": {
+      "p10": 1.01,
+      "p50": 1.69,
+      "p90": 2.59
+     },
+     "nerc_dc_added_gw": 2.22,
+     "nerc_dc_added_bear_gw": 1.65,
+     "extra_load_gw": {
+      "p10": -1.21,
+      "p50": -0.53,
+      "p90": 0.37
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 13.84,
+       "p90": 12.94
+      },
+      "tier1_late": {
+       "p50": 13.09,
+       "p90": 12.19
+      },
+      "retire_late": {
+       "p50": 14.12,
+       "p90": 13.22
+      },
+      "both": {
+       "p50": 13.36,
+       "p90": 12.46
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 13.28,
+      "p90": 12.38
+     }
+    },
+    "2028": {
+     "nid_mw": 136560.0,
+     "resources_mw": 173418.0,
+     "margin": 0.2699,
+     "reference_margin": 0.15,
+     "surplus_gw": {
+      "nerc": 16.37,
+      "tier1_late": 14.4,
+      "retire_late": 17.0,
+      "both": 15.03
+     },
+     "load_room_gw": {
+      "nerc": 14.24,
+      "tier1_late": 12.52,
+      "retire_late": 14.79,
+      "both": 13.07
+     },
+     "ours_added_gw": {
+      "p10": 2.36,
+      "p50": 4.05,
+      "p90": 6.3
+     },
+     "nerc_dc_added_gw": 4.19,
+     "nerc_dc_added_bear_gw": 3.24,
+     "extra_load_gw": {
+      "p10": -1.82,
+      "p50": -0.14,
+      "p90": 2.11
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 14.37,
+       "p90": 12.12
+      },
+      "tier1_late": {
+       "p50": 12.65,
+       "p90": 10.4
+      },
+      "retire_late": {
+       "p50": 14.92,
+       "p90": 12.67
+      },
+      "both": {
+       "p50": 13.2,
+       "p90": 10.95
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 13.43,
+      "p90": 11.18
+     }
+    },
+    "2029": {
+     "nid_mw": 139229.0,
+     "resources_mw": 174210.0,
+     "margin": 0.2512,
+     "reference_margin": 0.15,
+     "surplus_gw": {
+      "nerc": 14.1,
+      "tier1_late": 12.82,
+      "retire_late": 16.43,
+      "both": 15.16
+     },
+     "load_room_gw": {
+      "nerc": 12.26,
+      "tier1_late": 11.15,
+      "retire_late": 14.29,
+      "both": 13.18
+     },
+     "ours_added_gw": {
+      "p10": 3.98,
+      "p50": 6.86,
+      "p90": 10.8
+     },
+     "nerc_dc_added_gw": 6.23,
+     "nerc_dc_added_bear_gw": 4.57,
+     "extra_load_gw": {
+      "p10": -2.26,
+      "p50": 0.63,
+      "p90": 4.57
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 11.63,
+       "p90": 7.69
+      },
+      "tier1_late": {
+       "p50": 10.51,
+       "p90": 6.58
+      },
+      "retire_late": {
+       "p50": 13.66,
+       "p90": 9.72
+      },
+      "both": {
+       "p50": 12.55,
+       "p90": 8.61
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 9.97,
+      "p90": 6.03
+     }
+    },
+    "2030": {
+     "nid_mw": 141867.0,
+     "resources_mw": 175972.0,
+     "margin": 0.2404,
+     "reference_margin": 0.15,
+     "surplus_gw": {
+      "nerc": 12.82,
+      "tier1_late": 12.14,
+      "retire_late": 13.57,
+      "both": 12.89
+     },
+     "load_room_gw": {
+      "nerc": 11.15,
+      "tier1_late": 10.56,
+      "retire_late": 11.8,
+      "both": 11.21
+     },
+     "ours_added_gw": {
+      "p10": 5.7,
+      "p50": 9.98,
+      "p90": 15.86
+     },
+     "nerc_dc_added_gw": 7.69,
+     "nerc_dc_added_bear_gw": 5.89,
+     "extra_load_gw": {
+      "p10": -1.99,
+      "p50": 2.28,
+      "p90": 8.17
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 8.87,
+       "p90": 2.98
+      },
+      "tier1_late": {
+       "p50": 8.28,
+       "p90": 2.39
+      },
+      "retire_late": {
+       "p50": 9.52,
+       "p90": 3.64
+      },
+      "both": {
+       "p50": 8.93,
+       "p90": 3.04
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 7.07,
+      "p90": 1.18
+     }
+    }
+   },
+   "first_summer_short": {
+    "nerc": {
+     "p50": null,
+     "p90": null
+    },
+    "tier1_late": {
+     "p50": null,
+     "p90": null
+    },
+    "retire_late": {
+     "p50": null,
+     "p90": null
+    },
+    "both": {
+     "p50": null,
+     "p90": null
+    },
+    "bear": {
+     "p50": null,
+     "p90": null
+    }
+   }
+  },
+  "SPP": {
+   "areas": [
+    "MRO-SPP"
+   ],
+   "by_year": {
+    "2026": {
+     "nid_mw": 55340.0,
+     "resources_mw": 73283.0,
+     "margin": 0.3242,
+     "reference_margin": 0.19,
+     "surplus_gw": {
+      "nerc": 7.43,
+      "tier1_late": 7.43,
+      "retire_late": 7.43,
+      "both": 7.43
+     },
+     "load_room_gw": {
+      "nerc": 6.24,
+      "tier1_late": 6.24,
+      "retire_late": 6.24,
+      "both": 6.24
+     },
+     "ours_added_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "nerc_dc_added_gw": 0.0,
+     "nerc_dc_added_bear_gw": 0.0,
+     "extra_load_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 6.24,
+       "p90": 6.24
+      },
+      "tier1_late": {
+       "p50": 6.24,
+       "p90": 6.24
+      },
+      "retire_late": {
+       "p50": 6.24,
+       "p90": 6.24
+      },
+      "both": {
+       "p50": 6.24,
+       "p90": 6.24
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 6.24,
+      "p90": 6.24
+     }
+    },
+    "2027": {
+     "nid_mw": 56959.0,
+     "resources_mw": 74244.0,
+     "margin": 0.3035,
+     "reference_margin": 0.19,
+     "surplus_gw": {
+      "nerc": 6.46,
+      "tier1_late": 6.08,
+      "retire_late": 6.6,
+      "both": 6.22
+     },
+     "load_room_gw": {
+      "nerc": 5.43,
+      "tier1_late": 5.11,
+      "retire_late": 5.55,
+      "both": 5.22
+     },
+     "ours_added_gw": {
+      "p10": 0.52,
+      "p50": 0.86,
+      "p90": 1.39
+     },
+     "nerc_dc_added_gw": 1.21,
+     "nerc_dc_added_bear_gw": 0.81,
+     "extra_load_gw": {
+      "p10": -0.69,
+      "p50": -0.35,
+      "p90": 0.17
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 5.78,
+       "p90": 5.26
+      },
+      "tier1_late": {
+       "p50": 5.46,
+       "p90": 4.93
+      },
+      "retire_late": {
+       "p50": 5.9,
+       "p90": 5.37
+      },
+      "both": {
+       "p50": 5.58,
+       "p90": 5.05
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 5.38,
+      "p90": 4.85
+     }
+    },
+    "2028": {
+     "nid_mw": 58357.0,
+     "resources_mw": 74917.0,
+     "margin": 0.2838,
+     "reference_margin": 0.19,
+     "surplus_gw": {
+      "nerc": 5.47,
+      "tier1_late": 5.26,
+      "retire_late": 5.47,
+      "both": 5.26
+     },
+     "load_room_gw": {
+      "nerc": 4.6,
+      "tier1_late": 4.42,
+      "retire_late": 4.6,
+      "both": 4.42
+     },
+     "ours_added_gw": {
+      "p10": 1.2,
+      "p50": 2.06,
+      "p90": 3.38
+     },
+     "nerc_dc_added_gw": 2.26,
+     "nerc_dc_added_bear_gw": 1.51,
+     "extra_load_gw": {
+      "p10": -1.06,
+      "p50": -0.2,
+      "p90": 1.11
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 4.8,
+       "p90": 3.49
+      },
+      "tier1_late": {
+       "p50": 4.62,
+       "p90": 3.31
+      },
+      "retire_late": {
+       "p50": 4.8,
+       "p90": 3.49
+      },
+      "both": {
+       "p50": 4.62,
+       "p90": 3.31
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 4.04,
+      "p90": 2.73
+     }
+    },
+    "2029": {
+     "nid_mw": 60258.0,
+     "resources_mw": 75378.0,
+     "margin": 0.2509,
+     "reference_margin": 0.19,
+     "surplus_gw": {
+      "nerc": 3.67,
+      "tier1_late": 3.49,
+      "retire_late": 3.75,
+      "both": 3.57
+     },
+     "load_room_gw": {
+      "nerc": 3.08,
+      "tier1_late": 2.93,
+      "retire_late": 3.15,
+      "both": 3.0
+     },
+     "ours_added_gw": {
+      "p10": 1.95,
+      "p50": 3.49,
+      "p90": 5.81
+     },
+     "nerc_dc_added_gw": 3.69,
+     "nerc_dc_added_bear_gw": 2.46,
+     "extra_load_gw": {
+      "p10": -1.74,
+      "p50": -0.2,
+      "p90": 2.12
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 3.29,
+       "p90": 0.96
+      },
+      "tier1_late": {
+       "p50": 3.13,
+       "p90": 0.81
+      },
+      "retire_late": {
+       "p50": 3.35,
+       "p90": 1.03
+      },
+      "both": {
+       "p50": 3.2,
+       "p90": 0.87
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 2.06,
+      "p90": -0.27
+     }
+    },
+    "2030": {
+     "nid_mw": 61966.0,
+     "resources_mw": 75961.0,
+     "margin": 0.2258,
+     "reference_margin": 0.19,
+     "surplus_gw": {
+      "nerc": 2.22,
+      "tier1_late": 2.04,
+      "retire_late": 2.22,
+      "both": 2.04
+     },
+     "load_room_gw": {
+      "nerc": 1.87,
+      "tier1_late": 1.72,
+      "retire_late": 1.87,
+      "both": 1.72
+     },
+     "ours_added_gw": {
+      "p10": 2.7,
+      "p50": 5.06,
+      "p90": 8.63
+     },
+     "nerc_dc_added_gw": 4.97,
+     "nerc_dc_added_bear_gw": 3.31,
+     "extra_load_gw": {
+      "p10": -2.27,
+      "p50": 0.09,
+      "p90": 3.66
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 1.77,
+       "p90": -1.79
+      },
+      "tier1_late": {
+       "p50": 1.62,
+       "p90": -1.94
+      },
+      "retire_late": {
+       "p50": 1.77,
+       "p90": -1.79
+      },
+      "both": {
+       "p50": 1.62,
+       "p90": -1.94
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 0.12,
+      "p90": -3.45
+     }
+    }
+   },
+   "first_summer_short": {
+    "nerc": {
+     "p50": null,
+     "p90": 2030
+    },
+    "tier1_late": {
+     "p50": null,
+     "p90": 2030
+    },
+    "retire_late": {
+     "p50": null,
+     "p90": 2030
+    },
+    "both": {
+     "p50": null,
+     "p90": 2030
+    },
+    "bear": {
+     "p50": null,
+     "p90": 2029
+    }
+   }
+  },
+  "WECC": {
+   "areas": [
+    "WECC-Basin",
+    "WECC-Northwest",
+    "WECC-Rocky Mountain",
+    "WECC-Southwest"
+   ],
+   "by_year": {
+    "2026": {
+     "nid_mw": 99406.0,
+     "resources_mw": 137228.0,
+     "margin": 0.3805,
+     "reference_margin": 0.1551,
+     "surplus_gw": {
+      "nerc": 22.41,
+      "tier1_late": 22.41,
+      "retire_late": 22.41,
+      "both": 22.41
+     },
+     "load_room_gw": {
+      "nerc": 19.47,
+      "tier1_late": 19.47,
+      "retire_late": 19.47,
+      "both": 19.47
+     },
+     "ours_added_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "nerc_dc_added_gw": 0.0,
+     "nerc_dc_added_bear_gw": 0.0,
+     "extra_load_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 19.47,
+       "p90": 19.47
+      },
+      "tier1_late": {
+       "p50": 19.47,
+       "p90": 19.47
+      },
+      "retire_late": {
+       "p50": 19.47,
+       "p90": 19.47
+      },
+      "both": {
+       "p50": 19.47,
+       "p90": 19.47
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 19.47,
+      "p90": 19.47
+     }
+    },
+    "2027": {
+     "nid_mw": 102257.0,
+     "resources_mw": 141771.0,
+     "margin": 0.3864,
+     "reference_margin": 0.1546,
+     "surplus_gw": {
+      "nerc": 23.71,
+      "tier1_late": 22.78,
+      "retire_late": 24.71,
+      "both": 23.79
+     },
+     "load_room_gw": {
+      "nerc": 20.58,
+      "tier1_late": 19.78,
+      "retire_late": 21.46,
+      "both": 20.66
+     },
+     "ours_added_gw": {
+      "p10": 0.75,
+      "p50": 1.31,
+      "p90": 2.06
+     },
+     "nerc_dc_added_gw": 1.7,
+     "nerc_dc_added_bear_gw": 1.43,
+     "extra_load_gw": {
+      "p10": -0.95,
+      "p50": -0.39,
+      "p90": 0.36
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 20.96,
+       "p90": 20.21
+      },
+      "tier1_late": {
+       "p50": 20.17,
+       "p90": 19.42
+      },
+      "retire_late": {
+       "p50": 21.85,
+       "p90": 21.1
+      },
+      "both": {
+       "p50": 21.05,
+       "p90": 20.3
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 20.69,
+      "p90": 19.94
+     }
+    },
+    "2028": {
+     "nid_mw": 105787.0,
+     "resources_mw": 141479.0,
+     "margin": 0.3374,
+     "reference_margin": 0.148,
+     "surplus_gw": {
+      "nerc": 20.03,
+      "tier1_late": 19.67,
+      "retire_late": 21.9,
+      "both": 21.54
+     },
+     "load_room_gw": {
+      "nerc": 17.48,
+      "tier1_late": 17.16,
+      "retire_late": 19.11,
+      "both": 18.79
+     },
+     "ours_added_gw": {
+      "p10": 1.76,
+      "p50": 3.19,
+      "p90": 5.06
+     },
+     "nerc_dc_added_gw": 3.95,
+     "nerc_dc_added_bear_gw": 3.19,
+     "extra_load_gw": {
+      "p10": -2.18,
+      "p50": -0.76,
+      "p90": 1.12
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 18.24,
+       "p90": 16.37
+      },
+      "tier1_late": {
+       "p50": 17.92,
+       "p90": 16.05
+      },
+      "retire_late": {
+       "p50": 19.86,
+       "p90": 17.99
+      },
+      "both": {
+       "p50": 19.55,
+       "p90": 17.67
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 17.49,
+      "p90": 15.61
+     }
+    },
+    "2029": {
+     "nid_mw": 109064.0,
+     "resources_mw": 140812.0,
+     "margin": 0.2911,
+     "reference_margin": 0.1413,
+     "surplus_gw": {
+      "nerc": 16.34,
+      "tier1_late": 16.17,
+      "retire_late": 17.19,
+      "both": 17.02
+     },
+     "load_room_gw": {
+      "nerc": 14.39,
+      "tier1_late": 14.25,
+      "retire_late": 15.13,
+      "both": 14.98
+     },
+     "ours_added_gw": {
+      "p10": 2.93,
+      "p50": 5.36,
+      "p90": 8.55
+     },
+     "nerc_dc_added_gw": 5.97,
+     "nerc_dc_added_bear_gw": 4.83,
+     "extra_load_gw": {
+      "p10": -3.04,
+      "p50": -0.6,
+      "p90": 2.58
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 15.0,
+       "p90": 11.81
+      },
+      "tier1_late": {
+       "p50": 14.85,
+       "p90": 11.67
+      },
+      "retire_late": {
+       "p50": 15.73,
+       "p90": 12.54
+      },
+      "both": {
+       "p50": 15.59,
+       "p90": 12.4
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 13.86,
+      "p90": 10.67
+     }
+    },
+    "2030": {
+     "nid_mw": 112424.0,
+     "resources_mw": 141083.0,
+     "margin": 0.2549,
+     "reference_margin": 0.138,
+     "surplus_gw": {
+      "nerc": 13.15,
+      "tier1_late": 13.03,
+      "retire_late": 13.77,
+      "both": 13.66
+     },
+     "load_room_gw": {
+      "nerc": 11.65,
+      "tier1_late": 11.55,
+      "retire_late": 12.2,
+      "both": 12.1
+     },
+     "ours_added_gw": {
+      "p10": 4.13,
+      "p50": 7.69,
+      "p90": 12.3
+     },
+     "nerc_dc_added_gw": 8.07,
+     "nerc_dc_added_bear_gw": 6.51,
+     "extra_load_gw": {
+      "p10": -3.95,
+      "p50": -0.39,
+      "p90": 4.23
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 12.04,
+       "p90": 7.43
+      },
+      "tier1_late": {
+       "p50": 11.94,
+       "p90": 7.33
+      },
+      "retire_late": {
+       "p50": 12.59,
+       "p90": 7.98
+      },
+      "both": {
+       "p50": 12.49,
+       "p90": 7.88
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 10.47,
+      "p90": 5.86
+     }
+    }
+   },
+   "first_summer_short": {
+    "nerc": {
+     "p50": null,
+     "p90": null
+    },
+    "tier1_late": {
+     "p50": null,
+     "p90": null
+    },
+    "retire_late": {
+     "p50": null,
+     "p90": null
+    },
+    "both": {
+     "p50": null,
+     "p90": null
+    },
+    "bear": {
+     "p50": null,
+     "p90": null
+    }
+   }
+  },
+  "NY/NE": {
+   "areas": [
+    "NPCC-New York",
+    "NPCC-New England"
+   ],
+   "by_year": {
+    "2026": {
+     "nid_mw": 55255.0,
+     "resources_mw": 66588.0,
+     "margin": 0.2051,
+     "reference_margin": 0.143,
+     "surplus_gw": {
+      "nerc": 3.43,
+      "tier1_late": 3.43,
+      "retire_late": 3.43,
+      "both": 3.43
+     },
+     "load_room_gw": {
+      "nerc": 3.0,
+      "tier1_late": 3.0,
+      "retire_late": 3.0,
+      "both": 3.0
+     },
+     "ours_added_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "nerc_dc_added_gw": 0.0,
+     "nerc_dc_added_bear_gw": 0.0,
+     "extra_load_gw": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 3.0,
+       "p90": 3.0
+      },
+      "tier1_late": {
+       "p50": 3.0,
+       "p90": 3.0
+      },
+      "retire_late": {
+       "p50": 3.0,
+       "p90": 3.0
+      },
+      "both": {
+       "p50": 3.0,
+       "p90": 3.0
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 3.0,
+      "p90": 3.0
+     }
+    },
+    "2027": {
+     "nid_mw": 55692.0,
+     "resources_mw": 68646.0,
+     "margin": 0.2326,
+     "reference_margin": 0.1412,
+     "surplus_gw": {
+      "nerc": 5.09,
+      "tier1_late": 4.43,
+      "retire_late": 5.09,
+      "both": 4.43
+     },
+     "load_room_gw": {
+      "nerc": 4.46,
+      "tier1_late": 3.88,
+      "retire_late": 4.46,
+      "both": 3.88
+     },
+     "ours_added_gw": {
+      "p10": 0.04,
+      "p50": 0.11,
+      "p90": 0.26
+     },
+     "nerc_dc_added_gw": 0.33,
+     "nerc_dc_added_bear_gw": 0.22,
+     "extra_load_gw": {
+      "p10": -0.29,
+      "p50": -0.22,
+      "p90": -0.07
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 4.67,
+       "p90": 4.52
+      },
+      "tier1_late": {
+       "p50": 4.09,
+       "p90": 3.94
+      },
+      "retire_late": {
+       "p50": 4.67,
+       "p90": 4.52
+      },
+      "both": {
+       "p50": 4.09,
+       "p90": 3.94
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 4.56,
+      "p90": 4.41
+     }
+    },
+    "2028": {
+     "nid_mw": 56001.0,
+     "resources_mw": 69777.0,
+     "margin": 0.246,
+     "reference_margin": 0.1412,
+     "surplus_gw": {
+      "nerc": 5.87,
+      "tier1_late": 5.39,
+      "retire_late": 5.87,
+      "both": 5.39
+     },
+     "load_room_gw": {
+      "nerc": 5.15,
+      "tier1_late": 4.72,
+      "retire_late": 5.15,
+      "both": 4.72
+     },
+     "ours_added_gw": {
+      "p10": 0.11,
+      "p50": 0.3,
+      "p90": 0.71
+     },
+     "nerc_dc_added_gw": 0.56,
+     "nerc_dc_added_bear_gw": 0.37,
+     "extra_load_gw": {
+      "p10": -0.45,
+      "p50": -0.26,
+      "p90": 0.15
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 5.41,
+       "p90": 4.99
+      },
+      "tier1_late": {
+       "p50": 4.98,
+       "p90": 4.57
+      },
+      "retire_late": {
+       "p50": 5.41,
+       "p90": 4.99
+      },
+      "both": {
+       "p50": 4.98,
+       "p90": 4.57
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 5.22,
+      "p90": 4.81
+     }
+    },
+    "2029": {
+     "nid_mw": 56434.0,
+     "resources_mw": 69785.0,
+     "margin": 0.2366,
+     "reference_margin": 0.1412,
+     "surplus_gw": {
+      "nerc": 5.38,
+      "tier1_late": 5.38,
+      "retire_late": 5.38,
+      "both": 5.38
+     },
+     "load_room_gw": {
+      "nerc": 4.72,
+      "tier1_late": 4.72,
+      "retire_late": 4.72,
+      "both": 4.72
+     },
+     "ours_added_gw": {
+      "p10": 0.19,
+      "p50": 0.53,
+      "p90": 1.28
+     },
+     "nerc_dc_added_gw": 0.88,
+     "nerc_dc_added_bear_gw": 0.59,
+     "extra_load_gw": {
+      "p10": -0.7,
+      "p50": -0.36,
+      "p90": 0.39
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 5.08,
+       "p90": 4.33
+      },
+      "tier1_late": {
+       "p50": 5.08,
+       "p90": 4.33
+      },
+      "retire_late": {
+       "p50": 5.08,
+       "p90": 4.33
+      },
+      "both": {
+       "p50": 5.08,
+       "p90": 4.33
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 4.79,
+      "p90": 4.04
+     }
+    },
+    "2030": {
+     "nid_mw": 56934.0,
+     "resources_mw": 70015.0,
+     "margin": 0.2298,
+     "reference_margin": 0.1412,
+     "surplus_gw": {
+      "nerc": 5.04,
+      "tier1_late": 4.97,
+      "retire_late": 5.04,
+      "both": 4.97
+     },
+     "load_room_gw": {
+      "nerc": 4.42,
+      "tier1_late": 4.36,
+      "retire_late": 4.42,
+      "both": 4.36
+     },
+     "ours_added_gw": {
+      "p10": 0.26,
+      "p50": 0.79,
+      "p90": 1.91
+     },
+     "nerc_dc_added_gw": 1.26,
+     "nerc_dc_added_bear_gw": 0.84,
+     "extra_load_gw": {
+      "p10": -1.0,
+      "p50": -0.47,
+      "p90": 0.65
+     },
+     "room_on_our_path_gw": {
+      "nerc": {
+       "p50": 4.9,
+       "p90": 3.77
+      },
+      "tier1_late": {
+       "p50": 4.83,
+       "p90": 3.71
+      },
+      "retire_late": {
+       "p50": 4.9,
+       "p90": 3.77
+      },
+      "both": {
+       "p50": 4.83,
+       "p90": 3.71
+      }
+     },
+     "room_on_our_path_bear_gw": {
+      "p50": 4.48,
+      "p90": 3.35
+     }
+    }
+   },
+   "first_summer_short": {
+    "nerc": {
+     "p50": null,
+     "p90": null
+    },
+    "tier1_late": {
+     "p50": null,
+     "p90": null
+    },
+    "retire_late": {
+     "p50": null,
+     "p90": null
+    },
+    "both": {
+     "p50": null,
+     "p90": null
+    },
+    "bear": {
+     "p50": null,
+     "p90": null
+    }
+   }
+  }
+ },
+ "areas": {
+  "MISO": {
+   "page": 42,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    127071.0,
+    131107.0,
+    135998.0,
+    138286.0,
+    139631.0
+   ],
+   "demand_response_mw": [
+    8280.0,
+    8280.0,
+    8280.0,
+    8280.0,
+    8280.0
+   ],
+   "net_internal_demand_mw": [
+    118791.0,
+    122827.0,
+    127718.0,
+    130006.0,
+    131351.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    126263.0,
+    123205.0,
+    118481.0,
+    116593.0,
+    110996.0
+   ],
+   "net_firm_transfers_mw": [
+    2809.0,
+    2661.0,
+    2509.0,
+    2509.0,
+    2419.0
+   ],
+   "tier1_mw": [
+    5576.0,
+    13339.0,
+    21350.0,
+    24631.0,
+    26027.0
+   ],
+   "margin_area_table": [
+    0.11,
+    0.11199999999999999,
+    0.095,
+    0.086,
+    0.043
+   ],
+   "margin_table2": [
+    0.11,
+    0.11199999999999999,
+    0.095,
+    0.086,
+    0.043
+   ],
+   "margin_from_rows": [
+    0.10984,
+    0.111677,
+    0.094842,
+    0.086288,
+    0.043182
+   ],
+   "reference_margin": [
+    0.081,
+    0.083,
+    0.085,
+    0.085,
+    0.085
+   ],
+   "resources_used_mw": [
+    131839.0,
+    136544.0,
+    139831.0,
+    141224.0,
+    137023.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     3426.0,
+     3522.0,
+     1257.0,
+     167.0,
+     -5493.0
+    ],
+    "tier1_late": [
+     3426.0,
+     3522.0,
+     1257.0,
+     167.0,
+     -5493.0
+    ],
+    "retire_late": [
+     3426.0,
+     5642.0,
+     4588.0,
+     1543.0,
+     -1481.0
+    ],
+    "both": [
+     3426.0,
+     5642.0,
+     4588.0,
+     1543.0,
+     -1481.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     3169.0,
+     3252.0,
+     1158.0,
+     154.0,
+     -5063.0
+    ],
+    "tier1_late": [
+     3169.0,
+     3252.0,
+     1158.0,
+     154.0,
+     -5063.0
+    ],
+    "retire_late": [
+     3169.0,
+     5210.0,
+     4228.0,
+     1422.0,
+     -1365.0
+    ],
+    "both": [
+     3169.0,
+     5210.0,
+     4228.0,
+     1422.0,
+     -1365.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.23,
+    "2029": 6.61
+   },
+   "neue_ppm": {
+    "2027": 1.13,
+    "2029": 42.39
+   },
+   "data_center_share": 0.9385265133740028
+  },
+  "MRO-Manitoba Hydro": {
+   "page": 49,
+   "years": [
+    "2026–2027",
+    "2027–2028",
+    "2028–2029",
+    "2029–2030",
+    "2030–2031"
+   ],
+   "season": "winter",
+   "total_internal_demand_mw": [
+    5002.0,
+    5041.0,
+    5081.0,
+    5137.0,
+    5374.0
+   ],
+   "demand_response_mw": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "net_internal_demand_mw": [
+    5002.0,
+    5041.0,
+    5081.0,
+    5137.0,
+    5374.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    5794.0,
+    5831.0,
+    5799.0,
+    5770.0,
+    5377.0
+   ],
+   "net_firm_transfers_mw": [
+    -113.0,
+    -93.0,
+    -167.0,
+    -172.0,
+    -565.0
+   ],
+   "tier1_mw": [
+    36.0,
+    50.0,
+    63.0,
+    63.0,
+    63.0
+   ],
+   "margin_area_table": [
+    0.166,
+    0.16699999999999998,
+    0.154,
+    0.136,
+    0.012
+   ],
+   "margin_table2": [
+    0.139,
+    0.16699999999999998,
+    0.154,
+    0.136,
+    0.012
+   ],
+   "margin_from_rows": [
+    0.165534,
+    0.166634,
+    0.15371,
+    0.135488,
+    0.012281
+   ],
+   "reference_margin": [
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.12
+   ],
+   "resources_used_mw": [
+    5697.0,
+    5881.0,
+    5862.0,
+    5833.0,
+    5440.0
+   ],
+   "resources_basis": [
+    "lowest printed margin",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     95.0,
+     235.0,
+     171.0,
+     80.0,
+     -579.0
+    ],
+    "tier1_late": [
+     95.0,
+     231.0,
+     167.0,
+     80.0,
+     -579.0
+    ],
+    "retire_late": [
+     95.0,
+     235.0,
+     171.0,
+     97.0,
+     -579.0
+    ],
+    "both": [
+     95.0,
+     231.0,
+     167.0,
+     97.0,
+     -579.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     85.0,
+     210.0,
+     153.0,
+     71.0,
+     -517.0
+    ],
+    "tier1_late": [
+     85.0,
+     206.0,
+     149.0,
+     71.0,
+     -517.0
+    ],
+    "retire_late": [
+     85.0,
+     210.0,
+     153.0,
+     87.0,
+     -517.0
+    ],
+    "both": [
+     85.0,
+     206.0,
+     149.0,
+     87.0,
+     -517.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.03,
+    "2029": 0.06
+   },
+   "neue_ppm": {
+    "2027": 0.12,
+    "2029": 0.23
+   },
+   "data_center_share": null
+  },
+  "MRO-SaskPower": {
+   "page": 54,
+   "years": [
+    "2026–2027",
+    "2027–2028",
+    "2028–2029",
+    "2029–2030",
+    "2030–2031"
+   ],
+   "season": "winter",
+   "total_internal_demand_mw": [
+    4040.0,
+    4112.0,
+    4148.0,
+    4180.0,
+    4205.0
+   ],
+   "demand_response_mw": [
+    72.0,
+    72.0,
+    72.0,
+    72.0,
+    72.0
+   ],
+   "net_internal_demand_mw": [
+    3968.0,
+    4040.0,
+    4076.0,
+    4108.0,
+    4133.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    4907.0,
+    4992.0,
+    4976.0,
+    4976.0,
+    4961.0
+   ],
+   "net_firm_transfers_mw": [
+    290.0,
+    315.0,
+    315.0,
+    315.0,
+    315.0
+   ],
+   "tier1_mw": [
+    90.0,
+    460.0,
+    460.0,
+    460.0,
+    460.0
+   ],
+   "margin_area_table": [
+    0.259,
+    0.35,
+    0.33399999999999996,
+    0.32299999999999995,
+    0.312
+   ],
+   "margin_table2": [
+    0.259,
+    0.35,
+    0.33399999999999996,
+    0.32299999999999995,
+    0.312
+   ],
+   "margin_from_rows": [
+    0.259325,
+    0.349505,
+    0.33366,
+    0.323272,
+    0.311638
+   ],
+   "reference_margin": [
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15
+   ],
+   "resources_used_mw": [
+    4997.0,
+    5452.0,
+    5436.0,
+    5436.0,
+    5421.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     434.0,
+     806.0,
+     749.0,
+     712.0,
+     668.0
+    ],
+    "tier1_late": [
+     434.0,
+     688.0,
+     749.0,
+     712.0,
+     668.0
+    ],
+    "retire_late": [
+     434.0,
+     806.0,
+     760.0,
+     712.0,
+     679.0
+    ],
+    "both": [
+     434.0,
+     688.0,
+     760.0,
+     712.0,
+     679.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     377.0,
+     701.0,
+     651.0,
+     619.0,
+     581.0
+    ],
+    "tier1_late": [
+     377.0,
+     599.0,
+     651.0,
+     619.0,
+     581.0
+    ],
+    "retire_late": [
+     377.0,
+     701.0,
+     661.0,
+     619.0,
+     590.0
+    ],
+    "both": [
+     377.0,
+     599.0,
+     661.0,
+     619.0,
+     590.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 1.09,
+    "2029": 0.05
+   },
+   "neue_ppm": {
+    "2027": 5.24,
+    "2029": 0.19
+   },
+   "data_center_share": null
+  },
+  "MRO-SPP": {
+   "page": 59,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    57479.0,
+    59121.0,
+    60689.0,
+    62766.0,
+    64475.0
+   ],
+   "demand_response_mw": [
+    2138.0,
+    2162.0,
+    2332.0,
+    2508.0,
+    2509.0
+   ],
+   "net_internal_demand_mw": [
+    55340.0,
+    56959.0,
+    58357.0,
+    60258.0,
+    61966.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    71475.0,
+    71224.0,
+    71232.0,
+    71127.0,
+    71146.0
+   ],
+   "net_firm_transfers_mw": [
+    -18.0,
+    -78.0,
+    -78.0,
+    -78.0,
+    -78.0
+   ],
+   "tier1_mw": [
+    1808.0,
+    3020.0,
+    3685.0,
+    4251.0,
+    4815.0
+   ],
+   "margin_area_table": [
+    0.324,
+    0.303,
+    0.284,
+    0.251,
+    0.226
+   ],
+   "margin_table2": [
+    0.324,
+    0.303,
+    0.284,
+    0.251,
+    0.226
+   ],
+   "margin_from_rows": [
+    0.324232,
+    0.303464,
+    0.283771,
+    0.250921,
+    0.22585
+   ],
+   "reference_margin": [
+    0.19,
+    0.19,
+    0.19,
+    0.19,
+    0.19
+   ],
+   "resources_used_mw": [
+    73283.0,
+    74244.0,
+    74917.0,
+    75378.0,
+    75961.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     7428.0,
+     6463.0,
+     5472.0,
+     3671.0,
+     2221.0
+    ],
+    "tier1_late": [
+     7428.0,
+     6078.0,
+     5261.0,
+     3491.0,
+     2042.0
+    ],
+    "retire_late": [
+     7428.0,
+     6602.0,
+     5472.0,
+     3747.0,
+     2221.0
+    ],
+    "both": [
+     7428.0,
+     6217.0,
+     5261.0,
+     3568.0,
+     2042.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     6242.0,
+     5431.0,
+     4598.0,
+     3085.0,
+     1867.0
+    ],
+    "tier1_late": [
+     6242.0,
+     5107.0,
+     4421.0,
+     2934.0,
+     1716.0
+    ],
+    "retire_late": [
+     6242.0,
+     5548.0,
+     4598.0,
+     3149.0,
+     1867.0
+    ],
+    "both": [
+     6242.0,
+     5224.0,
+     4421.0,
+     2998.0,
+     1716.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "data_center_share": 0.75
+  },
+  "NPCC-Maritimes": {
+   "page": 63,
+   "years": [
+    "2026–2027",
+    "2027–2028",
+    "2028–2029",
+    "2029–2030",
+    "2030–2031"
+   ],
+   "season": "winter",
+   "total_internal_demand_mw": [
+    6107.0,
+    6157.0,
+    6194.0,
+    6231.0,
+    6292.0
+   ],
+   "demand_response_mw": [
+    264.0,
+    283.0,
+    290.0,
+    291.0,
+    290.0
+   ],
+   "net_internal_demand_mw": [
+    5843.0,
+    5875.0,
+    5904.0,
+    5940.0,
+    6001.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    6673.0,
+    6780.0,
+    6838.0,
+    6727.0,
+    6727.0
+   ],
+   "net_firm_transfers_mw": [
+    -32.0,
+    75.0,
+    145.0,
+    145.0,
+    145.0
+   ],
+   "tier1_mw": [
+    173.0,
+    179.0,
+    579.0,
+    579.0,
+    579.0
+   ],
+   "margin_area_table": [
+    0.172,
+    0.185,
+    0.256,
+    0.23,
+    0.217
+   ],
+   "margin_table2": [
+    0.172,
+    0.185,
+    0.256,
+    0.23,
+    0.217
+   ],
+   "margin_from_rows": [
+    0.171658,
+    0.184511,
+    0.256267,
+    0.229966,
+    0.217464
+   ],
+   "reference_margin": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "resources_used_mw": [
+    6846.0,
+    6959.0,
+    7417.0,
+    7306.0,
+    7306.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     -166.0,
+     -91.0,
+     332.0,
+     178.0,
+     105.0
+    ],
+    "tier1_late": [
+     -166.0,
+     -93.0,
+     205.0,
+     178.0,
+     105.0
+    ],
+    "retire_late": [
+     -166.0,
+     -91.0,
+     341.0,
+     259.0,
+     105.0
+    ],
+    "both": [
+     -166.0,
+     -93.0,
+     214.0,
+     259.0,
+     105.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     -138.0,
+     -76.0,
+     277.0,
+     148.0,
+     87.0
+    ],
+    "tier1_late": [
+     -138.0,
+     -77.0,
+     171.0,
+     148.0,
+     87.0
+    ],
+    "retire_late": [
+     -138.0,
+     -76.0,
+     284.0,
+     216.0,
+     87.0
+    ],
+    "both": [
+     -138.0,
+     -77.0,
+     178.0,
+     216.0,
+     87.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.25,
+    "2029": 0.1
+   },
+   "neue_ppm": {
+    "2027": 0.52,
+    "2029": 0.25
+   },
+   "data_center_share": null
+  },
+  "NPCC-New England": {
+   "page": 68,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    24877.0,
+    24945.0,
+    25124.0,
+    25347.0,
+    25557.0
+   ],
+   "demand_response_mw": [
+    623.0,
+    544.0,
+    544.0,
+    544.0,
+    544.0
+   ],
+   "net_internal_demand_mw": [
+    24254.0,
+    24401.0,
+    24580.0,
+    24803.0,
+    25013.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    27607.0,
+    27505.0,
+    27124.0,
+    27124.0,
+    27124.0
+   ],
+   "net_firm_transfers_mw": [
+    567.0,
+    465.0,
+    84.0,
+    84.0,
+    84.0
+   ],
+   "tier1_mw": [
+    1081.0,
+    2183.0,
+    3543.0,
+    3551.0,
+    3781.0
+   ],
+   "margin_area_table": [
+    0.183,
+    0.217,
+    0.248,
+    0.237,
+    0.23600000000000002
+   ],
+   "margin_table2": [
+    0.183,
+    0.217,
+    0.248,
+    0.237,
+    0.23600000000000002
+   ],
+   "margin_from_rows": [
+    0.182815,
+    0.216671,
+    0.24764,
+    0.236746,
+    0.235558
+   ],
+   "reference_margin": [
+    0.134,
+    0.13,
+    0.13,
+    0.13,
+    0.13
+   ],
+   "resources_used_mw": [
+    28688.0,
+    29688.0,
+    30667.0,
+    30675.0,
+    30905.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     1184.0,
+     2115.0,
+     2892.0,
+     2648.0,
+     2640.0
+    ],
+    "tier1_late": [
+     1184.0,
+     1765.0,
+     2460.0,
+     2645.0,
+     2567.0
+    ],
+    "retire_late": [
+     1184.0,
+     2115.0,
+     2892.0,
+     2648.0,
+     2640.0
+    ],
+    "both": [
+     1184.0,
+     1765.0,
+     2460.0,
+     2645.0,
+     2567.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     1044.0,
+     1872.0,
+     2559.0,
+     2343.0,
+     2337.0
+    ],
+    "tier1_late": [
+     1044.0,
+     1562.0,
+     2177.0,
+     2341.0,
+     2272.0
+    ],
+    "retire_late": [
+     1044.0,
+     1872.0,
+     2559.0,
+     2343.0,
+     2337.0
+    ],
+    "both": [
+     1044.0,
+     1562.0,
+     2177.0,
+     2341.0,
+     2272.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.02
+   },
+   "data_center_share": 0.75
+  },
+  "NPCC-New York": {
+   "page": 74,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    31990.0,
+    32280.0,
+    32410.0,
+    32620.0,
+    32910.0
+   ],
+   "demand_response_mw": [
+    989.0,
+    989.0,
+    989.0,
+    989.0,
+    989.0
+   ],
+   "net_internal_demand_mw": [
+    31001.0,
+    31291.0,
+    31421.0,
+    31631.0,
+    31921.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    37368.0,
+    37449.0,
+    37450.0,
+    37450.0,
+    37450.0
+   ],
+   "net_firm_transfers_mw": [
+    3405.0,
+    3486.0,
+    3486.0,
+    3486.0,
+    3486.0
+   ],
+   "tier1_mw": [
+    532.0,
+    1509.0,
+    1660.0,
+    1660.0,
+    1660.0
+   ],
+   "margin_area_table": [
+    0.223,
+    0.245,
+    0.245,
+    0.23600000000000002,
+    0.225
+   ],
+   "margin_table2": [
+    0.223,
+    0.245,
+    0.245,
+    0.23600000000000002,
+    0.225
+   ],
+   "margin_from_rows": [
+    0.222541,
+    0.245023,
+    0.244709,
+    0.236445,
+    0.225212
+   ],
+   "reference_margin": [
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15
+   ],
+   "resources_used_mw": [
+    37900.0,
+    38958.0,
+    39110.0,
+    39110.0,
+    39110.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     2249.0,
+     2973.0,
+     2976.0,
+     2734.0,
+     2401.0
+    ],
+    "tier1_late": [
+     2249.0,
+     2663.0,
+     2928.0,
+     2734.0,
+     2401.0
+    ],
+    "retire_late": [
+     2249.0,
+     2973.0,
+     2976.0,
+     2734.0,
+     2401.0
+    ],
+    "both": [
+     2249.0,
+     2663.0,
+     2928.0,
+     2734.0,
+     2401.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     1956.0,
+     2586.0,
+     2588.0,
+     2378.0,
+     2088.0
+    ],
+    "tier1_late": [
+     1956.0,
+     2316.0,
+     2546.0,
+     2378.0,
+     2088.0
+    ],
+    "retire_late": [
+     1956.0,
+     2586.0,
+     2588.0,
+     2378.0,
+     2088.0
+    ],
+    "both": [
+     1956.0,
+     2316.0,
+     2546.0,
+     2378.0,
+     2088.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.03
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.08
+   },
+   "data_center_share": 0.75
+  },
+  "NPCC-Ontario": {
+   "page": 80,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    23403.0,
+    24023.0,
+    24514.0,
+    25587.0,
+    26443.0
+   ],
+   "demand_response_mw": [
+    2046.0,
+    1998.0,
+    2090.0,
+    2092.0,
+    2093.0
+   ],
+   "net_internal_demand_mw": [
+    21357.0,
+    22025.0,
+    22424.0,
+    23495.0,
+    24350.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    26833.0,
+    25541.0,
+    26577.0,
+    25737.0,
+    26999.0
+   ],
+   "net_firm_transfers_mw": [
+    602.0,
+    772.0,
+    1002.0,
+    1002.0,
+    1432.0
+   ],
+   "tier1_mw": [
+    853.0,
+    853.0,
+    2156.0,
+    2156.0,
+    2156.0
+   ],
+   "margin_area_table": [
+    0.29600000000000004,
+    0.198,
+    0.281,
+    0.187,
+    0.19699999999999998
+   ],
+   "margin_table2": [
+    0.29600000000000004,
+    0.198,
+    0.281,
+    0.187,
+    0.19699999999999998
+   ],
+   "margin_from_rows": [
+    0.296343,
+    0.198365,
+    0.28135,
+    0.187189,
+    0.197331
+   ],
+   "reference_margin": [
+    0.161,
+    0.19,
+    0.226,
+    0.158,
+    0.195
+   ],
+   "resources_used_mw": [
+    27686.0,
+    26394.0,
+    28733.0,
+    27893.0,
+    29155.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     2891.0,
+     184.0,
+     1241.0,
+     686.0,
+     57.0
+    ],
+    "tier1_late": [
+     2891.0,
+     184.0,
+     827.0,
+     686.0,
+     57.0
+    ],
+    "retire_late": [
+     2891.0,
+     1249.0,
+     1241.0,
+     1298.0,
+     57.0
+    ],
+    "both": [
+     2891.0,
+     1249.0,
+     827.0,
+     1298.0,
+     57.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     2490.0,
+     155.0,
+     1012.0,
+     592.0,
+     47.0
+    ],
+    "tier1_late": [
+     2490.0,
+     155.0,
+     675.0,
+     592.0,
+     47.0
+    ],
+    "retire_late": [
+     2490.0,
+     1050.0,
+     1012.0,
+     1121.0,
+     47.0
+    ],
+    "both": [
+     2490.0,
+     1050.0,
+     675.0,
+     1121.0,
+     47.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "data_center_share": null
+  },
+  "NPCC-Québec": {
+   "page": 86,
+   "years": [
+    "2026–2027",
+    "2027–2028",
+    "2028–2029",
+    "2029–2030",
+    "2030–2031"
+   ],
+   "season": "winter",
+   "total_internal_demand_mw": [
+    41405.0,
+    41901.0,
+    42833.0,
+    43635.0,
+    44392.0
+   ],
+   "demand_response_mw": [
+    5058.0,
+    5224.0,
+    5367.0,
+    5445.0,
+    5533.0
+   ],
+   "net_internal_demand_mw": [
+    36347.0,
+    36677.0,
+    37465.0,
+    38191.0,
+    38859.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    41591.0,
+    42231.0,
+    42269.0,
+    42272.0,
+    42421.0
+   ],
+   "net_firm_transfers_mw": [
+    -145.0,
+    455.0,
+    455.0,
+    455.0,
+    600.0
+   ],
+   "tier1_mw": [
+    412.0,
+    566.0,
+    710.0,
+    891.0,
+    891.0
+   ],
+   "margin_area_table": [
+    0.156,
+    0.16699999999999998,
+    0.147,
+    0.13,
+    0.115
+   ],
+   "margin_table2": [
+    0.156,
+    0.16699999999999998,
+    0.147,
+    0.13,
+    0.115
+   ],
+   "margin_from_rows": [
+    0.155611,
+    0.166862,
+    0.147177,
+    0.130188,
+    0.114594
+   ],
+   "reference_margin": [
+    0.11900000000000001,
+    0.122,
+    0.122,
+    0.122,
+    0.122
+   ],
+   "resources_used_mw": [
+    42003.0,
+    42797.0,
+    42979.0,
+    43163.0,
+    43312.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     1331.0,
+     1645.0,
+     943.0,
+     313.0,
+     -288.0
+    ],
+    "tier1_late": [
+     1331.0,
+     1596.0,
+     898.0,
+     255.0,
+     -288.0
+    ],
+    "retire_late": [
+     1331.0,
+     1645.0,
+     943.0,
+     313.0,
+     -288.0
+    ],
+    "both": [
+     1331.0,
+     1596.0,
+     898.0,
+     255.0,
+     -288.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     1189.0,
+     1466.0,
+     841.0,
+     279.0,
+     -257.0
+    ],
+    "tier1_late": [
+     1189.0,
+     1423.0,
+     800.0,
+     227.0,
+     -257.0
+    ],
+    "retire_late": [
+     1189.0,
+     1466.0,
+     841.0,
+     279.0,
+     -257.0
+    ],
+    "both": [
+     1189.0,
+     1423.0,
+     800.0,
+     227.0,
+     -257.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.11
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.29
+   },
+   "data_center_share": null
+  },
+  "PJM": {
+   "page": 90,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    158937.0,
+    164186.0,
+    169981.0,
+    176094.0,
+    183883.0
+   ],
+   "demand_response_mw": [
+    8184.0,
+    8439.0,
+    8703.0,
+    9002.0,
+    9398.0
+   ],
+   "net_internal_demand_mw": [
+    150753.0,
+    155747.0,
+    161278.0,
+    167092.0,
+    174485.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    189693.0,
+    189644.0,
+    186005.0,
+    184030.0,
+    184030.0
+   ],
+   "net_firm_transfers_mw": [
+    3840.0,
+    3818.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tier1_mw": [
+    5861.0,
+    10177.0,
+    14521.0,
+    14709.0,
+    14709.0
+   ],
+   "margin_area_table": [
+    0.297,
+    0.28300000000000003,
+    0.243,
+    0.18899999999999997,
+    0.139
+   ],
+   "margin_table2": [
+    0.297,
+    0.28300000000000003,
+    0.243,
+    0.18899999999999997,
+    0.139
+   ],
+   "margin_from_rows": [
+    0.297181,
+    0.282985,
+    0.243356,
+    0.189399,
+    0.139003
+   ],
+   "reference_margin": [
+    0.18600000000000003,
+    0.201,
+    0.21899999999999997,
+    0.239,
+    0.263
+   ],
+   "resources_used_mw": [
+    195554.0,
+    199821.0,
+    200526.0,
+    198739.0,
+    198739.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     16761.0,
+     12769.0,
+     3928.0,
+     -8288.0,
+     -21636.0
+    ],
+    "tier1_late": [
+     16761.0,
+     11398.0,
+     2548.0,
+     -8348.0,
+     -21636.0
+    ],
+    "retire_late": [
+     16761.0,
+     12789.0,
+     3928.0,
+     -6849.0,
+     -21636.0
+    ],
+    "both": [
+     16761.0,
+     11417.0,
+     2548.0,
+     -6909.0,
+     -21636.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     14132.0,
+     10632.0,
+     3222.0,
+     -6689.0,
+     -17130.0
+    ],
+    "tier1_late": [
+     14132.0,
+     9490.0,
+     2090.0,
+     -6737.0,
+     -17130.0
+    ],
+    "retire_late": [
+     14132.0,
+     10648.0,
+     3222.0,
+     -5528.0,
+     -17130.0
+    ],
+    "both": [
+     14132.0,
+     9507.0,
+     2090.0,
+     -5576.0,
+     -17130.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.61,
+    "2029": 9.97
+   },
+   "neue_ppm": {
+    "2027": 3.5,
+    "2029": 65.5
+   },
+   "data_center_share": 0.9799
+  },
+  "SERC-Central": {
+   "page": 95,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    43066.0,
+    43512.0,
+    44298.0,
+    44616.0,
+    45280.0
+   ],
+   "demand_response_mw": [
+    2818.0,
+    3047.0,
+    3287.0,
+    3356.0,
+    3364.0
+   ],
+   "net_internal_demand_mw": [
+    40248.0,
+    40465.0,
+    41011.0,
+    41260.0,
+    41916.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    47859.0,
+    47438.0,
+    45895.0,
+    44503.0,
+    43474.0
+   ],
+   "net_firm_transfers_mw": [
+    460.0,
+    391.0,
+    -288.0,
+    -287.0,
+    -287.0
+   ],
+   "tier1_mw": [
+    518.0,
+    492.0,
+    4567.0,
+    5435.0,
+    5435.0
+   ],
+   "margin_area_table": [
+    0.191,
+    0.20800000000000002,
+    0.19699999999999998,
+    0.185,
+    0.165
+   ],
+   "margin_table2": [
+    0.191,
+    0.20800000000000002,
+    0.19699999999999998,
+    0.185,
+    0.165
+   ],
+   "margin_from_rows": [
+    0.201973,
+    0.18448,
+    0.23045,
+    0.210325,
+    0.166834
+   ],
+   "reference_margin": [
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15
+   ],
+   "resources_used_mw": [
+    47935.0,
+    47930.0,
+    49090.0,
+    48893.0,
+    48832.0
+   ],
+   "resources_basis": [
+    "lowest printed margin",
+    "lowest printed margin",
+    "lowest printed margin",
+    "lowest printed margin",
+    "lowest printed margin"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     1650.0,
+     1395.0,
+     1928.0,
+     1444.0,
+     629.0
+    ],
+    "tier1_late": [
+     1650.0,
+     1395.0,
+     633.0,
+     1168.0,
+     629.0
+    ],
+    "retire_late": [
+     1650.0,
+     1652.0,
+     2557.0,
+     2459.0,
+     1378.0
+    ],
+    "both": [
+     1650.0,
+     1652.0,
+     1262.0,
+     2183.0,
+     1378.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     1435.0,
+     1213.0,
+     1676.0,
+     1256.0,
+     547.0
+    ],
+    "tier1_late": [
+     1435.0,
+     1213.0,
+     550.0,
+     1016.0,
+     547.0
+    ],
+    "retire_late": [
+     1435.0,
+     1436.0,
+     2223.0,
+     2138.0,
+     1199.0
+    ],
+    "both": [
+     1435.0,
+     1436.0,
+     1098.0,
+     1898.0,
+     1199.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "data_center_share": 0.0
+  },
+  "SERC-East": {
+   "page": 102,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    44414.0,
+    45289.0,
+    45893.0,
+    46128.0,
+    46646.0
+   ],
+   "demand_response_mw": [
+    1608.0,
+    1620.0,
+    1621.0,
+    1652.0,
+    1679.0
+   ],
+   "net_internal_demand_mw": [
+    42806.0,
+    43669.0,
+    44272.0,
+    44476.0,
+    44967.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    54964.0,
+    54880.0,
+    54953.0,
+    53222.0,
+    53316.0
+   ],
+   "net_firm_transfers_mw": [
+    150.0,
+    150.0,
+    150.0,
+    236.0,
+    236.0
+   ],
+   "tier1_mw": [
+    959.0,
+    2109.0,
+    2817.0,
+    5282.0,
+    7348.0
+   ],
+   "margin_area_table": [
+    0.306,
+    0.305,
+    0.305,
+    0.315,
+    0.349
+   ],
+   "margin_table2": [
+    0.306,
+    0.305,
+    0.305,
+    0.315,
+    0.349
+   ],
+   "margin_from_rows": [
+    0.306429,
+    0.305022,
+    0.304888,
+    0.315406,
+    0.349078
+   ],
+   "reference_margin": [
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15
+   ],
+   "resources_used_mw": [
+    55923.0,
+    56989.0,
+    57770.0,
+    58504.0,
+    60664.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     6696.0,
+     6770.0,
+     6857.0,
+     7357.0,
+     8952.0
+    ],
+    "tier1_late": [
+     6696.0,
+     6404.0,
+     6632.0,
+     6573.0,
+     8296.0
+    ],
+    "retire_late": [
+     6696.0,
+     6831.0,
+     6857.0,
+     8680.0,
+     8952.0
+    ],
+    "both": [
+     6696.0,
+     6465.0,
+     6632.0,
+     7897.0,
+     8296.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     5823.0,
+     5887.0,
+     5963.0,
+     6397.0,
+     7784.0
+    ],
+    "tier1_late": [
+     5823.0,
+     5569.0,
+     5767.0,
+     5716.0,
+     7214.0
+    ],
+    "retire_late": [
+     5823.0,
+     5940.0,
+     5963.0,
+     7548.0,
+     7784.0
+    ],
+    "both": [
+     5823.0,
+     5622.0,
+     5767.0,
+     6867.0,
+     7214.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.15,
+    "2029": 0.33
+   },
+   "neue_ppm": {
+    "2027": 0.98,
+    "2029": 2.27
+   },
+   "data_center_share": 0.247
+  },
+  "SERC-Florida Peninsula": {
+   "page": 112,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    54477.0,
+    54933.0,
+    55377.0,
+    56099.0,
+    56666.0
+   ],
+   "demand_response_mw": [
+    3345.0,
+    3345.0,
+    3357.0,
+    3360.0,
+    3368.0
+   ],
+   "net_internal_demand_mw": [
+    51132.0,
+    51588.0,
+    52020.0,
+    52739.0,
+    53298.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    64393.0,
+    63795.0,
+    63659.0,
+    63659.0,
+    63525.0
+   ],
+   "net_firm_transfers_mw": [
+    293.0,
+    293.0,
+    200.0,
+    200.0,
+    200.0
+   ],
+   "tier1_mw": [
+    754.0,
+    800.0,
+    997.0,
+    1000.0,
+    1001.0
+   ],
+   "margin_area_table": [
+    0.27399999999999997,
+    0.252,
+    0.243,
+    0.226,
+    0.21100000000000002
+   ],
+   "margin_table2": [
+    0.27399999999999997,
+    0.252,
+    0.243,
+    0.226,
+    0.21100000000000002
+   ],
+   "margin_from_rows": [
+    0.274095,
+    0.252132,
+    0.242907,
+    0.226019,
+    0.210665
+   ],
+   "reference_margin": [
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15
+   ],
+   "resources_used_mw": [
+    65147.0,
+    64595.0,
+    64656.0,
+    64659.0,
+    64526.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     6345.0,
+     5269.0,
+     4833.0,
+     4009.0,
+     3233.0
+    ],
+    "tier1_late": [
+     6345.0,
+     5254.0,
+     4770.0,
+     4008.0,
+     3233.0
+    ],
+    "retire_late": [
+     6345.0,
+     5704.0,
+     4864.0,
+     4009.0,
+     3331.0
+    ],
+    "both": [
+     6345.0,
+     5690.0,
+     4802.0,
+     4008.0,
+     3331.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     5518.0,
+     4582.0,
+     4203.0,
+     3486.0,
+     2812.0
+    ],
+    "tier1_late": [
+     5518.0,
+     4569.0,
+     4148.0,
+     3485.0,
+     2811.0
+    ],
+    "retire_late": [
+     5518.0,
+     4960.0,
+     4230.0,
+     3486.0,
+     2896.0
+    ],
+    "both": [
+     5518.0,
+     4948.0,
+     4175.0,
+     3485.0,
+     2896.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "data_center_share": null
+  },
+  "SERC-Southeast": {
+   "page": 120,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    48386.0,
+    50648.0,
+    52900.0,
+    55127.0,
+    56624.0
+   ],
+   "demand_response_mw": [
+    1358.0,
+    1391.0,
+    1623.0,
+    1634.0,
+    1640.0
+   ],
+   "net_internal_demand_mw": [
+    47028.0,
+    49257.0,
+    51277.0,
+    53493.0,
+    54984.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    65201.0,
+    64393.0,
+    64860.0,
+    65065.0,
+    65065.0
+   ],
+   "net_firm_transfers_mw": [
+    814.0,
+    -53.0,
+    414.0,
+    619.0,
+    619.0
+   ],
+   "tier1_mw": [
+    684.0,
+    2262.0,
+    3704.0,
+    4395.0,
+    4474.0
+   ],
+   "margin_area_table": [
+    0.401,
+    0.353,
+    0.337,
+    0.298,
+    0.265
+   ],
+   "margin_table2": [
+    0.359,
+    0.295,
+    0.298,
+    0.249,
+    0.209
+   ],
+   "margin_from_rows": [
+    0.400974,
+    0.353209,
+    0.33713,
+    0.298488,
+    0.264713
+   ],
+   "reference_margin": [
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15
+   ],
+   "resources_used_mw": [
+    63911.0,
+    63788.0,
+    66558.0,
+    66813.0,
+    66476.0
+   ],
+   "resources_basis": [
+    "lowest printed margin",
+    "lowest printed margin",
+    "lowest printed margin",
+    "lowest printed margin",
+    "lowest printed margin"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     9829.0,
+     7142.0,
+     7589.0,
+     5296.0,
+     3244.0
+    ],
+    "tier1_late": [
+     9829.0,
+     6641.0,
+     7131.0,
+     5076.0,
+     3219.0
+    ],
+    "retire_late": [
+     9829.0,
+     7142.0,
+     7589.0,
+     5296.0,
+     3244.0
+    ],
+    "both": [
+     9829.0,
+     6641.0,
+     7131.0,
+     5076.0,
+     3219.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     8547.0,
+     6211.0,
+     6599.0,
+     4605.0,
+     2821.0
+    ],
+    "tier1_late": [
+     8547.0,
+     5775.0,
+     6201.0,
+     4414.0,
+     2799.0
+    ],
+    "retire_late": [
+     8547.0,
+     6211.0,
+     6599.0,
+     4605.0,
+     2821.0
+    ],
+    "both": [
+     8547.0,
+     5775.0,
+     6201.0,
+     4414.0,
+     2799.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "data_center_share": 0.9
+  },
+  "Texas RE-ERCOT": {
+   "page": 128,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    94650.0,
+    104295.0,
+    121543.0,
+    128851.0,
+    138944.0
+   ],
+   "demand_response_mw": [
+    13346.0,
+    22127.0,
+    37672.0,
+    43888.0,
+    53131.0
+   ],
+   "net_internal_demand_mw": [
+    81304.0,
+    82168.0,
+    83871.0,
+    84963.0,
+    85813.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    93870.0,
+    92008.0,
+    92046.0,
+    92113.0,
+    92401.0
+   ],
+   "net_firm_transfers_mw": [
+    508.0,
+    659.0,
+    1122.0,
+    1122.0,
+    1122.0
+   ],
+   "tier1_mw": [
+    10377.0,
+    15216.0,
+    18527.0,
+    19037.0,
+    19037.0
+   ],
+   "margin_area_table": [
+    0.282,
+    0.305,
+    0.318,
+    0.308,
+    0.299
+   ],
+   "margin_table2": [
+    0.282,
+    0.305,
+    0.318,
+    0.308,
+    0.299
+   ],
+   "margin_from_rows": [
+    0.282188,
+    0.304936,
+    0.31837,
+    0.308217,
+    0.298614
+   ],
+   "reference_margin": [
+    0.1375,
+    0.1375,
+    0.1375,
+    0.1375,
+    0.1375
+   ],
+   "resources_used_mw": [
+    104247.0,
+    107224.0,
+    110573.0,
+    111150.0,
+    111438.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     11764.0,
+     13758.0,
+     15170.0,
+     14505.0,
+     13826.0
+    ],
+    "tier1_late": [
+     11764.0,
+     12221.0,
+     14118.0,
+     14343.0,
+     13826.0
+    ],
+    "retire_late": [
+     11764.0,
+     15224.0,
+     15479.0,
+     14505.0,
+     13826.0
+    ],
+    "both": [
+     11764.0,
+     13687.0,
+     14427.0,
+     14343.0,
+     13826.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     10342.0,
+     12095.0,
+     13336.0,
+     12751.0,
+     12154.0
+    ],
+    "tier1_late": [
+     10342.0,
+     10743.0,
+     12411.0,
+     12609.0,
+     12154.0
+    ],
+    "retire_late": [
+     10342.0,
+     13384.0,
+     13608.0,
+     12751.0,
+     12154.0
+    ],
+    "both": [
+     10342.0,
+     12033.0,
+     12683.0,
+     12609.0,
+     12154.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.95,
+    "2029": 3.64
+   },
+   "neue_ppm": {
+    "2027": 8.7,
+    "2029": 18.84
+   },
+   "data_center_share": null
+  },
+  "WECC-Alberta": {
+   "page": 134,
+   "years": [
+    "2026–2027",
+    "2027–2028",
+    "2028–2029",
+    "2029–2030",
+    "2030–2031"
+   ],
+   "season": "winter",
+   "total_internal_demand_mw": [
+    12463.0,
+    12434.0,
+    12510.0,
+    12528.0,
+    12759.0
+   ],
+   "demand_response_mw": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "net_internal_demand_mw": [
+    12463.0,
+    12434.0,
+    12510.0,
+    12528.0,
+    12759.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    16764.0,
+    17856.0,
+    17394.0,
+    17074.0,
+    16764.0
+   ],
+   "net_firm_transfers_mw": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tier1_mw": [
+    209.0,
+    209.0,
+    209.0,
+    209.0,
+    209.0
+   ],
+   "margin_area_table": [
+    0.36200000000000004,
+    0.45299999999999996,
+    0.40700000000000003,
+    0.38,
+    0.33
+   ],
+   "margin_table2": [
+    0.36200000000000004,
+    0.45299999999999996,
+    0.40700000000000003,
+    0.38,
+    0.33
+   ],
+   "margin_from_rows": [
+    0.361871,
+    0.452871,
+    0.407114,
+    0.37955,
+    0.330277
+   ],
+   "reference_margin": [
+    0.11800000000000001,
+    0.17600000000000002,
+    0.14300000000000002,
+    0.156,
+    0.11599999999999999
+   ],
+   "resources_used_mw": [
+    16973.0,
+    18065.0,
+    17603.0,
+    17283.0,
+    16973.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     3039.0,
+     3443.0,
+     3304.0,
+     2801.0,
+     2734.0
+    ],
+    "tier1_late": [
+     3039.0,
+     3443.0,
+     3304.0,
+     2801.0,
+     2734.0
+    ],
+    "retire_late": [
+     3039.0,
+     3443.0,
+     3641.0,
+     3034.0,
+     2960.0
+    ],
+    "both": [
+     3039.0,
+     3443.0,
+     3641.0,
+     3034.0,
+     2960.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     2719.0,
+     2927.0,
+     2891.0,
+     2423.0,
+     2450.0
+    ],
+    "tier1_late": [
+     2719.0,
+     2927.0,
+     2891.0,
+     2423.0,
+     2450.0
+    ],
+    "retire_late": [
+     2719.0,
+     2927.0,
+     3185.0,
+     2624.0,
+     2652.0
+    ],
+    "both": [
+     2719.0,
+     2927.0,
+     3185.0,
+     2624.0,
+     2652.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "data_center_share": null
+  },
+  "WECC-Basin": {
+   "page": 138,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    14794.0,
+    15326.0,
+    16012.0,
+    16396.0,
+    16762.0
+   ],
+   "demand_response_mw": [
+    670.0,
+    670.0,
+    670.0,
+    670.0,
+    670.0
+   ],
+   "net_internal_demand_mw": [
+    14124.0,
+    14656.0,
+    15342.0,
+    15726.0,
+    16092.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    17125.0,
+    17763.0,
+    17097.0,
+    16357.0,
+    16071.0
+   ],
+   "net_firm_transfers_mw": [
+    1822.0,
+    2545.0,
+    2420.0,
+    1820.0,
+    1698.0
+   ],
+   "tier1_mw": [
+    2125.0,
+    2453.0,
+    2453.0,
+    2466.0,
+    2466.0
+   ],
+   "margin_area_table": [
+    0.363,
+    0.379,
+    0.27399999999999997,
+    0.19699999999999998,
+    0.152
+   ],
+   "margin_table2": [
+    0.363,
+    0.379,
+    0.27399999999999997,
+    0.19699999999999998,
+    0.152
+   ],
+   "margin_from_rows": [
+    0.362928,
+    0.379367,
+    0.27428,
+    0.196935,
+    0.151939
+   ],
+   "reference_margin": [
+    0.135,
+    0.14,
+    0.136,
+    0.124,
+    0.12300000000000001
+   ],
+   "resources_used_mw": [
+    19250.0,
+    20216.0,
+    19550.0,
+    18823.0,
+    18537.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     3219.0,
+     3508.0,
+     2121.0,
+     1147.0,
+     466.0
+    ],
+    "tier1_late": [
+     3219.0,
+     3404.0,
+     2121.0,
+     1143.0,
+     466.0
+    ],
+    "retire_late": [
+     3219.0,
+     3570.0,
+     2516.0,
+     1249.0,
+     585.0
+    ],
+    "both": [
+     3219.0,
+     3466.0,
+     2516.0,
+     1245.0,
+     585.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     2836.0,
+     3077.0,
+     1868.0,
+     1020.0,
+     415.0
+    ],
+    "tier1_late": [
+     2836.0,
+     2986.0,
+     1868.0,
+     1017.0,
+     415.0
+    ],
+    "retire_late": [
+     2836.0,
+     3132.0,
+     2214.0,
+     1111.0,
+     521.0
+    ],
+    "both": [
+     2836.0,
+     3040.0,
+     2214.0,
+     1108.0,
+     521.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 3.0,
+    "2029": 310.0
+   },
+   "neue_ppm": {
+    "2027": 0.04,
+    "2029": 2250.0
+   },
+   "data_center_share": 0.366
+  },
+  "WECC-British Columbia": {
+   "page": 143,
+   "years": [
+    "2026–2027",
+    "2027–2028",
+    "2028–2029",
+    "2029–2030",
+    "2030–2031"
+   ],
+   "season": "winter",
+   "total_internal_demand_mw": [
+    11915.0,
+    11970.0,
+    11932.0,
+    12022.0,
+    12028.0
+   ],
+   "demand_response_mw": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "net_internal_demand_mw": [
+    11915.0,
+    11970.0,
+    11932.0,
+    12022.0,
+    12028.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    14072.0,
+    13638.0,
+    13638.0,
+    14072.0,
+    14072.0
+   ],
+   "net_firm_transfers_mw": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tier1_mw": [
+    636.0,
+    620.0,
+    625.0,
+    850.0,
+    863.0
+   ],
+   "margin_area_table": [
+    0.23399999999999999,
+    0.191,
+    0.195,
+    0.24100000000000002,
+    0.242
+   ],
+   "margin_table2": [
+    0.23399999999999999,
+    0.191,
+    0.195,
+    0.24100000000000002,
+    0.242
+   ],
+   "margin_from_rows": [
+    0.23441,
+    0.191145,
+    0.195357,
+    0.241224,
+    0.241686
+   ],
+   "reference_margin": [
+    0.11699999999999999,
+    0.121,
+    0.121,
+    0.11599999999999999,
+    0.11599999999999999
+   ],
+   "resources_used_mw": [
+    14708.0,
+    14258.0,
+    14263.0,
+    14922.0,
+    14935.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     1399.0,
+     840.0,
+     887.0,
+     1505.0,
+     1512.0
+    ],
+    "tier1_late": [
+     1399.0,
+     840.0,
+     886.0,
+     1434.0,
+     1508.0
+    ],
+    "retire_late": [
+     1399.0,
+     1156.0,
+     887.0,
+     1505.0,
+     1512.0
+    ],
+    "both": [
+     1399.0,
+     1156.0,
+     886.0,
+     1434.0,
+     1508.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     1252.0,
+     749.0,
+     791.0,
+     1349.0,
+     1355.0
+    ],
+    "tier1_late": [
+     1252.0,
+     749.0,
+     790.0,
+     1285.0,
+     1351.0
+    ],
+    "retire_late": [
+     1252.0,
+     1031.0,
+     791.0,
+     1349.0,
+     1355.0
+    ],
+    "both": [
+     1252.0,
+     1031.0,
+     790.0,
+     1285.0,
+     1351.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "data_center_share": null
+  },
+  "WECC-California": {
+   "page": 147,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    58165.0,
+    60060.0,
+    61547.0,
+    63261.0,
+    65221.0
+   ],
+   "demand_response_mw": [
+    756.0,
+    764.0,
+    775.0,
+    783.0,
+    795.0
+   ],
+   "net_internal_demand_mw": [
+    57409.0,
+    59296.0,
+    60772.0,
+    62478.0,
+    64426.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    76371.0,
+    73982.0,
+    74050.0,
+    73773.0,
+    71969.0
+   ],
+   "net_firm_transfers_mw": [
+    561.0,
+    583.0,
+    651.0,
+    639.0,
+    541.0
+   ],
+   "tier1_mw": [
+    11558.0,
+    13202.0,
+    14765.0,
+    17206.0,
+    19945.0
+   ],
+   "margin_area_table": [
+    0.532,
+    0.47,
+    0.461,
+    0.456,
+    0.42700000000000005
+   ],
+   "margin_table2": [
+    0.532,
+    0.47,
+    0.461,
+    0.456,
+    0.42700000000000005
+   ],
+   "margin_from_rows": [
+    0.531624,
+    0.470318,
+    0.461446,
+    0.456177,
+    0.42666
+   ],
+   "reference_margin": [
+    0.203,
+    0.192,
+    0.193,
+    0.19699999999999998,
+    0.193
+   ],
+   "resources_used_mw": [
+    87929.0,
+    87184.0,
+    88815.0,
+    90979.0,
+    91914.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     18866.0,
+     16503.0,
+     16314.0,
+     16193.0,
+     15054.0
+    ],
+    "tier1_late": [
+     18866.0,
+     15981.0,
+     15817.0,
+     15417.0,
+     14184.0
+    ],
+    "retire_late": [
+     18866.0,
+     18260.0,
+     16314.0,
+     16386.0,
+     16297.0
+    ],
+    "both": [
+     18866.0,
+     17737.0,
+     15817.0,
+     15610.0,
+     15426.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     15682.0,
+     13845.0,
+     13675.0,
+     13528.0,
+     12618.0
+    ],
+    "tier1_late": [
+     15682.0,
+     13407.0,
+     13259.0,
+     12880.0,
+     11889.0
+    ],
+    "retire_late": [
+     15682.0,
+     15318.0,
+     13675.0,
+     13689.0,
+     13660.0
+    ],
+    "both": [
+     15682.0,
+     14880.0,
+     13259.0,
+     13041.0,
+     12931.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "data_center_share": null
+  },
+  "WECC-Mexico": {
+   "page": 151,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    3953.0,
+    4135.0,
+    4315.0,
+    4495.0,
+    4675.0
+   ],
+   "demand_response_mw": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "net_internal_demand_mw": [
+    3953.0,
+    4135.0,
+    4315.0,
+    4495.0,
+    4675.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    3825.0,
+    3982.0,
+    4209.0,
+    4307.0,
+    4425.0
+   ],
+   "net_firm_transfers_mw": [
+    0.0,
+    131.0,
+    410.0,
+    482.0,
+    600.0
+   ],
+   "tier1_mw": [
+    717.0,
+    722.0,
+    1396.0,
+    1400.0,
+    1400.0
+   ],
+   "margin_area_table": [
+    0.149,
+    0.138,
+    0.299,
+    0.27,
+    0.24600000000000002
+   ],
+   "margin_table2": [
+    0.149,
+    0.138,
+    0.299,
+    0.27,
+    0.24600000000000002
+   ],
+   "margin_from_rows": [
+    0.149001,
+    0.137606,
+    0.298957,
+    0.269633,
+    0.245989
+   ],
+   "reference_margin": [
+    0.078,
+    0.08,
+    0.091,
+    0.07200000000000001,
+    0.07
+   ],
+   "resources_used_mw": [
+    4542.0,
+    4704.0,
+    5605.0,
+    5707.0,
+    5825.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     281.0,
+     238.0,
+     897.0,
+     888.0,
+     823.0
+    ],
+    "tier1_late": [
+     281.0,
+     237.0,
+     683.0,
+     887.0,
+     823.0
+    ],
+    "retire_late": [
+     281.0,
+     238.0,
+     935.0,
+     888.0,
+     823.0
+    ],
+    "both": [
+     281.0,
+     237.0,
+     721.0,
+     887.0,
+     823.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     260.0,
+     221.0,
+     822.0,
+     829.0,
+     769.0
+    ],
+    "tier1_late": [
+     260.0,
+     219.0,
+     626.0,
+     828.0,
+     769.0
+    ],
+    "retire_late": [
+     260.0,
+     221.0,
+     857.0,
+     829.0,
+     769.0
+    ],
+    "both": [
+     260.0,
+     219.0,
+     661.0,
+     828.0,
+     769.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "data_center_share": null
+  },
+  "WECC-Northwest": {
+   "page": 154,
+   "years": [
+    "2026–2027",
+    "2027–2028",
+    "2028–2029",
+    "2029–2030",
+    "2030–2031"
+   ],
+   "season": "winter",
+   "total_internal_demand_mw": [
+    34426.0,
+    34930.0,
+    36038.0,
+    37017.0,
+    37939.0
+   ],
+   "demand_response_mw": [
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ],
+   "net_internal_demand_mw": [
+    34396.0,
+    34900.0,
+    36008.0,
+    36987.0,
+    37909.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    41332.0,
+    41653.0,
+    41169.0,
+    40828.0,
+    40652.0
+   ],
+   "net_firm_transfers_mw": [
+    7242.0,
+    7630.0,
+    7316.0,
+    7066.0,
+    6896.0
+   ],
+   "tier1_mw": [
+    3463.0,
+    3463.0,
+    3219.0,
+    3219.0,
+    3219.0
+   ],
+   "margin_area_table": [
+    0.302,
+    0.293,
+    0.233,
+    0.191,
+    0.157
+   ],
+   "margin_table2": [
+    0.302,
+    0.293,
+    0.233,
+    0.191,
+    0.157
+   ],
+   "margin_from_rows": [
+    0.302332,
+    0.292722,
+    0.232726,
+    0.190878,
+    0.157271
+   ],
+   "reference_margin": [
+    0.17800000000000002,
+    0.174,
+    0.161,
+    0.158,
+    0.155
+   ],
+   "resources_used_mw": [
+    44795.0,
+    45116.0,
+    44388.0,
+    44047.0,
+    43871.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     4277.0,
+     4143.0,
+     2583.0,
+     1216.0,
+     86.0
+    ],
+    "tier1_late": [
+     4277.0,
+     4143.0,
+     2583.0,
+     1216.0,
+     86.0
+    ],
+    "retire_late": [
+     4277.0,
+     4192.0,
+     2707.0,
+     1282.0,
+     90.0
+    ],
+    "both": [
+     4277.0,
+     4192.0,
+     2707.0,
+     1282.0,
+     90.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     3630.0,
+     3529.0,
+     2225.0,
+     1050.0,
+     75.0
+    ],
+    "tier1_late": [
+     3630.0,
+     3529.0,
+     2225.0,
+     1050.0,
+     75.0
+    ],
+    "retire_late": [
+     3630.0,
+     3571.0,
+     2331.0,
+     1107.0,
+     78.0
+    ],
+    "both": [
+     3630.0,
+     3571.0,
+     2331.0,
+     1107.0,
+     78.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 85.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 36.64
+   },
+   "data_center_share": 0.8
+  },
+  "WECC-Rocky Mountain": {
+   "page": 159,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    14004.0,
+    14338.0,
+    14565.0,
+    15021.0,
+    15442.0
+   ],
+   "demand_response_mw": [
+    287.0,
+    290.0,
+    293.0,
+    285.0,
+    287.0
+   ],
+   "net_internal_demand_mw": [
+    13717.0,
+    14048.0,
+    14272.0,
+    14736.0,
+    15154.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    18979.0,
+    18995.0,
+    17884.0,
+    16278.0,
+    15696.0
+   ],
+   "net_firm_transfers_mw": [
+    391.0,
+    661.0,
+    852.0,
+    179.0,
+    50.0
+   ],
+   "tier1_mw": [
+    1771.0,
+    3486.0,
+    3979.0,
+    4079.0,
+    4079.0
+   ],
+   "margin_area_table": [
+    0.513,
+    0.6,
+    0.532,
+    0.381,
+    0.305
+   ],
+   "margin_table2": [
+    0.513,
+    0.6,
+    0.532,
+    0.381,
+    0.305
+   ],
+   "margin_from_rows": [
+    0.512721,
+    0.600299,
+    0.531881,
+    0.381447,
+    0.304936
+   ],
+   "reference_margin": [
+    0.17800000000000002,
+    0.17,
+    0.162,
+    0.161,
+    0.157
+   ],
+   "resources_used_mw": [
+    20750.0,
+    22481.0,
+    21863.0,
+    20357.0,
+    19775.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     4591.0,
+     6045.0,
+     5279.0,
+     3249.0,
+     2242.0
+    ],
+    "tier1_late": [
+     4591.0,
+     5500.0,
+     5122.0,
+     3217.0,
+     2242.0
+    ],
+    "retire_late": [
+     4591.0,
+     6230.0,
+     6227.0,
+     3928.0,
+     2572.0
+    ],
+    "both": [
+     4591.0,
+     5685.0,
+     6071.0,
+     3896.0,
+     2572.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     3898.0,
+     5167.0,
+     4543.0,
+     2798.0,
+     1938.0
+    ],
+    "tier1_late": [
+     3898.0,
+     4701.0,
+     4408.0,
+     2771.0,
+     1938.0
+    ],
+    "retire_late": [
+     3898.0,
+     5325.0,
+     5359.0,
+     3383.0,
+     2223.0
+    ],
+    "both": [
+     3898.0,
+     4859.0,
+     5224.0,
+     3356.0,
+     2223.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "data_center_share": 0.139
+  },
+  "WECC-Southwest": {
+   "page": 163,
+   "years": [
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "season": "summer",
+   "total_internal_demand_mw": [
+    37407.0,
+    38911.0,
+    40429.0,
+    41887.0,
+    43551.0
+   ],
+   "demand_response_mw": [
+    237.0,
+    258.0,
+    264.0,
+    272.0,
+    282.0
+   ],
+   "net_internal_demand_mw": [
+    37169.0,
+    38653.0,
+    40165.0,
+    41615.0,
+    43269.0
+   ],
+   "existing_certain_and_transfers_mw": [
+    45794.0,
+    46457.0,
+    47523.0,
+    49023.0,
+    49986.0
+   ],
+   "net_firm_transfers_mw": [
+    902.0,
+    2544.0,
+    4162.0,
+    5101.0,
+    6301.0
+   ],
+   "tier1_mw": [
+    6639.0,
+    7501.0,
+    8155.0,
+    8562.0,
+    8914.0
+   ],
+   "margin_area_table": [
+    0.41100000000000003,
+    0.396,
+    0.386,
+    0.384,
+    0.361
+   ],
+   "margin_table2": [
+    0.41100000000000003,
+    0.396,
+    0.386,
+    0.384,
+    0.361
+   ],
+   "margin_from_rows": [
+    0.410665,
+    0.395959,
+    0.386232,
+    0.383756,
+    0.361252
+   ],
+   "reference_margin": [
+    0.133,
+    0.13699999999999998,
+    0.136,
+    0.126,
+    0.122
+   ],
+   "resources_used_mw": [
+    52433.0,
+    53958.0,
+    55678.0,
+    57585.0,
+    58900.0
+   ],
+   "resources_basis": [
+    "rows",
+    "rows",
+    "rows",
+    "rows",
+    "rows"
+   ],
+   "surplus_mw": {
+    "nerc": [
+     10321.0,
+     10010.0,
+     10051.0,
+     10727.0,
+     10352.0
+    ],
+    "tier1_late": [
+     10321.0,
+     9736.0,
+     9843.0,
+     10597.0,
+     10240.0
+    ],
+    "retire_late": [
+     10321.0,
+     10723.0,
+     10453.0,
+     10727.0,
+     10525.0
+    ],
+    "both": [
+     10321.0,
+     10449.0,
+     10245.0,
+     10597.0,
+     10413.0
+    ]
+   },
+   "load_room_mw": {
+    "nerc": [
+     9109.0,
+     8803.0,
+     8847.0,
+     9526.0,
+     9227.0
+    ],
+    "tier1_late": [
+     9109.0,
+     8563.0,
+     8664.0,
+     9411.0,
+     9127.0
+    ],
+    "retire_late": [
+     9109.0,
+     9431.0,
+     9201.0,
+     9526.0,
+     9380.0
+    ],
+    "both": [
+     9109.0,
+     9190.0,
+     9018.0,
+     9411.0,
+     9281.0
+    ]
+   },
+   "lolh_hours": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "neue_ppm": {
+    "2027": 0.0,
+    "2029": 0.0
+   },
+   "data_center_share": 0.712
+  }
+ },
+ "ercot": {
+  "note": "[F] NERC's ERCOT table counts new large loads as demand response: the large loads in the forecast and the part NERC expects to curtail at the summer peak (Senate Bill 6), and the data-center load added in the forecast by the end of 2027, 2030 and 2035 (cumulative from the end of 2025). [E] Between those points the data-center load is linear; at a summer it is the mean of the two year-ends around it.",
+  "by_summer": {
+   "2026": {
+    "large_load_mw": 12355.0,
+    "curtailed_at_peak_mw": 8854.0,
+    "curtailed_share": 0.7166,
+    "margin_nerc": 0.2822,
+    "margin_no_large_load_curtailment": 0.1563,
+    "curtailment_to_hold_reference_mw": 0.0,
+    "curtailment_to_hold_share_of_large_load": 0.0,
+    "nerc_dc_added_since_summer_2026_gw": 0.0,
+    "ours_added_since_summer_2026_gw": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    },
+    "curtailment_to_hold_on_our_path_mw": {
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0
+    }
+   },
+   "2027": {
+    "large_load_mw": 21666.0,
+    "curtailed_at_peak_mw": 17172.0,
+    "curtailed_share": 0.7926,
+    "margin_nerc": 0.3049,
+    "margin_no_large_load_curtailment": 0.0794,
+    "curtailment_to_hold_reference_mw": 5077.0,
+    "curtailment_to_hold_share_of_large_load": 0.2343,
+    "nerc_dc_added_since_summer_2026_gw": 3.35,
+    "ours_added_since_summer_2026_gw": {
+     "p10": 1.13,
+     "p50": 2.03,
+     "p90": 3.15
+    },
+    "curtailment_to_hold_on_our_path_mw": {
+     "p10": 2852.0,
+     "p50": 3752.0,
+     "p90": 4877.0
+    }
+   },
+   "2028": {
+    "large_load_mw": 38583.0,
+    "curtailed_at_peak_mw": 32717.0,
+    "curtailed_share": 0.8479,
+    "margin_nerc": 0.3184,
+    "margin_no_large_load_curtailment": -0.0516,
+    "curtailment_to_hold_reference_mw": 19380.0,
+    "curtailment_to_hold_share_of_large_load": 0.5023,
+    "nerc_dc_added_since_summer_2026_gw": 7.74,
+    "ours_added_since_summer_2026_gw": {
+     "p10": 2.81,
+     "p50": 5.25,
+     "p90": 8.4
+    },
+    "curtailment_to_hold_on_our_path_mw": {
+     "p10": 14451.0,
+     "p50": 16889.0,
+     "p90": 20039.0
+    }
+   },
+   "2029": {
+    "large_load_mw": 45681.0,
+    "curtailed_at_peak_mw": 38933.0,
+    "curtailed_share": 0.8523,
+    "margin_nerc": 0.3082,
+    "margin_no_large_load_curtailment": -0.1029,
+    "curtailment_to_hold_reference_mw": 26181.0,
+    "curtailment_to_hold_share_of_large_load": 0.5731,
+    "nerc_dc_added_since_summer_2026_gw": 13.17,
+    "ours_added_since_summer_2026_gw": {
+     "p10": 4.88,
+     "p50": 9.11,
+     "p90": 14.59
+    },
+    "curtailment_to_hold_on_our_path_mw": {
+     "p10": 17881.0,
+     "p50": 22119.0,
+     "p90": 27594.0
+    }
+   },
+   "2030": {
+    "large_load_mw": 55965.0,
+    "curtailed_at_peak_mw": 48176.0,
+    "curtailed_share": 0.8608,
+    "margin_nerc": 0.2986,
+    "margin_no_large_load_curtailment": -0.1683,
+    "curtailment_to_hold_reference_mw": 36021.0,
+    "curtailment_to_hold_share_of_large_load": 0.6436,
+    "nerc_dc_added_since_summer_2026_gw": 18.61,
+    "ours_added_since_summer_2026_gw": {
+     "p10": 7.13,
+     "p50": 13.42,
+     "p90": 21.34
+    },
+    "curtailment_to_hold_on_our_path_mw": {
+     "p10": 24538.0,
+     "p50": 30838.0,
+     "p90": 38750.0
+    }
+   }
+  },
+  "data_center_added_mw": {
+   "2027": 6700.0,
+   "2030": 23000.0,
+   "2035": 25000.0
+  },
+  "other_large_loads_mw": {
+   "Cryptocurrency Mining Facilities": {
+    "2027": 4500.0,
+    "2030": 7500.0,
+    "2035": 8500.0
+   },
+   "Hydrogen Electrolysis": {
+    "2027": 3000.0,
+    "2030": 7902.0,
+    "2035": 9100.0
+   },
+   "Industrial Manufacturing Load": {
+    "2027": 2800.0,
+    "2030": 7100.0,
+    "2035": 7600.0
+   }
+  },
+  "wp85": {
+   "2027": {
+    "room_at_13_75_mw": 4266.0,
+    "room_at_22_mw": -1065.0,
+    "our_new_load_mw": {
+     "p10": 1095.0,
+     "p50": 1995.0,
+     "p90": 3095.0
+    }
+   },
+   "2028": {
+    "room_at_13_75_mw": 8559.0,
+    "room_at_22_mw": 2863.0,
+    "our_new_load_mw": {
+     "p10": 3535.0,
+     "p50": 6485.0,
+     "p90": 10285.0
+    }
+   }
+  }
+ },
+ "pjm": {
+  "nerc_surplus_gw": {
+   "2027": 12.77,
+   "2028": 3.93,
+   "2029": -8.29
+  },
+  "auction_short_gw_ucap": {
+   "2027/28": 6.52,
+   "2028/29": 6.83
+  },
+  "rri_tier1_gw": 8.3,
+  "basis": "[I] NERC counts installed capacity plus Tier 1 (projects under construction or with signed agreements) against PJM's installed reserve requirement, on PJM's 2025 load forecast. The auction counts accredited (unforced) capacity that was offered, against the reliability requirement set for each auction. The auction is the binding test for PJM: it already clears short; NERC's numbers turn short in 2029. PJM's expedited projects (8.3 GW of Tier 1 summer capacity over seven years, NERC) are not in NERC's table."
+ },
+ "facts": {
+  "pjm_short_2029": {
+   "page": 92,
+   "quote": "The PJM ARM falls below the Installed Reserve Requirement (RML) in 2029",
+   "label": "F"
+  },
+  "pjm_interchange": {
+   "page": 16,
+   "quote": "interchange capability is <2% of PJM’s internal",
+   "label": "F"
+  },
+  "pjm_rri_tier1": {
+   "page": 17,
+   "quote": "PJM projected an additional 8.3 GW of Tier 1 summer resource capacity over the next seven years",
+   "label": "F",
+   "value_gw": 8.3
+  },
+  "pjm_rri_not_in": {
+   "page": 8,
+   "quote": "Reliability Resource Initiative were not far enough along to include in the LTRA risk analysis",
+   "label": "F"
+  },
+  "pjm_tier1_may_not": {
+   "page": 93,
+   "quote": "resource additions, mainly new solar and gas combined-cycle units, which may not actually become",
+   "label": "F"
+  },
+  "pjm_arm_fell": {
+   "page": 17,
+   "quote": "2026 Summer ARM has fallen from 35.7% to 29.7%",
+   "label": "F"
+  },
+  "pjm_risk": {
+   "page": 16,
+   "quote": "PJM (Elevated R isk 2026–2028| High R isk 2029– )",
+   "label": "F",
+   "risk": "Elevated 2026–2028, High from 2029",
+   "area": "PJM"
+  },
+  "miso_risk": {
+   "page": 15,
+   "quote": "M I SO (Norm al R isk 2026| Elevated R isk 2027| High R isk 2028– )",
+   "label": "F",
+   "risk": "Normal 2026, Elevated 2027, High from 2028",
+   "area": "MISO"
+  },
+  "ercot_risk": {
+   "page": 17,
+   "quote": "Tex as R E-ER COT (Elevated R isk 2026–2028| High R isk 2029– )",
+   "label": "F",
+   "risk": "Elevated 2026–2028, High from 2029",
+   "area": "Texas RE-ERCOT"
+  },
+  "basin_risk": {
+   "page": 18,
+   "quote": "W ECC-Basin (Elevated R isk 2026–2028/ High R isk 2029– )",
+   "label": "F",
+   "risk": "Elevated 2026–2028, High from 2029",
+   "area": "WECC-Basin"
+  },
+  "northwest_risk": {
+   "page": 19,
+   "quote": "W ECC-Northw est (N orm al R isk 2026–2028| High R isk 2029– )",
+   "label": "F",
+   "risk": "Normal 2026–2028, High from 2029",
+   "area": "WECC-Northwest"
+  },
+  "miso_winter_2028": {
+   "page": 15,
+   "quote": "become a high-risk area beginning in Winter 2028",
+   "label": "F"
+  },
+  "miso_eras_20gw": {
+   "page": 16,
+   "quote": "The additional summer on-peak capacity from ERAS is expected to grow to over 20",
+   "label": "F",
+   "value_gw": 20
+  },
+  "miso_eras_winter": {
+   "page": 16,
+   "quote": "8.6 GW of winter on-peak capacity anticipated by",
+   "label": "F",
+   "value_gw": 8.6
+  },
+  "miso_additions_solar": {
+   "page": 15,
+   "quote": "for resource additions are predominantly solar PV, with some battery and wind resources",
+   "label": "F"
+  },
+  "miso_tier1_ramp": {
+   "page": 47,
+   "quote": "agreements (GIA) over a three-year delay ramp",
+   "label": "F"
+  },
+  "miso_deficit_2030": {
+   "page": 44,
+   "quote": "a deficit of resources beginning in summer 2030 may be",
+   "label": "F"
+  },
+  "ercot_dr_2026": {
+   "page": 17,
+   "quote": "13.3 GW to resource adequacy (up from the 2.7 GW projection in the 2024 LTRA), and contributions",
+   "label": "F",
+   "value_gw": 13.3
+  },
+  "ercot_dr_2030": {
+   "page": 17,
+   "quote": "from DR rise to 53.1 GW by 2030",
+   "label": "F",
+   "value_gw": 53.1
+  },
+  "ercot_large_loads": {
+   "page": 17,
+   "quote": "is mainly driven by forecasted interconnections of large loads totaling 45 GW by 2030, of which 23",
+   "label": "F"
+  },
+  "ercot_curtailment": {
+   "page": 129,
+   "quote": "provisional forecast estimates of large-load curtailment potential",
+   "label": "F"
+  },
+  "serc_east_winter": {
+   "page": 8,
+   "quote": "supply shortfalls would occur in below-normal winter temperatures",
+   "label": "F"
+  },
+  "serc_east_22": {
+   "page": 104,
+   "quote": "22% winter reserve margin target",
+   "label": "F"
+  }
+ },
+ "hold_note": "[S] Hold case: a region holds all data-center growth from the first July its NERC room on our P50 path is gone. PJM: WP46's extreme case (all PJM data-center growth for July 2029, 2030 and 2031, PJM's own increments; supply/grid/room_2029_2030.py). MISO: all MISO data-center growth for July 2030 and 2031 on our path (July 2031 at the 2030 pace). By the WS19 rule a July-y hold cuts half from calendar y-1 and half from y. The cut runs on the gap model's own draws as a grid multiplier, in the 20 worlds of the reconciliation (the code of supply/grid/room_2029_2030.py).",
+ "summary": {
+  "areas_parsed": 23,
+  "margin_disagreements": 11,
+  "disagreeing_areas": [
+   "MRO-Manitoba Hydro",
+   "SERC-Central",
+   "SERC-Southeast"
+  ],
+  "first_summer_short": {
+   "PJM": {
+    "nerc": {
+     "p50": 2029,
+     "p90": 2029
+    },
+    "tier1_late": {
+     "p50": 2029,
+     "p90": 2028
+    },
+    "retire_late": {
+     "p50": 2029,
+     "p90": 2029
+    },
+    "both": {
+     "p50": 2029,
+     "p90": 2028
+    },
+    "bear": {
+     "p50": 2028,
+     "p90": 2028
+    }
+   },
+   "ERCOT": {
+    "nerc": {
+     "p50": null,
+     "p90": null
+    },
+    "tier1_late": {
+     "p50": null,
+     "p90": null
+    },
+    "retire_late": {
+     "p50": null,
+     "p90": null
+    },
+    "both": {
+     "p50": null,
+     "p90": null
+    },
+    "bear": {
+     "p50": null,
+     "p90": null
+    }
+   },
+   "MISO": {
+    "nerc": {
+     "p50": 2030,
+     "p90": 2029
+    },
+    "tier1_late": {
+     "p50": 2030,
+     "p90": 2029
+    },
+    "retire_late": {
+     "p50": 2030,
+     "p90": 2029
+    },
+    "both": {
+     "p50": 2030,
+     "p90": 2029
+    },
+    "bear": {
+     "p50": 2029,
+     "p90": 2028
+    }
+   },
+   "SERC": {
+    "nerc": {
+     "p50": null,
+     "p90": null
+    },
+    "tier1_late": {
+     "p50": null,
+     "p90": null
+    },
+    "retire_late": {
+     "p50": null,
+     "p90": null
+    },
+    "both": {
+     "p50": null,
+     "p90": null
+    },
+    "bear": {
+     "p50": null,
+     "p90": null
+    }
+   },
+   "SPP": {
+    "nerc": {
+     "p50": null,
+     "p90": 2030
+    },
+    "tier1_late": {
+     "p50": null,
+     "p90": 2030
+    },
+    "retire_late": {
+     "p50": null,
+     "p90": 2030
+    },
+    "both": {
+     "p50": null,
+     "p90": 2030
+    },
+    "bear": {
+     "p50": null,
+     "p90": 2029
+    }
+   },
+   "WECC": {
+    "nerc": {
+     "p50": null,
+     "p90": null
+    },
+    "tier1_late": {
+     "p50": null,
+     "p90": null
+    },
+    "retire_late": {
+     "p50": null,
+     "p90": null
+    },
+    "both": {
+     "p50": null,
+     "p90": null
+    },
+    "bear": {
+     "p50": null,
+     "p90": null
+    }
+   },
+   "NY/NE": {
+    "nerc": {
+     "p50": null,
+     "p90": null
+    },
+    "tier1_late": {
+     "p50": null,
+     "p90": null
+    },
+    "retire_late": {
+     "p50": null,
+     "p90": null
+    },
+    "both": {
+     "p50": null,
+     "p90": null
+    },
+    "bear": {
+     "p50": null,
+     "p90": null
+    }
+   }
+  },
+  "pjm_room_p50_gw": {
+   "2027": 11.18,
+   "2028": 3.86,
+   "2029": -6.05,
+   "2030": -15.4
+  },
+  "pjm_room_p90_gw": {
+   "2027": 9.86,
+   "2028": 0.67,
+   "2029": -11.75,
+   "2030": -24.25
+  },
+  "miso_room_p50_gw": {
+   "2027": 5.43,
+   "2028": 5.3,
+   "2029": 3.25,
+   "2030": -4.26
+  },
+  "miso_room_p90_gw": {
+   "2027": 4.49,
+   "2028": 2.75,
+   "2029": -1.36,
+   "2030": -11.31
+  },
+  "room_outside_pjm_miso_ercot_p50_gw": {
+   "2027": 45.26,
+   "2028": 42.82,
+   "2029": 34.99,
+   "2030": 27.58
+  },
+  "pjm_miso_share_of_our_grid_adds": {
+   "2029": 0.4519,
+   "2030": 0.4597
+  },
+  "ercot_margin_no_curtailment": {
+   "2027": 0.0794,
+   "2028": -0.0516
+  },
+  "ercot_curtailment_to_hold_mw": {
+   "2027": 5077.0,
+   "2028": 19380.0
+  },
+  "ercot_curtailment_to_hold_on_our_path_p50_mw": {
+   "2027": 3752.0,
+   "2028": 16889.0
+  },
+  "late_rates": {
+   "tier1_late_share": 0.3177,
+   "retirements_late_share": 0.7285
+  },
+  "upside_not_in_table_gw": {
+   "pjm_expedited_tier1_seven_years": 8.3,
+   "miso_eras_summer_by_2030": 20,
+   "miso_eras_winter_by_2028_29": 8.6
+  },
+  "hold": {
+   "pjm": {
+    "2028": {
+     "cut_gw": 3.67,
+     "total_on": [
+      26.7,
+      36.1,
+      47.7
+     ],
+     "base_p": 0.821,
+     "inside_view": 0.7853,
+     "reconciled": 0.4523
+    },
+    "2029": {
+     "cut_gw": 7.67,
+     "total_on": [
+      27.6,
+      35.7,
+      45.4
+     ],
+     "base_p": 0.707,
+     "inside_view": 0.6818,
+     "reconciled": 0.3932
+    },
+    "2030": {
+     "cut_gw": 8.67,
+     "total_on": [
+      27.6,
+      36.7,
+      47.9
+     ],
+     "base_p": 0.642,
+     "inside_view": 0.6144,
+     "reconciled": 0.3786
+    }
+   },
+   "pjm_and_miso": {
+    "2028": {
+     "cut_gw": 3.67,
+     "total_on": [
+      26.7,
+      36.1,
+      47.7
+     ],
+     "base_p": 0.81,
+     "inside_view": 0.7737,
+     "reconciled": 0.4424
+    },
+    "2029": {
+     "cut_gw": 10.04,
+     "total_on": [
+      25.8,
+      33.3,
+      42.3
+     ],
+     "base_p": 0.587,
+     "inside_view": 0.5624,
+     "reconciled": 0.3124
+    },
+    "2030": {
+     "cut_gw": 13.54,
+     "total_on": [
+      24.0,
+      31.9,
+      41.4
+     ],
+     "base_p": 0.462,
+     "inside_view": 0.4377,
+     "reconciled": 0.2593
+    }
+   },
+   "base": {
+    "2028": {
+     "cut_gw": 0.0,
+     "total_on": [
+      29.6,
+      39.8,
+      52.4
+     ],
+     "base_p": 0.924,
+     "inside_view": 0.8982,
+     "reconciled": 0.5688
+    },
+    "2029": {
+     "cut_gw": 0.0,
+     "total_on": [
+      33.3,
+      43.4,
+      55.7
+     ],
+     "base_p": 0.9,
+     "inside_view": 0.8823,
+     "reconciled": 0.5841
+    },
+    "2030": {
+     "cut_gw": 0.0,
+     "total_on": [
+      33.8,
+      45.4,
+      59.8
+     ],
+     "base_p": 0.832,
+     "inside_view": 0.8083,
+     "reconciled": 0.5503
+    }
+   },
+   "cut_pjm_gw": {
+    "2028": 3.67,
+    "2029": 7.67,
+    "2030": 8.67
+   },
+   "cut_miso_gw": {
+    "2029": 2.38,
+    "2030": 4.88
+   },
+   "miso_held_july_peak_mw": {
+    "2030": 3563.0,
+    "2031": 3750.0
+   }
+  }
+ },
+ "reading": [
+  "[I] Outside PJM, MISO and ERCOT, NERC's resources carry our P50 data-center path to 2030 at the reference margins (SPP runs out at P90 in 2030). There, generation adequacy is not what limits our 2027-2028 hookups; the hookup work (substations, lines, queues) is. Two limits on that room: SERC-East plans to a winter target (22%) that the summer table does not show, and WECC-Basin and WECC-Northwest carry high loss-of-load hours in 2029 despite their margins.",
+  "[I] PJM: NERC's room on our path shrinks to a few GW by summer 2028 and is gone in 2029; PJM's auctions are already short. PJM is where power binds first. PJM's expedited projects (8.3 GW of Tier 1 summer capacity over seven years, not in NERC's table) are about the size of the 2029 shortfall on our P50 path and half of 2030's.",
+  "[I] MISO: thin room that rests on new plant that is mostly solar, with some batteries and wind (NERC), gone by 2030 (2029 at P90). NERC rates MISO high risk from 2028 and its winter is tighter than its summer. MISO's ERAS projects (over 20 GW of summer capacity by 2030, not in NERC's table) would close the gap if they arrive.",
+  "[I] ERCOT: NERC's margin holds only because most new large load curtails at the summer peak; WP85 on ERCOT's newer lists is our ERCOT test.",
+  "[I] No model change. The PJM hold case is already on the 2029-2030 risk list. A MISO hold beside it is a stress case: it assumes ERAS does not arrive and MISO holds new data-center load rather than curtails it."
+ ],
+ "signposts": [
+  "NERC's 2026 LTRA (about January 2027): PJM's and MISO's margins against their reference levels for 2027-2030; whether PJM's expedited projects and MISO's ERAS projects enter Tier 1; ERCOT's large-load curtailment line.",
+  "PJM's 2029/30 auction (about 22 December 2026): a third short clear fits NERC's 2029 shortfall; the WP46 rule reads it.",
+  "MISO's ERAS projects: NERC says ERAS adds over 20 GW of summer on-peak capacity by 2030 and about 8.6 GW of winter capacity by 2028-29; if they arrive, MISO's 2030 shortfall goes away."
+ ]
+}

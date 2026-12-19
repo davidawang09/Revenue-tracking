@@ -4754,6 +4754,128 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Reserve margins by region from NERC's long-term assessment: where grid power runs out, 2027-2030 (WP88; 2026-12-19)
+
+Result [I]: on NERC's 2025 numbers, power for our 2027-2028 grid path is there
+outside Texas, thinnest in PJM. At each region's reference reserve margin,
+PJM has 11.2 GW of room on our P50 path in summer 2027 and 3.9 GW in 2028,
+then it is 6.1 GW short in 2029 and 15.4 GW short in 2030. MISO is 4.3 GW
+short in 2030 (from 2029 at P90). SERC, SPP, WECC and NY/NE keep room to 2030
+(together 45.3 GW in 2027 and 27.6 GW in 2030; SPP is short only at P90 in
+2030). ERCOT's margins rest on large loads that curtail at the summer peak, so
+ERCOT's own newer lists (WP85, WP86) stay our Texas test. PJM and MISO carry
+45% of our grid data-center adds in 2029 and 46% in 2030. No model number
+moves and the call is unchanged.
+
+What we read [F]:
+- NERC, 2025 Long-Term Reliability Assessment (published 2026-01-29),
+  https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf
+  (the plain download of WORKPLAN row 49, in `data/nerc_ltra_20261218/`). All
+  23 assessment-area tables ("Demand, Resources, and Reserve Margins": total
+  internal demand, demand response, net internal demand, existing-certain
+  resources with net firm transfers, Tier 1, anticipated and reference
+  margins, 2026-2035) and Table 2 (every area's anticipated and reference
+  margins).
+- NERC's text on PJM, MISO, ERCOT, SERC-East and WECC: 24 quotes, each found
+  on its page by the script (risk categories, PJM's expedited projects, MISO's
+  ERAS projects and its new plant mix, ERCOT's demand response and large-load
+  curtailment, SERC-East's winter target).
+- Our data-center grid adds by region (WS11 for 2026-2028, WS19 for
+  2029-2030), the WP27 data-center shares, the EIA-860M late rates (WP87),
+  ERCOT's own lists (WP85) and the WP46 hold case.
+
+How it works [E]:
+- `gov/nerc_margins.py` reads the PDF text (pdftotext), finds each area table
+  and parses its rows. It checks that net internal demand = total internal
+  demand - demand response in every area and year, and that the anticipated
+  margin = (existing-certain + Tier 1) / net internal demand - 1 against the
+  area table's margin row and Table 2.
+- Three areas print margins that their own rows do not give (SERC-Central and
+  SERC-Southeast in all five years, MRO-Manitoba Hydro in 2026). There the
+  lowest of the three margins sets the resources (11 area-years; the output
+  lists each).
+- Load room at the reference margin = resources / (1 + reference margin) - net
+  internal demand, by area, summed to our seven regions (PJM, ERCOT, MISO,
+  SERC, SPP, WECC, NY/NE). WECC-Northwest peaks in winter; we use its winter
+  numbers.
+- Room on our path = load room - (our new data-center load since summer 2026 -
+  the data-center growth that NERC's forecast already holds). Our load =
+  facility GW x 0.75 peak use, with half of each year's adds in place by its
+  summer. NERC's data-center part: 98% of PJM's load growth (our PJM
+  calibration), NERC's own figures in MISO (6 GW by 2027, 14 GW by 2030) and
+  ERCOT, our WP27 shares in SERC and WECC, and 75% in SPP and NY/NE (bear case:
+  half everywhere).
+- Late cases at the EIA-860M rates (WP87): 32% of Tier 1 late (not MISO, whose
+  Tier 1 already carries a three-year delay ramp) and 73% of planned
+  retirements late.
+- Hold case [S]: a region holds all data-center growth from the first July its
+  room on our P50 path is gone (PJM: WP46's case for July 2029-2031; MISO: July
+  2030-2031). The cut runs on the gap model's own draws in the 20
+  reconciliation worlds, with the code of `supply/grid/room_2029_2030.py`; the
+  PJM-only case gives back WP46.
+
+What it shows (GW of summer peak load; room on our path, P50 / P90) [E]:
+
+| Region | 2027 | 2028 | 2029 | 2030 | First summer short, P50 / P90 |
+|---|---:|---:|---:|---:|---|
+| PJM | 11.2 / 9.9 | 3.9 / 0.7 | -6.1 / -11.8 | -15.4 / -24.3 | 2029 / 2029 (2028 at P90 with Tier 1 late) |
+| MISO | 5.4 / 4.5 | 5.3 / 2.7 | 3.3 / -1.4 | -4.3 / -11.3 | 2030 / 2029 |
+| SERC | 13.8 / 12.9 | 14.4 / 12.1 | 11.6 / 7.7 | 8.9 / 3.0 | none to 2030 |
+| SPP | 5.8 / 5.3 | 4.8 / 3.5 | 3.3 / 1.0 | 1.8 / -1.8 | none / 2030 |
+| WECC | 21.0 / 20.2 | 18.2 / 16.4 | 15.0 / 11.8 | 12.0 / 7.4 | none to 2030 |
+| NY/NE | 4.7 / 4.5 | 5.4 / 5.0 | 5.1 / 4.3 | 4.9 / 3.8 | none to 2030 |
+| ERCOT (NERC basis) | 12.4 / 12.1 | 13.7 / 13.2 | 13.4 / 12.5 | 12.9 / 11.8 | none to 2030 (on curtailment) |
+
+- PJM [F]: NERC puts PJM's anticipated margin below its reference level in
+  2029 and rates PJM high risk from 2029. NERC's surplus at the reference
+  margin (installed basis) is 12.8 GW (2027), 3.9 GW (2028) and -8.3 GW
+  (2029); PJM's auctions (accredited basis) already cleared 6.5 GW (2027/28)
+  and 6.8 GW (2028/29) short. PJM's expedited projects (8.3 GW of Tier 1
+  summer capacity over seven years) are not in NERC's risk analysis. [I] The
+  auctions are the tighter test now; on NERC's installed basis PJM runs out in
+  2029.
+- MISO [F]: NERC rates MISO high risk from 2028, with winter the tighter
+  season. MISO's new plant is mostly solar, with some batteries and wind, and
+  the small amount of new gas does not offset planned retirements. MISO's ERAS
+  projects (over 20 GW of summer capacity by 2030) are not in NERC's table.
+  [I] If they arrive on time, they close MISO's 2030 gap.
+- ERCOT [F] / [E]: NERC's margin (30.5% in 2027, 31.8% in 2028) counts most
+  new large load as curtailable at the summer peak: 17.2 of 21.7 GW in 2027
+  and 32.7 of 38.6 GW in 2028. With no curtailment the margin is 7.9% in 2027
+  and -5.2% in 2028. To hold 13.75% on our P50 path, large loads curtail 3.8
+  GW at the 2027 peak and 16.9 GW at the 2028 peak.
+- Other regions [F]: SERC-East plans to a 22% winter target that the summer
+  table does not show; WECC-Basin and WECC-Northwest show 310 and 85
+  loss-of-load hours in 2029 despite their margins.
+- Hold case [S]: if PJM holds from July 2029 (WP46), chips bind in 39% of
+  reconciled runs in 2029 and 38% in 2030 (58% and 55% now). If MISO also holds
+  from July 2030: 31% and 26%. This is a stress case, not our base: it assumes
+  that MISO's ERAS projects do not arrive and that MISO holds new data-center
+  load rather than curtails it.
+
+Checks: the 24 quotes are found on their pages; all 23 tables parse; the
+net-internal-demand identity holds everywhere and the margin identity in 20
+of 23 areas; the base draws give back the stored chances; the PJM hold gives
+back WP46 within 0.0015.
+
+Fix in this workstream: the first output rounded GW to two decimals and then
+rounded the tables again, so one SERC-Central margin showed 18.5% in one table
+and 18.4% in another. The script now keeps raw values, rounds each shown
+number once (half up; a value on a rounding edge shows one more decimal, so
+ERCOT's reference margin shows 13.75%) and rounds the JSON only at the end.
+
+Signposts: NERC's 2026 Long-Term Reliability Assessment (about January 2027):
+PJM's and MISO's margins against their reference levels for 2027-2030,
+whether PJM's expedited projects and MISO's ERAS projects enter Tier 1, and
+ERCOT's curtailment line. PJM's 2029/30 auction (about 22 December 2026), read
+against NERC's 2029 shortfall. Toward chips as the limit: the expedited and
+ERAS projects enter Tier 1, or PJM's 2028 room holds. Toward power as the
+limit: PJM's 2028 or MISO's 2029 margin below its reference level.
+
+How to run: the WP88 line in "How to run" (about 80 seconds); then the
+catalog, rent, the catalog again, the audit and the summary report with its
+PDF. No gap-model run. The outputs keep NERC area names and totals only.
+
 ### New power plants by region from EIA's generator list: what arrives on time, and when (WP87; 2026-12-19)
 
 Result [I]: new plants cover about half of our 2027 data-center grid adds and
@@ -11614,6 +11736,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `gov/inputs/ercot_gis.json` | The links to ERCOT's GIS product page, document list and thirteen monthly workbooks (document IDs), the snapshot months, the slip windows, the room settings and the signposts |
 | `gov/eia_pipeline.py` | EIA-860M generation pipeline by region (October 2024, 2025 and 2026 lists): on-time base rates by technology and status, planned retirements that went ahead, and the firm and storage MW expected in the 12 months to October 2027 and 2028 against our data-center grid adds by region (WP87) |
 | `gov/inputs/eia_pipeline.json` | The links to the EIA-860M page and its three October workbooks, the sheets, the region map, the technology groups, the status classes, the rate thresholds, the storage credit, the two data-center name tokens and the signposts |
+| `gov/nerc_margins.py` | NERC's 2025 Long-Term Reliability Assessment, all 23 area tables and Table 2: reserve-margin room by region for the summers of 2027-2030 against our data-center grid path, with late cases at the EIA-860M rates, ERCOT's large-load curtailment, PJM against its auctions, and a PJM plus MISO hold case on the gap model's own draws (WP88) |
+| `gov/inputs/nerc_margins.json` | The link to NERC's assessment, the years and areas expected, the table heading and row labels, the summary-table page, the margin tolerance and rule, the data-center shares (SPP and NY/NE set here), NERC's MISO data-center figures and ERCOT large-load settings, the late-case and hold-case settings, and 24 quotes from NERC's text, each with its page |
 | `gov/eia_peek.py`, `gov/pjm_ll.py`, `gov/pjm_mid.py` | Helpers that print a quick look at a file |
 | `gov/inputs/manual_facts.json` | Facts read by hand from PDFs and filings, each with its source and a label (F fact, F2 secondary, E estimate) |
 | `gov/out/` | Outputs of the scripts above (data downloaded on 2026-12-09) |
@@ -11805,6 +11929,9 @@ python3 -I gov/ercot_gis.py gov/inputs/ercot_gis.json gov/out/ercot_gis.json dat
 # EIA-860M generation pipeline by region (WP87); run after the grid model and gov/ercot_gis.py
 mkdir -p data/wp87_eia860m && python3 -I -c "import json,sys; [print(v['url']) for v in json.load(open(sys.argv[1]))['vintages']]" gov/inputs/eia_pipeline.json | while read u; do curl -sSL -o "data/wp87_eia860m/$(basename "$u")" "$u"; done
 python3 -I gov/eia_pipeline.py gov/inputs/eia_pipeline.json gov/out/eia_pipeline.json supply/grid/out/grid_balance.json gov/out/ercot_gis.json data/wp87_eia860m/october_generator2024.xlsx data/wp87_eia860m/october_generator2025.xlsx data/wp87_eia860m/october_generator2026.xlsx
+# Reserve margins by region from NERC's 2025 assessment (WP88); run after the grid model, sites/nerc_check.py,
+# gov/ercot_gen_forecast.py, gov/eia_pipeline.py and supply/grid/room_2029_2030.py (the PDF is the WORKPLAN row 49 download)
+python3 -I gov/nerc_margins.py gov/inputs/nerc_margins.json gov/out/nerc_margins.json data/nerc_ltra_20261218/nerc_ltra_2025.pdf
 
 # Census imports (supply chain, workstream 1)
 supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610

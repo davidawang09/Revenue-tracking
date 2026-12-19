@@ -1,0 +1,94 @@
+{
+ "_about": "WP88 (2026-12-19) inputs: NERC's 2025 Long-Term Reliability Assessment (LTRA), demand, resources and reserve margins by assessment area, against our data-center path by region. gov/nerc_margins.py reads every area table and NERC's summary table (Table 2) from the PDF text. Each fact below carries its page; the script asserts the quote on that page. Labels: F for NERC's numbers and text; E for the data-center shares, the timing and the late cases; I for the reading; S for the hold case.",
+ "as_of": "2026-12-19",
+ "source": {
+  "title": "NERC, 2025 Long-Term Reliability Assessment (published 2026-01-29)",
+  "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf",
+  "local": "data/nerc_ltra_20261218/nerc_ltra_2025.pdf",
+  "label": "F",
+  "next": "[E] NERC's 2026 LTRA: the 2025 edition came out on 2026-01-29, so the next is due about January 2027."
+ },
+ "years": [2026, 2027, 2028, 2029, 2030],
+ "areas_expected": 23,
+ "table_heading": "Demand, Resources, and Reserve Margins",
+ "rows": {
+  "Total Internal Demand": "tid",
+  "Demand Response": "dr",
+  "Net Internal Demand": "nid",
+  "Additions: Tier 1": "t1",
+  "Additions: Tier 2": "t2",
+  "Additions: Tier 3": "t3",
+  "Net Firm Capacity Transfers": "nft",
+  "Net Capacity Transfers (WECC Model)": "nft",
+  "Existing-Certain and Net Firm Transfers": "ec",
+  "Existing-Certain and Net Transfers": "ec",
+  "Anticipated Reserve Margin (%)": "arm",
+  "Prospective Reserve Margin (%)": "prm",
+  "Reference Margin Level (%)": "rml"
+ },
+ "summary_table": {
+  "page": 14,
+  "title": "Table 2: Capacity and Energy Risk Assessment Numerical Summary",
+  "_note": "Per area: NEUE (ppm) 2027 and 2029, LOLH (hours a year) 2027 and 2029, anticipated reserve margin 2026-2030, reference margin level 2026-2030 (winter areas: the winter that starts in the year)."
+ },
+ "margin_tolerance": 0.0006,
+ "_margin_rule": "[E] Anticipated resources = existing-certain and net firm transfers + Tier 1 (the area table's rows). Where NERC's printed margins (the area table's margin row or Table 2) disagree with the rows by more than the tolerance, the lowest of the three margins sets the resources (resources = net internal demand x (1 + margin)). The script lists every such case.",
+ "dc_share": {
+  "_note": "[E] Share of NERC's net-internal-demand growth since summer 2026 that is data centers, by area: the data-center load already in NERC's forecast, which our path replaces. PJM, SERC and WECC areas: WP27 (sites/out/nerc_check.json: PJM's 2025 data-center forecast against NERC's PJM growth; the SERC and WECC shares from NERC's area text). MISO: NERC's MISO text (6 GW of data-center load additions by 2027, 14 GW by 2030) over NERC's MISO growth in total internal demand 2027-2030, at most 1. MRO-SPP and NPCC: NERC gives no split; 0.75, the middle of WP27's bear share (0.5) and all of the growth (1.0). The bear case puts 0.5 on every area.",
+  "fixed": {
+   "MRO-SPP": 0.75,
+   "NPCC-New York": 0.75,
+   "NPCC-New England": 0.75
+  },
+  "bear": 0.5
+ },
+ "miso_dc": {
+  "page": 46,
+  "quote": "6 GW of data center load additions by 2027, accumulating to 14 GW by 2030",
+  "by_2027_mw": 6000,
+  "by_2030_mw": 14000,
+  "label": "F"
+ },
+ "ercot": {
+  "page": 131,
+  "_note": "[F] NERC's ERCOT table counts new large loads as demand response: the large loads in the forecast and the part NERC expects to curtail at the summer peak (Senate Bill 6), and the data-center load added in the forecast by the end of 2027, 2030 and 2035 (cumulative from the end of 2025). [E] Between those points the data-center load is linear; at a summer it is the mean of the two year-ends around it.",
+  "dc_end_years": [2027, 2030, 2035]
+ },
+ "tier1_late": {
+  "_note": "[E] Each year's new Tier 1 capacity (from 2027) arrives a year late at WP87's measured rate: the share of planned capacity due within 12 months that was not running a year later (1 - on_time_share_due_12m, gov/out/eia_pipeline.json). Not applied to MISO: NERC's MISO Tier 1 already runs signed agreements through a three-year delay ramp (page 47).",
+  "skip_areas": ["MISO"]
+ },
+ "retire_late": {
+  "_note": "[E] Each year's drop in existing-certain capacity without transfers (from 2027) comes a year late at WP87's measured rate (1 - retirements_on_time_share, gov/out/eia_pipeline.json)."
+ },
+ "hold": {
+  "_note": "[S] Hold case: a region holds all data-center growth from the first July its NERC room on our P50 path is gone. PJM: WP46's extreme case (all PJM data-center growth for July 2029, 2030 and 2031, PJM's own increments; supply/grid/room_2029_2030.py). MISO: all MISO data-center growth for July 2030 and 2031 on our path (July 2031 at the 2030 pace). By the WS19 rule a July-y hold cuts half from calendar y-1 and half from y. The cut runs on the gap model's own draws as a grid multiplier, in the 20 worlds of the reconciliation (the code of supply/grid/room_2029_2030.py).",
+  "pjm_case_id": "all_2029_2031",
+  "miso_from_july": 2030
+ },
+ "facts": [
+  {"id": "pjm_short_2029", "page": 92, "quote": "The PJM ARM falls below the Installed Reserve Requirement (RML) in 2029", "label": "F"},
+  {"id": "pjm_interchange", "page": 16, "quote": "interchange capability is <2% of PJM’s internal", "label": "F"},
+  {"id": "pjm_rri_tier1", "page": 17, "quote": "PJM projected an additional 8.3 GW of Tier 1 summer resource capacity over the next seven years", "label": "F", "value_gw": 8.3},
+  {"id": "pjm_rri_not_in", "page": 8, "quote": "Reliability Resource Initiative were not far enough along to include in the LTRA risk analysis", "label": "F"},
+  {"id": "pjm_tier1_may_not", "page": 93, "quote": "resource additions, mainly new solar and gas combined-cycle units, which may not actually become", "label": "F"},
+  {"id": "pjm_arm_fell", "page": 17, "quote": "2026 Summer ARM has fallen from 35.7% to 29.7%", "label": "F"},
+  {"id": "pjm_risk", "page": 16, "quote": "PJM (Elevated R isk 2026–2028| High R isk 2029– )", "label": "F", "risk": "Elevated 2026–2028, High from 2029", "area": "PJM"},
+  {"id": "miso_risk", "page": 15, "quote": "M I SO (Norm al R isk 2026| Elevated R isk 2027| High R isk 2028– )", "label": "F", "risk": "Normal 2026, Elevated 2027, High from 2028", "area": "MISO"},
+  {"id": "ercot_risk", "page": 17, "quote": "Tex as R E-ER COT (Elevated R isk 2026–2028| High R isk 2029– )", "label": "F", "risk": "Elevated 2026–2028, High from 2029", "area": "Texas RE-ERCOT"},
+  {"id": "basin_risk", "page": 18, "quote": "W ECC-Basin (Elevated R isk 2026–2028/ High R isk 2029– )", "label": "F", "risk": "Elevated 2026–2028, High from 2029", "area": "WECC-Basin"},
+  {"id": "northwest_risk", "page": 19, "quote": "W ECC-Northw est (N orm al R isk 2026–2028| High R isk 2029– )", "label": "F", "risk": "Normal 2026–2028, High from 2029", "area": "WECC-Northwest"},
+  {"id": "miso_winter_2028", "page": 15, "quote": "become a high-risk area beginning in Winter 2028", "label": "F"},
+  {"id": "miso_eras_20gw", "page": 16, "quote": "The additional summer on-peak capacity from ERAS is expected to grow to over 20", "label": "F", "value_gw": 20},
+  {"id": "miso_eras_winter", "page": 16, "quote": "8.6 GW of winter on-peak capacity anticipated by", "label": "F", "value_gw": 8.6},
+  {"id": "miso_additions_solar", "page": 15, "quote": "for resource additions are predominantly solar PV, with some battery and wind resources", "label": "F"},
+  {"id": "miso_tier1_ramp", "page": 47, "quote": "agreements (GIA) over a three-year delay ramp", "label": "F"},
+  {"id": "miso_deficit_2030", "page": 44, "quote": "a deficit of resources beginning in summer 2030 may be", "label": "F"},
+  {"id": "ercot_dr_2026", "page": 17, "quote": "13.3 GW to resource adequacy (up from the 2.7 GW projection in the 2024 LTRA), and contributions", "label": "F", "value_gw": 13.3},
+  {"id": "ercot_dr_2030", "page": 17, "quote": "from DR rise to 53.1 GW by 2030", "label": "F", "value_gw": 53.1},
+  {"id": "ercot_large_loads", "page": 17, "quote": "is mainly driven by forecasted interconnections of large loads totaling 45 GW by 2030, of which 23", "label": "F"},
+  {"id": "ercot_curtailment", "page": 129, "quote": "provisional forecast estimates of large-load curtailment potential", "label": "F"},
+  {"id": "serc_east_winter", "page": 8, "quote": "supply shortfalls would occur in below-normal winter temperatures", "label": "F"},
+  {"id": "serc_east_22", "page": 104, "quote": "22% winter reserve margin target", "label": "F"}
+ ]
+}
