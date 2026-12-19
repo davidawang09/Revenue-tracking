@@ -7,6 +7,13 @@ The export is the markdown export of the main tab (Claude Docs export). The
 script prints one line per row, OK or BAD, and exits 1 if any row is BAD.
 Rounding is half-up; a share on a rounding edge (for example 0.645) is shown
 with one decimal (64.5%), as in the rest of the doc.
+
+WP80: it also checks the lines at the top of the Decision page that repeat
+or derive output values (the odds with outside views weighted in, the
+on-time base rates and the back-test, the chip side's share of the 2028 rent
+pool, and the line for equity from the book check). These are phrases, read
+only in the current-state text (before the first dated change log): a
+stale share that no output stores is found here, not by stale_scan.py.
 """
 import json
 import sys
@@ -40,6 +47,62 @@ def pct(p):
     if tenths % 1 == Decimal('0.5'):
         return '%s%%' % tenths
     return '%d%%' % int(half_up(p * 100, 0))
+
+
+def span_pct(vals):
+    """A span of whole percents, half-up, as the summary report writes it (94\u201396%)."""
+    lo, hi = int(half_up(min(vals) * 100, 0)), int(half_up(max(vals) * 100, 0))
+    return '%d%%' % lo if lo == hi else '%d\u2013%d%%' % (lo, hi)
+
+
+def and_list(xs):
+    return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+
+
+def top_box(root, r, rc, mid, bt, be, rbe):
+    """The phrases at the top of the Decision page, as they must read now (label -> expected text)."""
+    rec = rc['blends']['reconciled']['p_chips_bind']
+    rb = json.load(open(root + '/supply/rent/out/rent_balance.json'))
+    bk = json.load(open(root + '/supply/power_street/out/book_check.json'))
+    worlds = rb['worlds']['worlds']
+    assert len(worlds) == 4
+    share = [Decimal(str(w['by_side_p50_b']['chips']['2028'])) / Decimal(str(w['pool_b']['2028'][1]))
+             for w in worlds.values()]
+    rows = bk['display']['rows']
+    words = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine'}
+    name = {x['id']: x['name'] for x in rows}
+    grp = {g: [name[i] for i in bk['groups'][g]['names']] for g in ('clears', 'only_if_rent_lasts', 'does_not_clear')}
+    holds = [x['name'] for x in rows if x['band_holds']]
+    stale = sum(1 for x in rows if x['price_stale'])
+    days = sorted(int(x['price_date'][8:10]) for x in rows)
+    hb = ['%.2f' % h for h in bk['hurdle_band']['hurdles']]
+    assert hb == ['0.08', '0.09', '0.10', '0.11', '0.12'] and bk['hurdle'] == 0.10
+    assert all(x['price_date'][:8] == '2026-12-' for x in rows) and 0 < len(holds) < 10 and 0 < stale < 10
+    return {
+        'Top: outside forecasts weighted in':
+            'chips are the limit in %s of cases in 2027, %s in 2028 and %s in 2030 \\[E\\] (the model alone: %s, %s and %s)'
+            % (pct(rec['2027']), pct(rec['2028']), pct(rec['2030']),
+               pct(r['weighted']['2027']), pct(r['weighted']['2028']), pct(r['weighted']['2030'])),
+        'Top: on-time base rates, 2027 power': '2027 power is %s GW' % gw(mid['power_gw']['2027']),
+        'Top: on-time base rates, break-evens':
+            'below the 2027 break-even of %s GW (the power at which usable power just meets the median chips; at %s GW chips '
+            'are the limit in half of the model\u2019s runs)' % (gw(be['2027']['power_switched_on_gw']), gw(rbe['2027']['total_on_gw'])),
+        'Top: on-time base rates, odds':
+            'Chips are then the limit in %s of cases in 2027, and still in %s in 2028'
+            % (pct(mid['2027']['p_year']['blend']), pct(mid['2028']['p_year']['blend'])),
+        'Top: back-test':
+            '2027 power is then %s GW (was 19.65 GW), and chips are the limit in %s of cases'
+            % (gw_edge(bt['power_gw']['2027']), pct(bt['2027']['p_year']['blend'])),
+        'Top: chip side\u2019s share of the 2028 rent pool':
+            'it earns %s of the 2028 rent pool in each of the four worlds below' % span_pct(share),
+        'Top: the line for equity (book check)':
+            '**For equity, on our map** \\[I\\]: at a 10%% hurdle, %s clear with no rent after our path; %s clear only if the rent '
+            'lasts; %s miss even with the rent kept. Only %s keep their group at every hurdle from 8%% to 12%% a year, so for the '
+            'other %s the group says as much about the hurdle as about the stock. The prices are from %d to %d December 2026, '
+            'and %s are more than seven days old'
+            % (and_list(grp['clears']), and_list(grp['only_if_rent_lasts']), and_list(grp['does_not_clear']), and_list(holds),
+               words[len(rows) - len(holds)], days[0], days[-1], words[stale]),
+    }
 
 
 def main(root, md):
@@ -76,8 +139,9 @@ def main(root, md):
              '%s; %s' % (gw(be['2028']['power_switched_on_gw']), gw(rbe['2028']['total_on_gw'])), DASH, DASH],
     }
 
+    text = open(md, encoding='utf-8').read()
     rows = {}
-    for line in open(md, encoding='utf-8').read().split('\n'):
+    for line in text.split('\n'):
         if line.startswith('| ') and line.rstrip().endswith('|'):
             cells = [c.strip() for c in line.strip().strip('|').split('|')]
             rows.setdefault(cells[0], cells[1:])
@@ -91,6 +155,15 @@ def main(root, md):
         if not ok:
             print('    doc:', got)
             print('    out:', want)
+
+    cut = text.find('\n## What changed on ')                 # the dated change logs keep old values on purpose
+    current = text if cut < 0 else text[:cut]
+    for label, want in top_box(root, r, rc, mid, bt, be, rbe).items():
+        ok = current.count(want) == 1
+        bad += 0 if ok else 1
+        print('OK ' if ok else 'BAD', label)
+        if not ok:
+            print('    want:', want)
     print('bad', bad)
     return 1 if bad else 0
 

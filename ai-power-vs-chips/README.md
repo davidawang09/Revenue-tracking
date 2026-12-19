@@ -4754,6 +4754,58 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The decision page read again: a line for equity and one stale share (WP80; 2026-12-19)
+
+Result [I]: no model number moves and the call is unchanged. The top of the
+Decision page (doc and summary report) gets a line for equity from the book
+of the ten checked names, and one stale number is fixed. The call-table check
+now also reads the top of the page, so this kind of stale number is found.
+
+What changed:
+- A line for equity [I]. "What it means" spoke only to credit and to where
+  the rent sits. It now also gives the three groups at the 10% hurdle (NRG,
+  Talen, Siemens Energy and Vistra clear with no rent after our path; Nvidia
+  and Micron clear only if the rent lasts; GE Vernova, Constellation,
+  Broadcom and Vertiv miss even with the rent kept), the four names that keep
+  their group at every hurdle from 8% to 12% a year (NRG, Micron,
+  Constellation and Vertiv) and the age of the prices (7-18 December 2026;
+  six are more than seven days old). The report builds the line from
+  `supply/power_street/out/book_check.json` (`equity_line()` in
+  `docgen/gen_summary_report.py`; it checks that the names and their order
+  are the book's groups). The doc's line is hand-kept.
+- A stale share [E]. The same list said that the chip side earns 94-95% of
+  the 2028 rent pool in each world. Since WP74 it is 94-96% (94.3%, 95.9%,
+  95.3% and 94.1% by world: the chip side's P50 over the pool's P50, from the
+  worlds block of `supply/rent/out/rent_balance.json`). The WP74 change log
+  had the new value; this line kept the old one. The report computes the
+  share and was right. `docgen/stale_scan.py` compares numbers with stored
+  output values, and this share is not stored, so the scan could not find it.
+- The check. `docgen/check_call_table.py` now also checks seven phrases at
+  the top of the Decision page, in the current-state text only (before the
+  first dated change log): the odds with outside views weighted in (and the
+  model alone), the 2027 power at on-time base rates, the two break-evens,
+  the odds at on-time base rates, the back-test, the chip side's share of the
+  2028 rent pool and the line for equity. On the export before this fix it
+  gives "bad 2" (the share and the missing line); after it, "bad 0".
+- The report's first page. The decision box no longer has to stay on one
+  page in print, so the call starts on page 1 (before, page 1 held only the
+  title). The PDF has 75 pages (was 76).
+
+Limits: the phrase checks match the doc's words exactly. A change of wording
+at the top of the page needs the same change in `top_box()` of the check.
+The other numbers at the top of the page (the idle-chip costs, the document
+shares, the outside medians and the Texas cases) are still checked by hand,
+against the report, which computes each one; they match.
+
+Files: `docgen/check_call_table.py`; `docgen/gen_summary_report.py`;
+`report/ai_power_vs_chips_summary.html` and `.pdf`; the doc's main tab (the
+line, the share and the eighty-fourth change log; rev 1176).
+
+How to run (from ai-power-vs-chips/): export the main tab as markdown, then
+`python3 -I docgen/check_call_table.py . <export.md>` (bad 0), and
+`python3 -I docgen/gen_summary_report.py` then
+`node docgen/render_report_pdf.js` for the report.
+
 ### The hurdle band: groups and entry levels at 8-12% a year (WP79; 2026-12-19)
 
 Result [I]: no model number moves and the call is unchanged. The groups and

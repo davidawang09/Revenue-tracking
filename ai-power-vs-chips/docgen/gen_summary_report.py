@@ -637,6 +637,7 @@ svg g.q:hover .cross,svg g.q:hover .pk,svg g.q:focus-within .cross,svg g.q:focus
   figure,.box,.call,.tile,tr,.tiles,li{break-inside:avoid}
   .two{display:block}
   .two .box{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .call.dec{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   a{color:inherit;text-decoration:none}
   .toc{display:none}
   table{font-size:8.6pt}
@@ -846,6 +847,32 @@ def call_table():
                  rows, num=(1, 2, 3, 4, 5), colw=["40%", "12%", "12%", "12%", "12%", "12%"])
 
 
+def equity_line():
+    """WP80: the decision box's line for equity: the book's groups at the 10% hurdle, the names that keep their group
+    across the hurdle band, and the age of the prices (from book_check.json)."""
+    rows = BOOK["display"]["rows"]
+    WORD = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
+    HS = BOOK["hurdle_band"]["hurdles"]
+    assert ["%.2f" % h for h in HS] == ["0.08", "0.09", "0.10", "0.11", "0.12"] and BOOK["hurdle"] == 0.10
+
+    def andj(xs):
+        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+    grp = {g: [r["name"] for r in rows if r["group"] == g] for g in ("clears", "only_if_rent_lasts", "does_not_clear")}
+    assert sum(len(v) for v in grp.values()) == len(rows) == 10 and all(grp.values())
+    for g, v in grp.items():                                  # the same names, in the same order, as the book's groups
+        assert v == [next(r["name"] for r in rows if r["id"] == i) for i in BOOK["groups"][g]["names"]], g
+    holds = [r["name"] for r in rows if r["band_holds"]]
+    stale = sum(1 for r in rows if r["price_stale"])
+    assert all(r["price_date"][:8] == "2026-12-" for r in rows) and 0 < len(holds) < 10 and 0 < stale < 10
+    days = sorted(int(r["price_date"][8:10]) for r in rows)
+    return (f"<b>For equity, on our map {lb('I')}:</b> at a {pc(BOOK['hurdle'])} hurdle, {andj(grp['clears'])} clear with no rent "
+            f"after our path; {andj(grp['only_if_rent_lasts'])} clear only if the rent lasts; {andj(grp['does_not_clear'])} miss even "
+            f"with the rent kept. Only {andj(holds)} keep their group at every hurdle from {pc(HS[0])} to {pc(HS[-1])} a year, so for "
+            f"the other {WORD[len(rows) - len(holds)]} the group says as much about the hurdle as about the stock. The prices are from "
+            f"{days[0]} to {days[-1]} December 2026, and {WORD[stale]} are more than seven days old (below).")
+
+
 def sec_decision():
     ins, rec = RB["inside_view"]["p_chips_bind"], RB["reconciled"]["p_chips_bind"]
     wt = {w: D_(RWW[w]["p_world"]) for w in WORLDS}
@@ -972,7 +999,7 @@ def sec_decision():
     return f"""
 <section id="decision">
 <h2>Decision page for the investment committee</h2>
-<div class="call">
+<div class="call dec">
 <p class="lead"><b>The call (as of {AS_OF}):</b> power is the limit in 2026. From 2027 the limit can be on either side.</p>
 <ul>
 <li><b>Outside forecasts weighted in:</b> chips are the limit in {pce(rec['2027'])} of cases in 2027, {pce(rec['2028'])} in 2028 and {pce(rec['2030'])} in 2030 {lb('E')} (the model alone: {pce(ins['2027'])}, {pce(ins['2028'])} and {pce(ins['2030'])}).</li>
@@ -985,6 +1012,7 @@ def sec_decision():
 <li><b>Named AI debt is not the weak spot:</b> {pc(_DSA['on_or_grade_1_share'])} of ${hu(_DSA['total_b'])}B of named 2025{NDASH}2026 loans and bonds sits on power that is on or has grade-1 evidence, and a year of interest on its late part is about ${hu(_DS['interest_on_late_debt_mid_b']['total']['2027'], 2)}B in 2027 (${hu(_DS['interest_on_late_debt_backtest_b']['total']['2027'], 2)}B at the back-test rates) {lb('E')}; the exception is Project Jupiter (${hu(_DSJ['size_b'])}B on grade-3 power, quoted 89{NDASH}91 cents).</li>
 <li><b>Fast power with capped money leaves sites idle and hurts landlords and plant owners.</b></li>
 <li><b>The scarcity rent (profit above a normal margin) sits on the chip side:</b> it earns {span_pc(csh)} of the 2028 rent pool in each of the four worlds below {lb('E')}.</li>
+<li>{equity_line()}</li>
 </ul>
 <p class="conv"><b>Conviction:</b> high for 2026; low for the direction in 2027; medium-low for 2028; low for 2029{NDASH}2030.</p>
 <ul class="conv">
