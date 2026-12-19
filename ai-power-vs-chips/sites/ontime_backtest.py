@@ -290,7 +290,7 @@ variants = {
     "n0_high": dict(text="As central, prior of %d phases." % N0S[-1], rates=case_rates(n0=N0S[-1])),
     "raw": dict(text="The sample's raw rates with no prior (grade 1 weighted by builder; builders with no phase drop out). Small samples: a bound, not a view.",
                 rates=case_rates(raw=True)),
-    "no_uncertain_anchor": dict(text="As central, without the phases whose date at the anchor is not certain (%s)." % ", ".join(p["id"] for p in PH if p.get("anchor_uncertain")),
+    "no_uncertain_anchor": dict(text="As central, without the phases whose date at the anchor is not certain (%s)." % (", ".join(p["id"] for p in PH if p.get("anchor_uncertain")) or "none"),
                                 rates=case_rates(an=A_SURE)),
     "grid_grade3_at_mid": dict(text="As central, but the grid part of grade 3 (utility documents with no year) keeps the mid rate: the sample's grade-3 phases are on-site plants.",
                                rates=case_rates(grid_g3_mid=True)),

@@ -293,9 +293,9 @@
    "posterior": 0.4667
   },
   "3": {
-   "n": 3,
-   "share_on_time": 0.3333,
-   "posterior": 0.4444
+   "n": 4,
+   "share_on_time": 0.25,
+   "posterior": 0.4
   }
  },
  "grade1_by_builder": {
@@ -675,35 +675,35 @@
    }
   },
   "no_uncertain_anchor": {
-   "text": "As central, without the phases whose date at the anchor is not certain (joule_p1).",
+   "text": "As central, without the phases whose date at the anchor is not certain (none).",
    "rates": {
     "g1": 0.8629,
     "g1_2028": 0.9109,
     "g2_grid": 1.0,
     "g2_onsite": 0.4667,
-    "g3": 0.4444,
+    "g3": 0.4,
     "lead_2028_g3_g4": 1.0,
-    "g4": 0.3111,
-    "carry_in": 0.7169
+    "g4": 0.28,
+    "carry_in": 0.6963
    },
    "power_gw": {
-    "2027": 20.17,
-    "2028": 33.65
+    "2027": 19.67,
+    "2028": 33.14
    },
-   "slip_2027_gw": 8.63,
-   "carry_in_gw": 6.19,
+   "slip_2027_gw": 9.13,
+   "carry_in_gw": 6.35,
    "delivered_by_grade": {
     "2027": {
      "1": 6.451,
      "2": 8.751,
-     "3": 3.741,
-     "4": 1.227
+     "3": 3.367,
+     "4": 1.104
     },
     "2028": {
      "1": 6.054,
      "2": 14.639,
-     "3": 4.249,
-     "4": 2.519
+     "3": 3.824,
+     "4": 2.267
     }
    }
   },
@@ -1280,7 +1280,7 @@
    "later_or_cancelled": 0.5,
    "status": "observed",
    "label": "E",
-   "anchor_uncertain": true
+   "anchor_uncertain": false
   },
   {
    "id": "abilene_p1_2025",

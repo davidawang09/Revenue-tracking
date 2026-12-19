@@ -29,9 +29,9 @@
    "title": "Utility Dive, 'NERC forecasts peak demand to rise 24% on new data center loads' (2026-01-30)",
    "date": "2026-01-30",
    "url": "https://www.utilitydive.com/news/nerc-10-year-peak-demand-forecast-jumps-24-on-new-data-center-loads/810955/",
-   "access": "page read",
+   "access": "page read (again on 2026-12-19)",
    "label": "F, secondary",
-   "note": "On the 2025 LTRA: summer peak demand grows by 224 GW over 10 years (24% above the 2025 peak); 'New data centers account for most of the projected increase.' No split by area."
+   "note": "On the 2025 LTRA: summer peak demand grows by 224 GW over 10 years (24% above the 2025 peak); 'New data centers account for most of the projected increase.' No split by area. Checked on 2026-12-19 against NERC's own PDF (ltra_2025): 'forecast to rise by over 224 GW' and 'New data centers for artificial intelligence and the digital economy account for most of the projected increase'; the 24% is Utility Dive's."
   }
  },
  "u_peak": [

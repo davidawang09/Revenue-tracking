@@ -737,7 +737,7 @@
    "title": "Contracted data-center load by utility",
    "date": "2026-11",
    "type": "company",
-   "access": "search summary",
+   "access": "search summary; the Utility Dive page on FirstEnergy read on 2026-12-19 (7.9 GW contracted through 2036, up from 6.4 GW)",
    "label": "[F, secondary]",
    "url": "https://www.utilitydive.com/news/firstenergy-data-center-pipeline-maidsville/873149/"
   },
@@ -807,7 +807,7 @@
    "title": "US grid constraints: towards 40 GW+ of behind-the-meter data centers by 2028?",
    "date": "2026",
    "type": "industry research",
-   "access": "free part read",
+   "access": "free part read (again on 2026-12-19); the 3 GW of IT at end-2026 is not in this post's free part",
    "label": "[F, secondary]",
    "url": "https://newsletter.semianalysis.com/p/us-grid-constraints-towards-40gw"
   },
@@ -847,7 +847,7 @@
    "title": "Caterpillar posts highest sales quarter ever on data centers",
    "date": "2026-10-29",
    "type": "company",
-   "access": "search summary",
+   "access": "search summary; the Utility Dive page read on 2026-12-19 confirms power-generation sales +30% on data-center demand and the $78B backlog; the $3.42B, the +75% sales to users and 'the top pacing factor' are not on it",
    "label": "[F, secondary]",
    "url": "https://www.utilitydive.com/news/caterpillar-posts-highest-sales-quarter-ever-data-centers-q3-2026/873586/"
   },

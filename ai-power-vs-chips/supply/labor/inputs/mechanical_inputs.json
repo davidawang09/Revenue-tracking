@@ -1,5 +1,5 @@
 {
- "_about": "WP40 (2026-12-18): mechanical crews (plumbers and pipefitters, HVAC mechanics, sheet metal workers) against electricians on our build, 2027-2028. Hand-kept: edit with an exact replace, then json.loads. Labels: F2 = fact from search text of a secondary or official page not opened here; E = our estimate; S = our judgment. Ranges are [p10, p50, p90] (WS9's own inputs use [p50, p10, p90]).",
+ "_about": "WP40 (2026-12-18): mechanical crews (plumbers and pipefitters, HVAC mechanics, sheet metal workers) against electricians on our build, 2027-2028. Hand-kept: edit with an exact replace, then json.loads. Labels: F2 = fact from search text of a secondary or official page not opened here, or from a secondary page read in full where the item says so; E = our estimate; S = our judgment. Ranges are [p10, p50, p90] (WS9's own inputs use [p50, p10, p90]).",
  "draws": 50000,
  "seed": 20261218,
  "occupations": {
@@ -23,6 +23,6 @@
   {"label": "F2", "text": "A staffing executive: the top demand at data-center sites is electricians, then mechanical roles; a shift to liquid cooling a few months ago put much more pressure on mechanical trades and on their wages.", "source": "Insurance Journal, 8 July 2026 (search text)", "url": "https://www.insurancejournal.com/news/national/2026/07/08/876657.htm"},
   {"label": "F2", "text": "Uptime Institute (Matthew Hawkins): a shortage of skilled HVAC technicians with experience in high-density or liquid cooling.", "source": "Search summary of data-center labor reports (2026-12-18); the page that carries the quote was not identified, so no link", "url": null},
   {"label": "F2", "text": "North Texas: the data-center boom is constrained by mechanical trades.", "source": "MarketScale (search text)", "url": "https://www.marketscale.com/industries/engineering-and-construction/texas-data-center-boom-mechanical-contractors-workforce-bottleneck.md"},
-  {"label": "F2", "text": "Comfort Systems (mostly mechanical) backlog $17.8B, +90% in a year (WS9); Sterling, Comfort Systems and EMCOR backlogs +60% and margins +170 bp since March 2026 (SemiAnalysis).", "source": "WS9 inputs; SemiAnalysis 2026-12-12", "url": "https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to"}
+  {"label": "F2", "text": "Comfort Systems (mostly mechanical) backlog $17.8B, +90% in a year (WS9); Sterling, Comfort Systems and EMCOR backlogs +60% and margins +170 bp since March 2026 (SemiAnalysis).", "source": "WS9 inputs; SemiAnalysis 2026-12-12 (free part read in full on 2026-12-19)", "url": "https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to"}
  ]
 }

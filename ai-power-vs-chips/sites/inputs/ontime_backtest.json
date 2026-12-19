@@ -685,7 +685,7 @@
     "late_le_12m": 0.5,
     "later_or_cancelled": 0.5,
     "status": "observed",
-    "text": "No power or computing found live at 2026-12-18; Joule (BNEF interview) gives building pods from Q3 2027; no anchor tenant confirmed. Split half and half (E)."
+    "text": "No power or computing found live at 2026-12-18; Joule (BNEF interview of 2026-02-27) gave compute in temporary structures from Q4 2026 and building pods from Q3 2027, with 636 Caterpillar gas engines from March 2026, 455 MW of firm contracted delivery by the end of 2026 and 1.5 GW by early 2028; no anchor tenant confirmed. Split half and half (E)."
    },
    "sources": [
     "bnef_joule",
@@ -693,7 +693,7 @@
     "onsite_permits_joule"
    ],
    "label": "E",
-   "anchor_uncertain": "The 2025 reports gave 2026 for the first computing capacity, and the tracker still gives Q4 2026. A BNEF interview of unknown date gives pods from Q3 2027: if it came before the end of 2025, the phase is out of the test (sites/ontime_backtest.py shows the rates without it)."
+   "anchor_note": "Settled on 2026-12-19 (WP94): the BNEF interview is dated 2026-02-27, after the anchor, and it still gave compute in temporary structures by Q4 2026. Thus the 2026 promise stood at the anchor and the phase stays in the test. Until then it was flagged as uncertain, and sites/ontime_backtest.py showed the rates without it."
   },
   {
    "id": "abilene_p1_2025",
@@ -1246,10 +1246,10 @@
   {
    "id": "bnef_joule",
    "publisher": "BloombergNEF",
-   "date": "2025-2026",
+   "date": "2026-02-27",
    "title": "US data center builder goes off grid to speed deployments",
    "url": "https://about.bnef.com/insights/data-centers/us-data-center-builder-goes-off-grid-to-speed-deployments/",
-   "label": "F2"
+   "label": "F"
   },
   {
    "id": "enr_joule",

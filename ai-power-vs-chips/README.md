@@ -4754,6 +4754,97 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Evidence upgrade: the pages behind search-text facts, read in full (WP94; 2026-12-19)
+
+Result [F]: we opened 14 pages behind 12 facts that came from search text and
+read each one in full. Most facts hold as written. Four wordings were wrong in
+detail and are fixed; three sets of details are not on the cited page and are
+now marked so; one open doubt in the on-time back-test is settled. No model
+number moves and the call is unchanged.
+
+Confirmed as written [F] (page read on 2026-12-19):
+- Duke: 7.8 GW signed in a 15.4 GW data-center pipeline.
+- TVA: its load forecast is approaching its Higher Growth Economy case,
+  mainly due to data centers.
+- NERC: peak demand "forecast to rise by over 224 GW" over 10 years, and "New
+  data centers for artificial intelligence and the digital economy account for
+  most of the projected increase" (checked against NERC's own PDF; the 24% is
+  Utility Dive's figure).
+- FirstEnergy: 7.9 GW of data-center load contracted through 2036 (up from
+  6.4 GW).
+- Caterpillar: power-generation sales +30% on data-center demand; a $78B
+  backlog.
+- SemiAnalysis "Towards 40GW+ of BTM by 2028?": "well over half of new US
+  datacenters in 2028+" behind the meter.
+- SemiAnalysis on labor: Sterling, Comfort and EMCOR backlogs about 60% higher
+  and operating margins about 170 bp higher since March.
+- Abilene: a contractor pays $20/h while data centers pay up to $35/h plus
+  overtime; homes take up to two months longer.
+
+Fixed [F] (the inputs now match the pages):
+- Georgia Power: "18 of 28 broke ground" refers to all 28 committed projects
+  (11 GW), not to the 7.8 GW for winter 2028/29. Added from testimony to the
+  Georgia PSC: 24% of the data-center projects that entered the large-load
+  pipeline since the 2023 update were removed (33 projects, 11,332 MW, about
+  five a quarter). `sites/inputs/utility_evidence.json`.
+- El Paso Electric: the Texas PUC approved the 366 MW, about $500M gas plant on
+  2026-12-03 with a hold-harmless term (Meta pays all costs); the site runs
+  islanded for a bridge period of up to five years from 2027. The equipment
+  line is not on this page; it stays, marked as from a search summary of
+  another report. `sites/inputs/onsite_permits.json`.
+- Sightline (via Tom's Hardware): about 12 GW was due in 2026, about a third of
+  it (about 4 GW) under active construction, and close to half delayed or
+  canceled. "About 5 GW" is SemiAnalysis's reading of the same data, now named
+  so. `sites/inputs/arrival_base_rates.json`.
+- Texas pay: the 32% premium (Skillit) and the per diem are not on the Abilene
+  page; they stay as [F, secondary]. `supply/labor/inputs/labor_inputs.json`.
+
+Not on the cited pages (now marked in the access fields; labels stay [F,
+secondary]): Caterpillar's $3.42B, the +75% sales to users and "the top pacing
+factor" (the page's "+4% sales to end users" is Resource Industries);
+SemiAnalysis's "3 GW of IT at end-2026" (not in the free part of the BTM
+post). `recon/inputs/outside_reports.json`. The recon script does not show
+these fields, so its outputs do not change.
+
+Settled: BNEF dated its Joule interview 2026-02-27, after the back-test's
+anchor (2025-12-31), and it still gave compute in temporary structures by
+Q4 2026. So the phase stays in the test and its label goes from F2 to F.
+`sites/ontime_backtest.py` now writes "none" when no phase has an uncertain
+anchor date; the "no_uncertain_anchor" check now equals the central case
+(2027 19.67 GW and 2028 33.14 GW, were 20.17 and 33.65 in that check). The checks range stays 18.8-20.2 GW.
+
+Outputs that change: `report/site_ledger_2027.html` (three texts),
+`sites/out/ontime_backtest.json` (the check above) and
+`sites/out/nerc_check.json` (a source note). The site ledger, the arrival
+rates, the recon, rent, audit and summary report do not change.
+
+Found on the way (open): `supply/labor/out/labor_balance.json` was built
+before five later gap-model runs. A fresh run moves shown labor numbers by 0.1
+or less (for example 2027 electricians 76.0 to 75.9 thousand). The gap
+model's labor_binds side case reads this file, so the refresh goes with the
+next gap-model run; the labor outputs stay as committed.
+
+How to run: the sites chain (`sites/site_ledger.py data/epoch_20261215`,
+`sites/ontime_backtest.py`, `sites/arrival_rates.py`, the ledger again),
+`sites/nerc_check.py`, the recon with its 7 arguments, then the catalog, rent,
+the catalog again and the audit. The pages are kept in `data/wp94_evidence/`
+(not in git).
+
+Sources (all [F], pages read on 2026-12-19):
+https://www.utilitydive.com/news/firstenergy-data-center-pipeline-maidsville/873149/ ;
+https://newsletter.semianalysis.com/p/us-grid-constraints-towards-40gw ;
+https://www.utilitydive.com/news/caterpillar-posts-highest-sales-quarter-ever-data-centers-q3-2026/873586/ ;
+https://www.tomshardware.com/tech-industry/artificial-intelligence/half-of-planned-us-data-center-builds-have-been-delayed-or-canceled-growth-limited-by-shortages-of-power-infrastructure-and-parts-from-china-the-ai-build-out-flips-the-breakers ;
+https://www.utilitydive.com/news/nerc-10-year-peak-demand-forecast-jumps-24-on-new-data-center-loads/810955/ ;
+https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/ ;
+https://epoch.ai/data/ai-data-centers ;
+https://about.bnef.com/insights/data-centers/us-data-center-builder-goes-off-grid-to-speed-deployments/ ;
+https://www.utilitydive.com/news/georgia-power-large-load-data-centers/806300/ ;
+https://www.utilitydive.com/news/historic-election-night-wont-change-growth-focus-at-duke-energy-executi/873965/ ;
+https://www.utilitydive.com/news/tva-proposes-7-to-26-gw-natural-gas-2026-irp/823520/ ;
+https://www.tomshardware.com/tech-industry/artificial-intelligence/exploding-ai-data-center-build-outs-delay-texas-housing-projects-data-centers-high-demand-for-electricians-prices-out-contractors-homes-now-take-two-months-longer-to-complete ;
+https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to .
+
 ### Round once in the gov chain: WP88 and WP91 keep 4 decimals (WP93; 2026-12-19)
 
 Result [E]: two shown numbers were rounded twice and are now rounded once
