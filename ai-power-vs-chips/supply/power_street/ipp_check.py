@@ -278,7 +278,11 @@ for co, c in CO.items():
         k_sig = K_OURS["p50"] * (p - NORMAL) / (CAP - NORMAL)
         rule[str(int(p))] = {"price": p, "rent_change_2029_30_m": -mw * (CAP - p) * 365 / 1e6 + 0.0,
                              "irr_k0": irr(co, 0.0, p2930=p), "irr_ours_p50": irr(co, K_OURS["p50"], p2930=p),
-                             "k_signal": k_sig, "irr_signal": irr(co, k_sig, p2930=p)}
+                             "k_signal": k_sig, "irr_signal": irr(co, k_sig, p2930=p),
+                             # WP78: the value per share at the hurdle after the result (the entry levels on 22 December)
+                             "level_k0": value(co, 0.0, HURDLE, G_MID, p2930=p) * 1000.0 / c["shares"],
+                             "level_ours_p50": value(co, K_OURS["p50"], HURDLE, G_MID, p2930=p) * 1000.0 / c["shares"],
+                             "level_signal": value(co, k_sig, HURDLE, G_MID, p2930=p) * 1000.0 / c["shares"]}
     RAW[co] = {"market_value_b": m, "fcf_guide_path_b": gp, "fcf_without_rent_b": fn,
                "fcf_yield_2027": gp[2027] / m, "rent_2027_pre_tax_b": rent27, "rent_full_year_pre_tax_b": full,
                "rent_share_of_2027_fcf": (1 - TAX) * rent27 / gp[2027],
@@ -394,10 +398,36 @@ check("the rent model's P50 for 2030 matches its own 2030 rent path within 0.03"
       [r(GO_OUT["rent_path_b"]["2030"][1] / GO_OUT["rent_now_b"][1], 3), K_OURS["p50"]])
 check("a lower 2029/30 price lowers the return at every k", all(
     RAW[co]["reading_rule_2029_30"]["325"]["irr_ours_p50"] > RAW[co]["reading_rule_2029_30"]["175"]["irr_ours_p50"] for co in CO), "")
+# WP78: entry levels. The value per share at the hurdle (10% a year) on each path after the collar (k = 0, our P10-P90
+# held, the cap held for good, PJM's uncapped price): the price at or below which a buyer earns at least 10% a year on
+# that path. Value is linear in k, so each level is the k = 0 value plus k x (the k = 1 value less the k = 0 value). The
+# levels do not depend on the share price.
+LEVELS = {co: {p_: (RAW[co]["value_k0_b"] + kk * (RAW[co]["value_k1_b"] - RAW[co]["value_k0_b"])) * 1000.0 / CO[co]["shares"]
+               for p_, kk in PATHS.items()} for co in CO}
+check("WP78: value is linear in k (the level at our P50 is the value at k = %s)" % K_OURS["p50"],
+      all(abs(value(co, K_OURS["p50"], HURDLE, G_MID) * 1000.0 / CO[co]["shares"] - LEVELS[co]["ours_p50"]) < 1e-6 for co in CO), "")
+check("WP78: the price is at or below a path's level exactly when the return on that path is at or above the hurdle",
+      all((CO[co]["price"] <= LEVELS[co][p_]) == (RAW[co]["irr"][p_] is not None and RAW[co]["irr"][p_] >= HURDLE)
+          for co in CO for p_ in PATHS),
+      {co: {p_: r(v, 2) for p_, v in LEVELS[co].items()} for co in CO})
 failed = [c_["check"] for c_ in checks if not c_["ok"]]
 
 
 # ------------------------------------------------------------------ display values
+check("WP78: at a clear at the 2029/30 input price the rule's k = 0 and P50 levels equal the entry levels",
+      all(abs(RAW[co]["reading_rule_2029_30"][str(int(P2930_INPUT))]["level_k0"] - LEVELS[co]["k0"]) < 1e-6 and
+          abs(RAW[co]["reading_rule_2029_30"][str(int(P2930_INPUT))]["level_ours_p50"] - LEVELS[co]["ours_p50"]) < 1e-6
+          for co in CO) if str(int(P2930_INPUT)) in RAW[next(iter(CO))]["reading_rule_2029_30"] else True,
+      {"p2930_input": P2930_INPUT})
+check("WP78: on each clearing price of the rule, the price is at or below the level exactly when the return is at or "
+      "above the hurdle (k = 0 and the signal)",
+      all((CO[co]["price"] <= row["level_k0"]) == (row["irr_k0"] is not None and row["irr_k0"] >= HURDLE) and
+          (CO[co]["price"] <= row["level_signal"]) == (row["irr_signal"] is not None and row["irr_signal"] >= HURDLE)
+          for co in CO for row in RAW[co]["reading_rule_2029_30"].values()),
+      {co: {p_: [r(row["level_k0"], 2), r(row["level_signal"], 2)] for p_, row in RAW[co]["reading_rule_2029_30"].items()}
+       for co in CO})
+
+
 def show(co):
     """The numbers that the doc and the summary report show, rounded half-up once from the raw values to the places
     shown. Readers format these and never round the JSON numbers again."""
@@ -409,6 +439,7 @@ def show(co):
         "irr_pct": {p_: None if v is None else r(100 * v, 1) for p_, v in rw["irr"].items()},
         "irr_gain_k0_to_ours_p50_points": r(100 * (rw["irr"]["ours_p50"] - rw["irr"]["k0"]), 1),
         "k_at_10pct": r(rw["k_at_hurdle"], 2), "k_reading": k_reading(rw["k_at_hurdle"]),
+        "levels": {p_: r(v, 0) for p_, v in LEVELS[co].items()},
         "steady_price": r(rw["steady_price"], 0),
         "stake_pct": r(100 * rw["stake_share"], 0), "per_10_pct": r(100 * rw["per_10_share"], 1),
         "stake_ai_pct": r(100 * rw["stake_ai_share_p50"], 0),
@@ -418,6 +449,8 @@ def show(co):
         "rule_rent_change_m": {p_: r(row["rent_change_2029_30_m"], 0) for p_, row in rw["reading_rule_2029_30"].items()},
         "rule_irr_signal_pct": {p_: None if row["irr_signal"] is None else r(100 * row["irr_signal"], 1)
                                 for p_, row in rw["reading_rule_2029_30"].items()},
+        "rule_level_k0": {p_: r(row["level_k0"], 0) for p_, row in rw["reading_rule_2029_30"].items()},
+        "rule_level_signal": {p_: r(row["level_signal"], 0) for p_, row in rw["reading_rule_2029_30"].items()},
     }
 
 
@@ -445,6 +478,10 @@ OUT = {
             "p2930_label": next(d for d in DYS if d["dy"] == "2029/30")["label"],
             "uncapped_2028_29": UNC["2028/29"], "k_uncapped": r(K_UNCAPPED, 3)},
     "paths": {p_: {"k": r(v, 3), "text": PATH_TEXT[p_]} for p_, v in PATHS.items()},
+    "levels_at_hurdle": {"_about": "WP78: the value per share at the hurdle (10%) on each path after the collar: the price at "
+                                   "or below which a buyer earns at least 10% a year on that path. It does not depend on the "
+                                   "price. E.",
+                         "per_share": {co: {p_: r(v, 4) for p_, v in LEVELS[co].items()} for co in CO}},
     "companies": RESULTS, "together": TOGETHER, "private_market": PRIVATE, "signals": S["signals"], "display": DISPLAY,
     "checks": checks, "checks_failed": failed,
 }
@@ -524,7 +561,13 @@ L += ["", "Grid of returns (growth %s, price +/-%s, variants): %s." % (
     "; ".join("%s k = 0 %s to %s, our P50 %s to %s" % (
         CO[co]["name"], ip(RAW[co]["grid_irr"]["k0"][0]), ip(RAW[co]["grid_irr"]["k0"][1]),
         ip(RAW[co]["grid_irr"]["ours_p50"][0]), ip(RAW[co]["grid_irr"]["ours_p50"][1])) for co in CO)), "",
-      "## What the price pays for at a %s cost of equity" % pct(HURDLE, 0), "",
+      "## Entry levels at %s (WP78)" % pct(HURDLE, 0), "",
+      "The value per share at the hurdle on each path: the price at or below which a buyer earns at least %s a year on "
+      "that path. The levels do not depend on the share price." % pct(HURDLE, 0), "",
+      "| Company | Price | " + " | ".join(PATH_TEXT[p_] for p_ in PATHS) + " |", "|---|---|" + "---|" * len(PATHS)]
+for co, c in CO.items():
+    L.append("| %s | $%s | %s |" % (c["name"], hu(c["price"], 2), " | ".join("$" + hu(LEVELS[co][p_], 0) for p_ in PATHS)))
+L += ["", "## What the price pays for at a %s cost of equity" % pct(HURDLE, 0), "",
       "| Company | k | Reading | Steady capacity price ($/MW-day) | Value at stake after the collar (share of market value) | "
       "Each $10/MW-day after the collar | AI part of the stake (x %s) | Grid k (%d points) | Share of grid points at k >= 0 |" % (
           AI_SHARE[1], RAW["ceg"]["grid_k"]["points"]),
@@ -548,12 +591,13 @@ L += ["", "## Reading rule for the 2029/30 result (22 December 2026)", "",
       "Lock effect: the rent for June 2029 to May 2030 at the clearing price. Signal effect: k after the collar = our P50 "
       "(%s) x (price - normal) / (cap - normal) (S)." % K_OURS["p50"], "",
       "| Company | Clearing price | Rent change for 2029/30 ($M, before tax) | Return, k = 0 | Return, our P50 held | "
-      "k after the collar on the signal | Return on the signal |", "|---|---|---|---|---|---|---|"]
+      "k after the collar on the signal | Return on the signal | Buy level at 10%, k = 0 (WP78) | Level at 10% on the signal (WP78) |",
+      "|---|---|---|---|---|---|---|---|---|"]
 for co, c in CO.items():
     for p_, row in RAW[co]["reading_rule_2029_30"].items():
-        L.append("| %s | $%s | %s | %s | %s | %s | %s |" % (
+        L.append("| %s | $%s | %s | %s | %s | %s | %s | $%s | $%s |" % (
             c["name"], p_, hu_c(row["rent_change_2029_30_m"]), ip(row["irr_k0"]), ip(row["irr_ours_p50"]),
-            hu(row["k_signal"], 2), ip(row["irr_signal"])))
+            hu(row["k_signal"], 2), ip(row["irr_signal"]), hu(row["level_k0"], 0), hu(row["level_signal"], 0)))
 L += ["",
       "- Backstop (F): if 2029/30 also clears more than one percentage point below the installed reserve margin (2027/28 "
       "and 2028/29 both did), PJM's tariff requires a Reliability Backstop Auction. PJM has asked FERC to waive it and to "

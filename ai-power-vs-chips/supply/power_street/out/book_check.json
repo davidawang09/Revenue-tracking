@@ -1,5 +1,5 @@
 {
- "_about": "WP77 (2026-12-19): one view across the ten names of the market checks: the buyer's return a year at today's price on our map, k = 0 and kept, against a 10% hurdle; by world; pairs that hold in every world. See book_check.py. Returns E (from the check outputs); groups, pairs and stances I.",
+ "_about": "WP77 (2026-12-19): one view across the ten names of the market checks: the buyer's return a year at today's price on our map, k = 0 and kept, against a 10% hurdle; by world; pairs that hold in every world. WP78 adds the entry levels (lv: the value per share at the hurdle; move_pct: the price move to each level). See book_check.py. Returns E (from the check outputs); groups, pairs and stances I.",
  "as_of": "2026-12-19",
  "hurdle": 0.1,
  "hurdle_basis": "The cost of equity that the Nvidia, Broadcom, Vertiv, plant-owner and memory checks use (10%). The turbine check values the enterprise at a central 9% and also gives k at 10% (WP77). One rate for all ten names: a screen, not each company's cost of capital (I). The plant owners carry debt and NRG is mostly retail power, which the market prices at a higher return.",
@@ -78,7 +78,27 @@
    "section": "m3xvjp5kpc2.598498",
    "on_the_line": false,
    "stance_short": "No position on the capacity rent: most of its cash flow is retail power",
-   "test_short": "PJM's 2029/30 result, 22 December"
+   "test_short": "PJM's 2029/30 result, 22 December",
+   "lv": {
+    "k0": 155.7263,
+    "kept": 171.284,
+    "worlds_k0": {
+     "caps_arrives": 155.7263,
+     "ample_arrives": 155.7263,
+     "ample_slow": 155.7263,
+     "caps_slow": 155.7263
+    },
+    "weighted_k0": 155.7263,
+    "worst_k0": 155.7263,
+    "worst_world": "caps_arrives"
+   },
+   "level_group": "clears",
+   "move_pct": {
+    "k0": 60.0,
+    "kept": 76.0,
+    "weighted_k0": 60.0,
+    "worst_k0": 60.0
+   }
   },
   "tln": {
    "rank": 2,
@@ -142,7 +162,27 @@
    "section": "m3xvjp5kpc2.598498",
    "on_the_line": false,
    "stance_short": "The variant, and the most exposed; low conviction",
-   "test_short": "PJM's 2029/30 result, 22 December"
+   "test_short": "PJM's 2029/30 result, 22 December",
+   "lv": {
+    "k0": 437.8453,
+    "kept": 549.6277,
+    "worlds_k0": {
+     "caps_arrives": 437.8453,
+     "ample_arrives": 437.8453,
+     "ample_slow": 437.8453,
+     "caps_slow": 437.8453
+    },
+    "weighted_k0": 437.8453,
+    "worst_k0": 437.8453,
+    "worst_world": "caps_arrives"
+   },
+   "level_group": "clears",
+   "move_pct": {
+    "k0": 16.0,
+    "kept": 45.0,
+    "weighted_k0": 16.0,
+    "worst_k0": 16.0
+   }
   },
   "sie": {
    "rank": 3,
@@ -209,7 +249,27 @@
    "section": "m3xvjp5kpc2.585023",
    "on_the_line": false,
    "stance_short": "Only as a pair over GE Vernova; low conviction",
-   "test_short": "Q1 FY2027 results, February 2027"
+   "test_short": "Q1 FY2027 results, February 2027",
+   "lv": {
+    "k0": 138.7211,
+    "kept": 163.4095,
+    "worlds_k0": {
+     "caps_arrives": 138.7211,
+     "ample_arrives": 138.7211,
+     "ample_slow": 138.7211,
+     "caps_slow": 138.7211
+    },
+    "weighted_k0": 138.7211,
+    "worst_k0": 138.7211,
+    "worst_world": "caps_arrives"
+   },
+   "level_group": "clears",
+   "move_pct": {
+    "k0": 13.0,
+    "kept": 33.0,
+    "weighted_k0": 13.0,
+    "worst_k0": 13.0
+   }
   },
   "vst": {
    "rank": 4,
@@ -273,7 +333,27 @@
    "section": "m3xvjp5kpc2.598498",
    "on_the_line": false,
    "stance_short": "The variant; low conviction",
-   "test_short": "PJM's 2029/30 result, 22 December"
+   "test_short": "PJM's 2029/30 result, 22 December",
+   "lv": {
+    "k0": 139.146,
+    "kept": 157.5716,
+    "worlds_k0": {
+     "caps_arrives": 139.146,
+     "ample_arrives": 139.146,
+     "ample_slow": 139.146,
+     "caps_slow": 139.146
+    },
+    "weighted_k0": 139.146,
+    "worst_k0": 139.146,
+    "worst_world": "caps_arrives"
+   },
+   "level_group": "clears",
+   "move_pct": {
+    "k0": 2.0,
+    "kept": 15.0,
+    "weighted_k0": 2.0,
+    "worst_k0": 2.0
+   }
   },
   "nvda": {
    "rank": 5,
@@ -340,7 +420,27 @@
    "section": "m3xvjp5kpc2.607070",
    "on_the_line": false,
    "stance_short": "No position; the edge is small",
-   "test_short": "Q4 FY2027 results, late February 2027"
+   "test_short": "Q4 FY2027 results, late February 2027",
+   "lv": {
+    "k0": 105.3672,
+    "kept": 129.7359,
+    "worlds_k0": {
+     "caps_arrives": 103.7596,
+     "ample_arrives": 126.256,
+     "ample_slow": 110.2327,
+     "caps_slow": 95.2853
+    },
+    "weighted_k0": 109.728,
+    "worst_k0": 95.2853,
+    "worst_world": "caps_slow"
+   },
+   "level_group": "only_if_rent_lasts",
+   "move_pct": {
+    "k0": -12.0,
+    "kept": 9.0,
+    "weighted_k0": -8.0,
+    "worst_k0": -20.0
+   }
   },
   "mu": {
    "rank": 6,
@@ -404,7 +504,27 @@
    "section": "m3xvjp5kpc2.410750",
    "on_the_line": false,
    "stance_short": "No position",
-   "test_short": "The price after the 17 December results, from 22 December"
+   "test_short": "The price after the 17 December results, from 22 December",
+   "lv": {
+    "k0": 609.5234,
+    "kept": 1544.002,
+    "worlds_k0": {
+     "caps_arrives": 609.5234,
+     "ample_arrives": 957.3549,
+     "ample_slow": 609.5234,
+     "caps_slow": 504.9219
+    },
+    "weighted_k0": 691.1283,
+    "worst_k0": 504.9219,
+    "worst_world": "caps_slow"
+   },
+   "level_group": "only_if_rent_lasts",
+   "move_pct": {
+    "k0": -10.0,
+    "kept": 128.0,
+    "weighted_k0": 2.0,
+    "worst_k0": -26.0
+   }
   },
   "gev": {
    "rank": 7,
@@ -471,7 +591,27 @@
    "section": "m3xvjp5kpc2.585023",
    "on_the_line": false,
    "stance_short": "No new long",
-   "test_short": "Q4 2026 results, from 28 January 2027"
+   "test_short": "Q4 2026 results, from 28 January 2027",
+   "lv": {
+    "k0": 459.4725,
+    "kept": 649.7846,
+    "worlds_k0": {
+     "caps_arrives": 459.4725,
+     "ample_arrives": 459.4725,
+     "ample_slow": 459.4725,
+     "caps_slow": 459.4725
+    },
+    "weighted_k0": 459.4725,
+    "worst_k0": 459.4725,
+    "worst_world": "caps_arrives"
+   },
+   "level_group": "does_not_clear",
+   "move_pct": {
+    "k0": -38.0,
+    "kept": -13.0,
+    "weighted_k0": -38.0,
+    "worst_k0": -38.0
+   }
   },
   "ceg": {
    "rank": 8,
@@ -535,7 +675,27 @@
    "section": "m3xvjp5kpc2.598498",
    "on_the_line": false,
    "stance_short": "No position: the price rests on nuclear contracts",
-   "test_short": "PJM's 2029/30 result, 22 December"
+   "test_short": "PJM's 2029/30 result, 22 December",
+   "lv": {
+    "k0": 160.4534,
+    "kept": 185.4204,
+    "worlds_k0": {
+     "caps_arrives": 160.4534,
+     "ample_arrives": 160.4534,
+     "ample_slow": 160.4534,
+     "caps_slow": 160.4534
+    },
+    "weighted_k0": 160.4534,
+    "worst_k0": 160.4534,
+    "worst_world": "caps_arrives"
+   },
+   "level_group": "does_not_clear",
+   "move_pct": {
+    "k0": -34.0,
+    "kept": -24.0,
+    "weighted_k0": -34.0,
+    "worst_k0": -34.0
+   }
   },
   "avgo": {
    "rank": 9,
@@ -602,7 +762,27 @@
    "section": "m3xvjp5kpc2.619619",
    "on_the_line": false,
    "stance_short": "No new long; no short on valuation alone",
-   "test_short": "Q1 FY2027 results, early March 2027"
+   "test_short": "Q1 FY2027 results, early March 2027",
+   "lv": {
+    "k0": 230.6516,
+    "kept": 379.7739,
+    "worlds_k0": {
+     "caps_arrives": 226.5962,
+     "ample_arrives": 266.7539,
+     "ample_slow": 227.5795,
+     "caps_slow": 201.2494
+    },
+    "weighted_k0": 233.618,
+    "worst_k0": 201.2494,
+    "worst_world": "caps_slow"
+   },
+   "level_group": "does_not_clear",
+   "move_pct": {
+    "k0": -41.0,
+    "kept": -3.0,
+    "weighted_k0": -40.0,
+    "worst_k0": -49.0
+   }
   },
   "vrt": {
    "rank": 10,
@@ -669,7 +849,27 @@
    "section": "m3xvjp5kpc2.633645",
    "on_the_line": false,
    "stance_short": "No long; no short before the guide",
-   "test_short": "Q4 2026 results and the 2027 guide, February 2027"
+   "test_short": "Q4 2026 results and the 2027 guide, February 2027",
+   "lv": {
+    "k0": 78.3176,
+    "kept": 115.6777,
+    "worlds_k0": {
+     "caps_arrives": 79.2239,
+     "ample_arrives": 79.2239,
+     "ample_slow": 57.1529,
+     "caps_slow": 57.1529
+    },
+    "weighted_k0": 71.499,
+    "worst_k0": 57.1529,
+    "worst_world": "ample_slow"
+   },
+   "level_group": "does_not_clear",
+   "move_pct": {
+    "k0": -57.0,
+    "kept": -36.0,
+    "weighted_k0": -60.0,
+    "worst_k0": -68.0
+   }
   }
  },
  "groups": {
@@ -1355,6 +1555,24 @@
     "k_scale": "the rent at the cap (our P50 keeps 0.9)",
     "company_pct": null,
     "next_test_when": "22 December 2026, after 4 p.m. ET",
+    "levels": {
+     "k0": 156.0,
+     "kept": 171.0,
+     "worlds_k0": {
+      "caps_arrives": 156.0,
+      "ample_arrives": 156.0,
+      "ample_slow": 156.0,
+      "caps_slow": 156.0
+     },
+     "weighted_k0": 156.0,
+     "worst_k0": 156.0
+    },
+    "move_pct": {
+     "k0": 60.0,
+     "kept": 76.0,
+     "weighted_k0": 60.0,
+     "worst_k0": 60.0
+    },
     "kept_range_pct": [
      16.8,
      18.3
@@ -1418,6 +1636,24 @@
     "k_scale": "the rent at the cap (our P50 keeps 0.9)",
     "company_pct": null,
     "next_test_when": "22 December 2026, after 4 p.m. ET",
+    "levels": {
+     "k0": 438.0,
+     "kept": 550.0,
+     "worlds_k0": {
+      "caps_arrives": 438.0,
+      "ample_arrives": 438.0,
+      "ample_slow": 438.0,
+      "caps_slow": 438.0
+     },
+     "weighted_k0": 438.0,
+     "worst_k0": 438.0
+    },
+    "move_pct": {
+     "k0": 16.0,
+     "kept": 45.0,
+     "weighted_k0": 16.0,
+     "worst_k0": 16.0
+    },
     "kept_range_pct": [
      12.8,
      15.4
@@ -1483,7 +1719,25 @@
      "k0": 11.1,
      "kept": 13.0
     },
-    "next_test_when": "February 2027 (date not set)"
+    "next_test_when": "February 2027 (date not set)",
+    "levels": {
+     "k0": 139.0,
+     "kept": 163.0,
+     "worlds_k0": {
+      "caps_arrives": 139.0,
+      "ample_arrives": 139.0,
+      "ample_slow": 139.0,
+      "caps_slow": 139.0
+     },
+     "weighted_k0": 139.0,
+     "worst_k0": 139.0
+    },
+    "move_pct": {
+     "k0": 13.0,
+     "kept": 33.0,
+     "weighted_k0": 13.0,
+     "worst_k0": 13.0
+    }
    },
    {
     "id": "vst",
@@ -1542,6 +1796,24 @@
     "k_scale": "the rent at the cap (our P50 keeps 0.9)",
     "company_pct": null,
     "next_test_when": "22 December 2026, after 4 p.m. ET",
+    "levels": {
+     "k0": 139.0,
+     "kept": 158.0,
+     "worlds_k0": {
+      "caps_arrives": 139.0,
+      "ample_arrives": 139.0,
+      "ample_slow": 139.0,
+      "caps_slow": 139.0
+     },
+     "weighted_k0": 139.0,
+     "worst_k0": 139.0
+    },
+    "move_pct": {
+     "k0": 2.0,
+     "kept": 15.0,
+     "weighted_k0": 2.0,
+     "worst_k0": 2.0
+    },
     "kept_range_pct": [
      10.9,
      12.2
@@ -1607,7 +1879,25 @@
      "k0": 9.9,
      "kept": 13.0
     },
-    "next_test_when": "late February 2027 (date not set)"
+    "next_test_when": "late February 2027 (date not set)",
+    "levels": {
+     "k0": 105.0,
+     "kept": 130.0,
+     "worlds_k0": {
+      "caps_arrives": 104.0,
+      "ample_arrives": 126.0,
+      "ample_slow": 110.0,
+      "caps_slow": 95.0
+     },
+     "weighted_k0": 110.0,
+     "worst_k0": 95.0
+    },
+    "move_pct": {
+     "k0": -12.0,
+     "kept": 9.0,
+     "weighted_k0": -8.0,
+     "worst_k0": -20.0
+    }
    },
    {
     "id": "mu",
@@ -1666,6 +1956,24 @@
     "k_scale": "the FY2030 rent (EPS above normal)",
     "company_pct": null,
     "next_test_when": "from 22 December 2026; FQ2 in late March 2027",
+    "levels": {
+     "k0": 610.0,
+     "kept": 1544.0,
+     "worlds_k0": {
+      "caps_arrives": 610.0,
+      "ample_arrives": 957.0,
+      "ample_slow": 610.0,
+      "caps_slow": 505.0
+     },
+     "weighted_k0": 691.0,
+     "worst_k0": 505.0
+    },
+    "move_pct": {
+     "k0": -10.0,
+     "kept": 128.0,
+     "weighted_k0": 2.0,
+     "worst_k0": -26.0
+    },
     "weighted_value_pct": {
      "k0": 11.0,
      "kept": 60.5
@@ -1730,7 +2038,25 @@
      "k0": 6.9,
      "kept": 8.2
     },
-    "next_test_when": "from 28 January 2027 (date not set)"
+    "next_test_when": "from 28 January 2027 (date not set)",
+    "levels": {
+     "k0": 459.0,
+     "kept": 650.0,
+     "worlds_k0": {
+      "caps_arrives": 459.0,
+      "ample_arrives": 459.0,
+      "ample_slow": 459.0,
+      "caps_slow": 459.0
+     },
+     "weighted_k0": 459.0,
+     "worst_k0": 459.0
+    },
+    "move_pct": {
+     "k0": -38.0,
+     "kept": -13.0,
+     "weighted_k0": -38.0,
+     "worst_k0": -38.0
+    }
    },
    {
     "id": "ceg",
@@ -1789,6 +2115,24 @@
     "k_scale": "the rent at the cap (our P50 keeps 0.9)",
     "company_pct": null,
     "next_test_when": "22 December 2026, after 4 p.m. ET",
+    "levels": {
+     "k0": 160.0,
+     "kept": 185.0,
+     "worlds_k0": {
+      "caps_arrives": 160.0,
+      "ample_arrives": 160.0,
+      "ample_slow": 160.0,
+      "caps_slow": 160.0
+     },
+     "weighted_k0": 160.0,
+     "worst_k0": 160.0
+    },
+    "move_pct": {
+     "k0": -34.0,
+     "kept": -24.0,
+     "weighted_k0": -34.0,
+     "worst_k0": -34.0
+    },
     "kept_range_pct": [
      7.4,
      8.5
@@ -1854,7 +2198,25 @@
      "k0": 7.8,
      "kept": 11.8
     },
-    "next_test_when": "early March 2027 (date not set)"
+    "next_test_when": "early March 2027 (date not set)",
+    "levels": {
+     "k0": 231.0,
+     "kept": 380.0,
+     "worlds_k0": {
+      "caps_arrives": 227.0,
+      "ample_arrives": 267.0,
+      "ample_slow": 228.0,
+      "caps_slow": 201.0
+     },
+     "weighted_k0": 234.0,
+     "worst_k0": 201.0
+    },
+    "move_pct": {
+     "k0": -41.0,
+     "kept": -3.0,
+     "weighted_k0": -40.0,
+     "worst_k0": -49.0
+    }
    },
    {
     "id": "vrt",
@@ -1915,7 +2277,25 @@
      "k0": 6.1,
      "kept": 10.0
     },
-    "next_test_when": "February 2027 (date not set)"
+    "next_test_when": "February 2027 (date not set)",
+    "levels": {
+     "k0": 78.0,
+     "kept": 116.0,
+     "worlds_k0": {
+      "caps_arrives": 79.0,
+      "ample_arrives": 79.0,
+      "ample_slow": 57.0,
+      "caps_slow": 57.0
+     },
+     "weighted_k0": 71.0,
+     "worst_k0": 57.0
+    },
+    "move_pct": {
+     "k0": -57.0,
+     "kept": -36.0,
+     "weighted_k0": -60.0,
+     "worst_k0": -68.0
+    }
    }
   ],
   "side_mean_k0_by_world_pct": {
@@ -1952,7 +2332,12 @@
   "no_deciding_return_on_the_hurdle": true,
   "next_tests_not_before_as_of": true,
   "range_brackets_p50_at_k0": true,
-  "pairs_are_strict_in_every_world": true
+  "pairs_are_strict_in_every_world": true,
+  "wp78_groups_from_the_levels_match_the_returns": true,
+  "wp78_lowest_level_in_the_worst_return_world": true,
+  "wp78_kept_level_above_the_k0_level": true,
+  "wp78_weighted_level_inside_the_world_range": true,
+  "wp78_shown_levels_match_the_raw": true
  },
  "checks_failed": []
 }

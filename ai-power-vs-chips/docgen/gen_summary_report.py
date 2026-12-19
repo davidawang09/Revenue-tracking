@@ -1006,6 +1006,7 @@ def sec_decision():
 {pos}
 <p class="note aft">The rent numbers show who earns the scarcity, not what the market already pays for it. Sections 1, 4 and 5 compare it with prices for credit, for the turbine makers, the PJM plant owners, Nvidia, Broadcom and Vertiv, and for the memory makers; we have not done this for the other stocks.</p>
 {book_block()}
+{levels_block()}
 <h3>Where we differ from the Street</h3>
 <p>{lb('E')} <b>We see less money for chips than the Street does.</b> Buyers’ budgets fund about ${hue(n7['funded_b_p10_p50_p90'][1])}B of Nvidia data-center revenue in calendar 2027 and ${hue(n8['funded_b_p10_p50_p90'][1])}B in 2028.</p>
 <ul class="pts">
@@ -1746,6 +1747,93 @@ def book_block():
 <li><b>Two pairs hold in every world on our map</b> {lb('I')}. Nvidia over Broadcom: {hu(na['min_gap_pct']['k0'], 1)}{NDASH}{hu(na['max_gap_k0_pct'], 1)} points a year at k = 0 in each world, and {hu(na['company_views_pct']['k0'], 1)} points on each company{RSQ}s own outlook; it fails when Broadcom meets its own outlook with the rent kept ({p1(av['company_pct']['kept'])}, against {p1(nv['kept_pct'])} for Nvidia on our path). Siemens Energy over GE Vernova: {hu(sg_['min_gap_pct']['k0'], 1)} points in every world and {hu(sg_['company_views_pct']['k0'], 1)} on their own margins, and it holds when GE Vernova meets its own margins. Conviction is low on both.</li>
 <li><b>Micron has the most torque to the world</b> {lb('I')}: {p1(mu['k0_pct'])} a year at k = 0 on our P50, {p1(mu['worlds_pct']['ample_arrives']['k0'])} when money is ample and power arrives (the memory shortage lasts to 2030) and {p1(mu['worlds_pct']['caps_slow']['k0'])} when money caps chips and power is slow. The weighted mean is {p1(mu['weighted_pct']['k0'])}, but one world carries it (a spread of {hu(mu['world_spread_k0_pct'], 1)} points), so the stance stays no position.</li>
 <li><b>What to do</b> {lb('I')}. No new outright long in the {WORD[len(BOOK['groups']['only_if_rent_lasts']['names']) + len(BOOK['groups']['does_not_clear']['names'])].lower()} names that miss 10% with no rent after our path: {names('only_if_rent_lasts')} need part of their rent to last, and {names('does_not_clear')} miss 10% even with it kept. The {WORD[len(BOOK['groups']['clears']['names'])].lower()} that clear do so on locked rent and other businesses: Siemens Energy only as a pair over GE Vernova, and the plant owners{RSQ} variant (Vistra, Talen) waits on PJM{RSQ}s result of 22 December. Refresh the old prices before acting on any row. <b>Conviction:</b> medium that the three groups hold; low on each pair.</li>
+</ul>"""
+
+
+def levels_block():
+    """Entry levels for the checked names (WP78): the value per share at the 10% hurdle from each check, as a buy level (no rent
+    after our path, our P50, with the world-weighted and the worst world's level) and a walk-away level (the rent kept), and the
+    move from the price to each (from the display block of book_check.json, each rounded once from the raw values; the PJM
+    bullet reads the levels in the reading rule of ipp_check.json)."""
+    d, N = BOOK["display"], BOOK["names"]
+    R = {x["id"]: x for x in d["rows"]}
+    WL = {"Money caps chips, power is slow": "when money caps chips and power is slow", "power is slow": "when power is slow"}
+    LINK = {"nvda": "nvda-street", "avgo": "avgo-street", "vrt": "vrt-street", "gev": "turbine-street", "sie": "turbine-street",
+            "ceg": "ipp-street", "vst": "ipp-street", "tln": "ipp-street", "nrg": "ipp-street", "mu": "memory-street"}
+    STAR = ("ceg", "vst", "tln", "nrg", "mu")
+    GL = {"clears": "Price below the buy level", "only_if_rent_lasts": "Price between the two levels",
+          "does_not_clear": "Price above the walk-away level"}
+    WORD = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine"}
+
+    def cur(i):
+        return "EUR " if R[i]["currency"].startswith("EUR") else "$"
+
+    def lv(i, k):
+        return cur(i) + hu(R[i]["levels"][k], 0)
+
+    def mv(i, k):
+        return sg(R[i]["move_pct"][k], 0) + "%"
+
+    def price(i):
+        x = R[i]
+        v = Decimal(str(x["price"]))
+        txt = cur(i) + hu(v, 0 if v == v.to_integral_value() else 2)
+        return f"{txt} ({_ts_date(x['price_date'])}{', estimate' if N[i]['price_label'] == 'E' else ''})"
+
+    for x in d["rows"]:                     # the groups by level are the groups by return (book_check checks it)
+        assert x["group"] == N[x["id"]]["level_group"], x["id"]
+    rows, last = [], None
+    for x in d["rows"]:
+        i = x["id"]
+        if x["group"] != last:
+            rows.append(GL[x["group"]])
+            last = x["group"]
+        if x["worst_label"] == "the same in all four":
+            b, m = f"{lv(i, 'k0')} (the same in all four)", mv(i, "k0")
+        else:
+            b = f"{lv(i, 'k0')} ({lv(i, 'weighted_k0')}; {lv(i, 'worst_k0')} {WL[x['worst_label']]})"
+            m = f"{mv(i, 'k0')} ({mv(i, 'weighted_k0')}; {mv(i, 'worst_k0')})"
+        rows.append([f'<a href="#{LINK[i]}">{x["name"]}</a>, {price(i)}', b, m, lv(i, "kept") + ("*" if i in STAR else ""),
+                     mv(i, "kept")])
+    t = table(["Name, price (date)", f"Buy level: no rent after our path, P50 (weighted; worst world) {lb('E')}",
+               f"Move to the buy level {lb('E')}", f"Walk-away level: rent kept {lb('E')}", f"Move to the walk-away level {lb('E')}"],
+              rows, num=(2, 3, 4), colw=["25%", "31%", "16%", "13%", "15%"])
+    G = {g: [x["id"] for x in d["rows"] if x["group"] == g] for g in GL}
+    nv, mu, vs, av = R["nvda"], R["mu"], R["vst"], R["avgo"]
+    assert vs["group"] == "clears" and av["group"] == "does_not_clear" and set(G["only_if_rent_lasts"]) == {"nvda", "mu"}
+    assert nv["levels"]["worst_k0"] < nv["levels"]["k0"] < nv["levels"]["weighted_k0"]
+    assert mu["levels"]["worst_k0"] < mu["levels"]["k0"] < mu["price"] < mu["levels"]["weighted_k0"]
+    far = [-R[i]["move_pct"]["k0"] for i in G["does_not_clear"]]
+    far_kept = [-R[i]["move_pct"]["kept"] for i in G["does_not_clear"] if i != "avgo"]
+    assert min(far) > 0 and min(far_kept) > 0
+    age = N["vst"]["price_age_days"]
+    ipd = IP["display"]["companies"]
+    cap_, flo_ = "325", "175"
+    dmax = max(ipd[c]["rule_level_k0"][cap_] - ipd[c]["rule_level_k0"][flo_] for c in ("ceg", "vst", "tln", "nrg"))
+    assert all(ipd[c]["rule_level_k0"][cap_] == R[c]["levels"]["k0"] for c in ("ceg", "vst", "tln", "nrg"))
+    assert all(ipd[c]["rule_level_signal"][cap_] == R[c]["levels"]["kept"] for c in ("ceg", "vst", "tln", "nrg"))
+    assert ipd["vst"]["rule_level_k0"][flo_] > vs["price"]
+    for c in ("ceg", "vst", "tln", "nrg"):           # "no clearing price in the rule moves a plant owner into another group"
+        for row in IP["companies"][c]["reading_rule_2029_30"].values():
+            px = IP["companies"][c]["price"]
+            g_ = "clears" if px <= row["level_k0"] else ("does_not_clear" if px > row["level_signal"] else "only_if_rent_lasts")
+            assert g_ == R[c]["group"], (c, row["price"], g_)
+
+    def rl(c, key, p):
+        return "$" + hu(ipd[c][key][p], 0)
+
+    nm = lambda ids: ", ".join(R[i]["name"] for i in ids[:-1]) + " and " + R[ids[-1]]["name"]
+    return f"""
+<h3 id="levels">Entry levels for the checked names (as of {AS_OF})</h3>
+<p>{lb('I')} <b>{WORD[len(G['clears'])]} of the ten names trade below their buy level, and {WORD[len(G['does_not_clear'])].lower()} trade above their walk-away level. {nm(G['only_if_rent_lasts'])} sit between their two levels: on our map Nvidia is a buy at {lv('nvda', 'worst_k0')}{NDASH}{hu(nv['levels']['weighted_k0'], 0)} and Micron at {lv('mu', 'worst_k0')}{NDASH}{hu(mu['levels']['k0'], 0)}. Two calls sit near a line: Vistra{RSQ}s price is {hu(vs['move_pct']['k0'], 0)}% below its buy level, and Broadcom{RSQ}s is {hu(-av['move_pct']['kept'], 0)}% above its walk-away level.</b> The buy level is the most a buyer can pay and still earn {pc(BOOK['hurdle'])} a year with no scarcity rent after our path (k = 0, our P50). The walk-away level is the price above which a buyer earns less than {pc(BOOK['hurdle'])} a year even if the rent is kept for good. Each level is the value per share at {pc(BOOK['hurdle'])} a year from the name{RSQ}s own market check, so it does not depend on the price: the levels stay valid when prices move, but the moves to them do not. The levels give the same three groups as the returns above.</p>
+{keep(t)}
+<p class="note aft">* For the plant owners the walk-away level is our P50 held (0.9 of the capacity rent at the cap kept after the collar), and all their levels rest on the companies{RSQ} own cash-flow guides, which our map does not test. Micron{RSQ}s walk-away level is a sale at the end of fiscal 2030 at 10{TIMES} earnings that stay at the fiscal 2030 level: an upper bound, not a case. Each move is rounded once from the raw level. Source: <code>supply/power_street/out/book_check.json</code>.</p>
+<ul>
+<li><b>Two calls sit near a line</b> {lb('I')}. Vistra{RSQ}s price is {hu(vs['move_pct']['k0'], 0)}% below its buy level, and the price is {age} days old: a {hu(vs['move_pct']['k0'], 0)}% rise puts Vistra in {LDQ}clears 10% only if the rent lasts{RDQ}. Broadcom{RSQ}s price is {hu(-av['move_pct']['kept'], 0)}% above its walk-away level: a {hu(-av['move_pct']['kept'], 0)}% fall puts Broadcom in the same group. Refresh these two prices first.</li>
+<li><b>The two names between their levels have a zone, not one price</b> {lb('I')}. Nvidia: no position above {lv('nvda', 'weighted_k0')}; scale in from {lv('nvda', 'weighted_k0')} (weighted over the four worlds) through {lv('nvda', 'k0')} (our P50) to {lv('nvda', 'worst_k0')} (money caps chips and power is slow). Micron: start at {lv('mu', 'k0')}, not at the weighted {lv('mu', 'weighted_k0')}, because one world carries that level ({cur('mu')}{hu(mu['levels']['worlds_k0']['ample_arrives'], 0)} a share when money is ample and power arrives); full size at {lv('mu', 'worst_k0')}.</li>
+<li><b>Four names are far from their levels</b> {lb('I')}. {nm(G['does_not_clear'])} need falls of {hu(min(far), 0)}{NDASH}{hu(max(far), 0)}% to reach their buy levels, and {nm([i for i in G['does_not_clear'] if i != 'avgo'])} need falls of {hu(min(far_kept), 0)}{NDASH}{hu(max(far_kept), 0)}% only to reach their walk-away levels. A stock can stay above its walk-away level for years when the market asks less than 10% a year; Constellation{RSQ}s nuclear contracts are the clear case. So these are not short signals on their own: the stances above stand.</li>
+<li><b>PJM{RSQ}s result on 22 December moves the plant owners{RSQ} buy levels by ${hu(dmax, 0)} a share or less</b> {lb('E')}. A clear at the ${flo_} floor in place of the ${cap_} cap takes Vistra from {rl('vst', 'rule_level_k0', cap_)} to {rl('vst', 'rule_level_k0', flo_)} (its price: ${hu(vs['price'], 2)}), Talen from {rl('tln', 'rule_level_k0', cap_)} to {rl('tln', 'rule_level_k0', flo_)}, NRG from {rl('nrg', 'rule_level_k0', cap_)} to {rl('nrg', 'rule_level_k0', flo_)} and Constellation from {rl('ceg', 'rule_level_k0', cap_)} to {rl('ceg', 'rule_level_k0', flo_)}. A low clear also signals less rent after the collar, and on that signal the walk-away levels fall more: Vistra from {rl('vst', 'rule_level_signal', cap_)} to {rl('vst', 'rule_level_signal', flo_)} and Talen from {rl('tln', 'rule_level_signal', cap_)} to {rl('tln', 'rule_level_signal', flo_)}. No clearing price from ${flo_} to ${cap_} moves a plant owner into another group.</li>
+<li><b>What to do</b> {lb('I')}. Use the levels as limit prices on our map, not as price targets; the stances do not change. <b>Conviction:</b> medium on the order of the names; low on each level, because each level rests on its own check{RSQ}s inputs (mostly from search text) and on one {pc(BOOK['hurdle'])} hurdle.</li>
 </ul>"""
 
 

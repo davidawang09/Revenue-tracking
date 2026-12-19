@@ -588,6 +588,52 @@
   "irr_k0": 0.0664,
   "irr_k1": 0.1012
  },
+ "levels_at_hurdle": {
+  "_about": "WP78: the value per share at the hurdle (10%) on each path, with k = 0 and k = 1, and its probability-weighted mean over the worlds: the price at or below which a buyer earns at least 10% a year on that path. It does not depend on the price. E.",
+  "per_share": {
+   "money": {
+    "k0": 230.6516,
+    "k1": 379.7739
+   },
+   "money_p10": {
+    "k0": 200.2228,
+    "k1": 320.4403
+   },
+   "money_p90": {
+    "k0": 265.2134,
+    "k1": 447.1821
+   },
+   "rent_link": {
+    "k0": 243.9306,
+    "k1": 405.2271
+   },
+   "w_caps_arrives": {
+    "k0": 226.5962,
+    "k1": 370.8192
+   },
+   "w_ample_arrives": {
+    "k0": 266.7539,
+    "k1": 532.8135
+   },
+   "w_ample_slow": {
+    "k0": 227.5795,
+    "k1": 366.6843
+   },
+   "w_caps_slow": {
+    "k0": 201.2494,
+    "k1": 280.4924
+   },
+   "outlook": {
+    "k0": 285.4807,
+    "k1": 489.2393
+   }
+  },
+  "worlds_weighted": {
+   "k0": 233.618,
+   "k1": 400.1634
+  },
+  "worst_world_k0": "caps_slow"
+ },
  "parts_of_price_b": {
   "normal_business_b": 989.3,
   "rent_2027_2030_b": 147.8,
@@ -886,6 +932,48 @@
    "w_ample_slow": 1.18,
    "w_caps_slow": 2.4,
    "outlook": 0.52
+  },
+  "levels": {
+   "money": {
+    "k0": 231.0,
+    "k1": 380.0
+   },
+   "money_p10": {
+    "k0": 200.0,
+    "k1": 320.0
+   },
+   "money_p90": {
+    "k0": 265.0,
+    "k1": 447.0
+   },
+   "rent_link": {
+    "k0": 244.0,
+    "k1": 405.0
+   },
+   "w_caps_arrives": {
+    "k0": 227.0,
+    "k1": 371.0
+   },
+   "w_ample_arrives": {
+    "k0": 267.0,
+    "k1": 533.0
+   },
+   "w_ample_slow": {
+    "k0": 228.0,
+    "k1": 367.0
+   },
+   "w_caps_slow": {
+    "k0": 201.0,
+    "k1": 280.0
+   },
+   "outlook": {
+    "k0": 285.0,
+    "k1": 489.0
+   }
+  },
+  "levels_worlds_weighted": {
+   "k0": 234.0,
+   "k1": 400.0
   },
   "k_reading_money": "about the 2030 AI rent kept for good",
   "steady_ai_margin_pct": {
@@ -1310,6 +1398,48 @@
    "check": "the worlds' probabilities sum to 1",
    "ok": true,
    "detail": 1.0
+  },
+  {
+   "check": "WP78: the price is at or below a path's level exactly when the return on that path is at or above the hurdle",
+   "ok": true,
+   "detail": {
+    "money": [
+     230.65,
+     379.77
+    ],
+    "money_p10": [
+     200.22,
+     320.44
+    ],
+    "money_p90": [
+     265.21,
+     447.18
+    ],
+    "rent_link": [
+     243.93,
+     405.23
+    ],
+    "w_caps_arrives": [
+     226.6,
+     370.82
+    ],
+    "w_ample_arrives": [
+     266.75,
+     532.81
+    ],
+    "w_ample_slow": [
+     227.58,
+     366.68
+    ],
+    "w_caps_slow": [
+     201.25,
+     280.49
+    ],
+    "outlook": [
+     285.48,
+     489.24
+    ]
+   }
   }
  ],
  "checks_failed": []

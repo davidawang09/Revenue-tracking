@@ -29,6 +29,12 @@ Method
      Siemens Energy: their own margins), the pair is also read on the company views, and on the cross case (A on our
      path, B on its own view), which is the way the pair fails.
   7. Prices older than stale_days at as_of are flagged; a deciding return within near_hurdle of 10% is flagged.
+  8. Entry levels (WP78): each check's value per share at the 10% hurdle. The buy level is the value with no rent after
+     our path (k = 0) on our P50: at or below it a buyer earns at least 10% a year with no rent after the path. The
+     walk-away level is the value with the rent kept: above it the buyer earns less than 10% even if the rent is kept
+     for good. Also the probability-weighted level over the four worlds and the worst world's level, at k = 0. The
+     levels do not depend on the price; the groups from the levels must match the groups from the returns. The move to
+     a level is level / price - 1, from the raw levels (4 places in each check's JSON), rounded half-up once.
   Numbers shown are each check's display values (rounded half-up once from its raw values); the points that a
   return depends on the rent lasting are the difference of the two shown returns.
 
@@ -201,6 +207,46 @@ def read_memory(nm):
     }
 
 
+def levels_of(nm):
+    """WP78: entry levels from the check: the value per share at the 10% hurdle with no rent after the path (k = 0) on our
+    P50, by world and probability-weighted, and with the rent kept. raw: 4 places from the check's JSON; shown: the check's
+    display values (rounded half-up once from its raw values)."""
+    c = nm["check"]
+    if c in ("nvda", "avgo", "vrt"):
+        d = CHK[c]
+        lr, ds = d["levels_at_hurdle"], d["display"]
+        p50 = "lead" if c == "vrt" else "money"
+        if c == "vrt":
+            of = {w: g for g, ws in d["rent_model"]["world_groups"].items() for w in ws}
+        else:
+            of = {w: "w_" + w for w in WORLDS}
+        raw = {"k0": lr["per_share"][p50]["k0"], "kept": lr["per_share"][p50]["k1"],
+               "worlds_k0": {w: lr["per_share"][of[w]]["k0"] for w in WORLDS}, "weighted_k0": lr["worlds_weighted"]["k0"]}
+        shown = {"k0": ds["levels"][p50]["k0"], "kept": ds["levels"][p50]["k1"],
+                 "worlds_k0": {w: ds["levels"][of[w]]["k0"] for w in WORLDS}, "weighted_k0": ds["levels_worlds_weighted"]["k0"]}
+    elif c == "turbine":
+        lr = CHK["turbine"][nm["co"]]["levels_at_hurdle"]["ours_p50"]
+        ds = CHK["turbine"]["display"][nm["co"]]["levels"]["ours_p50"]
+        raw = {"k0": lr["k0"], "kept": lr["k1"], "worlds_k0": {w: lr["k0"] for w in WORLDS}, "weighted_k0": lr["k0"]}
+        shown = {"k0": ds["k0"], "kept": ds["k1"], "worlds_k0": {w: ds["k0"] for w in WORLDS}, "weighted_k0": ds["k0"]}
+    elif c == "ipp":
+        lr = CHK["ipp"]["levels_at_hurdle"]["per_share"][nm["co"]]
+        ds = CHK["ipp"]["display"]["companies"][nm["co"]]["levels"]
+        raw = {"k0": lr["k0"], "kept": lr["ours_p50"], "worlds_k0": {w: lr["k0"] for w in WORLDS}, "weighted_k0": lr["k0"]}
+        shown = {"k0": ds["k0"], "kept": ds["ours_p50"], "worlds_k0": {w: ds["k0"] for w in WORLDS}, "weighted_k0": ds["k0"]}
+    else:
+        lv = MEM["fiscal_2029_2030"]["buyer_return_at_price"]["levels_at_hurdle"]
+        ds = lv["display"]
+        raw = {"k0": lv["by_case"]["base"]["normal"], "kept": lv["by_case"]["base"]["hold"],
+               "worlds_k0": {w: lv["by_world"][w]["normal"] for w in WORLDS}, "weighted_k0": lv["worlds_weighted"]["normal"]}
+        shown = {"k0": ds["by_case"]["base"]["normal"], "kept": ds["by_case"]["base"]["hold"],
+                 "worlds_k0": {w: ds["by_world"][w]["normal"] for w in WORLDS}, "weighted_k0": ds["worlds_weighted"]["normal"]}
+    raw["worst_k0"] = min(raw["worlds_k0"].values())
+    raw["worst_world"] = min(WORLDS, key=lambda w: raw["worlds_k0"][w])
+    shown["worst_k0"] = min(shown["worlds_k0"].values())      # half-up rounding keeps the order, so this is the worst level shown
+    return {"lv": raw, "lv_disp": shown}
+
+
 ROWS = {}
 for nm in IN["names"]:
     if nm["check"] in ("nvda", "avgo"):
@@ -217,6 +263,7 @@ for nm in IN["names"]:
                                  "next_test_month", "stance", "section", "stance_short", "test_short")})
     if "price_note" in nm:
         x["price_note"] = nm["price_note"]
+    x.update(levels_of(nm))
     ROWS[nm["id"]] = x
 
 # ------------------------------------------------------------------ groups, worlds, pairs
@@ -242,6 +289,12 @@ for i, x in ROWS.items():
 ORDER = sorted(ROWS, key=lambda i: ([g for g, _ in GROUPS].index(ROWS[i]["group"]), -ROWS[i]["k0"], -ROWS[i]["kept"]))
 for n, i in enumerate(ORDER, 1):
     ROWS[i]["rank"] = n
+# WP78: entry levels against the price. The move to a level is level / price - 1, from the raw levels, rounded half-up once.
+LV_KEYS = ("k0", "kept", "weighted_k0", "worst_k0")
+for i, x in ROWS.items():
+    lv, pr = x["lv"], x["price"]
+    x["level_group"] = "clears" if pr <= lv["k0"] else ("only_if_rent_lasts" if pr <= lv["kept"] else "does_not_clear")
+    x["move_pct"] = {k: r(100 * (lv[k] / pr - 1), 0) for k in LV_KEYS}
 
 
 def beats(a, b):
@@ -300,6 +353,13 @@ checks["no_deciding_return_on_the_hurdle"] = not any(x["on_the_line"] for x in R
 checks["next_tests_not_before_as_of"] = all(x["next_test_month"] >= IN["as_of"][:7] for x in ROWS.values())
 checks["range_brackets_p50_at_k0"] = all(x["range"][0] - 1e-9 <= x["k0"] <= x["range"][1] + 1e-9 for x in ROWS.values())
 checks["pairs_are_strict_in_every_world"] = all(p["min_gap_pct"]["k0"] >= 0 and p["min_gap_pct"]["kept"] >= 0 for p in PAIRS)
+checks["wp78_groups_from_the_levels_match_the_returns"] = all(x["level_group"] == x["group"] for x in ROWS.values())
+checks["wp78_lowest_level_in_the_worst_return_world"] = all(
+    x["lv"]["worlds_k0"][x["lv"]["worst_world"]] == x["lv"]["worlds_k0"][x["worst_world"]] for x in ROWS.values())
+checks["wp78_kept_level_above_the_k0_level"] = all(x["lv"]["kept"] > x["lv"]["k0"] for x in ROWS.values())
+checks["wp78_weighted_level_inside_the_world_range"] = all(
+    min(x["lv"]["worlds_k0"].values()) - 1e-3 <= x["lv"]["weighted_k0"] <= max(x["lv"]["worlds_k0"].values()) + 1e-3 for x in ROWS.values())
+checks["wp78_shown_levels_match_the_raw"] = all(abs(x["lv_disp"][k] - x["lv"][k]) <= 0.5 + 1e-6 for x in ROWS.values() for k in LV_KEYS)
 failed = [k for k, v in checks.items() if not v]
 
 # ------------------------------------------------------------------ outputs
@@ -314,10 +374,11 @@ worst_world_count = {w: sum(1 for i in ROWS if ROWS[i]["worst_world"] == w and R
 KEEP = ("rank", "ticker", "name", "side", "layer", "rent_link", "group", "price", "currency", "price_date", "price_label", "price_age_days",
         "price_stale", "k0", "kept", "kept_k", "range", "range_basis", "worlds", "weighted", "world_basis", "worst_world", "worst_label", "best_world", "best_label",
         "k_hurdle", "k_scale", "company", "company_basis", "construction", "hurt_most", "next_test", "next_test_when", "next_test_month",
-        "stance", "section", "on_the_line", "stance_short", "test_short")
+        "stance", "section", "on_the_line", "stance_short", "test_short", "lv", "level_group", "move_pct")
 OUT = {
     "_about": "WP77 (2026-12-19): one view across the ten names of the market checks: the buyer's return a year at today's price on "
-              "our map, k = 0 and kept, against a 10% hurdle; by world; pairs that hold in every world. See book_check.py. "
+              "our map, k = 0 and kept, against a 10% hurdle; by world; pairs that hold in every world. WP78 adds the entry levels "
+              "(lv: the value per share at the hurdle; move_pct: the price move to each level). See book_check.py. "
               "Returns E (from the check outputs); groups, pairs and stances I.",
     "as_of": IN["as_of"], "hurdle": H, "hurdle_basis": IN["hurdle_basis"],
     "world_weights": P_WORLD, "world_names": WNAME,
@@ -341,7 +402,8 @@ OUT = {
                   "range_locked": ROWS[i]["range"][0] == ROWS[i]["range"][1],
                   "world_spread_k0_pct": ROWS[i]["world_spread_k0_pct"], "worlds_pct": ROWS[i]["worlds_pct"],
                   "k_hurdle": ROWS[i]["k_hurdle_disp"], "k_scale": ROWS[i]["k_scale"],
-                  "company_pct": ROWS[i]["company_pct"], "next_test_when": ROWS[i]["next_test_when"]}
+                  "company_pct": ROWS[i]["company_pct"], "next_test_when": ROWS[i]["next_test_when"],
+                  "levels": ROWS[i]["lv_disp"], "move_pct": ROWS[i]["move_pct"]}
                  | ({"kept_range_pct": ROWS[i]["kept_range_pct"]} if "kept_range_pct" in ROWS[i] else {})
                  | ({"stake_ai_pct": ROWS[i]["stake_ai_pct"]} if "stake_ai_pct" in ROWS[i] else {})
                  | ({"weighted_value_pct": ROWS[i]["weighted_value_pct"]} if "weighted_value_pct" in ROWS[i] else {})
@@ -379,7 +441,20 @@ for g, t in GROUPS:
             x["rank"], x["name"], x["ticker"], money(x), x["price_date"], ", old" if x["price_stale"] else "",
             pct1(x["k0_pct"]), pct1(x["kept_pct"]), rng, wst, x["k_hurdle_disp"], x["next_test_when"]))
     L.append("")
-L += ["## By world, k = 0", "", "| Name | " + " | ".join("%s (%.1f%%)" % (w, 100 * P_WORLD[w]) for w in WORLDS) + " | Weighted | Basis |",
+L += ["## Entry levels at %.0f%% (WP78)" % (100 * H), "",
+      "The value per share at the hurdle, from each check. At or below the buy level (k = 0, our P50) a buyer earns at least "
+      "%.0f%% a year with no rent after our path; above the walk-away level (the rent kept) the buyer earns less than %.0f%% even "
+      "if the rent is kept for good. The levels do not depend on the price. Move: the price change to reach the level, rounded "
+      "once from the raw levels." % (100 * H, 100 * H), "",
+      "| Name | Price | Buy level, k = 0: P50 (weighted; worst world) | Move to the buy level | Walk-away level, rent kept | Move to the walk-away level |",
+      "|---|---|---|---|---|---|"]
+for i in ORDER:
+    x = ROWS[i]
+    cu, sh = x["currency"], x["lv_disp"]
+    L.append("| %s | %s | %s%s (%s%s; %s%s) | %+d%% | %s%s | %+d%% |" % (
+        x["name"], money(x), cu, "{:,.0f}".format(sh["k0"]), cu, "{:,.0f}".format(sh["weighted_k0"]), cu, "{:,.0f}".format(sh["worst_k0"]),
+        x["move_pct"]["k0"], cu, "{:,.0f}".format(sh["kept"]), x["move_pct"]["kept"]))
+L += ["", "## By world, k = 0", "", "| Name | " + " | ".join("%s (%.1f%%)" % (w, 100 * P_WORLD[w]) for w in WORLDS) + " | Weighted | Basis |",
       "|---|" + "---|" * (len(WORLDS) + 2)]
 for i in ORDER:
     x = ROWS[i]
@@ -422,4 +497,7 @@ for i in ORDER:
         x["worlds_pct"][x["worst_world"]], x["k_hurdle_disp"], " OLD PRICE" if x["price_stale"] else ""))
 print("pairs (same layer):", [(p["long"], p["short"], p["min_gap_pct"], p.get("company_views_pct"), p.get("cross_case_pct")) for p in PAIRS if p["same_layer"]])
 print("side means k0 by world:", side_worlds)
+print("entry levels (k0 P50 / weighted / worst / kept; move to k0 and kept):",
+      {i: [ROWS[i]["lv_disp"][k] for k in ("k0", "weighted_k0", "worst_k0", "kept")] + [ROWS[i]["move_pct"]["k0"], ROWS[i]["move_pct"]["kept"]]
+       for i in ORDER})
 print("checks failed %d" % len(failed), failed)

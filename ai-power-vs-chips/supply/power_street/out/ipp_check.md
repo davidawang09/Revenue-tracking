@@ -33,6 +33,17 @@ Together: 46,818 MW reported, 34% of PJM's cleared 2028/29 capacity; capacity re
 
 Grid of returns (growth 0% / 1% / 2%, price +/-7%, variants): Constellation k = 0 5.5% to 8.2%, our P50 6.5% to 9.2%; Vistra k = 0 8.5% to 12.2%, our P50 9.7% to 13.3%; Talen k = 0 9.9% to 14.1%, our P50 12.2% to 16.7%; NRG k = 0 13.9% to 18.4%, our P50 15.2% to 19.8%.
 
+## Entry levels at 10% (WP78)
+
+The value per share at the hurdle on each path: the price at or below which a buyer earns at least 10% a year on that path. The levels do not depend on the share price.
+
+| Company | Price | normal after the collar (k = 0) | rent model 2030 P10 held (k = 0.5) | rent model 2030 P50 held (k = 0.9) | cap held for good (k = 1) | rent model 2030 P90 held (k = 1.5) | PJM's uncapped 2028/29 price held (k = 2.00) |
+|---|---|---|---|---|---|---|---|
+| Constellation | $243.23 | $160 | $174 | $185 | $188 | $202 | $216 |
+| Vistra | $137.04 | $139 | $149 | $158 | $160 | $170 | $180 |
+| Talen | $378.56 | $438 | $500 | $550 | $562 | $624 | $686 |
+| NRG | $97.08 | $156 | $164 | $171 | $173 | $182 | $190 |
+
 ## What the price pays for at a 10% cost of equity
 
 | Company | k | Reading | Steady capacity price ($/MW-day) | Value at stake after the collar (share of market value) | Each $10/MW-day after the collar | AI part of the stake (x 0.64) | Grid k (27 points) | Share of grid points at k >= 0 |
@@ -56,24 +67,24 @@ Normal sensitivity (k and the steady price are redefined around each normal):
 
 Lock effect: the rent for June 2029 to May 2030 at the clearing price. Signal effect: k after the collar = our P50 (0.9) x (price - normal) / (cap - normal) (S).
 
-| Company | Clearing price | Rent change for 2029/30 ($M, before tax) | Return, k = 0 | Return, our P50 held | k after the collar on the signal | Return on the signal |
-|---|---|---|---|---|---|---|
-| Constellation | $325 | 0 | 6.8% | 7.8% | 0.90 | 7.8% |
-| Constellation | $300 | -172 | 6.8% | 7.8% | 0.80 | 7.7% |
-| Constellation | $250 | -517 | 6.8% | 7.8% | 0.61 | 7.5% |
-| Constellation | $175 | -1,033 | 6.8% | 7.8% | 0.31 | 7.1% |
-| Vistra | $325 | 0 | 10.2% | 11.4% | 0.90 | 11.4% |
-| Vistra | $300 | -119 | 10.1% | 11.4% | 0.80 | 11.3% |
-| Vistra | $250 | -358 | 10.1% | 11.4% | 0.61 | 11.0% |
-| Vistra | $175 | -716 | 10.1% | 11.3% | 0.31 | 10.5% |
-| Talen | $325 | 0 | 11.4% | 13.9% | 0.90 | 13.9% |
-| Talen | $300 | -93 | 11.4% | 13.8% | 0.80 | 13.6% |
-| Talen | $250 | -279 | 11.3% | 13.8% | 0.61 | 13.0% |
-| Talen | $175 | -557 | 11.2% | 13.7% | 0.31 | 12.1% |
-| NRG | $325 | 0 | 16.1% | 17.4% | 0.90 | 17.4% |
-| NRG | $300 | -62 | 16.1% | 17.4% | 0.80 | 17.2% |
-| NRG | $250 | -187 | 16.0% | 17.3% | 0.61 | 16.9% |
-| NRG | $175 | -374 | 15.9% | 17.3% | 0.31 | 16.4% |
+| Company | Clearing price | Rent change for 2029/30 ($M, before tax) | Return, k = 0 | Return, our P50 held | k after the collar on the signal | Return on the signal | Buy level at 10%, k = 0 (WP78) | Level at 10% on the signal (WP78) |
+|---|---|---|---|---|---|---|---|---|
+| Constellation | $325 | 0 | 6.8% | 7.8% | 0.90 | 7.8% | $160 | $185 |
+| Constellation | $300 | -172 | 6.8% | 7.8% | 0.80 | 7.7% | $160 | $182 |
+| Constellation | $250 | -517 | 6.8% | 7.8% | 0.61 | 7.5% | $160 | $176 |
+| Constellation | $175 | -1,033 | 6.8% | 7.8% | 0.31 | 7.1% | $159 | $168 |
+| Vistra | $325 | 0 | 10.2% | 11.4% | 0.90 | 11.4% | $139 | $158 |
+| Vistra | $300 | -119 | 10.1% | 11.4% | 0.80 | 11.3% | $139 | $155 |
+| Vistra | $250 | -358 | 10.1% | 11.4% | 0.61 | 11.0% | $139 | $151 |
+| Vistra | $175 | -716 | 10.1% | 11.3% | 0.31 | 10.5% | $138 | $144 |
+| Talen | $325 | 0 | 11.4% | 13.9% | 0.90 | 13.9% | $438 | $550 |
+| Talen | $300 | -93 | 11.4% | 13.8% | 0.80 | 13.6% | $437 | $536 |
+| Talen | $250 | -279 | 11.3% | 13.8% | 0.61 | 13.0% | $434 | $510 |
+| Talen | $175 | -557 | 11.2% | 13.7% | 0.31 | 12.1% | $431 | $469 |
+| NRG | $325 | 0 | 16.1% | 17.4% | 0.90 | 17.4% | $156 | $171 |
+| NRG | $300 | -62 | 16.1% | 17.4% | 0.80 | 17.2% | $156 | $169 |
+| NRG | $250 | -187 | 16.0% | 17.3% | 0.61 | 16.9% | $155 | $166 |
+| NRG | $175 | -374 | 15.9% | 17.3% | 0.31 | 16.4% | $155 | $160 |
 
 - Backstop (F): if 2029/30 also clears more than one percentage point below the installed reserve margin (2027/28 and 2028/29 both did), PJM's tariff requires a Reliability Backstop Auction. PJM has asked FERC to waive it and to run its Reliability Backstop Procurement instead, from 1 March 2027 (filing ER27-454, 9 November 2026): charges go to the load-serving entities of new large loads, which can offset them with contracts of five years or more for new capacity. Either way new supply comes outside the auction, which lowers k.
 - The rent model's own rule (WP46, README): at the cap with a shortfall of up to about 7 GW, no change; 10-15 GW short, the risk of a state hold rises; below about $300/MW-day, or more than about 2 GW of new generation, the plant owners' 2029 rent goes from capped to open.

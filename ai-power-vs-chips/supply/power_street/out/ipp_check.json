@@ -91,6 +91,43 @@
    "text": "PJM's uncapped 2028/29 price held (k = 2.00)"
   }
  },
+ "levels_at_hurdle": {
+  "_about": "WP78: the value per share at the hurdle (10%) on each path after the collar: the price at or below which a buyer earns at least 10% a year on that path. It does not depend on the price. E.",
+  "per_share": {
+   "ceg": {
+    "k0": 160.4534,
+    "ours_p10": 174.3239,
+    "ours_p50": 185.4204,
+    "k1": 188.1945,
+    "ours_p90": 202.065,
+    "pjm_uncapped": 215.9018
+   },
+   "vst": {
+    "k0": 139.146,
+    "ours_p10": 149.3824,
+    "ours_p50": 157.5716,
+    "k1": 159.6189,
+    "ours_p90": 169.8554,
+    "pjm_uncapped": 180.067
+   },
+   "tln": {
+    "k0": 437.8453,
+    "ours_p10": 499.9466,
+    "ours_p50": 549.6277,
+    "k1": 562.048,
+    "ours_p90": 624.1493,
+    "pjm_uncapped": 686.0995
+   },
+   "nrg": {
+    "k0": 155.7263,
+    "ours_p10": 164.3695,
+    "ours_p50": 171.284,
+    "k1": 173.0126,
+    "ours_p90": 181.6558,
+    "pjm_uncapped": 190.2779
+   }
+  }
+ },
  "companies": {
   "ceg": {
    "name": "Constellation",
@@ -190,7 +227,10 @@
      "irr_k0": 0.0681,
      "irr_ours_p50": 0.0783,
      "k_signal": 0.9,
-     "irr_signal": 0.0783
+     "irr_signal": 0.0783,
+     "level_k0": 160.4534,
+     "level_ours_p50": 185.4204,
+     "level_signal": 185.4204
     },
     "300": {
      "price": 300.0,
@@ -198,7 +238,10 @@
      "irr_k0": 0.068,
      "irr_ours_p50": 0.0782,
      "k_signal": 0.8022,
-     "irr_signal": 0.0771
+     "irr_signal": 0.0771,
+     "level_k0": 160.1831,
+     "level_ours_p50": 185.15,
+     "level_signal": 182.4362
     },
     "250": {
      "price": 250.0,
@@ -206,7 +249,10 @@
      "irr_k0": 0.0678,
      "irr_ours_p50": 0.078,
      "k_signal": 0.6065,
-     "irr_signal": 0.0748
+     "irr_signal": 0.0748,
+     "level_k0": 159.6424,
+     "level_ours_p50": 184.6094,
+     "level_signal": 176.468
     },
     "175": {
      "price": 175.0,
@@ -214,7 +260,10 @@
      "irr_k0": 0.0676,
      "irr_ours_p50": 0.0778,
      "k_signal": 0.313,
-     "irr_signal": 0.0712
+     "irr_signal": 0.0712,
+     "level_k0": 158.8315,
+     "level_ours_p50": 183.7985,
+     "level_signal": 167.5157
     }
    }
   },
@@ -314,7 +363,10 @@
      "irr_k0": 0.1015,
      "irr_ours_p50": 0.1142,
      "k_signal": 0.9,
-     "irr_signal": 0.1142
+     "irr_signal": 0.1142,
+     "level_k0": 139.146,
+     "level_ours_p50": 157.5716,
+     "level_signal": 157.5716
     },
     "300": {
      "price": 300.0,
@@ -322,7 +374,10 @@
      "irr_k0": 0.1014,
      "irr_ours_p50": 0.114,
      "k_signal": 0.8022,
-     "irr_signal": 0.1127
+     "irr_signal": 0.1127,
+     "level_k0": 138.9465,
+     "level_ours_p50": 157.3721,
+     "level_signal": 155.3694
     },
     "250": {
      "price": 250.0,
@@ -330,7 +385,10 @@
      "irr_k0": 0.1011,
      "irr_ours_p50": 0.1137,
      "k_signal": 0.6065,
-     "irr_signal": 0.1097
+     "irr_signal": 0.1097,
+     "level_k0": 138.5475,
+     "level_ours_p50": 156.9732,
+     "level_signal": 150.9648
     },
     "175": {
      "price": 175.0,
@@ -338,7 +396,10 @@
      "irr_k0": 0.1006,
      "irr_ours_p50": 0.1133,
      "k_signal": 0.313,
-     "irr_signal": 0.1051
+     "irr_signal": 0.1051,
+     "level_k0": 137.949,
+     "level_ours_p50": 156.3747,
+     "level_signal": 144.3579
     }
    }
   },
@@ -440,7 +501,10 @@
      "irr_k0": 0.1143,
      "irr_ours_p50": 0.1388,
      "k_signal": 0.9,
-     "irr_signal": 0.1388
+     "irr_signal": 0.1388,
+     "level_k0": 437.8453,
+     "level_ours_p50": 549.6277,
+     "level_signal": 549.6277
     },
     "300": {
      "price": 300.0,
@@ -448,7 +512,10 @@
      "irr_k0": 0.114,
      "irr_ours_p50": 0.1384,
      "k_signal": 0.8022,
-     "irr_signal": 0.1359
+     "irr_signal": 0.1359,
+     "level_k0": 436.635,
+     "level_ours_p50": 548.4175,
+     "level_signal": 536.2672
     },
     "250": {
      "price": 250.0,
@@ -456,7 +523,10 @@
      "irr_k0": 0.1134,
      "irr_ours_p50": 0.1377,
      "k_signal": 0.6065,
-     "irr_signal": 0.1301
+     "irr_signal": 0.1301,
+     "level_k0": 434.2145,
+     "level_ours_p50": 545.997,
+     "level_signal": 509.5462
     },
     "175": {
      "price": 175.0,
@@ -464,7 +534,10 @@
      "irr_k0": 0.1124,
      "irr_ours_p50": 0.1367,
      "k_signal": 0.313,
-     "irr_signal": 0.1212
+     "irr_signal": 0.1212,
+     "level_k0": 430.5838,
+     "level_ours_p50": 542.3662,
+     "level_signal": 469.4646
     }
    }
   },
@@ -564,7 +637,10 @@
      "irr_k0": 0.1609,
      "irr_ours_p50": 0.1741,
      "k_signal": 0.9,
-     "irr_signal": 0.1741
+     "irr_signal": 0.1741,
+     "level_k0": 155.7263,
+     "level_ours_p50": 171.284,
+     "level_signal": 171.284
     },
     "300": {
      "price": 300.0,
@@ -572,7 +648,10 @@
      "irr_k0": 0.1606,
      "irr_ours_p50": 0.1739,
      "k_signal": 0.8022,
-     "irr_signal": 0.1725
+     "irr_signal": 0.1725,
+     "level_k0": 155.5579,
+     "level_ours_p50": 171.1155,
+     "level_signal": 169.4245
     },
     "250": {
      "price": 250.0,
@@ -580,7 +659,10 @@
      "irr_k0": 0.1601,
      "irr_ours_p50": 0.1734,
      "k_signal": 0.6065,
-     "irr_signal": 0.1692
+     "irr_signal": 0.1692,
+     "level_k0": 155.221,
+     "level_ours_p50": 170.7787,
+     "level_signal": 165.7055
     },
     "175": {
      "price": 175.0,
@@ -588,7 +670,10 @@
      "irr_k0": 0.1594,
      "irr_ours_p50": 0.1726,
      "k_signal": 0.313,
-     "irr_signal": 0.1641
+     "irr_signal": 0.1641,
+     "level_k0": 154.7157,
+     "level_ours_p50": 170.2733,
+     "level_signal": 160.127
     }
    }
   }
@@ -695,6 +780,14 @@
     "irr_gain_k0_to_ours_p50_points": 1.0,
     "k_at_10pct": 2.98,
     "k_reading": "more than the cap held for good; k is not a useful reading",
+    "levels": {
+     "k0": 160.0,
+     "ours_p10": 174.0,
+     "ours_p50": 185.0,
+     "k1": 188.0,
+     "ours_p90": 202.0,
+     "pjm_uncapped": 216.0
+    },
     "steady_price": 781.0,
     "stake_pct": 11.0,
     "per_10_pct": 0.5,
@@ -719,6 +812,18 @@
      "300": 7.7,
      "250": 7.5,
      "175": 7.1
+    },
+    "rule_level_k0": {
+     "325": 160.0,
+     "300": 160.0,
+     "250": 160.0,
+     "175": 159.0
+    },
+    "rule_level_signal": {
+     "325": 185.0,
+     "300": 182.0,
+     "250": 176.0,
+     "175": 168.0
     }
    },
    "vst": {
@@ -738,6 +843,14 @@
     "irr_gain_k0_to_ours_p50_points": 1.3,
     "k_at_10pct": -0.1,
     "k_reading": "about none of the rent after the collar",
+    "levels": {
+     "k0": 139.0,
+     "ours_p10": 149.0,
+     "ours_p50": 158.0,
+     "k1": 160.0,
+     "ours_p90": 170.0,
+     "pjm_uncapped": 180.0
+    },
     "steady_price": 71.0,
     "stake_pct": 15.0,
     "per_10_pct": 0.6,
@@ -762,6 +875,18 @@
      "300": 11.3,
      "250": 11.0,
      "175": 10.5
+    },
+    "rule_level_k0": {
+     "325": 139.0,
+     "300": 139.0,
+     "250": 139.0,
+     "175": 138.0
+    },
+    "rule_level_signal": {
+     "325": 158.0,
+     "300": 155.0,
+     "250": 151.0,
+     "175": 144.0
     }
    },
    "tln": {
@@ -781,6 +906,14 @@
     "irr_gain_k0_to_ours_p50_points": 2.4,
     "k_at_10pct": -0.48,
     "k_reading": "about none of the rent after the collar",
+    "levels": {
+     "k0": 438.0,
+     "ours_p10": 500.0,
+     "ours_p50": 550.0,
+     "k1": 562.0,
+     "ours_p90": 624.0,
+     "pjm_uncapped": 686.0
+    },
     "steady_price": -15.0,
     "stake_pct": 33.0,
     "per_10_pct": 1.4,
@@ -805,6 +938,18 @@
      "300": 13.6,
      "250": 13.0,
      "175": 12.1
+    },
+    "rule_level_k0": {
+     "325": 438.0,
+     "300": 437.0,
+     "250": 434.0,
+     "175": 431.0
+    },
+    "rule_level_signal": {
+     "325": 550.0,
+     "300": 536.0,
+     "250": 510.0,
+     "175": 469.0
     }
    },
    "nrg": {
@@ -824,6 +969,14 @@
     "irr_gain_k0_to_ours_p50_points": 1.3,
     "k_at_10pct": -3.39,
     "k_reading": "below the value with no rent after the collar; k is not a useful reading",
+    "levels": {
+     "k0": 156.0,
+     "ours_p10": 164.0,
+     "ours_p50": 171.0,
+     "k1": 173.0,
+     "ours_p90": 182.0,
+     "pjm_uncapped": 190.0
+    },
     "steady_price": -685.0,
     "stake_pct": 18.0,
     "per_10_pct": 0.8,
@@ -848,6 +1001,18 @@
      "300": 17.2,
      "250": 16.9,
      "175": 16.4
+    },
+    "rule_level_k0": {
+     "325": 156.0,
+     "300": 156.0,
+     "250": 155.0,
+     "175": 155.0
+    },
+    "rule_level_signal": {
+     "325": 171.0,
+     "300": 169.0,
+     "250": 166.0,
+     "175": 160.0
     }
    }
   },
@@ -978,6 +1143,134 @@
    "check": "a lower 2029/30 price lowers the return at every k",
    "ok": true,
    "detail": ""
+  },
+  {
+   "check": "WP78: value is linear in k (the level at our P50 is the value at k = 0.9)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "WP78: the price is at or below a path's level exactly when the return on that path is at or above the hurdle",
+   "ok": true,
+   "detail": {
+    "ceg": {
+     "k0": 160.45,
+     "ours_p10": 174.32,
+     "ours_p50": 185.42,
+     "k1": 188.19,
+     "ours_p90": 202.07,
+     "pjm_uncapped": 215.9
+    },
+    "vst": {
+     "k0": 139.15,
+     "ours_p10": 149.38,
+     "ours_p50": 157.57,
+     "k1": 159.62,
+     "ours_p90": 169.86,
+     "pjm_uncapped": 180.07
+    },
+    "tln": {
+     "k0": 437.85,
+     "ours_p10": 499.95,
+     "ours_p50": 549.63,
+     "k1": 562.05,
+     "ours_p90": 624.15,
+     "pjm_uncapped": 686.1
+    },
+    "nrg": {
+     "k0": 155.73,
+     "ours_p10": 164.37,
+     "ours_p50": 171.28,
+     "k1": 173.01,
+     "ours_p90": 181.66,
+     "pjm_uncapped": 190.28
+    }
+   }
+  },
+  {
+   "check": "WP78: at a clear at the 2029/30 input price the rule's k = 0 and P50 levels equal the entry levels",
+   "ok": true,
+   "detail": {
+    "p2930_input": 325.0
+   }
+  },
+  {
+   "check": "WP78: on each clearing price of the rule, the price is at or below the level exactly when the return is at or above the hurdle (k = 0 and the signal)",
+   "ok": true,
+   "detail": {
+    "ceg": {
+     "325": [
+      160.45,
+      185.42
+     ],
+     "300": [
+      160.18,
+      182.44
+     ],
+     "250": [
+      159.64,
+      176.47
+     ],
+     "175": [
+      158.83,
+      167.52
+     ]
+    },
+    "vst": {
+     "325": [
+      139.15,
+      157.57
+     ],
+     "300": [
+      138.95,
+      155.37
+     ],
+     "250": [
+      138.55,
+      150.96
+     ],
+     "175": [
+      137.95,
+      144.36
+     ]
+    },
+    "tln": {
+     "325": [
+      437.85,
+      549.63
+     ],
+     "300": [
+      436.64,
+      536.27
+     ],
+     "250": [
+      434.21,
+      509.55
+     ],
+     "175": [
+      430.58,
+      469.46
+     ]
+    },
+    "nrg": {
+     "325": [
+      155.73,
+      171.28
+     ],
+     "300": [
+      155.56,
+      169.42
+     ],
+     "250": [
+      155.22,
+      165.71
+     ],
+     "175": [
+      154.72,
+      160.13
+     ]
+    }
+   }
   }
  ],
  "checks_failed": []

@@ -1053,6 +1053,91 @@
      "half": 0.43
     }
    },
+   "levels_at_hurdle": {
+    "_about": "WP78: the value per share at 10% (the central rate) in each case and world, and its probability-weighted mean over the worlds: the price at or below which a buyer earns at least 10% a year there. It does not depend on the price. E.",
+    "by_case": {
+     "base": {
+      "normal": 609.5234,
+      "hold": 1544.002
+     },
+     "bear": {
+      "normal": 504.9219,
+      "hold": 955.9446
+     },
+     "makers": {
+      "normal": 957.3549,
+      "hold": 3685.839
+     },
+     "half": {
+      "normal": 477.1982,
+      "hold": 946.6988
+     }
+    },
+    "by_world": {
+     "caps_arrives": {
+      "normal": 609.5234,
+      "hold": 1544.002
+     },
+     "ample_arrives": {
+      "normal": 957.3549,
+      "hold": 3685.839
+     },
+     "ample_slow": {
+      "normal": 609.5234,
+      "hold": 1544.002
+     },
+     "caps_slow": {
+      "normal": 504.9219,
+      "hold": 955.9446
+     }
+    },
+    "worlds_weighted": {
+     "normal": 691.1283,
+     "hold": 2057.2883
+    },
+    "display": {
+     "by_case": {
+      "base": {
+       "normal": 610.0,
+       "hold": 1544.0
+      },
+      "bear": {
+       "normal": 505.0,
+       "hold": 956.0
+      },
+      "makers": {
+       "normal": 957.0,
+       "hold": 3686.0
+      },
+      "half": {
+       "normal": 477.0,
+       "hold": 947.0
+      }
+     },
+     "by_world": {
+      "caps_arrives": {
+       "normal": 610.0,
+       "hold": 1544.0
+      },
+      "ample_arrives": {
+       "normal": 957.0,
+       "hold": 3686.0
+      },
+      "ample_slow": {
+       "normal": 610.0,
+       "hold": 1544.0
+      },
+      "caps_slow": {
+       "normal": 505.0,
+       "hold": 956.0
+      }
+     },
+     "worlds_weighted": {
+      "normal": 691.0,
+      "hold": 2057.0
+     }
+    }
+   },
    "worlds_note": "by_world: the rent model's memory case in each world (base; the shortage to 2030 = makers; the turn in 4Q27 = bear). weighted_mean: the probability-weighted mean of the four returns, as the Nvidia, Broadcom and Vertiv checks show it; of_weighted_value: the rate at which the probability-weighted value equals the price."
   }
  },
@@ -1067,6 +1152,7 @@
   "case_rent_per_bit_within_10pct_of_ws25": true,
   "normal_margin_eps_below_case_eps": true,
   "buyer_return_hold_above_normal_and_matches_value": true,
+  "wp78_levels_at_the_10pct_hurdle_match_the_returns": true,
   "buyer_return_worlds_cover_the_rent_model": true,
   "sources_all_known": true,
   "sources_all_used": true,

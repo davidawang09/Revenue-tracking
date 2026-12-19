@@ -360,6 +360,23 @@ check("WP72: the rent model's reported volume index is the driver / the run-rate
       {y: [NV_OUT["volume_index_p50"][y], r(DRV_NV[y] / RRF, 3)] for y in YS})
 check("the worlds' probabilities sum to 1", abs(sum(w["p_world"] for w in WORLDS.values()) - 1) < 1e-9,
       sum(w["p_world"] for w in WORLDS.values()))
+# WP78: entry levels. The value per share at the hurdle (10% a year) on each path, from the values at the hurdle above:
+# k = 0 (no rent after 2030) and k = 1 (the 2030 rent kept for good). A buyer at or below the k = 0 level earns at least
+# 10% a year on the path with no rent after it; above the k = 1 level, less than 10% even with the rent kept. The levels
+# do not depend on the share price.
+LEVELS = {pid: {k_: RAW["paths"][pid]["value_%s_b" % k_] * 1000.0 / SHARES for k_ in ("k0", "k1")} for pid in PATHS}
+LEVEL_W = {k_: sum(w["p_world"] * LEVELS["w_" + wid][k_] for wid, w in WORLDS.items()) for k_ in ("k0", "k1")}
+LEVEL_WORST = min(WORLDS, key=lambda wid: LEVELS["w_" + wid]["k0"])
+check("WP78: the price is at or below a path's level exactly when the return on that path is at or above the hurdle",
+      all((PRICE <= LEVELS[pid][k_]) == (RAW["paths"][pid]["irr_" + k_] is not None and RAW["paths"][pid]["irr_" + k_] >= HURDLE)
+          for pid in PATHS for k_ in ("k0", "k1")),
+      {pid: [r(LEVELS[pid]["k0"], 2), r(LEVELS[pid]["k1"], 2)] for pid in PATHS})
+
+
+def usd(x):
+    return "$" + hu(x, 0)
+
+
 failed = [c_["check"] for c_ in checks if not c_["ok"]]
 
 
@@ -394,6 +411,8 @@ def show():
                           "k1": None if P_[pid]["irr_k1"] is None else r(100 * P_[pid]["irr_k1"], 1)} for pid in PATHS},
         "worlds_weighted_irr_pct": {"k0": r(100 * W_MEAN["irr_k0"], 1), "k1": r(100 * W_MEAN["irr_k1"], 1)},
         "k_at_10pct": {pid: r(P_[pid]["k_at_hurdle"], 2) for pid in PATHS},
+        "levels": {pid: {k_: r(v_, 0) for k_, v_ in LEVELS[pid].items()} for pid in PATHS},
+        "levels_worlds_weighted": {k_: r(v_, 0) for k_, v_ in LEVEL_W.items()},
         "k_reading_money": k_reading(P_["money"]["k_at_hurdle"]),
         "steady_margin_pct": {pid: r(100 * P_[pid]["steady_margin"], 0) for pid in ("money",)},
         "margin_pct_money": {y: r(100 * P_["money"]["margin"][y], 0) for y in YS},
@@ -450,6 +469,11 @@ OUT = {
     "worlds_irr": {wid: {"p_world": v_["p_world"], "irr_k0": r(v_["irr_k0"], 4), "irr_k1": r(v_["irr_k1"], 4)}
                    for wid, v_ in WORLD_IRR.items()},
     "worlds_weighted_irr": {k_: r(v_, 4) for k_, v_ in W_MEAN.items()},
+    "levels_at_hurdle": {"_about": "WP78: the value per share at the hurdle (10%) on each path, with k = 0 and k = 1, and its "
+                                   "probability-weighted mean over the worlds: the price at or below which a buyer earns at "
+                                   "least 10% a year on that path. It does not depend on the price. E.",
+                         "per_share": {pid: {k_: r(v_, 4) for k_, v_ in LEVELS[pid].items()} for pid in PATHS},
+                         "worlds_weighted": {k_: r(v_, 4) for k_, v_ in LEVEL_W.items()}, "worst_world_k0": LEVEL_WORST},
     "parts_of_price_b": {k_: r(v_, 1) for k_, v_ in PARTS.items()},
     "eps_2027": {pid: r(v_, 3) for pid, v_ in EPS.items()}, "street": S["street"],
     "eps_gap_money_vs_street_cy": [r(x, 4) for x in EPS_GAP], "pe": {k_: (r(v_, 2) if not isinstance(v_, list) else [r(x, 2) for x in v_]) for k_, v_ in PE.items()},
@@ -496,6 +520,11 @@ L = ["# Nvidia: what the share price pays for, against our money path (as of %s)
      "rent is kept for good. Weighted over the four worlds: %s and %s. (The rent model's own path is now the money "
      "path: %s in 2027 against %s, WP72.)" % (ip(P_["money"]["irr_k0"]), ip(P_["money"]["irr_k1"]),
                      ip(W_MEAN["irr_k0"]), ip(W_MEAN["irr_k1"]), b(RUN_RATE * VOL["2027"]), b(FUNDED["2027"][1])),
+     "- Entry levels at %s (WP78; the value per share at the hurdle, which does not depend on the price): %s with no "
+     "rent after 2030 on our money path (%s weighted over the four worlds; %s in the worst world) and %s with the "
+     "2030 rent kept for good. A buyer at or below a level earns at least %s a year on it." % (
+         pct(HURDLE, 0), usd(LEVELS["money"]["k0"]), usd(LEVEL_W["k0"]), usd(LEVELS["w_" + LEVEL_WORST]["k0"]),
+         usd(LEVELS["money"]["k1"]), pct(HURDLE, 0)),
      "- Parts of the %s price on our money path at %s: the normal business (normal margin in every year) %s (%s); the "
      "rent of 2027-2030 %s (%s); the rent after 2030 that the price pays for %s (%s)." % (
          b(M), pct(HURDLE, 0), b(PARTS["normal_business_b"]), pct(PARTS["normal_business_b"] / M, 0),

@@ -29,6 +29,23 @@ k = 0: no scarcity rent after our path. Kept: the last path year's rent kept for
 | 9 | Broadcom (AVGO) | $391.05 (2026-12-18) | 6.6% / 9.8% | 6.0% to 7.3% | 6.6% (Money caps chips, power is slow: 6.0%) | 1.08 | early March 2027 (date not set) |
 | 10 | Vertiv (VRT) | $181.00 (2026-12-16) | 4.9% / 7.0% | 4.6% to 5.2% | 4.6% (power is slow: 3.9%) | 2.75 | February 2027 (date not set) |
 
+## Entry levels at 10% (WP78)
+
+The value per share at the hurdle, from each check. At or below the buy level (k = 0, our P50) a buyer earns at least 10% a year with no rent after our path; above the walk-away level (the rent kept) the buyer earns less than 10% even if the rent is kept for good. The levels do not depend on the price. Move: the price change to reach the level, rounded once from the raw levels.
+
+| Name | Price | Buy level, k = 0: P50 (weighted; worst world) | Move to the buy level | Walk-away level, rent kept | Move to the walk-away level |
+|---|---|---|---|---|---|
+| NRG | $97.08 | $156 ($156; $156) | +60% | $171 | +76% |
+| Talen | $378.56 | $438 ($438; $438) | +16% | $550 | +45% |
+| Siemens Energy | EUR 123.02 | EUR 139 (EUR 139; EUR 139) | +13% | EUR 163 | +33% |
+| Vistra | $137.04 | $139 ($139; $139) | +2% | $158 | +15% |
+| Nvidia | $119.22 | $105 ($110; $95) | -12% | $130 | +9% |
+| Micron | $678.07 | $610 ($691; $505) | -10% | $1,544 | +128% |
+| GE Vernova | $744.00 | $459 ($459; $459) | -38% | $650 | -13% |
+| Constellation | $243.23 | $160 ($160; $160) | -34% | $185 | -24% |
+| Broadcom | $391.05 | $231 ($234; $201) | -41% | $380 | -3% |
+| Vertiv | $181.00 | $78 ($71; $57) | -57% | $116 | -36% |
+
 ## By world, k = 0
 
 | Name | caps_arrives (35.8%) | ample_arrives (29.2%) | ample_slow (15.8%) | caps_slow (19.2%) | Weighted | Basis |

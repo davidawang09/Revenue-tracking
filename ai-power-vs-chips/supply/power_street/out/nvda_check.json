@@ -446,6 +446,48 @@
   "irr_k0": 0.0926,
   "irr_k1": 0.1148
  },
+ "levels_at_hurdle": {
+  "_about": "WP78: the value per share at the hurdle (10%) on each path, with k = 0 and k = 1, and its probability-weighted mean over the worlds: the price at or below which a buyer earns at least 10% a year on that path. It does not depend on the price. E.",
+  "per_share": {
+   "money": {
+    "k0": 105.3672,
+    "k1": 129.7359
+   },
+   "money_p10": {
+    "k0": 81.8491,
+    "k1": 99.7778
+   },
+   "money_p90": {
+    "k0": 136.3649,
+    "k1": 169.4793
+   },
+   "w_caps_arrives": {
+    "k0": 103.7596,
+    "k1": 127.7579
+   },
+   "w_ample_arrives": {
+    "k0": 126.256,
+    "k1": 171.2098
+   },
+   "w_ample_slow": {
+    "k0": 110.2327,
+    "k1": 135.4746
+   },
+   "w_caps_slow": {
+    "k0": 95.2853,
+    "k1": 116.7171
+   },
+   "outlook": {
+    "k0": 118.3638,
+    "k1": 160.7053
+   }
+  },
+  "worlds_weighted": {
+   "k0": 109.728,
+   "k1": 139.5576
+  },
+  "worst_world_k0": "caps_slow"
+ },
  "parts_of_price_b": {
   "normal_business_b": 2279.2,
   "rent_2027_2030_b": 270.6,
@@ -693,6 +735,44 @@
    "w_ample_slow": 0.36,
    "w_caps_slow": 1.12,
    "outlook": 0.02
+  },
+  "levels": {
+   "money": {
+    "k0": 105.0,
+    "k1": 130.0
+   },
+   "money_p10": {
+    "k0": 82.0,
+    "k1": 100.0
+   },
+   "money_p90": {
+    "k0": 136.0,
+    "k1": 169.0
+   },
+   "w_caps_arrives": {
+    "k0": 104.0,
+    "k1": 128.0
+   },
+   "w_ample_arrives": {
+    "k0": 126.0,
+    "k1": 171.0
+   },
+   "w_ample_slow": {
+    "k0": 110.0,
+    "k1": 135.0
+   },
+   "w_caps_slow": {
+    "k0": 95.0,
+    "k1": 117.0
+   },
+   "outlook": {
+    "k0": 118.0,
+    "k1": 161.0
+   }
+  },
+  "levels_worlds_weighted": {
+   "k0": 110.0,
+   "k1": 140.0
   },
   "k_reading_money": "part of the 2030 rent after 2030",
   "steady_margin_pct": {
@@ -1063,6 +1143,44 @@
    "check": "the worlds' probabilities sum to 1",
    "ok": true,
    "detail": 1.0
+  },
+  {
+   "check": "WP78: the price is at or below a path's level exactly when the return on that path is at or above the hurdle",
+   "ok": true,
+   "detail": {
+    "money": [
+     105.37,
+     129.74
+    ],
+    "money_p10": [
+     81.85,
+     99.78
+    ],
+    "money_p90": [
+     136.36,
+     169.48
+    ],
+    "w_caps_arrives": [
+     103.76,
+     127.76
+    ],
+    "w_ample_arrives": [
+     126.26,
+     171.21
+    ],
+    "w_ample_slow": [
+     110.23,
+     135.47
+    ],
+    "w_caps_slow": [
+     95.29,
+     116.72
+    ],
+    "outlook": [
+     118.36,
+     160.71
+    ]
+   }
   }
  ],
  "checks_failed": []

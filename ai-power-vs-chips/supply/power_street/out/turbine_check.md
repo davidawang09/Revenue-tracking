@@ -17,6 +17,7 @@ k = the share of the covered segments' 2030 rent that the price keeps for good a
 
 Buyer's return a year at today's price (WP77; central growth and cash conversion, no net cash), k = 0 / k = 1: ours_p50 7.0% / 9.1%; ours_p10 7.0% / 8.8%; ours_p90 7.1% / 9.5%; ours_both_links 5.9% / 8.8%; orders_stop_2028 6.9% / 8.6%; company 6.9% / 8.2%.
 k at a 10% rate (the hurdle of the other market checks; WP77): ours_p50 1.50; ours_p10 1.72; ours_p90 1.24; ours_both_links 1.52; orders_stop_2028 2.05; company 2.58.
+Entry levels at 10% (WP78; the value per share at the hurdle, which does not depend on the price), k = 0 / k = 1: ours_p50 $459 / $650; ours_p10 $453 / $622; ours_p90 $470 / $690; ours_both_links $364 / $615; orders_stop_2028 $443 / $590; company $433 / $554.
 
 Long-run growth at which the price needs no rent after the order book (and the full 2030 rent), at r = 9%: ours_p50 5.2% (2.9%); ours_both_links 6.4% (3.2%); company 5.3% (3.9%).
 
@@ -55,6 +56,7 @@ k by discount rate (rows) and growth (columns), our P50 path:
 
 Buyer's return a year at today's price (WP77; central growth and cash conversion, no net cash), k = 0 / k = 1: ours_p50 10.9% / 12.3%; ours_p10 10.9% / 12.1%; ours_p90 11.0% / 12.5%; ours_both_links 9.1% / 11.6%; orders_stop_2028 10.8% / 11.8%; company 11.1% / 13.0%.
 k at a 10% rate (the hurdle of the other market checks; WP77): ours_p50 -0.64; ours_p10 -0.68; ours_p90 -0.59; ours_both_links 0.34; orders_stop_2028 -0.72; company -0.54.
+Entry levels at 10% (WP78; the value per share at the hurdle, which does not depend on the price), k = 0 / k = 1: ours_p50 EUR 139 / EUR 163; ours_p10 EUR 138 / EUR 160; ours_p90 EUR 140 / EUR 169; ours_both_links EUR 109 / EUR 151; orders_stop_2028 EUR 137 / EUR 156; company EUR 142 / EUR 176.
 
 Long-run growth at which the price needs no rent after the order book (and the full 2030 rent), at r = 9%: ours_p50 0.7% (-1.0%); ours_both_links 2.9% (-0.2%); company 0.4% (-2.0%).
 

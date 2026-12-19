@@ -454,6 +454,23 @@ check("the global chip build grows less than the US power build from 2026 to 203
 check("in a world where power is slow the link stays tighter, so its multiplier is at least the base's from 2029",
       all(PATHS["w_slow"]["mult"][y] >= MULT[y] - 0.02 for y in ("2029", "2030")),
       {y: r(PATHS["w_slow"]["mult"][y], 3) for y in YS})
+# WP78: entry levels. The value per share at the hurdle (10% a year) on each path, from the values at the hurdle above:
+# k = 0 (no rent after 2030) and k = 1 (the 2030 rent kept for good). A buyer at or below the k = 0 level earns at least
+# 10% a year on the path with no rent after it; above the k = 1 level, less than 10% even with the rent kept. The levels
+# do not depend on the share price.
+LEVELS = {pid: {k_: RAW["paths"][pid]["value_%s_b" % k_] * 1000.0 / SHARES for k_ in ("k0", "k1")} for pid in PATHS}
+LEVEL_W = {k_: sum(W_PROB[key] * LEVELS[key][k_] for key in W_PROB) for k_ in ("k0", "k1")}
+LEVEL_WORST = min(W_PROB, key=lambda key: LEVELS[key]["k0"])
+check("WP78: the price is at or below a path's level exactly when the return on that path is at or above the hurdle",
+      all((PRICE <= LEVELS[pid][k_]) == (RAW["paths"][pid]["irr_" + k_] is not None and RAW["paths"][pid]["irr_" + k_] >= HURDLE)
+          for pid in PATHS for k_ in ("k0", "k1")),
+      {pid: [r(LEVELS[pid]["k0"], 2), r(LEVELS[pid]["k1"], 2)] for pid in PATHS})
+
+
+def usd(x):
+    return "$" + hu(x, 0)
+
+
 failed = [c_["check"] for c_ in checks if not c_["ok"]]
 
 
@@ -489,6 +506,8 @@ def show():
                           "k1": None if P_[pid]["irr_k1"] is None else r(100 * P_[pid]["irr_k1"], 1)} for pid in PATHS},
         "worlds_weighted_irr_pct": {"k0": r(100 * W_MEAN["irr_k0"], 1), "k1": r(100 * W_MEAN["irr_k1"], 1)},
         "k_at_10pct": {pid: r(P_[pid]["k_at_hurdle"], 2) for pid in PATHS},
+        "levels": {pid: {k_: r(v_, 0) for k_, v_ in LEVELS[pid].items()} for pid in PATHS},
+        "levels_worlds_weighted": {k_: r(v_, 0) for k_, v_ in LEVEL_W.items()},
         "k_reading": {pid: k_reading(P_[pid]["k_at_hurdle"]) for pid in PATHS},
         "steady_margin_pct": {pid: r(100 * P_[pid]["steady_margin"], 0) for pid in PATHS},
         "margin_pct": {pid: {y: r(100 * P_[pid]["margin"][y], 1) for y in YS} for pid in PATHS},
@@ -550,6 +569,11 @@ OUT = {
     "worlds_irr": {key: {"p_world": r(v_["p_world"], 4), "irr_k0": r(v_["irr_k0"], 4), "irr_k1": r(v_["irr_k1"], 4)}
                    for key, v_ in WORLD_IRR.items()},
     "worlds_weighted_irr": {k_: r(v_, 4) for k_, v_ in W_MEAN.items()},
+    "levels_at_hurdle": {"_about": "WP78: the value per share at the hurdle (10%) on each path, with k = 0 and k = 1, and its "
+                                   "probability-weighted mean over the worlds: the price at or below which a buyer earns at "
+                                   "least 10% a year on that path. It does not depend on the price. E.",
+                         "per_share": {pid: {k_: r(v_, 4) for k_, v_ in LEVELS[pid].items()} for pid in PATHS},
+                         "worlds_weighted": {k_: r(v_, 4) for k_, v_ in LEVEL_W.items()}, "worst_world_k0": LEVEL_WORST},
     "parts_of_price_b": {k_: r(v_, 1) for k_, v_ in PARTS.items()},
     "bridge_k1_b": {k_: r(v_, 1) for k_, v_ in BRIDGE.items()},
     "bridge_k1_per_share": {k_: r(v_, 1) for k_, v_ in BRIDGE_PS.items()},
@@ -606,6 +630,11 @@ L = ["# Vertiv: what the share price pays for, against the rent model's cooling-
      "sales %s), %s on the rent model's margin path (2030 sales %s)." % (
          pct(HURDLE, 0), ip(NEED["frame_margin"]), b(NEED_2030["frame_margin"], 1), ip(NEED["rent_margin"]),
          b(NEED_2030["rent_margin"], 1)),
+     "- Entry levels at %s (WP78; the value per share at the hurdle, which does not depend on the price): %s with no "
+     "rent after 2030 on the link path (%s weighted over the two power paths; %s on the lower one) and %s with the "
+     "2030 margin kept for good. A buyer at or below a level earns at least %s a year on it." % (
+         pct(HURDLE, 0), usd(LEVELS["lead"]["k0"]), usd(LEVEL_W["k0"]), usd(LEVELS[LEVEL_WORST]["k0"]),
+         usd(LEVELS["lead"]["k1"]), pct(HURDLE, 0)),
      "- Parts of the %s price on the link path at %s: the normal business (a %s margin in every year) %s (%s); the "
      "excess margin of 2027-2030 %s (%s); the excess margin after 2030 that the price pays for %s (%s)." % (
          b(M), pct(HURDLE, 0), pct(NORMAL, 0), b(PARTS["normal_business_b"]), pct(PARTS["normal_business_b"] / M, 0),

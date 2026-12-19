@@ -685,6 +685,56 @@
   "irr_k0": 0.046,
   "irr_k1": 0.0672
  },
+ "levels_at_hurdle": {
+  "_about": "WP78: the value per share at the hurdle (10%) on each path, with k = 0 and k = 1, and its probability-weighted mean over the worlds: the price at or below which a buyer earns at least 10% a year on that path. It does not depend on the price. E.",
+  "per_share": {
+   "lead_ai_p10": {
+    "k0": 71.5919,
+    "k1": 105.2453
+   },
+   "lead": {
+    "k0": 78.3176,
+    "k1": 115.6777
+   },
+   "lead_ai_p90": {
+    "k0": 85.0507,
+    "k1": 126.1235
+   },
+   "same_year": {
+    "k0": 102.8028,
+    "k1": 153.1803
+   },
+   "w_slow": {
+    "k0": 57.1529,
+    "k1": 96.5008
+   },
+   "w_arrives": {
+    "k0": 79.2239,
+    "k1": 116.9653
+   },
+   "global_chips": {
+    "k0": 69.8164,
+    "k1": 103.7584
+   },
+   "lead_frame_margin": {
+    "k0": 80.5333,
+    "k1": 136.3946
+   },
+   "frame_end": {
+    "k0": 100.393,
+    "k1": 181.2243
+   },
+   "frame_rate": {
+    "k0": 123.0861,
+    "k1": 227.5493
+   }
+  },
+  "worlds_weighted": {
+   "k0": 71.499,
+   "k1": 109.8027
+  },
+  "worst_world_k0": "w_slow"
+ },
  "parts_of_price_b": {
   "normal_business_b": 24.6,
   "rent_2027_2030_b": 5.8,
@@ -940,6 +990,52 @@
    "lead_frame_margin": 1.8,
    "frame_end": 1.0,
    "frame_rate": 0.55
+  },
+  "levels": {
+   "lead_ai_p10": {
+    "k0": 72.0,
+    "k1": 105.0
+   },
+   "lead": {
+    "k0": 78.0,
+    "k1": 116.0
+   },
+   "lead_ai_p90": {
+    "k0": 85.0,
+    "k1": 126.0
+   },
+   "same_year": {
+    "k0": 103.0,
+    "k1": 153.0
+   },
+   "w_slow": {
+    "k0": 57.0,
+    "k1": 97.0
+   },
+   "w_arrives": {
+    "k0": 79.0,
+    "k1": 117.0
+   },
+   "global_chips": {
+    "k0": 70.0,
+    "k1": 104.0
+   },
+   "lead_frame_margin": {
+    "k0": 81.0,
+    "k1": 136.0
+   },
+   "frame_end": {
+    "k0": 100.0,
+    "k1": 181.0
+   },
+   "frame_rate": {
+    "k0": 123.0,
+    "k1": 228.0
+   }
+  },
+  "levels_worlds_weighted": {
+   "k0": 71.0,
+   "k1": 110.0
   },
   "k_reading": {
    "lead_ai_p10": "far more than the 2030 excess margin kept for good: the price needs more sales than this path",
@@ -1504,6 +1600,52 @@
     "2028": 1.153,
     "2029": 1.18,
     "2030": 1.188
+   }
+  },
+  {
+   "check": "WP78: the price is at or below a path's level exactly when the return on that path is at or above the hurdle",
+   "ok": true,
+   "detail": {
+    "lead_ai_p10": [
+     71.59,
+     105.25
+    ],
+    "lead": [
+     78.32,
+     115.68
+    ],
+    "lead_ai_p90": [
+     85.05,
+     126.12
+    ],
+    "same_year": [
+     102.8,
+     153.18
+    ],
+    "w_slow": [
+     57.15,
+     96.5
+    ],
+    "w_arrives": [
+     79.22,
+     116.97
+    ],
+    "global_chips": [
+     69.82,
+     103.76
+    ],
+    "lead_frame_margin": [
+     80.53,
+     136.39
+    ],
+    "frame_end": [
+     100.39,
+     181.22
+    ],
+    "frame_rate": [
+     123.09,
+     227.55
+    ]
    }
   }
  ],

@@ -529,6 +529,11 @@ def irr_of_weighted_value(after):
 
 IRR_W = {a: {"weighted_mean": sum(P_WORLD[w] * IRR[WORLD_CASE[w]][a] for w in WORLD_CASE),
              "of_weighted_value": irr_of_weighted_value(a)} for a in ("normal", "hold")}
+# WP78: entry levels. The value per share at the central rate (10% a year, the hurdle of the book check) in each case,
+# with no rent after FY2030 (normal) and with the FY2030 EPS held (hold): the price at or below which a buyer earns at
+# least 10% a year in that case. It does not depend on the price.
+LEVELS = {c: {a: value_ours(c, *CEN, a) for a in ("normal", "hold")} for c in CASES}
+LEVEL_W = {a: sum(P_WORLD[w] * LEVELS[WORLD_CASE[w]][a] for w in WORLD_CASE) for a in ("normal", "hold")}
 fiscal_2029_2030 = {
     "_note": "WS25 (2026-12-18). Our Micron EPS for FY2029 (September 2028 - August 2029) and FY2030 from the WS25 memory balance, "
              "against the Street's FY2030 and the normalized EPS that the share price implies. E.",
@@ -589,6 +594,16 @@ fiscal_2029_2030["buyer_return_at_price"] = {
                     "by_world": {w: {a: r(100 * IRR[WORLD_CASE[w]][a], 1) for a in ("normal", "hold")} for w in WORLD_CASE},
                     "worlds_weighted": {a: {k: r(100 * v, 1) for k, v in d.items()} for a, d in IRR_W.items()},
                     "k_at_10pct": {c: r((TERM[c] - NORMAL[c]["FY2030"]) / (RAW[c]["FY2030"] - NORMAL[c]["FY2030"]), 2) for c in CASES}},
+    "levels_at_hurdle": {"_about": "WP78: the value per share at 10% (the central rate) in each case and world, and its "
+                                   "probability-weighted mean over the worlds: the price at or below which a buyer earns at "
+                                   "least 10% a year there. It does not depend on the price. E.",
+                         "by_case": {c: {a: r(v, 4) for a, v in d.items()} for c, d in LEVELS.items()},
+                         "by_world": {w: {a: r(LEVELS[WORLD_CASE[w]][a], 4) for a in ("normal", "hold")} for w in WORLD_CASE},
+                         "worlds_weighted": {a: r(v, 4) for a, v in LEVEL_W.items()},
+                         "display": {"by_case": {c: {a: r(v, 0) for a, v in d.items()} for c, d in LEVELS.items()},
+                                     "by_world": {w: {a: r(LEVELS[WORLD_CASE[w]][a], 0) for a in ("normal", "hold")}
+                                                  for w in WORLD_CASE},
+                                     "worlds_weighted": {a: r(v, 0) for a, v in LEVEL_W.items()}}},
     "worlds_note": "by_world: the rent model's memory case in each world (base; the shortage to 2030 = makers; the turn in "
                    "4Q27 = bear). weighted_mean: the probability-weighted mean of the four returns, as the Nvidia, Broadcom "
                    "and Vertiv checks show it; of_weighted_value: the rate at which the probability-weighted value equals "
@@ -617,6 +632,10 @@ checks["buyer_return_hold_above_normal_and_matches_value"] = all(
     and all((IRR[c][a] > CEN[0]) == (value_ours(c, *CEN, a) > p_after) for a in ("normal", "hold"))
     and all(None not in IRR_RANGE[c][a] and IRR_RANGE[c][a][0] <= IRR[c][a] <= IRR_RANGE[c][a][1] for a in ("normal", "hold"))
     for c in CASES)
+checks["wp78_levels_at_the_10pct_hurdle_match_the_returns"] = abs(CEN[0] - 0.10) < 1e-12 and all(
+    (p_after <= LEVELS[c][a]) == (IRR[c][a] >= CEN[0]) for c in CASES for a in ("normal", "hold")) and all(
+    min(LEVELS[WORLD_CASE[w]][a] for w in WORLD_CASE) <= LEVEL_W[a] <= max(LEVELS[WORLD_CASE[w]][a] for w in WORLD_CASE)
+    for a in ("normal", "hold"))
 checks["buyer_return_worlds_cover_the_rent_model"] = (abs(sum(P_WORLD.values()) - 1) < 1e-9 and set(WORLD_CASE.values()) <= set(CASES)
     and all(IRR_W[a]["of_weighted_value"] is not None
             and min(IRR[WORLD_CASE[w]][a] for w in WORLD_CASE) <= IRR_W[a]["of_weighted_value"] <= max(IRR[WORLD_CASE[w]][a] for w in WORLD_CASE)
@@ -712,6 +731,11 @@ L += ["## Fiscal 2029-2030 on the WS25 memory balance", "",
                                                       r(100 * IRR[WORLD_CASE[w]]["hold"], 1)) for w in WORLD_CASE),
           r(100 * IRR_W["normal"]["weighted_mean"], 1), r(100 * IRR_W["hold"]["weighted_mean"], 1),
           r(100 * IRR_W["normal"]["of_weighted_value"], 1), r(100 * IRR_W["hold"]["of_weighted_value"], 1)),
+      "- Entry levels at 10%% (WP78; the value per share at the hurdle, which does not depend on the price), no rent "
+      "after FY2030 / FY2030 EPS holds: %s; by world %s; probability-weighted %.0f / %.0f." % (
+          ", ".join("%s %.0f / %.0f" % (c, r(LEVELS[c]["normal"], 0), r(LEVELS[c]["hold"], 0)) for c in CASES),
+          ", ".join("%s %.0f / %.0f" % (w, r(LEVELS[WORLD_CASE[w]]["normal"], 0), r(LEVELS[WORLD_CASE[w]]["hold"], 0))
+                    for w in WORLD_CASE), r(LEVEL_W["normal"], 0), r(LEVEL_W["hold"], 0)),
       "- Lowest FY2030 operating margin across the cases: %.1f%% (%s)." % (100 * F2930["lowest_fy2030_op_margin"]["margin"],
                                                                          F2930["lowest_fy2030_op_margin"]["case"]),
       "", "Checks failed: %d" % len(failed)]

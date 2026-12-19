@@ -352,6 +352,11 @@ def irr_for(co, cid, k, g=G_MID, net="none", case=None):
 IRR = {co: {cid: {"k0": irr_for(co, cid, 0.0), "k1": irr_for(co, cid, 1.0)} for cid in CASES[co]} for co in CO}
 HURDLE = 0.10   # WP77: the hurdle of the other market checks (Nvidia, Broadcom, Vertiv, plant owners, Micron)
 K_HURDLE = {co: {cid: case_row(co, cid, rate=HURDLE, raw=True)["k"] for cid in CASES[co]} for co in CO}
+# WP78: entry levels. The value per share at the 10% hurdle in each case, k = 0 and k = 1 (no net cash counted, as in the
+# return above): the price at or below which a buyer earns at least 10% a year in that case. It does not depend on the
+# price.
+LEVELS = {co: {cid: {kk: row["value_per_share_" + kk] for kk in ("k0", "k1")}
+               for cid, row in ((cid, case_row(co, cid, rate=HURDLE, raw=True)) for cid in CASES[co])} for co in CO}
 
 
 def grid(co, cid, raw=False):
@@ -419,6 +424,7 @@ for co in CO:
                    "growth_needed": T["growth_needed"],
                    "irr": {cid: {kk: None if v is None else r(v, 4) for kk, v in d.items()} for cid, d in IRR[co].items()},
                    "k_at_10pct": {cid: r(v, 3) for cid, v in K_HURDLE[co].items()},
+                   "levels_at_hurdle": {cid: {kk: r(v, 4) for kk, v in d.items()} for cid, d in LEVELS[co].items()},
                    "paths": paths, "timing": {"flows_years": {y: r(t, 3) for y, t in c["tm"]["flows"].items()},
                                               "first_year_share": r(c["tm"]["first_share"], 3), "note": c["tm"]["note"]}}
 
@@ -591,6 +597,10 @@ _kx = [BACKLOG_RAW[str(x)]["k"] for x in BR["x_points"]]
 check("backlog reading: k falls as X rises", all(a > b for a, b in zip(_kx, _kx[1:])), [r(v, 3) for v in _kx])
 check("backlog reading: X = 0 gives the company case",
       all(abs(gev_case(power_m=backlog_path(0))["earnings_b"][y] - GEV_CASES["company"]["earnings_b"][y]) < 1e-9 for y in YALL), "")
+check("WP78: the price is at or below a case's level exactly when the return in that case is at or above 10%",
+      all((CO[co]["price"]["central"] <= LEVELS[co][cid][kk]) == (IRR[co][cid][kk] is not None and IRR[co][cid][kk] >= HURDLE)
+          for co in CO for cid in CASES[co] for kk in ("k0", "k1")),
+      {co: {cid: [r(v["k0"], 2), r(v["k1"], 2)] for cid, v in LEVELS[co].items()} for co in CO})
 failed = [c["check"] for c in checks if not c["ok"]]
 
 
@@ -628,6 +638,7 @@ def show(co):
         "market_value_b": r(ev_of(co), 1),
         "irr_pct": {cid: {kk: None if v is None else r(100 * v, 1) for kk, v in IRR[co][cid].items()} for cid in cs},
         "k_at_10pct": {cid: r(K_HURDLE[co][cid], 2) for cid in cs},
+        "levels": {cid: {kk: r(v, 0) for kk, v in LEVELS[co][cid].items()} for cid in cs},
     }
 
 
@@ -700,7 +711,10 @@ for co in CO:
         "; ".join("%s %s / %s" % (cid, "n/a" if v["k0"] is None else pct(v["k0"]), "n/a" if v["k1"] is None else pct(v["k1"]))
                   for cid, v in IRR[co].items())),
           "k at a 10%% rate (the hurdle of the other market checks; WP77): %s." % "; ".join(
-              "%s %s" % (cid, hu(v, 2)) for cid, v in K_HURDLE[co].items())]
+              "%s %s" % (cid, hu(v, 2)) for cid, v in K_HURDLE[co].items()),
+          "Entry levels at 10%% (WP78; the value per share at the hurdle, which does not depend on the price), k = 0 / "
+          "k = 1: %s." % "; ".join("%s %s%s / %s%s" % (cid, cur, hu(v["k0"], 0), cur, hu(v["k1"], 0))
+                                   for cid, v in LEVELS[co].items())]
     gn = rw["growth_needed"]
     L += ["", "Long-run growth at which the price needs no rent after the order book (and the full 2030 rent), at r = %s: %s." % (
         pct(R_MID, 0), "; ".join("%s %s (%s)" % (cid, "n/a" if v["no_rent_after_lock"] is None else pct(v["no_rent_after_lock"]),

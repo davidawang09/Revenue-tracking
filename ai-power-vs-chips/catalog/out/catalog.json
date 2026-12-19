@@ -1908,7 +1908,7 @@
    "title": "Memory makers: the Street's earnings estimates and Micron's share price against our memory path (as of 2026-12-18)",
    "side": "chips",
    "link": "dram, hbm, nand",
-   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion; WP48 (2026-12-18): the memory signals of 17-18 December against the path (DRAM bit growth against Micron's view, the 2028 standard DRAM surplus and price at the makers' pace, server module spot against our contract price, contract cover); WP49 (2026-12-18): NAND against the path (NAND bits sold against Micron's view, the 2027 and 2028 NAND surplus at that pace, the 2028 NAND price at the WS24 rule against our set pace, calendar 2028 NAND revenue against the base); WP50 (2026-12-18): Micron's fab dates and capex mix against our Micron wafer adds, and the November NAND contract fall; WP51 (2026-12-18): the NAND makers' capex discipline (Samsung and SK hynix add little NAND wafer capacity before 2029) against our 2028 NAND bit supply growth; WP52 (2026-12-18): 3Q26 smartphone production against our 2027 mobile DRAM bit demand, and what a deeper mobile fall does to the 2027 standard DRAM balance; WP77 (2026-12-19): the buyer's return a year at the price (678.07; also at 650.00 and 727.00) by case with no rent after fiscal 2030 and with the fiscal 2030 EPS held, by world (the rent model's memory case in each world), the world-weighted return, and k at 10%",
+   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion; WP48 (2026-12-18): the memory signals of 17-18 December against the path (DRAM bit growth against Micron's view, the 2028 standard DRAM surplus and price at the makers' pace, server module spot against our contract price, contract cover); WP49 (2026-12-18): NAND against the path (NAND bits sold against Micron's view, the 2027 and 2028 NAND surplus at that pace, the 2028 NAND price at the WS24 rule against our set pace, calendar 2028 NAND revenue against the base); WP50 (2026-12-18): Micron's fab dates and capex mix against our Micron wafer adds, and the November NAND contract fall; WP51 (2026-12-18): the NAND makers' capex discipline (Samsung and SK hynix add little NAND wafer capacity before 2029) against our 2028 NAND bit supply growth; WP52 (2026-12-18): 3Q26 smartphone production against our 2027 mobile DRAM bit demand, and what a deeper mobile fall does to the 2027 standard DRAM balance; WP77 (2026-12-19): the buyer's return a year at the price (678.07; also at 650.00 and 727.00) by case with no rent after fiscal 2030 and with the fiscal 2030 EPS held, by world (the rent model's memory case in each world), the world-weighted return, and k at 10%; WP78 (2026-12-19): entry levels, the value per share at 10% by case (no rent after fiscal 2030 and the fiscal 2030 EPS held) and by world, and their world-weighted mean",
    "count": [
     "supply/dram/inputs/memory_street.json::micron.street_eps",
     "supply/dram/inputs/memory_street.json::micron.targets",
@@ -1932,7 +1932,7 @@
    "as_of": "2026-12-18",
    "label": "F2 / E / I",
    "gap": "No estimates feed: consensus and broker numbers are as reported and come from different dates; the share-price move after the 17 December results was not found. Micron's product mix and the Korean makers' mix are the rent model's estimates. Cost per bit is set so that the base case gives the rent model's rent per bit. Net cash is left out of the implied EPS. Since 2026-12-18 fiscal 2029-2030 come from the WS25 memory balance (was the rent model's rule); WS25 has NAND for the base only, so NAND in the other cases is scaled from the base.",
-   "feeds": "reads the WS24 and WS25 memory balance and the rent model; does not feed the gap model; the main tab's memory-check section and position table; the summary report (section 5); the WP48 signals check (with the WP49 NAND part) reads the memory balance and this check and changes no output; the WP77 book check (supply/power_street/book_check.py) reads its returns",
+   "feeds": "reads the WS24 and WS25 memory balance and the rent model; does not feed the gap model; the main tab's memory-check section and position table; the summary report (section 5); the WP48 signals check (with the WP49 NAND part) reads the memory balance and this check and changes no output; the WP77 book check (supply/power_street/book_check.py) reads its returns and (WP78) its entry levels",
    "files": [
     {
      "path": "supply/dram/inputs/memory_signals.json",
@@ -1968,14 +1968,14 @@
     }
    ],
    "n_files": 8,
-   "bytes": 160095,
+   "bytes": 164722,
    "record_counts": {
     "supply/dram/inputs/memory_street.json::micron.street_eps": 5,
     "supply/dram/inputs/memory_street.json::micron.targets": 6,
     "supply/dram/inputs/memory_street.json::price_views": 6,
     "supply/dram/inputs/memory_street.json::sources": 26
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
@@ -2801,11 +2801,11 @@
   },
   {
    "id": "power_street_check",
-   "ws": "WP68, WP69, WP77",
+   "ws": "WP68, WP69, WP77, WP78",
    "title": "Turbine makers: what the share prices of GE Vernova and Siemens Energy pay for, against our turbine path (as of 2026-12-19)",
    "side": "power",
    "link": "turbines, transformers",
-   "record": "company (2: GE Vernova, Siemens Energy) x case (6: our turbine path at the P10, P50 and P90; our turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's own margins) x year (2026-2030): segment revenue, margin and earnings (GE Vernova adjusted EBITDA; Siemens Energy profit before special items by fiscal year); k (the share of the 2030 rent that the price keeps after the order book), value per share at k = 0 and k = 1, the implied steady margin and the long-run growth the price needs; a grid of 486 points (discount rate, growth, cash conversion, price, shares, net cash); a normal-margin test (the covered segment's normal margin at its own recent level); multiples on the Street's, the company's and our numbers; company signals (8) against the rent model; a backlog reading for GE Vernova's January 2027 call (the 2026 change in the margin in Power's equipment backlog at 5, 11, 15 and 20 points: Power margin path, k, steady margin and value, and the change our path needs); WP77 (2026-12-19): the buyer's return a year at today's price for each company and case (k = 0 and k = 1), and k at the 10% hurdle of the other market checks beside the central 9%",
+   "record": "company (2: GE Vernova, Siemens Energy) x case (6: our turbine path at the P10, P50 and P90; our turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's own margins) x year (2026-2030): segment revenue, margin and earnings (GE Vernova adjusted EBITDA; Siemens Energy profit before special items by fiscal year); k (the share of the 2030 rent that the price keeps after the order book), value per share at k = 0 and k = 1, the implied steady margin and the long-run growth the price needs; a grid of 486 points (discount rate, growth, cash conversion, price, shares, net cash); a normal-margin test (the covered segment's normal margin at its own recent level); multiples on the Street's, the company's and our numbers; company signals (8) against the rent model; a backlog reading for GE Vernova's January 2027 call (the 2026 change in the margin in Power's equipment backlog at 5, 11, 15 and 20 points: Power margin path, k, steady margin and value, and the change our path needs); WP77 (2026-12-19): the buyer's return a year at today's price for each company and case (k = 0 and k = 1), and k at the 10% hurdle of the other market checks beside the central 9%; WP78 (2026-12-19): entry levels, the value per share at the 10% hurdle for each company and case (k = 0 and k = 1)",
    "count": [
     "supply/power_street/inputs/turbine_street.json::sources",
     "supply/power_street/inputs/turbine_street.json::signals",
@@ -2824,7 +2824,7 @@
    "as_of": "2026-12-19",
    "label": "F / F2 / E / I",
    "gap": "No price feed: GE Vernova's price is about $744 (16 December: the 15 December close of about $706 plus the day's move of about 5.3%) and Siemens Energy's is EUR 123.02 (11 December). Siemens Energy's segment guides come from one source; its net cash at 30 September 2026 (EUR 8B) and share count (845M) are estimates. No citable 2028 consensus. The 2027-2030 revenue paths and the 2029-2030 company margins are our estimates: GE Vernova gives a 2027 Power guide in January 2027 and a 2030 floor at a Capital Markets Day in spring 2027. The rent model's margin multiplier is applied to revenue paths that also carry price, so the rent in dollars here is above the rent model's own part rent (GE Vernova Power 2030: $6.8B against $6.2B). The backlog reading (WP69) takes the company's margin path as the base and a pass-through equal to the equipment share of Power revenue (the company's own 2028 outlook implies about the same), and leaves a 2027 change at 0.",
-   "feeds": "reads the rent model (inputs and output) and feeds nothing back; the main tab's turbine-check section, position table and seventy-second and seventy-third change logs; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns",
+   "feeds": "reads the rent model (inputs and output) and feeds nothing back; the main tab's turbine-check section, position table and seventy-second and seventy-third change logs; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns and (WP78) its entry levels",
    "files": [
     {
      "path": "supply/power_street/inputs/turbine_street.json",
@@ -2840,11 +2840,11 @@
     },
     {
      "path": "supply/power_street/turbine_check.py",
-     "what": "WP68 check (2026-12-19; no random draws): what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. Our margin path in a covered segment (normal + (now - normal) x the rent model's excess-margin multiplier), earnings 2026-2030 by case (our P10, P50 and P90 paths; turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's margins), the share of the 2030 rent that the price keeps after the order book (k), value per share at k = 0 and 1, the implied steady margin, the long-run growth the price needs, a grid of 486 points, multiples and signals; and (WP69) a backlog reading for GE Vernova's January 2027 call: the 2026 change in the margin in Power's equipment backlog at 5, 11, 15 and 20 points, and the change our path needs. Output `supply/power_street/out/turbine_check.json` and `.md`; feeds no model"
+     "what": "WP68 check (2026-12-19; no random draws): what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. Our margin path in a covered segment (normal + (now - normal) x the rent model's excess-margin multiplier), earnings 2026-2030 by case (our P10, P50 and P90 paths; turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's margins), the share of the 2030 rent that the price keeps after the order book (k), value per share at k = 0 and 1, the implied steady margin, the long-run growth the price needs, a grid of 486 points, multiples and signals; and (WP69) a backlog reading for GE Vernova's January 2027 call: the 2026 change in the margin in Power's equipment backlog at 5, 11, 15 and 20 points, and the change our path needs; and (WP77) the buyer's return a year at today's price for each case at k = 0 and 1, and k at a 10% rate beside the central 9%; and (WP78) the value per share at 10% for each case at k = 0 and 1 (entry levels). Output `supply/power_street/out/turbine_check.json` and `.md`; feeds no model"
     }
    ],
    "n_files": 4,
-   "bytes": 140372,
+   "bytes": 144767,
    "record_counts": {
     "supply/power_street/inputs/turbine_street.json::sources": 25,
     "supply/power_street/inputs/turbine_street.json::signals": 8,
@@ -2855,11 +2855,11 @@
   },
   {
    "id": "ipp_street_check",
-   "ws": "WP70",
+   "ws": "WP70, WP78",
    "title": "PJM plant owners: what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path (as of 2026-12-19)",
    "side": "power",
    "link": "generation owners",
-   "record": "company (4: Constellation, Vistra, Talen, NRG) x path after the price collar ends on 31 May 2030 (6: k = 0; the rent model's 2030 P10, P50 and P90 held; the cap held; PJM's uncapped 2028/29 price held) x year (2027-2030, then a perpetuity): cash flow with and without the capacity rent, the return at today's price, the k that the price pays for at a 10% cost of equity, the value at stake after the collar; a grid (cost of equity, growth, price, the cleared-MW basis, Talen's sold capacity cash); a normal-price test ($50, $95, $140); a reading rule for the 2029/30 auction result (clearing at $325, $300, $250 and $175: the lock and signal effects); a private-market cross-check (three 2026 plant sales, per kW); signals (6)",
+   "record": "company (4: Constellation, Vistra, Talen, NRG) x path after the price collar ends on 31 May 2030 (6: k = 0; the rent model's 2030 P10, P50 and P90 held; the cap held; PJM's uncapped 2028/29 price held) x year (2027-2030, then a perpetuity): cash flow with and without the capacity rent, the return at today's price, the k that the price pays for at a 10% cost of equity, the value at stake after the collar; a grid (cost of equity, growth, price, the cleared-MW basis, Talen's sold capacity cash); a normal-price test ($50, $95, $140); a reading rule for the 2029/30 auction result (clearing at $325, $300, $250 and $175: the lock and signal effects); a private-market cross-check (three 2026 plant sales, per kW); signals (6); WP78 (2026-12-19): entry levels, the value per share at the 10% hurdle for each company and path",
    "count": [
     "supply/power_street/inputs/ipp_street.json::sources",
     "supply/power_street/inputs/ipp_street.json::signals",
@@ -2879,7 +2879,7 @@
    "as_of": "2026-12-19",
    "label": "F / F2 / E / S / I",
    "gap": "The 2029/30 clearing price is a placeholder at the cap (S) until PJM posts the result on 22 December 2026 after 4 p.m. Eastern. No price feed: closes of 7-9 December 2026 from quote pages. Share counts from the latest filings found (Constellation's from 30 April 2026). The cost of equity (9-11%) is our estimate; Vistra's Cogentrix PJM MW, Talen's 2029 cash flow (from a per-share outlook) and the private cross-check's accredited factor are estimates; Talen's sold-capacity schedule is third-party analysis. The guides' energy margins are treated as lasting.",
-   "feeds": "reads the rent model (inputs and output) and feeds nothing back; the main tab's plant-owner section, position table and seventy-fourth change log; the rent tab's market-check note; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns",
+   "feeds": "reads the rent model (inputs and output) and feeds nothing back; the main tab's plant-owner section, position table and seventy-fourth change log; the rent tab's market-check note; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns and (WP78) its entry levels",
    "files": [
     {
      "path": "supply/power_street/inputs/ipp_street.json",
@@ -2887,11 +2887,11 @@
     },
     {
      "path": "supply/power_street/ipp_check.py",
-     "what": "WP70 check (2026-12-19; no random draws): what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path. Capacity rent by delivery year under the collar (to 31 May 2030) and k x the rent at the cap after it; the companies' free-cash-flow guides with and without the rent; the return at today's price on six paths (k = 0, the rent model's 2030 P10 / P50 / P90 held, the cap held, PJM's uncapped 2028/29 price held); the k that the price pays for at a 10% cost of equity; the value at stake after the collar; a grid; a normal-price test; a reading rule for the 2029/30 result; a private-market cross-check (2026 plant sales per kW). Output `supply/power_street/out/ipp_check.json` and `.md`; feeds no model"
+     "what": "WP70 check (2026-12-19; no random draws): what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path. Capacity rent by delivery year under the collar (to 31 May 2030) and k x the rent at the cap after it; the companies' free-cash-flow guides with and without the rent; the return at today's price on six paths (k = 0, the rent model's 2030 P10 / P50 / P90 held, the cap held, PJM's uncapped 2028/29 price held); the k that the price pays for at a 10% cost of equity; the value at stake after the collar; a grid; a normal-price test; a reading rule for the 2029/30 result; a private-market cross-check (2026 plant sales per kW); (WP78) the value per share at the 10% hurdle on each path and on each clearing price of the reading rule (entry levels). Output `supply/power_street/out/ipp_check.json` and `.md`; feeds no model"
     },
     {
      "path": "supply/power_street/out/ipp_check.json",
-     "what": "Output of the WP70 check: paths, returns, k, grid, normal-price test, reading rule, private cross-check, signals, checks and a `display` block"
+     "what": "Output of the WP70 check: paths, returns, k, grid, normal-price test, reading rule, private cross-check, signals, checks and a `display` block; (WP78) `levels_at_hurdle` and the levels in the reading rule"
     },
     {
      "path": "supply/power_street/out/ipp_check.md",
@@ -2899,7 +2899,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 98275,
+   "bytes": 109428,
    "record_counts": {
     "supply/power_street/inputs/ipp_street.json::sources": 30,
     "supply/power_street/inputs/ipp_street.json::signals": 6,
@@ -2911,11 +2911,11 @@
   },
   {
    "id": "nvda_street_check",
-   "ws": "WP71",
+   "ws": "WP71, WP78",
    "title": "Nvidia: what the share price pays for, against our money path and the rent model's merchant-GPU rent (as of 2026-12-19)",
    "side": "chips",
    "link": "merchant accelerators (nvidia)",
-   "record": "path (8: our money path at P10, P50 and P90 of funded revenue; the four worlds of the reconciliation; Nvidia's 2027 outlook held flat) x year (2027-2030, then a perpetuity): data-center revenue, operating margin (normal + the rent model's excess margin), owner cash flow, the return at today's price for k = 0 and k = 1 (k = the share of the 2030 excess margin kept after 2030), the k that the price pays for at a 10% cost of equity and the steady margin it means; the parts of the price (normal business, 2027-2030 rent, rent after 2030); 2027 EPS and P/E against the Street's FY2028 EPS; a grid (cost of equity, growth, normal margin, cash conversion, price); a reading rule for the Q1 FY2028 revenue guide (late February 2027); signals (7)",
+   "record": "path (8: our money path at P10, P50 and P90 of funded revenue; the four worlds of the reconciliation; Nvidia's 2027 outlook held flat) x year (2027-2030, then a perpetuity): data-center revenue, operating margin (normal + the rent model's excess margin), owner cash flow, the return at today's price for k = 0 and k = 1 (k = the share of the 2030 excess margin kept after 2030), the k that the price pays for at a 10% cost of equity and the steady margin it means; the parts of the price (normal business, 2027-2030 rent, rent after 2030); 2027 EPS and P/E against the Street's FY2028 EPS; a grid (cost of equity, growth, normal margin, cash conversion, price); a reading rule for the Q1 FY2028 revenue guide (late February 2027); signals (7); WP78 (2026-12-19): entry levels, the value per share at the 10% hurdle on each path (k = 0 and k = 1), their world-weighted mean and the worst world",
    "count": [
     "supply/power_street/inputs/nvda_street.json::sources",
     "supply/power_street/inputs/nvda_street.json::signals",
@@ -2934,7 +2934,7 @@
    "as_of": "2026-12-19",
    "label": "F2 / E / S",
    "gap": "No price feed: the close of 15 December 2026 from press pages; no later close found on 19 December. The share count (24,200 million) is our estimate from the Q1 FY2027 10-Q and the Q3 dividend; debt is from 26 April 2026. The Street's FY2028 EPS figures are from before the December fall. The cost of equity (9-11%), growth after 2030 (1-3%), cash conversion (0.75-0.95) and the stub cash are estimates; the rent model's margin path is P50 only. China is outside the basis.",
-   "feeds": "reads the money model and the rent model (inputs and output) and feeds nothing back; the main tab's Nvidia section, position table and seventy-fifth change log; the rent tab's market-check note; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns",
+   "feeds": "reads the money model and the rent model (inputs and output) and feeds nothing back; the main tab's Nvidia section, position table and seventy-fifth change log; the rent tab's market-check note; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns and (WP78) its entry levels",
    "files": [
     {
      "path": "supply/power_street/inputs/nvda_street.json",
@@ -2942,7 +2942,7 @@
     },
     {
      "path": "supply/power_street/nvda_check.py",
-     "what": "WP71 check (2026-12-19; no random draws): what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent. Data-center revenue on eight paths (our money path at P10 / P50 / P90 of funded revenue, the four worlds, Nvidia's 2027 outlook held flat; since WP72 the rent model's own path equals the money path, and a check holds it there); operating margin = normal + the rent model's excess margin; owner cash flow to 2030, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; P/E against the Street's FY2028 EPS; a grid; a reading rule for the Q1 FY2028 guide. Output `supply/power_street/out/nvda_check.json` and `.md`; feeds no model"
+     "what": "WP71 check (2026-12-19; no random draws): what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent. Data-center revenue on eight paths (our money path at P10 / P50 / P90 of funded revenue, the four worlds, Nvidia's 2027 outlook held flat; since WP72 the rent model's own path equals the money path, and a check holds it there); operating margin = normal + the rent model's excess margin; owner cash flow to 2030, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; P/E against the Street's FY2028 EPS; a grid; a reading rule for the Q1 FY2028 guide; (WP78) the value per share at the 10% hurdle on each path at k = 0 and 1, the world-weighted level and the worst world (entry levels). Output `supply/power_street/out/nvda_check.json` and `.md`; feeds no model"
     },
     {
      "path": "supply/power_street/out/nvda_check.json",
@@ -2954,7 +2954,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 83303,
+   "bytes": 88040,
    "record_counts": {
     "supply/power_street/inputs/nvda_street.json::sources": 19,
     "supply/power_street/inputs/nvda_street.json::signals": 7,
@@ -2965,11 +2965,11 @@
   },
   {
    "id": "avgo_street_check",
-   "ws": "WP73",
+   "ws": "WP73, WP78",
    "title": "Broadcom: what the share price pays for, against our money path for its AI revenue and the rent model's custom-chip rent (as of 2026-12-19)",
    "side": "chips",
    "link": "custom-chip design partners (custom_asic)",
-   "record": "path (9: our money path at P10, P50 and P90 of the served buyers' custom-chip spend; the rent model's link path; the four worlds of the reconciliation; Broadcom's outlook for 2027-2028, then all buyers' custom spend) x year (2027-2030, five fade years, then a perpetuity): AI revenue, AI operating margin (normal + the rent model's excess margin), other semiconductors and software, owner cash flow, the return at today's price for k = 0 and k = 1 (k = the share of the 2030 AI excess margin kept after 2030), with and without the fade, the k that the price pays for at a 10% cost of equity and the steady AI margin it means; the parts of the price (normal business, 2027-2030 AI rent, AI rent after 2030); calendar-2027 and 2028 EPS and P/E against the Street's FY2027 EPS and Broadcom's FY2028 view; a grid (cost of equity, growth, normal margin, cash conversion, price); the AI margin that the reported segment margin allows; reading rules for the Q2 FY2027 AI guide (early March 2027) and the FY2028 AI view; the vendor financing for Anthropic; signals (7)",
+   "record": "path (9: our money path at P10, P50 and P90 of the served buyers' custom-chip spend; the rent model's link path; the four worlds of the reconciliation; Broadcom's outlook for 2027-2028, then all buyers' custom spend) x year (2027-2030, five fade years, then a perpetuity): AI revenue, AI operating margin (normal + the rent model's excess margin), other semiconductors and software, owner cash flow, the return at today's price for k = 0 and k = 1 (k = the share of the 2030 AI excess margin kept after 2030), with and without the fade, the k that the price pays for at a 10% cost of equity and the steady AI margin it means; the parts of the price (normal business, 2027-2030 AI rent, AI rent after 2030); calendar-2027 and 2028 EPS and P/E against the Street's FY2027 EPS and Broadcom's FY2028 view; a grid (cost of equity, growth, normal margin, cash conversion, price); the AI margin that the reported segment margin allows; reading rules for the Q2 FY2027 AI guide (early March 2027) and the FY2028 AI view; the vendor financing for Anthropic; signals (7); WP78 (2026-12-19): entry levels, the value per share at the 10% hurdle on each path (k = 0 and k = 1), their world-weighted mean and the worst world",
    "count": [
     "supply/power_street/inputs/avgo_street.json::sources",
     "supply/power_street/inputs/avgo_street.json::signals",
@@ -2988,11 +2988,11 @@
    "as_of": "2026-12-19",
    "label": "F2 / E / S",
    "gap": "No price feed: the close of 18 December 2026 from quote pages. The diluted share count (4,930 million) is our estimate from reported net income and EPS. The segment margins come from summaries of the release, not the release itself. The Street's FY2028 EPS is Broadcom's own September view; the FY2027 EPS figures are from two banks. The cost of equity (9-11%), growth (1-3%), cash conversion (0.72-0.88), the five-year fade and the stub cash are estimates; the rent model's margin path is P50 only. The residual-value support for the Anthropic vehicle is not valued.",
-   "feeds": "reads the money model and the rent model (inputs and output) and feeds nothing back; the main tab's Broadcom section, position table and seventy-seventh change log; the rent tab's market-check note; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns",
+   "feeds": "reads the money model and the rent model (inputs and output) and feeds nothing back; the main tab's Broadcom section, position table and seventy-seventh change log; the rent tab's market-check note; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns and (WP78) its entry levels",
    "files": [
     {
      "path": "supply/power_street/avgo_check.py",
-     "what": "WP73 check (2026-12-19; no random draws): what Broadcom's share price pays for, against our money path and the rent model's custom-chip rent. AI revenue on nine paths (our money path at P10 / P50 / P90 of the served buyers' custom-chip spend x the XPU share, plus networking; the rent model's link path; the four worlds; Broadcom's outlook for 2027-2028, then all buyers' custom spend); AI operating margin = normal + the rent model's excess margin; other chips at the margin that gives the reported 61% segment margin and software at 83%; owner cash flow to 2030, a five-year fade of AI growth to g, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; EPS and P/E against the Street's FY2027 EPS; a grid; reading rules for the Q2 FY2027 AI guide and the next fiscal 2028 AI view; a check that the rent model's AI margin fits the segment margin. Output `supply/power_street/out/avgo_check.json` and `.md`; feeds no model"
+     "what": "WP73 check (2026-12-19; no random draws): what Broadcom's share price pays for, against our money path and the rent model's custom-chip rent. AI revenue on nine paths (our money path at P10 / P50 / P90 of the served buyers' custom-chip spend x the XPU share, plus networking; the rent model's link path; the four worlds; Broadcom's outlook for 2027-2028, then all buyers' custom spend); AI operating margin = normal + the rent model's excess margin; other chips at the margin that gives the reported 61% segment margin and software at 83%; owner cash flow to 2030, a five-year fade of AI growth to g, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; EPS and P/E against the Street's FY2027 EPS; a grid; reading rules for the Q2 FY2027 AI guide and the next fiscal 2028 AI view; a check that the rent model's AI margin fits the segment margin; (WP78) the value per share at the 10% hurdle on each path at k = 0 and 1, the world-weighted level and the worst world (entry levels). Output `supply/power_street/out/avgo_check.json` and `.md`; feeds no model"
     },
     {
      "path": "supply/power_street/inputs/avgo_street.json",
@@ -3008,7 +3008,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 104984,
+   "bytes": 109913,
    "record_counts": {
     "supply/power_street/inputs/avgo_street.json::sources": 25,
     "supply/power_street/inputs/avgo_street.json::signals": 7,
@@ -3019,11 +3019,11 @@
   },
   {
    "id": "vrt_street_check",
-   "ws": "WP75",
+   "ws": "WP75, WP78",
    "title": "Vertiv: what the share price pays for, against the rent model's cooling-gear link and Vertiv's own long-range frame (as of 2026-12-19)",
    "side": "power",
    "link": "cooling and in-building electrical gear (cooling_electrical)",
-   "record": "path (10: the rent model's link path with the half-year lead at AI share 45%, 60% and 75%; the same-year path before WP74; the two power cases of the reconciliation's worlds; the link path on the global chip build; the link path's sales at Vertiv's margin frame; Vertiv's frame as an end point and as a rate) x year (2027-2030, five fade years, then a perpetuity): sales, adjusted operating margin (normal + the rent model's excess margin times the link's multiplier, or the frame's margin), owner cash flow, the return at today's price for k = 0 and k = 1 (k = the share of the 2030 excess margin kept after 2030), the k that the price pays for at a 10% cost of equity and the steady margin it means; the parts of the price; a bridge from the link path to the price; the sales growth the price needs; EPS and P/E against the FY2026 guide; a grid (cost of equity, growth, normal margin, cash conversion, price); a reading rule for the 2027 sales guide (February 2027); signals (7)",
+   "record": "path (10: the rent model's link path with the half-year lead at AI share 45%, 60% and 75%; the same-year path before WP74; the two power cases of the reconciliation's worlds; the link path on the global chip build; the link path's sales at Vertiv's margin frame; Vertiv's frame as an end point and as a rate) x year (2027-2030, five fade years, then a perpetuity): sales, adjusted operating margin (normal + the rent model's excess margin times the link's multiplier, or the frame's margin), owner cash flow, the return at today's price for k = 0 and k = 1 (k = the share of the 2030 excess margin kept after 2030), the k that the price pays for at a 10% cost of equity and the steady margin it means; the parts of the price; a bridge from the link path to the price; the sales growth the price needs; EPS and P/E against the FY2026 guide; a grid (cost of equity, growth, normal margin, cash conversion, price); a reading rule for the 2027 sales guide (February 2027); signals (7); WP78 (2026-12-19): entry levels, the value per share at the 10% hurdle on each path (k = 0 and k = 1), their world-weighted mean and the worst world",
    "count": [
     "supply/power_street/inputs/vrt_street.json::sources",
     "supply/power_street/inputs/vrt_street.json::signals"
@@ -3041,7 +3041,7 @@
    "as_of": "2026-12-19",
    "label": "F2 / E / S",
    "gap": "No price feed: the price (about $181) is the 16 December 2026 move reported by Trefis; the 17-18 December closes are not in hand. The diluted share count (388 million) is our estimate from the FY2026 guide. No citable 2027 EPS consensus. The cost of equity (9-11%), growth (1-3%), cash conversion (0.75-0.95), the five-year fade and the Q4 2026 cash are estimates; the rent model's margin path is P50 only, and its volume holds content per GW and sales outside AI data centers flat.",
-   "feeds": "reads the rent model (inputs and output) and the gap model and feeds nothing back; the main tab's Vertiv section, position table and seventy-ninth change log; the rent tab's market-check note; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns",
+   "feeds": "reads the rent model (inputs and output) and the gap model and feeds nothing back; the main tab's Vertiv section, position table and seventy-ninth change log; the rent tab's market-check note; the database tab; the WP77 book check (supply/power_street/book_check.py) reads its returns and (WP78) its entry levels",
    "files": [
     {
      "path": "supply/power_street/inputs/vrt_street.json",
@@ -3057,11 +3057,11 @@
     },
     {
      "path": "supply/power_street/vrt_check.py",
-     "what": "WP75 check (2026-12-19; no random draws): what Vertiv's share price pays for, against the rent model's cooling-gear link (with the half-year lead of WP74) and Vertiv's long-range frame. Sales on ten paths (the link path at AI share 45% / 60% / 75%; the same-year path; the two power cases of the worlds; the link path on the global chip build; the link path's sales at Vertiv's margin frame; the frame as an end point and as a rate); margin = normal + the rent model's excess margin times the link's multiplier, or the frame's margin; owner cash flow to 2030, a five-year fade to g, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; a bridge from the link path to the price; the growth the price needs; EPS and P/E; a grid; a reading rule for the 2027 sales guide. Output `supply/power_street/out/vrt_check.json` and `.md`; feeds no model"
+     "what": "WP75 check (2026-12-19; no random draws): what Vertiv's share price pays for, against the rent model's cooling-gear link (with the half-year lead of WP74) and Vertiv's long-range frame. Sales on ten paths (the link path at AI share 45% / 60% / 75%; the same-year path; the two power cases of the worlds; the link path on the global chip build; the link path's sales at Vertiv's margin frame; the frame as an end point and as a rate); margin = normal + the rent model's excess margin times the link's multiplier, or the frame's margin; owner cash flow to 2030, a five-year fade to g, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; a bridge from the link path to the price; the growth the price needs; EPS and P/E; a grid; a reading rule for the 2027 sales guide; (WP78) the value per share at the 10% hurdle on each path at k = 0 and 1, the level weighted over the two power cases and the lower one (entry levels). Output `supply/power_street/out/vrt_check.json` and `.md`; feeds no model"
     }
    ],
    "n_files": 4,
-   "bytes": 99113,
+   "bytes": 104132,
    "record_counts": {
     "supply/power_street/inputs/vrt_street.json::sources": 10,
     "supply/power_street/inputs/vrt_street.json::signals": 7
@@ -3071,11 +3071,11 @@
   },
   {
    "id": "book_check",
-   "ws": "WP77",
+   "ws": "WP77, WP78",
    "title": "One view across the checked names: the buyer's return a year at today's price on our map, in each world, against one 10% hurdle (as of 2026-12-19)",
    "side": "all",
    "link": "the checked links: merchant GPUs, custom chips, cooling and in-building electrical gear, gas turbines, PJM capacity, memory",
-   "record": "name (10: Nvidia, Broadcom, Vertiv, GE Vernova, Siemens Energy, Constellation, Vistra, Talen, NRG, Micron; read from the six market checks) x case (our P50 with no rent after the path and with the last path-year rent kept; the four worlds and their weighted mean; the company's own view; the range of each check): the buyer's return a year at today's price, the group against the 10% hurdle (clears with no rent after the path / clears only if the rent lasts / misses even with the rent kept), the points that rent kept adds, the world-weighted return and the worst world, the k that 10% needs, the price and its date and age (old after 7 days), the next dated test and the stance; pairs that hold in every world at k = 0 and with the rent kept (30, 8 within a layer), with the gap on the companies' own views and on the cross case; the mean return of the chip side and the power side in each world; checks (13)",
+   "record": "name (10: Nvidia, Broadcom, Vertiv, GE Vernova, Siemens Energy, Constellation, Vistra, Talen, NRG, Micron; read from the six market checks) x case (our P50 with no rent after the path and with the last path-year rent kept; the four worlds and their weighted mean; the company's own view; the range of each check): the buyer's return a year at today's price, the group against the 10% hurdle (clears with no rent after the path / clears only if the rent lasts / misses even with the rent kept), the points that rent kept adds, the world-weighted return and the worst world, the k that 10% needs, the price and its date and age (old after 7 days), the next dated test and the stance; pairs that hold in every world at k = 0 and with the rent kept (30, 8 within a layer), with the gap on the companies' own views and on the cross case; the mean return of the chip side and the power side in each world; WP78 (2026-12-19): entry levels for each name (the buy level: the value per share at the hurdle with no rent after the path on our P50, with the world-weighted and the worst world's level; the walk-away level: with the rent kept), the move from the price to each, and the group by level (the same as by return); checks (18)",
    "count": [
     "supply/power_street/inputs/book_inputs.json::names",
     "supply/power_street/out/book_check.json::pairs_every_world",
@@ -3093,34 +3093,34 @@
    "access": "open",
    "as_of": "2026-12-19",
    "label": "E / I",
-   "gap": "No price feed: the ten prices are from 7 to 18 December 2026 and six are more than seven days old. One 10% hurdle for all names is a screen, not each company's cost of capital (the plant owners carry debt; the turbine check values the enterprise at a central 9%). Each return rests on its own check's inputs, most of them from search text. Micron's kept case (the fiscal 2030 EPS held, sold at 10x) is an upper bound. The pairs leave out borrow cost, beta and factor exposure, and the turbine and plant-owner returns are the same in all four worlds because the rent model gives their rent in every world.",
-   "feeds": "reads the six market checks and the rent model (world weights) and feeds nothing back; the main tab's 'One view across the checked names' section and eighty-first change log; the summary report; the database tab",
+   "gap": "No price feed: the ten prices are from 7 to 18 December 2026 and six are more than seven days old. One 10% hurdle for all names is a screen, not each company's cost of capital (the plant owners carry debt; the turbine check values the enterprise at a central 9%). Each return rests on its own check's inputs, most of them from search text. Micron's kept case (the fiscal 2030 EPS held, sold at 10x) is an upper bound. The pairs leave out borrow cost, beta and factor exposure, and the turbine and plant-owner returns are the same in all four worlds because the rent model gives their rent in every world. The entry levels (WP78) do not depend on the prices but rest on the same inputs; the plant owners' levels rest on their own cash-flow guides.",
+   "feeds": "reads the six market checks and the rent model (world weights) and feeds nothing back; the main tab's 'One view across the checked names' and 'Entry levels for the checked names' sections and eighty-first and eighty-second change logs; the summary report; the database tab",
    "files": [
     {
      "path": "supply/power_street/book_check.py",
-     "what": null
+     "what": "WP77 check (2026-12-19; no random draws): one view across the ten checked names. Reads the outputs of the six market checks and the rent model's world weights; for each name the buyer's return a year at today's price on our P50 map with no rent after our path (k = 0) and with the last path-year rent kept, in each world and weighted, the k that 10% needs, the group against one 10% hurdle, the price age, the next dated test and the stance; pairs that hold in every world, with the companies' own views and the cross case; the mean of the chip side and the power side by world; (WP78) the entry levels for each name (the buy level at k = 0 on our P50, the world-weighted and the worst world's level; the walk-away level with the rent kept), the move from the price to each, and the group by level. Output `supply/power_street/out/book_check.json` and `.md`; feeds no model"
     },
     {
      "path": "supply/power_street/inputs/book_inputs.json",
-     "what": null
+     "what": "WP77 inputs (hand-kept): the 10% hurdle and its basis, the stale-price limit (7 days), the ten names with their layer, side, check, rent link, next dated test, stance and doc section, and the dates of the three prices that their checks do not carry"
     },
     {
      "path": "supply/power_street/out/book_check.json",
-     "what": null
+     "what": "Output of the WP77 check: returns by name, case and world, groups, pairs, side means by world, stale prices, checks and a `display` block; (WP78) levels (`lv`), the group by level and the moves (`move_pct`)"
     },
     {
      "path": "supply/power_street/out/book_check.md",
-     "what": null
+     "what": "Summary tables of the WP77 check and (WP78) the entry levels"
     }
    ],
    "n_files": 4,
-   "bytes": 93985,
+   "bytes": 112116,
    "record_counts": {
     "supply/power_street/inputs/book_inputs.json::names": 10,
     "supply/power_street/out/book_check.json::pairs_every_world": 30,
-    "supply/power_street/out/book_check.json::checks": 13
+    "supply/power_street/out/book_check.json::checks": 18
    },
-   "last_commit": null,
+   "last_commit": "2026-12-19",
    "access_check": null
   }
  ],

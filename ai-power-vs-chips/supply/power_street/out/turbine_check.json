@@ -469,6 +469,32 @@
    "orders_stop_2028": 2.051,
    "company": 2.58
   },
+  "levels_at_hurdle": {
+   "ours_p50": {
+    "k0": 459.4725,
+    "k1": 649.7846
+   },
+   "ours_p10": {
+    "k0": 452.6387,
+    "k1": 621.6317
+   },
+   "ours_p90": {
+    "k0": 469.5448,
+    "k1": 690.3357
+   },
+   "ours_both_links": {
+    "k0": 363.8505,
+    "k1": 614.5141
+   },
+   "orders_stop_2028": {
+    "k0": 443.2736,
+    "k1": 589.9076
+   },
+   "company": {
+    "k0": 433.2204,
+    "k1": 553.6655
+   }
+  },
   "paths": {
    "ours_p50": {
     "earnings_b": {
@@ -981,6 +1007,32 @@
    "ours_both_links": 0.336,
    "orders_stop_2028": -0.72,
    "company": -0.537
+  },
+  "levels_at_hurdle": {
+   "ours_p50": {
+    "k0": 138.7211,
+    "k1": 163.4095
+   },
+   "ours_p10": {
+    "k0": 137.8603,
+    "k1": 159.7831
+   },
+   "ours_p90": {
+    "k0": 139.9873,
+    "k1": 168.6297
+   },
+   "ours_both_links": {
+    "k0": 108.6589,
+    "k1": 151.4427
+   },
+   "orders_stop_2028": {
+    "k0": 136.7144,
+    "k1": 155.7366
+   },
+   "company": {
+    "k0": 141.6165,
+    "k1": 176.2398
+   }
   },
   "paths": {
    "ours_p50": {
@@ -1606,6 +1658,32 @@
     "ours_both_links": 1.52,
     "orders_stop_2028": 2.05,
     "company": 2.58
+   },
+   "levels": {
+    "ours_p50": {
+     "k0": 459.0,
+     "k1": 650.0
+    },
+    "ours_p10": {
+     "k0": 453.0,
+     "k1": 622.0
+    },
+    "ours_p90": {
+     "k0": 470.0,
+     "k1": 690.0
+    },
+    "ours_both_links": {
+     "k0": 364.0,
+     "k1": 615.0
+    },
+    "orders_stop_2028": {
+     "k0": 443.0,
+     "k1": 590.0
+    },
+    "company": {
+     "k0": 433.0,
+     "k1": 554.0
+    }
    }
   },
   "siemens_energy": {
@@ -1756,6 +1834,32 @@
     "ours_both_links": 0.34,
     "orders_stop_2028": -0.72,
     "company": -0.54
+   },
+   "levels": {
+    "ours_p50": {
+     "k0": 139.0,
+     "k1": 163.0
+    },
+    "ours_p10": {
+     "k0": 138.0,
+     "k1": 160.0
+    },
+    "ours_p90": {
+     "k0": 140.0,
+     "k1": 169.0
+    },
+    "ours_both_links": {
+     "k0": 109.0,
+     "k1": 151.0
+    },
+    "orders_stop_2028": {
+     "k0": 137.0,
+     "k1": 156.0
+    },
+    "company": {
+     "k0": 142.0,
+     "k1": 176.0
+    }
    }
   },
   "turbine_multiplier_p50": {
@@ -2039,6 +2143,64 @@
    "check": "backlog reading: X = 0 gives the company case",
    "ok": true,
    "detail": ""
+  },
+  {
+   "check": "WP78: the price is at or below a case's level exactly when the return in that case is at or above 10%",
+   "ok": true,
+   "detail": {
+    "gev": {
+     "ours_p50": [
+      459.47,
+      649.78
+     ],
+     "ours_p10": [
+      452.64,
+      621.63
+     ],
+     "ours_p90": [
+      469.54,
+      690.34
+     ],
+     "ours_both_links": [
+      363.85,
+      614.51
+     ],
+     "orders_stop_2028": [
+      443.27,
+      589.91
+     ],
+     "company": [
+      433.22,
+      553.67
+     ]
+    },
+    "se": {
+     "ours_p50": [
+      138.72,
+      163.41
+     ],
+     "ours_p10": [
+      137.86,
+      159.78
+     ],
+     "ours_p90": [
+      139.99,
+      168.63
+     ],
+     "ours_both_links": [
+      108.66,
+      151.44
+     ],
+     "orders_stop_2028": [
+      136.71,
+      155.74
+     ],
+     "company": [
+      141.62,
+      176.24
+     ]
+    }
+   }
   }
  ],
  "checks_failed": []

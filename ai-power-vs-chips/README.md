@@ -4754,6 +4754,114 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Entry levels for the checked names: the value per share at the 10% hurdle (WP78; 2026-12-19)
+
+Result [I]: no model number moves and the call is unchanged. Each of the six
+market checks now gives two entry levels for each name: the value per share
+at the 10% hurdle, from the check's own value function. The buy level is the
+value with no rent after our path (k = 0) on our P50: at or below it, a buyer
+earns at least 10% a year even if the rent stops when our path ends. The
+walk-away level is the value with the rent kept (k = 1; for the plant owners
+our P50 held, k = 0.9; for Micron the fiscal 2030 EPS held): above it, a
+buyer earns less than 10% a year even if the rent lasts for good. The levels
+do not depend on the price, so they stay valid when the price moves. The
+groups that they give are the same as the WP77 groups (a check).
+
+The ten names [E] (price and date; buy level on our P50, with the level
+weighted over the four worlds and the worst world's level where they differ,
+and the move from the price; walk-away level and move):
+- Price below the buy level: NRG ($97.08, 9 Dec) $156, +60%; $171, +76%.
+  Talen ($378.56, 9 Dec) $438, +16%; $550, +45%. Siemens Energy (EUR 123.02,
+  11 Dec) EUR 139, +13%; EUR 163, +33%. Vistra ($137.04, 9 Dec) $139, +2%;
+  $158, +15%. Each level is the same in all four worlds.
+- Price between the levels: Nvidia ($119.22, 15 Dec) $105, -12% (weighted
+  $110, -8%; $95, -20% when money caps chips and power is slow); $130, +9%.
+  Micron ($678.07, 7 Dec) $610, -10% (weighted $691, +2%; $505, -26% when
+  money caps chips and power is slow); $1,544, +128% (an upper bound).
+- Price above the walk-away level: GE Vernova (about $744, 16 Dec) $459,
+  -38%; $650, -13%. Constellation ($243.23, 7 Dec) $160, -34%; $185, -24%.
+  Broadcom ($391.05, 18 Dec) $231, -41% (weighted $234, -40%; $201, -49% when
+  money caps chips and power is slow); $380, -3%. Vertiv (about $181, 16 Dec)
+  $78, -57% (weighted $71, -60%; $57, -68% when power is slow); $116, -36%.
+
+What it shows [I]:
+- Two group calls sit near a line. Vistra is 2% below its buy level, and its
+  price is ten days old: a 2% rise moves it to "clears only if the rent
+  lasts". Broadcom is 3% above its walk-away level: a 3% fall moves it to the
+  same group.
+- The two names between their levels have a zone on our map, not one price:
+  Nvidia $95-110 (from the worst world to the weighted level; $105 on our
+  P50) and Micron $505-691 ($610 on our P50). Micron's weighted level is
+  above its price only because one world (money ample, power arrives) is
+  worth $957 a share; on our P50 it needs a 10% fall.
+- GE Vernova, Constellation, Broadcom and Vertiv need falls of 34-57% to
+  reach their buy levels. GE Vernova, Constellation and Vertiv need falls of
+  13-36% only to reach their walk-away levels.
+- The plant owners' levels rest on the companies' own cash-flow guides,
+  which our map does not test; so do the moves of Vistra, Talen and NRG to
+  their buy levels (2-60%). NRG's +60% mostly shows the higher return that
+  the market asks of a retail power business, not more rent on our map.
+- PJM's 22 December result moves the plant owners' buy levels by $7 a share
+  or less. A clear at the $175 floor in place of the $325 cap takes Vistra
+  from $139 to $138 (price $137.04), Talen from $438 to $431, NRG from $156
+  to $155 and Constellation from $160 to $159. On the signal (k after the
+  collar falls with the clearing price) the levels with the rent kept fall
+  more: Vistra from $158 to $144 and Talen from $550 to $469. No clearing
+  price from $175 to $325 moves a plant owner into another group.
+- What to do: use the levels as limit prices on our map, not as targets.
+  Nvidia: no position above $110; scale in from $110 (weighted) through
+  $105 (our P50) to $95 (the worst world). Micron: start at $610, not at the
+  weighted $691, because one world carries that level; full size at $505.
+  Do not chase GE Vernova, Constellation or Vertiv. The stances of WP77 do
+  not change. Conviction: medium on the order of the names, low on each
+  level.
+
+Method [E]:
+- `nvda_check.py`, `avgo_check.py` and `vrt_check.py` (in
+  `supply/power_street/`): the value per share at the hurdle on each path at
+  k = 0 and k = 1 (`levels_at_hurdle.per_share`), their mean weighted over
+  the worlds (Vertiv: over its two power cases, by world weight) and the
+  worst world; `display.levels`. A check: the price is at or below a path's
+  level exactly when the return on that path is at or above 10%.
+- `ipp_check.py`: the value per share at the hurdle on each of the six paths
+  (`levels_at_hurdle`), two checks (value is linear in k; price and return
+  agree), a table in the `.md`; and the levels on each clearing price of the
+  2029/30 reading rule (`level_k0`, `level_ours_p50`, `level_signal`;
+  `display.companies.*.rule_level_k0` and `rule_level_signal`), with two
+  checks.
+- `turbine_check.py`: the value per share at 10% for each company and case
+  at k = 0 and k = 1 (`levels_at_hurdle`; the check's central rate stays 9%).
+- `supply/dram/street_check.py`: the value per share at 10% by case (no rent
+  after fiscal 2030 and the fiscal 2030 EPS held) and by world, and the
+  weighted mean (`fiscal_2029_2030.buyer_return_at_price.levels_at_hurdle`).
+- `book_check.py`: reads the levels (raw and shown) for each name, sets the
+  group by level, and the move from the price to each level, rounded once
+  from the raw values (`move_pct`); five new checks (the groups by level
+  equal the groups by return; the lowest level is in the worst-return world;
+  the kept level is above the k = 0 level; the weighted level is inside the
+  world range; the shown levels match the raw): 18 checks.
+- No existing output value changed: each check gained new keys only (a
+  flattened compare against the WP77 outputs: 0 changed, 0 removed).
+
+Limits: one 10% hurdle for all names is a screen, not each company's cost of
+capital. A level is only as good as its check's inputs, most of them from
+search text, and the plant owners' levels rest on their own guides. Micron's
+walk-away level is an upper bound. A stock can trade above its walk-away
+level for years if the market asks less than 10% (Constellation's nuclear
+contracts are the clear case). Six prices are more than seven days old; the
+levels are not, but the moves are.
+
+Files: `supply/power_street/{nvda,avgo,vrt,ipp,turbine,book}_check.py` and
+their outputs (new keys only); `supply/dram/street_check.py` and its outputs
+(new keys only); `catalog/registry.json` (WP78 text on seven assets),
+`catalog/out/`; `docgen/gen_summary_report.py` (a block on the decision
+page), `report/`; doc: the main tab (a new section "Entry levels for the
+checked names" with a chart, after "One view across the checked names", and
+the eighty-second change log) and the database tab (a dated paragraph).
+
+How to run: no change; the six checks, then `book_check.py` (section "How
+to run"). No gap-model run.
+
 ### One view across the checked names: the buyer's return at today's price (WP77; 2026-12-19)
 
 Result [I]: no model number moves and the call is unchanged. The six market
@@ -10732,31 +10840,31 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/dram/build_dram.py` | Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model |
 | `supply/dram/inputs/dram_inputs.json` | Wafer capacity by maker and year with the basis of each fab, the HBM wafer path, bits per wafer, demand shares and growth by use, NAND, the price paths, AI memory content per GW, general-server memory, shipments for the rent model, long-term agreements and outside views; 17 sources |
 | `supply/dram/inputs/dram_2030_inputs.json` | WS25 (hand-kept, 2026-12-18): fab adds by maker for 2029-2030 with dates and the basis of each, deferral, HBM gigabytes per kW, HBM plan and take-up, bits per wafer, standard DRAM demand by segment, elasticity and maker discipline, NAND, the makers' and bear cases, outside views and past downturns; 31 web sources and two model files |
-| `supply/dram/street_check.py`, `supply/dram/inputs/memory_street.json` | WP24 and WS25: Micron EPS by fiscal quarter and year to fiscal 2030, SK hynix and Samsung memory operating profit, what Micron's share price implies, value per share with and without rent after fiscal 2030; against the Street (26 sources, hand-kept); (WP77) the buyer's return a year at the price, by case and by world, and k at 10%. Output `supply/dram/out/street_check.json` and `.md` |
-| `supply/power_street/turbine_check.py` | WP68 check (2026-12-19; no random draws): what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. Our margin path in a covered segment (normal + (now - normal) x the rent model's excess-margin multiplier), earnings 2026-2030 by case (our P10, P50 and P90 paths; turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's margins), the share of the 2030 rent that the price keeps after the order book (k), value per share at k = 0 and 1, the implied steady margin, the long-run growth the price needs, a grid of 486 points, multiples and signals; and (WP69) a backlog reading for GE Vernova's January 2027 call: the 2026 change in the margin in Power's equipment backlog at 5, 11, 15 and 20 points, and the change our path needs; and (WP77) the buyer's return a year at today's price for each case at k = 0 and 1, and k at a 10% rate beside the central 9%. Output `supply/power_street/out/turbine_check.json` and `.md`; feeds no model |
+| `supply/dram/street_check.py`, `supply/dram/inputs/memory_street.json` | WP24 and WS25: Micron EPS by fiscal quarter and year to fiscal 2030, SK hynix and Samsung memory operating profit, what Micron's share price implies, value per share with and without rent after fiscal 2030; against the Street (26 sources, hand-kept); (WP77) the buyer's return a year at the price, by case and by world, and k at 10%; (WP78) the value per share at 10% by case and by world (entry levels). Output `supply/dram/out/street_check.json` and `.md` |
+| `supply/power_street/turbine_check.py` | WP68 check (2026-12-19; no random draws): what the share prices of GE Vernova and Siemens Energy pay for, against the rent model's turbine path. Our margin path in a covered segment (normal + (now - normal) x the rent model's excess-margin multiplier), earnings 2026-2030 by case (our P10, P50 and P90 paths; turbine and grid-gear paths; the rent model's 'power orders stop in 2028' case; the company's margins), the share of the 2030 rent that the price keeps after the order book (k), value per share at k = 0 and 1, the implied steady margin, the long-run growth the price needs, a grid of 486 points, multiples and signals; and (WP69) a backlog reading for GE Vernova's January 2027 call: the 2026 change in the margin in Power's equipment backlog at 5, 11, 15 and 20 points, and the change our path needs; and (WP77) the buyer's return a year at today's price for each case at k = 0 and 1, and k at a 10% rate beside the central 9%; and (WP78) the value per share at 10% for each case at k = 0 and 1 (entry levels). Output `supply/power_street/out/turbine_check.json` and `.md`; feeds no model |
 | `supply/power_street/inputs/turbine_street.json` | WP68 inputs (hand-kept): prices, shares, cash and cash conversion of GE Vernova and Siemens Energy; reported segment numbers, guides and targets; the 2026-2030 revenue and margin paths with their basis; the company statements of 3 December 2026 and of the 3Q 2026 call of 28 October 2026 (GE Vernova); the backlog-reading settings (WP69); Street estimates; signals (8); 25 sources, each with its label |
 | `supply/power_street/out/turbine_check.json` | Output of the WP68 check: margin and earnings paths by case, k by case, sensitivities and grid, values per share, multiples, signals and checks; the WP69 backlog reading (`backlog_reading`, `display.backlog_reading`) |
 | `supply/power_street/out/turbine_check.md` | Summary tables of the WP68 check and the WP69 backlog reading |
-| `supply/power_street/ipp_check.py` | WP70 check (2026-12-19; no random draws): what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path. Capacity rent by delivery year under the collar (to 31 May 2030) and k x the rent at the cap after it; the companies' free-cash-flow guides with and without the rent; the return at today's price on six paths (k = 0, the rent model's 2030 P10 / P50 / P90 held, the cap held, PJM's uncapped 2028/29 price held); the k that the price pays for at a 10% cost of equity; the value at stake after the collar; a grid; a normal-price test; a reading rule for the 2029/30 result; a private-market cross-check (2026 plant sales per kW). Output `supply/power_street/out/ipp_check.json` and `.md`; feeds no model |
+| `supply/power_street/ipp_check.py` | WP70 check (2026-12-19; no random draws): what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path. Capacity rent by delivery year under the collar (to 31 May 2030) and k x the rent at the cap after it; the companies' free-cash-flow guides with and without the rent; the return at today's price on six paths (k = 0, the rent model's 2030 P10 / P50 / P90 held, the cap held, PJM's uncapped 2028/29 price held); the k that the price pays for at a 10% cost of equity; the value at stake after the collar; a grid; a normal-price test; a reading rule for the 2029/30 result; a private-market cross-check (2026 plant sales per kW); (WP78) the value per share at the 10% hurdle on each path and on each clearing price of the reading rule (entry levels). Output `supply/power_street/out/ipp_check.json` and `.md`; feeds no model |
 | `supply/power_street/inputs/ipp_street.json` | WP70 inputs (hand-kept): valuation settings, PJM facts (auction results, the uncapped simulation, the backstop trigger, the collar), the four companies (prices, shares, cash-flow guides, cleared MW, contracts, Talen's sold capacity cash), three 2026 plant sales, 6 signals and 30 sources, each with its label |
-| `supply/power_street/out/ipp_check.json` | Output of the WP70 check: paths, returns, k, grid, normal-price test, reading rule, private cross-check, signals, checks and a `display` block |
+| `supply/power_street/out/ipp_check.json` | Output of the WP70 check: paths, returns, k, grid, normal-price test, reading rule, private cross-check, signals, checks and a `display` block; (WP78) `levels_at_hurdle` and the levels in the reading rule |
 | `supply/power_street/out/ipp_check.md` | Summary tables of the WP70 check |
-| `supply/power_street/nvda_check.py` | WP71 check (2026-12-19; no random draws): what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent. Data-center revenue on eight paths (our money path at P10 / P50 / P90 of funded revenue, the four worlds, Nvidia's 2027 outlook held flat; since WP72 the rent model's own path equals the money path, and a check holds it there); operating margin = normal + the rent model's excess margin; owner cash flow to 2030, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; P/E against the Street's FY2028 EPS; a grid; a reading rule for the Q1 FY2028 guide. Output `supply/power_street/out/nvda_check.json` and `.md`; feeds no model |
+| `supply/power_street/nvda_check.py` | WP71 check (2026-12-19; no random draws): what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent. Data-center revenue on eight paths (our money path at P10 / P50 / P90 of funded revenue, the four worlds, Nvidia's 2027 outlook held flat; since WP72 the rent model's own path equals the money path, and a check holds it there); operating margin = normal + the rent model's excess margin; owner cash flow to 2030, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; P/E against the Street's FY2028 EPS; a grid; a reading rule for the Q1 FY2028 guide; (WP78) the value per share at the 10% hurdle on each path at k = 0 and 1, the world-weighted level and the worst world (entry levels). Output `supply/power_street/out/nvda_check.json` and `.md`; feeds no model |
 | `supply/power_street/inputs/nvda_street.json` | WP71 inputs (hand-kept): valuation settings, company facts (price, shares, cash, debt, Q3 FY2027 results, the Q4 guide, the FY2028 outlook, supply commitments, Edge Computing), the Street's FY2028 EPS, the China halt, the reading-rule settings, 7 signals and 19 sources, each with its label |
 | `supply/power_street/out/nvda_check.json` | Output of the WP71 check: paths, returns, k, parts of the price, EPS and P/E, grid, sensitivities, reading rule, signals, checks and a `display` block |
 | `supply/power_street/out/nvda_check.md` | Summary tables of the WP71 check |
-| `supply/power_street/avgo_check.py` | WP73 check (2026-12-19; no random draws): what Broadcom's share price pays for, against our money path and the rent model's custom-chip rent. AI revenue on nine paths (our money path at P10 / P50 / P90 of the served buyers' custom-chip spend x the XPU share, plus networking; the rent model's link path; the four worlds; Broadcom's outlook for 2027-2028, then all buyers' custom spend); AI operating margin = normal + the rent model's excess margin; other chips at the margin that gives the reported 61% segment margin and software at 83%; owner cash flow to 2030, a five-year fade of AI growth to g, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; EPS and P/E against the Street's FY2027 EPS; a grid; reading rules for the Q2 FY2027 AI guide and the next fiscal 2028 AI view; a check that the rent model's AI margin fits the segment margin. Output `supply/power_street/out/avgo_check.json` and `.md`; feeds no model |
+| `supply/power_street/avgo_check.py` | WP73 check (2026-12-19; no random draws): what Broadcom's share price pays for, against our money path and the rent model's custom-chip rent. AI revenue on nine paths (our money path at P10 / P50 / P90 of the served buyers' custom-chip spend x the XPU share, plus networking; the rent model's link path; the four worlds; Broadcom's outlook for 2027-2028, then all buyers' custom spend); AI operating margin = normal + the rent model's excess margin; other chips at the margin that gives the reported 61% segment margin and software at 83%; owner cash flow to 2030, a five-year fade of AI growth to g, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; EPS and P/E against the Street's FY2027 EPS; a grid; reading rules for the Q2 FY2027 AI guide and the next fiscal 2028 AI view; a check that the rent model's AI margin fits the segment margin; (WP78) the value per share at the 10% hurdle on each path at k = 0 and 1, the world-weighted level and the worst world (entry levels). Output `supply/power_street/out/avgo_check.json` and `.md`; feeds no model |
 | `supply/power_street/inputs/avgo_street.json` | WP73 inputs (hand-kept): valuation settings, company facts (price, shares, cash, debt, Q4 FY2026 results by segment, the Q1 FY2027 guide, the fiscal 2027 AI outlook and the fiscal 2028 view, capital return), the Street's FY2027 EPS and targets, the Anthropic vehicle and its residual-value support, the reading-rule settings, 7 signals and 25 sources, each with its label |
 | `supply/power_street/out/avgo_check.json` | Output of the WP73 check: paths, returns, k, parts of the price, EPS and P/E, grid, sensitivities, reading rules, the vehicle, signals, checks and a `display` block |
 | `supply/power_street/out/avgo_check.md` | Summary tables of the WP73 check |
-| `supply/power_street/vrt_check.py` | WP75 check (2026-12-19; no random draws): what Vertiv's share price pays for, against the rent model's cooling-gear link (with the half-year lead of WP74) and Vertiv's long-range frame. Sales on ten paths (the link path at AI share 45% / 60% / 75%; the same-year path; the two power cases of the worlds; the link path on the global chip build; the link path's sales at Vertiv's margin frame; the frame as an end point and as a rate); margin = normal + the rent model's excess margin times the link's multiplier, or the frame's margin; owner cash flow to 2030, a five-year fade to g, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; a bridge from the link path to the price; the growth the price needs; EPS and P/E; a grid; a reading rule for the 2027 sales guide. Output `supply/power_street/out/vrt_check.json` and `.md`; feeds no model |
+| `supply/power_street/vrt_check.py` | WP75 check (2026-12-19; no random draws): what Vertiv's share price pays for, against the rent model's cooling-gear link (with the half-year lead of WP74) and Vertiv's long-range frame. Sales on ten paths (the link path at AI share 45% / 60% / 75%; the same-year path; the two power cases of the worlds; the link path on the global chip build; the link path's sales at Vertiv's margin frame; the frame as an end point and as a rate); margin = normal + the rent model's excess margin times the link's multiplier, or the frame's margin; owner cash flow to 2030, a five-year fade to g, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; a bridge from the link path to the price; the growth the price needs; EPS and P/E; a grid; a reading rule for the 2027 sales guide; (WP78) the value per share at the 10% hurdle on each path at k = 0 and 1, the level weighted over the two power cases and the lower one (entry levels). Output `supply/power_street/out/vrt_check.json` and `.md`; feeds no model |
 | `supply/power_street/inputs/vrt_street.json` | WP75 inputs (hand-kept): valuation settings, company facts (price, shares, cash, debt, the Q3 2026 results, the FY2026 and Q4 2026 guides, the 2027 outlook in words, the long-range frame, 2025 sales), the frame's reading, the Street's average target, the reading-rule basis, 7 signals and 10 sources, each with its label |
 | `supply/power_street/out/vrt_check.json` | Output of the WP75 check: paths, returns, k, parts of the price, the bridge, the growth needed, EPS and P/E, grid, sensitivities, reading rule, signals, checks and a `display` block |
 | `supply/power_street/out/vrt_check.md` | Summary tables of the WP75 check |
-| `supply/power_street/book_check.py` | WP77 check (2026-12-19; no random draws): one view across the ten checked names. Reads the outputs of the six market checks and the rent model's world weights; for each name the buyer's return a year at today's price on our P50 map with no rent after our path (k = 0) and with the last path-year rent kept, in each world and weighted, the k that 10% needs, the group against one 10% hurdle, the price age, the next dated test and the stance; pairs that hold in every world, with the companies' own views and the cross case; the mean of the chip side and the power side by world. Output `supply/power_street/out/book_check.json` and `.md`; feeds no model |
+| `supply/power_street/book_check.py` | WP77 check (2026-12-19; no random draws): one view across the ten checked names. Reads the outputs of the six market checks and the rent model's world weights; for each name the buyer's return a year at today's price on our P50 map with no rent after our path (k = 0) and with the last path-year rent kept, in each world and weighted, the k that 10% needs, the group against one 10% hurdle, the price age, the next dated test and the stance; pairs that hold in every world, with the companies' own views and the cross case; the mean of the chip side and the power side by world; (WP78) the entry levels for each name (the buy level at k = 0 on our P50, the world-weighted and the worst world's level; the walk-away level with the rent kept), the move from the price to each, and the group by level. Output `supply/power_street/out/book_check.json` and `.md`; feeds no model |
 | `supply/power_street/inputs/book_inputs.json` | WP77 inputs (hand-kept): the 10% hurdle and its basis, the stale-price limit (7 days), the ten names with their layer, side, check, rent link, next dated test, stance and doc section, and the dates of the three prices that their checks do not carry |
-| `supply/power_street/out/book_check.json` | Output of the WP77 check: returns by name, case and world, groups, pairs, side means by world, stale prices, checks and a `display` block |
-| `supply/power_street/out/book_check.md` | Summary tables of the WP77 check |
+| `supply/power_street/out/book_check.json` | Output of the WP77 check: returns by name, case and world, groups, pairs, side means by world, stale prices, checks and a `display` block; (WP78) levels (`lv`), the group by level and the moves (`move_pct`) |
+| `supply/power_street/out/book_check.md` | Summary tables of the WP77 check and (WP78) the entry levels |
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and three neocloud money cases on the chip inputs and the gap model (common random numbers; the script asserts the saved base). Inputs hand-kept (6 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
@@ -10963,7 +11071,7 @@ python3 -I supply/power_street/nvda_check.py
 python3 -I supply/power_street/avgo_check.py
 # WP75: Vertiv against the rent model's cooling-gear link (reads the rent inputs and output and the gap results: run it after the rent script)
 python3 -I supply/power_street/vrt_check.py
-# WP77: one view across the ten checked names (reads the six checks above and the rent output: run it after them)
+# WP77 and WP78: one view across the ten checked names and their entry levels (reads the six checks above and the rent output: run it after them)
 python3 -I supply/power_street/book_check.py
 # Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output; run it last
 python3 -I catalog/build_audit_2027_2028.py
