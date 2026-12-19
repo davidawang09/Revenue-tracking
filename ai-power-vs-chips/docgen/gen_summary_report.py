@@ -140,11 +140,8 @@ assert _CGT["2027"] == CGR["turn_2027_central"] and _CGT["2028"] == CGR["turn_20
 assert all(_CGB[k]["2027"]["turn"] is None for k in _CGB) and _CGB8 and max(_CGB7) < 0.5, "WP98 text assumes reading B turns 2028 but never 2027"
 assert _CGT["2027"] < 1055 < 1100 < _CGT["2028"], "WP98 text assumes the $1,055B signpost and the consensus sit between the turns"
 assert CGR["rows"][0]["guide_sum_b"] == 800 and CGR["rows"][-1]["guide_sum_b"] == 1500
-
-
-def r10(x):
-    """$B to the nearest $10B, half-up, for 'about' text (WP98)."""
-    return hu(_q(Decimal(str(x)) / 10, 0) * 10)
+GB = J("supply/power_street/out/guide_book.json")  # what the January capex guides do to the book (supply/power_street/guide_book.py; WP99)
+assert not GB["checks_failed"] and GB["movers"] == ["nvda", "mu", "avgo"], "WP99 text assumes three moving names and no failed check"
 
 YEARS = [2026, 2027, 2028, 2029, 2030]
 BASE = {r["year"]: r for r in G["base"]}
@@ -1156,6 +1153,7 @@ def sec_decision():
 {book_block()}
 {levels_block()}
 {band_block()}
+{guide_book_block()}
 <h3>Where we differ from the Street</h3>
 <p>{lb('E')} <b>We see less money for chips than the Street does.</b> Buyers’ budgets fund about ${hue(n7['funded_b_p10_p50_p90'][1])}B of Nvidia data-center revenue in calendar 2027 and ${hue(n8['funded_b_p10_p50_p90'][1])}B in 2028.</p>
 <ul class="pts">
@@ -2104,6 +2102,74 @@ def band_block():
 <li><b>The long side of the power layer is the most exposed</b> {lb('I')}. With no rent after our path, Vistra clears only up to {p1(vs['k0_pct'])}, Siemens Energy up to {p1(se['k0_pct'])} and Talen up to {p1(ts['k0_pct'])}. With the rent kept, Vistra misses above {p1(vs['kept_pct'])}. NRG clears at every hurdle in the band, but on retail power, which our map does not test.</li>
 <li><b>At 9%, Broadcom and GE Vernova clear only if the rent lasts</b> {lb('I')}: their returns with the rent kept are {p1(av['kept_pct'])} and {p1(gv['kept_pct'])}. GE Vernova{RSQ}s walk-away level at 9% is {lv('gev', '0.09', 'kept')}, {hu(gv['band_move_pct']['0.09']['kept'], 0)}% above its price; Broadcom{RSQ}s is {lv('avgo', '0.09', 'kept')}, {hu(av['band_move_pct']['0.09']['kept'], 0)}% above. Constellation holds only just: with the rent kept its return is {p1(ce['kept_pct'])}, so at {pc(HS[0])} its walk-away level ({lv('ceg', lo, 'kept')}) is {hu(-ce['band_move_pct'][lo]['kept'], 0)}% below its price.</li>
 <li><b>What to do</b> {lb('I')}. State the hurdle first. Read the groups at {pc(BOOK['hurdle'])} as before, but treat only the {WORD[len(hold)].lower()} names that hold across {band} as firm readings. For the other {WORD[len(move)].lower()}, a group says as much about the hurdle as about the stock. The stances and the levels above do not change. <b>Conviction:</b> medium that the {WORD[len(hold)].lower()} hold (Constellation only just); low on the other {WORD[len(move)].lower()} groups across hurdles.</li>
+</ul>"""
+
+
+def guide_book_block():
+    """What the January capex guides do to the book (WP99): the world-weighted returns and buy levels of the three names that
+    move, by guide sum, on the central reading of WP98 (from the display block of guide_book.json, each number rounded once
+    from the raw values; the 'about' sums are rounded to $10B from the raw crossings)."""
+    D, N, h = GB["display"], BOOK["names"], BOOK["hurdle"]
+    P, X = D["points"], {n: {x["measure"]: x for x in GB["crossings"][n]} for n in GB["movers"]}
+    XD = {n: {x["measure"]: x for x in D["crossings"][n]} for n in GB["movers"]}
+    assert sorted(GB["still"]) == sorted(i for i in N if N[i]["side"] == "power"), "WP99 text assumes the power-side names do not move"
+    ROWS = [("no_guide", "None (the book now)"), ("g1000", None), ("turn_2027", "2027 turns to chips"), ("our_modes", "our four modes"),
+            ("consensus", "about the consensus"), ("turn_2028", "2028 turns to power"), ("ample_signpost", "the ample signpost"),
+            ("g1300", None)]
+    ORDER = ["nvda", "avgo", "mu"]
+    WORD = {"nvda": "Nvidia", "avgo": "Broadcom", "mu": "Micron"}
+
+    def rp(x):                               # a shown return: one decimal, or the extra decimals of the rounding-edge rule
+        d = Decimal(str(x))
+        return (f"{d:.1f}" if d == d.quantize(Decimal("0.1")) else f"{d}") + "%"
+
+    def gsum(pid):
+        return f"{P[pid]['guide_sum_b']:,.0f}"
+
+    def rr(a, b):                            # a range of shown returns: 8.5{NDASH}9.9%
+        return rp(a)[:-1] + NDASH + rp(b)
+
+    rng = [pid for pid, _ in ROWS[1:]]
+    wk = lambda n, k: [P[pid]["names"][n]["weighted_pct"][k] for pid in rng]
+    mv = lambda n: [P[pid]["names"][n]["level_move_from_price_pct"] for pid in rng]
+    # the text's claims, checked against the numbers
+    assert X["mu"]["weighted k0"]["direction"] == "rises above" and len(GB["crossings"]["mu"]) == 1
+    assert X["nvda"]["weighted k0"]["direction"] == "rises above" and X["nvda"]["weighted kept"]["direction"] == "rises above"
+    assert X["avgo"]["weighted kept"]["direction"] == "rises above" and "weighted k0" not in X["avgo"]
+    assert P["no_guide"]["names"]["mu"]["weighted_pct"]["k0"] >= h * 100 > P["consensus"]["names"]["mu"]["weighted_pct"]["k0"]
+    assert max(wk("nvda", "k0")) < h * 100 and max(wk("avgo", "k0")) < h * 100
+    assert all(P[pid]["names"]["nvda"]["level_weighted_k0"] < N["nvda"]["price"] for pid, _ in ROWS)
+    assert all(m < 0 for m in mv("avgo")) and P["g1300"]["w_ample_pct"] >= 95
+    assert P["g1300"]["ratio_pct"]["ample"]["2028"] < 0 < P["consensus"]["ratio_pct"]["ample"]["2028"]
+    x13 = GB["predictive"]["x1_3_world_implied_p50_b"]
+    assert P["g1300"]["guide_sum_b"] < x13
+    rows = []
+    for pid, lab in ROWS:
+        q = P[pid]
+        g = lab if q["guide_sum_b"] is None else (gsum(pid) + (f": {lab}" if lab else ""))
+        cells = [f"{rp(q['names'][n]['weighted_pct']['k0'])} / {rp(q['names'][n]['weighted_pct']['kept'])}<br>"
+                 f"${q['names'][n]['level_weighted_k0']:,.2f}" for n in ORDER]
+        rows.append([g, f"{q['w_ample_pct']:.0f}%"] + cells)
+    t = table(["Sum of the four 2027 capex guides, $B", "Money-ample weight"] +
+              [f"{WORD[n]} (${N[n]['price']:,.2f}, {_ts_date(N[n]['price_date'])}) {lb('E')}" for n in ORDER],
+              rows, num=(1, 2, 3, 4), colw=["28%", "12%", "20%", "20%", "20%"])
+    E_ = D["expected_both_channels_pct"]
+    mu_x, nv_x, nv_k, av_k = X["mu"]["weighted k0"], X["nvda"]["weighted k0"], X["nvda"]["weighted kept"], X["avgo"]["weighted kept"]
+    pd = lambda n, m: XD[n][m]["p_pct"]
+    po = lambda n, m: XD[n][m]["p_other_side_pct"]
+    mu_map = P["no_guide"]["names"]["mu"]["p50_pct"]
+    assert all(P[pid]["names"]["mu"]["p50_pct"] == mu_map for pid, _ in ROWS), "WP99 text assumes Micron does not move on our map"
+    return f"""
+<h3 id="guides-book">What the January capex guides do to the book (as of {AS_OF})</h3>
+<p>{lb('E')} <b>The guide sum moves three of the ten names, and Micron most. With no guide, Micron{RSQ}s world-weighted return with no rent after our path is {rp(P['no_guide']['names']['mu']['weighted_pct']['k0'])}, on the hurdle. A sum of about ${r10(mu_x['guide_sum_b'])}B or more lifts it over {pc(h)} (a {pd('mu', 'weighted k0'):g}% chance on our weights); at about the consensus ($1,100B) it falls to {rp(P['consensus']['names']['mu']['weighted_pct']['k0'])}. Nvidia stays at {rr(min(wk('nvda', 'k0')), max(wk('nvda', 'k0')))} for sums from $1,000B to $1,300B and clears {pc(h)} only at about ${r10(nv_x['guide_sum_b'])}B or more ({pd('nvda', 'weighted k0'):g}%). Broadcom stays at {rr(min(wk('avgo', 'k0')), max(wk('avgo', 'k0')))}.</b> We read each sum of the four 2027 capex guides with the central reading of section 9: the guide moves the chips, not the power build. So it moves the weight on the money-ample worlds ({P['no_guide']['w_ample_pct']:.0f}% before the guide) and the chips inside each world, and the seven power-side names do not move. Each return is world-weighted, a year, at today{RSQ}s price, from the name{RSQ}s own market check.</p>
+{t}
+<p class="note aft">Each cell: the return a year with no rent after our path / with the rent kept; below it, the buy level (the world-weighted value per share at {pc(h)} with no rent after our path). Inside each world, Nvidia{RSQ}s and Broadcom{RSQ}s revenue moves with the world{RSQ}s chips after the guide (2028 held through 2030), with the margin per unit kept. Micron moves by the weights only (one memory case per world); on our map it stays at {rp(mu_map['k0'])} / {rp(mu_map['kept'])}. Source: <code>supply/power_street/out/guide_book.json</code>.</p>
+<ul>
+<li><b>The guide spreads the returns; it does not move their mean</b> {lb('E')}. Over the spread of guide sums that our weights expect, the mean weighted returns are the book{RSQ}s: Nvidia {rp(E_['nvda']['k0'])}, Broadcom {rp(E_['avgo']['k0'])} and Micron {rp(E_['mu']['k0'])} with no rent after our path.</li>
+<li><b>Micron is the name the guide decides</b> {lb('I')}. Its weighted buy level moves from ${P['g1000']['names']['mu']['level_weighted_k0']:,.2f} at $1,000B to ${P['consensus']['names']['mu']['level_weighted_k0']:,.2f} at $1,100B and ${P['turn_2028']['names']['mu']['level_weighted_k0']:,.2f} at ${gsum('turn_2028')}B, against a price of ${N['mu']['price']:,.2f}. The most likely sums, near the consensus, put its weighted case under the hurdle: a {po('mu', 'weighted k0'):g}% chance of a sum under about ${r10(mu_x['guide_sum_b'])}B.</li>
+<li><b>Nvidia needs a lower price, not a stronger guide</b> {lb('I')}. Its weighted buy level stays under the price for every sum up to $1,300B (${P['g1300']['names']['nvda']['level_weighted_k0']:,.2f} there). A $1,300B guide makes the money-ample worlds almost certain ({P['g1300']['w_ample_pct']:.0f}%), but it is below the about ${r10(x13)}B that the 30%-more-money world needs, so the chips inside those worlds fall a little. With the rent kept, its return drops under {pc(h)} only on a sum under about ${r10(nv_k['guide_sum_b'])}B ({po('nvda', 'weighted kept'):g}%).</li>
+<li><b>Broadcom: the guide decides only whether the rent-kept case clears</b> {lb('I')}. Its weighted return with the rent kept passes {pc(h)} at a sum of about ${r10(av_k['guide_sum_b'])}B or more ({pd('avgo', 'weighted kept'):g}%). With no rent after our path it stays at {rr(min(wk('avgo', 'k0')), max(wk('avgo', 'k0')))}, and its buy level stays {-max(mv('avgo')):.1f}{NDASH}{-min(mv('avgo')):.1f}% under the price.</li>
+<li><b>What to do</b> {lb('I')}. The stances do not change before the guides (late January to early February 2027): no position in Micron or Nvidia, and no new long in Broadcom. On a sum of about ${r10(mu_x['guide_sum_b'])}B or more, re-test a Micron long on the money-ample worlds; on our map it still needs the memory rent to last. On a sum near the consensus or below, Micron{RSQ}s weighted case is under the hurdle at today{RSQ}s price. <b>Conviction:</b> medium on the direction of each move; low on the sums, which rest on the central reading and on each check{RSQ}s inputs.</li>
 </ul>"""
 
 

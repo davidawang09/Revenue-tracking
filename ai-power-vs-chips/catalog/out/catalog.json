@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 59,
- "n_files": 342,
+ "n_files": 345,
  "assets": [
   {
    "id": "sites_epoch",
@@ -3486,11 +3486,11 @@
   },
   {
    "id": "book_check",
-   "ws": "WP77, WP78, WP79",
+   "ws": "WP77, WP78, WP79, WP99",
    "title": "One view across the checked names: the buyer's return a year at today's price on our map, in each world, against one 10% hurdle (as of 2026-12-19)",
    "side": "all",
    "link": "the checked links: merchant GPUs, custom chips, cooling and in-building electrical gear, gas turbines, PJM capacity, memory",
-   "record": "name (10: Nvidia, Broadcom, Vertiv, GE Vernova, Siemens Energy, Constellation, Vistra, Talen, NRG, Micron; read from the six market checks) x case (our P50 with no rent after the path and with the last path-year rent kept; the four worlds and their weighted mean; the company's own view; the range of each check): the buyer's return a year at today's price, the group against the 10% hurdle (clears with no rent after the path / clears only if the rent lasts / misses even with the rent kept), the points that rent kept adds, the world-weighted return and the worst world, the k that 10% needs, the price and its date and age (old after 7 days), the next dated test and the stance; pairs that hold in every world at k = 0 and with the rent kept (30, 8 within a layer), with the gap on the companies' own views and on the cross case; the mean return of the chip side and the power side in each world; WP78 (2026-12-19): entry levels for each name (the buy level: the value per share at the hurdle with no rent after the path on our P50, with the world-weighted and the worst world's level; the walk-away level: with the rent kept), the move from the price to each, and the group by level (the same as by return); WP79 (2026-12-19): the hurdle band, each name's group and levels at hurdles of 8-12% a year, the moves to each level, and the names that hold their group across the band; checks (25)",
+   "record": "name (10: Nvidia, Broadcom, Vertiv, GE Vernova, Siemens Energy, Constellation, Vistra, Talen, NRG, Micron; read from the six market checks) x case (our P50 with no rent after the path and with the last path-year rent kept; the four worlds and their weighted mean; the company's own view; the range of each check): the buyer's return a year at today's price, the group against the 10% hurdle (clears with no rent after the path / clears only if the rent lasts / misses even with the rent kept), the points that rent kept adds, the world-weighted return and the worst world, the k that 10% needs, the price and its date and age (old after 7 days), the next dated test and the stance; pairs that hold in every world at k = 0 and with the rent kept (30, 8 within a layer), with the gap on the companies' own views and on the cross case; the mean return of the chip side and the power side in each world; WP78 (2026-12-19): entry levels for each name (the buy level: the value per share at the hurdle with no rent after the path on our P50, with the world-weighted and the worst world's level; the walk-away level: with the rent kept), the move from the price to each, and the group by level (the same as by return); WP79 (2026-12-19): the hurdle band, each name's group and levels at hurdles of 8-12% a year, the moves to each level, and the names that hold their group across the band; checks (25); WP99 (2026-12-19): what the January 2027 capex guides do to the book (supply/power_street/guide_book.py), on reading A of WP98: for each guide sum on WP98's grid ($800-1,500B) and ten named sums, the four world weights (WP98's money-ample weight, the power split kept), the money path inside each world for Nvidia and Broadcom (WP98's posterior chips by chip world), each moving name's world-weighted return and return on our map (k = 0 and kept), its group and its world-weighted buy level, the guide sums at which a return crosses hurdles of 8-12%, the chance of each side under our weights, a variant with no change after 2028, and the expected return over the guide (the book's); checks (20)",
    "count": [
     "supply/power_street/inputs/book_inputs.json::names",
     "supply/power_street/out/book_check.json::pairs_every_world",
@@ -3500,7 +3500,10 @@
     "supply/power_street/book_check.py",
     "supply/power_street/inputs/book_inputs.json",
     "supply/power_street/out/book_check.json",
-    "supply/power_street/out/book_check.md"
+    "supply/power_street/out/book_check.md",
+    "supply/power_street/guide_book.py",
+    "supply/power_street/out/guide_book.json",
+    "supply/power_street/out/guide_book.md"
    ],
    "source": "the outputs of the six market checks (turbine makers, PJM plant owners, Nvidia, Broadcom, Vertiv, memory) and the rent model's world weights and memory case by world; hand-kept layers, next tests, stances and the dates of three prices",
    "source_type": "model output",
@@ -3508,12 +3511,16 @@
    "access": "open",
    "as_of": "2026-12-19",
    "label": "E / I",
-   "gap": "No price feed: the ten prices are from 7 to 18 December 2026 and six are more than seven days old. One 10% hurdle for all names is a screen, not each company's cost of capital (the plant owners carry debt; the turbine check values the enterprise at a central 9%). Each return rests on its own check's inputs, most of them from search text. Micron's kept case (the fiscal 2030 EPS held, sold at 10x) is an upper bound. The pairs leave out borrow cost, beta and factor exposure, and the turbine and plant-owner returns are the same in all four worlds because the rent model gives their rent in every world. The entry levels (WP78) do not depend on the prices but rest on the same inputs; the plant owners' levels rest on their own cash-flow guides. The hurdle band (WP79) shows that six of the ten groups change between 8% and 12%: the groups hold at one hurdle, not across hurdles.",
-   "feeds": "reads the six market checks and the rent model (world weights) and feeds nothing back; the main tab's 'One view across the checked names' and 'Entry levels for the checked names' and 'The hurdle band' sections and the eighty-first to eighty-third change logs; the summary report; the database tab",
+   "gap": "No price feed: the ten prices are from 7 to 18 December 2026 and six are more than seven days old. One 10% hurdle for all names is a screen, not each company's cost of capital (the plant owners carry debt; the turbine check values the enterprise at a central 9%). Each return rests on its own check's inputs, most of them from search text. Micron's kept case (the fiscal 2030 EPS held, sold at 10x) is an upper bound. The pairs leave out borrow cost, beta and factor exposure, and the turbine and plant-owner returns are the same in all four worlds because the rent model gives their rent in every world. The entry levels (WP78) do not depend on the prices but rest on the same inputs; the plant owners' levels rest on their own cash-flow guides. The hurdle band (WP79) shows that six of the ten groups change between 8% and 12%: the groups hold at one hurdle, not across hurdles. The guide reading (WP99) maps WP98's reading A only (a weak guide that also slows the power build is not mapped), keeps each world's margin per unit, holds the 2028 change through 2030 (a variant drops it after 2028) and moves Micron by the weights only (one memory case per world).",
+   "feeds": "reads the six market checks and the rent model (world weights) and feeds nothing back; WP99's guide reading reads its returns and levels with the WP98 grid (recon/out/capex_guide_reading.json) and re-runs the Nvidia and Broadcom checks without their output step; the main tab's 'One view across the checked names' and 'Entry levels for the checked names' and 'The hurdle band' sections and the eighty-first to eighty-third change logs; (WP99) the main tab's section on what the January guides do to the book and the hundred-and-second change log; the summary report; the database tab",
    "files": [
     {
      "path": "supply/power_street/book_check.py",
      "what": "WP77 check (2026-12-19; no random draws): one view across the ten checked names. Reads the outputs of the six market checks and the rent model's world weights; for each name the buyer's return a year at today's price on our P50 map with no rent after our path (k = 0) and with the last path-year rent kept, in each world and weighted, the k that 10% needs, the group against one 10% hurdle, the price age, the next dated test and the stance; pairs that hold in every world, with the companies' own views and the cross case; the mean of the chip side and the power side by world; (WP78) the entry levels for each name (the buy level at k = 0 on our P50, the world-weighted and the worst world's level; the walk-away level with the rent kept), the move from the price to each, and the group by level; (WP79) the hurdle band: the group and both levels at 8, 9, 10, 11 and 12%, the move from the price to each level, and the names that hold their group across 8-12% and 9-11%. Output `supply/power_street/out/book_check.json` and `.md`; feeds no model"
+    },
+    {
+     "path": "supply/power_street/guide_book.py",
+     "what": "WP99 check (2026-12-19; no random draws): what the January 2027 capex guides do to the book. Reads WP98's grid (recon/out/capex_guide_reading.json), the chip inputs, the gap model's recon grid, the rent output and the book check, and runs the Nvidia and Broadcom checks without their output step; for each guide sum the world weights, the money path inside each world, each moving name's world-weighted return and return on our map, group and buy level, the crossings of 8-12% and the chance of each side under our weights"
     },
     {
      "path": "supply/power_street/inputs/book_inputs.json",
@@ -3526,10 +3533,18 @@
     {
      "path": "supply/power_street/out/book_check.md",
      "what": "Summary tables of the WP77 check and (WP78) the entry levels; (WP79) the hurdle band"
+    },
+    {
+     "path": "supply/power_street/out/guide_book.json",
+     "what": "Output of the WP99 check (4 decimals): the grid, ten named points, a variant with no change after 2028, the crossings, the predictive checks and a `display` block (each shown value rounded once; `display.grid` holds the doc chart's rows)"
+    },
+    {
+     "path": "supply/power_street/out/guide_book.md",
+     "what": "Summary tables of the WP99 check"
     }
    ],
-   "n_files": 4,
-   "bytes": 146483,
+   "n_files": 7,
+   "bytes": 286779,
    "record_counts": {
     "supply/power_street/inputs/book_inputs.json::names": 10,
     "supply/power_street/out/book_check.json::pairs_every_world": 30,

@@ -4754,6 +4754,106 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### What the January capex guides do to the book (WP99; 2026-12-19)
+
+Result [E]: the January sum of the four 2027 capex guides moves three of the
+ten names in the book check, and Micron most. In WP98's central reading (the
+guide moves the chips, not the power build), the seven power-side names do
+not move. With no guide, Micron's world-weighted return a year at today's
+price, with no rent after the path (k = 0), is 10.1%, on the 10% hurdle. A
+sum of $1,178B or more lifts it over 10% (a 34% chance on our weights); at
+$1,100B, about the consensus, it is 6.7%, and at $1,000B 4.4%. Nvidia's
+weighted return with no rent after the path stays at 8.5-9.9% for sums from
+$1,000B to $1,300B and passes 10% only at $1,405B or more (10%); with the
+rent kept it stays at or above 10% for every sum of $951B or more (97%).
+Broadcom's stays at 6.3-6.9% with no rent after the path; with the rent kept
+it passes 10% at $1,129B or more (44%). Over the guide sums that our weights
+expect, the mean weighted returns are the book's: the guide spreads the
+returns but does not move their mean. No model number moves, and the book's
+groups (on our map) and stances stay the same.
+
+World-weighted return a year, k = 0 / rent kept [E]:
+
+| Guide sum | Money-ample weight | Nvidia | Broadcom | Micron |
+| --- | --- | --- | --- | --- |
+| none (the book now) | 45% | 9.3% / 11.5% | 6.6% / 10.1% | 10.1% / 55.8% |
+| $1,000B | 15% | 8.5% / 10.4% | 6.3% / 9.2% | 4.4% / 44.6% |
+| $1,033B (2027 turns to chips) | 19% | 8.7% / 10.7% | 6.4% / 9.4% | 5.1% / 46.0% |
+| $1,055B (our four modes) | 21% | 8.9% / 10.9% | 6.5% / 9.5% | 5.6% / 46.9% |
+| $1,100B (about the consensus) | 27% | 9.2% / 11.2% | 6.6% / 9.8% | 6.7% / 49.1% |
+| $1,212B (2028 turns to power) | 61% | 9.8% / 12.2% | 6.9% / 10.8% | 13.0% / 61.5% |
+| $1,225B (the ample signpost) | 68% | 9.9% / 12.4% | 6.9% / 10.9% | 14.3% / 64.2% |
+| $1,300B | 97% | 9.9% / 12.6% | 6.9% / 11.3% | 19.9% / 75.0% |
+
+Buy levels [E] (the world-weighted value per share at 10% with no rent after
+the path; the price in brackets), with no guide, then at $1,000B, $1,100B,
+$1,212B and $1,300B: Nvidia ($119.22) $109.73, $100.36, $108.37, $116.78 and
+$117.89; Micron ($678.07) $691.13, $612.11, $643.84, $731.95 and $827.50;
+Broadcom ($391.05) $233.62, $217.54, $230.87, $245.51 and $248.30.
+
+Method [E]:
+- Weights. The book's four worlds are a product of two axes: money (caps or
+  ample) and power (arrives or slow). The power split is the same in both
+  money worlds (65% arrives; the script checks it), so a guide moves only the
+  money axis. The money-ample weight at each sum is WP98's.
+- Inside each world. The rent model builds each money world's chip volume
+  from the weighted mean of its chip worlds' cell medians (gap model, recon
+  grid). Here each cell median moves by its chip world's posterior-to-prior
+  P50 ratio from WP98 (2027 and 2028; the at-capacity world's 2028 by its
+  2027 ratio), and the chip worlds' weights inside each money world move to
+  WP98's. Nvidia's and Broadcom's revenue in each world scales by that ratio
+  (2027 by the 2027 ratio; 2028-2030 by the 2028 ratio), with the excess
+  margin per unit kept. Each check's own value and return code, run without
+  its output step, solves the return and the buy level. At $1,100B the 2028
+  chips rise 2.4% in the money-caps worlds and 2.3% in the money-ample
+  worlds. At $1,300B the money-ample worlds' 2028 chips fall 2.5%, because
+  $1,300B is below the $1,381B that the money x 1.3 world implies.
+- Our map reads the 'ours' chip world. Far above our modes that world keeps
+  little weight (3% at $1,300B), so the weighted returns are the measure.
+- Micron's world returns are the rent model's memory cases (one case per
+  world), so only the weights move them; on our map it stays at 4.6% / 46.8%.
+- Variant: if the guide moves only 2027-2028 revenue, Nvidia's weighted
+  return is 8.8% at $1,000B (not 8.5%) and 9.7% at $1,225B (not 9.9%).
+- The hurdle band (WP79): Micron's crossing (k = 0) is $1,140B at 8% and
+  $1,203B at 12%; Nvidia's is $911B at 8% and $1,074B at 9%.
+- Checks (20): the power split, the prior weights, the rent model's chip
+  paths (to its 0.1 GW rounding), each check's stored returns, the book's
+  world and weighted returns and levels with no guide, the rebuilt
+  distribution of the guide sum against WP98's nine stored points (within
+  0.25 points), the mean money-ample weight over that distribution (45.1%
+  against 45.0%), the mean weighted returns (the book's), and the chart
+  rows (`display.grid`) against the named points where the sums meet.
+
+Stances [I]: the stances do not change before the guides. Micron is the name
+the guide decides: on a sum of about $1,180B or more, re-test a Micron long on
+the money-ample worlds (on our map it still needs the memory rent to last); on
+a sum near the consensus or below, its weighted case is under the hurdle at
+today's price. Nvidia needs a lower price, not a stronger guide: its weighted
+buy level stays under the price for every sum up to $1,300B. Broadcom's buy
+level stays 36.5-44.4% under the price.
+
+WP98 open (d), first evidence [E]: 57% of the 2027 power in the site ledger
+(16.4 of 28.8 GW) is grade 1 or 2: a named site with a 2027 date, load dated
+to 2027 in a utility's document, or an on-site plant with a permit and a
+tenant, or with a signed contract. We read most of it as built or under way
+before the guides arrive [I]. That supports reading A for 2027, but it does
+not measure construction directly.
+
+Limits: reading B (a weak guide also slows the power build) is not mapped;
+the margin per unit stays as it is in each world; Micron has one memory case
+per world.
+
+Outputs: `supply/power_street/out/guide_book.json` (4 decimals; the display
+block holds the shown values, each rounded once from the raw values) and
+`supply/power_street/out/guide_book.md`. Doc: main tab section "What the
+January capex guides do to the book" (chart, table and notes) and the
+hundred-and-second change log; database tab (dated paragraph). Report: a block
+after the hurdle band on the Decision page.
+
+How to run (about a second), after `recon/capex_guide_reading.py` and
+`supply/power_street/book_check.py`:
+`python3 -I supply/power_street/guide_book.py`
+
 ### The January capex guides as a reading (WP98; 2026-12-19)
 
 Result [E]: we read the January 2027 capex guides of Alphabet, Amazon, Meta
@@ -12586,6 +12686,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/power_street/inputs/book_inputs.json` | WP77 inputs (hand-kept): the 10% hurdle and its basis, the stale-price limit (7 days), the ten names with their layer, side, check, rent link, next dated test, stance and doc section, and the dates of the three prices that their checks do not carry; (WP79) the hurdle band (8-12%), its inner band (9-11%) and its basis |
 | `supply/power_street/out/book_check.json` | Output of the WP77 check: returns by name, case and world, groups, pairs, side means by world, stale prices, checks and a `display` block; (WP78) levels (`lv`), the group by level and the moves (`move_pct`); (WP79) `hurdle_band` (hurdles, counts, holds, moves) and the band fields of each display row (`band_*`) |
 | `supply/power_street/out/book_check.md` | Summary tables of the WP77 check and (WP78) the entry levels; (WP79) the hurdle band |
+| `supply/power_street/guide_book.py` | WP99 check (2026-12-19; no random draws): what the January 2027 capex guides do to the book. Reads WP98's grid (recon/out/capex_guide_reading.json), the chip inputs, the gap model's recon grid, the rent output and the book check, and runs the Nvidia and Broadcom checks without their output step; for each guide sum the world weights, the money path inside each world, each moving name's world-weighted return and return on our map, group and buy level, the crossings of 8-12% and the chance of each side under our weights |
+| `supply/power_street/out/guide_book.json` | Output of the WP99 check (4 decimals): the grid, ten named points, a variant with no change after 2028, the crossings, the predictive checks and a `display` block (each shown value rounded once; `display.grid` holds the doc chart's rows) |
+| `supply/power_street/out/guide_book.md` | Summary tables of the WP99 check |
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and five neocloud money cases on the chip inputs and the gap model (three for capex cuts and the P10 rent path, WP58; two for deliveries a quarter late, WP90; common random numbers; the script asserts the saved base). Inputs hand-kept (7 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
@@ -12817,6 +12920,8 @@ python3 -I supply/power_street/avgo_check.py
 python3 -I supply/power_street/vrt_check.py
 # WP77-WP79: one view across the ten checked names, their entry levels and the hurdle band (reads the six checks above and the rent output: run it after them)
 python3 -I supply/power_street/book_check.py
+# WP99: what the January capex guides do to the book (reads WP98's output, the book check and the Nvidia and Broadcom checks: run it after them and after recon/capex_guide_reading.py)
+python3 -I supply/power_street/guide_book.py
 # Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output; run it last
 python3 -I catalog/build_audit_2027_2028.py
 # Doc tabs (when a number moved): text of the rent tab and the database tab, the code of the rent chart and (WP76) the data
