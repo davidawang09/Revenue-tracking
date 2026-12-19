@@ -492,6 +492,8 @@ def main():
         "The 2026 anchor is set on our chip path and kept in every world. If each chip path keeps its own (its 2027 halls' fiber bought ahead in 2026 counts as served), 2027 is %s (bottom-up) and %s (TrendForce): the answer does not turn on this choice." % (
             pc(anchor_own["bottom_up"]["reconciled"]["2027"]), pc(anchor_own["trendforce_intensity"]["reconciled"]["2027"])),
         "Power does not depend on chips in the gap model, so chips that wait for fiber do not free power for other users; idle power waits for them.",
+        "Fiber is booked on the chip side, with the rest of the chip supply chain (cabling is IT spend, about %s%% of the IT price per GW in 2027). A draw where fiber holds chips below power counts as chips binding: power is not the limit there, and the chips wait for cabling, not for wafers or money. Booked as hall fit-out on the power side, the same shortfall would lean the call toward power; the energized GW would not change." % (
+            rh(100 * FC["cost"]["2027"]["share_of_it_price_per_gw"][1], 1)),
         "Chips that wait join the next year's installs (with the fiber they lack). If instead each year is tested on its own (WP63's reading), 2028 is %s (bottom-up) and %s (TrendForce); 2027 is the same." % (
             pc(nocarry["bottom_up"]["reconciled"]["2028"]), pc(nocarry["trendforce_intensity"]["reconciled"]["2028"])),
         "2029 gets the 2028 chips that waited, with no fiber test: if fiber is still short in 2029, 2029 leans less to power than shown.",

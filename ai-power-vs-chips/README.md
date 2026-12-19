@@ -4831,6 +4831,13 @@ Method [E] (`supply/optics/fiber_gap_run.py`, 200,000 draws, fiber seed
 7. Weighted case: bottom-up 75%, TrendForce's shares 25%; each placement
    half. Sensitivities: no carry (each year on its own), the anchor per world,
    and a sweep of fiber per GW in 2027-2028 times g (0.8-1.5).
+8. Booking: fiber is booked on the chip side, with the rest of the chip
+   supply chain (cabling is IT spend, about 0.8% of the IT price per GW in
+   2027). A draw where fiber holds chips below power counts as chips binding:
+   power is not the limit there, and the chips wait for cabling, not for
+   wafers or money. Booked as hall fit-out on the power side, the same
+   shortfall would lean the call toward power; the energized GW would not
+   change.
 The script reads the gap model, the reconciliation, the money ladder, the
 fiber check, the chain, the optics balance and the site detail, and writes
 only its own outputs.

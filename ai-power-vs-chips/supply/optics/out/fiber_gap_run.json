@@ -1535,6 +1535,7 @@
   "Not counted as valves: fewer spare fibers, more copper and higher lane rates, Chinese makers' plants outside China, and US cable makers buying bare fiber abroad. Each makes a cap less likely than shown.",
   "The 2026 anchor is set on our chip path and kept in every world. If each chip path keeps its own (its 2027 halls' fiber bought ahead in 2026 counts as served), 2027 is 51% (bottom-up) and 76% (TrendForce): the answer does not turn on this choice.",
   "Power does not depend on chips in the gap model, so chips that wait for fiber do not free power for other users; idle power waits for them.",
+  "Fiber is booked on the chip side, with the rest of the chip supply chain (cabling is IT spend, about 0.8% of the IT price per GW in 2027). A draw where fiber holds chips below power counts as chips binding: power is not the limit there, and the chips wait for cabling, not for wafers or money. Booked as hall fit-out on the power side, the same shortfall would lean the call toward power; the energized GW would not change.",
   "Chips that wait join the next year's installs (with the fiber they lack). If instead each year is tested on its own (WP63's reading), 2028 is 61% (bottom-up) and 71% (TrendForce); 2027 is the same.",
   "2029 gets the 2028 chips that waited, with no fiber test: if fiber is still short in 2029, 2029 leans less to power than shown.",
   "A check only: fiber is not a cap in the gap model, and the call's numbers do not include it. This run replaces WP63's straight-line read."
