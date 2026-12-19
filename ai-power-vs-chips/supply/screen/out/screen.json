@@ -412,6 +412,16 @@
    "label": "[F] / [I]"
   },
   {
+   "id": "fiber",
+   "link": "Optical fiber, cable and data-center connectivity",
+   "side": "chips",
+   "verdict_2027": "Short in price and lead time, and a second-rank GW risk for the US build: the world is 180M fiber-km short in 2026 at 92% capacity use, spot prices are 2.8-5x 2025, and leading makers are booked into 1Q27 (TrendForce, 19 Oct 2026); lead times run 20 weeks for large buyers and up to a year for small ones (Data Center Dynamics via Tom's Hardware, 16 May 2026). The US build needs about 41% of non-Chinese fiber output in 2027 (36% in 2026), so on our fiber per GW fiber caps US chips in 27% of draws (0.7 GW wait on average), and in 95% (5.6 GW) at TrendForce's 2027 data-center share (fiber check, WP63)",
+   "verdict_2028": "Still short (output 0.79 of wanted demand at the P50; TrendForce: to at least 2028): new preform lines take 18-24 months; Corning adds more than 50% to its US fiber capacity in three new plants (2027 or later), Fujikura triples its high-density cable capacity, Chinese makers add 10-15%. Fiber caps US chips in 12% of draws on our fiber per GW and 54% at TrendForce's shares. Price does not stop builds: fiber and connectivity are about 0.8% of the IT price per GW, and 5x bare fiber adds about 0.7%",
+   "rent": "Corning (Optical Communications), Fujikura, Prysmian: margin above normal about $3.3B a year, $2.1B of it on data-center sales (rent memo); Sumitomo Electric, Furukawa (OFS), YOFC, Hengtong, FiberHome not measured. Germanium (GeCl4 for preforms) is a cost risk if China's US ban returns after 2027-01-27 [I]",
+   "covered_by": "WP63 fiber check (supply/optics/fiber_check.py) and the rent memo",
+   "label": "[F] / [E] / [I]"
+  },
+  {
    "id": "nerc_large_loads",
    "link": "Large-load reliability rules (NERC computational-load standards; PJM and ERCOT ride-through)",
    "side": "power",
@@ -482,6 +492,7 @@
   "tc_bonder_asmpt",
   "tc_bonder_hanmi",
   "tf_eml",
+  "tf_fiber",
   "tf_inp_daqing",
   "tf_mlcc",
   "tf_mlcc_pr",

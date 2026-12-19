@@ -4754,6 +4754,198 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Fiber, cable and connectivity: optical fiber for the AI build against fiber output (WP63; 2026-12-19)
+
+Result [E] / [I]: fiber is a price and lead-time bottleneck now and a
+second-rank GW risk for the US build in 2027. It does not change the call.
+TrendForce puts the 2026 shortfall at 180 million fiber-km (M fkm) against
+577M of demand, with plants at 92% use, inventory down from four months to
+one, leading makers booked into 1Q27, spot prices at 2.8-5x their 2025 level and a
+shortage to at least 2028; a new preform line takes 18-24 months [F]. On our
+fiber per GW, built bottom-up from the WS5 optical ports, the US AI build
+needs 41% of non-Chinese fiber output in 2027 (36% in 2026). With 2026 taken
+as served and other users giving up about 10 points of share a year (4-18),
+fiber caps US chips in 27% of 2027 draws and 12% of 2028 draws, and 0.74 GW
+of US chips wait in 2027 on average (P90 3.04). Read on WP62's room (2.33
+points per GW), the 2027 reconciled chance that chips are the limit goes
+from 46% to about 48%. At TrendForce's data-center shares, which imply 1.17x
+our fiber per GW in 2026 and 1.58x in 2027, the cap comes in 95% of 2027
+draws, 5.64 GW wait on average, and 2027 turns to chips (about 59%). Price
+does not stop builds: fiber and connectivity are 0.8% of the IT price per GW
+in 2027, and 5x bare fiber adds about 0.7%. Corning, Fujikura and Prysmian
+earn about $3.27B a year above a normal margin, $2.06B of it on data centers
+(a memo row in the rent model, outside the pool). The call, the weights and
+the conviction do not change.
+
+| US AI build against fiber, P50 (P10-P90) | 2026 | 2027 | 2028 |
+|---|---|---|---|
+| US AI chips (facility GW; chain step 6) | 22.3 (20.4-24.3) | 28.6 (24.8-32.7) | 29.1 (23.1-35.9) |
+| Fiber per GW inside the halls (M fkm) | 1.66 (0.74-3.31) | 1.83 (0.83-3.69) | 2.07 (0.91-4.28) |
+| Fiber per GW with links between sites (M fkm) | 2.59 (1.44-4.34) | 2.77 (1.54-4.71) | 3.01 (1.64-5.28) |
+| Fiber per accelerator inside the halls (fkm) | 3.7 (1.6-7.4) | 5.1 (2.3-10.3) | 6.1 (2.7-12.6) |
+| US AI need (M fkm) | 63 (35-106) | 79 (43-138) | 89 (46-162) |
+| World output (M fkm) | 400 (380-440) | 445 (411-491) | 510 (461-573) |
+| Non-Chinese output (M fkm) | 174 (151-199) | 192 (165-222) | 219 (187-257) |
+| World output over wanted demand | 0.72 (0.63-0.81) | 0.73 (0.62-0.84) | 0.79 (0.64-0.94) |
+| US AI share of non-Chinese output | 36% (20%-62%) | 41% (22%-73%) | 41% (21%-76%) |
+| Chance fiber caps US chips: ours / at TrendForce's shares | served | 27% / 95% | 12% / 54% |
+| US GW that wait for fiber, mean (P90): ours | - | 0.74 (3.04) | 0.51 (0.96) |
+| US GW that wait for fiber, mean (P90): at TrendForce's shares | - | 5.64 (9.55) | 2.51 (7.68) |
+| Fiber and connectivity per GW, $B (share of the IT price) | 0.18 (0.8%) | 0.20 (0.8%) | 0.22 (0.9%) |
+
+| Fiber makers (memo row; proxy margin) | Rent now, $B a year (P10-P90) | Data-center part, $B |
+|---|---|---|
+| Corning Optical Communications (segment net income, 22.4% of sales in Q3 2026) | 0.90 (0.69-1.11) | 0.58 (0.42-0.75) |
+| Fujikura (company operating margin; FY2026 forecast 24.4%) | 2.08 (1.77-2.46) | 1.35 (0.99-1.76) |
+| Prysmian Digital Solutions (segment adjusted EBITDA, 25.0%) | 0.28 (0.23-0.34) | 0.13 (0.08-0.18) |
+| All three | 3.27 (2.89-3.70) | 2.06 (1.67-2.51) |
+
+Forward data-center rent of the three [E]: on the base path $3.18B in 2027
+(2.51-3.99) and $4.48B in 2028 (3.34-6.05); at TrendForce's shares $3.63B
+(2.87-4.56) and $5.67B (4.23-7.66). The market binds in both years (output
+over wanted demand 0.73 and 0.79), so the pool's margin rule raises the rent
+per fiber-km about 15% a year; data-center fiber served grows 1.33x (2027)
+and 1.62x (2028) over 2026. The three earn about 47% as much as the optics
+link's rent now ($7.0B). Not measured: Sumitomo Electric, Furukawa Electric
+(OFS), Amphenol (CommScope's former connectivity business), YOFC, Hengtong,
+FiberHome, ZTT, STL, HFCL, the preform-glass makers (Shin-Etsu, Heraeus),
+Panduit and Belden.
+
+Method [E] (`supply/optics/fiber_check.py`, 200,000 draws, seed 20261219):
+1. Fiber per GW inside the halls = port-ends per GW (WS5) / 2 x fibers per
+   800G-equivalent link (12 in 2026, 10 in 2027, 9 in 2028, as lanes move
+   from 100G to 200G) x mean link length (0.11, 0.13 and 0.15 km) x 1.35 for
+   trunk spares and structured cabling, plus optical scale-up from 2027.
+   Between sites: 0.8M fkm per GW (0.3-1.6), anchored on Lumen (34M new
+   intercity fiber miles by the end of 2028), Verizon-Corning (129M fkm for
+   2027-2032, in TrendForce's release) and Microsoft's AI WAN (120,000 new
+   fiber miles).
+2. Need by year: fiber per GW x (70% of the year's GW + 30% of the next
+   year's; cabling goes in 3-9 months before the racks), for US AI chips,
+   non-US non-Chinese AI chips, China's AI chips (served by Chinese makers)
+   and non-AI data centers (2.5-7.0 GW a year at 0.25-0.8 of AI fiber per GW).
+3. Supply: world output = TrendForce's 577M fkm of 2026 demand less its 180M
+   shortfall (about 400M), growing 10% (2027) and 14% (2028) at the P50;
+   non-Chinese makers hold about 43% of it (Huatai, 2025, through SCMP).
+4. The 2026 anchor: in 2026 the AI build got its fiber at a high price (the
+   reports name telecom and broadband builds that wait, not idle AI halls),
+   so each draw's 2026 share is taken as served, and the share data centers
+   can take rises by 0.04-0.18 points a year (P50 0.10; cap 0.85), as it did
+   from under 5% in 2024 (CRU) to 18-20% in 2026 (TrendForce). This removes
+   the level of fiber per GW from the test and keeps its growth.
+5. TrendForce case: our fiber per GW scaled so the world data-center total
+   matches TrendForce's shares (18-20% of 2026 demand; 30-35% in 2027); 2028
+   keeps the 2027 scale.
+6. The call: a linear read of WP62's room (`supply/money/out/money_ladder.json`:
+   2027 turns to chips at a 1.8 GW cut in US chips, about 2.33 points per
+   GW), 2027 only. Lead-time slips (buyers without multi-year deals, 10-28% of
+   US GW) move GW from one year into the next: 0.58 GW out of 2027 at the P50
+   against 0.46 GW in from 2026 (net 0.12 GW). A 2027 cut moves chips into
+   2028, where they need fiber too, so there is no read on 2028.
+7. Cost: bare fiber at $10-11 per fkm (P50), structured cabling and
+   connectivity at $100 per fkm inside the halls, outside-plant cable at $15
+   between sites; a shock case at 5x bare fiber and +30% connectivity.
+The script reads the chain, the optics balance, the money balance and the
+money ladder and writes only its own outputs. Fiber is not a cap in the gap
+model.
+
+Checks [E]:
+- Two outside reads say our fiber per GW may be low: TrendForce's shares
+  (1.17x in 2026, 1.58x in 2027) and Corning's Enterprise sales, whose $6.0B
+  run rate is 1.13x our whole 2026 non-China AI fiber and connectivity market
+  ($5.3B, P50); a ratio of 0.4-0.7 would fit a leading but not sole supplier.
+  At 2.5x our dollars, fiber and connectivity are still about 2% of the IT
+  price per GW.
+- Without the 2026 anchor (fixed claimable shares, sensitivity rows), the US
+  build is short at a 50% claimable share of non-Chinese output in 22%
+  (2026), 34% (2027) and 33% (2028) of draws on our fiber per GW; the 2026
+  value is the reason for the anchor, because no AI hall was reported idle
+  for want of fiber in 2026.
+- Per accelerator, 3.7-6.1 fkm inside the halls against Corning's 16 fibers
+  per GPU for scale-out alone [F, secondary]: the order of size fits.
+
+Bear case for this read [I]: (1) if TrendForce's data-center shares are
+right for the US build, fiber turns 2027 to chips on its own (about 59%);
+(2) connectivity products (high-density trunks, MPO/MMC connectors,
+small-diameter fiber) can be shorter than glass, and Corning reported tight
+supply of its newest high-density products; this check counts fiber-km, not
+connector capacity; (3) for the fiber makers the bear case is fast: fewer
+spare fibers in trunk cables (1.35 to 1.1 cuts fiber per GW by about a
+fifth), more copper, higher lane rates and new preform lines from 2028 can
+end the shortage; (4) germanium for preforms is a cost risk, not a volume
+cap, if China's ban on US sales returns after 2027-01-27.
+
+Conviction: the call and its conviction do not change (high for 2026: power
+is the limit; low for the direction in 2027; medium-low for 2028; low for
+2029-2030). On this check: high that fiber prices and lead times stay tight
+to 2028 (TrendForce, CRU, Corning, the Chinese makers and the broadband
+builders all say so); medium-low that fiber stays a price story for the US
+build in 2027 (the answer turns on fiber per GW, which we know to within
+about 2x either way); low on the size of the 2027 GW effect.
+
+Reading rule:
+- TrendForce's or CRU's 2027 data-center share: at or under about 28% of
+  world output, fiber stays a price story; a 30-35% share that holds into
+  2027 deliveries makes it a 2027 GW risk for the US build.
+- Preform and draw starts: a line takes 18-24 months, so more than about 15%
+  a year of new world output in 2027-2028 turns the market from short to
+  tight.
+- Corning's Optical Communications margin (Q4 results, late January 2027)
+  and Fujikura's operating margin: a fall while volumes grow means the rent
+  passes to buyers.
+
+Changes:
+- New: `supply/optics/inputs/fiber_inputs.json` (hand-kept),
+  `supply/optics/fiber_check.py`, and the outputs
+  `supply/optics/out/fiber_check.json` and `fiber_check.md`.
+- `supply/rent/inputs/rent_inputs.json` and `supply/rent/build_rent.py`: the
+  memo `fiber_makers` (reads `for_rent` of the fiber check) and a sentence in
+  the optics ledger note; `supply/rent/out/rent_balance.json` re-run (the pool
+  does not change).
+- `supply/screen/inputs/screen_inputs.json`: an eleventh screen row (`fiber`);
+  `supply/screen/out/screen.json` and `screen_table.md` re-run.
+- `catalog/registry.json` (ws5_optics, ws23_rent,
+  moratoria_and_minerals_screen). The catalog holds 46 assets in 278 files
+  (was 274). The audit: no output change. Dram not run (no memory, money or
+  gap input moved).
+- `docgen/gen_summary_report.py` and the report with its PDF: a fiber block
+  at the end of section 3, a fiber sentence in the rent table's optics row,
+  and a catalyst row for Corning's and Fujikura's results.
+- Doc: supply tab (a screen-table row and a WP63 subsection before the racks
+  section), rent tab (a fiber-makers memo section, a signpost bullet and a
+  sentence in the optics bullet), database tab (the WP63 update; the
+  ws5_optics, ws23_rent and screen rows; 278 files), main tab (a fiber row in
+  the bottleneck table, a sub-bullet under chip supply and the sixty-seventh
+  change log).
+
+How to run: `python3 -I supply/optics/fiber_check.py
+supply/optics/inputs/fiber_inputs.json supply/optics/out` (about 2 seconds),
+then the rent script (its memo reads the fiber check), the catalog chain and
+the summary report with its PDF. Re-run the screen only if its inputs move.
+
+Sources: pages read [F]:
+https://www.trendforce.com/presscenter/news/20261019-13275.html ;
+https://www.tomshardware.com/tech-industry/ai-data-centers-are-consuming-fiber-optic-cable-faster-than-suppliers-can-make-it .
+Search text [F, secondary]:
+https://nvidianews.nvidia.com/news/nvidia-and-corning-announce-long-term-partnership-to-strengthen-us-manufacturing-for-ai-infrastructure ;
+https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-invests-usd300-million-in-corning-to-build-three-new-us-based-optical-fiber-plants-ai-infrastructure-deal-would-boost-fiber-production-capacity-by-over-50-percent ;
+https://www.corning.com/worldwide/en/about-us/news-events/news-releases/2026/03/corning-and-meta-celebrate-start-of-construction-on-cable-manufacturing-expansion-in-north-carolina-to-support-ai-buildout.html ;
+https://www.corning.com/worldwide/en/about-us/news-events/news-releases/2026/06/amazon-announces-agreement-with-corning-to-boost-us-fiber-optics-manufacturing-creating-1000-advanced-manufacturing-jobs-in-north-carolina.html ;
+https://247wallst.com/cards/corning-q3-2026-earnings-glw-01m5ygjxkpmss5xt8bhdwb8b4d ;
+https://fourweekmba.com/ai-corning-optical-sales-jump-44-as-its-gen-ai-sales-double/ ;
+https://www.crugroup.com/en/communities/thought-leadership/2026/optical-fibre-prices-rise-as-preform-availability-tightens/ ;
+https://www.scmp.com/tech/tech-trends/article/3352907/how-nvidias-corning-pact-shines-light-chinas-dominant-role-global-fibre-supply ;
+https://www.nasdaq.com/press-release/lumen-accelerates-multi-billion-dollar-network-expansion-meet-soaring-ai-demand-2025 ;
+https://www.lumen.com/blog/en-us/ai-fundamentally-transforming-internets-physical-architecture ;
+https://news.microsoft.com/source/features/ai/from-wisconsin-to-atlanta-microsoft-connects-datacenters-to-build-its-first-ai-superfactory/ ;
+https://w.media/fujikura-to-triple-fiber-capacity-with-%c2%a5300bn-ai-push/ ;
+https://thenextweb.com/news/fujikura-fibre-optic-cable-price-hike-data-centres ;
+https://www.prysmian.com/en/media/press-releases/prysmian-to-exceed-2028-financial-targets-two-years-early-raises-2026-guidance-again-after-its-best-quarter-to-date ;
+https://www.cobank.com/knowledge-exchange/ais-growing-pull-on-the-supply-chain-creates-challenges-for-broadband-operators ;
+https://broadbandbreakfast.com/some-bead-winners-seeing-tight-fiber-market/ ;
+https://www.lightreading.com/fttx/conexon-slows-some-builds-citing-severely-constrained-fiber-supply .
+The two pages read are kept in `data/wp63_fiber/` (not in git).
+
 ### Money against power: the money tests together, beside the power shocks (WP62; 2026-12-19)
 
 Result [E] / [I]: money shocks lean the call; power shocks decide it. WP58-WP61
@@ -8907,6 +9099,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/money/lab_payer_check.py`, `supply/money/inputs/lab_payer_inputs.json` | WP60: OpenAI's and Anthropic's 2026-2028 compute bills on our money view (purchases by host from the WS18 shares, live GW, rents from the WP59 contract values, their own chips at cash price or break-even rent) against what their own plans can pay (revenue plus cash burn x the compute share): coverage scaled to 2026, the money cut, the revenue and burn each lab needs, and six money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (2 labs, 9 observations). Output `supply/money/out/lab_payer_check.json` and `.md`; feeds no model |
 | `supply/money/funding_check.py`, `supply/money/inputs/funding_inputs.json` | WP61: the five big cloud buyers' (Alphabet, Amazon, Microsoft, Meta, Oracle) 2026-2028 capex on our money view against their operating cash flow, payouts, cash and debt room: the outside money needed, the money they cannot raise with debt at rating limits (ability) or with bond and stock markets shut (closed), Oracle at its guided pace, free cash flow held at zero (the choice cases), eight money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base) and the 2027 cases in the reconciled view. Inputs hand-kept (5 companies, 10 observations). Output `supply/money/out/funding_check.json` and `.md`; feeds no model |
 | `supply/money/money_ladder.py`, `supply/money/inputs/money_ladder_inputs.json` | WP62: the money tests of WP58-WP61 alone and together, beside the stored power shocks: 9 money units (median cases, one upside) and 3 combinations made buyer by buyer (medians; the larger cut where two tests cut the same buyer, plus the labs' unpaid bill where a cash-flow rule binds), each run through the chip inputs and the gap model under the five power paths of the reconciliation (common random numbers; the script asserts the saved base and the stored worlds); the money room that flips each year (bisection); and the power ladder as stored. Inputs hand-kept. Output `supply/money/out/money_ladder.json` and `.md`; feeds no model |
+| `supply/optics/fiber_check.py`, `supply/optics/inputs/fiber_inputs.json` | WP63 check (Monte Carlo, 200,000 draws): optical fiber for AI data centers, 2026-2028. Fiber per facility GW inside the halls from the WS5 port-ends (fibers per 800G-eq link, link lengths, structured-cabling factor, optical scale-up) plus fiber between sites; need for US, other non-Chinese and Chinese AI chips and non-AI data centers (with a lead into the next year) against world and non-Chinese fiber output; the 2026 anchor (2026 served; other users give up share points each year); a TrendForce-intensity case; the chance fiber caps US chips and the GW that wait; lead-time slips between years; cost per GW against the IT price; Corning's Enterprise sales as a cross-check; a linear read of WP62's 2027 room; and a `for_rent` block for the rent memo. Inputs hand-kept. Output `supply/optics/out/fiber_check.json` and `.md`; feeds the rent memo `fiber_makers`, not the gap model |
 | `supply/dram/out/dram_balance.json` | Output of the memory script: `wafers`, `bits`, `demand`, `sufficiency`, `prices`, `ai_content_per_facility_gw_b`, `general_servers_five_hyperscalers`, `for_money_case`, `for_rent_model`, `for_ledger`, `lta`, `context`; `ws25_2029_2030` (wafers by maker, HBM, standard DRAM, NAND, joint rent, checks, sensitivities, cases, outside views, history) |
 | `supply/ai_share/build_ai_share.py` | Workstream 13 (Monte Carlo): AI share of new US data-center power from non-AI energy growth (LBNL, IEA) and agentic CPU fleets (IDC, SemiAnalysis); the JLL tenant-mix lens; the centered install-lag credit; reused power (named bitcoin-mine conversions, GPU retirements, re-let halls, enterprise rooms); the Epoch floor; gap-model cases |
 | `supply/ai_share/inputs/ai_share_inputs.json` | LBNL anchors (Figure 9 read by pixel), non-AI growth, k, JLL weights, lag parts, named reuse projects and pools, the v4.4 inputs, each with its source and label |
@@ -9049,6 +9242,10 @@ python3 -I supply/chains/build_chains.py supply/chains/inputs/chains_inputs.json
 # after the gap model
 # Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
 python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json
+# Fiber, cable and connectivity (WP63; about 2 seconds): reads chain/out/chain.json, the optics balance, the money balance
+# and the money ladder as stored, and the rent script's fiber-makers memo reads its output. After a change in the chain
+# (chain/build_chain.py, below) or the money ladder, re-run it and then the rent script
+python3 -I supply/optics/fiber_check.py supply/optics/inputs/fiber_inputs.json supply/optics/out
 python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/racks/out/racks_balance.json
 # Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
 python3 -I supply/substrates/run_sensitivity.py

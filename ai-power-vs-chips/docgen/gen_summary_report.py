@@ -87,6 +87,7 @@ BK = J("supply/money/out/backlog_check.json")      # the five cloud sellers' bac
 LP = J("supply/money/out/lab_payer_check.json")    # the labs' compute bills against their plans (supply/money/lab_payer_check.py; WP60)
 FC = J("supply/money/out/funding_check.json")      # the five big cloud buyers' capex against their cash flow and funding room (supply/money/funding_check.py; WP61)
 MLD = J("supply/money/out/money_ladder.json")     # the money tests together, beside the power shocks (supply/money/money_ladder.py; WP62)
+FB = J("supply/optics/out/fiber_check.json")      # fiber, cable and connectivity against the AI build, 2026-2028 (supply/optics/fiber_check.py; WP63)
 MS = J("supply/dram/out/street_check.json")     # memory makers: the Street and the share price against our memory path (supply/dram/street_check.py; WORKPLAN row 46)     # market prices against our map (supply/credit/market_check.py; WORKPLAN row 45)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
@@ -1710,6 +1711,7 @@ def sec_means():
         return "".join(f'<div class="lk"><span>{n}</span><span class="pth">{p}</span></div>' for n, p in pairs)
 
     opt28 = next(r for r in LEDGER if r["link_id"] == "optics" and r["year"] == 2028)["headroom_ratio_p50"]
+    fbm = R["memo"]["fiber_makers"]                     # the fiber makers in the rent model (memo row; WP63)
     nvr = [gwp[str(y)]["nvidia"] for y in (2027, 2028, 2029, 2030)]
     nv_rng = f"{hu(min(nvr), 1)} to {hu(max(nvr), 1)} GW"
     cu26, cu30 = gwp["2026"]["custom"], gwp["2030"]["custom"]
@@ -1740,7 +1742,8 @@ def sec_means():
           "Contract prices each quarter (first DRAM fall expected in 1Q 2028); memory operating margins against 80% and 77%; Nvidia gross margin"],
          [("Already loose", "kw"),
           lk(("Optical modules and lasers", link_path("optics")), ("Substrates and T-glass", link_path("substrates"))),
-          f"Optics supply runs to {hu(opt28, 1)}{TIMES} demand in 2028, and operating margins are about three times normal {lb('E')}.",
+          f"Optics supply runs to {hu(opt28, 1)}{TIMES} demand in 2028, and operating margins are about three times normal {lb('E')}. "
+          f"Fiber and cable are the exception: glass is short to 2028, and the fiber makers{RSQ} data-center rent rises from about ${hu(fbm['data_center_part_b'][1], 1)}B now to ${hu(fbm['forward_data_center_b']['base']['2028']['data_center_rent_b'][1], 1)}B in 2028 (memo, WP63) {lb('E')}.",
           f"Gross margins at Innolight and Eoptolink (46.6% and 48.5% in H1 2026) {lb('F2')}"],
          [("No rent, and debt to carry", "kw"), lk(("Rack makers; neoclouds", "none")),
           f"A neocloud buys from three links that earn rent (Nvidia, landlords, plant owners) and sells at fixed prices. CoreWeave’s operating income covers {hu(neo['interest_cover_x'], 2)}{TIMES} of its net interest {lb('F2')}.",
@@ -1996,6 +1999,27 @@ def wp33_block():
 <p class="note">Source: <code>supply/screen/build_screen.py</code> (four cases on the gap model{RSQ}s draws in the 20 worlds of the reconciliation) on SemiAnalysis, Rystad, Data Center Watch, Modo Energy and press reports. In the doc: the supply tab{RSQ}s section {LDQ}Local moratoriums, China{RSQ}s mineral deadlines and four more links (WP33){RDQ}.</p>"""
 
 
+def wp63_block():
+    """Fiber, cable and connectivity against the US AI build, 2026-2028 (WP63). A check, not a cap in the gap model."""
+    by, cl, co, fm = FB["by_year"], FB["call_link"], FB["cost"], R["memo"]["fiber_makers"]
+    u26, u27, u28 = (by[y]["bottom_up"] for y in ("2026", "2027", "2028"))
+    t27 = by["2027"]["trendforce_intensity"]
+    sc, fw = FB["top_down"]["scale_to_match_trendforce"], fm["forward_data_center_b"]
+    return f"""
+<h3 id="fiber">Fiber, cable and connectivity: short in price and lead time, a second-rank 2027 risk (WP63, {AS_OF})</h3>
+<p>The world is short of optical fiber to 2028. TrendForce puts the 2026 shortfall at 180 million fiber-km against demand of 577 million, with plants at 92% use, inventory down from four months to one, leading makers booked into 1Q 2027 and spot prices at 2.8{NDASH}5{TIMES} their 2025 level; a new preform line takes 18{NDASH}24 months {lb('F')}. For the US AI build this is a price and lead-time bottleneck now and a second-rank GW risk in 2027 {lb('I')}. It is a check, not a cap in the gap model: the call numbers do not change.</p>
+<ul>
+<li><b>Fiber per GW, bottom-up.</b> From the optical ports per GW (WS5), fibers per link, link lengths and 1.35{TIMES} for spares and structured cabling, plus 0.8 million fiber-km per GW between sites: {hu(by['2026']['total_m_fkm_per_gw'][1], 2)}, {hu(by['2027']['total_m_fkm_per_gw'][1], 2)} and {hu(by['2028']['total_m_fkm_per_gw'][1], 2)} million fiber-km per GW in 2026, 2027 and 2028 {lb('E')}. The US AI build needs {hu(u27['need_us_ai_m_fkm'][1])} million fiber-km in 2027 ({hu(u27['need_us_ai_m_fkm'][0])}{NDASH}{hu(u27['need_us_ai_m_fkm'][2])}), {pc(u27['us_share_of_non_china_output'][1])} of non-Chinese output ({pc(u26['us_share_of_non_china_output'][1])} in 2026) {lb('E')}.</li>
+<li><b>When fiber caps chips.</b> In 2026 the AI build got its fiber at a high price: the reports name telecom and broadband builds that wait, not AI halls that stand idle {lb('I')}. If other users give up about 10 points of share a year from there, as they did in 2026, fiber caps US chips in {pc(u27['p_ceiling_below_chips_us'])} of 2027 draws and {pc(u28['p_ceiling_below_chips_us'])} of 2028 draws, and {hu(cl['bottom_up']['us_gw_cut_mean'], 1)} GW of US chips wait in 2027 on average (P90 {hu(cl['bottom_up']['us_gw_cut_p90'], 1)}) {lb('E')}. Read on the 2027 room of the money ladder (about {hu(cl['points_per_gw_2027'], 1)} points per GW), the 2027 reconciled chance that chips are the limit goes from {pc(cl['reconciled_2027_base'])} to about {pc(cl['bottom_up']['reconciled_2027_linear_read'])} {lb('E')}.</li>
+<li><b>TrendForce{RSQ}s case.</b> TrendForce{RSQ}s data-center shares (18{NDASH}20% of 2026 demand, 30{NDASH}35% in 2027) imply {hu(sc['2026'][1], 1)}{TIMES} our fiber per GW in 2026 and {hu(sc['2027'][1], 1)}{TIMES} in 2027. At those shares fiber caps US chips in {pc(t27['p_ceiling_below_chips_us'])} of 2027 draws, {hu(cl['trendforce_intensity']['us_gw_cut_mean'], 1)} GW wait on average, and 2027 turns to chips (about {pc(cl['trendforce_intensity']['reconciled_2027_linear_read'])}) {lb('E')}. They are world figures that may hold Chinese building and fiber bought ahead, so this is the harsh reading {lb('I')}.</li>
+<li><b>Lead times move GW between years.</b> Large buyers wait about 20 weeks for cable and smaller buyers up to a year {lb('F')}. The GW that slip out of 2027 are about the GW that slip in from 2026 (net {hu(cl['net_slip_2027_us_gw'][1], 1)} GW) {lb('E')}. A 2027 cut moves chips into 2028, where they need fiber too, so there is no read on 2028{RSQ}s call {lb('I')}.</li>
+<li><b>Price does not stop builds.</b> Fiber and connectivity cost about ${hu(co['2027']['per_gw_b'][1], 2)}B per GW in 2027, {pc(co['2027']['share_of_it_price_per_gw'][1], 1)} of the IT price; bare fiber at 5{TIMES} and connectivity at +30% add about {pc(co['2027']['shock_extra_share_of_it_price'][1], 1)} {lb('E')}. Corning{RSQ}s Enterprise sales alone run at {hu(FB['corning_check']['corning_enterprise_over_our_2026_market_p50'], 2)}{TIMES} our 2026 market, so our dollars per GW are likely low {lb('I')}.</li>
+<li><b>Who earns it.</b> Corning, Fujikura and Prysmian earn about ${hu(fm['rent_now_b'][1], 1)}B a year above a normal margin (${hu(fm['rent_now_b'][0], 1)}{NDASH}{hu(fm['rent_now_b'][2], 1)}B), ${hu(fm['data_center_part_b'][1], 1)}B of it on data-center sales. On the base path the data-center part rises to ${hu(fw['base']['2027']['data_center_rent_b'][1], 1)}B in 2027 and ${hu(fw['base']['2028']['data_center_rent_b'][1], 1)}B in 2028 (${hu(fw['trendforce']['2028']['data_center_rent_b'][1], 1)}B at TrendForce{RSQ}s shares) {lb('E')}. It is a memo row, outside the pool. The bear case for the makers: fewer spare fibers per trunk, more copper, higher lane rates and new preform lines from 2028 {lb('I')}.</li>
+<li><b>What to watch.</b> TrendForce{RSQ}s or CRU{RSQ}s 2027 data-center share: at or under about 28% of world output, fiber stays a price story. Preform and draw starts: more than about 15% a year of new output turns the market from short to tight. Corning{RSQ}s Optical Communications margin (Q4 results, late January 2027) and Fujikura{RSQ}s operating margin: a fall while volumes grow means the rent passes to buyers {lb('I')}.</li>
+</ul>
+<p class="note">Source: <code>supply/optics/fiber_check.py</code> (200,000 draws) on TrendForce (19 October 2026), Tom{RSQ}s Hardware (16 May 2026), the Nvidia{NDASH}Corning, Corning{NDASH}Meta and Corning{NDASH}Amazon releases, Corning{RSQ}s and Prysmian{RSQ}s Q3 2026 results, Fujikura{RSQ}s first half and forecast, CRU, Huatai (through SCMP), Lumen and Microsoft. The makers{RSQ} rent: <code>supply/rent/build_rent.py</code> (memo row). In the doc: the supply tab{RSQ}s section {LDQ}Fiber, cable and connectivity: short in price and lead time, a second-rank 2027 GW risk (WP63){RDQ} and the rent tab{RSQ}s section {LDQ}Fiber, cable and connectivity makers, outside the pool (WP63){RDQ}.</p>"""
+
+
 def wp34_block():
     """Shock ladder: named power shocks alone and together against the 2027 and 2028 room (WP34; PJM cases, WP35; Northern Virginia hold, WP42)."""
     cs = {c["id"]: c for c in SK["cases"]}
@@ -2083,6 +2107,7 @@ def sec_links():
 {wp32_block()}
 {wp33_block()}
 {wp34_block()}
+{wp63_block()}
 </section>"""
 
 
@@ -2601,6 +2626,9 @@ CATALYSTS = [
      "Orders to TCEQ on data-center permits; data-center bills named as emergency items for the session",
      "A permit stop holds " + hu(_TX8["permit_stop_nameplate_mw"] / 1000, 1) + " GW of Texas on-site nameplate for 2028: the reconciled chance that chips are the limit in 2028 goes from " + pce(_txr("base")) + " to " + pce(_txr("texas_permit_stop")) + ". ERCOT’s pause to the end of 2028: " + pce(_txr("ercot_pause_to_end_2028")) + ". No new Texas power in 2028: " + pcr(_txr("no_new_texas_power_pro_rata"), _txr("no_new_texas_power_texas_sites"))),
     ("Late Jan 2027", "SK hynix and Samsung results", "Operating margin against 80% and 77%; capex for 2028 capacity", "More 2028 capacity brings the DRAM surplus forward"),
+    ("Late Jan to mid-Feb 2027 (est.)", "Corning Q4 2026 results; Fujikura’s October–December results",
+     "Corning’s Optical Communications margin against 22.4% of sales in Q3 2026 and Enterprise growth (+84% in Q3); new multi-year fiber deals; Fujikura’s operating margin",
+     "A margin that falls while volumes grow says the fiber rent passes to buyers. More multi-year deals and price rises say the shortage runs into 2027 deliveries: fiber caps US chips in " + pc(FB["by_year"]["2027"]["bottom_up"]["p_ceiling_below_chips_us"]) + " of 2027 draws on our fiber per GW and " + pc(FB["by_year"]["2027"]["trendforce_intensity"]["p_ceiling_below_chips_us"]) + " at TrendForce’s shares (WP63)"),
     ("28 Jan and 4 Feb 2027", "Hyperscaler results: 2027 capex guides", "Growth against the +41% in our base; any word on 2028. For Alphabet, Amazon, Meta and Microsoft together: $" + hu(_CX[1]) + "B or less says that money caps chips; more than $" + hu(_CX[2]) + "B says that money is ample", "The largest single input: sets money for 2027 and 2028. Global chips in 2028 are about " + hu(_CG["ours"][2]) + " GW if money caps them and " + hu(_CG["money_x1_3"][2]) + "–" + hu(_CG["at_capacity"][2]) + " GW if it does not"),
     ("28 Jan 2027", "GE Vernova orders", "Price per kW of new orders; slot reservations (58 GW in Q3)", "Falling reservations say that power-side orders slow before 2028"),
     ("29 Jan to 31 Mar 2027", "ERCOT: the final Batch Zero classes (withdrawals and cuts until 29 January; the commission decides contested cases by 31 March), then the Batch Zero study (report on 8 October 2027)",
@@ -2643,7 +2671,7 @@ def sec_cat():
 <p class="note aft">Capex is that of Alphabet, Amazon, Meta and Microsoft together. Deliveries are new US data-center capacity in 2027 as JLL, Wood Mackenzie and CBRE count it. Between the thresholds the result does not select a world. The weights are our judgment after the test.</p>
 <h3>All dated events</h3>
 {t}
-<p class="note aft">Each quarter also: GPU rental indices, gross margins at Innolight and Eoptolink, the yield on new data-center developments, Census data-center construction (C30) and server imports (FT-900).</p>
+<p class="note aft">Each quarter also: GPU rental indices, gross margins at Innolight and Eoptolink, fiber prices and lead times (TrendForce, CRU), the yield on new data-center developments, Census data-center construction (C30) and server imports (FT-900).</p>
 </section>"""
 
 

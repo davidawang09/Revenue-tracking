@@ -1,0 +1,118 @@
+{
+ "_about": "WP63 (2026-12-19): optical fiber, cable and connectivity for AI data centers, 2026-2028. The question: can fiber cap the GW our chips need, what share of the world's fiber does the AI build take, what do fiber and connectivity cost per GW, and who earns the scarcity rent? Inputs only. supply/optics/fiber_check.py reads them with the chip chain (chain/out/chain.json, step 6), the optics balance (supply/optics/out/optics_balance.json: optical port-ends per facility GW) and the money balance (supply/money/out/money_balance.json: blended IT price per facility GW). Triples are P10, P50, P90 (two-piece normal) unless the key says otherwise. Labels: [F] page read in full; [F, secondary] search text; [E] our estimate; [I] inference.",
+ "as_of": "2026-12-19",
+ "draws": 200000,
+ "seed": 20261219,
+ "unit": "million fiber-km (M fkm): one strand of fiber one km long; GW are facility GW as in the model (chip TDP x 1.9)",
+ "years": ["2026", "2027", "2028"],
+ "chips": {
+  "_basis": "Chip chain step 6 (chain/out/chain.json): global non-China AI chips and US AI chips in facility GW, P10/P50/P90, 2026-2029 (2029 only for the lead below). Year-to-year correlation of the draws [E].",
+  "year_rho": 0.7
+ },
+ "china_ai_gw": {
+  "2026": [1.2, 1.6, 2.0], "2027": [1.2, 1.8, 2.6], "2028": [1.2, 2.0, 3.0], "2029": [1.2, 2.2, 3.4],
+  "_basis": "China domestic AI chips, facility GW, from supply/standby/inputs/standby_inputs.json (chain: 1.6 GW in 2026) [E]; served by Chinese fiber makers"
+ },
+ "non_ai_dc_gw": {
+  "each_year": [2.5, 4.5, 7.0],
+  "intensity_vs_ai": [0.25, 0.45, 0.8],
+  "_basis": "[E] Data centers without AI chips (cloud, enterprise, colocation), all regions: a base of about 50-60 GW growing 6-9% a year. Fiber per GW against an AI hall: a CPU rack has 24-36 fibers against more than 1,100 in a 72-GPU rack (Corning; STL: AI data centers need about 36x the fiber of CPU racks), but a GW holds 8-12x more CPU racks"
+ },
+ "lead": {
+  "same_year_share": [0.55, 0.7, 0.85],
+  "_basis": "[E] Cabling goes in 3-9 months before the IT racks, so fiber bought in a year serves that year's chips and part of the next year's: need(t) = intensity(t) x (s x GW(t) + (1 - s) x GW(t+1))"
+ },
+ "intra_dc": {
+  "_basis": "Bottom-up fiber inside the data center for each optical link [E]. Port-ends per facility GW come from the optics balance (WS5: 800G-equivalent optical port-ends for back-end scale-out, front-end and storage, after copper/AEC and co-packaged optics; a link has two ends). fiber-km per GW = (port-ends / 2) x fibers per 800G-equivalent link x mean link length x structured-cabling factor.",
+  "fibers_per_link_800geq": {
+   "2026": [8, 12, 16], "2027": [7, 10, 14], "2028": [6, 9, 13],
+   "_basis": "[E] 800G DR8 or 2x DR4 on 100G lanes use 16 fibers; 800G DR4 on 200G lanes and 1.6T DR8 use 8 fibers per 800G-equivalent; 3.2T DR8 on 400G lanes uses 4; FR4/CWDM optics and Google's bidirectional links on its optical circuit switches use 2-4. Corning: 16 fibers per GPU for scale-out [F, secondary]. The mix moves from 100G to 200G lanes over 2026-2028"
+  },
+  "link_km": {
+   "2026": [0.06, 0.11, 0.2], "2027": [0.07, 0.13, 0.24], "2028": [0.08, 0.15, 0.28],
+   "_basis": "[E] Mean run per link, with routing slack: rack to leaf 10-50 m, leaf to spine 50-300 m, spine to core and between buildings 0.2-2 km. The mean grows as clusters move to three tiers and span buildings on one campus"
+  },
+  "structured_factor": [1.15, 1.35, 1.6],
+  "structured_basis": "[E] Spare fibers in trunk cables (often 20-50% left dark for growth and repairs), base-12 connectors that carry 8 live fibers, patch cords and fan-outs",
+  "optical_scale_up": {
+   "share_of_accelerators": {"2026": [0.0, 0.0, 0.0], "2027": [0.0, 0.01, 0.03], "2028": [0.0, 0.03, 0.12]},
+   "fibers_per_accelerator": [64, 128, 160],
+   "km": [0.005, 0.015, 0.03],
+   "_basis": "Corning: up to 160 fibers per GPU if scale-up links go optical [F, secondary]; the share of accelerators with optical scale-up by 2028 and the short in-row lengths are [E]. Copper scale-up inside the rack uses no fiber"
+  }
+ },
+ "dci_m_fkm_per_gw": [0.3, 0.8, 1.6],
+ "dci_basis": "[E] Fiber between data centers and campuses (metro and long-haul) per facility GW of AI chips. Anchors: Lumen plans 34M new intercity fiber miles by the end of 2028 (to 47M; about 55M fiber-km over 2026-2028, about 18M a year) and has about $12B of deals with the hyperscalers [F, secondary]; Verizon-Corning covers 129M fiber-km for 2027-2032 (about 21.5M a year) for broadband and for backbone to AI data centers [F]; Microsoft's AI WAN added 120,000 fiber miles [F, secondary]. Spread over 22-29 GW of US AI chips a year, this is about 0.5-1.5M fiber-km per GW",
+ "top_down": {
+  "world_demand_2026_m_fkm": 577,
+  "dc_share_2026": [0.18, 0.2],
+  "dc_share_2027": [0.3, 0.35],
+  "shortfall_2026_m_fkm": 180,
+  "utilization_2026": 0.92,
+  "world_demand_growth_2027": [1.02, 1.07, 1.12],
+  "_basis": "TrendForce, 19 Oct 2026 [F]: world fiber demand 577M fiber-km in 2026, data-center construction 18-20% of it, rising to 30-35% in 2027; shortfall 180M fiber-km in 2026; capacity use 92%; inventory down from four months (2024) to one. CRU (via Tom's Hardware, 16 May 2026) [F]: data-center fiber demand +76% in 2025, under 5% of the world total in 2024 and 30% by 2027. The 2027 total is [E]. TrendForce does not say whether its data-center share holds links between data centers: the check matches its share to our total with links between data centers, which is the smaller scale-up of the two readings"
+ },
+ "supply": {
+  "world_output_2026_m_fkm": [380, 400, 440],
+  "world_output_basis": "[E] TrendForce: 577 - 180 = 397M fiber-km at 92% use (capacity about 430M) [F]; the low end allows for lines that are slow to restart (CRU: much preform capacity is mothballed, and restarts take time [F, secondary]); the high end for output not counted against the shortfall",
+  "growth": {"2027": [1.05, 1.1, 1.16], "2028": [1.08, 1.14, 1.22]},
+  "growth_basis": "[E] New preform lines take 18-24 months (TrendForce; DigiTimes via Tom's Hardware) [F]; Hengtong and FiberHome run full and are booked into early 2027 [F]; North American supply +12-19% in 2026 against demand +22-25% (Rebio via Tom's Hardware) [F]; the Nvidia-Corning partnership (7 May 2026) adds three plants in North Carolina and Texas, more than 50% more US fiber capacity and 10x US connectivity capacity, online 2027 or later [F, secondary]; Fujikura spends up to JPY 300B to triple its SWR/WTC cable capacity in Japan and the US (cable, not glass) [F, secondary]; Chinese makers add 10-15% at most [F, secondary, weak]",
+  "non_china_share_of_output": [0.38, 0.43, 0.48],
+  "non_china_basis": "Huatai Securities (2025, via SCMP): China made 59% of the world's preforms, 57% of its fiber and 47% of its cable [F, secondary]; Chinese state media say about 70% of capacity [F, secondary, weak]",
+  "non_dc_demand_growth": [0.99, 1.03, 1.06],
+  "non_dc_basis": "[E] Telecom, broadband (BEAD), 5G, enterprise and other uses: wanted demand grows slowly; at 3-5x prices part of it waits"
+ },
+ "anchor_2026": {
+  "_basis": "[I] In 2026 the AI build got the fiber it needed at a high price: TrendForce, CRU, Corning and the broadband builders report higher prices, long lead times and telecom and broadband builds that wait, not AI halls that stand idle for want of fiber. So each draw's 2026 share of output is taken as served, and the test is whether the growth after 2026 can be served: the share the data-center uses can take rises each year by the points that telecom, broadband and other users give up [E]. This removes the level of fiber per GW from the test (a draw with more fiber per GW also needed more in 2026) and keeps its growth",
+  "us_share_points_per_year": [0.04, 0.1, 0.18],
+  "world_share_points_per_year": [0.04, 0.1, 0.18],
+  "cap": 0.85,
+  "points_basis": "[E] The data-center share of world fiber went from under 5% in 2024 (CRU) and about 8% in 2025 (CRU's +76%) to 18-20% in 2026 (TrendForce): about 10 points a year, though the two firms may define data centers differently [F]. Corning's carrier sales rose 4% while its enterprise (data-center) sales rose 84% in Q3 2026, so makers move output to data centers fast; telecom operators lock part of their volume in multi-year deals (Verizon 129M fiber-km for 2027-2032), and BEAD builds must use US-made fiber. Chinese-drawn fiber cabled outside China (CRU: US cable makers buy bare fiber abroad) is part of the US room"
+ },
+ "claimable_share": {
+  "world": [0.45, 0.58, 0.7],
+  "us_of_non_china": [0.35, 0.5, 0.65],
+  "_basis": "[E] For the sensitivity rows only (without the 2026 anchor): the largest share of output that data-center uses can take when they outbid the rest. Telecom keeps a floor: Verizon (129M fiber-km for 2027-2032) and AT&T have multi-year deals with Corning, China's state carriers buy from Chinese makers in tenders, and BEAD builds must use US-made fiber (Buy America; Corning and Prysmian pledged supply to NTIA) [F, secondary]. Data centers have no Buy America rule, so the US build can import fiber from Japan, Europe, India and cable plants in Mexico. 'us_of_non_china' is the share of non-Chinese output the US AI build can take after non-US AI builds and telecom take theirs"
+ },
+ "cost": {
+  "bare_fiber_usd_per_fkm": {"2026": [6, 10, 18], "2027": [6, 11, 20], "2028": [5, 10, 18]},
+  "bare_fiber_basis": "Average about $6.30 per fiber-km in 2026 against a $3.70 trough in 2021 (Tom's Hardware) [F]; spot 2.8-5x 2025 (TrendForce) [F]; CRU's China G.652.D price index 88.7 to 263.0 from November 2025 to March 2026 [F, secondary]. Buyers with multi-year deals pay below spot [E]",
+  "intra_dc_all_in_usd_per_fkm": [60, 100, 160],
+  "intra_dc_all_in_basis": "[E] Maker prices for cable, pre-terminated trunks, MPO/MMC connectors, cassettes, panels and patch cords, per fiber-km, without installation labor and without transceivers (WS5). Bulk high-count trunk cable sells for tens of dollars per fiber-km, short assemblies for hundreds to thousands; AI halls use mostly trunks",
+  "dci_usd_per_fkm": [8, 15, 25],
+  "dci_basis": "[E] High-count outside-plant cable per fiber-km, without the cost of laying it",
+  "shock_bare_fiber_multiple": 5.0,
+  "shock_connectivity_multiple": 1.3,
+  "shock_basis": "Bare fiber at 5x (TrendForce's spot multiple for bend-insensitive data-center fiber in 2026) and connectivity up 30%, both on every fiber-km [E]"
+ },
+ "schedule": {
+  "small_buyer_share_us_gw": [0.1, 0.18, 0.28],
+  "p_slip": [0.15, 0.3, 0.5],
+  "slip_fraction_of_year": [0.25, 0.4, 0.6],
+  "_basis": "Lead times 20 weeks for large buyers and up to a year for small ones (Data Center Dynamics via Tom's Hardware) [F]. Share of US AI GW built by buyers without multi-year fiber deals (smaller neoclouds, enterprise and sovereign builds; neoclouds are about 12% of AI IT spend in 2026 in the money model) and the chance and length of a slip are [E]. A slip moves GW from one year into the next; it does not remove them"
+ },
+ "corning": {
+  "optical_q3_2026_b": 2.38,
+  "enterprise_q3_2026_b": 1.53,
+  "enterprise_run_rate_b": 6.0,
+  "_basis": "Corning Q3 2026 (27 Oct 2026) [F, secondary]: Optical Communications sales $2.38B (+44%), Enterprise $1.53B (+84%), generative-AI sales more than doubled, carrier $854M (+4%); Corning said Enterprise sales reached a $6B run rate (from $1.4B at the start of its Springboard plan); four multibillion multi-year deals in the quarter, including Verizon and AT&T; tight availability of the newest high-density products; about $2B of capex in 2026. Used only as a cross-check on our dollars per GW"
+ },
+ "germanium": {
+  "_basis": "Germanium (as GeCl4) dopes the core of the preform. China's ban on US-bound gallium, germanium and antimony is suspended to 2027-01-27 (screen_inputs.json china_controls ga_ge_sb). The tonnage per fiber-km is tiny, and Umicore and Teck supply germanium outside China, so a return of the ban raises cost for US preform makers before it cuts output [I]"
+ },
+ "_sources": {
+  "tf_fiber": "TrendForce press release, 19 Oct 2026 (page read [F]): https://www.trendforce.com/presscenter/news/20261019-13275.html",
+  "toms_fiber": "Tom's Hardware, 16 May 2026, 'AI data centers are consuming fiber optic cable faster than suppliers can make it' (page read [F]; cites DigiTimes, CRU, STL, Rebio Group and Data Center Dynamics): https://www.tomshardware.com/tech-industry/ai-data-centers-are-consuming-fiber-optic-cable-faster-than-suppliers-can-make-it",
+  "nvidia_corning": "NVIDIA and Corning, 7 May 2026: three new plants in North Carolina and Texas, more than 3,000 jobs, US connectivity capacity 10x and US fiber capacity up more than 50%; the release gave no terms (Tom's Hardware reported a $300M Nvidia investment) [F, secondary]: https://nvidianews.nvidia.com/news/nvidia-and-corning-announce-long-term-partnership-to-strengthen-us-manufacturing-for-ai-infrastructure ; https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-invests-usd300-million-in-corning-to-build-three-new-us-based-optical-fiber-plants-ai-infrastructure-deal-would-boost-fiber-production-capacity-by-over-50-percent",
+  "meta_corning": "Corning and Meta, 31 Mar 2026: construction starts on a cable plant expansion in Hickory, North Carolina, under Meta's multi-year deal (up to $6B, January 2026) [F, secondary]: https://www.corning.com/worldwide/en/about-us/news-events/news-releases/2026/03/corning-and-meta-celebrate-start-of-construction-on-cable-manufacturing-expansion-in-north-carolina-to-support-ai-buildout.html",
+  "amazon_corning": "Amazon and Corning, 8 Jun 2026: multi-year supply deal and 1,000 manufacturing jobs in North Carolina [F, secondary]: https://www.corning.com/worldwide/en/about-us/news-events/news-releases/2026/06/amazon-announces-agreement-with-corning-to-boost-us-fiber-optics-manufacturing-creating-1000-advanced-manufacturing-jobs-in-north-carolina.html",
+  "corning_q3": "Corning Q3 2026 results and call, 27 Oct 2026 [F, secondary]: https://247wallst.com/cards/corning-q3-2026-earnings-glw-01m5ygjxkpmss5xt8bhdwb8b4d ; https://fourweekmba.com/ai-corning-optical-sales-jump-44-as-its-gen-ai-sales-double/",
+  "cru_prices": "CRU, 2026: optical fibre prices rise as preform availability tightens; China G.652.D bare fiber +80% from November 2025 to January 2026; US cable makers buy bare fiber abroad [F, secondary]: https://www.crugroup.com/en/communities/thought-leadership/2026/optical-fibre-prices-rise-as-preform-availability-tightens/",
+  "huatai_scmp": "SCMP on the Nvidia-Corning pact and China's role in fiber supply, citing Huatai Securities 2025 shares [F, secondary]: https://www.scmp.com/tech/tech-trends/article/3352907/how-nvidias-corning-pact-shines-light-chinas-dominant-role-global-fibre-supply",
+  "lumen": "Lumen: 34M new intercity fiber miles by the end of 2028 (47M in all); about $12B of deals with the hyperscalers [F, secondary]: https://www.nasdaq.com/press-release/lumen-accelerates-multi-billion-dollar-network-expansion-meet-soaring-ai-demand-2025 ; https://www.lumen.com/blog/en-us/ai-fundamentally-transforming-internets-physical-architecture",
+  "microsoft_wan": "Microsoft, Fairwater AI superfactory: 120,000 new fiber miles on its AI WAN [F, secondary]: https://news.microsoft.com/source/features/ai/from-wisconsin-to-atlanta-microsoft-connects-datacenters-to-build-its-first-ai-superfactory/",
+  "fujikura": "Fujikura: up to JPY 300B to triple SWR/WTC cable capacity (up to JPY 260B in the US); price increases; H1 FY2026 operating profit JPY 235.0B (+160.6%), margin 27.1% (16.1% a year before); full-year forecast JPY 429B [F, secondary]: https://w.media/fujikura-to-triple-fiber-capacity-with-%c2%a5300bn-ai-push/ ; https://thenextweb.com/news/fujikura-fibre-optic-cable-price-hike-data-centres",
+  "prysmian": "Prysmian Q3 2026: Digital Solutions revenue EUR 566M (+17.3%), adjusted EBITDA EUR 134M, margin 25.0% (19.6% a year before); US fiber production an edge [F, secondary]: https://www.prysmian.com/en/media/press-releases/prysmian-to-exceed-2028-financial-targets-two-years-early-raises-2026-guidance-again-after-its-best-quarter-to-date",
+  "bead": "Broadband builders: ribbon-cable lead times above 60 weeks and prices up as much as 50% (CoBank); BEAD fiber must be US-made; one builder slowed builds [F, secondary]: https://www.cobank.com/knowledge-exchange/ais-growing-pull-on-the-supply-chain-creates-challenges-for-broadband-operators ; https://broadbandbreakfast.com/some-bead-winners-seeing-tight-fiber-market/ ; https://www.lightreading.com/fttx/conexon-slows-some-builds-citing-severely-constrained-fiber-supply"
+ }
+}

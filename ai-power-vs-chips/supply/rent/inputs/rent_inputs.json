@@ -1674,6 +1674,52 @@
     ]
    },
    "not_measured": "Rehlko (private), the Chinese makers (Weichai/Baudouin, Yuchai), Mitsubishi Heavy, Doosan, HiMoinsa and rental fleets; makers of engines inside other makers' sets (Liebherr, MTU for others)."
+  },
+  "fiber_makers": {
+   "_note": "WP63 (2026-12-19): the makers of optical fiber, cable and data-center connectivity (the fiber check, supply/optics/fiber_check.py). Rent = revenue x (margin now - normal margin), on the latest run rate. Not in the pool: the pool's optics link holds transceivers and lasers, and these makers also sell to telecom and broadband. Margins are proxies: Corning's Optical Communications segment net income margin, Fujikura's company operating margin (full-year forecast; data-center cables are most of its profit) and Prysmian's Digital Solutions adjusted EBITDA margin. Normal margins are estimates [E] from each business before the AI build (2019-2023), from memory of company history.",
+   "who": "Corning Optical Communications, Fujikura, Prysmian Digital Solutions (Q3 2026; Fujikura's FY2026 forecast)",
+   "label": "F2 for sales and margins now; E for normal margins, data-center shares and the forward",
+   "parts": [
+    {
+     "who": "Corning Optical Communications",
+     "maker": "Corning",
+     "revenue": [9.2, 9.6, 10.2],
+     "margin_now": [0.215, 0.224, 0.23],
+     "margin_normal": [0.11, 0.13, 0.15],
+     "dc_share": [0.55, 0.65, 0.75],
+     "label": "F2 / E",
+     "basis": "Q3 2026 Optical Communications sales $2.38B (+44%) x4; segment net income $532M, 22.4% of sales ($295M, about 17.9%, a year before); Enterprise $1.53B (+84%) and carrier $854M (+4%); four multibillion multi-year deals in the quarter [F2]. Data-center share of the excess margin [E]; normal margin [E]"
+    },
+    {
+     "who": "Fujikura",
+     "maker": "Fujikura",
+     "revenue": [11.0, 11.7, 12.4],
+     "margin_now": [0.235, 0.244, 0.271],
+     "margin_normal": [0.05, 0.07, 0.09],
+     "dc_share": [0.5, 0.65, 0.8],
+     "label": "F2 / E",
+     "basis": "FY2026 (to March 2027) forecast operating profit JPY 429B on sales of about JPY 1,755B (24.4%); H1 operating margin 27.1% (16.1% a year before); price increases, and up to JPY 300B to triple its high-density cable capacity [F2]. At JPY 150 per USD [E]; data-center share of the excess margin [E]; normal margin [E]"
+    },
+    {
+     "who": "Prysmian Digital Solutions",
+     "maker": "Prysmian",
+     "revenue": [2.3, 2.5, 2.7],
+     "margin_now": [0.237, 0.245, 0.25],
+     "margin_normal": [0.11, 0.13, 0.15],
+     "dc_share": [0.3, 0.45, 0.6],
+     "label": "F2 / E",
+     "basis": "Q3 2026 Digital Solutions revenue EUR 566M (+17.3%) x4 at 1.10 USD [E]; adjusted EBITDA EUR 134M, 25.0% (19.6% a year before; 23.7% of reported revenue) [F2]; its US fiber output is an edge [F2]. Data-center share [E]; normal margin [E]"
+    }
+   ],
+   "forward": {
+    "_note": "Data-center part only, 2027 and 2028. Volume: the growth of the fiber that data centers get (supply/optics/out/fiber_check.json, for_rent, P50 index on 2026). Rent per fiber-km: the rent model's forward rule, with the state set each year by the world fiber market (output over wanted demand, P50) on the ledger's thresholds: binds at 1.02 or below, tight below 1.25, loose above. Cases: base (our bottom-up fiber per GW) and trendforce (TrendForce's data-center shares). Class commodity: fiber prices have fallen hard when capacity came back (2001-2003, 2019-2020).",
+    "class": "commodity",
+    "cases": [
+     "base",
+     "trendforce"
+    ]
+   },
+   "not_measured": "Sumitomo Electric, Furukawa Electric (OFS), Amphenol (CommScope's former connectivity business), YOFC, Hengtong, FiberHome, ZTT, STL, HFCL, the preform-glass makers (Shin-Etsu, Heraeus), Panduit and Belden."
   }
  },
  "valve": {

@@ -3255,7 +3255,7 @@
    "ledger_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $42B, 2030 $45B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
   },
   "optics": {
-   "ledger_note": "Optical modules and lasers: rent now about $7.0B a year (5.3-9.4); 2028 $5.0B, 2030 $2.8B by the rule; new-business pricing index 0.49 in 2028 (2026 = 1)"
+   "ledger_note": "Optical modules and lasers: rent now about $7.0B a year (5.3-9.4); 2028 $5.0B, 2030 $2.8B by the rule; new-business pricing index 0.49 in 2028 (2026 = 1); Fiber, cable and connectivity makers (memo, not in the pool): margin above normal about $3.3B a year (2.9-3.7), about $2.1B of it on data-center sales; the data-center part in 2028 is $4.5B on our fiber per GW and $5.7B at TrendForce's data-center shares (the world fiber market stays short in both)"
   },
   "substrates": {
    "ledger_note": "Substrates, T-glass and laminates: rent now about $1.0B a year (0.5-1.8); 2028 $0.9B, 2030 $0.5B by the rule; new-business pricing index 0.70 in 2028 (2026 = 1)"
@@ -6083,6 +6083,120 @@
    },
    "not_measured": "Rehlko (private), the Chinese makers (Weichai/Baudouin, Yuchai), Mitsubishi Heavy, Doosan, HiMoinsa and rental fleets; makers of engines inside other makers' sets (Liebherr, MTU for others).",
    "note": "Excess margin over a normal margin on the Q3 2026 run rate; a proxy margin for three of the four makers. The forward keeps the margin rule of the pool: binds raises the rent per unit about 15% a year, loose cuts it about 13%; it does not scale with the depth of a shortage, so full_backup equals grid_rules in price. Not in the pool."
+  },
+  "fiber_makers": {
+   "who": "Corning Optical Communications, Fujikura, Prysmian Digital Solutions (Q3 2026; Fujikura's FY2026 forecast)",
+   "label": "F2 for sales and margins now; E for normal margins, data-center shares and the forward",
+   "rent_now_b": [
+    2.89,
+    3.27,
+    3.7
+   ],
+   "data_center_part_b": [
+    1.67,
+    2.06,
+    2.51
+   ],
+   "p50_against_optics_rent_now": 0.468,
+   "parts": [
+    {
+     "who": "Corning Optical Communications",
+     "rent_now_b": [
+      0.69,
+      0.9,
+      1.11
+     ],
+     "data_center_part_b": [
+      0.42,
+      0.58,
+      0.75
+     ],
+     "label": "F2 / E",
+     "basis": "Q3 2026 Optical Communications sales $2.38B (+44%) x4; segment net income $532M, 22.4% of sales ($295M, about 17.9%, a year before); Enterprise $1.53B (+84%) and carrier $854M (+4%); four multibillion multi-year deals in the quarter [F2]. Data-center share of the excess margin [E]; normal margin [E]"
+    },
+    {
+     "who": "Fujikura",
+     "rent_now_b": [
+      1.77,
+      2.08,
+      2.46
+     ],
+     "data_center_part_b": [
+      0.99,
+      1.35,
+      1.76
+     ],
+     "label": "F2 / E",
+     "basis": "FY2026 (to March 2027) forecast operating profit JPY 429B on sales of about JPY 1,755B (24.4%); H1 operating margin 27.1% (16.1% a year before); price increases, and up to JPY 300B to triple its high-density cable capacity [F2]. At JPY 150 per USD [E]; data-center share of the excess margin [E]; normal margin [E]"
+    },
+    {
+     "who": "Prysmian Digital Solutions",
+     "rent_now_b": [
+      0.23,
+      0.28,
+      0.34
+     ],
+     "data_center_part_b": [
+      0.08,
+      0.13,
+      0.18
+     ],
+     "label": "F2 / E",
+     "basis": "Q3 2026 Digital Solutions revenue EUR 566M (+17.3%) x4 at 1.10 USD [E]; adjusted EBITDA EUR 134M, 25.0% (19.6% a year before; 23.7% of reported revenue) [F2]; its US fiber output is an edge [F2]. Data-center share [E]; normal margin [E]"
+    }
+   ],
+   "forward_data_center_b": {
+    "base": {
+     "2027": {
+      "market_ratio_p50": 0.73,
+      "state": "binds",
+      "rent_per_fkm_index_p50": 1.15,
+      "dc_fiber_served_index_p50": 1.33,
+      "data_center_rent_b": [
+       2.51,
+       3.18,
+       3.99
+      ]
+     },
+     "2028": {
+      "market_ratio_p50": 0.79,
+      "state": "binds",
+      "rent_per_fkm_index_p50": 1.32,
+      "dc_fiber_served_index_p50": 1.62,
+      "data_center_rent_b": [
+       3.34,
+       4.48,
+       6.05
+      ]
+     }
+    },
+    "trendforce": {
+     "2027": {
+      "market_ratio_p50": 0.65,
+      "state": "binds",
+      "rent_per_fkm_index_p50": 1.15,
+      "dc_fiber_served_index_p50": 1.52,
+      "data_center_rent_b": [
+       2.87,
+       3.63,
+       4.56
+      ]
+     },
+     "2028": {
+      "market_ratio_p50": 0.69,
+      "state": "binds",
+      "rent_per_fkm_index_p50": 1.32,
+      "dc_fiber_served_index_p50": 2.05,
+      "data_center_rent_b": [
+       4.23,
+       5.67,
+       7.66
+      ]
+     }
+    }
+   },
+   "not_measured": "Sumitomo Electric, Furukawa Electric (OFS), Amphenol (CommScope's former connectivity business), YOFC, Hengtong, FiberHome, ZTT, STL, HFCL, the preform-glass makers (Shin-Etsu, Heraeus), Panduit and Belden.",
+   "note": "Excess margin over a normal margin on the latest run rate; proxy margins (Corning segment net income, Fujikura company operating margin, Prysmian segment adjusted EBITDA). The forward keeps the margin rule of the pool: binds raises the rent per fiber-km about 15% a year; it does not scale with the depth of the shortage. Not in the pool."
   }
  },
  "checks": {

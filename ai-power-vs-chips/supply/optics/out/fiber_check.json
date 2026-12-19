@@ -1,0 +1,896 @@
+{
+ "_about": "WP63 (2026-12-19): fiber, cable and connectivity for AI data centers, 2026-2028. A check; not a cap in the gap model.",
+ "basis": {
+  "draws": 200000,
+  "seed": 20261219,
+  "inputs": "supply/optics/inputs/fiber_inputs.json",
+  "reads": [
+   "chain/out/chain.json (step6_gw)",
+   "supply/optics/out/optics_balance.json (port-ends per GW, optics $ per GW)",
+   "supply/money/out/money_balance.json (blended IT price per GW)",
+   "supply/money/out/money_ladder.json (2027 room)"
+  ],
+  "unit": "million fiber-km (M fkm): one strand of fiber one km long; GW are facility GW as in the model (chip TDP x 1.9)"
+ },
+ "by_year": {
+  "2026": {
+   "chips_gw_global": [
+    27.5,
+    29.7,
+    32.2
+   ],
+   "chips_gw_us": [
+    20.4,
+    22.3,
+    24.3
+   ],
+   "gw_served_global": [
+    29.9,
+    33.1,
+    36.6
+   ],
+   "gw_served_us": [
+    21.8,
+    24.2,
+    26.8
+   ],
+   "port_ends_m_per_gw_ws5": [
+    1.57,
+    1.86,
+    2.16
+   ],
+   "intra_dc_m_fkm_per_gw": [
+    0.74,
+    1.66,
+    3.31
+   ],
+   "optical_scale_up_m_fkm_per_gw": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dci_m_fkm_per_gw": [
+    0.3,
+    0.8,
+    1.6
+   ],
+   "total_m_fkm_per_gw": [
+    1.44,
+    2.59,
+    4.34
+   ],
+   "intra_dc_fkm_per_accelerator": [
+    1.6,
+    3.7,
+    7.4
+   ],
+   "world_output_m_fkm": [
+    380,
+    400,
+    440
+   ],
+   "non_china_output_m_fkm": [
+    151,
+    174,
+    199
+   ],
+   "bottom_up": {
+    "need_dc_total_m_fkm": [
+     52,
+     94,
+     160
+    ],
+    "need_nonchina_ai_m_fkm": [
+     47,
+     86,
+     145
+    ],
+    "need_us_ai_m_fkm": [
+     35,
+     63,
+     106
+    ],
+    "share_of_world_output": [
+     0.127,
+     0.232,
+     0.395
+    ],
+    "us_share_of_non_china_output": [
+     0.196,
+     0.36,
+     0.621
+    ],
+    "p_world_short": 0.0,
+    "p_us_short": 0.0,
+    "ceiling_nonchina_gw": [
+     29.9,
+     33.1,
+     36.6
+    ],
+    "ceiling_us_gw": [
+     21.8,
+     24.2,
+     26.8
+    ],
+    "p_ceiling_below_chips_world": 0.0,
+    "p_ceiling_below_chips_us": 0.0,
+    "us_gw_cut_mean": 0.0,
+    "us_gw_cut_p90": 0.0,
+    "wanted_world_m_fkm": [
+     519,
+     561,
+     627
+    ],
+    "market_ratio": [
+     0.63,
+     0.72,
+     0.81
+    ]
+   },
+   "trendforce_intensity": {
+    "need_dc_total_m_fkm": [
+     105,
+     110,
+     114
+    ],
+    "need_nonchina_ai_m_fkm": [
+     95,
+     100,
+     106
+    ],
+    "need_us_ai_m_fkm": [
+     69,
+     73,
+     77
+    ],
+    "share_of_world_output": [
+     0.247,
+     0.272,
+     0.292
+    ],
+    "us_share_of_non_china_output": [
+     0.361,
+     0.42,
+     0.488
+    ],
+    "p_world_short": 0.0,
+    "p_us_short": 0.0,
+    "ceiling_nonchina_gw": [
+     29.9,
+     33.1,
+     36.6
+    ],
+    "ceiling_us_gw": [
+     21.8,
+     24.2,
+     26.8
+    ],
+    "p_ceiling_below_chips_world": 0.0,
+    "p_ceiling_below_chips_us": 0.0,
+    "us_gw_cut_mean": 0.0,
+    "us_gw_cut_p90": 0.0,
+    "wanted_world_m_fkm": [
+     577,
+     577,
+     577
+    ],
+    "market_ratio": [
+     0.66,
+     0.69,
+     0.76
+    ]
+   }
+  },
+  "2027": {
+   "chips_gw_global": [
+    36.3,
+    41.1,
+    46.2
+   ],
+   "chips_gw_us": [
+    24.8,
+    28.6,
+    32.7
+   ],
+   "gw_served_global": [
+    37.0,
+    42.5,
+    48.5
+   ],
+   "gw_served_us": [
+    24.6,
+    28.8,
+    33.3
+   ],
+   "port_ends_m_per_gw_ws5": [
+    1.72,
+    2.01,
+    2.33
+   ],
+   "intra_dc_m_fkm_per_gw": [
+    0.83,
+    1.83,
+    3.69
+   ],
+   "optical_scale_up_m_fkm_per_gw": [
+    0.0,
+    0.006,
+    0.024
+   ],
+   "dci_m_fkm_per_gw": [
+    0.3,
+    0.8,
+    1.6
+   ],
+   "total_m_fkm_per_gw": [
+    1.54,
+    2.77,
+    4.71
+   ],
+   "intra_dc_fkm_per_accelerator": [
+    2.3,
+    5.1,
+    10.3
+   ],
+   "world_output_m_fkm": [
+    411,
+    445,
+    491
+   ],
+   "non_china_output_m_fkm": [
+    165,
+    192,
+    222
+   ],
+   "bottom_up": {
+    "need_dc_total_m_fkm": [
+     69,
+     127,
+     220
+    ],
+    "need_nonchina_ai_m_fkm": [
+     64,
+     117,
+     203
+    ],
+    "need_us_ai_m_fkm": [
+     43,
+     79,
+     138
+    ],
+    "share_of_world_output": [
+     0.154,
+     0.284,
+     0.496
+    ],
+    "us_share_of_non_china_output": [
+     0.222,
+     0.414,
+     0.733
+    ],
+    "p_world_short": 0.23,
+    "p_us_short": 0.273,
+    "ceiling_nonchina_gw": [
+     38.2,
+     50.2,
+     72.0
+    ],
+    "ceiling_us_gw": [
+     26.0,
+     31.9,
+     41.7
+    ],
+    "p_ceiling_below_chips_world": 0.23,
+    "p_ceiling_below_chips_us": 0.273,
+    "us_gw_cut_mean": 0.74,
+    "us_gw_cut_p90": 3.04,
+    "wanted_world_m_fkm": [
+     547,
+     607,
+     702
+    ],
+    "market_ratio": [
+     0.62,
+     0.73,
+     0.84
+    ]
+   },
+   "trendforce_intensity": {
+    "need_dc_total_m_fkm": [
+     186,
+     200,
+     216
+    ],
+    "need_nonchina_ai_m_fkm": [
+     170,
+     185,
+     201
+    ],
+    "need_us_ai_m_fkm": [
+     115,
+     125,
+     137
+    ],
+    "share_of_world_output": [
+     0.398,
+     0.449,
+     0.502
+    ],
+    "us_share_of_non_china_output": [
+     0.551,
+     0.653,
+     0.775
+    ],
+    "p_world_short": 0.868,
+    "p_us_short": 0.951,
+    "ceiling_nonchina_gw": [
+     26.5,
+     34.7,
+     45.3
+    ],
+    "ceiling_us_gw": [
+     18.5,
+     23.0,
+     28.5
+    ],
+    "p_ceiling_below_chips_world": 0.868,
+    "p_ceiling_below_chips_us": 0.951,
+    "us_gw_cut_mean": 5.64,
+    "us_gw_cut_p90": 9.55,
+    "wanted_world_m_fkm": [
+     658,
+     681,
+     703
+    ],
+    "market_ratio": [
+     0.6,
+     0.65,
+     0.73
+    ]
+   }
+  },
+  "2028": {
+   "chips_gw_global": [
+    37.3,
+    45.9,
+    55.2
+   ],
+   "chips_gw_us": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "gw_served_global": [
+    37.9,
+    47.1,
+    57.6
+   ],
+   "gw_served_us": [
+    23.3,
+    29.7,
+    37.0
+   ],
+   "port_ends_m_per_gw_ws5": [
+    1.84,
+    2.17,
+    2.55
+   ],
+   "intra_dc_m_fkm_per_gw": [
+    0.91,
+    2.07,
+    4.28
+   ],
+   "optical_scale_up_m_fkm_per_gw": [
+    0.0,
+    0.017,
+    0.088
+   ],
+   "dci_m_fkm_per_gw": [
+    0.3,
+    0.8,
+    1.6
+   ],
+   "total_m_fkm_per_gw": [
+    1.64,
+    3.01,
+    5.28
+   ],
+   "intra_dc_fkm_per_accelerator": [
+    2.7,
+    6.1,
+    12.6
+   ],
+   "world_output_m_fkm": [
+    461,
+    510,
+    573
+   ],
+   "non_china_output_m_fkm": [
+    187,
+    219,
+    257
+   ],
+   "bottom_up": {
+    "need_dc_total_m_fkm": [
+     80,
+     152,
+     276
+    ],
+    "need_nonchina_ai_m_fkm": [
+     74,
+     141,
+     256
+    ],
+    "need_us_ai_m_fkm": [
+     46,
+     89,
+     162
+    ],
+    "share_of_world_output": [
+     0.155,
+     0.298,
+     0.545
+    ],
+    "us_share_of_non_china_output": [
+     0.206,
+     0.405,
+     0.755
+    ],
+    "p_world_short": 0.096,
+    "p_us_short": 0.12,
+    "ceiling_nonchina_gw": [
+     49.0,
+     70.6,
+     111.4
+    ],
+    "ceiling_us_gw": [
+     30.2,
+     41.1,
+     59.5
+    ],
+    "p_ceiling_below_chips_world": 0.096,
+    "p_ceiling_below_chips_us": 0.12,
+    "us_gw_cut_mean": 0.51,
+    "us_gw_cut_p90": 0.96,
+    "wanted_world_m_fkm": [
+     566,
+     647,
+     774
+    ],
+    "market_ratio": [
+     0.64,
+     0.79,
+     0.94
+    ]
+   },
+   "trendforce_intensity": {
+    "need_dc_total_m_fkm": [
+     208,
+     242,
+     278
+    ],
+    "need_nonchina_ai_m_fkm": [
+     191,
+     224,
+     260
+    ],
+    "need_us_ai_m_fkm": [
+     118,
+     141,
+     166
+    ],
+    "share_of_world_output": [
+     0.392,
+     0.472,
+     0.562
+    ],
+    "us_share_of_non_china_output": [
+     0.506,
+     0.641,
+     0.806
+    ],
+    "p_world_short": 0.471,
+    "p_us_short": 0.539,
+    "ceiling_nonchina_gw": [
+     35.3,
+     47.7,
+     63.5
+    ],
+    "ceiling_us_gw": [
+     22.7,
+     29.0,
+     36.9
+    ],
+    "p_ceiling_below_chips_world": 0.471,
+    "p_ceiling_below_chips_us": 0.539,
+    "us_gw_cut_mean": 2.51,
+    "us_gw_cut_p90": 7.68,
+    "wanted_world_m_fkm": [
+     687,
+     736,
+     784
+    ],
+    "market_ratio": [
+     0.62,
+     0.69,
+     0.79
+    ]
+   }
+  }
+ },
+ "top_down": {
+  "trendforce_dc_m_fkm": {
+   "2026": [
+    105,
+    110,
+    114
+   ],
+   "2027": [
+    186,
+    200,
+    216
+   ]
+  },
+  "our_dc_total_m_fkm": {
+   "2026": [
+    52,
+    94,
+    160
+   ],
+   "2027": [
+    69,
+    127,
+    220
+   ]
+  },
+  "scale_to_match_trendforce": {
+   "2026": [
+    0.69,
+    1.17,
+    2.12
+   ],
+   "2027": [
+    0.91,
+    1.58,
+    2.9
+   ]
+  },
+  "note": "The scale is TrendForce's data-center fiber over our bottom-up total (inside halls, between data centers, China's AI and non-AI halls). Above 1, TrendForce sees more fiber per GW than our links, lengths and spares give, or counts fiber bought ahead of later halls."
+ },
+ "sensitivity_p_short_at_fixed_claimable_share": {
+  "bottom_up": {
+   "2026": {
+    "world": {
+     "45%": 0.054,
+     "58%": 0.011,
+     "70%": 0.002
+    },
+    "us": {
+     "35%": 0.525,
+     "50%": 0.223,
+     "65%": 0.081
+    }
+   },
+   "2027": {
+    "world": {
+     "45%": 0.146,
+     "58%": 0.049,
+     "70%": 0.017
+    },
+    "us": {
+     "35%": 0.641,
+     "50%": 0.338,
+     "65%": 0.158
+    }
+   },
+   "2028": {
+    "world": {
+     "45%": 0.191,
+     "58%": 0.078,
+     "70%": 0.033
+    },
+    "us": {
+     "35%": 0.613,
+     "50%": 0.333,
+     "65%": 0.166
+    }
+   }
+  },
+  "trendforce": {
+   "2026": {
+    "world": {
+     "45%": 0.0,
+     "58%": 0.0,
+     "70%": 0.0
+    },
+    "us": {
+     "35%": 0.94,
+     "50%": 0.069,
+     "65%": 0.0
+    }
+   },
+   "2027": {
+    "world": {
+     "45%": 0.493,
+     "58%": 0.001,
+     "70%": 0.0
+    },
+    "us": {
+     "35%": 1.0,
+     "50%": 0.978,
+     "65%": 0.516
+    }
+   },
+   "2028": {
+    "world": {
+     "45%": 0.631,
+     "58%": 0.065,
+     "70%": 0.001
+    },
+    "us": {
+     "35%": 0.999,
+     "50%": 0.91,
+     "65%": 0.469
+    }
+   }
+  }
+ },
+ "anchor_2026": {
+  "basis": "[I] In 2026 the AI build got the fiber it needed at a high price: TrendForce, CRU, Corning and the broadband builders report higher prices, long lead times and telecom and broadband builds that wait, not AI halls that stand idle for want of fiber. So each draw's 2026 share of output is taken as served, and the test is whether the growth after 2026 can be served: the share the data-center uses can take rises each year by the points that telecom, broadband and other users give up [E]. This removes the level of fiber per GW from the test (a draw with more fiber per GW also needed more in 2026) and keeps its growth",
+  "us_points_per_year_p10_p50_p90": [
+   0.04,
+   0.1,
+   0.18
+  ],
+  "world_points_per_year_p10_p50_p90": [
+   0.04,
+   0.1,
+   0.18
+  ],
+  "us_claim_share": {
+   "2026": [
+    0.196,
+    0.36,
+    0.621
+   ],
+   "2027": [
+    0.289,
+    0.469,
+    0.736
+   ],
+   "2028": [
+    0.383,
+    0.577,
+    0.85
+   ]
+  },
+  "world_claim_share": {
+   "2026": [
+    0.127,
+    0.232,
+    0.395
+   ],
+   "2027": [
+    0.213,
+    0.341,
+    0.517
+   ],
+   "2028": [
+    0.303,
+    0.45,
+    0.639
+   ]
+  }
+ },
+ "cost": {
+  "2026": {
+   "per_gw_b": [
+    0.07,
+    0.18,
+    0.4
+   ],
+   "share_of_it_price_per_gw": [
+    0.0035,
+    0.0083,
+    0.0184
+   ],
+   "shock_extra_per_gw_b": [
+    0.07,
+    0.15,
+    0.3
+   ],
+   "shock_extra_share_of_it_price": [
+    0.0034,
+    0.0071,
+    0.0141
+   ],
+   "nonchina_ai_market_b": [
+    2.2,
+    5.3,
+    11.8
+   ],
+   "bare_fiber_share_of_all_in_p50": 0.103,
+   "optics_per_gw_b_ws5": [
+    0.78,
+    0.95,
+    1.14
+   ],
+   "it_price_per_gw_b": [
+    20.5,
+    21.6,
+    22.6
+   ]
+  },
+  "2027": {
+   "per_gw_b": [
+    0.08,
+    0.2,
+    0.44
+   ],
+   "share_of_it_price_per_gw": [
+    0.0034,
+    0.0082,
+    0.0184
+   ],
+   "shock_extra_per_gw_b": [
+    0.08,
+    0.17,
+    0.35
+   ],
+   "shock_extra_share_of_it_price": [
+    0.0034,
+    0.0073,
+    0.0147
+   ],
+   "nonchina_ai_market_b": [
+    3.3,
+    8.1,
+    18.1
+   ],
+   "bare_fiber_share_of_all_in_p50": 0.112,
+   "optics_per_gw_b_ws5": [
+    0.82,
+    0.99,
+    1.18
+   ],
+   "it_price_per_gw_b": [
+    22.8,
+    23.8,
+    24.9
+   ]
+  },
+  "2028": {
+   "per_gw_b": [
+    0.09,
+    0.22,
+    0.5
+   ],
+   "share_of_it_price_per_gw": [
+    0.0036,
+    0.009,
+    0.0206
+   ],
+   "shock_extra_per_gw_b": [
+    0.08,
+    0.18,
+    0.37
+   ],
+   "shock_extra_share_of_it_price": [
+    0.0033,
+    0.0073,
+    0.0152
+   ],
+   "nonchina_ai_market_b": [
+    4.0,
+    10.0,
+    23.4
+   ],
+   "bare_fiber_share_of_all_in_p50": 0.101,
+   "optics_per_gw_b_ws5": [
+    0.75,
+    0.93,
+    1.14
+   ],
+   "it_price_per_gw_b": [
+    23.3,
+    24.5,
+    25.9
+   ]
+  }
+ },
+ "corning_check": {
+  "enterprise_run_rate_b": 6.0,
+  "corning_enterprise_over_our_2026_market_p50": 1.13,
+  "note": "Corning's Enterprise sales hold non-AI enterprise and cloud cabling and exclude long-haul cable; a ratio near 0.4-0.7 fits a leading but not sole supplier [I]"
+ },
+ "schedule": {
+  "2026": {
+   "us_gw_moved_to_next_year": [
+    0.15,
+    0.46,
+    1.05
+   ]
+  },
+  "2027": {
+   "us_gw_moved_to_next_year": [
+    0.19,
+    0.58,
+    1.35
+   ]
+  },
+  "2028": {
+   "us_gw_moved_to_next_year": [
+    0.19,
+    0.59,
+    1.4
+   ]
+  },
+  "against_2027_room": {
+   "us_chips_change_that_turns_2027_to_chips_gw": -1.8,
+   "slip_2027_p50_share_of_room": 0.32,
+   "slip_2027_p90_share_of_room": 0.75,
+   "note": "A slip leaves chips waiting for cabling: it moves usable US chips from 2027 into 2028, which leans 2027 toward chips (the IT side binds). The 2027 room is the cut in US chips at which the reconciled chance that chips bind crosses one half (WP62)"
+  }
+ },
+ "call_link": {
+  "net_slip_2027_us_gw": [
+   0.03,
+   0.12,
+   0.32
+  ],
+  "reconciled_2027_base": 0.4581,
+  "points_per_gw_2027": 2.33,
+  "bottom_up": {
+   "us_gw_cut_mean": 0.74,
+   "us_gw_cut_p90": 3.04,
+   "reconciled_2027_linear_read": 0.475
+  },
+  "trendforce_intensity": {
+   "us_gw_cut_mean": 5.64,
+   "us_gw_cut_p90": 9.55,
+   "reconciled_2027_linear_read": 0.589
+  },
+  "note": "Linear read of WP62's room (money_ladder.json): 2027 moves 2.33 points toward chips per GW of US chips that wait for fiber. Lead-time slips leave 2027 and arrive from 2026 in about equal GW (net 0.12 GW, P50). A 2027 cut moves chips into 2028, where they need fiber too, so there is no read on 2028's call."
+ },
+ "for_rent": {
+  "2026": {
+   "market_ratio_p50": 0.72,
+   "state": "binds",
+   "p_market_short": 1.0,
+   "dc_fiber_served_index_p50": 1.0,
+   "trendforce_case_market_ratio_p50": 0.69,
+   "trendforce_case_state": "binds",
+   "trendforce_case_dc_fiber_served_index_p50": 1.0
+  },
+  "2027": {
+   "market_ratio_p50": 0.73,
+   "state": "binds",
+   "p_market_short": 0.999,
+   "dc_fiber_served_index_p50": 1.33,
+   "trendforce_case_market_ratio_p50": 0.65,
+   "trendforce_case_state": "binds",
+   "trendforce_case_dc_fiber_served_index_p50": 1.52
+  },
+  "2028": {
+   "market_ratio_p50": 0.79,
+   "state": "binds",
+   "p_market_short": 0.971,
+   "dc_fiber_served_index_p50": 1.62,
+   "trendforce_case_market_ratio_p50": 0.69,
+   "trendforce_case_state": "binds",
+   "trendforce_case_dc_fiber_served_index_p50": 2.05
+  }
+ },
+ "verdict": "Fiber is a price and lead-time bottleneck now and a second-rank GW risk for the US build in 2027 [I]. The world stays short of fiber to 2028 (output over wanted demand 0.73 in 2027 and 0.79 in 2028, P50), so prices stay high and telecom and broadband builds wait. On our bottom-up fiber per GW, the US build needs 41% of non-Chinese fiber output in 2027 (36% in 2026); taking 2026 as served and letting other users give up about 10 points a year, as they did in 2026, fiber caps US chips in 27% of draws in 2027 and 12% in 2028. Chips then wait for fiber: 0.7 GW of US chips in 2027 on average (P90 3.0); read on WP62's room, the 2027 reconciled chance that chips are the limit goes from 46% to about 48%. At TrendForce's data-center shares (fiber per GW 1.6x ours in 2027) the cap comes in 95% of draws in 2027 and 5.6 GW wait on average, enough to turn 2027 to chips (about 59%). Lead times of up to a year hit buyers without multi-year deals, but the GW that slip out of each year are about the GW that slip in. Price does not stop builds: fiber and connectivity are about 0.8% of the IT price per GW in 2027, and 5x bare fiber adds about 0.7%.",
+ "reading_rule": "Watch three things. (1) TrendForce's or CRU's 2027 data-center share: at or under the bottom-up path (about 28% of world output) fiber stays a price story; a 30-35% share of demand that holds into 2027 deliveries makes it a 2027 GW risk for the US build. (2) Preform and draw starts: a line takes 18-24 months, so more than about 15% a year of new world output in 2027-2028 turns the market from short to tight. (3) Corning's Optical Communications margin and Fujikura's operating margin: a fall while volumes grow means the rent passes to buyers.",
+ "caveats": [
+  "Fiber per GW is bottom-up from WS5's port counts with estimated fibers per link, lengths and spares; TrendForce's shares imply 1.2x ours in 2026 and 1.6x in 2027. TrendForce's shares are world figures and may hold more Chinese building and fiber bought ahead than ours; scaling the US build by them is the harsh reading.",
+  "The 2026 anchor assumes the 2026 build got its fiber. If some 2026 halls waited, the 2026 share is lower than our need and the later tests are a little easier.",
+  "World output is TrendForce's demand less its shortfall; Chinese makers' stated capacities sum to more. The non-Chinese share is Huatai's 2025 fiber share.",
+  "Not counted as valves: fewer spare fibers in trunk cables (cutting the structured factor from 1.35 to 1.1 cuts fiber per GW by about a fifth), more copper and higher lane rates, and Chinese makers' plants outside China. Each makes a cap less likely than the test shows.",
+  "Connectivity products (high-density trunks, MPO/MMC connectors, small-diameter fiber) can be shorter than glass; Corning reported tight supply of its newest high-density products. This check counts fiber-km, not connector capacity.",
+  "Corning's Enterprise run rate alone is about 1.13x our 2026 market, so our dollars per GW are likely low; at 2.5x, fiber and connectivity are still about 2% of the IT price per GW.",
+  "A check only: fiber is not a cap in the gap model, and the call numbers do not change. The link to the call is a linear read of WP62's room. Germanium (GeCl4) is a cost risk if China's US ban returns after 2027-01-27."
+ ],
+ "conviction": "High that fiber prices and lead times stay tight to 2028 (TrendForce, CRU, Corning, the Chinese makers and the broadband builders all say so). Medium-low that fiber stays a price story for the US build in 2027: the answer turns on fiber per GW, which we know to within about 2x either way. Low on the size of the 2027 GW effect."
+}

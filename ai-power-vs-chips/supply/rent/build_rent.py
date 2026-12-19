@@ -377,6 +377,51 @@ if sg:
                 "it does not scale with the depth of a shortage, so full_backup equals grid_rules in price. Not in the pool.",
     }
 
+# ---------- memo: fiber, cable and connectivity makers (WP63) ----------
+# The makers of fiber, cable and data-center connectivity earn margin above normal; most of it now comes from data
+# centers. Not in the pool (the optics link holds transceivers and lasers; these makers also sell to telecom). The
+# forward takes the growth of the fiber data centers get from the fiber check and sets the rent per fiber-km by the
+# rent model's rule, the state coming from the world fiber market (output over wanted demand) in each case.
+fm = M.get("fiber_makers")
+if fm:
+    FCK = json.load(open(os.path.join(ROOT, "supply", "optics", "out", "fiber_check.json")))
+    rf = np.random.default_rng([SEED, zlib.crc32(b"memo:fiber_makers")])
+    fm_tot, fm_dc, fm_parts = np.zeros(N), np.zeros(N), []
+    for p in fm["parts"]:
+        z4 = rf.standard_normal((4, N))
+        r = tp(z4[0], *p["revenue"]) * (tp(z4[1], *p["margin_now"]) - tp(z4[2], *p["margin_normal"]))
+        d = r * tp(z4[3], *p["dc_share"])
+        fm_tot = fm_tot + r
+        fm_dc = fm_dc + d
+        fm_parts.append({"who": p["who"], "rent_now_b": q(r, 2), "data_center_part_b": q(d, 2), "label": p["label"], "basis": p["basis"]})
+    zf2 = rf.standard_normal(N)      # one pricing draw for the group
+    fm_fwd = {}
+    for case in fm["forward"]["cases"]:
+        idx, row = np.ones(N), {}
+        for y in (2027, 2028):
+            fr = FCK["for_rent"][str(y)]
+            if case == "trendforce":
+                ratio, st, vol = fr["trendforce_case_market_ratio_p50"], fr["trendforce_case_state"], fr["trendforce_case_dc_fiber_served_index_p50"]
+            else:
+                ratio, st, vol = fr["market_ratio_p50"], fr["state"], fr["dc_fiber_served_index_p50"]
+            idx = idx * factor(zf2, st, fm["forward"]["class"])
+            v = fm_dc * vol * idx
+            row[str(y)] = {"market_ratio_p50": ratio, "state": st, "rent_per_fkm_index_p50": round(float(np.median(idx)), 2),
+                           "dc_fiber_served_index_p50": vol, "data_center_rent_b": q(v, 2)}
+        fm_fwd[case] = row
+    optics_now = [o for o in out_links if o["id"] == "optics"][0]["rent_now_b"][1]
+    memo["fiber_makers"] = {
+        "who": fm["who"], "label": fm["label"],
+        "rent_now_b": q(fm_tot, 2), "data_center_part_b": q(fm_dc, 2),
+        "p50_against_optics_rent_now": round(float(np.median(fm_tot)) / optics_now, 3),   # ratio of P50s
+        "parts": fm_parts,
+        "forward_data_center_b": fm_fwd,
+        "not_measured": fm["not_measured"],
+        "note": "Excess margin over a normal margin on the latest run rate; proxy margins (Corning segment net income, Fujikura "
+                "company operating margin, Prysmian segment adjusted EBITDA). The forward keeps the margin rule of the pool: "
+                "binds raises the rent per fiber-km about 15% a year; it does not scale with the depth of the shortage. Not in the pool.",
+    }
+
 # ---------- ledger notes (joined by catalog/build_catalog.py) ----------
 by_id = {o["id"]: o for o in out_links}
 
@@ -418,6 +463,15 @@ if "standby_gensets" in memo:
             fb(sgm["rent_now_b"][1]), fb(sgm["rent_now_b"][0]), fb(sgm["rent_now_b"][2]), fb(sgm["data_center_part_b"][1]),
             fb(sgm["forward_data_center_b"]["base"]["2028"]["data_center_rent_b"][1]),
             fb(sgm["forward_data_center_b"]["grid_rules"]["2028"]["data_center_rent_b"][1])))
+if "fiber_makers" in memo:
+    fmm = memo["fiber_makers"]
+    ledger_notes.setdefault("optics", []).append(
+        "Fiber, cable and connectivity makers (memo, not in the pool): margin above normal about $%sB a year (%s-%s), about $%sB of it "
+        "on data-center sales; the data-center part in 2028 is $%sB on our fiber per GW and $%sB at TrendForce's data-center shares "
+        "(the world fiber market stays short in both)" % (
+            fb(fmm["rent_now_b"][1]), fb(fmm["rent_now_b"][0]), fb(fmm["rent_now_b"][2]), fb(fmm["data_center_part_b"][1]),
+            fb(fmm["forward_data_center_b"]["base"]["2028"]["data_center_rent_b"][1]),
+            fb(fmm["forward_data_center_b"]["trendforce"]["2028"]["data_center_rent_b"][1])))
 links_for_ledger = {i: {"ledger_note": "; ".join(v)} for i, v in ledger_notes.items()}
 
 # ---------- cases: what moves the pool ----------
