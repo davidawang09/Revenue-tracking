@@ -4754,6 +4754,56 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Signposts with past dates and a stale-number check of the summary report (WP83; 2026-12-19)
+
+Result [I]: no number in the summary report is stale. One signpost with a past
+date (ERCOT's audit report of 10 December) gave no result; it now does, from
+facts already in the doc and the repo. No model number moves and the call is
+unchanged.
+
+How we checked [E]:
+- The summary report's text (the HTML as text) went through the context check
+  of WP82 (`docgen/stale_scan.py` with base d552b70, then a filter that keeps
+  a match only when the nearby words name the same link or group and year as
+  the output that moved). It kept 41 places; each one is another value that
+  rounds to the same figure.
+- We read each signpost on the main tab whose date is 19 December 2026 or
+  before (the signposts section, its dated tables and the chart "Signposts
+  that select a world") and each event in the report's table of dated events.
+  Broadcom (9 December), TSMC's November sales (10 December), Oracle
+  (14 December), the Texas PUC meeting and Micron (17 December) and the PJM
+  review of utility load requests (18 December) already give their results in
+  the tables. The PJM 2029/30 auction result comes on 22 December.
+
+What changed [F]:
+- Main tab, the signpost row "ERCOT grid audit report": it gave only the
+  10 December target. It now gives the result: the audit disqualified 18 of
+  the 252 Batch Zero loads (11.2 GW); all 26 loads (9.7 GW) that had passed
+  every study passed it; on 16 December ERCOT told the commission that
+  approvals to energize resume for verified base loads that meet the
+  energization conditions, and that the Batch Zero study restarts in January
+  2027; a 400 MW data center in Temple paused construction until its
+  developer's complaint about the reclassification is settled (Tom's
+  Hardware, 12 December, citing Bloomberg) [F, secondary]. As in the Oracle
+  row, the name now carries the result: "(reported: neutral for 2027)" [I],
+  because the restart backs the model's 3.8 GW of ERCOT hookups in 2027.
+- Main tab, the chart "Signposts that select a world": the PJM review of
+  18 December now shows its result ("Done Dec 18: CRA path earlier, not lower;
+  leans to chips"), as in the PJM load-forecast row. It gave only the reading
+  rule before ("Accepted load below filed load: power slower").
+- Summary report: the table of dated events now runs in date order (the
+  `CATALYSTS` list in `docgen/gen_summary_report.py`). The 22 December auction
+  stood above the events of 17 and 18 December, and the Kilby decision (by
+  31 December) stood above the releases of 23 and 24 December. The PDF is
+  regenerated (75 pages; the table is on pages 68-69).
+- Main tab: the eighty-seventh change log. No database-tab paragraph: the
+  registry does not change.
+
+Files: `docgen/gen_summary_report.py`, `report/ai_power_vs_chips_summary.html`
+and `.pdf`.
+
+How to run: the report (section "How to run"). No model run.
+
 ### Stale-number check of the supply, reconciliation and main tabs after WP67-WP81 (WP82; 2026-12-19)
 
 Result [I]: no current-state number on the three tabs is stale. Four dates
