@@ -689,7 +689,7 @@ def sec_header():
 <p class="kick">Summary of the work to date {DOT} for the investment view</p>
 <h1>US AI build-out: chips against power, 2026{NDASH}2030</h1>
 <p class="sub">Where the bottlenecks are, who earns the rent, and who carries the cost when chips and power do not match.</p>
-<p class="meta">As of {AS_OF} {DOT} gap model v4.11 (base of 13 December 2026, last run 18 December): 200,000 draws, {len(SCEN)} cases {DOT} tested against {RC['basis']['n_figures']} figures from {RC['basis']['n_sources']} outside sources (17{NDASH}18 December 2026) {DOT} credit, rent and lab chains in four worlds {DOT} desk research {DOT} dollar values are US$ billions a year unless noted</p>
+<p class="meta">As of {AS_OF} {DOT} gap model v4.11 (base of 13 December 2026, last run 18 December): 200,000 draws, {len(SCEN)} cases {DOT} tested against {RC['basis']['n_figures']} figures from {RC['basis']['n_sources']} outside sources (17{NDASH}{int(RC['basis']['as_of'][8:10])} December 2026) {DOT} credit, rent and lab chains in four worlds {DOT} desk research {DOT} dollar values are US$ billions a year unless noted</p>
 <ul class="toc">{toc}</ul>
 </header>"""
 

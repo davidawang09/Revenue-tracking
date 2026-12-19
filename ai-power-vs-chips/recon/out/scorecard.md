@@ -1,6 +1,6 @@
 # Reconciliation with outside reports: scorecard
 
-As of 2026-12-18. 59 sources, 72 outside figures, 22 tests. Written by recon/build_recon.py; do not edit by hand.
+As of 2026-12-19. 60 sources, 73 outside figures, 22 tests. Written by recon/build_recon.py; do not edit by hand.
 
 ## 1. Each headline number against outside reports
 
@@ -15,7 +15,7 @@ As of 2026-12-18. 59 sources, 72 outside figures, 22 tests. Written by recon/bui
 | 2026-2030: US data-center power switched on, five-year total | 173 (139-214) | 62.0-276 | 97.9 | +77% | 8 | We are above every outside view except SemiAnalysis: 8% above the highest of them (Rystad's risked path, read as IT; 40% above Goldman Sachs before Rystad's outlook of 2026-11-20) and 77% above their median (was 83%). | Medium to low -> Low |
 | 2026-2030: grid hookups, five-year total | 116 (88.3-152) | 76.5-119 | 91.2 | +28% | 3 | Inside the outside range, at the top. | Medium -> Medium |
 | 2026: on-site power added (nameplate) | 3.8 (2.8-5.0) | 2.9-3.9 | 3.4 | +12% | 1 | Inside the outside range. | Medium -> Medium to high |
-| 2026-2030: on-site power added (nameplate), five-year total | 82.6 (59.0-111) | 14.0-32.1 | 26.1 | +216% | 4 | Contested, and the gap is in 2029-2030. The outside forecasts for 2026-2030 (14-32 GW) are about a third of ours, and below our 2026-2028 sum alone; the equipment reserved (75 GW) is below our five-year total. | Low -> Low |
+| 2026-2030: on-site power added (nameplate), five-year total | 82.6 (59.0-111) | 14.0-32.1 | 26.1 | +216% | 4 | Contested, and the gap is in 2029-2030. The outside forecasts for 2026-2030 (14-32 GW) are about a third of ours, and below our 2026-2028 sum alone; the equipment reserved (75 GW) and BNEF's on-site gas with a target date (about 69 GW, in any year) are below our five-year total. | Low -> Low |
 | 2026-2028: on-site power added (nameplate), three-year total | 36.6 (23.2-53.4) | 13.0-62.0 | 31.5 | +16% | 2 | Inside the outside range. Ours is between Open Factory and SemiAnalysis, and near what GridGlasses counts as operating or being built. | Low -> Medium-low |
 | 2026: global AI chips shipped | 29.7 (27.5-32.2) | 20.0-29.0 | 28.6 | +4% | 3 | Confirmed. | High -> High |
 | 2027: global AI chips shipped | 41.1 (36.3-46.2) | 35.0-43.6 | 39.8 | +3% | 3 | Confirmed: within 3% of the outside median. | Medium -> Medium |
@@ -46,12 +46,12 @@ Ours: 14.7 (11.6-18.8) GW, facility power at design peak. Four outside measures 
 
 ### 2026: grid hookups
 
-Ours: 12.0 (9.1-15.9) GW. S&P's +17.9 GW is a forecast from December 2025. Since then ERCOT paused large loads and NERC reported slower hookups. Our 12.0 GW is still 1.2 to 1.7 times the old record year.
+Ours: 12.0 (9.1-15.9) GW. S&P's +17.9 GW is a forecast from December 2025. Since then ERCOT paused large loads and NERC reported slower hookups. Our 12.0 GW is 1.0 to 1.2 times BNEF's record year (about 10 GW, or 12 GW if BNEF counts IT load).
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
 | S&P Global Market Intelligence / 451 Research (2026-04) [F, secondary] | 82.3 GW in 2026 against 64.4 GW in 2025 (forecast of December 2025) | 17.9 | +49%; above our range | B | Grid-supplied power at facility level; no conversion. |
-| BloombergNEF, reported by Latitude Media (2026-07-21) [F, secondary] | 7.1 GW (record) | 7.1-8.5 | -35%; below our range | B, history (not in the median) | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
+| BloombergNEF (2026-07-29) [F] | About 10 GW (BNEF's estimate) | 10.0-12.0 | -8%; inside our range | B, history (not in the median) | Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT. |
 
 ### 2027: US data-center power switched on
 
@@ -134,7 +134,7 @@ Ours: 3.8 (2.8-5.0) GW. Cleanview counts 4.9 GW of on-site gas operating by abou
 
 ### 2026-2030: on-site power added (nameplate), five-year total
 
-Ours: 82.6 (59.0-111) GW. Goldman Sachs (14 GW), Jefferies (about 25 GW), Rystad (about 27 GW, from gas burn) and Enverus (28-32 GW) all see less in five years than our 2026-2028 alone (37 GW). Our 2029-2030 adds (46 GW) come from maker capacity and US shares, with fewer named projects. Ours is 83 GW.
+Ours: 82.6 (59.0-111) GW. Goldman Sachs (14 GW), Jefferies (about 25 GW), Rystad (about 27 GW, from gas burn) and Enverus (28-32 GW) all see less in five years than our 2026-2028 alone (37 GW). Our 2029-2030 adds (46 GW) come from maker capacity and US shares, with fewer named projects. Ours is 83 GW. BNEF counts 124 GW of on-site gas announced for data centers, but only 56% of it has a target date; our total needs all of that part and more, from projects with no date or not yet announced.
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
@@ -142,6 +142,7 @@ Ours: 82.6 (59.0-111) GW. Goldman Sachs (14 GW), Jefferies (about 25 GW), Rystad
 | Cleanview (2026-10) [F, secondary] | 4.9 GW operating + 15.8 GW under construction | 18.7-20.7 | -76%; below our range | B, floor (not in the median) | Low = less 2 GW that operated before 2026. |
 | SemiAnalysis, newsletter and coverage by Data Center Frontier (2026-12) [F, secondary] | About 75 GW | 75.0 | -9%; inside our range | B, ceiling (not in the median) | As published. |
 | Cleanview (2026-10) [F, secondary] | More than 115 GW across more than 100 plants | 115 | +39%; above our range | B, plan (not in the median) | As published. Plans, not commitments. |
+| BloombergNEF (2026-07-29) [F] | 124 GW announced; 56% of it mapped to a target commissioning date; about 50 GW speculative, with no timeline | 69.4-124 | +17%; inside our range | B, plan (not in the median) | As published. Low = the part with a target commissioning date (124 x 0.56), in any year; high = all announced. Gas plants only. |
 | Enverus Intelligence Research (2026) [F, secondary] | 31.6 GW of new behind-the-meter generation; 25.5 GW of demand served, of which data centers 22.5 GW (88%), about 36% of US data-center additions | 27.8-32.1 | -64%; below our range | C | Low: 88% (the data-center share of the demand) of the 31.6 GW of new generation. High: 22.5 GW of data-center demand x our nameplate-to-load ratio of 1.43 (82.6 / 57.9). |
 | Jefferies (reported by Utility Dive) (2026-02) [F, secondary] | About +25 GW by 2030; behind-the-meter makers about 65% booked for 2028 and 33% for 2029 (large frames above 90% and 70%) | 25.0 | -70%; below our range | C | As published; the basis (nameplate or load) is not stated. |
 | Rystad Energy (2026-12-01) [F, secondary] | 3.0 Bcf/d risked by 2030 (about 140 GW of on-site plans, more than 95% gas) | 27.2 | -67%; below our range | C | Gas burn to nameplate in supply/turbines (heat rate 8,800 Btu/kWh, 1,037 Btu/cf, average load 0.75 of peak, overbuild 1.43) = 28.5 GW in service in 2030, less about 1.3 GW in service before 2026. |

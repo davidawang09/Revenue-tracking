@@ -1,17 +1,17 @@
 {
  "basis": {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "inputs": "recon/inputs/outside_reports.json",
   "gap_results": "model/results/gap_results_v4.json",
   "chip_inputs": "model/results/chip_inputs_v4.json",
   "money": "supply/money/out/money_balance.json",
   "our_basis": "New US facility GW for each calendar year at design peak (IT plus cooling and losses). Chips at 1.9 x chip TDP. IT x 1.2 = facility.",
-  "n_sources": 59,
-  "n_figures": 72,
+  "n_sources": 60,
+  "n_figures": 73,
   "n_evidence_items": 45,
   "n_tests": 22,
   "sources_by_access": {
-   "[F]": 13,
+   "[F]": 14,
    "[F, secondary]": 46
   }
  },
@@ -204,22 +204,22 @@
     },
     {
      "id": "bnef_record",
-     "source": "bnef_2026_07",
-     "publisher": "BloombergNEF, reported by Latitude Media",
-     "date": "2026-07-21",
-     "label": "[F, secondary]",
+     "source": "bnef_2026_07_page",
+     "publisher": "BloombergNEF",
+     "date": "2026-07-29",
+     "label": "[F]",
      "quality": "B",
-     "what": "BloombergNEF: the most data-center capacity connected to the US grid in one year",
-     "as_published": "7.1 GW (record)",
+     "what": "BloombergNEF: the most new data-center demand the US grid has connected in one year",
+     "as_published": "About 10 GW (BNEF's estimate)",
      "factor_note": "Published GW may be IT load. Low = at face value; high = x 1.2 (PUE 1.2), as if IT.",
      "on_our_basis": [
-      7.1,
-      8.5
+      10.0,
+      12.0
      ],
-     "mid": 7.8,
-     "ratio_to_ours": 0.651,
-     "position": "below our range",
-     "note": "History, not a forecast. Our earlier source (Utility Dive) said about 10 GW.",
+     "mid": 11.0,
+     "ratio_to_ours": 0.917,
+     "position": "inside our range",
+     "note": "History, not a forecast. BNEF's own page gives 10 GW, as Utility Dive did; Latitude Media's summary of the same outlook gave 7.1 GW.",
      "in_outside_range": false,
      "kind": "history"
     }
@@ -227,7 +227,7 @@
    "n_outside": 1,
    "n_sources": 1,
    "verdict": "We are lower than the one outside forecast.",
-   "who_is_more_likely_right": "S&P's +17.9 GW is a forecast from December 2025. Since then ERCOT paused large loads and NERC reported slower hookups. Our 12.0 GW is still 1.2 to 1.7 times the old record year.",
+   "who_is_more_likely_right": "S&P's +17.9 GW is a forecast from December 2025. Since then ERCOT paused large loads and NERC reported slower hookups. Our 12.0 GW is 1.0 to 1.2 times BNEF's record year (about 10 GW, or 12 GW if BNEF counts IT load).",
    "conviction_before": "Medium",
    "conviction_after": "Medium",
    "outside_range": [
@@ -1178,6 +1178,27 @@
      "kind": "plan"
     },
     {
+     "id": "bnef_onsite_plan",
+     "source": "bnef_2026_07_page",
+     "publisher": "BloombergNEF",
+     "date": "2026-07-29",
+     "label": "[F]",
+     "quality": "B",
+     "what": "BloombergNEF: on-site gas plants announced for US data centers, and the part with a target date",
+     "as_published": "124 GW announced; 56% of it mapped to a target commissioning date; about 50 GW speculative, with no timeline",
+     "factor_note": "As published. Low = the part with a target commissioning date (124 x 0.56), in any year; high = all announced. Gas plants only.",
+     "on_our_basis": [
+      69.4,
+      124.0
+     ],
+     "mid": 96.7,
+     "ratio_to_ours": 1.171,
+     "position": "inside our range",
+     "note": "A pipeline, not a forecast: some dates fall after 2030, and projects announced after July 2026 are not in it.",
+     "in_outside_range": false,
+     "kind": "plan"
+    },
+    {
      "id": "enverus_btm_5y",
      "source": "enverus_2026",
      "publisher": "Enverus Intelligence Research",
@@ -1243,8 +1264,8 @@
    ],
    "n_outside": 4,
    "n_sources": 4,
-   "verdict": "Contested, and the gap is in 2029-2030. The outside forecasts for 2026-2030 (14-32 GW) are about a third of ours, and below our 2026-2028 sum alone; the equipment reserved (75 GW) is below our five-year total.",
-   "who_is_more_likely_right": "Goldman Sachs (14 GW), Jefferies (about 25 GW), Rystad (about 27 GW, from gas burn) and Enverus (28-32 GW) all see less in five years than our 2026-2028 alone (37 GW). Our 2029-2030 adds (46 GW) come from maker capacity and US shares, with fewer named projects. Ours is 83 GW.",
+   "verdict": "Contested, and the gap is in 2029-2030. The outside forecasts for 2026-2030 (14-32 GW) are about a third of ours, and below our 2026-2028 sum alone; the equipment reserved (75 GW) and BNEF's on-site gas with a target date (about 69 GW, in any year) are below our five-year total.",
+   "who_is_more_likely_right": "Goldman Sachs (14 GW), Jefferies (about 25 GW), Rystad (about 27 GW, from gas burn) and Enverus (28-32 GW) all see less in five years than our 2026-2028 alone (37 GW). Our 2029-2030 adds (46 GW) come from maker capacity and US shares, with fewer named projects. Ours is 83 GW. BNEF counts 124 GW of on-site gas announced for data centers, but only 56% of it has a target date; our total needs all of that part and more, from projects with no date or not yet announced.",
    "conviction_before": "Low",
    "conviction_after": "Low",
    "outside_range": [

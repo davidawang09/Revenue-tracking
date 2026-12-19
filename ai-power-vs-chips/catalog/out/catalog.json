@@ -2339,7 +2339,7 @@
    "source_type": "government reports and data, industry research, sell-side research as reported",
    "host": "www.eia.gov; www.energy.gov; www.nerc.com; www.census.gov; www.jll.com; epoch.ai; www.utilitydive.com; about.bnef.com; search snippets",
    "access": "session",
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "label": "F / Fs / E",
    "gap": "Sell-side and most industry figures are read through press reports and search summaries (label Fs), not the reports themselves. The factor that puts each figure on our basis is our estimate, and it is stated with the figure.",
    "feeds": "the reconciliation (recon/build_recon.py): 22 tests (forecasts and actual counts make the outside median; floors and ceilings are bounds), the calls under four sets of weights, break-even power, the 2025-2026 back-test; the doc tab 'Reconciliation with outside reports'; the summary report",
@@ -2350,7 +2350,7 @@
     },
     {
      "path": "recon/inputs/outside_reports.json",
-     "what": "Hand-kept database of outside reports (2026-12-18): 59 sources, 72 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it)"
+     "what": "Hand-kept database of outside reports (2026-12-19): 60 sources, 73 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it)"
     },
     {
      "path": "recon/mix_check.py",
@@ -2370,10 +2370,10 @@
     }
    ],
    "n_files": 6,
-   "bytes": 371242,
+   "bytes": 374667,
    "record_counts": {
-    "recon/inputs/outside_reports.json::datapoints": 72,
-    "recon/inputs/outside_reports.json::sources": 59,
+    "recon/inputs/outside_reports.json::datapoints": 73,
+    "recon/inputs/outside_reports.json::sources": 60,
     "recon/inputs/outside_reports.json::evidence": 45,
     "recon/inputs/outside_reports.json::tests": 22,
     "recon/inputs/outside_reports.json::backtest": 8,

@@ -4754,6 +4754,75 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### BloombergNEF's own outlook page in the reconciliation (WP67; 2026-12-19)
+
+Result [F] / [I]: our 2026 grid number sits closer to the record year than
+the database said, and our 2026-2030 on-site total is above all of the
+on-site gas that has a date. No test range or median, blend, world, weight
+or conviction moves.
+
+Read [F]: BloombergNEF, "Six Things to Know About BNEF's New US Data Center
+Capacity Outlook" (2026-07-29; the outlook came out on 2026-07-21):
+https://about.bnef.com/insights/data-centers/six-things-to-know-about-bnefs-new-us-data-center-capacity-outlook/
+The page is kept in `data/wp67_bnef/` (not in git).
+
+What the page says [F]:
+- US data-center capacity of 118 GW in 2030 (52% above December 2025) and
+  194 GW in 2035; the pipeline grew by 101 GW after December 2025.
+- The most new data-center demand that the US grid has connected in one
+  year: about 10 GW (BNEF's estimate).
+- 124 GW of on-site gas announced for data centers; 56% of it has a target
+  commissioning date; about 50 GW is speculative, with no timeline. At
+  today's pace, 48 GW of on-site gas is needed by 2035.
+- An AI-chip case (Bloomberg Intelligence's chip sales) adds 207 GW in the
+  US in 2023-2033, 63 GW more than BNEF expects to be built, because of
+  energy limits (AI servers only).
+- Time to develop a site: hyperscalers 5.3 years, others 8.4 years.
+
+Changed:
+- `recon/inputs/outside_reports.json` (hand-kept): a new source
+  (`bnef_2026_07_page`, [F]); the record row (`bnef_record`) now cites it
+  and gives about 10 GW (was 7.1 GW, from Latitude Media's summary of the
+  same outlook); a new plan row (`bnef_onsite_plan`, test onsite_5y:
+  69.4-124.0 GW of nameplate, from the dated part to all that is announced,
+  in any year; gas plants only); the who text of the 2026 grid test (our
+  12.0 GW is 1.0 to 1.2 times BNEF's record year; was 1.2 to 1.7 times) and
+  the verdict and who text of the five-year on-site test; `as_of`
+  2026-12-19 (was 2026-12-18).
+- `recon/build_recon.py` and `recon/mix_check.py` re-run: 73 figures (was
+  72) from 60 sources (was 59; 14 read in full, was 13). Only the rows and
+  texts of the grid_2026 and onsite_5y tests changed. A history or plan row
+  does not set a test's range or median, so the ranges, medians, rule
+  checks, floors and ceilings are unchanged, and so are all blends, worlds
+  and `recon/out/mix_check.json`.
+- `catalog/registry.json`: the as-of date of recon_outside_reports
+  (2026-12-19). Catalog, rent, catalog and audit re-run: no number moved.
+- `docgen/gen_summary_report.py`: the date range of the outside figures on
+  the report's first page now comes from the database's as-of date (17-19
+  December 2026). The report and its PDF re-made (59 pages).
+- The doc: the counts on the main, reconciliation and database tabs (the
+  reconciliation tab's scorecard heading still said 68 outside figures,
+  from before WP29); the reconciliation tab's five-year on-site row and
+  on-site bullet; a source row; a dated paragraph in the database tab; the
+  seventy-first change log on the main tab.
+
+Why the on-site read matters [I]: our on-site power for 2026-2030 (82.6 GW,
+P10-P90 59.0-111.3, nameplate, all types) is above BNEF's dated on-site gas
+(about 69 GW, in any year). BNEF's figure is gas plants only, and ours also
+holds fuel cells, so the two do not match one to one. Even so, our total
+needs all of the dated part and more, from projects with no date or not yet
+announced. This is the gap the reconciliation already shows (the outside
+median for on-site power is 26.1 GW; ours is about 3.2 times it), and it
+supports the "not confirmed" verdict for 2029-2030. It does not move
+2026-2028, where our on-site sum (36.6 GW) is inside the outside range
+(13.0-62.0 GW).
+
+Checks: `docgen/stale_scan.py` (base d552b70) on the five tabs: all hits
+are other values (usable power of 32.1 GW in 2027, $13.0B of late debt and
+the like) or rows that moved down one place in tests[9]; no stale number.
+`docgen/check_call_table.py`: bad 0. The database tab compare still gives
+rows same 100 diff 14, bullets same 16 diff 2.
+
 ### The doc checked again after WP64 and WP65 (WP66; 2026-12-19)
 
 Result [I]: no stale number on the decision page or in the current-state
@@ -9232,7 +9301,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
 | `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding); the sentences, the dated releases and the positioning rules are in the script |
-| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-18): 59 sources, 72 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it) |
+| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-19): 60 sources, 73 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it) |
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
