@@ -11,7 +11,7 @@ NERC's 2025 LTRA (WP88) against two newer lists: EIA-860M (October 2026) and PJM
 | Newer lists at the arrival rates, and planned retirements a year late | E | −3.1 | −8.8 | −12.8 | −21.6 | 2029 / 2029 |
 | Undated upper bound: all of NERC's later PJM Tier 1 (8.3 GW) and the expedited projects by the year | S | 3.7 | −2.0 | −5.7 | −14.5 | 2030 / 2029 |
 
-Storage credit in the as-dated case (P50, 2029 / 2030): low 30%: −3.0 / −12.4 GW; central 50%: −2.6 / −11.9 GW; high 80%: −1.9 / −11.3 GW. With the units that were on the 2025 list counted too: −2.0 / −11.4 GW.
+Storage credit in the as-dated case (P50, 2029 / 2030): low 30%: −3.0 / −12.4 GW; central 50%: −2.6 / −11.9 GW; high 80%: −1.9 / −11.2 GW. With the units that were on the 2025 list counted too: −2.0 / −11.4 GW.
 
 ## The newer lists [F]
 

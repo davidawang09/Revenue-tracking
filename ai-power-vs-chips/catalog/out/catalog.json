@@ -848,7 +848,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 167448,
+   "bytes": 169266,
    "record_counts": {
     "gov/out/nerc_margins.json::areas": 23,
     "gov/out/nerc_margins.json::regions": 7,
@@ -903,7 +903,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 52509,
+   "bytes": 52940,
    "record_counts": {
     "gov/inputs/pjm_newer_lists.json::eit.requests": 4,
     "gov/out/pjm_newer_lists.json::cases": 6,
@@ -957,13 +957,13 @@
     }
    ],
    "n_files": 4,
-   "bytes": 75810,
+   "bytes": 75845,
    "record_counts": {
     "gov/inputs/miso_spp_newer_lists.json::nerc_quotes": 17,
     "gov/out/miso_spp_newer_lists.json::reading": 6,
     "gov/out/miso_spp_newer_lists.json::signposts": 3
    },
-   "last_commit": null,
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {

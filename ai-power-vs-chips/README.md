@@ -4754,6 +4754,30 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Round once in the gov chain: WP88 and WP91 keep 4 decimals (WP93; 2026-12-19)
+
+Result [E]: two shown numbers were rounded twice and are now rounded once
+from the raw values; no number in the doc or the report changes, and no model
+number moves.
+- WP88 (`gov/out/nerc_margins.json`) stored GW at 2 decimals. WP91 and WP92
+  read those values, so a raw room of, say, 8.4499 GW was stored as 8.45 and
+  then shown as 8.5. WP88 now stores GW at 4 decimals (its own displays
+  already round from the raw values, so `gov/out/nerc_margins.md` does not
+  change).
+- WP91 (`gov/pjm_newer_lists.py`) rounded its cases to 2 decimals and built
+  its text from them. It now keeps the raw values for its text and stores 4
+  decimals.
+- The two numbers that change, both only in the gov outputs and the README:
+  PJM's 2030 room as dated with storage at 80% credit, -11.2 GW (was -11.3,
+  `gov/out/pjm_newer_lists.md`), and MISO's 2030 P50 room as dated with
+  planned retirements a year late, 8.4 GW (was 8.5,
+  `gov/out/miso_spp_newer_lists.md` and the WP92 table below).
+- The check: a scratch run of all three scripts at 8 decimals gives the same
+  `.md` files, and every value in the three JSON files rounds to the same
+  0, 1 and 2 decimals as the 8-decimal value (4 values in
+  `nerc_margins.json` differ at 2 decimals only; nothing shows them at 2
+  decimals).
+
 ### MISO's and SPP's expedited projects and EIA's newer list against NERC's 2029-2030 shortfall (WP92; 2026-12-19)
 
 Result [I]: with the units new on EIA's list, MISO has room on our P50 path
@@ -4798,7 +4822,7 @@ October 2025 list; shared-grid units only; totals only):
 | Newer list as dated [E] | 8.5 / 3.9 | 4.8 / -2.3 | 5.7 / 3.4 | 6.0 / 2.5 |
 | At WP87's arrival rates [E] | 7.4 / 2.8 | 2.7 / -4.3 | 5.0 / 2.7 | 4.9 / 1.3 |
 | At the rates, firm units only [E] | 6.1 / 1.5 | 1.2 / -5.9 | 4.5 / 2.1 | 4.3 / 0.7 |
-| As dated, retirements a year late [E] | 9.8 / 5.2 | 8.5 / 1.4 | 5.8 / 3.4 | 6.0 / 2.5 |
+| As dated, retirements a year late [E] | 9.8 / 5.2 | 8.4 / 1.4 | 5.8 / 3.4 | 6.0 / 2.5 |
 | At the rates, retirements a year late [E] | 8.7 / 4.1 | 6.4 / -0.6 | 5.0 / 2.7 | 4.9 / 1.3 |
 | Upper bound: NERC's own expedited figures in full [S] | 11.9 / 7.2 | 15.7 / 8.7 | 12.2 / 9.9 | 10.7 / 7.1 |
 

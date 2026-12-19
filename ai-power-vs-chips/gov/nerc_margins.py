@@ -47,9 +47,10 @@ def pc(x, n=0):
     v, n = edge(100 * x, n)
     return ("\u2212" if v < 0 else "") + f"{abs(v):.{n}f}%"
 def rnd(o, n=None):
-    """Round floats for the JSON output only (displays round once from the raw values): MW 0, GW 2, margins and shares 4 decimals."""
+    """Round floats for the JSON output only (displays round once from the raw values): MW 0, GW 4, margins and shares 4 decimals.
+    GW keep 4 decimals so that scripts that read this file (WP91, WP92, the report) also round once (WP93)."""
     if isinstance(o, dict):
-        return {k: rnd(v, 0 if k.endswith("_mw") else 2 if k.endswith("_gw") else 4 if ("margin" in k or "share" in k) else n) for k, v in o.items()}
+        return {k: rnd(v, 0 if k.endswith("_mw") else 4 if k.endswith("_gw") else 4 if ("margin" in k or "share" in k) else n) for k, v in o.items()}
     if isinstance(o, list):
         return [rnd(v, n) for v in o]
     return r(o, n) if (isinstance(o, float) and n is not None) else o
@@ -244,7 +245,7 @@ for a, d in A.items():
 # ---------- 5. PJM: NERC against the auctions ----------
 B = GI["ws19_2029_2030"]["cross_checks"]["pjm_bra"]
 pjm = dict(nerc_surplus_gw={str(y): REG["PJM"]["by_year"][str(y)]["surplus_gw"]["nerc"] for y in (2027, 2028, 2029)},
-           auction_short_gw_ucap={"2027/28": r(B["2027_28_short_mw_ucap"] / 1000.0, 2), "2028/29": r(B["2028_29_short_mw_ucap"] / 1000.0, 2)},
+           auction_short_gw_ucap={"2027/28": r(B["2027_28_short_mw_ucap"] / 1000.0, 4), "2028/29": r(B["2028_29_short_mw_ucap"] / 1000.0, 4)},
            rri_tier1_gw=FV["pjm_rri_tier1"],
            basis="[I] NERC counts installed capacity plus Tier 1 (projects under construction or with signed agreements) against PJM's installed reserve requirement, on PJM's 2025 load forecast. "
                  "The auction counts accredited (unforced) capacity that was offered, against the reliability requirement set for each auction. "
@@ -290,7 +291,7 @@ def run(cut):
     b = cells[("ours", "ours")]; res = {}
     for y in HY:
         t = y - 2026
-        res[str(y)] = dict(cut_gw=r(cut.get(y, 0.0), 2), total_on=b[t]["total_on"], base_p=b[t]["p_chips_bind"],
+        res[str(y)] = dict(cut_gw=r(cut.get(y, 0.0), 4), total_on=b[t]["total_on"], base_p=b[t]["p_chips_bind"],
                            **{wn: r(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)][t]["p_chips_bind"] for p in wt["power"] for ch in wt["chips"]), 4)
                               for wn, wt in W.items()})
     return res
@@ -331,8 +332,8 @@ summary = dict(
     ercot_curtailment_to_hold_on_our_path_p50_mw={y: er[y]["curtailment_to_hold_on_our_path_mw"]["p50"] for y in ("2027", "2028")},
     late_rates=dict(tier1_late_share=r(LATE_T1, 4), retirements_late_share=r(LATE_RET, 4)),
     upside_not_in_table_gw=dict(pjm_expedited_tier1_seven_years=FV["pjm_rri_tier1"], miso_eras_summer_by_2030=FV["miso_eras_20gw"], miso_eras_winter_by_2028_29=FV["miso_eras_winter"]),
-    hold=dict(pjm=res_pjm, pjm_and_miso=res_both, base=base, cut_pjm_gw={str(y): r(v, 2) for y, v in cut_pjm.items()},
-              cut_miso_gw={str(y): r(v, 2) for y, v in cut_miso.items()}, miso_held_july_peak_mw={str(y): r(v, 0) for y, v in held_miso.items()}))
+    hold=dict(pjm=res_pjm, pjm_and_miso=res_both, base=base, cut_pjm_gw={str(y): r(v, 4) for y, v in cut_pjm.items()},
+              cut_miso_gw={str(y): r(v, 4) for y, v in cut_miso.items()}, miso_held_july_peak_mw={str(y): r(v, 0) for y, v in held_miso.items()}))
 
 out = dict(
     about="Reserve-margin room by region, 2026-2030: NERC's 2025 LTRA (area tables and Table 2) against our data-center grid path (WP88). "

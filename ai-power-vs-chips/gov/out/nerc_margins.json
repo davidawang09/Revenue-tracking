@@ -174,16 +174,16 @@
      "margin": 0.2972,
      "reference_margin": 0.186,
      "surplus_gw": {
-      "nerc": 16.76,
-      "tier1_late": 16.76,
-      "retire_late": 16.76,
-      "both": 16.76
+      "nerc": 16.7609,
+      "tier1_late": 16.7609,
+      "retire_late": 16.7609,
+      "both": 16.7609
      },
      "load_room_gw": {
-      "nerc": 14.13,
-      "tier1_late": 14.13,
-      "retire_late": 14.13,
-      "both": 14.13
+      "nerc": 14.1323,
+      "tier1_late": 14.1323,
+      "retire_late": 14.1323,
+      "both": 14.1323
      },
      "ours_added_gw": {
       "p10": 0.0,
@@ -199,25 +199,25 @@
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 14.13,
-       "p90": 14.13
+       "p50": 14.1323,
+       "p90": 14.1323
       },
       "tier1_late": {
-       "p50": 14.13,
-       "p90": 14.13
+       "p50": 14.1323,
+       "p90": 14.1323
       },
       "retire_late": {
-       "p50": 14.13,
-       "p90": 14.13
+       "p50": 14.1323,
+       "p90": 14.1323
       },
       "both": {
-       "p50": 14.13,
-       "p90": 14.13
+       "p50": 14.1323,
+       "p90": 14.1323
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 14.13,
-      "p90": 14.13
+      "p50": 14.1323,
+      "p90": 14.1323
      }
     },
     "2027": {
@@ -226,50 +226,50 @@
      "margin": 0.283,
      "reference_margin": 0.201,
      "surplus_gw": {
-      "nerc": 12.77,
-      "tier1_late": 11.4,
-      "retire_late": 12.79,
-      "both": 11.42
+      "nerc": 12.7689,
+      "tier1_late": 11.3977,
+      "retire_late": 12.7885,
+      "both": 11.4173
      },
      "load_room_gw": {
-      "nerc": 10.63,
-      "tier1_late": 9.49,
-      "retire_late": 10.65,
-      "both": 9.51
+      "nerc": 10.6319,
+      "tier1_late": 9.4901,
+      "retire_late": 10.6482,
+      "both": 9.5065
      },
      "ours_added_gw": {
-      "p10": 3.22,
+      "p10": 3.225,
       "p50": 4.35,
-      "p90": 5.66
+      "p90": 5.6625
      },
-     "nerc_dc_added_gw": 4.89,
-     "nerc_dc_added_bear_gw": 2.5,
+     "nerc_dc_added_gw": 4.8936,
+     "nerc_dc_added_bear_gw": 2.497,
      "extra_load_gw": {
-      "p10": -1.67,
-      "p50": -0.54,
-      "p90": 0.77
+      "p10": -1.6686,
+      "p50": -0.5436,
+      "p90": 0.7689
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 11.18,
-       "p90": 9.86
+       "p50": 11.1755,
+       "p90": 9.863
       },
       "tier1_late": {
-       "p50": 10.03,
-       "p90": 8.72
+       "p50": 10.0338,
+       "p90": 8.7213
       },
       "retire_late": {
-       "p50": 11.19,
-       "p90": 9.88
+       "p50": 11.1918,
+       "p90": 9.8793
       },
       "both": {
-       "p50": 10.05,
-       "p90": 8.74
+       "p50": 10.0501,
+       "p90": 8.7376
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 8.78,
-      "p90": 7.47
+      "p50": 8.7789,
+      "p90": 7.4664
      }
     },
     "2028": {
@@ -278,50 +278,50 @@
      "margin": 0.2434,
      "reference_margin": 0.219,
      "surplus_gw": {
-      "nerc": 3.93,
-      "tier1_late": 2.55,
-      "retire_late": 3.93,
-      "both": 2.55
+      "nerc": 3.9281,
+      "tier1_late": 2.548,
+      "retire_late": 3.9281,
+      "both": 2.548
      },
      "load_room_gw": {
-      "nerc": 3.22,
-      "tier1_late": 2.09,
-      "retire_late": 3.22,
-      "both": 2.09
+      "nerc": 3.2224,
+      "tier1_late": 2.0903,
+      "retire_late": 3.2224,
+      "both": 2.0903
      },
      "ours_added_gw": {
-      "p10": 6.94,
-      "p50": 9.68,
-      "p90": 12.86
+      "p10": 6.9375,
+      "p50": 9.675,
+      "p90": 12.8625
      },
-     "nerc_dc_added_gw": 10.31,
-     "nerc_dc_added_bear_gw": 5.26,
+     "nerc_dc_added_gw": 10.3134,
+     "nerc_dc_added_bear_gw": 5.2625,
      "extra_load_gw": {
-      "p10": -3.38,
-      "p50": -0.64,
-      "p90": 2.55
+      "p10": -3.3759,
+      "p50": -0.6384,
+      "p90": 2.5491
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 3.86,
-       "p90": 0.67
+       "p50": 3.8609,
+       "p90": 0.6734
       },
       "tier1_late": {
-       "p50": 2.73,
-       "p90": -0.46
+       "p50": 2.7287,
+       "p90": -0.4588
       },
       "retire_late": {
-       "p50": 3.86,
-       "p90": 0.67
+       "p50": 3.8609,
+       "p90": 0.6734
       },
       "both": {
-       "p50": 2.73,
-       "p90": -0.46
+       "p50": 2.7287,
+       "p90": -0.4588
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": -1.19,
-      "p90": -4.38
+      "p50": -1.1901,
+      "p90": -4.3776
      }
     },
     "2029": {
@@ -330,50 +330,50 @@
      "margin": 0.1894,
      "reference_margin": 0.239,
      "surplus_gw": {
-      "nerc": -8.29,
-      "tier1_late": -8.35,
-      "retire_late": -6.85,
-      "both": -6.91
+      "nerc": -8.288,
+      "tier1_late": -8.3477,
+      "retire_late": -6.8492,
+      "both": -6.9089
      },
      "load_room_gw": {
-      "nerc": -6.69,
-      "tier1_late": -6.74,
-      "retire_late": -5.53,
-      "both": -5.58
+      "nerc": -6.6893,
+      "tier1_late": -6.7375,
+      "retire_late": -5.528,
+      "both": -5.5762
      },
      "ours_added_gw": {
-      "p10": 10.69,
-      "p50": 15.38,
-      "p90": 21.08
+      "p10": 10.6875,
+      "p50": 15.375,
+      "p90": 21.075
      },
-     "nerc_dc_added_gw": 16.01,
-     "nerc_dc_added_bear_gw": 8.17,
+     "nerc_dc_added_gw": 16.0106,
+     "nerc_dc_added_bear_gw": 8.1695,
      "extra_load_gw": {
-      "p10": -5.32,
-      "p50": -0.64,
-      "p90": 5.06
+      "p10": -5.3231,
+      "p50": -0.6356,
+      "p90": 5.0644
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": -6.05,
-       "p90": -11.75
+       "p50": -6.0537,
+       "p90": -11.7537
       },
       "tier1_late": {
-       "p50": -6.1,
-       "p90": -11.8
+       "p50": -6.1019,
+       "p90": -11.8019
       },
       "retire_late": {
-       "p50": -4.89,
-       "p90": -10.59
+       "p50": -4.8924,
+       "p90": -10.5924
       },
       "both": {
-       "p50": -4.94,
-       "p90": -10.64
+       "p50": -4.9406,
+       "p90": -10.6406
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": -13.89,
-      "p90": -19.59
+      "p50": -13.8948,
+      "p90": -19.5948
      }
     },
     "2030": {
@@ -382,50 +382,50 @@
      "margin": 0.139,
      "reference_margin": 0.263,
      "surplus_gw": {
-      "nerc": -21.64,
-      "tier1_late": -21.64,
-      "retire_late": -21.64,
-      "both": -21.64
+      "nerc": -21.6356,
+      "tier1_late": -21.6356,
+      "retire_late": -21.6356,
+      "both": -21.6356
      },
      "load_room_gw": {
-      "nerc": -17.13,
-      "tier1_late": -17.13,
-      "retire_late": -17.13,
-      "both": -17.13
+      "nerc": -17.1303,
+      "tier1_late": -17.1303,
+      "retire_late": -17.1303,
+      "both": -17.1303
      },
      "ours_added_gw": {
-      "p10": 14.51,
-      "p50": 21.53,
-      "p90": 30.38
+      "p10": 14.5125,
+      "p50": 21.525,
+      "p90": 30.375
      },
-     "nerc_dc_added_gw": 23.25,
-     "nerc_dc_added_bear_gw": 11.87,
+     "nerc_dc_added_gw": 23.255,
+     "nerc_dc_added_bear_gw": 11.866,
      "extra_load_gw": {
-      "p10": -8.74,
+      "p10": -8.7425,
       "p50": -1.73,
       "p90": 7.12
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": -15.4,
-       "p90": -24.25
+       "p50": -15.4003,
+       "p90": -24.2503
       },
       "tier1_late": {
-       "p50": -15.4,
-       "p90": -24.25
+       "p50": -15.4003,
+       "p90": -24.2503
       },
       "retire_late": {
-       "p50": -15.4,
-       "p90": -24.25
+       "p50": -15.4003,
+       "p90": -24.2503
       },
       "both": {
-       "p50": -15.4,
-       "p90": -24.25
+       "p50": -15.4003,
+       "p90": -24.2503
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": -26.79,
-      "p90": -35.64
+      "p50": -26.7893,
+      "p90": -35.6393
      }
     }
    },
@@ -463,16 +463,16 @@
      "margin": 0.2822,
      "reference_margin": 0.1375,
      "surplus_gw": {
-      "nerc": 11.76,
-      "tier1_late": 11.76,
-      "retire_late": 11.76,
-      "both": 11.76
+      "nerc": 11.7637,
+      "tier1_late": 11.7637,
+      "retire_late": 11.7637,
+      "both": 11.7637
      },
      "load_room_gw": {
-      "nerc": 10.34,
-      "tier1_late": 10.34,
-      "retire_late": 10.34,
-      "both": 10.34
+      "nerc": 10.3417,
+      "tier1_late": 10.3417,
+      "retire_late": 10.3417,
+      "both": 10.3417
      },
      "ours_added_gw": {
       "p10": 0.0,
@@ -488,25 +488,25 @@
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 10.34,
-       "p90": 10.34
+       "p50": 10.3417,
+       "p90": 10.3417
       },
       "tier1_late": {
-       "p50": 10.34,
-       "p90": 10.34
+       "p50": 10.3417,
+       "p90": 10.3417
       },
       "retire_late": {
-       "p50": 10.34,
-       "p90": 10.34
+       "p50": 10.3417,
+       "p90": 10.3417
       },
       "both": {
-       "p50": 10.34,
-       "p90": 10.34
+       "p50": 10.3417,
+       "p90": 10.3417
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 10.34,
-      "p90": 10.34
+      "p50": 10.3417,
+      "p90": 10.3417
      }
     },
     "2027": {
@@ -515,50 +515,50 @@
      "margin": 0.3049,
      "reference_margin": 0.1375,
      "surplus_gw": {
-      "nerc": 13.76,
-      "tier1_late": 12.22,
-      "retire_late": 15.22,
-      "both": 13.69
+      "nerc": 13.7579,
+      "tier1_late": 12.2205,
+      "retire_late": 15.2244,
+      "both": 13.687
      },
      "load_room_gw": {
-      "nerc": 12.09,
-      "tier1_late": 10.74,
-      "retire_late": 13.38,
-      "both": 12.03
+      "nerc": 12.0949,
+      "tier1_late": 10.7433,
+      "retire_late": 13.3841,
+      "both": 12.0325
      },
      "ours_added_gw": {
-      "p10": 1.13,
-      "p50": 2.03,
+      "p10": 1.125,
+      "p50": 2.025,
       "p90": 3.15
      },
      "nerc_dc_added_gw": 3.35,
      "basis": "NERC's basis: our data-center load is curtailable at the peak in the same share as NERC's large loads",
      "extra_load_gw": {
-      "p10": -0.46,
-      "p50": -0.27,
-      "p90": -0.04
+      "p10": -0.4615,
+      "p50": -0.2748,
+      "p90": -0.0415
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 12.37,
-       "p90": 12.14
+       "p50": 12.3697,
+       "p90": 12.1363
       },
       "tier1_late": {
-       "p50": 11.02,
-       "p90": 10.78
+       "p50": 11.0182,
+       "p90": 10.7848
       },
       "retire_late": {
-       "p50": 13.66,
-       "p90": 13.43
+       "p50": 13.6589,
+       "p90": 13.4255
       },
       "both": {
-       "p50": 12.31,
-       "p90": 12.07
+       "p50": 12.3074,
+       "p90": 12.074
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 12.37,
-      "p90": 12.14
+      "p50": 12.3697,
+      "p90": 12.1363
      }
     },
     "2028": {
@@ -567,50 +567,50 @@
      "margin": 0.3184,
      "reference_margin": 0.1375,
      "surplus_gw": {
-      "nerc": 15.17,
-      "tier1_late": 14.12,
-      "retire_late": 15.48,
-      "both": 14.43
+      "nerc": 15.1697,
+      "tier1_late": 14.1178,
+      "retire_late": 15.4794,
+      "both": 14.4274
      },
      "load_room_gw": {
-      "nerc": 13.34,
-      "tier1_late": 12.41,
-      "retire_late": 13.61,
-      "both": 12.68
+      "nerc": 13.336,
+      "tier1_late": 12.4113,
+      "retire_late": 13.6082,
+      "both": 12.6835
      },
      "ours_added_gw": {
-      "p10": 2.81,
+      "p10": 2.8125,
       "p50": 5.25,
       "p90": 8.4
      },
-     "nerc_dc_added_gw": 7.74,
+     "nerc_dc_added_gw": 7.7417,
      "basis": "NERC's basis: our data-center load is curtailable at the peak in the same share as NERC's large loads",
      "extra_load_gw": {
-      "p10": -0.75,
-      "p50": -0.38,
-      "p90": 0.1
+      "p10": -0.7495,
+      "p50": -0.3789,
+      "p90": 0.1001
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 13.71,
-       "p90": 13.24
+       "p50": 13.7149,
+       "p90": 13.2359
       },
       "tier1_late": {
-       "p50": 12.79,
-       "p90": 12.31
+       "p50": 12.7902,
+       "p90": 12.3112
       },
       "retire_late": {
-       "p50": 13.99,
-       "p90": 13.51
+       "p50": 13.9871,
+       "p90": 13.5081
       },
       "both": {
-       "p50": 13.06,
-       "p90": 12.58
+       "p50": 13.0623,
+       "p90": 12.5834
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 13.71,
-      "p90": 13.24
+      "p50": 13.7149,
+      "p90": 13.2359
      }
     },
     "2029": {
@@ -619,50 +619,50 @@
      "margin": 0.3082,
      "reference_margin": 0.1375,
      "surplus_gw": {
-      "nerc": 14.5,
-      "tier1_late": 14.34,
-      "retire_late": 14.5,
-      "both": 14.34
+      "nerc": 14.5046,
+      "tier1_late": 14.3426,
+      "retire_late": 14.5046,
+      "both": 14.3426
      },
      "load_room_gw": {
-      "nerc": 12.75,
-      "tier1_late": 12.61,
-      "retire_late": 12.75,
-      "both": 12.61
+      "nerc": 12.7513,
+      "tier1_late": 12.6088,
+      "retire_late": 12.7513,
+      "both": 12.6088
      },
      "ours_added_gw": {
-      "p10": 4.88,
-      "p50": 9.11,
-      "p90": 14.59
+      "p10": 4.875,
+      "p50": 9.1125,
+      "p90": 14.5875
      },
-     "nerc_dc_added_gw": 13.17,
+     "nerc_dc_added_gw": 13.175,
      "basis": "NERC's basis: our data-center load is curtailable at the peak in the same share as NERC's large loads",
      "extra_load_gw": {
-      "p10": -1.23,
-      "p50": -0.6,
-      "p90": 0.21
+      "p10": -1.2262,
+      "p50": -0.6002,
+      "p90": 0.2087
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 13.35,
-       "p90": 12.54
+       "p50": 13.3514,
+       "p90": 12.5426
       },
       "tier1_late": {
-       "p50": 13.21,
-       "p90": 12.4
+       "p50": 13.209,
+       "p90": 12.4002
       },
       "retire_late": {
-       "p50": 13.35,
-       "p90": 12.54
+       "p50": 13.3514,
+       "p90": 12.5426
       },
       "both": {
-       "p50": 13.21,
-       "p90": 12.4
+       "p50": 13.209,
+       "p90": 12.4002
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 13.35,
-      "p90": 12.54
+      "p50": 13.3514,
+      "p90": 12.5426
      }
     },
     "2030": {
@@ -671,50 +671,50 @@
      "margin": 0.2986,
      "reference_margin": 0.1375,
      "surplus_gw": {
-      "nerc": 13.83,
-      "tier1_late": 13.83,
-      "retire_late": 13.83,
-      "both": 13.83
+      "nerc": 13.8257,
+      "tier1_late": 13.8257,
+      "retire_late": 13.8257,
+      "both": 13.8257
      },
      "load_room_gw": {
-      "nerc": 12.15,
-      "tier1_late": 12.15,
-      "retire_late": 12.15,
-      "both": 12.15
+      "nerc": 12.1545,
+      "tier1_late": 12.1545,
+      "retire_late": 12.1545,
+      "both": 12.1545
      },
      "ours_added_gw": {
-      "p10": 7.13,
-      "p50": 13.42,
-      "p90": 21.34
+      "p10": 7.125,
+      "p50": 13.425,
+      "p90": 21.3375
      },
-     "nerc_dc_added_gw": 18.61,
+     "nerc_dc_added_gw": 18.6083,
      "basis": "NERC's basis: our data-center load is curtailable at the peak in the same share as NERC's large loads",
      "extra_load_gw": {
-      "p10": -1.6,
-      "p50": -0.72,
-      "p90": 0.38
+      "p10": -1.5983,
+      "p50": -0.7214,
+      "p90": 0.3799
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 12.88,
-       "p90": 11.77
+       "p50": 12.8759,
+       "p90": 11.7746
       },
       "tier1_late": {
-       "p50": 12.88,
-       "p90": 11.77
+       "p50": 12.8759,
+       "p90": 11.7746
       },
       "retire_late": {
-       "p50": 12.88,
-       "p90": 11.77
+       "p50": 12.8759,
+       "p90": 11.7746
       },
       "both": {
-       "p50": 12.88,
-       "p90": 11.77
+       "p50": 12.8759,
+       "p90": 11.7746
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 12.88,
-      "p90": 11.77
+      "p50": 12.8759,
+      "p90": 11.7746
      }
     }
    },
@@ -752,16 +752,16 @@
      "margin": 0.1098,
      "reference_margin": 0.081,
      "surplus_gw": {
-      "nerc": 3.43,
-      "tier1_late": 3.43,
-      "retire_late": 3.43,
-      "both": 3.43
+      "nerc": 3.4259,
+      "tier1_late": 3.4259,
+      "retire_late": 3.4259,
+      "both": 3.4259
      },
      "load_room_gw": {
-      "nerc": 3.17,
-      "tier1_late": 3.17,
-      "retire_late": 3.17,
-      "both": 3.17
+      "nerc": 3.1692,
+      "tier1_late": 3.1692,
+      "retire_late": 3.1692,
+      "both": 3.1692
      },
      "ours_added_gw": {
       "p10": 0.0,
@@ -777,25 +777,25 @@
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 3.17,
-       "p90": 3.17
+       "p50": 3.1692,
+       "p90": 3.1692
       },
       "tier1_late": {
-       "p50": 3.17,
-       "p90": 3.17
+       "p50": 3.1692,
+       "p90": 3.1692
       },
       "retire_late": {
-       "p50": 3.17,
-       "p90": 3.17
+       "p50": 3.1692,
+       "p90": 3.1692
       },
       "both": {
-       "p50": 3.17,
-       "p90": 3.17
+       "p50": 3.1692,
+       "p90": 3.1692
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 3.17,
-      "p90": 3.17
+      "p50": 3.1692,
+      "p90": 3.1692
      }
     },
     "2027": {
@@ -804,50 +804,50 @@
      "margin": 0.1117,
      "reference_margin": 0.083,
      "surplus_gw": {
-      "nerc": 3.52,
-      "tier1_late": 3.52,
-      "retire_late": 5.64,
-      "both": 5.64
+      "nerc": 3.5224,
+      "tier1_late": 3.5224,
+      "retire_late": 5.6423,
+      "both": 5.6423
      },
      "load_room_gw": {
-      "nerc": 3.25,
-      "tier1_late": 3.25,
-      "retire_late": 5.21,
-      "both": 5.21
+      "nerc": 3.2524,
+      "tier1_late": 3.2524,
+      "retire_late": 5.2099,
+      "both": 5.2099
      },
      "ours_added_gw": {
-      "p10": 0.98,
-      "p50": 1.61,
+      "p10": 0.975,
+      "p50": 1.6125,
       "p90": 2.55
      },
-     "nerc_dc_added_gw": 3.79,
-     "nerc_dc_added_bear_gw": 2.02,
+     "nerc_dc_added_gw": 3.7879,
+     "nerc_dc_added_bear_gw": 2.018,
      "extra_load_gw": {
-      "p10": -2.81,
-      "p50": -2.18,
-      "p90": -1.24
+      "p10": -2.8129,
+      "p50": -2.1754,
+      "p90": -1.2379
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 5.43,
-       "p90": 4.49
+       "p50": 5.4278,
+       "p90": 4.4903
       },
       "tier1_late": {
-       "p50": 5.43,
-       "p90": 4.49
+       "p50": 5.4278,
+       "p90": 4.4903
       },
       "retire_late": {
-       "p50": 7.39,
-       "p90": 6.45
+       "p50": 7.3853,
+       "p90": 6.4478
       },
       "both": {
-       "p50": 7.39,
-       "p90": 6.45
+       "p50": 7.3853,
+       "p90": 6.4478
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 3.66,
-      "p90": 2.72
+      "p50": 3.6579,
+      "p90": 2.7204
      }
     },
     "2028": {
@@ -856,50 +856,50 @@
      "margin": 0.0948,
      "reference_margin": 0.085,
      "surplus_gw": {
-      "nerc": 1.26,
-      "tier1_late": 1.26,
-      "retire_late": 4.59,
-      "both": 4.59
+      "nerc": 1.257,
+      "tier1_late": 1.257,
+      "retire_late": 4.5877,
+      "both": 4.5877
      },
      "load_room_gw": {
-      "nerc": 1.16,
-      "tier1_late": 1.16,
-      "retire_late": 4.23,
-      "both": 4.23
+      "nerc": 1.1585,
+      "tier1_late": 1.1585,
+      "retire_late": 4.2283,
+      "both": 4.2283
      },
      "ours_added_gw": {
-      "p10": 2.59,
-      "p50": 4.24,
-      "p90": 6.79
+      "p10": 2.5875,
+      "p50": 4.2375,
+      "p90": 6.7875
      },
-     "nerc_dc_added_gw": 8.38,
-     "nerc_dc_added_bear_gw": 4.46,
+     "nerc_dc_added_gw": 8.3782,
+     "nerc_dc_added_bear_gw": 4.4635,
      "extra_load_gw": {
-      "p10": -5.79,
-      "p50": -4.14,
-      "p90": -1.59
+      "p10": -5.7907,
+      "p50": -4.1407,
+      "p90": -1.5907
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 5.3,
-       "p90": 2.75
+       "p50": 5.2992,
+       "p90": 2.7492
       },
       "tier1_late": {
-       "p50": 5.3,
-       "p90": 2.75
+       "p50": 5.2992,
+       "p90": 2.7492
       },
       "retire_late": {
-       "p50": 8.37,
-       "p90": 5.82
+       "p50": 8.369,
+       "p90": 5.819
       },
       "both": {
-       "p50": 8.37,
-       "p90": 5.82
+       "p50": 8.369,
+       "p90": 5.819
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 1.38,
-      "p90": -1.17
+      "p50": 1.3845,
+      "p90": -1.1655
      }
     },
     "2029": {
@@ -908,50 +908,50 @@
      "margin": 0.0863,
      "reference_margin": 0.085,
      "surplus_gw": {
-      "nerc": 0.17,
-      "tier1_late": 0.17,
-      "retire_late": 1.54,
-      "both": 1.54
+      "nerc": 0.1675,
+      "tier1_late": 0.1675,
+      "retire_late": 1.5429,
+      "both": 1.5429
      },
      "load_room_gw": {
-      "nerc": 0.15,
-      "tier1_late": 0.15,
-      "retire_late": 1.42,
-      "both": 1.42
+      "nerc": 0.1544,
+      "tier1_late": 0.1544,
+      "retire_late": 1.422,
+      "both": 1.422
      },
      "ours_added_gw": {
-      "p10": 4.46,
-      "p50": 7.43,
-      "p90": 12.04
+      "p10": 4.4625,
+      "p50": 7.425,
+      "p90": 12.0375
      },
-     "nerc_dc_added_gw": 10.53,
-     "nerc_dc_added_bear_gw": 5.61,
+     "nerc_dc_added_gw": 10.5256,
+     "nerc_dc_added_bear_gw": 5.6075,
      "extra_load_gw": {
-      "p10": -6.06,
-      "p50": -3.1,
-      "p90": 1.51
+      "p10": -6.0631,
+      "p50": -3.1006,
+      "p90": 1.5119
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 3.25,
-       "p90": -1.36
+       "p50": 3.2549,
+       "p90": -1.3576
       },
       "tier1_late": {
-       "p50": 3.25,
-       "p90": -1.36
+       "p50": 3.2549,
+       "p90": -1.3576
       },
       "retire_late": {
-       "p50": 4.52,
-       "p90": -0.09
+       "p50": 4.5226,
+       "p90": -0.0899
       },
       "both": {
-       "p50": 4.52,
-       "p90": -0.09
+       "p50": 4.5226,
+       "p90": -0.0899
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": -1.66,
-      "p90": -6.28
+      "p50": -1.6631,
+      "p90": -6.2756
      }
     },
     "2030": {
@@ -960,45 +960,45 @@
      "margin": 0.0432,
      "reference_margin": 0.085,
      "surplus_gw": {
-      "nerc": -5.49,
-      "tier1_late": -5.49,
-      "retire_late": -1.48,
-      "both": -1.48
+      "nerc": -5.4928,
+      "tier1_late": -5.4928,
+      "retire_late": -1.481,
+      "both": -1.481
      },
      "load_room_gw": {
-      "nerc": -5.06,
-      "tier1_late": -5.06,
-      "retire_late": -1.36,
-      "both": -1.36
+      "nerc": -5.0625,
+      "tier1_late": -5.0625,
+      "retire_late": -1.365,
+      "both": -1.365
      },
      "ours_added_gw": {
-      "p10": 6.34,
-      "p50": 10.99,
-      "p90": 18.04
+      "p10": 6.3375,
+      "p50": 10.9875,
+      "p90": 18.0375
      },
-     "nerc_dc_added_gw": 11.79,
+     "nerc_dc_added_gw": 11.7879,
      "nerc_dc_added_bear_gw": 6.28,
      "extra_load_gw": {
-      "p10": -5.45,
-      "p50": -0.8,
-      "p90": 6.25
+      "p10": -5.4504,
+      "p50": -0.8004,
+      "p90": 6.2496
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": -4.26,
-       "p90": -11.31
+       "p50": -4.2621,
+       "p90": -11.3121
       },
       "tier1_late": {
-       "p50": -4.26,
-       "p90": -11.31
+       "p50": -4.2621,
+       "p90": -11.3121
       },
       "retire_late": {
-       "p50": -0.56,
-       "p90": -7.61
+       "p50": -0.5646,
+       "p90": -7.6146
       },
       "both": {
-       "p50": -0.56,
-       "p90": -7.61
+       "p50": -0.5646,
+       "p90": -7.6146
       }
      },
      "room_on_our_path_bear_gw": {
@@ -1043,16 +1043,16 @@
      "margin": 0.2897,
      "reference_margin": 0.15,
      "surplus_gw": {
-      "nerc": 18.18,
-      "tier1_late": 18.18,
-      "retire_late": 18.18,
-      "both": 18.18
+      "nerc": 18.1751,
+      "tier1_late": 18.1751,
+      "retire_late": 18.1751,
+      "both": 18.1751
      },
      "load_room_gw": {
-      "nerc": 15.8,
-      "tier1_late": 15.8,
-      "retire_late": 15.8,
-      "both": 15.8
+      "nerc": 15.8045,
+      "tier1_late": 15.8045,
+      "retire_late": 15.8045,
+      "both": 15.8045
      },
      "ours_added_gw": {
       "p10": 0.0,
@@ -1068,25 +1068,25 @@
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 15.8,
-       "p90": 15.8
+       "p50": 15.8045,
+       "p90": 15.8045
       },
       "tier1_late": {
-       "p50": 15.8,
-       "p90": 15.8
+       "p50": 15.8045,
+       "p90": 15.8045
       },
       "retire_late": {
-       "p50": 15.8,
-       "p90": 15.8
+       "p50": 15.8045,
+       "p90": 15.8045
       },
       "both": {
-       "p50": 15.8,
-       "p90": 15.8
+       "p50": 15.8045,
+       "p90": 15.8045
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 15.8,
-      "p90": 15.8
+      "p50": 15.8045,
+      "p90": 15.8045
      }
     },
     "2027": {
@@ -1095,50 +1095,50 @@
      "margin": 0.2648,
      "reference_margin": 0.15,
      "surplus_gw": {
-      "nerc": 15.31,
-      "tier1_late": 14.44,
-      "retire_late": 15.62,
-      "both": 14.76
+      "nerc": 15.3072,
+      "tier1_late": 14.4405,
+      "retire_late": 15.6248,
+      "both": 14.7581
      },
      "load_room_gw": {
-      "nerc": 13.31,
-      "tier1_late": 12.56,
-      "retire_late": 13.59,
-      "both": 12.83
+      "nerc": 13.3106,
+      "tier1_late": 12.5569,
+      "retire_late": 13.5868,
+      "both": 12.8331
      },
      "ours_added_gw": {
-      "p10": 1.01,
-      "p50": 1.69,
-      "p90": 2.59
+      "p10": 1.0125,
+      "p50": 1.6875,
+      "p90": 2.5875
      },
-     "nerc_dc_added_gw": 2.22,
-     "nerc_dc_added_bear_gw": 1.65,
+     "nerc_dc_added_gw": 2.2193,
+     "nerc_dc_added_bear_gw": 1.6545,
      "extra_load_gw": {
-      "p10": -1.21,
-      "p50": -0.53,
-      "p90": 0.37
+      "p10": -1.2068,
+      "p50": -0.5318,
+      "p90": 0.3682
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 13.84,
-       "p90": 12.94
+       "p50": 13.8423,
+       "p90": 12.9423
       },
       "tier1_late": {
-       "p50": 13.09,
-       "p90": 12.19
+       "p50": 13.0887,
+       "p90": 12.1887
       },
       "retire_late": {
-       "p50": 14.12,
-       "p90": 13.22
+       "p50": 14.1185,
+       "p90": 13.2185
       },
       "both": {
-       "p50": 13.36,
-       "p90": 12.46
+       "p50": 13.3649,
+       "p90": 12.4649
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 13.28,
-      "p90": 12.38
+      "p50": 13.2776,
+      "p90": 12.3776
      }
     },
     "2028": {
@@ -1147,50 +1147,50 @@
      "margin": 0.2699,
      "reference_margin": 0.15,
      "surplus_gw": {
-      "nerc": 16.37,
-      "tier1_late": 14.4,
-      "retire_late": 17.0,
-      "both": 15.03
+      "nerc": 16.3737,
+      "tier1_late": 14.396,
+      "retire_late": 17.0031,
+      "both": 15.0255
      },
      "load_room_gw": {
-      "nerc": 14.24,
-      "tier1_late": 12.52,
-      "retire_late": 14.79,
-      "both": 13.07
+      "nerc": 14.238,
+      "tier1_late": 12.5183,
+      "retire_late": 14.7853,
+      "both": 13.0656
      },
      "ours_added_gw": {
-      "p10": 2.36,
+      "p10": 2.3625,
       "p50": 4.05,
       "p90": 6.3
      },
-     "nerc_dc_added_gw": 4.19,
-     "nerc_dc_added_bear_gw": 3.24,
+     "nerc_dc_added_gw": 4.1862,
+     "nerc_dc_added_bear_gw": 3.239,
      "extra_load_gw": {
-      "p10": -1.82,
-      "p50": -0.14,
-      "p90": 2.11
+      "p10": -1.8237,
+      "p50": -0.1362,
+      "p90": 2.1138
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 14.37,
-       "p90": 12.12
+       "p50": 14.3742,
+       "p90": 12.1242
       },
       "tier1_late": {
-       "p50": 12.65,
-       "p90": 10.4
+       "p50": 12.6545,
+       "p90": 10.4045
       },
       "retire_late": {
-       "p50": 14.92,
-       "p90": 12.67
+       "p50": 14.9215,
+       "p90": 12.6715
       },
       "both": {
-       "p50": 13.2,
-       "p90": 10.95
+       "p50": 13.2018,
+       "p90": 10.9518
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 13.43,
-      "p90": 11.18
+      "p50": 13.427,
+      "p90": 11.177
      }
     },
     "2029": {
@@ -1199,50 +1199,50 @@
      "margin": 0.2512,
      "reference_margin": 0.15,
      "surplus_gw": {
-      "nerc": 14.1,
-      "tier1_late": 12.82,
-      "retire_late": 16.43,
-      "both": 15.16
+      "nerc": 14.0965,
+      "tier1_late": 12.8181,
+      "retire_late": 16.435,
+      "both": 15.1566
      },
      "load_room_gw": {
-      "nerc": 12.26,
-      "tier1_late": 11.15,
-      "retire_late": 14.29,
-      "both": 13.18
+      "nerc": 12.2578,
+      "tier1_late": 11.1462,
+      "retire_late": 14.2913,
+      "both": 13.1796
      },
      "ours_added_gw": {
-      "p10": 3.98,
-      "p50": 6.86,
+      "p10": 3.975,
+      "p50": 6.8625,
       "p90": 10.8
      },
-     "nerc_dc_added_gw": 6.23,
-     "nerc_dc_added_bear_gw": 4.57,
+     "nerc_dc_added_gw": 6.231,
+     "nerc_dc_added_bear_gw": 4.5735,
      "extra_load_gw": {
-      "p10": -2.26,
-      "p50": 0.63,
-      "p90": 4.57
+      "p10": -2.256,
+      "p50": 0.6315,
+      "p90": 4.569
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 11.63,
-       "p90": 7.69
+       "p50": 11.6263,
+       "p90": 7.6888
       },
       "tier1_late": {
-       "p50": 10.51,
-       "p90": 6.58
+       "p50": 10.5146,
+       "p90": 6.5771
       },
       "retire_late": {
-       "p50": 13.66,
-       "p90": 9.72
+       "p50": 13.6598,
+       "p90": 9.7223
       },
       "both": {
-       "p50": 12.55,
-       "p90": 8.61
+       "p50": 12.5481,
+       "p90": 8.6106
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 9.97,
-      "p90": 6.03
+      "p50": 9.9688,
+      "p90": 6.0313
      }
     },
     "2030": {
@@ -1251,50 +1251,50 @@
      "margin": 0.2404,
      "reference_margin": 0.15,
      "surplus_gw": {
-      "nerc": 12.82,
-      "tier1_late": 12.14,
-      "retire_late": 13.57,
-      "both": 12.89
+      "nerc": 12.8247,
+      "tier1_late": 12.1433,
+      "retire_late": 13.5744,
+      "both": 12.8929
      },
      "load_room_gw": {
-      "nerc": 11.15,
-      "tier1_late": 10.56,
-      "retire_late": 11.8,
-      "both": 11.21
+      "nerc": 11.152,
+      "tier1_late": 10.5594,
+      "retire_late": 11.8038,
+      "both": 11.2112
      },
      "ours_added_gw": {
       "p10": 5.7,
-      "p50": 9.98,
-      "p90": 15.86
+      "p50": 9.975,
+      "p90": 15.8625
      },
-     "nerc_dc_added_gw": 7.69,
-     "nerc_dc_added_bear_gw": 5.89,
+     "nerc_dc_added_gw": 7.6942,
+     "nerc_dc_added_bear_gw": 5.8925,
      "extra_load_gw": {
-      "p10": -1.99,
-      "p50": 2.28,
-      "p90": 8.17
+      "p10": -1.9942,
+      "p50": 2.2808,
+      "p90": 8.1683
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 8.87,
-       "p90": 2.98
+       "p50": 8.8711,
+       "p90": 2.9836
       },
       "tier1_late": {
-       "p50": 8.28,
-       "p90": 2.39
+       "p50": 8.2785,
+       "p90": 2.391
       },
       "retire_late": {
-       "p50": 9.52,
-       "p90": 3.64
+       "p50": 9.523,
+       "p90": 3.6355
       },
       "both": {
-       "p50": 8.93,
-       "p90": 3.04
+       "p50": 8.9304,
+       "p90": 3.0429
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 7.07,
-      "p90": 1.18
+      "p50": 7.0695,
+      "p90": 1.182
      }
     }
    },
@@ -1332,16 +1332,16 @@
      "margin": 0.3242,
      "reference_margin": 0.19,
      "surplus_gw": {
-      "nerc": 7.43,
-      "tier1_late": 7.43,
-      "retire_late": 7.43,
-      "both": 7.43
+      "nerc": 7.4284,
+      "tier1_late": 7.4284,
+      "retire_late": 7.4284,
+      "both": 7.4284
      },
      "load_room_gw": {
-      "nerc": 6.24,
-      "tier1_late": 6.24,
-      "retire_late": 6.24,
-      "both": 6.24
+      "nerc": 6.2424,
+      "tier1_late": 6.2424,
+      "retire_late": 6.2424,
+      "both": 6.2424
      },
      "ours_added_gw": {
       "p10": 0.0,
@@ -1357,25 +1357,25 @@
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 6.24,
-       "p90": 6.24
+       "p50": 6.2424,
+       "p90": 6.2424
       },
       "tier1_late": {
-       "p50": 6.24,
-       "p90": 6.24
+       "p50": 6.2424,
+       "p90": 6.2424
       },
       "retire_late": {
-       "p50": 6.24,
-       "p90": 6.24
+       "p50": 6.2424,
+       "p90": 6.2424
       },
       "both": {
-       "p50": 6.24,
-       "p90": 6.24
+       "p50": 6.2424,
+       "p90": 6.2424
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 6.24,
-      "p90": 6.24
+      "p50": 6.2424,
+      "p90": 6.2424
      }
     },
     "2027": {
@@ -1384,50 +1384,50 @@
      "margin": 0.3035,
      "reference_margin": 0.19,
      "surplus_gw": {
-      "nerc": 6.46,
-      "tier1_late": 6.08,
-      "retire_late": 6.6,
-      "both": 6.22
+      "nerc": 6.4628,
+      "tier1_late": 6.0777,
+      "retire_late": 6.6019,
+      "both": 6.2169
      },
      "load_room_gw": {
-      "nerc": 5.43,
-      "tier1_late": 5.11,
-      "retire_late": 5.55,
-      "both": 5.22
+      "nerc": 5.4309,
+      "tier1_late": 5.1073,
+      "retire_late": 5.5478,
+      "both": 5.2243
      },
      "ours_added_gw": {
-      "p10": 0.52,
-      "p50": 0.86,
-      "p90": 1.39
+      "p10": 0.525,
+      "p50": 0.8625,
+      "p90": 1.3875
      },
-     "nerc_dc_added_gw": 1.21,
-     "nerc_dc_added_bear_gw": 0.81,
+     "nerc_dc_added_gw": 1.2143,
+     "nerc_dc_added_bear_gw": 0.8095,
      "extra_load_gw": {
-      "p10": -0.69,
-      "p50": -0.35,
-      "p90": 0.17
+      "p10": -0.6893,
+      "p50": -0.3518,
+      "p90": 0.1732
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 5.78,
-       "p90": 5.26
+       "p50": 5.7827,
+       "p90": 5.2577
       },
       "tier1_late": {
-       "p50": 5.46,
-       "p90": 4.93
+       "p50": 5.4591,
+       "p90": 4.9341
       },
       "retire_late": {
-       "p50": 5.9,
-       "p90": 5.37
+       "p50": 5.8996,
+       "p90": 5.3746
       },
       "both": {
-       "p50": 5.58,
-       "p90": 5.05
+       "p50": 5.576,
+       "p90": 5.051
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 5.38,
-      "p90": 4.85
+      "p50": 5.3779,
+      "p90": 4.8529
      }
     },
     "2028": {
@@ -1436,50 +1436,50 @@
      "margin": 0.2838,
      "reference_margin": 0.19,
      "surplus_gw": {
-      "nerc": 5.47,
-      "tier1_late": 5.26,
-      "retire_late": 5.47,
-      "both": 5.26
+      "nerc": 5.4722,
+      "tier1_late": 5.2609,
+      "retire_late": 5.4722,
+      "both": 5.2609
      },
      "load_room_gw": {
-      "nerc": 4.6,
-      "tier1_late": 4.42,
-      "retire_late": 4.6,
-      "both": 4.42
+      "nerc": 4.5985,
+      "tier1_late": 4.4209,
+      "retire_late": 4.5985,
+      "both": 4.4209
      },
      "ours_added_gw": {
       "p10": 1.2,
-      "p50": 2.06,
-      "p90": 3.38
+      "p50": 2.0625,
+      "p90": 3.375
      },
-     "nerc_dc_added_gw": 2.26,
-     "nerc_dc_added_bear_gw": 1.51,
+     "nerc_dc_added_gw": 2.2628,
+     "nerc_dc_added_bear_gw": 1.5085,
      "extra_load_gw": {
-      "p10": -1.06,
-      "p50": -0.2,
-      "p90": 1.11
+      "p10": -1.0627,
+      "p50": -0.2003,
+      "p90": 1.1123
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 4.8,
-       "p90": 3.49
+       "p50": 4.7987,
+       "p90": 3.4862
       },
       "tier1_late": {
-       "p50": 4.62,
-       "p90": 3.31
+       "p50": 4.6212,
+       "p90": 3.3087
       },
       "retire_late": {
-       "p50": 4.8,
-       "p90": 3.49
+       "p50": 4.7987,
+       "p90": 3.4862
       },
       "both": {
-       "p50": 4.62,
-       "p90": 3.31
+       "p50": 4.6212,
+       "p90": 3.3087
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 4.04,
-      "p90": 2.73
+      "p50": 4.0445,
+      "p90": 2.732
      }
     },
     "2029": {
@@ -1488,50 +1488,50 @@
      "margin": 0.2509,
      "reference_margin": 0.19,
      "surplus_gw": {
-      "nerc": 3.67,
-      "tier1_late": 3.49,
-      "retire_late": 3.75,
-      "both": 3.57
+      "nerc": 3.671,
+      "tier1_late": 3.4912,
+      "retire_late": 3.7475,
+      "both": 3.5677
      },
      "load_room_gw": {
-      "nerc": 3.08,
-      "tier1_late": 2.93,
-      "retire_late": 3.15,
-      "both": 3.0
+      "nerc": 3.0849,
+      "tier1_late": 2.9337,
+      "retire_late": 3.1491,
+      "both": 2.998
      },
      "ours_added_gw": {
       "p10": 1.95,
-      "p50": 3.49,
-      "p90": 5.81
+      "p50": 3.4875,
+      "p90": 5.8125
      },
-     "nerc_dc_added_gw": 3.69,
-     "nerc_dc_added_bear_gw": 2.46,
+     "nerc_dc_added_gw": 3.6885,
+     "nerc_dc_added_bear_gw": 2.459,
      "extra_load_gw": {
-      "p10": -1.74,
-      "p50": -0.2,
-      "p90": 2.12
+      "p10": -1.7385,
+      "p50": -0.201,
+      "p90": 2.124
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 3.29,
-       "p90": 0.96
+       "p50": 3.2859,
+       "p90": 0.9609
       },
       "tier1_late": {
-       "p50": 3.13,
-       "p90": 0.81
+       "p50": 3.1347,
+       "p90": 0.8097
       },
       "retire_late": {
-       "p50": 3.35,
-       "p90": 1.03
+       "p50": 3.3501,
+       "p90": 1.0251
       },
       "both": {
-       "p50": 3.2,
-       "p90": 0.87
+       "p50": 3.199,
+       "p90": 0.874
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 2.06,
-      "p90": -0.27
+      "p50": 2.0564,
+      "p90": -0.2686
      }
     },
     "2030": {
@@ -1540,50 +1540,50 @@
      "margin": 0.2258,
      "reference_margin": 0.19,
      "surplus_gw": {
-      "nerc": 2.22,
-      "tier1_late": 2.04,
-      "retire_late": 2.22,
-      "both": 2.04
+      "nerc": 2.2215,
+      "tier1_late": 2.0423,
+      "retire_late": 2.2215,
+      "both": 2.0423
      },
      "load_room_gw": {
-      "nerc": 1.87,
-      "tier1_late": 1.72,
-      "retire_late": 1.87,
-      "both": 1.72
+      "nerc": 1.8668,
+      "tier1_late": 1.7162,
+      "retire_late": 1.8668,
+      "both": 1.7162
      },
      "ours_added_gw": {
       "p10": 2.7,
-      "p50": 5.06,
-      "p90": 8.63
+      "p50": 5.0625,
+      "p90": 8.625
      },
-     "nerc_dc_added_gw": 4.97,
-     "nerc_dc_added_bear_gw": 3.31,
+     "nerc_dc_added_gw": 4.9695,
+     "nerc_dc_added_bear_gw": 3.313,
      "extra_load_gw": {
-      "p10": -2.27,
-      "p50": 0.09,
-      "p90": 3.66
+      "p10": -2.2695,
+      "p50": 0.093,
+      "p90": 3.6555
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 1.77,
-       "p90": -1.79
+       "p50": 1.7738,
+       "p90": -1.7887
       },
       "tier1_late": {
-       "p50": 1.62,
-       "p90": -1.94
+       "p50": 1.6232,
+       "p90": -1.9393
       },
       "retire_late": {
-       "p50": 1.77,
-       "p90": -1.79
+       "p50": 1.7738,
+       "p90": -1.7887
       },
       "both": {
-       "p50": 1.62,
-       "p90": -1.94
+       "p50": 1.6232,
+       "p90": -1.9393
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 0.12,
-      "p90": -3.45
+      "p50": 0.1173,
+      "p90": -3.4452
      }
     }
    },
@@ -1624,16 +1624,16 @@
      "margin": 0.3805,
      "reference_margin": 0.1551,
      "surplus_gw": {
-      "nerc": 22.41,
-      "tier1_late": 22.41,
-      "retire_late": 22.41,
-      "both": 22.41
+      "nerc": 22.4077,
+      "tier1_late": 22.4077,
+      "retire_late": 22.4077,
+      "both": 22.4077
      },
      "load_room_gw": {
-      "nerc": 19.47,
-      "tier1_late": 19.47,
-      "retire_late": 19.47,
-      "both": 19.47
+      "nerc": 19.4733,
+      "tier1_late": 19.4733,
+      "retire_late": 19.4733,
+      "both": 19.4733
      },
      "ours_added_gw": {
       "p10": 0.0,
@@ -1649,25 +1649,25 @@
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 19.47,
-       "p90": 19.47
+       "p50": 19.4733,
+       "p90": 19.4733
       },
       "tier1_late": {
-       "p50": 19.47,
-       "p90": 19.47
+       "p50": 19.4733,
+       "p90": 19.4733
       },
       "retire_late": {
-       "p50": 19.47,
-       "p90": 19.47
+       "p50": 19.4733,
+       "p90": 19.4733
       },
       "both": {
-       "p50": 19.47,
-       "p90": 19.47
+       "p50": 19.4733,
+       "p90": 19.4733
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 19.47,
-      "p90": 19.47
+      "p50": 19.4733,
+      "p90": 19.4733
      }
     },
     "2027": {
@@ -1676,50 +1676,50 @@
      "margin": 0.3864,
      "reference_margin": 0.1546,
      "surplus_gw": {
-      "nerc": 23.71,
-      "tier1_late": 22.78,
-      "retire_late": 24.71,
-      "both": 23.79
+      "nerc": 23.7059,
+      "tier1_late": 22.783,
+      "retire_late": 24.7149,
+      "both": 23.792
      },
      "load_room_gw": {
-      "nerc": 20.58,
-      "tier1_late": 19.78,
-      "retire_late": 21.46,
+      "nerc": 20.5766,
+      "tier1_late": 19.7787,
+      "retire_late": 21.4579,
       "both": 20.66
      },
      "ours_added_gw": {
       "p10": 0.75,
-      "p50": 1.31,
-      "p90": 2.06
+      "p50": 1.3125,
+      "p90": 2.0625
      },
-     "nerc_dc_added_gw": 1.7,
-     "nerc_dc_added_bear_gw": 1.43,
+     "nerc_dc_added_gw": 1.7005,
+     "nerc_dc_added_bear_gw": 1.4255,
      "extra_load_gw": {
-      "p10": -0.95,
-      "p50": -0.39,
-      "p90": 0.36
+      "p10": -0.9505,
+      "p50": -0.388,
+      "p90": 0.362
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 20.96,
-       "p90": 20.21
+       "p50": 20.9647,
+       "p90": 20.2147
       },
       "tier1_late": {
-       "p50": 20.17,
-       "p90": 19.42
+       "p50": 20.1667,
+       "p90": 19.4167
       },
       "retire_late": {
-       "p50": 21.85,
-       "p90": 21.1
+       "p50": 21.846,
+       "p90": 21.096
       },
       "both": {
-       "p50": 21.05,
-       "p90": 20.3
+       "p50": 21.048,
+       "p90": 20.298
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 20.69,
-      "p90": 19.94
+      "p50": 20.6896,
+      "p90": 19.9396
      }
     },
     "2028": {
@@ -1728,50 +1728,50 @@
      "margin": 0.3374,
      "reference_margin": 0.148,
      "surplus_gw": {
-      "nerc": 20.03,
-      "tier1_late": 19.67,
-      "retire_late": 21.9,
-      "both": 21.54
+      "nerc": 20.0337,
+      "tier1_late": 19.6693,
+      "retire_late": 21.9023,
+      "both": 21.5379
      },
      "load_room_gw": {
-      "nerc": 17.48,
-      "tier1_late": 17.16,
-      "retire_late": 19.11,
-      "both": 18.79
+      "nerc": 17.4824,
+      "tier1_late": 17.1647,
+      "retire_late": 19.1062,
+      "both": 18.7885
      },
      "ours_added_gw": {
-      "p10": 1.76,
-      "p50": 3.19,
-      "p90": 5.06
+      "p10": 1.7625,
+      "p50": 3.1875,
+      "p90": 5.0625
      },
-     "nerc_dc_added_gw": 3.95,
-     "nerc_dc_added_bear_gw": 3.19,
+     "nerc_dc_added_gw": 3.9457,
+     "nerc_dc_added_bear_gw": 3.1905,
      "extra_load_gw": {
-      "p10": -2.18,
-      "p50": -0.76,
-      "p90": 1.12
+      "p10": -2.1832,
+      "p50": -0.7582,
+      "p90": 1.1168
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 18.24,
-       "p90": 16.37
+       "p50": 18.2405,
+       "p90": 16.3655
       },
       "tier1_late": {
-       "p50": 17.92,
-       "p90": 16.05
+       "p50": 17.9229,
+       "p90": 16.0479
       },
       "retire_late": {
-       "p50": 19.86,
-       "p90": 17.99
+       "p50": 19.8644,
+       "p90": 17.9894
       },
       "both": {
-       "p50": 19.55,
-       "p90": 17.67
+       "p50": 19.5467,
+       "p90": 17.6717
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 17.49,
-      "p90": 15.61
+      "p50": 17.4854,
+      "p90": 15.6104
      }
     },
     "2029": {
@@ -1780,50 +1780,50 @@
      "margin": 0.2911,
      "reference_margin": 0.1413,
      "surplus_gw": {
-      "nerc": 16.34,
-      "tier1_late": 16.17,
-      "retire_late": 17.19,
-      "both": 17.02
+      "nerc": 16.338,
+      "tier1_late": 16.1728,
+      "retire_late": 17.186,
+      "both": 17.0208
      },
      "load_room_gw": {
-      "nerc": 14.39,
-      "tier1_late": 14.25,
-      "retire_late": 15.13,
-      "both": 14.98
+      "nerc": 14.3948,
+      "tier1_late": 14.2489,
+      "retire_late": 15.1282,
+      "both": 14.9824
      },
      "ours_added_gw": {
-      "p10": 2.93,
-      "p50": 5.36,
+      "p10": 2.925,
+      "p50": 5.3625,
       "p90": 8.55
      },
-     "nerc_dc_added_gw": 5.97,
-     "nerc_dc_added_bear_gw": 4.83,
+     "nerc_dc_added_gw": 5.9663,
+     "nerc_dc_added_bear_gw": 4.829,
      "extra_load_gw": {
-      "p10": -3.04,
-      "p50": -0.6,
-      "p90": 2.58
+      "p10": -3.0413,
+      "p50": -0.6038,
+      "p90": 2.5837
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 15.0,
-       "p90": 11.81
+       "p50": 14.9986,
+       "p90": 11.8111
       },
       "tier1_late": {
-       "p50": 14.85,
-       "p90": 11.67
+       "p50": 14.8528,
+       "p90": 11.6653
       },
       "retire_late": {
-       "p50": 15.73,
-       "p90": 12.54
+       "p50": 15.7321,
+       "p90": 12.5446
       },
       "both": {
-       "p50": 15.59,
-       "p90": 12.4
+       "p50": 15.5862,
+       "p90": 12.3987
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 13.86,
-      "p90": 10.67
+      "p50": 13.8613,
+      "p90": 10.6738
      }
     },
     "2030": {
@@ -1832,50 +1832,50 @@
      "margin": 0.2549,
      "reference_margin": 0.138,
      "surplus_gw": {
-      "nerc": 13.15,
-      "tier1_late": 13.03,
-      "retire_late": 13.77,
-      "both": 13.66
+      "nerc": 13.1458,
+      "tier1_late": 13.034,
+      "retire_late": 13.7723,
+      "both": 13.6605
      },
      "load_room_gw": {
-      "nerc": 11.65,
-      "tier1_late": 11.55,
-      "retire_late": 12.2,
-      "both": 12.1
+      "nerc": 11.6534,
+      "tier1_late": 11.5537,
+      "retire_late": 12.2027,
+      "both": 12.103
      },
      "ours_added_gw": {
-      "p10": 4.13,
-      "p50": 7.69,
+      "p10": 4.125,
+      "p50": 7.6875,
       "p90": 12.3
      },
-     "nerc_dc_added_gw": 8.07,
-     "nerc_dc_added_bear_gw": 6.51,
+     "nerc_dc_added_gw": 8.0736,
+     "nerc_dc_added_bear_gw": 6.509,
      "extra_load_gw": {
-      "p10": -3.95,
-      "p50": -0.39,
-      "p90": 4.23
+      "p10": -3.9486,
+      "p50": -0.3861,
+      "p90": 4.2264
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 12.04,
-       "p90": 7.43
+       "p50": 12.0395,
+       "p90": 7.427
       },
       "tier1_late": {
-       "p50": 11.94,
-       "p90": 7.33
+       "p50": 11.9398,
+       "p90": 7.3273
       },
       "retire_late": {
-       "p50": 12.59,
-       "p90": 7.98
+       "p50": 12.5888,
+       "p90": 7.9763
       },
       "both": {
-       "p50": 12.49,
-       "p90": 7.88
+       "p50": 12.4891,
+       "p90": 7.8766
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 10.47,
-      "p90": 5.86
+      "p50": 10.4749,
+      "p90": 5.8624
      }
     }
    },
@@ -1914,16 +1914,16 @@
      "margin": 0.2051,
      "reference_margin": 0.143,
      "surplus_gw": {
-      "nerc": 3.43,
-      "tier1_late": 3.43,
-      "retire_late": 3.43,
-      "both": 3.43
+      "nerc": 3.4328,
+      "tier1_late": 3.4328,
+      "retire_late": 3.4328,
+      "both": 3.4328
      },
      "load_room_gw": {
-      "nerc": 3.0,
-      "tier1_late": 3.0,
-      "retire_late": 3.0,
-      "both": 3.0
+      "nerc": 2.9996,
+      "tier1_late": 2.9996,
+      "retire_late": 2.9996,
+      "both": 2.9996
      },
      "ours_added_gw": {
       "p10": 0.0,
@@ -1939,25 +1939,25 @@
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 3.0,
-       "p90": 3.0
+       "p50": 2.9996,
+       "p90": 2.9996
       },
       "tier1_late": {
-       "p50": 3.0,
-       "p90": 3.0
+       "p50": 2.9996,
+       "p90": 2.9996
       },
       "retire_late": {
-       "p50": 3.0,
-       "p90": 3.0
+       "p50": 2.9996,
+       "p90": 2.9996
       },
       "both": {
-       "p50": 3.0,
-       "p90": 3.0
+       "p50": 2.9996,
+       "p90": 2.9996
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 3.0,
-      "p90": 3.0
+      "p50": 2.9996,
+      "p90": 2.9996
      }
     },
     "2027": {
@@ -1966,50 +1966,50 @@
      "margin": 0.2326,
      "reference_margin": 0.1412,
      "surplus_gw": {
-      "nerc": 5.09,
-      "tier1_late": 4.43,
-      "retire_late": 5.09,
-      "both": 4.43
+      "nerc": 5.0882,
+      "tier1_late": 4.4277,
+      "retire_late": 5.0882,
+      "both": 4.4277
      },
      "load_room_gw": {
-      "nerc": 4.46,
-      "tier1_late": 3.88,
-      "retire_late": 4.46,
-      "both": 3.88
+      "nerc": 4.4571,
+      "tier1_late": 3.8774,
+      "retire_late": 4.4571,
+      "both": 3.8774
      },
      "ours_added_gw": {
-      "p10": 0.04,
-      "p50": 0.11,
-      "p90": 0.26
+      "p10": 0.0375,
+      "p50": 0.1125,
+      "p90": 0.2625
      },
-     "nerc_dc_added_gw": 0.33,
-     "nerc_dc_added_bear_gw": 0.22,
+     "nerc_dc_added_gw": 0.3278,
+     "nerc_dc_added_bear_gw": 0.2185,
      "extra_load_gw": {
-      "p10": -0.29,
-      "p50": -0.22,
-      "p90": -0.07
+      "p10": -0.2903,
+      "p50": -0.2152,
+      "p90": -0.0653
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 4.67,
-       "p90": 4.52
+       "p50": 4.6723,
+       "p90": 4.5223
       },
       "tier1_late": {
-       "p50": 4.09,
-       "p90": 3.94
+       "p50": 4.0926,
+       "p90": 3.9426
       },
       "retire_late": {
-       "p50": 4.67,
-       "p90": 4.52
+       "p50": 4.6723,
+       "p90": 4.5223
       },
       "both": {
-       "p50": 4.09,
-       "p90": 3.94
+       "p50": 4.0926,
+       "p90": 3.9426
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 4.56,
-      "p90": 4.41
+      "p50": 4.5631,
+      "p90": 4.4131
      }
     },
     "2028": {
@@ -2018,50 +2018,50 @@
      "margin": 0.246,
      "reference_margin": 0.1412,
      "surplus_gw": {
-      "nerc": 5.87,
-      "tier1_late": 5.39,
-      "retire_late": 5.87,
-      "both": 5.39
+      "nerc": 5.8675,
+      "tier1_late": 5.3874,
+      "retire_late": 5.8675,
+      "both": 5.3874
      },
      "load_room_gw": {
-      "nerc": 5.15,
-      "tier1_late": 4.72,
-      "retire_late": 5.15,
-      "both": 4.72
+      "nerc": 5.1466,
+      "tier1_late": 4.7226,
+      "retire_late": 5.1466,
+      "both": 4.7226
      },
      "ours_added_gw": {
-      "p10": 0.11,
+      "p10": 0.1125,
       "p50": 0.3,
-      "p90": 0.71
+      "p90": 0.7125
      },
-     "nerc_dc_added_gw": 0.56,
-     "nerc_dc_added_bear_gw": 0.37,
+     "nerc_dc_added_gw": 0.5595,
+     "nerc_dc_added_bear_gw": 0.373,
      "extra_load_gw": {
-      "p10": -0.45,
-      "p50": -0.26,
-      "p90": 0.15
+      "p10": -0.447,
+      "p50": -0.2595,
+      "p90": 0.153
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 5.41,
-       "p90": 4.99
+       "p50": 5.4061,
+       "p90": 4.9936
       },
       "tier1_late": {
-       "p50": 4.98,
-       "p90": 4.57
+       "p50": 4.9821,
+       "p90": 4.5696
       },
       "retire_late": {
-       "p50": 5.41,
-       "p90": 4.99
+       "p50": 5.4061,
+       "p90": 4.9936
       },
       "both": {
-       "p50": 4.98,
-       "p90": 4.57
+       "p50": 4.9821,
+       "p90": 4.5696
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 5.22,
-      "p90": 4.81
+      "p50": 5.2196,
+      "p90": 4.8071
      }
     },
     "2029": {
@@ -2070,28 +2070,28 @@
      "margin": 0.2366,
      "reference_margin": 0.1412,
      "surplus_gw": {
-      "nerc": 5.38,
-      "tier1_late": 5.38,
-      "retire_late": 5.38,
-      "both": 5.38
+      "nerc": 5.382,
+      "tier1_late": 5.3794,
+      "retire_late": 5.382,
+      "both": 5.3794
      },
      "load_room_gw": {
-      "nerc": 4.72,
-      "tier1_late": 4.72,
-      "retire_late": 4.72,
-      "both": 4.72
+      "nerc": 4.7207,
+      "tier1_late": 4.7185,
+      "retire_late": 4.7207,
+      "both": 4.7185
      },
      "ours_added_gw": {
-      "p10": 0.19,
-      "p50": 0.53,
-      "p90": 1.28
+      "p10": 0.1875,
+      "p50": 0.525,
+      "p90": 1.275
      },
-     "nerc_dc_added_gw": 0.88,
-     "nerc_dc_added_bear_gw": 0.59,
+     "nerc_dc_added_gw": 0.8843,
+     "nerc_dc_added_bear_gw": 0.5895,
      "extra_load_gw": {
-      "p10": -0.7,
-      "p50": -0.36,
-      "p90": 0.39
+      "p10": -0.6968,
+      "p50": -0.3592,
+      "p90": 0.3908
      },
      "room_on_our_path_gw": {
       "nerc": {
@@ -2099,21 +2099,21 @@
        "p90": 4.33
       },
       "tier1_late": {
-       "p50": 5.08,
-       "p90": 4.33
+       "p50": 5.0777,
+       "p90": 4.3277
       },
       "retire_late": {
        "p50": 5.08,
        "p90": 4.33
       },
       "both": {
-       "p50": 5.08,
-       "p90": 4.33
+       "p50": 5.0777,
+       "p90": 4.3277
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 4.79,
-      "p90": 4.04
+      "p50": 4.7852,
+      "p90": 4.0352
      }
     },
     "2030": {
@@ -2122,50 +2122,50 @@
      "margin": 0.2298,
      "reference_margin": 0.1412,
      "surplus_gw": {
-      "nerc": 5.04,
-      "tier1_late": 4.97,
-      "retire_late": 5.04,
-      "both": 4.97
+      "nerc": 5.0412,
+      "tier1_late": 4.9681,
+      "retire_late": 5.0412,
+      "both": 4.9681
      },
      "load_room_gw": {
-      "nerc": 4.42,
-      "tier1_late": 4.36,
-      "retire_late": 4.42,
-      "both": 4.36
+      "nerc": 4.4243,
+      "tier1_late": 4.3596,
+      "retire_late": 4.4243,
+      "both": 4.3596
      },
      "ours_added_gw": {
-      "p10": 0.26,
-      "p50": 0.79,
-      "p90": 1.91
+      "p10": 0.2625,
+      "p50": 0.7875,
+      "p90": 1.9125
      },
-     "nerc_dc_added_gw": 1.26,
-     "nerc_dc_added_bear_gw": 0.84,
+     "nerc_dc_added_gw": 1.2593,
+     "nerc_dc_added_bear_gw": 0.8395,
      "extra_load_gw": {
-      "p10": -1.0,
-      "p50": -0.47,
-      "p90": 0.65
+      "p10": -0.9968,
+      "p50": -0.4717,
+      "p90": 0.6533
      },
      "room_on_our_path_gw": {
       "nerc": {
-       "p50": 4.9,
-       "p90": 3.77
+       "p50": 4.896,
+       "p90": 3.771
       },
       "tier1_late": {
-       "p50": 4.83,
-       "p90": 3.71
+       "p50": 4.8313,
+       "p90": 3.7063
       },
       "retire_late": {
-       "p50": 4.9,
-       "p90": 3.77
+       "p50": 4.896,
+       "p90": 3.771
       },
       "both": {
-       "p50": 4.83,
-       "p90": 3.71
+       "p50": 4.8313,
+       "p90": 3.7063
       }
      },
      "room_on_our_path_bear_gw": {
-      "p50": 4.48,
-      "p90": 3.35
+      "p50": 4.4763,
+      "p90": 3.3513
      }
     }
    },
@@ -6000,8 +6000,8 @@
     "curtailment_to_hold_share_of_large_load": 0.2343,
     "nerc_dc_added_since_summer_2026_gw": 3.35,
     "ours_added_since_summer_2026_gw": {
-     "p10": 1.13,
-     "p50": 2.03,
+     "p10": 1.125,
+     "p50": 2.025,
      "p90": 3.15
     },
     "curtailment_to_hold_on_our_path_mw": {
@@ -6018,9 +6018,9 @@
     "margin_no_large_load_curtailment": -0.0516,
     "curtailment_to_hold_reference_mw": 19380.0,
     "curtailment_to_hold_share_of_large_load": 0.5023,
-    "nerc_dc_added_since_summer_2026_gw": 7.74,
+    "nerc_dc_added_since_summer_2026_gw": 7.7417,
     "ours_added_since_summer_2026_gw": {
-     "p10": 2.81,
+     "p10": 2.8125,
      "p50": 5.25,
      "p90": 8.4
     },
@@ -6038,11 +6038,11 @@
     "margin_no_large_load_curtailment": -0.1029,
     "curtailment_to_hold_reference_mw": 26181.0,
     "curtailment_to_hold_share_of_large_load": 0.5731,
-    "nerc_dc_added_since_summer_2026_gw": 13.17,
+    "nerc_dc_added_since_summer_2026_gw": 13.175,
     "ours_added_since_summer_2026_gw": {
-     "p10": 4.88,
-     "p50": 9.11,
-     "p90": 14.59
+     "p10": 4.875,
+     "p50": 9.1125,
+     "p90": 14.5875
     },
     "curtailment_to_hold_on_our_path_mw": {
      "p10": 17881.0,
@@ -6058,11 +6058,11 @@
     "margin_no_large_load_curtailment": -0.1683,
     "curtailment_to_hold_reference_mw": 36021.0,
     "curtailment_to_hold_share_of_large_load": 0.6436,
-    "nerc_dc_added_since_summer_2026_gw": 18.61,
+    "nerc_dc_added_since_summer_2026_gw": 18.6083,
     "ours_added_since_summer_2026_gw": {
-     "p10": 7.13,
-     "p50": 13.42,
-     "p90": 21.34
+     "p10": 7.125,
+     "p50": 13.425,
+     "p90": 21.3375
     },
     "curtailment_to_hold_on_our_path_mw": {
      "p10": 24538.0,
@@ -6116,13 +6116,13 @@
  },
  "pjm": {
   "nerc_surplus_gw": {
-   "2027": 12.77,
-   "2028": 3.93,
-   "2029": -8.29
+   "2027": 12.7689,
+   "2028": 3.9281,
+   "2029": -8.288
   },
   "auction_short_gw_ucap": {
-   "2027/28": 6.52,
-   "2028/29": 6.83
+   "2027/28": 6.516,
+   "2028/29": 6.8313
   },
   "rri_tier1_gw": 8.3,
   "basis": "[I] NERC counts installed capacity plus Tier 1 (projects under construction or with signed agreements) against PJM's installed reserve requirement, on PJM's 2025 load forecast. The auction counts accredited (unforced) capacity that was offered, against the reliability requirement set for each auction. The auction is the binding test for PJM: it already clears short; NERC's numbers turn short in 2029. PJM's expedited projects (8.3 GW of Tier 1 summer capacity over seven years, NERC) are not in NERC's table."
@@ -6425,34 +6425,34 @@
    }
   },
   "pjm_room_p50_gw": {
-   "2027": 11.18,
-   "2028": 3.86,
-   "2029": -6.05,
-   "2030": -15.4
+   "2027": 11.1755,
+   "2028": 3.8609,
+   "2029": -6.0537,
+   "2030": -15.4003
   },
   "pjm_room_p90_gw": {
-   "2027": 9.86,
-   "2028": 0.67,
-   "2029": -11.75,
-   "2030": -24.25
+   "2027": 9.863,
+   "2028": 0.6734,
+   "2029": -11.7537,
+   "2030": -24.2503
   },
   "miso_room_p50_gw": {
-   "2027": 5.43,
-   "2028": 5.3,
-   "2029": 3.25,
-   "2030": -4.26
+   "2027": 5.4278,
+   "2028": 5.2992,
+   "2029": 3.2549,
+   "2030": -4.2621
   },
   "miso_room_p90_gw": {
-   "2027": 4.49,
-   "2028": 2.75,
-   "2029": -1.36,
-   "2030": -11.31
+   "2027": 4.4903,
+   "2028": 2.7492,
+   "2029": -1.3576,
+   "2030": -11.3121
   },
   "room_outside_pjm_miso_ercot_p50_gw": {
-   "2027": 45.26,
-   "2028": 42.82,
-   "2029": 34.99,
-   "2030": 27.58
+   "2027": 45.262,
+   "2028": 42.8196,
+   "2029": 34.9908,
+   "2030": 27.5804
   },
   "pjm_miso_share_of_our_grid_adds": {
    "2029": 0.4519,
@@ -6482,7 +6482,7 @@
   "hold": {
    "pjm": {
     "2028": {
-     "cut_gw": 3.67,
+     "cut_gw": 3.6667,
      "total_on": [
       26.7,
       36.1,
@@ -6493,7 +6493,7 @@
      "reconciled": 0.4523
     },
     "2029": {
-     "cut_gw": 7.67,
+     "cut_gw": 7.6667,
      "total_on": [
       27.6,
       35.7,
@@ -6504,7 +6504,7 @@
      "reconciled": 0.3932
     },
     "2030": {
-     "cut_gw": 8.67,
+     "cut_gw": 8.6667,
      "total_on": [
       27.6,
       36.7,
@@ -6517,7 +6517,7 @@
    },
    "pjm_and_miso": {
     "2028": {
-     "cut_gw": 3.67,
+     "cut_gw": 3.6667,
      "total_on": [
       26.7,
       36.1,
@@ -6528,7 +6528,7 @@
      "reconciled": 0.4424
     },
     "2029": {
-     "cut_gw": 10.04,
+     "cut_gw": 10.0417,
      "total_on": [
       25.8,
       33.3,
@@ -6539,7 +6539,7 @@
      "reconciled": 0.3124
     },
     "2030": {
-     "cut_gw": 13.54,
+     "cut_gw": 13.5417,
      "total_on": [
       24.0,
       31.9,
@@ -6586,13 +6586,13 @@
     }
    },
    "cut_pjm_gw": {
-    "2028": 3.67,
-    "2029": 7.67,
-    "2030": 8.67
+    "2028": 3.6667,
+    "2029": 7.6667,
+    "2030": 8.6667
    },
    "cut_miso_gw": {
-    "2029": 2.38,
-    "2030": 4.88
+    "2029": 2.375,
+    "2030": 4.875
    },
    "miso_held_july_peak_mw": {
     "2030": 3563.0,

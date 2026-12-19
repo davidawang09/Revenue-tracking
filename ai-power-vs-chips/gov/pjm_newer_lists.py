@@ -207,11 +207,19 @@ for key, name, lab, fn in CASES:
     res[key] = {"name": name, "label": lab, "room_on_our_path_gw": {}, "state": {}}
     for y in I["years"]:
         r50, r90 = fn(y, "p50"), fn(y, "p90")
-        res[key]["room_on_our_path_gw"][y] = {"p50": round(r50, 2), "p90": round(r90, 2)}
+        res[key]["room_on_our_path_gw"][y] = {"p50": r50, "p90": r90}   # raw: shown text rounds once (WP93); JSON keeps 4 decimals
         res[key]["state"][y] = {"p50": state(r50), "p90": state(r90)}
     res[key]["first_summer_short"] = {p: next((int(y) for y in I["years"] if res[key]["state"][y][p] == "short"), None) for p in ("p50", "p90")}
-credit_range = {k: {y: round(room(y, "nerc", "p50") + adds(y, "listed", SC[k]), 2) for y in I["years"]} for k in ("low", "central", "high")}
-with_slipped = {y: round(room(y, "nerc", "p50") + adds(y, "listed", SC["central"]) + h3["firm_shared_on_2025_list_mw"] / 1000.0, 2) for y in I["years"]}
+credit_range = {k: {y: room(y, "nerc", "p50") + adds(y, "listed", SC[k]) for y in I["years"]} for k in ("low", "central", "high")}
+with_slipped = {y: room(y, "nerc", "p50") + adds(y, "listed", SC["central"]) + h3["firm_shared_on_2025_list_mw"] / 1000.0 for y in I["years"]}
+
+def r4(o):
+    """JSON copy at 4 decimals; every shown number rounds once from the raw value (WP93)."""
+    if isinstance(o, dict):
+        return {k: r4(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [r4(v) for v in o]
+    return q(o, 4) if isinstance(o, float) else o
 
 # checks
 assert res["nerc"]["first_summer_short"] == {"p50": 2029, "p90": 2029}
@@ -254,11 +262,11 @@ out = {
     "rates": {"firm_not_started_12_24m": r1_firm, "storage_not_started_12_24m": r1_sto,
               "firm_not_started_two_years_on": r2_firm, "storage_not_started_two_years_on": r2_sto,
               "storage_credit": SC, "pjm_retirements_on_time": ret_on_time},
-    "adds_gw": {y: {"listed": round(adds(y, "listed", SC["central"]), 2), "rates": round(adds(y, "rates", SC["central"]), 2)} for y in I["years"]},
-    "cases": res,
-    "listed_storage_credit_range_p50_gw": credit_range,
-    "listed_with_slipped_units_p50_gw": with_slipped,
-    "new_capacity_for_2029_30_gw": round(new_for_2029_30_gw, 2),
+    "adds_gw": {y: {"listed": q(adds(y, "listed", SC["central"]), 4), "rates": q(adds(y, "rates", SC["central"]), 4)} for y in I["years"]},
+    "cases": r4(res),
+    "listed_storage_credit_range_p50_gw": r4(credit_range),
+    "listed_with_slipped_units_p50_gw": r4(with_slipped),
+    "new_capacity_for_2029_30_gw": q(new_for_2029_30_gw, 4),
     "queue_stats": QS,
     "nerc_later_tier1_gw": later,
 }
@@ -304,12 +312,12 @@ L += ["", "Storage credit in the as-dated case (P50, 2029 / 2030): " + "; ".join
       "- NERC (page 17): since its 2025 data submittal, PJM projected 8.3 GW more Tier 1 summer capacity over seven years; many of these projects continue to be slowed or stopped. The Reliability Resource Initiative attracted 11,000 MW of nameplate (page 17); its projects were not far enough along to include (page 8).",
       "", "## Rates and credit [E]", "",
       f"- Not started, due in 12-24 months, on time: firm {r1_firm:.1%}, storage {r1_sto:.1%}. Due within 12 months, operating two years on: firm {r2_firm:.1%}, storage {r2_sto:.1%}. Storage credit {int(SC['central']*100)}% ({int(SC['low']*100)}-{int(SC['high']*100)}%). PJM's planned retirements on time: {ret_on_time:.1%}.",
-      f"- Added to NERC's resources (GW; as dated / at the rates): 2029 {gwf(out['adds_gw']['2029']['listed'], 2)} / {gwf(out['adds_gw']['2029']['rates'], 2)}; 2030 {gwf(out['adds_gw']['2030']['listed'], 2)} / {gwf(out['adds_gw']['2030']['rates'], 2)}.",
+      f"- Added to NERC's resources (GW; as dated / at the rates): 2029 {gwf(adds('2029', 'listed', SC['central']), 2)} / {gwf(adds('2029', 'rates', SC['central']), 2)}; 2030 {gwf(adds('2030', 'listed', SC['central']), 2)} / {gwf(adds('2030', 'rates', SC['central']), 2)}.",
       "", "## Reading", ""] + [f"- {r}" for r in out["reading"]] + ["", "## Bases", ""] + [f"- {b}" for b in out["basis"]] + ["", "## Signposts", ""] + [f"- {s}" for s in out["signposts"]]
 md = "\n".join(L) + "\n"
 txt = json.dumps(out, ensure_ascii=False).lower() + md.lower()
 assert not any(t in txt for t in TOK), "a name token reached the outputs"
 json.dump(out, open(out_p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 open(os.path.splitext(out_p)[0] + ".md", "w", encoding="utf-8").write(md)
-print(json.dumps({k: {"2029": res[k]["room_on_our_path_gw"]["2029"], "2030": res[k]["room_on_our_path_gw"]["2030"], "first": res[k]["first_summer_short"]} for k in res}))
+print(json.dumps({k: {"2029": out["cases"][k]["room_on_our_path_gw"]["2029"], "2030": out["cases"][k]["room_on_our_path_gw"]["2030"], "first": res[k]["first_summer_short"]} for k in res}))
 print("adds", out["adds_gw"], "new_for_2029_30", out["new_capacity_for_2029_30_gw"], "with_slipped", with_slipped, "eit_check", bool(eit_check))

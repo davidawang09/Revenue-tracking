@@ -10,7 +10,7 @@ NERC's 2025 LTRA (WP88) leaves out MISO's ERAS and SPP's expedited projects. EIA
 | Newer list as dated: EIA's shared-grid firm units new since October 2025, dated by July of the summer, and new storage at half credit | E | 8.5 | 3.9 | 4.8 | −2.3 | none to 2030 / 2030 |
 | Newer list at WP87's arrival rates by status | E | 7.4 | 2.8 | 2.7 | −4.3 | none to 2030 / 2030 |
 | At the arrival rates, firm units only (storage with signed agreements may already be in NERC's Tier 1) | E | 6.1 | 1.5 | 1.2 | −5.9 | none to 2030 / 2030 |
-| As dated, and planned retirements a year late (WP88's case) | E | 9.8 | 5.2 | 8.5 | 1.4 | none to 2030 / none to 2030 |
+| As dated, and planned retirements a year late (WP88's case) | E | 9.8 | 5.2 | 8.4 | 1.4 | none to 2030 / none to 2030 |
 | At the arrival rates, and planned retirements a year late | E | 8.7 | 4.1 | 6.4 | −0.6 | none to 2030 / 2030 |
 | Upper bound: NERC's own figures for the expedited projects, in full by the year | S | 11.9 | 7.2 | 15.7 | 8.7 | none to 2030 / none to 2030 |
 
