@@ -1,0 +1,974 @@
+{
+ "about": "MISO's and SPP's expedited projects and EIA's newer list against NERC's 2029-2030 shortfall on our data-center path (WP92). Totals only.",
+ "label": "F (NERC's text, EIA-860M October 2025 and 2026 lists); E (counting rules, storage credit, arrival rates, cases); S (NERC's expedited figures in full by the year); I (reading)",
+ "as_of": "2026-12-19",
+ "sources": {
+  "nerc_ltra": {
+   "url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf",
+   "what": "NERC, 2025 Long-Term Reliability Assessment (published 2026-01-29); MISO text on pages 9, 15, 16, 34, 43 and 47, SPP text on pages 20, 34 and 62; local copy data/nerc_ltra_20261218/nerc_ltra_2025.pdf. The script checks each quote against its page when the PDF path is given.",
+   "label": "F"
+  },
+  "eia860m_2026": {
+   "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
+   "what": "EIA-860M, October 2026 list (planned sheet), read for MISO's and SPP's units; local copy data/wp87_eia860m/october_generator2026.xlsx.",
+   "label": "F"
+  },
+  "eia860m_2025": {
+   "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/october_generator2025.xlsx",
+   "what": "EIA-860M, October 2025 list (planned sheet): units on it are not new; local copy data/wp87_eia860m/october_generator2025.xlsx.",
+   "label": "F"
+  }
+ },
+ "nerc_quotes_checked_against_pdf": true,
+ "nerc_quotes": [
+  {
+   "id": "expedited_not_in",
+   "page": 9,
+   "quote": "Most new resources brought in through recently approved expedited resource programs are not included in the 2025 LTRA risk assessment.",
+   "label": "F"
+  },
+  {
+   "id": "miso_eras_not_in",
+   "page": 15,
+   "quote": "ERAS projects are not in the model for the 2025 LTRA. If ERAS projects come in as currently planned, the projected reserve margin shortfall would be eliminated.",
+   "label": "F"
+  },
+  {
+   "id": "miso_small_gas",
+   "page": 15,
+   "quote": "Projections for resource additions are predominantly solar PV, with some battery and wind resources. The small amounts of natural-gas-fired generation in signed interconnection agreements do not offset planned generator retirements",
+   "label": "F"
+  },
+  {
+   "id": "miso_eras_2030",
+   "page": 16,
+   "quote": "The additional summer on-peak capacity from ERAS is expected to grow to over 20 GW by summer 2030.",
+   "value_gw": 20,
+   "label": "F"
+  },
+  {
+   "id": "miso_eras_winter",
+   "page": 16,
+   "quote": "approximately 8.6 GW of winter on-peak capacity anticipated by 2028–29 reaches operation as projected",
+   "value_gw": 8.6,
+   "label": "F"
+  },
+  {
+   "id": "miso_eras_2026_ltra",
+   "page": 16,
+   "quote": "The latest ERAS projects, along with current load forecasts and resource projections as of July 2026, will be included in the input data for the 2026 LTRA",
+   "label": "F"
+  },
+  {
+   "id": "miso_eras_round_one",
+   "page": 34,
+   "quote": "Round one selections for MISO’s ERAS include approximately 4 GW of natural-gas-fired additions out of the 20 GW submitted to date",
+   "value_gw": 4,
+   "label": "F"
+  },
+  {
+   "id": "spp_expedited_9gw_winter",
+   "page": 34,
+   "quote": "SPP’s Expedited Resource Adequacy Study includes approximately 9 GW of natural-gas-fired winter capacity additions in its interconnection queue",
+   "value_gw": 9,
+   "label": "F"
+  },
+  {
+   "id": "expedited_before_2030",
+   "page": 34,
+   "quote": "Most of these expedited additions that have been selected across all three programs have applied to come on-line before 2030.",
+   "label": "F"
+  },
+  {
+   "id": "miso_deficit_2030",
+   "page": 43,
+   "quote": "if historical rates of resource additions continue, a deficit of resources beginning in Summer 2030 may be realized",
+   "label": "F"
+  },
+  {
+   "id": "miso_eras_30gw_studied",
+   "page": 43,
+   "quote": "As of December 2025, around 30 GW of new capacity is being studied through the ERAS process.",
+   "value_gw": 30,
+   "label": "F"
+  },
+  {
+   "id": "miso_tier1_ramp",
+   "page": 47,
+   "quote": "Tier 1 resources describe the expected integration rate of currently signed generator interconnection agreements (GIA) over a three-year delay ramp",
+   "label": "F"
+  },
+  {
+   "id": "spp_above_rml",
+   "page": 20,
+   "quote": "SPP’s ARMs are projected to remain above RMLs until after 2030",
+   "label": "F"
+  },
+  {
+   "id": "spp_expedited_gas",
+   "page": 62,
+   "quote": "Nearly 8 GW of natural-gas-fired generator capacity, 2.2 GW nameplate in solar, and 1.8 GW nameplate in batteries have been added to SPP’s Tier 2 queue since",
+   "value_gw": 8,
+   "label": "F"
+  },
+  {
+   "id": "spp_expedited_not_in",
+   "page": 62,
+   "quote": "July and are not reflected in this year’s LTRA.",
+   "label": "F"
+  },
+  {
+   "id": "spp_first_agreements",
+   "page": 62,
+   "quote": "SPP anticipates the first interconnection agreements for Expedited Resource Adequacy Study projects will be signed in early 2026",
+   "label": "F"
+  },
+  {
+   "id": "spp_coal_to_gas",
+   "page": 62,
+   "quote": "a number of resources identified in 2024 as being set to retire are now being converted to new fuel, mostly coal to gas",
+   "label": "F"
+  }
+ ],
+ "eia_oct_2026": {
+  "MISO": {
+   "windows": {
+    "to_jul_2028": "by July 2028",
+    "aug_2028_to_jul_2029": "August 2028 to July 2029",
+    "aug_2029_to_jul_2030": "August 2029 to July 2030",
+    "after_jul_2030": "after July 2030"
+   },
+   "by_window_mw": {
+    "to_jul_2028": {
+     "firm_shared_mw": 3790.8,
+     "firm_shared_new_mw": 1972.4,
+     "firm_shared_new_by_group_mw": {
+      "gas, combined cycle": 0.0,
+      "gas, turbines and engines": 1968.3,
+      "nuclear": 0.0,
+      "other firm": 4.1
+     },
+     "firm_shared_new_by_status_mw": {
+      "build_late": 0.0,
+      "build_early": 2.5,
+      "approved": 384.8,
+      "not_started": 1585.1
+     },
+     "storage_mw": 3490.0,
+     "storage_new_mw": 2470.2,
+     "solar_new_mw": 4683.4
+    },
+    "aug_2028_to_jul_2029": {
+     "firm_shared_mw": 4421.8,
+     "firm_shared_new_mw": 1489.7,
+     "firm_shared_new_by_group_mw": {
+      "gas, combined cycle": 714.7,
+      "gas, turbines and engines": 775.0,
+      "nuclear": 0.0,
+      "other firm": 0.0
+     },
+     "firm_shared_new_by_status_mw": {
+      "build_late": 0.0,
+      "build_early": 714.7,
+      "approved": 0.0,
+      "not_started": 775.0
+     },
+     "storage_mw": 1170.0,
+     "storage_new_mw": 1170.0,
+     "solar_new_mw": 4210.0
+    },
+    "aug_2029_to_jul_2030": {
+     "firm_shared_mw": 5328.8,
+     "firm_shared_new_mw": 3416.4,
+     "firm_shared_new_by_group_mw": {
+      "gas, combined cycle": 2206.4,
+      "gas, turbines and engines": 1210.0,
+      "nuclear": 0.0,
+      "other firm": 0.0
+     },
+     "firm_shared_new_by_status_mw": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 3416.4
+     },
+     "storage_mw": 630.0,
+     "storage_new_mw": 630.0,
+     "solar_new_mw": 980.0
+    },
+    "after_jul_2030": {
+     "firm_shared_mw": 5448.5,
+     "firm_shared_new_mw": 4448.5,
+     "firm_shared_new_by_group_mw": {
+      "gas, combined cycle": 4422.7,
+      "gas, turbines and engines": 0.0,
+      "nuclear": 0.0,
+      "other firm": 25.8
+     },
+     "firm_shared_new_by_status_mw": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 4448.5
+     },
+     "storage_mw": 0.0,
+     "storage_new_mw": 0.0,
+     "solar_new_mw": 260.0
+    }
+   },
+   "new_firm_dated_by_july_mw": {
+    "2029": {
+     "firm": 3462.1,
+     "storage": 3640.2
+    },
+    "2030": {
+     "firm": 6878.5,
+     "storage": 4270.2
+    }
+   },
+   "new_firm_at_rates_mw": {
+    "2029": {
+     "firm": 2811.6,
+     "storage": 2730.1
+    },
+    "2030": {
+     "firm": 5414.6,
+     "storage": 3164.8
+    }
+   },
+   "new_firm_by_status_dated_by_july_mw": {
+    "2029": {
+     "build_late": 0.0,
+     "build_early": 717.2,
+     "approved": 384.8,
+     "not_started": 2360.1
+    },
+    "2030": {
+     "build_late": 0.0,
+     "build_early": 717.2,
+     "approved": 384.8,
+     "not_started": 5776.5
+    }
+   },
+   "new_firm_overdue_mw": 0.0,
+   "not_started_share_of_new_firm_by_july_2030": 0.8398,
+   "new_firm_by_july_2030_at_running_plants_mw": 1523.7,
+   "new_firm_by_july_2030_at_plants_with_coal_to_retire_mw": 1521.2
+  },
+  "SPP": {
+   "windows": {
+    "to_jul_2028": "by July 2028",
+    "aug_2028_to_jul_2029": "August 2028 to July 2029",
+    "aug_2029_to_jul_2030": "August 2029 to July 2030",
+    "after_jul_2030": "after July 2030"
+   },
+   "by_window_mw": {
+    "to_jul_2028": {
+     "firm_shared_mw": 1427.6,
+     "firm_shared_new_mw": 124.9,
+     "firm_shared_new_by_group_mw": {
+      "gas, combined cycle": 0.0,
+      "gas, turbines and engines": 102.2,
+      "nuclear": 0.0,
+      "other firm": 22.7
+     },
+     "firm_shared_new_by_status_mw": {
+      "build_late": 49.7,
+      "build_early": 72.2,
+      "approved": 0.0,
+      "not_started": 3.0
+     },
+     "storage_mw": 1235.6,
+     "storage_new_mw": 1204.6,
+     "solar_new_mw": 1212.9
+    },
+    "aug_2028_to_jul_2029": {
+     "firm_shared_mw": 4606.2,
+     "firm_shared_new_mw": 1400.0,
+     "firm_shared_new_by_group_mw": {
+      "gas, combined cycle": 0.0,
+      "gas, turbines and engines": 1400.0,
+      "nuclear": 0.0,
+      "other firm": 0.0
+     },
+     "firm_shared_new_by_status_mw": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 515.4,
+      "not_started": 884.6
+     },
+     "storage_mw": 548.9,
+     "storage_new_mw": 548.9,
+     "solar_new_mw": 900.0
+    },
+    "aug_2029_to_jul_2030": {
+     "firm_shared_mw": 3593.9,
+     "firm_shared_new_mw": 1749.4,
+     "firm_shared_new_by_group_mw": {
+      "gas, combined cycle": 1270.2,
+      "gas, turbines and engines": 479.2,
+      "nuclear": 0.0,
+      "other firm": 0.0
+     },
+     "firm_shared_new_by_status_mw": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 1749.4
+     },
+     "storage_mw": 200.0,
+     "storage_new_mw": 200.0,
+     "solar_new_mw": 200.0
+    },
+    "after_jul_2030": {
+     "firm_shared_mw": 0.0,
+     "firm_shared_new_mw": 0.0,
+     "firm_shared_new_by_group_mw": {
+      "gas, combined cycle": 0.0,
+      "gas, turbines and engines": 0.0,
+      "nuclear": 0.0,
+      "other firm": 0.0
+     },
+     "firm_shared_new_by_status_mw": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 0.0
+     },
+     "storage_mw": 200.0,
+     "storage_new_mw": 200.0,
+     "solar_new_mw": 0.0
+    }
+   },
+   "new_firm_dated_by_july_mw": {
+    "2029": {
+     "firm": 1524.9,
+     "storage": 1753.5
+    },
+    "2030": {
+     "firm": 3274.3,
+     "storage": 1953.5
+    }
+   },
+   "new_firm_at_rates_mw": {
+    "2029": {
+     "firm": 1179.2,
+     "storage": 1037.0
+    },
+    "2030": {
+     "firm": 2505.9,
+     "storage": 1233.7
+    }
+   },
+   "new_firm_by_status_dated_by_july_mw": {
+    "2029": {
+     "build_late": 49.7,
+     "build_early": 72.2,
+     "approved": 515.4,
+     "not_started": 887.6
+    },
+    "2030": {
+     "build_late": 49.7,
+     "build_early": 72.2,
+     "approved": 515.4,
+     "not_started": 2637.0
+    }
+   },
+   "new_firm_overdue_mw": 0.0,
+   "not_started_share_of_new_firm_by_july_2030": 0.8054,
+   "new_firm_by_july_2030_at_running_plants_mw": 1828.7,
+   "new_firm_by_july_2030_at_plants_with_coal_to_retire_mw": 0.0
+  }
+ },
+ "nerc_tier1": {
+  "MISO": {
+   "tier1_mw": {
+    "2026": 5576.0,
+    "2027": 13339.0,
+    "2028": 21350.0,
+    "2029": 24631.0,
+    "2030": 26027.0
+   },
+   "rise_after_2028_mw": {
+    "2029": 3281.0,
+    "2030": 4677.0
+   }
+  },
+  "SPP": {
+   "tier1_mw": {
+    "2026": 1808.0,
+    "2027": 3020.0,
+    "2028": 3685.0,
+    "2029": 4251.0,
+    "2030": 4815.0
+   },
+   "rise_after_2028_mw": {
+    "2029": 566.0,
+    "2030": 1130.0
+   }
+  }
+ },
+ "rates": {
+  "near": {
+   "firm_by_status": {
+    "build_late": 0.9939,
+    "build_early": 0.6991,
+    "approved": 0.9491,
+    "not_started": 0.6444
+   },
+   "storage_by_status": {
+    "build_late": 0.9608,
+    "build_early": 0.9361,
+    "approved": 0.4991,
+    "not_started": 0.2084
+   }
+  },
+  "far": {
+   "firm_by_status": {
+    "build_late": 0.9939,
+    "build_early": 0.9386,
+    "approved": 0.826,
+    "not_started": 0.9415
+   },
+   "storage_by_status": {
+    "build_late": 0.9608,
+    "build_early": 0.85,
+    "approved": 0.9019,
+    "not_started": 0.3634
+   }
+  },
+  "storage_credit": {
+   "central": 0.5,
+   "low": 0.3,
+   "high": 0.8,
+   "basis": "[E] Peak credit for batteries and pumped storage is our assumption: grid operators credit storage at different shares, and the share falls as more storage is added. We show 50% and test 30% and 80%."
+  },
+  "basis": "[E] WP87's measured arrival rates by status (gov/out/eia_pipeline.json, fate). A unit dated in the 12 months to July of the summer takes the rate for units due in 12-24 months on the October 2024 list and operating by October 2026; a unit dated earlier takes the rate for units due within 12 months and operating two years on. A status with no measured rate in the first cohort (late construction) takes its two-years-on rate."
+ },
+ "adds_gw": {
+  "MISO": {
+   "2029": {
+    "listed": 5.28,
+    "rates": 4.18,
+    "rates_firm_only": 2.81,
+    "expedited_upper_bound": 8.6
+   },
+   "2030": {
+    "listed": 9.01,
+    "rates": 7.0,
+    "rates_firm_only": 5.41,
+    "expedited_upper_bound": 20.0
+   }
+  },
+  "SPP": {
+   "2029": {
+    "listed": 2.4,
+    "rates": 1.7,
+    "rates_firm_only": 1.18,
+    "expedited_upper_bound": 8.9
+   },
+   "2030": {
+    "listed": 4.25,
+    "rates": 3.12,
+    "rates_firm_only": 2.51,
+    "expedited_upper_bound": 8.9
+   }
+  }
+ },
+ "cases": {
+  "MISO": {
+   "nerc": {
+    "name": "NERC as printed (WP88)",
+    "label": "F/E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 3.25,
+      "p90": -1.36
+     },
+     "2030": {
+      "p50": -4.26,
+      "p90": -11.31
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "short"
+     },
+     "2030": {
+      "p50": "short",
+      "p90": "short"
+     }
+    },
+    "first_summer_short": {
+     "p50": 2030,
+     "p90": 2029
+    }
+   },
+   "listed": {
+    "name": "Newer list as dated: EIA's shared-grid firm units new since October 2025, dated by July of the summer, and new storage at half credit",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 8.5322,
+      "p90": 3.9222
+     },
+     "2030": {
+      "p50": 4.7536,
+      "p90": -2.2964
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "short"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": 2030
+    }
+   },
+   "rates": {
+    "name": "Newer list at WP87's arrival rates by status",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 7.4266,
+      "p90": 2.8166
+     },
+     "2030": {
+      "p50": 2.737,
+      "p90": -4.313
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "short"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": 2030
+    }
+   },
+   "rates_firm_only": {
+    "name": "At the arrival rates, firm units only (storage with signed agreements may already be in NERC's Tier 1)",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 6.0616,
+      "p90": 1.4516
+     },
+     "2030": {
+      "p50": 1.1546,
+      "p90": -5.8954
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "short"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": 2030
+    }
+   },
+   "listed_retire_late": {
+    "name": "As dated, and planned retirements a year late (WP88's case)",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 9.8022,
+      "p90": 5.1922
+     },
+     "2030": {
+      "p50": 8.4536,
+      "p90": 1.4036
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "room"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": null
+    }
+   },
+   "rates_retire_late": {
+    "name": "At the arrival rates, and planned retirements a year late",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 8.6966,
+      "p90": 4.0866
+     },
+     "2030": {
+      "p50": 6.437,
+      "p90": -0.613
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "short"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": 2030
+    }
+   },
+   "nerc_expedited": {
+    "name": "Upper bound: NERC's own figures for the expedited projects, in full by the year",
+    "label": "S",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 11.85,
+      "p90": 7.24
+     },
+     "2030": {
+      "p50": 15.74,
+      "p90": 8.69
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "room"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": null
+    }
+   }
+  },
+  "SPP": {
+   "nerc": {
+    "name": "NERC as printed (WP88)",
+    "label": "F/E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 3.29,
+      "p90": 0.96
+     },
+     "2030": {
+      "p50": 1.77,
+      "p90": -1.79
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "short"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": 2030
+    }
+   },
+   "listed": {
+    "name": "Newer list as dated: EIA's shared-grid firm units new since October 2025, dated by July of the summer, and new storage at half credit",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 5.6917,
+      "p90": 3.3617
+     },
+     "2030": {
+      "p50": 6.0211,
+      "p90": 2.4611
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "room"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": null
+    }
+   },
+   "rates": {
+    "name": "Newer list at WP87's arrival rates by status",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 4.9877,
+      "p90": 2.6577
+     },
+     "2030": {
+      "p50": 4.8927,
+      "p90": 1.3327
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "room"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": null
+    }
+   },
+   "rates_firm_only": {
+    "name": "At the arrival rates, firm units only (storage with signed agreements may already be in NERC's Tier 1)",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 4.4692,
+      "p90": 2.1392
+     },
+     "2030": {
+      "p50": 4.2759,
+      "p90": 0.7159
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "room"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": null
+    }
+   },
+   "listed_retire_late": {
+    "name": "As dated, and planned retirements a year late (WP88's case)",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 5.7516,
+      "p90": 3.4317
+     },
+     "2030": {
+      "p50": 6.0211,
+      "p90": 2.4611
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "room"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": null
+    }
+   },
+   "rates_retire_late": {
+    "name": "At the arrival rates, and planned retirements a year late",
+    "label": "E",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 5.0477,
+      "p90": 2.7277
+     },
+     "2030": {
+      "p50": 4.8927,
+      "p90": 1.3327
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "room"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": null
+    }
+   },
+   "nerc_expedited": {
+    "name": "Upper bound: NERC's own figures for the expedited projects, in full by the year",
+    "label": "S",
+    "room_on_our_path_gw": {
+     "2029": {
+      "p50": 12.19,
+      "p90": 9.86
+     },
+     "2030": {
+      "p50": 10.67,
+      "p90": 7.11
+     }
+    },
+    "state": {
+     "2029": {
+      "p50": "room",
+      "p90": "room"
+     },
+     "2030": {
+      "p50": "room",
+      "p90": "room"
+     }
+    },
+    "first_summer_short": {
+     "p50": null,
+     "p90": null
+    }
+   }
+  }
+ },
+ "breakeven_gw": {
+  "MISO": {
+   "2029": {
+    "p50": 0.0,
+    "p90": 1.36
+   },
+   "2030": {
+    "p50": 4.26,
+    "p90": 11.31
+   }
+  },
+  "SPP": {
+   "2029": {
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "2030": {
+    "p50": 0.0,
+    "p90": 1.79
+   }
+  }
+ },
+ "listed_storage_credit_range_p50_gw": {
+  "MISO": {
+   "low": {
+    "2029": 7.8042,
+    "2030": 3.8996
+   },
+   "central": {
+    "2029": 8.5322,
+    "2030": 4.7536
+   },
+   "high": {
+    "2029": 9.6243,
+    "2030": 6.0347
+   }
+  },
+  "SPP": {
+   "low": {
+    "2029": 5.3409,
+    "2030": 5.6303
+   },
+   "central": {
+    "2029": 5.6917,
+    "2030": 6.0211
+   },
+   "high": {
+    "2029": 6.2177,
+    "2030": 6.6071
+   }
+  }
+ },
+ "wp91_overlap_rule_gw": {
+  "MISO": {
+   "2029": {
+    "p50": 3.25,
+    "p90": -1.36
+   },
+   "2030": {
+    "p50": -3.5224,
+    "p90": -10.5724
+   }
+  },
+  "SPP": {
+   "2029": {
+    "p50": 3.9032,
+    "p90": 1.5732
+   },
+   "2030": {
+    "p50": 3.1459,
+    "p90": -0.4141
+   }
+  }
+ },
+ "more_firm_needed_for_miso_2030_p90_gw": {
+  "as_dated": 2.2964,
+  "at_rates_not_started": 6.693
+ },
+ "reading": [
+  "[F] NERC leaves the expedited projects out of its 2025 model (page 9). For MISO it says ERAS adds over 20 GW of summer on-peak capacity by summer 2030 and that, if the projects come in as planned, MISO's reserve-margin shortfall goes away (pages 15-16). For SPP, nearly 8 GW of gas, 2.2 GW of solar and 1.8 GW of batteries joined its queue after July 2025 and are not in the 2025 model (page 62).",
+  "[F] EIA's October 2026 list already holds 6.88 GW of MISO shared-grid firm units dated by July 2030 that were not on its list a year earlier (3.42 GW of them dated August 2029 to July 2030), and 3.27 GW in SPP; 84% and 81% of it was not started in October 2026. Almost all of it is gas.",
+  "[I] MISO: with the newer list, 2030 has 1.2-4.8 GW of room on our P50 path (NERC as printed: 4.3 GW short), and the 2029 P90 gap (1.4 GW) closes. At P90 MISO is still 2.3-5.9 GW short in 2030 (NERC: 11.3 GW); only NERC's own ERAS figure, in full, leaves room (8.7 GW). MISO's first summer short moves from 2030 at P50 and 2029 at P90 to none at P50 and 2030 at P90 (as dated and at the rates).",
+  "[I] SPP: the newer list turns NERC's 2030 P90 shortfall (1.8 GW) into 0.7-2.5 GW of room; SPP has room to 2030 at P50 and P90 in every case, in line with NERC's view that SPP's margins stay above its reference level until after 2030 (page 20).",
+  "[I] With WP91, PJM is the one large region still short from 2029 on every list. MISO's 2030 question is whether the new gas arrives on time, not how much is planned: 84% of it was not started in October 2026, and WP87's rates put 64% of such units on time.",
+  "[I] No model change: the model is national, and the call for 2029-2030 already has chips as the limit in most runs. More room in MISO and SPP supports that, and it says where the 2029-2030 build can go when PJM cannot take it."
+ ],
+ "basis": [
+  "[E] Room is NERC's: GW of summer peak load at each region's reference margin, less our data-center load above the data-center growth that NERC's forecast holds (WP88). The newer list adds net summer MW: firm units in full, storage at the WP87 credit (50%; 30% and 80% tested). Solar and wind are not counted.",
+  "[E] New means not on EIA's October 2025 list (plant and generator codes). NERC collected its data in mid-2025 and says MISO's signed-agreement additions are predominantly solar with only small amounts of gas (page 15), so the new gas is outside its Tier 1. WP91's stricter rule (less NERC's own Tier 1 rise after 2028) leaves MISO's 2029 adds at nothing and MISO 3.5 GW short in 2030 at P50, and SPP 0.4 GW short in 2030 at P90.",
+  "[E] Replacements: 1.52 GW of MISO's new firm units dated by July 2030 sit at plants whose coal units are planned to retire (none in SPP). NERC's resources already drop for those retirements, so the units add in the dated cases; in the late-retirement cases both may not run at once, so those cases may overstate MISO by up to that much (MISO's 2030 P90 room as dated with retirements late would be −0.1 GW).",
+  "[E] Arrival rates by status, from WP87's cohorts: a unit dated in the 12 months to July of the summer takes the 12-24 month rate (firm not started 64%, approved 95%, early construction 70%; storage not started 21%); a unit dated earlier takes the two-years-on rate (firm not started 94%). A status with no measured near rate takes its two-years-on rate.",
+  "[S] The upper bound adds NERC's own expedited figures in full: MISO 8.6 GW in 2029 (NERC's winter 2028-29 figure) and 20 GW in 2030; SPP 8 GW of gas and 1.8 GW of batteries at half credit by the year (NERC gives no dates)."
+ ],
+ "signposts": [
+  "EIA-860M November 2026 data (23 December 2026), then monthly: MISO's and SPP's new firm units for 2029-2030 move from not started to approved or building, or slip past July of their summer.",
+  "NERC's 2026 LTRA (about January 2027): MISO's ERAS projects (input data as of July 2026) and SPP's expedited projects with signed agreements in Tier 1, and MISO's 2030 margin with them.",
+  "MISO's 2030 gap at P90 (2.3-5.9 GW on the newer list): it closes if about 2.3 GW more firm units dated by July 2030 join EIA's list and arrive as dated (6.7 GW at the arrival rate for units not yet started), or if NERC's own ERAS figure proves right."
+ ]
+}

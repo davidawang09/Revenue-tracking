@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 58,
- "n_files": 332,
+ "n_assets": 59,
+ "n_files": 336,
  "assets": [
   {
    "id": "sites_epoch",
@@ -908,6 +908,60 @@
     "gov/inputs/pjm_newer_lists.json::eit.requests": 4,
     "gov/out/pjm_newer_lists.json::cases": 6,
     "gov/out/pjm_newer_lists.json::reading": 6
+   },
+   "last_commit": "2026-12-19",
+   "access_check": null
+  },
+  {
+   "id": "gov_miso_spp_newer_lists",
+   "ws": "gov",
+   "title": "MISO's and SPP's expedited projects and EIA's newer list against NERC's 2029-2030 shortfall: EIA-860M shared-grid firm units and storage new since October 2025 in MISO and SPP, at WP87's arrival rates, against NERC's room on our path, with NERC's own expedited figures as the upper bound (WP92)",
+   "side": "power",
+   "link": "grid power",
+   "record": "EIA-860M MISO and SPP planned units x window (by July 2028; August 2028 to July 2029; August 2029 to July 2030; after) x group x status x whether new on the list since October 2025 (totals only), with units at running plants and at plants with coal units to retire; NERC text facts x page (each checked against the PDF); NERC Tier 1 by year; case (NERC as printed; newer list as dated; at WP87's arrival rates; at the rates, firm only; dated cases with retirements a year late; NERC's expedited figures in full) x region x summer 2029-2030 x our P50 and P90 path (room at the reference margin, first summer short); storage-credit and overlap-rule sensitivities",
+   "count": [
+    "gov/inputs/miso_spp_newer_lists.json::nerc_quotes",
+    "gov/out/miso_spp_newer_lists.json::reading",
+    "gov/out/miso_spp_newer_lists.json::signposts"
+   ],
+   "paths": [
+    "gov/miso_spp_newer_lists.py",
+    "gov/inputs/miso_spp_newer_lists.json",
+    "gov/out/miso_spp_newer_lists.json",
+    "gov/out/miso_spp_newer_lists.md"
+   ],
+   "source": "EIA-860M October 2025 and 2026 lists (planned and operating sheets); NERC 2025 Long-Term Reliability Assessment (pages 9, 15, 16, 20, 34, 43, 47 and 62); WP87 arrival rates and storage credit; WP88 MISO and SPP room",
+   "source_type": "government (EIA-860M), reliability body (annual assessment), model outputs",
+   "host": "www.eia.gov, www.nerc.com",
+   "access": "open",
+   "as_of": "2026-12-19",
+   "label": "F / E / I / S",
+   "gap": "MISO's and SPP's own expedited lists are not read: the MISO site refuses plain requests and no SPP list is known, so the newer list is EIA's, and NERC's expedited figures (over 20 GW for MISO by 2030; nearly 8 GW of gas for SPP) are an undated upper bound. Units new on EIA's list since October 2025 are taken to be outside NERC's mid-2025 data; WP91's stricter rule is shown as a sensitivity. 1.52 GW of MISO's new units sit at plants whose coal units are to retire, so the late-retirement cases may overstate MISO. Rates come from units due 12-24 months out; no cohort measures 24-36 months. Solar and wind are not counted; storage credit (50%) is our assumption. Totals only; no plant, owner or county names.",
+   "feeds": "WS19 regional check (where and when grid power runs out in MISO and SPP, 2029-2030); chain step 7 and the reserve-margin section of the main tab; signposts (EIA-860M monthly, NERC's 2026 assessment); reads the WP87 and WP88 outputs and feeds nothing back to the model",
+   "files": [
+    {
+     "path": "gov/inputs/miso_spp_newer_lists.json",
+     "what": "The 17 NERC quotes with pages, NERC's expedited figures for the upper bound, the check values for EIA's list, the arrival-rate cohorts, the summer month and the years"
+    },
+    {
+     "path": "gov/miso_spp_newer_lists.py",
+     "what": "MISO's and SPP's expedited projects and EIA's newer list (EIA-860M October 2025 and 2026 planned units new on the list, NERC's 2025 LTRA text checked against its pages) against NERC's 2029-2030 MISO and SPP shortfall on our data-center path: cases as dated, at WP87's arrival rates, firm only, with retirements a year late, and NERC's expedited figures as an upper bound; totals only, no names (WP92)"
+    },
+    {
+     "path": "gov/out/miso_spp_newer_lists.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/miso_spp_newer_lists.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 75810,
+   "record_counts": {
+    "gov/inputs/miso_spp_newer_lists.json::nerc_quotes": 17,
+    "gov/out/miso_spp_newer_lists.json::reading": 6,
+    "gov/out/miso_spp_newer_lists.json::signposts": 3
    },
    "last_commit": null,
    "access_check": null

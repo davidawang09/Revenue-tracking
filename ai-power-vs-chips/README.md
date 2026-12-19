@@ -4754,6 +4754,121 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### MISO's and SPP's expedited projects and EIA's newer list against NERC's 2029-2030 shortfall (WP92; 2026-12-19)
+
+Result [I]: with the units new on EIA's list, MISO has room on our P50 path
+to 2030 and SPP has room at P50 and P90; PJM is now the one large region
+short from 2029 on every list. NERC's 2025 assessment puts MISO 4.3 GW short
+of its reference margin on our P50 path in summer 2030 (and 1.4 GW short at
+P90 in 2029) and SPP 1.8 GW short at P90 in 2030 (WP88), but it leaves out
+both regions' expedited projects. On EIA's newer list MISO has 1.2-4.8 GW of
+room in 2030 at P50 and is 2.3-5.9 GW short at P90; SPP's 2030 P90 gap turns
+to 0.7-2.5 GW of room. No model number moves and the call is unchanged.
+
+Why NERC's table is out of date for MISO and SPP [F] (the script checks each
+quote against its page of the PDF):
+- page 9: "Most new resources brought in through recently approved expedited
+  resource programs are not included in the 2025 LTRA risk assessment."
+- page 15: "ERAS projects are not in the model for the 2025 LTRA. If ERAS
+  projects come in as currently planned, the projected reserve margin
+  shortfall would be eliminated."
+- page 16: the summer capacity from ERAS "is expected to grow to over 20 GW by
+  summer 2030"; ERAS projects and data as of July 2026 go into the 2026 LTRA.
+- page 34: MISO's ERAS round one holds about 4 GW of gas of the 20 GW
+  submitted; SPP's expedited study holds about 9 GW of gas winter capacity;
+  most expedited additions applied to come on-line before 2030.
+- page 62: nearly 8 GW of gas, 2.2 GW of solar and 1.8 GW of batteries joined
+  SPP's queue after July 2025 and are not in the 2025 model.
+
+The newer list [F] (EIA-860M, October 2026, planned sheet; units not on the
+October 2025 list; shared-grid units only; totals only):
+- MISO: 6.88 GW of firm units dated by July 2030 (1.97 GW by July 2028,
+  1.49 GW August 2028-July 2029, 3.42 GW August 2029-July 2030), of which
+  2.92 GW combined cycle and nearly all the rest gas turbines and engines;
+  84% not started. 4.45 GW more is dated after July 2030. New storage:
+  3.64 GW by July 2029 and 4.27 GW by July 2030. New solar (9.87 GW by July
+  2030) is not counted.
+- SPP: 3.27 GW of firm units dated by July 2030 (0.12, 1.40 and 1.75 GW in
+  the same windows), of which 1.27 GW combined cycle; 81% not started. New
+  storage: 1.75 GW by July 2029 and 1.95 GW by July 2030.
+
+| Case | MISO 2029, P50 / P90 | MISO 2030, P50 / P90 | SPP 2029, P50 / P90 | SPP 2030, P50 / P90 |
+| --- | --: | --: | --: | --: |
+| NERC as printed (WP88) | 3.3 / -1.4 | -4.3 / -11.3 | 3.3 / 1.0 | 1.8 / -1.8 |
+| Newer list as dated [E] | 8.5 / 3.9 | 4.8 / -2.3 | 5.7 / 3.4 | 6.0 / 2.5 |
+| At WP87's arrival rates [E] | 7.4 / 2.8 | 2.7 / -4.3 | 5.0 / 2.7 | 4.9 / 1.3 |
+| At the rates, firm units only [E] | 6.1 / 1.5 | 1.2 / -5.9 | 4.5 / 2.1 | 4.3 / 0.7 |
+| As dated, retirements a year late [E] | 9.8 / 5.2 | 8.5 / 1.4 | 5.8 / 3.4 | 6.0 / 2.5 |
+| At the rates, retirements a year late [E] | 8.7 / 4.1 | 6.4 / -0.6 | 5.0 / 2.7 | 4.9 / 1.3 |
+| Upper bound: NERC's own expedited figures in full [S] | 11.9 / 7.2 | 15.7 / 8.7 | 12.2 / 9.9 | 10.7 / 7.1 |
+
+Room is GW of summer peak load at each region's reference margin on our path,
+on WP88's basis; below zero is short. First summer short on the newer list:
+MISO none to 2030 at P50 and 2030 at P90 (none to 2030 as dated with
+retirements late); SPP none to 2030 in every newer case.
+
+How the cases work [E]: a unit counts only if it is new on EIA's list since
+October 2025. NERC collected its data in mid-2025 and says MISO's
+signed-agreement additions are mostly solar with small amounts of gas, so the
+new gas is outside its Tier 1. Firm units count in full and storage at half
+credit (MISO as dated, P50, 2029 / 2030: 7.8 / 3.9 GW at 30%, 9.6 / 6.0 GW at
+80%). A unit dated in the 12 months to July of the summer takes WP87's 12-24
+month rate (firm not started 64%, approved 95%, early construction 70%;
+storage not started 21%); a unit dated earlier takes the two-years-on rate
+(firm not started 94%). WP91's stricter rule (less NERC's own Tier 1 rise
+after 2028) leaves MISO's 2029 as NERC prints it, MISO 3.5 GW short at P50 in
+2030 and SPP 0.4 GW short at P90 in 2030. 1.52 GW of MISO's new firm units
+sit at plants whose coal units are to retire (none in SPP): they add in the
+dated cases, but in the late-retirement cases both may not run at once, so
+those cases may overstate MISO by up to that much (MISO's 2030 P90 room as
+dated with retirements late would be -0.1 GW).
+
+What it takes [E]: on NERC's table MISO needs 4.26 GW more at P50 and
+11.31 GW more at P90 in 2030 to reach its reference margin on our path. On
+the newer list, the 2030 P90 gap closes if about 2.3 GW more firm units dated
+by July 2030 join EIA's list and arrive as dated (6.7 GW at the arrival rate
+for units not yet started).
+
+What changed:
+- `gov/miso_spp_newer_lists.py` (new) reads NERC's PDF (pdftotext; checks
+  each quote against its page), EIA's October 2025 and 2026 planned sheets and
+  the October 2026 operating sheet (MISO and SPP only; totals by window,
+  group, status and whether a unit is new on the list), WP87's rates
+  (`gov/out/eia_pipeline.json`) and WP88's room (`gov/out/nerc_margins.json`).
+  It asserts the check values, the first summers short, the case order, that
+  shown parts add, that the new firm MW are gas, and that no name token
+  reaches the outputs.
+- `gov/inputs/miso_spp_newer_lists.json` (new, hand-kept): the 17 NERC
+  quotes with pages, NERC's expedited figures for the upper bound, the EIA
+  check values, the rate cohorts and the summer month.
+- `gov/out/miso_spp_newer_lists.json` and `gov/out/miso_spp_newer_lists.md`
+  (new): the cases, the list totals, the quotes, the reading and the
+  signposts.
+- `docgen/gen_summary_report.py`: the MISO and SPP limits in the
+  where-and-when table, the lead above it, and the MISO sentence in the PJM
+  and MISO bullet; it asserts the WP92 cases.
+- `catalog/registry.json`: a new asset, gov_miso_spp_newer_lists. The catalog
+  has 59 assets in 336 files; the ledger keeps 58 rows.
+- The doc: the MISO and SPP rows of the chain step 7 table, the lead and the
+  paragraph around it, a bullet in "Reserve margins by region", a signposts
+  row in "Added on 2026-12-09", the ninety-sixth change log, and the database
+  tab (an asset row, its limit, a dated paragraph and the count).
+
+Sources [F]:
+https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf ;
+https://www.eia.gov/electricity/data/eia860m/ ;
+https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx ;
+https://www.eia.gov/electricity/data/eia860m/archive/xls/october_generator2025.xlsx .
+MISO's own ERAS pages are not read (the MISO site refuses plain requests), and
+no SPP list is known. The plain downloads are kept in `data/wp87_eia860m/`
+and `data/nerc_ltra_20261218/` (not in git).
+
+Open: the EIA-860M list each month from 23 December 2026 (do MISO's and SPP's
+new units for 2029-2030 move to approved or building, or slip?) and NERC's
+2026 assessment (about January 2027; ERAS and SPP's expedited projects in
+Tier 1). Re-run `gov/miso_spp_newer_lists.py` after `gov/eia_pipeline.py` or
+`gov/nerc_margins.py`, then the report (WORKPLAN row 110).
+
 ### PJM's newer supply lists against NERC's 2029-2030 PJM shortfall (WP91; 2026-12-19)
 
 Result [I]: PJM still runs out first, from summer 2029, but the 2029 gap is
@@ -11970,6 +12085,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `gov/inputs/nerc_margins.json` | The link to NERC's assessment, the years and areas expected, the table heading and row labels, the summary-table page, the margin tolerance and rule, the data-center shares (SPP and NY/NE set here), NERC's MISO data-center figures and ERCOT large-load settings, the late-case and hold-case settings, and 24 quotes from NERC's text, each with its page |
 | `gov/pjm_newer_lists.py` | PJM's newer supply lists (EIA-860M October 2024-2026 planned units, PJM's Expedited Interconnection Track workbook, PJM's queue statistics) against NERC's 2029-2030 PJM shortfall on our data-center path: cases as dated, at WP87's arrival rates, with retirements a year late, and an undated upper bound; totals only, no names (WP91) |
 | `gov/inputs/pjm_newer_lists.json` | PJM's four approved EIT requests (request number, status, fuel, state, zone, MW and dates; no names), PJM's queue totals of 18 November 2026, the NERC quotes, the check values for EIA's list, the arrival-rate cohorts and the summer month |
+| `gov/miso_spp_newer_lists.py` | MISO's and SPP's expedited projects and EIA's newer list (EIA-860M October 2025 and 2026 planned units new on the list, NERC's 2025 LTRA text checked against its pages) against NERC's 2029-2030 MISO and SPP shortfall on our data-center path: cases as dated, at WP87's arrival rates, firm only, with retirements a year late, and NERC's expedited figures as an upper bound; totals only, no names (WP92) |
+| `gov/inputs/miso_spp_newer_lists.json` | The 17 NERC quotes with pages, NERC's expedited figures for the upper bound, the check values for EIA's list, the arrival-rate cohorts, the summer month and the years |
 | `gov/eia_peek.py`, `gov/pjm_ll.py`, `gov/pjm_mid.py` | Helpers that print a quick look at a file |
 | `gov/inputs/manual_facts.json` | Facts read by hand from PDFs and filings, each with its source and a label (F fact, F2 secondary, E estimate) |
 | `gov/out/` | Outputs of the scripts above (data downloaded on 2026-12-09) |
@@ -12168,6 +12285,9 @@ python3 -I gov/nerc_margins.py gov/inputs/nerc_margins.json gov/out/nerc_margins
 # (the script asserts that the EIT workbook still matches the hand-kept rows in gov/inputs/pjm_newer_lists.json)
 mkdir -p data/wp91_pjm && curl -sSL -o data/wp91_pjm/eit-request-status.xlsx https://www.pjm.com/-/media/DotCom/planning/services-requests/eit-request-status.xlsx
 python3 -I gov/pjm_newer_lists.py gov/inputs/pjm_newer_lists.json gov/out/pjm_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/wp91_pjm/eit-request-status.xlsx
+# MISO's and SPP's expedited projects and EIA's newer list against NERC's 2029-2030 shortfall (WP92); run after gov/eia_pipeline.py
+# and gov/nerc_margins.py (the script checks each NERC quote against its page of the PDF; it needs pdftotext)
+python3 -I gov/miso_spp_newer_lists.py gov/inputs/miso_spp_newer_lists.json gov/out/miso_spp_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218/nerc_ltra_2025.pdf
 
 # Census imports (supply chain, workstream 1)
 supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610

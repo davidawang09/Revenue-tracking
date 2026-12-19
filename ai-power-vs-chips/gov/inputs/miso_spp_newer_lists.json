@@ -1,0 +1,50 @@
+{
+ "_about": "MISO's and SPP's expedited projects and EIA's newer list against NERC's 2029-2030 shortfall (WP92, 2026-12-19). Hand-kept. Totals only: no project, plant, owner or county names.",
+ "label": "F (NERC's text, EIA-860M October 2025 and 2026 lists); E (counting rules, storage credit, arrival rates, cases); S (NERC's expedited figures in full by the year); I (reading)",
+ "sources": {
+  "nerc_ltra": {"url": "https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf", "what": "NERC, 2025 Long-Term Reliability Assessment (published 2026-01-29); MISO text on pages 9, 15, 16, 34, 43 and 47, SPP text on pages 20, 34 and 62; local copy data/nerc_ltra_20261218/nerc_ltra_2025.pdf. The script checks each quote against its page when the PDF path is given.", "label": "F"},
+  "eia860m_2026": {"url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx", "what": "EIA-860M, October 2026 list (planned sheet), read for MISO's and SPP's units; local copy data/wp87_eia860m/october_generator2026.xlsx.", "label": "F"},
+  "eia860m_2025": {"url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/october_generator2025.xlsx", "what": "EIA-860M, October 2025 list (planned sheet): units on it are not new; local copy data/wp87_eia860m/october_generator2025.xlsx.", "label": "F"}
+ },
+ "regions": {
+  "MISO": {"nerc_area": "MISO", "program": "MISO's Expedited Resource Addition Study (ERAS)"},
+  "SPP": {"nerc_area": "MRO-SPP", "program": "SPP's Expedited Resource Adequacy Study"}
+ },
+ "nerc_quotes": [
+  {"id": "expedited_not_in", "page": 9, "quote": "Most new resources brought in through recently approved expedited resource programs are not included in the 2025 LTRA risk assessment.", "label": "F"},
+  {"id": "miso_eras_not_in", "page": 15, "quote": "ERAS projects are not in the model for the 2025 LTRA. If ERAS projects come in as currently planned, the projected reserve margin shortfall would be eliminated.", "label": "F"},
+  {"id": "miso_small_gas", "page": 15, "quote": "Projections for resource additions are predominantly solar PV, with some battery and wind resources. The small amounts of natural-gas-fired generation in signed interconnection agreements do not offset planned generator retirements", "label": "F"},
+  {"id": "miso_eras_2030", "page": 16, "quote": "The additional summer on-peak capacity from ERAS is expected to grow to over 20 GW by summer 2030.", "value_gw": 20, "label": "F"},
+  {"id": "miso_eras_winter", "page": 16, "quote": "approximately 8.6 GW of winter on-peak capacity anticipated by 2028–29 reaches operation as projected", "value_gw": 8.6, "label": "F"},
+  {"id": "miso_eras_2026_ltra", "page": 16, "quote": "The latest ERAS projects, along with current load forecasts and resource projections as of July 2026, will be included in the input data for the 2026 LTRA", "label": "F"},
+  {"id": "miso_eras_round_one", "page": 34, "quote": "Round one selections for MISO’s ERAS include approximately 4 GW of natural-gas-fired additions out of the 20 GW submitted to date", "value_gw": 4, "label": "F"},
+  {"id": "spp_expedited_9gw_winter", "page": 34, "quote": "SPP’s Expedited Resource Adequacy Study includes approximately 9 GW of natural-gas-fired winter capacity additions in its interconnection queue", "value_gw": 9, "label": "F"},
+  {"id": "expedited_before_2030", "page": 34, "quote": "Most of these expedited additions that have been selected across all three programs have applied to come on-line before 2030.", "label": "F"},
+  {"id": "miso_deficit_2030", "page": 43, "quote": "if historical rates of resource additions continue, a deficit of resources beginning in Summer 2030 may be realized", "label": "F"},
+  {"id": "miso_eras_30gw_studied", "page": 43, "quote": "As of December 2025, around 30 GW of new capacity is being studied through the ERAS process.", "value_gw": 30, "label": "F"},
+  {"id": "miso_tier1_ramp", "page": 47, "quote": "Tier 1 resources describe the expected integration rate of currently signed generator interconnection agreements (GIA) over a three-year delay ramp", "label": "F"},
+  {"id": "spp_above_rml", "page": 20, "quote": "SPP’s ARMs are projected to remain above RMLs until after 2030", "label": "F"},
+  {"id": "spp_expedited_gas", "page": 62, "quote": "Nearly 8 GW of natural-gas-fired generator capacity, 2.2 GW nameplate in solar, and 1.8 GW nameplate in batteries have been added to SPP’s Tier 2 queue since", "value_gw": 8, "label": "F"},
+  {"id": "spp_expedited_not_in", "page": 62, "quote": "July and are not reflected in this year’s LTRA.", "label": "F"},
+  {"id": "spp_first_agreements", "page": 62, "quote": "SPP anticipates the first interconnection agreements for Expedited Resource Adequacy Study projects will be signed in early 2026", "label": "F"},
+  {"id": "spp_coal_to_gas", "page": 62, "quote": "a number of resources identified in 2024 as being set to retire are now being converted to new fuel, mostly coal to gas", "label": "F"}
+ ],
+ "expedited_upper_bound": {
+  "_basis": "[S] NERC's own figures for the expedited projects, added in full to NERC's resources as printed. MISO: 8.6 GW for summer 2029 (NERC gives this as winter on-peak capacity by 2028-29; we use it for the summer after that winter) and 20 GW for summer 2030 (NERC: over 20 GW of summer on-peak capacity by summer 2030). SPP: nearly 8 GW of gas and 1.8 GW of batteries at the storage credit, by the year (NERC gives no dates; most expedited additions applied to come on line before 2030; the 2.2 GW of solar is not counted, as solar is not counted for the newer list).",
+  "MISO": {"2029": {"gw": 8.6, "from": "miso_eras_winter"}, "2030": {"gw": 20.0, "from": "miso_eras_2030"}},
+  "SPP": {"gas_gw": 8.0, "battery_gw": 1.8, "from": "spp_expedited_gas"}
+ },
+ "eia_check": {
+  "_basis": "[F] Net summer MW on EIA's October 2026 list, shared-grid firm units new since the October 2025 list (matched on plant and generator codes), dated by July of the summer; from the scratch run of 2026-12-19. The script stops if a re-read gives other totals.",
+  "MISO": {"2029": 3462.1, "2030": 6878.5},
+  "SPP": {"2029": 1524.9, "2030": 3274.3}
+ },
+ "rates": {
+  "_basis": "[E] WP87's measured arrival rates by status (gov/out/eia_pipeline.json, fate). A unit dated in the 12 months to July of the summer takes the rate for units due in 12-24 months on the October 2024 list and operating by October 2026; a unit dated earlier takes the rate for units due within 12 months and operating two years on. A status with no measured rate in the first cohort (late construction) takes its two-years-on rate.",
+  "near": {"cohort": "due_12_24m_2024_list"},
+  "far": {"cohort": "due_12m_2024_list_two_years_on"}
+ },
+ "summer_month": 7,
+ "about_even_gw": 0.25,
+ "years": ["2029", "2030"]
+}
