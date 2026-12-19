@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 48,
- "n_files": 289,
+ "n_assets": 49,
+ "n_files": 293,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2901,6 +2901,60 @@
     "supply/power_street/inputs/ipp_street.json::signals": 6,
     "supply/power_street/inputs/ipp_street.json::companies": 4,
     "supply/power_street/inputs/ipp_street.json::private_deals": 3
+   },
+   "last_commit": "2026-12-19",
+   "access_check": null
+  },
+  {
+   "id": "nvda_street_check",
+   "ws": "WP71",
+   "title": "Nvidia: what the share price pays for, against our money path and the rent model's merchant-GPU rent (as of 2026-12-19)",
+   "side": "chips",
+   "link": "merchant accelerators (nvidia)",
+   "record": "path (9: our money path at P10, P50 and P90 of funded revenue; the rent model's own path; the four worlds of the reconciliation; Nvidia's 2027 outlook held flat) x year (2027-2030, then a perpetuity): data-center revenue, operating margin (normal + the rent model's excess margin), owner cash flow, the return at today's price for k = 0 and k = 1 (k = the share of the 2030 excess margin kept after 2030), the k that the price pays for at a 10% cost of equity and the steady margin it means; the parts of the price (normal business, 2027-2030 rent, rent after 2030); 2027 EPS and P/E against the Street's FY2028 EPS; a grid (cost of equity, growth, normal margin, cash conversion, price); a reading rule for the Q1 FY2028 revenue guide (late February 2027); signals (7)",
+   "count": [
+    "supply/power_street/inputs/nvda_street.json::sources",
+    "supply/power_street/inputs/nvda_street.json::signals",
+    "supply/power_street/inputs/nvda_street.json::street.fy2028_eps"
+   ],
+   "paths": [
+    "supply/power_street/nvda_check.py",
+    "supply/power_street/inputs/nvda_street.json",
+    "supply/power_street/out/nvda_check.json",
+    "supply/power_street/out/nvda_check.md"
+   ],
+   "source": "Nvidia's Q3 FY2027 results and Q4 guide (17 November 2026), its Q1 FY2027 10-Q (shares and debt), the supply commitments, the 15 December close, the Street's FY2028 EPS and the China shipment halt, as search snippets (Nvidia, Guru3D, Jon Peddie Research, FourWeekMBA, Magica, Silicon Analysts, Last10K, Gotrade, Wealth Professional, Stock Analysis, News Tribune, The Next Web, Zacks, Yahoo Finance, Motley Fool, 247 Wall St); the money model (funded revenue, vendor lens) and the rent model (excess margin, worlds)",
+   "source_type": "company results and guides, filings, press, quote and estimate pages; model outputs",
+   "host": "search snippets (no page opened in full)",
+   "access": "session",
+   "as_of": "2026-12-19",
+   "label": "F2 / E / S",
+   "gap": "No price feed: the close of 15 December 2026 from press pages; no later close found on 19 December. The share count (24,200 million) is our estimate from the Q1 FY2027 10-Q and the Q3 dividend; debt is from 26 April 2026. The Street's FY2028 EPS figures are from before the December fall. The cost of equity (9-11%), growth after 2030 (1-3%), cash conversion (0.75-0.95) and the stub cash are estimates; the rent model's margin path is P50 only. China is outside the basis.",
+   "feeds": "reads the money model and the rent model (inputs and output) and feeds nothing back; the main tab's Nvidia section, position table and seventy-fifth change log; the rent tab's market-check note; the database tab",
+   "files": [
+    {
+     "path": "supply/power_street/inputs/nvda_street.json",
+     "what": "WP71 inputs (hand-kept): valuation settings, company facts (price, shares, cash, debt, Q3 FY2027 results, the Q4 guide, the FY2028 outlook, supply commitments, Edge Computing), the Street's FY2028 EPS, the China halt, the reading-rule settings, 7 signals and 19 sources, each with its label"
+    },
+    {
+     "path": "supply/power_street/nvda_check.py",
+     "what": "WP71 check (2026-12-19; no random draws): what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent. Data-center revenue on nine paths (our money path at P10 / P50 / P90 of funded revenue, the rent model's own path, the four worlds, Nvidia's 2027 outlook held flat); operating margin = normal + the rent model's excess margin; owner cash flow to 2030, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; P/E against the Street's FY2028 EPS; a grid; a reading rule for the Q1 FY2028 guide. Output `supply/power_street/out/nvda_check.json` and `.md`; feeds no model"
+    },
+    {
+     "path": "supply/power_street/out/nvda_check.json",
+     "what": "Output of the WP71 check: paths, returns, k, parts of the price, EPS and P/E, grid, sensitivities, reading rule, signals, checks and a `display` block"
+    },
+    {
+     "path": "supply/power_street/out/nvda_check.md",
+     "what": "Summary tables of the WP71 check"
+    }
+   ],
+   "n_files": 4,
+   "bytes": 82813,
+   "record_counts": {
+    "supply/power_street/inputs/nvda_street.json::sources": 19,
+    "supply/power_street/inputs/nvda_street.json::signals": 7,
+    "supply/power_street/inputs/nvda_street.json::street.fy2028_eps": 3
    },
    "last_commit": null,
    "access_check": null

@@ -1,0 +1,319 @@
+{
+ "_about": "Hand-kept inputs for the Nvidia market check (WP71): what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent (the nvidia link). Labels: F = page or PDF read in full; F2 = search result text; E = our estimate; S = scenario. Edit with an exact replace and an assert that the old text occurs once; never re-dump.",
+ "as_of": "2026-12-19",
+ "valuation_date": "2026-12-18",
+ "valuation": {
+  "cost_of_equity": [
+   0.09,
+   0.1,
+   0.11
+  ],
+  "growth": [
+   0.01,
+   0.02,
+   0.03
+  ],
+  "tax_rate": 0.17,
+  "cash_conversion": [
+   0.75,
+   0.85,
+   0.95
+  ],
+  "price_band": 0.1,
+  "interest_on_net_cash": 0.04,
+  "basis": "Value of the shares = owner cash flow for 2027-2030 on each path, then a perpetuity from 2031 that grows at g, plus net cash and the cash earned from 26 October to 31 December 2026 less the December dividend. Owner cash flow = (data-center revenue x operating margin + edge revenue x the normal margin) x (1 - tax) x cash conversion. Operating margin = the normal margin + the excess margin of the rent model (rent / revenue) for each year; after 2030 = the normal margin + k x the 2030 excess margin, on revenue that grows at g. k = 0: the margin returns to normal after 2030; k = 1: the 2030 excess margin is kept for good. Mid-year discounting from the valuation date. Cash conversion covers stock pay, capital spending above depreciation and working capital: Q3 FY2027 free cash flow $43.8B against non-GAAP net income of about $65B is 0.67 (a quarter of stock build and supplier prepayments); 0.75-0.95 for 2027 on (E). Tax 17%, the middle of Nvidia's FY2027 range of 16-18% (F2). Growth after 2030: 1-3%, central 2%, between our money path's own growth of Nvidia's revenue in 2029-2030 (about 1% a year: custom chips take share) and nominal GDP (E). Cost of equity 9-11% (E); the readings that need no cost of equity are the return (IRR) on each path and the parts of the price. Price band: +/-10% around the close for the grid (E)."
+ },
+ "company": {
+  "name": "Nvidia",
+  "price": {
+   "central": 119.22,
+   "date": "2026-12-15",
+   "label": "F2",
+   "basis": "Close of 15 December 2026: $119.22, down 3.56% on the day and the lowest close since May 2025 (Gotrade; Wealth Professional); another report gives $119.18. Record close $239.24 on 6 October 2026, so the close is 50% below it, after 49 trading days (Stock Analysis). Closes before: $123.62 on 14 December, $127.53 on 11 December. No later close was found on 19 December."
+  },
+  "shares_m": {
+   "value": 24200.0,
+   "range": [
+    24000.0,
+    24391.0
+   ],
+   "label": "F2 / E",
+   "basis": "Diluted weighted shares 24,391 million in Q1 FY2027 (the quarter to 26 April 2026; 10-Q, F2). Buybacks since then ($22.1B in Q3 alone) lower the count, and the $6.0B of Q3 dividends at $0.25 a share means about 24,000 million shares (E). Central 24,200 million (E)."
+  },
+  "cash_b": {
+   "value": 53.5,
+   "date": "2026-10-25",
+   "label": "F2",
+   "basis": "Cash, cash equivalents and marketable securities $53.5B at the end of Q3 FY2027, from $56.6B a quarter before (FourWeekMBA, from the release)."
+  },
+  "debt_b": {
+   "value": 8.47,
+   "date": "2026-04-26",
+   "label": "F2",
+   "basis": "Long-term debt $7,470M and short-term debt $1,000M at 26 April 2026 (10-Q for Q1 FY2027); the latest balance found."
+  },
+  "q3_fy27": {
+   "revenue_b": 115.8,
+   "dc_revenue_b": 107.6,
+   "edge_revenue_b": 8.2,
+   "non_gaap_operating_income_b": 77.9,
+   "non_gaap_eps": 2.68,
+   "fcf_b": 43.8,
+   "buybacks_b": 22.1,
+   "dividends_b": 6.0,
+   "buyback_authorization_left_b": 227.3,
+   "label": "F2",
+   "basis": "Quarter to 25 October 2026, reported 17 November 2026: revenue $115.8B (+103% y/y); data center $107.6B (+110% y/y); Edge Computing $8.2B (+42% y/y; gaming is no longer reported on its own); non-GAAP operating income $77.9B (the rent model's margin input); non-GAAP diluted EPS $2.68; free cash flow $43.8B; $28.1B returned ($22.1B buybacks, $6.0B dividends); $227.3B of buyback authorization left (Nvidia release; Guru3D; Jon Peddie Research; FourWeekMBA)."
+  },
+  "q4_fy27_guide": {
+   "revenue_b": 130.0,
+   "band": 0.03,
+   "gross_margin": [
+    0.71,
+    0.72
+   ],
+   "non_gaap_opex_b": 10.7,
+   "weeks": 14,
+   "label": "F2",
+   "basis": "Q4 FY2027 guide: revenue $130.0B +/-3%, gross margin 71-72%, non-GAAP operating cost about $10.7B, no China data-center compute revenue assumed; the quarter has an extra week (14 weeks; FY2027 ends on 31 January 2027) (Nvidia release; the Q3 filing list on Last10K)."
+  },
+  "fy28_outlook": {
+   "revenue_growth": [
+    0.7,
+    0.75
+   ],
+   "label": "F2",
+   "basis": "Nvidia's FY2028 (February 2027 to January 2028) outlook of revenue growth of about 70-75% (search text of several reports; the money model's vendor lens puts it at about $671B of calendar-2027 data-center revenue, WP1)."
+  },
+  "supply_commitments_b": {
+   "value": 390.0,
+   "before": 279.0,
+   "in_fy2028": 203.0,
+   "label": "F2",
+   "basis": "Supply commitments $390B at 25 October 2026, from $279B a quarter before, mostly multiyear memory purchases; about $203B falls in FY2028 and about $69B in the rest of FY2027 (one analysis); total commitments $518B, with cloud service agreements and data-center leases of $102B (FourWeekMBA; Magica; Silicon Analysts)."
+  },
+  "edge": {
+   "annual_b": 32.8,
+   "label": "F2 / E",
+   "basis": "Edge Computing $8.2B in Q3 FY2027 x 4 (F2). Held at $32.8B a year from 2026, growing at g, at the normal margin (E); it is outside the rent model."
+  }
+ },
+ "street": {
+  "fy2028_eps": [
+   {
+    "who": "Zacks consensus",
+    "value": 15.33,
+    "date": "late August 2026",
+    "label": "F2"
+   },
+   {
+    "who": "Yahoo Finance average",
+    "value": 16.65,
+    "range": [
+     12.27,
+     18.78
+    ],
+    "date": "not shown",
+    "label": "F2"
+   },
+   {
+    "who": "Wall Street average (Motley Fool)",
+    "value": 15.68,
+    "date": "30 August 2026",
+    "label": "F2"
+   }
+  ],
+  "cy_factor_2027": 0.968,
+  "basis": "FY2028 is February 2027 to January 2028; calendar 2027 is about 3% below FY2028 on the vendor lens's factor (0.968, E). The estimates are from before the December fall and may be stale. 247 Wall St (29 September 2026): about 17x next-twelve-month earnings, the lowest since January 2015, against a 15-year average near 30x (F2)."
+ },
+ "china": {
+  "label": "F2",
+  "what": "Nvidia halted shipments to Chinese customers of four AI chips that meet US export rules (L20, RTX Pro 5000, RTX Pro 5500, RTX Pro 6000D); the reason and the length of the halt are not known (Reuters, through News Tribune and The Next Web, 15 December 2026). Chinese companies had ordered more than 3 million RTX Pro 5500 cards, more than $35B at list price (Reuters, October 2026).",
+  "reading": "Outside our basis: the money path and the rent model leave China out, and the Q4 FY2027 guide already assumes no China data-center compute. A lasting halt removes upside that the price may have counted; it does not move our path."
+ },
+ "reading_rule": {
+  "q4_dc_revenue_b_basis": "Q4 FY2027 data-center revenue = the $130.0B guide less Edge Computing for 14 weeks ($8.2B x 14 / 13) (E).",
+  "jan_2027_weeks": 4.43,
+  "q4_fy28_weeks_in_2027": 8.71,
+  "basis": "Calendar 2027 data-center revenue = the weekly Q4 FY2027 rate w x (4.43 weeks of January 2027 + 13 weeks x (q + q^2 + q^3) + 8.71 weeks x q^4), where q is a steady quarter-on-quarter growth of the weekly rate (E). Solve q for our funded 2027 revenue and for Nvidia's outlook; the Q1 FY2028 revenue guide (13 weeks) that each path needs = 13 x w x q + Edge Computing ($8.2B). The report is due in late February 2027 (date not set on 19 December)."
+ },
+ "signals": [
+  {
+   "id": "price_halved",
+   "what": "Nvidia closed at $119.22 on 15 December 2026, 50% below its record close of $239.24 (6 October 2026) after 49 trading days, and the lowest close since May 2025 (Gotrade; Stock Analysis; Wealth Professional)",
+   "label": "F2",
+   "reading": "The price fell without a new outlook from Nvidia (its last report was on 17 November); compare the return on each path in the check."
+  },
+  {
+   "id": "street_eps",
+   "what": "Street FY2028 EPS: $15.33 (Zacks, late August 2026); $16.65 average, range $12.27-18.78 (Yahoo Finance, date not shown); $15.68 (Motley Fool, 30 August 2026)",
+   "label": "F2",
+   "reading": "At $119.22 the price is about 7-8x the Street's FY2028 EPS. The estimates are from before the fall and may be stale."
+  },
+  {
+   "id": "q4_guide",
+   "what": "Q4 FY2027 guide: revenue $130.0B +/-3% over 14 weeks, gross margin 71-72%, non-GAAP operating cost about $10.7B, no China data-center compute (Nvidia; Last10K)",
+   "label": "F2",
+   "reading": "An operating margin of about 63%: the rent model's 2027 margin starts there. Per week the guide is about 4% above Q3, so a flat-looking Q1 FY2028 guide (13 weeks) still means growth."
+  },
+  {
+   "id": "fy28_outlook",
+   "what": "Nvidia's FY2028 revenue growth outlook of about 70-75%",
+   "label": "F2",
+   "reading": "About $671B of calendar-2027 data-center revenue, against our funded $576B (vendor lens, WP1): the price check runs both."
+  },
+  {
+   "id": "supply_commitments",
+   "what": "Supply commitments $390B at 25 October 2026 (from $279B), mostly multiyear memory; about $203B falls in FY2028 (FourWeekMBA; Magica)",
+   "label": "F2",
+   "reading": "Fixed purchases raise the cost to Nvidia of a fall in demand: if money caps chips harder than our P50, the margin falls below our path, not only the volume."
+  },
+  {
+   "id": "china_halt",
+   "what": "Nvidia halted shipments of four AI chips to Chinese customers (15 December 2026); the reason and the length are not known",
+   "label": "F2",
+   "reading": "Outside our non-China basis; no change to our path."
+  },
+  {
+   "id": "capital_return",
+   "what": "Q3 FY2027: $28.1B returned ($22.1B buybacks, $6.0B dividends); $227.3B of buyback authorization left, 4.2x the $53.5B of cash (FourWeekMBA)",
+   "label": "F2",
+   "reading": "Buybacks at $119 add value per share if the path holds; they do not change the path."
+  }
+ ],
+ "sources": [
+  {
+   "id": "nvda_q3fy27_release",
+   "who": "Nvidia",
+   "what": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027 (17 November 2026)",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+   "access": "F2"
+  },
+  {
+   "id": "nvda_q3fy27_ir",
+   "who": "Nvidia investor relations",
+   "what": "The same release on the investor site (not fetched)",
+   "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+   "access": "F2"
+  },
+  {
+   "id": "guru3d_q3",
+   "who": "Guru3D",
+   "what": "Nvidia Q3 FY2027: $115.8 billion revenue, data center $107.6 billion, $130 billion Q4",
+   "url": "https://www.guru3d.com/story/nvidia-q3-fy2027-usd-1158-billion-revenue-data-center-usd-1076-billion-usd-130-billion-q4/",
+   "access": "F2"
+  },
+  {
+   "id": "jpr_q3",
+   "who": "Jon Peddie Research",
+   "what": "Nvidia third quarter revenue doubles to $115.8 billion (Edge Computing $8.2B)",
+   "url": "https://www.jonpeddie.com/news/nvidia-third-quarter-revenue-doubles-to-115-8-billion/",
+   "access": "F2"
+  },
+  {
+   "id": "fwm_buybacks",
+   "who": "FourWeekMBA",
+   "what": "Nvidia has $227.3B of buybacks left, 4.2x its $53.5B cash",
+   "url": "https://fourweekmba.com/ai-nvidia-has-227-3b-of-buybacks-left-4-2x-its-53-5b-cash/",
+   "access": "F2"
+  },
+  {
+   "id": "fwm_commitments",
+   "who": "FourWeekMBA",
+   "what": "Nvidia's supply commitments hit $390B, 7.3x its cash pile",
+   "url": "https://fourweekmba.com/ai-nvidias-supply-commitments-hit-390b-7-3x-its-cash-pile/",
+   "access": "F2"
+  },
+  {
+   "id": "magica_commitments",
+   "who": "Magica",
+   "what": "Nvidia supply commitments of $390 billion, mostly memory (schedule by fiscal year)",
+   "url": "https://magica.com/news/nvidia-supply-commitments-390-billion-memory",
+   "access": "F2"
+  },
+  {
+   "id": "siliconanalysts_commitments",
+   "who": "Silicon Analysts",
+   "what": "Nvidia locks in $390B of supply commitments, mostly memory (20 November 2026)",
+   "url": "https://siliconanalysts.com/market/nvidia-locks-in-390b-supply-commitments-mostly-memory-margin-guide-cut-on-hbm-co-2026-11-20",
+   "access": "F2"
+  },
+  {
+   "id": "last10k_q3",
+   "who": "Last10K",
+   "what": "Nvidia Q3 FY2027 filing list (17 November 2026): the Q4 guide and the extra week",
+   "url": "https://last10k.com/sec-filings/nvda/0001045810-26-000088.htm",
+   "access": "F2"
+  },
+  {
+   "id": "nvda_10q_q1fy27",
+   "who": "Nvidia",
+   "what": "Form 10-Q for the quarter to 26 April 2026 (Q1 FY2027): diluted shares and debt",
+   "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2027/q1/927dc2d6-a76c-4006-9f34-8769b2c665fb.pdf",
+   "access": "F2"
+  },
+  {
+   "id": "gotrade_dec16",
+   "who": "Gotrade",
+   "what": "Nvidia (NVDA) stock news, 16 December 2026: close of 15 December",
+   "url": "https://heygotrade.com/en/news/nvidia-nvda-stock-news-december-16-2026",
+   "access": "F2"
+  },
+  {
+   "id": "wealthprofessional_dec15",
+   "who": "Wealth Professional",
+   "what": "Nvidia sinks to its lowest close since May 2025 and pulls the Dow into the red for 2026",
+   "url": "https://www.wealthprofessional.ca/investments/equity-markets/nvidia-sinks-to-its-lowest-close-since-may-2025-and-pulls-the-dow-into-the-red-for-2026/394265",
+   "access": "F2"
+  },
+  {
+   "id": "stockanalysis_halves",
+   "who": "Stock Analysis",
+   "what": "Nvidia stock falls 50% from October record in 49 trading days",
+   "url": "https://stockanalysis.com/news/nvidia-stock-halves-from-october-record/",
+   "access": "F2"
+  },
+  {
+   "id": "newstribune_china",
+   "who": "News Tribune (Reuters)",
+   "what": "Nvidia halts China shipments of several AI chips that meet US export rules, sources say (15 December 2026)",
+   "url": "https://www.newstribune.com/news/2026/dec/15/nvidia-halts-china-shipments-of-several-ai-chips-that-meet-us-export-rules-sources-say/",
+   "access": "F2"
+  },
+  {
+   "id": "thenextweb_china",
+   "who": "The Next Web",
+   "what": "Nvidia reportedly stops shipments of US-compliant AI chips to China",
+   "url": "https://thenextweb.com/news/nvidia-stops-china-ai-chip-shipments",
+   "access": "F2"
+  },
+  {
+   "id": "zacks_eps",
+   "who": "Zacks",
+   "what": "NVDA detailed estimates (FY2028 consensus EPS)",
+   "url": "https://www.zacks.com/stock/quote/NVDA/detailed-estimates",
+   "access": "F2"
+  },
+  {
+   "id": "yahoo_analysis",
+   "who": "Yahoo Finance",
+   "what": "NVDA analysis (FY2028 EPS average and range)",
+   "url": "https://finance.yahoo.com/quote/nvda/analysis",
+   "access": "F2"
+  },
+  {
+   "id": "fool_aug30",
+   "who": "Motley Fool",
+   "what": "Is Nvidia stock overvalued? (30 August 2026): FY2028 EPS $15.68 at about $225",
+   "url": "https://www.fool.com/investing/2026/08/30/nvidia-stock-overvalued-2028-buy-nvda/",
+   "access": "F2"
+  },
+  {
+   "id": "wallst247_sep29",
+   "who": "247 Wall St",
+   "what": "Nvidia stock is at its cheapest valuation since 2015 (29 September 2026)",
+   "url": "https://247wallst.com/investing/2026/09/29/nvidia-stock-is-at-its-cheapest-valuation-since-2015/",
+   "access": "F2"
+  }
+ ]
+}
