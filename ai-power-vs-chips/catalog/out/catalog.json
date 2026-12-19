@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 52,
- "n_files": 306,
+ "n_assets": 53,
+ "n_files": 312,
  "assets": [
   {
    "id": "sites_epoch",
@@ -574,6 +574,69 @@
     "checked_utc": "2026-12-13T17:20Z",
     "url": "https://www.ercot.com/files/docs/2026/12/07/Capacity-Changes-by-Fuel-Type-Charts_November_2026.xlsx"
    }
+  },
+  {
+   "id": "gov_ercot_large_load_monthly",
+   "ws": "gov",
+   "title": "ERCOT large loads: approved to energize vs drawn, by month (2026), with the queue table and a side run",
+   "side": "power",
+   "link": "grid power",
+   "record": "month x (approved MW, drawn MW, ERCOT's words, source PDF), January-November 2026; queue table x stage x start year (January-July 2026); side-run case x year (2026-2028)",
+   "count": [
+    "gov/out/ercot_large_load_monthly.json::months",
+    "gov/out/ercot_large_load_monthly.json::queue_snapshots",
+    "gov/out/ercot_side_run.json::cases"
+   ],
+   "paths": [
+    "gov/ercot_moo.py",
+    "gov/ercot_side_run.py",
+    "gov/inputs/ercot_llis_2026.json",
+    "gov/out/ercot_large_load_monthly.json",
+    "gov/out/ercot_large_load_monthly.md",
+    "gov/out/ercot_side_run.json"
+   ],
+   "source": "ERCOT Monthly Operational Overview, January-November 2026 (board papers); queue table read from the page image",
+   "source_type": "grid operator report (monthly)",
+   "host": "www.ercot.com",
+   "access": "open",
+   "as_of": "2026-12-19",
+   "label": "F",
+   "feeds": "WS11 ERCOT check (ERCOT's 2026 count; the approvals each 2027 value needs); signposts (drawn share; approvals by mid-2027); side run of the 2027 call",
+   "files": [
+    {
+     "path": "gov/ercot_moo.py",
+     "what": "ERCOT Monthly Operational Overview: large load approved to energize and drawn, by month, and the queue table by start year (WP84)"
+    },
+    {
+     "path": "gov/ercot_side_run.py",
+     "what": "ERCOT's 2026 count and three 2027 cases through copies of the grid build, the gap model and the reconciliation (WP84)"
+    },
+    {
+     "path": "gov/inputs/ercot_llis_2026.json",
+     "what": "The links to ERCOT's eleven monthly overviews of 2026, the queue tables read from the page images (January-July 2026) and the side-run cases"
+    },
+    {
+     "path": "gov/out/ercot_large_load_monthly.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/ercot_large_load_monthly.md",
+     "what": null
+    },
+    {
+     "path": "gov/out/ercot_side_run.json",
+     "what": null
+    }
+   ],
+   "n_files": 6,
+   "bytes": 73100,
+   "record_counts": {
+    "gov/out/ercot_large_load_monthly.json::months": 11,
+    "gov/out/ercot_large_load_monthly.json::queue_snapshots": 7,
+    "gov/out/ercot_side_run.json::cases": 5
+   },
+   "last_commit": null,
+   "access_check": null
   },
   {
    "id": "gov_census_dc",

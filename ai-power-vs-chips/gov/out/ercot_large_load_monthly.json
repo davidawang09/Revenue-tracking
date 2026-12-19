@@ -1,0 +1,564 @@
+{
+ "about": "ERCOT large loads, 2026 (WP84): approved to energize and drawn load by month, from ERCOT's Monthly Operational Overview; the large-load queue table of January-July 2026; a check against our ERCOT data-center grid adds. Inputs: gov/inputs/ercot_llis_2026.json. Labels: F for ERCOT's numbers, E and I as marked.",
+ "label": "F",
+ "months": [
+  {
+   "month": "2026-01",
+   "approved_mw": 8787,
+   "drawn_mw": 4049,
+   "ercot_says": "slight increase since December 2025",
+   "file": "ERCOT-Monthly-Operational-Overview-January-2026.pdf",
+   "url": "https://www.ercot.com/files/docs/2026/02/18/ERCOT-Monthly-Operational-Overview-January-2026.pdf",
+   "drawn_share": 0.461,
+   "approved_not_drawn_mw": 4738
+  },
+  {
+   "month": "2026-02",
+   "approved_mw": 9043,
+   "drawn_mw": 4037,
+   "ercot_says": "slight decrease since January 2026",
+   "file": "ERCOT-Monthly-Operational-Overview-February-2026.pdf",
+   "url": "https://www.ercot.com/files/docs/2026/03/18/ERCOT-Monthly-Operational-Overview-February-2026.pdf",
+   "drawn_share": 0.446,
+   "approved_not_drawn_mw": 5006,
+   "d_approved_mw": 256,
+   "d_drawn_mw": -12,
+   "word_matches_numbers": true
+  },
+  {
+   "month": "2026-03",
+   "approved_mw": 9042,
+   "drawn_mw": 4008,
+   "ercot_says": "slight decrease since February 2026",
+   "file": "ERCOT-Monthly-Operational-Overview-March-2026.pdf",
+   "url": "https://www.ercot.com/files/docs/2026/04/16/ERCOT-Monthly-Operational-Overview-March-2026.pdf",
+   "drawn_share": 0.443,
+   "approved_not_drawn_mw": 5034,
+   "d_approved_mw": -1,
+   "d_drawn_mw": -29,
+   "word_matches_numbers": true
+  },
+  {
+   "month": "2026-04",
+   "approved_mw": 9012,
+   "drawn_mw": 4006,
+   "ercot_says": "slight decrease since March 2026",
+   "file": "ERCOT-Monthly-Operational-Overview-April-2026.pdf",
+   "url": "https://www.ercot.com/files/docs/2026/05/19/ERCOT-Monthly-Operational-Overview-April-2026.pdf",
+   "drawn_share": 0.445,
+   "approved_not_drawn_mw": 5006,
+   "d_approved_mw": -30,
+   "d_drawn_mw": -2,
+   "word_matches_numbers": true
+  },
+  {
+   "month": "2026-05",
+   "approved_mw": 9062,
+   "drawn_mw": 4145,
+   "ercot_says": "slight decrease since April 2026",
+   "file": "ERCOT-Monthly-Operational-Overview-Final-May-2026.pdf",
+   "url": "https://www.ercot.com/files/docs/2026/06/15/ERCOT-Monthly-Operational-Overview-Final-May-2026.pdf",
+   "drawn_share": 0.457,
+   "approved_not_drawn_mw": 4917,
+   "d_approved_mw": 50,
+   "d_drawn_mw": 139,
+   "word_matches_numbers": false
+  },
+  {
+   "month": "2026-06",
+   "approved_mw": 8926,
+   "drawn_mw": 3966,
+   "ercot_says": "slight decrease since May 2026",
+   "file": "ERCOT-Monthly-Operational-Overview-June-2026.pdf",
+   "url": "https://www.ercot.com/files/docs/2026/07/17/ERCOT-Monthly-Operational-Overview-June-2026.pdf",
+   "drawn_share": 0.444,
+   "approved_not_drawn_mw": 4960,
+   "d_approved_mw": -136,
+   "d_drawn_mw": -179,
+   "word_matches_numbers": true
+  },
+  {
+   "month": "2026-07",
+   "approved_mw": 9456,
+   "drawn_mw": 4370,
+   "ercot_says": "slight increase since June 2026",
+   "file": "ERCOT-Monthly-Operational-Overview-July-2026.pdf",
+   "url": "https://www.ercot.com/files/docs/2026/08/17/ERCOT-Monthly-Operational-Overview-July-2026.pdf",
+   "drawn_share": 0.462,
+   "approved_not_drawn_mw": 5086,
+   "d_approved_mw": 530,
+   "d_drawn_mw": 404,
+   "word_matches_numbers": true
+  },
+  {
+   "month": "2026-08",
+   "approved_mw": 9456,
+   "drawn_mw": 4316,
+   "ercot_says": "slight decrease since July 2026",
+   "file": "ERCOT-Monthly-Operational-Overview-August-2026.pdf",
+   "url": "https://www.ercot.com/files/docs/2026/09/16/ERCOT-Monthly-Operational-Overview-August-2026.pdf",
+   "drawn_share": 0.456,
+   "approved_not_drawn_mw": 5140,
+   "d_approved_mw": 0,
+   "d_drawn_mw": -54,
+   "word_matches_numbers": true
+  },
+  {
+   "month": "2026-09",
+   "approved_mw": 9456,
+   "drawn_mw": 4132,
+   "ercot_says": "slight decrease since August 2026",
+   "file": "ERCOT-Monthly-Operational-Overview-September.pdf",
+   "url": "https://www.ercot.com/files/docs/2026/10/16/ERCOT-Monthly-Operational-Overview-September.pdf",
+   "drawn_share": 0.437,
+   "approved_not_drawn_mw": 5324,
+   "d_approved_mw": 0,
+   "d_drawn_mw": -184,
+   "word_matches_numbers": true
+  },
+  {
+   "month": "2026-10",
+   "approved_mw": 9456,
+   "drawn_mw": 5115,
+   "ercot_says": "large increase since September 2026",
+   "file": "ERCOT-Monthly-Operational-Overview-October-2026.pdf",
+   "url": "https://www.ercot.com/files/docs/2026/11/17/ERCOT-Monthly-Operational-Overview-October-2026.pdf",
+   "drawn_share": 0.541,
+   "approved_not_drawn_mw": 4341,
+   "d_approved_mw": 0,
+   "d_drawn_mw": 983,
+   "word_matches_numbers": true
+  },
+  {
+   "month": "2026-11",
+   "approved_mw": 9456,
+   "drawn_mw": 4833,
+   "ercot_says": "slight decrease since October 2026",
+   "file": "ERCOT-Monthly-Operational-Overview-November-2026.pdf",
+   "url": "https://www.ercot.com/files/docs/2026/12/17/ERCOT-Monthly-Operational-Overview-November-2026.pdf",
+   "drawn_share": 0.511,
+   "approved_not_drawn_mw": 4623,
+   "d_approved_mw": 0,
+   "d_drawn_mw": -282,
+   "word_matches_numbers": true
+  }
+ ],
+ "summary": {
+  "approved_mw": {
+   "first": 8787,
+   "last": 9456,
+   "change": 669,
+   "unchanged_from": "2026-07",
+   "months_unchanged": 5
+  },
+  "drawn_mw": {
+   "first": 4049,
+   "last": 4833,
+   "change": 784,
+   "max": 5115,
+   "max_month": "2026-10",
+   "mw_per_month": 78
+  },
+  "drawn_share": {
+   "mar_to_sep": [
+    0.437,
+    0.462
+   ],
+   "oct": 0.541,
+   "nov": 0.511
+  },
+  "approvals_before_pause": {
+   "mw_per_month": 112,
+   "gw_per_year": 1.34,
+   "basis": "January to July 2026; the pause on new data-center and crypto approvals began 2026-08-03 and approved load has not moved since July"
+  },
+  "approved_fell": [
+   "2026-03",
+   "2026-04",
+   "2026-06"
+  ],
+  "word_mismatch": [
+   "2026-05"
+  ],
+  "note": "ERCOT's text for a month can call a rise a decrease (the numbers are kept as printed); approved load can fall when a load leaves or is cut."
+ },
+ "queue_snapshots": [
+  {
+   "month": "2026-01",
+   "unit": "MW",
+   "last_year": 2030,
+   "studies_done_stage": "Planning Studies Approved",
+   "total_gw": {
+    "2026": 29.3,
+    "2027": 85.0,
+    "2028": 149.8,
+    "2030": 237.2
+   },
+   "studies_done_gw": {
+    "2026": 4.25,
+    "2027": 8.32,
+    "2030": 13.77
+   },
+   "approved_gw": 8.79,
+   "observed_alltime_peak_gw": 5.72
+  },
+  {
+   "month": "2026-02",
+   "unit": "MW",
+   "last_year": 2030,
+   "studies_done_stage": "Planning Studies Approved",
+   "total_gw": {
+    "2026": 21.8,
+    "2027": 66.7,
+    "2028": 124.8,
+    "2030": 238.6
+   },
+   "studies_done_gw": {
+    "2026": 3.18,
+    "2027": 9.16,
+    "2030": 19.48
+   },
+   "approved_gw": 9.02,
+   "observed_alltime_peak_gw": 5.77
+  },
+  {
+   "month": "2026-03",
+   "unit": "GW",
+   "last_year": 2033,
+   "studies_done_stage": "Section 9.5 Requirements Met",
+   "total_gw": {
+    "2026": 43.5,
+    "2027": 150.6,
+    "2028": 258.0,
+    "2030": 397.8,
+    "2033": 429.8
+   },
+   "studies_done_gw": {
+    "2026": 3.0,
+    "2027": 9.9,
+    "2033": 17.1
+   },
+   "approved_gw": 9.0,
+   "observed_alltime_peak_gw": 5.8
+  },
+  {
+   "month": "2026-04",
+   "unit": "GW",
+   "last_year": 2033,
+   "studies_done_stage": "Section 9.4/9.5 Requirements Met",
+   "total_gw": {
+    "2026": 53.5,
+    "2027": 194.8,
+    "2028": 326.5,
+    "2030": 427.8,
+    "2033": 438.1
+   },
+   "studies_done_gw": {
+    "2026": 8.3,
+    "2027": 17.4,
+    "2033": 21.7
+   },
+   "approved_gw": 9.0,
+   "observed_alltime_peak_gw": 5.9
+  },
+  {
+   "month": "2026-05",
+   "unit": "GW",
+   "last_year": 2033,
+   "studies_done_stage": "Section 9.4/9.5 Requirements Met",
+   "total_gw": {
+    "2026": 61.1,
+    "2027": 206.2,
+    "2028": 359.8,
+    "2030": 463.1,
+    "2033": 474.7
+   },
+   "studies_done_gw": {
+    "2026": 10.2,
+    "2027": 29.9,
+    "2033": 36.0
+   },
+   "approved_gw": 9.1,
+   "observed_alltime_peak_gw": 5.9
+  },
+  {
+   "month": "2026-06",
+   "unit": "GW",
+   "last_year": 2033,
+   "studies_done_stage": "Section 9.4/9.5 Requirements Met",
+   "total_gw": {
+    "2026": 64.8,
+    "2027": 201.2,
+    "2028": 349.7,
+    "2030": 444.9,
+    "2033": 465.5
+   },
+   "studies_done_gw": {
+    "2026": 11.1,
+    "2027": 33.0,
+    "2033": 41.1
+   },
+   "approved_gw": 8.9,
+   "observed_alltime_peak_gw": 5.7
+  },
+  {
+   "month": "2026-07",
+   "unit": "GW",
+   "last_year": 2033,
+   "studies_done_stage": "Section 9.4/9.5 Requirements Met",
+   "total_gw": {
+    "2026": 66.9,
+    "2027": 203.5,
+    "2028": 351.2,
+    "2030": 446.8,
+    "2033": 467.4
+   },
+   "studies_done_gw": {
+    "2026": 13.6,
+    "2027": 42.0,
+    "2033": 67.2
+   },
+   "approved_gw": 9.4,
+   "observed_alltime_peak_gw": 5.7
+  }
+ ],
+ "queue": {
+  "snapshots": [
+   {
+    "month": "2026-01",
+    "unit": "MW",
+    "last_year": 2030,
+    "studies_done_stage": "Planning Studies Approved",
+    "total_gw": {
+     "2026": 29.3,
+     "2027": 85.0,
+     "2028": 149.8,
+     "2030": 237.2
+    },
+    "studies_done_gw": {
+     "2026": 4.25,
+     "2027": 8.32,
+     "2030": 13.77
+    },
+    "approved_gw": 8.79,
+    "observed_alltime_peak_gw": 5.72
+   },
+   {
+    "month": "2026-02",
+    "unit": "MW",
+    "last_year": 2030,
+    "studies_done_stage": "Planning Studies Approved",
+    "total_gw": {
+     "2026": 21.8,
+     "2027": 66.7,
+     "2028": 124.8,
+     "2030": 238.6
+    },
+    "studies_done_gw": {
+     "2026": 3.18,
+     "2027": 9.16,
+     "2030": 19.48
+    },
+    "approved_gw": 9.02,
+    "observed_alltime_peak_gw": 5.77
+   },
+   {
+    "month": "2026-03",
+    "unit": "GW",
+    "last_year": 2033,
+    "studies_done_stage": "Section 9.5 Requirements Met",
+    "total_gw": {
+     "2026": 43.5,
+     "2027": 150.6,
+     "2028": 258.0,
+     "2030": 397.8,
+     "2033": 429.8
+    },
+    "studies_done_gw": {
+     "2026": 3.0,
+     "2027": 9.9,
+     "2033": 17.1
+    },
+    "approved_gw": 9.0,
+    "observed_alltime_peak_gw": 5.8
+   },
+   {
+    "month": "2026-04",
+    "unit": "GW",
+    "last_year": 2033,
+    "studies_done_stage": "Section 9.4/9.5 Requirements Met",
+    "total_gw": {
+     "2026": 53.5,
+     "2027": 194.8,
+     "2028": 326.5,
+     "2030": 427.8,
+     "2033": 438.1
+    },
+    "studies_done_gw": {
+     "2026": 8.3,
+     "2027": 17.4,
+     "2033": 21.7
+    },
+    "approved_gw": 9.0,
+    "observed_alltime_peak_gw": 5.9
+   },
+   {
+    "month": "2026-05",
+    "unit": "GW",
+    "last_year": 2033,
+    "studies_done_stage": "Section 9.4/9.5 Requirements Met",
+    "total_gw": {
+     "2026": 61.1,
+     "2027": 206.2,
+     "2028": 359.8,
+     "2030": 463.1,
+     "2033": 474.7
+    },
+    "studies_done_gw": {
+     "2026": 10.2,
+     "2027": 29.9,
+     "2033": 36.0
+    },
+    "approved_gw": 9.1,
+    "observed_alltime_peak_gw": 5.9
+   },
+   {
+    "month": "2026-06",
+    "unit": "GW",
+    "last_year": 2033,
+    "studies_done_stage": "Section 9.4/9.5 Requirements Met",
+    "total_gw": {
+     "2026": 64.8,
+     "2027": 201.2,
+     "2028": 349.7,
+     "2030": 444.9,
+     "2033": 465.5
+    },
+    "studies_done_gw": {
+     "2026": 11.1,
+     "2027": 33.0,
+     "2033": 41.1
+    },
+    "approved_gw": 8.9,
+    "observed_alltime_peak_gw": 5.7
+   },
+   {
+    "month": "2026-07",
+    "unit": "GW",
+    "last_year": 2033,
+    "studies_done_stage": "Section 9.4/9.5 Requirements Met",
+    "total_gw": {
+     "2026": 66.9,
+     "2027": 203.5,
+     "2028": 351.2,
+     "2030": 446.8,
+     "2033": 467.4
+    },
+    "studies_done_gw": {
+     "2026": 13.6,
+     "2027": 42.0,
+     "2033": 67.2
+    },
+    "approved_gw": 9.4,
+    "observed_alltime_peak_gw": 5.7
+   }
+  ],
+  "growth": {
+   "by_2027_gw": [
+    85.0,
+    203.5
+   ],
+   "by_2027_x": 2.39,
+   "by_2030_gw": [
+    237.2,
+    446.8
+   ],
+   "by_2030_x": 1.88,
+   "months": [
+    "2026-01",
+    "2026-07"
+   ]
+  },
+  "realised_2026": {
+   "queue_by_2026_gw": {
+    "jan_table": 29.3,
+    "jul_table": 66.9
+   },
+   "approved_nov_gw": 9.46,
+   "drawn_nov_gw": 4.83,
+   "approved_share_of_jul_queue": 0.141,
+   "drawn_share_of_jul_queue": 0.072,
+   "approved_share_of_jan_queue": 0.323,
+   "drawn_share_of_jan_queue": 0.165,
+   "basis": "[I] Load asking to start by the end of 2026 in ERCOT's own queue table, against the load approved to energize and the load drawn in November 2026. The July table counts loads added after January."
+  },
+  "note": "ERCOT renamed the study stage twice (Planning Studies Approved; Section 9.5 Requirements Met; Section 9.4/9.5 Requirements Met), so studies_done is not one series. Observed Energized in the table is each load's all-time peak, summed; the monthly series above uses each load's peak in the month."
+ },
+ "model_check": {
+  "ours_gw": {
+   "2026": [
+    1.0,
+    1.6,
+    2.4
+   ],
+   "2027": [
+    2.0,
+    3.8,
+    6.0
+   ],
+   "2028": [
+    2.5,
+    4.8,
+    8.0
+   ],
+   "order": "p10, p50, p90",
+   "basis": "ERCOT data-center grid adds by year, facility GW (supply/grid/out/grid_balance.json, regions.ERCOT)"
+  },
+  "ercot_count_2026": {
+   "approved_gw": 0.67,
+   "drawn_gw": 0.78,
+   "data_centers_gw_on_approved": [
+    0.47,
+    0.5,
+    0.54
+   ],
+   "data_centers_gw_on_drawn": [
+    0.55,
+    0.59,
+    0.63
+   ],
+   "dc_share": [
+    0.7,
+    0.75,
+    0.8
+   ],
+   "below_our_p10": true,
+   "gap_to_our_p50_gw": [
+    0.97,
+    1.13
+   ],
+   "basis": "[F] January to November 2026, all large loads of 75 MW and more; [E] data centers 70-80% of them. ERCOT's count leaves out loads under 75 MW. [I] Our 2026 US grid number blends three methods with equal weight (meters, PJM scaled, sum of regions); ERCOT enters only the sum of regions."
+  },
+  "approvals_needed_2027": {
+   "large_load_gw": {
+    "p10": 2.67,
+    "p50": 5.07,
+    "p90": 8.0
+   },
+   "approved_total_by_mid_2027_gw": {
+    "p10": 10.8,
+    "p50": 12.0,
+    "p90": 13.5
+   },
+   "approved_total_by_end_2027_gw": {
+    "p10": 12.1,
+    "p50": 14.5,
+    "p90": 17.5
+   },
+   "in_line_gw": 15.5,
+   "p50_share_of_in_line": 0.33,
+   "p50_x_pace_before_pause": 3.8,
+   "basis": "[E] Our ERCOT data-center adds for 2027 (p10, p50, p90) divided by the 75% data-center share give the large-load approvals each needs; ERCOT approves a load to energize when it is ready, so approvals in a year stand for hookups in that year; half by mid-year. In line [F]: 6.6 GW ready but blocked, 2.0 GW for Q1 2027, 6.9 GW for Q2 2027."
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "_about": "WP84 (2026-12-19). ERCOT Monthly Operational Overview, January to November 2026 (one PDF a month, posted for ERCOT's board; URLs from https://www.ercot.com/committees/board). gov/ercot_moo.py reads the approved-to-energize and drawn large load from the text of each PDF. The large-load queue table below is an image on page 9 of the January to July overviews, so it was read by eye and typed here; each column was checked against the table's own total. ERCOT dropped the table from the August overview on. Labels: F = ERCOT's number; E = our estimate; I = our reading.",
+ "overviews": {
+  "2026-01": "https://www.ercot.com/files/docs/2026/02/18/ERCOT-Monthly-Operational-Overview-January-2026.pdf",
+  "2026-02": "https://www.ercot.com/files/docs/2026/03/18/ERCOT-Monthly-Operational-Overview-February-2026.pdf",
+  "2026-03": "https://www.ercot.com/files/docs/2026/04/16/ERCOT-Monthly-Operational-Overview-March-2026.pdf",
+  "2026-04": "https://www.ercot.com/files/docs/2026/05/19/ERCOT-Monthly-Operational-Overview-April-2026.pdf",
+  "2026-05": "https://www.ercot.com/files/docs/2026/06/15/ERCOT-Monthly-Operational-Overview-Final-May-2026.pdf",
+  "2026-06": "https://www.ercot.com/files/docs/2026/07/17/ERCOT-Monthly-Operational-Overview-June-2026.pdf",
+  "2026-07": "https://www.ercot.com/files/docs/2026/08/17/ERCOT-Monthly-Operational-Overview-July-2026.pdf",
+  "2026-08": "https://www.ercot.com/files/docs/2026/09/16/ERCOT-Monthly-Operational-Overview-August-2026.pdf",
+  "2026-09": "https://www.ercot.com/files/docs/2026/10/16/ERCOT-Monthly-Operational-Overview-September.pdf",
+  "2026-10": "https://www.ercot.com/files/docs/2026/11/17/ERCOT-Monthly-Operational-Overview-October-2026.pdf",
+  "2026-11": "https://www.ercot.com/files/docs/2026/12/17/ERCOT-Monthly-Operational-Overview-November-2026.pdf"
+ },
+ "queue_tables": {
+  "_note": "[F] ERCOT, 'Current Large Load Interconnection Queue', table under the chart 'Actual and Projected Large Load Growth', page 9 of each overview. Cumulative load by the year the load asks to start. Observed Energized = each load's all-time peak, summed; A2E = approved to energize. January and February: MW, 2022-2030, and the stage 'Planning Studies Approved'. March: GW, 2022-2033, 'Section 9.5 Requirements Met'. April to July: GW, 2022-2033, 'Section 9.4 Requirements Only' and 'Section 9.4/9.5 Requirements Met'.",
+  "2026-01": {"unit": "MW", "years": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030], "rows": {
+   "No Studies Submitted": [0, 0, 0, 0, 7012, 31220, 72805, 106441, 139551],
+   "Under ERCOT Review": [0, 0, 0, 887, 9558, 36940, 56824, 64851, 75080],
+   "Planning Studies Approved": [0, 0, 0, 30, 4253, 8322, 11693, 12871, 13773],
+   "Approved to Energize but Not Operational": [0, 40, 94, 1189, 2761, 2761, 2761, 3061, 3061],
+   "Observed Energized": [2634, 4366, 4871, 5724, 5724, 5724, 5724, 5724, 5724],
+   "Total": [2634, 4406, 4965, 7830, 29308, 84967, 149807, 192948, 237189]}},
+  "2026-02": {"unit": "MW", "years": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030], "rows": {
+   "No Studies Submitted": [0, 0, 0, 0, 2704, 20341, 53546, 95879, 130303],
+   "Under ERCOT Review": [0, 0, 0, 0, 7353, 28454, 48171, 58831, 79825],
+   "Planning Studies Approved": [0, 0, 0, 0, 3181, 9164, 14348, 17180, 19482],
+   "Approved to Energize but Not Operational": [0, 0, 0, 946, 2759, 2952, 2952, 3252, 3252],
+   "Observed Energized": [2634, 4286, 4845, 5768, 5768, 5768, 5768, 5768, 5768],
+   "Total": [2634, 4286, 4845, 6714, 21765, 66679, 124785, 180910, 238630]}},
+  "2026-03": {"unit": "GW", "years": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033], "rows": {
+   "No Studies Submitted": [0.0, 0.0, 0.0, 0.0, 25.3, 100.8, 182.1, 247.0, 284.8, 300.8, 306.1, 310.6],
+   "Under ERCOT Review": [0.0, 0.0, 0.0, 0.0, 6.7, 31.2, 53.3, 65.3, 87.2, 90.6, 91.9, 93.1],
+   "Section 9.5 Requirements Met": [0.0, 0.0, 0.0, 0.0, 3.0, 9.9, 13.9, 15.9, 16.8, 16.9, 17.0, 17.1],
+   "A2E but not operational": [0.0, 0.0, 0.0, 0.9, 2.7, 2.9, 2.9, 3.2, 3.2, 3.2, 3.2, 3.2],
+   "Observed Energized": [2.6, 4.3, 4.8, 5.8, 5.8, 5.8, 5.8, 5.8, 5.8, 5.8, 5.8, 5.8],
+   "Total": [2.6, 4.3, 4.8, 6.7, 43.5, 150.6, 258.0, 337.2, 397.8, 417.3, 424.0, 429.8]}},
+  "2026-04": {"unit": "GW", "years": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033], "rows": {
+   "No Studies Submitted": [0.0, 0.0, 0.0, 0.0, 26.9, 122.6, 232.3, 282.9, 311.1, 321.1, 321.4, 321.4],
+   "Under ERCOT Review": [0.0, 0.0, 0.0, 0.0, 8.9, 43.3, 60.1, 70.0, 80.2, 80.2, 80.2, 80.2],
+   "Section 9.4 Requirements Only": [0.0, 0.0, 0.0, 0.0, 0.4, 2.5, 3.7, 5.8, 5.8, 5.8, 5.8, 5.8],
+   "Section 9.4/9.5 Requirements Met": [0.0, 0.0, 0.0, 0.0, 8.3, 17.4, 21.4, 21.7, 21.7, 21.7, 21.7, 21.7],
+   "A2E but not operational": [0.0, 0.3, 1.4, 3.0, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1],
+   "Observed Energized": [2.6, 4.5, 5.0, 5.8, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9],
+   "Total": [2.6, 4.8, 6.4, 8.8, 53.5, 194.8, 326.5, 389.4, 427.8, 437.8, 438.1, 438.1]}},
+  "2026-05": {"unit": "GW", "years": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033], "rows": {
+   "No Studies Submitted": [0.0, 0.0, 0.0, 4.1, 32.8, 109.0, 205.8, 261.0, 273.5, 284.0, 284.3, 284.3],
+   "Under ERCOT Review": [0.0, 0.0, 0.0, 0.0, 7.5, 53.5, 103.6, 118.5, 135.1, 135.5, 135.5, 135.5],
+   "Section 9.4 Requirements Only": [0.0, 0.0, 0.0, 0.0, 1.5, 4.7, 6.3, 8.5, 9.9, 9.9, 9.9, 9.9],
+   "Section 9.4/9.5 Requirements Met": [0.0, 0.0, 0.0, 0.0, 10.2, 29.9, 35.0, 35.7, 35.7, 35.7, 36.0, 36.0],
+   "A2E but not operational": [0.0, 0.3, 1.4, 3.0, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2],
+   "Observed Energized": [2.6, 4.5, 5.0, 5.8, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9, 5.9],
+   "Total": [2.6, 4.8, 6.4, 13.0, 61.1, 206.2, 359.8, 432.7, 463.1, 474.1, 474.7, 474.7]}},
+  "2026-06": {"unit": "GW", "years": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033], "rows": {
+   "No Studies Submitted": [0.0, 0.0, 0.0, 4.1, 32.3, 102.4, 186.2, 228.8, 242.2, 253.7, 254.0, 254.0],
+   "Under ERCOT Review": [0.0, 0.0, 0.0, 3.0, 11.0, 48.5, 104.1, 124.5, 135.6, 144.0, 144.0, 144.0],
+   "Section 9.4 Requirements Only": [0.0, 0.0, 0.0, 0.0, 1.5, 8.4, 10.7, 13.9, 17.4, 17.4, 17.4, 17.4],
+   "Section 9.4/9.5 Requirements Met": [0.0, 0.0, 0.0, 0.0, 11.1, 33.0, 39.7, 40.3, 40.7, 40.7, 41.1, 41.1],
+   "A2E but not operational": [0.0, 0.4, 1.8, 3.1, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2],
+   "Observed Energized": [3.3, 4.3, 4.8, 5.7, 5.7, 5.7, 5.7, 5.7, 5.7, 5.7, 5.7, 5.7],
+   "Total": [3.3, 4.7, 6.6, 15.9, 64.8, 201.2, 349.7, 416.5, 444.9, 464.8, 465.5, 465.5]}},
+  "2026-07": {"unit": "GW", "years": [2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033], "rows": {
+   "No Studies Submitted": [0.0, 0.0, 0.0, 4.1, 32.3, 101.0, 180.6, 221.1, 233.1, 244.6, 244.9, 244.9],
+   "Under ERCOT Review": [0.0, 0.0, 0.0, 3.0, 9.9, 44.5, 94.0, 114.1, 126.5, 132.0, 132.0, 132.0],
+   "Section 9.4 Requirements Only": [0.0, 0.0, 0.0, 0.0, 1.7, 6.6, 10.9, 13.4, 13.8, 13.8, 13.8, 13.8],
+   "Section 9.4/9.5 Requirements Met": [0.0, 0.0, 0.0, 0.0, 13.6, 42.0, 56.2, 60.3, 63.8, 66.8, 67.2, 67.2],
+   "A2E but not operational": [0.0, 0.4, 1.8, 3.2, 3.7, 3.7, 3.7, 3.7, 3.7, 3.7, 3.7, 3.7],
+   "Observed Energized": [3.3, 4.3, 4.8, 5.7, 5.7, 5.7, 5.7, 5.7, 5.7, 5.7, 5.7, 5.7],
+   "Total": [3.3, 4.7, 6.6, 16.0, 66.9, 203.5, 351.2, 418.4, 446.8, 466.8, 467.4, 467.4]}}
+ },
+ "in_line_2027": {
+  "_note": "[F] From the main tab's 'ERCOT: the pause in numbers' (ERCOT and PUCT filings): 17 loads (6.6 GW) finished every ERCOT step but could not energize during the pause; next in line before the pause, 2.0 GW for Q1 2027 and 6.9 GW for Q2 2027 (PUCT, 2026-08-20). On 2026-12-16 ERCOT said approvals to energize resume for verified base loads.",
+  "ready_blocked_gw": 6.6, "q1_2027_gw": 2.0, "q2_2027_gw": 6.9
+ },
+ "dc_share_of_large_load": {
+  "_note": "[E] Data centers as a share of ERCOT's large-load MW (loads of 75 MW and more; the rest is crypto, oil and gas, hydrogen and industry). Same range as the ERCOT basis in supply/grid/inputs/grid_inputs.json (data centers about 70-80% of those MW).",
+  "low": 0.70, "mid": 0.75, "high": 0.80
+ },
+ "side_run_cases": {
+  "_note": "[E] ERCOT data-center grid adds (GW, p10 / p50 / p90) put in place of the WS11 ERCOT inputs, on a copy (gov/ercot_side_run.py); 2028 stays as in WS11. count_2026: ERCOT's own count for 2026 (approved +0.67 GW and drawn +0.78 GW from January to November, all large loads; about 0.5-0.6 GW of data centers), with room for loads under 75 MW and for late-December approvals after the restart of 2026-12-16. The 2027 cases sit on count_2026: slow = approvals in 2027 at the pace before the pause (about 1.3 GW a year of large load, about 1.0 GW of data centers); p10 = the WS11 p10; fast = most of the 6.6 GW of ready loads and the 2.0 GW for Q1 2027 approved in the first half.",
+  "cases": [
+   {"id": "base", "ercot": {}},
+   {"id": "count_2026", "ercot": {"2026": [0.4, 0.7, 1.5]}},
+   {"id": "count_2026_slow_2027", "ercot": {"2026": [0.4, 0.7, 1.5], "2027": [0.6, 1.0, 1.5]}},
+   {"id": "count_2026_p10_2027", "ercot": {"2026": [0.4, 0.7, 1.5], "2027": [1.5, 2.0, 2.7]}},
+   {"id": "count_2026_fast_2027", "ercot": {"2026": [0.4, 0.7, 1.5], "2027": [4.5, 6.0, 7.5]}}
+  ]
+ }
+}

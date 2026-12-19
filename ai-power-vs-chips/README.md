@@ -4754,6 +4754,128 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### ERCOT's own monthly count of approved and drawn large load (WP84; 2026-12-19)
+
+Result [I]: ERCOT's own monthly reports show less new large load in 2026 than
+our ERCOT inputs, but the gap is small for the call. Approved load grew 0.7 GW
+in 2026 and has not moved since July; drawn load grew 0.8 GW. At 70-80% data
+centers, that is 0.5-0.6 GW of data-center load, below the low end (1.0 GW) of
+our 2026 ERCOT number (P50 1.6 GW). In a copy of the model (not folded in), it
+lowers 2026 power from 14.7 to 14.4 GW and moves the 2027 chance that chips are
+the limit by less than a point. 2027 is the swing: each GW of ERCOT data-center
+hookups in 2027 moves the 2027 chance by about 5 points (base runs; about 4.5
+points reconciled). No model number moves and the call is unchanged.
+
+What we read [F]:
+- ERCOT's Monthly Operational Overview for each month from January to November
+  2026 (board papers on www.ercot.com; the links are in
+  `gov/inputs/ercot_llis_2026.json`, the PDFs in `data/wp84_ercot/`, not in
+  git). Each issue has one sentence on large loads: "Of the X MW that have
+  received Approval to Energize, ERCOT has observed a non-simultaneous monthly
+  peak consumption of Y MW in <month>". Drawn load is the sum of each load's
+  own peak in the month. `gov/ercot_moo.py` reads the sentence with pdftotext
+  and keeps ERCOT's words beside the numbers.
+- The queue table (large load by stage and by the year it asks to start) in
+  the January to July issues; ERCOT dropped it after July. The table is an
+  image, so we typed it from the page image (`queue_tables` in the input
+  file); the script checks each column sum against the table's total.
+
+| Month 2026 | Approved (MW) | Drawn (MW) | Drawn share |
+|---|---:|---:|---:|
+| January | 8,787 | 4,049 | 46.1% |
+| February | 9,043 | 4,037 | 44.6% |
+| March | 9,042 | 4,008 | 44.3% |
+| April | 9,012 | 4,006 | 44.5% |
+| May | 9,062 | 4,145 | 45.7% |
+| June | 8,926 | 3,966 | 44.4% |
+| July | 9,456 | 4,370 | 46.2% |
+| August | 9,456 | 4,316 | 45.6% |
+| September | 9,456 | 4,132 | 43.7% |
+| October | 9,456 | 5,115 | 54.1% |
+| November | 9,456 | 4,833 | 51.1% |
+
+What it shows [F] / [I]:
+- Approved load rose 669 MW and has been flat for five months (the pause on
+  new data-center and crypto loads from 3 August). The pace before the pause
+  was 112 MW a month (1.34 GW a year). Approved load fell in March, April and
+  June (a load left or was cut).
+- Drawn load rose 784 MW (78 MW a month), with a peak of 5,115 MW in October.
+  ERCOT's May text calls a 139 MW rise a "slight decrease"; we keep the
+  numbers as printed and list the month (`summary.word_mismatch`).
+- Queue: load asking to start by the end of 2027 grew from 85.0 GW (January)
+  to 203.5 GW (July), and by 2030 from 237.2 to 446.8 GW; all years to 2033
+  came to 467.4 GW in July. Load with its studies done for a start by 2027
+  grew from 8.3 to 42.0 GW. Of the 66.9 GW asking to run by the end of 2026
+  (July table), 14.1% had approval to energize by November and 7.2% drew
+  power [I]: the queue is a list of requests, not supply.
+- Correction: approved load in February 2026 was 9.0 GW (9,043 MW), not the
+  8.9 GW of the secondary source that the doc gave before.
+
+The model check [E] / [I] (`model_check` in
+`gov/out/ercot_large_load_monthly.json`):
+- Our ERCOT data-center grid adds (`supply/grid/out/grid_balance.json`,
+  regions.ERCOT; P10 / P50 / P90, facility GW): 1.0 / 1.6 / 2.4 in 2026,
+  2.0 / 3.8 / 6.0 in 2027 and 2.5 / 4.8 / 8.0 in 2028.
+- ERCOT's 2026 count at 70-80% data centers: 0.47-0.54 GW on approvals and
+  0.55-0.63 GW on drawn load, below our P10.
+- The approvals that our 2027 values need (our adds over a 75% data-center
+  share): 2.67 / 5.07 / 8.0 GW. The approved total is then 10.8 / 12.0 /
+  13.5 GW by mid-2027 and 12.1 / 14.5 / 17.5 GW by the end of 2027 (9.5 GW
+  now). Our P50 needs 33% of the 15.5 GW in line (6.6 GW ready but blocked,
+  2.0 GW for Q1 2027, 6.9 GW for Q2 2027) and 3.8 times the pace before the
+  pause.
+
+The side run (`gov/ercot_side_run.py`; about 2 minutes) puts each case into
+copies of the grid build (`supply/grid/build_grid.py`, run in memory), the gap
+model's 20 worlds and the reconciliation weights. The base case gives the
+stored values (checked).
+
+| Case | ERCOT adds, P50 (GW) | 2026 power, P50 (GW) | 2027 power, P50 (GW) | 2027 chance chips bind: base / inside / reconciled | 2028: base / reconciled |
+|---|---|---:|---:|---|---|
+| Base (our inputs) | 1.6 / 3.8 / 4.8 | 14.7 | 28.8 | 71.2% / 64.5% / 45.8% | 92.4% / 56.9% |
+| ERCOT's 2026 count | 0.7 in 2026 | 14.4 | 28.8 | 71.5% / 64.8% / 46.1% | 92.4% / 56.9% |
+| + 2027 at the 2026 pace | 1.0 in 2027 | 14.4 | 26.0 | 54.4% / 47.8% / 33.2% | 93.1% / 58.0% |
+| + 2027 at our low end | 2.0 in 2027 | 14.4 | 27.1 | 61.7% / 54.9% / 38.3% | 92.8% / 57.6% |
+| + ready loads approved early | 6.0 in 2027 | 14.4 | 31.0 | 81.5% / 75.6% / 55.7% | 91.8% / 56.0% |
+
+The cases [E]: the 2026 case is ERCOT's count with room for loads under 75 MW
+and for late-December approvals after the restart (0.4 / 0.7 / 1.5 GW, P10 /
+P50 / P90). The 2027 cases keep it and set 2027 to 0.6 / 1.0 / 1.5 GW (the pace
+before the pause), 1.5 / 2.0 / 2.7 GW (about our P10) and 4.5 / 6.0 / 7.5 GW
+(most of the ready loads and the Q1 2027 loads approved in the first half).
+2028 stays as in WS11.
+
+Why it is not folded in [I]: ERCOT's count leaves out loads under 75 MW; ERCOT
+enters only one of the three methods behind our 2026 grid number (the sum of
+regions; the other two are meters and PJM scaled); approvals restarted on
+16 December, after the November data; and the 2026 move is 0.3 GW of 14.7 GW.
+
+Signposts [E]: the ERCOT drawn-share row now uses ERCOT's own numbers (51% in
+November; the doc gave about 55% from a secondary source) with thresholds on
+drawn-load growth: about 200 MW a month or more in the first half of 2027
+says approved load becomes used load; under about 100 MW a month, as in 2026,
+says it does not. A new row reads approvals by June 2027: 12 GW or more is on
+our path; under 11 GW is our low end or below (the 2027 chance 54-62% of base
+runs, 33-38% reconciled).
+
+What changed in the doc and report:
+- Main tab: the ERCOT list ("ERCOT: the pause in numbers") gives ERCOT's own
+  monthly count and a new queue item; the "Energized but idle" item gives the
+  November numbers (about 40-50% of capacity draws power, was 40-55%); the
+  monthly test paragraph gives 51%; the signpost table has the edited
+  drawn-share row and the new approvals row; the section "Signposts that
+  select a world" names ERCOT's monthly report as the first power reading of
+  2027, and its chart has a new ERCOT row; the eighty-eighth change log.
+- Supply tab: the ERCOT row of the WS11 grid table gives ERCOT's own monthly
+  count and the side-run result.
+- Database tab: the new asset's row, the count (53 data assets in 312 files)
+  and a dated paragraph.
+- Summary report: one sentence in the site check (section on how each side is
+  counted) and a row in the table of dated events (19 January 2027, then
+  monthly). The PDF is regenerated (75 pages; the row is on page 69).
+- Catalog: the new asset gov_ercot_large_load_monthly (53 assets in 312
+  files).
+
 ### Signposts with past dates and a stale-number check of the summary report (WP83; 2026-12-19)
 
 Result [I]: no number in the summary report is stale. One signpost with a past
@@ -11166,6 +11288,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `gov/census_dc.py` | Census C30: data-center construction spending |
 | `gov/pjm_b9b.py` | PJM 2026 load forecast, Table B-9b: large-load adjustments by zone |
 | `gov/gov_ledger.py` | Region ledger: campuses and chips vs firm plants, meters and PJM adjustments |
+| `gov/ercot_moo.py` | ERCOT Monthly Operational Overview: large load approved to energize and drawn, by month, and the queue table by start year (WP84) |
+| `gov/ercot_side_run.py` | ERCOT's 2026 count and three 2027 cases through copies of the grid build, the gap model and the reconciliation (WP84) |
+| `gov/inputs/ercot_llis_2026.json` | The links to ERCOT's eleven monthly overviews of 2026, the queue tables read from the page images (January-July 2026) and the side-run cases |
 | `gov/eia_peek.py`, `gov/pjm_ll.py`, `gov/pjm_mid.py` | Helpers that print a quick look at a file |
 | `gov/inputs/manual_facts.json` | Facts read by hand from PDFs and filings, each with its source and a label (F fact, F2 secondary, E estimate) |
 | `gov/out/` | Outputs of the scripts above (data downloaded on 2026-12-09) |
@@ -11344,6 +11469,10 @@ python3 -I gov/eia861m_states.py data/gov/eia861m/sales_revenue.xlsx gov/out/eia
 python3 -I gov/steo_sales.py data/gov/steo/STEO_m.xlsx gov/out/steo_sales.json
 python3 -I gov/census_dc.py data/gov/census/privsatime.xlsx gov/out/census_dc.json
 python3 -I gov/pjm_b9b.py data/gov/pjm_zone/total-load-adjustments-breakdown.xlsx gov/out/pjm_b9b.json
+# ERCOT's monthly large-load count and the side run (WP84)
+mkdir -p data/wp84_ercot && python3 -I -c "import json,sys; print('\n'.join(json.load(open(sys.argv[1]))['overviews'].values()))" gov/inputs/ercot_llis_2026.json | while read u; do curl -sSL -o "data/wp84_ercot/$(basename "$u")" "$u"; done
+python3 -I gov/ercot_moo.py gov/inputs/ercot_llis_2026.json gov/out/ercot_large_load_monthly.json data/wp84_ercot/*.pdf
+python3 -I gov/ercot_side_run.py
 
 # Census imports (supply chain, workstream 1)
 supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610
