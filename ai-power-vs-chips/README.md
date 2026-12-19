@@ -4754,6 +4754,60 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The doc checked again after WP64 and WP65 (WP66; 2026-12-19)
+
+Result [I]: no stale number on the decision page or in the current-state
+text of the five tabs and the summary report. Two passages were unclear and
+now say what they measure. No model input or output changed, and the call
+and its conviction do not change.
+
+Checked:
+- The decision page, number by number, against the outputs: idle chips at
+  the end of 2027 (12.0, 2.4 and 12.4 GW); the idle-chip cost at on-time
+  base rates ($61.37B in 2027 and $76.65B in 2028; $35.5B and $30.1B at the
+  model's power; back-test $67.59B and $87.95B); the four worlds (16.5-23.5
+  GW held idle at the end of 2028, $404-576B of hardware, an idle-chip cost
+  of $101-131B a year in 2028, 45.5 GW of idle power in 2030 where money caps
+  chips and power arrives); the base rates (2027: 21.2 GW, 17.7-23.8,
+  back-test 19.7; 2028: 34.0 GW, 28.5-36.6, back-test 33.1); the
+  break-evens (25.1 and 25.9 GW in 2027; 26.8 and 27.9 GW in 2028); the
+  document shares (57% and 56%); the outside medians (28.0 and 49.1 GW);
+  Texas (19-26% of 2028; 29-37% and 45% in the Texas cases); named debt
+  ($30.2B GPU-backed; $135B of site debt, late $6.7B and $13.0B, back-test
+  $8.5B and $13.7B). All match.
+- The rest of the current-state text: the main tab before its change log,
+  the supply, rent, reconciliation and database tabs, and the summary
+  report. A new scan, `docgen/stale_scan.py`, lists each number that matches
+  an output value at WP17 (commit cfe02b5) but not the value now, for the
+  eight outputs whose values changed since (the reconciliation, arrival base
+  rates, site ledger, binding map, credit, grid, rent and trackers). Each hit
+  was checked by hand: all were other values that round the same, or notes
+  that give the old value on purpose. The outputs first written after WP17
+  (chain, NERC check, market check, DRAM, signals, Street check, screen,
+  shocks, PJM backup check) changed no number after their first commit.
+
+Changed:
+- Summary report, section 10, and the database tab's model map: two version
+  rows of 2026-12-18 ("v4.11 + base rates" and "v4.11 + back-test") keep the
+  figures of that date (2027 21.1 GW, 17.6-23.8; 2028 33.9 GW; outside
+  medians 26.5 and 52.0 GW; back-test 19.65 GW and an idle-chip cost of
+  $67.76B and $88.26B). WP28 and WP29 moved them later. The rows stay as
+  records (`catalog/registry.json` is not changed); a note with the table now
+  says that a row gives the figures of its date and that the decision page
+  has the current figures (`docgen/gen_summary_report.py`,
+  `docgen/gen_db_tab.py`; the report with its PDF; the doc's database tab).
+- Main tab, four worlds: "the cost of idle assets (chips and power) is
+  $102-131B a year in 2028, and idle chips are $101-131B of it". The
+  position table gives the idle-chip cost only ($101-131B). Both numbers were
+  right; the sentence now says which is which. The seventieth change log
+  records both changes.
+- New `docgen/stale_scan.py`.
+
+How to run: from `ai-power-vs-chips/`, `python3 -I docgen/stale_scan.py
+<base_commit> <export.md> <max_line> <output.json> ...` on a markdown export
+of a tab (max_line: the line before its dated change logs); `PATHRE` keeps
+only the leaves whose file and path match. Check each hit by hand.
+
 ### News sweep after WP64: TVA's winter reserve and DOE's coal orders (WP65; 2026-12-19)
 
 Result [F] / [I]: one new item touches our numbers, and it moves none.
@@ -9200,6 +9254,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/screen/out/shocks.json`, `supply/screen/out/shocks_table.md` | Output of the shock ladder: the cut units, cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the Texas cases, the summary of which shocks flip each year and the NERC screen row |
 | `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md` | Output of the screen: cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the China calendar and the screen table |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
+| `docgen/check_call_table.py`, `docgen/stale_scan.py` | Checks of the doc against the outputs, on markdown exports of the tabs: the cells of "The call in numbers" on the main tab ("bad 0" when they match), and the numbers in a tab that match an output value of an earlier commit but not the value now (a list for a hand check; WP66) |
 | `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 and 2028 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
@@ -9549,6 +9604,9 @@ python3 -I supply/screen/build_shocks.py
 # The PDF holds its creation time, so its bytes change from run to run; the HTML does not change
 python3 -I docgen/gen_summary_report.py
 node docgen/render_report_pdf.js
+# Checks of the doc, on markdown exports of the tabs (WP66)
+python3 -I docgen/check_call_table.py . <main tab export.md>
+python3 -I docgen/stale_scan.py <base_commit> <tab export.md> <max_line> <output.json> ...
 
 python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json
 ```

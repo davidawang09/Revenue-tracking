@@ -2699,7 +2699,7 @@ def sec_built():
 {h2('10', 'built', 'How it was built and where it lives')}
 <p><b>The first model (6 December 2026) was top-down: analyst forecasts of chips and of power, with ranges. Between 10 and 13 December each top-down input was replaced by a bottom-up count.</b> The database now holds {CAT['n_assets']} data assets in {CAT['n_files']} files, a ledger of {len(LEDGER)} link-by-year rows and {len(SCEN)} model cases.</p>
 {t}
-<p class="note aft">WS numbers are the workstreams in README.md.</p>
+<p class="note aft">WS numbers are the workstreams in README.md. A row gives the figures of its date. Later work moved some of them: the on-time base rates after the Nexus Hubbard permit (WP28), and the outside medians after Rystad’s outlooks (WP29). The decision page has the current figures.</p>
 <div class="two">
 <div class="box">
 <h3>Still top-down</h3>

@@ -136,7 +136,7 @@
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -200,7 +200,7 @@
     "sites/inputs/utility_evidence.json::cross_checks": 3,
     "sites/inputs/extra_sites.json::sites": 2
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
