@@ -1,0 +1,58 @@
+{
+ "_note": "Hand-kept inputs for gov/ercot_gis.py (WP86). ERCOT's monthly Generator Interconnection Status (GIS) workbooks are read by the script; this file holds their document ids and URLs, the study windows and the signposts. Labels: F = read from the named ERCOT workbook; E = our estimate from it. The workbooks name developers and counties; the script keeps only totals.",
+ "label": "F for ERCOT's GIS numbers and the resource-list drift; E for the drift applied forward, the room and our load path; I for the reading",
+ "sources": {
+  "product_page": {
+   "url": "https://www.ercot.com/mp/data-products/data-product-details?id=PG7-200-ER",
+   "what": "ERCOT data product PG7-200-ER, Generator Interconnection Status (GIS) report, report type 15933, posted monthly",
+   "label": "F"
+  },
+  "doc_list": {
+   "url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
+   "what": "ERCOT's document list for report type 15933 (document ids and publish dates)",
+   "label": "F"
+  },
+  "download_pattern": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=<doc_id>",
+  "resource_lists": "gov/out/ercot_gen_forecast.json (WP85): the December 2025 CDR and the December 2026 resource list rebuilt on the CDR's method",
+  "our_path": "gov/out/ercot_gen_forecast.json (2027-2028 path, WP85) and supply/grid/out/grid_balance.json (WS19 ERCOT adds for 2029-2030)"
+ },
+ "reports": [
+  {"month": "2025-11", "file": "GIS_Report_November2025.xlsx", "doc_id": "1166799697", "published": "2025-12-01"},
+  {"month": "2025-12", "file": "GIS_Report_December2025.xlsx", "doc_id": "1178164114", "published": "2026-01-02"},
+  {"month": "2026-01", "file": "GIS_Report_January2026.xlsx", "doc_id": "1189272131", "published": "2026-02-02"},
+  {"month": "2026-02", "file": "GIS_Report_February2026.xlsx", "doc_id": "1200125027", "published": "2026-03-04"},
+  {"month": "2026-03", "file": "GIS_Report_March2026.xlsx", "doc_id": "1210876874", "published": "2026-04-02"},
+  {"month": "2026-04", "file": "GIS_Report_April2026.xlsx", "doc_id": "1221842626", "published": "2026-05-01"},
+  {"month": "2026-05", "file": "GIS_Report_May2026.xlsx", "doc_id": "1233678977", "published": "2026-06-01"},
+  {"month": "2026-06", "file": "GIS_Report_Jun2026.xlsx", "doc_id": "1245185620", "published": "2026-07-01"},
+  {"month": "2026-07", "file": "GIS_Report_July2026.xlsx", "doc_id": "1258020955", "published": "2026-08-03"},
+  {"month": "2026-08", "file": "GIS_Report_August2026.xlsx", "doc_id": "1269363208", "published": "2026-09-01"},
+  {"month": "2026-09", "file": "GIS_Report_September2026.xlsx", "doc_id": "1281327706", "published": "2026-10-01"},
+  {"month": "2026-10", "file": "GIS_Report_October2026.xlsx", "doc_id": "1293955078", "published": "2026-11-02"},
+  {"month": "2026-11", "file": "GIS_Report_November2026.xlsx", "doc_id": "1305373207", "published": "2026-12-01"}
+ ],
+ "snapshots": ["2025-11", "2026-05", "2026-11"],
+ "fate": {
+  "base": "2025-11",
+  "last": "2026-11",
+  "slip_threshold_months": 0.5,
+  "windows": [
+   {"key": "due_by_2026_11", "from": "1900-01-01", "to": "2026-12-01", "what": "due within the year (projected COD before 1 December 2026)"},
+   {"key": "due_2026_12_to_2027_05", "from": "2026-12-01", "to": "2027-06-01", "what": "due by the summer 2027 peak (COD December 2026 to May 2027)"},
+   {"key": "due_2027_06_to_2027_12", "from": "2027-06-01", "to": "2028-01-01", "what": "due in the second half of 2027"},
+   {"key": "due_2028", "from": "2028-01-01", "to": "2029-01-01", "what": "due in 2028"}
+  ],
+  "last_mile": {"from": "2025-12-01", "to": "2026-06-01", "by": "2026-07-22", "what": "projects that met the planning-model test (Planning Guide 6.9(1)) and were due within six months (COD December 2025 to May 2026): in commercial operation by the 2026 summer peak (22 July 2026)?"}
+ },
+ "room": {
+  "years": ["2027", "2028", "2029", "2030"],
+  "list_months_ahead": {"2027": 6, "2028": 18, "2029": 30, "2030": 42},
+  "drift_steps": {"18_to_6": "2027", "30_to_18": "2028", "42_to_30": "2029", "54_to_42": "2030"},
+  "_note": "The December 2025 list saw summer 2027 18 months ahead and the December 2026 list sees it 6 months ahead; so last year's change in each summer's capacity is one observation of the drift for that horizon (E). Pipeline drift counts new resources only: storage, solar and wind in total (operational plus planned) and thermal that is planned or newly in service. Fleet changes (existing thermal ratings, mothballed and switchable units) are one-off moves already in the December 2026 list and are not carried forward."
+ },
+ "signposts": [
+  "Each monthly GIS report (about the first business day of the month): gas with signed interconnection agreements by projected COD year, and its share of the gas queue",
+  "Gas due in 2027-2028 with signed agreements: on-time share, cancellations and the financial-security flag, against the 12-month base rates here",
+  "ERCOT's May 2027 CDR and resource list: summer 2027-2028 capacity against the December 2026 list and the drift applied here"
+ ]
+}

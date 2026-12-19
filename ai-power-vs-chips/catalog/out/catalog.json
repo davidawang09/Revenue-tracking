@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 54,
- "n_files": 316,
+ "n_assets": 55,
+ "n_files": 320,
  "assets": [
   {
    "id": "sites_epoch",
@@ -668,11 +668,11 @@
    "files": [
     {
      "path": "gov/ercot_gen_forecast.py",
-     "what": null
+     "what": "ERCOT's resource lists (December 2025 CDR; May and December 2026 reports): reserve margins rebuilt on each list, unit slips, planned thermal, the queue by fuel, and the room against our ERCOT path (WP85)"
     },
     {
      "path": "gov/inputs/ercot_gen_forecast.json",
-     "what": null
+     "what": "The links to ERCOT's three resource workbooks and the commission's orders on the skipped CDRs, the 2026 peak, the load-path settings, the reference margins and the signposts"
     },
     {
      "path": "gov/out/ercot_gen_forecast.json",
@@ -684,12 +684,66 @@
     }
    ],
    "n_files": 4,
-   "bytes": 164323,
+   "bytes": 167693,
    "record_counts": {
     "gov/out/ercot_gen_forecast.json::loads_mw": 20,
     "gov/out/ercot_gen_forecast.json::thermal_pipeline_dec2026.units": 17,
     "gov/out/ercot_gen_forecast.json::queue_by_fuel_2026.months": 11,
     "gov/out/ercot_gen_forecast.json::monthly_peak_mw_2026": 11
+   },
+   "last_commit": "2026-12-19",
+   "access_check": null
+  },
+  {
+   "id": "gov_ercot_gis",
+   "ws": "gov",
+   "title": "ERCOT's interconnection queue project by project (monthly GIS reports, November 2025 to November 2026): gas with signed agreements by COD year, what happened to last year's projects, the last six months before summer 2026, and the room at the summer net peak to 2030 on the December 2026 list with last year's drift",
+   "side": "power",
+   "link": "grid power",
+   "record": "monthly report x checks (gas with signed agreements against the workbook's summary; gas queue against its trend sheet); queue by fuel x month (November 2023 to November 2026); gas x projected COD year x milestone (all, signed, signed with financial security, planning-model test) for November 2025, May 2026 and November 2026; signed MW x fuel x COD year; November 2025 projects x due window x fuel x fate (commercial operation, same date, later date with the MW-weighted median slip, cancelled, inactive); planning-model projects due December 2025 to May 2026 x fuel x in commercial operation by the 22 July 2026 peak; resource-list drift x horizon (pipeline and fleet); room x summer 2027-2030 x case (list, drifted, drifted less the last six months) x margin (zero, 13.75%, 22%) against our P10-P90 new load; signed gas not on the list x summer",
+   "count": [
+    "gov/out/ercot_gis.json::reports",
+    "gov/out/ercot_gis.json::queue_trend_mw",
+    "gov/out/ercot_gis.json::rooms"
+   ],
+   "paths": [
+    "gov/ercot_gis.py",
+    "gov/inputs/ercot_gis.json",
+    "gov/out/ercot_gis.json",
+    "gov/out/ercot_gis.md"
+   ],
+   "source": "ERCOT Generator Interconnection Status (GIS) report, report type 15933 (data product PG7-200-ER), monthly workbooks for November 2025 to November 2026; WP85 output (resource lists rebuilt on the CDR method); WS19 ERCOT adds for 2029-2030",
+   "source_type": "grid operator reports",
+   "host": "www.ercot.com",
+   "access": "open",
+   "as_of": "2026-12-19",
+   "label": "F / E / I",
+   "gap": "Construction start is reported for only 22 of 1,747 projects, so it is not used. The drift is one year of observations (December 2025 to December 2026 lists), one per horizon, taken from a year of heavy solar and storage slips; fleet one-offs are not carried forward. The last-six-months rate counts commercial operation approvals in the monthly sheets; projects in commissioning but not yet approved count as not arrived. The P90 path adds the P90s of each year. Projects are kept as totals; the workbooks' developer and county names are not copied.",
+   "feeds": "WS11 and WS19 ERCOT checks (the generation side to 2030: room at the summer net peak against our new ERCOT load on last year's drift; signed gas against the firm capacity needed); signposts (monthly GIS report; ERCOT's May 2027 CDR); reads the WP85 output and the WS19 grid balance and feeds nothing back to the model",
+   "files": [
+    {
+     "path": "gov/ercot_gis.py",
+     "what": "ERCOT's monthly GIS reports (November 2025 to November 2026), project by project: gas with signed agreements by COD year, last year's slips and cancellations, the last six months before the 2026 peak, the resource-list drift and the room at the summer net peak to 2030 (WP86)"
+    },
+    {
+     "path": "gov/inputs/ercot_gis.json",
+     "what": "The links to ERCOT's GIS product page, document list and thirteen monthly workbooks (document IDs), the snapshot months, the slip windows, the room settings and the signposts"
+    },
+    {
+     "path": "gov/out/ercot_gis.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/ercot_gis.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 114769,
+   "record_counts": {
+    "gov/out/ercot_gis.json::reports": 13,
+    "gov/out/ercot_gis.json::queue_trend_mw": 37,
+    "gov/out/ercot_gis.json::rooms": 4
    },
    "last_commit": null,
    "access_check": null

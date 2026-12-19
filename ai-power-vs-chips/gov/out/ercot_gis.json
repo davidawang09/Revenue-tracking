@@ -1,0 +1,2657 @@
+{
+ "about": "ERCOT's monthly Generator Interconnection Status reports (November 2025 to November 2026), project by project: gas with signed agreements, what happened to last year's projects, and the room for new load at the summer net-peak hour in 2027-2030 on ERCOT's December 2026 resource list with last year's drift (WP86).",
+ "label": "F for ERCOT's GIS numbers and the resource-list drift; E for the drift applied forward, the room and our load path; I for the reading",
+ "sources": {
+  "product_page": {
+   "url": "https://www.ercot.com/mp/data-products/data-product-details?id=PG7-200-ER",
+   "what": "ERCOT data product PG7-200-ER, Generator Interconnection Status (GIS) report, report type 15933, posted monthly",
+   "label": "F"
+  },
+  "doc_list": {
+   "url": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933",
+   "what": "ERCOT's document list for report type 15933 (document ids and publish dates)",
+   "label": "F"
+  },
+  "download_pattern": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=<doc_id>",
+  "resource_lists": "gov/out/ercot_gen_forecast.json (WP85): the December 2025 CDR and the December 2026 resource list rebuilt on the CDR's method",
+  "our_path": "gov/out/ercot_gen_forecast.json (2027-2028 path, WP85) and supply/grid/out/grid_balance.json (WS19 ERCOT adds for 2029-2030)"
+ },
+ "reports": [
+  {
+   "month": "2025-11",
+   "file": "GIS_Report_November2025.xlsx",
+   "doc_id": "1166799697",
+   "published": "2025-12-01"
+  },
+  {
+   "month": "2025-12",
+   "file": "GIS_Report_December2025.xlsx",
+   "doc_id": "1178164114",
+   "published": "2026-01-02"
+  },
+  {
+   "month": "2026-01",
+   "file": "GIS_Report_January2026.xlsx",
+   "doc_id": "1189272131",
+   "published": "2026-02-02"
+  },
+  {
+   "month": "2026-02",
+   "file": "GIS_Report_February2026.xlsx",
+   "doc_id": "1200125027",
+   "published": "2026-03-04"
+  },
+  {
+   "month": "2026-03",
+   "file": "GIS_Report_March2026.xlsx",
+   "doc_id": "1210876874",
+   "published": "2026-04-02"
+  },
+  {
+   "month": "2026-04",
+   "file": "GIS_Report_April2026.xlsx",
+   "doc_id": "1221842626",
+   "published": "2026-05-01"
+  },
+  {
+   "month": "2026-05",
+   "file": "GIS_Report_May2026.xlsx",
+   "doc_id": "1233678977",
+   "published": "2026-06-01"
+  },
+  {
+   "month": "2026-06",
+   "file": "GIS_Report_Jun2026.xlsx",
+   "doc_id": "1245185620",
+   "published": "2026-07-01"
+  },
+  {
+   "month": "2026-07",
+   "file": "GIS_Report_July2026.xlsx",
+   "doc_id": "1258020955",
+   "published": "2026-08-03"
+  },
+  {
+   "month": "2026-08",
+   "file": "GIS_Report_August2026.xlsx",
+   "doc_id": "1269363208",
+   "published": "2026-09-01"
+  },
+  {
+   "month": "2026-09",
+   "file": "GIS_Report_September2026.xlsx",
+   "doc_id": "1281327706",
+   "published": "2026-10-01"
+  },
+  {
+   "month": "2026-10",
+   "file": "GIS_Report_October2026.xlsx",
+   "doc_id": "1293955078",
+   "published": "2026-11-02"
+  },
+  {
+   "month": "2026-11",
+   "file": "GIS_Report_November2026.xlsx",
+   "doc_id": "1305373207",
+   "published": "2026-12-01"
+  }
+ ],
+ "checks": {
+  "2025-11": {
+   "large_gen_projects": 1809,
+   "gas_ia_detail_mw": 5972.81,
+   "gas_ia_summary_mw": 5972.81,
+   "gas_queue_mw": 52655.95,
+   "commercial_operation_approvals": 8,
+   "cancellations": 13
+  },
+  "2025-12": {
+   "large_gen_projects": 1810,
+   "gas_ia_detail_mw": 8275.72,
+   "gas_ia_summary_mw": 8275.72,
+   "gas_queue_mw": 53716.05,
+   "commercial_operation_approvals": 11,
+   "cancellations": 15
+  },
+  "2026-01": {
+   "large_gen_projects": 1831,
+   "gas_ia_detail_mw": 14546.2,
+   "gas_ia_summary_mw": 14546.2,
+   "gas_queue_mw": 57403.35,
+   "commercial_operation_approvals": 7,
+   "cancellations": 13
+  },
+  "2026-02": {
+   "large_gen_projects": 1832,
+   "gas_ia_detail_mw": 15846.2,
+   "gas_ia_summary_mw": 15846.2,
+   "gas_queue_mw": 60714.87,
+   "commercial_operation_approvals": 14,
+   "cancellations": 20
+  },
+  "2026-03": {
+   "large_gen_projects": 1846,
+   "gas_ia_detail_mw": 16195.63,
+   "gas_ia_summary_mw": 16195.63,
+   "gas_queue_mw": 63899.87,
+   "commercial_operation_approvals": 6,
+   "cancellations": 13
+  },
+  "2026-04": {
+   "large_gen_projects": 1809,
+   "gas_ia_detail_mw": 15154.9,
+   "gas_ia_summary_mw": 15154.9,
+   "gas_queue_mw": 64745.63,
+   "commercial_operation_approvals": 14,
+   "cancellations": 43
+  },
+  "2026-05": {
+   "large_gen_projects": 1802,
+   "gas_ia_detail_mw": 14554.6,
+   "gas_ia_summary_mw": 14554.6,
+   "gas_queue_mw": 70678.69,
+   "commercial_operation_approvals": 12,
+   "cancellations": 12
+  },
+  "2026-06": {
+   "large_gen_projects": 1793,
+   "gas_ia_detail_mw": 14554.6,
+   "gas_ia_summary_mw": 14554.6,
+   "gas_queue_mw": 77606.59,
+   "commercial_operation_approvals": 12,
+   "cancellations": 22
+  },
+  "2026-07": {
+   "large_gen_projects": 1797,
+   "gas_ia_detail_mw": 14597.96,
+   "gas_ia_summary_mw": 14597.96,
+   "gas_queue_mw": 80180.06,
+   "commercial_operation_approvals": 16,
+   "cancellations": 11
+  },
+  "2026-08": {
+   "large_gen_projects": 1778,
+   "gas_ia_detail_mw": 16907.96,
+   "gas_ia_summary_mw": 16907.96,
+   "gas_queue_mw": 81703.96,
+   "commercial_operation_approvals": 4,
+   "cancellations": 19
+  },
+  "2026-09": {
+   "large_gen_projects": 1758,
+   "gas_ia_detail_mw": 17255.06,
+   "gas_ia_summary_mw": 17255.06,
+   "gas_queue_mw": 81033.87,
+   "commercial_operation_approvals": 12,
+   "cancellations": 26
+  },
+  "2026-10": {
+   "large_gen_projects": 1736,
+   "gas_ia_detail_mw": 17255.06,
+   "gas_ia_summary_mw": 17255.06,
+   "gas_queue_mw": 95032.23,
+   "commercial_operation_approvals": 10,
+   "cancellations": 53
+  },
+  "2026-11": {
+   "large_gen_projects": 1747,
+   "gas_ia_detail_mw": 17255.06,
+   "gas_ia_summary_mw": 17255.06,
+   "gas_queue_mw": 94430.81,
+   "commercial_operation_approvals": 8,
+   "cancellations": 12
+  }
+ },
+ "queue_trend_mw": {
+  "2023-11": {
+   "wind": 32509.57,
+   "solar": 142605.97,
+   "gas": 15457.28,
+   "nuclear": 0.0,
+   "battery": 124941.16,
+   "other": 2385.03,
+   "signed_ia_count": 375.0,
+   "cancelled_count": 10.0,
+   "total_projects": 1656.0
+  },
+  "2023-12": {
+   "wind": 34590.95,
+   "solar": 145654.02,
+   "gas": 15482.78,
+   "nuclear": 0.0,
+   "battery": 127067.73,
+   "other": 2367.0,
+   "signed_ia_count": 381.0,
+   "cancelled_count": 12.0,
+   "total_projects": 1671.0
+  },
+  "2024-01": {
+   "wind": 36260.89,
+   "solar": 148135.32,
+   "gas": 15546.14,
+   "nuclear": 0.0,
+   "battery": 133592.45,
+   "other": 2246.85,
+   "signed_ia_count": 386.0,
+   "cancelled_count": 12.0,
+   "total_projects": 1731.0
+  },
+  "2024-02": {
+   "wind": 37214.97,
+   "solar": 152097.86,
+   "gas": 16022.14,
+   "nuclear": 0.0,
+   "battery": 140219.15,
+   "other": 2966.85,
+   "signed_ia_count": 391.0,
+   "cancelled_count": 13.0,
+   "total_projects": 1783.0
+  },
+  "2024-03": {
+   "wind": 35119.62,
+   "solar": 155272.52,
+   "gas": 15428.85,
+   "nuclear": 0.0,
+   "battery": 141483.67,
+   "other": 2331.85,
+   "signed_ia_count": 391.0,
+   "cancelled_count": 64.0,
+   "total_projects": 1775.0
+  },
+  "2024-04": {
+   "wind": 32956.29,
+   "solar": 152916.51,
+   "gas": 15572.93,
+   "nuclear": 0.0,
+   "battery": 145000.4,
+   "other": 2331.85,
+   "signed_ia_count": 395.0,
+   "cancelled_count": 15.0,
+   "total_projects": 1780.0
+  },
+  "2024-05": {
+   "wind": 33886.77,
+   "solar": 154225.29,
+   "gas": 15937.93,
+   "nuclear": 0.0,
+   "battery": 149001.55,
+   "other": 2331.85,
+   "signed_ia_count": 408.0,
+   "cancelled_count": 9.0,
+   "total_projects": 1813.0
+  },
+  "2024-06": {
+   "wind": 31452.23,
+   "solar": 152433.39,
+   "gas": 17088.71,
+   "nuclear": 0.0,
+   "battery": 147743.45,
+   "other": 2331.85,
+   "signed_ia_count": 414.0,
+   "cancelled_count": 27.0,
+   "total_projects": 1812.0
+  },
+  "2024-07": {
+   "wind": 33731.45,
+   "solar": 154407.17,
+   "gas": 22159.93,
+   "nuclear": 0.0,
+   "battery": 151810.97,
+   "other": 2561.85,
+   "signed_ia_count": 427.0,
+   "cancelled_count": 5.0,
+   "total_projects": 1858.0
+  },
+  "2024-08": {
+   "wind": 33853.45,
+   "solar": 154770.45,
+   "gas": 25327.99,
+   "nuclear": 0.0,
+   "battery": 154799.02,
+   "other": 2561.85,
+   "signed_ia_count": 437.0,
+   "cancelled_count": 8.0,
+   "total_projects": 1886.0
+  },
+  "2024-09": {
+   "wind": 34838.55,
+   "solar": 153658.25,
+   "gas": 25966.99,
+   "nuclear": 0.0,
+   "battery": 154264.31,
+   "other": 2960.85,
+   "signed_ia_count": 435.0,
+   "cancelled_count": 19.0,
+   "total_projects": 1881.0
+  },
+  "2024-10": {
+   "wind": 33467.14,
+   "solar": 154860.41,
+   "gas": 25953.73,
+   "nuclear": 0.0,
+   "battery": 152579.89,
+   "other": 3712.85,
+   "signed_ia_count": 440.0,
+   "cancelled_count": 29.0,
+   "total_projects": 1872.0
+  },
+  "2024-11": {
+   "wind": 35307.35,
+   "solar": 155675.7,
+   "gas": 27159.53,
+   "nuclear": 0.0,
+   "battery": 156529.81,
+   "other": 3113.15,
+   "signed_ia_count": 449.0,
+   "cancelled_count": 11.0,
+   "total_projects": 1903.0
+  },
+  "2024-12": {
+   "wind": 34449.55,
+   "solar": 154487.12,
+   "gas": 27577.52,
+   "nuclear": 0.0,
+   "battery": 160043.38,
+   "other": 2912.85,
+   "signed_ia_count": 447.0,
+   "cancelled_count": 14.0,
+   "total_projects": 1917.0
+  },
+  "2025-01": {
+   "wind": 38223.03,
+   "solar": 153607.1,
+   "gas": 28773.88,
+   "nuclear": 0.0,
+   "battery": 165932.71,
+   "other": 2780.85,
+   "signed_ia_count": 445.0,
+   "cancelled_count": 17.0,
+   "total_projects": 1952.0
+  },
+  "2025-02": {
+   "wind": 39892.87,
+   "solar": 155989.52,
+   "gas": 32190.19,
+   "nuclear": 0.0,
+   "battery": 168836.0,
+   "other": 2780.85,
+   "signed_ia_count": 460.0,
+   "cancelled_count": 16.0,
+   "total_projects": 1987.0
+  },
+  "2025-03": {
+   "wind": 39795.14,
+   "solar": 156685.43,
+   "gas": 33578.49,
+   "nuclear": 600.0,
+   "battery": 171592.01,
+   "other": 2912.85,
+   "signed_ia_count": 491.0,
+   "cancelled_count": 18.0,
+   "total_projects": 2018.0
+  },
+  "2025-04": {
+   "wind": 42483.35,
+   "solar": 159425.81,
+   "gas": 33583.05,
+   "nuclear": 600.0,
+   "battery": 172485.62,
+   "other": 3062.85,
+   "signed_ia_count": 507.0,
+   "cancelled_count": 38.0,
+   "total_projects": 2037.0
+  },
+  "2025-05": {
+   "wind": 40885.47,
+   "solar": 158490.36,
+   "gas": 32489.82,
+   "nuclear": 600.0,
+   "battery": 173996.86,
+   "other": 3208.4,
+   "signed_ia_count": 511.0,
+   "cancelled_count": 26.0,
+   "total_projects": 2031.0
+  },
+  "2025-06": {
+   "wind": 41414.07,
+   "solar": 161676.74,
+   "gas": 35260.07,
+   "nuclear": 600.0,
+   "battery": 177928.6,
+   "other": 3501.35,
+   "signed_ia_count": 510.0,
+   "cancelled_count": 17.0,
+   "total_projects": 2054.0
+  },
+  "2025-07": {
+   "wind": 45048.33,
+   "solar": 162702.67,
+   "gas": 39557.68,
+   "nuclear": 600.0,
+   "battery": 181393.77,
+   "other": 3501.35,
+   "signed_ia_count": 517.0,
+   "cancelled_count": 21.0,
+   "total_projects": 2066.0
+  },
+  "2025-08": {
+   "wind": 44648.55,
+   "solar": 160192.0,
+   "gas": 39402.77,
+   "nuclear": 600.0,
+   "battery": 179838.35,
+   "other": 3501.35,
+   "signed_ia_count": 535.0,
+   "cancelled_count": 30.0,
+   "total_projects": 2041.0
+  },
+  "2025-09": {
+   "wind": 46093.45,
+   "solar": 159931.82,
+   "gas": 43695.24,
+   "nuclear": 600.0,
+   "battery": 178052.76,
+   "other": 3562.45,
+   "signed_ia_count": 532.0,
+   "cancelled_count": 25.0,
+   "total_projects": 2042.0
+  },
+  "2025-10": {
+   "wind": 46422.28,
+   "solar": 158150.64,
+   "gas": 47848.45,
+   "nuclear": 600.0,
+   "battery": 175579.1,
+   "other": 3384.45,
+   "signed_ia_count": 530.0,
+   "cancelled_count": 51.0,
+   "total_projects": 1999.0
+  },
+  "2025-11": {
+   "wind": 44785.68,
+   "solar": 159536.96,
+   "gas": 52655.95,
+   "nuclear": 600.0,
+   "battery": 174369.01,
+   "other": 3257.94,
+   "signed_ia_count": 528.0,
+   "cancelled_count": 13.0,
+   "total_projects": 1994.0
+  },
+  "2025-12": {
+   "wind": 46190.94,
+   "solar": 161807.24,
+   "gas": 53716.05,
+   "nuclear": 600.0,
+   "battery": 175459.01,
+   "other": 3257.94,
+   "signed_ia_count": 539.0,
+   "cancelled_count": 17.0,
+   "total_projects": 1984.0
+  },
+  "2026-01": {
+   "wind": 47960.85,
+   "solar": 162066.76,
+   "gas": 57403.35,
+   "nuclear": 600.0,
+   "battery": 178702.75,
+   "other": 3572.5,
+   "signed_ia_count": 574.0,
+   "cancelled_count": 20.0,
+   "total_projects": 2008.0
+  },
+  "2026-02": {
+   "wind": 47792.98,
+   "solar": 162926.73,
+   "gas": 60714.87,
+   "nuclear": 600.0,
+   "battery": 177641.92,
+   "other": 3885.35,
+   "signed_ia_count": 576.0,
+   "cancelled_count": 21.0,
+   "total_projects": 2008.0
+  },
+  "2026-03": {
+   "wind": 48088.84,
+   "solar": 165251.35,
+   "gas": 63899.87,
+   "nuclear": 600.0,
+   "battery": 176745.04,
+   "other": 3571.28,
+   "signed_ia_count": 583.0,
+   "cancelled_count": 15.0,
+   "total_projects": 2013.0
+  },
+  "2026-04": {
+   "wind": 48349.17,
+   "solar": 163479.1,
+   "gas": 64745.63,
+   "nuclear": 1936.52,
+   "battery": 171105.76,
+   "other": 3551.34,
+   "signed_ia_count": 578.0,
+   "cancelled_count": 43.0,
+   "total_projects": 1965.0
+  },
+  "2026-05": {
+   "wind": 48274.67,
+   "solar": 163091.35,
+   "gas": 70678.69,
+   "nuclear": 1936.52,
+   "battery": 171566.82,
+   "other": 2752.53,
+   "signed_ia_count": 569.0,
+   "cancelled_count": 13.0,
+   "total_projects": 1960.0
+  },
+  "2026-06": {
+   "wind": 47990.56,
+   "solar": 161554.14,
+   "gas": 77606.59,
+   "nuclear": 1936.52,
+   "battery": 170944.95,
+   "other": 2752.53,
+   "signed_ia_count": 569.0,
+   "cancelled_count": 22.0,
+   "total_projects": 1949.0
+  },
+  "2026-07": {
+   "wind": 48781.67,
+   "solar": 157952.59,
+   "gas": 80180.06,
+   "nuclear": 1936.52,
+   "battery": 165734.07,
+   "other": 1993.53,
+   "signed_ia_count": 563.0,
+   "cancelled_count": 56.0,
+   "total_projects": 1906.0
+  },
+  "2026-08": {
+   "wind": 48130.76,
+   "solar": 156289.37,
+   "gas": 81703.96,
+   "nuclear": 1936.52,
+   "battery": 164416.98,
+   "other": 1993.53,
+   "signed_ia_count": 580.0,
+   "cancelled_count": 21.0,
+   "total_projects": 1890.0
+  },
+  "2026-09": {
+   "wind": 49746.02,
+   "solar": 155122.86,
+   "gas": 81033.87,
+   "nuclear": 3256.52,
+   "battery": 162579.61,
+   "other": 2043.53,
+   "signed_ia_count": 589.0,
+   "cancelled_count": 26.0,
+   "total_projects": 1874.0
+  },
+  "2026-10": {
+   "wind": 49781.18,
+   "solar": 151797.79,
+   "gas": 95032.23,
+   "nuclear": 2656.52,
+   "battery": 160102.34,
+   "other": 2043.53,
+   "signed_ia_count": 577.0,
+   "cancelled_count": 59.0,
+   "total_projects": 1847.0
+  },
+  "2026-11": {
+   "wind": 50813.43,
+   "solar": 155781.56,
+   "gas": 94430.81,
+   "nuclear": 2656.52,
+   "battery": 160098.23,
+   "other": 1993.53,
+   "signed_ia_count": 575.0,
+   "cancelled_count": 17.0,
+   "total_projects": 1855.0
+  }
+ },
+ "summary_last": {
+  "month": "2026-11",
+  "fuels": {
+   "Gas / Combined-Cycle": {
+    "total_mw": 52578.11,
+    "ia_mw": 8231.4,
+    "no_ia_mw": 44327.51,
+    "small_gen_mw": 19.200000000000003,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 1200.0,
+     "SS Started / FIS Started / No IA": 9161.7,
+     "SS Completed / FIS Not Started / No IA": 1708.0,
+     "SS Completed / FIS Started / No IA": 32223.31,
+     "SS Completed / FIS Completed / No IA": 34.5,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 0.0,
+     "SS Completed / FIS Started / IA": 6860.4,
+     "SS Completed / FIS Completed / IA": 1371.0,
+     "Small Generator / Not Model Ready": 9.9,
+     "Small Generator / Model Ready": 9.3
+    }
+   },
+   "Gas / Combustion Turbine": {
+    "total_mw": 24250.17,
+    "ia_mw": 7406.17,
+    "no_ia_mw": 16844.0,
+    "small_gen_mw": 0.0,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 0.0,
+     "SS Started / FIS Started / No IA": 819.78,
+     "SS Completed / FIS Not Started / No IA": 191.0,
+     "SS Completed / FIS Started / No IA": 15096.72,
+     "SS Completed / FIS Completed / No IA": 736.5,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 0.0,
+     "SS Completed / FIS Started / IA": 3178.71,
+     "SS Completed / FIS Completed / IA": 4227.46,
+     "Small Generator / Not Model Ready": 0.0,
+     "Small Generator / Model Ready": 0.0
+    }
+   },
+   "Gas / Internal Combustion Engine": {
+    "total_mw": 15778.53,
+    "ia_mw": 1603.49,
+    "no_ia_mw": 14105.2,
+    "small_gen_mw": 69.84,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 3000.0,
+     "SS Started / FIS Started / No IA": 0.0,
+     "SS Completed / FIS Not Started / No IA": 0.0,
+     "SS Completed / FIS Started / No IA": 11105.2,
+     "SS Completed / FIS Completed / No IA": 0.0,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 0.0,
+     "SS Completed / FIS Started / IA": 678.11,
+     "SS Completed / FIS Completed / IA": 925.38,
+     "Small Generator / Not Model Ready": 59.94,
+     "Small Generator / Model Ready": 9.9
+    }
+   },
+   "Gas / Compressed Air Energy Storage": {
+    "total_mw": 0.0,
+    "ia_mw": 0.0,
+    "no_ia_mw": 0.0,
+    "small_gen_mw": 0.0,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 0.0,
+     "SS Started / FIS Started / No IA": 0.0,
+     "SS Completed / FIS Not Started / No IA": 0.0,
+     "SS Completed / FIS Started / No IA": 0.0,
+     "SS Completed / FIS Completed / No IA": 0.0,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 0.0,
+     "SS Completed / FIS Started / IA": 0.0,
+     "SS Completed / FIS Completed / IA": 0.0,
+     "Small Generator / Not Model Ready": 0.0,
+     "Small Generator / Model Ready": 0.0
+    }
+   },
+   "Gas / Steam Turbine": {
+    "total_mw": 1824.0,
+    "ia_mw": 14.0,
+    "no_ia_mw": 1810.0,
+    "small_gen_mw": 0.0,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 0.0,
+     "SS Started / FIS Started / No IA": 475.0,
+     "SS Completed / FIS Not Started / No IA": 0.0,
+     "SS Completed / FIS Started / No IA": 1335.0,
+     "SS Completed / FIS Completed / No IA": 0.0,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 0.0,
+     "SS Completed / FIS Started / IA": 0.0,
+     "SS Completed / FIS Completed / IA": 14.0,
+     "Small Generator / Not Model Ready": 0.0,
+     "Small Generator / Model Ready": 0.0
+    }
+   },
+   "Gas / Fuel Cell": {
+    "total_mw": 0.0,
+    "ia_mw": 0.0,
+    "no_ia_mw": 0.0,
+    "small_gen_mw": 0.0,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 0.0,
+     "SS Started / FIS Started / No IA": 0.0,
+     "SS Completed / FIS Not Started / No IA": 0.0,
+     "SS Completed / FIS Started / No IA": 0.0,
+     "SS Completed / FIS Completed / No IA": 0.0,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 0.0,
+     "SS Completed / FIS Started / IA": 0.0,
+     "SS Completed / FIS Completed / IA": 0.0,
+     "Small Generator / Not Model Ready": 0.0,
+     "Small Generator / Model Ready": 0.0
+    }
+   },
+   "Gas / Total gas": {
+    "total_mw": 94430.81,
+    "ia_mw": 17255.059999999998,
+    "no_ia_mw": 77086.71,
+    "small_gen_mw": 89.04,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 4200.0,
+     "SS Started / FIS Started / No IA": 10456.48,
+     "SS Completed / FIS Not Started / No IA": 1899.0,
+     "SS Completed / FIS Started / No IA": 59760.23,
+     "SS Completed / FIS Completed / No IA": 771.0,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 0.0,
+     "SS Completed / FIS Started / IA": 10717.22,
+     "SS Completed / FIS Completed / IA": 6537.84,
+     "Small Generator / Not Model Ready": 69.84,
+     "Small Generator / Model Ready": 19.2
+    }
+   },
+   "Coal": {
+    "total_mw": 0.0,
+    "ia_mw": 0.0,
+    "no_ia_mw": 0.0,
+    "small_gen_mw": 0.0,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 0.0,
+     "SS Started / FIS Started / No IA": 0.0,
+     "SS Completed / FIS Not Started / No IA": 0.0,
+     "SS Completed / FIS Started / No IA": 0.0,
+     "SS Completed / FIS Completed / No IA": 0.0,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 0.0,
+     "SS Completed / FIS Started / IA": 0.0,
+     "SS Completed / FIS Completed / IA": 0.0,
+     "Small Generator / Not Model Ready": 0.0,
+     "Small Generator / Model Ready": 0.0
+    }
+   },
+   "Wind": {
+    "total_mw": 50813.43,
+    "ia_mw": 20616.37,
+    "no_ia_mw": 30197.059999999998,
+    "small_gen_mw": 0.0,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 1103.4,
+     "SS Started / FIS Started / No IA": 2718.09,
+     "SS Completed / FIS Not Started / No IA": 500.0,
+     "SS Completed / FIS Started / No IA": 25588.55,
+     "SS Completed / FIS Completed / No IA": 287.02,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 486.4,
+     "SS Completed / FIS Started / IA": 11818.07,
+     "SS Completed / FIS Completed / IA": 8311.9,
+     "Small Generator / Not Model Ready": 0.0,
+     "Small Generator / Model Ready": 0.0
+    }
+   },
+   "Solar": {
+    "total_mw": 155781.56,
+    "ia_mw": 63894.880000000005,
+    "no_ia_mw": 91846.1,
+    "small_gen_mw": 40.58,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 950.0,
+     "SS Started / FIS Started / No IA": 7076.16,
+     "SS Completed / FIS Not Started / No IA": 1902.55,
+     "SS Completed / FIS Started / No IA": 75999.8,
+     "SS Completed / FIS Completed / No IA": 5917.59,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 811.11,
+     "SS Completed / FIS Started / IA": 30284.83,
+     "SS Completed / FIS Completed / IA": 32798.94,
+     "Small Generator / Not Model Ready": 30.68,
+     "Small Generator / Model Ready": 9.9
+    }
+   },
+   "Biomass": {
+    "total_mw": 0.0,
+    "ia_mw": 0.0,
+    "no_ia_mw": 0.0,
+    "small_gen_mw": 0.0,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 0.0,
+     "SS Started / FIS Started / No IA": 0.0,
+     "SS Completed / FIS Not Started / No IA": 0.0,
+     "SS Completed / FIS Started / No IA": 0.0,
+     "SS Completed / FIS Completed / No IA": 0.0,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 0.0,
+     "SS Completed / FIS Started / IA": 0.0,
+     "SS Completed / FIS Completed / IA": 0.0,
+     "Small Generator / Not Model Ready": 0.0,
+     "Small Generator / Model Ready": 0.0
+    }
+   },
+   "Other / Battery": {
+    "total_mw": 160098.23,
+    "ia_mw": 36039.28,
+    "no_ia_mw": 123582.73,
+    "small_gen_mw": 476.22,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 1497.0,
+     "SS Started / FIS Started / No IA": 3596.6099999999997,
+     "SS Completed / FIS Not Started / No IA": 3099.57,
+     "SS Completed / FIS Started / No IA": 103514.72,
+     "SS Completed / FIS Completed / No IA": 11874.83,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 132.98,
+     "SS Completed / FIS Started / IA": 16945.75,
+     "SS Completed / FIS Completed / IA": 18960.55,
+     "Small Generator / Not Model Ready": 252.72,
+     "Small Generator / Model Ready": 223.5
+    }
+   },
+   "Other*": {
+    "total_mw": 4650.05,
+    "ia_mw": 0.0,
+    "no_ia_mw": 4630.15,
+    "small_gen_mw": 19.9,
+    "by_stage_mw": {
+     "SS Started / FIS Not Started / No IA": 0.0,
+     "SS Started / FIS Started / No IA": 1320.0,
+     "SS Completed / FIS Not Started / No IA": 330.0,
+     "SS Completed / FIS Started / No IA": 1643.63,
+     "SS Completed / FIS Completed / No IA": 1336.52,
+     "SS Started / FIS Not Started / IA": 0.0,
+     "SS Started / FIS Started / IA": 0.0,
+     "SS Completed / FIS Not Started / IA": 0.0,
+     "SS Completed / FIS Started / IA": 0.0,
+     "SS Completed / FIS Completed / IA": 0.0,
+     "Small Generator / Not Model Ready": 0.0,
+     "Small Generator / Model Ready": 19.9
+    }
+   },
+   "TOTAL": {
+    "total_mw": 465774.08,
+    "ia_mw": 137805.59
+   }
+  },
+  "totals": {
+   "Total Interconnection Requests": 1855.0,
+   "Total Capacity Under Study": 465774.08,
+   "Interconnection Agreements Executed": 139310.46
+  },
+  "ia_stage_labels": [
+   "SS Started / FIS Not Started / IA",
+   "SS Started / FIS Started / IA",
+   "SS Completed / FIS Not Started / IA",
+   "SS Completed / FIS Started / IA",
+   "SS Completed / FIS Completed / IA"
+  ]
+ },
+ "snapshots": {
+  "2025-11": {
+   "gas_by_cod_year": {
+    "2025": {
+     "all_mw": 48.5,
+     "ia_fs_mw": 14.0,
+     "ia_mw": 14.0,
+     "planning_model_mw": 48.5
+    },
+    "2026": {
+     "all_mw": 2288.17,
+     "construction_start_mw": 143.7,
+     "ia_before_june_mw": 1200.9,
+     "ia_fs_mw": 1295.1,
+     "ia_mw": 1295.1,
+     "planning_model_mw": 1295.1
+    },
+    "2027": {
+     "all_mw": 8797.39,
+     "ia_before_june_mw": 224.5,
+     "ia_fs_mw": 818.8,
+     "ia_mw": 1367.88,
+     "planning_model_mw": 1043.3
+    },
+    "2028": {
+     "all_mw": 14456.31,
+     "construction_start_mw": 1173.5,
+     "ia_before_june_mw": 987.0,
+     "ia_fs_mw": 2230.0,
+     "ia_mw": 3295.83,
+     "planning_model_mw": 1350.0
+    },
+    "2029": {
+     "all_mw": 7240.12
+    },
+    "2030": {
+     "all_mw": 6901.8
+    },
+    "2031": {
+     "all_mw": 452.07
+    },
+    "2032": {
+     "all_mw": 1381.0
+    }
+   },
+   "ia_by_fuel_and_cod_year": {
+    "2023": {
+     "wind": 7.2
+    },
+    "2024": {
+     "wind": 10.3
+    },
+    "2025": {
+     "gas": 14.0,
+     "solar": 6995.92,
+     "storage": 2172.71,
+     "wind": 3348.43
+    },
+    "2026": {
+     "gas": 1295.1,
+     "solar": 13902.96,
+     "storage": 10413.85,
+     "wind": 2675.92
+    },
+    "2027": {
+     "gas": 1367.88,
+     "solar": 24253.54,
+     "storage": 14663.72,
+     "wind": 5288.63
+    },
+    "2028": {
+     "gas": 3295.83,
+     "solar": 11781.15,
+     "storage": 5859.13,
+     "wind": 2293.6
+    },
+    "2029": {
+     "solar": 2324.6,
+     "storage": 919.17
+    },
+    "2030": {
+     "solar": 145.81
+    }
+   }
+  },
+  "2026-05": {
+   "gas_by_cod_year": {
+    "2025": {
+     "all_mw": 30.1,
+     "ia_before_june_mw": 16.1,
+     "ia_fs_mw": 30.1,
+     "ia_mw": 30.1,
+     "planning_model_mw": 30.1
+    },
+    "2026": {
+     "all_mw": 783.86,
+     "ia_before_june_mw": 51.0,
+     "ia_fs_mw": 51.0,
+     "ia_mw": 51.0,
+     "planning_model_mw": 85.5
+    },
+    "2027": {
+     "all_mw": 10081.43,
+     "ia_before_june_mw": 434.5,
+     "ia_fs_mw": 1267.8,
+     "ia_mw": 2906.38,
+     "planning_model_mw": 1267.8
+    },
+    "2028": {
+     "all_mw": 14966.83,
+     "construction_start_mw": 1173.5,
+     "ia_before_june_mw": 2477.8,
+     "ia_fs_mw": 2922.8,
+     "ia_mw": 6744.3,
+     "planning_model_mw": 2230.0
+    },
+    "2029": {
+     "all_mw": 12093.71,
+     "ia_before_june_mw": 204.71,
+     "ia_fs_mw": 204.71,
+     "ia_mw": 317.73,
+     "planning_model_mw": 204.71
+    },
+    "2030": {
+     "all_mw": 18893.33,
+     "ia_mw": 4166.04
+    },
+    "2031": {
+     "all_mw": 2875.85,
+     "ia_before_june_mw": 339.05,
+     "ia_mw": 339.05
+    },
+    "2032": {
+     "all_mw": 1660.4
+    }
+   },
+   "ia_by_fuel_and_cod_year": {
+    "2023": {
+     "wind": 7.2
+    },
+    "2024": {
+     "wind": 10.3
+    },
+    "2025": {
+     "gas": 30.1,
+     "solar": 1786.34,
+     "storage": 287.2,
+     "wind": 842.41
+    },
+    "2026": {
+     "gas": 51.0,
+     "solar": 14696.61,
+     "storage": 8521.57,
+     "wind": 4109.57
+    },
+    "2027": {
+     "gas": 2906.38,
+     "solar": 21404.63,
+     "storage": 13926.37,
+     "wind": 6206.13
+    },
+    "2028": {
+     "gas": 6744.3,
+     "solar": 19865.79,
+     "storage": 11185.53,
+     "wind": 5050.93
+    },
+    "2029": {
+     "gas": 317.73,
+     "solar": 4444.82,
+     "storage": 2682.01,
+     "wind": 958.21
+    },
+    "2030": {
+     "gas": 4166.04,
+     "solar": 130.72,
+     "storage": 104.66,
+     "wind": 1500.0
+    },
+    "2031": {
+     "gas": 339.05,
+     "solar": 1004.1,
+     "storage": 371.7
+    },
+    "2032": {
+     "solar": 184.55,
+     "storage": 248.27
+    }
+   }
+  },
+  "2026-11": {
+   "gas_by_cod_year": {
+    "2025": {
+     "all_mw": 30.1,
+     "ia_before_june_mw": 16.1,
+     "ia_fs_mw": 30.1,
+     "ia_mw": 30.1,
+     "planning_model_mw": 30.1
+    },
+    "2026": {
+     "all_mw": 740.5,
+     "ia_before_june_mw": 30.0,
+     "ia_fs_mw": 51.0,
+     "ia_mw": 51.0,
+     "planning_model_mw": 85.5
+    },
+    "2027": {
+     "all_mw": 7552.92,
+     "ia_before_june_mw": 253.36,
+     "ia_fs_mw": 824.16,
+     "ia_mw": 1928.16,
+     "planning_model_mw": 824.16
+    },
+    "2028": {
+     "all_mw": 16506.62,
+     "construction_start_mw": 1173.5,
+     "ia_before_june_mw": 4088.0,
+     "ia_fs_mw": 5180.25,
+     "ia_mw": 9148.98,
+     "planning_model_mw": 3942.0
+    },
+    "2029": {
+     "all_mw": 19859.66,
+     "ia_before_june_mw": 204.71,
+     "ia_fs_mw": 204.71,
+     "ia_mw": 1478.71,
+     "planning_model_mw": 204.71
+    },
+    "2030": {
+     "all_mw": 22824.16,
+     "ia_mw": 2180.0
+    },
+    "2031": {
+     "all_mw": 6376.63,
+     "ia_before_june_mw": 226.03,
+     "ia_mw": 226.03
+    },
+    "2032": {
+     "all_mw": 12366.14,
+     "ia_mw": 226.04
+    },
+    "2033": {
+     "all_mw": 1986.04,
+     "ia_before_june_mw": 880.0,
+     "ia_mw": 1986.04
+    }
+   },
+   "ia_by_fuel_and_cod_year": {
+    "2025": {
+     "gas": 30.1,
+     "solar": 362.47
+    },
+    "2026": {
+     "gas": 51.0,
+     "solar": 7562.27,
+     "storage": 3209.8,
+     "wind": 3469.73
+    },
+    "2027": {
+     "gas": 1928.16,
+     "solar": 19381.79,
+     "storage": 8717.7,
+     "wind": 5527.74
+    },
+    "2028": {
+     "gas": 9148.98,
+     "solar": 23718.74,
+     "storage": 15664.54,
+     "wind": 5912.31
+    },
+    "2029": {
+     "gas": 1478.71,
+     "solar": 10343.74,
+     "storage": 6758.33,
+     "wind": 3227.41
+    },
+    "2030": {
+     "gas": 2180.0,
+     "solar": 1337.22,
+     "storage": 1126.09,
+     "wind": 2479.18
+    },
+    "2031": {
+     "gas": 226.03,
+     "solar": 1004.1,
+     "storage": 371.7
+    },
+    "2032": {
+     "gas": 226.04,
+     "solar": 184.55,
+     "storage": 191.12
+    },
+    "2033": {
+     "gas": 1986.04
+    }
+   }
+  }
+ },
+ "fate_ia_signed": {
+  "due_by_2026_11": {
+   "what": "due within the year (projected COD before 1 December 2026)",
+   "by_group": {
+    "gas": {
+     "mw": 1309.1,
+     "projects": 9,
+     "share": {
+      "cancelled": 0.072,
+      "commercial_operation": 0.8784,
+      "listed_later": 0.016,
+      "listed_same_date": 0.0336
+     },
+     "mw_by_fate": {
+      "cancelled": 94.2,
+      "commercial_operation": 1149.9,
+      "listed_later": 21.0,
+      "listed_same_date": 44.0
+     },
+     "later_median_months_mw_weighted": 7.59
+    },
+    "storage": {
+     "mw": 10212.9,
+     "projects": 66,
+     "share": {
+      "cancelled": 0.0198,
+      "commercial_operation": 0.5633,
+      "listed_later": 0.3679,
+      "listed_same_date": 0.049
+     },
+     "mw_by_fate": {
+      "cancelled": 202.29,
+      "commercial_operation": 5753.43,
+      "listed_later": 3757.18,
+      "listed_same_date": 500.0
+     },
+     "later_median_months_mw_weighted": 6.49
+    },
+    "solar": {
+     "mw": 19842.65,
+     "projects": 92,
+     "share": {
+      "cancelled": 0.0152,
+      "commercial_operation": 0.3482,
+      "listed_later": 0.6106,
+      "listed_same_date": 0.0209,
+      "not_found": 0.0051
+     },
+     "mw_by_fate": {
+      "cancelled": 300.8,
+      "commercial_operation": 6908.8,
+      "listed_later": 12116.04,
+      "listed_same_date": 415.41,
+      "not_found": 101.6
+     },
+     "later_median_months_mw_weighted": 10.03
+    },
+    "wind": {
+     "mw": 4425.24,
+     "projects": 33,
+     "share": {
+      "commercial_operation": 0.1271,
+      "listed_later": 0.8308,
+      "listed_same_date": 0.0421
+     },
+     "mw_by_fate": {
+      "commercial_operation": 562.25,
+      "listed_later": 3676.51,
+      "listed_same_date": 186.48
+     },
+     "later_median_months_mw_weighted": 12.53
+    },
+    "all": {
+     "mw": 35789.89,
+     "projects": 200,
+     "share": {
+      "cancelled": 0.0167,
+      "commercial_operation": 0.4016,
+      "listed_later": 0.5468,
+      "listed_same_date": 0.032,
+      "not_found": 0.0028
+     },
+     "mw_by_fate": {
+      "cancelled": 597.29,
+      "commercial_operation": 14374.38,
+      "listed_later": 19570.73,
+      "listed_same_date": 1145.89,
+      "not_found": 101.6
+     },
+     "later_median_months_mw_weighted": 11.15
+    }
+   }
+  },
+  "due_2026_12_to_2027_05": {
+   "what": "due by the summer 2027 peak (COD December 2026 to May 2027)",
+   "by_group": {
+    "gas": {
+     "mw": 224.5,
+     "projects": 1,
+     "share": {
+      "listed_later": 1.0
+     },
+     "mw_by_fate": {
+      "listed_later": 224.5
+     },
+     "later_median_months_mw_weighted": 1.16
+    },
+    "storage": {
+     "mw": 7765.2,
+     "projects": 46,
+     "share": {
+      "cancelled": 0.1315,
+      "inactive": 0.0259,
+      "listed_later": 0.7227,
+      "listed_same_date": 0.12
+     },
+     "mw_by_fate": {
+      "cancelled": 1021.14,
+      "inactive": 200.8,
+      "listed_later": 5611.75,
+      "listed_same_date": 931.51
+     },
+     "later_median_months_mw_weighted": 12.16
+    },
+    "solar": {
+     "mw": 7661.43,
+     "projects": 33,
+     "share": {
+      "cancelled": 0.0906,
+      "listed_later": 0.7913,
+      "listed_same_date": 0.1181
+     },
+     "mw_by_fate": {
+      "cancelled": 694.11,
+      "listed_later": 6062.49,
+      "listed_same_date": 904.83
+     },
+     "later_median_months_mw_weighted": 4.2
+    },
+    "wind": {
+     "mw": 2741.81,
+     "projects": 14,
+     "share": {
+      "inactive": 0.1084,
+      "listed_earlier": 0.1085,
+      "listed_later": 0.3961,
+      "listed_same_date": 0.387
+     },
+     "mw_by_fate": {
+      "inactive": 297.2,
+      "listed_earlier": 297.4,
+      "listed_later": 1086.05,
+      "listed_same_date": 1061.16
+     },
+     "later_median_months_mw_weighted": 4.9
+    },
+    "all": {
+     "mw": 18392.94,
+     "projects": 94,
+     "share": {
+      "cancelled": 0.0933,
+      "inactive": 0.0271,
+      "listed_earlier": 0.0162,
+      "listed_later": 0.706,
+      "listed_same_date": 0.1575
+     },
+     "mw_by_fate": {
+      "cancelled": 1715.25,
+      "inactive": 498.0,
+      "listed_earlier": 297.4,
+      "listed_later": 12984.79,
+      "listed_same_date": 2897.5
+     },
+     "later_median_months_mw_weighted": 8.92
+    }
+   }
+  },
+  "due_2027_06_to_2027_12": {
+   "what": "due in the second half of 2027",
+   "by_group": {
+    "gas": {
+     "mw": 1143.38,
+     "projects": 3,
+     "share": {
+      "listed_later": 0.8935,
+      "listed_same_date": 0.1065
+     },
+     "mw_by_fate": {
+      "listed_later": 1021.58,
+      "listed_same_date": 121.8
+     },
+     "later_median_months_mw_weighted": 3.53
+    },
+    "storage": {
+     "mw": 9272.18,
+     "projects": 45,
+     "share": {
+      "cancelled": 0.1383,
+      "listed_earlier": 0.0477,
+      "listed_later": 0.5688,
+      "listed_same_date": 0.2452
+     },
+     "mw_by_fate": {
+      "cancelled": 1282.67,
+      "listed_earlier": 441.95,
+      "listed_later": 5273.59,
+      "listed_same_date": 2273.97
+     },
+     "later_median_months_mw_weighted": 12.0
+    },
+    "solar": {
+     "mw": 17648.34,
+     "projects": 65,
+     "share": {
+      "cancelled": 0.0837,
+      "inactive": 0.0137,
+      "listed_earlier": 0.0571,
+      "listed_later": 0.481,
+      "listed_same_date": 0.3645
+     },
+     "mw_by_fate": {
+      "cancelled": 1477.17,
+      "inactive": 241.49,
+      "listed_earlier": 1007.68,
+      "listed_later": 8488.41,
+      "listed_same_date": 6433.59
+     },
+     "later_median_months_mw_weighted": 10.95
+    },
+    "wind": {
+     "mw": 4163.43,
+     "projects": 15,
+     "share": {
+      "listed_later": 0.4648,
+      "listed_same_date": 0.5352
+     },
+     "mw_by_fate": {
+      "listed_later": 1935.1,
+      "listed_same_date": 2228.33
+     },
+     "later_median_months_mw_weighted": 7.93
+    },
+    "all": {
+     "mw": 32227.33,
+     "projects": 128,
+     "share": {
+      "cancelled": 0.0856,
+      "inactive": 0.0075,
+      "listed_earlier": 0.045,
+      "listed_later": 0.5188,
+      "listed_same_date": 0.3431
+     },
+     "mw_by_fate": {
+      "cancelled": 2759.84,
+      "inactive": 241.49,
+      "listed_earlier": 1449.63,
+      "listed_later": 16718.68,
+      "listed_same_date": 11057.69
+     },
+     "later_median_months_mw_weighted": 11.0
+    }
+   }
+  },
+  "due_2028": {
+   "what": "due in 2028",
+   "by_group": {
+    "gas": {
+     "mw": 3295.83,
+     "projects": 6,
+     "share": {
+      "cancelled": 0.1884,
+      "listed_same_date": 0.8116
+     },
+     "mw_by_fate": {
+      "cancelled": 620.83,
+      "listed_same_date": 2675.0
+     },
+     "later_median_months_mw_weighted": null
+    },
+    "storage": {
+     "mw": 5859.13,
+     "projects": 37,
+     "share": {
+      "cancelled": 0.1534,
+      "inactive": 0.0103,
+      "listed_later": 0.3595,
+      "listed_same_date": 0.4768
+     },
+     "mw_by_fate": {
+      "cancelled": 898.8,
+      "inactive": 60.3,
+      "listed_later": 2106.31,
+      "listed_same_date": 2793.72
+     },
+     "later_median_months_mw_weighted": 7.62
+    },
+    "solar": {
+     "mw": 11781.15,
+     "projects": 41,
+     "share": {
+      "cancelled": 0.0777,
+      "inactive": 0.0773,
+      "listed_earlier": 0.0345,
+      "listed_later": 0.3162,
+      "listed_same_date": 0.4944
+     },
+     "mw_by_fate": {
+      "cancelled": 914.86,
+      "inactive": 910.32,
+      "listed_earlier": 406.0,
+      "listed_later": 3725.41,
+      "listed_same_date": 5824.56
+     },
+     "later_median_months_mw_weighted": 5.61
+    },
+    "wind": {
+     "mw": 2293.6,
+     "projects": 7,
+     "share": {
+      "cancelled": 0.0617,
+      "listed_later": 0.2149,
+      "listed_same_date": 0.7234
+     },
+     "mw_by_fate": {
+      "cancelled": 141.5,
+      "listed_later": 492.8,
+      "listed_same_date": 1659.3
+     },
+     "later_median_months_mw_weighted": 14.92
+    },
+    "all": {
+     "mw": 23229.71,
+     "projects": 91,
+     "share": {
+      "cancelled": 0.1109,
+      "inactive": 0.0418,
+      "listed_earlier": 0.0175,
+      "listed_later": 0.2723,
+      "listed_same_date": 0.5576
+     },
+     "mw_by_fate": {
+      "cancelled": 2575.99,
+      "inactive": 970.62,
+      "listed_earlier": 406.0,
+      "listed_later": 6324.52,
+      "listed_same_date": 12952.58
+     },
+     "later_median_months_mw_weighted": 7.2
+    }
+   }
+  }
+ },
+ "fate_planning_model": {
+  "due_by_2026_11": {
+   "what": "due within the year (projected COD before 1 December 2026)",
+   "by_group": {
+    "gas": {
+     "mw": 1343.6,
+     "projects": 11,
+     "share": {
+      "cancelled": 0.0701,
+      "commercial_operation": 0.8558,
+      "listed_later": 0.0413,
+      "listed_same_date": 0.0327
+     },
+     "mw_by_fate": {
+      "cancelled": 94.2,
+      "commercial_operation": 1149.9,
+      "listed_later": 55.5,
+      "listed_same_date": 44.0
+     },
+     "later_median_months_mw_weighted": 11.3
+    },
+    "storage": {
+     "mw": 9428.51,
+     "projects": 63,
+     "share": {
+      "cancelled": 0.0054,
+      "commercial_operation": 0.6102,
+      "listed_later": 0.3844
+     },
+     "mw_by_fate": {
+      "cancelled": 50.9,
+      "commercial_operation": 5753.43,
+      "listed_later": 3624.18
+     },
+     "later_median_months_mw_weighted": 6.49
+    },
+    "solar": {
+     "mw": 19453.74,
+     "projects": 89,
+     "share": {
+      "cancelled": 0.0103,
+      "commercial_operation": 0.3551,
+      "listed_later": 0.6106,
+      "listed_same_date": 0.0188,
+      "not_found": 0.0052
+     },
+     "mw_by_fate": {
+      "cancelled": 200.0,
+      "commercial_operation": 6908.8,
+      "listed_later": 11877.93,
+      "listed_same_date": 365.41,
+      "not_found": 101.6
+     },
+     "later_median_months_mw_weighted": 10.03
+    },
+    "wind": {
+     "mw": 4168.34,
+     "projects": 34,
+     "share": {
+      "commercial_operation": 0.1349,
+      "listed_later": 0.815,
+      "listed_same_date": 0.0501
+     },
+     "mw_by_fate": {
+      "commercial_operation": 562.25,
+      "listed_later": 3397.21,
+      "listed_same_date": 208.88
+     },
+     "later_median_months_mw_weighted": 12.53
+    },
+    "all": {
+     "mw": 34394.19,
+     "projects": 197,
+     "share": {
+      "cancelled": 0.01,
+      "commercial_operation": 0.4179,
+      "listed_later": 0.5511,
+      "listed_same_date": 0.018,
+      "not_found": 0.003
+     },
+     "mw_by_fate": {
+      "cancelled": 345.1,
+      "commercial_operation": 14374.38,
+      "listed_later": 18954.82,
+      "listed_same_date": 618.29,
+      "not_found": 101.6
+     },
+     "later_median_months_mw_weighted": 11.08
+    }
+   }
+  },
+  "due_2026_12_to_2027_05": {
+   "what": "due by the summer 2027 peak (COD December 2026 to May 2027)",
+   "by_group": {
+    "gas": {
+     "mw": 224.5,
+     "projects": 1,
+     "share": {
+      "listed_later": 1.0
+     },
+     "mw_by_fate": {
+      "listed_later": 224.5
+     },
+     "later_median_months_mw_weighted": 1.16
+    },
+    "storage": {
+     "mw": 4320.98,
+     "projects": 29,
+     "share": {
+      "cancelled": 0.1077,
+      "inactive": 0.0465,
+      "listed_later": 0.7865,
+      "listed_same_date": 0.0593
+     },
+     "mw_by_fate": {
+      "cancelled": 465.52,
+      "inactive": 200.8,
+      "listed_later": 3398.57,
+      "listed_same_date": 256.09
+     },
+     "later_median_months_mw_weighted": 13.67
+    },
+    "solar": {
+     "mw": 6551.61,
+     "projects": 26,
+     "share": {
+      "cancelled": 0.1059,
+      "listed_later": 0.7792,
+      "listed_same_date": 0.1149
+     },
+     "mw_by_fate": {
+      "cancelled": 694.11,
+      "listed_later": 5104.99,
+      "listed_same_date": 752.51
+     },
+     "later_median_months_mw_weighted": 2.97
+    },
+    "wind": {
+     "mw": 2024.55,
+     "projects": 10,
+     "share": {
+      "inactive": 0.1468,
+      "listed_earlier": 0.1469,
+      "listed_later": 0.2795,
+      "listed_same_date": 0.4268
+     },
+     "mw_by_fate": {
+      "inactive": 297.2,
+      "listed_earlier": 297.4,
+      "listed_later": 565.8,
+      "listed_same_date": 864.15
+     },
+     "later_median_months_mw_weighted": 9.1
+    },
+    "all": {
+     "mw": 13121.64,
+     "projects": 66,
+     "share": {
+      "cancelled": 0.0884,
+      "inactive": 0.038,
+      "listed_earlier": 0.0227,
+      "listed_later": 0.7083,
+      "listed_same_date": 0.1427
+     },
+     "mw_by_fate": {
+      "cancelled": 1159.63,
+      "inactive": 498.0,
+      "listed_earlier": 297.4,
+      "listed_later": 9293.86,
+      "listed_same_date": 1872.75
+     },
+     "later_median_months_mw_weighted": 8.41
+    }
+   }
+  },
+  "due_2027_06_to_2027_12": {
+   "what": "due in the second half of 2027",
+   "by_group": {
+    "gas": {
+     "mw": 818.8,
+     "projects": 2,
+     "share": {
+      "listed_later": 0.8512,
+      "listed_same_date": 0.1488
+     },
+     "mw_by_fate": {
+      "listed_later": 697.0,
+      "listed_same_date": 121.8
+     },
+     "later_median_months_mw_weighted": 3.53
+    },
+    "storage": {
+     "mw": 4835.1,
+     "projects": 23,
+     "share": {
+      "cancelled": 0.1277,
+      "listed_later": 0.6624,
+      "listed_same_date": 0.2099
+     },
+     "mw_by_fate": {
+      "cancelled": 617.68,
+      "listed_later": 3202.6,
+      "listed_same_date": 1014.82
+     },
+     "later_median_months_mw_weighted": 11.95
+    },
+    "solar": {
+     "mw": 8575.52,
+     "projects": 33,
+     "share": {
+      "cancelled": 0.0369,
+      "inactive": 0.0282,
+      "listed_earlier": 0.1175,
+      "listed_later": 0.4071,
+      "listed_same_date": 0.4103
+     },
+     "mw_by_fate": {
+      "cancelled": 316.19,
+      "inactive": 241.49,
+      "listed_earlier": 1007.68,
+      "listed_later": 3491.3,
+      "listed_same_date": 3518.86
+     },
+     "later_median_months_mw_weighted": 7.0
+    },
+    "wind": {
+     "mw": 2028.83,
+     "projects": 8,
+     "share": {
+      "listed_later": 0.2348,
+      "listed_same_date": 0.7652
+     },
+     "mw_by_fate": {
+      "listed_later": 476.3,
+      "listed_same_date": 1552.53
+     },
+     "later_median_months_mw_weighted": 7.93
+    },
+    "all": {
+     "mw": 16258.25,
+     "projects": 66,
+     "share": {
+      "cancelled": 0.0574,
+      "inactive": 0.0149,
+      "listed_earlier": 0.062,
+      "listed_later": 0.4839,
+      "listed_same_date": 0.3818
+     },
+     "mw_by_fate": {
+      "cancelled": 933.87,
+      "inactive": 241.49,
+      "listed_earlier": 1007.68,
+      "listed_later": 7867.2,
+      "listed_same_date": 6208.01
+     },
+     "later_median_months_mw_weighted": 7.93
+    }
+   }
+  },
+  "due_2028": {
+   "what": "due in 2028",
+   "by_group": {
+    "gas": {
+     "mw": 1350.0,
+     "projects": 1,
+     "share": {
+      "listed_same_date": 1.0
+     },
+     "mw_by_fate": {
+      "listed_same_date": 1350.0
+     },
+     "later_median_months_mw_weighted": null
+    },
+    "storage": {
+     "mw": 2938.23,
+     "projects": 16,
+     "share": {
+      "cancelled": 0.1546,
+      "inactive": 0.0205,
+      "listed_later": 0.3151,
+      "listed_same_date": 0.5098
+     },
+     "mw_by_fate": {
+      "cancelled": 454.25,
+      "inactive": 60.3,
+      "listed_later": 925.89,
+      "listed_same_date": 1497.79
+     },
+     "later_median_months_mw_weighted": 7.62
+    },
+    "solar": {
+     "mw": 5204.92,
+     "projects": 21,
+     "share": {
+      "cancelled": 0.0569,
+      "inactive": 0.0493,
+      "listed_earlier": 0.078,
+      "listed_later": 0.3222,
+      "listed_same_date": 0.4936
+     },
+     "mw_by_fate": {
+      "cancelled": 296.25,
+      "inactive": 256.5,
+      "listed_earlier": 406.0,
+      "listed_later": 1676.95,
+      "listed_same_date": 2569.22
+     },
+     "later_median_months_mw_weighted": 12.0
+    },
+    "wind": {
+     "mw": 874.3,
+     "projects": 3,
+     "share": {
+      "cancelled": 0.1618,
+      "listed_later": 0.5637,
+      "listed_same_date": 0.2745
+     },
+     "mw_by_fate": {
+      "cancelled": 141.5,
+      "listed_later": 492.8,
+      "listed_same_date": 240.0
+     },
+     "later_median_months_mw_weighted": 14.92
+    },
+    "all": {
+     "mw": 10367.45,
+     "projects": 41,
+     "share": {
+      "cancelled": 0.086,
+      "inactive": 0.0306,
+      "listed_earlier": 0.0392,
+      "listed_later": 0.2986,
+      "listed_same_date": 0.5457
+     },
+     "mw_by_fate": {
+      "cancelled": 892.0,
+      "inactive": 316.8,
+      "listed_earlier": 406.0,
+      "listed_later": 3095.64,
+      "listed_same_date": 5657.01
+     },
+     "later_median_months_mw_weighted": 12.0
+    }
+   }
+  }
+ },
+ "last_mile_summer_2026": {
+  "what": "projects that met the planning-model test (Planning Guide 6.9(1)) and were due within six months (COD December 2025 to May 2026): in commercial operation by the 2026 summer peak (22 July 2026)?",
+  "peak_day": "2026-07-22",
+  "by_group": {
+   "all": {
+    "mw": 21017.25,
+    "net_peak_mw": 4662.93,
+    "arrived_mw": 6620.04,
+    "arrived_net_peak_mw": 2580.45,
+    "arrived_share": 0.315,
+    "arrived_share_net_peak": 0.5534
+   },
+   "gas": {
+    "mw": 1214.9,
+    "net_peak_mw": 1214.9,
+    "arrived_mw": 1149.9,
+    "arrived_net_peak_mw": 1149.9,
+    "arrived_share": 0.9465,
+    "arrived_share_net_peak": 0.9465
+   },
+   "solar": {
+    "mw": 11501.81,
+    "net_peak_mw": 212.3,
+    "arrived_mw": 2914.67,
+    "arrived_net_peak_mw": 54.12,
+    "arrived_share": 0.2534,
+    "arrived_share_net_peak": 0.2549
+   },
+   "storage": {
+    "mw": 5461.93,
+    "net_peak_mw": 2941.91,
+    "arrived_mw": 2555.47,
+    "arrived_net_peak_mw": 1376.43,
+    "arrived_share": 0.4679,
+    "arrived_share_net_peak": 0.4679
+   },
+   "wind": {
+    "mw": 2838.61,
+    "net_peak_mw": 293.82,
+    "arrived_share": 0.0,
+    "arrived_share_net_peak": 0.0
+   }
+  }
+ },
+ "rooms": {
+  "2027": {
+   "list_months_ahead": 6,
+   "capacity_mw": 89681.0,
+   "held_load_mw": 74574.4,
+   "drift_steps": [],
+   "drift_mw": 0,
+   "our_new_load_mw": {
+    "p10": 1095.0,
+    "p50": 1995.0,
+    "p90": 3095.0
+   },
+   "list": {
+    "zero": {
+     "room_mw": 15106.6,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 4266.0,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_proposed": {
+     "room_mw": -1065.4,
+     "covers": {
+      "p10": false,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 3733.7,
+      "p90": 5075.7
+     }
+    }
+   },
+   "drifted": {
+    "zero": {
+     "room_mw": 15106.6,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 4266.0,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_proposed": {
+     "room_mw": -1065.4,
+     "covers": {
+      "p10": false,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 3733.7,
+      "p90": 5075.7
+     }
+    }
+   },
+   "drifted_last_mile": {
+    "zero": {
+     "room_mw": 14397.3,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 3642.5,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_proposed": {
+     "room_mw": -1646.8,
+     "covers": {
+      "p10": false,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 4443.0,
+      "p90": 5785.0
+     }
+    }
+   }
+  },
+  "2028": {
+   "list_months_ahead": 18,
+   "capacity_mw": 95823.9,
+   "held_load_mw": 75681.6,
+   "drift_steps": [
+    "18_to_6"
+   ],
+   "drift_mw": -2366.9,
+   "our_new_load_mw": {
+    "p10": 3535.0,
+    "p50": 6485.0,
+    "p90": 10285.0
+   },
+   "list": {
+    "zero": {
+     "room_mw": 20142.3,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 8559.2,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 1963.1
+     }
+    },
+    "reference_proposed": {
+     "room_mw": 2862.6,
+     "covers": {
+      "p10": false,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 4419.4,
+      "p90": 9055.4
+     }
+    }
+   },
+   "drifted": {
+    "zero": {
+     "room_mw": 17775.4,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 6478.4,
+     "covers": {
+      "p10": true,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 7.5,
+      "p90": 4330.0
+     }
+    },
+    "reference_proposed": {
+     "room_mw": 922.5,
+     "covers": {
+      "p10": false,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 6786.3,
+      "p90": 11422.3
+     }
+    }
+   },
+   "drifted_last_mile": {
+    "zero": {
+     "room_mw": 17066.1,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 5854.8,
+     "covers": {
+      "p10": true,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 716.8,
+      "p90": 5039.3
+     }
+    },
+    "reference_proposed": {
+     "room_mw": 341.1,
+     "covers": {
+      "p10": false,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 7495.6,
+      "p90": 12131.6
+     }
+    }
+   }
+  },
+  "2029": {
+   "list_months_ahead": 30,
+   "capacity_mw": 102304.9,
+   "held_load_mw": 76595.3,
+   "drift_steps": [
+    "30_to_18",
+    "18_to_6"
+   ],
+   "drift_mw": -1595.7,
+   "our_new_load_mw": {
+    "p10": 6475.0,
+    "p50": 11825.0,
+    "p90": 18725.0
+   },
+   "list": {
+    "zero": {
+     "room_mw": 25709.6,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 13343.0,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 6122.0
+     }
+    },
+    "reference_proposed": {
+     "room_mw": 7261.1,
+     "covers": {
+      "p10": true,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 5567.9,
+      "p90": 13985.9
+     }
+    }
+   },
+   "drifted": {
+    "zero": {
+     "room_mw": 24113.9,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 11940.2,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 7717.7
+     }
+    },
+    "reference_proposed": {
+     "room_mw": 5953.2,
+     "covers": {
+      "p10": false,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 7163.6,
+      "p90": 15581.6
+     }
+    }
+   },
+   "drifted_last_mile": {
+    "zero": {
+     "room_mw": 23404.6,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 11316.7,
+     "covers": {
+      "p10": true,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 578.2,
+      "p90": 8427.0
+     }
+    },
+    "reference_proposed": {
+     "room_mw": 5371.8,
+     "covers": {
+      "p10": false,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 7872.9,
+      "p90": 16290.9
+     }
+    }
+   }
+  },
+  "2030": {
+   "list_months_ahead": 42,
+   "capacity_mw": 102555.7,
+   "held_load_mw": 77765.7,
+   "drift_steps": [
+    "42_to_30",
+    "30_to_18",
+    "18_to_6"
+   ],
+   "drift_mw": 4005.1,
+   "our_new_load_mw": {
+    "p10": 9665.0,
+    "p50": 17765.0,
+    "p90": 27915.0
+   },
+   "list": {
+    "zero": {
+     "room_mw": 24790.0,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 3125.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 12393.1,
+     "covers": {
+      "p10": true,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 6110.5,
+      "p90": 17656.1
+     }
+    },
+    "reference_proposed": {
+     "room_mw": 6296.3,
+     "covers": {
+      "p10": false,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 13991.8,
+      "p90": 26374.8
+     }
+    }
+   },
+   "drifted": {
+    "zero": {
+     "room_mw": 28795.1,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 15914.1,
+     "covers": {
+      "p10": true,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 2105.4,
+      "p90": 13651.0
+     }
+    },
+    "reference_proposed": {
+     "room_mw": 9579.2,
+     "covers": {
+      "p10": false,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 9986.7,
+      "p90": 22369.7
+     }
+    }
+   },
+   "drifted_last_mile": {
+    "zero": {
+     "room_mw": 28085.8,
+     "covers": {
+      "p10": true,
+      "p50": true,
+      "p90": true
+     },
+     "firm_mw_needed": {
+      "p50": 0.0,
+      "p90": 0.0
+     }
+    },
+    "reference_now": {
+     "room_mw": 15290.5,
+     "covers": {
+      "p10": true,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 2814.7,
+      "p90": 14360.3
+     }
+    },
+    "reference_proposed": {
+     "room_mw": 8997.8,
+     "covers": {
+      "p10": false,
+      "p50": false,
+      "p90": false
+     },
+     "firm_mw_needed": {
+      "p50": 10696.0,
+      "p90": 23079.0
+     }
+    }
+   }
+  }
+ },
+ "model_check": {
+  "gas_queue_mw": 94430.81,
+  "gas_ia_mw": 17255.06,
+  "gas_ia_with_financial_security_mw": 6290.22,
+  "gas_planning_model_mw": 5086.47,
+  "gas_ia_mw_by_month": {
+   "2025-11": 5972.81,
+   "2025-12": 8275.72,
+   "2026-01": 14546.2,
+   "2026-02": 15846.2,
+   "2026-03": 16195.63,
+   "2026-04": 15154.9,
+   "2026-05": 14554.6,
+   "2026-06": 14554.6,
+   "2026-07": 14597.96,
+   "2026-08": 16907.96,
+   "2026-09": 17255.06,
+   "2026-10": 17255.06,
+   "2026-11": 17255.06
+  },
+  "gas_on_dec2026_list_installed_mw": 6323.0,
+  "gas_queue_trend_november_mw": {
+   "2023-11": 15457.28,
+   "2024-11": 27159.53,
+   "2025-11": 52655.95,
+   "2026-11": 94430.81
+  },
+  "construction_start_reported": {
+   "projects": 22,
+   "of": 1747,
+   "note": "ERCOT's notes say construction dates are reported only once its online interconnection system takes them; the field is nearly empty, so it is not used"
+  },
+  "drift": {
+   "18_to_6": {
+    "observed_on_summer": "2027",
+    "pipeline_mw": -2366.9,
+    "parts_mw": {
+     "storage": -2277.2,
+     "wind": -138.5,
+     "solar": -96.6,
+     "thermal_new": 145.3
+    },
+    "fleet_one_off_mw": -2534.1,
+    "total_mw": -4901.0
+   },
+   "30_to_18": {
+    "observed_on_summer": "2028",
+    "pipeline_mw": 771.2,
+    "parts_mw": {
+     "storage": -1179.6,
+     "wind": -95.4,
+     "solar": 0.0,
+     "thermal_new": 2046.3
+    },
+    "fleet_one_off_mw": -1295.3,
+    "total_mw": -524.1
+   },
+   "42_to_30": {
+    "observed_on_summer": "2029",
+    "pipeline_mw": 5600.8,
+    "parts_mw": {
+     "storage": 1528.4,
+     "wind": 364.3,
+     "solar": 0.0,
+     "thermal_new": 3708.0
+    },
+    "fleet_one_off_mw": -325.3,
+    "total_mw": 5275.5
+   },
+   "54_to_42": {
+    "observed_on_summer": "2030",
+    "pipeline_mw": 6372.6,
+    "parts_mw": {
+     "storage": 2169.9,
+     "wind": 494.7,
+     "solar": 0.0,
+     "thermal_new": 3708.0
+    },
+    "fleet_one_off_mw": -1225.3,
+    "total_mw": 5147.3
+   }
+  },
+  "last_mile": {
+   "miss_share_net_peak": {
+    "storage": 0.5321,
+    "gas": 0.0535,
+    "solar": 0.7451,
+    "wind": 1.0
+   },
+   "planned_2027_net_peak_mw": {
+    "storage": 1220.1,
+    "gas": 425.9,
+    "solar": 50.0,
+    "wind": 0.0
+   },
+   "planned_2027_net_peak_total_mw": 1696.1,
+   "haircut_mw": 709.3,
+   "note": "the same MW is taken off each later summer in the 'drifted_last_mile' case (E)"
+  },
+  "room": {
+   "2027": {
+    "list_zero": 15106.6,
+    "drifted_zero": 15106.6,
+    "list_reference_now": 4266.0,
+    "drifted_reference_now": 4266.0,
+    "drifted_last_mile_reference_now": 3642.5,
+    "our_p50": 1995.0,
+    "our_p90": 3095.0
+   },
+   "2028": {
+    "list_zero": 20142.3,
+    "drifted_zero": 17775.4,
+    "list_reference_now": 8559.2,
+    "drifted_reference_now": 6478.4,
+    "drifted_last_mile_reference_now": 5854.8,
+    "our_p50": 6485.0,
+    "our_p90": 10285.0
+   },
+   "2029": {
+    "list_zero": 25709.6,
+    "drifted_zero": 24113.9,
+    "list_reference_now": 13343.0,
+    "drifted_reference_now": 11940.2,
+    "drifted_last_mile_reference_now": 11316.7,
+    "our_p50": 11825.0,
+    "our_p90": 18725.0
+   },
+   "2030": {
+    "list_zero": 24790.0,
+    "drifted_zero": 28795.1,
+    "list_reference_now": 12393.1,
+    "drifted_reference_now": 15914.1,
+    "drifted_last_mile_reference_now": 15290.5,
+    "our_p50": 17765.0,
+    "our_p90": 27915.0
+   }
+  },
+  "gas_pool_not_on_list": {
+   "2027": {
+    "ia_gas_mw": 274.4,
+    "on_list_mw": 253.4,
+    "not_on_list_mw": 21.0,
+    "not_on_list_with_financial_security_mw": 21.0,
+    "not_on_list_after_one_year_cancellation_rate_mw": 17.0,
+    "new_thermal_already_in_drift_mw": 0,
+    "left_after_drift_mw": 17.0,
+    "firm_beyond_signed_gas_mw": {
+     "p50": 0.0,
+     "p90": 0.0
+    }
+   },
+   "2028": {
+    "ia_gas_mw": 6037.2,
+    "on_list_mw": 2976.2,
+    "not_on_list_mw": 3061.0,
+    "not_on_list_with_financial_security_mw": 21.0,
+    "not_on_list_after_one_year_cancellation_rate_mw": 2484.3,
+    "new_thermal_already_in_drift_mw": 145.3,
+    "left_after_drift_mw": 2339.0,
+    "firm_beyond_signed_gas_mw": {
+     "p50": 0.0,
+     "p90": 1991.0
+    }
+   },
+   "2029": {
+    "ia_gas_mw": 11302.9,
+    "on_list_mw": 6209.1,
+    "not_on_list_mw": 5093.7,
+    "not_on_list_with_financial_security_mw": 21.0,
+    "not_on_list_after_one_year_cancellation_rate_mw": 4134.0,
+    "new_thermal_already_in_drift_mw": 2191.6,
+    "left_after_drift_mw": 1942.4,
+    "firm_beyond_signed_gas_mw": {
+     "p50": 0.0,
+     "p90": 5775.3
+    }
+   },
+   "2030": {
+    "ia_gas_mw": 12576.9,
+    "on_list_mw": 6209.1,
+    "not_on_list_mw": 6367.7,
+    "not_on_list_with_financial_security_mw": 21.0,
+    "not_on_list_after_one_year_cancellation_rate_mw": 5168.0,
+    "new_thermal_already_in_drift_mw": 5899.6,
+    "left_after_drift_mw": -731.6,
+    "firm_beyond_signed_gas_mw": {
+     "p50": 2837.0,
+     "p90": 14382.6
+    }
+   }
+  },
+  "gas_due_2028_kept_after_one_year": 0.8116,
+  "reference_margins": {
+   "now": 0.1375,
+   "proposed": 0.22,
+   "label": "F",
+   "source": "supply/grid/inputs/grid_inputs.json, ERCOT basis (WS19, WP37): ERCOT proposes a 22% summer reference reserve margin (13.75% now)",
+   "_note": "ERCOT's approvals rest on transmission studies (Batch Zero), not on the reserve margin [I]; a margin below the reference raises the odds of emergency events, in which SB6 lets ERCOT curtail new large loads."
+  },
+  "basis": "[E] Room = rebuilt capacity at the summer net-peak hour (HE21) on the December 2026 list (WP85), less the load held at 2026-11 (ERCOT's base load, the large load drawn at the July 2026 peak and drawn growth since); 'drifted' adds last year's change in the list's pipeline at the same horizons (new storage, solar and wind at ERCOT's ELCC shares, and new thermal); our new load continues the WP85 path with the WS19 ERCOT adds for 2029-2030 (P50 5.5 and 6.0 GW; P90s added year on year). Fleet one-offs (−0.3 to −2.5 GW last year: existing thermal ratings, switchable and mothballed units) are not carried forward; another year like that would take as much again.",
+  "reading": "[I] Generation does not stop our ERCOT path at a zero margin through 2030: on last year's drift the room at the summer net-peak hour covers our P90 new load each summer. At ERCOT's 13.75% reference margin the room is about equal to our P50 in 2028 and 2029 and short of it in 2030; at P90 it is short from 2028. For summer 2030 the drift already counts more new thermal than the signed gas that is not yet on ERCOT's list (after last year's cancellations), so any more firm capacity needs projects with no agreement today. So Texas runs at about its reference margin from 2028 on our path: more hours in which Senate Bill 6 lets ERCOT curtail new large loads, and higher scarcity prices. No model change."
+ },
+ "signposts": [
+  "Each monthly GIS report (about the first business day of the month): gas with signed interconnection agreements by projected COD year, and its share of the gas queue",
+  "Gas due in 2027-2028 with signed agreements: on-time share, cancellations and the financial-security flag, against the 12-month base rates here",
+  "ERCOT's May 2027 CDR and resource list: summer 2027-2028 capacity against the December 2026 list and the drift applied here"
+ ]
+}

@@ -4754,6 +4754,105 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### ERCOT's interconnection queue project by project: signed gas, last year's slips and the room to 2030 (WP86; 2026-12-19)
+
+Result [I]: generation does not stop our ERCOT path at a zero margin through
+2030, but on our path Texas runs at about its 13.75% reference margin from
+2028. Of 94.4 GW of gas in ERCOT's queue in November 2026, only 17.3 GW has a
+signed interconnection agreement and 6.3 GW has financial security, about the
+same as the 6.3 GW of gas on ERCOT's December 2026 list. On last year's drift
+in the list, the room at the summer net-peak hour to the 13.75% reference is
+6.5 GW in 2028 and 11.9 GW in 2029 (about our P50 of 6.5 and 11.8 GW) and
+15.9 GW in 2030 (1.9 GW short of our 17.8 GW); at a zero margin it covers our
+P90 every summer to 2030. Our P90 path needs 2.0, 5.8 and 14.4 GW of firm
+capacity beyond signed gas in 2028, 2029 and 2030. That means more hours in
+which SB6 lets ERCOT curtail new large loads, and higher scarcity prices. The
+first limit on our Texas path is still approvals (Batch Zero). No model number
+moves and the call is unchanged.
+
+What we read [F]:
+- ERCOT's Generator Interconnection Status (GIS) reports (report type 15933),
+  one workbook a month from November 2025 to November 2026: 13 workbooks
+  (product page https://www.ercot.com/mp/data-products/data-product-details?id=PG7-200-ER;
+  document list https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=15933;
+  each workbook at https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=<DocID>,
+  e.g. November 2026 doclookupId=1305373207). The project sheet lists each
+  large project that has asked for a full interconnection study (inactive
+  projects are left out), with its fuel, MW, projected COD and milestones:
+  signed interconnection agreement, financial security or notice to proceed,
+  air permit, and the planning-model test (Planning Guide 6.9(1)). Side sheets
+  list commissioning approvals, cancellations and inactive projects; the
+  summary sheet and the trend sheet (monthly MW by fuel from November 2023)
+  check the totals.
+- ERCOT's December 2025 CDR and December 2026 resource list, through the WP85
+  rebuild (gov/out/ercot_gen_forecast.json), for the drift and the room.
+
+How it works [E]:
+- `gov/ercot_gis.py` reads each workbook's project sheet (header row and
+  sub-header asserted; no duplicate INRs), its side sheets, its summary and its
+  trend sheet. Each month it checks that signed gas in the project list equals
+  the summary's signed gas, and that the gas queue equals the trend sheet (to
+  1 MW); all 13 months pass.
+- Fate: each project with a signed agreement in November 2025 is found again
+  in November 2026: commercial operation (a commissioning approval), same or
+  earlier date, later date (MW-weighted median slip), cancelled or inactive,
+  or not found (101.6 MW). Windows: due within the year, due by the summer
+  2027 peak, due in the second half of 2027, due in 2028.
+- Last six months: projects that met the planning-model test and were due from
+  December 2025 to May 2026, against commercial operation by the 22 July 2026
+  peak; applied fuel by fuel to the 1.7 GW of planned capacity at the 2027
+  net-peak hour on the December 2026 list, the miss is 0.7 GW.
+- Drift: the change in each summer's capacity at the net-peak hour between the
+  December 2025 and December 2026 lists at the same horizon (18 to 6 months
+  ahead is seen on summer 2027, 30 to 18 on 2028, 42 to 30 on 2029, 54 to 42
+  on 2030). Pipeline drift (new storage, solar and wind at ERCOT's ELCC
+  shares, and new thermal) is split from fleet one-offs (existing thermal
+  ratings, switchable and mothballed units); only pipeline drift is carried
+  forward, chained (2028 one step, 2029 two, 2030 three).
+- Room: rebuilt capacity at the summer net-peak hour less the held load
+  (WP85), with the drift, against our new ERCOT load (the WP85 path for
+  2027-2028; the WS19 ERCOT adds for 2029-2030, P50 5.5 and 6.0 GW, with the
+  P90s added year on year), at margins of zero, 13.75% and 22%.
+- Signed gas pool: gas with signed agreements in November 2026, due from
+  December 2026 to before June of each summer and not on the December 2026
+  list (matched by INR); kept after last year's cancellation rate for signed
+  2028 gas (19%); less the new thermal that the drift already counts.
+
+What it shows (summer net-peak hour, GW) [E]:
+
+| Summer | Drift | Room, list, 13.75% | Room, drifted, 0% | Room, drifted, 13.75% | Our new load P50 (P90) |
+|---|---:|---:|---:|---:|---:|
+| 2027 | 0.0 | 4.3 | 15.1 | 4.3 | 2.0 (3.1) |
+| 2028 | -2.4 | 8.6 | 17.8 | 6.5 | 6.5 (10.3) |
+| 2029 | -1.6 | 13.3 | 24.1 | 11.9 | 11.8 (18.7) |
+| 2030 | +4.0 | 12.4 | 28.8 | 15.9 | 17.8 (27.9) |
+
+- Gas in the queue each November: 15.5 GW (2023), 27.2 GW (2024), 52.7 GW
+  (2025), 94.4 GW (2026). Signed gas: 6.0 GW (November 2025), 14.6 GW (May
+  2026), 17.3 GW (November 2026), 9.1 GW of it due in 2028 [F].
+- Signed projects due within the year (35.8 GW): 40% in commercial operation,
+  3% same date, 55% later (median 11 months), 2% cancelled or inactive; gas
+  88% in commercial operation, storage 56%, solar 35%, wind 13%. Due by the
+  summer 2027 peak (18.4 GW): 17% same date, 71% later, 12% cancelled or
+  inactive. Signed gas due in 2028 (3.3 GW): 81% same date, 19% cancelled [F].
+- Planning-model projects due December 2025 to May 2026: 32% of 21.0 GW in
+  commercial operation by the 22 July 2026 peak (gas 95%, storage 47%, solar
+  25%, wind 0%) [F].
+- Signed gas not on the list, due before each summer: 3.1 GW (2028), 5.1 GW
+  (2029), 6.4 GW (2030), with 0.02 GW of it with financial security. Firm
+  capacity beyond signed gas to hold 13.75%: P90 2.0, 5.8 and 14.4 GW; P50
+  2.8 GW in 2030 only [E].
+- At ERCOT's proposed 22% reference the drifted room is -1.1 GW (2027), 0.9
+  GW (2028), 6.0 GW (2029) and 9.6 GW (2030) [E].
+
+Signposts: each monthly GIS report (about the first business day): signed gas
+by COD year and its share of the gas queue; the on-time share, cancellations
+and financial security of signed 2027-2028 gas against last year's base
+rates; and, with ERCOT's May 2027 CDR, summer 2027-2028 capacity against the
+December 2026 list and the drift. The downloads are in `data/wp86_ercot_gis/`
+(not in git). The workbooks name developers, counties and projects; the
+outputs keep totals only.
+
 ### ERCOT's generation side for 2027-2028: reserve margins rebuilt on each resource list (WP85; 2026-12-19)
 
 Result [I]: generation does not stop our ERCOT path in 2027-2028; approvals
@@ -11389,6 +11488,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `gov/inputs/ercot_llis_2026.json` | The links to ERCOT's eleven monthly overviews of 2026, the queue tables read from the page images (January-July 2026) and the side-run cases |
 | `gov/ercot_gen_forecast.py` | ERCOT's resource lists (December 2025 CDR; May and December 2026 reports): reserve margins rebuilt on each list, unit slips, planned thermal, the queue by fuel, and the room against our ERCOT path (WP85) |
 | `gov/inputs/ercot_gen_forecast.json` | The links to ERCOT's three resource workbooks and the commission's orders on the skipped CDRs, the 2026 peak, the load-path settings, the reference margins and the signposts |
+| `gov/ercot_gis.py` | ERCOT's monthly GIS reports (November 2025 to November 2026), project by project: gas with signed agreements by COD year, last year's slips and cancellations, the last six months before the 2026 peak, the resource-list drift and the room at the summer net peak to 2030 (WP86) |
+| `gov/inputs/ercot_gis.json` | The links to ERCOT's GIS product page, document list and thirteen monthly workbooks (document IDs), the snapshot months, the slip windows, the room settings and the signposts |
 | `gov/eia_peek.py`, `gov/pjm_ll.py`, `gov/pjm_mid.py` | Helpers that print a quick look at a file |
 | `gov/inputs/manual_facts.json` | Facts read by hand from PDFs and filings, each with its source and a label (F fact, F2 secondary, E estimate) |
 | `gov/out/` | Outputs of the scripts above (data downloaded on 2026-12-09) |
@@ -11574,6 +11675,9 @@ python3 -I gov/ercot_side_run.py
 # ERCOT's generation side for 2027-2028 (WP85); run after gov/ercot_moo.py
 mkdir -p data/wp85_ercot_cdr && for u in $(python3 -I -c "import json,sys; d=json.load(open(sys.argv[1]))['sources']; print(' '.join(d[k]['url'] for k in ('dec2025_cdr','may2026','dec2026')))" gov/inputs/ercot_gen_forecast.json); do curl -sSL -o "data/wp85_ercot_cdr/$(basename "$u")" "$u"; done
 python3 -I gov/ercot_gen_forecast.py gov/inputs/ercot_gen_forecast.json gov/out/ercot_gen_forecast.json data/wp85_ercot_cdr/CapacityDemandandReservesReport_December2025.xlsx data/wp85_ercot_cdr/Generation_Resource_Forecast_May2026.xlsx data/wp85_ercot_cdr/Generation_Resource_Forecast_December2026.xlsx data/wp84_ercot/*.pdf
+# ERCOT's interconnection queue project by project (WP86); run after gov/ercot_gen_forecast.py
+mkdir -p data/wp86_ercot_gis && python3 -I -c "import json,sys; [print(r['doc_id'], r['file']) for r in json.load(open(sys.argv[1]))['reports']]" gov/inputs/ercot_gis.json | while read i f; do curl -sSL -o "data/wp86_ercot_gis/$f" "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=$i"; done
+python3 -I gov/ercot_gis.py gov/inputs/ercot_gis.json gov/out/ercot_gis.json data/wp86_ercot_gis/GIS_Report_*.xlsx
 
 # Census imports (supply chain, workstream 1)
 supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610
