@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 55,
- "n_files": 320,
+ "n_assets": 56,
+ "n_files": 324,
  "assets": [
   {
    "id": "sites_epoch",
@@ -744,6 +744,60 @@
     "gov/out/ercot_gis.json::reports": 13,
     "gov/out/ercot_gis.json::queue_trend_mw": 37,
     "gov/out/ercot_gis.json::rooms": 4
+   },
+   "last_commit": "2026-12-19",
+   "access_check": null
+  },
+  {
+   "id": "gov_eia_pipeline",
+   "ws": "gov",
+   "title": "US generation pipeline by region from EIA-860M (October 2024, 2025 and 2026 lists): on-time base rates for planned units by technology and status, planned retirements that went ahead, and the firm MW expected in the 12 months to October 2027 and to October 2028 against our data-center grid adds by region",
+   "side": "power",
+   "link": "grid power",
+   "record": "list x sheet checks (units and MW on the Operating, Planned, Retired and Canceled or Postponed sheets); cohort (due within 12 months on the October 2024 and 2025 lists; due in 12-24 months on the October 2024 list) x fate (operating, later date, canceled, not found); group (gas combined cycle, gas turbines and engines, nuclear, other firm, storage, solar, wind) x status class x horizon rate with its fallback basis; realized MW x 12-month window (all and firm, against the MW listed a year and two years before, late entries); planned retirements due within 12 months x region x share retired on time; October 2026 list x window to October 2027-2030 x region x group x status class (shared grid; named data-center campuses apart); firm and storage expected x region x window against our P10-P90 data-center adds (WS11); built by year x group (2023 to January-October 2026); ERCOT gas x year against the GIS signed MW",
+   "count": [
+    "gov/out/eia_pipeline.json::vintages",
+    "gov/out/eia_pipeline.json::fate",
+    "gov/out/eia_pipeline.json::pipeline_2026"
+   ],
+   "paths": [
+    "gov/eia_pipeline.py",
+    "gov/inputs/eia_pipeline.json",
+    "gov/out/eia_pipeline.json",
+    "gov/out/eia_pipeline.md"
+   ],
+   "source": "EIA, Preliminary Monthly Electric Generator Inventory (Form EIA-860M), October 2024, October 2025 and October 2026 workbooks (release of 24 November 2026); WS11 regional data-center adds; WP86 output (ERCOT GIS gas)",
+   "source_type": "government survey (monthly)",
+   "host": "www.eia.gov",
+   "access": "open",
+   "as_of": "2026-12-19",
+   "label": "F / E / I",
+   "gap": "Three October lists give two 12-month cohorts and one 12-24 month cohort, so each base rate rests on one or two observations; a thin cell (under 300 MW) falls back to a pooled rate. Combined-cycle plant still waiting for approvals has 0.8 GW of history (12-month cohorts), and none of it arrived. MW are EIA's preliminary net summer estimates, and the windows end in October, not December. Balancing authorities are mapped to our seven regions by hand. Data-center load is set against net summer capacity one for one, and load growth that is not data centers is left out. Units are kept as totals; the workbooks' plant, owner and county names are not copied.",
+   "feeds": "WS11 regional checks (the generation side for 2027-2028: firm and storage MW expected on time against our data-center adds by region); the PJM hold case on the shock ladder; signposts (EIA-860M monthly, next release 23 December 2026); reads the WS11 and WS19 grid balance and the WP86 output and feeds nothing back to the model",
+   "files": [
+    {
+     "path": "gov/eia_pipeline.py",
+     "what": "EIA-860M generation pipeline by region (October 2024, 2025 and 2026 lists): on-time base rates by technology and status, planned retirements that went ahead, and the firm and storage MW expected in the 12 months to October 2027 and 2028 against our data-center grid adds by region (WP87)"
+    },
+    {
+     "path": "gov/inputs/eia_pipeline.json",
+     "what": "The links to the EIA-860M page and its three October workbooks, the sheets, the region map, the technology groups, the status classes, the rate thresholds, the storage credit, the two data-center name tokens and the signposts"
+    },
+    {
+     "path": "gov/out/eia_pipeline.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/eia_pipeline.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 122672,
+   "record_counts": {
+    "gov/out/eia_pipeline.json::vintages": 3,
+    "gov/out/eia_pipeline.json::fate": 4,
+    "gov/out/eia_pipeline.json::pipeline_2026": 4
    },
    "last_commit": null,
    "access_check": null

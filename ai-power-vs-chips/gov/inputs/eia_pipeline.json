@@ -1,0 +1,64 @@
+{
+ "_note": "Inputs for gov/eia_pipeline.py (WP87, 2026-12-19). EIA-860M is EIA's monthly inventory of operating, planned, retired and canceled generators of 1 MW or more. We read three October vintages, track each planned unit one and two years on, and set the October 2026 list against our data-center grid path by region. Outputs keep totals by region, technology and status only: no plant, owner or county names.",
+ "label": "F (EIA-860M lists and the measured base rates); E (status-weighted arrivals, storage credit, region map, the 12-month windows against calendar years); I (reading)",
+ "sources": {
+  "page": {"url": "https://www.eia.gov/electricity/data/eia860m/", "what": "EIA, Preliminary Monthly Electric Generator Inventory (based on Form EIA-860M as a supplement to Form EIA-860). Release date 24 November 2026 (October 2026 data); next release 23 December 2026. Covers existing and proposed units at plants with 1 MW or more of combined nameplate capacity; capacities are EIA's preliminary estimates.", "label": "F"},
+  "workbook_pattern": "https://www.eia.gov/electricity/data/eia860m/xls/<month>_generator<year>.xlsx (current year); https://www.eia.gov/electricity/data/eia860m/archive/xls/<month>_generator<year>.xlsx (earlier years)",
+  "our_path": "supply/grid/out/grid_balance.json: regions (WS11, 2026-2028) and ws19.regions (WS19, 2029-2030), facility GW of data-center grid adds by region, P10/P50/P90",
+  "ercot_queue": "gov/out/ercot_gis.json (WP86): gas with signed agreements and with financial security by commercial-operation year, ERCOT's November 2026 GIS report"
+ },
+ "vintages": [
+  {"vintage": "2024-10", "file": "october_generator2024.xlsx", "title_has": "as of October 2024", "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/october_generator2024.xlsx"},
+  {"vintage": "2025-10", "file": "october_generator2025.xlsx", "title_has": "as of October 2025", "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/october_generator2025.xlsx"},
+  {"vintage": "2026-10", "file": "october_generator2026.xlsx", "title_has": "as of October 2026", "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx"}
+ ],
+ "sheets": {"operating": "Operating", "planned": "Planned", "retired": "Retired", "canceled": "Canceled or Postponed", "header_row": 2},
+ "regions": {
+  "_basis": "[E] Balancing-authority code to our seven grid regions, as in gov/gov_ledger.py: SERC takes the Southeast, TVA, the Carolinas, Kentucky, Associated Electric and Florida; every other lower-48 code goes to WECC. A unit with no code is placed by its state. Alaska and Hawaii are left out.",
+  "ba": {"ERCO": "ERCOT", "PJM": "PJM", "MISO": "MISO", "SWPP": "SPP", "SPA": "SPP", "NYIS": "NY/NE", "ISNE": "NY/NE"},
+  "serc_ba": ["TVA", "SOCO", "AEC", "SEPA", "DUK", "CPLE", "CPLW", "SC", "SCEG", "LGEE", "AECI", "YAD", "FPL", "FPC", "TEC", "JEA", "FMPP", "TAL", "GVL", "SEC", "HST", "NSB"],
+  "florida_ba": ["FPL", "FPC", "TEC", "JEA", "FMPP", "TAL", "GVL", "SEC", "HST", "NSB"],
+  "state_fallback": {"VA": "PJM", "OH": "PJM", "PA": "PJM", "NJ": "PJM", "MD": "PJM", "DE": "PJM", "DC": "PJM", "WV": "PJM", "IL": "PJM", "TX": "ERCOT",
+                     "MN": "MISO", "IA": "MISO", "WI": "MISO", "MI": "MISO", "IN": "MISO", "AR": "MISO", "LA": "MISO", "MS": "MISO", "ND": "MISO", "SD": "MISO",
+                     "GA": "SERC", "AL": "SERC", "TN": "SERC", "NC": "SERC", "SC": "SERC", "FL": "SERC", "KY": "SERC",
+                     "OK": "SPP", "KS": "SPP", "NE": "SPP", "MO": "SPP", "NY": "NY/NE", "CT": "NY/NE", "MA": "NY/NE", "ME": "NY/NE", "NH": "NY/NE", "RI": "NY/NE", "VT": "NY/NE"},
+  "excluded_states": ["AK", "HI"],
+  "order": ["PJM", "ERCOT", "MISO", "SERC", "SPP", "WECC", "NY/NE"]
+ },
+ "groups": {
+  "_basis": "[E] Firm = gas, nuclear and other dispatchable plants (coal, oil, hydro, geothermal, biomass, waste). Gas is split into combined-cycle plants, which take about 24-36 months to build, and turbines and engines, which take about 12-18 months, because the two arrive at different rates. Storage = batteries and pumped storage. Solar and wind are shown apart and get no peak credit here.",
+  "firm": ["gas, combined cycle", "gas, turbines and engines", "nuclear", "other firm"],
+  "order": ["gas, combined cycle", "gas, turbines and engines", "nuclear", "other firm", "storage", "solar", "wind"]
+ },
+ "status_classes": {
+  "_basis": "[F] EIA-860M status codes. (V) under construction, more than 50% complete; (TS) construction complete, not yet in commercial operation; (U) under construction, 50% or less; (T) regulatory approvals received, not under construction; (L) approvals pending; (P) planned, approvals not started; (OT) other.",
+  "build_late": ["V", "TS"],
+  "build_early": ["U"],
+  "approved": ["T"],
+  "not_started": ["L", "P", "OT"],
+  "names": {"build_late": "Building, over half done or complete", "build_early": "Building, half done or less", "approved": "Approved, not started", "not_started": "Approvals pending or not started"},
+  "order": ["build_late", "build_early", "approved", "not_started"]
+ },
+ "rates": {
+  "_basis": "[E] Expected on-time arrivals = listed MW x the measured share of MW that was operating by the end of its window, by group and status class. Due within 12 months: pooled over the October 2024 and October 2025 lists. Due in 12-24 months: the October 2024 list only (the one cohort we can follow for two years). A thin cell (under 300 MW) falls back first, for the 12-24 month horizon, to the same group and status due within 12 months; then to all groups at the same status and horizon (at least 1,000 MW); then to the group's overall rate. The group comes first because build times differ by technology: in our cohorts, no combined-cycle MW that was still waiting for approvals arrived within its window.",
+  "min_cell_mw": 300,
+  "min_pooled_mw": 1000
+ },
+ "storage_credit": {"central": 0.5, "low": 0.3, "high": 0.8, "basis": "[E] Peak credit for batteries and pumped storage is our assumption: grid operators credit storage at different shares, and the share falls as more storage is added. We show 50% and test 30% and 80%."},
+ "dc_dedicated": {
+  "_basis": "[E] Gas plants on the list that are built for named data-center campuses serve those campuses (our on-site and dedicated line), not the shared grid. Matched on plant and owner names; the outputs keep totals only.",
+  "tokens": ["fermi", "homer city"]
+ },
+ "comparison": {"_basis": "[E] We set our data-center adds (facility GW) against net summer capacity one for one. A data center draws less than its rating at the system peak, but the grid also has to carry a reserve margin on top of new load (13.75% in ERCOT); we take the two as roughly offsetting. Load growth that is not data centers is left out, so the gap shown is the least that has to come out of existing margins, imports, slower retirements or on-site power."},
+ "context": {
+  "pjm_2028_29_auction": {"short_of_requirement_mw": 6831.3, "new_and_uprated_mw": 524.7, "label": "F", "source": "PJM, 2028/2029 Base Residual Auction report (14 July 2026), as recorded in WP70 (supply/power_street/inputs/ipp_street.json and README)"}
+ },
+ "windows": {
+  "_basis": "[E] Each EIA vintage is the October list, so windows run November to October: due within 12 months (H1) and in 12-24 months (H2). We read the window ending in October of year Y against our data-center adds in calendar year Y.",
+  "names": {"H1": "Nov 2026 to Oct 2027", "H2": "Nov 2027 to Oct 2028", "H3": "Nov 2028 to Oct 2029", "H4": "Nov 2029 to Oct 2030"},
+  "dc_year": {"H1": "2027", "H2": "2028", "H3": "2029", "H4": "2030"}
+ },
+ "signposts": [
+  {"what": "EIA-860M November 2026 data (release 23 December 2026), then monthly", "watch": "Firm (gas and nuclear) MW due by October 2027 and by October 2028 in PJM, ERCOT, MISO and SERC; the share now under construction; slips past the window and cancellations; planned retirements moved later.", "toward_chips": "Firm MW for the shared grid due by October 2028 holds near 13 GW with more of it under construction, and gas for PJM's shared grid gets listed for 2028-2029: power arrives about where our path needs it outside PJM.", "toward_power": "The 12-24 month gas list slips or shrinks (more than about a third of it moves past October 2028), or PJM's firm list for 2027-2028 stays near zero while retirements go ahead: data-center load eats more of the existing reserve margins, most in PJM."}
+ ]
+}

@@ -1,0 +1,2854 @@
+{
+ "about": "US generation pipeline by region from EIA-860M (WP87): on-time base rates for planned units, retirements that went ahead, and the October 2026 list against our data-center grid adds. Totals only.",
+ "label": "F (EIA-860M lists and the measured base rates); E (status-weighted arrivals, storage credit, region map, the 12-month windows against calendar years); I (reading)",
+ "sources": {
+  "page": {
+   "url": "https://www.eia.gov/electricity/data/eia860m/",
+   "what": "EIA, Preliminary Monthly Electric Generator Inventory (based on Form EIA-860M as a supplement to Form EIA-860). Release date 24 November 2026 (October 2026 data); next release 23 December 2026. Covers existing and proposed units at plants with 1 MW or more of combined nameplate capacity; capacities are EIA's preliminary estimates.",
+   "label": "F"
+  },
+  "workbook_pattern": "https://www.eia.gov/electricity/data/eia860m/xls/<month>_generator<year>.xlsx (current year); https://www.eia.gov/electricity/data/eia860m/archive/xls/<month>_generator<year>.xlsx (earlier years)",
+  "our_path": "supply/grid/out/grid_balance.json: regions (WS11, 2026-2028) and ws19.regions (WS19, 2029-2030), facility GW of data-center grid adds by region, P10/P50/P90",
+  "ercot_queue": "gov/out/ercot_gis.json (WP86): gas with signed agreements and with financial security by commercial-operation year, ERCOT's November 2026 GIS report"
+ },
+ "vintages": [
+  {
+   "vintage": "2024-10",
+   "file": "october_generator2024.xlsx",
+   "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/october_generator2024.xlsx"
+  },
+  {
+   "vintage": "2025-10",
+   "file": "october_generator2025.xlsx",
+   "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/october_generator2025.xlsx"
+  },
+  {
+   "vintage": "2026-10",
+   "file": "october_generator2026.xlsx",
+   "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx"
+  }
+ ],
+ "checks": {
+  "sheet_rows_and_mw": {
+   "2024": {
+    "operating": [
+     26455,
+     1308985.8
+    ],
+    "planned": [
+     1866,
+     197885.4
+    ],
+    "retired": [
+     6715,
+     286559.3
+    ],
+    "canceled": [
+     1481,
+     153287.8
+    ]
+   },
+   "2025": {
+    "operating": [
+     27446,
+     1359304.4
+    ],
+    "planned": [
+     1995,
+     263695.6
+    ],
+    "retired": [
+     7074,
+     293713.4
+    ],
+    "canceled": [
+     1606,
+     168102.4
+    ]
+   },
+   "2026": {
+    "operating": [
+     28552,
+     1421643.1
+    ],
+    "planned": [
+     2325,
+     288484.5
+    ],
+    "retired": [
+     7326,
+     299049.9
+    ],
+    "canceled": [
+     1750,
+     186431.2
+    ]
+   }
+  },
+  "fate_shares_sum_to_one": true,
+  "regions_sum_to_us": true,
+  "realized_split_adds_up": true
+ },
+ "summary": {
+  "on_time_share_due_12m": 0.6823,
+  "on_time_share_due_12m_firm": 0.7825,
+  "on_time_share_due_12m_firm_not_started": 0.0029,
+  "firm_not_started_due_12m_mw": 1365.3,
+  "on_time_share_due_12_24m": 0.3788,
+  "on_time_share_due_12_24m_firm": 0.756,
+  "on_time_share_due_12_24m_storage": 0.2884,
+  "on_time_share_due_12m_storage": 0.6951,
+  "late_entries_firm_1y_mw": {
+   "2025": 270.6,
+   "2026": 675.6
+  },
+  "late_entries_firm_2y_mw": 2700.7,
+  "realized_firm_mw": {
+   "2025": 3321.4,
+   "2026": 6138.8
+  },
+  "realized_storage_mw": {
+   "2025": 14874.0,
+   "2026": 17169.2
+  },
+  "retirements_on_time_share": 0.2715,
+  "retirements_basis_mw": 16400.1,
+  "pjm_retirements_on_time_share": 0.0307,
+  "firm_listed_by_window_gw": {
+   "H1": 6.3,
+   "H2": 16.4,
+   "H3": 18.0,
+   "H4": 11.4
+  },
+  "firm_dedicated_by_window_gw": {
+   "H1": 0.2,
+   "H2": 3.7,
+   "H3": 2.5,
+   "H4": 0.6
+  },
+  "dedicated_projects": 2,
+  "firm_expected_range_mw": {
+   "H1": {
+    "all_group_rates_mw": 5068.5,
+    "central_mw": 4949.8,
+    "window_ratio_mw": 4802.0,
+    "window_ratio": 0.7965,
+    "low_mw": 4802.0,
+    "high_mw": 5068.5
+   },
+   "H2": {
+    "all_group_rates_mw": 5037.1,
+    "central_mw": 6883.0,
+    "window_ratio_mw": 16859.0,
+    "window_ratio": 1.3328,
+    "low_mw": 5037.1,
+    "high_mw": 16859.0
+   }
+  },
+  "net_added_to_dc_p50": {
+   "H1": 0.5218,
+   "H2": 0.3207
+  },
+  "net_added_storage_credit_range_mw": {
+   "H1": {
+    "low": 7092.8,
+    "central": 10487.8,
+    "high": 15580.1
+   },
+   "H2": {
+    "low": 6195.7,
+    "central": 7921.1,
+    "high": 10509.1
+   }
+  }
+ },
+ "fate": {
+  "due_12m_2024_list": {
+   "about": "Units on the October 2024 list due by October 2025; fate on the October 2025 list",
+   "all": {
+    "mw": 60521.0,
+    "share": {
+     "operating": 0.6956,
+     "later": 0.2838,
+     "canceled": 0.0138,
+     "not_found": 0.0068
+    }
+   },
+   "by_group": {
+    "gas, combined cycle": {
+     "mw": 1659.8,
+     "share": {
+      "operating": 0.0752,
+      "later": 0.9248
+     }
+    },
+    "gas, turbines and engines": {
+     "mw": 3243.1,
+     "share": {
+      "operating": 0.9298,
+      "later": 0.0702
+     }
+    },
+    "other firm": {
+     "mw": 134.3,
+     "share": {
+      "operating": 0.4661,
+      "later": 0.3649,
+      "not_found": 0.169
+     }
+    },
+    "solar": {
+     "mw": 32132.5,
+     "share": {
+      "operating": 0.7153,
+      "later": 0.2725,
+      "canceled": 0.0027,
+      "not_found": 0.0096
+     }
+    },
+    "storage": {
+     "mw": 15823.8,
+     "share": {
+      "operating": 0.7335,
+      "later": 0.2141,
+      "canceled": 0.0474,
+      "not_found": 0.0051
+     }
+    },
+    "wind": {
+     "mw": 7527.5,
+     "share": {
+      "operating": 0.5719,
+      "later": 0.4281
+     }
+    }
+   },
+   "by_status": {
+    "approved": {
+     "mw": 3591.9,
+     "share": {
+      "operating": 0.3996,
+      "later": 0.5569,
+      "canceled": 0.0432,
+      "not_found": 0.0003
+     }
+    },
+    "build_early": {
+     "mw": 13947.3,
+     "share": {
+      "operating": 0.6785,
+      "later": 0.3205,
+      "canceled": 0.0008,
+      "not_found": 0.0002
+     }
+    },
+    "build_late": {
+     "mw": 37139.7,
+     "share": {
+      "operating": 0.7936,
+      "later": 0.1988,
+      "not_found": 0.0076
+     }
+    },
+    "not_started": {
+     "mw": 5842.1,
+     "share": {
+      "operating": 0.2954,
+      "later": 0.569,
+      "canceled": 0.1145,
+      "not_found": 0.0211
+     }
+    }
+   },
+   "by_region": {
+    "ERCOT": {
+     "mw": 18699.8,
+     "share": {
+      "operating": 0.5439,
+      "later": 0.4201,
+      "canceled": 0.0359
+     }
+    },
+    "MISO": {
+     "mw": 8553.4,
+     "share": {
+      "operating": 0.8481,
+      "later": 0.1514,
+      "not_found": 0.0005
+     }
+    },
+    "NY/NE": {
+     "mw": 3488.6,
+     "share": {
+      "operating": 0.2367,
+      "later": 0.7614,
+      "canceled": 0.0019
+     }
+    },
+    "PJM": {
+     "mw": 3429.6,
+     "share": {
+      "operating": 0.7247,
+      "later": 0.2168,
+      "canceled": 0.0004,
+      "not_found": 0.0582
+     }
+    },
+    "SERC": {
+     "mw": 5992.7,
+     "share": {
+      "operating": 0.8648,
+      "later": 0.1085,
+      "canceled": 0.0133,
+      "not_found": 0.0133
+     }
+    },
+    "SPP": {
+     "mw": 2559.8,
+     "share": {
+      "operating": 0.7744,
+      "later": 0.2256
+     }
+    },
+    "WECC": {
+     "mw": 17797.1,
+     "share": {
+      "operating": 0.7978,
+      "later": 0.191,
+      "canceled": 0.0042,
+      "not_found": 0.0071
+     }
+    }
+   },
+   "firm_by_status": {
+    "approved": {
+     "mw": 93.7,
+     "share": {
+      "operating": 0.826,
+      "later": 0.174
+     }
+    },
+    "build_early": {
+     "mw": 115.6,
+     "share": {
+      "operating": 0.5277,
+      "later": 0.4723
+     }
+    },
+    "build_late": {
+     "mw": 3924.0,
+     "share": {
+      "operating": 0.7807,
+      "later": 0.2187,
+      "not_found": 0.0007
+     }
+    },
+    "not_started": {
+     "mw": 903.9,
+     "share": {
+      "operating": 0.0011,
+      "later": 0.9767,
+      "not_found": 0.0222
+     }
+    }
+   },
+   "storage_by_status": {
+    "approved": {
+     "mw": 864.0,
+     "share": {
+      "operating": 0.5116,
+      "later": 0.4016,
+      "canceled": 0.0868
+     }
+    },
+    "build_early": {
+     "mw": 4485.6,
+     "share": {
+      "operating": 0.7283,
+      "later": 0.2695,
+      "canceled": 0.0022
+     }
+    },
+    "build_late": {
+     "mw": 8564.5,
+     "share": {
+      "operating": 0.8761,
+      "later": 0.1145,
+      "not_found": 0.0093
+     }
+    },
+    "not_started": {
+     "mw": 1909.7,
+     "share": {
+      "operating": 0.2063,
+      "later": 0.4457,
+      "canceled": 0.348
+     }
+    }
+   }
+  },
+  "due_12m_2025_list": {
+   "about": "Units on the October 2025 list due by October 2026; fate on the October 2026 list",
+   "all": {
+    "mw": 73896.3,
+    "share": {
+     "operating": 0.6714,
+     "later": 0.2845,
+     "same_or_earlier": 0.0001,
+     "canceled": 0.0331,
+     "not_found": 0.011
+    }
+   },
+   "by_group": {
+    "gas, combined cycle": {
+     "mw": 3848.6,
+     "share": {
+      "operating": 0.9953,
+      "later": 0.0047
+     }
+    },
+    "gas, turbines and engines": {
+     "mw": 2881.6,
+     "share": {
+      "operating": 0.7674,
+      "later": 0.2305,
+      "canceled": 0.0021
+     }
+    },
+    "other firm": {
+     "mw": 110.2,
+     "share": {
+      "operating": 0.451,
+      "later": 0.549
+     }
+    },
+    "solar": {
+     "mw": 35842.0,
+     "share": {
+      "operating": 0.5941,
+      "later": 0.3711,
+      "same_or_earlier": 0.0001,
+      "canceled": 0.029,
+      "not_found": 0.0057
+     }
+    },
+    "storage": {
+     "mw": 20845.4,
+     "share": {
+      "operating": 0.6659,
+      "later": 0.2784,
+      "canceled": 0.0459,
+      "not_found": 0.0099
+     }
+    },
+    "wind": {
+     "mw": 10368.5,
+     "share": {
+      "operating": 0.8054,
+      "later": 0.1135,
+      "canceled": 0.0425,
+      "not_found": 0.0386
+     }
+    }
+   },
+   "by_status": {
+    "approved": {
+     "mw": 2497.6,
+     "share": {
+      "operating": 0.0581,
+      "later": 0.8737,
+      "same_or_earlier": 0.0016,
+      "canceled": 0.0666
+     }
+    },
+    "build_early": {
+     "mw": 21952.5,
+     "share": {
+      "operating": 0.8209,
+      "later": 0.1729,
+      "canceled": 0.0002,
+      "not_found": 0.0061
+     }
+    },
+    "build_late": {
+     "mw": 41218.0,
+     "share": {
+      "operating": 0.7422,
+      "later": 0.2286,
+      "canceled": 0.0148,
+      "not_found": 0.0144
+     }
+    },
+    "not_started": {
+     "mw": 8228.2,
+     "share": {
+      "operating": 0.1043,
+      "later": 0.6834,
+      "canceled": 0.2024,
+      "not_found": 0.0099
+     }
+    }
+   },
+   "by_region": {
+    "ERCOT": {
+     "mw": 26662.7,
+     "share": {
+      "operating": 0.4501,
+      "later": 0.5048,
+      "canceled": 0.0412,
+      "not_found": 0.0039
+     }
+    },
+    "MISO": {
+     "mw": 8424.9,
+     "share": {
+      "operating": 0.8563,
+      "later": 0.0866,
+      "canceled": 0.057,
+      "not_found": 0.0001
+     }
+    },
+    "NY/NE": {
+     "mw": 2226.2,
+     "share": {
+      "operating": 0.5439,
+      "later": 0.3217,
+      "canceled": 0.1344
+     }
+    },
+    "PJM": {
+     "mw": 4980.8,
+     "share": {
+      "operating": 0.7235,
+      "later": 0.2746,
+      "same_or_earlier": 0.0008,
+      "canceled": 0.001,
+      "not_found": 0.0001
+     }
+    },
+    "SERC": {
+     "mw": 5230.5,
+     "share": {
+      "operating": 0.7841,
+      "later": 0.1625,
+      "canceled": 0.0439,
+      "not_found": 0.0096
+     }
+    },
+    "SPP": {
+     "mw": 3698.1,
+     "share": {
+      "operating": 0.9287,
+      "later": 0.0302,
+      "not_found": 0.0411
+     }
+    },
+    "WECC": {
+     "mw": 22673.1,
+     "share": {
+      "operating": 0.7961,
+      "later": 0.1671,
+      "canceled": 0.0146,
+      "not_found": 0.0222
+     }
+    }
+   },
+   "firm_by_status": {
+    "approved": {
+     "mw": 179.2,
+     "share": {
+      "later": 1.0
+     }
+    },
+    "build_early": {
+     "mw": 886.7,
+     "share": {
+      "operating": 0.9706,
+      "later": 0.0294
+     }
+    },
+    "build_late": {
+     "mw": 5313.1,
+     "share": {
+      "operating": 0.984,
+      "later": 0.016
+     }
+    },
+    "not_started": {
+     "mw": 461.4,
+     "share": {
+      "operating": 0.0065,
+      "later": 0.9805,
+      "canceled": 0.013
+     }
+    }
+   },
+   "storage_by_status": {
+    "approved": {
+     "mw": 687.7,
+     "share": {
+      "operating": 0.1454,
+      "later": 0.8342,
+      "canceled": 0.0204
+     }
+    },
+    "build_early": {
+     "mw": 7630.9,
+     "share": {
+      "operating": 0.8123,
+      "later": 0.1741,
+      "canceled": 0.0001,
+      "not_found": 0.0135
+     }
+    },
+    "build_late": {
+     "mw": 9993.3,
+     "share": {
+      "operating": 0.7437,
+      "later": 0.2227,
+      "canceled": 0.0314,
+      "not_found": 0.0022
+     }
+    },
+    "not_started": {
+     "mw": 2533.5,
+     "share": {
+      "operating": 0.0592,
+      "later": 0.6614,
+      "canceled": 0.2476,
+      "not_found": 0.0318
+     }
+    }
+   }
+  },
+  "due_12m_2024_list_two_years_on": {
+   "about": "Units on the October 2024 list due by October 2025; fate on the October 2026 list (two years on)",
+   "all": {
+    "mw": 60521.0,
+    "share": {
+     "operating": 0.8348,
+     "later": 0.1396,
+     "canceled": 0.0178,
+     "not_found": 0.0078
+    }
+   },
+   "by_group": {
+    "gas, combined cycle": {
+     "mw": 1659.8,
+     "share": {
+      "operating": 0.9902,
+      "later": 0.0098
+     }
+    },
+    "gas, turbines and engines": {
+     "mw": 3243.1,
+     "share": {
+      "operating": 0.9911,
+      "later": 0.0089
+     }
+    },
+    "other firm": {
+     "mw": 134.3,
+     "share": {
+      "operating": 0.5905,
+      "later": 0.2405,
+      "not_found": 0.169
+     }
+    },
+    "solar": {
+     "mw": 32132.5,
+     "share": {
+      "operating": 0.8001,
+      "later": 0.1825,
+      "canceled": 0.0075,
+      "not_found": 0.01
+     }
+    },
+    "storage": {
+     "mw": 15823.8,
+     "share": {
+      "operating": 0.8541,
+      "later": 0.0877,
+      "canceled": 0.053,
+      "not_found": 0.0052
+     }
+    },
+    "wind": {
+     "mw": 7527.5,
+     "share": {
+      "operating": 0.8448,
+      "later": 0.1485,
+      "not_found": 0.0067
+     }
+    }
+   },
+   "by_status": {
+    "approved": {
+     "mw": 3591.9,
+     "share": {
+      "operating": 0.7346,
+      "later": 0.2214,
+      "canceled": 0.0438,
+      "not_found": 0.0003
+     }
+    },
+    "build_early": {
+     "mw": 13947.3,
+     "share": {
+      "operating": 0.8898,
+      "later": 0.0997,
+      "canceled": 0.0065,
+      "not_found": 0.004
+     }
+    },
+    "build_late": {
+     "mw": 37139.7,
+     "share": {
+      "operating": 0.8767,
+      "later": 0.115,
+      "canceled": 0.0004,
+      "not_found": 0.0079
+     }
+    },
+    "not_started": {
+     "mw": 5842.1,
+     "share": {
+      "operating": 0.4981,
+      "later": 0.3407,
+      "canceled": 0.1401,
+      "not_found": 0.0211
+     }
+    }
+   },
+   "by_region": {
+    "ERCOT": {
+     "mw": 18699.8,
+     "share": {
+      "operating": 0.6541,
+      "later": 0.3035,
+      "canceled": 0.0423
+     }
+    },
+    "MISO": {
+     "mw": 8553.4,
+     "share": {
+      "operating": 0.9781,
+      "later": 0.0164,
+      "canceled": 0.0047,
+      "not_found": 0.0009
+     }
+    },
+    "NY/NE": {
+     "mw": 3488.6,
+     "share": {
+      "operating": 0.7366,
+      "later": 0.2608,
+      "canceled": 0.0026
+     }
+    },
+    "PJM": {
+     "mw": 3429.6,
+     "share": {
+      "operating": 0.8986,
+      "later": 0.0422,
+      "canceled": 0.001,
+      "not_found": 0.0582
+     }
+    },
+    "SERC": {
+     "mw": 5992.7,
+     "share": {
+      "operating": 0.9228,
+      "later": 0.038,
+      "canceled": 0.0258,
+      "not_found": 0.0133
+     }
+    },
+    "SPP": {
+     "mw": 2559.8,
+     "share": {
+      "operating": 0.8334,
+      "later": 0.1666
+     }
+    },
+    "WECC": {
+     "mw": 17797.1,
+     "share": {
+      "operating": 0.9331,
+      "later": 0.0518,
+      "canceled": 0.0045,
+      "not_found": 0.0106
+     }
+    }
+   },
+   "firm_by_status": {
+    "approved": {
+     "mw": 93.7,
+     "share": {
+      "operating": 0.826,
+      "later": 0.174
+     }
+    },
+    "build_early": {
+     "mw": 115.6,
+     "share": {
+      "operating": 0.9386,
+      "later": 0.0614
+     }
+    },
+    "build_late": {
+     "mw": 3924.0,
+     "share": {
+      "operating": 0.9939,
+      "later": 0.0054,
+      "not_found": 0.0007
+     }
+    },
+    "not_started": {
+     "mw": 903.9,
+     "share": {
+      "operating": 0.9415,
+      "later": 0.0363,
+      "not_found": 0.0222
+     }
+    }
+   },
+   "storage_by_status": {
+    "approved": {
+     "mw": 864.0,
+     "share": {
+      "operating": 0.9019,
+      "later": 0.0113,
+      "canceled": 0.0868
+     }
+    },
+    "build_early": {
+     "mw": 4485.6,
+     "share": {
+      "operating": 0.85,
+      "later": 0.1476,
+      "canceled": 0.0024
+     }
+    },
+    "build_late": {
+     "mw": 8564.5,
+     "share": {
+      "operating": 0.9608,
+      "later": 0.028,
+      "canceled": 0.0016,
+      "not_found": 0.0096
+     }
+    },
+    "not_started": {
+     "mw": 1909.7,
+     "share": {
+      "operating": 0.3634,
+      "later": 0.2494,
+      "canceled": 0.3872
+     }
+    }
+   }
+  },
+  "due_12_24m_2024_list": {
+   "about": "Units on the October 2024 list due November 2025 to October 2026; fate on the October 2026 list",
+   "all": {
+    "mw": 51834.5,
+    "share": {
+     "operating": 0.3788,
+     "later": 0.4683,
+     "canceled": 0.1495,
+     "not_found": 0.0034
+    }
+   },
+   "by_group": {
+    "gas, combined cycle": {
+     "mw": 2656.9,
+     "share": {
+      "operating": 0.7935,
+      "later": 0.2045,
+      "canceled": 0.002
+     }
+    },
+    "gas, turbines and engines": {
+     "mw": 1768.5,
+     "share": {
+      "operating": 0.7612,
+      "later": 0.2326,
+      "canceled": 0.0062
+     }
+    },
+    "other firm": {
+     "mw": 180.6,
+     "share": {
+      "operating": 0.155,
+      "later": 0.7265,
+      "canceled": 0.1185
+     }
+    },
+    "solar": {
+     "mw": 28550.1,
+     "share": {
+      "operating": 0.2981,
+      "later": 0.5277,
+      "canceled": 0.1688,
+      "not_found": 0.0054
+     }
+    },
+    "storage": {
+     "mw": 10388.9,
+     "share": {
+      "operating": 0.2884,
+      "later": 0.5118,
+      "canceled": 0.1979,
+      "not_found": 0.0019
+     }
+    },
+    "wind": {
+     "mw": 8289.5,
+     "share": {
+      "operating": 0.5605,
+      "later": 0.3385,
+      "canceled": 0.101
+     }
+    }
+   },
+   "by_status": {
+    "approved": {
+     "mw": 12784.6,
+     "share": {
+      "operating": 0.6477,
+      "later": 0.2741,
+      "canceled": 0.0782
+     }
+    },
+    "build_early": {
+     "mw": 6415.1,
+     "share": {
+      "operating": 0.5916,
+      "later": 0.3178,
+      "canceled": 0.0638,
+      "not_found": 0.0268
+     }
+    },
+    "build_late": {
+     "mw": 311.6,
+     "share": {
+      "operating": 0.0064,
+      "canceled": 0.9936
+     }
+    },
+    "not_started": {
+     "mw": 32323.2,
+     "share": {
+      "operating": 0.2338,
+      "later": 0.5796,
+      "canceled": 0.1866,
+      "not_found": 0.0001
+     }
+    }
+   },
+   "by_region": {
+    "ERCOT": {
+     "mw": 17534.2,
+     "share": {
+      "operating": 0.1713,
+      "later": 0.6306,
+      "canceled": 0.197,
+      "not_found": 0.0011
+     }
+    },
+    "MISO": {
+     "mw": 5933.8,
+     "share": {
+      "operating": 0.6371,
+      "later": 0.2782,
+      "canceled": 0.0843,
+      "not_found": 0.0005
+     }
+    },
+    "NY/NE": {
+     "mw": 2925.6,
+     "share": {
+      "operating": 0.044,
+      "later": 0.702,
+      "canceled": 0.254
+     }
+    },
+    "PJM": {
+     "mw": 6834.8,
+     "share": {
+      "operating": 0.3032,
+      "later": 0.5431,
+      "canceled": 0.1537
+     }
+    },
+    "SERC": {
+     "mw": 4146.6,
+     "share": {
+      "operating": 0.2638,
+      "later": 0.5389,
+      "canceled": 0.1973
+     }
+    },
+    "SPP": {
+     "mw": 2556.5,
+     "share": {
+      "operating": 0.6087,
+      "later": 0.1768,
+      "canceled": 0.155,
+      "not_found": 0.0595
+     }
+    },
+    "WECC": {
+     "mw": 11903.0,
+     "share": {
+      "operating": 0.6721,
+      "later": 0.2618,
+      "canceled": 0.0661
+     }
+    }
+   },
+   "firm_by_status": {
+    "approved": {
+     "mw": 1334.8,
+     "share": {
+      "operating": 0.9491,
+      "later": 0.0509
+     }
+    },
+    "build_early": {
+     "mw": 1967.6,
+     "share": {
+      "operating": 0.6991,
+      "later": 0.2908,
+      "canceled": 0.0102
+     }
+    },
+    "not_started": {
+     "mw": 1303.6,
+     "share": {
+      "operating": 0.6444,
+      "later": 0.342,
+      "canceled": 0.0137
+     }
+    }
+   },
+   "storage_by_status": {
+    "approved": {
+     "mw": 2073.8,
+     "share": {
+      "operating": 0.4991,
+      "later": 0.3616,
+      "canceled": 0.1393
+     }
+    },
+    "build_early": {
+     "mw": 313.0,
+     "share": {
+      "operating": 0.9361,
+      "not_found": 0.0639
+     }
+    },
+    "not_started": {
+     "mw": 8002.1,
+     "share": {
+      "operating": 0.2084,
+      "later": 0.5708,
+      "canceled": 0.2208
+     }
+    }
+   }
+  }
+ },
+ "rates": {
+  "H1": {
+   "gas, combined cycle": {
+    "build_late": {
+     "rate": 0.8531,
+     "basis_mw": 4620.5,
+     "from": "group and status"
+    },
+    "build_early": {
+     "rate": 0.7655,
+     "basis_mw": 35899.8,
+     "from": "all groups, same status"
+    },
+    "approved": {
+     "rate": 0.2595,
+     "basis_mw": 6089.5,
+     "from": "all groups, same status"
+    },
+    "not_started": {
+     "rate": 0.0,
+     "basis_mw": 841.8,
+     "from": "group and status"
+    }
+   },
+   "gas, turbines and engines": {
+    "build_late": {
+     "rate": 0.9454,
+     "basis_mw": 4519.6,
+     "from": "group and status"
+    },
+    "build_early": {
+     "rate": 0.9589,
+     "basis_mw": 914.2,
+     "from": "group and status"
+    },
+    "approved": {
+     "rate": 0.2595,
+     "basis_mw": 6089.5,
+     "from": "all groups, same status"
+    },
+    "not_started": {
+     "rate": 0.0,
+     "basis_mw": 470.4,
+     "from": "group and status"
+    }
+   },
+   "nuclear": {
+    "build_late": {
+     "rate": 0.7666,
+     "basis_mw": 78357.7,
+     "from": "all groups, same status"
+    },
+    "build_early": {
+     "rate": 0.7655,
+     "basis_mw": 35899.8,
+     "from": "all groups, same status"
+    },
+    "approved": {
+     "rate": 0.2595,
+     "basis_mw": 6089.5,
+     "from": "all groups, same status"
+    },
+    "not_started": {
+     "rate": 0.1837,
+     "basis_mw": 14070.3,
+     "from": "all groups, same status"
+    }
+   },
+   "other firm": {
+    "build_late": {
+     "rate": 0.7666,
+     "basis_mw": 78357.7,
+     "from": "all groups, same status"
+    },
+    "build_early": {
+     "rate": 0.7655,
+     "basis_mw": 35899.8,
+     "from": "all groups, same status"
+    },
+    "approved": {
+     "rate": 0.2595,
+     "basis_mw": 6089.5,
+     "from": "all groups, same status"
+    },
+    "not_started": {
+     "rate": 0.1837,
+     "basis_mw": 14070.3,
+     "from": "all groups, same status"
+    }
+   },
+   "storage": {
+    "build_late": {
+     "rate": 0.8048,
+     "basis_mw": 18557.8,
+     "from": "group and status"
+    },
+    "build_early": {
+     "rate": 0.7812,
+     "basis_mw": 12116.5,
+     "from": "group and status"
+    },
+    "approved": {
+     "rate": 0.3493,
+     "basis_mw": 1551.7,
+     "from": "group and status"
+    },
+    "not_started": {
+     "rate": 0.1224,
+     "basis_mw": 4443.2,
+     "from": "group and status"
+    }
+   },
+   "solar": {
+    "build_late": {
+     "rate": 0.7276,
+     "basis_mw": 42042.9,
+     "from": "group and status"
+    },
+    "build_early": {
+     "rate": 0.7265,
+     "basis_mw": 14736.0,
+     "from": "group and status"
+    },
+    "approved": {
+     "rate": 0.2487,
+     "basis_mw": 3864.9,
+     "from": "group and status"
+    },
+    "not_started": {
+     "rate": 0.2757,
+     "basis_mw": 7330.7,
+     "from": "group and status"
+    }
+   },
+   "wind": {
+    "build_late": {
+     "rate": 0.7336,
+     "basis_mw": 8519.9,
+     "from": "group and status"
+    },
+    "build_early": {
+     "rate": 0.7943,
+     "basis_mw": 8045.0,
+     "from": "group and status"
+    },
+    "approved": {
+     "rate": 0.0,
+     "basis_mw": 400.0,
+     "from": "group and status"
+    },
+    "not_started": {
+     "rate": 0.0166,
+     "basis_mw": 931.1,
+     "from": "group and status"
+    }
+   }
+  },
+  "H2": {
+   "gas, combined cycle": {
+    "build_late": {
+     "rate": 0.8531,
+     "basis_mw": 4620.5,
+     "from": "same group and status, due within 12 months"
+    },
+    "build_early": {
+     "rate": 0.6383,
+     "basis_mw": 1488.3,
+     "from": "group and status"
+    },
+    "approved": {
+     "rate": 1.0,
+     "basis_mw": 1158.2,
+     "from": "group and status"
+    },
+    "not_started": {
+     "rate": 0.0,
+     "basis_mw": 841.8,
+     "from": "same group and status, due within 12 months"
+    }
+   },
+   "gas, turbines and engines": {
+    "build_late": {
+     "rate": 0.9454,
+     "basis_mw": 4519.6,
+     "from": "same group and status, due within 12 months"
+    },
+    "build_early": {
+     "rate": 1.0,
+     "basis_mw": 425.5,
+     "from": "group and status"
+    },
+    "approved": {
+     "rate": 0.6477,
+     "basis_mw": 12784.6,
+     "from": "all groups, same status"
+    },
+    "not_started": {
+     "rate": 0.6654,
+     "basis_mw": 1262.4,
+     "from": "group and status"
+    }
+   },
+   "nuclear": {
+    "build_late": {
+     "rate": 0.3788,
+     "basis_mw": 51834.5,
+     "from": "all units"
+    },
+    "build_early": {
+     "rate": 0.5916,
+     "basis_mw": 6415.1,
+     "from": "all groups, same status"
+    },
+    "approved": {
+     "rate": 0.6477,
+     "basis_mw": 12784.6,
+     "from": "all groups, same status"
+    },
+    "not_started": {
+     "rate": 0.2338,
+     "basis_mw": 32323.2,
+     "from": "all groups, same status"
+    }
+   },
+   "other firm": {
+    "build_late": {
+     "rate": 0.3788,
+     "basis_mw": 51834.5,
+     "from": "all units"
+    },
+    "build_early": {
+     "rate": 0.5916,
+     "basis_mw": 6415.1,
+     "from": "all groups, same status"
+    },
+    "approved": {
+     "rate": 0.6477,
+     "basis_mw": 12784.6,
+     "from": "all groups, same status"
+    },
+    "not_started": {
+     "rate": 0.2338,
+     "basis_mw": 32323.2,
+     "from": "all groups, same status"
+    }
+   },
+   "storage": {
+    "build_late": {
+     "rate": 0.8048,
+     "basis_mw": 18557.8,
+     "from": "same group and status, due within 12 months"
+    },
+    "build_early": {
+     "rate": 0.9361,
+     "basis_mw": 313.0,
+     "from": "group and status"
+    },
+    "approved": {
+     "rate": 0.4991,
+     "basis_mw": 2073.8,
+     "from": "group and status"
+    },
+    "not_started": {
+     "rate": 0.2084,
+     "basis_mw": 8002.1,
+     "from": "group and status"
+    }
+   },
+   "solar": {
+    "build_late": {
+     "rate": 0.7276,
+     "basis_mw": 42042.9,
+     "from": "same group and status, due within 12 months"
+    },
+    "build_early": {
+     "rate": 0.5135,
+     "basis_mw": 3654.5,
+     "from": "group and status"
+    },
+    "approved": {
+     "rate": 0.4117,
+     "basis_mw": 5375.4,
+     "from": "group and status"
+    },
+    "not_started": {
+     "rate": 0.2266,
+     "basis_mw": 19499.3,
+     "from": "group and status"
+    }
+   },
+   "wind": {
+    "build_late": {
+     "rate": 0.7336,
+     "basis_mw": 8519.9,
+     "from": "same group and status, due within 12 months"
+    },
+    "build_early": {
+     "rate": 0.5208,
+     "basis_mw": 480.0,
+     "from": "group and status"
+    },
+    "approved": {
+     "rate": 0.9413,
+     "basis_mw": 4000.6,
+     "from": "group and status"
+    },
+    "not_started": {
+     "rate": 0.1793,
+     "basis_mw": 3518.2,
+     "from": "group and status"
+    }
+   }
+  }
+ },
+ "windows": {
+  "2025": {
+   "window": "Nov 2024 to Oct 2025",
+   "realized_mw": {
+    "gas, combined cycle": 124.8,
+    "gas, turbines and engines": 3059.5,
+    "nuclear": 0.0,
+    "other firm": 137.1,
+    "storage": 14874.0,
+    "solar": 29822.8,
+    "wind": 5231.3
+   },
+   "realized_firm_by_region_mw": {
+    "PJM": 7.8,
+    "ERCOT": 251.2,
+    "MISO": 605.9,
+    "SERC": 1141.7,
+    "SPP": 976.4,
+    "WECC": 299.9,
+    "NY/NE": 38.5
+   },
+   "realized_storage_by_region_mw": {
+    "PJM": 25.0,
+    "ERCOT": 5302.4,
+    "MISO": 579.3,
+    "SERC": 353.5,
+    "SPP": 170.0,
+    "WECC": 8229.9,
+    "NY/NE": 213.9
+   },
+   "listed_1y_mw": {
+    "gas, combined cycle": 1659.8,
+    "gas, turbines and engines": 3243.1,
+    "nuclear": 0.0,
+    "other firm": 134.3,
+    "storage": 15823.8,
+    "solar": 32132.5,
+    "wind": 7527.5
+   },
+   "listed_1y_firm_by_region_mw": {
+    "PJM": 21.1,
+    "ERCOT": 209.7,
+    "MISO": 1263.4,
+    "SERC": 1325.2,
+    "SPP": 1132.4,
+    "WECC": 1041.3,
+    "NY/NE": 44.1
+   },
+   "realized_from_that_list_mw": {
+    "gas, combined cycle": 124.8,
+    "gas, turbines and engines": 2863.4,
+    "nuclear": 0.0,
+    "other firm": 62.6,
+    "storage": 11819.6,
+    "solar": 22548.8,
+    "wind": 4304.8
+   },
+   "late_entries_1y_mw": {
+    "gas, combined cycle": 0.0,
+    "gas, turbines and engines": 196.1,
+    "nuclear": 0.0,
+    "other firm": 74.5,
+    "storage": 3054.4,
+    "solar": 7274.0,
+    "wind": 926.5
+   },
+   "ratio_realized_to_listed_1y": {
+    "all": 0.8799,
+    "firm": 0.6594
+   }
+  },
+  "2026": {
+   "window": "Nov 2025 to Oct 2026",
+   "realized_mw": {
+    "gas, combined cycle": 3207.3,
+    "gas, turbines and engines": 2857.3,
+    "nuclear": 0.0,
+    "other firm": 74.2,
+    "storage": 17169.2,
+    "solar": 28834.4,
+    "wind": 10627.7
+   },
+   "realized_firm_by_region_mw": {
+    "PJM": 903.2,
+    "ERCOT": 1180.3,
+    "MISO": 2100.6,
+    "SERC": 125.8,
+    "SPP": 725.5,
+    "WECC": 1099.1,
+    "NY/NE": 4.3
+   },
+   "realized_storage_by_region_mw": {
+    "PJM": 267.8,
+    "ERCOT": 7084.7,
+    "MISO": 447.0,
+    "SERC": 1597.9,
+    "SPP": 291.0,
+    "WECC": 7034.7,
+    "NY/NE": 446.1
+   },
+   "listed_1y_mw": {
+    "gas, combined cycle": 3848.6,
+    "gas, turbines and engines": 2881.6,
+    "nuclear": 0.0,
+    "other firm": 110.2,
+    "storage": 20845.4,
+    "solar": 35842.0,
+    "wind": 10368.5
+   },
+   "listed_1y_firm_by_region_mw": {
+    "PJM": 922.0,
+    "ERCOT": 901.6,
+    "MISO": 2124.0,
+    "SERC": 548.0,
+    "SPP": 827.2,
+    "WECC": 1503.2,
+    "NY/NE": 14.4
+   },
+   "realized_from_that_list_mw": {
+    "gas, combined cycle": 3207.3,
+    "gas, turbines and engines": 2204.2,
+    "nuclear": 0.0,
+    "other firm": 51.7,
+    "storage": 13720.0,
+    "solar": 21084.5,
+    "wind": 8160.7
+   },
+   "late_entries_1y_mw": {
+    "gas, combined cycle": 0.0,
+    "gas, turbines and engines": 653.1,
+    "nuclear": 0.0,
+    "other firm": 22.5,
+    "storage": 3449.2,
+    "solar": 7749.9,
+    "wind": 2467.0
+   },
+   "ratio_realized_to_listed_1y": {
+    "all": 0.8494,
+    "firm": 0.8974
+   },
+   "listed_2y_mw": {
+    "gas, combined cycle": 2656.9,
+    "gas, turbines and engines": 1768.5,
+    "nuclear": 0.0,
+    "other firm": 180.6,
+    "storage": 10388.9,
+    "solar": 28550.1,
+    "wind": 8289.5
+   },
+   "listed_2y_firm_by_region_mw": {
+    "PJM": 950.0,
+    "ERCOT": 865.4,
+    "MISO": 1168.6,
+    "SERC": 1068.3,
+    "SPP": 416.0,
+    "WECC": 126.3,
+    "NY/NE": 11.4
+   },
+   "realized_from_2y_list_mw": {
+    "gas, combined cycle": 2058.6,
+    "gas, turbines and engines": 1349.5,
+    "nuclear": 0.0,
+    "other firm": 30.0,
+    "storage": 2745.8,
+    "solar": 7567.9,
+    "wind": 4781.1
+   },
+   "late_entries_2y_mw": {
+    "gas, combined cycle": 1148.7,
+    "gas, turbines and engines": 1507.8,
+    "nuclear": 0.0,
+    "other firm": 44.2,
+    "storage": 14423.4,
+    "solar": 21266.5,
+    "wind": 5846.6
+   },
+   "ratio_realized_to_listed_2y": {
+    "all": 1.211,
+    "firm": 1.3328
+   }
+  }
+ },
+ "retirements": {
+  "cohorts": {
+   "due_12m_2024_list": {
+    "about": "Operating units on the October 2024 list with a planned retirement by October 2025; fate on the October 2025 list",
+    "mw": 9034.5,
+    "by_fate_mw": {
+     "retired": 2328.8,
+     "still operating, later date": 5527.6,
+     "still operating, no date": 1178.1
+    },
+    "by_region": {
+     "PJM": {
+      "retired": 144.7,
+      "still operating, later date": 2735.0,
+      "still operating, no date": 167.3
+     },
+     "ERCOT": {
+      "retired": 0.0,
+      "still operating, later date": 0.0,
+      "still operating, no date": 859.0
+     },
+     "MISO": {
+      "retired": 235.7,
+      "still operating, later date": 1400.1,
+      "still operating, no date": 59.0
+     },
+     "SERC": {
+      "retired": 1006.8,
+      "still operating, later date": 483.0,
+      "still operating, no date": 92.8
+     },
+     "SPP": {
+      "retired": 27.0,
+      "still operating, later date": 1.5,
+      "still operating, no date": 0.0
+     },
+     "WECC": {
+      "retired": 906.2,
+      "still operating, later date": 900.0,
+      "still operating, no date": 0.0
+     },
+     "NY/NE": {
+      "retired": 8.4,
+      "still operating, later date": 8.0,
+      "still operating, no date": 0.0
+     }
+    },
+    "all_retired_in_window_mw": 4277.1,
+    "all_retired_in_window_by_region_mw": {
+     "PJM": 902.6,
+     "ERCOT": 20.9,
+     "MISO": 594.1,
+     "SERC": 1214.6,
+     "SPP": 80.5,
+     "WECC": 1425.7,
+     "NY/NE": 38.7
+    }
+   },
+   "due_12m_2025_list": {
+    "about": "Operating units on the October 2025 list with a planned retirement by October 2026; fate on the October 2026 list",
+    "mw": 7365.6,
+    "by_fate_mw": {
+     "other": 600.0,
+     "retired": 2124.3,
+     "still operating, later date": 3684.3,
+     "still operating, no date": 957.0
+    },
+    "by_region": {
+     "PJM": {
+      "other": 600.0,
+      "retired": 5.0,
+      "still operating, later date": 760.0,
+      "still operating, no date": 466.1
+     },
+     "ERCOT": {
+      "other": 0.0,
+      "retired": 0.0,
+      "still operating, later date": 0.0,
+      "still operating, no date": 0.0
+     },
+     "MISO": {
+      "other": 0.0,
+      "retired": 1108.0,
+      "still operating, later date": 2142.5,
+      "still operating, no date": 0.0
+     },
+     "SERC": {
+      "other": 0.0,
+      "retired": 27.0,
+      "still operating, later date": 0.0,
+      "still operating, no date": 12.0
+     },
+     "SPP": {
+      "other": 0.0,
+      "retired": 28.5,
+      "still operating, later date": 0.0,
+      "still operating, no date": 478.9
+     },
+     "WECC": {
+      "other": 0.0,
+      "retired": 939.8,
+      "still operating, later date": 762.0,
+      "still operating, no date": 0.0
+     },
+     "NY/NE": {
+      "other": 0.0,
+      "retired": 16.0,
+      "still operating, later date": 19.8,
+      "still operating, no date": 0.0
+     }
+    },
+    "all_retired_in_window_mw": 2961.5,
+    "all_retired_in_window_by_region_mw": {
+     "PJM": 617.1,
+     "ERCOT": 1.2,
+     "MISO": 1139.5,
+     "SERC": 57.9,
+     "SPP": 28.5,
+     "WECC": 1083.6,
+     "NY/NE": 33.7
+    }
+   }
+  },
+  "rate_used": {
+   "PJM": {
+    "rate": 0.0307,
+    "basis_mw": 4878.1,
+    "from": "region"
+   },
+   "ERCOT": {
+    "rate": 0.2715,
+    "basis_mw": 16400.1,
+    "from": "national"
+   },
+   "MISO": {
+    "rate": 0.2717,
+    "basis_mw": 4945.3,
+    "from": "region"
+   },
+   "SERC": {
+    "rate": 0.6375,
+    "basis_mw": 1621.6,
+    "from": "region"
+   },
+   "SPP": {
+    "rate": 0.2715,
+    "basis_mw": 16400.1,
+    "from": "national"
+   },
+   "WECC": {
+    "rate": 0.5262,
+    "basis_mw": 3508.0,
+    "from": "region"
+   },
+   "NY/NE": {
+    "rate": 0.2715,
+    "basis_mw": 16400.1,
+    "from": "national"
+   }
+  },
+  "national_rate": 0.2715,
+  "national_basis_mw": 16400.1
+ },
+ "pipeline_2026": {
+  "H1": {
+   "window": "Nov 2026 to Oct 2027",
+   "dc_year": "2027",
+   "listed_mw": {
+    "PJM": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 21.8,
+     "nuclear": 0.0,
+     "other firm": 8.1,
+     "storage": 430.3,
+     "solar": 3932.5,
+     "wind": 3710.0
+    },
+    "ERCOT": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 1324.8,
+     "nuclear": 0.0,
+     "other firm": 19.8,
+     "storage": 8757.5,
+     "solar": 15899.4,
+     "wind": 1627.8
+    },
+    "MISO": {
+     "gas, combined cycle": 23.6,
+     "gas, turbines and engines": 548.8,
+     "nuclear": 0.0,
+     "other firm": 21.1,
+     "storage": 1879.2,
+     "solar": 7863.9,
+     "wind": 500.2
+    },
+    "SERC": {
+     "gas, combined cycle": 1183.3,
+     "gas, turbines and engines": 1322.4,
+     "nuclear": 0.0,
+     "other firm": 15.0,
+     "storage": 981.7,
+     "solar": 4340.7,
+     "wind": 0.0
+    },
+    "SPP": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 957.9,
+     "nuclear": 0.0,
+     "other firm": 22.7,
+     "storage": 486.0,
+     "solar": 1649.9,
+     "wind": 453.6
+    },
+    "WECC": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 709.8,
+     "nuclear": 0.0,
+     "other firm": 83.7,
+     "storage": 11648.9,
+     "solar": 9122.9,
+     "wind": 1118.0
+    },
+    "NY/NE": {
+     "gas, combined cycle": 1.8,
+     "gas, turbines and engines": 2.6,
+     "nuclear": 0.0,
+     "other firm": 4.0,
+     "storage": 454.0,
+     "solar": 1425.8,
+     "wind": 2074.0
+    }
+   },
+   "listed_total_mw": {
+    "gas, combined cycle": 1208.7,
+    "gas, turbines and engines": 4888.1,
+    "nuclear": 0.0,
+    "other firm": 174.4,
+    "storage": 24637.6,
+    "solar": 44235.1,
+    "wind": 9483.6
+   },
+   "firm_by_status_mw": {
+    "build_late": 3546.4,
+    "build_early": 1800.6,
+    "approved": 27.8,
+    "not_started": 654.3
+   },
+   "firm_by_group_and_status_mw": {
+    "gas, combined cycle": {
+     "build_late": 1190.6,
+     "build_early": 0.0,
+     "approved": 16.3,
+     "not_started": 1.8
+    },
+    "gas, turbines and engines": {
+     "build_late": 2240.8,
+     "build_early": 1760.8,
+     "approved": 0.0,
+     "not_started": 644.4
+    },
+    "nuclear": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 0.0,
+     "not_started": 0.0
+    },
+    "other firm": {
+     "build_late": 115.0,
+     "build_early": 39.8,
+     "approved": 11.5,
+     "not_started": 8.1
+    }
+   },
+   "storage_by_status_mw": {
+    "build_late": 11108.1,
+    "build_early": 9470.4,
+    "approved": 613.3,
+    "not_started": 3445.8
+   },
+   "firm_dedicated_mw": {
+    "PJM": 0.0,
+    "ERCOT": 242.1,
+    "MISO": 0.0,
+    "SERC": 0.0,
+    "SPP": 0.0,
+    "WECC": 0.0,
+    "NY/NE": 0.0
+   },
+   "firm_dedicated_projects": 1,
+   "serc_florida_firm_mw": 553.3,
+   "planned_retirements_mw": {
+    "PJM": 938.7,
+    "ERCOT": 420.0,
+    "MISO": 2907.0,
+    "SERC": 97.2,
+    "SPP": 0.0,
+    "WECC": 3696.8,
+    "NY/NE": 34.8
+   },
+   "net_uprates_mw": {
+    "PJM": 174.3,
+    "ERCOT": -28.0,
+    "MISO": 0.8,
+    "SERC": 278.4,
+    "SPP": 146.0,
+    "WECC": 171.3,
+    "NY/NE": 7.5
+   }
+  },
+  "H2": {
+   "window": "Nov 2027 to Oct 2028",
+   "dc_year": "2028",
+   "listed_mw": {
+    "PJM": {
+     "gas, combined cycle": 1256.0,
+     "gas, turbines and engines": 0.0,
+     "nuclear": 0.0,
+     "other firm": 28.8,
+     "storage": 225.0,
+     "solar": 5540.4,
+     "wind": 1089.0
+    },
+    "ERCOT": {
+     "gas, combined cycle": 4474.0,
+     "gas, turbines and engines": 411.0,
+     "nuclear": 0.0,
+     "other firm": 0.0,
+     "storage": 7857.1,
+     "solar": 15042.4,
+     "wind": 2059.3
+    },
+    "MISO": {
+     "gas, combined cycle": 2143.1,
+     "gas, turbines and engines": 2772.1,
+     "nuclear": 0.0,
+     "other firm": 46.5,
+     "storage": 2005.8,
+     "solar": 4826.2,
+     "wind": 581.7
+    },
+    "SERC": {
+     "gas, combined cycle": 669.5,
+     "gas, turbines and engines": 1556.8,
+     "nuclear": 0.0,
+     "other firm": 106.0,
+     "storage": 165.0,
+     "solar": 2569.8,
+     "wind": 0.0
+    },
+    "SPP": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 665.0,
+     "nuclear": 0.0,
+     "other firm": 3.0,
+     "storage": 956.6,
+     "solar": 1708.4,
+     "wind": 252.0
+    },
+    "WECC": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 2221.1,
+     "nuclear": 0.0,
+     "other firm": 34.4,
+     "storage": 12273.1,
+     "solar": 12044.5,
+     "wind": 590.6
+    },
+    "NY/NE": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 0.0,
+     "nuclear": 0.0,
+     "other firm": 0.0,
+     "storage": 1034.3,
+     "solar": 1967.1,
+     "wind": 229.2
+    }
+   },
+   "listed_total_mw": {
+    "gas, combined cycle": 8542.6,
+    "gas, turbines and engines": 7626.0,
+    "nuclear": 0.0,
+    "other firm": 218.7,
+    "storage": 24516.9,
+    "solar": 43698.8,
+    "wind": 4801.8
+   },
+   "firm_by_status_mw": {
+    "build_late": 0.0,
+    "build_early": 3364.3,
+    "approved": 646.7,
+    "not_started": 8638.3
+   },
+   "firm_by_group_and_status_mw": {
+    "gas, combined cycle": {
+     "build_late": 0.0,
+     "build_early": 2103.4,
+     "approved": 0.0,
+     "not_started": 2701.2
+    },
+    "gas, turbines and engines": {
+     "build_late": 0.0,
+     "build_early": 1249.3,
+     "approved": 637.0,
+     "not_started": 5739.7
+    },
+    "nuclear": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 0.0,
+     "not_started": 0.0
+    },
+    "other firm": {
+     "build_late": 0.0,
+     "build_early": 11.6,
+     "approved": 9.7,
+     "not_started": 197.4
+    }
+   },
+   "storage_by_status_mw": {
+    "build_late": 64.4,
+    "build_early": 3291.8,
+    "approved": 3725.9,
+    "not_started": 17434.8
+   },
+   "firm_dedicated_mw": {
+    "PJM": 1256.0,
+    "ERCOT": 2482.0,
+    "MISO": 0.0,
+    "SERC": 0.0,
+    "SPP": 0.0,
+    "WECC": 0.0,
+    "NY/NE": 0.0
+   },
+   "firm_dedicated_projects": 2,
+   "serc_florida_firm_mw": 0.0,
+   "planned_retirements_mw": {
+    "PJM": 1116.5,
+    "ERCOT": 13.6,
+    "MISO": 3767.2,
+    "SERC": 1707.0,
+    "SPP": 557.7,
+    "WECC": 1621.4,
+    "NY/NE": 444.7
+   },
+   "net_uprates_mw": {
+    "PJM": 43.0,
+    "ERCOT": 0.0,
+    "MISO": 100.0,
+    "SERC": 357.3,
+    "SPP": 48.0,
+    "WECC": 29.3,
+    "NY/NE": 0.0
+   }
+  },
+  "H3": {
+   "window": "Nov 2028 to Oct 2029",
+   "dc_year": "2029",
+   "listed_mw": {
+    "PJM": {
+     "gas, combined cycle": 3036.5,
+     "gas, turbines and engines": 2113.2,
+     "nuclear": 0.0,
+     "other firm": 105.3,
+     "storage": 130.0,
+     "solar": 1888.2,
+     "wind": 0.0
+    },
+    "ERCOT": {
+     "gas, combined cycle": 1934.8,
+     "gas, turbines and engines": 0.0,
+     "nuclear": 0.0,
+     "other firm": 23.4,
+     "storage": 4404.8,
+     "solar": 4430.8,
+     "wind": 200.0
+    },
+    "MISO": {
+     "gas, combined cycle": 2206.4,
+     "gas, turbines and engines": 451.0,
+     "nuclear": 0.0,
+     "other firm": 0.0,
+     "storage": 1155.0,
+     "solar": 4998.0,
+     "wind": 556.4
+    },
+    "SERC": {
+     "gas, combined cycle": 1380.5,
+     "gas, turbines and engines": 727.0,
+     "nuclear": 0.0,
+     "other firm": 7.0,
+     "storage": 692.0,
+     "solar": 3183.2,
+     "wind": 0.0
+    },
+    "SPP": {
+     "gas, combined cycle": 2692.4,
+     "gas, turbines and engines": 2963.0,
+     "nuclear": 0.0,
+     "other firm": 0.0,
+     "storage": 341.9,
+     "solar": 230.0,
+     "wind": 75.0
+    },
+    "WECC": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 231.6,
+     "nuclear": 0.0,
+     "other firm": 100.0,
+     "storage": 5031.3,
+     "solar": 5262.0,
+     "wind": 1026.0
+    },
+    "NY/NE": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 0.0,
+     "nuclear": 0.0,
+     "other firm": 0.0,
+     "storage": 168.0,
+     "solar": 1641.5,
+     "wind": 206.7
+    }
+   },
+   "listed_total_mw": {
+    "gas, combined cycle": 11250.6,
+    "gas, turbines and engines": 6485.8,
+    "nuclear": 0.0,
+    "other firm": 235.7,
+    "storage": 11923.0,
+    "solar": 21633.7,
+    "wind": 2064.1
+   },
+   "firm_by_status_mw": {
+    "build_late": 0.0,
+    "build_early": 1368.2,
+    "approved": 2651.6,
+    "not_started": 11440.3
+   },
+   "firm_by_group_and_status_mw": {
+    "gas, combined cycle": {
+     "build_late": 0.0,
+     "build_early": 1344.8,
+     "approved": 1423.2,
+     "not_started": 5970.6
+    },
+    "gas, turbines and engines": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 1178.4,
+     "not_started": 5307.4
+    },
+    "nuclear": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 0.0,
+     "not_started": 0.0
+    },
+    "other firm": {
+     "build_late": 0.0,
+     "build_early": 23.4,
+     "approved": 50.0,
+     "not_started": 162.3
+    }
+   },
+   "storage_by_status_mw": {
+    "build_late": 0.0,
+    "build_early": 775.0,
+    "approved": 781.3,
+    "not_started": 10366.7
+   },
+   "firm_dedicated_mw": {
+    "PJM": 2512.0,
+    "ERCOT": 0.0,
+    "MISO": 0.0,
+    "SERC": 0.0,
+    "SPP": 0.0,
+    "WECC": 0.0,
+    "NY/NE": 0.0
+   },
+   "firm_dedicated_projects": 1,
+   "serc_florida_firm_mw": 0.0,
+   "planned_retirements_mw": {
+    "PJM": 5199.4,
+    "ERCOT": 970.0,
+    "MISO": 5207.1,
+    "SERC": 2489.0,
+    "SPP": 1641.0,
+    "WECC": 767.4,
+    "NY/NE": 2.6
+   },
+   "net_uprates_mw": {
+    "PJM": 110.1,
+    "ERCOT": 0.0,
+    "MISO": 0.0,
+    "SERC": 226.6,
+    "SPP": 6.0,
+    "WECC": 53.6,
+    "NY/NE": 6.0
+   }
+  },
+  "H4": {
+   "window": "Nov 2029 to Oct 2030",
+   "dc_year": "2030",
+   "listed_mw": {
+    "PJM": {
+     "gas, combined cycle": 628.0,
+     "gas, turbines and engines": 0.0,
+     "nuclear": 0.0,
+     "other firm": 16.6,
+     "storage": 0.0,
+     "solar": 2222.9,
+     "wind": 0.0
+    },
+    "ERCOT": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 0.0,
+     "nuclear": 0.0,
+     "other firm": 0.0,
+     "storage": 795.0,
+     "solar": 1500.5,
+     "wind": 386.4
+    },
+    "MISO": {
+     "gas, combined cycle": 6184.5,
+     "gas, turbines and engines": 1352.4,
+     "nuclear": 0.0,
+     "other firm": 0.0,
+     "storage": 250.0,
+     "solar": 1200.0,
+     "wind": 198.0
+    },
+    "SERC": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 409.0,
+     "nuclear": 0.0,
+     "other firm": 0.0,
+     "storage": 282.0,
+     "solar": 954.0,
+     "wind": 247.0
+    },
+    "SPP": {
+     "gas, combined cycle": 1419.4,
+     "gas, turbines and engines": 904.3,
+     "nuclear": 0.0,
+     "other firm": 0.0,
+     "storage": 200.0,
+     "solar": 200.0,
+     "wind": 0.0
+    },
+    "WECC": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 0.0,
+     "nuclear": 0.0,
+     "other firm": 503.5,
+     "storage": 2100.0,
+     "solar": 2380.0,
+     "wind": 80.0
+    },
+    "NY/NE": {
+     "gas, combined cycle": 0.0,
+     "gas, turbines and engines": 0.0,
+     "nuclear": 0.0,
+     "other firm": 0.0,
+     "storage": 79.0,
+     "solar": 115.2,
+     "wind": 71.4
+    }
+   },
+   "listed_total_mw": {
+    "gas, combined cycle": 8231.9,
+    "gas, turbines and engines": 2665.7,
+    "nuclear": 0.0,
+    "other firm": 520.1,
+    "storage": 3706.0,
+    "solar": 8572.6,
+    "wind": 982.8
+   },
+   "firm_by_status_mw": {
+    "build_late": 0.0,
+    "build_early": 0.0,
+    "approved": 1118.3,
+    "not_started": 9671.4
+   },
+   "firm_by_group_and_status_mw": {
+    "gas, combined cycle": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 690.4,
+     "not_started": 6913.5
+    },
+    "gas, turbines and engines": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 425.1,
+     "not_started": 2240.6
+    },
+    "nuclear": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 0.0,
+     "not_started": 0.0
+    },
+    "other firm": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 2.8,
+     "not_started": 517.3
+    }
+   },
+   "storage_by_status_mw": {
+    "build_late": 0.0,
+    "build_early": 350.0,
+    "approved": 0.0,
+    "not_started": 3356.0
+   },
+   "firm_dedicated_mw": {
+    "PJM": 628.0,
+    "ERCOT": 0.0,
+    "MISO": 0.0,
+    "SERC": 0.0,
+    "SPP": 0.0,
+    "WECC": 0.0,
+    "NY/NE": 0.0
+   },
+   "firm_dedicated_projects": 1,
+   "serc_florida_firm_mw": 0.0,
+   "planned_retirements_mw": {
+    "PJM": 460.0,
+    "ERCOT": 2.0,
+    "MISO": 1786.4,
+    "SERC": 1.0,
+    "SPP": 837.8,
+    "WECC": 1296.8,
+    "NY/NE": 0.0
+   },
+   "net_uprates_mw": {
+    "PJM": 86.6,
+    "ERCOT": 0.0,
+    "MISO": 0.0,
+    "SERC": 41.5,
+    "SPP": 8.0,
+    "WECC": 28.4,
+    "NY/NE": 0.0
+   }
+  }
+ },
+ "expected": {
+  "H1": {
+   "PJM": {
+    "firm_listed_mw": 29.9,
+    "firm_building_mw": 24.6,
+    "firm_expected_mw": 23.7,
+    "storage_listed_mw": 430.3,
+    "storage_expected_mw": 288.3,
+    "solar_wind_listed_mw": 7642.5,
+    "retirements_planned_mw": 938.7,
+    "retirements_expected_mw": 28.8,
+    "net_added_mw": {
+     "low": 81.4,
+     "central": 139.1,
+     "high": 225.6
+    },
+    "dc_adds_gw": {
+     "p10": 4.8,
+     "p50": 6.7,
+     "p90": 8.8
+    },
+    "net_added_less_dc_p50_mw": -6560.9,
+    "net_added_less_dc_p90_mw": -8660.9,
+    "firm_expected_to_dc_p50": 0.0035
+   },
+   "ERCOT": {
+    "firm_listed_mw": 1102.5,
+    "firm_building_mw": 973.2,
+    "firm_expected_mw": 933.3,
+    "storage_listed_mw": 8757.5,
+    "storage_expected_mw": 5726.1,
+    "solar_wind_listed_mw": 17527.2,
+    "retirements_planned_mw": 420.0,
+    "retirements_expected_mw": 114.0,
+    "net_added_mw": {
+     "low": 2537.1,
+     "central": 3682.3,
+     "high": 5400.1
+    },
+    "dc_adds_gw": {
+     "p10": 2.0,
+     "p50": 3.8,
+     "p90": 6.0
+    },
+    "net_added_less_dc_p50_mw": -117.7,
+    "net_added_less_dc_p90_mw": -2317.7,
+    "firm_expected_to_dc_p50": 0.2456
+   },
+   "MISO": {
+    "firm_listed_mw": 593.5,
+    "firm_building_mw": 50.6,
+    "firm_expected_mw": 48.5,
+    "storage_listed_mw": 1879.2,
+    "storage_expected_mw": 1488.5,
+    "solar_wind_listed_mw": 8364.1,
+    "retirements_planned_mw": 2907.0,
+    "retirements_expected_mw": 789.9,
+    "net_added_mw": {
+     "low": -294.8,
+     "central": 2.9,
+     "high": 449.5
+    },
+    "dc_adds_gw": {
+     "p10": 1.8,
+     "p50": 3.0,
+     "p90": 4.8
+    },
+    "net_added_less_dc_p50_mw": -2997.1,
+    "net_added_less_dc_p90_mw": -4797.1,
+    "firm_expected_to_dc_p50": 0.0162
+   },
+   "SERC": {
+    "firm_listed_mw": 2520.7,
+    "firm_building_mw": 2520.7,
+    "firm_expected_mw": 2276.7,
+    "storage_listed_mw": 981.7,
+    "storage_expected_mw": 627.9,
+    "solar_wind_listed_mw": 4340.7,
+    "retirements_planned_mw": 97.2,
+    "retirements_expected_mw": 62.0,
+    "net_added_mw": {
+     "low": 2403.1,
+     "central": 2528.7,
+     "high": 2717.0
+    },
+    "dc_adds_gw": {
+     "p10": 1.6,
+     "p50": 2.8,
+     "p90": 4.4
+    },
+    "net_added_less_dc_p50_mw": -271.3,
+    "net_added_less_dc_p90_mw": -1871.3,
+    "firm_expected_to_dc_p50": 0.8131
+   },
+   "SPP": {
+    "firm_listed_mw": 980.6,
+    "firm_building_mw": 980.6,
+    "firm_expected_mw": 925.1,
+    "storage_listed_mw": 486.0,
+    "storage_expected_mw": 384.1,
+    "solar_wind_listed_mw": 2103.5,
+    "retirements_planned_mw": 0.0,
+    "retirements_expected_mw": 0.0,
+    "net_added_mw": {
+     "low": 1040.4,
+     "central": 1117.2,
+     "high": 1232.4
+    },
+    "dc_adds_gw": {
+     "p10": 0.8,
+     "p50": 1.4,
+     "p90": 2.3
+    },
+    "net_added_less_dc_p50_mw": -282.8,
+    "net_added_less_dc_p90_mw": -1182.8,
+    "firm_expected_to_dc_p50": 0.6608
+   },
+   "WECC": {
+    "firm_listed_mw": 793.5,
+    "firm_building_mw": 790.7,
+    "firm_expected_mw": 737.0,
+    "storage_listed_mw": 11648.9,
+    "storage_expected_mw": 8101.0,
+    "solar_wind_listed_mw": 10240.9,
+    "retirements_planned_mw": 3696.8,
+    "retirements_expected_mw": 1945.4,
+    "net_added_mw": {
+     "low": 1221.9,
+     "central": 2842.1,
+     "high": 5272.4
+    },
+    "dc_adds_gw": {
+     "p10": 1.2,
+     "p50": 2.2,
+     "p90": 3.5
+    },
+    "net_added_less_dc_p50_mw": 642.1,
+    "net_added_less_dc_p90_mw": -657.9,
+    "firm_expected_to_dc_p50": 0.335
+   },
+   "NY/NE": {
+    "firm_listed_mw": 8.4,
+    "firm_building_mw": 6.6,
+    "firm_expected_mw": 5.5,
+    "storage_listed_mw": 454.0,
+    "storage_expected_mw": 358.8,
+    "solar_wind_listed_mw": 3499.8,
+    "retirements_planned_mw": 34.8,
+    "retirements_expected_mw": 9.4,
+    "net_added_mw": {
+     "low": 103.7,
+     "central": 175.5,
+     "high": 283.1
+    },
+    "dc_adds_gw": {
+     "p10": 0.1,
+     "p50": 0.2,
+     "p90": 0.5
+    },
+    "net_added_less_dc_p50_mw": -24.5,
+    "net_added_less_dc_p90_mw": -324.5,
+    "firm_expected_to_dc_p50": 0.0276
+   },
+   "US (seven regions)": {
+    "firm_listed_mw": 6029.1,
+    "firm_building_mw": 5347.0,
+    "firm_expected_mw": 4949.8,
+    "storage_listed_mw": 24637.6,
+    "storage_expected_mw": 16974.7,
+    "solar_wind_listed_mw": 53718.7,
+    "retirements_planned_mw": 8094.5,
+    "retirements_expected_mw": 2949.5,
+    "net_added_mw": {
+     "low": 7092.8,
+     "central": 10487.8,
+     "high": 15580.1
+    },
+    "dc_adds_p50_gw": 20.1,
+    "dc_adds_p90_sum_gw": 30.3
+   }
+  },
+  "H2": {
+   "PJM": {
+    "firm_listed_mw": 28.8,
+    "firm_building_mw": 0.0,
+    "firm_expected_mw": 7.9,
+    "storage_listed_mw": 225.0,
+    "storage_expected_mw": 48.3,
+    "solar_wind_listed_mw": 6629.4,
+    "retirements_planned_mw": 1116.5,
+    "retirements_expected_mw": 34.3,
+    "net_added_mw": {
+     "low": -11.9,
+     "central": -2.2,
+     "high": 12.3
+    },
+    "dc_adds_gw": {
+     "p10": 5.1,
+     "p50": 7.5,
+     "p90": 10.4
+    },
+    "net_added_less_dc_p50_mw": -7502.2,
+    "net_added_less_dc_p90_mw": -10402.2,
+    "firm_expected_to_dc_p50": 0.0011
+   },
+   "ERCOT": {
+    "firm_listed_mw": 2403.0,
+    "firm_building_mw": 1085.0,
+    "firm_expected_mw": 841.2,
+    "storage_listed_mw": 7857.1,
+    "storage_expected_mw": 1820.5,
+    "solar_wind_listed_mw": 17101.7,
+    "retirements_planned_mw": 13.6,
+    "retirements_expected_mw": 3.7,
+    "net_added_mw": {
+     "low": 1383.7,
+     "central": 1747.8,
+     "high": 2293.9
+    },
+    "dc_adds_gw": {
+     "p10": 2.5,
+     "p50": 4.8,
+     "p90": 8.0
+    },
+    "net_added_less_dc_p50_mw": -3052.2,
+    "net_added_less_dc_p90_mw": -6252.2,
+    "firm_expected_to_dc_p50": 0.1753
+   },
+   "MISO": {
+    "firm_listed_mw": 4961.7,
+    "firm_building_mw": 1454.8,
+    "firm_expected_mw": 2770.5,
+    "storage_listed_mw": 2005.8,
+    "storage_expected_mw": 1133.1,
+    "solar_wind_listed_mw": 5407.9,
+    "retirements_planned_mw": 3767.2,
+    "retirements_expected_mw": 1023.6,
+    "net_added_mw": {
+     "low": 2086.8,
+     "central": 2313.4,
+     "high": 2653.4
+    },
+    "dc_adds_gw": {
+     "p10": 2.5,
+     "p50": 4.0,
+     "p90": 6.5
+    },
+    "net_added_less_dc_p50_mw": -1686.6,
+    "net_added_less_dc_p90_mw": -4186.6,
+    "firm_expected_to_dc_p50": 0.6926
+   },
+   "SERC": {
+    "firm_listed_mw": 2332.3,
+    "firm_building_mw": 0.0,
+    "firm_expected_mw": 1060.7,
+    "storage_listed_mw": 165.0,
+    "storage_expected_mw": 56.2,
+    "solar_wind_listed_mw": 2569.8,
+    "retirements_planned_mw": 1707.0,
+    "retirements_expected_mw": 1088.2,
+    "net_added_mw": {
+     "low": -10.7,
+     "central": 0.5,
+     "high": 17.4
+    },
+    "dc_adds_gw": {
+     "p10": 2.0,
+     "p50": 3.5,
+     "p90": 5.5
+    },
+    "net_added_less_dc_p50_mw": -3499.5,
+    "net_added_less_dc_p90_mw": -5499.5,
+    "firm_expected_to_dc_p50": 0.303
+   },
+   "SPP": {
+    "firm_listed_mw": 668.0,
+    "firm_building_mw": 44.0,
+    "firm_expected_mw": 454.0,
+    "storage_listed_mw": 956.6,
+    "storage_expected_mw": 412.2,
+    "solar_wind_listed_mw": 1960.4,
+    "retirements_planned_mw": 557.7,
+    "retirements_expected_mw": 151.4,
+    "net_added_mw": {
+     "low": 426.2,
+     "central": 508.7,
+     "high": 632.3
+    },
+    "dc_adds_gw": {
+     "p10": 1.0,
+     "p50": 1.8,
+     "p90": 3.0
+    },
+    "net_added_less_dc_p50_mw": -1291.3,
+    "net_added_less_dc_p90_mw": -2491.3,
+    "firm_expected_to_dc_p50": 0.2522
+   },
+   "WECC": {
+    "firm_listed_mw": 2255.5,
+    "firm_building_mw": 780.5,
+    "firm_expected_mw": 1748.7,
+    "storage_listed_mw": 12273.1,
+    "storage_expected_mw": 4849.2,
+    "solar_wind_listed_mw": 12635.1,
+    "retirements_planned_mw": 1621.4,
+    "retirements_expected_mw": 853.2,
+    "net_added_mw": {
+     "low": 2350.2,
+     "central": 3320.1,
+     "high": 4774.8
+    },
+    "dc_adds_gw": {
+     "p10": 1.5,
+     "p50": 2.8,
+     "p90": 4.5
+    },
+    "net_added_less_dc_p50_mw": 520.1,
+    "net_added_less_dc_p90_mw": -1179.9,
+    "firm_expected_to_dc_p50": 0.6245
+   },
+   "NY/NE": {
+    "firm_listed_mw": 0.0,
+    "firm_building_mw": 0.0,
+    "firm_expected_mw": 0.0,
+    "storage_listed_mw": 1034.3,
+    "storage_expected_mw": 307.1,
+    "solar_wind_listed_mw": 2196.3,
+    "retirements_planned_mw": 444.7,
+    "retirements_expected_mw": 120.7,
+    "net_added_mw": {
+     "low": -28.6,
+     "central": 32.8,
+     "high": 125.0
+    },
+    "dc_adds_gw": {
+     "p10": 0.1,
+     "p50": 0.3,
+     "p90": 0.7
+    },
+    "net_added_less_dc_p50_mw": -267.2,
+    "net_added_less_dc_p90_mw": -667.2,
+    "firm_expected_to_dc_p50": 0.0
+   },
+   "US (seven regions)": {
+    "firm_listed_mw": 12649.3,
+    "firm_building_mw": 3364.3,
+    "firm_expected_mw": 6883.0,
+    "storage_listed_mw": 24516.9,
+    "storage_expected_mw": 8626.6,
+    "solar_wind_listed_mw": 48500.6,
+    "retirements_planned_mw": 9228.1,
+    "retirements_expected_mw": 3275.1,
+    "net_added_mw": {
+     "low": 6195.7,
+     "central": 7921.1,
+     "high": 10509.1
+    },
+    "dc_adds_p50_gw": 24.7,
+    "dc_adds_p90_sum_gw": 38.6
+   }
+  }
+ },
+ "built_by_year": {
+  "2023": {
+   "firm_by_region_mw": {
+    "PJM": 3359.9,
+    "ERCOT": 668.8,
+    "MISO": 693.5,
+    "SERC": 4899.7,
+    "SPP": 27.9,
+    "WECC": 495.5,
+    "NY/NE": 8.5
+   },
+   "storage_by_region_mw": {
+    "PJM": 60.1,
+    "ERCOT": 1982.6,
+    "MISO": 5.4,
+    "SERC": 51.6,
+    "SPP": 1.0,
+    "WECC": 4669.2,
+    "NY/NE": 113.3
+   },
+   "total_by_group_mw": {
+    "gas, combined cycle": 6197.0,
+    "gas, turbines and engines": 2658.3,
+    "nuclear": 1114.0,
+    "other firm": 184.5,
+    "storage": 6883.2,
+    "solar": 19432.9,
+    "wind": 6586.4
+   }
+  },
+  "2024": {
+   "firm_by_region_mw": {
+    "PJM": 19.9,
+    "ERCOT": 540.4,
+    "MISO": 205.5,
+    "SERC": 1579.9,
+    "SPP": 15.0,
+    "WECC": 894.0,
+    "NY/NE": 82.2
+   },
+   "storage_by_region_mw": {
+    "PJM": 51.7,
+    "ERCOT": 4046.5,
+    "MISO": 54.0,
+    "SERC": 283.5,
+    "SPP": 0.0,
+    "WECC": 6365.4,
+    "NY/NE": 49.3
+   },
+   "total_by_group_mw": {
+    "gas, combined cycle": 97.8,
+    "gas, turbines and engines": 2011.4,
+    "nuclear": 1114.0,
+    "other firm": 113.7,
+    "storage": 10850.4,
+    "solar": 30970.1,
+    "wind": 5171.5
+   }
+  },
+  "2025": {
+   "firm_by_region_mw": {
+    "PJM": 9.4,
+    "ERCOT": 252.8,
+    "MISO": 1193.4,
+    "SERC": 758.7,
+    "SPP": 1134.8,
+    "WECC": 1345.9,
+    "NY/NE": 58.1
+   },
+   "storage_by_region_mw": {
+    "PJM": 100.9,
+    "ERCOT": 5560.1,
+    "MISO": 657.3,
+    "SERC": 806.5,
+    "SPP": 422.0,
+    "WECC": 8294.2,
+    "NY/NE": 386.3
+   },
+   "total_by_group_mw": {
+    "gas, combined cycle": 1645.7,
+    "gas, turbines and engines": 2946.3,
+    "nuclear": 0.0,
+    "other firm": 161.1,
+    "storage": 16227.3,
+    "solar": 29411.8,
+    "wind": 6082.0
+   }
+  },
+  "2026 (Jan-Oct)": {
+   "firm_by_region_mw": {
+    "PJM": 903.2,
+    "ERCOT": 1173.9,
+    "MISO": 1393.7,
+    "SERC": 0.0,
+    "SPP": 574.3,
+    "WECC": 515.5,
+    "NY/NE": 3.0
+   },
+   "storage_by_region_mw": {
+    "PJM": 188.8,
+    "ERCOT": 5647.1,
+    "MISO": 372.0,
+    "SERC": 926.4,
+    "SPP": 39.0,
+    "WECC": 5591.4,
+    "NY/NE": 263.5
+   },
+   "total_by_group_mw": {
+    "gas, combined cycle": 2058.6,
+    "gas, turbines and engines": 2437.5,
+    "nuclear": 0.0,
+    "other firm": 67.5,
+    "storage": 13028.2,
+    "solar": 20510.4,
+    "wind": 8271.9
+   }
+  }
+ },
+ "ercot_cross_check": {
+  "2027": {
+   "eia_gas_nameplate_mw": 2367.5,
+   "eia_gas_summer_mw": 2345.7,
+   "eia_gas_dedicated_nameplate_mw": 1287.3,
+   "eia_gas_building_nameplate_mw": 1253.4,
+   "gis_gas_all_mw": 7552.92,
+   "gis_gas_signed_mw": 1928.16,
+   "gis_gas_signed_with_security_mw": 824.16
+  },
+  "2028": {
+   "eia_gas_nameplate_mw": 4772.0,
+   "eia_gas_summer_mw": 4444.2,
+   "eia_gas_dedicated_nameplate_mw": 1560.0,
+   "eia_gas_building_nameplate_mw": 1168.0,
+   "gis_gas_all_mw": 16506.62,
+   "gis_gas_signed_mw": 9148.98,
+   "gis_gas_signed_with_security_mw": 5180.25
+  },
+  "2029": {
+   "eia_gas_nameplate_mw": 1445.0,
+   "eia_gas_summer_mw": 1344.8,
+   "eia_gas_dedicated_nameplate_mw": 0.0,
+   "eia_gas_building_nameplate_mw": 1445.0,
+   "gis_gas_all_mw": 19859.66,
+   "gis_gas_signed_mw": 1478.71,
+   "gis_gas_signed_with_security_mw": 204.71
+  },
+  "2030": {
+   "eia_gas_nameplate_mw": 8832.0,
+   "eia_gas_summer_mw": 8832.0,
+   "eia_gas_dedicated_nameplate_mw": 8832.0,
+   "eia_gas_building_nameplate_mw": 0.0,
+   "gis_gas_all_mw": 22824.16,
+   "gis_gas_signed_mw": 2180.0,
+   "gis_gas_signed_with_security_mw": null
+  }
+ },
+ "storage_credit": {
+  "central": 0.5,
+  "low": 0.3,
+  "high": 0.8,
+  "basis": "[E] Peak credit for batteries and pumped storage is our assumption: grid operators credit storage at different shares, and the share falls as more storage is added. We show 50% and test 30% and 80%."
+ },
+ "basis": {
+  "regions": "[E] Balancing-authority code to our seven grid regions, as in gov/gov_ledger.py: SERC takes the Southeast, TVA, the Carolinas, Kentucky, Associated Electric and Florida; every other lower-48 code goes to WECC. A unit with no code is placed by its state. Alaska and Hawaii are left out.",
+  "groups": "[E] Firm = gas, nuclear and other dispatchable plants (coal, oil, hydro, geothermal, biomass, waste). Gas is split into combined-cycle plants, which take about 24-36 months to build, and turbines and engines, which take about 12-18 months, because the two arrive at different rates. Storage = batteries and pumped storage. Solar and wind are shown apart and get no peak credit here.",
+  "status": "[F] EIA-860M status codes. (V) under construction, more than 50% complete; (TS) construction complete, not yet in commercial operation; (U) under construction, 50% or less; (T) regulatory approvals received, not under construction; (L) approvals pending; (P) planned, approvals not started; (OT) other.",
+  "rates": "[E] Expected on-time arrivals = listed MW x the measured share of MW that was operating by the end of its window, by group and status class. Due within 12 months: pooled over the October 2024 and October 2025 lists. Due in 12-24 months: the October 2024 list only (the one cohort we can follow for two years). A thin cell (under 300 MW) falls back first, for the 12-24 month horizon, to the same group and status due within 12 months; then to all groups at the same status and horizon (at least 1,000 MW); then to the group's overall rate. The group comes first because build times differ by technology: in our cohorts, no combined-cycle MW that was still waiting for approvals arrived within its window.",
+  "dedicated": "[E] Gas plants on the list that are built for named data-center campuses serve those campuses (our on-site and dedicated line), not the shared grid. Matched on plant and owner names; the outputs keep totals only.",
+  "windows": "[E] Each EIA vintage is the October list, so windows run November to October: due within 12 months (H1) and in 12-24 months (H2). We read the window ending in October of year Y against our data-center adds in calendar year Y."
+ },
+ "reading": [
+  "[F] Firm plants (gas, nuclear and other dispatchable) are a thin slice of what gets built: 3.3 GW and 6.1 GW in the 12 months to October 2025 and October 2026, against 14.9 GW and 17.2 GW of storage.",
+  "[F] On-time base rates: 68% of MW due within 12 months was operating by the end of the window, firm 78%; of the 1.4 GW of firm MW due within 12 months that was still waiting for its regulatory approvals, almost none arrived. Due in 12-24 months (one cohort): 38% overall, firm 76%, storage 29%.",
+  "[F] Planned retirements mostly slip: 27% of the MW due to retire within 12 months (October 2024 and 2025 lists) retired on time; in PJM 3%.",
+  "[E] 12 months to October 2027: 6.0 GW of firm MW listed for the shared grid in our seven regions, 4.9 GW expected on time (4.8-5.1). With storage at half credit and less the retirements that go ahead, new plants add 10.5 GW, 52% of our 20.1 GW of data-center grid adds at P50 in 2027.",
+  "[E] 12 months to October 2028: 12.6 GW of firm MW listed for the shared grid (plus 3.7 GW planned for 2 named data-center campuses, already in our on-site line), 6.9 GW expected on time (5.0-16.9); 27% of the listed MW is under construction and 68% still waits for its regulatory approvals; we expect none of the 2.7 GW of combined-cycle plant among it by October 2028 (none of the 0.8 GW of such MW in our 12-month cohorts arrived, and a combined cycle takes about 24-36 months to build). New plants add 7.9 GW net, 32% of our 24.7 GW at P50 in 2028. At 80% storage credit the cover is 78% and 43%.",
+  "[E] PJM: 30 MW of firm capacity listed for the shared grid in the 12 months to October 2027 and 29 MW in the next 12 months, against 6.7 GW and 7.5 GW of our data-center adds; the other firm units listed in PJM before November 2028 are for one named campus. PJM's own 2028/29 auction counted 0.5 GW of new and uprated generation and cleared 6.8 GW short of its reliability requirement [F].",
+  "[I] Where new plants fall short of our path in both years (PJM, ERCOT, MISO, SERC, SPP), the gap comes out of existing reserve margins, slower retirements, imports and on-site power. WECC covers it, mostly on storage. ERCOT's own list leaves room at its 13.75% reference margin about equal to our P50 load in 2028 (6.5 GW against 6.5 GW; WP86), so Texas carries its shortfall on today's margin. PJM has no margin left, which is the PJM hold case on our shock ladder and the plant owners' rent.",
+  "[I] No model change: our 2027-2028 path rests on hookup evidence region by region, and the PJM hold case is already on the shock ladder. The list says where power arrives: storage and a little gas in 2027; a gas wave in 2028 led by Texas and MISO, most of it not yet building; PJM gets almost nothing new before late 2028."
+ ],
+ "signposts": [
+  {
+   "what": "EIA-860M November 2026 data (release 23 December 2026), then monthly",
+   "watch": "Firm (gas and nuclear) MW due by October 2027 and by October 2028 in PJM, ERCOT, MISO and SERC; the share now under construction; slips past the window and cancellations; planned retirements moved later.",
+   "toward_chips": "Firm MW for the shared grid due by October 2028 holds near 13 GW with more of it under construction, and gas for PJM's shared grid gets listed for 2028-2029: power arrives about where our path needs it outside PJM.",
+   "toward_power": "The 12-24 month gas list slips or shrinks (more than about a third of it moves past October 2028), or PJM's firm list for 2027-2028 stays near zero while retirements go ahead: data-center load eats more of the existing reserve margins, most in PJM."
+  }
+ ]
+}

@@ -4754,6 +4754,128 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### New power plants by region from EIA's generator list: what arrives on time, and when (WP87; 2026-12-19)
+
+Result [I]: new plants cover about half of our 2027 data-center grid adds and
+about a third of our 2028 adds, and almost none in PJM. With storage at half
+credit and less the retirements that go ahead, the plants on EIA-860M add 10.5
+GW net in the 12 months to October 2027 (52% of our 20.1 GW of data-center
+grid adds at P50) and 7.9 GW in the 12 months to October 2028 (32% of 24.7
+GW). At 30% and 80% storage credit the cover is 35-78% in 2027 and 25-43% in
+2028. The rest has to come out of existing reserve margins, slower
+retirements, imports and on-site power. PJM has 30 MW and 29 MW of firm
+capacity listed for its shared grid in the two windows, against 6.7 and 7.5
+GW of our data-center adds; PJM's 2028/29 auction counted 0.5 GW of new
+generation and cleared 6.8 GW short [F]. That is the PJM hold case already on
+our shock ladder. No model number moves and the call is unchanged.
+
+What we read [F]:
+- EIA's Preliminary Monthly Electric Generator Inventory (Form EIA-860M),
+  https://www.eia.gov/electricity/data/eia860m/ (released 24 November 2026
+  with October 2026 data; next release 23 December 2026). It covers existing
+  and proposed units at plants with 1 MW or more of combined nameplate
+  capacity; the capacities are EIA's preliminary estimates.
+- The October workbooks of 2024, 2025 and 2026:
+  https://www.eia.gov/electricity/data/eia860m/archive/xls/october_generator2024.xlsx;
+  https://www.eia.gov/electricity/data/eia860m/archive/xls/october_generator2025.xlsx;
+  https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx.
+  Sheets read: Operating, Planned, Retired, Canceled or Postponed (the Puerto
+  Rico sheets are skipped). Units are matched across lists on plant ID and
+  generator ID.
+- Our data-center grid adds by region (WS11 for 2027-2028; WS19 for
+  2029-2030) and ERCOT's GIS gas (WP86).
+
+How it works [E]:
+- `gov/eia_pipeline.py` reads each list, checks the sheet totals, and maps
+  each unit's balancing authority to our seven regions (PJM, ERCOT, MISO,
+  SERC, SPP, WECC, NY/NE).
+- Groups: gas combined cycle (about 24-36 months to build), gas turbines and
+  engines (12-18 months), nuclear, other firm (coal, oil, hydro, geothermal,
+  biomass, waste), storage, solar, wind. Firm = the two gas groups, nuclear
+  and other firm.
+- Status classes: building, over half done or complete (V, TS); building,
+  half done or less (U); approved, not started (T); approvals pending or not
+  started (L, P, OT).
+- Fate: each unit due within 12 months on the October 2024 and 2025 lists,
+  and each unit due in 12-24 months on the October 2024 list, is found again
+  a year or two later: operating, later date, canceled, or not found.
+- Rates: the share of MW operating by the end of its window, by group, status
+  and horizon. A thin cell (under 300 MW) falls back first, for the 12-24
+  month horizon, to the same group and status due within 12 months; then to
+  all groups at the same status (at least 1,000 MW); then to the group's
+  overall rate.
+- Retirements: the share of MW due to retire within 12 months that retired on
+  time, by region where the basis is large enough (PJM 3%), else national
+  (27%).
+- Expected: the October 2026 list by 12-month window (to October 2027, 2028,
+  2029 and 2030), region, group and status, times the rates. Units for two
+  named data-center campuses are kept apart (they are in our on-site line).
+  Net added = firm expected + storage expected at 50% credit - retirements
+  expected.
+- Range for firm MW expected: the lowest and highest of three counts
+  (status-weighted rates; unstarted and approved units at the rates for all
+  groups; listed MW x the measured ratio of realized to listed firm MW).
+- Comparison: data-center adds (facility GW) against net summer capacity one
+  for one; load growth that is not data centers is left out, so the gap shown
+  is the least that has to come from elsewhere.
+
+What it shows (net summer GW) [E]:
+
+| Window | Firm listed (shared grid) | Under construction | Firm expected | Storage expected | Retirements expected | Net added | Our data-center adds P50 | Cover |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Nov 2026 to Oct 2027 | 6.0 | 5.3 | 4.9 (4.8-5.1) | 17.0 | 2.9 | 10.5 | 20.1 | 52% |
+| Nov 2027 to Oct 2028 | 12.6 | 3.4 | 6.9 (5.0-16.9) | 8.6 | 3.3 | 7.9 | 24.7 | 32% |
+
+- Realized firm capacity: 3.3 GW (12 months to October 2025) and 6.1 GW (to
+  October 2026), against 14.9 and 17.2 GW of storage [F].
+- On time within 12 months: 68% of all MW and 78% of firm MW; of the 1.4 GW of
+  firm MW still waiting for approvals, almost none. In 12-24 months (one
+  cohort): 38% of all MW, 76% of firm, 29% of storage [F].
+- Planned retirements: 27% of the MW due within 12 months retired on time;
+  PJM 3% [F].
+- The list to October 2028: 27% under construction, 5% approved but not
+  started, 68% still waiting for approvals. Of that last part, 2.7 GW is
+  combined-cycle plant, which we do not expect by October 2028: none of the
+  0.8 GW of such MW in our 12-month cohorts arrived [E].
+- By region, net added against our P50 (GW), to October 2027: PJM 0.1 / 6.7,
+  ERCOT 3.7 / 3.8, MISO 0.0 / 3.0, SERC 2.5 / 2.8, SPP 1.1 / 1.4, WECC 2.8 /
+  2.2, NY/NE 0.2 / 0.2; to October 2028: PJM 0.0 / 7.5, ERCOT 1.7 / 4.8, MISO
+  2.3 / 4.0, SERC 0.0 / 3.5, SPP 0.5 / 1.8, WECC 3.3 / 2.8, NY/NE 0.0 / 0.3
+  [E].
+- Later windows, firm listed: to October 2029 SPP leads with 5.7 GW (PJM 2.7,
+  MISO 2.7, SERC 2.1, ERCOT 2.0); to October 2030 MISO 7.5 GW. Lists three
+  and four years out are incomplete by design [F].
+- ERCOT gas on EIA's list (nameplate) is 2.4 GW for 2027 and 4.8 GW for 2028,
+  against 1.9 and 9.1 GW of gas with signed agreements in ERCOT's GIS report
+  (WP86) [F].
+
+Method fix in this workstream: a first pass pooled all gas. Its 12-24 month
+rate for gas still waiting for approvals (66%) came almost all from
+combustion turbines. Splitting gas into combined cycle and turbines and
+engines took the 2028 firm MW expected from 8.7 to 6.9 GW and the 2028 cover
+from 39% to 32%; 2027 did not move (52%).
+
+Fix in the report: the 23-24 December catalyst row said that a faster on-site
+pace moves 2027 toward power as the limit. More power switched on moves the
+call toward chips as the limit; the row now says so and adds the WP87 watch
+items.
+
+Signposts: each monthly EIA-860M release (next 23 December 2026, November
+data): firm MW due by October 2027 and October 2028 by region, the share under
+construction, combined-cycle MW still waiting for approvals, slips past the
+window and cancellations, and planned retirements moved later. Toward chips
+as the limit: firm MW for the shared grid due by October 2028 holds near 13 GW
+with more of it under construction, and gas for PJM's shared grid gets listed
+for 2028-2029. Toward power as the limit: more than about a third of the 2028
+list moves past October 2028, or PJM's firm list stays near zero while
+retirements go ahead. The downloads are in `data/wp87_eia860m/` (not in git).
+The workbooks name plants, owners and counties; the outputs keep totals by
+region, group and status only.
+
+How to run: the WP87 lines in "How to run" (about 40 seconds); then the
+catalog, rent, the catalog again, the audit and the summary report with its
+PDF. No gap-model run.
+
 ### ERCOT's interconnection queue project by project: signed gas, last year's slips and the room to 2030 (WP86; 2026-12-19)
 
 Result [I]: generation does not stop our ERCOT path at a zero margin through
@@ -11490,6 +11612,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `gov/inputs/ercot_gen_forecast.json` | The links to ERCOT's three resource workbooks and the commission's orders on the skipped CDRs, the 2026 peak, the load-path settings, the reference margins and the signposts |
 | `gov/ercot_gis.py` | ERCOT's monthly GIS reports (November 2025 to November 2026), project by project: gas with signed agreements by COD year, last year's slips and cancellations, the last six months before the 2026 peak, the resource-list drift and the room at the summer net peak to 2030 (WP86) |
 | `gov/inputs/ercot_gis.json` | The links to ERCOT's GIS product page, document list and thirteen monthly workbooks (document IDs), the snapshot months, the slip windows, the room settings and the signposts |
+| `gov/eia_pipeline.py` | EIA-860M generation pipeline by region (October 2024, 2025 and 2026 lists): on-time base rates by technology and status, planned retirements that went ahead, and the firm and storage MW expected in the 12 months to October 2027 and 2028 against our data-center grid adds by region (WP87) |
+| `gov/inputs/eia_pipeline.json` | The links to the EIA-860M page and its three October workbooks, the sheets, the region map, the technology groups, the status classes, the rate thresholds, the storage credit, the two data-center name tokens and the signposts |
 | `gov/eia_peek.py`, `gov/pjm_ll.py`, `gov/pjm_mid.py` | Helpers that print a quick look at a file |
 | `gov/inputs/manual_facts.json` | Facts read by hand from PDFs and filings, each with its source and a label (F fact, F2 secondary, E estimate) |
 | `gov/out/` | Outputs of the scripts above (data downloaded on 2026-12-09) |
@@ -11678,6 +11802,9 @@ python3 -I gov/ercot_gen_forecast.py gov/inputs/ercot_gen_forecast.json gov/out/
 # ERCOT's interconnection queue project by project (WP86); run after gov/ercot_gen_forecast.py
 mkdir -p data/wp86_ercot_gis && python3 -I -c "import json,sys; [print(r['doc_id'], r['file']) for r in json.load(open(sys.argv[1]))['reports']]" gov/inputs/ercot_gis.json | while read i f; do curl -sSL -o "data/wp86_ercot_gis/$f" "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=$i"; done
 python3 -I gov/ercot_gis.py gov/inputs/ercot_gis.json gov/out/ercot_gis.json data/wp86_ercot_gis/GIS_Report_*.xlsx
+# EIA-860M generation pipeline by region (WP87); run after the grid model and gov/ercot_gis.py
+mkdir -p data/wp87_eia860m && python3 -I -c "import json,sys; [print(v['url']) for v in json.load(open(sys.argv[1]))['vintages']]" gov/inputs/eia_pipeline.json | while read u; do curl -sSL -o "data/wp87_eia860m/$(basename "$u")" "$u"; done
+python3 -I gov/eia_pipeline.py gov/inputs/eia_pipeline.json gov/out/eia_pipeline.json supply/grid/out/grid_balance.json gov/out/ercot_gis.json data/wp87_eia860m/october_generator2024.xlsx data/wp87_eia860m/october_generator2025.xlsx data/wp87_eia860m/october_generator2026.xlsx
 
 # Census imports (supply chain, workstream 1)
 supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610
