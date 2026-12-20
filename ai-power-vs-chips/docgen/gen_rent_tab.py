@@ -221,6 +221,12 @@ for k in order:
     arrow = '▲' if p['2030'][1] > p['2026'][1] * 1.05 else ('▼' if p['2030'][1] < p['2026'][1] * 0.95 else '■')
     md.append("| %s | %s | %s | %s | %s | %s %s (%s–%s) | %s |" % (o['name'], ", ".join(s[y] for y in ('2027', '2028', '2029', '2030')), b(p['2026'][1]), b(p['2027'][1]), b(p['2028'][1]), b(p['2030'][1]), arrow, b(p['2030'][0]), b(p['2030'][2]), why[k]))
 md.append("| **Pool** | | **%s** | **%s** | **%s** | **%s (%s–%s)** | |" % (b(T['2026'][1]), b(T['2027'][1]), b(T['2028'][1]), b(T['2030'][1]), b(T['2030'][0]), b(T['2030'][2])))
+# WP107: the pool is the median of the summed draws, so the links' medians do not add to it. Say so, with the sums
+# of the rows as shown (each row rounded once), so a reader who adds the rows sees why.
+def _rows_shown(y):
+    return sum(Decimal(b(L[k]['rent_path_b'][y][1]).replace(',', '')) for k in order if L[k]['rent_path_b']['2026'][1] != 0)
+md.append("**Totals.** [E] Each link’s figure is its own median, and the pool is the median of the summed draws. The link rows add to $%sB in 2027, $%sB in 2028 and $%sB in 2030, against pool medians of $%sB, $%sB and $%sB. The table of 2027 and 2028 below works the same way." % (
+    b(_rows_shown('2027')), b(_rows_shown('2028')), b(_rows_shown('2030')), b(T['2027'][1]), b(T['2028'][1]), b(T['2030'][1])))
 md.append("[I] By period:")
 md.append("- **2026, power binds.** Chips wait for power (%s GW idle at year end), so energized compute is scarce. Rent shows at the layers that can re-price: GPU rents and cloud margins rise, PJM capacity clears at the cap, GE Vernova prices its 2026 gas orders about 50%% above 2025's per kW (10–20 points like for like), and data-center yields reach 11.6%%. The chip makers lose nothing: buyers take the chips anyway. Memory makers gain most: AI takes the wafers, and every other buyer pays the higher price." % h(LG['calls'][0]['idle_chips_end_gw_p50'], 1))
 md.append("- **2027, four links share the limit, and memory is contracted.** The pool reaches about $%sB. HBM rent rises from $%sB to $%sB on prices that are already agreed. TSMC's rent rises by %s, because N3 logic is tight and prices rise. Nvidia's rent grows on volume while its margin falls: the Q4 guide moves about $4B a quarter of gross profit away from Nvidia, and memory cost is the likely cause [I]. Custom-chip partners' rent rises by %s on contracted volume." % (

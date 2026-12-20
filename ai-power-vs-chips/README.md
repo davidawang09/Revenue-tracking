@@ -4754,6 +4754,98 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Stale numbers, past dates and totals that do not add (WP107; 2026-12-20)
+
+Result [I]: after WP97-WP106 no number in the tabs or the report is stale
+against the repo outputs. Three signposts still spoke of a date that has
+passed as if it were ahead; they now say what happened. A new check of every
+table's total row found 11 total cells in 6 tables whose rows add to less
+than the total by more than rounding, with no word on why. For example, the
+rent tab's links add to $1,164B in 2028 against a pool of $1,176B. None is
+an error. Each such total is the median (P50) of the summed draws, and each
+row is that row's own median. Parts whose ranges reach further above their
+median than below it, or that are zero in many draws (idle power), add to
+less than the median of their sum. Each of these tables now has a "Totals."
+note with the sums of its rows as shown (the rent tab's second pool table is
+covered by the note above it). Two more tables whose gaps fit inside the
+rounding room but have the same cause, the makers' output and the frames,
+have one too, and the main tab's Model list states the rule. One cell showed
+a stored value with two decimals at one decimal in a table that shows
+another value at two: Wartsila's 2027 output for US data centers, 1.35 GW,
+showed as 1.4 beside MaK's 0.35. It now shows 1.35. The call does not move.
+
+How we checked [E]:
+- Stale numbers: `docgen/stale_scan.py` with base a268298 (WP96), against
+  the 23 input and output files that changed since, on fresh exports of
+  the five tabs and on the report's text. We read by hand each hit that the
+  WP105 scan had not already cleared. Each is another quantity that shows
+  the same digits as an old value (for example 133k electricians, beside
+  CoreWeave's old $133B AI backlog). The guide-to-book numbers (WP99,
+  WP100) match `supply/power_street/out/guide_book.json`.
+- Past dates: each date before 20 December 2026 in the tabs and the report
+  that stands near a word for the future ("due", "will", "expected" and so
+  on), read by hand. Three spoke of a passed date as ahead: comments on
+  the Texas commission's draft large-load contract (due 14 December; main
+  and supply tabs) and the bidding window of PJM's 2029/30 auction (closed
+  15 December; main tab). They now use the past tense. The auction's
+  results (22 December) are still ahead.
+- Totals: the new `docgen/total_scan.py` reads every table in the five tab
+  exports and the report's HTML. For each total row it adds the rows above
+  it as shown and sets the sum against the total as shown (the middle
+  value of a low-mid-high cell). It puts each column in one class: ok (they
+  match), rounding (the gap is within half a unit in the last shown place
+  of each row and of the total), explained (the header, the total row, the
+  lines near the table or a "Totals." note says why), notsum (the gap is
+  more than a quarter of the total: a ratio, a share or a scenario, not a
+  sum) or hand (look at it). "All ..." rows that name a case (all bridges
+  move, all growth waits, an [S] row) are scenarios, not totals. On the
+  exports from before WP107 it gives 11 hand cells: the supply tab's HBM
+  table (2027), install lag (2026 and from 2027), idle power by tenant
+  (2028-2030) and cancellations (2029, 2030), and the rent tab's two pool
+  tables (2028 and 2030; 2028). On the exports after WP107 it gives none:
+  ok 33, rounding 22, explained 34, notsum 25.
+- Each gap was checked in the script that makes the table. The pool is a
+  sum of the links' draws (`supply/rent/build_rent.py`); the tenants' idle
+  power and cancellations, the makers' output, the HBM makers and the
+  regions' 2029-2030 hookups come from draws of their own sums; the
+  install lag is the sum of three triangle draws whose ranges reach
+  further above their most likely value than below it.
+
+The notes [E]:
+- Supply tab: HBM (6.63 EB against 6.60 for the makers' medians; the 2027
+  shares add to 99%), makers' output to US data centers (15.4 GW against
+  14.9), frames (1.1 and 5.0 GW against 1.3 and 5.2), install lag (the
+  steps' most likely values add to 3.0 and 3.25 months against total
+  medians of 3.3 and 3.65; the step rows give each step's low, most likely
+  and high ends, the total row P10, P50 and P90), idle power by tenant
+  ($3.2B against $4.0B in 2028, $13.0B against $16.0B in 2030; the idle
+  chips table above works the same way) and cancellations ($5.1B against
+  $6.2B in 2029, $8.2B against $9.8B in 2030). The 2029-2030 regional
+  table's total cell now says that regional medians, P10s and P90s do not
+  add to the total's.
+- Rent tab: after the pool table, the links add to $1,171B, $1,164B and
+  $1,050B in 2027, 2028 and 2030 against pool medians of $1,175B, $1,176B
+  and $1,084B. `docgen/gen_rent_tab.py` now writes this note from the rows
+  as shown.
+- Main tab: item 8 of the Model list, "Rounding and totals".
+- Report: a "Numbers" item in "What this report is" states the same rule.
+  Its tables have no gap beyond rounding.
+
+Limits: the scan reads the first number of a cell (or the middle of a
+low-mid-high cell), so a cell that gives two numbers is checked on the
+first. It finds a total row by its first words; a total with another name
+is missed. A table copied from an output by hand can still differ from the
+output itself: the scan checks only that the table agrees with itself.
+Several outputs store P50s with two decimals (for example the turbine and
+credit outputs), so a value such as 3.95 can show as 4.0 at one decimal
+although the raw value may sit below 3.95. Row 125 keeps this open.
+
+How to run: from `ai-power-vs-chips/`, `python3 -I docgen/total_scan.py
+<out_stem> main=<main.md>:<last line before the change logs>
+supply=<supply.md> rent=<rent.md> recon=<recon.md> db=<db.md>
+report=report/ai_power_vs_chips_summary.html`. It writes <out_stem>.json
+and <out_stem>.md; exit 1 when a hand cell is left.
+
 ### Numbers on a rounding edge: the report against the doc (WP106; 2026-12-20)
 
 Result [I]: after WP105 the summary report still rounded 19 stored values
@@ -13276,11 +13368,11 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `rebuild/rebuild_check.py` | Rebuild check: runs every python line of the "How to run" block from the repo's inputs under `rebuild/trace_run.py`, hashes the folder after each line, re-runs the lines whose inputs changed until a pass changes nothing, and writes the changed files (which line, and why), the lines that read a file before it is written, the loops and a dependency order; `--plan` and `--order` run nothing (WP102) |
 | `rebuild/inputs/rebuild_inputs.json` | Hand-kept: the README lines the rebuild check skips (installs, downloads, the PDF render, the stale scan), the work-folder placeholder, the catalog's size reads, the dated download folders of 2026-12-20, the time limit and the most passes |
 | `rebuild/out/rebuild_check.json`, `rebuild/out/rebuild_check.md` | The last rebuild check: each line's runs, the changed files, the order issues, the loops and a dependency order |
-| `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py` | Text of the doc tabs "Bottlenecks and rent" and "Database and model map", built from the rent, memory, catalog and audit outputs. The numbers come from the JSON files (half-up rounding; from WP76 the rent tab reads `supply/rent/out/rent_balance_raw.json`, so each rent number is rounded once; from WP104 a percent exactly on a rounding edge shows one more decimal in the DB tab, and from WP105 in the rent tab, whose who-binds cells now read `supply/binding_map/out/binding_map.json`); the sentences are in the scripts |
+| `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py` | Text of the doc tabs "Bottlenecks and rent" and "Database and model map", built from the rent, memory, catalog and audit outputs. The numbers come from the JSON files (half-up rounding; from WP76 the rent tab reads `supply/rent/out/rent_balance_raw.json`, so each rent number is rounded once; from WP104 a percent exactly on a rounding edge shows one more decimal in the DB tab, and from WP105 in the rent tab, whose who-binds cells now read `supply/binding_map/out/binding_map.json`; from WP107 a "Totals." note after the rent tab's pool table gives the sums of the link rows as shown against the pool medians); the sentences are in the scripts |
 | `docgen/gen_rent_chart.py`, `docgen/static/rent_chart_tmpl.jsx` | Code of the chart in the rent tab (rent pool by group; rent by link) and, from WP76, the data rows of the chart by world (`rent_worlds_rows.txt`), built from `supply/rent/out/rent_balance_raw.json` (six decimals, so each label and tooltip is rounded once; the function `r6` stops at a rounding tie) |
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
-| `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding; from WP76 the rent numbers come from `supply/rent/out/rent_balance_raw.json`, so each is rounded once; from WP105 a whole percent exactly on a rounding edge shows one more decimal; from WP106 the credit table's cash charges, the four worlds' deferred orders and the idle-cost chart's tips show one more decimal on an edge, as the doc does, and the backlog table's AI parts and totals show a whole $B with one decimal on an edge); the sentences, the dated releases and the positioning rules are in the script |
+| `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding; from WP76 the rent numbers come from `supply/rent/out/rent_balance_raw.json`, so each is rounded once; from WP105 a whole percent exactly on a rounding edge shows one more decimal; from WP106 the credit table's cash charges, the four worlds' deferred orders and the idle-cost chart's tips show one more decimal on an edge, as the doc does, and the backlog table's AI parts and totals show a whole $B with one decimal on an edge; from WP107 a "Numbers" item in "What this report is" states the rounding and totals rule); the sentences, the dated releases and the positioning rules are in the script |
 | `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-19): 60 sources, 73 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it) |
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
@@ -13304,6 +13396,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md` | Output of the screen: cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the China calendar and the screen table |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
 | `docgen/check_call_table.py`, `docgen/stale_scan.py` | Checks of the doc against the outputs, on markdown exports of the tabs: the cells of "The call in numbers" on the main tab ("bad 0" when they match), and the numbers in a tab that match an output value of an earlier commit but not the value now (a list for a hand check; WP66) |
+| `docgen/total_scan.py` | Check of the doc's tables against themselves (WP107), on markdown exports of the tabs and the report's HTML: each total row against the sum of the rows above it as shown (the middle value of a low-mid-high cell), in five classes (ok, rounding, explained, notsum, hand); a "Totals." note or a word in the header, the total row or the text near the table explains a gap; exit 1 while a hand item is left |
 | `docgen/chart_scan.py`, `docgen/charts_manifest.json` | Check of the doc's charts against the outputs (WP103, WP104): the manifest lists every chart and diagram in the doc (tab, widget, embed, title), the repo files its numbers come from and the workstream that last checked it (hand-kept, one chart per line); the scan lists the charts whose sources changed since that check and, with the listed charts' code saved as files, the numbers in a chart that match an old value but not the value now (a list for a hand check); with markdown exports of the tabs, each model version that a chart's caption or code names other than the manifest's "model_version" and the chart's "labels_ok", and each caption it cannot find; with the code saved, each number with decimals in a chart's data that its listed sources do not hold, after the chart's "values_ok" (WP104) |
 | `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 and 2028 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
