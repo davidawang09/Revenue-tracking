@@ -44,7 +44,7 @@ Prices are as reported (Fs) or from company releases (F). Yields, default chance
 | inside_view_base | 7.1% | 21.3% | 29.2% |
 | reconciled | 6.8% | 14.5% | 18.3% |
 | caps_arrives_world | 12.0% | 26.6% | 33.9% |
-| base_rates_mid | 0.7% | 6.2% | 12.4% |
+| base_rates_mid | 0.7% | 6.3% | 12.5% |
 | lab_chain_first | 26.3% | 45.4% | 52.5% |
 
 ## Drift over 2026 [E]

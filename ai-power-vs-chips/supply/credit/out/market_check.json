@@ -654,8 +654,8 @@
   },
   "base_rates_mid": {
    "2028": 0.007,
-   "2029": 0.062,
-   "2030": 0.124
+   "2029": 0.063,
+   "2030": 0.125
   },
   "lab_chain_first": {
    "2028": 0.263,
@@ -665,25 +665,25 @@
   "idle_chip_cost_2027_b_p10_p50_p90": [
    1.37,
    5.64,
-   9.9
+   9.89
   ]
  },
  "neoclouds": {
   "group": "Neoclouds and SpaceX/xAI (base-rate mid case, 2027)",
   "economic_carry_b_p10_p50_p90": [
-   4.34,
-   17.89,
-   31.21
+   4.32,
+   17.87,
+   31.16
   ],
   "cash_carry_b_p10_p50_p90": [
-   1.46,
+   1.45,
    6.0,
-   11.05
+   11.04
   ],
   "economic_carry_pct_of_capex_p10_p50_p90": [
    1.47,
    5.75,
-   10.53
+   10.51
   ]
  },
  "drift_2026": {

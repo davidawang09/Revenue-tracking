@@ -1,0 +1,5743 @@
+{
+ "_about": "WP102 rebuild check: every command of the README run block, run from the repo's own inputs, with each script's reads and writes traced, re-run until a pass changes nothing. Written by rebuild/rebuild_check.py; see its docstring.",
+ "run": {
+  "date_utc": "2026-12-20",
+  "inputs": "rebuild/inputs/rebuild_inputs.json",
+  "maps": {
+   "data/epoch": "data/epoch_20261215",
+   "data/epoch_chips": "data/epoch_chips_20261218_s17",
+   "data/epoch_imports": "data/wp102_epoch_imports",
+   "data/gov": "data/wp102_gov",
+   "data/census_ft900": "data/wp102_ft900"
+  },
+  "export": "main_1245.md",
+  "passes": 2,
+  "fixed_point": true,
+  "lines": 117,
+  "lines_run": 102,
+  "lines_failed": [],
+  "lines_skipped": 15,
+  "minutes": 49.8,
+  "files_hashed": 361,
+  "dirty_at_start": [
+   "README.md",
+   "catalog/registry.json",
+   "rebuild/inputs/rebuild_inputs.json",
+   "rebuild/out/rebuild_check.json",
+   "rebuild/out/rebuild_check.md",
+   "rebuild/rebuild_check.py",
+   "rebuild/trace_run.py",
+   "supply/labor/mechanical_check.py"
+  ]
+ },
+ "changed_files": [
+  {
+   "path": "catalog/out/CATALOG.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 84,
+     "script": "catalog/build_catalog.py",
+     "path": "catalog/out/CATALOG.md",
+     "kind": "cascade",
+     "because": [
+      "gov/out/ercot_side_run.json",
+      "model/results/gap_results_v4.json",
+      "sites/out/texas_freeze_2028.json",
+      "supply/binding_map/out/binding_map.json",
+      "supply/binding_map/out/binding_map_table.md",
+      "supply/credit/out/market_check.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "catalog/out/audit_2027_2028.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 109,
+     "script": "catalog/build_audit_2027_2028.py",
+     "path": "catalog/out/audit_2027_2028.json",
+     "kind": "cascade",
+     "because": [
+      "catalog/out/bottleneck_ledger.json",
+      "model/results/gap_results_v4.json",
+      "supply/rent/out/rent_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "catalog/out/audit_2027_2028.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 109,
+     "script": "catalog/build_audit_2027_2028.py",
+     "path": "catalog/out/audit_2027_2028.md",
+     "kind": "cascade",
+     "because": [
+      "catalog/out/bottleneck_ledger.json",
+      "model/results/gap_results_v4.json",
+      "supply/rent/out/rent_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "catalog/out/bottleneck_ledger.csv",
+   "events": [
+    {
+     "pass": 1,
+     "n": 84,
+     "script": "catalog/build_catalog.py",
+     "path": "catalog/out/bottleneck_ledger.csv",
+     "kind": "cascade",
+     "because": [
+      "gov/out/ercot_side_run.json",
+      "model/results/gap_results_v4.json",
+      "sites/out/texas_freeze_2028.json",
+      "supply/binding_map/out/binding_map.json",
+      "supply/binding_map/out/binding_map_table.md",
+      "supply/credit/out/market_check.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "catalog/out/bottleneck_ledger.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 84,
+     "script": "catalog/build_catalog.py",
+     "path": "catalog/out/bottleneck_ledger.json",
+     "kind": "cascade",
+     "because": [
+      "gov/out/ercot_side_run.json",
+      "model/results/gap_results_v4.json",
+      "sites/out/texas_freeze_2028.json",
+      "supply/binding_map/out/binding_map.json",
+      "supply/binding_map/out/binding_map_table.md",
+      "supply/credit/out/market_check.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "catalog/out/catalog.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 84,
+     "script": "catalog/build_catalog.py",
+     "path": "catalog/out/catalog.json",
+     "kind": "cascade",
+     "because": [
+      "gov/out/ercot_side_run.json",
+      "model/results/gap_results_v4.json",
+      "sites/out/texas_freeze_2028.json",
+      "supply/binding_map/out/binding_map.json",
+      "supply/binding_map/out/binding_map_table.md",
+      "supply/credit/out/market_check.json"
+     ]
+    },
+    {
+     "pass": 1,
+     "n": 96,
+     "script": "catalog/build_catalog.py",
+     "path": "catalog/out/catalog.json",
+     "kind": "cascade",
+     "because": [
+      "gov/out/ercot_side_run.json",
+      "model/results/gap_results_v4.json",
+      "sites/out/texas_freeze_2028.json",
+      "supply/binding_map/out/binding_map.json",
+      "supply/binding_map/out/binding_map_table.md",
+      "supply/credit/out/market_check.json"
+     ]
+    },
+    {
+     "pass": 1,
+     "n": 110,
+     "script": "catalog/build_catalog.py",
+     "path": "catalog/out/catalog.json",
+     "kind": "cascade",
+     "because": [
+      "catalog/out/audit_2027_2028.json",
+      "catalog/out/audit_2027_2028.md",
+      "gov/out/ercot_side_run.json",
+      "model/results/gap_results_v4.json",
+      "sites/out/texas_freeze_2028.json",
+      "supply/binding_map/out/binding_map.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "gov/out/ercot_side_run.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 63,
+     "script": "gov/ercot_side_run.py",
+     "path": "gov/out/ercot_side_run.json",
+     "kind": "cascade",
+     "because": [
+      "model/results/gap_results_v4.json",
+      "supply/labor/out/labor_balance.json",
+      "supply/transformers/out/transformers_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "model/results/gap_results_v4.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 51,
+     "script": "model/gap_model_v4.py",
+     "path": "model/results/gap_results_v4.json",
+     "kind": "cascade",
+     "because": [
+      "supply/labor/out/labor_balance.json",
+      "supply/transformers/out/transformers_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "report/ai_power_vs_chips_summary.html",
+   "events": [
+    {
+     "pass": 1,
+     "n": 114,
+     "script": "docgen/gen_summary_report.py",
+     "path": "report/ai_power_vs_chips_summary.html",
+     "kind": "cascade",
+     "because": [
+      "catalog/out/audit_2027_2028.json",
+      "catalog/out/bottleneck_ledger.json",
+      "catalog/out/catalog.json",
+      "gov/out/ercot_side_run.json",
+      "model/results/gap_results_v4.json",
+      "supply/credit/out/market_check.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "sites/out/texas_freeze_2028.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 59,
+     "script": "sites/texas_freeze.py",
+     "path": "sites/out/texas_freeze_2028.json",
+     "kind": "cascade",
+     "because": [
+      "model/results/gap_results_v4.json",
+      "supply/labor/out/labor_balance.json",
+      "supply/transformers/out/transformers_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/binding_map/out/binding_map.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 72,
+     "script": "supply/binding_map/build_binding_map.py",
+     "path": "supply/binding_map/out/binding_map.json",
+     "kind": "cascade",
+     "because": [
+      "model/results/gap_results_v4.json",
+      "supply/labor/out/labor_balance.json",
+      "supply/transformers/out/transformers_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/binding_map/out/binding_map_table.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 72,
+     "script": "supply/binding_map/build_binding_map.py",
+     "path": "supply/binding_map/out/binding_map_table.md",
+     "kind": "cascade",
+     "because": [
+      "model/results/gap_results_v4.json",
+      "supply/labor/out/labor_balance.json",
+      "supply/transformers/out/transformers_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/credit/out/market_check.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 66,
+     "script": "supply/credit/market_check.py",
+     "path": "supply/credit/out/market_check.json",
+     "kind": "stale on its own",
+     "because": []
+    }
+   ]
+  },
+  {
+   "path": "supply/credit/out/market_check.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 66,
+     "script": "supply/credit/market_check.py",
+     "path": "supply/credit/out/market_check.md",
+     "kind": "stale on its own",
+     "because": []
+    }
+   ]
+  },
+  {
+   "path": "supply/labor/out/labor_balance.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 50,
+     "script": "supply/labor/build_labor.py",
+     "path": "supply/labor/out/labor_balance.json",
+     "kind": "stale on its own",
+     "because": []
+    }
+   ]
+  },
+  {
+   "path": "supply/labor/out/labor_outside_check.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 107,
+     "script": "supply/labor/outside_check.py",
+     "path": "supply/labor/out/labor_outside_check.json",
+     "kind": "cascade",
+     "because": [
+      "model/results/gap_results_v4.json",
+      "supply/labor/out/labor_balance.json",
+      "supply/rent/out/rent_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/labor/out/labor_outside_check.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 107,
+     "script": "supply/labor/outside_check.py",
+     "path": "supply/labor/out/labor_outside_check.md",
+     "kind": "cascade",
+     "because": [
+      "model/results/gap_results_v4.json",
+      "supply/labor/out/labor_balance.json",
+      "supply/rent/out/rent_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/labor/out/mechanical_check.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 108,
+     "script": "supply/labor/mechanical_check.py",
+     "path": "supply/labor/out/mechanical_check.json",
+     "kind": "cascade",
+     "because": [
+      "supply/labor/out/labor_balance.json",
+      "supply/labor/out/labor_outside_check.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/labor/out/mechanical_check.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 108,
+     "script": "supply/labor/mechanical_check.py",
+     "path": "supply/labor/out/mechanical_check.md",
+     "kind": "cascade",
+     "because": [
+      "supply/labor/out/labor_balance.json",
+      "supply/labor/out/labor_outside_check.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/rent/out/rent_balance.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 85,
+     "script": "supply/rent/build_rent.py",
+     "path": "supply/rent/out/rent_balance.json",
+     "kind": "cascade",
+     "because": [
+      "catalog/out/bottleneck_ledger.json",
+      "model/results/gap_results_v4.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/rent/out/rent_balance_raw.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 85,
+     "script": "supply/rent/build_rent.py",
+     "path": "supply/rent/out/rent_balance_raw.json",
+     "kind": "cascade",
+     "because": [
+      "catalog/out/bottleneck_ledger.json",
+      "model/results/gap_results_v4.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/screen/out/shocks.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 74,
+     "script": "supply/screen/build_shocks.py",
+     "path": "supply/screen/out/shocks.json",
+     "kind": "cascade",
+     "because": [
+      "model/results/gap_results_v4.json",
+      "sites/out/texas_freeze_2028.json",
+      "supply/labor/out/labor_balance.json",
+      "supply/transformers/out/transformers_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/screen/out/shocks_table.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 74,
+     "script": "supply/screen/build_shocks.py",
+     "path": "supply/screen/out/shocks_table.md",
+     "kind": "cascade",
+     "because": [
+      "model/results/gap_results_v4.json",
+      "sites/out/texas_freeze_2028.json",
+      "supply/labor/out/labor_balance.json",
+      "supply/transformers/out/transformers_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/transformers/out/transformers_balance.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 30,
+     "script": "supply/transformers/build_transformers.py",
+     "path": "supply/transformers/out/transformers_balance.json",
+     "kind": "stale on its own",
+     "because": []
+    }
+   ]
+  }
+ ],
+ "changed_back": [],
+ "order_issues": [
+  {
+   "n": 47,
+   "script": "supply/money/build_money.py",
+   "reads": "supply/dram/out/dram_balance.json",
+   "first_written_by": 52,
+   "writer": "supply/dram/build_dram.py",
+   "in_loop": true
+  },
+  {
+   "n": 50,
+   "script": "supply/labor/build_labor.py",
+   "reads": "model/results/gap_results_v4.json",
+   "first_written_by": 51,
+   "writer": "model/gap_model_v4.py",
+   "in_loop": true
+  },
+  {
+   "n": 57,
+   "script": "sites/site_ledger.py",
+   "reads": "sites/out/arrival_base_rates.json",
+   "first_written_by": 60,
+   "writer": "sites/arrival_rates.py",
+   "in_loop": true
+  },
+  {
+   "n": 57,
+   "script": "sites/site_ledger.py",
+   "reads": "sites/out/ontime_backtest.json",
+   "first_written_by": 58,
+   "writer": "sites/ontime_backtest.py",
+   "in_loop": true
+  },
+  {
+   "n": 57,
+   "script": "sites/site_ledger.py",
+   "reads": "sites/out/texas_freeze_2028.json",
+   "first_written_by": 59,
+   "writer": "sites/texas_freeze.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "catalog/out/audit_2027_2028.json",
+   "first_written_by": 109,
+   "writer": "catalog/build_audit_2027_2028.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "catalog/out/audit_2027_2028.md",
+   "first_written_by": 109,
+   "writer": "catalog/build_audit_2027_2028.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "chain/out/chain.json",
+   "first_written_by": 86,
+   "writer": "chain/build_chain.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "chain/out/chain_table.md",
+   "first_written_by": 86,
+   "writer": "chain/build_chain.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/credit/out/gpu_rent_check.json",
+   "first_written_by": 88,
+   "writer": "supply/credit/gpu_rent_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/credit/out/gpu_rent_check.md",
+   "first_written_by": 88,
+   "writer": "supply/credit/gpu_rent_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/signals_check.json",
+   "first_written_by": 98,
+   "writer": "supply/dram/signals_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/signals_check.md",
+   "first_written_by": 98,
+   "writer": "supply/dram/signals_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/street_check.json",
+   "first_written_by": 97,
+   "writer": "supply/dram/street_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/street_check.md",
+   "first_written_by": 97,
+   "writer": "supply/dram/street_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/avgo_check.json",
+   "first_written_by": 102,
+   "writer": "supply/power_street/avgo_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/avgo_check.md",
+   "first_written_by": 102,
+   "writer": "supply/power_street/avgo_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/book_check.json",
+   "first_written_by": 104,
+   "writer": "supply/power_street/book_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/book_check.md",
+   "first_written_by": 104,
+   "writer": "supply/power_street/book_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/guide_book.json",
+   "first_written_by": 106,
+   "writer": "supply/power_street/guide_book.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/guide_book.md",
+   "first_written_by": 106,
+   "writer": "supply/power_street/guide_book.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/ipp_check.json",
+   "first_written_by": 100,
+   "writer": "supply/power_street/ipp_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/ipp_check.md",
+   "first_written_by": 100,
+   "writer": "supply/power_street/ipp_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/nvda_check.json",
+   "first_written_by": 101,
+   "writer": "supply/power_street/nvda_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/nvda_check.md",
+   "first_written_by": 101,
+   "writer": "supply/power_street/nvda_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/turbine_check.json",
+   "first_written_by": 99,
+   "writer": "supply/power_street/turbine_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/turbine_check.md",
+   "first_written_by": 99,
+   "writer": "supply/power_street/turbine_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/vrt_check.json",
+   "first_written_by": 103,
+   "writer": "supply/power_street/vrt_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/vrt_check.md",
+   "first_written_by": 103,
+   "writer": "supply/power_street/vrt_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/rent/out/rent_balance.json",
+   "first_written_by": 85,
+   "writer": "supply/rent/build_rent.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/standby/out/pjm_backup_check.json",
+   "first_written_by": 87,
+   "writer": "supply/standby/pjm_backup_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/standby/out/pjm_backup_check.md",
+   "first_written_by": 87,
+   "writer": "supply/standby/pjm_backup_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 85,
+   "script": "supply/rent/build_rent.py",
+   "reads": "supply/optics/out/fiber_check.json",
+   "first_written_by": 93,
+   "writer": "supply/optics/fiber_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 85,
+   "script": "supply/rent/build_rent.py",
+   "reads": "supply/standby/out/pjm_backup_check.json",
+   "first_written_by": 87,
+   "writer": "supply/standby/pjm_backup_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "catalog/out/audit_2027_2028.json",
+   "first_written_by": 109,
+   "writer": "catalog/build_audit_2027_2028.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "catalog/out/audit_2027_2028.md",
+   "first_written_by": 109,
+   "writer": "catalog/build_audit_2027_2028.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/signals_check.json",
+   "first_written_by": 98,
+   "writer": "supply/dram/signals_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/signals_check.md",
+   "first_written_by": 98,
+   "writer": "supply/dram/signals_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/street_check.json",
+   "first_written_by": 97,
+   "writer": "supply/dram/street_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/street_check.md",
+   "first_written_by": 97,
+   "writer": "supply/dram/street_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/avgo_check.json",
+   "first_written_by": 102,
+   "writer": "supply/power_street/avgo_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/avgo_check.md",
+   "first_written_by": 102,
+   "writer": "supply/power_street/avgo_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/book_check.json",
+   "first_written_by": 104,
+   "writer": "supply/power_street/book_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/book_check.md",
+   "first_written_by": 104,
+   "writer": "supply/power_street/book_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/guide_book.json",
+   "first_written_by": 106,
+   "writer": "supply/power_street/guide_book.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/guide_book.md",
+   "first_written_by": 106,
+   "writer": "supply/power_street/guide_book.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/ipp_check.json",
+   "first_written_by": 100,
+   "writer": "supply/power_street/ipp_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/ipp_check.md",
+   "first_written_by": 100,
+   "writer": "supply/power_street/ipp_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/nvda_check.json",
+   "first_written_by": 101,
+   "writer": "supply/power_street/nvda_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/nvda_check.md",
+   "first_written_by": 101,
+   "writer": "supply/power_street/nvda_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/turbine_check.json",
+   "first_written_by": 99,
+   "writer": "supply/power_street/turbine_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/turbine_check.md",
+   "first_written_by": 99,
+   "writer": "supply/power_street/turbine_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/vrt_check.json",
+   "first_written_by": 103,
+   "writer": "supply/power_street/vrt_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/power_street/out/vrt_check.md",
+   "first_written_by": 103,
+   "writer": "supply/power_street/vrt_check.py",
+   "in_loop": true
+  }
+ ],
+ "loops": [
+  {
+   "scripts": [
+    "supply/money/build_money.py",
+    "supply/us_share/build_us_share.py",
+    "supply/labor/build_labor.py",
+    "model/gap_model_v4.py",
+    "supply/dram/build_dram.py"
+   ],
+   "links": [
+    {
+     "from": "supply/money/build_money.py",
+     "to": "supply/us_share/build_us_share.py",
+     "files": [
+      "supply/money/out/money_balance.json"
+     ]
+    },
+    {
+     "from": "supply/money/build_money.py",
+     "to": "model/gap_model_v4.py",
+     "files": [
+      "supply/money/out/money_balance.json"
+     ]
+    },
+    {
+     "from": "supply/money/build_money.py",
+     "to": "supply/dram/build_dram.py",
+     "files": [
+      "supply/money/out/money_balance.json"
+     ]
+    },
+    {
+     "from": "supply/us_share/build_us_share.py",
+     "to": "model/gap_model_v4.py",
+     "files": [
+      "supply/us_share/out/us_share_balance.json"
+     ]
+    },
+    {
+     "from": "supply/labor/build_labor.py",
+     "to": "model/gap_model_v4.py",
+     "files": [
+      "supply/labor/out/labor_balance.json"
+     ]
+    },
+    {
+     "from": "model/gap_model_v4.py",
+     "to": "supply/labor/build_labor.py",
+     "files": [
+      "model/results/gap_results_v4.json"
+     ]
+    },
+    {
+     "from": "model/gap_model_v4.py",
+     "to": "supply/dram/build_dram.py",
+     "files": [
+      "model/results/gap_results_v4.json"
+     ]
+    },
+    {
+     "from": "supply/dram/build_dram.py",
+     "to": "supply/money/build_money.py",
+     "files": [
+      "supply/dram/out/dram_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "scripts": [
+    "sites/site_ledger.py",
+    "sites/ontime_backtest.py",
+    "sites/texas_freeze.py",
+    "sites/arrival_rates.py"
+   ],
+   "links": [
+    {
+     "from": "sites/site_ledger.py",
+     "to": "sites/ontime_backtest.py",
+     "files": [
+      "sites/out/site_ledger.json",
+      "sites/out/site_ledger.tsv"
+     ]
+    },
+    {
+     "from": "sites/site_ledger.py",
+     "to": "sites/texas_freeze.py",
+     "files": [
+      "sites/out/site_ledger.json"
+     ]
+    },
+    {
+     "from": "sites/site_ledger.py",
+     "to": "sites/arrival_rates.py",
+     "files": [
+      "sites/out/site_ledger.json"
+     ]
+    },
+    {
+     "from": "sites/ontime_backtest.py",
+     "to": "sites/site_ledger.py",
+     "files": [
+      "sites/out/ontime_backtest.json"
+     ]
+    },
+    {
+     "from": "sites/ontime_backtest.py",
+     "to": "sites/arrival_rates.py",
+     "files": [
+      "sites/out/ontime_backtest.json"
+     ]
+    },
+    {
+     "from": "sites/texas_freeze.py",
+     "to": "sites/site_ledger.py",
+     "files": [
+      "sites/out/texas_freeze_2028.json"
+     ]
+    },
+    {
+     "from": "sites/arrival_rates.py",
+     "to": "sites/site_ledger.py",
+     "files": [
+      "sites/out/arrival_base_rates.json"
+     ]
+    }
+   ]
+  },
+  {
+   "scripts": [
+    "catalog/build_catalog.py",
+    "supply/rent/build_rent.py",
+    "chain/build_chain.py",
+    "supply/standby/pjm_backup_check.py",
+    "supply/credit/gpu_rent_check.py",
+    "supply/money/backlog_check.py",
+    "supply/money/lab_payer_check.py",
+    "supply/money/funding_check.py",
+    "supply/money/money_ladder.py",
+    "supply/optics/fiber_check.py",
+    "supply/dram/street_check.py",
+    "supply/dram/signals_check.py",
+    "supply/power_street/turbine_check.py",
+    "supply/power_street/ipp_check.py",
+    "supply/power_street/nvda_check.py",
+    "supply/power_street/avgo_check.py",
+    "supply/power_street/vrt_check.py",
+    "supply/power_street/book_check.py",
+    "recon/capex_guide_reading.py",
+    "supply/power_street/guide_book.py",
+    "catalog/build_audit_2027_2028.py"
+   ],
+   "links": [
+    {
+     "from": "catalog/build_catalog.py",
+     "to": "supply/rent/build_rent.py",
+     "files": [
+      "catalog/out/bottleneck_ledger.json"
+     ]
+    },
+    {
+     "from": "catalog/build_catalog.py",
+     "to": "catalog/build_audit_2027_2028.py",
+     "files": [
+      "catalog/out/bottleneck_ledger.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "chain/build_chain.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "supply/dram/street_check.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "supply/power_street/turbine_check.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "supply/power_street/ipp_check.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "supply/power_street/nvda_check.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "supply/power_street/avgo_check.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "supply/power_street/vrt_check.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "supply/power_street/book_check.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "supply/power_street/guide_book.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "catalog/build_audit_2027_2028.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "chain/build_chain.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "chain/out/chain.json",
+      "chain/out/chain_table.md"
+     ]
+    },
+    {
+     "from": "chain/build_chain.py",
+     "to": "supply/standby/pjm_backup_check.py",
+     "files": [
+      "chain/out/chain.json"
+     ]
+    },
+    {
+     "from": "chain/build_chain.py",
+     "to": "supply/credit/gpu_rent_check.py",
+     "files": [
+      "chain/out/chain.json"
+     ]
+    },
+    {
+     "from": "chain/build_chain.py",
+     "to": "supply/money/backlog_check.py",
+     "files": [
+      "chain/out/chain.json"
+     ]
+    },
+    {
+     "from": "chain/build_chain.py",
+     "to": "supply/money/lab_payer_check.py",
+     "files": [
+      "chain/out/chain.json"
+     ]
+    },
+    {
+     "from": "chain/build_chain.py",
+     "to": "supply/money/funding_check.py",
+     "files": [
+      "chain/out/chain.json"
+     ]
+    },
+    {
+     "from": "chain/build_chain.py",
+     "to": "supply/money/money_ladder.py",
+     "files": [
+      "chain/out/chain.json"
+     ]
+    },
+    {
+     "from": "chain/build_chain.py",
+     "to": "supply/optics/fiber_check.py",
+     "files": [
+      "chain/out/chain.json"
+     ]
+    },
+    {
+     "from": "supply/standby/pjm_backup_check.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/standby/out/pjm_backup_check.json",
+      "supply/standby/out/pjm_backup_check.md"
+     ]
+    },
+    {
+     "from": "supply/standby/pjm_backup_check.py",
+     "to": "supply/rent/build_rent.py",
+     "files": [
+      "supply/standby/out/pjm_backup_check.json"
+     ]
+    },
+    {
+     "from": "supply/credit/gpu_rent_check.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/credit/out/gpu_rent_check.json",
+      "supply/credit/out/gpu_rent_check.md"
+     ]
+    },
+    {
+     "from": "supply/credit/gpu_rent_check.py",
+     "to": "supply/money/backlog_check.py",
+     "files": [
+      "supply/credit/out/gpu_rent_check.json"
+     ]
+    },
+    {
+     "from": "supply/credit/gpu_rent_check.py",
+     "to": "supply/money/lab_payer_check.py",
+     "files": [
+      "supply/credit/out/gpu_rent_check.json"
+     ]
+    },
+    {
+     "from": "supply/credit/gpu_rent_check.py",
+     "to": "supply/money/money_ladder.py",
+     "files": [
+      "supply/credit/out/gpu_rent_check.json"
+     ]
+    },
+    {
+     "from": "supply/money/backlog_check.py",
+     "to": "supply/money/lab_payer_check.py",
+     "files": [
+      "supply/money/out/backlog_check.json"
+     ]
+    },
+    {
+     "from": "supply/money/backlog_check.py",
+     "to": "supply/money/money_ladder.py",
+     "files": [
+      "supply/money/out/backlog_check.json"
+     ]
+    },
+    {
+     "from": "supply/money/lab_payer_check.py",
+     "to": "supply/money/funding_check.py",
+     "files": [
+      "supply/money/out/lab_payer_check.json"
+     ]
+    },
+    {
+     "from": "supply/money/lab_payer_check.py",
+     "to": "supply/money/money_ladder.py",
+     "files": [
+      "supply/money/out/lab_payer_check.json"
+     ]
+    },
+    {
+     "from": "supply/money/funding_check.py",
+     "to": "supply/money/money_ladder.py",
+     "files": [
+      "supply/money/out/funding_check.json"
+     ]
+    },
+    {
+     "from": "supply/money/money_ladder.py",
+     "to": "supply/optics/fiber_check.py",
+     "files": [
+      "supply/money/out/money_ladder.json"
+     ]
+    },
+    {
+     "from": "supply/money/money_ladder.py",
+     "to": "recon/capex_guide_reading.py",
+     "files": [
+      "supply/money/out/money_ladder.json"
+     ]
+    },
+    {
+     "from": "supply/optics/fiber_check.py",
+     "to": "supply/rent/build_rent.py",
+     "files": [
+      "supply/optics/out/fiber_check.json"
+     ]
+    },
+    {
+     "from": "supply/dram/street_check.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/dram/out/street_check.json",
+      "supply/dram/out/street_check.md"
+     ]
+    },
+    {
+     "from": "supply/dram/street_check.py",
+     "to": "supply/dram/signals_check.py",
+     "files": [
+      "supply/dram/out/street_check.json"
+     ]
+    },
+    {
+     "from": "supply/dram/street_check.py",
+     "to": "supply/power_street/book_check.py",
+     "files": [
+      "supply/dram/out/street_check.json"
+     ]
+    },
+    {
+     "from": "supply/dram/street_check.py",
+     "to": "supply/power_street/guide_book.py",
+     "files": [
+      "supply/dram/out/street_check.json"
+     ]
+    },
+    {
+     "from": "supply/dram/signals_check.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/dram/out/signals_check.json",
+      "supply/dram/out/signals_check.md"
+     ]
+    },
+    {
+     "from": "supply/power_street/turbine_check.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/power_street/out/turbine_check.json",
+      "supply/power_street/out/turbine_check.md"
+     ]
+    },
+    {
+     "from": "supply/power_street/turbine_check.py",
+     "to": "supply/power_street/book_check.py",
+     "files": [
+      "supply/power_street/out/turbine_check.json"
+     ]
+    },
+    {
+     "from": "supply/power_street/ipp_check.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/power_street/out/ipp_check.json",
+      "supply/power_street/out/ipp_check.md"
+     ]
+    },
+    {
+     "from": "supply/power_street/ipp_check.py",
+     "to": "supply/power_street/book_check.py",
+     "files": [
+      "supply/power_street/out/ipp_check.json"
+     ]
+    },
+    {
+     "from": "supply/power_street/nvda_check.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/power_street/out/nvda_check.json",
+      "supply/power_street/out/nvda_check.md"
+     ]
+    },
+    {
+     "from": "supply/power_street/nvda_check.py",
+     "to": "supply/power_street/book_check.py",
+     "files": [
+      "supply/power_street/out/nvda_check.json"
+     ]
+    },
+    {
+     "from": "supply/power_street/nvda_check.py",
+     "to": "supply/power_street/guide_book.py",
+     "files": [
+      "supply/power_street/out/nvda_check.json"
+     ]
+    },
+    {
+     "from": "supply/power_street/avgo_check.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/power_street/out/avgo_check.json",
+      "supply/power_street/out/avgo_check.md"
+     ]
+    },
+    {
+     "from": "supply/power_street/avgo_check.py",
+     "to": "supply/power_street/book_check.py",
+     "files": [
+      "supply/power_street/out/avgo_check.json"
+     ]
+    },
+    {
+     "from": "supply/power_street/avgo_check.py",
+     "to": "supply/power_street/guide_book.py",
+     "files": [
+      "supply/power_street/out/avgo_check.json"
+     ]
+    },
+    {
+     "from": "supply/power_street/vrt_check.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/power_street/out/vrt_check.json",
+      "supply/power_street/out/vrt_check.md"
+     ]
+    },
+    {
+     "from": "supply/power_street/vrt_check.py",
+     "to": "supply/power_street/book_check.py",
+     "files": [
+      "supply/power_street/out/vrt_check.json"
+     ]
+    },
+    {
+     "from": "supply/power_street/book_check.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/power_street/out/book_check.json",
+      "supply/power_street/out/book_check.md"
+     ]
+    },
+    {
+     "from": "supply/power_street/book_check.py",
+     "to": "supply/power_street/guide_book.py",
+     "files": [
+      "supply/power_street/out/book_check.json"
+     ]
+    },
+    {
+     "from": "recon/capex_guide_reading.py",
+     "to": "supply/power_street/guide_book.py",
+     "files": [
+      "recon/out/capex_guide_reading.json"
+     ]
+    },
+    {
+     "from": "supply/power_street/guide_book.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/power_street/out/guide_book.json",
+      "supply/power_street/out/guide_book.md"
+     ]
+    },
+    {
+     "from": "catalog/build_audit_2027_2028.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "catalog/out/audit_2027_2028.json",
+      "catalog/out/audit_2027_2028.md"
+     ]
+    }
+   ]
+  }
+ ],
+ "dependency_order": [
+  "model/gap_model_v3.py",
+  "demand/openrouter_bridge.py",
+  "sites/epoch_sites.py",
+  "sites/site_rollup.py",
+  "sites/site_detail.py",
+  "gov/eia_region.py",
+  "gov/eia_dc.py",
+  "gov/eia861m_states.py",
+  "gov/steo_sales.py",
+  "gov/census_dc.py",
+  "gov/pjm_b9b.py",
+  "gov/gov_ledger.py",
+  "supply/census_imports/build_series.py",
+  "supply/census_imports/arrivals_to_gw.py",
+  "supply/accelerators/epoch_units.py",
+  "supply/accelerators/build_2027.py",
+  "supply/hbm/build_hbm.py",
+  "supply/logic_wafers/build_logic.py",
+  "supply/logic_wafers/run_sensitivity.py",
+  "supply/substrates/run_sensitivity.py",
+  "supply/turbines/build_turbines.py",
+  "supply/transformers/extract_census.py",
+  "supply/transformers/build_transformers.py",
+  "supply/grid/build_grid.py",
+  "gov/ercot_moo.py",
+  "gov/ercot_gen_forecast.py",
+  "gov/ercot_gis.py",
+  "gov/eia_pipeline.py",
+  "supply/us_share/extract_epoch_imports.py",
+  "supply/ai_share/build_ai_share.py",
+  "supply/facility_power/build_facility_power.py",
+  "supply/bridge_to_grid/build_bridge.py",
+  "supply/bridge_to_grid/check_hybrid_ercot.py",
+  "supply/labor/extract_state_customers.py",
+  "model/chip_inputs_v4.py",
+  "supply/money/build_money.py",
+  "supply/us_share/build_us_share.py",
+  "supply/labor/build_labor.py",
+  "model/gap_model_v4.py",
+  "supply/dram/build_dram.py",
+  "supply/us_share/bis_check.py",
+  "recon/build_recon.py",
+  "supply/chains/build_chains.py",
+  "sites/nerc_check.py",
+  "sites/site_ledger.py",
+  "sites/ontime_backtest.py",
+  "sites/texas_freeze.py",
+  "sites/arrival_rates.py",
+  "recon/mix_check.py",
+  "gov/ercot_side_run.py",
+  "supply/credit/build_credit.py",
+  "supply/credit/debt_by_site.py",
+  "supply/credit/market_check.py",
+  "supply/optics/build_optics.py",
+  "supply/racks/build_racks.py",
+  "supply/trackers/build_trackers.py",
+  "supply/standby/build_standby.py",
+  "supply/gas/build_gas.py",
+  "supply/binding_map/build_binding_map.py",
+  "supply/screen/build_screen.py",
+  "supply/screen/build_shocks.py",
+  "supply/grid/room_2029_2030.py",
+  "supply/grid/valley_link_check.py",
+  "supply/grid/risks_2029_2030.py",
+  "gov/nerc_margins.py",
+  "gov/pjm_newer_lists.py",
+  "gov/miso_spp_newer_lists.py",
+  "gov/doe_held_units.py",
+  "recon/weights_breakeven.py",
+  "catalog/build_catalog.py",
+  "supply/rent/build_rent.py",
+  "chain/build_chain.py",
+  "supply/standby/pjm_backup_check.py",
+  "supply/credit/gpu_rent_check.py",
+  "supply/money/backlog_check.py",
+  "supply/money/lab_payer_check.py",
+  "supply/money/funding_check.py",
+  "supply/money/money_ladder.py",
+  "supply/optics/fiber_check.py",
+  "supply/dram/street_check.py",
+  "supply/dram/signals_check.py",
+  "supply/power_street/turbine_check.py",
+  "supply/power_street/ipp_check.py",
+  "supply/power_street/nvda_check.py",
+  "supply/power_street/avgo_check.py",
+  "supply/power_street/vrt_check.py",
+  "supply/power_street/book_check.py",
+  "recon/capex_guide_reading.py",
+  "supply/power_street/guide_book.py",
+  "catalog/build_audit_2027_2028.py",
+  "supply/optics/fiber_gap_run.py",
+  "supply/labor/outside_check.py",
+  "supply/labor/mechanical_check.py",
+  "docgen/gen_rent_tab.py",
+  "docgen/gen_db_tab.py",
+  "docgen/gen_rent_chart.py",
+  "docgen/gen_summary_report.py",
+  "docgen/check_call_table.py"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "line": "pip install numpy pandas openpyxl",
+   "skip": "install",
+   "runs": []
+  },
+  {
+   "n": 2,
+   "line": "python3 model/gap_model_v3.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 3.5,
+     "changed": []
+    }
+   ],
+   "script": "model/gap_model_v3.py",
+   "reads": [],
+   "writes": [
+    "model/results/gap_results_v3.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 3,
+   "line": "python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": []
+    }
+   ],
+   "script": "demand/openrouter_bridge.py",
+   "reads": [
+    "demand/inputs/openrouter_soai2026.json"
+   ],
+   "writes": [
+    "demand/out/openrouter_bridge.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 4,
+   "line": "bash sites/fetch_epoch.sh data/epoch",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 5,
+   "line": "python3 -I sites/epoch_sites.py data/epoch sites/out/epoch_us_sites.tsv",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": []
+    }
+   ],
+   "script": "sites/epoch_sites.py",
+   "reads": [
+    "data/epoch_20261215/data_center_timelines.csv",
+    "data/epoch_20261215/data_centers.csv"
+   ],
+   "writes": [
+    "sites/out/epoch_us_sites.tsv"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 6,
+   "line": "python3 -I sites/site_rollup.py sites/out/epoch_us_sites.tsv data/epoch",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": []
+    }
+   ],
+   "script": "sites/site_rollup.py",
+   "reads": [
+    "sites/out/epoch_us_sites.tsv"
+   ],
+   "writes": [
+    "sites/out/epoch_us_sites_rollup.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 7,
+   "line": "python3 -I sites/site_detail.py sites/out/epoch_us_sites.tsv data/epoch sites/site_rollup.py sites/out/site_detail.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": []
+    }
+   ],
+   "script": "sites/site_detail.py",
+   "reads": [
+    "data/epoch_20261215/chip_types.csv",
+    "data/epoch_20261215/data_center_chip_quantities.csv",
+    "sites/out/epoch_us_sites.tsv",
+    "sites/site_rollup.py"
+   ],
+   "writes": [
+    "sites/out/site_detail.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 8,
+   "line": "bash gov/fetch_gov.sh data/gov",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 9,
+   "line": "python3 -I gov/eia_region.py data/gov/eia860m/oct2026.xlsx gov/out/eia_region.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 9.1,
+     "changed": []
+    }
+   ],
+   "script": "gov/eia_region.py",
+   "reads": [
+    "data/wp102_gov/eia860m/oct2026.xlsx"
+   ],
+   "writes": [
+    "gov/out/eia_region.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 10,
+   "line": "python3 -I gov/eia_dc.py data/gov/eia860m/oct2026.xlsx gov/out/eia_dc_candidates.tsv",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 8.9,
+     "changed": []
+    }
+   ],
+   "script": "gov/eia_dc.py",
+   "reads": [
+    "data/wp102_gov/eia860m/oct2026.xlsx"
+   ],
+   "writes": [
+    "gov/out/eia_dc_candidates.tsv"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 11,
+   "line": "python3 -I gov/eia861m_states.py data/gov/eia861m/sales_revenue.xlsx gov/out/eia861m_states.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 1.5,
+     "changed": []
+    }
+   ],
+   "script": "gov/eia861m_states.py",
+   "reads": [
+    "data/wp102_gov/eia861m/sales_revenue.xlsx"
+   ],
+   "writes": [
+    "gov/out/eia861m_states.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 12,
+   "line": "python3 -I gov/steo_sales.py data/gov/steo/STEO_m.xlsx gov/out/steo_sales.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 1.0,
+     "changed": []
+    }
+   ],
+   "script": "gov/steo_sales.py",
+   "reads": [
+    "data/wp102_gov/steo/STEO_m.xlsx"
+   ],
+   "writes": [
+    "gov/out/steo_sales.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 13,
+   "line": "python3 -I gov/census_dc.py data/gov/census/privsatime.xlsx gov/out/census_dc.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.3,
+     "changed": []
+    }
+   ],
+   "script": "gov/census_dc.py",
+   "reads": [
+    "data/wp102_gov/census/privsatime.xlsx"
+   ],
+   "writes": [
+    "gov/out/census_dc.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 14,
+   "line": "python3 -I gov/pjm_b9b.py data/gov/pjm_zone/total-load-adjustments-breakdown.xlsx gov/out/pjm_b9b.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.3,
+     "changed": []
+    }
+   ],
+   "script": "gov/pjm_b9b.py",
+   "reads": [
+    "data/wp102_gov/pjm_zone/total-load-adjustments-breakdown.xlsx"
+   ],
+   "writes": [
+    "gov/out/pjm_b9b.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 15,
+   "line": "python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": []
+    }
+   ],
+   "script": "gov/gov_ledger.py",
+   "reads": [
+    "gov/out/eia861m_states.json",
+    "gov/out/eia_region.json",
+    "gov/out/pjm_b9b.json",
+    "sites/out/epoch_us_sites.tsv",
+    "sites/site_rollup.py"
+   ],
+   "writes": [
+    "gov/out/gov_ledger.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 16,
+   "line": "supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 17,
+   "line": "python3 -I supply/census_imports/build_series.py data/census_ft900 supply/census_imports/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 55.9,
+     "changed": []
+    }
+   ],
+   "script": "supply/census_imports/build_series.py",
+   "reads": [
+    "data/wp102_ft900/2201/exh14.xlsx",
+    "data/wp102_ft900/2201/exh16a.xlsx",
+    "data/wp102_ft900/2201/exh1s.xlsx",
+    "data/wp102_ft900/2201/exh7.xlsx",
+    "data/wp102_ft900/2201/exh8.xlsx",
+    "data/wp102_ft900/2202/exh14.xlsx",
+    "data/wp102_ft900/2202/exh16a.xlsx",
+    "data/wp102_ft900/2202/exh1s.xlsx",
+    "data/wp102_ft900/2202/exh7.xlsx",
+    "data/wp102_ft900/2202/exh8.xlsx",
+    "data/wp102_ft900/2203/exh14.xlsx",
+    "data/wp102_ft900/2203/exh16a.xlsx",
+    "data/wp102_ft900/2203/exh1s.xlsx",
+    "data/wp102_ft900/2203/exh7.xlsx",
+    "data/wp102_ft900/2203/exh8.xlsx",
+    "data/wp102_ft900/2204/exh14.xlsx",
+    "data/wp102_ft900/2204/exh16a.xlsx",
+    "data/wp102_ft900/2204/exh1s.xlsx",
+    "data/wp102_ft900/2204/exh7.xlsx",
+    "data/wp102_ft900/2204/exh8.xlsx",
+    "data/wp102_ft900/2205/exh14.xlsx",
+    "data/wp102_ft900/2205/exh16a.xlsx",
+    "data/wp102_ft900/2205/exh1s.xlsx",
+    "data/wp102_ft900/2205/exh7.xlsx",
+    "data/wp102_ft900/2205/exh8.xlsx",
+    "data/wp102_ft900/2206/exh14.xlsx",
+    "data/wp102_ft900/2206/exh16a.xlsx",
+    "data/wp102_ft900/2206/exh1s.xlsx",
+    "data/wp102_ft900/2206/exh7.xlsx",
+    "data/wp102_ft900/2206/exh8.xlsx",
+    "data/wp102_ft900/2207/exh14.xlsx",
+    "data/wp102_ft900/2207/exh16a.xlsx",
+    "data/wp102_ft900/2207/exh1s.xlsx",
+    "data/wp102_ft900/2207/exh7.xlsx",
+    "data/wp102_ft900/2207/exh8.xlsx",
+    "data/wp102_ft900/2208/exh14.xlsx",
+    "data/wp102_ft900/2208/exh16a.xlsx",
+    "data/wp102_ft900/2208/exh1s.xlsx",
+    "data/wp102_ft900/2208/exh7.xlsx",
+    "data/wp102_ft900/2208/exh8.xlsx",
+    "data/wp102_ft900/2209/exh14.xlsx",
+    "data/wp102_ft900/2209/exh16a.xlsx",
+    "data/wp102_ft900/2209/exh1s.xlsx",
+    "data/wp102_ft900/2209/exh7.xlsx",
+    "data/wp102_ft900/2209/exh8.xlsx",
+    "data/wp102_ft900/2210/exh14.xlsx",
+    "data/wp102_ft900/2210/exh16a.xlsx",
+    "data/wp102_ft900/2210/exh1s.xlsx",
+    "data/wp102_ft900/2210/exh7.xlsx",
+    "data/wp102_ft900/2210/exh8.xlsx",
+    "data/wp102_ft900/2211/exh14.xlsx",
+    "data/wp102_ft900/2211/exh16a.xlsx",
+    "data/wp102_ft900/2211/exh1s.xlsx",
+    "data/wp102_ft900/2211/exh7.xlsx",
+    "data/wp102_ft900/2211/exh8.xlsx",
+    "data/wp102_ft900/2212/exh14.xlsx",
+    "data/wp102_ft900/2212/exh16a.xlsx",
+    "data/wp102_ft900/2212/exh1s.xlsx",
+    "data/wp102_ft900/2212/exh7.xlsx",
+    "data/wp102_ft900/2212/exh8.xlsx",
+    "data/wp102_ft900/2301/exh14.xlsx",
+    "data/wp102_ft900/2301/exh16a.xlsx",
+    "data/wp102_ft900/2301/exh1s.xlsx",
+    "data/wp102_ft900/2301/exh7.xlsx",
+    "data/wp102_ft900/2301/exh8.xlsx",
+    "data/wp102_ft900/2302/exh14.xlsx",
+    "data/wp102_ft900/2302/exh16a.xlsx",
+    "data/wp102_ft900/2302/exh1s.xlsx",
+    "data/wp102_ft900/2302/exh7.xlsx",
+    "data/wp102_ft900/2302/exh8.xlsx",
+    "data/wp102_ft900/2303/exh14.xlsx",
+    "data/wp102_ft900/2303/exh16a.xlsx",
+    "data/wp102_ft900/2303/exh1s.xlsx",
+    "data/wp102_ft900/2303/exh7.xlsx",
+    "data/wp102_ft900/2303/exh8.xlsx",
+    "data/wp102_ft900/2304/exh14.xlsx",
+    "data/wp102_ft900/2304/exh16a.xlsx",
+    "data/wp102_ft900/2304/exh1s.xlsx",
+    "data/wp102_ft900/2304/exh7.xlsx",
+    "data/wp102_ft900/2304/exh8.xlsx",
+    "data/wp102_ft900/2305/exh14.xlsx",
+    "data/wp102_ft900/2305/exh16a.xlsx",
+    "data/wp102_ft900/2305/exh1s.xlsx",
+    "data/wp102_ft900/2305/exh7.xlsx",
+    "data/wp102_ft900/2305/exh8.xlsx",
+    "data/wp102_ft900/2306/exh14.xlsx",
+    "data/wp102_ft900/2306/exh16a.xlsx",
+    "data/wp102_ft900/2306/exh1s.xlsx",
+    "data/wp102_ft900/2306/exh7.xlsx",
+    "data/wp102_ft900/2306/exh8.xlsx",
+    "data/wp102_ft900/2307/exh14.xlsx",
+    "data/wp102_ft900/2307/exh16a.xlsx",
+    "data/wp102_ft900/2307/exh1s.xlsx",
+    "data/wp102_ft900/2307/exh7.xlsx",
+    "data/wp102_ft900/2307/exh8.xlsx",
+    "data/wp102_ft900/2308/exh14.xlsx",
+    "data/wp102_ft900/2308/exh16a.xlsx",
+    "data/wp102_ft900/2308/exh1s.xlsx",
+    "data/wp102_ft900/2308/exh7.xlsx",
+    "data/wp102_ft900/2308/exh8.xlsx",
+    "data/wp102_ft900/2309/exh14.xlsx",
+    "data/wp102_ft900/2309/exh16a.xlsx",
+    "data/wp102_ft900/2309/exh1s.xlsx",
+    "data/wp102_ft900/2309/exh7.xlsx",
+    "data/wp102_ft900/2309/exh8.xlsx",
+    "data/wp102_ft900/2310/exh14.xlsx",
+    "data/wp102_ft900/2310/exh16a.xlsx",
+    "data/wp102_ft900/2310/exh1s.xlsx",
+    "data/wp102_ft900/2310/exh7.xlsx",
+    "data/wp102_ft900/2310/exh8.xlsx",
+    "data/wp102_ft900/2311/exh14.xlsx",
+    "data/wp102_ft900/2311/exh16a.xlsx",
+    "data/wp102_ft900/2311/exh1s.xlsx",
+    "data/wp102_ft900/2311/exh7.xlsx",
+    "data/wp102_ft900/2311/exh8.xlsx",
+    "data/wp102_ft900/2312/exh14.xlsx",
+    "data/wp102_ft900/2312/exh16a.xlsx",
+    "data/wp102_ft900/2312/exh1s.xlsx",
+    "data/wp102_ft900/2312/exh7.xlsx",
+    "data/wp102_ft900/2312/exh8.xlsx",
+    "data/wp102_ft900/2401/exh14.xlsx",
+    "data/wp102_ft900/2401/exh16a.xlsx",
+    "data/wp102_ft900/2401/exh1s.xlsx",
+    "data/wp102_ft900/2401/exh7.xlsx",
+    "data/wp102_ft900/2401/exh8.xlsx",
+    "data/wp102_ft900/2402/exh14.xlsx",
+    "data/wp102_ft900/2402/exh16a.xlsx",
+    "data/wp102_ft900/2402/exh1s.xlsx",
+    "data/wp102_ft900/2402/exh7.xlsx",
+    "data/wp102_ft900/2402/exh8.xlsx",
+    "data/wp102_ft900/2403/exh14.xlsx",
+    "data/wp102_ft900/2403/exh16a.xlsx",
+    "data/wp102_ft900/2403/exh1s.xlsx",
+    "data/wp102_ft900/2403/exh7.xlsx",
+    "data/wp102_ft900/2403/exh8.xlsx",
+    "data/wp102_ft900/2404/exh14.xlsx",
+    "data/wp102_ft900/2404/exh16a.xlsx",
+    "data/wp102_ft900/2404/exh1s.xlsx",
+    "data/wp102_ft900/2404/exh7.xlsx",
+    "data/wp102_ft900/2404/exh8.xlsx",
+    "data/wp102_ft900/2405/exh14.xlsx",
+    "data/wp102_ft900/2405/exh16a.xlsx",
+    "data/wp102_ft900/2405/exh1s.xlsx",
+    "data/wp102_ft900/2405/exh7.xlsx",
+    "data/wp102_ft900/2405/exh8.xlsx",
+    "data/wp102_ft900/2406/exh14.xlsx",
+    "data/wp102_ft900/2406/exh16a.xlsx",
+    "data/wp102_ft900/2406/exh1s.xlsx",
+    "data/wp102_ft900/2406/exh7.xlsx",
+    "data/wp102_ft900/2406/exh8.xlsx",
+    "data/wp102_ft900/2407/exh14.xlsx",
+    "data/wp102_ft900/2407/exh16a.xlsx",
+    "data/wp102_ft900/2407/exh1s.xlsx",
+    "data/wp102_ft900/2407/exh7.xlsx",
+    "data/wp102_ft900/2407/exh8.xlsx",
+    "data/wp102_ft900/2408/exh14.xlsx",
+    "data/wp102_ft900/2408/exh16a.xlsx",
+    "data/wp102_ft900/2408/exh1s.xlsx",
+    "data/wp102_ft900/2408/exh7.xlsx",
+    "data/wp102_ft900/2408/exh8.xlsx",
+    "data/wp102_ft900/2409/exh14.xlsx",
+    "data/wp102_ft900/2409/exh16a.xlsx",
+    "data/wp102_ft900/2409/exh1s.xlsx",
+    "data/wp102_ft900/2409/exh7.xlsx",
+    "data/wp102_ft900/2409/exh8.xlsx",
+    "data/wp102_ft900/2410/exh14.xlsx",
+    "data/wp102_ft900/2410/exh16a.xlsx",
+    "data/wp102_ft900/2410/exh1s.xlsx",
+    "data/wp102_ft900/2410/exh7.xlsx",
+    "data/wp102_ft900/2410/exh8.xlsx",
+    "data/wp102_ft900/2411/exh14.xlsx",
+    "data/wp102_ft900/2411/exh16a.xlsx",
+    "data/wp102_ft900/2411/exh1s.xlsx",
+    "data/wp102_ft900/2411/exh7.xlsx",
+    "data/wp102_ft900/2411/exh8.xlsx",
+    "data/wp102_ft900/2412/exh14.xlsx",
+    "data/wp102_ft900/2412/exh16a.xlsx",
+    "data/wp102_ft900/2412/exh1s.xlsx",
+    "data/wp102_ft900/2412/exh7.xlsx",
+    "data/wp102_ft900/2412/exh8.xlsx",
+    "data/wp102_ft900/2501/exh14.xlsx",
+    "data/wp102_ft900/2501/exh16a.xlsx",
+    "data/wp102_ft900/2501/exh1s.xlsx",
+    "data/wp102_ft900/2501/exh7.xlsx",
+    "data/wp102_ft900/2501/exh8.xlsx",
+    "data/wp102_ft900/2502/exh14.xlsx",
+    "data/wp102_ft900/2502/exh16a.xlsx",
+    "data/wp102_ft900/2502/exh1s.xlsx",
+    "data/wp102_ft900/2502/exh7.xlsx",
+    "data/wp102_ft900/2502/exh8.xlsx",
+    "data/wp102_ft900/2503/exh14.xlsx",
+    "data/wp102_ft900/2503/exh16a.xlsx",
+    "data/wp102_ft900/2503/exh1s.xlsx",
+    "data/wp102_ft900/2503/exh7.xlsx",
+    "data/wp102_ft900/2503/exh8.xlsx",
+    "data/wp102_ft900/2504/exh14.xlsx",
+    "data/wp102_ft900/2504/exh16a.xlsx",
+    "data/wp102_ft900/2504/exh1s.xlsx",
+    "data/wp102_ft900/2504/exh7.xlsx",
+    "data/wp102_ft900/2504/exh8.xlsx",
+    "data/wp102_ft900/2505/exh14.xlsx",
+    "data/wp102_ft900/2505/exh16a.xlsx",
+    "data/wp102_ft900/2505/exh1s.xlsx",
+    "data/wp102_ft900/2505/exh7.xlsx",
+    "data/wp102_ft900/2505/exh8.xlsx",
+    "data/wp102_ft900/2506/exh14.xlsx",
+    "data/wp102_ft900/2506/exh16a.xlsx",
+    "data/wp102_ft900/2506/exh1s.xlsx",
+    "data/wp102_ft900/2506/exh7.xlsx",
+    "data/wp102_ft900/2506/exh8.xlsx",
+    "data/wp102_ft900/2507/exh14.xlsx",
+    "data/wp102_ft900/2507/exh16a.xlsx",
+    "data/wp102_ft900/2507/exh1s.xlsx",
+    "data/wp102_ft900/2507/exh7.xlsx",
+    "data/wp102_ft900/2507/exh8.xlsx",
+    "data/wp102_ft900/2508/exh14.xlsx",
+    "data/wp102_ft900/2508/exh16a.xlsx",
+    "data/wp102_ft900/2508/exh1s.xlsx",
+    "data/wp102_ft900/2508/exh7.xlsx",
+    "data/wp102_ft900/2508/exh8.xlsx",
+    "data/wp102_ft900/2509/exh14.xlsx",
+    "data/wp102_ft900/2509/exh16a.xlsx",
+    "data/wp102_ft900/2509/exh1s.xlsx",
+    "data/wp102_ft900/2509/exh7.xlsx",
+    "data/wp102_ft900/2509/exh8.xlsx",
+    "data/wp102_ft900/2510/exh14.xlsx",
+    "data/wp102_ft900/2510/exh16a.xlsx",
+    "data/wp102_ft900/2510/exh1s.xlsx",
+    "data/wp102_ft900/2510/exh7.xlsx",
+    "data/wp102_ft900/2510/exh8.xlsx",
+    "data/wp102_ft900/2511/exh14.xlsx",
+    "data/wp102_ft900/2511/exh16a.xlsx",
+    "data/wp102_ft900/2511/exh1s.xlsx",
+    "data/wp102_ft900/2511/exh7.xlsx",
+    "data/wp102_ft900/2511/exh8.xlsx",
+    "data/wp102_ft900/2512/exh14.xlsx",
+    "data/wp102_ft900/2512/exh16a.xlsx",
+    "data/wp102_ft900/2512/exh1s.xlsx",
+    "data/wp102_ft900/2512/exh7.xlsx",
+    "data/wp102_ft900/2512/exh8.xlsx",
+    "data/wp102_ft900/2601/exh14.xlsx",
+    "data/wp102_ft900/2601/exh16a.xlsx",
+    "data/wp102_ft900/2601/exh1s.xlsx",
+    "data/wp102_ft900/2601/exh7.xlsx",
+    "data/wp102_ft900/2601/exh8.xlsx",
+    "data/wp102_ft900/2602/exh14.xlsx",
+    "data/wp102_ft900/2602/exh16a.xlsx",
+    "data/wp102_ft900/2602/exh1s.xlsx",
+    "data/wp102_ft900/2602/exh7.xlsx",
+    "data/wp102_ft900/2602/exh8.xlsx",
+    "data/wp102_ft900/2603/exh14.xlsx",
+    "data/wp102_ft900/2603/exh16a.xlsx",
+    "data/wp102_ft900/2603/exh1s.xlsx",
+    "data/wp102_ft900/2603/exh7.xlsx",
+    "data/wp102_ft900/2603/exh8.xlsx",
+    "data/wp102_ft900/2604/exh14.xlsx",
+    "data/wp102_ft900/2604/exh16a.xlsx",
+    "data/wp102_ft900/2604/exh1s.xlsx",
+    "data/wp102_ft900/2604/exh7.xlsx",
+    "data/wp102_ft900/2604/exh8.xlsx",
+    "data/wp102_ft900/2605/exh14.xlsx",
+    "data/wp102_ft900/2605/exh16a.xlsx",
+    "data/wp102_ft900/2605/exh1s.xlsx",
+    "data/wp102_ft900/2605/exh7.xlsx",
+    "data/wp102_ft900/2605/exh8.xlsx",
+    "data/wp102_ft900/2606/exh14.xlsx",
+    "data/wp102_ft900/2606/exh16a.xlsx",
+    "data/wp102_ft900/2606/exh1s.xlsx",
+    "data/wp102_ft900/2606/exh7.xlsx",
+    "data/wp102_ft900/2606/exh8.xlsx",
+    "data/wp102_ft900/2607/exh14.xlsx",
+    "data/wp102_ft900/2607/exh16a.xlsx",
+    "data/wp102_ft900/2607/exh1s.xlsx",
+    "data/wp102_ft900/2607/exh7.xlsx",
+    "data/wp102_ft900/2607/exh8.xlsx",
+    "data/wp102_ft900/2608/exh14.xlsx",
+    "data/wp102_ft900/2608/exh16a.xlsx",
+    "data/wp102_ft900/2608/exh1s.xlsx",
+    "data/wp102_ft900/2608/exh7.xlsx",
+    "data/wp102_ft900/2608/exh8.xlsx",
+    "data/wp102_ft900/2609/exh14.xlsx",
+    "data/wp102_ft900/2609/exh16a.xlsx",
+    "data/wp102_ft900/2609/exh1s.xlsx",
+    "data/wp102_ft900/2609/exh7.xlsx",
+    "data/wp102_ft900/2609/exh8.xlsx",
+    "data/wp102_ft900/2610/exh14.xlsx",
+    "data/wp102_ft900/2610/exh16a.xlsx",
+    "data/wp102_ft900/2610/exh1s.xlsx",
+    "data/wp102_ft900/2610/exh7.xlsx",
+    "data/wp102_ft900/2610/exh8.xlsx"
+   ],
+   "writes": [
+    "supply/census_imports/out/census_imports_monthly.csv",
+    "supply/census_imports/out/census_imports_monthly.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 18,
+   "line": "python3 -I supply/census_imports/arrivals_to_gw.py supply/census_imports/out/census_imports_monthly.json supply/census_imports/inputs/arrivals_assumptions.json supply/census_imports/out/arrivals_gw.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": []
+    }
+   ],
+   "script": "supply/census_imports/arrivals_to_gw.py",
+   "reads": [
+    "supply/census_imports/inputs/arrivals_assumptions.json",
+    "supply/census_imports/out/census_imports_monthly.json"
+   ],
+   "writes": [
+    "supply/census_imports/out/arrivals_gw.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 19,
+   "line": "bash supply/accelerators/fetch_epoch_chips.sh data/epoch_chips",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 20,
+   "line": "python3 -I supply/accelerators/epoch_units.py data/epoch_chips supply/accelerators/inputs/epoch_fill_assumptions.json supply/accelerators/out/epoch_rollup.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": []
+    }
+   ],
+   "script": "supply/accelerators/epoch_units.py",
+   "reads": [
+    "data/epoch_chips_20261218_s17/chip_types.csv",
+    "data/epoch_chips_20261218_s17/timelines_by_chip.csv",
+    "supply/accelerators/inputs/epoch_fill_assumptions.json"
+   ],
+   "writes": [
+    "supply/accelerators/out/epoch_rollup.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 21,
+   "line": "python3 -I supply/accelerators/build_2027.py supply/accelerators/out/epoch_rollup.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/plan_2027.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/accelerators/build_2027.py",
+   "reads": [
+    "supply/accelerators/inputs/plans_2027.json",
+    "supply/accelerators/out/epoch_rollup.json"
+   ],
+   "writes": [
+    "supply/accelerators/out/plan_2027.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 22,
+   "line": "python3 -I supply/hbm/build_hbm.py supply/accelerators/out/plan_2027.json supply/hbm/inputs/hbm_inputs.json supply/hbm/out/hbm_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/hbm/build_hbm.py",
+   "reads": [
+    "supply/accelerators/out/plan_2027.json",
+    "supply/hbm/inputs/hbm_inputs.json"
+   ],
+   "writes": [
+    "supply/hbm/out/hbm_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 23,
+   "line": "python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/epoch_rollup.json supply/logic_wafers/out/logic_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.8,
+     "changed": []
+    }
+   ],
+   "script": "supply/logic_wafers/build_logic.py",
+   "reads": [
+    "supply/accelerators/inputs/plans_2027.json",
+    "supply/accelerators/out/epoch_rollup.json",
+    "supply/logic_wafers/inputs/logic_inputs.json"
+   ],
+   "writes": [
+    "supply/logic_wafers/out/logic_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 24,
+   "line": "python3 -I supply/logic_wafers/run_sensitivity.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 18.6,
+     "changed": []
+    }
+   ],
+   "script": "supply/logic_wafers/run_sensitivity.py",
+   "reads": [
+    "supply/accelerators/inputs/plans_2027.json",
+    "supply/accelerators/out/epoch_rollup.json",
+    "supply/logic_wafers/build_logic.py",
+    "supply/logic_wafers/inputs/logic_inputs.json"
+   ],
+   "writes": [
+    "supply/logic_wafers/out/sensitivity.json",
+    "supply/logic_wafers/out/sensitivity.txt"
+   ],
+   "size_reads": 0,
+   "subprocess": [
+    "/usr/local/bin/python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/acce",
+    "/usr/local/bin/python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/acce",
+    "/usr/local/bin/python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/acce",
+    "/usr/local/bin/python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/acce",
+    "/usr/local/bin/python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/acce",
+    "/usr/local/bin/python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/acce"
+   ]
+  },
+  {
+   "n": 25,
+   "line": "python3 -I supply/substrates/run_sensitivity.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 4.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/substrates/run_sensitivity.py",
+   "reads": [
+    "model/chip_inputs_v4.py",
+    "model/inputs/chip_inputs_v4.json",
+    "supply/accelerators/out/plan_2027.json",
+    "supply/hbm/out/hbm_balance.json"
+   ],
+   "writes": [
+    "supply/substrates/out/sensitivity.json",
+    "supply/substrates/out/sensitivity.txt"
+   ],
+   "size_reads": 0,
+   "subprocess": [
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv"
+   ]
+  },
+  {
+   "n": 26,
+   "line": "python3 -I supply/turbines/build_turbines.py supply/turbines/inputs/turbines_inputs.json supply/turbines/out/turbines_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 1.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/turbines/build_turbines.py",
+   "reads": [
+    "supply/turbines/inputs/turbines_inputs.json"
+   ],
+   "writes": [
+    "supply/turbines/out/turbines_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 27,
+   "line": "mkdir -p data/m3_ws8 && for s in vsp nop uop; do curl -sS -f -o data/m3_ws8/naics$s.xlsx https://www.census.gov/manufacturing/m3/prel/historical_data/histshts/naics/naics$s.xlsx; done",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 28,
+   "line": "supply/census_imports/fetch_ft900.sh data/ft900_ws8 2212 2610",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 29,
+   "line": "python3 -I supply/transformers/extract_census.py data/m3_ws8 data/ft900_ws8 supply/transformers/inputs/census_extract.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 2.0,
+     "changed": []
+    }
+   ],
+   "script": "supply/transformers/extract_census.py",
+   "reads": [
+    "data/ft900_ws8/2212/exh8.xlsx",
+    "data/ft900_ws8/2312/exh8.xlsx",
+    "data/ft900_ws8/2412/exh8.xlsx",
+    "data/ft900_ws8/2512/exh8.xlsx",
+    "data/ft900_ws8/2610/exh8.xlsx",
+    "data/m3_ws8/naicsnop.xlsx",
+    "data/m3_ws8/naicsuop.xlsx",
+    "data/m3_ws8/naicsvsp.xlsx"
+   ],
+   "writes": [
+    "supply/transformers/inputs/census_extract.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 30,
+   "line": "python3 -I supply/transformers/build_transformers.py supply/transformers/inputs/transformers_inputs.json supply/transformers/out/transformers_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.4,
+     "changed": [
+      "supply/transformers/out/transformers_balance.json"
+     ]
+    }
+   ],
+   "script": "supply/transformers/build_transformers.py",
+   "reads": [
+    "supply/transformers/inputs/census_extract.json",
+    "supply/transformers/inputs/transformers_inputs.json",
+    "supply/turbines/out/turbines_balance.json"
+   ],
+   "writes": [
+    "supply/transformers/out/transformers_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 31,
+   "line": "python3 -I supply/grid/build_grid.py supply/grid/inputs/grid_inputs.json supply/grid/out/grid_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 1.4,
+     "changed": []
+    }
+   ],
+   "script": "supply/grid/build_grid.py",
+   "reads": [
+    "gov/out/eia861m_states.json",
+    "gov/out/gov_ledger.json",
+    "model/results/gap_results_v4_2.json",
+    "supply/census_imports/out/arrivals_gw.json",
+    "supply/grid/inputs/grid_inputs.json"
+   ],
+   "writes": [
+    "supply/grid/out/grid_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 32,
+   "line": "mkdir -p data/wp84_ercot && python3 -I -c \"import json,sys; print('\\n'.join(json.load(open(sys.argv[1]))['overviews'].values()))\" gov/inputs/ercot_llis_2026.json | while read u; do curl -sSL -o \"data/wp84_ercot/$(basename \"$u\")\" \"$u\"; done",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 33,
+   "line": "python3 -I gov/ercot_moo.py gov/inputs/ercot_llis_2026.json gov/out/ercot_large_load_monthly.json data/wp84_ercot/*.pdf",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.9,
+     "changed": []
+    }
+   ],
+   "script": "gov/ercot_moo.py",
+   "reads": [
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-April-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-August-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-February-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-Final-May-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-January-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-July-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-June-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-March-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-November-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-October-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-September.pdf",
+    "gov/inputs/ercot_llis_2026.json",
+    "supply/grid/out/grid_balance.json"
+   ],
+   "writes": [
+    "gov/out/ercot_large_load_monthly.json",
+    "gov/out/ercot_large_load_monthly.md"
+   ],
+   "size_reads": 0,
+   "subprocess": [
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-April-2026.pdf -",
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-August-2026.pdf -",
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-February-2026.pdf -",
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-Final-May-2026.pdf -",
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-January-2026.pdf -",
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-July-2026.pdf -"
+   ]
+  },
+  {
+   "n": 34,
+   "line": "mkdir -p data/wp85_ercot_cdr && for u in $(python3 -I -c \"import json,sys; d=json.load(open(sys.argv[1]))['sources']; print(' '.join(d[k]['url'] for k in ('dec2025_cdr','may2026','dec2026')))\" gov/inputs/ercot_gen_forecast.json); do curl -sSL -o \"data/wp85_ercot_cdr/$(basename \"$u\")\" \"$u\"; done",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 35,
+   "line": "python3 -I gov/ercot_gen_forecast.py gov/inputs/ercot_gen_forecast.json gov/out/ercot_gen_forecast.json data/wp85_ercot_cdr/CapacityDemandandReservesReport_December2025.xlsx data/wp85_ercot_cdr/Generation_Resource_Forecast_May2026.xlsx data/wp85_ercot_cdr/Generation_Resource_Forecast_December2026.xlsx data/wp84_ercot/*.pdf",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 2.2,
+     "changed": []
+    }
+   ],
+   "script": "gov/ercot_gen_forecast.py",
+   "reads": [
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-April-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-August-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-February-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-Final-May-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-January-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-July-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-June-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-March-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-November-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-October-2026.pdf",
+    "data/wp84_ercot/ERCOT-Monthly-Operational-Overview-September.pdf",
+    "data/wp85_ercot_cdr/CapacityDemandandReservesReport_December2025.xlsx",
+    "data/wp85_ercot_cdr/Generation_Resource_Forecast_December2026.xlsx",
+    "data/wp85_ercot_cdr/Generation_Resource_Forecast_May2026.xlsx",
+    "gov/inputs/ercot_gen_forecast.json",
+    "gov/out/ercot_large_load_monthly.json"
+   ],
+   "writes": [
+    "gov/out/ercot_gen_forecast.json",
+    "gov/out/ercot_gen_forecast.md"
+   ],
+   "size_reads": 0,
+   "subprocess": [
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-April-2026.pdf -",
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-August-2026.pdf -",
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-February-2026.pdf -",
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-Final-May-2026.pdf -",
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-January-2026.pdf -",
+    "pdftotext -layout data/wp84_ercot/ERCOT-Monthly-Operational-Overview-July-2026.pdf -"
+   ]
+  },
+  {
+   "n": 36,
+   "line": "mkdir -p data/wp86_ercot_gis && python3 -I -c \"import json,sys; [print(r['doc_id'], r['file']) for r in json.load(open(sys.argv[1]))['reports']]\" gov/inputs/ercot_gis.json | while read i f; do curl -sSL -o \"data/wp86_ercot_gis/$f\" \"https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=$i\"; done",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 37,
+   "line": "python3 -I gov/ercot_gis.py gov/inputs/ercot_gis.json gov/out/ercot_gis.json data/wp86_ercot_gis/GIS_Report_*.xlsx",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 4.3,
+     "changed": []
+    }
+   ],
+   "script": "gov/ercot_gis.py",
+   "reads": [
+    "data/wp86_ercot_gis/GIS_Report_April2026.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_August2026.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_December2025.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_February2026.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_January2026.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_July2026.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_Jun2026.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_March2026.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_May2026.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_November2025.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_November2026.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_October2026.xlsx",
+    "data/wp86_ercot_gis/GIS_Report_September2026.xlsx",
+    "gov/inputs/ercot_gis.json",
+    "gov/out/ercot_gen_forecast.json",
+    "supply/grid/out/grid_balance.json"
+   ],
+   "writes": [
+    "gov/out/ercot_gis.json",
+    "gov/out/ercot_gis.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 38,
+   "line": "mkdir -p data/wp87_eia860m && python3 -I -c \"import json,sys; [print(v['url']) for v in json.load(open(sys.argv[1]))['vintages']]\" gov/inputs/eia_pipeline.json | while read u; do curl -sSL -o \"data/wp87_eia860m/$(basename \"$u\")\" \"$u\"; done",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 39,
+   "line": "python3 -I gov/eia_pipeline.py gov/inputs/eia_pipeline.json gov/out/eia_pipeline.json supply/grid/out/grid_balance.json gov/out/ercot_gis.json data/wp87_eia860m/october_generator2024.xlsx data/wp87_eia860m/october_generator2025.xlsx data/wp87_eia860m/october_generator2026.xlsx",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 41.4,
+     "changed": []
+    }
+   ],
+   "script": "gov/eia_pipeline.py",
+   "reads": [
+    "data/wp87_eia860m/october_generator2024.xlsx",
+    "data/wp87_eia860m/october_generator2025.xlsx",
+    "data/wp87_eia860m/october_generator2026.xlsx",
+    "gov/inputs/eia_pipeline.json",
+    "gov/out/ercot_gis.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/power_street/inputs/ipp_street.json"
+   ],
+   "writes": [
+    "gov/out/eia_pipeline.json",
+    "gov/out/eia_pipeline.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 40,
+   "line": "bash supply/us_share/fetch_epoch_imports.sh data/epoch_imports",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 41,
+   "line": "python3 -I supply/us_share/extract_epoch_imports.py data/epoch_imports/ai_chip_trade_by_country.csv supply/accelerators/out/epoch_rollup.json supply/us_share/inputs/epoch_imports_extract.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/us_share/extract_epoch_imports.py",
+   "reads": [
+    "data/wp102_epoch_imports/ai_chip_trade_by_country.csv",
+    "supply/accelerators/out/epoch_rollup.json"
+   ],
+   "writes": [
+    "supply/us_share/inputs/epoch_imports_extract.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 42,
+   "line": "python3 -I supply/ai_share/build_ai_share.py supply/ai_share/inputs/ai_share_inputs.json model/results/gap_results_v4_4.json gov/out/gov_ledger.json supply/ai_share/out/ai_share_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.9,
+     "changed": []
+    }
+   ],
+   "script": "supply/ai_share/build_ai_share.py",
+   "reads": [
+    "gov/out/gov_ledger.json",
+    "model/results/gap_results_v4_4.json",
+    "supply/ai_share/inputs/ai_share_inputs.json"
+   ],
+   "writes": [
+    "supply/ai_share/out/ai_share_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 43,
+   "line": "python3 -I supply/facility_power/build_facility_power.py supply/facility_power/inputs/facility_power_inputs.json supply/accelerators/out/epoch_rollup.json supply/racks/inputs/racks_inputs.json supply/facility_power/out/facility_power_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 2.5,
+     "changed": []
+    }
+   ],
+   "script": "supply/facility_power/build_facility_power.py",
+   "reads": [
+    "supply/accelerators/out/epoch_rollup.json",
+    "supply/facility_power/inputs/facility_power_inputs.json",
+    "supply/racks/inputs/racks_inputs.json"
+   ],
+   "writes": [
+    "supply/facility_power/out/facility_power_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 44,
+   "line": "python3 -I supply/bridge_to_grid/build_bridge.py supply/bridge_to_grid/inputs/bridge_inputs.json supply/turbines/out/turbines_balance.json supply/bridge_to_grid/out/bridge_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 9.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/bridge_to_grid/build_bridge.py",
+   "reads": [
+    "supply/bridge_to_grid/inputs/bridge_inputs.json",
+    "supply/turbines/out/turbines_balance.json"
+   ],
+   "writes": [
+    "supply/bridge_to_grid/out/bridge_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 45,
+   "line": "python3 -I supply/bridge_to_grid/check_hybrid_ercot.py supply/bridge_to_grid/inputs/hybrid_check_inputs.json supply/grid/out/grid_balance.json supply/bridge_to_grid/out/bridge_balance.json supply/bridge_to_grid/out/hybrid_check_ercot.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.6,
+     "changed": []
+    }
+   ],
+   "script": "supply/bridge_to_grid/check_hybrid_ercot.py",
+   "reads": [
+    "supply/bridge_to_grid/inputs/hybrid_check_inputs.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/grid/out/grid_balance.json"
+   ],
+   "writes": [
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 46,
+   "line": "python3 -I supply/labor/extract_state_customers.py data/gov/eia861m/sales_revenue.xlsx supply/labor/inputs/state_customers.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 1.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/labor/extract_state_customers.py",
+   "reads": [
+    "data/wp102_gov/eia861m/sales_revenue.xlsx"
+   ],
+   "writes": [
+    "supply/labor/inputs/state_customers.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 47,
+   "line": "python3 -I supply/money/build_money.py supply/money/inputs/money_inputs.json model/results/chip_inputs_v4_1.json supply/hbm/out/hbm_balance.json supply/money/out/money_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 21.8,
+     "changed": []
+    }
+   ],
+   "script": "supply/money/build_money.py",
+   "reads": [
+    "model/results/chip_inputs_v4_1.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/hbm/out/hbm_balance.json",
+    "supply/money/inputs/money_inputs.json"
+   ],
+   "writes": [
+    "supply/money/out/money_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 48,
+   "line": "python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.3,
+     "changed": []
+    }
+   ],
+   "script": "model/chip_inputs_v4.py",
+   "reads": [
+    "model/inputs/chip_inputs_v4.json",
+    "supply/accelerators/out/plan_2027.json",
+    "supply/hbm/out/hbm_balance.json"
+   ],
+   "writes": [
+    "model/results/chip_inputs_v4.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 49,
+   "line": "python3 -I supply/us_share/build_us_share.py supply/us_share/inputs/us_share_inputs.json supply/us_share/inputs/epoch_imports_extract.json supply/us_share/out/us_share_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 3.8,
+     "changed": []
+    }
+   ],
+   "script": "supply/us_share/build_us_share.py",
+   "reads": [
+    "model/results/chip_inputs_v4.json",
+    "supply/money/out/money_balance.json",
+    "supply/us_share/inputs/epoch_imports_extract.json",
+    "supply/us_share/inputs/us_share_inputs.json"
+   ],
+   "writes": [
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 50,
+   "line": "python3 -I supply/labor/build_labor.py supply/labor/inputs/labor_inputs.json supply/labor/out/labor_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.3,
+     "changed": [
+      "supply/labor/out/labor_balance.json"
+     ]
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 0.3,
+     "changed": [],
+     "trigger": [
+      "model/results/gap_results_v4.json"
+     ]
+    }
+   ],
+   "script": "supply/labor/build_labor.py",
+   "reads": [
+    "model/results/gap_results_v4.json",
+    "sites/out/epoch_us_sites.tsv",
+    "supply/labor/inputs/labor_inputs.json",
+    "supply/labor/inputs/state_customers.json",
+    "supply/turbines/out/turbines_balance.json"
+   ],
+   "writes": [
+    "supply/labor/out/labor_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 51,
+   "line": "python3 -I model/gap_model_v4.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 97.8,
+     "changed": [
+      "model/results/gap_results_v4.json"
+     ]
+    }
+   ],
+   "script": "model/gap_model_v4.py",
+   "reads": [
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v3.json",
+    "model/results/gap_results_v4_0.json",
+    "model/results/gap_results_v4_1.json",
+    "model/results/gap_results_v4_10.json",
+    "model/results/gap_results_v4_2.json",
+    "model/results/gap_results_v4_3.json",
+    "model/results/gap_results_v4_4.json",
+    "model/results/gap_results_v4_5.json",
+    "model/results/gap_results_v4_6.json",
+    "model/results/gap_results_v4_7.json",
+    "model/results/gap_results_v4_8.json",
+    "model/results/gap_results_v4_9.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "model/results/gap_results_v4.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 52,
+   "line": "python3 -I supply/dram/build_dram.py supply/dram/inputs/dram_inputs.json supply/dram/out/dram_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 17.7,
+     "changed": []
+    }
+   ],
+   "script": "supply/dram/build_dram.py",
+   "reads": [
+    "model/results/gap_results_v4.json",
+    "supply/dram/inputs/dram_2030_inputs.json",
+    "supply/dram/inputs/dram_inputs.json",
+    "supply/hbm/out/hbm_balance.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/out/money_balance.json"
+   ],
+   "writes": [
+    "supply/dram/out/dram_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 53,
+   "line": "python3 -I supply/us_share/bis_check.py supply/us_share/inputs/bis_check_inputs.json supply/us_share/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 4.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/us_share/bis_check.py",
+   "reads": [
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/inputs/bis_check_inputs.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/us_share/out/bis_check.json",
+    "supply/us_share/out/bis_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 54,
+   "line": "python3 -I recon/build_recon.py recon/inputs/outside_reports.json model/results/gap_results_v4.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json recon/out/recon.json recon/out/scorecard.md",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 3.4,
+     "changed": []
+    }
+   ],
+   "script": "recon/build_recon.py",
+   "reads": [
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/out/money_balance.json"
+   ],
+   "writes": [
+    "recon/out/recon.json",
+    "recon/out/scorecard.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 55,
+   "line": "python3 -I supply/chains/build_chains.py supply/chains/inputs/chains_inputs.json supply/money/inputs/money_inputs.json supply/money/out/money_balance.json supply/us_share/inputs/us_share_inputs.json model/results/gap_results_v4.json supply/credit/inputs/credit_inputs.json supply/chains/out/chains_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 35.0,
+     "changed": []
+    }
+   ],
+   "script": "supply/chains/build_chains.py",
+   "reads": [
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "supply/chains/inputs/chains_inputs.json",
+    "supply/credit/inputs/credit_inputs.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/out/money_balance.json",
+    "supply/us_share/inputs/us_share_inputs.json"
+   ],
+   "writes": [
+    "supply/chains/out/chains_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 56,
+   "line": "python3 -I sites/nerc_check.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 60.0,
+     "changed": []
+    }
+   ],
+   "script": "sites/nerc_check.py",
+   "reads": [
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/recon.json",
+    "sites/inputs/nerc_area_forecasts.json",
+    "sites/inputs/utility_evidence.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/inputs/grid_inputs.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "sites/out/nerc_check.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 57,
+   "line": "python3 -I sites/site_ledger.py data/epoch",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": []
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": [],
+     "trigger": [
+      "sites/out/texas_freeze_2028.json"
+     ]
+    }
+   ],
+   "script": "sites/site_ledger.py",
+   "reads": [
+    "data/epoch_20261215/data_center_timelines.csv",
+    "data/epoch_20261215/data_centers.csv",
+    "model/results/gap_results_v4.json",
+    "recon/out/recon.json",
+    "sites/inputs/arrival_base_rates.json",
+    "sites/inputs/extra_sites.json",
+    "sites/inputs/onsite_permits.json",
+    "sites/inputs/utility_evidence.json",
+    "sites/out/arrival_base_rates.json",
+    "sites/out/epoch_us_sites.tsv",
+    "sites/out/nerc_check.json",
+    "sites/out/ontime_backtest.json",
+    "sites/out/texas_freeze_2028.json",
+    "sites/site_rollup.py",
+    "supply/chains/out/chains_balance.json",
+    "supply/grid/inputs/grid_inputs.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/turbines/out/turbines_balance.json"
+   ],
+   "writes": [
+    "report/site_ledger_2027.html",
+    "sites/out/site_ledger.json",
+    "sites/out/site_ledger.tsv"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 58,
+   "line": "python3 -I sites/ontime_backtest.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.2,
+     "changed": []
+    }
+   ],
+   "script": "sites/ontime_backtest.py",
+   "reads": [
+    "sites/inputs/arrival_base_rates.json",
+    "sites/inputs/ontime_backtest.json",
+    "sites/out/site_ledger.json",
+    "sites/out/site_ledger.tsv"
+   ],
+   "writes": [
+    "sites/out/ontime_backtest.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 59,
+   "line": "python3 -I sites/texas_freeze.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 148.1,
+     "changed": [
+      "sites/out/texas_freeze_2028.json"
+     ]
+    }
+   ],
+   "script": "sites/texas_freeze.py",
+   "reads": [
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/recon.json",
+    "sites/out/site_ledger.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "sites/out/texas_freeze_2028.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 60,
+   "line": "python3 -I sites/arrival_rates.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 53.4,
+     "changed": []
+    }
+   ],
+   "script": "sites/arrival_rates.py",
+   "reads": [
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/recon.json",
+    "sites/inputs/arrival_base_rates.json",
+    "sites/out/ontime_backtest.json",
+    "sites/out/site_ledger.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "sites/out/arrival_base_rates.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 61,
+   "line": "python3 -I sites/site_ledger.py data/epoch",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": []
+    }
+   ],
+   "script": "sites/site_ledger.py",
+   "reads": [
+    "data/epoch_20261215/data_center_timelines.csv",
+    "data/epoch_20261215/data_centers.csv",
+    "model/results/gap_results_v4.json",
+    "recon/out/recon.json",
+    "sites/inputs/arrival_base_rates.json",
+    "sites/inputs/extra_sites.json",
+    "sites/inputs/onsite_permits.json",
+    "sites/inputs/utility_evidence.json",
+    "sites/out/arrival_base_rates.json",
+    "sites/out/epoch_us_sites.tsv",
+    "sites/out/nerc_check.json",
+    "sites/out/ontime_backtest.json",
+    "sites/out/texas_freeze_2028.json",
+    "sites/site_rollup.py",
+    "supply/chains/out/chains_balance.json",
+    "supply/grid/inputs/grid_inputs.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/turbines/out/turbines_balance.json"
+   ],
+   "writes": [
+    "report/site_ledger_2027.html",
+    "sites/out/site_ledger.json",
+    "sites/out/site_ledger.tsv"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 62,
+   "line": "python3 -I recon/mix_check.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": []
+    }
+   ],
+   "script": "recon/mix_check.py",
+   "reads": [
+    "gov/out/pjm_b9b.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "sites/out/site_ledger.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/grid/inputs/grid_inputs.json",
+    "supply/grid/out/grid_balance.json"
+   ],
+   "writes": [
+    "recon/out/mix_check.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 63,
+   "line": "python3 -I gov/ercot_side_run.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 114.3,
+     "changed": [
+      "gov/out/ercot_side_run.json"
+     ]
+    }
+   ],
+   "script": "gov/ercot_side_run.py",
+   "reads": [
+    "gov/inputs/ercot_llis_2026.json",
+    "gov/out/eia861m_states.json",
+    "gov/out/gov_ledger.json",
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "model/results/gap_results_v4_2.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/recon.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/census_imports/out/arrivals_gw.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/build_grid.py",
+    "supply/grid/inputs/grid_inputs.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "gov/out/ercot_side_run.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 64,
+   "line": "python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 76.8,
+     "changed": []
+    }
+   ],
+   "script": "supply/credit/build_credit.py",
+   "reads": [
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "sites/out/arrival_base_rates.json",
+    "supply/credit/inputs/credit_inputs.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/out/money_balance.json"
+   ],
+   "writes": [
+    "supply/credit/out/credit_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 65,
+   "line": "python3 -I supply/credit/debt_by_site.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/credit/debt_by_site.py",
+   "reads": [
+    "sites/inputs/arrival_base_rates.json",
+    "sites/out/ontime_backtest.json",
+    "sites/out/site_ledger.json",
+    "sites/out/site_ledger.tsv",
+    "supply/credit/inputs/credit_inputs.json",
+    "supply/credit/inputs/debt_by_site.json",
+    "supply/credit/out/credit_balance.json"
+   ],
+   "writes": [
+    "supply/credit/out/debt_by_site.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 66,
+   "line": "python3 -I supply/credit/market_check.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": [
+      "supply/credit/out/market_check.json",
+      "supply/credit/out/market_check.md"
+     ]
+    }
+   ],
+   "script": "supply/credit/market_check.py",
+   "reads": [
+    "supply/credit/inputs/market_prices.json",
+    "supply/credit/out/credit_balance.json",
+    "supply/credit/out/debt_by_site.json"
+   ],
+   "writes": [
+    "supply/credit/out/market_check.json",
+    "supply/credit/out/market_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 67,
+   "line": "python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.4,
+     "changed": []
+    }
+   ],
+   "script": "supply/optics/build_optics.py",
+   "reads": [
+    "model/results/chip_inputs_v4.json",
+    "supply/money/out/money_balance.json",
+    "supply/optics/inputs/optics_inputs.json"
+   ],
+   "writes": [
+    "supply/optics/out/optics_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 68,
+   "line": "python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/racks/out/racks_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.4,
+     "changed": []
+    }
+   ],
+   "script": "supply/racks/build_racks.py",
+   "reads": [
+    "model/results/chip_inputs_v4.json",
+    "supply/money/out/money_balance.json",
+    "supply/racks/inputs/racks_inputs.json"
+   ],
+   "writes": [
+    "supply/racks/out/racks_balance.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 69,
+   "line": "python3 -I supply/trackers/build_trackers.py supply/trackers/inputs/trackers_inputs.json supply/trackers/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": []
+    }
+   ],
+   "script": "supply/trackers/build_trackers.py",
+   "reads": [
+    "gov/out/census_dc.json",
+    "gov/out/eia861m_states.json",
+    "gov/out/steo_sales.json",
+    "supply/census_imports/out/arrivals_gw.json",
+    "supply/labor/inputs/labor_inputs.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/trackers/inputs/trackers_inputs.json",
+    "supply/transformers/inputs/census_extract.json",
+    "supply/turbines/out/turbines_balance.json"
+   ],
+   "writes": [
+    "supply/trackers/out/trackers.json",
+    "supply/trackers/out/trackers_table.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 70,
+   "line": "python3 -I supply/standby/build_standby.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.3,
+     "changed": []
+    }
+   ],
+   "script": "supply/standby/build_standby.py",
+   "reads": [
+    "model/results/gap_results_v4.json",
+    "supply/standby/inputs/standby_inputs.json"
+   ],
+   "writes": [
+    "supply/standby/out/standby_balance.json",
+    "supply/standby/out/standby_table.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 71,
+   "line": "python3 -I supply/gas/build_gas.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/gas/build_gas.py",
+   "reads": [
+    "model/results/gap_results_v4.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/gas/inputs/gas_inputs.json",
+    "supply/turbines/out/turbines_balance.json"
+   ],
+   "writes": [
+    "supply/gas/out/gas_balance.json",
+    "supply/gas/out/gas_table.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 72,
+   "line": "python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": [
+      "supply/binding_map/out/binding_map.json",
+      "supply/binding_map/out/binding_map_table.md"
+     ]
+    }
+   ],
+   "script": "supply/binding_map/build_binding_map.py",
+   "reads": [
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "supply/accelerators/out/plan_2027.json",
+    "supply/gas/out/gas_balance.json",
+    "supply/hbm/out/hbm_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/optics/out/optics_balance.json",
+    "supply/racks/out/racks_balance.json",
+    "supply/standby/out/standby_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json"
+   ],
+   "writes": [
+    "supply/binding_map/out/binding_map.json",
+    "supply/binding_map/out/binding_map_table.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 73,
+   "line": "python3 -I supply/screen/build_screen.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 89.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/screen/build_screen.py",
+   "reads": [
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/recon.json",
+    "sites/out/site_ledger.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/gas/out/gas_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/screen/inputs/screen_inputs.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/screen/out/screen.json",
+    "supply/screen/out/screen_table.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 74,
+   "line": "python3 -I supply/screen/build_shocks.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 207.2,
+     "changed": [
+      "supply/screen/out/shocks.json",
+      "supply/screen/out/shocks_table.md"
+     ]
+    }
+   ],
+   "script": "supply/screen/build_shocks.py",
+   "reads": [
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/recon.json",
+    "sites/out/texas_freeze_2028.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/gas/out/gas_balance.json",
+    "supply/grid/inputs/grid_inputs.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/screen/inputs/screen_inputs.json",
+    "supply/screen/out/screen.json",
+    "supply/standby/out/standby_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/screen/out/shocks.json",
+    "supply/screen/out/shocks_table.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 75,
+   "line": "python3 -I supply/grid/room_2029_2030.py supply/grid/inputs/room_2029_2030_inputs.json supply/grid/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 583.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/grid/room_2029_2030.py",
+   "reads": [
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/recon.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/inputs/grid_inputs.json",
+    "supply/grid/inputs/room_2029_2030_inputs.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/screen/out/shocks.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/grid/out/room_2029_2030.json",
+    "supply/grid/out/room_2029_2030.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 76,
+   "line": "python3 -I supply/grid/valley_link_check.py supply/grid/inputs/valley_link_inputs.json supply/grid/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 88.9,
+     "changed": []
+    }
+   ],
+   "script": "supply/grid/valley_link_check.py",
+   "reads": [
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/recon.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/inputs/grid_inputs.json",
+    "supply/grid/inputs/valley_link_inputs.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/grid/out/valley_link_check.json",
+    "supply/grid/out/valley_link_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 77,
+   "line": "python3 -I supply/grid/risks_2029_2030.py supply/grid/inputs/room_2029_2030_inputs.json supply/grid/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 376.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/grid/risks_2029_2030.py",
+   "reads": [
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/recon.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/inputs/room_2029_2030_inputs.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/grid/out/room_2029_2030.json",
+    "supply/grid/out/valley_link_check.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/grid/out/risks_2029_2030.json",
+    "supply/grid/out/risks_2029_2030.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 78,
+   "line": "python3 -I gov/nerc_margins.py gov/inputs/nerc_margins.json gov/out/nerc_margins.json data/nerc_ltra_20261218/nerc_ltra_2025.pdf",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 72.9,
+     "changed": []
+    }
+   ],
+   "script": "gov/nerc_margins.py",
+   "reads": [
+    "data/nerc_ltra_20261218/nerc_ltra_2025.pdf",
+    "gov/inputs/nerc_margins.json",
+    "gov/out/eia_pipeline.json",
+    "gov/out/ercot_gen_forecast.json",
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/recon.json",
+    "sites/inputs/nerc_area_forecasts.json",
+    "sites/out/nerc_check.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/inputs/grid_inputs.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/grid/out/room_2029_2030.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "gov/out/nerc_margins.json",
+    "gov/out/nerc_margins.md"
+   ],
+   "size_reads": 0,
+   "subprocess": [
+    "pdftotext -layout data/nerc_ltra_20261218/nerc_ltra_2025.pdf -"
+   ]
+  },
+  {
+   "n": 79,
+   "line": "mkdir -p data/wp91_pjm && curl -sSL -o data/wp91_pjm/eit-request-status.xlsx https://www.pjm.com/-/media/DotCom/planning/services-requests/eit-request-status.xlsx",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 80,
+   "line": "python3 -I gov/pjm_newer_lists.py gov/inputs/pjm_newer_lists.json gov/out/pjm_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/wp91_pjm/eit-request-status.xlsx",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 6.2,
+     "changed": []
+    }
+   ],
+   "script": "gov/pjm_newer_lists.py",
+   "reads": [
+    "data/wp87_eia860m/october_generator2024.xlsx",
+    "data/wp87_eia860m/october_generator2025.xlsx",
+    "data/wp87_eia860m/october_generator2026.xlsx",
+    "data/wp91_pjm/eit-request-status.xlsx",
+    "gov/inputs/eia_pipeline.json",
+    "gov/inputs/pjm_newer_lists.json",
+    "gov/out/eia_pipeline.json",
+    "gov/out/nerc_margins.json"
+   ],
+   "writes": [
+    "gov/out/pjm_newer_lists.json",
+    "gov/out/pjm_newer_lists.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 81,
+   "line": "python3 -I gov/miso_spp_newer_lists.py gov/inputs/miso_spp_newer_lists.json gov/out/miso_spp_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218/nerc_ltra_2025.pdf",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 10.7,
+     "changed": []
+    }
+   ],
+   "script": "gov/miso_spp_newer_lists.py",
+   "reads": [
+    "data/nerc_ltra_20261218/nerc_ltra_2025.pdf",
+    "data/wp87_eia860m/october_generator2025.xlsx",
+    "data/wp87_eia860m/october_generator2026.xlsx",
+    "gov/inputs/eia_pipeline.json",
+    "gov/inputs/miso_spp_newer_lists.json",
+    "gov/out/eia_pipeline.json",
+    "gov/out/nerc_margins.json"
+   ],
+   "writes": [
+    "gov/out/miso_spp_newer_lists.json",
+    "gov/out/miso_spp_newer_lists.md"
+   ],
+   "size_reads": 0,
+   "subprocess": [
+    "pdftotext data/nerc_ltra_20261218/nerc_ltra_2025.pdf -"
+   ]
+  },
+  {
+   "n": 82,
+   "line": "python3 -I gov/doe_held_units.py gov/inputs/doe_held_units.json gov/out/doe_held_units.json gov/out/nerc_margins.json gov/out/pjm_newer_lists.json gov/out/miso_spp_newer_lists.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218 data/wp101_sweep",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 15.0,
+     "changed": []
+    }
+   ],
+   "script": "gov/doe_held_units.py",
+   "reads": [
+    "data/nerc_ltra_20261218/nerc_ltra_2025.pdf",
+    "data/nerc_ltra_20261218/nerc_sra_2026.pdf",
+    "data/nerc_ltra_20261218/nerc_wra_2026_2027.pdf",
+    "data/wp101_sweep/doe_co.html",
+    "data/wp101_sweep/doe_in.html",
+    "data/wp101_sweep/doe_mn.html",
+    "data/wp87_eia860m/october_generator2025.xlsx",
+    "data/wp87_eia860m/october_generator2026.xlsx",
+    "gov/inputs/doe_held_units.json",
+    "gov/inputs/eia_pipeline.json",
+    "gov/out/miso_spp_newer_lists.json",
+    "gov/out/nerc_margins.json",
+    "gov/out/pjm_newer_lists.json"
+   ],
+   "writes": [
+    "gov/out/doe_held_units.json",
+    "gov/out/doe_held_units.md"
+   ],
+   "size_reads": 0,
+   "subprocess": [
+    "pdftotext data/nerc_ltra_20261218/nerc_sra_2026.pdf -",
+    "pdftotext data/nerc_ltra_20261218/nerc_wra_2026_2027.pdf -",
+    "pdftotext data/nerc_ltra_20261218/nerc_ltra_2025.pdf -"
+   ]
+  },
+  {
+   "n": 83,
+   "line": "python3 -I recon/weights_breakeven.py recon/inputs/outside_reports.json model/results/gap_results_v4.json recon/out/recon.json model/gap_model_v4.py recon/out/weights_breakeven.json recon/out/weights_breakeven.md",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 8.8,
+     "changed": []
+    }
+   ],
+   "script": "recon/weights_breakeven.py",
+   "reads": [
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/recon.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "recon/out/weights_breakeven.json",
+    "recon/out/weights_breakeven.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 84,
+   "line": "python3 -I catalog/build_catalog.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.6,
+     "changed": [
+      "catalog/out/CATALOG.md",
+      "catalog/out/bottleneck_ledger.csv",
+      "catalog/out/bottleneck_ledger.json",
+      "catalog/out/catalog.json"
+     ]
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 0.5,
+     "changed": [],
+     "trigger": [
+      "catalog/out/audit_2027_2028.json",
+      "catalog/out/audit_2027_2028.md",
+      "supply/labor/out/labor_outside_check.json",
+      "supply/labor/out/labor_outside_check.md",
+      "supply/labor/out/mechanical_check.json",
+      "supply/labor/out/mechanical_check.md"
+     ]
+    }
+   ],
+   "script": "catalog/build_catalog.py",
+   "reads": [
+    "README.md",
+    "catalog/audit_inputs_2027_2028.json",
+    "catalog/build_audit_2027_2028.py",
+    "catalog/out/access_check.tsv",
+    "catalog/out/audit_2027_2028.json",
+    "catalog/out/audit_2027_2028.md",
+    "catalog/registry.json",
+    "chain/build_chain.py",
+    "chain/inputs/chain_inputs.json",
+    "chain/out/chain.json",
+    "chain/out/chain_table.md",
+    "demand/inputs/openrouter_soai2026.json",
+    "gov/census_dc.py",
+    "gov/doe_held_units.py",
+    "gov/eia861m_states.py",
+    "gov/eia_dc.py",
+    "gov/eia_peek.py",
+    "gov/eia_pipeline.py",
+    "gov/eia_region.py",
+    "gov/ercot_gen_forecast.py",
+    "gov/ercot_gis.py",
+    "gov/ercot_moo.py",
+    "gov/ercot_side_run.py",
+    "gov/fetch_gov.sh",
+    "gov/gov_ledger.py",
+    "gov/inputs/doe_held_units.json",
+    "gov/inputs/eia_pipeline.json",
+    "gov/inputs/ercot_gen_forecast.json",
+    "gov/inputs/ercot_gis.json",
+    "gov/inputs/ercot_llis_2026.json",
+    "gov/inputs/manual_facts.json",
+    "gov/inputs/miso_spp_newer_lists.json",
+    "gov/inputs/nerc_margins.json",
+    "gov/inputs/pjm_newer_lists.json",
+    "gov/miso_spp_newer_lists.py",
+    "gov/nerc_margins.py",
+    "gov/out/census_dc.json",
+    "gov/out/doe_held_units.json",
+    "gov/out/doe_held_units.md",
+    "gov/out/eia861m_states.json",
+    "gov/out/eia_dc_candidates.tsv",
+    "gov/out/eia_pipeline.json",
+    "gov/out/eia_pipeline.md",
+    "gov/out/eia_region.json",
+    "gov/out/ercot_gen_forecast.json",
+    "gov/out/ercot_gen_forecast.md",
+    "gov/out/ercot_gis.json",
+    "gov/out/ercot_gis.md",
+    "gov/out/ercot_large_load_monthly.json",
+    "gov/out/ercot_large_load_monthly.md",
+    "gov/out/ercot_side_run.json",
+    "gov/out/gov_ledger.json",
+    "gov/out/miso_spp_newer_lists.json",
+    "gov/out/miso_spp_newer_lists.md",
+    "gov/out/nerc_margins.json",
+    "gov/out/nerc_margins.md",
+    "gov/out/pjm_b9b.json",
+    "gov/out/pjm_newer_lists.json",
+    "gov/out/pjm_newer_lists.md",
+    "gov/out/steo_sales.json",
+    "gov/pjm_b9b.py",
+    "gov/pjm_ll.py",
+    "gov/pjm_mid.py",
+    "gov/pjm_newer_lists.py",
+    "gov/steo_sales.py",
+    "model/chip_inputs_v4.py",
+    "model/gap_model_v1.py",
+    "model/gap_model_v2.py",
+    "model/gap_model_v3.py",
+    "model/gap_model_v4.py",
+    "model/inputs/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4_0.json",
+    "model/results/chip_inputs_v4_1.json",
+    "model/results/gap_results_v4.json",
+    "rebuild/inputs/rebuild_inputs.json",
+    "rebuild/out/rebuild_check.json",
+    "rebuild/out/rebuild_check.md",
+    "rebuild/rebuild_check.py",
+    "rebuild/trace_run.py",
+    "recon/inputs/outside_reports.json",
+    "sites/inputs/arrival_base_rates.json",
+    "sites/inputs/extra_sites.json",
+    "sites/inputs/nerc_area_forecasts.json",
+    "sites/inputs/onsite_permits.json",
+    "sites/inputs/ontime_backtest.json",
+    "sites/inputs/utility_evidence.json",
+    "sites/nerc_check.py",
+    "sites/ontime_backtest.py",
+    "sites/out/arrival_base_rates.json",
+    "sites/out/nerc_check.json",
+    "sites/out/ontime_backtest.json",
+    "sites/out/site_detail.json",
+    "supply/accelerators/inputs/plans_2027.json",
+    "supply/ai_share/inputs/ai_share_inputs.json",
+    "supply/binding_map/out/binding_map.json",
+    "supply/bridge_to_grid/inputs/bridge_inputs.json",
+    "supply/census_imports/out/arrivals_gw.json",
+    "supply/census_imports/out/census_imports_monthly.csv",
+    "supply/chains/inputs/chains_inputs.json",
+    "supply/credit/build_credit.py",
+    "supply/credit/debt_by_site.py",
+    "supply/credit/gpu_rent_check.py",
+    "supply/credit/inputs/credit_inputs.json",
+    "supply/credit/inputs/debt_by_site.json",
+    "supply/credit/inputs/gpu_rent_inputs.json",
+    "supply/credit/inputs/market_prices.json",
+    "supply/credit/market_check.py",
+    "supply/credit/out/credit_balance.json",
+    "supply/credit/out/debt_by_site.json",
+    "supply/credit/out/gpu_rent_check.json",
+    "supply/credit/out/gpu_rent_check.md",
+    "supply/credit/out/market_check.json",
+    "supply/credit/out/market_check.md",
+    "supply/dram/build_dram.py",
+    "supply/dram/inputs/dram_2030_inputs.json",
+    "supply/dram/inputs/dram_inputs.json",
+    "supply/dram/inputs/memory_signals.json",
+    "supply/dram/inputs/memory_street.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/dram/out/signals_check.json",
+    "supply/dram/out/signals_check.md",
+    "supply/dram/out/street_check.json",
+    "supply/dram/out/street_check.md",
+    "supply/dram/signals_check.py",
+    "supply/dram/street_check.py",
+    "supply/facility_power/inputs/facility_power_inputs.json",
+    "supply/gas/build_gas.py",
+    "supply/gas/inputs/gas_inputs.json",
+    "supply/gas/out/gas_balance.json",
+    "supply/gas/out/gas_table.md",
+    "supply/grid/out/grid_balance.json",
+    "supply/hbm/inputs/hbm_inputs.json",
+    "supply/labor/inputs/labor_inputs.json",
+    "supply/labor/inputs/mechanical_inputs.json",
+    "supply/labor/inputs/outside_check_inputs.json",
+    "supply/labor/inputs/state_customers.json",
+    "supply/logic_wafers/inputs/logic_inputs.json",
+    "supply/money/inputs/backlog_inputs.json",
+    "supply/money/inputs/funding_inputs.json",
+    "supply/money/inputs/lab_payer_inputs.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/inputs/money_ladder_inputs.json",
+    "supply/optics/inputs/optics_inputs.json",
+    "supply/power_street/avgo_check.py",
+    "supply/power_street/book_check.py",
+    "supply/power_street/guide_book.py",
+    "supply/power_street/inputs/avgo_street.json",
+    "supply/power_street/inputs/book_inputs.json",
+    "supply/power_street/inputs/ipp_street.json",
+    "supply/power_street/inputs/nvda_street.json",
+    "supply/power_street/inputs/turbine_street.json",
+    "supply/power_street/inputs/vrt_street.json",
+    "supply/power_street/ipp_check.py",
+    "supply/power_street/nvda_check.py",
+    "supply/power_street/out/avgo_check.json",
+    "supply/power_street/out/avgo_check.md",
+    "supply/power_street/out/book_check.json",
+    "supply/power_street/out/book_check.md",
+    "supply/power_street/out/guide_book.json",
+    "supply/power_street/out/guide_book.md",
+    "supply/power_street/out/ipp_check.json",
+    "supply/power_street/out/ipp_check.md",
+    "supply/power_street/out/nvda_check.json",
+    "supply/power_street/out/nvda_check.md",
+    "supply/power_street/out/turbine_check.json",
+    "supply/power_street/out/turbine_check.md",
+    "supply/power_street/out/vrt_check.json",
+    "supply/power_street/out/vrt_check.md",
+    "supply/power_street/turbine_check.py",
+    "supply/power_street/vrt_check.py",
+    "supply/racks/inputs/racks_inputs.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/rent/out/rent_balance.json",
+    "supply/screen/build_screen.py",
+    "supply/screen/build_shocks.py",
+    "supply/screen/inputs/screen_inputs.json",
+    "supply/screen/out/screen.json",
+    "supply/screen/out/screen_table.md",
+    "supply/screen/out/shocks.json",
+    "supply/screen/out/shocks_table.md",
+    "supply/standby/build_standby.py",
+    "supply/standby/inputs/pjm_backup_inputs.json",
+    "supply/standby/inputs/standby_inputs.json",
+    "supply/standby/out/pjm_backup_check.json",
+    "supply/standby/out/pjm_backup_check.md",
+    "supply/standby/out/standby_balance.json",
+    "supply/standby/out/standby_table.md",
+    "supply/standby/pjm_backup_check.py",
+    "supply/substrates/inputs/substrate_facts.json",
+    "supply/trackers/out/trackers.json",
+    "supply/transformers/inputs/transformers_inputs.json",
+    "supply/turbines/inputs/turbines_inputs.json",
+    "supply/us_share/inputs/epoch_imports_extract.json",
+    "supply/us_share/inputs/us_share_inputs.json",
+    "supply/us_share/out/bis_check.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "catalog/out/CATALOG.md",
+    "catalog/out/bottleneck_ledger.csv",
+    "catalog/out/bottleneck_ledger.json",
+    "catalog/out/catalog.json"
+   ],
+   "size_reads": 140,
+   "subprocess": [
+    "git log -1 --format=%ad --date=short -- sites/",
+    "git log -1 --format=%ad --date=short -- sites/inputs/",
+    "git log -1 --format=%ad --date=short -- sites/inputs/arrival_base_rates.json sites/out/arrival_base_rates.json",
+    "git log -1 --format=%ad --date=short -- sites/ontime_backtest.py sites/inputs/ontime_backtest.json sites/out/ontime_backtest.json",
+    "git log -1 --format=%ad --date=short -- sites/nerc_check.py sites/inputs/nerc_area_forecasts.json sites/out/nerc_check.json",
+    "git log -1 --format=%ad --date=short -- gov/eia_dc.py gov/eia_peek.py gov/eia_region.py gov/out/eia_dc_candidates.tsv gov/out/eia_region.json"
+   ]
+  },
+  {
+   "n": 85,
+   "line": "python3 -I supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/rent/out/rent_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 13.9,
+     "changed": [
+      "supply/rent/out/rent_balance.json",
+      "supply/rent/out/rent_balance_raw.json"
+     ]
+    }
+   ],
+   "script": "supply/rent/build_rent.py",
+   "reads": [
+    "catalog/out/bottleneck_ledger.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "supply/credit/out/credit_balance.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/optics/out/fiber_check.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/standby/inputs/standby_inputs.json",
+    "supply/standby/out/pjm_backup_check.json",
+    "supply/standby/out/standby_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/rent/out/rent_balance.json",
+    "supply/rent/out/rent_balance_raw.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 86,
+   "line": "python3 -I chain/build_chain.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.3,
+     "changed": []
+    }
+   ],
+   "script": "chain/build_chain.py",
+   "reads": [
+    "chain/inputs/chain_inputs.json",
+    "demand/out/openrouter_bridge.json",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/out/recon.json",
+    "supply/accelerators/inputs/plans_2027.json",
+    "supply/accelerators/out/epoch_rollup.json",
+    "supply/accelerators/out/plan_2027.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/hbm/out/hbm_balance.json",
+    "supply/logic_wafers/inputs/logic_inputs.json",
+    "supply/logic_wafers/out/logic_balance.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/out/money_balance.json",
+    "supply/rent/out/rent_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "chain/out/chain.json",
+    "chain/out/chain_table.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 87,
+   "line": "python3 -I supply/standby/pjm_backup_check.py supply/standby/inputs/pjm_backup_inputs.json supply/standby/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.5,
+     "changed": []
+    }
+   ],
+   "script": "supply/standby/pjm_backup_check.py",
+   "reads": [
+    "chain/out/chain.json",
+    "model/results/gap_results_v4.json",
+    "supply/standby/build_standby.py",
+    "supply/standby/inputs/pjm_backup_inputs.json",
+    "supply/standby/inputs/standby_inputs.json",
+    "supply/standby/out/standby_balance.json"
+   ],
+   "writes": [
+    "supply/standby/out/pjm_backup_check.json",
+    "supply/standby/out/pjm_backup_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 88,
+   "line": "python3 -I supply/credit/gpu_rent_check.py supply/credit/inputs/gpu_rent_inputs.json supply/credit/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 5.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/credit/gpu_rent_check.py",
+   "reads": [
+    "chain/inputs/chain_inputs.json",
+    "chain/out/chain.json",
+    "model/chip_inputs_v4.py",
+    "model/gap_model_v4.py",
+    "model/inputs/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "supply/accelerators/out/plan_2027.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/credit/inputs/credit_inputs.json",
+    "supply/credit/inputs/gpu_rent_inputs.json",
+    "supply/credit/out/credit_balance.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/hbm/out/hbm_balance.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/out/money_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/credit/out/gpu_rent_check.json",
+    "supply/credit/out/gpu_rent_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 89,
+   "line": "python3 -I supply/money/backlog_check.py supply/money/inputs/backlog_inputs.json supply/money/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 5.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/money/backlog_check.py",
+   "reads": [
+    "chain/out/chain.json",
+    "model/chip_inputs_v4.py",
+    "model/gap_model_v4.py",
+    "model/inputs/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "supply/accelerators/out/plan_2027.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/credit/out/gpu_rent_check.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/hbm/out/hbm_balance.json",
+    "supply/money/inputs/backlog_inputs.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/out/money_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/money/out/backlog_check.json",
+    "supply/money/out/backlog_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 90,
+   "line": "python3 -I supply/money/lab_payer_check.py supply/money/inputs/lab_payer_inputs.json supply/money/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 8.4,
+     "changed": []
+    }
+   ],
+   "script": "supply/money/lab_payer_check.py",
+   "reads": [
+    "chain/out/chain.json",
+    "model/chip_inputs_v4.py",
+    "model/gap_model_v4.py",
+    "model/inputs/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "supply/accelerators/out/plan_2027.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/chains/inputs/chains_inputs.json",
+    "supply/credit/out/gpu_rent_check.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/hbm/out/hbm_balance.json",
+    "supply/money/inputs/lab_payer_inputs.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/out/backlog_check.json",
+    "supply/money/out/money_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/money/out/lab_payer_check.json",
+    "supply/money/out/lab_payer_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 91,
+   "line": "python3 -I supply/money/funding_check.py supply/money/inputs/funding_inputs.json supply/money/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 9.3,
+     "changed": []
+    }
+   ],
+   "script": "supply/money/funding_check.py",
+   "reads": [
+    "chain/out/chain.json",
+    "model/chip_inputs_v4.py",
+    "model/gap_model_v4.py",
+    "model/inputs/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/out/recon.json",
+    "supply/accelerators/out/plan_2027.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/hbm/out/hbm_balance.json",
+    "supply/money/inputs/funding_inputs.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/out/lab_payer_check.json",
+    "supply/money/out/money_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/money/out/funding_check.json",
+    "supply/money/out/funding_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 92,
+   "line": "python3 -I supply/money/money_ladder.py supply/money/inputs/money_ladder_inputs.json supply/money/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 174.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/money/money_ladder.py",
+   "reads": [
+    "chain/out/chain.json",
+    "model/chip_inputs_v4.py",
+    "model/gap_model_v4.py",
+    "model/inputs/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/out/recon.json",
+    "supply/accelerators/out/plan_2027.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/credit/out/gpu_rent_check.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/hbm/out/hbm_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/inputs/money_ladder_inputs.json",
+    "supply/money/out/backlog_check.json",
+    "supply/money/out/funding_check.json",
+    "supply/money/out/lab_payer_check.json",
+    "supply/money/out/money_balance.json",
+    "supply/screen/out/shocks.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/money/out/money_ladder.json",
+    "supply/money/out/money_ladder.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 93,
+   "line": "python3 -I supply/optics/fiber_check.py supply/optics/inputs/fiber_inputs.json supply/optics/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 1.7,
+     "changed": []
+    }
+   ],
+   "script": "supply/optics/fiber_check.py",
+   "reads": [
+    "chain/out/chain.json",
+    "supply/money/out/money_balance.json",
+    "supply/money/out/money_ladder.json",
+    "supply/optics/inputs/fiber_inputs.json",
+    "supply/optics/out/optics_balance.json"
+   ],
+   "writes": [
+    "supply/optics/out/fiber_check.json",
+    "supply/optics/out/fiber_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 94,
+   "line": "python3 -I supply/optics/fiber_gap_run.py supply/optics/inputs/fiber_inputs.json supply/optics/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 22.3,
+     "changed": []
+    }
+   ],
+   "script": "supply/optics/fiber_gap_run.py",
+   "reads": [
+    "chain/out/chain.json",
+    "model/gap_model_v4.py",
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/out/recon.json",
+    "sites/out/site_detail.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/money/out/money_ladder.json",
+    "supply/optics/inputs/fiber_inputs.json",
+    "supply/optics/out/fiber_check.json",
+    "supply/optics/out/optics_balance.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/optics/out/fiber_gap_run.json",
+    "supply/optics/out/fiber_gap_run.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 95,
+   "line": "python3 -I supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/rent/out/rent_balance.json",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 14.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/rent/build_rent.py",
+   "reads": [
+    "catalog/out/bottleneck_ledger.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "supply/credit/out/credit_balance.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/money/out/money_balance.json",
+    "supply/optics/out/fiber_check.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/standby/inputs/standby_inputs.json",
+    "supply/standby/out/pjm_backup_check.json",
+    "supply/standby/out/standby_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "supply/rent/out/rent_balance.json",
+    "supply/rent/out/rent_balance_raw.json"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 96,
+   "line": "python3 -I catalog/build_catalog.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.5,
+     "changed": [
+      "catalog/out/catalog.json"
+     ]
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 0.5,
+     "changed": [],
+     "trigger": [
+      "catalog/out/audit_2027_2028.json",
+      "catalog/out/audit_2027_2028.md",
+      "supply/labor/out/labor_outside_check.json",
+      "supply/labor/out/labor_outside_check.md",
+      "supply/labor/out/mechanical_check.json",
+      "supply/labor/out/mechanical_check.md"
+     ]
+    }
+   ],
+   "script": "catalog/build_catalog.py",
+   "reads": [
+    "README.md",
+    "catalog/audit_inputs_2027_2028.json",
+    "catalog/build_audit_2027_2028.py",
+    "catalog/out/access_check.tsv",
+    "catalog/out/audit_2027_2028.json",
+    "catalog/out/audit_2027_2028.md",
+    "catalog/registry.json",
+    "chain/build_chain.py",
+    "chain/inputs/chain_inputs.json",
+    "chain/out/chain.json",
+    "chain/out/chain_table.md",
+    "demand/inputs/openrouter_soai2026.json",
+    "gov/census_dc.py",
+    "gov/doe_held_units.py",
+    "gov/eia861m_states.py",
+    "gov/eia_dc.py",
+    "gov/eia_peek.py",
+    "gov/eia_pipeline.py",
+    "gov/eia_region.py",
+    "gov/ercot_gen_forecast.py",
+    "gov/ercot_gis.py",
+    "gov/ercot_moo.py",
+    "gov/ercot_side_run.py",
+    "gov/fetch_gov.sh",
+    "gov/gov_ledger.py",
+    "gov/inputs/doe_held_units.json",
+    "gov/inputs/eia_pipeline.json",
+    "gov/inputs/ercot_gen_forecast.json",
+    "gov/inputs/ercot_gis.json",
+    "gov/inputs/ercot_llis_2026.json",
+    "gov/inputs/manual_facts.json",
+    "gov/inputs/miso_spp_newer_lists.json",
+    "gov/inputs/nerc_margins.json",
+    "gov/inputs/pjm_newer_lists.json",
+    "gov/miso_spp_newer_lists.py",
+    "gov/nerc_margins.py",
+    "gov/out/census_dc.json",
+    "gov/out/doe_held_units.json",
+    "gov/out/doe_held_units.md",
+    "gov/out/eia861m_states.json",
+    "gov/out/eia_dc_candidates.tsv",
+    "gov/out/eia_pipeline.json",
+    "gov/out/eia_pipeline.md",
+    "gov/out/eia_region.json",
+    "gov/out/ercot_gen_forecast.json",
+    "gov/out/ercot_gen_forecast.md",
+    "gov/out/ercot_gis.json",
+    "gov/out/ercot_gis.md",
+    "gov/out/ercot_large_load_monthly.json",
+    "gov/out/ercot_large_load_monthly.md",
+    "gov/out/ercot_side_run.json",
+    "gov/out/gov_ledger.json",
+    "gov/out/miso_spp_newer_lists.json",
+    "gov/out/miso_spp_newer_lists.md",
+    "gov/out/nerc_margins.json",
+    "gov/out/nerc_margins.md",
+    "gov/out/pjm_b9b.json",
+    "gov/out/pjm_newer_lists.json",
+    "gov/out/pjm_newer_lists.md",
+    "gov/out/steo_sales.json",
+    "gov/pjm_b9b.py",
+    "gov/pjm_ll.py",
+    "gov/pjm_mid.py",
+    "gov/pjm_newer_lists.py",
+    "gov/steo_sales.py",
+    "model/chip_inputs_v4.py",
+    "model/gap_model_v1.py",
+    "model/gap_model_v2.py",
+    "model/gap_model_v3.py",
+    "model/gap_model_v4.py",
+    "model/inputs/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4_0.json",
+    "model/results/chip_inputs_v4_1.json",
+    "model/results/gap_results_v4.json",
+    "rebuild/inputs/rebuild_inputs.json",
+    "rebuild/out/rebuild_check.json",
+    "rebuild/out/rebuild_check.md",
+    "rebuild/rebuild_check.py",
+    "rebuild/trace_run.py",
+    "recon/inputs/outside_reports.json",
+    "sites/inputs/arrival_base_rates.json",
+    "sites/inputs/extra_sites.json",
+    "sites/inputs/nerc_area_forecasts.json",
+    "sites/inputs/onsite_permits.json",
+    "sites/inputs/ontime_backtest.json",
+    "sites/inputs/utility_evidence.json",
+    "sites/nerc_check.py",
+    "sites/ontime_backtest.py",
+    "sites/out/arrival_base_rates.json",
+    "sites/out/nerc_check.json",
+    "sites/out/ontime_backtest.json",
+    "sites/out/site_detail.json",
+    "supply/accelerators/inputs/plans_2027.json",
+    "supply/ai_share/inputs/ai_share_inputs.json",
+    "supply/binding_map/out/binding_map.json",
+    "supply/bridge_to_grid/inputs/bridge_inputs.json",
+    "supply/census_imports/out/arrivals_gw.json",
+    "supply/census_imports/out/census_imports_monthly.csv",
+    "supply/chains/inputs/chains_inputs.json",
+    "supply/credit/build_credit.py",
+    "supply/credit/debt_by_site.py",
+    "supply/credit/gpu_rent_check.py",
+    "supply/credit/inputs/credit_inputs.json",
+    "supply/credit/inputs/debt_by_site.json",
+    "supply/credit/inputs/gpu_rent_inputs.json",
+    "supply/credit/inputs/market_prices.json",
+    "supply/credit/market_check.py",
+    "supply/credit/out/credit_balance.json",
+    "supply/credit/out/debt_by_site.json",
+    "supply/credit/out/gpu_rent_check.json",
+    "supply/credit/out/gpu_rent_check.md",
+    "supply/credit/out/market_check.json",
+    "supply/credit/out/market_check.md",
+    "supply/dram/build_dram.py",
+    "supply/dram/inputs/dram_2030_inputs.json",
+    "supply/dram/inputs/dram_inputs.json",
+    "supply/dram/inputs/memory_signals.json",
+    "supply/dram/inputs/memory_street.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/dram/out/signals_check.json",
+    "supply/dram/out/signals_check.md",
+    "supply/dram/out/street_check.json",
+    "supply/dram/out/street_check.md",
+    "supply/dram/signals_check.py",
+    "supply/dram/street_check.py",
+    "supply/facility_power/inputs/facility_power_inputs.json",
+    "supply/gas/build_gas.py",
+    "supply/gas/inputs/gas_inputs.json",
+    "supply/gas/out/gas_balance.json",
+    "supply/gas/out/gas_table.md",
+    "supply/grid/out/grid_balance.json",
+    "supply/hbm/inputs/hbm_inputs.json",
+    "supply/labor/inputs/labor_inputs.json",
+    "supply/labor/inputs/mechanical_inputs.json",
+    "supply/labor/inputs/outside_check_inputs.json",
+    "supply/labor/inputs/state_customers.json",
+    "supply/logic_wafers/inputs/logic_inputs.json",
+    "supply/money/inputs/backlog_inputs.json",
+    "supply/money/inputs/funding_inputs.json",
+    "supply/money/inputs/lab_payer_inputs.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/inputs/money_ladder_inputs.json",
+    "supply/optics/inputs/optics_inputs.json",
+    "supply/power_street/avgo_check.py",
+    "supply/power_street/book_check.py",
+    "supply/power_street/guide_book.py",
+    "supply/power_street/inputs/avgo_street.json",
+    "supply/power_street/inputs/book_inputs.json",
+    "supply/power_street/inputs/ipp_street.json",
+    "supply/power_street/inputs/nvda_street.json",
+    "supply/power_street/inputs/turbine_street.json",
+    "supply/power_street/inputs/vrt_street.json",
+    "supply/power_street/ipp_check.py",
+    "supply/power_street/nvda_check.py",
+    "supply/power_street/out/avgo_check.json",
+    "supply/power_street/out/avgo_check.md",
+    "supply/power_street/out/book_check.json",
+    "supply/power_street/out/book_check.md",
+    "supply/power_street/out/guide_book.json",
+    "supply/power_street/out/guide_book.md",
+    "supply/power_street/out/ipp_check.json",
+    "supply/power_street/out/ipp_check.md",
+    "supply/power_street/out/nvda_check.json",
+    "supply/power_street/out/nvda_check.md",
+    "supply/power_street/out/turbine_check.json",
+    "supply/power_street/out/turbine_check.md",
+    "supply/power_street/out/vrt_check.json",
+    "supply/power_street/out/vrt_check.md",
+    "supply/power_street/turbine_check.py",
+    "supply/power_street/vrt_check.py",
+    "supply/racks/inputs/racks_inputs.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/rent/out/rent_balance.json",
+    "supply/screen/build_screen.py",
+    "supply/screen/build_shocks.py",
+    "supply/screen/inputs/screen_inputs.json",
+    "supply/screen/out/screen.json",
+    "supply/screen/out/screen_table.md",
+    "supply/screen/out/shocks.json",
+    "supply/screen/out/shocks_table.md",
+    "supply/standby/build_standby.py",
+    "supply/standby/inputs/pjm_backup_inputs.json",
+    "supply/standby/inputs/standby_inputs.json",
+    "supply/standby/out/pjm_backup_check.json",
+    "supply/standby/out/pjm_backup_check.md",
+    "supply/standby/out/standby_balance.json",
+    "supply/standby/out/standby_table.md",
+    "supply/standby/pjm_backup_check.py",
+    "supply/substrates/inputs/substrate_facts.json",
+    "supply/trackers/out/trackers.json",
+    "supply/transformers/inputs/transformers_inputs.json",
+    "supply/turbines/inputs/turbines_inputs.json",
+    "supply/us_share/inputs/epoch_imports_extract.json",
+    "supply/us_share/inputs/us_share_inputs.json",
+    "supply/us_share/out/bis_check.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "catalog/out/CATALOG.md",
+    "catalog/out/bottleneck_ledger.csv",
+    "catalog/out/bottleneck_ledger.json",
+    "catalog/out/catalog.json"
+   ],
+   "size_reads": 140,
+   "subprocess": [
+    "git log -1 --format=%ad --date=short -- sites/",
+    "git log -1 --format=%ad --date=short -- sites/inputs/",
+    "git log -1 --format=%ad --date=short -- sites/inputs/arrival_base_rates.json sites/out/arrival_base_rates.json",
+    "git log -1 --format=%ad --date=short -- sites/ontime_backtest.py sites/inputs/ontime_backtest.json sites/out/ontime_backtest.json",
+    "git log -1 --format=%ad --date=short -- sites/nerc_check.py sites/inputs/nerc_area_forecasts.json sites/out/nerc_check.json",
+    "git log -1 --format=%ad --date=short -- gov/eia_dc.py gov/eia_peek.py gov/eia_region.py gov/out/eia_dc_candidates.tsv gov/out/eia_region.json"
+   ]
+  },
+  {
+   "n": 97,
+   "line": "python3 -I supply/dram/street_check.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/dram/street_check.py",
+   "reads": [
+    "supply/dram/inputs/memory_street.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/rent/out/rent_balance.json"
+   ],
+   "writes": [
+    "supply/dram/out/street_check.json",
+    "supply/dram/out/street_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 98,
+   "line": "python3 -I supply/dram/signals_check.py supply/dram/inputs/memory_signals.json supply/dram/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": []
+    }
+   ],
+   "script": "supply/dram/signals_check.py",
+   "reads": [
+    "supply/dram/inputs/dram_inputs.json",
+    "supply/dram/inputs/memory_signals.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/dram/out/street_check.json"
+   ],
+   "writes": [
+    "supply/dram/out/signals_check.json",
+    "supply/dram/out/signals_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 99,
+   "line": "python3 -I supply/power_street/turbine_check.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/power_street/turbine_check.py",
+   "reads": [
+    "supply/power_street/inputs/turbine_street.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/rent/out/rent_balance.json"
+   ],
+   "writes": [
+    "supply/power_street/out/turbine_check.json",
+    "supply/power_street/out/turbine_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 100,
+   "line": "python3 -I supply/power_street/ipp_check.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 1.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/power_street/ipp_check.py",
+   "reads": [
+    "supply/power_street/inputs/ipp_street.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/rent/out/rent_balance.json"
+   ],
+   "writes": [
+    "supply/power_street/out/ipp_check.json",
+    "supply/power_street/out/ipp_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 101,
+   "line": "python3 -I supply/power_street/nvda_check.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/power_street/nvda_check.py",
+   "reads": [
+    "supply/money/out/money_balance.json",
+    "supply/power_street/inputs/nvda_street.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/rent/out/rent_balance.json"
+   ],
+   "writes": [
+    "supply/power_street/out/nvda_check.json",
+    "supply/power_street/out/nvda_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 102,
+   "line": "python3 -I supply/power_street/avgo_check.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/power_street/avgo_check.py",
+   "reads": [
+    "supply/money/out/money_balance.json",
+    "supply/power_street/inputs/avgo_street.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/rent/out/rent_balance.json"
+   ],
+   "writes": [
+    "supply/power_street/out/avgo_check.json",
+    "supply/power_street/out/avgo_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 103,
+   "line": "python3 -I supply/power_street/vrt_check.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/power_street/vrt_check.py",
+   "reads": [
+    "model/results/gap_results_v4.json",
+    "supply/power_street/inputs/vrt_street.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/rent/out/rent_balance.json"
+   ],
+   "writes": [
+    "supply/power_street/out/vrt_check.json",
+    "supply/power_street/out/vrt_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 104,
+   "line": "python3 -I supply/power_street/book_check.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": []
+    }
+   ],
+   "script": "supply/power_street/book_check.py",
+   "reads": [
+    "supply/dram/out/street_check.json",
+    "supply/power_street/inputs/book_inputs.json",
+    "supply/power_street/out/avgo_check.json",
+    "supply/power_street/out/ipp_check.json",
+    "supply/power_street/out/nvda_check.json",
+    "supply/power_street/out/turbine_check.json",
+    "supply/power_street/out/vrt_check.json",
+    "supply/rent/out/rent_balance.json"
+   ],
+   "writes": [
+    "supply/power_street/out/book_check.json",
+    "supply/power_street/out/book_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 105,
+   "line": "python3 -I recon/capex_guide_reading.py . recon/out/capex_guide_reading.json recon/out/capex_guide_reading.md",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 455.3,
+     "changed": []
+    }
+   ],
+   "script": "recon/capex_guide_reading.py",
+   "reads": [
+    "model/chip_inputs_v4.py",
+    "model/gap_model_v4.py",
+    "model/inputs/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4_1.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/weights_breakeven.json",
+    "supply/accelerators/out/plan_2027.json",
+    "supply/ai_share/out/ai_share_balance.json",
+    "supply/bridge_to_grid/out/bridge_balance.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/hbm/out/hbm_balance.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/money/build_money.py",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/out/money_balance.json",
+    "supply/money/out/money_ladder.json",
+    "supply/transformers/out/transformers_balance.json",
+    "supply/turbines/out/turbines_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "recon/out/capex_guide_reading.json",
+    "recon/out/capex_guide_reading.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 106,
+   "line": "python3 -I supply/power_street/guide_book.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 1.7,
+     "changed": []
+    }
+   ],
+   "script": "supply/power_street/guide_book.py",
+   "reads": [
+    "model/results/chip_inputs_v4.json",
+    "model/results/gap_results_v4.json",
+    "recon/inputs/outside_reports.json",
+    "recon/out/capex_guide_reading.json",
+    "supply/dram/inputs/memory_street.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/dram/out/street_check.json",
+    "supply/dram/street_check.py",
+    "supply/money/out/money_balance.json",
+    "supply/power_street/avgo_check.py",
+    "supply/power_street/inputs/avgo_street.json",
+    "supply/power_street/inputs/nvda_street.json",
+    "supply/power_street/nvda_check.py",
+    "supply/power_street/out/avgo_check.json",
+    "supply/power_street/out/book_check.json",
+    "supply/power_street/out/nvda_check.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/rent/out/rent_balance.json"
+   ],
+   "writes": [
+    "supply/power_street/out/guide_book.json",
+    "supply/power_street/out/guide_book.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 107,
+   "line": "python3 -I supply/labor/outside_check.py supply/labor/inputs/outside_check_inputs.json supply/labor/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": [
+      "supply/labor/out/labor_outside_check.json",
+      "supply/labor/out/labor_outside_check.md"
+     ]
+    }
+   ],
+   "script": "supply/labor/outside_check.py",
+   "reads": [
+    "model/results/gap_results_v4.json",
+    "supply/labor/inputs/outside_check_inputs.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/rent/out/rent_balance.json"
+   ],
+   "writes": [
+    "supply/labor/out/labor_outside_check.json",
+    "supply/labor/out/labor_outside_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 108,
+   "line": "python3 -I supply/labor/mechanical_check.py supply/labor/inputs/mechanical_inputs.json supply/labor/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.2,
+     "changed": [
+      "supply/labor/out/mechanical_check.json",
+      "supply/labor/out/mechanical_check.md"
+     ]
+    }
+   ],
+   "script": "supply/labor/mechanical_check.py",
+   "reads": [
+    "supply/labor/inputs/mechanical_inputs.json",
+    "supply/labor/out/labor_balance.json",
+    "supply/labor/out/labor_outside_check.json"
+   ],
+   "writes": [
+    "supply/labor/out/mechanical_check.json",
+    "supply/labor/out/mechanical_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 109,
+   "line": "python3 -I catalog/build_audit_2027_2028.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": [
+      "catalog/out/audit_2027_2028.json",
+      "catalog/out/audit_2027_2028.md"
+     ]
+    }
+   ],
+   "script": "catalog/build_audit_2027_2028.py",
+   "reads": [
+    "catalog/audit_inputs_2027_2028.json",
+    "catalog/out/bottleneck_ledger.json",
+    "catalog/registry.json",
+    "model/results/gap_results_v4.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/facility_power/out/facility_power_balance.json",
+    "supply/rent/out/rent_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "catalog/out/audit_2027_2028.json",
+    "catalog/out/audit_2027_2028.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 110,
+   "line": "python3 -I catalog/build_catalog.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.5,
+     "changed": [
+      "catalog/out/catalog.json"
+     ]
+    }
+   ],
+   "script": "catalog/build_catalog.py",
+   "reads": [
+    "README.md",
+    "catalog/audit_inputs_2027_2028.json",
+    "catalog/build_audit_2027_2028.py",
+    "catalog/out/access_check.tsv",
+    "catalog/out/audit_2027_2028.json",
+    "catalog/out/audit_2027_2028.md",
+    "catalog/registry.json",
+    "chain/build_chain.py",
+    "chain/inputs/chain_inputs.json",
+    "chain/out/chain.json",
+    "chain/out/chain_table.md",
+    "demand/inputs/openrouter_soai2026.json",
+    "gov/census_dc.py",
+    "gov/doe_held_units.py",
+    "gov/eia861m_states.py",
+    "gov/eia_dc.py",
+    "gov/eia_peek.py",
+    "gov/eia_pipeline.py",
+    "gov/eia_region.py",
+    "gov/ercot_gen_forecast.py",
+    "gov/ercot_gis.py",
+    "gov/ercot_moo.py",
+    "gov/ercot_side_run.py",
+    "gov/fetch_gov.sh",
+    "gov/gov_ledger.py",
+    "gov/inputs/doe_held_units.json",
+    "gov/inputs/eia_pipeline.json",
+    "gov/inputs/ercot_gen_forecast.json",
+    "gov/inputs/ercot_gis.json",
+    "gov/inputs/ercot_llis_2026.json",
+    "gov/inputs/manual_facts.json",
+    "gov/inputs/miso_spp_newer_lists.json",
+    "gov/inputs/nerc_margins.json",
+    "gov/inputs/pjm_newer_lists.json",
+    "gov/miso_spp_newer_lists.py",
+    "gov/nerc_margins.py",
+    "gov/out/census_dc.json",
+    "gov/out/doe_held_units.json",
+    "gov/out/doe_held_units.md",
+    "gov/out/eia861m_states.json",
+    "gov/out/eia_dc_candidates.tsv",
+    "gov/out/eia_pipeline.json",
+    "gov/out/eia_pipeline.md",
+    "gov/out/eia_region.json",
+    "gov/out/ercot_gen_forecast.json",
+    "gov/out/ercot_gen_forecast.md",
+    "gov/out/ercot_gis.json",
+    "gov/out/ercot_gis.md",
+    "gov/out/ercot_large_load_monthly.json",
+    "gov/out/ercot_large_load_monthly.md",
+    "gov/out/ercot_side_run.json",
+    "gov/out/gov_ledger.json",
+    "gov/out/miso_spp_newer_lists.json",
+    "gov/out/miso_spp_newer_lists.md",
+    "gov/out/nerc_margins.json",
+    "gov/out/nerc_margins.md",
+    "gov/out/pjm_b9b.json",
+    "gov/out/pjm_newer_lists.json",
+    "gov/out/pjm_newer_lists.md",
+    "gov/out/steo_sales.json",
+    "gov/pjm_b9b.py",
+    "gov/pjm_ll.py",
+    "gov/pjm_mid.py",
+    "gov/pjm_newer_lists.py",
+    "gov/steo_sales.py",
+    "model/chip_inputs_v4.py",
+    "model/gap_model_v1.py",
+    "model/gap_model_v2.py",
+    "model/gap_model_v3.py",
+    "model/gap_model_v4.py",
+    "model/inputs/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4.json",
+    "model/results/chip_inputs_v4_0.json",
+    "model/results/chip_inputs_v4_1.json",
+    "model/results/gap_results_v4.json",
+    "rebuild/inputs/rebuild_inputs.json",
+    "rebuild/out/rebuild_check.json",
+    "rebuild/out/rebuild_check.md",
+    "rebuild/rebuild_check.py",
+    "rebuild/trace_run.py",
+    "recon/inputs/outside_reports.json",
+    "sites/inputs/arrival_base_rates.json",
+    "sites/inputs/extra_sites.json",
+    "sites/inputs/nerc_area_forecasts.json",
+    "sites/inputs/onsite_permits.json",
+    "sites/inputs/ontime_backtest.json",
+    "sites/inputs/utility_evidence.json",
+    "sites/nerc_check.py",
+    "sites/ontime_backtest.py",
+    "sites/out/arrival_base_rates.json",
+    "sites/out/nerc_check.json",
+    "sites/out/ontime_backtest.json",
+    "sites/out/site_detail.json",
+    "supply/accelerators/inputs/plans_2027.json",
+    "supply/ai_share/inputs/ai_share_inputs.json",
+    "supply/binding_map/out/binding_map.json",
+    "supply/bridge_to_grid/inputs/bridge_inputs.json",
+    "supply/census_imports/out/arrivals_gw.json",
+    "supply/census_imports/out/census_imports_monthly.csv",
+    "supply/chains/inputs/chains_inputs.json",
+    "supply/credit/build_credit.py",
+    "supply/credit/debt_by_site.py",
+    "supply/credit/gpu_rent_check.py",
+    "supply/credit/inputs/credit_inputs.json",
+    "supply/credit/inputs/debt_by_site.json",
+    "supply/credit/inputs/gpu_rent_inputs.json",
+    "supply/credit/inputs/market_prices.json",
+    "supply/credit/market_check.py",
+    "supply/credit/out/credit_balance.json",
+    "supply/credit/out/debt_by_site.json",
+    "supply/credit/out/gpu_rent_check.json",
+    "supply/credit/out/gpu_rent_check.md",
+    "supply/credit/out/market_check.json",
+    "supply/credit/out/market_check.md",
+    "supply/dram/build_dram.py",
+    "supply/dram/inputs/dram_2030_inputs.json",
+    "supply/dram/inputs/dram_inputs.json",
+    "supply/dram/inputs/memory_signals.json",
+    "supply/dram/inputs/memory_street.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/dram/out/signals_check.json",
+    "supply/dram/out/signals_check.md",
+    "supply/dram/out/street_check.json",
+    "supply/dram/out/street_check.md",
+    "supply/dram/signals_check.py",
+    "supply/dram/street_check.py",
+    "supply/facility_power/inputs/facility_power_inputs.json",
+    "supply/gas/build_gas.py",
+    "supply/gas/inputs/gas_inputs.json",
+    "supply/gas/out/gas_balance.json",
+    "supply/gas/out/gas_table.md",
+    "supply/grid/out/grid_balance.json",
+    "supply/hbm/inputs/hbm_inputs.json",
+    "supply/labor/inputs/labor_inputs.json",
+    "supply/labor/inputs/mechanical_inputs.json",
+    "supply/labor/inputs/outside_check_inputs.json",
+    "supply/labor/inputs/state_customers.json",
+    "supply/logic_wafers/inputs/logic_inputs.json",
+    "supply/money/inputs/backlog_inputs.json",
+    "supply/money/inputs/funding_inputs.json",
+    "supply/money/inputs/lab_payer_inputs.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/inputs/money_ladder_inputs.json",
+    "supply/optics/inputs/optics_inputs.json",
+    "supply/power_street/avgo_check.py",
+    "supply/power_street/book_check.py",
+    "supply/power_street/guide_book.py",
+    "supply/power_street/inputs/avgo_street.json",
+    "supply/power_street/inputs/book_inputs.json",
+    "supply/power_street/inputs/ipp_street.json",
+    "supply/power_street/inputs/nvda_street.json",
+    "supply/power_street/inputs/turbine_street.json",
+    "supply/power_street/inputs/vrt_street.json",
+    "supply/power_street/ipp_check.py",
+    "supply/power_street/nvda_check.py",
+    "supply/power_street/out/avgo_check.json",
+    "supply/power_street/out/avgo_check.md",
+    "supply/power_street/out/book_check.json",
+    "supply/power_street/out/book_check.md",
+    "supply/power_street/out/guide_book.json",
+    "supply/power_street/out/guide_book.md",
+    "supply/power_street/out/ipp_check.json",
+    "supply/power_street/out/ipp_check.md",
+    "supply/power_street/out/nvda_check.json",
+    "supply/power_street/out/nvda_check.md",
+    "supply/power_street/out/turbine_check.json",
+    "supply/power_street/out/turbine_check.md",
+    "supply/power_street/out/vrt_check.json",
+    "supply/power_street/out/vrt_check.md",
+    "supply/power_street/turbine_check.py",
+    "supply/power_street/vrt_check.py",
+    "supply/racks/inputs/racks_inputs.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/rent/out/rent_balance.json",
+    "supply/screen/build_screen.py",
+    "supply/screen/build_shocks.py",
+    "supply/screen/inputs/screen_inputs.json",
+    "supply/screen/out/screen.json",
+    "supply/screen/out/screen_table.md",
+    "supply/screen/out/shocks.json",
+    "supply/screen/out/shocks_table.md",
+    "supply/standby/build_standby.py",
+    "supply/standby/inputs/pjm_backup_inputs.json",
+    "supply/standby/inputs/standby_inputs.json",
+    "supply/standby/out/pjm_backup_check.json",
+    "supply/standby/out/pjm_backup_check.md",
+    "supply/standby/out/standby_balance.json",
+    "supply/standby/out/standby_table.md",
+    "supply/standby/pjm_backup_check.py",
+    "supply/substrates/inputs/substrate_facts.json",
+    "supply/trackers/out/trackers.json",
+    "supply/transformers/inputs/transformers_inputs.json",
+    "supply/turbines/inputs/turbines_inputs.json",
+    "supply/us_share/inputs/epoch_imports_extract.json",
+    "supply/us_share/inputs/us_share_inputs.json",
+    "supply/us_share/out/bis_check.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "catalog/out/CATALOG.md",
+    "catalog/out/bottleneck_ledger.csv",
+    "catalog/out/bottleneck_ledger.json",
+    "catalog/out/catalog.json"
+   ],
+   "size_reads": 140,
+   "subprocess": [
+    "git log -1 --format=%ad --date=short -- sites/",
+    "git log -1 --format=%ad --date=short -- sites/inputs/",
+    "git log -1 --format=%ad --date=short -- sites/inputs/arrival_base_rates.json sites/out/arrival_base_rates.json",
+    "git log -1 --format=%ad --date=short -- sites/ontime_backtest.py sites/inputs/ontime_backtest.json sites/out/ontime_backtest.json",
+    "git log -1 --format=%ad --date=short -- sites/nerc_check.py sites/inputs/nerc_area_forecasts.json sites/out/nerc_check.json",
+    "git log -1 --format=%ad --date=short -- gov/eia_dc.py gov/eia_peek.py gov/eia_region.py gov/out/eia_dc_candidates.tsv gov/out/eia_region.json"
+   ]
+  },
+  {
+   "n": 111,
+   "line": "python3 -I docgen/gen_rent_tab.py <out_dir>",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": []
+    }
+   ],
+   "script": "docgen/gen_rent_tab.py",
+   "reads": [
+    "catalog/out/bottleneck_ledger.json",
+    "docgen/static/rent_tab_sources.md",
+    "model/results/gap_results_v4.json",
+    "supply/dram/inputs/dram_inputs.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/rent/out/rent_balance_raw.json"
+   ],
+   "writes": [],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 112,
+   "line": "python3 -I docgen/gen_db_tab.py <out_dir>",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": []
+    }
+   ],
+   "script": "docgen/gen_db_tab.py",
+   "reads": [
+    "catalog/out/access_check.tsv",
+    "catalog/out/audit_2027_2028.json",
+    "catalog/out/bottleneck_ledger.json",
+    "catalog/out/catalog.json"
+   ],
+   "writes": [],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 113,
+   "line": "python3 -I docgen/gen_rent_chart.py <out_dir>",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.0,
+     "changed": []
+    }
+   ],
+   "script": "docgen/gen_rent_chart.py",
+   "reads": [
+    "docgen/static/rent_chart_tmpl.jsx",
+    "supply/rent/out/rent_balance_raw.json"
+   ],
+   "writes": [],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 114,
+   "line": "python3 -I docgen/gen_summary_report.py",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.2,
+     "changed": [
+      "report/ai_power_vs_chips_summary.html"
+     ]
+    }
+   ],
+   "script": "docgen/gen_summary_report.py",
+   "reads": [
+    "catalog/out/audit_2027_2028.json",
+    "catalog/out/bottleneck_ledger.json",
+    "catalog/out/catalog.json",
+    "chain/out/chain.json",
+    "gov/out/doe_held_units.json",
+    "gov/out/eia_pipeline.json",
+    "gov/out/ercot_gen_forecast.json",
+    "gov/out/ercot_gis.json",
+    "gov/out/ercot_large_load_monthly.json",
+    "gov/out/ercot_side_run.json",
+    "gov/out/miso_spp_newer_lists.json",
+    "gov/out/nerc_margins.json",
+    "gov/out/pjm_newer_lists.json",
+    "model/results/gap_results_v4.json",
+    "recon/out/capex_guide_reading.json",
+    "recon/out/mix_check.json",
+    "recon/out/recon.json",
+    "recon/out/weights_breakeven.json",
+    "sites/out/nerc_check.json",
+    "sites/out/ontime_backtest.json",
+    "sites/out/site_ledger.json",
+    "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+    "supply/chains/out/chains_balance.json",
+    "supply/credit/inputs/gpu_rent_inputs.json",
+    "supply/credit/out/credit_balance.json",
+    "supply/credit/out/debt_by_site.json",
+    "supply/credit/out/gpu_rent_check.json",
+    "supply/credit/out/market_check.json",
+    "supply/dram/inputs/memory_street.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/dram/out/signals_check.json",
+    "supply/dram/out/street_check.json",
+    "supply/gas/out/gas_balance.json",
+    "supply/grid/out/grid_balance.json",
+    "supply/grid/out/risks_2029_2030.json",
+    "supply/grid/out/room_2029_2030.json",
+    "supply/grid/out/valley_link_check.json",
+    "supply/money/out/backlog_check.json",
+    "supply/money/out/funding_check.json",
+    "supply/money/out/lab_payer_check.json",
+    "supply/money/out/money_balance.json",
+    "supply/money/out/money_ladder.json",
+    "supply/optics/out/fiber_check.json",
+    "supply/optics/out/fiber_gap_run.json",
+    "supply/power_street/inputs/avgo_street.json",
+    "supply/power_street/inputs/ipp_street.json",
+    "supply/power_street/inputs/nvda_street.json",
+    "supply/power_street/inputs/turbine_street.json",
+    "supply/power_street/inputs/vrt_street.json",
+    "supply/power_street/out/avgo_check.json",
+    "supply/power_street/out/book_check.json",
+    "supply/power_street/out/guide_book.json",
+    "supply/power_street/out/ipp_check.json",
+    "supply/power_street/out/nvda_check.json",
+    "supply/power_street/out/turbine_check.json",
+    "supply/power_street/out/vrt_check.json",
+    "supply/rent/out/rent_balance_raw.json",
+    "supply/screen/out/screen.json",
+    "supply/screen/out/shocks.json",
+    "supply/standby/out/pjm_backup_check.json",
+    "supply/standby/out/standby_balance.json",
+    "supply/us_share/out/us_share_balance.json"
+   ],
+   "writes": [
+    "report/ai_power_vs_chips_summary.html"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 115,
+   "line": "node docgen/render_report_pdf.js",
+   "skip": "PDF render (run it by hand; the PDF holds its creation time)",
+   "runs": []
+  },
+  {
+   "n": 116,
+   "line": "python3 -I docgen/check_call_table.py . <main tab export.md>",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": []
+    }
+   ],
+   "script": "docgen/check_call_table.py",
+   "reads": [
+    "model/results/gap_results_v4.json",
+    "recon/out/recon.json",
+    "sites/out/arrival_base_rates.json",
+    "supply/power_street/out/book_check.json",
+    "supply/rent/out/rent_balance.json"
+   ],
+   "writes": [],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 117,
+   "line": "python3 -I docgen/stale_scan.py <base_commit> <tab export.md> <max_line> <output.json> ...",
+   "skip": "needs a base commit and tab exports",
+   "runs": []
+  }
+ ]
+}

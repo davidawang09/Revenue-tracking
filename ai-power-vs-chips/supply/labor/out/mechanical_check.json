@@ -18,8 +18,8 @@
   "2027": {
    "electricians": {
     "need": [
-     44.1,
-     76.0,
+     44.0,
+     75.9,
      126.6
     ],
     "cap": [
@@ -37,7 +37,7 @@
      0.58,
      1.08
     ],
-    "p_bind_reduced_form": 0.1285,
+    "p_bind_reduced_form": 0.12824,
     "p_bind_ws9": 0.122
    },
    "mechanical": {
@@ -45,11 +45,11 @@
     "need_ratio_to_electricians": [
      0.586,
      0.684,
-     0.836
+     0.837
     ],
     "need": [
-     29.7,
-     52.4,
+     29.6,
+     52.3,
      90.3
     ],
     "pool": [
@@ -63,16 +63,16 @@
      185.9
     ],
     "need_over_cap": [
-     0.22,
+     0.21,
      0.44,
      0.93
     ],
     "p_bind": 0.0802
    },
-   "p_either_binds": 0.154,
+   "p_either_binds": 0.15374,
    "p_both_bind": 0.0547,
-   "p_mechanical_only": 0.0256,
-   "p_mechanical_tighter_than_electricians": 0.1811,
+   "p_mechanical_only": 0.0255,
+   "p_mechanical_tighter_than_electricians": 0.18126,
    "break_even_capable_factor": [
     0.46,
     0.55,
@@ -86,7 +86,7 @@
     "need": [
      53.8,
      92.2,
-     153.2
+     153.3
     ],
     "cap": [
      97.8,
@@ -103,20 +103,20 @@
      0.69,
      1.26
     ],
-    "p_bind_reduced_form": 0.2148,
+    "p_bind_reduced_form": 0.215,
     "p_bind_ws9": 0.196
    },
    "mechanical": {
-    "plant_share_of_need": 0.129,
+    "plant_share_of_need": 0.13,
     "need_ratio_to_electricians": [
      0.6,
-     0.704,
-     0.856
+     0.705,
+     0.857
     ],
     "need": [
-     37.1,
-     65.4,
-     112.2
+     37.2,
+     65.5,
+     112.4
     ],
     "pool": [
      785.2,
@@ -131,98 +131,98 @@
     "need_over_cap": [
      0.27,
      0.54,
-     1.14
+     1.15
     ],
-    "p_bind": 0.1454
+    "p_bind": 0.14614
    },
-   "p_either_binds": 0.2523,
-   "p_both_bind": 0.1079,
-   "p_mechanical_only": 0.0375,
-   "p_mechanical_tighter_than_electricians": 0.2176,
+   "p_either_binds": 0.25262,
+   "p_both_bind": 0.10852,
+   "p_mechanical_only": 0.03762,
+   "p_mechanical_tighter_than_electricians": 0.21848,
    "break_even_capable_factor": [
     0.48,
-    0.57,
-    0.7
+    0.58,
+    0.71
    ],
-   "lift_either_over_electricians": 1.174,
-   "ws9_p_bind_with_mechanical": 0.2302
+   "lift_either_over_electricians": 1.175,
+   "ws9_p_bind_with_mechanical": 0.2303
   }
  },
  "either_year": {
-  "p_electricians_reduced_form": 0.2355,
-  "p_mechanical": 0.1547,
-  "p_either_trade": 0.2728,
+  "p_electricians_reduced_form": 0.23554,
+  "p_mechanical": 0.15536,
+  "p_either_trade": 0.27294,
   "p_electricians_ws9": 0.21,
-  "ws9_with_mechanical": 0.2432
+  "ws9_with_mechanical": 0.2433
  },
  "sensitivity_2028": {
   "capable_factor": {
    "0.40": {
-    "p_mechanical": 0.4962,
-    "p_either": 0.4964
+    "p_mechanical": 0.49748,
+    "p_either": 0.49768
    },
    "0.50": {
-    "p_mechanical": 0.3193,
-    "p_either": 0.3256
+    "p_mechanical": 0.32038,
+    "p_either": 0.32652
    },
    "0.60": {
-    "p_mechanical": 0.2034,
-    "p_either": 0.2448
+    "p_mechanical": 0.20442,
+    "p_either": 0.24522
    },
    "0.75": {
-    "p_mechanical": 0.0997,
-    "p_either": 0.2166
+    "p_mechanical": 0.10026,
+    "p_either": 0.2168
    },
    "1.00": {
-    "p_mechanical": 0.0316,
-    "p_either": 0.2148
+    "p_mechanical": 0.03178,
+    "p_either": 0.215
    }
   },
   "campus_need_ratio": {
    "0.500": {
-    "p_mechanical": 0.0957,
-    "p_either": 0.2328
+    "p_mechanical": 0.09632,
+    "p_either": 0.23308
    },
    "0.575": {
-    "p_mechanical": 0.1278,
-    "p_either": 0.243
+    "p_mechanical": 0.12834,
+    "p_either": 0.24332
    },
    "0.750": {
-    "p_mechanical": 0.2152,
-    "p_either": 0.2814
+    "p_mechanical": 0.21606,
+    "p_either": 0.282
    }
   },
   "max_share_both_trades": {
    "0.15": {
-    "p_electricians": 0.4384,
-    "p_mechanical": 0.2748,
-    "p_either": 0.4807
+    "p_electricians": 0.43848,
+    "p_mechanical": 0.27612,
+    "p_either": 0.48102
    },
    "0.20": {
-    "p_electricians": 0.1885,
-    "p_mechanical": 0.1266,
-    "p_either": 0.2315
+    "p_electricians": 0.18882,
+    "p_mechanical": 0.12724,
+    "p_either": 0.232
    },
    "0.25": {
-    "p_electricians": 0.074,
-    "p_mechanical": 0.0612,
-    "p_either": 0.1056
+    "p_electricians": 0.07438,
+    "p_mechanical": 0.06182,
+    "p_either": 0.10614
    },
    "0.30": {
-    "p_electricians": 0.0289,
-    "p_mechanical": 0.0304,
-    "p_either": 0.049
+    "p_electricians": 0.029,
+    "p_mechanical": 0.03072,
+    "p_either": 0.04934
    }
   },
   "stress_capable_0.50_campus_ratio_0.75": {
-   "p_mechanical": 0.4516,
-   "p_either": 0.4516,
-   "ws9_p_bind_with_mechanical": 0.412
+   "p_mechanical": 0.4524,
+   "p_either": 0.4524,
+   "ws9_p_bind_with_mechanical": 0.4124
   },
   "max_share_drawn_separately": {
-   "p_mechanical": 0.1463,
-   "p_either": 0.2795,
-   "ws9_p_bind_with_mechanical": 0.255
+   "p_mechanical": 0.147,
+   "p_either": 0.27986,
+   "ws9_p_bind_with_mechanical": 0.2551
   }
  },
  "texas": {
@@ -235,7 +235,7 @@
   "share_of_tx_plumbers_pipefitters_hvac_pct": 41,
   "note": "Plumbers, pipefitters and HVAC mechanics per electrician (sheet metal left out: no Texas count). Texas has fewer mechanical workers per electrician than the US, so a Texas campus finds mechanical crews about 10% tighter, relative to electricians, than the national figures show. The Texas plumber count is uncertain (F2)."
  },
- "verdict": "Mechanical crews bind less often than electricians on our build: P(bind) 8% in 2027 and 15% in 2028 against 13% and 21% for electricians in the same draws (WS9: 12% and 20%). The mechanical pool is larger (803k against 656k in 2028 at P50) and the need is smaller (65k against 92k). Mechanical crews are the tighter trade in 22% of 2028 draws: only when fewer than about 57% as many of their workers as electricians can do data-center work (P50 break-even). Both trades bind in the same high-build draws, so adding mechanical crews lifts WS9's P(bind) from 20% to 23% in 2028 (either year: 21% to 24%). The base case does not change.",
+ "verdict": "Mechanical crews bind less often than electricians on our build: P(bind) 8% in 2027 and 15% in 2028 against 13% and 21.5% for electricians in the same draws (WS9: 12% and 20%). The mechanical pool is larger (803k against 656k in 2028 at P50) and the need is smaller (66k against 92k). Mechanical crews are the tighter trade in 22% of 2028 draws: only when fewer than about 58% as many of their workers as electricians can do data-center work (P50 break-even). Both trades bind in the same high-build draws, so adding mechanical crews lifts WS9's P(bind) from 20% to 23% in 2028 (either year: 21% to 24%). The base case does not change.",
  "caveats": [
   "The relative capable share (0.50-1.00, P50 0.75) is our judgment (S): no public figure. It drives the answer.",
   "BLS counts lump residential plumbers with industrial pipefitters; data-center and gas-plant piping uses the second group.",

@@ -60,12 +60,18 @@ def q3(a, nd=1):
 
 
 def pr(mask):
-    return rh(float(np.mean(mask)), 4)
+    """Share of the draws. Stored at 5 decimals, which is exact for 50,000 draws (WP102: was 4 decimals, so a percent
+    shown at one decimal was rounded twice)."""
+    return rh(float(np.mean(mask)), 5)
 
 
 def pct(x, nd=0):
-    """A share as a percent string, rounded half up from the 4-decimal share."""
-    v = rh(100.0 * x, nd)
+    """A share as a percent string, rounded half up once from the stored share. A value exactly on a rounding edge
+    shows one more decimal (the WP93 rule), so 0.215 shows as 21.5%, not 22%."""
+    v100 = Decimal(str(float(x))) * 100
+    if (v100.scaleb(nd) % 1) == Decimal("0.5"):
+        nd += 1
+    v = rh(float(v100), nd)
     return ("{}%" if nd == 0 else "{:." + str(nd) + "f}%").format(v)
 
 

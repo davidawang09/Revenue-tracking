@@ -19,7 +19,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-AS_OF = "19 December 2026"
+AS_OF = "20 December 2026"
 DOC = "https://claude.ai/artifact/R99aBXCYACC5Cx6ohLAihD"
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December")
@@ -28,6 +28,13 @@ MONTHS = ("January", "February", "March", "April", "May", "June", "July", "Augus
 def iso_long(d):
     """2026-12-19 -> 19 December 2026 (WP82: dates read from output files)."""
     return "%d %s %s" % (int(d[8:10]), MONTHS[int(d[5:7]) - 1], d[:4])
+
+
+def iso_span(a, b):
+    """2026-12-07, 2026-12-18 -> 7 to 18 December 2026 (WP102: footer dates read from output files)."""
+    if a[:7] == b[:7]:
+        return "%d to %s" % (int(a[8:10]), iso_long(b))
+    return "%s to %s" % (iso_long(a), iso_long(b))
 
 
 def J(rel):
@@ -108,6 +115,7 @@ AVI = J("supply/power_street/inputs/avgo_street.json")     # its hand-kept input
 VR = J("supply/power_street/out/vrt_check.json")           # Vertiv: what the share price pays for, against the rent model's cooling-gear link (supply/power_street/vrt_check.py; WP75)
 VRI = J("supply/power_street/inputs/vrt_street.json")      # its hand-kept inputs (price, results, guides, frame, Street targets, signals)
 BOOK = J("supply/power_street/out/book_check.json")          # one view across the checked names: the buyer's return at today's price, by world, against one 10% hurdle (supply/power_street/book_check.py; WP77)
+_PD = sorted(v["price_date"] for v in BOOK["names"].values())   # share-price dates of the ten checked names (footer; WP102)
 SG = J("supply/dram/out/signals_check.json")     # memory signals of 17-18 December against our memory path (supply/dram/signals_check.py; WP48)
 CH = J("supply/chains/out/chains_balance.json")
 U = J("supply/us_share/out/us_share_balance.json")
@@ -829,7 +837,7 @@ def sec_header():
 <p class="kick">Summary of the work to date {DOT} for the investment view</p>
 <h1>US AI build-out: chips against power, 2026{NDASH}2030</h1>
 <p class="sub">Where the bottlenecks are, who earns the rent, and who carries the cost when chips and power do not match.</p>
-<p class="meta">As of {AS_OF} {DOT} gap model v4.11 (base of 13 December 2026, last run 18 December): 200,000 draws, {len(SCEN)} cases {DOT} tested against {RC['basis']['n_figures']} figures from {RC['basis']['n_sources']} outside sources (17{NDASH}{int(RC['basis']['as_of'][8:10])} December 2026) {DOT} credit, rent and lab chains in four worlds {DOT} desk research {DOT} dollar values are US$ billions a year unless noted</p>
+<p class="meta">As of {AS_OF} {DOT} gap model v4.11 (base of 13 December 2026, last run 20 December): 200,000 draws, {len(SCEN)} cases {DOT} tested against {RC['basis']['n_figures']} figures from {RC['basis']['n_sources']} outside sources (17{NDASH}{int(RC['basis']['as_of'][8:10])} December 2026) {DOT} credit, rent and lab chains in four worlds {DOT} desk research {DOT} dollar values are US$ billions a year unless noted</p>
 <ul class="toc">{toc}</ul>
 </header>"""
 
@@ -1892,7 +1900,7 @@ def book_block():
     mu, nv, av = R["mu"], R["nvda"], R["avgo"]
     st = len(BOOK["stale_prices"])
     return f"""
-<h3 id="book">One view across the checked names (as of {AS_OF})</h3>
+<h3 id="book">One view across the checked names (as of {iso_long(BOOK['as_of'])})</h3>
 <p>{lb('I')} <b>At today{RSQ}s prices {WORD[len(BOOK['groups']['clears']['names'])].lower()} of the ten checked names clear 10% a year with no scarcity rent after our path: {names('clears')}. Their return comes from their other businesses and from rent that is already locked (PJM{RSQ}s price collar to May 2030; Siemens Energy{RSQ}s order book). {names('only_if_rent_lasts')} clear 10% only if part of their rent lasts after our path. {names('does_not_clear')} miss 10% even if the rent is kept for good.</b> Each market check now gives the same measure: the return a year that a buyer earns at today{RSQ}s price on our P50 map (the discount rate at which the value equals the price), with no rent after our path (k = 0) and with the last path-year rent kept for good. One hurdle for all ten names: {pc(BOOK['hurdle'])} a year, the cost of equity that most of the checks use. It is a screen, not each company{RSQ}s cost of capital: the plant owners carry debt, and NRG is mostly retail power, which the market prices at a higher return.</p>
 {keep(t)}
 <p class="note aft">* The plant owners{RSQ} k is a share of the capacity rent at the cap. Our P50 keeps 0.9 of it, so {LDQ}rent kept{RDQ} for them is our P50 held. For Constellation and NRG, k is not a useful reading: their prices rest on other businesses. Micron{RSQ}s {LDQ}rent kept{RDQ} is a sale at the end of fiscal 2030 at 10{TIMES} earnings that stay at the fiscal 2030 level, about eight times its EPS at normal margins: an upper bound, not a case. {WORD[st]} of the ten prices are more than a week old. Source: <code>supply/power_street/out/book_check.json</code>.</p>
@@ -1978,7 +1986,7 @@ def levels_block():
 
     nm = lambda ids: ", ".join(R[i]["name"] for i in ids[:-1]) + " and " + R[ids[-1]]["name"]
     return f"""
-<h3 id="levels">Entry levels for the checked names (as of {AS_OF})</h3>
+<h3 id="levels">Entry levels for the checked names (as of {iso_long(BOOK['as_of'])})</h3>
 <p>{lb('I')} <b>{WORD[len(G['clears'])]} of the ten names trade below their buy level, and {WORD[len(G['does_not_clear'])].lower()} trade above their walk-away level. {nm(G['only_if_rent_lasts'])} sit between their two levels: on our map Nvidia is a buy at {lv('nvda', 'worst_k0')}{NDASH}{hu(nv['levels']['weighted_k0'], 0)} and Micron at {lv('mu', 'worst_k0')}{NDASH}{hu(mu['levels']['k0'], 0)}. Two calls sit near a line: Vistra{RSQ}s price is {hu(vs['move_pct']['k0'], 0)}% below its buy level, and Broadcom{RSQ}s is {hu(-av['move_pct']['kept'], 0)}% above its walk-away level.</b> The buy level is the most a buyer can pay and still earn {pc(BOOK['hurdle'])} a year with no scarcity rent after our path (k = 0, our P50). The walk-away level is the price above which a buyer earns less than {pc(BOOK['hurdle'])} a year even if the rent is kept for good. Each level is the value per share at {pc(BOOK['hurdle'])} a year from the name{RSQ}s own market check, so it does not depend on the price: the levels stay valid when prices move, but the moves to them do not. The levels give the same three groups as the returns above.</p>
 {keep(t)}
 <p class="note aft">* For the plant owners the walk-away level is our P50 held (0.9 of the capacity rent at the cap kept after the collar), and all their levels rest on the companies{RSQ} own cash-flow guides, which our map does not test. Micron{RSQ}s walk-away level is a sale at the end of fiscal 2030 at 10{TIMES} earnings that stay at the fiscal 2030 level: an upper bound, not a case. Each move is rounded once from the raw level. Source: <code>supply/power_street/out/book_check.json</code>.</p>
@@ -2099,7 +2107,7 @@ def band_block():
     cnt = "; ".join(f"{pc(h)} {C[k]['clears']}/{C[k]['only_if_rent_lasts']}/{C[k]['does_not_clear']}" for h, k in zip(HS, HK))
     hlist = ", ".join(hu(Decimal(str(h)) * 100, 0) for h in HS[:-1]) + " and " + pc(HS[-1])
     return f"""
-<h3 id="band">The hurdle band: groups and levels at {hu(Decimal(str(HS[0])) * 100, 0)}{NDASH}{pc(HS[-1])} (as of {AS_OF})</h3>
+<h3 id="band">The hurdle band: groups and levels at {hu(Decimal(str(HS[0])) * 100, 0)}{NDASH}{pc(HS[-1])} (as of {iso_long(BOOK['as_of'])})</h3>
 <p>{lb('I')} <b>{WORD[len(move)]} of the ten groups change between hurdles of {pc(HS[0])} and {pc(HS[-1])} a year. {WORD[len(hold)]} hold: NRG clears, Micron clears only if the rent lasts, and Constellation and Vertiv miss even with the rent kept. {WORD[len(cl(lo))]} names clear at {pc(HS[0])} (Nvidia joins); only NRG clears at {pc(HS[-1])}.</b> The groups and levels above use one {pc(BOOK['hurdle'])} hurdle. Here the same ten names are read at {hlist} a year: the range of rates that the six checks use themselves (9{NDASH}11% for Nvidia, Broadcom, Vertiv and the plant owners; 8{NDASH}10% for the turbine makers; 9{NDASH}12% for Micron). A name clears a hurdle when its return with no rent after our path is at or above it, so each return is also the highest hurdle that the name clears.</p>
 {t}
 <p class="note aft">{LDQ}Needs rent{RDQ}: clears the hurdle only if the rent lasts. Each level is the value per share at that hurdle from the name{RSQ}s own market check, rounded once from the raw value. * For the plant owners the walk-away level is our P50 held; Micron{RSQ}s is an upper bound. Count (clears / needs rent / misses): {cnt}. No return is within 0.05 points of a band hurdle. Source: <code>supply/power_street/out/book_check.json</code>.</p>
@@ -2178,7 +2186,7 @@ def guide_book_block():
     up10 = lambda e: f"{(1.1 ** e - 1) * 100:.1f}%"
     assert EL29["dram_price"] > 0 and EL29["hbm_bits_sold"] > 0, "WP100 text assumes more chips lift the DRAM price and HBM bits"
     return f"""
-<h3 id="guides-book">What the January capex guides do to the book (as of {AS_OF})</h3>
+<h3 id="guides-book">What the January capex guides do to the book (as of {iso_long(GB['as_of'])})</h3>
 <p>{lb('E')} <b>The guide sum moves three of the ten names, and Micron most. With no guide, Micron{RSQ}s world-weighted return with no rent after our path is {rp(P['no_guide']['names']['mu']['weighted_pct']['k0'])}, on the hurdle. A sum of about ${r10(mu_x['guide_sum_b'])}B or more lifts it over {pc(h)} (a {pd('mu', 'weighted k0'):g}% chance on our weights); at about the consensus ($1,100B) it falls to {rp(P['consensus']['names']['mu']['weighted_pct']['k0'])}. Nvidia stays at {rr(min(wk('nvda', 'k0')), max(wk('nvda', 'k0')))} for sums from $1,000B to $1,300B and clears {pc(h)} only at about ${r10(nv_x['guide_sum_b'])}B or more ({pd('nvda', 'weighted k0'):g}%). Broadcom stays at {rr(min(wk('avgo', 'k0')), max(wk('avgo', 'k0')))}.</b> We read each sum of the four 2027 capex guides with the central reading of section 9: the guide moves the chips, not the power build. So it moves the weight on the money-ample worlds ({P['no_guide']['w_ample_pct']:.0f}% before the guide) and the chips inside each world, and the seven power-side names do not move. Each return is world-weighted, a year, at today{RSQ}s price, from the name{RSQ}s own market check.</p>
 {t}
 <p class="note aft">Each cell: the return a year with no rent after our path / with the rent kept; below it, the buy level (the world-weighted value per share at {pc(h)} with no rent after our path). Inside each world, Nvidia{RSQ}s and Broadcom{RSQ}s revenue moves with the world{RSQ}s chips after the guide (2028 held through 2030), with the margin per unit kept. Micron{RSQ}s memory case moves too, at the memory model{RSQ}s own response to the chip count (2029{NDASH}2030 prices and bits; in 2027{NDASH}2028 only the bear case{RSQ}s HBM bits); on our map it runs from {rp(mu_lo['k0'])} / {rp(mu_lo['kept'])} at $1,000B to {rp(mu_hi['k0'])} / {rp(mu_hi['kept'])} at $1,300B ({rp(mu_map['k0'])} / {rp(mu_map['kept'])} now). Source: <code>supply/power_street/out/guide_book.json</code>.</p>
@@ -3786,7 +3794,7 @@ def sec_conv():
 <h2 id="conv">Appendix. Conversion factors</h2>
 <p class="note pre">Use these to turn GW into revenue, capex and debt. They are our estimates unless a source is named.</p>
 {t}
-<p class="foot">Generated on {AS_OF} from model outputs of 13 December 2026 (the memory model), of 15 December (the site ledger) and of 18 December (gap model v4.11, run after the on-site change; the test against outside reports, with outside figures as of 18 December; credit, rent and the lab chains, also by world; the money test against the chip makers’ outlooks; the 2027{NDASH}2028 audit). Numbers are rounded half-up. This is research for the reader’s own investment process. It has no valuation, no price targets and no recommendation to buy or sell a security.</p>
+<p class="foot">Generated on {AS_OF}. The base of gap model v4.11 dates from 13 December 2026; the test against outside reports uses outside figures as of {iso_long(RC['basis']['as_of'])}; the share prices of the ten checked names are from {iso_span(_PD[0], _PD[-1])}. On 20 December 2026 every script was re-run from the repo’s own inputs (WP102): 24 files moved by small amounts, and the call did not move. Numbers are rounded half-up. This is research for the reader’s own investment process. It has no valuation, no price targets and no recommendation to buy or sell a security.</p>
 </section>"""
 
 

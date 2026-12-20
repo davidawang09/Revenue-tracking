@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 60,
- "n_files": 349,
+ "n_assets": 61,
+ "n_files": 354,
  "assets": [
   {
    "id": "sites_epoch",
@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 647191,
+   "bytes": 648374,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -629,7 +629,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 73100,
+   "bytes": 73500,
    "record_counts": {
     "gov/out/ercot_large_load_monthly.json::months": 11,
     "gov/out/ercot_large_load_monthly.json::queue_snapshots": 7,
@@ -1017,7 +1017,7 @@
     "gov/out/doe_held_units.json::reading": 6,
     "gov/out/doe_held_units.json::signposts": 4
    },
-   "last_commit": null,
+   "last_commit": "2026-12-19",
    "access_check": null
   },
   {
@@ -1702,7 +1702,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 58130,
+   "bytes": 58129,
    "record_counts": {
     "supply/transformers/inputs/transformers_inputs.json::plant_additions": 12,
     "supply/transformers/inputs/transformers_inputs.json::ratios": 23
@@ -1764,7 +1764,7 @@
     },
     {
      "path": "supply/labor/mechanical_check.py",
-     "what": "WP40: mechanical crews (plumbers and pipefitters, HVAC mechanics, sheet metal workers) against electricians on the labor balance; seed 20261218, 50,000 draws"
+     "what": "WP40: mechanical crews (plumbers and pipefitters, HVAC mechanics, sheet metal workers) against electricians on the labor balance; seed 20261218, 50,000 draws; shares stored exactly (5 decimals) and each percent rounded once (WP102)"
     },
     {
      "path": "supply/labor/out/labor_balance.json",
@@ -1792,7 +1792,7 @@
     }
    ],
    "n_files": 13,
-   "bytes": 105358,
+   "bytes": 105787,
    "record_counts": {
     "supply/labor/inputs/state_customers.json::states": 51,
     "supply/labor/inputs/labor_inputs.json::site_evidence": 6,
@@ -2336,7 +2336,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 116759,
+   "bytes": 116760,
    "record_counts": {
     "supply/credit/inputs/market_prices.json::cds": 7,
     "supply/credit/inputs/market_prices.json::bonds": 7,
@@ -2508,7 +2508,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 386998,
+   "bytes": 387000,
    "record_counts": {
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
@@ -2661,13 +2661,72 @@
     }
    ],
    "n_files": 4,
-   "bytes": 170624,
+   "bytes": 170625,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 79,
     "catalog/out/audit_2027_2028.json::rent_2027_2028.links": 15
    },
    "last_commit": "2026-12-19",
+   "access_check": null
+  },
+  {
+   "id": "rebuild_check",
+   "ws": "rebuild",
+   "title": "Rebuild check: every python line of the README run block re-run from the repo's inputs and dated downloads, with the files each script reads and writes traced, until a pass changes nothing; the outputs that were stale and why, the lines that read a file before it is written, the three loops and a dependency order (WP102)",
+   "side": "all",
+   "link": "all",
+   "record": "README line x pass (exit code, seconds, files changed, the changed inputs that made it run again); changed file x line x kind (stale on its own, cascade, re-run); order issue (line, file, first writer, inside a loop or not); loop x scripts; dependency order",
+   "count": [
+    "rebuild/out/rebuild_check.json::steps",
+    "rebuild/out/rebuild_check.json::loops",
+    "rebuild/out/rebuild_check.json::dependency_order"
+   ],
+   "paths": [
+    "rebuild/trace_run.py",
+    "rebuild/rebuild_check.py",
+    "rebuild/inputs/rebuild_inputs.json",
+    "rebuild/out/rebuild_check.json",
+    "rebuild/out/rebuild_check.md"
+   ],
+   "source": "Our scripts and inputs, run from the README block; the dated download folders named in rebuild/inputs/rebuild_inputs.json",
+   "source_type": "model output",
+   "host": "none",
+   "access": "open",
+   "as_of": "2026-12-20",
+   "label": "F",
+   "feeds": "the README run order; the stale-output fixes of WP102; the check after each workstream",
+   "gap": "A child process's own reads are not traced (only the repo files named in its arguments count), and the catalog's size reads come from the registry, so a script that reads a file it opens by another route could be missed. It checks that the outputs follow the inputs, not that the inputs are right.",
+   "files": [
+    {
+     "path": "rebuild/inputs/rebuild_inputs.json",
+     "what": "Hand-kept: the README lines the rebuild check skips (installs, downloads, the PDF render, the stale scan), the work-folder placeholder, the catalog's size reads, the dated download folders of 2026-12-20, the time limit and the most passes"
+    },
+    {
+     "path": "rebuild/out/rebuild_check.json",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/rebuild_check.md",
+     "what": null
+    },
+    {
+     "path": "rebuild/rebuild_check.py",
+     "what": "Rebuild check: runs every python line of the \"How to run\" block from the repo's inputs under `rebuild/trace_run.py`, hashes the folder after each line, re-runs the lines whose inputs changed until a pass changes nothing, and writes the changed files (which line, and why), the lines that read a file before it is written, the loops and a dependency order; `--plan` and `--order` run nothing (WP102)"
+    },
+    {
+     "path": "rebuild/trace_run.py",
+     "what": "Runs one repo script as `python3 -I` would and records the repo files it opens to read and to write, and the arguments of its child processes (a Python audit hook; standard library only) (WP102)"
+    }
+   ],
+   "n_files": 5,
+   "bytes": 209858,
+   "record_counts": {
+    "rebuild/out/rebuild_check.json::steps": 117,
+    "rebuild/out/rebuild_check.json::loops": 3,
+    "rebuild/out/rebuild_check.json::dependency_order": 98
+   },
+   "last_commit": null,
    "access_check": null
   },
   {
@@ -2705,7 +2764,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 40819,
+   "bytes": 40820,
    "record_counts": {
     "supply/binding_map/out/binding_map.json::chain": 15
    },
@@ -2970,7 +3029,7 @@
     }
    ],
    "n_files": 22,
-   "bytes": 1670579,
+   "bytes": 1670580,
    "record_counts": {
     "model/results/gap_results_v4.json::scenarios": 79
    },
@@ -3260,7 +3319,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 37685,
+   "bytes": 41245,
    "record_counts": {
     "supply/screen/out/shocks.json::cases": 12,
     "supply/screen/out/shocks.json::texas_2028": 2

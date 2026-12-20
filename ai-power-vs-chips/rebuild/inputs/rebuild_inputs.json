@@ -1,0 +1,25 @@
+{
+ "_about": "Inputs of rebuild/rebuild_check.py (WP102): which README lines it runs, how it maps download folders, and how long it may take. Hand-kept.",
+ "readme": "README.md",
+ "skip_prefixes": {
+  "pip ": "install",
+  "bash ": "download",
+  "mkdir ": "download",
+  "curl ": "download",
+  "supply/census_imports/fetch_ft900.sh": "download",
+  "node ": "PDF render (run it by hand; the PDF holds its creation time)"
+ },
+ "skip_contains": {
+  "docgen/stale_scan.py": "needs a base commit and tab exports"
+ },
+ "work_placeholders": {"<out_dir>": "docgen"},
+ "export_placeholder": "<main tab export.md>",
+ "size_reads": {
+  "_why": "The catalog sizes every file of each registry asset (os.path.getsize, which the open hook cannot see); count those files as reads of the catalog lines.",
+  "catalog/build_catalog.py": "catalog/registry.json"
+ },
+ "maps": {},
+ "_maps_20261220": "The dated download folders that reproduce the committed outputs byte for byte (WP102, 2026-12-20). Pass them as arguments: data/epoch=data/epoch_20261215 data/epoch_chips=data/epoch_chips_20261218_s17 data/epoch_imports=data/wp102_epoch_imports data/gov=data/wp102_gov data/census_ft900=data/wp102_ft900. The other folders the block names (data/wp84_ercot, data/wp85_ercot_cdr, data/wp86_ercot_gis, data/wp87_eia860m, data/nerc_ltra_20261218, data/wp91_pjm, data/m3_ws8, data/ft900_ws8, data/wp101_sweep) are used as named.",
+ "timeout_s": 2400,
+ "max_passes": 4
+}

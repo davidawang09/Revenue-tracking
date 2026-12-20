@@ -2,23 +2,23 @@
  "_about": "WS9: electricians for the US AI data-center build, 2026-2028 (2026-12-11).",
  "draws": 50000,
  "seed": 20261218,
- "fit_2026_kept_share": 0.97,
+ "fit_2026_kept_share": 0.971,
  "electrician_hours_per_facility_mw": {
   "_note": "p10/p50/p90 over the fitted draws. All-trade craft hours x electrician share; prefab lowers later cohorts.",
   "craft_all_trades_2026": [
    6445.0,
    10821.0,
-   17348.0
+   17349.0
   ],
   "electricians_2026": [
    2745.0,
    4797.0,
-   7957.0
+   7959.0
   ],
   "electricians_2028": [
    2511.0,
    4402.0,
-   7348.0
+   7349.0
   ],
   "electrician_fte_years_per_mw_2026": [
    1.18,
@@ -62,8 +62,8 @@
   "2026": {
    "total": [
     27.5,
-    47.9,
-    81.0
+    47.8,
+    80.9
    ],
    "campuses": [
     23.4,
@@ -71,7 +71,7 @@
     76.2
    ],
    "onsite_plants": [
-    1.8,
+    1.7,
     3.7,
     8.0
    ],
@@ -93,8 +93,8 @@
   },
   "2027": {
    "total": [
-    44.0,
-    75.7,
+    43.9,
+    75.6,
     126.4
    ],
    "campuses": [
@@ -103,7 +103,7 @@
     115.4
    ],
    "onsite_plants": [
-    3.9,
+    3.8,
     8.2,
     18.0
    ],
@@ -127,7 +127,7 @@
    "total": [
     53.6,
     92.0,
-    152.6
+    152.7
    ],
    "campuses": [
     41.0,
@@ -136,11 +136,11 @@
    ],
    "onsite_plants": [
     5.3,
-    11.9,
+    12.0,
     27.2
    ],
    "share_of_pool_pct": [
-    8.1,
+    8.2,
     14.0,
     23.4
    ],
@@ -160,9 +160,9 @@
  "need_growth_thousand_fte": {
   "2026": {
    "change": [
-    10.6,
+    10.5,
     18.7,
-    32.5
+    32.4
    ],
    "pct_change": [
     48.0,
@@ -196,7 +196,7 @@
    "change": [
     6.4,
     15.6,
-    31.0
+    31.1
    ],
    "pct_change": [
     10.0,
@@ -221,11 +221,11 @@
    "2027": [
     0.81,
     4.36,
-    9.94
+    9.95
    ],
    "2028": [
-    1.12,
-    6.44,
+    1.13,
+    6.45,
     22.77
    ]
   },
@@ -236,7 +236,7 @@
   },
   "net_power_on_change_gw_p10": {
    "2027": -1.45,
-   "2028": -4.95,
+   "2028": -4.96,
    "2029": -2.02
   }
  },
@@ -247,7 +247,7 @@
    "power_mult": [
     1.0,
     0.964,
-    0.892,
+    0.891,
     1.0,
     1.0
    ]
@@ -276,7 +276,7 @@
   "max_share_0.25": {
    "kept_2026": 0.996,
    "2027": 0.043,
-   "2028": 0.09
+   "2028": 0.091
   },
   "max_share_0.30": {
    "kept_2026": 0.999,
@@ -311,12 +311,12 @@
   ],
   "model_fte_thousand": [
    27.5,
-   47.9,
-   81.0
+   47.8,
+   80.9
   ],
   "p_bind_if_2026_fte_at_most_census_x": {
    "census_x1.0": {
-    "kept": 0.314,
+    "kept": 0.315,
     "p_bind_2027_or_2028": 0.041
    },
    "census_x1.5": {
@@ -325,7 +325,7 @@
    },
    "census_x2.0": {
     "kept": 0.787,
-    "p_bind_2027_or_2028": 0.137
+    "p_bind_2027_or_2028": 0.138
    }
   }
  },
@@ -413,7 +413,7 @@
     "adds_mw_2027": 0,
     "adds_mw_2028": 1743,
     "named_site_fte_2027": 1447,
-    "named_site_fte_2028": 2585,
+    "named_site_fte_2028": 2586,
     "state_electricians_est": 14938,
     "share_2027_pct": 9.7,
     "share_2028_pct": 17.3
@@ -520,7 +520,7 @@
   ]
  },
  "median_parameters": {
-  "craft": 10821.229,
+  "craft": 10821.445,
   "s_e": 0.449,
   "prefab": 0.04,
   "H": 2301.858,

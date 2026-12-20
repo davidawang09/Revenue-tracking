@@ -864,8 +864,8 @@
       128.9,
       null
      ],
-     "need_p50": 75.7,
-     "headroom_ratio_p50": 1.7,
+     "need_p50": 75.6,
+     "headroom_ratio_p50": 1.71,
      "p_short": 0.122,
      "status": "loose",
      "decimals": 1,
@@ -901,11 +901,11 @@
      "case_moves_gw": {
       "low": {
        "case": "labor_binds",
-       "d_gap": 4.1
+       "d_gap": 4.2
       },
       "high": {
        "case": "labor_binds",
-       "d_gap": 4.1
+       "d_gap": 4.2
       },
       "n_cases": 1
      }
@@ -915,9 +915,9 @@
     {
      "case": "labor_binds",
      "d_gap_2027": 1.7,
-     "d_gap_2028": 4.1,
+     "d_gap_2028": 4.2,
      "d_p_2027": -0.09,
-     "d_p_2028": -0.082
+     "d_p_2028": -0.083
     }
    ]
   },
@@ -2099,10 +2099,10 @@
    "d_gap_2027": 1.7,
    "p_chips_bind_2027": 0.622,
    "d_p_2027": -0.09,
-   "gap_2028": -8.1,
-   "d_gap_2028": 4.1,
-   "p_chips_bind_2028": 0.842,
-   "d_p_2028": -0.082
+   "gap_2028": -8.0,
+   "d_gap_2028": 4.2,
+   "p_chips_bind_2028": 0.841,
+   "d_p_2028": -0.083
   },
   {
    "case": "substrates_20pct_short_2027",

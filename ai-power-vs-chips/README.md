@@ -4754,6 +4754,190 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Rebuild check: every script re-run from the repo's inputs (WP102; 2026-12-20)
+
+Result [I]: the repo rebuilds from its own inputs, and the call does not move.
+We re-ran every python line of the run block in "How to run" below, in order,
+from the repo's inputs and the dated download folders. 102 lines ran in pass 1
+with no failure, and pass 2 changed nothing (a fixed point). 24 output files
+had gone stale since their inputs last moved. Every move is small: levels move
+by about 1% or less, and one growth rate by 4 points. Data-center builds need
+47,800 electricians in 2026 (was 47,900), and the on-site nameplate that
+drives step-up and pad-mount units is 12.1 GW in 2027 (was 12.2 GW). No number
+of the call, its weights, the book or a stance moves.
+
+What the check does [E]:
+- `rebuild/rebuild_check.py` (new) reads the lines between the fences of "How
+  to run" below. It skips installs, downloads, the PDF render and the stale
+  scan, and it maps each download folder that the block names to a dated
+  folder given on the command line.
+- `rebuild/trace_run.py` (new) runs one script under an open hook and records
+  the repo files that the script opens to read and to write. After each line,
+  the check hashes every file of the project (not `data/`), so each change has
+  one line.
+- Pass 1 runs every line. A change is "stale on its own" when the line read no
+  file that an earlier line had changed, and "cascade" when it did. Each later
+  pass re-runs, in block order, only the lines that read a file that changed
+  after they last ran, up to a pass that changes nothing (at most four passes).
+- It writes `rebuild/out/rebuild_check.json` and `.md`: each changed file with
+  its line and why, the lines that read a file before the line that first
+  writes it, the loops (scripts that read each other's outputs) and a
+  dependency order.
+- `--plan` prints the command of each line, or why it is skipped, and runs
+  nothing. `--order <traces folder>` tests the order of the block against the
+  traces of an earlier run.
+
+Run results [F] (our run, 2026-12-20; 117 lines in the block, 15 skipped):
+
+| Pass | Lines run | Failed | Files changed | Seconds |
+| --- | --: | --: | --: | --: |
+| 1 | 102 | 0 | 24 (26 changes) | 2,985.9 |
+| 2 | 4 | 0 | 0 | 1.4 |
+
+Pass 2 re-ran `supply/labor/build_labor.py`, `sites/site_ledger.py` and the
+catalog (twice), because a file that each reads changed after it ran in pass 1.
+
+Stale outputs and their causes [E] (pass 1; the first three are "stale on its own"):
+- `supply/transformers/out/transformers_balance.json`: it had not run since
+  the turbine output moved. New on-site nameplate, which drives step-up and
+  pad-mount units: 12.1 GW in 2027 (was 12.2) and 22.0 GW in 2028 (was 21.8).
+  Unit substations 15,313 in 2027 and 20,315 in 2028 (were 15,332 and
+  20,286); step-up units (GSUs) for aeroderivatives and engines grow 188% in
+  2027 (was 192%).
+- `supply/labor/out/labor_balance.json`: it had not run since small moves in
+  the gap and turbine outputs. Electricians needed: 47,800 in 2026 and 75,600
+  in 2027 (were 47,900 and 75,700); supply against need 2.62x in 2026 and
+  1.71x in 2027 (were 2.61x and 1.70x); where electricians run short,
+  power-on falls 10.9% in 2028 (was 10.8%).
+- `supply/credit/out/market_check.json` and `.md`: older than
+  `supply/credit/out/credit_balance.json`, which they read. Oracle's chance of
+  idle-power cash above 10% of its operating cash flow at on-time base rates:
+  6.3% in 2029 and 12.5% in 2030 (were 6.2% and 12.4%); the doc shows whole
+  percents (6% and 12%), which do not move.
+- Text only: the shock table, the Texas freeze test and the ERCOT side run
+  changed only in text that they copy from their inputs (the WP43 and WP44
+  notes of the screen inputs; the "why" text of
+  `recon/inputs/outside_reports.json`). The tool files them as cascade,
+  because a file that they read changed earlier in the pass, but they were
+  stale before the run.
+- Cascade from the moves above: the gap model's labor_binds case (2028 gap
+  -8.0 GW, was -8.1; the base does not move), the binding map, the WS9
+  outside check (its P90 hours move by 1-2 hours; the doc's rounded values
+  stay), the WP40 mechanical check, the rent model (the electrician ratios
+  above), the catalog and its ledger, the 2027-2028 audit (the electricians
+  row moves the 2028 gap by +4.2 GW, was +4.1) and the summary report.
+
+The run order [E]: the block is now in dependency order (a topological order
+of the traced reads and writes; the run lines keep their arguments). Ten
+scripts that wrote committed outputs were not in the block: the 2029-2030
+room, valley-link and risks scripts, the four money checks (backlog, lab
+payer, funding, money ladder), the GPU rent check, the break-even weights and
+the capex-guide reading. They are in it now. 54 reads of a file come before
+the line that writes it, in 6 lines, and all of them are inside three loops:
+the model loop (`supply/money/build_money.py`,
+`supply/us_share/build_us_share.py`, `supply/labor/build_labor.py`,
+`model/gap_model_v4.py`, `supply/dram/build_dram.py`), the site loop
+(`sites/site_ledger.py`, `sites/ontime_backtest.py`, `sites/texas_freeze.py`,
+`sites/arrival_rates.py`) and a loop of 21 scripts around the catalog, the
+rent model, the chain and the market checks. The second pass of the check
+closes them. On the old block (commit eeb7fbf), with the traces of this run,
+`--order` counts 143 such reads, 91 of them outside any loop (in 16 lines), so
+one pass in block order could leave an output stale. Every other script in
+the repo is a helper that only prints (`gov/eia_peek.py`, `gov/pjm_ll.py`,
+`gov/pjm_mid.py`), a shared module (`sites/gap_head.py`), a download script or
+an old model version.
+
+A rounding fix [E]: `supply/labor/mechanical_check.py` (WP40) rounded some
+values twice. It now rounds once from raw values, and a value exactly on a
+rounding edge shows one more decimal (the WP93 rule). Electricians bind in
+21.5% of 2028 draws (the raw value is 0.215; it showed as 21%); mechanical
+crews become the tighter trade only below a capable share of about 0.58 (was
+0.57). In the WP40 table the 2027 ratio of mechanical crews to need is 0.44
+(0.21-0.93; the low end was 0.22), the 2028 mechanical need is 66 thousand
+(37-112; was 65) and the 2028 ratio is 0.54 (0.27-1.15; the high end was
+1.14).
+
+A wording fix [E]: the WP40 bear case on the supply tab mixed two scales. It
+now says that mechanical crews bind in 45% of 2028 draws, that these draws
+include every draw where electricians bind, and that on WS9's scale (20% for
+electricians alone, against 21.5% in this reduced form) labor as a whole binds
+in about 41% of 2028 runs.
+
+Report dates [E]: the summary report is dated 20 December 2026. Its book,
+entry-level, hurdle-band and January-guide headings now read their date from
+`book_check.json` and `guide_book.json` (19 December 2026, the date of the
+price files), not from the report date. Its footer said that the outside
+figures were as of 18 December; it now reads that date from
+`recon/out/recon.json` (19 December 2026) and the share-price dates from
+`book_check.json` (7 to 18 December 2026).
+
+Doc numbers [E]: `docgen/stale_scan.py` on fresh exports of the main,
+supply, rent and database tabs (base `eeb7fbf`, the 13 changed JSON outputs)
+found no shown number that this run made stale beyond those above. One step
+further back it did: the turbine output that left the transformer balance
+stale moved on 18 December (the Frontier row moved 0.3 GW of on-site
+nameplate from 2027 to 2028), and five places in the doc still gave WS7's
+check from before that move. The main tab's power-side paragraph and its
+on-site table, and the supply tab's on-site lead and chart, now read 12.0 GW
+(8.8-15.7) in 2027 and 22.0 GW (15.8-28.8) in 2028 (were 12.2 (8.9-15.8) and
+21.8 (15.7-28.7)); the chart's project lens reads 13.4 (8.0-19.5) and 23.1
+(14.0-33.2) GW (were 13.6 and 22.9), as the supply tab's project table
+already did. The supply tab's case bullet now gives P(chips bind) 73% in
+2027 on model v4.11 (was 74% on v4.9); 2028 stays 95%. Each value is rounded
+once from the raw draws of `supply/turbines/build_turbines.py`. The gap
+model's base on-site input did not move, so the call does not move.
+
+Reading [I]: a script that is not re-run after its inputs move can leave a
+shown number a digit off, as here; none of the stale outputs fed the call.
+The check now runs after each workstream that changes a script or an input of
+the block, and at least once a week (WORKPLAN, "After every workstream").
+
+Conviction: unchanged.
+
+What changed:
+- `rebuild/trace_run.py`, `rebuild/rebuild_check.py`,
+  `rebuild/inputs/rebuild_inputs.json` (hand-kept) and `rebuild/out/` (new).
+- `README.md`: the run block in dependency order with the ten scripts added,
+  the note after it (the dated folders and the command), the files table and
+  this section.
+- `supply/labor/mechanical_check.py` and its outputs (the rounding fix).
+- The regenerated outputs listed in `rebuild/out/rebuild_check.md`.
+- `docgen/gen_summary_report.py`: the report date, the four book headings and
+  the footer (above).
+- `catalog/registry.json`: a new asset, rebuild_check. The catalog has 61
+  assets in 354 files; the ledger keeps 58 rows.
+- The doc: the supply tab (transformer table and growth rates; electrician
+  need, ratios and slips; the WP40 lead, table and bear case), the
+  binding-map chart (three electrician rows), the rent tab (two ratios), the
+  electricians row and its signpost on the main tab, the main tab's date and
+  call line, the 105th change log and the database tab (an asset row, its
+  limit, a dated paragraph, the depth-check row and the count); WS7's
+  on-site check in five places (the main tab's power-side paragraph and
+  on-site table, the supply tab's on-site lead, its case bullet and its
+  chart).
+
+Checked and not folded:
+- Feeds swept at about 01:00 UTC on 20 December 2026 (PJM Inside Lines,
+  SemiAnalysis, Tom's Hardware, Utility Dive, EIA Today in Energy, DOE, Epoch
+  AI, GE Vernova, TrendForce, ERCOT): nothing new since the 22:43 UTC sweep
+  of 19 December (WP101).
+
+Open: (a) the check after each workstream that changes a script or an input
+of the block, and weekly; (b) a child process's own reads are not traced, so
+a script that starts another script is checked only on the files named in its
+arguments; (c) a new Epoch or agency download gives new numbers: name its
+dated folder in the command (WORKPLAN row 120).
+
+How to run (from `ai-power-vs-chips/`; about 50 minutes for pass 1; the
+export is optional):
+```
+python3 -I rebuild/rebuild_check.py rebuild/inputs/rebuild_inputs.json <work_dir> <main tab export.md> data/epoch=data/epoch_20261215 data/epoch_chips=data/epoch_chips_20261218_s17 data/epoch_imports=data/wp102_epoch_imports data/gov=data/wp102_gov data/census_ft900=data/wp102_ft900
+python3 -I catalog/build_catalog.py
+```
+
+Sources: none new (our scripts and inputs; the dated download folders named
+above, not in git).
+
 ### Units held open by DOE's emergency orders against the 2029-2030 room (WP101; 2026-12-19)
 
 Result [I]: retirements drive MISO's tightening, load growth drives PJM's,
@@ -12730,12 +12914,16 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 
 | Path | What it is |
 |---|---|
-| `catalog/registry.json` | Hand-kept registry: 50 data assets (2026-12-19) (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
+| `catalog/registry.json` | Hand-kept registry: 61 data assets (2026-12-20) (record unit, source, access, as-of date, label, feeds), the model map v1 to v4.11 + back-test, the inputs still top-down, and the sources we cannot read in full |
 | `catalog/build_catalog.py` | Checks every listed path, counts records, joins the README file descriptions and the access check, and builds the bottleneck ledger from the binding map and gap model v4.11 |
 | `catalog/check_access.sh`, `catalog/access_urls.tsv` | Health check of the data pulls: one plain ranged GET per source file that the fetch scripts use |
 | `catalog/audit_inputs_2027_2028.json` | Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not |
 | `catalog/build_audit_2027_2028.py` | Depth check of 2027 and 2028: joins the audit sheet to the ledger, the gap results (70 cases), the memory balance and the rent output; writes the depth score, every input by year, the move of the gap in every case and rent by link for 2027-2028; no random draws; exit code 1 if a check fails |
 | `catalog/out/` | `CATALOG.md`, `catalog.json`, `bottleneck_ledger.csv`, `bottleneck_ledger.json`, `access_check.tsv`, `audit_2027_2028.md`, `audit_2027_2028.json` |
+| `rebuild/trace_run.py` | Runs one repo script as `python3 -I` would and records the repo files it opens to read and to write, and the arguments of its child processes (a Python audit hook; standard library only) (WP102) |
+| `rebuild/rebuild_check.py` | Rebuild check: runs every python line of the "How to run" block from the repo's inputs under `rebuild/trace_run.py`, hashes the folder after each line, re-runs the lines whose inputs changed until a pass changes nothing, and writes the changed files (which line, and why), the lines that read a file before it is written, the loops and a dependency order; `--plan` and `--order` run nothing (WP102) |
+| `rebuild/inputs/rebuild_inputs.json` | Hand-kept: the README lines the rebuild check skips (installs, downloads, the PDF render, the stale scan), the work-folder placeholder, the catalog's size reads, the dated download folders of 2026-12-20, the time limit and the most passes |
+| `rebuild/out/rebuild_check.json`, `rebuild/out/rebuild_check.md` | The last rebuild check: each line's runs, the changed files, the order issues, the loops and a dependency order |
 | `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py` | Text of the doc tabs "Bottlenecks and rent" and "Database and model map", built from the rent, memory, catalog and audit outputs. The numbers come from the JSON files (half-up rounding; from WP76 the rent tab reads `supply/rent/out/rent_balance_raw.json`, so each rent number is rounded once); the sentences are in the scripts |
 | `docgen/gen_rent_chart.py`, `docgen/static/rent_chart_tmpl.jsx` | Code of the chart in the rent tab (rent pool by group; rent by link) and, from WP76, the data rows of the chart by world (`rent_worlds_rows.txt`), built from `supply/rent/out/rent_balance_raw.json` (six decimals, so each label and tooltip is rounded once; the function `r6` stops at a rounding tie) |
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
@@ -12866,7 +13054,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/labor/outside_check.py` | WP39: SemiAnalysis's labor model (2026-12-12) set against the labor balance, the gap model's power path and the rent model's labor link; no random draws |
 | `supply/labor/inputs/outside_check_inputs.json` | Hand-kept: SemiAnalysis's labor figures (F2), the IT-to-facility factors and the share of the premium taken as rent, each with its basis |
 | `supply/labor/out/labor_outside_check.json` | Output of the outside check (intensity, demand, supply, balance, rent, states, verdict and caveat); `labor_outside_check.md` holds its table |
-| `supply/labor/mechanical_check.py` | WP40: mechanical crews (plumbers and pipefitters, HVAC mechanics, sheet metal workers) against electricians on the labor balance; seed 20261218, 50,000 draws |
+| `supply/labor/mechanical_check.py` | WP40: mechanical crews (plumbers and pipefitters, HVAC mechanics, sheet metal workers) against electricians on the labor balance; seed 20261218, 50,000 draws; shares stored exactly (5 decimals) and each percent rounded once (WP102) |
 | `supply/labor/inputs/mechanical_inputs.json` | Hand-kept: BLS counts and employer shares (F2), the need ratios, the relative capable share and the max share (S), Texas counts and field reports, each with its basis |
 | `supply/labor/out/mechanical_check.json` | Output of the mechanical check (need, pool, cap and P(bind) by trade and year, overlap, break-even capable share, sensitivities, Texas, verdict and caveats); `mechanical_check.md` holds its tables |
 | `supply/trackers/build_trackers.py` | Workstream 10: monthly trackers. Latest values from the repo outputs (WS1, WS7, WS8, WS9, EIA-861M, STEO, C30) or from the inputs; next release dates and the lines that would move the view; writes the release calendar and the doc table |
@@ -12968,27 +13156,20 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 ## How to run
 
 ```
+# The lines run in dependency order (WP102): each script comes after the scripts whose outputs it reads, except inside
+# the three loops marked below, where scripts read each other's outputs. rebuild/rebuild_check.py (see below the block)
+# runs every python line, records what each one reads and writes, and re-runs the lines whose inputs changed until a
+# pass changes nothing. The whole block takes about 50 minutes; times below are from the 2026-12-20 run.
+
+# Part 1. Downloads, extracts and the model's inputs (none of these lines reads a gap-model output)
 pip install numpy pandas openpyxl
 python3 model/gap_model_v3.py
+# OpenRouter demand bridge; the chip chain (Part 4) reads its output
+python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json
 bash sites/fetch_epoch.sh data/epoch
 python3 -I sites/epoch_sites.py data/epoch sites/out/epoch_us_sites.tsv
 python3 -I sites/site_rollup.py sites/out/epoch_us_sites.tsv data/epoch
 python3 -I sites/site_detail.py sites/out/epoch_us_sites.tsv data/epoch sites/site_rollup.py sites/out/site_detail.json
-# Named-site ledger. It reads a fresh Epoch download and the outputs of the grid, on-site, lab-chain and gap models,
-# so run it after those models. It also lists the tracker dates that changed after sites/out/epoch_us_sites.tsv was made.
-# It reads the three hand-kept evidence files in sites/inputs/ and grades the 2027 number by evidence.
-python3 -I sites/site_ledger.py data/epoch
-# Back-test of the on-time base rates with named 2025-2026 projects (row 39; under a second). It reads what the ledger
-# wrote and the hand-kept sites/inputs/ontime_backtest.json, and writes sites/out/ontime_backtest.json, whose case_rates
-# are the rates of the case backtest in the next script, so run it first
-python3 -I sites/ontime_backtest.py
-# Texas-freeze cases for 2028 (about two minutes) and on-time base rates by evidence grade (eight cases, about 56 seconds).
-# Each one runs the gap model's draws on what the ledger wrote and writes its own file in sites/out/ (texas_freeze_2028.json,
-# arrival_base_rates.json). Then run the ledger again: it shows their results (sections 7d and 7e) only when those files
-# match its own cases and grades
-python3 -I sites/texas_freeze.py
-python3 -I sites/arrival_rates.py
-python3 -I sites/site_ledger.py data/epoch
 
 bash gov/fetch_gov.sh data/gov
 python3 -I gov/eia_region.py data/gov/eia860m/oct2026.xlsx gov/out/eia_region.json
@@ -12997,32 +13178,7 @@ python3 -I gov/eia861m_states.py data/gov/eia861m/sales_revenue.xlsx gov/out/eia
 python3 -I gov/steo_sales.py data/gov/steo/STEO_m.xlsx gov/out/steo_sales.json
 python3 -I gov/census_dc.py data/gov/census/privsatime.xlsx gov/out/census_dc.json
 python3 -I gov/pjm_b9b.py data/gov/pjm_zone/total-load-adjustments-breakdown.xlsx gov/out/pjm_b9b.json
-# ERCOT's monthly large-load count and the side run (WP84)
-mkdir -p data/wp84_ercot && python3 -I -c "import json,sys; print('\n'.join(json.load(open(sys.argv[1]))['overviews'].values()))" gov/inputs/ercot_llis_2026.json | while read u; do curl -sSL -o "data/wp84_ercot/$(basename "$u")" "$u"; done
-python3 -I gov/ercot_moo.py gov/inputs/ercot_llis_2026.json gov/out/ercot_large_load_monthly.json data/wp84_ercot/*.pdf
-python3 -I gov/ercot_side_run.py
-# ERCOT's generation side for 2027-2028 (WP85); run after gov/ercot_moo.py
-mkdir -p data/wp85_ercot_cdr && for u in $(python3 -I -c "import json,sys; d=json.load(open(sys.argv[1]))['sources']; print(' '.join(d[k]['url'] for k in ('dec2025_cdr','may2026','dec2026')))" gov/inputs/ercot_gen_forecast.json); do curl -sSL -o "data/wp85_ercot_cdr/$(basename "$u")" "$u"; done
-python3 -I gov/ercot_gen_forecast.py gov/inputs/ercot_gen_forecast.json gov/out/ercot_gen_forecast.json data/wp85_ercot_cdr/CapacityDemandandReservesReport_December2025.xlsx data/wp85_ercot_cdr/Generation_Resource_Forecast_May2026.xlsx data/wp85_ercot_cdr/Generation_Resource_Forecast_December2026.xlsx data/wp84_ercot/*.pdf
-# ERCOT's interconnection queue project by project (WP86); run after gov/ercot_gen_forecast.py
-mkdir -p data/wp86_ercot_gis && python3 -I -c "import json,sys; [print(r['doc_id'], r['file']) for r in json.load(open(sys.argv[1]))['reports']]" gov/inputs/ercot_gis.json | while read i f; do curl -sSL -o "data/wp86_ercot_gis/$f" "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=$i"; done
-python3 -I gov/ercot_gis.py gov/inputs/ercot_gis.json gov/out/ercot_gis.json data/wp86_ercot_gis/GIS_Report_*.xlsx
-# EIA-860M generation pipeline by region (WP87); run after the grid model and gov/ercot_gis.py
-mkdir -p data/wp87_eia860m && python3 -I -c "import json,sys; [print(v['url']) for v in json.load(open(sys.argv[1]))['vintages']]" gov/inputs/eia_pipeline.json | while read u; do curl -sSL -o "data/wp87_eia860m/$(basename "$u")" "$u"; done
-python3 -I gov/eia_pipeline.py gov/inputs/eia_pipeline.json gov/out/eia_pipeline.json supply/grid/out/grid_balance.json gov/out/ercot_gis.json data/wp87_eia860m/october_generator2024.xlsx data/wp87_eia860m/october_generator2025.xlsx data/wp87_eia860m/october_generator2026.xlsx
-# Reserve margins by region from NERC's 2025 assessment (WP88); run after the grid model, sites/nerc_check.py,
-# gov/ercot_gen_forecast.py, gov/eia_pipeline.py and supply/grid/room_2029_2030.py (the PDF is the WORKPLAN row 49 download)
-python3 -I gov/nerc_margins.py gov/inputs/nerc_margins.json gov/out/nerc_margins.json data/nerc_ltra_20261218/nerc_ltra_2025.pdf
-# PJM's newer supply lists against NERC's 2029-2030 PJM shortfall (WP91); run after gov/eia_pipeline.py and gov/nerc_margins.py
-# (the script asserts that the EIT workbook still matches the hand-kept rows in gov/inputs/pjm_newer_lists.json)
-mkdir -p data/wp91_pjm && curl -sSL -o data/wp91_pjm/eit-request-status.xlsx https://www.pjm.com/-/media/DotCom/planning/services-requests/eit-request-status.xlsx
-python3 -I gov/pjm_newer_lists.py gov/inputs/pjm_newer_lists.json gov/out/pjm_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/wp91_pjm/eit-request-status.xlsx
-# MISO's and SPP's expedited projects and EIA's newer list against NERC's 2029-2030 shortfall (WP92); run after gov/eia_pipeline.py
-# and gov/nerc_margins.py (the script checks each NERC quote against its page of the PDF; it needs pdftotext)
-python3 -I gov/miso_spp_newer_lists.py gov/inputs/miso_spp_newer_lists.json gov/out/miso_spp_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218/nerc_ltra_2025.pdf
-# Units held open by DOE's emergency orders against the 2029-2030 room (WP101); run after gov/pjm_newer_lists.py and
-# gov/miso_spp_newer_lists.py (with the NERC and DOE folders it checks each quote against its page; it needs pdftotext)
-python3 -I gov/doe_held_units.py gov/inputs/doe_held_units.json gov/out/doe_held_units.json gov/out/nerc_margins.json gov/out/pjm_newer_lists.json gov/out/miso_spp_newer_lists.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218 data/wp101_sweep
+python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json
 
 # Census imports (supply chain, workstream 1)
 supply/census_imports/fetch_ft900.sh data/census_ft900 2201 2610
@@ -13037,41 +13193,39 @@ python3 -I supply/hbm/build_hbm.py supply/accelerators/out/plan_2027.json supply
 # N3/N2 logic wafers (supply chain, workstream 4b); copy the ceilings into the 'logic' block of model/inputs/chip_inputs_v4.json
 python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/epoch_rollup.json supply/logic_wafers/out/logic_balance.json
 python3 -I supply/logic_wafers/run_sensitivity.py
-# Dollar ceiling (supply chain, workstream 4c); needs the physical-only (v4.1) chip inputs;
-# copy 'for_chip_model' into the 'money' block of model/inputs/chip_inputs_v4.json. Its WS21 block (workstream 21) adds
-# 2029-2030 money by buyer, whose ws21 growth path feeds gap model v4.10. For a fresh v4.10 run: this script, the gap
-# model, the credit and chain scripts, then the binding map
-python3 -I supply/money/build_money.py supply/money/inputs/money_inputs.json model/results/chip_inputs_v4_1.json supply/hbm/out/hbm_balance.json supply/money/out/money_balance.json
-# Model v4.2: chip inputs from workstreams 2-4c (substrate, logic and money ceilings inside), then the gap model
-python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json
+# Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
+python3 -I supply/substrates/run_sensitivity.py
 # On-site power equipment (workstreams 7 and 20): feeds the gap model's onsite_ws7 and onsite_tracker_pace cases and,
-# since v4.9, its 2029-2030 on-site path (onsite_ws20), so run it first. For a fresh v4.9 run: this script, the bridge
-# script (WS16), the gap model, the credit and chain scripts, WS9, the gap model again (labor_binds), then the binding map
+# since v4.9, its 2029-2030 on-site path (onsite_ws20), so run it before the gap model. For a fresh v4.9 run: this script,
+# the bridge script (WS16), the gap model, the credit and chain scripts, WS9, the gap model again (labor_binds), then the
+# binding map
 python3 -I supply/turbines/build_turbines.py supply/turbines/inputs/turbines_inputs.json supply/turbines/out/turbines_balance.json
 # Transformers and switchgear (workstream 8): reads the WS7 output and feeds the gap model's hv_gear_binds case, so run it after WS7 and before the gap model
 mkdir -p data/m3_ws8 && for s in vsp nop uop; do curl -sS -f -o data/m3_ws8/naics$s.xlsx https://www.census.gov/manufacturing/m3/prel/historical_data/histshts/naics/naics$s.xlsx; done
 supply/census_imports/fetch_ft900.sh data/ft900_ws8 2212 2610
 python3 -I supply/transformers/extract_census.py data/m3_ws8 data/ft900_ws8 supply/transformers/inputs/census_extract.json
 python3 -I supply/transformers/build_transformers.py supply/transformers/inputs/transformers_inputs.json supply/transformers/out/transformers_balance.json
-# Electricians (workstream 9): reads the base total_on in model/results/gap_results_v4.json (the labor case does not change it),
-# the WS7 output and the site list, and feeds the gap model's labor_binds case; EIA-861M comes from gov/fetch_gov.sh
-python3 -I supply/labor/extract_state_customers.py data/gov/eia861m/sales_revenue.xlsx supply/labor/inputs/state_customers.json
-python3 -I supply/labor/build_labor.py supply/labor/inputs/labor_inputs.json supply/labor/out/labor_balance.json
-python3 -I supply/labor/outside_check.py supply/labor/inputs/outside_check_inputs.json supply/labor/out
-python3 -I supply/labor/mechanical_check.py supply/labor/inputs/mechanical_inputs.json supply/labor/out
 # Grid hookups (workstream 11): reads gov/out/eia861m_states.json, gov/out/gov_ledger.json, the WS1 arrivals and the
 # v4.2 results (for the comparison); its grid path feeds gap model v4.3, and its 2026-2028 grid is copied by hand into
 # the WS8 drivers (grid_gw). For a fresh v4.3 run: this script, the gap model, then WS8 and WS9, then the gap model again.
 # Its ws19 block (workstream 19) adds 2029-2030 by region; the grid_ws19 path feeds gap model v4.8. For a fresh v4.8 run:
 # this script, the gap model, the credit and chain scripts, WS9, the gap model again (labor_binds), then the binding map
 python3 -I supply/grid/build_grid.py supply/grid/inputs/grid_inputs.json supply/grid/out/grid_balance.json
-# US share of global chips (workstream 12): reads the WS2 Epoch rollup, the WS4c buyer GW and the chip model; its
-# us_share_ws12 path fed gap model v4.4-v4.10. Its WS22 block (workstream 22) builds 2029-2030 by buyer and region from the
-# WS21 GW by buyer (supply/money/out/money_balance.json, so run the money script first); the us_share_ws22 path feeds gap
-# model v4.11. For a fresh v4.11 run: money, this script, the gap model, then the credit script
+# ERCOT's monthly large-load count (WP84); it reads the grid output. Its side run on the gap model's draws is in Part 3
+mkdir -p data/wp84_ercot && python3 -I -c "import json,sys; print('\n'.join(json.load(open(sys.argv[1]))['overviews'].values()))" gov/inputs/ercot_llis_2026.json | while read u; do curl -sSL -o "data/wp84_ercot/$(basename "$u")" "$u"; done
+python3 -I gov/ercot_moo.py gov/inputs/ercot_llis_2026.json gov/out/ercot_large_load_monthly.json data/wp84_ercot/*.pdf
+# ERCOT's generation side for 2027-2028 (WP85); run after gov/ercot_moo.py
+mkdir -p data/wp85_ercot_cdr && for u in $(python3 -I -c "import json,sys; d=json.load(open(sys.argv[1]))['sources']; print(' '.join(d[k]['url'] for k in ('dec2025_cdr','may2026','dec2026')))" gov/inputs/ercot_gen_forecast.json); do curl -sSL -o "data/wp85_ercot_cdr/$(basename "$u")" "$u"; done
+python3 -I gov/ercot_gen_forecast.py gov/inputs/ercot_gen_forecast.json gov/out/ercot_gen_forecast.json data/wp85_ercot_cdr/CapacityDemandandReservesReport_December2025.xlsx data/wp85_ercot_cdr/Generation_Resource_Forecast_May2026.xlsx data/wp85_ercot_cdr/Generation_Resource_Forecast_December2026.xlsx data/wp84_ercot/*.pdf
+# ERCOT's interconnection queue project by project (WP86); run after gov/ercot_gen_forecast.py
+mkdir -p data/wp86_ercot_gis && python3 -I -c "import json,sys; [print(r['doc_id'], r['file']) for r in json.load(open(sys.argv[1]))['reports']]" gov/inputs/ercot_gis.json | while read i f; do curl -sSL -o "data/wp86_ercot_gis/$f" "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=$i"; done
+python3 -I gov/ercot_gis.py gov/inputs/ercot_gis.json gov/out/ercot_gis.json data/wp86_ercot_gis/GIS_Report_*.xlsx
+# EIA-860M generation pipeline by region (WP87); run after the grid model and gov/ercot_gis.py
+mkdir -p data/wp87_eia860m && python3 -I -c "import json,sys; [print(v['url']) for v in json.load(open(sys.argv[1]))['vintages']]" gov/inputs/eia_pipeline.json | while read u; do curl -sSL -o "data/wp87_eia860m/$(basename "$u")" "$u"; done
+python3 -I gov/eia_pipeline.py gov/inputs/eia_pipeline.json gov/out/eia_pipeline.json supply/grid/out/grid_balance.json gov/out/ercot_gis.json data/wp87_eia860m/october_generator2024.xlsx data/wp87_eia860m/october_generator2025.xlsx data/wp87_eia860m/october_generator2026.xlsx
+# Epoch's chip imports by country (workstream 12 input); the US-share script in Part 2 reads the extract
 bash supply/us_share/fetch_epoch_imports.sh data/epoch_imports
 python3 -I supply/us_share/extract_epoch_imports.py data/epoch_imports/ai_chip_trade_by_country.csv supply/accelerators/out/epoch_rollup.json supply/us_share/inputs/epoch_imports_extract.json
-python3 -I supply/us_share/build_us_share.py supply/us_share/inputs/us_share_inputs.json supply/us_share/inputs/epoch_imports_extract.json supply/us_share/out/us_share_balance.json
 # AI share, install lag and reuse (workstream 13): reads the v4.4 results (kept in model/results/gap_results_v4_4.json)
 # and the government ledger; its ws13 block feeds gap model v4.5, so run it before the gap model
 python3 -I supply/ai_share/build_ai_share.py supply/ai_share/inputs/ai_share_inputs.json model/results/gap_results_v4_4.json gov/out/gov_ledger.json supply/ai_share/out/ai_share_balance.json
@@ -13084,56 +13238,30 @@ python3 -I supply/bridge_to_grid/build_bridge.py supply/bridge_to_grid/inputs/br
 # On-site plant beside a grid hookup (WP26): reads the grid output (WS11, WS19) and the WS16 output; its gap_model_cases
 # block feeds three cases of the gap model (base unchanged), so run it after the grid and bridge scripts and before the gap model
 python3 -I supply/bridge_to_grid/check_hybrid_ercot.py supply/bridge_to_grid/inputs/hybrid_check_inputs.json supply/grid/out/grid_balance.json supply/bridge_to_grid/out/bridge_balance.json supply/bridge_to_grid/out/hybrid_check_ercot.json
+# EIA-861M customers by state for the electricians script (EIA-861M comes from gov/fetch_gov.sh)
+python3 -I supply/labor/extract_state_customers.py data/gov/eia861m/sales_revenue.xlsx supply/labor/inputs/state_customers.json
+
+# Part 2. The money, US-share, labor, gap and memory models. Loop 1: the money script reads the memory balance's
+# memory-tax factors, the US-share script reads the money output, the electricians script reads the gap model's base,
+# and the gap model and the memory balance read the money output. Each line uses the others' outputs as stored; when
+# one of them changes, run this part again (the rebuild check does that)
+# Dollar ceiling (supply chain, workstream 4c); needs the physical-only (v4.1) chip inputs;
+# copy 'for_chip_model' into the 'money' block of model/inputs/chip_inputs_v4.json. Its WS21 block (workstream 21) adds
+# 2029-2030 money by buyer, whose ws21 growth path feeds gap model v4.10. For a fresh v4.10 run: this script, the gap
+# model, the credit and chain scripts, then the binding map
+python3 -I supply/money/build_money.py supply/money/inputs/money_inputs.json model/results/chip_inputs_v4_1.json supply/hbm/out/hbm_balance.json supply/money/out/money_balance.json
+# Model v4.2: chip inputs from workstreams 2-4c (substrate, logic and money ceilings inside), then the gap model
+python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json
+# US share of global chips (workstream 12): reads the WS2 Epoch rollup, the WS4c buyer GW and the chip model; its
+# us_share_ws12 path fed gap model v4.4-v4.10. Its WS22 block (workstream 22) builds 2029-2030 by buyer and region from the
+# WS21 GW by buyer (supply/money/out/money_balance.json, so run the money script first); the us_share_ws22 path feeds gap
+# model v4.11. For a fresh v4.11 run: money, this script, the gap model, then the credit script
+python3 -I supply/us_share/build_us_share.py supply/us_share/inputs/us_share_inputs.json supply/us_share/inputs/epoch_imports_extract.json supply/us_share/out/us_share_balance.json
+# Electricians (workstream 9): reads the base total_on in model/results/gap_results_v4.json (the labor case does not change it),
+# the WS7 output and the site list, and feeds the gap model's labor_binds case. If the gap model's base moves, run this
+# script and the gap model again
+python3 -I supply/labor/build_labor.py supply/labor/inputs/labor_inputs.json supply/labor/out/labor_balance.json
 python3 -I model/gap_model_v4.py
-# BIS remote-access rule check for 2027-2028 (WP41; about 4 s): re-runs the gap model's draws with the 2027-2028 US share
-# shifted up and asserts that its base equals model/results/gap_results_v4.json, so run it after the gap model
-python3 -I supply/us_share/bis_check.py supply/us_share/inputs/bis_check_inputs.json supply/us_share/out
-# Who carries idle capacity (credit view, workstream 17): reads the v4.11 gap results and the WS4c money model;
-# it does not feed the gap model, so run it after the gap model. Its views block (row 31 (a)) also reads
-# recon/inputs/outside_reports.json (or a 6th argument) and the recon_grid cells of the gap results. Its base_rates block
-# (row 37) reads sites/out/arrival_base_rates.json (or a 7th argument): run sites/arrival_rates.py before it
-python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json
-# Named AI debt by site (row 38): reads the site ledger, the base rates, the back-test (row 39) and the credit outputs;
-# run it after sites/site_ledger.py, sites/ontime_backtest.py, sites/arrival_rates.py and the credit script
-python3 -I supply/credit/debt_by_site.py
-# Lab chains, site by site (workstream 18): reads the WS4c money model, the WS12 US-share inputs, the v4.11 gap results
-# and the WS17 inputs; copy its for_credit_model shares into the credit inputs (idle_power.site_ledger) and re-run
-# the credit script if they change. Its views block also reads recon/inputs/outside_reports.json
-python3 -I supply/chains/build_chains.py supply/chains/inputs/chains_inputs.json supply/money/inputs/money_inputs.json supply/money/out/money_balance.json supply/us_share/inputs/us_share_inputs.json model/results/gap_results_v4.json supply/credit/inputs/credit_inputs.json supply/chains/out/chains_balance.json
-# The optics ban case and the racks inputs take US chips over global chips and the 2027 US power headroom from the
-# gap-model results by hand (model v4.7: 0.758 / 0.698 / 0.635 on the chip-count basis, which WS15, WS16, WS19 and WS20 leave
-# unchanged; headroom −6.1 / 3.5 / 12.7 GW in 2026-2028, about 12.5 in 2028 on v4.8 and 12.2 on v4.9, v4.10 and v4.11; the tracker lines too); re-run them
-# after the gap model
-# Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
-python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json
-# Fiber, cable and connectivity (WP63; about 2 seconds): reads chain/out/chain.json, the optics balance, the money balance
-# and the money ladder as stored, and the rent script's fiber-makers memo reads its output. After a change in the chain
-# (chain/build_chain.py, below) or the money ladder, re-run it and then the rent script
-python3 -I supply/optics/fiber_check.py supply/optics/inputs/fiber_inputs.json supply/optics/out
-# Fiber inside the gap model (WP64; about 21 seconds): runs the gap model head and reads recon/out/recon.json, the fiber
-# check, supply/money/out/money_ladder.json, chain/out/chain.json, the optics balance and sites/out/site_detail.json as
-# stored. Re-run it after the gap model, the reconciliation, the fiber check or the money ladder change
-python3 -I supply/optics/fiber_gap_run.py supply/optics/inputs/fiber_inputs.json supply/optics/out
-python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/racks/out/racks_balance.json
-# Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
-python3 -I supply/substrates/run_sensitivity.py
-python3 -I gov/gov_ledger.py sites/out/epoch_us_sites.tsv sites/site_rollup.py gov/out/eia_region.json gov/out/eia861m_states.json gov/out/pjm_b9b.json gov/out/gov_ledger.json
-# Monthly trackers (workstream 10): reads the WS1, WS7, WS8 (M3), WS9 and government outputs above, so run it last
-python3 -I supply/trackers/build_trackers.py supply/trackers/inputs/trackers_inputs.json supply/trackers/out
-# Standby generators and gas for AI power (WP32; 40,000 draws each, under a second each). They read the gap results, the
-# turbines balance and the bridge balance, and the binding map reads their outputs: run them after those and before the
-# binding map. Neither changes a model output
-python3 -I supply/standby/build_standby.py
-# A PJM backup rule on the standby balance (WP43; under a second): reads the standby model and draws and the chain's
-# regional grid adds; the rent model's set-maker memo reads its output, so run it before the rent script
-python3 -I supply/standby/pjm_backup_check.py supply/standby/inputs/pjm_backup_inputs.json supply/standby/out
-python3 -I supply/gas/build_gas.py
-# Binding map (workstream 0): reads the chip model, the gap model and the WS1-WS9 and WP32 outputs; run after them
-python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out
-# Economic rent by link (workstream 23): reads the gap results, the money model, the credit and US-share outputs and
-# the bottleneck ledger; it does not feed the gap model. After a model change run the catalog first (it rebuilds the
-# ledger), then this script, then the catalog again (it joins the rent notes to the ledger rows). Its worlds block
-# reads recon/inputs/outside_reports.json, the recon_grid cells and the credit views: run it after the credit script.
 # Memory balance (workstream 24): reads the HBM balance, the money inputs and output and the gap results; run it before
 # the catalog and the rent script. It does not change the base. Its for_money_case factors are copied by hand into the
 # 'money' block of model/inputs/chip_inputs_v4.json (memory_tax_factor), and its for_rent_model block into
@@ -13141,16 +13269,145 @@ python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out
 # (case memory_tax_2027_2028), chip_inputs_v4.py, the gap model (cases memory_tax, substrates_20pct_short_2027,
 # low_2027_memory_and_substrates), the racks script and the binding map (2028 cooling row), then the lines below
 python3 -I supply/dram/build_dram.py supply/dram/inputs/dram_inputs.json supply/dram/out/dram_balance.json
-python3 -I catalog/build_catalog.py
+
+# Part 3. Checks and models that read the gap model; none of them changes a model output
+# BIS remote-access rule check for 2027-2028 (WP41; about 4 s): re-runs the gap model's draws with the 2027-2028 US share
+# shifted up and asserts that its base equals model/results/gap_results_v4.json, so run it after the gap model
+python3 -I supply/us_share/bis_check.py supply/us_share/inputs/bis_check_inputs.json supply/us_share/out
+# Test against outside reports: reads the gap results (the recon_* cases, recon_sums and recon_grid), the chip inputs
+# and the money model, so run it after the gap model and the money script, and before the summary report
+python3 -I recon/build_recon.py recon/inputs/outside_reports.json model/results/gap_results_v4.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json recon/out/recon.json recon/out/scorecard.md
+# Lab chains, site by site (workstream 18): reads the WS4c money model, the WS12 US-share inputs, the v4.11 gap results
+# and the WS17 inputs; copy its for_credit_model shares into the credit inputs (idle_power.site_ledger) and re-run
+# the credit script if they change. Its views block also reads recon/inputs/outside_reports.json
+python3 -I supply/chains/build_chains.py supply/chains/inputs/chains_inputs.json supply/money/inputs/money_inputs.json supply/money/out/money_balance.json supply/us_share/inputs/us_share_inputs.json model/results/gap_results_v4.json supply/credit/inputs/credit_inputs.json supply/chains/out/chains_balance.json
+# NERC's dated forecasts by area against the regional grid numbers (WP27, WORKPLAN row 49; about 56 seconds). It reads the
+# hand-kept sites/inputs/nerc_area_forecasts.json, the grid inputs and output, sites/inputs/utility_evidence.json, the gap
+# results and the reconciliation, and runs its bear case on the gap model's draws. The ledger (section 3d) and the summary
+# report read its output: both stop or skip the check if the file is out of date
+python3 -I sites/nerc_check.py
+# Loop 2: the named-site ledger and the three scripts that read what it wrote. The ledger reads a fresh Epoch download
+# and the outputs of the grid, on-site, lab-chain and gap models, the reconciliation and the NERC check. It also lists the
+# tracker dates that changed after sites/out/epoch_us_sites.tsv was made. It reads the three hand-kept evidence files in
+# sites/inputs/ and grades the 2027 number by evidence.
+python3 -I sites/site_ledger.py data/epoch
+# Back-test of the on-time base rates with named 2025-2026 projects (row 39; under a second). It reads what the ledger
+# wrote and the hand-kept sites/inputs/ontime_backtest.json, and writes sites/out/ontime_backtest.json, whose case_rates
+# are the rates of the case backtest in the next script, so run it first
+python3 -I sites/ontime_backtest.py
+# Texas-freeze cases for 2028 (about 2.5 minutes) and on-time base rates by evidence grade (eight cases, about 54 seconds).
+# Each one runs the gap model's draws on what the ledger wrote and writes its own file in sites/out/ (texas_freeze_2028.json,
+# arrival_base_rates.json). Then run the ledger again: it shows their results (sections 7d and 7e) only when those files
+# match its own cases and grades
+python3 -I sites/texas_freeze.py
+python3 -I sites/arrival_rates.py
+python3 -I sites/site_ledger.py data/epoch
+# The 2027 mix: grid, hybrid and on-site against Rystad's shares and PJM's preview (WP30). It reads the ledger and the
+# gap results
+python3 -I recon/mix_check.py
+# ERCOT's side run (WP84; about 2 minutes): the gap model's draws with ERCOT's monthly count; it reads the WP84 output,
+# the gap model's inputs and the reconciliation
+python3 -I gov/ercot_side_run.py
+# Who carries idle capacity (credit view, workstream 17): reads the v4.11 gap results and the WS4c money model;
+# it does not feed the gap model, so run it after the gap model. Its views block (row 31 (a)) also reads
+# recon/inputs/outside_reports.json (or a 6th argument) and the recon_grid cells of the gap results. Its base_rates block
+# (row 37) reads sites/out/arrival_base_rates.json (or a 7th argument), so it runs after sites/arrival_rates.py
+python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json
+# Named AI debt by site (row 38): reads the site ledger, the base rates, the back-test (row 39) and the credit outputs;
+# run it after sites/site_ledger.py, sites/ontime_backtest.py, sites/arrival_rates.py and the credit script
+python3 -I supply/credit/debt_by_site.py
+# Market check of named AI credits against our risk map (WP22; no random draws): reads the credit and debt-by-site
+# outputs. It prints "checks failed 0"
+python3 -I supply/credit/market_check.py
+# The optics ban case and the racks inputs take US chips over global chips and the 2027 US power headroom from the
+# gap-model results by hand (model v4.7: 0.758 / 0.698 / 0.635 on the chip-count basis, which WS15, WS16, WS19 and WS20 leave
+# unchanged; headroom −6.1 / 3.5 / 12.7 GW in 2026-2028, about 12.5 in 2028 on v4.8 and 12.2 on v4.9, v4.10 and v4.11; the tracker lines too); re-run them
+# after the gap model
+# Optics and lasers (supply chain, workstream 5); a check on the v4.2 chips, not a cap in the model
+python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json
+python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/racks/out/racks_balance.json
+# Monthly trackers (workstream 10): reads the WS1, WS7, WS8 (M3), WS9 and government outputs above
+python3 -I supply/trackers/build_trackers.py supply/trackers/inputs/trackers_inputs.json supply/trackers/out
+# Standby generators and gas for AI power (WP32; 40,000 draws each, under a second each). They read the gap results, the
+# turbines balance and the bridge balance, and the binding map reads their outputs: run them after those and before the
+# binding map. Neither changes a model output
+python3 -I supply/standby/build_standby.py
+python3 -I supply/gas/build_gas.py
+# Binding map (workstream 0): reads the chip model, the gap model and the WS1-WS9 and WP32 outputs; run after them
+python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out
+# Screen of more bottlenecks (WP33; about 90 seconds): local moratoriums on the gap model's draws in the 20 worlds, China's
+# mineral deadlines and eight screen rows. It reads the gap results, recon/out/recon.json, sites/out/site_ledger.json and the gas
+# balance: run it after those. It changes no model output
+python3 -I supply/screen/build_screen.py
+# Shock ladder (WP34, PJM cases from WP35; about 3.5 minutes): named power shocks and four combinations on the same draws, plus the two stored
+# Texas cases. It reads supply/screen/out/screen.json and the standby and gas balances: run it after the screen. It changes
+# no model output
+python3 -I supply/screen/build_shocks.py
+# The 2029-2030 room ladder (WP46; about 9.5 minutes): reads the gap model's draws, the reconciliation and the shock ladder
+python3 -I supply/grid/room_2029_2030.py supply/grid/inputs/room_2029_2030_inputs.json supply/grid/out
+# The Valley Link check (about 1.5 minutes): reads the gap model's draws and the reconciliation
+python3 -I supply/grid/valley_link_check.py supply/grid/inputs/valley_link_inputs.json supply/grid/out
+# Named 2029-2030 risks against the room (WP47; about 6 minutes): run it after the room ladder and the Valley Link check
+python3 -I supply/grid/risks_2029_2030.py supply/grid/inputs/room_2029_2030_inputs.json supply/grid/out
+# Reserve margins by region from NERC's 2025 assessment (WP88; about 75 seconds); run after the grid model, sites/nerc_check.py,
+# gov/ercot_gen_forecast.py, gov/eia_pipeline.py and supply/grid/room_2029_2030.py (the PDF is the WORKPLAN row 49 download)
+python3 -I gov/nerc_margins.py gov/inputs/nerc_margins.json gov/out/nerc_margins.json data/nerc_ltra_20261218/nerc_ltra_2025.pdf
+# PJM's newer supply lists against NERC's 2029-2030 PJM shortfall (WP91); run after gov/eia_pipeline.py and gov/nerc_margins.py
+# (the script asserts that the EIT workbook still matches the hand-kept rows in gov/inputs/pjm_newer_lists.json)
+mkdir -p data/wp91_pjm && curl -sSL -o data/wp91_pjm/eit-request-status.xlsx https://www.pjm.com/-/media/DotCom/planning/services-requests/eit-request-status.xlsx
+python3 -I gov/pjm_newer_lists.py gov/inputs/pjm_newer_lists.json gov/out/pjm_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/wp91_pjm/eit-request-status.xlsx
+# MISO's and SPP's expedited projects and EIA's newer list against NERC's 2029-2030 shortfall (WP92); run after gov/eia_pipeline.py
+# and gov/nerc_margins.py (the script checks each NERC quote against its page of the PDF; it needs pdftotext)
+python3 -I gov/miso_spp_newer_lists.py gov/inputs/miso_spp_newer_lists.json gov/out/miso_spp_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218/nerc_ltra_2025.pdf
+# Units held open by DOE's emergency orders against the 2029-2030 room (WP101); run after gov/pjm_newer_lists.py and
+# gov/miso_spp_newer_lists.py (with the NERC and DOE folders it checks each quote against its page; it needs pdftotext)
+python3 -I gov/doe_held_units.py gov/inputs/doe_held_units.json gov/out/doe_held_units.json gov/out/nerc_margins.json gov/out/pjm_newer_lists.json gov/out/miso_spp_newer_lists.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218 data/wp101_sweep
+# Break-even world weights and the 2027 power count (WP97; about 10 seconds): reads the gap model's draws and the reconciliation
+python3 -I recon/weights_breakeven.py recon/inputs/outside_reports.json model/results/gap_results_v4.json recon/out/recon.json model/gap_model_v4.py recon/out/weights_breakeven.json recon/out/weights_breakeven.md
+
+# Part 4. Rent, the chip chain and the money checks. Loop 3: the rent script reads the catalog's bottleneck ledger, the
+# fiber check and the PJM backup check; the chip chain reads the rent output; the PJM backup check, the money checks and
+# the fiber check read the chain. So the rent script runs twice: before the chain and after the fiber check
+# Economic rent by link (workstream 23): reads the gap results, the money model, the credit and US-share outputs and
+# the bottleneck ledger; it does not feed the gap model. Run the catalog first (it rebuilds the ledger), then this
+# script, and the catalog again at the end of this part (it joins the rent notes to the ledger rows). Its worlds block
+# reads recon/inputs/outside_reports.json, the recon_grid cells and the credit views.
 # The rent script also writes supply/rent/out/rent_balance_raw.json (the same results at six decimals, WP76): only the doc scripts read it
+python3 -I catalog/build_catalog.py
+python3 -I supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/rent/out/rent_balance.json
+# The chip chain, wafers to tokens, 2025-2030 (WP31; 40,000 token draws, under a second). It reads chain/inputs/chain_inputs.json
+# and the outputs of WS2, WS3, WS4b, the money script, the memory balance, facility power, grid, US share, the OpenRouter bridge,
+# the rent model and the gap model: run it after those. It changes no model output
+python3 -I chain/build_chain.py
+# A PJM backup rule on the standby balance (WP43; under a second): reads the standby model and draws and the chain's
+# regional grid adds; the rent model's set-maker memo reads its output, so run it before the rent script's second run
+python3 -I supply/standby/pjm_backup_check.py supply/standby/inputs/pjm_backup_inputs.json supply/standby/out
+# The money checks (WP58-WP62): GPU rents (about 4 seconds), contracted backlog (about 5 seconds), who pays (about 7
+# seconds), hyperscaler funding (about 9 seconds) and the two-sided ladder of money and power shocks (about 3 minutes).
+# Each reads the chain and the gap model's draws, and each reads the ones before it; the ladder also reads the shock ladder
+python3 -I supply/credit/gpu_rent_check.py supply/credit/inputs/gpu_rent_inputs.json supply/credit/out
+python3 -I supply/money/backlog_check.py supply/money/inputs/backlog_inputs.json supply/money/out
+python3 -I supply/money/lab_payer_check.py supply/money/inputs/lab_payer_inputs.json supply/money/out
+python3 -I supply/money/funding_check.py supply/money/inputs/funding_inputs.json supply/money/out
+python3 -I supply/money/money_ladder.py supply/money/inputs/money_ladder_inputs.json supply/money/out
+# Fiber, cable and connectivity (WP63; about 2 seconds): reads chain/out/chain.json, the optics balance, the money balance
+# and the money ladder as stored, and the rent script's fiber-makers memo reads its output. After a change in the chain
+# or the money ladder, re-run it and then the rent script
+python3 -I supply/optics/fiber_check.py supply/optics/inputs/fiber_inputs.json supply/optics/out
+# Fiber inside the gap model (WP64; about 21 seconds): runs the gap model head and reads recon/out/recon.json, the fiber
+# check, supply/money/out/money_ladder.json, chain/out/chain.json, the optics balance and sites/out/site_detail.json as
+# stored. Re-run it after the gap model, the reconciliation, the fiber check or the money ladder change
+python3 -I supply/optics/fiber_gap_run.py supply/optics/inputs/fiber_inputs.json supply/optics/out
+# The rent script again (it reads the fiber check and the PJM backup check), then the catalog
 python3 -I supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/rent/out/rent_balance.json
 python3 -I catalog/build_catalog.py
+
+# Part 5. Market checks, the book and the doc
 # Market checks (no random draws): the memory makers against the Street (reads the memory balance, the rent inputs
-# and output: run it after the rent script) and named AI credits against our risk map. Each prints "checks failed 0"
+# and output: run it after the rent script). Each prints "checks failed 0"
 python3 -I supply/dram/street_check.py
 # WP48 memory signals against our path (reads the memory balance, the dram inputs and the street check)
 python3 -I supply/dram/signals_check.py supply/dram/inputs/memory_signals.json supply/dram/out
-python3 -I supply/credit/market_check.py
 # WP68: the turbine makers against our turbine path (reads the rent inputs and output: run it after the rent script)
 python3 -I supply/power_street/turbine_check.py
 # WP70: the PJM plant owners against our capacity path (reads the rent inputs and output: run it after the rent script)
@@ -13163,11 +13420,20 @@ python3 -I supply/power_street/avgo_check.py
 python3 -I supply/power_street/vrt_check.py
 # WP77-WP79: one view across the ten checked names, their entry levels and the hurdle band (reads the six checks above and the rent output: run it after them)
 python3 -I supply/power_street/book_check.py
+# WP98: the January capex guides as a reading (about 8 minutes): re-runs the gap model's draws by guide sum and reads the
+# break-even weights and the money ladder (supply/money/out/money_ladder.json)
+python3 -I recon/capex_guide_reading.py . recon/out/capex_guide_reading.json recon/out/capex_guide_reading.md
 # WP99: what the January capex guides do to the book (reads WP98's output, the book check and the Nvidia and Broadcom checks: run it after them and after recon/capex_guide_reading.py)
 # WP100: it also reads the memory model's chip response and runs the memory check's solves: run it after supply/dram/build_dram.py and supply/dram/street_check.py
 python3 -I supply/power_street/guide_book.py
-# Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output; run it last
+# Electricians against outside counts (WP39) and mechanical crews against electricians (WP40): read the electricians
+# output, the gap results and the rent output
+python3 -I supply/labor/outside_check.py supply/labor/inputs/outside_check_inputs.json supply/labor/out
+python3 -I supply/labor/mechanical_check.py supply/labor/inputs/mechanical_inputs.json supply/labor/out
+# Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output. Then the catalog a
+# last time: it records the size of every registry file, so it comes after every line that writes one
 python3 -I catalog/build_audit_2027_2028.py
+python3 -I catalog/build_catalog.py
 # Doc tabs (when a number moved): text of the rent tab and the database tab, the code of the rent chart and (WP76) the data
 # rows of the chart by world (rent_worlds_rows.txt). The rent tab, the two charts and the summary report read
 # supply/rent/out/rent_balance_raw.json, so each shown rent number is rounded once.
@@ -13175,29 +13441,6 @@ python3 -I catalog/build_audit_2027_2028.py
 python3 -I docgen/gen_rent_tab.py <out_dir>
 python3 -I docgen/gen_db_tab.py <out_dir>
 python3 -I docgen/gen_rent_chart.py <out_dir>
-# Test against outside reports: reads the gap results (the recon_* cases, recon_sums and recon_grid), the chip inputs
-# and the money model, so run it after the gap model and the money script, and before the summary report
-python3 -I recon/build_recon.py recon/inputs/outside_reports.json model/results/gap_results_v4.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json recon/out/recon.json recon/out/scorecard.md
-# The 2027 mix: grid, hybrid and on-site against Rystad's shares and PJM's preview (WP30). Run it after the recon line
-python3 -I recon/mix_check.py
-# The chip chain, wafers to tokens, 2025-2030 (WP31; 40,000 token draws, under a second). It reads chain/inputs/chain_inputs.json
-# and the outputs of WS2, WS3, WS4b, the money script, the memory balance, facility power, grid, US share, the OpenRouter bridge,
-# the rent model and the gap model: run it after those. It changes no model output
-python3 -I chain/build_chain.py
-# NERC's dated forecasts by area against the regional grid numbers (WP27, WORKPLAN row 49; about 59 seconds). It reads the
-# hand-kept sites/inputs/nerc_area_forecasts.json, the grid inputs and output, sites/inputs/utility_evidence.json, the gap
-# results and the reconciliation, and runs its bear case on the gap model's draws. Run it after the gap model and the recon
-# line above, then the ledger again (section 3d) and the summary report: both stop or skip the check if the file is out of date
-python3 -I sites/nerc_check.py
-python3 -I sites/site_ledger.py data/epoch
-# Screen of more bottlenecks (WP33; about 90 seconds): local moratoriums on the gap model's draws in the 20 worlds, China's
-# mineral deadlines and eight screen rows. It reads the gap results, recon/out/recon.json, sites/out/site_ledger.json and the gas
-# balance: run it after those. It changes no model output
-python3 -I supply/screen/build_screen.py
-# Shock ladder (WP34, PJM cases from WP35; about 3 minutes): named power shocks and four combinations on the same draws, plus the two stored
-# Texas cases. It reads supply/screen/out/screen.json and the standby and gas balances: run it after the screen. It changes
-# no model output
-python3 -I supply/screen/build_shocks.py
 # Summary report for the investor (HTML, then the PDF copy). Run both after any model re-run; they write to report/.
 # The PDF holds its creation time, so its bytes change from run to run; the HTML does not change
 python3 -I docgen/gen_summary_report.py
@@ -13205,13 +13448,28 @@ node docgen/render_report_pdf.js
 # Checks of the doc, on markdown exports of the tabs (WP66)
 python3 -I docgen/check_call_table.py . <main tab export.md>
 python3 -I docgen/stale_scan.py <base_commit> <tab export.md> <max_line> <output.json> ...
-
-python3 -I demand/openrouter_bridge.py demand/inputs/openrouter_soai2026.json demand/out/openrouter_bridge.json
 ```
 
 Epoch and the agencies update their data often, so a new download can give
-other numbers. With the files of 2026-12-09, every script above gives the
-outputs in this folder byte for byte.
+other numbers. The rebuild check of 2026-12-20 (WP102) ran every python line
+above from the repo's inputs and these dated download folders, which give the
+committed outputs of the scripts that read them byte for byte:
+`data/epoch_20261215` (Epoch sites), `data/epoch_chips_20261218_s17` (Epoch
+chips), `data/wp102_epoch_imports` (Epoch chip imports), `data/wp102_gov`
+(`gov/fetch_gov.sh`) and `data/wp102_ft900` (the 58 FT-900 releases,
+2201-2610); the other folders are used as named. To run it again (about 50
+minutes for the first pass; a scratch folder outside the repo; the export is
+optional):
+
+```
+python3 -I rebuild/rebuild_check.py rebuild/inputs/rebuild_inputs.json <work_dir> <main tab export.md> data/epoch=data/epoch_20261215 data/epoch_chips=data/epoch_chips_20261218_s17 data/epoch_imports=data/wp102_epoch_imports data/gov=data/wp102_gov data/census_ft900=data/wp102_ft900
+```
+
+It re-runs the lines whose inputs changed until a pass changes nothing, and
+writes `rebuild/out/rebuild_check.md` (what changed, which line changed it and
+why). Then run the catalog once more: it records the size of the rebuild
+check's own files. `--plan` prints what would run; `--order <traces folder>`
+tests a new order of the block against the traces of an earlier run.
 
 The PDFs (PJM utility notes, MISO forecast, ERCOT and PUC filings) are read by
 hand; their numbers are in `gov/inputs/manual_facts.json`. The Georgia PSC site
