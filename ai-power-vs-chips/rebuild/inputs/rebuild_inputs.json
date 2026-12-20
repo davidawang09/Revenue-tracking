@@ -10,7 +10,8 @@
   "node ": "PDF render (run it by hand; the PDF holds its creation time)"
  },
  "skip_contains": {
-  "docgen/stale_scan.py": "needs a base commit and tab exports"
+  "docgen/stale_scan.py": "needs a base commit and tab exports",
+  "docgen/chart_scan.py": "needs git history and the doc's chart code (WP103)"
  },
  "work_placeholders": {"<out_dir>": "docgen"},
  "export_placeholder": "<main tab export.md>",

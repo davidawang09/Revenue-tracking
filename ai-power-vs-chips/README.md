@@ -4754,6 +4754,104 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Chart audit: every chart's data against the repo outputs (WP103; 2026-12-20)
+
+Result [I]: 9 of the doc's 65 charts and diagrams showed a number or a label
+that no longer matched the repo, and the text beside one more chart did not
+add up. All are fixed in the doc. None moves the call, its weights, the book,
+an entry level or a stance. The stale scan of WP66 reads the text of the
+tabs, not the data inside a chart, so no chart had been checked since it was
+drawn.
+
+How we checked [E]:
+- We read each chart's code from the doc and mapped it to the repo files its
+  numbers come from (now in `docgen/charts_manifest.json`).
+- For each chart we found the commit at which it was last published. We then
+  listed each number in its code that equals an old value of a changed output
+  at that commit (at the number's own decimals) but not the value now, and
+  checked each hit by hand. Most were other values that round the same.
+- We checked the charts with no hit value by value against their outputs.
+- We read each chart's labels, as-of dates and model versions, and the text
+  beside each chart that changed. Where a shown value sat near a rounding
+  edge, we re-ran the script in a scratch copy of the repo for the raw value
+  (the WP93 rule: round once, from raw values).
+
+Stale numbers and labels [E]:
+- Main tab, four worlds: the rent numbers were from before WP72 and WP74.
+  The 2028 rent pool is $1,176B, $1,645B, $945B and $1,200B by world (were
+  $1,190B, $1,660B, $956B and $1,211B); the power side's part is $66B where
+  power arrives and $55B where it is slow (were $76B and $62B).
+- Supply tab, electricians (WS9): the need rows were from before the WP102
+  rebuild: 47,800 in 2026 and 75,600 in 2027 (were 47,900 and 75,700).
+- Supply tab, on-site power in 2029-2030 (WS20): the end-2028 P10 is 30.6 GW
+  (was 30.7; the Frontier move of 18 December).
+- Supply tab, the WS16 bridge: 2029-2030 were from before WS20 set the
+  2029-2030 on-site path. Against v4.6, on-site load gains 0.70 GW in 2029
+  and 0.78 GW in 2030 (were 0.49 and 0.55), and the 2030 double count is
+  1.07 GW (P90 2.26; were 1.08 and 2.33). Net: +0.1 to +0.2 GW a year to 2029
+  and -0.3 GW in 2030 (was +0.1 to +0.25 GW a year to 2028 and -0.5 GW in
+  2030). Beside it, the cumulative double count for 2026-2030 is 2.1 GW
+  (1.1-4.1; was 2.2, 1.1-4.2), and two bullets give model v4.11's idle power:
+  10.0 GW at end-2028 (P90 33.4), and at end-2030 30.5 GW in the bridge_fast
+  case against 36.6 GW in the base (were v4.7's 10.4, 34.2, 42.0 and 48.3).
+- Supply tab, the WS21 money cases: the gaps and chances were from model
+  v4.10. In v4.11 the 2030 gap in the base is -12.9 GW and chips bind in 83%
+  of runs (were -14.3 GW and 86%). In the other eleven cases the gaps narrow
+  by 1.0-2.0 GW and the chances fall by 1-6 points. The fill line is about
+  76 GW (was 79): 2030 power for AI over the 2030 US-to-global chip ratio
+  (0.60). The case table below the chart had the v4.11 values since 15
+  December; its heading and the chart's caption now say v4.11.
+- Supply tab, the release calendar: its "Today" marker sat at 11 December.
+  It now says "As of 20 Dec", the releases that are out are faded, and it has
+  the two dated releases that `supply/trackers/out/trackers.json` added
+  (ERCOT's last day for Batch Zero withdrawals and cuts, 29 January 2027
+  [F]; FERC's transmission pricing for computational loads, 3 March 2027
+  [F2]).
+- Supply tab, US share (WS12): the model panel said "share used, 2026-2030",
+  but since v4.11 the model takes 2029-2030 from WS22. The panel head now
+  says "WS12 path (2029-2030: see WS22)".
+
+Rounded twice [E]:
+- Reconciliation tab, the 20 worlds (chart and table): the SemiAnalysis-like
+  power path sums to 299 GW for 2026-2030 (was 298; raw 298.6). The column
+  now says that it is the sum of the yearly medians (the scorecard's 173 GW
+  is the median of the sum). The government pace gives 77.3 GW for 2026-2028
+  (was 75.6, which no current output gives), against Morgan Stanley's 73 GW.
+  The same text in `recon/inputs/outside_reports.json` is fixed, and
+  `recon/out/recon.json` is rebuilt (only that text moves).
+- Reconciliation tab, the text beside the gap bridge: "40 GW of the 75 GW",
+  25 GW and 11 GW added to 76. It now gives the chart's steps: 39.6 GW of
+  75.4 GW, 25.2 GW and 10.6 GW (53%, 33% and 14%).
+- Main tab, regions: the chips added by region (data values with two
+  decimals) were differences of rounded values. Rounded once they are 12.02,
+  7.19, 6.66 and 0.23 million H100e for ERCOT, PJM, WECC and NY/NE (were
+  12.03, 7.18, 6.65 and 0.24). The labels and the 42.9 total do not move.
+
+What does not change [I]: the call, its weights, the book, the entry levels
+and the stances. Each move sits inside one chart's topic. The outputs that
+the call reads did not move.
+
+New: `docgen/chart_scan.py` and `docgen/charts_manifest.json`. The manifest
+lists every chart (tab, widget, embed, title), the repo files its numbers
+come from, and the workstream that last checked it ("checked"). The scan
+compares each chart's sources at the commit of that check with the files
+now. It lists the charts whose sources changed and, with the charts' code
+saved as files, the numbers that match an old value but not the new one. It
+finds old numbers only: a stale as-of date, a model version or a label that
+no longer fits needs a read of the chart, and the caption sits in the doc.
+Two charts were mapped to too few files (the WS21 chart to the money output
+only, the regions chart without the site list); the manifest now lists
+those files. One base commit for all charts misses a chart whose output
+moved before that base (the WS16 bridge's output moved on 13 December, a day
+after the chart was drawn), so each chart keeps its own check.
+
+How to run: from `ai-power-vs-chips/`, `python3 -I docgen/chart_scan.py
+auto docgen/charts_manifest.json <out.json>` lists the charts whose sources
+moved since their last check. Save the code of each listed chart (the doc's
+widget read) as `<code_dir>/<widget>.jsx` and run it again with `<code_dir>`
+as a fourth argument for the numbers to check. When a chart is fixed or
+checked, set its "checked" to that workstream.
+
 ### Rebuild check: every script re-run from the repo's inputs (WP102; 2026-12-20)
 
 Result [I]: the repo rebuilds from its own inputs, and the call does not move.
@@ -12952,6 +13050,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md` | Output of the screen: cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the China calendar and the screen table |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
 | `docgen/check_call_table.py`, `docgen/stale_scan.py` | Checks of the doc against the outputs, on markdown exports of the tabs: the cells of "The call in numbers" on the main tab ("bad 0" when they match), and the numbers in a tab that match an output value of an earlier commit but not the value now (a list for a hand check; WP66) |
+| `docgen/chart_scan.py`, `docgen/charts_manifest.json` | Check of the doc's charts against the outputs (WP103): the manifest lists every chart and diagram in the doc (tab, widget, embed, title), the repo files its numbers come from and the workstream that last checked it (hand-kept, one chart per line); the scan lists the charts whose sources changed since that check and, with the listed charts' code saved as files, the numbers in a chart that match an old value but not the value now (a list for a hand check) |
 | `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 and 2028 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
@@ -13448,6 +13547,9 @@ node docgen/render_report_pdf.js
 # Checks of the doc, on markdown exports of the tabs (WP66)
 python3 -I docgen/check_call_table.py . <main tab export.md>
 python3 -I docgen/stale_scan.py <base_commit> <tab export.md> <max_line> <output.json> ...
+# Charts (WP103): the charts whose sources moved since their last check; run it again with a fourth argument,
+# a folder with the listed charts' code (<widget>.jsx), for the numbers to check by hand
+python3 -I docgen/chart_scan.py auto docgen/charts_manifest.json <out.json>
 ```
 
 Epoch and the agencies update their data often, so a new download can give

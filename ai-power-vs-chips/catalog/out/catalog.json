@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 61,
- "n_files": 354,
+ "n_assets": 62,
+ "n_files": 356,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2720,13 +2720,53 @@
     }
    ],
    "n_files": 5,
-   "bytes": 209858,
+   "bytes": 209938,
    "record_counts": {
     "rebuild/out/rebuild_check.json::steps": 117,
     "rebuild/out/rebuild_check.json::loops": 3,
     "rebuild/out/rebuild_check.json::dependency_order": 98
    },
    "last_commit": "2026-12-20",
+   "access_check": null
+  },
+  {
+   "id": "chart_audit",
+   "ws": "WP103",
+   "title": "Chart audit: every chart and diagram in the doc with the repo files its numbers come from and the workstream that last checked it; a scan lists the charts whose sources moved since that check and the numbers in a chart that match an old value",
+   "side": "all",
+   "link": "all",
+   "record": "chart (65 charts and diagrams: tab, widget, embed, title, sources, the workstream that last checked it, and what the number scan cannot see); per scan: chart x changed source (status, changed numeric leaves) and number hits (number, place in the code, file, leaf, old and new value)",
+   "count": [
+    "docgen/charts_manifest.json::charts"
+   ],
+   "paths": [
+    "docgen/chart_scan.py",
+    "docgen/charts_manifest.json"
+   ],
+   "source": "The doc's chart code (read through the doc's widget tool) and the repo outputs at each chart's last check",
+   "source_type": "model output",
+   "host": "none",
+   "access": "open",
+   "as_of": "2026-12-20",
+   "label": "F",
+   "feeds": "the chart check after each workstream whose outputs feed a chart (WORKPLAN row 121); WP103 fixed 9 charts and the text beside a tenth",
+   "gap": "Each chart's source list is hand-kept (WP103 found two charts mapped to too few files). The scan finds old numbers only: not a stale as-of date, model version or label, and not the caption, which sits in the doc. It needs the code of each listed chart saved as a file.",
+   "files": [
+    {
+     "path": "docgen/chart_scan.py",
+     "what": null
+    },
+    {
+     "path": "docgen/charts_manifest.json",
+     "what": null
+    }
+   ],
+   "n_files": 2,
+   "bytes": 25536,
+   "record_counts": {
+    "docgen/charts_manifest.json::charts": 65
+   },
+   "last_commit": null,
    "access_check": null
   },
   {
