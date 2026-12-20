@@ -9,10 +9,12 @@ The manifest lists each chart in the doc (tab, widget id, embed id, title)
 with the repo files its data come from and the workstream that last checked
 it ("checked", e.g. "WP103"). For each chart the script compares each source
 file at the base (git show) with the file now. With "auto" the base of each
-chart is the newest commit whose message starts with its "checked" label and
-a colon (one base for all charts can miss a chart that was stale before that
-base). A JSON source that changed is listed with the count of numeric leaves
-that changed; another file is listed as changed when its text differs.
+chart is the newest commit whose message names its "checked" label as a tag:
+at the start of a line or after a slash or a semicolon, and followed by a
+colon or a slash, so "WP111/WP112: ..." and "WP109: ...; WP110: ..." count
+(one base for all charts can miss a chart that was stale before that base).
+A JSON source that changed is listed with the count of numeric leaves that
+changed; another file is listed as changed when its text differs.
 
 With <code_dir> (one file per chart, named <widget>.jsx, holding the widget
 code as the doc's widget read returns it) the script also lists each number in
@@ -187,9 +189,11 @@ def versions(text):
 
 
 def label_commit(label, cache):
-    """The newest commit whose message starts with '<label>:' (None if there is none)."""
+    """The newest commit whose message names '<label>' as a tag: at the start of a line or after '/' or ';',
+    followed by ':' or '/' ('WP111/WP112: ...', 'WP109: ...; WP110: ...'); None if there is none."""
     if label not in cache:
-        r = subprocess.run(['git', 'log', '-n', '1', '--format=%H', '--grep=^' + re.escape(label) + ':'],
+        r = subprocess.run(['git', 'log', '-n', '1', '-E', '--format=%H',
+                            '--grep=(^|[/;] ?)' + re.escape(label) + '[:/]'],
                            capture_output=True, text=True)
         cache[label] = r.stdout.strip() or None
     return cache[label]
@@ -256,8 +260,8 @@ def main():
             results.append({'tab': c['tab'], 'widget': c['widget'], 'title': c['title'], 'base': None,
                             'sources': [], 'sources_changed': 0, 'code_read': False, 'hits': [],
                             'labels': lab, 'caption_found': cap_found, 'label_hits': label_hits,
-                            'values': values, 'note': 'no commit starts with %s:' % c['checked']})
-            print('%-7s %s no commit starts with %s:' % (c['tab'], c['widget'], c['checked']))
+                            'values': values, 'note': 'no commit names %s as a tag' % c['checked']})
+            print('%-7s %s no commit names %s as a tag' % (c['tab'], c['widget'], c['checked']))
             continue
         srcs = []
         for f in c['sources']:

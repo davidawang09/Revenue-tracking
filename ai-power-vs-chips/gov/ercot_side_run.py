@@ -105,6 +105,7 @@ I = json.load(open(INP, encoding="utf-8"))
 cases = I["side_run_cases"]["cases"]
 assert cases[0]["id"] == "base" and not cases[0]["ercot"]
 out_cases = []
+raw_cases = []   # WP114: each case's shares before they round, so a point move rounds once from raw
 base_grid = None
 for c in cases:
     nat = national(c["ercot"])
@@ -118,15 +119,19 @@ for c in cases:
             cells[(p, ch)] = summarize(simulate(variant(**scaled(pk, k), **ck)))
     b = cells[("ours", "ours")]
     years = {}
+    raws = {}
     for t, y in enumerate(YRS):
         r = b[t]
         row = {key: r[key] for key in ("grid", "total_on", "power_ai", "chip_us", "gap", "cum_gap", "energized", "idle_chips_end",
                                        "idle_power_end")}
         row["base_runs"] = r["p_chips_bind"]
+        raws[y] = {"base_runs": float(ns["raw"](r["p_chips_bind"]))}   # the base-run share before its 3-decimal store
         for wn, wt in W.items():
-            row[wn] = hround(sum(wt["power"][p] * wt["chips"][ch] * _rawv(cells[(p, ch)][t]["p_chips_bind"])
-                                for p in wt["power"] for ch in wt["chips"]), 4)
+            raws[y][wn] = sum(wt["power"][p] * wt["chips"][ch] * _rawv(cells[(p, ch)][t]["p_chips_bind"])
+                              for p in wt["power"] for ch in wt["chips"])
+            row[wn] = hround(raws[y][wn], 4)
         years[y] = row
+    raw_cases.append(raws)
     out_cases.append(dict(id=c["id"], ercot=c["ercot"], ercot_out=nat["ercot"], national_grid_p50_p10_p90=nat["grid"],
                           grid_mult=[hround(x, 4) for x in k[:3]], total_2026_p50_ws11=nat["consistency_total_2026_p50"], years=years))
     print(c["id"], "grid", nat["grid"], "k", [hround(x, 3) for x in k[:3]],
@@ -139,8 +144,10 @@ for y in YRS:
     assert base["years"][y]["base_runs"] == stored["base_runs"][y], (y, base["years"][y]["base_runs"], stored["base_runs"][y])
     for wn in ("inside_view", "reconciled"):
         assert abs(base["years"][y][wn] - stored[wn][y]) < 0.0015, (y, wn, base["years"][y][wn], stored[wn][y])
-for c in out_cases:
-    c["vs_base_points"] = {y: {wn: hround(100 * (c["years"][y][wn] - base["years"][y][wn]), 1) for wn in ("base_runs", "inside_view", "reconciled")}
+# WP114: a point move is the raw move rounded once (the difference of two 4-decimal stores is -12.65 points for the
+# slow-2027 case, which rounded again to -12.7; the raw move rounds to -12.6)
+for c, rc in zip(out_cases, raw_cases):
+    c["vs_base_points"] = {y: {wn: hround(100 * (rc[y][wn] - raw_cases[0][y][wn]), 1) for wn in ("base_runs", "inside_view", "reconciled")}
                            for y in YRS}
 res = dict(about="ERCOT side run (WP84) on copies of the grid build (supply/grid/build_grid.py) and the gap model (model/gap_model_v4.py, "
                  "v4.11, 20 worlds). Each case puts ERCOT data-center grid adds (GW, p10 / p50 / p90; gov/inputs/ercot_llis_2026.json) in "

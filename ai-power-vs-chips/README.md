@@ -4754,6 +4754,75 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Checks after WP111: the rebuild, the raw stores and two tool fixes (WP114; 2026-12-20)
+
+Result [I]: both checks on the WP111 commit (9ecc244) pass. The rebuild
+reaches a fixed point and changes no file. The raw-store check finds
+three stores that are not rounded once, all of them point moves in the
+ERCOT side run. WP114 makes that script round each move once from the
+raw shares, and a fourth move changes with them. The doc and the reports
+do not show these moves. A second fix lets the chart scan find a check
+commit whose message names two workstreams. No doc number, chart or
+model input moves, and the call does not move.
+
+Rebuild check [E] (rows 120 (a) and 129 (b)): on 9ecc244, in a worktree,
+102 lines run and 0 failed in two passes. The first pass changed no file
+and the second had no line to run: a fixed point, 0 files changed.
+
+Raw-store check [E] (row 129 (b)): on 9ecc244, in a worktree, 98 lines
+run and 0 failed, in 46.1 minutes. It compared 103,503 stored numbers
+with their raw values (62,501 differ, as a rounded store does) and lists
+3,510 flags (a store and its raw value that round differently at one to
+three fewer decimals). The 94 doc candidate lines were all in the WP113
+record's 96, which we read; the other two left the list because the
+supply-tab text there changed. Chart flags: 0. Not rounded once: 3, all
+in `gov/out/ercot_side_run.json`.
+
+The side-run fix [E]: `gov/ercot_side_run.py` took each case's move
+against the base case (vs_base_points, in points) as the difference of
+two stored shares, rounded again. It now keeps each case's shares before
+they round (the gap model's raw chip-bind share and the raw weighted
+views) and rounds each move once. Four of the 36 moves outside the base
+case change by 0.1 point; the raw-store check could not see the fourth,
+because it takes the gap model's shares in this script as given:
+
+| Case | Year | View | Was | Now | Raw move |
+|---|---|---|---:|---:|---:|
+| + 2027 at the 2026 pace | 2027 | reconciled | -12.7 | -12.6 | -12.6448 |
+| + 2027 at the 2026 pace | 2028 | reconciled | 1.2 | 1.1 | 1.1495 |
+| + 2027 at our low end | 2027 | reconciled | -7.6 | -7.5 | -7.5468 |
+| + ready loads approved early | 2027 | base runs | 10.3 | 10.2 | 10.2410 |
+
+The shares in each case do not change, and they are what the doc and the
+reports show. In the first row the move now equals the difference of
+the two shown shares (45.8% less 33.2% is 12.6 points).
+
+The chart-scan fix [E]: `docgen/chart_scan.py auto` takes as each chart's
+base the newest commit whose message names the chart's "checked" label.
+It looked only for a message that starts with the label and a colon, so
+the eight charts checked at WP111 had no base: the WP111 commit message
+starts "WP111/WP112:". The scan listed them as "no commit starts with
+WP111:" and did not compare their sources. The lookup now takes the label
+at the start of a line or after a slash or a semicolon, followed by a
+colon or a slash. WP111 and WP112 now find 9ecc244 and WP110 finds
+5285a21; every other label finds the same commit as before. The scan
+note now reads "no commit names <label> as a tag".
+
+Checks [E]:
+- The ERCOT side run, run again from a scratch copy that also saves the
+  raw shares: the same output, and the raw moves in the table above.
+- Chart scan (auto) on the WP113 exports of the five tabs: 65 charts, all
+  with a base; 29 changed sources, no number hit, no label hit and no
+  value outside its sources.
+- Catalog problems 0 (64 assets, 371 files); the summary report and the
+  site ledger do not change.
+
+Open: the rebuild check and the raw-store check after this commit (row
+131 (a)), with 0 stores not rounded once expected.
+
+Files: `gov/ercot_side_run.py`, `gov/out/ercot_side_run.json`,
+`docgen/chart_scan.py`; `catalog/out/`.
+
 ### Shares on a rounding edge: every key, md tables and charts (WP113; 2026-12-20)
 
 Result [I]: the three limits that WP111 left open are closed. The
@@ -4956,6 +5025,11 @@ Valley Link, shock and screen scripts are not edge-aware; those md files
 are not in the doc. Charts that show a four-decimal store at one decimal
 do not all apply the edge rule yet (the break-even count curve has 12
 such points). WP113 closed all three (see its section).
+
+The checks after the commit (WP114): the rebuild reached a fixed point
+with no file changed; the raw-store check found three point moves in the
+ERCOT side run that were not rounded once, and WP114 fixed them (see its
+section).
 
 Files: `model/gap_model_v4.py`, `recon/build_recon.py`,
 `recon/capex_guide_reading.py`, `recon/weights_breakeven.py`,
