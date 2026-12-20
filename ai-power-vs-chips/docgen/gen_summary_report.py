@@ -125,6 +125,18 @@ U = J("supply/us_share/out/us_share_balance.json")
 CAT = J("catalog/out/catalog.json")
 RC = J("recon/out/recon.json")                # test against outside reports (recon/build_recon.py)
 _SC = J("rebuild/out/seed_check.json")["summary"]   # the call's numbers on ten other seeds (rebuild/seed_check.py; WP115)
+_LC = J("rebuild/out/link_check.json")   # the call at other links between the model's draws (rebuild/link_check.py; WP116)
+assert all(_LC["reproduces_stored"].values()) and not _LC["summary"]["direction_changes"], "the link check changed a call: read rebuild/out/link_check.md"
+_LC_CP = sorted({s["rho_cp"] for s in _LC["settings"]}); _LC_YR = sorted({s["rho_years"] for s in _LC["settings"]})
+_LC_GO = sorted({s["implied_links"]["grid_onsite"] for s in _LC["settings"] if s["family"] in ("stored", "grid-onsite")})
+
+
+def _lc_range(key):
+    """A call share over the link check's settings, as the doc shows it: one value, or the lowest to the highest."""
+    lo, hi = _LC["summary"]["call_share_shown_range"][key]
+    return lo if lo == hi else lo.rstrip("%") + "\u2013" + hi
+
+
 RT = {t["id"]: t for t in RC["tests"]}
 _GS = {y: next((r["mid"] for r in RT[f"power_{y}"]["rows"] if r["id"] == f"gs_us_{y}"), None) for y in (2027, 2028)}   # Goldman Sachs's US note of 2026-11-24
 assert all(_GS.values()), "Goldman Sachs's US note is missing from recon/out/recon.json"
@@ -897,7 +909,7 @@ def sec_call():
 <li><b>Desk research only.</b> We did no expert calls and no channel checks. Primary research on grid energization dates and on HBM allocations would raise conviction most.</li>
 <li><b>Sections 1 to 7 describe the base case of the model.</b> The rent and credit numbers are conditional on it. After the test against outside reports, that case is the most likely of four, not the only one. The decision page and sections 4 and 6 also give the rent and the credit cost in each of the four worlds.</li>
 <li><b>Labels:</b> {lb('F')} fact from a document that we opened in full {DOT} {lb('F2')} or {lb('Fs')} reported number from a secondary source or from search-result text {DOT} {lb('E')} our estimate {DOT} {lb('I')} inference {DOT} {lb('S')} speculation.</li>
-<li><b>Numbers:</b> each is rounded once, half-up, from its raw value; a share on a rounding edge (0.535) shows one more decimal (53.5%). Rows rounded on their own can miss a total by one unit in the last place. Where a table gives medians (P50), its total is the median of the summed draws, not the sum of the rows’ medians. The model’s draws come from one fixed seed. We ran the gap model and the reconciliation with ten other seeds: each of their shares in {LDQ}The call in numbers{RDQ} moves by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less, and each of their GW medians by {hu(_SC['largest_move_call_table_gw']['max_move'], 1)} GW or less (<code>rebuild/out/seed_check.md</code>), so read the shares to the whole percent.</li>
+<li><b>Numbers:</b> each is rounded once, half-up, from its raw value; a share on a rounding edge (0.535) shows one more decimal (53.5%). Rows rounded on their own can miss a total by one unit in the last place. Where a table gives medians (P50), its total is the median of the summed draws, not the sum of the rows’ medians. The model’s draws come from one fixed seed. We ran the gap model and the reconciliation with ten other seeds: each of their shares in {LDQ}The call in numbers{RDQ} moves by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less, and each of their GW medians by {hu(_SC['largest_move_call_table_gw']['max_move'], 1)} GW or less (<code>rebuild/out/seed_check.md</code>), so read the shares to the whole percent. The links between the draws are our judgment: chip and power shocks correlate at {_LC['stored_links']['rho_cp']:g}, a shock carries into the next year at {_LC['stored_links']['rho_years']:g}, and grid and on-site power are linked only through the chips ({_LC['stored_links']['grid_onsite']:g}). With the first at {_LC_CP[0]:g}–{_LC_CP[-1]:g}, the second at {_LC_YR[0]:g}–{_LC_YR[-1]:g} and the third at {(MINUS if _LC_GO[0] < 0 else '') + format(abs(_LC_GO[0]), 'g')} to {_LC_GO[-1]:g}, no share in {LDQ}The call in numbers{RDQ} crosses one half; with outside views weighted in, chips are the limit in {_lc_range('reconciled 2027')} of runs in 2027 and {_lc_range('reconciled 2028')} in 2028 (<code>rebuild/out/link_check.md</code>).</li>
 </ul>
 </div>
 </section>"""

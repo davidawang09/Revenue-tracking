@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 65,
- "n_files": 374,
+ "n_assets": 66,
+ "n_files": 377,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2720,7 +2720,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 194264,
+   "bytes": 194986,
    "record_counts": {
     "rebuild/out/rebuild_check.json::steps": 118,
     "rebuild/out/rebuild_check.json::loops": 3,
@@ -2951,6 +2951,51 @@
    "bytes": 200015,
    "record_counts": {
     "rebuild/out/seed_check.json::rows": 107
+   },
+   "last_commit": "2026-12-20",
+   "access_check": null
+  },
+  {
+   "id": "link_check",
+   "ws": "WP116",
+   "title": "Link check: the gap model and the reconciliation run again with the chip-power link of the model's draws at 0, 0.15, 0.5 and 0.7 (stored 0.3), the year-to-year link at 0.5 and 0.9 (stored 0.7) and the grid-on-site link at -0.3, 0, 0.3 and 0.6 (stored 0.09, through the chip draw alone), one link at a time on the model's own seed, and with the chip-power link at 0.5 and 0.7 while the grid-on-site link is held at 0.09; the numbers of the seed check in each run as the doc shows them, their moves, and whether each share of the call table stays on the same side of one half",
+   "side": "all",
+   "link": "all",
+   "record": "number (group, label, year: 107 numbers) x run (the stored links and twelve others in four families: chip-power, year-to-year, grid-on-site, chip-power with the grid-on-site link held) x (stored value, raw value where the script keeps one, shown value, move); per number: holds or not and the largest move in each family; per call-table share: the lowest and highest shown value, overall and by family, and whether it stays on one side of one half; per run: the links it implies; the P10-P90 widths of power switched on and of the gap in 2027 and 2028",
+   "count": [
+    "rebuild/out/link_check.json::rows"
+   ],
+   "paths": [
+    "rebuild/link_check.py",
+    "rebuild/out/link_check.json",
+    "rebuild/out/link_check.md"
+   ],
+   "source": "Our gap model and reconciliation, run from a scratch copy of the model with the seed check's four lines, the line of its two links and the lines of its grid and on-site scores changed (the on-site score takes a weight k on the grid score's own part, with no new draw); the run with the stored links gives the stored outputs",
+   "source_type": "model output",
+   "host": "none",
+   "access": "open",
+   "as_of": "2026-12-20",
+   "label": "F",
+   "feeds": "the note on the links between the draws (main tab, Method, Model item 10; the summary report's note on numbers)",
+   "gap": "One link at a time, on one seed: no two links are moved together. The model's other links (0.8 for the shares and the other yearly draws, 0.5 for the growth draw, 0.4 for the bridge double count) stay as stored, and the 2027-2028 chip link stays at that of the chip inputs except at a year-to-year link of 0.5 (0.495). Only the gap model and the reconciliation run again; the on-time base rates, the simple break-even, the side runs, credit and rent keep the stored links.",
+   "files": [
+    {
+     "path": "rebuild/link_check.py",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/link_check.json",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/link_check.md",
+     "what": null
+    }
+   ],
+   "n_files": 3,
+   "bytes": 354813,
+   "record_counts": {
+    "rebuild/out/link_check.json::rows": 107
    },
    "last_commit": null,
    "access_check": null

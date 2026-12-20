@@ -9,7 +9,9 @@ Every python line of the README "How to run" block, run from the repo's own inpu
 
 ## Files that changed against the tree at the start
 
-None: every output that this block makes is current.
+| File | Changed by (pass, line, script) | Why (first change) |
+|---|---|---|
+| `catalog/out/catalog.json` | 1, 84, `catalog/build_catalog.py` | stale on its own |
 
 ## Lines that read a file before the line that first writes it
 
