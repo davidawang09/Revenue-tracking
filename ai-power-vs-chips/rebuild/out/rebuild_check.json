@@ -10,32 +10,18 @@
    "data/gov": "data/wp102_gov",
    "data/census_ft900": "data/wp102_ft900"
   },
-  "export": "main_1300.md",
+  "export": "main.md",
   "passes": 2,
   "fixed_point": true,
   "lines": 118,
   "lines_run": 102,
   "lines_failed": [],
   "lines_skipped": 16,
-  "minutes": 43.0,
-  "files_hashed": 364,
+  "minutes": 45.7,
+  "files_hashed": 379,
   "dirty_at_start": []
  },
- "changed_files": [
-  {
-   "path": "catalog/out/catalog.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 84,
-     "script": "catalog/build_catalog.py",
-     "path": "catalog/out/catalog.json",
-     "kind": "stale on its own",
-     "because": []
-    }
-   ]
-  }
- ],
+ "changed_files": [],
  "changed_back": [],
  "order_issues": [
   {
@@ -1154,12 +1140,14 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.9,
+     "sec": 2.5,
      "changed": []
     }
    ],
    "script": "model/gap_model_v3.py",
-   "reads": [],
+   "reads": [
+    "lib/hround.py"
+   ],
    "writes": [
     "model/results/gap_results_v3.json"
    ],
@@ -1278,7 +1266,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.5,
+     "sec": 6.3,
      "changed": []
     }
    ],
@@ -1322,7 +1310,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.9,
+     "sec": 1.0,
      "changed": []
     }
    ],
@@ -1344,7 +1332,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.6,
+     "sec": 0.7,
      "changed": []
     }
    ],
@@ -1442,7 +1430,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 39.8,
+     "sec": 40.4,
      "changed": []
     }
    ],
@@ -1830,7 +1818,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -1853,7 +1841,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.6,
+     "sec": 0.7,
      "changed": []
     }
    ],
@@ -1877,7 +1865,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 13.4,
+     "sec": 14.5,
      "changed": []
     }
    ],
@@ -1910,7 +1898,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.0,
+     "sec": 3.7,
      "changed": []
     }
    ],
@@ -1927,12 +1915,12 @@
    ],
    "size_reads": 0,
    "subprocess": [
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpe4sgystv/in.json /tmp/tmpe4sgys",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpe4sgystv/in.json /tmp/tmpe4sgys",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpe4sgystv/in.json /tmp/tmpe4sgys",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpe4sgystv/in.json /tmp/tmpe4sgys",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpe4sgystv/in.json /tmp/tmpe4sgys",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpe4sgystv/in.json /tmp/tmpe4sgys"
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1lhduoui/in.json /tmp/tmp1lhduo",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1lhduoui/in.json /tmp/tmp1lhduo",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1lhduoui/in.json /tmp/tmp1lhduo",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1lhduoui/in.json /tmp/tmp1lhduo",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1lhduoui/in.json /tmp/tmp1lhduo",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1lhduoui/in.json /tmp/tmp1lhduo"
    ]
   },
   {
@@ -1943,7 +1931,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.9,
+     "sec": 1.0,
      "changed": []
     }
    ],
@@ -1977,7 +1965,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.8,
+     "sec": 1.9,
      "changed": []
     }
    ],
@@ -2006,7 +1994,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -2161,7 +2149,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.4,
+     "sec": 3.3,
      "changed": []
     }
    ],
@@ -2205,7 +2193,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 32.7,
+     "sec": 31.5,
      "changed": []
     }
    ],
@@ -2287,7 +2275,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.1,
+     "sec": 1.9,
      "changed": []
     }
    ],
@@ -2311,7 +2299,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 7.4,
+     "sec": 7.0,
      "changed": []
     }
    ],
@@ -2334,7 +2322,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
+     "sec": 0.6,
      "changed": []
     }
    ],
@@ -2380,7 +2368,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 17.0,
+     "sec": 15.5,
      "changed": []
     }
    ],
@@ -2454,7 +2442,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -2480,7 +2468,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 75.2,
+     "sec": 81.7,
      "changed": []
     }
    ],
@@ -2524,7 +2512,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 14.2,
+     "sec": 14.5,
      "changed": []
     }
    ],
@@ -2551,7 +2539,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.8,
+     "sec": 3.1,
      "changed": []
     }
    ],
@@ -2611,7 +2599,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 21.9,
+     "sec": 25.6,
      "changed": []
     }
    ],
@@ -2639,7 +2627,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 47.7,
+     "sec": 56.6,
      "changed": []
     }
    ],
@@ -2744,7 +2732,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 120.5,
+     "sec": 132.9,
      "changed": []
     }
    ],
@@ -2781,7 +2769,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 41.6,
+     "sec": 49.3,
      "changed": []
     }
    ],
@@ -2890,7 +2878,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 93.4,
+     "sec": 100.6,
      "changed": []
     }
    ],
@@ -2933,7 +2921,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 60.2,
+     "sec": 63.1,
      "changed": []
     }
    ],
@@ -3013,7 +3001,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -3037,7 +3025,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -3092,7 +3080,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -3116,7 +3104,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -3176,7 +3164,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 73.5,
+     "sec": 75.9,
      "changed": []
     }
    ],
@@ -3216,7 +3204,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 175.0,
+     "sec": 178.5,
      "changed": []
     }
    ],
@@ -3259,7 +3247,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 489.8,
+     "sec": 492.5,
      "changed": []
     }
    ],
@@ -3300,7 +3288,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 74.6,
+     "sec": 81.6,
      "changed": []
     }
    ],
@@ -3339,7 +3327,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 305.4,
+     "sec": 324.5,
      "changed": []
     }
    ],
@@ -3379,7 +3367,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 64.8,
+     "sec": 64.2,
      "changed": []
     }
    ],
@@ -3432,7 +3420,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 5.2,
+     "sec": 5.0,
      "changed": []
     }
    ],
@@ -3462,7 +3450,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.9,
+     "sec": 8.8,
      "changed": []
     }
    ],
@@ -3493,7 +3481,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.8,
+     "sec": 12.5,
      "changed": []
     }
    ],
@@ -3532,7 +3520,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 7.4,
+     "sec": 7.9,
      "changed": []
     }
    ],
@@ -3568,10 +3556,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
-     "changed": [
-      "catalog/out/catalog.json"
-     ]
+     "sec": 0.2,
+     "changed": []
     }
    ],
    "script": "catalog/build_catalog.py",
@@ -3588,6 +3574,7 @@
     "chain/out/chain.json",
     "chain/out/chain_table.md",
     "demand/inputs/openrouter_soai2026.json",
+    "docgen/chart_edge_scan.py",
     "docgen/chart_scan.py",
     "docgen/charts_manifest.json",
     "gov/census_dc.py",
@@ -3643,6 +3630,7 @@
     "gov/pjm_mid.py",
     "gov/pjm_newer_lists.py",
     "gov/steo_sales.py",
+    "lib/hround.py",
     "model/chip_inputs_v4.py",
     "model/gap_model_v1.py",
     "model/gap_model_v2.py",
@@ -3653,10 +3641,23 @@
     "model/results/chip_inputs_v4_0.json",
     "model/results/chip_inputs_v4_1.json",
     "model/results/gap_results_v4.json",
+    "rebuild/edge_scan.py",
     "rebuild/inputs/rebuild_inputs.json",
+    "rebuild/out/chart_edge.json",
+    "rebuild/out/chart_edge.md",
+    "rebuild/out/edge_scan.json",
+    "rebuild/out/edge_scan.md",
+    "rebuild/out/raw_check.json",
+    "rebuild/out/raw_check.md",
     "rebuild/out/rebuild_check.json",
     "rebuild/out/rebuild_check.md",
+    "rebuild/out/tie_check.json",
+    "rebuild/out/tie_check.md",
+    "rebuild/raw_check.py",
+    "rebuild/raw_runner.py",
     "rebuild/rebuild_check.py",
+    "rebuild/tie_check.py",
+    "rebuild/tie_watch.py",
     "rebuild/trace_run.py",
     "recon/inputs/outside_reports.json",
     "sites/inputs/arrival_base_rates.json",
@@ -3800,7 +3801,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 11.6,
+     "sec": 11.0,
      "changed": []
     }
    ],
@@ -3902,7 +3903,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.5,
+     "sec": 4.3,
      "changed": []
     }
    ],
@@ -3944,7 +3945,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.4,
+     "sec": 4.3,
      "changed": []
     }
    ],
@@ -3984,7 +3985,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 7.2,
+     "sec": 6.8,
      "changed": []
     }
    ],
@@ -4026,7 +4027,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.3,
+     "sec": 8.7,
      "changed": []
     }
    ],
@@ -4067,7 +4068,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 150.7,
+     "sec": 155.4,
      "changed": []
     }
    ],
@@ -4113,7 +4114,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.4,
+     "sec": 1.3,
      "changed": []
     }
    ],
@@ -4140,7 +4141,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 17.0,
+     "sec": 23.4,
      "changed": []
     }
    ],
@@ -4181,7 +4182,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 10.9,
+     "sec": 12.3,
      "changed": []
     }
    ],
@@ -4233,6 +4234,7 @@
     "chain/out/chain.json",
     "chain/out/chain_table.md",
     "demand/inputs/openrouter_soai2026.json",
+    "docgen/chart_edge_scan.py",
     "docgen/chart_scan.py",
     "docgen/charts_manifest.json",
     "gov/census_dc.py",
@@ -4288,6 +4290,7 @@
     "gov/pjm_mid.py",
     "gov/pjm_newer_lists.py",
     "gov/steo_sales.py",
+    "lib/hround.py",
     "model/chip_inputs_v4.py",
     "model/gap_model_v1.py",
     "model/gap_model_v2.py",
@@ -4298,10 +4301,23 @@
     "model/results/chip_inputs_v4_0.json",
     "model/results/chip_inputs_v4_1.json",
     "model/results/gap_results_v4.json",
+    "rebuild/edge_scan.py",
     "rebuild/inputs/rebuild_inputs.json",
+    "rebuild/out/chart_edge.json",
+    "rebuild/out/chart_edge.md",
+    "rebuild/out/edge_scan.json",
+    "rebuild/out/edge_scan.md",
+    "rebuild/out/raw_check.json",
+    "rebuild/out/raw_check.md",
     "rebuild/out/rebuild_check.json",
     "rebuild/out/rebuild_check.md",
+    "rebuild/out/tie_check.json",
+    "rebuild/out/tie_check.md",
+    "rebuild/raw_check.py",
+    "rebuild/raw_runner.py",
     "rebuild/rebuild_check.py",
+    "rebuild/tie_check.py",
+    "rebuild/tie_watch.py",
     "rebuild/trace_run.py",
     "recon/inputs/outside_reports.json",
     "sites/inputs/arrival_base_rates.json",
@@ -4445,7 +4461,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -4625,7 +4641,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -4655,7 +4671,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 510.7,
+     "sec": 577.2,
      "changed": []
     }
    ],
@@ -4790,7 +4806,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -4820,7 +4836,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -4838,6 +4854,7 @@
     "chain/out/chain.json",
     "chain/out/chain_table.md",
     "demand/inputs/openrouter_soai2026.json",
+    "docgen/chart_edge_scan.py",
     "docgen/chart_scan.py",
     "docgen/charts_manifest.json",
     "gov/census_dc.py",
@@ -4893,6 +4910,7 @@
     "gov/pjm_mid.py",
     "gov/pjm_newer_lists.py",
     "gov/steo_sales.py",
+    "lib/hround.py",
     "model/chip_inputs_v4.py",
     "model/gap_model_v1.py",
     "model/gap_model_v2.py",
@@ -4903,10 +4921,23 @@
     "model/results/chip_inputs_v4_0.json",
     "model/results/chip_inputs_v4_1.json",
     "model/results/gap_results_v4.json",
+    "rebuild/edge_scan.py",
     "rebuild/inputs/rebuild_inputs.json",
+    "rebuild/out/chart_edge.json",
+    "rebuild/out/chart_edge.md",
+    "rebuild/out/edge_scan.json",
+    "rebuild/out/edge_scan.md",
+    "rebuild/out/raw_check.json",
+    "rebuild/out/raw_check.md",
     "rebuild/out/rebuild_check.json",
     "rebuild/out/rebuild_check.md",
+    "rebuild/out/tie_check.json",
+    "rebuild/out/tie_check.md",
+    "rebuild/raw_check.py",
+    "rebuild/raw_runner.py",
     "rebuild/rebuild_check.py",
+    "rebuild/tie_check.py",
+    "rebuild/tie_watch.py",
     "rebuild/trace_run.py",
     "recon/inputs/outside_reports.json",
     "sites/inputs/arrival_base_rates.json",
@@ -5120,7 +5151,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.2,
      "changed": []
     }
    ],

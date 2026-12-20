@@ -4,8 +4,8 @@
  "docs": [
   {
    "doc": "main",
-   "lines_read": 1716,
-   "max_line": 1716
+   "lines_read": 1717,
+   "max_line": 1717
   },
   {
    "doc": "supply",
@@ -24,7 +24,7 @@
   },
   {
    "doc": "db",
-   "lines_read": 412,
+   "lines_read": 416,
    "max_line": null
   },
   {
@@ -132,7 +132,7 @@
  "candidates": [
   {
    "doc": "db",
-   "line": 55,
+   "line": 57,
    "matches": [
     {
      "rule": "series",
@@ -171,7 +171,7 @@
   },
   {
    "doc": "db",
-   "line": 63,
+   "line": 65,
    "matches": [
     {
      "rule": "range",
@@ -192,7 +192,7 @@
   },
   {
    "doc": "db",
-   "line": 153,
+   "line": 155,
    "matches": [
     {
      "rule": "series",
@@ -209,7 +209,7 @@
   },
   {
    "doc": "db",
-   "line": 227,
+   "line": 229,
    "matches": [
     {
      "rule": "series",
@@ -259,7 +259,7 @@
   },
   {
    "doc": "db",
-   "line": 308,
+   "line": 310,
    "matches": [
     {
      "rule": "series",
@@ -276,7 +276,7 @@
   },
   {
    "doc": "db",
-   "line": 327,
+   "line": 330,
    "matches": [
     {
      "rule": "series",
@@ -363,57 +363,6 @@
   },
   {
    "doc": "db",
-   "line": 328,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 329,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 330,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 331,
    "matches": [
     {
@@ -432,6 +381,57 @@
   {
    "doc": "db",
    "line": 332,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 333,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 334,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 335,
    "matches": [
     {
      "rule": "series",
@@ -481,7 +481,7 @@
   },
   {
    "doc": "db",
-   "line": 368,
+   "line": 372,
    "matches": [
     {
      "rule": "series",
@@ -498,7 +498,7 @@
   },
   {
    "doc": "db",
-   "line": 369,
+   "line": 373,
    "matches": [
     {
      "rule": "series",
@@ -515,7 +515,7 @@
   },
   {
    "doc": "db",
-   "line": 370,
+   "line": 374,
    "matches": [
     {
      "rule": "series",
@@ -532,7 +532,7 @@
   },
   {
    "doc": "db",
-   "line": 371,
+   "line": 375,
    "matches": [
     {
      "rule": "series",

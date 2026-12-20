@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 64,
- "n_files": 371,
+ "n_assets": 65,
+ "n_files": 374,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2720,7 +2720,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 193258,
+   "bytes": 194264,
    "record_counts": {
     "rebuild/out/rebuild_check.json::steps": 118,
     "rebuild/out/rebuild_check.json::loops": 3,
@@ -2900,14 +2900,59 @@
     }
    ],
    "n_files": 7,
-   "bytes": 383709,
+   "bytes": 382527,
    "record_counts": {
-    "rebuild/out/raw_check.json::flags_by_file": 75,
-    "rebuild/out/raw_check.json::doc_candidates": 96,
+    "rebuild/out/raw_check.json::flags_by_file": 76,
+    "rebuild/out/raw_check.json::doc_candidates": 94,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
     "rebuild/out/edge_scan.json::candidates": 204
    },
    "last_commit": "2026-12-20",
+   "access_check": null
+  },
+  {
+   "id": "seed_check",
+   "ws": "WP115",
+   "title": "Seed check: the gap model and the reconciliation run again with ten other seeds; each number of the call table that comes from them, the P10 and P90 of its GW rows, the other two blends and the four worlds, on each seed as the doc shows it, with its spread and whether the shown value is the same on every seed",
+   "side": "all",
+   "link": "all",
+   "record": "number (group, label, year: 107 numbers) x seed (the model's own and ten others) x (stored value, raw value where the script keeps one, shown value); per number: the count of each shown value on the other seeds, holds or not (and at the whole percent for a share), range, SD, the mean of all seeds and the largest move",
+   "count": [
+    "rebuild/out/seed_check.json::rows"
+   ],
+   "paths": [
+    "rebuild/seed_check.py",
+    "rebuild/out/seed_check.json",
+    "rebuild/out/seed_check.md"
+   ],
+   "source": "Our gap model and reconciliation, run from a scratch copy of the model with only its seed, two folders and its output file changed; the run with the model's own seed gives the stored outputs",
+   "source_type": "model output",
+   "host": "none",
+   "access": "open",
+   "as_of": "2026-12-20",
+   "label": "F",
+   "feeds": "the reading rule for the shares and the GW medians (main tab, Method, Model item 9; the summary report's note on numbers)",
+   "gap": "Ten seeds measure the noise from the draws, not the error in the inputs: the P10-P90 ranges carry that. Only the gap model and the reconciliation run again; the scripts that re-run the model's draws or read its results (the on-time base rates and the simple break-even, the side runs, credit and rent) keep the model's own seed. Usable power, the gap, the P10 and P90, the break-even at half of the runs and the four worlds keep no raw copy, so their spread is of the stored values.",
+   "files": [
+    {
+     "path": "rebuild/out/seed_check.json",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/seed_check.md",
+     "what": null
+    },
+    {
+     "path": "rebuild/seed_check.py",
+     "what": null
+    }
+   ],
+   "n_files": 3,
+   "bytes": 200015,
+   "record_counts": {
+    "rebuild/out/seed_check.json::rows": 107
+   },
+   "last_commit": null,
    "access_check": null
   },
   {

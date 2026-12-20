@@ -1,0 +1,8356 @@
+{
+ "_about": "Seed check (WP115, rebuild/seed_check.py): the gap model and the reconciliation run again with other seeds; each headline number on each seed as the doc shows it (docgen/check_call_table.py rules), its spread and whether the shown value holds on every seed. A move is the largest distance of another seed's value from ours (raw where the script keeps one, else stored), in points for a share and GW for a GW number.",
+ "model": "model/gap_model_v4.py",
+ "draws_per_seed": 200000,
+ "own_seed": 20261208,
+ "seeds": [
+  20270101,
+  20270102,
+  20270103,
+  20270104,
+  20270105,
+  20270106,
+  20270107,
+  20270108,
+  20270109,
+  20270110
+ ],
+ "reproduces_stored": {
+  "gap_results": true,
+  "recon": true
+ },
+ "stores_not_from_raw": [],
+ "seconds_per_seed": {
+  "20261208": 101.5,
+  "20270101": 111.6,
+  "20270102": 95.1,
+  "20270103": 96.5,
+  "20270104": 79.6,
+  "20270105": 82.1,
+  "20270106": 82.3,
+  "20270107": 83.6,
+  "20270108": 80.5,
+  "20270109": 82.3,
+  "20270110": 80.7
+ },
+ "seconds_total": 519.7,
+ "summary": {
+  "numbers": 107,
+  "hold": 54,
+  "call_table_numbers": 37,
+  "call_table_hold": 24,
+  "largest_move_call_table_shares": {
+   "max_move": 0.268,
+   "unit": "points",
+   "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+   "year": "2027"
+  },
+  "largest_move_reconciled": {
+   "max_move": 0.122136,
+   "unit": "points",
+   "label": "Chips are the limit: outside views weighted in",
+   "year": "2027"
+  },
+  "largest_move_call_table_gw": {
+   "max_move": 0.101271,
+   "unit": "GW",
+   "label": "Power switched on (grid plus on-site load)",
+   "year": "2029"
+  },
+  "largest_move_all_shares": {
+   "max_move": 0.4,
+   "unit": "points",
+   "label": "Chips are the limit: Money caps chips, power is slow",
+   "year": "2029"
+  },
+  "largest_move_all_gw": {
+   "max_move": 0.2,
+   "unit": "GW",
+   "label": "Usable power for AI chips, P90",
+   "year": "2029"
+  },
+  "do_not_hold": [
+   "call table | Chips are the limit: base model | 2026",
+   "call table | Power switched on (grid plus on-site load) | 2027",
+   "call table | Gap: chips minus usable power | 2027",
+   "call table | Chips are the limit: the model\u2019s own weights (70% base, 30% government pace) | 2027",
+   "call table | Chips that can fill US sites | 2028",
+   "call table | Power switched on (grid plus on-site load) | 2028",
+   "call table | Usable power for AI chips | 2028",
+   "call table | Power switched on (grid plus on-site load) | 2029",
+   "call table | Usable power for AI chips | 2029",
+   "call table | Gap: chips minus usable power | 2029",
+   "call table | Chips that can fill US sites | 2030",
+   "call table | Power switched on (grid plus on-site load) | 2030",
+   "call table | Usable power for AI chips | 2030",
+   "ranges | Chips that can fill US sites, P10 | 2026",
+   "ranges | Power switched on (grid plus on-site load), P90 | 2026",
+   "ranges | Usable power for AI chips, P10 | 2026",
+   "ranges | Usable power for AI chips, P90 | 2026",
+   "ranges | Gap: chips minus usable power, P90 | 2026",
+   "four worlds | Chips are the limit: Money is ample, power is slow | 2026",
+   "four worlds | Chips are the limit: Money caps chips, power is slow | 2026",
+   "ranges | Power switched on (grid plus on-site load), P10 | 2027",
+   "ranges | Power switched on (grid plus on-site load), P90 | 2027",
+   "ranges | Usable power for AI chips, P10 | 2027",
+   "ranges | Usable power for AI chips, P90 | 2027",
+   "ranges | Gap: chips minus usable power, P10 | 2027",
+   "ranges | Gap: chips minus usable power, P90 | 2027",
+   "four worlds | Chips are the limit: Money is ample, power is slow | 2027",
+   "four worlds | Chips are the limit: Money caps chips, power is slow | 2027",
+   "ranges | Chips that can fill US sites, P10 | 2028",
+   "ranges | Chips that can fill US sites, P90 | 2028",
+   "ranges | Power switched on (grid plus on-site load), P10 | 2028",
+   "ranges | Power switched on (grid plus on-site load), P90 | 2028",
+   "ranges | Usable power for AI chips, P10 | 2028",
+   "ranges | Usable power for AI chips, P90 | 2028",
+   "ranges | Gap: chips minus usable power, P10 | 2028",
+   "ranges | Gap: chips minus usable power, P90 | 2028",
+   "ranges | Chips that can fill US sites, P10 | 2029",
+   "ranges | Chips that can fill US sites, P90 | 2029",
+   "ranges | Power switched on (grid plus on-site load), P10 | 2029",
+   "ranges | Power switched on (grid plus on-site load), P90 | 2029",
+   "ranges | Usable power for AI chips, P90 | 2029",
+   "ranges | Gap: chips minus usable power, P10 | 2029",
+   "ranges | Gap: chips minus usable power, P90 | 2029",
+   "four worlds | Chips are the limit: Money caps chips, power arrives | 2029",
+   "ranges | Chips that can fill US sites, P90 | 2030",
+   "ranges | Power switched on (grid plus on-site load), P10 | 2030",
+   "ranges | Power switched on (grid plus on-site load), P90 | 2030",
+   "ranges | Usable power for AI chips, P90 | 2030",
+   "ranges | Gap: chips minus usable power, P10 | 2030",
+   "ranges | Gap: chips minus usable power, P90 | 2030",
+   "other blends | Chips are the limit: equal weights | 2030",
+   "four worlds | Chips are the limit: Money caps chips, power arrives | 2030",
+   "four worlds | Chips are the limit: Money caps chips, power is slow | 2030"
+  ],
+  "call_table_shares_whole_percent_change": [
+   "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace) | 2027"
+  ],
+  "call_table_mean_of_all_seeds_shows_other": [
+   {
+    "number": "Gap: chips minus usable power | 2027",
+    "ours": "\u22123.6",
+    "mean_shows": "\u22123.5"
+   },
+   {
+    "number": "Usable power for AI chips | 2028",
+    "ours": "41.4",
+    "mean_shows": "41.3"
+   },
+   {
+    "number": "Power switched on (grid plus on-site load) | 2029",
+    "ours": "43.4",
+    "mean_shows": "43.3"
+   },
+   {
+    "number": "Usable power for AI chips | 2029",
+    "ours": "43.8",
+    "mean_shows": "43.7"
+   },
+   {
+    "number": "Gap: chips minus usable power | 2029",
+    "ours": "\u221213.1",
+    "mean_shows": "\u221213.0"
+   },
+   {
+    "number": "Power switched on (grid plus on-site load) | 2030",
+    "ours": "45.4",
+    "mean_shows": "45.3"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "group": "call table",
+   "label": "Chips that can fill US sites",
+   "year": "2026",
+   "unit": "GW",
+   "read": "raw",
+   "ours": {
+    "store": 22.3,
+    "raw": 22.310396,
+    "shown": "22.3"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 22.3,
+     "raw": 22.308338,
+     "shown": "22.3"
+    },
+    "20270102": {
+     "store": 22.3,
+     "raw": 22.311258,
+     "shown": "22.3"
+    },
+    "20270103": {
+     "store": 22.3,
+     "raw": 22.312957,
+     "shown": "22.3"
+    },
+    "20270104": {
+     "store": 22.3,
+     "raw": 22.312997,
+     "shown": "22.3"
+    },
+    "20270105": {
+     "store": 22.3,
+     "raw": 22.307658,
+     "shown": "22.3"
+    },
+    "20270106": {
+     "store": 22.3,
+     "raw": 22.309268,
+     "shown": "22.3"
+    },
+    "20270107": {
+     "store": 22.3,
+     "raw": 22.31424,
+     "shown": "22.3"
+    },
+    "20270108": {
+     "store": 22.3,
+     "raw": 22.316753,
+     "shown": "22.3"
+    },
+    "20270109": {
+     "store": 22.3,
+     "raw": 22.306361,
+     "shown": "22.3"
+    },
+    "20270110": {
+     "store": 22.3,
+     "raw": 22.30936,
+     "shown": "22.3"
+    }
+   },
+   "shown_counts": {
+    "22.3": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 22.306361,
+   "max_others": 22.316753,
+   "sd_others": 0.003281,
+   "mean_all_seeds": 22.310871,
+   "mean_all_seeds_shown": "22.3",
+   "max_move": 0.006357,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Power switched on (grid plus on-site load)",
+   "year": "2026",
+   "unit": "GW",
+   "read": "raw",
+   "ours": {
+    "store": 14.7,
+    "raw": 14.728955,
+    "shown": "14.7"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 14.7,
+     "raw": 14.71183,
+     "shown": "14.7"
+    },
+    "20270102": {
+     "store": 14.7,
+     "raw": 14.704004,
+     "shown": "14.7"
+    },
+    "20270103": {
+     "store": 14.7,
+     "raw": 14.710892,
+     "shown": "14.7"
+    },
+    "20270104": {
+     "store": 14.7,
+     "raw": 14.712899,
+     "shown": "14.7"
+    },
+    "20270105": {
+     "store": 14.7,
+     "raw": 14.708054,
+     "shown": "14.7"
+    },
+    "20270106": {
+     "store": 14.7,
+     "raw": 14.708928,
+     "shown": "14.7"
+    },
+    "20270107": {
+     "store": 14.7,
+     "raw": 14.708948,
+     "shown": "14.7"
+    },
+    "20270108": {
+     "store": 14.7,
+     "raw": 14.714229,
+     "shown": "14.7"
+    },
+    "20270109": {
+     "store": 14.7,
+     "raw": 14.703998,
+     "shown": "14.7"
+    },
+    "20270110": {
+     "store": 14.7,
+     "raw": 14.711295,
+     "shown": "14.7"
+    }
+   },
+   "shown_counts": {
+    "14.7": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 14.703998,
+   "max_others": 14.714229,
+   "sd_others": 0.003459,
+   "mean_all_seeds": 14.711276,
+   "mean_all_seeds_shown": "14.7",
+   "max_move": 0.024957,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Usable power for AI chips",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 16.2,
+    "raw": null,
+    "shown": "16.2"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2"
+    },
+    "20270102": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2"
+    },
+    "20270103": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2"
+    },
+    "20270104": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2"
+    },
+    "20270105": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2"
+    },
+    "20270106": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2"
+    },
+    "20270107": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2"
+    },
+    "20270108": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2"
+    },
+    "20270109": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2"
+    },
+    "20270110": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2"
+    }
+   },
+   "shown_counts": {
+    "16.2": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 16.2,
+   "max_others": 16.2,
+   "sd_others": 0.0,
+   "mean_all_seeds": 16.2,
+   "mean_all_seeds_shown": "16.2",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Gap: chips minus usable power",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 6.1,
+    "raw": null,
+    "shown": "6.1"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1"
+    },
+    "20270102": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1"
+    },
+    "20270103": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1"
+    },
+    "20270104": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1"
+    },
+    "20270105": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1"
+    },
+    "20270106": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1"
+    },
+    "20270107": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1"
+    },
+    "20270108": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1"
+    },
+    "20270109": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1"
+    },
+    "20270110": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1"
+    }
+   },
+   "shown_counts": {
+    "6.1": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 6.1,
+   "max_others": 6.1,
+   "sd_others": 0.0,
+   "mean_all_seeds": 6.1,
+   "mean_all_seeds_shown": "6.1",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: base model",
+   "year": "2026",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.056,
+    "raw": 0.05608,
+    "shown": "6%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.056,
+     "raw": 0.05581,
+     "shown": "6%"
+    },
+    "20270102": {
+     "store": 0.056,
+     "raw": 0.055925,
+     "shown": "6%"
+    },
+    "20270103": {
+     "store": 0.055,
+     "raw": 0.055355,
+     "shown": "5.5%"
+    },
+    "20270104": {
+     "store": 0.056,
+     "raw": 0.055995,
+     "shown": "6%"
+    },
+    "20270105": {
+     "store": 0.056,
+     "raw": 0.05638,
+     "shown": "6%"
+    },
+    "20270106": {
+     "store": 0.057,
+     "raw": 0.056705,
+     "shown": "6%"
+    },
+    "20270107": {
+     "store": 0.057,
+     "raw": 0.05664,
+     "shown": "6%"
+    },
+    "20270108": {
+     "store": 0.057,
+     "raw": 0.05662,
+     "shown": "6%"
+    },
+    "20270109": {
+     "store": 0.056,
+     "raw": 0.0562,
+     "shown": "6%"
+    },
+    "20270110": {
+     "store": 0.055,
+     "raw": 0.055445,
+     "shown": "5.5%"
+    }
+   },
+   "shown_counts": {
+    "6%": 8,
+    "5.5%": 2
+   },
+   "holds": false,
+   "holds_whole_percent": true,
+   "min_others": 0.055355,
+   "max_others": 0.056705,
+   "sd_others": 0.000486,
+   "mean_all_seeds": 0.056105,
+   "mean_all_seeds_shown": "6%",
+   "max_move": 0.0725,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+   "year": "2026",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.042,
+    "raw": 0.042268,
+    "shown": "4%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.042,
+     "raw": 0.0420475,
+     "shown": "4%"
+    },
+    "20270102": {
+     "store": 0.042,
+     "raw": 0.0422075,
+     "shown": "4%"
+    },
+    "20270103": {
+     "store": 0.042,
+     "raw": 0.041762,
+     "shown": "4%"
+    },
+    "20270104": {
+     "store": 0.042,
+     "raw": 0.042222,
+     "shown": "4%"
+    },
+    "20270105": {
+     "store": 0.042,
+     "raw": 0.042481,
+     "shown": "4%"
+    },
+    "20270106": {
+     "store": 0.043,
+     "raw": 0.042659,
+     "shown": "4%"
+    },
+    "20270107": {
+     "store": 0.043,
+     "raw": 0.0427635,
+     "shown": "4%"
+    },
+    "20270108": {
+     "store": 0.043,
+     "raw": 0.042784,
+     "shown": "4%"
+    },
+    "20270109": {
+     "store": 0.042,
+     "raw": 0.042304,
+     "shown": "4%"
+    },
+    "20270110": {
+     "store": 0.042,
+     "raw": 0.0419015,
+     "shown": "4%"
+    }
+   },
+   "shown_counts": {
+    "4%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.041762,
+   "max_others": 0.042784,
+   "sd_others": 0.000355,
+   "mean_all_seeds": 0.042309,
+   "mean_all_seeds_shown": "4%",
+   "max_move": 0.0516,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: outside views weighted in",
+   "year": "2026",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.063,
+    "raw": 0.06346925,
+    "shown": "6%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.063,
+     "raw": 0.0632425,
+     "shown": "6%"
+    },
+    "20270102": {
+     "store": 0.063,
+     "raw": 0.06334975,
+     "shown": "6%"
+    },
+    "20270103": {
+     "store": 0.063,
+     "raw": 0.06300775,
+     "shown": "6%"
+    },
+    "20270104": {
+     "store": 0.063,
+     "raw": 0.06348725,
+     "shown": "6%"
+    },
+    "20270105": {
+     "store": 0.064,
+     "raw": 0.0635425,
+     "shown": "6%"
+    },
+    "20270106": {
+     "store": 0.064,
+     "raw": 0.06362725,
+     "shown": "6%"
+    },
+    "20270107": {
+     "store": 0.064,
+     "raw": 0.063751,
+     "shown": "6%"
+    },
+    "20270108": {
+     "store": 0.064,
+     "raw": 0.06394125,
+     "shown": "6%"
+    },
+    "20270109": {
+     "store": 0.063,
+     "raw": 0.06344925,
+     "shown": "6%"
+    },
+    "20270110": {
+     "store": 0.063,
+     "raw": 0.06312325,
+     "shown": "6%"
+    }
+   },
+   "shown_counts": {
+    "6%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.063008,
+   "max_others": 0.063941,
+   "sd_others": 0.000285,
+   "mean_all_seeds": 0.063454,
+   "mean_all_seeds_shown": "6%",
+   "max_move": 0.0472,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips that can fill US sites",
+   "year": "2027",
+   "unit": "GW",
+   "read": "raw",
+   "ours": {
+    "store": 28.6,
+    "raw": 28.596761,
+    "shown": "28.6"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 28.6,
+     "raw": 28.593042,
+     "shown": "28.6"
+    },
+    "20270102": {
+     "store": 28.6,
+     "raw": 28.610415,
+     "shown": "28.6"
+    },
+    "20270103": {
+     "store": 28.6,
+     "raw": 28.609508,
+     "shown": "28.6"
+    },
+    "20270104": {
+     "store": 28.6,
+     "raw": 28.594582,
+     "shown": "28.6"
+    },
+    "20270105": {
+     "store": 28.6,
+     "raw": 28.59406,
+     "shown": "28.6"
+    },
+    "20270106": {
+     "store": 28.6,
+     "raw": 28.588364,
+     "shown": "28.6"
+    },
+    "20270107": {
+     "store": 28.6,
+     "raw": 28.599775,
+     "shown": "28.6"
+    },
+    "20270108": {
+     "store": 28.6,
+     "raw": 28.614265,
+     "shown": "28.6"
+    },
+    "20270109": {
+     "store": 28.6,
+     "raw": 28.591057,
+     "shown": "28.6"
+    },
+    "20270110": {
+     "store": 28.6,
+     "raw": 28.607688,
+     "shown": "28.6"
+    }
+   },
+   "shown_counts": {
+    "28.6": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 28.588364,
+   "max_others": 28.614265,
+   "sd_others": 0.009364,
+   "mean_all_seeds": 28.599956,
+   "mean_all_seeds_shown": "28.6",
+   "max_move": 0.017504,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Power switched on (grid plus on-site load)",
+   "year": "2027",
+   "unit": "GW",
+   "read": "raw",
+   "ours": {
+    "store": 28.8,
+    "raw": 28.798176,
+    "shown": "28.8"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 28.8,
+     "raw": 28.792817,
+     "shown": "28.8"
+    },
+    "20270102": {
+     "store": 28.8,
+     "raw": 28.773746,
+     "shown": "28.8"
+    },
+    "20270103": {
+     "store": 28.8,
+     "raw": 28.766348,
+     "shown": "28.8"
+    },
+    "20270104": {
+     "store": 28.7,
+     "raw": 28.740305,
+     "shown": "28.7"
+    },
+    "20270105": {
+     "store": 28.8,
+     "raw": 28.759197,
+     "shown": "28.8"
+    },
+    "20270106": {
+     "store": 28.8,
+     "raw": 28.767775,
+     "shown": "28.8"
+    },
+    "20270107": {
+     "store": 28.8,
+     "raw": 28.769912,
+     "shown": "28.8"
+    },
+    "20270108": {
+     "store": 28.8,
+     "raw": 28.790178,
+     "shown": "28.8"
+    },
+    "20270109": {
+     "store": 28.8,
+     "raw": 28.764888,
+     "shown": "28.8"
+    },
+    "20270110": {
+     "store": 28.8,
+     "raw": 28.788419,
+     "shown": "28.8"
+    }
+   },
+   "shown_counts": {
+    "28.8": 9,
+    "28.7": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 28.740305,
+   "max_others": 28.792817,
+   "sd_others": 0.016005,
+   "mean_all_seeds": 28.773796,
+   "mean_all_seeds_shown": "28.8",
+   "max_move": 0.057871,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Usable power for AI chips",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 32.1,
+    "raw": null,
+    "shown": "32.1"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1"
+    },
+    "20270102": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1"
+    },
+    "20270103": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1"
+    },
+    "20270104": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1"
+    },
+    "20270105": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1"
+    },
+    "20270106": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1"
+    },
+    "20270107": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1"
+    },
+    "20270108": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1"
+    },
+    "20270109": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1"
+    },
+    "20270110": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1"
+    }
+   },
+   "shown_counts": {
+    "32.1": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 32.1,
+   "max_others": 32.1,
+   "sd_others": 0.0,
+   "mean_all_seeds": 32.1,
+   "mean_all_seeds_shown": "32.1",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Gap: chips minus usable power",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": -3.6,
+    "raw": null,
+    "shown": "\u22123.6"
+   },
+   "seeds": {
+    "20270101": {
+     "store": -3.5,
+     "raw": null,
+     "shown": "\u22123.5"
+    },
+    "20270102": {
+     "store": -3.5,
+     "raw": null,
+     "shown": "\u22123.5"
+    },
+    "20270103": {
+     "store": -3.5,
+     "raw": null,
+     "shown": "\u22123.5"
+    },
+    "20270104": {
+     "store": -3.5,
+     "raw": null,
+     "shown": "\u22123.5"
+    },
+    "20270105": {
+     "store": -3.5,
+     "raw": null,
+     "shown": "\u22123.5"
+    },
+    "20270106": {
+     "store": -3.5,
+     "raw": null,
+     "shown": "\u22123.5"
+    },
+    "20270107": {
+     "store": -3.5,
+     "raw": null,
+     "shown": "\u22123.5"
+    },
+    "20270108": {
+     "store": -3.5,
+     "raw": null,
+     "shown": "\u22123.5"
+    },
+    "20270109": {
+     "store": -3.5,
+     "raw": null,
+     "shown": "\u22123.5"
+    },
+    "20270110": {
+     "store": -3.5,
+     "raw": null,
+     "shown": "\u22123.5"
+    }
+   },
+   "shown_counts": {
+    "\u22123.5": 10
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": -3.5,
+   "max_others": -3.5,
+   "sd_others": 0.0,
+   "mean_all_seeds": -3.509091,
+   "mean_all_seeds_shown": "\u22123.5",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: base model",
+   "year": "2027",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.712,
+    "raw": 0.712235,
+    "shown": "71%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.712,
+     "raw": 0.71155,
+     "shown": "71%"
+    },
+    "20270102": {
+     "store": 0.712,
+     "raw": 0.711925,
+     "shown": "71%"
+    },
+    "20270103": {
+     "store": 0.711,
+     "raw": 0.711345,
+     "shown": "71%"
+    },
+    "20270104": {
+     "store": 0.71,
+     "raw": 0.709915,
+     "shown": "71%"
+    },
+    "20270105": {
+     "store": 0.711,
+     "raw": 0.71085,
+     "shown": "71%"
+    },
+    "20270106": {
+     "store": 0.712,
+     "raw": 0.711815,
+     "shown": "71%"
+    },
+    "20270107": {
+     "store": 0.711,
+     "raw": 0.7114,
+     "shown": "71%"
+    },
+    "20270108": {
+     "store": 0.712,
+     "raw": 0.711915,
+     "shown": "71%"
+    },
+    "20270109": {
+     "store": 0.713,
+     "raw": 0.712675,
+     "shown": "71%"
+    },
+    "20270110": {
+     "store": 0.712,
+     "raw": 0.71217,
+     "shown": "71%"
+    }
+   },
+   "shown_counts": {
+    "71%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.709915,
+   "max_others": 0.712675,
+   "sd_others": 0.000762,
+   "mean_all_seeds": 0.711618,
+   "mean_all_seeds_shown": "71%",
+   "max_move": 0.232,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+   "year": "2027",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.645,
+    "raw": 0.64532,
+    "shown": "64.5%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.645,
+     "raw": 0.6445705,
+     "shown": "64.5%"
+    },
+    "20270102": {
+     "store": 0.644,
+     "raw": 0.6444265,
+     "shown": "64%"
+    },
+    "20270103": {
+     "store": 0.644,
+     "raw": 0.6438015,
+     "shown": "64%"
+    },
+    "20270104": {
+     "store": 0.643,
+     "raw": 0.64264,
+     "shown": "64%"
+    },
+    "20270105": {
+     "store": 0.644,
+     "raw": 0.6442845,
+     "shown": "64%"
+    },
+    "20270106": {
+     "store": 0.645,
+     "raw": 0.644903,
+     "shown": "64.5%"
+    },
+    "20270107": {
+     "store": 0.644,
+     "raw": 0.644107,
+     "shown": "64%"
+    },
+    "20270108": {
+     "store": 0.645,
+     "raw": 0.644964,
+     "shown": "64.5%"
+    },
+    "20270109": {
+     "store": 0.646,
+     "raw": 0.6456805,
+     "shown": "65%"
+    },
+    "20270110": {
+     "store": 0.645,
+     "raw": 0.645231,
+     "shown": "64.5%"
+    }
+   },
+   "shown_counts": {
+    "64.5%": 4,
+    "64%": 5,
+    "65%": 1
+   },
+   "holds": false,
+   "holds_whole_percent": false,
+   "min_others": 0.64264,
+   "max_others": 0.645681,
+   "sd_others": 0.000847,
+   "mean_all_seeds": 0.644539,
+   "mean_all_seeds_shown": "64.5%",
+   "max_move": 0.268,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: outside views weighted in",
+   "year": "2027",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.458,
+    "raw": 0.458175463,
+    "shown": "46%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.457,
+     "raw": 0.457415388,
+     "shown": "46%"
+    },
+    "20270102": {
+     "store": 0.457,
+     "raw": 0.457385475,
+     "shown": "46%"
+    },
+    "20270103": {
+     "store": 0.457,
+     "raw": 0.457037875,
+     "shown": "46%"
+    },
+    "20270104": {
+     "store": 0.457,
+     "raw": 0.4569541,
+     "shown": "46%"
+    },
+    "20270105": {
+     "store": 0.458,
+     "raw": 0.457906138,
+     "shown": "46%"
+    },
+    "20270106": {
+     "store": 0.458,
+     "raw": 0.458170538,
+     "shown": "46%"
+    },
+    "20270107": {
+     "store": 0.457,
+     "raw": 0.457488413,
+     "shown": "46%"
+    },
+    "20270108": {
+     "store": 0.458,
+     "raw": 0.457665375,
+     "shown": "46%"
+    },
+    "20270109": {
+     "store": 0.458,
+     "raw": 0.45835565,
+     "shown": "46%"
+    },
+    "20270110": {
+     "store": 0.458,
+     "raw": 0.45773905,
+     "shown": "46%"
+    }
+   },
+   "shown_counts": {
+    "46%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.456954,
+   "max_others": 0.458356,
+   "sd_others": 0.000452,
+   "mean_all_seeds": 0.457663,
+   "mean_all_seeds_shown": "46%",
+   "max_move": 0.122136,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips that can fill US sites",
+   "year": "2028",
+   "unit": "GW",
+   "read": "raw",
+   "ours": {
+    "store": 29.1,
+    "raw": 29.06893,
+    "shown": "29.1"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 29.1,
+     "raw": 29.072135,
+     "shown": "29.1"
+    },
+    "20270102": {
+     "store": 29.1,
+     "raw": 29.084288,
+     "shown": "29.1"
+    },
+    "20270103": {
+     "store": 29.1,
+     "raw": 29.074699,
+     "shown": "29.1"
+    },
+    "20270104": {
+     "store": 29.1,
+     "raw": 29.081106,
+     "shown": "29.1"
+    },
+    "20270105": {
+     "store": 29.0,
+     "raw": 29.039583,
+     "shown": "29.0"
+    },
+    "20270106": {
+     "store": 29.1,
+     "raw": 29.066306,
+     "shown": "29.1"
+    },
+    "20270107": {
+     "store": 29.1,
+     "raw": 29.05222,
+     "shown": "29.1"
+    },
+    "20270108": {
+     "store": 29.1,
+     "raw": 29.082487,
+     "shown": "29.1"
+    },
+    "20270109": {
+     "store": 29.1,
+     "raw": 29.081629,
+     "shown": "29.1"
+    },
+    "20270110": {
+     "store": 29.1,
+     "raw": 29.09447,
+     "shown": "29.1"
+    }
+   },
+   "shown_counts": {
+    "29.1": 9,
+    "29.0": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 29.039583,
+   "max_others": 29.09447,
+   "sd_others": 0.016382,
+   "mean_all_seeds": 29.072532,
+   "mean_all_seeds_shown": "29.1",
+   "max_move": 0.029347,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Power switched on (grid plus on-site load)",
+   "year": "2028",
+   "unit": "GW",
+   "read": "raw",
+   "ours": {
+    "store": 39.8,
+    "raw": 39.793984,
+    "shown": "39.8"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 39.8,
+     "raw": 39.764808,
+     "shown": "39.8"
+    },
+    "20270102": {
+     "store": 39.7,
+     "raw": 39.735355,
+     "shown": "39.7"
+    },
+    "20270103": {
+     "store": 39.8,
+     "raw": 39.772906,
+     "shown": "39.8"
+    },
+    "20270104": {
+     "store": 39.7,
+     "raw": 39.748169,
+     "shown": "39.7"
+    },
+    "20270105": {
+     "store": 39.8,
+     "raw": 39.756508,
+     "shown": "39.8"
+    },
+    "20270106": {
+     "store": 39.8,
+     "raw": 39.758402,
+     "shown": "39.8"
+    },
+    "20270107": {
+     "store": 39.8,
+     "raw": 39.754212,
+     "shown": "39.8"
+    },
+    "20270108": {
+     "store": 39.8,
+     "raw": 39.806699,
+     "shown": "39.8"
+    },
+    "20270109": {
+     "store": 39.8,
+     "raw": 39.769141,
+     "shown": "39.8"
+    },
+    "20270110": {
+     "store": 39.8,
+     "raw": 39.784326,
+     "shown": "39.8"
+    }
+   },
+   "shown_counts": {
+    "39.8": 8,
+    "39.7": 2
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 39.735355,
+   "max_others": 39.806699,
+   "sd_others": 0.019961,
+   "mean_all_seeds": 39.767683,
+   "mean_all_seeds_shown": "39.8",
+   "max_move": 0.058629,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Usable power for AI chips",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 41.4,
+    "raw": null,
+    "shown": "41.4"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270102": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270103": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270104": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270105": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270106": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270107": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270108": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270109": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270110": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    }
+   },
+   "shown_counts": {
+    "41.3": 10
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 41.3,
+   "max_others": 41.3,
+   "sd_others": 0.0,
+   "mean_all_seeds": 41.309091,
+   "mean_all_seeds_shown": "41.3",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Gap: chips minus usable power",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": -12.2,
+    "raw": null,
+    "shown": "\u221212.2"
+   },
+   "seeds": {
+    "20270101": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2"
+    },
+    "20270102": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2"
+    },
+    "20270103": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2"
+    },
+    "20270104": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2"
+    },
+    "20270105": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2"
+    },
+    "20270106": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2"
+    },
+    "20270107": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2"
+    },
+    "20270108": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2"
+    },
+    "20270109": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2"
+    },
+    "20270110": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2"
+    }
+   },
+   "shown_counts": {
+    "\u221212.2": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": -12.2,
+   "max_others": -12.2,
+   "sd_others": 0.0,
+   "mean_all_seeds": -12.2,
+   "mean_all_seeds_shown": "\u221212.2",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: base model",
+   "year": "2028",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.924,
+    "raw": 0.923585,
+    "shown": "92%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.923,
+     "raw": 0.92322,
+     "shown": "92%"
+    },
+    "20270102": {
+     "store": 0.922,
+     "raw": 0.921755,
+     "shown": "92%"
+    },
+    "20270103": {
+     "store": 0.923,
+     "raw": 0.922535,
+     "shown": "92%"
+    },
+    "20270104": {
+     "store": 0.924,
+     "raw": 0.92367,
+     "shown": "92%"
+    },
+    "20270105": {
+     "store": 0.923,
+     "raw": 0.923195,
+     "shown": "92%"
+    },
+    "20270106": {
+     "store": 0.923,
+     "raw": 0.923395,
+     "shown": "92%"
+    },
+    "20270107": {
+     "store": 0.923,
+     "raw": 0.92288,
+     "shown": "92%"
+    },
+    "20270108": {
+     "store": 0.923,
+     "raw": 0.92282,
+     "shown": "92%"
+    },
+    "20270109": {
+     "store": 0.923,
+     "raw": 0.923165,
+     "shown": "92%"
+    },
+    "20270110": {
+     "store": 0.923,
+     "raw": 0.92261,
+     "shown": "92%"
+    }
+   },
+   "shown_counts": {
+    "92%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.921755,
+   "max_others": 0.92367,
+   "sd_others": 0.00054,
+   "mean_all_seeds": 0.922985,
+   "mean_all_seeds_shown": "92%",
+   "max_move": 0.183,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+   "year": "2028",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.898,
+    "raw": 0.8978225,
+    "shown": "90%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.897,
+     "raw": 0.8973315,
+     "shown": "90%"
+    },
+    "20270102": {
+     "store": 0.896,
+     "raw": 0.896033,
+     "shown": "90%"
+    },
+    "20270103": {
+     "store": 0.896,
+     "raw": 0.8963615,
+     "shown": "90%"
+    },
+    "20270104": {
+     "store": 0.898,
+     "raw": 0.897846,
+     "shown": "90%"
+    },
+    "20270105": {
+     "store": 0.897,
+     "raw": 0.897338,
+     "shown": "90%"
+    },
+    "20270106": {
+     "store": 0.898,
+     "raw": 0.897526,
+     "shown": "90%"
+    },
+    "20270107": {
+     "store": 0.897,
+     "raw": 0.897053,
+     "shown": "90%"
+    },
+    "20270108": {
+     "store": 0.897,
+     "raw": 0.8972735,
+     "shown": "90%"
+    },
+    "20270109": {
+     "store": 0.897,
+     "raw": 0.897326,
+     "shown": "90%"
+    },
+    "20270110": {
+     "store": 0.897,
+     "raw": 0.896507,
+     "shown": "90%"
+    }
+   },
+   "shown_counts": {
+    "90%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.896033,
+   "max_others": 0.897846,
+   "sd_others": 0.000573,
+   "mean_all_seeds": 0.897129,
+   "mean_all_seeds_shown": "90%",
+   "max_move": 0.17895,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: outside views weighted in",
+   "year": "2028",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.569,
+    "raw": 0.568771025,
+    "shown": "57%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.568,
+     "raw": 0.568350038,
+     "shown": "57%"
+    },
+    "20270102": {
+     "store": 0.568,
+     "raw": 0.567903663,
+     "shown": "57%"
+    },
+    "20270103": {
+     "store": 0.568,
+     "raw": 0.567783275,
+     "shown": "57%"
+    },
+    "20270104": {
+     "store": 0.568,
+     "raw": 0.568385188,
+     "shown": "57%"
+    },
+    "20270105": {
+     "store": 0.568,
+     "raw": 0.56821695,
+     "shown": "57%"
+    },
+    "20270106": {
+     "store": 0.568,
+     "raw": 0.56843575,
+     "shown": "57%"
+    },
+    "20270107": {
+     "store": 0.568,
+     "raw": 0.568423688,
+     "shown": "57%"
+    },
+    "20270108": {
+     "store": 0.568,
+     "raw": 0.568354675,
+     "shown": "57%"
+    },
+    "20270109": {
+     "store": 0.569,
+     "raw": 0.568523975,
+     "shown": "57%"
+    },
+    "20270110": {
+     "store": 0.568,
+     "raw": 0.567748625,
+     "shown": "57%"
+    }
+   },
+   "shown_counts": {
+    "57%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.567749,
+   "max_others": 0.568524,
+   "sd_others": 0.00029,
+   "mean_all_seeds": 0.568263,
+   "mean_all_seeds_shown": "57%",
+   "max_move": 0.10224,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips that can fill US sites",
+   "year": "2029",
+   "unit": "GW",
+   "read": "raw",
+   "ours": {
+    "store": 30.6,
+    "raw": 30.599133,
+    "shown": "30.6"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 30.6,
+     "raw": 30.607588,
+     "shown": "30.6"
+    },
+    "20270102": {
+     "store": 30.6,
+     "raw": 30.63287,
+     "shown": "30.6"
+    },
+    "20270103": {
+     "store": 30.6,
+     "raw": 30.625291,
+     "shown": "30.6"
+    },
+    "20270104": {
+     "store": 30.6,
+     "raw": 30.606355,
+     "shown": "30.6"
+    },
+    "20270105": {
+     "store": 30.6,
+     "raw": 30.584392,
+     "shown": "30.6"
+    },
+    "20270106": {
+     "store": 30.6,
+     "raw": 30.596869,
+     "shown": "30.6"
+    },
+    "20270107": {
+     "store": 30.6,
+     "raw": 30.563762,
+     "shown": "30.6"
+    },
+    "20270108": {
+     "store": 30.6,
+     "raw": 30.601509,
+     "shown": "30.6"
+    },
+    "20270109": {
+     "store": 30.6,
+     "raw": 30.55611,
+     "shown": "30.6"
+    },
+    "20270110": {
+     "store": 30.6,
+     "raw": 30.614433,
+     "shown": "30.6"
+    }
+   },
+   "shown_counts": {
+    "30.6": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 30.55611,
+   "max_others": 30.63287,
+   "sd_others": 0.024743,
+   "mean_all_seeds": 30.598937,
+   "mean_all_seeds_shown": "30.6",
+   "max_move": 0.043023,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Power switched on (grid plus on-site load)",
+   "year": "2029",
+   "unit": "GW",
+   "read": "raw",
+   "ours": {
+    "store": 43.4,
+    "raw": 43.366378,
+    "shown": "43.4"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 43.3,
+     "raw": 43.334701,
+     "shown": "43.3"
+    },
+    "20270102": {
+     "store": 43.3,
+     "raw": 43.284637,
+     "shown": "43.3"
+    },
+    "20270103": {
+     "store": 43.3,
+     "raw": 43.313851,
+     "shown": "43.3"
+    },
+    "20270104": {
+     "store": 43.3,
+     "raw": 43.312091,
+     "shown": "43.3"
+    },
+    "20270105": {
+     "store": 43.3,
+     "raw": 43.272763,
+     "shown": "43.3"
+    },
+    "20270106": {
+     "store": 43.3,
+     "raw": 43.302855,
+     "shown": "43.3"
+    },
+    "20270107": {
+     "store": 43.3,
+     "raw": 43.265107,
+     "shown": "43.3"
+    },
+    "20270108": {
+     "store": 43.3,
+     "raw": 43.343055,
+     "shown": "43.3"
+    },
+    "20270109": {
+     "store": 43.3,
+     "raw": 43.295645,
+     "shown": "43.3"
+    },
+    "20270110": {
+     "store": 43.3,
+     "raw": 43.311301,
+     "shown": "43.3"
+    }
+   },
+   "shown_counts": {
+    "43.3": 10
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 43.265107,
+   "max_others": 43.343055,
+   "sd_others": 0.024981,
+   "mean_all_seeds": 43.309308,
+   "mean_all_seeds_shown": "43.3",
+   "max_move": 0.101271,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Usable power for AI chips",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 43.8,
+    "raw": null,
+    "shown": "43.8"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8"
+    },
+    "20270102": {
+     "store": 43.7,
+     "raw": null,
+     "shown": "43.7"
+    },
+    "20270103": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8"
+    },
+    "20270104": {
+     "store": 43.7,
+     "raw": null,
+     "shown": "43.7"
+    },
+    "20270105": {
+     "store": 43.7,
+     "raw": null,
+     "shown": "43.7"
+    },
+    "20270106": {
+     "store": 43.7,
+     "raw": null,
+     "shown": "43.7"
+    },
+    "20270107": {
+     "store": 43.7,
+     "raw": null,
+     "shown": "43.7"
+    },
+    "20270108": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8"
+    },
+    "20270109": {
+     "store": 43.7,
+     "raw": null,
+     "shown": "43.7"
+    },
+    "20270110": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8"
+    }
+   },
+   "shown_counts": {
+    "43.8": 4,
+    "43.7": 6
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 43.7,
+   "max_others": 43.8,
+   "sd_others": 0.05164,
+   "mean_all_seeds": 43.745455,
+   "mean_all_seeds_shown": "43.7",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Gap: chips minus usable power",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": -13.1,
+    "raw": null,
+    "shown": "\u221213.1"
+   },
+   "seeds": {
+    "20270101": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0"
+    },
+    "20270102": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0"
+    },
+    "20270103": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0"
+    },
+    "20270104": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0"
+    },
+    "20270105": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0"
+    },
+    "20270106": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0"
+    },
+    "20270107": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0"
+    },
+    "20270108": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0"
+    },
+    "20270109": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0"
+    },
+    "20270110": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0"
+    }
+   },
+   "shown_counts": {
+    "\u221213.0": 10
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": -13.0,
+   "max_others": -13.0,
+   "sd_others": 0.0,
+   "mean_all_seeds": -13.009091,
+   "mean_all_seeds_shown": "\u221213.0",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: base model",
+   "year": "2029",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.9,
+    "raw": 0.90007,
+    "shown": "90%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.899,
+     "raw": 0.899285,
+     "shown": "90%"
+    },
+    "20270102": {
+     "store": 0.899,
+     "raw": 0.89912,
+     "shown": "90%"
+    },
+    "20270103": {
+     "store": 0.9,
+     "raw": 0.899515,
+     "shown": "90%"
+    },
+    "20270104": {
+     "store": 0.899,
+     "raw": 0.89895,
+     "shown": "90%"
+    },
+    "20270105": {
+     "store": 0.9,
+     "raw": 0.899955,
+     "shown": "90%"
+    },
+    "20270106": {
+     "store": 0.901,
+     "raw": 0.900635,
+     "shown": "90%"
+    },
+    "20270107": {
+     "store": 0.898,
+     "raw": 0.897955,
+     "shown": "90%"
+    },
+    "20270108": {
+     "store": 0.898,
+     "raw": 0.89844,
+     "shown": "90%"
+    },
+    "20270109": {
+     "store": 0.899,
+     "raw": 0.89946,
+     "shown": "90%"
+    },
+    "20270110": {
+     "store": 0.899,
+     "raw": 0.899005,
+     "shown": "90%"
+    }
+   },
+   "shown_counts": {
+    "90%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.897955,
+   "max_others": 0.900635,
+   "sd_others": 0.000747,
+   "mean_all_seeds": 0.899308,
+   "mean_all_seeds_shown": "90%",
+   "max_move": 0.2115,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+   "year": "2029",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.882,
+    "raw": 0.8823985,
+    "shown": "88%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.881,
+     "raw": 0.8814575,
+     "shown": "88%"
+    },
+    "20270102": {
+     "store": 0.881,
+     "raw": 0.8810825,
+     "shown": "88%"
+    },
+    "20270103": {
+     "store": 0.882,
+     "raw": 0.8815855,
+     "shown": "88%"
+    },
+    "20270104": {
+     "store": 0.881,
+     "raw": 0.881223,
+     "shown": "88%"
+    },
+    "20270105": {
+     "store": 0.882,
+     "raw": 0.8822265,
+     "shown": "88%"
+    },
+    "20270106": {
+     "store": 0.883,
+     "raw": 0.882659,
+     "shown": "88%"
+    },
+    "20270107": {
+     "store": 0.88,
+     "raw": 0.8801365,
+     "shown": "88%"
+    },
+    "20270108": {
+     "store": 0.881,
+     "raw": 0.880536,
+     "shown": "88%"
+    },
+    "20270109": {
+     "store": 0.881,
+     "raw": 0.8814555,
+     "shown": "88%"
+    },
+    "20270110": {
+     "store": 0.881,
+     "raw": 0.881065,
+     "shown": "88%"
+    }
+   },
+   "shown_counts": {
+    "88%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.880137,
+   "max_others": 0.882659,
+   "sd_others": 0.000735,
+   "mean_all_seeds": 0.881439,
+   "mean_all_seeds_shown": "88%",
+   "max_move": 0.2262,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: outside views weighted in",
+   "year": "2029",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.584,
+    "raw": 0.5840665,
+    "shown": "58%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.584,
+     "raw": 0.583645413,
+     "shown": "58%"
+    },
+    "20270102": {
+     "store": 0.583,
+     "raw": 0.583288087,
+     "shown": "58%"
+    },
+    "20270103": {
+     "store": 0.584,
+     "raw": 0.58352715,
+     "shown": "58%"
+    },
+    "20270104": {
+     "store": 0.583,
+     "raw": 0.5834117,
+     "shown": "58%"
+    },
+    "20270105": {
+     "store": 0.584,
+     "raw": 0.584279475,
+     "shown": "58%"
+    },
+    "20270106": {
+     "store": 0.584,
+     "raw": 0.583719013,
+     "shown": "58%"
+    },
+    "20270107": {
+     "store": 0.584,
+     "raw": 0.583648688,
+     "shown": "58%"
+    },
+    "20270108": {
+     "store": 0.583,
+     "raw": 0.583290975,
+     "shown": "58%"
+    },
+    "20270109": {
+     "store": 0.584,
+     "raw": 0.583748738,
+     "shown": "58%"
+    },
+    "20270110": {
+     "store": 0.583,
+     "raw": 0.583184138,
+     "shown": "58%"
+    }
+   },
+   "shown_counts": {
+    "58%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.583184,
+   "max_others": 0.584279,
+   "sd_others": 0.000317,
+   "mean_all_seeds": 0.583619,
+   "mean_all_seeds_shown": "58%",
+   "max_move": 0.088236,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips that can fill US sites",
+   "year": "2030",
+   "unit": "GW",
+   "read": "raw",
+   "ours": {
+    "store": 32.5,
+    "raw": 32.513247,
+    "shown": "32.5"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 32.5,
+     "raw": 32.475729,
+     "shown": "32.5"
+    },
+    "20270102": {
+     "store": 32.5,
+     "raw": 32.503571,
+     "shown": "32.5"
+    },
+    "20270103": {
+     "store": 32.5,
+     "raw": 32.471341,
+     "shown": "32.5"
+    },
+    "20270104": {
+     "store": 32.5,
+     "raw": 32.469547,
+     "shown": "32.5"
+    },
+    "20270105": {
+     "store": 32.4,
+     "raw": 32.422988,
+     "shown": "32.4"
+    },
+    "20270106": {
+     "store": 32.5,
+     "raw": 32.455599,
+     "shown": "32.5"
+    },
+    "20270107": {
+     "store": 32.4,
+     "raw": 32.424671,
+     "shown": "32.4"
+    },
+    "20270108": {
+     "store": 32.5,
+     "raw": 32.478131,
+     "shown": "32.5"
+    },
+    "20270109": {
+     "store": 32.4,
+     "raw": 32.426623,
+     "shown": "32.4"
+    },
+    "20270110": {
+     "store": 32.5,
+     "raw": 32.46425,
+     "shown": "32.5"
+    }
+   },
+   "shown_counts": {
+    "32.5": 7,
+    "32.4": 3
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 32.422988,
+   "max_others": 32.503571,
+   "sd_others": 0.026787,
+   "mean_all_seeds": 32.464154,
+   "mean_all_seeds_shown": "32.5",
+   "max_move": 0.090259,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Power switched on (grid plus on-site load)",
+   "year": "2030",
+   "unit": "GW",
+   "read": "raw",
+   "ours": {
+    "store": 45.4,
+    "raw": 45.39735,
+    "shown": "45.4"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 45.4,
+     "raw": 45.350218,
+     "shown": "45.4"
+    },
+    "20270102": {
+     "store": 45.3,
+     "raw": 45.315219,
+     "shown": "45.3"
+    },
+    "20270103": {
+     "store": 45.4,
+     "raw": 45.378668,
+     "shown": "45.4"
+    },
+    "20270104": {
+     "store": 45.3,
+     "raw": 45.33633,
+     "shown": "45.3"
+    },
+    "20270105": {
+     "store": 45.3,
+     "raw": 45.316374,
+     "shown": "45.3"
+    },
+    "20270106": {
+     "store": 45.3,
+     "raw": 45.321299,
+     "shown": "45.3"
+    },
+    "20270107": {
+     "store": 45.3,
+     "raw": 45.313671,
+     "shown": "45.3"
+    },
+    "20270108": {
+     "store": 45.4,
+     "raw": 45.386744,
+     "shown": "45.4"
+    },
+    "20270109": {
+     "store": 45.3,
+     "raw": 45.333775,
+     "shown": "45.3"
+    },
+    "20270110": {
+     "store": 45.3,
+     "raw": 45.348698,
+     "shown": "45.3"
+    }
+   },
+   "shown_counts": {
+    "45.4": 3,
+    "45.3": 7
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 45.313671,
+   "max_others": 45.386744,
+   "sd_others": 0.026093,
+   "mean_all_seeds": 45.345304,
+   "mean_all_seeds_shown": "45.3",
+   "max_move": 0.083679,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Usable power for AI chips",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 45.7,
+    "raw": null,
+    "shown": "45.7"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7"
+    },
+    "20270102": {
+     "store": 45.6,
+     "raw": null,
+     "shown": "45.6"
+    },
+    "20270103": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7"
+    },
+    "20270104": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7"
+    },
+    "20270105": {
+     "store": 45.6,
+     "raw": null,
+     "shown": "45.6"
+    },
+    "20270106": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7"
+    },
+    "20270107": {
+     "store": 45.6,
+     "raw": null,
+     "shown": "45.6"
+    },
+    "20270108": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7"
+    },
+    "20270109": {
+     "store": 45.6,
+     "raw": null,
+     "shown": "45.6"
+    },
+    "20270110": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7"
+    }
+   },
+   "shown_counts": {
+    "45.7": 6,
+    "45.6": 4
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 45.6,
+   "max_others": 45.7,
+   "sd_others": 0.05164,
+   "mean_all_seeds": 45.663636,
+   "mean_all_seeds_shown": "45.7",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Gap: chips minus usable power",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": -12.9,
+    "raw": null,
+    "shown": "\u221212.9"
+   },
+   "seeds": {
+    "20270101": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9"
+    },
+    "20270102": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9"
+    },
+    "20270103": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9"
+    },
+    "20270104": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9"
+    },
+    "20270105": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9"
+    },
+    "20270106": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9"
+    },
+    "20270107": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9"
+    },
+    "20270108": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9"
+    },
+    "20270109": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9"
+    },
+    "20270110": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9"
+    }
+   },
+   "shown_counts": {
+    "\u221212.9": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": -12.9,
+   "max_others": -12.9,
+   "sd_others": 0.0,
+   "mean_all_seeds": -12.9,
+   "mean_all_seeds_shown": "\u221212.9",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: base model",
+   "year": "2030",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.832,
+    "raw": 0.831965,
+    "shown": "83%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.831,
+     "raw": 0.83112,
+     "shown": "83%"
+    },
+    "20270102": {
+     "store": 0.83,
+     "raw": 0.830035,
+     "shown": "83%"
+    },
+    "20270103": {
+     "store": 0.832,
+     "raw": 0.8324,
+     "shown": "83%"
+    },
+    "20270104": {
+     "store": 0.831,
+     "raw": 0.830825,
+     "shown": "83%"
+    },
+    "20270105": {
+     "store": 0.832,
+     "raw": 0.83234,
+     "shown": "83%"
+    },
+    "20270106": {
+     "store": 0.831,
+     "raw": 0.83132,
+     "shown": "83%"
+    },
+    "20270107": {
+     "store": 0.83,
+     "raw": 0.83028,
+     "shown": "83%"
+    },
+    "20270108": {
+     "store": 0.829,
+     "raw": 0.829375,
+     "shown": "83%"
+    },
+    "20270109": {
+     "store": 0.83,
+     "raw": 0.83015,
+     "shown": "83%"
+    },
+    "20270110": {
+     "store": 0.829,
+     "raw": 0.829465,
+     "shown": "83%"
+    }
+   },
+   "shown_counts": {
+    "83%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.829375,
+   "max_others": 0.8324,
+   "sd_others": 0.001072,
+   "mean_all_seeds": 0.830843,
+   "mean_all_seeds_shown": "83%",
+   "max_move": 0.259,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+   "year": "2030",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.808,
+    "raw": 0.8081375,
+    "shown": "81%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.807,
+     "raw": 0.8070165,
+     "shown": "81%"
+    },
+    "20270102": {
+     "store": 0.806,
+     "raw": 0.8058745,
+     "shown": "81%"
+    },
+    "20270103": {
+     "store": 0.808,
+     "raw": 0.808397,
+     "shown": "81%"
+    },
+    "20270104": {
+     "store": 0.807,
+     "raw": 0.8065325,
+     "shown": "81%"
+    },
+    "20270105": {
+     "store": 0.808,
+     "raw": 0.808466,
+     "shown": "81%"
+    },
+    "20270106": {
+     "store": 0.807,
+     "raw": 0.807425,
+     "shown": "81%"
+    },
+    "20270107": {
+     "store": 0.806,
+     "raw": 0.8062305,
+     "shown": "81%"
+    },
+    "20270108": {
+     "store": 0.806,
+     "raw": 0.805648,
+     "shown": "81%"
+    },
+    "20270109": {
+     "store": 0.806,
+     "raw": 0.8061335,
+     "shown": "81%"
+    },
+    "20270110": {
+     "store": 0.806,
+     "raw": 0.805921,
+     "shown": "81%"
+    }
+   },
+   "shown_counts": {
+    "81%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.805648,
+   "max_others": 0.808466,
+   "sd_others": 0.00103,
+   "mean_all_seeds": 0.806889,
+   "mean_all_seeds_shown": "81%",
+   "max_move": 0.24895,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: outside views weighted in",
+   "year": "2030",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.55,
+    "raw": 0.550287125,
+    "shown": "55%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.55,
+     "raw": 0.550278775,
+     "shown": "55%"
+    },
+    "20270102": {
+     "store": 0.549,
+     "raw": 0.549269988,
+     "shown": "55%"
+    },
+    "20270103": {
+     "store": 0.551,
+     "raw": 0.550682863,
+     "shown": "55%"
+    },
+    "20270104": {
+     "store": 0.55,
+     "raw": 0.549748713,
+     "shown": "55%"
+    },
+    "20270105": {
+     "store": 0.551,
+     "raw": 0.550978713,
+     "shown": "55%"
+    },
+    "20270106": {
+     "store": 0.55,
+     "raw": 0.550493038,
+     "shown": "55%"
+    },
+    "20270107": {
+     "store": 0.55,
+     "raw": 0.550286838,
+     "shown": "55%"
+    },
+    "20270108": {
+     "store": 0.55,
+     "raw": 0.549566875,
+     "shown": "55%"
+    },
+    "20270109": {
+     "store": 0.55,
+     "raw": 0.550247763,
+     "shown": "55%"
+    },
+    "20270110": {
+     "store": 0.55,
+     "raw": 0.550281038,
+     "shown": "55%"
+    }
+   },
+   "shown_counts": {
+    "55%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.54927,
+   "max_others": 0.550979,
+   "sd_others": 0.000518,
+   "mean_all_seeds": 0.550193,
+   "mean_all_seeds_shown": "55%",
+   "max_move": 0.101714,
+   "move_unit": "points"
+  },
+  {
+   "group": "call table",
+   "label": "Break-even power switched on: chips the limit in half of runs",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 25.9,
+    "raw": null,
+    "shown": "25.9"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9"
+    },
+    "20270102": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9"
+    },
+    "20270103": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9"
+    },
+    "20270104": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9"
+    },
+    "20270105": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9"
+    },
+    "20270106": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9"
+    },
+    "20270107": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9"
+    },
+    "20270108": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9"
+    },
+    "20270109": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9"
+    },
+    "20270110": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9"
+    }
+   },
+   "shown_counts": {
+    "25.9": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 25.9,
+   "max_others": 25.9,
+   "sd_others": 0.0,
+   "mean_all_seeds": 25.9,
+   "mean_all_seeds_shown": "25.9",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "call table",
+   "label": "Break-even power switched on: chips the limit in half of runs",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 27.9,
+    "raw": null,
+    "shown": "27.9"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9"
+    },
+    "20270102": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9"
+    },
+    "20270103": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9"
+    },
+    "20270104": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9"
+    },
+    "20270105": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9"
+    },
+    "20270106": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9"
+    },
+    "20270107": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9"
+    },
+    "20270108": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9"
+    },
+    "20270109": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9"
+    },
+    "20270110": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9"
+    }
+   },
+   "shown_counts": {
+    "27.9": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 27.9,
+   "max_others": 27.9,
+   "sd_others": 0.0,
+   "mean_all_seeds": 27.9,
+   "mean_all_seeds_shown": "27.9",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P10",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 20.4,
+    "raw": null,
+    "shown": "20.4"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4"
+    },
+    "20270102": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4"
+    },
+    "20270103": {
+     "store": 20.5,
+     "raw": null,
+     "shown": "20.5"
+    },
+    "20270104": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4"
+    },
+    "20270105": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4"
+    },
+    "20270106": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4"
+    },
+    "20270107": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4"
+    },
+    "20270108": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4"
+    },
+    "20270109": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4"
+    },
+    "20270110": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4"
+    }
+   },
+   "shown_counts": {
+    "20.4": 9,
+    "20.5": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 20.4,
+   "max_others": 20.5,
+   "sd_others": 0.031623,
+   "mean_all_seeds": 20.409091,
+   "mean_all_seeds_shown": "20.4",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P90",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 24.3,
+    "raw": null,
+    "shown": "24.3"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270102": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270103": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270104": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270105": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270106": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270107": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270108": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270109": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270110": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    }
+   },
+   "shown_counts": {
+    "24.3": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 24.3,
+   "max_others": 24.3,
+   "sd_others": 0.0,
+   "mean_all_seeds": 24.3,
+   "mean_all_seeds_shown": "24.3",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P10",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 11.6,
+    "raw": null,
+    "shown": "11.6"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6"
+    },
+    "20270102": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6"
+    },
+    "20270103": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6"
+    },
+    "20270104": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6"
+    },
+    "20270105": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6"
+    },
+    "20270106": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6"
+    },
+    "20270107": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6"
+    },
+    "20270108": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6"
+    },
+    "20270109": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6"
+    },
+    "20270110": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6"
+    }
+   },
+   "shown_counts": {
+    "11.6": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 11.6,
+   "max_others": 11.6,
+   "sd_others": 0.0,
+   "mean_all_seeds": 11.6,
+   "mean_all_seeds_shown": "11.6",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P90",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 18.8,
+    "raw": null,
+    "shown": "18.8"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 18.7,
+     "raw": null,
+     "shown": "18.7"
+    },
+    "20270102": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8"
+    },
+    "20270103": {
+     "store": 18.7,
+     "raw": null,
+     "shown": "18.7"
+    },
+    "20270104": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8"
+    },
+    "20270105": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8"
+    },
+    "20270106": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8"
+    },
+    "20270107": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8"
+    },
+    "20270108": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8"
+    },
+    "20270109": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8"
+    },
+    "20270110": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8"
+    }
+   },
+   "shown_counts": {
+    "18.7": 2,
+    "18.8": 8
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 18.7,
+   "max_others": 18.8,
+   "sd_others": 0.042164,
+   "mean_all_seeds": 18.781818,
+   "mean_all_seeds_shown": "18.8",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P10",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 12.4,
+    "raw": null,
+    "shown": "12.4"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4"
+    },
+    "20270102": {
+     "store": 12.5,
+     "raw": null,
+     "shown": "12.5"
+    },
+    "20270103": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4"
+    },
+    "20270104": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4"
+    },
+    "20270105": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4"
+    },
+    "20270106": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4"
+    },
+    "20270107": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4"
+    },
+    "20270108": {
+     "store": 12.5,
+     "raw": null,
+     "shown": "12.5"
+    },
+    "20270109": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4"
+    },
+    "20270110": {
+     "store": 12.5,
+     "raw": null,
+     "shown": "12.5"
+    }
+   },
+   "shown_counts": {
+    "12.4": 7,
+    "12.5": 3
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 12.4,
+   "max_others": 12.5,
+   "sd_others": 0.048305,
+   "mean_all_seeds": 12.427273,
+   "mean_all_seeds_shown": "12.4",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P90",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 21.1,
+    "raw": null,
+    "shown": "21.1"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1"
+    },
+    "20270102": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1"
+    },
+    "20270103": {
+     "store": 21.0,
+     "raw": null,
+     "shown": "21.0"
+    },
+    "20270104": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1"
+    },
+    "20270105": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1"
+    },
+    "20270106": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1"
+    },
+    "20270107": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1"
+    },
+    "20270108": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1"
+    },
+    "20270109": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1"
+    },
+    "20270110": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1"
+    }
+   },
+   "shown_counts": {
+    "21.1": 9,
+    "21.0": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 21.0,
+   "max_others": 21.1,
+   "sd_others": 0.031623,
+   "mean_all_seeds": 21.090909,
+   "mean_all_seeds_shown": "21.1",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P10",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 1.3,
+    "raw": null,
+    "shown": "1.3"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3"
+    },
+    "20270102": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3"
+    },
+    "20270103": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3"
+    },
+    "20270104": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3"
+    },
+    "20270105": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3"
+    },
+    "20270106": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3"
+    },
+    "20270107": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3"
+    },
+    "20270108": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3"
+    },
+    "20270109": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3"
+    },
+    "20270110": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3"
+    }
+   },
+   "shown_counts": {
+    "1.3": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 1.3,
+   "max_others": 1.3,
+   "sd_others": 0.0,
+   "mean_all_seeds": 1.3,
+   "mean_all_seeds_shown": "1.3",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P90",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 10.0,
+    "raw": null,
+    "shown": "10.0"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0"
+    },
+    "20270102": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0"
+    },
+    "20270103": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0"
+    },
+    "20270104": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0"
+    },
+    "20270105": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0"
+    },
+    "20270106": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0"
+    },
+    "20270107": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0"
+    },
+    "20270108": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0"
+    },
+    "20270109": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0"
+    },
+    "20270110": {
+     "store": 9.9,
+     "raw": null,
+     "shown": "9.9"
+    }
+   },
+   "shown_counts": {
+    "10.0": 9,
+    "9.9": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 9.9,
+   "max_others": 10.0,
+   "sd_others": 0.031623,
+   "mean_all_seeds": 9.990909,
+   "mean_all_seeds_shown": "10.0",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: outside view",
+   "year": "2026",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.082,
+    "raw": 0.0817595,
+    "shown": "8%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.082,
+     "raw": 0.081533,
+     "shown": "8%"
+    },
+    "20270102": {
+     "store": 0.082,
+     "raw": 0.0815915,
+     "shown": "8%"
+    },
+    "20270103": {
+     "store": 0.081,
+     "raw": 0.0813385,
+     "shown": "8%"
+    },
+    "20270104": {
+     "store": 0.082,
+     "raw": 0.0817745,
+     "shown": "8%"
+    },
+    "20270105": {
+     "store": 0.082,
+     "raw": 0.0816475,
+     "shown": "8%"
+    },
+    "20270106": {
+     "store": 0.082,
+     "raw": 0.081651,
+     "shown": "8%"
+    },
+    "20270107": {
+     "store": 0.082,
+     "raw": 0.0817755,
+     "shown": "8%"
+    },
+    "20270108": {
+     "store": 0.082,
+     "raw": 0.082148,
+     "shown": "8%"
+    },
+    "20270109": {
+     "store": 0.082,
+     "raw": 0.081624,
+     "shown": "8%"
+    },
+    "20270110": {
+     "store": 0.081,
+     "raw": 0.081484,
+     "shown": "8%"
+    }
+   },
+   "shown_counts": {
+    "8%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.081339,
+   "max_others": 0.082148,
+   "sd_others": 0.000216,
+   "mean_all_seeds": 0.081666,
+   "mean_all_seeds_shown": "8%",
+   "max_move": 0.0421,
+   "move_unit": "points"
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: equal weights",
+   "year": "2026",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.143,
+    "raw": 0.142547,
+    "shown": "14%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.142,
+     "raw": 0.142199,
+     "shown": "14%"
+    },
+    "20270102": {
+     "store": 0.142,
+     "raw": 0.14204,
+     "shown": "14%"
+    },
+    "20270103": {
+     "store": 0.142,
+     "raw": 0.141561,
+     "shown": "14%"
+    },
+    "20270104": {
+     "store": 0.142,
+     "raw": 0.142042,
+     "shown": "14%"
+    },
+    "20270105": {
+     "store": 0.142,
+     "raw": 0.142103,
+     "shown": "14%"
+    },
+    "20270106": {
+     "store": 0.142,
+     "raw": 0.142354,
+     "shown": "14%"
+    },
+    "20270107": {
+     "store": 0.142,
+     "raw": 0.14191,
+     "shown": "14%"
+    },
+    "20270108": {
+     "store": 0.143,
+     "raw": 0.142632,
+     "shown": "14%"
+    },
+    "20270109": {
+     "store": 0.142,
+     "raw": 0.142069,
+     "shown": "14%"
+    },
+    "20270110": {
+     "store": 0.142,
+     "raw": 0.141921,
+     "shown": "14%"
+    }
+   },
+   "shown_counts": {
+    "14%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.141561,
+   "max_others": 0.142632,
+   "sd_others": 0.000283,
+   "mean_all_seeds": 0.142125,
+   "mean_all_seeds_shown": "14%",
+   "max_move": 0.0986,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power arrives",
+   "year": "2026",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.079,
+    "raw": null,
+    "shown": "8%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270102": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270103": {
+     "store": 0.078,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270104": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270105": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270106": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270107": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270108": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270109": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270110": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    }
+   },
+   "shown_counts": {
+    "8%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.078,
+   "max_others": 0.079,
+   "sd_others": 0.000316,
+   "mean_all_seeds": 0.078909,
+   "mean_all_seeds_shown": "8%",
+   "max_move": 0.1,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power arrives",
+   "year": "2026",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.079,
+    "raw": null,
+    "shown": "8%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270102": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270103": {
+     "store": 0.078,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270104": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270105": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270106": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270107": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270108": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270109": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    },
+    "20270110": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%"
+    }
+   },
+   "shown_counts": {
+    "8%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.078,
+   "max_others": 0.079,
+   "sd_others": 0.000316,
+   "mean_all_seeds": 0.078909,
+   "mean_all_seeds_shown": "8%",
+   "max_move": 0.1,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power is slow",
+   "year": "2026",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.035,
+    "raw": null,
+    "shown": "3.5%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270102": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270103": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270104": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270105": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270106": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270107": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270108": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270109": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270110": {
+     "store": 0.034,
+     "raw": null,
+     "shown": "3%"
+    }
+   },
+   "shown_counts": {
+    "3.5%": 9,
+    "3%": 1
+   },
+   "holds": false,
+   "holds_whole_percent": false,
+   "min_others": 0.034,
+   "max_others": 0.035,
+   "sd_others": 0.000316,
+   "mean_all_seeds": 0.034909,
+   "mean_all_seeds_shown": "3.5%",
+   "max_move": 0.1,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power is slow",
+   "year": "2026",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.035,
+    "raw": null,
+    "shown": "3.5%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270102": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270103": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270104": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270105": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270106": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270107": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270108": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270109": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%"
+    },
+    "20270110": {
+     "store": 0.034,
+     "raw": null,
+     "shown": "3%"
+    }
+   },
+   "shown_counts": {
+    "3.5%": 9,
+    "3%": 1
+   },
+   "holds": false,
+   "holds_whole_percent": false,
+   "min_others": 0.034,
+   "max_others": 0.035,
+   "sd_others": 0.000316,
+   "mean_all_seeds": 0.034909,
+   "mean_all_seeds_shown": "3.5%",
+   "max_move": 0.1,
+   "move_unit": "points"
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P10",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 24.8,
+    "raw": null,
+    "shown": "24.8"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8"
+    },
+    "20270102": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8"
+    },
+    "20270103": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8"
+    },
+    "20270104": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8"
+    },
+    "20270105": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8"
+    },
+    "20270106": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8"
+    },
+    "20270107": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8"
+    },
+    "20270108": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8"
+    },
+    "20270109": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8"
+    },
+    "20270110": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8"
+    }
+   },
+   "shown_counts": {
+    "24.8": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 24.8,
+   "max_others": 24.8,
+   "sd_others": 0.0,
+   "mean_all_seeds": 24.8,
+   "mean_all_seeds_shown": "24.8",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P90",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 32.7,
+    "raw": null,
+    "shown": "32.7"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7"
+    },
+    "20270102": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7"
+    },
+    "20270103": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7"
+    },
+    "20270104": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7"
+    },
+    "20270105": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7"
+    },
+    "20270106": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7"
+    },
+    "20270107": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7"
+    },
+    "20270108": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7"
+    },
+    "20270109": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7"
+    },
+    "20270110": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7"
+    }
+   },
+   "shown_counts": {
+    "32.7": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 32.7,
+   "max_others": 32.7,
+   "sd_others": 0.0,
+   "mean_all_seeds": 32.7,
+   "mean_all_seeds_shown": "32.7",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P10",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 21.9,
+    "raw": null,
+    "shown": "21.9"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270102": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270103": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270104": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270105": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270106": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270107": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270108": {
+     "store": 21.9,
+     "raw": null,
+     "shown": "21.9"
+    },
+    "20270109": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270110": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    }
+   },
+   "shown_counts": {
+    "21.8": 9,
+    "21.9": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 21.8,
+   "max_others": 21.9,
+   "sd_others": 0.031623,
+   "mean_all_seeds": 21.818182,
+   "mean_all_seeds_shown": "21.8",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P90",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 37.4,
+    "raw": null,
+    "shown": "37.4"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4"
+    },
+    "20270102": {
+     "store": 37.3,
+     "raw": null,
+     "shown": "37.3"
+    },
+    "20270103": {
+     "store": 37.3,
+     "raw": null,
+     "shown": "37.3"
+    },
+    "20270104": {
+     "store": 37.3,
+     "raw": null,
+     "shown": "37.3"
+    },
+    "20270105": {
+     "store": 37.3,
+     "raw": null,
+     "shown": "37.3"
+    },
+    "20270106": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4"
+    },
+    "20270107": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4"
+    },
+    "20270108": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4"
+    },
+    "20270109": {
+     "store": 37.3,
+     "raw": null,
+     "shown": "37.3"
+    },
+    "20270110": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4"
+    }
+   },
+   "shown_counts": {
+    "37.4": 5,
+    "37.3": 5
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 37.3,
+   "max_others": 37.4,
+   "sd_others": 0.052705,
+   "mean_all_seeds": 37.354545,
+   "mean_all_seeds_shown": "37.4",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P10",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 24.3,
+    "raw": null,
+    "shown": "24.3"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 24.2,
+     "raw": null,
+     "shown": "24.2"
+    },
+    "20270102": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270103": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270104": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270105": {
+     "store": 24.2,
+     "raw": null,
+     "shown": "24.2"
+    },
+    "20270106": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270107": {
+     "store": 24.2,
+     "raw": null,
+     "shown": "24.2"
+    },
+    "20270108": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270109": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3"
+    },
+    "20270110": {
+     "store": 24.2,
+     "raw": null,
+     "shown": "24.2"
+    }
+   },
+   "shown_counts": {
+    "24.2": 4,
+    "24.3": 6
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 24.2,
+   "max_others": 24.3,
+   "sd_others": 0.05164,
+   "mean_all_seeds": 24.263636,
+   "mean_all_seeds_shown": "24.3",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P90",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 41.8,
+    "raw": null,
+    "shown": "41.8"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8"
+    },
+    "20270102": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8"
+    },
+    "20270103": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8"
+    },
+    "20270104": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8"
+    },
+    "20270105": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8"
+    },
+    "20270106": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8"
+    },
+    "20270107": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8"
+    },
+    "20270108": {
+     "store": 41.9,
+     "raw": null,
+     "shown": "41.9"
+    },
+    "20270109": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8"
+    },
+    "20270110": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8"
+    }
+   },
+   "shown_counts": {
+    "41.8": 9,
+    "41.9": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 41.8,
+   "max_others": 41.9,
+   "sd_others": 0.031623,
+   "mean_all_seeds": 41.809091,
+   "mean_all_seeds_shown": "41.8",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P10",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": -12.8,
+    "raw": null,
+    "shown": "\u221212.8"
+   },
+   "seeds": {
+    "20270101": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8"
+    },
+    "20270102": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8"
+    },
+    "20270103": {
+     "store": -12.7,
+     "raw": null,
+     "shown": "\u221212.7"
+    },
+    "20270104": {
+     "store": -12.7,
+     "raw": null,
+     "shown": "\u221212.7"
+    },
+    "20270105": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8"
+    },
+    "20270106": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8"
+    },
+    "20270107": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8"
+    },
+    "20270108": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9"
+    },
+    "20270109": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8"
+    },
+    "20270110": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8"
+    }
+   },
+   "shown_counts": {
+    "\u221212.8": 7,
+    "\u221212.7": 2,
+    "\u221212.9": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": -12.9,
+   "max_others": -12.7,
+   "sd_others": 0.056765,
+   "mean_all_seeds": -12.790909,
+   "mean_all_seeds_shown": "\u221212.8",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P90",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 4.2,
+    "raw": null,
+    "shown": "4.2"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2"
+    },
+    "20270102": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2"
+    },
+    "20270103": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2"
+    },
+    "20270104": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2"
+    },
+    "20270105": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2"
+    },
+    "20270106": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2"
+    },
+    "20270107": {
+     "store": 4.3,
+     "raw": null,
+     "shown": "4.3"
+    },
+    "20270108": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2"
+    },
+    "20270109": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2"
+    },
+    "20270110": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2"
+    }
+   },
+   "shown_counts": {
+    "4.2": 9,
+    "4.3": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 4.2,
+   "max_others": 4.3,
+   "sd_others": 0.031623,
+   "mean_all_seeds": 4.209091,
+   "mean_all_seeds_shown": "4.2",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: outside view",
+   "year": "2027",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.309,
+    "raw": 0.30891165,
+    "shown": "31%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.309,
+     "raw": 0.3085321,
+     "shown": "31%"
+    },
+    "20270102": {
+     "store": 0.308,
+     "raw": 0.30845265,
+     "shown": "31%"
+    },
+    "20270103": {
+     "store": 0.308,
+     "raw": 0.30817755,
+     "shown": "31%"
+    },
+    "20270104": {
+     "store": 0.309,
+     "raw": 0.308948525,
+     "shown": "31%"
+    },
+    "20270105": {
+     "store": 0.309,
+     "raw": 0.30943505,
+     "shown": "31%"
+    },
+    "20270106": {
+     "store": 0.309,
+     "raw": 0.309160325,
+     "shown": "31%"
+    },
+    "20270107": {
+     "store": 0.309,
+     "raw": 0.3088068,
+     "shown": "31%"
+    },
+    "20270108": {
+     "store": 0.309,
+     "raw": 0.3086549,
+     "shown": "31%"
+    },
+    "20270109": {
+     "store": 0.309,
+     "raw": 0.30943915,
+     "shown": "31%"
+    },
+    "20270110": {
+     "store": 0.309,
+     "raw": 0.3086418,
+     "shown": "31%"
+    }
+   },
+   "shown_counts": {
+    "31%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.308178,
+   "max_others": 0.309439,
+   "sd_others": 0.000419,
+   "mean_all_seeds": 0.308833,
+   "mean_all_seeds_shown": "31%",
+   "max_move": 0.07341,
+   "move_unit": "points"
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: equal weights",
+   "year": "2027",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.483,
+    "raw": 0.483052,
+    "shown": "48%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.483,
+     "raw": 0.48255475,
+     "shown": "48%"
+    },
+    "20270102": {
+     "store": 0.482,
+     "raw": 0.482499,
+     "shown": "48%"
+    },
+    "20270103": {
+     "store": 0.482,
+     "raw": 0.482253,
+     "shown": "48%"
+    },
+    "20270104": {
+     "store": 0.482,
+     "raw": 0.4824055,
+     "shown": "48%"
+    },
+    "20270105": {
+     "store": 0.483,
+     "raw": 0.482987,
+     "shown": "48%"
+    },
+    "20270106": {
+     "store": 0.483,
+     "raw": 0.48308725,
+     "shown": "48%"
+    },
+    "20270107": {
+     "store": 0.483,
+     "raw": 0.48262825,
+     "shown": "48%"
+    },
+    "20270108": {
+     "store": 0.483,
+     "raw": 0.4826795,
+     "shown": "48%"
+    },
+    "20270109": {
+     "store": 0.483,
+     "raw": 0.4831535,
+     "shown": "48%"
+    },
+    "20270110": {
+     "store": 0.483,
+     "raw": 0.4826925,
+     "shown": "48%"
+    }
+   },
+   "shown_counts": {
+    "48%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.482253,
+   "max_others": 0.483154,
+   "sd_others": 0.000297,
+   "mean_all_seeds": 0.482727,
+   "mean_all_seeds_shown": "48%",
+   "max_move": 0.0799,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power arrives",
+   "year": "2027",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.672,
+    "raw": null,
+    "shown": "67%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270102": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270103": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270104": {
+     "store": 0.67,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270105": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270106": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270107": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270108": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270109": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270110": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%"
+    }
+   },
+   "shown_counts": {
+    "67%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.67,
+   "max_others": 0.672,
+   "sd_others": 0.000699,
+   "mean_all_seeds": 0.671455,
+   "mean_all_seeds_shown": "67%",
+   "max_move": 0.2,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power arrives",
+   "year": "2027",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.563,
+    "raw": null,
+    "shown": "56%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.562,
+     "raw": null,
+     "shown": "56%"
+    },
+    "20270102": {
+     "store": 0.561,
+     "raw": null,
+     "shown": "56%"
+    },
+    "20270103": {
+     "store": 0.561,
+     "raw": null,
+     "shown": "56%"
+    },
+    "20270104": {
+     "store": 0.56,
+     "raw": null,
+     "shown": "56%"
+    },
+    "20270105": {
+     "store": 0.562,
+     "raw": null,
+     "shown": "56%"
+    },
+    "20270106": {
+     "store": 0.562,
+     "raw": null,
+     "shown": "56%"
+    },
+    "20270107": {
+     "store": 0.561,
+     "raw": null,
+     "shown": "56%"
+    },
+    "20270108": {
+     "store": 0.562,
+     "raw": null,
+     "shown": "56%"
+    },
+    "20270109": {
+     "store": 0.562,
+     "raw": null,
+     "shown": "56%"
+    },
+    "20270110": {
+     "store": 0.562,
+     "raw": null,
+     "shown": "56%"
+    }
+   },
+   "shown_counts": {
+    "56%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.56,
+   "max_others": 0.562,
+   "sd_others": 0.000707,
+   "mean_all_seeds": 0.561636,
+   "mean_all_seeds_shown": "56%",
+   "max_move": 0.3,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power is slow",
+   "year": "2027",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.113,
+    "raw": null,
+    "shown": "11%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%"
+    },
+    "20270102": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%"
+    },
+    "20270103": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%"
+    },
+    "20270104": {
+     "store": 0.115,
+     "raw": null,
+     "shown": "11.5%"
+    },
+    "20270105": {
+     "store": 0.114,
+     "raw": null,
+     "shown": "11%"
+    },
+    "20270106": {
+     "store": 0.114,
+     "raw": null,
+     "shown": "11%"
+    },
+    "20270107": {
+     "store": 0.114,
+     "raw": null,
+     "shown": "11%"
+    },
+    "20270108": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%"
+    },
+    "20270109": {
+     "store": 0.114,
+     "raw": null,
+     "shown": "11%"
+    },
+    "20270110": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%"
+    }
+   },
+   "shown_counts": {
+    "11%": 9,
+    "11.5%": 1
+   },
+   "holds": false,
+   "holds_whole_percent": false,
+   "min_others": 0.113,
+   "max_others": 0.115,
+   "sd_others": 0.000699,
+   "mean_all_seeds": 0.113545,
+   "mean_all_seeds_shown": "11%",
+   "max_move": 0.2,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power is slow",
+   "year": "2027",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.183,
+    "raw": null,
+    "shown": "18%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.183,
+     "raw": null,
+     "shown": "18%"
+    },
+    "20270102": {
+     "store": 0.184,
+     "raw": null,
+     "shown": "18%"
+    },
+    "20270103": {
+     "store": 0.184,
+     "raw": null,
+     "shown": "18%"
+    },
+    "20270104": {
+     "store": 0.185,
+     "raw": null,
+     "shown": "18.5%"
+    },
+    "20270105": {
+     "store": 0.185,
+     "raw": null,
+     "shown": "18.5%"
+    },
+    "20270106": {
+     "store": 0.185,
+     "raw": null,
+     "shown": "18.5%"
+    },
+    "20270107": {
+     "store": 0.184,
+     "raw": null,
+     "shown": "18%"
+    },
+    "20270108": {
+     "store": 0.183,
+     "raw": null,
+     "shown": "18%"
+    },
+    "20270109": {
+     "store": 0.185,
+     "raw": null,
+     "shown": "18.5%"
+    },
+    "20270110": {
+     "store": 0.183,
+     "raw": null,
+     "shown": "18%"
+    }
+   },
+   "shown_counts": {
+    "18%": 6,
+    "18.5%": 4
+   },
+   "holds": false,
+   "holds_whole_percent": false,
+   "min_others": 0.183,
+   "max_others": 0.185,
+   "sd_others": 0.000876,
+   "mean_all_seeds": 0.184,
+   "mean_all_seeds_shown": "18%",
+   "max_move": 0.2,
+   "move_unit": "points"
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P10",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 23.1,
+    "raw": null,
+    "shown": "23.1"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1"
+    },
+    "20270102": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1"
+    },
+    "20270103": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1"
+    },
+    "20270104": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1"
+    },
+    "20270105": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1"
+    },
+    "20270106": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1"
+    },
+    "20270107": {
+     "store": 23.0,
+     "raw": null,
+     "shown": "23.0"
+    },
+    "20270108": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1"
+    },
+    "20270109": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1"
+    },
+    "20270110": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1"
+    }
+   },
+   "shown_counts": {
+    "23.1": 9,
+    "23.0": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 23.0,
+   "max_others": 23.1,
+   "sd_others": 0.031623,
+   "mean_all_seeds": 23.090909,
+   "mean_all_seeds_shown": "23.1",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P90",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 35.9,
+    "raw": null,
+    "shown": "35.9"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9"
+    },
+    "20270102": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9"
+    },
+    "20270103": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9"
+    },
+    "20270104": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9"
+    },
+    "20270105": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9"
+    },
+    "20270106": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9"
+    },
+    "20270107": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9"
+    },
+    "20270108": {
+     "store": 36.0,
+     "raw": null,
+     "shown": "36.0"
+    },
+    "20270109": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9"
+    },
+    "20270110": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9"
+    }
+   },
+   "shown_counts": {
+    "35.9": 9,
+    "36.0": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 35.9,
+   "max_others": 36.0,
+   "sd_others": 0.031623,
+   "mean_all_seeds": 35.909091,
+   "mean_all_seeds_shown": "35.9",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P10",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 29.6,
+    "raw": null,
+    "shown": "29.6"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6"
+    },
+    "20270102": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6"
+    },
+    "20270103": {
+     "store": 29.5,
+     "raw": null,
+     "shown": "29.5"
+    },
+    "20270104": {
+     "store": 29.5,
+     "raw": null,
+     "shown": "29.5"
+    },
+    "20270105": {
+     "store": 29.5,
+     "raw": null,
+     "shown": "29.5"
+    },
+    "20270106": {
+     "store": 29.5,
+     "raw": null,
+     "shown": "29.5"
+    },
+    "20270107": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6"
+    },
+    "20270108": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6"
+    },
+    "20270109": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6"
+    },
+    "20270110": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6"
+    }
+   },
+   "shown_counts": {
+    "29.6": 6,
+    "29.5": 4
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 29.5,
+   "max_others": 29.6,
+   "sd_others": 0.05164,
+   "mean_all_seeds": 29.563636,
+   "mean_all_seeds_shown": "29.6",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P90",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 52.4,
+    "raw": null,
+    "shown": "52.4"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4"
+    },
+    "20270102": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4"
+    },
+    "20270103": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4"
+    },
+    "20270104": {
+     "store": 52.3,
+     "raw": null,
+     "shown": "52.3"
+    },
+    "20270105": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4"
+    },
+    "20270106": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4"
+    },
+    "20270107": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4"
+    },
+    "20270108": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4"
+    },
+    "20270109": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4"
+    },
+    "20270110": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4"
+    }
+   },
+   "shown_counts": {
+    "52.4": 9,
+    "52.3": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 52.3,
+   "max_others": 52.4,
+   "sd_others": 0.031623,
+   "mean_all_seeds": 52.390909,
+   "mean_all_seeds_shown": "52.4",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P10",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 30.8,
+    "raw": null,
+    "shown": "30.8"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8"
+    },
+    "20270102": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8"
+    },
+    "20270103": {
+     "store": 30.7,
+     "raw": null,
+     "shown": "30.7"
+    },
+    "20270104": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8"
+    },
+    "20270105": {
+     "store": 30.7,
+     "raw": null,
+     "shown": "30.7"
+    },
+    "20270106": {
+     "store": 30.7,
+     "raw": null,
+     "shown": "30.7"
+    },
+    "20270107": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8"
+    },
+    "20270108": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8"
+    },
+    "20270109": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8"
+    },
+    "20270110": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8"
+    }
+   },
+   "shown_counts": {
+    "30.8": 7,
+    "30.7": 3
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 30.7,
+   "max_others": 30.8,
+   "sd_others": 0.048305,
+   "mean_all_seeds": 30.772727,
+   "mean_all_seeds_shown": "30.8",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P90",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 54.4,
+    "raw": null,
+    "shown": "54.4"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4"
+    },
+    "20270102": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4"
+    },
+    "20270103": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4"
+    },
+    "20270104": {
+     "store": 54.3,
+     "raw": null,
+     "shown": "54.3"
+    },
+    "20270105": {
+     "store": 54.3,
+     "raw": null,
+     "shown": "54.3"
+    },
+    "20270106": {
+     "store": 54.3,
+     "raw": null,
+     "shown": "54.3"
+    },
+    "20270107": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4"
+    },
+    "20270108": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4"
+    },
+    "20270109": {
+     "store": 54.3,
+     "raw": null,
+     "shown": "54.3"
+    },
+    "20270110": {
+     "store": 54.3,
+     "raw": null,
+     "shown": "54.3"
+    }
+   },
+   "shown_counts": {
+    "54.4": 5,
+    "54.3": 5
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 54.3,
+   "max_others": 54.4,
+   "sd_others": 0.052705,
+   "mean_all_seeds": 54.354545,
+   "mean_all_seeds_shown": "54.4",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P10",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": -25.1,
+    "raw": null,
+    "shown": "\u221225.1"
+   },
+   "seeds": {
+    "20270101": {
+     "store": -25.1,
+     "raw": null,
+     "shown": "\u221225.1"
+    },
+    "20270102": {
+     "store": -25.0,
+     "raw": null,
+     "shown": "\u221225.0"
+    },
+    "20270103": {
+     "store": -25.1,
+     "raw": null,
+     "shown": "\u221225.1"
+    },
+    "20270104": {
+     "store": -25.0,
+     "raw": null,
+     "shown": "\u221225.0"
+    },
+    "20270105": {
+     "store": -25.0,
+     "raw": null,
+     "shown": "\u221225.0"
+    },
+    "20270106": {
+     "store": -25.0,
+     "raw": null,
+     "shown": "\u221225.0"
+    },
+    "20270107": {
+     "store": -25.1,
+     "raw": null,
+     "shown": "\u221225.1"
+    },
+    "20270108": {
+     "store": -25.1,
+     "raw": null,
+     "shown": "\u221225.1"
+    },
+    "20270109": {
+     "store": -25.1,
+     "raw": null,
+     "shown": "\u221225.1"
+    },
+    "20270110": {
+     "store": -25.0,
+     "raw": null,
+     "shown": "\u221225.0"
+    }
+   },
+   "shown_counts": {
+    "\u221225.1": 5,
+    "\u221225.0": 5
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": -25.1,
+   "max_others": -25.0,
+   "sd_others": 0.052705,
+   "mean_all_seeds": -25.054545,
+   "mean_all_seeds_shown": "\u221225.1",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P90",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": -1.2,
+    "raw": null,
+    "shown": "\u22121.2"
+   },
+   "seeds": {
+    "20270101": {
+     "store": -1.1,
+     "raw": null,
+     "shown": "\u22121.1"
+    },
+    "20270102": {
+     "store": -1.1,
+     "raw": null,
+     "shown": "\u22121.1"
+    },
+    "20270103": {
+     "store": -1.1,
+     "raw": null,
+     "shown": "\u22121.1"
+    },
+    "20270104": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2"
+    },
+    "20270105": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2"
+    },
+    "20270106": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2"
+    },
+    "20270107": {
+     "store": -1.1,
+     "raw": null,
+     "shown": "\u22121.1"
+    },
+    "20270108": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2"
+    },
+    "20270109": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2"
+    },
+    "20270110": {
+     "store": -1.1,
+     "raw": null,
+     "shown": "\u22121.1"
+    }
+   },
+   "shown_counts": {
+    "\u22121.1": 5,
+    "\u22121.2": 5
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": -1.2,
+   "max_others": -1.1,
+   "sd_others": 0.052705,
+   "mean_all_seeds": -1.154545,
+   "mean_all_seeds_shown": "\u22121.2",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: outside view",
+   "year": "2028",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.349,
+    "raw": 0.34935885,
+    "shown": "35%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.349,
+     "raw": 0.349350375,
+     "shown": "35%"
+    },
+    "20270102": {
+     "store": 0.349,
+     "raw": 0.34909405,
+     "shown": "35%"
+    },
+    "20270103": {
+     "store": 0.349,
+     "raw": 0.348942,
+     "shown": "35%"
+    },
+    "20270104": {
+     "store": 0.349,
+     "raw": 0.34892755,
+     "shown": "35%"
+    },
+    "20270105": {
+     "store": 0.349,
+     "raw": 0.34903055,
+     "shown": "35%"
+    },
+    "20270106": {
+     "store": 0.349,
+     "raw": 0.34919355,
+     "shown": "35%"
+    },
+    "20270107": {
+     "store": 0.349,
+     "raw": 0.3492626,
+     "shown": "35%"
+    },
+    "20270108": {
+     "store": 0.349,
+     "raw": 0.3490381,
+     "shown": "35%"
+    },
+    "20270109": {
+     "store": 0.349,
+     "raw": 0.3494388,
+     "shown": "35%"
+    },
+    "20270110": {
+     "store": 0.349,
+     "raw": 0.348748875,
+     "shown": "35%"
+    }
+   },
+   "shown_counts": {
+    "35%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.348749,
+   "max_others": 0.349439,
+   "sd_others": 0.000211,
+   "mean_all_seeds": 0.349126,
+   "mean_all_seeds_shown": "35%",
+   "max_move": 0.060998,
+   "move_unit": "points"
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: equal weights",
+   "year": "2028",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.542,
+    "raw": 0.541876,
+    "shown": "54%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.542,
+     "raw": 0.54167625,
+     "shown": "54%"
+    },
+    "20270102": {
+     "store": 0.541,
+     "raw": 0.5413595,
+     "shown": "54%"
+    },
+    "20270103": {
+     "store": 0.541,
+     "raw": 0.541213,
+     "shown": "54%"
+    },
+    "20270104": {
+     "store": 0.542,
+     "raw": 0.5415965,
+     "shown": "54%"
+    },
+    "20270105": {
+     "store": 0.542,
+     "raw": 0.541527,
+     "shown": "54%"
+    },
+    "20270106": {
+     "store": 0.542,
+     "raw": 0.5417065,
+     "shown": "54%"
+    },
+    "20270107": {
+     "store": 0.542,
+     "raw": 0.54167925,
+     "shown": "54%"
+    },
+    "20270108": {
+     "store": 0.542,
+     "raw": 0.54157375,
+     "shown": "54%"
+    },
+    "20270109": {
+     "store": 0.542,
+     "raw": 0.5417975,
+     "shown": "54%"
+    },
+    "20270110": {
+     "store": 0.541,
+     "raw": 0.54117725,
+     "shown": "54%"
+    }
+   },
+   "shown_counts": {
+    "54%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.541177,
+   "max_others": 0.541798,
+   "sd_others": 0.000213,
+   "mean_all_seeds": 0.541562,
+   "mean_all_seeds_shown": "54%",
+   "max_move": 0.069875,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power arrives",
+   "year": "2028",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.898,
+    "raw": null,
+    "shown": "90%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.897,
+     "raw": null,
+     "shown": "90%"
+    },
+    "20270102": {
+     "store": 0.896,
+     "raw": null,
+     "shown": "90%"
+    },
+    "20270103": {
+     "store": 0.896,
+     "raw": null,
+     "shown": "90%"
+    },
+    "20270104": {
+     "store": 0.898,
+     "raw": null,
+     "shown": "90%"
+    },
+    "20270105": {
+     "store": 0.897,
+     "raw": null,
+     "shown": "90%"
+    },
+    "20270106": {
+     "store": 0.897,
+     "raw": null,
+     "shown": "90%"
+    },
+    "20270107": {
+     "store": 0.897,
+     "raw": null,
+     "shown": "90%"
+    },
+    "20270108": {
+     "store": 0.897,
+     "raw": null,
+     "shown": "90%"
+    },
+    "20270109": {
+     "store": 0.897,
+     "raw": null,
+     "shown": "90%"
+    },
+    "20270110": {
+     "store": 0.896,
+     "raw": null,
+     "shown": "90%"
+    }
+   },
+   "shown_counts": {
+    "90%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.896,
+   "max_others": 0.898,
+   "sd_others": 0.000632,
+   "mean_all_seeds": 0.896909,
+   "mean_all_seeds_shown": "90%",
+   "max_move": 0.2,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power arrives",
+   "year": "2028",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.672,
+    "raw": null,
+    "shown": "67%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270102": {
+     "store": 0.67,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270103": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270104": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270105": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270106": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270107": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270108": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270109": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%"
+    },
+    "20270110": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%"
+    }
+   },
+   "shown_counts": {
+    "67%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.67,
+   "max_others": 0.672,
+   "sd_others": 0.000675,
+   "mean_all_seeds": 0.671364,
+   "mean_all_seeds_shown": "67%",
+   "max_move": 0.2,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power is slow",
+   "year": "2028",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.053,
+    "raw": null,
+    "shown": "5%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%"
+    },
+    "20270102": {
+     "store": 0.054,
+     "raw": null,
+     "shown": "5%"
+    },
+    "20270103": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%"
+    },
+    "20270104": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%"
+    },
+    "20270105": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%"
+    },
+    "20270106": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%"
+    },
+    "20270107": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%"
+    },
+    "20270108": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%"
+    },
+    "20270109": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%"
+    },
+    "20270110": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%"
+    }
+   },
+   "shown_counts": {
+    "5%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.053,
+   "max_others": 0.054,
+   "sd_others": 0.000316,
+   "mean_all_seeds": 0.053091,
+   "mean_all_seeds_shown": "5%",
+   "max_move": 0.1,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power is slow",
+   "year": "2028",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.223,
+    "raw": null,
+    "shown": "22%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.224,
+     "raw": null,
+     "shown": "22%"
+    },
+    "20270102": {
+     "store": 0.224,
+     "raw": null,
+     "shown": "22%"
+    },
+    "20270103": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%"
+    },
+    "20270104": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%"
+    },
+    "20270105": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%"
+    },
+    "20270106": {
+     "store": 0.222,
+     "raw": null,
+     "shown": "22%"
+    },
+    "20270107": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%"
+    },
+    "20270108": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%"
+    },
+    "20270109": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%"
+    },
+    "20270110": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%"
+    }
+   },
+   "shown_counts": {
+    "22%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.222,
+   "max_others": 0.224,
+   "sd_others": 0.000568,
+   "mean_all_seeds": 0.223091,
+   "mean_all_seeds_shown": "22%",
+   "max_move": 0.1,
+   "move_unit": "points"
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P10",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 22.1,
+    "raw": null,
+    "shown": "22.1"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1"
+    },
+    "20270102": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1"
+    },
+    "20270103": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1"
+    },
+    "20270104": {
+     "store": 22.2,
+     "raw": null,
+     "shown": "22.2"
+    },
+    "20270105": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1"
+    },
+    "20270106": {
+     "store": 22.2,
+     "raw": null,
+     "shown": "22.2"
+    },
+    "20270107": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1"
+    },
+    "20270108": {
+     "store": 22.2,
+     "raw": null,
+     "shown": "22.2"
+    },
+    "20270109": {
+     "store": 22.2,
+     "raw": null,
+     "shown": "22.2"
+    },
+    "20270110": {
+     "store": 22.2,
+     "raw": null,
+     "shown": "22.2"
+    }
+   },
+   "shown_counts": {
+    "22.1": 5,
+    "22.2": 5
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 22.1,
+   "max_others": 22.2,
+   "sd_others": 0.052705,
+   "mean_all_seeds": 22.145455,
+   "mean_all_seeds_shown": "22.1",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P90",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 41.3,
+    "raw": null,
+    "shown": "41.3"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270102": {
+     "store": 41.2,
+     "raw": null,
+     "shown": "41.2"
+    },
+    "20270103": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270104": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270105": {
+     "store": 41.2,
+     "raw": null,
+     "shown": "41.2"
+    },
+    "20270106": {
+     "store": 41.2,
+     "raw": null,
+     "shown": "41.2"
+    },
+    "20270107": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270108": {
+     "store": 41.4,
+     "raw": null,
+     "shown": "41.4"
+    },
+    "20270109": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3"
+    },
+    "20270110": {
+     "store": 41.2,
+     "raw": null,
+     "shown": "41.2"
+    }
+   },
+   "shown_counts": {
+    "41.3": 5,
+    "41.2": 4,
+    "41.4": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 41.2,
+   "max_others": 41.4,
+   "sd_others": 0.067495,
+   "mean_all_seeds": 41.272727,
+   "mean_all_seeds_shown": "41.3",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P10",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 33.3,
+    "raw": null,
+    "shown": "33.3"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3"
+    },
+    "20270102": {
+     "store": 33.2,
+     "raw": null,
+     "shown": "33.2"
+    },
+    "20270103": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3"
+    },
+    "20270104": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3"
+    },
+    "20270105": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3"
+    },
+    "20270106": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3"
+    },
+    "20270107": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3"
+    },
+    "20270108": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3"
+    },
+    "20270109": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3"
+    },
+    "20270110": {
+     "store": 33.2,
+     "raw": null,
+     "shown": "33.2"
+    }
+   },
+   "shown_counts": {
+    "33.3": 8,
+    "33.2": 2
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 33.2,
+   "max_others": 33.3,
+   "sd_others": 0.042164,
+   "mean_all_seeds": 33.281818,
+   "mean_all_seeds_shown": "33.3",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P90",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 55.7,
+    "raw": null,
+    "shown": "55.7"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7"
+    },
+    "20270102": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7"
+    },
+    "20270103": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7"
+    },
+    "20270104": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7"
+    },
+    "20270105": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7"
+    },
+    "20270106": {
+     "store": 55.6,
+     "raw": null,
+     "shown": "55.6"
+    },
+    "20270107": {
+     "store": 55.6,
+     "raw": null,
+     "shown": "55.6"
+    },
+    "20270108": {
+     "store": 55.8,
+     "raw": null,
+     "shown": "55.8"
+    },
+    "20270109": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7"
+    },
+    "20270110": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7"
+    }
+   },
+   "shown_counts": {
+    "55.7": 7,
+    "55.6": 2,
+    "55.8": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 55.6,
+   "max_others": 55.8,
+   "sd_others": 0.056765,
+   "mean_all_seeds": 55.690909,
+   "mean_all_seeds_shown": "55.7",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P10",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 33.6,
+    "raw": null,
+    "shown": "33.6"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6"
+    },
+    "20270102": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6"
+    },
+    "20270103": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6"
+    },
+    "20270104": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6"
+    },
+    "20270105": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6"
+    },
+    "20270106": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6"
+    },
+    "20270107": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6"
+    },
+    "20270108": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6"
+    },
+    "20270109": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6"
+    },
+    "20270110": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6"
+    }
+   },
+   "shown_counts": {
+    "33.6": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 33.6,
+   "max_others": 33.6,
+   "sd_others": 0.0,
+   "mean_all_seeds": 33.6,
+   "mean_all_seeds_shown": "33.6",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P90",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 56.4,
+    "raw": null,
+    "shown": "56.4"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 56.4,
+     "raw": null,
+     "shown": "56.4"
+    },
+    "20270102": {
+     "store": 56.3,
+     "raw": null,
+     "shown": "56.3"
+    },
+    "20270103": {
+     "store": 56.3,
+     "raw": null,
+     "shown": "56.3"
+    },
+    "20270104": {
+     "store": 56.3,
+     "raw": null,
+     "shown": "56.3"
+    },
+    "20270105": {
+     "store": 56.3,
+     "raw": null,
+     "shown": "56.3"
+    },
+    "20270106": {
+     "store": 56.2,
+     "raw": null,
+     "shown": "56.2"
+    },
+    "20270107": {
+     "store": 56.3,
+     "raw": null,
+     "shown": "56.3"
+    },
+    "20270108": {
+     "store": 56.4,
+     "raw": null,
+     "shown": "56.4"
+    },
+    "20270109": {
+     "store": 56.3,
+     "raw": null,
+     "shown": "56.3"
+    },
+    "20270110": {
+     "store": 56.3,
+     "raw": null,
+     "shown": "56.3"
+    }
+   },
+   "shown_counts": {
+    "56.4": 2,
+    "56.3": 7,
+    "56.2": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 56.2,
+   "max_others": 56.4,
+   "sd_others": 0.056765,
+   "mean_all_seeds": 56.318182,
+   "mean_all_seeds_shown": "56.3",
+   "max_move": 0.2,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P10",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": -26.7,
+    "raw": null,
+    "shown": "\u221226.7"
+   },
+   "seeds": {
+    "20270101": {
+     "store": -26.7,
+     "raw": null,
+     "shown": "\u221226.7"
+    },
+    "20270102": {
+     "store": -26.6,
+     "raw": null,
+     "shown": "\u221226.6"
+    },
+    "20270103": {
+     "store": -26.7,
+     "raw": null,
+     "shown": "\u221226.7"
+    },
+    "20270104": {
+     "store": -26.6,
+     "raw": null,
+     "shown": "\u221226.6"
+    },
+    "20270105": {
+     "store": -26.7,
+     "raw": null,
+     "shown": "\u221226.7"
+    },
+    "20270106": {
+     "store": -26.6,
+     "raw": null,
+     "shown": "\u221226.6"
+    },
+    "20270107": {
+     "store": -26.7,
+     "raw": null,
+     "shown": "\u221226.7"
+    },
+    "20270108": {
+     "store": -26.7,
+     "raw": null,
+     "shown": "\u221226.7"
+    },
+    "20270109": {
+     "store": -26.7,
+     "raw": null,
+     "shown": "\u221226.7"
+    },
+    "20270110": {
+     "store": -26.6,
+     "raw": null,
+     "shown": "\u221226.6"
+    }
+   },
+   "shown_counts": {
+    "\u221226.7": 6,
+    "\u221226.6": 4
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": -26.7,
+   "max_others": -26.6,
+   "sd_others": 0.05164,
+   "mean_all_seeds": -26.663636,
+   "mean_all_seeds_shown": "\u221226.7",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P90",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": -0.0,
+    "raw": null,
+    "shown": "\u22120.0"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.0,
+     "raw": null,
+     "shown": "0.0"
+    },
+    "20270102": {
+     "store": 0.0,
+     "raw": null,
+     "shown": "0.0"
+    },
+    "20270103": {
+     "store": 0.0,
+     "raw": null,
+     "shown": "0.0"
+    },
+    "20270104": {
+     "store": 0.1,
+     "raw": null,
+     "shown": "0.1"
+    },
+    "20270105": {
+     "store": 0.0,
+     "raw": null,
+     "shown": "0.0"
+    },
+    "20270106": {
+     "store": -0.0,
+     "raw": null,
+     "shown": "\u22120.0"
+    },
+    "20270107": {
+     "store": 0.1,
+     "raw": null,
+     "shown": "0.1"
+    },
+    "20270108": {
+     "store": 0.1,
+     "raw": null,
+     "shown": "0.1"
+    },
+    "20270109": {
+     "store": 0.0,
+     "raw": null,
+     "shown": "0.0"
+    },
+    "20270110": {
+     "store": 0.1,
+     "raw": null,
+     "shown": "0.1"
+    }
+   },
+   "shown_counts": {
+    "0.0": 5,
+    "0.1": 4,
+    "\u22120.0": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 0.0,
+   "max_others": 0.1,
+   "sd_others": 0.05164,
+   "mean_all_seeds": 0.036364,
+   "mean_all_seeds_shown": "0.0",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: outside view",
+   "year": "2029",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.383,
+    "raw": 0.3826354,
+    "shown": "38%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.383,
+     "raw": 0.382537475,
+     "shown": "38%"
+    },
+    "20270102": {
+     "store": 0.382,
+     "raw": 0.3823346,
+     "shown": "38%"
+    },
+    "20270103": {
+     "store": 0.382,
+     "raw": 0.382258225,
+     "shown": "38%"
+    },
+    "20270104": {
+     "store": 0.382,
+     "raw": 0.3821589,
+     "shown": "38%"
+    },
+    "20270105": {
+     "store": 0.383,
+     "raw": 0.383267325,
+     "shown": "38%"
+    },
+    "20270106": {
+     "store": 0.382,
+     "raw": 0.382162325,
+     "shown": "38%"
+    },
+    "20270107": {
+     "store": 0.383,
+     "raw": 0.3832372,
+     "shown": "38%"
+    },
+    "20270108": {
+     "store": 0.382,
+     "raw": 0.3824563,
+     "shown": "38%"
+    },
+    "20270109": {
+     "store": 0.383,
+     "raw": 0.382609625,
+     "shown": "38%"
+    },
+    "20270110": {
+     "store": 0.382,
+     "raw": 0.38206145,
+     "shown": "38%"
+    }
+   },
+   "shown_counts": {
+    "38%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.382061,
+   "max_others": 0.383267,
+   "sd_others": 0.000429,
+   "mean_all_seeds": 0.38252,
+   "mean_all_seeds_shown": "38%",
+   "max_move": 0.063193,
+   "move_unit": "points"
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: equal weights",
+   "year": "2029",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.556,
+    "raw": 0.55631225,
+    "shown": "56%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.556,
+     "raw": 0.55611,
+     "shown": "56%"
+    },
+    "20270102": {
+     "store": 0.556,
+     "raw": 0.55586575,
+     "shown": "56%"
+    },
+    "20270103": {
+     "store": 0.556,
+     "raw": 0.5559685,
+     "shown": "56%"
+    },
+    "20270104": {
+     "store": 0.556,
+     "raw": 0.55586475,
+     "shown": "56%"
+    },
+    "20270105": {
+     "store": 0.557,
+     "raw": 0.556582,
+     "shown": "56%"
+    },
+    "20270106": {
+     "store": 0.556,
+     "raw": 0.556028,
+     "shown": "56%"
+    },
+    "20270107": {
+     "store": 0.556,
+     "raw": 0.55623675,
+     "shown": "56%"
+    },
+    "20270108": {
+     "store": 0.556,
+     "raw": 0.555858,
+     "shown": "56%"
+    },
+    "20270109": {
+     "store": 0.556,
+     "raw": 0.55618375,
+     "shown": "56%"
+    },
+    "20270110": {
+     "store": 0.556,
+     "raw": 0.55575975,
+     "shown": "56%"
+    }
+   },
+   "shown_counts": {
+    "56%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.55576,
+   "max_others": 0.556582,
+   "sd_others": 0.000244,
+   "mean_all_seeds": 0.55607,
+   "mean_all_seeds_shown": "56%",
+   "max_move": 0.05525,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power arrives",
+   "year": "2029",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.886,
+    "raw": null,
+    "shown": "89%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.885,
+     "raw": null,
+     "shown": "88.5%"
+    },
+    "20270102": {
+     "store": 0.885,
+     "raw": null,
+     "shown": "88.5%"
+    },
+    "20270103": {
+     "store": 0.885,
+     "raw": null,
+     "shown": "88.5%"
+    },
+    "20270104": {
+     "store": 0.885,
+     "raw": null,
+     "shown": "88.5%"
+    },
+    "20270105": {
+     "store": 0.886,
+     "raw": null,
+     "shown": "89%"
+    },
+    "20270106": {
+     "store": 0.886,
+     "raw": null,
+     "shown": "89%"
+    },
+    "20270107": {
+     "store": 0.884,
+     "raw": null,
+     "shown": "88%"
+    },
+    "20270108": {
+     "store": 0.884,
+     "raw": null,
+     "shown": "88%"
+    },
+    "20270109": {
+     "store": 0.885,
+     "raw": null,
+     "shown": "88.5%"
+    },
+    "20270110": {
+     "store": 0.885,
+     "raw": null,
+     "shown": "88.5%"
+    }
+   },
+   "shown_counts": {
+    "88.5%": 6,
+    "89%": 2,
+    "88%": 2
+   },
+   "holds": false,
+   "holds_whole_percent": false,
+   "min_others": 0.884,
+   "max_others": 0.886,
+   "sd_others": 0.000667,
+   "mean_all_seeds": 0.885091,
+   "mean_all_seeds_shown": "88.5%",
+   "max_move": 0.2,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power arrives",
+   "year": "2029",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.682,
+    "raw": null,
+    "shown": "68%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.68,
+     "raw": null,
+     "shown": "68%"
+    },
+    "20270102": {
+     "store": 0.679,
+     "raw": null,
+     "shown": "68%"
+    },
+    "20270103": {
+     "store": 0.681,
+     "raw": null,
+     "shown": "68%"
+    },
+    "20270104": {
+     "store": 0.681,
+     "raw": null,
+     "shown": "68%"
+    },
+    "20270105": {
+     "store": 0.68,
+     "raw": null,
+     "shown": "68%"
+    },
+    "20270106": {
+     "store": 0.681,
+     "raw": null,
+     "shown": "68%"
+    },
+    "20270107": {
+     "store": 0.679,
+     "raw": null,
+     "shown": "68%"
+    },
+    "20270108": {
+     "store": 0.68,
+     "raw": null,
+     "shown": "68%"
+    },
+    "20270109": {
+     "store": 0.681,
+     "raw": null,
+     "shown": "68%"
+    },
+    "20270110": {
+     "store": 0.68,
+     "raw": null,
+     "shown": "68%"
+    }
+   },
+   "shown_counts": {
+    "68%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.679,
+   "max_others": 0.681,
+   "sd_others": 0.000789,
+   "mean_all_seeds": 0.680364,
+   "mean_all_seeds_shown": "68%",
+   "max_move": 0.3,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power is slow",
+   "year": "2029",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.092,
+    "raw": null,
+    "shown": "9%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.093,
+     "raw": null,
+     "shown": "9%"
+    },
+    "20270102": {
+     "store": 0.092,
+     "raw": null,
+     "shown": "9%"
+    },
+    "20270103": {
+     "store": 0.092,
+     "raw": null,
+     "shown": "9%"
+    },
+    "20270104": {
+     "store": 0.092,
+     "raw": null,
+     "shown": "9%"
+    },
+    "20270105": {
+     "store": 0.094,
+     "raw": null,
+     "shown": "9%"
+    },
+    "20270106": {
+     "store": 0.092,
+     "raw": null,
+     "shown": "9%"
+    },
+    "20270107": {
+     "store": 0.094,
+     "raw": null,
+     "shown": "9%"
+    },
+    "20270108": {
+     "store": 0.093,
+     "raw": null,
+     "shown": "9%"
+    },
+    "20270109": {
+     "store": 0.092,
+     "raw": null,
+     "shown": "9%"
+    },
+    "20270110": {
+     "store": 0.092,
+     "raw": null,
+     "shown": "9%"
+    }
+   },
+   "shown_counts": {
+    "9%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.092,
+   "max_others": 0.094,
+   "sd_others": 0.000843,
+   "mean_all_seeds": 0.092545,
+   "mean_all_seeds_shown": "9%",
+   "max_move": 0.2,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power is slow",
+   "year": "2029",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.277,
+    "raw": null,
+    "shown": "28%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.278,
+     "raw": null,
+     "shown": "28%"
+    },
+    "20270102": {
+     "store": 0.279,
+     "raw": null,
+     "shown": "28%"
+    },
+    "20270103": {
+     "store": 0.277,
+     "raw": null,
+     "shown": "28%"
+    },
+    "20270104": {
+     "store": 0.278,
+     "raw": null,
+     "shown": "28%"
+    },
+    "20270105": {
+     "store": 0.279,
+     "raw": null,
+     "shown": "28%"
+    },
+    "20270106": {
+     "store": 0.277,
+     "raw": null,
+     "shown": "28%"
+    },
+    "20270107": {
+     "store": 0.281,
+     "raw": null,
+     "shown": "28%"
+    },
+    "20270108": {
+     "store": 0.278,
+     "raw": null,
+     "shown": "28%"
+    },
+    "20270109": {
+     "store": 0.279,
+     "raw": null,
+     "shown": "28%"
+    },
+    "20270110": {
+     "store": 0.278,
+     "raw": null,
+     "shown": "28%"
+    }
+   },
+   "shown_counts": {
+    "28%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.277,
+   "max_others": 0.281,
+   "sd_others": 0.001174,
+   "mean_all_seeds": 0.278273,
+   "mean_all_seeds_shown": "28%",
+   "max_move": 0.4,
+   "move_unit": "points"
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P10",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 21.8,
+    "raw": null,
+    "shown": "21.8"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270102": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270103": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270104": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270105": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270106": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270107": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270108": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270109": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    },
+    "20270110": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8"
+    }
+   },
+   "shown_counts": {
+    "21.8": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 21.8,
+   "max_others": 21.8,
+   "sd_others": 0.0,
+   "mean_all_seeds": 21.8,
+   "mean_all_seeds_shown": "21.8",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P90",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 47.2,
+    "raw": null,
+    "shown": "47.2"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2"
+    },
+    "20270102": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2"
+    },
+    "20270103": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2"
+    },
+    "20270104": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2"
+    },
+    "20270105": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2"
+    },
+    "20270106": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2"
+    },
+    "20270107": {
+     "store": 47.3,
+     "raw": null,
+     "shown": "47.3"
+    },
+    "20270108": {
+     "store": 47.3,
+     "raw": null,
+     "shown": "47.3"
+    },
+    "20270109": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2"
+    },
+    "20270110": {
+     "store": 47.1,
+     "raw": null,
+     "shown": "47.1"
+    }
+   },
+   "shown_counts": {
+    "47.2": 7,
+    "47.3": 2,
+    "47.1": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 47.1,
+   "max_others": 47.3,
+   "sd_others": 0.056765,
+   "mean_all_seeds": 47.209091,
+   "mean_all_seeds_shown": "47.2",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P10",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 33.8,
+    "raw": null,
+    "shown": "33.8"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8"
+    },
+    "20270102": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8"
+    },
+    "20270103": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8"
+    },
+    "20270104": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8"
+    },
+    "20270105": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8"
+    },
+    "20270106": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8"
+    },
+    "20270107": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8"
+    },
+    "20270108": {
+     "store": 33.9,
+     "raw": null,
+     "shown": "33.9"
+    },
+    "20270109": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8"
+    },
+    "20270110": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8"
+    }
+   },
+   "shown_counts": {
+    "33.8": 9,
+    "33.9": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 33.8,
+   "max_others": 33.9,
+   "sd_others": 0.031623,
+   "mean_all_seeds": 33.809091,
+   "mean_all_seeds_shown": "33.8",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P90",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 59.8,
+    "raw": null,
+    "shown": "59.8"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 59.7,
+     "raw": null,
+     "shown": "59.7"
+    },
+    "20270102": {
+     "store": 59.7,
+     "raw": null,
+     "shown": "59.7"
+    },
+    "20270103": {
+     "store": 59.7,
+     "raw": null,
+     "shown": "59.7"
+    },
+    "20270104": {
+     "store": 59.7,
+     "raw": null,
+     "shown": "59.7"
+    },
+    "20270105": {
+     "store": 59.7,
+     "raw": null,
+     "shown": "59.7"
+    },
+    "20270106": {
+     "store": 59.7,
+     "raw": null,
+     "shown": "59.7"
+    },
+    "20270107": {
+     "store": 59.7,
+     "raw": null,
+     "shown": "59.7"
+    },
+    "20270108": {
+     "store": 59.8,
+     "raw": null,
+     "shown": "59.8"
+    },
+    "20270109": {
+     "store": 59.7,
+     "raw": null,
+     "shown": "59.7"
+    },
+    "20270110": {
+     "store": 59.8,
+     "raw": null,
+     "shown": "59.8"
+    }
+   },
+   "shown_counts": {
+    "59.7": 8,
+    "59.8": 2
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 59.7,
+   "max_others": 59.8,
+   "sd_others": 0.042164,
+   "mean_all_seeds": 59.727273,
+   "mean_all_seeds_shown": "59.7",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P10",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 32.9,
+    "raw": null,
+    "shown": "32.9"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9"
+    },
+    "20270102": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9"
+    },
+    "20270103": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9"
+    },
+    "20270104": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9"
+    },
+    "20270105": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9"
+    },
+    "20270106": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9"
+    },
+    "20270107": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9"
+    },
+    "20270108": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9"
+    },
+    "20270109": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9"
+    },
+    "20270110": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9"
+    }
+   },
+   "shown_counts": {
+    "32.9": 10
+   },
+   "holds": true,
+   "holds_whole_percent": null,
+   "min_others": 32.9,
+   "max_others": 32.9,
+   "sd_others": 0.0,
+   "mean_all_seeds": 32.9,
+   "mean_all_seeds_shown": "32.9",
+   "max_move": 0.0,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P90",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 62.2,
+    "raw": null,
+    "shown": "62.2"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 62.1,
+     "raw": null,
+     "shown": "62.1"
+    },
+    "20270102": {
+     "store": 62.1,
+     "raw": null,
+     "shown": "62.1"
+    },
+    "20270103": {
+     "store": 62.1,
+     "raw": null,
+     "shown": "62.1"
+    },
+    "20270104": {
+     "store": 62.0,
+     "raw": null,
+     "shown": "62.0"
+    },
+    "20270105": {
+     "store": 62.0,
+     "raw": null,
+     "shown": "62.0"
+    },
+    "20270106": {
+     "store": 62.0,
+     "raw": null,
+     "shown": "62.0"
+    },
+    "20270107": {
+     "store": 62.1,
+     "raw": null,
+     "shown": "62.1"
+    },
+    "20270108": {
+     "store": 62.1,
+     "raw": null,
+     "shown": "62.1"
+    },
+    "20270109": {
+     "store": 62.1,
+     "raw": null,
+     "shown": "62.1"
+    },
+    "20270110": {
+     "store": 62.2,
+     "raw": null,
+     "shown": "62.2"
+    }
+   },
+   "shown_counts": {
+    "62.1": 6,
+    "62.0": 3,
+    "62.2": 1
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 62.0,
+   "max_others": 62.2,
+   "sd_others": 0.063246,
+   "mean_all_seeds": 62.090909,
+   "mean_all_seeds_shown": "62.1",
+   "max_move": 0.2,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P10",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": -31.0,
+    "raw": null,
+    "shown": "\u221231.0"
+   },
+   "seeds": {
+    "20270101": {
+     "store": -31.0,
+     "raw": null,
+     "shown": "\u221231.0"
+    },
+    "20270102": {
+     "store": -31.0,
+     "raw": null,
+     "shown": "\u221231.0"
+    },
+    "20270103": {
+     "store": -30.9,
+     "raw": null,
+     "shown": "\u221230.9"
+    },
+    "20270104": {
+     "store": -30.9,
+     "raw": null,
+     "shown": "\u221230.9"
+    },
+    "20270105": {
+     "store": -31.0,
+     "raw": null,
+     "shown": "\u221231.0"
+    },
+    "20270106": {
+     "store": -31.0,
+     "raw": null,
+     "shown": "\u221231.0"
+    },
+    "20270107": {
+     "store": -31.0,
+     "raw": null,
+     "shown": "\u221231.0"
+    },
+    "20270108": {
+     "store": -31.0,
+     "raw": null,
+     "shown": "\u221231.0"
+    },
+    "20270109": {
+     "store": -31.0,
+     "raw": null,
+     "shown": "\u221231.0"
+    },
+    "20270110": {
+     "store": -31.0,
+     "raw": null,
+     "shown": "\u221231.0"
+    }
+   },
+   "shown_counts": {
+    "\u221231.0": 8,
+    "\u221230.9": 2
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": -31.0,
+   "max_others": -30.9,
+   "sd_others": 0.042164,
+   "mean_all_seeds": -30.981818,
+   "mean_all_seeds_shown": "\u221231.0",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P90",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "ours": {
+    "store": 4.5,
+    "raw": null,
+    "shown": "4.5"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 4.5,
+     "raw": null,
+     "shown": "4.5"
+    },
+    "20270102": {
+     "store": 4.5,
+     "raw": null,
+     "shown": "4.5"
+    },
+    "20270103": {
+     "store": 4.5,
+     "raw": null,
+     "shown": "4.5"
+    },
+    "20270104": {
+     "store": 4.5,
+     "raw": null,
+     "shown": "4.5"
+    },
+    "20270105": {
+     "store": 4.5,
+     "raw": null,
+     "shown": "4.5"
+    },
+    "20270106": {
+     "store": 4.5,
+     "raw": null,
+     "shown": "4.5"
+    },
+    "20270107": {
+     "store": 4.6,
+     "raw": null,
+     "shown": "4.6"
+    },
+    "20270108": {
+     "store": 4.6,
+     "raw": null,
+     "shown": "4.6"
+    },
+    "20270109": {
+     "store": 4.6,
+     "raw": null,
+     "shown": "4.6"
+    },
+    "20270110": {
+     "store": 4.6,
+     "raw": null,
+     "shown": "4.6"
+    }
+   },
+   "shown_counts": {
+    "4.5": 6,
+    "4.6": 4
+   },
+   "holds": false,
+   "holds_whole_percent": null,
+   "min_others": 4.5,
+   "max_others": 4.6,
+   "sd_others": 0.05164,
+   "mean_all_seeds": 4.536364,
+   "mean_all_seeds_shown": "4.5",
+   "max_move": 0.1,
+   "move_unit": "GW"
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: outside view",
+   "year": "2030",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.377,
+    "raw": 0.377344625,
+    "shown": "38%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.378,
+     "raw": 0.37792655,
+     "shown": "38%"
+    },
+    "20270102": {
+     "store": 0.377,
+     "raw": 0.377303975,
+     "shown": "38%"
+    },
+    "20270103": {
+     "store": 0.377,
+     "raw": 0.377459425,
+     "shown": "38%"
+    },
+    "20270104": {
+     "store": 0.377,
+     "raw": 0.37730075,
+     "shown": "38%"
+    },
+    "20270105": {
+     "store": 0.378,
+     "raw": 0.378065225,
+     "shown": "38%"
+    },
+    "20270106": {
+     "store": 0.378,
+     "raw": 0.3779846,
+     "shown": "38%"
+    },
+    "20270107": {
+     "store": 0.378,
+     "raw": 0.378297725,
+     "shown": "38%"
+    },
+    "20270108": {
+     "store": 0.377,
+     "raw": 0.37720605,
+     "shown": "38%"
+    },
+    "20270109": {
+     "store": 0.378,
+     "raw": 0.378307875,
+     "shown": "38%"
+    },
+    "20270110": {
+     "store": 0.378,
+     "raw": 0.378172325,
+     "shown": "38%"
+    }
+   },
+   "shown_counts": {
+    "38%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.377206,
+   "max_others": 0.378308,
+   "sd_others": 0.000438,
+   "mean_all_seeds": 0.377761,
+   "mean_all_seeds_shown": "38%",
+   "max_move": 0.096325,
+   "move_unit": "points"
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: equal weights",
+   "year": "2030",
+   "unit": "share",
+   "read": "raw",
+   "ours": {
+    "store": 0.535,
+    "raw": 0.5354715,
+    "shown": "53.5%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.536,
+     "raw": 0.5355835,
+     "shown": "54%"
+    },
+    "20270102": {
+     "store": 0.535,
+     "raw": 0.53488375,
+     "shown": "53.5%"
+    },
+    "20270103": {
+     "store": 0.536,
+     "raw": 0.53570825,
+     "shown": "54%"
+    },
+    "20270104": {
+     "store": 0.535,
+     "raw": 0.53511675,
+     "shown": "53.5%"
+    },
+    "20270105": {
+     "store": 0.536,
+     "raw": 0.53599175,
+     "shown": "54%"
+    },
+    "20270106": {
+     "store": 0.536,
+     "raw": 0.5356645,
+     "shown": "54%"
+    },
+    "20270107": {
+     "store": 0.536,
+     "raw": 0.53560525,
+     "shown": "54%"
+    },
+    "20270108": {
+     "store": 0.535,
+     "raw": 0.53498275,
+     "shown": "53.5%"
+    },
+    "20270109": {
+     "store": 0.536,
+     "raw": 0.53561275,
+     "shown": "54%"
+    },
+    "20270110": {
+     "store": 0.536,
+     "raw": 0.5356425,
+     "shown": "54%"
+    }
+   },
+   "shown_counts": {
+    "54%": 7,
+    "53.5%": 3
+   },
+   "holds": false,
+   "holds_whole_percent": false,
+   "min_others": 0.534884,
+   "max_others": 0.535992,
+   "sd_others": 0.000358,
+   "mean_all_seeds": 0.535478,
+   "mean_all_seeds_shown": "53.5%",
+   "max_move": 0.058775,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power arrives",
+   "year": "2030",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.815,
+    "raw": null,
+    "shown": "81.5%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.814,
+     "raw": null,
+     "shown": "81%"
+    },
+    "20270102": {
+     "store": 0.813,
+     "raw": null,
+     "shown": "81%"
+    },
+    "20270103": {
+     "store": 0.816,
+     "raw": null,
+     "shown": "82%"
+    },
+    "20270104": {
+     "store": 0.814,
+     "raw": null,
+     "shown": "81%"
+    },
+    "20270105": {
+     "store": 0.816,
+     "raw": null,
+     "shown": "82%"
+    },
+    "20270106": {
+     "store": 0.815,
+     "raw": null,
+     "shown": "81.5%"
+    },
+    "20270107": {
+     "store": 0.814,
+     "raw": null,
+     "shown": "81%"
+    },
+    "20270108": {
+     "store": 0.813,
+     "raw": null,
+     "shown": "81%"
+    },
+    "20270109": {
+     "store": 0.814,
+     "raw": null,
+     "shown": "81%"
+    },
+    "20270110": {
+     "store": 0.813,
+     "raw": null,
+     "shown": "81%"
+    }
+   },
+   "shown_counts": {
+    "81%": 7,
+    "82%": 2,
+    "81.5%": 1
+   },
+   "holds": false,
+   "holds_whole_percent": false,
+   "min_others": 0.813,
+   "max_others": 0.816,
+   "sd_others": 0.001135,
+   "mean_all_seeds": 0.814273,
+   "mean_all_seeds_shown": "81%",
+   "max_move": 0.2,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power arrives",
+   "year": "2030",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.622,
+    "raw": null,
+    "shown": "62%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.622,
+     "raw": null,
+     "shown": "62%"
+    },
+    "20270102": {
+     "store": 0.621,
+     "raw": null,
+     "shown": "62%"
+    },
+    "20270103": {
+     "store": 0.623,
+     "raw": null,
+     "shown": "62%"
+    },
+    "20270104": {
+     "store": 0.622,
+     "raw": null,
+     "shown": "62%"
+    },
+    "20270105": {
+     "store": 0.623,
+     "raw": null,
+     "shown": "62%"
+    },
+    "20270106": {
+     "store": 0.623,
+     "raw": null,
+     "shown": "62%"
+    },
+    "20270107": {
+     "store": 0.622,
+     "raw": null,
+     "shown": "62%"
+    },
+    "20270108": {
+     "store": 0.622,
+     "raw": null,
+     "shown": "62%"
+    },
+    "20270109": {
+     "store": 0.622,
+     "raw": null,
+     "shown": "62%"
+    },
+    "20270110": {
+     "store": 0.623,
+     "raw": null,
+     "shown": "62%"
+    }
+   },
+   "shown_counts": {
+    "62%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.621,
+   "max_others": 0.623,
+   "sd_others": 0.000675,
+   "mean_all_seeds": 0.622273,
+   "mean_all_seeds_shown": "62%",
+   "max_move": 0.1,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power is slow",
+   "year": "2030",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.129,
+    "raw": null,
+    "shown": "13%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.13,
+     "raw": null,
+     "shown": "13%"
+    },
+    "20270102": {
+     "store": 0.13,
+     "raw": null,
+     "shown": "13%"
+    },
+    "20270103": {
+     "store": 0.129,
+     "raw": null,
+     "shown": "13%"
+    },
+    "20270104": {
+     "store": 0.13,
+     "raw": null,
+     "shown": "13%"
+    },
+    "20270105": {
+     "store": 0.13,
+     "raw": null,
+     "shown": "13%"
+    },
+    "20270106": {
+     "store": 0.131,
+     "raw": null,
+     "shown": "13%"
+    },
+    "20270107": {
+     "store": 0.131,
+     "raw": null,
+     "shown": "13%"
+    },
+    "20270108": {
+     "store": 0.129,
+     "raw": null,
+     "shown": "13%"
+    },
+    "20270109": {
+     "store": 0.131,
+     "raw": null,
+     "shown": "13%"
+    },
+    "20270110": {
+     "store": 0.13,
+     "raw": null,
+     "shown": "13%"
+    }
+   },
+   "shown_counts": {
+    "13%": 10
+   },
+   "holds": true,
+   "holds_whole_percent": true,
+   "min_others": 0.129,
+   "max_others": 0.131,
+   "sd_others": 0.000738,
+   "mean_all_seeds": 0.13,
+   "mean_all_seeds_shown": "13%",
+   "max_move": 0.2,
+   "move_unit": "points"
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power is slow",
+   "year": "2030",
+   "unit": "share",
+   "read": "stored",
+   "ours": {
+    "store": 0.293,
+    "raw": null,
+    "shown": "29%"
+   },
+   "seeds": {
+    "20270101": {
+     "store": 0.295,
+     "raw": null,
+     "shown": "29.5%"
+    },
+    "20270102": {
+     "store": 0.293,
+     "raw": null,
+     "shown": "29%"
+    },
+    "20270103": {
+     "store": 0.293,
+     "raw": null,
+     "shown": "29%"
+    },
+    "20270104": {
+     "store": 0.293,
+     "raw": null,
+     "shown": "29%"
+    },
+    "20270105": {
+     "store": 0.294,
+     "raw": null,
+     "shown": "29%"
+    },
+    "20270106": {
+     "store": 0.294,
+     "raw": null,
+     "shown": "29%"
+    },
+    "20270107": {
+     "store": 0.295,
+     "raw": null,
+     "shown": "29.5%"
+    },
+    "20270108": {
+     "store": 0.294,
+     "raw": null,
+     "shown": "29%"
+    },
+    "20270109": {
+     "store": 0.295,
+     "raw": null,
+     "shown": "29.5%"
+    },
+    "20270110": {
+     "store": 0.295,
+     "raw": null,
+     "shown": "29.5%"
+    }
+   },
+   "shown_counts": {
+    "29.5%": 4,
+    "29%": 6
+   },
+   "holds": false,
+   "holds_whole_percent": false,
+   "min_others": 0.293,
+   "max_others": 0.295,
+   "sd_others": 0.000876,
+   "mean_all_seeds": 0.294,
+   "mean_all_seeds_shown": "29%",
+   "max_move": 0.2,
+   "move_unit": "points"
+  }
+ ]
+}

@@ -2,19 +2,19 @@
 
 Each python line of the rebuild record, run on a scratch copy under rebuild/raw_runner.py (the script's own roundings to 1-4 decimals kept at 9 decimals), each JSON output compared leaf by leaf with the stored file.
 
-- Lines run: 98; failed: 0; skipped: 0; 43.9 minutes.
-- Stored numbers compared: 101563; raw value differs by the store's rounding: 61412.
-- Flags (the stored and the raw value round differently at 1-3 fewer decimals): 3445 in 75 files.
-- Text outputs with lines that change under the runner (text built from stored, rounded values): 31 files, 612 lines.
-- Doc candidates (main, supply, rent, recon, db, report, ledger): 96 lines; read each by hand.
-- Chart numbers read: 3324; flagged (only a stored value rounds to it): 0.
+- Lines run: 98; failed: 0; skipped: 0; 48.0 minutes.
+- Stored numbers compared: 103503; raw value differs by the store's rounding: 62515.
+- Flags (the stored and the raw value round differently at 1-3 fewer decimals): 3511 in 76 files.
+- Text outputs with lines that change under the runner (text built from stored, rounded values): 32 files, 617 lines.
+- Doc candidates (main, supply, rent, recon, db, report, ledger): 94 lines; read each by hand.
+- Chart numbers read: 3331; flagged (only a stored value rounds to it): 0.
 - Stored numbers that are not their raw value rounded once (the raw value is more than half a unit away, so the store was built from rounded parts or a rounded value changed a branch): 0 in 0 files.
 
 ## Doc candidates
 
 | Doc | Line | Shows | Raw shows | Stored | Raw | Output and path | Flags on the line |
 |---|---|---|---|---|---|---|---|
-| db | 214 | 1.3 | 1.2 | 1.25 | 1.249880035 | supply/rent/out/rent_balance.json /rent_links[7]/volume_index_p50/2027 | 2 |
+| db | 218 | 1.3 | 1.2 | 1.25 | 1.249880035 | supply/rent/out/rent_balance.json /rent_links[7]/volume_index_p50/2027 | 2 |
 | ledger | 331 | 4.8 | 4.7 | 4.75 | 4.74731948 | supply/accelerators/out/epoch_rollup.json /by_year_vendor/2024/Nvidia/facility_gw_ours | 1 |
 | ledger | 334 | 3 | 2 | 2.5 | 2.4985248294 | supply/power_street/out/vrt_check.json /paths/lead_ai_p90/rent_b/2030 | 1 |
 | ledger | 350 | 1 | 0 | 0.5 | 0.49625625 | supply/accelerators/out/epoch_rollup.json /quarterly_2026/Q3/Amazon/facility_gw_ours | 1 |
@@ -66,7 +66,6 @@ Each python line of the rebuild record, run on a scratch copy under rebuild/raw_
 | supply | 610 | 2.2 | 2.1 | 2.15 | 2.1497569 | supply/accelerators/out/epoch_rollup.json /quarterly_2026/Q2/Nvidia/chip_gw | 1 |
 | supply | 625 | 1.9 | 1.8 | 1.85 | 1.845228829 | supply/racks/out/racks_balance.json /by_year/2028/odm/supply_over_need_p10_p50_p90[1] | 1 |
 | supply | 734 | 1.6 | 1.5 | 1.55 | 1.545454545 | supply/rent/out/rent_balance.json /rent_links[8]/volume_index_p50/2028 | 2 |
-| supply | 764 | 4 | 3 | 3.5 | 3.4987499999 | supply/money/out/money_ladder.json /singles/labs_p50/2028_delta/reconciled_pts | 1 |
 | supply | 858 | 21 | 20 | 20.5 | 20.458556715 | model/results/gap_results_v4.json /scenarios/nonai_at_2018_2024_pace[0]/energized[2] | 1 |
 | supply | 862 | 2.4 | 2.3 | 2.35 | 2.347208649 | supply/money/out/money_balance.json /money_gw_by_buyer_p50/2028/Oracle | 1 |
 | supply | 872 | 2 | 1 | 1.5 | 1.4950571448 | supply/power_street/out/turbine_check.json /display/gev/k_at_10pct/ours_p50 | 1 |
@@ -95,7 +94,6 @@ Each python line of the rebuild record, run on a scratch copy under rebuild/raw_
 | supply | 1891 | 1.2 | 1.1 | 1.15 | 1.149923926 | supply/dram/out/dram_balance.json /prices/standard_dram_makers/rent_per_bit_2028_vs_now[0] | 3 |
 | supply | 1925 | 12.5 | 12.4 | 12.45 | 12.445 | supply/census_imports/out/arrivals_gw.json /monthly[3]/ict_exports | 2 |
 | supply | 2031 | 2.8 | 2.7 | 2.75 | 2.7484529392 | supply/power_street/out/vrt_check.json /display/k_at_10pct/lead | 1 |
-| supply | 2189 | 0.2 | 0.1 | 0.15 | 0.1475000000 | supply/optics/out/fiber_gap_run.json /cases/bottom_up/own/points_by_chip_path/2027/low | 2 |
 | supply | 2306 | 1 | 0 | 0.5 | 0.499823675 | supply/facility_power/out/facility_power_balance.json /components/nvidia_other_share_2027[1] | 1 |
 | supply | 2312 | 0.14 | 0.13 | 0.135 | 0.13489403 | supply/chains/out/chains_balance.json /sites[11]/exp_add_2027_gw | 1 |
 | supply | 2419 | 10 | 9 | 9.5 | 9.497337973 | supply/grid/out/grid_balance.json /ws19/regions/ERCOT/2030[2] | 1 |
@@ -115,25 +113,25 @@ Each python line of the rebuild record, run on a scratch copy under rebuild/raw_
 
 | File | Flags |
 |---|---|
-| model/results/gap_results_v4.json | 653 |
+| model/results/gap_results_v4.json | 681 |
 | supply/credit/out/credit_balance.json | 437 |
-| recon/out/capex_guide_reading.json | 317 |
+| recon/out/capex_guide_reading.json | 318 |
+| recon/out/weights_breakeven.json | 181 |
 | supply/rent/out/rent_balance_raw.json | 166 |
-| recon/out/weights_breakeven.json | 165 |
 | supply/rent/out/rent_balance.json | 146 |
 | supply/power_street/out/guide_book.json | 118 |
 | supply/dram/out/dram_balance.json | 99 |
 | supply/chains/out/chains_balance.json | 80 |
 | gov/out/ercot_gen_forecast.json | 76 |
 | supply/turbines/out/turbines_balance.json | 67 |
-| gov/out/nerc_margins.json | 63 |
+| gov/out/nerc_margins.json | 65 |
 | supply/us_share/out/us_share_balance.json | 56 |
 | supply/power_street/out/turbine_check.json | 54 |
 | supply/money/out/money_balance.json | 52 |
 | supply/power_street/out/ipp_check.json | 47 |
 | supply/power_street/out/vrt_check.json | 43 |
+| recon/out/recon.json | 41 |
 | supply/power_street/out/avgo_check.json | 39 |
-| recon/out/recon.json | 37 |
 | supply/census_imports/out/arrivals_gw.json | 36 |
 | supply/facility_power/out/facility_power_balance.json | 35 |
 | supply/accelerators/out/epoch_rollup.json | 34 |
@@ -141,20 +139,20 @@ Each python line of the rebuild record, run on a scratch copy under rebuild/raw_
 | gov/out/eia_pipeline.json | 33 |
 | supply/dram/out/street_check.json | 33 |
 | chain/out/chain.json | 31 |
+| supply/optics/out/fiber_gap_run.json | 28 |
 | gov/out/ercot_gis.json | 27 |
 | supply/ai_share/out/ai_share_balance.json | 27 |
 | supply/bridge_to_grid/out/bridge_balance.json | 25 |
 | model/results/gap_results_v3.json | 23 |
 | supply/standby/out/standby_balance.json | 23 |
-| supply/optics/out/fiber_gap_run.json | 23 |
 | supply/grid/out/grid_balance.json | 22 |
 | supply/racks/out/racks_balance.json | 21 |
 | supply/power_street/out/nvda_check.json | 18 |
 | supply/us_share/inputs/epoch_imports_extract.json | 17 |
+| supply/grid/out/risks_2029_2030.json | 16 |
 | sites/out/ontime_backtest.json | 15 |
 | supply/optics/out/optics_balance.json | 15 |
 | supply/money/out/lab_payer_check.json | 13 |
-| supply/money/out/money_ladder.json | 13 |
 | supply/bridge_to_grid/out/hybrid_check_ercot.json | 12 |
 | sites/out/arrival_base_rates.json | 12 |
 | supply/money/out/backlog_check.json | 12 |
@@ -162,19 +160,20 @@ Each python line of the rebuild record, run on a scratch copy under rebuild/raw_
 | supply/transformers/out/transformers_balance.json | 11 |
 | model/results/chip_inputs_v4.json | 11 |
 | supply/binding_map/out/binding_map.json | 11 |
+| supply/grid/out/room_2029_2030.json | 11 |
 | supply/optics/out/fiber_check.json | 11 |
 | supply/hbm/out/hbm_balance.json | 9 |
 | sites/out/nerc_check.json | 9 |
+| supply/money/out/money_ladder.json | 9 |
 | supply/labor/out/labor_balance.json | 8 |
-| supply/grid/out/room_2029_2030.json | 8 |
-| supply/grid/out/risks_2029_2030.json | 8 |
 | supply/gas/out/gas_balance.json | 7 |
-| supply/money/out/funding_check.json | 7 |
 | supply/logic_wafers/out/logic_balance.json | 6 |
 | sites/out/site_ledger.json | 6 |
 | supply/credit/out/gpu_rent_check.json | 6 |
+| supply/money/out/funding_check.json | 6 |
 | demand/out/openrouter_bridge.json | 5 |
 | gov/out/ercot_large_load_monthly.json | 5 |
+| gov/out/ercot_side_run.json | 5 |
 | supply/labor/out/mechanical_check.json | 5 |
 | gov/out/gov_ledger.json | 4 |
 | catalog/out/audit_2027_2028.json | 4 |
@@ -184,9 +183,9 @@ Each python line of the rebuild record, run on a scratch copy under rebuild/raw_
 | supply/power_street/out/book_check.json | 3 |
 | gov/out/census_dc.json | 2 |
 | supply/credit/out/market_check.json | 2 |
-| supply/screen/out/shocks.json | 2 |
 | gov/out/miso_spp_newer_lists.json | 2 |
 | supply/labor/inputs/state_customers.json | 1 |
-| gov/out/ercot_side_run.json | 1 |
+| sites/out/texas_freeze_2028.json | 1 |
+| supply/grid/out/valley_link_check.json | 1 |
 | gov/out/doe_held_units.json | 1 |
 | supply/labor/out/labor_outside_check.json | 1 |

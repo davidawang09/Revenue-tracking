@@ -4754,6 +4754,111 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Seed check: how much of each headline number is noise from the draws (WP115; 2026-12-20)
+
+Result [I]: no call depends on the seed. The gap model draws its 200,000
+runs from one fixed seed (20261208), so each run gives the same numbers.
+We ran the gap model and the reconciliation again with ten other seeds.
+Each of their shares in the call table moves by 0.27 points or less (0.12
+points or less with outside views weighted in), and each of their GW
+medians by 0.1 GW or less. At the whole percent, each of these shares is
+the same on all eleven seeds but one: the 2027 share with the model's own
+weights is 64.26-64.57% on the other seeds and 64.53% on ours, on the edge
+between 64% and 65%, so the doc shows it as 64.5%. The break-evens at
+which chips are the limit in half of the runs (25.9 and 27.9 GW) and the
+2028 shares of the four worlds do not move. Our seed is at the high end
+for power: of the eleven seeds, it gives the highest power switched on in
+four of the five years (the second highest in 2028). For six GW numbers
+of the table, the mean of the eleven seeds shows a value 0.1 GW away from
+ours (table below). We keep the numbers of our seed, so that each one
+traces to the stored run. No doc number changes.
+
+The tool [E]: `rebuild/seed_check.py <work_dir> [--jobs N] [seed ...]`
+writes a copy of the gap model into the work folder with four lines
+changed (the lib folder, the seed, the model folder and the output file).
+It asserts that each of those lines occurs once, that the model makes one
+random generator and that it writes one file. It runs the copy and then
+`recon/build_recon.py` with the arguments of its README line, seed by
+seed. The run with the model's own seed must give
+`model/results/gap_results_v4.json` exactly, and `recon/out/recon.json`
+apart from the path of the gap results that it records; it does. The tool
+reads 107 numbers: the 37 numbers of the call table that come from these
+two scripts, the P10 and P90 of its four GW rows, the outside-view and
+equal-weight blends, and the four worlds. For each number it records the
+value on each seed as the doc shows it (the rules of
+`docgen/check_call_table.py`), the raw value where the script keeps one
+(the six-decimal copies; a blend of them is kept at 9 decimals), the
+spread, the mean of all seeds and the largest move. It writes
+`rebuild/out/seed_check.json` and `rebuild/out/seed_check.md`. Default
+seeds: 20270101 to 20270110; about 9 minutes with `--jobs 2`.
+
+The six numbers of the call table where the mean of the eleven seeds
+shows another value than our seed [E]: four power medians are 0.1 GW
+lower, and two gaps are 0.1 GW less negative.
+
+| Number (GW) | Year | Our seed | Mean of all seeds | The other ten seeds |
+|---|---|---|---|---|
+| Power switched on | 2029 | 43.4 | 43.3 | 43.3 on all ten |
+| Power switched on | 2030 | 45.4 | 45.3 | 45.3 on seven |
+| Usable power for AI chips | 2028 | 41.4 | 41.3 | 41.3 on all ten |
+| Usable power for AI chips | 2029 | 43.8 | 43.7 | 43.7 on six |
+| Gap: chips minus usable power | 2027 | -3.6 | -3.5 | -3.5 on all ten |
+| Gap: chips minus usable power | 2029 | -13.1 | -13.0 | -13.0 on all ten |
+
+Counts [E]: the shown value is the same on every seed for 54 of the 107
+numbers, and for 24 of the 37 numbers of the call table. Most changes are
+0.1 GW in the last digit, or a share that a seed puts on a rounding edge:
+the base model's 2026 share is 6% on our seed and 5.5% on two others, and
+6% on all eleven at the whole percent. The largest move of any share is
+0.40 points (a share of the four worlds in 2029), and of any GW number 0.2
+GW (the P90 of usable power in 2029). Every stored share and median that
+has a raw copy rounds from it.
+
+Reading rule [I]: read the shares to the whole percent and the GW medians
+to about 0.1 GW. The extra decimal of a share on a rounding edge (64.5%)
+is a rounding rule, not precision. The noise from the draws is small next
+to the P10-P90 ranges, which carry the error in the inputs.
+
+Not checked: the scripts that re-run the model's draws with its seed or
+read its results (the on-time base rates and the simple break-even, the
+side runs, credit and rent) keep the model's own seed. We expect their
+noise to be of the same size, but this check does not measure it.
+
+Checks [E]:
+- The seed check: three record runs give the same summary; the model's
+  own seed gives both stored outputs; 0 stores not rounded from raw.
+- Rebuild check on the WP114 commit (7f3caf8) in a worktree: 102 lines,
+  0 failed, two passes, a fixed point, 0 files changed (45.7 minutes).
+- Raw-store check on 7f3caf8 in a worktree: 98 lines, 0 failed, 48.0
+  minutes, 103,503 numbers compared, 3,511 flags in 76 files, 94 doc
+  candidate lines (the same 94 as on 9ecc244, which we read), 0 chart
+  flags, 0 stores not rounded once (the WP114 side-run fix clears the
+  three).
+- On the WP115 exports of the five tabs: the call table bad 0; the DB
+  compare rows same 117, diff 16, bullets same 33, diff 3 (the accepted
+  differences); the rent compare has no match only on the two past-date
+  catalyst lines; chart scan (auto) 65 charts, 29 changed sources, no
+  number, label or value hit; total scan ok 32, rounding 24, explained 33,
+  not a sum 25, by hand 0; edge scan 1,141 edge shares in 69 files and
+  the same 204 candidate lines (nine DB-tab lines move down by two);
+  chart edge check 65 charts, 0 findings, 2 acknowledged, 4 on watch.
+- Catalog problems 0 (65 assets, 374 files); the rent and audit runs do
+  not change; the summary report changes only in the note on numbers and
+  the asset count.
+
+Open: (a) run the seed check again after a change to the gap model's
+draws, inputs or code (row 133 (a)); (b) the rebuild check and the
+raw-store check after this commit (row 120 (a)).
+
+Files: `rebuild/seed_check.py`, `rebuild/out/seed_check.json`,
+`rebuild/out/seed_check.md`, `rebuild/out/rebuild_check.json` and `.md`,
+`rebuild/out/raw_check.json` and `.md`, `rebuild/out/edge_scan.json` and
+`.md`, `catalog/registry.json` (asset seed_check), `catalog/out/`,
+`docgen/gen_summary_report.py`, `report/ai_power_vs_chips_summary.html`
+and `.pdf` (the note on numbers; 65 assets in 374 files); doc main
+(Method, Model item 9; the 115th change log), DB tab (bottom line, a
+dated WP115 update, the seed_check row and note, the raw_check count).
+
 ### Checks after WP111: the rebuild, the raw stores and two tool fixes (WP114; 2026-12-20)
 
 Result [I]: both checks on the WP111 commit (9ecc244) pass. The rebuild
@@ -4817,8 +4922,9 @@ Checks [E]:
 - Catalog problems 0 (64 assets, 371 files); the summary report and the
   site ledger do not change.
 
-Open: the rebuild check and the raw-store check after this commit (row
-131 (a)), with 0 stores not rounded once expected.
+Open: none left. On this commit (7f3caf8) the rebuild check reaches a
+fixed point and changes no file, and the raw-store check finds 0 stores
+not rounded once (row 133 (f); the WP115 section gives the counts).
 
 Files: `gov/ercot_side_run.py`, `gov/out/ercot_side_run.json`,
 `docgen/chart_scan.py`; `catalog/out/`.
@@ -14618,6 +14724,17 @@ Expect no tie point outside print() calls other than the binding map's kept
 line, no number that is not rounded once, and no candidate line that the
 WP110 section does not explain. Then run the catalog again: it records the
 size of their own files.
+
+The seed check (WP115; about 9 minutes with two jobs; a scratch folder
+outside the repo) runs the gap model and the reconciliation again with ten
+other seeds, and shows how much each number of the call table moves with
+the draws. It needs no data folder maps. Expect the model's own seed to
+give the stored outputs exactly, and no store that is not rounded from its
+raw value:
+
+```
+python3 -I rebuild/seed_check.py <work_dir> --jobs 2
+```
 
 The PDFs (PJM utility notes, MISO forecast, ERCOT and PUC filings) are read by
 hand; their numbers are in `gov/inputs/manual_facts.json`. The Georgia PSC site
