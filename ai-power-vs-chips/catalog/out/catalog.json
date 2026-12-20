@@ -2766,7 +2766,7 @@
    "record_counts": {
     "docgen/charts_manifest.json::charts": 65
    },
-   "last_commit": null,
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2951,7 +2951,7 @@
     "recon/inputs/outside_reports.json::backtest": 8,
     "recon/inputs/outside_reports.json::revisions": 5
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
