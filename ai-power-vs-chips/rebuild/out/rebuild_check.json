@@ -10,14 +10,14 @@
    "data/gov": "data/wp102_gov",
    "data/census_ft900": "data/wp102_ft900"
   },
-  "export": "main_1260.md",
+  "export": "main_1282.md",
   "passes": 2,
   "fixed_point": true,
   "lines": 118,
   "lines_run": 102,
   "lines_failed": [],
   "lines_skipped": 16,
-  "minutes": 41.9,
+  "minutes": 42.4,
   "files_hashed": 363,
   "dirty_at_start": []
  },
@@ -1140,7 +1140,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.8,
+     "sec": 2.9,
      "changed": []
     }
    ],
@@ -1188,7 +1188,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -1233,7 +1233,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -1264,7 +1264,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 7.1,
+     "sec": 6.5,
      "changed": []
     }
    ],
@@ -1286,7 +1286,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.3,
+     "sec": 6.4,
      "changed": []
     }
    ],
@@ -1308,7 +1308,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.2,
+     "sec": 0.9,
      "changed": []
     }
    ],
@@ -1352,7 +1352,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -1428,7 +1428,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 44.1,
+     "sec": 43.1,
      "changed": []
     }
    ],
@@ -1863,7 +1863,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 13.0,
+     "sec": 14.4,
      "changed": []
     }
    ],
@@ -1896,7 +1896,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.0,
+     "sec": 2.9,
      "changed": []
     }
    ],
@@ -1913,12 +1913,12 @@
    ],
    "size_reads": 0,
    "subprocess": [
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i"
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp8tcav151/in.json /tmp/tmp8tcav1",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp8tcav151/in.json /tmp/tmp8tcav1",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp8tcav151/in.json /tmp/tmp8tcav1",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp8tcav151/in.json /tmp/tmp8tcav1",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp8tcav151/in.json /tmp/tmp8tcav1",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp8tcav151/in.json /tmp/tmp8tcav1"
    ]
   },
   {
@@ -1929,7 +1929,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.0,
+     "sec": 0.9,
      "changed": []
     }
    ],
@@ -1963,7 +1963,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.4,
+     "sec": 1.9,
      "changed": []
     }
    ],
@@ -2016,7 +2016,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.0,
+     "sec": 1.1,
      "changed": []
     }
    ],
@@ -2048,7 +2048,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.5,
+     "sec": 0.6,
      "changed": []
     }
    ],
@@ -2096,7 +2096,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.9,
+     "sec": 1.5,
      "changed": []
     }
    ],
@@ -2147,7 +2147,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.2,
+     "sec": 3.4,
      "changed": []
     }
    ],
@@ -2191,7 +2191,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 34.6,
+     "sec": 33.4,
      "changed": []
     }
    ],
@@ -2226,7 +2226,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -2273,7 +2273,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.1,
+     "sec": 2.2,
      "changed": []
     }
    ],
@@ -2297,7 +2297,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.3,
+     "sec": 7.5,
      "changed": []
     }
    ],
@@ -2320,7 +2320,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.6,
+     "sec": 0.5,
      "changed": []
     }
    ],
@@ -2366,7 +2366,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 17.1,
+     "sec": 16.7,
      "changed": []
     }
    ],
@@ -2415,7 +2415,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.4,
+     "sec": 3.3,
      "changed": []
     }
    ],
@@ -2440,7 +2440,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -2466,7 +2466,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 76.4,
+     "sec": 77.4,
      "changed": []
     }
    ],
@@ -2510,7 +2510,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 13.3,
+     "sec": 13.8,
      "changed": []
     }
    ],
@@ -2597,7 +2597,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 25.8,
+     "sec": 26.2,
      "changed": []
     }
    ],
@@ -2625,7 +2625,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 50.3,
+     "sec": 51.3,
      "changed": []
     }
    ],
@@ -2730,7 +2730,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 125.3,
+     "sec": 128.8,
      "changed": []
     }
    ],
@@ -2767,7 +2767,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 45.2,
+     "sec": 45.4,
      "changed": []
     }
    ],
@@ -2875,7 +2875,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 92.9,
+     "sec": 94.6,
      "changed": []
     }
    ],
@@ -2918,7 +2918,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 61.6,
+     "sec": 62.8,
      "changed": []
     }
    ],
@@ -3022,7 +3022,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -3161,7 +3161,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 74.1,
+     "sec": 77.9,
      "changed": []
     }
    ],
@@ -3201,7 +3201,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 173.4,
+     "sec": 176.8,
      "changed": []
     }
    ],
@@ -3244,7 +3244,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 488.2,
+     "sec": 500.6,
      "changed": []
     }
    ],
@@ -3285,7 +3285,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 75.7,
+     "sec": 77.0,
      "changed": []
     }
    ],
@@ -3324,7 +3324,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 317.8,
+     "sec": 316.1,
      "changed": []
     }
    ],
@@ -3364,7 +3364,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 61.0,
+     "sec": 66.3,
      "changed": []
     }
    ],
@@ -3417,7 +3417,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 5.1,
+     "sec": 5.2,
      "changed": []
     }
    ],
@@ -3447,7 +3447,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.1,
+     "sec": 8.9,
      "changed": []
     }
    ],
@@ -3478,7 +3478,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.9,
+     "sec": 12.8,
      "changed": []
     }
    ],
@@ -3517,7 +3517,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 7.2,
+     "sec": 7.8,
      "changed": []
     }
    ],
@@ -3783,7 +3783,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 11.5,
+     "sec": 11.7,
      "changed": []
     }
    ],
@@ -3885,7 +3885,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.5,
+     "sec": 4.4,
      "changed": []
     }
    ],
@@ -3927,7 +3927,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.5,
+     "sec": 4.1,
      "changed": []
     }
    ],
@@ -3967,7 +3967,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 7.1,
+     "sec": 7.0,
      "changed": []
     }
    ],
@@ -4009,7 +4009,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.3,
+     "sec": 8.2,
      "changed": []
     }
    ],
@@ -4050,7 +4050,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 149.7,
+     "sec": 151.7,
      "changed": []
     }
    ],
@@ -4096,7 +4096,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.2,
+     "sec": 1.4,
      "changed": []
     }
    ],
@@ -4123,7 +4123,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 19.7,
+     "sec": 19.2,
      "changed": []
     }
    ],
@@ -4164,7 +4164,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 11.6,
+     "sec": 11.8,
      "changed": []
     }
    ],
@@ -4198,7 +4198,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -4638,7 +4638,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 404.3,
+     "sec": 404.5,
      "changed": []
     }
    ],
@@ -5033,7 +5033,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -5042,6 +5042,7 @@
     "catalog/out/bottleneck_ledger.json",
     "docgen/static/rent_tab_sources.md",
     "model/results/gap_results_v4.json",
+    "supply/binding_map/out/binding_map.json",
     "supply/dram/inputs/dram_inputs.json",
     "supply/dram/out/dram_balance.json",
     "supply/rent/out/rent_balance_raw.json"
