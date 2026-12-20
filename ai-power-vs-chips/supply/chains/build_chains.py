@@ -339,13 +339,14 @@ def run(sites=None, capex_override=None, lab_scale=None, byoc_on=True, relet_on=
         pool_chips = us_cum - ssum(filled[c] for c in CH)
         orc_cash = idle_g["oracle"] * cash_fc["oracle"]
         out = {
-            "chains": {c: {"dedicated_power_gw": pct(chain_power[c]), "dedicated_power_mean": mean(chain_power[c]),
-                           "chips_gw": pct(chain_chips[c]), "chips_mean": mean(chain_chips[c]),
-                           "power_minus_chips_gw": pct(chain_power[c] - chain_chips[c]),
+            # WP108: the chain's P10/P50/P90 are stored at six decimals, so each is rounded once when shown
+            "chains": {c: {"dedicated_power_gw": pct(chain_power[c], 6), "dedicated_power_mean": mean(chain_power[c]),
+                           "chips_gw": pct(chain_chips[c], 6), "chips_mean": mean(chain_chips[c]),
+                           "power_minus_chips_gw": pct(chain_power[c] - chain_chips[c], 6),
                            "p_power_above_chips": round(float((chain_power[c] > chain_chips[c]).mean()), 3),
                            "idle_dedicated_gw": pct(chain_idle[c]), "idle_dedicated_mean": mean(chain_idle[c]),
                            "p_idle_dedicated_above_0_25gw": round(float((chain_idle[c] > 0.25).mean()), 3),
-                           "chips_in_pool_gw": pct(chain_chips[c] - filled[c]),
+                           "chips_in_pool_gw": pct(chain_chips[c] - filled[c], 6),
                            "homeless_own_chips_gw": pct(homeless[c]), "homeless_own_chips_mean": mean(homeless[c]),
                            "homeless_after_relet_mean": mean(homeless_after[c]),
                            "relet_in_gw_mean": mean(relet_by_chain[c])} for c in CH},

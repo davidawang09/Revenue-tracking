@@ -100,6 +100,7 @@ def main():
     # ---------- queue tables (typed from page 9 of the January-July overviews) ----------
     Q = I["queue_tables"]
     snaps = []
+    raw_tot = {}  # WP108: totals before rounding, so the growth multiples round once from the tables' own numbers
     for k in sorted(x for x in Q if not x.startswith("_")):
         t = Q[k]
         f = 1000.0 if t["unit"] == "MW" else 1.0
@@ -120,15 +121,16 @@ def main():
                       "studies_done_gw": {str(yy): col(done, yy) for yy in (2026, 2027, yrs[-1])},
                       "approved_gw": col(a2e + ["Observed Energized"], yrs[-1]),
                       "observed_alltime_peak_gw": col(["Observed Energized"], 2026)})
+        raw_tot[k] = {str(yy): R["Total"][yrs.index(yy)] / f for yy in (2027, 2030)}
     sj, sl = snaps[0], snaps[-1]
     q26_jul = sl["total_gw"]["2026"]
     q26_jan = sj["total_gw"]["2026"]
     queue = {
         "snapshots": snaps,
         "growth": {"by_2027_gw": [sj["total_gw"]["2027"], sl["total_gw"]["2027"]],
-                   "by_2027_x": round(sl["total_gw"]["2027"] / sj["total_gw"]["2027"], 2),
+                   "by_2027_x": round(raw_tot[sl["month"]]["2027"] / raw_tot[sj["month"]]["2027"] + 1e-9, 2),
                    "by_2030_gw": [sj["total_gw"]["2030"], sl["total_gw"]["2030"]],
-                   "by_2030_x": round(sl["total_gw"]["2030"] / sj["total_gw"]["2030"], 2),
+                   "by_2030_x": round(raw_tot[sl["month"]]["2030"] / raw_tot[sj["month"]]["2030"] + 1e-9, 2),
                    "months": [sj["month"], sl["month"]]},
         "realised_2026": {
             "queue_by_2026_gw": {"jan_table": q26_jan, "jul_table": q26_jul},

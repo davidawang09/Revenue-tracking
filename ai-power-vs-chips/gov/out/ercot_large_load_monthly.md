@@ -33,7 +33,7 @@ Source: ERCOT Monthly Operational Overview, one PDF a month (links below) [F]. A
 | 2026-06 | 64.8 | 201.2 | 349.7 | 444.9 | 465.5 (2033) | 33.0 | 8.9 |
 | 2026-07 | 66.9 | 203.5 | 351.2 | 446.8 | 467.4 (2033) | 42.0 | 9.4 |
 
-- [I] Load asking to start by the end of 2027 grew 2.39x from 2026-01 to 2026-07; by 2030, 1.88x.
+- [I] Load asking to start by the end of 2027 grew 2.40x from 2026-01 to 2026-07; by 2030, 1.88x.
 - [I] Of the 66.9 GW asking to start by the end of 2026 (July table), 14.1% had approval to energize and 7.2% drew power in November 2026 (January table, 29.3 GW: 32.3% and 16.5%).
 - ERCOT renamed the study stage twice (Planning Studies Approved; Section 9.5 Requirements Met; Section 9.4/9.5 Requirements Met), so studies_done is not one series. Observed Energized in the table is each load's all-time peak, summed; the monthly series above uses each load's peak in the month.
 

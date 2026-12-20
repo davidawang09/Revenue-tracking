@@ -11,6 +11,7 @@ Usage: python3 -I recon/build_recon.py recon/inputs/outside_reports.json model/r
            recon/out/recon.json recon/out/scorecard.md
 """
 import json, sys
+from decimal import Decimal, ROUND_HALF_UP
 
 db_path, gap_path, ci_path, mb_path, mi_path, out_path, md_path = sys.argv[1:8]
 DB = json.load(open(db_path, encoding="utf-8"))
@@ -25,12 +26,24 @@ GRID = GAP["recon_grid"]
 SRC = {s["id"]: s for s in DB["sources"]}
 
 
+class Stored(float):
+    """WP108: a store that keeps the raw value it came from. json writes the stored value and the sums below use it
+    as before; the scorecard rounds once from .raw (136.511 shows 137, not 136 from the store 136.5)."""
+    __slots__ = ("raw",)
+
+
+def _stored(v, x):
+    s = Stored(v)
+    s.raw = getattr(x, "raw", float(x))
+    return s
+
+
 def r1(x):
-    return None if x is None else round(float(x) + 1e-9, 1)
+    return None if x is None else _stored(round(float(x) + 1e-9, 1), x)
 
 
 def r3(x):
-    return round(float(x) + 1e-12, 3)
+    return _stored(round(float(x) + 1e-12, 3), x)
 
 
 def pct(x):
@@ -433,8 +446,24 @@ OUT = {
 json.dump(OUT, open(out_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
 # ---------------------------------------------------------------- scorecard in markdown
+def _raw(x):
+    """The raw value behind a store (WP108), as a Decimal."""
+    return Decimal(repr(float(getattr(x, "raw", x))))
+
+
+def _hu(d, places):
+    q = d.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+    return abs(q) if q == 0 else q
+
+
 def fmt(v):
-    return "-" if v is None else ("%.0f" % v if abs(v) >= 100 else "%.1f" % v)
+    """WP108: rounded half up once from the raw value, at the places the stored value calls for."""
+    return "-" if v is None else str(_hu(_raw(v), 0 if abs(v) >= 100 else 1))
+
+
+def dev(ratio):
+    """Ours against the outside figure, a whole percent rounded half up once from the raw ratio (WP108)."""
+    return "%+d%%" % int(_hu((_raw(ratio) - 1) * 100, 0))
 
 
 def band(v):
@@ -442,11 +471,13 @@ def band(v):
 
 
 def pc(x):
-    """Percent, rounded half-up; one more digit when the value sits on a rounding edge."""
-    v = x * 100
-    if abs(v - (int(v) + 0.5)) < 0.051:
-        return "%.1f%%" % (int(v * 10 + 0.5 + 1e-9) / 10)
-    return "%d%%" % int(v + 0.5)
+    """Percent, rounded half up once from the raw value (WP108). A value near a rounding edge (its one-decimal
+    rounding is x.5) shows that one decimal, as this file always has; the edge is now judged on the raw value."""
+    d = _raw(x) * 100
+    d1 = _hu(d, 1)
+    if abs(d1) % 1 == Decimal("0.5"):
+        return "%s%%" % d1
+    return "%s%%" % _hu(d, 0)
 
 
 M = ["# Reconciliation with outside reports: scorecard", "",
@@ -471,7 +502,7 @@ for t in TESTS:
     for r in t["rows"]:
         M.append("| %s (%s) %s | %s | %s | %s | %s | %s |" % (r["publisher"], r["date"], r["label"], r["as_published"],
                  fmt(r["on_our_basis"][0]) if r["on_our_basis"][0] == r["on_our_basis"][1] else "%s-%s" % tuple(fmt(x) for x in r["on_our_basis"]),
-                 "%+d%%; %s" % (round((r["ratio_to_ours"] - 1) * 100), r["position"]),
+                 "%s; %s" % (dev(r["ratio_to_ours"]), r["position"]),
                  r["quality"] + ("" if r["kind"] in ("forecast", "actual") else ", %s (not in the median)" % r["kind"]) + ("" if r["in_outside_range"] or r["kind"] not in ("forecast", "actual") else ", not used"),
                  r["factor_note"]))
     M.append("")

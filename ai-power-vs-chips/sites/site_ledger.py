@@ -34,6 +34,12 @@ def hu(x, nd=1):
     return str(Decimal(str(x)).quantize(q, rounding=ROUND_HALF_UP))
 def gw(mw, nd=1): return hu(mw / 1000.0, nd).replace("-", "−")
 def pct(a, b): return hu(100.0 * a / b, 0) + "%" if b else "n/a"
+def pcs(raw, store):
+    """A share, rounded half up once from the raw value (WP108); a share whose store sits on a rounding edge (x.5% as
+    stored) shows one decimal, as the report shows it (WP105)."""
+    d = Decimal(repr(float(raw))) * 100
+    nd = 1 if (Decimal(repr(float(store))) * 100) % 1 == Decimal("0.5") else 0
+    return str(d.quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)) + "%"
 
 # ---------- model values ----------
 G = J("model/results/gap_results_v4.json")
@@ -264,6 +270,7 @@ xai = [p for p in PERM["permits"] if p["id"] == "southaven"][0]
 p1_2027 = [pool["P1"] - xai["nameplate_mw"] * xai["ran_before_permit_share"], float(pool["P1"])]     # part of the xAI plant ran before 2027
 need_load = breakeven - grid_p50; need_np = need_load * ob27
 tx_np = sum(r["np27"] for r in perm_rows if r["state"] == "TX")
+TX_SHARE_RAW = (REG_MODEL[Y]["ERCOT"][1] + tx_np / 1000.0 / ob27) / tot_p50   # WP108: the page's share rounds once from this
 sp = [c for c in UTIL["cross_checks"] if c["source"].startswith("S&P")][0]; jll = [c for c in UTIL["cross_checks"] if c["source"].startswith("JLL")][0]
 cv = PERM["trackers"][0]
 def scen(k): return {r["year"]: r for r in G["scenarios"][k]}[Y]
@@ -937,7 +944,7 @@ ul{{margin:6px 0 6px 20px;padding:0}} li{{margin:4px 0}} .foot{{color:#5a6474;fo
 <h2>6. What the 2027 call needs, and what can change it</h2>
 <p>Chips become the limit in 2027 only if power switched on is more than approximately {hu(breakeven)} GW. The model's median is {hu(tot_p50)} GW. If the grid delivers its median ({hu(grid_p50)} GW), on-site plants must supply {hu(BE['onsite_load_needed_gw'])} GW of load. This is {hu(BE['onsite_nameplate_needed_gw'])} GW of nameplate at the overbuild ratio of {hu(ob27, 2)}. Plants with an issued permit, a tenant and a date are {hu(BE['permits_issued_with_tenant_and_date_gw'][0])} to {hu(BE['permits_issued_with_tenant_and_date_gw'][1])} GW (a part of the xAI plant started before 2027). Plants that the owner dates to 2027 are {hu(BE['owner_dated_gw'])} GW. Thus {hu(BE['more_needed_gw'][0])} to {hu(BE['more_needed_gw'][1])} GW more must come from the {hu(BE['pending_permits_gw'])} GW that waits for a permit, or from fleets.</p>{t_sc}
 <p>The model gives a weight of 70% to the base case and 30% to the case with grid hookups at the pace of the government data. With these weights, the chance that chips are the limit in 2027 is {pct(EV['weighted_chance_chips_limit_2027'], 1)}.</p>
-<p>Texas is at least {hu(TX['total_gw'])} GW of the {hu(tot_p50)} GW ({pct(TX['total_gw'], tot_p50)}): {hu(TX['ercot_grid_gw'])} GW of grid hookups in ERCOT and {hu(TX['onsite_load_gw'])} GW of on-site load at projects in Texas. These rules and decisions can change the number:</p>{rules}
+<p>Texas is at least {hu(TX['total_gw'])} GW of the {hu(tot_p50)} GW ({pcs(TX_SHARE_RAW, TX['share'])}): {hu(TX['ercot_grid_gw'])} GW of grid hookups in ERCOT and {hu(TX['onsite_load_gw'])} GW of on-site load at projects in Texas. These rules and decisions can change the number:</p>{rules}
 <p>Dates that can move a number to a different grade: 2026-12-21, a Texas public meeting on the Abilene draft air permits. 2027-01-15, PJM posts its 2027 load forecast (its preview of 2026-12-18 moved the data-center path earlier, not lower). 2027-01-19, the new Texas governor takes office. The New Mexico decision on the Project Jupiter permit has no date. Past dates: on 2026-12-16 ERCOT told the Texas utility commission that approvals to energize resume now for verified base loads (filing for the meeting of 2026-12-17); no commission order was found by 2026-12-18.</p>
 <p><b>The analyst's reading [I].</b> The documents support the grid line. In PJM and ERCOT the dated documents are {hu(min(doc_x))} to {hu(max(doc_x))} times the model's numbers.{nerc_read} The on-site line has support between {hu(otp['btm_load'][1])} GW of load (the pace of the project trackers) and {hu(on_p50)} GW (the model). Thus the evidence supports {hu(otp['total_on'][1])} to {hu(tot_p50)} GW for 2027, and the model's median is at the top of this range. The call that chips are the limit in 2027 needs more than approximately {hu(breakeven)} GW.</p>
 {sec8}

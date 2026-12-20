@@ -308,6 +308,7 @@ def vendor_of(prod):
 
 
 units_by_vendor = {}
+units_by_vendor_6dp = {}
 gw_by_vendor = {}
 for y in YEARS:
     uv, gv = {}, {}
@@ -316,6 +317,9 @@ for y in YEARS:
         uv[v] = uv.get(v, 0.0) + u
         gv[v] = gv.get(v, 0.0) + gw_prod[y][p]
     units_by_vendor[y] = {k: r(v, 2) for k, v in sorted(uv.items(), key=lambda kv: -kv[1])}
+    # WP108: the same units at six decimals, for display only, so a sum of vendors (the report's custom chips)
+    # is rounded once when shown
+    units_by_vendor_6dp[y] = {k: r(v, 6) for k, v in sorted(uv.items(), key=lambda kv: -kv[1])}
     gw_by_vendor[y] = {k: r(v, 2) for k, v in sorted(gv.items(), key=lambda kv: -kv[1])}
 units_total = {y: sum(units[y].values()) for y in YEARS}
 gw_total = {y: sum(gw_prod[y].values()) for y in YEARS}
@@ -745,7 +749,8 @@ def q_month(tps):
 
 tokens = {"fleet_in_service_gw": {}, "tokens_per_s_per_mw_fleet_m": {}, "capacity_quadrillion_per_month": {},
           "realized_quadrillion_per_month": {}, "realized_quadrillion_per_year": {}, "growth_realized": {},
-          "growth_capacity": {}, "growth_parts_p50": {}, "vintage_tokens_per_s_per_mw_m": {}, "vintage_class_shares": {}}
+          "growth_capacity": {}, "growth_parts_p50": {}, "vintage_tokens_per_s_per_mw_m": {}, "vintage_class_shares": {},
+          "growth_realized_6dp": {}}
 for y in YEARS:
     tokens["fleet_in_service_gw"][str(y)] = trip(fleet_mw[y] / 1000.0, 1)
     tokens["tokens_per_s_per_mw_fleet_m"][str(y)] = trip(tpmw[y], 2)
@@ -759,6 +764,8 @@ for y in YEARS[1:]:
     gr_r = real_tps[y] / real_tps[y - 1]
     gr_c = cap_tps[y] / cap_tps[y - 1]
     tokens["growth_realized"][str(y)] = trip(gr_r, 2)
+    # WP108: the same growth at six decimals, for display only; the report shows it at one decimal, rounded once
+    tokens["growth_realized_6dp"][str(y)] = trip(gr_r, 6)
     tokens["growth_capacity"][str(y)] = trip(gr_c, 2)
     tokens["growth_parts_p50"][str(y)] = {"fleet_mw": r(np.median(fleet_mw[y] / fleet_mw[y - 1]), 2),
                                           "tokens_per_mw": r(np.median(tpmw[y] / tpmw[y - 1]), 2),
@@ -993,7 +1000,8 @@ for y in YEARS:
 
 chips = {}
 for y in YEARS:
-    row = {"units_m": r(units_total[y], 2), "units_by_vendor_m": units_by_vendor[y], "gw_by_vendor": gw_by_vendor[y],
+    row = {"units_m": r(units_total[y], 2), "units_by_vendor_m": units_by_vendor[y],
+           "units_by_vendor_m_6dp": units_by_vendor_6dp[y], "gw_by_vendor": gw_by_vendor[y],
            "facility_gw": r(gw_total[y], 1), "hbm_in_chips_eb": r(hbm_content[y], 2), "hbm_made_eb": hbm_made[y],
            "chips_per_logic_wafer": r(units_total[y] * 1000.0 / logic_total[y], 1),
            "hbm_gb_per_chip": r(hbm_content[y] * 1000.0 / units_total[y], 0)}

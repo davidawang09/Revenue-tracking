@@ -43,8 +43,17 @@ def rh(x, nd=2):
 
 
 def pc(x):
-    """A share as a whole percent, rounded half up."""
-    return "%d%%" % int((Decimal(repr(float(x))) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+    """A share as a whole percent, rounded half up. A share on a rounding edge (x.5% as stored) shows one decimal,
+    so it does not read one point high (WP108, as WP105 in the report)."""
+    d = Decimal(repr(float(x))) * 100
+    if abs(d) % 1 == Decimal("0.5"):
+        return "%s%%" % d.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    return "%d%%" % int(d.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+
+
+def f1(x):
+    """One decimal, rounded half up once (WP108: from the six-decimal twins, not from the two-decimal stores)."""
+    return str(Decimal(repr(float(x))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
 
 
 def J(rel):
@@ -225,11 +234,14 @@ def main(inp_path, out_dir):
         for y, sp in u["source_p_chips_bind"].items():   # each single reproduces its own test
             assert abs(d[y]["p_chips_bind"] - sp) <= 0.002, (uid, y, d[y]["p_chips_bind"], sp)
         singles[uid] = {"name": u["name"], "test": u["test"], "side": u["side"], "label": u["label"],
-                        "cut_gw": {y: rh(u["cut_gw"][y], 2) for y in FWD}, **d}
+                        "cut_gw": {y: rh(u["cut_gw"][y], 2) for y in FWD},
+                        "cut_gw_6dp": {y: rh(u["cut_gw"][y], 6) for y in FWD}, **d}   # WP108: display twin
     combo_out = {}
     for cid, cz in combos.items():
         d = describe(cz["f"]["2027"], cz["f"]["2028"])
         combo_out[cid] = {"name": cz["name"], "units": cz["units"], "cut_gw": {y: rh(cz["cut_gw"][y], 2) for y in FWD},
+                          "cut_gw_6dp": {y: rh(cz["cut_gw"][y], 6) for y in FWD},             # WP108: display twin
+                          "sum_of_units_gw_6dp": {y: rh(cz["sum_of_units_gw"][y], 6) for y in FWD},
                           "share_of_money": {y: rh(cz["cut_gw"][y] / tot[y], 3) for y in FWD},
                           "sum_of_units_gw": {y: rh(cz["sum_of_units_gw"][y], 2) for y in FWD},
                           "by_buyer_gw": {y: {b: rh(v, 2) for b, v in cz["by_buyer_gw"][y].items() if v > 0.005} for y in FWD}, **d}
@@ -259,6 +271,7 @@ def main(inp_path, out_dir):
     if f is not None:
         d = describe(f, 1.0)
         room["reconciled_2027_to_chips"].update({"money_change_gw": rh((f - 1.0) * tot["2027"], 2),
+                                                 "money_change_gw_6dp": rh((f - 1.0) * tot["2027"], 6),
                                                  "us_chips_change_gw": d["2027_delta"]["chip_us_p50"],
                                                  "base_p_chips_bind": d["2027"]["p_chips_bind"]})
     f, a, b = bisect(lambda f: recon(run(1.0, f), "2028"), 1.0, R["f_high"], R["target"], rising=False)
@@ -266,6 +279,7 @@ def main(inp_path, out_dir):
     if f is not None:
         d = describe(1.0, f)
         room["reconciled_2028_to_power"].update({"money_change_gw": rh((f - 1.0) * tot["2028"], 2),
+                                                 "money_change_gw_6dp": rh((f - 1.0) * tot["2028"], 6),
                                                  "us_chips_change_gw": d["2028_delta"]["chip_us_p50"],
                                                  "base_p_chips_bind": d["2028"]["p_chips_bind"]})
     for y, key in (("2027", "base_2027_to_power"), ("2028", "base_2028_to_power")):
@@ -329,7 +343,9 @@ def texts(o):
     r27, r28 = rm["reconciled_2027_to_chips"], rm["reconciled_2028_to_power"]
     up = s["bookings_12m"]
     tot = o["money_gw_p50_all_buyers"]
-    up_gw = -up["cut_gw"]["2028"]
+    up_gw = -up["cut_gw_6dp"]["2028"]     # WP108: shown at one decimal from the six-decimal twin
+    mc27, mc28 = -r27["money_change_gw_6dp"], r28["money_change_gw_6dp"]
+    allc = {**s, **c}
 
     def pts(v):
         return int((Decimal(repr(float(v))) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
@@ -355,26 +371,27 @@ def texts(o):
     verdict = [
         ("[I] Together the money tests make a downside that leans both years further toward chips; they turn 2027 only with a "
          "capex choice. Without one (the labs pay only what their plans allow, Oracle builds at its guided pace, neocloud capex "
-         "at its P10), our money falls %.1f GW in 2027 and %.1f GW in 2028 (%s and %s): chips are the limit in %s and %s of "
+         "at its P10), our money falls %s GW in 2027 and %s GW in 2028 (%s and %s): chips are the limit in %s and %s of "
          "base runs (%s and %s now), and the reconciled chance goes from %s to %s in 2027 and from %s to %s in 2028. If "
-         "Alphabet, Amazon, Microsoft and Meta also hold free cash flow at zero in 2028, 2028 money falls %.1f GW (%s; "
-         "reconciled %s). If they start in 2027, 2027 money falls %.1f GW (%s) and the reconciled 2027 chance reaches %s, so "
+         "Alphabet, Amazon, Microsoft and Meta also hold free cash flow at zero in 2028, 2028 money falls %s GW (%s; "
+         "reconciled %s). If they start in 2027, 2027 money falls %s GW (%s) and the reconciled 2027 chance reaches %s, so "
          "2027 turns to chips."
-         % (wk["cut_gw"]["2027"], wk["cut_gw"]["2028"], pc(wk["share_of_money"]["2027"]), pc(wk["share_of_money"]["2028"]),
+         % (f1(wk["cut_gw_6dp"]["2027"]), f1(wk["cut_gw_6dp"]["2028"]), pc(wk["share_of_money"]["2027"]), pc(wk["share_of_money"]["2028"]),
             pc(wk["2027"]["p_chips_bind"]), pc(wk["2028"]["p_chips_bind"]), pc(b["2027"]["p_chips_bind"]), pc(b["2028"]["p_chips_bind"]),
             pc(b["2027"]["reconciled"]), pc(wk["2027"]["reconciled"]), pc(b["2028"]["reconciled"]), pc(wk["2028"]["reconciled"]),
-            d28["cut_gw"]["2028"], pc(d28["share_of_money"]["2028"]), pc(d28["2028"]["reconciled"]),
-            d27["cut_gw"]["2027"], pc(d27["share_of_money"]["2027"]), pc(d27["2027"]["reconciled"]))),
-        ("[I] The money room. By itself, 2027 turns to chips in the reconciled view if our 2027 money falls %.1f GW (%s; US "
-         "chips %+.1f GW). Of the named cases only the free-cash-flow choice from 2027 reaches that, alone (%.1f GW) or in "
-         "the combined case (%.1f GW); the next largest 2027 cut (%s, %.1f GW) falls short. 2028 turns to power only if our 2028 "
-         "money rises %.1f GW (%s; US chips %+.1f GW): the largest named upside, cloud bookings back at the 12-month pace, adds "
-         "%.1f GW (%s of the way; reconciled %s). In the base model no money rise flips either year: at %.1f times our money, "
+            f1(d28["cut_gw_6dp"]["2028"]), pc(d28["share_of_money"]["2028"]), pc(d28["2028"]["reconciled"]),
+            f1(d27["cut_gw_6dp"]["2027"]), pc(d27["share_of_money"]["2027"]), pc(d27["2027"]["reconciled"]))),
+        ("[I] The money room. By itself, 2027 turns to chips in the reconciled view if our 2027 money falls %s GW (%s; US "
+         "chips %+.1f GW). Of the named cases only the free-cash-flow choice from 2027 reaches that, alone (%s GW) or in "
+         "the combined case (%s GW); the next largest 2027 cut (%s, %s GW) falls short. 2028 turns to power only if our 2028 "
+         "money rises %s GW (%s; US chips %+.1f GW): the largest named upside, cloud bookings back at the 12-month pace, adds "
+         "%s GW (%s of the way; reconciled %s). In the base model no money rise flips either year: at %.1f times our money, "
          "chips are still the limit in %s (2027) and %s (2028) of runs, because the physical ceilings bind."
-         % (-r27["money_change_gw"], pc(-r27["money_change_gw"] / tot["2027"]), r27["us_chips_change_gw"],
-            s["fcf_zero_2027_2028"]["cut_gw"]["2027"], d27["cut_gw"]["2027"], short_name, short27[0],
-            r28["money_change_gw"], pc(r28["money_change_gw"] / tot["2028"]), r28["us_chips_change_gw"],
-            up_gw, pc(up_gw / r28["money_change_gw"]), pc(up["2028"]["reconciled"]), P_HIGH,
+         % (f1(mc27), pc(mc27 / tot["2027"]), r27["us_chips_change_gw"],
+            f1(s["fcf_zero_2027_2028"]["cut_gw_6dp"]["2027"]), f1(d27["cut_gw_6dp"]["2027"]), short_name,
+            f1(allc[short27[1]]["cut_gw_6dp"]["2027"]),
+            f1(mc28), pc(mc28 / tot["2028"]), r28["us_chips_change_gw"],
+            f1(up_gw), pc(up_gw / mc28), pc(up["2028"]["reconciled"]), P_HIGH,
             pc(rm["base_2027_to_power"]["p_chips_bind_at_f_high"]), pc(rm["base_2028_to_power"]["p_chips_bind_at_f_high"]))),
         ("[I] Beside the power ladder the two sides are not equal. Each named power shock lowers the reconciled chance that "
          "chips are the limit by %d to %d points in 2027 and by %d to %d points in 2028; each named money shortfall raises it "
@@ -393,8 +410,8 @@ def texts(o):
          "less." % (pts(max(shift(s[k]["2027"]["reconciled"], "2027") for k in ("labs_p90", "neo_p10"))),
                     pts(max(shift(s[k]["2028"]["reconciled"], "2028") for k in ("labs_p90", "neo_p10"))))),
         ("[I] For 2028 the money signal that matters is the upside: the 2028 capex guides (from the second half of 2027) and "
-         "cloud bookings. Our 2028 money would have to rise %.1f GW (%s) to make power the likelier limit; bookings back at the "
-         "12-month pace give %.1f GW of it." % (r28["money_change_gw"], pc(r28["money_change_gw"] / tot["2028"]), up_gw)),
+         "cloud bookings. Our 2028 money would have to rise %s GW (%s) to make power the likelier limit; bookings back at the "
+         "12-month pace give %s GW of it." % (f1(mc28), pc(mc28 / tot["2028"]), f1(up_gw))),
         ("[I] Power stays the main test of both years: PJM's auction (about 22 December), the EIA-860M (23 December) and the "
          "2027 delivery counts (from March 2027) move the call more than any money signal except the 2027 capex choice."),
     ]
@@ -443,7 +460,7 @@ def markdown(o):
     for cid, c in o["singles"].items():
         L.append(row(c["name"], c["test"], c))
     for cid, c in o["combos"].items():
-        L.append(row(c["name"] + " (sum of units %.1f / %.1f GW)" % (c["sum_of_units_gw"]["2027"], c["sum_of_units_gw"]["2028"]),
+        L.append(row(c["name"] + " (sum of units %s / %s GW)" % (f1(c["sum_of_units_gw_6dp"]["2027"]), f1(c["sum_of_units_gw_6dp"]["2028"])),
                      "combined", c))
     L += ["", "Combined cases by buyer (GW, median cut):", ""]
     for cid, c in o["combos"].items():

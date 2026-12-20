@@ -43,7 +43,7 @@ T = pool['total_b']; GB = pool['by_group_b']; gs = pool['group_share_p50']; ps =
 led = {(r['link_id'], r['year']): r for r in LG['rows']}
 base = {r['year']: r for r in G['base']}
 sc = {c: {r['year']: r for r in rows} for c, rows in G['scenarios'].items()}
-suf = D['sufficiency']; pr = D['prices']; fr = D['for_rent_model']; W = D['wafers']; BT = D['bits']; DM = D['demand']
+suf = D['sufficiency']; pr = D['prices_6dp']; fr = D['for_rent_model']; W = D['wafers']; BT = D['bits']; DM = D['demand']   # WP108: prices from the six-decimal display twin
 AC = D['ai_content_per_facility_gw_b']; GS = D['general_servers_five_hyperscalers']; hc = fr['hbm_contract_against_need']
 W25 = D['ws25_2029_2030']; S25 = W25['standard_dram']; H25 = W25['hbm']; N25 = W25['nand']; WF = W25['wafers']
 def pq(x, signed=False):
@@ -306,8 +306,9 @@ md.append("| | 2029 | 2030 |\n|---|---|---|")
 md.append("| DRAM wafer capacity in use, thousand a month | %s | %s |" % tuple("{:,}".format(int(h(WF['total_effective_k_wpm'][y][1]))) for y in ('2029', '2030')))
 md.append("| HBM wafers, thousand a month (2028: %s) | %s | %s |" % (("{:,}".format(int(h(W['hbm_k_wpm']['2028'][1]))),) + tuple("{:,}".format(int(h(WF['hbm_k_wpm'][y][1]))) for y in ('2029', '2030'))))
 md.append("| Wafers left for standard DRAM, growth | %s | %s |" % tuple(sp(WF['standard_growth'][y][1]) for y in ('2029', '2030')))
-md.append("| Standard-DRAM bits on offer at full use, growth | %s (%s to %s) | %s (%s to %s) |" % tuple(sp(S25['supply_full_use_growth'][y][i], 0) for y in ('2029', '2030') for i in (1, 0, 2)))
-md.append("| Standard-DRAM bits wanted at the year-before price, growth | %s (%s to %s) | %s (%s to %s) |" % tuple(sp(S25['wanted_growth_at_last_price'][y][i], 0) for y in ('2029', '2030') for i in (1, 0, 2)))
+# WP108: the growths shown at whole percents read the six-decimal twins (rounded once from the raw values)
+md.append("| Standard-DRAM bits on offer at full use, growth | %s (%s to %s) | %s (%s to %s) |" % tuple(sp(S25['supply_full_use_growth_6dp'][y][i], 0) for y in ('2029', '2030') for i in (1, 0, 2)))
+md.append("| Standard-DRAM bits wanted at the year-before price, growth | %s (%s to %s) | %s (%s to %s) |" % tuple(sp(S25['wanted_growth_at_last_price_6dp'][y][i], 0) for y in ('2029', '2030') for i in (1, 0, 2)))
 md.append("| Bits on offer against bits wanted | %s (%s to %s) | %s (%s to %s) |" % tuple(sp(S25['on_offer_over_wanted_at_last_price'][y][i]) for y in ('2029', '2030') for i in (1, 0, 2)))
 md.append("| Standard-DRAM contract price, 3Q26 = 1 | %s (%s–%s) | %s (%s–%s) |" % tuple(h(S25['price_vs_3q26']['base'][y][i], 2) for y in ('2029', '2030') for i in (1, 0, 2)))
 md.append("| Standard-DRAM operating margin | %s (%s–%s) | %s (%s–%s) |" % tuple(pq(S25['operating_margin']['base'][y][i]) for y in ('2029', '2030') for i in (1, 0, 2)))
@@ -316,9 +317,9 @@ md.append("| NAND contract price, 3Q26 = 1 | %s (%s–%s) | %s (%s–%s) |" % tu
 br = WF['standard_change_2029_bridge_k_wpm_p50']; c25 = W25['checks']; t28 = c25['if_2028_hbm_wafers_had_followed_bits_sold']
 md.append("[I] What the count adds for 2029–2030:")
 md.append("- **2029 is the surplus year.** Three things add wafers for standard DRAM at once: fabs that start in 2028 run for a full year (%sk a month), new adds in 2029 (%sk), and HBM wafers that are freed (%sk), because the HBM need grows more slowly than the makers' plan. Wafers for standard DRAM grow by %s; bits wanted grow by only %s at the year-before price. The price falls by about %s from the 2028 average to clear the market (Omdia: −30%% [F2])." % (
-    br['2028_adds_that_produce_from_2029'], br['2029_adds_in_year'], br['hbm_wafers_freed'], pct(WF['standard_growth']['2029'][1], 1), pct(S25['wanted_growth_at_last_price']['2029'][1]), pct(abs(c25['ours_dram_price_2029_vs_2028'][1]))))
+    br['2028_adds_that_produce_from_2029'], br['2029_adds_in_year'], br['hbm_wafers_freed'], pct(WF['standard_growth']['2029'][1], 1), pct(S25['wanted_growth_at_last_price_6dp']['2029'][1]), pct(abs(c25['ours_dram_price_2029_vs_2028'][1]))))
 md.append("- **2030 stays in surplus, but less.** Wafers for standard DRAM grow by only %s while bits wanted grow by %s, so the surplus narrows to about %s. The price holds near the 2029 level (%s× against %s×)." % (
-    pct(WF['standard_growth']['2030'][1], 1), pct(S25['wanted_growth_at_last_price']['2030'][1]), pct(S25['on_offer_over_wanted_at_last_price']['2030'][1]), h(S25['price_vs_3q26']['base']['2030'][1], 2), h(S25['price_vs_3q26']['base']['2029'][1], 2)))
+    pct(WF['standard_growth']['2030'][1], 1), pct(S25['wanted_growth_at_last_price_6dp']['2030'][1]), pct(S25['on_offer_over_wanted_at_last_price']['2030'][1]), h(S25['price_vs_3q26']['base']['2030'][1], 2), h(S25['price_vs_3q26']['base']['2029'][1], 2)))
 md.append("- **Rent per bit halves; it does not go to zero.** The 3Q26 price is far above cost, so the base still earns an operating margin of about %s on standard DRAM in 2029 (bear case: %s). Rent per bit is %s× the level now and bits sold are %s× the level now, so standard-DRAM rent is $%sB in 2030 against $%sB in 2026." % (
     pq(S25['operating_margin']['base']['2029'][1]), pq(S25['operating_margin']['bear']['2029'][1]), h(L['memory_dram']['spot_index_p50']['2030'], 2), h(vd['2030'], 2), b(L['memory_dram']['rent_path_b']['2030'][1]), b(L['memory_dram']['rent_path_b']['2026'][1])))
 md.append("- **Past downturns, for scale.** Micron's average DRAM price fell by 52%% in fiscal 2009, and its gross margin was −9%% for the year; in 2022 the average DRAM price fell by 31.4%% in 3Q and 34.4%% in 4Q, and the chained falls from peak to trough were about 60%% (2018–2019) and 70%% (2022–2023) [F2, E]. Our base falls by %s from the peak quarter of 2027 to the 2030 average: about the size of the 2009 fall and less than the chained falls, from a much higher margin." % pq(abs(S25['peak_quarter_2027_to_2030_average'][1])))

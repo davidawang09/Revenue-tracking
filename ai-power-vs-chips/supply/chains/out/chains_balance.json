@@ -20,21 +20,21 @@
   "chains": {
    "OpenAI": {
     "dedicated_power_gw": [
-     0.93,
-     1.97,
-     2.5
+     0.925,
+     1.970573,
+     2.497584
     ],
     "dedicated_power_mean": 1.83,
     "chips_gw": [
-     4.32,
-     5.24,
-     6.26
+     4.316399,
+     5.23616,
+     6.259982
     ],
     "chips_mean": 5.27,
     "power_minus_chips_gw": [
-     -4.64,
-     -3.4,
-     -2.27
+     -4.63992,
+     -3.401654,
+     -2.272551
     ],
     "p_power_above_chips": 0.0,
     "idle_dedicated_gw": [
@@ -45,9 +45,9 @@
     "idle_dedicated_mean": 0.0,
     "p_idle_dedicated_above_0_25gw": 0.002,
     "chips_in_pool_gw": [
-     2.27,
-     3.4,
-     4.64
+     2.273455,
+     3.401654,
+     4.63992
     ],
     "homeless_own_chips_gw": [
      0.21,
@@ -60,21 +60,21 @@
    },
    "Anthropic": {
     "dedicated_power_gw": [
-     0.91,
-     1.21,
-     1.45
+     0.910432,
+     1.21021,
+     1.454537
     ],
     "dedicated_power_mean": 1.19,
     "chips_gw": [
-     4.87,
-     5.81,
-     6.85
+     4.868531,
+     5.810198,
+     6.846169
     ],
     "chips_mean": 5.84,
     "power_minus_chips_gw": [
-     -5.7,
-     -4.62,
-     -3.64
+     -5.701997,
+     -4.62037,
+     -3.638028
     ],
     "p_power_above_chips": 0.0,
     "idle_dedicated_gw": [
@@ -85,9 +85,9 @@
     "idle_dedicated_mean": 0.0,
     "p_idle_dedicated_above_0_25gw": 0.0,
     "chips_in_pool_gw": [
-     3.64,
-     4.62,
-     5.7
+     3.638028,
+     4.62037,
+     5.701997
     ],
     "homeless_own_chips_gw": [
      1.06,
@@ -100,21 +100,21 @@
    },
    "xAI": {
     "dedicated_power_gw": [
-     0.3,
-     0.56,
-     0.61
+     0.30268,
+     0.561556,
+     0.611837
     ],
     "dedicated_power_mean": 0.48,
     "chips_gw": [
-     1.33,
-     2.14,
-     3.25
+     1.329603,
+     2.14466,
+     3.251897
     ],
     "chips_mean": 2.23,
     "power_minus_chips_gw": [
-     -2.79,
-     -1.67,
-     -0.82
+     -2.79191,
+     -1.669539,
+     -0.823782
     ],
     "p_power_above_chips": 0.0,
     "idle_dedicated_gw": [
@@ -125,9 +125,9 @@
     "idle_dedicated_mean": 0.0,
     "p_idle_dedicated_above_0_25gw": 0.0,
     "chips_in_pool_gw": [
-     0.82,
-     1.67,
-     2.79
+     0.823782,
+     1.669539,
+     2.79191
     ],
     "homeless_own_chips_gw": [
      0.78,
@@ -361,21 +361,21 @@
   "chains": {
    "OpenAI": {
     "dedicated_power_gw": [
-     3.9,
-     5.84,
-     7.41
+     3.903411,
+     5.838711,
+     7.406668
     ],
     "dedicated_power_mean": 5.73,
     "chips_gw": [
-     8.45,
-     10.44,
-     12.64
+     8.451738,
+     10.44081,
+     12.637255
     ],
     "chips_mean": 10.5,
     "power_minus_chips_gw": [
-     -7.42,
-     -4.69,
-     -2.24
+     -7.418904,
+     -4.691432,
+     -2.243716
     ],
     "p_power_above_chips": 0.005,
     "idle_dedicated_gw": [
@@ -386,9 +386,9 @@
     "idle_dedicated_mean": 0.12,
     "p_idle_dedicated_above_0_25gw": 0.126,
     "chips_in_pool_gw": [
-     2.65,
-     4.71,
-     7.42
+     2.650346,
+     4.709381,
+     7.418904
     ],
     "homeless_own_chips_gw": [
      0.18,
@@ -401,21 +401,21 @@
    },
    "Anthropic": {
     "dedicated_power_gw": [
-     2.48,
-     3.26,
-     3.73
+     2.477799,
+     3.256389,
+     3.73365
     ],
     "dedicated_power_mean": 3.16,
     "chips_gw": [
-     10.53,
-     12.77,
-     15.29
+     10.529744,
+     12.774941,
+     15.29222
     ],
     "chips_mean": 12.85,
     "power_minus_chips_gw": [
-     -12.24,
-     -9.61,
-     -7.26
+     -12.23887,
+     -9.606756,
+     -7.259336
     ],
     "p_power_above_chips": 0.0,
     "idle_dedicated_gw": [
@@ -426,9 +426,9 @@
     "idle_dedicated_mean": 0.0,
     "p_idle_dedicated_above_0_25gw": 0.0,
     "chips_in_pool_gw": [
-     7.26,
-     9.61,
-     12.24
+     7.259336,
+     9.606756,
+     12.23887
     ],
     "homeless_own_chips_gw": [
      3.39,
@@ -441,21 +441,21 @@
    },
    "xAI": {
     "dedicated_power_gw": [
-     0.54,
-     0.58,
-     0.62
+     0.535735,
+     0.578428,
+     0.616879
     ],
     "dedicated_power_mean": 0.57,
     "chips_gw": [
-     2.82,
-     4.29,
-     6.12
+     2.81867,
+     4.292102,
+     6.124262
     ],
     "chips_mean": 4.39,
     "power_minus_chips_gw": [
-     -5.56,
-     -3.72,
-     -2.25
+     -5.558644,
+     -3.721412,
+     -2.246626
     ],
     "p_power_above_chips": 0.0,
     "idle_dedicated_gw": [
@@ -466,9 +466,9 @@
     "idle_dedicated_mean": 0.0,
     "p_idle_dedicated_above_0_25gw": 0.0,
     "chips_in_pool_gw": [
-     2.25,
-     3.72,
-     5.56
+     2.246626,
+     3.721412,
+     5.558644
     ],
     "homeless_own_chips_gw": [
      2.17,
@@ -1304,19 +1304,19 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.4,
+      "power_minus_chips_p50": -3.401654,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.73
      },
      "Anthropic": {
-      "power_minus_chips_p50": -4.62,
+      "power_minus_chips_p50": -4.62037,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.64
      },
      "xAI": {
-      "power_minus_chips_p50": -1.67,
+      "power_minus_chips_p50": -1.669539,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.7
@@ -1366,19 +1366,19 @@
     "idle_dedicated_total_p90": 0.44,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -4.69,
+      "power_minus_chips_p50": -4.691432,
       "p_power_above_chips": 0.005,
       "idle_dedicated_mean": 0.12,
       "homeless_own_chips_mean": 1.05
      },
      "Anthropic": {
-      "power_minus_chips_p50": -9.61,
+      "power_minus_chips_p50": -9.606756,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 4.94
      },
      "xAI": {
-      "power_minus_chips_p50": -3.72,
+      "power_minus_chips_p50": -3.721412,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 3.74
@@ -1430,19 +1430,19 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.4,
+      "power_minus_chips_p50": -3.401654,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.75
      },
      "Anthropic": {
-      "power_minus_chips_p50": -4.62,
+      "power_minus_chips_p50": -4.62037,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.64
      },
      "xAI": {
-      "power_minus_chips_p50": -1.67,
+      "power_minus_chips_p50": -1.669539,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.7
@@ -1492,19 +1492,19 @@
     "idle_dedicated_total_p90": 1.02,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -4.69,
+      "power_minus_chips_p50": -4.691432,
       "p_power_above_chips": 0.005,
       "idle_dedicated_mean": 0.26,
       "homeless_own_chips_mean": 1.5
      },
      "Anthropic": {
-      "power_minus_chips_p50": -9.61,
+      "power_minus_chips_p50": -9.606756,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 4.94
      },
      "xAI": {
-      "power_minus_chips_p50": -3.72,
+      "power_minus_chips_p50": -3.721412,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 3.74
@@ -1556,19 +1556,19 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.4,
+      "power_minus_chips_p50": -3.401654,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.01,
       "homeless_own_chips_mean": 0.73
      },
      "Anthropic": {
-      "power_minus_chips_p50": -4.62,
+      "power_minus_chips_p50": -4.62037,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.64
      },
      "xAI": {
-      "power_minus_chips_p50": -1.67,
+      "power_minus_chips_p50": -1.669539,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.7
@@ -1618,19 +1618,19 @@
     "idle_dedicated_total_p90": 1.48,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -4.69,
+      "power_minus_chips_p50": -4.691432,
       "p_power_above_chips": 0.005,
       "idle_dedicated_mean": 0.44,
       "homeless_own_chips_mean": 1.05
      },
      "Anthropic": {
-      "power_minus_chips_p50": -9.61,
+      "power_minus_chips_p50": -9.606756,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 4.94
      },
      "xAI": {
-      "power_minus_chips_p50": -3.72,
+      "power_minus_chips_p50": -3.721412,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 3.74
@@ -1682,19 +1682,19 @@
     "idle_dedicated_total_p90": 0.08,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.4,
+      "power_minus_chips_p50": -3.401654,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.02,
       "homeless_own_chips_mean": 0.75
      },
      "Anthropic": {
-      "power_minus_chips_p50": -4.62,
+      "power_minus_chips_p50": -4.62037,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.64
      },
      "xAI": {
-      "power_minus_chips_p50": -1.67,
+      "power_minus_chips_p50": -1.669539,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.7
@@ -1744,19 +1744,19 @@
     "idle_dedicated_total_p90": 2.13,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -4.69,
+      "power_minus_chips_p50": -4.691432,
       "p_power_above_chips": 0.005,
       "idle_dedicated_mean": 0.88,
       "homeless_own_chips_mean": 1.5
      },
      "Anthropic": {
-      "power_minus_chips_p50": -9.61,
+      "power_minus_chips_p50": -9.606756,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 4.94
      },
      "xAI": {
-      "power_minus_chips_p50": -3.72,
+      "power_minus_chips_p50": -3.721412,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 3.74
@@ -1808,19 +1808,19 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.4,
+      "power_minus_chips_p50": -3.401654,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.73
      },
      "Anthropic": {
-      "power_minus_chips_p50": -4.39,
+      "power_minus_chips_p50": -4.390541,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.64
      },
      "xAI": {
-      "power_minus_chips_p50": -0.6,
+      "power_minus_chips_p50": -0.602214,
       "p_power_above_chips": 0.007,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.59
@@ -1870,19 +1870,19 @@
     "idle_dedicated_total_p90": 0.54,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -4.69,
+      "power_minus_chips_p50": -4.691432,
       "p_power_above_chips": 0.005,
       "idle_dedicated_mean": 0.14,
       "homeless_own_chips_mean": 1.05
      },
      "Anthropic": {
-      "power_minus_chips_p50": -9.16,
+      "power_minus_chips_p50": -9.157099,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 4.94
      },
      "xAI": {
-      "power_minus_chips_p50": -1.63,
+      "power_minus_chips_p50": -1.631006,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.59
@@ -1934,19 +1934,19 @@
     "idle_dedicated_total_p90": 0.02,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -1.81,
+      "power_minus_chips_p50": -1.810494,
       "p_power_above_chips": 0.002,
       "idle_dedicated_mean": 0.02,
       "homeless_own_chips_mean": 0.31
      },
      "Anthropic": {
-      "power_minus_chips_p50": -4.62,
+      "power_minus_chips_p50": -4.62037,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.64
      },
      "xAI": {
-      "power_minus_chips_p50": -1.67,
+      "power_minus_chips_p50": -1.669539,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.7
@@ -1996,19 +1996,19 @@
     "idle_dedicated_total_p90": 1.58,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -1.53,
+      "power_minus_chips_p50": -1.533036,
       "p_power_above_chips": 0.165,
       "idle_dedicated_mean": 0.46,
       "homeless_own_chips_mean": 0.39
      },
      "Anthropic": {
-      "power_minus_chips_p50": -9.61,
+      "power_minus_chips_p50": -9.606756,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 4.94
      },
      "xAI": {
-      "power_minus_chips_p50": -3.72,
+      "power_minus_chips_p50": -3.721412,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 3.74
@@ -2060,19 +2060,19 @@
     "idle_dedicated_total_p90": 0.14,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -1.81,
+      "power_minus_chips_p50": -1.810494,
       "p_power_above_chips": 0.002,
       "idle_dedicated_mean": 0.04,
       "homeless_own_chips_mean": 0.39
      },
      "Anthropic": {
-      "power_minus_chips_p50": -4.62,
+      "power_minus_chips_p50": -4.62037,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.64
      },
      "xAI": {
-      "power_minus_chips_p50": -1.67,
+      "power_minus_chips_p50": -1.669539,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.7
@@ -2122,19 +2122,19 @@
     "idle_dedicated_total_p90": 1.84,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -1.53,
+      "power_minus_chips_p50": -1.533036,
       "p_power_above_chips": 0.165,
       "idle_dedicated_mean": 0.61,
       "homeless_own_chips_mean": 0.73
      },
      "Anthropic": {
-      "power_minus_chips_p50": -9.61,
+      "power_minus_chips_p50": -9.606756,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 4.94
      },
      "xAI": {
-      "power_minus_chips_p50": -3.72,
+      "power_minus_chips_p50": -3.721412,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 3.74
@@ -2186,19 +2186,19 @@
     "idle_dedicated_total_p90": 0.18,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -1.81,
+      "power_minus_chips_p50": -1.810494,
       "p_power_above_chips": 0.002,
       "idle_dedicated_mean": 0.05,
       "homeless_own_chips_mean": 0.31
      },
      "Anthropic": {
-      "power_minus_chips_p50": -2.88,
+      "power_minus_chips_p50": -2.875069,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.88
      },
      "xAI": {
-      "power_minus_chips_p50": -1.03,
+      "power_minus_chips_p50": -1.026036,
       "p_power_above_chips": 0.003,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.05
@@ -2248,19 +2248,19 @@
     "idle_dedicated_total_p90": 1.97,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -1.53,
+      "power_minus_chips_p50": -1.533036,
       "p_power_above_chips": 0.165,
       "idle_dedicated_mean": 0.68,
       "homeless_own_chips_mean": 0.39
      },
      "Anthropic": {
-      "power_minus_chips_p50": -5.76,
+      "power_minus_chips_p50": -5.760203,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 3.02
      },
      "xAI": {
-      "power_minus_chips_p50": -2.43,
+      "power_minus_chips_p50": -2.433595,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 2.45
@@ -2312,19 +2312,19 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.4,
+      "power_minus_chips_p50": -3.401654,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.73
      },
      "Anthropic": {
-      "power_minus_chips_p50": -4.62,
+      "power_minus_chips_p50": -4.62037,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.64
      },
      "xAI": {
-      "power_minus_chips_p50": -1.67,
+      "power_minus_chips_p50": -1.669539,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.7
@@ -2374,19 +2374,19 @@
     "idle_dedicated_total_p90": 2.24,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.13,
+      "power_minus_chips_p50": -3.126415,
       "p_power_above_chips": 0.061,
       "idle_dedicated_mean": 0.71,
       "homeless_own_chips_mean": 0.77
      },
      "Anthropic": {
-      "power_minus_chips_p50": -9.61,
+      "power_minus_chips_p50": -9.606756,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 4.94
      },
      "xAI": {
-      "power_minus_chips_p50": -3.72,
+      "power_minus_chips_p50": -3.721412,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 3.74
@@ -2438,19 +2438,19 @@
     "idle_dedicated_total_p90": 0.43,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -2.08,
+      "power_minus_chips_p50": -2.084808,
       "p_power_above_chips": 0.001,
       "idle_dedicated_mean": 0.11,
       "homeless_own_chips_mean": 0.43
      },
      "Anthropic": {
-      "power_minus_chips_p50": -4.59,
+      "power_minus_chips_p50": -4.593976,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.65
      },
      "xAI": {
-      "power_minus_chips_p50": -1.57,
+      "power_minus_chips_p50": -1.565694,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.6
@@ -2500,19 +2500,19 @@
     "idle_dedicated_total_p90": 3.61,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -1.01,
+      "power_minus_chips_p50": -1.010912,
       "p_power_above_chips": 0.273,
       "idle_dedicated_mean": 1.99,
       "homeless_own_chips_mean": 0.64
      },
      "Anthropic": {
-      "power_minus_chips_p50": -9.54,
+      "power_minus_chips_p50": -9.542654,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 5.02
      },
      "xAI": {
-      "power_minus_chips_p50": -3.71,
+      "power_minus_chips_p50": -3.712973,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 3.73
@@ -2564,19 +2564,19 @@
     "idle_dedicated_total_p90": 0.0,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -3.4,
+      "power_minus_chips_p50": -3.401654,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 0.73
      },
      "Anthropic": {
-      "power_minus_chips_p50": -4.62,
+      "power_minus_chips_p50": -4.62037,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.64
      },
      "xAI": {
-      "power_minus_chips_p50": -1.67,
+      "power_minus_chips_p50": -1.669539,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 1.7
@@ -2626,19 +2626,19 @@
     "idle_dedicated_total_p90": 0.74,
     "chains": {
      "OpenAI": {
-      "power_minus_chips_p50": -4.69,
+      "power_minus_chips_p50": -4.691432,
       "p_power_above_chips": 0.005,
       "idle_dedicated_mean": 0.18,
       "homeless_own_chips_mean": 1.05
      },
      "Anthropic": {
-      "power_minus_chips_p50": -8.32,
+      "power_minus_chips_p50": -8.320167,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 3.66
      },
      "xAI": {
-      "power_minus_chips_p50": -3.72,
+      "power_minus_chips_p50": -3.721412,
       "p_power_above_chips": 0.0,
       "idle_dedicated_mean": 0.0,
       "homeless_own_chips_mean": 3.74
@@ -2698,19 +2698,19 @@
      "idle_dedicated_total_p90": 0.0,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -3.4,
+       "power_minus_chips_p50": -3.401654,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 0.73
       },
       "Anthropic": {
-       "power_minus_chips_p50": -4.62,
+       "power_minus_chips_p50": -4.62037,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.64
       },
       "xAI": {
-       "power_minus_chips_p50": -1.67,
+       "power_minus_chips_p50": -1.669539,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.7
@@ -2760,19 +2760,19 @@
      "idle_dedicated_total_p90": 0.44,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -4.69,
+       "power_minus_chips_p50": -4.691432,
        "p_power_above_chips": 0.005,
        "idle_dedicated_mean": 0.12,
        "homeless_own_chips_mean": 1.05
       },
       "Anthropic": {
-       "power_minus_chips_p50": -9.61,
+       "power_minus_chips_p50": -9.606756,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 4.94
       },
       "xAI": {
-       "power_minus_chips_p50": -3.72,
+       "power_minus_chips_p50": -3.721412,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 3.74
@@ -2846,19 +2846,19 @@
      "idle_dedicated_total_p90": 0.0,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -3.4,
+       "power_minus_chips_p50": -3.401654,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 0.73
       },
       "Anthropic": {
-       "power_minus_chips_p50": -4.62,
+       "power_minus_chips_p50": -4.62037,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.64
       },
       "xAI": {
-       "power_minus_chips_p50": -1.67,
+       "power_minus_chips_p50": -1.669539,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.7
@@ -2908,19 +2908,19 @@
      "idle_dedicated_total_p90": 0.44,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -4.69,
+       "power_minus_chips_p50": -4.691432,
        "p_power_above_chips": 0.005,
        "idle_dedicated_mean": 0.12,
        "homeless_own_chips_mean": 1.05
       },
       "Anthropic": {
-       "power_minus_chips_p50": -9.61,
+       "power_minus_chips_p50": -9.606756,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 4.94
       },
       "xAI": {
-       "power_minus_chips_p50": -3.72,
+       "power_minus_chips_p50": -3.721412,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 3.74
@@ -2990,19 +2990,19 @@
      "idle_dedicated_total_p90": 0.0,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -3.4,
+       "power_minus_chips_p50": -3.401654,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 0.73
       },
       "Anthropic": {
-       "power_minus_chips_p50": -4.62,
+       "power_minus_chips_p50": -4.62037,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.64
       },
       "xAI": {
-       "power_minus_chips_p50": -1.67,
+       "power_minus_chips_p50": -1.669539,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.7
@@ -3052,19 +3052,19 @@
      "idle_dedicated_total_p90": 0.44,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -4.69,
+       "power_minus_chips_p50": -4.691432,
        "p_power_above_chips": 0.005,
        "idle_dedicated_mean": 0.12,
        "homeless_own_chips_mean": 1.05
       },
       "Anthropic": {
-       "power_minus_chips_p50": -9.61,
+       "power_minus_chips_p50": -9.606756,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 4.94
       },
       "xAI": {
-       "power_minus_chips_p50": -3.72,
+       "power_minus_chips_p50": -3.721412,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 3.74
@@ -3127,19 +3127,19 @@
      "idle_dedicated_total_p90": 0.0,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -3.4,
+       "power_minus_chips_p50": -3.401654,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 0.73
       },
       "Anthropic": {
-       "power_minus_chips_p50": -4.62,
+       "power_minus_chips_p50": -4.62037,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.64
       },
       "xAI": {
-       "power_minus_chips_p50": -1.67,
+       "power_minus_chips_p50": -1.669539,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.7
@@ -3189,19 +3189,19 @@
      "idle_dedicated_total_p90": 0.44,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -4.69,
+       "power_minus_chips_p50": -4.691432,
        "p_power_above_chips": 0.005,
        "idle_dedicated_mean": 0.12,
        "homeless_own_chips_mean": 1.05
       },
       "Anthropic": {
-       "power_minus_chips_p50": -9.61,
+       "power_minus_chips_p50": -9.606756,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 4.94
       },
       "xAI": {
-       "power_minus_chips_p50": -3.72,
+       "power_minus_chips_p50": -3.721412,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 3.74
@@ -3262,19 +3262,19 @@
      "idle_dedicated_total_p90": 0.0,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -3.4,
+       "power_minus_chips_p50": -3.401654,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 0.73
       },
       "Anthropic": {
-       "power_minus_chips_p50": -4.62,
+       "power_minus_chips_p50": -4.62037,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.64
       },
       "xAI": {
-       "power_minus_chips_p50": -1.67,
+       "power_minus_chips_p50": -1.669539,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.7
@@ -3324,19 +3324,19 @@
      "idle_dedicated_total_p90": 0.44,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -4.69,
+       "power_minus_chips_p50": -4.691432,
        "p_power_above_chips": 0.005,
        "idle_dedicated_mean": 0.12,
        "homeless_own_chips_mean": 1.05
       },
       "Anthropic": {
-       "power_minus_chips_p50": -9.61,
+       "power_minus_chips_p50": -9.606756,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 4.94
       },
       "xAI": {
-       "power_minus_chips_p50": -3.72,
+       "power_minus_chips_p50": -3.721412,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 3.74
@@ -3395,19 +3395,19 @@
      "idle_dedicated_total_p90": 0.0,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -3.4,
+       "power_minus_chips_p50": -3.401654,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 0.73
       },
       "Anthropic": {
-       "power_minus_chips_p50": -4.62,
+       "power_minus_chips_p50": -4.62037,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.64
       },
       "xAI": {
-       "power_minus_chips_p50": -1.67,
+       "power_minus_chips_p50": -1.669539,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.7
@@ -3457,19 +3457,19 @@
      "idle_dedicated_total_p90": 0.44,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -4.69,
+       "power_minus_chips_p50": -4.691432,
        "p_power_above_chips": 0.005,
        "idle_dedicated_mean": 0.12,
        "homeless_own_chips_mean": 1.05
       },
       "Anthropic": {
-       "power_minus_chips_p50": -9.61,
+       "power_minus_chips_p50": -9.606756,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 4.94
       },
       "xAI": {
-       "power_minus_chips_p50": -3.72,
+       "power_minus_chips_p50": -3.721412,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 3.74
@@ -3528,19 +3528,19 @@
      "idle_dedicated_total_p90": 0.0,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -3.4,
+       "power_minus_chips_p50": -3.401654,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 0.73
       },
       "Anthropic": {
-       "power_minus_chips_p50": -4.62,
+       "power_minus_chips_p50": -4.62037,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.64
       },
       "xAI": {
-       "power_minus_chips_p50": -1.67,
+       "power_minus_chips_p50": -1.669539,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 1.7
@@ -3590,19 +3590,19 @@
      "idle_dedicated_total_p90": 0.44,
      "chains": {
       "OpenAI": {
-       "power_minus_chips_p50": -4.69,
+       "power_minus_chips_p50": -4.691432,
        "p_power_above_chips": 0.005,
        "idle_dedicated_mean": 0.12,
        "homeless_own_chips_mean": 1.05
       },
       "Anthropic": {
-       "power_minus_chips_p50": -9.61,
+       "power_minus_chips_p50": -9.606756,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 4.94
       },
       "xAI": {
-       "power_minus_chips_p50": -3.72,
+       "power_minus_chips_p50": -3.721412,
        "p_power_above_chips": 0.0,
        "idle_dedicated_mean": 0.0,
        "homeless_own_chips_mean": 3.74

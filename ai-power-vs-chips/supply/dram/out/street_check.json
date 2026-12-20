@@ -110,6 +110,12 @@
   "makers": 1.025,
   "half": 0.5
  },
+ "dram_2028_over_2027_by_case_6dp": {
+  "base": 0.812033,
+  "bear": 0.701666,
+  "makers": 1.024619,
+  "half": 0.5
+ },
  "micron": {
   "shares_b": 1.1488,
   "f_net_income_per_op": 0.8659,
@@ -781,7 +787,8 @@
   "dram_price_fy2030": {
    "base_avg_vs_3q26": 0.565,
    "at_implied_eps_vs_3q26": 0.285,
-   "at_implied_eps_vs_2027_avg": -0.764
+   "at_implied_eps_vs_2027_avg": -0.764,
+   "at_implied_eps_vs_3q26_6dp": 0.284878
   },
   "value_per_share": {
    "normal": {

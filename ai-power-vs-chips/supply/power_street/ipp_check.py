@@ -531,7 +531,13 @@ def signed(x, n=1):
 
 
 P2930_LABEL = next(d for d in DYS if d["dy"] == "2029/30")["label"]
-gain = {co: RAW[co]["irr"]["ours_p50"] - RAW[co]["irr"]["k0"] for co in CO}
+def gap_shown(a, b, n=1):
+    """A shown difference in points: the difference of the two shown percents (WP108, the WP43 rule), so 11.4%
+    against 10.2% reads +1.2, not the +1.3 of the raw difference."""
+    d = Decimal(hu(100 * a, n)) - Decimal(hu(100 * b, n))
+    return ("+" if d >= 0 else "-") + str(abs(d))
+
+
 most = max(CO, key=lambda co: RAW[co]["stake_share"])
 k_priv = PRIVATE["rough_k_private_range"]
 near0 = [CO[co]["name"] for co in CO if -1.0 <= RAW[co]["k_at_hurdle"] < 0.25]
@@ -549,7 +555,7 @@ L = ["# PJM plant owners: what the share prices pay for, against our capacity pa
      "## Result (E)", "",
      "- The return at today's price if the rent model's P50 holds after the collar (k = %s), against a return to normal "
      "(k = 0): %s." % (K_OURS["p50"], "; ".join("%s %s against %s (%s points)" % (
-         CO[co]["name"], ip(RAW[co]["irr"]["ours_p50"]), ip(RAW[co]["irr"]["k0"]), signed(100 * gain[co])) for co in CO)),
+         CO[co]["name"], ip(RAW[co]["irr"]["ours_p50"]), ip(RAW[co]["irr"]["k0"]), gap_shown(RAW[co]["irr"]["ours_p50"], RAW[co]["irr"]["k0"])) for co in CO)),
      "- What each price pays for at a %s cost of equity: %s." % (pct(HURDLE, 0), "; ".join(
          "%s k = %s (%s)" % (CO[co]["name"], hu(RAW[co]["k_at_hurdle"], 2), k_reading(RAW[co]["k_at_hurdle"])) for co in CO)),
      "- Most exposed: %s. The capacity rent is %s of its 2027 cash flow, and %s of its market value rests on the rent "

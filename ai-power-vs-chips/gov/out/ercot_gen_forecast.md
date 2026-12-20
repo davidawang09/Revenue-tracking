@@ -57,7 +57,7 @@ Published December 2025 margins (F), protocol / SB6 curtailment: summer 2027 net
 | Type | Planned MW | In service | Still due by June 2027 | Now after June 2027 | Not found |
 |---|---|---|---|---|---|
 | thermal | 1,335 | 1,054 (79%) | 172 (13%) | 0 (0%) | 109 (8%) |
-| storage | 13,237 | 6,355 (48%) | 1,232 (9%) | 4,318 (33%) | 1,331 (10%) |
+| storage | 13,236 | 6,355 (48%) | 1,232 (9%) | 4,318 (33%) | 1,331 (10%) |
 | solar | 14,857 | 5,482 (37%) | 2,513 (17%) | 5,640 (38%) | 1,223 (8%) |
 | wind | 1,340 | 882 (66%) | 0 (0%) | 459 (34%) | 0 (0%) |
 | storage_solar_wind | 29,434 | 12,719 (43%) | 3,745 (13%) | 10,416 (35%) | 2,554 (9%) |

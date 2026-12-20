@@ -37,6 +37,7 @@ Storage: 4 decimals (the rounding rule of WP93). Text is built from the raw valu
 import json, math, os, sys
 import numpy as np
 from statistics import NormalDist
+from decimal import Decimal, ROUND_HALF_UP
 
 root, out_path, md_path = sys.argv[1:4]
 
@@ -73,8 +74,28 @@ JOINT_G = [None, 1000.0, 1100.0, 1200.0, 1300.0]
 JOINT_R = [None, 20.0, 23.0, 26.0, 29.0]
 
 
+class Stored(float):
+    """WP108: a four-decimal store that keeps the raw value it came from. json writes the stored value and the sums
+    below use it as before; the markdown rounds once from .raw (0.6350 from 0.634975 shows 63%, not 64%)."""
+    __slots__ = ("raw",)
+
+
 def r4(x):
-    return None if x is None else round(float(x) + 0.0, 4)
+    if x is None:
+        return None
+    s = Stored(round(float(x) + 0.0, 4))
+    s.raw = getattr(x, "raw", float(x))
+    return s
+
+
+def _raw(x):
+    """The raw value behind a store (WP108), as a Decimal."""
+    return Decimal(repr(float(getattr(x, "raw", x))))
+
+
+def _hu(d, places):
+    q = d.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+    return abs(q) if q == 0 else q
 
 
 def nscore(x):
@@ -416,8 +437,10 @@ GRID_A = [800.0 + 25.0 * i for i in range(29)]       # $800B-1,500B
 
 
 def pcx(x):
-    """Percent with one decimal near the 50% line, where a whole number would mislead."""
-    return "%.1f%%" % (int(x * 1000 + 0.5 + 1e-9) / 10) if 0.495 <= x < 0.505 else "%d%%" % int(x * 100 + 0.5 + 1e-9)
+    """Percent with one decimal near the 50% line (a value that a whole number would show as 50%), where a whole
+    number would mislead. Rounded half up once from the raw value, and the line is judged on the raw value (WP108)."""
+    d = _raw(x) * 100
+    return "%s%%" % _hu(d, 1 if Decimal("49.5") <= d < Decimal("50.5") else 0)
 
 
 def illinois(f, a, b, fa, fb, tol=0.1):
@@ -632,15 +655,17 @@ json.dump(OUT, open(out_path, "w", encoding="utf-8"), indent=1, ensure_ascii=Fal
 
 
 def pc(x):
-    """Percent, half-up; one more digit when the value sits on a rounding edge."""
-    v = x * 100
-    if abs(v - (int(v) + 0.5)) < 0.051:
-        return "%.1f%%" % (int(v * 10 + 0.5 + 1e-9) / 10)
-    return "%d%%" % int(v + 0.5)
+    """Percent, rounded half up once from the raw value (WP108). A value near a rounding edge (its one-decimal
+    rounding is x.5) shows that one decimal, as this file always has; the edge is now judged on the raw value."""
+    d = _raw(x) * 100
+    d1 = _hu(d, 1)
+    if abs(d1) % 1 == Decimal("0.5"):
+        return "%s%%" % d1
+    return "%s%%" % _hu(d, 0)
 
 
 def bn(x):
-    return "-" if x is None else "$%sB" % format(int(x + 0.5 + 1e-9), ",")
+    return "-" if x is None else "$%sB" % format(int(_hu(_raw(x), 0)), ",")
 
 
 NAMES = {"low": "low (memory tax, substrates short)", "ours": "ours", "money_x1_3": "money x 1.3", "at_capacity": "at capacity",

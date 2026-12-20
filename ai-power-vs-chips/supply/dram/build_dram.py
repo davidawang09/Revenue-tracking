@@ -167,6 +167,7 @@ def yr_avg(idx, y):
 
 cd = d(PR["cost_decline_per_year"])
 price_out, rent_mult, cn = {}, {}, {}             # cn: cost share and normal margin by product, kept for WS25
+price_out_6dp = {}                                # WP108: the same price block at six decimals, for display only
 for prod, key, block in (("standard_dram", "standard_dram_qoq", PR["standard_dram_qoq"]), ("nand", "nand_qoq", PR["nand_qoq"])):
     c0 = d(PR["cost_share_of_price_now"][prod])
     n0 = d(PR["normal_margin"][prod])
@@ -176,14 +177,20 @@ for prod, key, block in (("standard_dram", "standard_dram_qoq", PR["standard_dra
         a27, a28 = yr_avg(idx, 2027), yr_avg(idx, 2028)
         r27 = (a27 * (1 - n0) - c0 * (1 - cd) ** 1.0) / ((1 - n0) - c0)
         r28 = (a28 * (1 - n0) - c0 * (1 - cd) ** 2.0) / ((1 - n0) - c0)
-        price_out["%s_%s" % (prod, name)] = {
-            "index_by_quarter_p50": {k: round(med(idx[k]), 3) for k in QS},
-            "avg_2027_vs_3q26": q(a27, 3), "avg_2028_vs_3q26": q(a28, 3),
-            "exit_2027_vs_3q26": q(idx["4Q27"], 3), "exit_2028_vs_3q26": q(idx["4Q28"], 3),
-            "avg_2028_vs_avg_2027": q(a28 / a27, 3),
-            "rent_per_bit_2027_vs_now": q(r27, 2), "rent_per_bit_2028_vs_now": q(r28, 2),
-            "operating_margin_2028_p50": round(med(1 - c0 * (1 - cd) ** 2.0 / a28), 3),
-        }
+        def _pblock(n3, n2):
+            return {
+                "index_by_quarter_p50": {k: round(med(idx[k]), n3) for k in QS},
+                "avg_2027_vs_3q26": q(a27, n3), "avg_2028_vs_3q26": q(a28, n3),
+                "exit_2027_vs_3q26": q(idx["4Q27"], n3), "exit_2028_vs_3q26": q(idx["4Q28"], n3),
+                "avg_2028_vs_avg_2027": q(a28 / a27, n3),
+                "rent_per_bit_2027_vs_now": q(r27, n2), "rent_per_bit_2028_vs_now": q(r28, n2),
+                "operating_margin_2028_p50": round(med(1 - c0 * (1 - cd) ** 2.0 / a28), n3),
+            }
+        price_out["%s_%s" % (prod, name)] = _pblock(3, 2)
+        # WP108: the scripts that compute with these keep the block above; the doc generators show the
+        # six-decimal twin, so each shown number is rounded once from the run (four decimals still
+        # rounded twice where a run sat within 0.00005 of an edge, e.g. 1.124954 -> 1.1250 -> 1.13)
+        price_out_6dp["%s_%s" % (prod, name)] = _pblock(6, 6)
         rent_mult["%s_%s" % (prod, name)] = (a27, a28, idx)
 # HBM: yearly contracts
 c0h, n0h = d(PR["cost_share_of_price_now"]["hbm"]), d(PR["normal_margin"]["hbm"])
@@ -625,6 +632,11 @@ ws25_out = {
         "supply_full_use_growth": {str(y): q(B25["sup"][y] / B25["sup"][y - 1] - 1, 3) for y in Y25},
         "on_offer_over_wanted_at_last_price": {str(y): q(B25["offer"][y] / B25["W"][y] - 1, 3) for y in Y25},
         "wanted_growth_at_last_price": {"2029": q(B25["W"][2029] / (std_ship[2028]) - 1, 3), "2030": q(B25["W"][2030] / B25["sold"][2029] - 1, 3)},
+        # WP108: six-decimal twins for the rent tab, which shows these growths at whole percents (a 3-decimal store on an
+        # edge, such as 0.025 for 0.0245, would read one point high)
+        "supply_full_use_growth_6dp": {str(y): q(B25["sup"][y] / B25["sup"][y - 1] - 1, 6) for y in Y25},
+        "wanted_growth_at_last_price_6dp": {"2029": q(B25["W"][2029] / (std_ship[2028]) - 1, 6),
+                                            "2030": q(B25["W"][2030] / B25["sold"][2029] - 1, 6)},
         "price_vs_3q26": {c: yy(R25[c]["p"], 3) for c in R25},
         "price_change_vs_year_before": {c: {str(y): q(R25[c]["p"][y] / R25[c]["p"][y - 1] - 1, 3) for y in Y25} for c in R25},
         "average_price_with_lta_floor": {c: yy(R25[c]["pav"], 3) for c in R25},
@@ -737,6 +749,7 @@ out = {
         "outside_views": P["outside_views"]["dram_sufficiency"],
     },
     "prices": price_out,
+    "prices_6dp": price_out_6dp,
     "ai_content_per_facility_gw_b": {
         "hbm_gb_per_facility_kw": {str(y): round(med(gbkw_d[y]), 1) for y in YRS},
         "hbm_usd_gb": {str(y): q(hp[y], 1) for y in YRS},

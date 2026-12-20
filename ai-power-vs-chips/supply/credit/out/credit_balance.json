@@ -5009,11 +5009,11 @@
  "chart_expected_cost_b": {
   "2026": {
    "chips_by_group_mean_b": {
-    "ig4": 7.87,
-    "oracle": 2.31,
-    "neo": 4.88,
-    "labs": 2.04,
-    "other": 0.56
+    "ig4": 7.865069,
+    "oracle": 2.313782,
+    "neo": 4.884453,
+    "labs": 2.039636,
+    "other": 0.56408
    },
    "power_by_group_mean_b": {
     "ig4": 0.0,
@@ -5034,11 +5034,11 @@
   },
   "2027": {
    "chips_by_group_mean_b": {
-    "ig4": 15.09,
-    "oracle": 3.35,
-    "neo": 10.6,
-    "labs": 6.03,
-    "other": 0.96
+    "ig4": 15.092223,
+    "oracle": 3.353269,
+    "neo": 10.601227,
+    "labs": 6.033007,
+    "other": 0.963293
    },
    "power_by_group_mean_b": {
     "ig4": 0.0,
@@ -5059,18 +5059,18 @@
   },
   "2028": {
    "chips_by_group_mean_b": {
-    "ig4": 12.03,
-    "oracle": 2.67,
-    "neo": 8.45,
-    "labs": 4.81,
-    "other": 0.77
+    "ig4": 12.033237,
+    "oracle": 2.673976,
+    "neo": 8.452665,
+    "labs": 4.809816,
+    "other": 0.767946
    },
    "power_by_group_mean_b": {
-    "ig4": 5.38,
-    "oracle": 1.8,
-    "neo": 1.61,
-    "labs": 0.83,
-    "other": 1.22
+    "ig4": 5.383057,
+    "oracle": 1.795831,
+    "neo": 1.609357,
+    "labs": 0.829812,
+    "other": 1.220306
    },
    "chips_total_p50_b": 12.4,
    "chips_total_p90_b": 88.3,
@@ -5084,18 +5084,18 @@
   },
   "2029": {
    "chips_by_group_mean_b": {
-    "ig4": 7.54,
-    "oracle": 1.68,
-    "neo": 5.3,
-    "labs": 3.01,
-    "other": 0.48
+    "ig4": 7.537985,
+    "oracle": 1.67545,
+    "neo": 5.298697,
+    "labs": 3.013067,
+    "other": 0.48121
    },
    "power_by_group_mean_b": {
-    "ig4": 14.92,
-    "oracle": 5.12,
-    "neo": 4.5,
-    "labs": 2.34,
-    "other": 3.44
+    "ig4": 14.923766,
+    "oracle": 5.124338,
+    "neo": 4.497785,
+    "labs": 2.338544,
+    "other": 3.436934
    },
    "chips_total_p50_b": 0.0,
    "chips_total_p90_b": 70.0,
@@ -5109,18 +5109,18 @@
   },
   "2030": {
    "chips_by_group_mean_b": {
-    "ig4": 6.02,
-    "oracle": 1.34,
-    "neo": 4.24,
-    "labs": 2.41,
-    "other": 0.38
+    "ig4": 6.022658,
+    "oracle": 1.338796,
+    "neo": 4.2369,
+    "labs": 2.407216,
+    "other": 0.384569
    },
    "power_by_group_mean_b": {
-    "ig4": 21.07,
-    "oracle": 7.27,
-    "neo": 6.35,
-    "labs": 3.3,
-    "other": 4.87
+    "ig4": 21.068901,
+    "oracle": 7.274812,
+    "neo": 6.345984,
+    "labs": 3.304939,
+    "other": 4.87003
    },
    "chips_total_p50_b": 0.0,
    "chips_total_p90_b": 51.3,
@@ -6230,11 +6230,11 @@
     "chart_expected_cost_b": {
      "2026": {
       "chips_by_group_mean_b": {
-       "ig4": 7.87,
-       "oracle": 2.31,
-       "neo": 4.88,
-       "labs": 2.04,
-       "other": 0.56
+       "ig4": 7.865069,
+       "oracle": 2.313782,
+       "neo": 4.884453,
+       "labs": 2.039636,
+       "other": 0.56408
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -6255,11 +6255,11 @@
      },
      "2027": {
       "chips_by_group_mean_b": {
-       "ig4": 15.09,
-       "oracle": 3.35,
-       "neo": 10.6,
-       "labs": 6.03,
-       "other": 0.96
+       "ig4": 15.092223,
+       "oracle": 3.353269,
+       "neo": 10.601227,
+       "labs": 6.033007,
+       "other": 0.963293
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -6280,18 +6280,18 @@
      },
      "2028": {
       "chips_by_group_mean_b": {
-       "ig4": 12.03,
-       "oracle": 2.67,
-       "neo": 8.45,
-       "labs": 4.81,
-       "other": 0.77
+       "ig4": 12.033237,
+       "oracle": 2.673976,
+       "neo": 8.452665,
+       "labs": 4.809816,
+       "other": 0.767946
       },
       "power_by_group_mean_b": {
-       "ig4": 5.38,
-       "oracle": 1.8,
-       "neo": 1.61,
-       "labs": 0.83,
-       "other": 1.22
+       "ig4": 5.383057,
+       "oracle": 1.795831,
+       "neo": 1.609357,
+       "labs": 0.829812,
+       "other": 1.220306
       },
       "chips_total_p50_b": 12.4,
       "chips_total_p90_b": 88.3,
@@ -6305,18 +6305,18 @@
      },
      "2029": {
       "chips_by_group_mean_b": {
-       "ig4": 7.54,
-       "oracle": 1.68,
-       "neo": 5.3,
-       "labs": 3.01,
-       "other": 0.48
+       "ig4": 7.537985,
+       "oracle": 1.67545,
+       "neo": 5.298697,
+       "labs": 3.013067,
+       "other": 0.48121
       },
       "power_by_group_mean_b": {
-       "ig4": 14.92,
-       "oracle": 5.12,
-       "neo": 4.5,
-       "labs": 2.34,
-       "other": 3.44
+       "ig4": 14.923766,
+       "oracle": 5.124338,
+       "neo": 4.497785,
+       "labs": 2.338544,
+       "other": 3.436934
       },
       "chips_total_p50_b": 0.0,
       "chips_total_p90_b": 70.0,
@@ -6330,18 +6330,18 @@
      },
      "2030": {
       "chips_by_group_mean_b": {
-       "ig4": 6.02,
-       "oracle": 1.34,
-       "neo": 4.24,
-       "labs": 2.41,
-       "other": 0.38
+       "ig4": 6.022658,
+       "oracle": 1.338796,
+       "neo": 4.2369,
+       "labs": 2.407216,
+       "other": 0.384569
       },
       "power_by_group_mean_b": {
-       "ig4": 21.07,
-       "oracle": 7.27,
-       "neo": 6.35,
-       "labs": 3.3,
-       "other": 4.87
+       "ig4": 21.068901,
+       "oracle": 7.274812,
+       "neo": 6.345984,
+       "labs": 3.304939,
+       "other": 4.87003
       },
       "chips_total_p50_b": 0.0,
       "chips_total_p90_b": 51.3,
@@ -6950,11 +6950,11 @@
     "chart_expected_cost_b": {
      "2026": {
       "chips_by_group_mean_b": {
-       "ig4": 7.89,
-       "oracle": 2.32,
-       "neo": 4.9,
-       "labs": 2.05,
-       "other": 0.57
+       "ig4": 7.888765,
+       "oracle": 2.320726,
+       "neo": 4.899841,
+       "labs": 2.046045,
+       "other": 0.565829
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -6975,11 +6975,11 @@
      },
      "2027": {
       "chips_by_group_mean_b": {
-       "ig4": 19.04,
-       "oracle": 4.23,
-       "neo": 13.37,
-       "labs": 7.61,
-       "other": 1.22
+       "ig4": 19.036308,
+       "oracle": 4.229084,
+       "neo": 13.373095,
+       "labs": 7.610721,
+       "other": 1.215046
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -7000,18 +7000,18 @@
      },
      "2028": {
       "chips_by_group_mean_b": {
-       "ig4": 26.0,
-       "oracle": 5.78,
-       "neo": 18.26,
-       "labs": 10.39,
-       "other": 1.66
+       "ig4": 25.997739,
+       "oracle": 5.775181,
+       "neo": 18.263448,
+       "labs": 10.394763,
+       "other": 1.659372
       },
       "power_by_group_mean_b": {
-       "ig4": 4.42,
-       "oracle": 1.47,
-       "neo": 1.31,
-       "labs": 0.67,
-       "other": 1.01
+       "ig4": 4.422087,
+       "oracle": 1.467177,
+       "neo": 1.311074,
+       "labs": 0.673674,
+       "other": 1.006831
       },
       "chips_total_p50_b": 37.2,
       "chips_total_p90_b": 164.1,
@@ -7025,18 +7025,18 @@
      },
      "2029": {
       "chips_by_group_mean_b": {
-       "ig4": 30.4,
-       "oracle": 6.75,
-       "neo": 21.36,
-       "labs": 12.16,
-       "other": 1.94
+       "ig4": 30.403129,
+       "oracle": 6.753018,
+       "neo": 21.361557,
+       "labs": 12.157,
+       "other": 1.940882
       },
       "power_by_group_mean_b": {
-       "ig4": 10.9,
-       "oracle": 3.72,
-       "neo": 3.27,
-       "labs": 1.69,
-       "other": 2.51
+       "ig4": 10.900881,
+       "oracle": 3.717249,
+       "neo": 3.267989,
+       "labs": 1.693903,
+       "other": 2.512566
       },
       "chips_total_p50_b": 19.7,
       "chips_total_p90_b": 220.8,
@@ -7050,18 +7050,18 @@
      },
      "2030": {
       "chips_by_group_mean_b": {
-       "ig4": 33.77,
-       "oracle": 7.5,
-       "neo": 23.73,
-       "labs": 13.5,
-       "other": 2.16
+       "ig4": 33.769954,
+       "oracle": 7.499941,
+       "neo": 23.728519,
+       "labs": 13.502651,
+       "other": 2.155837
       },
       "power_by_group_mean_b": {
-       "ig4": 14.98,
-       "oracle": 5.14,
-       "neo": 4.49,
-       "labs": 2.33,
-       "other": 3.46
+       "ig4": 14.977466,
+       "oracle": 5.135602,
+       "neo": 4.494442,
+       "labs": 2.334414,
+       "other": 3.462336
       },
       "chips_total_p50_b": 5.5,
       "chips_total_p90_b": 260.6,
@@ -7666,11 +7666,11 @@
     "chart_expected_cost_b": {
      "2026": {
       "chips_by_group_mean_b": {
-       "ig4": 7.79,
-       "oracle": 2.29,
-       "neo": 4.84,
-       "labs": 2.02,
-       "other": 0.56
+       "ig4": 7.788332,
+       "oracle": 2.291121,
+       "neo": 4.837148,
+       "labs": 2.020036,
+       "other": 0.558641
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -7691,11 +7691,11 @@
      },
      "2027": {
       "chips_by_group_mean_b": {
-       "ig4": 22.28,
-       "oracle": 4.95,
-       "neo": 15.65,
-       "labs": 8.91,
-       "other": 1.42
+       "ig4": 22.281338,
+       "oracle": 4.95026,
+       "neo": 15.653223,
+       "labs": 8.908719,
+       "other": 1.422448
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -7716,18 +7716,18 @@
      },
      "2028": {
       "chips_by_group_mean_b": {
-       "ig4": 37.81,
-       "oracle": 8.4,
-       "neo": 26.56,
-       "labs": 15.12,
-       "other": 2.41
+       "ig4": 37.807771,
+       "oracle": 8.399266,
+       "neo": 26.561394,
+       "labs": 15.117356,
+       "other": 2.413685
       },
       "power_by_group_mean_b": {
-       "ig4": 4.24,
-       "oracle": 1.41,
-       "neo": 1.25,
-       "labs": 0.64,
-       "other": 0.97
+       "ig4": 4.238086,
+       "oracle": 1.414568,
+       "neo": 1.247829,
+       "labs": 0.638659,
+       "other": 0.971207
       },
       "chips_total_p50_b": 82.6,
       "chips_total_p90_b": 199.6,
@@ -7741,18 +7741,18 @@
      },
      "2029": {
       "chips_by_group_mean_b": {
-       "ig4": 50.03,
-       "oracle": 11.11,
-       "neo": 35.15,
-       "labs": 20.0,
-       "other": 3.19
+       "ig4": 50.028079,
+       "oracle": 11.112936,
+       "neo": 35.148582,
+       "labs": 20.003639,
+       "other": 3.193997
       },
       "power_by_group_mean_b": {
-       "ig4": 9.66,
-       "oracle": 3.3,
-       "neo": 2.88,
-       "labs": 1.49,
-       "other": 2.24
+       "ig4": 9.662898,
+       "oracle": 3.302422,
+       "neo": 2.880736,
+       "labs": 1.485584,
+       "other": 2.237111
       },
       "chips_total_p50_b": 102.4,
       "chips_total_p90_b": 280.7,
@@ -7766,18 +7766,18 @@
      },
      "2030": {
       "chips_by_group_mean_b": {
-       "ig4": 58.23,
-       "oracle": 12.93,
-       "neo": 40.91,
-       "labs": 23.28,
-       "other": 3.72
+       "ig4": 58.231273,
+       "oracle": 12.934443,
+       "neo": 40.912519,
+       "labs": 23.282684,
+       "other": 3.717684
       },
       "power_by_group_mean_b": {
-       "ig4": 12.91,
-       "oracle": 4.44,
-       "neo": 3.86,
-       "labs": 1.99,
-       "other": 3.0
+       "ig4": 12.913784,
+       "oracle": 4.436341,
+       "neo": 3.857911,
+       "labs": 1.993932,
+       "other": 2.99796
       },
       "chips_total_p50_b": 112.6,
       "chips_total_p90_b": 339.7,
@@ -8386,11 +8386,11 @@
     "chart_expected_cost_b": {
      "2026": {
       "chips_by_group_mean_b": {
-       "ig4": 7.0,
-       "oracle": 2.06,
-       "neo": 4.35,
-       "labs": 1.82,
-       "other": 0.5
+       "ig4": 6.998149,
+       "oracle": 2.058871,
+       "neo": 4.346625,
+       "labs": 1.815223,
+       "other": 0.502031
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -8411,11 +8411,11 @@
      },
      "2027": {
       "chips_by_group_mean_b": {
-       "ig4": 18.27,
-       "oracle": 4.06,
-       "neo": 12.83,
-       "labs": 7.3,
-       "other": 1.17
+       "ig4": 18.267706,
+       "oracle": 4.058247,
+       "neo": 12.833901,
+       "labs": 7.304391,
+       "other": 1.166367
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -8436,18 +8436,18 @@
      },
      "2028": {
       "chips_by_group_mean_b": {
-       "ig4": 28.17,
-       "oracle": 6.26,
-       "neo": 19.79,
-       "labs": 11.27,
-       "other": 1.8
+       "ig4": 28.173705,
+       "oracle": 6.258118,
+       "neo": 19.794566,
+       "labs": 11.266461,
+       "other": 1.798837
       },
       "power_by_group_mean_b": {
-       "ig4": 8.65,
-       "oracle": 2.89,
-       "neo": 2.54,
-       "labs": 1.31,
-       "other": 1.98
+       "ig4": 8.648229,
+       "oracle": 2.887718,
+       "neo": 2.538556,
+       "labs": 1.305208,
+       "other": 1.98469
       },
       "chips_total_p50_b": 35.2,
       "chips_total_p90_b": 184.3,
@@ -8461,18 +8461,18 @@
      },
      "2029": {
       "chips_by_group_mean_b": {
-       "ig4": 35.82,
-       "oracle": 7.96,
-       "neo": 25.17,
-       "labs": 14.33,
-       "other": 2.29
+       "ig4": 35.824028,
+       "oracle": 7.956746,
+       "neo": 25.171432,
+       "labs": 14.325996,
+       "other": 2.287337
       },
       "power_by_group_mean_b": {
-       "ig4": 19.53,
-       "oracle": 6.67,
-       "neo": 5.8,
-       "labs": 3.0,
-       "other": 4.53
+       "ig4": 19.530972,
+       "oracle": 6.672007,
+       "neo": 5.798256,
+       "labs": 3.001739,
+       "other": 4.526196
       },
       "chips_total_p50_b": 20.4,
       "chips_total_p90_b": 256.0,
@@ -8486,18 +8486,18 @@
      },
      "2030": {
       "chips_by_group_mean_b": {
-       "ig4": 41.29,
-       "oracle": 9.17,
-       "neo": 29.01,
-       "labs": 16.51,
-       "other": 2.64
+       "ig4": 41.286117,
+       "oracle": 9.169175,
+       "neo": 29.008803,
+       "labs": 16.509013,
+       "other": 2.63606
       },
       "power_by_group_mean_b": {
-       "ig4": 25.89,
-       "oracle": 8.89,
-       "neo": 7.7,
-       "labs": 3.99,
-       "other": 6.01
+       "ig4": 25.88991,
+       "oracle": 8.888091,
+       "neo": 7.701578,
+       "labs": 3.993212,
+       "other": 6.01425
       },
       "chips_total_p50_b": 7.0,
       "chips_total_p90_b": 307.8,
@@ -9094,11 +9094,11 @@
     "chart_expected_cost_b": {
      "2026": {
       "chips_by_group_mean_b": {
-       "ig4": 7.28,
-       "oracle": 2.14,
-       "neo": 4.52,
-       "labs": 1.89,
-       "other": 0.52
+       "ig4": 7.278424,
+       "oracle": 2.141364,
+       "neo": 4.5208,
+       "labs": 1.887624,
+       "other": 0.522036
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -9119,11 +9119,11 @@
      },
      "2027": {
       "chips_by_group_mean_b": {
-       "ig4": 13.87,
-       "oracle": 3.08,
-       "neo": 9.75,
-       "labs": 5.55,
-       "other": 0.89
+       "ig4": 13.873628,
+       "oracle": 3.082843,
+       "neo": 9.746527,
+       "labs": 5.546485,
+       "other": 0.885552
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -9144,18 +9144,18 @@
      },
      "2028": {
       "chips_by_group_mean_b": {
-       "ig4": 11.12,
-       "oracle": 2.47,
-       "neo": 7.81,
-       "labs": 4.44,
-       "other": 0.71
+       "ig4": 11.115266,
+       "oracle": 2.470283,
+       "neo": 7.808639,
+       "labs": 4.443569,
+       "other": 0.70943
       },
       "power_by_group_mean_b": {
-       "ig4": 7.67,
-       "oracle": 2.56,
-       "neo": 2.27,
-       "labs": 1.17,
-       "other": 1.75
+       "ig4": 7.673596,
+       "oracle": 2.555068,
+       "neo": 2.271298,
+       "labs": 1.167162,
+       "other": 1.750431
       },
       "chips_total_p50_b": 8.9,
       "chips_total_p90_b": 84.7,
@@ -9169,18 +9169,18 @@
      },
      "2029": {
       "chips_by_group_mean_b": {
-       "ig4": 7.16,
-       "oracle": 1.59,
-       "neo": 5.03,
-       "labs": 2.86,
-       "other": 0.46
+       "ig4": 7.158375,
+       "oracle": 1.591278,
+       "neo": 5.032423,
+       "labs": 2.861704,
+       "other": 0.457103
       },
       "power_by_group_mean_b": {
-       "ig4": 19.65,
-       "oracle": 6.72,
-       "neo": 5.88,
-       "labs": 3.05,
-       "other": 4.54
+       "ig4": 19.647009,
+       "oracle": 6.721952,
+       "neo": 5.87719,
+       "labs": 3.045948,
+       "other": 4.539985
       },
       "chips_total_p50_b": 0.0,
       "chips_total_p90_b": 66.6,
@@ -9194,18 +9194,18 @@
      },
      "2030": {
       "chips_by_group_mean_b": {
-       "ig4": 5.8,
-       "oracle": 1.29,
-       "neo": 4.08,
-       "labs": 2.32,
-       "other": 0.37
+       "ig4": 5.799454,
+       "oracle": 1.289551,
+       "neo": 4.08008,
+       "labs": 2.318249,
+       "other": 0.370441
       },
       "power_by_group_mean_b": {
-       "ig4": 27.05,
-       "oracle": 9.31,
-       "neo": 8.1,
-       "labs": 4.2,
-       "other": 6.27
+       "ig4": 27.052786,
+       "oracle": 9.306177,
+       "neo": 8.09685,
+       "labs": 4.203968,
+       "other": 6.269347
       },
       "chips_total_p50_b": 0.0,
       "chips_total_p90_b": 48.2,
@@ -9802,11 +9802,11 @@
     "chart_expected_cost_b": {
      "2026": {
       "chips_by_group_mean_b": {
-       "ig4": 7.28,
-       "oracle": 2.14,
-       "neo": 4.52,
-       "labs": 1.89,
-       "other": 0.52
+       "ig4": 7.278424,
+       "oracle": 2.141364,
+       "neo": 4.5208,
+       "labs": 1.887624,
+       "other": 0.522036
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -9827,11 +9827,11 @@
      },
      "2027": {
       "chips_by_group_mean_b": {
-       "ig4": 15.56,
-       "oracle": 3.46,
-       "neo": 10.93,
-       "labs": 6.22,
-       "other": 0.99
+       "ig4": 15.555996,
+       "oracle": 3.456623,
+       "neo": 10.928299,
+       "labs": 6.219002,
+       "other": 0.992882
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -9852,18 +9852,18 @@
      },
      "2028": {
       "chips_by_group_mean_b": {
-       "ig4": 17.67,
-       "oracle": 3.93,
-       "neo": 12.42,
-       "labs": 7.07,
-       "other": 1.13
+       "ig4": 17.673242,
+       "oracle": 3.927703,
+       "neo": 12.415435,
+       "labs": 7.065698,
+       "other": 1.127968
       },
       "power_by_group_mean_b": {
-       "ig4": 5.34,
-       "oracle": 1.77,
-       "neo": 1.59,
-       "labs": 0.81,
-       "other": 1.21
+       "ig4": 5.33586,
+       "oracle": 1.773031,
+       "neo": 1.58641,
+       "labs": 0.813261,
+       "other": 1.213566
       },
       "chips_total_p50_b": 20.4,
       "chips_total_p90_b": 119.5,
@@ -9877,18 +9877,18 @@
      },
      "2029": {
       "chips_by_group_mean_b": {
-       "ig4": 17.85,
-       "oracle": 3.97,
-       "neo": 12.54,
-       "labs": 7.13,
-       "other": 1.14
+       "ig4": 17.846007,
+       "oracle": 3.96639,
+       "neo": 12.53938,
+       "labs": 7.134366,
+       "other": 1.139149
       },
       "power_by_group_mean_b": {
-       "ig4": 12.44,
-       "oracle": 4.24,
-       "neo": 3.74,
-       "labs": 1.93,
-       "other": 2.86
+       "ig4": 12.443082,
+       "oracle": 4.240166,
+       "neo": 3.744008,
+       "labs": 1.934657,
+       "other": 2.862735
       },
       "chips_total_p50_b": 2.9,
       "chips_total_p90_b": 142.1,
@@ -9902,18 +9902,18 @@
      },
      "2030": {
       "chips_by_group_mean_b": {
-       "ig4": 18.18,
-       "oracle": 4.04,
-       "neo": 12.78,
-       "labs": 7.27,
-       "other": 1.16
+       "ig4": 18.1796,
+       "oracle": 4.040127,
+       "neo": 12.775347,
+       "labs": 7.266462,
+       "other": 1.160458
       },
       "power_by_group_mean_b": {
-       "ig4": 16.88,
-       "oracle": 5.79,
-       "neo": 5.08,
-       "labs": 2.64,
-       "other": 3.9
+       "ig4": 16.880822,
+       "oracle": 5.790522,
+       "neo": 5.084429,
+       "labs": 2.635039,
+       "other": 3.897343
       },
       "chips_total_p50_b": 0.0,
       "chips_total_p90_b": 157.5,
@@ -10508,11 +10508,11 @@
     "chart_expected_cost_b": {
      "2026": {
       "chips_by_group_mean_b": {
-       "ig4": 9.01,
-       "oracle": 2.65,
-       "neo": 5.6,
-       "labs": 2.34,
-       "other": 0.65
+       "ig4": 9.013043,
+       "oracle": 2.651352,
+       "neo": 5.59734,
+       "labs": 2.337349,
+       "other": 0.646447
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -10533,11 +10533,11 @@
      },
      "2027": {
       "chips_by_group_mean_b": {
-       "ig4": 28.56,
-       "oracle": 6.35,
-       "neo": 20.06,
-       "labs": 11.42,
-       "other": 1.82
+       "ig4": 28.560487,
+       "oracle": 6.345239,
+       "neo": 20.062489,
+       "labs": 11.416965,
+       "other": 1.823384
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -10558,18 +10558,18 @@
      },
      "2028": {
       "chips_by_group_mean_b": {
-       "ig4": 54.84,
-       "oracle": 12.18,
-       "neo": 38.52,
-       "labs": 21.92,
-       "other": 3.5
+       "ig4": 54.836281,
+       "oracle": 12.183014,
+       "neo": 38.519392,
+       "labs": 21.921067,
+       "other": 3.501229
       },
       "power_by_group_mean_b": {
-       "ig4": 0.17,
-       "oracle": 0.06,
-       "neo": 0.05,
-       "labs": 0.03,
-       "other": 0.04
+       "ig4": 0.169064,
+       "oracle": 0.055363,
+       "neo": 0.052555,
+       "labs": 0.026757,
+       "other": 0.037064
       },
       "chips_total_p50_b": 130.9,
       "chips_total_p90_b": 224.4,
@@ -10583,18 +10583,18 @@
      },
      "2029": {
       "chips_by_group_mean_b": {
-       "ig4": 78.0,
-       "oracle": 17.33,
-       "neo": 54.79,
-       "labs": 31.18,
-       "other": 4.98
+       "ig4": 78.000527,
+       "oracle": 17.328751,
+       "neo": 54.792104,
+       "labs": 31.180471,
+       "other": 4.980473
       },
       "power_by_group_mean_b": {
-       "ig4": 0.24,
-       "oracle": 0.08,
-       "neo": 0.08,
-       "labs": 0.04,
-       "other": 0.05
+       "ig4": 0.235413,
+       "oracle": 0.079692,
+       "neo": 0.076829,
+       "labs": 0.039394,
+       "other": 0.052003
       },
       "chips_total_p50_b": 184.3,
       "chips_total_p90_b": 320.9,
@@ -10608,18 +10608,18 @@
      },
      "2030": {
       "chips_by_group_mean_b": {
-       "ig4": 93.38,
-       "oracle": 20.74,
-       "neo": 65.6,
-       "labs": 37.33,
-       "other": 5.96
+       "ig4": 93.383918,
+       "oracle": 20.744964,
+       "neo": 65.598995,
+       "labs": 37.327541,
+       "other": 5.962647
       },
       "power_by_group_mean_b": {
-       "ig4": 0.37,
-       "oracle": 0.13,
-       "neo": 0.12,
-       "labs": 0.06,
-       "other": 0.08
+       "ig4": 0.368505,
+       "oracle": 0.126142,
+       "neo": 0.119755,
+       "labs": 0.062013,
+       "other": 0.082628
       },
       "chips_total_p50_b": 219.4,
       "chips_total_p90_b": 391.7,
@@ -11214,11 +11214,11 @@
     "chart_expected_cost_b": {
      "2026": {
       "chips_by_group_mean_b": {
-       "ig4": 9.01,
-       "oracle": 2.65,
-       "neo": 5.6,
-       "labs": 2.34,
-       "other": 0.65
+       "ig4": 9.013043,
+       "oracle": 2.651352,
+       "neo": 5.59734,
+       "labs": 2.337349,
+       "other": 0.646447
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -11239,11 +11239,11 @@
      },
      "2027": {
       "chips_by_group_mean_b": {
-       "ig4": 26.03,
-       "oracle": 5.78,
-       "neo": 18.29,
-       "labs": 10.41,
-       "other": 1.66
+       "ig4": 26.031703,
+       "oracle": 5.783431,
+       "neo": 18.28641,
+       "labs": 10.406384,
+       "other": 1.661958
       },
       "power_by_group_mean_b": {
        "ig4": 0.0,
@@ -11264,18 +11264,18 @@
      },
      "2028": {
       "chips_by_group_mean_b": {
-       "ig4": 42.47,
-       "oracle": 9.44,
-       "neo": 29.84,
-       "labs": 16.98,
-       "other": 2.71
+       "ig4": 42.473029,
+       "oracle": 9.43611,
+       "neo": 29.835285,
+       "labs": 16.97898,
+       "other": 2.711851
       },
       "power_by_group_mean_b": {
-       "ig4": 0.45,
-       "oracle": 0.15,
-       "neo": 0.14,
-       "labs": 0.07,
-       "other": 0.1
+       "ig4": 0.451719,
+       "oracle": 0.149394,
+       "neo": 0.140273,
+       "labs": 0.071571,
+       "other": 0.100273
       },
       "chips_total_p50_b": 99.5,
       "chips_total_p90_b": 191.5,
@@ -11289,18 +11289,18 @@
      },
      "2029": {
       "chips_by_group_mean_b": {
-       "ig4": 53.37,
-       "oracle": 11.86,
-       "neo": 37.49,
-       "labs": 21.33,
-       "other": 3.41
+       "ig4": 53.366123,
+       "oracle": 11.855281,
+       "neo": 37.487168,
+       "labs": 21.332775,
+       "other": 3.407482
       },
       "power_by_group_mean_b": {
-       "ig4": 1.04,
-       "oracle": 0.36,
-       "neo": 0.33,
-       "labs": 0.17,
-       "other": 0.23
+       "ig4": 1.038504,
+       "oracle": 0.355689,
+       "neo": 0.328361,
+       "labs": 0.169789,
+       "other": 0.233997
       },
       "chips_total_p50_b": 122.5,
       "chips_total_p90_b": 254.2,
@@ -11314,18 +11314,18 @@
      },
      "2030": {
       "chips_by_group_mean_b": {
-       "ig4": 60.25,
-       "oracle": 13.38,
-       "neo": 42.32,
-       "labs": 24.08,
-       "other": 3.85
+       "ig4": 60.248955,
+       "oracle": 13.382979,
+       "neo": 42.320469,
+       "labs": 24.081797,
+       "other": 3.846676
       },
       "power_by_group_mean_b": {
-       "ig4": 1.66,
-       "oracle": 0.57,
-       "neo": 0.52,
-       "labs": 0.27,
-       "other": 0.38
+       "ig4": 1.660917,
+       "oracle": 0.574875,
+       "neo": 0.523551,
+       "labs": 0.272791,
+       "other": 0.376942
       },
       "chips_total_p50_b": 135.7,
       "chips_total_p90_b": 300.9,
@@ -11953,11 +11953,11 @@
      "chart_expected_cost_b": {
       "2026": {
        "chips_by_group_mean_b": {
-        "ig4": 8.01,
-        "oracle": 2.36,
-        "neo": 4.97,
-        "labs": 2.08,
-        "other": 0.57
+        "ig4": 8.010929,
+        "oracle": 2.356584,
+        "neo": 4.974959,
+        "labs": 2.077434,
+        "other": 0.574556
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -11978,11 +11978,11 @@
       },
       "2027": {
        "chips_by_group_mean_b": {
-        "ig4": 14.87,
-        "oracle": 3.3,
-        "neo": 10.45,
-        "labs": 5.95,
-        "other": 0.95
+        "ig4": 14.873239,
+        "oracle": 3.304767,
+        "neo": 10.447788,
+        "labs": 5.945873,
+        "other": 0.94933
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -12003,18 +12003,18 @@
       },
       "2028": {
        "chips_by_group_mean_b": {
-        "ig4": 12.61,
-        "oracle": 2.8,
-        "neo": 8.86,
-        "labs": 5.04,
-        "other": 0.8
+        "ig4": 12.607366,
+        "oracle": 2.801945,
+        "neo": 8.856494,
+        "labs": 5.040363,
+        "other": 0.804666
        },
        "power_by_group_mean_b": {
-        "ig4": 5.32,
-        "oracle": 1.77,
-        "neo": 1.59,
-        "labs": 0.82,
-        "other": 1.2
+        "ig4": 5.31524,
+        "oracle": 1.77205,
+        "neo": 1.590326,
+        "labs": 0.8195,
+        "other": 1.203565
        },
        "chips_total_p50_b": 10.7,
        "chips_total_p90_b": 94.7,
@@ -12028,18 +12028,18 @@
       },
       "2029": {
        "chips_by_group_mean_b": {
-        "ig4": 10.06,
-        "oracle": 2.24,
-        "neo": 7.07,
-        "labs": 4.02,
-        "other": 0.64
+        "ig4": 10.057645,
+        "oracle": 2.235499,
+        "neo": 7.068953,
+        "labs": 4.021456,
+        "other": 0.642173
        },
        "power_by_group_mean_b": {
-        "ig4": 13.59,
-        "oracle": 4.66,
-        "neo": 4.1,
-        "labs": 2.13,
-        "other": 3.12
+        "ig4": 13.594891,
+        "oracle": 4.656183,
+        "neo": 4.102434,
+        "labs": 2.130951,
+        "other": 3.122727
        },
        "chips_total_p50_b": 0.0,
        "chips_total_p90_b": 94.0,
@@ -12053,18 +12053,18 @@
       },
       "2030": {
        "chips_by_group_mean_b": {
-        "ig4": 9.37,
-        "oracle": 2.08,
-        "neo": 6.59,
-        "labs": 3.75,
-        "other": 0.6
+        "ig4": 9.373127,
+        "oracle": 2.083275,
+        "neo": 6.591124,
+        "labs": 3.747281,
+        "other": 0.598506
        },
        "power_by_group_mean_b": {
-        "ig4": 18.93,
-        "oracle": 6.53,
-        "neo": 5.71,
-        "labs": 2.97,
-        "other": 4.37
+        "ig4": 18.926121,
+        "oracle": 6.525152,
+        "neo": 5.711017,
+        "labs": 2.972792,
+        "other": 4.365521
        },
        "chips_total_p50_b": 0.0,
        "chips_total_p90_b": 90.8,
@@ -12942,11 +12942,11 @@
      "chart_expected_cost_b": {
       "2026": {
        "chips_by_group_mean_b": {
-        "ig4": 9.04,
-        "oracle": 2.66,
-        "neo": 5.61,
-        "labs": 2.34,
-        "other": 0.65
+        "ig4": 9.036582,
+        "oracle": 2.658343,
+        "neo": 5.612012,
+        "labs": 2.343478,
+        "other": 0.64814
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -12967,11 +12967,11 @@
       },
       "2027": {
        "chips_by_group_mean_b": {
-        "ig4": 25.7,
-        "oracle": 5.71,
-        "neo": 18.05,
-        "labs": 10.27,
-        "other": 1.64
+        "ig4": 25.698417,
+        "oracle": 5.709911,
+        "neo": 18.052456,
+        "labs": 10.273109,
+        "other": 1.640629
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -12992,18 +12992,18 @@
       },
       "2028": {
        "chips_by_group_mean_b": {
-        "ig4": 32.1,
-        "oracle": 7.13,
-        "neo": 22.55,
-        "labs": 12.83,
-        "other": 2.05
+        "ig4": 32.095654,
+        "oracle": 7.131738,
+        "neo": 22.547011,
+        "labs": 12.831342,
+        "other": 2.049114
        },
        "power_by_group_mean_b": {
-        "ig4": 1.36,
-        "oracle": 0.45,
-        "neo": 0.42,
-        "labs": 0.21,
-        "other": 0.3
+        "ig4": 1.358174,
+        "oracle": 0.450881,
+        "neo": 0.418802,
+        "labs": 0.21473,
+        "other": 0.302499
        },
        "chips_total_p50_b": 67.5,
        "chips_total_p90_b": 159.7,
@@ -13017,18 +13017,18 @@
       },
       "2029": {
        "chips_by_group_mean_b": {
-        "ig4": 24.76,
-        "oracle": 5.5,
-        "neo": 17.4,
-        "labs": 9.9,
-        "other": 1.58
+        "ig4": 24.764219,
+        "oracle": 5.502682,
+        "neo": 17.399145,
+        "labs": 9.900874,
+        "other": 1.580951
        },
        "power_by_group_mean_b": {
-        "ig4": 6.87,
-        "oracle": 2.39,
-        "neo": 2.12,
-        "labs": 1.1,
-        "other": 1.58
+        "ig4": 6.871981,
+        "oracle": 2.389204,
+        "neo": 2.116513,
+        "labs": 1.103487,
+        "other": 1.578196
        },
        "chips_total_p50_b": 28.8,
        "chips_total_p90_b": 169.7,
@@ -13042,18 +13042,18 @@
       },
       "2030": {
        "chips_by_group_mean_b": {
-        "ig4": 19.24,
-        "oracle": 4.27,
-        "neo": 13.52,
-        "labs": 7.69,
-        "other": 1.23
+        "ig4": 19.23686,
+        "oracle": 4.27412,
+        "neo": 13.518896,
+        "labs": 7.690019,
+        "other": 1.227927
        },
        "power_by_group_mean_b": {
-        "ig4": 12.1,
-        "oracle": 4.23,
-        "neo": 3.7,
-        "labs": 1.93,
-        "other": 2.8
+        "ig4": 12.103304,
+        "oracle": 4.229366,
+        "neo": 3.701257,
+        "labs": 1.934146,
+        "other": 2.797514
        },
        "chips_total_p50_b": 0.0,
        "chips_total_p90_b": 167.6,
@@ -13931,11 +13931,11 @@
      "chart_expected_cost_b": {
       "2026": {
        "chips_by_group_mean_b": {
-        "ig4": 9.6,
-        "oracle": 2.83,
-        "neo": 5.96,
-        "labs": 2.49,
-        "other": 0.69
+        "ig4": 9.603193,
+        "oracle": 2.825056,
+        "neo": 5.963954,
+        "labs": 2.490449,
+        "other": 0.68879
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -13956,11 +13956,11 @@
       },
       "2027": {
        "chips_by_group_mean_b": {
-        "ig4": 32.49,
-        "oracle": 7.22,
-        "neo": 22.82,
-        "labs": 12.99,
-        "other": 2.07
+        "ig4": 32.489059,
+        "oracle": 7.218727,
+        "neo": 22.823656,
+        "labs": 12.988358,
+        "other": 2.074311
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -13981,18 +13981,18 @@
       },
       "2028": {
        "chips_by_group_mean_b": {
-        "ig4": 48.67,
-        "oracle": 10.81,
-        "neo": 34.19,
-        "labs": 19.46,
-        "other": 3.11
+        "ig4": 48.670954,
+        "oracle": 10.81446,
+        "neo": 34.190742,
+        "labs": 19.457564,
+        "other": 3.107592
        },
        "power_by_group_mean_b": {
-        "ig4": 0.32,
-        "oracle": 0.11,
-        "neo": 0.1,
-        "labs": 0.05,
-        "other": 0.07
+        "ig4": 0.319522,
+        "oracle": 0.105395,
+        "neo": 0.101878,
+        "labs": 0.051929,
+        "other": 0.070077
        },
        "chips_total_p50_b": 115.8,
        "chips_total_p90_b": 198.4,
@@ -14006,18 +14006,18 @@
       },
       "2029": {
        "chips_by_group_mean_b": {
-        "ig4": 40.26,
-        "oracle": 8.95,
-        "neo": 28.29,
-        "labs": 16.1,
-        "other": 2.57
+        "ig4": 40.263871,
+        "oracle": 8.946171,
+        "neo": 28.285745,
+        "labs": 16.096123,
+        "other": 2.570579
        },
        "power_by_group_mean_b": {
-        "ig4": 3.83,
-        "oracle": 1.35,
-        "neo": 1.2,
-        "labs": 0.63,
-        "other": 0.88
+        "ig4": 3.828352,
+        "oracle": 1.346773,
+        "neo": 1.198698,
+        "labs": 0.627021,
+        "other": 0.879698
        },
        "chips_total_p50_b": 74.7,
        "chips_total_p90_b": 217.6,
@@ -14031,18 +14031,18 @@
       },
       "2030": {
        "chips_by_group_mean_b": {
-        "ig4": 28.61,
-        "oracle": 6.36,
-        "neo": 20.1,
-        "labs": 11.44,
-        "other": 1.83
+        "ig4": 28.608417,
+        "oracle": 6.355795,
+        "neo": 20.100846,
+        "labs": 11.435858,
+        "other": 1.826092
        },
        "power_by_group_mean_b": {
-        "ig4": 8.75,
-        "oracle": 3.09,
-        "neo": 2.7,
-        "labs": 1.42,
-        "other": 2.03
+        "ig4": 8.749298,
+        "oracle": 3.088671,
+        "neo": 2.700064,
+        "labs": 1.415721,
+        "other": 2.027493
        },
        "chips_total_p50_b": 18.1,
        "chips_total_p90_b": 215.0,
@@ -14920,11 +14920,11 @@
      "chart_expected_cost_b": {
       "2026": {
        "chips_by_group_mean_b": {
-        "ig4": 8.68,
-        "oracle": 2.55,
-        "neo": 5.39,
-        "labs": 2.25,
-        "other": 0.62
+        "ig4": 8.684021,
+        "oracle": 2.554617,
+        "neo": 5.393042,
+        "labs": 2.252026,
+        "other": 0.622846
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -14945,11 +14945,11 @@
       },
       "2027": {
        "chips_by_group_mean_b": {
-        "ig4": 21.31,
-        "oracle": 4.74,
-        "neo": 14.97,
-        "labs": 8.52,
-        "other": 1.36
+        "ig4": 21.312225,
+        "oracle": 4.735271,
+        "neo": 14.97097,
+        "labs": 8.519486,
+        "other": 1.360488
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -14970,18 +14970,18 @@
       },
       "2028": {
        "chips_by_group_mean_b": {
-        "ig4": 23.42,
-        "oracle": 5.21,
-        "neo": 16.46,
-        "labs": 9.36,
-        "other": 1.5
+        "ig4": 23.424881,
+        "oracle": 5.20539,
+        "neo": 16.455811,
+        "labs": 9.364816,
+        "other": 1.495342
        },
        "power_by_group_mean_b": {
-        "ig4": 2.5,
-        "oracle": 0.83,
-        "neo": 0.76,
-        "labs": 0.39,
-        "other": 0.56
+        "ig4": 2.502872,
+        "oracle": 0.832671,
+        "neo": 0.760865,
+        "labs": 0.391187,
+        "other": 0.561489
        },
        "chips_total_p50_b": 39.5,
        "chips_total_p90_b": 135.2,
@@ -14995,18 +14995,18 @@
       },
       "2029": {
        "chips_by_group_mean_b": {
-        "ig4": 17.78,
-        "oracle": 3.95,
-        "neo": 12.49,
-        "labs": 7.11,
-        "other": 1.14
+        "ig4": 17.781731,
+        "oracle": 3.951665,
+        "neo": 12.494881,
+        "labs": 7.109556,
+        "other": 1.135174
        },
        "power_by_group_mean_b": {
-        "ig4": 9.22,
-        "oracle": 3.19,
-        "neo": 2.81,
-        "labs": 1.47,
-        "other": 2.12
+        "ig4": 9.2212,
+        "oracle": 3.185232,
+        "neo": 2.81489,
+        "labs": 1.46518,
+        "other": 2.117407
        },
        "chips_total_p50_b": 7.4,
        "chips_total_p90_b": 140.4,
@@ -15020,18 +15020,18 @@
       },
       "2030": {
        "chips_by_group_mean_b": {
-        "ig4": 14.74,
-        "oracle": 3.27,
-        "neo": 10.36,
-        "labs": 5.89,
-        "other": 0.94
+        "ig4": 14.736278,
+        "oracle": 3.274429,
+        "neo": 10.358156,
+        "labs": 5.890961,
+        "other": 0.940743
        },
        "power_by_group_mean_b": {
-        "ig4": 14.53,
-        "oracle": 5.05,
-        "neo": 4.42,
-        "labs": 2.31,
-        "other": 3.36
+        "ig4": 14.532572,
+        "oracle": 5.0486,
+        "neo": 4.419606,
+        "labs": 2.305597,
+        "other": 3.355414
        },
        "chips_total_p50_b": 0.0,
        "chips_total_p90_b": 138.1,
@@ -15909,11 +15909,11 @@
      "chart_expected_cost_b": {
       "2026": {
        "chips_by_group_mean_b": {
-        "ig4": 9.04,
-        "oracle": 2.66,
-        "neo": 5.61,
-        "labs": 2.34,
-        "other": 0.65
+        "ig4": 9.036582,
+        "oracle": 2.658343,
+        "neo": 5.612012,
+        "labs": 2.343478,
+        "other": 0.64814
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -15934,11 +15934,11 @@
       },
       "2027": {
        "chips_by_group_mean_b": {
-        "ig4": 26.54,
-        "oracle": 5.9,
-        "neo": 18.65,
-        "labs": 10.61,
-        "other": 1.69
+        "ig4": 26.542725,
+        "oracle": 5.897519,
+        "neo": 18.645716,
+        "labs": 10.610693,
+        "other": 1.694557
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -15959,18 +15959,18 @@
       },
       "2028": {
        "chips_by_group_mean_b": {
-        "ig4": 38.56,
-        "oracle": 8.57,
-        "neo": 27.09,
-        "labs": 15.42,
-        "other": 2.46
+        "ig4": 38.562819,
+        "oracle": 8.56855,
+        "neo": 27.089394,
+        "labs": 15.416356,
+        "other": 2.46208
        },
        "power_by_group_mean_b": {
-        "ig4": 0.63,
-        "oracle": 0.21,
-        "neo": 0.2,
-        "labs": 0.1,
-        "other": 0.14
+        "ig4": 0.627005,
+        "oracle": 0.20746,
+        "neo": 0.19572,
+        "labs": 0.100137,
+        "other": 0.138465
        },
        "chips_total_p50_b": 89.5,
        "chips_total_p90_b": 175.5,
@@ -15984,18 +15984,18 @@
       },
       "2029": {
        "chips_by_group_mean_b": {
-        "ig4": 33.11,
-        "oracle": 7.36,
-        "neo": 23.26,
-        "labs": 13.24,
-        "other": 2.11
+        "ig4": 33.108985,
+        "oracle": 7.35652,
+        "neo": 23.259901,
+        "labs": 13.236187,
+        "other": 2.113686
        },
        "power_by_group_mean_b": {
-        "ig4": 4.85,
-        "oracle": 1.7,
-        "neo": 1.51,
-        "labs": 0.79,
-        "other": 1.12
+        "ig4": 4.850768,
+        "oracle": 1.700021,
+        "neo": 1.506984,
+        "labs": 0.787726,
+        "other": 1.115456
        },
        "chips_total_p50_b": 54.1,
        "chips_total_p90_b": 195.0,
@@ -16009,18 +16009,18 @@
       },
       "2030": {
        "chips_by_group_mean_b": {
-        "ig4": 23.91,
-        "oracle": 5.31,
-        "neo": 16.8,
-        "labs": 9.56,
-        "other": 1.53
+        "ig4": 23.907353,
+        "oracle": 5.3116,
+        "neo": 16.79894,
+        "labs": 9.556836,
+        "other": 1.52594
        },
        "power_by_group_mean_b": {
-        "ig4": 9.93,
-        "oracle": 3.49,
-        "neo": 3.05,
-        "labs": 1.6,
-        "other": 2.3
+        "ig4": 9.934886,
+        "oracle": 3.494757,
+        "neo": 3.051819,
+        "labs": 1.598355,
+        "other": 2.301273
        },
        "chips_total_p50_b": 4.9,
        "chips_total_p90_b": 192.2,
@@ -16898,11 +16898,11 @@
      "chart_expected_cost_b": {
       "2026": {
        "chips_by_group_mean_b": {
-        "ig4": 8.65,
-        "oracle": 2.54,
-        "neo": 5.37,
-        "labs": 2.24,
-        "other": 0.62
+        "ig4": 8.649944,
+        "oracle": 2.544586,
+        "neo": 5.371858,
+        "labs": 2.24318,
+        "other": 0.620399
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -16923,11 +16923,11 @@
       },
       "2027": {
        "chips_by_group_mean_b": {
-        "ig4": 21.5,
-        "oracle": 4.78,
-        "neo": 15.1,
-        "labs": 8.6,
-        "other": 1.37
+        "ig4": 21.501423,
+        "oracle": 4.777322,
+        "neo": 15.103841,
+        "labs": 8.595089,
+        "other": 1.372568
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -16948,18 +16948,18 @@
       },
       "2028": {
        "chips_by_group_mean_b": {
-        "ig4": 25.61,
-        "oracle": 5.69,
-        "neo": 17.99,
-        "labs": 10.24,
-        "other": 1.64
+        "ig4": 25.614611,
+        "oracle": 5.691852,
+        "neo": 17.993905,
+        "labs": 10.240211,
+        "other": 1.635157
        },
        "power_by_group_mean_b": {
-        "ig4": 1.94,
-        "oracle": 0.65,
-        "neo": 0.59,
-        "labs": 0.31,
-        "other": 0.43
+        "ig4": 1.943944,
+        "oracle": 0.64612,
+        "neo": 0.594075,
+        "labs": 0.305186,
+        "other": 0.434676
        },
        "chips_total_p50_b": 47.3,
        "chips_total_p90_b": 142.4,
@@ -16973,18 +16973,18 @@
       },
       "2029": {
        "chips_by_group_mean_b": {
-        "ig4": 20.77,
-        "oracle": 4.61,
-        "neo": 14.59,
-        "labs": 8.3,
-        "other": 1.33
+        "ig4": 20.767646,
+        "oracle": 4.614964,
+        "neo": 14.591756,
+        "labs": 8.303093,
+        "other": 1.325752
        },
        "power_by_group_mean_b": {
-        "ig4": 8.0,
-        "oracle": 2.77,
-        "neo": 2.45,
-        "labs": 1.28,
-        "other": 1.84
+        "ig4": 8.00411,
+        "oracle": 2.774679,
+        "neo": 2.453924,
+        "labs": 1.278404,
+        "other": 1.838414
        },
        "chips_total_p50_b": 18.0,
        "chips_total_p90_b": 152.4,
@@ -16998,18 +16998,18 @@
       },
       "2030": {
        "chips_by_group_mean_b": {
-        "ig4": 16.52,
-        "oracle": 3.67,
-        "neo": 11.61,
-        "labs": 6.6,
-        "other": 1.05
+        "ig4": 16.518393,
+        "oracle": 3.670254,
+        "neo": 11.609256,
+        "labs": 6.603074,
+        "other": 1.054415
        },
        "power_by_group_mean_b": {
-        "ig4": 13.29,
-        "oracle": 4.63,
-        "neo": 4.05,
-        "labs": 2.12,
-        "other": 3.07
+        "ig4": 13.287274,
+        "oracle": 4.629136,
+        "neo": 4.051619,
+        "labs": 2.115294,
+        "other": 3.06946
        },
        "chips_total_p50_b": 0.0,
        "chips_total_p90_b": 150.0,
@@ -17887,11 +17887,11 @@
      "chart_expected_cost_b": {
       "2026": {
        "chips_by_group_mean_b": {
-        "ig4": 9.04,
-        "oracle": 2.66,
-        "neo": 5.61,
-        "labs": 2.34,
-        "other": 0.65
+        "ig4": 9.036582,
+        "oracle": 2.658343,
+        "neo": 5.612012,
+        "labs": 2.343478,
+        "other": 0.64814
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -17912,11 +17912,11 @@
       },
       "2027": {
        "chips_by_group_mean_b": {
-        "ig4": 25.7,
-        "oracle": 5.71,
-        "neo": 18.05,
-        "labs": 10.27,
-        "other": 1.64
+        "ig4": 25.698417,
+        "oracle": 5.709911,
+        "neo": 18.052456,
+        "labs": 10.273109,
+        "other": 1.640629
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -17937,18 +17937,18 @@
       },
       "2028": {
        "chips_by_group_mean_b": {
-        "ig4": 31.28,
-        "oracle": 6.95,
-        "neo": 21.97,
-        "labs": 12.51,
-        "other": 2.0
+        "ig4": 31.280224,
+        "oracle": 6.950609,
+        "neo": 21.974292,
+        "labs": 12.505335,
+        "other": 1.997033
        },
        "power_by_group_mean_b": {
-        "ig4": 1.5,
-        "oracle": 0.5,
-        "neo": 0.46,
-        "labs": 0.24,
-        "other": 0.34
+        "ig4": 1.50272,
+        "oracle": 0.499002,
+        "neo": 0.462627,
+        "labs": 0.237271,
+        "other": 0.335074
        },
        "chips_total_p50_b": 64.2,
        "chips_total_p90_b": 157.4,
@@ -17962,18 +17962,18 @@
       },
       "2029": {
        "chips_by_group_mean_b": {
-        "ig4": 20.29,
-        "oracle": 4.51,
-        "neo": 14.26,
-        "labs": 8.11,
-        "other": 1.3
+        "ig4": 20.288524,
+        "oracle": 4.508434,
+        "neo": 14.257399,
+        "labs": 8.112165,
+        "other": 1.295331
        },
        "power_by_group_mean_b": {
-        "ig4": 10.07,
-        "oracle": 3.53,
-        "neo": 3.09,
-        "labs": 1.61,
-        "other": 2.33
+        "ig4": 10.07171,
+        "oracle": 3.52791,
+        "neo": 3.087949,
+        "labs": 1.613991,
+        "other": 2.329798
        },
        "chips_total_p50_b": 22.7,
        "chips_total_p90_b": 145.6,
@@ -17987,18 +17987,18 @@
       },
       "2030": {
        "chips_by_group_mean_b": {
-        "ig4": 13.23,
-        "oracle": 2.94,
-        "neo": 9.3,
-        "labs": 5.29,
-        "other": 0.84
+        "ig4": 13.227982,
+        "oracle": 2.939382,
+        "neo": 9.30146,
+        "labs": 5.288685,
+        "other": 0.844515
        },
        "power_by_group_mean_b": {
-        "ig4": 14.15,
-        "oracle": 4.9,
-        "neo": 4.29,
-        "labs": 2.24,
-        "other": 3.26
+        "ig4": 14.149072,
+        "oracle": 4.897954,
+        "neo": 4.293308,
+        "labs": 2.237314,
+        "other": 3.262976
        },
        "chips_total_p50_b": 0.0,
        "chips_total_p90_b": 128.5,
@@ -18876,11 +18876,11 @@
      "chart_expected_cost_b": {
       "2026": {
        "chips_by_group_mean_b": {
-        "ig4": 9.3,
-        "oracle": 2.74,
-        "neo": 5.78,
-        "labs": 2.41,
-        "other": 0.67
+        "ig4": 9.300941,
+        "oracle": 2.736121,
+        "neo": 5.776207,
+        "labs": 2.412046,
+        "other": 0.667105
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -18901,11 +18901,11 @@
       },
       "2027": {
        "chips_by_group_mean_b": {
-        "ig4": 28.3,
-        "oracle": 6.29,
-        "neo": 19.88,
-        "labs": 11.31,
-        "other": 1.81
+        "ig4": 28.301063,
+        "oracle": 6.28823,
+        "neo": 19.881175,
+        "labs": 11.31374,
+        "other": 1.806847
        },
        "power_by_group_mean_b": {
         "ig4": 0.0,
@@ -18926,18 +18926,18 @@
       },
       "2028": {
        "chips_by_group_mean_b": {
-        "ig4": 36.83,
-        "oracle": 8.18,
-        "neo": 25.87,
-        "labs": 14.72,
-        "other": 2.35
+        "ig4": 36.825383,
+        "oracle": 8.18262,
+        "neo": 25.869794,
+        "labs": 14.722316,
+        "other": 2.351188
        },
        "power_by_group_mean_b": {
-        "ig4": 0.99,
-        "oracle": 0.33,
-        "neo": 0.31,
-        "labs": 0.16,
-        "other": 0.22
+        "ig4": 0.994621,
+        "oracle": 0.329841,
+        "neo": 0.309318,
+        "labs": 0.1583,
+        "other": 0.220668
        },
        "chips_total_p50_b": 81.9,
        "chips_total_p90_b": 171.5,
@@ -18951,18 +18951,18 @@
       },
       "2029": {
        "chips_by_group_mean_b": {
-        "ig4": 28.35,
-        "oracle": 6.3,
-        "neo": 19.92,
-        "labs": 11.33,
-        "other": 1.81
+        "ig4": 28.346545,
+        "oracle": 6.298505,
+        "neo": 19.915248,
+        "labs": 11.332911,
+        "other": 1.809679
        },
        "power_by_group_mean_b": {
-        "ig4": 5.98,
-        "oracle": 2.09,
-        "neo": 1.85,
-        "labs": 0.97,
-        "other": 1.37
+        "ig4": 5.981249,
+        "oracle": 2.085243,
+        "neo": 1.8506,
+        "labs": 0.965437,
+        "other": 1.373537
        },
        "chips_total_p50_b": 38.9,
        "chips_total_p90_b": 182.7,
@@ -18976,18 +18976,18 @@
       },
       "2030": {
        "chips_by_group_mean_b": {
-        "ig4": 21.52,
-        "oracle": 4.78,
-        "neo": 15.12,
-        "labs": 8.6,
-        "other": 1.37
+        "ig4": 21.522052,
+        "oracle": 4.781739,
+        "neo": 15.123833,
+        "labs": 8.603491,
+        "other": 1.373761
        },
        "power_by_group_mean_b": {
-        "ig4": 11.15,
-        "oracle": 3.91,
-        "neo": 3.42,
-        "labs": 1.79,
-        "other": 2.58
+        "ig4": 11.154352,
+        "oracle": 3.907895,
+        "neo": 3.420384,
+        "labs": 1.78868,
+        "other": 2.579325
        },
        "chips_total_p50_b": 0.0,
        "chips_total_p90_b": 180.7,

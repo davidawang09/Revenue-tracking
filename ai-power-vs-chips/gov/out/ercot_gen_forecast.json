@@ -3031,6 +3031,13 @@
     "now_later": 0,
     "not_found": 109.0
    },
+   "planned_mw_dec2025_6dp": 1334.8,
+   "mw_6dp": {
+    "in_service": 1054.2,
+    "still_due": 171.6,
+    "now_later": 0,
+    "not_found": 109.0
+   },
    "share": {
     "in_service": 0.7898,
     "still_due": 0.1286,
@@ -3056,6 +3063,13 @@
     "in_service": 6355.4,
     "still_due": 1232.3,
     "now_later": 4318.1,
+    "not_found": 1330.7
+   },
+   "planned_mw_dec2025_6dp": 13236.49,
+   "mw_6dp": {
+    "in_service": 6355.4,
+    "still_due": 1232.34,
+    "now_later": 4318.05,
     "not_found": 1330.7
    },
    "share": {
@@ -3150,6 +3164,13 @@
   "solar": {
    "planned_mw_dec2025": 14857.4,
    "mw": {
+    "in_service": 5482.1,
+    "still_due": 2512.8,
+    "now_later": 5639.6,
+    "not_found": 1222.9
+   },
+   "planned_mw_dec2025_6dp": 14857.4,
+   "mw_6dp": {
     "in_service": 5482.1,
     "still_due": 2512.8,
     "now_later": 5639.6,
@@ -3252,6 +3273,13 @@
     "now_later": 458.7,
     "not_found": 0
    },
+   "planned_mw_dec2025_6dp": 1340.4,
+   "mw_6dp": {
+    "in_service": 881.7,
+    "still_due": 0,
+    "now_later": 458.7,
+    "not_found": 0
+   },
    "share": {
     "in_service": 0.6578,
     "still_due": 0.0,
@@ -3289,6 +3317,13 @@
     "now_later": 10416.4,
     "not_found": 2553.6
    },
+   "planned_mw_dec2025_6dp": 29434.29,
+   "mw_6dp": {
+    "in_service": 12719.2,
+    "still_due": 3745.14,
+    "now_later": 10416.35,
+    "not_found": 2553.6
+   },
    "share": {
     "in_service": 0.4321,
     "still_due": 0.1272,
@@ -3301,6 +3336,13 @@
   "thermal": {
    "planned_mw_dec2025": 2008.8,
    "mw": {
+    "in_service": 1054.2,
+    "still_due": 845.6,
+    "now_later": 0,
+    "not_found": 109.0
+   },
+   "planned_mw_dec2025_6dp": 2008.8,
+   "mw_6dp": {
     "in_service": 1054.2,
     "still_due": 845.6,
     "now_later": 0,
@@ -3331,6 +3373,13 @@
     "in_service": 6355.4,
     "still_due": 6654.3,
     "now_later": 4501.1,
+    "not_found": 2402.7
+   },
+   "planned_mw_dec2025_6dp": 19913.55,
+   "mw_6dp": {
+    "in_service": 6355.4,
+    "still_due": 6654.34,
+    "now_later": 4501.11,
     "not_found": 2402.7
    },
    "share": {
@@ -3425,6 +3474,13 @@
   "solar": {
    "planned_mw_dec2025": 24869.4,
    "mw": {
+    "in_service": 6489.8,
+    "still_due": 11047.6,
+    "now_later": 5150.9,
+    "not_found": 2181.1
+   },
+   "planned_mw_dec2025_6dp": 24869.4,
+   "mw_6dp": {
     "in_service": 6489.8,
     "still_due": 11047.6,
     "now_later": 5150.9,
@@ -3527,6 +3583,13 @@
     "now_later": 1045.3,
     "not_found": 141.5
    },
+   "planned_mw_dec2025_6dp": 4553.0,
+   "mw_6dp": {
+    "in_service": 881.7,
+    "still_due": 2484.5,
+    "now_later": 1045.3,
+    "not_found": 141.5
+   },
    "share": {
     "in_service": 0.1937,
     "still_due": 0.5457,
@@ -3592,6 +3655,13 @@
     "in_service": 13726.9,
     "still_due": 20186.4,
     "now_later": 10697.3,
+    "not_found": 4725.3
+   },
+   "planned_mw_dec2025_6dp": 49335.95,
+   "mw_6dp": {
+    "in_service": 13726.9,
+    "still_due": 20186.44,
+    "now_later": 10697.31,
     "not_found": 4725.3
    },
    "share": {

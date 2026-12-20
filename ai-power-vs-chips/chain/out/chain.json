@@ -531,6 +531,12 @@
     "Amazon": 1.08,
     "AMD": 0.44
    },
+   "units_by_vendor_m_6dp": {
+    "Nvidia": 4.484,
+    "Google": 2.699,
+    "Amazon": 1.075,
+    "AMD": 0.441
+   },
    "gw_by_vendor": {
     "Nvidia": 9.27,
     "Google": 2.25,
@@ -555,6 +561,12 @@
     "Google": 3.52,
     "Amazon": 1.98,
     "AMD": 0.7
+   },
+   "units_by_vendor_m_6dp": {
+    "Nvidia": 7.137651,
+    "Google": 3.515085,
+    "Amazon": 1.982925,
+    "AMD": 0.696436
    },
    "gw_by_vendor": {
     "Nvidia": 19.32,
@@ -585,6 +597,13 @@
     "Other ASICs": 1.31,
     "AMD": 0.67
    },
+   "units_by_vendor_m_6dp": {
+    "Nvidia": 6.342899,
+    "Google": 3.921087,
+    "Amazon": 2.522325,
+    "Other ASICs": 1.307356,
+    "AMD": 0.669544
+   },
    "gw_by_vendor": {
     "Nvidia": 24.1,
     "Google": 7.74,
@@ -613,6 +632,13 @@
     "Amazon": 2.58,
     "Other ASICs": 1.79,
     "AMD": 0.77
+   },
+   "units_by_vendor_m_6dp": {
+    "Google": 5.430898,
+    "Nvidia": 5.033861,
+    "Amazon": 2.578475,
+    "Other ASICs": 1.787268,
+    "AMD": 0.77298
    },
    "gw_by_vendor": {
     "Nvidia": 22.65,
@@ -643,6 +669,13 @@
     "Other ASICs": 2.15,
     "AMD": 0.87
    },
+   "units_by_vendor_m_6dp": {
+    "Google": 6.519224,
+    "Nvidia": 4.901342,
+    "Amazon": 3.095189,
+    "Other ASICs": 2.145427,
+    "AMD": 0.867819
+   },
    "gw_by_vendor": {
     "Nvidia": 22.06,
     "Google": 13.04,
@@ -671,6 +704,13 @@
     "Amazon": 3.63,
     "Other ASICs": 2.51,
     "AMD": 0.96
+   },
+   "units_by_vendor_m_6dp": {
+    "Google": 7.639794,
+    "Nvidia": 4.831276,
+    "Amazon": 3.627212,
+    "Other ASICs": 2.514198,
+    "AMD": 0.962885
    },
    "gw_by_vendor": {
     "Nvidia": 21.74,
@@ -2050,6 +2090,33 @@
      "rubin": 0.707,
      "rubin_next": 0.142
     }
+   },
+   "growth_realized_6dp": {
+    "2026": [
+     5.346452,
+     6.240844,
+     7.723918
+    ],
+    "2027": [
+     3.840722,
+     4.916628,
+     6.303252
+    ],
+    "2028": [
+     2.668322,
+     3.05726,
+     3.418724
+    ],
+    "2029": [
+     1.756157,
+     1.920955,
+     2.106984
+    ],
+    "2030": [
+     1.621372,
+     1.806861,
+     2.036199
+    ]
    },
    "growth_2026_to_2028_realized": [
     10.4,

@@ -46,13 +46,13 @@ Signed agreements by fuel and COD year, November 2026 (GW): 2025: solar 0.4; 202
 | due in the second half of 2027 | all | 32.2 | 0% | 39% | 52% (11) | 9% |
 | due in 2028 | gas | 3.3 | 0% | 81% | 0% | 19% |
 | due in 2028 | storage | 5.9 | 0% | 48% | 36% (8) | 16% |
-| due in 2028 | solar | 11.8 | 0% | 53% | 32% (6) | 16% |
+| due in 2028 | solar | 11.8 | 0% | 53% | 32% (6) | 15% |
 | due in 2028 | wind | 2.3 | 0% | 72% | 21% (15) | 6% |
 | due in 2028 | all | 23.2 | 0% | 58% | 27% (7) | 15% |
 
 ## The last six months [F]
 
-- projects that met the planning-model test (Planning Guide 6.9(1)) and were due within six months (COD December 2025 to May 2026): in commercial operation by the 2026 summer peak (22 July 2026)? all 32% of 21.0 GW (55% at the net-peak hour); gas 95% of 1.2 GW (95% at the net-peak hour); solar 25% of 11.5 GW (25% at the net-peak hour); storage 47% of 5.5 GW (47% at the net-peak hour); wind 0% of 2.8 GW (0% at the net-peak hour).
+- projects that met the planning-model test (Planning Guide 6.9(1)) and were due within six months (COD December 2025 to May 2026): in commercial operation by the 2026 summer peak (22 July 2026)? all 31% of 21.0 GW (55% at the net-peak hour); gas 95% of 1.2 GW (95% at the net-peak hour); solar 25% of 11.5 GW (25% at the net-peak hour); storage 47% of 5.5 GW (47% at the net-peak hour); wind 0% of 2.8 GW (0% at the net-peak hour).
 - Applied fuel by fuel to the December 2026 list's planned capacity for summer 2027 (1.7 GW at the net-peak hour), the same miss takes 0.7 GW (E); the 'last six months' case takes the same MW off each later summer.
 
 ## How a summer's capacity drifts as it comes nearer (net-peak hour, December 2025 to December 2026 lists) [F] / [E]

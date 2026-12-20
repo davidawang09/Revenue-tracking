@@ -53,14 +53,26 @@ def J(rel):
     return json.load(open(os.path.join(ROOT, rel)))
 
 
+class Stored(float):
+    """WP108: a store that keeps the raw value it came from. json writes the stored value and the sums below use it
+    as before; the markdown rounds once from .raw (0.895 from 0.8949 is 89.5%, not 90%)."""
+    __slots__ = ("raw",)
+
+
 def rh(x, nd=2):
     q = Decimal(1).scaleb(-nd)
-    return float(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP))
+    s = Stored(float(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP)))
+    s.raw = getattr(x, "raw", float(x))
+    return s
 
 
 def pc(x):
-    """A share as a whole percent, rounded half up."""
-    return "%d%%" % int((Decimal(repr(float(x))) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+    """A share as a whole percent, rounded half up once from the raw value (WP108). A share whose store sits on a
+    rounding edge (x.5% as stored) shows one decimal (the WP105 rule, as the report shows it)."""
+    d = Decimal(repr(float(getattr(x, "raw", x)))) * 100
+    if abs(Decimal(repr(float(x))) * 100) % 1 == Decimal("0.5"):
+        return "%s%%" % d.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    return "%d%%" % int(d.quantize(Decimal(1), rounding=ROUND_HALF_UP))
 
 
 def pct3(x, nd=1):

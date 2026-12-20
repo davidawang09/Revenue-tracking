@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 648374,
+   "bytes": 648907,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -629,7 +629,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 73500,
+   "bytes": 73737,
    "record_counts": {
     "gov/out/ercot_large_load_monthly.json::months": 11,
     "gov/out/ercot_large_load_monthly.json::queue_snapshots": 7,
@@ -668,7 +668,7 @@
    "files": [
     {
      "path": "gov/ercot_gen_forecast.py",
-     "what": "ERCOT's resource lists (December 2025 CDR; May and December 2026 reports): reserve margins rebuilt on each list, unit slips, planned thermal, the queue by fuel, and the room against our ERCOT path (WP85)"
+     "what": "ERCOT's resource lists (December 2025 CDR; May and December 2026 reports): reserve margins rebuilt on each list, unit slips, planned thermal, the queue by fuel, and the room against our ERCOT path (WP85); (WP108) six-decimal copies of the slip MW (`_6dp` keys)"
     },
     {
      "path": "gov/inputs/ercot_gen_forecast.json",
@@ -684,7 +684,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 167693,
+   "bytes": 169784,
    "record_counts": {
     "gov/out/ercot_gen_forecast.json::loads_mw": 20,
     "gov/out/ercot_gen_forecast.json::thermal_pipeline_dec2026.units": 17,
@@ -723,7 +723,7 @@
    "files": [
     {
      "path": "gov/ercot_gis.py",
-     "what": "ERCOT's monthly GIS reports (November 2025 to November 2026), project by project: gas with signed agreements by COD year, last year's slips and cancellations, the last six months before the 2026 peak, the resource-list drift and the room at the summer net peak to 2030 (WP86)"
+     "what": "ERCOT's monthly GIS reports (November 2025 to November 2026), project by project: gas with signed agreements by COD year, last year's slips and cancellations, the last six months before the 2026 peak, the resource-list drift and the room at the summer net peak to 2030 (WP86); (WP108) six-decimal copies of the shares and months (`_6dp` keys)"
     },
     {
      "path": "gov/inputs/ercot_gis.json",
@@ -739,7 +739,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 114769,
+   "bytes": 123809,
    "record_counts": {
     "gov/out/ercot_gis.json::reports": 13,
     "gov/out/ercot_gis.json::queue_trend_mw": 37,
@@ -1488,7 +1488,7 @@
     }
    ],
    "n_files": 19,
-   "bytes": 519284,
+   "bytes": 521544,
    "record_counts": {
     "supply/money/inputs/money_inputs.json::buyers": 11,
     "supply/money/inputs/backlog_inputs.json::sellers": 5,
@@ -1562,7 +1562,7 @@
     }
    ],
    "n_files": 10,
-   "bytes": 198242,
+   "bytes": 199696,
    "record_counts": {
     "supply/optics/inputs/optics_inputs.json::products": 19
    },
@@ -2199,7 +2199,7 @@
    "files": [
     {
      "path": "supply/credit/build_credit.py",
-     "what": "Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices; (2026-12-18) order deferral from 2028 and `views`: the same steps on the reconciled weights, the outside view, equal weights and the four worlds of `recon/`; (row 37) `views.base_rates`: the same steps on the base-rate cases of `sites/arrival_rates.py`"
+     "what": "Workstream 17 (Monte Carlo): who carries idle chips (2026-2027) and idle power (2028-2030); the gap-model chain with a money factor, carry by holder, fixed charges by tenant, five allocation cases, cancellations, the obligor map and market prices; (2026-12-18) order deferral from 2028 and `views`: the same steps on the reconciled weights, the outside view, equal weights and the four worlds of `recon/`; (row 37) `views.base_rates`: the same steps on the base-rate cases of `sites/arrival_rates.py`; (WP108) the idle-cost chart block `chart_expected_cost_b` stores six decimals, so the doc's chart rounds once"
     },
     {
      "path": "supply/credit/inputs/credit_inputs.json",
@@ -2211,7 +2211,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 433511,
+   "bytes": 436378,
    "record_counts": {
     "supply/credit/inputs/credit_inputs.json::exposures": 12,
     "supply/credit/inputs/credit_inputs.json::groups": 5,
@@ -2413,7 +2413,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 167501,
+   "bytes": 168499,
    "record_counts": {
     "supply/dram/inputs/memory_street.json::micron.street_eps": 5,
     "supply/dram/inputs/memory_street.json::micron.targets": 6,
@@ -2447,7 +2447,7 @@
    "files": [
     {
      "path": "supply/chains/build_chains.py",
-     "what": "Workstream 18 (Monte Carlo): lab chains site by site; 20 campuses with dated phases and slips, chips per chain from WS4c money x WS12 US weight x funder shares, the fill order (host, second fillers, bring-your-own-chips, re-letting), where idle power lands, eleven cases and the site-ledger split for WS17; (2026-12-18) `views`: the same decomposition on other weight sets and the four worlds"
+     "what": "Workstream 18 (Monte Carlo): lab chains site by site; 20 campuses with dated phases and slips, chips per chain from WS4c money x WS12 US weight x funder shares, the fill order (host, second fillers, bring-your-own-chips, re-letting), where idle power lands, eleven cases and the site-ledger split for WS17; (2026-12-18) `views`: the same decomposition on other weight sets and the four worlds; (WP108) the end-2027 and end-2028 chain fields store six decimals"
     },
     {
      "path": "supply/chains/inputs/chains_inputs.json",
@@ -2459,7 +2459,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 150321,
+   "bytes": 151149,
    "record_counts": {
     "supply/chains/inputs/chains_inputs.json::sites": 20,
     "supply/chains/inputs/chains_inputs.json::sources": 36
@@ -2544,7 +2544,7 @@
    "files": [
     {
      "path": "supply/dram/build_dram.py",
-     "what": "Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model"
+     "what": "Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model. (WP108) `prices_6dp` keeps the price indexes with six decimals for the doc and the report"
     },
     {
      "path": "supply/dram/inputs/dram_inputs.json",
@@ -2556,7 +2556,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 126650,
+   "bytes": 131416,
    "record_counts": {
     "supply/dram/out/dram_balance.json::wafers.by_maker": 5,
     "supply/dram/inputs/dram_inputs.json::_sources": 17,
@@ -2594,7 +2594,7 @@
    "files": [
     {
      "path": "supply/dram/build_dram.py",
-     "what": "Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model"
+     "what": "Workstreams 24 and 25 (Monte Carlo, 100,000 draws): the memory balance 2026-2028 and, from 2026-12-18, 2029-2030 fab by fab (section 8, own random stream; block `ws25_2029_2030`). Standard DRAM wafers by maker less the wafers that HBM takes, bits made against bits wanted by use, sufficiency and state by year, contract-price paths by quarter (three DRAM paths, one NAND path), the HBM contract against need, memory inside one facility GW of AI, the general-server memory bill of the five US hyperscalers, and the hand-over blocks for the rent model, the ledger and the money case. Reads the HBM balance, the money inputs and output and the gap results; does not change the base of the gap model. (WP108) `prices_6dp` keeps the price indexes with six decimals for the doc and the report"
     },
     {
      "path": "supply/dram/inputs/dram_2030_inputs.json",
@@ -2606,7 +2606,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 130236,
+   "bytes": 135002,
    "record_counts": {
     "supply/dram/out/dram_balance.json::ws25_2029_2030.wafers.by_maker": 5,
     "supply/dram/inputs/dram_2030_inputs.json::_sources": 33,
@@ -2942,7 +2942,7 @@
     }
    ],
    "n_files": 12,
-   "bytes": 680269,
+   "bytes": 683054,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 75,
     "recon/inputs/outside_reports.json::sources": 60,
@@ -3106,7 +3106,7 @@
    "files": [
     {
      "path": "chain/build_chain.py",
-     "what": "The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold; WP56 adds a check of how much of the 2026 count is measured, and of our fill against the vendors' guides; WP57 links the token balance to the money side of the call (the reconciled chance that chips are the limit when money caps chips and when it is ample). From WP105 a whole percent exactly on a rounding edge shows one more decimal in `chain/out/chain_table.md`. Reads the workstream outputs, the gap model and the reconciliation, and feeds nothing back"
+     "what": "The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold; WP56 adds a check of how much of the 2026 count is measured, and of our fill against the vendors' guides; WP57 links the token balance to the money side of the call (the reconciled chance that chips are the limit when money caps chips and when it is ample). From WP105 a whole percent exactly on a rounding edge shows one more decimal in `chain/out/chain_table.md`. Reads the workstream outputs, the gap model and the reconciliation, and feeds nothing back. From WP108 `units_by_vendor_m_6dp` and `growth_realized_6dp` keep six-decimal copies for the doc and the report"
     },
     {
      "path": "chain/inputs/chain_inputs.json",
@@ -3122,7 +3122,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 167390,
+   "bytes": 169151,
    "record_counts": {
     "chain/out/chain.json::step1_wafers": 6,
     "chain/out/chain.json::step2_growth_by_supplier": 17,
@@ -3467,7 +3467,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 117125,
+   "bytes": 117402,
    "record_counts": {
     "supply/power_street/inputs/ipp_street.json::sources": 30,
     "supply/power_street/inputs/ipp_street.json::signals": 6,

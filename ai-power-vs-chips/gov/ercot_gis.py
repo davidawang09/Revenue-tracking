@@ -301,7 +301,10 @@ def fates(W, base, last, cfg, subset):
             res[g] = {"mw": raw(t, 2), "projects": cnt[g]["_total"],
                       "share": {k: raw(v / t, 4) for k, v in sorted(agg[g].items()) if k != "_total"},
                       "mw_by_fate": {k: raw(v, 2) for k, v in sorted(agg[g].items()) if k != "_total"},
-                      "later_median_months_mw_weighted": raw(mw_median(slips[g]), 2) if slips[g] else None}
+                      "later_median_months_mw_weighted": raw(mw_median(slips[g]), 2) if slips[g] else None,
+                      # WP108: six-decimal twins for displays at whole percents and whole months (round once)
+                      "share_6dp": {k: raw(v / t, 6) for k, v in sorted(agg[g].items()) if k != "_total"},
+                      "later_median_months_mw_weighted_6dp": raw(mw_median(slips[g]), 6) if slips[g] else None}
         out[w["key"]] = {"what": w["what"], "by_group": res}
     return out
 
@@ -341,6 +344,9 @@ def last_mile(W, base, cfg, elcc, peak_day):
         res[g] = {k: raw(v, 2) for k, v in e.items()}
         res[g]["arrived_share"] = raw(e["arrived_mw"] / e["mw"], 4) if e["mw"] else None
         res[g]["arrived_share_net_peak"] = raw(e["arrived_net_peak_mw"] / e["net_peak_mw"], 4) if e["net_peak_mw"] else None
+        # WP108: six-decimal twins for the whole-percent display (0.315 here is 0.31498 raw: 31%, not 32%)
+        res[g]["arrived_share_6dp"] = raw(e["arrived_mw"] / e["mw"], 6) if e["mw"] else None
+        res[g]["arrived_share_net_peak_6dp"] = raw(e["arrived_net_peak_mw"] / e["net_peak_mw"], 6) if e["net_peak_mw"] else None
     return {"what": cfg["what"], "peak_day": peak_day, "by_group": dict(sorted(res.items()))}
 
 
@@ -605,8 +611,8 @@ def write_md(D, path):
             e = w["by_group"].get(g)
             if not e:
                 continue
-            sh = e["share"]
-            med = e["later_median_months_mw_weighted"]
+            sh = e["share_6dp"]
+            med = e["later_median_months_mw_weighted_6dp"]
             a("| %s | %s | %s | %s | %s | %s%s | %s |" % (
                 w["what"], g, gw(e["mw"]), pct(sh.get("commercial_operation", 0)), pct(sh.get("listed_same_date", 0) + sh.get("listed_earlier", 0)),
                 pct(sh.get("listed_later", 0)), "" if med is None else " (%s)" % format(rh(med, 0), ".0f"),
@@ -616,7 +622,7 @@ def write_md(D, path):
     a("## The last six months [F]")
     a("")
     a("- " + D["last_mile_summer_2026"]["what"] + " " + "; ".join(
-        "%s %s of %s GW (%s at the net-peak hour)" % (g, pct(e["arrived_share"]), gw(e["mw"]), pct(e["arrived_share_net_peak"]))
+        "%s %s of %s GW (%s at the net-peak hour)" % (g, pct(e["arrived_share_6dp"]), gw(e["mw"]), pct(e["arrived_share_net_peak_6dp"]))
         for g, e in lm.items() if e.get("mw", 0) >= 50) + ".")
     a("- Applied fuel by fuel to the December 2026 list's planned capacity for summer 2027 (%s GW at the net-peak hour), the same miss takes %s GW (E); "
       "the 'last six months' case takes the same MW off each later summer." % (

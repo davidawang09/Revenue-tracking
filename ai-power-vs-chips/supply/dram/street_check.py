@@ -401,6 +401,8 @@ for case in CASES:
 # ------------------------------------------------------------------ price views against our cases (DRAM, calendar averages)
 views = []
 ours = {case: r(year_avg(CASES[case]["price"]["dram"], 2028) / year_avg(CASES[case]["price"]["dram"], 2027), 3) for case in CASES}
+# WP108: the same ratio at six decimals, for display only; the report shows it at two decimals, rounded once
+ours_6dp = {case: r(year_avg(CASES[case]["price"]["dram"], 2028) / year_avg(CASES[case]["price"]["dram"], 2027), 6) for case in CASES}
 for v in S["price_views"]:
     views.append({"who": v["who"], "date": v["date"], "dram": v["dram"], "dram_2028_over_2027": v["dram_2028_over_2027"],
                   "our_case": v["our_case"], "our_case_dram_2028_over_2027": ours[v["our_case"]]})
@@ -551,7 +553,9 @@ fiscal_2029_2030 = {
                                            "high": r(price_scale_for_eps("base", "FY2030", max(grid)), 3),
                                            "basis": "one scale on the base case's FY2030 prices of all three products, bits and cost per bit unchanged"},
     "dram_price_fy2030": {"base_avg_vs_3q26": r(dr30, 3), "at_implied_eps_vs_3q26": r(sc_c * dr30, 3),
-                          "at_implied_eps_vs_2027_avg": r(sc_c * dr30 / year_avg(CASES["base"]["price"]["dram"], 2027) - 1, 3)},
+                          "at_implied_eps_vs_2027_avg": r(sc_c * dr30 / year_avg(CASES["base"]["price"]["dram"], 2027) - 1, 3),
+                          # WP108: a six-decimal twin for displays at fewer places (0.285 here is 0.2849 raw: 0.28, not 0.29)
+                          "at_implied_eps_vs_3q26_6dp": r(sc_c * dr30, 6)},
     "value_per_share": {after: {c: {"central": r(value_ours(c, *CEN, after), 0),
                                     "low": r(min(value_ours(c, *g, after) for g in GRID3), 0),
                                     "high": r(max(value_ours(c, *g, after) for g in GRID3), 0)} for c in CASES}
@@ -676,6 +680,7 @@ OUT = {
                     "price_knots_2029_2030": {k: {y: r(v, 3) for y, v in kn.items()} for k, kn in KNOTS.items()},
                     "dram_year_avg_by_case": {c: {str(y): r(year_avg(CASES[c]["price"]["dram"], y), 3) for y in range(2027, 2031)} for c in CASES}},
     "dram_2028_over_2027_by_case": ours,
+    "dram_2028_over_2027_by_case_6dp": ours_6dp,
     "micron": mu, "korea": kr, "price_views": views, "valuation": valuation, "fiscal_2029_2030": fiscal_2029_2030,
     "checks": checks, "checks_failed": failed,
 }

@@ -80,14 +80,15 @@ def pctile(x, tri):
 checks = []
 
 # 1. Bit growth -----------------------------------------------------------------------------
-bit_rows = {}
+bit_rows, pct_raw = {}, {}
 for y in ("2027", "2028"):
     ours = bits["total_supply_growth"][y]
+    pct_raw[y] = pctile(low20[1], ours)          # WP108: the text rounds once from this raw value, not from the store
     bit_rows[y] = {
         "ours_total_dram_bit_supply_growth": ours,
         "micron_industry_bit_shipment_growth": low20,
         "gap_p50_pts": r(100 * (ours[1] - low20[1]), 1),
-        "micron_p50_percentile_in_ours": r(pctile(low20[1], ours), 3),
+        "micron_p50_percentile_in_ours": r(pct_raw[y], 3),
     }
 tf27 = bits["checks"]["trendforce_total_bit_growth_2027"]
 
@@ -105,11 +106,12 @@ def g_std(g_tot):
 
 rec = g_std(gt28)
 checks.append(["standard growth from total growth gives the model's own 2028 standard growth", abs(rec - gs28) < 0.01, r(rec, 4), gs28])
-alt = []
+alt, alt_raw = [], []
 for g in low20:
     gs = g_std(g)
     s = (1 + suff28) * (1 + gs) / (1 + gs28) - 1
     alt.append({"total_growth": g, "standard_growth": r(gs, 3), "surplus_2028": r(s, 4), "state": state(s)})
+    alt_raw.append({"standard_growth": gs, "surplus_2028": s})   # WP108: the sums below use these, not the stores
 
 # price fall that clears the surplus, shaped like the base path
 base = P["standard_dram_base"]
@@ -122,8 +124,8 @@ eps_base_implied = suff28 / exit_fall_base
 checks.append(["the base path's 2028 exit fall implies an elasticity inside 0.3-0.5", 0.3 <= eps_base_implied <= 0.5, r(eps_base_implied, 3), [0.3, 0.5]])
 checks.append(["shape (average fall / exit fall) between 0.4 and 0.8", 0.4 < shape < 0.8, r(shape, 3), [0.4, 0.8]])
 
-s_mid = alt[1]["surplus_2028"]
-s_lo, s_hi = alt[0]["surplus_2028"], alt[2]["surplus_2028"]
+s_mid = alt_raw[1]["surplus_2028"]
+s_lo, s_hi = alt_raw[0]["surplus_2028"], alt_raw[2]["surplus_2028"]
 price_rows = []
 for e in EL:
     f = max(0.0, s_mid) / e
@@ -136,9 +138,9 @@ pos = (ratio_mid - cases["base"]) / (cases["makers"] - cases["base"])
 
 # calendar-2028 standard DRAM revenue against the base (price x bits)
 rev_base = cases["base"] * (1 + gs28)
-rev_alt = ratio_mid * (1 + alt[1]["standard_growth"])
-rev_alt_lo = ratio_lo * (1 + alt[2]["standard_growth"])
-rev_alt_hi = ratio_hi * (1 + alt[0]["standard_growth"])
+rev_alt = ratio_mid * (1 + alt_raw[1]["standard_growth"])
+rev_alt_lo = ratio_lo * (1 + alt_raw[2]["standard_growth"])
+rev_alt_hi = ratio_hi * (1 + alt_raw[0]["standard_growth"])
 
 eps = {c: SC["micron"]["cases"][c]["fiscal_years"]["FY2028"]["eps"] for c in ("base", "bear", "makers")}
 
@@ -153,9 +155,9 @@ def op_alt(ratio, g_std_growth):
     return (ratio * avg27 - cost28) * (1 + g_std_growth)
 
 
-op_mid = op_alt(ratio_mid, alt[1]["standard_growth"]) / op_base
-op_lo = op_alt(ratio_lo, alt[2]["standard_growth"]) / op_base
-op_hi = op_alt(ratio_hi, alt[0]["standard_growth"]) / op_base
+op_mid = op_alt(ratio_mid, alt_raw[1]["standard_growth"]) / op_base
+op_lo = op_alt(ratio_lo, alt_raw[2]["standard_growth"]) / op_base
+op_hi = op_alt(ratio_hi, alt_raw[0]["standard_growth"]) / op_base
 
 # 3. Spot against contract ------------------------------------------------------------------
 sp = MS["spot"]
@@ -211,13 +213,14 @@ checks.append(["NAND: P50 inputs give the model's 2028 NAND supply index (within
 ours_g27 = [x - 1 for x in sold["2027"]]
 ours_g28_p50 = sold["2028"][1] / sold["2027"][1] - 1
 m27, m28 = NS["read_2027"], NS["read_2028"]
-n_alt = []
+n_alt, ns_raw = [], []
 for i in range(3):
     w27 = 1 + m27[i]
     w28 = w27 * (1 + m28[i])
     n_alt.append({"micron_2027": m27[i], "micron_2028": m28[i],
                   "surplus_2027": r(ns27 / w27 - 1, 4), "surplus_2028": r(sup28 / w28 - 1, 4)})
-ns_mid = n_alt[1]["surplus_2028"]
+    ns_raw.append(sup28 / w28 - 1)
+ns_mid = ns_raw[1]                           # WP108: the sums below use the raw surplus, not the store
 # our NAND price path and what the WS24 rule (elasticity 0.3-0.5) gives
 NB = P["nand_base"]
 navg27 = NB["avg_2027_vs_3q26"][1]
@@ -311,7 +314,7 @@ phones_out = {"facts": PH["what"], "q3_2026_units_m": PH["q3_2026_units_m"], "q3
 
 verdict = [
     "Bit growth [E]: Micron's 'low-20%' view of industry DRAM bit shipments fits our 2027 ({:.1f}% P50) but sits below our 2028 range ({:.1f}% P50; P10 {:.1f}%); only about {:.0f}% of our 2028 draws are that low.".format(
-        100 * bits["total_supply_growth"]["2027"][1], 100 * gt28, 100 * bits["total_supply_growth"]["2028"][0], 100 * bit_rows["2028"]["micron_p50_percentile_in_ours"]),
+        100 * bits["total_supply_growth"]["2027"][1], 100 * gt28, 100 * bits["total_supply_growth"]["2028"][0], 100 * pct_raw["2028"]),
     "2028 at the makers' pace [E]: the standard DRAM surplus falls from {:+.1f}% to {:+.1f}% ({:+.1f}% to {:+.1f}%), at the line between tight and loose ({}); the price that clears falls about {:.0f}% on the 2027 average, not {:.0f}% (base), near the makers' case ({:.3f} against {:.3f}).".format(
         100 * suff28, 100 * s_mid, 100 * s_lo, 100 * s_hi, alt[1]["state"], 100 * (1 - ratio_mid), 100 * (1 - cases["base"]), ratio_mid, cases["makers"]),
     "Revenue and profit [E]: standard DRAM revenue in calendar 2028 is {:.0f}% above our base at that pace (range {:+.0f}% to {:+.0f}%) and operating profit {:.0f}% above ({:+.0f}% to {:+.0f}%): fewer bits, much higher price.".format(
@@ -375,7 +378,7 @@ for y in ("2027", "2028"):
     b = bit_rows[y]
     o = b["ours_total_dram_bit_supply_growth"]
     L.append("| {} | {:.1f}% / {:.1f}% / {:.1f}% | low-20% range (20-24%) | {:+.1f} | {:.0f}% of our draws are this low or lower |".format(
-        y, 100 * o[0], 100 * o[1], 100 * o[2], b["gap_p50_pts"], 100 * b["micron_p50_percentile_in_ours"]))
+        y, 100 * o[0], 100 * o[1], 100 * o[2], b["gap_p50_pts"], 100 * pct_raw[y]))
 L += ["", "TrendForce sees +{:.0f}% for 2027.".format(100 * tf27), "",
       "## 2028 at the makers' pace", "",
       "| Total DRAM bit growth 2028 | Standard DRAM bit growth | Standard DRAM surplus 2028 | State |",

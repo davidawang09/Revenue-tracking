@@ -6,7 +6,7 @@ k = the share of the capacity rent at the cap that lasts after the collar ends o
 
 ## Result (E)
 
-- The return at today's price if the rent model's P50 holds after the collar (k = 0.9), against a return to normal (k = 0): Constellation 7.8% against 6.8% (+1.0 points); Vistra 11.4% against 10.2% (+1.3 points); Talen 13.9% against 11.4% (+2.4 points); NRG 17.4% against 16.1% (+1.3 points).
+- The return at today's price if the rent model's P50 holds after the collar (k = 0.9), against a return to normal (k = 0): Constellation 7.8% against 6.8% (+1.0 points); Vistra 11.4% against 10.2% (+1.2 points); Talen 13.9% against 11.4% (+2.5 points); NRG 17.4% against 16.1% (+1.3 points).
 - What each price pays for at a 10% cost of equity: Constellation k = 2.98 (more than the cap held for good; k is not a useful reading); Vistra k = -0.10 (about none of the rent after the collar); Talen k = -0.48 (about none of the rent after the collar); NRG k = -3.39 (below the value with no rent after the collar; k is not a useful reading).
 - Most exposed: Talen. The capacity rent is 41% of its 2027 cash flow, and 33% of its market value rests on the rent after the collar (the value at k = 1 less the value at k = 0).
 - Outside readings: PJM's own uncapped run of 2028/29 means k = 2.0; the 2026 private plant sales mean k of about 0.4 to 1.9 (rough). Both are above the k that the prices of Vistra and Talen pay for.

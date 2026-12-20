@@ -22,6 +22,7 @@ Usage: python3 -I recon/weights_breakeven.py recon/inputs/outside_reports.json m
 Storage: 4 decimals (the rounding rule of WP93). Text is built from the raw values.
 """
 import json, math, sys
+from decimal import Decimal, ROUND_HALF_UP
 import numpy as np
 
 db_path, gap_path, recon_path, model_path, out_path, md_path = sys.argv[1:7]
@@ -40,8 +41,19 @@ S_M = (0.10, 0.15, 0.25)          # log measurement error of a count on our basi
 S_CENTRAL = 0.15
 
 
+class Stored(float):
+    """WP108: a four-decimal store that keeps the raw value it came from. json writes the stored value and the sums
+    below use it as before; the markdown rounds once from .raw, so a store on an edge (0.7255 from 0.725454) cannot
+    show one place high (72.6% where the raw value gives 72.5%)."""
+    __slots__ = ("raw",)
+
+
 def r4(x):
-    return None if x is None else round(float(x) + 0.0, 4)
+    if x is None:
+        return None
+    s = Stored(round(float(x) + 0.0, 4))
+    s.raw = getattr(x, "raw", float(x))
+    return s
 
 
 def P(t, p, c):
@@ -323,20 +335,32 @@ json.dump(OUT, open(out_path, "w", encoding="utf-8"), indent=1, ensure_ascii=Fal
 
 
 # ---------------------------------------------------------------- markdown
+def _raw(x):
+    """The raw value behind a store (WP108), as a Decimal."""
+    return Decimal(repr(float(getattr(x, "raw", x))))
+
+
+def _hu(d, places):
+    q = d.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+    return abs(q) if q == 0 else q
+
+
 def pc(x):
-    """Percent, half-up; one more digit when the value sits on a rounding edge."""
-    v = x * 100
-    if abs(v - (int(v) + 0.5)) < 0.051:
-        return "%.1f%%" % (int(v * 10 + 0.5 + 1e-9) / 10)
-    return "%d%%" % int(v + 0.5)
+    """Percent, rounded half up once from the raw value (WP108). A value near a rounding edge (its one-decimal
+    rounding is x.5) shows that one decimal, as this file always has; the edge is now judged on the raw value."""
+    d = _raw(x) * 100
+    d1 = _hu(d, 1)
+    if abs(d1) % 1 == Decimal("0.5"):
+        return "%s%%" % d1
+    return "%s%%" % _hu(d, 0)
 
 
 def gw(x):
-    return "-" if x is None else "%.1f" % (int(x * 10 + 0.5 + 1e-9) / 10)
+    return "-" if x is None else str(_hu(_raw(x), 1))
 
 
 def pts(x):
-    return "-" if x is None else "%.1f" % (int(x * 10 + 0.5 + 1e-9) / 10)
+    return "-" if x is None else str(_hu(_raw(x), 1))
 
 
 NAMES = {"sa_like": "SemiAnalysis-like", "ours": "ours", "gov_pace": "government pace", "pace_25gw": "25 GW a year",

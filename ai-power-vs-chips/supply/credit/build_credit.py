@@ -361,8 +361,10 @@ def compute(W, SC):
             a = alloc("base", t)
             pow_g = {g: a[g] * econ_fc[g] + (cancel[t] * cost_gw * w_base[g] if t in cancel else 0.0) for g in GR}
         tot = sum(chips_g.values()) + sum(pow_g.values())
-        chart[str(t)] = {"chips_by_group_mean_b": {g: round(float(chips_g[g].mean()), 2) for g in GR},
-                         "power_by_group_mean_b": {g: round(float(pow_g[g].mean()), 2) for g in GR},
+        # WP108: the group means are stored at six decimals, so a sum of them (the report's split of the mean)
+        # is rounded once when shown
+        chart[str(t)] = {"chips_by_group_mean_b": {g: round(float(chips_g[g].mean()), 6) for g in GR},
+                         "power_by_group_mean_b": {g: round(float(pow_g[g].mean()), 6) for g in GR},
                          "chips_total_p50_b": round(float(np.percentile(sum(chips_g.values()), 50)), 1),
                          "chips_total_p90_b": round(float(np.percentile(sum(chips_g.values()), 90)), 1),
                          "power_total_p50_b": round(float(np.percentile(sum(pow_g.values()), 50)), 1),

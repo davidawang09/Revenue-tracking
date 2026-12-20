@@ -6,7 +6,7 @@ Inputs: supply/dram/inputs/memory_signals.json (F, pages opened in full); every 
 
 | Year | Ours: total DRAM bit supply growth, P10 / P50 / P90 | Micron: industry DRAM bit shipments | Gap at P50, points | Micron's 22% in our draws |
 |---|---|---|---|---|
-| 2027 | 16.4% / 20.6% / 24.8% | low-20% range (20-24%) | -1.4 | 66% of our draws are this low or lower |
+| 2027 | 16.4% / 20.6% / 24.8% | low-20% range (20-24%) | -1.4 | 67% of our draws are this low or lower |
 | 2028 | 25.1% / 32.4% / 39.6% | low-20% range (20-24%) | +10.4 | 3% of our draws are this low or lower |
 
 TrendForce sees +24% for 2027.
@@ -30,7 +30,7 @@ Price fall that clears the 2028 surplus at 22% growth (WS24 rule; the base path'
 
 Our cases, 2028 average / 2027 average: base 0.812, bear 0.702, makers 1.025; at the makers' pace 0.968 (0.919-0.997), 73% of the way from the base to the makers' case.
 Standard DRAM revenue in calendar 2028 against the base: 1.088 (1.052-1.100).
-Standard DRAM operating profit in calendar 2028 against the base: 1.115 (1.072-1.133); cost per bit 0.137 of the 3Q26 price (from the base 2028 margin).
+Standard DRAM operating profit in calendar 2028 against the base: 1.116 (1.071-1.133); cost per bit 0.137 of the 3Q26 price (from the base 2028 margin).
 Micron FY2028 EPS in the street check: base 196.5, bear 162.5, makers 250.5; the Street 188.0-230.55.
 
 ## Spot against contract

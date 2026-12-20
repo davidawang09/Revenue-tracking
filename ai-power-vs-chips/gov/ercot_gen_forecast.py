@@ -323,6 +323,9 @@ def track(ud_old, ud_new, season_year, old_label="dec2025", new_label="dec2026")
         tot = sum(res[c].values())
         out[c] = {"planned_mw_" + old_label: raw(tot, 1),
                   "mw": {k: raw(res[c][k], 1) for k in ("in_service", "still_due", "now_later", "not_found")},
+                  # WP108: six-decimal twins for the table, which shows whole MW (13,236.49 is 13,236, not 13,237)
+                  "planned_mw_" + old_label + "_6dp": raw(tot, 6),
+                  "mw_6dp": {k: raw(res[c][k], 6) for k in ("in_service", "still_due", "now_later", "not_found")},
                   "share": {k: (raw(res[c][k] / tot, 4) if tot else None) for k in ("in_service", "still_due", "now_later", "not_found")},
                   "largest_later_or_not_found": sorted([u for u in units[c] if u["class"] in ("now_later", "not_found")],
                                                        key=lambda u: -u["old_mw"])[:8]}
@@ -332,6 +335,8 @@ def track(ud_old, ud_new, season_year, old_label="dec2025", new_label="dec2026")
     tot = sum(allc.values())
     out["storage_solar_wind"] = {"planned_mw_" + old_label: raw(tot, 1),
                                  "mw": {k: raw(allc[k], 1) for k in ("in_service", "still_due", "now_later", "not_found")},
+                                 "planned_mw_" + old_label + "_6dp": raw(tot, 6),
+                                 "mw_6dp": {k: raw(allc[k], 6) for k in ("in_service", "still_due", "now_later", "not_found")},
                                  "share": {k: raw(allc[k] / tot, 4) for k in ("in_service", "still_due", "now_later", "not_found")}}
     return out
 
@@ -763,8 +768,8 @@ def write_md(D, path):
     a("|---|---|---|---|---|---|")
     for c in ("thermal", "storage", "solar", "wind", "storage_solar_wind"):
         r = D["slip_summer_2027"][c]
-        a("| %s | %s | %s | %s | %s | %s |" % (c, format(rh(r["planned_mw_dec2025"]), ",.0f"),
-                                             *("%s (%s)" % (format(rh(r["mw"][k]), ",.0f"), pct(r["share"][k], 0)) if r["share"][k] is not None else "0"
+        a("| %s | %s | %s | %s | %s | %s |" % (c, format(rh(r["planned_mw_dec2025_6dp"]), ",.0f"),
+                                             *("%s (%s)" % (format(rh(r["mw_6dp"][k]), ",.0f"), pct(r["share"][k], 0)) if r["share"][k] is not None else "0"
                                                for k in ("in_service", "still_due", "now_later", "not_found"))))
     a("")
     a("## Gas and other projects in ERCOT's interconnection queue, 2026 [F]")

@@ -132,7 +132,7 @@ Ours: 3.8 (2.8-5.0) GW. Cleanview counts 4.9 GW of on-site gas operating by abou
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
-| Cleanview (2026-10) [F, secondary] | 4.9 GW operating (about 2 GW at mid-2026); 1-2 GW was already operating before 2026 | 2.9-3.9 | -10%; inside our range | B | Operating total less our estimate of 1-2 GW before 2026. |
+| Cleanview (2026-10) [F, secondary] | 4.9 GW operating (about 2 GW at mid-2026); 1-2 GW was already operating before 2026 | 2.9-3.9 | -11%; inside our range | B | Operating total less our estimate of 1-2 GW before 2026. |
 
 ### 2026-2030: on-site power added (nameplate), five-year total
 
@@ -238,7 +238,7 @@ Ours: 576 (491-675) $B. Our buyers fund $576B. On a calendar basis the company's
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
-| Nvidia (2026-11-17) [F] | About 75% growth (raised from 70%); fiscal 2027 data-center revenue about $392.7B | 646-684 | +16%; inside our range | A | x 1.70 to x 1.80, then x 0.968 to calendar 2027 (fiscal 2028 runs February 2027 to January 2028; January 2028 out, January 2027 in; supply/money/inputs/money_inputs.json, vendor_outlooks). |
+| Nvidia (2026-11-17) [F] | About 75% growth (raised from 70%); fiscal 2027 data-center revenue about $392.7B | 646-684 | +15%; inside our range | A | x 1.70 to x 1.80, then x 0.968 to calendar 2027 (fiscal 2028 runs February 2027 to January 2028; January 2028 out, January 2027 in; supply/money/inputs/money_inputs.json, vendor_outlooks). |
 | Nvidia (2026-11-17) [F] | $688.7B of total revenue (Bernstein: above $740B) | 635-683 | +14%; inside our range | B | x 0.953 = the data-center share of fiscal 2027 revenue, then x 0.968 to calendar 2027. |
 
 ### Calendar 2028: Nvidia data-center revenue that buyers fund
@@ -247,7 +247,7 @@ Ours: 601 (483-732) $B. Our buyers fund $601B of Nvidia revenue in 2028 (+4% on 
 
 | Source | As published | On our basis | Against ours | Quality | Conversion |
 |---|---|---|---|---|---|
-| Street estimates compiled by TIKR, Simply Wall St and Chartmill; FactSet (2026-11) [F, secondary] | About $0.90-0.94 trillion of total revenue | 840-878 | +43%; above our range | C | x 0.953 = the data-center share of fiscal 2027 revenue, then x 0.98 to calendar 2028. |
+| Street estimates compiled by TIKR, Simply Wall St and Chartmill; FactSet (2026-11) [F, secondary] | About $0.90-0.94 trillion of total revenue | 841-878 | +43%; above our range | C | x 0.953 = the data-center share of fiscal 2027 revenue, then x 0.98 to calendar 2028. |
 | Street estimates compiled by TIKR, Simply Wall St and Chartmill; FactSet (2026-11) [F, secondary] | Below $750B | 700 | +17%; inside our range | C | As for the row above. 'Below $750B' is taken as $750B. |
 
 ### 2030: US data-center electricity use on our path
@@ -298,7 +298,7 @@ Ours: 695 / 818 / 1012 TWh. Energy forecasts test how hard the chips run, not ho
 | Weights | P(chips bind) 2027 | 2028 | 2029 | 2030 | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | P(neither) | Energized 2026-2030, mean GW |
 |---|---|---|---|---|---|---|---|---|
 | inside_view | 64.5% | 90% | 88% | 81% | 64% | 6% | 30% | 142 |
-| reconciled | 46% | 57% | 58% | 55% | 36.5% | 33.5% | 30% | 136 |
+| reconciled | 46% | 57% | 58% | 55% | 36.5% | 33.5% | 30% | 137 |
 | outside_view | 31% | 35% | 38% | 38% | 22% | 55% | 24% | 128 |
 | equal_weights | 48% | 54% | 56% | 54% | 40% | 38% | 22% | 133 |
 
@@ -307,7 +307,7 @@ The same weights when the two sides move together (a world with more chips also 
 | Weights | Link | P(chips bind) 2027 | 2028 | 2029 | 2030 | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | P(neither) | Energized 2026-2030, mean GW |
 |---|---|---|---|---|---|---|---|---|---|
 | reconciled | 0.3 | 46% | 57% | 58% | 55% | 36% | 33% | 31% | 138 |
-| reconciled | 0.5 | 45.5% | 57% | 58.5% | 55% | 35% | 32.5% | 33% | 138 |
+| reconciled | 0.5 | 45.5% | 57% | 58.5% | 55% | 35% | 32.5% | 33% | 139 |
 | reconciled | 0.7 | 45% | 57% | 59% | 55% | 34% | 31% | 35% | 140 |
 | outside_view | 0.3 | 31% | 34% | 38% | 37% | 21% | 55% | 24% | 129 |
 | outside_view | 0.5 | 30% | 33% | 37% | 37% | 20% | 55.5% | 25% | 130 |
