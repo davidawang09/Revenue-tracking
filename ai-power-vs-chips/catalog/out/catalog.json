@@ -2720,7 +2720,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 192836,
+   "bytes": 192838,
    "record_counts": {
     "rebuild/out/rebuild_check.json::steps": 118,
     "rebuild/out/rebuild_check.json::loops": 3,
