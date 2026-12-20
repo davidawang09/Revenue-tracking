@@ -13,7 +13,15 @@ LG=json.load(open(ROOT+'catalog/out/bottleneck_ledger.json'))
 from decimal import Decimal, ROUND_HALF_UP
 def hu(v, nd=0):
     return str(Decimal(repr(float(v))).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
-def pc(x, nd=0): return hu(100*float(x), nd)+'%'
+def pc(x, nd=0):
+    """Percent, half-up; a value exactly on a rounding edge (0.325) shows one more decimal (32.5%)."""
+    v = Decimal(repr(float(x))) * 100
+    if v.scaleb(nd) % 1 == Decimal('0.5'):
+        nd += 1
+    return hu(v, nd)+'%'
+def on_edge(x):
+    """True when a share sits exactly on a rounding edge of a whole percent (0.065)."""
+    return Decimal(repr(float(x))).scaleb(2) % 1 == Decimal('0.5')
 def sg(x):
     x=float(x); return ('+' if x>0 else '−' if x<0 else '')+hu(abs(x),1)
 NUM={0:'No',1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven'}
@@ -39,7 +47,9 @@ md.append("- **A:** counted from named units (plants, fabs, sites, contracts) in
 rows=["| Year | Weight on A | Weight on B | Weight on C | Weight on D | Inputs by grade |","|---|---|---|---|---|---|"]
 for y in ('2027','2028'):
     w=ds[y]['weighted']; bs=ds[y]['base']; n=ds[y]['count_by_grade']
-    rows.append("| %s | %s | %s | %s | %s | %s |"%(y, *[("%s (%s)"%(pc(w[g]), pc(bs[g])) if w[g] or bs[g] else '0%') for g in 'ABCD'], ", ".join("%d %s"%(n[g], g) for g in 'ABCD')))
+    # a year's weights add to 100%: when one sits on a rounding edge, the whole row shows one decimal
+    nd=1 if any(on_edge(v[g]) for v in (w, bs) for g in 'ABCD') else 0
+    rows.append("| %s | %s | %s | %s | %s | %s |"%(y, *[("%s (%s)"%(pc(w[g], nd), pc(bs[g], nd)) if w[g] or bs[g] else '0%') for g in 'ABCD'], ", ".join("%d %s"%(n[g], g) for g in 'ABCD')))
 md.append("\n".join(rows))
 md.append("[E] The weight is the share of runs in which an input sets new US AI capacity (weighted view; the base view is in brackets). So in 2027 no input is grade A, and 70% of the weight is on grade C. In 2028 one assumed input, money, carries 84%: no buyer has guided 2028 capex.")
 def mv(cm):

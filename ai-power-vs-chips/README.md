@@ -4754,6 +4754,100 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Chart labels, sources and rounding edges (WP104; 2026-12-20)
+
+Result [I]: one of the doc's 65 charts carried an old model version, one
+showed rounding edges the wrong way, and six read a file that their
+manifest line did not list. The supply tab's US arrivals chart (WS1, Census
+imports) drew its two 2026 lines from model v4.4: chips for US sites 22.2
+GW and power for AI 13.5 GW. Model v4.11 gives 22.3 GW and 16.2 GW. With
+the right power line, arrivals reach the 2026 power level in Q2 2026 (about
+16 GW a year: 15.9 against 16.2) and pass it in Q3 (22.9 GW a year), as the
+text beside the chart already said. The chart said that they passed it in
+Q2. Its lines, title and caption are fixed in the doc. The call does not
+move.
+
+How we checked [E]:
+- Model versions: we listed every "v4.x" in each chart's code and caption
+  and read each one that is not v4.11. 18 charts name an older version on
+  purpose: a comparison with an old run, an old placeholder, the chip model
+  (v4.2 for 2026-2028), or the supply tab's v4.9 labels, which the tab's
+  opening note covers. We checked that note against the results file: the
+  2026-2028 base rows last moved in v4.9 (2028 moved in v4.8 and v4.9).
+- Run counts: 31 captions give a number of runs or draws. Each one matches
+  the "draws" of its script's inputs and output (gap model 200,000, chip
+  model 50,000, chain 40,000, HBM 20,000, and so on).
+- Dates: for each caption with an as-of or run date we listed the commits
+  that changed its source files after that date. Each change sits in a part
+  that the chart does not show (scenario rows, new cross-checks, a new
+  section, a text field), so no date moves. The three main-tab charts dated
+  "model v4.11, 2026-12-13" show base rows that have not moved since then.
+- Sources: we looked for each of the 2,289 numbers with decimals in the
+  charts' data in the files that each chart's manifest line lists. Six
+  charts read a file that the line did not list: the arrivals chart and the
+  WS22 chart (the gap results), the HBM check chart (its 2028 HBM and
+  packaging rows, `supply/hbm/out/hbm_balance.json`), the electricians
+  chart (its SemiAnalysis rows, `supply/labor/out/labor_outside_check.json`),
+  the measured-share chart (its measured quarters,
+  `supply/us_share/inputs/epoch_imports_extract.json`) and the rack chart
+  (its vendor-plans line, 50.1 GW, `supply/accelerators/out/plan_2027.json`;
+  the racks script draws the plan again, median 50.0). The six lines now
+  list them, so the scan sees a change in those files. Nine charts work some
+  numbers out: running sums, a remainder, region sums, ratios, a midpoint,
+  and order dates as year fractions. Each one is traced by hand and listed.
+- Rounding edges: the WP93 rule shows a value that sits exactly on a
+  rounding edge with one more decimal (a stored 0.325 is 32.5%). The binding
+  chart showed 35%, 33% and 65% for power, money and the chip side in 2027,
+  and rack assembly short in 0% of runs; it now shows 35.5%, 32.5%, 64.5%
+  and 0.5%. Three scripts did not follow the rule: the binding map's table
+  (Python's round gave 32% and 0%), the audit and the DB tab (half-up gave
+  33%). They now show the edge: 3 values in the binding table (money 2027
+  32.5%; rack assembly short in 0.5% of runs in 2027 and 2028), 29 in the
+  audit's markdown output (for example on-site 2027 10.5%, money 2027 32.5%
+  and case rows such as `grid_v4_7` 2028 92.5%) and 9 in the DB tab. Where
+  shares add to 100% (the 2028 depth weights by grade), one share on an
+  edge puts the whole year at one decimal, so the parts still add up: 6.5%,
+  9.4% and 84.1% (base 4.8%, 8.8% and 86.4%), not 6.5%, 9% and 84%. No JSON
+  value moves. The supply tab's text had the same three shares (now 64.5%,
+  35.5% and 32.5%).
+- One stale number: the supply tab's grid section said that power binds in
+  2026 in 99% of runs. That was v4.3 and v4.4; since v4.5 it is 96%. Fixed.
+- Text: the main tab's current-state text names an older model version 122
+  times. Each one gives a past value or a value that v4.11 leaves the same:
+  v4.11 changed no 2026-2028 row in any case and no power-side input, as the
+  tab's Method section says. The summary report names older versions only in
+  its table of model versions.
+- Output files: one output file describes itself with an old version. The
+  binding map said "re-run 2026-12-12 on gap model v4.7", but it reads the
+  current gap results (v4.11). The script now says so, and its grid and
+  on-site links say since which version the gap model has them. Only those
+  strings move in `supply/binding_map/out/binding_map.json`.
+
+New in `docgen/chart_scan.py`: a label check and a value check. With
+markdown exports of the tabs (`main=<file>`, `supply=<file>`,
+`recon=<file>`, `rent=<file>`) and, optionally, the folder of chart code,
+the scan lists each model version that a chart's caption or code names. A
+version that is not the manifest's "model_version" and not on the chart's
+"labels_ok" list is a label hit. A chart whose caption the scan cannot find
+is listed too: its title moved. With the code folder, the scan also looks
+for each number with decimals in a chart's data in its listed sources (at
+the number's decimals, half-up, at scale 1, 100, 0.001 or 1000) and lists
+the numbers it cannot find. The manifest's "values_ok" list holds the
+worked-out numbers that a hand check traced (the number, or "key:<name>"
+for all numbers under one key), and the chart's "check" note says how. A
+number found can still be a chance match: the check shows that each number
+has a place to come from, not that the chart is right. The manifest now has
+"model_version" (v4.11), "labels_ok" for 18 charts and "values_ok" for 9.
+After the next model version, set "model_version": every chart that names
+v4.11 is then a hit until someone checks it.
+
+How to run: from `ai-power-vs-chips/`, `python3 -I docgen/chart_scan.py
+auto docgen/charts_manifest.json <out.json> <code_dir> main=<main.md>
+supply=<supply.md> recon=<recon.md> rent=<rent.md>`. The code folder holds
+each chart's code as `<widget>.jsx` (the doc's widget read); the exports
+come from the doc's Export menu (markdown). Without the code folder the
+scan checks the captions only.
+
 ### Chart audit: every chart's data against the repo outputs (WP103; 2026-12-20)
 
 Result [I]: 9 of the doc's 65 charts and diagrams showed a number or a label
@@ -13016,13 +13110,13 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `catalog/build_catalog.py` | Checks every listed path, counts records, joins the README file descriptions and the access check, and builds the bottleneck ledger from the binding map and gap model v4.11 |
 | `catalog/check_access.sh`, `catalog/access_urls.tsv` | Health check of the data pulls: one plain ranged GET per source file that the fetch scripts use |
 | `catalog/audit_inputs_2027_2028.json` | Hand-kept audit sheet for 2027-2028: the grade rules, 19 inputs (what each is counted from, the evidence, the cross-check, the gap, the next fix, the grade by year and the model cases that test it), what is fixed by contract and what is not |
-| `catalog/build_audit_2027_2028.py` | Depth check of 2027 and 2028: joins the audit sheet to the ledger, the gap results (70 cases), the memory balance and the rent output; writes the depth score, every input by year, the move of the gap in every case and rent by link for 2027-2028; no random draws; exit code 1 if a check fails |
+| `catalog/build_audit_2027_2028.py` | Depth check of 2027 and 2028: joins the audit sheet to the ledger, the gap results (70 cases), the memory balance and the rent output; writes the depth score, every input by year, the move of the gap in every case and rent by link for 2027-2028; no random draws; a percent exactly on a rounding edge shows one more decimal (WP104); exit code 1 if a check fails |
 | `catalog/out/` | `CATALOG.md`, `catalog.json`, `bottleneck_ledger.csv`, `bottleneck_ledger.json`, `access_check.tsv`, `audit_2027_2028.md`, `audit_2027_2028.json` |
 | `rebuild/trace_run.py` | Runs one repo script as `python3 -I` would and records the repo files it opens to read and to write, and the arguments of its child processes (a Python audit hook; standard library only) (WP102) |
 | `rebuild/rebuild_check.py` | Rebuild check: runs every python line of the "How to run" block from the repo's inputs under `rebuild/trace_run.py`, hashes the folder after each line, re-runs the lines whose inputs changed until a pass changes nothing, and writes the changed files (which line, and why), the lines that read a file before it is written, the loops and a dependency order; `--plan` and `--order` run nothing (WP102) |
 | `rebuild/inputs/rebuild_inputs.json` | Hand-kept: the README lines the rebuild check skips (installs, downloads, the PDF render, the stale scan), the work-folder placeholder, the catalog's size reads, the dated download folders of 2026-12-20, the time limit and the most passes |
 | `rebuild/out/rebuild_check.json`, `rebuild/out/rebuild_check.md` | The last rebuild check: each line's runs, the changed files, the order issues, the loops and a dependency order |
-| `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py` | Text of the doc tabs "Bottlenecks and rent" and "Database and model map", built from the rent, memory, catalog and audit outputs. The numbers come from the JSON files (half-up rounding; from WP76 the rent tab reads `supply/rent/out/rent_balance_raw.json`, so each rent number is rounded once); the sentences are in the scripts |
+| `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py` | Text of the doc tabs "Bottlenecks and rent" and "Database and model map", built from the rent, memory, catalog and audit outputs. The numbers come from the JSON files (half-up rounding; from WP76 the rent tab reads `supply/rent/out/rent_balance_raw.json`, so each rent number is rounded once; from WP104 a percent exactly on a rounding edge shows one more decimal in the DB tab); the sentences are in the scripts |
 | `docgen/gen_rent_chart.py`, `docgen/static/rent_chart_tmpl.jsx` | Code of the chart in the rent tab (rent pool by group; rent by link) and, from WP76, the data rows of the chart by world (`rent_worlds_rows.txt`), built from `supply/rent/out/rent_balance_raw.json` (six decimals, so each label and tooltip is rounded once; the function `r6` stops at a rounding tie) |
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
@@ -13050,7 +13144,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md` | Output of the screen: cuts, power on and P(chips bind) (base draws, inside view, reconciled) by case and year, the room to the break-evens, the China calendar and the screen table |
 | `docgen/render_report_pdf.js` | PDF copy of the summary report (A4), made with the pre-installed Chromium through Playwright. `--shots <dir>` also writes a desktop and a phone screenshot and prints the phone overflow and the count of console errors |
 | `docgen/check_call_table.py`, `docgen/stale_scan.py` | Checks of the doc against the outputs, on markdown exports of the tabs: the cells of "The call in numbers" on the main tab ("bad 0" when they match), and the numbers in a tab that match an output value of an earlier commit but not the value now (a list for a hand check; WP66) |
-| `docgen/chart_scan.py`, `docgen/charts_manifest.json` | Check of the doc's charts against the outputs (WP103): the manifest lists every chart and diagram in the doc (tab, widget, embed, title), the repo files its numbers come from and the workstream that last checked it (hand-kept, one chart per line); the scan lists the charts whose sources changed since that check and, with the listed charts' code saved as files, the numbers in a chart that match an old value but not the value now (a list for a hand check) |
+| `docgen/chart_scan.py`, `docgen/charts_manifest.json` | Check of the doc's charts against the outputs (WP103, WP104): the manifest lists every chart and diagram in the doc (tab, widget, embed, title), the repo files its numbers come from and the workstream that last checked it (hand-kept, one chart per line); the scan lists the charts whose sources changed since that check and, with the listed charts' code saved as files, the numbers in a chart that match an old value but not the value now (a list for a hand check); with markdown exports of the tabs, each model version that a chart's caption or code names other than the manifest's "model_version" and the chart's "labels_ok", and each caption it cannot find; with the code saved, each number with decimals in a chart's data that its listed sources do not hold, after the chart's "values_ok" (WP104) |
 | `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 and 2028 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |
@@ -13247,7 +13341,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/chains/build_chains.py` | Workstream 18 (Monte Carlo): lab chains site by site; 20 campuses with dated phases and slips, chips per chain from WS4c money x WS12 US weight x funder shares, the fill order (host, second fillers, bring-your-own-chips, re-letting), where idle power lands, eleven cases and the site-ledger split for WS17; (2026-12-18) `views`: the same decomposition on other weight sets and the four worlds |
 | `supply/chains/inputs/chains_inputs.json` | Campuses (phases, slips, cancel and option odds, chain shares, hosts, carriers), funder shares, fill and re-let rates, the slip copula and sensitivities, each with its source and label |
 | `supply/chains/out/chains_balance.json` | Output of the lab-chain script; `for_credit_model.site_ledger_shares_2028` feeds the WS17 `site_ledger` case (copied into the credit inputs); it does not feed the gap model |
-| `supply/binding_map/build_binding_map.py` | Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws |
+| `supply/binding_map/build_binding_map.py` | Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws; in the table a share exactly on a rounding edge shows one more decimal (WP104) |
 | `supply/binding_map/out/binding_map.json` | Output of the binding-map script: the chain (links, owners, ceilings, ratios, binding shares), results by year and the who-binds shares (base, 70/30, government pace) |
 | `supply/binding_map/out/binding_map_table.md` | Output of the binding-map script: the link table by year |
 | `tools/` | Fetch helpers: plain HTTP GET, no browser spoofing |
@@ -13547,9 +13641,11 @@ node docgen/render_report_pdf.js
 # Checks of the doc, on markdown exports of the tabs (WP66)
 python3 -I docgen/check_call_table.py . <main tab export.md>
 python3 -I docgen/stale_scan.py <base_commit> <tab export.md> <max_line> <output.json> ...
-# Charts (WP103): the charts whose sources moved since their last check; run it again with a fourth argument,
-# a folder with the listed charts' code (<widget>.jsx), for the numbers to check by hand
-python3 -I docgen/chart_scan.py auto docgen/charts_manifest.json <out.json>
+# Charts (WP103, WP104): the charts whose sources moved since their last check; run it again with a fourth argument,
+# a folder with the listed charts' code (<widget>.jsx), for the numbers to check by hand and the numbers that no
+# listed source holds; add markdown exports of the tabs (main=<file> supply=<file> recon=<file> rent=<file>)
+# for the model versions in each chart's caption and code
+python3 -I docgen/chart_scan.py auto docgen/charts_manifest.json <out.json> [<code_dir>] [main=<main.md> ...]
 ```
 
 Epoch and the agencies update their data often, so a new download can give

@@ -46,7 +46,18 @@ def sg(x, nd=1):
 
 
 def pct(p, nd=0):
-    return "" if p is None else hu(Decimal(str(p)) * 100, nd) + "%"
+    """Percent, half-up from the stored value; a value exactly on a rounding edge (0.325) shows one more decimal (32.5%)."""
+    if p is None:
+        return ""
+    v = Decimal(str(p)) * 100
+    if v.scaleb(nd) % 1 == Decimal("0.5"):
+        nd += 1
+    return hu(v, nd) + "%"
+
+
+def on_edge(p):
+    """True when a share sits exactly on a rounding edge of a whole percent (0.065)."""
+    return p is not None and (Decimal(str(p)) * 100) % 1 == Decimal("0.5")
 
 
 def load(rel):
@@ -300,10 +311,13 @@ def main():
         md.append("- **%s** %s" % (g, A["grades"][g]))
     md.append("\nShare of the weight on who sets US additions (weighted view; base in brackets), by grade:\n")
     md.append("| Grade | 2027 | 2028 | Rows 2027 | Rows 2028 |\n|---|---|---|---|---|")
+    # a year's shares add to 100%: when one sits on a rounding edge, the whole year shows one decimal
+    ndy = {y: 1 if any(on_edge(depth[y][v][g]) for v in ("weighted", "base") for g in "ABCD") else 0 for y in ("2027", "2028")}
     for g in "ABCD":
         md.append("| %s | %s (%s) | %s (%s) | %d | %d |" % (
-            g, pct(depth["2027"]["weighted"][g]), pct(depth["2027"]["base"][g]), pct(depth["2028"]["weighted"][g]),
-            pct(depth["2028"]["base"][g]), depth["2027"]["count_by_grade"][g], depth["2028"]["count_by_grade"][g]))
+            g, pct(depth["2027"]["weighted"][g], ndy["2027"]), pct(depth["2027"]["base"][g], ndy["2027"]),
+            pct(depth["2028"]["weighted"][g], ndy["2028"]), pct(depth["2028"]["base"][g], ndy["2028"]),
+            depth["2027"]["count_by_grade"][g], depth["2028"]["count_by_grade"][g]))
     md.append("")
 
     for y in YEARS:

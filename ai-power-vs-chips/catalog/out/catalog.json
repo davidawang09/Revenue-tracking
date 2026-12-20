@@ -2649,7 +2649,7 @@
     },
     {
      "path": "catalog/build_audit_2027_2028.py",
-     "what": "Depth check of 2027 and 2028: joins the audit sheet to the ledger, the gap results (70 cases), the memory balance and the rent output; writes the depth score, every input by year, the move of the gap in every case and rent by link for 2027-2028; no random draws; exit code 1 if a check fails"
+     "what": "Depth check of 2027 and 2028: joins the audit sheet to the ledger, the gap results (70 cases), the memory balance and the rent output; writes the depth score, every input by year, the move of the gap in every case and rent by link for 2027-2028; no random draws; a percent exactly on a rounding edge shows one more decimal (WP104); exit code 1 if a check fails"
     },
     {
      "path": "catalog/out/audit_2027_2028.json",
@@ -2661,7 +2661,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 170625,
+   "bytes": 170834,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 79,
@@ -2731,11 +2731,11 @@
   },
   {
    "id": "chart_audit",
-   "ws": "WP103",
-   "title": "Chart audit: every chart and diagram in the doc with the repo files its numbers come from and the workstream that last checked it; a scan lists the charts whose sources moved since that check and the numbers in a chart that match an old value",
+   "ws": "WP103, WP104",
+   "title": "Chart audit: every chart and diagram in the doc with the repo files its numbers come from and the workstream that last checked it; a scan lists the charts whose sources moved since that check, the numbers in a chart that match an old value, the model versions a chart names other than the current one, and the numbers that no listed source holds",
    "side": "all",
    "link": "all",
-   "record": "chart (65 charts and diagrams: tab, widget, embed, title, sources, the workstream that last checked it, and what the number scan cannot see); per scan: chart x changed source (status, changed numeric leaves) and number hits (number, place in the code, file, leaf, old and new value)",
+   "record": "chart (65 charts and diagrams: tab, widget, embed, title, sources, the workstream that last checked it, what the number scan cannot see, the older model versions it names on purpose, and the worked-out numbers a hand check traced); per scan: chart x changed source (status, changed numeric leaves), number hits (number, place in the code, file, leaf, old and new value), labels (model versions in the code and the caption, label hits, caption found) and values (numbers read, numbers not in the sources, values_ok entries not needed)",
    "count": [
     "docgen/charts_manifest.json::charts"
    ],
@@ -2743,14 +2743,14 @@
     "docgen/chart_scan.py",
     "docgen/charts_manifest.json"
    ],
-   "source": "The doc's chart code (read through the doc's widget tool) and the repo outputs at each chart's last check",
+   "source": "The doc's chart code (read through the doc's widget tool), markdown exports of the tabs, and the repo outputs now and at each chart's last check",
    "source_type": "model output",
    "host": "none",
    "access": "open",
    "as_of": "2026-12-20",
    "label": "F",
-   "feeds": "the chart check after each workstream whose outputs feed a chart (WORKPLAN row 121); WP103 fixed 9 charts and the text beside a tenth",
-   "gap": "Each chart's source list is hand-kept (WP103 found two charts mapped to too few files). The scan finds old numbers only: not a stale as-of date, model version or label, and not the caption, which sits in the doc. It needs the code of each listed chart saved as a file.",
+   "feeds": "the chart check after each workstream whose outputs feed a chart (WORKPLAN rows 121 and 122); WP103 fixed 9 charts and the text beside a tenth; WP104 fixed one chart's model version and one chart's rounding edges, and added the missing sources of six charts",
+   "gap": "Each chart's source list is hand-kept (WP103 found two charts mapped to too few files; WP104 six more, with the value check). The number scan finds old numbers only, the label check model versions only, and the value check numbers with no place to come from (a match can be chance): a stale as-of date or another label still needs a read. The checks need inputs from the doc: the code of each listed chart saved as a file, and markdown exports of the tabs.",
    "files": [
     {
      "path": "docgen/chart_scan.py",
@@ -2762,7 +2762,7 @@
     }
    ],
    "n_files": 2,
-   "bytes": 25536,
+   "bytes": 36415,
    "record_counts": {
     "docgen/charts_manifest.json::charts": 65
    },
@@ -2792,7 +2792,7 @@
    "files": [
     {
      "path": "supply/binding_map/build_binding_map.py",
-     "what": "Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws"
+     "what": "Workstream 0: binding map. Each link's ceiling over the flow it must carry, 2026-2028, from the chip model, the gap model and the WS1-WS9 outputs; who binds per year (from `who_binds`); energized, idle chips and idle power with carry-over. No new draws; in the table a share exactly on a rounding edge shows one more decimal (WP104)"
     },
     {
      "path": "supply/binding_map/out/binding_map.json",
@@ -2804,7 +2804,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 40820,
+   "bytes": 41303,
    "record_counts": {
     "supply/binding_map/out/binding_map.json::chain": 15
    },

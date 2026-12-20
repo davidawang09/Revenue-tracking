@@ -1,5 +1,5 @@
 {
- "_about": "WS0 binding map (2026-12-11; re-run 2026-12-12 on gap model v4.7): each link's ceiling over the flow it must carry, 2026-2028, and which link sets US AI additions. Chip links in global facility GW of new accelerators on the count basis (chip TDP x 1.9; WS15 puts the facility basis within ~1% of it); power links in US facility GW.",
+ "_about": "WS0 binding map (2026-12-11; reads the current gap model results: v4.11 since 2026-12-13, whose 2026-2028 rows last moved in v4.9): each link's ceiling over the flow it must carry, 2026-2028, and which link sets US AI additions. Chip links in global facility GW of new accelerators on the count basis (chip TDP x 1.9; WS15 puts the facility basis within ~1% of it); power links in US facility GW.",
  "label_note": "Ceilings and ratios are estimates [E] built from the workstream outputs named in each note; binding shares are model results [E]; the 70/30 weights are ours.",
  "sources": [
   "model/results/chip_inputs_v4.json",
@@ -442,7 +442,7 @@
    "who": "Utilities, ISOs (PJM, ERCOT, MISO, SERC, SPP, WECC)",
    "unit": "US facility GW",
    "label": "E",
-   "note": "Gap model v4.3 grid adds = WS11 (supply/grid: PJM peaks, ERCOT, MISO, SERC, SPP, WECC, NY/NE; meters cross-check)",
+   "note": "Gap model grid adds = WS11, since v4.3 (supply/grid: PJM peaks, ERCOT, MISO, SERC, SPP, WECC, NY/NE; meters cross-check)",
    "by_year": {
     "2026": {
      "supply_p10_p50_p90": [
@@ -474,7 +474,7 @@
    "who": "GE Vernova, Caterpillar, Bloom, Wartsila",
    "unit": "US facility GW",
    "label": "E",
-   "note": "Gap model v4.7 on-site load (nameplate / WS16 overbuild by year, 1.39-1.44 in 2026-2028; the bridge double count, 0.07-0.26 GW, comes off total power); WS7 maker-output and project check",
+   "note": "Gap model on-site load, as since v4.7 (nameplate / WS16 overbuild by year, 1.39-1.44 in 2026-2028; the bridge double count, 0.07-0.26 GW, comes off total power); WS7 maker-output and project check",
    "by_year": {
     "2026": {
      "supply_p10_p50_p90": [

@@ -9,6 +9,7 @@ the binding shares and P(binds) come from the per-draw models and carry the join
 Usage: python3 -I supply/binding_map/build_binding_map.py <repo dir ai-power-vs-chips> supply/binding_map/out
 """
 import json, os, sys
+from decimal import Decimal, ROUND_HALF_UP
 
 root, out_dir = sys.argv[1], sys.argv[2]
 
@@ -130,11 +131,11 @@ grid = {y: base[y]["grid"] for y in YRS}
 total_on = {y: base[y]["total_on"] for y in YRS}
 chain.append(link("grid", "power", "Grid connections (utility adds)", "Utilities, ISOs (PJM, ERCOT, MISO, SERC, SPP, WECC)", "US facility GW",
                   {y: {"supply_p10_p50_p90": grid[y]} for y in YRS},
-                  "Gap model v4.3 grid adds = WS11 (supply/grid: PJM peaks, ERCOT, MISO, SERC, SPP, WECC, NY/NE; meters cross-check)"))
+                  "Gap model grid adds = WS11, since v4.3 (supply/grid: PJM peaks, ERCOT, MISO, SERC, SPP, WECC, NY/NE; meters cross-check)"))
 chain.append(link("onsite", "power", "On-site plants (load served)", "GE Vernova, Caterpillar, Bloom, Wartsila", "US facility GW",
                   {y: {"supply_p10_p50_p90": base[y]["btm_load"],
                        "ws7_check_load_p10_p50_p90": TB["comparison"][y]["ws7_blend_facility_load_gw_p10_p50_p90"]} for y in YRS},
-                  "Gap model v4.7 on-site load (nameplate / WS16 overbuild by year, 1.39-1.44 in 2026-2028; the bridge double count, 0.07-0.26 GW, comes off total power); WS7 maker-output and project check"))
+                  "Gap model on-site load, as since v4.7 (nameplate / WS16 overbuild by year, 1.39-1.44 in 2026-2028; the bridge double count, 0.07-0.26 GW, comes off total power); WS7 maker-output and project check"))
 lpt = TX["lpt_balance"]
 g26 = TX["lpt_balance_given_2026"]
 chain.append(link("transformers", "power", "HV transformers and switchgear", "Hitachi Energy, Siemens Energy, GE Vernova, HD Hyundai",
@@ -197,7 +198,7 @@ who = {"base": {y: grouped(wbb[y]) for y in YRS}, "weighted_70_30": {y: grouped(
 top = {k: {y: max(v[y].items(), key=lambda kv: kv[1])[0] for y in YRS} for k, v in who.items()}
 
 out = {
-    "_about": "WS0 binding map (2026-12-11; re-run 2026-12-12 on gap model v4.7): each link's ceiling over the flow it must carry, 2026-2028, and which link "
+    "_about": "WS0 binding map (2026-12-11; reads the current gap model results: v4.11 since 2026-12-13, whose 2026-2028 rows last moved in v4.9): each link's ceiling over the flow it must carry, 2026-2028, and which link "
               "sets US AI additions. Chip links in global facility GW of new accelerators on the count basis (chip TDP x 1.9; WS15 puts "
               "the facility basis within ~1% of it); power links in US facility GW.",
     "label_note": "Ceilings and ratios are estimates [E] built from the workstream outputs named in each note; binding "
@@ -217,6 +218,13 @@ with open(os.path.join(out_dir, "binding_map.json"), "w") as f:
 # ---------------- markdown table ----------------
 
 
+def pct(x):
+    """Percent, half-up from the stored share; a share exactly on a rounding edge (0.325) shows one more decimal (32.5)."""
+    v = Decimal(repr(float(x))) * 100
+    nd = 1 if v % 1 == Decimal("0.5") else 0
+    return str(v.quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+
+
 def fmt_cell(c):
     if not c:
         return "-"
@@ -233,11 +241,11 @@ def fmt_cell(c):
         return "-"
     p = c.get("p_sets_us_additions")
     if p and p.get("weighted_70_30") is not None:
-        s += f"; sets level {round(100 * p['weighted_70_30'])}%"
+        s += f"; sets level {pct(p['weighted_70_30'])}%"
     elif c.get("p_binds") is not None:
-        s += f"; P(binds) {round(100 * (c.get('p_binds_given_2026') or c['p_binds']))}%"
+        s += f"; P(binds) {pct(c.get('p_binds_given_2026') or c['p_binds'])}%"
     elif c.get("p_below_flow") is not None:
-        s += f"; P(short) {round(100 * c['p_below_flow'])}%"
+        s += f"; P(short) {pct(c['p_below_flow'])}%"
     return s
 
 
