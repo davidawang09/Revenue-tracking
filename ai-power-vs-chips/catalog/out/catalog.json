@@ -691,7 +691,7 @@
     "gov/out/ercot_gen_forecast.json::queue_by_fuel_2026.months": 11,
     "gov/out/ercot_gen_forecast.json::monthly_peak_mw_2026": 11
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -745,7 +745,7 @@
     "gov/out/ercot_gis.json::queue_trend_mw": 37,
     "gov/out/ercot_gis.json::rooms": 4
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -1566,7 +1566,7 @@
    "record_counts": {
     "supply/optics/inputs/optics_inputs.json::products": 19
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2217,7 +2217,7 @@
     "supply/credit/inputs/credit_inputs.json::groups": 5,
     "supply/credit/inputs/credit_inputs.json::sources": 27
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2420,7 +2420,7 @@
     "supply/dram/inputs/memory_street.json::price_views": 6,
     "supply/dram/inputs/memory_street.json::sources": 26
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2464,7 +2464,7 @@
     "supply/chains/inputs/chains_inputs.json::sites": 20,
     "supply/chains/inputs/chains_inputs.json::sources": 36
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2562,7 +2562,7 @@
     "supply/dram/inputs/dram_inputs.json::_sources": 17,
     "supply/dram/inputs/dram_inputs.json::lta.rows": 5
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2613,7 +2613,7 @@
     "supply/dram/out/dram_balance.json::ws25_2029_2030.sensitivity_p50": 8,
     "supply/dram/out/dram_balance.json::ws25_2029_2030.history.rows": 4
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2720,7 +2720,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 192838,
+   "bytes": 193258,
    "record_counts": {
     "rebuild/out/rebuild_check.json::steps": 118,
     "rebuild/out/rebuild_check.json::loops": 3,
@@ -3474,7 +3474,7 @@
     "supply/power_street/inputs/ipp_street.json::companies": 4,
     "supply/power_street/inputs/ipp_street.json::private_deals": 3
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
