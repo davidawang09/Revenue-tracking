@@ -2661,7 +2661,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 170834,
+   "bytes": 171367,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 79,
@@ -2762,7 +2762,7 @@
     }
    ],
    "n_files": 2,
-   "bytes": 36415,
+   "bytes": 36531,
    "record_counts": {
     "docgen/charts_manifest.json::charts": 65
    },
