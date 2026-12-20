@@ -10,462 +10,18 @@
    "data/gov": "data/wp102_gov",
    "data/census_ft900": "data/wp102_ft900"
   },
-  "export": "main_1245.md",
+  "export": "main_1260.md",
   "passes": 2,
   "fixed_point": true,
-  "lines": 117,
+  "lines": 118,
   "lines_run": 102,
   "lines_failed": [],
-  "lines_skipped": 15,
-  "minutes": 49.8,
-  "files_hashed": 361,
-  "dirty_at_start": [
-   "README.md",
-   "catalog/registry.json",
-   "rebuild/inputs/rebuild_inputs.json",
-   "rebuild/out/rebuild_check.json",
-   "rebuild/out/rebuild_check.md",
-   "rebuild/rebuild_check.py",
-   "rebuild/trace_run.py",
-   "supply/labor/mechanical_check.py"
-  ]
+  "lines_skipped": 16,
+  "minutes": 41.9,
+  "files_hashed": 363,
+  "dirty_at_start": []
  },
- "changed_files": [
-  {
-   "path": "catalog/out/CATALOG.md",
-   "events": [
-    {
-     "pass": 1,
-     "n": 84,
-     "script": "catalog/build_catalog.py",
-     "path": "catalog/out/CATALOG.md",
-     "kind": "cascade",
-     "because": [
-      "gov/out/ercot_side_run.json",
-      "model/results/gap_results_v4.json",
-      "sites/out/texas_freeze_2028.json",
-      "supply/binding_map/out/binding_map.json",
-      "supply/binding_map/out/binding_map_table.md",
-      "supply/credit/out/market_check.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "catalog/out/audit_2027_2028.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 109,
-     "script": "catalog/build_audit_2027_2028.py",
-     "path": "catalog/out/audit_2027_2028.json",
-     "kind": "cascade",
-     "because": [
-      "catalog/out/bottleneck_ledger.json",
-      "model/results/gap_results_v4.json",
-      "supply/rent/out/rent_balance.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "catalog/out/audit_2027_2028.md",
-   "events": [
-    {
-     "pass": 1,
-     "n": 109,
-     "script": "catalog/build_audit_2027_2028.py",
-     "path": "catalog/out/audit_2027_2028.md",
-     "kind": "cascade",
-     "because": [
-      "catalog/out/bottleneck_ledger.json",
-      "model/results/gap_results_v4.json",
-      "supply/rent/out/rent_balance.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "catalog/out/bottleneck_ledger.csv",
-   "events": [
-    {
-     "pass": 1,
-     "n": 84,
-     "script": "catalog/build_catalog.py",
-     "path": "catalog/out/bottleneck_ledger.csv",
-     "kind": "cascade",
-     "because": [
-      "gov/out/ercot_side_run.json",
-      "model/results/gap_results_v4.json",
-      "sites/out/texas_freeze_2028.json",
-      "supply/binding_map/out/binding_map.json",
-      "supply/binding_map/out/binding_map_table.md",
-      "supply/credit/out/market_check.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "catalog/out/bottleneck_ledger.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 84,
-     "script": "catalog/build_catalog.py",
-     "path": "catalog/out/bottleneck_ledger.json",
-     "kind": "cascade",
-     "because": [
-      "gov/out/ercot_side_run.json",
-      "model/results/gap_results_v4.json",
-      "sites/out/texas_freeze_2028.json",
-      "supply/binding_map/out/binding_map.json",
-      "supply/binding_map/out/binding_map_table.md",
-      "supply/credit/out/market_check.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "catalog/out/catalog.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 84,
-     "script": "catalog/build_catalog.py",
-     "path": "catalog/out/catalog.json",
-     "kind": "cascade",
-     "because": [
-      "gov/out/ercot_side_run.json",
-      "model/results/gap_results_v4.json",
-      "sites/out/texas_freeze_2028.json",
-      "supply/binding_map/out/binding_map.json",
-      "supply/binding_map/out/binding_map_table.md",
-      "supply/credit/out/market_check.json"
-     ]
-    },
-    {
-     "pass": 1,
-     "n": 96,
-     "script": "catalog/build_catalog.py",
-     "path": "catalog/out/catalog.json",
-     "kind": "cascade",
-     "because": [
-      "gov/out/ercot_side_run.json",
-      "model/results/gap_results_v4.json",
-      "sites/out/texas_freeze_2028.json",
-      "supply/binding_map/out/binding_map.json",
-      "supply/binding_map/out/binding_map_table.md",
-      "supply/credit/out/market_check.json"
-     ]
-    },
-    {
-     "pass": 1,
-     "n": 110,
-     "script": "catalog/build_catalog.py",
-     "path": "catalog/out/catalog.json",
-     "kind": "cascade",
-     "because": [
-      "catalog/out/audit_2027_2028.json",
-      "catalog/out/audit_2027_2028.md",
-      "gov/out/ercot_side_run.json",
-      "model/results/gap_results_v4.json",
-      "sites/out/texas_freeze_2028.json",
-      "supply/binding_map/out/binding_map.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "gov/out/ercot_side_run.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 63,
-     "script": "gov/ercot_side_run.py",
-     "path": "gov/out/ercot_side_run.json",
-     "kind": "cascade",
-     "because": [
-      "model/results/gap_results_v4.json",
-      "supply/labor/out/labor_balance.json",
-      "supply/transformers/out/transformers_balance.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "model/results/gap_results_v4.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 51,
-     "script": "model/gap_model_v4.py",
-     "path": "model/results/gap_results_v4.json",
-     "kind": "cascade",
-     "because": [
-      "supply/labor/out/labor_balance.json",
-      "supply/transformers/out/transformers_balance.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "report/ai_power_vs_chips_summary.html",
-   "events": [
-    {
-     "pass": 1,
-     "n": 114,
-     "script": "docgen/gen_summary_report.py",
-     "path": "report/ai_power_vs_chips_summary.html",
-     "kind": "cascade",
-     "because": [
-      "catalog/out/audit_2027_2028.json",
-      "catalog/out/bottleneck_ledger.json",
-      "catalog/out/catalog.json",
-      "gov/out/ercot_side_run.json",
-      "model/results/gap_results_v4.json",
-      "supply/credit/out/market_check.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "sites/out/texas_freeze_2028.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 59,
-     "script": "sites/texas_freeze.py",
-     "path": "sites/out/texas_freeze_2028.json",
-     "kind": "cascade",
-     "because": [
-      "model/results/gap_results_v4.json",
-      "supply/labor/out/labor_balance.json",
-      "supply/transformers/out/transformers_balance.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "supply/binding_map/out/binding_map.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 72,
-     "script": "supply/binding_map/build_binding_map.py",
-     "path": "supply/binding_map/out/binding_map.json",
-     "kind": "cascade",
-     "because": [
-      "model/results/gap_results_v4.json",
-      "supply/labor/out/labor_balance.json",
-      "supply/transformers/out/transformers_balance.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "supply/binding_map/out/binding_map_table.md",
-   "events": [
-    {
-     "pass": 1,
-     "n": 72,
-     "script": "supply/binding_map/build_binding_map.py",
-     "path": "supply/binding_map/out/binding_map_table.md",
-     "kind": "cascade",
-     "because": [
-      "model/results/gap_results_v4.json",
-      "supply/labor/out/labor_balance.json",
-      "supply/transformers/out/transformers_balance.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "supply/credit/out/market_check.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 66,
-     "script": "supply/credit/market_check.py",
-     "path": "supply/credit/out/market_check.json",
-     "kind": "stale on its own",
-     "because": []
-    }
-   ]
-  },
-  {
-   "path": "supply/credit/out/market_check.md",
-   "events": [
-    {
-     "pass": 1,
-     "n": 66,
-     "script": "supply/credit/market_check.py",
-     "path": "supply/credit/out/market_check.md",
-     "kind": "stale on its own",
-     "because": []
-    }
-   ]
-  },
-  {
-   "path": "supply/labor/out/labor_balance.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 50,
-     "script": "supply/labor/build_labor.py",
-     "path": "supply/labor/out/labor_balance.json",
-     "kind": "stale on its own",
-     "because": []
-    }
-   ]
-  },
-  {
-   "path": "supply/labor/out/labor_outside_check.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 107,
-     "script": "supply/labor/outside_check.py",
-     "path": "supply/labor/out/labor_outside_check.json",
-     "kind": "cascade",
-     "because": [
-      "model/results/gap_results_v4.json",
-      "supply/labor/out/labor_balance.json",
-      "supply/rent/out/rent_balance.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "supply/labor/out/labor_outside_check.md",
-   "events": [
-    {
-     "pass": 1,
-     "n": 107,
-     "script": "supply/labor/outside_check.py",
-     "path": "supply/labor/out/labor_outside_check.md",
-     "kind": "cascade",
-     "because": [
-      "model/results/gap_results_v4.json",
-      "supply/labor/out/labor_balance.json",
-      "supply/rent/out/rent_balance.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "supply/labor/out/mechanical_check.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 108,
-     "script": "supply/labor/mechanical_check.py",
-     "path": "supply/labor/out/mechanical_check.json",
-     "kind": "cascade",
-     "because": [
-      "supply/labor/out/labor_balance.json",
-      "supply/labor/out/labor_outside_check.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "supply/labor/out/mechanical_check.md",
-   "events": [
-    {
-     "pass": 1,
-     "n": 108,
-     "script": "supply/labor/mechanical_check.py",
-     "path": "supply/labor/out/mechanical_check.md",
-     "kind": "cascade",
-     "because": [
-      "supply/labor/out/labor_balance.json",
-      "supply/labor/out/labor_outside_check.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "supply/rent/out/rent_balance.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 85,
-     "script": "supply/rent/build_rent.py",
-     "path": "supply/rent/out/rent_balance.json",
-     "kind": "cascade",
-     "because": [
-      "catalog/out/bottleneck_ledger.json",
-      "model/results/gap_results_v4.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "supply/rent/out/rent_balance_raw.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 85,
-     "script": "supply/rent/build_rent.py",
-     "path": "supply/rent/out/rent_balance_raw.json",
-     "kind": "cascade",
-     "because": [
-      "catalog/out/bottleneck_ledger.json",
-      "model/results/gap_results_v4.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "supply/screen/out/shocks.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 74,
-     "script": "supply/screen/build_shocks.py",
-     "path": "supply/screen/out/shocks.json",
-     "kind": "cascade",
-     "because": [
-      "model/results/gap_results_v4.json",
-      "sites/out/texas_freeze_2028.json",
-      "supply/labor/out/labor_balance.json",
-      "supply/transformers/out/transformers_balance.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "supply/screen/out/shocks_table.md",
-   "events": [
-    {
-     "pass": 1,
-     "n": 74,
-     "script": "supply/screen/build_shocks.py",
-     "path": "supply/screen/out/shocks_table.md",
-     "kind": "cascade",
-     "because": [
-      "model/results/gap_results_v4.json",
-      "sites/out/texas_freeze_2028.json",
-      "supply/labor/out/labor_balance.json",
-      "supply/transformers/out/transformers_balance.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "supply/transformers/out/transformers_balance.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 30,
-     "script": "supply/transformers/build_transformers.py",
-     "path": "supply/transformers/out/transformers_balance.json",
-     "kind": "stale on its own",
-     "because": []
-    }
-   ]
-  }
- ],
+ "changed_files": [],
  "changed_back": [],
  "order_issues": [
   {
@@ -1584,7 +1140,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.5,
+     "sec": 2.8,
      "changed": []
     }
    ],
@@ -1632,7 +1188,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -1677,7 +1233,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -1708,7 +1264,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.1,
+     "sec": 7.1,
      "changed": []
     }
    ],
@@ -1730,7 +1286,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.9,
+     "sec": 6.3,
      "changed": []
     }
    ],
@@ -1752,7 +1308,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.5,
+     "sec": 1.2,
      "changed": []
     }
    ],
@@ -1774,7 +1330,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.0,
+     "sec": 0.6,
      "changed": []
     }
    ],
@@ -1796,7 +1352,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.5,
      "changed": []
     }
    ],
@@ -1818,7 +1374,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -1872,7 +1428,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 55.9,
+     "sec": 44.1,
      "changed": []
     }
    ],
@@ -2260,7 +1816,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -2283,7 +1839,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.8,
+     "sec": 0.7,
      "changed": []
     }
    ],
@@ -2307,7 +1863,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 18.6,
+     "sec": 13.0,
      "changed": []
     }
    ],
@@ -2340,7 +1896,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.1,
+     "sec": 3.0,
      "changed": []
     }
    ],
@@ -2357,12 +1913,12 @@
    ],
    "size_reads": 0,
    "subprocess": [
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3o_rvv6/in.json /tmp/tmpd3o_rv"
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpdb4q_imb/in.json /tmp/tmpdb4q_i"
    ]
   },
   {
@@ -2373,7 +1929,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.1,
+     "sec": 1.0,
      "changed": []
     }
    ],
@@ -2407,7 +1963,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.0,
+     "sec": 2.4,
      "changed": []
     }
    ],
@@ -2436,10 +1992,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
-     "changed": [
-      "supply/transformers/out/transformers_balance.json"
-     ]
+     "sec": 0.3,
+     "changed": []
     }
    ],
    "script": "supply/transformers/build_transformers.py",
@@ -2462,7 +2016,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.4,
+     "sec": 1.0,
      "changed": []
     }
    ],
@@ -2494,7 +2048,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.9,
+     "sec": 1.5,
      "changed": []
     }
    ],
@@ -2542,7 +2096,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.2,
+     "sec": 1.9,
      "changed": []
     }
    ],
@@ -2593,7 +2147,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.3,
+     "sec": 4.2,
      "changed": []
     }
    ],
@@ -2637,7 +2191,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 41.4,
+     "sec": 34.6,
      "changed": []
     }
    ],
@@ -2672,7 +2226,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -2695,7 +2249,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.9,
+     "sec": 0.7,
      "changed": []
     }
    ],
@@ -2719,7 +2273,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.5,
+     "sec": 2.1,
      "changed": []
     }
    ],
@@ -2743,7 +2297,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.1,
+     "sec": 8.3,
      "changed": []
     }
    ],
@@ -2790,7 +2344,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.1,
+     "sec": 0.9,
      "changed": []
     }
    ],
@@ -2812,7 +2366,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 21.8,
+     "sec": 17.1,
      "changed": []
     }
    ],
@@ -2861,7 +2415,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.8,
+     "sec": 3.4,
      "changed": []
     }
    ],
@@ -2887,18 +2441,7 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.3,
-     "changed": [
-      "supply/labor/out/labor_balance.json"
-     ]
-    },
-    {
-     "pass": 2,
-     "exit": 0,
-     "sec": 0.3,
-     "changed": [],
-     "trigger": [
-      "model/results/gap_results_v4.json"
-     ]
+     "changed": []
     }
    ],
    "script": "supply/labor/build_labor.py",
@@ -2923,10 +2466,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 97.8,
-     "changed": [
-      "model/results/gap_results_v4.json"
-     ]
+     "sec": 76.4,
+     "changed": []
     }
    ],
    "script": "model/gap_model_v4.py",
@@ -2969,7 +2510,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 17.7,
+     "sec": 13.3,
      "changed": []
     }
    ],
@@ -2996,7 +2537,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.2,
+     "sec": 3.1,
      "changed": []
     }
    ],
@@ -3029,7 +2570,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.4,
+     "sec": 2.4,
      "changed": []
     }
    ],
@@ -3056,7 +2597,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 35.0,
+     "sec": 25.8,
      "changed": []
     }
    ],
@@ -3084,7 +2625,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 60.0,
+     "sec": 50.3,
      "changed": []
     }
    ],
@@ -3125,15 +2666,6 @@
      "exit": 0,
      "sec": 0.1,
      "changed": []
-    },
-    {
-     "pass": 2,
-     "exit": 0,
-     "sec": 0.1,
-     "changed": [],
-     "trigger": [
-      "sites/out/texas_freeze_2028.json"
-     ]
     }
    ],
    "script": "sites/site_ledger.py",
@@ -3173,7 +2705,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -3198,10 +2730,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 148.1,
-     "changed": [
-      "sites/out/texas_freeze_2028.json"
-     ]
+     "sec": 125.3,
+     "changed": []
     }
    ],
    "script": "sites/texas_freeze.py",
@@ -3237,7 +2767,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 53.4,
+     "sec": 45.2,
      "changed": []
     }
    ],
@@ -3345,10 +2875,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 114.3,
-     "changed": [
-      "gov/out/ercot_side_run.json"
-     ]
+     "sec": 92.9,
+     "changed": []
     }
    ],
    "script": "gov/ercot_side_run.py",
@@ -3390,7 +2918,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 76.8,
+     "sec": 61.6,
      "changed": []
     }
    ],
@@ -3417,7 +2945,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -3446,10 +2974,7 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.1,
-     "changed": [
-      "supply/credit/out/market_check.json",
-      "supply/credit/out/market_check.md"
-     ]
+     "changed": []
     }
    ],
    "script": "supply/credit/market_check.py",
@@ -3473,7 +2998,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -3603,10 +3128,7 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.0,
-     "changed": [
-      "supply/binding_map/out/binding_map.json",
-      "supply/binding_map/out/binding_map_table.md"
-     ]
+     "changed": []
     }
    ],
    "script": "supply/binding_map/build_binding_map.py",
@@ -3639,7 +3161,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 89.2,
+     "sec": 74.1,
      "changed": []
     }
    ],
@@ -3679,11 +3201,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 207.2,
-     "changed": [
-      "supply/screen/out/shocks.json",
-      "supply/screen/out/shocks_table.md"
-     ]
+     "sec": 173.4,
+     "changed": []
     }
    ],
    "script": "supply/screen/build_shocks.py",
@@ -3725,7 +3244,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 583.2,
+     "sec": 488.2,
      "changed": []
     }
    ],
@@ -3766,7 +3285,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 88.9,
+     "sec": 75.7,
      "changed": []
     }
    ],
@@ -3805,7 +3324,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 376.1,
+     "sec": 317.8,
      "changed": []
     }
    ],
@@ -3845,7 +3364,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 72.9,
+     "sec": 61.0,
      "changed": []
     }
    ],
@@ -3898,7 +3417,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.2,
+     "sec": 5.1,
      "changed": []
     }
    ],
@@ -3928,7 +3447,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 10.7,
+     "sec": 9.1,
      "changed": []
     }
    ],
@@ -3959,7 +3478,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 15.0,
+     "sec": 12.9,
      "changed": []
     }
    ],
@@ -3998,7 +3517,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.8,
+     "sec": 7.2,
      "changed": []
     }
    ],
@@ -4034,27 +3553,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.6,
-     "changed": [
-      "catalog/out/CATALOG.md",
-      "catalog/out/bottleneck_ledger.csv",
-      "catalog/out/bottleneck_ledger.json",
-      "catalog/out/catalog.json"
-     ]
-    },
-    {
-     "pass": 2,
-     "exit": 0,
-     "sec": 0.5,
-     "changed": [],
-     "trigger": [
-      "catalog/out/audit_2027_2028.json",
-      "catalog/out/audit_2027_2028.md",
-      "supply/labor/out/labor_outside_check.json",
-      "supply/labor/out/labor_outside_check.md",
-      "supply/labor/out/mechanical_check.json",
-      "supply/labor/out/mechanical_check.md"
-     ]
+     "sec": 0.4,
+     "changed": []
     }
    ],
    "script": "catalog/build_catalog.py",
@@ -4071,6 +3571,8 @@
     "chain/out/chain.json",
     "chain/out/chain_table.md",
     "demand/inputs/openrouter_soai2026.json",
+    "docgen/chart_scan.py",
+    "docgen/charts_manifest.json",
     "gov/census_dc.py",
     "gov/doe_held_units.py",
     "gov/eia861m_states.py",
@@ -4281,11 +3783,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 13.9,
-     "changed": [
-      "supply/rent/out/rent_balance.json",
-      "supply/rent/out/rent_balance_raw.json"
-     ]
+     "sec": 11.5,
+     "changed": []
     }
    ],
    "script": "supply/rent/build_rent.py",
@@ -4318,7 +3817,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -4358,7 +3857,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -4386,7 +3885,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 5.2,
+     "sec": 4.5,
      "changed": []
     }
    ],
@@ -4428,7 +3927,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 5.1,
+     "sec": 4.5,
      "changed": []
     }
    ],
@@ -4468,7 +3967,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.4,
+     "sec": 7.1,
      "changed": []
     }
    ],
@@ -4510,7 +4009,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.3,
+     "sec": 8.3,
      "changed": []
     }
    ],
@@ -4551,7 +4050,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 174.2,
+     "sec": 149.7,
      "changed": []
     }
    ],
@@ -4597,7 +4096,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.7,
+     "sec": 1.2,
      "changed": []
     }
    ],
@@ -4624,7 +4123,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 22.3,
+     "sec": 19.7,
      "changed": []
     }
    ],
@@ -4665,7 +4164,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 14.2,
+     "sec": 11.6,
      "changed": []
     }
    ],
@@ -4699,24 +4198,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
-     "changed": [
-      "catalog/out/catalog.json"
-     ]
-    },
-    {
-     "pass": 2,
-     "exit": 0,
-     "sec": 0.5,
-     "changed": [],
-     "trigger": [
-      "catalog/out/audit_2027_2028.json",
-      "catalog/out/audit_2027_2028.md",
-      "supply/labor/out/labor_outside_check.json",
-      "supply/labor/out/labor_outside_check.md",
-      "supply/labor/out/mechanical_check.json",
-      "supply/labor/out/mechanical_check.md"
-     ]
+     "sec": 0.4,
+     "changed": []
     }
    ],
    "script": "catalog/build_catalog.py",
@@ -4733,6 +4216,8 @@
     "chain/out/chain.json",
     "chain/out/chain_table.md",
     "demand/inputs/openrouter_soai2026.json",
+    "docgen/chart_scan.py",
+    "docgen/charts_manifest.json",
     "gov/census_dc.py",
     "gov/doe_held_units.py",
     "gov/eia861m_states.py",
@@ -4943,7 +4428,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -5020,7 +4505,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.2,
+     "sec": 1.0,
      "changed": []
     }
    ],
@@ -5071,7 +4556,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -5097,7 +4582,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -5123,7 +4608,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -5153,7 +4638,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 455.3,
+     "sec": 404.3,
      "changed": []
     }
    ],
@@ -5197,7 +4682,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.7,
+     "sec": 1.4,
      "changed": []
     }
    ],
@@ -5238,10 +4723,7 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.0,
-     "changed": [
-      "supply/labor/out/labor_outside_check.json",
-      "supply/labor/out/labor_outside_check.md"
-     ]
+     "changed": []
     }
    ],
    "script": "supply/labor/outside_check.py",
@@ -5266,11 +4748,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
-     "changed": [
-      "supply/labor/out/mechanical_check.json",
-      "supply/labor/out/mechanical_check.md"
-     ]
+     "sec": 0.1,
+     "changed": []
     }
    ],
    "script": "supply/labor/mechanical_check.py",
@@ -5294,11 +4773,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
-     "changed": [
-      "catalog/out/audit_2027_2028.json",
-      "catalog/out/audit_2027_2028.md"
-     ]
+     "sec": 0.0,
+     "changed": []
     }
    ],
    "script": "catalog/build_audit_2027_2028.py",
@@ -5327,10 +4803,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
-     "changed": [
-      "catalog/out/catalog.json"
-     ]
+     "sec": 0.4,
+     "changed": []
     }
    ],
    "script": "catalog/build_catalog.py",
@@ -5347,6 +4821,8 @@
     "chain/out/chain.json",
     "chain/out/chain_table.md",
     "demand/inputs/openrouter_soai2026.json",
+    "docgen/chart_scan.py",
+    "docgen/charts_manifest.json",
     "gov/census_dc.py",
     "gov/doe_held_units.py",
     "gov/eia861m_states.py",
@@ -5626,10 +5102,8 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
-     "changed": [
-      "report/ai_power_vs_chips_summary.html"
-     ]
+     "sec": 0.1,
+     "changed": []
     }
    ],
    "script": "docgen/gen_summary_report.py",
@@ -5717,7 +5191,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -5737,6 +5211,12 @@
    "n": 117,
    "line": "python3 -I docgen/stale_scan.py <base_commit> <tab export.md> <max_line> <output.json> ...",
    "skip": "needs a base commit and tab exports",
+   "runs": []
+  },
+  {
+   "n": 118,
+   "line": "python3 -I docgen/chart_scan.py auto docgen/charts_manifest.json <out.json> [<code_dir>] [main=<main.md> ...]",
+   "skip": "needs git history and the doc's chart code (WP103)",
    "runs": []
   }
  ]

@@ -2,39 +2,14 @@
 
 Every python line of the README "How to run" block, run from the repo's own inputs by `rebuild/rebuild_check.py`, with the files each script reads and writes traced. Later passes re-run only the lines whose inputs changed.
 
-- Lines: 117; run: 102; skipped: 15; failed: none.
+- Lines: 118; run: 102; skipped: 16; failed: none.
 - Passes: 2. Fixed point: yes.
 - Download folders: data/census_ft900 = data/wp102_ft900; data/epoch = data/epoch_20261215; data/epoch_chips = data/epoch_chips_20261218_s17; data/epoch_imports = data/wp102_epoch_imports; data/gov = data/wp102_gov.
-- Files that differed from the last commit at the start: 8.
+- Files that differed from the last commit at the start: 0.
 
 ## Files that changed against the tree at the start
 
-| File | Changed by (pass, line, script) | Why (first change) |
-|---|---|---|
-| `catalog/out/CATALOG.md` | 1, 84, `catalog/build_catalog.py` | cascade: reads `gov/out/ercot_side_run.json`, `model/results/gap_results_v4.json`, `sites/out/texas_freeze_2028.json` |
-| `catalog/out/audit_2027_2028.json` | 1, 109, `catalog/build_audit_2027_2028.py` | cascade: reads `catalog/out/bottleneck_ledger.json`, `model/results/gap_results_v4.json`, `supply/rent/out/rent_balance.json` |
-| `catalog/out/audit_2027_2028.md` | 1, 109, `catalog/build_audit_2027_2028.py` | cascade: reads `catalog/out/bottleneck_ledger.json`, `model/results/gap_results_v4.json`, `supply/rent/out/rent_balance.json` |
-| `catalog/out/bottleneck_ledger.csv` | 1, 84, `catalog/build_catalog.py` | cascade: reads `gov/out/ercot_side_run.json`, `model/results/gap_results_v4.json`, `sites/out/texas_freeze_2028.json` |
-| `catalog/out/bottleneck_ledger.json` | 1, 84, `catalog/build_catalog.py` | cascade: reads `gov/out/ercot_side_run.json`, `model/results/gap_results_v4.json`, `sites/out/texas_freeze_2028.json` |
-| `catalog/out/catalog.json` | 1, 84, `catalog/build_catalog.py`; 1, 96, `catalog/build_catalog.py`; 1, 110, `catalog/build_catalog.py` | cascade: reads `gov/out/ercot_side_run.json`, `model/results/gap_results_v4.json`, `sites/out/texas_freeze_2028.json` |
-| `gov/out/ercot_side_run.json` | 1, 63, `gov/ercot_side_run.py` | cascade: reads `model/results/gap_results_v4.json`, `supply/labor/out/labor_balance.json`, `supply/transformers/out/transformers_balance.json` |
-| `model/results/gap_results_v4.json` | 1, 51, `model/gap_model_v4.py` | cascade: reads `supply/labor/out/labor_balance.json`, `supply/transformers/out/transformers_balance.json` |
-| `report/ai_power_vs_chips_summary.html` | 1, 114, `docgen/gen_summary_report.py` | cascade: reads `catalog/out/audit_2027_2028.json`, `catalog/out/bottleneck_ledger.json`, `catalog/out/catalog.json` |
-| `sites/out/texas_freeze_2028.json` | 1, 59, `sites/texas_freeze.py` | cascade: reads `model/results/gap_results_v4.json`, `supply/labor/out/labor_balance.json`, `supply/transformers/out/transformers_balance.json` |
-| `supply/binding_map/out/binding_map.json` | 1, 72, `supply/binding_map/build_binding_map.py` | cascade: reads `model/results/gap_results_v4.json`, `supply/labor/out/labor_balance.json`, `supply/transformers/out/transformers_balance.json` |
-| `supply/binding_map/out/binding_map_table.md` | 1, 72, `supply/binding_map/build_binding_map.py` | cascade: reads `model/results/gap_results_v4.json`, `supply/labor/out/labor_balance.json`, `supply/transformers/out/transformers_balance.json` |
-| `supply/credit/out/market_check.json` | 1, 66, `supply/credit/market_check.py` | stale on its own |
-| `supply/credit/out/market_check.md` | 1, 66, `supply/credit/market_check.py` | stale on its own |
-| `supply/labor/out/labor_balance.json` | 1, 50, `supply/labor/build_labor.py` | stale on its own |
-| `supply/labor/out/labor_outside_check.json` | 1, 107, `supply/labor/outside_check.py` | cascade: reads `model/results/gap_results_v4.json`, `supply/labor/out/labor_balance.json`, `supply/rent/out/rent_balance.json` |
-| `supply/labor/out/labor_outside_check.md` | 1, 107, `supply/labor/outside_check.py` | cascade: reads `model/results/gap_results_v4.json`, `supply/labor/out/labor_balance.json`, `supply/rent/out/rent_balance.json` |
-| `supply/labor/out/mechanical_check.json` | 1, 108, `supply/labor/mechanical_check.py` | cascade: reads `supply/labor/out/labor_balance.json`, `supply/labor/out/labor_outside_check.json` |
-| `supply/labor/out/mechanical_check.md` | 1, 108, `supply/labor/mechanical_check.py` | cascade: reads `supply/labor/out/labor_balance.json`, `supply/labor/out/labor_outside_check.json` |
-| `supply/rent/out/rent_balance.json` | 1, 85, `supply/rent/build_rent.py` | cascade: reads `catalog/out/bottleneck_ledger.json`, `model/results/gap_results_v4.json` |
-| `supply/rent/out/rent_balance_raw.json` | 1, 85, `supply/rent/build_rent.py` | cascade: reads `catalog/out/bottleneck_ledger.json`, `model/results/gap_results_v4.json` |
-| `supply/screen/out/shocks.json` | 1, 74, `supply/screen/build_shocks.py` | cascade: reads `model/results/gap_results_v4.json`, `sites/out/texas_freeze_2028.json`, `supply/labor/out/labor_balance.json` |
-| `supply/screen/out/shocks_table.md` | 1, 74, `supply/screen/build_shocks.py` | cascade: reads `model/results/gap_results_v4.json`, `sites/out/texas_freeze_2028.json`, `supply/labor/out/labor_balance.json` |
-| `supply/transformers/out/transformers_balance.json` | 1, 30, `supply/transformers/build_transformers.py` | stale on its own |
+None: every output that this block makes is current.
 
 ## Lines that read a file before the line that first writes it
 
@@ -175,3 +150,4 @@ In one pass such a line uses the file as it was; the next pass re-runs the line 
 | 79 | `mkdir -p data/wp91_pjm && curl -sSL -o data/wp91_pjm/eit-request-statu…` | download |
 | 115 | `node docgen/render_report_pdf.js` | PDF render (run it by hand; the PDF holds its creation time) |
 | 117 | `python3 -I docgen/stale_scan.py <base_commit> <tab export.md> <max_lin…` | needs a base commit and tab exports |
+| 118 | `python3 -I docgen/chart_scan.py auto docgen/charts_manifest.json <out.…` | needs git history and the doc's chart code (WP103) |
