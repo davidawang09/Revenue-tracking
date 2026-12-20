@@ -127,9 +127,9 @@
      3.8,
      6.0
     ],
-    "nerc_growth_mw": 13446,
+    "nerc_growth_mw": 13447,
     "areas_mw": {
-     "Texas RE-ERCOT": 13446
+     "Texas RE-ERCOT": 13447
     },
     "nerc_as_capacity_gw": 17.929,
     "nerc_as_capacity_range_gw": [
@@ -223,7 +223,7 @@
      2.8,
      4.4
     ],
-    "nerc_growth_mw": 3612,
+    "nerc_growth_mw": 3613,
     "areas_mw": {
      "SERC-Central": 616,
      "SERC-East": 740,
@@ -241,7 +241,7 @@
     ],
     "share_needed_p90": 0.9135,
     "with_SERC-Florida Peninsula": {
-     "nerc_growth_mw": 4062,
+     "nerc_growth_mw": 4063,
      "share_needed": 0.5169
     }
    },
@@ -306,9 +306,9 @@
      1.8,
      3.0
     ],
-    "nerc_growth_mw": 1822,
+    "nerc_growth_mw": 1823,
     "areas_mw": {
-     "MRO-SPP": 1822
+     "MRO-SPP": 1823
     },
     "nerc_as_capacity_gw": 2.43,
     "nerc_as_capacity_range_gw": [
@@ -331,11 +331,11 @@
      2.2,
      3.5
     ],
-    "nerc_growth_mw": 2904,
+    "nerc_growth_mw": 2905,
     "areas_mw": {
      "WECC-Basin": 609,
      "WECC-Northwest": 504,
-     "WECC-Rocky Mountain": 280,
+     "WECC-Rocky Mountain": 281,
      "WECC-Southwest": 1511
     },
     "nerc_as_capacity_gw": 3.873,
@@ -361,7 +361,7 @@
      2.8,
      4.5
     ],
-    "nerc_growth_mw": 3472,
+    "nerc_growth_mw": 3473,
     "areas_mw": {
      "WECC-Basin": 535,
      "WECC-Northwest": 1108,
@@ -439,7 +439,7 @@
  "totals": {
   "2027": {
    "all_regions": {
-    "nerc_growth_mw": 31887,
+    "nerc_growth_mw": 31888,
     "nerc_as_capacity_gw": 42.52,
     "model_p50_sum_gw": 20.1,
     "share_needed": 0.4728
@@ -450,28 +450,28 @@
      "SPP",
      "WECC"
     ],
-    "nerc_growth_mw": 8121,
+    "nerc_growth_mw": 8122,
     "nerc_as_capacity_gw": 10.83,
     "model_p50_sum_gw": 6.4,
-    "share_needed": 0.5911
+    "share_needed": 0.591
    }
   },
   "2028": {
    "all_regions": {
-    "nerc_growth_mw": 30698,
+    "nerc_growth_mw": 30699,
     "nerc_as_capacity_gw": 40.93,
     "model_p50_sum_gw": 24.7,
-    "share_needed": 0.6035
+    "share_needed": 0.6034
    },
    "undated_regions": {
     "regions": [
      "SPP",
      "WECC"
     ],
-    "nerc_growth_mw": 5294,
+    "nerc_growth_mw": 5295,
     "nerc_as_capacity_gw": 7.06,
     "model_p50_sum_gw": 4.6,
-    "share_needed": 0.6517
+    "share_needed": 0.6516
    }
   }
  },
@@ -481,7 +481,7 @@
   "dc_share_of_nerc_growth": 0.9799,
   "utility_filings_2026_growth_2027_mw": [
    7281,
-   7860
+   7861
   ],
   "filings_as_share_of_nerc_growth": [
    1.3185,
@@ -499,14 +499,14 @@
    },
    "2027": {
     "dc_growth_mw": 2214,
-    "dc_share_of_growth": 0.6129,
+    "dc_share_of_growth": 0.6128,
     "as_capacity_gw": 2.952,
-    "model_as_share": 0.9485
+    "model_as_share": 0.9486
    },
    "2028": {
     "dc_growth_mw": 2119,
     "dc_share_of_growth": 0.66,
-    "as_capacity_gw": 2.826,
+    "as_capacity_gw": 2.825,
     "model_as_share": 1.2387
    }
   },
@@ -518,16 +518,16 @@
     "WECC-Southwest": 0.712
    },
    "2027": {
-    "dc_growth_mw": 1741,
-    "dc_share_of_growth": 0.5994,
-    "as_capacity_gw": 2.321,
-    "model_as_share": 0.9478
+    "dc_growth_mw": 1742,
+    "dc_share_of_growth": 0.5996,
+    "as_capacity_gw": 2.322,
+    "model_as_share": 0.9474
    },
    "2028": {
-    "dc_growth_mw": 2189,
-    "dc_share_of_growth": 0.6304,
-    "as_capacity_gw": 2.919,
-    "model_as_share": 0.9593
+    "dc_growth_mw": 2190,
+    "dc_share_of_growth": 0.6306,
+    "as_capacity_gw": 2.92,
+    "model_as_share": 0.959
    }
   },
   "basis": "SERC-Southeast 0.9: Georgia Power's growth is nearly all data centers (2025 IRP). SERC-East: its large-load adjustment (about 1,100 MW by 2034) as a share of its 2026-2034 growth. SERC-Central 0: data centers are modeled as sensitivities, not in the base forecast. Large-load additions through 2035 (NERC area text) as a share of 2026-2035 growth, times 0.8: data centers are nearly 80% of the large-load queues in the West (WECC's large-load risk assessment, 2025, via search; F2). SPP: NERC gives no data-center split for SPP: its new requests include data centers, pipelines, oil and gas, irrigation, industry and crypto."
@@ -720,9 +720,9 @@
    "2027": {
     "regions": {
      "SERC": {
-      "cap_gw": 2.409,
+      "cap_gw": 2.408,
       "model_p50_gw": 2.8,
-      "cut_gw": 0.391
+      "cut_gw": 0.392
      },
      "SPP": {
       "cap_gw": 1.07,
@@ -730,7 +730,7 @@
       "cut_gw": 0.33
      },
      "WECC": {
-      "cap_gw": 1.937,
+      "cap_gw": 1.936,
       "model_p50_gw": 2.2,
       "cut_gw": 0.264
      }

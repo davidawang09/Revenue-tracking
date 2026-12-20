@@ -1,0 +1,153 @@
+{
+ "about": "WP109 tie check: rounding points where a value sat on a half (within 5e-10) and the script's result was not half-up (lib/hround.py). Watched: round(), format(), f-string and str.format() specs .Nf/.N%, '%' formatting, Decimal.quantize(). print = the point is inside a print() call (console only).",
+ "record": "rebuild/out/rebuild_check.json",
+ "minutes": 41.8,
+ "lines_run": 98,
+ "lines_failed": [],
+ "lines_skipped": [],
+ "tie_points": 5,
+ "tie_points_kept": 1,
+ "tie_points_outside_print": 0,
+ "kept": {
+  "supply/binding_map/build_binding_map.py: d = {\"ceiling_p10_p50_p90\": [round(c, 1) for c in ceiling]": "the chip ceilings are 2-decimal stores of model/results/chip_inputs_v4.json; rounding a store again at a tie follows the store, not the raw value (54.15 is stored for a raw 54.148), so the line keeps Python's round() until it can read raw values (the raw-store check, WP110, lists it)"
+ },
+ "hits": [
+  {
+   "script": "supply/accelerators/epoch_units.py",
+   "argv": [
+    "supply/accelerators/inputs/epoch_fill_assumptions.json",
+    "supply/accelerators/out/epoch_rollup.json"
+   ],
+   "kept": "",
+   "kind": "fstring",
+   "line": 142,
+   "print": true,
+   "count": 1,
+   "examples": [
+    {
+     "value": "2.65",
+     "nd": 1,
+     "python": "2.6",
+     "half_up": "2.7",
+     "note": ".1f"
+    }
+   ]
+  },
+  {
+   "script": "model/gap_model_v4.py",
+   "argv": [],
+   "kept": "",
+   "kind": "fstring",
+   "line": 924,
+   "print": true,
+   "count": 7,
+   "examples": [
+    {
+     "value": "0.435",
+     "nd": 2,
+     "python": "0.43",
+     "half_up": "0.44",
+     "note": ".2f"
+    },
+    {
+     "value": "0.615",
+     "nd": 2,
+     "python": "0.61",
+     "half_up": "0.62",
+     "note": ".2f"
+    },
+    {
+     "value": "0.615",
+     "nd": 2,
+     "python": "0.61",
+     "half_up": "0.62",
+     "note": ".2f"
+    },
+    {
+     "value": "0.585",
+     "nd": 2,
+     "python": "0.58",
+     "half_up": "0.59",
+     "note": ".2f"
+    }
+   ]
+  },
+  {
+   "script": "supply/credit/build_credit.py",
+   "argv": [
+    "model/results/gap_results_v4.json",
+    "supply/money/out/money_balance.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/credit/out/credit_balance.json"
+   ],
+   "kept": "",
+   "kind": "percent_op",
+   "line": 607,
+   "print": true,
+   "count": 2,
+   "examples": [
+    {
+     "value": "0.3575",
+     "nd": 3,
+     "python": "0.357",
+     "half_up": "0.358",
+     "note": ".3f"
+    },
+    {
+     "value": "0.2925",
+     "nd": 3,
+     "python": "0.292",
+     "half_up": "0.293",
+     "note": ".3f"
+    }
+   ]
+  },
+  {
+   "script": "supply/binding_map/build_binding_map.py",
+   "argv": [
+    "supply/binding_map/out"
+   ],
+   "kept": "the chip ceilings are 2-decimal stores of model/results/chip_inputs_v4.json; rounding a store again at a tie follows the store, not the raw value (54.15 is stored for a raw 54.148), so the line keeps Python's round() until it can read raw values (the raw-store check, WP110, lists it)",
+   "kind": "round",
+   "line": 64,
+   "print": false,
+   "count": 1,
+   "examples": [
+    {
+     "value": "54.15",
+     "nd": 1,
+     "python": "54.1",
+     "half_up": "54.2",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "script": "supply/rent/build_rent.py",
+   "argv": [
+    "supply/rent/out/rent_balance.json"
+   ],
+   "kept": "",
+   "kind": "percent_op",
+   "line": 781,
+   "print": true,
+   "count": 2,
+   "examples": [
+    {
+     "value": "0.3575",
+     "nd": 3,
+     "python": "0.357",
+     "half_up": "0.358",
+     "note": ".3f"
+    },
+    {
+     "value": "0.2925",
+     "nd": 3,
+     "python": "0.292",
+     "half_up": "0.293",
+     "note": ".3f"
+    }
+   ]
+  }
+ ]
+}

@@ -42,6 +42,9 @@ import zlib
 
 import numpy as np
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, out_path = sys.argv[1:3]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -75,8 +78,9 @@ class _RF(float):
 
 
 def _rf(x, nd, raw=None):
-    v = _RF(round(float(x), nd))
-    v.raw = round(float(x if raw is None else raw), 6)
+    v = _RF(hround(float(x), nd))
+    v.raw = hround(float(x if raw is None else raw), 6)
+    v.full = float(x if raw is None else raw)          # WP109: unrounded, for a later step that weights or divides it
     return v
 
 
@@ -95,8 +99,9 @@ def _raw(o):
 
 def q(x, nd=1):
     p10, p50, p90 = np.percentile(x, [10, 50, 90])
-    out = _RL([round(float(p10), nd), round(float(p50), nd), round(float(p90), nd)])
-    out.raw = [round(float(v), 6) for v in (p10, p50, p90)]
+    out = _RL([hround(float(p10), nd), hround(float(p50), nd), hround(float(p90), nd)])
+    out.raw = [hround(float(v), 6) for v in (p10, p50, p90)]
+    out.full = [float(p10), float(p50), float(p90)]   # WP109: unrounded, for a later step that divides by it
     return out
 
 
@@ -416,8 +421,8 @@ if sg:
             vol = {m: float(np.prod([grow[m][str(yy)][1] for yy in range(2027, y + 1)])) for m in sg_dc_by}
             v = sum(sg_dc_by[m] * vol[m] for m in sg_dc_by) * idx
             row[str(y)] = {"ratio_us_p50": ratio, "p_short_us": p_short, "state": st,
-                           "rent_per_unit_index_p50": round(float(np.median(idx)), 2),
-                           "unit_growth_p50_by_maker": {m: round(vol[m], 2) for m in vol},
+                           "rent_per_unit_index_p50": hround(float(np.median(idx)), 2),
+                           "unit_growth_p50_by_maker": {m: hround(vol[m], 2) for m in vol},
                            "data_center_rent_b": q(v, 2)}
         sg_fwd[case] = row
     # cross-check: the makers' output against need, 2026-2028 summed (P50s added; global, all makers)
@@ -430,9 +435,9 @@ if sg:
         "p50_against_power_side_rent_now": _rf(float(np.median(sg_tot)) / float(np.median(side["power"][2026])), 3),   # ratio of P50s
         "parts": sg_parts,
         "forward_data_center_b": sg_fwd,
-        "check_supply_vs_need_2026_2028_gw": {"supply_global_sum_p50": round(sup3, 1),
-                                              "need_global_sum_p50": {c: round(v, 1) for c, v in need3.items()},
-                                              "supply_over_need": {c: round(sup3 / v, 2) for c, v in need3.items()},
+        "check_supply_vs_need_2026_2028_gw": {"supply_global_sum_p50": hround(sup3, 1),
+                                              "need_global_sum_p50": {c: hround(v, 1) for c, v in need3.items()},
+                                              "supply_over_need": {c: hround(sup3 / v, 2) for c, v in need3.items()},
                                               "us_cover_at_which_supply_meets_need_p50": {y: SBB["cover_at_which_us_supply_meets_need"][y][1] for y in ("2026", "2027", "2028")},
                                               "base_cover_us_ai_grid_p50": SBI["coverage"]["us_ai_grid"]["range"][1]},
         "not_measured": sg["not_measured"],
@@ -470,10 +475,10 @@ if fm:
                 ratio, st, vol = fr["market_ratio_p50"], fr["state"], fr["dc_fiber_served_index_p50"]
             idx = idx * factor(zf2, st, fm["forward"]["class"])
             v = fm_dc * vol * idx
-            row[str(y)] = {"market_ratio_p50": ratio, "state": st, "rent_per_fkm_index_p50": round(float(np.median(idx)), 2),
+            row[str(y)] = {"market_ratio_p50": ratio, "state": st, "rent_per_fkm_index_p50": hround(float(np.median(idx)), 2),
                            "dc_fiber_served_index_p50": vol, "data_center_rent_b": q(v, 2)}
         fm_fwd[case] = row
-    optics_now = [o for o in out_links if o["id"] == "optics"][0]["rent_now_b"][1]
+    optics_now = [o for o in out_links if o["id"] == "optics"][0]["rent_now_b"].full[1]
     memo["fiber_makers"] = {
         "who": fm["who"], "label": fm["label"],
         "rent_now_b": q(fm_tot, 2), "data_center_part_b": q(fm_dc, 2),
@@ -493,7 +498,7 @@ by_id = {o["id"]: o for o in out_links}
 def fb(v):
     """$B for a ledger note: whole numbers from 10, one decimal below (half-up)."""
     q = Decimal("1") if abs(v) >= 10 else Decimal("0.1")
-    return str(Decimal(repr(float(v))).quantize(q, rounding=ROUND_HALF_UP))
+    return str(hq(Decimal(repr(float(v))), q))
 
 
 def note(o):
@@ -626,7 +631,7 @@ if GAP.get("recon_grid") and os.path.exists(_rp):
         p_world = sum(RW["power"].get(a, 0) for a in kp) * sum(RW["chips"].get(b, 0) for b in kc)
         wdraws[wd["id"]] = (p_world, pl, rd)
         worlds_out["worlds"][wd["id"]] = {
-            "name": wd["name"], "p_world": round(p_world, 4), "memory_case": mc or "base",
+            "name": wd["name"], "p_world": hround(p_world, 4), "memory_case": mc or "base",
             "chip_status_shift_2028_2030": ch, "power_status_shift_2028_2030": pw,
             "drivers_p50": {k: {y: _rf(v, 2) for y, v in d.items()} for k, d in drv.items()},
             "chip_global_p50_gw": {str(y): _rf(chip_w[y], 1) for y in YRS},
@@ -648,8 +653,8 @@ if GAP.get("recon_grid") and os.path.exists(_rp):
         for y in (2027, 2028, 2030):
             vals = {w: worlds_out["worlds"][w]["by_link_p50_b"][lid][str(y)] for w in worlds_out["worlds"]}
             r_[str(y)] = {"by_world_p50_b": vals,
-                          "weighted_b": _rf(sum(vals[w] * pws[w] for w in vals) / sum(pws.values()), 1,
-                                            raw=sum(vals[w].raw * pws[w] for w in vals) / sum(pws.values())),
+                          "weighted_b": _rf(sum(vals[w].full * pws[w] for w in vals) / sum(pws.values()), 1,
+                                            raw=sum(vals[w].full * pws[w] for w in vals) / sum(pws.values())),
                           "min_b": _rf(min(vals.values()), 1, raw=min(v_.raw for v_ in vals.values())),
                           "max_b": _rf(max(vals.values()), 1, raw=max(v_.raw for v_ in vals.values())),
                           "base_p50_b": _rf(np.median(rent_draws[lid][y]), 1)}
@@ -702,8 +707,8 @@ if DRAM:
         match[L["id"]] = all(L["forward"]["mult_override"][y] == em[y] and L["forward"]["vol_path"][y] == ev[y] for y in ("2027", "2028"))
         r0 = sum(p["revenue"][1] for p in L["parts"])
         pi = fr["price_index_year_average_vs_3q26_p50"][w["product"]]
-        rev[L["id"]] = {y: round(r0 * L["forward"]["vol_path"][y][1] * pi[y], 0) for y in ("2027", "2028")}
-        rev[L["id"]]["now"] = round(r0, 0)
+        rev[L["id"]] = {y: hround(r0 * L["forward"]["vol_path"][y][1] * pi[y], 0) for y in ("2027", "2028")}
+        rev[L["id"]]["now"] = hround(r0, 0)
         if f25:
             pr_ = w["product"]
             match25[L["id"]] = all(L["forward"]["mult_override"].get(y) == f25["rent_per_bit_vs_now"][pr_]["base"][y]
@@ -712,7 +717,7 @@ if DRAM:
             pi25 = {"standard_dram": w25["standard_dram"]["price_vs_3q26"]["base"], "nand": w25["nand"]["price_vs_3q26"],
                     "hbm": w25["hbm"]["asp_vs_2026"]["base"]}[pr_]
             for y in ("2029", "2030"):
-                rev[L["id"]][y] = round(r0 * L["forward"]["vol_path"][y][1] * pi25[y][1], 0)
+                rev[L["id"]][y] = hround(r0 * L["forward"]["vol_path"][y][1] * pi25[y][1], 0)
     ov = fr["outside_revenue_2027"]
     checks["ws24_inputs_match"] = match
     checks["ws25_inputs_match"] = match25

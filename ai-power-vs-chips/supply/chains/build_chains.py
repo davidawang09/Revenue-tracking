@@ -27,6 +27,9 @@ Method (per Monte Carlo draw, US facility GW at design peak, cumulative addition
 """
 import json, math, os, sys
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp, mi_path, mb_path, us_path, gap_path, cr_path, out_path = sys.argv[1:8]
 I = json.load(open(inp))
@@ -74,11 +77,11 @@ def two_piece_lin(z, q):
 
 
 def pct(x, nd=2):
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 def mean(x, nd=2):
-    return round(float(np.mean(x)), nd)
+    return hround(float(np.mean(x)), nd)
 
 
 def ssum(it):
@@ -343,36 +346,36 @@ def run(sites=None, capex_override=None, lab_scale=None, byoc_on=True, relet_on=
             "chains": {c: {"dedicated_power_gw": pct(chain_power[c], 6), "dedicated_power_mean": mean(chain_power[c]),
                            "chips_gw": pct(chain_chips[c], 6), "chips_mean": mean(chain_chips[c]),
                            "power_minus_chips_gw": pct(chain_power[c] - chain_chips[c], 6),
-                           "p_power_above_chips": round(float((chain_power[c] > chain_chips[c]).mean()), 3),
+                           "p_power_above_chips": hround(float((chain_power[c] > chain_chips[c]).mean()), 3),
                            "idle_dedicated_gw": pct(chain_idle[c]), "idle_dedicated_mean": mean(chain_idle[c]),
-                           "p_idle_dedicated_above_0_25gw": round(float((chain_idle[c] > 0.25).mean()), 3),
+                           "p_idle_dedicated_above_0_25gw": hround(float((chain_idle[c] > 0.25).mean()), 3),
                            "chips_in_pool_gw": pct(chain_chips[c] - filled[c], 6),
                            "homeless_own_chips_gw": pct(homeless[c]), "homeless_own_chips_mean": mean(homeless[c]),
                            "homeless_after_relet_mean": mean(homeless_after[c]),
                            "relet_in_gw_mean": mean(relet_by_chain[c])} for c in CH},
             "idle_dedicated_by_carrier": {g: {"after_host_fill_mean": mean(after_host[g]), "after_byoc_mean": mean(after_byoc[g]),
                                               "after_relet": pct(ded[g]), "after_relet_mean": mean(ded[g]),
-                                              "p_above_0_5gw": round(float((ded[g] > 0.5).mean()), 3),
-                                              "p_above_1gw": round(float((ded[g] > 1.0).mean()), 3),
-                                              "p_above_2gw": round(float((ded[g] > 2.0).mean()), 3)} for g in GR},
+                                              "p_above_0_5gw": hround(float((ded[g] > 0.5).mean()), 3),
+                                              "p_above_1gw": hround(float((ded[g] > 1.0).mean()), 3),
+                                              "p_above_2gw": hround(float((ded[g] > 2.0).mean()), 3)} for g in GR},
             "idle_dedicated_total": {"after_host_fill_mean": mean(sum(after_host.values())), "after_byoc_mean": mean(sum(after_byoc.values())),
                                      "after_relet": pct(ded_tot), "after_relet_mean": mean(ded_tot),
-                                     "p_above_model_idle": round(float((ded_tot > idle_model[Y] + 1e-9).mean()), 3)},
+                                     "p_above_model_idle": hround(float((ded_tot > idle_model[Y] + 1e-9).mean()), 3)},
             "model_idle_power_end_gw": pct(idle_model[Y]), "model_idle_mean": mean(idle_model[Y]),
-            "p_model_idle_above_0": round(float((idle_model[Y] > 0).mean()), 3),
+            "p_model_idle_above_0": hround(float((idle_model[Y] > 0).mean()), 3),
             "pool_idle_mean": mean(pool_idle),
             "lab_chips_in_pool_gw": pct(lab_in_pool), "pool_chips_gw": pct(pool_chips),
             "lab_share_of_pool_chips": pct(lab_in_pool / np.maximum(pool_chips, 1e-9), 3),
             "idle_by_group_gw": {g: {"p10_p50_p90": pct(idle_g[g]), "mean": mean(idle_g[g]),
                                      "dedicated_mean": mean(dedc[g]), "pool_mean": mean(pool_idle * wpool[g])} for g in GR},
-            "site_ledger_shares": {g: {"idle_weighted": round(float(idle_g[g].sum() / max(tot_idle.sum(), 1e-9)), 3),
+            "site_ledger_shares": {g: {"idle_weighted": hround(float(idle_g[g].sum() / max(tot_idle.sum(), 1e-9)), 3),
                                        "p10_p50_p90_when_idle": pct((idle_g[g] / np.maximum(tot_idle, 1e-9))[has], 3)} for g in GR},
             "oracle_idle_gw_total": pct(idle_g["oracle"]),
             "oracle_idle_dedicated_gw": pct(dedc["oracle"]),
-            "p_oracle_dedicated_idle_above_1gw": round(float((dedc["oracle"] > 1.0).mean()), 3),
+            "p_oracle_dedicated_idle_above_1gw": hround(float((dedc["oracle"] > 1.0).mean()), 3),
             "oracle_run_rate_cash_b": pct(orc_cash),
             "oracle_run_rate_pct_of_2028_ocf": pct(100 * orc_cash / ocf_oracle),
-            "p_oracle_run_rate_above_10pct_ocf": round(float((orc_cash > 0.10 * ocf_oracle).mean()), 3),
+            "p_oracle_run_rate_above_10pct_ocf": hround(float((orc_cash > 0.10 * ocf_oracle).mean()), 3),
         }
         if detail:
             out["_arrays"] = {"chain_power": chain_power, "chain_chips": chain_chips, "ded": ded, "dedc": dedc, "idle_g": idle_g,
@@ -405,14 +408,14 @@ for s in SITES:
     site_rows.append({
         "id": s["id"], "name": s["name"], "host": s.get("host"), "landlord": s.get("landlord"), "carrier": s["carrier"],
         "power": s.get("power"), "chain_share_mode": {c: s["chain_share"][c][1] for c in s["chain_share"]},
-        "phases_gw_total": round(total, 3), "plan_add_2027_gw": round(plan27, 3), "plan_add_2028_gw": round(plan28, 3),
+        "phases_gw_total": hround(total, 3), "plan_add_2027_gw": hround(plan27, 3), "plan_add_2028_gw": hround(plan28, 3),
         "slip_months_p50_p90": s["slip"], "cancel_p": s.get("cancel_p", 0.0), "exists_p": s.get("exists_p", 1.0),
         "exp_add_2027_gw": mean(add27, 3), "exp_add_2028_gw": mean(add28, 3),
-        "p_first_phase_by_end_2027": round(float(((t_first <= 2028.0) & sd["active"]).mean()), 3),
-        "p_last_phase_by_end_2028": round(float(((t_last <= 2029.0) & sd["active"]).mean()), 3),
+        "p_first_phase_by_end_2027": hround(float(((t_first <= 2028.0) & sd["active"]).mean()), 3),
+        "p_last_phase_by_end_2028": hround(float(((t_last <= 2029.0) & sd["active"]).mean()), 3),
         "chain_power_end_2028_mean_gw": mean(P28, 3),
         "idle_chain_power_end_2028_mean_gw": mean(U28, 3),
-        "p_idle_above_half_of_chain_power_end_2028": round(float((U28 > 0.5 * np.maximum(P28, 1e-9)).mean() if P28.mean() > 0 else 0.0), 3),
+        "p_idle_above_half_of_chain_power_end_2028": hround(float((U28 > 0.5 * np.maximum(P28, 1e-9)).mean() if P28.mean() > 0 else 0.0), 3),
         "basis": s["basis"]})
 
 # ---------------- chips by buyer and chain (2027-2028, US GW) ----------------
@@ -494,7 +497,7 @@ if G.get("recon_grid") and os.path.exists(_rp):
             cg[t] = arr
         pt = {2027: sum(w * rows[c][2027]["energized"][1] for c, w in cw) / tw}
         pt[2028] = pt[2027] + sum(w * rows[c][2028]["energized"][1] for c, w in cw) / tw
-        return cg, pt, {"%s|%s" % c: round(w / tw, 4) for c, w in cw}
+        return cg, pt, {"%s|%s" % c: hround(w / tw, 4) for c, w in cw}
 
     _cg0, _pt0 = cum_gap, pipe_total
     views = {"basis": "The decomposition on the cumulative gap of other weight sets (recon/inputs/outside_reports.json; cells of "
@@ -517,14 +520,14 @@ checks = {}
 plan_openai_27_28 = sum(sum(mw for mw, d in s["phases"] if 2027 < d <= 2029) * s["chain_share"].get("OpenAI", [0, 0, 0])[1]
                         for s in SITES) / 1000.0
 nos = run(no_slip=True, detail=True)
-checks["no_slip_openai_power_2028_mean_vs_plan_at_modes"] = [mean(nos[2028]["_arrays"]["chain_power"]["OpenAI"]), round(plan_openai_27_28, 2)]
-checks["chain_chips_share_of_us_chips_2027_2028_mean"] = round(float(np.mean(
+checks["no_slip_openai_power_2028_mean_vs_plan_at_modes"] = [mean(nos[2028]["_arrays"]["chain_power"]["OpenAI"]), hround(plan_openai_27_28, 2)]
+checks["chain_chips_share_of_us_chips_2027_2028_mean"] = hround(float(np.mean(
     sum(BASE[2028]["_arrays"]["chain_chips"][c] for c in CH) / (us_total[2027] + us_total[2028]))), 3)
 checks["us_chips_2027_2028_p50_vs_model"] = [pct(us_total[2027] + us_total[2028], 1)[1],
-                                             round(GB[2027]["chip_us"][1] + GB[2028]["chip_us"][1], 1)]
-checks["model_idle_end_2028_p50_and_p_idle"] = [pct(model_idle[2028], 1)[1], round(float((model_idle[2028] > 0).mean()), 3),
+                                             hround(GB[2027]["chip_us"][1] + GB[2028]["chip_us"][1], 1)]
+checks["model_idle_end_2028_p50_and_p_idle"] = [pct(model_idle[2028], 1)[1], hround(float((model_idle[2028] > 0).mean()), 3),
                                                 GB[2028]["idle_power_end"][1]]
-checks["sum_site_ledger_shares_2028"] = round(sum(BASE[2028]["site_ledger_shares"][g]["idle_weighted"] for g in GR), 3)
+checks["sum_site_ledger_shares_2028"] = hround(sum(BASE[2028]["site_ledger_shares"][g]["idle_weighted"] for g in GR), 3)
 
 # ---------------- output ----------------
 for Y in YRS:

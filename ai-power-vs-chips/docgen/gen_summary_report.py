@@ -16,6 +16,9 @@ import os
 import re
 import sys
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -265,7 +268,7 @@ E = html.escape
 
 # ---------------------------------------------------------------- numbers (half-up) ----
 def _q(x, nd):
-    d = Decimal(str(x)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)
+    d = hq(Decimal(str(x)), Decimal(1).scaleb(-nd))
     return abs(d) if d == 0 else d
 
 
@@ -2143,7 +2146,7 @@ def guide_book_block():
 
     def rp(x):                               # a shown return: one decimal, or the extra decimals of the rounding-edge rule
         d = Decimal(str(x))
-        return (f"{d:.1f}" if d == d.quantize(Decimal("0.1")) else f"{d}") + "%"
+        return (f"{d:.1f}" if d == hq(d, Decimal("0.1")) else f"{d}") + "%"
 
     def gsum(pid):
         return f"{P[pid]['guide_sum_b']:,.0f}"

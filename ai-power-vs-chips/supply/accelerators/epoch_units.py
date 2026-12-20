@@ -12,6 +12,9 @@ import csv
 import json
 import sys
 from collections import defaultdict
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 
 def fnum(v):
@@ -107,12 +110,13 @@ def main(epoch_dir, assump_path, out_path):
             o["h100e_m"] += c["h100e"] / 1e6
             o["cost_busd"] += c["cost_usd"] / 1e9
         for o in out.values():
+            chip_gw_raw = o["chip_gw"]          # WP109: facility GW rounds once, from the raw chip GW
             for k in list(o):
-                o[k] = round(o[k], 3)
+                o[k] = hround(o[k], 3)
             for name, m in mult.items():
                 if name.startswith("_"):
                     continue
-                o[f"facility_gw_{name}"] = round(o["chip_gw"] * m, 2)
+                o[f"facility_gw_{name}"] = hround(chip_gw_raw * m, 2)
         return dict(out)
 
     china_vendors = set(a["china_vendors"])

@@ -38,6 +38,9 @@ import json, math, os, sys
 import numpy as np
 from statistics import NormalDist
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 root, out_path, md_path = sys.argv[1:4]
 
@@ -83,7 +86,7 @@ class Stored(float):
 def r4(x):
     if x is None:
         return None
-    s = Stored(round(float(x) + 0.0, 4))
+    s = Stored(hround(float(x) + 0.0, 4))
     s.raw = getattr(x, "raw", float(x))
     return s
 
@@ -94,7 +97,7 @@ def _raw(x):
 
 
 def _hu(d, places):
-    q = d.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+    q = hq(d, Decimal(1).scaleb(-places))
     return abs(q) if q == 0 else q
 
 
@@ -123,7 +126,7 @@ MON = run_prefix(P_("supply/money/build_money.py"),
                   P_("supply/hbm/out/hbm_balance.json"), "/nonexistent/never_written.json"], "money_prefix")
 m27, m28 = MON["money27"], MON["money28"]
 for arr, key in ((m27, "ceiling_2027"), (m28, "ceiling_2028")):
-    got = [round(float(v), 2) for v in np.percentile(arr, [10, 50, 90])]
+    got = [hround(float(v), 2) for v in np.percentile(arr, [10, 50, 90])]
     assert got == MB["for_chip_model"][key], (key, got)
 B = MON["B"]
 G27 = sum(MON["tri_from_u"](MON["U"][(b, "2027", "capex")], *B[b]["capex_b"]["2027"]) for b in BIG4)
@@ -236,8 +239,8 @@ for p, pk in _pw.items():
         binds = r["gap"] < 0
         for t in range(5):
             ref = CELLS[p][cc][t]
-            got = [round(float(binds[:, t].mean()), 3), round(float(np.percentile(r["total_on"][:, t], 50)), 1),
-                   round(float(np.percentile(r["chip_global"][:, t], 50)), 1)]
+            got = [hround(float(binds[:, t].mean()), 3), hround(float(np.percentile(r["total_on"][:, t], 50)), 1),
+                   hround(float(np.percentile(r["chip_global"][:, t], 50)), 1)]
             assert got == [ref["p_chips_bind"], ref["total_on"][1], ref["chip_global"][1]], (p, cc, YEARS[t], got)
         if v.get("chip28"):
             assert cc != "at_capacity"
@@ -318,7 +321,7 @@ CACHE_A = {}
 
 def cell_a(p, w, t27, t28):
     """One gap-model cell with the given chip triples: P(chips bind) by year, and the same weighted by each 2027 count."""
-    key = (p, w, tuple(round(float(v), 6) for v in t27), None if t28 is None else tuple(round(float(v), 6) for v in t28))
+    key = (p, w, tuple(hround(float(v), 6) for v in t27), None if t28 is None else tuple(hround(float(v), 6) for v in t28))
     if key not in CACHE_A:
         ck = dict(_cw[w])
         ck["chip27"] = tuple(float(v) for v in t27)
@@ -363,7 +366,7 @@ for p in PW:                                   # with no guide, reading A return
     for cc in CW:
         pm, _ = cell_a(p, cc, np.array(BASE_T[cc][0], float), None if BASE_T[cc][1] is None else np.array(BASE_T[cc][1], float))
         for t in range(5):
-            assert round(float(pm[t]), 3) == CELLS[p][cc][t]["p_chips_bind"], (p, cc, t, pm[t])
+            assert hround(float(pm[t]), 3) == CELLS[p][cc][t]["p_chips_bind"], (p, cc, t, pm[t])
 pa0, wa0, _ = post_a(None)
 for t in range(5):
     assert abs(pa0[t] - blend(t)) < 0.0006, (t, pa0[t], blend(t))
@@ -519,7 +522,7 @@ chk = post_a(0.9 * 1100.0, mu=MU["guides_10pct_low"])[0]
 assert all(abs(chk[t] - RA[1100.0][0][t]) < 1e-9 for t in range(5))
 for sg in S_G:
     face = TURNS_A["s_g %.2f, face" % sg]
-    TURNS_A["s_g %.2f, guides_10pct_low" % sg] = {y: {"turn": None if face[y]["turn"] is None else r4(0.9 * face[y]["turn"])}
+    TURNS_A["s_g %.2f, guides_10pct_low" % sg] = {y: {"turn": None if face[y]["turn"] is None else r4(0.9 * face[y]["turn"].raw)}
                                                   for y in ("2027", "2028")}
 _, wc27, tri27 = post_a(T27A)
 _, wc28, _ = post_a(T28A)

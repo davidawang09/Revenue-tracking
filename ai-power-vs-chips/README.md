@@ -4754,6 +4754,289 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### A committed raw-store check and an edge-share scan (WP110; 2026-12-20)
+
+Result [I]: the raw-value check of WP108 is now a repo tool that anyone can
+run, and a second tool checks the doc's rule for a share that sits exactly on a
+rounding edge. On the repo with the WP109 fixes, the check runs all 98 Python
+lines, none failed, and finds no stored number that is not rounded once. We
+read each line that either tool lists. Three numbers in the supply tab were
+rounded twice, and 20 shares in 18 places of four tabs, and one in the 2027
+site-ledger report, sat on a rounding edge but showed a whole percent. All are
+fixed. No model input moved, and the call does not move.
+
+The raw-store tools [E]:
+- `rebuild/raw_runner.py` runs one script with its own roundings to 1-4
+  decimals kept at nine decimals: round(), lib/hround.py's hround() and
+  hq(), and Decimal.quantize, when the call comes from the script's own
+  file. A rounding to a whole number stays. Code that a script reads from
+  another file and runs (the head of the gap model) rounds as usual, and
+  so does a set value (hset(), WP109). It runs with -O, so a script's own
+  asserts on its rounded results do not stop it.
+- `rebuild/raw_check.py` copies the repo to a scratch folder and runs each
+  python line of the rebuild record (`rebuild/out/rebuild_check.json`) in
+  order under the runner. It compares each JSON file that a line writes,
+  number by number, with the stored file, then puts the stored file back,
+  so each script runs on the stored inputs. A line that checks the doc
+  (its README line names the main tab export) has no stores: it runs as
+  it is, on the export that --export names. It lists:
+  - not rounded once: a stored number whose raw value is more than half a
+    unit in the last stored place away (the script built it from its own
+    rounded numbers, or a rounded value changed a branch);
+  - flags: a stored number and its raw value that round half-up to
+    different values at one, two or three fewer decimals (a place that
+    shows fewer decimals rounds twice there);
+  - the text outputs (.md, .tsv, .html) whose lines change under the runner;
+  - with --doc, the lines of each tab export and of the two reports that
+    may show a flag (the stored value's rounding and two other numbers of
+    the same object on one line; a matcher, not a proof);
+  - with --charts, the numbers in the doc's chart code that only a stored
+    value rounds to. The chart reader skips numbers that place a mark on
+    the drawing (x, y, width, transform, points and the like): a first run
+    flagged three such coordinates.
+  The outputs give the tab or report, the line number, the path and the
+  stored and raw values. They hold no text from the doc.
+
+First run [E]: on the WP109 trial worktree, before its raw-parts fixes,
+517 stored numbers in 26 scripts were not rounded once. WP109 fixed them
+(see "Round once from raw parts" in that section).
+
+After WP109 [E]: 98 lines, none failed, in 44 minutes. 101,563 stored numbers
+compared with their raw values; 61,412 differ by the store's own rounding, as
+they should; 3,445 flags in 75 files; no stored number that is not rounded
+once. The doc scan lists 96 lines, and the chart scan reads 3,324 numbers and
+flags none. We read each listed line (see What we fixed below).
+
+The edge-share scan [E]: `rebuild/edge_scan.py` (about half a minute)
+reads every JSON output of the repo and finds the stored shares that sit
+exactly on a whole-percent rounding edge: a three-decimal store whose last
+digit is 5, such as 0.295. The doc's rule (item 8 of the main tab's Model
+list) shows such a share with one more decimal (29.5%), so a line that
+shows 30% (half-up) or 29% (an old formatter's tie sent down) breaks it.
+The scan counts a line by three rules:
+- siblings: the share's whole percent and, within 160 characters, the
+  whole percents of two other shares of the same object or list;
+- series: three or more members of the share's series (the same path
+  with a year, a list index or a case name varying) in a row, in order;
+- range: a stored list of three rising shares (P10, P50, P90) with an
+  edge share among them, shown as "A-B%" with the edge member as a whole
+  percent (the P50 is read just before the range).
+On the final exports: 678 edge shares in 55 files; 76 range lists; 152 lines
+(db 13, ledger 4, main 39, recon 7, rent 7, report 29, supply 53), each read.
+
+What we fixed [E]:
+- Rounded twice (raw-store check): in the supply tab, the 2027 grid gas
+  range (5.4-7.7 GW, was 5.4-7.8), and two cells of the lab-chain site
+  ledger: CoreWeave's four-campus row, 0.13 GW expected in 2027 (was
+  0.14), and Lake Mariner, 0.01 GW in 2028 (was 0.02).
+- On a rounding edge (edge-share scan): the main tab, 4 (11.5%, 12.5%,
+  24.5% and 29.5%); the supply tab, 10 in 9 places (among them the
+  WS18 ranges 16% (5.5-34%) and 21% (8-36.5%)); the rent tab, 3 growth
+  ranges (+12.5%, +10.5% and +2.5%); the reconciliation tab, 3 in 2
+  places (29.5% and 36.5%); and the site-ledger report, the NERC check's
+  inside view (from 64.5% to 58%).
+- Three generators now apply the edge rule, so their next run keeps it:
+  the chip chain (`chain/build_chain.py`, the HBM share of DRAM wafers,
+  24.5% in 2027), the rent tab (`docgen/gen_rent_tab.py`) and the site
+  ledger (`sites/site_ledger.py`).
+- The rest of the candidate lines are other quantities that share a
+  value, dated history that stays as it was written, or lines that
+  already show the raw rounding.
+
+Limits: format specs ("{:.1f}", "%.1f") and lib/hround.py's hfmt() make
+text, which the runner leaves as it is; a number that a script formats
+straight into text is checked only by the doc and report scans. numpy's
+rounding is not wrapped; no run-order script uses it. Both doc matchers
+look for a value near other numbers of the same object; read each
+candidate by hand. The edge scan does not read a range given only as its
+P50, or a share shown in a chart. 13 scripts weight the gap model's stored
+run shares (WP111, open).
+
+Files: `rebuild/raw_runner.py`, `rebuild/raw_check.py`,
+`rebuild/out/raw_check.json` and `.md`; `rebuild/edge_scan.py`,
+`rebuild/out/edge_scan.json` and `.md`; `chain/build_chain.py`,
+`docgen/gen_rent_tab.py`, `sites/site_ledger.py` and their outputs;
+`catalog/registry.json`, `catalog/out/catalog.json`.
+
+How to run: after the rebuild check (WP102 section), with the same data
+folder maps:
+
+    python3 -I rebuild/raw_check.py <new work folder> <data maps> \
+      --export <main tab export.md> \
+      --doc main=<main.md>:<max line> --doc supply=<supply.md> \
+      --doc rent=<rent.md> --doc recon=<recon.md> --doc db=<db.md> \
+      --doc report=report/ai_power_vs_chips_summary.html \
+      --doc ledger=report/site_ledger_2027.html \
+      --charts <folder of the doc's chart code>
+    python3 -I rebuild/edge_scan.py . rebuild/out/edge_scan \
+      main=<main.md>:<max line> supply=<supply.md> rent=<rent.md> \
+      recon=<recon.md> db=<db.md> \
+      report=report/ai_power_vs_chips_summary.html \
+      ledger=report/site_ledger_2027.html
+
+The raw-store check takes about 44 minutes. Expect no number that
+is not rounded once, and no candidate line of either tool that the reasons
+above do not explain.
+
+### Round once, half-up, from the raw value: ties and rounded parts (WP109; 2026-12-20)
+
+Result [I]: two causes made a stored or shown number differ from its raw
+value rounded once, half-up. First, Python's round, its format specs
+("{:.1f}", "%.1f") and the default of Decimal.quantize send a value that
+sits exactly on a half to the even digit (3.125 to 3.12), and binary
+storage holds many decimal halves a hair below the half (5.115 is held as
+5.11499...). Second, some scripts built a number from their own rounded
+numbers, so a tie, or a whole unit, could come from that rounding. Every
+script now rounds through one helper, `lib/hround.py`, which rounds
+half-up on the decimal value, and the scripts that built numbers from
+rounded parts now keep the raw parts. 506 stored numbers in 49 JSON
+outputs moved: 438 by one unit in the last place, 28 by 2 to 9 units and
+40 by 10 units or more (six-decimal twins, and numbers now built from raw
+parts); 28 are new (the MW behind each region's Epoch campus floor). Four
+numbers in the doc's tabs, 14 values in the code of eight charts, three
+numbers in the report and six in the 2027 site-ledger report change; for
+example, the binding map's 2026 HV transformer ratio is 3.13x (was 3.12x).
+No hand-kept input moved, the gap model's draws are the same, and the call
+does not move.
+
+The rule [E]: round half-up, away from zero, on the decimal value of the
+number as Python prints it, after a pre-round to nine decimals (half-even),
+so a value within 5e-10 of a half counts as on it: 3.125 shows as 3.13,
+5.115 as 5.12, and 0.35 x 5 (1.7499999999999998 in binary) as 1.75 at two
+decimals. Whole numbers, booleans and NaN pass through as they are. A tie
+counts only when the raw value is on it: a number is rounded once, from
+the value the script computes before it rounds.
+
+How we checked [E]:
+- Tie watch: on a scratch copy of the repo, each of the 98 python lines of
+  the rebuild record ran under a watch (`rebuild/tie_watch.py`) that logs
+  each rounding point where the value sat on a half and the result was not
+  half-up: round(), format(), f-string and str.format() specs, "%"
+  formatting and Decimal.quantize(). Before the fix: 250 such roundings at
+  83 points in 42 scripts (61 round calls, 9 quantize calls and 13 format
+  specs; 3 of the specs are inside print() calls, console only).
+- Raw parts: the raw-store check of WP110 (`rebuild/raw_check.py`; see
+  that section) ran each line again with the script's own roundings kept
+  at nine decimals and compared each stored number with that raw value.
+- Trial: with the fixes in every script (below), a full rebuild check in a
+  scratch worktree until a pass changed nothing (102 lines, 2 passes),
+  then a diff of every output against the repo, number by number.
+- Each changed number was looked for in the five tab exports, the report's
+  text and the code of the doc's 65 charts, at the decimals that each place
+  shows, and each hit was read by hand. Each change in the 2027 site-ledger
+  report was read in a diff against the last commit.
+- After the fixes, the committed tie check (`rebuild/tie_check.py`) ran
+  each line again under the watch: 98 lines, none failed, and five tie
+  points: the binding map's kept line (below) and four format specs
+  inside print() calls (console only); none elsewhere.
+
+The scripts [E]:
+- `lib/hround.py` (standard library only): hround(x, nd) in place of
+  round(); hq(d, q) in place of Decimal.quantize(q, ROUND_HALF_UP); hdec
+  and hfmt give a Decimal or its text; hset(x, nd) marks a set value
+  (below). 96 scripts changed.
+- 1,162 round() calls in 67 scripts, and six local rounding helpers, now
+  call hround; 66 quantize calls in 42 scripts call hq; 11 format specs in
+  six scripts round with hround or hfmt first (the site detail's chips
+  field, the EIA pipeline's MW, the site ledger's chart positions, the PJM
+  backup check's numbers, the memory signals' spot price and NAND surplus,
+  and the book check's world weights). The rent tab's edge test for a share
+  rounds half-up too.
+- Kept as they are: four round() calls that test whether a scaled value is
+  whole or ends in 5, and two quantize calls that test the number of
+  decimals (no tie reaches them); format specs inside print() calls
+  (console only); the old models v1 and v2 and the Epoch explorer, which
+  are not in the run order.
+- One line keeps Python's round(): the binding map's chip ceilings re-round
+  2-decimal stores of `model/results/chip_inputs_v4.json` to one decimal.
+  A store such as 54.15 (raw 54.148) sits on a tie that the raw value is
+  not on, so half-up would show 54.2 for a raw 54.1. The line keeps
+  Python's rounding until it can read raw values; the tie check lists it as
+  kept.
+- The gap models (v3 and v4) keep each run share's raw value beside its
+  3-decimal store, and the 70/30 weighted views (P(chips bind), who sets
+  the level, idle power at year end) round once from the raw shares. The
+  2029-2030 risks script takes its changes in points, its flip test and
+  its largest move from raw values.
+- In 14 scripts a stored number keeps its raw value with it (`KeepRaw`, a
+  float subclass in each script: json writes the stored value, and unr()
+  gives the raw one to a later step that adds, divides or compares): the
+  ERCOT GIS and resource-list parsers, the EIA pipeline, the Census
+  arrivals, the Epoch imports extract, the grid, AI-share, credit and chain
+  models, the NERC check, the site ledger, the on-time back-test, the
+  base-rate cases and the 2029-2030 room.
+- In six scripts a later step reads a raw twin: the rent model's weighted
+  views and optics memo, the binding map's labor pool, the money model's
+  test against SemiAnalysis's growth, the capex-guide reading's 10%-low
+  turns, the GPU-rent check's token-price falls, and the memory model's
+  first-order factor.
+- The Epoch campus floor adds the MW behind each region's 1-decimal GW
+  (`gov/gov_ledger.py` now stores them as `campus_mw`), and the Epoch chip
+  rollup's facility GW rounds once from the raw chip GW.
+- Set values: a number that a script sets to a stated precision and then
+  uses as an input calls `hset()`, which rounds as hround() does; the
+  raw-store check takes it as given. These are the gap model's growth
+  cases, grid multipliers and outside-view power factors, the fiber run's
+  copy of the model's run shares, and the on-time rates that the back-test
+  sets and the base-rate cases apply.
+- Limit: 13 scripts run the head of the gap model and weight its run
+  shares as stored (3 decimals): the Texas-freeze test, the NERC check and
+  NERC margins, the ERCOT side run, the capex-guide reading, the money
+  ladder, the shock ladder and the screen, the 2029-2030 risks, room and
+  Valley Link checks, the fiber run and the arrival rates' year blend. A
+  weighted share there can differ from one weighted from raw shares by
+  0.001 at most; the 2029-2030 risks script's inside view for campuses
+  abroad in 2030 moved by 0.0007 this way. WP111 (open) would weight raw
+  shares there.
+
+What moved [E]:
+- Model: of the gap model's stored numbers, six weighted or tie values
+  moved by one unit: who sets the level, 70/30 weights, 2027 N3 logic
+  0.111 (was 0.112) and 2028 money 0.840 (was 0.841); idle power at the
+  end of 2029, 70/30, 0.803 (was 0.802); and three case shares at the
+  third decimal. Base and reconciled P(chips bind) do not move.
+- Chain: the chip chain now adds raw parts. Step 8's 2027 capacity at
+  benchmark is 1,005 (688-1,462) quadrillion tokens a month (P10 was 689).
+- Sites and supply: the Ellendale campus holds 201k B200 packages (was
+  200k; the raw count is 200,500), the NAND surplus at Micron's 2027 pace
+  is +3.7% to +6.3% (the raw top is exactly 6.25%), and US net imports
+  of computers, parts, chips and telecom gear in 2026 Q2 run at $52.5B a
+  month (was $52.6B).
+
+The doc and the report [E]: in the main tab, chain step 8 (688) and the
+site table (201k); in the supply tab, the NAND row (+6.3%); in the rent
+tab, the transformer ratio (3.13x); 14 values in the code of eight charts
+(the shock ladder, the binding map, US arrivals, the 2027 plans, non-AI
+data centers, facility watts per chip watt, the named 2029-2030 risks and
+the world rent pool); item 8 of the main tab's Model list (the tie rule);
+the 112th change log; and the database tab (two new assets). Nine charts
+now carry the WP109 check label in `docgen/charts_manifest.json`. The
+report: who sets the level (11.1% and 84.0%, each in the table and the
+chart) and the transformer ratio (3.13x). The 2027 site-ledger report:
+the 2027 step of Polaris Forge 2 (125 MW of IT load x 1.3, a raw 162.5) is
+163 MW (was 162); and in the base-rate table, five chances that sit
+exactly on a rounding edge now show one more decimal, as the doc's rule
+says: 35.5%, 56.5%, 64.5%, 65.5% and 68.5% (were 36%, 56%, 65%, 66% and
+69%; the formatter had no edge rule, and the half-up rule alone would show
+56.5% as 57%). The 68.5% is also in the text below the table.
+
+Limits: the watch sees the code of the script it runs, not code that a
+script reads from another file and runs (the head of the gap model in the
+scripts above); that code is patched with the rest, and the rebuild diff
+checks its outputs. numpy's rounding is not watched; no run-order script
+uses it.
+
+Files: `lib/hround.py`; `rebuild/tie_watch.py`, `rebuild/tie_check.py`,
+`rebuild/out/tie_check.json` and `.md`; the 96 changed scripts and their
+outputs; `docgen/charts_manifest.json`; `report/`;
+`catalog/registry.json`, `catalog/out/catalog.json`.
+
+How to run: after the rebuild check (WP102 section), run
+`python3 -I rebuild/tie_check.py <new work folder>` with the same data
+folder maps and `--export <main tab export.md>`. It takes about
+42 minutes. Expect no tie point outside print() calls other than the
+binding map's kept line.
+
 ### Numbers rounded twice: every stored number against its raw value (WP108; 2026-12-20)
 
 Result [I]: 56 numbers in the doc's tabs and 14 in the report were one unit
@@ -13461,6 +13744,15 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `rebuild/rebuild_check.py` | Rebuild check: runs every python line of the "How to run" block from the repo's inputs under `rebuild/trace_run.py`, hashes the folder after each line, re-runs the lines whose inputs changed until a pass changes nothing, and writes the changed files (which line, and why), the lines that read a file before it is written, the loops and a dependency order; `--plan` and `--order` run nothing (WP102) |
 | `rebuild/inputs/rebuild_inputs.json` | Hand-kept: the README lines the rebuild check skips (installs, downloads, the PDF render, the stale scan), the work-folder placeholder, the catalog's size reads, the dated download folders of 2026-12-20, the time limit and the most passes |
 | `rebuild/out/rebuild_check.json`, `rebuild/out/rebuild_check.md` | The last rebuild check: each line's runs, the changed files, the order issues, the loops and a dependency order |
+| `lib/hround.py` | One rounding rule for every script (WP109): `hround()` rounds half-up on the decimal value after a 9-decimal pre-round, so a tie such as 3.125 or 5.115 (5.11499... in binary) rounds up; `hdec()`, `hfmt()` and `hq()` give the same rule as a Decimal, as text and for Decimal code; `hset()` rounds a set value (a number that a script sets to a stated precision and then uses as an input), which the raw-store check leaves rounded |
+| `rebuild/tie_watch.py` | Runs one script with its rounding points watched (round(), format(), f-string and "%" specs, str.format(), Decimal.quantize()) and logs each point where a value sat on a half and the result was not half-up; changes no output (WP109) |
+| `rebuild/tie_check.py` | Tie check: runs every python line of the rebuild record in order under `rebuild/tie_watch.py` on a scratch copy and lists every tie point not rounded half-up, with the kept lines and the print-only points apart (WP109) |
+| `rebuild/out/tie_check.json`, `rebuild/out/tie_check.md` | The last tie check: each line's exit and time, the tie points by script and line, the kept lines and the print-only points |
+| `rebuild/raw_runner.py` | Runs one script with its own roundings to 1-4 decimals kept at 9 decimals (round(), hround(), hq() and Decimal.quantize called from the script's own file); whole-number roundings, code read from another file and set values round as usual; run with -O (WP110) |
+| `rebuild/raw_check.py` | Raw-store check: runs every python line of the rebuild record under `rebuild/raw_runner.py` on a scratch copy (a line that checks the doc runs as it is), compares each JSON output leaf by leaf with the stored file and puts the stored file back; lists the numbers not rounded once, the flags (stored and raw round differently at 1-3 fewer decimals), the changed text outputs, the doc and report lines that may show a flag (`--doc`) and the chart numbers that only a stored value rounds to (`--charts`; numbers that place a mark on the drawing are skipped); its outputs hold no doc text (WP110) |
+| `rebuild/out/raw_check.json`, `rebuild/out/raw_check.md` | The last raw-store check: lines run, numbers compared, numbers not rounded once (by file), flags by file, changed text outputs, doc candidates and chart flags |
+| `rebuild/edge_scan.py` | Edge-share scan: finds every stored share that sits exactly on a whole-percent rounding edge (a three-decimal store ending in 5, such as 0.295) in the repo's JSON outputs, and the tab and report lines that may show one as a whole percent, by three rules (siblings, series, range); a matcher, so each line is read by hand (WP110) |
+| `rebuild/out/edge_scan.json`, `rebuild/out/edge_scan.md` | The last edge-share scan: the edge shares by file and each candidate line (tab or report, line number, rule, file and path); line numbers only, no doc text |
 | `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py` | Text of the doc tabs "Bottlenecks and rent" and "Database and model map", built from the rent, memory, catalog and audit outputs. The numbers come from the JSON files (half-up rounding; from WP76 the rent tab reads `supply/rent/out/rent_balance_raw.json`, so each rent number is rounded once; from WP104 a percent exactly on a rounding edge shows one more decimal in the DB tab, and from WP105 in the rent tab, whose who-binds cells now read `supply/binding_map/out/binding_map.json`; from WP107 a "Totals." note after the rent tab's pool table gives the sums of the link rows as shown against the pool medians; from WP108 the memory prices come from `prices_6dp`, so each is rounded once); the sentences are in the scripts |
 | `docgen/gen_rent_chart.py`, `docgen/static/rent_chart_tmpl.jsx` | Code of the chart in the rent tab (rent pool by group; rent by link) and, from WP76, the data rows of the chart by world (`rent_worlds_rows.txt`), built from `supply/rent/out/rent_balance_raw.json` (six decimals, so each label and tooltip is rounded once; the function `r6` stops at a rounding tie) |
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
@@ -14014,6 +14306,26 @@ writes `rebuild/out/rebuild_check.md` (what changed, which line changed it and
 why). Then run the catalog once more: it records the size of the rebuild
 check's own files. `--plan` prints what would run; `--order <traces folder>`
 tests a new order of the block against the traces of an earlier run.
+
+Two rounding checks run the same lines on a scratch copy, with the same
+data folder maps (WP109 and WP110; about 42 and 44 minutes; a new
+work folder for each). The tie check lists every rounding point where a
+value sat exactly on a half and the result was not half-up. The raw-store
+check lists every stored number that is not its raw value rounded once,
+and the doc lines and chart numbers that may show a number rounded twice.
+The edge-share scan (under a minute) lists the doc lines that may show a
+stored share on a rounding edge as a whole percent:
+
+```
+python3 -I rebuild/tie_check.py <work_dir> <data folder maps> --export <main tab export.md>
+python3 -I rebuild/raw_check.py <work_dir> <data folder maps> --export <main tab export.md> --doc main=<main.md>:<max line> --doc supply=<supply.md> --doc rent=<rent.md> --doc recon=<recon.md> --doc db=<db.md> --doc report=report/ai_power_vs_chips_summary.html --doc ledger=report/site_ledger_2027.html --charts <chart code folder>
+python3 -I rebuild/edge_scan.py . rebuild/out/edge_scan main=<main.md>:<max line> supply=<supply.md> rent=<rent.md> recon=<recon.md> db=<db.md> report=report/ai_power_vs_chips_summary.html ledger=report/site_ledger_2027.html
+```
+
+Expect no tie point outside print() calls other than the binding map's kept
+line, no number that is not rounded once, and no candidate line that the
+WP110 section does not explain. Then run the catalog again: it records the
+size of their own files.
 
 The PDFs (PJM utility notes, MISO forecast, ERCOT and PUC filings) are read by
 hand; their numbers are in `gov/inputs/manual_facts.json`. The Georgia PSC site

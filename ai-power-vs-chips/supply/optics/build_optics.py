@@ -19,6 +19,9 @@ Usage: python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inpu
 """
 import json, math, sys
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, chip_path, money_path, out_path = sys.argv[1:5]
 P = json.load(open(inp_path))
@@ -55,7 +58,7 @@ def two_piece(z, p10, p50, p90):
 
 
 def pct(x, nd=1):
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 # ---------------- chips (model v4.2, global facility GW) ----------------
@@ -134,13 +137,13 @@ for y in YEARS:
         "supply_for_our_chips_m_800geq_p10_p50_p90": pct(sup_ai[y]),
         "optics_ceiling_gw_p10_p50_p90": pct(ceiling[y]),
         "supply_over_need_p10_p50_p90": pct(sup_ai[y] / need[y], 2),
-        "p_optics_below_chips": round(float((ceiling[y] < chips[y]).mean()), 3),
+        "p_optics_below_chips": hround(float((ceiling[y] < chips[y]).mean()), 3),
     }
 res["by_year"] = by_year
 
 # per-product intensity at the median ports (for the table)
 res["intensity_by_product_m_per_gw_p50"] = {
-    k: round(float(np.median(ports[k])) / prods[k]["kw"], 2) for k in prods}
+    k: hround(float(np.median(ports[k])) / prods[k]["kw"], 2) for k in prods}
 res["ports_per_unit_p10_p50_p90"] = {k: pct(ports[k], 1) for k in prods}
 
 # ---------------- 2027 at the vendor plan (50 GW) ----------------
@@ -149,8 +152,8 @@ res["plan_2027"] = {
     "plan_gw_p10_p50_p90": pct(plan27),
     "need_m_800geq_p10_p50_p90": pct(need_plan),
     "supply_over_need_p10_p50_p90": pct(sup_ai["2027"] / need_plan, 2),
-    "p_supply_below_plan_need": round(float((sup_ai["2027"] < need_plan).mean()), 3),
-    "need_over_chip_need_p50": round(float(np.median(need_plan / need["2027"])), 3),
+    "p_supply_below_plan_need": hround(float((sup_ai["2027"] < need_plan).mean()), 3),
+    "need_over_chip_need_p50": hround(float(np.median(need_plan / need["2027"])), 3),
 }
 
 # ---------------- 2027 lasers: 200G lanes ----------------
@@ -175,11 +178,11 @@ res["lasers_2027"] = {
     "lanes_200g_m_p10_p50_p90": pct(lanes27, 0),
     "eml200_need_m_p10_p50_p90": pct(eml27, 0),
     "eml200_supply_m_p10_p50_p90": pct(eml_sup, 0),
-    "p_eml200_short_at_our_chips": round(float((eml27 > eml_sup).mean()), 3),
-    "p_eml200_short_at_plan": round(float((emlP > eml_sup).mean()), 3),
+    "p_eml200_short_at_our_chips": hround(float((eml27 > eml_sup).mean()), 3),
+    "p_eml200_short_at_plan": hround(float((emlP > eml_sup).mean()), 3),
     "eml_share_supply_allows_p10_p50_p90": pct(eml_share_max, 2),
     "cw_need_m_p10_p50_p90": pct(cw27, 0),
-    "cw_need_if_all_non_eml_lanes_siph_m_p50": round(float(np.median(lanes27 * (1 - eml_share_max) * cw_per_lane)), 0),
+    "cw_need_if_all_non_eml_lanes_siph_m_p50": hround(float(np.median(lanes27 * (1 - eml_share_max) * cw_per_lane)), 0),
     "cw_supply_m_p10_p50_p90": pct(cw_sup, 0),
     "note": "Nomura 2026: 50M 200G EMLs, 171M CW lasers; 2028 200G EMLs 271M. 2027 supply interpolated [E].",
 }
@@ -194,7 +197,7 @@ for y in YEARS:
     dollars[y] = {
         "ai_optics_spend_for_our_chips_b_p10_p50_p90": pct(spend),
         "optics_b_per_facility_gw_p10_p50_p90": pct(per_gw, 2),
-        "share_of_it_price_per_gw_p50": round(float(np.median(per_gw)) / blended[y][1], 3),
+        "share_of_it_price_per_gw_p50": hround(float(np.median(per_gw)) / blended[y][1], 3),
     }
 dollars["2026"]["trendforce_ai_optics_market_b"] = P["trendforce_ai_optics_market_b"]["2026"]
 for y in YEARS:
@@ -211,8 +214,8 @@ for nm, kw in [("ports_at_top_no_substitution", dict(ports_override=hi_ports, no
     for y in YEARS:
         it = intensity(y, **kw)
         ce = sup_ai[y] / it
-        c[y] = {"intensity_p50": round(float(np.median(it)), 2), "ceiling_gw_p10_p50_p90": pct(ce),
-                "p_optics_below_chips": round(float((ce < chips[y]).mean()), 3)}
+        c[y] = {"intensity_p50": hround(float(np.median(it)), 2), "ceiling_gw_p10_p50_p90": pct(ce),
+                "p_optics_below_chips": hround(float((ce < chips[y]).mean()), 3)}
     cases[nm] = c
 # b) supply at the bottom of the forecast range
 c = {}
@@ -220,7 +223,7 @@ for y in YEARS:
     lo = P["supply_800geq_m"][y][0]
     s = np.maximum(lo * ai_share - china[y], 1.0)
     ce = s / inten[y]
-    c[y] = {"ceiling_gw_p10_p50_p90": pct(ce), "p_optics_below_chips": round(float((ce < chips[y]).mean()), 3)}
+    c[y] = {"ceiling_gw_p10_p50_p90": pct(ce), "p_optics_below_chips": hround(float((ce < chips[y]).mean()), 3)}
 cases["supply_at_bottom_of_forecasts"] = c
 # c) US sites limited to non-Chinese modules (a US ban on Chinese transceivers)
 c = {}
@@ -235,7 +238,7 @@ for y in ["2027", "2028"]:
     c[y] = {"us_chips_gw_p10_p50_p90": pct(us_chips), "us_need_m_800geq_p10_p50_p90": pct(us_need),
             "non_chinese_ai_supply_m_800geq_p10_p50_p90": pct(us_sup),
             "us_optics_ceiling_gw_p10_p50_p90": pct(us_ceiling),
-            "p_optics_bind_us": round(float((us_ceiling < us_chips).mean()), 3),
+            "p_optics_bind_us": hround(float((us_ceiling < us_chips).mean()), 3),
             "us_gw_without_optics_p10_p50_p90": pct(short)}
 cases["us_ban_on_chinese_modules"] = c
 res["cases"] = cases
@@ -243,9 +246,9 @@ res["cases"] = cases
 # ---------------- what the module forecasts imply ----------------
 imp = {}
 for y in YEARS:
-    imp[y] = {"chip_gw_that_forecast_supply_would_serve_p50": round(float(np.median(ceiling[y])), 1),
-              "model_chips_p50": round(float(np.median(chips[y])), 1),
-              "forecast_over_need_p50": round(float(np.median(sup_ai[y] / need[y])), 2)}
+    imp[y] = {"chip_gw_that_forecast_supply_would_serve_p50": hround(float(np.median(ceiling[y])), 1),
+              "model_chips_p50": hround(float(np.median(chips[y])), 1),
+              "forecast_over_need_p50": hround(float(np.median(sup_ai[y] / need[y])), 2)}
 res["forecast_implies"] = imp
 
 # ---------------- module, DSP and switch-chip counts (2027) ----------------
@@ -259,7 +262,7 @@ asics27 = need["2027"] * switch_side / 128.0  # 102.4T switch chip = 128 x 800G 
 res["counts_2027"] = {
     "modules_m_p10_p50_p90": pct(mods27),
     "forecast_800g_plus_modules_m": [100, 144],
-    "forecast_over_our_modules_p50": [round(100 / float(np.median(mods27)), 2), round(144 / float(np.median(mods27)), 2)],
+    "forecast_over_our_modules_p50": [hround(100 / float(np.median(mods27)), 2), hround(144 / float(np.median(mods27)), 2)],
     "switch_chips_102t_equiv_m_p10_p50_p90": pct(asics27, 2),
     "note": "forecasts: ToAlpha 100-144M 800G+ modules for 2027, Goldman Sachs (Sep 2026) 144M [F, secondary]",
 }

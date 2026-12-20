@@ -12,6 +12,9 @@ Usage: python3 -I recon/build_recon.py recon/inputs/outside_reports.json model/r
 """
 import json, sys
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 db_path, gap_path, ci_path, mb_path, mi_path, out_path, md_path = sys.argv[1:8]
 DB = json.load(open(db_path, encoding="utf-8"))
@@ -39,11 +42,11 @@ def _stored(v, x):
 
 
 def r1(x):
-    return None if x is None else _stored(round(float(x) + 1e-9, 1), x)
+    return None if x is None else _stored(hround(float(x) + 1e-9, 1), x)
 
 
 def r3(x):
-    return _stored(round(float(x) + 1e-12, 3), x)
+    return _stored(hround(float(x) + 1e-12, 3), x)
 
 
 def pct(x):
@@ -314,7 +317,7 @@ for name, wset in DB["weights"].items():
 
         def cond(fn, w=w, tot=tot):
             return None if tot <= 0 else sum(v * fn(CELLS[p][c]) for (p, c), v in w.items()) / tot
-        row = {"id": wd["id"], "name": wd["name"], "p_world": round(tot, 4)}
+        row = {"id": wd["id"], "name": wd["name"], "p_world": hround(tot, 4)}
         if tot > 0:
             row["p_chips_bind"] = {str(y): r3(cond(lambda cell, t=t: cell[t]["p_chips_bind"])) for t, y in enumerate(YEARS)}
             for t, y in ((2, 2028), (4, 2030)):
@@ -452,7 +455,7 @@ def _raw(x):
 
 
 def _hu(d, places):
-    q = d.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+    q = hq(d, Decimal(1).scaleb(-places))
     return abs(q) if q == 0 else q
 
 
@@ -560,7 +563,7 @@ for k, v in ENERGY["our_twh_2030"].items():
 M += ["", "LBNL: 649 TWh (521-843). LBNL's US AI capacity in 2030 on our basis: %s-%s GW; ours: %s GW." % (
     fmt(lbnl_stock_lo), fmt(lbnl_stock_hi), band(stock)), "", "## 9. How the outside forecasts moved", "", "| Who | What | Path | Change |", "|---|---|---|---|"]
 for r in DB.get("revisions", []):
-    M.append("| %s | %s | %s | %+d%% |" % (r["who"], r["what"], " -> ".join("%s (%s)" % (fmt(v), d) for d, v in r["path"]), round((r["path"][-1][1] / r["path"][0][1] - 1) * 100)))
+    M.append("| %s | %s | %s | %+d%% |" % (r["who"], r["what"], " -> ".join("%s (%s)" % (fmt(v), d) for d, v in r["path"]), hround((r["path"][-1][1] / r["path"][0][1] - 1) * 100)))
 M += ["", DB.get("revisions_note", ""), "", "## 10. What we could not check", ""]
 M += ["- " + x for x in DB["not_checked"]]
 if "vendor_lens" in CEIL:

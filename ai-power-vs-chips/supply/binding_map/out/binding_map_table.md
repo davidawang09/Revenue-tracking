@@ -11,7 +11,7 @@
 | Money (what buyers can pay for) | Hyperscalers, Oracle, neoclouds, labs; their lenders | 1.00x (0.95-1.06) | 1.05x (0.91-1.21); sets level 32.5% | 1.00x (0.82-1.20); sets level 84% |
 | Grid connections (utility adds) | Utilities, ISOs (PJM, ERCOT, MISO, SERC, SPP, WECC) | 12.0 GW (9.1-15.9) | 20.3 GW (14.8-27.4) | 25.2 GW (17.9-34.6) |
 | On-site plants (load served) | GE Vernova, Caterpillar, Bloom, Wartsila | 2.7 GW (2.0-3.6) | 8.5 GW (5.0-12.9) | 14.5 GW (8.3-22.2) |
-| HV transformers and switchgear | Hitachi Energy, Siemens Energy, GE Vernova, HD Hyundai | 3.12x (1.68-5.55) | 1.94x (1.02-3.48); P(binds) 10% | 1.66x (0.85-3.03); P(binds) 17% |
+| HV transformers and switchgear | Hitachi Energy, Siemens Energy, GE Vernova, HD Hyundai | 3.13x (1.68-5.55) | 1.94x (1.02-3.48); P(binds) 10% | 1.66x (0.85-3.03); P(binds) 17% |
 | Electricians | Contractors (Quanta, MYR, EMCOR, Rosendin) | 2.62x (1.55-4.55) | 1.71x (1.02-2.94); P(binds) 12% | 1.44x (0.87-2.48); P(binds) 20% |
 | Standby generators (US) | Cummins, Caterpillar, Rolls-Royce mtu, Generac, Rehlko | 1.44x (1.00-2.04); P(short) 10% | 1.28x (0.86-1.92); P(short) 21% | 1.29x (0.85-1.97); P(short) 22% |
 | Gas for AI power (US) | Producers and pipelines (EQT, Expand, Energy Transfer, Kinder Morgan, Williams) | 7.17x (5.29-10.00) | 2.71x (2.13-3.61) | - |

@@ -35,7 +35,7 @@
     "chip_gw": 0.45,
     "hbm_eb": 0.11,
     "gross_kwafers": 45.45,
-    "facility_gw": 0.85
+    "facility_gw": 0.86
    }
   },
   "total": {
@@ -411,8 +411,8 @@
    "high (Nvidia packages, TPU 13.5M)": 115.9,
    "by_vendor_low_high": {
     "Nvidia": [
-     29.4,
-     46.5
+     29.5,
+     46.6
     ],
     "Google (TrendForce path)": [
      18.6,

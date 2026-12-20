@@ -4,10 +4,10 @@
  "seed": 20261220,
  "measured": {
   "2024": {
-   "world_chip_gw": 3.518,
+   "world_chip_gw": 3.517,
    "us_chip_gw": 2.016,
    "china_domestic_chip_gw": 0.2,
-   "us_share_power": 0.5732,
+   "us_share_power": 0.5733,
    "us_share_power_ex_china_domestic": 0.6078,
    "us_share_compute": 0.6134,
    "us_share_compute_ex_china_domestic": 0.6415

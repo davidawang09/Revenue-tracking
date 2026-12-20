@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 62,
- "n_files": 356,
+ "n_assets": 64,
+ "n_files": 368,
  "assets": [
   {
    "id": "sites_epoch",
@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 648907,
+   "bytes": 653755,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -237,7 +237,7 @@
     }
    ],
    "n_files": 2,
-   "bytes": 153161,
+   "bytes": 153163,
    "record_counts": {
     "sites/inputs/arrival_base_rates.json::cases": 8,
     "sites/inputs/arrival_base_rates.json::evidence": 7
@@ -285,7 +285,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 100537,
+   "bytes": 101387,
    "record_counts": {
     "sites/inputs/ontime_backtest.json::phases": 27,
     "sites/inputs/ontime_backtest.json::excluded": 13,
@@ -334,7 +334,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 46368,
+   "bytes": 47326,
    "record_counts": {
     "sites/inputs/nerc_area_forecasts.json::sources": 4,
     "sites/inputs/nerc_area_forecasts.json::area_text": 9,
@@ -392,7 +392,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 34697,
+   "bytes": 34981,
    "record_counts": {
     "gov/out/eia_dc_candidates.tsv::lines": 93,
     "gov/out/eia_region.json::planned_all": 53
@@ -447,7 +447,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 24822,
+   "bytes": 25390,
    "record_counts": {
     "gov/out/eia861m_states.json::states": 51
    },
@@ -502,7 +502,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 10890,
+   "bytes": 11170,
    "record_counts": {
     "gov/out/pjm_b9b.json::zones": 22,
     "gov/out/pjm_b9b.json::sub_areas": 13
@@ -563,7 +563,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 20931,
+   "bytes": 21961,
    "record_counts": {
     "gov/inputs/manual_facts.json::ERCOT": 11,
     "gov/out/gov_ledger.json::regions": 7
@@ -629,7 +629,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 73737,
+   "bytes": 74324,
    "record_counts": {
     "gov/out/ercot_large_load_monthly.json::months": 11,
     "gov/out/ercot_large_load_monthly.json::queue_snapshots": 7,
@@ -684,7 +684,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 169784,
+   "bytes": 170548,
    "record_counts": {
     "gov/out/ercot_gen_forecast.json::loads_mw": 20,
     "gov/out/ercot_gen_forecast.json::thermal_pipeline_dec2026.units": 17,
@@ -739,7 +739,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 123809,
+   "bytes": 124497,
    "record_counts": {
     "gov/out/ercot_gis.json::reports": 13,
     "gov/out/ercot_gis.json::queue_trend_mw": 37,
@@ -793,7 +793,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 122672,
+   "bytes": 123408,
    "record_counts": {
     "gov/out/eia_pipeline.json::vintages": 3,
     "gov/out/eia_pipeline.json::fate": 4,
@@ -848,7 +848,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 169266,
+   "bytes": 169530,
    "record_counts": {
     "gov/out/nerc_margins.json::areas": 23,
     "gov/out/nerc_margins.json::regions": 7,
@@ -903,7 +903,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 52940,
+   "bytes": 53209,
    "record_counts": {
     "gov/inputs/pjm_newer_lists.json::eit.requests": 4,
     "gov/out/pjm_newer_lists.json::cases": 6,
@@ -957,7 +957,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 75845,
+   "bytes": 76366,
    "record_counts": {
     "gov/inputs/miso_spp_newer_lists.json::nerc_quotes": 17,
     "gov/out/miso_spp_newer_lists.json::reading": 6,
@@ -1011,7 +1011,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 69538,
+   "bytes": 69810,
    "record_counts": {
     "gov/inputs/doe_held_units.json::orders": 8,
     "gov/out/doe_held_units.json::reading": 6,
@@ -1053,7 +1053,7 @@
     }
    ],
    "n_files": 2,
-   "bytes": 14937,
+   "bytes": 15217,
    "record_counts": {
     "gov/out/census_dc.json::monthly": 154
    },
@@ -1099,7 +1099,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 10689,
+   "bytes": 10995,
    "record_counts": {
     "demand/inputs/openrouter_soai2026.json::report": 21
    },
@@ -1160,7 +1160,7 @@
     }
    ],
    "n_files": 7,
-   "bytes": 164040,
+   "bytes": 164760,
    "record_counts": {
     "supply/census_imports/out/census_imports_monthly.csv::rows": 58,
     "supply/census_imports/out/arrivals_gw.json::atp_by_country": 7
@@ -1225,7 +1225,7 @@
     }
    ],
    "n_files": 7,
-   "bytes": 69465,
+   "bytes": 70168,
    "record_counts": {
     "supply/accelerators/inputs/plans_2027.json::hbm_gb_2026_by_product": 17,
     "supply/accelerators/inputs/plans_2027.json::vendors": 5
@@ -1272,7 +1272,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 40040,
+   "bytes": 40368,
    "record_counts": {
     "supply/hbm/inputs/hbm_inputs.json::makers": 4
    },
@@ -1376,7 +1376,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 70309,
+   "bytes": 70886,
    "record_counts": {
     "supply/logic_wafers/inputs/logic_inputs.json::packages_per_logic_wafer": 16,
     "supply/logic_wafers/inputs/logic_inputs.json::n3_kwpm_anchors": 9
@@ -1488,7 +1488,7 @@
     }
    ],
    "n_files": 19,
-   "bytes": 521544,
+   "bytes": 523005,
    "record_counts": {
     "supply/money/inputs/money_inputs.json::buyers": 11,
     "supply/money/inputs/backlog_inputs.json::sellers": 5,
@@ -1562,7 +1562,7 @@
     }
    ],
    "n_files": 10,
-   "bytes": 199696,
+   "bytes": 200455,
    "record_counts": {
     "supply/optics/inputs/optics_inputs.json::products": 19
    },
@@ -1605,7 +1605,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 49199,
+   "bytes": 49510,
    "record_counts": {
     "supply/racks/inputs/racks_inputs.json::odm": 11,
     "supply/racks/inputs/racks_inputs.json::products": 19
@@ -1649,7 +1649,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 126939,
+   "bytes": 127254,
    "record_counts": {
     "supply/turbines/inputs/turbines_inputs.json::classes": 5,
     "supply/turbines/inputs/turbines_inputs.json::trackers": 7
@@ -1702,7 +1702,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 58129,
+   "bytes": 58729,
    "record_counts": {
     "supply/transformers/inputs/transformers_inputs.json::plant_additions": 12,
     "supply/transformers/inputs/transformers_inputs.json::ratios": 23
@@ -1792,7 +1792,7 @@
     }
    ],
    "n_files": 13,
-   "bytes": 105787,
+   "bytes": 106896,
    "record_counts": {
     "supply/labor/inputs/state_customers.json::states": 51,
     "supply/labor/inputs/labor_inputs.json::site_evidence": 6,
@@ -1842,7 +1842,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 55363,
+   "bytes": 55655,
    "record_counts": {
     "supply/trackers/out/trackers.json::trackers": 13,
     "supply/trackers/out/trackers.json::calendar": 32
@@ -1935,7 +1935,7 @@
     }
    ],
    "n_files": 15,
-   "bytes": 225614,
+   "bytes": 227862,
    "record_counts": {
     "supply/grid/out/grid_balance.json::regions": 7
    },
@@ -2013,7 +2013,7 @@
     }
    ],
    "n_files": 10,
-   "bytes": 103406,
+   "bytes": 104652,
    "record_counts": {
     "supply/us_share/inputs/epoch_imports_extract.json::by_quarter": 18,
     "supply/us_share/inputs/us_share_inputs.json::buyers": 13,
@@ -2062,7 +2062,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 39873,
+   "bytes": 40686,
    "record_counts": {
     "supply/ai_share/inputs/ai_share_inputs.json::sources": 21
    },
@@ -2106,7 +2106,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 62797,
+   "bytes": 63108,
    "record_counts": {
     "supply/facility_power/inputs/facility_power_inputs.json::products": 20,
     "supply/facility_power/inputs/facility_power_inputs.json::site_checks": 6
@@ -2165,7 +2165,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 85287,
+   "bytes": 85892,
    "record_counts": {
     "supply/bridge_to_grid/inputs/bridge_inputs.json::technologies": 7
    },
@@ -2211,7 +2211,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 436378,
+   "bytes": 437115,
    "record_counts": {
     "supply/credit/inputs/credit_inputs.json::exposures": 12,
     "supply/credit/inputs/credit_inputs.json::groups": 5,
@@ -2260,7 +2260,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 104633,
+   "bytes": 104954,
    "record_counts": {
     "supply/credit/inputs/debt_by_site.json::instruments": 22,
     "supply/credit/inputs/debt_by_site.json::sites": 18,
@@ -2336,7 +2336,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 116760,
+   "bytes": 117384,
    "record_counts": {
     "supply/credit/inputs/market_prices.json::cds": 7,
     "supply/credit/inputs/market_prices.json::bonds": 7,
@@ -2413,7 +2413,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 168499,
+   "bytes": 169089,
    "record_counts": {
     "supply/dram/inputs/memory_street.json::micron.street_eps": 5,
     "supply/dram/inputs/memory_street.json::micron.targets": 6,
@@ -2459,7 +2459,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 151149,
+   "bytes": 151458,
    "record_counts": {
     "supply/chains/inputs/chains_inputs.json::sites": 20,
     "supply/chains/inputs/chains_inputs.json::sources": 36
@@ -2508,7 +2508,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 387000,
+   "bytes": 387516,
    "record_counts": {
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
@@ -2556,7 +2556,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 131416,
+   "bytes": 131879,
    "record_counts": {
     "supply/dram/out/dram_balance.json::wafers.by_maker": 5,
     "supply/dram/inputs/dram_inputs.json::_sources": 17,
@@ -2606,7 +2606,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 135002,
+   "bytes": 135465,
    "record_counts": {
     "supply/dram/out/dram_balance.json::ws25_2029_2030.wafers.by_maker": 5,
     "supply/dram/inputs/dram_2030_inputs.json::_sources": 33,
@@ -2661,7 +2661,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 171367,
+   "bytes": 171627,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 79,
@@ -2762,11 +2762,137 @@
     }
    ],
    "n_files": 2,
-   "bytes": 36531,
+   "bytes": 36746,
    "record_counts": {
     "docgen/charts_manifest.json::charts": 65
    },
    "last_commit": "2026-12-20",
+   "access_check": null
+  },
+  {
+   "id": "tie_check",
+   "ws": "WP109",
+   "title": "Tie check: every python line of the rebuild record run with its rounding points watched; the points where a value sat exactly on a half and the script's result was not half-up, the doc's rule",
+   "side": "all",
+   "link": "all",
+   "record": "rounding point (script, line, kind: round(), a format spec, '%' formatting, str.format() or Decimal.quantize(); inside a print() call or not; kept on purpose or not) x hit (the value, the digits, the result and the half-up result)",
+   "count": [
+    "rebuild/out/tie_check.json::hits"
+   ],
+   "paths": [
+    "lib/hround.py",
+    "rebuild/tie_watch.py",
+    "rebuild/tie_check.py",
+    "rebuild/out/tie_check.json",
+    "rebuild/out/tie_check.md"
+   ],
+   "source": "Our scripts and inputs, run in the order of the rebuild record (rebuild/out/rebuild_check.json) on a scratch copy of the repo",
+   "source_type": "model output",
+   "host": "none",
+   "access": "open",
+   "as_of": "2026-12-20",
+   "label": "F",
+   "feeds": "the half-up rule of every script (lib/hround.py: hround, hq, hdec, hfmt and hset); the check after a workstream that changes how a script rounds",
+   "gap": "The watch sees the code of the script it runs, not code that a script reads from another file and runs (the head of the gap model in the scripts that weight its run shares); numpy's rounding is not watched (no run-order script uses it). It finds ties only: a number built from rounded parts is the raw-store check's job (raw_check).",
+   "files": [
+    {
+     "path": "lib/hround.py",
+     "what": "One rounding rule for every script (WP109): `hround()` rounds half-up on the decimal value after a 9-decimal pre-round, so a tie such as 3.125 or 5.115 (5.11499... in binary) rounds up; `hdec()`, `hfmt()` and `hq()` give the same rule as a Decimal, as text and for Decimal code; `hset()` rounds a set value (a number that a script sets to a stated precision and then uses as an input), which the raw-store check leaves rounded"
+    },
+    {
+     "path": "rebuild/out/tie_check.json",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/tie_check.md",
+     "what": null
+    },
+    {
+     "path": "rebuild/tie_check.py",
+     "what": "Tie check: runs every python line of the rebuild record in order under `rebuild/tie_watch.py` on a scratch copy and lists every tie point not rounded half-up, with the kept lines and the print-only points apart (WP109)"
+    },
+    {
+     "path": "rebuild/tie_watch.py",
+     "what": "Runs one script with its rounding points watched (round(), format(), f-string and \"%\" specs, str.format(), Decimal.quantize()) and logs each point where a value sat on a half and the result was not half-up; changes no output (WP109)"
+    }
+   ],
+   "n_files": 5,
+   "bytes": 25851,
+   "record_counts": {
+    "rebuild/out/tie_check.json::hits": 5
+   },
+   "last_commit": null,
+   "access_check": null
+  },
+  {
+   "id": "raw_check",
+   "ws": "WP110",
+   "title": "Raw-store check: every stored number against its raw value (the script's own result on the stored inputs, before it rounds); the numbers not rounded once, the stores that a place showing fewer decimals rounds twice, and the doc lines and chart numbers that may show them; with the edge-share scan, the doc lines that may show a stored share on a whole-percent rounding edge as a whole percent",
+   "side": "all",
+   "link": "all",
+   "record": "stored number x raw value (output file and path); not rounded once (the raw value more than half a unit away); flag (the stored and the raw value round differently at 1-3 fewer decimals) x doc candidate line (tab or report, line, shown and raw display) and chart number; text outputs whose lines change under the runner; edge share (a stored three-decimal share ending in 5) x doc candidate line (tab or report, line, rule: siblings, series or range)",
+   "count": [
+    "rebuild/out/raw_check.json::flags_by_file",
+    "rebuild/out/raw_check.json::doc_candidates",
+    "rebuild/out/raw_check.json::not_rounded_once_by_file",
+    "rebuild/out/edge_scan.json::candidates"
+   ],
+   "paths": [
+    "rebuild/raw_runner.py",
+    "rebuild/raw_check.py",
+    "rebuild/out/raw_check.json",
+    "rebuild/out/raw_check.md",
+    "rebuild/edge_scan.py",
+    "rebuild/out/edge_scan.json",
+    "rebuild/out/edge_scan.md"
+   ],
+   "source": "Our scripts and inputs, run in the order of the rebuild record on a scratch copy of the repo; markdown exports of the doc's tabs, the HTML of the two reports (the summary and the 2027 site ledger) and the doc's chart code",
+   "source_type": "model output",
+   "host": "none",
+   "access": "open",
+   "as_of": "2026-12-20",
+   "label": "F",
+   "feeds": "the round-once rule of WP108 and WP109 (each shown number rounded once, half-up, from its raw value); the check after a workstream that changes how a script rounds or what the doc shows",
+   "gap": "The doc and chart matches are a matcher, not a proof: a line counts when it holds the stored value's rounding and two numbers of the same object or list; read each by hand. A sum or weight of other scripts' stores counts as raw for the script that makes it; the scripts that weight the gap model's 3-decimal run shares are a known limit (WP111, open). Set values (hset) and code that a script reads from another file and runs are taken as given. The edge-share scan is a matcher too: a line counts by the sibling rule (two other shares of the same object or list nearby), the series rule (three or more members of the share's series in a row) or the range rule (a P10-P90 range of a stored list of three rising shares); a range given only as P50 with no range, or a share shown in a chart, is not read.",
+   "files": [
+    {
+     "path": "rebuild/edge_scan.py",
+     "what": "Edge-share scan: finds every stored share that sits exactly on a whole-percent rounding edge (a three-decimal store ending in 5, such as 0.295) in the repo's JSON outputs, and the tab and report lines that may show one as a whole percent, by three rules (siblings, series, range); a matcher, so each line is read by hand (WP110)"
+    },
+    {
+     "path": "rebuild/out/edge_scan.json",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/edge_scan.md",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/raw_check.json",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/raw_check.md",
+     "what": null
+    },
+    {
+     "path": "rebuild/raw_check.py",
+     "what": "Raw-store check: runs every python line of the rebuild record under `rebuild/raw_runner.py` on a scratch copy (a line that checks the doc runs as it is), compares each JSON output leaf by leaf with the stored file and puts the stored file back; lists the numbers not rounded once, the flags (stored and raw round differently at 1-3 fewer decimals), the changed text outputs, the doc and report lines that may show a flag (`--doc`) and the chart numbers that only a stored value rounds to (`--charts`; numbers that place a mark on the drawing are skipped); its outputs hold no doc text (WP110)"
+    },
+    {
+     "path": "rebuild/raw_runner.py",
+     "what": "Runs one script with its own roundings to 1-4 decimals kept at 9 decimals (round(), hround(), hq() and Decimal.quantize called from the script's own file); whole-number roundings, code read from another file and set values round as usual; run with -O (WP110)"
+    }
+   ],
+   "n_files": 7,
+   "bytes": 300504,
+   "record_counts": {
+    "rebuild/out/raw_check.json::flags_by_file": 75,
+    "rebuild/out/raw_check.json::doc_candidates": 96,
+    "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
+    "rebuild/out/edge_scan.json::candidates": 152
+   },
+   "last_commit": null,
    "access_check": null
   },
   {
@@ -2804,7 +2930,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 41303,
+   "bytes": 41910,
    "record_counts": {
     "supply/binding_map/out/binding_map.json::chain": 15
    },
@@ -2858,7 +2984,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 46485,
+   "bytes": 46790,
    "record_counts": {
     "model/inputs/chip_inputs_v4.json::chip27": 14
    },
@@ -2942,7 +3068,7 @@
     }
    ],
    "n_files": 12,
-   "bytes": 683054,
+   "bytes": 684117,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 75,
     "recon/inputs/outside_reports.json::sources": 60,
@@ -3069,7 +3195,7 @@
     }
    ],
    "n_files": 22,
-   "bytes": 1670580,
+   "bytes": 1672209,
    "record_counts": {
     "model/results/gap_results_v4.json::scenarios": 79
    },
@@ -3122,7 +3248,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 169151,
+   "bytes": 170240,
    "record_counts": {
     "chain/out/chain.json::step1_wafers": 6,
     "chain/out/chain.json::step2_growth_by_supplier": 17,
@@ -3199,7 +3325,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 100311,
+   "bytes": 100861,
    "record_counts": {
     "supply/standby/out/standby_balance.json::by_year": 5,
     "supply/standby/inputs/standby_inputs.json::makers": 7,
@@ -3255,7 +3381,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 38825,
+   "bytes": 39077,
    "record_counts": {
     "supply/gas/out/gas_balance.json::by_year": 5,
     "supply/gas/out/gas_balance.json::regions_named_on_site": 6,
@@ -3310,7 +3436,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 112641,
+   "bytes": 112911,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
@@ -3359,7 +3485,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 41245,
+   "bytes": 41515,
    "record_counts": {
     "supply/screen/out/shocks.json::cases": 12,
     "supply/screen/out/shocks.json::texas_2028": 2
@@ -3412,7 +3538,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 149049,
+   "bytes": 149272,
    "record_counts": {
     "supply/power_street/inputs/turbine_street.json::sources": 25,
     "supply/power_street/inputs/turbine_street.json::signals": 8,
@@ -3467,7 +3593,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 117402,
+   "bytes": 117634,
    "record_counts": {
     "supply/power_street/inputs/ipp_street.json::sources": 30,
     "supply/power_street/inputs/ipp_street.json::signals": 6,
@@ -3522,7 +3648,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 91806,
+   "bytes": 92029,
    "record_counts": {
     "supply/power_street/inputs/nvda_street.json::sources": 19,
     "supply/power_street/inputs/nvda_street.json::signals": 7,
@@ -3576,7 +3702,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 113688,
+   "bytes": 113911,
    "record_counts": {
     "supply/power_street/inputs/avgo_street.json::sources": 25,
     "supply/power_street/inputs/avgo_street.json::signals": 7,
@@ -3629,7 +3755,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 107876,
+   "bytes": 108099,
    "record_counts": {
     "supply/power_street/inputs/vrt_street.json::sources": 10,
     "supply/power_street/inputs/vrt_street.json::signals": 7
@@ -3697,7 +3823,7 @@
     }
    ],
    "n_files": 7,
-   "bytes": 335343,
+   "bytes": 335876,
    "record_counts": {
     "supply/power_street/inputs/book_inputs.json::names": 10,
     "supply/power_street/out/book_check.json::pairs_every_world": 30,

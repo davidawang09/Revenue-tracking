@@ -66,6 +66,9 @@ import re
 import subprocess
 import sys
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 SKIP_KEYS = {'x', 'y', 'x0', 'x1', 'x2', 'y0', 'y1', 'y2', 'w', 'h', 'width', 'height', 'r', 'rx', 'ry', 'cx',
              'cy', 'dx', 'dy', 'fontSize', 'fontWeight', 'opacity', 'o', 'strokeWidth', 'top', 'left', 'right',
@@ -121,7 +124,7 @@ def source_values(f, d, cache):
             dv = Decimal(repr(v))
             for sc in SCALES:
                 try:
-                    keys.add(str((dv * sc).quantize(q, rounding=ROUND_HALF_UP)))
+                    keys.add(str(hq(dv * sc, q)))
                 except InvalidOperation:
                     pass
         cache[(f, d)] = keys
@@ -147,7 +150,7 @@ def value_check(code, c, cache):
 
 
 def rnd(v, d):
-    return float(Decimal(repr(v)).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(repr(v)), Decimal(1).scaleb(-d)))
 
 
 def literals(code):

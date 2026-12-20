@@ -23,6 +23,9 @@ import json
 import os
 import sys
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "catalog", "out")
@@ -34,7 +37,7 @@ NARROW = {"C": 0.25, "D": 0.40}
 def hu(x, nd=1):
     if x is None:
         return ""
-    return str(Decimal(str(x)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+    return str(hq(Decimal(str(x)), Decimal(1).scaleb(-nd)))
 
 
 def sg(x, nd=1):
@@ -120,9 +123,9 @@ def main():
         e = {"case": c}
         for y in YEARS:
             e["gap_" + y] = rows[y]["gap"][1]
-            e["d_gap_" + y] = round(rows[y]["gap"][1] - base[y]["gap"][1], 1)
+            e["d_gap_" + y] = hround(rows[y]["gap"][1] - base[y]["gap"][1], 1)
             e["p_chips_bind_" + y] = rows[y]["p_chips_bind"]
-            e["d_p_" + y] = round(rows[y]["p_chips_bind"] - base[y]["p_chips_bind"], 3)
+            e["d_p_" + y] = hround(rows[y]["p_chips_bind"] - base[y]["p_chips_bind"], 3)
         tornado.append(e)
     tor = {e["case"]: e for e in tornado}
 
@@ -150,11 +153,11 @@ def main():
                 e.update(unit=r["value"]["unit"], value_p10_p50_p90=v, decimals=3)
             v = e.get("value_p10_p50_p90")
             if v and None not in v and v[1]:
-                e["range_width"] = round((v[2] - v[0]) / v[1], 2)
+                e["range_width"] = hround((v[2] - v[0]) / v[1], 2)
                 lim = NARROW.get(e["grade"])
                 e["narrow_for_grade"] = bool(lim and e["range_width"] < lim)
-            e["sets_us_additions_weighted"] = round(sets_w[y].get(r["id"], 0.0), 3)
-            e["sets_us_additions_base"] = round(sets_b[y].get(r["id"], 0.0), 3)
+            e["sets_us_additions_weighted"] = hround(sets_w[y].get(r["id"], 0.0), 3)
+            e["sets_us_additions_base"] = hround(sets_b[y].get(r["id"], 0.0), 3)
             o["by_year"][y] = e
         cs = []
         for c in r["cases"]:
@@ -184,7 +187,7 @@ def main():
                 if w:
                     g = ro["by_year"][y]["grade"]
                     by[g] = by.get(g, 0.0) + w / tot
-            d[view] = {g: round(by.get(g, 0.0), 3) for g in "ABCD"}
+            d[view] = {g: hround(by.get(g, 0.0), 3) for g in "ABCD"}
             if abs(sum(by.values()) - 1.0) > 0.005:
                 problems.append("depth score %s %s does not add to 1" % (y, view))
         d["rows_by_grade"] = {g: [ro["id"] for ro in rows_out if ro["by_year"][y]["grade"] == g] for g in "ABCD"}
@@ -210,11 +213,11 @@ def main():
             "links": []}
     for l in R["rent_links"]:
         e = {"id": l["id"], "name": l["name"], "who": l["who"], "group": l["group"], "now_b": l["rent_now_b"],
-             "measured_share_now": round(l["rent_now_measured_b"][1] / l["rent_now_b"][1], 2) if l["rent_now_b"][1] else None,
+             "measured_share_now": hround(l["rent_now_measured_b"][1] / l["rent_now_b"][1], 2) if l["rent_now_b"][1] else None,
              "by_year": {}}
         for y in YEARS:
             p = l["rent_path_b"][y]
-            e["by_year"][y] = {"rent_b": p, "vs_now": round(p[1] / l["rent_now_b"][1], 2) if l["rent_now_b"][1] else None,
+            e["by_year"][y] = {"rent_b": p, "vs_now": hround(p[1] / l["rent_now_b"][1], 2) if l["rent_now_b"][1] else None,
                                "volume_index": l["volume_index_p50"][y], "spot_index": l["spot_index_p50"][y],
                                "reported_multiplier": l["reported_multiplier_p50"][y],
                                "locked_share": l["locked_share_p50"].get(y), "state": l["state_used"][y],

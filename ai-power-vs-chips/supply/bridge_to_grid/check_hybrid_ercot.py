@@ -20,6 +20,9 @@ two cases do not change when it is added.
 """
 import json, sys
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp, grid_path, bridge_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 I = json.load(open(inp))
@@ -44,7 +47,7 @@ def two_piece(z, p10, p50, p90):
 
 
 def pct(x, nd=2):
-    return [round(float(np.percentile(x, q)), nd) for q in (10, 50, 90)]
+    return [hround(float(np.percentile(x, q)), nd) for q in (10, 50, 90)]
 
 
 # ERCOT grid adds, facility GW starting to run each year [p10, p50, p90]: WS11 (2026-2028) and WS19 (2029-2030)
@@ -106,7 +109,7 @@ cum_us = sum(flow_us[t] for t in YEARS)
 # comparison with WS16 (the model's bridge double count) and its bridge_fast case
 ws16 = {str(t): BB["double_count_gw"][str(t)]["p10_p50_p90"] for t in YEARS}
 fast = BB["cases"]["bridge_fast"]["dc_gw_p10_p50_p90"]
-fast_extra_p50 = {str(t): round(fast[str(t)][1] - ws16[str(t)][1], 2) for t in YEARS}
+fast_extra_p50 = {str(t): hround(fast[str(t)][1] - ws16[str(t)][1], 2) for t in YEARS}
 mult = float(A["us_multiplier_upper_side"])
 
 
@@ -118,7 +121,7 @@ def case(m, fl=None):
     for i, t in enumerate(YEARS):
         b50, b10, b90 = base["base_dc"][i]
         h10, h50, h90 = pct(fl[t] * m, nd=3)
-        bdc.append([round(b50 + h50, 3), round(b10 + h10, 3), round(b90 + h90, 3)])
+        bdc.append([hround(b50 + h50, 3), hround(b10 + h10, 3), hround(b90 + h90, 3)])
     return {"phi": base["phi"], "base_dc": bdc}
 
 
@@ -126,8 +129,8 @@ out = {
     "_about": "WP26 check: the parallel on-site double count implied by ERCOT's survey, on the upper side. Facility GW, [p10, p50, p90]. Built by supply/bridge_to_grid/check_hybrid_ercot.py.",
     "draws": N, "seed": I["seed"],
     "survey": {"gas_primary_gw": pct(gas_prim, 1), "gas_primary_per_gw_gross_peak": pct(g, 3),
-               "peak_served_on_site_2032_gw": round(served_on_site, 1),
-               "share_of_primary_nameplate_that_serves_peak_beyond_grid": round(served_on_site / R["onsite_primary_gw"], 3),
+               "peak_served_on_site_2032_gw": hround(served_on_site, 1),
+               "share_of_primary_nameplate_that_serves_peak_beyond_grid": hround(served_on_site / R["onsite_primary_gw"], 3),
                "redundant_share_rho": pct(rho, 3)},
     "ercot_grid_adds_gw": {str(y): list(G[y]) for y in YEARS},
     "flow_gw": {str(t): pct(flow[t]) for t in YEARS},
@@ -139,7 +142,7 @@ out = {
                              "flow_gw": {str(t): pct(flow_us[t]) for t in YEARS},
                              "stock_gw": {str(t): pct(stock_us[t]) for t in YEARS},
                              "cum_2026_2030_gw": pct(cum_us),
-                             "ratio_to_ercot_flow_p50": {str(t): round(float(np.median(flow_us[t])) / float(np.median(flow[t])), 2) for t in YEARS}},
+                             "ratio_to_ercot_flow_p50": {str(t): hround(float(np.median(flow_us[t])) / float(np.median(flow[t])), 2) for t in YEARS}},
     "ws16_double_count_gw": ws16,
     "ws16_bridge_fast_extra_p50_gw": fast_extra_p50,
     "covered_by_bridge_fast_p50": {str(t): bool(float(np.median(flow[t])) <= fast_extra_p50[str(t)]) for t in YEARS},

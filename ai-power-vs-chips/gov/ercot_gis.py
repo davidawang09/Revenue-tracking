@@ -35,6 +35,9 @@ import warnings
 from decimal import Decimal, ROUND_HALF_UP
 
 import openpyxl
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
 
@@ -51,11 +54,25 @@ WORD = {"gas": "gas", "battery storage": "storage", "solar": "solar", "wind": "w
 def rh(x, n=0):
     """Round half-up once, from the raw value."""
     q = Decimal(1).scaleb(-n)
-    return float(Decimal(repr(x)).quantize(q, rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(repr(x)), q))
 
 
 def raw(x, n=3):
-    return round(x, n)
+    return hround(x, n)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 
 def pct(x, n=0):
@@ -299,7 +316,7 @@ def fates(W, base, last, cfg, subset):
                 continue
             t = agg[g]["_total"]
             res[g] = {"mw": raw(t, 2), "projects": cnt[g]["_total"],
-                      "share": {k: raw(v / t, 4) for k, v in sorted(agg[g].items()) if k != "_total"},
+                      "share": {k: kr(v / t, 4) for k, v in sorted(agg[g].items()) if k != "_total"},
                       "mw_by_fate": {k: raw(v, 2) for k, v in sorted(agg[g].items()) if k != "_total"},
                       "later_median_months_mw_weighted": raw(mw_median(slips[g]), 2) if slips[g] else None,
                       # WP108: six-decimal twins for displays at whole percents and whole months (round once)
@@ -343,7 +360,7 @@ def last_mile(W, base, cfg, elcc, peak_day):
     for g, e in agg.items():
         res[g] = {k: raw(v, 2) for k, v in e.items()}
         res[g]["arrived_share"] = raw(e["arrived_mw"] / e["mw"], 4) if e["mw"] else None
-        res[g]["arrived_share_net_peak"] = raw(e["arrived_net_peak_mw"] / e["net_peak_mw"], 4) if e["net_peak_mw"] else None
+        res[g]["arrived_share_net_peak"] = kr(e["arrived_net_peak_mw"] / e["net_peak_mw"], 4) if e["net_peak_mw"] else None
         # WP108: six-decimal twins for the whole-percent display (0.315 here is 0.31498 raw: 31%, not 32%)
         res[g]["arrived_share_6dp"] = raw(e["arrived_mw"] / e["mw"], 6) if e["mw"] else None
         res[g]["arrived_share_net_peak_6dp"] = raw(e["arrived_net_peak_mw"] / e["net_peak_mw"], 6) if e["net_peak_mw"] else None
@@ -428,7 +445,7 @@ def main():
                  "thermal_new": (b_["thermal_planned"] - a_["thermal_planned"]) + moved}
         tot = b_["total"] - a_["total"]
         pipe = sum(parts.values())
-        drift[step] = {"observed_on_summer": y, "pipeline_mw": raw(pipe, 1), "parts_mw": {k: raw(v, 1) for k, v in parts.items()},
+        drift[step] = {"observed_on_summer": y, "pipeline_mw": kr(pipe, 1), "parts_mw": {k: kr(v, 1) for k, v in parts.items()},
                        "fleet_one_off_mw": raw(tot - pipe, 1), "total_mw": raw(tot, 1)}
     chain = {"2027": [], "2028": ["18_to_6"], "2029": ["30_to_18", "18_to_6"], "2030": ["42_to_30", "30_to_18", "18_to_6"]}
 
@@ -438,24 +455,24 @@ def main():
     c27 = G["capability_summer"]["dec2026"]["2027"]
     planned27 = {"storage": c27["storage_planned_mw"] * elcc27["storage"], "gas": c27["thermal_planned_mw"],
                  "solar": c27["solar_planned_mw"] * elcc27["solar_o"], "wind": c27["wind_planned_mw"] * elcc27["wind_o"]}
-    miss = {g: 1.0 - (lm["by_group"][g]["arrived_share_net_peak"] or 0.0) for g in planned27}
+    miss = {g: 1.0 - (unr(lm["by_group"][g]["arrived_share_net_peak"]) or 0.0) for g in planned27}
     planned27_np = sum(planned27.values())
     last_mile_mw = sum(miss[g] * planned27[g] for g in planned27)
 
     # ---- room by year: the list as it is, the list with last year's drift, and the last six months (E)
     rooms = {}
     for y in years:
-        d_ = sum(drift[k]["pipeline_mw"] for k in chain[y])
+        d_ = sum(unr(drift[k]["pipeline_mw"]) for k in chain[y])
         e = {"list_months_ahead": I["room"]["list_months_ahead"][y], "capacity_mw": raw(cap[y], 1), "held_load_mw": raw(held[y], 1),
              "drift_steps": chain[y], "drift_mw": raw(d_, 1),
-             "our_new_load_mw": {q: raw(new_ours(y, qi), 1) for qi, q in enumerate(("p10", "p50", "p90"))}}
+             "our_new_load_mw": {q: kr(new_ours(y, qi), 1) for qi, q in enumerate(("p10", "p50", "p90"))}}
         for case, c in (("list", cap[y]), ("drifted", cap[y] + d_), ("drifted_last_mile", cap[y] + d_ - last_mile_mw)):
             e[case] = {}
             for tag, t in (("zero", 0.0), ("reference_now", RM["now"]), ("reference_proposed", RM["proposed"])):
                 r_ = c / (1.0 + t) - held[y]
-                e[case][tag] = {"room_mw": raw(r_, 1),
-                                "covers": {q: r_ >= e["our_new_load_mw"][q] for q in ("p10", "p50", "p90")},
-                                "firm_mw_needed": {q: raw(max(0.0, (e["our_new_load_mw"][q] - r_) * (1.0 + t)), 1) for q in ("p50", "p90")}}
+                e[case][tag] = {"room_mw": kr(r_, 1),
+                                "covers": {q: r_ >= unr(e["our_new_load_mw"][q]) for q in ("p10", "p50", "p90")},
+                                "firm_mw_needed": {q: kr(max(0.0, (unr(e["our_new_load_mw"][q]) - r_) * (1.0 + t)), 1) for q in ("p50", "p90")}}
         rooms[y] = e
 
     # ---- gas with a signed agreement that is not on the December 2026 list (F), and its cancellation base rate
@@ -467,19 +484,19 @@ def main():
         sel = [(inr, p) for inr, p in L["large"].items() if p["group"] == "gas" and p["ia"] and p["cod"] and now <= p["cod"] < cut]
         pool[y] = {"ia_gas_mw": raw(sum(p["mw"] for _, p in sel), 1),
                    "on_list_mw": raw(sum(p["mw"] for i, p in sel if i in on_list), 1),
-                   "not_on_list_mw": raw(sum(p["mw"] for i, p in sel if i not in on_list), 1),
+                   "not_on_list_mw": kr(sum(p["mw"] for i, p in sel if i not in on_list), 1),
                    "not_on_list_with_financial_security_mw": raw(sum(p["mw"] for i, p in sel if i not in on_list and p["fs"]), 1)}
     gas_fate = fates(W, base, last, F, lambda p: p["group"] == "gas" and p["ia"])
     g28 = gas_fate["due_2028"]["by_group"]["gas"]["share"]
-    keep28 = 1.0 - g28.get("cancelled", 0.0) - g28.get("inactive", 0.0)
+    keep28 = 1.0 - unr(g28.get("cancelled", 0.0)) - unr(g28.get("inactive", 0.0))
     for y in years:
-        kept = pool[y]["not_on_list_mw"] * keep28
-        in_drift = sum(drift[k]["parts_mw"]["thermal_new"] for k in chain[y])
+        kept = unr(pool[y]["not_on_list_mw"]) * keep28
+        in_drift = sum(unr(drift[k]["parts_mw"]["thermal_new"]) for k in chain[y])
         left = kept - in_drift
         pool[y]["not_on_list_after_one_year_cancellation_rate_mw"] = raw(kept, 1)
         pool[y]["new_thermal_already_in_drift_mw"] = raw(in_drift, 1)
         pool[y]["left_after_drift_mw"] = raw(left, 1)
-        pool[y]["firm_beyond_signed_gas_mw"] = {q: raw(max(0.0, rooms[y]["drifted"]["reference_now"]["firm_mw_needed"][q] - left), 1) for q in ("p50", "p90")}
+        pool[y]["firm_beyond_signed_gas_mw"] = {q: raw(max(0.0, unr(rooms[y]["drifted"]["reference_now"]["firm_mw_needed"][q]) - left), 1) for q in ("p50", "p90")}
 
     # ---- snapshots
     snaps = {k: {"gas_by_cod_year": by_cod(W[k]["large"]), "ia_by_fuel_and_cod_year": ia_by_fuel(W[k]["large"])} for k in I["snapshots"]}
@@ -531,7 +548,7 @@ def main():
     }
     # the reading (I), with each claim asserted against the numbers
     z = all(rooms[y]["drifted"]["zero"]["covers"]["p90"] for y in years)
-    eq = [y for y in years if abs(rooms[y]["drifted"]["reference_now"]["room_mw"] - rooms[y]["our_new_load_mw"]["p50"]) < 250.0]
+    eq = [y for y in years if abs(unr(rooms[y]["drifted"]["reference_now"]["room_mw"]) - unr(rooms[y]["our_new_load_mw"]["p50"])) < 250.0]
     short50 = [y for y in years if not rooms[y]["drifted"]["reference_now"]["covers"]["p50"] and y not in eq]
     short90 = [y for y in years if not rooms[y]["drifted"]["reference_now"]["covers"]["p90"]]
     assert z and eq == ["2028", "2029"] and short50 == ["2030"] and short90 == ["2028", "2029", "2030"], (z, eq, short50, short90)

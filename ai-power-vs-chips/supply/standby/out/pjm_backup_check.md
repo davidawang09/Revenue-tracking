@@ -6,7 +6,7 @@ DOE gave PJM 5 backup-generator orders in 2026, in force on 29 days. DOE says mo
 
 | | 2026 | 2027 | 2028 | 2029 | 2030 |
 |---|---:|---:|---:|---:|---:|
-| PJM share of US grid adds | 42% | 33% | 30% | 28% | 29% |
+| PJM share of US grid adds | 42% | 33% | 30% | 29% | 29% |
 | PJM AI grid adds, GW (P50) | 4.5 | 6.3 | 7.2 | 7.5 | 8.4 |
 | Share of the year a rule is in force | 0% | 50% | 100% | 100% | 100% |
 | US supply | 12.7 (11.1-14.5) | 17.4 (15.3-19.9) | 21.8 (18.9-25.0) | 24.2 (20.8-28.0) | 26.9 (22.9-31.5) |

@@ -39,7 +39,7 @@
      ],
      "p_sets_us_additions": {
       "base": 0.123,
-      "weighted_70_30": 0.112
+      "weighted_70_30": 0.111
      },
      "p_below_flow": 0.608
     },
@@ -429,7 +429,7 @@
      ],
      "p_sets_us_additions": {
       "base": 0.864,
-      "weighted_70_30": 0.841
+      "weighted_70_30": 0.84
      },
      "p_below_flow": 0.927
     }
@@ -532,7 +532,7 @@
      "flow_p50": 12.0,
      "ratio_p10_p50_p90": [
       1.68,
-      3.12,
+      3.13,
       5.55
      ],
      "p_binds": null,
@@ -607,7 +607,7 @@
       1.71,
       2.94
      ],
-     "power_on_gw_pool_can_carry_p50": 49.2,
+     "power_on_gw_pool_can_carry_p50": 49.1,
      "flow_p50": 28.8,
      "p_binds": 0.122
     },
@@ -623,7 +623,7 @@
       1.44,
       2.48
      ],
-     "power_on_gw_pool_can_carry_p50": 57.3,
+     "power_on_gw_pool_can_carry_p50": 57.5,
      "flow_p50": 39.8,
      "p_binds": 0.196
     }
@@ -1000,13 +1000,13 @@
     "power": 0.355,
     "money": 0.325,
     "substrates": 0.158,
-    "logic": 0.112,
+    "logic": 0.111,
     "chip supply 2026 (count)": 0,
     "purchases, HBM, CoWoS": 0.051
    },
    "2028": {
     "power": 0.102,
-    "money": 0.841,
+    "money": 0.84,
     "substrates": 0.023,
     "logic": 0.034,
     "chip supply 2026 (count)": 0,

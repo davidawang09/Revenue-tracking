@@ -532,10 +532,10 @@
  },
  "by_period": {
   "2024": {
-   "world_chip_gw": 3.518,
+   "world_chip_gw": 3.517,
    "us_chip_gw": 2.016,
    "china_domestic_chip_gw": 0.2,
-   "us_share_power": 0.5732,
+   "us_share_power": 0.5733,
    "us_share_power_ex_china_domestic": 0.6078,
    "us_share_compute": 0.6134,
    "us_share_compute_ex_china_domestic": 0.6415
@@ -550,12 +550,12 @@
    "us_share_compute_ex_china_domestic": 0.7382
   },
   "2025H1": {
-   "world_chip_gw": 2.984,
+   "world_chip_gw": 2.985,
    "us_chip_gw": 1.771,
    "china_domestic_chip_gw": 0.261,
    "us_share_power": 0.5933,
    "us_share_power_ex_china_domestic": 0.6502,
-   "us_share_compute": 0.6417,
+   "us_share_compute": 0.6416,
    "us_share_compute_ex_china_domestic": 0.681
   },
   "2025H2": {

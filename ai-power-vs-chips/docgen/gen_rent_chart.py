@@ -9,11 +9,14 @@ WP76: both charts get the raw values (six decimals), so the chart code rounds ea
 """
 import json, os, sys
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 HERE = (sys.argv[1].rstrip('/') + '/') if len(sys.argv) > 1 else './'
 R = json.load(open(ROOT + 'supply/rent/out/rent_balance_raw.json'))  # WP76: raw values, so each shown number is rounded once
 def h(x, nd=0):
-    return str(Decimal(str(x)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+    return str(hq(Decimal(str(x)), Decimal(1).scaleb(-nd)))
 def cm(x):
     return "{:,}".format(int(h(x, 0)))
 def r6(x):

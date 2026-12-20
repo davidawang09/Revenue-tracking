@@ -29,6 +29,9 @@ import os
 import sys
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, out_path = sys.argv[1:3]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,7 +59,7 @@ def two_piece_lin(z, med, p10, p90):
 
 
 def pct(x, nd=1):
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 def ar_years(rho, k):
@@ -166,12 +169,12 @@ okn = ok.sum()
 
 
 def cp(mask):
-    return round(float((mask & ok).sum() / okn), 3)
+    return hround(float((mask & ok).sum() / okn), 3)
 
 
 out = {"_about": __doc__.strip().splitlines()[0],
        "draws": N, "seed": int(P["seed"]),
-       "fit_2026_kept_share": round(fit_rate, 3)}
+       "fit_2026_kept_share": hround(fit_rate, 3)}
 
 out["electrician_hours_per_facility_mw"] = {
     "_note": "p10/p50/p90 over the fitted draws. All-trade craft hours x electrician share; prefab lowers later cohorts.",
@@ -202,9 +205,9 @@ out["balance"] = {
              "recovery); net = power-on change in the year after recovery of last year's slip.",
     "p_bind": {"2027": cp(bind[2027]), "2028": cp(bind[2028]), "2027_or_2028": cp(bind_any)},
     "slip_gw_if_binds": {str(t): pct(slip_mw[t][ok & bind[t]] / 1000, 2) for t in (2027, 2028)},
-    "net_power_on_change_gw_mean": {str(t): round(float(((mult[t] - 1) * A[t])[ok].mean() / 1000), 2)
+    "net_power_on_change_gw_mean": {str(t): hround(float(((mult[t] - 1) * A[t])[ok].mean() / 1000), 2)
                                     for t in (2027, 2028, 2029)},
-    "net_power_on_change_gw_p10": {str(t): round(float(np.percentile(((mult[t] - 1) * A[t])[ok], 10) / 1000), 2)
+    "net_power_on_change_gw_p10": {str(t): hround(float(np.percentile(((mult[t] - 1) * A[t])[ok], 10) / 1000), 2)
                                    for t in (2027, 2028, 2029)},
 }
 
@@ -217,30 +220,30 @@ out["gap_model_cases"] = dict(
           "below); power-on cut by the median share lost in those draws, with 2029 recovery. labor_mean: mean over "
           "all draws.",
     p_binds_2027_or_2028=cp(bind_any),
-    labor_binds=dict(power_mult=[1.0, round(med_if[2027], 3), round(med_if[2028], 3), round(med_if[2029], 3), 1.0]),
-    labor_mean=dict(power_mult=[1.0, round(mean_all[2027], 3), round(mean_all[2028], 3), round(mean_all[2029], 3), 1.0]),
+    labor_binds=dict(power_mult=[1.0, hround(med_if[2027], 3), hround(med_if[2028], 3), hround(med_if[2029], 3), 1.0]),
+    labor_mean=dict(power_mult=[1.0, hround(mean_all[2027], 3), hround(mean_all[2028], 3), hround(mean_all[2029], 3), 1.0]),
 )
 
 # sensitivity: fixed max share (fit redone for each)
 sens = {}
 for s_fixed in (0.15, 0.20, 0.25, 0.30):
     ok_s = share[2026] <= s_fixed
-    row = {"kept_2026": round(float(ok_s.mean()), 3)}
+    row = {"kept_2026": hround(float(ok_s.mean()), 3)}
     for t in (2027, 2028):
-        row[str(t)] = round(float(((share[t] > s_fixed) & ok_s).sum() / max(ok_s.sum(), 1)), 3)
+        row[str(t)] = hround(float(((share[t] > s_fixed) & ok_s).sum() / max(ok_s.sum(), 1)), 3)
     sens["max_share_%.2f" % s_fixed] = row
 out["sensitivity_p_bind_at_fixed_max_share"] = sens
 sens2 = {}
 for lo, hi, name in ((0.0, 0.02, "growth_0_2pct"), (0.02, 0.035, "growth_2_3.5pct"), (0.035, 0.07, "growth_3.5_7pct")):
     m = ok & (g >= lo) & (g < hi)
-    sens2[name] = dict(share=round(float(m.sum() / okn), 3),
-                       p_bind_2027_or_2028=round(float((bind_any & m).sum() / max(m.sum(), 1)), 3))
+    sens2[name] = dict(share=hround(float(m.sum() / okn), 3),
+                       p_bind_2027_or_2028=hround(float((bind_any & m).sum() / max(m.sum(), 1)), 3))
 out["sensitivity_by_pool_growth"] = sens2
 m_hi = ok & (craft * s_e > np.percentile((craft * s_e)[ok], 67))
 m_lo = ok & (craft * s_e < np.percentile((craft * s_e)[ok], 33))
 out["sensitivity_by_hours_per_mw"] = dict(
-    top_third=round(float((bind_any & m_hi).sum() / m_hi.sum()), 3),
-    bottom_third=round(float((bind_any & m_lo).sum() / m_lo.sum()), 3))
+    top_third=hround(float((bind_any & m_hi).sum() / m_hi.sum()), 3),
+    bottom_third=hround(float((bind_any & m_lo).sum() / m_lo.sum()), 3))
 
 # ---------------- cross-check: 2026 FTE from Census dollars ----------------
 CC = P["census_check"]
@@ -256,8 +259,8 @@ out["census_check_2026"] = dict(
 cc_sens = {}
 for k in (1.0, 1.5, 2.0):
     m = ok & (fte[2026] <= k * fte_census)
-    cc_sens["census_x%.1f" % k] = dict(kept=round(float(m.sum() / okn), 3),
-                                       p_bind_2027_or_2028=round(float((bind_any & m).sum() / max(m.sum(), 1)), 3))
+    cc_sens["census_x%.1f" % k] = dict(kept=hround(float(m.sum() / okn), 3),
+                                       p_bind_2027_or_2028=hround(float((bind_any & m).sum() / max(m.sum(), 1)), 3))
 out["census_check_2026"]["p_bind_if_2026_fte_at_most_census_x"] = cc_sens
 
 # ---------------- cost: labor per MW vs a quarter of delay ----------------
@@ -270,7 +273,7 @@ out["cost"] = {
     "electrician_labor_musd_per_mw": pct(lab_cost[ok], 2),
     "share_of_shell_core_pct": pct(100 * lab_cost[ok] / shell, 1),
     "premium_30pct_musd_per_mw": pct(0.3 * lab_cost[ok], 2),
-    "quarter_delay_cost_musd_per_mw": [round(20 * 0.25 / 4, 2), round(22.5 * 0.30 / 4, 2), round(25 * 0.35 / 4, 2)],
+    "quarter_delay_cost_musd_per_mw": [hround(20 * 0.25 / 4, 2), hround(22.5 * 0.30 / 4, 2), hround(25 * 0.35 / 4, 2)],
 }
 
 # ---------------- hot spots: named campuses by state ----------------
@@ -302,11 +305,11 @@ for st, (a27, a28, a29, n) in adds.items():
     f27 = (med["w0"] * he(2027) * a27 + mw1 * he(2028) * a28 + w2 * he(2029) * a29) / med["H"]
     f28 = (med["w0"] * he(2028) * a28 + mw1 * he(2029) * a29) / med["H"]
     est = oews * CUST["share"].get(st, 0.0)
-    hot.append(dict(state=st, sites=n, adds_mw_2027=round(a27), adds_mw_2028=round(a28),
-                    named_site_fte_2027=round(f27), named_site_fte_2028=round(f28),
-                    state_electricians_est=round(est),
-                    share_2027_pct=round(100 * f27 / est, 1) if est else None,
-                    share_2028_pct=round(100 * f28 / est, 1) if est else None))
+    hot.append(dict(state=st, sites=n, adds_mw_2027=hround(a27), adds_mw_2028=hround(a28),
+                    named_site_fte_2027=hround(f27), named_site_fte_2028=hround(f28),
+                    state_electricians_est=hround(est),
+                    share_2027_pct=hround(100 * f27 / est, 1) if est else None,
+                    share_2028_pct=hround(100 * f28 / est, 1) if est else None))
 hot.sort(key=lambda d: -max(d["share_2027_pct"] or 0, d["share_2028_pct"] or 0))
 model_on = {y: base[y]["total_on"][1] * 1000 for y in (2027, 2028)}
 out["hot_spots"] = dict(
@@ -314,14 +317,14 @@ out["hot_spots"] = dict(
           "parameters. State electricians = OEWS May 2025 (749,545) x the state's share of US residential "
           "electricity customers (EIA-861M) [E]; check: Texas 66.7k vs 71k reported. Named sites cover only part of "
           "the national build, so state shares are lower bounds.",
-    named_site_share_of_model_power_on={str(y): round(covered[y] / model_on[y], 2) for y in (2027, 2028)},
-    texas_check=dict(est=round(oews * CUST["share"]["TX"]), reported=P["texas_check"]["electricians"]),
+    named_site_share_of_model_power_on={str(y): hround(covered[y] / model_on[y], 2) for y in (2027, 2028)},
+    texas_check=dict(est=hround(oews * CUST["share"]["TX"]), reported=P["texas_check"]["electricians"]),
     states=hot)
 
-out["median_parameters"] = {k: round(v, 3) for k, v in med.items()}
+out["median_parameters"] = {k: hround(v, 3) for k, v in med.items()}
 json.dump(out, open(out_path, "w"), indent=1)
 
-print("fit kept", round(fit_rate, 3))
+print("fit kept", hround(fit_rate, 3))
 for t in range(2025, 2029):
     print(t, "FTE k", out["demand_fte"][str(t)]["total"], "share %", out["demand_fte"][str(t)]["share_of_pool_pct"])
 print("need growth", out["need_growth_thousand_fte"])

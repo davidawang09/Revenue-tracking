@@ -2,6 +2,9 @@
 Usage: python3 -I steo_sales.py <STEO_m.xlsx> <out.json>
 Table 7a rows (billion kWh per month): ELRCP_US residential, ELCCP_US commercial, ELICP_US industrial, ELTCTWH sales to ultimate customers."""
 import sys, json, openpyxl
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 src, out = sys.argv[1], sys.argv[2]
 wb = openpyxl.load_workbook(src, read_only=True, data_only=True)
 want = {"ELRCP_US": "residential", "ELCCP_US": "commercial", "ELICP_US": "industrial", "ELTCTWH": "total_sales"}
@@ -28,13 +31,13 @@ for ws in wb.worksheets:
             for j, c in enumerate(r):
                 if j < len(years) and years[j] and isinstance(c, (int, float)):
                     vals.setdefault(years[j], []).append(c)
-            found[r[0]] = {"sheet": ws.title, "label": r[1], "annual_twh": {y: round(sum(v), 1) for y, v in vals.items() if len(v) == 12}}
+            found[r[0]] = {"sheet": ws.title, "label": r[1], "annual_twh": {y: hround(sum(v), 1) for y, v in vals.items() if len(v) == 12}}
 res = {}
 for sid, name in want.items():
     if sid in found:
         a = found[sid]["annual_twh"]
         hrs = lambda y: 8784 if y % 4 == 0 else 8760
-        res[name] = {y: {"twh": v, "avg_gw": round(v * 1000 / hrs(y), 1)} for y, v in sorted(a.items()) if 2023 <= y <= 2027}
+        res[name] = {y: {"twh": v, "avg_gw": hround(v * 1000 / hrs(y), 1)} for y, v in sorted(a.items()) if 2023 <= y <= 2027}
 json.dump({"source": "EIA STEO monthly data workbook (STEO_m.xlsx), December 2026 release", "series": found and {k: found[k]["label"] for k in found}, "annual": res}, open(out, "w"), indent=1)
 for name, d in res.items():
     ys = sorted(d)

@@ -347,8 +347,8 @@
    "e26": 114.0,
    "e27": 520.0,
    "e28": 520.0,
-   "chips": "B200 200k",
-   "pkgs_k": 200,
+   "chips": "B200 201k",
+   "pkgs_k": 201,
    "covered_mw": 457,
    "unmatched_mw": 63
   },
@@ -1195,8 +1195,8 @@
    "e26": 70.0,
    "e27": 70.0,
    "e28": 70.0,
-   "chips": "B300 22k",
-   "pkgs_k": 22,
+   "chips": "B300 23k",
+   "pkgs_k": 23,
    "covered_mw": 60,
    "unmatched_mw": 10
   },

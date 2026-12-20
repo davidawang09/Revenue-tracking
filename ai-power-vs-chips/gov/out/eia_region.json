@@ -3,7 +3,7 @@
   "2024|CAISO": {
    "batteries": 3639,
    "gas CT/IC": 48,
-   "other": 18,
+   "other": 19,
    "solar": 2688,
    "wind": 139
   },
@@ -29,7 +29,7 @@
    "gas CC": 98,
    "gas CT/IC": 98,
    "other": 10,
-   "solar": 6224,
+   "solar": 6225,
    "wind": 625
   },
   "2024|NYISO": {
@@ -55,7 +55,7 @@
   "2024|SERC-Southeast": {
    "batteries": 65,
    "nuclear": 1114,
-   "other": 0,
+   "other": 1,
    "solar": 795
   },
   "2024|SERC-TVA": {
@@ -70,7 +70,7 @@
   },
   "2024|Unassigned": {
    "other": 3,
-   "solar": 2
+   "solar": 3
   },
   "2024|WECC/other": {
    "batteries": 2865,
@@ -94,7 +94,7 @@
    "wind": 1667
   },
   "2025|Florida": {
-   "batteries": 606,
+   "batteries": 607,
    "gas CT/IC": 135,
    "other": 1,
    "solar": 1343
@@ -157,7 +157,7 @@
    "batteries": 4048,
    "gas CC": 1126,
    "gas CT/IC": 401,
-   "other": 26,
+   "other": 27,
    "solar": 5440,
    "wind": 1428
   },
@@ -224,7 +224,7 @@
    "gas CT/IC": 761,
    "other": 16,
    "solar": 1809,
-   "wind": 412
+   "wind": 413
   },
   "2026|Unassigned": {
    "other": 0
@@ -313,7 +313,7 @@
    "gas CC": 1040,
    "gas CT/IC": 1328,
    "other": 10,
-   "solar": 12546,
+   "solar": 12547,
    "wind": 1373
   },
   "2027|Florida": {
@@ -342,7 +342,7 @@
   },
   "2027|PJM": {
    "batteries": 505,
-   "gas CT/IC": 16,
+   "gas CT/IC": 17,
    "other": 8,
    "solar": 4448,
    "wind": 3410
@@ -367,11 +367,11 @@
    "batteries": 20,
    "gas CC": 778,
    "gas CT/IC": 1053,
-   "solar": 1360
+   "solar": 1361
   },
   "2027|SPP": {
    "batteries": 686,
-   "gas CT/IC": 812,
+   "gas CT/IC": 813,
    "other": 7,
    "solar": 1890,
    "wind": 454
@@ -383,7 +383,7 @@
   "2027|WECC/other": {
    "batteries": 7866,
    "gas CT/IC": 1409,
-   "other": 160,
+   "other": 161,
    "solar": 8769,
    "wind": 1494
   },
@@ -426,11 +426,11 @@
    "gas CT/IC": 217,
    "other": 72,
    "solar": 3724,
-   "wind": 616
+   "wind": 617
   },
   "2028|SERC-Carolinas": {
    "batteries": 106,
-   "solar": 994
+   "solar": 995
   },
   "2028|SERC-Southeast": {
    "solar": 150
@@ -611,7 +611,7 @@
    "solar": 103
   },
   "2027|MISO": {
-   "batteries": 2292,
+   "batteries": 2293,
    "gas CC": 8,
    "gas CT/IC": 25,
    "other": 30,
@@ -626,7 +626,7 @@
   },
   "2027|PJM": {
    "batteries": 204,
-   "gas CT/IC": 16,
+   "gas CT/IC": 17,
    "solar": 1801,
    "wind": 3410
   },
@@ -649,7 +649,7 @@
   },
   "2027|SPP": {
    "batteries": 181,
-   "gas CT/IC": 362,
+   "gas CT/IC": 363,
    "other": 7,
    "solar": 1183,
    "wind": 252

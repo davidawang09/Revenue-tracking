@@ -18,6 +18,9 @@ import json
 import os
 import sys
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 MARK = "R_BASE = simulate(BASE)"
@@ -25,7 +28,7 @@ MARK = "R_BASE = simulate(BASE)"
 
 def rh(x, nd=1):
     q = Decimal(1).scaleb(-nd)
-    return float(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(repr(float(x))), q))
 
 
 def load_model(path):
@@ -76,7 +79,7 @@ def main(inp_path, out_dir):
     for name, pts in P["cases_pts"].items():
         sh = [list(x) for x in share]
         for t in (1, 2):
-            sh[t] = [round(v + pts / 100.0, 4) for v in sh[t]]
+            sh[t] = [hround(v + pts / 100.0, 4) for v in sh[t]]
         rows = ns["summarize"](ns["simulate"](variant(ns, us_share=[tuple(x) for x in sh])))
         c = {"shift_pts": pts, "us_share_p50": {str(years[t]): sh[t][0] for t in (1, 2)}}
         for t in (1, 2):

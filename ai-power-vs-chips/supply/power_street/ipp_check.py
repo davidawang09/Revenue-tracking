@@ -42,6 +42,9 @@ import os
 import statistics
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.getcwd()
 
@@ -52,13 +55,13 @@ def J(p):
 
 
 def r(x, n=3):
-    return float(Decimal(str(x)).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(str(x)), Decimal(1).scaleb(-n)))
 
 
 def hu(x, n):
     """Half-up rounding to n places, as text, from the raw value: the markdown rounds once, from RAW, never from the
     rounded numbers kept in the JSON."""
-    return str(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
+    return str(hq(Decimal(repr(float(x))), Decimal(1).scaleb(-n)))
 
 
 def pct(x, n=1):
@@ -573,7 +576,7 @@ for co, c in CO.items():
     rw = RAW[co]
     L.append("| %s | $%s (%s) | %s | %s | %s | %s | %s | %s |" % (
         c["name"], hu(c["price"], 2), c["price_date"], hu(rw["market_value_b"], 1), hu(rw["fcf_guide_path_b"][2027], 3),
-        pct(rw["fcf_yield_2027"]), "{:,}".format(int(round(c["mw_used"]))), hu(rw["rent_full_year_pre_tax_b"], 2),
+        pct(rw["fcf_yield_2027"]), "{:,}".format(int(hround(c["mw_used"]))), hu(rw["rent_full_year_pre_tax_b"], 2),
         pct(rw["rent_share_of_2027_fcf"], 0)))
 L += ["", "Together: %s MW reported, %s of PJM's cleared 2028/29 capacity; capacity rent at the cap $%sB a year before tax, "
       "%s of the rent model's P50 capacity rent ($%sB)." % (

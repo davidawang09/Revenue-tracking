@@ -1,6 +1,9 @@
 """PJM 2026 Load Forecast, Table B-9b: total large-load adjustments to summer peak (MW) by zone.
 Usage: python3 -I pjm_b9b.py <total-load-adjustments-breakdown.xlsx> <out.json>"""
 import sys, json, openpyxl
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 src, out = sys.argv[1], sys.argv[2]
 wb = openpyxl.load_workbook(src, read_only=True, data_only=True)
 rows = list(wb.worksheets[0].iter_rows(values_only=True))
@@ -10,7 +13,7 @@ zones, subs = {}, {}
 for r in rows[hdr + 1:]:
     if not r:
         continue
-    vals = {y: (round(r[j]) if isinstance(r[j], (int, float)) else None) for y, j in yrs.items() if 2026 <= y <= 2036}
+    vals = {y: (hround(r[j]) if isinstance(r[j], (int, float)) else None) for y, j in yrs.items() if 2026 <= y <= 2036}
     if r[0] and str(r[0]).strip():
         zones[str(r[0]).strip()] = vals
     elif r[2]:

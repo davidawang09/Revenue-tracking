@@ -30,6 +30,9 @@ import sys
 from decimal import Decimal, ROUND_HALF_UP
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, out_dir = sys.argv[1:3]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,7 +45,7 @@ YEARS = (2027, 2028)
 def rh(x, nd=0):
     """Round half up (the doc's rule)."""
     q = Decimal(1).scaleb(-nd)
-    v = Decimal(str(float(x))).quantize(q, rounding=ROUND_HALF_UP)
+    v = hq(Decimal(str(float(x))), q)
     return int(v) if nd == 0 else float(v)
 
 

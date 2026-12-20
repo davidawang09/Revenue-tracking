@@ -13,6 +13,9 @@ Run from the project folder: python3 -I supply/credit/debt_by_site.py
 import csv
 import json
 import os
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -132,11 +135,11 @@ def site_eval(key):
             gm[y] = {k: v / t for k, v in mix[y].items() if v > 1e-6} if t > 1e-6 else {}
         if gm[y]:
             assert abs(sum(gm[y].values()) - 1.0) < 1e-9 and set(gm[y]) <= set(KEYS), (key, y, gm[y])
-    return dict(text=s["text"], region=s["region"], rows=s["rows"], adds_mw={str(y): round(v) for y, v in adds.items()},
-                named_adds_mw={str(y): round(v) for y, v in named_adds.items()},
-                gpu_load_mw=[round(x) for x in load_mw] if load_mw else None,
-                split={k: round(v, 4) for k, v in split.items()}, split_raw=split,
-                grade_mix={str(y): {k: round(v, 4) for k, v in gm[y].items()} for y in YEARS}, gm=gm,
+    return dict(text=s["text"], region=s["region"], rows=s["rows"], adds_mw={str(y): hround(v) for y, v in adds.items()},
+                named_adds_mw={str(y): hround(v) for y, v in named_adds.items()},
+                gpu_load_mw=[hround(x) for x in load_mw] if load_mw else None,
+                split={k: hround(v, 4) for k, v in split.items()}, split_raw=split,
+                grade_mix={str(y): {k: hround(v, 4) for k, v in gm[y].items()} for y in YEARS}, gm=gm,
                 basis=s.get("basis") or s.get("both_basis"))
 
 
@@ -148,7 +151,7 @@ def coupon(i):
     if i.get("rate_pct") is not None:
         return i["rate_pct"], "given"
     if i.get("spread_bp") is not None:
-        return round(SOFR + i["spread_bp"] / 100.0, 2), "SOFR %.2f%% + %d bp" % (SOFR, i["spread_bp"])
+        return hround(SOFR + i["spread_bp"] / 100.0, 2), "SOFR %.2f%% + %d bp" % (SOFR, i["spread_bp"])
     return D["default_rate_pct"][i["holder"]], "default for %s [E]" % i["holder"]
 
 
@@ -214,14 +217,14 @@ def show(b):
         g = {("2" if k in ("2g", "2o") else k): 0.0 for k in KEYS}
         for k in KEYS:
             g["2" if k in ("2g", "2o") else k] += b[y][k]
-        return {"total": round(sum(b[y].values()), 2), **{"grade_" + k: round(v, 2) for k, v in g.items()}}
+        return {"total": hround(sum(b[y].values()), 2), **{"grade_" + k: hround(v, 2) for k, v in g.items()}}
     t = b["on"] + b["after"] + b["unmapped"] + sum(sum(b[y].values()) for y in YEARS)
-    return {"total_b": round(t, 2), "on_by_end_2026_b": round(b["on"], 2), "y2027_b": yr(2027), "y2028_b": yr(2028),
-            "after_2028_b": round(b["after"], 2), "unmapped_b": round(b["unmapped"], 2)}
+    return {"total_b": hround(t, 2), "on_by_end_2026_b": hround(b["on"], 2), "y2027_b": yr(2027), "y2028_b": yr(2028),
+            "after_2028_b": hround(b["after"], 2), "unmapped_b": hround(b["unmapped"], 2)}
 
 
 def r2(d):
-    return {str(y): {c: round(v, 2) for c, v in d[y].items()} for y in d}
+    return {str(y): {c: hround(v, 2) for c, v in d[y].items()} for y in d}
 
 
 carry_in = dict(RT["carry_in"], backtest=BT["carry_in"])
@@ -242,21 +245,21 @@ for i in D["instruments"]:
     inst_out.append(dict(id=i["id"], name=i["name"], borrower=i["borrower"], kind=i["kind"], collateral=i["collateral"], holder=i["holder"],
                          size_b=i["size_b"], date=i["date"], price=i["price"], tenant=i["tenant"], backstop=i["backstop"], sites=i["sites"],
                          label=i["label"], coupon_pct=cp, coupon_basis=cb, **show(b), late_b=r2(lt),
-                         late_at_end_2028_b={c: round(v, 2) for c, v in end28.items()},
-                         one_year_interest_on_late_mid_b={str(y): round(lt[y]["mid"] * cp / 100.0, 3) for y in YEARS}))
+                         late_at_end_2028_b={c: hround(v, 2) for c, v in end28.items()},
+                         one_year_interest_on_late_mid_b={str(y): hround(lt[y]["mid"] * cp / 100.0, 3) for y in YEARS}))
 
 
 def summary(b):
     s = show(b); lt = late_of(b); lc = late_of(b, miso_cap=True); lo = late_of(b, outside=True)
     due = {y: sum(b[y].values()) for y in YEARS}
     s["late_b"] = r2(lt)
-    s["late_share_of_due"] = {str(y): {c: round(lt[y][c] / due[y], 3) if due[y] else None for c in CASES} for y in YEARS}
-    s["late_at_end_2028_b"] = {c: round(lt[2027][c] * (1.0 - carry_in[c]) + lt[2028][c], 2) for c in CASES}
+    s["late_share_of_due"] = {str(y): {c: hround(lt[y][c] / due[y], 3) if due[y] else None for c in CASES} for y in YEARS}
+    s["late_at_end_2028_b"] = {c: hround(lt[2027][c] * (1.0 - carry_in[c]) + lt[2028][c], 2) for c in CASES}
     s["late_with_model_miso_cap_b"] = r2(lc)
-    s["late_mid_with_outside_dates_b"] = {str(y): round(lo[y]["mid"], 2) for y in YEARS}
-    s["grade_1_share_of_due"] = {str(y): round(b[y]["1"] / due[y], 3) if due[y] else None for y in YEARS}
-    s["on_or_grade_1_share"] = round((b["on"] + b[2027]["1"] + b[2028]["1"]) / (b["on"] + b["after"] + b["unmapped"] + due[2027] + due[2028]), 3)
-    s["miso_grade_1_b"] = {str(y): round(b["miso_g1"][y], 2) for y in YEARS}
+    s["late_mid_with_outside_dates_b"] = {str(y): hround(lo[y]["mid"], 2) for y in YEARS}
+    s["grade_1_share_of_due"] = {str(y): hround(b[y]["1"] / due[y], 3) if due[y] else None for y in YEARS}
+    s["on_or_grade_1_share"] = hround((b["on"] + b[2027]["1"] + b[2028]["1"]) / (b["on"] + b["after"] + b["unmapped"] + due[2027] + due[2028]), 3)
+    s["miso_grade_1_b"] = {str(y): hround(b["miso_g1"][y], 2) for y in YEARS}
     return s
 
 
@@ -270,7 +273,7 @@ flu = sum(i["size_b"] for i in D["instruments"] if set(i["sites"]) & {"river_ben
 by_site = {}
 for i in inst_out:
     for sk, w in i["sites"].items():
-        by_site[sk] = round(by_site.get(sk, 0.0) + i["size_b"] * w, 3)
+        by_site[sk] = hround(by_site.get(sk, 0.0) + i["size_b"] * w, 3)
 
 OUTD = dict(
     about=("WP15 (WORKPLAN row 38; 2026-12-18): named AI debt of 2025-2026 by site and by the evidence grade of the site's power in 2027 and "
@@ -280,35 +283,35 @@ OUTD = dict(
            "rates are estimates [E]; the instruments are facts [F] or secondary facts [F2], as labelled in the input."),
     inputs=[IN, "sites/out/site_ledger.tsv", "sites/out/site_ledger.json", "sites/inputs/arrival_base_rates.json", "sites/out/ontime_backtest.json", "supply/credit/out/credit_balance.json",
             "supply/credit/inputs/credit_inputs.json"],
-    rates={str(y): {c: {k: round(rate(k, y, c), 4) for k in KEYS} for c in CASES} for y in YEARS},
-    carry_in=carry_in, miso_model_cap={str(y): round(v, 3) for y, v in MISO_CAP.items()},
+    rates={str(y): {c: {k: hround(rate(k, y, c), 4) for k in KEYS} for c in CASES} for y in YEARS},
+    carry_in=carry_in, miso_model_cap={str(y): hround(v, 3) for y, v in MISO_CAP.items()},
     sites={k: {kk: vv for kk, vv in v.items() if kk not in ("split_raw", "gm")} for k, v in SITES.items()},
     debt_by_site_b=by_site,
     instruments=inst_out,
     totals=dict(all=summary(tot), site=summary(groups["site"]), chips=summary(groups["chips"]),
                 by_holder={k: summary(v) for k, v in holders.items()},
-                by_region_b={k: round(v, 2) for k, v in sorted(regions.items(), key=lambda x: -x[1])}),
+                by_region_b={k: hround(v, 2) for k, v in sorted(regions.items(), key=lambda x: -x[1])}),
     top_late_mid=[dict(id=x["id"], name=x["name"], size_b=x["size_b"], late_2027_mid_b=x["late_b"]["2027"]["mid"],
                        late_2028_mid_b=x["late_b"]["2028"]["mid"], late_at_end_2028_mid_b=x["late_at_end_2028_b"]["mid"]) for x in top[:8]],
-    interest_on_late_debt_mid_b=dict(total={str(y): round(v, 2) for y, v in carry.items()},
-                                     site={str(y): round(v, 2) for y, v in carry_g["site"].items()},
-                                     chips={str(y): round(v, 2) for y, v in carry_g["chips"].items()},
+    interest_on_late_debt_mid_b=dict(total={str(y): hround(v, 2) for y, v in carry.items()},
+                                     site={str(y): hround(v, 2) for y, v in carry_g["site"].items()},
+                                     chips={str(y): hround(v, 2) for y, v in carry_g["chips"].items()},
                                      basis="One year of interest on the debt whose power is late in its year, at the instrument's coupon (mid rates) [E]."),
-    interest_on_late_debt_backtest_b=dict(total={str(y): round(v, 2) for y, v in carry_bt.items()},
+    interest_on_late_debt_backtest_b=dict(total={str(y): hround(v, 2) for y, v in carry_bt.items()},
                                           basis="As interest_on_late_debt_mid_b, at the back-test rates of sites/out/ontime_backtest.json [E]."),
     gpu_collateral=dict(late_gpu_debt_b=r2(chip_late), dep_rate=dep,
-                        value_lost_one_year_floor_b={str(y): [round(chip_late[y]["mid"] * d, 2) for d in dep] for y in YEARS},
+                        value_lost_one_year_floor_b={str(y): [hround(chip_late[y]["mid"] * d, 2) for d in dep] for y in YEARS},
                         basis=("Chips that wait for power lose value at the credit model's depreciation rate (low, mid, high) and earn no rent. The floor "
                                "takes the chips' value as equal to the late debt (loan-to-value 100%); at a lower loan-to-value the loss in dollars is larger [E].")),
     compare_idle_chip_cost=dict(idle_chip_cost_2027_mid_mean_b=idle27, idle_chip_cost_2027_model_power_mean_b=idle27_base,
-                                named_debt_interest_on_late_2027_mid_b=round(carry[2027], 2),
-                                ratio=round(carry[2027] / idle27, 3),
+                                named_debt_interest_on_late_2027_mid_b=hround(carry[2027], 2),
+                                ratio=hround(carry[2027] / idle27, 3),
                                 basis="The cost of idle chips (depreciation and financing of all chips that wait, supply/credit/out/credit_balance.json, views.base_rates) against one year of interest on the named debt whose power is late."),
-    cross_checks=dict(fluidstack_sites_named_debt_b=round(flu, 3), epoch_fluidstack_loans_b=15.2,
+    cross_checks=dict(fluidstack_sites_named_debt_b=hround(flu, 3), epoch_fluidstack_loans_b=15.2,
                       note=("Epoch AI counts about $15.2B of loans by five companies for the Fluidstack / Anthropic campuses. The named debt at the three "
                             "Fluidstack sites in the ledger is part of it; the rest is at sites the ledger does not hold (for example Hut 8 Beacon Point).")),
-    checks=dict(instruments=len(inst_out), total_b=round(sum(i["size_b"] for i in D["instruments"]), 3),
-                buckets_b=round(tot["on"] + tot["after"] + tot["unmapped"] + sum(sum(tot[y].values()) for y in YEARS), 3)),
+    checks=dict(instruments=len(inst_out), total_b=hround(sum(i["size_b"] for i in D["instruments"]), 3),
+                buckets_b=hround(tot["on"] + tot["after"] + tot["unmapped"] + sum(sum(tot[y].values()) for y in YEARS), 3)),
 )
 assert abs(OUTD["checks"]["total_b"] - OUTD["checks"]["buckets_b"]) < 1e-3
 os.makedirs(os.path.dirname(P(OUT)), exist_ok=True)

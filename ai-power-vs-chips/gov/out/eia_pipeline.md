@@ -20,13 +20,13 @@ EIA's monthly generator inventory, October lists for 2024, 2025 and 2026: what a
 | Units on the October 2024 list due by October 2025; fate on the October 2025 list | 60,521 | 70% | 28% | 1% | 1% |
 | Units on the October 2025 list due by October 2026; fate on the October 2026 list | 73,896 | 67% | 28% | 3% | 1% |
 | Units on the October 2024 list due by October 2025; fate on the October 2026 list (two years on) | 60,521 | 83% | 14% | 2% | 1% |
-| Units on the October 2024 list due November 2025 to October 2026; fate on the October 2026 list | 51,834 | 38% | 47% | 15% | 0% |
+| Units on the October 2024 list due November 2025 to October 2026; fate on the October 2026 list | 51,835 | 38% | 47% | 15% | 0% |
 
 Rates used for the October 2026 list (share operating by window end):
 
 | Group | Status | Due within 12 months | Due in 12-24 months |
 |---|---|---|---|
-| gas, combined cycle | Building, over half done or complete | 85% (4,620 MW; group and status) | 85% (4,620 MW; same group and status, due within 12 months) |
+| gas, combined cycle | Building, over half done or complete | 85% (4,621 MW; group and status) | 85% (4,621 MW; same group and status, due within 12 months) |
 | gas, combined cycle | Building, half done or less | 77% (35,900 MW; all groups, same status) | 64% (1,488 MW; group and status) |
 | gas, combined cycle | Approved, not started | 26% (6,090 MW; all groups, same status) | 100% (1,158 MW; group and status) |
 | gas, combined cycle | Approvals pending or not started | 0% (842 MW; group and status) | 0% (842 MW; same group and status, due within 12 months) |
@@ -35,11 +35,11 @@ Rates used for the October 2026 list (share operating by window end):
 | gas, turbines and engines | Approved, not started | 26% (6,090 MW; all groups, same status) | 65% (12,785 MW; all groups, same status) |
 | gas, turbines and engines | Approvals pending or not started | 0% (470 MW; group and status) | 67% (1,262 MW; group and status) |
 | storage | Building, over half done or complete | 80% (18,558 MW; group and status) | 80% (18,558 MW; same group and status, due within 12 months) |
-| storage | Building, half done or less | 78% (12,116 MW; group and status) | 94% (313 MW; group and status) |
+| storage | Building, half done or less | 78% (12,117 MW; group and status) | 94% (313 MW; group and status) |
 | storage | Approved, not started | 35% (1,552 MW; group and status) | 50% (2,074 MW; group and status) |
 | storage | Approvals pending or not started | 12% (4,443 MW; group and status) | 21% (8,002 MW; group and status) |
 | solar | Building, over half done or complete | 73% (42,043 MW; group and status) | 73% (42,043 MW; same group and status, due within 12 months) |
-| solar | Building, half done or less | 73% (14,736 MW; group and status) | 51% (3,654 MW; group and status) |
+| solar | Building, half done or less | 73% (14,736 MW; group and status) | 51% (3,655 MW; group and status) |
 | solar | Approved, not started | 25% (3,865 MW; group and status) | 41% (5,375 MW; group and status) |
 | solar | Approvals pending or not started | 28% (7,331 MW; group and status) | 23% (19,499 MW; group and status) |
 | wind | Building, over half done or complete | 73% (8,520 MW; group and status) | 73% (8,520 MW; same group and status, due within 12 months) |

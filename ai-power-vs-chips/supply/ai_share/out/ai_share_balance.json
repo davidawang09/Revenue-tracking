@@ -246,7 +246,7 @@
   "end_2026_gw": 19.1,
   "adds_2027_gw": 9.5,
   "adds_2028_gw": 13.6,
-  "share_of_p50_total_2027": 0.333,
+  "share_of_p50_total_2027": 0.332,
   "share_of_p50_total_2028": 0.343,
   "note": "Epoch frontier campuses only (the largest AI sites): a floor on AI power, not an estimate of it."
  },
@@ -285,7 +285,7 @@
     0.83,
     0.94
    ],
-   "implied_nonai_gw": 5.11
+   "implied_nonai_gw": 5.12
   },
   {
    "year": 2030,
@@ -573,9 +573,9 @@
   {
    "year": 2026,
    "ai_share_gw": 0.5,
-   "lag_credit_gw": 1.36,
+   "lag_credit_gw": 1.35,
    "reuse_gw": 0.47,
-   "total_gw": 2.33
+   "total_gw": 2.32
   },
   {
    "year": 2027,
@@ -596,7 +596,7 @@
    "ai_share_gw": 2.67,
    "lag_credit_gw": 0.56,
    "reuse_gw": 0.22,
-   "total_gw": 3.45
+   "total_gw": 3.44
   },
   {
    "year": 2030,

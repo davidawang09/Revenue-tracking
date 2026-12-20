@@ -32,6 +32,9 @@ import sys
 from decimal import Decimal, ROUND_HALF_UP
 
 import openpyxl
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TH = {"NUCLEAR", "COAL", "GAS", "BIOMASS", "DIESEL"}
@@ -48,11 +51,25 @@ MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "
 def rh(x, n=0):
     """Round half-up once, from the raw value."""
     q = Decimal(1).scaleb(-n)
-    return float(Decimal(repr(x)).quantize(q, rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(repr(x)), q))
 
 
 def raw(x, n=3):
-    return round(x, n)
+    return hround(x, n)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 
 def num(v):
@@ -347,8 +364,8 @@ def thermal_pipeline(ud):
         if r[4] in TH and str(r[5]).startswith("PLAN"):
             out.append({"unit": str(r[0]).strip(), "inr": r[1], "tech": r[3], "fuel": r[4], "county": r[7], "zone": r[8],
                         "in_service": r[9].date().isoformat() if isinstance(r[9], datetime.datetime) else None,
-                        "installed_mw": raw(num(r[10]), 1), "tef": "(TEF" in str(r[0]).upper(),
-                        "summer_mw": {y: raw(num(r[11 + i]), 1) for i, y in enumerate(ud["summer"])}})
+                        "installed_mw": kr(num(r[10]), 1), "tef": "(TEF" in str(r[0]).upper(),
+                        "summer_mw": {y: kr(num(r[11 + i]), 1) for i, y in enumerate(ud["summer"])}})
     out.sort(key=lambda u: (u["in_service"] or "9999", u["unit"]))
     return out
 
@@ -530,11 +547,11 @@ def main():
                     lv = L["actuals_path_" + q]
                     mg["actuals_path_%s_weather_band" % q] = [raw((comp["total"] - (lv + band)) / (lv + band), 6),
                                                               raw((comp["total"] - (lv - band)) / (lv - band), 6)]
-            entry = {"capacity_mw": {k: raw(v, 3) for k, v in comp.items()}, "margin": mg}
+            entry = {"capacity_mw": {k: kr(v, 3) for k, v in comp.items()}, "margin": mg}
             if "actuals_path_base_mw" in L:
                 held = L["actuals_path_base_mw"] + ll_at_peak_2026 + h2_2026
-                entry["room_mw"] = {"to_zero_margin_for_new_load_after_" + last_m: raw(comp["total"] - held, 3),
-                                    "our_new_load_by_summer": {q: raw(new_ours(ylabel, qi), 3) for qi, q in enumerate(("p10", "p50", "p90"))}}
+                entry["room_mw"] = {"to_zero_margin_for_new_load_after_" + last_m: kr(comp["total"] - held, 3),
+                                    "our_new_load_by_summer": {q: kr(new_ours(ylabel, qi), 3) for qi, q in enumerate(("p10", "p50", "p90"))}}
             vint[vk]["%s %s %s" % key] = entry
 
     # ---- published December 2025 margins (F) and ERCOT's own capacity scenarios
@@ -575,8 +592,8 @@ def main():
             change[y] = {k: raw(b[k] - a[k], 1) for k in ("dispatchable_mw", "storage_total_mw", "solar_total_mw", "wind_total_mw")}
             ka = "summer %s peak" % y
             kn = "summer %s net" % y
-            change[y]["protocol_capacity_peak_mw"] = raw(vint["dec2026"][ka]["capacity_mw"]["total"] - vint["dec2025"][ka]["capacity_mw"]["total"], 1)
-            change[y]["protocol_capacity_net_peak_mw"] = raw(vint["dec2026"][kn]["capacity_mw"]["total"] - vint["dec2025"][kn]["capacity_mw"]["total"], 1)
+            change[y]["protocol_capacity_peak_mw"] = raw(unr(vint["dec2026"][ka]["capacity_mw"]["total"]) - unr(vint["dec2025"][ka]["capacity_mw"]["total"]), 1)
+            change[y]["protocol_capacity_net_peak_mw"] = raw(unr(vint["dec2026"][kn]["capacity_mw"]["total"]) - unr(vint["dec2025"][kn]["capacity_mw"]["total"]), 1)
 
     # ---- unit tracking, thermal pipeline, queue
     slip27 = track(ud["dec2025"], ud["dec2026"], "2027")
@@ -584,10 +601,10 @@ def main():
     pipe = thermal_pipeline(ud["dec2026"])
     pipe_sum = {}
     for y in ud["dec2026"]["summer"]:
-        pipe_sum[y] = {"all_mw": raw(sum(u["summer_mw"][y] for u in pipe), 1),
-                       "gas_mw": raw(sum(u["summer_mw"][y] for u in pipe if u["fuel"] == "GAS"), 1),
-                       "tef_mw": raw(sum(u["summer_mw"][y] for u in pipe if u["tef"]), 1)}
-    gas_installed_planned = raw(sum(u["installed_mw"] for u in pipe if u["fuel"] == "GAS"), 1)
+        pipe_sum[y] = {"all_mw": raw(sum(unr(u["summer_mw"][y]) for u in pipe), 1),
+                       "gas_mw": raw(sum(unr(u["summer_mw"][y]) for u in pipe if u["fuel"] == "GAS"), 1),
+                       "tef_mw": raw(sum(unr(u["summer_mw"][y]) for u in pipe if u["tef"]), 1)}
+    gas_installed_planned = kr(sum(unr(u["installed_mw"]) for u in pipe if u["fuel"] == "GAS"), 1)
     qk = sorted(queue)
     q_first, q_last = queue[qk[0]], queue[qk[-1]]
 
@@ -600,8 +617,8 @@ def main():
     tight = {"share_of_year_by_summer_peak": 1.0, "weather_band_mw": raw(band, 1)}
     for y, rr, kn in (("2027", r27, k27n), ("2028", r28, k28n)):
         p90 = new_ours(y, 2, 1.0)
-        room = rr[room_key] - band
-        cap = vint["dec2026"][kn]["capacity_mw"]["total"]
+        room = unr(rr[room_key]) - band
+        cap = unr(vint["dec2026"][kn]["capacity_mw"]["total"])
         lv = loads[("summer", y, "net")]["actuals_path_base_mw"] + ll_ours(y, 2, 1.0) + band
         tight[y] = {"our_new_load_p90_mw": raw(p90, 3), "room_less_weather_band_mw": raw(room, 3),
                     "covers": room >= p90, "net_peak_margin_p90": raw((cap - lv) / lv, 6)}
@@ -609,26 +626,26 @@ def main():
     RM = I["reference_margins"]
     room_at = {}
     for y, rr, kn in (("2027", r27, k27n), ("2028", r28, k28n)):
-        cap = vint["dec2026"][kn]["capacity_mw"]["total"]
-        held = cap - rr[room_key]
+        cap = unr(vint["dec2026"][kn]["capacity_mw"]["total"])
+        held = cap - unr(rr[room_key])
         room_at[y] = {}
         for tag, t in (("zero", 0.0), ("reference_now", RM["now"]), ("reference_proposed", RM["proposed"])):
             room = cap / (1.0 + t) - held
             room_at[y][tag] = {"margin": t, "room_mw": raw(room, 3),
-                               "covers_p50": room >= rr["our_new_load_by_summer"]["p50"],
-                               "covers_p90": room >= rr["our_new_load_by_summer"]["p90"]}
+                               "covers_p50": room >= unr(rr["our_new_load_by_summer"]["p50"]),
+                               "covers_p90": room >= unr(rr["our_new_load_by_summer"]["p90"])}
     model_check = {
         "ours_gw": ours,
         "our_new_load_by_summer_mw": {"2027": r27["our_new_load_by_summer"], "2028": r28["our_new_load_by_summer"]},
         "room_at_summer_net_peak_mw": {"2027": r27[room_key], "2028": r28[room_key]},
-        "room_covers_our_p90": {"2027": r27[room_key] >= r27["our_new_load_by_summer"]["p90"],
-                                "2028": r28[room_key] >= r28["our_new_load_by_summer"]["p90"]},
+        "room_covers_our_p90": {"2027": unr(r27[room_key]) >= unr(r27["our_new_load_by_summer"]["p90"]),
+                                "2028": unr(r28[room_key]) >= unr(r28["our_new_load_by_summer"]["p90"])},
         "tight_case": tight,
         "room_at_reference_margins": room_at,
         "reference_margins": RM,
         "dispatchable_planned_by_summer_mw": {y: cap_tab["dec2026"][y]["thermal_planned_mw"] for y in ("2027", "2028", "2029")},
         "our_ercot_dc_adds_2027_2028_p50_mw": raw((ours["2027"][1] + ours["2028"][1]) * 1000.0, 1),
-        "gas_queue_to_gas_planned": raw(q_last["gas_mw"] / gas_installed_planned, 3),
+        "gas_queue_to_gas_planned": raw(q_last["gas_mw"] / unr(gas_installed_planned), 3),
         "basis": ("[E] Room = rebuilt capacity at the summer net-peak hour (HE21) on the December 2026 list less the actuals-based "
                   "load held at %s (base load, the large load drawn at the July 2026 peak, and drawn growth to %s); our new load = "
                   "half of each year's ERCOT data-center adds by the summer peak at full draw, plus non-data-center large load at "

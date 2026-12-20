@@ -32,6 +32,9 @@ import os
 import sys
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, out_path = sys.argv[1:3]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -57,7 +60,7 @@ def two_piece_lin(z, med, p10, p90):
 
 
 def pct(x, nd=1):
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 def ar_years(rho, k):
@@ -249,12 +252,12 @@ for y in YEARS:
         dc_driven_need_units=pct(dc, 0),
         dc_driven_share_of_supply=pct(dc_share, 3),
         overall_shortage_share=pct(short, 3),
-        p_dc_need_above_max_share=round(float(binds.mean()), 3),
+        p_dc_need_above_max_share=hround(float(binds.mean()), 3),
         grid_load_lpt_can_serve_gw=pct(grid_cap_gw),
         grid_load_served_by_deliveries_gw=pct(n["g_served"]),
         grid_gw_without_hv_units_if_binding=pct(grid_short_gw[binds]) if binds.any() else None,
-        grid_gw_without_hv_units_mean=round(float(grid_short_gw.mean()), 2),
-        p_eo14421_cuts_supply=round(float(block.mean()), 3) if y != "2026" else 0.0,
+        grid_gw_without_hv_units_mean=hround(float(grid_short_gw.mean()), 2),
+        p_eo14421_cuts_supply=hround(float(block.mean()), 3) if y != "2026" else 0.0,
     )
 out["lpt_balance"] = bal
 
@@ -267,7 +270,7 @@ for y in YEARS:
     short_deliv[y] = np.where(gap_units > 0, np.minimum(gap_units / n["lpt_per_grid_gw"], n["g_served"]), 0.0)
 ok26 = short_deliv["2026"] <= 0
 cond = dict(_note="Draws where 2026 deliveries fit (2026 grid adds are taken as observed).",
-            share_of_draws_kept=round(float(ok26.mean()), 3))
+            share_of_draws_kept=hround(float(ok26.mean()), 3))
 # shortfall by power-on year: delivery-year shortfall splits (1-h) to the same year and h to the next
 lost = {}
 prev = np.zeros(N)
@@ -279,43 +282,43 @@ for y in ("2027", "2028"):
     b = (n["lpt_total"] > smax * S[y])
     frac = lost[y] / grid[y]
     cond[y] = dict(
-        p_dc_need_above_max_share=round(float(b[ok26].mean()), 3),
+        p_dc_need_above_max_share=hround(float(b[ok26].mean()), 3),
         dc_driven_share_of_supply=pct((n["lpt_total"] / S[y])[ok26], 3),
-        grid_gw_lost_in_power_on_year_mean=round(float(lost[y][ok26].mean()), 2),
-        grid_gw_lost_in_power_on_year_p90=round(float(np.percentile(lost[y][ok26], 90)), 2),
-        grid_share_lost_mean=round(float(frac[ok26].mean()), 3),
-        grid_share_lost_p90=round(float(np.percentile(frac[ok26], 90)), 3),
-        grid_share_lost_p95=round(float(np.percentile(frac[ok26], 95)), 3),
-        p_bind_if_eo14421_blocks=round(float(b[ok26 & block].mean()), 3),
-        p_bind_if_not_blocked=round(float(b[ok26 & ~block].mean()), 3),
+        grid_gw_lost_in_power_on_year_mean=hround(float(lost[y][ok26].mean()), 2),
+        grid_gw_lost_in_power_on_year_p90=hround(float(np.percentile(lost[y][ok26], 90)), 2),
+        grid_share_lost_mean=hround(float(frac[ok26].mean()), 3),
+        grid_share_lost_p90=hround(float(np.percentile(frac[ok26], 90)), 3),
+        grid_share_lost_p95=hround(float(np.percentile(frac[ok26], 95)), 3),
+        p_bind_if_eo14421_blocks=hround(float(b[ok26 & block].mean()), 3),
+        p_bind_if_not_blocked=hround(float(b[ok26 & ~block].mean()), 3),
         grid_share_lost_if_binding=pct(frac[ok26 & b], 3) if (ok26 & b).any() else None,
         grid_gw_lost_if_binding=pct(lost[y][ok26 & b], 2) if (ok26 & b).any() else None,
     )
 out["lpt_balance_given_2026"] = cond
 out["lpt_balance_unconditional_power_on_loss"] = {
-    y: dict(mean_gw=round(float(lost[y].mean()), 2), p90_gw=round(float(np.percentile(lost[y], 90)), 2)) for y in YEARS}
+    y: dict(mean_gw=hround(float(lost[y].mean()), 2), p90_gw=hround(float(np.percentile(lost[y], 90)), 2)) for y in YEARS}
 bind_any = ok26 & ((need["2027"]["lpt_total"] > smax * S["2027"]) | (need["2028"]["lpt_total"] > smax * S["2028"]))
 loss_if = {y: float(np.median((lost[y] / grid[y])[bind_any])) for y in ("2027", "2028")}
 out["gap_model_cases"] = dict(
     _note="grid_mult for gap model v4.3 (2026-2030), draws calibrated on 2026. hv_gear_binds: the world where data-center "
           "need for large transformers passes the max share of US supply in 2027 or 2028 (probability below); grid adds "
           "cut by the median share of grid power-on lost in those draws. hv_gear_mean: mean loss over all draws.",
-    p_binds_2027_or_2028=round(float(bind_any[ok26].mean() / ok26.mean()), 3),
-    hv_gear_binds=dict(grid_mult=[1.0, round(1 - loss_if["2027"], 3), round(1 - loss_if["2028"], 3), 1.0, 1.0]),
-    hv_gear_mean=dict(grid_mult=[1.0, round(1 - cond["2027"]["grid_share_lost_mean"], 3),
-                                 round(1 - cond["2028"]["grid_share_lost_mean"], 3), 1.0, 1.0]),
+    p_binds_2027_or_2028=hround(float(bind_any[ok26].mean() / ok26.mean()), 3),
+    hv_gear_binds=dict(grid_mult=[1.0, hround(1 - loss_if["2027"], 3), hround(1 - loss_if["2028"], 3), 1.0, 1.0]),
+    hv_gear_mean=dict(grid_mult=[1.0, hround(1 - cond["2027"]["grid_share_lost_mean"], 3),
+                                 hround(1 - cond["2028"]["grid_share_lost_mean"], 3), 1.0, 1.0]),
 )
 out["lpt_balance_sensitivity"] = {}
 for s_fixed in (0.25, 0.30, 0.35, 0.45):
     row = {}
     for y in YEARS:
         n = need[y]
-        row[y] = round(float((n["lpt_total"] > s_fixed * S[y]).mean()), 3)
+        row[y] = hround(float((n["lpt_total"] > s_fixed * S[y]).mean()), 3)
     out["lpt_balance_sensitivity"]["p_bind_at_max_share_%.2f" % s_fixed] = row
 row = {}
 for y in YEARS:
     n = need[y]
-    row[y] = round(float((n["lpt_total"] > smax * S_pre[y]).mean()), 3)
+    row[y] = hround(float((n["lpt_total"] > smax * S_pre[y]).mean()), 3)
 out["lpt_balance_sensitivity"]["p_bind_no_eo14421"] = row
 
 # growth the suppliers must deliver to data centers (need growth year on year)
@@ -337,7 +340,7 @@ out["census_pool"] = dict(
     m3_shipments_growth_jan_oct_2026=m3["shipments_growth_jan_oct_2026"],
     m3_new_orders_growth_jan_oct_2026=m3["new_orders_growth_jan_oct_2026"],
     m3_unfilled_orders_oct_2026_musd=m3["unfilled_oct_2026"],
-    m3_unfilled_orders_growth_yoy=round(m3["unfilled_oct_2026"] / m3["unfilled_oct_2025"] - 1, 4),
+    m3_unfilled_orders_growth_yoy=hround(m3["unfilled_oct_2026"] / m3["unfilled_oct_2025"] - 1, 4),
     m3_unfilled_orders_dec_2019_musd=m3["unfilled_dec_2019"],
     m3_backlog_months_2019=m3["annual"]["2019"]["backlog_months_last"],
     m3_backlog_months_oct_2026=m3["annual"]["2026"]["backlog_months_last"],

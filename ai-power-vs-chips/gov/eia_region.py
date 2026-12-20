@@ -2,6 +2,9 @@
 Usage: python3 -I eia_region.py <eia860m.xlsx> <out.json>"""
 import sys, json
 import pandas as pd
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 xl, out = sys.argv[1], sys.argv[2]
 def load(sheet):
     df = pd.read_excel(xl, sheet_name=sheet, header=2)
@@ -32,11 +35,11 @@ pl["firm_status"] = pl["Status"].astype(str).str.match(r"\((V|U|TS)\)")
 res = {}
 # actual additions 2024-2026 YTD (operating sheet)
 a = op[op["Y"].between(2024, 2026)].pivot_table(index=["Y", "region"], columns="tech", values="MW", aggfunc="sum", fill_value=0)
-res["operating_added"] = {f"{int(y)}|{r}": {k: round(v) for k, v in row.items() if v} for (y, r), row in a.iterrows()}
+res["operating_added"] = {f"{int(y)}|{r}": {k: hround(v) for k, v in row.items() if v} for (y, r), row in a.iterrows()}
 # planned 2026-2029, all statuses and under construction only
 for lab, d in (("planned_all", pl), ("planned_uc", pl[pl["firm_status"]])):
     b = d[d["Y"].between(2026, 2029)].pivot_table(index=["Y", "region"], columns="tech", values="MW", aggfunc="sum", fill_value=0)
-    res[lab] = {f"{int(y)}|{r}": {k: round(v) for k, v in row.items() if v} for (y, r), row in b.iterrows()}
+    res[lab] = {f"{int(y)}|{r}": {k: hround(v) for k, v in row.items() if v} for (y, r), row in b.iterrows()}
 json.dump(res, open(out, "w"), indent=1)
 # compact print: US totals by year and tech
 def tot(lab, y):
@@ -48,11 +51,11 @@ def tot(lab, y):
 for lab in ("operating_added", "planned_all", "planned_uc"):
     for y in (2024, 2025, 2026, 2027, 2028, 2029):
         s = tot(lab, y)
-        if s: print(lab, y, {k: round(v/1000, 1) for k, v in sorted(s.items())}, "GW; total", round(sum(s.values())/1000, 1))
+        if s: print(lab, y, {k: hround(v/1000, 1) for k, v in sorted(s.items())}, "GW; total", hround(sum(s.values())/1000, 1))
 print("--- gas+nuclear+batteries by region (GW): operating 2025, 2026YTD | planned all 2026r, 2027, 2028 | under constr 2027, 2028")
 regs = sorted({k.split("|")[1] for lab in res for k in res[lab]})
 def g(lab, y, r, techs=("gas CC", "gas CT/IC", "nuclear", "fuel cell")):
-    v = res[lab].get(f"{y}|{r}", {}); return round(sum(v.get(t, 0) for t in techs)/1000, 1)
+    v = res[lab].get(f"{y}|{r}", {}); return hround(sum(v.get(t, 0) for t in techs)/1000, 1)
 def bt(lab, y, r): return g(lab, y, r, ("batteries",))
 for r in regs:
     print(f"{r:16s} firm-thermal: {g('operating_added',2025,r):5} {g('operating_added',2026,r):5} | {g('planned_all',2026,r):5} {g('planned_all',2027,r):5} {g('planned_all',2028,r):5} | {g('planned_uc',2027,r):5} {g('planned_uc',2028,r):5}   batteries: {bt('operating_added',2025,r):5} {bt('operating_added',2026,r):5} | {bt('planned_all',2027,r):5} {bt('planned_all',2028,r):5}")

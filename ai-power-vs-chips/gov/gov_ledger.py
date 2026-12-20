@@ -2,6 +2,9 @@
 Usage: python3 -I gov_ledger.py <epoch_us_sites.tsv> <site_rollup.py> <eia_region.json> <eia861m_states.json> <pjm_b9b.json> <out.json>
 The ISO map is read from site_rollup.py with ast.literal_eval (no code is run)."""
 import sys, csv, json, ast, collections
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 tsv, rollup_py, eia_reg, e861, b9b, out = sys.argv[1:7]
 
 # 1) Epoch sites -> ledger regions
@@ -61,15 +64,17 @@ res = {"regions": {}, "notes": {"state_map": S2L, "epoch_map": EPOCH2LEDGER, "fi
 for r in REGIONS:
     c, fm, mt = camp[r], firm[r], meters[r]
     res["regions"][r] = {
-        "sites": int(c["sites"]), "campus_gw": [round(c["mw26"] / 1000, 1), round((c["mw27"] - c["mw26"]) / 1000, 1), round((c["mw28"] - c["mw27"]) / 1000, 1), round(c["mw28"] / 1000, 1)],
-        "offgrid_gw_2028": round(c["offgrid_mw28"] / 1000, 1),
-        "h100e_m": [round(c["h_cur"] / 1e6, 2), round(c["h27"] / 1e6, 2), round(c["h28"] / 1e6, 2)],
-        "firm_planned_gw": {y: round(fm[f"planned_all_{y}"] / 1000, 1) for y in ("2027", "2028")},
-        "firm_uc_gw": {y: round(fm[f"planned_uc_{y}"] / 1000, 1) for y in ("2027", "2028")},
-        "firm_added_gw": {y: round(fm[f"operating_added_{y}"] / 1000, 1) for y in ("2024", "2025", "2026")},
-        "meters_gw": {"ttm": round(mt["d_com_ttm"] / 1000, 2), "ttm_prev": round(mt["d_com_ttm_prev"] / 1000, 2), "q3_yoy": round(mt["d_com_q_yoy"] / 1000, 2)},
+        "sites": int(c["sites"]), "campus_gw": [hround(c["mw26"] / 1000, 1), hround((c["mw27"] - c["mw26"]) / 1000, 1), hround((c["mw28"] - c["mw27"]) / 1000, 1), hround(c["mw28"] / 1000, 1)],
+        # WP109: the MW behind campus_gw, so a total across regions rounds once (from MW, not from the GW stores)
+        "campus_mw": [hround(c["mw26"], 1), hround(c["mw27"] - c["mw26"], 1), hround(c["mw28"] - c["mw27"], 1), hround(c["mw28"], 1)],
+        "offgrid_gw_2028": hround(c["offgrid_mw28"] / 1000, 1),
+        "h100e_m": [hround(c["h_cur"] / 1e6, 2), hround(c["h27"] / 1e6, 2), hround(c["h28"] / 1e6, 2)],
+        "firm_planned_gw": {y: hround(fm[f"planned_all_{y}"] / 1000, 1) for y in ("2027", "2028")},
+        "firm_uc_gw": {y: hround(fm[f"planned_uc_{y}"] / 1000, 1) for y in ("2027", "2028")},
+        "firm_added_gw": {y: hround(fm[f"operating_added_{y}"] / 1000, 1) for y in ("2024", "2025", "2026")},
+        "meters_gw": {"ttm": hround(mt["d_com_ttm"] / 1000, 2), "ttm_prev": hround(mt["d_com_ttm_prev"] / 1000, 2), "q3_yoy": hround(mt["d_com_q_yoy"] / 1000, 2)},
     }
-res["regions"]["PJM"]["iso_ll_increment_gw"] = {y: round(v / 1000, 1) for y, v in pjm["rto_increments"].items()}
+res["regions"]["PJM"]["iso_ll_increment_gw"] = {y: hround(v / 1000, 1) for y, v in pjm["rto_increments"].items()}
 json.dump(res, open(out, "w"), indent=1)
 hdr = f"{'region':7}{'sites':>6} {'campus GW e26/+27/+28/e28':>28} {'H100e M cur/e27/e28':>22} {'firm plan 27/28 (uc)':>24} {'firm added 24/25/26':>20} {'meters TTM/prev/Q3':>22}"
 print(hdr)
@@ -77,6 +82,6 @@ for r, v in res["regions"].items():
     print(f"{r:7}{v['sites']:>6} {str(v['campus_gw']):>28} {str(v['h100e_m']):>22} "
           f"{v['firm_planned_gw']['2027']:>5}/{v['firm_planned_gw']['2028']:<5}({v['firm_uc_gw']['2027']}/{v['firm_uc_gw']['2028']}) "
           f"{str(list(v['firm_added_gw'].values())):>20} {str(list(v['meters_gw'].values())):>22}")
-tot = lambda k, i: round(sum(v[k][i] for v in res["regions"].values()), 1)
+tot = lambda k, i: hround(sum(v[k][i] for v in res["regions"].values()), 1)
 print("TOTAL campus", [tot("campus_gw", i) for i in range(4)], "H100e", [tot("h100e_m", i) for i in range(3)])
-print("TOTAL meters TTM", round(sum(v["meters_gw"]["ttm"] for v in res["regions"].values()), 2))
+print("TOTAL meters TTM", hround(sum(v["meters_gw"]["ttm"] for v in res["regions"].values()), 2))

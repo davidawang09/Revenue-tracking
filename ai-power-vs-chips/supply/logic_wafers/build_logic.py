@@ -26,6 +26,9 @@ import math
 import sys
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, plans_path, epoch_path, out_path = sys.argv[1:5]
 P = json.load(open(inp_path))
@@ -57,7 +60,7 @@ def tri(r, n=N):
 
 
 def pct(x, nd=2):
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 def month_index(key):
@@ -264,7 +267,7 @@ kw_per_wafer_27 = n3_dep_gw * 1e6 / ((need3_eff + need2_eff) * 1e3)  # facility 
 
 def rank_corr(a, b):
     ra = np.argsort(np.argsort(a)); rb = np.argsort(np.argsort(b))
-    return round(float(np.corrcoef(ra, rb)[0, 1]), 3)
+    return hround(float(np.corrcoef(ra, rb)[0, 1]), 3)
 
 
 # ---------------- 2028 ----------------
@@ -294,8 +297,8 @@ out = {
         "accelerator_starts_in_window_tf_share_k_p10_p50_p90": pct(acc_win26, 0),
         "k_implied_tf_accelerators_p10_p50_p90": pct(k_tf),
         "k_cal_used_p10_p50_p90": pct(k_cal),
-        "attach_share_of_need": round(float(np.median(attach26 / need26)), 3),
-        "n3_product_gw_2026": round(float(gw_n3_26), 2),
+        "attach_share_of_need": hround(float(np.median(attach26 / need26)), 3),
+        "n3_product_gw_2026": hround(float(gw_n3_26), 2),
     },
     "plan_2027": {
         "plan_gw_p10_p50_p90": pct(plan_gw),
@@ -325,8 +328,8 @@ out = {
         "trackers_with_full_2026_calibration": pct(logic27_full_cal),
         "no_calibration_with_yield_gain_and_valve": pct(logic27_no_cal),
     },
-    "p_ceiling_2027_below_plan": round(float((logic27 < plan_gw).mean()), 3),
-    "p_ceiling_2027_below_46": round(float((logic27 < 46).mean()), 3),
+    "p_ceiling_2027_below_plan": hround(float((logic27 < plan_gw).mean()), 3),
+    "p_ceiling_2027_below_46": hround(float((logic27 < 46).mean()), 3),
     "ceiling_2028_gw_p10_p50_p90": pct(logic28),
     "ai_wafers_2028_k_p10_p50_p90": pct(wafers_28, 0),
     "rank_corr": {"ceiling_2027_with_plan": rank_corr(logic27, plan_gw), "ceiling_2027_with_2028": rank_corr(logic27, logic28)},

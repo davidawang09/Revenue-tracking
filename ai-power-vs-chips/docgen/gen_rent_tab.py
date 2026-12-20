@@ -7,6 +7,9 @@ build_rent.py and build_catalog.py (again).
 """
 import json, re, os, sys
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 HERE = (sys.argv[1].rstrip('/') + '/') if len(sys.argv) > 1 else './'
 R = json.load(open(ROOT + 'supply/rent/out/rent_balance_raw.json'))  # WP76: raw values, so each shown number is rounded once
@@ -17,7 +20,7 @@ BM = json.load(open(ROOT + 'supply/binding_map/out/binding_map.json'))['who_bind
 OLD = open(ROOT + 'docgen/static/rent_tab_sources.md', encoding='utf-8').read()
 
 def h(x, nd=0):
-    return str(Decimal(str(x)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+    return str(hq(Decimal(str(x)), Decimal(1).scaleb(-nd)))
 def b(x):
     return h(x, 1) if abs(x) < 9.95 else "{:,}".format(int(h(x, 0)))
 def pct(x, nd=0):
@@ -49,7 +52,7 @@ W25 = D['ws25_2029_2030']; S25 = W25['standard_dram']; H25 = W25['hbm']; N25 = W
 def pq(x, signed=False):
     # half-up percent; one more digit when the value sits on a rounding edge (x.5)
     v = Decimal(str(x)) * 100
-    nd = 1 if (abs(v).quantize(Decimal('0.1')) % 1) == Decimal('0.5') else 0
+    nd = 1 if (hq(abs(v), Decimal('0.1')) % 1) == Decimal('0.5') else 0
     return sp(x, nd) if signed else pct(x, nd)
 mem_now = GB['memory']['2026']
 mem_ai_now = sum(L[k]['rent_now_in_ai_bill_b'][1] for k in ('memory_dram', 'memory_hbm', 'memory_nand'))
@@ -281,8 +284,8 @@ tw = W['total_effective_k_wpm']
 md.append("| DRAM wafer capacity in use, thousand a month | %s | %s | %s |" % tuple("{:,}".format(int(h(tw[y][1]))) for y in ('2026', '2027', '2028')))
 md.append("| HBM share of the three large makers' wafers | %s | %s | %s |" % tuple(pct(W['hbm_share_of_big3_wafers'][y][1]) for y in ('2026', '2027', '2028')))
 md.append("| Wafers left for standard DRAM, growth | | %s | %s |" % (sp(W['standard_growth']['2027'][1]), sp(W['standard_growth']['2028'][1])))
-md.append("| Standard-DRAM bits made, growth | | %s (%s to %s) | %s (%s to %s) |" % tuple(sp(BT['standard_supply_growth'][y][i], 0) for y in ('2027', '2028') for i in (1, 0, 2)))
-md.append("| Standard-DRAM bits wanted, growth | | %s (%s to %s) | %s (%s to %s) |" % tuple(sp(DM['standard_demand_growth'][y][i], 0) for y in ('2027', '2028') for i in (1, 0, 2)))
+md.append("| Standard-DRAM bits made, growth | | %s (%s to %s) | %s (%s to %s) |" % tuple(pq(BT['standard_supply_growth'][y][i], True) for y in ('2027', '2028') for i in (1, 0, 2)))
+md.append("| Standard-DRAM bits wanted, growth | | %s (%s to %s) | %s (%s to %s) |" % tuple(pq(DM['standard_demand_growth'][y][i], True) for y in ('2027', '2028') for i in (1, 0, 2)))
 md.append("| Bits made against bits wanted | %s (%s to %s) | %s (%s to %s) | %s (%s to %s) |" % tuple(sp(suf['standard_dram'][y][i]) for y in ('2026', '2027', '2028') for i in (1, 0, 2)))
 md.append("| Share of runs that are short | %s | %s | %s |" % tuple(pct(suf['p_short'][y]) for y in ('2026', '2027', '2028')))
 md.append("| NAND: bits made over bits wanted | %s× | %s× | %s× |" % (lr('nand', 2026), lr('nand', 2027), lr('nand', 2028)))
@@ -306,9 +309,10 @@ md.append("| | 2029 | 2030 |\n|---|---|---|")
 md.append("| DRAM wafer capacity in use, thousand a month | %s | %s |" % tuple("{:,}".format(int(h(WF['total_effective_k_wpm'][y][1]))) for y in ('2029', '2030')))
 md.append("| HBM wafers, thousand a month (2028: %s) | %s | %s |" % (("{:,}".format(int(h(W['hbm_k_wpm']['2028'][1]))),) + tuple("{:,}".format(int(h(WF['hbm_k_wpm'][y][1]))) for y in ('2029', '2030'))))
 md.append("| Wafers left for standard DRAM, growth | %s | %s |" % tuple(sp(WF['standard_growth'][y][1]) for y in ('2029', '2030')))
-# WP108: the growths shown at whole percents read the six-decimal twins (rounded once from the raw values)
-md.append("| Standard-DRAM bits on offer at full use, growth | %s (%s to %s) | %s (%s to %s) |" % tuple(sp(S25['supply_full_use_growth_6dp'][y][i], 0) for y in ('2029', '2030') for i in (1, 0, 2)))
-md.append("| Standard-DRAM bits wanted at the year-before price, growth | %s (%s to %s) | %s (%s to %s) |" % tuple(sp(S25['wanted_growth_at_last_price_6dp'][y][i], 0) for y in ('2029', '2030') for i in (1, 0, 2)))
+# WP108: the growths shown at whole percents read the six-decimal twins (rounded once from the raw values);
+# WP110: a growth whose three-decimal store sits on a rounding edge shows one decimal (pq)
+md.append("| Standard-DRAM bits on offer at full use, growth | %s (%s to %s) | %s (%s to %s) |" % tuple(pq(S25['supply_full_use_growth_6dp'][y][i], True) for y in ('2029', '2030') for i in (1, 0, 2)))
+md.append("| Standard-DRAM bits wanted at the year-before price, growth | %s (%s to %s) | %s (%s to %s) |" % tuple(pq(S25['wanted_growth_at_last_price_6dp'][y][i], True) for y in ('2029', '2030') for i in (1, 0, 2)))
 md.append("| Bits on offer against bits wanted | %s (%s to %s) | %s (%s to %s) |" % tuple(sp(S25['on_offer_over_wanted_at_last_price'][y][i]) for y in ('2029', '2030') for i in (1, 0, 2)))
 md.append("| Standard-DRAM contract price, 3Q26 = 1 | %s (%s–%s) | %s (%s–%s) |" % tuple(h(S25['price_vs_3q26']['base'][y][i], 2) for y in ('2029', '2030') for i in (1, 0, 2)))
 md.append("| Standard-DRAM operating margin | %s (%s–%s) | %s (%s–%s) |" % tuple(pq(S25['operating_margin']['base'][y][i]) for y in ('2029', '2030') for i in (1, 0, 2)))

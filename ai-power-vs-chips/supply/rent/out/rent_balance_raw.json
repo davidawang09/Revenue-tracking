@@ -532,7 +532,7 @@
      423.654627
     ],
     "2027": [
-     468.083891,
+     468.083892,
      530.139058,
      600.833233
     ],
@@ -2601,7 +2601,7 @@
    "ledger_state": {
     "transformers": {
      "2026": {
-      "ratio": 3.12,
+      "ratio": 3.13,
       "status": "loose"
      },
      "2027": {
@@ -5320,7 +5320,7 @@
       "ample_slow": 37.279553,
       "caps_slow": 36.20819
      },
-     "weighted_b": 36.690303,
+     "weighted_b": 36.690304,
      "min_b": 36.20819,
      "max_b": 37.279553,
      "base_p50_b": 36.452939
@@ -5382,7 +5382,7 @@
       "ample_slow": 2.739189,
       "caps_slow": 2.352831
      },
-     "weighted_b": 4.510926,
+     "weighted_b": 4.510925,
      "min_b": 2.352831,
      "max_b": 9.203067,
      "base_p50_b": 2.652062
@@ -5396,7 +5396,7 @@
       "ample_slow": 1.296678,
       "caps_slow": 1.234728
      },
-     "weighted_b": 1.262606,
+     "weighted_b": 1.262605,
      "min_b": 1.234728,
      "max_b": 1.296678,
      "base_p50_b": 1.249106
@@ -5572,7 +5572,7 @@
       "ample_slow": 9.394474,
       "caps_slow": 9.394474
      },
-     "weighted_b": 7.287786,
+     "weighted_b": 7.287785,
      "min_b": 6.153415,
      "max_b": 9.394474,
      "base_p50_b": 6.153415
@@ -5624,7 +5624,7 @@
       "ample_slow": 5.83869,
       "caps_slow": 5.83869
      },
-     "weighted_b": 6.791777,
+     "weighted_b": 6.791776,
      "min_b": 5.83869,
      "max_b": 7.304977,
      "base_p50_b": 7.307282
@@ -5686,7 +5686,7 @@
       "ample_slow": 12.509808,
       "caps_slow": 12.509808
      },
-     "weighted_b": 9.998874,
+     "weighted_b": 9.998873,
      "min_b": 8.646832,
      "max_b": 12.509808,
      "base_p50_b": 8.467552
@@ -6181,7 +6181,7 @@
     2.061854,
     2.511472
    ],
-   "p50_against_optics_rent_now": 0.467619,
+   "p50_against_optics_rent_now": 0.464708,
    "parts": [
     {
      "who": "Corning Optical Communications",

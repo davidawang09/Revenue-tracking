@@ -57,6 +57,9 @@ import itertools
 import json
 import os
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.getcwd()
 
@@ -67,7 +70,7 @@ def J(p):
 
 
 def r(x, n=3):
-    return float(Decimal(str(x)).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(str(x)), Decimal(1).scaleb(-n)))
 
 
 S = J("supply/dram/inputs/memory_street.json")

@@ -10,6 +10,9 @@ import json
 import sys
 
 import openpyxl
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 src, out = sys.argv[1:3]
 wb = openpyxl.load_workbook(src, read_only=True, data_only=True)
@@ -32,6 +35,6 @@ json.dump({
     "month": "%d-%02d" % last,
     "us_total": total,
     "states": dict(sorted(states.items())),
-    "share": {s: round(c / total, 5) for s, c in sorted(states.items())},
+    "share": {s: hround(c / total, 5) for s, c in sorted(states.items())},
 }, open(out, "w"), indent=1)
-print("month", last, "states", len(states), "total", total, "TX share", round(states.get("TX", 0) / total, 4))
+print("month", last, "states", len(states), "total", total, "TX share", hround(states.get("TX", 0) / total, 4))

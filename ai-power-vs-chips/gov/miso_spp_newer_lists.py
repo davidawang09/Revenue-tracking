@@ -25,6 +25,9 @@ path, each NERC quote is checked against its page (needs pdftotext). Writes the 
 import sys, os, re, json, subprocess
 from decimal import Decimal, ROUND_HALF_UP
 import pandas as pd
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_p, out_p, nerc_p, eia_p, eia_inp_p, eia_dir = sys.argv[1:7]
 pdf_p = sys.argv[7] if len(sys.argv) > 7 else None
@@ -35,7 +38,7 @@ EI = json.load(open(eia_inp_p, encoding="utf-8"))
 
 
 def q(x, nd=1):
-    return float(Decimal(str(x)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(str(x)), Decimal(1).scaleb(-nd)))
 
 
 def gwf(x, nd=1):
@@ -173,37 +176,39 @@ def inwin(d, w):
     return d[m]
 
 
-EIA = {}
+EIA, RATED_RAW = {}, {}                       # RATED_RAW: rated MW before rounding; the cases add raw parts (round once)
 for r in REGS:
     d = df[df["region"] == r]
     firm = d[d["group"].isin(FIRM) & ~d["dedicated"]]
     sto = d[d["group"] == "storage"]
     fn, sn = firm[firm["new"]], sto[sto["new"]]
     e = {"by_window_mw": {}, "listed_mw": {}, "rated_mw": {}, "status_mw": {}}
+    RATED_RAW[r] = {}
     for w in W:
         fw, sw = inwin(firm, w), inwin(sto, w)
         e["by_window_mw"][w] = {
-            "firm_shared_mw": round(float(fw["SMW"].sum()), 1),
-            "firm_shared_new_mw": round(float(fw.loc[fw["new"], "SMW"].sum()), 1),
-            "firm_shared_new_by_group_mw": {g: round(float(fw.loc[fw["new"] & (fw["group"] == g), "SMW"].sum()), 1) for g in FIRM},
-            "firm_shared_new_by_status_mw": {s: round(float(fw.loc[fw["new"] & (fw["scls"] == s), "SMW"].sum()), 1) for s in ST["order"]},
-            "storage_mw": round(float(sw["SMW"].sum()), 1),
-            "storage_new_mw": round(float(sw.loc[sw["new"], "SMW"].sum()), 1),
-            "solar_new_mw": round(float(inwin(d[(d["group"] == "solar") & d["new"]], w)["SMW"].sum()), 1)}
-    e["firm_dedicated_mw"] = round(float(d.loc[d["group"].isin(FIRM) & d["dedicated"], "SMW"].sum()), 1)
+            "firm_shared_mw": hround(float(fw["SMW"].sum()), 1),
+            "firm_shared_new_mw": hround(float(fw.loc[fw["new"], "SMW"].sum()), 1),
+            "firm_shared_new_by_group_mw": {g: hround(float(fw.loc[fw["new"] & (fw["group"] == g), "SMW"].sum()), 1) for g in FIRM},
+            "firm_shared_new_by_status_mw": {s: hround(float(fw.loc[fw["new"] & (fw["scls"] == s), "SMW"].sum()), 1) for s in ST["order"]},
+            "storage_mw": hround(float(sw["SMW"].sum()), 1),
+            "storage_new_mw": hround(float(sw.loc[sw["new"], "SMW"].sum()), 1),
+            "solar_new_mw": hround(float(inwin(d[(d["group"] == "solar") & d["new"]], w)["SMW"].sum()), 1)}
+    e["firm_dedicated_mw"] = hround(float(d.loc[d["group"].isin(FIRM) & d["dedicated"], "SMW"].sum()), 1)
     f30 = fn[fn["pm"] <= mi(2030, SM)]
-    e["new_firm_by_july_2030_at_running_plants_mw"] = round(float(f30.loc[f30["pid"].isin(PLANTS_OP), "SMW"].sum()), 1)
-    e["new_firm_by_july_2030_at_plants_with_coal_to_retire_mw"] = round(float(f30.loc[f30["pid"].isin(PLANTS_COAL_RET), "SMW"].sum()), 1)
-    e["firm_new_overdue_mw"] = round(float(fn.loc[fn["pm"] <= LIST_MONTH, "SMW"].sum()), 1)
+    e["new_firm_by_july_2030_at_running_plants_mw"] = hround(float(f30.loc[f30["pid"].isin(PLANTS_OP), "SMW"].sum()), 1)
+    e["new_firm_by_july_2030_at_plants_with_coal_to_retire_mw"] = hround(float(f30.loc[f30["pid"].isin(PLANTS_COAL_RET), "SMW"].sum()), 1)
+    e["firm_new_overdue_mw"] = hround(float(fn.loc[fn["pm"] <= LIST_MONTH, "SMW"].sum()), 1)
     for y in YRS:
         hi = mi(int(y), SM)
         f_, s_ = fn[fn["pm"] <= hi], sn[sn["pm"] <= hi]
         near = mi(int(y) - 1, SM)                # dated in the 12 months to July of the summer
         def rated(x, kind):
             return float(sum(x["SMW"].iloc[i] * (R_NEAR if x["pm"].iloc[i] > near else R_FAR)[kind][x["scls"].iloc[i]] for i in range(len(x))))
-        e["listed_mw"][y] = {"firm": round(float(f_["SMW"].sum()), 1), "storage": round(float(s_["SMW"].sum()), 1)}
-        e["rated_mw"][y] = {"firm": round(rated(f_, "firm_by_status"), 1), "storage": round(rated(s_, "storage_by_status"), 1)}
-        e["status_mw"][y] = {s: round(float(f_.loc[f_["scls"] == s, "SMW"].sum()), 1) for s in ST["order"]}
+        e["listed_mw"][y] = {"firm": hround(float(f_["SMW"].sum()), 1), "storage": hround(float(s_["SMW"].sum()), 1)}
+        RATED_RAW[r][y] = {"firm": rated(f_, "firm_by_status"), "storage": rated(s_, "storage_by_status")}
+        e["rated_mw"][y] = {k: hround(v, 1) for k, v in RATED_RAW[r][y].items()}
+        e["status_mw"][y] = {s: hround(float(f_.loc[f_["scls"] == s, "SMW"].sum()), 1) for s in ST["order"]}
         assert abs(e["listed_mw"][y]["firm"] - I["eia_check"][r][y]) < 0.05, ("EIA totals moved; re-read the sentences", r, y, e["listed_mw"][y])
     EIA[r] = e
 assert all(EIA[r]["firm_dedicated_mw"] == 0.0 for r in REGS), "a campus-dedicated unit is on the MISO or SPP list; re-read"
@@ -229,7 +234,7 @@ for r in REGS:
 
 
 def adds(r, y, mode, credit, storage=True):
-    v = EIA[r]["rated_mw" if mode == "rates" else "listed_mw"][y]
+    v = RATED_RAW[r][y] if mode == "rates" else EIA[r]["listed_mw"][y]   # listed MW are sums of 1-decimal MW: exact
     return (v["firm"] + (v["storage"] * credit if storage else 0.0)) / 1000.0
 
 
@@ -266,15 +271,15 @@ for r in REGS:
         for y in YRS:
             r50, r90 = fn(r, y, "p50"), fn(r, y, "p90")
             RAW[r][key][y] = {"p50": r50, "p90": r90}
-            c["room_on_our_path_gw"][y] = {"p50": round(r50, 4), "p90": round(r90, 4)}
+            c["room_on_our_path_gw"][y] = {"p50": hround(r50, 4), "p90": hround(r90, 4)}
             c["state"][y] = {"p50": state(r50), "p90": state(r90)}
         c["first_summer_short"] = {p: next((int(y) for y in YRS if c["state"][y][p] == "short"), None) for p in ("p50", "p90")}
         res[r][key] = c
 credit_raw = {r: {k: {y: room(r, y, "nerc", "p50") + adds(r, y, "listed", SC[k]) for y in YRS} for k in ("low", "central", "high")} for r in REGS}
-overlap_raw = {r: {y: {p: room(r, y, "nerc", p) + max(EIA[r]["rated_mw"][y]["firm"] - T1[r]["rise_after_2028_mw"][y], 0.0) / 1000.0 for p in ("p50", "p90")} for y in YRS} for r in REGS}
-credit_range = {r: {k: {y: round(v, 4) for y, v in credit_raw[r][k].items()} for k in credit_raw[r]} for r in REGS}
-overlap_rule = {r: {y: {p: round(v, 4) for p, v in overlap_raw[r][y].items()} for y in YRS} for r in REGS}
-breakeven = {r: {y: {p: round(max(-room(r, y, "nerc", p), 0.0), 2) for p in ("p50", "p90")} for y in YRS} for r in REGS}
+overlap_raw = {r: {y: {p: room(r, y, "nerc", p) + max(RATED_RAW[r][y]["firm"] - T1[r]["rise_after_2028_mw"][y], 0.0) / 1000.0 for p in ("p50", "p90")} for y in YRS} for r in REGS}
+credit_range = {r: {k: {y: hround(v, 4) for y, v in credit_raw[r][k].items()} for k in credit_raw[r]} for r in REGS}
+overlap_rule = {r: {y: {p: hround(v, 4) for p, v in overlap_raw[r][y].items()} for y in YRS} for r in REGS}
+breakeven = {r: {y: {p: hround(max(-room(r, y, "nerc", p), 0.0), 2) for p in ("p50", "p90")} for y in YRS} for r in REGS}
 
 # ---------- checks: each one guards a sentence below ----------
 for r in REGS:
@@ -296,7 +301,7 @@ assert abs(overlap_raw["MISO"]["2029"]["p50"] - RAW["MISO"]["nerc"]["2029"]["p50
 assert overlap_raw["MISO"]["2030"]["p50"] < -TOL and overlap_raw["SPP"]["2030"]["p90"] < -TOL, "re-read the overlap-rule sentence"
 for r in REGS:                                  # the not-started share of the new firm units dated by July 2030
     st = EIA[r]["status_mw"]["2030"]
-    EIA[r]["not_started_share_2030"] = round(st["not_started"] / sum(st.values()), 4)
+    EIA[r]["not_started_share_2030"] = hround(st["not_started"] / sum(st.values()), 4)
 assert EIA["MISO"]["not_started_share_2030"] > 0.8 and EIA["SPP"]["not_started_share_2030"] > 0.7, "re-read the not-started sentences"
 mw30 = {r: EIA[r]["by_window_mw"] for r in REGS}
 for r in REGS:                                  # shown parts add to the shown total (GW, 2 decimals)
@@ -342,8 +347,8 @@ out = {
                      for r in REGS},
     "nerc_tier1": T1,
     "rates": {"near": R_NEAR, "far": R_FAR, "storage_credit": SC, "basis": I["rates"]["_basis"]},
-    "adds_gw": {r: {y: {"listed": round(adds(r, y, "listed", SC["central"]), 2), "rates": round(adds(r, y, "rates", SC["central"]), 2),
-                        "rates_firm_only": round(adds(r, y, "rates", SC["central"], storage=False), 2), "expedited_upper_bound": round(expedited(r, y), 2)} for y in YRS} for r in REGS},
+    "adds_gw": {r: {y: {"listed": hround(adds(r, y, "listed", SC["central"]), 2), "rates": hround(adds(r, y, "rates", SC["central"]), 2),
+                        "rates_firm_only": hround(adds(r, y, "rates", SC["central"], storage=False), 2), "expedited_upper_bound": hround(expedited(r, y), 2)} for y in YRS} for r in REGS},
     "cases": res,
     "breakeven_gw": breakeven,
     "listed_storage_credit_range_p50_gw": credit_range,
@@ -353,7 +358,7 @@ mx = lambda r, w: EIA[r]["by_window_mw"][w]
 x_listed = -rg("MISO", "listed", "2030", "p90")                        # more firm MW (GW) needed, as dated
 x_rates = -rg("MISO", "rates", "2030", "p90") / R_NEAR["firm_by_status"]["not_started"]   # at the near not-started rate
 assert x_listed > 0 and x_rates > x_listed
-out["more_firm_needed_for_miso_2030_p90_gw"] = {"as_dated": round(x_listed, 4), "at_rates_not_started": round(x_rates, 4)}
+out["more_firm_needed_for_miso_2030_p90_gw"] = {"as_dated": hround(x_listed, 4), "at_rates_not_started": hround(x_rates, 4)}
 m_new30 = EIA["MISO"]["listed_mw"]["2030"]["firm"] / 1000.0
 s_new30 = EIA["SPP"]["listed_mw"]["2030"]["firm"] / 1000.0
 out["reading"] = [

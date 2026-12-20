@@ -27,6 +27,10 @@ import sys
 
 import numpy as np
 
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MARK = "\nout = {\n"
 
@@ -203,7 +207,7 @@ def main(inp_path, out_dir):
         fh.write("\n")
 
     def f(x, nd=1):
-        return f"{x:,.{nd}f}"
+        return f"{hround(x, nd):,.{nd}f}"
 
     def tr(t, nd=1):
         return f"{f(t[1], nd)} ({f(t[0], nd)}-{f(t[2], nd)})"

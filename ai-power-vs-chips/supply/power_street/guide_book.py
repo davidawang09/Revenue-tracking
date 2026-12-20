@@ -53,6 +53,9 @@ import json
 import math
 import os
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.getcwd()
 
@@ -63,12 +66,12 @@ def J(p):
 
 
 def r4(x):
-    return None if x is None else round(float(x), 4)
+    return None if x is None else hround(float(x), 4)
 
 
 def hu(x, nd=0):
     """Half-up, once, from the raw value."""
-    return float(Decimal(str(x)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(str(x)), Decimal(1).scaleb(-nd)))
 
 
 CGR = J("recon/out/capex_guide_reading.json")
@@ -156,7 +159,7 @@ RW = RB["worlds"]["worlds"]
 check("the prior group means are the rent model's world chip paths (to its 0.1 GW rounding)",
       all(abs(GM0[y]["caps" if w.startswith("caps") else "ample"] - RW[w]["chip_global_p50_gw"][str(y)]) < 0.0501
           for w in WORLDS for y in (2027, 2028)),
-      {w: {str(y): [round(GM0[y]["caps" if w.startswith("caps") else "ample"], 2), RW[w]["chip_global_p50_gw"][str(y)]]
+      {w: {str(y): [hround(GM0[y]["caps" if w.startswith("caps") else "ample"], 2), RW[w]["chip_global_p50_gw"][str(y)]]
            for y in (2027, 2028)} for w in WORLDS})
 
 

@@ -24,6 +24,23 @@ shows the results when the grades here match its own).
 Usage: python3 sites/arrival_rates.py
 """
 import json, os, sys, time
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -37,7 +54,7 @@ t0 = time.time()
 L = json.load(open(LEDGER, encoding="utf-8")); R = json.load(open(INP, encoding="utf-8"))
 G = json.load(open(G_RES, encoding="utf-8")); RC = json.load(open(RECON, encoding="utf-8"))
 GR = {2027: L["evidence_2027"]["grades"], 2028: L["evidence_2028"]["grades"]}
-T = {y: round(sum(GR[y][g]["total_gw"] for g in "1234"), 3) for y in GR}
+T = {y: hround(sum(GR[y][g]["total_gw"] for g in "1234"), 3) for y in GR}
 base_rows = {r["year"]: r for r in G["base"]}
 assert abs(T[2027] - base_rows[2027]["total_on"][1]) < 0.06 and abs(T[2028] - base_rows[2028]["total_on"][1]) < 0.06, (T, "the grades do not add to the model's power")
 T29 = base_rows[2029]["total_on"][1]
@@ -61,7 +78,7 @@ def delivered(y, r, keep_grid_g3=False):
          "2": g["2"]["grid_gw"] * r["g2_grid"] + g["2"]["onsite_gw"] * r["g2_onsite"],
          "3": g3_grid + g["3"]["onsite_gw"] * r["g3"] * lead,
          "4": g["4"]["total_gw"] * r["g4"] * lead}
-    return {k: round(v, 3) for k, v in d.items()}
+    return {k: kr(v, 3) for k, v in d.items()}
 
 
 H = gap_head.load()
@@ -80,7 +97,7 @@ for c in R["cases"]:
         if "carry_in" in c:
             r["carry_in"] = c["carry_in"]
         d27 = delivered(2027, r, c.get("keep_grid_g3", False)); d28 = delivered(2028, r, c.get("keep_grid_g3", False))
-        own27 = sum(d27.values()); own28 = sum(d28.values())
+        own27 = sum(unr(v) for v in d27.values()); own28 = sum(unr(v) for v in d28.values())
         slip27 = T[2027] - own27; slip28 = T[2028] - own28
         carry = r["carry_in"] * slip27
         k27 = own27 / T[2027]; k28 = (own28 + carry) / T[2028]
@@ -90,17 +107,17 @@ for c in R["cases"]:
     for ch, ck in CW.items():
         cell[ch] = summarize(simulate(variant(power_mult=pm, **ck)))
     o = cell["ours"]
-    row = dict(id=c["id"], text=c["text"], rates=r, k=[1.0, round(k27, 4), round(k28, 4), round(k29, 4), 1.0],
+    row = dict(id=c["id"], text=c["text"], rates=r, k=[1.0, hround(k27, 4), hround(k28, 4), hround(k29, 4), 1.0],
                delivered_by_grade={"2027": d27, "2028": d28},
-               slip_2027_gw=round(slip27, 2), carry_in_gw=round(carry, 2), slip_2028_gw=round(slip28, 2),
-               power_gw={"2027": round(k27 * T[2027], 2), "2028": round(k28 * T[2028], 2)})
+               slip_2027_gw=hround(slip27, 2), carry_in_gw=hround(carry, 2), slip_2028_gw=hround(slip28, 2),
+               power_gw={"2027": hround(k27 * T[2027], 2), "2028": hround(k28 * T[2028], 2)})
     for t, y in ((1, "2027"), (2, "2028")):
         row[y] = dict(total_on=o[t]["total_on"], power_ai=o[t]["power_ai"], chip_us=o[t]["chip_us"],
                       p_year={ch: cell[ch][t]["p_chips_bind"] for ch in CW},
                       p_counting_stocks={ch: cell[ch][t]["p_idle_power_end"] for ch in CW},
                       idle_chips_end=o[t]["idle_chips_end"], idle_power_end=o[t]["idle_power_end"])
-        row[y]["p_year"]["blend"] = round(sum(WCH[ch] * row[y]["p_year"][ch] for ch in CW), 3)
-        row[y]["p_counting_stocks"]["blend"] = round(sum(WCH[ch] * row[y]["p_counting_stocks"][ch] for ch in CW), 3)
+        row[y]["p_year"]["blend"] = hround(sum(WCH[ch] * row[y]["p_year"][ch] for ch in CW), 3)
+        row[y]["p_counting_stocks"]["blend"] = hround(sum(WCH[ch] * row[y]["p_counting_stocks"][ch] for ch in CW), 3)
     # the gap model's rows for 2026-2030 in each chip path (WORKPLAN row 37): the credit model runs its steps on them
     row["gap_rows"] = {ch: [{k: rr[k] for k in GAP_ROW_KEYS} for rr in cell[ch]] for ch in CW}
     cases.append(row)
@@ -131,7 +148,7 @@ for t, y in ((1, "2027"), (2, "2028")):
         acc += w
         if med is None and acc >= 0.5:
             med = v
-    mix[y] = dict(weighted_mean_gw=round(sum(paths[k][t] * wp[k] for k in wp), 2), weighted_median_gw=med)
+    mix[y] = dict(weighted_mean_gw=hround(sum(paths[k][t] * wp[k] for k in wp), 2), weighted_median_gw=med)
 
 res = dict(
     about=("On-time base rates for the model's 2027 and 2028 power, by evidence grade (WORKPLAN row 36). Rates and sources: "

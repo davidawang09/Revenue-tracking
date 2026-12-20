@@ -24,6 +24,9 @@ Storage: 4 decimals (the rounding rule of WP93). Text is built from the raw valu
 import json, math, sys
 from decimal import Decimal, ROUND_HALF_UP
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 db_path, gap_path, recon_path, model_path, out_path, md_path = sys.argv[1:7]
 DB = json.load(open(db_path, encoding="utf-8"))
@@ -51,7 +54,7 @@ class Stored(float):
 def r4(x):
     if x is None:
         return None
-    s = Stored(round(float(x) + 0.0, 4))
+    s = Stored(hround(float(x) + 0.0, 4))
     s.raw = getattr(x, "raw", float(x))
     return s
 
@@ -173,8 +176,8 @@ for p, pk in _pw.items():
         binds = r["gap"] < 0
         for t in range(5):
             ref = CELLS[p][c][t]
-            got = [round(float(binds[:, t].mean()), 3), round(float(np.percentile(r["total_on"][:, t], 50)), 1),
-                   round(float(np.percentile(r["chip_global"][:, t], 50)), 1)]
+            got = [hround(float(binds[:, t].mean()), 3), hround(float(np.percentile(r["total_on"][:, t], 50)), 1),
+                   hround(float(np.percentile(r["chip_global"][:, t], 50)), 1)]
             want = [ref["p_chips_bind"], ref["total_on"][1], ref["chip_global"][1]]
             assert got == want, (p, c, YEARS[t], got, want)
         CHECK.append(p + "/" + c)
@@ -341,7 +344,7 @@ def _raw(x):
 
 
 def _hu(d, places):
-    q = d.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+    q = hq(d, Decimal(1).scaleb(-places))
     return abs(q) if q == 0 else q
 
 

@@ -38,6 +38,9 @@ range, levered and equity-funded buyers at the top, and the 2027 capex scale tha
 """
 import json, math, sys
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, chip_path, hbm_path, out_path = sys.argv[1:5]
 P = json.load(open(inp_path))
@@ -77,7 +80,7 @@ def two_piece(z, p10, p50, p90):
 
 
 def pct(x, nd=1):
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 B = P["buyers"]
@@ -243,7 +246,7 @@ groups = {
 split = {}
 for y in ("2026", "2027", "2028"):
     tot = R["gw_raw"][y]
-    split[y] = {g: round(float(np.median(sum(R["gw_b"][(b, y)] for b in bs) / tot)), 3) for g, bs in groups.items()}
+    split[y] = {g: hround(float(np.median(sum(R["gw_b"][(b, y)] for b in bs) / tot)), 3) for g, bs in groups.items()}
 
 # ---------------- tornado on the 2027 money ceiling (p50) ----------------
 base_p50 = float(np.median(money27))
@@ -253,7 +256,7 @@ torn = []
 def tornado(label, pin_lo, pin_hi):
     lo = float(np.median(run(U, Upr, pin_lo)["money"]["2027"]))
     hi = float(np.median(run(U, Upr, pin_hi)["money"]["2027"]))
-    torn.append({"input": label, "at_low": round(lo, 1), "at_high": round(hi, 1), "swing": round(abs(hi - lo), 1)})
+    torn.append({"input": label, "at_low": hround(lo, 1), "at_high": hround(hi, 1), "swing": hround(abs(hi - lo), 1)})
 
 
 hyp = ["Alphabet", "Amazon", "Microsoft", "Meta", "Oracle"]
@@ -291,12 +294,12 @@ def case_stats(r):
     return {
         "ai_it_spend_2027_calibrated_b_p10_p50_p90": pct(r["spend"]["2027"] * kk, 0),
         "money_2027_gw_p10_p50_p90": pct(m27), "money_2028_gw_p10_p50_p90": pct(m28),
-        "p_money_below_physical_2027": round(float((m27 < phys27).mean()), 3),
-        "p_money_below_capacity_2028": round(float((m28 < cap28).mean()), 3),
-        "chips_2027_with_money_cap_p50": round(float(np.median(np.minimum(chip27, m27))), 1),
-        "chips_2028_with_money_cap_p50": round(float(np.median(np.minimum(cap28, m28))), 1),
+        "p_money_below_physical_2027": hround(float((m27 < phys27).mean()), 3),
+        "p_money_below_capacity_2028": hround(float((m28 < cap28).mean()), 3),
+        "chips_2027_with_money_cap_p50": hround(float(np.median(np.minimum(chip27, m27))), 1),
+        "chips_2028_with_money_cap_p50": hround(float(np.median(np.minimum(cap28, m28))), 1),
         "nvidia_revenue_buyers_fund_2027_b_p10_p50_p90": pct(nvr, 0),
-        "p_nvidia_guide_above_funded": round(float((nv_guide > nvr).mean()), 3),
+        "p_nvidia_guide_above_funded": hround(float((nv_guide > nvr).mean()), 3),
     }
 
 
@@ -344,10 +347,10 @@ for _ in range(30):
 f_nv = 0.5 * (lo_f + hi_f)
 rr = run(U, Upr, None, {("*", "2027"): f_nv})
 fund_guide = {
-    "capex_scale_on_all_2027_buyers": round(f_nv, 3),
-    "ai_it_spend_2027_calibrated_b_p50": round(float(np.median(rr["spend"]["2027"] * rr["k"])), 0),
-    "money_2027_gw_p50": round(float(np.median(rr["money"]["2027"])), 1),
-    "p_money_below_physical_2027": round(float((rr["money"]["2027"] < phys27).mean()), 3),
+    "capex_scale_on_all_2027_buyers": hround(f_nv, 3),
+    "ai_it_spend_2027_calibrated_b_p50": hround(float(np.median(rr["spend"]["2027"] * rr["k"])), 0),
+    "money_2027_gw_p50": hround(float(np.median(rr["money"]["2027"])), 1),
+    "p_money_below_physical_2027": hround(float((rr["money"]["2027"] < phys27).mean()), 3),
     "note": "every buyer's 2027 capex scaled by this factor at unchanged shares, mix and prices",
 }
 
@@ -372,12 +375,12 @@ w2 = gw_mean("2027", "2027", "2026", "2026")
 w3 = gw_mean("2027", "2027", "2027", "2026")
 w4 = gw_mean("2027", "2027", "2027", "2027")
 waterfall27 = [
-    {"step": "2026 shipments (calibration)", "gw": round(w0, 1)},
-    {"step": "Capex growth 2026 -> 2027", "delta_gw": round(w1 - w0, 1)},
-    {"step": "Change in AI-IT share of capex", "delta_gw": round(w2 - w1, 1)},
-    {"step": "Shift to custom chips and AMD", "delta_gw": round(w3 - w2, 1)},
-    {"step": "Higher price per GW (Rubin, HBM, wafers, DRAM)", "delta_gw": round(w4 - w3, 1)},
-    {"step": "2027 money ceiling (mean)", "gw": round(w4, 1)},
+    {"step": "2026 shipments (calibration)", "gw": hround(w0, 1)},
+    {"step": "Capex growth 2026 -> 2027", "delta_gw": hround(w1 - w0, 1)},
+    {"step": "Change in AI-IT share of capex", "delta_gw": hround(w2 - w1, 1)},
+    {"step": "Shift to custom chips and AMD", "delta_gw": hround(w3 - w2, 1)},
+    {"step": "Higher price per GW (Rubin, HBM, wafers, DRAM)", "delta_gw": hround(w4 - w3, 1)},
+    {"step": "2027 money ceiling (mean)", "gw": hround(w4, 1)},
 ]
 
 blended = {y: R["spend"][y] / R["gw_raw"][y] for y in YEARS}
@@ -407,18 +410,18 @@ out = {
     "custom_hbm_cost_per_gw_b": {y: pct(pz["custom_hbm"][y], 2) for y in YEARS},
     "blended_price_per_gw_b": {y: pct(blended[y]) for y in YEARS},
     "ai_it_spend_b": {y: {"raw": pct(R["spend"][y], 0), "calibrated": pct(R["spend"][y] * k, 0)} for y in YEARS},
-    "ai_it_spend_by_buyer_p50_b": {y: {b: round(float(np.median(R["spend_b"][(b, y)])), 1) for b in names} for y in YEARS},
-    "ai_it_spend_by_buyer_calibrated_p50_b": {y: {b: round(float(np.median(k * R["spend_b"][(b, y)])), 1) for b in names} for y in YEARS},
+    "ai_it_spend_by_buyer_p50_b": {y: {b: hround(float(np.median(R["spend_b"][(b, y)])), 1) for b in names} for y in YEARS},
+    "ai_it_spend_by_buyer_calibrated_p50_b": {y: {b: hround(float(np.median(k * R["spend_b"][(b, y)])), 1) for b in names} for y in YEARS},
     "money_gw": {y: pct(R["money"][y]) for y in YEARS},
     "money_gw_by_platform": {y: {p: pct(k * R["gw_p"][(p, y)]) for p in ("nvidia", "custom", "amd")} for y in YEARS},
-    "money_gw_by_buyer_p50": {y: {b: round(float(np.median(k * R["gw_b"][(b, y)])), 2) for b in names} for y in YEARS},
+    "money_gw_by_buyer_p50": {y: {b: hround(float(np.median(k * R["gw_b"][(b, y)])), 2) for b in names} for y in YEARS},
     "funding_split_of_gw": split,
     "y2027": {
         "money_gw_p10_p50_p90": pct(money27),
         "lowest_physical_ceiling_p10_p50_p90": pct(phys27),
         "chips_v41_p10_p50_p90": pct(chip27),
-        "p_money_below_physical": round(float((money27 < phys27).mean()), 3),
-        "p_money_below_chips_v41": round(float((money27 < chip27).mean()), 3),
+        "p_money_below_physical": hround(float((money27 < phys27).mean()), 3),
+        "p_money_below_chips_v41": hround(float((money27 < chip27).mean()), 3),
         "chips_with_money_cap_p10_p50_p90": pct(chips27_with_money),
         "spend_needed_for_physical_ceiling_b_p10_p50_p90": pct(need27, 0),
         "spend_needed_for_v41_chips_b_p10_p50_p90": pct(need27_chip, 0),
@@ -429,14 +432,14 @@ out = {
         "nvidia_fy28_guide_dc_b_p10_p50_p90": pct(nv_guide, 0),
         "nvidia_revenue_buyers_fund_b_p10_p50_p90": pct(nv_rev_implied, 0),
         "nvidia_guide_minus_funded_b_p10_p50_p90": pct(nv_gap, 0),
-        "p_nvidia_guide_above_funded": round(float((nv_gap > 0).mean()), 3),
+        "p_nvidia_guide_above_funded": hround(float((nv_gap > 0).mean()), 3),
         "waterfall_means": waterfall27,
-        "tornado_p50": {"base_p50": round(base_p50, 1), "rows": torn},
+        "tornado_p50": {"base_p50": hround(base_p50, 1), "rows": torn},
     },
     "y2028": {
         "money_gw_p10_p50_p90": pct(money28),
         "capacity_ceiling_p10_p50_p90": pct(cap28),
-        "p_money_below_capacity": round(float((money28 < cap28).mean()), 3),
+        "p_money_below_capacity": hround(float((money28 < cap28).mean()), 3),
         "chips_with_money_cap_p10_p50_p90": pct(chips28_with_money),
         "model_v41_2028_p10_p50_p90": pct(model28),
         "money_growth_2028_over_2027_p10_p50_p90": pct(money28 / money27, 3),
@@ -449,7 +452,7 @@ out = {
     "for_chip_model": {
         "ceiling_2027": pct(money27, 2),
         "ceiling_2028": pct(money28, 2),
-        "rho_2027_2028": round(float(2 * math.sin(math.pi * spearman(money27, money28) / 6)), 3),
+        "rho_2027_2028": hround(float(2 * math.sin(math.pi * spearman(money27, money28) / 6)), 3),
         "note": "copy into the 'money' block of model/inputs/chip_inputs_v4.json (p10, p50, p90; rho = Gaussian-copula correlation from the Spearman rank correlation)",
     },
 }
@@ -588,7 +591,7 @@ def ws21_block(W):
 
     def trip(x, nd=3):
         p10, p50, p90 = np.percentile(x, [10, 50, 90])
-        return [round(float(p50), nd), round(float(p10), nd), round(float(p90), nd)]
+        return [hround(float(p50), nd), hround(float(p10), nd), hround(float(p90), nd)]
 
     def total_capex(r, y, bs=None):
         return sum(r["capex"][(b, y)] for b in (bs or names))
@@ -630,12 +633,12 @@ def ws21_block(W):
     w2 = gw_mean("2030", "2030", "2028", "2028")
     w3 = gw_mean("2030", "2030", "2030", "2028")
     w4 = gw_mean("2030", "2030", "2030", "2030")
-    waterfall = [{"step": "2028 money ceiling (mean)", "gw": round(w0, 1)},
-                 {"step": "Capex growth 2028 -> 2030", "delta_gw": round(w1 - w0, 1)},
-                 {"step": "Change in AI-IT share of capex", "delta_gw": round(w2 - w1, 1)},
-                 {"step": "Shift to custom chips and AMD", "delta_gw": round(w3 - w2, 1)},
-                 {"step": "Price per GW (new generations less memory deflation)", "delta_gw": round(w4 - w3, 1)},
-                 {"step": "2030 money (mean)", "gw": round(w4, 1)}]
+    waterfall = [{"step": "2028 money ceiling (mean)", "gw": hround(w0, 1)},
+                 {"step": "Capex growth 2028 -> 2030", "delta_gw": hround(w1 - w0, 1)},
+                 {"step": "Change in AI-IT share of capex", "delta_gw": hround(w2 - w1, 1)},
+                 {"step": "Shift to custom chips and AMD", "delta_gw": hround(w3 - w2, 1)},
+                 {"step": "Price per GW (new generations less memory deflation)", "delta_gw": hround(w4 - w3, 1)},
+                 {"step": "2030 money (mean)", "gw": hround(w4, 1)}]
 
     # tornado on 2030 money (p50) and on 2029 growth
     base30 = float(np.median(m30))
@@ -643,10 +646,10 @@ def ws21_block(W):
     def tor(label, lo_pin, hi_pin):
         a, b_ = run21(lo_pin), run21(hi_pin)
         torn.append({"input": label,
-                     "money_2030_at_low": round(float(np.median(a["money"]["2030"])), 1),
-                     "money_2030_at_high": round(float(np.median(b_["money"]["2030"])), 1),
-                     "swing_gw": round(abs(float(np.median(b_["money"]["2030"])) - float(np.median(a["money"]["2030"]))), 1),
-                     "growth_2029_low_high": [round(float(np.median(a["growth"]["2029"])), 3), round(float(np.median(b_["growth"]["2029"])), 3)]})
+                     "money_2030_at_low": hround(float(np.median(a["money"]["2030"])), 1),
+                     "money_2030_at_high": hround(float(np.median(b_["money"]["2030"])), 1),
+                     "swing_gw": hround(abs(float(np.median(b_["money"]["2030"])) - float(np.median(a["money"]["2030"]))), 1),
+                     "growth_2029_low_high": [hround(float(np.median(a["growth"]["2029"])), 3), hround(float(np.median(b_["growth"]["2029"])), 3)]})
     zq = 1.2816
     tor("AI capex cycle factor (p10 / p90)", {"cycle": -zq}, {"cycle": zq})
     tor("Lab revenue factor (p10 / p90)", {"lab": -zq}, {"lab": zq})
@@ -662,10 +665,10 @@ def ws21_block(W):
     def stats(r):
         return {"growth_2029": trip(r["growth"]["2029"]), "growth_2030": trip(r["growth"]["2030"]),
                 "money_gw_2029_p10_p50_p90": pct(r["money"]["2029"]), "money_gw_2030_p10_p50_p90": pct(r["money"]["2030"]),
-                "ai_it_spend_2030_calibrated_b_p50": round(float(np.median(k * r["spend"]["2030"])), 0),
+                "ai_it_spend_2030_calibrated_b_p50": hround(float(np.median(k * r["spend"]["2030"])), 0),
                 "capex_all_buyers_2030_b_p10_p50_p90": pct(total_capex(r, "2030"), 0),
-                "nvidia_revenue_funded_2030_b_p50": round(float(np.median(r["spend_p"][("nvidia", "2030")] * k * nv_share)), 0),
-                "p_money_2030_below_2028": round(float((r["money"]["2030"] < money28).mean()), 3)}
+                "nvidia_revenue_funded_2030_b_p50": hround(float(np.median(r["spend_p"][("nvidia", "2030")] * k * nv_share)), 0),
+                "p_money_2030_below_2028": hround(float((r["money"]["2030"] < money28).mean()), 3)}
     cases = {"base": stats(R21)}
     CASES = {
         "capex_plateau": {"capex_growth_fixed": {b: {"2029": 1.0, "2030": 1.0} for b in names}},
@@ -694,13 +697,14 @@ def ws21_block(W):
         "Neoclouds and SpaceX/xAI (levered)": ["Neoclouds", "SpaceX/xAI"],
         "OpenAI and Anthropic direct (equity-funded)": ["OpenAI (direct)", "Anthropic (direct)"],
         "Sovereign, enterprise, other, China": ["Sovereign, enterprise, other", "China (US chips)"]}
-    split21 = {y: {g: round(float(np.median(sum(R21["gw_b"][(b, y)] for b in bs) / R21["gw_raw"][y])), 3)
+    split21 = {y: {g: hround(float(np.median(sum(R21["gw_b"][(b, y)] for b in bs) / R21["gw_raw"][y])), 3)
                    for g, bs in groups21.items()} for y in Y2}
     # money GW in each year from buyers whose capex is tied to lab revenue, weighted by lab loading squared
-    lab_w = {y: round(float(np.median(sum((L[b]["lab"] ** 2) * R21["gw_b"][(b, y)] for b in names) / R21["gw_raw"][y])), 3) for y in Y2}
+    lab_w = {y: hround(float(np.median(sum((L[b]["lab"] ** 2) * R21["gw_b"][(b, y)] for b in names) / R21["gw_raw"][y])), 3) for y in Y2}
 
     blended = {y: R21["spend"][y] / R21["gw_raw"][y] for y in Y2}
-    sa_g = {"2029": round(796 / 758, 3), "2030": round(923 / 796, 3)}
+    sa_g = {"2029": hround(796 / 758, 3), "2030": hround(923 / 796, 3)}
+    sa_raw = {"2029": 796 / 758, "2030": 923 / 796}          # WP109: the draws are compared with the raw growth
     spend_g = {"2029": R21["spend"]["2029"] / R["spend"]["2028"], "2030": R21["spend"]["2030"] / R21["spend"]["2029"]}
     big5_g = {"2029": total_capex(R21, "2029", BIG5) / capex_big5_28,
               "2030": total_capex(R21, "2030", BIG5) / total_capex(R21, "2029", BIG5)}
@@ -712,17 +716,17 @@ def ws21_block(W):
                   "unit": "global facility GW of new accelerators; $B nominal"},
         "growth_p10_p50_p90": {"2029": pct(g29, 3), "2030": pct(g30, 3)},
         "growth_for_gap_model_p50_p10_p90": {"2029": trip(g29), "2030": trip(g30)},
-        "spearman_growth_2029_2030": round(spearman(g29, g30), 3),
-        "spearman_money28_growth29": round(spearman(money28, g29), 3),
+        "spearman_growth_2029_2030": hround(spearman(g29, g30), 3),
+        "spearman_money28_growth29": hround(spearman(money28, g29), 3),
         "money_gw_p10_p50_p90": {"2028": pct(money28), "2029": pct(m29), "2030": pct(m30)},
-        "p_money_below_2028": {"2029": round(float((m29 < money28).mean()), 3), "2030": round(float((m30 < money28).mean()), 3)},
+        "p_money_below_2028": {"2029": hround(float((m29 < money28).mean()), 3), "2030": hround(float((m30 < money28).mean()), 3)},
         "money_gw_by_platform": {y: {p: pct(k * R21["gw_p"][(p, y)]) for p in ("nvidia", "custom", "amd")} for y in Y2},
-        "money_gw_by_buyer_p50": {y: {b: round(float(np.median(k * R21["gw_b"][(b, y)])), 2) for b in names} for y in Y2},
+        "money_gw_by_buyer_p50": {y: {b: hround(float(np.median(k * R21["gw_b"][(b, y)])), 2) for b in names} for y in Y2},
         "funding_split_of_gw": split21,
         "lab_weighted_share_of_gw": lab_w,
-        "capex_by_buyer_p50_b": {y: {b: round(float(np.median(R21["capex"][(b, y)])), 1) for b in names} for y in Y2},
+        "capex_by_buyer_p50_b": {y: {b: hround(float(np.median(R21["capex"][(b, y)])), 1) for b in names} for y in Y2},
         "capex_all_buyers_b_p10_p50_p90": {"2028": pct(sum(c28.values()), 0), "2029": pct(total_capex(R21, "2029"), 0), "2030": pct(total_capex(R21, "2030"), 0)},
-        "ai_it_share_p50": {y: {b: round(float(np.median(R21["share"][(b, y)])), 3) for b in names} for y in Y2},
+        "ai_it_share_p50": {y: {b: hround(float(np.median(R21["share"][(b, y)])), 3) for b in names} for y in Y2},
         "ai_it_spend_calibrated_b_p10_p50_p90": {"2028": pct(R["spend"]["2028"] * k, 0), "2029": pct(R21["spend"]["2029"] * k, 0), "2030": pct(R21["spend"]["2030"] * k, 0)},
         "price_per_facility_gw_b": {f"{p}_{y}": pct(R21["price"][(p, y)]) for p in ("nvidia", "custom", "amd") for y in Y2},
         "blended_price_per_gw_b": {y: pct(blended[y]) for y in Y2},
@@ -731,23 +735,23 @@ def ws21_block(W):
                  "capex_b_p10_p50_p90": {y: pct(total_capex(R21, y, BIG5), 0) for y in Y2},
                  "ocf_b_p10_p50_p90": {"2028": pct(ocf28, 0), "2029": pct(ocf["2029"], 0), "2030": pct(ocf["2030"], 0)},
                  "funding_gap_b_p10_p50_p90": {"2028": pct(capex_big5_28 - ocf28, 0), "2029": pct(gap_big5["2029"], 0), "2030": pct(gap_big5["2030"], 0)},
-                 "p_capex_above_ocf": {y: round(float((gap_big5[y] > 0).mean()), 3) for y in Y2},
+                 "p_capex_above_ocf": {y: hround(float((gap_big5[y] > 0).mean()), 3) for y in Y2},
                  "note": "capex minus operating cash flow, before dividends and buybacks; Oracle's OCF follows the IG growth draw"},
         "capacity_check": {"capacity_gw_p10_p50_p90": {"2029": pct(cap29), "2030": pct(cap30)},
-                           "p_money_above_capacity": {"2029": round(float((m29 > cap29).mean()), 3), "2030": round(float((m30 > cap30).mean()), 3)}},
+                           "p_money_above_capacity": {"2029": hround(float((m29 > cap29).mean()), 3), "2030": hround(float((m30 > cap30).mean()), 3)}},
         "outside_view_checks": {
             "ai_it_spend_growth_p10_p50_p90": {y: pct(spend_g[y], 3) for y in Y2},
             "sa_nov13_accelerator_capex_growth": sa_g,
-            "p_spend_growth_below_sa": {y: round(float((spend_g[y] < sa_g[y]).mean()), 3) for y in Y2},
+            "p_spend_growth_below_sa": {y: hround(float((spend_g[y] < sa_raw[y]).mean()), 3) for y in Y2},
             "big5_capex_growth_p10_p50_p90": {y: pct(big5_g[y], 3) for y in Y2},
-            "vanguard_consensus_hyperscaler_growth": {"2029": round(1.1 / 1.2, 3), "2030": round(1.2 / 1.1, 3)},
+            "vanguard_consensus_hyperscaler_growth": {"2029": hround(1.1 / 1.2, 3), "2030": hround(1.2 / 1.1, 3)},
             "nvidia_funded_revenue_growth_p10_p50_p90": {y: pct(nv_g[y], 3) for y in Y2},
-            "nvidia_street_fy2030_over_fy2029": round(1089 / 941, 3),
-            "nvidia_funded_2029_vs_street_fy2030_b": [round(float(np.median(nvrev["2029"])), 0), 1089],
-            "huang_3_4t_vs_all_buyer_capex_2030_b": [3000, 4000, round(float(np.median(total_capex(R21, "2030"))), 0)],
+            "nvidia_street_fy2030_over_fy2029": hround(1089 / 941, 3),
+            "nvidia_funded_2029_vs_street_fy2030_b": [hround(float(np.median(nvrev["2029"])), 0), 1089],
+            "huang_3_4t_vs_all_buyer_capex_2030_b": [3000, 4000, hround(float(np.median(total_capex(R21, "2030"))), 0)],
         },
         "waterfall_2028_2030_means": waterfall,
-        "tornado_money_2030_p50": {"base_p50": round(base30, 1), "rows": torn},
+        "tornado_money_2030_p50": {"base_p50": hround(base30, 1), "rows": torn},
         "cases": cases,
         "gap_model_cases": gm,
     }
@@ -795,7 +799,7 @@ def vendor_lens(V):
     res["2026_check"] = {
         "nvidia_booked_over_funded_p10_p50_p90": pct(nvV["cy2026_dc_revenue_b"] / (f26_nv * nvs), 3),
         "amd_ai_gpu_share_of_funded_amd_cluster_p10_p50_p90": pct(am_rev["2026"] / f26_am, 3),
-        "vendor_ai_revenue_b_p50": round(float(np.median(vend26)), 0),
+        "vendor_ai_revenue_b_p50": hround(float(np.median(vend26)), 0),
         "vendor_take_of_funded_ai_it_spend_p10_p50_p90": pct(vend26 / f26_tot, 3),
     }
     for y in ("2027", "2028"):
@@ -815,7 +819,7 @@ def vendor_lens(V):
                 "outlook_cy_b_p10_p50_p90": pct(nv_cy[y], 0),
                 "funded_b_p10_p50_p90": pct(nv_funded, 0),
                 "outlook_over_funded_p10_p50_p90": pct(nv_cy[y] / nv_funded, 3),
-                "p_outlook_above_funded": round(float((gap_nv > 0).mean()), 3),
+                "p_outlook_above_funded": hround(float((gap_nv > 0).mean()), 3),
                 "nvidia_share_of_cluster_needed_p10_p50_p90": pct(nv_cy[y] / f_nv, 3),
                 "nvidia_share_of_cluster_in_model": nvV.get("share_note", "WS4c draw 0.72 / 0.78 / 0.84"),
                 "gw_outlook_p10_p50_p90": pct(nv_cy[y] / rev_per_gw),
@@ -829,8 +833,8 @@ def vendor_lens(V):
                 "xpu_share_of_served_custom_spend_p10_p50_p90": pct(sh_served, 3),
                 "xpu_share_of_all_custom_spend_p10_p50_p90": pct(bc_xpu / f_cu, 3),
                 "plausible_band": [lo_b, hi_b],
-                "p_share_above_band": round(float((sh_served > hi_b).mean()), 3),
-                "p_share_below_band": round(float((sh_served < lo_b).mean()), 3),
+                "p_share_above_band": hround(float((sh_served > hi_b).mean()), 3),
+                "p_share_below_band": hround(float((sh_served < lo_b).mean()), 3),
             },
             "total": {
                 "funded_ai_it_spend_b_p10_p50_p90": pct(f_tot, 0),
@@ -838,8 +842,8 @@ def vendor_lens(V):
                 "money_gw_funded_p10_p50_p90": pct(gw_funded),
                 "money_gw_if_nvidia_outlook_met_p10_p50_p90": pct(gw_if_met),
                 "physical_ceiling_gw_p10_p50_p90": pct(phys[y]),
-                "p_gw_if_met_above_physical": round(float((gw_if_met > phys[y]).mean()), 3),
-                "price_rise_per_gw_to_fit_physical_p50": round(float(np.median(np.maximum(gw_if_met / phys[y], 1.0))) - 1, 3),
+                "p_gw_if_met_above_physical": hround(float((gw_if_met > phys[y]).mean()), 3),
+                "price_rise_per_gw_to_fit_physical_p50": hround(float(np.median(np.maximum(gw_if_met / phys[y], 1.0))) - 1, 3),
             },
         }
         if y == "2027":
@@ -849,7 +853,7 @@ def vendor_lens(V):
                 "funded_amd_cluster_spend_b_p10_p50_p90": pct(R["spend_p"][("amd", y)] * k, 0),
                 "ai_gpu_share_of_funded_amd_cluster_p10_p50_p90": pct(am_rev[y] / (R["spend_p"][("amd", y)] * k), 3),
                 "plausible_band": [lo_a, hi_a],
-                "p_share_above_band": round(float((am_rev[y] / (R["spend_p"][("amd", y)] * k) > hi_a).mean()), 3),
+                "p_share_above_band": hround(float((am_rev[y] / (R["spend_p"][("amd", y)] * k) > hi_a).mean()), 3),
             }
             yy["total"].update({
                 "vendor_ai_revenue_b_p10_p50_p90": pct(vend27, 0),
@@ -870,10 +874,10 @@ def vendor_lens(V):
             lo_f, hi_f = (mid, hi_f) if gm > 0 else (lo_f, mid)
         f = 0.5 * (lo_f + hi_f)
         rr = run(U, Upr, None, {("*", y): f})
-        return {"capex_scale_on_all_buyers": round(f, 3),
-                "ai_it_spend_calibrated_b_p50": round(float(np.median(rr["spend"][y] * rr["k"])), 0),
-                "money_gw_p50": round(float(np.median(rr["money"][y])), 1),
-                "p_money_above_physical": round(float((rr["money"][y] > phys[y]).mean()), 3)}
+        return {"capex_scale_on_all_buyers": hround(f, 3),
+                "ai_it_spend_calibrated_b_p50": hround(float(np.median(rr["spend"][y] * rr["k"])), 0),
+                "money_gw_p50": hround(float(np.median(rr["money"][y])), 1),
+                "p_money_above_physical": hround(float((rr["money"][y] > phys[y]).mean()), 3)}
     res["capex_scale_to_fund_nvidia_outlook"] = {
         "2027": scale_for("2027"),
         "2028": {**scale_for("2028"), "note": "2028 capex only; 2027 stays at the base draw"},

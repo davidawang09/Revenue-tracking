@@ -43,6 +43,9 @@ import sys
 from decimal import Decimal, ROUND_HALF_UP
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround, hq, hset  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 Z90 = 1.2816
@@ -61,7 +64,7 @@ class Stored(float):
 
 def rh(x, nd=2):
     q = Decimal(1).scaleb(-nd)
-    s = Stored(float(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP)))
+    s = Stored(float(hq(Decimal(repr(float(x))), q)))
     s.raw = getattr(x, "raw", float(x))
     return s
 
@@ -71,8 +74,8 @@ def pc(x):
     rounding edge (x.5% as stored) shows one decimal (the WP105 rule, as the report shows it)."""
     d = Decimal(repr(float(getattr(x, "raw", x)))) * 100
     if abs(Decimal(repr(float(x))) * 100) % 1 == Decimal("0.5"):
-        return "%s%%" % d.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
-    return "%d%%" % int(d.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+        return "%s%%" % hq(d, Decimal("0.1"))
+    return "%d%%" % int(hq(d, Decimal(1)))
 
 
 def pct3(x, nd=1):
@@ -269,11 +272,12 @@ def main():
     t_of = {str(y): t for t, y in enumerate(YEARS)}
 
     def cells(cu_by_c):
-        """P(chips bind) by year, power path and chip path; rounded as the model rounds (3 decimals)."""
+        """P(chips bind) by year, power path and chip path; rounded as the model rounds (3 decimals): a copy of the
+        model's stored run shares, so a set value (lib/hround.py hset)."""
         res = {}
         for y in YEARS:
             t = t_of[str(y)]
-            res[str(y)] = {p: {c: round(float((cu_by_c[c][:, t] - pai_w[p][:, t] < 0).mean()), 3) for c in CW} for p in PW}
+            res[str(y)] = {p: {c: hset(float((cu_by_c[c][:, t] - pai_w[p][:, t] < 0).mean()), 3) for c in CW} for p in PW}
         return res
 
     def blend(cl, y):

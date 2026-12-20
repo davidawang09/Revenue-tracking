@@ -11,6 +11,22 @@ All inputs are analyst estimates built from cited anchors (see doc). Monte Carlo
 Common random numbers across scenarios, so scenario deltas are not noise."""
 import json, math, os
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
+
+class Stored(float):
+    """WP109: a stored share that keeps its unrounded value. json writes the stored value; a weighted view rounds
+    once from the raw shares, not from the stores (two 3-decimal stores can sum to a tie that the raw value is not on)."""
+    __slots__ = ("raw",)
+
+
+def stored(x, nd):
+    s = Stored(hround(x, nd)); s.raw = float(x); return s
+
+
+def raw(x): return getattr(x, "raw", x)
 
 YEARS = [2026, 2027, 2028, 2029, 2030]
 N = 200_000
@@ -84,7 +100,7 @@ def simulate(p):
     return dict(chip_global=cg, chip_us=cu, grid=grid, btm=btm, total_on=tot, power_ai=pai, gap=cu - pai)
 
 def pct(x):
-    return [round(float(v), 1) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), 1) for v in np.percentile(x, [10, 50, 90])]
 
 def summarize(r):
     cum = np.cumsum(r["gap"], axis=1)
@@ -93,8 +109,8 @@ def summarize(r):
         rows.append(dict(year=y, chip_global=pct(r["chip_global"][:, t]), chip_us=pct(r["chip_us"][:, t]),
                          grid=pct(r["grid"][:, t]), btm_load=pct(r["btm"][:, t]), total_on=pct(r["total_on"][:, t]),
                          power_ai=pct(r["power_ai"][:, t]), gap=pct(r["gap"][:, t]), cum_gap=pct(cum[:, t]),
-                         p_chips_bind=round(float((r["gap"][:, t] < 0).mean()), 3),
-                         btm_share_of_new=round(float(np.median(r["btm"][:, t] / r["total_on"][:, t])), 2)))
+                         p_chips_bind=stored(float((r["gap"][:, t] < 0).mean()), 3),
+                         btm_share_of_new=hround(float(np.median(r["btm"][:, t] / r["total_on"][:, t])), 2)))
     return rows
 
 out = {"years": YEARS, "base": summarize(simulate(BASE)), "scenarios": {}}
@@ -140,7 +156,8 @@ out["checks"] = {
 # Scenario-weighted 2027-2028 view: 70% base, 30% power at the government pace (our weights, an estimate)
 w = {"base": 0.7, "power_at_gov_pace": 0.3}
 gp = {r["year"]: r for r in out["scenarios"]["power_at_gov_pace"]}
-out["weighted"] = {str(r["year"]): round(w["base"] * r["p_chips_bind"] + w["power_at_gov_pace"] * gp[r["year"]]["p_chips_bind"], 3) for r in out["base"]}
+# WP109: the weighted view rounds once, from the raw run shares (raw()), not from their 3-decimal stores
+out["weighted"] = {str(r["year"]): hround(w["base"] * raw(r["p_chips_bind"]) + w["power_at_gov_pace"] * raw(gp[r["year"]]["p_chips_bind"]), 3) for r in out["base"]}
 out["weights"] = w
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "gap_results_v3.json"), "w") as f:
     json.dump(out, f, indent=1)

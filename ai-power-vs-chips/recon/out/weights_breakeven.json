@@ -137,7 +137,7 @@
       "from": "ours",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.2481,
+      "p_after_full_move": 0.2482,
       "weight_from": 0.35
      },
      {
@@ -174,7 +174,7 @@
       "from": "ours",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.0633,
+      "p_after_full_move": 0.0634,
       "weight_from": 0.45
      },
      {
@@ -218,7 +218,7 @@
       "from": "ours",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.2481,
+      "p_after_full_move": 0.2482,
       "weight_from": 0.35
      },
      {
@@ -246,14 +246,14 @@
       "from": "gov_pace",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.2068,
+      "p_after_full_move": 0.2069,
       "weight_from": 0.25
      },
      {
       "from": "gov_pace",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.0748,
+      "p_after_full_move": 0.0749,
       "weight_from": 0.25
      },
      {
@@ -295,7 +295,7 @@
       "from": "pace_25gw",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.0593,
+      "p_after_full_move": 0.0594,
       "weight_from": 0.25
      },
      {
@@ -360,7 +360,7 @@
       "from": "ours",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.0633,
+      "p_after_full_move": 0.0634,
       "weight_from": 0.45
      },
      {
@@ -381,7 +381,7 @@
       "from": "money_x1_3",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.0633,
+      "p_after_full_move": 0.0634,
       "weight_from": 0.25
      },
      {
@@ -2029,7 +2029,7 @@
      "2027": 0.4831,
      "2028": 0.5419,
      "2029": 0.5564,
-     "2030": 0.5355
+     "2030": 0.5356
     }
    }
   }

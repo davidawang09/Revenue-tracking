@@ -18,6 +18,9 @@ stale share that no output stores is found here, not by stale_scan.py.
 import json
 import sys
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 YEARS = ['2026', '2027', '2028', '2029', '2030']
 DASH = '\u2014'
@@ -26,7 +29,7 @@ MINUS = '\u2212'
 
 def half_up(x, places):
     q = Decimal(1).scaleb(-places)
-    return Decimal(str(x)).quantize(q, rounding=ROUND_HALF_UP)
+    return hq(Decimal(str(x)), q)
 
 
 def gw(x):

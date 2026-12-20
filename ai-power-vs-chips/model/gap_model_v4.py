@@ -155,6 +155,22 @@ All inputs are analyst estimates built from cited anchors (see doc). Monte Carlo
 Common random numbers across scenarios, so scenario deltas are not noise."""
 import json, math, os
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hset  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
+
+class Stored(float):
+    """WP109: a stored share that keeps its unrounded value. json writes the stored value; a weighted view rounds
+    once from the raw shares, not from the stores (two 3-decimal stores can sum to a tie that the raw value is not on)."""
+    __slots__ = ("raw",)
+
+
+def stored(x, nd):
+    s = Stored(hround(x, nd)); s.raw = float(x); return s
+
+
+def raw(x): return getattr(x, "raw", x)
 
 YEARS = [2026, 2027, 2028, 2029, 2030]
 N = 200_000
@@ -361,7 +377,7 @@ def simulate(p):
                 ai_share=sh, lag_credit=cr, reuse=ru, dc=dc, ob=np.stack(obs, axis=1))
 
 def pct(x):
-    return [round(float(v), 1) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), 1) for v in np.percentile(x, [10, 50, 90])]
 
 def summarize(r):
     cum = np.cumsum(r["gap"], axis=1)
@@ -376,15 +392,15 @@ def summarize(r):
                          chip_us=pct(r["chip_us"][:, t]),
                          grid=pct(r["grid"][:, t]), btm_load=pct(r["btm"][:, t]), total_on=pct(r["total_on"][:, t]),
                          power_ai=pct(r["power_ai"][:, t]), gap=pct(r["gap"][:, t]), cum_gap=pct(cum[:, t]),
-                         p_chips_bind=round(float((r["gap"][:, t] < 0).mean()), 3),
-                         btm_share_of_new=round(float(np.median(r["btm"][:, t] / r["total_on"][:, t])), 2),
+                         p_chips_bind=stored(float((r["gap"][:, t] < 0).mean()), 3),
+                         btm_share_of_new=hround(float(np.median(r["btm"][:, t] / r["total_on"][:, t])), 2),
                          energized=pct(en[:, t]), cum_energized=pct(cum_on[:, t]),
                          idle_chips_end=pct(np.maximum(cum[:, t], 0)), idle_power_end=pct(np.maximum(-cum[:, t], 0)),
-                         p_idle_power_end=round(float((cum[:, t] < 0).mean()), 3),
-                         ai_share=[round(float(v), 3) for v in np.percentile(r["ai_share"][:, t], [10, 50, 90])],
+                         p_idle_power_end=stored(float((cum[:, t] < 0).mean()), 3),
+                         ai_share=[hround(float(v), 3) for v in np.percentile(r["ai_share"][:, t], [10, 50, 90])],
                          lag_credit=pct(r["lag_credit"][:, t]), reuse=pct(r["reuse"][:, t]),
-                         dc=[round(float(v), 2) for v in np.percentile(r["dc"][:, t], [10, 50, 90])],
-                         ob=[round(float(v), 3) for v in np.percentile(r["ob"][:, t], [10, 50, 90])]))
+                         dc=[hround(float(v), 2) for v in np.percentile(r["dc"][:, t], [10, 50, 90])],
+                         ob=[hround(float(v), 3) for v in np.percentile(r["ob"][:, t], [10, 50, 90])]))
     return rows
 
 def who_binds(r):
@@ -404,7 +420,7 @@ def who_binds(r):
             rk = np.argsort(np.argsort(r["chip_count"][:, t])) * len(bins) // N
             for name in bins[0]:
                 d[name] = float((chips * np.array([b[name] for b in bins])[rk]).mean())
-        res.append({"year": y, **{k: round(v, 3) for k, v in d.items()}})
+        res.append({"year": y, **{k: stored(v, 3) for k, v in d.items()}})
     return res
 
 R_BASE = simulate(BASE)
@@ -418,22 +434,22 @@ def variant(**kw):
 
 # 1) SA pre-cut chips: 2028 global 50.5 GW IT x 1.2 = 60.6 facility; growth re-anchored to the v4 2027 median
 c27 = BASE["chip27"][0]
-g_pre = dict(BASE["growth"]); g_pre[2] = (round(60.6 / c27, 3), round(0.855 * 60.6 / c27, 3), round(1.145 * 60.6 / c27, 3))
+g_pre = dict(BASE["growth"]); g_pre[2] = (hset(60.6 / c27, 3), hset(0.855 * 60.6 / c27, 3), hset(1.145 * 60.6 / c27, 3))
 # chips at capacity: buyers fund all that supply can make. 2027 = vendor plan capped by HBM, CoWoS, substrates and
 # N3/N2 logic; 2028 = the lower of the substrate (~65 GW, WS4) and logic (~62 GW, WS4b) ceilings per draw, ~60 GW
 # (HBM 12-high ~74, WS3, and packaging ~83, WS2, sit above).
 cap27 = tuple(CI["chip27_plan_capped"])
 s28 = CI["capacity_2028"]["ceiling_gw_p10_p50_p90"]
-g_cap = dict(BASE["growth"]); g_cap[2] = (round(s28[1] / cap27[0], 3), round(s28[0] / cap27[0], 3), round(s28[2] / cap27[0], 3))
+g_cap = dict(BASE["growth"]); g_cap[2] = (hset(s28[1] / cap27[0], 3), hset(s28[0] / cap27[0], 3), hset(s28[2] / cap27[0], 3))
 # substrates deliver (v4.1): substrates and T-glass stop binding, N3/N2 logic still caps. 2027 = vendor plan with HBM,
 # CoWoS and logic caps; 2028 at the logic ceiling (~62 GW, below HBM 12-high ~74).
 free27 = tuple(CI["chip27_plan_without_substrate_cap"])
 l28 = CI["logic_2028"]["ceiling_gw_p10_p50_p90"]
-g_free = dict(BASE["growth"]); g_free[2] = (round(l28[1] / free27[0], 3), round(l28[0] / free27[0], 3), round(l28[2] / free27[0], 3))
+g_free = dict(BASE["growth"]); g_free[2] = (hset(l28[1] / free27[0], 3), hset(l28[0] / free27[0], 3), hset(l28[2] / free27[0], 3))
 # supply delivers: upper bound (the v4.0 substrates_deliver). 2027 = vendor plan with HBM and CoWoS caps only;
 # 2028 at the HBM 12-high cap (~74 GW).
 all27 = tuple(CI["chip27_plan_without_substrate_or_logic_cap"])
-g_all = dict(BASE["growth"]); g_all[2] = (round(74.3 / all27[0], 3), round(0.88 * 74.3 / all27[0], 3), round(1.12 * 74.3 / all27[0], 3))
+g_all = dict(BASE["growth"]); g_all[2] = (hset(74.3 / all27[0], 3), hset(0.88 * 74.3 / all27[0], 3), hset(1.12 * 74.3 / all27[0], 3))
 # 2) Texas freeze: TX ~30% of US 2028 adds (SA); assume half of that slips a year -> 2028 power x0.85, 2029 x1.05
 # 3) SA-like power: haircut removed (2027 36 GW IT, 2028 62.2 GW IT, x1.2, split grid/BTM as SA, BTM >50% from 2028)
 # 4) Gerstner-like build: 2027 power x0.75
@@ -454,10 +470,10 @@ TX = json.load(open(os.path.join(HERE, "..", "supply", "transformers", "out", "t
 LB = json.load(open(os.path.join(HERE, "..", "supply", "labor", "out", "labor_balance.json")))["gap_model_cases"]
 # v4.3 re-anchors (see the docstring): government pace in its own GW; ERCOT pause cuts 2027 only (2026 is in the WS11
 # base): half of WS11's ERCOT 2027 median slips into 2028; Gerstner-like = 25 GW power-on in 2027.
-GOV_GRID = [tuple(round(x * m, 3) for x in g) for g, m in zip(V42_GRID, GOV_MULT)]
+GOV_GRID = [tuple(hset(x * m, 3) for x in g) for g, m in zip(V42_GRID, GOV_MULT)]
 E27 = WS11["gap_model_cases"]["ercot_p50"]["2027"]
-ERCOT_MULT = [1.0, round(1 - 0.5 * E27 / WS11_GRID[1][0], 3), round(1 + 0.5 * E27 / WS11_GRID[2][0], 3), 1.0, 1.0]
-GERSTNER_27 = round(25.0 / float(np.median(R_BASE["total_on"][:, 1])), 3)
+ERCOT_MULT = [1.0, hset(1 - 0.5 * E27 / WS11_GRID[1][0], 3), hset(1 + 0.5 * E27 / WS11_GRID[2][0], 3), 1.0, 1.0]
+GERSTNER_27 = hset(25.0 / float(np.median(R_BASE["total_on"][:, 1])), 3)
 scen = {
     "sa_precut_chips": variant(growth=g_pre, chip28=None),
     "texas_freeze": variant(power_mult=[1, 1, 0.85, 1.05, 1]),
@@ -588,8 +604,8 @@ if "substrates_materials_gap" in CI:
 #     power_mult scales grid and on-site load alike.
 RECON_POWER = {"recon_power_25gw_pace": [None, 23.3, 25.5, 27.6, 29.1], "recon_power_17gw_pace": [None, 17.0, 17.0, 17.0, 17.0]}
 _tot50 = [float(np.median(R_BASE["total_on"][:, t])) for t in range(5)]
-RECON_PM = {k: [1.0 if v is None else round(v / _tot50[t], 3) for t, v in enumerate(tg)] for k, tg in RECON_POWER.items()}
-_ms = round((73.0 - _tot50[0]) / (_tot50[1] + _tot50[2]), 3)
+RECON_PM = {k: [1.0 if v is None else hset(v / _tot50[t], 3) for t, v in enumerate(tg)] for k, tg in RECON_POWER.items()}
+_ms = hset((73.0 - _tot50[0]) / (_tot50[1] + _tot50[2]), 3)
 RECON_PM["recon_power_ms_supply"] = [1.0, _ms, _ms, 1.0, 1.0]
 RECON_CASES = ()
 RECON_GRID = None
@@ -624,12 +640,12 @@ if "recon_money" in CI and "low_2027" in CI:
                  "p_chips_bind": _rows[t]["p_chips_bind"],
                  "energized": _rows[t]["energized"], "cum_energized": _rows[t]["cum_energized"],
                  "idle_power_end": _rows[t]["idle_power_end"], "idle_chips_end": _rows[t]["idle_chips_end"],
-                 "mean_idle_power_end": round(float(np.maximum(-_cum[:, t], 0).mean()), 2),
-                 "mean_idle_chips_end": round(float(np.maximum(_cum[:, t], 0).mean()), 2),
-                 "mean_energized": round(float(np.diff(np.minimum(np.cumsum(_r["chip_us"], axis=1), np.cumsum(_r["power_ai"], axis=1)),
+                 "mean_idle_power_end": hround(float(np.maximum(-_cum[:, t], 0).mean()), 2),
+                 "mean_idle_chips_end": hround(float(np.maximum(_cum[:, t], 0).mean()), 2),
+                 "mean_energized": hround(float(np.diff(np.minimum(np.cumsum(_r["chip_us"], axis=1), np.cumsum(_r["power_ai"], axis=1)),
                                                        axis=1, prepend=0.0)[:, t].mean()), 2),
-                 "p_idle_power_gt": {str(x): round(float((-_cum[:, t] > x).mean()), 3) for x in (0, 10, 20, 40)},
-                 "p_idle_chips_gt": {str(x): round(float((_cum[:, t] > x).mean()), 3) for x in (0, 10, 20, 40)}}
+                 "p_idle_power_gt": {str(x): hround(float((-_cum[:, t] > x).mean()), 3) for x in (0, 10, 20, 40)},
+                 "p_idle_chips_gt": {str(x): hround(float((_cum[:, t] > x).mean()), 3) for x in (0, 10, 20, 40)}}
                 for t, y in enumerate(YEARS)]
     # Break-even sweep: our power path x k in 2027-2030 (2026 unchanged), with our chips and with chips at capacity
     RECON_GRID["power_sweep"] = {"basis": "our total power-on x k in 2027-2030; p_chips_bind and total_on p50 by year", "rows": []}
@@ -667,7 +683,8 @@ out["checks"] = {
 # Scenario-weighted 2027-2028 view: 70% base, 30% power at the government pace (our weights, an estimate)
 w = {"base": 0.7, "power_at_gov_pace": 0.3}
 gp = {r["year"]: r for r in out["scenarios"]["power_at_gov_pace"]}
-out["weighted"] = {str(r["year"]): round(w["base"] * r["p_chips_bind"] + w["power_at_gov_pace"] * gp[r["year"]]["p_chips_bind"], 3) for r in out["base"]}
+# WP109: each weighted view rounds once, from the raw run shares (raw()), not from their 3-decimal stores
+out["weighted"] = {str(r["year"]): hround(w["base"] * raw(r["p_chips_bind"]) + w["power_at_gov_pace"] * raw(gp[r["year"]]["p_chips_bind"]), 3) for r in out["base"]}
 out["weights"] = w
 if RECON_GRID:
     # Multi-year sums of the base draws (outputs only), for the comparison with outside reports that give totals
@@ -689,12 +706,12 @@ if RECON_GRID:
                          **RECON_GRID}
 # WS0: who binds (flow) and what waits at year end (stock), base, power at the government pace, and the 70/30 view
 wb = {"base": who_binds(R_BASE), "power_at_gov_pace": who_binds(simulate(scen["power_at_gov_pace"]))}
-wb["weighted"] = [{k: (a[k] if k == "year" else round(w["base"] * a[k] + w["power_at_gov_pace"] * g[k], 3)) for k in a}
+wb["weighted"] = [{k: (a[k] if k == "year" else hround(w["base"] * raw(a[k]) + w["power_at_gov_pace"] * raw(g[k]), 3)) for k in a}
                   for a, g in zip(wb["base"], wb["power_at_gov_pace"])]
 out["who_binds"] = {"basis": "share of draws where each link sets that year's US AI additions (flow); chip links joined "
                              "by rank from model/results/chip_inputs_v4.json binding_by_rank_bin", **wb}
-out["idle_power_end_weighted"] = {str(r["year"]): round(w["base"] * r["p_idle_power_end"] + w["power_at_gov_pace"] *
-                                                        gp[r["year"]]["p_idle_power_end"], 3) for r in out["base"]}
+out["idle_power_end_weighted"] = {str(r["year"]): hround(w["base"] * raw(r["p_idle_power_end"]) + w["power_at_gov_pace"] *
+                                                        raw(gp[r["year"]]["p_idle_power_end"]), 3) for r in out["base"]}
 out["chip_inputs"] = {"source": "model/results/chip_inputs_v4.json", "chip26": BASE["chip26"], "chip27": BASE["chip27"],
                       "chip28": BASE["chip28"], "rho28": BASE["rho28"],
                       "growth": {str(2026 + t): BASE["growth"][t] for t in (2, 3, 4)}}

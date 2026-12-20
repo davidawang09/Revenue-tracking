@@ -41,6 +41,9 @@ import os
 import sys
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, ext_path, out_path = sys.argv[1:4]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -67,7 +70,7 @@ def pts(z, trip):
 
 def q(x, nd=3):
     p10, p50, p90 = np.percentile(x, [10, 50, 90])
-    return [round(float(p10), nd), round(float(p50), nd), round(float(p90), nd)]
+    return [hround(float(p10), nd), hround(float(p50), nd), hround(float(p90), nd)]
 
 
 # ---------------- 2026 anchor ----------------
@@ -144,7 +147,7 @@ YALL = ["2026", "2027", "2028", "2029", "2030"]
 
 def triple(x):
     p10, p50, p90 = np.percentile(x, [10, 50, 90])
-    return [round(float(p50), 3), round(float(p10), 3), round(float(p90), 3)]
+    return [hround(float(p50), 3), hround(float(p10), 3), hround(float(p90), 3)]
 
 
 old = P["model_v4_3_us_share"]
@@ -164,21 +167,21 @@ out = {
         "us_share_mix_only": {y: q(S_mix[y]) for y in YRS},
         "us_share_mix_and_moves": {y: q(S_mv[y]) for y in YRS},
         "ex_us_acceleration_pts": {y: q(acc[y] * 100, 2) for y in ("2027", "2028")},
-        "effects_p50_pts_vs_2026": {y: {"mix": round(float(np.median(S_mix[y] - S["2026"])) * 100, 2),
-                                         "moves": round(float(np.median(S_mv[y] - S_mix[y])) * 100, 2),
-                                         "acceleration": round(float(np.median(S[y] - S_mv[y])) * 100, 2)}
+        "effects_p50_pts_vs_2026": {y: {"mix": hround(float(np.median(S_mix[y] - S["2026"])) * 100, 2),
+                                         "moves": hround(float(np.median(S_mv[y] - S_mix[y])) * 100, 2),
+                                         "acceleration": hround(float(np.median(S[y] - S_mv[y])) * 100, 2)}
                                     for y in ("2027", "2028")},
         "buyers_p50": {b: {"gw_p50": [gw_p50[y][b] for y in YRS],
-                           "weight_p50": [round(float(np.median(w[b][:, t])), 3) for t in range(3)],
-                           "us_share_2026_calibrated_p50": round(float(np.median(np.clip(1 - k * (1 - s0[b]), 0, 1))), 3)
+                           "weight_p50": [hround(float(np.median(w[b][:, t])), 3) for t in range(3)],
+                           "us_share_2026_calibrated_p50": hround(float(np.median(np.clip(1 - k * (1 - s0[b]), 0, 1))), 3)
                            if b in us_buyers else 0.0}
                        for b in names},
     },
     "us_share": {y: q(S[y]) for y in YALL},
-    "p_below_v4_3_p50": {y: round(float((S[y] < old[i][0]).mean()), 3) for i, y in enumerate(YALL)},
+    "p_below_v4_3_p50": {y: hround(float((S[y] < old[i][0]).mean()), 3) for i, y in enumerate(YALL)},
     "cases": {"china_reopens": {"china_gw": {y: q(china[y], 2) for y in china}, "us_share": {y: q(S_cn[y]) for y in YALL}},
               "ex_us_surge": {"us_share": {y: q(S_sg[y]) for y in YALL}}},
-    "non_us_gw_at_chip_model_p50": {y: round(G[y] * (1 - float(np.median(S[y]))), 2) for y in ("2026", "2027", "2028")},
+    "non_us_gw_at_chip_model_p50": {y: hround(G[y] * (1 - float(np.median(S[y]))), 2) for y in ("2026", "2027", "2028")},
     "gap_model_cases": {
         "_note": "us_share (p50, p10, p90) per year 2026-2030 for gap model v4.4. us_share_v4_3 = the v4.3 path.",
         "us_share_ws12": [triple(S[y]) for y in YALL],
@@ -311,11 +314,11 @@ _m0 = {b: np.zeros(N) for b in us_buyers}
 _n0 = (np.zeros(N), np.zeros(N))
 _mix = buyer_lens(m=(_m0, _m0), net=_n0)
 _mov = buyer_lens(net=_n0)
-eff22 = {y: {"mix": round(float(np.median(_mix[y] - S["2028"])) * 100, 2),
-             "moves": round(float(np.median(_mov[y] - _mix[y])) * 100, 2),
-             "net_ex_us": round(float(np.median(SB22[y] - _mov[y])) * 100, 2)} for y in Y22}
+eff22 = {y: {"mix": hround(float(np.median(_mix[y] - S["2028"])) * 100, 2),
+             "moves": hround(float(np.median(_mov[y] - _mix[y])) * 100, 2),
+             "net_ex_us": hround(float(np.median(SB22[y] - _mov[y])) * 100, 2)} for y in Y22}
 _n29, _n30, _parts = net22()
-comp_p50 = {c: {"2029": round(float(np.median(v[0])) * 100, 2), "2030_cum": round(float(np.median(v[1])) * 100, 2)}
+comp_p50 = {c: {"2029": hround(float(np.median(v[0])) * 100, 2), "2030_cum": hround(float(np.median(v[1])) * 100, 2)}
             for c, v in _parts.items()}
 
 # cases
@@ -338,8 +341,8 @@ for lab, lo_fn, hi_fn in [
     ("Region lens: extra AI term e (p10 / p90)", lambda: blend(SB22, region_lens("p10")), lambda: blend(SB22, region_lens("p90"))),
 ]:
     lo, hi = float(np.median(lo_fn()["2030"])), float(np.median(hi_fn()["2030"]))
-    torn.append({"input": lab, "us_share_2030_at_p10": round(lo, 4), "us_share_2030_at_p90": round(hi, 4),
-                 "swing_pts": round(abs(hi - lo) * 100, 2)})
+    torn.append({"input": lab, "us_share_2030_at_p10": hround(lo, 4), "us_share_2030_at_p90": hround(hi, 4),
+                 "swing_pts": hround(abs(hi - lo) * 100, 2)})
 torn.sort(key=lambda r: -r["swing_pts"])
 
 # ledger lens (outside view): non-US chips grow with the ledger of non-US AI capacity from the 2026 WS12 split
@@ -363,14 +366,14 @@ ws22_out = {
     "region_lens": {y: q(SR22[y]) for y in Y22},
     "ws12_extension": {y: q(S[y]) for y in Y22},
     "ws12_2028": q(S["2028"]),
-    "jll_flow_ratio_multiplier_p50": {y: round(float(np.median(JLL_MULT[y])), 4) for y in Y22},
+    "jll_flow_ratio_multiplier_p50": {y: hround(float(np.median(JLL_MULT[y])), 4) for y in Y22},
     "effects_buyer_lens_p50_pts_vs_2028": eff22,
     "net_ex_us_components_p50_pts": comp_p50,
-    "net_ex_us_total_p50_pts": {"2029": round(float(np.median(_n29)) * 100, 2), "2030_cum": round(float(np.median(_n30)) * 100, 2)},
-    "tornado_2030_p50": {"base_p50": round(base30, 4), "rows": torn},
+    "net_ex_us_total_p50_pts": {"2029": hround(float(np.median(_n29)) * 100, 2), "2030_cum": hround(float(np.median(_n30)) * 100, 2)},
+    "tornado_2030_p50": {"base_p50": hround(base30, 4), "rows": torn},
     "buyer_gw_p50": {y: {b: GW21[y][b] for b in names} for y in Y22},
     "non_us_gw_at_money_p50": {
-        lab: {y: round(MONEY21_P50[y] * (1 - float(np.median(x[y]))), 2) for y in Y22}
+        lab: {y: hround(MONEY21_P50[y] * (1 - float(np.median(x[y]))), 2) for y in Y22}
         for lab, x in (("ws22", S22), ("buyer_lens", SB22), ("region_lens", SR22), ("ws12_extension", S))},
     "money_gw_p50": MONEY21_P50,
     "ledger": {"by_region_p50_gw": led_p50, "total_2026": q(L26, 2), "total_2030": q(L30, 2),
@@ -379,7 +382,7 @@ ws22_out = {
     "cases": {"ex_us_surge": {y: q(S22_surge[y]) for y in Y22}, "policy_tight": {y: q(S22_tight[y]) for y in Y22},
               "china_reopens": {"china_gw": {y: q(china22[y], 2) for y in Y22}, "us_share": {y: q(S22_cn[y]) for y in Y22}},
               "ledger_lens": {y: q(SL22[y]) for y in Y22}},
-    "p_above_ws12_extension_p50": {y: round(float((S22[y] > np.median(S[y])).mean()), 3) for y in Y22},
+    "p_above_ws12_extension_p50": {y: hround(float((S22[y] > np.median(S[y])).mean()), 3) for y in Y22},
     "outside_views": W22["outside_views"],
 }
 out["ws22_2029_2030"] = ws22_out

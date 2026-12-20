@@ -10,6 +10,9 @@ Usage: python3 -I supply/binding_map/build_binding_map.py <repo dir ai-power-vs-
 """
 import json, os, sys
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 root, out_dir = sys.argv[1], sys.argv[2]
 
@@ -45,7 +48,7 @@ p27 = CI["chip27_parts"]
 
 
 def ratio(ceiling, flow_p50):
-    return [round(c / flow_p50, 2) for c in ceiling]
+    return [hround(c / flow_p50, 2) for c in ceiling]
 
 
 def link(lid, side, name, owner, unit, by_year, note, label="E"):
@@ -55,6 +58,9 @@ def link(lid, side, name, owner, unit, by_year, note, label="E"):
 
 def chip_cell(ceiling, y, p_binds=None, p_below=None, extra=None):
     flow = chips_global[y][1]
+    # WP109: these ceilings are 2-decimal stores read from model/results/chip_inputs_v4.json. Rounding them again
+    # at a tie would follow the store, not the raw value, so this line keeps Python's round() until the raw-store
+    # check (WP110) gives it raw values.
     d = {"ceiling_p10_p50_p90": [round(c, 1) for c in ceiling], "flow_p50": flow, "ratio_p10_p50_p90": ratio(ceiling, flow)}
     if p_binds is not None:
         d["p_sets_us_additions"] = p_binds
@@ -149,9 +155,10 @@ dfte = LB["demand_fte"]
 lab = {}
 for y in YRS:
     need, cap = dfte[y]["total"], dfte[y]["cap_thousand"][1]
-    r = [round(cap / need[2], 2), round(cap / need[1], 2), round(cap / need[0], 2)]
+    rr = [cap / need[2], cap / need[1], cap / need[0]]          # WP109: the raw ratios; the pool below rounds once from rr
+    r = [hround(x, 2) for x in rr]
     lab[y] = {"cap_thousand_fte_p50": cap, "need_thousand_fte_p10_p50_p90": need, "ratio_p10_p50_p90": r,
-              "power_on_gw_pool_can_carry_p50": round(total_on[y][1] * r[1], 1), "flow_p50": total_on[y][1],
+              "power_on_gw_pool_can_carry_p50": hround(total_on[y][1] * rr[1], 1), "flow_p50": total_on[y][1],
               "p_binds": LB["balance"]["p_bind"].get(y)}
 chain.append(link("labor", "power", "Electricians", "Contractors (Quanta, MYR, EMCOR, Rosendin)", "US facility GW of power-on",
                   lab, "WS9: max share of construction electricians / data-center need; side check (labor_binds case)"))
@@ -176,7 +183,7 @@ us_chips = {y: base[y]["chip_us"] for y in YRS}
 power_ai = {y: base[y]["power_ai"] for y in YRS}
 result = {y: {"chips_global_p10_p50_p90": chips_global_fac[y], "chips_global_count_basis_p10_p50_p90": chips_global[y], "us_chips_p10_p50_p90": us_chips[y],
               "usable_power_for_ai_p10_p50_p90": power_ai[y],
-              "power_over_us_chips_p50": round(power_ai[y][1] / us_chips[y][1], 2),
+              "power_over_us_chips_p50": hround(power_ai[y][1] / us_chips[y][1], 2),
               "p_chips_bind": base[y]["p_chips_bind"], "p_chips_bind_weighted": GR["weighted"][y],
               "energized_p10_p50_p90": base[y]["energized"], "cum_energized_p10_p50_p90": base[y]["cum_energized"],
               "idle_chips_end_p10_p50_p90": base[y]["idle_chips_end"], "idle_power_end_p10_p50_p90": base[y]["idle_power_end"],
@@ -190,7 +197,7 @@ groups = {"power": ("power",), "money": ("money",), "substrates": ("substrates",
 
 
 def grouped(row):
-    return {g: round(sum(row.get(k, 0) or 0 for k in ks), 3) for g, ks in groups.items()}
+    return {g: hround(sum(row.get(k, 0) or 0 for k in ks), 3) for g, ks in groups.items()}
 
 
 who = {"base": {y: grouped(wbb[y]) for y in YRS}, "weighted_70_30": {y: grouped(wbw[y]) for y in YRS},
@@ -222,7 +229,7 @@ def pct(x):
     """Percent, half-up from the stored share; a share exactly on a rounding edge (0.325) shows one more decimal (32.5)."""
     v = Decimal(repr(float(x))) * 100
     nd = 1 if v % 1 == Decimal("0.5") else 0
-    return str(v.quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+    return str(hq(v, Decimal(1).scaleb(-nd)))
 
 
 def fmt_cell(c):

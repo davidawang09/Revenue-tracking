@@ -16,6 +16,9 @@ import datetime as dt
 import json
 import os
 import sys
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, out_dir = sys.argv[1:3]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,7 +50,7 @@ def ft900():
             f"{yoy:+.0%} y/y; about {rr['central_gw_per_year']:.1f} GW a year of chips at 2026 prices, "
             f"{rr['central_gw_per_year_2027usd']:.1f} GW at 2027 prices "
             f"({rr['low_gw_per_year_2027usd']:.1f}-{rr['high_gw_per_year_2027usd']:.1f})")
-    return text, "F; GW E", {"month": last["month"], "ict_net_busd": last["ict_net"], "yoy": round(yoy, 3),
+    return text, "F; GW E", {"month": last["month"], "ict_net_busd": last["ict_net"], "yoy": hround(yoy, 3),
                              "gw_per_year": [rr["low_gw_per_year"], rr["central_gw_per_year"], rr["high_gw_per_year"]],
                              "gw_per_year_2027usd": [rr["low_gw_per_year_2027usd"], rr["central_gw_per_year_2027usd"],
                                                      rr["high_gw_per_year_2027usd"]]}
@@ -64,7 +67,7 @@ def eia860m():
             f"({g['2028']['under_construction_gw']:.1f}); we count {g['2027']['realistic_gw_p10_p50_p90'][1]:.1f} and "
             f"{g['2028']['realistic_gw_p10_p50_p90'][1]:.1f}. Meters: US commercial load +{d_last:.1f} GW in the 12 months "
             f"to September 2026 (+{d_prev:.1f} GW the year before)")
-    return text, "F; E", {"com_load_growth_gw": [round(d_prev, 2), round(d_last, 2)],
+    return text, "F; E", {"com_load_growth_gw": [hround(d_prev, 2), hround(d_last, 2)],
                           "grid_gas_planned_gw": [g["2027"]["planned_all_gw"], g["2028"]["planned_all_gw"]]}
 
 
@@ -74,7 +77,7 @@ def steo():
     d27 = s["2027"]["avg_gw"] - s["2026"]["avg_gw"]
     text = (f"December 2026 STEO: commercial sales +{d26:.1f} GW in 2026 and +{d27:.1f} GW in 2027 "
             f"(average load; {s['2027']['twh']:,.0f} TWh in 2027)")
-    return text, "F", {"com_growth_gw": {"2026": round(d26, 2), "2027": round(d27, 2)}}
+    return text, "F", {"com_growth_gw": {"2026": hround(d26, 2), "2027": hround(d27, 2)}}
 
 
 def m3():
@@ -94,7 +97,7 @@ def c30():
     flag = " (preliminary)" if last.get("flag") == "p" else ""
     text = (f"{MONTHS[last['month'] - 1]} {last['year']}{flag}: ${last['saar_musd'] / 1000:.1f}B a year (SAAR), against "
             f"${prev['saar_musd'] / 1000:.1f}B a year before; {last['year']} mean to date ${sum(ytd) / len(ytd) / 1000:.1f}B")
-    return text, "F", {"saar_busd": round(last["saar_musd"] / 1000, 1), "yoy": round(last["saar_musd"] / prev["saar_musd"] - 1, 3)}
+    return text, "F", {"saar_busd": hround(last["saar_musd"] / 1000, 1), "yoy": hround(last["saar_musd"] / prev["saar_musd"] - 1, 3)}
 
 
 def bls():

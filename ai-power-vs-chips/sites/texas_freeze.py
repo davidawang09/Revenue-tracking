@@ -19,6 +19,9 @@ multipliers here match its cases).
 Usage: python3 sites/texas_freeze.py
 """
 import json, os, sys, time
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 MODEL = os.path.join(ROOT, "model", "gap_model_v4.py")
@@ -72,7 +75,7 @@ for c in CASES:
     row = dict(id=c["id"], kind=c["kind"], k=c["k"], total_on=b["total_on"], power_ai=b["power_ai"], chip_us=b["chip_us"], gap=b["gap"],
                idle_power_end=b["idle_power_end"], base_p=b["p_chips_bind"], chips_at_capacity_p=cells[("ours", "at_capacity")]["p_chips_bind"])
     for wn, wt in W.items():
-        row[wn] = round(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)]["p_chips_bind"] for p in wt["power"] for ch in wt["chips"]), 4)
+        row[wn] = hround(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)]["p_chips_bind"] for p in wt["power"] for ch in wt["chips"]), 4)
     out_cases.append(row)
     print(c["id"], row["total_on"][1], row["base_p"], row["inside_view"], row["reconciled"], f"{time.time() - t0:.0f}s")
     sys.stdout.flush()

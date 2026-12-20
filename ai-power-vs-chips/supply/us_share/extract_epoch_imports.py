@@ -17,6 +17,23 @@ Usage: python3 -I supply/us_share/extract_epoch_imports.py <ai_chip_trade_by_cou
 import csv
 import json
 import sys
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 csv_path, roll_path, out_path = sys.argv[1:4]
 rows = list(csv.DictReader(open(csv_path, encoding="utf-8")))
@@ -56,15 +73,15 @@ for q in quarters:
     dP, dC = min(dP, power(cn)), min(dC, f(cn["Quarterly compute capacity (H100e)"]))
     top = sorted(rq, key=lambda r: -power(r))[:12]
     by_q[q] = {
-        "world_chip_gw": round(P, 4), "us_chip_gw": round(power(us), 4), "china_chip_gw": round(power(cn), 4),
-        "china_domestic_chip_gw": round(dP, 4),
-        "world_h100e_m": round(C / 1e6, 4), "us_h100e_m": round(f(us["Quarterly compute capacity (H100e)"]) / 1e6, 4),
-        "china_domestic_h100e_m": round(dC / 1e6, 4),
-        "us_share_power": round(power(us) / P, 4), "us_share_power_ex_china_domestic": round(power(us) / (P - dP), 4),
-        "us_share_compute": round(f(us["Quarterly compute capacity (H100e)"]) / C, 4),
-        "us_share_compute_ex_china_domestic": round(f(us["Quarterly compute capacity (H100e)"]) / (C - dC), 4),
+        "world_chip_gw": kr(P, 4), "us_chip_gw": kr(power(us), 4), "china_chip_gw": kr(power(cn), 4),
+        "china_domestic_chip_gw": kr(dP, 4),
+        "world_h100e_m": kr(C / 1e6, 4), "us_h100e_m": kr(f(us["Quarterly compute capacity (H100e)"]) / 1e6, 4),
+        "china_domestic_h100e_m": kr(dC / 1e6, 4),
+        "us_share_power": hround(power(us) / P, 4), "us_share_power_ex_china_domestic": hround(power(us) / (P - dP), 4),
+        "us_share_compute": hround(f(us["Quarterly compute capacity (H100e)"]) / C, 4),
+        "us_share_compute_ex_china_domestic": hround(f(us["Quarterly compute capacity (H100e)"]) / (C - dC), 4),
         "us_power_column": "chip power" if us["Quarterly chip power (GW)"] != "" else "known chip power",
-        "top_power_shares_ex_china_domestic": {r["Country"]: round((power(r) - (dP if r["Country"] == "China" else 0)) / (P - dP), 4)
+        "top_power_shares_ex_china_domestic": {r["Country"]: hround((power(r) - (dP if r["Country"] == "China" else 0)) / (P - dP), 4)
                                                for r in top},
         "provisional": us["Provisional"],
     }
@@ -73,14 +90,14 @@ periods = {"2024": [q for q in quarters if q.startswith("2024")], "2025": [q for
            "2025H1": ["2025 Q1", "2025 Q2"], "2025H2": ["2025 Q3", "2025 Q4"], "2026H1": ["2026 Q1", "2026 Q2"]}
 agg = {}
 for name, qs in periods.items():
-    s = lambda k: sum(by_q[q][k] for q in qs)
+    s = lambda k: sum(unr(by_q[q][k]) for q in qs)
     agg[name] = {
-        "world_chip_gw": round(s("world_chip_gw"), 3), "us_chip_gw": round(s("us_chip_gw"), 3),
-        "china_domestic_chip_gw": round(s("china_domestic_chip_gw"), 3),
-        "us_share_power": round(s("us_chip_gw") / s("world_chip_gw"), 4),
-        "us_share_power_ex_china_domestic": round(s("us_chip_gw") / (s("world_chip_gw") - s("china_domestic_chip_gw")), 4),
-        "us_share_compute": round(s("us_h100e_m") / s("world_h100e_m"), 4),
-        "us_share_compute_ex_china_domestic": round(s("us_h100e_m") / (s("world_h100e_m") - s("china_domestic_h100e_m")), 4),
+        "world_chip_gw": hround(s("world_chip_gw"), 3), "us_chip_gw": hround(s("us_chip_gw"), 3),
+        "china_domestic_chip_gw": hround(s("china_domestic_chip_gw"), 3),
+        "us_share_power": hround(s("us_chip_gw") / s("world_chip_gw"), 4),
+        "us_share_power_ex_china_domestic": hround(s("us_chip_gw") / (s("world_chip_gw") - s("china_domestic_chip_gw")), 4),
+        "us_share_compute": hround(s("us_h100e_m") / s("world_h100e_m"), 4),
+        "us_share_compute_ex_china_domestic": hround(s("us_h100e_m") / (s("world_h100e_m") - s("china_domestic_h100e_m")), 4),
     }
 # non-US destinations in 2026 H1, share of world chip power less China domestic
 h1 = periods["2026H1"]
@@ -88,9 +105,9 @@ dest = {}
 for r in rows:
     if r["Quarter"] in h1:
         dest[r["Country"]] = dest.get(r["Country"], 0.0) + power(r)
-dest["China"] -= sum(by_q[q]["china_domestic_chip_gw"] for q in h1)
+dest["China"] -= sum(unr(by_q[q]["china_domestic_chip_gw"]) for q in h1)
 base = sum(dest.values())
-top_dest = {k: round(v / base, 4) for k, v in sorted(dest.items(), key=lambda kv: -kv[1])[:15]}
+top_dest = {k: hround(v / base, 4) for k, v in sorted(dest.items(), key=lambda kv: -kv[1])[:15]}
 
 out = {
     "_about": "WS12 extract (2026-12-12) of Epoch AI's AI chip imports by country (CC BY 4.0, downloaded 2026-12-12; "

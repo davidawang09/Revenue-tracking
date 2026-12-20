@@ -34,7 +34,7 @@
     "power": 0.355,
     "money": 0.325,
     "substrates": 0.158,
-    "logic": 0.112,
+    "logic": 0.111,
     "chip supply 2026 (count)": 0,
     "purchases, HBM, CoWoS": 0.051
    }
@@ -51,7 +51,7 @@
    "top_binding_link_weighted": "money",
    "who_sets_us_additions_weighted": {
     "power": 0.102,
-    "money": 0.841,
+    "money": 0.84,
     "substrates": 0.023,
     "logic": 0.034,
     "chip supply 2026 (count)": 0,
@@ -276,7 +276,7 @@
    "supply_p50": 37.5,
    "supply_p90": 66.6,
    "demand_p50": 12.0,
-   "headroom_ratio_p50": 3.12,
+   "headroom_ratio_p50": 3.13,
    "p_supply_below_demand": null,
    "p_sets_us_additions": null,
    "status": "loose",
@@ -369,7 +369,7 @@
    "demand_p50": 41.4,
    "headroom_ratio_p50": 1.11,
    "p_supply_below_demand": 0.608,
-   "p_sets_us_additions": 0.112,
+   "p_sets_us_additions": 0.111,
    "status": "tight",
    "source": "supply/binding_map/out/binding_map.json",
    "rent_note": "Leading-edge logic and CoWoS: rent now about $31B a year (24-37); 2028 $39B, 2030 $42B by the rule; new-business pricing index 1.15 in 2028 (2026 = 1)"
@@ -712,7 +712,7 @@
    "demand_p50": 46.3,
    "headroom_ratio_p50": 1.0,
    "p_supply_below_demand": 0.927,
-   "p_sets_us_additions": 0.841,
+   "p_sets_us_additions": 0.84,
    "status": "binds",
    "source": "supply/binding_map/out/binding_map.json",
    "rent_note": "Buyers pay the rent: about 36% of the AI IT bill at the Q3 2026 run rate is supplier rent. When money sets the chip count, a 10% cut in Nvidia's price adds about 1.8 GW of US chips in 2028 (15% of the gap)"

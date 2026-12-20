@@ -16,6 +16,9 @@ Outputs feed gap model v4.7 (gap_model_cases.ws16).
 """
 import json, math, sys
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp, tb_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
 I = json.load(open(inp))
@@ -41,7 +44,7 @@ def tri(lo_mode_hi, n=N, u=None):
     return tri_u(u, *lo_mode_hi)
 
 def pct(x, q=(10, 50, 90), nd=3):
-    return [round(float(v), nd) for v in np.percentile(x, q)]
+    return [hround(float(v), nd) for v in np.percentile(x, q)]
 
 def lognorm_params(p10, p50, p90):
     s_lo = math.log(p50 / p10) / 1.2816
@@ -194,10 +197,10 @@ def cases():
     for name, c in I["cases"].items():
         ph, _ = phi_matrix(b_add=c.get("b_add", 0.0), lscale=c.get("lag_scale", 1.0), k_override=c.get("k"))
         bd, _ = base_dc(b_add=c.get("b_add", 0.0), lscale=c.get("lag_scale", 1.0), k_override=c.get("k"))
-        res[name] = {"phi": {f"{s}-{t}": [round(float(np.percentile(v, 50)), 4), round(float(np.percentile(v, 10)), 4),
-                                          round(float(np.percentile(v, 90)), 4)] for (s, t), v in ph.items()},
-                     "base_dc": [[round(float(np.percentile(bd[t], 50)), 3), round(float(np.percentile(bd[t], 10)), 3),
-                                  round(float(np.percentile(bd[t], 90)), 3)] for t in YEARS],
+        res[name] = {"phi": {f"{s}-{t}": [hround(float(np.percentile(v, 50)), 4), hround(float(np.percentile(v, 10)), 4),
+                                          hround(float(np.percentile(v, 90)), 4)] for (s, t), v in ph.items()},
+                     "base_dc": [[hround(float(np.percentile(bd[t], 50)), 3), hround(float(np.percentile(bd[t], 10)), 3),
+                                  hround(float(np.percentile(bd[t], 90)), 3)] for t in YEARS],
                      "note": c["note"]}
         dcc = {}
         for t in YEARS:
@@ -220,39 +223,39 @@ checks = {
     "fuel_cells": {"model_p10_p50_p90": pct(ob_tech["fuel_cells"]), "anchor": "Bloom: ISO rating at average project-life output, -20 to 45 C, <2,000 m (F)"},
     "heavy_duty": {"model_p10_p50_p90": pct(ob_tech["heavy_duty"]), "anchor": "two plants, or smaller units, a battery or a grid tie as backup (Fs, SemiAnalysis)"},
     "fleet_vs_mix_check": {"model_2026_p10_p50_p90": pct(ob_year[2026]),
-                           "anchor_range": [round(I["mix_check"]["nameplate_per_it"] / x, 3) for x in I["mix_check"]["btm_peak_pue"][::-1]],
+                           "anchor_range": [hround(I["mix_check"]["nameplate_per_it"] / x, 3) for x in I["mix_check"]["btm_peak_pue"][::-1]],
                            "note": I["mix_check"]["_note"]},
 }
 
 def r3(x):
-    return [round(float(v), 3) for v in x]
+    return [hround(float(v), 3) for v in x]
 
 out = {
     "_about": "WS16 balance: on-site ob (nameplate / facility peak load at the site) by technology and year, and the bridge-to-grid double count, for gap model v4.7. Percentiles are [p10, p50, p90] unless a key says otherwise. Built by supply/bridge_to_grid/build_bridge.py.",
     "draws": N, "seed": I["seed"],
     "ob_by_tech_p10_p50_p90": {t: pct(ob_tech[t]) for t in TECH},
-    "mix_by_year": {str(y): {k: round(v, 3) for k, v in mix[y].items()} for y in YEARS},
+    "mix_by_year": {str(y): {k: hround(v, 3) for k, v in mix[y].items()} for y in YEARS},
     "ob_by_year_p10_p50_p90": {str(y): pct(ob_year[y]) for y in YEARS},
     "ob_v4_6": I["model_btm_np"]["ob_v4_6"],
     "onsite_load_gw": {str(y): {"v4_6_ob_1_5": pct(load_v46[y], nd=2), "ws16": pct(load[y], nd=2),
-                                "delta_p50": round(float(np.median(load[y] - load_v46[y])), 2)} for y in YEARS},
+                                "delta_p50": hround(float(np.median(load[y] - load_v46[y])), 2)} for y in YEARS},
     "double_count_gw": {str(t): {"p10_p50_p90": pct(dc[t], nd=2), "switched_before_k": pct(swgw[t], nd=2),
                                  "from_2025_base": pct(bdc[t], nd=2)} for t in YEARS},
     "double_count_cum_2030_gw": pct(sum(dc[t] for t in YEARS), nd=2),
-    "net_onsite_change_gw_p50": {str(y): round(float(np.median(load[y] - load_v46[y] - dc[y])), 2) for y in YEARS},
+    "net_onsite_change_gw_p50": {str(y): hround(float(np.median(load[y] - load_v46[y] - dc[y])), 2) for y in YEARS},
     "bridge_share_by_cohort_p50": {},
-    "phi_p50": {f"{s}-{t}": round(float(np.median(v)), 4) for (s, t), v in phi.items()},
+    "phi_p50": {f"{s}-{t}": hround(float(np.median(v)), 4) for (s, t), v in phi.items()},
     "checks": checks,
     "cases": CASES,
     "gap_model_cases": {
         "_note": "ws16: ob per year as (p50, p10, p90), drawn with the model's Z['ob'] (one draw per run, all years); phi[s-t] = share of cohort-s on-site load (facility GW, after ob) double counted in year t, as (p50, p10, p90), drawn with one Z['dc'] per run; base_dc = double count from on-site load running at end-2025, GW by year (p50, p10, p90). The model subtracts the double count from the year's total power before the lag shift and the AI share.",
         "ws16": {
-            "ob": [[round(float(np.percentile(ob_year[y], 50)), 3), round(float(np.percentile(ob_year[y], 10)), 3),
-                    round(float(np.percentile(ob_year[y], 90)), 3)] for y in YEARS],
-            "phi": {f"{s}-{t}": [round(float(np.percentile(v, 50)), 4), round(float(np.percentile(v, 10)), 4),
-                                 round(float(np.percentile(v, 90)), 4)] for (s, t), v in phi.items()},
-            "base_dc": [[round(float(np.percentile(bdc[t], 50)), 3), round(float(np.percentile(bdc[t], 10)), 3),
-                         round(float(np.percentile(bdc[t], 90)), 3)] for t in YEARS],
+            "ob": [[hround(float(np.percentile(ob_year[y], 50)), 3), hround(float(np.percentile(ob_year[y], 10)), 3),
+                    hround(float(np.percentile(ob_year[y], 90)), 3)] for y in YEARS],
+            "phi": {f"{s}-{t}": [hround(float(np.percentile(v, 50)), 4), hround(float(np.percentile(v, 10)), 4),
+                                 hround(float(np.percentile(v, 90)), 4)] for (s, t), v in phi.items()},
+            "base_dc": [[hround(float(np.percentile(bdc[t], 50)), 3), hround(float(np.percentile(bdc[t], 10)), 3),
+                         hround(float(np.percentile(bdc[t], 90)), 3)] for t in YEARS],
         },
         "bridge_fast": {"phi": CASES["bridge_fast"]["phi"], "base_dc": CASES["bridge_fast"]["base_dc"]},
         "bridge_slow": {"phi": CASES["bridge_slow"]["phi"], "base_dc": CASES["bridge_slow"]["base_dc"]},
@@ -279,17 +282,17 @@ out = {
 for s in YEARS[:-1]:
     rows = cohort_rows(s)
     bsh = sum(sh * tri(r["b"], u=z_b) if isinstance(r["b"], list) else sh * r["b"] for r, sh in rows)
-    out["bridge_share_by_cohort_p50"][str(s)] = round(float(np.median(bsh)), 3)
+    out["bridge_share_by_cohort_p50"][str(s)] = hround(float(np.median(bsh)), 3)
 json.dump(out, open(out_path, "w"), indent=1)
 
 print("ob by tech p10/p50/p90:")
 for t in TECH:
     print(f"  {t:<11}{pct(ob_tech[t])}")
 print("fleet ob by year:", {y: pct(ob_year[y]) for y in YEARS})
-print("mix:", {y: {k: round(v, 2) for k, v in mix[y].items()} for y in YEARS})
-print("on-site load v4.6 vs WS16 (p50):", {y: (round(float(np.median(load_v46[y])), 2), round(float(np.median(load[y])), 2)) for y in YEARS})
+print("mix:", {y: {k: hround(v, 2) for k, v in mix[y].items()} for y in YEARS})
+print("on-site load v4.6 vs WS16 (p50):", {y: (hround(float(np.median(load_v46[y])), 2), hround(float(np.median(load[y])), 2)) for y in YEARS})
 print("double count GW p10/p50/p90:", {t: pct(dc[t], nd=2) for t in YEARS})
-print("switched before k p50:", {t: round(float(np.median(swgw[t])), 2) for t in YEARS})
+print("switched before k p50:", {t: hround(float(np.median(swgw[t])), 2) for t in YEARS})
 print("net on-site change p50:", out["net_onsite_change_gw_p50"])
 print("bridge share by cohort p50:", out["bridge_share_by_cohort_p50"])
 print("cum double count to 2030:", out["double_count_cum_2030_gw"])

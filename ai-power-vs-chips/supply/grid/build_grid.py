@@ -36,6 +36,23 @@ import os
 import sys
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 inp_path, out_path = sys.argv[1:3]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -67,7 +84,7 @@ def tp_lin(z, lo, med, hi):
 
 
 def pct(x, q=(10, 50, 90), nd=1):
-    return [round(float(v), nd) for v in np.percentile(x, q)]
+    return [kr(float(v), nd) for v in np.percentile(x, q)]
 
 
 def ar1(n_years, rho):
@@ -99,7 +116,7 @@ inc = {2026: peak26 - peak25,
        2029: tp(z_pjm[:, 3], *[v / 1000.0 for v in pj["inc_2029_mw"]])}
 u_peak = tp(rng.standard_normal(N), *pj["u_peak"])
 E = {"PJM": np.column_stack([(inc[y] + inc[y + 1]) / 2.0 / u_peak for y in YEARS])}
-pjm_peaks = {"2025": round(peak25, 2), "2026": pct(peak26, nd=2), "2027": pct(peak26 + inc[2027], nd=2),
+pjm_peaks = {"2025": hround(peak25, 2), "2026": pct(peak26, nd=2), "2027": pct(peak26 + inc[2027], nd=2),
              "2028": pct(peak26 + inc[2027] + inc[2028], nd=2),
              "2029": pct(peak26 + inc[2027] + inc[2028] + inc[2029], nd=2)}
 
@@ -140,13 +157,13 @@ nd_trend, w26, dci, u_c = 0.6, 0.7, 0.5, 0.67   # central values from meters_202
 steo_e25 = (steo["2026"] - steo["2025"] - nd_trend - w26 + dci) / u_c   # weather lift in 2026, gone in 2027
 steo_e26 = (steo["2027"] - steo["2026"] - nd_trend + w26 + dci) / u_c
 cross = {
-    "eia_steo_implied_gw": {"2025": round(steo_e25, 1), "2026": round(steo_e26, 1),
+    "eia_steo_implied_gw": {"2025": hround(steo_e25, 1), "2026": hround(steo_e26, 1),
                             "basis": "[E] STEO commercial average GW, same non-DC, weather, industrial and u_avg "
                                      "central values as A1; average-to-average change reads the year before"},
     "bnef_record_gw": T["bnef_record_grid_gw_per_year"][0],
-    "bnef_avg_2026_2030_all_sources_gw": round((T["bnef_us_capacity_gw"][0]["2030"] - T["bnef_us_capacity_gw"][0]["2025"]) / 5, 1),
+    "bnef_avg_2026_2030_all_sources_gw": hround((T["bnef_us_capacity_gw"][0]["2030"] - T["bnef_us_capacity_gw"][0]["2025"]) / 5, 1),
     "sightline_2026_expected_gw": T["sightline_us_2026_gw"][0],
-    "sightline_2026_if_30_50pct_delayed_gw": [round(T["sightline_us_2026_gw"][0] * 0.5, 1), round(T["sightline_us_2026_gw"][0] * 0.7, 1)],
+    "sightline_2026_if_30_50pct_delayed_gw": [hround(T["sightline_us_2026_gw"][0] * 0.5, 1), hround(T["sightline_us_2026_gw"][0] * 0.7, 1)],
     "semianalysis_all_sources_gw": T["semianalysis_us_adds_gw"][0],
     "gerstner_2027_all_sources_gw": T["gerstner_2027_gw"][0],
     "meters_reads_2025_gw": pct(A1_2025),
@@ -160,9 +177,9 @@ for t, y in enumerate(YEARS):
     p50, p10, p90 = mg[str(y)]
     r = pct(result[y])
     vs[str(y)] = {"ws11_p10_p50_p90": r, "model_v4_2_p10_p50_p90": [p10, p50, p90],
-                  "gov_pace_p50": round(p50 * gov[t], 2), "ratio_p50": round(r[1] / p50, 3),
-                  "p_ws11_below_model_p10": round(float((result[y] < p10).mean()), 3),
-                  "p_ws11_above_model_p50": round(float((result[y] > p50).mean()), 3)}
+                  "gov_pace_p50": hround(p50 * gov[t], 2), "ratio_p50": hround(unr(r[1]) / p50, 3),
+                  "p_ws11_below_model_p10": hround(float((result[y] < p10).mean()), 3),
+                  "p_ws11_above_model_p50": hround(float((result[y] > p50).mean()), 3)}
 
 # ---------- 2026 consistency: chips that land vs power that switched on ----------
 b26 = GAP["base"][0]
@@ -174,9 +191,9 @@ consistency = {
     "chips_landing_2026_gw": {"ws1_census_low_central_high": [ws1["low"]["gw"], ws1["central"]["gw"], ws1["high"]["gw"]],
                               "model_chip_us_p10_p50_p90": b26["chip_us"]},
     "power_switched_on_2026_gw": {"grid_ws11": pct(result[2026]), "onsite_load_v4_2": btm26,
-                                  "total_p50": round(pct(result[2026])[1] + btm26[1], 1)},
+                                  "total_p50": hround(unr(pct(result[2026])[1]) + btm26[1], 1)},
     "arrival_rate_oct_2026_gw_per_year": q4_rate,
-    "install_pipeline_at_oct_rate_gw": [round(q4_rate * 2 / 12, 1), round(q4_rate * 3 / 12, 1)],
+    "install_pipeline_at_oct_rate_gw": [hround(q4_rate * 2 / 12, 1), hround(q4_rate * 3 / 12, 1)],
     "note": "[I] At the October arrival rate, 2-3 months from delivery to switch-on hold 5-7 GW of chips in the "
             "pipeline at any time. The 2026 gap between chips landing (~20-22 GW) and power switched on "
             "(~14-15 GW) is mostly that pipeline, plus some chips waiting for power.",
@@ -187,7 +204,7 @@ regions_out = {}
 tot_p50 = {y: float(np.median(result[y])) for y in YEARS}
 for r in ORDER:
     regions_out[r] = {str(y): pct(E[r][:, t]) for t, y in enumerate(YEARS)}
-    regions_out[r]["share_of_regional_sum_p50"] = {str(y): round(float(np.median(E[r][:, t] / A3[:, t])), 3)
+    regions_out[r]["share_of_regional_sum_p50"] = {str(y): hround(float(np.median(E[r][:, t] / A3[:, t])), 3)
                                                   for t, y in enumerate(YEARS)}
     regions_out[r]["meters_ttm_gw"] = LEDGER["regions"].get(r, {}).get("meters_gw", {}).get("ttm") if r != "PJM" else LEDGER["regions"]["PJM"]["meters_gw"]["ttm"]
 
@@ -196,8 +213,8 @@ acc = {}
 for vint, fc in pj["forecast_vintages_mw"].items():
     for y, f in fc.items():
         if y in pj["actual_mw"]:
-            acc.setdefault(vint, {})[y] = round(pj["actual_mw"][y] / f, 3)
-acc_2026_est = {v: round(pj["peak_2026_mw"][1] / fc["2026"], 3) for v, fc in pj["forecast_vintages_mw"].items() if "2026" in fc}
+            acc.setdefault(vint, {})[y] = hround(pj["actual_mw"][y] / f, 3)
+acc_2026_est = {v: hround(pj["peak_2026_mw"][1] / fc["2026"], 3) for v, fc in pj["forecast_vintages_mw"].items() if "2026" in fc}
 
 # ---------- gap model cases ----------
 grid_ws11 = []
@@ -216,8 +233,8 @@ out = {
                  "result_mixture": pct(result[2026])},
         "2027": {"A2_pjm_scaled": pct(A2[:, 1]), "A3_regions": pct(A3[:, 1]), "result": pct(result[2027])},
         "2028": {"A2_pjm_scaled": pct(A2[:, 2]), "A3_regions": pct(A3[:, 2]), "result": pct(result[2028])},
-        "meters_inputs": {"d_com_ttm_gw": round(d_com, 2), "d_com_prev_ttm_gw": round(d_com_prev, 2),
-                          "d_ind_ttm_gw": round((ind[2] - ind[1]) / 1000.0, 2)},
+        "meters_inputs": {"d_com_ttm_gw": hround(d_com, 2), "d_com_prev_ttm_gw": hround(d_com_prev, 2),
+                          "d_ind_ttm_gw": hround((ind[2] - ind[1]) / 1000.0, 2)},
     },
     "regions": regions_out,
     "pjm": {"july_dc_peak_gw": pjm_peaks, "u_peak": pct(u_peak, nd=2),
@@ -230,8 +247,8 @@ out = {
         "_note": "grid = (p50, p10, p90) facility GW for gap model v4.3, 2026-2030. 2026-2028 from WS11; "
                  "2029-2030 unchanged from v4.2. grid_mult_vs_v4_2 = WS11 p50 / v4.2 p50.",
         "grid_ws11": {"grid": grid_ws11},
-        "grid_mult_vs_v4_2": [round(grid_ws11[t][0] / mg[str(y)][0], 3) for t, y in enumerate([2026, 2027, 2028, 2029, 2030])],
-        "ercot_p50": {str(y): round(float(np.median(E["ERCOT"][:, t])), 2) for t, y in enumerate(YEARS)},
+        "grid_mult_vs_v4_2": [hround(unr(grid_ws11[t][0]) / mg[str(y)][0], 3) for t, y in enumerate([2026, 2027, 2028, 2029, 2030])],
+        "ercot_p50": {str(y): hround(float(np.median(E["ERCOT"][:, t])), 2) for t, y in enumerate(YEARS)},
     },
 }
 # ---------- WS19 (2026-12-13): 2029-2030 by region. Every draw below comes after the WS11 draws above. ----------
@@ -311,7 +328,7 @@ if W:
         reg19[r] = {str(y): pct(per19[r][y]) for y in (2029, 2030)}
     for r in reg19:
         num = {2029: ep19[2029] if r == "PJM" else per19[r][2029], 2030: ep19[2030] if r == "PJM" else per19[r][2030]}
-        reg19[r]["share_of_sum_p50"] = {str(y): round(float(np.median(num[y] / res19[y])), 3) for y in (2029, 2030)}
+        reg19[r]["share_of_sum_p50"] = {str(y): hround(float(np.median(num[y] / res19[y])), 3) for y in (2029, 2030)}
     pk28 = peak26 + inc[2027] + inc[2028]
     pjm_peaks19 = {"2029": pct(pk28 + ic19[2029], nd=2), "2030": pct(pk28 + ic19[2029] + ic19[2030], nd=2),
                    "2031": pct(pk28 + ic19[2029] + ic19[2030] + ic19[2031], nd=2)}
@@ -322,10 +339,10 @@ if W:
         "regions": reg19,
         "pjm_july_dc_peak_gw": pjm_peaks19,
         "vs_v4_2_placeholder": {str(y): {"ws19": pct(res19[y]), "v4_2_p10_p50_p90": [mg[str(y)][1], mg[str(y)][0], mg[str(y)][2]],
-                                         "ratio_p50": round(float(np.median(res19[y])) / mg[str(y)][0], 3)} for y in (2029, 2030)},
+                                         "ratio_p50": hround(float(np.median(res19[y])) / mg[str(y)][0], 3)} for y in (2029, 2030)},
         "cases": cases19,
         "cross_checks": W["cross_checks"],
-        "sum_2026_2030_p50_gw": round(sum(float(np.median(result[y])) for y in YEARS) + sum(float(np.median(res19[y])) for y in (2029, 2030)), 1),
+        "sum_2026_2030_p50_gw": hround(sum(float(np.median(result[y])) for y in YEARS) + sum(float(np.median(res19[y])) for y in (2029, 2030)), 1),
     }
     out["gap_model_cases"]["grid_ws19"] = {"grid": path(res19[2029], res19[2030]),
                                            "_note": "2026-2028 = WS11; 2029-2030 = WS19 (p50, p10, p90)"}

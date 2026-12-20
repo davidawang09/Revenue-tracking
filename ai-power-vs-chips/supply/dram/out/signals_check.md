@@ -37,7 +37,7 @@ Micron FY2028 EPS in the street check: base 196.5, bear 162.5, makers 250.5; the
 
 | Measure | Value |
 |---|---|
-| 32 GB DDR5 RDIMM spot, $ per GB: autumn peak / 7 December | 68.75 / 42.62 |
+| 32 GB DDR5 RDIMM spot, $ per GB: autumn peak / 7 December | 68.75 / 42.63 |
 | Our server DRAM contract, $ per GB: 4Q26 / 2027 average (P50) | 26.1 / 28.0 |
 | Spot over our 4Q26 contract: peak / now | 2.63x / 1.63x |
 | Module spot that meets our 2027 contract price, $ (P10-P90) | 896 (781-1,014) |
@@ -61,7 +61,7 @@ Micron FY2028 EPS in the street check: base 196.5, bear 162.5, makers 250.5; the
 |---|---|---|
 | Bit growth 2027 (bits sold) | 25% (20-29%) | 21.5% (20-23%) |
 | Bit growth 2028 (bits sold, P50) | 19% | 23.5% (22-25%) |
-| NAND surplus 2027 | +3.8% (surplus in 81% of runs) | +4.9% (+3.7% to +6.2%) |
+| NAND surplus 2027 | +3.8% (surplus in 81% of runs) | +4.9% (+3.7% to +6.3%) |
 | NAND surplus 2028 | +4.3% | +2.0% (-0.5% to +4.5%) |
 | 2028 average NAND price / 2027 average | 0.77 (our set pace; implied elasticity 0.15) | 0.96 at the WS24 rule (0.91 at our own surplus) |
 | NAND revenue, calendar 2028, against the base | 1.00 | 1.29 (1.18 at our own surplus) |

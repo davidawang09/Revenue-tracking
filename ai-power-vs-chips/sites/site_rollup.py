@@ -1,5 +1,8 @@
 """Roll up Epoch US sites by grid region and buyer group. Usage: python3 -I site_rollup.py <sites.tsv> <chip_dir>"""
 import sys, csv, collections, json
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 rows = list(csv.DictReader(open(sys.argv[1]), delimiter="\t"))
 ISO = {
  "Microsoft Fairwater Wisconsin":"MISO","OpenAI Stargate New Mexico":"WECC (off-grid)","Colossus 2":"SERC/TVA","Anthropic-Amazon New Carlisle":"PJM",
@@ -42,5 +45,5 @@ for k, v in sorted(reg.items(), key=lambda kv: -kv[1][3]): print(f"{k:22}" + "".
 print(f"\n{'buyer group':40}{'end26':>8}{'add27':>8}{'add28':>8}{'end28':>8}")
 for k, v in sorted(grp.items(), key=lambda kv: -kv[1][3]): print(f"{k:40}" + "".join(f"{x:8.0f}" for x in v))
 tot = [sum(v[k] for v in reg.values()) for k in range(4)]
-print("TOTAL", [round(x) for x in tot])
+print("TOTAL", [hround(x) for x in tot])
 json.dump({"region": reg, "group": grp}, open(sys.argv[1].replace(".tsv", "_rollup.json"), "w"), indent=1)

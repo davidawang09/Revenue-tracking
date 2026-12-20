@@ -18,6 +18,9 @@ import os
 from decimal import ROUND_HALF_UP, Decimal
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 YEARS = [2025, 2026, 2027, 2028, 2029, 2030]
@@ -36,7 +39,21 @@ def r(x, nd=1):
     if x is None:
         return None
     q = Decimal(1).scaleb(-nd)
-    return float(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(repr(float(x))), q))
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(r(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 
 def pc(x):
@@ -45,7 +62,7 @@ def pc(x):
     (WP105)."""
     d = Decimal(repr(float(x))) * 100
     nd = 1 if abs(d) % 1 == Decimal("0.5") else 0
-    return "%s%%" % d.quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)
+    return "%s%%" % hq(d, Decimal(1).scaleb(-nd))
 
 
 def trip(a, nd=2):
@@ -320,7 +337,7 @@ for y in YEARS:
     # WP108: the same units at six decimals, for display only, so a sum of vendors (the report's custom chips)
     # is rounded once when shown
     units_by_vendor_6dp[y] = {k: r(v, 6) for k, v in sorted(uv.items(), key=lambda kv: -kv[1])}
-    gw_by_vendor[y] = {k: r(v, 2) for k, v in sorted(gv.items(), key=lambda kv: -kv[1])}
+    gw_by_vendor[y] = {k: kr(v, 2) for k, v in sorted(gv.items(), key=lambda kv: -kv[1])}
 units_total = {y: sum(units[y].values()) for y in YEARS}
 gw_total = {y: sum(gw_prod[y].values()) for y in YEARS}
 
@@ -562,7 +579,7 @@ by_vendor_2027 = {
                "plan_gw": r(pv["Google"]["facility_gw_p10_p50_p90"][1] + pv["Amazon"]["facility_gw_p10_p50_p90"][1]
                             + pv["Other ASICs"]["facility_gw_p10_p50_p90"][1], 2),
                "funded_gw": m27["custom"],
-               "model_ships_gw": r(gw_by_vendor[2027]["Google"] + gw_by_vendor[2027]["Amazon"] + gw_by_vendor[2027]["Other ASICs"], 2),
+               "model_ships_gw": r(unr(gw_by_vendor[2027]["Google"]) + unr(gw_by_vendor[2027]["Amazon"]) + unr(gw_by_vendor[2027]["Other ASICs"]), 2),
                "broadcom_ai_b": VL["years"]["2027"]["broadcom"]["ai_revenue_cy_b_p10_p50_p90"][1],
                "broadcom_xpu_b": VL["years"]["2027"]["broadcom"]["xpu_revenue_cy_b_p10_p50_p90"][1],
                "custom_spend_of_buyers_broadcom_serves_b": VL["years"]["2027"]["broadcom"]["custom_spend_of_buyers_served_b_p10_p50_p90"][1],
@@ -610,8 +627,8 @@ nv_units = {y: units_by_vendor[y].get("Nvidia") for y in YEARS}
 rev_per_pkg = {"nvidia_k_usd": {"2025": r(nv_cy25 / nv_units[2025], 0), "2026": r(vo["nvidia"]["cy2026_dc_revenue_b"] / nv_units[2026], 0),
                                 "2027_funded": r(VL["years"]["2027"]["nvidia"]["funded_b_p10_p50_p90"][1] / nv_units[2027], 0),
                                 "2028_funded": r(VL["years"]["2028"]["nvidia"]["funded_b_p10_p50_p90"][1] / nv_units[2028], 0)},
-               "nvidia_b_per_gw": {"2025": r(nv_cy25 / gw_by_vendor[2025]["Nvidia"], 1),
-                                   "2026": r(vo["nvidia"]["cy2026_dc_revenue_b"] / gw_by_vendor[2026]["Nvidia"], 1),
+               "nvidia_b_per_gw": {"2025": r(nv_cy25 / unr(gw_by_vendor[2025]["Nvidia"]), 1),
+                                   "2026": r(vo["nvidia"]["cy2026_dc_revenue_b"] / unr(gw_by_vendor[2026]["Nvidia"]), 1),
                                    "2027_funded": r(VL["years"]["2027"]["nvidia"]["funded_b_p10_p50_p90"][1] / VL["years"]["2027"]["nvidia"]["gw_funded_p10_p50_p90"][1], 1)},
                "note": "Nvidia data-center revenue (with networking and systems) over Nvidia packages shipped (k$), and over facility GW ($B)"}
 
@@ -633,11 +650,11 @@ gw_tab["2025"] = {"chip_global_epoch": r(EP["totals"]["2025"]["Non-China vendors
                   "non_us_p50": r(EP["totals"]["2025"]["Non-China vendors"]["facility_gw_ours"] - m25["us_chip_gw"] * BASIS, 1),
                   "us_share_power_ex_china_domestic": r(m25["us_share_power_ex_china_domestic"], 3),
                   "by_platform_p50": {"nvidia": gw_by_vendor[2025]["Nvidia"], "amd": gw_by_vendor[2025]["AMD"],
-                                      "custom": r(gw_by_vendor[2025]["Google"] + gw_by_vendor[2025]["Amazon"], 2)},
+                                      "custom": r(unr(gw_by_vendor[2025]["Google"]) + unr(gw_by_vendor[2025]["Amazon"]), 2)},
                   "kw_per_accelerator": r(gw_total[2025] / units_total[2025], 2),
                   "note": "2025 uses Epoch's shipment count (13.3 GW) and WS12's measured US arrivals (8.6 GW); on WS12's own world count the US share is 72% (ex China domestic)"}
 gw_tab["2026"]["by_platform_p50"] = {"nvidia": gw_by_vendor[2026]["Nvidia"], "amd": gw_by_vendor[2026]["AMD"],
-                                     "custom": r(gw_by_vendor[2026]["Google"] + gw_by_vendor[2026]["Amazon"] + gw_by_vendor[2026].get("Other ASICs", 0.0), 2)}
+                                     "custom": r(unr(gw_by_vendor[2026]["Google"]) + unr(gw_by_vendor[2026]["Amazon"]) + unr(gw_by_vendor[2026].get("Other ASICs", 0.0)), 2)}
 gw_tab["2026"]["china_domestic_epoch"] = r(china_gw[2026], 2)
 
 regions = {}
@@ -948,17 +965,17 @@ k27 = PLAN27 / gw_total[2027]
 n3_2026_yield = logic_by_node[2027].get("N3", 0.0) * YIELD_GAIN_N3 + logic_by_node[2027].get("N2", 0.0)
 checks = {
     "scale_to_plan_2027": r(k27, 3),
-    "units_m": {"chain_at_plan": r(units_total[2027] * k27, 2), "ws2_plan": P27["plan_2027"]["total"]["units_m_p10_p50_p90"][1]},
-    "hbm_content_eb": {"chain_at_plan": r(hbm_content[2027] * k27, 2), "ws3_plan": HB["need_2027"]["accelerator_content_eb_p10_p50_p90"][1]},
-    "logic_n3_n2_need_k_at_2026_yields_calibrated": {"chain_at_plan": r(n3_2026_yield / (1 - ATTACH) * KCAL * k27, 0),
+    "units_m": {"chain_at_plan": kr(units_total[2027] * k27, 2), "ws2_plan": P27["plan_2027"]["total"]["units_m_p10_p50_p90"][1]},
+    "hbm_content_eb": {"chain_at_plan": kr(hbm_content[2027] * k27, 2), "ws3_plan": HB["need_2027"]["accelerator_content_eb_p10_p50_p90"][1]},
+    "logic_n3_n2_need_k_at_2026_yields_calibrated": {"chain_at_plan": kr(n3_2026_yield / (1 - ATTACH) * KCAL * k27, 0),
                                                       "ws4b_plan": r(LB["plan_2027"]["n3_need_calibrated_k_p10_p50_p90"][1] + LB["plan_2027"]["n2_need_trackers_k_p10_p50_p90"][1], 0)},
     "cowos_need_k": {"chain_at_plan": r(cowos_need[2027] * k27, 0), "ws2_plan": P27["plan_2027"]["total"]["cowos_need_k_wafers_p10_p50_p90"][1],
                      "note": "same kW per wafer by construction"},
-    "gw_by_vendor_sums_to_chip_count": {str(y): [r(sum(gw_by_vendor[y].values()), 1), r(gw_total[y], 1)] for y in YEARS},
+    "gw_by_vendor_sums_to_chip_count": {str(y): [r(sum(unr(v) for v in gw_by_vendor[y].values()), 1), r(gw_total[y], 1)] for y in YEARS},
 }
 for k in ("units_m", "hbm_content_eb", "logic_n3_n2_need_k_at_2026_yields_calibrated"):
     a_, b_ = list(checks[k].values())[:2]
-    checks[k]["chain_over_workstream"] = r(a_ / b_, 3)
+    checks[k]["chain_over_workstream"] = r(unr(a_) / b_, 3)
 checks["epoch_measured_2026"] = epoch_measured_2026
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -1056,6 +1073,13 @@ def pct(x):
     return "-" if x is None else pc(x)
 
 
+def pcs(raw, store):
+    """WP110: a share shown from its raw value. When its three-decimal store sits
+    on a rounding edge (0.245), it shows one decimal (24.5%), as the doc's rule says."""
+    nd = 1 if abs(Decimal(repr(float(store))) * 100) % 1 == Decimal("0.5") else 0
+    return "%s%%" % hq(Decimal(repr(float(raw))) * 100, Decimal(1).scaleb(-nd))
+
+
 L = ["# Chip chain, wafers to tokens, 2025-2030 (WP31)", "",
      "Model basis: facility GW = chip TDP x 1.9 (WS15); non-China vendors unless marked; P50 unless marked, ranges are P10-P90.",
      "2025 and 2026 are for reference. Written by chain/build_chain.py; the numbers in the doc section come from here.", ""]
@@ -1087,7 +1111,7 @@ L.append(row("Packaging: share of the capacity for accelerators used", by_year(l
 L.append(row("Memory: DRAM wafers a month at year end (k)", by_year(lambda y: fm(dram_end[y][1], 0))))
 L.append(row("Memory: HBM wafers a month (k)", by_year(lambda y: fm(hbm_wpm[y][1], 0))))
 L.append(row("Memory: HBM wafers in the year (millions)", by_year(lambda y: fm(hbm_wpm[y][1] * 12 / 1000.0, 1))))
-L.append(row("Memory: HBM share of DRAM wafers", by_year(lambda y: pct(hbm_wpm[y][1] / dram_end[y][1]))))
+L.append(row("Memory: HBM share of DRAM wafers", by_year(lambda y: pcs(hbm_wpm[y][1] / dram_end[y][1], wafers[str(y)]["hbm_share_of_dram_wafers"]))))
 L.append(row("Memory: NAND bit supply (2026 = 1)", by_year(lambda y: fm(nand_index.get(y), 2) if nand_index.get(y) else "-")))
 
 # Step 2
@@ -1203,10 +1227,10 @@ L += ["", "Google check: Google's 3.2 quadrillion tokens a month (May 2026) over
          epoch_check["cases"]["compute_trend"]["breakeven_growth_x_a_year"]["2027"][1], epoch_check["cases"]["compute_trend"]["breakeven_growth_x_a_year"]["2028"][1],
          epoch_check["cases"]["compute_trend"]["p_short"]["4x"]["2028"]),
       "Measured share (WP56, Epoch AI chip sales): %s of Epoch's 2026 count of non-China chip power is measured (%s of %s GW); the rest is our fill. Nvidia, Q1-Q3 measured: our Q4 fill adds %s in chip value on Q3, against about %s implied by the fiscal Q4 guide (short by %s GW of chip power). Google, Q1-Q2 measured: our H2 TPU value is %sx H1, against %s-%sx for Broadcom's XPU revenue (short by %s-%s GW). AMD: MI450 units 50%% above our fill add %s GW. At the guides, Epoch's count gives %s-%s GW of facility power; ours is %s (%s-%s)."
-      % ("%d%%" % round(epoch_measured_2026["share_measured"] * 100), epoch_measured_2026["chip_gw_measured"],
+      % ("%d%%" % hround(epoch_measured_2026["share_measured"] * 100), epoch_measured_2026["chip_gw_measured"],
          r(epoch_measured_2026["chip_gw_measured"] + epoch_measured_2026["chip_gw_filled"], 2),
-         "%+d%%" % round((epoch_measured_2026["nvidia_guide"]["fill_value_q4_over_q3"] - 1) * 100),
-         "%+d%%" % round((epoch_measured_2026["nvidia_guide"]["calendar_q4_over_q3_implied"] - 1) * 100),
+         "%+d%%" % hround((epoch_measured_2026["nvidia_guide"]["fill_value_q4_over_q3"] - 1) * 100),
+         "%+d%%" % hround((epoch_measured_2026["nvidia_guide"]["calendar_q4_over_q3_implied"] - 1) * 100),
          epoch_measured_2026["nvidia_guide"]["chip_gw_short_of_guide"],
          epoch_measured_2026["google_vs_broadcom"]["fill_value_h2_over_h1"],
          epoch_measured_2026["google_vs_broadcom"]["cases"]["even_split"]["xpu_h2_over_h1"],

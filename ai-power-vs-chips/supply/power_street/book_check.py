@@ -55,6 +55,9 @@ import json
 import os
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hq, hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.getcwd()
 
@@ -65,7 +68,7 @@ def J(p):
 
 
 def r(x, n=3):
-    return float(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(repr(float(x))), Decimal(1).scaleb(-n)))
 
 
 def pct1(x):
@@ -556,7 +559,7 @@ L += ["", "Names by group at each hurdle (clears / clears only if the rent lasts
           ", ".join(ROWS[i]["name"] for i in ORDER if ROWS[i]["hb_holds"]),
           ", ".join(ROWS[i]["name"] for i in ORDER if ROWS[i]["hb_holds_inner"]), 100 * IN["near_hurdle"],
           HB_ON_A_LINE if HB_ON_A_LINE else "none")]
-L += ["", "## By world, k = 0", "", "| Name | " + " | ".join("%s (%.1f%%)" % (w, 100 * P_WORLD[w]) for w in WORLDS) + " | Weighted | Basis |",
+L += ["", "## By world, k = 0", "", "| Name | " + " | ".join("%s (%.1f%%)" % (w, hround(100 * P_WORLD[w], 1)) for w in WORLDS) + " | Weighted | Basis |",
       "|---|" + "---|" * (len(WORLDS) + 2)]
 for i in ORDER:
     x = ROWS[i]

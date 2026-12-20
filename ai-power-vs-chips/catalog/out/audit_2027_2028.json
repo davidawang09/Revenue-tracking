@@ -1251,7 +1251,7 @@
      "decimals": 1,
      "range_width": 0.19,
      "narrow_for_grade": true,
-     "sets_us_additions_weighted": 0.112,
+     "sets_us_additions_weighted": 0.111,
      "sets_us_additions_base": 0.123,
      "case_moves_gw": {
       "low": {
@@ -1370,7 +1370,7 @@
      "decimals": 1,
      "range_width": 0.39,
      "narrow_for_grade": true,
-     "sets_us_additions_weighted": 0.841,
+     "sets_us_additions_weighted": 0.84,
      "sets_us_additions_base": 0.864,
      "case_moves_gw": {
       "low": {
@@ -1818,14 +1818,14 @@
     "purchases": 0.05,
     "money": 0.325,
     "substrates": 0.158,
-    "logic": 0.112,
+    "logic": 0.111,
     "hbm": 0.001,
     "cowos": 0.0
    },
    "2028": {
     "year": 2028,
     "power": 0.102,
-    "money": 0.841,
+    "money": 0.84,
     "logic": 0.034,
     "substrates": 0.023
    }

@@ -32,6 +32,9 @@ import os
 import sys
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, out_path = sys.argv[1:3]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,7 +62,7 @@ def d(trip):
 
 def q(x, nd=1):
     p10, p50, p90 = np.percentile(x, [10, 50, 90])
-    return [round(float(p10), nd), round(float(p50), nd), round(float(p90), nd)]
+    return [hround(float(p10), nd), hround(float(p50), nd), hround(float(p90), nd)]
 
 
 def med(x):
@@ -84,8 +87,8 @@ for m, s in W["makers"].items():
         eff[y] = eff[y] + f[y]
         if m in ("Samsung", "SK hynix", "Micron"):
             big3_eff[y] = big3_eff[y] + f[y]
-    makers_out[m] = {"end_k_wpm_p50": {str(y): round(med(e[y])) for y in e},
-                     "effective_k_wpm_p50": {str(y): round(med(f[y])) for y in YRS},
+    makers_out[m] = {"end_k_wpm_p50": {str(y): hround(med(e[y])) for y in e},
+                     "effective_k_wpm_p50": {str(y): hround(med(f[y])) for y in YRS},
                      "label": s["label"], "basis": s["basis"]}
 
 H = P["hbm"]
@@ -131,9 +134,9 @@ T = S["state_thresholds"]
 state_p = {}
 for y in YRS:
     s_ = ratio[y] - 1
-    state_p[str(y)] = {"binds": round(float((s_ < T["binds_below"]).mean()), 3),
-                       "tight": round(float(((s_ >= T["binds_below"]) & (s_ < T["loose_above"])).mean()), 3),
-                       "loose": round(float((s_ >= T["loose_above"]).mean()), 3)}
+    state_p[str(y)] = {"binds": hround(float((s_ < T["binds_below"]).mean()), 3),
+                       "tight": hround(float(((s_ >= T["binds_below"]) & (s_ < T["loose_above"])).mean()), 3),
+                       "loose": hround(float((s_ >= T["loose_above"]).mean()), 3)}
 state_mode = {y: max(state_p[y], key=state_p[y].get) for y in state_p}
 # what would keep 2028 short: demand growth needed for a 3% shortfall, and the makers' lever (2028 adds delayed)
 need_g28 = ratio[2027] * (sup[2028] / sup[2027]) / (1 + T["binds_below"])
@@ -179,12 +182,12 @@ for prod, key, block in (("standard_dram", "standard_dram_qoq", PR["standard_dra
         r28 = (a28 * (1 - n0) - c0 * (1 - cd) ** 2.0) / ((1 - n0) - c0)
         def _pblock(n3, n2):
             return {
-                "index_by_quarter_p50": {k: round(med(idx[k]), n3) for k in QS},
+                "index_by_quarter_p50": {k: hround(med(idx[k]), n3) for k in QS},
                 "avg_2027_vs_3q26": q(a27, n3), "avg_2028_vs_3q26": q(a28, n3),
                 "exit_2027_vs_3q26": q(idx["4Q27"], n3), "exit_2028_vs_3q26": q(idx["4Q28"], n3),
                 "avg_2028_vs_avg_2027": q(a28 / a27, n3),
                 "rent_per_bit_2027_vs_now": q(r27, n2), "rent_per_bit_2028_vs_now": q(r28, n2),
-                "operating_margin_2028_p50": round(med(1 - c0 * (1 - cd) ** 2.0 / a28), n3),
+                "operating_margin_2028_p50": hround(med(1 - c0 * (1 - cd) ** 2.0 / a28), n3),
             }
         price_out["%s_%s" % (prod, name)] = _pblock(3, 2)
         # WP108: the scripts that compute with these keep the block above; the doc generators show the
@@ -200,7 +203,7 @@ hr27 = (asp27 * (1 - n0h) - c0h * hbm_cost27) / ((1 - n0h) - c0h)
 hr28 = (asp27 * asp28 * (1 - n0h) - c0h * hbm_cost27 * (1 - cd)) / ((1 - n0h) - c0h)
 price_out["hbm"] = {"asp_2027_vs_2026": q(asp27, 2), "asp_2028_vs_2026": q(asp27 * asp28, 2),
                     "rent_per_bit_2027_vs_now": q(hr27, 2), "rent_per_bit_2028_vs_now": q(hr28, 2),
-                    "operating_margin_2027_p50": round(med(1 - c0h * hbm_cost27 / asp27), 3)}
+                    "operating_margin_2027_p50": hround(med(1 - c0h * hbm_cost27 / asp27), 3)}
 
 # ---------- 5) memory inside one facility GW of AI ----------
 A = P["ai_content"]
@@ -265,11 +268,12 @@ for y in (2027, 2028):
     delta = (host_gw[y] - host_gw[2026]) + (ssd_gw[y] - ssd_gw[2026])
     f_ai[y] = 1 - ca_share[y] * (delta - assumed) / price[y]["custom"]
     f_gen[y] = 1 - (gen_share[y] - gen_share[2026]) / ai_share5[y]
-case = {str(y): {"hyperscalers": round(med(f_ai[y] * f_gen[y]), 3), "others": round(med(f_ai[y]), 3)} for y in (2027, 2028)}
+case_raw = {str(y): {"hyperscalers": med(f_ai[y] * f_gen[y]), "others": med(f_ai[y])} for y in (2027, 2028)}
+case = {y: {k: hround(v, 3) for k, v in c.items()} for y, c in case_raw.items()}       # WP109: the first order below uses case_raw
 m27 = MONEY["money_gw"]["2027"][1]
 hyp_spend_share = {y: sum(MONEY["ai_it_spend_by_buyer_calibrated_p50_b"][str(y)][b] for b in G["buyers"])
                    / sum(MONEY["ai_it_spend_by_buyer_calibrated_p50_b"][str(y)].values()) for y in (2027, 2028)}
-first_order = {str(y): round(hyp_spend_share[y] * case[str(y)]["hyperscalers"] + (1 - hyp_spend_share[y]) * case[str(y)]["others"], 3)
+first_order = {str(y): hround(hyp_spend_share[y] * case_raw[str(y)]["hyperscalers"] + (1 - hyp_spend_share[y]) * case_raw[str(y)]["others"], 3)
                for y in (2027, 2028)}
 
 # ---------- 7) bits sold, for the rent model ----------
@@ -313,11 +317,11 @@ def state_of(r_):
 
 for_ledger = {
     "_note": "Supply against wanted bits. Standard DRAM in EB (2026 scale fixed at the P50, so the range shows growth only); NAND as an index (2026 supply = 1). State by the thresholds in inputs (binds below -3%, loose above +2%). A short memory market raises price; it does not cap the chip count, because AI servers are served first.",
-    "dram": {str(y): {"supply": q(sup[y] * scale, 1), "wanted_p50": round(med(sup[y] / ratio[y]) * scale, 1),
-                      "ratio_p50": round(med(ratio[y]), 3), "p_short": round(float((ratio[y] < 1).mean()), 3),
+    "dram": {str(y): {"supply": q(sup[y] * scale, 1), "wanted_p50": hround(med(sup[y] / ratio[y]) * scale, 1),
+                      "ratio_p50": hround(med(ratio[y]), 3), "p_short": hround(float((ratio[y] < 1).mean()), 3),
                       "state": state_mode[str(y)]} for y in YRS},
-    "nand": {str(y): {"supply": q(n_supi[y], 2), "wanted_p50": round(med(n_supi[y] / n_ratio[y]), 2),
-                      "ratio_p50": round(med(n_ratio[y]), 3), "p_short": round(float((n_ratio[y] < 1).mean()), 3),
+    "nand": {str(y): {"supply": q(n_supi[y], 2), "wanted_p50": hround(med(n_supi[y] / n_ratio[y]), 2),
+                      "ratio_p50": hround(med(n_ratio[y]), 3), "p_short": hround(float((n_ratio[y] < 1).mean()), 3),
                       "state": state_of(n_ratio[y])} for y in YRS},
 }
 
@@ -564,9 +568,9 @@ for lab, lo_, hi_ in SENS:
     row = {"driver": lab}
     for tag, fx in (("low", lo_), ("high", hi_)):
         o = ws25("base", fx)
-        row[tag] = {"price_2029": round(med(o["p"][2029]), 3), "price_2030": round(med(o["p"][2030]), 3),
-                    "dram_rent_vs_now_2030": round(med(o["sold"][2030] / RR25["standard_dram"] * o["rpb"][2030]), 2),
-                    "hbm_wafers_2029_k": round(med(o["hw"][2029]))}
+        row[tag] = {"price_2029": hround(med(o["p"][2029]), 3), "price_2030": hround(med(o["p"][2030]), 3),
+                    "dram_rent_vs_now_2030": hround(med(o["sold"][2030] / RR25["standard_dram"] * o["rpb"][2030]), 2),
+                    "hbm_wafers_2029_k": hround(med(o["hw"][2029]))}
     sens_out.append(row)
 
 # WP100 (2026-12-19): the chip-count response of each case, for the guide-to-book reading
@@ -586,17 +590,17 @@ for c_ in ("base", "makers", "bear"):
     CHIP_RESP["cases"][c_] = {}
     for y in Y25:
         c_lo, c_hi = med(lo_r["chips"][y]), med(hi_r["chips"][y])
-        CHIP_RESP["chips_global_gw"][str(y)] = [round(c_lo, 4), round(c_hi, 4)]
+        CHIP_RESP["chips_global_gw"][str(y)] = [hround(c_lo, 4), hround(c_hi, 4)]
         CHIP_RESP["cases"][c_][str(y)] = {
-            nm_: {"at_p10": round(med(lo_r[k_][y]), 4), "at_p90": round(med(hi_r[k_][y]), 4),
-                  "elasticity": round(float(np.log(med(hi_r[k_][y]) / med(lo_r[k_][y])) / np.log(c_hi / c_lo)), 4)}
+            nm_: {"at_p10": hround(med(lo_r[k_][y]), 4), "at_p90": hround(med(hi_r[k_][y]), 4),
+                  "elasticity": hround(float(np.log(med(hi_r[k_][y]) / med(lo_r[k_][y])) / np.log(c_hi / c_lo)), 4)}
             for nm_, k_ in CHIP_SERIES}
 
 ws25_out = {
     "_about": "WS25 (2026-12-18): the memory balance for 2029-2030, fab by fab, after WS24's 2026-2028. Triples are [P10, P50, P90]. Prices are against the 3Q26 contract price (= 1) for standard DRAM and NAND and against the 2026 average for HBM. Bits are against 2026 (standard DRAM and NAND: 2026 supply = 1; HBM: 2026 shipments = 1). 'Wanted' bits are at the year-before price. Inputs: inputs/dram_2030_inputs.json.",
     "basis": {"draws": N, "seed": int(X["seed"]), "stream": "numpy default_rng([seed, 2029]); WS24 draws are reused for 2026-2028 and the chip count"},
     "wafers": {
-        "by_maker": {m: {"end_2028_k_wpm_p50": round(med(ebm[m][2028])),
+        "by_maker": {m: {"end_2028_k_wpm_p50": hround(med(ebm[m][2028])),
                          "adds_after_deferral_k_wpm": {str(y): q(B25["adds_m"][m][y], 0) for y in Y25},
                          "end_k_wpm": {str(y): q(B25["end_m"][m][y], 0) for y in Y25},
                          "label": XW["makers"][m]["label"], "fabs": XW["makers"][m]["fabs"], "check": XW["makers"][m]["check"]} for m in MK},
@@ -607,10 +611,10 @@ ws25_out = {
         "standard_k_wpm": yy(B25["stdw"], 0),
         "standard_growth": {str(y): q(B25["stdw"][y] / B25["stdw"][y - 1] - 1, 3) for y in Y25},
         "standard_change_2029_bridge_k_wpm_p50": {
-            "2028_adds_that_produce_from_2029": round(med(end[2028] - eff[2028])),
-            "2029_adds_in_year": round(med(B25["effy"][2029] - end[2028])),
-            "hbm_wafers_freed": round(med(hbm_w[2028] - B25["hw"][2029])),
-            "total": round(med(B25["stdw"][2029] - std_w[2028]))},
+            "2028_adds_that_produce_from_2029": hround(med(end[2028] - eff[2028])),
+            "2029_adds_in_year": hround(med(B25["effy"][2029] - end[2028])),
+            "hbm_wafers_freed": hround(med(hbm_w[2028] - B25["hw"][2029])),
+            "total": hround(med(B25["stdw"][2029] - std_w[2028]))},
     },
     "hbm": {
         "gb_per_facility_kw": yy(B25["gb"], 1),
@@ -648,7 +652,7 @@ ws25_out = {
         "server_dram_usd_per_gb": yy(sd25, 1), "server_dram_2026_usd_per_gb": q(sd[2026], 1),
         "server_dram_2030_over_2026": q(sd25[2030] / sd[2026], 2),
         "peak_quarter_2027_to_2030_average": q(B25["p"][2030] / peak - 1, 3),
-        "p_price_2029_below_half_of_2028": round(float((B25["p"][2029] < 0.5 * a28b).mean()), 3),
+        "p_price_2029_below_half_of_2028": hround(float((B25["p"][2029] < 0.5 * a28b).mean()), 3),
     },
     "nand": {
         "supply_index": yy(B25["supn"], 3), "price_vs_3q26": yy(B25["pn"], 3),
@@ -699,11 +703,11 @@ for_rent_25 = {
 
 for y in Y25:                                    # bottleneck ledger rows for 2029-2030 (base case)
     rr_ = B25["offer"][y] / B25["W"][y]
-    for_ledger["dram"][str(y)] = {"supply": q(B25["offer"][y] * scale, 1), "wanted_p50": round(med(B25["W"][y]) * scale, 1),
-                                  "ratio_p50": round(med(rr_), 3), "p_short": round(float((rr_ < 1).mean()), 3), "state": state_of(rr_)}
+    for_ledger["dram"][str(y)] = {"supply": q(B25["offer"][y] * scale, 1), "wanted_p50": hround(med(B25["W"][y]) * scale, 1),
+                                  "ratio_p50": hround(med(rr_), 3), "p_short": hround(float((rr_ < 1).mean()), 3), "state": state_of(rr_)}
     rn_ = (B25["supn"][y] + B25["reln"][y]) / B25["Wn"][y]
-    for_ledger["nand"][str(y)] = {"supply": q(B25["supn"][y] + B25["reln"][y], 2), "wanted_p50": round(med(B25["Wn"][y]), 2),
-                                  "ratio_p50": round(med(rn_), 3), "p_short": round(float((rn_ < 1).mean()), 3), "state": state_of(rn_)}
+    for_ledger["nand"][str(y)] = {"supply": q(B25["supn"][y] + B25["reln"][y], 2), "wanted_p50": hround(med(B25["Wn"][y]), 2),
+                                  "ratio_p50": hround(med(rn_), 3), "p_short": hround(float((rn_ < 1).mean()), 3), "state": state_of(rn_)}
 for_ledger["_note_2029_2030"] = "2029-2030 rows (WS25, base case): bits on offer (full use of the wafers, with the 2028 stock) against bits wanted at the year-before price. The price then falls until buyers take what the makers offer after they hold some back; see ws25_2029_2030."
 
 # ---------- output ----------
@@ -732,26 +736,26 @@ out = {
         "hbm_bits_index_2026_1": {str(y): q(hb[y] / hb[2026], 3) for y in YRS},
         "checks": {"trendforce_total_bit_growth_2027": P["outside_views"]["bit_supply_growth_2027"]["TrendForce total DRAM"],
                    "apacer_non_hbm_bit_growth": P["outside_views"]["bit_supply_growth_2027"]["Apacer CEO, non-HBM"],
-                   "p_total_growth_2027_at_or_above_trendforce": round(float((tot[2027] / tot[2026] - 1 >= 0.24).mean()), 3)},
+                   "p_total_growth_2027_at_or_above_trendforce": hround(float((tot[2027] / tot[2026] - 1 >= 0.24).mean()), 3)},
     },
     "demand": {
         "standard_demand_growth": {str(y): q(dem[y] / dem[y - 1] - 1, 3) for y in (2027, 2028)},
-        "share_2026": sh, "share_2028_p50": {k: round(v, 3) for k, v in seg_share_2028.items()},
+        "share_2026": sh, "share_2028_p50": {k: hround(v, 3) for k, v in seg_share_2028.items()},
         "growth_inputs": {"2027": S["demand_growth_2027"], "2028": S["demand_growth_2028"]},
     },
     "sufficiency": {
         "standard_dram": {str(y): q(ratio[y] - 1, 3) for y in YRS},
-        "p_short": {str(y): round(float((ratio[y] < 1).mean()), 3) for y in YRS},
+        "p_short": {str(y): hround(float((ratio[y] < 1).mean()), 3) for y in YRS},
         "state_probability": state_p, "state_mode": state_mode,
         "demand_growth_2028_that_keeps_a_3pct_shortfall": q(need_g28 - 1, 3),
-        "if_no_2028_adds": {"sufficiency_2028": q(ratio28_no_adds - 1, 3), "p_short": round(float((ratio28_no_adds < 1).mean()), 3)},
-        "nand_2027": {"sufficiency": q(n_ratio27 - 1, 3), "p_surplus": round(float((n_ratio27 > 1).mean()), 3)},
+        "if_no_2028_adds": {"sufficiency_2028": q(ratio28_no_adds - 1, 3), "p_short": hround(float((ratio28_no_adds < 1).mean()), 3)},
+        "nand_2027": {"sufficiency": q(n_ratio27 - 1, 3), "p_surplus": hround(float((n_ratio27 > 1).mean()), 3)},
         "outside_views": P["outside_views"]["dram_sufficiency"],
     },
     "prices": price_out,
     "prices_6dp": price_out_6dp,
     "ai_content_per_facility_gw_b": {
-        "hbm_gb_per_facility_kw": {str(y): round(med(gbkw_d[y]), 1) for y in YRS},
+        "hbm_gb_per_facility_kw": {str(y): hround(med(gbkw_d[y]), 1) for y in YRS},
         "hbm_usd_gb": {str(y): q(hp[y], 1) for y in YRS},
         "server_dram_usd_gb": {str(y): q(sd[y], 1) for y in YRS},
         "essd_usd_gb": {str(y): q(es[y], 2) for y in YRS},
@@ -759,24 +763,24 @@ out = {
         "host_dram": {str(y): q(host_gw[y], 2) for y in YRS},
         "ssd": {str(y): q(ssd_gw[y], 2) for y in YRS},
         "total": {str(y): q(mem_gw[y], 2) for y in YRS},
-        "blended_ai_it_price_per_gw_p50": {str(y): round(blended[y], 1) for y in YRS},
+        "blended_ai_it_price_per_gw_p50": {str(y): hround(blended[y], 1) for y in YRS},
         "memory_share_of_ai_it_bill": {str(y): q(mem_share[y], 3) for y in YRS},
         "memory_in_ai_bill_b": {str(y): q(mem_bill[y], 0) for y in YRS},
-        "ai_it_spend_p50_b": {str(y): round(spend[y], 0) for y in YRS},
+        "ai_it_spend_p50_b": {str(y): hround(spend[y], 0) for y in YRS},
     },
     "general_servers_five_hyperscalers": {
         "memory_bill_b": {str(y): q(gen_bill[y], 0) for y in YRS},
-        "capex_p50_b": {str(y): round(capex5[y], 0) for y in YRS},
+        "capex_p50_b": {str(y): hround(capex5[y], 0) for y in YRS},
         "share_of_capex": {str(y): q(gen_share[y], 3) for y in YRS},
         "change_in_share_vs_2026_pts": {str(y): q((gen_share[y] - gen_share[2026]) * 100, 1) for y in (2027, 2028)},
-        "ai_it_share_of_capex_in_money_model": {str(y): round(ai_share5[y], 3) for y in YRS},
+        "ai_it_share_of_capex_in_money_model": {str(y): hround(ai_share5[y], 3) for y in YRS},
         "outside_check": G["outside_check"],
     },
     "for_money_case": {
         "_note": "Factors on capex for the case 'memory_tax' in supply/money/build_money.py. Hyperscalers: the general-server memory bill takes more of capex than in 2026, and host DRAM and SSD in custom-chip clusters cost more than WS4c assumed. Others: the second effect only.",
         "scale": case, "first_order_factor_on_money_gw": first_order,
         "money_2027_gw_p50_base": m27,
-        "parts_p50": {str(y): {"ai_content_factor": round(med(f_ai[y]), 3), "general_server_factor": round(med(f_gen[y]), 3)} for y in (2027, 2028)},
+        "parts_p50": {str(y): {"ai_content_factor": hround(med(f_ai[y]), 3), "general_server_factor": hround(med(f_gen[y]), 3)} for y in (2027, 2028)},
         "custom_host_dram_delta_assumed_in_ws4c_b": assumed,
         "host_and_ssd_delta_vs_2026_b": {str(y): q((host_gw[y] - host_gw[2026]) + (ssd_gw[y] - ssd_gw[2026]), 2) for y in (2027, 2028)},
     },
@@ -811,7 +815,7 @@ out = {
             "planned_bits_index": {str(y): q(plan_i[y], 2) for y in (2027, 2028)},
             "needed_bits_index": {str(y): q(need_i[y], 2) for y in (2027, 2028)},
             "planned_over_needed": {str(y): q(plan_i[y] / need_i[y] - 1, 3) for y in (2027, 2028)},
-            "p_plan_above_need": {str(y): round(float((plan_i[y] > need_i[y]).mean()), 3) for y in (2027, 2028)},
+            "p_plan_above_need": {str(y): hround(float((plan_i[y] > need_i[y]).mean()), 3) for y in (2027, 2028)},
             "excess_2027_eb": q(excess_eb27, 2),
             "excess_2027_value_b": q(excess_eb27 * hp[2027], 0),
             "chips_global_gw_used": {str(y): q(chips[y], 1) for y in (2027, 2028)},
@@ -827,8 +831,8 @@ out = {
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 json.dump(out, open(out_path, "w"), indent=1)
 
-print("wafers eff k wpm:", {y: round(med(eff[y])) for y in YRS}, "| HBM:", {y: round(med(hbm_w[y])) for y in YRS},
-      "| HBM share of big3:", {y: round(med(hbm_w[y] / big3_eff[y]), 3) for y in YRS})
+print("wafers eff k wpm:", {y: hround(med(eff[y])) for y in YRS}, "| HBM:", {y: hround(med(hbm_w[y])) for y in YRS},
+      "| HBM share of big3:", {y: hround(med(hbm_w[y] / big3_eff[y]), 3) for y in YRS})
 print("standard wafers growth:", out["wafers"]["standard_growth"], "| carry:", out["wafers"]["share_of_2028_growth_installed_by_end_2027"])
 print("standard bit supply growth:", out["bits"]["standard_supply_growth"], "| total:", out["bits"]["total_supply_growth"])
 print("standard demand growth:", out["demand"]["standard_demand_growth"])

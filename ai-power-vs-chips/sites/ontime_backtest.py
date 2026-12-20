@@ -28,6 +28,23 @@ Method:
 Usage: python3 sites/ontime_backtest.py
 """
 import csv, json, math, os
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hset  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 INP = os.path.join(HERE, "inputs", "ontime_backtest.json"); RATES = os.path.join(HERE, "inputs", "arrival_base_rates.json")
@@ -48,7 +65,7 @@ IT_TO_FACILITY = 1.35
 GRADE_KEY = {"1": "g1", "2o": "g2_onsite", "3": "g3"}
 YEARS = (2027, 2028)
 GR = {y: L["evidence_%d" % y]["grades"] for y in YEARS}
-T = {y: round(sum(GR[y][g]["total_gw"] for g in "1234"), 3) for y in YEARS}
+T = {y: hround(sum(GR[y][g]["total_gw"] for g in "1234"), 3) for y in YEARS}
 
 
 # ---------- Beta functions (no scipy) ----------
@@ -92,12 +109,12 @@ def jeffreys(s, n):
         return None
     lo = 0.0 if s <= 1e-9 else beta_ppf(0.05, s + 0.5, n - s + 0.5)
     hi = 1.0 if s >= n - 1e-9 else beta_ppf(0.95, s + 0.5, n - s + 0.5)
-    return [round(lo, 3), round(hi, 3)]
+    return [hround(lo, 3), hround(hi, 3)]
 
 
 def posterior(m, n0, s, n):
     a, b = m * n0 + s, (1.0 - m) * n0 + n - s
-    return dict(mean=round(a / (a + b), 4), interval_90=[round(beta_ppf(0.05, a, b), 3), round(beta_ppf(0.95, a, b), 3)], n0=n0)
+    return dict(mean=kr(a / (a + b), 4), interval_90=[hround(beta_ppf(0.05, a, b), 3), hround(beta_ppf(0.95, a, b), 3)], n0=n0)
 
 
 # ---------- phases ----------
@@ -109,7 +126,7 @@ for p in PH:
     assert o["status"] in ("observed", "pending") and (o["status"] == "pending") == ("on_time_bounds" in o), p["id"]
     m = p["mw"]
     if m["facility_mw"] is None and m["value"] is not None:
-        m["facility_mw"] = round(m["value"] * IT_TO_FACILITY) if m["basis"] == "IT" else m["value"]
+        m["facility_mw"] = hround(m["value"] * IT_TO_FACILITY) if m["basis"] == "IT" else m["value"]
 assert len({p["id"] for p in PH}) == len(PH)
 
 
@@ -130,10 +147,10 @@ def stats(ps, bound=None):
     s = sum(x[0] for x in sc); l12 = sum(x[1] for x in sc); lat = sum(x[2] for x in sc)
     mw = [(p["mw"]["facility_mw"], x) for p, x in zip(ps, sc) if p["mw"]["facility_mw"]]
     tmw = sum(w for w, _ in mw)
-    return dict(n=n, on_time=round(s, 3), share_on_time=round(s / n, 4), share_late_le_12m=round(l12 / n, 4), share_later_or_cancelled=round(lat / n, 4),
-                interval_90=jeffreys(s, n), n_with_mw=len(mw), facility_mw=round(tmw),
-                mw_share_on_time=round(sum(w * x[0] for w, x in mw) / tmw, 4) if tmw else None,
-                mw_share_late_le_12m=round(sum(w * x[1] for w, x in mw) / tmw, 4) if tmw else None)
+    return dict(n=n, on_time=hround(s, 3), share_on_time=kr(s / n, 4), share_late_le_12m=hround(l12 / n, 4), share_later_or_cancelled=hround(lat / n, 4),
+                interval_90=jeffreys(s, n), n_with_mw=len(mw), facility_mw=hround(tmw),
+                mw_share_on_time=kr(sum(w * x[0] for w, x in mw) / tmw, 4) if tmw else None,
+                mw_share_late_le_12m=hround(sum(w * x[1] for w, x in mw) / tmw, 4) if tmw else None)
 
 
 def analyse(phs):
@@ -146,8 +163,8 @@ def analyse(phs):
         st["bounds_share_on_time"] = [stats(ps, 0)["share_on_time"], stats(ps, 1)["share_on_time"]]
         st["row36"] = {k: RT[key][k] for k in ("low", "mid", "high")}
         st["posterior"] = {str(n0): posterior(MID[key], n0, st["on_time"], st["n"]) for n0 in N0S}
-        st["posterior_mw"] = posterior(MID[key], N0, st["mw_share_on_time"] * st["n"], st["n"]) if st["mw_share_on_time"] is not None else None
-        st["raw_within_row36_range"] = RT[key]["low"] <= st["share_on_time"] <= RT[key]["high"]
+        st["posterior_mw"] = posterior(MID[key], N0, unr(st["mw_share_on_time"]) * st["n"], st["n"]) if st["mw_share_on_time"] is not None else None
+        st["raw_within_row36_range"] = RT[key]["low"] <= unr(st["share_on_time"]) <= RT[key]["high"]
         by_grade[g] = st
     by_builder = {}
     for b in D["builders"]:
@@ -162,9 +179,9 @@ def analyse(phs):
         l12 = sum(p["outcome"]["late_le_12m"] for p in ps); n_late = l12 + sum(p["outcome"]["later_or_cancelled"] for p in ps)
         obs = sum(p["outcome"]["late_le_12m"] for p in ps if p["year_due"] == 2025)
         obs_n = sum(1.0 - p["outcome"]["on_time"] for p in ps if p["year_due"] == 2025)
-        carry[g] = dict(late_mass=round(n_late, 3), within_12m=round(l12, 3), raw=round(l12 / n_late, 4) if n_late else None,
-                        posterior=round((MID["carry_in"] * N0 + l12) / (N0 + n_late), 4),
-                        observed_2025_cohort=dict(late_mass=round(obs_n, 3), within_12m=round(obs, 3)))
+        carry[g] = dict(late_mass=hround(n_late, 3), within_12m=hround(l12, 3), raw=hround(l12 / n_late, 4) if n_late else None,
+                        posterior=kr((MID["carry_in"] * N0 + l12) / (N0 + n_late), 4),
+                        observed_2025_cohort=dict(late_mass=hround(obs_n, 3), within_12m=hround(obs, 3)))
     carry["4"] = dict(carry["3"], note="No grade-4 phase in the sample: grade 3's rate [E].")
     return dict(by_grade=by_grade, by_builder=by_builder, carry=carry)
 
@@ -229,11 +246,11 @@ for y in YEARS:
         mw[b[0]] += 1000.0 * GR[y]["1"]["onsite_gw"] * r[np_key] / p1_np
     tot = sum(mw.values())
     assert abs(tot / 1000.0 - GR[y]["1"]["total_gw"]) < 0.002
-    share = {b: round(v / tot, 4) for b, v in mw.items()}
+    share = {b: kr(v / tot, 4) for b, v in mw.items()}
     sb = [b for b in share if by_builder[b]["share_on_time"] is not None]          # raw: builders with no phase drop out
-    mix[str(y)] = dict(grade1_mw_by_builder={b: round(v) for b, v in mw.items()}, share=share,
-                       g1_posterior_weighted=round(sum(share[b] * by_builder[b]["posterior"]["mean"] for b in share), 4),
-                       g1_raw_weighted=round(sum(share[b] * by_builder[b]["share_on_time"] for b in sb) / sum(share[b] for b in sb), 4))
+    mix[str(y)] = dict(grade1_mw_by_builder={b: hround(v) for b, v in mw.items()}, share=share,
+                       g1_posterior_weighted=hround(sum(unr(share[b]) * unr(by_builder[b]["posterior"]["mean"]) for b in share), 4),
+                       g1_raw_weighted=hround(sum(unr(share[b]) * unr(by_builder[b]["share_on_time"]) for b in sb) / sum(unr(share[b]) for b in sb), 4))
 
 # ---------- the back-test rates and the power they give ----------
 G4_OVER_G3 = MID["g4"] / MID["g3"]
@@ -243,26 +260,27 @@ def case_rates(n0=N0, g1_mode="builder", raw=False, an=None, grid_g3_mid=False):
     an = an or A; bg, bb, cy = an["by_grade"], an["by_builder"], an["carry"]
     def gpost(g):
         st = bg[g]
-        return st["share_on_time"] if raw else posterior(MID[GRADE_KEY[g]], n0, st["on_time"], st["n"])["mean"]
+        return unr(st["share_on_time"]) if raw else unr(posterior(MID[GRADE_KEY[g]], n0, st["on_time"], st["n"])["mean"])
     if g1_mode == "builder":
         def wraw(y):
             sh = mix[str(y)]["share"]; sb = [b for b in sh if bb[b]["share_on_time"] is not None]
-            return sum(sh[b] * bb[b]["share_on_time"] for b in sb) / sum(sh[b] for b in sb)
-        g1r = {y: (wraw(y) if raw else sum(mix[str(y)]["share"][b] * posterior(MID["g1"], n0, bb[b]["on_time"], bb[b]["n"])["mean"] for b in D["builders"]))
+            return sum(unr(sh[b]) * unr(bb[b]["share_on_time"]) for b in sb) / sum(unr(sh[b]) for b in sb)
+        g1r = {y: (wraw(y) if raw else sum(unr(mix[str(y)]["share"][b]) * unr(posterior(MID["g1"], n0, bb[b]["on_time"], bb[b]["n"])["mean"]) for b in D["builders"]))
                for y in YEARS}
     else:
         g1r = {y: gpost("1") for y in YEARS}
-    r = dict(g1=round(g1r[2027], 4), g1_2028=round(g1r[2028], 4), g2_grid=MID["g2_grid"], g2_onsite=round(gpost("2o"), 4), g3=round(gpost("3"), 4),
+    r = dict(g1=hset(g1r[2027], 4), g1_2028=hset(g1r[2028], 4), g2_grid=MID["g2_grid"], g2_onsite=hset(gpost("2o"), 4), g3=hset(gpost("3"), 4),
              lead_2028_g3_g4=MID["lead_2028_g3_g4"])
-    r["g4"] = round(r["g3"] * G4_OVER_G3, 4)
+    r["g4"] = hset(gpost("3") * G4_OVER_G3, 4)
     if grid_g3_mid:                  # the sample's grade-3 phases are on-site plants; the grid part of grade 3 keeps the row-36 mid
         r["g3_grid"] = MID["g3"]
     # carry-in: each grade's posterior carry-in, weighted by its 2027 slip at these rates
-    d27 = delivered(2027, r); slip = {"1": GR[2027]["1"]["total_gw"] - d27["1"], "2o": GR[2027]["2"]["onsite_gw"] * (1 - r["g2_onsite"]),
-                                      "2g": GR[2027]["2"]["grid_gw"] * (1 - r["g2_grid"]), "3": GR[2027]["3"]["total_gw"] - d27["3"],
-                                      "4": GR[2027]["4"]["total_gw"] - d27["4"]}
-    cg = {"1": cy["1"]["posterior"], "2o": cy["2o"]["posterior"], "2g": MID["carry_in"], "3": cy["3"]["posterior"], "4": cy["4"]["posterior"]}
-    r["carry_in"] = round(sum(slip[g] * cg[g] for g in slip) / sum(slip.values()), 4)
+    d27 = delivered(2027, r); slip = {"1": GR[2027]["1"]["total_gw"] - unr(d27["1"]), "2o": GR[2027]["2"]["onsite_gw"] * (1 - r["g2_onsite"]),
+                                      "2g": GR[2027]["2"]["grid_gw"] * (1 - r["g2_grid"]), "3": GR[2027]["3"]["total_gw"] - unr(d27["3"]),
+                                      "4": GR[2027]["4"]["total_gw"] - unr(d27["4"])}
+    cg = {"1": unr(cy["1"]["posterior"]), "2o": unr(cy["2o"]["posterior"]), "2g": MID["carry_in"], "3": unr(cy["3"]["posterior"]),
+          "4": unr(cy["4"]["posterior"])}
+    r["carry_in"] = hset(sum(slip[g] * cg[g] for g in slip) / sum(slip.values()), 4)
     return r
 
 
@@ -271,14 +289,14 @@ def delivered(y, r):
     g = GR[y]; lead = r["lead_2028_g3_g4"] if y == 2028 else 1.0; g1r = r.get("g1_2028", r["g1"]) if y == 2028 else r["g1"]
     d = {"1": g["1"]["total_gw"] * g1r, "2": g["2"]["grid_gw"] * r["g2_grid"] + g["2"]["onsite_gw"] * r["g2_onsite"],
          "3": (g["3"]["grid_gw"] * r.get("g3_grid", r["g3"]) + g["3"]["onsite_gw"] * r["g3"]) * lead, "4": g["4"]["total_gw"] * r["g4"] * lead}
-    return {k: round(v, 3) for k, v in d.items()}          # rounded as in sites/arrival_rates.py
+    return {k: kr(v, 3) for k, v in d.items()}          # rounded as in sites/arrival_rates.py; unr() gives the raw value
 
 
 def power(r):
     d27 = delivered(2027, r); d28 = delivered(2028, r)
-    own27 = sum(d27.values()); own28 = sum(d28.values()); slip27 = T[2027] - own27; carry = r["carry_in"] * slip27
-    return dict(power_gw={"2027": round(own27, 2), "2028": round(own28 + carry, 2)}, slip_2027_gw=round(slip27, 2), carry_in_gw=round(carry, 2),
-                delivered_by_grade={"2027": {k: round(v, 3) for k, v in d27.items()}, "2028": {k: round(v, 3) for k, v in d28.items()}})
+    own27 = sum(unr(v) for v in d27.values()); own28 = sum(unr(v) for v in d28.values()); slip27 = T[2027] - own27; carry = r["carry_in"] * slip27
+    return dict(power_gw={"2027": hround(own27, 2), "2028": hround(own28 + carry, 2)}, slip_2027_gw=hround(slip27, 2), carry_in_gw=hround(carry, 2),
+                delivered_by_grade={"2027": {k: hround(v, 3) for k, v in d27.items()}, "2028": {k: hround(v, 3) for k, v in d28.items()}})
 
 
 row36 = {lv: {k: RT[k][lv] for k in ("g1", "g2_grid", "g2_onsite", "g3", "g4", "carry_in", "lead_2028_g3_g4")} for lv in ("low", "mid", "high")}
@@ -306,8 +324,8 @@ assert abs(row36_power["mid"]["power_gw"]["2027"] - 21.13) < 0.06, row36_power["
 lr = [r for r in ROWS if r["name"] == "OpenAI Stargate Lordstown"][0]; lmw = float(lr["add_2027_mw"])
 pjm_share = L["evidence_2027"]["grid_by_region"]["PJM"]["model_share_of_document"]
 lordstown = dict(ledger_mw_2027=lmw, step_date=lr["tracker_step_date_2027"], pjm_model_share_of_filings=pjm_share,
-                 effect_2027_gw={"row36_mid": [round(-lmw / 1000.0 * s * MID["g1"], 3) for s in pjm_share],
-                                 "backtest": [round(-lmw / 1000.0 * s * central["g1"], 3) for s in pjm_share]},
+                 effect_2027_gw={"row36_mid": [hround(-lmw / 1000.0 * s * MID["g1"], 3) for s in pjm_share],
+                                 "backtest": [hround(-lmw / 1000.0 * s * central["g1"], 3) for s in pjm_share]},
                  basis=("If the PJM filings drop the site, the model's PJM number falls by the model's share of the filings; the cut is grade-1 GW at "
                         "the grade-1 rate. If the filings keep the load, the 300 MW only moves from grade 1 to grade 2 (grid), and the power number "
                         "does not fall [I]. WSJ (2026-12-12, via Baxtel): OpenAI withdrew from the site."))
@@ -321,7 +339,7 @@ res = dict(
     as_of=D["as_of"], n_phases=len(PH), n_excluded=len(D["excluded"]), prior_strength=N0, it_to_facility=IT_TO_FACILITY,
     all_grades=all_stats, by_grade=by_grade,
     by_grade_without_uncertain_anchor={g: dict(n=v["n"], share_on_time=v["share_on_time"], posterior=v["posterior"][str(N0)]["mean"]) for g, v in A_SURE["by_grade"].items()}, grade1_by_builder=by_builder, grade1_builder_mix=mix, carry_in_by_grade=carry_by_grade,
-    g4_over_g3=round(G4_OVER_G3, 4), case_rates=central, variants=variants, row36_rates=row36, row36_power=row36_power,
+    g4_over_g3=hround(G4_OVER_G3, 4), case_rates=central, variants=variants, row36_rates=row36, row36_power=row36_power,
     totals_gw={str(y): T[y] for y in YEARS}, lordstown=lordstown,
     limits=[
         "Small sample: %d grade-1 phases, %d grade-2 on-site phases and %d grade-3 phases; no grade-4 phase."
@@ -333,7 +351,7 @@ res = dict(
         "plants for Meta; Williams kept its 2026 date at Socrates South) [I].",
         "The grade-3 sample is on-site plants of new entrants (Fermi, CloudBurst, Joule) and one grid building (Applied Digital, 2025). %d%% of the "
         "2027 grade 3 is grid load with no year: with that part at the mid rate, 2027 gets %s GW (variant grid_grade3_at_mid) [I]."
-        % (round(100 * GR[2027]["3"]["grid_gw"] / GR[2027]["3"]["total_gw"]), variants["grid_grade3_at_mid"]["power_gw"]["2027"]),
+        % (hround(100 * GR[2027]["3"]["grid_gw"] / GR[2027]["3"]["total_gw"]), variants["grid_grade3_at_mid"]["power_gw"]["2027"]),
         "Selection: the list comes from searches of company releases, trackers and news. Projects that dropped out with no notice are not in "
         "it, thus the on-time shares can be too high [I].",
         "The 12-month outcome of the 2026 late phases rests on their owners' current dates in 2027 [E]; the two late phases of 2025 both "

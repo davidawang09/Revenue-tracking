@@ -23,6 +23,23 @@ Writes sites/out/nerc_check.json. It changes no model output. Run after the gap 
 Usage: python3 -I sites/nerc_check.py   (about 1 minute)
 """
 import json, os, sys, time
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
@@ -51,23 +68,24 @@ for r in RMAP:
     rr = {}
     for y in YEARS:
         g = region_growth(r, y); m = GB["regions"][r][str(y)]
-        d = dict(kind=kind(r, y), model_gw=m, nerc_growth_mw=round(g), areas_mw={a: round(area_growth(a, y)) for a in RMAP[r]},
-                 nerc_as_capacity_gw=round(g / 1000.0 / U[1], 3), nerc_as_capacity_range_gw=[round(g / 1000.0 / U[2], 3), round(g / 1000.0 / U[0], 3)],
-                 share_needed=round(m[1] * U[1] * 1000.0 / g, 4), share_needed_range=[round(m[1] * U[0] * 1000.0 / g, 4), round(m[1] * U[2] * 1000.0 / g, 4)],
-                 share_needed_p90=round(m[2] * U[1] * 1000.0 / g, 4))
+        d = dict(kind=kind(r, y), model_gw=m, nerc_growth_mw=hround(g), areas_mw={a: hround(area_growth(a, y)) for a in RMAP[r]},
+                 nerc_as_capacity_gw=hround(g / 1000.0 / U[1], 3), nerc_as_capacity_range_gw=[hround(g / 1000.0 / U[2], 3), hround(g / 1000.0 / U[0], 3)],
+                 share_needed=hround(m[1] * U[1] * 1000.0 / g, 4), share_needed_range=[hround(m[1] * U[0] * 1000.0 / g, 4), hround(m[1] * U[2] * 1000.0 / g, 4)],
+                 share_needed_p90=hround(m[2] * U[1] * 1000.0 / g, 4))
         if r in VAR:
             g2 = region_growth(r, y, (VAR[r],))
-            d["with_" + VAR[r]] = dict(nerc_growth_mw=round(g2), share_needed=round(m[1] * U[1] * 1000.0 / g2, 4))
+            d["with_" + VAR[r]] = dict(nerc_growth_mw=hround(g2), share_needed=hround(m[1] * U[1] * 1000.0 / g2, 4))
         rr[str(y)] = d
     regions[r] = rr
 tot = {}
 for y in YEARS:
-    g = sum(regions[r][str(y)]["nerc_growth_mw"] for r in RMAP); m = sum(GB["regions"][r][str(y)][1] for r in RMAP)
+    # WP109: the totals sum each region's raw growth (not its whole-MW store) and round once
+    g = sum(region_growth(r, y) for r in RMAP); m = sum(GB["regions"][r][str(y)][1] for r in RMAP)
     und = [r for r in RMAP if kind(r, y) == "undated"]
-    gu = sum(regions[r][str(y)]["nerc_growth_mw"] for r in und); mu = sum(GB["regions"][r][str(y)][1] for r in und)
-    tot[str(y)] = dict(all_regions=dict(nerc_growth_mw=g, nerc_as_capacity_gw=round(g / 1000.0 / U[1], 2), model_p50_sum_gw=round(m, 2), share_needed=round(m * U[1] * 1000.0 / g, 4)),
-                       undated_regions=dict(regions=und, nerc_growth_mw=gu, nerc_as_capacity_gw=round(gu / 1000.0 / U[1], 2), model_p50_sum_gw=round(mu, 2),
-                                            share_needed=round(mu * U[1] * 1000.0 / gu, 4)))
+    gu = sum(region_growth(r, y) for r in und); mu = sum(GB["regions"][r][str(y)][1] for r in und)
+    tot[str(y)] = dict(all_regions=dict(nerc_growth_mw=hround(g), nerc_as_capacity_gw=hround(g / 1000.0 / U[1], 2), model_p50_sum_gw=hround(m, 2), share_needed=hround(m * U[1] * 1000.0 / g, 4)),
+                       undated_regions=dict(regions=und, nerc_growth_mw=hround(gu), nerc_as_capacity_gw=hround(gu / 1000.0 / U[1], 2), model_p50_sum_gw=hround(mu, 2),
+                                            share_needed=hround(mu * U[1] * 1000.0 / gu, 4)))
 
 # ---------- 3. PJM: data centers as a share of NERC's growth ----------
 VG = GI["pjm"]["forecast_vintages_mw"]["2025"]                           # PJM's 2025 forecast of the data-center July peak
@@ -75,8 +93,8 @@ dc25 = (VG["2028"] - VG["2026"]) / 2.0; pg = region_growth("PJM", 2027)
 pu = UTIL["regions"]["PJM"]["utilities"]
 f27 = sum(u["y2027"] - u["y2026"] for u in pu if u["exact_2027"]); f27 = [f27, f27 + sum(u["y2027"] for u in pu if not u["exact_2027"])]
 f28 = sum(u["y2028"] - u["y2027"] for u in pu); filed = [(f + f28) / 2.0 for f in f27]
-calib = dict(nerc_pjm_growth_2027_mw=round(pg), pjm_2025_forecast_dc_growth_2027_mw=round(dc25), dc_share_of_nerc_growth=round(dc25 / pg, 4),
-             utility_filings_2026_growth_2027_mw=[round(x) for x in filed], filings_as_share_of_nerc_growth=[round(x / pg, 4) for x in filed],
+calib = dict(nerc_pjm_growth_2027_mw=hround(pg), pjm_2025_forecast_dc_growth_2027_mw=hround(dc25), dc_share_of_nerc_growth=hround(dc25 / pg, 4),
+             utility_filings_2026_growth_2027_mw=[hround(x) for x in filed], filings_as_share_of_nerc_growth=[hround(x / pg, 4) for x in filed],
              model_share_needed=regions["PJM"]["2027"]["share_needed"],
              basis="[E] NERC's PJM numbers rest on PJM's 2025 load forecast. Its data-center July peak (grid_inputs.json, forecast_vintages_mw 2025) grows by about as much as NERC's PJM total. The utilities' filings of 2026-09-29 (utility_evidence.json) grow faster than NERC's total, thus NERC's forecast is a low bar where data centers grow fast.")
 
@@ -84,16 +102,16 @@ calib = dict(nerc_pjm_growth_2027_mw=round(pg), pjm_2025_forecast_dc_growth_2027
 DE = N["dc_share_estimates"]; TX = {t["area"]: t for t in N["area_text"]}
 ve = LT["SERC-East"]["values"]
 sh_serc = {"SERC-Southeast": DE["SERC"]["parts"]["SERC-Southeast"], "SERC-Central": DE["SERC"]["parts"]["SERC-Central"],
-           "SERC-East": round(TX["SERC-East"]["large_load_mw"] / (ve["2034"] - ve["2026"]), 3)}
-sh_wecc = {a: round(min(1.0, TX[a]["large_load_mw"] / (LT[a]["values"]["2035"] - LT[a]["values"]["2026"])) * DE["WECC"]["large_load_dc_share"], 3) for a in RMAP["WECC"]}
+           "SERC-East": kr(TX["SERC-East"]["large_load_mw"] / (ve["2034"] - ve["2026"]), 3)}
+sh_wecc = {a: kr(min(1.0, TX[a]["large_load_mw"] / (LT[a]["values"]["2035"] - LT[a]["values"]["2026"])) * DE["WECC"]["large_load_dc_share"], 3) for a in RMAP["WECC"]}
 dc_part = {}
 for r, sh in (("SERC", sh_serc), ("WECC", sh_wecc)):
     assert set(sh) == set(RMAP[r])
     rr = dict(shares=sh)
     for y in YEARS:
-        dmw = sum(sh[a] * area_growth(a, y) for a in sh); m = GB["regions"][r][str(y)][1]
-        rr[str(y)] = dict(dc_growth_mw=round(dmw), dc_share_of_growth=round(dmw / region_growth(r, y), 4), as_capacity_gw=round(dmw / 1000.0 / U[1], 3),
-                          model_as_share=round(m / (dmw / 1000.0 / U[1]), 4))
+        dmw = sum(unr(sh[a]) * area_growth(a, y) for a in sh); m = GB["regions"][r][str(y)][1]
+        rr[str(y)] = dict(dc_growth_mw=hround(dmw), dc_share_of_growth=hround(dmw / region_growth(r, y), 4), as_capacity_gw=hround(dmw / 1000.0 / U[1], 3),
+                          model_as_share=hround(m / (dmw / 1000.0 / U[1]), 4))
     dc_part[r] = rr
 dc_part["basis"] = DE["SERC"]["basis"] + " " + DE["WECC"]["basis"] + " SPP: " + DE["SPP"]["basis"]
 
@@ -104,22 +122,23 @@ for r in RMAP:
     summer = [a for a in RMAP[r] if LT[a]["season"] == "summer"]
     fresh[r] = dict(summer_2026_sra_less_ltra_mw=sum(SRA[a][1] - LT[a]["values"]["2026"] for a in summer), summer_areas=summer,
                     winter_change_mw=sum(WRA[a][1] - WRA[a][0] for a in RMAP[r]),
-                    winter_change_share=round(sum(WRA[a][1] - WRA[a][0] for a in RMAP[r]) / sum(WRA[a][0] for a in RMAP[r]), 4),
-                    by_area={a: dict(winter=[WRA[a][0], WRA[a][1]], winter_change_share=round((WRA[a][1] - WRA[a][0]) / WRA[a][0], 4),
+                    winter_change_share=hround(sum(WRA[a][1] - WRA[a][0] for a in RMAP[r]) / sum(WRA[a][0] for a in RMAP[r]), 4),
+                    by_area={a: dict(winter=[WRA[a][0], WRA[a][1]], winter_change_share=hround((WRA[a][1] - WRA[a][0]) / WRA[a][0], 4),
                                      summer_2026_sra_less_ltra_mw=(SRA[a][1] - LT[a]["values"]["2026"]) if a in summer else None) for a in RMAP[r]})
 
 # ---------- 5. Bear case on the gap model's draws ----------
-bear = N["bear_dc_share"]; cuts = {}
+bear = N["bear_dc_share"]; cuts = {}; cut_raw = {}
 for y in YEARS:
-    c = {}
+    c = {}; cr = {}
     for r in RMAP:
         d = regions[r][str(y)]
         if d["kind"] != "undated": continue
-        capgw = bear * d["nerc_as_capacity_gw"]
-        c[r] = dict(cap_gw=round(capgw, 3), model_p50_gw=d["model_gw"][1], cut_gw=round(max(0.0, d["model_gw"][1] - capgw), 3))
-    cuts[str(y)] = dict(regions=c, cut_gw=round(sum(v["cut_gw"] for v in c.values()), 3))
+        capgw = bear * region_growth(r, y) / 1000.0 / U[1]   # WP109: from the raw growth, not the 3-decimal store
+        c[r] = dict(cap_gw=hround(capgw, 3), model_p50_gw=d["model_gw"][1], cut_gw=hround(max(0.0, d["model_gw"][1] - capgw), 3))
+        cr[r] = max(0.0, d["model_gw"][1] - capgw)
+    cuts[str(y)] = dict(regions=c, cut_gw=hround(sum(cr.values()), 3)); cut_raw[y] = sum(cr.values())
 grid_p50 = {y: G["base"][y - 2026]["grid"][1] for y in YEARS}
-mult = {y: 1.0 - cuts[str(y)]["cut_gw"] / grid_p50[y] for y in YEARS}
+mult = {y: 1.0 - cut_raw[y] / grid_p50[y] for y in YEARS}   # WP109: the raw cut, not its 3-decimal store
 
 MODEL = os.path.join(ROOT, "model", "gap_model_v4.py")
 src = open(MODEL, encoding="utf-8").read().split("\n")
@@ -153,11 +172,11 @@ for cid, mm in (("base", {}), ("nerc_dc_half", {1: mult[2027], 2: mult[2028]})):
     for p, pk in PW.items():
         for ch, ck in CW.items():
             cells[(p, ch)] = summarize(simulate(variant(**kw_for(pk, mm), **ck)))
-    b = cells[("ours", "ours")]; row = dict(id=cid, grid_mult={str(2026 + t): round(k, 4) for t, k in mm.items()})
+    b = cells[("ours", "ours")]; row = dict(id=cid, grid_mult={str(2026 + t): hround(k, 4) for t, k in mm.items()})
     for y in YEARS:
         t = y - 2026
         row[str(y)] = dict(grid=b[t]["grid"], total_on=b[t]["total_on"], power_ai=b[t]["power_ai"], chip_us=b[t]["chip_us"], gap=b[t]["gap"], base_p=b[t]["p_chips_bind"],
-                           **{wn: round(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)][t]["p_chips_bind"] for p in wt["power"] for ch in wt["chips"]), 4) for wn, wt in W.items()})
+                           **{wn: hround(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)][t]["p_chips_bind"] for p in wt["power"] for ch in wt["chips"]), 4) for wn, wt in W.items()})
     runs.append(row)
     print(cid, {y: (row[str(y)]["total_on"][1], row[str(y)]["base_p"], row[str(y)]["inside_view"], row[str(y)]["reconciled"]) for y in ("2027", "2028")}, f"{time.time() - t0:.0f}s")
     sys.stdout.flush()
@@ -175,7 +194,7 @@ out = dict(
            "Share needed = the model's median times 0.75 / NERC's growth.",
     regions=regions, totals=tot, pjm_calibration=calib, dc_part=dc_part, freshness=fresh,
     bear=dict(dc_share=bear, basis=N["bear_basis"], cuts=cuts, grid_p50_gw={str(y): grid_p50[y] for y in YEARS},
-              grid_mult={str(y): round(mult[y], 4) for y in YEARS}, runs=runs, stored=stored,
+              grid_mult={str(y): hround(mult[y], 4) for y in YEARS}, runs=runs, stored=stored,
               note="The cut is a grid multiplier for 2027 and 2028 on the model's own draws (all 20 worlds of the reconciliation; a world with its own power path has that path cut). "
                    "Break-even power for 2027 and the slip that makes power the limit: sites/out/site_ledger.json, evidence_2027.breakeven."))
 os.makedirs(os.path.dirname(OUT), exist_ok=True)

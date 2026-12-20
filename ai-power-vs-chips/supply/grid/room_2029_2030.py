@@ -19,10 +19,27 @@ Usage: python3 -I supply/grid/room_2029_2030.py supply/grid/inputs/room_2029_203
 """
 import json, os, sys, time
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
-def r(x, n=1): return float(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
+def r(x, n=1): return hround(float(x), n)  # WP109: half-up with the tie rule (lib/hround.py)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 def pc(x): return f"{r(100 * x, 0):.0f}%"
 
 V = json.load(open(sys.argv[1], encoding="utf-8")); OUTD = sys.argv[2]
@@ -120,7 +137,7 @@ shortfalls = []
 for c in A["shortfalls_gw_ucap"]:
     s_gw = B["2028_29_short_mw_ucap"] / 1000.0 if c["s_gw_ucap"] == "prev" else float(c["s_gw_ucap"])
     peak = s_gw * 1000.0 / fpr
-    shortfalls.append(dict(id=c["id"], name=c["name"], label=c["label"], shortfall_gw_ucap=r(s_gw, 2), peak_to_wait_mw=r(peak, 0),
+    shortfalls.append(dict(id=c["id"], name=c["name"], label=c["label"], shortfall_gw_ucap=kr(float(s_gw), 2), peak_to_wait_mw=r(peak, 0),
                            years_of_pjm_dc_growth=r(peak / inc[2029], 2)))
 hold_cases = []
 for c in A["hold_cases"]:
@@ -142,9 +159,9 @@ measured_b = part["price_now"][1] * part["qty"] * 365 / 1e9
 cap = B["2029_30_cap_usd_mw_day"]; req = B["2029_30_reliability_requirement_mw"]
 rent = dict(cap_usd_mw_day=cap, reliability_requirement_mw=req, measured_2026_27_b=r(measured_b, 1), measured_price=part["price_now"][1], measured_qty_mw=part["qty"],
             ai_share_p50=go["ai_share"][1], price_floor_for_no_change=A["rent_rule"]["price_floor_for_no_change_usd_mw_day"],
-            at_cap={c["id"]: dict(cleared_mw=r(req - c["shortfall_gw_ucap"] * 1000.0, 0), payments_b=r(cap * (req - c["shortfall_gw_ucap"] * 1000.0) * 365 / 1e9, 1),
-                                  above_measured_b=r(cap * (req - c["shortfall_gw_ucap"] * 1000.0) * 365 / 1e9 - measured_b, 1),
-                                  ai_part_above_measured_b=r(go["ai_share"][1] * (cap * (req - c["shortfall_gw_ucap"] * 1000.0) * 365 / 1e9 - measured_b), 1))
+            at_cap={c["id"]: dict(cleared_mw=r(req - unr(c["shortfall_gw_ucap"]) * 1000.0, 0), payments_b=r(cap * (req - unr(c["shortfall_gw_ucap"]) * 1000.0) * 365 / 1e9, 1),
+                                  above_measured_b=r(cap * (req - unr(c["shortfall_gw_ucap"]) * 1000.0) * 365 / 1e9 - measured_b, 1),
+                                  ai_part_above_measured_b=r(go["ai_share"][1] * (cap * (req - unr(c["shortfall_gw_ucap"]) * 1000.0) * 365 / 1e9 - measured_b), 1))
                     for c in shortfalls})
 
 out = dict(

@@ -20,6 +20,9 @@ import json
 import os
 import sys
 import time
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -84,7 +87,7 @@ GB = json.load(open(os.path.join(ROOT, "supply", "grid", "out", "grid_balance.js
 YRS = ["2026", "2027", "2028"]
 stored = {"base_runs": {y: G["base"][t]["p_chips_bind"] for t, y in enumerate(YRS)},
           "inside_view": {y: G["weighted"][y] for y in YRS},
-          "reconciled": {y: round(sum(w["p_world"] * w["p_chips_bind"][y] for w in RC["four_worlds"]["sets"]["reconciled"]), 4)
+          "reconciled": {y: hround(sum(w["p_world"] * w["p_chips_bind"][y] for w in RC["four_worlds"]["sets"]["reconciled"]), 4)
                          for y in YRS},
           "grid_ws11": [list(g) for g in GB["gap_model_cases"]["grid_ws11"]["grid"][:3]]}
 
@@ -119,12 +122,12 @@ for c in cases:
                                        "idle_power_end")}
         row["base_runs"] = r["p_chips_bind"]
         for wn, wt in W.items():
-            row[wn] = round(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)][t]["p_chips_bind"]
+            row[wn] = hround(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)][t]["p_chips_bind"]
                                 for p in wt["power"] for ch in wt["chips"]), 4)
         years[y] = row
     out_cases.append(dict(id=c["id"], ercot=c["ercot"], ercot_out=nat["ercot"], national_grid_p50_p10_p90=nat["grid"],
-                          grid_mult=[round(x, 4) for x in k[:3]], total_2026_p50_ws11=nat["consistency_total_2026_p50"], years=years))
-    print(c["id"], "grid", nat["grid"], "k", [round(x, 3) for x in k[:3]],
+                          grid_mult=[hround(x, 4) for x in k[:3]], total_2026_p50_ws11=nat["consistency_total_2026_p50"], years=years))
+    print(c["id"], "grid", nat["grid"], "k", [hround(x, 3) for x in k[:3]],
           {y: (years[y]["total_on"][1], years[y]["base_runs"], years[y]["inside_view"], years[y]["reconciled"]) for y in YRS},
           "%.0fs" % (time.time() - t0))
     sys.stdout.flush()
@@ -135,7 +138,7 @@ for y in YRS:
     for wn in ("inside_view", "reconciled"):
         assert abs(base["years"][y][wn] - stored[wn][y]) < 0.0015, (y, wn, base["years"][y][wn], stored[wn][y])
 for c in out_cases:
-    c["vs_base_points"] = {y: {wn: round(100 * (c["years"][y][wn] - base["years"][y][wn]), 1) for wn in ("base_runs", "inside_view", "reconciled")}
+    c["vs_base_points"] = {y: {wn: hround(100 * (c["years"][y][wn] - base["years"][y][wn]), 1) for wn in ("base_runs", "inside_view", "reconciled")}
                            for y in YRS}
 res = dict(about="ERCOT side run (WP84) on copies of the grid build (supply/grid/build_grid.py) and the gap model (model/gap_model_v4.py, "
                  "v4.11, 20 worlds). Each case puts ERCOT data-center grid adds (GW, p10 / p50 / p90; gov/inputs/ercot_llis_2026.json) in "

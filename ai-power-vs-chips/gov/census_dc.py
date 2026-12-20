@@ -3,6 +3,9 @@ Usage: python3 -I census_dc.py <privsatime.xlsx> <out.json>
 Writes the monthly series and calendar-year means of the SAAR (approx annual spend)."""
 import sys, json, datetime, openpyxl
 from collections import defaultdict
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 src, out = sys.argv[1], sys.argv[2]
 wb = openpyxl.load_workbook(src, read_only=True, data_only=True)
 ws = wb.worksheets[0]
@@ -30,7 +33,7 @@ series.sort(key=lambda x: (x["year"], x["month"]))
 by_year = defaultdict(list)
 for s in series:
     by_year[s["year"]].append(s["saar_musd"])
-annual = {y: {"mean_saar_busd": round(sum(v) / len(v) / 1000, 1), "months": len(v)} for y, v in sorted(by_year.items())}
+annual = {y: {"mean_saar_busd": hround(sum(v) / len(v) / 1000, 1), "months": len(v)} for y, v in sorted(by_year.items())}
 json.dump({"source": "US Census Bureau, Value of Construction Put in Place (C30), privsatime.xlsx, Private SA, 'Data center' column",
            "units": "SAAR, millions of USD; annual = mean of monthly SAAR (approx calendar-year spend)",
            "annual": annual, "monthly": series}, open(out, "w"), indent=1)

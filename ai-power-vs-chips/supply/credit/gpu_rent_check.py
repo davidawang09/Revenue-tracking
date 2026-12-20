@@ -31,6 +31,9 @@ import sys
 from decimal import Decimal, ROUND_HALF_UP
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 HOURS = 8760.0
@@ -38,12 +41,12 @@ HOURS = 8760.0
 
 def rh(x, nd=2):
     q = Decimal(1).scaleb(-nd)
-    return float(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(repr(float(x))), q))
 
 
 def pc(x, sign=False):
     """A share as a whole percent, rounded half up (Decimal, so 0.565 gives 57%)."""
-    d = (Decimal(repr(float(x))) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP)
+    d = hq(Decimal(repr(float(x))) * 100, Decimal(1))
     return ("%+d%%" if sign else "%d%%") % int(d)
 
 
@@ -141,10 +144,11 @@ def main(inp_path, out_dir):
     rubin_m = tk["rubin"]["range"][1]
     gb300_m = P["vintage"]["gb300_tokens_per_s_per_mw_m"]
     ratio = rubin_m / gb300_m
-    vint = {}
+    vint, be_raw = {}, {}          # WP109: be_raw keeps the break-even revenues unrounded for the token-price falls
     for y in ("2026", "2027", "2028"):
         be10 = it_mode[y] * crf(rates["neocloud_p50"], 5) + opex_m
         be18 = it_mode[y] * crf(rates["coreweave_bonds_nov26"], 5) + opex_m
+        be_raw[y] = (be10, be18)
         vint[y] = {"it_cost_b_per_facility_gw": rh(it_mode[y], 1),
                    "break_even_revenue_b_per_gw_yr_10pct_5yr": rh(be10),
                    "break_even_revenue_b_per_gw_yr_17_9pct_5yr": rh(be18),
@@ -153,8 +157,8 @@ def main(inp_path, out_dir):
     for k in ("after_20pct", "after_35pct"):
         rev = P["rent_levels_usd_per_gpu_hr"][k] * gpu_hours_per_gw_b
         tok_fall[k] = {"rubin_revenue_b_per_gw_yr_same_token_price": rh(rev * ratio, 1),
-                       "max_token_price_fall_10pct": rh(1 - vint["2027"]["break_even_revenue_b_per_gw_yr_10pct_5yr"] / (rev * ratio), 3),
-                       "max_token_price_fall_17_9pct": rh(1 - vint["2027"]["break_even_revenue_b_per_gw_yr_17_9pct_5yr"] / (rev * ratio), 3)}
+                       "max_token_price_fall_10pct": rh(1 - be_raw["2027"][0] / (rev * ratio), 3),
+                       "max_token_price_fall_17_9pct": rh(1 - be_raw["2027"][1] / (rev * ratio), 3)}
 
     # 4) money cases through the chip inputs and the gap model (common random numbers)
     old_argv = sys.argv
@@ -163,7 +167,7 @@ def main(inp_path, out_dir):
                 os.path.join(ROOT, "model/results/_never_written.json")]
     try:
         C = exec_head(os.path.join(ROOT, "model/chip_inputs_v4.py"), 'with open(out_path, "w") as f:',
-                      {"__name__": "chip_inputs_head"})
+                      {"__file__": os.path.join(ROOT, "model/chip_inputs_v4.py"), "__name__": "chip_inputs_head"})
     finally:
         sys.argv = old_argv
     CIR = J("model/results/chip_inputs_v4.json")

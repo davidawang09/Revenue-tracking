@@ -25,6 +25,9 @@ import math
 import sys
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, rollup_path, racks_path, out_path = sys.argv[1:5]
 I = json.load(open(inp_path))
@@ -60,18 +63,18 @@ def mixz(common, rho):
 
 
 def pct(x, nd=3):
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 def model_triple(x, nd=4):
     p10, p50, p90 = np.percentile(x, [10, 50, 90])
-    return [round(float(p50), nd), round(float(p10), nd), round(float(p90), nd)]
+    return [hround(float(p50), nd), hround(float(p10), nd), hround(float(p90), nd)]
 
 
 def rank_corr(a, b):
     ra = np.argsort(np.argsort(a)); rb = np.argsort(np.argsort(b))
     rs = float(np.corrcoef(ra, rb)[0, 1])
-    return round(2 * math.sin(math.pi * rs / 6), 3)  # Spearman -> Pearson on normal scores
+    return hround(2 * math.sin(math.pi * rs / 6), 3)  # Spearman -> Pearson on normal scores
 
 
 # --- 1. Chip-GW mix by year (TDP-basis shares) ----------------------------------------------------------------------
@@ -195,7 +198,7 @@ for t, y in enumerate(YEARS):
 out = {
     "_about": I["_about"],
     "draws": N, "seed": int(I["seed"]), "basis_multiplier": BASIS,
-    "mix_p50_weights": {str(y): {k: round(v, 4) for k, v in sorted(mix[y].items(), key=lambda kv: -kv[1])} for y in YEARS[:3]},
+    "mix_p50_weights": {str(y): {k: hround(v, 4) for k, v in sorted(mix[y].items(), key=lambda kv: -kv[1])} for y in YEARS[:3]},
     "by_year": {},
 }
 for y in YEARS:
@@ -207,16 +210,16 @@ for y in YEARS:
             continue
         wsum = R["wu"][idx].sum(axis=0)
         msum = (R["wu"][idx] * R["M"][idx]).sum(axis=0)
-        fam_contrib[f] = {"us_weight_p50": round(float(np.median(wsum)), 3),
-                          "m_p50": round(float(np.median(msum / np.maximum(wsum, 1e-9))), 3),
-                          "pull_vs_1_9_p50": round(float(np.median(msum - BASIS * wsum)), 3)}
+        fam_contrib[f] = {"us_weight_p50": hround(float(np.median(wsum)), 3),
+                          "m_p50": hround(float(np.median(msum / np.maximum(wsum, 1e-9))), 3),
+                          "pull_vs_1_9_p50": hround(float(np.median(msum - BASIS * wsum)), 3)}
     out["by_year"][str(y)] = {
         "m_us": pct(R["m_us"]), "m_global": pct(R["m_gl"]),
         "f_us": pct(R["m_us"] / BASIS), "f_global": pct(R["m_gl"] / BASIS),
-        "p_f_us_above_1": round(float((R["m_us"] > BASIS).mean()), 3),
+        "p_f_us_above_1": hround(float((R["m_us"] > BASIS).mean()), 3),
         "it_over_tdp_us": pct(R["ro_us"]), "peak_pue_us": pct(R["pue_us"]),
-        "bridge_p50": {"basis": BASIS, "rack_and_network_at_pue_1_2": round(float(np.median(R["m_us_12"])), 3),
-                       "with_peak_pue": round(float(np.median(R["m_us"])), 3)},
+        "bridge_p50": {"basis": BASIS, "rack_and_network_at_pue_1_2": hround(float(np.median(R["m_us_12"])), 3),
+                       "with_peak_pue": hround(float(np.median(R["m_us"])), 3)},
         "m_us_if_all_gpu_sites_at_other_pue": pct(R["m_us_other"]),
         "families": fam_contrib,
     }
@@ -231,7 +234,7 @@ for k, p in P.items():
     prod[k] = {"name": p["name"], "tdp_basis_w": tdp, "in_rack_kw_per_pkg": pct(r[k] * tdp / 1000.0, 2),
                "r_in_rack_over_tdp": pct(r[k], 3), "it_kw_per_pkg": pct(r[k] * tdp / 1000.0 * o_of(k), 2),
                "facility_kw_per_pkg": pct(fac_kw, 2), "m_facility_over_tdp": pct(r[k] * o_of(k) * pue_of(k, t, y), 3),
-               "basis_1_9_kw_per_pkg": round(BASIS * tdp / 1000.0, 2), "year_owner_mix": y, "label": p["label"]}
+               "basis_1_9_kw_per_pkg": hround(BASIS * tdp / 1000.0, 2), "year_owner_mix": y, "label": p["label"]}
 out["products"] = prod
 out["components"] = {"outside_rack_gpu": pct(o["gpu"]), "outside_rack_tpu": pct(o["tpu"]),
                      "peak_pue_2026": {g: pct(pue0[g]) for g in pue0},
@@ -240,8 +243,8 @@ out["components"] = {"outside_rack_gpu": pct(o["gpu"]), "outside_rack_tpu": pct(
 # --- 5. Epoch's bases and the gap-model inputs ----------------------------------------------------------------------
 EB = I["epoch_basis"]
 epoch_site = float(EB["site_it_over_tdp"]) * float(EB["site_pue"])
-out["epoch"] = {"flat_m": float(EB["flat"]), "flat_f": round(float(EB["flat"]) / BASIS, 3),
-                "site_m": round(epoch_site, 3), "site_f": round(epoch_site / BASIS, 3),
+out["epoch"] = {"flat_m": float(EB["flat"]), "flat_f": hround(float(EB["flat"]) / BASIS, 3),
+                "site_m": hround(epoch_site, 3), "site_f": hround(epoch_site / BASIS, 3),
                 "note": "Epoch's flat 2.5 x TDP and its site method (IT 1.74 x TDP, US peak PUE 1.282) applied to all chips."}
 fus = [res[y]["m_us"] / BASIS for y in YEARS]
 fgl = [res[y]["m_gl"] / BASIS for y in YEARS]
@@ -252,8 +255,8 @@ out["gap_model_cases"] = {
     "pue_1_2": {"f_us": [model_triple(res[y]["m_us_12"] / BASIS) for y in YEARS]},
     "all_gpu_sites_other_pue": {"f_us": [model_triple(res[y]["m_us_other"] / BASIS) for y in YEARS]},
     "global_mix_for_us": {"f_us": [model_triple(x) for x in fgl]},
-    "epoch_flat": {"f_const": round(float(EB["flat"]) / BASIS, 4)},
-    "epoch_site": {"f_const": round(epoch_site / BASIS, 4)},
+    "epoch_flat": {"f_const": hround(float(EB["flat"]) / BASIS, 4)},
+    "epoch_site": {"f_const": hround(epoch_site / BASIS, 4)},
     "prov_deep": {"prov": I["cases"]["prov_deep"]},
     "prov_1": {"prov": I["cases"]["prov_1"]},
 }
@@ -269,23 +272,23 @@ for s in I["site_checks"]:
     row = {"site": s["site"], "chips": s["chips"], "disclosed_mw": s["mw"], "disclosed_basis": s["mw_basis"],
            "model_in_rack_mw": pct(rack_mw, 3 if s["chips"] < 1000 else 0), "model_it_mw": pct(it_mw, 3 if s["chips"] < 1000 else 0),
            "model_facility_mw": pct(fac_mw, 3 if s["chips"] < 1000 else 0),
-           "basis_1_9_facility_mw": round(s["chips"] * tdp * BASIS / 1e6, 3 if s["chips"] < 1000 else 0),
-           "epoch_flat_facility_mw": round(s["chips"] * tdp * float(EB["flat"]) / 1e6, 3 if s["chips"] < 1000 else 0),
+           "basis_1_9_facility_mw": hround(s["chips"] * tdp * BASIS / 1e6, 3 if s["chips"] < 1000 else 0),
+           "epoch_flat_facility_mw": hround(s["chips"] * tdp * float(EB["flat"]) / 1e6, 3 if s["chips"] < 1000 else 0),
            "note": s["note"]}
     if s.get("pue_site"):
         row["model_facility_mw_at_site_pue"] = pct(it_mw * float(s["pue_site"]), 3 if s["chips"] < 1000 else 0)
     if s["mw_basis"] == "IT":
-        row["model_it_vs_disclosed_p50"] = round(float(np.median(it_mw)) / s["mw"] - 1, 3)
+        row["model_it_vs_disclosed_p50"] = hround(float(np.median(it_mw)) / s["mw"] - 1, 3)
     elif s["mw_basis"] == "rack":
-        row["model_rack_vs_disclosed_p50"] = round(float(np.median(rack_mw)) / s["mw"] - 1, 3)
+        row["model_rack_vs_disclosed_p50"] = hround(float(np.median(rack_mw)) / s["mw"] - 1, 3)
     elif s["mw_basis"] == "cooling":
-        row["model_it_vs_cooling_p50"] = round(float(np.median(it_mw)) / s["mw"] - 1, 3)
+        row["model_it_vs_cooling_p50"] = hround(float(np.median(it_mw)) / s["mw"] - 1, 3)
     elif s["mw_basis"] == "facility":
-        row["model_facility_vs_disclosed_p50"] = round(float(np.median(fac_mw)) / s["mw"] - 1, 3)
+        row["model_facility_vs_disclosed_p50"] = hround(float(np.median(fac_mw)) / s["mw"] - 1, 3)
         if s.get("pue_site"):
-            row["model_facility_at_site_pue_vs_disclosed_p50"] = round(float(np.median(it_mw)) * float(s["pue_site"]) / s["mw"] - 1, 3)
+            row["model_facility_at_site_pue_vs_disclosed_p50"] = hround(float(np.median(it_mw)) * float(s["pue_site"]) / s["mw"] - 1, 3)
     else:
-        row["model_facility_vs_floor_p50"] = round(float(np.median(fac_mw)) / s["mw"] - 1, 3)
+        row["model_facility_vs_floor_p50"] = hround(float(np.median(fac_mw)) / s["mw"] - 1, 3)
     checks.append(row)
 out["site_checks"] = checks
 out["prov_evidence"] = I["prov_evidence"]

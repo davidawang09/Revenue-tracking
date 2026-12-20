@@ -130,7 +130,7 @@
   "firm_expected_range_mw": {
    "H1": {
     "all_group_rates_mw": 5068.5,
-    "central_mw": 4949.8,
+    "central_mw": 4949.9,
     "window_ratio_mw": 4802.0,
     "window_ratio": 0.7965,
     "low_mw": 4802.0,
@@ -139,10 +139,10 @@
    "H2": {
     "all_group_rates_mw": 5037.1,
     "central_mw": 6883.0,
-    "window_ratio_mw": 16859.0,
+    "window_ratio_mw": 16858.8,
     "window_ratio": 1.3328,
     "low_mw": 5037.1,
-    "high_mw": 16859.0
+    "high_mw": 16858.8
    }
   },
   "net_added_to_dc_p50": {
@@ -152,11 +152,11 @@
   "net_added_storage_credit_range_mw": {
    "H1": {
     "low": 7092.8,
-    "central": 10487.8,
+    "central": 10487.7,
     "high": 15580.1
    },
    "H2": {
-    "low": 6195.7,
+    "low": 6195.8,
     "central": 7921.1,
     "high": 10509.1
    }
@@ -2467,7 +2467,7 @@
    "US (seven regions)": {
     "firm_listed_mw": 6029.1,
     "firm_building_mw": 5347.0,
-    "firm_expected_mw": 4949.8,
+    "firm_expected_mw": 4949.9,
     "storage_listed_mw": 24637.6,
     "storage_expected_mw": 16974.7,
     "solar_wind_listed_mw": 53718.7,
@@ -2475,7 +2475,7 @@
     "retirements_expected_mw": 2949.5,
     "net_added_mw": {
      "low": 7092.8,
-     "central": 10487.8,
+     "central": 10487.7,
      "high": 15580.1
     },
     "dc_adds_p50_gw": 20.1,
@@ -2652,9 +2652,9 @@
     "storage_expected_mw": 8626.6,
     "solar_wind_listed_mw": 48500.6,
     "retirements_planned_mw": 9228.1,
-    "retirements_expected_mw": 3275.1,
+    "retirements_expected_mw": 3275.2,
     "net_added_mw": {
-     "low": 6195.7,
+     "low": 6195.8,
      "central": 7921.1,
      "high": 10509.1
     },

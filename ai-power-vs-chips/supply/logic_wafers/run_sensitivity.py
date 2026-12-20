@@ -11,6 +11,9 @@ import os
 import subprocess
 import sys
 import tempfile
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 INPUTS = 'supply/logic_wafers/inputs/logic_inputs.json'
 PLANS = 'supply/accelerators/inputs/plans_2027.json'
@@ -29,7 +32,7 @@ def scaled(block, f):
     b = copy.deepcopy(BASE[block])
     for k, v in b.items():
         if not k.startswith('_'):
-            v['range'] = [round(x * f, 4) for x in v['range']]
+            v['range'] = [hround(x * f, 4) for x in v['range']]
     return {block: b}
 
 

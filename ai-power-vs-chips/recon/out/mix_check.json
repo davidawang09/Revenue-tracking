@@ -40,8 +40,8 @@
    "onsite_load_gw": 14.5,
    "bridge_share_of_new_onsite": 0.33,
    "hybrid_gw": 4.79,
-   "onsite_only_gw": 9.71,
-   "grid_reliant_gw": 29.98,
+   "onsite_only_gw": 9.72,
+   "grid_reliant_gw": 29.99,
    "grid_plus_onsite_gw": 39.7,
    "total_on_p50_gw": 39.8,
    "ranges_p10_p50_p90": {

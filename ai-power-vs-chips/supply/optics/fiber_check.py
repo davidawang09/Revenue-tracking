@@ -35,6 +35,9 @@ import sys
 from decimal import Decimal, ROUND_HALF_UP
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 Z90 = 1.2816
@@ -52,7 +55,7 @@ class Stored(float):
 
 def rh(x, nd=2):
     q = Decimal(1).scaleb(-nd)
-    s = Stored(float(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP)))
+    s = Stored(float(hq(Decimal(repr(float(x))), q)))
     s.raw = getattr(x, "raw", float(x))
     return s
 
@@ -67,8 +70,8 @@ def pc(x):
     rounding edge (x.5% as stored) shows one decimal (the WP105 rule, as the report shows it)."""
     d = Decimal(repr(float(getattr(x, "raw", x)))) * 100
     if abs(Decimal(repr(float(x))) * 100) % 1 == Decimal("0.5"):
-        return "%s%%" % d.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
-    return "%d%%" % int(d.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+        return "%s%%" % hq(d, Decimal("0.1"))
+    return "%d%%" % int(hq(d, Decimal(1)))
 
 
 def pct3(x, nd=1):
@@ -78,7 +81,7 @@ def pct3(x, nd=1):
 
 def pc1(x):
     """A share as a percent with one decimal, rounded half up once from the raw value (WP108)."""
-    return "%s%%" % (_raw(x) * 100).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    return "%s%%" % hq(_raw(x) * 100, Decimal("0.1"))
 
 
 def tp(z, lo, med, hi):

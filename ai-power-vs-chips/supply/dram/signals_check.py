@@ -30,6 +30,9 @@ import math
 import os
 import sys
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 HERE = os.getcwd()
 
@@ -41,7 +44,7 @@ def J(p):
 
 def r(x, n=3):
     q = Decimal(1).scaleb(-n)
-    return float(Decimal(repr(x)).quantize(q, rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(repr(x)), q))
 
 
 def pct(x, n=1):
@@ -175,7 +178,7 @@ spot_rows = {
     "contract_usd_per_gb_2027_avg": c27,
     "spot_over_contract_4q26": {"peak": r(spot_peak / c4q26[1], 2), "latest": r(spot_now / c4q26[1], 2)},
     "spot_over_contract_2027_avg": {"peak": r(spot_peak / c27[1], 2), "latest": r(spot_now / c27[1], 2)},
-    "module_spot_that_meets_2027_contract_usd": [round(x) for x in meet],
+    "module_spot_that_meets_2027_contract_usd": [hround(x) for x in meet],
     "further_fall_to_meet": r(1 - meet[1] / sp["latest_usd"], 3),
 }
 
@@ -397,7 +400,7 @@ L += ["", "Our cases, 2028 average / 2027 average: base {:.3f}, bear {:.3f}, mak
       "Micron FY2028 EPS in the street check: base {:.1f}, bear {:.1f}, makers {:.1f}; the Street {:.1f}-{:.2f}.".format(eps["base"], eps["bear"], eps["makers"], *SC["micron"]["street_range"]["fy2028"]),
       "", "## Spot against contract", "",
       "| Measure | Value |", "|---|---|",
-      "| 32 GB DDR5 RDIMM spot, $ per GB: autumn peak / 7 December | {:.2f} / {:.2f} |".format(spot_peak, spot_now),
+      "| 32 GB DDR5 RDIMM spot, $ per GB: autumn peak / 7 December | {:.2f} / {:.2f} |".format(hround(spot_peak, 2), hround(spot_now, 2)),
       "| Our server DRAM contract, $ per GB: 4Q26 / 2027 average (P50) | {:.1f} / {:.1f} |".format(c4q26[1], c27[1]),
       "| Spot over our 4Q26 contract: peak / now | {:.2f}x / {:.2f}x |".format(spot_rows["spot_over_contract_4q26"]["peak"], spot_rows["spot_over_contract_4q26"]["latest"]),
       "| Module spot that meets our 2027 contract price, $ (P10-P90) | {:,} ({:,}-{:,}) |".format(meet_p50 := spot_rows["module_spot_that_meets_2027_contract_usd"][1], spot_rows["module_spot_that_meets_2027_contract_usd"][0], spot_rows["module_spot_that_meets_2027_contract_usd"][2]),
@@ -413,7 +416,7 @@ L += ["", "## NAND (WP49)", "",
       "| Test | Ours [E] | At Micron's pace [E] |", "|---|---|---|",
       "| Bit growth 2027 (bits sold) | {:.0f}% ({:.0f}-{:.0f}%) | {:.1f}% ({:.0f}-{:.0f}%) |".format(100 * ours_g27[1], 100 * ours_g27[0], 100 * ours_g27[2], 100 * m27[1], 100 * m27[0], 100 * m27[2]),
       "| Bit growth 2028 (bits sold, P50) | {:.0f}% | {:.1f}% ({:.0f}-{:.0f}%) |".format(100 * ours_g28_p50, 100 * m28[1], 100 * m28[0], 100 * m28[2]),
-      "| NAND surplus 2027 | {:+.1f}% (surplus in {:.0f}% of runs) | {:+.1f}% ({:+.1f}% to {:+.1f}%) |".format(100 * (base_r27 - 1), 100 * n_suff27["p_surplus"], 100 * n_alt[1]["surplus_2027"], 100 * n_alt[2]["surplus_2027"], 100 * n_alt[0]["surplus_2027"]),
+      "| NAND surplus 2027 | {:+.1f}% (surplus in {:.0f}% of runs) | {:+.1f}% ({:+.1f}% to {:+.1f}%) |".format(hround(100 * (base_r27 - 1), 1), hround(100 * n_suff27["p_surplus"], 0), hround(100 * n_alt[1]["surplus_2027"], 1), hround(100 * n_alt[2]["surplus_2027"], 1), hround(100 * n_alt[0]["surplus_2027"], 1)),
       "| NAND surplus 2028 | {:+.1f}% | {:+.1f}% ({:+.1f}% to {:+.1f}%) |".format(100 * nb_surplus28, 100 * ns_mid, 100 * n_alt[2]["surplus_2028"], 100 * n_alt[0]["surplus_2028"]),
       "| 2028 average NAND price / 2027 average | {:.2f} (our set pace; implied elasticity {:.2f}) | {:.2f} at the WS24 rule ({:.2f} at our own surplus) |".format(NB["avg_2028_vs_avg_2027"][1], n_eps_implied, rule_micron[1], rule_ours[1]),
       "| NAND revenue, calendar 2028, against the base | 1.00 | {:.2f} ({:.2f} at our own surplus) |".format(rev_rule_micron, rev_rule_ours),

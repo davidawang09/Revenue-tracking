@@ -21,7 +21,7 @@ Price $119.22 (close of 2026-12-15), 24,200 million shares (E): market value $2,
 | our money path, funded revenue at P10 | 491 (63%) | 483 (59%) | 475 (56%) | 451 (54%) | 7.1% | 8.6% | 2.08 |
 | our money path (funded revenue, P50) | 576 (63%) | 601 (59%) | 606 (56%) | 613 (54%) | 8.9% | 10.8% | 0.57 |
 | our money path, funded revenue at P90 | 675 (63%) | 732 (59%) | 767 (56%) | 833 (54%) | 11.3% | 13.6% | -0.52 |
-| world: Money caps chips, power is slow | 564 (63%) | 574 (59%) | 555 (56%) | 536 (54%) | 8.1% | 9.8% | 1.12 |
+| world: Money caps chips, power is slow | 564 (63%) | 574 (59%) | 556 (56%) | 536 (54%) | 8.1% | 9.8% | 1.12 |
 | world: Money caps chips, power arrives | 564 (63%) | 597 (59%) | 602 (56%) | 601 (54%) | 8.8% | 10.6% | 0.64 |
 | world: Money is ample, power is slow | 603 (63%) | 698 (59%) | 660 (56%) | 632 (54%) | 9.3% | 11.2% | 0.36 |
 | world: Money is ample, power arrives | 603 (63%) | 741 (62%) | 742 (62%) | 733 (62%) | 10.6% | 13.8% | -0.16 |

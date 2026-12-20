@@ -19,6 +19,23 @@ Usage: python3 -I supply/credit/build_credit.py <credit_inputs.json> <gap_result
 """
 import json, math, os, sys
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 inp, gap_path, mb_path, mi_path, out_path = sys.argv[1:6]
 I = json.load(open(inp))
@@ -59,7 +76,7 @@ def two_piece_lin(z, q):
 
 
 def pct(x, nd=2):
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [kr(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 def sd(q):
@@ -185,19 +202,19 @@ def compute(W, SC):
         revd = {g: avg_chips[t] * hshare[t][g] * rev for g in GR}
         capx = {g: (gcap[t][g] if t in gcap else np.full(N, gmode[min(t, 2028)][g])) for g in GR}
         idle_chips[str(t)] = {
-            "mean_economic_carry_b": round(float(sum(econ.values()).mean()), 2),
+            "mean_economic_carry_b": kr(float(sum(econ.values()).mean()), 2),
             "idle_stock_end_gw": pct(end_chips[t], 1),
             "avg_idle_gw": pct(avg_chips[t], 2),
             "it_value_idle_end_b": pct(held[t] * price[min(t, 2028)], 0),
             "idle_stock_end_gw_held": pct(held[t], 1),
             "orders_deferred_gw": pct(deferred[t], 1) if t in deferred else None,
             "orders_deferred_b": pct(deferred[t] * price[min(t, 2028)], 1) if t in deferred else None,
-            "mean_orders_deferred_gw": round(float(deferred[t].mean()), 2) if t in deferred else None,
-            "mean_orders_deferred_b": round(float((deferred[t] * price[min(t, 2028)]).mean()), 1) if t in deferred else None,
+            "mean_orders_deferred_gw": hround(float(deferred[t].mean()), 2) if t in deferred else None,
+            "mean_orders_deferred_b": hround(float((deferred[t] * price[min(t, 2028)]).mean()), 1) if t in deferred else None,
             "economic_carry_b": pct(sum(econ.values()), 1),
             "cash_carry_b": pct(sum(cash.values()), 1),
             "revenue_delayed_b": pct(sum(revd.values()), 1),
-            "p_any_idle_chips_end": round(float((end_chips[t] > 0).mean()), 3),
+            "p_any_idle_chips_end": hround(float((end_chips[t] > 0).mean()), 3),
             "by_holder": {g: {"share_of_idle": pct(hshare[t][g], 3),
                               "economic_carry_b": pct(econ[g], 2),
                               "cash_carry_b": pct(cash[g], 2),
@@ -295,7 +312,7 @@ def compute(W, SC):
     idle_power = {}
     for t in (2028, 2029, 2030):
         yr = {"avg_idle_gw": pct(avg_pow[t], 1), "idle_end_gw_model": pct(end_pow[t], 1),
-              "idle_end_gw_built": pct(built[t], 1), "p_idle_power_end": round(float((end_pow[t] > 0).mean()), 3),
+              "idle_end_gw_built": pct(built[t], 1), "p_idle_power_end": hround(float((end_pow[t] > 0).mean()), 3),
               "cases": {}}
         end_stock = end_pow[t] if t == 2028 else built[t]
         tail = avg_pow[t] > np.percentile(avg_pow[t], 75)
@@ -309,25 +326,25 @@ def compute(W, SC):
             share_end = {g: a[g] / np.maximum(avg_pow[t], 1e-9) for g in GR}
             run = {g: np.where(avg_pow[t] > 1e-9, share_end[g], pi[g]) * end_stock * cash_fc[g] for g in GR}
             c = {"cash_fixed_charges_b": pct(tot_cash, 1), "economic_carry_b": pct(sum(econ.values()), 1),
-                 "mean_cash_b": round(float(tot_cash.mean()), 2), "mean_economic_b": round(float(sum(econ.values()).mean()), 2),
+                 "mean_cash_b": hround(float(tot_cash.mean()), 2), "mean_economic_b": hround(float(sum(econ.values()).mean()), 2),
                  "cash_run_rate_end_b": pct(sum(run.values()), 1),
                  "lab_chain_share_of_cash": pct(chain / np.maximum(tot_cash, 1e-9), 3),
-                 "lab_chain_share_dollar_weighted": round(float(chain.sum() / max(tot_cash.sum(), 1e-9)), 3),
-                 "lab_chain_share_dollar_weighted_top_quartile": round(float(chain[tail].sum() / max(tot_cash[tail].sum(), 1e-9)), 3),
+                 "lab_chain_share_dollar_weighted": hround(float(chain.sum() / max(tot_cash.sum(), 1e-9)), 3),
+                 "lab_chain_share_dollar_weighted_top_quartile": hround(float(chain[tail].sum() / max(tot_cash[tail].sum(), 1e-9)), 3),
                  "by_group": {}}
             for g in GR:
                 row = {"idle_gw": pct(a[g], 2), "cash_fixed_charges_b": pct(cash[g], 2), "economic_carry_b": pct(econ[g], 2),
                        "cash_run_rate_end_b": pct(run[g], 2),
-                       "mean_cash_b": round(float(cash[g].mean()), 2),
-                       "share_of_cash_dollar_weighted": round(float(cash[g].sum() / max(tot_cash.sum(), 1e-9)), 3),
-                       "share_of_cash_top_quartile": round(float(cash[g][tail].sum() / max(tot_cash[tail].sum(), 1e-9)), 3),
+                       "mean_cash_b": hround(float(cash[g].mean()), 2),
+                       "share_of_cash_dollar_weighted": hround(float(cash[g].sum() / max(tot_cash.sum(), 1e-9)), 3),
+                       "share_of_cash_top_quartile": hround(float(cash[g][tail].sum() / max(tot_cash[tail].sum(), 1e-9)), 3),
                        "cash_pct_of_2028_capex_plan": pct(100 * cash[g] / gmode[2028][g], 2)}
                 if g in ocf:
                     row["cash_pct_of_2028_ocf"] = pct(100 * cash[g] / ocf[g], 2)
                     row["run_rate_pct_of_2028_ocf"] = pct(100 * run[g] / ocf[g], 2)
-                    row["p_cash_above_5pct_ocf"] = round(float((cash[g] > 0.05 * ocf[g]).mean()), 3)
-                    row["p_cash_above_10pct_ocf"] = round(float((cash[g] > 0.10 * ocf[g]).mean()), 3)
-                    row["p_cash_above_20pct_ocf"] = round(float((cash[g] > 0.20 * ocf[g]).mean()), 3)
+                    row["p_cash_above_5pct_ocf"] = hround(float((cash[g] > 0.05 * ocf[g]).mean()), 3)
+                    row["p_cash_above_10pct_ocf"] = hround(float((cash[g] > 0.10 * ocf[g]).mean()), 3)
+                    row["p_cash_above_20pct_ocf"] = hround(float((cash[g] > 0.20 * ocf[g]).mean()), 3)
                 c["by_group"][g] = row
             yr["cases"][case] = c
         idle_power[str(t)] = yr
@@ -363,41 +380,41 @@ def compute(W, SC):
         tot = sum(chips_g.values()) + sum(pow_g.values())
         # WP108: the group means are stored at six decimals, so a sum of them (the report's split of the mean)
         # is rounded once when shown
-        chart[str(t)] = {"chips_by_group_mean_b": {g: round(float(chips_g[g].mean()), 6) for g in GR},
-                         "power_by_group_mean_b": {g: round(float(pow_g[g].mean()), 6) for g in GR},
-                         "chips_total_p50_b": round(float(np.percentile(sum(chips_g.values()), 50)), 1),
-                         "chips_total_p90_b": round(float(np.percentile(sum(chips_g.values()), 90)), 1),
-                         "power_total_p50_b": round(float(np.percentile(sum(pow_g.values()), 50)), 1),
-                         "power_total_p90_b": round(float(np.percentile(sum(pow_g.values()), 90)), 1),
-                         "p_chips_and_power_idle_same_year": round(float(((sum(chips_g.values()) > 0.05) &
+        chart[str(t)] = {"chips_by_group_mean_b": {g: hround(float(chips_g[g].mean()), 6) for g in GR},
+                         "power_by_group_mean_b": {g: hround(float(pow_g[g].mean()), 6) for g in GR},
+                         "chips_total_p50_b": hround(float(np.percentile(sum(chips_g.values()), 50)), 1),
+                         "chips_total_p90_b": hround(float(np.percentile(sum(chips_g.values()), 90)), 1),
+                         "power_total_p50_b": hround(float(np.percentile(sum(pow_g.values()), 50)), 1),
+                         "power_total_p90_b": hround(float(np.percentile(sum(pow_g.values()), 90)), 1),
+                         "p_chips_and_power_idle_same_year": hround(float(((sum(chips_g.values()) > 0.05) &
                                                                           (sum(pow_g.values()) > 0.05)).mean()), 3),
-                         "total_mean_b": round(float(tot.mean()), 1), "total_p50_b": round(float(np.percentile(tot, 50)), 1),
-                         "total_p90_b": round(float(np.percentile(tot, 90)), 1),
-                         "of_which_cancellation_mean_b": round(float((cancel[t] * cost_gw).mean()), 2) if t in cancel else 0.0}
+                         "total_mean_b": kr(float(tot.mean()), 1), "total_p50_b": hround(float(np.percentile(tot, 50)), 1),
+                         "total_p90_b": hround(float(np.percentile(tot, 90)), 1),
+                         "of_which_cancellation_mean_b": hround(float((cancel[t] * cost_gw).mean()), 2) if t in cancel else 0.0}
 
     # ---------------- checks ----------------
-    checks = {"rho_cum_chain": rho, "pipeline_2027_2028_gw_p50": round(pipe_gw, 1),
+    checks = {"rho_cum_chain": rho, "pipeline_2027_2028_gw_p50": hround(pipe_gw, 1),
               "rent_per_facility_gw_yr_b": pct(rent_gw, 2), "owner_economic_per_facility_gw_yr_b": pct(own_econ_gw, 2),
               "utility_minimum_per_facility_gw_yr_b": pct(util_gw, 3), "onsite_capacity_per_facility_gw_yr_b": pct(onsite_gw, 3),
               "cash_fixed_charge_per_gw_yr_b": {g: pct(cash_fc[g], 2) for g in GR},
               "economic_fixed_charge_per_gw_yr_b": {g: pct(econ_fc[g], 2) for g in GR},
               "pipeline_share": {g: pct(pi[g], 3) for g in GR},
-              "money_shortfall_2028": {g: {"p_short": round(float((short[g] > 0).mean()), 3), "short_pct": pct(100 * short[g], 1)} for g in GR},
+              "money_shortfall_2028": {g: {"p_short": hround(float((short[g] > 0).mean()), 3), "short_pct": pct(100 * short[g], 1)} for g in GR},
               "fit": {}}
     for s in W:
         zz = {}
         for t in YEARS:
             x = two_piece_lin(z[t], SC[s][t]["cum_gap"])
             zz[str(t)] = {"cum_gap_sim": pct(x, 1), "cum_gap_model": SC[s][t]["cum_gap"],
-                          "p_idle_power_sim": round(float((x < 0).mean()), 3), "p_idle_power_model": SC[s][t]["p_idle_power_end"]}
+                          "p_idle_power_sim": hround(float((x < 0).mean()), 3), "p_idle_power_model": SC[s][t]["p_idle_power_end"]}
         checks["fit"][s] = zz
-    checks["p_idle_power_end_weighted"] = {str(t): [round(float((cum[t] < 0).mean()), 3), G["idle_power_end_weighted"][str(t)]]
+    checks["p_idle_power_end_weighted"] = {str(t): [hround(float((cum[t] < 0).mean()), 3), G["idle_power_end_weighted"][str(t)]]
                                            for t in YEARS}
-    checks["corr_money_factor_vs_idle_power_2028"] = round(float(np.corrcoef(m[2028], end_pow[2028])[0, 1]), 3)
-    checks["site_ledger_split"] = {g: {"p10_p50_p90": pct(w_site[g], 3), "mean": round(float(w_site[g].mean()), 3),
-                                       "idle_weighted_2028": round(float((w_site[g] * avg_pow[2028]).sum() / max(avg_pow[2028].sum(), 1e-9)), 3)}
+    checks["corr_money_factor_vs_idle_power_2028"] = hround(float(np.corrcoef(m[2028], end_pow[2028])[0, 1]), 3)
+    checks["site_ledger_split"] = {g: {"p10_p50_p90": pct(w_site[g], 3), "mean": hround(float(w_site[g].mean()), 3),
+                                       "idle_weighted_2028": hround(float((w_site[g] * avg_pow[2028]).sum() / max(avg_pow[2028].sum(), 1e-9)), 3)}
                                    for g in GR}
-    checks["base_split_idle_weighted_2028"] = {g: round(float((w_base[g] * avg_pow[2028]).sum() / max(avg_pow[2028].sum(), 1e-9)), 3)
+    checks["base_split_idle_weighted_2028"] = {g: hround(float((w_base[g] * avg_pow[2028]).sum() / max(avg_pow[2028].sum(), 1e-9)), 3)
                                                for g in GR}
 
     out = {
@@ -458,7 +475,7 @@ if G.get("recon_grid") and os.path.exists(RECON_PATH):
         ic, ip = R["idle_chips"], R["idle_power"]
         keep = ("mean_cash_b", "cash_fixed_charges_b", "cash_pct_of_2028_ocf", "p_cash_above_10pct_ocf", "p_cash_above_20pct_ocf")
         return {
-            "weights": {k_: round(v_, 4) for k_, v_ in Wv.items()},
+            "weights": {k_: hround(v_, 4) for k_, v_ in Wv.items()},
             "idle_chips": {t: {k_: ic[t][k_] for k_ in ("p_any_idle_chips_end", "idle_stock_end_gw", "idle_stock_end_gw_held", "avg_idle_gw",
                                                           "it_value_idle_end_b", "economic_carry_b", "mean_economic_carry_b", "cash_carry_b",
                                                           "orders_deferred_gw", "mean_orders_deferred_gw", "mean_orders_deferred_b")} for t in ic},
@@ -473,7 +490,7 @@ if G.get("recon_grid") and os.path.exists(RECON_PATH):
                            for t in ip},
             "cancellations": R["canc"],
             "chart_expected_cost_b": R["chart"],
-            "checks": {"rho_cum_chain": R["rho"], "pipeline_2027_2028_gw_p50": round(R["pipe_gw"], 1)},
+            "checks": {"rho_cum_chain": R["rho"], "pipeline_2027_2028_gw_p50": hround(R["pipe_gw"], 1)},
         }
 
     views = {"basis": "Steps 1-4 run on mixtures of the gap model's 20 worlds with the weights of recon/inputs/outside_reports.json. "
@@ -492,7 +509,7 @@ if G.get("recon_grid") and os.path.exists(RECON_PATH):
         _W = cell_weights(_RW, _kp, _kc)
         _s = view_summary(compute(_W, SCC), _W)
         _s["name"] = _wd["name"]
-        _s["p_world"] = round(sum(_RW["power"].get(x, 0) for x in _kp) * sum(_RW["chips"].get(x, 0) for x in _kc), 4)
+        _s["p_world"] = hround(sum(_RW["power"].get(x, 0) for x in _kp) * sum(_RW["chips"].get(x, 0) for x in _kc), 4)
         views["worlds"][_wd["id"]] = _s
     # check: the inside view on the cells against the base view (same weights, same draws)
     views["check_inside_view_vs_base"] = {
@@ -534,9 +551,9 @@ if views is not None and os.path.exists(ARR_PATH):
         _b0 = _br["cases"].get("base")
         if _b0:
             _br["change_from_base"] = {
-                _k: {_t: {"idle_chips_end_p50_gw": round(_v["idle_chips"][_t]["idle_stock_end_gw"][1] - _b0["idle_chips"][_t]["idle_stock_end_gw"][1], 1),
-                          "mean_economic_carry_b": round(_v["idle_chips"][_t]["mean_economic_carry_b"] - _b0["idle_chips"][_t]["mean_economic_carry_b"], 2),
-                          "total_mean_b": round(_v["chart_expected_cost_b"][_t]["total_mean_b"] - _b0["chart_expected_cost_b"][_t]["total_mean_b"], 1)}
+                _k: {_t: {"idle_chips_end_p50_gw": hround(unr(_v["idle_chips"][_t]["idle_stock_end_gw"][1]) - unr(_b0["idle_chips"][_t]["idle_stock_end_gw"][1]), 1),
+                          "mean_economic_carry_b": hround(unr(_v["idle_chips"][_t]["mean_economic_carry_b"]) - unr(_b0["idle_chips"][_t]["mean_economic_carry_b"]), 2),
+                          "total_mean_b": hround(unr(_v["chart_expected_cost_b"][_t]["total_mean_b"]) - unr(_b0["chart_expected_cost_b"][_t]["total_mean_b"]), 1)}
                      for _t in ("2027", "2028", "2029", "2030")}
                 for _k, _v in _br["cases"].items() if _k != "base"}
         views["base_rates"] = _br
@@ -545,7 +562,7 @@ if views is not None and os.path.exists(ARR_PATH):
 json.dump(out, open(out_path, "w"), indent=1)
 
 # ---------------- console summary ----------------
-print("rho chain:", rho, " pipeline 2027-28 GW:", round(pipe_gw, 1))
+print("rho chain:", rho, " pipeline 2027-28 GW:", hround(pipe_gw, 1))
 for t in (2026, 2027):
     r = idle_chips[str(t)]
     print(t, "idle chips end GW", r["idle_stock_end_gw"], "IT value idle end $B", r["it_value_idle_end_b"],

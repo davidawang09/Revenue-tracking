@@ -9,6 +9,23 @@ Method [E]:
 """
 import json
 import sys
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 CASES = ("low", "central", "high")
 
@@ -35,33 +52,33 @@ def main(series_path, assump_path, out_path):
     for m in months:
         imp, exp, net = net_ict(s[m], lines)
         pg = sum(s[m].get(c) or 0.0 for c in power) / 1e3
-        monthly.append({"month": m, "ict_imports": round(imp, 2), "ict_exports": round(exp, 2),
-                        "ict_net": round(net, 2), "power_gear_imports": round(pg, 2)})
+        monthly.append({"month": m, "ict_imports": kr(imp, 2), "ict_exports": kr(exp, 2),
+                        "ict_net": kr(net, 2), "power_gear_imports": kr(pg, 2)})
 
     def avg(key, year):
-        v = [r[key] for r in monthly if r["month"].startswith(year)]
+        v = [unr(r[key]) for r in monthly if r["month"].startswith(year)]
         return sum(v) / len(v)
 
     base_ict_gross = avg("ict_imports", "2023")
     base_pg = avg("power_gear_imports", "2023")
     for r in monthly:
-        r["ict_index_2023"] = round(r["ict_imports"] / base_ict_gross, 3)
-        r["power_index_2023"] = round(r["power_gear_imports"] / base_pg, 3)
+        r["ict_index_2023"] = hround(unr(r["ict_imports"]) / base_ict_gross, 3)
+        r["power_index_2023"] = hround(unr(r["power_gear_imports"]) / base_pg, 3)
 
     years = {}
     for y in ("2024", "2025", "2026"):
         rows = [r for r in monthly if r["month"].startswith(y)]
         n = len(rows)
-        net = sum(r["ict_net"] for r in rows)
-        years[y] = {"months": n, "ict_imports": round(sum(r["ict_imports"] for r in rows), 1),
-                    "ict_exports": round(sum(r["ict_exports"] for r in rows), 1),
-                    "ict_net": round(net, 1)}
+        net = sum(unr(r["ict_net"]) for r in rows)
+        years[y] = {"months": n, "ict_imports": hround(sum(unr(r["ict_imports"]) for r in rows), 1),
+                    "ict_exports": hround(sum(unr(r["ict_exports"]) for r in rows), 1),
+                    "ict_net": kr(net, 1)}
 
     bridge = {}
     for y in ("2025", "2026"):
         out = {}
         for c in CASES:
-            net = years[y]["ict_net"]
+            net = unr(years[y]["ict_net"])
             if y == "2026":
                 missing = 12 - years[y]["months"]
                 net += missing * a["nov_dec_2026_net_busd_per_month"][c]
@@ -69,22 +86,22 @@ def main(series_path, assump_path, out_path):
             ai = net - base
             acc = ai * a["accelerator_share_of_ai_net"][c]
             gw = acc / a["busd_per_facility_gw"][y][c]
-            out[c] = {"ict_net_full_year": round(net, 1), "baseline": round(base, 1),
-                      "ai_net": round(ai, 1), "accelerator_net": round(acc, 1),
-                      "busd_per_gw": a["busd_per_facility_gw"][y][c], "gw": round(gw, 1)}
+            out[c] = {"ict_net_full_year": hround(net, 1), "baseline": hround(base, 1),
+                      "ai_net": hround(ai, 1), "accelerator_net": hround(acc, 1),
+                      "busd_per_gw": a["busd_per_facility_gw"][y][c], "gw": hround(gw, 1)}
         bridge[y] = out
 
     # Run rates: quarterly and latest month, annualized, in GW at 2026 and 2027 $/GW
     def run_rate(ms):
         rows = [r for r in monthly if r["month"] in ms]
-        net_m = sum(r["ict_net"] for r in rows) / len(rows)
+        net_m = sum(unr(r["ict_net"]) for r in rows) / len(rows)
         own = ms[0][:4]  # $/GW of the year the months fall in
-        res = {"net_per_month": round(net_m, 1)}
+        res = {"net_per_month": hround(net_m, 1)}
         for c in CASES:
             ai_m = (net_m - a["non_ai_baseline_net_busd_per_month"][c]) * a["accelerator_share_of_ai_net"][c]
-            res[c + "_gw_per_year"] = round(12 * ai_m / a["busd_per_facility_gw"][own][c], 1)
+            res[c + "_gw_per_year"] = hround(12 * ai_m / a["busd_per_facility_gw"][own][c], 1)
             if own == "2026":
-                res[c + "_gw_per_year_2027usd"] = round(12 * ai_m / a["busd_per_facility_gw"]["2027"][c], 1)
+                res[c + "_gw_per_year_2027usd"] = hround(12 * ai_m / a["busd_per_facility_gw"]["2027"][c], 1)
         return res
 
     run = {
@@ -105,9 +122,9 @@ def main(series_path, assump_path, out_path):
         k = "atp_cty_" + c
         row = {}
         for y in ("2023", "2025"):
-            row[y] = round(sum(s[m].get(k) or 0 for m in months if m.startswith(y)) / 1e3, 1)
-        row["2026_jan_oct"] = round(sum(s[m].get(k) or 0 for m in months if m.startswith("2026")) / 1e3, 1)
-        row["2026_10_x12"] = round(12 * (s["2026-10"].get(k) or 0) / 1e3, 1)
+            row[y] = hround(sum(s[m].get(k) or 0 for m in months if m.startswith(y)) / 1e3, 1)
+        row["2026_jan_oct"] = hround(sum(s[m].get(k) or 0 for m in months if m.startswith("2026")) / 1e3, 1)
+        row["2026_10_x12"] = hround(12 * (s["2026-10"].get(k) or 0) / 1e3, 1)
         country[c] = row
 
     duty = {}
@@ -116,16 +133,16 @@ def main(series_path, assump_path, out_path):
         for code in ("naics334", "naics335", "naics333"):
             imp = sum(s[m].get(code + "_imports") or 0 for m in months if m.startswith(y))
             du = sum(s[m].get(code + "_duty") or 0 for m in months if m.startswith(y))
-            d[code] = {"imports": round(imp / 1e3, 1), "duty_pct": round(100 * du / imp, 1)}
+            d[code] = {"imports": hround(imp / 1e3, 1), "duty_pct": hround(100 * du / imp, 1)}
         duty[y] = d
 
-    power_summary = {y: round(sum(r["power_gear_imports"] for r in monthly if r["month"].startswith(y)), 1)
+    power_summary = {y: hround(sum(unr(r["power_gear_imports"]) for r in monthly if r["month"].startswith(y)), 1)
                      for y in ("2023", "2024", "2025", "2026")}
 
     out = {"monthly": monthly, "years": years, "bridge_gw": bridge, "run_rates": run,
            "atp_by_country": country, "duty": duty, "power_gear_imports": power_summary,
-           "base_2023": {"ict_gross_per_month": round(base_ict_gross, 2),
-                         "power_gear_per_month": round(base_pg, 2)},
+           "base_2023": {"ict_gross_per_month": hround(base_ict_gross, 2),
+                         "power_gear_per_month": hround(base_pg, 2)},
            "model_v3_base": a["model_v3_base"]}
     with open(out_path, "w") as f:
         json.dump(out, f, indent=1)

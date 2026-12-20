@@ -45,7 +45,7 @@
     "units_m": 0.755,
     "units_m_p5": 0.4,
     "units_m_p95": 1.445,
-    "chip_gw": 0.289,
+    "chip_gw": 0.29,
     "h100e_m": 0.3,
     "cost_busd": 1.26,
     "facility_gw_ours": 0.55,
@@ -107,7 +107,7 @@
     "units_m": 1.075,
     "units_m_p5": 0.93,
     "units_m_p95": 1.255,
-    "chip_gw": 0.537,
+    "chip_gw": 0.538,
     "h100e_m": 0.706,
     "cost_busd": 4.3,
     "facility_gw_ours": 1.02,
@@ -121,7 +121,7 @@
     "h100e_m": 0.028,
     "cost_busd": 0.0,
     "facility_gw_ours": 0.04,
-    "facility_gw_epoch": 0.05
+    "facility_gw_epoch": 0.06
    }
   },
   "2026": {
@@ -143,7 +143,7 @@
     "h100e_m": 19.299,
     "cost_busd": 287.833,
     "facility_gw_ours": 17.63,
-    "facility_gw_epoch": 23.2
+    "facility_gw_epoch": 23.19
    },
    "AMD": {
     "units_m": 0.635,
@@ -173,7 +173,7 @@
     "h100e_m": 1.673,
     "cost_busd": 4.073,
     "facility_gw_ours": 2.02,
-    "facility_gw_epoch": 2.66
+    "facility_gw_epoch": 2.65
    },
    "Cambricon": {
     "units_m": 0.191,
@@ -197,7 +197,7 @@
     "h100e_m": 0.288,
     "cost_busd": 3.918,
     "facility_gw_ours": 0.62,
-    "facility_gw_epoch": 0.82
+    "facility_gw_epoch": 0.81
    },
    "Google TPU v5p": {
     "units_m": 0.521,
@@ -237,7 +237,7 @@
     "h100e_m": 0.009,
     "cost_busd": 0.449,
     "facility_gw_ours": 0.04,
-    "facility_gw_epoch": 0.05
+    "facility_gw_epoch": 0.06
    },
    "AMD MI300X": {
     "units_m": 0.326,
@@ -246,7 +246,7 @@
     "chip_gw": 0.245,
     "h100e_m": 0.431,
     "cost_busd": 4.077,
-    "facility_gw_ours": 0.47,
+    "facility_gw_ours": 0.46,
     "facility_gw_epoch": 0.61
    },
    "AMD MI300A": {
@@ -297,7 +297,7 @@
     "h100e_m": 0.207,
     "cost_busd": 1.26,
     "facility_gw_ours": 0.3,
-    "facility_gw_epoch": 0.4
+    "facility_gw_epoch": 0.39
    },
    "Cambricon Siyuan 590": {
     "units_m": 0.025,
@@ -317,7 +317,7 @@
     "h100e_m": 0.199,
     "cost_busd": 0.872,
     "facility_gw_ours": 0.16,
-    "facility_gw_epoch": 0.21
+    "facility_gw_epoch": 0.2
    },
    "Nvidia B200": {
     "units_m": 0.201,
@@ -445,7 +445,7 @@
     "units_m": 1.075,
     "units_m_p5": 0.93,
     "units_m_p95": 1.255,
-    "chip_gw": 0.537,
+    "chip_gw": 0.538,
     "h100e_m": 0.706,
     "cost_busd": 4.3,
     "facility_gw_ours": 1.02,
@@ -459,7 +459,7 @@
     "h100e_m": 0.028,
     "cost_busd": 0.0,
     "facility_gw_ours": 0.04,
-    "facility_gw_epoch": 0.05
+    "facility_gw_epoch": 0.06
    },
    "Nvidia B300": {
     "units_m": 1.501,
@@ -489,7 +489,7 @@
     "h100e_m": 0.616,
     "cost_busd": 3.1,
     "facility_gw_ours": 0.48,
-    "facility_gw_epoch": 0.64
+    "facility_gw_epoch": 0.63
    },
    "AMD MI355X": {
     "units_m": 0.049,
@@ -540,8 +540,8 @@
     "chip_gw": 0.934,
     "h100e_m": 1.967,
     "cost_busd": 28.812,
-    "facility_gw_ours": 1.77,
-    "facility_gw_epoch": 2.33
+    "facility_gw_ours": 1.78,
+    "facility_gw_epoch": 2.34
    },
    "Nvidia B300": {
     "units_m": 5.06,
@@ -591,7 +591,7 @@
     "h100e_m": 0.613,
     "cost_busd": 6.633,
     "facility_gw_ours": 0.64,
-    "facility_gw_epoch": 0.85
+    "facility_gw_epoch": 0.84
    },
    "Huawei Ascend 910C": {
     "units_m": 0.77,
@@ -605,7 +605,7 @@
    },
    "Amazon Trainium2": {
     "units_m": 1.018,
-    "units_m_p5": 0.647,
+    "units_m_p5": 0.648,
     "units_m_p95": 1.568,
     "chip_gw": 0.509,
     "h100e_m": 0.668,
@@ -799,7 +799,7 @@
     "units_m": 0.345,
     "units_m_p5": 0.225,
     "units_m_p95": 0.525,
-    "chip_gw": 0.172,
+    "chip_gw": 0.173,
     "h100e_m": 0.226,
     "cost_busd": 1.38,
     "facility_gw_ours": 0.33,
@@ -807,13 +807,13 @@
    },
    "Cambricon": {
     "units_m": 0.048,
-    "units_m_p5": 0.043,
+    "units_m_p5": 0.044,
     "units_m_p95": 0.053,
     "chip_gw": 0.01,
     "h100e_m": 0.012,
     "cost_busd": 0.0,
     "facility_gw_ours": 0.02,
-    "facility_gw_epoch": 0.03
+    "facility_gw_epoch": 0.02
    }
   },
   "Q2": {
@@ -835,7 +835,7 @@
     "h100e_m": 3.955,
     "cost_busd": 66.128,
     "facility_gw_ours": 4.08,
-    "facility_gw_epoch": 5.38
+    "facility_gw_epoch": 5.37
    },
    "AMD": {
     "units_m": 0.12,
@@ -865,7 +865,7 @@
     "h100e_m": 0.288,
     "cost_busd": 1.02,
     "facility_gw_ours": 0.37,
-    "facility_gw_epoch": 0.48
+    "facility_gw_epoch": 0.49
    },
    "Cambricon": {
     "units_m": 0.048,
@@ -875,7 +875,7 @@
     "h100e_m": 0.012,
     "cost_busd": 0.0,
     "facility_gw_ours": 0.02,
-    "facility_gw_epoch": 0.03
+    "facility_gw_epoch": 0.02
    }
   },
   "Q3": {
@@ -905,7 +905,7 @@
     "units_m_p95": 1.009,
     "chip_gw": 0.261,
     "h100e_m": 0.418,
-    "cost_busd": 0.892,
+    "cost_busd": 0.893,
     "facility_gw_ours": 0.5,
     "facility_gw_epoch": 0.65
    },
@@ -917,7 +917,7 @@
     "h100e_m": 0.012,
     "cost_busd": 0.0,
     "facility_gw_ours": 0.02,
-    "facility_gw_epoch": 0.03
+    "facility_gw_epoch": 0.02
    },
    "Google": {
     "units_m": 0.871,
@@ -926,8 +926,8 @@
     "chip_gw": 0.834,
     "h100e_m": 2.156,
     "cost_busd": 10.409,
-    "facility_gw_ours": 1.58,
-    "facility_gw_epoch": 2.08
+    "facility_gw_ours": 1.59,
+    "facility_gw_epoch": 2.09
    },
    "Huawei": {
     "units_m": 0.309,
@@ -958,8 +958,8 @@
     "chip_gw": 0.434,
     "h100e_m": 0.74,
     "cost_busd": 0.781,
-    "facility_gw_ours": 0.82,
-    "facility_gw_epoch": 1.08
+    "facility_gw_ours": 0.83,
+    "facility_gw_epoch": 1.09
    },
    "Cambricon": {
     "units_m": 0.048,
@@ -969,7 +969,7 @@
     "h100e_m": 0.012,
     "cost_busd": 0.0,
     "facility_gw_ours": 0.02,
-    "facility_gw_epoch": 0.03
+    "facility_gw_epoch": 0.02
    },
    "Google": {
     "units_m": 1.159,

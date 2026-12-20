@@ -1,5 +1,8 @@
 """Per-site US table from Epoch AI data. Usage: python3 -I epoch_sites.py <dir> <out.tsv>"""
 import sys, csv, re
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 d, out = sys.argv[1], sys.argv[2]
 dc = {r["Name"]: r for r in csv.DictReader(open(f"{d}/data_centers.csv", encoding="utf-8"))}
 tl = list(csv.DictReader(open(f"{d}/data_center_timelines.csv", encoding="utf-8")))
@@ -34,6 +37,6 @@ cols = ["name","owner","users","state","chips","cur_mw","mw_e26","mw_e27","mw_e2
 with open(out, "w") as fo:
     fo.write("\t".join(cols) + "\n")
     for x in rows:
-        fo.write("\t".join(str(round(x[c]) if isinstance(x[c], float) else x[c]) for c in cols) + "\n")
-tot = lambda k: round(sum(x[k] for x in rows))
+        fo.write("\t".join(str(hround(x[c]) if isinstance(x[c], float) else x[c]) for c in cols) + "\n")
+tot = lambda k: hround(sum(x[k] for x in rows))
 print("US totals MW: now", tot("cur_mw"), "e26", tot("mw_e26"), "e27", tot("mw_e27"), "e28", tot("mw_e28"), "e30", tot("mw_e30"))

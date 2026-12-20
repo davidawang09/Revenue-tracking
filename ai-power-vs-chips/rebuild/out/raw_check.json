@@ -1,0 +1,2673 @@
+{
+ "about": "WP110 raw-store check: each stored number against its raw value (the script's own unrounded result on the stored inputs, rebuild/raw_runner.py); flags are stored numbers whose half-up rounding at 1-3 fewer decimals differs from the raw value's; doc candidates are export lines that hold a flag's stored rounding beside two numbers of the same object (read each by hand); chart flags are numbers in the chart code that only a stored value, and no raw value, rounds to.",
+ "record": "rebuild/out/rebuild_check.json",
+ "minutes": 43.9,
+ "lines_run": 98,
+ "lines_failed": [],
+ "lines_skipped": [],
+ "leaves_compared": 101563,
+ "leaves_raw_differs": 61412,
+ "flags": 3445,
+ "flags_by_file": {
+  "model/results/gap_results_v4.json": 653,
+  "supply/credit/out/credit_balance.json": 437,
+  "recon/out/capex_guide_reading.json": 317,
+  "supply/rent/out/rent_balance_raw.json": 166,
+  "recon/out/weights_breakeven.json": 165,
+  "supply/rent/out/rent_balance.json": 146,
+  "supply/power_street/out/guide_book.json": 118,
+  "supply/dram/out/dram_balance.json": 99,
+  "supply/chains/out/chains_balance.json": 80,
+  "gov/out/ercot_gen_forecast.json": 76,
+  "supply/turbines/out/turbines_balance.json": 67,
+  "gov/out/nerc_margins.json": 63,
+  "supply/us_share/out/us_share_balance.json": 56,
+  "supply/power_street/out/turbine_check.json": 54,
+  "supply/money/out/money_balance.json": 52,
+  "supply/power_street/out/ipp_check.json": 47,
+  "supply/power_street/out/vrt_check.json": 43,
+  "supply/power_street/out/avgo_check.json": 39,
+  "recon/out/recon.json": 37,
+  "supply/census_imports/out/arrivals_gw.json": 36,
+  "supply/facility_power/out/facility_power_balance.json": 35,
+  "supply/accelerators/out/epoch_rollup.json": 34,
+  "supply/credit/out/debt_by_site.json": 34,
+  "gov/out/eia_pipeline.json": 33,
+  "supply/dram/out/street_check.json": 33,
+  "chain/out/chain.json": 31,
+  "gov/out/ercot_gis.json": 27,
+  "supply/ai_share/out/ai_share_balance.json": 27,
+  "supply/bridge_to_grid/out/bridge_balance.json": 25,
+  "model/results/gap_results_v3.json": 23,
+  "supply/standby/out/standby_balance.json": 23,
+  "supply/optics/out/fiber_gap_run.json": 23,
+  "supply/grid/out/grid_balance.json": 22,
+  "supply/racks/out/racks_balance.json": 21,
+  "supply/power_street/out/nvda_check.json": 18,
+  "supply/us_share/inputs/epoch_imports_extract.json": 17,
+  "sites/out/ontime_backtest.json": 15,
+  "supply/optics/out/optics_balance.json": 15,
+  "supply/money/out/lab_payer_check.json": 13,
+  "supply/money/out/money_ladder.json": 13,
+  "supply/bridge_to_grid/out/hybrid_check_ercot.json": 12,
+  "sites/out/arrival_base_rates.json": 12,
+  "supply/money/out/backlog_check.json": 12,
+  "supply/accelerators/out/plan_2027.json": 11,
+  "supply/transformers/out/transformers_balance.json": 11,
+  "model/results/chip_inputs_v4.json": 11,
+  "supply/binding_map/out/binding_map.json": 11,
+  "supply/optics/out/fiber_check.json": 11,
+  "supply/hbm/out/hbm_balance.json": 9,
+  "sites/out/nerc_check.json": 9,
+  "supply/labor/out/labor_balance.json": 8,
+  "supply/grid/out/room_2029_2030.json": 8,
+  "supply/grid/out/risks_2029_2030.json": 8,
+  "supply/gas/out/gas_balance.json": 7,
+  "supply/money/out/funding_check.json": 7,
+  "supply/logic_wafers/out/logic_balance.json": 6,
+  "sites/out/site_ledger.json": 6,
+  "supply/credit/out/gpu_rent_check.json": 6,
+  "demand/out/openrouter_bridge.json": 5,
+  "gov/out/ercot_large_load_monthly.json": 5,
+  "supply/labor/out/mechanical_check.json": 5,
+  "gov/out/gov_ledger.json": 4,
+  "catalog/out/audit_2027_2028.json": 4,
+  "recon/out/mix_check.json": 3,
+  "gov/out/pjm_newer_lists.json": 3,
+  "supply/dram/out/signals_check.json": 3,
+  "supply/power_street/out/book_check.json": 3,
+  "gov/out/census_dc.json": 2,
+  "supply/credit/out/market_check.json": 2,
+  "supply/screen/out/shocks.json": 2,
+  "gov/out/miso_spp_newer_lists.json": 2,
+  "supply/labor/inputs/state_customers.json": 1,
+  "gov/out/ercot_side_run.json": 1,
+  "gov/out/doe_held_units.json": 1,
+  "supply/labor/out/labor_outside_check.json": 1
+ },
+ "text_files_changed": {
+  "catalog/out/CATALOG.md": 7,
+  "catalog/out/audit_2027_2028.md": 74,
+  "catalog/out/bottleneck_ledger.csv": 13,
+  "chain/out/chain_table.md": 10,
+  "gov/out/eia_pipeline.md": 36,
+  "gov/out/nerc_margins.md": 27,
+  "recon/out/capex_guide_reading.md": 12,
+  "recon/out/scorecard.md": 51,
+  "recon/out/weights_breakeven.md": 25,
+  "report/ai_power_vs_chips_summary.html": 5,
+  "report/site_ledger_2027.html": 41,
+  "supply/binding_map/out/binding_map_table.md": 3,
+  "supply/credit/out/gpu_rent_check.md": 10,
+  "supply/credit/out/market_check.md": 3,
+  "supply/dram/out/signals_check.md": 2,
+  "supply/dram/out/street_check.md": 8,
+  "supply/grid/out/risks_2029_2030.md": 5,
+  "supply/labor/out/mechanical_check.md": 4,
+  "supply/money/out/backlog_check.md": 11,
+  "supply/money/out/funding_check.md": 3,
+  "supply/money/out/lab_payer_check.md": 2,
+  "supply/money/out/money_ladder.md": 17,
+  "supply/optics/out/fiber_check.md": 29,
+  "supply/optics/out/fiber_gap_run.md": 24,
+  "supply/power_street/out/avgo_check.md": 23,
+  "supply/power_street/out/book_check.md": 1,
+  "supply/power_street/out/guide_book.md": 21,
+  "supply/power_street/out/ipp_check.md": 41,
+  "supply/power_street/out/nvda_check.md": 22,
+  "supply/power_street/out/turbine_check.md": 53,
+  "supply/power_street/out/vrt_check.md": 29
+ },
+ "docs": [
+  "main",
+  "supply",
+  "rent",
+  "recon",
+  "db",
+  "report",
+  "ledger"
+ ],
+ "doc_candidates": [
+  {
+   "doc": "db",
+   "line": 214,
+   "flags": [
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/rent_links[7]/volume_index_p50/2027",
+     "stored": "1.25",
+     "raw": "1.249880035",
+     "decimals_shown": 1,
+     "shows": "1.3",
+     "raw_shows": "1.2",
+     "siblings": [
+      "1.4",
+      "1.5"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/siemens_energy/k/ours_p50",
+     "stored": "-1.25",
+     "raw": "-1.249365013805685",
+     "decimals_shown": 1,
+     "shows": "-1.3",
+     "raw_shows": "-1.2",
+     "siblings": [
+      "1.4",
+      "1.5"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "ledger",
+   "line": 331,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/epoch_rollup.json",
+     "path": "/by_year_vendor/2024/Nvidia/facility_gw_ours",
+     "stored": "4.75",
+     "raw": "4.74731948",
+     "decimals_shown": 1,
+     "shows": "4.8",
+     "raw_shows": "4.7",
+     "siblings": [
+      "2.5",
+      "3.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "ledger",
+   "line": 334,
+   "flags": [
+    {
+     "file": "supply/power_street/out/vrt_check.json",
+     "path": "/paths/lead_ai_p90/rent_b/2030",
+     "stored": "2.5",
+     "raw": "2.498524829490343",
+     "decimals_shown": 0,
+     "shows": "3",
+     "raw_shows": "2",
+     "siblings": [
+      "2.7",
+      "2.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "ledger",
+   "line": 350,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/epoch_rollup.json",
+     "path": "/quarterly_2026/Q3/Amazon/facility_gw_ours",
+     "stored": "0.5",
+     "raw": "0.49625625",
+     "decimals_shown": 0,
+     "shows": "1",
+     "raw_shows": "0",
+     "siblings": [
+      "0.42",
+      "0.65"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "ledger",
+   "line": 589,
+   "flags": [
+    {
+     "file": "supply/chains/out/chains_balance.json",
+     "path": "/chips_2027_2028_by_buyer_mean_gw/OpenAI/Oracle",
+     "stored": "2.75",
+     "raw": "2.746824839",
+     "decimals_shown": 1,
+     "shows": "2.8",
+     "raw_shows": "2.7",
+     "siblings": [
+      "1.6",
+      "1.7"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/gev/k_at_10pct/ours_p50",
+     "stored": "1.5",
+     "raw": "1.4950571448874512",
+     "decimals_shown": 0,
+     "shows": "2",
+     "raw_shows": "1",
+     "siblings": [
+      "1.24",
+      "1.7"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 86,
+   "flags": [
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/worlds/worlds/caps_arrives/by_link_p50_b/optics/2029",
+     "stored": "3.5",
+     "raw": "3.484087204",
+     "decimals_shown": 0,
+     "shows": "4",
+     "raw_shows": "3",
+     "siblings": [
+      "4.6",
+      "7.0"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 159,
+   "flags": [
+    {
+     "file": "chain/out/chain.json",
+     "path": "/step3_chips_and_hbm/2029/hbm_in_chips_eb",
+     "stored": "4.95",
+     "raw": "4.947470934545716",
+     "decimals_shown": 1,
+     "shows": "5.0",
+     "raw_shows": "4.9",
+     "siblings": [
+      "10.7",
+      "6.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 311,
+   "flags": [
+    {
+     "file": "supply/bridge_to_grid/out/bridge_balance.json",
+     "path": "/onsite_load_gw/2026/v4_6_ob_1_5[1]",
+     "stored": "2.5",
+     "raw": "2.499537763",
+     "decimals_shown": 0,
+     "shows": "3",
+     "raw_shows": "2",
+     "siblings": [
+      "1.9",
+      "3.3"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 418,
+   "flags": [
+    {
+     "file": "supply/dram/out/dram_balance.json",
+     "path": "/ws25_2029_2030/nand/bits_sold_index/2030[0]",
+     "stored": "2.05",
+     "raw": "2.049997649",
+     "decimals_shown": 1,
+     "shows": "2.1",
+     "raw_shows": "2.0",
+     "siblings": [
+      "2.3",
+      "2.5"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 461,
+   "flags": [
+    {
+     "file": "supply/credit/out/debt_by_site.json",
+     "path": "/instruments[3]/late_at_end_2028_b/low",
+     "stored": "2.45",
+     "raw": "2.445697758",
+     "decimals_shown": 1,
+     "shows": "2.5",
+     "raw_shows": "2.4",
+     "siblings": [
+      "1.1",
+      "1.2"
+     ]
+    },
+    {
+     "file": "supply/binding_map/out/binding_map.json",
+     "path": "/chain[6]/by_year/2027/ratio_p10_p50_p90[0]",
+     "stored": "0.95",
+     "raw": "0.94972067",
+     "decimals_shown": 1,
+     "shows": "1.0",
+     "raw_shows": "0.9",
+     "siblings": [
+      "1.1",
+      "1.3"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 529,
+   "flags": [
+    {
+     "file": "supply/money/out/lab_payer_check.json",
+     "path": "/labs/OpenAI/live_gw_p10_p50_p90/2028[0]",
+     "stored": "17.5",
+     "raw": "17.478834159764",
+     "decimals_shown": 0,
+     "shows": "18",
+     "raw_shows": "17",
+     "siblings": [
+      "18.9",
+      "20.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 565,
+   "flags": [
+    {
+     "file": "supply/power_street/out/ipp_check.json",
+     "path": "/display/companies/tln/market_value_b",
+     "stored": "16.5",
+     "raw": "16.4711456",
+     "decimals_shown": 0,
+     "shows": "17",
+     "raw_shows": "16",
+     "siblings": [
+      "0.85",
+      "15.0"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 763,
+   "flags": [
+    {
+     "file": "supply/dram/out/street_check.json",
+     "path": "/cost_per_bit_index/hbm/2029",
+     "stored": "1.145",
+     "raw": "1.144634146341463",
+     "decimals_shown": 2,
+     "shows": "1.15",
+     "raw_shows": "1.14",
+     "siblings": [
+      "1.36",
+      "1.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 858,
+   "flags": [
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/siemens_energy/sensitivity_k/price_low",
+     "stored": "-1.25",
+     "raw": "-1.249365013805685",
+     "decimals_shown": 1,
+     "shows": "-1.3",
+     "raw_shows": "-1.2",
+     "siblings": [
+      "2.2",
+      "2.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 1011,
+   "flags": [
+    {
+     "file": "supply/power_street/out/vrt_check.json",
+     "path": "/display/r26_b",
+     "stored": "14.65",
+     "raw": "14.649999999999999",
+     "decimals_shown": 1,
+     "shows": "14.7",
+     "raw_shows": "14.6",
+     "siblings": [
+      "12.0",
+      "2.7"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 1138,
+   "flags": [
+    {
+     "file": "model/results/gap_results_v4.json",
+     "path": "/scenarios/nonai_at_2018_2024_pace[0]/energized[2]",
+     "stored": "20.5",
+     "raw": "20.458556715",
+     "decimals_shown": 0,
+     "shows": "21",
+     "raw_shows": "20",
+     "siblings": [
+      "12.0",
+      "15.7"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 1149,
+   "flags": [
+    {
+     "file": "supply/bridge_to_grid/out/hybrid_check_ercot.json",
+     "path": "/us_flat_rate_extreme/ratio_to_ercot_flow_p50/2028",
+     "stored": "5.35",
+     "raw": "5.348284504",
+     "decimals_shown": 1,
+     "shows": "5.4",
+     "raw_shows": "5.3",
+     "siblings": [
+      "5.8",
+      "7.6"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 1151,
+   "flags": [
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/gev/k_at_10pct/ours_p50",
+     "stored": "1.5",
+     "raw": "1.4950571448874512",
+     "decimals_shown": 0,
+     "shows": "2",
+     "raw_shows": "1",
+     "siblings": [
+      "1.2",
+      "1.5",
+      "1.7"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 1152,
+   "flags": [
+    {
+     "file": "model/results/gap_results_v4.json",
+     "path": "/scenarios/nonai_at_2018_2024_pace[0]/energized[2]",
+     "stored": "20.5",
+     "raw": "20.458556715",
+     "decimals_shown": 0,
+     "shows": "21",
+     "raw_shows": "20",
+     "siblings": [
+      "12.0",
+      "15.7"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 1617,
+   "flags": [
+    {
+     "file": "model/results/gap_results_v4.json",
+     "path": "/scenarios/v4_6_onsite[0]/ob[0]",
+     "stored": "1.35",
+     "raw": "1.349987316",
+     "decimals_shown": 1,
+     "shows": "1.4",
+     "raw_shows": "1.3",
+     "siblings": [
+      "1.5",
+      "1.7"
+     ]
+    },
+    {
+     "file": "model/results/gap_results_v4.json",
+     "path": "/scenarios/v4_6_onsite[1]/ob[0]",
+     "stored": "1.35",
+     "raw": "1.349987316",
+     "decimals_shown": 1,
+     "shows": "1.4",
+     "raw_shows": "1.3",
+     "siblings": [
+      "1.5",
+      "1.7"
+     ]
+    },
+    {
+     "file": "model/results/gap_results_v4.json",
+     "path": "/scenarios/v4_6_onsite[2]/ob[0]",
+     "stored": "1.35",
+     "raw": "1.349987316",
+     "decimals_shown": 1,
+     "shows": "1.4",
+     "raw_shows": "1.3",
+     "siblings": [
+      "1.5",
+      "1.7"
+     ]
+    },
+    {
+     "file": "model/results/gap_results_v4.json",
+     "path": "/scenarios/v4_6_onsite[3]/ob[0]",
+     "stored": "1.35",
+     "raw": "1.349987316",
+     "decimals_shown": 1,
+     "shows": "1.4",
+     "raw_shows": "1.3",
+     "siblings": [
+      "1.5",
+      "1.7"
+     ]
+    },
+    {
+     "file": "model/results/gap_results_v4.json",
+     "path": "/scenarios/v4_6_onsite[4]/ob[0]",
+     "stored": "1.35",
+     "raw": "1.349987316",
+     "decimals_shown": 1,
+     "shows": "1.4",
+     "raw_shows": "1.3",
+     "siblings": [
+      "1.5",
+      "1.7"
+     ]
+    },
+    {
+     "file": "supply/chains/out/chains_balance.json",
+     "path": "/chips_2027_2028_by_buyer_mean_gw/OpenAI/Oracle",
+     "stored": "2.75",
+     "raw": "2.746824839",
+     "decimals_shown": 1,
+     "shows": "2.8",
+     "raw_shows": "2.7",
+     "siblings": [
+      "1.4",
+      "1.7",
+      "2.6"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 1668,
+   "flags": [
+    {
+     "file": "supply/transformers/out/transformers_balance.json",
+     "path": "/need/2028/gva/fuel_cell_padmount[0]",
+     "stored": "1.5",
+     "raw": "1.456424875",
+     "decimals_shown": 0,
+     "shows": "2",
+     "raw_shows": "1",
+     "siblings": [
+      "2.2",
+      "3.3"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 1669,
+   "flags": [
+    {
+     "file": "supply/money/out/backlog_check.json",
+     "path": "/sellers/CoreWeave/gw_booked_per_yr_12m_pace_p10_p50_p90[2]",
+     "stored": "1.5",
+     "raw": "1.4610162216436744",
+     "decimals_shown": 0,
+     "shows": "2",
+     "raw_shows": "1",
+     "siblings": [
+      "1.2",
+      "1.3"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 9,
+   "flags": [
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/worlds/worlds/caps_arrives/pool_b/2029[0]",
+     "stored": "644.5",
+     "raw": "644.496316365",
+     "decimals_shown": 0,
+     "shows": "645",
+     "raw_shows": "644",
+     "siblings": [
+      "1,365",
+      "979"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 93,
+   "flags": [
+    {
+     "file": "chain/out/chain.json",
+     "path": "/step3_chips_and_hbm/2026/hbm_in_chips_eb",
+     "stored": "3.05",
+     "raw": "3.0464084047267357",
+     "decimals_shown": 1,
+     "shows": "3.1",
+     "raw_shows": "3.0",
+     "siblings": [
+      "1.1",
+      "1.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 110,
+   "flags": [
+    {
+     "file": "supply/ai_share/out/ai_share_balance.json",
+     "path": "/reuse[4]/total_gw[0]",
+     "stored": "1.65",
+     "raw": "1.646749975",
+     "decimals_shown": 1,
+     "shows": "1.7",
+     "raw_shows": "1.6",
+     "siblings": [
+      "2.2",
+      "2.7"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/siemens_energy/k_by_rate_and_growth_ours_p50/9%/3%",
+     "stored": "-1.25",
+     "raw": "-1.249365013805685",
+     "decimals_shown": 1,
+     "shows": "-1.3",
+     "raw_shows": "-1.2",
+     "siblings": [
+      "1.7",
+      "2.2"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/siemens_energy/sensitivity_k/price_low",
+     "stored": "-1.25",
+     "raw": "-1.249365013805685",
+     "decimals_shown": 1,
+     "shows": "-1.3",
+     "raw_shows": "-1.2",
+     "siblings": [
+      "1.5",
+      "2.2"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 111,
+   "flags": [
+    {
+     "file": "supply/ai_share/out/ai_share_balance.json",
+     "path": "/reuse[4]/total_gw[0]",
+     "stored": "1.65",
+     "raw": "1.646749975",
+     "decimals_shown": 1,
+     "shows": "1.7",
+     "raw_shows": "1.6",
+     "siblings": [
+      "2.2",
+      "2.7"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/siemens_energy/k_by_rate_and_growth_ours_p50/9%/3%",
+     "stored": "-1.25",
+     "raw": "-1.249365013805685",
+     "decimals_shown": 1,
+     "shows": "-1.3",
+     "raw_shows": "-1.2",
+     "siblings": [
+      "1.7",
+      "2.2"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/siemens_energy/sensitivity_k/price_low",
+     "stored": "-1.25",
+     "raw": "-1.249365013805685",
+     "decimals_shown": 1,
+     "shows": "-1.3",
+     "raw_shows": "-1.2",
+     "siblings": [
+      "1.5",
+      "2.2"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 112,
+   "flags": [
+    {
+     "file": "supply/turbines/out/turbines_balance.json",
+     "path": "/supply_lens/by_class/igts/2028[2]",
+     "stored": "3.05",
+     "raw": "3.048989028",
+     "decimals_shown": 1,
+     "shows": "3.1",
+     "raw_shows": "3.0",
+     "siblings": [
+      "1.4",
+      "2.2"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/siemens_energy/k_by_rate_and_growth_ours_p50/9%/3%",
+     "stored": "-1.25",
+     "raw": "-1.249365013805685",
+     "decimals_shown": 1,
+     "shows": "-1.3",
+     "raw_shows": "-1.2",
+     "siblings": [
+      "1.7",
+      "2.2"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 145,
+   "flags": [
+    {
+     "file": "supply/gas/out/gas_balance.json",
+     "path": "/by_year/2029/gas_grid_bcfd[1]",
+     "stored": "4.15",
+     "raw": "4.14645517056338",
+     "decimals_shown": 1,
+     "shows": "4.2",
+     "raw_shows": "4.1",
+     "siblings": [
+      "2.9",
+      "5.7"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 176,
+   "flags": [
+    {
+     "file": "model/results/gap_results_v4.json",
+     "path": "/scenarios/recon_power_17gw_pace[2]/btm_load[2]",
+     "stored": "9.5",
+     "raw": "9.482304151",
+     "decimals_shown": 0,
+     "shows": "10",
+     "raw_shows": "9",
+     "siblings": [
+      "3.5",
+      "6.2"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 205,
+   "flags": [
+    {
+     "file": "supply/credit/out/credit_balance.json",
+     "path": "/views/sets/outside_view/idle_power/2029/site_ledger_case_mean_cash_b/ig4",
+     "stored": "3.85",
+     "raw": "3.849796003",
+     "decimals_shown": 1,
+     "shows": "3.9",
+     "raw_shows": "3.8",
+     "siblings": [
+      "1.6",
+      "2.3"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 229,
+   "flags": [
+    {
+     "file": "supply/us_share/out/us_share_balance.json",
+     "path": "/gap_model_cases/us_share_ws22_ledger_lens[3][2]",
+     "stored": "0.805",
+     "raw": "0.80487572",
+     "decimals_shown": 2,
+     "shows": "0.81",
+     "raw_shows": "0.80",
+     "siblings": [
+      "0.70",
+      "0.76"
+     ]
+    },
+    {
+     "file": "supply/us_share/out/us_share_balance.json",
+     "path": "/ws22_2029_2030/ledger/us_share_ledger_lens/2029[2]",
+     "stored": "0.805",
+     "raw": "0.80487572",
+     "decimals_shown": 2,
+     "shows": "0.81",
+     "raw_shows": "0.80",
+     "siblings": [
+      "0.70",
+      "0.76"
+     ]
+    },
+    {
+     "file": "supply/us_share/out/us_share_balance.json",
+     "path": "/ws22_2029_2030/cases/ledger_lens/2029[2]",
+     "stored": "0.805",
+     "raw": "0.80487572",
+     "decimals_shown": 2,
+     "shows": "0.81",
+     "raw_shows": "0.80",
+     "siblings": [
+      "0.70",
+      "0.76"
+     ]
+    },
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/pool/group_share_p50/memory/2028",
+     "stored": "0.745",
+     "raw": "0.744726264",
+     "decimals_shown": 2,
+     "shows": "0.75",
+     "raw_shows": "0.74",
+     "siblings": [
+      "0.73",
+      "0.76"
+     ]
+    },
+    {
+     "file": "supply/optics/out/fiber_gap_run.json",
+     "path": "/weighted/ours_ours/2029",
+     "stored": "0.855",
+     "raw": "0.85475",
+     "decimals_shown": 2,
+     "shows": "0.86",
+     "raw_shows": "0.85",
+     "siblings": [
+      "0.76",
+      "0.93"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 331,
+   "flags": [
+    {
+     "file": "supply/credit/out/credit_balance.json",
+     "path": "/views/base_rates/cases/mid/idle_chips_by_holder/2027/other/ebitda_delayed_b[0]",
+     "stored": "0.5",
+     "raw": "0.495996671",
+     "decimals_shown": 0,
+     "shows": "1",
+     "raw_shows": "0",
+     "siblings": [
+      "2.1",
+      "3.8"
+     ]
+    },
+    {
+     "file": "supply/credit/out/credit_balance.json",
+     "path": "/views/base_rates/cases/mid_slip_to_2029/idle_chips_by_holder/2027/other/ebitda_delayed_b[0]",
+     "stored": "0.5",
+     "raw": "0.495996671",
+     "decimals_shown": 0,
+     "shows": "1",
+     "raw_shows": "0",
+     "siblings": [
+      "2.1",
+      "3.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 369,
+   "flags": [
+    {
+     "file": "supply/money/out/money_balance.json",
+     "path": "/ws21_2029_2030/ai_it_share_p50/2029/Sovereign, enterprise, other",
+     "stored": "0.645",
+     "raw": "0.644641184",
+     "decimals_shown": 2,
+     "shows": "0.65",
+     "raw_shows": "0.64",
+     "siblings": [
+      "0.49",
+      "0.50"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 105,
+   "flags": [
+    {
+     "file": "model/results/gap_results_v4.json",
+     "path": "/recon_grid/cells/pace_25gw/ours[1]/mean_idle_power_end",
+     "stored": "0.5",
+     "raw": "0.499293379",
+     "decimals_shown": 0,
+     "shows": "1",
+     "raw_shows": "0",
+     "siblings": [
+      "10.7",
+      "2,027"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 144,
+   "flags": [
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/worlds/worlds/caps_arrives/by_link_p50_b/optics/2029",
+     "stored": "3.5",
+     "raw": "3.484087204",
+     "decimals_shown": 0,
+     "shows": "4",
+     "raw_shows": "3",
+     "siblings": [
+      "4.6",
+      "7.0"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 236,
+   "flags": [
+    {
+     "file": "chain/out/chain.json",
+     "path": "/step3_chips_and_hbm/2029/hbm_in_chips_eb",
+     "stored": "4.95",
+     "raw": "4.947470934545716",
+     "decimals_shown": 1,
+     "shows": "5.0",
+     "raw_shows": "4.9",
+     "siblings": [
+      "10.7",
+      "6.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 720,
+   "flags": [
+    {
+     "file": "supply/dram/out/dram_balance.json",
+     "path": "/ws25_2029_2030/nand/bits_sold_index/2030[0]",
+     "stored": "2.05",
+     "raw": "2.049997649",
+     "decimals_shown": 1,
+     "shows": "2.1",
+     "raw_shows": "2.0",
+     "siblings": [
+      "2.3",
+      "2.5"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 786,
+   "flags": [
+    {
+     "file": "supply/credit/out/debt_by_site.json",
+     "path": "/instruments[3]/late_at_end_2028_b/low",
+     "stored": "2.45",
+     "raw": "2.445697758",
+     "decimals_shown": 1,
+     "shows": "2.5",
+     "raw_shows": "2.4",
+     "siblings": [
+      "1.1",
+      "1.2"
+     ]
+    },
+    {
+     "file": "supply/binding_map/out/binding_map.json",
+     "path": "/chain[6]/by_year/2027/ratio_p10_p50_p90[0]",
+     "stored": "0.95",
+     "raw": "0.94972067",
+     "decimals_shown": 1,
+     "shows": "1.0",
+     "raw_shows": "0.9",
+     "siblings": [
+      "1.1",
+      "1.3"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 968,
+   "flags": [
+    {
+     "file": "model/results/chip_inputs_v4.json",
+     "path": "/chip27_parts/substrate_parts/sap_growth_p10_p50_p90[1]",
+     "stored": "1.75",
+     "raw": "1.74884068",
+     "decimals_shown": 1,
+     "shows": "1.8",
+     "raw_shows": "1.7",
+     "siblings": [
+      "1.6",
+      "1.9"
+     ]
+    },
+    {
+     "file": "supply/credit/out/credit_balance.json",
+     "path": "/views/worlds/ample_arrives/idle_power/2030/site_ledger_case_mean_cash_b/neo",
+     "stored": "3.75",
+     "raw": "3.747799826",
+     "decimals_shown": 1,
+     "shows": "3.8",
+     "raw_shows": "3.7",
+     "siblings": [
+      "3.4",
+      "6.2"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 1063,
+   "flags": [
+    {
+     "file": "supply/credit/out/credit_balance.json",
+     "path": "/views/base_rates/cases/base/idle_power/2029/site_ledger_case_mean_cash_b/other",
+     "stored": "2.25",
+     "raw": "2.247625302",
+     "decimals_shown": 1,
+     "shows": "2.3",
+     "raw_shows": "2.2",
+     "siblings": [
+      "2.9",
+      "3.2"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 1125,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/epoch_rollup.json",
+     "path": "/quarterly_2026/Q2/Nvidia/chip_gw",
+     "stored": "2.15",
+     "raw": "2.1497569",
+     "decimals_shown": 1,
+     "shows": "2.2",
+     "raw_shows": "2.1",
+     "siblings": [
+      "1.3",
+      "1.6",
+      "1.9"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/siemens_energy/sensitivity_k/price_low",
+     "stored": "-1.25",
+     "raw": "-1.249365013805685",
+     "decimals_shown": 1,
+     "shows": "-1.3",
+     "raw_shows": "-1.2",
+     "siblings": [
+      "1.5",
+      "1.6",
+      "2.2"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 1259,
+   "flags": [
+    {
+     "file": "supply/money/out/lab_payer_check.json",
+     "path": "/labs/OpenAI/live_gw_p10_p50_p90/2028[0]",
+     "stored": "17.5",
+     "raw": "17.478834159764",
+     "decimals_shown": 0,
+     "shows": "18",
+     "raw_shows": "17",
+     "siblings": [
+      "18.9",
+      "20.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 1318,
+   "flags": [
+    {
+     "file": "supply/power_street/out/ipp_check.json",
+     "path": "/display/companies/tln/market_value_b",
+     "stored": "16.5",
+     "raw": "16.4711456",
+     "decimals_shown": 0,
+     "shows": "17",
+     "raw_shows": "16",
+     "siblings": [
+      "0.85",
+      "15.0"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 1460,
+   "flags": [
+    {
+     "file": "supply/us_share/out/us_share_balance.json",
+     "path": "/gap_model_cases/us_share_ws22_ledger_lens[3][2]",
+     "stored": "0.805",
+     "raw": "0.80487572",
+     "decimals_shown": 2,
+     "shows": "0.81",
+     "raw_shows": "0.80",
+     "siblings": [
+      "0.70",
+      "0.76"
+     ]
+    },
+    {
+     "file": "supply/us_share/out/us_share_balance.json",
+     "path": "/ws22_2029_2030/ledger/us_share_ledger_lens/2029[2]",
+     "stored": "0.805",
+     "raw": "0.80487572",
+     "decimals_shown": 2,
+     "shows": "0.81",
+     "raw_shows": "0.80",
+     "siblings": [
+      "0.70",
+      "0.76"
+     ]
+    },
+    {
+     "file": "supply/us_share/out/us_share_balance.json",
+     "path": "/ws22_2029_2030/cases/ledger_lens/2029[2]",
+     "stored": "0.805",
+     "raw": "0.80487572",
+     "decimals_shown": 2,
+     "shows": "0.81",
+     "raw_shows": "0.80",
+     "siblings": [
+      "0.70",
+      "0.76"
+     ]
+    },
+    {
+     "file": "supply/optics/out/fiber_gap_run.json",
+     "path": "/weighted/ours_ours/2029",
+     "stored": "0.855",
+     "raw": "0.85475",
+     "decimals_shown": 2,
+     "shows": "0.86",
+     "raw_shows": "0.85",
+     "siblings": [
+      "0.76",
+      "0.93"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 42,
+   "flags": [
+    {
+     "file": "supply/grid/out/grid_balance.json",
+     "path": "/regions/SERC/2028[1]",
+     "stored": "3.5",
+     "raw": "3.497935792",
+     "decimals_shown": 0,
+     "shows": "4",
+     "raw_shows": "3",
+     "siblings": [
+      "2.0",
+      "5.5"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 141,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/plan_2027.json",
+     "path": "/plan_2027/by_vendor/Nvidia/products/R200/facility_gw_p10_p50_p90[1]",
+     "stored": "18.75",
+     "raw": "18.748994904",
+     "decimals_shown": 1,
+     "shows": "18.8",
+     "raw_shows": "18.7",
+     "siblings": [
+      "16.6",
+      "21.0"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 384,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/epoch_rollup.json",
+     "path": "/by_year_vendor/2024/Nvidia/facility_gw_ours",
+     "stored": "4.75",
+     "raw": "4.74731948",
+     "decimals_shown": 1,
+     "shows": "4.8",
+     "raw_shows": "4.7",
+     "siblings": [
+      "3.8",
+      "4.6"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 515,
+   "flags": [
+    {
+     "file": "model/results/chip_inputs_v4.json",
+     "path": "/chip27[2]",
+     "stored": "45.55",
+     "raw": "45.545212755",
+     "decimals_shown": 1,
+     "shows": "45.6",
+     "raw_shows": "45.5",
+     "siblings": [
+      "37.0",
+      "41.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 591,
+   "flags": [
+    {
+     "file": "model/results/gap_results_v4.json",
+     "path": "/scenarios/v4_6_onsite[1]/gap[0]",
+     "stored": "-12.5",
+     "raw": "-12.469965992",
+     "decimals_shown": 0,
+     "shows": "-13",
+     "raw_shows": "-12",
+     "siblings": [
+      "3.3",
+      "4.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 610,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/epoch_rollup.json",
+     "path": "/quarterly_2026/Q2/Nvidia/chip_gw",
+     "stored": "2.15",
+     "raw": "2.1497569",
+     "decimals_shown": 1,
+     "shows": "2.2",
+     "raw_shows": "2.1",
+     "siblings": [
+      "1.6",
+      "1.9"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 625,
+   "flags": [
+    {
+     "file": "supply/racks/out/racks_balance.json",
+     "path": "/by_year/2028/odm/supply_over_need_p10_p50_p90[1]",
+     "stored": "1.85",
+     "raw": "1.845228829",
+     "decimals_shown": 1,
+     "shows": "1.9",
+     "raw_shows": "1.8",
+     "siblings": [
+      "1.4",
+      "2.5"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 734,
+   "flags": [
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/rent_links[8]/volume_index_p50/2028",
+     "stored": "1.55",
+     "raw": "1.545454545",
+     "decimals_shown": 1,
+     "shows": "1.6",
+     "raw_shows": "1.5",
+     "siblings": [
+      "1.7",
+      "1.8"
+     ]
+    },
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/checks/drivers_p50/chips_global/2028",
+     "stored": "1.55",
+     "raw": "1.545454545",
+     "decimals_shown": 1,
+     "shows": "1.6",
+     "raw_shows": "1.5",
+     "siblings": [
+      "1.7",
+      "1.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 764,
+   "flags": [
+    {
+     "file": "supply/money/out/money_ladder.json",
+     "path": "/singles/labs_p50/2028_delta/reconciled_pts",
+     "stored": "3.5",
+     "raw": "3.498749999999995",
+     "decimals_shown": 0,
+     "shows": "4",
+     "raw_shows": "3",
+     "siblings": [
+      "3.0",
+      "4.3"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 858,
+   "flags": [
+    {
+     "file": "model/results/gap_results_v4.json",
+     "path": "/scenarios/nonai_at_2018_2024_pace[0]/energized[2]",
+     "stored": "20.5",
+     "raw": "20.458556715",
+     "decimals_shown": 0,
+     "shows": "21",
+     "raw_shows": "20",
+     "siblings": [
+      "12.0",
+      "15.7"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 862,
+   "flags": [
+    {
+     "file": "supply/money/out/money_balance.json",
+     "path": "/money_gw_by_buyer_p50/2028/Oracle",
+     "stored": "2.35",
+     "raw": "2.347208649",
+     "decimals_shown": 1,
+     "shows": "2.4",
+     "raw_shows": "2.3",
+     "siblings": [
+      "4.6",
+      "6.7"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 872,
+   "flags": [
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/gev/k_at_10pct/ours_p50",
+     "stored": "1.5",
+     "raw": "1.4950571448874512",
+     "decimals_shown": 0,
+     "shows": "2",
+     "raw_shows": "1",
+     "siblings": [
+      "1.2",
+      "1.7"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 873,
+   "flags": [
+    {
+     "file": "supply/money/out/backlog_check.json",
+     "path": "/sellers/Microsoft/gw_booked_per_yr_12m_pace_p10_p50_p90[1]",
+     "stored": "3.5",
+     "raw": "3.454182667579434",
+     "decimals_shown": 0,
+     "shows": "4",
+     "raw_shows": "3",
+     "siblings": [
+      "3.0",
+      "4.0"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/gev/k_at_10pct/ours_p50",
+     "stored": "1.5",
+     "raw": "1.4950571448874512",
+     "decimals_shown": 0,
+     "shows": "2",
+     "raw_shows": "1",
+     "siblings": [
+      "1.7",
+      "2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 877,
+   "flags": [
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/siemens_energy/k/ours_p50",
+     "stored": "-1.25",
+     "raw": "-1.249365013805685",
+     "decimals_shown": 1,
+     "shows": "-1.3",
+     "raw_shows": "-1.2",
+     "siblings": [
+      "1.1",
+      "1.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 878,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/plan_2027.json",
+     "path": "/plan_2027/by_vendor/Other ASICs/chip_gw_p10_p50_p90[1]",
+     "stored": "1.95",
+     "raw": "1.947395324",
+     "decimals_shown": 1,
+     "shows": "2.0",
+     "raw_shows": "1.9",
+     "siblings": [
+      "1.5",
+      "2.5"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 880,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/plan_2027.json",
+     "path": "/plan_2027/by_vendor/Google/products/TPU v7 (tail)/facility_gw_p10_p50_p90[2]",
+     "stored": "1.65",
+     "raw": "1.646822227",
+     "decimals_shown": 1,
+     "shows": "1.7",
+     "raw_shows": "1.6",
+     "siblings": [
+      "1.1",
+      "1.4"
+     ]
+    },
+    {
+     "file": "supply/dram/out/dram_balance.json",
+     "path": "/prices/standard_dram_makers/rent_per_bit_2028_vs_now[0]",
+     "stored": "1.15",
+     "raw": "1.149923926",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "1.4",
+      "1.7"
+     ]
+    },
+    {
+     "file": "supply/dram/out/dram_balance.json",
+     "path": "/for_rent_model/standard_dram_rent_per_bit_2028_vs_now/makers[0]",
+     "stored": "1.15",
+     "raw": "1.149923926",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "1.4",
+      "1.7"
+     ]
+    },
+    {
+     "file": "supply/dram/out/dram_balance.json",
+     "path": "/for_rent_model/rent_per_bit_vs_now/standard_dram/makers/2028[0]",
+     "stored": "1.15",
+     "raw": "1.149923926",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "1.4",
+      "1.7"
+     ]
+    },
+    {
+     "file": "supply/dram/out/dram_balance.json",
+     "path": "/for_rent_model/hbm_contract_against_need/needed_bits_index/2027[0]",
+     "stored": "1.05",
+     "raw": "1.04558055",
+     "decimals_shown": 1,
+     "shows": "1.1",
+     "raw_shows": "1.0",
+     "siblings": [
+      "1.2",
+      "1.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 883,
+   "flags": [
+    {
+     "file": "supply/logic_wafers/out/logic_balance.json",
+     "path": "/calibration_2026/k_implied_sa_share_p10_p50_p90[2]",
+     "stored": "1.55",
+     "raw": "1.545269774",
+     "decimals_shown": 1,
+     "shows": "1.6",
+     "raw_shows": "1.5",
+     "siblings": [
+      "1.2",
+      "1.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 940,
+   "flags": [
+    {
+     "file": "supply/turbines/out/turbines_balance.json",
+     "path": "/grid_gas_eia860m/2027/realistic_gw_p10_p50_p90[2]",
+     "stored": "7.75",
+     "raw": "7.748058843",
+     "decimals_shown": 1,
+     "shows": "7.8",
+     "raw_shows": "7.7",
+     "siblings": [
+      "5.4",
+      "6.6"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 955,
+   "flags": [
+    {
+     "file": "supply/power_street/out/vrt_check.json",
+     "path": "/paths/w_arrives/op_income_b/2028",
+     "stored": "5.5",
+     "raw": "5.495814813155483",
+     "decimals_shown": 0,
+     "shows": "6",
+     "raw_shows": "5",
+     "siblings": [
+      "4.9",
+      "5.3"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 985,
+   "flags": [
+    {
+     "file": "supply/money/out/lab_payer_check.json",
+     "path": "/cases/cases/labs_beat/2028_delta/p_chips_bind_pts",
+     "stored": "2.5",
+     "raw": "2.499999999999991",
+     "decimals_shown": 0,
+     "shows": "3",
+     "raw_shows": "2",
+     "siblings": [
+      "1.5",
+      "1.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1137,
+   "flags": [
+    {
+     "file": "supply/labor/out/labor_balance.json",
+     "path": "/hot_spots/states[5]/share_2027_pct",
+     "stored": "14.5",
+     "raw": "14.4997334",
+     "decimals_shown": 0,
+     "shows": "15",
+     "raw_shows": "14",
+     "siblings": [
+      "1,008",
+      "1,013",
+      "1,078",
+      "205",
+      "6,986"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1240,
+   "flags": [
+    {
+     "file": "model/results/chip_inputs_v4.json",
+     "path": "/chip27_parts/substrate_parts/sap_growth_p10_p50_p90[1]",
+     "stored": "1.75",
+     "raw": "1.74884068",
+     "decimals_shown": 1,
+     "shows": "1.8",
+     "raw_shows": "1.7",
+     "siblings": [
+      "1.6",
+      "1.9"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1245,
+   "flags": [
+    {
+     "file": "supply/standby/out/standby_balance.json",
+     "path": "/by_year/2028/ratio_us/grid_rules[0]",
+     "stored": "0.75",
+     "raw": "0.7451304115446231",
+     "decimals_shown": 1,
+     "shows": "0.8",
+     "raw_shows": "0.7",
+     "siblings": [
+      "1.02",
+      "1.43"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1248,
+   "flags": [
+    {
+     "file": "supply/money/out/money_balance.json",
+     "path": "/ws21_2029_2030/ai_it_share_p50/2029/Sovereign, enterprise, other",
+     "stored": "0.645",
+     "raw": "0.644641184",
+     "decimals_shown": 2,
+     "shows": "0.65",
+     "raw_shows": "0.64",
+     "siblings": [
+      "0.54",
+      "0.81"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1258,
+   "flags": [
+    {
+     "file": "supply/credit/out/debt_by_site.json",
+     "path": "/totals/by_holder/developer/late_with_model_miso_cap_b/2027/mid",
+     "stored": "5.75",
+     "raw": "5.74989134",
+     "decimals_shown": 1,
+     "shows": "5.8",
+     "raw_shows": "5.7",
+     "siblings": [
+      "3.5",
+      "6.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1259,
+   "flags": [
+    {
+     "file": "supply/power_street/out/vrt_check.json",
+     "path": "/display/k_at_10pct/lead",
+     "stored": "2.75",
+     "raw": "2.7484529392127626",
+     "decimals_shown": 1,
+     "shows": "2.8",
+     "raw_shows": "2.7",
+     "siblings": [
+      "1.8",
+      "3.3"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1261,
+   "flags": [
+    {
+     "file": "supply/logic_wafers/out/logic_balance.json",
+     "path": "/calibration_2026/k_implied_sa_share_p10_p50_p90[2]",
+     "stored": "1.55",
+     "raw": "1.545269774",
+     "decimals_shown": 1,
+     "shows": "1.6",
+     "raw_shows": "1.5",
+     "siblings": [
+      "1.2",
+      "1.4"
+     ]
+    },
+    {
+     "file": "supply/chains/out/chains_balance.json",
+     "path": "/chips_2027_2028_by_buyer_mean_gw/OpenAI/Oracle",
+     "stored": "2.75",
+     "raw": "2.746824839",
+     "decimals_shown": 1,
+     "shows": "2.8",
+     "raw_shows": "2.7",
+     "siblings": [
+      "1.4",
+      "1.6"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/vrt_check.json",
+     "path": "/display/k_at_10pct/lead",
+     "stored": "2.75",
+     "raw": "2.7484529392127626",
+     "decimals_shown": 1,
+     "shows": "2.8",
+     "raw_shows": "2.7",
+     "siblings": [
+      "1.6",
+      "2.3",
+      "3.2"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/vrt_check.json",
+     "path": "/display/k_at_10pct/w_slow",
+     "stored": "3.15",
+     "raw": "3.1474895818337623",
+     "decimals_shown": 1,
+     "shows": "3.2",
+     "raw_shows": "3.1",
+     "siblings": [
+      "1.6",
+      "2.3",
+      "2.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1302,
+   "flags": [
+    {
+     "file": "supply/credit/out/credit_balance.json",
+     "path": "/views/sets/inside_view/idle_power/2028/site_ledger_case_mean_cash_b/other",
+     "stored": "1.15",
+     "raw": "1.14661787",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "1.5",
+      "1.6"
+     ]
+    },
+    {
+     "file": "supply/credit/out/debt_by_site.json",
+     "path": "/instruments[18]/late_b/2027/high",
+     "stored": "1.15",
+     "raw": "1.145382318",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "1.6",
+      "2.1"
+     ]
+    },
+    {
+     "file": "supply/binding_map/out/binding_map.json",
+     "path": "/chain[4]/by_year/2027/ratio_p10_p50_p90[0]",
+     "stored": "1.25",
+     "raw": "1.246376812",
+     "decimals_shown": 1,
+     "shows": "1.3",
+     "raw_shows": "1.2",
+     "siblings": [
+      "1.6",
+      "2.1"
+     ]
+    },
+    {
+     "file": "supply/money/out/lab_payer_check.json",
+     "path": "/cases/cases/labs_beat/2028_delta/p_chips_bind_pts",
+     "stored": "2.5",
+     "raw": "2.499999999999991",
+     "decimals_shown": 0,
+     "shows": "3",
+     "raw_shows": "2",
+     "siblings": [
+      "1.5",
+      "1.6"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/siemens_energy/sensitivity_k/price_low",
+     "stored": "-1.25",
+     "raw": "-1.249365013805685",
+     "decimals_shown": 1,
+     "shows": "-1.3",
+     "raw_shows": "-1.2",
+     "siblings": [
+      "1.5",
+      "1.6"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1381,
+   "flags": [
+    {
+     "file": "supply/credit/out/credit_balance.json",
+     "path": "/views/base_rates/cases/base/idle_power/2029/site_ledger_case_mean_cash_b/other",
+     "stored": "2.25",
+     "raw": "2.247625302",
+     "decimals_shown": 1,
+     "shows": "2.3",
+     "raw_shows": "2.2",
+     "siblings": [
+      "2.9",
+      "3.2"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1492,
+   "flags": [
+    {
+     "file": "supply/power_street/out/vrt_check.json",
+     "path": "/display/r26_b",
+     "stored": "14.65",
+     "raw": "14.649999999999999",
+     "decimals_shown": 1,
+     "shows": "14.7",
+     "raw_shows": "14.6",
+     "siblings": [
+      "12.0",
+      "2.7"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1535,
+   "flags": [
+    {
+     "file": "supply/money/out/money_balance.json",
+     "path": "/money_gw_by_buyer_p50/2028/Oracle",
+     "stored": "2.35",
+     "raw": "2.347208649",
+     "decimals_shown": 1,
+     "shows": "2.4",
+     "raw_shows": "2.3",
+     "siblings": [
+      "4.2",
+      "4.6"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1718,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/plan_2027.json",
+     "path": "/plan_2027/by_vendor/Other ASICs/chip_gw_p10_p50_p90[1]",
+     "stored": "1.95",
+     "raw": "1.947395324",
+     "decimals_shown": 1,
+     "shows": "2.0",
+     "raw_shows": "1.9",
+     "siblings": [
+      "1.5",
+      "2.5"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1731,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/epoch_rollup.json",
+     "path": "/quarterly_2026/Q2/Nvidia/chip_gw",
+     "stored": "2.15",
+     "raw": "2.1497569",
+     "decimals_shown": 1,
+     "shows": "2.2",
+     "raw_shows": "2.1",
+     "siblings": [
+      "1.3",
+      "1.9",
+      "4.0"
+     ]
+    },
+    {
+     "file": "supply/transformers/out/transformers_balance.json",
+     "path": "/drivers/2026/engines_gw[0]",
+     "stored": "1.5",
+     "raw": "1.471717766",
+     "decimals_shown": 0,
+     "shows": "2",
+     "raw_shows": "1",
+     "siblings": [
+      "1.8",
+      "2.2"
+     ]
+    },
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/checks/drivers_p50/custom_spend/2027",
+     "stored": "2.15",
+     "raw": "2.14747191",
+     "decimals_shown": 1,
+     "shows": "2.2",
+     "raw_shows": "2.1",
+     "siblings": [
+      "2.8",
+      "3.4"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/siemens_energy/sensitivity_k/price_low",
+     "stored": "-1.25",
+     "raw": "-1.249365013805685",
+     "decimals_shown": 1,
+     "shows": "-1.3",
+     "raw_shows": "-1.2",
+     "siblings": [
+      "1.5",
+      "2.2",
+      "2.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1735,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/epoch_rollup.json",
+     "path": "/quarterly_2026/Q2/Nvidia/chip_gw",
+     "stored": "2.15",
+     "raw": "2.1497569",
+     "decimals_shown": 1,
+     "shows": "2.2",
+     "raw_shows": "2.1",
+     "siblings": [
+      "1.3",
+      "1.6"
+     ]
+    },
+    {
+     "file": "supply/hbm/out/hbm_balance.json",
+     "path": "/need_2027/need_growth_vs_2026_shipments_p10_p50_p90[0]",
+     "stored": "1.35",
+     "raw": "1.349267591",
+     "decimals_shown": 1,
+     "shows": "1.4",
+     "raw_shows": "1.3",
+     "siblings": [
+      "1.5",
+      "1.6"
+     ]
+    },
+    {
+     "file": "supply/logic_wafers/out/logic_balance.json",
+     "path": "/calibration_2026/k_implied_sa_share_p10_p50_p90[2]",
+     "stored": "1.55",
+     "raw": "1.545269774",
+     "decimals_shown": 1,
+     "shows": "1.6",
+     "raw_shows": "1.5",
+     "siblings": [
+      "1.2",
+      "1.4"
+     ]
+    },
+    {
+     "file": "supply/credit/out/credit_balance.json",
+     "path": "/views/sets/inside_view/idle_power/2028/site_ledger_case_mean_cash_b/other",
+     "stored": "1.15",
+     "raw": "1.14661787",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "1.5",
+      "1.6"
+     ]
+    },
+    {
+     "file": "supply/credit/out/debt_by_site.json",
+     "path": "/instruments[18]/late_b/2027/high",
+     "stored": "1.15",
+     "raw": "1.145382318",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "1.6",
+      "2.0"
+     ]
+    },
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/rent_links[7]/volume_index_p50/2027",
+     "stored": "1.25",
+     "raw": "1.249880035",
+     "decimals_shown": 1,
+     "shows": "1.3",
+     "raw_shows": "1.2",
+     "siblings": [
+      "1.4",
+      "1.5"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1891,
+   "flags": [
+    {
+     "file": "supply/dram/out/dram_balance.json",
+     "path": "/prices/standard_dram_makers/rent_per_bit_2028_vs_now[0]",
+     "stored": "1.15",
+     "raw": "1.149923926",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "1.37",
+      "1.4"
+     ]
+    },
+    {
+     "file": "supply/dram/out/dram_balance.json",
+     "path": "/for_rent_model/standard_dram_rent_per_bit_2028_vs_now/makers[0]",
+     "stored": "1.15",
+     "raw": "1.149923926",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "1.37",
+      "1.4"
+     ]
+    },
+    {
+     "file": "supply/dram/out/dram_balance.json",
+     "path": "/for_rent_model/rent_per_bit_vs_now/standard_dram/makers/2028[0]",
+     "stored": "1.15",
+     "raw": "1.149923926",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "1.37",
+      "1.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1925,
+   "flags": [
+    {
+     "file": "supply/census_imports/out/arrivals_gw.json",
+     "path": "/monthly[3]/ict_exports",
+     "stored": "12.45",
+     "raw": "12.445",
+     "decimals_shown": 1,
+     "shows": "12.5",
+     "raw_shows": "12.4",
+     "siblings": [
+      "0.90",
+      "1.1"
+     ]
+    },
+    {
+     "file": "supply/census_imports/out/arrivals_gw.json",
+     "path": "/monthly[3]/power_gear_imports",
+     "stored": "12.45",
+     "raw": "12.446",
+     "decimals_shown": 1,
+     "shows": "12.5",
+     "raw_shows": "12.4",
+     "siblings": [
+      "0.90",
+      "1.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2031,
+   "flags": [
+    {
+     "file": "supply/power_street/out/vrt_check.json",
+     "path": "/display/k_at_10pct/lead",
+     "stored": "2.75",
+     "raw": "2.7484529392127626",
+     "decimals_shown": 1,
+     "shows": "2.8",
+     "raw_shows": "2.7",
+     "siblings": [
+      "2.3",
+      "3.3"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2189,
+   "flags": [
+    {
+     "file": "supply/optics/out/fiber_gap_run.json",
+     "path": "/cases/bottom_up|own/points_by_chip_path/2027/low",
+     "stored": "0.15",
+     "raw": "0.14750000000000013",
+     "decimals_shown": 1,
+     "shows": "0.2",
+     "raw_shows": "0.1",
+     "siblings": [
+      "1.6",
+      "2.1"
+     ]
+    },
+    {
+     "file": "supply/optics/out/fiber_gap_run.json",
+     "path": "/no_carry/bottom_up/points_by_chip_path/2027/low",
+     "stored": "0.15",
+     "raw": "0.14750000000000013",
+     "decimals_shown": 1,
+     "shows": "0.2",
+     "raw_shows": "0.1",
+     "siblings": [
+      "1.6",
+      "2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2306,
+   "flags": [
+    {
+     "file": "supply/facility_power/out/facility_power_balance.json",
+     "path": "/components/nvidia_other_share_2027[1]",
+     "stored": "0.5",
+     "raw": "0.499823675",
+     "decimals_shown": 0,
+     "shows": "1",
+     "raw_shows": "0",
+     "siblings": [
+      "0.44",
+      "0.56"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2312,
+   "flags": [
+    {
+     "file": "supply/chains/out/chains_balance.json",
+     "path": "/sites[11]/exp_add_2027_gw",
+     "stored": "0.135",
+     "raw": "0.13489403",
+     "decimals_shown": 2,
+     "shows": "0.14",
+     "raw_shows": "0.13",
+     "siblings": [
+      "0.12",
+      "0.19"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2419,
+   "flags": [
+    {
+     "file": "supply/grid/out/grid_balance.json",
+     "path": "/ws19/regions/ERCOT/2030[2]",
+     "stored": "9.5",
+     "raw": "9.497337973",
+     "decimals_shown": 0,
+     "shows": "10",
+     "raw_shows": "9",
+     "siblings": [
+      "3.0",
+      "6.0"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2421,
+   "flags": [
+    {
+     "file": "supply/grid/out/grid_balance.json",
+     "path": "/regions/MISO/2028[0]",
+     "stored": "2.5",
+     "raw": "2.494947278",
+     "decimals_shown": 0,
+     "shows": "3",
+     "raw_shows": "2",
+     "siblings": [
+      "4.0",
+      "6.5"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2598,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/epoch_rollup.json",
+     "path": "/quarterly_2026/Q2/Nvidia/chip_gw",
+     "stored": "2.15",
+     "raw": "2.1497569",
+     "decimals_shown": 1,
+     "shows": "2.2",
+     "raw_shows": "2.1",
+     "siblings": [
+      "1.6",
+      "4.1"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2602,
+   "flags": [
+    {
+     "file": "supply/turbines/out/turbines_balance.json",
+     "path": "/ws20/blend_gw_p10_p50_p90/2030[1]",
+     "stored": "22.95",
+     "raw": "22.94856044",
+     "decimals_shown": 1,
+     "shows": "23.0",
+     "raw_shows": "22.9",
+     "siblings": [
+      "15.4",
+      "31.7"
+     ]
+    },
+    {
+     "file": "supply/turbines/out/turbines_balance.json",
+     "path": "/ws20/comparison/2030/ws20_blend_p10_p50_p90[1]",
+     "stored": "22.95",
+     "raw": "22.94856044",
+     "decimals_shown": 1,
+     "shows": "23.0",
+     "raw_shows": "22.9",
+     "siblings": [
+      "15.4",
+      "31.7"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2612,
+   "flags": [
+    {
+     "file": "supply/credit/out/debt_by_site.json",
+     "path": "/totals/by_holder/neocloud/late_b/2027/high",
+     "stored": "1.15",
+     "raw": "1.145382318",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "2.4",
+      "3.7"
+     ]
+    },
+    {
+     "file": "supply/credit/out/debt_by_site.json",
+     "path": "/totals/by_holder/neocloud/late_with_model_miso_cap_b/2027/high",
+     "stored": "1.15",
+     "raw": "1.145382318",
+     "decimals_shown": 1,
+     "shows": "1.2",
+     "raw_shows": "1.1",
+     "siblings": [
+      "2.4",
+      "3.7"
+     ]
+    },
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/gev/k_at_10pct/ours_p50",
+     "stored": "1.5",
+     "raw": "1.4950571448874512",
+     "decimals_shown": 0,
+     "shows": "2",
+     "raw_shows": "1",
+     "siblings": [
+      "1.2",
+      "1.5"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2619,
+   "flags": [
+    {
+     "file": "supply/credit/out/debt_by_site.json",
+     "path": "/instruments[3]/late_at_end_2028_b/low",
+     "stored": "2.45",
+     "raw": "2.445697758",
+     "decimals_shown": 1,
+     "shows": "2.5",
+     "raw_shows": "2.4",
+     "siblings": [
+      "1.1",
+      "1.2"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2623,
+   "flags": [
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/rent_links[8]/volume_index_p50/2028",
+     "stored": "1.55",
+     "raw": "1.545454545",
+     "decimals_shown": 1,
+     "shows": "1.6",
+     "raw_shows": "1.5",
+     "siblings": [
+      "1.7",
+      "1.8"
+     ]
+    },
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/checks/drivers_p50/chips_global/2028",
+     "stored": "1.55",
+     "raw": "1.545454545",
+     "decimals_shown": 1,
+     "shows": "1.6",
+     "raw_shows": "1.5",
+     "siblings": [
+      "1.7",
+      "1.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2628,
+   "flags": [
+    {
+     "file": "supply/chains/out/chains_balance.json",
+     "path": "/chips_2027_2028_by_buyer_mean_gw/OpenAI/Oracle",
+     "stored": "2.75",
+     "raw": "2.746824839",
+     "decimals_shown": 1,
+     "shows": "2.8",
+     "raw_shows": "2.7",
+     "siblings": [
+      "1.6",
+      "2.6"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2631,
+   "flags": [
+    {
+     "file": "supply/power_street/out/turbine_check.json",
+     "path": "/display/gev/k_at_10pct/ours_p50",
+     "stored": "1.5",
+     "raw": "1.4950571448874512",
+     "decimals_shown": 0,
+     "shows": "2",
+     "raw_shows": "1",
+     "siblings": [
+      "1.2",
+      "2.6"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2722,
+   "flags": [
+    {
+     "file": "supply/credit/out/credit_balance.json",
+     "path": "/views/worlds/ample_arrives/idle_power/2030/site_ledger_case_mean_cash_b/neo",
+     "stored": "3.75",
+     "raw": "3.747799826",
+     "decimals_shown": 1,
+     "shows": "3.8",
+     "raw_shows": "3.7",
+     "siblings": [
+      "2.6",
+      "3.4"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2750,
+   "flags": [
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/rent_links[8]/volume_index_p50/2028",
+     "stored": "1.55",
+     "raw": "1.545454545",
+     "decimals_shown": 1,
+     "shows": "1.6",
+     "raw_shows": "1.5",
+     "siblings": [
+      "1.4",
+      "1.8"
+     ]
+    },
+    {
+     "file": "supply/rent/out/rent_balance.json",
+     "path": "/checks/drivers_p50/chips_global/2028",
+     "stored": "1.55",
+     "raw": "1.545454545",
+     "decimals_shown": 1,
+     "shows": "1.6",
+     "raw_shows": "1.5",
+     "siblings": [
+      "1.4",
+      "1.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 2919,
+   "flags": [
+    {
+     "file": "supply/money/out/money_balance.json",
+     "path": "/ws21_2029_2030/ai_it_share_p50/2029/Sovereign, enterprise, other",
+     "stored": "0.645",
+     "raw": "0.644641184",
+     "decimals_shown": 2,
+     "shows": "0.65",
+     "raw_shows": "0.64",
+     "siblings": [
+      "0.49",
+      "0.50"
+     ]
+    }
+   ]
+  }
+ ],
+ "chart_numbers_read": 3324,
+ "chart_flags": [],
+ "not_rounded_once": 0,
+ "not_rounded_once_by_file": {}
+}

@@ -27,6 +27,9 @@ Usage: python3 -I supply/turbines/build_turbines.py supply/turbines/inputs/turbi
 """
 import json, math, sys
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, out_path = sys.argv[1:3]
 P = json.load(open(inp_path))
@@ -54,7 +57,7 @@ def draw_pos(z, rng3):
 
 def pct(x, nd=2):
     """[p10, p50, p90]"""
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 def corr_z(common, loading):
@@ -93,7 +96,7 @@ for c, cv in C.items():
             d = out * sh
             D[y] += d
             D_class[c][y] += d
-            row[y] = {"output_gw_p10_p50_p90": pct(out), "us_dc_share_p50": round(float(np.median(sh)), 2),
+            row[y] = {"output_gw_p10_p50_p90": pct(out), "us_dc_share_p50": hround(float(np.median(sh)), 2),
                       "us_dc_deliveries_gw_p10_p50_p90": pct(d)}
         maker_rows.append(row)
         zlast[m] = (zo[2], zs[2])
@@ -165,9 +168,9 @@ for y in YEARS:
         "supply_lens_p10_p50_p90": pct(E[y]),
         "project_lens_p10_p50_p90": pct(PL[y]) if y in PL else None,
         "ws7_blend_p10_p50_p90": pct(B[y]),
-        "p_blend_below_model_p50": round(float(np.mean(B[y] < m50)), 3),
-        "blend_minus_model_p50_nameplate_gw_p50": round(float(np.median(B[y]) - m50), 2),
-        "blend_minus_model_p50_facility_gw_p50": round(float(np.median((B[y] - m50) / ob)), 2),
+        "p_blend_below_model_p50": hround(float(np.mean(B[y] < m50)), 3),
+        "blend_minus_model_p50_nameplate_gw_p50": hround(float(np.median(B[y]) - m50), 2),
+        "blend_minus_model_p50_facility_gw_p50": hround(float(np.median((B[y] - m50) / ob)), 2),
         "ws7_blend_facility_load_gw_p10_p50_p90": pct(B[y] / ob),
     }
 
@@ -182,9 +185,9 @@ for y in ("2027", "2028"):
     s_cc = np.clip(two_piece_lin(zs, *sh["cc"]), 0, 1)
     s_ct = np.clip(two_piece_lin(zs, *sh["ct_ic"]), 0, 1)
     real = comp_uc * (uc["cc"] + uc["ct_ic"]) + s_cc * (pl["cc"] - uc["cc"]) + s_ct * (pl["ct_ic"] - uc["ct_ic"])
-    grid[y] = {"planned_all_gw": round(pl["cc"] + pl["ct_ic"], 2), "under_construction_gw": round(uc["cc"] + uc["ct_ic"], 2),
-               "not_started_gw": round(pl["cc"] + pl["ct_ic"] - uc["cc"] - uc["ct_ic"], 2),
-               "realistic_gw_p10_p50_p90": pct(real), "realistic_share_of_plan_p50": round(float(np.median(real)) / (pl["cc"] + pl["ct_ic"]), 2)}
+    grid[y] = {"planned_all_gw": hround(pl["cc"] + pl["ct_ic"], 2), "under_construction_gw": hround(uc["cc"] + uc["ct_ic"], 2),
+               "not_started_gw": hround(pl["cc"] + pl["ct_ic"] - uc["cc"] - uc["ct_ic"], 2),
+               "realistic_gw_p10_p50_p90": pct(real), "realistic_share_of_plan_p50": hround(float(np.median(real)) / (pl["cc"] + pl["ct_ic"]), 2)}
 
 ush = np.clip(two_piece_lin(rng.standard_normal(N), *U["us_share_of_hd_shipments"]), 0.2, 0.8)
 arr = {}
@@ -227,7 +230,7 @@ for c, cv in C.items():
             d = out * sh
             D2[y] += d
             D2_class[c][y] += d
-            row[y] = {"output_gw_p10_p50_p90": pct(out), "us_dc_share_p50": round(float(np.median(sh)), 2),
+            row[y] = {"output_gw_p10_p50_p90": pct(out), "us_dc_share_p50": hround(float(np.median(sh)), 2),
                       "us_dc_capacity_gw_p10_p50_p90": pct(d)}
         maker_rows2.append(row)
 
@@ -308,8 +311,8 @@ for i, y in zip((3, 4), Y2):
         "model_btm_np_v4_8_p10_p50_p90": [P["model_btm_np"][y][1], P["model_btm_np"][y][0], P["model_btm_np"][y][2]] if m50 else None,
         "supply_lens_p10_p50_p90": pct(E2[y]), "orders_lens_p10_p50_p90": pct(Eord[y]), "project_lens_p10_p50_p90": pct(PL2[y]),
         "ws20_blend_p10_p50_p90": pct(B2[y]),
-        "p_blend_below_v4_8_p50": round(float(np.mean(B2[y] < m50)), 3) if m50 else None,
-        "blend_minus_v4_8_p50_nameplate_gw_p50": round(float(np.median(B2[y]) - m50), 2) if m50 else None,
+        "p_blend_below_v4_8_p50": hround(float(np.mean(B2[y] < m50)), 3) if m50 else None,
+        "blend_minus_v4_8_p50_nameplate_gw_p50": hround(float(np.median(B2[y]) - m50), 2) if m50 else None,
         "ws20_blend_facility_load_gw_p10_p50_p90": pct(B2[y] / ob2),
     }
 
@@ -347,7 +350,7 @@ ws20_out = {
         "bcfd_if_all_run_p10_p50_p90": {y: pct(burn[y]) for y in burn},
         "onsite_load_end_2030_gw_p10_p50_p90": pct(cum["2030"] / ob2),
         "rystad_risked_bcfd_2030": rys,
-        "nameplate_implied_by_rystad_gw": round(rys_np, 1),
+        "nameplate_implied_by_rystad_gw": hround(rys_np, 1),
         "enverus_incremental_bcfd_2030": OV["enverus"]["incremental_gas_bcfd_2030"],
         "note": "Upper bound: all on-site nameplate runs as the site's main supply at the stated utilization. Bridge plants that "
                 "switch to the grid and stay as backup burn less (WS16: about 3 GW of facility load switched by 2030, p50).",
@@ -370,8 +373,8 @@ res = {
                                    ("fuel_cells", ("fuel_cells",)))},
         "us_dc_deliveries_2024_gw_p10_p50_p90": pct(D24),
         "lag_months_p10_p50_p90": pct(lam * 12, 1),
-        "p_lag_over_12_months": round(float(np.mean(lam > 1)), 3),
-        "draws_with_lag_clipped": round(clipped_share, 3),
+        "p_lag_over_12_months": hround(float(np.mean(lam > 1)), 3),
+        "draws_with_lag_clipped": hround(clipped_share, 3),
         "deliveries_2026_over_energized_2026_p10_p50_p90": pct(over_2026),
         "delivered_not_energized_end_2026_gw_p10_p50_p90": pct(waiting_end26),
         "energized_gw_p10_p50_p90": {y: pct(E[y]) for y in YEARS},
@@ -382,18 +385,18 @@ res = {
     "actual_2026_adds_gw_p10_p50_p90": pct(A26),
     "comparison": comp,
     "gap_model_cases": {
-        "onsite_ws7": {"btm_np": {y: [round(float(np.median(B[y])), 1), round(float(np.percentile(B[y], 10)), 1),
-                                      round(float(np.percentile(B[y], 90)), 1)] for y in YEARS},
+        "onsite_ws7": {"btm_np": {y: [hround(float(np.median(B[y])), 1), hround(float(np.percentile(B[y], 10)), 1),
+                                      hround(float(np.percentile(B[y], 90)), 1)] for y in YEARS},
                        "_note": "[p50, p10, p90] new on-site nameplate; 2029-2030 left at the base."},
         "onsite_tracker_pace": P["tracker_pace_case"]["btm_np"],
-        "onsite_ws20": {"btm_np": {y: [round(float(np.median(B2[y])), 1), round(float(np.percentile(B2[y], 10)), 1),
-                                       round(float(np.percentile(B2[y], 90)), 1)] for y in Y2},
+        "onsite_ws20": {"btm_np": {y: [hround(float(np.median(B2[y])), 1), hround(float(np.percentile(B2[y], 10)), 1),
+                                       hround(float(np.percentile(B2[y], 90)), 1)] for y in Y2},
                         "_note": "WS20 base for 2029-2030: [p50, p10, p90] new on-site nameplate (0.5 x orders lens + 0.5 x project lens)."},
-        "onsite_ws20_supply_ceiling": {"btm_np": {y: [round(float(np.median(E2[y])), 1), round(float(np.percentile(E2[y], 10)), 1),
-                                                      round(float(np.percentile(E2[y], 90)), 1)] for y in Y2},
+        "onsite_ws20_supply_ceiling": {"btm_np": {y: [hround(float(np.median(E2[y])), 1), hround(float(np.percentile(E2[y], 10)), 1),
+                                                      hround(float(np.percentile(E2[y], 90)), 1)] for y in Y2},
                                        "_note": "Supply lens alone: US data centers take every slot at about the 2028 shares."},
-        "onsite_ws20_low_fill": {"btm_np": {y: [round(float(np.median(B2_lo[y])), 1), round(float(np.percentile(B2_lo[y], 10)), 1),
-                                                round(float(np.percentile(B2_lo[y], 90)), 1)] for y in Y2},
+        "onsite_ws20_low_fill": {"btm_np": {y: [hround(float(np.median(B2_lo[y])), 1), hround(float(np.percentile(B2_lo[y], 10)), 1),
+                                                hround(float(np.percentile(B2_lo[y], 90)), 1)] for y in Y2},
                                  "_note": LF["basis"]},
         "onsite_outside_views": {"btm_np": W["cases"]["outside_views"]["btm_np"], "_note": W["cases"]["outside_views"]["basis"]},
     },
@@ -409,7 +412,7 @@ for y in YEARS:
     c = comp[y]
     print(y, MB[y][0], c["supply_lens_p10_p50_p90"], c["project_lens_p10_p50_p90"], c["ws7_blend_p10_p50_p90"], c["p_blend_below_model_p50"])
 print("US DC deliveries:", {"2025": pct(D25), **{y: pct(D[y]) for y in YEARS}})
-print("lag months:", pct(lam * 12, 1), "P(>12m):", round(float(np.mean(lam > 1)), 3), "clipped:", round(clipped_share, 3),
+print("lag months:", pct(lam * 12, 1), "P(>12m):", hround(float(np.mean(lam > 1)), 3), "clipped:", hround(clipped_share, 3),
       "D26/energized26:", pct(over_2026), "waiting end-2026:", pct(waiting_end26))
 print("HD energized:", {y: pct(HD[y]) for y in YEARS})
 print("grid gas:", grid)
@@ -421,4 +424,4 @@ print("WS20 blend:", {y: pct(B2[y]) for y in Y2}, "low fill:", {y: pct(B2_lo[y])
 print("WS20 US DC capacity:", {y: pct(D2[y]) for y in Y2}, "orders deliveries:", {y: pct(Dord[y]) for y in Y2},
       "HD:", {y: pct(HD2[y]) for y in Y2}, "named:", {y: pct(NAMED2[y]) for y in Y2}, "tail:", {y: pct(TAIL2[y]) for y in Y2})
 print("cumulative nameplate:", {y: pct(cum[y]) for y in cum}, "gas burn Bcf/d:", {y: pct(burn[y]) for y in burn},
-      "Rystad-implied nameplate:", round(rys_np, 1))
+      "Rystad-implied nameplate:", hround(rys_np, 1))

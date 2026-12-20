@@ -21,6 +21,9 @@ Usage: python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.j
 """
 import json, math, sys
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_path, chip_path, money_path, out_path = sys.argv[1:5]
 P = json.load(open(inp_path))
@@ -52,11 +55,11 @@ def two_piece(z, p10, p50, p90):
 
 
 def pct(x, nd=1):
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 def med(x, nd=2):
-    return round(float(np.median(x)), nd)
+    return hround(float(np.median(x)), nd)
 
 
 # ---------------- chips (model v4.2, global facility GW) ----------------
@@ -171,8 +174,8 @@ def odm_test(b, s, total):
         "slots_needed_k_p10_p50_p90": pct(b["slots"] / 1e3),
         "slots_supply_k_p10_p50_p90": pct(s / 1e3),
         "supply_over_need_p10_p50_p90": pct(s / b["slots"], 2),
-        "p_odm_short": round(float((s < b["slots"]).mean()), 3),
-        "gw_short_p50_p90": [round(float(np.median(short_gw)), 2), round(float(np.percentile(short_gw, 90)), 2)],
+        "p_odm_short": hround(float((s < b["slots"]).mean()), 3),
+        "gw_short_p50_p90": [hround(float(np.median(short_gw)), 2), hround(float(np.percentile(short_gw, 90)), 2)],
         "odm_ceiling_gw_p10_p50_p90": pct(ceiling),
         "slots_per_month_needed_k_p10_p50_p90": pct(b["slots"] / 12 / 1e3, 2),
     }
@@ -190,7 +193,7 @@ for y in YEARS:
         "chips_gw_p10_p50_p90": pct(chips[y]),
         "nvidia_rack_scale_gw_p10_p50_p90": pct(b["nv_rs_gw"]),
         "nvidia_rack_scale_racks_k_p10_p50_p90": pct(b["nv_racks"] / 1e3),
-        "racks_by_type_k_p50": {t: round(float(np.median(r)) / 1e3, 1) for t, r in b["racks_by_type"].items()},
+        "racks_by_type_k_p50": {t: hround(float(np.median(r)) / 1e3, 1) for t, r in b["racks_by_type"].items()},
         "other_racks_k_p10_p50_p90": pct(b["racks_other"] / 1e3),
         "all_ai_racks_k_p10_p50_p90": pct(b["all_racks"] / 1e3),
         "units_m_p50": med(b["units_m"]),
@@ -215,7 +218,7 @@ res["check_2026"] = {
     "forecasts_k": {"KeyBanc": 60, "Nomura": 60, "Morgan Stanley": [70, 80], "KGI (Aug 2025)": [50, 60]},
     "nvl72_value_b_p10_p50_p90": pct(b26["nv_value_b"], 0),
     "trendforce_value_b": P["trendforce_nvl72_value_b"]["2026"],
-    "jun2026_run_rate_x12_k": round(O["jun2026_racks_per_month"] * 12 / 1e3, 1),
+    "jun2026_run_rate_x12_k": hround(O["jun2026_racks_per_month"] * 12 / 1e3, 1),
 }
 
 # 2027 at the vendor plan
@@ -250,8 +253,8 @@ for nm, per, kw, bom in [("GB300 NVL72", 72, 2.61, C["rack_bom_usd"]["gb"]), ("V
                          ("TPU 8t rack (64)", 64, 2.05, 64 * 650), ("Trainium 3 rack (48)", 48, 1.37, 48 * 650),
                          ("HGX B300 (24 per rack)", 24, 2.61, 24 * 650)]:
     rpg = 1e6 / (per * kw)
-    pt[nm] = {"racks_per_gw": round(rpg), "rack_facility_kw": round(per * kw), "rack_it_kw_at_0.73": round(per * kw * 0.73),
-              "rack_cooling_musd_per_gw": round(rpg * bom / 1e6), "qd_m_per_gw_at_450": round(rpg * 450 / 1e6, 2)}
+    pt[nm] = {"racks_per_gw": hround(rpg), "rack_facility_kw": hround(per * kw), "rack_it_kw_at_0.73": hround(per * kw * 0.73),
+              "rack_cooling_musd_per_gw": hround(rpg * bom / 1e6), "qd_m_per_gw_at_450": hround(rpg * 450 / 1e6, 2)}
 res["per_gw_by_rack_type"] = pt
 
 # ---------------- ODM burn-in power (2027) ----------------
@@ -282,17 +285,17 @@ res["liquid_cooling"] = {
     "liquid_growth_2028_p10_p50_p90": pct(B["2028"]["liquid_gw"] / need27, 2),
     "cdu_rated_gw_needed_p50": [med(cdu_gw[y], 1) for y in YEARS],
     "cooling_supply_2027_gw_p10_p50_p90": pct(sup27),
-    "p_cooling_short_2027": round(float((short27 > 0).mean()), 3),
-    "short_2027_gw_p50_p90_if_short": [round(float(np.median(short27[short27 > 0])), 2) if (short27 > 0).any() else 0.0,
-                                        round(float(np.percentile(short27[short27 > 0], 90)), 2) if (short27 > 0).any() else 0.0],
-    "us_short_2027_gw_p90": round(float(np.percentile(short27 * us27, 90)), 2),
-    "p_us_short_above_power_headroom_2027": round(float((short27 * us27 > head27).mean()), 3),
+    "p_cooling_short_2027": hround(float((short27 > 0).mean()), 3),
+    "short_2027_gw_p50_p90_if_short": [hround(float(np.median(short27[short27 > 0])), 2) if (short27 > 0).any() else 0.0,
+                                        hround(float(np.percentile(short27[short27 > 0], 90)), 2) if (short27 > 0).any() else 0.0],
+    "us_short_2027_gw_p90": hround(float(np.percentile(short27 * us27, 90)), 2),
+    "p_us_short_above_power_headroom_2027": hround(float((short27 * us27 > head27).mean()), 3),
     "us_power_headroom_2027_gw_p50": head27,
     "delloro_2026_market_b": dl["2026"],
     "delloro_implied_usd_b_per_liquid_gw_2026_p10_p50_p90": pct(usd_per_liq_gw, 2),
     "liquid_market_2027_at_2026_usd_per_gw_b_p10_p50_p90": pct(need27 * usd_per_liq_gw, 1),
     "liquid_market_2027_growth_needed_p50": med(need27 / B["2026"]["liquid_gw"], 2),
-    "delloro_cagr_path_2027_b": round(dl["2026"] * (dl["2030"] / dl["2026"]) ** 0.25, 1),
+    "delloro_cagr_path_2027_b": hround(dl["2026"] * (dl["2030"] / dl["2026"]) ** 0.25, 1),
     "trendforce_unit_share": C["liquid_share_trendforce"],
     "note": "a cooling squeeze delays halls (power side), not chip output: racks wait for CDUs. 2027 US power headroom (gap model median, input us_power_headroom_gw_p50; v4.7) is the buffer.",
 }
@@ -325,7 +328,7 @@ for y in YEARS:
         "liquid_cooling_market_b_at_delloro_2026_usd_per_gw_p50": med(b["liquid_gw"] * usd_per_liq_gw, 1),
         "power_thermal_gear_b_per_facility_gw_p50": med(vp * it_over_fac, 2),
         "power_thermal_gear_b_global_p10_p50_p90": pct(vp * it_over_fac * chips[y], 0),
-        "share_of_it_price_per_gw": round(float(np.median(vp * it_over_fac)) / blended[y][1], 3),
+        "share_of_it_price_per_gw": hround(float(np.median(vp * it_over_fac)) / blended[y][1], 3),
     }
 res["dollars"] = dol
 
@@ -347,9 +350,9 @@ short28 = np.maximum(need28 - sup28, 0)
 res["liquid_cooling"].update({
     "cooling_supply_2028_gw_p10_p50_p90": pct(sup28),
     "liquid_gw_needed_2028_p10_p50_p90": pct(need28),
-    "p_cooling_short_2028": round(float((short28 > 0).mean()), 3),
-    "short_2028_gw_p50_p90_if_short": [round(float(np.median(short28[short28 > 0])), 2) if (short28 > 0).any() else 0.0,
-                                        round(float(np.percentile(short28[short28 > 0], 90)), 2) if (short28 > 0).any() else 0.0],
+    "p_cooling_short_2028": hround(float((short28 > 0).mean()), 3),
+    "short_2028_gw_p50_p90_if_short": [hround(float(np.median(short28[short28 > 0])), 2) if (short28 > 0).any() else 0.0,
+                                        hround(float(np.percentile(short28[short28 > 0], 90)), 2) if (short28 > 0).any() else 0.0],
     "note_2028": "E: 2027 supply x CDU capacity growth in 2028 (no maker gives a 2028 number); need follows the model's 2028 chips and product mix",
 })
 vr_gw = B["2027"]["gw_by_product"]["r200"] + B["2027"]["gw_by_product"]["vr300"]
@@ -360,13 +363,13 @@ moved_net = np.maximum(moved - vr_part_of_haircut, 0)
 res["vr_slip_2027"] = {
     "vr_gw_2027_p10_p50_p90": pct(vr_gw),
     "p_slip_quarters": pq,
-    "gw_moved_to_2028_all_draws_p50_p90_mean": [med(moved, 2), round(float(np.percentile(moved, 90)), 2), round(float(moved.mean()), 2)],
+    "gw_moved_to_2028_all_draws_p50_p90_mean": [med(moved, 2), hround(float(np.percentile(moved, 90)), 2), hround(float(moved.mean()), 2)],
     "gw_moved_if_1q_p10_p50_p90": pct(moved[q == 1], 2),
     "gw_moved_if_2q_p10_p50_p90": pct(moved[q == 2], 2),
-    "vr_part_of_v42_execution_haircut_gw": round(vr_part_of_haircut, 2),
+    "vr_part_of_v42_execution_haircut_gw": hround(vr_part_of_haircut, 2),
     "gw_moved_beyond_v42_haircut_if_1q_p50": med(moved_net[q == 1], 2),
     "gw_moved_beyond_v42_haircut_if_2q_p50": med(moved_net[q == 2], 2),
-    "us_gw_moved_if_2q_p50": round(float(np.median(moved_net[q == 2])) * us27, 2),
+    "us_gw_moved_if_2q_p50": hround(float(np.median(moved_net[q == 2])) * us27, 2),
     "note": "a slip lowers 2027 chips (more chip-bound) and moves GW into 2028, where v4.2 is money-bound in 93% of draws",
 }
 

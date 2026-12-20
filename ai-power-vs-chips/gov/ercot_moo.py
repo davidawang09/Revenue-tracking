@@ -23,6 +23,9 @@ import os
 import re
 import subprocess
 import sys
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
                                        "September", "October", "November", "December"], 1)}
@@ -39,7 +42,7 @@ def pdf_text(path):
 
 
 def r1(x):
-    return round(x + 1e-9, 1)
+    return hround(x + 1e-9, 1)
 
 
 def main():
@@ -63,7 +66,7 @@ def main():
     months, prev = [], None
     for k in keys:
         r = rows[k]
-        r["drawn_share"] = round(r["drawn_mw"] / r["approved_mw"], 3)
+        r["drawn_share"] = hround(r["drawn_mw"] / r["approved_mw"], 3)
         r["approved_not_drawn_mw"] = r["approved_mw"] - r["drawn_mw"]
         if prev:
             r["d_approved_mw"] = r["approved_mw"] - prev["approved_mw"]
@@ -85,10 +88,10 @@ def main():
                         "change": last["approved_mw"] - first["approved_mw"], "unchanged_from": frozen[0],
                         "months_unchanged": len(frozen)},
         "drawn_mw": {"first": first["drawn_mw"], "last": last["drawn_mw"], "change": last["drawn_mw"] - first["drawn_mw"],
-                     "max": top["drawn_mw"], "max_month": top["month"], "mw_per_month": round(drawn_mw_month)},
+                     "max": top["drawn_mw"], "max_month": top["month"], "mw_per_month": hround(drawn_mw_month)},
         "drawn_share": {"mar_to_sep": [min(mid), max(mid)], "oct": rows["2026-10"]["drawn_share"],
                         "nov": rows["2026-11"]["drawn_share"]},
-        "approvals_before_pause": {"mw_per_month": round(pace_mw_month), "gw_per_year": round(pace_mw_month * 12 / 1000, 2),
+        "approvals_before_pause": {"mw_per_month": hround(pace_mw_month), "gw_per_year": hround(pace_mw_month * 12 / 1000, 2),
                                    "basis": "January to July 2026; the pause on new data-center and crypto approvals began "
                                             "2026-08-03 and approved load has not moved since July"},
         "approved_fell": [r["month"] for r in months if r.get("d_approved_mw", 0) < 0],
@@ -115,7 +118,7 @@ def main():
         assert len(done) == 1 and len(a2e) == 1, (k, list(R))
 
         def col(names, yy):
-            return round(sum(R[n][yrs.index(yy)] for n in names) / f, 2)
+            return hround(sum(R[n][yrs.index(yy)] for n in names) / f, 2)
         snaps.append({"month": k, "unit": t["unit"], "last_year": yrs[-1], "studies_done_stage": done[0],
                       "total_gw": {str(yy): r1(R["Total"][yrs.index(yy)] / f) for yy in (2026, 2027, 2028, 2030, yrs[-1])},
                       "studies_done_gw": {str(yy): col(done, yy) for yy in (2026, 2027, yrs[-1])},
@@ -128,17 +131,17 @@ def main():
     queue = {
         "snapshots": snaps,
         "growth": {"by_2027_gw": [sj["total_gw"]["2027"], sl["total_gw"]["2027"]],
-                   "by_2027_x": round(raw_tot[sl["month"]]["2027"] / raw_tot[sj["month"]]["2027"] + 1e-9, 2),
+                   "by_2027_x": hround(raw_tot[sl["month"]]["2027"] / raw_tot[sj["month"]]["2027"] + 1e-9, 2),
                    "by_2030_gw": [sj["total_gw"]["2030"], sl["total_gw"]["2030"]],
-                   "by_2030_x": round(raw_tot[sl["month"]]["2030"] / raw_tot[sj["month"]]["2030"] + 1e-9, 2),
+                   "by_2030_x": hround(raw_tot[sl["month"]]["2030"] / raw_tot[sj["month"]]["2030"] + 1e-9, 2),
                    "months": [sj["month"], sl["month"]]},
         "realised_2026": {
             "queue_by_2026_gw": {"jan_table": q26_jan, "jul_table": q26_jul},
-            "approved_nov_gw": round(last["approved_mw"] / 1000, 2), "drawn_nov_gw": round(last["drawn_mw"] / 1000, 2),
-            "approved_share_of_jul_queue": round(last["approved_mw"] / 1000 / q26_jul, 3),
-            "drawn_share_of_jul_queue": round(last["drawn_mw"] / 1000 / q26_jul, 3),
-            "approved_share_of_jan_queue": round(last["approved_mw"] / 1000 / q26_jan, 3),
-            "drawn_share_of_jan_queue": round(last["drawn_mw"] / 1000 / q26_jan, 3),
+            "approved_nov_gw": hround(last["approved_mw"] / 1000, 2), "drawn_nov_gw": hround(last["drawn_mw"] / 1000, 2),
+            "approved_share_of_jul_queue": hround(last["approved_mw"] / 1000 / q26_jul, 3),
+            "drawn_share_of_jul_queue": hround(last["drawn_mw"] / 1000 / q26_jul, 3),
+            "approved_share_of_jan_queue": hround(last["approved_mw"] / 1000 / q26_jan, 3),
+            "drawn_share_of_jan_queue": hround(last["drawn_mw"] / 1000 / q26_jan, 3),
             "basis": "[I] Load asking to start by the end of 2026 in ERCOT's own queue table, against the load approved to "
                      "energize and the load drawn in November 2026. The July table counts loads added after January."},
         "note": "ERCOT renamed the study stage twice (Planning Studies Approved; Section 9.5 Requirements Met; Section 9.4/9.5 "
@@ -153,8 +156,8 @@ def main():
     sh = [S["low"], S["mid"], S["high"]]
     d_app = (last["approved_mw"] - first["approved_mw"]) / 1000.0
     d_drw = (last["drawn_mw"] - first["drawn_mw"]) / 1000.0
-    dc_app = [round(d_app * s, 2) for s in sh]
-    dc_drw = [round(d_drw * s, 2) for s in sh]
+    dc_app = [hround(d_app * s, 2) for s in sh]
+    dc_drw = [hround(d_drw * s, 2) for s in sh]
     L = I["in_line_2027"]
     in_line = L["ready_blocked_gw"] + L["q1_2027_gw"] + L["q2_2027_gw"]
     app_now = last["approved_mw"] / 1000.0
@@ -164,19 +167,19 @@ def main():
         "ours_gw": {"2026": E["2026"], "2027": E["2027"], "2028": E["2028"], "order": "p10, p50, p90",
                     "basis": "ERCOT data-center grid adds by year, facility GW (supply/grid/out/grid_balance.json, regions.ERCOT)"},
         "ercot_count_2026": {
-            "approved_gw": round(d_app, 2), "drawn_gw": round(d_drw, 2),
+            "approved_gw": hround(d_app, 2), "drawn_gw": hround(d_drw, 2),
             "data_centers_gw_on_approved": dc_app, "data_centers_gw_on_drawn": dc_drw, "dc_share": sh,
             "below_our_p10": max(dc_app + dc_drw) < E["2026"][0],
-            "gap_to_our_p50_gw": [round(E["2026"][1] - max(dc_app + dc_drw), 2), round(E["2026"][1] - min(dc_app + dc_drw), 2)],
+            "gap_to_our_p50_gw": [hround(E["2026"][1] - max(dc_app + dc_drw), 2), hround(E["2026"][1] - min(dc_app + dc_drw), 2)],
             "basis": "[F] January to November 2026, all large loads of 75 MW and more; [E] data centers 70-80% of them. "
                      "ERCOT's count leaves out loads under 75 MW. [I] Our 2026 US grid number blends three methods with equal "
                      "weight (meters, PJM scaled, sum of regions); ERCOT enters only the sum of regions."},
         "approvals_needed_2027": {
-            "large_load_gw": {k: round(v, 2) for k, v in need.items()},
+            "large_load_gw": {k: hround(v, 2) for k, v in need.items()},
             "approved_total_by_mid_2027_gw": {k: r1(app_now + v / 2) for k, v in need.items()},
             "approved_total_by_end_2027_gw": {k: r1(app_now + v) for k, v in need.items()},
-            "in_line_gw": round(in_line, 1), "p50_share_of_in_line": round(need["p50"] / in_line, 2),
-            "p50_x_pace_before_pause": round(need["p50"] / pace_gwy, 1),
+            "in_line_gw": hround(in_line, 1), "p50_share_of_in_line": hround(need["p50"] / in_line, 2),
+            "p50_x_pace_before_pause": hround(need["p50"] / pace_gwy, 1),
             "basis": "[E] Our ERCOT data-center adds for 2027 (p10, p50, p90) divided by the 75% data-center share give the "
                      "large-load approvals each needs; ERCOT approves a load to energize when it is ready, so approvals in a year "
                      "stand for hookups in that year; half by mid-year. In line [F]: 6.6 GW ready but blocked, 2.0 GW for Q1 2027, "

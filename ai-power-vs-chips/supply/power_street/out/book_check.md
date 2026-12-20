@@ -68,7 +68,7 @@ Hold their group across the band: NRG, Micron, Constellation, Vertiv. Across 9-1
 
 ## By world, k = 0
 
-| Name | caps_arrives (35.8%) | ample_arrives (29.2%) | ample_slow (15.8%) | caps_slow (19.2%) | Weighted | Basis |
+| Name | caps_arrives (35.8%) | ample_arrives (29.3%) | ample_slow (15.8%) | caps_slow (19.3%) | Weighted | Basis |
 |---|---|---|---|---|---|---|
 | NRG | 16.1% | 16.1% | 16.1% | 16.1% | 16.1% | the same in all four worlds (the rent model's capacity rent) |
 | Talen | 11.4% | 11.4% | 11.4% | 11.4% | 11.4% | the same in all four worlds (the rent model's capacity rent) |

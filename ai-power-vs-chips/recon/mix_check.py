@@ -26,6 +26,9 @@ Writes recon/out/mix_check.json. It changes no model output. Run after recon/bui
 Usage: python3 -I recon/mix_check.py
 """
 import json, os
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
@@ -38,8 +41,8 @@ DP = {d["id"]: d for d in DB["datapoints"]}; SRC = {s["id"]: s for s in DB["sour
 BASE = {r["year"]: r for r in G["base"]}; SUMS = G["recon_sums"]
 
 
-def r2(x): return round(float(x), 2)
-def r3(x): return round(float(x), 3)
+def r2(x): return hround(float(x), 2)
+def r3(x): return hround(float(x), 3)
 
 
 # ---------------------------------------------------------------- 1. our split

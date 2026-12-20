@@ -36,6 +36,9 @@ import sys
 from decimal import Decimal, ROUND_HALF_UP
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 YRS = ("2026", "2027", "2028")
@@ -45,12 +48,12 @@ _erf = np.vectorize(math.erf)
 
 def rh(x, nd=2):
     q = Decimal(1).scaleb(-nd)
-    return float(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(repr(float(x))), q))
 
 
 def pc(x, sign=False):
     """A share as a whole percent, rounded half up."""
-    d = (Decimal(repr(float(x))) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP)
+    d = hq(Decimal(repr(float(x))) * 100, Decimal(1))
     return ("%+d%%" if sign else "%d%%") % int(d)
 
 
@@ -285,7 +288,7 @@ def main(inp_path, out_dir):
                 os.path.join(ROOT, "model/results/_never_written.json")]
     try:
         C = exec_head(os.path.join(ROOT, "model/chip_inputs_v4.py"), 'with open(out_path, "w") as f:',
-                      {"__name__": "chip_inputs_head"})
+                      {"__file__": os.path.join(ROOT, "model/chip_inputs_v4.py"), "__name__": "chip_inputs_head"})
     finally:
         sys.argv = old_argv
     CIR = J("model/results/chip_inputs_v4.json")

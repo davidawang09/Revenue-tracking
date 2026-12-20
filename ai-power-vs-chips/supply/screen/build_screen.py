@@ -17,10 +17,13 @@ Usage: python3 -I supply/screen/build_screen.py   (about 2 minutes)
 """
 import json, os, sys, time
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
-def r(x, n=1): return float(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
+def r(x, n=1): return hround(float(x), n)  # WP109: half-up with the tie rule (lib/hround.py)
 
 S = J("supply/screen/inputs/screen_inputs.json")
 G = J("model/results/gap_results_v4.json"); RC = J("recon/out/recon.json"); DB = J("recon/inputs/outside_reports.json")

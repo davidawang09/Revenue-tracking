@@ -21,10 +21,13 @@ Usage: python3 -I supply/grid/valley_link_check.py supply/grid/inputs/valley_lin
 import json, os, sys, time
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
-def r(x, n=1): return float(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
+def r(x, n=1): return hround(float(x), n)  # WP109: half-up with the tie rule (lib/hround.py)
 def pc(x): return f"{r(100 * x, 0):.0f}%"
 
 V = json.load(open(sys.argv[1], encoding="utf-8")); OUTD = sys.argv[2]

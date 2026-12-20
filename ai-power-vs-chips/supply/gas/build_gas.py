@@ -15,6 +15,9 @@ import os
 from decimal import ROUND_HALF_UP, Decimal
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 YEARS = [2026, 2027, 2028, 2029, 2030]
@@ -33,7 +36,7 @@ def r(x, nd=1):
     if x is None:
         return None
     q = Decimal(1).scaleb(-nd)
-    return float(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(repr(float(x))), q))
 
 
 def trip(a, nd=1):

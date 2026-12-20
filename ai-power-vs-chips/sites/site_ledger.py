@@ -19,6 +19,23 @@ All values are facility MW or GW. No web access. Classes and matches set by hand
 """
 import csv, json, os, re, sys, collections, datetime
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq, hfmt  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 edir = sys.argv[1]
 out_dir = sys.argv[2] if len(sys.argv) > 2 else "sites/out"
@@ -31,7 +48,7 @@ def fl(x):
     except (TypeError, ValueError): return 0.0
 def hu(x, nd=1):
     q = Decimal(1).scaleb(-nd)
-    return str(Decimal(str(x)).quantize(q, rounding=ROUND_HALF_UP))
+    return str(hq(Decimal(str(x)), q))
 def gw(mw, nd=1): return hu(mw / 1000.0, nd).replace("-", "−")
 def pct(a, b): return hu(100.0 * a / b, 0) + "%" if b else "n/a"
 def pcs(raw, store):
@@ -39,7 +56,7 @@ def pcs(raw, store):
     stored) shows one decimal, as the report shows it (WP105)."""
     d = Decimal(repr(float(raw))) * 100
     nd = 1 if (Decimal(repr(float(store))) * 100) % 1 == Decimal("0.5") else 0
-    return str(d.quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)) + "%"
+    return str(hq(d, Decimal(1).scaleb(-nd))) + "%"
 
 # ---------- model values ----------
 G = J("model/results/gap_results_v4.json")
@@ -109,7 +126,7 @@ for o in csv.DictReader(open("sites/out/epoch_us_sites.tsv", encoding="utf-8"), 
     if o["name"] in by_name:
         for y in YEARS:
             new = at(o["name"], f"{y}-12-31"); old = fl(o[f"mw_e{y % 100}"])
-            if abs(new - old) >= 1: changes.append(dict(site=o["name"], year_end=y, old_mw=round(old), new_mw=round(new)))
+            if abs(new - old) >= 1: changes.append(dict(site=o["name"], year_end=y, old_mw=hround(old), new_mw=hround(new)))
 for c in changes: by_name[c["site"]]["note"] = "Tracker dates changed after the models ran."
 
 # ---------- 2. lab-chain campuses: phases that the tracker dates later, or sites that it does not track ----------
@@ -200,38 +217,38 @@ summary = {}
 for y in YEARS:
     ep = tot(y, ("tracked site",)); ph = tot(y, ("company-dated phase",)); pr = tot(y, ("on-site project",)); ot = tot(y, ("site from another source",))
     named = ep + ph + ot + pr; m = MODEL[y]["total"][1] * 1000.0
-    summary[y] = dict(model_total_gw=MODEL[y]["total"], tracker_mw=round(ep), tracker_share=round(ep / m, 4), company_phase_mw=round(ph), other_source_mw=round(ot),
-                      onsite_project_mw=round(pr), named_mw=round(named), named_share=round(named / m, 4), not_named_mw=round(m - named),
-                      onsite_group_mw=round(tot(y, ("on-site group",))), onsite_tail_mw=round(tot(y, ("on-site long tail",))))
+    summary[y] = dict(model_total_gw=MODEL[y]["total"], tracker_mw=hround(ep), tracker_share=hround(ep / m, 4), company_phase_mw=hround(ph), other_source_mw=hround(ot),
+                      onsite_project_mw=hround(pr), named_mw=hround(named), named_share=hround(named / m, 4), not_named_mw=hround(m - named),
+                      onsite_group_mw=hround(tot(y, ("on-site group",))), onsite_tail_mw=hround(tot(y, ("on-site long tail",))))
 regions = {}
 for y in YEARS:
     regions[y] = {}
     for k in REGIONS:
         g_ = tot(y, NAMED, region=k, supply="grid"); b_ = tot(y, NAMED, region=k, supply="both"); p50 = REG_MODEL[y][k][1] * 1000.0
-        regions[y][k] = dict(model_grid_gw=REG_MODEL[y][k], named_grid_mw=round(g_), named_both_mw=round(b_), share=round(g_ / p50, 3),
-                             share_with_both=round((g_ + b_) / p50, 3),
+        regions[y][k] = dict(model_grid_gw=REG_MODEL[y][k], named_grid_mw=hround(g_), named_both_mw=hround(b_), share=hround(g_ / p50, 3),
+                             share_with_both=hround((g_ + b_) / p50, 3),
                              sites=sum(1 for r in rows if r["kind"] in NAMED and r["region"] == k and r["supply"] in ("grid", "both") and r["add"][y] > 0))
 lines = {}
 for y in YEARS:
     g_ = tot(y, NAMED, supply="grid"); o_ = tot(y, NAMED, supply="on-site"); b_ = tot(y, NAMED, supply="both")
-    lines[y] = dict(model_grid_gw=MODEL[y]["grid"], model_onsite_gw=MODEL[y]["onsite"], named_grid_mw=round(g_), named_onsite_mw=round(o_),
-                    named_both_mw=round(b_), grid_share=[round(g_ / (MODEL[y]["grid"][1] * 1000), 3), round((g_ + b_) / (MODEL[y]["grid"][1] * 1000), 3)],
-                    onsite_share=[round(o_ / (MODEL[y]["onsite"][1] * 1000), 3), round((o_ + b_) / (MODEL[y]["onsite"][1] * 1000), 3)])
+    lines[y] = dict(model_grid_gw=MODEL[y]["grid"], model_onsite_gw=MODEL[y]["onsite"], named_grid_mw=hround(g_), named_onsite_mw=hround(o_),
+                    named_both_mw=hround(b_), grid_share=[hround(g_ / (MODEL[y]["grid"][1] * 1000), 3), hround((g_ + b_) / (MODEL[y]["grid"][1] * 1000), 3)],
+                    onsite_share=[hround(o_ / (MODEL[y]["onsite"][1] * 1000), 3), hround((o_ + b_) / (MODEL[y]["onsite"][1] * 1000), 3)])
 equip_view = {}
 for y in (2027, 2028):
     e = equip[y]; ob = MODEL[y]["ob"]; t_ = sum(e.values())
     equip_view[y] = dict(overbuild_ratio=ob, model_nameplate_gw=G["checks"]["ws20_btm_np_p50"][y - 2026],
-                         nameplate_mw={k: round(v) for k, v in e.items()}, nameplate_sum_mw=round(t_),
-                         single_site_share=round((e["match"] + e["site"]) / t_, 3), group_share=round(e["group"] / t_, 3), tail_share=round(e["tail"] / t_, 3),
-                         single_site_load_mw=round((e["match"] + e["site"]) / ob))
+                         nameplate_mw={k: hround(v) for k, v in e.items()}, nameplate_sum_mw=hround(t_),
+                         single_site_share=hround((e["match"] + e["site"]) / t_, 3), group_share=hround(e["group"] / t_, 3), tail_share=hround(e["tail"] / t_, 3),
+                         single_site_load_mw=hround((e["match"] + e["site"]) / ob))
 halves = collections.OrderedDict()
 for name in dc:
     prev = 0.0
     for d, p in sorted(tl[name]):
         if p != prev:
             k = f"{d[:4]} H{1 if int(d[5:7]) <= 6 else 2}"; halves[k] = halves.get(k, 0.0) + p - prev; prev = p
-halves = {k: round(v) for k, v in sorted(halves.items()) if "2025" <= k[:4] <= "2028"}
-ws18 = dict(plan_2027_gw=round(sum(s["plan_add_2027_gw"] for s in CHAINS["sites"]), 2), expected_2027_gw=round(sum(s["exp_add_2027_gw"] for s in CHAINS["sites"]), 2))
+halves = {k: hround(v) for k, v in sorted(halves.items()) if "2025" <= k[:4] <= "2028"}
+ws18 = dict(plan_2027_gw=hround(sum(s["plan_add_2027_gw"] for s in CHAINS["sites"]), 2), expected_2027_gw=hround(sum(s["exp_add_2027_gw"] for s in CHAINS["sites"]), 2))
 # power switched on at which chips and usable power are equal in 2027 (median): usable = on x AI share + lag credit + reuse
 b27 = base[2027]; fixed = b27["power_ai"][1] - b27["total_on"][1] * b27["ai_share"][1]
 breakeven = (b27["chip_us"][1] - fixed) / b27["ai_share"][1]
@@ -244,8 +261,8 @@ Y = 2027; ob27 = MODEL[Y]["ob"]; grid_p50 = MODEL[Y]["grid"][1]; on_p50 = MODEL[
 CLS = sorted(PERM["classes"]); CLS_GRADE = {"P1": 1, "P2": 2, "P3": 3, "P4": 3, "P5": 4, "P6": 4}
 np_sum = sum(perm_np.values())
 pool = {c: sum(p["nameplate_mw"] for p in PERM["permits"] if p["cls"] == c and p["status"] != "none found") for c in CLS}
-onsite_cls = {c: dict(text=PERM["classes"][c], grade=CLS_GRADE[c], project_list_nameplate_mw=round(perm_np[c]), share=round(perm_np[c] / np_sum, 4),
-                      load_gw=round(on_p50 * perm_np[c] / np_sum, 3), permits_found_mw=pool[c]) for c in CLS}
+onsite_cls = {c: dict(text=PERM["classes"][c], grade=CLS_GRADE[c], project_list_nameplate_mw=hround(perm_np[c]), share=hround(perm_np[c] / np_sum, 4),
+                      load_gw=hround(on_p50 * perm_np[c] / np_sum, 3), permits_found_mw=pool[c]) for c in CLS}
 pjm_u = UTIL["regions"]["PJM"]["utilities"]
 f27 = sum(u["y2027"] - u["y2026"] for u in pjm_u if u["exact_2027"]); f27 = [f27, f27 + sum(u["y2027"] for u in pjm_u if not u["exact_2027"])]
 f28 = sum(u["y2028"] - u["y2027"] for u in pjm_u)
@@ -256,15 +273,15 @@ for k in REGIONS:
     doc = pjm_doc if k == "PJM" else u.get("dated_2027_gw") or ([u["undated_gw"]] * 2 if "undated_gw" in u else None)
     grade = {"dated": 2, "undated": 3, "named": 4}[u["kind"]]          # grade of the part with no named site
     g_grid[1] += cap; g_grid[grade] += rem
-    grid_ev[k] = dict(kind=u["kind"], model_gw=REG_MODEL[Y][k], named_mw=round(named), named_counted_mw=round(cap), no_named_site_mw=round(rem),
-                      grade_of_the_part_with_no_named_site=grade if rem >= 50 else None, document_gw=[round(x, 1) for x in doc] if doc else None,
-                      model_share_of_document=[round(m / 1000.0 / x, 3) for x in reversed(doc)] if doc else None)
+    grid_ev[k] = dict(kind=u["kind"], model_gw=REG_MODEL[Y][k], named_mw=hround(named), named_counted_mw=hround(cap), no_named_site_mw=hround(rem),
+                      grade_of_the_part_with_no_named_site=grade if rem >= 50 else None, document_gw=[hround(x, 1) for x in doc] if doc else None,
+                      model_share_of_document=[hround(m / 1000.0 / x, 3) for x in reversed(doc)] if doc else None)
 median_diff = grid_p50 * 1000.0 - sum(REG_MODEL[Y][k][1] for k in REGIONS) * 1000.0   # the median of the total is not the sum of the regional medians
 assert median_diff >= 0, "the regional medians are more than the total: change the grade-4 line"
 g_grid[4] += median_diff
 g_on = {g: sum(on_p50 * 1000.0 * perm_np[c] / np_sum for c in CLS if CLS_GRADE[c] == g) for g in (1, 2, 3, 4)}
-grades = {g: dict(grid_gw=round(g_grid[g] / 1000.0, 3), onsite_gw=round(g_on[g] / 1000.0, 3), total_gw=round((g_grid[g] + g_on[g]) / 1000.0, 3),
-                  share=round((g_grid[g] + g_on[g]) / 1000.0 / tot_p50, 4)) for g in (1, 2, 3, 4)}
+grades = {g: dict(grid_gw=kr(g_grid[g] / 1000.0, 3), onsite_gw=kr(g_on[g] / 1000.0, 3), total_gw=kr((g_grid[g] + g_on[g]) / 1000.0, 3),
+                  share=hround((g_grid[g] + g_on[g]) / 1000.0 / tot_p50, 4)) for g in (1, 2, 3, 4)}
 assert abs(sum(v["total_gw"] for v in grades.values()) - tot_p50) < 0.02, "the grades do not sum to the model's total"
 xai = [p for p in PERM["permits"] if p["id"] == "southaven"][0]
 p1_2027 = [pool["P1"] - xai["nameplate_mw"] * xai["ran_before_permit_share"], float(pool["P1"])]     # part of the xAI plant ran before 2027
@@ -276,20 +293,20 @@ cv = PERM["trackers"][0]
 def scen(k): return {r["year"]: r for r in G["scenarios"][k]}[Y]
 evidence = dict(
     about="Grades of evidence for the model's 2027 power switched on. GW of facility power. Classes set by hand [E].",
-    grades=grades, grid_by_region=grid_ev, median_difference_gw=round(median_diff / 1000.0, 3), onsite_by_permit_class=onsite_cls,
-    onsite_rows=[dict(project=r["project"], state=r["state"], nameplate_2027_mw=round(r["np27"]), permit_class=r["cls"], why=r["why"]) for r in perm_rows],
+    grades=grades, grid_by_region=grid_ev, median_difference_gw=hround(median_diff / 1000.0, 3), onsite_by_permit_class=onsite_cls,
+    onsite_rows=[dict(project=r["project"], state=r["state"], nameplate_2027_mw=hround(r["np27"]), permit_class=r["cls"], why=r["why"]) for r in perm_rows],
     pjm=dict(filed_peak_increase_2027_mw=f27, filed_peak_increase_2028_mw=f28, model_peak_increase_mw=[PJ["inc_2027_mw"][1], PJ["inc_2028_mw"][1]],
-             filed_as_capacity_2027_gw=[round(x, 2) for x in pjm_doc], peak_use=PJ["u_peak"][1]),
-    breakeven=dict(power_switched_on_gw=round(breakeven, 2), grid_median_gw=grid_p50, onsite_load_needed_gw=round(need_load, 2), onsite_nameplate_needed_gw=round(need_np, 2),
-                   permits_issued_with_tenant_and_date_gw=[round(x / 1000.0, 2) for x in p1_2027], owner_dated_gw=round(pool["P2"] / 1000.0, 2),
-                   more_needed_gw=[round(need_np - (p1_2027[1] + pool["P2"]) / 1000.0, 2), round(need_np - (p1_2027[0] + pool["P2"]) / 1000.0, 2)],
-                   pending_permits_gw=round(pool["P4"] / 1000.0, 2)),
-    texas=dict(ercot_grid_gw=REG_MODEL[Y]["ERCOT"][1], onsite_nameplate_mw=round(tx_np), onsite_load_gw=round(tx_np / 1000.0 / ob27, 2),
-               total_gw=round(REG_MODEL[Y]["ERCOT"][1] + tx_np / 1000.0 / ob27, 2), share=round((REG_MODEL[Y]["ERCOT"][1] + tx_np / 1000.0 / ob27) / tot_p50, 3)),
-    cross_checks=dict(sp_facility_gw={str(y): [round(sp["values_gw"][str(y)] * f, 1) for f in sp["facility_per_it"]] for y in YEARS},
-                      sp_growth_2027=round(sp["values_gw"]["2027"] / sp["values_gw"]["2026"], 2), model_growth_2027=round(tot_p50 / MODEL[2026]["total"][1], 2),
-                      cleanview_starts_2027_gw=[round(x - cv["operating_gw"], 1) for x in cv["cumulative_end_2027_gw"]], model_onsite_nameplate_2027_gw=G["checks"]["ws20_btm_np_p50"][1],
-                      jll_share_needed_by_end_2028=round((tot_p50 + MODEL[2028]["total"][1]) / EXTRA["facility_per_it"] / jll["values_gw"]["under_construction"], 3)),
+             filed_as_capacity_2027_gw=[hround(x, 2) for x in pjm_doc], peak_use=PJ["u_peak"][1]),
+    breakeven=dict(power_switched_on_gw=hround(breakeven, 2), grid_median_gw=grid_p50, onsite_load_needed_gw=hround(need_load, 2), onsite_nameplate_needed_gw=hround(need_np, 2),
+                   permits_issued_with_tenant_and_date_gw=[hround(x / 1000.0, 2) for x in p1_2027], owner_dated_gw=hround(pool["P2"] / 1000.0, 2),
+                   more_needed_gw=[hround(need_np - (p1_2027[1] + pool["P2"]) / 1000.0, 2), hround(need_np - (p1_2027[0] + pool["P2"]) / 1000.0, 2)],
+                   pending_permits_gw=hround(pool["P4"] / 1000.0, 2)),
+    texas=dict(ercot_grid_gw=REG_MODEL[Y]["ERCOT"][1], onsite_nameplate_mw=hround(tx_np), onsite_load_gw=hround(tx_np / 1000.0 / ob27, 2),
+               total_gw=hround(REG_MODEL[Y]["ERCOT"][1] + tx_np / 1000.0 / ob27, 2), share=hround((REG_MODEL[Y]["ERCOT"][1] + tx_np / 1000.0 / ob27) / tot_p50, 3)),
+    cross_checks=dict(sp_facility_gw={str(y): [hround(sp["values_gw"][str(y)] * f, 1) for f in sp["facility_per_it"]] for y in YEARS},
+                      sp_growth_2027=hround(sp["values_gw"]["2027"] / sp["values_gw"]["2026"], 2), model_growth_2027=hround(tot_p50 / MODEL[2026]["total"][1], 2),
+                      cleanview_starts_2027_gw=[hround(x - cv["operating_gw"], 1) for x in cv["cumulative_end_2027_gw"]], model_onsite_nameplate_2027_gw=G["checks"]["ws20_btm_np_p50"][1],
+                      jll_share_needed_by_end_2028=hround((tot_p50 + MODEL[2028]["total"][1]) / EXTRA["facility_per_it"] / jll["values_gw"]["under_construction"], 3)),
     scenarios={k: {f: scen(k).get(f) for f in ("total_on", "btm_load", "power_ai", "chip_us", "gap", "p_chips_bind")} for k in ("texas_freeze", "ercot_pause_mid2027", "power_at_gov_pace", "onsite_tracker_pace")},
     weighted_chance_chips_limit_2027=G["weighted"]["2027"])
 
@@ -318,23 +335,23 @@ for k in REGIONS:
     cov = rem if doc is None else min(rem, doc[0] * 1000.0)
     cov3 = min(rem - cov, max(0.0, (u["undated_gw"] - m27) * 1000.0 - cov)) if cum8 and "undated_gw" in u else 0.0   # signed load with no year, after the dated part
     g8[1] += cap; g8[grade] += cov; g8[3] += cov3; g8[4] += rem - cov - cov3
-    grid_ev8[k] = dict(kind=kind, model_gw=REG_MODEL[Y8][k], named_mw=round(named), named_counted_mw=round(cap), no_named_site_mw=round(rem),
-                       grade_of_the_part_with_no_named_site=grade if rem >= 50 else None, above_the_documents_mw=round(rem - cov - cov3),
-                       grade_3_after_the_dated_document_mw=round(cov3) if cum8 else None, dated_by_end_2028_gw=u["dated_by_end_2028_gw"] if cum8 else None,
-                       document_gw=[round(x, 1) for x in doc] if doc else None, model_2027_gw=m27 if (kind == "undated" or cum8) else None,
-                       model_share_of_document=[round(m / 1000.0 / x, 3) for x in reversed(doc)] if doc and min(doc) > 0 else None, note=u["note_2028"])
+    grid_ev8[k] = dict(kind=kind, model_gw=REG_MODEL[Y8][k], named_mw=hround(named), named_counted_mw=hround(cap), no_named_site_mw=hround(rem),
+                       grade_of_the_part_with_no_named_site=grade if rem >= 50 else None, above_the_documents_mw=hround(rem - cov - cov3),
+                       grade_3_after_the_dated_document_mw=hround(cov3) if cum8 else None, dated_by_end_2028_gw=u["dated_by_end_2028_gw"] if cum8 else None,
+                       document_gw=[hround(x, 1) for x in doc] if doc else None, model_2027_gw=m27 if (kind == "undated" or cum8) else None,
+                       model_share_of_document=[hround(m / 1000.0 / x, 3) for x in reversed(doc)] if doc and min(doc) > 0 else None, note=u["note_2028"])
 median_diff8 = grid8 * 1000.0 - sum(REG_MODEL[Y8][k][1] for k in REGIONS) * 1000.0
 assert median_diff8 >= 0, "the regional medians are more than the total in 2028: change the grade-4 line"
 g4_grid_nodoc8 = g8[4]; g8[4] += median_diff8
 total_diff8 = (tot8 - grid8 - on8) * 1000.0                         # the median of the total is not the sum of the medians of its two lines
 assert total_diff8 >= -50, "the two lines are more than the total in 2028: change the grade-4 line"
 g8_on = {g: sum(on8 * 1000.0 * perm_np28[c] / np8_sum for c in CLS8 if CLS_GRADE[c] == g) for g in (1, 2, 3, 4)}
-grades8 = {g: dict(grid_gw=round(g8[g] / 1000.0, 3), onsite_gw=round(g8_on[g] / 1000.0, 3),
-                   total_gw=round((g8[g] + g8_on[g] + (total_diff8 if g == 4 else 0.0)) / 1000.0, 3)) for g in (1, 2, 3, 4)}
-for g in grades8: grades8[g]["share"] = round(grades8[g]["total_gw"] / tot8, 4)
+grades8 = {g: dict(grid_gw=kr(g8[g] / 1000.0, 3), onsite_gw=kr(g8_on[g] / 1000.0, 3),
+                   total_gw=kr((g8[g] + g8_on[g] + (total_diff8 if g == 4 else 0.0)) / 1000.0, 3)) for g in (1, 2, 3, 4)}
+for g in grades8: grades8[g]["share"] = hround(unr(grades8[g]["total_gw"]) / tot8, 4)
 assert abs(sum(v["total_gw"] for v in grades8.values()) - tot8) < 0.02, "the 2028 grades do not sum to the model's total"
-onsite_cls8 = {c: dict(text=PERM["classes_2028"][c], grade=CLS_GRADE[c], project_list_nameplate_mw=round(perm_np28[c]), share=round(perm_np28[c] / np8_sum, 4),
-                       load_gw=round(on8 * perm_np28[c] / np8_sum, 3)) for c in CLS8}
+onsite_cls8 = {c: dict(text=PERM["classes_2028"][c], grade=CLS_GRADE[c], project_list_nameplate_mw=hround(perm_np28[c]), share=hround(perm_np28[c] / np8_sum, 4),
+                       load_gw=hround(on8 * perm_np28[c] / np8_sum, 3)) for c in CLS8}
 b28 = base[2028]; fixed8 = b28["power_ai"][1] - b28["total_on"][1] * b28["ai_share"][1]
 be8 = (b28["chip_us"][1] - fixed8) / b28["ai_share"][1]                # 2028 changed alone, as for 2027
 RC = J("recon/out/recon.json"); BP = RC["breakeven_power"]
@@ -344,9 +361,9 @@ used28 = [r for r in t28["rows"] if r["in_outside_range"] and r["kind"] in ("for
 mids = sorted(r["mid"] for r in used28); out_med8 = t28["outside_median"]
 assert abs((mids[len(mids) // 2] if len(mids) % 2 else (mids[len(mids) // 2 - 1] + mids[len(mids) // 2]) / 2.0) - out_med8) < 0.051, "the 2028 outside median does not match recon/out/recon.json"
 p_rec8 = sum(w["p_world"] * w["p_chips_bind"]["2028"] for w in RC["four_worlds"]["sets"]["reconciled"])
-g12_8 = grades8[1]["total_gw"] + grades8[2]["total_gw"]; g34_8 = grades8[3]["total_gw"] + grades8[4]["total_gw"]
-def need8(b): return dict(power_switched_on_gw=round(b, 2), from_grades_3_and_4_gw=round(b - g12_8, 2), share_of_grades_3_and_4=round((b - g12_8) / g34_8, 4),
-                          slip_that_makes_power_the_limit_gw=round(tot8 - b, 2), slip_share_of_grades_3_and_4=round((tot8 - b) / g34_8, 4))
+g12_8 = unr(grades8[1]["total_gw"]) + unr(grades8[2]["total_gw"]); g34_8 = unr(grades8[3]["total_gw"]) + unr(grades8[4]["total_gw"])
+def need8(b): return dict(power_switched_on_gw=hround(b, 2), from_grades_3_and_4_gw=hround(b - g12_8, 2), share_of_grades_3_and_4=hround((b - g12_8) / g34_8, 4),
+                          slip_that_makes_power_the_limit_gw=hround(tot8 - b, 2), slip_share_of_grades_3_and_4=hround((tot8 - b) / g34_8, 4))
 # ---------- Texas in 2028: share of the number, grade mix and a freeze test ----------
 # Texas = the ERCOT grid line and the on-site rows at a Texas site (low case). Rows for more than one site have no state: the high case
 # gives them the Texas share of the rows that have a state [E]. "texas_2028" in onsite_permits.json holds SemiAnalysis's share. A freeze
@@ -372,13 +389,13 @@ T_low8 = er8 + ld8(tx_np8); T_high8 = T_low8 + sum(tx_multi_g.values()); T_sa8 =
 tx_doc8 = tx_grid_g[1] + tx_grid_g[2] + tx_on_g[1] + tx_on_g[2]
 def tx_case(cid, kind, k, out_gw, g=None):
     left = tot8 - out_gw
-    c = dict(id=cid, kind=kind, k=None if k is None else round(k, 4), texas_gw_out=round(out_gw, 2), power_left_gw=round(left, 2),
-             above_breakeven_gw=[round(left - be8_path, 2), round(left - be8, 2)])
+    c = dict(id=cid, kind=kind, k=None if k is None else hround(k, 4), texas_gw_out=hround(out_gw, 2), power_left_gw=hround(left, 2),
+             above_breakeven_gw=[hround(left - be8_path, 2), hround(left - be8, 2)])
     if g is not None:
         d12 = g12_8 - g[1] - g[2]; d34 = g34_8 - g[3] - g[4]
-        c.update(documented_left_gw=round(d12, 2), documented_share_left=round(d12 / left, 4), undocumented_left_gw=round(d34, 2),
-                 rest_that_must_arrive=[round((be8 - d12) / d34, 4), round((be8_path - d12) / d34, 4)],
-                 slip_that_makes_power_the_limit=[round((left - be8_path) / d34, 4), round((left - be8) / d34, 4)])
+        c.update(documented_left_gw=hround(d12, 2), documented_share_left=hround(d12 / left, 4), undocumented_left_gw=hround(d34, 2),
+                 rest_that_must_arrive=[hround((be8 - d12) / d34, 4), hround((be8_path - d12) / d34, 4)],
+                 slip_that_makes_power_the_limit=[hround((left - be8_path) / d34, 4), hround((left - be8) / d34, 4)])
     return c
 tx_cases8 = [tx_case("base", "none", 1.0, 0.0, {g: 0.0 for g in G0}),
              tx_case("ercot_pause_to_mid_2027", "ercot_mult", None, -0.5 * er27),
@@ -409,33 +426,33 @@ ARC = {c["id"]: c for c in ARR["cases"]} if arr_ok else {}
 def stored8(k): r = {x["year"]: x for x in G["scenarios"][k]}[Y8]; return dict(p_chips_bind=r["p_chips_bind"], gap=r["gap"], power_ai=r["power_ai"])
 tx8 = dict(
     about="Texas part of the model's 2028 power switched on (GW of facility power), its grades, and cases that take it out. Low case: the ERCOT grid line and the on-site rows at a Texas site. High case: also a Texas share of the rows for more than one site, equal to the Texas share of the rows that have a state [E]. On-site load is the model's 2028 on-site median times the share of the project list, as for the 2028 grades. Chances: sites/out/texas_freeze_2028.json.",
-    ercot_grid_gw=er8, ercot_grid_by_grade={str(g): round(v, 3) for g, v in tx_grid_g.items()},
-    onsite_rows=[dict(project=r["project"], nameplate_2028_mw=round(r["np28"]), permit_class_2028=r["cls28"]) for r in sorted(tx_rows8, key=lambda r: -r["np28"])],
-    onsite_nameplate_mw=round(tx_np8), onsite_load_gw=round(ld8(tx_np8), 3), onsite_by_grade={str(g): round(v, 3) for g, v in tx_on_g.items()},
-    total_gw=round(T_low8, 3), share=round(T_low8 / tot8, 4), documented_gw=round(tx_doc8, 3), documented_share_of_texas=round(tx_doc8 / T_low8, 4),
-    share_of_all_documented=round(tx_doc8 / g12_8, 4),
-    multi_site_rows=dict(nameplate_mw=round(nost_np8), texas_share_of_rows_with_a_state=round(tx_frac8, 4), texas_load_gw=round(sum(tx_multi_g.values()), 3)),
-    total_high_gw=round(T_high8, 3), share_high=round(T_high8 / tot8, 4), semianalysis_share=TXI["semianalysis_share"], semianalysis_gw=round(T_sa8, 2),
-    permit_stop_nameplate_mw=round(nopermit8), freeze_cases=tx_cases8, chances_from="sites/out/texas_freeze_2028.json" if txf_ok else None,
+    ercot_grid_gw=er8, ercot_grid_by_grade={str(g): hround(v, 3) for g, v in tx_grid_g.items()},
+    onsite_rows=[dict(project=r["project"], nameplate_2028_mw=hround(r["np28"]), permit_class_2028=r["cls28"]) for r in sorted(tx_rows8, key=lambda r: -r["np28"])],
+    onsite_nameplate_mw=hround(tx_np8), onsite_load_gw=hround(ld8(tx_np8), 3), onsite_by_grade={str(g): hround(v, 3) for g, v in tx_on_g.items()},
+    total_gw=hround(T_low8, 3), share=hround(T_low8 / tot8, 4), documented_gw=hround(tx_doc8, 3), documented_share_of_texas=hround(tx_doc8 / T_low8, 4),
+    share_of_all_documented=hround(tx_doc8 / g12_8, 4),
+    multi_site_rows=dict(nameplate_mw=hround(nost_np8), texas_share_of_rows_with_a_state=hround(tx_frac8, 4), texas_load_gw=hround(sum(tx_multi_g.values()), 3)),
+    total_high_gw=hround(T_high8, 3), share_high=hround(T_high8 / tot8, 4), semianalysis_share=TXI["semianalysis_share"], semianalysis_gw=hround(T_sa8, 2),
+    permit_stop_nameplate_mw=hround(nopermit8), freeze_cases=tx_cases8, chances_from="sites/out/texas_freeze_2028.json" if txf_ok else None,
     stored_model_cases=dict(texas_freeze=stored8("texas_freeze"), ercot_pause_mid2027=stored8("ercot_pause_mid2027")))
 evidence8 = dict(
     about="Grades of evidence for the model's 2028 power switched on. GW of facility power. Classes set by hand [E]. A document with no year, or with load by the end of 2028 (not by year), counts only for the part that is left after the model's 2027 number in its region.",
-    grades=grades8, grid_by_region=grid_ev8, grid_with_no_document_gw=round(g4_grid_nodoc8 / 1000.0, 3), median_difference_gw=round(median_diff8 / 1000.0, 3),
-    total_median_difference_gw=round(total_diff8 / 1000.0, 3), onsite_by_permit_class=onsite_cls8,
-    onsite_rows=[dict(project=r["project"], state=r["state"], nameplate_2028_mw=round(r["np28"]), permit_class_2028=r["cls28"], why=r["why28"]) for r in perm_rows],
-    pjm=dict(filed_peak_increase_2028_mw=f28, filed_as_capacity_2028_gw=round(pjm_doc8, 2), peak_use=PJ["u_peak"][1],
+    grades=grades8, grid_by_region=grid_ev8, grid_with_no_document_gw=hround(g4_grid_nodoc8 / 1000.0, 3), median_difference_gw=hround(median_diff8 / 1000.0, 3),
+    total_median_difference_gw=hround(total_diff8 / 1000.0, 3), onsite_by_permit_class=onsite_cls8,
+    onsite_rows=[dict(project=r["project"], state=r["state"], nameplate_2028_mw=hround(r["np28"]), permit_class_2028=r["cls28"], why=r["why28"]) for r in perm_rows],
+    pjm=dict(filed_peak_increase_2028_mw=f28, filed_as_capacity_2028_gw=hround(pjm_doc8, 2), peak_use=PJ["u_peak"][1],
              basis="The 2028 increase in the filed summer peak, divided by the peak use. The filings stop at 2028, thus the 2029 increase is taken as equal to the 2028 increase [E]."),
     breakeven=dict(simple=need8(be8), path_scaled=need8(be8_path), chips_at_capacity=need8(be8_cap),
                    basis="simple: the base case with power switched on changed in 2028 alone. path_scaled and chips_at_capacity: recon/out/recon.json, breakeven_power (the whole power path scaled; chips from our model, or chips at the capacity of the supply chain)."),
-    outside_median_gw=round(out_med8, 1), outside_range_gw=t28["outside_range"], outside_views=[dict(id=r["id"], publisher=r["publisher"], mid_gw=r["mid"]) for r in used28],
-    chance_chips_limit_2028=dict(inside_view=G["weighted"]["2028"], reconciled=round(p_rec8, 3)), texas=tx8,
+    outside_median_gw=hround(out_med8, 1), outside_range_gw=t28["outside_range"], outside_views=[dict(id=r["id"], publisher=r["publisher"], mid_gw=r["mid"]) for r in used28],
+    chance_chips_limit_2028=dict(inside_view=G["weighted"]["2028"], reconciled=hround(p_rec8, 3)), texas=tx8,
     model=dict(grid=MODEL[Y8]["grid"], onsite=MODEL[Y8]["onsite"], total=MODEL[Y8]["total"], overbuild=ob28, chip_us=b28["chip_us"], power_ai=b28["power_ai"], ai_share=b28["ai_share"]))
 out = dict(about="Named-site ledger. Facility MW added in each calendar year, against gap model v4.11 (base case).", tracker_pull_date=pull,
            sites_in_tracker=len(dc), changes_since_model_pull=changes, summary=summary, lines=lines, regions=regions, onsite_equipment_view=equip_view,
            tracker_steps_by_half_year_mw=halves, lab_chain_campuses=ws18, evidence_2027=evidence,
-           breakeven_2027=dict(power_switched_on_gw=round(breakeven, 1), base_gw=b27["total_on"][1], chips_gw=b27["chip_us"][1], usable_power_gw=b27["power_ai"][1]),
+           breakeven_2027=dict(power_switched_on_gw=hround(breakeven, 1), base_gw=b27["total_on"][1], chips_gw=b27["chip_us"][1], usable_power_gw=b27["power_ai"][1]),
            evidence_2028=evidence8,
-           breakeven_2028=dict(power_switched_on_gw=round(be8, 1), path_scaled_gw=be8_path, chips_at_capacity_gw=be8_cap, base_gw=b28["total_on"][1],
+           breakeven_2028=dict(power_switched_on_gw=hround(be8, 1), path_scaled_gw=be8_path, chips_at_capacity_gw=be8_cap, base_gw=b28["total_on"][1],
                                chips_gw=b28["chip_us"][1], usable_power_gw=b28["power_ai"][1]),
            on_time_base_rates=(dict(
                source="sites/out/arrival_base_rates.json (sites/arrival_rates.py; rates and sources in sites/inputs/arrival_base_rates.json)",
@@ -455,7 +472,7 @@ cols = ["kind", "name", "state", "region", "buyer", "supply", "supply_note", "ad
 with open(f"{out_dir}/site_ledger.tsv", "w", encoding="utf-8") as fo:
     fo.write("\t".join(cols) + "\n")
     for r in rows:
-        o = lambda v: "" if v is None else str(round(v))
+        o = lambda v: "" if v is None else str(hround(v))
         fo.write("\t".join([r["kind"], r["name"], r["state"], r["region"], r["buyer"], r["supply"], r["supply_note"], o(r["add"][2026]), o(r["add"][2027]),
                             o(r["add"][2028]), r["date_2027"], o(r["exp_2027"]), o(r["np_2027"]), r["permit"], r["basis"], r["note"]]) + "\n")
 
@@ -505,7 +522,7 @@ t_on = table(["On-site power in 2027", "Nameplate, GW", "Load, GW", "Share"],
      ["Long tail, no names", gw(e27["tail"]), gw(e27["tail"] / E["overbuild_ratio"]), pct(e27["tail"], E["nameplate_sum_mw"])],
      ["Sum of the project list (medians)", gw(E["nameplate_sum_mw"]), gw(E["nameplate_sum_mw"] / E["overbuild_ratio"]), "100%"]], num=(1, 2, 3))
 SHORT = {"OpenAI and its cloud partners": "OpenAI chain", "Anthropic (Amazon, Google, Fluidstack)": "Anthropic chain", "SpaceX (xAI)": "xAI"}
-def cell_mw(v): return "" if v is None or abs(v) < 0.5 else f"{round(v):,}".replace("-", "−")
+def cell_mw(v): return "" if v is None or abs(v) < 0.5 else f"{hround(v):,}".replace("-", "−")
 def led(kind, head, f, num):
     return table(head, [f(r) for r in rows if r["kind"] == kind and any(abs(r["add"][y]) >= 0.5 for y in YEARS)], num=num)
 bold27 = lambda r: f"<b>{cell_mw(r['add'][2027])}</b>"
@@ -528,8 +545,8 @@ H = halves
 EV = evidence; GR = EV["grades"]; BE = EV["breakeven"]; TX = EV["texas"]; CC = EV["cross_checks"]; OC = EV["onsite_by_permit_class"]
 GC = {1: "#0f4a96", 2: "#2370cd", 3: "#519ced", 4: "#84b9f3"}; GT = {1: "#fff", 2: "#fff", 3: "#191919", 4: "#191919"}      # one hue, dark = strong evidence
 GN = {1: "Grade 1: site and date", 2: "Grade 2: firm contract and date", 3: "Grade 3: document with no 2027 date", 4: "Grade 4: no document"}
-scale = max(grid_p50, on_p50, MODEL[2028]["grid"][1], MODEL[2028]["onsite"][1]); g12 = GR[1]["total_gw"] + GR[2]["total_gw"]   # one scale for the 2027 and 2028 charts
-def n0(v): return f"{round(v):,}"
+scale = max(grid_p50, on_p50, MODEL[2028]["grid"][1], MODEL[2028]["onsite"][1]); g12 = unr(GR[1]["total_gw"]) + unr(GR[2]["total_gw"])   # one scale for the 2027 and 2028 charts
+def n0(v): return f"{hround(v):,}"
 def rg(v, nd=1): return hu(v[0], nd) if abs(v[0] - v[1]) < 1e-9 else f"{hu(v[0], nd)} to {hu(v[1], nd)}"
 def rp(v): return f"{hu(100 * v[0], 0)}%" if abs(v[0] - v[1]) < 1e-9 else f"{hu(100 * v[0], 0)}% to {hu(100 * v[1], 0)}%"
 def link(u, t="Source"): return f'<a href="{esc(u)}">{t}</a>'
@@ -583,6 +600,8 @@ if nck_ok:
         [[k, rng(NR[k]["2027"]["model_gw"]), hu(NR[k]["2027"]["nerc_as_capacity_gw"]), pct(NR[k]["2027"]["share_needed"], 1), DOCK[NR[k]["2027"]["kind"]]] for k in REGIONS]
         + [["<b>All seven</b>", f"<b>{hu(NT['all_regions']['model_p50_sum_gw'])}</b>", f"<b>{hu(NT['all_regions']['nerc_as_capacity_gw'])}</b>", f"<b>{pct(NT['all_regions']['share_needed'], 1)}</b>", ""]], num=(1, 2, 3))
     def _p(r, y, k): return pct(r[str(y)][k], 1)
+    # WP110: the base run's values are the model's stored values; one on a rounding edge (0.645) shows one decimal
+    def _p0(y, k): return pcs(NB0[str(y)][k], NCK['bear']['stored'][str(y)][k])
     _a, _b = pct(NDP['SERC']['2027']['model_as_share'], 1), pct(NDP['WECC']['2027']['model_as_share'], 1)
     _dcm = f"The model's numbers are {_a} of these parts in both regions" if _a == _b else f"The model's numbers are {_a} and {_b} of these parts"
     sec3d = (f"<h3>3d. A dated check for every region: NERC's forecast of peak demand</h3>"
@@ -597,8 +616,8 @@ if nck_ok:
              f"{_dcm} ({hu(NDP['SERC']['2027']['as_capacity_gw'])} and {hu(NDP['WECC']['2027']['as_capacity_gw'])} GW). NERC gives no data-center split for SPP, where the model needs {pct(NR['SPP']['2027']['share_needed'], 1)} of the growth, and {pct(NR['SPP']['2027']['share_needed_p90'], 1)} at its P90.</li>"
              f"<li><b>Later reports moved up in SERC and the West.</b> NERC's winter forecasts for 2026/27 are {pct(NF['SERC']['winter_change_share'], 1)} (SERC), {pct(NF['WECC']['winter_change_share'], 1)} (WECC) and {pct(NF['SPP']['winter_change_share'], 1)} (SPP) above the winter before. In May, NERC's summer 2026 forecast for SPP was {gw(-NF['SPP']['summer_2026_sra_less_ltra_mw'], 2)} GW below January's. NERC: changes in models and methods also move these numbers.</li>"
              f"<li><b>Bear case [E].</b> If data centers are only {pct(NCK['bear']['dc_share'], 1)} of NERC's growth in the regions with no dated document, the model's power falls by {hu(NBC['2027']['cut_gw'])} GW in 2027 (to {hu(NB1['2027']['total_on'][1])} GW) and by {hu(NBC['2028']['cut_gw'])} GW in 2028 (WECC and SPP; SERC has a dated document for 2028). "
-             f"The chance that chips are the limit in 2027 falls from {_p(NB0, 2027, 'base_p')} to {_p(NB1, 2027, 'base_p')} in the base case, from {_p(NB0, 2027, 'inside_view')} to {_p(NB1, 2027, 'inside_view')} in the inside view and from {_p(NB0, 2027, 'reconciled')} to {_p(NB1, 2027, 'reconciled')} in the reconciled view. "
-             f"In 2028: {_p(NB0, 2028, 'base_p')} to {_p(NB1, 2028, 'base_p')}, {_p(NB0, 2028, 'inside_view')} to {_p(NB1, 2028, 'inside_view')}, and {_p(NB0, 2028, 'reconciled')} to {_p(NB1, 2028, 'reconciled')}. "
+             f"The chance that chips are the limit in 2027 falls from {_p0(2027, 'base_p')} to {_p(NB1, 2027, 'base_p')} in the base case, from {_p0(2027, 'inside_view')} to {_p(NB1, 2027, 'inside_view')} in the inside view and from {_p0(2027, 'reconciled')} to {_p(NB1, 2027, 'reconciled')} in the reconciled view. "
+             f"In 2028: {_p0(2028, 'base_p')} to {_p(NB1, 2028, 'base_p')}, {_p0(2028, 'inside_view')} to {_p(NB1, 2028, 'inside_view')}, and {_p0(2028, 'reconciled')} to {_p(NB1, 2028, 'reconciled')}. "
              f"2027 power stays above the break-even of {hu(breakeven)} GW (section 6). "
              f"This case is harder than NERC's own reading: NERC says new data centers account for most of the growth in North American demand over its ten years (2025 assessment, Executive Summary) [F].</li>"
              f"<li><b>Grades do not change.</b> {_and(und27)} stay in grade 3: NERC's forecast has a year, but it does not count data centers alone and it is not a contract.</li></ul>")
@@ -770,7 +789,11 @@ if arr_ok:
         return hu(v, 2) if round(v * 100) % 10 == 5 else hu(v)
     def py(c, y, k="blend"): return c[str(y)]["p_year"][k]
     def pk(c, y, k="blend"): return c[str(y)]["p_counting_stocks"][k]
-    def p0(v): return f"{hu(100 * v, 0)}%"
+    def p0(v):
+        """Percent, half-up; one decimal when the stored share sits on a rounding edge (0.355 shows as 35.5%), as the
+        doc's rule says (WP105)."""
+        d = Decimal(repr(float(v))) * 100
+        return f"{hq(d, Decimal(1).scaleb(-1 if d % 1 == Decimal('0.5') else 0))}%"
     def bar27(lo, hi): return "below this bar" if hi < breakeven else ("around this bar" if lo < breakeven else "above this bar")
     def bar28(lo, hi): return "below this bar" if hi < BS["power_switched_on_gw"] else ("around this bar" if lo < BP_["power_switched_on_gw"] else "above this bar")
     box_br27 = (f" If each grade arrives at the rate that 2025–2026 projects kept, 2027 gets {hu(pw(BM, 2027))} GW ({hu(pw(BL, 2027))} to {hu(pw(BH, 2027))} GW), "
@@ -802,11 +825,11 @@ if arr_ok:
           hu(c["2027"]["idle_chips_end"][1]), hu(c["2028"]["idle_chips_end"][1])] for c in ARR["cases"]], num=(1, 2, 3, 4, 5, 6, 7))
     # chart: one panel for each year, the same scale; our model, the base rates, the reconciled mix and the outside views
     RSC = 80.0; C_OURS, C_BR, C_MIX, C_OUT = "#257de0", "#f47230", "#00b894", "#666666"
-    def rx(v): return f"{100 * v / RSC:.2f}%"
+    def rx(v): return f"{hfmt(100 * v / RSC, 2)}%"
     def rmk(dot, color, lo=None, hi=None, band=False, tip=""):
         m = ""
         if lo is not None:
-            m += f'<div class={"rb" if band else "rw"} style="left:{rx(lo)};width:{100 * (hi - lo) / RSC:.2f}%;background:{color}" title="{esc(tip)}"></div>'
+            m += f'<div class={"rb" if band else "rw"} style="left:{rx(lo)};width:{hfmt(100 * (hi - lo) / RSC, 2)}%;background:{color}" title="{esc(tip)}"></div>'
         return m + (f'<div class=rd style="left:{rx(dot)};background:{color}" title="{esc(tip)}"></div>'
                     f'<span class="rv{" l" if dot / RSC > 0.85 else ""}" style="left:{rx(dot)}">{hu(dot, 2) if round(dot * 100) % 10 == 5 else hu(dot)}</span>')
     def rrow(label, marks): return f'<div class=br><div class=bl>{label}</div><div class=bt><div class=rl>{marks}</div></div></div>'
@@ -818,7 +841,7 @@ if arr_ok:
                  + "".join(rrow(esc(chn(o)), rmk(o["mid"], C_OUT, tip=f"{onm(o)}, {y}: {hu(o['mid'])} GW, on our basis")) for o in sorted(used, key=lambda o: o["mid"])))
         ticks_ = "".join(f'<span style="left:{100 * t / RSC:.2f}%">{t}</span>' for t in range(0, int(RSC) + 1, 10))
         return (f'<p class=sub style="margin:12px 0 0"><b>{y}</b>. Break-even: {be} GW (dashed line).</p><div class=pn>'
-                f'<div class=rk style="left:calc(var(--lw) + (100% - var(--lw)) * {(BS["power_switched_on_gw"] if y == 2028 else breakeven) / RSC:.4f})"></div>'
+                f'<div class=rk style="left:calc(var(--lw) + (100% - var(--lw)) * {hfmt((BS["power_switched_on_gw"] if y == 2028 else breakeven) / RSC, 4)})"></div>'
                 f'{rows_}<div class=br><div class=bl></div><div class="bt ax">{ticks_}</div></div></div>')
     chart_br = ('<div class=ch><div class=lg>'
                 f'<span><i style="background:{C_OURS};border-radius:50%"></i>Our model: median, and P10 to P90</span>'
@@ -976,12 +999,12 @@ for y in YEARS: print(y, "lines", json.dumps(lines[y]))
 print("regions 2027:", json.dumps({k: (v["model_grid_gw"][1], v["named_grid_mw"], v["named_both_mw"], v["share"], v["sites"]) for k, v in regions[2027].items()}))
 print("regions 2026:", json.dumps({k: (v["model_grid_gw"][1], v["named_grid_mw"], v["named_both_mw"], v["share"]) for k, v in regions[2026].items()}))
 print("on-site equipment 2027:", json.dumps(equip_view[2027]))
-print("half-years:", halves, "| lab chains:", ws18, "| break-even 2027 GW:", round(breakeven, 1))
+print("half-years:", halves, "| lab chains:", ws18, "| break-even 2027 GW:", hround(breakeven, 1))
 print("rows:", len(rows), collections.Counter(r["kind"] for r in rows))
 print("evidence 2027, GW by grade:", json.dumps(grades))
 print("on-site by permit class:", json.dumps({c: (v["project_list_nameplate_mw"], v["share"], v["load_gw"], v["permits_found_mw"]) for c, v in onsite_cls.items()}))
-print("PJM filed peak increase MW:", f27, f28, "| as capacity in 2027, GW:", [round(x, 2) for x in pjm_doc], "| break-even:", json.dumps(evidence["breakeven"]), "| Texas:", json.dumps(evidence["texas"]))
-print("evidence 2028, GW by grade:", json.dumps(grades8), "| grades 1+2:", round(g12_8, 2), "| break-even 2028:", json.dumps(evidence8["breakeven"]),
-      "| outside median:", round(out_med8, 1), "| chance chips limit 2028:", json.dumps(evidence8["chance_chips_limit_2028"]))
+print("PJM filed peak increase MW:", f27, f28, "| as capacity in 2027, GW:", [hround(x, 2) for x in pjm_doc], "| break-even:", json.dumps(evidence["breakeven"]), "| Texas:", json.dumps(evidence["texas"]))
+print("evidence 2028, GW by grade:", json.dumps(grades8), "| grades 1+2:", hround(g12_8, 2), "| break-even 2028:", json.dumps(evidence8["breakeven"]),
+      "| outside median:", hround(out_med8, 1), "| chance chips limit 2028:", json.dumps(evidence8["chance_chips_limit_2028"]))
 print("grid 2028 by region:", json.dumps({k: (v["kind"], v["model_gw"][1], v["named_counted_mw"], v["no_named_site_mw"], v["document_gw"], v["above_the_documents_mw"]) for k, v in grid_ev8.items()}))
 print("on-site 2028 by class:", json.dumps({c: (v["project_list_nameplate_mw"], v["share"], v["load_gw"]) for c, v in onsite_cls8.items()}))

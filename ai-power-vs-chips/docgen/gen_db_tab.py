@@ -5,6 +5,9 @@ Writes <out_dir>/db_tab.md. Run it after build_catalog.py, check_access.sh and
 build_audit_2027_2028.py.
 """
 import json, os, sys
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 HERE=(sys.argv[1].rstrip('/')+'/') if len(sys.argv)>1 else './'
 C=json.load(open(ROOT+'catalog/out/catalog.json'))
@@ -12,7 +15,7 @@ A=json.load(open(ROOT+'catalog/out/audit_2027_2028.json'))
 LG=json.load(open(ROOT+'catalog/out/bottleneck_ledger.json'))
 from decimal import Decimal, ROUND_HALF_UP
 def hu(v, nd=0):
-    return str(Decimal(repr(float(v))).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+    return str(hq(Decimal(repr(float(v))), Decimal(1).scaleb(-nd)))
 def pc(x, nd=0):
     """Percent, half-up; a value exactly on a rounding edge (0.325) shows one more decimal (32.5%)."""
     v = Decimal(repr(float(x))) * 100

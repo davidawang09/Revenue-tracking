@@ -33,10 +33,13 @@ supply/grid/room_2029_2030.py (about 2 minutes). Needs pdftotext (poppler-utils)
 """
 import json, os, re, subprocess, sys, time
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
-def r(x, n=1): return float(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
+def r(x, n=1): return hround(float(x), n)  # WP109: half-up with the tie rule (lib/hround.py)
 def edge(v, n):
     """Round half-up once from the raw value (float noise cleared at 9 decimals); a value on a rounding edge shows one more decimal."""
     s = r(v, 9)

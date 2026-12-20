@@ -22,6 +22,9 @@ directory, each DOE quote is checked against its saved page. Writes the JSON and
 import sys, os, re, json, html, subprocess
 from decimal import Decimal, ROUND_HALF_UP
 import pandas as pd
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_p, out_p, nerc_p, pjm_p, ms_p, eia_inp_p, eia_dir = sys.argv[1:8]
 nerc_dir = sys.argv[8] if len(sys.argv) > 8 else None
@@ -35,7 +38,7 @@ TOL = 1e-9
 
 
 def q(x, nd=1):
-    return float(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(repr(float(x))), Decimal(1).scaleb(-nd)))
 
 
 def gwf(x, nd=1):
@@ -132,11 +135,11 @@ for o in I["orders"]:
         if pd.notna(y5) and y5 * 12 + ((n5 if pd.notna(n5) else 6) - 1) < CUT:
             pre += float(m26.at[k, "SMW"])
     ORD[o["id"]] = dict(name=o["name"], region=EXPECT_REGION[o["nerc_area"]], nerc_area=o["nerc_area"], counted=o["counted"], units=len(keys),
-                        nameplate_mw=round(float(a["MW"].sum()), 1), summer_mw=round(float(a["SMW"].sum()), 1), winter_mw=round(float(a["WMW"].sum()), 1),
-                        dated_before_summer_2026_on_2025_list_mw=round(pre, 1),
+                        nameplate_mw=hround(float(a["MW"].sum()), 1), summer_mw=hround(float(a["SMW"].sum()), 1), winter_mw=hround(float(a["WMW"].sum()), 1),
+                        dated_before_summer_2026_on_2025_list_mw=hround(pre, 1),
                         listed_retirement_2025=sorted({f"{int(y)}-{int(n):02d}" for y, n in zip(b["ry"], b["rm"]) if pd.notna(y) and pd.notna(n)}),
                         listed_retirement_2026=sorted({f"{int(y)}-{int(n):02d}" for y, n in zip(a["ry"], a["rm"]) if pd.notna(y) and pd.notna(n)}),
-                        moved_later_mw=round(sum(w for w, s in shift if s > 0), 1), moved_months_mw_weighted=round(sum(w * s for w, s in shift if s > 0) / max(1e-9, sum(w for w, s in shift if s > 0)), 2),
+                        moved_later_mw=hround(sum(w for w, s in shift if s > 0), 1), moved_months_mw_weighted=hround(sum(w * s for w, s in shift if s > 0) / max(1e-9, sum(w for w, s in shift if s > 0)), 2),
                         since=o["since"], in_force_to=o["in_force_to"], in_force_basis=o["in_force_basis"])
     if o["nerc_row"]:   # EIA's codes match NERC's Table 5 row
         assert abs(ORD[o["id"]]["nameplate_mw"] - o["nerc_row"]["nameplate_mw"]) <= 1.0 and abs(ORD[o["id"]]["winter_mw"] - o["nerc_row"]["winter_mw"]) <= 1.0, ("EIA and NERC differ", o["id"])
@@ -150,9 +153,9 @@ assert "nearly 25 gigawatts" in DQ["doe_25gw"] and "446" in DQ["co_446"] and ORD
 HELD = {}
 for r in ("MISO", "PJM", "SPP", "WECC", "SERC"):
     os_ = [v for v in ORD.values() if v["region"] == r and v["counted"]]
-    HELD[r] = dict(orders=len(os_), units=sum(v["units"] for v in os_), summer_mw=round(sum(v["summer_mw"] for v in os_), 1),
-                   dated_before_summer_2026_mw=round(sum(v["dated_before_summer_2026_on_2025_list_mw"] for v in os_), 1),
-                   moved_later_mw=round(sum(v["moved_later_mw"] for v in os_), 1))
+    HELD[r] = dict(orders=len(os_), units=sum(v["units"] for v in os_), summer_mw=hround(sum(v["summer_mw"] for v in os_), 1),
+                   dated_before_summer_2026_mw=hround(sum(v["dated_before_summer_2026_on_2025_list_mw"] for v in os_), 1),
+                   moved_later_mw=hround(sum(v["moved_later_mw"] for v in os_), 1))
 EC = I["eia_check"]
 for r, k in (("MISO", "miso_held_summer_mw"), ("PJM", "pjm_held_summer_mw"), ("WECC", "wecc_held_summer_mw")):
     assert abs(HELD[r]["summer_mw"] - EC[k]) <= EC["tolerance_mw"], ("re-read the held total", r, HELD[r]["summer_mw"])
@@ -162,7 +165,7 @@ assert HELD["SPP"]["summer_mw"] == 0.0, "SPP holds no unit under an order on EIA
 c26 = op26[op26["Technology"].fillna("").astype(str).str.contains("Coal") & (op26["region"] == "MISO") & (op26["ry"] == 2026)]
 miso_coal_2026_mw = float(c26["SMW"].sum())
 miso_coal_2026_held_mw = float(c26.loc[c26["pid"].isin(HELD_PIDS), "SMW"].sum())
-miso_coal_by_year = {str(int(y)): round(float(v), 1) for y, v in op26[op26["Technology"].fillna("").astype(str).str.contains("Coal") & (op26["region"] == "MISO")].groupby("ry")["SMW"].sum().items() if 2026 <= y <= 2030}
+miso_coal_by_year = {str(int(y)): hround(float(v), 1) for y, v in op26[op26["Technology"].fillna("").astype(str).str.contains("Coal") & (op26["region"] == "MISO")].groupby("ry")["SMW"].sum().items() if 2026 <= y <= 2030}
 assert miso_coal_2026_held_mw / miso_coal_2026_mw > 0.99, "re-read: the held units are all of MISO's coal dated to retire in 2026"
 
 # new firm units at the held plants (shared grid, new since October 2025, dated by July 2030)
@@ -176,7 +179,7 @@ pl26["firm"] = pl26["Technology"].fillna("").astype(str).map(lambda t: any(x in 
 pm = pd.to_numeric(pl26["Planned Operation Year"], errors="coerce") * 12 + pd.to_numeric(pl26["Planned Operation Month"], errors="coerce").fillna(6) - 1
 SM = I["summer_month"]
 new_same = pl26[pl26["pid"].isin(HELD_PIDS) & ~pl26["key"].isin(set(pl25["key"])) & pl26["firm"] & ~pl26["dedicated"] & (pm <= 2030 * 12 + SM - 1)]
-SAME = {r: round(float(new_same.loc[new_same["region"] == r, "SMW"].sum()), 1) for r in ("MISO", "PJM", "SPP")}
+SAME = {r: hround(float(new_same.loc[new_same["region"] == r, "SMW"].sum()), 1) for r in ("MISO", "PJM", "SPP")}
 assert abs(SAME["MISO"] - EC["miso_same_plant_new_mw"]) <= EC["tolerance_mw"] and SAME["PJM"] == 0.0 and SAME["SPP"] == 0.0, ("re-read the same-plant units", SAME)
 pl26.drop(columns=["Entity Name", "Plant Name"], inplace=True)
 op26.drop(columns=["Plant Name"], inplace=True, errors="ignore")
@@ -239,7 +242,7 @@ for r in REGS:                                       # the shown add is the diff
 
 # ---------- 3. Output ----------
 def r4(x):
-    return round(float(x), 4)
+    return hround(float(x), 4)
 
 
 res = {r: {k: {"name": nm, "label": lab, "room_on_our_path_gw": {y: {p: r4(RAW[r][k][y][p]) for p in ("p50", "p90")} for y in YRS}} for k, nm, lab, _ in CASES} for r in REGS}
@@ -253,12 +256,12 @@ out = {
     "nerc_quotes": I["nerc_quotes"], "doe_quotes": I["doe_quotes"],
     "orders": ORD,
     "held_by_region": HELD,
-    "held_total_summer_gw": round(held_total, 4),
-    "miso_coal_dated_2026_on_oct_2026_list_mw": round(miso_coal_2026_mw, 1),
-    "miso_coal_dated_2026_held_share": round(miso_coal_2026_held_mw / miso_coal_2026_mw, 4),
+    "held_total_summer_gw": hround(held_total, 4),
+    "miso_coal_dated_2026_on_oct_2026_list_mw": hround(miso_coal_2026_mw, 1),
+    "miso_coal_dated_2026_held_share": hround(miso_coal_2026_held_mw / miso_coal_2026_mw, 4),
     "miso_coal_listed_to_retire_by_year_mw": miso_coal_by_year,
     "same_plant_new_firm_mw": SAME, "same_plant_new_firm_dates": same_plant_date,
-    "nerc_existing_certain_drop_since_2026_mw": {r: {y: round(DROP[r][y], 0) for y in YRS} for r in REGS},
+    "nerc_existing_certain_drop_since_2026_mw": {r: {y: hround(DROP[r][y], 0) for y in YRS} for r in REGS},
     "nerc_area": {r: {"area": AREA[r]["area"], "reference_margin": {y: AREA[r]["rml"][NY[y]] for y in YRS}} for r in REGS},
     "adds_gw": {r: {y: {k: r4(v) for k, v in ADD[r][y].items()} for y in YRS} for r in REGS},
     "cases": res,
@@ -316,4 +319,4 @@ os.makedirs(os.path.dirname(out_p), exist_ok=True)
 json.dump(out, open(out_p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 open(os.path.splitext(out_p)[0] + ".md", "w", encoding="utf-8").write(md)
 print(json.dumps({r: {k: {y: {p: q(RAW[r][k][y][p], 1) for p in ("p50", "p90")} for y in YRS} for k in RAW[r]} for r in REGS}))
-print(json.dumps({"held": HELD, "same": SAME, "drop": {r: DROP[r] for r in REGS}, "miso_2026_held_share": round(miso_coal_2026_held_mw / miso_coal_2026_mw, 4), "checked": [nerc_checked, doe_checked]}))
+print(json.dumps({"held": HELD, "same": SAME, "drop": {r: DROP[r] for r in REGS}, "miso_2026_held_share": hround(miso_coal_2026_held_mw / miso_coal_2026_mw, 4), "checked": [nerc_checked, doe_checked]}))

@@ -138,7 +138,7 @@
       ],
       "base_p": 0.922,
       "inside_view": 0.8956,
-      "reconciled": 0.5656
+      "reconciled": 0.5657
      },
      "2029": {
       "cut_gw": 1.0,
@@ -705,7 +705,7 @@
       ],
       "base_p": 0.899,
       "inside_view": 0.8696,
-      "reconciled": 0.5338
+      "reconciled": 0.5339
      },
      "2029": {
       "cut_gw": 10.0,
@@ -948,7 +948,7 @@
       ],
       "base_p": 0.878,
       "inside_view": 0.8462,
-      "reconciled": 0.5088
+      "reconciled": 0.5089
      },
      "2029": {
       "cut_gw": 16.0,
@@ -1413,7 +1413,7 @@
       ],
       "base_p": 0.737,
       "inside_view": 0.7094,
-      "reconciled": 0.4555
+      "reconciled": 0.4556
      }
     },
     {
@@ -1817,8 +1817,8 @@
        61.1
       ],
       "base_p": 0.448,
-      "inside_view": 0.424,
-      "reconciled": 0.2503
+      "inside_view": 0.4243,
+      "reconciled": 0.2504
      }
     },
     {
@@ -2099,7 +2099,7 @@
       ],
       "base_p": 0.922,
       "inside_view": 0.8956,
-      "reconciled": 0.5656
+      "reconciled": 0.5657
      },
      "2029": {
       "cut_gw": 1.0,
@@ -2666,7 +2666,7 @@
       ],
       "base_p": 0.899,
       "inside_view": 0.8696,
-      "reconciled": 0.5338
+      "reconciled": 0.5339
      },
      "2029": {
       "cut_gw": 10.0,
@@ -2909,7 +2909,7 @@
       ],
       "base_p": 0.878,
       "inside_view": 0.8462,
-      "reconciled": 0.5088
+      "reconciled": 0.5089
      },
      "2029": {
       "cut_gw": 16.0,
@@ -3379,7 +3379,7 @@
   "price_floor_for_no_change": 300.0,
   "at_cap": {
    "as_2028_29": {
-    "cleared_mw": 151882.0,
+    "cleared_mw": 151881.0,
     "payments_b": 18.7,
     "above_measured_b": 2.6,
     "ai_part_above_measured_b": 1.7

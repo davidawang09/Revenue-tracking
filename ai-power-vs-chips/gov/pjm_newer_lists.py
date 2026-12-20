@@ -27,6 +27,9 @@ Writes the JSON and a .md beside it. Feeds no model.
 import sys, os, re, json
 from decimal import Decimal, ROUND_HALF_UP
 import pandas as pd
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_p, out_p, nerc_p, eia_p, eia_inp_p, eia_dir = sys.argv[1:7]
 eit_book = sys.argv[7] if len(sys.argv) > 7 else None
@@ -36,7 +39,7 @@ E = json.load(open(eia_p, encoding="utf-8"))
 EI = json.load(open(eia_inp_p, encoding="utf-8"))
 
 def q(x, nd=1):
-    return float(Decimal(str(x)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+    return float(hq(Decimal(str(x)), Decimal(1).scaleb(-nd)))
 
 def gwf(x, nd=1):
     v = q(x, nd)
@@ -123,13 +126,13 @@ h3 = {"firm_shared_mw": float(w3["SMW"].sum()),
       "storage_mw": mw(sto_sh, lo29, mi(2029, 10))}
 assert abs(h3["firm_shared_mw"] - I["eia_check"]["pjm_h3_shared_firm_mw"]) < 0.05, h3
 assert abs(h3["firm_shared_new_since_2025_mw"] - I["eia_check"]["pjm_h3_new_since_2025_mw"]) < 0.05, h3
-h3["firm_shared_by_status_mw"] = {s: round(float(w3.loc[w3["scls"] == s, "SMW"].sum()), 1) for s in ST["order"]}
-h3["firm_shared_by_group_mw"] = {g: round(float(w3.loc[w3["group"] == g, "SMW"].sum()), 1) for g in FIRM}
+h3["firm_shared_by_status_mw"] = {s: hround(float(w3.loc[w3["scls"] == s, "SMW"].sum()), 1) for s in ST["order"]}
+h3["firm_shared_by_group_mw"] = {g: hround(float(w3.loc[w3["group"] == g, "SMW"].sum()), 1) for g in FIRM}
 slip = w3[w3["on_2025"]].copy()
 slip["y25"] = slip["key"].map(pm25) // 12
 slip["y24"] = slip["key"].map(lambda k: pm24[k] // 12 if k in pm24 else -1)
-slip_dates = {"on_2025_list_by_year_mw": {str(int(k)): round(float(v), 1) for k, v in slip.groupby("y25")["SMW"].sum().items()},
-              "on_2024_list_by_year_mw": {str(int(k)): round(float(v), 1) for k, v in slip[slip["y24"] > 0].groupby("y24")["SMW"].sum().items()}}
+slip_dates = {"on_2025_list_by_year_mw": {str(int(k)): hround(float(v), 1) for k, v in slip.groupby("y25")["SMW"].sum().items()},
+              "on_2024_list_by_year_mw": {str(int(k)): hround(float(v), 1) for k, v in slip[slip["y24"] > 0].groupby("y24")["SMW"].sum().items()}}
 slipped_each_year_mw = float(slip.loc[(slip["y24"] == 2027) & (slip["y25"] == 2028), "SMW"].sum())
 firm_by_summer = {"2029": mw(firm_sh, lo29, mi(2029, SM)), "2030_new": mw(firm_sh, mi(2029, SM + 1), mi(2030, SM))}
 firm_new_by_summer = {"2029": mw(firm_sh, lo29, mi(2029, SM), True), "2030_new": mw(firm_sh, mi(2029, SM + 1), mi(2030, SM), True)}
@@ -149,8 +152,8 @@ if eit_book:
     w = pd.read_excel(eit_book, sheet_name=0)
     w.columns = [str(c).strip() for c in w.columns]
     w = w[w["EIT Request Number"].notna()]
-    got = {"n": int(len(w)), "mwc": round(float(pd.to_numeric(w["MWC"]).sum()), 1),
-           "storage_mwc": round(float(pd.to_numeric(w.loc[w["Fuel Type"].astype(str).str.strip() == "Storage", "MWC"]).sum()), 1),
+    got = {"n": int(len(w)), "mwc": hround(float(pd.to_numeric(w["MWC"]).sum()), 1),
+           "storage_mwc": hround(float(pd.to_numeric(w.loc[w["Fuel Type"].astype(str).str.strip() == "Storage", "MWC"]).sum()), 1),
            "isd": sorted(set(pd.to_datetime(w["Requested In service date"]).dt.strftime("%Y-%m-%d")))}
     assert got["n"] == len(R) and abs(got["mwc"] - (eit_gas + eit_sto)) < 0.05 and abs(got["storage_mwc"] - eit_sto) < 0.05 and got["isd"] == ["2029-07-31"], got
     eit_check = "The workbook matches the hand-kept rows (4 requests, 2,526.8 MW of capacity rights, all for 2029-07-31)."
@@ -246,18 +249,18 @@ out = {
     "sources": I["sources"],
     "eia_oct_2026_pjm": {
         "h3_window": EI["windows"]["names"]["H3"], "h4_window": EI["windows"]["names"]["H4"],
-        "h3": {k: (round(v, 1) if isinstance(v, float) else v) for k, v in h3.items()},
+        "h3": {k: (hround(v, 1) if isinstance(v, float) else v) for k, v in h3.items()},
         "h3_units_on_earlier_lists": slip_dates,
-        "h3_slipped_a_year_on_each_list_mw": round(slipped_each_year_mw, 1),
-        "h4": {k: round(v, 1) for k, v in h4.items()},
-        "firm_shared_by_summer_mw": {k: round(v, 1) for k, v in firm_by_summer.items()},
-        "firm_shared_new_since_2025_by_summer_mw": {k: round(v, 1) for k, v in firm_new_by_summer.items()},
-        "storage_new_since_2025_by_summer_mw": {k: round(v, 1) for k, v in sto_new_by_summer.items()},
-        "firm_after_july_2029_mw": round(firm_after_july_2029, 1),
-        "not_started_share_of_h3_shared_firm": round(not_started_share, 4),
+        "h3_slipped_a_year_on_each_list_mw": hround(slipped_each_year_mw, 1),
+        "h4": {k: hround(v, 1) for k, v in h4.items()},
+        "firm_shared_by_summer_mw": {k: hround(v, 1) for k, v in firm_by_summer.items()},
+        "firm_shared_new_since_2025_by_summer_mw": {k: hround(v, 1) for k, v in firm_new_by_summer.items()},
+        "storage_new_since_2025_by_summer_mw": {k: hround(v, 1) for k, v in sto_new_by_summer.items()},
+        "firm_after_july_2029_mw": hround(firm_after_july_2029, 1),
+        "not_started_share_of_h3_shared_firm": hround(not_started_share, 4),
     },
     "nerc_pjm_tier1_mw": t1, "nerc_tier1_rise_after_2028_mw": t1_rise,
-    "eit": {"requests": len(R), "gas_mwc_mw": eit_gas, "storage_mwc_mw": eit_sto, "total_mwc_mw": round(eit_gas + eit_sto, 1),
+    "eit": {"requests": len(R), "gas_mwc_mw": eit_gas, "storage_mwc_mw": eit_sto, "total_mwc_mw": hround(eit_gas + eit_sto, 1),
             "requested_in_service": "2029-07-31", "workbook_check": eit_check, "overlap_with_eia": I["eit"]["overlap_with_eia"]["value"]},
     "rates": {"firm_not_started_12_24m": r1_firm, "storage_not_started_12_24m": r1_sto,
               "firm_not_started_two_years_on": r2_firm, "storage_not_started_two_years_on": r2_sto,

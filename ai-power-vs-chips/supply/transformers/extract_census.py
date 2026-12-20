@@ -18,6 +18,9 @@ import os
 import sys
 
 import openpyxl
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 
 def m3_series(path, code):
@@ -57,11 +60,11 @@ def main(m3_dir, ft_dir, out_path):
         no = [v for v in m3["new_orders"][ys] if v is not None]
         uo = [v for v in m3["unfilled_orders"][ys] if v is not None]
         ann[ys] = dict(months=len(sh), shipments_sum=sum(sh), new_orders_sum=sum(no),
-                       shipments_monthly_avg=round(sum(sh) / len(sh), 1),
-                       new_orders_monthly_avg=round(sum(no) / len(no), 1),
+                       shipments_monthly_avg=hround(sum(sh) / len(sh), 1),
+                       new_orders_monthly_avg=hround(sum(no) / len(no), 1),
                        unfilled_orders_last=uo[-1],
-                       backlog_months_last=round(uo[-1] / (sum(sh[-3:]) / 3), 2),
-                       book_to_bill=round(sum(no) / sum(sh), 3))
+                       backlog_months_last=hround(uo[-1] / (sum(sh[-3:]) / 3), 2),
+                       book_to_bill=hround(sum(no) / sum(sh), 3))
     jan_oct = {}
     for y in (2025, 2026):
         sh = m3["shipments"][str(y)][:10]
@@ -71,8 +74,8 @@ def main(m3_dir, ft_dir, out_path):
         series="35C Electrical equipment (NAICS 3353)",
         annual=ann,
         jan_oct=jan_oct,
-        shipments_growth_jan_oct_2026=round(jan_oct["2026"]["shipments"] / jan_oct["2025"]["shipments"] - 1, 4),
-        new_orders_growth_jan_oct_2026=round(jan_oct["2026"]["new_orders"] / jan_oct["2025"]["new_orders"] - 1, 4),
+        shipments_growth_jan_oct_2026=hround(jan_oct["2026"]["shipments"] / jan_oct["2025"]["shipments"] - 1, 4),
+        new_orders_growth_jan_oct_2026=hround(jan_oct["2026"]["new_orders"] / jan_oct["2025"]["new_orders"] - 1, 4),
         unfilled_oct_2026=m3["unfilled_orders"]["2026"][9],
         unfilled_oct_2025=m3["unfilled_orders"]["2025"][9],
         unfilled_dec_2019=m3["unfilled_orders"]["2019"][11],
@@ -107,7 +110,7 @@ def main(m3_dir, ft_dir, out_path):
         _note="Exhibit 8, imports by end-use, $ million. December releases give full-year totals.",
         annual=annual,
         latest_ytd=latest,
-        ytd_growth={n: round(v["ytd"] / v["ytd_prior_year"] - 1, 4) for n, v in latest.items()},
+        ytd_growth={n: hround(v["ytd"] / v["ytd_prior_year"] - 1, 4) for n, v in latest.items()},
     )
     with open(out_path, "w") as f:
         json.dump(res, f, indent=1)

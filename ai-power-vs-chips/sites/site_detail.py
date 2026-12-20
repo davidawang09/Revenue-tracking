@@ -1,6 +1,9 @@
 """Per-site and per-buyer detail for the US frontier AI campuses in Epoch's tracker.
 Usage: python3 -I site_detail.py <epoch_us_sites.tsv> <epoch dir> <site_rollup.py> <out.json>"""
 import csv, sys, json, collections
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hfmt  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 sites_tsv, edir, rollup_py, out_path = sys.argv[1:5]
 src = open(rollup_py, encoding="utf-8").read()
 ns = {}
@@ -33,9 +36,9 @@ for r in rows:
         cov += n * tdp[k] * MULT / 1e6; pk += n
     cov = min(cov, e28) if e28 else cov
     unm = max(0.0, e28 - cov)
-    chips = "; ".join(f"{k} {v[1]/1e3:.0f}k" for k, v in sorted(ch.items(), key=lambda kv: kv[1][0]))
+    chips = "; ".join(f"{k} {hfmt(v[1] / 1e3, 0)}k" for k, v in sorted(ch.items(), key=lambda kv: kv[1][0]))
     out_sites.append(dict(name=name, state=r["state"], iso=iso, group=g, owner=r["owner"], users=r["users"], energy=r["energy"],
-                          e26=e26, e27=e27, e28=e28, chips=chips, pkgs_k=round(pk/1e3), covered_mw=round(cov), unmatched_mw=round(unm)))
+                          e26=e26, e27=e27, e28=e28, chips=chips, pkgs_k=hround(pk/1e3), covered_mw=hround(cov), unmatched_mw=hround(unm)))
     for D, key in ((reg, iso), (grp, g)):
         D[key]["e26"] += e26; D[key]["add27"] += e27 - e26; D[key]["add28"] += e28 - e27; D[key]["e28"] += e28
         D[key]["covered"] += cov; D[key]["unmatched"] += unm

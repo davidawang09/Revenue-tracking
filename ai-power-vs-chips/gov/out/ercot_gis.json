@@ -2311,7 +2311,7 @@
      }
     },
     "reference_now": {
-     "room_mw": 3642.5,
+     "room_mw": 3642.4,
      "covers": {
       "p10": true,
       "p50": true,
@@ -2389,7 +2389,7 @@
    },
    "drifted": {
     "zero": {
-     "room_mw": 17775.4,
+     "room_mw": 17775.3,
      "covers": {
       "p10": true,
       "p50": true,
@@ -2401,19 +2401,19 @@
      }
     },
     "reference_now": {
-     "room_mw": 6478.4,
+     "room_mw": 6478.3,
      "covers": {
       "p10": true,
       "p50": false,
       "p90": false
      },
      "firm_mw_needed": {
-      "p50": 7.5,
-      "p90": 4330.0
+      "p50": 7.6,
+      "p90": 4330.1
      }
     },
     "reference_proposed": {
-     "room_mw": 922.5,
+     "room_mw": 922.4,
      "covers": {
       "p10": false,
       "p50": false,
@@ -2427,7 +2427,7 @@
    },
    "drifted_last_mile": {
     "zero": {
-     "room_mw": 17066.1,
+     "room_mw": 17066.0,
      "covers": {
       "p10": true,
       "p50": true,
@@ -2439,27 +2439,27 @@
      }
     },
     "reference_now": {
-     "room_mw": 5854.8,
+     "room_mw": 5854.7,
      "covers": {
       "p10": true,
       "p50": false,
       "p90": false
      },
      "firm_mw_needed": {
-      "p50": 716.8,
-      "p90": 5039.3
+      "p50": 716.9,
+      "p90": 5039.4
      }
     },
     "reference_proposed": {
-     "room_mw": 341.1,
+     "room_mw": 341.0,
      "covers": {
       "p10": false,
       "p50": false,
       "p90": false
      },
      "firm_mw_needed": {
-      "p50": 7495.6,
-      "p90": 12131.6
+      "p50": 7495.7,
+      "p90": 12131.7
      }
     }
    }
@@ -2556,7 +2556,7 @@
    },
    "drifted_last_mile": {
     "zero": {
-     "room_mw": 23404.6,
+     "room_mw": 23404.5,
      "covers": {
       "p10": true,
       "p50": true,
@@ -2568,14 +2568,14 @@
      }
     },
     "reference_now": {
-     "room_mw": 11316.7,
+     "room_mw": 11316.6,
      "covers": {
       "p10": true,
       "p50": false,
       "p90": false
      },
      "firm_mw_needed": {
-      "p50": 578.2,
+      "p50": 578.3,
       "p90": 8427.0
      }
     },
@@ -2587,8 +2587,8 @@
       "p90": false
      },
      "firm_mw_needed": {
-      "p50": 7872.9,
-      "p90": 16290.9
+      "p50": 7873.0,
+      "p90": 16291.0
      }
     }
    }
@@ -2648,7 +2648,7 @@
    },
    "drifted": {
     "zero": {
-     "room_mw": 28795.1,
+     "room_mw": 28795.0,
      "covers": {
       "p10": true,
       "p50": true,
@@ -2686,7 +2686,7 @@
    },
    "drifted_last_mile": {
     "zero": {
-     "room_mw": 28085.8,
+     "room_mw": 28085.7,
      "covers": {
       "p10": true,
       "p50": true,
@@ -2705,12 +2705,12 @@
       "p90": false
      },
      "firm_mw_needed": {
-      "p50": 2814.7,
-      "p90": 14360.3
+      "p50": 2814.8,
+      "p90": 14360.4
      }
     },
     "reference_proposed": {
-     "room_mw": 8997.8,
+     "room_mw": 8997.7,
      "covers": {
       "p10": false,
       "p50": false,
@@ -2829,16 +2829,16 @@
     "drifted_zero": 15106.6,
     "list_reference_now": 4266.0,
     "drifted_reference_now": 4266.0,
-    "drifted_last_mile_reference_now": 3642.5,
+    "drifted_last_mile_reference_now": 3642.4,
     "our_p50": 1995.0,
     "our_p90": 3095.0
    },
    "2028": {
     "list_zero": 20142.3,
-    "drifted_zero": 17775.4,
+    "drifted_zero": 17775.3,
     "list_reference_now": 8559.2,
-    "drifted_reference_now": 6478.4,
-    "drifted_last_mile_reference_now": 5854.8,
+    "drifted_reference_now": 6478.3,
+    "drifted_last_mile_reference_now": 5854.7,
     "our_p50": 6485.0,
     "our_p90": 10285.0
    },
@@ -2847,13 +2847,13 @@
     "drifted_zero": 24113.9,
     "list_reference_now": 13343.0,
     "drifted_reference_now": 11940.2,
-    "drifted_last_mile_reference_now": 11316.7,
+    "drifted_last_mile_reference_now": 11316.6,
     "our_p50": 11825.0,
     "our_p90": 18725.0
    },
    "2030": {
     "list_zero": 24790.0,
-    "drifted_zero": 28795.1,
+    "drifted_zero": 28795.0,
     "list_reference_now": 12393.1,
     "drifted_reference_now": 15914.1,
     "drifted_last_mile_reference_now": 15290.5,
@@ -2880,9 +2880,9 @@
     "on_list_mw": 2976.2,
     "not_on_list_mw": 3061.0,
     "not_on_list_with_financial_security_mw": 21.0,
-    "not_on_list_after_one_year_cancellation_rate_mw": 2484.3,
+    "not_on_list_after_one_year_cancellation_rate_mw": 2484.4,
     "new_thermal_already_in_drift_mw": 145.3,
-    "left_after_drift_mw": 2339.0,
+    "left_after_drift_mw": 2339.1,
     "firm_beyond_signed_gas_mw": {
      "p50": 0.0,
      "p90": 1991.0
@@ -2893,12 +2893,12 @@
     "on_list_mw": 6209.1,
     "not_on_list_mw": 5093.7,
     "not_on_list_with_financial_security_mw": 21.0,
-    "not_on_list_after_one_year_cancellation_rate_mw": 4134.0,
+    "not_on_list_after_one_year_cancellation_rate_mw": 4134.2,
     "new_thermal_already_in_drift_mw": 2191.6,
-    "left_after_drift_mw": 1942.4,
+    "left_after_drift_mw": 1942.6,
     "firm_beyond_signed_gas_mw": {
      "p50": 0.0,
-     "p90": 5775.3
+     "p90": 5775.1
     }
    },
    "2030": {
@@ -2906,12 +2906,12 @@
     "on_list_mw": 6209.1,
     "not_on_list_mw": 6367.7,
     "not_on_list_with_financial_security_mw": 21.0,
-    "not_on_list_after_one_year_cancellation_rate_mw": 5168.0,
+    "not_on_list_after_one_year_cancellation_rate_mw": 5168.3,
     "new_thermal_already_in_drift_mw": 5899.6,
-    "left_after_drift_mw": -731.6,
+    "left_after_drift_mw": -731.3,
     "firm_beyond_signed_gas_mw": {
-     "p50": 2837.0,
-     "p90": 14382.6
+     "p50": 2836.8,
+     "p90": 14382.4
     }
    }
   },

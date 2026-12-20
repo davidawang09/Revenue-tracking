@@ -14,6 +14,9 @@ import datetime as dt
 import json
 import math
 import os
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -38,15 +41,15 @@ YEARS = ("2028", "2029", "2030")
 
 
 def r1(x):
-    return None if x is None else round(x + 0.0, 1)
+    return None if x is None else hround(x + 0.0, 1)
 
 
 def r2(x):
-    return None if x is None else round(x + 0.0, 2)
+    return None if x is None else hround(x + 0.0, 2)
 
 
 def r3(x):
-    return None if x is None else round(x + 0.0, 3)
+    return None if x is None else hround(x + 0.0, 3)
 
 
 # ---------- CDS-implied default chance [E] ----------

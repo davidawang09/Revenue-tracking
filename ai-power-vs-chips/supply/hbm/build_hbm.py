@@ -26,6 +26,9 @@ import math
 import sys
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 N = 20000
 rng = np.random.default_rng(20261211)
@@ -39,7 +42,7 @@ def tri(r):
 
 
 def pct(x, q=(10, 50, 90), nd=2):
-    return [round(float(v), nd) for v in np.percentile(x, q)]
+    return [hround(float(v), nd) for v in np.percentile(x, q)]
 
 
 def from_p10_p50_p90(p, z):
@@ -225,8 +228,8 @@ def main(plan_path, inp_path, out_path):
     by_product = []
     for n, p in sorted(prods.items(), key=lambda kv: -kv[1]["content_eb"]):
         row = {"product": n, "vendor": p["vendor"], "units_m": p["units_m"], "hbm_gb": p["hbm_gb"],
-               "content_eb": round(p["content_eb"], 3), "facility_gw": p["facility_gw"],
-               "gb_per_facility_kw": round(p["gb_per_kw"], 1), "switchable_to_8hi": n in sw_names}
+               "content_eb": hround(p["content_eb"], 3), "facility_gw": p["facility_gw"],
+               "gb_per_facility_kw": hround(p["gb_per_kw"], 1), "switchable_to_8hi": n in sw_names}
         if "hbm_gb_ws2" in p:
             row["hbm_gb_ws2"] = p["hbm_gb_ws2"]
         by_product.append(row)
@@ -234,27 +237,27 @@ def main(plan_path, inp_path, out_path):
     by_maker = {}
     for m, d in maker.items():
         by_maker[m] = {
-            "share_2026_p50": round(float(np.median(shares26[m])), 3),
+            "share_2026_p50": hround(float(np.median(shares26[m])), 3),
             "eb_2026_p10_p50_p90": pct(d["eb26"]),
-            "wafers_k_2026_p50": round(float(np.median(d["w26"])), 0),
-            "wafers_k_2027_p50": round(float(np.median(d["w27"])), 0),
-            "bits_per_wafer_change_p50": round(float(np.median(d["bpw"])), 3),
+            "wafers_k_2026_p50": hround(float(np.median(d["w26"])), 0),
+            "wafers_k_2027_p50": hround(float(np.median(d["w27"])), 0),
+            "bits_per_wafer_change_p50": hround(float(np.median(d["bpw"])), 3),
             "bit_growth_p10_p50_p90": pct(d["growth"]),
             "eb_2027_p10_p50_p90": pct(d["eb27"]),
-            "share_2027_p50": round(float(np.median(d["eb27"] / supply27)), 3),
+            "share_2027_p50": hround(float(np.median(d["eb27"] / supply27)), 3),
         }
 
     out = {
         "basis": {"draws": N, "seed": 20261211, "eb": "1e9 GB",
                   "ws2_plan": "supply/accelerators/out/plan_2027.json",
-                  "vr300_spec_change_eb_removed_p50": round(vr_cut_eb, 3)},
+                  "vr300_spec_change_eb_removed_p50": hround(vr_cut_eb, 3)},
         "anchors_2026": {
             "sa_hbm_demand_eb_p10_p50_p90": pct(sa_hbm_demand26),
-            "dram_demand_eb_2026": round(dram_demand26, 1),
+            "dram_demand_eb_2026": hround(dram_demand26, 1),
             "tf_hbm_supply_eb_p10_p50_p90": pct(tf_hbm_supply26),
             "supply_2026_eb_p10_p50_p90": pct(supply26),
-            "trade_ratio_wafer_per_bit_vs_dram_2026": round(trade26, 2),
-            "trade_ratio_wafer_per_bit_vs_dram_2027": round(trade27, 2),
+            "trade_ratio_wafer_per_bit_vs_dram_2026": hround(trade26, 2),
+            "trade_ratio_wafer_per_bit_vs_dram_2027": hround(trade27, 2),
         },
         "bridge_2026": {
             "inside_counted_accelerators_eb_p10_p50_p90": pct(inside26),
@@ -263,15 +266,15 @@ def main(plan_path, inp_path, out_path):
             "inventory_build_eb_p10_p50_p90": pct(inv26),
             "residual_eb_p10_p50_p90": pct(residual26),
             "residual_as_share_of_counted_p10_p50_p90": pct(residual26 / c26),
-            "counted_share_of_shipments_p50": round(float(np.median(inside26 / supply26)), 3),
+            "counted_share_of_shipments_p50": hround(float(np.median(inside26 / supply26)), 3),
         },
         "supply_2027": {
             "by_maker": by_maker,
             "total_eb_p10_p50_p90": pct(supply27),
             "growth_p10_p50_p90": pct(supply_growth),
             "trendforce_check_growth": inp["check_tf_growth_2027"],
-            "p_growth_within_trendforce_range": round(float(np.mean((supply_growth >= 1.5) & (supply_growth <= 1.6))), 3),
-            "implied_dram_bit_growth_from_tf_shares_p50": round(float(np.median(supply_growth)) / (a["tf_hbm_share_of_dram_bits_2027"] / a["tf_hbm_share_of_dram_bits_2026"]) - 1, 3),
+            "p_growth_within_trendforce_range": hround(float(np.mean((supply_growth >= 1.5) & (supply_growth <= 1.6))), 3),
+            "implied_dram_bit_growth_from_tf_shares_p50": hround(float(np.median(supply_growth)) / (a["tf_hbm_share_of_dram_bits_2027"] / a["tf_hbm_share_of_dram_bits_2026"]) - 1, 3),
         },
         "need_2027": {
             "accelerator_content_eb_p10_p50_p90": pct(content27),
@@ -282,9 +285,9 @@ def main(plan_path, inp_path, out_path):
         "balance_2027": {
             "gap_eb_p10_p50_p90": pct(gap27),
             "short_share_of_need_p10_p50_p90": pct(short_share, nd=3),
-            "p_short": round(float(np.mean(gap27 > 0)), 3),
-            "p_short_over_5pct": round(float(np.mean(short_share > 0.05)), 3),
-            "p_short_over_10pct": round(float(np.mean(short_share > 0.10)), 3),
+            "p_short": hround(float(np.mean(gap27 > 0)), 3),
+            "p_short_over_5pct": hround(float(np.mean(short_share > 0.05)), 3),
+            "p_short_over_10pct": hround(float(np.mean(short_share > 0.10)), 3),
             "content_met_share_p10_p50_p90": pct(content_ratio, nd=3),
             "shortfall_content_eb_p10_p50_p90": pct(shortfall_content),
         },
@@ -293,12 +296,12 @@ def main(plan_path, inp_path, out_path):
             "keep_spec_pro_rata_p10_p50_p90": pct(gw_keep),
             "move_to_8hi_p10_p50_p90": pct(gw_8hi),
             "nvidia_first_p10_p50_p90": pct(gw_nvfirst),
-            "switchable_share_of_content": round(sw_share, 3),
-            "share_of_switchable_moved_to_8hi_p50_p90": [round(float(np.median(np.minimum(s_needed, s_max))), 3),
-                                                         round(float(np.percentile(np.minimum(s_needed, s_max), 90)), 3)],
-            "p_8hi_covers_gap": round(float(np.mean(covered)), 3),
-            "non_nvidia_content_cut_share_if_nvidia_first_p50_p90": [round(float(np.median(oth_cut_share)), 3),
-                                                                      round(float(np.percentile(oth_cut_share, 90)), 3)],
+            "switchable_share_of_content": hround(sw_share, 3),
+            "share_of_switchable_moved_to_8hi_p50_p90": [hround(float(np.median(np.minimum(s_needed, s_max))), 3),
+                                                         hround(float(np.percentile(np.minimum(s_needed, s_max), 90)), 3)],
+            "p_8hi_covers_gap": hround(float(np.mean(covered)), 3),
+            "non_nvidia_content_cut_share_if_nvidia_first_p50_p90": [hround(float(np.median(oth_cut_share)), 3),
+                                                                      hround(float(np.percentile(oth_cut_share, 90)), 3)],
             "model_v3_chip_global_2027": plan["model_v3_chip_global"]["2027"] if isinstance(plan.get("model_v3_chip_global"), dict) and "2027" in plan["model_v3_chip_global"] else plan.get("model_v3_chip_global"),
         },
         "ceilings_2027_facility_gw": {
@@ -306,20 +309,20 @@ def main(plan_path, inp_path, out_path):
             "hbm_at_plan_specs_p10_p50_p90": pct(gw_ceiling_12hi),
             "hbm_with_8hi_switch_p10_p50_p90": pct(gw_ceiling_8hi),
             "cowos_p10_p50_p90": pct(gw_cowos),
-            "p_hbm_ceiling_below_plan": round(p_hbm_below_plan, 3),
-            "p_hbm_ceiling_below_cowos": round(p_hbm_below_cowos, 3),
-            "p_hbm_8hi_ceiling_below_cowos": round(p_hbm8_below_cowos, 3),
-            "max_8hi_saving_share_of_content_p50": round(float(np.median(save_frac_max)), 3),
+            "p_hbm_ceiling_below_plan": hround(p_hbm_below_plan, 3),
+            "p_hbm_ceiling_below_cowos": hround(p_hbm_below_cowos, 3),
+            "p_hbm_8hi_ceiling_below_cowos": hround(p_hbm8_below_cowos, 3),
+            "max_8hi_saving_share_of_content_p50": hround(float(np.median(save_frac_max)), 3),
         },
-        "need_by_buyer_2027_eb_p50": {k: round(v, 3) for k, v in sorted(buyers.items(), key=lambda kv: -kv[1])},
+        "need_by_buyer_2027_eb_p50": {k: hround(v, 3) for k, v in sorted(buyers.items(), key=lambda kv: -kv[1])},
         "intensity_and_cost": {
             "by_product": by_product,
-            "nvidia_gb_per_kw": round(nv_gbkw, 1),
-            "rubin_gb_per_kw": round(rubin_gbkw, 1),
-            "custom_asic_gb_per_kw": round(asic_gbkw, 1),
-            "non_nvidia_gb_per_kw": round(oth_gb_per_kw, 1),
-            "plan_avg_gb_per_kw_2027_p50": round(float(np.median(gbkw27)), 1),
-            "avg_gb_per_kw_2026": round(c26_point * 1e3 / gw26, 1),
+            "nvidia_gb_per_kw": hround(nv_gbkw, 1),
+            "rubin_gb_per_kw": hround(rubin_gbkw, 1),
+            "custom_asic_gb_per_kw": hround(asic_gbkw, 1),
+            "non_nvidia_gb_per_kw": hround(oth_gb_per_kw, 1),
+            "plan_avg_gb_per_kw_2027_p50": hround(float(np.median(gbkw27)), 1),
+            "avg_gb_per_kw_2026": hround(c26_point * 1e3 / gw26, 1),
             "price_2026_usd_gb_p10_p50_p90": pct(p26),
             "price_2027_usd_gb_p10_p50_p90": pct(p27),
             "hbm_revenue_2026_busd_p10_p50_p90": pct(rev26, nd=0),
@@ -327,12 +330,12 @@ def main(plan_path, inp_path, out_path):
             "hbm_cost_per_facility_gw_2026_busd_p10_p50_p90": pct(cost_gw26),
             "hbm_cost_per_facility_gw_2027_busd_p10_p50_p90": pct(cost_gw27),
             "extra_2027_spend_from_price_busd_p10_p50_p90": pct(extra_spend27, nd=0),
-            "rubin_hbm_cost_per_gw_2026_2027_busd_p50": [round(float(np.median(rubin_cost_gw26)), 2), round(float(np.median(rubin_cost_gw27)), 2)],
-            "asic_hbm_cost_per_gw_2026_2027_busd_p50": [round(float(np.median(asic_cost_gw26)), 2), round(float(np.median(asic_cost_gw27)), 2)],
-            "rubin_hbm_share_of_it_cost_2027_p50": round(float(np.median(rubin_cost_gw27 / it_rubin)), 3),
-            "asic_hbm_share_of_it_cost_2027_p50": round(float(np.median(asic_cost_gw27 / it_asic)), 3),
-            "asic_it_cost_rise_from_hbm_price_p50": round(float(np.median((asic_cost_gw27 - asic_cost_gw26) / it_asic)), 3),
-            "rubin_it_cost_rise_from_hbm_price_p50": round(float(np.median((rubin_cost_gw27 - rubin_cost_gw26) / it_rubin)), 3),
+            "rubin_hbm_cost_per_gw_2026_2027_busd_p50": [hround(float(np.median(rubin_cost_gw26)), 2), hround(float(np.median(rubin_cost_gw27)), 2)],
+            "asic_hbm_cost_per_gw_2026_2027_busd_p50": [hround(float(np.median(asic_cost_gw26)), 2), hround(float(np.median(asic_cost_gw27)), 2)],
+            "rubin_hbm_share_of_it_cost_2027_p50": hround(float(np.median(rubin_cost_gw27 / it_rubin)), 3),
+            "asic_hbm_share_of_it_cost_2027_p50": hround(float(np.median(asic_cost_gw27 / it_asic)), 3),
+            "asic_it_cost_rise_from_hbm_price_p50": hround(float(np.median((asic_cost_gw27 - asic_cost_gw26) / it_asic)), 3),
+            "rubin_it_cost_rise_from_hbm_price_p50": hround(float(np.median((rubin_cost_gw27 - rubin_cost_gw26) / it_rubin)), 3),
         },
         "check_2028": {
             "supply_2028_eb_p10_p50_p90": pct(supply28),

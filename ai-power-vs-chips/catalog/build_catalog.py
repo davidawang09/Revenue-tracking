@@ -12,6 +12,9 @@ Run from ai-power-vs-chips/:  python3 -I catalog/build_catalog.py
 """
 import csv, json, os, subprocess, sys
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "catalog", "out")
@@ -20,7 +23,7 @@ OUT = os.path.join(ROOT, "catalog", "out")
 def hu(x, nd=1):
     if x is None:
         return ""
-    return str(Decimal(str(x)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+    return str(hq(Decimal(str(x)), Decimal(1).scaleb(-nd)))
 
 
 def pct(p):

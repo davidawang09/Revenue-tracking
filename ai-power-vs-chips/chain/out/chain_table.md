@@ -20,7 +20,7 @@ Model basis: facility GW = chip TDP x 1.9 (WS15); non-China vendors unless marke
 | Memory: DRAM wafers a month at year end (k) | 1,907 | 2,100 | 2,380 | 2,775 | 3,075 | 3,321 |
 | Memory: HBM wafers a month (k) | 343 | 407 | 582 | 612 | 501 | 593 |
 | Memory: HBM wafers in the year (millions) | 4.1 | 4.9 | 7.0 | 7.3 | 6.0 | 7.1 |
-| Memory: HBM share of DRAM wafers | 18% | 19% | 24% | 22% | 16% | 18% |
+| Memory: HBM share of DRAM wafers | 18% | 19% | 24.5% | 22% | 16% | 18% |
 | Memory: NAND bit supply (2026 = 1) | - | 1.00 | 1.28 | 1.53 | 1.93 | 2.44 |
 
 ## 2. Growth by supplier (x the year before, P50)
@@ -142,7 +142,7 @@ Model basis: facility GW = chip TDP x 1.9 (WS15); non-China vendors unless marke
 | AI chips in service, facility GW (year average) | 18.1 | 36.6 | 70.8 | 115.4 | 162.6 | 208.0 |
 | Tokens a second per MW, fleet average (millions) | 0.97 | 2.36 | 5.40 | 9.26 | 12.67 | 17.06 |
 | Tokens a second per MW, the year's new chips (millions) | 2.0 | 4.7 | 13.1 | 16.7 | 23.4 | 32.9 |
-| Capacity at benchmark, quadrillion a month | 46 (32-64) | 227 (162-304) | 1,005 (689-1,462) | 2,801 (1,789-4,366) | 5,401 (3,295-8,697) | 9,294 (5,435-15,637) |
+| Capacity at benchmark, quadrillion a month | 46 (32-64) | 227 (162-304) | 1,005 (688-1,462) | 2,801 (1,789-4,366) | 5,401 (3,295-8,697) | 9,294 (5,435-15,637) |
 | At today's use, quadrillion a month | 6.2 (3.5-10.3) | 39.0 (22.7-64.0) | 191 (109-328) | 578 (315-1,039) | 1,114 (587-2,061) | 2,016 (1,027-3,876) |
 | Growth at today's use (x a year) | - | 6.24 (5.35-7.72) | 4.92 (3.84-6.30) | 3.06 (2.67-3.42) | 1.92 (1.76-2.11) | 1.81 (1.62-2.04) |
 | ... from more MW | - | 2.02 | 1.94 | 1.63 | 1.41 | 1.28 |

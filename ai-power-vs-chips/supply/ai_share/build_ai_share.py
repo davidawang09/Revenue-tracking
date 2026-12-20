@@ -26,6 +26,23 @@ import math
 import sys
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
 
 inp_path, gap_path, ledger_path, out_path = sys.argv[1:5]
 I = json.load(open(inp_path))
@@ -45,13 +62,13 @@ def tri(r, n=N):
 
 
 def pct(x, nd=2):
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 def model_triple(x, nd=3):
     """(p50, p10, p90) as the gap model's two-piece draws take them."""
     p10, p50, p90 = np.percentile(x, [10, 50, 90])
-    return [round(float(p50), nd), round(float(p10), nd), round(float(p90), nd)]
+    return [hround(float(p50), nd), hround(float(p10), nd), hround(float(p90), nd)]
 
 
 # --- v4.4 path (P50) of total power switched on, grid and on-site load ----------------------------------------------
@@ -108,16 +125,17 @@ lens_b = []
 for t, y in enumerate(YEARS):
     sh = (GRID[t] * lease_ai + BTM[t] * btm_ai) / (GRID[t] + BTM[t])
     lens_b.append({"year": y, "lease_ai_share": pct(lease_ai, 3), "with_onsite": pct(sh, 3),
-                   "implied_nonai_gw_at_p50_total": round(float(TOT[t] * (1 - np.median(sh))), 2)})
+                   "implied_nonai_gw_at_p50_total": hround(float(TOT[t] * (1 - np.median(sh))), 2)})
 
 regions = LEDGER["regions"]
-campus = [sum(r["campus_gw"][i] for r in regions.values()) for i in range(4)]
-epoch = {"end_2026_gw": round(campus[0], 1), "adds_2027_gw": round(campus[1], 1), "adds_2028_gw": round(campus[2], 1),
-         "share_of_p50_total_2027": round(campus[1] / TOT[1], 3), "share_of_p50_total_2028": round(campus[2] / TOT[2], 3),
+# WP109: the floor sums the regions' campus MW and rounds once (not the regions' 1-decimal GW stores)
+campus = [sum(r["campus_mw"][i] for r in regions.values()) / 1000 for i in range(4)]
+epoch = {"end_2026_gw": hround(campus[0], 1), "adds_2027_gw": hround(campus[1], 1), "adds_2028_gw": hround(campus[2], 1),
+         "share_of_p50_total_2027": hround(campus[1] / TOT[1], 3), "share_of_p50_total_2028": hround(campus[2] / TOT[2], 3),
          "note": "Epoch frontier campuses only (the largest AI sites): a floor on AI power, not an estimate of it."}
 
 v44_share = I["v4_4"]["ai_share"]
-v44_nonai = [round(TOT[t] * (1 - v44_share[t][0]), 2) for t in range(len(YEARS))]
+v44_nonai = [hround(TOT[t] * (1 - v44_share[t][0]), 2) for t in range(len(YEARS))]
 
 # --- 3. Install lag and the credit ------------------------------------------------------------------------------------
 L_by_year = []
@@ -133,12 +151,12 @@ for t, y in enumerate(YEARS):
     g = min(max(T0 / Tm, 0.8), 2.5)
     cred_v44 = T0 * (g ** (LAG["v4_4_lag_months"] / 12) - 1)
     a_new = float(np.median(share_a_draws[t]))
-    lag_rows.append({"year": y, "lag_months": pct(L_by_year[t], 2), "rate_start_gw_yr": round(r_start, 2),
-                     "rate_end_gw_yr": round(r_end, 2), "credit_total_gw": pct(cred, 2),
-                     "credit_ai_gw_p50": round(float(np.median(cred)) * a_new, 2),
-                     "credit_pct_of_total_p50": round(float(np.median(cred)) / T0 * 100, 1),
-                     "v4_4_credit_total_gw": round(cred_v44, 2), "v4_4_credit_ai_gw": round(cred_v44 * v44_share[t][0], 2),
-                     "v4_4_credit_pct": round(cred_v44 / T0 * 100, 1)})
+    lag_rows.append({"year": y, "lag_months": pct(L_by_year[t], 2), "rate_start_gw_yr": hround(r_start, 2),
+                     "rate_end_gw_yr": hround(r_end, 2), "credit_total_gw": pct(cred, 2),
+                     "credit_ai_gw_p50": kr(float(np.median(cred)) * a_new, 2),
+                     "credit_pct_of_total_p50": hround(float(np.median(cred)) / T0 * 100, 1),
+                     "v4_4_credit_total_gw": hround(cred_v44, 2), "v4_4_credit_ai_gw": kr(cred_v44 * v44_share[t][0], 2),
+                     "v4_4_credit_pct": hround(cred_v44 / T0 * 100, 1)})
 
 # --- 4. Reused MW ---------------------------------------------------------------------------------------------------
 ru = I["reuse"]
@@ -152,11 +170,11 @@ for t, y in enumerate(YEARS):
         conv = np.zeros(N)
         for name, p in ru["named_it_mw"][ys].items():
             gw = tri(p["mw"]) * tri(p["existing"]) * fpi / 1000
-            comp[name] = round(float(np.median(gw)), 3)
+            comp[name] = hround(float(np.median(gw)), 3)
             conv += gw
     else:
         conv = tri(ru["pool_gw"][ys])
-        comp["mine_pool"] = round(float(np.median(conv)), 3)
+        comp["mine_pool"] = hround(float(np.median(conv)), 3)
     ret = tri(ru["gpu_retirements_gw"][ys])
     rel = tri(ru["relet_halls_gw"])
     ent = tri(ru["enterprise_rooms_gw"])
@@ -173,10 +191,10 @@ for t, y in enumerate(YEARS):
     a_old = v44_share[t][0]
     T0 = TOT[t]
     d_share = T0 * (a_new - a_old)
-    d_lag = lag_rows[t]["credit_ai_gw_p50"] - lag_rows[t]["v4_4_credit_ai_gw"]
+    d_lag = unr(lag_rows[t]["credit_ai_gw_p50"]) - unr(lag_rows[t]["v4_4_credit_ai_gw"])
     d_reuse = float(np.median(reuse_draws[t])) - I["v4_4"]["reuse"][t][0]
-    effect.append({"year": y, "ai_share_gw": round(d_share, 2), "lag_credit_gw": round(d_lag, 2),
-                   "reuse_gw": round(d_reuse, 2), "total_gw": round(d_share + d_lag + d_reuse, 2)})
+    effect.append({"year": y, "ai_share_gw": hround(d_share, 2), "lag_credit_gw": hround(d_lag, 2),
+                   "reuse_gw": hround(d_reuse, 2), "total_gw": hround(d_share + d_lag + d_reuse, 2)})
 
 # --- gap-model cases (model v4.5) -------------------------------------------------------------------------------------
 cases = {
@@ -191,7 +209,7 @@ cases = {
                 "basis": "cross-check lens as a share (v4.4 form), WS13 lag and reuse"},
     "lbnl_cpu_flat": {"nonai_base": [model_triple(lbnl_base_gw) for _ in YEARS], "k_agentic": [[0.0, 0.0, 0.0] for _ in YEARS],
                       "basis": "LBNL reference path, no agentic CPU fleets: upper bound on the AI share"},
-    "nonai_at_2018_2024_pace": {"nonai_base": [[round(hist_gw, 3), round(0.8 * hist_gw, 3), round(1.25 * hist_gw, 3)] for _ in YEARS],
+    "nonai_at_2018_2024_pace": {"nonai_base": [[hround(hist_gw, 3), hround(0.8 * hist_gw, 3), hround(1.25 * hist_gw, 3)] for _ in YEARS],
                                 "basis": "non-AI new power at LBNL's 2018-2024 pace (cloud boom), WS13 k, lag and reuse"},
 }
 
@@ -200,9 +218,9 @@ out = {
              "Inputs: supply/ai_share/inputs/ai_share_inputs.json. Labels: F fact, E estimate, I inference.",
     "draws": N, "seed": int(I["seed"]),
     "v4_4_path_p50": {"years": YEARS, "total_on": TOT, "grid": GRID, "btm_load": BTM, "total_2025": T_PREV},
-    "anchors": {"lbnl_reference_nonai_gw_per_year": pct(lbnl_base_gw), "lbnl_2018_2024_nonai_gw_per_year": round(hist_gw, 2),
-                "lbnl_conventional_twh_per_year_2024_2030": round(lbnl_conv, 2),
-                "lbnl_conventional_twh_per_year_2018_2024": round((lb["conventional_servers"]["2024"] - lb["conventional_servers"]["2018"]) / 6, 2),
+    "anchors": {"lbnl_reference_nonai_gw_per_year": pct(lbnl_base_gw), "lbnl_2018_2024_nonai_gw_per_year": hround(hist_gw, 2),
+                "lbnl_conventional_twh_per_year_2024_2030": hround(lbnl_conv, 2),
+                "lbnl_conventional_twh_per_year_2018_2024": hround((lb["conventional_servers"]["2024"] - lb["conventional_servers"]["2018"]) / 6, 2),
                 "k_gw_2026_us": pct(k_gw_2026, 3)},
     "lens_a_nonai": lens_a,
     "lens_b_jll": lens_b,
@@ -216,7 +234,7 @@ out = {
 with open(out_path, "w") as f:
     json.dump(out, f, indent=1)
 
-print("Non-AI base GW/yr", pct(base_gw), "| LBNL ref", pct(lbnl_base_gw), "| 2018-2024 pace", round(hist_gw, 2),
+print("Non-AI base GW/yr", pct(base_gw), "| LBNL ref", pct(lbnl_base_gw), "| 2018-2024 pace", hround(hist_gw, 2),
       "| k 2026", pct(k0, 4), "| k GW 2026", pct(k_gw_2026, 3))
 print(f"{'year':<6}{'total':<7}{'AI share A':<22}{'non-AI GW':<20}{'JLL+onsite':<22}{'v4.4':<6}{'v4.4 non-AI':<12}")
 for t, y in enumerate(YEARS):

@@ -17,11 +17,26 @@ Usage: python3 -I supply/grid/risks_2029_2030.py supply/grid/inputs/room_2029_20
 """
 import json, os, sys, time
 from decimal import Decimal, ROUND_HALF_UP
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
-def r(x, n=1): return float(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP))
-def pc(x): return f"{r(100 * x, 0):.0f}%"
+def r(x, n=1): return hround(float(x), n)
+
+
+class Stored(float):
+    """WP109: a stored number that keeps its unrounded value, so that a change or a shown number rounds once, from raw."""
+    __slots__ = ("raw",)
+
+
+def rs(x, n):
+    s = Stored(r(x, n)); s.raw = float(getattr(x, "raw", x)); return s
+
+
+def raw(x): return getattr(x, "raw", x)
+def pc(x): return f"{r(100 * raw(x), 0):.0f}%"
 
 V = json.load(open(sys.argv[1], encoding="utf-8")); OUTD = sys.argv[2]
 NR = V["named_risks"]
@@ -75,8 +90,8 @@ def run(cut):
     res = {}
     for y in YEARS:
         t = y - 2026
-        res[str(y)] = dict(move_gw=r(cut.get(y, 0.0), 2), total_on=b[t]["total_on"], base_p=b[t]["p_chips_bind"],
-                           **{wn: r(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)][t]["p_chips_bind"] for p in wt["power"] for ch in wt["chips"]), 4)
+        res[str(y)] = dict(move_gw=rs(cut.get(y, 0.0), 2), total_on=b[t]["total_on"], base_p=b[t]["p_chips_bind"],
+                           **{wn: rs(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)][t]["p_chips_bind"] for p in wt["power"] for ch in wt["chips"]), 4)
                               for wn, wt in W.items()})
     return res
 
@@ -139,16 +154,16 @@ for R in NR.get("offsets", []):
           f"{time.time() - t0:.0f}s")
     sys.stdout.flush()
 for row in rows + off_rows:
-    row["change_pts"] = {y: {k: r(100 * (row[y][k] - base[y][k]), 1) for k in VIEWS} for y in ("2028", "2029", "2030")}
+    row["change_pts"] = {y: {k: r(100 * (raw(row[y][k]) - raw(base[y][k])), 1) for k in VIEWS} for y in ("2028", "2029", "2030")}
 off_sorted = sorted(off_rows, key=lambda q: min(q["2029"]["move_gw"], q["2030"]["move_gw"]))
 
 room = RM["room"]
 room_rec = {"2029": room["y2029"]["2029"]["reconciled"]["gw"], "2030": room["y2030"]["2030"]["reconciled"]["gw"]}
 room_base = {"2029": room["y2029"]["2029"]["base_p"]["gw"], "2030": room["y2030"]["2030"]["base_p"]["gw"]}
 for row in rows:
-    row["flips_reconciled"] = [y for y in ("2028", "2029", "2030") if row[y]["reconciled"] < 0.5 <= base[y]["reconciled"]]
+    row["flips_reconciled"] = [y for y in ("2028", "2029", "2030") if raw(row[y]["reconciled"]) < 0.5 <= raw(base[y]["reconciled"])]
     row["flips_base"] = [y for y in ("2028", "2029", "2030") if row[y]["base_p"] < 0.5 <= base[y]["base_p"]]
-    row["max_move_2029_2030_gw"] = r(max(row["2029"]["move_gw"], row["2030"]["move_gw"]), 1)
+    row["max_move_2029_2030_gw"] = r(max(raw(row["2029"]["move_gw"]), raw(row["2030"]["move_gw"])), 1)
 rows_sorted = sorted(rows, key=lambda q: -max(q["2029"]["move_gw"], q["2030"]["move_gw"]))
 
 out = dict(about="WP47: named 2029-2030 risks as GW moves against the call (power short plus chips above the base), run as cuts on the gap "
@@ -169,7 +184,7 @@ def cell(q, s): return f"{pc(q[s]['base_p'])} / {pc(q[s]['inside_view'])} / {pc(
 L.append(f"| Base (no move) | - | 0 / 0 / 0 | {cell(base, '2028')} | {cell(base, '2029')} | {cell(base, '2030')} | - | - |")
 for q in rows_sorted:
     own = f"{pc(q['own_case']['2029']['base_p'])} / {pc(q['own_case']['2030']['base_p'])}" if q["own_case"] else "-"
-    L.append(f"| {q['name']} [{q['label']}] | {q['side']} | {r(q['2028']['move_gw'], 1)} / {r(q['2029']['move_gw'], 1)} / {r(q['2030']['move_gw'], 1)} | "
+    L.append(f"| {q['name']} [{q['label']}] | {q['side']} | {r(raw(q['2028']['move_gw']), 1)} / {r(raw(q['2029']['move_gw']), 1)} / {r(raw(q['2030']['move_gw']), 1)} | "
              f"{cell(q, '2028')} | {cell(q, '2029')} | {cell(q, '2030')} | {own} | {', '.join(q['flips_reconciled']) or 'no'} |")
 if off_sorted:
     L += ["", "## The other way: named cases that firm the call", "",
@@ -178,7 +193,7 @@ if off_sorted:
           "|---|---|---|---|---|---|---|---|"]
     for q in off_sorted:
         own = f"{pc(q['own_case']['2029']['base_p'])} / {pc(q['own_case']['2030']['base_p'])}" if q["own_case"] else "-"
-        L.append(f"| {q['name']} [{q['label']}] | {q['side']} | {r(q['2028']['move_gw'], 1)} / {r(q['2029']['move_gw'], 1)} / {r(q['2030']['move_gw'], 1)} | "
+        L.append(f"| {q['name']} [{q['label']}] | {q['side']} | {r(raw(q['2028']['move_gw']), 1)} / {r(raw(q['2029']['move_gw']), 1)} / {r(raw(q['2030']['move_gw']), 1)} | "
                  f"{cell(q, '2028')} | {cell(q, '2029')} | {cell(q, '2030')} | {own} | "
                  f"{q['change_pts']['2029']['reconciled']:+.1f} / {q['change_pts']['2030']['reconciled']:+.1f} |")
 open(os.path.join(OUTD, "risks_2029_2030.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")

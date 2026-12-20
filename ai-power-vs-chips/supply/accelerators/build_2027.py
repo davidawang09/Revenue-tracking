@@ -18,6 +18,9 @@ import math
 import sys
 
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 N = 20000
 rng = np.random.default_rng(20261210)
@@ -49,7 +52,7 @@ def tri_corr(r, rho=RHO_UNITS):
 
 
 def pct(x):
-    return [round(float(np.percentile(x, q)), 2) for q in (10, 50, 90)]
+    return [hround(float(np.percentile(x, q)), 2) for q in (10, 50, 90)]
 
 
 def main(epoch_path, plans_path, out_path):
@@ -77,37 +80,37 @@ def main(epoch_path, plans_path, out_path):
     base26["Other ASICs"] = {"units_m": o_units, "chip_gw": o_units * o["tdp_w"][1] / 1e3,
                              "hbm_eb": o_units * o["hbm_gb"] / 1e3, "gross_kwafers": o_units * 1e3 / o["ppw"][1]}
     for v in base26.values():
-        v["facility_gw"] = round(v["chip_gw"] * mult_c, 2)
+        v["facility_gw"] = hround(v["chip_gw"] * mult_c, 2)
 
     # Calibrate yield: Nvidia 2026 gross wafers vs ~595k allocated
     alloc = pl["cowos_supply"]["alloc_2026_k_wafers"]
     nv_gross = base26["Nvidia"]["gross_kwafers"]
     implied_yield_nv = nv_gross / alloc["Nvidia"]
     calib = {
-        "nvidia_units_m": round(base26["Nvidia"]["units_m"], 2),
+        "nvidia_units_m": hround(base26["Nvidia"]["units_m"], 2),
         "nvidia_alloc_k_wafers": alloc["Nvidia"],
-        "nvidia_good_packages_per_wafer": round(base26["Nvidia"]["units_m"] * 1e3 / alloc["Nvidia"], 1),
-        "nvidia_implied_yield": round(implied_yield_nv, 3),
-        "amd_units_m": round(base26["AMD"]["units_m"], 2),
+        "nvidia_good_packages_per_wafer": hround(base26["Nvidia"]["units_m"] * 1e3 / alloc["Nvidia"], 1),
+        "nvidia_implied_yield": hround(implied_yield_nv, 3),
+        "amd_units_m": hround(base26["AMD"]["units_m"], 2),
         "amd_alloc_k_wafers": alloc["AMD"],
-        "amd_good_packages_per_wafer": round(base26["AMD"]["units_m"] * 1e3 / alloc["AMD"], 1),
-        "google_units_m": round(base26["Google"]["units_m"], 2),
+        "amd_good_packages_per_wafer": hround(base26["AMD"]["units_m"] * 1e3 / alloc["AMD"], 1),
+        "google_units_m": hround(base26["Google"]["units_m"], 2),
         "broadcom_alloc_k_wafers": alloc["Broadcom"],
-        "google_units_per_broadcom_wafer": round(base26["Google"]["units_m"] * 1e3 / alloc["Broadcom"], 1),
-        "kw_chip_per_nvidia_wafer": round(base26["Nvidia"]["chip_gw"] * 1e6 / (alloc["Nvidia"] * 1e3), 1),
+        "google_units_per_broadcom_wafer": hround(base26["Google"]["units_m"] * 1e3 / alloc["Broadcom"], 1),
+        "kw_chip_per_nvidia_wafer": hround(base26["Nvidia"]["chip_gw"] * 1e6 / (alloc["Nvidia"] * 1e3), 1),
     }
     y_mode = pl["yield_factor"]["range"][1]
     need26_k = sum(v["gross_kwafers"] for v in base26.values()) / y_mode
     sup = pl["cowos_supply"]
     supply26_k = sup["tsmc_2026_m_wafers"] * 1e3 * (1 - sup["non_accelerator_share"][1])
     tot26 = {
-        "units_m": round(sum(v["units_m"] for v in base26.values()), 2),
-        "chip_gw": round(sum(v["chip_gw"] for v in base26.values()), 2),
-        "facility_gw": round(sum(v["chip_gw"] for v in base26.values()) * mult_c, 2),
-        "hbm_eb": round(sum(v["hbm_eb"] for v in base26.values()), 2),
-        "cowos_need_k_wafers": round(need26_k),
-        "cowos_supply_for_accelerators_k": round(supply26_k),
-        "cowos_utilization": round(need26_k / supply26_k, 2),
+        "units_m": hround(sum(v["units_m"] for v in base26.values()), 2),
+        "chip_gw": hround(sum(v["chip_gw"] for v in base26.values()), 2),
+        "facility_gw": hround(sum(v["chip_gw"] for v in base26.values()) * mult_c, 2),
+        "hbm_eb": hround(sum(v["hbm_eb"] for v in base26.values()), 2),
+        "cowos_need_k_wafers": hround(need26_k),
+        "cowos_supply_for_accelerators_k": hround(supply26_k),
+        "cowos_utilization": hround(need26_k / supply26_k, 2),
     }
 
     # ---------- 2027 Monte Carlo ----------
@@ -139,7 +142,7 @@ def main(epoch_path, plans_path, out_path):
             chip += u * tdp
             hbm += u * p["hbm_gb"] / 1e3
             gross_w += u * 1e3 / ppw
-            prod_out[pname] = {"units_m_p50": round(float(np.median(u)), 2),
+            prod_out[pname] = {"units_m_p50": hround(float(np.median(u)), 2),
                                "facility_gw_p10_p50_p90": pct(u * tdp * mult),
                                "hbm_gb": p["hbm_gb"]}
         fac = chip * mult
@@ -186,22 +189,22 @@ def main(epoch_path, plans_path, out_path):
             + p28["Google (TrendForce path)"]["units_m"][0] * p28["Google (TrendForce path)"]["avg_tdp_kw"]) * mult_c
     hi28 = (sum(p28[k]["units_m"][1] * p28[k]["avg_tdp_kw"] for k in ("Nvidia",) + others)
             + p28["Google (Fubon path)"]["units_m"][1] * p28["Google (Fubon path)"]["avg_tdp_kw"]) * mult_c
-    plan28 = {"low (Nvidia dies counted, TPU 7M)": round(lo28, 1), "high (Nvidia packages, TPU 13.5M)": round(hi28, 1),
-              "by_vendor_low_high": {k: [round(v["units_m"][0] * v["avg_tdp_kw"] * mult_c, 1),
-                                         round(v["units_m"][1] * v["avg_tdp_kw"] * mult_c, 1)] for k, v in p28.items()}}
+    plan28 = {"low (Nvidia dies counted, TPU 7M)": hround(lo28, 1), "high (Nvidia packages, TPU 13.5M)": hround(hi28, 1),
+              "by_vendor_low_high": {k: [hround(v["units_m"][0] * v["avg_tdp_kw"] * mult_c, 1),
+                                         hround(v["units_m"][1] * v["avg_tdp_kw"] * mult_c, 1)] for k, v in p28.items()}}
     check28 = {
         "cowos_plus_emib_wafers_for_accelerators_k_p10_p50_p90": pct(sup28),
         "packaging_capacity_facility_gw_p10_p50_p90": pct(cap28_gw),
         "vendor_plans_facility_gw": plan28,
         "model_v3_chip_global_2028": c8["model_v3_chip_global_2028"],
         "semianalysis_2028_post_cut_facility": c8["semianalysis_2028_post_cut_facility"],
-        "capacity_to_model_p50": round(float(np.median(cap28_gw)) / c8["model_v3_chip_global_2028"][1], 2),
+        "capacity_to_model_p50": hround(float(np.median(cap28_gw)) / c8["model_v3_chip_global_2028"][1], 2),
     }
 
     model = pl["model_v3_chip_global"]
     out = {
         "basis": "Facility GW = chip TDP x multiplier (mode 1.9, as in the model). Non-China vendors only. Vendor units share a common factor (Gaussian copula, rho 0.6).",
-        "base_2026": {"by_vendor": {k: {kk: round(vv, 2) for kk, vv in v.items()} for k, v in base26.items()},
+        "base_2026": {"by_vendor": {k: {kk: hround(vv, 2) for kk, vv in v.items()} for k, v in base26.items()},
                       "total": tot26, "calibration": calib},
         "plan_2027": {
             "by_vendor": res,
@@ -212,14 +215,14 @@ def main(epoch_path, plans_path, out_path):
                 "cowos_need_k_wafers_p10_p50_p90": pct(tot_wafers),
                 "cowos_supply_for_accelerators_k_p10_p50_p90": pct(supply27),
                 "cowos_utilization_p10_p50_p90": pct(util27),
-                "p_cowos_binds": round(float(np.mean(util27 > 1.0)), 3),
+                "p_cowos_binds": hround(float(np.mean(util27 > 1.0)), 3),
                 "cowos_capacity_gw_p10_p50_p90": pct(cowos_cap_gw),
-                "growth_vs_2026_facility": round(float(np.median(tot_fac)) / tot26["facility_gw"], 2),
-                "hbm_growth_vs_2026": round(float(np.median(tot_hbm)) / tot26["hbm_eb"], 2),
+                "growth_vs_2026_facility": hround(float(np.median(tot_fac)) / tot26["facility_gw"], 2),
+                "hbm_growth_vs_2026": hround(float(np.median(tot_hbm)) / tot26["hbm_eb"], 2),
             },
         },
         "nvidia_revenue_check": {
-            "fy27_dc_revenue_b": round(fy27_dc, 1),
+            "fy27_dc_revenue_b": hround(fy27_dc, 1),
             "fy27_facility_gw_p10_p50_p90": pct(nv_fy27_gw),
             "fy28_dc_revenue_b_p10_p50_p90": pct(fy28_dc),
             "fy28_facility_gw_p10_p50_p90": pct(nv_fy28_gw),
@@ -227,7 +230,7 @@ def main(epoch_path, plans_path, out_path):
         },
         "check_2028": check28,
         "model_v3_chip_global": model,
-        "p_plan_above_model_p50_2027": round(float(np.mean(tot_fac > model["2027"][1])), 3),
+        "p_plan_above_model_p50_2027": hround(float(np.mean(tot_fac > model["2027"][1])), 3),
     }
     json.dump(out, open(out_path, "w"), indent=1)
 

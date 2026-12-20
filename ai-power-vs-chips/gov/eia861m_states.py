@@ -6,6 +6,9 @@ Data centers are mostly billed as commercial (some as industrial), so the commer
 proxy for data-center load growth; weather and other loads add noise."""
 import sys, json, calendar, openpyxl
 from collections import defaultdict
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 src, out = sys.argv[1], sys.argv[2]
 wb = openpyxl.load_workbook(src, read_only=True, data_only=True)
 ws = wb["Monthly-States"]
@@ -46,11 +49,11 @@ for st, d in data.items():
         h = hours(ms)
         avg[k] = [sum(d[mm][i] for mm in ms) / h for i in range(3)]  # MWh/h = average MW
     res[st] = {
-        "com_avg_mw": [round(avg[k][0]) for k in (2, 1, 0)],
-        "ind_avg_mw": [round(avg[k][1]) for k in (2, 1, 0)],
-        "tot_avg_mw": [round(avg[k][2]) for k in (2, 1, 0)],
-        "d_com_mw_last": round(avg[0][0] - avg[1][0]), "d_com_mw_prev": round(avg[1][0] - avg[2][0]),
-        "d_ind_mw_last": round(avg[0][1] - avg[1][1]), "d_ind_mw_prev": round(avg[1][1] - avg[2][1]),
+        "com_avg_mw": [hround(avg[k][0]) for k in (2, 1, 0)],
+        "ind_avg_mw": [hround(avg[k][1]) for k in (2, 1, 0)],
+        "tot_avg_mw": [hround(avg[k][2]) for k in (2, 1, 0)],
+        "d_com_mw_last": hround(avg[0][0] - avg[1][0]), "d_com_mw_prev": hround(avg[1][0] - avg[2][0]),
+        "d_ind_mw_last": hround(avg[0][1] - avg[1][1]), "d_ind_mw_prev": hround(avg[1][1] - avg[2][1]),
     }
 us = {k: sum(v[k][2] for v in res.values()) for k in ("com_avg_mw",)}
 summary = {
@@ -77,7 +80,7 @@ def qavg(d, ms, i):
 qres = {}
 for st, d in data.items():
     if all(mm in d for mm in q + qp + qpp):
-        qres[st] = [round(qavg(d, ms, 0)) for ms in (qpp, qp, q)]
+        qres[st] = [hround(qavg(d, ms, 0)) for ms in (qpp, qp, q)]
 summary["latest_quarter"] = {"months": q, "com_avg_mw_by_state": qres,
                              "us_com_avg_mw": [sum(v[i] for v in qres.values()) for i in range(3)]}
 json.dump(summary, open(out, "w"), indent=1)

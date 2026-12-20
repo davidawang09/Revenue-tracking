@@ -19,6 +19,9 @@ Writes the JSON and a .md beside it.
 import sys, os, re, json
 from decimal import Decimal, ROUND_HALF_UP
 import pandas as pd
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 inp_p, out_p, grid_p, gis_p = sys.argv[1:5]
 books = sys.argv[5:]
@@ -96,7 +99,7 @@ def read_vintage(path, title_has):
             df["xm"] = month_index(df["Retirement Year"], df["Retirement Month"])
             keep += ["xm"]
         out[k] = df.loc[df["region"].notna(), keep].copy()
-        out[k + "_all_rows"] = (int(len(df)), round(float(df["MW"].sum()), 1))
+        out[k + "_all_rows"] = (int(len(df)), hround(float(df["MW"].sum()), 1))
     return out
 
 V = {}
@@ -108,8 +111,26 @@ YEARS = sorted(V)
 assert YEARS == [2024, 2025, 2026], YEARS
 LAST = YEARS[-1]
 
-def r1(x): return round(float(x), 1)
-def r4(x): return round(float(x), 4)
+def r1(x): return hround(float(x), 1)
+def r4(x): return hround(float(x), 4)
+
+
+class KeepRaw(float):
+    """WP109: a stored number that keeps its unrounded value: json writes the stored value, and a later step of
+    this script reads the unrounded one with unr(), so each number is rounded once, from raw parts."""
+    __slots__ = ("unr",)
+
+
+def kr(x, nd):
+    k = KeepRaw(hround(x, nd)); k.unr = float(x); return k
+
+
+def unr(x):
+    return getattr(x, "unr", x)
+
+
+def k1(x): return kr(float(x), 1)
+def k4(x): return kr(float(x), 4)
 
 # ---------------------------------------------------------------- 1. fate of planned units
 FATES = ["operating", "later", "same_or_earlier", "canceled", "retired", "not_found"]
@@ -212,7 +233,7 @@ for wy in (2025, 2026):
         w[f"late_entries_{lag}y_mw"] = by_group_mw(rz[~on])
         tot_r, tot_l = float(rz["SMW"].sum()), float(lst["SMW"].sum())
         f_r, f_l = float(rz.loc[rz["group"].isin(FIRM), "SMW"].sum()), float(lst.loc[lst["group"].isin(FIRM), "SMW"].sum())
-        w[f"ratio_realized_to_listed_{lag}y"] = {"all": r4(tot_r / tot_l), "firm": r4(f_r / f_l)}
+        w[f"ratio_realized_to_listed_{lag}y"] = {"all": k4(tot_r / tot_l), "firm": k4(f_r / f_l)}
     windows_out[str(wy)] = w
 
 # ---------------------------------------------------------------- 4. retirements
@@ -312,18 +333,18 @@ for h in ("H1", "H2", "H3", "H4"):
         ret_p = float(pr.loc[pr["region"] == r, "SMW"].sum()); ret_e = ret_p * RET_RATE[r][0]
         add = {k: firm_e + c * sto_e - ret_e for k, c in (("low", SC["low"]), ("central", SC["central"]), ("high", SC["high"]))}
         y = WIN["dc_year"][h]; p10, p50, p90 = DC[r][y]
-        ex[r] = {"firm_listed_mw": r1(firm_l), "firm_building_mw": r1(firm_b), "firm_expected_mw": r1(firm_e),
-                 "storage_listed_mw": r1(sto_l), "storage_expected_mw": r1(sto_e),
-                 "solar_wind_listed_mw": r1(d.loc[d["group"].isin(["solar", "wind"]), "SMW"].sum()),
-                 "retirements_planned_mw": r1(ret_p), "retirements_expected_mw": r1(ret_e),
-                 "net_added_mw": {k: r1(v) for k, v in add.items()},
+        ex[r] = {"firm_listed_mw": k1(firm_l), "firm_building_mw": k1(firm_b), "firm_expected_mw": k1(firm_e),
+                 "storage_listed_mw": k1(sto_l), "storage_expected_mw": k1(sto_e),
+                 "solar_wind_listed_mw": k1(d.loc[d["group"].isin(["solar", "wind"]), "SMW"].sum()),
+                 "retirements_planned_mw": k1(ret_p), "retirements_expected_mw": k1(ret_e),
+                 "net_added_mw": {k: k1(v) for k, v in add.items()},
                  "dc_adds_gw": {"p10": p10, "p50": p50, "p90": p90},
                  "net_added_less_dc_p50_mw": r1(add["central"] - p50 * 1000), "net_added_less_dc_p90_mw": r1(add["central"] - p90 * 1000),
                  "firm_expected_to_dc_p50": r4(firm_e / (p50 * 1000))}
-    nat = {k: r1(sum(ex[r][k] for r in REGIONS)) for k in ("firm_listed_mw", "firm_building_mw", "firm_expected_mw", "storage_listed_mw", "storage_expected_mw", "solar_wind_listed_mw", "retirements_planned_mw", "retirements_expected_mw")}
-    nat["net_added_mw"] = {k: r1(sum(ex[r]["net_added_mw"][k] for r in REGIONS)) for k in ("low", "central", "high")}
-    nat["dc_adds_p50_gw"] = round(sum(DC[r][WIN["dc_year"][h]][1] for r in REGIONS), 1)
-    nat["dc_adds_p90_sum_gw"] = round(sum(DC[r][WIN["dc_year"][h]][2] for r in REGIONS), 1)
+    nat = {k: k1(sum(unr(ex[r][k]) for r in REGIONS)) for k in ("firm_listed_mw", "firm_building_mw", "firm_expected_mw", "storage_listed_mw", "storage_expected_mw", "solar_wind_listed_mw", "retirements_planned_mw", "retirements_expected_mw")}
+    nat["net_added_mw"] = {k: k1(sum(unr(ex[r]["net_added_mw"][k]) for r in REGIONS)) for k in ("low", "central", "high")}
+    nat["dc_adds_p50_gw"] = kr(sum(DC[r][WIN["dc_year"][h]][1] for r in REGIONS), 1)
+    nat["dc_adds_p90_sum_gw"] = hround(sum(DC[r][WIN["dc_year"][h]][2] for r in REGIONS), 1)
     ex["US (seven regions)"] = nat
     expected_out[h] = ex
 
@@ -361,13 +382,13 @@ checks = {
 
 # ---------------------------------------------------------------- 8. summary numbers and the reading
 def q(x, nd=1):
-    return float(Decimal(str(x)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)) + 0.0  # + 0.0 turns -0.0 into 0.0
+    return float(hq(Decimal(str(x)), Decimal(1).scaleb(-nd))) + 0.0  # + 0.0 turns -0.0 into 0.0
 def gw(mw, nd=1): return q(mw / 1000.0, nd)
 def mwgw(mw):
     """Show small amounts in MW, others in GW."""
     if mw < 0.5: return "none"
     return f"{int(q(mw, 0)):,} MW" if mw < 100 else f"{gw(mw)} GW"
-def pc(x): return int(Decimal(str(x * 100)).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+def pc(x): return int(hq(Decimal(str(x * 100)), Decimal(1)))
 
 E1, E2 = expected_out["H1"], expected_out["H2"]
 CCG = "gas, combined cycle"
@@ -419,13 +440,14 @@ def firm_low(h):
             t += x * rr
     return t
 ratio = {"H1": (sum(summary["realized_firm_mw"].values())) / sum(sum(windows_out[w]["listed_1y_mw"][g] for g in FIRM) for w in windows_out),
-         "H2": windows_out["2026"]["ratio_realized_to_listed_2y"]["firm"]}
+         "H2": unr(windows_out["2026"]["ratio_realized_to_listed_2y"]["firm"])}
 firm_range = {}
 for h in ("H1", "H2"):
     ways = {"all_group_rates_mw": r1(firm_low(h)), "central_mw": expected_out[h]["US (seven regions)"]["firm_expected_mw"],
-            "window_ratio_mw": r1(expected_out[h]["US (seven regions)"]["firm_listed_mw"] * ratio[h])}
+            "window_ratio_mw": r1(unr(expected_out[h]["US (seven regions)"]["firm_listed_mw"]) * ratio[h])}
     firm_range[h] = {**ways, "window_ratio": r4(ratio[h]), "low_mw": min(ways.values()), "high_mw": max(ways.values())}
-cover = {h: r4(expected_out[h]["US (seven regions)"]["net_added_mw"]["central"] / (expected_out[h]["US (seven regions)"]["dc_adds_p50_gw"] * 1000)) for h in ("H1", "H2")}
+cover = {h: r4(unr(expected_out[h]["US (seven regions)"]["net_added_mw"]["central"]) / (unr(expected_out[h]["US (seven regions)"]["dc_adds_p50_gw"]) * 1000))
+         for h in ("H1", "H2")}
 summary["firm_expected_range_mw"] = firm_range
 summary["net_added_to_dc_p50"] = cover
 summary["net_added_storage_credit_range_mw"] = {h: expected_out[h]["US (seven regions)"]["net_added_mw"] for h in ("H1", "H2")}
@@ -473,14 +495,14 @@ A("| Cohort | MW | Operating | Later date | Canceled | Not found |")
 A("|---|---|---|---|---|---|")
 for k, f in fate_out.items():
     s = f["all"]["share"]
-    A(f"| {COH_ABOUT[k]} | {f['all']['mw']:,.0f} | {pc(s.get('operating', 0))}% | {pc(s.get('later', 0))}% | {pc(s.get('canceled', 0))}% | {pc(s.get('not_found', 0))}% |")
+    A(f"| {COH_ABOUT[k]} | {hround(f['all']['mw']):,} | {pc(s.get('operating', 0))}% | {pc(s.get('later', 0))}% | {pc(s.get('canceled', 0))}% | {pc(s.get('not_found', 0))}% |")
 A("\nRates used for the October 2026 list (share operating by window end):\n")
 A("| Group | Status | Due within 12 months | Due in 12-24 months |")
 A("|---|---|---|---|")
 for g in ("gas, combined cycle", "gas, turbines and engines", "storage", "solar", "wind"):
     for s in SCLS:
         a, b = rates_out["H1"][g][s], rates_out["H2"][g][s]
-        A(f"| {g} | {ST['names'][s]} | {pc(a['rate'])}% ({a['basis_mw']:,.0f} MW; {a['from']}) | {pc(b['rate'])}% ({b['basis_mw']:,.0f} MW; {b['from']}) |")
+        A(f"| {g} | {ST['names'][s]} | {pc(a['rate'])}% ({hround(a['basis_mw']):,} MW; {a['from']}) | {pc(b['rate'])}% ({hround(b['basis_mw']):,} MW; {b['from']}) |")
 A("\n## Realized against the list, by 12-month window (net summer GW)\n")
 A("| Window | Realized, all | Listed a year before | Listed two years before | Realized firm | Firm listed a year before | Firm listed two years before | Late entries, firm (1 year) |")
 A("|---|---|---|---|---|---|---|---|")

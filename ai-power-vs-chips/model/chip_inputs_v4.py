@@ -17,6 +17,9 @@ Usage: python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json
 """
 import json, math, sys
 import numpy as np
+import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 plan_path, hbm_path, inp_path, out_path = sys.argv[1:5]
 plan = json.load(open(plan_path))
@@ -51,12 +54,12 @@ def norm_cdf(z):
 
 
 def pct(x, nd=2):
-    return [round(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
+    return [hround(float(v), nd) for v in np.percentile(x, [10, 50, 90])]
 
 
 def triple(x, nd=2):
     p10, p50, p90 = np.percentile(x, [10, 50, 90])
-    return [round(float(p50), nd), round(float(p10), nd), round(float(p90), nd)]
+    return [hround(float(p50), nd), hround(float(p10), nd), hround(float(p90), nd)]
 
 
 # ---------------- 2026 ----------------
@@ -160,8 +163,8 @@ if rmf:
         _c27 = np.minimum.reduce([purchases, hbm_cap, cowos_cap, sub_cap, logic_cap, money27 * _f])
         _c28 = np.minimum(cap28, money28 * _f)
         recon_money[_k] = {"factor": _f, "chip27": triple(_c27), "chip28": triple(_c28),
-                           "p_money_sets_2027": round(float((_c27 == money27 * _f).mean()), 3),
-                           "p_money_sets_2028": round(float((_c28 == money28 * _f).mean()), 3),
+                           "p_money_sets_2027": hround(float((_c27 == money27 * _f).mean()), 3),
+                           "p_money_sets_2028": hround(float((_c28 == money28 * _f).mean()), 3),
                            "money_ceiling_2027_gw_p10_p50_p90": pct(money27 * _f),
                            "money_ceiling_2028_gw_p10_p50_p90": pct(money28 * _f)}
 # WS4 cross-check case (2026-12-13): a named maker says critical substrate materials could be 20% short in 2027.
@@ -191,7 +194,7 @@ binding28 = np.select([chip28 == money28, chip28 == logic_cap28], ["money", "log
 
 def by_rank_bin(level, lab, names, nb=20):
     rb = np.argsort(np.argsort(level)) * nb // len(level)
-    return [{n: round(float((lab[rb == b] == n).mean()), 4) for n in names} for b in range(nb)]
+    return [{n: hround(float((lab[rb == b] == n).mean()), 4) for n in names} for b in range(nb)]
 
 
 out = {
@@ -214,26 +217,26 @@ out = {
         "substrate_ceiling_gw_p10_p50_p90": pct(sub_cap),
         "substrate_parts": {
             "sap_growth_p10_p50_p90": pct(sap27), "tglass_growth_p10_p50_p90": pct(tg27),
-            "tglass_is_tighter_share": round(float((tg27 < sap27).mean()), 3),
+            "tglass_is_tighter_share": hround(float((tg27 < sap27).mean()), 3),
             "load_per_gw_p10_p50_p90": pct(load27), "slack_2026_p10_p50_p90": pct(slack26),
         },
-        "p_substrate_below_purchases": round(float((sub_cap < purchases).mean()), 3),
-        "p_substrate_below_plan": round(float((sub_cap < plan_tot).mean()), 3),
-        "p_substrate_below_hbm_ceiling": round(float((sub_cap < hbm_cap).mean()), 3),
+        "p_substrate_below_purchases": hround(float((sub_cap < purchases).mean()), 3),
+        "p_substrate_below_plan": hround(float((sub_cap < plan_tot).mean()), 3),
+        "p_substrate_below_hbm_ceiling": hround(float((sub_cap < hbm_cap).mean()), 3),
         "logic_ceiling_gw_p10_p50_p90": pct(logic_cap),
-        "p_logic_below_purchases": round(float((logic_cap < purchases).mean()), 3),
-        "p_logic_below_plan": round(float((logic_cap < plan_tot).mean()), 3),
-        "p_logic_below_substrates": round(float((logic_cap < sub_cap).mean()), 3),
+        "p_logic_below_purchases": hround(float((logic_cap < purchases).mean()), 3),
+        "p_logic_below_plan": hround(float((logic_cap < plan_tot).mean()), 3),
+        "p_logic_below_substrates": hround(float((logic_cap < sub_cap).mean()), 3),
         "lowest_physical_ceiling_gw_p10_p50_p90": pct(phys),
-        "p_physical_below_purchases": round(float((phys < purchases).mean()), 3),
+        "p_physical_below_purchases": hround(float((phys < purchases).mean()), 3),
         "chip27_without_logic_cap_p10_p50_p90": pct(chip27_no_logic),
         "chip27_without_substrate_cap_p10_p50_p90": pct(chip27_no_sub),
         "chip27_without_substrate_or_logic_cap_p10_p50_p90": pct(chip27_no_sub_no_logic),
         "money_ceiling_gw_p10_p50_p90": pct(money27),
-        "p_money_below_physical": round(float((money27 < phys).mean()), 3),
-        "p_money_below_purchases": round(float((money27 < purchases).mean()), 3),
+        "p_money_below_physical": hround(float((money27 < phys).mean()), 3),
+        "p_money_below_purchases": hround(float((money27 < purchases).mean()), 3),
         "chip27_without_money_cap_p10_p50_p90": pct(chip27_no_money),
-        "share_binding": {b: round(float((binding == b).mean()), 3) for b in ("purchases", "money", "substrates", "logic", "hbm", "cowos")},
+        "share_binding": {b: hround(float((binding == b).mean()), 3) for b in ("purchases", "money", "substrates", "logic", "hbm", "cowos")},
         "by_vendor": by_vendor,
     },
     "substrate_2028": {
@@ -246,12 +249,12 @@ out = {
     },
     "capacity_2028": {
         "ceiling_gw_p10_p50_p90": pct(cap28),
-        "p_logic_tighter": round(float((logic_cap28 < sub_cap28).mean()), 3),
+        "p_logic_tighter": hround(float((logic_cap28 < sub_cap28).mean()), 3),
         "basis": "lower of the 2028 substrate and logic ceilings, per draw",
     },
     "money_2028": {
         "ceiling_gw_p10_p50_p90": pct(money28),
-        "p_money_below_capacity": round(float((money28 < cap28).mean()), 3),
+        "p_money_below_capacity": hround(float((money28 < cap28).mean()), 3),
         "basis": "WS4c money ceiling for 2028 (supply/money/out/money_balance.json), joint with 2027 (rho from WS4c)",
     },
     "chip28": triple(chip28),
@@ -261,7 +264,7 @@ out = {
         "2028": by_rank_bin(chip28, binding28, ("money", "logic", "substrates")),
     },
     "chip28_basis": "lower of the 2028 capacity ceiling and the 2028 money ceiling, per draw (v4.2)",
-    "rho_chip27_chip28": round(gauss_rho(chip27, chip28), 3),
+    "rho_chip27_chip28": hround(gauss_rho(chip27, chip28), 3),
     "growth28_p50_p10_p90": triple(growth28, 3),
     "chip27_without_money_cap": triple(chip27_no_money),
     "chip27_plan_capped": triple(plan_capped),
@@ -272,8 +275,8 @@ out = {
 }
 if mt:
     out["memory_tax"] = {"chip27": triple(chip27_mt), "chip28": triple(chip28_mt), "factor": {"2027": mt["2027"], "2028": mt["2028"]},
-                         "p_money_sets_2027": round(float((chip27_mt == money27 * mt["2027"]).mean()), 3),
-                         "p_money_sets_2028": round(float((chip28_mt == money28 * mt["2028"]).mean()), 3),
+                         "p_money_sets_2027": hround(float((chip27_mt == money27 * mt["2027"]).mean()), 3),
+                         "p_money_sets_2028": hround(float((chip28_mt == money28 * mt["2028"]).mean()), 3),
                          "basis": "WS24 memory-tax case: money ceilings x the factors, other ceilings unchanged (p50, p10, p90)"}
 if recon_money:
     out["recon_money"] = {**recon_money, "basis": "Reconciliation cases: money ceilings x the factor in 2027 and 2028, other ceilings unchanged (p50, p10, p90)"}
@@ -282,9 +285,9 @@ if sgc and mt:
     out["low_2027"] = {"chip27": triple(chip27_low), "chip28": triple(chip28_mt),
                        "basis": "Both downside cases together: the memory tax on the money ceiling and the 2027 substrate ceiling at 0.8 x the plan (p50, p10, p90)"}
 if sgc:
-    out["substrates_materials_gap"] = {"chip27": triple(chip27_sg), "chip28": triple(chip28), "factor_on_2027_ceiling": round(f_sg, 3),
+    out["substrates_materials_gap"] = {"chip27": triple(chip27_sg), "chip28": triple(chip28), "factor_on_2027_ceiling": hround(f_sg, 3),
                                        "substrate_ceiling_2027_gw_p10_p50_p90": pct(sub_cap * f_sg),
-                                       "p_substrates_set_2027": round(float((chip27_sg == sub_cap * f_sg).mean()), 3),
+                                       "p_substrates_set_2027": hround(float((chip27_sg == sub_cap * f_sg).mean()), 3),
                                        "basis": "Case: 2027 substrate ceiling at 0.8 x the plan at P50 (a maker's statement); 2028 unchanged (p50, p10, p90)"}
 with open(out_path, "w") as f:
     json.dump(out, f, indent=1)
@@ -295,6 +298,6 @@ for kk, vv in out["chip27_parts"].items():
 print("chip27 at full plan, capped:", out["chip27_plan_capped"], "| without substrate cap:", out["chip27_plan_without_substrate_cap"],
       "| without substrate or logic cap:", out["chip27_plan_without_substrate_or_logic_cap"])
 print("money 2027:", pct(money27), "| 2028:", pct(money28), "| chip28:", triple(chip28), "| growth28:", triple(growth28, 3),
-      "| rho chip27-chip28:", round(gauss_rho(chip27, chip28), 3))
+      "| rho chip27-chip28:", hround(gauss_rho(chip27, chip28), 3))
 print("substrate ceiling 2028:", out["substrate_2028"]["ceiling_gw_p10_p50_p90"], "| logic 2028:", out["logic_2028"]["ceiling_gw_p10_p50_p90"],
       "| capacity 2028:", out["capacity_2028"])
