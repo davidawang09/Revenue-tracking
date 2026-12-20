@@ -2720,9 +2720,9 @@
     }
    ],
    "n_files": 5,
-   "bytes": 209938,
+   "bytes": 192789,
    "record_counts": {
-    "rebuild/out/rebuild_check.json::steps": 117,
+    "rebuild/out/rebuild_check.json::steps": 118,
     "rebuild/out/rebuild_check.json::loops": 3,
     "rebuild/out/rebuild_check.json::dependency_order": 98
    },
@@ -3122,7 +3122,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 167182,
+   "bytes": 167390,
    "record_counts": {
     "chain/out/chain.json::step1_wafers": 6,
     "chain/out/chain.json::step2_growth_by_supplier": 17,

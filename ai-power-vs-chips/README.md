@@ -4754,6 +4754,99 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Shares on a rounding edge in the tabs and the report (WP105; 2026-12-20)
+
+Result [I]: 34 numbers in the text of the doc's tabs and 26 in the summary
+report showed a stored share that sits exactly on a rounding edge as the
+whole percent above it, half a point high (54% for a stored 0.535). Each one
+now shows one decimal, as the WP93 rule says (53.5%). The main tab's shock
+chart had four such values. Three generators now follow the rule. No stored
+value moves, and no number of the call sits on an edge (the reconciled 2027
+share is 0.458, 46%). The call does not move.
+
+How we checked [E]:
+- We listed every stored share in the current output files that sits
+  exactly on a whole-percent edge: 1,224 values in 70 files. Three scans
+  looked for each one shown as a whole percent in the five tab exports: by
+  a topic word near the number (for the 336 values whose key names a
+  chance, a weight or a share above a band), by the values beside it in the
+  same output that the same line also shows, and back from each chance that
+  a line gives to the edge values that round to it. Each hit was read by
+  hand. The report was checked through its generator (below) and by the
+  first scan on its text. Dated paragraphs, change logs and "(was ...)"
+  notes keep their numbers.
+- Main tab, 22 numbers: the chance that tokens fall short in 2028 at 4x on
+  Epoch's trends, 46.5-73.5% (chain step 8; twice); chips are the limit in
+  2028 in 45.5% of reconciled runs when money is ample (chain step 8's
+  money link; `chain/out/chain.json`); a neocloud misses its own cost of
+  capital after a 20% rent fall in 23.5% of runs
+  (`supply/credit/out/gpu_rent_check.json`; text and table); capex held at
+  free cash flow near zero takes the reconciled 2027 chance from 46% to
+  52.5% (`supply/money/out/funding_check.json`; three places; one dropped
+  "about", since 0.525 is exact); free cash flow at zero from 2027 turns
+  2027 to chips, 55.5% (`supply/money/out/money_ladder.json`; twice);
+  Oracle's implied default chance, 62-66.5%
+  (`supply/credit/out/market_check.json`); 2028 standard DRAM operating
+  profit about 11.5% above our base (`supply/dram/out/signals_check.json`);
+  the moratoria case, chips bind in 53.5%
+  (`supply/screen/out/screen.json`); the larger single shocks take 2027 to
+  45-53.5% and three together to 19.5-42%
+  (`supply/screen/out/shocks.json`); Broadcom's share above the 45-70% band
+  in 78.5% of 2028 runs (`supply/power_street/out/avgo_check.json`; twice);
+  the US share of chips at P50, 76.5% in 2026 and 69.5% in 2028 (chain step
+  6; two cells and the text); Oracle's cash charges pass 10% of its 2028
+  operating cash flow in 52.5% of 2030 runs if idle power falls first on
+  the lab chain (`supply/credit/out/credit_balance.json`; twice).
+- The shock chart (main tab): four values (53.5%, 85.5%, 19.5% and 29.5%)
+  and its title (45-53.5%; 19.5-42%). Its labels were placed again so that
+  the longer ones do not cross a line.
+- Supply tab, 7 numbers: WP63's straight-line read of fiber, 47.5%
+  (`supply/optics/out/fiber_check.json`); the moratoria case's coin flip,
+  53.5%; Oracle's 2030 lab-chain chance, 52.5% (twice); three cells of the
+  WS17 credit table, 43.5%, 52.5% and 13.5%.
+- Rent tab, 5 numbers: who binds in 2027, power 35.5% and money 32.5%;
+  chips bind in 2027 in 64.5% of weighted runs; general-server memory takes
+  18.5% of hyperscaler capex in 2026 (twice); the bit growth that would
+  keep a 3% shortfall in 2028, P10 20.5%.
+- Report, 26 numbers: the main-tab text that it shares, the WP62 ladder
+  chart's 2027 label and tips (55.5%), the shock table (53.5%, 85.5%, 19.5%
+  and 29.5%), WP63's straight line (47.5%), the credit table (52.5%) and the
+  audit's tornado row "Only 25 GW of power switches on in 2027" (43.5%),
+  which only the report shows.
+- Checked and not moved: the other cells of the credit table, and the
+  reconciliation tab's idle-stock blends and physical-ceiling chances,
+  match their files with no value on an edge.
+
+Generators: `docgen/gen_summary_report.py` (`pc`), `docgen/gen_rent_tab.py`
+(`pct`) and `chain/build_chain.py` (`pc`, which the table's `pct` now uses)
+show a whole percent exactly on a rounding edge with one decimal. The rent
+tab's who-binds cells for 2026-2028 now read the binding map's weighted
+shares (`supply/binding_map/out/binding_map.json`); they were typed in. The
+report's funding line drops "about" before 52.5%. `chain/out/chain_table.md`
+moves in two lines (the US share row; the token line); `chain/out/chain.json`
+does not move. The rent and audit outputs do not move. The chart manifest
+marks the shock chart as checked in WP105; the chart scan finds no hit.
+
+Limits: the scans find a number only near a topic word, a value beside it or
+a chance word, so a supply-tab table copied by hand from an output before
+WP105 may still show an edge share half a point high. 64 other scripts
+format whole percents for their own outputs and still round half-up at the
+edge; the JSON files that the doc and the report read hold the raw values.
+Numbers that are not shares are outside this workstream. The report still
+rounds 19 stored values on an edge half-up, in 34 places (26.55 shows as
+26.6). In three places the doc shows the extra decimal and the report does
+not: the WS17 credit table's 2030 cash charges for the IG four (5.75) and
+for the neoclouds (2.05), $B, and the rent tab's 2030 deferred orders in the
+world where money is ample and power is slow (11.25 GW). Row 123 keeps them
+open.
+
+Rebuild check (row 120 (a)) after WP103 and WP104, 2026-12-20: 118 lines,
+102 run, 16 skipped, 0 failed; 2 passes; a fixed point; no output changed
+(`rebuild/out/rebuild_check.md`). An earlier run for WP103 was cut at line
+91 of 118 by a container restart, with no change to that point. The
+database tab's rebuild row now gives 118 steps, as that record does (it said
+117).
+
 ### Chart labels, sources and rounding edges (WP104; 2026-12-20)
 
 Result [I]: one of the doc's 65 charts carried an old model version, one
@@ -13116,16 +13209,16 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `rebuild/rebuild_check.py` | Rebuild check: runs every python line of the "How to run" block from the repo's inputs under `rebuild/trace_run.py`, hashes the folder after each line, re-runs the lines whose inputs changed until a pass changes nothing, and writes the changed files (which line, and why), the lines that read a file before it is written, the loops and a dependency order; `--plan` and `--order` run nothing (WP102) |
 | `rebuild/inputs/rebuild_inputs.json` | Hand-kept: the README lines the rebuild check skips (installs, downloads, the PDF render, the stale scan), the work-folder placeholder, the catalog's size reads, the dated download folders of 2026-12-20, the time limit and the most passes |
 | `rebuild/out/rebuild_check.json`, `rebuild/out/rebuild_check.md` | The last rebuild check: each line's runs, the changed files, the order issues, the loops and a dependency order |
-| `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py` | Text of the doc tabs "Bottlenecks and rent" and "Database and model map", built from the rent, memory, catalog and audit outputs. The numbers come from the JSON files (half-up rounding; from WP76 the rent tab reads `supply/rent/out/rent_balance_raw.json`, so each rent number is rounded once; from WP104 a percent exactly on a rounding edge shows one more decimal in the DB tab); the sentences are in the scripts |
+| `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py` | Text of the doc tabs "Bottlenecks and rent" and "Database and model map", built from the rent, memory, catalog and audit outputs. The numbers come from the JSON files (half-up rounding; from WP76 the rent tab reads `supply/rent/out/rent_balance_raw.json`, so each rent number is rounded once; from WP104 a percent exactly on a rounding edge shows one more decimal in the DB tab, and from WP105 in the rent tab, whose who-binds cells now read `supply/binding_map/out/binding_map.json`); the sentences are in the scripts |
 | `docgen/gen_rent_chart.py`, `docgen/static/rent_chart_tmpl.jsx` | Code of the chart in the rent tab (rent pool by group; rent by link) and, from WP76, the data rows of the chart by world (`rent_worlds_rows.txt`), built from `supply/rent/out/rent_balance_raw.json` (six decimals, so each label and tooltip is rounded once; the function `r6` stops at a rounding tie) |
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
-| `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding; from WP76 the rent numbers come from `supply/rent/out/rent_balance_raw.json`, so each is rounded once); the sentences, the dated releases and the positioning rules are in the script |
+| `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding; from WP76 the rent numbers come from `supply/rent/out/rent_balance_raw.json`, so each is rounded once; from WP105 a whole percent exactly on a rounding edge shows one more decimal); the sentences, the dated releases and the positioning rules are in the script |
 | `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-19): 60 sources, 73 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it) |
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
-| `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold; WP56 adds a check of how much of the 2026 count is measured, and of our fill against the vendors' guides; WP57 links the token balance to the money side of the call (the reconciled chance that chips are the limit when money caps chips and when it is ample). Reads the workstream outputs, the gap model and the reconciliation, and feeds nothing back |
+| `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold; WP56 adds a check of how much of the 2026 count is measured, and of our fill against the vendors' guides; WP57 links the token balance to the money side of the call (the reconciled chance that chips are the limit when money caps chips and when it is ample). From WP105 a whole percent exactly on a rounding edge shows one more decimal in `chain/out/chain_table.md`. Reads the workstream outputs, the gap model and the reconciliation, and feeds nothing back |
 | `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 26 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52; Tom's Hardware on Huawei's HBM limit added in WP53; Epoch AI's inference capacity and compute additions of chips sold added in WP55; Epoch AI's chip-sales data and the vendors' fourth-quarter guides added in WP56); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street, and the fourth-quarter guide check of WP56); tokens per MW by chip class, the use factors and the demand checks |
 | `chain/out/chain.json`, `chain/out/chain_table.md` | Output of the chain: the eight steps by year (P50, with P10-P90 for GW and tokens), the checks against WS2, WS3 and WS4b, and the tables of the main tab's section "Chip chain, 2025-2030" |
 | `supply/standby/build_standby.py` | Standby generators for US data centers, 2026-2030 (WP32): need (AI grid halls, AI on-site halls, other data centers, replacement) at today's designs, under grid rules and at one-to-one cover, against US supply by maker; P(short), the break-even cover and the AI grid power that waits for sets (40,000 draws). Reads the gap model and feeds nothing back |

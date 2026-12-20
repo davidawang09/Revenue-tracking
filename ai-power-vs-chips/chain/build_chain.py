@@ -40,8 +40,12 @@ def r(x, nd=1):
 
 
 def pc(x):
-    """A share as a whole percent, rounded half up (WP57)."""
-    return "%d%%" % int(r(r(x, 2) * 100, 0))
+    """A share as a whole percent, rounded half up once (WP57). A share on a
+    rounding edge (x.5%) shows one decimal, so it does not read one point high
+    (WP105)."""
+    d = Decimal(repr(float(x))) * 100
+    nd = 1 if abs(d) % 1 == Decimal("0.5") else 0
+    return "%s%%" % d.quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)
 
 
 def trip(a, nd=2):
@@ -1041,7 +1045,7 @@ def fm(x, nd=1):
 
 
 def pct(x):
-    return "-" if x is None else "%d%%" % int(math.floor(x * 100 + 0.5))
+    return "-" if x is None else pc(x)
 
 
 L = ["# Chip chain, wafers to tokens, 2025-2030 (WP31)", "",

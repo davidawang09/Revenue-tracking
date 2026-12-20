@@ -13,6 +13,7 @@ R = json.load(open(ROOT + 'supply/rent/out/rent_balance_raw.json'))  # WP76: raw
 LG = json.load(open(ROOT + 'catalog/out/bottleneck_ledger.json'))
 D = json.load(open(ROOT + 'supply/dram/out/dram_balance.json'))
 G = json.load(open(ROOT + 'model/results/gap_results_v4.json'))
+BM = json.load(open(ROOT + 'supply/binding_map/out/binding_map.json'))['who_binds']['weighted_70_30']  # WP105: shares from the binding map, not typed in
 OLD = open(ROOT + 'docgen/static/rent_tab_sources.md', encoding='utf-8').read()
 
 def h(x, nd=0):
@@ -20,7 +21,12 @@ def h(x, nd=0):
 def b(x):
     return h(x, 1) if abs(x) < 9.95 else "{:,}".format(int(h(x, 0)))
 def pct(x, nd=0):
-    return h(Decimal(str(x)) * 100, nd) + '%'
+    # A share on a rounding edge (x.5%) shows one decimal, so it does not
+    # read one point high (WP105).
+    v = Decimal(str(x)) * 100
+    if nd == 0 and abs(v) % 1 == Decimal('0.5'):
+        nd = 1
+    return h(v, nd) + '%'
 def sp(x, nd=1):
     v = Decimal(str(x)) * 100
     t = h(abs(v), nd)
@@ -142,8 +148,8 @@ md.append("[I] **2027 and 2028.** The pool rises to about $%sB in 2027 (P10–P9
     b(T['2027'][1]), b(T['2027'][0]), b(T['2027'][2]), b(T['2028'][1]), b(T['2028'][0]), b(T['2028'][2]), b(L['memory_hbm']['rent_now_b'][1]), b(L['memory_hbm']['rent_path_b']['2027'][1]),
     pct(abs(suf['standard_dram']['2027'][1]), 1), pct(suf['p_short']['2027']), pct(suf['standard_dram']['2028'][1]), h(pr['standard_dram_base']['exit_2028_vs_3q26'][1], 2), h(pr['standard_dram_base']['avg_2028_vs_3q26'][1], 2),
     b(C['memory_turns_in_4q27']['pool_b']['2028'][1]), b(C['memory_shortage_to_2030']['pool_b']['2028'][1])))
-md.append("[I] **2029–2030.** From 2028 the binding link is money (84%% of runs), so buyers get leverage. The pool falls to about $%sB in 2029 (P10–P90 $%s–%sB) and is about $%sB in 2030 ($%s–%sB). Memory in 2029–2030 comes from a counted balance, fab by fab (WS25), not from the rule. Standard DRAM is in surplus: at the year-before price, bits on offer are %s× the bits wanted in 2029 and %s× in 2030, and the contract price falls to %s× the 3Q26 level in 2029 and %s× in 2030. Bits sold still rise to %s× the 2026 level by 2030, so memory rent is $%sB in 2029 and $%sB in 2030. Memory's share falls from %s to %s. The share of custom-chip partners, the foundry and the power side rises from %s to %s. Power-side rent still rises in the income statement ($%sB to $%sB), because order books and leases signed in 2025–2027 convert; $%sB of the 2030 number is the developers' lease premium, which is paid only if tenants pay." % (
-    b(T['2029'][1]), b(T['2029'][0]), b(T['2029'][2]), b(T['2030'][1]), b(T['2030'][0]), b(T['2030'][2]), lr('dram', 2029), lr('dram', 2030),
+md.append("[I] **2029–2030.** From 2028 the binding link is money (%s of runs), so buyers get leverage. The pool falls to about $%sB in 2029 (P10–P90 $%s–%sB) and is about $%sB in 2030 ($%s–%sB). Memory in 2029–2030 comes from a counted balance, fab by fab (WS25), not from the rule. Standard DRAM is in surplus: at the year-before price, bits on offer are %s× the bits wanted in 2029 and %s× in 2030, and the contract price falls to %s× the 3Q26 level in 2029 and %s× in 2030. Bits sold still rise to %s× the 2026 level by 2030, so memory rent is $%sB in 2029 and $%sB in 2030. Memory's share falls from %s to %s. The share of custom-chip partners, the foundry and the power side rises from %s to %s. Power-side rent still rises in the income statement ($%sB to $%sB), because order books and leases signed in 2025–2027 convert; $%sB of the 2030 number is the developers' lease premium, which is paid only if tenants pay." % (
+    pct(BM['2028']['money']), b(T['2029'][1]), b(T['2029'][0]), b(T['2029'][2]), b(T['2030'][1]), b(T['2030'][0]), b(T['2030'][2]), lr('dram', 2029), lr('dram', 2030),
     h(S25['price_vs_3q26']['base']['2029'][1], 2), h(S25['price_vs_3q26']['base']['2030'][1], 2), h(S25['bits_sold_index']['base']['2030'][1], 1), b(GB['memory']['2029'][1]), b(GB['memory']['2030'][1]),
     pct(gs['memory']['2026']), pct(gs['memory']['2030']), pct(gs['foundry_custom']['2026'] + gs['power_side']['2026']),
     pct(gs['foundry_custom']['2030'] + gs['power_side']['2030']), b(ps['2026'][1]), b(ps['2030'][1]), b(L['shells']['rent_path_b']['2030'][1])))
@@ -154,7 +160,7 @@ md.append("[F2] **Correction, 13 December 2026.** The first version of this tab 
 md.append("## Where the bottlenecks are, by year")
 md.append("[E] The call by year from gap model v4.11 (200,000 runs; the weighted view puts 30% on the government-pace power case).")
 md.append("| Year | Link that sets new US AI capacity most often | US chips, GW | Usable power, GW | Gap, GW | Chips bind, weighted | Idle at year end |\n|---|---|---|---|---|---|---|")
-who = {2026: "Usable power (96% of runs)", 2027: "Mixed: power 36%, money 33%, substrates 16%, N3 logic 11%", 2028: "Money (84%); power 10%", 2029: "Money (physical chip ceilings not built for 2029–2030)", 2030: "Money (physical chip ceilings not built for 2029–2030)"}
+who = {2026: "Usable power (%s of runs)" % pct(BM['2026']['power']), 2027: "Mixed: power %s, money %s, substrates %s, N3 logic %s" % tuple(pct(BM['2027'][k]) for k in ('power', 'money', 'substrates', 'logic')), 2028: "Money (%s); power %s" % (pct(BM['2028']['money']), pct(BM['2028']['power'])), 2029: "Money (physical chip ceilings not built for 2029–2030)", 2030: "Money (physical chip ceilings not built for 2029–2030)"}
 for c in LG['calls']:
     y = c['year']; g = c['gap_gw_p50']
     idle = ("%s GW of chips" % h(c['idle_chips_end_gw_p50'], 1)) if c['idle_chips_end_gw_p50'] > 0 else ("%s GW of power" % h(c['idle_power_end_gw_p50'], 1))
