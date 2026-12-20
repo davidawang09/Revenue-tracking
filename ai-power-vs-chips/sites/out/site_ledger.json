@@ -592,6 +592,7 @@
    }
   },
   "median_difference_gw": 0.2,
+  "total_median_difference_gw": 0.0,
   "onsite_by_permit_class": {
    "P1": {
     "text": "Permit issued. The tenant is known. First power is in 2027 or earlier.",

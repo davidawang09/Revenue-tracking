@@ -24,7 +24,7 @@
   },
   {
    "doc": "db",
-   "lines_read": 420,
+   "lines_read": 424,
    "max_line": null
   },
   {
@@ -132,7 +132,7 @@
  "candidates": [
   {
    "doc": "db",
-   "line": 59,
+   "line": 61,
    "matches": [
     {
      "rule": "series",
@@ -171,7 +171,7 @@
   },
   {
    "doc": "db",
-   "line": 67,
+   "line": 69,
    "matches": [
     {
      "rule": "range",
@@ -192,7 +192,7 @@
   },
   {
    "doc": "db",
-   "line": 157,
+   "line": 159,
    "matches": [
     {
      "rule": "series",
@@ -209,7 +209,7 @@
   },
   {
    "doc": "db",
-   "line": 231,
+   "line": 233,
    "matches": [
     {
      "rule": "series",
@@ -259,7 +259,7 @@
   },
   {
    "doc": "db",
-   "line": 312,
+   "line": 314,
    "matches": [
     {
      "rule": "series",
@@ -276,7 +276,7 @@
   },
   {
    "doc": "db",
-   "line": 333,
+   "line": 336,
    "matches": [
     {
      "rule": "series",
@@ -363,57 +363,6 @@
   },
   {
    "doc": "db",
-   "line": 334,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 335,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 336,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 337,
    "matches": [
     {
@@ -432,6 +381,57 @@
   {
    "doc": "db",
    "line": 338,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 339,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 340,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 341,
    "matches": [
     {
      "rule": "series",
@@ -481,7 +481,7 @@
   },
   {
    "doc": "db",
-   "line": 376,
+   "line": 380,
    "matches": [
     {
      "rule": "series",
@@ -498,7 +498,7 @@
   },
   {
    "doc": "db",
-   "line": 377,
+   "line": 381,
    "matches": [
     {
      "rule": "series",
@@ -515,7 +515,7 @@
   },
   {
    "doc": "db",
-   "line": 378,
+   "line": 382,
    "matches": [
     {
      "rule": "series",
@@ -532,7 +532,7 @@
   },
   {
    "doc": "db",
-   "line": 379,
+   "line": 383,
    "matches": [
     {
      "rule": "series",

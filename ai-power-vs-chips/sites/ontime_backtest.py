@@ -318,7 +318,9 @@ variants = {
 for v in variants.values():
     v.update(power(v["rates"]))
 row36_power = {lv: power(r) for lv, r in row36.items()}     # the low case of row 36 also cuts the 2028 rates of grades 3 and 4 (lead_2028_g3_g4)
-assert abs(row36_power["mid"]["power_gw"]["2027"] - 21.13) < 0.06, row36_power["mid"]["power_gw"]   # the row-36 mid (WORKPLAN row 36)
+# WP117: sites/arrival_rates.py checks that its low, mid and high cases give these powers (the same formula on the same grades).
+# Before WP117 this line held the 2027 mid at 21.13 GW (WORKPLAN row 36) within 0.06 GW, and that stopped the script at a link of
+# the gap model's draws at which the grades move by 0.1 GW (rebuild/out/ontime_check.md)
 
 # ---------- Lordstown: the ledger still has 300 MW in 2027 (grade 1, PJM) ----------
 lr = [r for r in ROWS if r["name"] == "OpenAI Stargate Lordstown"][0]; lmw = float(lr["add_2027_mw"])

@@ -129,12 +129,37 @@ _LC = J("rebuild/out/link_check.json")   # the call at other links between the m
 assert all(_LC["reproduces_stored"].values()) and not _LC["summary"]["direction_changes"], "the link check changed a call: read rebuild/out/link_check.md"
 _LC_CP = sorted({s["rho_cp"] for s in _LC["settings"]}); _LC_YR = sorted({s["rho_years"] for s in _LC["settings"]})
 _LC_GO = sorted({s["implied_links"]["grid_onsite"] for s in _LC["settings"] if s["family"] in ("stored", "grid-onsite")})
+_OCR = J("rebuild/out/ontime_check.json")   # the on-time rows and the break-evens on the same seeds and links (rebuild/ontime_check.py; WP117)
+_OC = _OCR["summary"]
+assert all(_OC["own_run_reproduces"].values()) and _OC["records_match"] and not _OC["failed"] and not _OC["other_files_changed"] \
+    and _OC["odds_direction_holds"], "the on-time check failed or changed a call: read rebuild/out/ontime_check.md"
+_OC_LM = _OC["largest_move"]
 
 
 def _lc_range(key):
     """A call share over the link check's settings, as the doc shows it: one value, or the lowest to the highest."""
     lo, hi = _LC["summary"]["call_share_shown_range"][key]
     return lo if lo == hi else lo.rstrip("%") + "\u2013" + hi
+
+
+def _oc_range(key):
+    """An on-time share over the on-time check's runs, as the doc shows it: one value, or the lowest to the highest."""
+    lo, hi = _OC["odds_range"][key]
+    return lo if lo == hi else lo.rstrip("%") + "\u2013" + hi
+
+
+def _oc_shown(row_start, part, year):
+    """A GW number of the on-time check over all its runs, as the call table shows it: one value, or the lowest to the highest."""
+    r = [x for x in _OCR["rows"] if x["row"].startswith(row_start) and x["part"] == part and x["year"] == year]
+    assert len(r) == 1, (row_start, part, year)
+    v = sorted({a["shown"] for a in r[0]["at"].values()}, key=float)
+    return v[0] if len(v) == 1 else v[0] + "\u2013" + v[-1]
+
+
+def _oc_be(year):
+    """The simple break-even over the on-time check's runs, as the call table shows it."""
+    lo, hi = _OC["simple_break_even_range"][year]
+    return lo if lo == hi else lo + "\u2013" + hi
 
 
 RT = {t["id"]: t for t in RC["tests"]}
@@ -909,7 +934,7 @@ def sec_call():
 <li><b>Desk research only.</b> We did no expert calls and no channel checks. Primary research on grid energization dates and on HBM allocations would raise conviction most.</li>
 <li><b>Sections 1 to 7 describe the base case of the model.</b> The rent and credit numbers are conditional on it. After the test against outside reports, that case is the most likely of four, not the only one. The decision page and sections 4 and 6 also give the rent and the credit cost in each of the four worlds.</li>
 <li><b>Labels:</b> {lb('F')} fact from a document that we opened in full {DOT} {lb('F2')} or {lb('Fs')} reported number from a secondary source or from search-result text {DOT} {lb('E')} our estimate {DOT} {lb('I')} inference {DOT} {lb('S')} speculation.</li>
-<li><b>Numbers:</b> each is rounded once, half-up, from its raw value; a share on a rounding edge (0.535) shows one more decimal (53.5%). Rows rounded on their own can miss a total by one unit in the last place. Where a table gives medians (P50), its total is the median of the summed draws, not the sum of the rows’ medians. The model’s draws come from one fixed seed. We ran the gap model and the reconciliation with ten other seeds: each of their shares in {LDQ}The call in numbers{RDQ} moves by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less, and each of their GW medians by {hu(_SC['largest_move_call_table_gw']['max_move'], 1)} GW or less (<code>rebuild/out/seed_check.md</code>), so read the shares to the whole percent. The links between the draws are our judgment: chip and power shocks correlate at {_LC['stored_links']['rho_cp']:g}, a shock carries into the next year at {_LC['stored_links']['rho_years']:g}, and grid and on-site power are linked only through the chips ({_LC['stored_links']['grid_onsite']:g}). With the first at {_LC_CP[0]:g}–{_LC_CP[-1]:g}, the second at {_LC_YR[0]:g}–{_LC_YR[-1]:g} and the third at {(MINUS if _LC_GO[0] < 0 else '') + format(abs(_LC_GO[0]), 'g')} to {_LC_GO[-1]:g}, no share in {LDQ}The call in numbers{RDQ} crosses one half; with outside views weighted in, chips are the limit in {_lc_range('reconciled 2027')} of runs in 2027 and {_lc_range('reconciled 2028')} in 2028 (<code>rebuild/out/link_check.md</code>).</li>
+<li><b>Numbers:</b> each is rounded once, half-up, from its raw value; a share on a rounding edge (0.535) shows one more decimal (53.5%). Rows rounded on their own can miss a total by one unit in the last place. Where a table gives medians (P50), its total is the median of the summed draws, not the sum of the rows’ medians. The model’s draws come from one fixed seed. We ran the gap model and the reconciliation with ten other seeds: each of their shares in {LDQ}The call in numbers{RDQ} moves by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less, and each of their GW medians by {hu(_SC['largest_move_call_table_gw']['max_move'], 1)} GW or less (<code>rebuild/out/seed_check.md</code>), so read the shares to the whole percent. The links between the draws are our judgment: chip and power shocks correlate at {_LC['stored_links']['rho_cp']:g}, a shock carries into the next year at {_LC['stored_links']['rho_years']:g}, and grid and on-site power are linked only through the chips ({_LC['stored_links']['grid_onsite']:g}). With the first at {_LC_CP[0]:g}–{_LC_CP[-1]:g}, the second at {_LC_YR[0]:g}–{_LC_YR[-1]:g} and the third at {(MINUS if _LC_GO[0] < 0 else '') + format(abs(_LC_GO[0]), 'g')} to {_LC_GO[-1]:g}, no share in {LDQ}The call in numbers{RDQ} crosses one half; with outside views weighted in, chips are the limit in {_lc_range('reconciled 2027')} of runs in 2027 and {_lc_range('reconciled 2028')} in 2028 (<code>rebuild/out/link_check.md</code>). The rows at on-time base rates and the break-evens come from the site scripts, which run on the same draws. On every seed and link, the power at on-time base rates shows {_oc_shown('Power switched on', 'mid case', '2027')} GW in 2027 and {_oc_shown('Power switched on', 'mid case', '2028')} GW in 2028 (mid case), and the simple break-even {_oc_be('2027')} GW and {_oc_be('2028')} GW. The chances move by {hu(_OC_LM['on-time odds, seed']['move'], 1)} points or less on the other seeds, but more with the links: at on-time base rates, chips are the limit in {_oc_range('mid case, 2027')} of runs in 2027 and {_oc_range('mid case, 2028')} in 2028, each on its side of one half (<code>rebuild/out/ontime_check.md</code>).</li>
 </ul>
 </div>
 </section>"""

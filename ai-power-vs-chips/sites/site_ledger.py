@@ -280,8 +280,13 @@ median_diff = grid_p50 * 1000.0 - sum(REG_MODEL[Y][k][1] for k in REGIONS) * 100
 assert median_diff >= 0, "the regional medians are more than the total: change the grade-4 line"
 g_grid[4] += median_diff
 g_on = {g: sum(on_p50 * 1000.0 * perm_np[c] / np_sum for c in CLS if CLS_GRADE[c] == g) for g in (1, 2, 3, 4)}
-grades = {g: dict(grid_gw=kr(g_grid[g] / 1000.0, 3), onsite_gw=kr(g_on[g] / 1000.0, 3), total_gw=kr((g_grid[g] + g_on[g]) / 1000.0, 3),
-                  share=hround((g_grid[g] + g_on[g]) / 1000.0 / tot_p50, 4)) for g in (1, 2, 3, 4)}
+# WP117: the median of the total is not the sum of the medians of its two lines (by up to 0.2 GW at other seeds and
+# links, rebuild/out/ontime_check.md); grade 4 takes the difference, as in 2028. At the stored seed it is 0.0
+total_diff = (tot_p50 - grid_p50 - on_p50) * 1000.0
+grades = {g: dict(grid_gw=kr(g_grid[g] / 1000.0, 3), onsite_gw=kr(g_on[g] / 1000.0, 3),
+                  total_gw=kr((g_grid[g] + g_on[g] + (total_diff if g == 4 else 0.0)) / 1000.0, 3),
+                  share=hround((g_grid[g] + g_on[g] + (total_diff if g == 4 else 0.0)) / 1000.0 / tot_p50, 4)) for g in (1, 2, 3, 4)}
+assert unr(grades[4]["total_gw"]) > 0, "grade 4 cannot take the difference between the 2027 total and its two lines"
 assert abs(sum(v["total_gw"] for v in grades.values()) - tot_p50) < 0.02, "the grades do not sum to the model's total"
 xai = [p for p in PERM["permits"] if p["id"] == "southaven"][0]
 p1_2027 = [pool["P1"] - xai["nameplate_mw"] * xai["ran_before_permit_share"], float(pool["P1"])]     # part of the xAI plant ran before 2027
@@ -293,7 +298,8 @@ cv = PERM["trackers"][0]
 def scen(k): return {r["year"]: r for r in G["scenarios"][k]}[Y]
 evidence = dict(
     about="Grades of evidence for the model's 2027 power switched on. GW of facility power. Classes set by hand [E].",
-    grades=grades, grid_by_region=grid_ev, median_difference_gw=hround(median_diff / 1000.0, 3), onsite_by_permit_class=onsite_cls,
+    grades=grades, grid_by_region=grid_ev, median_difference_gw=hround(median_diff / 1000.0, 3),
+    total_median_difference_gw=hround(total_diff / 1000.0, 3), onsite_by_permit_class=onsite_cls,
     onsite_rows=[dict(project=r["project"], state=r["state"], nameplate_2027_mw=hround(r["np27"]), permit_class=r["cls"], why=r["why"]) for r in perm_rows],
     pjm=dict(filed_peak_increase_2027_mw=f27, filed_peak_increase_2028_mw=f28, model_peak_increase_mw=[PJ["inc_2027_mw"][1], PJ["inc_2028_mw"][1]],
              filed_as_capacity_2027_gw=[hround(x, 2) for x in pjm_doc], peak_use=PJ["u_peak"][1]),
@@ -344,11 +350,11 @@ median_diff8 = grid8 * 1000.0 - sum(REG_MODEL[Y8][k][1] for k in REGIONS) * 1000
 assert median_diff8 >= 0, "the regional medians are more than the total in 2028: change the grade-4 line"
 g4_grid_nodoc8 = g8[4]; g8[4] += median_diff8
 total_diff8 = (tot8 - grid8 - on8) * 1000.0                         # the median of the total is not the sum of the medians of its two lines
-assert total_diff8 >= -50, "the two lines are more than the total in 2028: change the grade-4 line"
 g8_on = {g: sum(on8 * 1000.0 * perm_np28[c] / np8_sum for c in CLS8 if CLS_GRADE[c] == g) for g in (1, 2, 3, 4)}
 grades8 = {g: dict(grid_gw=kr(g8[g] / 1000.0, 3), onsite_gw=kr(g8_on[g] / 1000.0, 3),
                    total_gw=kr((g8[g] + g8_on[g] + (total_diff8 if g == 4 else 0.0)) / 1000.0, 3)) for g in (1, 2, 3, 4)}
 for g in grades8: grades8[g]["share"] = hround(unr(grades8[g]["total_gw"]) / tot8, 4)
+assert unr(grades8[4]["total_gw"]) > 0, "grade 4 cannot take the difference between the 2028 total and its two lines"
 assert abs(sum(v["total_gw"] for v in grades8.values()) - tot8) < 0.02, "the 2028 grades do not sum to the model's total"
 onsite_cls8 = {c: dict(text=PERM["classes_2028"][c], grade=CLS_GRADE[c], project_list_nameplate_mw=hround(perm_np28[c]), share=hround(perm_np28[c] / np8_sum, 4),
                        load_gw=hround(on8 * perm_np28[c] / np8_sum, 3)) for c in CLS8}
@@ -542,6 +548,7 @@ n_trk = sum(1 for r in rows if r["kind"] == "tracked site" and r["add"][2027] >=
 H = halves
 
 # ---------- HTML: the evidence sections ----------
+MINUS_SIGN = "\u2212"
 EV = evidence; GR = EV["grades"]; BE = EV["breakeven"]; TX = EV["texas"]; CC = EV["cross_checks"]; OC = EV["onsite_by_permit_class"]
 GC = {1: "#0f4a96", 2: "#2370cd", 3: "#519ced", 4: "#84b9f3"}; GT = {1: "#fff", 2: "#fff", 3: "#191919", 4: "#191919"}      # one hue, dark = strong evidence
 GN = {1: "Grade 1: site and date", 2: "Grade 2: firm contract and date", 3: "Grade 3: document with no 2027 date", 4: "Grade 4: no document"}
@@ -564,7 +571,9 @@ chart = ('<div class=ch><div class=lg>' + "".join(f'<span><i style="background:{
 rest = {1: f"Named sites on the grid ({hu(GR[1]['grid_gw'])} GW). On-site plants with an issued permit, a known tenant and a 2027 date ({hu(GR[1]['onsite_gw'])} GW).",
         2: f"Filings of PJM utilities and loads that ERCOT verified, for the part of those regions with no named site ({hu(GR[2]['grid_gw'])} GW). On-site plants that the owner dates to 2027 under a customer contract ({hu(GR[2]['onsite_gw'])} GW).",
         3: f"Signed load and load under construction at utilities in SERC, WECC and SPP, with no year ({hu(GR[3]['grid_gw'])} GW). On-site plants with a permit and no tenant, or with a permit that is not final ({hu(GR[3]['onsite_gw'])} GW).",
-        4: f"On-site rows with no permit record, most of them fleets at more than one site, and one project that its owner dates to 2028 ({hu(GR[4]['onsite_gw'])} GW). A difference of {hu(EV['median_difference_gw'])} GW between the model's grid total and the sum of its regions."}
+        4: f"On-site rows with no permit record, most of them fleets at more than one site, and one project that its owner dates to 2028 ({hu(GR[4]['onsite_gw'])} GW). A difference of {hu(EV['median_difference_gw'])} GW between the model's grid total and the sum of its regions."
+           + (f" A difference of {hu(EV['total_median_difference_gw']).replace('-', MINUS_SIGN)} GW between the model's total and the sum of "
+              f"its two lines." if abs(EV["total_median_difference_gw"]) >= 0.05 else "")}
 t_grade = table(["Grade", "Grid hookups, GW", "On-site load, GW", "Total, GW", "Share", "What the number rests on"],
     [[esc(GN[g]), hu(GR[g]["grid_gw"]), hu(GR[g]["onsite_gw"]), f"<b>{hu(GR[g]['total_gw'])}</b>", pct(GR[g]["total_gw"], tot_p50), esc(rest[g])] for g in (1, 2, 3, 4)]
     + [["<b>Model, median</b>", f"<b>{hu(grid_p50)}</b>", f"<b>{hu(on_p50)}</b>", f"<b>{hu(tot_p50)}</b>", "100%", ""]], num=(1, 2, 3, 4))
@@ -891,10 +900,15 @@ if arr_ok:
 else:
     box_br27 = box_br8 = read8_br = ""
     sec8_br = "<h3>7e. On-time base rates</h3><p>This test needs a run of sites/arrival_rates.py.</p>"
+_td8 = EV8["total_median_difference_gw"]       # WP117: the text follows the sign of the difference
+td8_txt = (f"<p class=sub>Grade 4 also holds {hu(_td8)} GW that is not in the grid or the on-site column: the model's median total "
+           f"({hu(tot8)} GW) is more than the sum of the medians of its two lines ({hu(grid8 + on8)} GW).</p>" if _td8 >= 0.05 else
+           f"<p class=sub>Grade 4 is {hu(-_td8)} GW less than the sum of its grid and on-site columns: the model's median total "
+           f"({hu(tot8)} GW) is less than the sum of the medians of its two lines ({hu(grid8 + on8)} GW).</p>" if _td8 <= -0.05 else "")
 sec8 = f"""<h2>7. The 2028 number by quality of evidence</h2>
 <p>The grades are the same as for 2027, with a 2028 date in place of a 2027 date. Two rules are new. (1) A document with no year, or with load by the end of 2028 and not by year, counts for 2028 only for the part that is left after the model's 2027 number in the same region. (2) Load above the low end of such a document has no document, and goes to grade 4.</p>{chart8}
 <p class=sub>GW of facility power that starts in 2028 (model median). The scale is the same as in the 2027 chart. The table shows the same numbers.</p>{t_grade8}
-<p class=sub>Grade 4 also holds {hu(EV8['total_median_difference_gw'])} GW that is not in the grid or the on-site column: the model's median total ({hu(tot8)} GW) is more than the sum of the medians of its two lines ({hu(grid8 + on8)} GW).</p>
+{td8_txt}
 <p>Grades 1 and 2 are {hu(g12_8)} GW ({pct(g12_8, tot8)}) of the 2028 number. In 2027 they are {hu(g12)} GW ({pct(g12, tot_p50)}). The grid line has {sup8} support: {pct(grid12_8, grid8)} of it is in grades 1 and 2, and {pct(GR8[3]['grid_gw'], grid8)} rests on signed load with no 2028 date. The on-site line has less support than in 2027: {pct(GR8[1]['onsite_gw'] + GR8[2]['onsite_gw'], on8)} of it is in grades 1 and 2, and {pct(OC8['P5']['project_list_nameplate_mw'], np8_sum)} of the 2028 project list has no permit record.</p>
 <h3>7a. Grid hookups in 2028</h3>{t_gev8}
 <p class=sub>* The named sites are more than the model's number, and the bridge counts only the model's number. PJM: the filings stop at 2028, thus the conversion takes the 2029 increase as equal to the 2028 increase [E]. With the model's peak use of {hu(PJ['u_peak'][1], 2)}, the filed increase of {gw(f28)} GW of summer peak is {hu(pjm_doc8)} GW of connected capacity.{ercot8}{serc8}</p>{t_regnotes8}

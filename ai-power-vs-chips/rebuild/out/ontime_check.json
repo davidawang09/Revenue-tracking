@@ -1,0 +1,3765 @@
+{
+ "_about": "On-time check (WP117, rebuild/ontime_check.py): the call table's on-time rows and simple break-even, from the gap model, the reconciliation and the site scripts run again in a copy of this folder for the model's own seed and links, each seed of the seed check and each link setting of the link check. Read as stored and shown with the call table's rules (docgen/check_call_table.py); the simple break-even also raw. A move is a value less the value of the first run, in points for a share and GW for a GW number.",
+ "model": "model/gap_model_v4.py",
+ "own_seed": 20261208,
+ "links_as_stored": {
+  "rho_years": 0.7,
+  "rho_cp": 0.3
+ },
+ "settings": [
+  {
+   "key": "own",
+   "family": "own",
+   "seed": 20261208,
+   "links": null,
+   "what": "the model's own seed (20261208) and links"
+  },
+  {
+   "key": "seed_20270101",
+   "family": "seed",
+   "seed": 20270101,
+   "links": null,
+   "what": "seed 20270101"
+  },
+  {
+   "key": "seed_20270102",
+   "family": "seed",
+   "seed": 20270102,
+   "links": null,
+   "what": "seed 20270102"
+  },
+  {
+   "key": "seed_20270103",
+   "family": "seed",
+   "seed": 20270103,
+   "links": null,
+   "what": "seed 20270103"
+  },
+  {
+   "key": "seed_20270104",
+   "family": "seed",
+   "seed": 20270104,
+   "links": null,
+   "what": "seed 20270104"
+  },
+  {
+   "key": "seed_20270105",
+   "family": "seed",
+   "seed": 20270105,
+   "links": null,
+   "what": "seed 20270105"
+  },
+  {
+   "key": "seed_20270106",
+   "family": "seed",
+   "seed": 20270106,
+   "links": null,
+   "what": "seed 20270106"
+  },
+  {
+   "key": "seed_20270107",
+   "family": "seed",
+   "seed": 20270107,
+   "links": null,
+   "what": "seed 20270107"
+  },
+  {
+   "key": "seed_20270108",
+   "family": "seed",
+   "seed": 20270108,
+   "links": null,
+   "what": "seed 20270108"
+  },
+  {
+   "key": "seed_20270109",
+   "family": "seed",
+   "seed": 20270109,
+   "links": null,
+   "what": "seed 20270109"
+  },
+  {
+   "key": "seed_20270110",
+   "family": "seed",
+   "seed": 20270110,
+   "links": null,
+   "what": "seed 20270110"
+  },
+  {
+   "key": "cp_0",
+   "family": "chip-power",
+   "seed": 20261208,
+   "links": [
+    0.7,
+    0.0,
+    0.0
+   ],
+   "what": "chip-power link 0"
+  },
+  {
+   "key": "cp_0.15",
+   "family": "chip-power",
+   "seed": 20261208,
+   "links": [
+    0.7,
+    0.15,
+    0.0
+   ],
+   "what": "chip-power link 0.15"
+  },
+  {
+   "key": "cp_0.5",
+   "family": "chip-power",
+   "seed": 20261208,
+   "links": [
+    0.7,
+    0.5,
+    0.0
+   ],
+   "what": "chip-power link 0.5"
+  },
+  {
+   "key": "cp_0.7",
+   "family": "chip-power",
+   "seed": 20261208,
+   "links": [
+    0.7,
+    0.7,
+    0.0
+   ],
+   "what": "chip-power link 0.7"
+  },
+  {
+   "key": "year_0.5",
+   "family": "year",
+   "seed": 20261208,
+   "links": [
+    0.5,
+    0.3,
+    0.0
+   ],
+   "what": "year-to-year link 0.5"
+  },
+  {
+   "key": "year_0.9",
+   "family": "year",
+   "seed": 20261208,
+   "links": [
+    0.9,
+    0.3,
+    0.0
+   ],
+   "what": "year-to-year link 0.9"
+  },
+  {
+   "key": "go_-0.3",
+   "family": "grid-onsite",
+   "seed": 20261208,
+   "links": [
+    0.7,
+    0.3,
+    -0.42857142857142855
+   ],
+   "what": "grid-on-site link -0.3"
+  },
+  {
+   "key": "go_0",
+   "family": "grid-onsite",
+   "seed": 20261208,
+   "links": [
+    0.7,
+    0.3,
+    -0.0989010989010989
+   ],
+   "what": "grid-on-site link 0"
+  },
+  {
+   "key": "go_0.3",
+   "family": "grid-onsite",
+   "seed": 20261208,
+   "links": [
+    0.7,
+    0.3,
+    0.23076923076923075
+   ],
+   "what": "grid-on-site link 0.3"
+  },
+  {
+   "key": "go_0.6",
+   "family": "grid-onsite",
+   "seed": 20261208,
+   "links": [
+    0.7,
+    0.3,
+    0.5604395604395604
+   ],
+   "what": "grid-on-site link 0.6"
+  },
+  {
+   "key": "held_0.5",
+   "family": "held",
+   "seed": 20261208,
+   "links": [
+    0.7,
+    0.5,
+    -0.21333333333333335
+   ],
+   "what": "chip-power link 0.5, grid-on-site link held at 0.09"
+  },
+  {
+   "key": "held_0.7",
+   "family": "held",
+   "seed": 20261208,
+   "links": [
+    0.7,
+    0.7,
+    -0.7843137254901958
+   ],
+   "what": "chip-power link 0.7, grid-on-site link held at 0.09"
+  }
+ ],
+ "epoch_dir": "epoch_20261215",
+ "seconds_per_run": {
+  "own": 127.8,
+  "seed_20270101": 132.5,
+  "seed_20270102": 127.2,
+  "seed_20270103": 131.9,
+  "seed_20270104": 128.3,
+  "seed_20270105": 121.3,
+  "seed_20270106": 128.9,
+  "seed_20270107": 126.7,
+  "seed_20270108": 129.7,
+  "seed_20270109": 129.2,
+  "seed_20270110": 127.0,
+  "cp_0": 130.1,
+  "cp_0.15": 125.4,
+  "cp_0.5": 129.4,
+  "cp_0.7": 128.1,
+  "year_0.5": 132.3,
+  "year_0.9": 128.7,
+  "go_-0.3": 119.9,
+  "go_0": 122.6,
+  "go_0.3": 128.9,
+  "go_0.6": 129.9,
+  "held_0.5": 126.2,
+  "held_0.7": 130.3
+ },
+ "seconds_total": 1539.5,
+ "summary": {
+  "runs": 23,
+  "runs_done": 23,
+  "failed": {},
+  "other_files_changed": {},
+  "own_run_reproduces": {
+   "gap results": true,
+   "reconciliation": true,
+   "ledger": true,
+   "back-test": true,
+   "on-time rates": true
+  },
+  "records_match": true,
+  "record_mismatches": [],
+  "cells_hold": 0,
+  "cells": 6,
+  "cells_that_change": {
+   "Power switched on at on-time base rates (low\u2013high case; back-test) | 2027": {
+    "21.2 (17.7\u201323.8; 19.7)": 18,
+    "21.1 (17.6\u201323.8; 19.6)": 3,
+    "21.2 (17.7\u201323.9; 19.7)": 1,
+    "21.1 (17.6\u201323.7; 19.6)": 1
+   },
+   "Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2027": {
+    "15% (8%)": 11,
+    "15% (8.5%)": 2,
+    "18% (11%)": 1,
+    "16% (9%)": 1,
+    "14% (7.5%)": 1,
+    "14% (7%)": 1,
+    "11% (5%)": 1,
+    "14% (8%)": 1,
+    "17% (10%)": 1,
+    "19% (12%)": 1,
+    "13% (6%)": 1,
+    "9% (4%)": 1
+   },
+   "Break-even power switched on: simple; chips the limit in half of runs | 2027": {
+    "25.1; 25.9": 16,
+    "25.0; 25.9": 7
+   },
+   "Power switched on at on-time base rates (low\u2013high case; back-test) | 2028": {
+    "34.0 (28.5\u201336.6; 33.1)": 16,
+    "33.9 (28.5\u201336.5; 33.1)": 2,
+    "33.9 (28.4\u201336.5; 33.1)": 2,
+    "33.8 (28.4\u201336.4; 33.0)": 1,
+    "34.1 (28.6\u201336.7; 33.2)": 1,
+    "33.8 (28.4\u201336.3; 33.0)": 1
+   },
+   "Chips are the limit at on-time base rates (back-test), reconciled chip mix | 2028": {
+    "70% (68%)": 9,
+    "69.5% (67.5%)": 5,
+    "68% (66%)": 2,
+    "69% (67%)": 2,
+    "70.5% (68.5%)": 1,
+    "73% (71%)": 2,
+    "66.5% (65%)": 1,
+    "71% (69%)": 1
+   },
+   "Break-even power switched on: simple; chips the limit in half of runs | 2028": {
+    "26.8; 27.9": 12,
+    "26.9; 27.9": 10,
+    "26.9; 28.0": 1
+   }
+  },
+  "numbers_hold": 1,
+  "numbers": 16,
+  "largest_move": {
+   "on-time power, seed": {
+    "move": 0.09,
+    "unit": "GW",
+    "family": "seed",
+    "number": "high case, 2028"
+   },
+   "on-time power, links": {
+    "move": 0.24,
+    "unit": "GW",
+    "family": "grid-onsite",
+    "number": "high case, 2028"
+   },
+   "on-time odds, seed": {
+    "move": 0.2,
+    "unit": "points",
+    "family": "seed",
+    "number": "mid case, 2027"
+   },
+   "on-time odds, links": {
+    "move": 5.8,
+    "unit": "points",
+    "family": "held",
+    "number": "mid case, 2027"
+   },
+   "simple break-even, seed": {
+    "move": 0.10582,
+    "unit": "GW",
+    "family": "seed",
+    "number": "simple, 2028"
+   },
+   "simple break-even, links": {
+    "move": 0.11746,
+    "unit": "GW",
+    "family": "chip-power",
+    "number": "simple, 2028"
+   }
+  },
+  "odds_whole_percent_changes": [
+   "mid case, 2027",
+   "back-test, 2027",
+   "mid case, 2028",
+   "back-test, 2028"
+  ],
+  "odds_direction_holds": true,
+  "odds_range": {
+   "mid case, 2027": [
+    "9%",
+    "19%"
+   ],
+   "back-test, 2027": [
+    "4%",
+    "12%"
+   ],
+   "mid case, 2028": [
+    "66.5%",
+    "73%"
+   ],
+   "back-test, 2028": [
+    "65%",
+    "71%"
+   ]
+  },
+  "total_less_lines_gw_range": {
+   "2027": [
+    -0.2,
+    0.1
+   ],
+   "2028": [
+    -0.2,
+    0.3
+   ]
+  },
+  "runs_with_total_less_lines_not_zero": {
+   "2027": [
+    "cp_0.7",
+    "go_-0.3",
+    "go_0.3",
+    "go_0.6",
+    "seed_20270104"
+   ],
+   "2028": [
+    "cp_0",
+    "cp_0.15",
+    "cp_0.7",
+    "go_-0.3",
+    "go_0",
+    "go_0.6",
+    "held_0.5",
+    "held_0.7",
+    "own",
+    "seed_20270101",
+    "seed_20270102",
+    "seed_20270103",
+    "seed_20270105",
+    "seed_20270106",
+    "seed_20270107",
+    "seed_20270108",
+    "seed_20270109",
+    "seed_20270110",
+    "year_0.5",
+    "year_0.9"
+   ]
+  },
+  "simple_break_even_range": {
+   "2027": [
+    "25.0",
+    "25.1"
+   ],
+   "2028": [
+    "26.8",
+    "26.9"
+   ]
+  }
+ },
+ "cells": [
+  {
+   "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
+   "year": "2027",
+   "ours": "21.2 (17.7\u201323.8; 19.7)",
+   "shown_counts": {
+    "21.2 (17.7\u201323.8; 19.7)": 18,
+    "21.1 (17.6\u201323.8; 19.6)": 3,
+    "21.2 (17.7\u201323.9; 19.7)": 1,
+    "21.1 (17.6\u201323.7; 19.6)": 1
+   },
+   "holds": false,
+   "runs_that_show_another": [
+    "cp_0.7",
+    "go_-0.3",
+    "go_0.3",
+    "go_0.6",
+    "seed_20270104"
+   ]
+  },
+  {
+   "row": "Chips are the limit at on-time base rates (back-test), reconciled chip mix",
+   "year": "2027",
+   "ours": "15% (8%)",
+   "shown_counts": {
+    "15% (8%)": 11,
+    "15% (8.5%)": 2,
+    "18% (11%)": 1,
+    "16% (9%)": 1,
+    "14% (7.5%)": 1,
+    "14% (7%)": 1,
+    "11% (5%)": 1,
+    "14% (8%)": 1,
+    "17% (10%)": 1,
+    "19% (12%)": 1,
+    "13% (6%)": 1,
+    "9% (4%)": 1
+   },
+   "holds": false,
+   "runs_that_show_another": [
+    "cp_0",
+    "cp_0.15",
+    "cp_0.5",
+    "cp_0.7",
+    "go_-0.3",
+    "go_0",
+    "go_0.3",
+    "go_0.6",
+    "held_0.5",
+    "held_0.7",
+    "seed_20270108",
+    "year_0.9"
+   ]
+  },
+  {
+   "row": "Break-even power switched on: simple; chips the limit in half of runs",
+   "year": "2027",
+   "ours": "25.1; 25.9",
+   "shown_counts": {
+    "25.1; 25.9": 16,
+    "25.0; 25.9": 7
+   },
+   "holds": false,
+   "runs_that_show_another": [
+    "cp_0",
+    "cp_0.15",
+    "go_-0.3",
+    "go_0",
+    "go_0.3",
+    "seed_20270104",
+    "year_0.9"
+   ]
+  },
+  {
+   "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
+   "year": "2028",
+   "ours": "34.0 (28.5\u201336.6; 33.1)",
+   "shown_counts": {
+    "34.0 (28.5\u201336.6; 33.1)": 16,
+    "33.9 (28.5\u201336.5; 33.1)": 2,
+    "33.9 (28.4\u201336.5; 33.1)": 2,
+    "33.8 (28.4\u201336.4; 33.0)": 1,
+    "34.1 (28.6\u201336.7; 33.2)": 1,
+    "33.8 (28.4\u201336.3; 33.0)": 1
+   },
+   "holds": false,
+   "runs_that_show_another": [
+    "cp_0.5",
+    "cp_0.7",
+    "go_-0.3",
+    "go_0.3",
+    "go_0.6",
+    "seed_20270102",
+    "seed_20270104"
+   ]
+  },
+  {
+   "row": "Chips are the limit at on-time base rates (back-test), reconciled chip mix",
+   "year": "2028",
+   "ours": "70% (68%)",
+   "shown_counts": {
+    "70% (68%)": 9,
+    "69.5% (67.5%)": 5,
+    "68% (66%)": 2,
+    "69% (67%)": 2,
+    "70.5% (68.5%)": 1,
+    "73% (71%)": 2,
+    "66.5% (65%)": 1,
+    "71% (69%)": 1
+   },
+   "holds": false,
+   "runs_that_show_another": [
+    "cp_0",
+    "cp_0.15",
+    "go_-0.3",
+    "go_0.3",
+    "go_0.6",
+    "held_0.5",
+    "held_0.7",
+    "seed_20270101",
+    "seed_20270103",
+    "seed_20270104",
+    "seed_20270105",
+    "seed_20270110",
+    "year_0.5",
+    "year_0.9"
+   ]
+  },
+  {
+   "row": "Break-even power switched on: simple; chips the limit in half of runs",
+   "year": "2028",
+   "ours": "26.8; 27.9",
+   "shown_counts": {
+    "26.8; 27.9": 12,
+    "26.9; 27.9": 10,
+    "26.9; 28.0": 1
+   },
+   "holds": false,
+   "runs_that_show_another": [
+    "cp_0.7",
+    "go_0.3",
+    "held_0.7",
+    "seed_20270101",
+    "seed_20270103",
+    "seed_20270106",
+    "seed_20270107",
+    "seed_20270108",
+    "seed_20270109",
+    "seed_20270110",
+    "year_0.5"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
+   "part": "mid case",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "ours": "21.2",
+   "shown_counts": {
+    "21.2": 19,
+    "21.1": 4
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.03,
+    "chip-power": 0.03,
+    "year": 0.0,
+    "grid-onsite": 0.07,
+    "held": 0.0
+   },
+   "at": {
+    "own": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "seed_20270103": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "seed_20270104": {
+     "store": 21.13,
+     "raw": null,
+     "shown": "21.1",
+     "move": -0.03
+    },
+    "seed_20270105": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "cp_0.7": {
+     "store": 21.13,
+     "raw": null,
+     "shown": "21.1",
+     "move": -0.03
+    },
+    "year_0.5": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "year_0.9": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "go_-0.3": {
+     "store": 21.2,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.04
+    },
+    "go_0": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "go_0.3": {
+     "store": 21.13,
+     "raw": null,
+     "shown": "21.1",
+     "move": -0.03
+    },
+    "go_0.6": {
+     "store": 21.09,
+     "raw": null,
+     "shown": "21.1",
+     "move": -0.07
+    },
+    "held_0.5": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 21.16,
+     "raw": null,
+     "shown": "21.2",
+     "move": 0.0
+    }
+   }
+  },
+  {
+   "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
+   "part": "low case",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "ours": "17.7",
+   "shown_counts": {
+    "17.7": 19,
+    "17.6": 4
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.02,
+    "chip-power": 0.02,
+    "year": 0.0,
+    "grid-onsite": 0.04,
+    "held": 0.0
+   },
+   "at": {
+    "own": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "seed_20270103": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "seed_20270104": {
+     "store": 17.64,
+     "raw": null,
+     "shown": "17.6",
+     "move": -0.02
+    },
+    "seed_20270105": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "cp_0.7": {
+     "store": 17.64,
+     "raw": null,
+     "shown": "17.6",
+     "move": -0.02
+    },
+    "year_0.5": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "year_0.9": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "go_-0.3": {
+     "store": 17.68,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.02
+    },
+    "go_0": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "go_0.3": {
+     "store": 17.64,
+     "raw": null,
+     "shown": "17.6",
+     "move": -0.02
+    },
+    "go_0.6": {
+     "store": 17.62,
+     "raw": null,
+     "shown": "17.6",
+     "move": -0.04
+    },
+    "held_0.5": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 17.66,
+     "raw": null,
+     "shown": "17.7",
+     "move": 0.0
+    }
+   }
+  },
+  {
+   "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
+   "part": "high case",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "ours": "23.8",
+   "shown_counts": {
+    "23.8": 21,
+    "23.9": 1,
+    "23.7": 1
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.05,
+    "chip-power": 0.05,
+    "year": 0.0,
+    "grid-onsite": 0.1,
+    "held": 0.0
+   },
+   "at": {
+    "own": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "seed_20270103": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "seed_20270104": {
+     "store": 23.75,
+     "raw": null,
+     "shown": "23.8",
+     "move": -0.05
+    },
+    "seed_20270105": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "cp_0.7": {
+     "store": 23.75,
+     "raw": null,
+     "shown": "23.8",
+     "move": -0.05
+    },
+    "year_0.5": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "year_0.9": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "go_-0.3": {
+     "store": 23.85,
+     "raw": null,
+     "shown": "23.9",
+     "move": 0.05
+    },
+    "go_0": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "go_0.3": {
+     "store": 23.75,
+     "raw": null,
+     "shown": "23.8",
+     "move": -0.05
+    },
+    "go_0.6": {
+     "store": 23.7,
+     "raw": null,
+     "shown": "23.7",
+     "move": -0.1
+    },
+    "held_0.5": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 23.8,
+     "raw": null,
+     "shown": "23.8",
+     "move": 0.0
+    }
+   }
+  },
+  {
+   "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
+   "part": "back-test",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "ours": "19.7",
+   "shown_counts": {
+    "19.7": 19,
+    "19.6": 4
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.03,
+    "chip-power": 0.03,
+    "year": 0.0,
+    "grid-onsite": 0.05,
+    "held": 0.0
+   },
+   "at": {
+    "own": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "seed_20270103": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "seed_20270104": {
+     "store": 19.64,
+     "raw": null,
+     "shown": "19.6",
+     "move": -0.03
+    },
+    "seed_20270105": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "cp_0.7": {
+     "store": 19.64,
+     "raw": null,
+     "shown": "19.6",
+     "move": -0.03
+    },
+    "year_0.5": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "year_0.9": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "go_-0.3": {
+     "store": 19.7,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.03
+    },
+    "go_0": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "go_0.3": {
+     "store": 19.64,
+     "raw": null,
+     "shown": "19.6",
+     "move": -0.03
+    },
+    "go_0.6": {
+     "store": 19.62,
+     "raw": null,
+     "shown": "19.6",
+     "move": -0.05
+    },
+    "held_0.5": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 19.67,
+     "raw": null,
+     "shown": "19.7",
+     "move": 0.0
+    }
+   }
+  },
+  {
+   "row": "Chips are the limit at on-time base rates (back-test), reconciled chip mix",
+   "part": "mid case",
+   "year": "2027",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "ours": "15%",
+   "shown_counts": {
+    "15%": 13,
+    "18%": 1,
+    "16%": 1,
+    "14%": 3,
+    "11%": 1,
+    "17%": 1,
+    "19%": 1,
+    "13%": 1,
+    "9%": 1
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.2,
+    "chip-power": 2.5,
+    "year": 0.2,
+    "grid-onsite": 4.0,
+    "held": 5.8
+   },
+   "at": {
+    "own": {
+     "store": 0.152,
+     "raw": null,
+     "shown": "15%",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 0.152,
+     "raw": null,
+     "shown": "15%",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 0.151,
+     "raw": null,
+     "shown": "15%",
+     "move": -0.1
+    },
+    "seed_20270103": {
+     "store": 0.15,
+     "raw": null,
+     "shown": "15%",
+     "move": -0.2
+    },
+    "seed_20270104": {
+     "store": 0.152,
+     "raw": null,
+     "shown": "15%",
+     "move": 0.0
+    },
+    "seed_20270105": {
+     "store": 0.151,
+     "raw": null,
+     "shown": "15%",
+     "move": -0.1
+    },
+    "seed_20270106": {
+     "store": 0.151,
+     "raw": null,
+     "shown": "15%",
+     "move": -0.1
+    },
+    "seed_20270107": {
+     "store": 0.151,
+     "raw": null,
+     "shown": "15%",
+     "move": -0.1
+    },
+    "seed_20270108": {
+     "store": 0.152,
+     "raw": null,
+     "shown": "15%",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 0.152,
+     "raw": null,
+     "shown": "15%",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 0.152,
+     "raw": null,
+     "shown": "15%",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 0.177,
+     "raw": null,
+     "shown": "18%",
+     "move": 2.5
+    },
+    "cp_0.15": {
+     "store": 0.163,
+     "raw": null,
+     "shown": "16%",
+     "move": 1.1
+    },
+    "cp_0.5": {
+     "store": 0.141,
+     "raw": null,
+     "shown": "14%",
+     "move": -1.1
+    },
+    "cp_0.7": {
+     "store": 0.139,
+     "raw": null,
+     "shown": "14%",
+     "move": -1.3
+    },
+    "year_0.5": {
+     "store": 0.15,
+     "raw": null,
+     "shown": "15%",
+     "move": -0.2
+    },
+    "year_0.9": {
+     "store": 0.153,
+     "raw": null,
+     "shown": "15%",
+     "move": 0.1
+    },
+    "go_-0.3": {
+     "store": 0.112,
+     "raw": null,
+     "shown": "11%",
+     "move": -4.0
+    },
+    "go_0": {
+     "store": 0.144,
+     "raw": null,
+     "shown": "14%",
+     "move": -0.8
+    },
+    "go_0.3": {
+     "store": 0.169,
+     "raw": null,
+     "shown": "17%",
+     "move": 1.7
+    },
+    "go_0.6": {
+     "store": 0.189,
+     "raw": null,
+     "shown": "19%",
+     "move": 3.7
+    },
+    "held_0.5": {
+     "store": 0.126,
+     "raw": null,
+     "shown": "13%",
+     "move": -2.6
+    },
+    "held_0.7": {
+     "store": 0.094,
+     "raw": null,
+     "shown": "9%",
+     "move": -5.8
+    }
+   },
+   "direction_holds": true,
+   "whole_percent_holds": false,
+   "lowest": 0.094,
+   "highest": 0.189
+  },
+  {
+   "row": "Chips are the limit at on-time base rates (back-test), reconciled chip mix",
+   "part": "back-test",
+   "year": "2027",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "ours": "8%",
+   "shown_counts": {
+    "8%": 12,
+    "8.5%": 2,
+    "11%": 1,
+    "9%": 1,
+    "7.5%": 1,
+    "7%": 1,
+    "5%": 1,
+    "10%": 1,
+    "12%": 1,
+    "6%": 1,
+    "4%": 1
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.1,
+    "chip-power": 2.3,
+    "year": 0.2,
+    "grid-onsite": 3.6,
+    "held": 4.5
+   },
+   "at": {
+    "own": {
+     "store": 0.084,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 0.084,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 0.084,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "seed_20270103": {
+     "store": 0.083,
+     "raw": null,
+     "shown": "8%",
+     "move": -0.1
+    },
+    "seed_20270104": {
+     "store": 0.084,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "seed_20270105": {
+     "store": 0.083,
+     "raw": null,
+     "shown": "8%",
+     "move": -0.1
+    },
+    "seed_20270106": {
+     "store": 0.083,
+     "raw": null,
+     "shown": "8%",
+     "move": -0.1
+    },
+    "seed_20270107": {
+     "store": 0.084,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 0.085,
+     "raw": null,
+     "shown": "8.5%",
+     "move": 0.1
+    },
+    "seed_20270109": {
+     "store": 0.084,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 0.084,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 0.107,
+     "raw": null,
+     "shown": "11%",
+     "move": 2.3
+    },
+    "cp_0.15": {
+     "store": 0.094,
+     "raw": null,
+     "shown": "9%",
+     "move": 1.0
+    },
+    "cp_0.5": {
+     "store": 0.075,
+     "raw": null,
+     "shown": "7.5%",
+     "move": -0.9
+    },
+    "cp_0.7": {
+     "store": 0.073,
+     "raw": null,
+     "shown": "7%",
+     "move": -1.1
+    },
+    "year_0.5": {
+     "store": 0.082,
+     "raw": null,
+     "shown": "8%",
+     "move": -0.2
+    },
+    "year_0.9": {
+     "store": 0.085,
+     "raw": null,
+     "shown": "8.5%",
+     "move": 0.1
+    },
+    "go_-0.3": {
+     "store": 0.051,
+     "raw": null,
+     "shown": "5%",
+     "move": -3.3
+    },
+    "go_0": {
+     "store": 0.077,
+     "raw": null,
+     "shown": "8%",
+     "move": -0.7
+    },
+    "go_0.3": {
+     "store": 0.1,
+     "raw": null,
+     "shown": "10%",
+     "move": 1.6
+    },
+    "go_0.6": {
+     "store": 0.12,
+     "raw": null,
+     "shown": "12%",
+     "move": 3.6
+    },
+    "held_0.5": {
+     "store": 0.062,
+     "raw": null,
+     "shown": "6%",
+     "move": -2.2
+    },
+    "held_0.7": {
+     "store": 0.039,
+     "raw": null,
+     "shown": "4%",
+     "move": -4.5
+    }
+   },
+   "direction_holds": true,
+   "whole_percent_holds": false,
+   "lowest": 0.039,
+   "highest": 0.12
+  },
+  {
+   "row": "Break-even power switched on: simple; chips the limit in half of runs",
+   "part": "simple",
+   "year": "2027",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "ours": "25.1",
+   "shown_counts": {
+    "25.1": 16,
+    "25.0": 7
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.1,
+    "chip-power": 0.106838,
+    "year": 0.106838,
+    "grid-onsite": 0.109457,
+    "held": 0.0
+   },
+   "at": {
+    "own": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "seed_20270103": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "seed_20270104": {
+     "store": 25.0,
+     "raw": 24.960684,
+     "shown": "25.0",
+     "move": -0.1
+    },
+    "seed_20270105": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 25.0,
+     "raw": 24.953846,
+     "shown": "25.0",
+     "move": -0.106838
+    },
+    "cp_0.15": {
+     "store": 25.0,
+     "raw": 24.953846,
+     "shown": "25.0",
+     "move": -0.106838
+    },
+    "cp_0.5": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "cp_0.7": {
+     "store": 25.1,
+     "raw": 25.067521,
+     "shown": "25.1",
+     "move": 0.006837
+    },
+    "year_0.5": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "year_0.9": {
+     "store": 25.0,
+     "raw": 24.953846,
+     "shown": "25.0",
+     "move": -0.106838
+    },
+    "go_-0.3": {
+     "store": 25.0,
+     "raw": 24.951227,
+     "shown": "25.0",
+     "move": -0.109457
+    },
+    "go_0": {
+     "store": 25.0,
+     "raw": 24.953846,
+     "shown": "25.0",
+     "move": -0.106838
+    },
+    "go_0.3": {
+     "store": 25.0,
+     "raw": 24.960684,
+     "shown": "25.0",
+     "move": -0.1
+    },
+    "go_0.6": {
+     "store": 25.1,
+     "raw": 25.074359,
+     "shown": "25.1",
+     "move": 0.013675
+    },
+    "held_0.5": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 25.1,
+     "raw": 25.060684,
+     "shown": "25.1",
+     "move": 0.0
+    }
+   }
+  },
+  {
+   "row": "Break-even power switched on: simple; chips the limit in half of runs",
+   "part": "chips the limit in half of runs",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "ours": "25.9",
+   "shown_counts": {
+    "25.9": 23
+   },
+   "holds": true,
+   "largest_move": {
+    "seed": 0.0,
+    "chip-power": 0.0,
+    "year": 0.0,
+    "grid-onsite": 0.0,
+    "held": 0.0
+   },
+   "at": {
+    "own": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "seed_20270103": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "seed_20270104": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "seed_20270105": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "cp_0.7": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "year_0.5": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "year_0.9": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "go_-0.3": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "go_0": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "go_0.3": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "go_0.6": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "held_0.5": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    }
+   }
+  },
+  {
+   "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
+   "part": "mid case",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "ours": "34.0",
+   "shown_counts": {
+    "34.0": 16,
+    "33.9": 4,
+    "33.8": 2,
+    "34.1": 1
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.08,
+    "chip-power": 0.12,
+    "year": 0.0,
+    "grid-onsite": 0.2,
+    "held": 0.0
+   },
+   "at": {
+    "own": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 33.91,
+     "raw": null,
+     "shown": "33.9",
+     "move": -0.05
+    },
+    "seed_20270103": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "seed_20270104": {
+     "store": 33.88,
+     "raw": null,
+     "shown": "33.9",
+     "move": -0.08
+    },
+    "seed_20270105": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 33.92,
+     "raw": null,
+     "shown": "33.9",
+     "move": -0.04
+    },
+    "cp_0.7": {
+     "store": 33.84,
+     "raw": null,
+     "shown": "33.8",
+     "move": -0.12
+    },
+    "year_0.5": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "year_0.9": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "go_-0.3": {
+     "store": 34.07,
+     "raw": null,
+     "shown": "34.1",
+     "move": 0.11
+    },
+    "go_0": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "go_0.3": {
+     "store": 33.88,
+     "raw": null,
+     "shown": "33.9",
+     "move": -0.08
+    },
+    "go_0.6": {
+     "store": 33.76,
+     "raw": null,
+     "shown": "33.8",
+     "move": -0.2
+    },
+    "held_0.5": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 33.96,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.0
+    }
+   }
+  },
+  {
+   "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
+   "part": "low case",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "ours": "28.5",
+   "shown_counts": {
+    "28.5": 18,
+    "28.4": 4,
+    "28.6": 1
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.06,
+    "chip-power": 0.08,
+    "year": 0.0,
+    "grid-onsite": 0.13,
+    "held": 0.0
+   },
+   "at": {
+    "own": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 28.46,
+     "raw": null,
+     "shown": "28.5",
+     "move": -0.03
+    },
+    "seed_20270103": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "seed_20270104": {
+     "store": 28.43,
+     "raw": null,
+     "shown": "28.4",
+     "move": -0.06
+    },
+    "seed_20270105": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 28.47,
+     "raw": null,
+     "shown": "28.5",
+     "move": -0.02
+    },
+    "cp_0.7": {
+     "store": 28.41,
+     "raw": null,
+     "shown": "28.4",
+     "move": -0.08
+    },
+    "year_0.5": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "year_0.9": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "go_-0.3": {
+     "store": 28.56,
+     "raw": null,
+     "shown": "28.6",
+     "move": 0.07
+    },
+    "go_0": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "go_0.3": {
+     "store": 28.43,
+     "raw": null,
+     "shown": "28.4",
+     "move": -0.06
+    },
+    "go_0.6": {
+     "store": 28.36,
+     "raw": null,
+     "shown": "28.4",
+     "move": -0.13
+    },
+    "held_0.5": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 28.49,
+     "raw": null,
+     "shown": "28.5",
+     "move": 0.0
+    }
+   }
+  },
+  {
+   "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
+   "part": "high case",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "ours": "36.6",
+   "shown_counts": {
+    "36.6": 16,
+    "36.5": 4,
+    "36.4": 1,
+    "36.7": 1,
+    "36.3": 1
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.09,
+    "chip-power": 0.14,
+    "year": 0.0,
+    "grid-onsite": 0.24,
+    "held": 0.0
+   },
+   "at": {
+    "own": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 36.52,
+     "raw": null,
+     "shown": "36.5",
+     "move": -0.06
+    },
+    "seed_20270103": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "seed_20270104": {
+     "store": 36.49,
+     "raw": null,
+     "shown": "36.5",
+     "move": -0.09
+    },
+    "seed_20270105": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 36.53,
+     "raw": null,
+     "shown": "36.5",
+     "move": -0.05
+    },
+    "cp_0.7": {
+     "store": 36.44,
+     "raw": null,
+     "shown": "36.4",
+     "move": -0.14
+    },
+    "year_0.5": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "year_0.9": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "go_-0.3": {
+     "store": 36.73,
+     "raw": null,
+     "shown": "36.7",
+     "move": 0.15
+    },
+    "go_0": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "go_0.3": {
+     "store": 36.49,
+     "raw": null,
+     "shown": "36.5",
+     "move": -0.09
+    },
+    "go_0.6": {
+     "store": 36.34,
+     "raw": null,
+     "shown": "36.3",
+     "move": -0.24
+    },
+    "held_0.5": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 36.58,
+     "raw": null,
+     "shown": "36.6",
+     "move": 0.0
+    }
+   }
+  },
+  {
+   "row": "Power switched on at on-time base rates (low\u2013high case; back-test)",
+   "part": "back-test",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "ours": "33.1",
+   "shown_counts": {
+    "33.1": 20,
+    "33.0": 2,
+    "33.2": 1
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.08,
+    "chip-power": 0.11,
+    "year": 0.0,
+    "grid-onsite": 0.18,
+    "held": 0.0
+   },
+   "at": {
+    "own": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 33.1,
+     "raw": null,
+     "shown": "33.1",
+     "move": -0.04
+    },
+    "seed_20270103": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "seed_20270104": {
+     "store": 33.06,
+     "raw": null,
+     "shown": "33.1",
+     "move": -0.08
+    },
+    "seed_20270105": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 33.11,
+     "raw": null,
+     "shown": "33.1",
+     "move": -0.03
+    },
+    "cp_0.7": {
+     "store": 33.03,
+     "raw": null,
+     "shown": "33.0",
+     "move": -0.11
+    },
+    "year_0.5": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "year_0.9": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "go_-0.3": {
+     "store": 33.24,
+     "raw": null,
+     "shown": "33.2",
+     "move": 0.1
+    },
+    "go_0": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "go_0.3": {
+     "store": 33.06,
+     "raw": null,
+     "shown": "33.1",
+     "move": -0.08
+    },
+    "go_0.6": {
+     "store": 32.96,
+     "raw": null,
+     "shown": "33.0",
+     "move": -0.18
+    },
+    "held_0.5": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 33.14,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.0
+    }
+   }
+  },
+  {
+   "row": "Chips are the limit at on-time base rates (back-test), reconciled chip mix",
+   "part": "mid case",
+   "year": "2028",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "ours": "70%",
+   "shown_counts": {
+    "70%": 9,
+    "69.5%": 5,
+    "68%": 2,
+    "69%": 2,
+    "70.5%": 1,
+    "73%": 2,
+    "66.5%": 1,
+    "71%": 1
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.1,
+    "chip-power": 1.3,
+    "year": 0.9,
+    "grid-onsite": 3.2,
+    "held": 3.6
+   },
+   "at": {
+    "own": {
+     "store": 0.696,
+     "raw": null,
+     "shown": "70%",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 0.695,
+     "raw": null,
+     "shown": "69.5%",
+     "move": -0.1
+    },
+    "seed_20270102": {
+     "store": 0.696,
+     "raw": null,
+     "shown": "70%",
+     "move": 0.0
+    },
+    "seed_20270103": {
+     "store": 0.695,
+     "raw": null,
+     "shown": "69.5%",
+     "move": -0.1
+    },
+    "seed_20270104": {
+     "store": 0.695,
+     "raw": null,
+     "shown": "69.5%",
+     "move": -0.1
+    },
+    "seed_20270105": {
+     "store": 0.695,
+     "raw": null,
+     "shown": "69.5%",
+     "move": -0.1
+    },
+    "seed_20270106": {
+     "store": 0.696,
+     "raw": null,
+     "shown": "70%",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 0.696,
+     "raw": null,
+     "shown": "70%",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 0.696,
+     "raw": null,
+     "shown": "70%",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 0.696,
+     "raw": null,
+     "shown": "70%",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 0.695,
+     "raw": null,
+     "shown": "69.5%",
+     "move": -0.1
+    },
+    "cp_0": {
+     "store": 0.683,
+     "raw": null,
+     "shown": "68%",
+     "move": -1.3
+    },
+    "cp_0.15": {
+     "store": 0.691,
+     "raw": null,
+     "shown": "69%",
+     "move": -0.5
+    },
+    "cp_0.5": {
+     "store": 0.701,
+     "raw": null,
+     "shown": "70%",
+     "move": 0.5
+    },
+    "cp_0.7": {
+     "store": 0.697,
+     "raw": null,
+     "shown": "70%",
+     "move": 0.1
+    },
+    "year_0.5": {
+     "store": 0.705,
+     "raw": null,
+     "shown": "70.5%",
+     "move": 0.9
+    },
+    "year_0.9": {
+     "store": 0.692,
+     "raw": null,
+     "shown": "69%",
+     "move": -0.4
+    },
+    "go_-0.3": {
+     "store": 0.728,
+     "raw": null,
+     "shown": "73%",
+     "move": 3.2
+    },
+    "go_0": {
+     "store": 0.703,
+     "raw": null,
+     "shown": "70%",
+     "move": 0.7
+    },
+    "go_0.3": {
+     "store": 0.682,
+     "raw": null,
+     "shown": "68%",
+     "move": -1.4
+    },
+    "go_0.6": {
+     "store": 0.665,
+     "raw": null,
+     "shown": "66.5%",
+     "move": -3.1
+    },
+    "held_0.5": {
+     "store": 0.712,
+     "raw": null,
+     "shown": "71%",
+     "move": 1.6
+    },
+    "held_0.7": {
+     "store": 0.732,
+     "raw": null,
+     "shown": "73%",
+     "move": 3.6
+    }
+   },
+   "direction_holds": true,
+   "whole_percent_holds": false,
+   "lowest": 0.665,
+   "highest": 0.732
+  },
+  {
+   "row": "Chips are the limit at on-time base rates (back-test), reconciled chip mix",
+   "part": "back-test",
+   "year": "2028",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "ours": "68%",
+   "shown_counts": {
+    "68%": 9,
+    "67.5%": 5,
+    "66%": 2,
+    "67%": 2,
+    "68.5%": 1,
+    "71%": 2,
+    "65%": 1,
+    "69%": 1
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.1,
+    "chip-power": 1.2,
+    "year": 0.9,
+    "grid-onsite": 3.0,
+    "held": 3.4
+   },
+   "at": {
+    "own": {
+     "store": 0.676,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 0.675,
+     "raw": null,
+     "shown": "67.5%",
+     "move": -0.1
+    },
+    "seed_20270102": {
+     "store": 0.677,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.1
+    },
+    "seed_20270103": {
+     "store": 0.675,
+     "raw": null,
+     "shown": "67.5%",
+     "move": -0.1
+    },
+    "seed_20270104": {
+     "store": 0.675,
+     "raw": null,
+     "shown": "67.5%",
+     "move": -0.1
+    },
+    "seed_20270105": {
+     "store": 0.675,
+     "raw": null,
+     "shown": "67.5%",
+     "move": -0.1
+    },
+    "seed_20270106": {
+     "store": 0.676,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 0.676,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 0.676,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 0.676,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 0.675,
+     "raw": null,
+     "shown": "67.5%",
+     "move": -0.1
+    },
+    "cp_0": {
+     "store": 0.664,
+     "raw": null,
+     "shown": "66%",
+     "move": -1.2
+    },
+    "cp_0.15": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%",
+     "move": -0.5
+    },
+    "cp_0.5": {
+     "store": 0.681,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.5
+    },
+    "cp_0.7": {
+     "store": 0.677,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.1
+    },
+    "year_0.5": {
+     "store": 0.685,
+     "raw": null,
+     "shown": "68.5%",
+     "move": 0.9
+    },
+    "year_0.9": {
+     "store": 0.673,
+     "raw": null,
+     "shown": "67%",
+     "move": -0.3
+    },
+    "go_-0.3": {
+     "store": 0.706,
+     "raw": null,
+     "shown": "71%",
+     "move": 3.0
+    },
+    "go_0": {
+     "store": 0.683,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.7
+    },
+    "go_0.3": {
+     "store": 0.663,
+     "raw": null,
+     "shown": "66%",
+     "move": -1.3
+    },
+    "go_0.6": {
+     "store": 0.648,
+     "raw": null,
+     "shown": "65%",
+     "move": -2.8
+    },
+    "held_0.5": {
+     "store": 0.691,
+     "raw": null,
+     "shown": "69%",
+     "move": 1.5
+    },
+    "held_0.7": {
+     "store": 0.71,
+     "raw": null,
+     "shown": "71%",
+     "move": 3.4
+    }
+   },
+   "direction_holds": true,
+   "whole_percent_holds": false,
+   "lowest": 0.648,
+   "highest": 0.71
+  },
+  {
+   "row": "Break-even power switched on: simple; chips the limit in half of runs",
+   "part": "simple",
+   "year": "2028",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "ours": "26.8",
+   "shown_counts": {
+    "26.8": 12,
+    "26.9": 11
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.10582,
+    "chip-power": 0.11746,
+    "year": 0.10582,
+    "grid-onsite": 0.11164,
+    "held": 0.10582
+   },
+   "at": {
+    "own": {
+     "store": 26.8,
+     "raw": 26.784127,
+     "shown": "26.8",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 26.9,
+     "raw": 26.889947,
+     "shown": "26.9",
+     "move": 0.10582
+    },
+    "seed_20270102": {
+     "store": 26.8,
+     "raw": 26.789947,
+     "shown": "26.8",
+     "move": 0.00582
+    },
+    "seed_20270103": {
+     "store": 26.9,
+     "raw": 26.889947,
+     "shown": "26.9",
+     "move": 0.10582
+    },
+    "seed_20270104": {
+     "store": 26.8,
+     "raw": 26.789947,
+     "shown": "26.8",
+     "move": 0.00582
+    },
+    "seed_20270105": {
+     "store": 26.8,
+     "raw": 26.784127,
+     "shown": "26.8",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 26.9,
+     "raw": 26.889947,
+     "shown": "26.9",
+     "move": 0.10582
+    },
+    "seed_20270107": {
+     "store": 26.9,
+     "raw": 26.889947,
+     "shown": "26.9",
+     "move": 0.10582
+    },
+    "seed_20270108": {
+     "store": 26.9,
+     "raw": 26.889947,
+     "shown": "26.9",
+     "move": 0.10582
+    },
+    "seed_20270109": {
+     "store": 26.9,
+     "raw": 26.889947,
+     "shown": "26.9",
+     "move": 0.10582
+    },
+    "seed_20270110": {
+     "store": 26.9,
+     "raw": 26.889947,
+     "shown": "26.9",
+     "move": 0.10582
+    },
+    "cp_0": {
+     "store": 26.8,
+     "raw": 26.784127,
+     "shown": "26.8",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 26.8,
+     "raw": 26.784127,
+     "shown": "26.8",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 26.8,
+     "raw": 26.789947,
+     "shown": "26.8",
+     "move": 0.00582
+    },
+    "cp_0.7": {
+     "store": 26.9,
+     "raw": 26.901587,
+     "shown": "26.9",
+     "move": 0.11746
+    },
+    "year_0.5": {
+     "store": 26.9,
+     "raw": 26.889947,
+     "shown": "26.9",
+     "move": 0.10582
+    },
+    "year_0.9": {
+     "store": 26.8,
+     "raw": 26.784127,
+     "shown": "26.8",
+     "move": 0.0
+    },
+    "go_-0.3": {
+     "store": 26.8,
+     "raw": 26.772487,
+     "shown": "26.8",
+     "move": -0.01164
+    },
+    "go_0": {
+     "store": 26.8,
+     "raw": 26.784127,
+     "shown": "26.8",
+     "move": 0.0
+    },
+    "go_0.3": {
+     "store": 26.9,
+     "raw": 26.895767,
+     "shown": "26.9",
+     "move": 0.11164
+    },
+    "go_0.6": {
+     "store": 26.8,
+     "raw": 26.788136,
+     "shown": "26.8",
+     "move": 0.004009
+    },
+    "held_0.5": {
+     "store": 26.8,
+     "raw": 26.784127,
+     "shown": "26.8",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 26.9,
+     "raw": 26.889947,
+     "shown": "26.9",
+     "move": 0.10582
+    }
+   }
+  },
+  {
+   "row": "Break-even power switched on: simple; chips the limit in half of runs",
+   "part": "chips the limit in half of runs",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "ours": "27.9",
+   "shown_counts": {
+    "27.9": 22,
+    "28.0": 1
+   },
+   "holds": false,
+   "largest_move": {
+    "seed": 0.0,
+    "chip-power": 0.1,
+    "year": 0.0,
+    "grid-onsite": 0.0,
+    "held": 0.0
+   },
+   "at": {
+    "own": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "seed_20270101": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "seed_20270102": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "seed_20270103": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "seed_20270104": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "seed_20270105": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "seed_20270106": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "seed_20270107": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "seed_20270108": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "seed_20270109": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "seed_20270110": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "cp_0": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "cp_0.15": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "cp_0.5": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "cp_0.7": {
+     "store": 28.0,
+     "raw": null,
+     "shown": "28.0",
+     "move": 0.1
+    },
+    "year_0.5": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "year_0.9": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "go_-0.3": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "go_0": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "go_0.3": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "go_0.6": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "held_0.5": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "held_0.7": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    }
+   }
+  }
+ ],
+ "per_run": {
+  "own": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "seed_20270101": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "seed_20270102": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8542,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8338,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.7
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "seed_20270103": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "seed_20270104": {
+   "k_mid": [
+    1.0,
+    0.7361,
+    0.8533,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6845,
+    0.8328,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.699,
+    "2028": 39.7
+   },
+   "total_less_lines_gw": {
+    "2027": -0.1,
+    "2028": 0.0
+   }
+  },
+  "seed_20270105": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "seed_20270106": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "seed_20270107": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "seed_20270108": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "seed_20270109": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "seed_20270110": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "cp_0": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "cp_0.15": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "cp_0.5": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8544,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.834,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.7
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.0
+   }
+  },
+  "cp_0.7": {
+   "k_mid": [
+    1.0,
+    0.7361,
+    0.8546,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6845,
+    0.8342,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.699,
+    "2028": 39.6
+   },
+   "total_less_lines_gw": {
+    "2027": -0.1,
+    "2028": -0.1
+   }
+  },
+  "year_0.5": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "year_0.9": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "go_-0.3": {
+   "k_mid": [
+    1.0,
+    0.7335,
+    0.8518,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6817,
+    0.8311,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.899,
+    "2028": 40.0
+   },
+   "total_less_lines_gw": {
+    "2027": 0.1,
+    "2028": 0.3
+   }
+  },
+  "go_0": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "go_0.3": {
+   "k_mid": [
+    1.0,
+    0.7361,
+    0.8533,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6845,
+    0.8328,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.699,
+    "2028": 39.7
+   },
+   "total_less_lines_gw": {
+    "2027": -0.1,
+    "2028": 0.0
+   }
+  },
+  "go_0.6": {
+   "k_mid": [
+    1.0,
+    0.7375,
+    0.8547,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6859,
+    0.8343,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.599,
+    "2028": 39.5
+   },
+   "total_less_lines_gw": {
+    "2027": -0.2,
+    "2028": -0.2
+   }
+  },
+  "held_0.5": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  },
+  "held_0.7": {
+   "k_mid": [
+    1.0,
+    0.7348,
+    0.8532,
+    1.0,
+    1.0
+   ],
+   "k_backtest": [
+    1.0,
+    0.6831,
+    0.8326,
+    1.0,
+    1.0
+   ],
+   "grades_total_gw": {
+    "2027": 28.799,
+    "2028": 39.8
+   },
+   "total_less_lines_gw": {
+    "2027": 0.0,
+    "2028": 0.1
+   }
+  }
+ }
+}

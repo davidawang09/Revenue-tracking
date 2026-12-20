@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 66,
- "n_files": 377,
+ "n_assets": 67,
+ "n_files": 380,
  "assets": [
   {
    "id": "sites_epoch",
@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 654514,
+   "bytes": 656515,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -285,7 +285,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 101387,
+   "bytes": 101600,
    "record_counts": {
     "sites/inputs/ontime_backtest.json::phases": 27,
     "sites/inputs/ontime_backtest.json::excluded": 13,
@@ -2720,7 +2720,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 194986,
+   "bytes": 194915,
    "record_counts": {
     "rebuild/out/rebuild_check.json::steps": 118,
     "rebuild/out/rebuild_check.json::loops": 3,
@@ -2998,6 +2998,51 @@
     "rebuild/out/link_check.json::rows": 107
    },
    "last_commit": "2026-12-20",
+   "access_check": null
+  },
+  {
+   "id": "ontime_check",
+   "ws": "WP117",
+   "title": "On-time check: the call table's rows at on-time base rates (power switched on in the mid, low and high case and the back-test; chips the limit in the mid case and the back-test, reconciled chip mix) and its break-evens (simple, and chips the limit in half of the runs), 2027 and 2028, with the gap model, the reconciliation, the site ledger, the back-test and the on-time base rates run again in a copy of the folder for the model's own seed and links, the ten seeds of the seed check and the twelve link settings of the link check; each number and each cell as the doc shows it, its moves and whether it holds",
+   "side": "all",
+   "link": "all",
+   "record": "number (row, case, year: 16 numbers) x run (23: the model's own seed and links, ten seeds, twelve link settings) x (stored value, raw value for the simple break-even, shown value, move); per number: the count of each shown value, holds or not and the largest move by family (seed, chip-power, year-to-year, grid-on-site, chip-power with the grid-on-site link held); per share: whole percent and side of one half; per call-table cell (6): the count of each shown text; per run: the power cuts of the mid case and the back-test, the total of the grades, and the model's median total less the sum of the medians of its grid and on-site lines (grade 4 of the ledger takes it)",
+   "count": [
+    "rebuild/out/ontime_check.json::rows"
+   ],
+   "paths": [
+    "rebuild/ontime_check.py",
+    "rebuild/out/ontime_check.json",
+    "rebuild/out/ontime_check.md"
+   ],
+   "source": "Our gap model, reconciliation and site scripts (sites/site_ledger.py, sites/ontime_backtest.py, sites/arrival_rates.py), run in a copy of the folder with only the model's seed line or link lines changed; the run with the model's own seed and links gives the stored outputs byte for byte, and each run's gap results and reconciliation give the numbers of the seed and link checks' records",
+   "source_type": "model output",
+   "host": "none",
+   "access": "open",
+   "as_of": "2026-12-20",
+   "label": "F",
+   "feeds": "the reading rule for the rows at on-time base rates and the break-evens (main tab, Method, Model items 9 and 10; the summary report's note on numbers)",
+   "gap": "Only the scripts behind the on-time rows and the break-evens run again: the Texas-freeze cases, the NERC check, the side runs, credit and rent keep the model's own seed and links. The odds and the on-time power are read as stored (three and two decimals); only the simple break-even has a raw value. The seeds and the link settings are those of the two checks: one link at a time, and no other seed at another link.",
+   "files": [
+    {
+     "path": "rebuild/ontime_check.py",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/ontime_check.json",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/ontime_check.md",
+     "what": null
+    }
+   ],
+   "n_files": 3,
+   "bytes": 101517,
+   "record_counts": {
+    "rebuild/out/ontime_check.json::rows": 16
+   },
+   "last_commit": null,
    "access_check": null
   },
   {

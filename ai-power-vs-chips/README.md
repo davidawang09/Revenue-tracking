@@ -4754,6 +4754,185 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### On-time check: the on-time rows and break-evens at other seeds and links (WP117; 2026-12-20)
+
+Result [I]: at other seeds and links, the on-time rows and the break-evens
+of the call table keep their reading. Three rows of the call table come
+from the site scripts, which run after the gap model on its draws: power
+switched on at on-time base rates, chips the limit at on-time base rates,
+and the break-even power switched on. The seed check (WP115) and the link
+check (WP116) did not read them. We ran the gap model, the reconciliation
+and the three site scripts again for the model's own seed and links, the
+ten other seeds of the seed check and the twelve link settings of the
+link check. As shown, the power at on-time base rates moves by 0.1 GW or
+less on the other seeds and by 0.3 GW or less with the links. The simple
+break-even shows 25.0-25.1 GW in 2027 and 26.8-26.9 GW in 2028 in every
+run. The chances at on-time base rates move by 0.2 points or less on the
+other seeds, but more with the links: in the mid case, chips are the limit
+in 9-19% of runs in 2027 (15% as stored) and in 66.5-73% in 2028 (70%).
+Each stays on its side of one half. No stored number of the call table
+changes. Two site scripts had checks that stopped them at other draws; we
+fixed both (below).
+
+The tool [E]: `rebuild/ontime_check.py <work_dir> <epoch_dir> [--jobs N]`
+copies this folder (without data/) into the work folder. For each run it
+writes the seed line or the link lines of the gap model, as the seed and
+link checks do. Then it runs the gap model, the reconciliation and the
+three site scripts in their README order: the ledger (with <epoch_dir>),
+the back-test and the on-time rates. It puts the copy back before each
+run, and it lists any file that a run changed other than its outputs. The
+first run keeps the model's own seed and links. It must give the stored
+gap results, reconciliation, ledger, back-test and on-time rates byte for
+byte; if it does not, the check stops (exit 1). Each other run must give
+the numbers that `rebuild/out/seed_check.json` or
+`rebuild/out/link_check.json` records for it. The check reads 16 numbers
+in 6 cells of the call table (2027 and 2028): the power at on-time base
+rates (mid, low and high case and the back-test), the chances at on-time
+base rates (mid case and back-test) and the two break-evens. It shows them
+with the call table's rules (`docgen/check_call_table.py`), and it also
+reads the simple break-even from its raw value. It writes
+`rebuild/out/ontime_check.json` and `rebuild/out/ontime_check.md`. The 23
+runs took 25.7 minutes with `--jobs 2`.
+
+The ledger's side outputs [E]: in the README order the site chain is the
+ledger, the back-test, the Texas-freeze test, the on-time rates and the
+ledger again. The check runs the three scripts that the call table needs.
+At another seed or link the ledger finds the Texas-freeze, on-time-rate
+and NERC outputs out of date, says so, and leaves out the parts of its
+page that show them. Those parts are display only: the grades and the
+simple break-even come before them.
+
+Shown values [E] (each range includes our run; GW at one decimal, shares
+in whole percents, or at one decimal on a rounding edge):
+
+| Number | Year | Ours | Ours and ten seeds | Ours and twelve link settings |
+|---|---|---|---|---|
+| Power switched on at on-time base rates, mid case, GW | 2027 | 21.2 | 21.1-21.2 | 21.1-21.2 |
+| Same, low case, GW | 2027 | 17.7 | 17.6-17.7 | 17.6-17.7 |
+| Same, high case, GW | 2027 | 23.8 | 23.8 | 23.7-23.9 |
+| Same, back-test, GW | 2027 | 19.7 | 19.6-19.7 | 19.6-19.7 |
+| Chips are the limit at on-time base rates, mid case | 2027 | 15% | 15% | 9-19% |
+| Same, back-test | 2027 | 8% | 8-8.5% | 4-12% |
+| Break-even power switched on, simple, GW | 2027 | 25.1 | 25.0-25.1 | 25.0-25.1 |
+| Break-even, chips the limit in half of runs, GW | 2027 | 25.9 | 25.9 | 25.9 |
+| Power switched on at on-time base rates, mid case, GW | 2028 | 34.0 | 33.9-34.0 | 33.8-34.1 |
+| Same, low case, GW | 2028 | 28.5 | 28.4-28.5 | 28.4-28.6 |
+| Same, high case, GW | 2028 | 36.6 | 36.5-36.6 | 36.3-36.7 |
+| Same, back-test, GW | 2028 | 33.1 | 33.1 | 33.0-33.2 |
+| Chips are the limit at on-time base rates, mid case | 2028 | 70% | 69.5-70% | 66.5-73% |
+| Same, back-test | 2028 | 68% | 67.5-68% | 65-71% |
+| Break-even power switched on, simple, GW | 2028 | 26.8 | 26.8-26.9 | 26.8-26.9 |
+| Break-even, chips the limit in half of runs, GW | 2028 | 27.9 | 27.9 | 27.9-28.0 |
+
+Counts and largest moves [E]: no cell of the six shows the same text in
+every run, and one of the 16 numbers does (the 2027 break-even at which
+chips are the limit in half of runs, 25.9 GW). The largest moves from our
+run, of the stored value:
+- power at on-time base rates: 0.09 GW on the seeds and 0.24 GW with the
+  links (the high case in 2028, at a grid-on-site link of 0.6);
+- chances at on-time base rates: 0.2 points on the seeds and 5.8 points
+  with the links (the mid case in 2027, at a chip-power link of 0.7 with
+  the grid-on-site link held at 0.09);
+- the simple break-even, from its raw value: 0.11 GW on the seeds and
+  0.12 GW with the links (2028);
+- the break-even at which chips are the limit in half of runs: 0.1 GW in
+  one run (2028, 27.9 to 28.0 GW at a chip-power link of 0.7).
+
+Why the chances move more than the power [I]: they count the runs in one
+tail of the draws. At on-time base rates the power in 2027 (21.2 GW) is
+below the simple break-even (25.1 GW), so chips are the limit only in the
+runs in the far tail; in 2028 the power (34.0 GW) is above the break-even
+(26.8 GW), so chips are the limit in most runs. The links set how wide
+the draws spread, and a wider spread pulls each chance toward one half.
+In the link check, P90 less P10 of the base model's 2027 gap is 17.0 GW
+as stored, 20.4 GW at a grid-on-site link of 0.6 and 13.5 GW at a
+chip-power link of 0.7 with the grid-on-site link held. Here the 2027
+chance is 15%, 19% and 9% in those runs, and the 2028 chance 70%, 66.5%
+and 73%. The medians, and with them the power and the break-even, barely
+move.
+
+Two fixes in the site scripts [E]:
+- `sites/site_ledger.py` splits the 2027 power into four grades of
+  evidence whose sum must be the model's median total (within 0.02 GW).
+  Grade 4 took the difference between the grid total and the sum of its
+  regions, but not the difference between the median total and the sum of
+  the medians of its grid and on-site lines. The model stores each median
+  at one decimal, and the median of a sum is not the sum of the medians.
+  So that difference is not zero in 5 runs in 2027 (-0.2 to +0.1 GW) and
+  in 20 runs in 2028 (-0.2 to +0.3 GW; +0.1 GW at our seed). The 2028
+  grades already put it in grade 4, with a guard that stopped the script
+  if the two lines were more than the total by 0.05 GW. Now grade 4 takes
+  it in 2027 too, the 2028 guard goes, and both years assert that grade 4
+  stays above zero. At our seed the 2027 difference is 0.0 GW, so the
+  stored ledger gains only the key `total_median_difference_gw`. The
+  ledger page (`report/site_ledger_2027.html`) names the difference in
+  grade 4 when it shows at one decimal, with its sign. The old ledger, run
+  on the draws of seven runs, stops on the 2027 sum in five (seed
+  20270104; chip-power link 0.7; grid-on-site link -0.3, 0.3 and 0.6) and
+  runs on two (ours and seed 20270101). Its 2028 guard would also stop two
+  of the five (chip-power link 0.7 and grid-on-site link 0.6, where the
+  2028 total is 0.1 and 0.2 GW less than its two lines).
+- `sites/ontime_backtest.py` held the 2027 mid case at 21.13 GW within
+  0.06 GW (WORKPLAN row 36). At a grid-on-site link of -0.3 the grades
+  move and the mid case is 21.20 GW, so the script stopped. That line
+  goes. In its place `sites/arrival_rates.py` checks that its low, mid and
+  high cases give the back-test's powers for the same rates within
+  0.011 GW, as it already did for the back-test case.
+
+Reading [I]: the power at on-time base rates and the break-evens rest on
+the medians, which the seed and the links barely move. The chances at
+on-time base rates rest on the tails, which the links move. Read them as
+ranges (9-19% in 2027 and 66.5-73% in 2028), not as exact shares. Each
+stays on its side of one half in every run, so their reading does not
+change: at on-time base rates, power is the limit in most runs in 2027,
+and chips in most runs in 2028.
+
+Not checked: the Texas-freeze test, the NERC check, the side runs, credit
+and rent at other seeds and links (none of them feeds the call table);
+two or more links moved together; other seeds at other links.
+
+Checks [E]:
+- The on-time check: our run gives the five stored outputs byte for byte;
+  each other run gives the numbers of the seed or link check's record;
+  0 runs failed; 0 runs changed another file; 1,540 seconds with
+  `--jobs 2`.
+- In the repo, the changed scripts give the stored back-test, on-time
+  rates, ledger page and ledger table byte for byte, and the stored ledger
+  record with one new key (0.0).
+- The old ledger on the draws of seven runs: it stops on five, as above.
+- Rebuild check on the WP116 commit (e908f30) in a worktree: 102 lines,
+  0 failed, two passes, a fixed point (45.4 minutes); it changes no file.
+- Raw-store check on e908f30 in a worktree: 98 lines, 0 failed, 47.0
+  minutes, 103,503 numbers compared, 3,511 flags in 76 files, 94 doc
+  candidate lines (the same 94 as on f9cd2f1; one DB-tab line moves down
+  by two), 0 chart flags, 0 stores not rounded once.
+- On the WP117 exports of the five tabs: the call table bad 0; the DB
+  compare rows same 119, diff 16, bullets same 35, diff 3 (the accepted
+  differences); the rent compare has no match only on the two past-date
+  catalyst lines; chart scan (auto) 65 charts, 29 changed sources, no
+  number, label or value hit; total scan ok 32, rounding 24, explained 33,
+  not a sum 25, by hand 0; edge scan 1,141 edge shares in 69 files and
+  the same 204 candidate lines (DB-tab lines move down by two to four);
+  chart edge check 65 charts, 0 findings, 2 acknowledged, 4 on watch.
+- Catalog problems 0 (67 assets, 380 files); the rent and audit runs do
+  not change; the summary report changes only in the note on numbers and
+  the asset count; the PDF has 0 console errors and no phone overflow.
+
+Open: (a) run the on-time check again after a change to the gap model's
+draws, inputs or code, or to the site scripts (row 135 (a)); (b) the
+rebuild check and the raw-store check after this commit (row 120 (a)).
+
+Files: `rebuild/ontime_check.py`, `rebuild/out/ontime_check.json`,
+`rebuild/out/ontime_check.md`, `sites/site_ledger.py`,
+`sites/out/site_ledger.json` (one key), `sites/ontime_backtest.py`,
+`sites/arrival_rates.py`, `rebuild/out/rebuild_check.json` and `.md`,
+`rebuild/out/raw_check.json` and `.md`, `rebuild/out/edge_scan.json` and
+`.md`, `catalog/registry.json` (asset ontime_check), `catalog/out/`,
+`docgen/gen_summary_report.py`, `report/ai_power_vs_chips_summary.html`
+and `.pdf` (the note on numbers; 67 assets in 380 files); doc main
+(Method, Model items 9 and 10; the 117th change log), DB tab (bottom line,
+a dated WP117 update, the ontime_check row and note).
+
 ### Link check: the call at other links between the model's draws (WP116; 2026-12-20)
 
 Result [I]: no call depends on the links between the gap model's draws.
@@ -4888,7 +5067,8 @@ Checks [E]:
 
 Open: (a) run the link check again after a change to the gap model's
 draws, inputs or code (row 134 (a)); (b) the rebuild check and the
-raw-store check after this commit (row 120 (a)).
+raw-store check after this commit (row 120 (a)); (b) is done on e908f30
+(see WP117).
 
 Files: `rebuild/link_check.py`, `rebuild/out/link_check.json`,
 `rebuild/out/link_check.md`, `rebuild/out/rebuild_check.json` and `.md`,
@@ -14890,6 +15070,19 @@ outputs exactly, and no store that is not rounded from its raw value:
 
 ```
 python3 -I rebuild/link_check.py <work_dir> --jobs 2
+```
+
+The on-time check (WP117; about 26 minutes with two jobs; a scratch folder
+outside the repo) runs the gap model, the reconciliation and the three site
+scripts behind the on-time rows and the break-evens (the ledger, the
+back-test and the on-time rates) again for the seeds of the seed check and
+the link settings of the link check. It needs the Epoch download that the
+ledger reads. Expect the model's own seed and links to give the five stored
+outputs exactly, and each other run to give the numbers of the seed or link
+check's record:
+
+```
+python3 -I rebuild/ontime_check.py <work_dir> data/epoch --jobs 2
 ```
 
 The PDFs (PJM utility notes, MISO forecast, ERCOT and PUC filings) are read by

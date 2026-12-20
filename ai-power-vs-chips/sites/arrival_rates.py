@@ -130,10 +130,16 @@ for c in R["cases"]:
           "p 2028", row["2028"]["p_year"]["ours"], row["2028"]["p_year"]["blend"], "stocks 2028", row["2028"]["p_counting_stocks"]["ours"],
           f"{time.time() - t0:.0f}s"); sys.stdout.flush()
 
+BTJ = json.load(open(BT, encoding="utf-8"))
+R36 = {c["id"] for c in R["cases"] if c["id"] == c["rates"] != "backtest" and set(c) <= {"id", "rates", "text"}}   # at the row-36 rates alone
+assert R36 == set(BTJ["row36_power"]), (sorted(R36), sorted(BTJ["row36_power"]))
 for x in cases:                        # the back-test case gives the power of sites/ontime_backtest.py (same formula, same grades)
     if x["id"] == "backtest":
-        bp = json.load(open(BT, encoding="utf-8"))["variants"]["central"]["power_gw"]
+        bp = BTJ["variants"]["central"]["power_gw"]
         assert all(abs(x["power_gw"][y] - bp[y]) < 0.011 for y in ("2027", "2028")), (x["power_gw"], bp)
+    if x["id"] in R36:                 # WP117: and so do the cases at the row-36 rates (low, mid, high; row36_power of the back-test)
+        rp = BTJ["row36_power"][x["id"]]["power_gw"]
+        assert all(abs(x["power_gw"][y] - rp[y]) < 0.011 for y in ("2027", "2028")), (x["id"], x["power_gw"], rp)
 b = [x for x in cases if x["id"] == "base"][0]
 for y in (2027, 2028):
     assert abs(b[str(y)]["p_year"]["ours"] - base_rows[y]["p_chips_bind"]) < 0.0015, (y, b[str(y)]["p_year"]["ours"], base_rows[y]["p_chips_bind"])
