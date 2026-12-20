@@ -134,6 +134,52 @@ _OC = _OCR["summary"]
 assert all(_OC["own_run_reproduces"].values()) and _OC["records_match"] and not _OC["failed"] and not _OC["other_files_changed"] \
     and _OC["odds_direction_holds"], "the on-time check failed or changed a call: read rebuild/out/ontime_check.md"
 _OC_LM = _OC["largest_move"]
+_SCR = J("rebuild/out/seed_check.json")["rows"]   # each number on each seed, as the doc shows it (WP115)
+_OL = J("rebuild/out/other_links_check.json")   # the call at the gap model's other links (rebuild/other_links_check.py; WP118)
+assert all(_OL["reproduces_stored"].values()) and not _OL["stores_not_from_raw"] and not _OL["summary"]["direction_changes"], \
+    "the other-links check changed a call or failed: read rebuild/out/other_links_check.md"
+_LAB = {"base": "Chips are the limit: base model", "reconciled": "Chips are the limit: outside views weighted in"}
+
+
+def _span(vals):
+    """Shown values as the doc shows a range: one value, or the lowest to the highest."""
+    v = sorted(set(vals), key=lambda s: float(s.rstrip("%").replace(MINUS, "-")))
+    if len(v) == 1:
+        return v[0]
+    return (v[0].rstrip("%") if v[-1].endswith("%") else v[0]) + NDASH + v[-1]
+
+
+def _row1(rows, label, year):
+    r = [x for x in rows if x["group"] == "call table" and x["label"] == label and x["year"] == year]
+    assert len(r) == 1, (label, year)
+    return r[0]
+
+
+def _sc_span(key, year):
+    """A call share on our seed and the ten others, as the doc shows it."""
+    r = _row1(_SCR, _LAB[key], year)
+    return _span([r["ours"]["shown"]] + [s["shown"] for s in r["seeds"].values()])
+
+
+def _ol_span(key, year):
+    """A call share over the other-links runs, as the doc shows it."""
+    return _span([a["shown"] for a in _row1(_OL["rows"], _LAB[key], year)["at"].values()])
+
+
+def _ol_share_move(years):
+    """The largest move of a call-table share in the other-links runs, in points, over the given years."""
+    return max(max(x["largest_move"].values()) for x in _OL["rows"]
+               if x["group"] == "call table" and x["unit"] == "share" and x["year"] in years)
+
+
+assert all(all(x["within_seed_noise"].values()) for x in _OL["rows"]
+           if x["group"] == "call table" and x["year"] in ("2027", "2028")), "an other link moves a 2027-2028 call number outside the seed noise"
+_LC_SHARE = max(_LC["summary"][k]["move"] for k in _LC["summary"] if k.startswith("largest_move_call_table_share_"))
+_LC_GW = max(_LC["summary"][k]["move"] for k in _LC["summary"] if k.startswith("largest_move_call_table_gw_"))
+_OL_GW = max(_OL["summary"][f]["largest_move_call_table_gw"]["move"] for f in _OL["families"])
+_ANY_SHARE = max(_LC_SHARE, _ol_share_move(("2026", "2027", "2028", "2029", "2030")))
+_ANY_REC = max(_LC["summary"]["largest_move_reconciled_any_link"],
+               max(max(x["largest_move"].values()) for x in _OL["rows"] if x["label"] == _LAB["reconciled"] and x["group"] == "call table"))
 
 
 def _lc_range(key):
@@ -934,7 +980,7 @@ def sec_call():
 <li><b>Desk research only.</b> We did no expert calls and no channel checks. Primary research on grid energization dates and on HBM allocations would raise conviction most.</li>
 <li><b>Sections 1 to 7 describe the base case of the model.</b> The rent and credit numbers are conditional on it. After the test against outside reports, that case is the most likely of four, not the only one. The decision page and sections 4 and 6 also give the rent and the credit cost in each of the four worlds.</li>
 <li><b>Labels:</b> {lb('F')} fact from a document that we opened in full {DOT} {lb('F2')} or {lb('Fs')} reported number from a secondary source or from search-result text {DOT} {lb('E')} our estimate {DOT} {lb('I')} inference {DOT} {lb('S')} speculation.</li>
-<li><b>Numbers:</b> each is rounded once, half-up, from its raw value; a share on a rounding edge (0.535) shows one more decimal (53.5%). Rows rounded on their own can miss a total by one unit in the last place. Where a table gives medians (P50), its total is the median of the summed draws, not the sum of the rows’ medians. The model’s draws come from one fixed seed. We ran the gap model and the reconciliation with ten other seeds: each of their shares in {LDQ}The call in numbers{RDQ} moves by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less, and each of their GW medians by {hu(_SC['largest_move_call_table_gw']['max_move'], 1)} GW or less (<code>rebuild/out/seed_check.md</code>), so read the shares to the whole percent. The links between the draws are our judgment: chip and power shocks correlate at {_LC['stored_links']['rho_cp']:g}, a shock carries into the next year at {_LC['stored_links']['rho_years']:g}, and grid and on-site power are linked only through the chips ({_LC['stored_links']['grid_onsite']:g}). With the first at {_LC_CP[0]:g}–{_LC_CP[-1]:g}, the second at {_LC_YR[0]:g}–{_LC_YR[-1]:g} and the third at {(MINUS if _LC_GO[0] < 0 else '') + format(abs(_LC_GO[0]), 'g')} to {_LC_GO[-1]:g}, no share in {LDQ}The call in numbers{RDQ} crosses one half; with outside views weighted in, chips are the limit in {_lc_range('reconciled 2027')} of runs in 2027 and {_lc_range('reconciled 2028')} in 2028 (<code>rebuild/out/link_check.md</code>). The rows at on-time base rates and the break-evens come from the site scripts, which run on the same draws. On every seed and link, the power at on-time base rates shows {_oc_shown('Power switched on', 'mid case', '2027')} GW in 2027 and {_oc_shown('Power switched on', 'mid case', '2028')} GW in 2028 (mid case), and the simple break-even {_oc_be('2027')} GW and {_oc_be('2028')} GW. The chances move by {hu(_OC_LM['on-time odds, seed']['move'], 1)} points or less on the other seeds, but more with the links: at on-time base rates, chips are the limit in {_oc_range('mid case, 2027')} of runs in 2027 and {_oc_range('mid case, 2028')} in 2028, each on its side of one half (<code>rebuild/out/ontime_check.md</code>).</li>
+<li><b>Numbers:</b> each is rounded once, half-up, from its raw value; a share on a rounding edge (0.535) shows one more decimal (53.5%). Rows rounded on their own can miss a total by one unit in the last place. Where a table gives medians (P50), its total is the median of the summed draws, not the sum of the rows’ medians. The model’s draws come from one fixed seed, and the links between them are our judgment. Other seeds move a share in {LDQ}The call in numbers{RDQ} by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less, so read the shares to the whole percent. Other values of the links move the base-model shares by up to {hu(_ANY_SHARE, 1)} points, but no share crosses one half (section 8).</li>
 </ul>
 </div>
 </section>"""
@@ -3657,6 +3703,36 @@ def sec_solid():
                     [[E(b["host"]), E(b["what"]), E(b["cost"])] for b in CAT["blocked_sources"]],
                     colw=["24%", "36%", "40%"])
     nf = "".join(f"<li>{E(x)}</li>" for x in A["not_fixed"])
+    sl, ol = _LC["stored_links"], _OL["stored_links"]
+
+    def nw(x):
+        return f'<span class="nw">{x}</span>'
+
+    def fam(f):
+        lo, hi = _OL["values"][f]
+        return f"{lo:g}{NDASH}{hi:g} ({ol[f]:g})"
+
+    go_lo = (MINUS if _LC_GO[0] < 0 else "") + format(abs(_LC_GO[0]), "g")
+    own = [["Seed (<code>seed_check.md</code>)",
+            "Ten other seeds for the random draws; every input and link as ours",
+            f"{nw(_sc_span('base', '2027'))} {DOT} {nw(_sc_span('reconciled', '2027'))}",
+            f"{nw(_sc_span('base', '2028'))} {DOT} {nw(_sc_span('reconciled', '2028'))}",
+            f"{hu(_SC['largest_move_call_table_gw']['max_move'], 1)} GW or less"],
+           ["Links between chips, power and the years (<code>link_check.md</code>)",
+            f"Chip{NDASH}power link {_LC_CP[0]:g}{NDASH}{_LC_CP[-1]:g} ({sl['rho_cp']:g}); year-to-year link {_LC_YR[0]:g}{NDASH}{_LC_YR[-1]:g} "
+            f"({sl['rho_years']:g}); grid{NDASH}on-site link {go_lo} to {_LC_GO[-1]:g} ({sl['grid_onsite']:g})",
+            f"{nw(_lc_range('base 2027'))} {DOT} {nw(_lc_range('reconciled 2027'))}",
+            f"{nw(_lc_range('base 2028'))} {DOT} {nw(_lc_range('reconciled 2028'))}",
+            f"{hu(_LC_GW, 1)} GW or less"],
+           ["The other links (<code>other_links_check.md</code>)",
+            f"Year-to-year link of the US share, AI share, provisioning, reuse and non-AI base draws {fam('slow')}, and of chip growth "
+            f"{fam('growth')}; the chip weight in the 2029{NDASH}2030 growth score {fam('mix')}; the bridge double count{RSQ}s link with the grid {fam('bridge')}",
+            f"{nw(_ol_span('base', '2027'))} {DOT} {nw(_ol_span('reconciled', '2027'))}",
+            f"{nw(_ol_span('base', '2028'))} {DOT} {nw(_ol_span('reconciled', '2028'))}",
+            f"{hu(_OL_GW, 1)} GW or less"]]
+    own_t = table(["Test (record)", "What we changed (ours in brackets)", "2027: base model " + DOT + " with outside views",
+                   "2028: base model " + DOT + " with outside views", "Move of a GW number in the call table"], own,
+                  colw=["20%", "38%", "14%", "14%", "14%"])
     return f"""
 <section>
 {h2('8', 'solid', 'How solid the work is')}
@@ -3669,6 +3745,11 @@ def sec_solid():
 </ul>
 <p class="note pre"><b>A</b> {E(gr['A'])} <b>B</b> {E(gr['B'])} <b>C</b> {E(gr['C'])} <b>D</b> {E(gr['D'])}</p>
 {t}
+<h3>The model{RSQ}s own choices against the call</h3>
+<p>The gap model draws from one fixed seed, and the links between its draws are our judgment. We ran the gap model and the reconciliation again with other seeds and links, one change at a time, and read each number of {LDQ}The call in numbers{RDQ} as the doc shows it. The share columns give the chance that chips are the limit, in the base model and with outside views weighted in. In no run does a share cross one half. Each record is in <code>rebuild/out/</code>.</p>
+{own_t}
+<p><b>Rows at on-time base rates.</b> They come from the site scripts, which run on the same draws. On all {_OC['runs']} runs of the first two tests (ours, ten seeds and twelve link settings), power at on-time base rates shows {_oc_shown('Power switched on', 'mid case', '2027')} GW in 2027 and {_oc_shown('Power switched on', 'mid case', '2028')} GW in 2028 (mid case), and the simple break-even {_oc_be('2027')} GW and {_oc_be('2028')} GW. The chances at on-time base rates move more with the links: chips are the limit in {_oc_range('mid case, 2027')} of runs in 2027 and {_oc_range('mid case, 2028')} in 2028, each on its side of one half (<code>ontime_check.md</code>).</p>
+<p class="note"><b>How to read the call.</b> The seed moves a share by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less: read the shares to the whole percent and the GW medians to about 0.1 GW. The links move the base-model shares by up to {hu(_ANY_SHARE, 1)} points, and the shares with outside views weighted in by {hu(_ANY_REC, 1)} points or less. The other links move the 2027 and 2028 shares by {hu(_ol_share_move(('2027', '2028')), 2)} points or less, inside the seed noise; they move the 2029{NDASH}2030 shares by up to {hu(_ol_share_move(('2029', '2030')), 1)} points.</p>
 <div class="two">
 <div class="box">
 <h3>Not fixed by any contract or guide yet</h3>
@@ -3680,7 +3761,7 @@ def sec_solid():
 <li>Desk research only: no expert calls, no channel checks.</li>
 <li>Normal margins in the rent model are estimates from memory of each company’s history. A normal margin that is 5 points higher cuts Nvidia’s rent by about ${hu(nv5)}B and memory’s by about ${hu(mem5)}B.</li>
 <li>TSMC N3 and N2 capacity rests on search-result text. It is the least well read of the links that can set 2027.</li>
-<li>Correlations (0.7 from year to year, 0.3 between chips and power) and the 30% weight on the government-pace case are set by judgment.</li>
+<li>The links between the model’s draws (such as {_LC['stored_links']['rho_years']:g} from year to year and {_LC['stored_links']['rho_cp']:g} between chips and power) and the 30% weight on the government-pace case are set by judgment. The table above shows how far the links move the call.</li>
 <li>The weights of the reconciled view are set by judgment too. With equal weight on each of the 20 worlds the 2028 figure is {pce(RB['equal_weights']['p_chips_bind']['2028'])}, against {pce(RB['reconciled']['p_chips_bind']['2028'])}. Most outside figures came from press reports and search summaries, not from the primary notes.</li>
 <li>No market-price feed. The credit check (section 1), the turbine, plant-owner, Nvidia, Broadcom and Vertiv checks (section 4) and the memory check (section 5) use prices and estimates reported in the press; for other equity the work cannot say what is in the price.</li>
 </ul>

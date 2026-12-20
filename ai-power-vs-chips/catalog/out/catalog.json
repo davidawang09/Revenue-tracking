@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 67,
- "n_files": 380,
+ "n_assets": 68,
+ "n_files": 383,
  "assets": [
   {
    "id": "sites_epoch",
@@ -3041,6 +3041,51 @@
    "bytes": 101517,
    "record_counts": {
     "rebuild/out/ontime_check.json::rows": 16
+   },
+   "last_commit": "2026-12-20",
+   "access_check": null
+  },
+  {
+   "id": "other_links_check",
+   "ws": "WP118",
+   "title": "Other-links check: the gap model and the reconciliation run again with the links between the gap model's draws that the link check left as set, one at a time on the model's own seed: the year-to-year link of the five slow draws (US share, provisioning, AI share, reuse, non-AI base; stored 0.8) at 0.5 and 0.95, of the chip growth draw (stored 0.5) at 0.2 and 0.8, the chip score's weight in the 2029-2030 growth score (stored 0.6) at 0.3 and 0.9, and the link of the bridge double-count draw with the grid (stored 0.4) at 0 and 0.8; the numbers of the seed check in each run as the doc shows them, their moves against the seed check's noise, and whether each share of the call table stays on the same side of one half",
+   "side": "all",
+   "link": "all",
+   "record": "number (group, label, year: 107 numbers) x run (the stored links and eight others in four families: slow draws, growth draw, chip-growth mix, bridge) x (stored value, raw value where the script keeps one, shown value, move); per number: the seed noise (the largest distance of a seed's value from ours in the seed check), holds or not, the largest move in each family and whether it is inside the seed noise; per family: the largest move of a call-table share and of a call-table GW number, the numbers and years outside the seed noise; per call-table share: whether it stays on one side of one half",
+   "count": [
+    "rebuild/out/other_links_check.json::rows"
+   ],
+   "paths": [
+    "rebuild/other_links_check.py",
+    "rebuild/out/other_links_check.json",
+    "rebuild/out/other_links_check.md"
+   ],
+   "source": "Our gap model and reconciliation, run from a scratch copy of the model with the seed check's four lines and the lines of the four links changed (the slow draws' five lines, the growth draw's line, the bridge link's line and the 2029-2030 growth score's line); the run with the stored links gives the stored outputs",
+   "source_type": "model output",
+   "host": "none",
+   "access": "open",
+   "as_of": "2026-12-20",
+   "label": "F",
+   "feeds": "the note on the links between the draws (main tab, Method, Model item 10; the summary report's section 8 table of the model's own choices)",
+   "gap": "One link at a time, on one seed: no two links are moved together, and no other seed at another link. The five slow draws share one link in each run. Only the gap model and the reconciliation run again; the on-time base rates, the simple break-even, the side runs, credit and rent keep the stored links. The check shows how far each link moves the numbers, not which value is right: the links stay set by judgment.",
+   "files": [
+    {
+     "path": "rebuild/other_links_check.py",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/other_links_check.json",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/other_links_check.md",
+     "what": null
+    }
+   ],
+   "n_files": 3,
+   "bytes": 217933,
+   "record_counts": {
+    "rebuild/out/other_links_check.json::rows": 107
    },
    "last_commit": null,
    "access_check": null

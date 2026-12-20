@@ -1,11 +1,11 @@
 {
  "about": "WP110 raw-store check: each stored number against its raw value (the script's own unrounded result on the stored inputs, rebuild/raw_runner.py); flags are stored numbers whose half-up rounding at 1-3 fewer decimals differs from the raw value's; doc candidates are export lines that hold a flag's stored rounding beside two numbers of the same object (read each by hand); chart flags are numbers in the chart code that only a stored value, and no raw value, rounds to.",
  "record": "rebuild/out/rebuild_check.json",
- "minutes": 47.0,
+ "minutes": 49.6,
  "lines_run": 98,
  "lines_failed": [],
  "lines_skipped": [],
- "leaves_compared": 103503,
+ "leaves_compared": 103504,
  "leaves_raw_differs": 62515,
  "flags": 3511,
  "flags_by_file": {
@@ -132,7 +132,7 @@
  "doc_candidates": [
   {
    "doc": "db",
-   "line": 222,
+   "line": 224,
    "flags": [
     {
      "file": "supply/rent/out/rent_balance.json",

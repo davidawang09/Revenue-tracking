@@ -1,0 +1,9434 @@
+{
+ "_about": "Other-links check (WP118, rebuild/other_links_check.py): the gap model and the reconciliation run again with other values of the model's links that the link check (WP116) left as set: the year-to-year link of the five slow draws (0.8), of the growth draw (0.5), the chip score's weight in the 2029-2030 growth score (0.6) and the bridge double-count link with the grid (0.4), one at a time, on the model's own seed. Each number as the doc shows it and its move from the stored links (raw where the scripts keep one, else stored), against the seed check's noise for the same number.",
+ "model": "model/gap_model_v4.py",
+ "seed": 20261208,
+ "stored_links": {
+  "slow": 0.8,
+  "growth": 0.5,
+  "bridge": 0.4,
+  "mix": 0.6
+ },
+ "values": {
+  "slow": [
+   0.5,
+   0.95
+  ],
+  "growth": [
+   0.2,
+   0.8
+  ],
+  "mix": [
+   0.3,
+   0.9
+  ],
+  "bridge": [
+   0.0,
+   0.8
+  ]
+ },
+ "families": {
+  "slow": "year-to-year link of the five slow draws",
+  "growth": "year-to-year link of the growth draw",
+  "mix": "chip score's weight in the 2029-2030 growth score",
+  "bridge": "bridge double-count link with the grid"
+ },
+ "settings": [
+  {
+   "key": "stored",
+   "family": "stored",
+   "links": {
+    "slow": 0.8,
+    "growth": 0.5,
+    "bridge": 0.4,
+    "mix": 0.6
+   },
+   "what": "every link as stored"
+  },
+  {
+   "key": "slow_0.5",
+   "family": "slow",
+   "links": {
+    "slow": 0.5,
+    "growth": 0.5,
+    "bridge": 0.4,
+    "mix": 0.6
+   },
+   "what": "year-to-year link of the five slow draws 0.5 (stored 0.8)"
+  },
+  {
+   "key": "slow_0.95",
+   "family": "slow",
+   "links": {
+    "slow": 0.95,
+    "growth": 0.5,
+    "bridge": 0.4,
+    "mix": 0.6
+   },
+   "what": "year-to-year link of the five slow draws 0.95 (stored 0.8)"
+  },
+  {
+   "key": "growth_0.2",
+   "family": "growth",
+   "links": {
+    "slow": 0.8,
+    "growth": 0.2,
+    "bridge": 0.4,
+    "mix": 0.6
+   },
+   "what": "year-to-year link of the growth draw 0.2 (stored 0.5)"
+  },
+  {
+   "key": "growth_0.8",
+   "family": "growth",
+   "links": {
+    "slow": 0.8,
+    "growth": 0.8,
+    "bridge": 0.4,
+    "mix": 0.6
+   },
+   "what": "year-to-year link of the growth draw 0.8 (stored 0.5)"
+  },
+  {
+   "key": "mix_0.3",
+   "family": "mix",
+   "links": {
+    "slow": 0.8,
+    "growth": 0.5,
+    "bridge": 0.4,
+    "mix": 0.3
+   },
+   "what": "chip score's weight in the 2029-2030 growth score 0.3 (stored 0.6)"
+  },
+  {
+   "key": "mix_0.9",
+   "family": "mix",
+   "links": {
+    "slow": 0.8,
+    "growth": 0.5,
+    "bridge": 0.4,
+    "mix": 0.9
+   },
+   "what": "chip score's weight in the 2029-2030 growth score 0.9 (stored 0.6)"
+  },
+  {
+   "key": "bridge_0",
+   "family": "bridge",
+   "links": {
+    "slow": 0.8,
+    "growth": 0.5,
+    "bridge": 0.0,
+    "mix": 0.6
+   },
+   "what": "bridge double-count link with the grid 0 (stored 0.4)"
+  },
+  {
+   "key": "bridge_0.8",
+   "family": "bridge",
+   "links": {
+    "slow": 0.8,
+    "growth": 0.5,
+    "bridge": 0.8,
+    "mix": 0.6
+   },
+   "what": "bridge double-count link with the grid 0.8 (stored 0.4)"
+  }
+ ],
+ "seed_noise_from": {
+  "record": "rebuild/out/seed_check.json",
+  "seeds": [
+   20270101,
+   20270102,
+   20270103,
+   20270104,
+   20270105,
+   20270106,
+   20270107,
+   20270108,
+   20270109,
+   20270110
+  ]
+ },
+ "reproduces_stored": {
+  "gap_results": true,
+  "recon": true
+ },
+ "stores_not_from_raw": [],
+ "seconds_per_run": {
+  "stored": 81.8,
+  "slow_0.5": 81.3,
+  "slow_0.95": 82.7,
+  "growth_0.2": 85.4,
+  "growth_0.8": 87.5,
+  "mix_0.3": 83.9,
+  "mix_0.9": 87.3,
+  "bridge_0": 83.4,
+  "bridge_0.8": 81.0
+ },
+ "seconds_total": 415.9,
+ "summary": {
+  "runs": 9,
+  "numbers": 107,
+  "hold": 59,
+  "call_table_numbers": 37,
+  "call_table_hold": 28,
+  "direction_changes": [],
+  "slow": {
+   "largest_move_call_table_share": {
+    "move": 0.061,
+    "unit": "points",
+    "label": "Chips are the limit: base model",
+    "year": "2030",
+    "group": "call table",
+    "seed_noise": 0.259
+   },
+   "largest_move_call_table_gw": {
+    "move": 0.1,
+    "unit": "GW",
+    "label": "Gap: chips minus usable power",
+    "year": "2027",
+    "group": "call table",
+    "seed_noise": 0.1
+   },
+   "largest_move_any": {
+    "move": 0.1,
+    "unit": "GW",
+    "label": "Gap: chips minus usable power",
+    "year": "2027",
+    "group": "call table",
+    "seed_noise": 0.1
+   },
+   "numbers_outside_seed_noise": 0,
+   "call_table_outside_seed_noise": [],
+   "years_outside_seed_noise": [],
+   "shown_outside_seed_range": [
+    "ranges | Gap: chips minus usable power, P10 | 2029"
+   ]
+  },
+  "growth": {
+   "largest_move_call_table_share": {
+    "move": 1.352,
+    "unit": "points",
+    "label": "Chips are the limit: base model",
+    "year": "2030",
+    "group": "call table",
+    "seed_noise": 0.259
+   },
+   "largest_move_call_table_gw": {
+    "move": 0.1,
+    "unit": "GW",
+    "label": "Gap: chips minus usable power",
+    "year": "2030",
+    "group": "call table",
+    "seed_noise": 0.0
+   },
+   "largest_move_any": {
+    "move": 1.4,
+    "unit": "GW",
+    "label": "Chips that can fill US sites, P90",
+    "year": "2030",
+    "group": "ranges",
+    "seed_noise": 0.1
+   },
+   "numbers_outside_seed_noise": 26,
+   "call_table_outside_seed_noise": [
+    "Chips are the limit: base model | 2029",
+    "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace) | 2029",
+    "Chips are the limit: outside views weighted in | 2029",
+    "Gap: chips minus usable power | 2030",
+    "Chips are the limit: base model | 2030",
+    "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace) | 2030",
+    "Chips are the limit: outside views weighted in | 2030"
+   ],
+   "years_outside_seed_noise": [
+    "2029",
+    "2030"
+   ],
+   "shown_outside_seed_range": [
+    "call table | Chips are the limit: base model | 2029",
+    "call table | Chips are the limit: the model\u2019s own weights (70% base, 30% government pace) | 2029",
+    "call table | Chips are the limit: outside views weighted in | 2029",
+    "call table | Gap: chips minus usable power | 2030",
+    "call table | Chips are the limit: base model | 2030",
+    "call table | Chips are the limit: the model\u2019s own weights (70% base, 30% government pace) | 2030",
+    "ranges | Chips that can fill US sites, P10 | 2029",
+    "ranges | Chips that can fill US sites, P90 | 2029",
+    "ranges | Gap: chips minus usable power, P10 | 2029",
+    "ranges | Gap: chips minus usable power, P90 | 2029",
+    "other blends | Chips are the limit: equal weights | 2029",
+    "four worlds | Chips are the limit: Money is ample, power arrives | 2029",
+    "four worlds | Chips are the limit: Money is ample, power is slow | 2029",
+    "four worlds | Chips are the limit: Money caps chips, power is slow | 2029",
+    "ranges | Chips that can fill US sites, P10 | 2030",
+    "ranges | Chips that can fill US sites, P90 | 2030",
+    "ranges | Gap: chips minus usable power, P10 | 2030",
+    "ranges | Gap: chips minus usable power, P90 | 2030",
+    "other blends | Chips are the limit: outside view | 2030",
+    "other blends | Chips are the limit: equal weights | 2030",
+    "four worlds | Chips are the limit: Money caps chips, power arrives | 2030",
+    "four worlds | Chips are the limit: Money is ample, power arrives | 2030",
+    "four worlds | Chips are the limit: Money is ample, power is slow | 2030",
+    "four worlds | Chips are the limit: Money caps chips, power is slow | 2030"
+   ]
+  },
+  "mix": {
+   "largest_move_call_table_share": {
+    "move": 0.5354,
+    "unit": "points",
+    "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+    "year": "2029",
+    "group": "call table",
+    "seed_noise": 0.2262
+   },
+   "largest_move_call_table_gw": {
+    "move": 0.1,
+    "unit": "GW",
+    "label": "Gap: chips minus usable power",
+    "year": "2030",
+    "group": "call table",
+    "seed_noise": 0.0
+   },
+   "largest_move_any": {
+    "move": 0.6,
+    "unit": "GW",
+    "label": "Chips that can fill US sites, P90",
+    "year": "2030",
+    "group": "ranges",
+    "seed_noise": 0.1
+   },
+   "numbers_outside_seed_noise": 20,
+   "call_table_outside_seed_noise": [
+    "Chips are the limit: base model | 2029",
+    "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace) | 2029",
+    "Chips are the limit: outside views weighted in | 2029",
+    "Gap: chips minus usable power | 2030",
+    "Chips are the limit: base model | 2030",
+    "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace) | 2030"
+   ],
+   "years_outside_seed_noise": [
+    "2029",
+    "2030"
+   ],
+   "shown_outside_seed_range": [
+    "call table | Chips are the limit: base model | 2029",
+    "call table | Chips are the limit: the model\u2019s own weights (70% base, 30% government pace) | 2029",
+    "call table | Chips are the limit: outside views weighted in | 2029",
+    "call table | Gap: chips minus usable power | 2030",
+    "call table | Chips are the limit: base model | 2030",
+    "ranges | Chips that can fill US sites, P10 | 2029",
+    "ranges | Chips that can fill US sites, P90 | 2029",
+    "ranges | Gap: chips minus usable power, P10 | 2029",
+    "ranges | Gap: chips minus usable power, P90 | 2029",
+    "four worlds | Chips are the limit: Money is ample, power arrives | 2029",
+    "four worlds | Chips are the limit: Money caps chips, power is slow | 2029",
+    "ranges | Chips that can fill US sites, P10 | 2030",
+    "ranges | Chips that can fill US sites, P90 | 2030",
+    "ranges | Gap: chips minus usable power, P10 | 2030",
+    "ranges | Gap: chips minus usable power, P90 | 2030"
+   ]
+  },
+  "bridge": {
+   "largest_move_call_table_share": {
+    "move": 0.2365,
+    "unit": "points",
+    "label": "Chips are the limit: base model",
+    "year": "2030",
+    "group": "call table",
+    "seed_noise": 0.259
+   },
+   "largest_move_call_table_gw": {
+    "move": 0.1,
+    "unit": "GW",
+    "label": "Usable power for AI chips",
+    "year": "2030",
+    "group": "call table",
+    "seed_noise": 0.1
+   },
+   "largest_move_any": {
+    "move": 0.3,
+    "unit": "GW",
+    "label": "Power switched on (grid plus on-site load), P90",
+    "year": "2030",
+    "group": "ranges",
+    "seed_noise": 0.1
+   },
+   "numbers_outside_seed_noise": 12,
+   "call_table_outside_seed_noise": [
+    "Gap: chips minus usable power | 2030"
+   ],
+   "years_outside_seed_noise": [
+    "2029",
+    "2030"
+   ],
+   "shown_outside_seed_range": [
+    "call table | Chips are the limit: outside views weighted in | 2029",
+    "call table | Usable power for AI chips | 2030",
+    "call table | Gap: chips minus usable power | 2030",
+    "ranges | Power switched on (grid plus on-site load), P90 | 2028",
+    "ranges | Usable power for AI chips, P10 | 2028",
+    "ranges | Power switched on (grid plus on-site load), P10 | 2029",
+    "ranges | Power switched on (grid plus on-site load), P90 | 2029",
+    "ranges | Usable power for AI chips, P10 | 2029",
+    "ranges | Usable power for AI chips, P90 | 2029",
+    "ranges | Gap: chips minus usable power, P10 | 2029",
+    "ranges | Gap: chips minus usable power, P90 | 2029",
+    "ranges | Power switched on (grid plus on-site load), P10 | 2030",
+    "ranges | Power switched on (grid plus on-site load), P90 | 2030",
+    "ranges | Usable power for AI chips, P10 | 2030",
+    "ranges | Usable power for AI chips, P90 | 2030",
+    "ranges | Gap: chips minus usable power, P10 | 2030",
+    "ranges | Gap: chips minus usable power, P90 | 2030"
+   ]
+  },
+  "call_shares": {
+   "base 2026": {
+    "stored": "6%",
+    "slow_0.5": "6%",
+    "slow_0.95": "6%",
+    "growth_0.2": "6%",
+    "growth_0.8": "6%",
+    "mix_0.3": "6%",
+    "mix_0.9": "6%",
+    "bridge_0": "6%",
+    "bridge_0.8": "6%"
+   },
+   "own weights 2026": {
+    "stored": "4%",
+    "slow_0.5": "4%",
+    "slow_0.95": "4%",
+    "growth_0.2": "4%",
+    "growth_0.8": "4%",
+    "mix_0.3": "4%",
+    "mix_0.9": "4%",
+    "bridge_0": "4%",
+    "bridge_0.8": "4%"
+   },
+   "reconciled 2026": {
+    "stored": "6%",
+    "slow_0.5": "6%",
+    "slow_0.95": "6%",
+    "growth_0.2": "6%",
+    "growth_0.8": "6%",
+    "mix_0.3": "6%",
+    "mix_0.9": "6%",
+    "bridge_0": "6%",
+    "bridge_0.8": "6%"
+   },
+   "base 2027": {
+    "stored": "71%",
+    "slow_0.5": "71%",
+    "slow_0.95": "71%",
+    "growth_0.2": "71%",
+    "growth_0.8": "71%",
+    "mix_0.3": "71%",
+    "mix_0.9": "71%",
+    "bridge_0": "71%",
+    "bridge_0.8": "71%"
+   },
+   "own weights 2027": {
+    "stored": "64.5%",
+    "slow_0.5": "65%",
+    "slow_0.95": "65%",
+    "growth_0.2": "64.5%",
+    "growth_0.8": "64.5%",
+    "mix_0.3": "64.5%",
+    "mix_0.9": "64.5%",
+    "bridge_0": "64.5%",
+    "bridge_0.8": "65%"
+   },
+   "reconciled 2027": {
+    "stored": "46%",
+    "slow_0.5": "46%",
+    "slow_0.95": "46%",
+    "growth_0.2": "46%",
+    "growth_0.8": "46%",
+    "mix_0.3": "46%",
+    "mix_0.9": "46%",
+    "bridge_0": "46%",
+    "bridge_0.8": "46%"
+   },
+   "base 2028": {
+    "stored": "92%",
+    "slow_0.5": "92%",
+    "slow_0.95": "92%",
+    "growth_0.2": "92%",
+    "growth_0.8": "92%",
+    "mix_0.3": "92%",
+    "mix_0.9": "92%",
+    "bridge_0": "92%",
+    "bridge_0.8": "92%"
+   },
+   "own weights 2028": {
+    "stored": "90%",
+    "slow_0.5": "90%",
+    "slow_0.95": "90%",
+    "growth_0.2": "90%",
+    "growth_0.8": "90%",
+    "mix_0.3": "90%",
+    "mix_0.9": "90%",
+    "bridge_0": "90%",
+    "bridge_0.8": "90%"
+   },
+   "reconciled 2028": {
+    "stored": "57%",
+    "slow_0.5": "57%",
+    "slow_0.95": "57%",
+    "growth_0.2": "57%",
+    "growth_0.8": "57%",
+    "mix_0.3": "57%",
+    "mix_0.9": "57%",
+    "bridge_0": "57%",
+    "bridge_0.8": "57%"
+   },
+   "base 2029": {
+    "stored": "90%",
+    "slow_0.5": "90%",
+    "slow_0.95": "90%",
+    "growth_0.2": "91%",
+    "growth_0.8": "89%",
+    "mix_0.3": "90%",
+    "mix_0.9": "90.5%",
+    "bridge_0": "90%",
+    "bridge_0.8": "90%"
+   },
+   "own weights 2029": {
+    "stored": "88%",
+    "slow_0.5": "88%",
+    "slow_0.95": "88%",
+    "growth_0.2": "89%",
+    "growth_0.8": "88%",
+    "mix_0.3": "88%",
+    "mix_0.9": "89%",
+    "bridge_0": "88%",
+    "bridge_0.8": "88%"
+   },
+   "reconciled 2029": {
+    "stored": "58%",
+    "slow_0.5": "58%",
+    "slow_0.95": "58%",
+    "growth_0.2": "59%",
+    "growth_0.8": "58%",
+    "mix_0.3": "58%",
+    "mix_0.9": "59%",
+    "bridge_0": "58%",
+    "bridge_0.8": "58.5%"
+   },
+   "base 2030": {
+    "stored": "83%",
+    "slow_0.5": "83%",
+    "slow_0.95": "83%",
+    "growth_0.2": "84%",
+    "growth_0.8": "82%",
+    "mix_0.3": "83%",
+    "mix_0.9": "84%",
+    "bridge_0": "83%",
+    "bridge_0.8": "83%"
+   },
+   "own weights 2030": {
+    "stored": "81%",
+    "slow_0.5": "81%",
+    "slow_0.95": "81%",
+    "growth_0.2": "82%",
+    "growth_0.8": "79.5%",
+    "mix_0.3": "81%",
+    "mix_0.9": "81%",
+    "bridge_0": "81%",
+    "bridge_0.8": "81%"
+   },
+   "reconciled 2030": {
+    "stored": "55%",
+    "slow_0.5": "55%",
+    "slow_0.95": "55%",
+    "growth_0.2": "55%",
+    "growth_0.8": "55%",
+    "mix_0.3": "55%",
+    "mix_0.9": "55%",
+    "bridge_0": "55%",
+    "bridge_0.8": "55%"
+   }
+  }
+ },
+ "rows": [
+  {
+   "group": "call table",
+   "label": "Chips that can fill US sites",
+   "year": "2026",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 22.3,
+     "raw": 22.310396,
+     "shown": "22.3",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 22.3,
+     "raw": 22.310396,
+     "shown": "22.3",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 22.3,
+     "raw": 22.310396,
+     "shown": "22.3",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 22.3,
+     "raw": 22.310396,
+     "shown": "22.3",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 22.3,
+     "raw": 22.310396,
+     "shown": "22.3",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 22.3,
+     "raw": 22.310396,
+     "shown": "22.3",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 22.3,
+     "raw": 22.310396,
+     "shown": "22.3",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 22.3,
+     "raw": 22.310396,
+     "shown": "22.3",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 22.3,
+     "raw": 22.310396,
+     "shown": "22.3",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.006357,
+   "seed_shown": [
+    "22.3"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Power switched on (grid plus on-site load)",
+   "year": "2026",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 14.7,
+     "raw": 14.728955,
+     "shown": "14.7",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 14.7,
+     "raw": 14.728955,
+     "shown": "14.7",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 14.7,
+     "raw": 14.728955,
+     "shown": "14.7",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 14.7,
+     "raw": 14.728955,
+     "shown": "14.7",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 14.7,
+     "raw": 14.728955,
+     "shown": "14.7",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 14.7,
+     "raw": 14.728955,
+     "shown": "14.7",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 14.7,
+     "raw": 14.728955,
+     "shown": "14.7",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 14.7,
+     "raw": 14.728378,
+     "shown": "14.7",
+     "move": -0.000577
+    },
+    "bridge_0.8": {
+     "store": 14.7,
+     "raw": 14.729037,
+     "shown": "14.7",
+     "move": 8.2e-05
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.000577
+   },
+   "seed_noise": 0.024957,
+   "seed_shown": [
+    "14.7"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Usable power for AI chips",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 16.2,
+     "raw": null,
+     "shown": "16.2",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "16.2"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Gap: chips minus usable power",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 6.1,
+     "raw": null,
+     "shown": "6.1",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "6.1"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: base model",
+   "year": "2026",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.056,
+     "raw": 0.05608,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.056,
+     "raw": 0.05608,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.056,
+     "raw": 0.05608,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.056,
+     "raw": 0.05608,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.056,
+     "raw": 0.05608,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.056,
+     "raw": 0.05608,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.056,
+     "raw": 0.05608,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.056,
+     "raw": 0.056455,
+     "shown": "6%",
+     "move": 0.0375
+    },
+    "bridge_0.8": {
+     "store": 0.056,
+     "raw": 0.055715,
+     "shown": "6%",
+     "move": -0.0365
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0375
+   },
+   "seed_noise": 0.0725,
+   "seed_shown": [
+    "5.5%",
+    "6%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+   "year": "2026",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.042,
+     "raw": 0.042268,
+     "shown": "4%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.042,
+     "raw": 0.042268,
+     "shown": "4%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.042,
+     "raw": 0.042268,
+     "shown": "4%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.042,
+     "raw": 0.042268,
+     "shown": "4%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.042,
+     "raw": 0.042268,
+     "shown": "4%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.042,
+     "raw": 0.042268,
+     "shown": "4%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.042,
+     "raw": 0.042268,
+     "shown": "4%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.043,
+     "raw": 0.0426055,
+     "shown": "4%",
+     "move": 0.03375
+    },
+    "bridge_0.8": {
+     "store": 0.042,
+     "raw": 0.041957,
+     "shown": "4%",
+     "move": -0.0311
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.03375
+   },
+   "seed_noise": 0.0516,
+   "seed_shown": [
+    "4%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: outside views weighted in",
+   "year": "2026",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.063,
+     "raw": 0.06346925,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.063,
+     "raw": 0.06346925,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.063,
+     "raw": 0.06346925,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.063,
+     "raw": 0.06346925,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.063,
+     "raw": 0.06346925,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.063,
+     "raw": 0.06346925,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.063,
+     "raw": 0.06346925,
+     "shown": "6%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.064,
+     "raw": 0.06373925,
+     "shown": "6%",
+     "move": 0.027
+    },
+    "bridge_0.8": {
+     "store": 0.063,
+     "raw": 0.063201,
+     "shown": "6%",
+     "move": -0.026825
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.027
+   },
+   "seed_noise": 0.0472,
+   "seed_shown": [
+    "6%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips that can fill US sites",
+   "year": "2027",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 28.6,
+     "raw": 28.596761,
+     "shown": "28.6",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 28.6,
+     "raw": 28.596418,
+     "shown": "28.6",
+     "move": -0.000343
+    },
+    "slow_0.95": {
+     "store": 28.6,
+     "raw": 28.595651,
+     "shown": "28.6",
+     "move": -0.00111
+    },
+    "growth_0.2": {
+     "store": 28.6,
+     "raw": 28.596761,
+     "shown": "28.6",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 28.6,
+     "raw": 28.596761,
+     "shown": "28.6",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 28.6,
+     "raw": 28.596761,
+     "shown": "28.6",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 28.6,
+     "raw": 28.596761,
+     "shown": "28.6",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 28.6,
+     "raw": 28.596761,
+     "shown": "28.6",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 28.6,
+     "raw": 28.596761,
+     "shown": "28.6",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.00111,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.017504,
+   "seed_shown": [
+    "28.6"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Power switched on (grid plus on-site load)",
+   "year": "2027",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 28.8,
+     "raw": 28.798176,
+     "shown": "28.8",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 28.8,
+     "raw": 28.798176,
+     "shown": "28.8",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 28.8,
+     "raw": 28.798176,
+     "shown": "28.8",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 28.8,
+     "raw": 28.798176,
+     "shown": "28.8",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 28.8,
+     "raw": 28.798176,
+     "shown": "28.8",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 28.8,
+     "raw": 28.798176,
+     "shown": "28.8",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 28.8,
+     "raw": 28.798176,
+     "shown": "28.8",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 28.8,
+     "raw": 28.799075,
+     "shown": "28.8",
+     "move": 0.000899
+    },
+    "bridge_0.8": {
+     "store": 28.8,
+     "raw": 28.79689,
+     "shown": "28.8",
+     "move": -0.001286
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.001286
+   },
+   "seed_noise": 0.057871,
+   "seed_shown": [
+    "28.7",
+    "28.8"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Usable power for AI chips",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 32.1,
+     "raw": null,
+     "shown": "32.1",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "32.1"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Gap: chips minus usable power",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": -3.6,
+     "raw": null,
+     "shown": "\u22123.6",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": -3.6,
+     "raw": null,
+     "shown": "\u22123.6",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": -3.5,
+     "raw": null,
+     "shown": "\u22123.5",
+     "move": 0.1
+    },
+    "growth_0.2": {
+     "store": -3.6,
+     "raw": null,
+     "shown": "\u22123.6",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": -3.6,
+     "raw": null,
+     "shown": "\u22123.6",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": -3.6,
+     "raw": null,
+     "shown": "\u22123.6",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": -3.6,
+     "raw": null,
+     "shown": "\u22123.6",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": -3.6,
+     "raw": null,
+     "shown": "\u22123.6",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": -3.6,
+     "raw": null,
+     "shown": "\u22123.6",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.1,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "\u22123.5",
+    "\u22123.6"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: base model",
+   "year": "2027",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.712,
+     "raw": 0.712235,
+     "shown": "71%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.712,
+     "raw": 0.71244,
+     "shown": "71%",
+     "move": 0.0205
+    },
+    "slow_0.95": {
+     "store": 0.713,
+     "raw": 0.71282,
+     "shown": "71%",
+     "move": 0.0585
+    },
+    "growth_0.2": {
+     "store": 0.712,
+     "raw": 0.712235,
+     "shown": "71%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.712,
+     "raw": 0.712235,
+     "shown": "71%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.712,
+     "raw": 0.712235,
+     "shown": "71%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.712,
+     "raw": 0.712235,
+     "shown": "71%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.712,
+     "raw": 0.711725,
+     "shown": "71%",
+     "move": -0.051
+    },
+    "bridge_0.8": {
+     "store": 0.713,
+     "raw": 0.712945,
+     "shown": "71%",
+     "move": 0.071
+    }
+   },
+   "largest_move": {
+    "slow": 0.0585,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.071
+   },
+   "seed_noise": 0.232,
+   "seed_shown": [
+    "71%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+   "year": "2027",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.645,
+     "raw": 0.64532,
+     "shown": "64.5%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.646,
+     "raw": 0.645633,
+     "shown": "65%",
+     "move": 0.0313
+    },
+    "slow_0.95": {
+     "store": 0.646,
+     "raw": 0.6458,
+     "shown": "65%",
+     "move": 0.048
+    },
+    "growth_0.2": {
+     "store": 0.645,
+     "raw": 0.64532,
+     "shown": "64.5%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.645,
+     "raw": 0.64532,
+     "shown": "64.5%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.645,
+     "raw": 0.64532,
+     "shown": "64.5%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.645,
+     "raw": 0.64532,
+     "shown": "64.5%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.645,
+     "raw": 0.6449465,
+     "shown": "64.5%",
+     "move": -0.03735
+    },
+    "bridge_0.8": {
+     "store": 0.646,
+     "raw": 0.645856,
+     "shown": "65%",
+     "move": 0.0536
+    }
+   },
+   "largest_move": {
+    "slow": 0.048,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0536
+   },
+   "seed_noise": 0.268,
+   "seed_shown": [
+    "64%",
+    "64.5%",
+    "65%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: outside views weighted in",
+   "year": "2027",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.458,
+     "raw": 0.458175463,
+     "shown": "46%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.458,
+     "raw": 0.458149425,
+     "shown": "46%",
+     "move": -0.002604
+    },
+    "slow_0.95": {
+     "store": 0.458,
+     "raw": 0.45833885,
+     "shown": "46%",
+     "move": 0.016339
+    },
+    "growth_0.2": {
+     "store": 0.458,
+     "raw": 0.458175463,
+     "shown": "46%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.458,
+     "raw": 0.458175463,
+     "shown": "46%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.458,
+     "raw": 0.458175463,
+     "shown": "46%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.458,
+     "raw": 0.458175463,
+     "shown": "46%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.458,
+     "raw": 0.458155275,
+     "shown": "46%",
+     "move": -0.002019
+    },
+    "bridge_0.8": {
+     "store": 0.458,
+     "raw": 0.458226438,
+     "shown": "46%",
+     "move": 0.005098
+    }
+   },
+   "largest_move": {
+    "slow": 0.016339,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.005098
+   },
+   "seed_noise": 0.122136,
+   "seed_shown": [
+    "46%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips that can fill US sites",
+   "year": "2028",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 29.1,
+     "raw": 29.06893,
+     "shown": "29.1",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 29.1,
+     "raw": 29.07673,
+     "shown": "29.1",
+     "move": 0.0078
+    },
+    "slow_0.95": {
+     "store": 29.1,
+     "raw": 29.065848,
+     "shown": "29.1",
+     "move": -0.003082
+    },
+    "growth_0.2": {
+     "store": 29.1,
+     "raw": 29.073983,
+     "shown": "29.1",
+     "move": 0.005053
+    },
+    "growth_0.8": {
+     "store": 29.1,
+     "raw": 29.061101,
+     "shown": "29.1",
+     "move": -0.007829
+    },
+    "mix_0.3": {
+     "store": 29.1,
+     "raw": 29.06893,
+     "shown": "29.1",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 29.1,
+     "raw": 29.06893,
+     "shown": "29.1",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 29.1,
+     "raw": 29.06893,
+     "shown": "29.1",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 29.1,
+     "raw": 29.06893,
+     "shown": "29.1",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0078,
+    "growth": 0.007829,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.029347,
+   "seed_shown": [
+    "29.0",
+    "29.1"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Power switched on (grid plus on-site load)",
+   "year": "2028",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 39.8,
+     "raw": 39.793984,
+     "shown": "39.8",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 39.8,
+     "raw": 39.793984,
+     "shown": "39.8",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 39.8,
+     "raw": 39.793984,
+     "shown": "39.8",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 39.8,
+     "raw": 39.793984,
+     "shown": "39.8",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 39.8,
+     "raw": 39.793984,
+     "shown": "39.8",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 39.8,
+     "raw": 39.793984,
+     "shown": "39.8",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 39.8,
+     "raw": 39.793984,
+     "shown": "39.8",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 39.8,
+     "raw": 39.790218,
+     "shown": "39.8",
+     "move": -0.003766
+    },
+    "bridge_0.8": {
+     "store": 39.8,
+     "raw": 39.806874,
+     "shown": "39.8",
+     "move": 0.01289
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.01289
+   },
+   "seed_noise": 0.058629,
+   "seed_shown": [
+    "39.7",
+    "39.8"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Usable power for AI chips",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 41.4,
+     "raw": null,
+     "shown": "41.4",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 41.4,
+     "raw": null,
+     "shown": "41.4",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 41.4,
+     "raw": null,
+     "shown": "41.4",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 41.4,
+     "raw": null,
+     "shown": "41.4",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 41.4,
+     "raw": null,
+     "shown": "41.4",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 41.4,
+     "raw": null,
+     "shown": "41.4",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 41.4,
+     "raw": null,
+     "shown": "41.4",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 41.4,
+     "raw": null,
+     "shown": "41.4",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 41.4,
+     "raw": null,
+     "shown": "41.4",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "41.3",
+    "41.4"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Gap: chips minus usable power",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": -12.2,
+     "raw": null,
+     "shown": "\u221212.2",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "\u221212.2"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: base model",
+   "year": "2028",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.924,
+     "raw": 0.923585,
+     "shown": "92%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.923,
+     "raw": 0.923135,
+     "shown": "92%",
+     "move": -0.045
+    },
+    "slow_0.95": {
+     "store": 0.924,
+     "raw": 0.92357,
+     "shown": "92%",
+     "move": -0.0015
+    },
+    "growth_0.2": {
+     "store": 0.923,
+     "raw": 0.923295,
+     "shown": "92%",
+     "move": -0.029
+    },
+    "growth_0.8": {
+     "store": 0.924,
+     "raw": 0.923725,
+     "shown": "92%",
+     "move": 0.014
+    },
+    "mix_0.3": {
+     "store": 0.924,
+     "raw": 0.923585,
+     "shown": "92%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.924,
+     "raw": 0.923585,
+     "shown": "92%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.923,
+     "raw": 0.922845,
+     "shown": "92%",
+     "move": -0.074
+    },
+    "bridge_0.8": {
+     "store": 0.924,
+     "raw": 0.924195,
+     "shown": "92%",
+     "move": 0.061
+    }
+   },
+   "largest_move": {
+    "slow": 0.045,
+    "growth": 0.029,
+    "mix": 0.0,
+    "bridge": 0.074
+   },
+   "seed_noise": 0.183,
+   "seed_shown": [
+    "92%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+   "year": "2028",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.898,
+     "raw": 0.8978225,
+     "shown": "90%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.897,
+     "raw": 0.897389,
+     "shown": "90%",
+     "move": -0.04335
+    },
+    "slow_0.95": {
+     "store": 0.898,
+     "raw": 0.8977505,
+     "shown": "90%",
+     "move": -0.0072
+    },
+    "growth_0.2": {
+     "store": 0.898,
+     "raw": 0.897525,
+     "shown": "90%",
+     "move": -0.02975
+    },
+    "growth_0.8": {
+     "store": 0.898,
+     "raw": 0.8977885,
+     "shown": "90%",
+     "move": -0.0034
+    },
+    "mix_0.3": {
+     "store": 0.898,
+     "raw": 0.8978225,
+     "shown": "90%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.898,
+     "raw": 0.8978225,
+     "shown": "90%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.897,
+     "raw": 0.897003,
+     "shown": "90%",
+     "move": -0.08195
+    },
+    "bridge_0.8": {
+     "store": 0.899,
+     "raw": 0.898509,
+     "shown": "90%",
+     "move": 0.06865
+    }
+   },
+   "largest_move": {
+    "slow": 0.04335,
+    "growth": 0.02975,
+    "mix": 0.0,
+    "bridge": 0.08195
+   },
+   "seed_noise": 0.17895,
+   "seed_shown": [
+    "90%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: outside views weighted in",
+   "year": "2028",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.569,
+     "raw": 0.568771025,
+     "shown": "57%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.569,
+     "raw": 0.568537125,
+     "shown": "57%",
+     "move": -0.02339
+    },
+    "slow_0.95": {
+     "store": 0.569,
+     "raw": 0.568703963,
+     "shown": "57%",
+     "move": -0.006706
+    },
+    "growth_0.2": {
+     "store": 0.569,
+     "raw": 0.568633713,
+     "shown": "57%",
+     "move": -0.013731
+    },
+    "growth_0.8": {
+     "store": 0.569,
+     "raw": 0.568611738,
+     "shown": "57%",
+     "move": -0.015929
+    },
+    "mix_0.3": {
+     "store": 0.569,
+     "raw": 0.568806825,
+     "shown": "57%",
+     "move": 0.00358
+    },
+    "mix_0.9": {
+     "store": 0.569,
+     "raw": 0.568632975,
+     "shown": "57%",
+     "move": -0.013805
+    },
+    "bridge_0": {
+     "store": 0.569,
+     "raw": 0.568550438,
+     "shown": "57%",
+     "move": -0.022059
+    },
+    "bridge_0.8": {
+     "store": 0.569,
+     "raw": 0.569083263,
+     "shown": "57%",
+     "move": 0.031224
+    }
+   },
+   "largest_move": {
+    "slow": 0.02339,
+    "growth": 0.015929,
+    "mix": 0.013805,
+    "bridge": 0.031224
+   },
+   "seed_noise": 0.10224,
+   "seed_shown": [
+    "57%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips that can fill US sites",
+   "year": "2029",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 30.6,
+     "raw": 30.599133,
+     "shown": "30.6",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 30.6,
+     "raw": 30.602525,
+     "shown": "30.6",
+     "move": 0.003392
+    },
+    "slow_0.95": {
+     "store": 30.6,
+     "raw": 30.601246,
+     "shown": "30.6",
+     "move": 0.002113
+    },
+    "growth_0.2": {
+     "store": 30.6,
+     "raw": 30.593602,
+     "shown": "30.6",
+     "move": -0.005531
+    },
+    "growth_0.8": {
+     "store": 30.6,
+     "raw": 30.605333,
+     "shown": "30.6",
+     "move": 0.0062
+    },
+    "mix_0.3": {
+     "store": 30.6,
+     "raw": 30.599406,
+     "shown": "30.6",
+     "move": 0.000273
+    },
+    "mix_0.9": {
+     "store": 30.6,
+     "raw": 30.613055,
+     "shown": "30.6",
+     "move": 0.013922
+    },
+    "bridge_0": {
+     "store": 30.6,
+     "raw": 30.599133,
+     "shown": "30.6",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 30.6,
+     "raw": 30.599133,
+     "shown": "30.6",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.003392,
+    "growth": 0.0062,
+    "mix": 0.013922,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.043023,
+   "seed_shown": [
+    "30.6"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Power switched on (grid plus on-site load)",
+   "year": "2029",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 43.4,
+     "raw": 43.366378,
+     "shown": "43.4",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 43.4,
+     "raw": 43.366378,
+     "shown": "43.4",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 43.4,
+     "raw": 43.366378,
+     "shown": "43.4",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 43.4,
+     "raw": 43.366378,
+     "shown": "43.4",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 43.4,
+     "raw": 43.366378,
+     "shown": "43.4",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 43.4,
+     "raw": 43.366378,
+     "shown": "43.4",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 43.4,
+     "raw": 43.366378,
+     "shown": "43.4",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 43.4,
+     "raw": 43.353675,
+     "shown": "43.4",
+     "move": -0.012703
+    },
+    "bridge_0.8": {
+     "store": 43.4,
+     "raw": 43.398068,
+     "shown": "43.4",
+     "move": 0.03169
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.03169
+   },
+   "seed_noise": 0.101271,
+   "seed_shown": [
+    "43.3",
+    "43.4"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Usable power for AI chips",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 43.8,
+     "raw": null,
+     "shown": "43.8",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "43.7",
+    "43.8"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Gap: chips minus usable power",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": -13.1,
+     "raw": null,
+     "shown": "\u221213.1",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": -13.1,
+     "raw": null,
+     "shown": "\u221213.1",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": -13.1,
+     "raw": null,
+     "shown": "\u221213.1",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": -13.1,
+     "raw": null,
+     "shown": "\u221213.1",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": -13.1,
+     "raw": null,
+     "shown": "\u221213.1",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": -13.1,
+     "raw": null,
+     "shown": "\u221213.1",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": -13.1,
+     "raw": null,
+     "shown": "\u221213.1",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": -13.1,
+     "raw": null,
+     "shown": "\u221213.1",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": -13.1,
+     "raw": null,
+     "shown": "\u221213.1",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "\u221213.0",
+    "\u221213.1"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: base model",
+   "year": "2029",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.9,
+     "raw": 0.90007,
+     "shown": "90%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.9,
+     "raw": 0.900195,
+     "shown": "90%",
+     "move": 0.0125
+    },
+    "slow_0.95": {
+     "store": 0.9,
+     "raw": 0.900165,
+     "shown": "90%",
+     "move": 0.0095
+    },
+    "growth_0.2": {
+     "store": 0.907,
+     "raw": 0.90674,
+     "shown": "91%",
+     "move": 0.667
+    },
+    "growth_0.8": {
+     "store": 0.893,
+     "raw": 0.89327,
+     "shown": "89%",
+     "move": -0.68
+    },
+    "mix_0.3": {
+     "store": 0.897,
+     "raw": 0.89747,
+     "shown": "90%",
+     "move": -0.26
+    },
+    "mix_0.9": {
+     "store": 0.905,
+     "raw": 0.905325,
+     "shown": "90.5%",
+     "move": 0.5255
+    },
+    "bridge_0": {
+     "store": 0.898,
+     "raw": 0.898475,
+     "shown": "90%",
+     "move": -0.1595
+    },
+    "bridge_0.8": {
+     "store": 0.902,
+     "raw": 0.901595,
+     "shown": "90%",
+     "move": 0.1525
+    }
+   },
+   "largest_move": {
+    "slow": 0.0125,
+    "growth": 0.68,
+    "mix": 0.5255,
+    "bridge": 0.1595
+   },
+   "seed_noise": 0.2115,
+   "seed_shown": [
+    "90%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+   "year": "2029",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.882,
+     "raw": 0.8823985,
+     "shown": "88%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.882,
+     "raw": 0.8823195,
+     "shown": "88%",
+     "move": -0.0079
+    },
+    "slow_0.95": {
+     "store": 0.882,
+     "raw": 0.882459,
+     "shown": "88%",
+     "move": 0.00605
+    },
+    "growth_0.2": {
+     "store": 0.889,
+     "raw": 0.8891525,
+     "shown": "89%",
+     "move": 0.6754
+    },
+    "growth_0.8": {
+     "store": 0.876,
+     "raw": 0.875606,
+     "shown": "88%",
+     "move": -0.67925
+    },
+    "mix_0.3": {
+     "store": 0.88,
+     "raw": 0.8796215,
+     "shown": "88%",
+     "move": -0.2777
+    },
+    "mix_0.9": {
+     "store": 0.888,
+     "raw": 0.8877525,
+     "shown": "89%",
+     "move": 0.5354
+    },
+    "bridge_0": {
+     "store": 0.881,
+     "raw": 0.8807765,
+     "shown": "88%",
+     "move": -0.1622
+    },
+    "bridge_0.8": {
+     "store": 0.884,
+     "raw": 0.884042,
+     "shown": "88%",
+     "move": 0.16435
+    }
+   },
+   "largest_move": {
+    "slow": 0.0079,
+    "growth": 0.67925,
+    "mix": 0.5354,
+    "bridge": 0.16435
+   },
+   "seed_noise": 0.2262,
+   "seed_shown": [
+    "88%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: outside views weighted in",
+   "year": "2029",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.584,
+     "raw": 0.5840665,
+     "shown": "58%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.584,
+     "raw": 0.584127638,
+     "shown": "58%",
+     "move": 0.006114
+    },
+    "slow_0.95": {
+     "store": 0.584,
+     "raw": 0.584065538,
+     "shown": "58%",
+     "move": -9.6e-05
+    },
+    "growth_0.2": {
+     "store": 0.586,
+     "raw": 0.586082263,
+     "shown": "59%",
+     "move": 0.201576
+    },
+    "growth_0.8": {
+     "store": 0.582,
+     "raw": 0.581983263,
+     "shown": "58%",
+     "move": -0.208324
+    },
+    "mix_0.3": {
+     "store": 0.583,
+     "raw": 0.583312588,
+     "shown": "58%",
+     "move": -0.075391
+    },
+    "mix_0.9": {
+     "store": 0.586,
+     "raw": 0.585535363,
+     "shown": "59%",
+     "move": 0.146886
+    },
+    "bridge_0": {
+     "store": 0.584,
+     "raw": 0.583759688,
+     "shown": "58%",
+     "move": -0.030681
+    },
+    "bridge_0.8": {
+     "store": 0.585,
+     "raw": 0.584794588,
+     "shown": "58.5%",
+     "move": 0.072809
+    }
+   },
+   "largest_move": {
+    "slow": 0.006114,
+    "growth": 0.208324,
+    "mix": 0.146886,
+    "bridge": 0.072809
+   },
+   "seed_noise": 0.088236,
+   "seed_shown": [
+    "58%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips that can fill US sites",
+   "year": "2030",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 32.5,
+     "raw": 32.513247,
+     "shown": "32.5",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 32.5,
+     "raw": 32.498727,
+     "shown": "32.5",
+     "move": -0.01452
+    },
+    "slow_0.95": {
+     "store": 32.5,
+     "raw": 32.497119,
+     "shown": "32.5",
+     "move": -0.016128
+    },
+    "growth_0.2": {
+     "store": 32.5,
+     "raw": 32.462427,
+     "shown": "32.5",
+     "move": -0.05082
+    },
+    "growth_0.8": {
+     "store": 32.5,
+     "raw": 32.514552,
+     "shown": "32.5",
+     "move": 0.001305
+    },
+    "mix_0.3": {
+     "store": 32.5,
+     "raw": 32.48066,
+     "shown": "32.5",
+     "move": -0.032587
+    },
+    "mix_0.9": {
+     "store": 32.5,
+     "raw": 32.502083,
+     "shown": "32.5",
+     "move": -0.011164
+    },
+    "bridge_0": {
+     "store": 32.5,
+     "raw": 32.513247,
+     "shown": "32.5",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 32.5,
+     "raw": 32.513247,
+     "shown": "32.5",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.016128,
+    "growth": 0.05082,
+    "mix": 0.032587,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.090259,
+   "seed_shown": [
+    "32.4",
+    "32.5"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Power switched on (grid plus on-site load)",
+   "year": "2030",
+   "unit": "GW",
+   "read": "raw",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 45.4,
+     "raw": 45.39735,
+     "shown": "45.4",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 45.4,
+     "raw": 45.39735,
+     "shown": "45.4",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 45.4,
+     "raw": 45.39735,
+     "shown": "45.4",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 45.4,
+     "raw": 45.39735,
+     "shown": "45.4",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 45.4,
+     "raw": 45.39735,
+     "shown": "45.4",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 45.4,
+     "raw": 45.39735,
+     "shown": "45.4",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 45.4,
+     "raw": 45.39735,
+     "shown": "45.4",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 45.4,
+     "raw": 45.375192,
+     "shown": "45.4",
+     "move": -0.022158
+    },
+    "bridge_0.8": {
+     "store": 45.4,
+     "raw": 45.449594,
+     "shown": "45.4",
+     "move": 0.052244
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.052244
+   },
+   "seed_noise": 0.083679,
+   "seed_shown": [
+    "45.3",
+    "45.4"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Usable power for AI chips",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 45.7,
+     "raw": null,
+     "shown": "45.7",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 45.8,
+     "raw": null,
+     "shown": "45.8",
+     "move": 0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "45.6",
+    "45.7"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "call table",
+   "label": "Gap: chips minus usable power",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8",
+     "move": 0.1
+    },
+    "mix_0.3": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0",
+     "move": -0.1
+    },
+    "mix_0.9": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": -12.9,
+     "raw": null,
+     "shown": "\u221212.9",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": -13.0,
+     "raw": null,
+     "shown": "\u221213.0",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.1,
+    "mix": 0.1,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "\u221212.9"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: base model",
+   "year": "2030",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.832,
+     "raw": 0.831965,
+     "shown": "83%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.831,
+     "raw": 0.831355,
+     "shown": "83%",
+     "move": -0.061
+    },
+    "slow_0.95": {
+     "store": 0.832,
+     "raw": 0.83213,
+     "shown": "83%",
+     "move": 0.0165
+    },
+    "growth_0.2": {
+     "store": 0.844,
+     "raw": 0.843985,
+     "shown": "84%",
+     "move": 1.202
+    },
+    "growth_0.8": {
+     "store": 0.818,
+     "raw": 0.818445,
+     "shown": "82%",
+     "move": -1.352
+    },
+    "mix_0.3": {
+     "store": 0.83,
+     "raw": 0.829575,
+     "shown": "83%",
+     "move": -0.239
+    },
+    "mix_0.9": {
+     "store": 0.837,
+     "raw": 0.836615,
+     "shown": "84%",
+     "move": 0.465
+    },
+    "bridge_0": {
+     "store": 0.83,
+     "raw": 0.83014,
+     "shown": "83%",
+     "move": -0.1825
+    },
+    "bridge_0.8": {
+     "store": 0.834,
+     "raw": 0.83433,
+     "shown": "83%",
+     "move": 0.2365
+    }
+   },
+   "largest_move": {
+    "slow": 0.061,
+    "growth": 1.352,
+    "mix": 0.465,
+    "bridge": 0.2365
+   },
+   "seed_noise": 0.259,
+   "seed_shown": [
+    "83%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: the model\u2019s own weights (70% base, 30% government pace)",
+   "year": "2030",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.808,
+     "raw": 0.8081375,
+     "shown": "81%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.808,
+     "raw": 0.807595,
+     "shown": "81%",
+     "move": -0.05425
+    },
+    "slow_0.95": {
+     "store": 0.808,
+     "raw": 0.8081315,
+     "shown": "81%",
+     "move": -0.0006
+    },
+    "growth_0.2": {
+     "store": 0.82,
+     "raw": 0.819646,
+     "shown": "82%",
+     "move": 1.15085
+    },
+    "growth_0.8": {
+     "store": 0.795,
+     "raw": 0.795213,
+     "shown": "79.5%",
+     "move": -1.29245
+    },
+    "mix_0.3": {
+     "store": 0.806,
+     "raw": 0.80583,
+     "shown": "81%",
+     "move": -0.23075
+    },
+    "mix_0.9": {
+     "store": 0.812,
+     "raw": 0.8124005,
+     "shown": "81%",
+     "move": 0.4263
+    },
+    "bridge_0": {
+     "store": 0.806,
+     "raw": 0.8060935,
+     "shown": "81%",
+     "move": -0.2044
+    },
+    "bridge_0.8": {
+     "store": 0.81,
+     "raw": 0.810468,
+     "shown": "81%",
+     "move": 0.23305
+    }
+   },
+   "largest_move": {
+    "slow": 0.05425,
+    "growth": 1.29245,
+    "mix": 0.4263,
+    "bridge": 0.23305
+   },
+   "seed_noise": 0.24895,
+   "seed_shown": [
+    "81%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Chips are the limit: outside views weighted in",
+   "year": "2030",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.55,
+     "raw": 0.550287125,
+     "shown": "55%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.55,
+     "raw": 0.549993213,
+     "shown": "55%",
+     "move": -0.029391
+    },
+    "slow_0.95": {
+     "store": 0.55,
+     "raw": 0.550481338,
+     "shown": "55%",
+     "move": 0.019421
+    },
+    "growth_0.2": {
+     "store": 0.553,
+     "raw": 0.553223613,
+     "shown": "55%",
+     "move": 0.293649
+    },
+    "growth_0.8": {
+     "store": 0.547,
+     "raw": 0.547090262,
+     "shown": "55%",
+     "move": -0.319686
+    },
+    "mix_0.3": {
+     "store": 0.55,
+     "raw": 0.550028138,
+     "shown": "55%",
+     "move": -0.025899
+    },
+    "mix_0.9": {
+     "store": 0.551,
+     "raw": 0.551123563,
+     "shown": "55%",
+     "move": 0.083644
+    },
+    "bridge_0": {
+     "store": 0.549,
+     "raw": 0.549276138,
+     "shown": "55%",
+     "move": -0.101099
+    },
+    "bridge_0.8": {
+     "store": 0.551,
+     "raw": 0.550850588,
+     "shown": "55%",
+     "move": 0.056346
+    }
+   },
+   "largest_move": {
+    "slow": 0.029391,
+    "growth": 0.319686,
+    "mix": 0.083644,
+    "bridge": 0.101099
+   },
+   "seed_noise": 0.101714,
+   "seed_shown": [
+    "55%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "call table",
+   "label": "Break-even power switched on: chips the limit in half of runs",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 25.9,
+     "raw": null,
+     "shown": "25.9",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "25.9"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "call table",
+   "label": "Break-even power switched on: chips the limit in half of runs",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 27.9,
+     "raw": null,
+     "shown": "27.9",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "27.9"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P10",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 20.4,
+     "raw": null,
+     "shown": "20.4",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "20.4",
+    "20.5"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P90",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "24.3"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P10",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 11.6,
+     "raw": null,
+     "shown": "11.6",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "11.6"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P90",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 18.8,
+     "raw": null,
+     "shown": "18.8",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 18.7,
+     "raw": null,
+     "shown": "18.7",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "18.7",
+    "18.8"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P10",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 12.4,
+     "raw": null,
+     "shown": "12.4",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 12.5,
+     "raw": null,
+     "shown": "12.5",
+     "move": 0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "12.4",
+    "12.5"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P90",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 21.1,
+     "raw": null,
+     "shown": "21.1",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "21.0",
+    "21.1"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P10",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 1.3,
+     "raw": null,
+     "shown": "1.3",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "1.3"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P90",
+   "year": "2026",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 10.0,
+     "raw": null,
+     "shown": "10.0",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 9.9,
+     "raw": null,
+     "shown": "9.9",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "10.0",
+    "9.9"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: outside view",
+   "year": "2026",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.082,
+     "raw": 0.0817595,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.082,
+     "raw": 0.0817595,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.082,
+     "raw": 0.0817595,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.082,
+     "raw": 0.0817595,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.082,
+     "raw": 0.0817595,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.082,
+     "raw": 0.0817595,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.082,
+     "raw": 0.0817595,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.082,
+     "raw": 0.081956,
+     "shown": "8%",
+     "move": 0.01965
+    },
+    "bridge_0.8": {
+     "store": 0.082,
+     "raw": 0.081552,
+     "shown": "8%",
+     "move": -0.02075
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.02075
+   },
+   "seed_noise": 0.0421,
+   "seed_shown": [
+    "8%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: equal weights",
+   "year": "2026",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.143,
+     "raw": 0.142547,
+     "shown": "14%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.143,
+     "raw": 0.142547,
+     "shown": "14%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.143,
+     "raw": 0.142547,
+     "shown": "14%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.143,
+     "raw": 0.142547,
+     "shown": "14%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.143,
+     "raw": 0.142547,
+     "shown": "14%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.143,
+     "raw": 0.142547,
+     "shown": "14%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.143,
+     "raw": 0.142547,
+     "shown": "14%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.143,
+     "raw": 0.142676,
+     "shown": "14%",
+     "move": 0.0129
+    },
+    "bridge_0.8": {
+     "store": 0.142,
+     "raw": 0.142401,
+     "shown": "14%",
+     "move": -0.0146
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0146
+   },
+   "seed_noise": 0.0986,
+   "seed_shown": [
+    "14%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power arrives",
+   "year": "2026",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "8%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power arrives",
+   "year": "2026",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 0.079,
+     "raw": null,
+     "shown": "8%",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "8%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power is slow",
+   "year": "2026",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 0.034,
+     "raw": null,
+     "shown": "3%",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "3%",
+    "3.5%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power is slow",
+   "year": "2026",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.035,
+     "raw": null,
+     "shown": "3.5%",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 0.034,
+     "raw": null,
+     "shown": "3%",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "3%",
+    "3.5%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P10",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 24.8,
+     "raw": null,
+     "shown": "24.8",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "24.8"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P90",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 32.7,
+     "raw": null,
+     "shown": "32.7",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "32.7"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P10",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 21.9,
+     "raw": null,
+     "shown": "21.9",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 21.9,
+     "raw": null,
+     "shown": "21.9",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 21.9,
+     "raw": null,
+     "shown": "21.9",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 21.9,
+     "raw": null,
+     "shown": "21.9",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 21.9,
+     "raw": null,
+     "shown": "21.9",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 21.9,
+     "raw": null,
+     "shown": "21.9",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 21.9,
+     "raw": null,
+     "shown": "21.9",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8",
+     "move": -0.1
+    },
+    "bridge_0.8": {
+     "store": 21.9,
+     "raw": null,
+     "shown": "21.9",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "21.8",
+    "21.9"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P90",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 37.4,
+     "raw": null,
+     "shown": "37.4",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "37.3",
+    "37.4"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P10",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 24.3,
+     "raw": null,
+     "shown": "24.3",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "24.2",
+    "24.3"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P90",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 41.9,
+     "raw": null,
+     "shown": "41.9",
+     "move": 0.1
+    },
+    "bridge_0.8": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "41.8",
+    "41.9"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P10",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": -12.8,
+     "raw": null,
+     "shown": "\u221212.8",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "\u221212.7",
+    "\u221212.8",
+    "\u221212.9"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P90",
+   "year": "2027",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "4.2",
+    "4.3"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: outside view",
+   "year": "2027",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.309,
+     "raw": 0.30891165,
+     "shown": "31%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.309,
+     "raw": 0.308824575,
+     "shown": "31%",
+     "move": -0.008708
+    },
+    "slow_0.95": {
+     "store": 0.309,
+     "raw": 0.3090249,
+     "shown": "31%",
+     "move": 0.011325
+    },
+    "growth_0.2": {
+     "store": 0.309,
+     "raw": 0.30891165,
+     "shown": "31%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.309,
+     "raw": 0.30891165,
+     "shown": "31%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.309,
+     "raw": 0.30891165,
+     "shown": "31%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.309,
+     "raw": 0.30891165,
+     "shown": "31%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.309,
+     "raw": 0.309187475,
+     "shown": "31%",
+     "move": 0.027583
+    },
+    "bridge_0.8": {
+     "store": 0.309,
+     "raw": 0.30861975,
+     "shown": "31%",
+     "move": -0.02919
+    }
+   },
+   "largest_move": {
+    "slow": 0.011325,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.02919
+   },
+   "seed_noise": 0.07341,
+   "seed_shown": [
+    "31%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: equal weights",
+   "year": "2027",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.483,
+     "raw": 0.483052,
+     "shown": "48%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.483,
+     "raw": 0.4829695,
+     "shown": "48%",
+     "move": -0.00825
+    },
+    "slow_0.95": {
+     "store": 0.483,
+     "raw": 0.48315925,
+     "shown": "48%",
+     "move": 0.010725
+    },
+    "growth_0.2": {
+     "store": 0.483,
+     "raw": 0.483052,
+     "shown": "48%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.483,
+     "raw": 0.483052,
+     "shown": "48%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.483,
+     "raw": 0.483052,
+     "shown": "48%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.483,
+     "raw": 0.483052,
+     "shown": "48%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.483,
+     "raw": 0.48307025,
+     "shown": "48%",
+     "move": 0.001825
+    },
+    "bridge_0.8": {
+     "store": 0.483,
+     "raw": 0.48305,
+     "shown": "48%",
+     "move": -0.0002
+    }
+   },
+   "largest_move": {
+    "slow": 0.010725,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.001825
+   },
+   "seed_noise": 0.0799,
+   "seed_shown": [
+    "48%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power arrives",
+   "year": "2027",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.673,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.1
+    },
+    "slow_0.95": {
+     "store": 0.673,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.1
+    },
+    "growth_0.2": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 0.673,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.1,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "67%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power arrives",
+   "year": "2027",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.563,
+     "raw": null,
+     "shown": "56%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.563,
+     "raw": null,
+     "shown": "56%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.563,
+     "raw": null,
+     "shown": "56%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.563,
+     "raw": null,
+     "shown": "56%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.563,
+     "raw": null,
+     "shown": "56%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.563,
+     "raw": null,
+     "shown": "56%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.563,
+     "raw": null,
+     "shown": "56%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.563,
+     "raw": null,
+     "shown": "56%",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 0.563,
+     "raw": null,
+     "shown": "56%",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.3,
+   "seed_shown": [
+    "56%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power is slow",
+   "year": "2027",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.113,
+     "raw": null,
+     "shown": "11%",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 0.112,
+     "raw": null,
+     "shown": "11%",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "11%",
+    "11.5%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power is slow",
+   "year": "2027",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.183,
+     "raw": null,
+     "shown": "18%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.183,
+     "raw": null,
+     "shown": "18%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.184,
+     "raw": null,
+     "shown": "18%",
+     "move": 0.1
+    },
+    "growth_0.2": {
+     "store": 0.183,
+     "raw": null,
+     "shown": "18%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.183,
+     "raw": null,
+     "shown": "18%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.183,
+     "raw": null,
+     "shown": "18%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.183,
+     "raw": null,
+     "shown": "18%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.184,
+     "raw": null,
+     "shown": "18%",
+     "move": 0.1
+    },
+    "bridge_0.8": {
+     "store": 0.183,
+     "raw": null,
+     "shown": "18%",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.1,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "18%",
+    "18.5%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P10",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 23.1,
+     "raw": null,
+     "shown": "23.1",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "23.0",
+    "23.1"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P90",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 35.9,
+     "raw": null,
+     "shown": "35.9",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "35.9",
+    "36.0"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P10",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 29.6,
+     "raw": null,
+     "shown": "29.6",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "29.5",
+    "29.6"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P90",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 52.5,
+     "raw": null,
+     "shown": "52.5",
+     "move": 0.1
+    },
+    "bridge_0.8": {
+     "store": 52.4,
+     "raw": null,
+     "shown": "52.4",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "52.3",
+    "52.4"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P10",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 30.8,
+     "raw": null,
+     "shown": "30.8",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 30.9,
+     "raw": null,
+     "shown": "30.9",
+     "move": 0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "30.7",
+    "30.8"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P90",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 54.4,
+     "raw": null,
+     "shown": "54.4",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 54.3,
+     "raw": null,
+     "shown": "54.3",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "54.3",
+    "54.4"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P10",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": -25.1,
+     "raw": null,
+     "shown": "\u221225.1",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": -25.0,
+     "raw": null,
+     "shown": "\u221225.0",
+     "move": 0.1
+    },
+    "slow_0.95": {
+     "store": -25.0,
+     "raw": null,
+     "shown": "\u221225.0",
+     "move": 0.1
+    },
+    "growth_0.2": {
+     "store": -25.1,
+     "raw": null,
+     "shown": "\u221225.1",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": -25.1,
+     "raw": null,
+     "shown": "\u221225.1",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": -25.1,
+     "raw": null,
+     "shown": "\u221225.1",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": -25.1,
+     "raw": null,
+     "shown": "\u221225.1",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": -25.1,
+     "raw": null,
+     "shown": "\u221225.1",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": -25.0,
+     "raw": null,
+     "shown": "\u221225.0",
+     "move": 0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.1,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "\u221225.0",
+    "\u221225.1"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P90",
+   "year": "2028",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": -1.1,
+     "raw": null,
+     "shown": "\u22121.1",
+     "move": 0.1
+    },
+    "slow_0.95": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": -1.1,
+     "raw": null,
+     "shown": "\u22121.1",
+     "move": 0.1
+    },
+    "bridge_0.8": {
+     "store": -1.2,
+     "raw": null,
+     "shown": "\u22121.2",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.1,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "\u22121.1",
+    "\u22121.2"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: outside view",
+   "year": "2028",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.349,
+     "raw": 0.34935885,
+     "shown": "35%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.349,
+     "raw": 0.349239475,
+     "shown": "35%",
+     "move": -0.011938
+    },
+    "slow_0.95": {
+     "store": 0.349,
+     "raw": 0.349412775,
+     "shown": "35%",
+     "move": 0.005393
+    },
+    "growth_0.2": {
+     "store": 0.349,
+     "raw": 0.3493369,
+     "shown": "35%",
+     "move": -0.002195
+    },
+    "growth_0.8": {
+     "store": 0.349,
+     "raw": 0.3492126,
+     "shown": "35%",
+     "move": -0.014625
+    },
+    "mix_0.3": {
+     "store": 0.35,
+     "raw": 0.349847625,
+     "shown": "35%",
+     "move": 0.048878
+    },
+    "mix_0.9": {
+     "store": 0.349,
+     "raw": 0.34890875,
+     "shown": "35%",
+     "move": -0.04501
+    },
+    "bridge_0": {
+     "store": 0.35,
+     "raw": 0.34953075,
+     "shown": "35%",
+     "move": 0.01719
+    },
+    "bridge_0.8": {
+     "store": 0.349,
+     "raw": 0.349320225,
+     "shown": "35%",
+     "move": -0.003863
+    }
+   },
+   "largest_move": {
+    "slow": 0.011938,
+    "growth": 0.014625,
+    "mix": 0.048878,
+    "bridge": 0.01719
+   },
+   "seed_noise": 0.060998,
+   "seed_shown": [
+    "35%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: equal weights",
+   "year": "2028",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.542,
+     "raw": 0.541876,
+     "shown": "54%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.542,
+     "raw": 0.54171675,
+     "shown": "54%",
+     "move": -0.015925
+    },
+    "slow_0.95": {
+     "store": 0.542,
+     "raw": 0.5418875,
+     "shown": "54%",
+     "move": 0.00115
+    },
+    "growth_0.2": {
+     "store": 0.542,
+     "raw": 0.541815,
+     "shown": "54%",
+     "move": -0.0061
+    },
+    "growth_0.8": {
+     "store": 0.542,
+     "raw": 0.541773,
+     "shown": "54%",
+     "move": -0.0103
+    },
+    "mix_0.3": {
+     "store": 0.542,
+     "raw": 0.541956,
+     "shown": "54%",
+     "move": 0.008
+    },
+    "mix_0.9": {
+     "store": 0.542,
+     "raw": 0.54172775,
+     "shown": "54%",
+     "move": -0.014825
+    },
+    "bridge_0": {
+     "store": 0.542,
+     "raw": 0.54179075,
+     "shown": "54%",
+     "move": -0.008525
+    },
+    "bridge_0.8": {
+     "store": 0.542,
+     "raw": 0.54204075,
+     "shown": "54%",
+     "move": 0.016475
+    }
+   },
+   "largest_move": {
+    "slow": 0.015925,
+    "growth": 0.0103,
+    "mix": 0.014825,
+    "bridge": 0.016475
+   },
+   "seed_noise": 0.069875,
+   "seed_shown": [
+    "54%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power arrives",
+   "year": "2028",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.898,
+     "raw": null,
+     "shown": "90%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.897,
+     "raw": null,
+     "shown": "90%",
+     "move": -0.1
+    },
+    "slow_0.95": {
+     "store": 0.898,
+     "raw": null,
+     "shown": "90%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.897,
+     "raw": null,
+     "shown": "90%",
+     "move": -0.1
+    },
+    "growth_0.8": {
+     "store": 0.898,
+     "raw": null,
+     "shown": "90%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.898,
+     "raw": null,
+     "shown": "90%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.898,
+     "raw": null,
+     "shown": "90%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.897,
+     "raw": null,
+     "shown": "90%",
+     "move": -0.1
+    },
+    "bridge_0.8": {
+     "store": 0.898,
+     "raw": null,
+     "shown": "90%",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.1,
+    "growth": 0.1,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "90%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power arrives",
+   "year": "2028",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%",
+     "move": -0.1
+    },
+    "mix_0.9": {
+     "store": 0.672,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.671,
+     "raw": null,
+     "shown": "67%",
+     "move": -0.1
+    },
+    "bridge_0.8": {
+     "store": 0.673,
+     "raw": null,
+     "shown": "67%",
+     "move": 0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.1,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "67%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power is slow",
+   "year": "2028",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.054,
+     "raw": null,
+     "shown": "5%",
+     "move": 0.1
+    },
+    "mix_0.9": {
+     "store": 0.052,
+     "raw": null,
+     "shown": "5%",
+     "move": -0.1
+    },
+    "bridge_0": {
+     "store": 0.054,
+     "raw": null,
+     "shown": "5%",
+     "move": 0.1
+    },
+    "bridge_0.8": {
+     "store": 0.053,
+     "raw": null,
+     "shown": "5%",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.1,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "5%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power is slow",
+   "year": "2028",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 0.224,
+     "raw": null,
+     "shown": "22%",
+     "move": 0.1
+    },
+    "bridge_0.8": {
+     "store": 0.223,
+     "raw": null,
+     "shown": "22%",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "22%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P10",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 22.4,
+     "raw": null,
+     "shown": "22.4",
+     "move": 0.3
+    },
+    "growth_0.8": {
+     "store": 21.9,
+     "raw": null,
+     "shown": "21.9",
+     "move": -0.2
+    },
+    "mix_0.3": {
+     "store": 22.3,
+     "raw": null,
+     "shown": "22.3",
+     "move": 0.2
+    },
+    "mix_0.9": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.3,
+    "mix": 0.2,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "22.1",
+    "22.2"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P90",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 40.8,
+     "raw": null,
+     "shown": "40.8",
+     "move": -0.5
+    },
+    "growth_0.8": {
+     "store": 41.8,
+     "raw": null,
+     "shown": "41.8",
+     "move": 0.5
+    },
+    "mix_0.3": {
+     "store": 41.0,
+     "raw": null,
+     "shown": "41.0",
+     "move": -0.3
+    },
+    "mix_0.9": {
+     "store": 41.4,
+     "raw": null,
+     "shown": "41.4",
+     "move": 0.1
+    },
+    "bridge_0": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 41.3,
+     "raw": null,
+     "shown": "41.3",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.5,
+    "mix": 0.3,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "41.2",
+    "41.3",
+    "41.4"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P10",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 33.3,
+     "raw": null,
+     "shown": "33.3",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 33.2,
+     "raw": null,
+     "shown": "33.2",
+     "move": -0.1
+    },
+    "bridge_0.8": {
+     "store": 33.4,
+     "raw": null,
+     "shown": "33.4",
+     "move": 0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "33.2",
+    "33.3"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P90",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 55.7,
+     "raw": null,
+     "shown": "55.7",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 55.9,
+     "raw": null,
+     "shown": "55.9",
+     "move": 0.2
+    },
+    "bridge_0.8": {
+     "store": 55.6,
+     "raw": null,
+     "shown": "55.6",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.2
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "55.6",
+    "55.7",
+    "55.8"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P10",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 33.5,
+     "raw": null,
+     "shown": "33.5",
+     "move": -0.1
+    },
+    "bridge_0.8": {
+     "store": 33.7,
+     "raw": null,
+     "shown": "33.7",
+     "move": 0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "33.6"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P90",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 56.4,
+     "raw": null,
+     "shown": "56.4",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 56.4,
+     "raw": null,
+     "shown": "56.4",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 56.4,
+     "raw": null,
+     "shown": "56.4",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 56.4,
+     "raw": null,
+     "shown": "56.4",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 56.4,
+     "raw": null,
+     "shown": "56.4",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 56.4,
+     "raw": null,
+     "shown": "56.4",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 56.4,
+     "raw": null,
+     "shown": "56.4",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 56.6,
+     "raw": null,
+     "shown": "56.6",
+     "move": 0.2
+    },
+    "bridge_0.8": {
+     "store": 56.2,
+     "raw": null,
+     "shown": "56.2",
+     "move": -0.2
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.2
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "56.2",
+    "56.3",
+    "56.4"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P10",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": -26.7,
+     "raw": null,
+     "shown": "\u221226.7",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": -26.8,
+     "raw": null,
+     "shown": "\u221226.8",
+     "move": -0.1
+    },
+    "slow_0.95": {
+     "store": -26.7,
+     "raw": null,
+     "shown": "\u221226.7",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": -26.5,
+     "raw": null,
+     "shown": "\u221226.5",
+     "move": 0.2
+    },
+    "growth_0.8": {
+     "store": -26.9,
+     "raw": null,
+     "shown": "\u221226.9",
+     "move": -0.2
+    },
+    "mix_0.3": {
+     "store": -27.0,
+     "raw": null,
+     "shown": "\u221227.0",
+     "move": -0.3
+    },
+    "mix_0.9": {
+     "store": -26.4,
+     "raw": null,
+     "shown": "\u221226.4",
+     "move": 0.3
+    },
+    "bridge_0": {
+     "store": -26.9,
+     "raw": null,
+     "shown": "\u221226.9",
+     "move": -0.2
+    },
+    "bridge_0.8": {
+     "store": -26.6,
+     "raw": null,
+     "shown": "\u221226.6",
+     "move": 0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.1,
+    "growth": 0.2,
+    "mix": 0.3,
+    "bridge": 0.2
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "\u221226.6",
+    "\u221226.7"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P90",
+   "year": "2029",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": -0.0,
+     "raw": null,
+     "shown": "\u22120.0",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": -0.0,
+     "raw": null,
+     "shown": "\u22120.0",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": -0.0,
+     "raw": null,
+     "shown": "\u22120.0",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": -0.4,
+     "raw": null,
+     "shown": "\u22120.4",
+     "move": -0.4
+    },
+    "growth_0.8": {
+     "store": 0.4,
+     "raw": null,
+     "shown": "0.4",
+     "move": 0.4
+    },
+    "mix_0.3": {
+     "store": 0.1,
+     "raw": null,
+     "shown": "0.1",
+     "move": 0.1
+    },
+    "mix_0.9": {
+     "store": -0.3,
+     "raw": null,
+     "shown": "\u22120.3",
+     "move": -0.3
+    },
+    "bridge_0": {
+     "store": 0.1,
+     "raw": null,
+     "shown": "0.1",
+     "move": 0.1
+    },
+    "bridge_0.8": {
+     "store": -0.1,
+     "raw": null,
+     "shown": "\u22120.1",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.4,
+    "mix": 0.3,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "0.0",
+    "0.1",
+    "\u22120.0"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: outside view",
+   "year": "2029",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.383,
+     "raw": 0.3826354,
+     "shown": "38%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.383,
+     "raw": 0.382767775,
+     "shown": "38%",
+     "move": 0.013238
+    },
+    "slow_0.95": {
+     "store": 0.383,
+     "raw": 0.382524675,
+     "shown": "38%",
+     "move": -0.011073
+    },
+    "growth_0.2": {
+     "store": 0.381,
+     "raw": 0.381443575,
+     "shown": "38%",
+     "move": -0.119183
+    },
+    "growth_0.8": {
+     "store": 0.384,
+     "raw": 0.38353875,
+     "shown": "38%",
+     "move": 0.090335
+    },
+    "mix_0.3": {
+     "store": 0.383,
+     "raw": 0.383170175,
+     "shown": "38%",
+     "move": 0.053478
+    },
+    "mix_0.9": {
+     "store": 0.382,
+     "raw": 0.381830975,
+     "shown": "38%",
+     "move": -0.080443
+    },
+    "bridge_0": {
+     "store": 0.383,
+     "raw": 0.383189175,
+     "shown": "38%",
+     "move": 0.055378
+    },
+    "bridge_0.8": {
+     "store": 0.383,
+     "raw": 0.382613225,
+     "shown": "38%",
+     "move": -0.002218
+    }
+   },
+   "largest_move": {
+    "slow": 0.013238,
+    "growth": 0.119183,
+    "mix": 0.080443,
+    "bridge": 0.055378
+   },
+   "seed_noise": 0.063193,
+   "seed_shown": [
+    "38%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": true,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: equal weights",
+   "year": "2029",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.556,
+     "raw": 0.55631225,
+     "shown": "56%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.556,
+     "raw": 0.55640575,
+     "shown": "56%",
+     "move": 0.00935
+    },
+    "slow_0.95": {
+     "store": 0.556,
+     "raw": 0.556304,
+     "shown": "56%",
+     "move": -0.000825
+    },
+    "growth_0.2": {
+     "store": 0.557,
+     "raw": 0.5571865,
+     "shown": "56%",
+     "move": 0.087425
+    },
+    "growth_0.8": {
+     "store": 0.555,
+     "raw": 0.5553655,
+     "shown": "55.5%",
+     "move": -0.094675
+    },
+    "mix_0.3": {
+     "store": 0.556,
+     "raw": 0.555978,
+     "shown": "56%",
+     "move": -0.033425
+    },
+    "mix_0.9": {
+     "store": 0.557,
+     "raw": 0.556934,
+     "shown": "56%",
+     "move": 0.062175
+    },
+    "bridge_0": {
+     "store": 0.556,
+     "raw": 0.55622875,
+     "shown": "56%",
+     "move": -0.00835
+    },
+    "bridge_0.8": {
+     "store": 0.557,
+     "raw": 0.55672525,
+     "shown": "56%",
+     "move": 0.0413
+    }
+   },
+   "largest_move": {
+    "slow": 0.00935,
+    "growth": 0.094675,
+    "mix": 0.062175,
+    "bridge": 0.0413
+   },
+   "seed_noise": 0.05525,
+   "seed_shown": [
+    "56%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power arrives",
+   "year": "2029",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.886,
+     "raw": null,
+     "shown": "89%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.886,
+     "raw": null,
+     "shown": "89%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.886,
+     "raw": null,
+     "shown": "89%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.892,
+     "raw": null,
+     "shown": "89%",
+     "move": 0.6
+    },
+    "growth_0.8": {
+     "store": 0.88,
+     "raw": null,
+     "shown": "88%",
+     "move": -0.6
+    },
+    "mix_0.3": {
+     "store": 0.884,
+     "raw": null,
+     "shown": "88%",
+     "move": -0.2
+    },
+    "mix_0.9": {
+     "store": 0.891,
+     "raw": null,
+     "shown": "89%",
+     "move": 0.5
+    },
+    "bridge_0": {
+     "store": 0.885,
+     "raw": null,
+     "shown": "88.5%",
+     "move": -0.1
+    },
+    "bridge_0.8": {
+     "store": 0.888,
+     "raw": null,
+     "shown": "89%",
+     "move": 0.2
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.6,
+    "mix": 0.5,
+    "bridge": 0.2
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "88%",
+    "88.5%",
+    "89%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": true,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power arrives",
+   "year": "2029",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.682,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.682,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.682,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.686,
+     "raw": null,
+     "shown": "69%",
+     "move": 0.4
+    },
+    "growth_0.8": {
+     "store": 0.679,
+     "raw": null,
+     "shown": "68%",
+     "move": -0.3
+    },
+    "mix_0.3": {
+     "store": 0.68,
+     "raw": null,
+     "shown": "68%",
+     "move": -0.2
+    },
+    "mix_0.9": {
+     "store": 0.685,
+     "raw": null,
+     "shown": "68.5%",
+     "move": 0.3
+    },
+    "bridge_0": {
+     "store": 0.681,
+     "raw": null,
+     "shown": "68%",
+     "move": -0.1
+    },
+    "bridge_0.8": {
+     "store": 0.683,
+     "raw": null,
+     "shown": "68%",
+     "move": 0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.4,
+    "mix": 0.3,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.3,
+   "seed_shown": [
+    "68%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power is slow",
+   "year": "2029",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.092,
+     "raw": null,
+     "shown": "9%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.092,
+     "raw": null,
+     "shown": "9%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.092,
+     "raw": null,
+     "shown": "9%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.087,
+     "raw": null,
+     "shown": "9%",
+     "move": -0.5
+    },
+    "growth_0.8": {
+     "store": 0.096,
+     "raw": null,
+     "shown": "10%",
+     "move": 0.4
+    },
+    "mix_0.3": {
+     "store": 0.094,
+     "raw": null,
+     "shown": "9%",
+     "move": 0.2
+    },
+    "mix_0.9": {
+     "store": 0.089,
+     "raw": null,
+     "shown": "9%",
+     "move": -0.3
+    },
+    "bridge_0": {
+     "store": 0.094,
+     "raw": null,
+     "shown": "9%",
+     "move": 0.2
+    },
+    "bridge_0.8": {
+     "store": 0.091,
+     "raw": null,
+     "shown": "9%",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.5,
+    "mix": 0.3,
+    "bridge": 0.2
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "9%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power is slow",
+   "year": "2029",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.277,
+     "raw": null,
+     "shown": "28%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.277,
+     "raw": null,
+     "shown": "28%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.277,
+     "raw": null,
+     "shown": "28%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.274,
+     "raw": null,
+     "shown": "27%",
+     "move": -0.3
+    },
+    "growth_0.8": {
+     "store": 0.279,
+     "raw": null,
+     "shown": "28%",
+     "move": 0.2
+    },
+    "mix_0.3": {
+     "store": 0.278,
+     "raw": null,
+     "shown": "28%",
+     "move": 0.1
+    },
+    "mix_0.9": {
+     "store": 0.274,
+     "raw": null,
+     "shown": "27%",
+     "move": -0.3
+    },
+    "bridge_0": {
+     "store": 0.279,
+     "raw": null,
+     "shown": "28%",
+     "move": 0.2
+    },
+    "bridge_0.8": {
+     "store": 0.276,
+     "raw": null,
+     "shown": "28%",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.3,
+    "mix": 0.3,
+    "bridge": 0.2
+   },
+   "seed_noise": 0.4,
+   "seed_shown": [
+    "28%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P10",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 22.4,
+     "raw": null,
+     "shown": "22.4",
+     "move": 0.6
+    },
+    "growth_0.8": {
+     "store": 21.2,
+     "raw": null,
+     "shown": "21.2",
+     "move": -0.6
+    },
+    "mix_0.3": {
+     "store": 22.1,
+     "raw": null,
+     "shown": "22.1",
+     "move": 0.3
+    },
+    "mix_0.9": {
+     "store": 21.6,
+     "raw": null,
+     "shown": "21.6",
+     "move": -0.2
+    },
+    "bridge_0": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 21.8,
+     "raw": null,
+     "shown": "21.8",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.6,
+    "mix": 0.3,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "21.8"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Chips that can fill US sites, P90",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 46.1,
+     "raw": null,
+     "shown": "46.1",
+     "move": -1.1
+    },
+    "growth_0.8": {
+     "store": 48.6,
+     "raw": null,
+     "shown": "48.6",
+     "move": 1.4
+    },
+    "mix_0.3": {
+     "store": 46.6,
+     "raw": null,
+     "shown": "46.6",
+     "move": -0.6
+    },
+    "mix_0.9": {
+     "store": 47.6,
+     "raw": null,
+     "shown": "47.6",
+     "move": 0.4
+    },
+    "bridge_0": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 47.2,
+     "raw": null,
+     "shown": "47.2",
+     "move": 0.0
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 1.4,
+    "mix": 0.6,
+    "bridge": 0.0
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "47.1",
+    "47.2",
+    "47.3"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P10",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 33.8,
+     "raw": null,
+     "shown": "33.8",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 33.6,
+     "raw": null,
+     "shown": "33.6",
+     "move": -0.2
+    },
+    "bridge_0.8": {
+     "store": 34.0,
+     "raw": null,
+     "shown": "34.0",
+     "move": 0.2
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.2
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "33.8",
+    "33.9"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Power switched on (grid plus on-site load), P90",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 59.8,
+     "raw": null,
+     "shown": "59.8",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 59.8,
+     "raw": null,
+     "shown": "59.8",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 59.8,
+     "raw": null,
+     "shown": "59.8",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 59.8,
+     "raw": null,
+     "shown": "59.8",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 59.8,
+     "raw": null,
+     "shown": "59.8",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 59.8,
+     "raw": null,
+     "shown": "59.8",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 59.8,
+     "raw": null,
+     "shown": "59.8",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 60.1,
+     "raw": null,
+     "shown": "60.1",
+     "move": 0.3
+    },
+    "bridge_0.8": {
+     "store": 59.5,
+     "raw": null,
+     "shown": "59.5",
+     "move": -0.3
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.3
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "59.7",
+    "59.8"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P10",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 32.9,
+     "raw": null,
+     "shown": "32.9",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 32.6,
+     "raw": null,
+     "shown": "32.6",
+     "move": -0.3
+    },
+    "bridge_0.8": {
+     "store": 33.1,
+     "raw": null,
+     "shown": "33.1",
+     "move": 0.2
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.3
+   },
+   "seed_noise": 0.0,
+   "seed_shown": [
+    "32.9"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Usable power for AI chips, P90",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 62.2,
+     "raw": null,
+     "shown": "62.2",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 62.2,
+     "raw": null,
+     "shown": "62.2",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 62.2,
+     "raw": null,
+     "shown": "62.2",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 62.2,
+     "raw": null,
+     "shown": "62.2",
+     "move": 0.0
+    },
+    "growth_0.8": {
+     "store": 62.2,
+     "raw": null,
+     "shown": "62.2",
+     "move": 0.0
+    },
+    "mix_0.3": {
+     "store": 62.2,
+     "raw": null,
+     "shown": "62.2",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 62.2,
+     "raw": null,
+     "shown": "62.2",
+     "move": 0.0
+    },
+    "bridge_0": {
+     "store": 62.5,
+     "raw": null,
+     "shown": "62.5",
+     "move": 0.3
+    },
+    "bridge_0.8": {
+     "store": 61.9,
+     "raw": null,
+     "shown": "61.9",
+     "move": -0.3
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.0,
+    "mix": 0.0,
+    "bridge": 0.3
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "62.0",
+    "62.1",
+    "62.2"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": true,
+    "mix": true,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P10",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": -31.0,
+     "raw": null,
+     "shown": "\u221231.0",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": -31.0,
+     "raw": null,
+     "shown": "\u221231.0",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": -31.0,
+     "raw": null,
+     "shown": "\u221231.0",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": -30.6,
+     "raw": null,
+     "shown": "\u221230.6",
+     "move": 0.4
+    },
+    "growth_0.8": {
+     "store": -31.4,
+     "raw": null,
+     "shown": "\u221231.4",
+     "move": -0.4
+    },
+    "mix_0.3": {
+     "store": -31.4,
+     "raw": null,
+     "shown": "\u221231.4",
+     "move": -0.4
+    },
+    "mix_0.9": {
+     "store": -30.5,
+     "raw": null,
+     "shown": "\u221230.5",
+     "move": 0.5
+    },
+    "bridge_0": {
+     "store": -31.2,
+     "raw": null,
+     "shown": "\u221231.2",
+     "move": -0.2
+    },
+    "bridge_0.8": {
+     "store": -30.8,
+     "raw": null,
+     "shown": "\u221230.8",
+     "move": 0.2
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 0.4,
+    "mix": 0.5,
+    "bridge": 0.2
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "\u221230.9",
+    "\u221231.0"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "ranges",
+   "label": "Gap: chips minus usable power, P90",
+   "year": "2030",
+   "unit": "GW",
+   "read": "stored",
+   "move_unit": "GW",
+   "at": {
+    "stored": {
+     "store": 4.5,
+     "raw": null,
+     "shown": "4.5",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 4.5,
+     "raw": null,
+     "shown": "4.5",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 4.5,
+     "raw": null,
+     "shown": "4.5",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 3.6,
+     "raw": null,
+     "shown": "3.6",
+     "move": -0.9
+    },
+    "growth_0.8": {
+     "store": 5.6,
+     "raw": null,
+     "shown": "5.6",
+     "move": 1.1
+    },
+    "mix_0.3": {
+     "store": 4.6,
+     "raw": null,
+     "shown": "4.6",
+     "move": 0.1
+    },
+    "mix_0.9": {
+     "store": 4.2,
+     "raw": null,
+     "shown": "4.2",
+     "move": -0.3
+    },
+    "bridge_0": {
+     "store": 4.6,
+     "raw": null,
+     "shown": "4.6",
+     "move": 0.1
+    },
+    "bridge_0.8": {
+     "store": 4.4,
+     "raw": null,
+     "shown": "4.4",
+     "move": -0.1
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 1.1,
+    "mix": 0.3,
+    "bridge": 0.1
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "4.5",
+    "4.6"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: outside view",
+   "year": "2030",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.377,
+     "raw": 0.377344625,
+     "shown": "38%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.377,
+     "raw": 0.3772639,
+     "shown": "38%",
+     "move": -0.008073
+    },
+    "slow_0.95": {
+     "store": 0.378,
+     "raw": 0.3775833,
+     "shown": "38%",
+     "move": 0.023868
+    },
+    "growth_0.2": {
+     "store": 0.375,
+     "raw": 0.3748587,
+     "shown": "37.5%",
+     "move": -0.248593
+    },
+    "growth_0.8": {
+     "store": 0.38,
+     "raw": 0.380113025,
+     "shown": "38%",
+     "move": 0.27684
+    },
+    "mix_0.3": {
+     "store": 0.378,
+     "raw": 0.37820725,
+     "shown": "38%",
+     "move": 0.086263
+    },
+    "mix_0.9": {
+     "store": 0.377,
+     "raw": 0.376656225,
+     "shown": "38%",
+     "move": -0.06884
+    },
+    "bridge_0": {
+     "store": 0.377,
+     "raw": 0.377072425,
+     "shown": "38%",
+     "move": -0.02722
+    },
+    "bridge_0.8": {
+     "store": 0.377,
+     "raw": 0.376817075,
+     "shown": "38%",
+     "move": -0.052755
+    }
+   },
+   "largest_move": {
+    "slow": 0.023868,
+    "growth": 0.27684,
+    "mix": 0.086263,
+    "bridge": 0.052755
+   },
+   "seed_noise": 0.096325,
+   "seed_shown": [
+    "38%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "other blends",
+   "label": "Chips are the limit: equal weights",
+   "year": "2030",
+   "unit": "share",
+   "read": "raw",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.535,
+     "raw": 0.5354715,
+     "shown": "53.5%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.535,
+     "raw": 0.53526225,
+     "shown": "53.5%",
+     "move": -0.020925
+    },
+    "slow_0.95": {
+     "store": 0.536,
+     "raw": 0.5355865,
+     "shown": "54%",
+     "move": 0.0115
+    },
+    "growth_0.2": {
+     "store": 0.537,
+     "raw": 0.53662275,
+     "shown": "54%",
+     "move": 0.115125
+    },
+    "growth_0.8": {
+     "store": 0.534,
+     "raw": 0.5341205,
+     "shown": "53%",
+     "move": -0.1351
+    },
+    "mix_0.3": {
+     "store": 0.535,
+     "raw": 0.53547275,
+     "shown": "53.5%",
+     "move": 0.000125
+    },
+    "mix_0.9": {
+     "store": 0.536,
+     "raw": 0.53567025,
+     "shown": "54%",
+     "move": 0.019875
+    },
+    "bridge_0": {
+     "store": 0.535,
+     "raw": 0.534876,
+     "shown": "53.5%",
+     "move": -0.05955
+    },
+    "bridge_0.8": {
+     "store": 0.536,
+     "raw": 0.53572775,
+     "shown": "54%",
+     "move": 0.025625
+    }
+   },
+   "largest_move": {
+    "slow": 0.020925,
+    "growth": 0.1351,
+    "mix": 0.019875,
+    "bridge": 0.05955
+   },
+   "seed_noise": 0.058775,
+   "seed_shown": [
+    "53.5%",
+    "54%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": true,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power arrives",
+   "year": "2030",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.815,
+     "raw": null,
+     "shown": "81.5%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.815,
+     "raw": null,
+     "shown": "81.5%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.815,
+     "raw": null,
+     "shown": "81.5%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.826,
+     "raw": null,
+     "shown": "83%",
+     "move": 1.1
+    },
+    "growth_0.8": {
+     "store": 0.804,
+     "raw": null,
+     "shown": "80%",
+     "move": -1.1
+    },
+    "mix_0.3": {
+     "store": 0.813,
+     "raw": null,
+     "shown": "81%",
+     "move": -0.2
+    },
+    "mix_0.9": {
+     "store": 0.819,
+     "raw": null,
+     "shown": "82%",
+     "move": 0.4
+    },
+    "bridge_0": {
+     "store": 0.813,
+     "raw": null,
+     "shown": "81%",
+     "move": -0.2
+    },
+    "bridge_0.8": {
+     "store": 0.818,
+     "raw": null,
+     "shown": "82%",
+     "move": 0.3
+    }
+   },
+   "largest_move": {
+    "slow": 0.0,
+    "growth": 1.1,
+    "mix": 0.4,
+    "bridge": 0.3
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "81%",
+    "81.5%",
+    "82%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power arrives",
+   "year": "2030",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.622,
+     "raw": null,
+     "shown": "62%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.622,
+     "raw": null,
+     "shown": "62%",
+     "move": 0.0
+    },
+    "slow_0.95": {
+     "store": 0.623,
+     "raw": null,
+     "shown": "62%",
+     "move": 0.1
+    },
+    "growth_0.2": {
+     "store": 0.627,
+     "raw": null,
+     "shown": "63%",
+     "move": 0.5
+    },
+    "growth_0.8": {
+     "store": 0.617,
+     "raw": null,
+     "shown": "62%",
+     "move": -0.5
+    },
+    "mix_0.3": {
+     "store": 0.622,
+     "raw": null,
+     "shown": "62%",
+     "move": 0.0
+    },
+    "mix_0.9": {
+     "store": 0.623,
+     "raw": null,
+     "shown": "62%",
+     "move": 0.1
+    },
+    "bridge_0": {
+     "store": 0.621,
+     "raw": null,
+     "shown": "62%",
+     "move": -0.1
+    },
+    "bridge_0.8": {
+     "store": 0.624,
+     "raw": null,
+     "shown": "62%",
+     "move": 0.2
+    }
+   },
+   "largest_move": {
+    "slow": 0.1,
+    "growth": 0.5,
+    "mix": 0.1,
+    "bridge": 0.2
+   },
+   "seed_noise": 0.1,
+   "seed_shown": [
+    "62%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": true,
+    "bridge": false
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money is ample, power is slow",
+   "year": "2030",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.129,
+     "raw": null,
+     "shown": "13%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.13,
+     "raw": null,
+     "shown": "13%",
+     "move": 0.1
+    },
+    "slow_0.95": {
+     "store": 0.13,
+     "raw": null,
+     "shown": "13%",
+     "move": 0.1
+    },
+    "growth_0.2": {
+     "store": 0.122,
+     "raw": null,
+     "shown": "12%",
+     "move": -0.7
+    },
+    "growth_0.8": {
+     "store": 0.138,
+     "raw": null,
+     "shown": "14%",
+     "move": 0.9
+    },
+    "mix_0.3": {
+     "store": 0.131,
+     "raw": null,
+     "shown": "13%",
+     "move": 0.2
+    },
+    "mix_0.9": {
+     "store": 0.128,
+     "raw": null,
+     "shown": "13%",
+     "move": -0.1
+    },
+    "bridge_0": {
+     "store": 0.13,
+     "raw": null,
+     "shown": "13%",
+     "move": 0.1
+    },
+    "bridge_0.8": {
+     "store": 0.127,
+     "raw": null,
+     "shown": "13%",
+     "move": -0.2
+    }
+   },
+   "largest_move": {
+    "slow": 0.1,
+    "growth": 0.9,
+    "mix": 0.2,
+    "bridge": 0.2
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "13%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": true,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  },
+  {
+   "group": "four worlds",
+   "label": "Chips are the limit: Money caps chips, power is slow",
+   "year": "2030",
+   "unit": "share",
+   "read": "stored",
+   "move_unit": "points",
+   "at": {
+    "stored": {
+     "store": 0.293,
+     "raw": null,
+     "shown": "29%",
+     "move": 0.0
+    },
+    "slow_0.5": {
+     "store": 0.292,
+     "raw": null,
+     "shown": "29%",
+     "move": -0.1
+    },
+    "slow_0.95": {
+     "store": 0.293,
+     "raw": null,
+     "shown": "29%",
+     "move": 0.0
+    },
+    "growth_0.2": {
+     "store": 0.288,
+     "raw": null,
+     "shown": "29%",
+     "move": -0.5
+    },
+    "growth_0.8": {
+     "store": 0.299,
+     "raw": null,
+     "shown": "30%",
+     "move": 0.6
+    },
+    "mix_0.3": {
+     "store": 0.294,
+     "raw": null,
+     "shown": "29%",
+     "move": 0.1
+    },
+    "mix_0.9": {
+     "store": 0.29,
+     "raw": null,
+     "shown": "29%",
+     "move": -0.3
+    },
+    "bridge_0": {
+     "store": 0.293,
+     "raw": null,
+     "shown": "29%",
+     "move": 0.0
+    },
+    "bridge_0.8": {
+     "store": 0.291,
+     "raw": null,
+     "shown": "29%",
+     "move": -0.2
+    }
+   },
+   "largest_move": {
+    "slow": 0.1,
+    "growth": 0.6,
+    "mix": 0.3,
+    "bridge": 0.2
+   },
+   "seed_noise": 0.2,
+   "seed_shown": [
+    "29%",
+    "29.5%"
+   ],
+   "within_seed_noise": {
+    "slow": true,
+    "growth": false,
+    "mix": false,
+    "bridge": true
+   },
+   "holds": false,
+   "shown_in_seed_range": false,
+   "direction_holds": true
+  }
+ ]
+}

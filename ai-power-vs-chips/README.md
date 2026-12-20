@@ -4754,6 +4754,142 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Other-links check: the model's remaining links between draws (WP118; 2026-12-20)
+
+Result [I]: the four links between the gap model's draws that the link
+check (WP116) left as set do not move the 2027-2028 call. We ran the gap
+model and the reconciliation again with each link at a lower and a higher
+value, one link at a time, on the model's own seed (8 runs, and one more
+with the stored links). In 2026-2028 no number we read (the call table,
+the P10 and P90 of its GW rows, the other two blends and the four worlds)
+moves by more than the seed check's noise for it: a call-table share by
+0.08 points or less, a GW number by 0.1 GW or less. In 2029-2030 two links
+move the shares by more than the seed noise: the chip growth link by up to
+1.35 points and the chip score's weight in the growth score by up to 0.54
+points. The bridge link moves the 2029-2030 power ranges by up to 0.3 GW.
+No share of the call table crosses one half, and no stored number changes.
+
+The links [E] (stored value; the values we tried):
+- the year-to-year link of the five slow draws (US share, provisioning,
+  AI share, reuse, non-AI base): 0.8; 0.5 and 0.95;
+- the year-to-year link of the chip growth draw: 0.5; 0.2 and 0.8;
+- the chip score's weight in the growth score of 2029-2030 (and of 2028
+  in the cases with no 2028 chip input); the growth draw takes
+  sqrt(1 - w^2), so the score keeps unit variance: 0.6; 0.3 and 0.9;
+- the link of the bridge double-count draw with the mean of the
+  2028-2030 grid scores: 0.4; 0 and 0.8.
+
+The tool [E]: `rebuild/other_links_check.py <work_dir> [--jobs N]` uses
+the seed check's runner (`rebuild/seed_check.py`). It copies the gap
+model into the work folder and writes the seed check's four lines and
+the lines of the four links (the five slow draws' lines, the growth
+draw's line, the bridge link's line and the growth score's line). It
+asserts that each line occurs once before it changes it. The run with
+the stored links must give the stored gap results and reconciliation;
+if it does not, or if a store does not round from its raw value, the
+check stops (exit 1). It reads the seed check's 107 numbers as the doc
+shows them and compares each move with the seed check's noise for that
+number (the largest distance of a seed's value from ours). It writes
+`rebuild/out/other_links_check.json` and
+`rebuild/out/other_links_check.md`. The 9 runs took 416 seconds with
+`--jobs 2`.
+
+Largest moves [E] (of the raw value for a share, and of the stored value
+for a GW number):
+
+| Link | Call-table share | Call-table GW number | Outside the seed noise |
+|---|---|---|---|
+| Slow draws | 0.06 points (base model, 2030) | 0.1 GW (gap, 2027) | 0 of 107 |
+| Chip growth draw | 1.35 points (base model, 2030) | 0.1 GW (gap, 2030) | 26 (2029-2030) |
+| Chip score's weight | 0.54 points (own weights, 2029) | 0.1 GW (gap, 2030) | 20 (2029-2030) |
+| Bridge link | 0.24 points (base model, 2030) | 0.1 GW (usable power, 2030) | 12 (2029-2030) |
+
+The 2027 gap moves by 0.1 GW at a slow link of 0.95, which is its seed
+noise. In 2027 and 2028 the largest move of a call-table share is 0.08
+points (the model's own weights, 2028, at a bridge link of 0.8).
+
+Shown values [E]: 59 of the 107 numbers and 28 of the 37 call-table
+numbers show the same value in all 9 runs. Seven of the nine call-table
+numbers that change are for 2029-2030. The other two are 2027 numbers
+that move inside the seed noise: the gap shows -3.5 GW (-3.6 GW as
+stored) at a slow link of 0.95, and the model's own weights show 65%
+(64.5%, a share on a rounding edge) in three runs. In 2029 the base
+model shows 89-91% (90% as stored) and with outside views 58-59% (58%);
+in 2030 it shows 82-84% (83%) and 55% in every run. The P90 of the 2030
+chips moves by up to 1.4 GW (chip growth link 0.8).
+
+Why the 2027-2028 call does not move [I]: each number we read is for one
+year. The five slow draws enter the model only in their own year, and
+each keeps unit variance at any link. So their link changes how a run's
+years relate, not the spread of any one year: a move is noise from
+mixing the same draws in another way. The chip growth draw enters the
+2028 chips in one year only. From 2029 the chips grow from one year to
+the next, so a higher growth link lets two years of growth add up. That
+widens the 2029-2030 chip range and pulls the chances toward one half
+(base model, 2030: 84% at 0.2, 83% at 0.5, 82% at 0.8). The chip score's
+weight acts in the growth score only. The bridge double count is small
+before 2029 (median 0.07, 0.26 and 0.25 GW in 2026-2028; 0.47 and
+1.06 GW in 2029-2030, in the stored gap results), so its link with the
+grid matters only in 2029-2030.
+
+Reading [I]: with the seed check (WP115) and the link check (WP116), each
+link between the gap model's draws has now been run at other values. Of
+all the links, the chip-power, year-to-year and grid-on-site links move
+the 2027-2028 call the most: the base-model shares by up to 5.3 points and
+the shares with outside views by 1.6 points or less. The four links here
+move them by no more than the seed noise. The 2029-2030 shares are
+low-conviction already; the chip growth link moves them by up to 1.35
+points, less than the link check's links (base model 87.5-94% in 2029).
+The summary report now shows the three tests in one table (section 8).
+
+Not checked: two or more links moved together; other seeds at other
+links; the on-time base rates, the simple break-even, the side runs,
+credit and rent at these links (the on-time check found that the
+on-time rows move with the spread of the draws; these links do not move
+the 2027-2028 P10 and P90 beyond the seed noise).
+
+Checks [E]:
+- The other-links check: the stored links give the stored gap results
+  and reconciliation byte for byte (apart from the path the
+  reconciliation records); 0 stores not rounded once; 0 call-table
+  shares cross one half; 416 seconds with `--jobs 2`.
+- A patch test in a scratch copy: each of the eight changed lines takes
+  its value from the command line, and every count assert passes.
+- Rebuild check on the WP117 commit (980e8c4) in a worktree: 102 lines,
+  0 failed, two passes, a fixed point (47.3 minutes); it changes one
+  file, the catalog's last-commit date of ontime_check (null to
+  2026-12-20), as a commit cannot hold its own date.
+- Raw-store check on 980e8c4 in a worktree: 98 lines, 0 failed, 49.6
+  minutes, 103,504 numbers compared, 3,511 flags in 76 files, 94 doc
+  candidate lines (the same 94 as on e908f30; one DB-tab line moves down
+  by two), 0 chart flags, 0 stores not rounded once.
+- On the WP118 exports of the five tabs: the call table bad 0; the DB
+  compare rows same 120, diff 16, bullets same 36, diff 3 (the accepted
+  differences); the rent compare has no match only on the two past-date
+  catalyst lines; chart scan (auto) 65 charts, 29 changed sources, no
+  number, label or value hit; total scan ok 32, rounding 24, explained 33,
+  not a sum 25, by hand 0; edge scan 1,141 edge shares in 69 files and
+  the same 204 candidate lines (DB-tab lines move down by two to four);
+  chart edge check 65 charts, 0 findings, 2 acknowledged, 4 on watch.
+- Catalog problems 0 (68 assets, 383 files); the rent and audit runs do
+  not change; the summary report changes only in section 8 (the new
+  table), the note on numbers, the Limits item on the links and the asset
+  count; the PDF has 0 console errors and no phone overflow.
+
+Open: (a) run the check again after a change to the gap model's draws,
+inputs or code (row 136 (a)); (b) the rebuild check and the raw-store
+check after this commit (row 120 (a)).
+
+Files: `rebuild/other_links_check.py`,
+`rebuild/out/other_links_check.json`, `rebuild/out/other_links_check.md`,
+`catalog/registry.json` (asset other_links_check), `catalog/out/`,
+`docgen/gen_summary_report.py`, `report/ai_power_vs_chips_summary.html`
+and `.pdf` (a section 8 table of the model's own choices against the
+call; a shorter note on numbers; the Limits item on the links; 68 assets
+in 383 files); doc main (Method, Model item 10; the 118th change log),
+DB tab (bottom line, a dated WP118 update, the other_links_check row and
+note).
+
 ### On-time check: the on-time rows and break-evens at other seeds and links (WP117; 2026-12-20)
 
 Result [I]: at other seeds and links, the on-time rows and the break-evens
@@ -4920,7 +5056,8 @@ Checks [E]:
 
 Open: (a) run the on-time check again after a change to the gap model's
 draws, inputs or code, or to the site scripts (row 135 (a)); (b) the
-rebuild check and the raw-store check after this commit (row 120 (a)).
+rebuild check and the raw-store check after this commit (row 120 (a)); (b)
+is done on 980e8c4 (see WP118).
 
 Files: `rebuild/ontime_check.py`, `rebuild/out/ontime_check.json`,
 `rebuild/out/ontime_check.md`, `sites/site_ledger.py`,
@@ -15083,6 +15220,17 @@ check's record:
 
 ```
 python3 -I rebuild/ontime_check.py <work_dir> data/epoch --jobs 2
+```
+
+The other-links check (WP118; about 7 minutes with two jobs; a scratch
+folder outside the repo) runs the gap model and the reconciliation again
+with the four links that the link check leaves as set (the slow draws, the
+chip growth draw, the chip score's weight in the growth score and the
+bridge link), one at a time. Expect the stored links to give the stored
+outputs exactly, and no share of the call table to cross one half:
+
+```
+python3 -I rebuild/other_links_check.py <work_dir> --jobs 2
 ```
 
 The PDFs (PJM utility notes, MISO forecast, ERCOT and PUC filings) are read by
