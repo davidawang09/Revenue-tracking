@@ -136,7 +136,7 @@
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -635,7 +635,7 @@
     "gov/out/ercot_large_load_monthly.json::queue_snapshots": 7,
     "gov/out/ercot_side_run.json::cases": 5
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -1707,7 +1707,7 @@
     "supply/transformers/inputs/transformers_inputs.json::plant_additions": 12,
     "supply/transformers/inputs/transformers_inputs.json::ratios": 23
    },
-   "last_commit": "2026-12-12",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -1799,7 +1799,7 @@
     "supply/labor/inputs/outside_check_inputs.json::semianalysis.state_peaks": 3,
     "supply/labor/inputs/mechanical_inputs.json::occupations": 3
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2344,7 +2344,7 @@
     "supply/credit/inputs/market_prices.json::sources": 34,
     "supply/credit/inputs/gpu_rent_inputs.json::observed": 7
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2513,7 +2513,7 @@
     "supply/rent/out/rent_balance.json::rent_links": 15,
     "supply/rent/inputs/rent_inputs.json::cases": 5
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2667,7 +2667,7 @@
     "catalog/out/audit_2027_2028.json::tornado": 79,
     "catalog/out/audit_2027_2028.json::rent_2027_2028.links": 15
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2726,7 +2726,7 @@
     "rebuild/out/rebuild_check.json::loops": 3,
     "rebuild/out/rebuild_check.json::dependency_order": 98
    },
-   "last_commit": null,
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2768,7 +2768,7 @@
    "record_counts": {
     "supply/binding_map/out/binding_map.json::chain": 15
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -3033,7 +3033,7 @@
    "record_counts": {
     "model/results/gap_results_v4.json::scenarios": 79
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -3324,7 +3324,7 @@
     "supply/screen/out/shocks.json::cases": 12,
     "supply/screen/out/shocks.json::texas_2028": 2
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
