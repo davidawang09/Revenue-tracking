@@ -38,7 +38,7 @@
    "max_line": null
   }
  ],
- "edge_shares": 678,
+ "edge_shares": 683,
  "edge_shares_by_file": {
   "catalog/out/audit_2027_2028.json": 35,
   "catalog/out/bottleneck_ledger.json": 4,
@@ -49,11 +49,11 @@
   "gov/out/ercot_gis.json": 1,
   "gov/out/ercot_large_load_monthly.json": 2,
   "gov/out/ercot_side_run.json": 7,
-  "gov/out/nerc_margins.json": 33,
+  "gov/out/nerc_margins.json": 34,
   "model/results/gap_results_v4.json": 101,
   "recon/out/capex_guide_reading.json": 1,
   "recon/out/mix_check.json": 8,
-  "recon/out/recon.json": 16,
+  "recon/out/recon.json": 17,
   "sites/out/arrival_base_rates.json": 42,
   "sites/out/nerc_check.json": 1,
   "sites/out/ontime_backtest.json": 8,
@@ -72,14 +72,14 @@
   "supply/dram/out/street_check.json": 2,
   "supply/facility_power/out/facility_power_balance.json": 8,
   "supply/grid/out/grid_balance.json": 2,
-  "supply/grid/out/risks_2029_2030.json": 9,
-  "supply/grid/out/room_2029_2030.json": 11,
+  "supply/grid/out/risks_2029_2030.json": 10,
+  "supply/grid/out/room_2029_2030.json": 14,
   "supply/hbm/out/hbm_balance.json": 5,
   "supply/labor/out/mechanical_check.json": 2,
   "supply/logic_wafers/out/logic_balance.json": 1,
   "supply/money/out/funding_check.json": 7,
   "supply/money/out/money_balance.json": 4,
-  "supply/money/out/money_ladder.json": 22,
+  "supply/money/out/money_ladder.json": 21,
   "supply/optics/out/fiber_check.json": 10,
   "supply/optics/out/fiber_gap_run.json": 22,
   "supply/power_street/out/avgo_check.json": 3,
@@ -97,7 +97,7 @@
   "supply/us_share/out/us_share_balance.json": 15
  },
  "range_lists_with_an_edge_share": 76,
- "candidate_lines": 152,
+ "candidate_lines": 151,
  "candidate_lines_by_doc": {
   "db": 13,
   "ledger": 4,
@@ -105,15 +105,15 @@
   "recon": 7,
   "rent": 7,
   "report": 29,
-  "supply": 53
+  "supply": 52
  },
  "candidate_lines_by_rule": {
   "range": 11,
   "range+series": 1,
   "range+siblings": 1,
   "series": 46,
-  "series+siblings": 16,
-  "siblings": 77
+  "series+siblings": 17,
+  "siblings": 75
  },
  "candidates": [
   {
@@ -5543,6 +5543,43 @@
      ]
     },
     {
+     "rule": "series",
+     "file": "supply/grid/out/risks_2029_2030.json",
+     "path": "/rows[13]/2029/reconciled",
+     "stored": "0.555",
+     "whole_percent": "56%",
+     "how": "half up",
+     "rule_shows": "55.5%",
+     "varies": "[13]",
+     "run": 3
+    },
+    {
+     "rule": "siblings",
+     "file": "supply/grid/out/risks_2029_2030.json",
+     "path": "/rows[13]/2029/reconciled",
+     "stored": "0.555",
+     "whole_percent": "56%",
+     "how": "half up",
+     "rule_shows": "55.5%",
+     "siblings_on_line": [
+      "86",
+      "88"
+     ]
+    },
+    {
+     "rule": "siblings",
+     "file": "supply/grid/out/risks_2029_2030.json",
+     "path": "/rows[13]/2029/reconciled",
+     "stored": "0.555",
+     "whole_percent": "55%",
+     "how": "rounded down",
+     "rule_shows": "55.5%",
+     "siblings_on_line": [
+      "86",
+      "88"
+     ]
+    },
+    {
      "rule": "siblings",
      "file": "supply/grid/out/room_2029_2030.json",
      "path": "/ladders/y2030/points[8]/2029/base_p",
@@ -5638,38 +5675,6 @@
       "47",
       "83",
       "84"
-     ]
-    }
-   ]
-  },
-  {
-   "doc": "supply",
-   "line": 2486,
-   "matches": [
-    {
-     "rule": "siblings",
-     "file": "supply/money/out/money_balance.json",
-     "path": "/ws21_2029_2030/ai_it_share_p50/2029/SpaceX/xAI",
-     "stored": "0.635",
-     "whole_percent": "64%",
-     "how": "half up",
-     "rule_shows": "63.5%",
-     "siblings_on_line": [
-      "45",
-      "79"
-     ]
-    },
-    {
-     "rule": "siblings",
-     "file": "supply/money/out/money_balance.json",
-     "path": "/ws21_2029_2030/ai_it_share_p50/2029/Sovereign, enterprise, other",
-     "stored": "0.645",
-     "whole_percent": "64%",
-     "how": "rounded down",
-     "rule_shows": "64.5%",
-     "siblings_on_line": [
-      "45",
-      "79"
      ]
     }
    ]

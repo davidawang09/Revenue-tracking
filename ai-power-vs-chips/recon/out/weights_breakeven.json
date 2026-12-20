@@ -10,7 +10,7 @@
   "note": "WP97. Our judgment of the weights [E] is not changed here; this file measures how far it must move to turn each year, and what a measured 2027 count would do to it. Readings and moves are [E]."
  },
  "part_a_weights": {
-  "basis": "Reconciled weights; the four groups of four_worlds with the reconciled mix inside each group. a = weight on the slow power worlds (pace_25gw, pace_17gw), b = weight on the money-ample chip worlds (money_x1_3, at_capacity). Exact: the cells are those of model/results/gap_results_v4.json, key recon_grid.",
+  "basis": "Reconciled weights; the four groups of four_worlds with the reconciled mix inside each group. a = weight on the slow power worlds (pace_25gw, pace_17gw), b = weight on the money-ample chip worlds (money_x1_3, at_capacity). Exact: the cells are those of model/results/gap_results_v4.json, key recon_grid (six-decimal copies, raw6).",
   "a_now": 0.35,
   "b_now": 0.45,
   "mix_inside_groups": {
@@ -34,13 +34,13 @@
   },
   "years": {
    "2026": {
-    "p_now": 0.0634,
+    "p_now": 0.0635,
     "lean": "power",
     "corners": {
-     "AC": 0.0789,
-     "AA": 0.0789,
-     "SC": 0.0344,
-     "SA": 0.0344
+     "AC": 0.079,
+     "AA": 0.079,
+     "SC": 0.0347,
+     "SA": 0.0347
     },
     "a_turn_at_b_now": null,
     "b_turn_at_a_now": null,
@@ -137,28 +137,28 @@
       "from": "ours",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.2482,
+      "p_after_full_move": 0.2483,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "gov_pace",
       "points_to_turn": null,
-      "p_after_full_move": 0.0473,
+      "p_after_full_move": 0.0474,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_25gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.0574,
+      "p_after_full_move": 0.0575,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.0518,
+      "p_after_full_move": 0.052,
       "weight_from": 0.35
      }
     ],
@@ -167,21 +167,21 @@
       "from": "ours",
       "to": "low",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "at_capacity",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.45
      }
     ],
@@ -190,112 +190,112 @@
       "from": "sa_like",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.037,
+      "p_after_full_move": 0.0371,
       "weight_from": 0.05
      },
      {
       "from": "sa_like",
       "to": "gov_pace",
       "points_to_turn": null,
-      "p_after_full_move": 0.0347,
+      "p_after_full_move": 0.0348,
       "weight_from": 0.05
      },
      {
       "from": "sa_like",
       "to": "pace_25gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.0361,
+      "p_after_full_move": 0.0362,
       "weight_from": 0.05
      },
      {
       "from": "sa_like",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.0353,
+      "p_after_full_move": 0.0354,
       "weight_from": 0.05
      },
      {
       "from": "ours",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.2482,
+      "p_after_full_move": 0.2483,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "gov_pace",
       "points_to_turn": null,
-      "p_after_full_move": 0.0473,
+      "p_after_full_move": 0.0474,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_25gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.0574,
+      "p_after_full_move": 0.0575,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.0518,
+      "p_after_full_move": 0.052,
       "weight_from": 0.35
      },
      {
       "from": "gov_pace",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.2069,
+      "p_after_full_move": 0.207,
       "weight_from": 0.25
      },
      {
       "from": "gov_pace",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.0749,
+      "p_after_full_move": 0.075,
       "weight_from": 0.25
      },
      {
       "from": "gov_pace",
       "to": "pace_25gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.0706,
+      "p_after_full_move": 0.0707,
       "weight_from": 0.25
      },
      {
       "from": "gov_pace",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.0666,
+      "p_after_full_move": 0.0668,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.1996,
+      "p_after_full_move": 0.1997,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.0676,
+      "p_after_full_move": 0.0677,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "gov_pace",
       "points_to_turn": null,
-      "p_after_full_move": 0.0561,
+      "p_after_full_move": 0.0562,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.0594,
+      "p_after_full_move": 0.0595,
       "weight_from": 0.25
      },
      {
@@ -332,151 +332,151 @@
       "from": "low",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.1
      },
      {
       "from": "low",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.1
      },
      {
       "from": "low",
       "to": "at_capacity",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.1
      },
      {
       "from": "ours",
       "to": "low",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "at_capacity",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.45
      },
      {
       "from": "money_x1_3",
       "to": "low",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.25
      },
      {
       "from": "money_x1_3",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.25
      },
      {
       "from": "money_x1_3",
       "to": "at_capacity",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.25
      },
      {
       "from": "at_capacity",
       "to": "low",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.2
      },
      {
       "from": "at_capacity",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.2
      },
      {
       "from": "at_capacity",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.0634,
+      "p_after_full_move": 0.0635,
       "weight_from": 0.2
      }
     ]
    },
    "2027": {
-    "p_now": 0.4581,
+    "p_now": 0.4582,
     "lean": "power",
     "corners": {
-     "AC": 0.6722,
+     "AC": 0.6723,
      "AA": 0.5632,
-     "SC": 0.1832,
-     "SA": 0.1131
+     "SC": 0.1835,
+     "SA": 0.1129
     },
-    "a_turn_at_b_now": 0.2612,
-    "b_turn_at_a_now": 0.0108,
+    "a_turn_at_b_now": 0.2613,
+    "b_turn_at_a_now": 0.0124,
     "line_50": [
      {
       "b": 0.0,
-      "a": 0.3521
+      "a": 0.3524
      },
      {
       "b": 0.05,
-      "a": 0.3423
+      "a": 0.3426
      },
      {
       "b": 0.1,
-      "a": 0.3325
+      "a": 0.3327
      },
      {
       "b": 0.15,
-      "a": 0.3225
+      "a": 0.3228
      },
      {
       "b": 0.2,
-      "a": 0.3125
+      "a": 0.3127
      },
      {
       "b": 0.25,
-      "a": 0.3024
+      "a": 0.3026
      },
      {
       "b": 0.3,
-      "a": 0.2922
+      "a": 0.2924
      },
      {
       "b": 0.35,
-      "a": 0.282
+      "a": 0.2821
      },
      {
       "b": 0.4,
-      "a": 0.2716
+      "a": 0.2717
      },
      {
       "b": 0.45,
-      "a": 0.2612
+      "a": 0.2613
      },
      {
       "b": 0.5,
-      "a": 0.2507
+      "a": 0.2508
      },
      {
       "b": 0.55,
-      "a": 0.24
+      "a": 0.2401
      },
      {
       "b": 0.6,
-      "a": 0.2293
+      "a": 0.2294
      },
      {
       "b": 0.65,
@@ -504,7 +504,7 @@
      },
      {
       "b": 0.95,
-      "a": 0.1519
+      "a": 0.1518
      },
      {
       "b": 1.0,
@@ -514,14 +514,14 @@
     "smallest_power_move": {
      "from": "pace_17gw",
      "to": "sa_like",
-     "points_to_turn": 4.2101,
+     "points_to_turn": 4.205,
      "p_after_full_move": 0.5576,
      "weight_from": 0.1
     },
     "smallest_chip_move": {
      "from": "money_x1_3",
      "to": "low",
-     "points_to_turn": 21.8396,
+     "points_to_turn": 21.8185,
      "p_after_full_move": 0.5061,
      "weight_from": 0.25
     },
@@ -529,7 +529,7 @@
      {
       "from": "ours",
       "to": "sa_like",
-      "points_to_turn": 13.2966,
+      "points_to_turn": 13.2843,
       "p_after_full_move": 0.5684,
       "weight_from": 0.35
      },
@@ -559,15 +559,15 @@
      {
       "from": "ours",
       "to": "low",
-      "points_to_turn": 33.7178,
-      "p_after_full_move": 0.514,
+      "points_to_turn": 33.7741,
+      "p_after_full_move": 0.5139,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.4277,
+      "p_after_full_move": 0.4276,
       "weight_from": 0.45
      },
      {
@@ -590,7 +590,7 @@
       "from": "sa_like",
       "to": "gov_pace",
       "points_to_turn": null,
-      "p_after_full_move": 0.4312,
+      "p_after_full_move": 0.4313,
       "weight_from": 0.05
      },
      {
@@ -610,7 +610,7 @@
      {
       "from": "ours",
       "to": "sa_like",
-      "points_to_turn": 13.2966,
+      "points_to_turn": 13.2843,
       "p_after_full_move": 0.5684,
       "weight_from": 0.35
      },
@@ -638,15 +638,15 @@
      {
       "from": "gov_pace",
       "to": "sa_like",
-      "points_to_turn": 7.7875,
+      "points_to_turn": 7.777,
       "p_after_full_move": 0.5926,
       "weight_from": 0.25
      },
      {
       "from": "gov_pace",
       "to": "ours",
-      "points_to_turn": 18.796,
-      "p_after_full_move": 0.5138,
+      "points_to_turn": 18.7591,
+      "p_after_full_move": 0.5139,
       "weight_from": 0.25
      },
      {
@@ -660,27 +660,27 @@
       "from": "gov_pace",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.3439,
+      "p_after_full_move": 0.344,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "sa_like",
-      "points_to_turn": 5.3067,
-      "p_after_full_move": 0.6554,
+      "points_to_turn": 5.2999,
+      "p_after_full_move": 0.6555,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "ours",
-      "points_to_turn": 8.8312,
-      "p_after_full_move": 0.5767,
+      "points_to_turn": 8.818,
+      "p_after_full_move": 0.5768,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "gov_pace",
-      "points_to_turn": 16.6577,
+      "points_to_turn": 16.6398,
       "p_after_full_move": 0.521,
       "weight_from": 0.25
      },
@@ -688,28 +688,28 @@
       "from": "pace_25gw",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.4067,
+      "p_after_full_move": 0.4068,
       "weight_from": 0.25
      },
      {
       "from": "pace_17gw",
       "to": "sa_like",
-      "points_to_turn": 4.2101,
+      "points_to_turn": 4.205,
       "p_after_full_move": 0.5576,
       "weight_from": 0.1
      },
      {
       "from": "pace_17gw",
       "to": "ours",
-      "points_to_turn": 6.1607,
-      "p_after_full_move": 0.5261,
+      "points_to_turn": 6.1525,
+      "p_after_full_move": 0.5262,
       "weight_from": 0.1
      },
      {
       "from": "pace_17gw",
       "to": "gov_pace",
-      "points_to_turn": 9.1646,
-      "p_after_full_move": 0.5038,
+      "points_to_turn": 9.1551,
+      "p_after_full_move": 0.5039,
       "weight_from": 0.1
      },
      {
@@ -725,14 +725,14 @@
       "from": "low",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.4457,
+      "p_after_full_move": 0.4458,
       "weight_from": 0.1
      },
      {
       "from": "low",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.4389,
+      "p_after_full_move": 0.439,
       "weight_from": 0.1
      },
      {
@@ -745,15 +745,15 @@
      {
       "from": "ours",
       "to": "low",
-      "points_to_turn": 33.7178,
-      "p_after_full_move": 0.514,
+      "points_to_turn": 33.7741,
+      "p_after_full_move": 0.5139,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.4277,
+      "p_after_full_move": 0.4276,
       "weight_from": 0.45
      },
      {
@@ -766,7 +766,7 @@
      {
       "from": "money_x1_3",
       "to": "low",
-      "points_to_turn": 21.8396,
+      "points_to_turn": 21.8185,
       "p_after_full_move": 0.5061,
       "weight_from": 0.25
      },
@@ -774,7 +774,7 @@
       "from": "money_x1_3",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.475,
+      "p_after_full_move": 0.4751,
       "weight_from": 0.25
      },
      {
@@ -788,14 +788,14 @@
       "from": "at_capacity",
       "to": "low",
       "points_to_turn": null,
-      "p_after_full_move": 0.4988,
+      "p_after_full_move": 0.4989,
       "weight_from": 0.2
      },
      {
       "from": "at_capacity",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.474,
+      "p_after_full_move": 0.4741,
       "weight_from": 0.2
      },
      {
@@ -811,21 +811,21 @@
     "p_now": 0.5688,
     "lean": "chips",
     "corners": {
-     "AC": 0.8979,
-     "AA": 0.6718,
-     "SC": 0.2231,
+     "AC": 0.8976,
+     "AA": 0.6719,
+     "SC": 0.2234,
      "SA": 0.053
     },
     "a_turn_at_b_now": 0.4559,
-    "b_turn_at_a_now": 0.7832,
+    "b_turn_at_a_now": 0.7833,
     "line_50": [
      {
       "b": 0.0,
-      "a": 0.5896
+      "a": 0.5897
      },
      {
       "b": 0.05,
-      "a": 0.5752
+      "a": 0.5753
      },
      {
       "b": 0.1,
@@ -837,7 +837,7 @@
      },
      {
       "b": 0.2,
-      "a": 0.5314
+      "a": 0.5315
      },
      {
       "b": 0.25,
@@ -881,7 +881,7 @@
      },
      {
       "b": 0.75,
-      "a": 0.3608
+      "a": 0.3609
      },
      {
       "b": 0.8,
@@ -889,7 +889,7 @@
      },
      {
       "b": 0.85,
-      "a": 0.328
+      "a": 0.3281
      },
      {
       "b": 0.9,
@@ -897,24 +897,24 @@
      },
      {
       "b": 0.95,
-      "a": 0.2946
+      "a": 0.2947
      },
      {
       "b": 1.0,
-      "a": 0.2777
+      "a": 0.2778
      }
     ],
     "smallest_power_move": {
      "from": "ours",
      "to": "pace_17gw",
-     "points_to_turn": 8.3799,
+     "points_to_turn": 8.3792,
      "p_after_full_move": 0.2815,
      "weight_from": 0.35
     },
     "smallest_chip_move": {
      "from": "ours",
      "to": "at_capacity",
-     "points_to_turn": 28.4865,
+     "points_to_turn": 28.4798,
      "p_after_full_move": 0.4601,
      "weight_from": 0.45
     },
@@ -936,14 +936,14 @@
      {
       "from": "ours",
       "to": "pace_25gw",
-      "points_to_turn": 11.009,
-      "p_after_full_move": 0.3501,
+      "points_to_turn": 11.0115,
+      "p_after_full_move": 0.3502,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_17gw",
-      "points_to_turn": 8.3799,
+      "points_to_turn": 8.3792,
       "p_after_full_move": 0.2815,
       "weight_from": 0.35
      }
@@ -953,20 +953,20 @@
       "from": "ours",
       "to": "low",
       "points_to_turn": null,
-      "p_after_full_move": 0.5724,
+      "p_after_full_move": 0.5723,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "money_x1_3",
-      "points_to_turn": 39.1325,
+      "points_to_turn": 39.1597,
       "p_after_full_move": 0.4897,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "at_capacity",
-      "points_to_turn": 28.4865,
+      "points_to_turn": 28.4798,
       "p_after_full_move": 0.4601,
       "weight_from": 0.45
      }
@@ -976,14 +976,14 @@
       "from": "sa_like",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.5602,
+      "p_after_full_move": 0.5601,
       "weight_from": 0.05
      },
      {
       "from": "sa_like",
       "to": "gov_pace",
       "points_to_turn": null,
-      "p_after_full_move": 0.5544,
+      "p_after_full_move": 0.5543,
       "weight_from": 0.05
      },
      {
@@ -1017,14 +1017,14 @@
      {
       "from": "ours",
       "to": "pace_25gw",
-      "points_to_turn": 11.009,
-      "p_after_full_move": 0.3501,
+      "points_to_turn": 11.0115,
+      "p_after_full_move": 0.3502,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_17gw",
-      "points_to_turn": 8.3799,
+      "points_to_turn": 8.3792,
       "p_after_full_move": 0.2815,
       "weight_from": 0.35
      },
@@ -1039,49 +1039,49 @@
       "from": "gov_pace",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.5978,
+      "p_after_full_move": 0.5977,
       "weight_from": 0.25
      },
      {
       "from": "gov_pace",
       "to": "pace_25gw",
-      "points_to_turn": 13.5144,
-      "p_after_full_move": 0.4415,
+      "points_to_turn": 13.5196,
+      "p_after_full_move": 0.4416,
       "weight_from": 0.25
      },
      {
       "from": "gov_pace",
       "to": "pace_17gw",
-      "points_to_turn": 9.7568,
-      "p_after_full_move": 0.3925,
+      "points_to_turn": 9.7564,
+      "p_after_full_move": 0.3926,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.7682,
+      "p_after_full_move": 0.7681,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.725,
+      "p_after_full_move": 0.7249,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "gov_pace",
       "points_to_turn": null,
-      "p_after_full_move": 0.6961,
+      "p_after_full_move": 0.6959,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.5198,
+      "p_after_full_move": 0.5197,
       "weight_from": 0.25
      },
      {
@@ -1095,7 +1095,7 @@
       "from": "pace_17gw",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.6509,
+      "p_after_full_move": 0.6508,
       "weight_from": 0.1
      },
      {
@@ -1132,27 +1132,27 @@
       "from": "low",
       "to": "at_capacity",
       "points_to_turn": null,
-      "p_after_full_move": 0.5439,
+      "p_after_full_move": 0.5438,
       "weight_from": 0.1
      },
      {
       "from": "ours",
       "to": "low",
       "points_to_turn": null,
-      "p_after_full_move": 0.5724,
+      "p_after_full_move": 0.5723,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "money_x1_3",
-      "points_to_turn": 39.1325,
+      "points_to_turn": 39.1597,
       "p_after_full_move": 0.4897,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "at_capacity",
-      "points_to_turn": 28.4865,
+      "points_to_turn": 28.4798,
       "p_after_full_move": 0.4601,
       "weight_from": 0.45
      },
@@ -1174,7 +1174,7 @@
       "from": "money_x1_3",
       "to": "at_capacity",
       "points_to_turn": null,
-      "p_after_full_move": 0.5524,
+      "p_after_full_move": 0.5523,
       "weight_from": 0.25
      },
      {
@@ -1204,49 +1204,49 @@
     "p_now": 0.5841,
     "lean": "chips",
     "corners": {
-     "AC": 0.8861,
+     "AC": 0.8862,
      "AA": 0.6819,
-     "SC": 0.2772,
-     "SA": 0.0918
+     "SC": 0.2769,
+     "SA": 0.0919
     },
     "a_turn_at_b_now": 0.49,
     "b_turn_at_a_now": 0.8755,
     "line_50": [
      {
       "b": 0.0,
-      "a": 0.6341
+      "a": 0.6339
      },
      {
       "b": 0.05,
-      "a": 0.6183
+      "a": 0.6181
      },
      {
       "b": 0.1,
-      "a": 0.6025
+      "a": 0.6022
      },
      {
       "b": 0.15,
-      "a": 0.5866
+      "a": 0.5864
      },
      {
       "b": 0.2,
-      "a": 0.5706
+      "a": 0.5704
      },
      {
       "b": 0.25,
-      "a": 0.5546
+      "a": 0.5544
      },
      {
       "b": 0.3,
-      "a": 0.5385
+      "a": 0.5384
      },
      {
       "b": 0.35,
-      "a": 0.5224
+      "a": 0.5223
      },
      {
       "b": 0.4,
-      "a": 0.5063
+      "a": 0.5062
      },
      {
       "b": 0.45,
@@ -1254,11 +1254,11 @@
      },
      {
       "b": 0.5,
-      "a": 0.4738
+      "a": 0.4737
      },
      {
       "b": 0.55,
-      "a": 0.4575
+      "a": 0.4574
      },
      {
       "b": 0.6,
@@ -1300,15 +1300,15 @@
     "smallest_power_move": {
      "from": "ours",
      "to": "pace_17gw",
-     "points_to_turn": 10.5525,
-     "p_after_full_move": 0.3052,
+     "points_to_turn": 10.5465,
+     "p_after_full_move": 0.3051,
      "weight_from": 0.35
     },
     "smallest_chip_move": {
      "from": "ours",
      "to": "at_capacity",
-     "points_to_turn": 36.2468,
-     "p_after_full_move": 0.4797,
+     "points_to_turn": 36.2805,
+     "p_after_full_move": 0.4798,
      "weight_from": 0.45
     },
     "power_moves_from_ours": [
@@ -1329,15 +1329,15 @@
      {
       "from": "ours",
       "to": "pace_25gw",
-      "points_to_turn": 15.4781,
+      "points_to_turn": 15.4713,
       "p_after_full_move": 0.3939,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_17gw",
-      "points_to_turn": 10.5525,
-      "p_after_full_move": 0.3052,
+      "points_to_turn": 10.5465,
+      "p_after_full_move": 0.3051,
       "weight_from": 0.35
      }
     ],
@@ -1353,14 +1353,14 @@
       "from": "ours",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.5087,
+      "p_after_full_move": 0.5086,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "at_capacity",
-      "points_to_turn": 36.2468,
-      "p_after_full_move": 0.4797,
+      "points_to_turn": 36.2805,
+      "p_after_full_move": 0.4798,
       "weight_from": 0.45
      }
     ],
@@ -1383,14 +1383,14 @@
       "from": "sa_like",
       "to": "pace_25gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.5475,
+      "p_after_full_move": 0.5474,
       "weight_from": 0.05
      },
      {
       "from": "sa_like",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.5348,
+      "p_after_full_move": 0.5347,
       "weight_from": 0.05
      },
      {
@@ -1410,22 +1410,22 @@
      {
       "from": "ours",
       "to": "pace_25gw",
-      "points_to_turn": 15.4781,
+      "points_to_turn": 15.4713,
       "p_after_full_move": 0.3939,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_17gw",
-      "points_to_turn": 10.5525,
-      "p_after_full_move": 0.3052,
+      "points_to_turn": 10.5465,
+      "p_after_full_move": 0.3051,
       "weight_from": 0.35
      },
      {
       "from": "gov_pace",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.6509,
+      "p_after_full_move": 0.6508,
       "weight_from": 0.25
      },
      {
@@ -1438,15 +1438,15 @@
      {
       "from": "gov_pace",
       "to": "pace_25gw",
-      "points_to_turn": 18.0592,
-      "p_after_full_move": 0.4677,
+      "points_to_turn": 18.0469,
+      "p_after_full_move": 0.4676,
       "weight_from": 0.25
      },
      {
       "from": "gov_pace",
       "to": "pace_17gw",
-      "points_to_turn": 11.6917,
-      "p_after_full_move": 0.4043,
+      "points_to_turn": 11.6831,
+      "p_after_full_move": 0.4042,
       "weight_from": 0.25
      },
      {
@@ -1474,7 +1474,7 @@
       "from": "pace_25gw",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.5207,
+      "p_after_full_move": 0.5206,
       "weight_from": 0.25
      },
      {
@@ -1502,7 +1502,7 @@
       "from": "pace_17gw",
       "to": "pace_25gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.6095,
+      "p_after_full_move": 0.6094,
       "weight_from": 0.1
      }
     ],
@@ -1518,7 +1518,7 @@
       "from": "low",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.5666,
+      "p_after_full_move": 0.5665,
       "weight_from": 0.1
      },
      {
@@ -1539,14 +1539,14 @@
       "from": "ours",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.5087,
+      "p_after_full_move": 0.5086,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "at_capacity",
-      "points_to_turn": 36.2468,
-      "p_after_full_move": 0.4797,
+      "points_to_turn": 36.2805,
+      "p_after_full_move": 0.4798,
       "weight_from": 0.45
      },
      {
@@ -1567,28 +1567,28 @@
       "from": "money_x1_3",
       "to": "at_capacity",
       "points_to_turn": null,
-      "p_after_full_move": 0.568,
+      "p_after_full_move": 0.5681,
       "weight_from": 0.25
      },
      {
       "from": "at_capacity",
       "to": "low",
       "points_to_turn": null,
-      "p_after_full_move": 0.6321,
+      "p_after_full_move": 0.632,
       "weight_from": 0.2
      },
      {
       "from": "at_capacity",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.6305,
+      "p_after_full_move": 0.6304,
       "weight_from": 0.2
      },
      {
       "from": "at_capacity",
       "to": "money_x1_3",
       "points_to_turn": null,
-      "p_after_full_move": 0.597,
+      "p_after_full_move": 0.5969,
       "weight_from": 0.2
      }
     ]
@@ -1597,21 +1597,21 @@
     "p_now": 0.5503,
     "lean": "chips",
     "corners": {
-     "AC": 0.8156,
-     "AA": 0.6225,
-     "SC": 0.2926,
+     "AC": 0.8154,
+     "AA": 0.6224,
+     "SC": 0.2928,
      "SA": 0.1293
     },
-    "a_turn_at_b_now": 0.4488,
-    "b_turn_at_a_now": 0.7255,
+    "a_turn_at_b_now": 0.4487,
+    "b_turn_at_a_now": 0.7252,
     "line_50": [
      {
       "b": 0.0,
-      "a": 0.6034
+      "a": 0.6035
      },
      {
       "b": 0.05,
-      "a": 0.5866
+      "a": 0.5867
      },
      {
       "b": 0.1,
@@ -1639,31 +1639,31 @@
      },
      {
       "b": 0.4,
-      "a": 0.4664
+      "a": 0.4663
      },
      {
       "b": 0.45,
-      "a": 0.4488
+      "a": 0.4487
      },
      {
       "b": 0.5,
-      "a": 0.4311
+      "a": 0.431
      },
      {
       "b": 0.55,
-      "a": 0.4133
+      "a": 0.4132
      },
      {
       "b": 0.6,
-      "a": 0.3954
+      "a": 0.3953
      },
      {
       "b": 0.65,
-      "a": 0.3774
+      "a": 0.3773
      },
      {
       "b": 0.7,
-      "a": 0.3593
+      "a": 0.3592
      },
      {
       "b": 0.75,
@@ -1671,37 +1671,37 @@
      },
      {
       "b": 0.8,
-      "a": 0.3227
+      "a": 0.3226
      },
      {
       "b": 0.85,
-      "a": 0.3043
+      "a": 0.3042
      },
      {
       "b": 0.9,
-      "a": 0.2857
+      "a": 0.2856
      },
      {
       "b": 0.95,
-      "a": 0.2671
+      "a": 0.267
      },
      {
       "b": 1.0,
-      "a": 0.2483
+      "a": 0.2482
      }
     ],
     "smallest_power_move": {
      "from": "ours",
      "to": "pace_17gw",
-     "points_to_turn": 6.9824,
+     "points_to_turn": 6.9756,
      "p_after_full_move": 0.298,
      "weight_from": 0.35
     },
     "smallest_chip_move": {
      "from": "ours",
      "to": "at_capacity",
-     "points_to_turn": 23.8939,
-     "p_after_full_move": 0.4555,
+     "points_to_turn": 23.8481,
+     "p_after_full_move": 0.4554,
      "weight_from": 0.45
     },
     "power_moves_from_ours": [
@@ -1709,27 +1709,27 @@
       "from": "ours",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.6372,
+      "p_after_full_move": 0.6371,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "gov_pace",
       "points_to_turn": null,
-      "p_after_full_move": 0.5181,
+      "p_after_full_move": 0.5179,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_25gw",
-      "points_to_turn": 11.2362,
-      "p_after_full_move": 0.3936,
+      "points_to_turn": 11.229,
+      "p_after_full_move": 0.3935,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_17gw",
-      "points_to_turn": 6.9824,
+      "points_to_turn": 6.9756,
       "p_after_full_move": 0.298,
       "weight_from": 0.35
      }
@@ -1739,21 +1739,21 @@
       "from": "ours",
       "to": "low",
       "points_to_turn": null,
-      "p_after_full_move": 0.5538,
+      "p_after_full_move": 0.5537,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "money_x1_3",
-      "points_to_turn": 31.8863,
+      "points_to_turn": 31.892,
       "p_after_full_move": 0.4793,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "at_capacity",
-      "points_to_turn": 23.8939,
-      "p_after_full_move": 0.4555,
+      "points_to_turn": 23.8481,
+      "p_after_full_move": 0.4554,
       "weight_from": 0.45
      }
     ],
@@ -1783,34 +1783,34 @@
       "from": "sa_like",
       "to": "pace_17gw",
       "points_to_turn": null,
-      "p_after_full_move": 0.5019,
+      "p_after_full_move": 0.5018,
       "weight_from": 0.05
      },
      {
       "from": "ours",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.6372,
+      "p_after_full_move": 0.6371,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "gov_pace",
       "points_to_turn": null,
-      "p_after_full_move": 0.5181,
+      "p_after_full_move": 0.5179,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_25gw",
-      "points_to_turn": 11.2362,
-      "p_after_full_move": 0.3936,
+      "points_to_turn": 11.229,
+      "p_after_full_move": 0.3935,
       "weight_from": 0.35
      },
      {
       "from": "ours",
       "to": "pace_17gw",
-      "points_to_turn": 6.9824,
+      "points_to_turn": 6.9756,
       "p_after_full_move": 0.298,
       "weight_from": 0.35
      },
@@ -1825,49 +1825,49 @@
       "from": "gov_pace",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.5733,
+      "p_after_full_move": 0.5734,
       "weight_from": 0.25
      },
      {
       "from": "gov_pace",
       "to": "pace_25gw",
-      "points_to_turn": 14.1403,
-      "p_after_full_move": 0.4613,
+      "points_to_turn": 14.15,
+      "p_after_full_move": 0.4614,
       "weight_from": 0.25
      },
      {
       "from": "gov_pace",
       "to": "pace_17gw",
-      "points_to_turn": 8.0039,
-      "p_after_full_move": 0.3931,
+      "points_to_turn": 8.0016,
+      "p_after_full_move": 0.3932,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "sa_like",
       "points_to_turn": null,
-      "p_after_full_move": 0.7243,
+      "p_after_full_move": 0.7242,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.6623,
+      "p_after_full_move": 0.6622,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "gov_pace",
       "points_to_turn": null,
-      "p_after_full_move": 0.6393,
+      "p_after_full_move": 0.6391,
       "weight_from": 0.25
      },
      {
       "from": "pace_25gw",
       "to": "pace_17gw",
-      "points_to_turn": 18.4436,
-      "p_after_full_move": 0.4821,
+      "points_to_turn": 18.4152,
+      "p_after_full_move": 0.482,
       "weight_from": 0.25
      },
      {
@@ -1888,7 +1888,7 @@
       "from": "pace_17gw",
       "to": "gov_pace",
       "points_to_turn": null,
-      "p_after_full_move": 0.6132,
+      "p_after_full_move": 0.6131,
       "weight_from": 0.1
      },
      {
@@ -1904,7 +1904,7 @@
       "from": "low",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.5496,
+      "p_after_full_move": 0.5495,
       "weight_from": 0.1
      },
      {
@@ -1918,49 +1918,49 @@
       "from": "low",
       "to": "at_capacity",
       "points_to_turn": null,
-      "p_after_full_move": 0.5285,
+      "p_after_full_move": 0.5284,
       "weight_from": 0.1
      },
      {
       "from": "ours",
       "to": "low",
       "points_to_turn": null,
-      "p_after_full_move": 0.5538,
+      "p_after_full_move": 0.5537,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "money_x1_3",
-      "points_to_turn": 31.8863,
+      "points_to_turn": 31.892,
       "p_after_full_move": 0.4793,
       "weight_from": 0.45
      },
      {
       "from": "ours",
       "to": "at_capacity",
-      "points_to_turn": 23.8939,
-      "p_after_full_move": 0.4555,
+      "points_to_turn": 23.8481,
+      "p_after_full_move": 0.4554,
       "weight_from": 0.45
      },
      {
       "from": "money_x1_3",
       "to": "low",
       "points_to_turn": null,
-      "p_after_full_move": 0.5917,
+      "p_after_full_move": 0.5916,
       "weight_from": 0.25
      },
      {
       "from": "money_x1_3",
       "to": "ours",
       "points_to_turn": null,
-      "p_after_full_move": 0.5898,
+      "p_after_full_move": 0.5897,
       "weight_from": 0.25
      },
      {
       "from": "money_x1_3",
       "to": "at_capacity",
       "points_to_turn": null,
-      "p_after_full_move": 0.5371,
+      "p_after_full_move": 0.537,
       "weight_from": 0.25
      },
      {
@@ -1992,19 +1992,19 @@
     "a": 0.0,
     "b": 0.0,
     "p_chips_bind": {
-     "2026": 0.0422,
-     "2027": 0.6451,
-     "2028": 0.8982,
-     "2029": 0.8823,
-     "2030": 0.8083
+     "2026": 0.0423,
+     "2027": 0.6453,
+     "2028": 0.8978,
+     "2029": 0.8824,
+     "2030": 0.8081
     }
    },
    "reconciled": {
     "a": 0.35,
     "b": 0.45,
     "p_chips_bind": {
-     "2026": 0.0634,
-     "2027": 0.4581,
+     "2026": 0.0635,
+     "2027": 0.4582,
      "2028": 0.5688,
      "2029": 0.5841,
      "2030": 0.5503
@@ -2014,22 +2014,22 @@
     "a": 0.6,
     "b": 0.7,
     "p_chips_bind": {
-     "2026": 0.0816,
-     "2027": 0.309,
+     "2026": 0.0818,
+     "2027": 0.3089,
      "2028": 0.3494,
      "2029": 0.3826,
-     "2030": 0.3774
+     "2030": 0.3773
     }
    },
    "equal_weights": {
     "a": 0.4,
     "b": 0.5,
     "p_chips_bind": {
-     "2026": 0.1424,
+     "2026": 0.1425,
      "2027": 0.4831,
      "2028": 0.5419,
-     "2029": 0.5564,
-     "2030": 0.5356
+     "2029": 0.5563,
+     "2030": 0.5355
     }
    }
   }
@@ -2075,22 +2075,22 @@
    },
    "world_level_turn": {
     "0.10": {
-     "2027": 28.0096,
-     "2028": 21.9103,
-     "2029": 21.1482,
-     "2030": 22.024
+     "2027": 28.0054,
+     "2028": 21.91,
+     "2029": 21.1491,
+     "2030": 22.0257
     },
     "0.15": {
-     "2027": 28.4075,
-     "2028": 21.5849,
-     "2029": 20.7601,
-     "2030": 21.7791
+     "2027": 28.403,
+     "2028": 21.5847,
+     "2029": 20.7613,
+     "2030": 21.781
     },
     "0.25": {
-     "2027": 29.3953,
+     "2027": 29.3897,
      "2028": 20.6265,
-     "2029": 19.6047,
-     "2030": 21.0305
+     "2029": 19.6064,
+     "2030": 21.0331
     }
    },
    "rows": {

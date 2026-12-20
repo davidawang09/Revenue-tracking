@@ -792,8 +792,8 @@
       4.2
      ],
      "base_p": 0.712,
-     "inside_view": 0.6451,
-     "reconciled": 0.4581
+     "inside_view": 0.6453,
+     "reconciled": 0.4582
     },
     "2028": {
      "grid": [
@@ -822,7 +822,7 @@
       -1.2
      ],
      "base_p": 0.924,
-     "inside_view": 0.8982,
+     "inside_view": 0.8978,
      "reconciled": 0.5688
     }
    },
@@ -859,7 +859,7 @@
       5.2
      ],
      "base_p": 0.65,
-     "inside_view": 0.5816,
+     "inside_view": 0.5814,
      "reconciled": 0.4072
     },
     "2028": {
@@ -889,8 +889,8 @@
       -0.4
      ],
      "base_p": 0.91,
-     "inside_view": 0.8821,
-     "reconciled": 0.5489
+     "inside_view": 0.8817,
+     "reconciled": 0.5487
     }
    }
   ],
@@ -898,12 +898,12 @@
    "2027": {
     "base_p": 0.712,
     "inside_view": 0.645,
-    "reconciled": 0.4579425
+    "reconciled": 0.458
    },
    "2028": {
     "base_p": 0.924,
     "inside_view": 0.898,
-    "reconciled": 0.56887
+    "reconciled": 0.569
    }
   },
   "note": "The cut is a grid multiplier for 2027 and 2028 on the model's own draws (all 20 worlds of the reconciliation; a world with its own power path has that path cut). Break-even power for 2027 and the slip that makes power the limit: sites/out/site_ledger.json, evidence_2027.breakeven."

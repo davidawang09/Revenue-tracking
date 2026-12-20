@@ -1,8 +1,8 @@
 # Edge-share scan (WP110)
 
-Stored shares on a whole-percent rounding edge: 678 in 55 files. Candidate doc lines: 152.
+Stored shares on a whole-percent rounding edge: 683 in 55 files. Candidate doc lines: 151.
 
-A line counts under the sibling rule when it holds the share's whole percent and, within 160 characters, the whole percents of at least two other shares of the same object or list; under the series rule when its percent figures hold 3 or more members of the share's series (the same path with one part varying) in a row, in key order; under the range rule when it shows a P10-P90 range of a stored list of three rising shares (76 such lists hold an edge share) with the edge member shown as a whole percent. By rule: range 11, range+series 1, range+siblings 1, series 46, series+siblings 16, siblings 77. Read each line by hand: a line in a dated change log, or a number that is a different quantity, is not a break of the rule. No doc text is copied here.
+A line counts under the sibling rule when it holds the share's whole percent and, within 160 characters, the whole percents of at least two other shares of the same object or list; under the series rule when its percent figures hold 3 or more members of the share's series (the same path with one part varying) in a row, in key order; under the range rule when it shows a P10-P90 range of a stored list of three rising shares (76 such lists hold an edge share) with the edge member shown as a whole percent. By rule: range 11, range+series 1, range+siblings 1, series 46, series+siblings 17, siblings 75. Read each line by hand: a line in a dated change log, or a number that is a different quantity, is not a break of the rule. No doc text is copied here.
 
 | Doc | Line | Rule | File | Path | Stored | Whole percent | How | The rule shows |
 |---|---|---|---|---|---|---|---|---|
@@ -337,15 +337,13 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | supply | 2484 | siblings | sites/out/site_ledger.json | /evidence_2028/texas/freeze_cases[2]/chance_chips_limit/chips_at_capacity | 0.555 | 55% | rounded down | 55.5% |
 | supply | 2484 | siblings | sites/out/texas_freeze_2028.json | /cases[2]/chips_at_capacity_p | 0.555 | 56% | half up | 55.5% |
 | supply | 2484 | siblings | sites/out/texas_freeze_2028.json | /cases[2]/chips_at_capacity_p | 0.555 | 55% | rounded down | 55.5% |
-| supply | 2484 | siblings | supply/grid/out/room_2029_2030.json | /ladders/y2030/points[8]/2029/base_p | 0.875 | 88% | half up | 87.5% |
+| supply | 2484 | series | supply/grid/out/risks_2029_2030.json | /rows[13]/2029/reconciled | 0.555 | 56% | half up | 55.5% |
 | supply | 2485 | siblings | model/results/gap_results_v4.json | /weighted_v4_4/2028 | 0.825 | 83% | half up | 82.5% |
 | supply | 2485 | siblings | model/results/gap_results_v4.json | /weighted_v4_2/2029 | 0.855 | 85% | rounded down | 85.5% |
 | supply | 2485 | siblings | model/results/gap_results_v4.json | /weighted_v4_1/2027 | 0.565 | 57% | half up | 56.5% |
 | supply | 2485 | siblings | model/results/gap_results_v4.json | /weighted_v4_1/2028 | 0.835 | 84% | half up | 83.5% |
 | supply | 2485 | siblings | model/results/gap_results_v4.json | /weighted_v4_1/2028 | 0.835 | 83% | rounded down | 83.5% |
 | supply | 2485 | siblings | sites/out/arrival_base_rates.json | /cases[1]/2028/p_year/money_x1_3 | 0.575 | 57% | rounded down | 57.5% |
-| supply | 2486 | siblings | supply/money/out/money_balance.json | /ws21_2029_2030/ai_it_share_p50/2029/SpaceX/xAI | 0.635 | 64% | half up | 63.5% |
-| supply | 2486 | siblings | supply/money/out/money_balance.json | /ws21_2029_2030/ai_it_share_p50/2029/Sovereign, enterprise, other | 0.645 | 64% | rounded down | 64.5% |
 | supply | 2557 | range (P90) | recon/out/recon.json | /chip_ceilings/vendor_lens/years/2027/total/vendor_ai_revenue_growth_p10_p50_p90 | 0.915 | 92% | half up | 91.5% |
 | supply | 2557 | range (P90) | supply/money/out/money_balance.json | /vendor_lens/years/2027/total/vendor_ai_revenue_growth_p10_p50_p90 | 0.915 | 92% | half up | 91.5% |
 | supply | 2689 | siblings | sites/out/arrival_base_rates.json | /cases[3]/2027/p_counting_stocks/low | 0.235 | 24% | half up | 23.5% |

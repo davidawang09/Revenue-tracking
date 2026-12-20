@@ -265,6 +265,8 @@ assert len(cutl) == 1, "gap_model_v4.py changed: find the scenario loop"
 ns = {"__file__": MODEL, "__name__": "gap_model_head"}
 exec(compile("\n".join(src[:cutl[0]]), MODEL, "exec"), ns)
 simulate, summarize, variant, BASE = ns["simulate"], ns["summarize"], ns["variant"], ns["BASE"]
+_rawv = lambda x, _r=ns["raw"], _s=ns["hset"]: _s(float(_r(x)), 6)   # WP111: a run share at six decimals, as the gap
+#   model stores it for the reconciliation (raw6); weight these, then round once
 assert ns["YEARS"][2] == 2028 and ns["YEARS"][3] == 2029 and ns["YEARS"][4] == 2030
 CI = ns["CI"]; RPM = ns["RECON_PM"]; scen = ns["scen"]
 _rm = {k: v for k, v in CI["recon_money"].items() if k != "basis"}
@@ -276,8 +278,9 @@ CW = {"low": dict(chip27=tuple(CI["low_2027"]["chip27"]), chip28=tuple(CI["low_2
 assert list(PW) == ns["RECON_GRID"]["power_worlds"] and list(CW) == ns["RECON_GRID"]["chip_worlds"], "the worlds changed in the model"
 W = {k: DB["weights"][k] for k in ("inside_view", "reconciled")}
 HY = (2028, 2029, 2030); VIEWS = ("base_p", "inside_view", "reconciled")
+# WP111: the reconciled baseline is the stored blend (rounded once from raw), not a sum of the four worlds' 3-decimal stores
 stored = {str(y): dict(base_p=G["base"][y - 2026]["p_chips_bind"], inside_view=G["weighted"][str(y)],
-                       reconciled=sum(w["p_world"] * w["p_chips_bind"][str(y)] for w in RC["four_worlds"]["sets"]["reconciled"])) for y in HY}
+                       reconciled=RC["blends"]["reconciled"]["p_chips_bind"][str(y)]) for y in HY}
 grid_p50 = {y: G["base"][y - 2026]["grid"][1] for y in HY}
 def kw_for(pk, mm):
     kw = dict(pk); v = list(kw.get("grid_mult", BASE["grid_mult"]))
@@ -295,7 +298,7 @@ def run(cut):
     for y in HY:
         t = y - 2026
         res[str(y)] = dict(cut_gw=r(cut.get(y, 0.0), 4), total_on=b[t]["total_on"], base_p=b[t]["p_chips_bind"],
-                           **{wn: r(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)][t]["p_chips_bind"] for p in wt["power"] for ch in wt["chips"]), 4)
+                           **{wn: r(sum(wt["power"][p] * wt["chips"][ch] * _rawv(cells[(p, ch)][t]["p_chips_bind"]) for p in wt["power"] for ch in wt["chips"]), 4)
                               for wn, wt in W.items()})
     return res
 base = run({})

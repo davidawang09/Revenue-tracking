@@ -300,14 +300,14 @@ Ours: 695 / 818 / 1012 TWh. Energy forecasts test how hard the chips run, not ho
 | inside_view | 64.5% | 90% | 88% | 81% | 64% | 6% | 30% | 142 |
 | reconciled | 46% | 57% | 58% | 55% | 36.5% | 33.5% | 30% | 137 |
 | outside_view | 31% | 35% | 38% | 38% | 22% | 55% | 24% | 128 |
-| equal_weights | 48% | 54% | 56% | 54% | 40% | 38% | 22% | 133 |
+| equal_weights | 48% | 54% | 56% | 53.5% | 40% | 38% | 22% | 133 |
 
 The same weights when the two sides move together (a world with more chips also has more power). Link = correlation between the power path and the chip path; 0 is the table above.
 
 | Weights | Link | P(chips bind) 2027 | 2028 | 2029 | 2030 | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | P(neither) | Energized 2026-2030, mean GW |
 |---|---|---|---|---|---|---|---|---|---|
 | reconciled | 0.3 | 46% | 57% | 58% | 55% | 36% | 33% | 31% | 138 |
-| reconciled | 0.5 | 45.5% | 57% | 58.5% | 55% | 35% | 32.5% | 33% | 139 |
+| reconciled | 0.5 | 45.5% | 57% | 58% | 55% | 35% | 32.5% | 33% | 139 |
 | reconciled | 0.7 | 45% | 57% | 59% | 55% | 34% | 31% | 35% | 140 |
 | outside_view | 0.3 | 31% | 34% | 38% | 37% | 21% | 55% | 24% | 129 |
 | outside_view | 0.5 | 30% | 33% | 37% | 37% | 20% | 55.5% | 25% | 130 |
@@ -317,19 +317,19 @@ The 20 worlds grouped into four (reconciled weights). Power arrives = our path, 
 
 | World | Probability | P(chips bind) 2027 | 2028 | 2030 | Power-on 2028, GW | US chips 2028, GW | P(idle power > 20 GW, end-2030) | P(idle chips > 20 GW, end-2030) | Energized 2026-2030, GW |
 |---|---|---|---|---|---|---|---|---|---|
-| Money caps chips, power arrives | 36% | 67% | 90% | 82% | 40.9 | 29.0 | 66% | 6% | 142 |
-| Money is ample, power arrives | 29% | 56% | 67% | 62% | 40.9 | 36.3 | 40% | 21% | 159 |
-| Money is ample, power is slow | 16% | 11% | 5% | 13% | 23.0 | 36.3 | 1% | 85% | 113 |
+| Money caps chips, power arrives | 36% | 67% | 90% | 81.5% | 41.0 | 29.0 | 66% | 6% | 142 |
+| Money is ample, power arrives | 29% | 56% | 67% | 62% | 41.0 | 36.2 | 40% | 21% | 159 |
+| Money is ample, power is slow | 16% | 11% | 5% | 13% | 23.0 | 36.2 | 1% | 85% | 113 |
 | Money caps chips, power is slow | 19% | 18% | 22% | 29% | 23.0 | 29.0 | 5.5% | 62% | 111 |
 
 ## 5. Break-even on the power path
 
 | Year | Our chips: k | power-on, GW | Chips at capacity: k | power-on, GW |
 |---|---|---|---|---|
-| 2027 | 0.9 | 25.9 | 0.948 | 27.3 |
+| 2027 | 0.899 | 25.9 | 0.948 | 27.3 |
 | 2028 | 0.703 | 27.9 | 0.908 | 36.1 |
-| 2029 | 0.695 | 30.1 | 0.899 | 39.0 |
-| 2030 | 0.708 | 32.1 | 0.918 | 41.6 |
+| 2029 | 0.695 | 30.1 | 0.9 | 39.0 |
+| 2030 | 0.708 | 32.1 | 0.918 | 41.7 |
 
 ## 6. The money ladder
 

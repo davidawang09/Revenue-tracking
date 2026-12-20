@@ -76,7 +76,7 @@ Reading B grid: $900B to $1,500B; 2027 at low sums: $800B 49.6%; $810B 49.6%; $8
 
 ## 6. Check against WP62's money room
 
-At reading A's 2027 turn ($1,033B), our 2027 money median falls from 43.3 GW to 42.3 GW (-2.2%) and the weight on ample money falls from 45% to 18.5%; our 2027 chip median falls from 41.4 GW to 41.0 GW. WP62 turns 2027 with a money factor of 0.9032 and the weights fixed. At the 2028 turn ($1,212B) the weight on ample money is 60%.
+At reading A's 2027 turn ($1,033B), our 2027 money median falls from 43.3 GW to 42.3 GW (-2.2%) and the weight on ample money falls from 45% to 18.5%; our 2027 chip median falls from 41.4 GW to 41.0 GW. WP62 turns 2027 with a money factor of 0.9028 and the weights fixed. At the 2028 turn ($1,212B) the weight on ample money is 60%.
 
 ## 7. What our weights expect the guide sum to be
 

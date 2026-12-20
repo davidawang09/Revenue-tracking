@@ -67,6 +67,8 @@ ns = {"__file__": MODEL, "__name__": "gap_model_head"}
 with contextlib.redirect_stdout(io.StringIO()):
     exec(compile("\n".join(src[:cut[0]]), MODEL, "exec"), ns)
 simulate, summarize, variant, BASE = ns["simulate"], ns["summarize"], ns["variant"], ns["BASE"]
+_rawv = lambda x, _r=ns["raw"], _s=ns["hset"]: _s(float(_r(x)), 6)   # WP111: a run share at six decimals, as the gap
+#   model stores it for the reconciliation (raw6); weight these, then round once
 assert ns["YEARS"][:3] == [2026, 2027, 2028]
 CI = ns["CI"]
 RPM = ns["RECON_PM"]
@@ -87,8 +89,8 @@ GB = json.load(open(os.path.join(ROOT, "supply", "grid", "out", "grid_balance.js
 YRS = ["2026", "2027", "2028"]
 stored = {"base_runs": {y: G["base"][t]["p_chips_bind"] for t, y in enumerate(YRS)},
           "inside_view": {y: G["weighted"][y] for y in YRS},
-          "reconciled": {y: hround(sum(w["p_world"] * w["p_chips_bind"][y] for w in RC["four_worlds"]["sets"]["reconciled"]), 4)
-                         for y in YRS},
+          # WP111: the stored reconciled blend (rounded once from raw), not a sum of the four worlds' 3-decimal stores
+          "reconciled": {y: RC["blends"]["reconciled"]["p_chips_bind"][y] for y in YRS},
           "grid_ws11": [list(g) for g in GB["gap_model_cases"]["grid_ws11"]["grid"][:3]]}
 
 
@@ -122,7 +124,7 @@ for c in cases:
                                        "idle_power_end")}
         row["base_runs"] = r["p_chips_bind"]
         for wn, wt in W.items():
-            row[wn] = hround(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)][t]["p_chips_bind"]
+            row[wn] = hround(sum(wt["power"][p] * wt["chips"][ch] * _rawv(cells[(p, ch)][t]["p_chips_bind"])
                                 for p in wt["power"] for ch in wt["chips"]), 4)
         years[y] = row
     out_cases.append(dict(id=c["id"], ercot=c["ercot"], ercot_out=nat["ercot"], national_grid_p50_p10_p90=nat["grid"],

@@ -205,11 +205,28 @@ PW, CW = GRID["power_worlds"], GRID["chip_worlds"]
 CELLS = GRID["cells"]
 
 
+def _raw_view(row):
+    """WP111: a world's year with the gap model's six-decimal copies (raw6) in place of its 1- to 3-decimal stores,
+    so every weighted view below rounds once from raw values. The stores stay in CELLS for the by-world tables."""
+    r6 = row.get("raw6")
+    if not r6:
+        return row
+    v = dict(row)
+    for k in ("p_chips_bind", "p_idle_power_gt", "p_idle_chips_gt", "mean_idle_power_end", "mean_idle_chips_end", "mean_energized"):
+        v[k] = r6[k]
+    for k in ("idle_power_end", "idle_chips_end", "total_on", "chip_us", "chip_global"):
+        v[k] = [row[k][0], r6[k + "_p50"], row[k][2]]
+    return v
+
+
+RAW = {p: {c: [_raw_view(r) for r in CELLS[p][c]] for c in CELLS[p]} for p in CELLS}
+
+
 def blend(wset, fn):
     tot = 0.0
     for p, wp in wset["power"].items():
         for c, wc in wset["chips"].items():
-            tot += wp * wc * fn(CELLS[p][c])
+            tot += wp * wc * fn(RAW[p][c])
     return tot
 
 
@@ -248,8 +265,8 @@ import math
 
 def linked_weights(wp, wc, rho):
     ps, cs = list(wp), list(wc)
-    s = [math.log(sum(CELLS[p]["ours"][t]["total_on"][1] for t in range(5))) for p in ps]
-    tt = [math.log(sum(CELLS["ours"][c][t]["chip_us"][1] for t in range(5))) for c in cs]
+    s = [math.log(sum(RAW[p]["ours"][t]["total_on"][1] for t in range(5))) for p in ps]
+    tt = [math.log(sum(RAW["ours"][c][t]["chip_us"][1] for t in range(5))) for c in cs]
 
     def standardize(x, w):
         m = sum(a * b for a, b in zip(x, w))
@@ -278,7 +295,7 @@ def linked_weights(wp, wc, rho):
 
 
 def blend_joint(w, fn):
-    return sum(w[p][c] * fn(CELLS[p][c]) for p in w for c in w[p])
+    return sum(w[p][c] * fn(RAW[p][c]) for p in w for c in w[p])
 
 
 LINKED = {"basis": "The same side weights with a positive link between the power paths and the chip paths (correlation of the "
@@ -316,7 +333,7 @@ for name, wset in DB["weights"].items():
         tot = sum(w.values())
 
         def cond(fn, w=w, tot=tot):
-            return None if tot <= 0 else sum(v * fn(CELLS[p][c]) for (p, c), v in w.items()) / tot
+            return None if tot <= 0 else sum(v * fn(RAW[p][c]) for (p, c), v in w.items()) / tot
         row = {"id": wd["id"], "name": wd["name"], "p_world": hround(tot, 4)}
         if tot > 0:
             row["p_chips_bind"] = {str(y): r3(cond(lambda cell, t=t: cell[t]["p_chips_bind"])) for t, y in enumerate(YEARS)}
@@ -339,13 +356,15 @@ CHECK_INSIDE = {y: [BLENDS["inside_view"]["p_chips_bind"][y], GAP["weighted"][y]
 assert all(abs(a - b) < 0.0015 for a, b in CHECK_INSIDE.values()), CHECK_INSIDE
 
 MATRIX = {str(y): {p: {c: CELLS[p][c][t]["p_chips_bind"] for c in CW} for p in PW} for t, y in enumerate(YEARS)}
+# WP111: the same run shares at six decimals (the gap model's raw6 copies), for scripts that weight the worlds again
+MATRIX6 = {str(y): {p: {c: RAW[p][c][t]["p_chips_bind"] for c in CW} for p in PW} for t, y in enumerate(YEARS)}
 IDLE = {str(y): {p: {c: {"idle_power_p50": CELLS[p][c][t]["idle_power_end"][1], "idle_chips_p50": CELLS[p][c][t]["idle_chips_end"][1],
                          "p_idle_power_gt_20": CELLS[p][c][t]["p_idle_power_gt"]["20"], "p_idle_chips_gt_20": CELLS[p][c][t]["p_idle_chips_gt"]["20"]}
                      for c in CW} for p in PW} for t, y in ((2, 2028), (4, 2030))}
 PATHS = {"power_total_on_p50": {p: [CELLS[p]["ours"][t]["total_on"][1] for t in range(5)] for p in PW},
          "chip_global_p50": {c: [CELLS["ours"][c][t]["chip_global"][1] for t in range(5)] for c in CW},
          "chip_us_p50": {c: [CELLS["ours"][c][t]["chip_us"][1] for t in range(5)] for c in CW}}
-COUNT = {str(y): {"cells_with_chips_binding_in_most_runs": sum(1 for p in PW for c in CW if CELLS[p][c][t]["p_chips_bind"] >= 0.5), "cells": len(PW) * len(CW)}
+COUNT = {str(y): {"cells_with_chips_binding_in_most_runs": sum(1 for p in PW for c in CW if RAW[p][c][t]["p_chips_bind"] >= 0.5), "cells": len(PW) * len(CW)}
          for t, y in enumerate(YEARS)}
 
 # ---------------------------------------------------------------- break-even on the power path
@@ -353,13 +372,16 @@ SW = GRID["power_sweep"]["rows"]
 
 
 def cross(chip_key, t):
-    """k where P(chips bind) = 0.5 in year t, by straight-line interpolation between sweep points; and the power at that k."""
+    """k where P(chips bind) = 0.5 in year t, by straight-line interpolation between sweep points; and the power at that k.
+    WP111: from the sweep's six-decimal copies (raw6) where the gap results have them, so k and the GW round once."""
+    def sv(row, key):
+        return (row[chip_key].get("raw6") or row[chip_key])[key][t]
     for a, b in zip(SW, SW[1:]):
-        pa, pb = a[chip_key]["p_chips_bind"][t], b[chip_key]["p_chips_bind"][t]
+        pa, pb = sv(a, "p_chips_bind"), sv(b, "p_chips_bind")
         if (pa - 0.5) * (pb - 0.5) <= 0 and pa != pb:
             w = (0.5 - pa) / (pb - pa)
             k = a["k"] + w * (b["k"] - a["k"])
-            gw = a[chip_key]["total_on_p50"][t] + w * (b[chip_key]["total_on_p50"][t] - a[chip_key]["total_on_p50"][t])
+            gw = sv(a, "total_on_p50") + w * (sv(b, "total_on_p50") - sv(a, "total_on_p50"))
             return {"k": r3(k), "total_on_gw": r1(gw)}
     return None
 
@@ -429,6 +451,7 @@ OUT = {
     "evidence": EV,
     "worlds": {"power": DB["worlds"]["power"], "chips": DB["worlds"]["chips"], "paths": PATHS},
     "p_chips_bind_by_world": MATRIX,
+    "p_chips_bind_by_world_6dp": MATRIX6,
     "idle_stocks_by_world": IDLE,
     "count_of_worlds": COUNT,
     "blends": BLENDS,

@@ -33,7 +33,7 @@ from decimal import Decimal, ROUND_HALF_UP
 import numpy as np
 import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "lib"))
-from hround import hround, hq  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+from hround import hround, hq, hset  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 FWD = ("2027", "2028")
@@ -182,6 +182,12 @@ def main(inp_path, out_dir):
           "pace_17gw": dict(power_mult=G["RECON_PM"]["recon_power_17gw_pace"])}
     RW, MX = RC["blends"]["reconciled"]["weights"], RC["p_chips_bind_by_world"]
     assert set(PW) == set(RW["power"]), (set(PW), set(RW["power"]))
+    # WP111: the reconciled view weights six-decimal run shares (the gap model's raw6 copies), then rounds once
+    _GC = J("model/results/gap_results_v4.json")["recon_grid"]["cells"]
+    MX6 = {y: {p: {c: _GC[p][c][years.index(int(y))]["raw6"]["p_chips_bind"] for c in _GC[p]} for p in _GC} for y in FWD}
+
+    def six(x):
+        return hset(float(G["raw"](x)), 6)
 
     def chips(f27, f28):
         c27 = np.minimum.reduce([C["purchases"], C["hbm_cap"], C["cowos_cap"], C["sub_cap"], C["logic_cap"], C["money27"] * f27])
@@ -204,8 +210,8 @@ def main(inp_path, out_dir):
     def recon(res, y):
         tot_p = 0.0
         for p, wp in RW["power"].items():
-            cell = MX[y][p]
-            tot_p += wp * (RW["chips"]["low"] * cell["low"] + RW["chips"]["ours"] * res[p][y]["p_chips_bind"]
+            cell = MX6[y][p]
+            tot_p += wp * (RW["chips"]["low"] * cell["low"] + RW["chips"]["ours"] * six(res[p][y]["p_chips_bind"])
                            + RW["chips"]["money_x1_3"] * cell["money_x1_3"] + RW["chips"]["at_capacity"] * cell["at_capacity"])
         return tot_p
 

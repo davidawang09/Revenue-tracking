@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 653755,
+   "bytes": 654514,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -242,7 +242,7 @@
     "sites/inputs/arrival_base_rates.json::cases": 8,
     "sites/inputs/arrival_base_rates.json::evidence": 7
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -291,7 +291,7 @@
     "sites/inputs/ontime_backtest.json::excluded": 13,
     "sites/inputs/ontime_backtest.json::sources": 57
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -334,13 +334,13 @@
     }
    ],
    "n_files": 3,
-   "bytes": 47326,
+   "bytes": 47607,
    "record_counts": {
     "sites/inputs/nerc_area_forecasts.json::sources": 4,
     "sites/inputs/nerc_area_forecasts.json::area_text": 9,
     "sites/inputs/nerc_area_forecasts.json::region_map": 7
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -397,7 +397,7 @@
     "gov/out/eia_dc_candidates.tsv::lines": 93,
     "gov/out/eia_region.json::planned_all": 53
    },
-   "last_commit": "2026-12-09",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "206",
     "checked_utc": "2026-12-13T17:20Z",
@@ -451,7 +451,7 @@
    "record_counts": {
     "gov/out/eia861m_states.json::states": 51
    },
-   "last_commit": "2026-12-09",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "206",
     "checked_utc": "2026-12-13T17:20Z",
@@ -507,7 +507,7 @@
     "gov/out/pjm_b9b.json::zones": 22,
     "gov/out/pjm_b9b.json::sub_areas": 13
    },
-   "last_commit": "2026-12-09",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "206",
     "checked_utc": "2026-12-13T17:20Z",
@@ -568,7 +568,7 @@
     "gov/inputs/manual_facts.json::ERCOT": 11,
     "gov/out/gov_ledger.json::regions": 7
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "206",
     "checked_utc": "2026-12-13T17:20Z",
@@ -629,7 +629,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 74324,
+   "bytes": 74563,
    "record_counts": {
     "gov/out/ercot_large_load_monthly.json::months": 11,
     "gov/out/ercot_large_load_monthly.json::queue_snapshots": 7,
@@ -799,7 +799,7 @@
     "gov/out/eia_pipeline.json::fate": 4,
     "gov/out/eia_pipeline.json::pipeline_2026": 4
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -848,14 +848,14 @@
     }
    ],
    "n_files": 4,
-   "bytes": 169530,
+   "bytes": 169817,
    "record_counts": {
     "gov/out/nerc_margins.json::areas": 23,
     "gov/out/nerc_margins.json::regions": 7,
     "gov/out/nerc_margins.json::facts": 23,
     "gov/out/nerc_margins.json::margin_disagreements": 11
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -909,7 +909,7 @@
     "gov/out/pjm_newer_lists.json::cases": 6,
     "gov/out/pjm_newer_lists.json::reading": 6
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -963,7 +963,7 @@
     "gov/out/miso_spp_newer_lists.json::reading": 6,
     "gov/out/miso_spp_newer_lists.json::signposts": 3
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -1017,7 +1017,7 @@
     "gov/out/doe_held_units.json::reading": 6,
     "gov/out/doe_held_units.json::signposts": 4
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -1057,7 +1057,7 @@
    "record_counts": {
     "gov/out/census_dc.json::monthly": 154
    },
-   "last_commit": "2026-12-09",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -1103,7 +1103,7 @@
    "record_counts": {
     "demand/inputs/openrouter_soai2026.json::report": 21
    },
-   "last_commit": "2026-12-09",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -1165,7 +1165,7 @@
     "supply/census_imports/out/census_imports_monthly.csv::rows": 58,
     "supply/census_imports/out/arrivals_gw.json::atp_by_country": 7
    },
-   "last_commit": "2026-12-10",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -1230,7 +1230,7 @@
     "supply/accelerators/inputs/plans_2027.json::hbm_gb_2026_by_product": 17,
     "supply/accelerators/inputs/plans_2027.json::vendors": 5
    },
-   "last_commit": "2026-12-10",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -1276,7 +1276,7 @@
    "record_counts": {
     "supply/hbm/inputs/hbm_inputs.json::makers": 4
    },
-   "last_commit": "2026-12-10",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -1381,7 +1381,7 @@
     "supply/logic_wafers/inputs/logic_inputs.json::packages_per_logic_wafer": 16,
     "supply/logic_wafers/inputs/logic_inputs.json::n3_kwpm_anchors": 9
    },
-   "last_commit": "2026-12-11",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -1488,7 +1488,7 @@
     }
    ],
    "n_files": 19,
-   "bytes": 523005,
+   "bytes": 523493,
    "record_counts": {
     "supply/money/inputs/money_inputs.json::buyers": 11,
     "supply/money/inputs/backlog_inputs.json::sellers": 5,
@@ -1562,7 +1562,7 @@
     }
    ],
    "n_files": 10,
-   "bytes": 200455,
+   "bytes": 200623,
    "record_counts": {
     "supply/optics/inputs/optics_inputs.json::products": 19
    },
@@ -1610,7 +1610,7 @@
     "supply/racks/inputs/racks_inputs.json::odm": 11,
     "supply/racks/inputs/racks_inputs.json::products": 19
    },
-   "last_commit": "2026-12-13",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -1654,7 +1654,7 @@
     "supply/turbines/inputs/turbines_inputs.json::classes": 5,
     "supply/turbines/inputs/turbines_inputs.json::trackers": 7
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -1847,7 +1847,7 @@
     "supply/trackers/out/trackers.json::trackers": 13,
     "supply/trackers/out/trackers.json::calendar": 32
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -1935,11 +1935,11 @@
     }
    ],
    "n_files": 15,
-   "bytes": 227862,
+   "bytes": 228686,
    "record_counts": {
     "supply/grid/out/grid_balance.json::regions": 7
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "206",
     "checked_utc": "2026-12-13T17:20Z",
@@ -2020,7 +2020,7 @@
     "supply/us_share/out/us_share_balance.json::ws22_2029_2030.ledger.by_region_p50_gw": 12,
     "supply/us_share/out/bis_check.json::cases": 3
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -2066,7 +2066,7 @@
    "record_counts": {
     "supply/ai_share/inputs/ai_share_inputs.json::sources": 21
    },
-   "last_commit": "2026-12-15",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2111,7 +2111,7 @@
     "supply/facility_power/inputs/facility_power_inputs.json::products": 20,
     "supply/facility_power/inputs/facility_power_inputs.json::site_checks": 6
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -2169,7 +2169,7 @@
    "record_counts": {
     "supply/bridge_to_grid/inputs/bridge_inputs.json::technologies": 7
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2266,7 +2266,7 @@
     "supply/credit/inputs/debt_by_site.json::sites": 18,
     "supply/credit/inputs/debt_by_site.json::sources": 32
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2821,7 +2821,7 @@
    "record_counts": {
     "rebuild/out/tie_check.json::hits": 5
    },
-   "last_commit": null,
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2853,7 +2853,7 @@
    "as_of": "2026-12-20",
    "label": "F",
    "feeds": "the round-once rule of WP108 and WP109 (each shown number rounded once, half-up, from its raw value); the check after a workstream that changes how a script rounds or what the doc shows",
-   "gap": "The doc and chart matches are a matcher, not a proof: a line counts when it holds the stored value's rounding and two numbers of the same object or list; read each by hand. A sum or weight of other scripts' stores counts as raw for the script that makes it; the scripts that weight the gap model's 3-decimal run shares are a known limit (WP111, open). Set values (hset) and code that a script reads from another file and runs are taken as given. The edge-share scan is a matcher too: a line counts by the sibling rule (two other shares of the same object or list nearby), the series rule (three or more members of the share's series in a row) or the range rule (a P10-P90 range of a stored list of three rising shares); a range given only as P50 with no range, or a share shown in a chart, is not read.",
+   "gap": "The doc and chart matches are a matcher, not a proof: a line counts when it holds the stored value's rounding and two numbers of the same object or list; read each by hand. A sum or weight of other scripts' stores counts as raw for the script that makes it; the scripts that weight the gap model's run shares now weight its six-decimal copies (raw6) and round once (WP111). The edge-share scan reads its unit filter on the whole path, so it skips shares under a key that holds _b, _m or _gw (p_chips_bind, a _base or _money key, p_idle_chips_gt_20_gw); a fix is open (WP113). Set values (hset) and code that a script reads from another file and runs are taken as given. The edge-share scan is a matcher too: a line counts by the sibling rule (two other shares of the same object or list nearby), the series rule (three or more members of the share's series in a row) or the range rule (a P10-P90 range of a stored list of three rising shares); a range given only as P50 with no range, or a share shown in a chart, is not read.",
    "files": [
     {
      "path": "rebuild/edge_scan.py",
@@ -2885,14 +2885,14 @@
     }
    ],
    "n_files": 7,
-   "bytes": 300504,
+   "bytes": 300318,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 75,
     "rebuild/out/raw_check.json::doc_candidates": 96,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
-    "rebuild/out/edge_scan.json::candidates": 152
+    "rebuild/out/edge_scan.json::candidates": 151
    },
-   "last_commit": null,
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -2988,7 +2988,7 @@
    "record_counts": {
     "model/inputs/chip_inputs_v4.json::chip27": 14
    },
-   "last_commit": "2026-12-17",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -3068,7 +3068,7 @@
     }
    ],
    "n_files": 12,
-   "bytes": 684117,
+   "bytes": 688586,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 75,
     "recon/inputs/outside_reports.json::sources": 60,
@@ -3195,7 +3195,7 @@
     }
    ],
    "n_files": 22,
-   "bytes": 1672209,
+   "bytes": 1737962,
    "record_counts": {
     "model/results/gap_results_v4.json::scenarios": 79
    },
@@ -3248,7 +3248,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 170240,
+   "bytes": 170354,
    "record_counts": {
     "chain/out/chain.json::step1_wafers": 6,
     "chain/out/chain.json::step2_growth_by_supplier": 17,
@@ -3333,7 +3333,7 @@
     "supply/standby/inputs/pjm_backup_inputs.json::orders_pjm_2026": 5,
     "supply/standby/inputs/pjm_backup_inputs.json::pjm_load_transfer_events": 3
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -3387,7 +3387,7 @@
     "supply/gas/out/gas_balance.json::regions_named_on_site": 6,
     "supply/gas/inputs/gas_inputs.json::_sources": 8
    },
-   "last_commit": "2026-12-18",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -3436,14 +3436,14 @@
     }
    ],
    "n_files": 4,
-   "bytes": 112911,
+   "bytes": 113196,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
     "supply/screen/out/screen.json::screen": 12,
     "supply/screen/inputs/screen_inputs.json::_sources": 59
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -3485,7 +3485,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 41515,
+   "bytes": 41716,
    "record_counts": {
     "supply/screen/out/shocks.json::cases": 12,
     "supply/screen/out/shocks.json::texas_2028": 2
@@ -3544,7 +3544,7 @@
     "supply/power_street/inputs/turbine_street.json::signals": 8,
     "supply/power_street/inputs/turbine_street.json::gev.street": 3
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -3654,7 +3654,7 @@
     "supply/power_street/inputs/nvda_street.json::signals": 7,
     "supply/power_street/inputs/nvda_street.json::street.fy2028_eps": 3
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -3708,7 +3708,7 @@
     "supply/power_street/inputs/avgo_street.json::signals": 7,
     "supply/power_street/inputs/avgo_street.json::street.fy2027_eps": 2
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -3760,7 +3760,7 @@
     "supply/power_street/inputs/vrt_street.json::sources": 10,
     "supply/power_street/inputs/vrt_street.json::signals": 7
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   },
   {
@@ -3829,7 +3829,7 @@
     "supply/power_street/out/book_check.json::pairs_every_world": 30,
     "supply/power_street/out/book_check.json::checks": 25
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-20",
    "access_check": null
   }
  ],

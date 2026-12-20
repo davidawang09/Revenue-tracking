@@ -60,7 +60,7 @@ def r4(x):
 
 
 def P(t, p, c):
-    return CELLS[p][c][t]["p_chips_bind"]
+    return CELLS[p][c][t]["raw6"]["p_chips_bind"]     # WP111: the six-decimal copy (gap results raw6), so each view rounds once
 
 
 def blend(t, wp, wc):
@@ -131,7 +131,7 @@ def moves(t, side):
 
 PART_A = {"basis": "Reconciled weights; the four groups of four_worlds with the reconciled mix inside each group. a = weight on "
                    "the slow power worlds (pace_25gw, pace_17gw), b = weight on the money-ample chip worlds (money_x1_3, "
-                   "at_capacity). Exact: the cells are those of model/results/gap_results_v4.json, key recon_grid.",
+                   "at_capacity). Exact: the cells are those of model/results/gap_results_v4.json, key recon_grid (six-decimal copies, raw6).",
           "a_now": r4(A0), "b_now": r4(B0), "mix_inside_groups": {k: {kk: r4(vv) for kk, vv in v.items()} for k, v in MIX.items()},
           "years": {}}
 for t, y in enumerate(YEARS):

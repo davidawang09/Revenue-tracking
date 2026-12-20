@@ -109,7 +109,7 @@
      6.5
     ],
     "base_p": 0.9,
-    "inside_view": 0.8823,
+    "inside_view": 0.8824,
     "reconciled": 0.5841
    },
    "2030": {
@@ -141,7 +141,7 @@
      6.1
     ],
     "base_p": 0.832,
-    "inside_view": 0.8083,
+    "inside_view": 0.8081,
     "reconciled": 0.5503
    }
   },
@@ -178,7 +178,7 @@
      7.0
     ],
     "base_p": 0.892,
-    "inside_view": 0.874,
+    "inside_view": 0.8742,
     "reconciled": 0.5736
    },
    "2030": {
@@ -210,8 +210,8 @@
      7.5
     ],
     "base_p": 0.814,
-    "inside_view": 0.7888,
-    "reconciled": 0.5298
+    "inside_view": 0.7887,
+    "reconciled": 0.5299
    },
    "held_share": 0.5,
    "basis": "our P50 increments",
@@ -254,7 +254,7 @@
     ],
     "base_p": 0.884,
     "inside_view": 0.8654,
-    "reconciled": 0.5629
+    "reconciled": 0.563
    },
    "2030": {
     "cut_gw": 1.99,
@@ -285,8 +285,8 @@
      9.0
     ],
     "base_p": 0.794,
-    "inside_view": 0.7679,
-    "reconciled": 0.5089
+    "inside_view": 0.7678,
+    "reconciled": 0.5088
    },
    "held_share": 1.0,
    "basis": "our P50 increments",
@@ -328,7 +328,7 @@
      8.2
     ],
     "base_p": 0.871,
-    "inside_view": 0.8512,
+    "inside_view": 0.8509,
     "reconciled": 0.5461
    },
    "2030": {
@@ -360,8 +360,8 @@
      10.5
     ],
     "base_p": 0.777,
-    "inside_view": 0.7503,
-    "reconciled": 0.4923
+    "inside_view": 0.7505,
+    "reconciled": 0.4924
    },
    "held_share": 1.0,
    "basis": "filings",
@@ -375,12 +375,12 @@
   "2029": {
    "base_p": 0.9,
    "inside_view": 0.882,
-   "reconciled": 0.5840425
+   "reconciled": 0.584
   },
   "2030": {
    "base_p": 0.832,
    "inside_view": 0.808,
-   "reconciled": 0.550375
+   "reconciled": 0.55
   }
  },
  "other_pjm_facts": {

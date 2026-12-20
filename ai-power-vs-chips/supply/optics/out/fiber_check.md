@@ -46,7 +46,7 @@ Our fiber per GW scaled so the world data-center total matches TrendForce's shar
 | bottom_up | 0.74 (3.04) | 46%, 47.5% |
 | trendforce_intensity | 5.64 (9.55) | 46%, 59% |
 
-Linear read of WP62's room (money_ladder.json): 2027 moves 2.33 points toward chips per GW of US chips that wait for fiber. Lead-time slips leave 2027 and arrive from 2026 in about equal GW (net 0.12 GW, P50). A 2027 cut moves chips into 2028, where they need fiber too, so there is no read on 2028's call.
+Linear read of WP62's room (money_ladder.json): 2027 moves 2.32 points toward chips per GW of US chips that wait for fiber. Lead-time slips leave 2027 and arrive from 2026 in about equal GW (net 0.12 GW, P50). A 2027 cut moves chips into 2028, where they need fiber too, so there is no read on 2028's call.
 
 ## Sensitivity: P(short) at fixed shares, without the 2026 anchor
 

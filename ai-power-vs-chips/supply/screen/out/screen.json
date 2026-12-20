@@ -97,8 +97,8 @@
       32.7
      ],
      "base_p": 0.712,
-     "inside_view": 0.6451,
-     "reconciled": 0.4581,
+     "inside_view": 0.6453,
+     "reconciled": 0.4582,
      "above_simple_bar_gw": 3.7,
      "above_half_bar_gw": 2.9
     },
@@ -121,7 +121,7 @@
       35.9
      ],
      "base_p": 0.924,
-     "inside_view": 0.8982,
+     "inside_view": 0.8978,
      "reconciled": 0.5688,
      "above_simple_bar_gw": 13.0,
      "above_half_bar_gw": 11.9
@@ -150,8 +150,8 @@
       32.7
      ],
      "base_p": 0.535,
-     "inside_view": 0.4693,
-     "reconciled": 0.3254,
+     "inside_view": 0.4696,
+     "reconciled": 0.3255,
      "above_simple_bar_gw": 0.8,
      "above_half_bar_gw": 0.0
     },
@@ -174,7 +174,7 @@
       35.9
      ],
      "base_p": 0.931,
-     "inside_view": 0.9064,
+     "inside_view": 0.9063,
      "reconciled": 0.5806,
      "above_simple_bar_gw": 13.0,
      "above_half_bar_gw": 11.9
@@ -203,8 +203,8 @@
       32.7
      ],
      "base_p": 0.477,
-     "inside_view": 0.4146,
-     "reconciled": 0.2887,
+     "inside_view": 0.4147,
+     "reconciled": 0.2888,
      "above_simple_bar_gw": 0.1,
      "above_half_bar_gw": -0.7
     },
@@ -227,8 +227,8 @@
       35.9
      ],
      "base_p": 0.915,
-     "inside_view": 0.888,
-     "reconciled": 0.5568,
+     "inside_view": 0.8883,
+     "reconciled": 0.5569,
      "above_simple_bar_gw": 11.8,
      "above_half_bar_gw": 10.7
     }
@@ -256,8 +256,8 @@
       32.7
      ],
      "base_p": 0.454,
-     "inside_view": 0.3934,
-     "reconciled": 0.2756,
+     "inside_view": 0.393,
+     "reconciled": 0.2755,
      "above_simple_bar_gw": 1.2,
      "above_half_bar_gw": 0.4
     },
@@ -280,8 +280,8 @@
       35.9
      ],
      "base_p": 0.522,
-     "inside_view": 0.4887,
-     "reconciled": 0.2605,
+     "inside_view": 0.4884,
+     "reconciled": 0.2604,
      "above_simple_bar_gw": 0.9,
      "above_half_bar_gw": -0.2
     }
@@ -291,12 +291,12 @@
    "2027": {
     "base_p": 0.712,
     "inside_view": 0.645,
-    "reconciled": 0.4579
+    "reconciled": 0.458
    },
    "2028": {
     "base_p": 0.924,
     "inside_view": 0.898,
-    "reconciled": 0.5689
+    "reconciled": 0.569
    }
   }
  },

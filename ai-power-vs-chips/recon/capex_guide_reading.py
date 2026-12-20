@@ -260,7 +260,8 @@ THIN_RUNS = {w: r4(NR[("ours", w)][(THIN[w] < 20) & (NR[("ours", w)] > 0)].sum()
 
 
 def blend(t):
-    return sum(W["power"][p] * W["chips"][cc] * CELLS[p][cc][t]["p_chips_bind"] for p in PW for cc in CW)
+    """The reconciled blend, from the six-decimal copies of the run shares (gap results raw6, WP111)."""
+    return sum(W["power"][p] * W["chips"][cc] * CELLS[p][cc][t]["raw6"]["p_chips_bind"] for p in PW for cc in CW)
 
 
 def like(h, g, sg, mu):

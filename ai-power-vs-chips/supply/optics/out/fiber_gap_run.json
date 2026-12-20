@@ -62,8 +62,8 @@
   }
  },
  "base_reconciled": {
-  "2026": 0.0634,
-  "2027": 0.4581,
+  "2026": 0.0635,
+  "2027": 0.4582,
   "2028": 0.5688,
   "2029": 0.5841,
   "2030": 0.5503
@@ -82,9 +82,9 @@
  "cases": {
   "bottom_up|own": {
    "reconciled": {
-    "2026": 0.0634,
+    "2026": 0.0635,
     "2027": 0.5178,
-    "2028": 0.5947,
+    "2028": 0.5946,
     "2029": 0.5446,
     "2030": 0.5503
    },
@@ -98,9 +98,9 @@
    "points_by_chip_path": {
     "2027": {
      "low": 0.15,
-     "ours": 1.58,
-     "money_x1_3": 2.09,
-     "at_capacity": 2.15
+     "ours": 1.57,
+     "money_x1_3": 2.1,
+     "at_capacity": 2.14
     },
     "2028": {
      "low": 0.1,
@@ -354,10 +354,10 @@
   },
   "bottom_up|queue": {
    "reconciled": {
-    "2026": 0.0634,
+    "2026": 0.0635,
     "2027": 0.4608,
     "2028": 0.5794,
-    "2029": 0.5758,
+    "2029": 0.5757,
     "2030": 0.5503
    },
    "ours_ours": {
@@ -370,8 +370,8 @@
    "points_by_chip_path": {
     "2027": {
      "low": 0.01,
-     "ours": 0.1,
-     "money_x1_3": 0.08,
+     "ours": 0.09,
+     "money_x1_3": 0.09,
      "at_capacity": 0.08
     },
     "2028": {
@@ -626,10 +626,10 @@
   },
   "trendforce_intensity|own": {
    "reconciled": {
-    "2026": 0.0634,
+    "2026": 0.0635,
     "2027": 0.7673,
-    "2028": 0.6735,
-    "2029": 0.3742,
+    "2028": 0.6734,
+    "2029": 0.3743,
     "2030": 0.5503
    },
    "ours_ours": {
@@ -642,9 +642,9 @@
    "points_by_chip_path": {
     "2027": {
      "low": 1.69,
-     "ours": 11.66,
+     "ours": 11.65,
      "money_x1_3": 9.42,
-     "at_capacity": 8.15
+     "at_capacity": 8.16
     },
     "2028": {
      "low": 0.35,
@@ -898,10 +898,10 @@
   },
   "trendforce_intensity|queue": {
    "reconciled": {
-    "2026": 0.0634,
+    "2026": 0.0635,
     "2027": 0.4963,
     "2028": 0.6455,
-    "2029": 0.5077,
+    "2029": 0.5076,
     "2030": 0.5503
    },
    "ours_ours": {
@@ -914,13 +914,13 @@
    "points_by_chip_path": {
     "2027": {
      "low": 0.13,
-     "ours": 1.47,
+     "ours": 1.46,
      "money_x1_3": 1.2,
      "at_capacity": 1.02
     },
     "2028": {
      "low": 0.23,
-     "ours": 1.23,
+     "ours": 1.24,
      "money_x1_3": 2.93,
      "at_capacity": 3.28
     }
@@ -1172,7 +1172,7 @@
  "no_carry": {
   "bottom_up": {
    "reconciled": {
-    "2026": 0.0634,
+    "2026": 0.0635,
     "2027": 0.5178,
     "2028": 0.6051,
     "2029": 0.5841,
@@ -1188,9 +1188,9 @@
    "points_by_chip_path": {
     "2027": {
      "low": 0.15,
-     "ours": 1.58,
-     "money_x1_3": 2.09,
-     "at_capacity": 2.15
+     "ours": 1.57,
+     "money_x1_3": 2.1,
+     "at_capacity": 2.14
     },
     "2028": {
      "low": 0.13,
@@ -1202,7 +1202,7 @@
   },
   "trendforce_intensity": {
    "reconciled": {
-    "2026": 0.0634,
+    "2026": 0.0635,
     "2027": 0.7673,
     "2028": 0.7051,
     "2029": 0.5841,
@@ -1218,9 +1218,9 @@
    "points_by_chip_path": {
     "2027": {
      "low": 1.69,
-     "ours": 11.66,
+     "ours": 11.65,
      "money_x1_3": 9.42,
-     "at_capacity": 8.15
+     "at_capacity": 8.16
     },
     "2028": {
      "low": 0.63,
@@ -1234,10 +1234,10 @@
  "anchor_per_world": {
   "bottom_up": {
    "reconciled": {
-    "2026": 0.0634,
-    "2027": 0.5137,
+    "2026": 0.0635,
+    "2027": 0.5138,
     "2028": 0.5938,
-    "2029": 0.5465,
+    "2029": 0.5464,
     "2030": 0.5503
    },
    "ours_ours": {
@@ -1250,7 +1250,7 @@
    "points_by_chip_path": {
     "2027": {
      "low": 0.2,
-     "ours": 1.58,
+     "ours": 1.57,
      "money_x1_3": 1.87,
      "at_capacity": 1.91
     },
@@ -1264,10 +1264,10 @@
   },
   "trendforce_intensity": {
    "reconciled": {
-    "2026": 0.0634,
+    "2026": 0.0635,
     "2027": 0.7636,
     "2028": 0.6703,
-    "2029": 0.3763,
+    "2029": 0.3764,
     "2030": 0.5503
    },
    "ours_ours": {
@@ -1279,8 +1279,8 @@
    },
    "points_by_chip_path": {
     "2027": {
-     "low": 1.86,
-     "ours": 11.66,
+     "low": 1.87,
+     "ours": 11.65,
      "money_x1_3": 9.13,
      "at_capacity": 7.9
     },
@@ -1306,10 +1306,10 @@
    "_basis": "[E] For one fiber-adjusted reading. TrendForce's data-center shares imply fiber per accelerator rising much faster than Corning's 1.3-1.5x for optical content per GPU by 2028 (fiber_gap_run.json gives the ratios); the shares likely hold fiber bought ahead and other data-center building, so TrendForce's case gets a quarter. Who waits in a shortage turns on contracts: buyers with multi-year deals get this year's and next year's fiber, and buyers without them wait for this year's halls, so the two placements get half each."
   },
   "reconciled": {
-   "2026": 0.0634,
+   "2026": 0.0635,
    "2027": 0.5249,
    "2028": 0.6051,
-   "2029": 0.5304,
+   "2029": 0.5303,
    "2030": 0.5503
   },
   "ours_ours": {
@@ -1325,18 +1325,18 @@
   "basis": "[E] Fiber per GW in 2027 and 2028 times g, with 2026 unchanged: the 2026 anchor fixes the level, so what moves the test is how fast fiber per GW grows after 2026 against output and the share other users give up.",
   "own": {
    "0.8": {
-    "2027": 0.462,
-    "2028": 0.5768,
+    "2027": 0.4622,
+    "2028": 0.5767,
     "world_dc_fiber_growth_2027_p50": 1.09
    },
    "0.9": {
-    "2027": 0.4792,
-    "2028": 0.5845,
+    "2027": 0.4793,
+    "2028": 0.5846,
     "world_dc_fiber_growth_2027_p50": 1.22
    },
    "1.0": {
     "2027": 0.5178,
-    "2028": 0.5947,
+    "2028": 0.5946,
     "world_dc_fiber_growth_2027_p50": 1.36
    },
    "1.1": {
@@ -1346,33 +1346,33 @@
    },
    "1.2": {
     "2027": 0.6393,
-    "2028": 0.6264,
+    "2028": 0.6263,
     "world_dc_fiber_growth_2027_p50": 1.63
    },
    "1.3": {
     "2027": 0.7026,
-    "2028": 0.6494,
+    "2028": 0.6496,
     "world_dc_fiber_growth_2027_p50": 1.77
    },
    "1.4": {
     "2027": 0.759,
-    "2028": 0.6765,
+    "2028": 0.6764,
     "world_dc_fiber_growth_2027_p50": 1.9
    },
    "1.5": {
-    "2027": 0.8066,
-    "2028": 0.7043,
+    "2027": 0.8067,
+    "2028": 0.7042,
     "world_dc_fiber_growth_2027_p50": 2.04
    }
   },
   "queue": {
    "0.8": {
-    "2027": 0.4581,
-    "2028": 0.5699,
+    "2027": 0.4583,
+    "2028": 0.5698,
     "world_dc_fiber_growth_2027_p50": 1.09
    },
    "0.9": {
-    "2027": 0.459,
+    "2027": 0.4589,
     "2028": 0.5727,
     "world_dc_fiber_growth_2027_p50": 1.22
    },
@@ -1382,7 +1382,7 @@
     "world_dc_fiber_growth_2027_p50": 1.36
    },
    "1.1": {
-    "2027": 0.4655,
+    "2027": 0.4656,
     "2028": 0.5916,
     "world_dc_fiber_growth_2027_p50": 1.5
    },
@@ -1393,17 +1393,17 @@
    },
    "1.3": {
     "2027": 0.4883,
-    "2028": 0.6328,
+    "2028": 0.633,
     "world_dc_fiber_growth_2027_p50": 1.77
    },
    "1.4": {
-    "2027": 0.5067,
+    "2027": 0.5068,
     "2028": 0.6599,
     "world_dc_fiber_growth_2027_p50": 1.9
    },
    "1.5": {
     "2027": 0.5291,
-    "2028": 0.6882,
+    "2028": 0.6883,
     "world_dc_fiber_growth_2027_p50": 2.04
    }
   },

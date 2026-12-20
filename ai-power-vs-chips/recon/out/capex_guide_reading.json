@@ -167,8 +167,8 @@
  },
  "prior": {
   "p_chips_bind": {
-   "2026": 0.0634,
-   "2027": 0.4581,
+   "2026": 0.0635,
+   "2027": 0.4582,
    "2028": 0.5688,
    "2029": 0.5841,
    "2030": 0.5503
@@ -1674,14 +1674,14 @@
   "ours_chip27_p50_gw_at_turn_2027": 40.9692,
   "w_ample_at_turn_2027": 0.1849,
   "w_ample_at_turn_2028": 0.602,
-  "wp62_money_factor_2027": 0.9032,
+  "wp62_money_factor_2027": 0.9028,
   "basis": "WP62's money ladder turns 2027 with a cut in our 2027 money and the weights fixed; the guide turn cuts our money less and also moves weight off the money-ample worlds."
  },
  "turn_2028_b": 1226.7766,
  "w_ample_at_turn_2028_b": 0.6877,
  "turn_2028_world_level": 1243.6556,
  "w_ample_at_world_level_turn": 0.7858,
- "wp97_b_turn_2028": 0.7832,
+ "wp97_b_turn_2028": 0.7833,
  "rows_b": [
   {
    "guide_sum_b": 900.0,

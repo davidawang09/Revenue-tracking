@@ -26,7 +26,7 @@ Usage: python3 sites/arrival_rates.py
 import json, os, sys, time
 import os as _os, sys as _sys  # noqa: E401  WP109: one rounding rule for every script
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
-from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
+from hround import hround, hset  # noqa: E402  (lib/hround.py: round half-up on a tie, as the doc does)
 
 
 class KeepRaw(float):
@@ -88,6 +88,10 @@ simulate, summarize, variant, BASE, CW = H["simulate"], H["summarize"], H["varia
 WCH = H["WEIGHTS"]["reconciled"]["chips"]
 print(f"model head loaded {time.time() - t0:.0f}s"); sys.stdout.flush()
 
+def six(x):
+    return hset(float(getattr(x, "raw", x)), 6)
+
+
 cases = []
 for c in R["cases"]:
     if c["rates"] == "none":
@@ -116,8 +120,9 @@ for c in R["cases"]:
                       p_year={ch: cell[ch][t]["p_chips_bind"] for ch in CW},
                       p_counting_stocks={ch: cell[ch][t]["p_idle_power_end"] for ch in CW},
                       idle_chips_end=o[t]["idle_chips_end"], idle_power_end=o[t]["idle_power_end"])
-        row[y]["p_year"]["blend"] = hround(sum(WCH[ch] * row[y]["p_year"][ch] for ch in CW), 3)
-        row[y]["p_counting_stocks"]["blend"] = hround(sum(WCH[ch] * row[y]["p_counting_stocks"][ch] for ch in CW), 3)
+        # WP111: weight the six-decimal run shares (as the gap model's raw6 copies), then round once
+        row[y]["p_year"]["blend"] = hround(sum(WCH[ch] * six(cell[ch][t]["p_chips_bind"]) for ch in CW), 3)
+        row[y]["p_counting_stocks"]["blend"] = hround(sum(WCH[ch] * six(cell[ch][t]["p_idle_power_end"]) for ch in CW), 3)
     # the gap model's rows for 2026-2030 in each chip path (WORKPLAN row 37): the credit model runs its steps on them
     row["gap_rows"] = {ch: [{k: rr[k] for k in GAP_ROW_KEYS} for rr in cell[ch]] for ch in CW}
     cases.append(row)

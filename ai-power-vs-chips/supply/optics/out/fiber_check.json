@@ -838,8 +838,8 @@
    0.12,
    0.32
   ],
-  "reconciled_2027_base": 0.4581,
-  "points_per_gw_2027": 2.33,
+  "reconciled_2027_base": 0.4582,
+  "points_per_gw_2027": 2.32,
   "bottom_up": {
    "us_gw_cut_mean": 0.74,
    "us_gw_cut_p90": 3.04,
@@ -850,7 +850,7 @@
    "us_gw_cut_p90": 9.55,
    "reconciled_2027_linear_read": 0.589
   },
-  "note": "Linear read of WP62's room (money_ladder.json): 2027 moves 2.33 points toward chips per GW of US chips that wait for fiber. Lead-time slips leave 2027 and arrive from 2026 in about equal GW (net 0.12 GW, P50). A 2027 cut moves chips into 2028, where they need fiber too, so there is no read on 2028's call."
+  "note": "Linear read of WP62's room (money_ladder.json): 2027 moves 2.32 points toward chips per GW of US chips that wait for fiber. Lead-time slips leave 2027 and arrive from 2026 in about equal GW (net 0.12 GW, P50). A 2027 cut moves chips into 2028, where they need fiber too, so there is no read on 2028's call."
  },
  "for_rent": {
   "2026": {

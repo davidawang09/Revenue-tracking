@@ -4754,6 +4754,116 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Weighted run shares from six-decimal copies (WP111; 2026-12-20)
+
+Result [I]: every script that weights the gap model's run shares now
+weights six-decimal copies and rounds once, so a blended share is its raw
+value rounded once. Eleven numbers in three doc tabs, values in four
+charts, six numbers in the summary report and two in the 2027 site-ledger
+report move by one rounding step. No model input moved, the gap model's
+draws and stores are the same, and the call does not move.
+
+The limit that WP109 and WP110 left open [E]: 13 scripts run the head of
+the gap model and weight its run shares, and the reconciliation blends
+its worlds, from the stored three-decimal shares. A weight of rounded
+shares can differ from the weight of the raw shares by up to 0.001, so a
+blended share could round to a different third decimal than its raw
+value does.
+
+What changed [E]:
+- `model/gap_model_v4.py` writes "raw6" in each cell-year of the
+  reconciliation grid: six-decimal copies of the chip-bind share, the
+  idle shares at 0, 10, 20 and 40 GW, the mean idle power and chips, the
+  mean energized power and the P50s of idle power, idle chips, power
+  switched on and US and global chips. The power sweep keeps six-decimal
+  copies of its shares and P50s too. The stores stay as they were.
+- `recon/build_recon.py` blends every view (inside, reconciled, outside,
+  equal weights, linked sides) and the four worlds, counts the worlds
+  where chips bind in most runs and solves the break-even power from the
+  six-decimal copies, and writes the by-world chip-bind shares at six
+  decimals (`p_chips_bind_by_world_6dp`). Its tables by world keep the
+  three-decimal stores.
+- The 13 scripts weight six-decimal copies of the run shares (marked as
+  set values with `hset()`), and read their reconciled baseline from the
+  reconciliation's own blend: the Texas-freeze test, the NERC check and
+  NERC margins, the ERCOT side run, the capex-guide reading, the money
+  ladder, the shock ladder and the screen, the 2029-2030 risks, room and
+  Valley Link checks, the fiber run and the arrival rates' year blend.
+  The chip chain, the funding check, the site ledger and the weights
+  break-even read the six-decimal matrix or the six-decimal copies.
+
+Scope [E]: four scripts use the stored percentiles as model inputs, not
+as shares to weight: the rent model's world volumes, the guide book's
+cell medians, the credit model's cumulative-gap quantiles and the lab
+chains' view inputs. They rebuild a distribution or a volume from the
+stored P10, P50 and P90, so the stores are the inputs there, and they
+keep them.
+
+What moved [E] (the doc and the reports now show the new values):
+- Reconciliation: the equal-weights chip-bind share is 0.143 in 2026
+  (was 0.142) and 0.535 in 2030 (was 0.536); the reconciliation tab shows
+  53.5% (was 54%). In the four worlds on reconciled weights, the world
+  where ample chips arrive has more than 20 GW of idle chips at the end
+  of 2030 in 0.212 of its runs (was 0.211).
+- What flips the call: with chips at the physical ceilings, the 2030
+  break-even is 41.7 GW of power (was 41.6). The smallest weight moves
+  that turn a year are 33.8 points in 2027 (to the low chip case; was
+  33.7), 10.5 and 36.3 points in 2029 (were 10.6 and 36.2) and 23.8
+  points in 2030 (was 23.9).
+- Money ladder: the weak case with free cash flow at zero from 2027 gives
+  0.5549 (was 0.555), shown as 55% (was 55.5%) in the main tab and the
+  report. The rise in 2028 money that turns the year is 11.28 GW, or 25%
+  (was 11.26 GW and 24%), and the money factor is 0.9028 (was 0.9032).
+- Room ladder: in the extreme PJM hold case the 2028 inside view is 0.785
+  (was 0.7853), shown as 78.5% (was 79%) in the supply tab.
+- Site-ledger report: the Texas-freeze test gives 78.3% (was 78.4%) and
+  46.5% (was 46.4%).
+- Charts: the money-and-power ladder (21 values), the named 2029-2030
+  risks (8 values; five sit on a rounding edge and now show two
+  decimals: 45.65, 43.55, 47.95, 54.65 and 57.05), the reconciliation
+  blends (equal weights in 2026 and 2030) and the four worlds (idle
+  chips, 0.212).
+
+Checks [E]:
+- Trial: `rebuild/rebuild_check.py` ran the 102 python lines of the run
+  order in a git worktree and reached a fixed point in two passes (pass
+  1: 30 files changed; pass 2: none). The outputs here are the trial's.
+- On fresh exports of the five tabs: the call table, bad 0; the database
+  tab compare at its accepted state (rows same 116, diff 16; bullets same
+  32, diff 3); the rent tab matches its generator; the total scan, hand 0
+  (ok 32, rounding 24, explained 33, notsum 25); catalog problems 0 (64
+  assets, 368 files).
+- Chart scan: 65 charts, no value outside its sources and no label hit.
+  Besides the four charts updated above, it flagged seven charts whose
+  sources changed; in each, every hit is another quantity that shares a
+  rounded value (dates, axis ticks, the model's own P10-P90). The 11
+  charts are marked checked at WP111 in `docgen/charts_manifest.json`.
+- Edge scan: 683 edge shares in 55 files and 151 candidate lines (was
+  152). The two new matches are another quantity with the same value.
+
+Limits: the edge scan's unit filter reads the whole path, so it skips
+the shares under a key that holds _b, _m or _gw (p_chips_bind, a _base
+or _money key, p_idle_chips_gt_20_gw). The md formatters of the room,
+Valley Link, shock and screen scripts are not edge-aware; those md files
+are not in the doc. Charts that show a four-decimal store at one decimal
+do not all apply the edge rule yet (the break-even count curve has 12
+such points). WP113 takes these up.
+
+Files: `model/gap_model_v4.py`, `recon/build_recon.py`,
+`recon/capex_guide_reading.py`, `recon/weights_breakeven.py`,
+`chain/build_chain.py`, `gov/ercot_side_run.py`, `gov/nerc_margins.py`,
+`sites/arrival_rates.py`, `sites/nerc_check.py`, `sites/site_ledger.py`,
+`sites/texas_freeze.py`, `supply/grid/risks_2029_2030.py`,
+`supply/grid/room_2029_2030.py`, `supply/grid/valley_link_check.py`,
+`supply/money/funding_check.py`, `supply/money/money_ladder.py`,
+`supply/optics/fiber_gap_run.py`, `supply/screen/build_screen.py`,
+`supply/screen/build_shocks.py` and their outputs; `report/`;
+`docgen/charts_manifest.json`; `catalog/registry.json`, `catalog/out/`.
+
+How to run: the run order does not change. After a change to the gap
+model, run the reconciliation and then the scripts above, as in the
+rebuild check (WP102 section).
+
 ### A committed raw-store check and an edge-share scan (WP110; 2026-12-20)
 
 Result [I]: the raw-value check of WP108 is now a repo tool that anyone can
@@ -4849,8 +4959,8 @@ straight into text is checked only by the doc and report scans. numpy's
 rounding is not wrapped; no run-order script uses it. Both doc matchers
 look for a value near other numbers of the same object; read each
 candidate by hand. The edge scan does not read a range given only as its
-P50, or a share shown in a chart. 13 scripts weight the gap model's stored
-run shares (WP111, open).
+P50, or a share shown in a chart. The 13 scripts that weighted the gap
+model's stored run shares now weight six-decimal copies (WP111).
 
 Files: `rebuild/raw_runner.py`, `rebuild/raw_check.py`,
 `rebuild/out/raw_check.json` and `.md`; `rebuild/edge_scan.py`,
@@ -4986,8 +5096,8 @@ The scripts [E]:
   Valley Link checks, the fiber run and the arrival rates' year blend. A
   weighted share there can differ from one weighted from raw shares by
   0.001 at most; the 2029-2030 risks script's inside view for campuses
-  abroad in 2030 moved by 0.0007 this way. WP111 (open) would weight raw
-  shares there.
+  abroad in 2030 moved by 0.0007 this way. WP111 now weights six-decimal
+  copies there.
 
 What moved [E]:
 - Model: of the gap model's stored numbers, six weighted or tie values

@@ -73,6 +73,8 @@ ns = {"__file__": MODEL, "__name__": "gap_model_head"}
 t0 = time.time()
 exec(compile("\n".join(src[:cutl[0]]), MODEL, "exec"), ns)
 simulate, summarize, variant, BASE = ns["simulate"], ns["summarize"], ns["variant"], ns["BASE"]
+_rawv = lambda x, _r=ns["raw"], _s=ns["hset"]: _s(float(_r(x)), 6)   # WP111: a run share at six decimals, as the gap
+#   model stores it for the reconciliation (raw6); weight these, then round once
 assert ns["YEARS"][1] == 2027 and ns["YEARS"][2] == 2028
 CI = ns["CI"]; RPM = ns["RECON_PM"]; scen = ns["scen"]
 _rm = {k: v for k, v in CI["recon_money"].items() if k != "basis"}
@@ -106,7 +108,7 @@ for c in cases:
         t = y - 2026
         on = b[t]["total_on"]
         row[str(y)] = dict(cut_gw=r(c["cut_gw"][y], 2), grid_mult=r(c["mult"][y], 4), total_on=on, base_p=b[t]["p_chips_bind"],
-                           **{wn: r(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)][t]["p_chips_bind"] for p in wt["power"] for ch in wt["chips"]), 4)
+                           **{wn: r(sum(wt["power"][p] * wt["chips"][ch] * _rawv(cells[(p, ch)][t]["p_chips_bind"]) for p in wt["power"] for ch in wt["chips"]), 4)
                               for wn, wt in W.items()},
                            share_of_room_to_half_bar=r(c["cut_gw"][y] / room[y]["to_half_bar_gw"], 2),
                            above_half_bar_gw=r(on[1] - bar[y]["half"], 1), above_simple_bar_gw=r(on[1] - bar[y]["simple"], 1))

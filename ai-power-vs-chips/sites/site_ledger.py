@@ -360,7 +360,7 @@ t28 = [t for t in RC["tests"] if t["id"] == "power_2028"][0]
 used28 = [r for r in t28["rows"] if r["in_outside_range"] and r["kind"] in ("forecast", "actual")]   # the rows in the reconciliation's median
 mids = sorted(r["mid"] for r in used28); out_med8 = t28["outside_median"]
 assert abs((mids[len(mids) // 2] if len(mids) % 2 else (mids[len(mids) // 2 - 1] + mids[len(mids) // 2]) / 2.0) - out_med8) < 0.051, "the 2028 outside median does not match recon/out/recon.json"
-p_rec8 = sum(w["p_world"] * w["p_chips_bind"]["2028"] for w in RC["four_worlds"]["sets"]["reconciled"])
+p_rec8 = RC["blends"]["reconciled"]["p_chips_bind"]["2028"]   # WP111: the stored blend, rounded once from raw
 g12_8 = unr(grades8[1]["total_gw"]) + unr(grades8[2]["total_gw"]); g34_8 = unr(grades8[3]["total_gw"]) + unr(grades8[4]["total_gw"])
 def need8(b): return dict(power_switched_on_gw=hround(b, 2), from_grades_3_and_4_gw=hround(b - g12_8, 2), share_of_grades_3_and_4=hround((b - g12_8) / g34_8, 4),
                           slip_that_makes_power_the_limit_gw=hround(tot8 - b, 2), slip_share_of_grades_3_and_4=hround((tot8 - b) / g34_8, 4))

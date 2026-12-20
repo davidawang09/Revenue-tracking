@@ -34,6 +34,8 @@ ns = {"__file__": MODEL, "__name__": "gap_model_head"}
 t0 = time.time()
 exec(compile("\n".join(src[:cut[0]]), MODEL, "exec"), ns)
 simulate, summarize, variant, BASE = ns["simulate"], ns["summarize"], ns["variant"], ns["BASE"]
+_rawv = lambda x, _r=ns["raw"], _s=ns["hset"]: _s(float(_r(x)), 6)   # WP111: a run share at six decimals, as the gap
+#   model stores it for the reconciliation (raw6); weight these, then round once
 assert ns["YEARS"][2] == 2028
 CI = ns["CI"]; RPM = ns["RECON_PM"]; scen = ns["scen"]
 _rm = {k: v for k, v in CI["recon_money"].items() if k != "basis"}
@@ -48,7 +50,8 @@ DB = json.load(open(os.path.join(ROOT, "recon", "inputs", "outside_reports.json"
 W = {k: DB["weights"][k] for k in ("inside_view", "reconciled")}
 G = json.load(open(os.path.join(ROOT, "model", "results", "gap_results_v4.json"), encoding="utf-8"))
 RC = json.load(open(os.path.join(ROOT, "recon", "out", "recon.json"), encoding="utf-8"))
-stored = dict(inside_view=G["weighted"]["2028"], reconciled=sum(w["p_world"] * w["p_chips_bind"]["2028"] for w in RC["four_worlds"]["sets"]["reconciled"]))
+# WP111: the reconciled baseline is the stored blend (rounded once from raw), not a sum of the four worlds' 3-decimal stores
+stored = dict(inside_view=G["weighted"]["2028"], reconciled=RC["blends"]["reconciled"]["p_chips_bind"]["2028"])
 CASES = json.load(open(LEDGER, encoding="utf-8"))["evidence_2028"]["texas"]["freeze_cases"]
 
 def kw_for(pk, kind, k):
@@ -75,7 +78,7 @@ for c in CASES:
     row = dict(id=c["id"], kind=c["kind"], k=c["k"], total_on=b["total_on"], power_ai=b["power_ai"], chip_us=b["chip_us"], gap=b["gap"],
                idle_power_end=b["idle_power_end"], base_p=b["p_chips_bind"], chips_at_capacity_p=cells[("ours", "at_capacity")]["p_chips_bind"])
     for wn, wt in W.items():
-        row[wn] = hround(sum(wt["power"][p] * wt["chips"][ch] * cells[(p, ch)]["p_chips_bind"] for p in wt["power"] for ch in wt["chips"]), 4)
+        row[wn] = hround(sum(wt["power"][p] * wt["chips"][ch] * _rawv(cells[(p, ch)]["p_chips_bind"]) for p in wt["power"] for ch in wt["chips"]), 4)
     out_cases.append(row)
     print(c["id"], row["total_on"][1], row["base_p"], row["inside_view"], row["reconciled"], f"{time.time() - t0:.0f}s")
     sys.stdout.flush()

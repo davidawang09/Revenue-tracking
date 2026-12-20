@@ -1571,7 +1571,7 @@
      "model_power_switched_on_p50_gw": 39.8,
      "chance_chips_limit": {
       "model_base_case": 0.924,
-      "inside_view": 0.8982,
+      "inside_view": 0.8978,
       "reconciled": 0.5688,
       "chips_at_capacity": 0.655
      }
@@ -1589,8 +1589,8 @@
      "model_power_switched_on_p50_gw": 41.7,
      "chance_chips_limit": {
       "model_base_case": 0.951,
-      "inside_view": 0.9297,
-      "reconciled": 0.6159,
+      "inside_view": 0.9296,
+      "reconciled": 0.6158,
       "chips_at_capacity": 0.731
      }
     },
@@ -1647,8 +1647,8 @@
      "model_power_switched_on_p50_gw": 35.0,
      "chance_chips_limit": {
       "model_base_case": 0.819,
-      "inside_view": 0.7836,
-      "reconciled": 0.4512,
+      "inside_view": 0.7834,
+      "reconciled": 0.4511,
       "chips_at_capacity": 0.455
      }
     },
@@ -1665,7 +1665,7 @@
      "model_power_switched_on_p50_gw": 33.8,
      "chance_chips_limit": {
       "model_base_case": 0.785,
-      "inside_view": 0.7439,
+      "inside_view": 0.7438,
       "reconciled": 0.4168,
       "chips_at_capacity": 0.402
      }
@@ -1694,7 +1694,7 @@
      "model_power_switched_on_p50_gw": 32.0,
      "chance_chips_limit": {
       "model_base_case": 0.718,
-      "inside_view": 0.6736,
+      "inside_view": 0.6738,
       "reconciled": 0.3658,
       "chips_at_capacity": 0.323
      }
@@ -1723,7 +1723,7 @@
      "model_power_switched_on_p50_gw": 29.4,
      "chance_chips_limit": {
       "model_base_case": 0.598,
-      "inside_view": 0.5512,
+      "inside_view": 0.5513,
       "reconciled": 0.2894,
       "chips_at_capacity": 0.212
      }
@@ -1741,8 +1741,8 @@
      "model_power_switched_on_p50_gw": 27.8,
      "chance_chips_limit": {
       "model_base_case": 0.51,
-      "inside_view": 0.4644,
-      "reconciled": 0.2421,
+      "inside_view": 0.4645,
+      "reconciled": 0.2422,
       "chips_at_capacity": 0.152
      }
     }
@@ -1979,7 +1979,7 @@
     },
     "chance_idle_power_end_2028": {
      "our_chips": 0.229,
-     "reconciled_chip_mix": 0.177
+     "reconciled_chip_mix": 0.176
     },
     "idle_chips_end_2027_gw": [
      2.3,

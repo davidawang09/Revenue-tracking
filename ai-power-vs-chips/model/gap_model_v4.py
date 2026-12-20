@@ -628,6 +628,21 @@ if "recon_money" in CI and "low_2027" in CI:
            "money_x1_3": dict(chip27=tuple(_rm["x1_3"]["chip27"]), chip28=tuple(_rm["x1_3"]["chip28"])),
            "at_capacity": dict(chip27=cap27, growth=g_cap, chip28=None)}
     RECON_GRID = {"power_worlds": list(_pw), "chip_worlds": list(_cw), "thresholds_gw": [0, 10, 20, 40], "cells": {}}
+
+    def _raw6(r, row, cum, t):
+        """WP111: a world's numbers at six decimals, for the weighted views of the reconciliation."""
+        q6 = lambda v: hround(float(v), 6)
+        p50 = lambda a: q6(np.percentile(a, 50))
+        en = np.diff(np.minimum(np.cumsum(r["chip_us"], axis=1), np.cumsum(r["power_ai"], axis=1)), axis=1, prepend=0.0)
+        return {"p_chips_bind": q6(raw(row["p_chips_bind"])),
+                "p_idle_power_gt": {str(x): q6((-cum[:, t] > x).mean()) for x in (0, 10, 20, 40)},
+                "p_idle_chips_gt": {str(x): q6((cum[:, t] > x).mean()) for x in (0, 10, 20, 40)},
+                "mean_idle_power_end": q6(np.maximum(-cum[:, t], 0).mean()),
+                "mean_idle_chips_end": q6(np.maximum(cum[:, t], 0).mean()),
+                "mean_energized": q6(en[:, t].mean()),
+                "idle_power_end_p50": p50(np.maximum(-cum[:, t], 0)), "idle_chips_end_p50": p50(np.maximum(cum[:, t], 0)),
+                "total_on_p50": p50(r["total_on"][:, t]), "chip_us_p50": p50(r["chip_us"][:, t]),
+                "chip_global_p50": p50(r["chip_global"][:, t])}
     for _p, _pk in _pw.items():
         RECON_GRID["cells"][_p] = {}
         for _c, _ck in _cw.items():
@@ -645,16 +660,23 @@ if "recon_money" in CI and "low_2027" in CI:
                  "mean_energized": hround(float(np.diff(np.minimum(np.cumsum(_r["chip_us"], axis=1), np.cumsum(_r["power_ai"], axis=1)),
                                                        axis=1, prepend=0.0)[:, t].mean()), 2),
                  "p_idle_power_gt": {str(x): hround(float((-_cum[:, t] > x).mean()), 3) for x in (0, 10, 20, 40)},
-                 "p_idle_chips_gt": {str(x): hround(float((_cum[:, t] > x).mean()), 3) for x in (0, 10, 20, 40)}}
+                 "p_idle_chips_gt": {str(x): hround(float((_cum[:, t] > x).mean()), 3) for x in (0, 10, 20, 40)},
+                 # WP111: six-decimal copies of the numbers that recon/build_recon.py weights across the 20 worlds, so
+                 # each weighted view rounds once from raw values, not from the 1- to 3-decimal stores above.
+                 "raw6": _raw6(_r, _rows[t], _cum, t)}
                 for t, y in enumerate(YEARS)]
     # Break-even sweep: our power path x k in 2027-2030 (2026 unchanged), with our chips and with chips at capacity
     RECON_GRID["power_sweep"] = {"basis": "our total power-on x k in 2027-2030; p_chips_bind and total_on p50 by year", "rows": []}
     for _kf in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1):
         _row = {"k": _kf}
         for _c in ("ours", "at_capacity"):
-            _rows = summarize(simulate(variant(power_mult=[1.0, _kf, _kf, _kf, _kf], **_cw[_c])))
+            _sim = simulate(variant(power_mult=[1.0, _kf, _kf, _kf, _kf], **_cw[_c]))
+            _rows = summarize(_sim)
             _row[_c] = {"p_chips_bind": [r["p_chips_bind"] for r in _rows], "total_on_p50": [r["total_on"][1] for r in _rows],
-                        "idle_power_end_p50": [r["idle_power_end"][1] for r in _rows], "idle_chips_end_p50": [r["idle_chips_end"][1] for r in _rows]}
+                        "idle_power_end_p50": [r["idle_power_end"][1] for r in _rows], "idle_chips_end_p50": [r["idle_chips_end"][1] for r in _rows],
+                        # WP111: six-decimal copies for the break-even crossing in recon/build_recon.py
+                        "raw6": {"p_chips_bind": [hround(float(raw(r["p_chips_bind"])), 6) for r in _rows],
+                                 "total_on_p50": [hround(float(np.percentile(_sim["total_on"][:, t], 50)), 6) for t in range(len(_rows))]}}
         RECON_GRID["power_sweep"]["rows"].append(_row)
 # 22) WP26 (supply/bridge_to_grid/check_hybrid_ercot.py, 2026-12-18): on-site plant beside a grid hookup that already
 #     covers the load (ERCOT survey). Cases only: the WS16 base double count plus the ERCOT flow, twice it, or the flow

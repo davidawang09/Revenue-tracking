@@ -112,7 +112,7 @@ WP85 on ERCOT's own newer lists (our actuals-based load path) [E]: room at 13.75
 | Case | Cut 2028 / 2029 / 2030 (GW) | 2028 base / inside / reconciled | 2029 | 2030 |
 |---|---|---|---|---|
 | Base | 0.00 / 0.00 / 0.00 | 92% / 90% / 57% | 90% / 88% / 58% | 83% / 81% / 55% |
-| PJM holds all data-center growth for July 2029-2031 (WP46) | 3.67 / 7.67 / 8.67 | 82% / 79% / 45% | 71% / 68% / 39% | 64% / 61% / 38% |
+| PJM holds all data-center growth for July 2029-2031 (WP46) | 3.67 / 7.67 / 8.67 | 82% / 78.5% / 45% | 71% / 68% / 39% | 64% / 61% / 38% |
 | PJM as above, and MISO holds July 2030-2031 | 3.67 / 10.04 / 13.54 | 81% / 77% / 44% | 59% / 56% / 31% | 46% / 44% / 26% |
 
 MISO held July peak (our path, MW): 3,562.5 (2030), 3,750 (2031 at the 2030 pace).

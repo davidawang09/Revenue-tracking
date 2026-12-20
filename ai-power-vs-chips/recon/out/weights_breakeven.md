@@ -8,11 +8,11 @@ a = weight on the slow power worlds (now 35%); b = weight on the money-ample chi
 
 | Year | P(chips bind) now | Arrives, caps | Arrives, ample | Slow, caps | Slow, ample | a that turns it (b held) | b that turns it (a held) |
 |---|---|---|---|---|---|---|---|
-| 2026 | 6% | 8% | 8% | 3% | 3% | - | - |
+| 2026 | 6% | 8% | 8% | 3.5% | 3.5% | - | - |
 | 2027 | 46% | 67% | 56% | 18% | 11% | 26% | 1% |
 | 2028 | 57% | 90% | 67% | 22% | 5% | 46% | 78% |
 | 2029 | 58% | 89% | 68% | 28% | 9% | 49% | 88% |
-| 2030 | 55% | 82% | 62% | 29% | 13% | 45% | 72.5% |
+| 2030 | 55% | 81.5% | 62% | 29% | 13% | 45% | 72.5% |
 
 ## 2. The smallest single move that turns each year
 
@@ -21,18 +21,18 @@ a = weight on the slow power worlds (now 35%); b = weight on the money-ample chi
 | 2026 | none turns it | - | none turns it | - |
 | 2027 | 17 GW a year to SemiAnalysis-like | 4.2 | money x 1.3 to low (memory tax, substrates short) | 21.8 |
 | 2028 | ours to 17 GW a year | 8.4 | ours to at capacity | 28.5 |
-| 2029 | ours to 17 GW a year | 10.6 | ours to at capacity | 36.2 |
-| 2030 | ours to 17 GW a year | 7.0 | ours to at capacity | 23.9 |
+| 2029 | ours to 17 GW a year | 10.5 | ours to at capacity | 36.3 |
+| 2030 | ours to 17 GW a year | 7.0 | ours to at capacity | 23.8 |
 
 Moves of weight away from our own path (points to turn the year; '-' = the full move does not turn it):
 
 | Year | power: ours to SemiAnalysis-like | power: ours to government pace | power: ours to 25 GW a year | power: ours to 17 GW a year | chips: ours to low (memory tax, substrates short) | chips: ours to money x 1.3 | chips: ours to at capacity |
 |---|---|---|---|---|---|---|---|
 | 2026 | - | - | - | - | - | - | - |
-| 2027 | 13.3 | - | - | - | 33.7 | - | - |
-| 2028 | - | - | 11.0 | 8.4 | - | 39.1 | 28.5 |
-| 2029 | - | - | 15.5 | 10.6 | - | - | 36.2 |
-| 2030 | - | - | 11.2 | 7.0 | - | 31.9 | 23.9 |
+| 2027 | 13.3 | - | - | - | 33.8 | - | - |
+| 2028 | - | - | 11.0 | 8.4 | - | 39.2 | 28.5 |
+| 2029 | - | - | 15.5 | 10.5 | - | - | 36.3 |
+| 2030 | - | - | 11.2 | 7.0 | - | 31.9 | 23.8 |
 
 ## 3. The four weight sets
 
@@ -41,7 +41,7 @@ Moves of weight away from our own path (points to turn the year; '-' = the full 
 | inside_view | 0% | 0% | 4% | 64.5% | 90% | 88% | 81% |
 | reconciled | 35% | 45% | 6% | 46% | 57% | 58% | 55% |
 | outside_view | 60% | 70% | 8% | 31% | 35% | 38% | 38% |
-| equal_weights | 40% | 50% | 14% | 48% | 54% | 56% | 54% |
+| equal_weights | 40% | 50% | 14% | 48% | 54% | 56% | 53.5% |
 
 ## 4. A measured 2027 power count (US power switched on, our basis)
 

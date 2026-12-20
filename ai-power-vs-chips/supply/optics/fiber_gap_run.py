@@ -271,20 +271,21 @@ def main():
             del r
     t_of = {str(y): t for t, y in enumerate(YEARS)}
 
-    def cells(cu_by_c):
+    def cells(cu_by_c, nd=3):
         """P(chips bind) by year, power path and chip path; rounded as the model rounds (3 decimals): a copy of the
-        model's stored run shares, so a set value (lib/hround.py hset)."""
+        model's stored run shares, so a set value (lib/hround.py hset). nd=6: the six-decimal copies that the model
+        stores for the reconciliation (raw6), which the blends weight (WP111)."""
         res = {}
         for y in YEARS:
             t = t_of[str(y)]
-            res[str(y)] = {p: {c: hset(float((cu_by_c[c][:, t] - pai_w[p][:, t] < 0).mean()), 3) for c in CW} for p in PW}
+            res[str(y)] = {p: {c: hset(float((cu_by_c[c][:, t] - pai_w[p][:, t] < 0).mean()), nd) for c in CW} for p in PW}
         return res
 
     def blend(cl, y):
         return sum(wp * sum(RW["chips"][c] * cl[y][p][c] for c in CW) for p, wp in RW["power"].items())
 
-    base_cells = cells(cu_w)
-    rec0 = {str(y): blend(base_cells, str(y)) for y in YEARS}
+    base_cells, base6 = cells(cu_w), cells(cu_w, 6)
+    rec0 = {str(y): blend(base6, str(y)) for y in YEARS}
     for y in YEARS:
         assert abs(rec0[str(y)] - RC["blends"]["reconciled"]["p_chips_bind"][str(y)]) < 0.0005, (y, rec0[str(y)])
     assert abs(rh(rec0["2027"], 4) - ML["base"]["2027"]["reconciled"]) < 1e-9 and abs(rh(rec0["2028"], 4) - ML["base"]["2028"]["reconciled"]) < 1e-9
@@ -326,10 +327,10 @@ def main():
                 arr[:, t_of[y]] = new[y]
             cu_new[c] = arr
             stats[c] = st
-        cl = cells(cu_new)
-        raw[key] = {str(y): blend(cl, str(y)) for y in YEARS}
+        cl, cl6 = cells(cu_new), cells(cu_new, 6)
+        raw[key] = {str(y): blend(cl6, str(y)) for y in YEARS}
         res_ = {"reconciled": {y: rh(v, 4) for y, v in raw[key].items()}, "ours_ours": {str(y): cl[str(y)]["ours"]["ours"] for y in YEARS},
-                "points_by_chip_path": {y: {c: rh(100 * RW["chips"][c] * sum(wp * (cl[y][p][c] - base_cells[y][p][c]) for p, wp in RW["power"].items()), 2)
+                "points_by_chip_path": {y: {c: rh(100 * RW["chips"][c] * sum(wp * (cl6[y][p][c] - base6[y][p][c]) for p, wp in RW["power"].items()), 2)
                                             for c in CW} for y in ("2027", "2028")}}
         if not detail:
             return res_

@@ -903,6 +903,7 @@ for name, gy in (("inference_trend", EP["fitted_additions_growth_inference"]), (
 RC = J("recon/out/recon.json")
 RW = RC["blends"]["reconciled"]["weights"]
 MX = RC["p_chips_bind_by_world"]
+MX6 = RC.get("p_chips_bind_by_world_6dp") or MX      # WP111: weight the six-decimal run shares, then round once
 SIDES = {"money_caps_chips": ["low", "ours"], "money_ample": ["money_x1_3", "at_capacity"]}
 w_ample = sum(RW["chips"][k] for k in SIDES["money_ample"])
 money_link = {
@@ -913,7 +914,7 @@ for y in ("2027", "2028", "2029", "2030"):
     side_p = {}
     for side, ks in SIDES.items():
         ws = sum(RW["chips"][k] for k in ks)
-        side_p[side] = sum(RW["chips"][k] / ws * sum(RW["power"][pk] * MX[y][pk][k] for pk in RW["power"]) for k in ks)
+        side_p[side] = sum(RW["chips"][k] / ws * sum(RW["power"][pk] * MX6[y][pk][k] for pk in RW["power"]) for k in ks)
     blend = (1 - w_ample) * side_p["money_caps_chips"] + w_ample * side_p["money_ample"]
     d = side_p["money_caps_chips"] - side_p["money_ample"]
     money_link["by_year"][y] = {

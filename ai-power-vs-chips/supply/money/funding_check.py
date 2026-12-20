@@ -347,6 +347,7 @@ def main(inp_path, out_dir):
     # kept. Check: under our power path the line gives close to the case's own gap-model run. ----
     RC = J("recon/out/recon.json")
     RW, MX, CP = RC["blends"]["reconciled"]["weights"], RC["p_chips_bind_by_world"], RC["worlds"]["paths"]["chip_us_p50"]
+    MX = RC.get("p_chips_bind_by_world_6dp") or MX      # WP111: the six-decimal run shares, so the weighted views round once
     ml27 = J("chain/out/chain.json")["step8_tokens"]["money_link"]["by_year"]["2027"]
     w_amp = RW["chips"]["money_x1_3"] + RW["chips"]["at_capacity"]
     wl, wo = RW["chips"]["low"], RW["chips"]["ours"]
