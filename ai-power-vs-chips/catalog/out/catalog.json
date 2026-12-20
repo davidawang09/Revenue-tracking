@@ -1488,7 +1488,7 @@
     }
    ],
    "n_files": 19,
-   "bytes": 518831,
+   "bytes": 519284,
    "record_counts": {
     "supply/money/inputs/money_inputs.json::buyers": 11,
     "supply/money/inputs/backlog_inputs.json::sellers": 5,

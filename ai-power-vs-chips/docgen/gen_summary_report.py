@@ -584,7 +584,7 @@ def chart_credit():
                 y0 = y(cum) - (2 if j else 0)
                 y1 = y(cum + v)
                 what = "chips that wait for power" if key.startswith("chips") else "power that waits for chips"
-                tip = f"{yr} {DOT} {n}|${hu(v, 1)}B {DOT} expected cost of {what} (mean)"
+                tip = f"{yr} {DOT} {n}|${hue1(v)}B {DOT} expected cost of {what} (mean)"
                 _col(o, cx - cw / 2, cw, y0, y1, c, j == len(vis) - 1, tip)
                 cum += v
             o.append(f'<text class="cap" x="{cx:.1f}" y="{y(cum) - 8:.1f}" text-anchor="middle">'
@@ -2308,15 +2308,15 @@ def backlog_block():
     def bk(x):
         return hu(x, 1 if float(x) % 1 else 0)
     rows = [[n, f"{bk(s['backlog_b'])} ({day[s['as_of']]})", f"{sg(s['change_12m_b'], 0)} / {sg(s['change_q_b'], 0)}",
-             hu(s["ai_backlog_b_p10_p50_p90"][1]), hu(s["gw_sold_p10_p50_p90"][1], 1), hu(s["contracted_build_gw_p50"]["2028"], 1),
+             hue(s["ai_backlog_b_p10_p50_p90"][1]), hu(s["gw_sold_p10_p50_p90"][1], 1), hu(s["contracted_build_gw_p50"]["2028"], 1),
              f"{hu(s['gw_booked_per_yr_12m_pace_p10_p50_p90'][1], 1)} / {hu(s['gw_booked_per_yr_latest_q_pace_p10_p50_p90'][1], 1)}",
              hu(s["k_flow_2028_latest_q_pace_p50"], 2) + TIMES] for n, s in S.items()]
-    rows.append([("<b>Five sellers</b>", ""), f"<b>{hu(F['backlog_b'])}</b>", f"<b>{sg(F['change_12m_b'], 0)} / {sg(F['change_latest_q_b'], 0)}</b>",
-                 f"<b>{hu(F['ai_backlog_b_p10_p50_p90'][1])}</b>", f"<b>{hu(F['gw_sold_p10_p50_p90'][1], 1)}</b>",
+    rows.append([("<b>Five sellers</b>", ""), f"<b>{hue(F['backlog_b'])}</b>", f"<b>{sg(F['change_12m_b'], 0)} / {sg(F['change_latest_q_b'], 0)}</b>",
+                 f"<b>{hue(F['ai_backlog_b_p10_p50_p90'][1])}</b>", f"<b>{hu(F['gw_sold_p10_p50_p90'][1], 1)}</b>",
                  f"<b>{hu(F['contracted_build_gw_p10_p50_p90']['2028'][1], 1)}</b>",
                  f"<b>{hu(F['gw_booked_per_yr_12m_pace_p10_p50_p90'][1], 1)} / {hu(F['gw_booked_per_yr_latest_q_pace_p10_p50_p90'][1], 1)}</b>",
                  f"<b>{hu(F['k_flow_2028_latest_q_pace_p10_p50_p90'][1], 2)}{TIMES}</b>"])
-    t = table(["Seller", "Backlog, $B (as of 2026)", "Change, $B: 12 months / latest quarter", "AI part, $B", "GW sold on full contracts",
+    t = table(["Seller", "Backlog, $B (as of 2026)", "Change, $B: 12 months / latest quarter", "AI part, $B (P50)", "GW sold on full contracts",
                "Contracted build 2028, GW", "GW booked a year: 12-month pace / latest quarter", "Latest-quarter bookings over the 2028 build"],
               rows, num=(1, 2, 3, 4, 5, 6, 7), colw=["13%", "12%", "13%", "9%", "11%", "11%", "16%", "15%"])
     nv, cu = F["contract_value_5yr_b_per_gw_nvidia_custom_p50"]
@@ -2326,7 +2326,7 @@ def backlog_block():
     return f"""
 <h3 id="backlog">Contracted cloud backlog against our 2027{NDASH}2028 money (WP59, 18 December 2026)</h3>
 <p class="note pre">Conviction: medium-low. The backlogs are reported {lb('Fs')} (<a href="https://www.zacks.com/stock/news/3018768/microsoft-q1-earnings-beat-estimates-as-cloud-accelerates">Zacks, Microsoft</a>; <a href="https://www.zacks.com/stock/news/3037305/does-alphabet-s-561b-cloud-backlog-give-the-stock-revenue-visibility">Zacks, Alphabet</a>; <a href="https://geekwire.com/2026/aws-growth-hits-39-its-fastest-in-nearly-five-years-as-amazon-misses-on-earnings/">GeekWire, AWS</a>; <a href="https://cryptobriefing.com/oracle-backlog-revenue-conversion-12-months/">Crypto Briefing, Oracle</a>; <a href="https://fourweekmba.com/ai-coreweave-tops-its-q3-guide-backlog-jumps-27-to-132-5b/">FourWeekMBA, CoreWeave</a>). The AI shares, the contracted share of each seller{RSQ}s build and the contract value per GW are ours {lb('E')}; each moves the GW figures by about 15{NDASH}25%. The test covers {pc(F['contracted_share_of_money_gw_p50']['2028'])} of the 2028 money GW. Source: <code>supply/money/out/backlog_check.json</code>.</p>
-<p><b>The cloud backlog supports our 2027{NDASH}2028 money for the five cloud sellers; it shows no shortfall.</b> Microsoft, Alphabet, Amazon, Oracle and CoreWeave held ${hu(F['backlog_b'])}B of contracted backlog at their latest quarter, about {pc(F['ai_share_p50'])} of it AI {lb('E')}. Our contract values come from our own cluster costs and a markup set on the Oracle{NDASH}OpenAI contract ($300B for about 4.5 GW over about five years {lb('Fs')}): ${hu(nv)}B per GW for 5 years of Nvidia capacity and ${hu(cu)}B for custom chips {lb('E')}.</p>
+<p><b>The cloud backlog supports our 2027{NDASH}2028 money for the five cloud sellers; it shows no shortfall.</b> Microsoft, Alphabet, Amazon, Oracle and CoreWeave held ${hue(F['backlog_b'])}B of contracted backlog at their latest quarter, about {pc(F['ai_share_p50'])} of it AI {lb('E')}. Our contract values come from our own cluster costs and a markup set on the Oracle{NDASH}OpenAI contract ($300B for about 4.5 GW over about five years {lb('Fs')}): ${hu(nv)}B per GW for 5 years of Nvidia capacity and ${hu(cu)}B for custom chips {lb('E')}.</p>
 {t}
 <ul>
 <li><b>2026{NDASH}2027 is sold {lb('E')}.</b> The AI backlog pays for {hu(F['gw_sold_p10_p50_p90'][1], 1)} GW ({hu(F['gw_sold_p10_p50_p90'][0], 1)}{NDASH}{hu(F['gw_sold_p10_p50_p90'][2], 1)}) on full contracts: {hu(F['cover_of_2026_2027_build_p10_p50_p90'][1], 2)}{TIMES} what our money builds for these sellers under contract in 2026{NDASH}2027. So {hu(F['sold_beyond_2026_2027_build_gw_p10_p50_p90'][1], 1)} GW is already sold into 2028, most of it at Oracle.</li>
@@ -3228,12 +3228,12 @@ def sec_rent():
         v = RWW[w]
         od = v["orders_deferred_mean_gw"]
         rwr.append([(f"<b>{E(wname(w))}</b>", "kw"), pc(v["p_world"]), MEM_CASE.get(v["memory_case"], v["memory_case"]),
-                    f"{hu(od['2028'], 1)} / {hu(od['2030'], 1)}", hue(v["pool_b"]["2027"][1]), poolc(v["pool_b"], "2028"),
+                    f"{hue1(od['2028'])} / {hue1(od['2030'])}", hue(v["pool_b"]["2027"][1]), poolc(v["pool_b"], "2028"),
                     poolc(v["pool_b"], "2030"), pc(chip_share(w))])
     od8 = sum(wts[w] * D_(RWW[w]["orders_deferred_mean_gw"]["2028"]) for w in WORLDS)
     od0 = sum(wts[w] * D_(RWW[w]["orders_deferred_mean_gw"]["2030"]) for w in WORLDS)
     prc, pbs = rw["pool_reconciled_b"], rw["pool_base_b"]
-    rwr.append([("<b>Reconciled mix</b>", "kw"), "100%", "by world", f"{hu(od8, 1)} / {hu(od0, 1)}", hue(prc["2027"][1]),
+    rwr.append([("<b>Reconciled mix</b>", "kw"), "100%", "by world", f"{hue1(od8)} / {hue1(od0)}", hue(prc["2027"][1]),
                 poolc(prc, "2028"), poolc(prc, "2030"), "–"])
     rwr.append([("<b>Base case (the table above)</b>", "kw"), "–", "base case", "–", hue(pbs["2027"][1]),
                 poolc(pbs, "2028"), poolc(pbs, "2030"), "–"])
@@ -3421,7 +3421,7 @@ def sec_credit():
         ocf = (f"{hu(x['cash_pct_of_2028_ocf'][1], 1)}% <span class='dimr'>({hu(x['cash_pct_of_2028_ocf'][2], 1)}%)</span>"
                if "cash_pct_of_2028_ocf" in x else "–")
         p10 = pc(x["p_cash_above_10pct_ocf"]) if "p_cash_above_10pct_ocf" in x else "–"
-        rows.append([n, f"{hu(x['cash_fixed_charges_b'][1], 1)} <span class='dimr'>({hu(x['cash_fixed_charges_b'][2], 1)})</span>", ocf, p10])
+        rows.append([n, f"{hue1(x['cash_fixed_charges_b'][1])} <span class='dimr'>({hue1(x['cash_fixed_charges_b'][2])})</span>", ocf, p10])
     t2 = table(["Tenant group", "Cash charges on idle power in 2030, $B: P50 (P90)", "As % of 2028 operating cash flow: P50 (P90)",
                 "Runs above 10% of operating cash flow"], rows, num=(1, 2, 3), colw=["34%", "24%", "24%", "18%"])
     orow = []

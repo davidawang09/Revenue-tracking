@@ -4754,6 +4754,73 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Numbers on a rounding edge: the report against the doc (WP106; 2026-12-20)
+
+Result [I]: after WP105 the summary report still rounded 19 stored values
+that sit exactly on a rounding edge half-up, in 34 places. For 16 of them
+the doc shows the same value the same way (59.6 GW for a stored 59.55) or
+does not show it. Three did not match: the doc shows the extra decimal and
+the report did not. They are the credit table's 2030 cash charges on idle
+power for the IG four ($5.75B; the report said 5.8) and for the neoclouds
+($2.05B; 2.1), and the 2030 chip orders deferred in the world where money
+is ample and power is slow (11.25 GW; 11.3). The report now shows them as
+the doc does, and the tips of its idle-cost chart follow the same rule
+($3.35B, $8.45B and $6.35B). One table did not add up. In the cloud
+backlog table (WP59; main tab and report) CoreWeave's AI part showed $133B
+against a whole backlog of $132.5B, and the five sellers' backlog showed
+$2,587B against parts that add to $2,586.5B. `supply/money/backlog_check.py`
+stored the AI parts rounded to whole $B; it now stores 4 decimals, so
+CoreWeave's AI part shows $132.5B, and the total shows $2,586.5B. The call
+does not move.
+
+How we checked [E]:
+- A copy of the report generator marks each number that it rounds from a
+  value exactly on an edge: 25 places in the text and 7 tips in its charts,
+  for 19 values. Two places round twice, so there are 34 roundings.
+- Each value was looked for in the five tab exports and in the doc's chart
+  code. The doc shows 16 of them half-up, as the report does, or not at all:
+  26.55 and 0.35 (the four worlds' credit cost; 26.6 and 0.4), 59.55 (the 2028
+  physical ceiling, 59.6 GW; main and reconciliation tabs), 0.65 (0.7 GW unpaid
+  in 2027 with markets shut), 2,586.5 (the backlog total, now 2,586.5; see
+  above), 2.25 (Oracle's contracted 2028 build, 2.3 GW, which keeps its
+  column's parts adding to 14.7; xAI's P10), 2.55 (2.6-6.6 GW), 6.65 (6.7 GW),
+  1.125 and 1.105 (the 4Q26 memory price index, 1.13 and 1.11), 1.025 (1.03),
+  0.285 (about 0.29x) and 5.35 (only in the report). The doc's idle-cost chart
+  gives its values with two decimals.
+- In the backlog table each column's parts were added and set against its
+  total. The reported columns and the GW columns add up. The AI part's total
+  ($1,778B) is the P50 of the five sellers' sum, not the sum of their P50s
+  ($1,779.2B; the parts as shown add to $1,778.5B); its header now says P50, in
+  the doc and the report.
+- The patched backlog check's output differs from the last commit only in
+  the AI parts (each by less than $0.5B), the verdict's $2,586.5B and its
+  markdown table. The report differs only in the cells, tips, header and
+  sentence named here.
+
+Rule [I]: shares and percents on an edge show one more decimal everywhere
+(WP104, WP105). Other numbers are rounded half-up once to the decimals that
+their place shows, unless their table already shows an edge with one more
+decimal (the report's rent pools, the supply tab's credit table, the rent
+tab's four worlds, the backlog table's totals) or the parts of a column
+must add to its total. Where the doc and the report show the same stored
+value, they show it the same way.
+
+Generators: `docgen/gen_summary_report.py` uses `hue1` (one decimal, two
+on an edge) for the credit table's cash charges, the four worlds' deferred
+orders and the idle-cost chart's tips, and `hue` (whole; one decimal on an
+edge) for the backlog table's AI parts and totals.
+`supply/money/backlog_check.py` stores its AI parts with 4 decimals and
+writes whole $B (one decimal on an edge) in its verdict and table.
+
+Limits: no full scan of non-share numbers in the doc was made. Their edges
+depend on the decimals that each place shows, so such a scan needs a hand
+check of each table; WP105's limit for hand-copied supply-tab tables also
+holds here.
+
+Rebuild check (row 120 (a)) after WP105, 2026-12-20: 118 lines, 102 run,
+16 skipped, 0 failed; 2 passes; a fixed point; no output changed
+(`rebuild/out/rebuild_check.md`).
+
 ### Shares on a rounding edge in the tabs and the report (WP105; 2026-12-20)
 
 Result [I]: 34 numbers in the text of the doc's tabs and 26 in the summary
@@ -13213,7 +13280,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/gen_rent_chart.py`, `docgen/static/rent_chart_tmpl.jsx` | Code of the chart in the rent tab (rent pool by group; rent by link) and, from WP76, the data rows of the chart by world (`rent_worlds_rows.txt`), built from `supply/rent/out/rent_balance_raw.json` (six decimals, so each label and tooltip is rounded once; the function `r6` stops at a rounding tie) |
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
-| `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding; from WP76 the rent numbers come from `supply/rent/out/rent_balance_raw.json`, so each is rounded once; from WP105 a whole percent exactly on a rounding edge shows one more decimal); the sentences, the dated releases and the positioning rules are in the script |
+| `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding; from WP76 the rent numbers come from `supply/rent/out/rent_balance_raw.json`, so each is rounded once; from WP105 a whole percent exactly on a rounding edge shows one more decimal; from WP106 the credit table's cash charges, the four worlds' deferred orders and the idle-cost chart's tips show one more decimal on an edge, as the doc does, and the backlog table's AI parts and totals show a whole $B with one decimal on an edge); the sentences, the dated releases and the positioning rules are in the script |
 | `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-19): 60 sources, 73 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it) |
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
@@ -13406,7 +13473,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and five neocloud money cases on the chip inputs and the gap model (three for capex cuts and the P10 rent path, WP58; two for deliveries a quarter late, WP90; common random numbers; the script asserts the saved base). Inputs hand-kept (7 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
-| `supply/money/backlog_check.py`, `supply/money/inputs/backlog_inputs.json` | WP59: the five cloud sellers' contracted backlog (RPO) against the capacity our money builds for them under contract: AI backlog, GW sold on full contracts, bookings pace against the 2028 contracted build, and four money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (5 sellers, 6 observations). Output `supply/money/out/backlog_check.json` and `.md`; feeds no model |
+| `supply/money/backlog_check.py`, `supply/money/inputs/backlog_inputs.json` | WP59: the five cloud sellers' contracted backlog (RPO) against the capacity our money builds for them under contract: AI backlog, GW sold on full contracts, bookings pace against the 2028 contracted build, and four money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (5 sellers, 6 observations). Output `supply/money/out/backlog_check.json` and `.md` (from WP106 the AI parts are stored with 4 decimals, and the verdict and table show whole $B with one decimal on an edge); feeds no model |
 | `supply/money/lab_payer_check.py`, `supply/money/inputs/lab_payer_inputs.json` | WP60: OpenAI's and Anthropic's 2026-2028 compute bills on our money view (purchases by host from the WS18 shares, live GW, rents from the WP59 contract values, their own chips at cash price or break-even rent) against what their own plans can pay (revenue plus cash burn x the compute share): coverage scaled to 2026, the money cut, the revenue and burn each lab needs, and six money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (2 labs, 9 observations). Output `supply/money/out/lab_payer_check.json` and `.md`; feeds no model |
 | `supply/money/funding_check.py`, `supply/money/inputs/funding_inputs.json` | WP61: the five big cloud buyers' (Alphabet, Amazon, Microsoft, Meta, Oracle) 2026-2028 capex on our money view against their operating cash flow, payouts, cash and debt room: the outside money needed, the money they cannot raise with debt at rating limits (ability) or with bond and stock markets shut (closed), Oracle at its guided pace, free cash flow held at zero (the choice cases), eight money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base) and the 2027 cases in the reconciled view. Inputs hand-kept (5 companies, 10 observations). Output `supply/money/out/funding_check.json` and `.md`; feeds no model |
 | `supply/money/money_ladder.py`, `supply/money/inputs/money_ladder_inputs.json` | WP62: the money tests of WP58-WP61 alone and together, beside the stored power shocks: 9 money units (median cases, one upside) and 3 combinations made buyer by buyer (medians; the larger cut where two tests cut the same buyer, plus the labs' unpaid bill where a cash-flow rule binds), each run through the chip inputs and the gap model under the five power paths of the reconciliation (common random numbers; the script asserts the saved base and the stored worlds); the money room that flips each year (bisection); and the power ladder as stored. Inputs hand-kept. Output `supply/money/out/money_ladder.json` and `.md`; feeds no model |

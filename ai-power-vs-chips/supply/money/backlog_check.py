@@ -52,6 +52,15 @@ def pct3(x, nd=2):
     return [rh(np.percentile(x, p), nd) for p in (10, 50, 90)]
 
 
+def wb(x):
+    """$B as a whole number with commas, rounded half up once; a value exactly on
+    a rounding edge (x.5) shows one decimal, so CoreWeave's AI backlog of $132.5B
+    does not read $133B, above its whole backlog (WP106)."""
+    d = Decimal(repr(float(x)))
+    nd = 1 if abs(d) % 1 == Decimal("0.5") else 0
+    return "{:,.{}f}".format(d.quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP), nd)
+
+
 def tri_u(u, lo, mode, hi):
     lo, mode, hi = float(lo), float(mode), float(hi)
     if hi <= lo:
@@ -128,7 +137,7 @@ def main(inp_path, out_dir):
                        g12=g12, gq=gq, gw12=gw12, gwq=gwq, gwq_net=gwq_net, add=add, surplus=surplus)
         S_OUT[name] = {
             "what": S["what"], "as_of": S["latest"], "backlog_b": B, "change_12m_b": rh(d12, 1), "change_q_b": rh(dq, 1),
-            "ai_backlog_b_p10_p50_p90": pct3(ai_stock, 0), "ai_share_p50": rh(np.median(ai_stock / B), 3),
+            "ai_backlog_b_p10_p50_p90": pct3(ai_stock, 4), "ai_share_p50": rh(np.median(ai_stock / B), 3),
             "platform_mix_gw_2027": {p: rh(v, 3) for p, v in w.items()},
             "contract_value_b_per_gw_p10_p50_p90": pct3(V, 1), "revenue_b_per_gw_yr_p10_p50_p90": pct3(R, 2),
             "gw_sold_p10_p50_p90": pct3(gw_stock, 1),
@@ -224,7 +233,7 @@ def main(inp_path, out_dir):
         "five_sellers": {
             "backlog_b": rh(B_all, 1), "change_12m_b": rh(d12_all, 1), "change_latest_q_b": rh(dq_all, 1),
             "change_per_q_avg_12m_b": rh(d12_all / 4, 2),
-            "ai_backlog_b_p10_p50_p90": pct3(ai_all, 0), "ai_share_p50": rh(np.median(ai_all / B_all), 3),
+            "ai_backlog_b_p10_p50_p90": pct3(ai_all, 4), "ai_share_p50": rh(np.median(ai_all / B_all), 3),
             "gw_sold_p10_p50_p90": pct3(gw_all, 1),
             "contracted_build_gw_p10_p50_p90": {y: pct3(add_all[y], 1) for y in YRS},
             "money_gw_p50_all_buyers": {y: rh(tot[y], 2) for y in YRS},
@@ -264,7 +273,7 @@ def main(inp_path, out_dir):
     ms, cz = S_OUT["Microsoft"], out["cases"]["cases"]
     cnt = {y: np.median(add_all[y]) for y in YRS}
     x = dict(
-        B=rh(B_all, 0), aish=pc(F["ai_share_p50"]), aib=F["ai_backlog_b_p10_p50_p90"][1], d12=rh(d12_all, 0),
+        B=wb(B_all), aish=pc(F["ai_share_p50"]), aib=wb(F["ai_backlog_b_p10_p50_p90"][1]), d12=rh(d12_all, 0),
         vnv=F["contract_value_5yr_b_per_gw_nvidia_custom_p50"][0], vcu=F["contract_value_5yr_b_per_gw_nvidia_custom_p50"][1],
         gw=F["gw_sold_p10_p50_p90"][1], cov=F["cover_of_2026_2027_build_p10_p50_p90"][1],
         b2627=rh(np.median(add_all["2026"] + add_all["2027"]), 1),
@@ -283,8 +292,8 @@ def main(inp_path, out_dir):
         cpd=F["contract_per_dollar_of_it_5yr_nvidia_custom_p50"][0])
     out["verdict"] = (
         "[I] The cloud backlog supports our 2027-2028 money for the five cloud sellers; it shows no shortfall. "
-        "Microsoft, Alphabet, Amazon, Oracle and CoreWeave held ${B:,.0f}B of contracted backlog at their latest quarter, "
-        "{aish} of it AI (${aib:,.0f}B), up ${d12:,.0f}B in 12 months. At contract values built from our own costs "
+        "Microsoft, Alphabet, Amazon, Oracle and CoreWeave held ${B}B of contracted backlog at their latest quarter, "
+        "{aish} of it AI (${aib}B), up ${d12:,.0f}B in 12 months. At contract values built from our own costs "
         "(${vnv:.0f}B per GW for 5 years of Nvidia capacity, ${vcu:.0f}B for custom chips) the AI backlog pays for {gw:.1f} GW "
         "on full contracts: {cov:.2f}x the {b2627:.1f} GW that our money builds for these sellers under contract in 2026-2027, "
         "so {sur:.1f} GW is already sold into 2028. Net adds slowed to ${dqa:.0f}B in the latest quarter from ${avg:.0f}B a quarter "
@@ -337,7 +346,7 @@ def main(inp_path, out_dir):
     for n, s in S_OUT.items():
         cb = s["contracted_build_gw_p50"]
         M.append("| {} | {} | {} | {:+.1f} | {:+.1f} | {} | {} | {} / {} / {} | {} | {} / {} | {} / {} |".format(
-            n, s["as_of"], s["backlog_b"], s["change_12m_b"], s["change_q_b"], s["ai_backlog_b_p10_p50_p90"][1],
+            n, s["as_of"], s["backlog_b"], s["change_12m_b"], s["change_q_b"], wb(s["ai_backlog_b_p10_p50_p90"][1]),
             s["gw_sold_p10_p50_p90"][1], cb["2026"], cb["2027"], cb["2028"], s["sold_beyond_2026_2027_build_gw_p10_p50_p90"][1],
             s["gw_booked_per_yr_12m_pace_p10_p50_p90"][1], s["gw_booked_per_yr_latest_q_pace_p10_p50_p90"][1],
             s["k_flow_2028_latest_q_pace_p50"], s["k_flow_2028_12m_pace_p50"]))
