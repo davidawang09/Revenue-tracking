@@ -12,8 +12,9 @@ Usage:
 Each name=path is a markdown export of a doc tab or an HTML report; max_line cuts the file there
 (for example, the main tab before its change logs). The script reads every JSON output of the repo
 (not inputs, docgen, data or rebuild/out; not the older model versions), finds the stored shares
-(0 < |v| <= 1, three decimals, last digit 5; paths that name a unit such as _gw, _b or price are
-left out) and counts a line when it holds one of the share's two whole percents (half up, or
+(0 < |v| <= 1, three decimals, last digit 5; a path with a part that names a unit, such as a key
+with a gw, b or price word, is left out: WP113 reads the path part by part, and a p_ key is a
+share) and counts a line when it holds one of the share's two whole percents (half up, or
 rounded down) and, within 160 characters, the whole percents of at least two other shares of the
 same object or list (two significant digits or more): the sibling rule. A second rule, the
 series rule, reads a row that shows one value per year or per case: the share's series is the same
@@ -38,7 +39,9 @@ from decimal import Decimal, ROUND_HALF_UP
 
 OLD = re.compile(r"gap_results_v(3|4_\d+)\.json$|gap_results_v[12]\.json$|chip_inputs_v4_\d+\.json$")
 SKIP = {"catalog/registry.json", "docgen/charts_manifest.json", "catalog/out/catalog.json"}
-UNIT = re.compile(r"(_gw|_m|_b|_gwh|units|h100e|_mw|_tw|_bcfd|_usd|_kw|_per_|price|eps|gw_)")
+# WP113: a unit is read part by part (a word of a key between underscores), not anywhere in the
+# path: "_b" no longer drops p_chips_bind, nor "_m" a _money key; a p_ key is a share.
+UNIT_TOK = {"gw", "m", "b", "gwh", "mw", "tw", "bcfd", "usd", "kw", "units", "h100e", "per", "eps"}
 WINDOW = 160
 RUN = 3   # series rule: members of the series in a row, the share among them
 TOK = re.compile(r"(?<![\d.,])(\d+(?:\.\d+)?)(?=\s?%|–\d+(?:\.\d+)?\s?%)")
@@ -75,6 +78,18 @@ def read_doc(path, mx):
 
 def comps(path):
     return re.findall(r"/[^/\[]*|\[\d+\]", path)
+
+
+def unit_path(path):
+    """True when a part of the path names a unit (GW, $M, $B, a price, a count per unit...)."""
+    for c in comps(path):
+        name = c.lstrip("/").lower()
+        if not name or name.startswith("[") or name.startswith("p_"):
+            continue
+        toks = re.split(r"[_\s]+", name)
+        if UNIT_TOK & set(toks) or any(t.startswith("price") for t in toks):
+            return True
+    return False
 
 
 def keyorder(k):
@@ -171,7 +186,7 @@ def main():
             continue
         rseen = set()
         for path, x in triples(o):
-            if UNIT.search(path.lower()) or not all(abs(v) <= 1 for v in x) or not (x[0] <= x[1] <= x[2]):
+            if unit_path(path) or not all(abs(v) <= 1 for v in x) or not (x[0] <= x[1] <= x[2]):
                 continue
             eg = [is_edge(v) for v in x]
             if not any(eg):
@@ -200,7 +215,7 @@ def main():
         for path, v, par in walk(o):
             if not (0 < abs(v) <= 1) or v.as_tuple().exponent != -3 or v.as_tuple().digits[-1] != 5:
                 continue
-            if UNIT.search(path.lower()):
+            if unit_path(path):
                 continue
             n_edge += 1
             by_file[f] += 1

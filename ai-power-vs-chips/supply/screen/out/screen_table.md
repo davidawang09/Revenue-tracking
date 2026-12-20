@@ -5,8 +5,8 @@ SemiAnalysis's count of delayed US capacity: 2.3 GW of IT = 2.6-3.2 GW of facili
 | Case | Label | 2027 cut, GW | 2027 power on, P50 (P10-P90) | 2027 P(chips bind): base; inside view; reconciled | 2028 cut, GW | 2028 power on, P50 (P10-P90) | 2028 P(chips bind): base; inside view; reconciled |
 |---|---|---|---|---|---|---|---|
 | Base (no cut) | - | 0.0 | 28.8 (21.9-37.4) | 71%; 65%; 46% | 0.0 | 39.8 (29.6-52.4) | 92%; 90%; 57% |
-| SemiAnalysis count, all due in 2027 | [E] | 2.9 | 25.9 (19.6-33.6) | 54%; 47%; 33% | 0.0 | 39.8 (29.6-52.4) | 93%; 91%; 58% |
-| SemiAnalysis count and the Jupiter slip, 2027 | [E] | 3.6 | 25.2 (19.1-32.8) | 48%; 41%; 29% | 1.2 | 38.6 (28.7-50.9) | 92%; 89%; 56% |
+| SemiAnalysis count, all due in 2027 | [E] | 2.9 | 25.9 (19.6-33.6) | 53.5%; 47%; 33% | 0.0 | 39.8 (29.6-52.4) | 93%; 91%; 58% |
+| SemiAnalysis count and the Jupiter slip, 2027 | [E] | 3.6 | 25.2 (19.1-32.8) | 48%; 41%; 29% | 1.2 | 38.6 (28.7-50.9) | 91.5%; 89%; 56% |
 | Rystad: moratoriums run into 2028 | [E] | 2.5 | 26.3 (19.9-34.1) | 45%; 39%; 28% | 12.0 | 27.7 (20.0-37.1) | 52%; 49%; 26% |
 
 ## China's mineral controls

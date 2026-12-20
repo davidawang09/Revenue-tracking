@@ -4754,6 +4754,114 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Shares on a rounding edge: every key, md tables and charts (WP113; 2026-12-20)
+
+Result [I]: the three limits that WP111 left open are closed. The
+edge-share scan now reads the shares under every key, seven places in the
+doc that showed a share on a rounding edge as a whole percent now show one
+more decimal, four scripts write the edge rule into their md tables, and a
+new check reads the number formats and the data of every chart; eight
+charts were fixed. No model input or stored number moved, and the call
+does not move.
+
+The rule [E] (WP105): a share whose store sits exactly on a rounding edge
+shows one more decimal, with the digits from the raw value. A
+three-decimal store that ends in 5 (0.245) shows as 24.5%, not 25%. A
+four-decimal store that ends in 5 (0.1125), shown with one decimal of
+percent, shows as 11.25, not 11.3.
+
+What changed [E]:
+- `rebuild/edge_scan.py` reads its unit filter one key of the path at a
+  time. A path is left out when one of its keys holds a unit word (gw, m,
+  b, mw, usd, price and the like) between underscores; a key that starts
+  with p_ is a share. Before, the filter read the whole path as one
+  string, so "_b" dropped p_chips_bind and "_m" dropped every _money key.
+  The scan now reads 1,141 edge shares in 69 files (was 683 in 55).
+- `supply/grid/room_2029_2030.py`, `supply/grid/valley_link_check.py`,
+  `supply/screen/build_shocks.py` and `supply/screen/build_screen.py`:
+  pc() shows a share on an edge with one more decimal, as the doc does.
+  Their JSON outputs do not change. The md tables change in 14 places
+  in the room ladder, four in the shock ladder (53.5%, 85.5%, 19.5% and
+  29.5%) and two in the screen (53.5% and 91.5%); the Valley Link table
+  holds no share on an edge. These md tables are not in the doc.
+- `docgen/chart_edge_scan.py` (new) reads the code of every chart in
+  `docgen/charts_manifest.json` and runs four checks: a whole-percent
+  format with no edge branch where the chart data hold a three-decimal
+  edge store; a one-decimal format where the data hold a four-decimal
+  edge store; and, for each key of the chart data, a series of a source
+  list shown as percents (with one decimal, or whole) where a member on
+  the edge is at the plain rounded form and not at the edge form. Its
+  record is `rebuild/out/chart_edge.json` and `.md`. A chart's manifest
+  entry can list edge_ok matches (key, number, source path and why) that
+  a hand read found to be other numbers; the record shows them as
+  acknowledged, and lists an edge_ok entry that no longer matches, so it
+  can be removed.
+
+What moved [E] (the doc now shows the new values):
+- Main tab: substrates and T-glass set the 2027 chip level in 24.5% of
+  runs (was 25%) in three places: chain step 3, the gap-by-year table and
+  the global supply-and-demand table.
+- Supply tab: the same share in the substrates and the N3 logic sections
+  (24.5%, was 25%); with module supply at the bottom of forecasts, optics
+  fall below chips in 73.5% of 2026 runs (was 74%); the 2028
+  large-transformer shortfall for all buyers is 16% (1.5-28.5%) (was
+  2-29%).
+- Charts: five charts now format a share on an edge with one more decimal
+  (12 values: the 2027 chip ceilings, Oracle's empty-hall risk and the
+  2029-2030 grid hookups on the supply tab; the four worlds for 2028 and
+  the outside worlds on the reconciliation tab). Three charts now hold 24
+  data points in the edge form: the break-even count curve (12) and the
+  capex-guide reading (10) on the reconciliation tab, and the moratorium
+  cases on the supply tab (53.5% and 91.5%, as the text beside it says).
+
+Checks [E]:
+- Edge scan, on fresh exports of the five tabs and the two reports: 204
+  candidate lines (151 with the old filter). Of the lines that the new
+  filter added, seven showed an edge share as a whole percent (fixed
+  above); we read the others, and each shows another quantity with the
+  same value. The record is `rebuild/out/edge_scan.json` and `.md`.
+- Chart edge check: 65 charts, no finding. Two matches are acknowledged
+  (edge_ok), both in the capex-guide chart: the edge stores sit at guide
+  sums that the chart does not plot ($1,475B and $1,055B; it plots $850B
+  to $1,450B in $25B steps), and the chart numbers that match are other
+  points (40.0 at $1,275B; 47.9 at $1,050B in the second reading). Four
+  charts round to whole percents with no edge branch but hold no edge
+  value now; the record lists them to watch.
+- The edge scan run on the chart code (each chart's code as a doc):
+  four candidate charts; we read each, and each match is another quantity
+  with the same value (a hurdle rate or a price move, for example).
+- On fresh exports of the five tabs: the call table, bad 0; the database
+  tab compare at its accepted state (rows same 116, diff 16; bullets same
+  32, diff 3); the rent tab matches its generator (only the doc's own
+  additions and the two past-date catalyst lines differ); the total scan,
+  hand 0 (ok 32, rounding 24, explained 33, notsum 25); the chart scan, 65
+  charts with no hit, no label hit and no value outside its sources;
+  catalog problems 0 (64 assets, 371 files).
+
+Limits: both scans are matchers, not proofs; read each hit by hand. The
+chart check reads a chart's data only where a source list of three or
+more members lines up with one key of the chart; a share typed once in a
+chart's text is the edge scan's job (run with the chart code as docs).
+
+Files: `rebuild/edge_scan.py`, `rebuild/out/edge_scan.json`,
+`rebuild/out/edge_scan.md`, `docgen/chart_edge_scan.py`,
+`rebuild/out/chart_edge.json`, `rebuild/out/chart_edge.md`,
+`supply/grid/room_2029_2030.py`, `supply/grid/valley_link_check.py`,
+`supply/screen/build_shocks.py`, `supply/screen/build_screen.py` and
+their md outputs; `docgen/charts_manifest.json` (eight charts checked at
+WP113); `catalog/registry.json`, `catalog/out/`.
+
+How to run (from this folder), after a chart's code or its sources
+change, with <code_dir> holding one <widget>.jsx per chart, as for
+`docgen/chart_scan.py`:
+
+```
+python3 -I docgen/chart_edge_scan.py docgen/charts_manifest.json \
+    <code_dir> rebuild/out/chart_edge
+```
+
+The edge scan runs as in the WP110 section.
+
 ### Weighted run shares from six-decimal copies (WP111; 2026-12-20)
 
 Result [I]: every script that weights the gap model's run shares now
@@ -4847,7 +4955,7 @@ or _money key, p_idle_chips_gt_20_gw). The md formatters of the room,
 Valley Link, shock and screen scripts are not edge-aware; those md files
 are not in the doc. Charts that show a four-decimal store at one decimal
 do not all apply the edge rule yet (the break-even count curve has 12
-such points). WP113 takes these up.
+such points). WP113 closed all three (see its section).
 
 Files: `model/gap_model_v4.py`, `recon/build_recon.py`,
 `recon/capex_guide_reading.py`, `recon/weights_breakeven.py`,

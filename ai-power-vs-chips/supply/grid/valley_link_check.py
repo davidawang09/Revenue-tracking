@@ -28,7 +28,12 @@ from hround import hround  # noqa: E402  (lib/hround.py: round half-up on a tie,
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 def r(x, n=1): return hround(float(x), n)  # WP109: half-up with the tie rule (lib/hround.py)
-def pc(x): return f"{r(100 * x, 0):.0f}%"
+def pc(x, nd=0):
+    """Percent, half-up once from the stored share; a share exactly on a rounding edge (0.645) shows one more decimal (64.5%) (WP113)."""
+    v = Decimal(repr(float(x))) * 100
+    if abs(v).scaleb(nd) % 1 == Decimal("0.5"):
+        nd += 1
+    return f"{r(float(v), nd):.{nd}f}%"
 
 V = json.load(open(sys.argv[1], encoding="utf-8")); OUTD = sys.argv[2]
 GI = J("supply/grid/inputs/grid_inputs.json")

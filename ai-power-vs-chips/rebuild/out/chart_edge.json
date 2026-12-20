@@ -1,0 +1,61 @@
+{
+ "as_of": "2026-12-20",
+ "about": "Chart edge check (WP113): charts that round a share on a rounding edge to a whole percent with no edge branch, charts that show four-decimal edge values at one decimal with toFixed, and one-decimal numbers in chart data that equal a four-decimal edge store of the chart's sources (the rule shows two decimals), and whole numbers in chart data that equal a three-decimal edge store (the rule shows one decimal). A matcher, not a proof: read each by hand. No chart text is copied here.",
+ "charts_read": 65,
+ "charts_without_code": [],
+ "findings_by_check": {},
+ "findings": [],
+ "acknowledged": [
+  {
+   "widget": "fb01921c-6b53",
+   "tab": "recon",
+   "check": "data_one_decimal",
+   "key": "p",
+   "number": "40.0",
+   "file": "recon/out/capex_guide_reading.json",
+   "path": "/rows[28]/p_chips_bind/2027",
+   "stored": "0.4005",
+   "rule_shows": "40.05",
+   "why": "the 2027 point at a $1,275B guide sum (0.4004); the chart plots $850B-$1,450B in $25B steps, not the $1,475B row"
+  },
+  {
+   "widget": "fb01921c-6b53",
+   "tab": "recon",
+   "check": "data_one_decimal",
+   "key": "p",
+   "number": "47.9",
+   "file": "recon/out/capex_guide_reading.json",
+   "path": "/rows[11]/p_chips_bind_reading_b/2027",
+   "stored": "0.4785",
+   "rule_shows": "47.85",
+   "why": "the second reading's 2027 point at $1,050B (0.479); the $1,055B row is not plotted"
+  }
+ ],
+ "edge_ok_not_matched": [],
+ "watch_whole_percent_without_edge_branch": [
+  {
+   "widget": "3754ffeb-c6db",
+   "tab": "main",
+   "formatters": 1,
+   "edge_branches": 0
+  },
+  {
+   "widget": "e77d5542-6fc1",
+   "tab": "main",
+   "formatters": 1,
+   "edge_branches": 0
+  },
+  {
+   "widget": "8c500fd6-dc99",
+   "tab": "supply",
+   "formatters": 1,
+   "edge_branches": 0
+  },
+  {
+   "widget": "95f8c2bc-6405",
+   "tab": "recon",
+   "formatters": 1,
+   "edge_branches": 0
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 64,
- "n_files": 368,
+ "n_files": 371,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1935,7 +1935,7 @@
     }
    ],
    "n_files": 15,
-   "bytes": 228686,
+   "bytes": 229224,
    "record_counts": {
     "supply/grid/out/grid_balance.json::regions": 7
    },
@@ -2731,17 +2731,20 @@
   },
   {
    "id": "chart_audit",
-   "ws": "WP103, WP104",
-   "title": "Chart audit: every chart and diagram in the doc with the repo files its numbers come from and the workstream that last checked it; a scan lists the charts whose sources moved since that check, the numbers in a chart that match an old value, the model versions a chart names other than the current one, and the numbers that no listed source holds",
+   "ws": "WP103, WP104, WP113",
+   "title": "Chart audit: every chart and diagram in the doc with the repo files its numbers come from and the workstream that last checked it; a scan lists the charts whose sources moved since that check, the numbers in a chart that match an old value, the model versions a chart names other than the current one, and the numbers that no listed source holds; an edge check lists the chart formats and data numbers that show a share on a rounding edge without the edge rule",
    "side": "all",
    "link": "all",
-   "record": "chart (65 charts and diagrams: tab, widget, embed, title, sources, the workstream that last checked it, what the number scan cannot see, the older model versions it names on purpose, and the worked-out numbers a hand check traced); per scan: chart x changed source (status, changed numeric leaves), number hits (number, place in the code, file, leaf, old and new value), labels (model versions in the code and the caption, label hits, caption found) and values (numbers read, numbers not in the sources, values_ok entries not needed)",
+   "record": "chart (65 charts and diagrams: tab, widget, embed, title, sources, the workstream that last checked it, what the number scan cannot see, the older model versions it names on purpose, the worked-out numbers a hand check traced, and the edge-check matches read by hand as other numbers); per scan: chart x changed source (status, changed numeric leaves), number hits (number, place in the code, file, leaf, old and new value), labels (model versions in the code and the caption, label hits, caption found) and values (numbers read, numbers not in the sources, values_ok entries not needed); per edge check: chart x check (a whole-percent or one-decimal format with no edge branch; a series of a source in the chart data at the whole or one-decimal form of an edge store) with key, number, source leaf, stored value and what the rule shows",
    "count": [
     "docgen/charts_manifest.json::charts"
    ],
    "paths": [
     "docgen/chart_scan.py",
-    "docgen/charts_manifest.json"
+    "docgen/charts_manifest.json",
+    "docgen/chart_edge_scan.py",
+    "rebuild/out/chart_edge.json",
+    "rebuild/out/chart_edge.md"
    ],
    "source": "The doc's chart code (read through the doc's widget tool), markdown exports of the tabs, and the repo outputs now and at each chart's last check",
    "source_type": "model output",
@@ -2749,9 +2752,13 @@
    "access": "open",
    "as_of": "2026-12-20",
    "label": "F",
-   "feeds": "the chart check after each workstream whose outputs feed a chart (WORKPLAN rows 121 and 122); WP103 fixed 9 charts and the text beside a tenth; WP104 fixed one chart's model version and one chart's rounding edges, and added the missing sources of six charts",
-   "gap": "Each chart's source list is hand-kept (WP103 found two charts mapped to too few files; WP104 six more, with the value check). The number scan finds old numbers only, the label check model versions only, and the value check numbers with no place to come from (a match can be chance): a stale as-of date or another label still needs a read. The checks need inputs from the doc: the code of each listed chart saved as a file, and markdown exports of the tabs.",
+   "feeds": "the chart check after each workstream whose outputs feed a chart (WORKPLAN rows 121 and 122); WP103 fixed 9 charts and the text beside a tenth; WP104 fixed one chart's model version and one chart's rounding edges, and added the missing sources of six charts; WP113 fixed eight charts for the edge rule (five number formats, 24 data points)",
+   "gap": "Each chart's source list is hand-kept (WP103 found two charts mapped to too few files; WP104 six more, with the value check). The number scan finds old numbers only, the label check model versions only, and the value check numbers with no place to come from (a match can be chance): a stale as-of date or another label still needs a read. The checks need inputs from the doc: the code of each listed chart saved as a file, and markdown exports of the tabs. The edge check is a matcher too: a number in a chart's data can equal an edge store's whole or one-decimal form by chance (its two matches in the capex-guide chart are guide sums that the chart does not plot).",
    "files": [
+    {
+     "path": "docgen/chart_edge_scan.py",
+     "what": null
+    },
     {
      "path": "docgen/chart_scan.py",
      "what": null
@@ -2759,10 +2766,18 @@
     {
      "path": "docgen/charts_manifest.json",
      "what": null
+    },
+    {
+     "path": "rebuild/out/chart_edge.json",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/chart_edge.md",
+     "what": null
     }
    ],
-   "n_files": 2,
-   "bytes": 36746,
+   "n_files": 5,
+   "bytes": 52898,
    "record_counts": {
     "docgen/charts_manifest.json::charts": 65
    },
@@ -2853,7 +2868,7 @@
    "as_of": "2026-12-20",
    "label": "F",
    "feeds": "the round-once rule of WP108 and WP109 (each shown number rounded once, half-up, from its raw value); the check after a workstream that changes how a script rounds or what the doc shows",
-   "gap": "The doc and chart matches are a matcher, not a proof: a line counts when it holds the stored value's rounding and two numbers of the same object or list; read each by hand. A sum or weight of other scripts' stores counts as raw for the script that makes it; the scripts that weight the gap model's run shares now weight its six-decimal copies (raw6) and round once (WP111). The edge-share scan reads its unit filter on the whole path, so it skips shares under a key that holds _b, _m or _gw (p_chips_bind, a _base or _money key, p_idle_chips_gt_20_gw); a fix is open (WP113). Set values (hset) and code that a script reads from another file and runs are taken as given. The edge-share scan is a matcher too: a line counts by the sibling rule (two other shares of the same object or list nearby), the series rule (three or more members of the share's series in a row) or the range rule (a P10-P90 range of a stored list of three rising shares); a range given only as P50 with no range, or a share shown in a chart, is not read.",
+   "gap": "The doc and chart matches are a matcher, not a proof: a line counts when it holds the stored value's rounding and two numbers of the same object or list; read each by hand. A sum or weight of other scripts' stores counts as raw for the script that makes it; the scripts that weight the gap model's run shares now weight its six-decimal copies (raw6) and round once (WP111). The edge-share scan reads its unit filter part by part (WP113): a key word such as gw, b, m or price drops a path, and a p_ key is a share, so p_chips_bind, a _base or _money key and p_idle_chips_gt_20_gw are read. Set values (hset) and code that a script reads from another file and runs are taken as given. The edge-share scan is a matcher too: a line counts by the sibling rule (two other shares of the same object or list nearby), the series rule (three or more members of the share's series in a row) or the range rule (a P10-P90 range of a stored list of three rising shares); a range given only as P50 with no range, or a share shown in a chart, is not read here (the chart audit's edge check reads chart data, WP113).",
    "files": [
     {
      "path": "rebuild/edge_scan.py",
@@ -2885,12 +2900,12 @@
     }
    ],
    "n_files": 7,
-   "bytes": 300318,
+   "bytes": 383709,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 75,
     "rebuild/out/raw_check.json::doc_candidates": 96,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
-    "rebuild/out/edge_scan.json::candidates": 151
+    "rebuild/out/edge_scan.json::candidates": 204
    },
    "last_commit": "2026-12-20",
    "access_check": null
@@ -3436,7 +3451,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 113196,
+   "bytes": 113455,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
@@ -3485,7 +3500,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 41716,
+   "bytes": 41979,
    "record_counts": {
     "supply/screen/out/shocks.json::cases": 12,
     "supply/screen/out/shocks.json::texas_2028": 2

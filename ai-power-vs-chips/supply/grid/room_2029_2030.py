@@ -40,7 +40,12 @@ def kr(x, nd):
 
 def unr(x):
     return getattr(x, "unr", x)
-def pc(x): return f"{r(100 * x, 0):.0f}%"
+def pc(x, nd=0):
+    """Percent, half-up once from the stored share; a share exactly on a rounding edge (0.645) shows one more decimal (64.5%) (WP113)."""
+    v = Decimal(repr(float(x))) * 100
+    if abs(v).scaleb(nd) % 1 == Decimal("0.5"):
+        nd += 1
+    return f"{r(float(v), nd):.{nd}f}%"
 
 V = json.load(open(sys.argv[1], encoding="utf-8")); OUTD = sys.argv[2]
 GI = J("supply/grid/inputs/grid_inputs.json"); RI = J("supply/rent/inputs/rent_inputs.json")

@@ -155,7 +155,12 @@ os.makedirs(OUTD, exist_ok=True)
 json.dump(out, open(os.path.join(OUTD, "shocks.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
 def f(x, n=1): return f"{r(x, n):.{n}f}"
-def pc(x): return f"{r(100 * x, 0):.0f}%"
+def pc(x, nd=0):
+    """Percent, half-up once from the stored share; a share exactly on a rounding edge (0.645) shows one more decimal (64.5%) (WP113)."""
+    v = Decimal(repr(float(x))) * 100
+    if abs(v).scaleb(nd) % 1 == Decimal("0.5"):
+        nd += 1
+    return f"{r(float(v), nd):.{nd}f}%"
 L = ["# WP34 shock ladder: named power shocks against the 2027 and 2028 room (2026-12-18; PJM cases from WP35; Northern Virginia hold from WP42)", "",
      f"Room before chips stop binding in half of the base runs: {room[2027]['to_half_bar_gw']} GW in 2027 and {room[2028]['to_half_bar_gw']} GW in 2028 "
      f"(to the simple break-even: {room[2027]['to_simple_bar_gw']} and {room[2028]['to_simple_bar_gw']} GW).", "",

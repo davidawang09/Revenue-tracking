@@ -122,7 +122,12 @@ os.makedirs(OUTD, exist_ok=True)
 json.dump(out, open(os.path.join(OUTD, "screen.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
 def f(x, n=1): return f"{r(x, n):.{n}f}"
-def pc(x): return f"{r(100 * x, 0):.0f}%"
+def pc(x, nd=0):
+    """Percent, half-up once from the stored share; a share exactly on a rounding edge (0.645) shows one more decimal (64.5%) (WP113)."""
+    v = Decimal(repr(float(x))) * 100
+    if abs(v).scaleb(nd) % 1 == Decimal("0.5"):
+        nd += 1
+    return f"{r(float(v), nd):.{nd}f}%"
 L = ["# WP33 screen: moratoriums, China's mineral deadlines and four more links (2026-12-18)", "",
      f"SemiAnalysis's count of delayed US capacity: {f(SA_IT)} GW of IT = {f(SA_IT * PUE[0])}-{f(SA_IT * PUE[2])} GW of facility power (P50 {f(sa_fac)}). "
      f"Room before chips stop binding in half of the runs: {room['2027']['to_half_bar_gw']} GW in 2027 and {room['2028']['to_half_bar_gw']} GW in 2028; "
