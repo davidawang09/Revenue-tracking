@@ -4754,6 +4754,150 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The items not in the call, run together (WP129; 2026-12-21)
+
+Result [E]: the call names sized items that it does not fold in, and all
+lean toward chips as the limit. Run together on the gap model's own
+draws, the four that touch 2027-2030 move the reconciled 2027 share from
+45.8% to 54.4% and 2028 from 56.9% to 63.5%. 2027 crosses one half in the
+reconciled and equal-weights blends only; the outside view stays at 40.0%
+and the on-time base-rate reading at 17.0-25.6%. So 2027 still turns on
+how much power arrives on time. The call, its stances and every stored
+number of the call do not change: this is a check, not an input.
+
+Why [E]: each item was sized alone: fiber (WP64), small inference sites
+(WP81), SemiAnalysis's 2026 figure (WP95; 2026 only), the 2028 HBM slip
+(WP124) and the memory tax that the slip's 2028 DRAM price puts on the
+low chip world (WP126). One at a time, each looks small. The question is
+whether they turn 2027 together.
+
+The tool [E]: `recon/one_sided_run.py`, with its inputs in
+`recon/inputs/one_sided_inputs.json` (hand-kept). It runs the gap model
+up to its reconciliation grid (200,000 draws; 20 worlds, 5 power paths x
+4 chip cases) and adds three steps in order, on the same draws:
+1. Small sites (WP81): the screen row's ranges, 0.05-1.0 GW of extra
+   usable power in 2027 (about 0.3 GW) and 0.2-2.5 GW by the end of 2028
+   (about 0.8 GW), read as P10-P90 on the model's two-piece lognormal
+   curve; one draw per run for both years, in every power world; none in
+   2029-2030. An upper side: some of this power may already sit in
+   WS13's reuse or in utility base forecasts.
+2. Fiber (WP64): the fiber test's own functions and draws in each chip
+   world, in its four cases (intensity bottom-up 0.75 or TrendForce
+   shares 0.25; own installs or fiber bought ahead first, 0.5 each),
+   weighted as WP64 weights them.
+3. The chip-tool slip with HBM held, a stress case (WP124 and WP126):
+   the 2028 HBM count with no new wafers and 12-high stacks kept, as a
+   third 2028 ceiling in the chip inputs' own draws (50,000; WP124's
+   seed), and the low chip world's memory-tax factor at the 2028 DRAM
+   price of WP126's held case (0.973; stored 0.989).
+WP95 is not in the run: it is a question of how 2026 is measured. The
+script also runs each step alone, and the same steps on the on-time
+base-rate reading (WP13, WP16), which replaces the slow power worlds and
+leans the other way.
+
+Results [E] (shares of runs in which chips are the limit; "base" is our
+power world with our chip world):
+
+| Step (added in order) | Reconciled 2027 | Reconciled 2028 | Base 2027 | Base 2028 | Outside view 2027 | Outside view 2028 | Equal weights 2027 | Equal weights 2028 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Model as stored | 45.8% | 56.9% | 71.2% | 92.4% | 30.9% | 34.9% | 48.3% | 54.2% |
+| + small sites (WP81) | 48.0% | 58.8% | 73.6% | 93.5% | 32.7% | 36.7% | 49.9% | 55.7% |
+| + fiber, four cases weighted (WP64) | 54.6% | 62.5% | 77.7% | 94.0% | 40.4% | 41.4% | 55.0% | 58.6% |
+| + chip-tool slip, HBM held (WP124, WP126) | 54.4% | 63.5% | 77.7% | 94.2% | 40.0% | 42.5% | 54.7% | 59.5% |
+
+- Each step alone (reconciled 2027 / 2028): small sites 48.0% / 58.8%;
+  fiber 52.5% / 60.5%; chip-tool slip 45.8% / 58.5%.
+- With fiber in, the chip-tool slip lowers reconciled 2027 from 54.6% to
+  54.4%: fewer 2028 chips need less fiber bought ahead in 2027, so fewer
+  2027 chips wait for fiber.
+- The fiber case matters most. With every step, reconciled 2027 is 53.5%
+  (bottom-up, own installs), 48.3% (bottom-up, fiber bought ahead
+  first), 77.8% (TrendForce shares, own installs) or 51.8% (TrendForce
+  shares, fiber bought ahead first); 2028 is 61.3-69.3%.
+- On-time base rates, mid case (power switched on 21.16 GW in 2027 and
+  33.96 GW in 2028): 2027 15.2% as stored, 25.6% with every step; 2028
+  69.6%, then 78.8%. Back-test rates (19.67 / 33.14 GW): 2027 8.4%, then
+  17.0%; 2028 67.6%, then 77.1%.
+- In the draws, small sites are 0.05 / 0.30 / 1.00 GW in 2027 (P10 / P50
+  / P90; mean 0.45) and add 0.15 / 0.50 / 1.50 GW in 2028 (mean 0.71).
+  The 2028 HBM count is below the substrate and logic ceilings in 42.6%
+  of draws.
+- 2029-2030 are partial years (no small sites after 2028; the fiber
+  waits join 2029; the 2028 HBM cut carries forward at the model's
+  growth, an upper bound): reconciled 54.8% / 56.5% with every step
+  (58.4% / 55.0% as stored). We do not read them.
+
+What it means [I]:
+- 2027 is close to even on the chip-side items and a power year on the
+  base rates. All the chip-side items at once take the reconciled share
+  just past one half, and fiber gives most of the move (alone 52.5%).
+  With power at the on-time base rates, 2027 stays a power year even
+  with every item (17.0-25.6%). So the direction of 2027 depends on how
+  much power arrives on time, not on the chip-side items. Conviction on
+  the 2027 direction stays low.
+- 2028 leans to chips on our view and in the reconciled blend, and the
+  items make that lean stronger: 63.5% reconciled with every item and
+  77.1-78.8% at the base rates. The outside view moves up but stays
+  below one half (34.9% to 42.5%).
+- We do not fold the items into the call. Each is one-sided by design
+  (it only takes chips away or adds power), the tool slip with HBM held
+  is a stress case, and the checks that lean the other way (the base
+  rates, the shock ladder) stay outside the blend too. To fold in one
+  side only would bias the call toward chips.
+- No stance changes. The book's returns run on the stored call; we did
+  not run them again on these shares.
+
+Where: `recon/one_sided_run.py`, `recon/inputs/one_sided_inputs.json`,
+`recon/out/one_sided_run.json` and `.md` (ASCII); the README run order
+(after `supply/dram/tool_price_check.py`); the reconciliation asset's
+feeds in `catalog/registry.json`; and the doc: the main tab's paragraph
+after "HBM against the call (WP124)", its 128th change log, and the
+database tab (WP129 update).
+
+Checks [E]: the script ran in 55 seconds and passed its own checks. The
+small-site ranges are the screen row's text. With no step, the 100
+stored cells (20 worlds x 5 years, at 3 and 6 decimals) and the four
+blends come back exactly. Each fiber case and the weighted reading give
+`supply/optics/out/fiber_gap_run.json`; the HBM count alone gives
+`supply/hbm/out/hbm_gap_run.json`; the memory tax alone gives
+`supply/dram/out/tool_price_check.json`; the base-rate readings give the
+stored values of `sites/out/arrival_base_rates.json`. 2026 does not move
+in any step; small sites and fiber raise 2027 and 2028 in every blend;
+the tool slip raises 2028. Under `rebuild/raw_runner.py` (-O) all 489
+stored numbers equal their raw values rounded once at their stored
+decimals.
+The catalog has 71 assets in 408 files, 58 ledger rows and no problem;
+the rent and audit runs did not change. On the WP129 exports: the call
+table has 0 bad cells; the database compare shows only the accepted
+differences once the raw-store check's row has its new count (226 edge
+candidates, was 218); the rent compare (34 lines), the chart scan (65
+charts) and the total scan (ok 32, rounding 24, explained 33, not a sum
+25, by hand 0) find nothing new; the edge scan finds 1,232 edge shares
+in 74 files (44 more, all in the new output) and 226 candidate lines (8
+more, each a chance match of a doc number with an unrelated share of the
+new output; no fix); the chart edge check has 0 findings; the share-move
+scan from df300a0 finds 0 moves, and the past-date scan lists the same
+63 lines. The checks on f1a665b (WP127; row 145 (c)): the rebuild check
+ran 106 lines, 0 failed, with a fixed point after 2 passes (122 steps,
+102 in dependency order); it changed one file, the catalog, whose
+last-commit dates of three assets (sites_epoch, sites_evidence_2027,
+ws10_trackers) moved to the commit's day. The raw-store check ran 102
+lines, 0 failed, compared 106,333 stored numbers (3,647 flags in 80
+files), found 0 not rounded once and 0 chart flags, and lists the same
+97 doc candidates.
+
+How to run (about a minute), from `ai-power-vs-chips/`, after
+`supply/dram/tool_price_check.py`:
+`python3 -I recon/one_sided_run.py recon/inputs/one_sided_inputs.json recon/out`;
+then the catalog chain.
+
+Open: (a) run it again after a change to the fiber, HBM, memory or
+small-site inputs, the gap model or the reconciliation (it is in the run
+block, after the WP126 line); (b) the January capex guides and the
+makers' 2028 DRAM and HBM plans (late January 2027; rows 116 (a) and
+141 (a)) move the chip side; (c) the rebuild and raw-store checks on
+the WP129 commit (row 120 (a)).
+
 ### China's first US-bound gallium since June 2023 (WP128; 2026-12-21)
 
 Result [E]: the screen row on China's ban on US-bound gallium, germanium
@@ -16001,6 +16145,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
+| `recon/one_sided_run.py` | WP129 check (2026-12-21): the items not folded into the call, run together on the gap model's own draws (200,000; the 20 worlds of the reconciliation): small sites (WP81; the screen row's ranges as P10-P90), fiber (WP64's four cases, weighted) and the chip-tool slip with HBM held (WP124's 2028 HBM count in the chip inputs' draws and WP126's memory-tax factor on the low chip world), added in order and each alone; the four blends at 3 and 6 decimals; the same steps on the on-time base-rate reading (mid and back-test rates). Checks that the stored cells and blends and the three earlier tests come back exactly. Changes no output; feeds no model |
+| `recon/inputs/one_sided_inputs.json` | Hand-kept inputs of the WP129 check: the small-site ranges (with the screen row's text, which the script checks against the screen inputs) and seed, the fiber and tool-slip settings, and the base-rate cases |
+| `recon/out/one_sided_run.json` | Output of the WP129 check |
+| `recon/out/one_sided_run.md` | Table of the WP129 check (ASCII) |
 | `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold; WP56 adds a check of how much of the 2026 count is measured, and of our fill against the vendors' guides; WP57 links the token balance to the money side of the call (the reconciled chance that chips are the limit when money caps chips and when it is ample). From WP105 a whole percent exactly on a rounding edge shows one more decimal in `chain/out/chain_table.md`. Reads the workstream outputs, the gap model and the reconciliation, and feeds nothing back. From WP108 `units_by_vendor_m_6dp` and `growth_realized_6dp` keep six-decimal copies for the doc and the report |
 | `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 26 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52; Tom's Hardware on Huawei's HBM limit added in WP53; Epoch AI's inference capacity and compute additions of chips sold added in WP55; Epoch AI's chip-sales data and the vendors' fourth-quarter guides added in WP56); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street, and the fourth-quarter guide check of WP56); tokens per MW by chip class, the use factors and the demand checks |
 | `chain/out/chain.json`, `chain/out/chain_table.md` | Output of the chain: the eight steps by year (P50, with P10-P90 for GW and tokens), the checks against WS2, WS3 and WS4b, and the tables of the main tab's section "Chip chain, 2025-2030" |
@@ -16506,6 +16654,11 @@ python3 -I supply/dram/tool_slip_check.py supply/dram/out
 # gap model's low chip world in memory, on their own seeds; reads their outputs, the WP125 check and the signals
 # check, so run it after supply/dram/tool_slip_check.py; about four minutes; check only, it feeds no model)
 python3 -I supply/dram/tool_price_check.py supply/dram/out
+# WP129: the items not folded into the call, run together (re-runs the gap model's head, the fiber test, the HBM
+# model, the chip inputs and the memory model in memory, on their own seeds; reads the WP64, WP124 and WP126 outputs
+# and sites/out/arrival_base_rates.json, so run it after supply/dram/tool_price_check.py; about a minute; check only,
+# it feeds no model)
+python3 -I recon/one_sided_run.py recon/inputs/one_sided_inputs.json recon/out
 # WP68: the turbine makers against our turbine path (reads the rent inputs and output: run it after the rent script)
 python3 -I supply/power_street/turbine_check.py
 # WP70: the PJM plant owners against our capacity path (reads the rent inputs and output: run it after the rent script)

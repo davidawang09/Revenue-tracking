@@ -1,0 +1,29 @@
+{
+ "_about": "WP129 (2026-12-21): the items that the call does not fold in, run together in the gap model's own draws (recon/one_sided_run.py). Hand-kept. [E] unless a value is labeled otherwise. The call does not read this file.",
+ "steps": ["small_sites", "fiber", "tool_slip"],
+ "small_sites": {
+  "source": "supply/screen/inputs/screen_inputs.json, row small_sites (WP81): the ranges and central values of its 2027 and 2028 verdicts",
+  "screen_text": {
+   "verdict_2027": "We put 0.05-1.0 GW of extra power in 2027 (about 0.3 GW) [E]",
+   "verdict_2028": "0.2-2.5 GW by the end of 2028 (about 0.8 GW) [E]"
+  },
+  "add_2027_gw_p10_p50_p90": [0.05, 0.3, 1.0],
+  "end_2028_gw_p10_p50_p90": [0.2, 0.8, 2.5],
+  "seed": 129081,
+  "_basis": "[E] The row's ranges are read as P10-P90 and its central values as P50, on the lognormal two-piece curve that the gap model uses for its triples. One normal draw per run sets both years (a program that is fast in 2027 is fast in 2028). The 2028 add is the end-2028 total less the 2027 add (at least 0). There is no small-site power in 2029-2030, because WP81 sized 2027-2028 only. The power counts as usable AI power in its year (inference sites: no AI-share cut and no lag credit). Some of it may already sit in WS13's reuse (re-let halls and enterprise rooms) or in utility base forecasts, so this step is an upper side."
+ },
+ "fiber": {
+  "source": "supply/optics/fiber_gap_run.py (WP64): its fiber draws, its four cases (fiber per GW: bottom-up or TrendForce's shares; the shortfall on the year's own installs or on fiber bought ahead first) and their weights (supply/optics/inputs/fiber_inputs.json, calibration_wp64.case_weights)",
+  "_basis": "[E] As WP64: the 2026 anchor and TrendForce's scale are set once per draw on the stored path of our chip world and kept in every world and in every step (they are fiber inputs, not chip results); chips that wait for fiber join the next year."
+ },
+ "tool_slip": {
+  "hbm_case": "no_wafers",
+  "stack_rule": "12hi",
+  "memory_case": "hbm_held_lost",
+  "elasticity": "e0",
+  "hbm_seed": 20261221,
+  "_basis": "[E] A stress case, not a weighted reading: the chip-tool shortage stops every maker's 2028 DRAM wafer adds, and HBM wafers do not grow in 2028 (HBM held). WP124's count with no new HBM wafers and 12-high stacks kept caps each chip world's 2028 chips; WP126's 2028 DRAM price response at the base path's own elasticity (e0) scales the low chip world's memory-tax money. The seed is WP124's (supply/hbm/hbm_gap_run.py)."
+ },
+ "base_rate_cases": ["mid", "backtest"],
+ "_base_rate_basis": "[E] The on-time base-rate reading of sites/arrival_rates.py (WP13, WP16): our power path x the stored factors k (4 decimals) for 2027-2029, chips blended with the reconciled chip weights. It replaces the slow power worlds; it does not stack on them. Here it runs as stored and with every step above."
+}
