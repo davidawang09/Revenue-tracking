@@ -13,15 +13,29 @@
   "export": "main.md",
   "passes": 2,
   "fixed_point": true,
-  "lines": 120,
-  "lines_run": 104,
+  "lines": 121,
+  "lines_run": 105,
   "lines_failed": [],
   "lines_skipped": 16,
-  "minutes": 45.5,
-  "files_hashed": 406,
+  "minutes": 48.6,
+  "files_hashed": 409,
   "dirty_at_start": []
  },
- "changed_files": [],
+ "changed_files": [
+  {
+   "path": "catalog/out/catalog.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 84,
+     "script": "catalog/build_catalog.py",
+     "path": "catalog/out/catalog.json",
+     "kind": "stale on its own",
+     "because": []
+    }
+   ]
+  }
+ ],
  "changed_back": [],
  "order_issues": [
   {
@@ -68,7 +82,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "catalog/out/audit_2027_2028.json",
-   "first_written_by": 111,
+   "first_written_by": 112,
    "writer": "catalog/build_audit_2027_2028.py",
    "in_loop": true
   },
@@ -76,7 +90,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "catalog/out/audit_2027_2028.md",
-   "first_written_by": 111,
+   "first_written_by": 112,
    "writer": "catalog/build_audit_2027_2028.py",
    "in_loop": true
   },
@@ -147,8 +161,24 @@
   {
    "n": 84,
    "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/tool_slip_check.json",
+   "first_written_by": 101,
+   "writer": "supply/dram/tool_slip_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/tool_slip_check.md",
+   "first_written_by": 101,
+   "writer": "supply/dram/tool_slip_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 84,
+   "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/avgo_check.json",
-   "first_written_by": 104,
+   "first_written_by": 105,
    "writer": "supply/power_street/avgo_check.py",
    "in_loop": true
   },
@@ -156,7 +186,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/avgo_check.md",
-   "first_written_by": 104,
+   "first_written_by": 105,
    "writer": "supply/power_street/avgo_check.py",
    "in_loop": true
   },
@@ -164,7 +194,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/book_check.json",
-   "first_written_by": 106,
+   "first_written_by": 107,
    "writer": "supply/power_street/book_check.py",
    "in_loop": true
   },
@@ -172,7 +202,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/book_check.md",
-   "first_written_by": 106,
+   "first_written_by": 107,
    "writer": "supply/power_street/book_check.py",
    "in_loop": true
   },
@@ -180,7 +210,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/guide_book.json",
-   "first_written_by": 108,
+   "first_written_by": 109,
    "writer": "supply/power_street/guide_book.py",
    "in_loop": true
   },
@@ -188,7 +218,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/guide_book.md",
-   "first_written_by": 108,
+   "first_written_by": 109,
    "writer": "supply/power_street/guide_book.py",
    "in_loop": true
   },
@@ -196,7 +226,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/ipp_check.json",
-   "first_written_by": 102,
+   "first_written_by": 103,
    "writer": "supply/power_street/ipp_check.py",
    "in_loop": true
   },
@@ -204,7 +234,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/ipp_check.md",
-   "first_written_by": 102,
+   "first_written_by": 103,
    "writer": "supply/power_street/ipp_check.py",
    "in_loop": true
   },
@@ -212,7 +242,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/nvda_check.json",
-   "first_written_by": 103,
+   "first_written_by": 104,
    "writer": "supply/power_street/nvda_check.py",
    "in_loop": true
   },
@@ -220,7 +250,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/nvda_check.md",
-   "first_written_by": 103,
+   "first_written_by": 104,
    "writer": "supply/power_street/nvda_check.py",
    "in_loop": true
   },
@@ -228,7 +258,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/turbine_check.json",
-   "first_written_by": 101,
+   "first_written_by": 102,
    "writer": "supply/power_street/turbine_check.py",
    "in_loop": true
   },
@@ -236,7 +266,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/turbine_check.md",
-   "first_written_by": 101,
+   "first_written_by": 102,
    "writer": "supply/power_street/turbine_check.py",
    "in_loop": true
   },
@@ -244,7 +274,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/vrt_check.json",
-   "first_written_by": 105,
+   "first_written_by": 106,
    "writer": "supply/power_street/vrt_check.py",
    "in_loop": true
   },
@@ -252,7 +282,7 @@
    "n": 84,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/vrt_check.md",
-   "first_written_by": 105,
+   "first_written_by": 106,
    "writer": "supply/power_street/vrt_check.py",
    "in_loop": true
   },
@@ -300,7 +330,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "catalog/out/audit_2027_2028.json",
-   "first_written_by": 111,
+   "first_written_by": 112,
    "writer": "catalog/build_audit_2027_2028.py",
    "in_loop": true
   },
@@ -308,7 +338,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "catalog/out/audit_2027_2028.md",
-   "first_written_by": 111,
+   "first_written_by": 112,
    "writer": "catalog/build_audit_2027_2028.py",
    "in_loop": true
   },
@@ -347,8 +377,24 @@
   {
    "n": 96,
    "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/tool_slip_check.json",
+   "first_written_by": 101,
+   "writer": "supply/dram/tool_slip_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
+   "reads": "supply/dram/out/tool_slip_check.md",
+   "first_written_by": 101,
+   "writer": "supply/dram/tool_slip_check.py",
+   "in_loop": true
+  },
+  {
+   "n": 96,
+   "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/avgo_check.json",
-   "first_written_by": 104,
+   "first_written_by": 105,
    "writer": "supply/power_street/avgo_check.py",
    "in_loop": true
   },
@@ -356,7 +402,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/avgo_check.md",
-   "first_written_by": 104,
+   "first_written_by": 105,
    "writer": "supply/power_street/avgo_check.py",
    "in_loop": true
   },
@@ -364,7 +410,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/book_check.json",
-   "first_written_by": 106,
+   "first_written_by": 107,
    "writer": "supply/power_street/book_check.py",
    "in_loop": true
   },
@@ -372,7 +418,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/book_check.md",
-   "first_written_by": 106,
+   "first_written_by": 107,
    "writer": "supply/power_street/book_check.py",
    "in_loop": true
   },
@@ -380,7 +426,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/guide_book.json",
-   "first_written_by": 108,
+   "first_written_by": 109,
    "writer": "supply/power_street/guide_book.py",
    "in_loop": true
   },
@@ -388,7 +434,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/guide_book.md",
-   "first_written_by": 108,
+   "first_written_by": 109,
    "writer": "supply/power_street/guide_book.py",
    "in_loop": true
   },
@@ -396,7 +442,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/ipp_check.json",
-   "first_written_by": 102,
+   "first_written_by": 103,
    "writer": "supply/power_street/ipp_check.py",
    "in_loop": true
   },
@@ -404,7 +450,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/ipp_check.md",
-   "first_written_by": 102,
+   "first_written_by": 103,
    "writer": "supply/power_street/ipp_check.py",
    "in_loop": true
   },
@@ -412,7 +458,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/nvda_check.json",
-   "first_written_by": 103,
+   "first_written_by": 104,
    "writer": "supply/power_street/nvda_check.py",
    "in_loop": true
   },
@@ -420,7 +466,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/nvda_check.md",
-   "first_written_by": 103,
+   "first_written_by": 104,
    "writer": "supply/power_street/nvda_check.py",
    "in_loop": true
   },
@@ -428,7 +474,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/turbine_check.json",
-   "first_written_by": 101,
+   "first_written_by": 102,
    "writer": "supply/power_street/turbine_check.py",
    "in_loop": true
   },
@@ -436,7 +482,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/turbine_check.md",
-   "first_written_by": 101,
+   "first_written_by": 102,
    "writer": "supply/power_street/turbine_check.py",
    "in_loop": true
   },
@@ -444,7 +490,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/vrt_check.json",
-   "first_written_by": 105,
+   "first_written_by": 106,
    "writer": "supply/power_street/vrt_check.py",
    "in_loop": true
   },
@@ -452,7 +498,7 @@
    "n": 96,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/vrt_check.md",
-   "first_written_by": 105,
+   "first_written_by": 106,
    "writer": "supply/power_street/vrt_check.py",
    "in_loop": true
   }
@@ -599,6 +645,7 @@
     "supply/optics/fiber_check.py",
     "supply/dram/street_check.py",
     "supply/dram/signals_check.py",
+    "supply/dram/tool_slip_check.py",
     "supply/power_street/turbine_check.py",
     "supply/power_street/ipp_check.py",
     "supply/power_street/nvda_check.py",
@@ -641,6 +688,13 @@
     {
      "from": "supply/rent/build_rent.py",
      "to": "supply/dram/street_check.py",
+     "files": [
+      "supply/rent/out/rent_balance.json"
+     ]
+    },
+    {
+     "from": "supply/rent/build_rent.py",
+     "to": "supply/dram/tool_slip_check.py",
      "files": [
       "supply/rent/out/rent_balance.json"
      ]
@@ -875,6 +929,14 @@
     },
     {
      "from": "supply/dram/street_check.py",
+     "to": "supply/dram/tool_slip_check.py",
+     "files": [
+      "supply/dram/out/street_check.json",
+      "supply/dram/out/street_check.md"
+     ]
+    },
+    {
+     "from": "supply/dram/street_check.py",
      "to": "supply/power_street/book_check.py",
      "files": [
       "supply/dram/out/street_check.json"
@@ -893,6 +955,14 @@
      "files": [
       "supply/dram/out/signals_check.json",
       "supply/dram/out/signals_check.md"
+     ]
+    },
+    {
+     "from": "supply/dram/tool_slip_check.py",
+     "to": "catalog/build_catalog.py",
+     "files": [
+      "supply/dram/out/tool_slip_check.json",
+      "supply/dram/out/tool_slip_check.md"
      ]
     },
     {
@@ -1107,6 +1177,7 @@
   "supply/optics/fiber_check.py",
   "supply/dram/street_check.py",
   "supply/dram/signals_check.py",
+  "supply/dram/tool_slip_check.py",
   "supply/power_street/turbine_check.py",
   "supply/power_street/ipp_check.py",
   "supply/power_street/nvda_check.py",
@@ -1142,7 +1213,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.8,
+     "sec": 2.7,
      "changed": []
     }
    ],
@@ -1268,7 +1339,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.6,
+     "sec": 6.7,
      "changed": []
     }
    ],
@@ -1290,7 +1361,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.4,
+     "sec": 6.3,
      "changed": []
     }
    ],
@@ -1432,7 +1503,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 40.9,
+     "sec": 41.9,
      "changed": []
     }
    ],
@@ -1843,7 +1914,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.7,
+     "sec": 0.6,
      "changed": []
     }
    ],
@@ -1867,7 +1938,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 14.4,
+     "sec": 15.1,
      "changed": []
     }
    ],
@@ -1900,7 +1971,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.6,
+     "sec": 3.5,
      "changed": []
     }
    ],
@@ -1917,12 +1988,12 @@
    ],
    "size_reads": 0,
    "subprocess": [
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpkvh8i2iu/in.json /tmp/tmpkvh8i2",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpkvh8i2iu/in.json /tmp/tmpkvh8i2",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpkvh8i2iu/in.json /tmp/tmpkvh8i2",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpkvh8i2iu/in.json /tmp/tmpkvh8i2",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpkvh8i2iu/in.json /tmp/tmpkvh8i2",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpkvh8i2iu/in.json /tmp/tmpkvh8i2"
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmphmn6txpp/in.json /tmp/tmphmn6tx",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmphmn6txpp/in.json /tmp/tmphmn6tx",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmphmn6txpp/in.json /tmp/tmphmn6tx",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmphmn6txpp/in.json /tmp/tmphmn6tx",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmphmn6txpp/in.json /tmp/tmphmn6tx",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmphmn6txpp/in.json /tmp/tmphmn6tx"
    ]
   },
   {
@@ -1933,7 +2004,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.9,
+     "sec": 1.0,
      "changed": []
     }
    ],
@@ -1967,7 +2038,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.9,
+     "sec": 2.0,
      "changed": []
     }
    ],
@@ -2020,7 +2091,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.1,
+     "sec": 1.2,
      "changed": []
     }
    ],
@@ -2100,7 +2171,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.5,
+     "sec": 1.6,
      "changed": []
     }
    ],
@@ -2151,7 +2222,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.5,
+     "sec": 3.6,
      "changed": []
     }
    ],
@@ -2195,7 +2266,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 33.0,
+     "sec": 33.3,
      "changed": []
     }
    ],
@@ -2277,7 +2348,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.2,
+     "sec": 2.1,
      "changed": []
     }
    ],
@@ -2301,7 +2372,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.5,
+     "sec": 8.7,
      "changed": []
     }
    ],
@@ -2370,7 +2441,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 17.2,
+     "sec": 17.1,
      "changed": []
     }
    ],
@@ -2419,7 +2490,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.4,
+     "sec": 3.3,
      "changed": []
     }
    ],
@@ -2470,7 +2541,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 80.1,
+     "sec": 79.9,
      "changed": []
     }
    ],
@@ -2514,7 +2585,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 14.5,
+     "sec": 14.6,
      "changed": []
     }
    ],
@@ -2541,7 +2612,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.8,
+     "sec": 3.0,
      "changed": []
     }
    ],
@@ -2601,7 +2672,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 26.7,
+     "sec": 26.5,
      "changed": []
     }
    ],
@@ -2629,7 +2700,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 57.2,
+     "sec": 54.2,
      "changed": []
     }
    ],
@@ -2734,7 +2805,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 134.6,
+     "sec": 134.7,
      "changed": []
     }
    ],
@@ -2771,7 +2842,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 49.5,
+     "sec": 50.7,
      "changed": []
     }
    ],
@@ -2880,7 +2951,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 101.1,
+     "sec": 100.0,
      "changed": []
     }
    ],
@@ -2923,7 +2994,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 64.4,
+     "sec": 65.2,
      "changed": []
     }
    ],
@@ -3027,7 +3098,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.5,
      "changed": []
     }
    ],
@@ -3082,7 +3153,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -3166,7 +3237,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 84.1,
+     "sec": 86.4,
      "changed": []
     }
    ],
@@ -3206,7 +3277,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 192.7,
+     "sec": 193.2,
      "changed": []
     }
    ],
@@ -3249,7 +3320,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 514.4,
+     "sec": 526.7,
      "changed": []
     }
    ],
@@ -3290,7 +3361,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 79.3,
+     "sec": 87.9,
      "changed": []
     }
    ],
@@ -3329,7 +3400,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 326.1,
+     "sec": 344.9,
      "changed": []
     }
    ],
@@ -3369,7 +3440,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 68.2,
+     "sec": 68.8,
      "changed": []
     }
    ],
@@ -3422,7 +3493,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 5.3,
+     "sec": 5.4,
      "changed": []
     }
    ],
@@ -3452,7 +3523,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.6,
+     "sec": 9.4,
      "changed": []
     }
    ],
@@ -3483,7 +3554,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 15.4,
+     "sec": 13.2,
      "changed": []
     }
    ],
@@ -3522,7 +3593,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.0,
+     "sec": 8.2,
      "changed": []
     }
    ],
@@ -3559,7 +3630,9 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.3,
-     "changed": []
+     "changed": [
+      "catalog/out/catalog.json"
+     ]
     }
    ],
    "script": "catalog/build_catalog.py",
@@ -3726,8 +3799,11 @@
     "supply/dram/out/signals_check.md",
     "supply/dram/out/street_check.json",
     "supply/dram/out/street_check.md",
+    "supply/dram/out/tool_slip_check.json",
+    "supply/dram/out/tool_slip_check.md",
     "supply/dram/signals_check.py",
     "supply/dram/street_check.py",
+    "supply/dram/tool_slip_check.py",
     "supply/facility_power/inputs/facility_power_inputs.json",
     "supply/gas/build_gas.py",
     "supply/gas/inputs/gas_inputs.json",
@@ -3824,7 +3900,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.5,
+     "sec": 11.8,
      "changed": []
     }
    ],
@@ -3926,7 +4002,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 5.1,
+     "sec": 4.7,
      "changed": []
     }
    ],
@@ -3968,7 +4044,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.9,
+     "sec": 4.7,
      "changed": []
     }
    ],
@@ -4008,7 +4084,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.0,
+     "sec": 7.8,
      "changed": []
     }
    ],
@@ -4050,7 +4126,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.4,
+     "sec": 8.8,
      "changed": []
     }
    ],
@@ -4091,7 +4167,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 158.7,
+     "sec": 154.8,
      "changed": []
     }
    ],
@@ -4164,7 +4240,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 23.7,
+     "sec": 22.8,
      "changed": []
     }
    ],
@@ -4205,7 +4281,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.7,
+     "sec": 12.1,
      "changed": []
     }
    ],
@@ -4407,8 +4483,11 @@
     "supply/dram/out/signals_check.md",
     "supply/dram/out/street_check.json",
     "supply/dram/out/street_check.md",
+    "supply/dram/out/tool_slip_check.json",
+    "supply/dram/out/tool_slip_check.md",
     "supply/dram/signals_check.py",
     "supply/dram/street_check.py",
+    "supply/dram/tool_slip_check.py",
     "supply/facility_power/inputs/facility_power_inputs.json",
     "supply/gas/build_gas.py",
     "supply/gas/inputs/gas_inputs.json",
@@ -4585,7 +4664,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.8,
+     "sec": 13.0,
      "changed": []
     }
    ],
@@ -4622,6 +4701,42 @@
   },
   {
    "n": 101,
+   "line": "python3 -I supply/dram/tool_slip_check.py supply/dram/out",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 87.2,
+     "changed": []
+    }
+   ],
+   "script": "supply/dram/tool_slip_check.py",
+   "reads": [
+    "model/results/gap_results_v4.json",
+    "supply/dram/build_dram.py",
+    "supply/dram/inputs/dram_2030_inputs.json",
+    "supply/dram/inputs/dram_inputs.json",
+    "supply/dram/inputs/memory_street.json",
+    "supply/dram/out/dram_balance.json",
+    "supply/dram/out/street_check.json",
+    "supply/dram/out/street_check.md",
+    "supply/dram/street_check.py",
+    "supply/hbm/out/hbm_balance.json",
+    "supply/money/inputs/money_inputs.json",
+    "supply/money/out/money_balance.json",
+    "supply/rent/inputs/rent_inputs.json",
+    "supply/rent/out/rent_balance.json"
+   ],
+   "writes": [
+    "supply/dram/out/tool_slip_check.json",
+    "supply/dram/out/tool_slip_check.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 102,
    "line": "python3 -I supply/power_street/turbine_check.py",
    "skip": null,
    "runs": [
@@ -4646,7 +4761,7 @@
    "subprocess": []
   },
   {
-   "n": 102,
+   "n": 103,
    "line": "python3 -I supply/power_street/ipp_check.py",
    "skip": null,
    "runs": [
@@ -4671,7 +4786,7 @@
    "subprocess": []
   },
   {
-   "n": 103,
+   "n": 104,
    "line": "python3 -I supply/power_street/nvda_check.py",
    "skip": null,
    "runs": [
@@ -4697,7 +4812,7 @@
    "subprocess": []
   },
   {
-   "n": 104,
+   "n": 105,
    "line": "python3 -I supply/power_street/avgo_check.py",
    "skip": null,
    "runs": [
@@ -4723,14 +4838,14 @@
    "subprocess": []
   },
   {
-   "n": 105,
+   "n": 106,
    "line": "python3 -I supply/power_street/vrt_check.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -4749,14 +4864,14 @@
    "subprocess": []
   },
   {
-   "n": 106,
+   "n": 107,
    "line": "python3 -I supply/power_street/book_check.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -4779,14 +4894,14 @@
    "subprocess": []
   },
   {
-   "n": 107,
+   "n": 108,
    "line": "python3 -I recon/capex_guide_reading.py . recon/out/capex_guide_reading.json recon/out/capex_guide_reading.md",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 482.5,
+     "sec": 543.3,
      "changed": []
     }
    ],
@@ -4823,7 +4938,7 @@
    "subprocess": []
   },
   {
-   "n": 108,
+   "n": 109,
    "line": "python3 -I supply/power_street/guide_book.py",
    "skip": null,
    "runs": [
@@ -4863,7 +4978,7 @@
    "subprocess": []
   },
   {
-   "n": 109,
+   "n": 110,
    "line": "python3 -I supply/labor/outside_check.py supply/labor/inputs/outside_check_inputs.json supply/labor/out",
    "skip": null,
    "runs": [
@@ -4889,7 +5004,7 @@
    "subprocess": []
   },
   {
-   "n": 110,
+   "n": 111,
    "line": "python3 -I supply/labor/mechanical_check.py supply/labor/inputs/mechanical_inputs.json supply/labor/out",
    "skip": null,
    "runs": [
@@ -4914,14 +5029,14 @@
    "subprocess": []
   },
   {
-   "n": 111,
+   "n": 112,
    "line": "python3 -I catalog/build_audit_2027_2028.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -4944,7 +5059,7 @@
    "subprocess": []
   },
   {
-   "n": 112,
+   "n": 113,
    "line": "python3 -I catalog/build_catalog.py",
    "skip": null,
    "runs": [
@@ -5119,8 +5234,11 @@
     "supply/dram/out/signals_check.md",
     "supply/dram/out/street_check.json",
     "supply/dram/out/street_check.md",
+    "supply/dram/out/tool_slip_check.json",
+    "supply/dram/out/tool_slip_check.md",
     "supply/dram/signals_check.py",
     "supply/dram/street_check.py",
+    "supply/dram/tool_slip_check.py",
     "supply/facility_power/inputs/facility_power_inputs.json",
     "supply/gas/build_gas.py",
     "supply/gas/inputs/gas_inputs.json",
@@ -5210,7 +5328,7 @@
    ]
   },
   {
-   "n": 113,
+   "n": 114,
    "line": "python3 -I docgen/gen_rent_tab.py <out_dir>",
    "skip": null,
    "runs": [
@@ -5236,7 +5354,7 @@
    "subprocess": []
   },
   {
-   "n": 114,
+   "n": 115,
    "line": "python3 -I docgen/gen_db_tab.py <out_dir>",
    "skip": null,
    "runs": [
@@ -5259,7 +5377,7 @@
    "subprocess": []
   },
   {
-   "n": 115,
+   "n": 116,
    "line": "python3 -I docgen/gen_rent_chart.py <out_dir>",
    "skip": null,
    "runs": [
@@ -5280,7 +5398,7 @@
    "subprocess": []
   },
   {
-   "n": 116,
+   "n": 117,
    "line": "python3 -I docgen/gen_summary_report.py",
    "skip": null,
    "runs": [
@@ -5332,6 +5450,7 @@
     "supply/dram/out/dram_balance.json",
     "supply/dram/out/signals_check.json",
     "supply/dram/out/street_check.json",
+    "supply/dram/out/tool_slip_check.json",
     "supply/gas/out/gas_balance.json",
     "supply/grid/out/grid_balance.json",
     "supply/grid/out/risks_2029_2030.json",
@@ -5373,13 +5492,13 @@
    "subprocess": []
   },
   {
-   "n": 117,
+   "n": 118,
    "line": "node docgen/render_report_pdf.js",
    "skip": "PDF render (run it by hand; the PDF holds its creation time)",
    "runs": []
   },
   {
-   "n": 118,
+   "n": 119,
    "line": "python3 -I docgen/check_call_table.py . <main tab export.md>",
    "skip": null,
    "runs": [
@@ -5403,13 +5522,13 @@
    "subprocess": []
   },
   {
-   "n": 119,
+   "n": 120,
    "line": "python3 -I docgen/stale_scan.py <base_commit> <tab export.md> <max_line> <output.json> ...",
    "skip": "needs a base commit and tab exports",
    "runs": []
   },
   {
-   "n": 120,
+   "n": 121,
    "line": "python3 -I docgen/chart_scan.py auto docgen/charts_manifest.json <out.json> [<code_dir>] [main=<main.md> ...]",
    "skip": "needs git history and the doc's chart code (WP103)",
    "runs": []

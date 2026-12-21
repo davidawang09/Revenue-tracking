@@ -1,0 +1,3274 @@
+{
+ "_about": "WP126 (2026-12-21): the 2028 DRAM price response to the chip-tool slip of WP125, by the signals check's rule (WP48), through the memory balance (WS24/WS25) to Micron's EPS and buyer's return. See supply/dram/tool_price_check.py. Model output (E); a check that feeds no model. P50 = the median of the draws.",
+ "as_of": "2026-12-21",
+ "basis": {
+  "memory_balance": "supply/dram/build_dram.py on its own seeds (100,000 draws; source changed in memory only: WP125's slip patches and the base path's 2028 fall scaled by F)",
+  "memory_check": "supply/dram/street_check.py with the case's whole balance and the stored cost per bit",
+  "rule": "F = 1 - (s_stored - s_case) / (e * X): each 2028 quarter's fall from the path's 2027 average scaled by F (base path only); e0 = s_stored / X gives F = s_case / s_stored",
+  "not_responding": "the bear and makers' price paths (so the four-world result is a low side) and HBM prices (yearly contracts, inputs)",
+  "hurdle": 0.1
+ },
+ "rule": {
+  "surplus_2028_p50": {
+   "stored": 0.119,
+   "hbm_held": 0.0858,
+   "hbm_first": 0.0502
+  },
+  "base_exit_fall_p50": 0.3112,
+  "base_implied_elasticity": 0.382,
+  "signals_check_implied_elasticity": 0.382,
+  "elasticity_band": [
+   0.3,
+   0.5
+  ],
+  "F": {
+   "held": {
+    "e_low": 0.645,
+    "e0": 0.721,
+    "e_high": 0.787
+   },
+   "first": {
+    "e_low": 0.264,
+    "e0": 0.422,
+    "e_high": 0.558
+   }
+  }
+ },
+ "cases": {
+  "stored": {
+   "price_2028": {
+    "index_by_quarter_p50": {
+     "1Q28": 1.138,
+     "2Q28": 1.024,
+     "3Q28": 0.922,
+     "4Q28": 0.83
+    },
+    "avg_2027_vs_3q26_p50": 1.205,
+    "avg_2028_vs_3q26_p50": 0.979,
+    "avg_2028_vs_avg_2027_p50": 0.812,
+    "exit_2028_vs_3q26_p50": 0.83,
+    "rent_per_bit_2028_vs_now_p50": 1.01,
+    "operating_margin_2028_p50": 0.86,
+    "bits_sold_index_2028_p50": 1.428,
+    "dram_rent_2028_vs_now_joint_p50": 1.41
+   },
+   "ws25_base": {
+    "dram_price_with_lta_floor_p50": {
+     "2029": 0.586,
+     "2030": 0.58
+    },
+    "dram_price_change_vs_year_before_p50": {
+     "2029": -0.39,
+     "2030": -0.014
+    },
+    "dram_rent_per_bit_vs_now_p50": {
+     "2029": 0.48,
+     "2030": 0.48
+    },
+    "dram_rent_vs_now_joint_p50": {
+     "2029": 0.9,
+     "2030": 1.03
+    },
+    "dram_bits_sold_index_p50": {
+     "2029": 1.907,
+     "2030": 2.203
+    },
+    "hbm_price_vs_2026_p50": {
+     "2029": 1.52,
+     "2030": 1.43
+    },
+    "year_end_wafers_k_wpm_p50": {
+     "2029": 3075.0,
+     "2030": 3321.0
+    },
+    "deferral_intensity_p50": {
+     "2029": 0.626,
+     "2030": 1.0
+    }
+   },
+   "micron": {
+    "eps": {
+     "base": {
+      "FY2028": 196.54,
+      "FY2029": 151.53,
+      "FY2030": 151.58
+     },
+     "bear": {
+      "FY2028": 162.49,
+      "FY2029": 95.39,
+      "FY2030": 84.43
+     },
+     "makers": {
+      "FY2028": 250.47,
+      "FY2029": 318.47,
+      "FY2030": 409.33
+     },
+     "half": {
+      "FY2028": 136.24,
+      "FY2029": 82.8,
+      "FY2030": 87.05
+     }
+    },
+    "eps_at_normal_margins": {
+     "base": {
+      "FY2029": 14.16,
+      "FY2030": 18.62
+     },
+     "bear": {
+      "FY2029": 14.45,
+      "FY2030": 20.25
+     },
+     "makers": {
+      "FY2029": 16.45,
+      "FY2030": 21.12
+     },
+     "half": {
+      "FY2029": 14.45,
+      "FY2030": 20.25
+     }
+    },
+    "buyer_return": {
+     "base": {
+      "normal": 0.0458,
+      "hold": 0.4683
+     },
+     "bear": {
+      "normal": -0.0389,
+      "hold": 0.2473
+     },
+     "makers": {
+      "normal": 0.2898,
+      "hold": 0.9197
+     },
+     "half": {
+      "normal": -0.0593,
+      "hold": 0.2392
+     }
+    },
+    "buyer_return_worlds": {
+     "normal": {
+      "weighted_mean": 0.1009,
+      "of_weighted_value": 0.1098
+     },
+     "hold": {
+      "weighted_mean": 0.5577,
+      "of_weighted_value": 0.6047
+     }
+    },
+    "world_case": {
+     "caps_arrives": "base",
+     "ample_arrives": "makers",
+     "ample_slow": "base",
+     "caps_slow": "bear"
+    },
+    "share_of_fy2030_rent_kept_for_10pct": {
+     "base": 0.0734,
+     "bear": 0.3839,
+     "makers": -0.1024,
+     "half": 0.4278
+    },
+    "value_per_share_at_10pct": {
+     "base": {
+      "normal": 609.52,
+      "hold": 1544.0
+     },
+     "bear": {
+      "normal": 504.92,
+      "hold": 955.94
+     },
+     "makers": {
+      "normal": 957.35,
+      "hold": 3685.84
+     },
+     "half": {
+      "normal": 477.2,
+      "hold": 946.7
+     },
+     "worlds_weighted": {
+      "normal": 691.13,
+      "hold": 2057.29
+     }
+    },
+    "price": 678.07,
+    "group_at_10pct": {
+     "base": "only_if_rent_lasts",
+     "worlds_weighted": "clears"
+    }
+   },
+   "memory_tax_first_order_2028": 0.99
+  },
+  "hbm_held_lost": {
+   "sharing": "held",
+   "keep_2028": 0.0,
+   "delay_to_2029": false,
+   "hbm_wafers_held_2028": true,
+   "by_elasticity": {
+    "e_low": {
+     "elasticity": 0.3,
+     "F": 0.645,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.162,
+       "2Q28": 1.088,
+       "3Q28": 1.022,
+       "4Q28": 0.963
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.059,
+      "avg_2028_vs_avg_2027_p50": 0.879,
+      "exit_2028_vs_3q26_p50": 0.963,
+      "rent_per_bit_2028_vs_now_p50": 1.11,
+      "operating_margin_2028_p50": 0.87,
+      "bits_sold_index_2028_p50": 1.429,
+      "dram_rent_2028_vs_now_joint_p50": 1.56
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.824,
+       "2030": 0.78
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.217,
+       "2030": -0.055
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.8,
+       "2030": 0.75
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.34,
+       "2030": 1.48
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.718,
+       "2030": 2.018
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.7,
+       "2030": 1.58
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 2701.0,
+       "2030": 2973.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.404,
+       "2030": 0.723
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 202.54,
+        "FY2029": 186.31,
+        "FY2030": 192.92
+       },
+       "bear": {
+        "FY2028": 162.49,
+        "FY2029": 113.55,
+        "FY2030": 115.5
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 363.5,
+        "FY2030": 651.37
+       },
+       "half": {
+        "FY2028": 136.24,
+        "FY2029": 100.4,
+        "FY2030": 118.43
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.57,
+        "FY2030": 17.36
+       },
+       "bear": {
+        "FY2029": 13.69,
+        "FY2030": 18.26
+       },
+       "makers": {
+        "FY2029": 15.48,
+        "FY2030": 18.78
+       },
+       "half": {
+        "FY2029": 13.69,
+        "FY2030": 18.26
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.0834,
+        "hold": 0.5648
+       },
+       "bear": {
+        "normal": -0.0234,
+        "hold": 0.3477
+       },
+       "makers": {
+        "normal": 0.3813,
+        "hold": 1.1472
+       },
+       "half": {
+        "normal": -0.0441,
+        "hold": 0.3395
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.15,
+        "of_weighted_value": 0.1658
+       },
+       "hold": {
+        "weighted_mean": 0.6934,
+        "of_weighted_value": 0.7619
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": 0.0173,
+       "bear": 0.2257,
+       "makers": -0.1014,
+       "half": 0.2587
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 656.73,
+        "hold": 1890.57
+       },
+       "bear": {
+        "normal": 523.86,
+        "hold": 1207.26
+       },
+       "makers": {
+        "normal": 1129.0,
+        "hold": 5574.95
+       },
+       "half": {
+        "normal": 495.93,
+        "hold": 1199.9
+       },
+       "worlds_weighted": {
+        "normal": 769.29,
+        "hold": 2836.71
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "only_if_rent_lasts",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.969,
+     "hbm_bits_sold_index_2028_p50": 1.29
+    },
+    "e0": {
+     "elasticity": 0.382,
+     "F": 0.721,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.157,
+       "2Q28": 1.075,
+       "3Q28": 1.001,
+       "4Q28": 0.934
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.042,
+      "avg_2028_vs_avg_2027_p50": 0.865,
+      "exit_2028_vs_3q26_p50": 0.934,
+      "rent_per_bit_2028_vs_now_p50": 1.09,
+      "operating_margin_2028_p50": 0.868,
+      "bits_sold_index_2028_p50": 1.429,
+      "dram_rent_2028_vs_now_joint_p50": 1.53
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.81,
+       "2030": 0.769
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.216,
+       "2030": -0.053
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.78,
+       "2030": 0.73
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.31,
+       "2030": 1.45
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.717,
+       "2030": 2.016
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.71,
+       "2030": 1.59
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 2696.0,
+       "2030": 2969.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.451,
+       "2030": 0.721
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 201.24,
+        "FY2029": 182.8,
+        "FY2030": 190.67
+       },
+       "bear": {
+        "FY2028": 162.49,
+        "FY2029": 113.55,
+        "FY2030": 115.5
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 363.5,
+        "FY2030": 651.37
+       },
+       "half": {
+        "FY2028": 136.24,
+        "FY2029": 100.4,
+        "FY2030": 118.43
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.57,
+        "FY2030": 17.36
+       },
+       "bear": {
+        "FY2029": 13.69,
+        "FY2030": 18.26
+       },
+       "makers": {
+        "FY2029": 15.48,
+        "FY2030": 18.78
+       },
+       "half": {
+        "FY2029": 13.69,
+        "FY2030": 18.26
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.0795,
+        "hold": 0.559
+       },
+       "bear": {
+        "normal": -0.0234,
+        "hold": 0.3477
+       },
+       "makers": {
+        "normal": 0.3813,
+        "hold": 1.1472
+       },
+       "half": {
+        "normal": -0.0441,
+        "hold": 0.3395
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.148,
+        "of_weighted_value": 0.164
+       },
+       "hold": {
+        "weighted_mean": 0.6904,
+        "of_weighted_value": 0.7597
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": 0.0216,
+       "bear": 0.2257,
+       "makers": -0.1014,
+       "half": 0.2587
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 651.77,
+        "hold": 1869.81
+       },
+       "bear": {
+        "normal": 523.86,
+        "hold": 1207.26
+       },
+       "makers": {
+        "normal": 1129.0,
+        "hold": 5574.95
+       },
+       "half": {
+        "normal": 495.93,
+        "hold": 1199.9
+       },
+       "worlds_weighted": {
+        "normal": 766.74,
+        "hold": 2826.02
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "only_if_rent_lasts",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.973,
+     "hbm_bits_sold_index_2028_p50": 1.29
+    },
+    "e_high": {
+     "elasticity": 0.5,
+     "F": 0.787,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.152,
+       "2Q28": 1.063,
+       "3Q28": 0.982,
+       "4Q28": 0.91
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.027,
+      "avg_2028_vs_avg_2027_p50": 0.852,
+      "exit_2028_vs_3q26_p50": 0.91,
+      "rent_per_bit_2028_vs_now_p50": 1.07,
+      "operating_margin_2028_p50": 0.866,
+      "bits_sold_index_2028_p50": 1.429,
+      "dram_rent_2028_vs_now_joint_p50": 1.5
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.798,
+       "2030": 0.759
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.216,
+       "2030": -0.051
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.76,
+       "2030": 0.72
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.29,
+       "2030": 1.42
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.717,
+       "2030": 2.014
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.71,
+       "2030": 1.59
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 2692.0,
+       "2030": 2966.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.492,
+       "2030": 0.719
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 200.03,
+        "FY2029": 179.76,
+        "FY2030": 188.04
+       },
+       "bear": {
+        "FY2028": 162.49,
+        "FY2029": 113.55,
+        "FY2030": 115.5
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 363.5,
+        "FY2030": 651.37
+       },
+       "half": {
+        "FY2028": 136.24,
+        "FY2029": 100.4,
+        "FY2030": 118.43
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.57,
+        "FY2030": 17.32
+       },
+       "bear": {
+        "FY2029": 13.69,
+        "FY2030": 18.26
+       },
+       "makers": {
+        "FY2029": 15.48,
+        "FY2030": 18.78
+       },
+       "half": {
+        "FY2029": 13.69,
+        "FY2030": 18.26
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.0755,
+        "hold": 0.5527
+       },
+       "bear": {
+        "normal": -0.0234,
+        "hold": 0.3477
+       },
+       "makers": {
+        "normal": 0.3813,
+        "hold": 1.1472
+       },
+       "half": {
+        "normal": -0.0441,
+        "hold": 0.3395
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.1459,
+        "of_weighted_value": 0.1622
+       },
+       "hold": {
+        "weighted_mean": 0.6871,
+        "of_weighted_value": 0.7572
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": 0.0262,
+       "bear": 0.2257,
+       "makers": -0.1014,
+       "half": 0.2587
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 646.68,
+        "hold": 1846.51
+       },
+       "bear": {
+        "normal": 523.86,
+        "hold": 1207.26
+       },
+       "makers": {
+        "normal": 1129.0,
+        "hold": 5574.95
+       },
+       "half": {
+        "normal": 495.93,
+        "hold": 1199.9
+       },
+       "worlds_weighted": {
+        "normal": 764.11,
+        "hold": 2814.02
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "only_if_rent_lasts",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.977,
+     "hbm_bits_sold_index_2028_p50": 1.29
+    }
+   }
+  },
+  "hbm_held_delayed": {
+   "sharing": "held",
+   "keep_2028": 0.0,
+   "delay_to_2029": true,
+   "hbm_wafers_held_2028": true,
+   "by_elasticity": {
+    "e_low": {
+     "elasticity": 0.3,
+     "F": 0.645,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.162,
+       "2Q28": 1.088,
+       "3Q28": 1.022,
+       "4Q28": 0.963
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.059,
+      "avg_2028_vs_avg_2027_p50": 0.879,
+      "exit_2028_vs_3q26_p50": 0.963,
+      "rent_per_bit_2028_vs_now_p50": 1.11,
+      "operating_margin_2028_p50": 0.87,
+      "bits_sold_index_2028_p50": 1.429,
+      "dram_rent_2028_vs_now_joint_p50": 1.56
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.773,
+       "2030": 0.629
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.264,
+       "2030": -0.184
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.73,
+       "2030": 0.54
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.26,
+       "2030": 1.17
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.764,
+       "2030": 2.207
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.65,
+       "2030": 1.43
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 3096.0,
+       "2030": 3359.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.404,
+       "2030": 0.881
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 202.54,
+        "FY2029": 183.41,
+        "FY2030": 171.32
+       },
+       "bear": {
+        "FY2028": 162.49,
+        "FY2029": 109.11,
+        "FY2030": 92.35
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 369.52,
+        "FY2030": 546.53
+       },
+       "half": {
+        "FY2028": 136.24,
+        "FY2029": 96.24,
+        "FY2030": 95.09
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.75,
+        "FY2030": 18.31
+       },
+       "bear": {
+        "FY2029": 13.93,
+        "FY2030": 19.73
+       },
+       "makers": {
+        "FY2029": 15.81,
+        "FY2030": 20.67
+       },
+       "half": {
+        "FY2029": 13.93,
+        "FY2030": 19.73
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.076,
+        "hold": 0.5223
+       },
+       "bear": {
+        "normal": -0.0297,
+        "hold": 0.2784
+       },
+       "makers": {
+        "normal": 0.3572,
+        "hold": 1.0624
+       },
+       "half": {
+        "normal": -0.0503,
+        "hold": 0.2702
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.1379,
+        "of_weighted_value": 0.1514
+       },
+       "hold": {
+        "weighted_mean": 0.6333,
+        "of_weighted_value": 0.6974
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": 0.0286,
+       "bear": 0.3173,
+       "makers": -0.1085,
+       "half": 0.3584
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 647.36,
+        "hold": 1722.76
+       },
+       "bear": {
+        "normal": 516.1,
+        "hold": 1026.51
+       },
+       "makers": {
+        "normal": 1078.94,
+        "hold": 4774.76
+       },
+       "half": {
+        "normal": 488.25,
+        "hold": 1017.86
+       },
+       "worlds_weighted": {
+        "normal": 748.33,
+        "hold": 2481.44
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "only_if_rent_lasts",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.969,
+     "hbm_bits_sold_index_2028_p50": 1.29
+    },
+    "e0": {
+     "elasticity": 0.382,
+     "F": 0.721,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.157,
+       "2Q28": 1.075,
+       "3Q28": 1.001,
+       "4Q28": 0.934
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.042,
+      "avg_2028_vs_avg_2027_p50": 0.865,
+      "exit_2028_vs_3q26_p50": 0.934,
+      "rent_per_bit_2028_vs_now_p50": 1.09,
+      "operating_margin_2028_p50": 0.868,
+      "bits_sold_index_2028_p50": 1.429,
+      "dram_rent_2028_vs_now_joint_p50": 1.53
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.76,
+       "2030": 0.62
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.264,
+       "2030": -0.182
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.71,
+       "2030": 0.53
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.23,
+       "2030": 1.14
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.764,
+       "2030": 2.205
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.65,
+       "2030": 1.43
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 3091.0,
+       "2030": 3355.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.451,
+       "2030": 0.879
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 201.24,
+        "FY2029": 179.9,
+        "FY2030": 169.15
+       },
+       "bear": {
+        "FY2028": 162.49,
+        "FY2029": 109.11,
+        "FY2030": 92.35
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 369.52,
+        "FY2030": 546.53
+       },
+       "half": {
+        "FY2028": 136.24,
+        "FY2029": 96.24,
+        "FY2030": 95.09
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.75,
+        "FY2030": 18.31
+       },
+       "bear": {
+        "FY2029": 13.93,
+        "FY2030": 19.73
+       },
+       "makers": {
+        "FY2029": 15.81,
+        "FY2030": 20.67
+       },
+       "half": {
+        "FY2029": 13.93,
+        "FY2030": 19.73
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.0721,
+        "hold": 0.5163
+       },
+       "bear": {
+        "normal": -0.0297,
+        "hold": 0.2784
+       },
+       "makers": {
+        "normal": 0.3572,
+        "hold": 1.0624
+       },
+       "half": {
+        "normal": -0.0503,
+        "hold": 0.2702
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.1359,
+        "of_weighted_value": 0.1496
+       },
+       "hold": {
+        "weighted_mean": 0.6302,
+        "of_weighted_value": 0.695
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": 0.0336,
+       "bear": 0.3173,
+       "makers": -0.1085,
+       "half": 0.3584
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 642.46,
+        "hold": 1702.63
+       },
+       "bear": {
+        "normal": 516.1,
+        "hold": 1026.51
+       },
+       "makers": {
+        "normal": 1078.94,
+        "hold": 4774.76
+       },
+       "half": {
+        "normal": 488.25,
+        "hold": 1017.86
+       },
+       "worlds_weighted": {
+        "normal": 745.81,
+        "hold": 2471.08
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "only_if_rent_lasts",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.973,
+     "hbm_bits_sold_index_2028_p50": 1.29
+    },
+    "e_high": {
+     "elasticity": 0.5,
+     "F": 0.787,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.152,
+       "2Q28": 1.063,
+       "3Q28": 0.982,
+       "4Q28": 0.91
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.027,
+      "avg_2028_vs_avg_2027_p50": 0.852,
+      "exit_2028_vs_3q26_p50": 0.91,
+      "rent_per_bit_2028_vs_now_p50": 1.07,
+      "operating_margin_2028_p50": 0.866,
+      "bits_sold_index_2028_p50": 1.429,
+      "dram_rent_2028_vs_now_joint_p50": 1.5
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.749,
+       "2030": 0.611
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.263,
+       "2030": -0.181
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.7,
+       "2030": 0.52
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.2,
+       "2030": 1.12
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.763,
+       "2030": 2.203
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.65,
+       "2030": 1.43
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 3087.0,
+       "2030": 3351.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.492,
+       "2030": 0.877
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 200.03,
+        "FY2029": 176.96,
+        "FY2030": 167.07
+       },
+       "bear": {
+        "FY2028": 162.49,
+        "FY2029": 109.11,
+        "FY2030": 92.35
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 369.52,
+        "FY2030": 546.53
+       },
+       "half": {
+        "FY2028": 136.24,
+        "FY2029": 96.24,
+        "FY2030": 95.09
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.75,
+        "FY2030": 18.31
+       },
+       "bear": {
+        "FY2029": 13.93,
+        "FY2030": 19.73
+       },
+       "makers": {
+        "FY2029": 15.81,
+        "FY2030": 20.67
+       },
+       "half": {
+        "FY2029": 13.93,
+        "FY2030": 19.73
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.0687,
+        "hold": 0.5106
+       },
+       "bear": {
+        "normal": -0.0297,
+        "hold": 0.2784
+       },
+       "makers": {
+        "normal": 0.3572,
+        "hold": 1.0624
+       },
+       "half": {
+        "normal": -0.0503,
+        "hold": 0.2702
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.1341,
+        "of_weighted_value": 0.148
+       },
+       "hold": {
+        "weighted_mean": 0.6273,
+        "of_weighted_value": 0.6928
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": 0.0382,
+       "bear": 0.3173,
+       "makers": -0.1085,
+       "half": 0.3584
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 638.09,
+        "hold": 1683.65
+       },
+       "bear": {
+        "normal": 516.1,
+        "hold": 1026.51
+       },
+       "makers": {
+        "normal": 1078.94,
+        "hold": 4774.76
+       },
+       "half": {
+        "normal": 488.25,
+        "hold": 1017.86
+       },
+       "worlds_weighted": {
+        "normal": 743.56,
+        "hold": 2461.3
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "only_if_rent_lasts",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.977,
+     "hbm_bits_sold_index_2028_p50": 1.29
+    }
+   }
+  },
+  "hbm_first_lost": {
+   "sharing": "first",
+   "keep_2028": 0.0,
+   "delay_to_2029": false,
+   "hbm_wafers_held_2028": false,
+   "by_elasticity": {
+    "e_low": {
+     "elasticity": 0.3,
+     "F": 0.264,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.187,
+       "2Q28": 1.157,
+       "3Q28": 1.13,
+       "4Q28": 1.106
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.145,
+      "avg_2028_vs_avg_2027_p50": 0.95,
+      "exit_2028_vs_3q26_p50": 1.106,
+      "rent_per_bit_2028_vs_now_p50": 1.23,
+      "operating_margin_2028_p50": 0.88,
+      "bits_sold_index_2028_p50": 1.403,
+      "dram_rent_2028_vs_now_joint_p50": 1.68
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.907,
+       "2030": 0.843
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.206,
+       "2030": -0.071
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.9,
+       "2030": 0.83
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.51,
+       "2030": 1.64
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.709,
+       "2030": 2.023
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.71,
+       "2030": 1.56
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 2725.0,
+       "2030": 2999.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.165,
+       "2030": 0.687
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 208.02,
+        "FY2029": 204.41,
+        "FY2030": 207.25
+       },
+       "bear": {
+        "FY2028": 161.36,
+        "FY2029": 112.85,
+        "FY2030": 116.22
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 379.46,
+        "FY2030": 768.1
+       },
+       "half": {
+        "FY2028": 135.42,
+        "FY2029": 99.96,
+        "FY2030": 119.16
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.53,
+        "FY2030": 17.39
+       },
+       "bear": {
+        "FY2029": 13.56,
+        "FY2030": 18.23
+       },
+       "makers": {
+        "FY2029": 15.47,
+        "FY2030": 18.76
+       },
+       "half": {
+        "FY2029": 13.56,
+        "FY2030": 18.23
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.104,
+        "hold": 0.5982
+       },
+       "bear": {
+        "normal": -0.0243,
+        "hold": 0.3489
+       },
+       "makers": {
+        "normal": 0.4218,
+        "hold": 1.2351
+       },
+       "half": {
+        "normal": -0.0446,
+        "hold": 0.3409
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.1722,
+        "of_weighted_value": 0.1918
+       },
+       "hold": {
+        "weighted_mean": 0.7365,
+        "of_weighted_value": 0.8188
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": -0.0039,
+       "bear": 0.2256,
+       "makers": -0.102,
+       "half": 0.2578
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 683.26,
+        "hold": 2017.62
+       },
+       "bear": {
+        "normal": 522.7,
+        "hold": 1211.37
+       },
+       "makers": {
+        "normal": 1215.46,
+        "hold": 6482.04
+       },
+       "half": {
+        "normal": 495.21,
+        "hold": 1204.58
+       },
+       "worlds_weighted": {
+        "normal": 808.02,
+        "hold": 3168.26
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "clears",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.947,
+     "hbm_bits_sold_index_2028_p50": 1.32
+    },
+    "e0": {
+     "elasticity": 0.382,
+     "F": 0.422,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.177,
+       "2Q28": 1.129,
+       "3Q28": 1.085,
+       "4Q28": 1.046
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.109,
+      "avg_2028_vs_avg_2027_p50": 0.921,
+      "exit_2028_vs_3q26_p50": 1.046,
+      "rent_per_bit_2028_vs_now_p50": 1.18,
+      "operating_margin_2028_p50": 0.876,
+      "bits_sold_index_2028_p50": 1.403,
+      "dram_rent_2028_vs_now_joint_p50": 1.62
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.879,
+       "2030": 0.82
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.204,
+       "2030": -0.067
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.87,
+       "2030": 0.8
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.45,
+       "2030": 1.58
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.707,
+       "2030": 2.018
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.71,
+       "2030": 1.57
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 2715.0,
+       "2030": 2990.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.264,
+       "2030": 0.682
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 205.29,
+        "FY2029": 196.85,
+        "FY2030": 202.11
+       },
+       "bear": {
+        "FY2028": 161.36,
+        "FY2029": 112.85,
+        "FY2030": 116.22
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 379.46,
+        "FY2030": 768.1
+       },
+       "half": {
+        "FY2028": 135.42,
+        "FY2029": 99.96,
+        "FY2030": 119.16
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.5,
+        "FY2030": 17.37
+       },
+       "bear": {
+        "FY2029": 13.56,
+        "FY2030": 18.23
+       },
+       "makers": {
+        "FY2029": 15.47,
+        "FY2030": 18.76
+       },
+       "half": {
+        "FY2029": 13.56,
+        "FY2030": 18.23
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.0955,
+        "hold": 0.5857
+       },
+       "bear": {
+        "normal": -0.0243,
+        "hold": 0.3489
+       },
+       "makers": {
+        "normal": 0.4218,
+        "hold": 1.2351
+       },
+       "half": {
+        "normal": -0.0446,
+        "hold": 0.3409
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.1679,
+        "of_weighted_value": 0.1879
+       },
+       "hold": {
+        "weighted_mean": 0.7301,
+        "of_weighted_value": 0.8141
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": 0.0045,
+       "bear": 0.2256,
+       "makers": -0.102,
+       "half": 0.2578
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 672.29,
+        "hold": 1970.73
+       },
+       "bear": {
+        "normal": 522.7,
+        "hold": 1211.37
+       },
+       "makers": {
+        "normal": 1215.46,
+        "hold": 6482.04
+       },
+       "half": {
+        "normal": 495.21,
+        "hold": 1204.58
+       },
+       "worlds_weighted": {
+        "normal": 802.37,
+        "hold": 3144.11
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "only_if_rent_lasts",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.956,
+     "hbm_bits_sold_index_2028_p50": 1.32
+    },
+    "e_high": {
+     "elasticity": 0.5,
+     "F": 0.558,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.168,
+       "2Q28": 1.104,
+       "3Q28": 1.047,
+       "4Q28": 0.995
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.078,
+      "avg_2028_vs_avg_2027_p50": 0.895,
+      "exit_2028_vs_3q26_p50": 0.995,
+      "rent_per_bit_2028_vs_now_p50": 1.14,
+      "operating_margin_2028_p50": 0.873,
+      "bits_sold_index_2028_p50": 1.403,
+      "dram_rent_2028_vs_now_joint_p50": 1.56
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.855,
+       "2030": 0.8
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.203,
+       "2030": -0.064
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.84,
+       "2030": 0.77
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.4,
+       "2030": 1.52
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.706,
+       "2030": 2.013
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.71,
+       "2030": 1.57
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 2706.0,
+       "2030": 2981.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.349,
+       "2030": 0.678
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 202.91,
+        "FY2029": 190.71,
+        "FY2030": 197.33
+       },
+       "bear": {
+        "FY2028": 161.36,
+        "FY2029": 112.85,
+        "FY2030": 116.22
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 379.46,
+        "FY2030": 768.1
+       },
+       "half": {
+        "FY2028": 135.42,
+        "FY2029": 99.96,
+        "FY2030": 119.16
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.5,
+        "FY2030": 17.33
+       },
+       "bear": {
+        "FY2029": 13.56,
+        "FY2030": 18.23
+       },
+       "makers": {
+        "FY2029": 15.47,
+        "FY2030": 18.76
+       },
+       "half": {
+        "FY2029": 13.56,
+        "FY2030": 18.23
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.0881,
+        "hold": 0.5743
+       },
+       "bear": {
+        "normal": -0.0243,
+        "hold": 0.3489
+       },
+       "makers": {
+        "normal": 0.4218,
+        "hold": 1.2351
+       },
+       "half": {
+        "normal": -0.0446,
+        "hold": 0.3409
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.164,
+        "of_weighted_value": 0.1845
+       },
+       "hold": {
+        "weighted_mean": 0.7242,
+        "of_weighted_value": 0.8098
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": 0.0122,
+       "bear": 0.2256,
+       "makers": -0.102,
+       "half": 0.2578
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 662.69,
+        "hold": 1927.79
+       },
+       "bear": {
+        "normal": 522.7,
+        "hold": 1211.37
+       },
+       "makers": {
+        "normal": 1215.46,
+        "hold": 6482.04
+       },
+       "half": {
+        "normal": 495.21,
+        "hold": 1204.58
+       },
+       "worlds_weighted": {
+        "normal": 797.43,
+        "hold": 3122.0
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "only_if_rent_lasts",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.964,
+     "hbm_bits_sold_index_2028_p50": 1.32
+    }
+   }
+  },
+  "hbm_first_delayed": {
+   "sharing": "first",
+   "keep_2028": 0.0,
+   "delay_to_2029": true,
+   "hbm_wafers_held_2028": false,
+   "by_elasticity": {
+    "e_low": {
+     "elasticity": 0.3,
+     "F": 0.264,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.187,
+       "2Q28": 1.157,
+       "3Q28": 1.13,
+       "4Q28": 1.106
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.145,
+      "avg_2028_vs_avg_2027_p50": 0.95,
+      "exit_2028_vs_3q26_p50": 1.106,
+      "rent_per_bit_2028_vs_now_p50": 1.23,
+      "operating_margin_2028_p50": 0.88,
+      "bits_sold_index_2028_p50": 1.403,
+      "dram_rent_2028_vs_now_joint_p50": 1.68
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.844,
+       "2030": 0.678
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.261,
+       "2030": -0.194
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.82,
+       "2030": 0.6
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.41,
+       "2030": 1.31
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.762,
+       "2030": 2.217
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.65,
+       "2030": 1.42
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 3120.0,
+       "2030": 3383.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.165,
+       "2030": 0.87
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 208.02,
+        "FY2029": 200.04,
+        "FY2030": 183.52
+       },
+       "bear": {
+        "FY2028": 161.36,
+        "FY2029": 108.49,
+        "FY2030": 92.76
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 369.52,
+        "FY2030": 546.53
+       },
+       "half": {
+        "FY2028": 135.42,
+        "FY2029": 95.88,
+        "FY2030": 95.5
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.68,
+        "FY2030": 18.32
+       },
+       "bear": {
+        "FY2029": 13.79,
+        "FY2030": 19.66
+       },
+       "makers": {
+        "FY2029": 15.81,
+        "FY2030": 20.67
+       },
+       "half": {
+        "FY2029": 13.79,
+        "FY2030": 19.66
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.0948,
+        "hold": 0.5535
+       },
+       "bear": {
+        "normal": -0.031,
+        "hold": 0.2789
+       },
+       "makers": {
+        "normal": 0.3572,
+        "hold": 1.0624
+       },
+       "half": {
+        "normal": -0.0512,
+        "hold": 0.271
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.1473,
+        "of_weighted_value": 0.16
+       },
+       "hold": {
+        "weighted_mean": 0.6495,
+        "of_weighted_value": 0.71
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": 0.0058,
+       "bear": 0.3184,
+       "makers": -0.1085,
+       "half": 0.3583
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 671.39,
+        "hold": 1832.42
+       },
+       "bear": {
+        "normal": 514.5,
+        "hold": 1028.26
+       },
+       "makers": {
+        "normal": 1078.94,
+        "hold": 4774.76
+       },
+       "half": {
+        "normal": 487.08,
+        "hold": 1020.11
+       },
+       "worlds_weighted": {
+        "normal": 760.4,
+        "hold": 2538.25
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "only_if_rent_lasts",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.947,
+     "hbm_bits_sold_index_2028_p50": 1.32
+    },
+    "e0": {
+     "elasticity": 0.382,
+     "F": 0.422,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.177,
+       "2Q28": 1.129,
+       "3Q28": 1.085,
+       "4Q28": 1.046
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.109,
+      "avg_2028_vs_avg_2027_p50": 0.921,
+      "exit_2028_vs_3q26_p50": 1.046,
+      "rent_per_bit_2028_vs_now_p50": 1.18,
+      "operating_margin_2028_p50": 0.876,
+      "bits_sold_index_2028_p50": 1.403,
+      "dram_rent_2028_vs_now_joint_p50": 1.62
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.817,
+       "2030": 0.659
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.26,
+       "2030": -0.192
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.78,
+       "2030": 0.58
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.35,
+       "2030": 1.25
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.761,
+       "2030": 2.211
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.65,
+       "2030": 1.42
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 3110.0,
+       "2030": 3374.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.264,
+       "2030": 0.866
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 205.29,
+        "FY2029": 192.85,
+        "FY2030": 178.94
+       },
+       "bear": {
+        "FY2028": 161.36,
+        "FY2029": 108.49,
+        "FY2030": 92.76
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 369.52,
+        "FY2030": 546.53
+       },
+       "half": {
+        "FY2028": 135.42,
+        "FY2029": 95.88,
+        "FY2030": 95.5
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.68,
+        "FY2030": 18.32
+       },
+       "bear": {
+        "FY2029": 13.79,
+        "FY2030": 19.66
+       },
+       "makers": {
+        "FY2029": 15.81,
+        "FY2030": 20.67
+       },
+       "half": {
+        "FY2029": 13.79,
+        "FY2030": 19.66
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.0869,
+        "hold": 0.5414
+       },
+       "bear": {
+        "normal": -0.031,
+        "hold": 0.2789
+       },
+       "makers": {
+        "normal": 0.3572,
+        "hold": 1.0624
+       },
+       "half": {
+        "normal": -0.0512,
+        "hold": 0.271
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.1432,
+        "of_weighted_value": 0.1563
+       },
+       "hold": {
+        "weighted_mean": 0.6432,
+        "of_weighted_value": 0.705
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": 0.0149,
+       "bear": 0.3184,
+       "makers": -0.1085,
+       "half": 0.3583
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 661.2,
+        "hold": 1790.04
+       },
+       "bear": {
+        "normal": 514.5,
+        "hold": 1028.26
+       },
+       "makers": {
+        "normal": 1078.94,
+        "hold": 4774.76
+       },
+       "half": {
+        "normal": 487.08,
+        "hold": 1020.11
+       },
+       "worlds_weighted": {
+        "normal": 755.15,
+        "hold": 2516.43
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "only_if_rent_lasts",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.956,
+     "hbm_bits_sold_index_2028_p50": 1.32
+    },
+    "e_high": {
+     "elasticity": 0.5,
+     "F": 0.558,
+     "price_2028": {
+      "index_by_quarter_p50": {
+       "1Q28": 1.168,
+       "2Q28": 1.104,
+       "3Q28": 1.047,
+       "4Q28": 0.995
+      },
+      "avg_2027_vs_3q26_p50": 1.205,
+      "avg_2028_vs_3q26_p50": 1.078,
+      "avg_2028_vs_avg_2027_p50": 0.895,
+      "exit_2028_vs_3q26_p50": 0.995,
+      "rent_per_bit_2028_vs_now_p50": 1.14,
+      "operating_margin_2028_p50": 0.873,
+      "bits_sold_index_2028_p50": 1.403,
+      "dram_rent_2028_vs_now_joint_p50": 1.56
+     },
+     "ws25_base": {
+      "dram_price_with_lta_floor_p50": {
+       "2029": 0.794,
+       "2030": 0.642
+      },
+      "dram_price_change_vs_year_before_p50": {
+       "2029": -0.259,
+       "2030": -0.189
+      },
+      "dram_rent_per_bit_vs_now_p50": {
+       "2029": 0.76,
+       "2030": 0.56
+      },
+      "dram_rent_vs_now_joint_p50": {
+       "2029": 1.3,
+       "2030": 1.21
+      },
+      "dram_bits_sold_index_p50": {
+       "2029": 1.759,
+       "2030": 2.207
+      },
+      "hbm_price_vs_2026_p50": {
+       "2029": 1.65,
+       "2030": 1.43
+      },
+      "year_end_wafers_k_wpm_p50": {
+       "2029": 3101.0,
+       "2030": 3366.0
+      },
+      "deferral_intensity_p50": {
+       "2029": 0.349,
+       "2030": 0.862
+      }
+     },
+     "micron": {
+      "eps": {
+       "base": {
+        "FY2028": 202.91,
+        "FY2029": 186.42,
+        "FY2030": 174.38
+       },
+       "bear": {
+        "FY2028": 161.36,
+        "FY2029": 108.49,
+        "FY2030": 92.76
+       },
+       "makers": {
+        "FY2028": 250.47,
+        "FY2029": 369.52,
+        "FY2030": 546.53
+       },
+       "half": {
+        "FY2028": 135.42,
+        "FY2029": 95.88,
+        "FY2030": 95.5
+       }
+      },
+      "eps_at_normal_margins": {
+       "base": {
+        "FY2029": 13.65,
+        "FY2030": 18.26
+       },
+       "bear": {
+        "FY2029": 13.79,
+        "FY2030": 19.66
+       },
+       "makers": {
+        "FY2029": 15.81,
+        "FY2030": 20.67
+       },
+       "half": {
+        "FY2029": 13.79,
+        "FY2030": 19.66
+       }
+      },
+      "buyer_return": {
+       "base": {
+        "normal": 0.0792,
+        "hold": 0.5294
+       },
+       "bear": {
+        "normal": -0.031,
+        "hold": 0.2789
+       },
+       "makers": {
+        "normal": 0.3572,
+        "hold": 1.0624
+       },
+       "half": {
+        "normal": -0.0512,
+        "hold": 0.271
+       }
+      },
+      "buyer_return_worlds": {
+       "normal": {
+        "weighted_mean": 0.1393,
+        "of_weighted_value": 0.1527
+       },
+       "hold": {
+        "weighted_mean": 0.6371,
+        "of_weighted_value": 0.7002
+       }
+      },
+      "world_case": {
+       "caps_arrives": "base",
+       "ample_arrives": "makers",
+       "ample_slow": "base",
+       "caps_slow": "bear"
+      },
+      "share_of_fy2030_rent_kept_for_10pct": {
+       "base": 0.0243,
+       "bear": 0.3184,
+       "makers": -0.1085,
+       "half": 0.3583
+      },
+      "value_per_share_at_10pct": {
+       "base": {
+        "normal": 651.37,
+        "hold": 1748.66
+       },
+       "bear": {
+        "normal": 514.5,
+        "hold": 1028.26
+       },
+       "makers": {
+        "normal": 1078.94,
+        "hold": 4774.76
+       },
+       "half": {
+        "normal": 487.08,
+        "hold": 1020.11
+       },
+       "worlds_weighted": {
+        "normal": 750.09,
+        "hold": 2495.12
+       }
+      },
+      "price": 678.07,
+      "group_at_10pct": {
+       "base": "only_if_rent_lasts",
+       "worlds_weighted": "clears"
+      }
+     },
+     "memory_tax_first_order_2028": 0.964,
+     "hbm_bits_sold_index_2028_p50": 1.32
+    }
+   }
+  }
+ },
+ "price_only_e0": {
+  "hbm_held_lost": {
+   "eps": {
+    "base": {
+     "FY2028": 201.53,
+     "FY2029": 183.11,
+     "FY2030": 190.67
+    },
+    "bear": {
+     "FY2028": 162.49,
+     "FY2029": 113.55,
+     "FY2030": 115.5
+    },
+    "makers": {
+     "FY2028": 250.47,
+     "FY2029": 363.5,
+     "FY2030": 651.37
+    },
+    "half": {
+     "FY2028": 136.24,
+     "FY2029": 100.4,
+     "FY2030": 118.43
+    }
+   },
+   "eps_at_normal_margins": {
+    "base": {
+     "FY2029": 13.61,
+     "FY2030": 17.36
+    },
+    "bear": {
+     "FY2029": 13.69,
+     "FY2030": 18.26
+    },
+    "makers": {
+     "FY2029": 15.48,
+     "FY2030": 18.78
+    },
+    "half": {
+     "FY2029": 13.69,
+     "FY2030": 18.26
+    }
+   },
+   "buyer_return": {
+    "base": {
+     "normal": 0.0799,
+     "hold": 0.5592
+    },
+    "bear": {
+     "normal": -0.0234,
+     "hold": 0.3477
+    },
+    "makers": {
+     "normal": 0.3813,
+     "hold": 1.1472
+    },
+    "half": {
+     "normal": -0.0441,
+     "hold": 0.3395
+    }
+   },
+   "buyer_return_worlds": {
+    "normal": {
+     "weighted_mean": 0.1482,
+     "of_weighted_value": 0.1642
+    },
+    "hold": {
+     "weighted_mean": 0.6905,
+     "of_weighted_value": 0.7598
+    }
+   },
+   "world_case": {
+    "caps_arrives": "base",
+    "ample_arrives": "makers",
+    "ample_slow": "base",
+    "caps_slow": "bear"
+   },
+   "share_of_fy2030_rent_kept_for_10pct": {
+    "base": 0.0212,
+    "bear": 0.2257,
+    "makers": -0.1014,
+    "half": 0.2587
+   },
+   "value_per_share_at_10pct": {
+    "base": {
+     "normal": 652.22,
+     "hold": 1870.26
+    },
+    "bear": {
+     "normal": 523.86,
+     "hold": 1207.26
+    },
+    "makers": {
+     "normal": 1129.0,
+     "hold": 5574.95
+    },
+    "half": {
+     "normal": 495.93,
+     "hold": 1199.9
+    },
+    "worlds_weighted": {
+     "normal": 766.97,
+     "hold": 2826.25
+    }
+   },
+   "price": 678.07,
+   "group_at_10pct": {
+    "base": "only_if_rent_lasts",
+    "worlds_weighted": "clears"
+   }
+  },
+  "hbm_held_delayed": {
+   "eps": {
+    "base": {
+     "FY2028": 201.53,
+     "FY2029": 180.2,
+     "FY2030": 169.15
+    },
+    "bear": {
+     "FY2028": 162.49,
+     "FY2029": 109.11,
+     "FY2030": 92.35
+    },
+    "makers": {
+     "FY2028": 250.47,
+     "FY2029": 369.52,
+     "FY2030": 546.53
+    },
+    "half": {
+     "FY2028": 136.24,
+     "FY2029": 96.24,
+     "FY2030": 95.09
+    }
+   },
+   "eps_at_normal_margins": {
+    "base": {
+     "FY2029": 13.8,
+     "FY2030": 18.31
+    },
+    "bear": {
+     "FY2029": 13.93,
+     "FY2030": 19.73
+    },
+    "makers": {
+     "FY2029": 15.81,
+     "FY2030": 20.67
+    },
+    "half": {
+     "FY2029": 13.93,
+     "FY2030": 19.73
+    }
+   },
+   "buyer_return": {
+    "base": {
+     "normal": 0.0725,
+     "hold": 0.5165
+    },
+    "bear": {
+     "normal": -0.0297,
+     "hold": 0.2784
+    },
+    "makers": {
+     "normal": 0.3572,
+     "hold": 1.0624
+    },
+    "half": {
+     "normal": -0.0503,
+     "hold": 0.2702
+    }
+   },
+   "buyer_return_worlds": {
+    "normal": {
+     "weighted_mean": 0.1361,
+     "of_weighted_value": 0.1498
+    },
+    "hold": {
+     "weighted_mean": 0.6303,
+     "of_weighted_value": 0.6952
+    }
+   },
+   "world_case": {
+    "caps_arrives": "base",
+    "ample_arrives": "makers",
+    "ample_slow": "base",
+    "caps_slow": "bear"
+   },
+   "share_of_fy2030_rent_kept_for_10pct": {
+    "base": 0.0332,
+    "bear": 0.3173,
+    "makers": -0.1085,
+    "half": 0.3584
+   },
+   "value_per_share_at_10pct": {
+    "base": {
+     "normal": 642.9,
+     "hold": 1703.08
+    },
+    "bear": {
+     "normal": 516.1,
+     "hold": 1026.51
+    },
+    "makers": {
+     "normal": 1078.94,
+     "hold": 4774.76
+    },
+    "half": {
+     "normal": 488.25,
+     "hold": 1017.86
+    },
+    "worlds_weighted": {
+     "normal": 746.03,
+     "hold": 2471.3
+    }
+   },
+   "price": 678.07,
+   "group_at_10pct": {
+    "base": "only_if_rent_lasts",
+    "worlds_weighted": "clears"
+   }
+  },
+  "hbm_first_lost": {
+   "eps": {
+    "base": {
+     "FY2028": 206.81,
+     "FY2029": 198.62,
+     "FY2030": 202.11
+    },
+    "bear": {
+     "FY2028": 162.49,
+     "FY2029": 113.84,
+     "FY2030": 116.22
+    },
+    "makers": {
+     "FY2028": 250.47,
+     "FY2029": 379.46,
+     "FY2030": 768.1
+    },
+    "half": {
+     "FY2028": 136.24,
+     "FY2029": 100.67,
+     "FY2030": 119.16
+    }
+   },
+   "eps_at_normal_margins": {
+    "base": {
+     "FY2029": 13.6,
+     "FY2030": 17.37
+    },
+    "bear": {
+     "FY2029": 13.66,
+     "FY2030": 18.23
+    },
+    "makers": {
+     "FY2029": 15.47,
+     "FY2030": 18.76
+    },
+    "half": {
+     "FY2029": 13.66,
+     "FY2030": 18.23
+    }
+   },
+   "buyer_return": {
+    "base": {
+     "normal": 0.0974,
+     "hold": 0.5869
+    },
+    "bear": {
+     "normal": -0.023,
+     "hold": 0.3498
+    },
+    "makers": {
+     "normal": 0.4218,
+     "hold": 1.2351
+    },
+    "half": {
+     "normal": -0.0437,
+     "hold": 0.3415
+    }
+   },
+   "buyer_return_worlds": {
+    "normal": {
+     "weighted_mean": 0.1691,
+     "of_weighted_value": 0.1891
+    },
+    "hold": {
+     "weighted_mean": 0.7309,
+     "of_weighted_value": 0.8148
+    }
+   },
+   "world_case": {
+    "caps_arrives": "base",
+    "ample_arrives": "makers",
+    "ample_slow": "base",
+    "caps_slow": "bear"
+   },
+   "share_of_fy2030_rent_kept_for_10pct": {
+    "base": 0.0026,
+    "bear": 0.2233,
+    "makers": -0.102,
+    "half": 0.2561
+   },
+   "value_per_share_at_10pct": {
+    "base": {
+     "normal": 674.76,
+     "hold": 1973.2
+    },
+    "bear": {
+     "normal": 524.3,
+     "hold": 1212.98
+    },
+    "makers": {
+     "normal": 1215.46,
+     "hold": 6482.04
+    },
+    "half": {
+     "normal": 496.37,
+     "hold": 1205.75
+    },
+    "worlds_weighted": {
+     "normal": 803.95,
+     "hold": 3145.69
+    }
+   },
+   "price": 678.07,
+   "group_at_10pct": {
+    "base": "only_if_rent_lasts",
+    "worlds_weighted": "clears"
+   }
+  },
+  "hbm_first_delayed": {
+   "eps": {
+    "base": {
+     "FY2028": 206.81,
+     "FY2029": 194.6,
+     "FY2030": 178.94
+    },
+    "bear": {
+     "FY2028": 162.49,
+     "FY2029": 109.46,
+     "FY2030": 92.76
+    },
+    "makers": {
+     "FY2028": 250.47,
+     "FY2029": 369.52,
+     "FY2030": 546.53
+    },
+    "half": {
+     "FY2028": 136.24,
+     "FY2029": 96.57,
+     "FY2030": 95.5
+    }
+   },
+   "eps_at_normal_margins": {
+    "base": {
+     "FY2029": 13.78,
+     "FY2030": 18.32
+    },
+    "bear": {
+     "FY2029": 13.9,
+     "FY2030": 19.66
+    },
+    "makers": {
+     "FY2029": 15.81,
+     "FY2030": 20.67
+    },
+    "half": {
+     "FY2029": 13.9,
+     "FY2030": 19.66
+    }
+   },
+   "buyer_return": {
+    "base": {
+     "normal": 0.0888,
+     "hold": 0.5426
+    },
+    "bear": {
+     "normal": -0.0298,
+     "hold": 0.2798
+    },
+    "makers": {
+     "normal": 0.3572,
+     "hold": 1.0624
+    },
+    "half": {
+     "normal": -0.0504,
+     "hold": 0.2717
+    }
+   },
+   "buyer_return_worlds": {
+    "normal": {
+     "weighted_mean": 0.1445,
+     "of_weighted_value": 0.1574
+    },
+    "hold": {
+     "weighted_mean": 0.6441,
+     "of_weighted_value": 0.7057
+    }
+   },
+   "world_case": {
+    "caps_arrives": "base",
+    "ample_arrives": "makers",
+    "ample_slow": "base",
+    "caps_slow": "bear"
+   },
+   "share_of_fy2030_rent_kept_for_10pct": {
+    "base": 0.0128,
+    "bear": 0.3153,
+    "makers": -0.1085,
+    "half": 0.3561
+   },
+   "value_per_share_at_10pct": {
+    "base": {
+     "normal": 663.66,
+     "hold": 1792.49
+    },
+    "bear": {
+     "normal": 516.09,
+     "hold": 1029.85
+    },
+    "makers": {
+     "normal": 1078.94,
+     "hold": 4774.76
+    },
+    "half": {
+     "normal": 488.23,
+     "hold": 1021.27
+    },
+    "worlds_weighted": {
+     "normal": 756.72,
+     "hold": 2518.0
+    }
+   },
+   "price": 678.07,
+   "group_at_10pct": {
+    "base": "only_if_rent_lasts",
+    "worlds_weighted": "clears"
+   }
+  }
+ },
+ "moves_e0": {
+  "hbm_held_lost": {
+   "fy2028_eps_base": {
+    "stored": 196.54,
+    "wp125": 196.54,
+    "wp126": 201.24,
+    "price_only": 201.53
+   },
+   "base_k0": {
+    "stored": 0.0458,
+    "wp125": 0.0645,
+    "wp126": 0.0795,
+    "price_only": 0.0799
+   },
+   "weighted_k0": {
+    "stored": 0.1009,
+    "wp125": 0.1402,
+    "wp126": 0.148
+   },
+   "value_at_10pct_base_k0": {
+    "stored": 609.52,
+    "wp125": 632.72,
+    "wp126": 651.77
+   }
+  },
+  "hbm_held_delayed": {
+   "fy2028_eps_base": {
+    "stored": 196.54,
+    "wp125": 196.54,
+    "wp126": 201.24,
+    "price_only": 201.53
+   },
+   "base_k0": {
+    "stored": 0.0458,
+    "wp125": 0.0574,
+    "wp126": 0.0721,
+    "price_only": 0.0725
+   },
+   "weighted_k0": {
+    "stored": 0.1009,
+    "wp125": 0.1283,
+    "wp126": 0.1359
+   },
+   "value_at_10pct_base_k0": {
+    "stored": 609.52,
+    "wp125": 623.99,
+    "wp126": 642.46
+   }
+  },
+  "hbm_first_lost": {
+   "fy2028_eps_base": {
+    "stored": 196.54,
+    "wp125": 196.54,
+    "wp126": 205.29,
+    "price_only": 206.81
+   },
+   "base_k0": {
+    "stored": 0.0458,
+    "wp125": 0.066,
+    "wp126": 0.0955,
+    "price_only": 0.0974
+   },
+   "weighted_k0": {
+    "stored": 0.1009,
+    "wp125": 0.1529,
+    "wp126": 0.1679
+   },
+   "value_at_10pct_base_k0": {
+    "stored": 609.52,
+    "wp125": 634.67,
+    "wp126": 672.29
+   }
+  },
+  "hbm_first_delayed": {
+   "fy2028_eps_base": {
+    "stored": 196.54,
+    "wp125": 196.54,
+    "wp126": 205.29,
+    "price_only": 206.81
+   },
+   "base_k0": {
+    "stored": 0.0458,
+    "wp125": 0.0577,
+    "wp126": 0.0869,
+    "price_only": 0.0888
+   },
+   "weighted_k0": {
+    "stored": 0.1009,
+    "wp125": 0.1285,
+    "wp126": 0.1432
+   },
+   "value_at_10pct_base_k0": {
+    "stored": 609.52,
+    "wp125": 624.39,
+    "wp126": 661.2
+   }
+  }
+ },
+ "memory_tax_channel": {
+  "basis": "The reconciliation's low chip world (10% of the reconciled weight) and the gap model's memory_tax case take the 2028 money ceiling x the chip inputs' 2028 memory-tax factor (stored 0.989, the money model's case over its base); here that factor x (the case's first-order factor / the stored one, from build_dram.py). Other worlds and ceilings as stored; the base (our money, no memory tax) does not change.",
+  "first_order_factor_2028": {
+   "stored": 0.99,
+   "held_e_low": 0.969,
+   "held_e0": 0.973,
+   "held_e_high": 0.977,
+   "first_e_low": 0.947,
+   "first_e0": 0.956,
+   "first_e_high": 0.964
+  },
+  "chip_inputs_factor_2028": {
+   "stored": 0.989,
+   "held_e_low": 0.968,
+   "held_e0": 0.973,
+   "held_e_high": 0.977,
+   "first_e_low": 0.946,
+   "first_e0": 0.955,
+   "first_e_high": 0.963
+  },
+  "low_world_chip28_p50_p10_p90": {
+   "stored": [
+    45.77,
+    37.41,
+    54.35
+   ],
+   "held_e_low": [
+    44.83,
+    36.63,
+    53.4
+   ],
+   "held_e0": [
+    45.03,
+    36.8,
+    53.61
+   ],
+   "held_e_high": [
+    45.2,
+    36.94,
+    53.78
+   ],
+   "first_e_low": [
+    43.81,
+    35.79,
+    52.35
+   ],
+   "first_e0": [
+    44.23,
+    36.14,
+    52.79
+   ],
+   "first_e_high": [
+    44.6,
+    36.44,
+    53.17
+   ]
+  },
+  "low_world_cells_6dp": {
+   "stored": {
+    "2028": {
+     "sa_like": 1.0,
+     "ours": 0.92898,
+     "gov_pace": 0.84666,
+     "pace_25gw": 0.32023,
+     "pace_17gw": 0.01261
+    },
+    "2029": {
+     "sa_like": 0.99985,
+     "ours": 0.90608,
+     "gov_pace": 0.849245,
+     "pace_25gw": 0.39054,
+     "pace_17gw": 0.02278
+    },
+    "2030": {
+     "sa_like": 0.99783,
+     "ours": 0.838955,
+     "gov_pace": 0.76086,
+     "pace_25gw": 0.40377,
+     "pace_17gw": 0.040685
+    }
+   },
+   "held_e_low": {
+    "2028": {
+     "sa_like": 1.0,
+     "ours": 0.938925,
+     "gov_pace": 0.863335,
+     "pace_25gw": 0.350665,
+     "pace_17gw": 0.0157
+    },
+    "2029": {
+     "sa_like": 0.99987,
+     "ours": 0.91648,
+     "gov_pace": 0.86362,
+     "pace_25gw": 0.41844,
+     "pace_17gw": 0.027065
+    },
+    "2030": {
+     "sa_like": 0.99815,
+     "ours": 0.85135,
+     "gov_pace": 0.777295,
+     "pace_25gw": 0.42628,
+     "pace_17gw": 0.045855
+    }
+   },
+   "held_e0": {
+    "2028": {
+     "sa_like": 1.0,
+     "ours": 0.936915,
+     "gov_pace": 0.860005,
+     "pace_25gw": 0.34389,
+     "pace_17gw": 0.01493
+    },
+    "2029": {
+     "sa_like": 0.99986,
+     "ours": 0.91423,
+     "gov_pace": 0.86056,
+     "pace_25gw": 0.412395,
+     "pace_17gw": 0.026085
+    },
+    "2030": {
+     "sa_like": 0.99808,
+     "ours": 0.84851,
+     "gov_pace": 0.773655,
+     "pace_25gw": 0.42131,
+     "pace_17gw": 0.04473
+    }
+   },
+   "held_e_high": {
+    "2028": {
+     "sa_like": 1.0,
+     "ours": 0.93528,
+     "gov_pace": 0.85698,
+     "pace_25gw": 0.33844,
+     "pace_17gw": 0.01439
+    },
+    "2029": {
+     "sa_like": 0.99985,
+     "ours": 0.91236,
+     "gov_pace": 0.85808,
+     "pace_25gw": 0.4073,
+     "pace_17gw": 0.02523
+    },
+    "2030": {
+     "sa_like": 0.998025,
+     "ours": 0.846265,
+     "gov_pace": 0.77079,
+     "pace_25gw": 0.417315,
+     "pace_17gw": 0.04366
+    }
+   },
+   "first_e_low": {
+    "2028": {
+     "sa_like": 1.0,
+     "ours": 0.948585,
+     "gov_pace": 0.87997,
+     "pace_25gw": 0.38424,
+     "pace_17gw": 0.01953
+    },
+    "2029": {
+     "sa_like": 0.999895,
+     "ours": 0.927065,
+     "gov_pace": 0.87902,
+     "pace_25gw": 0.44868,
+     "pace_17gw": 0.03266
+    },
+    "2030": {
+     "sa_like": 0.99845,
+     "ours": 0.86474,
+     "gov_pace": 0.79476,
+     "pace_25gw": 0.450425,
+     "pace_17gw": 0.05218
+    }
+   },
+   "first_e0": {
+    "2028": {
+     "sa_like": 1.0,
+     "ours": 0.944605,
+     "gov_pace": 0.87307,
+     "pace_25gw": 0.370235,
+     "pace_17gw": 0.01782
+    },
+    "2029": {
+     "sa_like": 0.999885,
+     "ours": 0.922835,
+     "gov_pace": 0.87271,
+     "pace_25gw": 0.435745,
+     "pace_17gw": 0.030235
+    },
+    "2030": {
+     "sa_like": 0.99835,
+     "ours": 0.85898,
+     "gov_pace": 0.787845,
+     "pace_25gw": 0.4403,
+     "pace_17gw": 0.04955
+    }
+   },
+   "first_e_high": {
+    "2028": {
+     "sa_like": 1.0,
+     "ours": 0.941275,
+     "gov_pace": 0.86722,
+     "pace_25gw": 0.357925,
+     "pace_17gw": 0.01653
+    },
+    "2029": {
+     "sa_like": 0.999885,
+     "ours": 0.91889,
+     "gov_pace": 0.867065,
+     "pace_25gw": 0.42487,
+     "pace_17gw": 0.02826
+    },
+    "2030": {
+     "sa_like": 0.998225,
+     "ours": 0.85437,
+     "gov_pace": 0.78137,
+     "pace_25gw": 0.431665,
+     "pace_17gw": 0.04729
+    }
+   }
+  },
+  "blends": {
+   "stored": {
+    "inside_view": {
+     "2028": 0.898,
+     "2029": 0.882,
+     "2030": 0.808
+    },
+    "reconciled": {
+     "2028": 0.569,
+     "2029": 0.584,
+     "2030": 0.55
+    },
+    "outside_view": {
+     "2028": 0.349,
+     "2029": 0.383,
+     "2030": 0.377
+    },
+    "equal_weights": {
+     "2028": 0.542,
+     "2029": 0.556,
+     "2030": 0.535
+    }
+   },
+   "held_e_low": {
+    "inside_view": {
+     "2028": 0.898,
+     "2029": 0.882,
+     "2030": 0.808
+    },
+    "reconciled": {
+     "2028": 0.57,
+     "2029": 0.586,
+     "2030": 0.552
+    },
+    "outside_view": {
+     "2028": 0.351,
+     "2029": 0.384,
+     "2030": 0.379
+    },
+    "equal_weights": {
+     "2028": 0.545,
+     "2029": 0.559,
+     "2030": 0.538
+    }
+   },
+   "held_e0": {
+    "inside_view": {
+     "2028": 0.898,
+     "2029": 0.882,
+     "2030": 0.808
+    },
+    "reconciled": {
+     "2028": 0.57,
+     "2029": 0.585,
+     "2030": 0.551
+    },
+    "outside_view": {
+     "2028": 0.351,
+     "2029": 0.384,
+     "2030": 0.379
+    },
+    "equal_weights": {
+     "2028": 0.544,
+     "2029": 0.559,
+     "2030": 0.538
+    }
+   },
+   "held_e_high": {
+    "inside_view": {
+     "2028": 0.898,
+     "2029": 0.882,
+     "2030": 0.808
+    },
+    "reconciled": {
+     "2028": 0.57,
+     "2029": 0.585,
+     "2030": 0.551
+    },
+    "outside_view": {
+     "2028": 0.35,
+     "2029": 0.384,
+     "2030": 0.378
+    },
+    "equal_weights": {
+     "2028": 0.544,
+     "2029": 0.558,
+     "2030": 0.537
+    }
+   },
+   "first_e_low": {
+    "inside_view": {
+     "2028": 0.898,
+     "2029": 0.882,
+     "2030": 0.808
+    },
+    "reconciled": {
+     "2028": 0.572,
+     "2029": 0.587,
+     "2030": 0.553
+    },
+    "outside_view": {
+     "2028": 0.353,
+     "2029": 0.386,
+     "2030": 0.38
+    },
+    "equal_weights": {
+     "2028": 0.548,
+     "2029": 0.562,
+     "2030": 0.541
+    }
+   },
+   "first_e0": {
+    "inside_view": {
+     "2028": 0.898,
+     "2029": 0.882,
+     "2030": 0.808
+    },
+    "reconciled": {
+     "2028": 0.571,
+     "2029": 0.586,
+     "2030": 0.553
+    },
+    "outside_view": {
+     "2028": 0.352,
+     "2029": 0.385,
+     "2030": 0.38
+    },
+    "equal_weights": {
+     "2028": 0.547,
+     "2029": 0.561,
+     "2030": 0.54
+    }
+   },
+   "first_e_high": {
+    "inside_view": {
+     "2028": 0.898,
+     "2029": 0.882,
+     "2030": 0.808
+    },
+    "reconciled": {
+     "2028": 0.571,
+     "2029": 0.586,
+     "2030": 0.552
+    },
+    "outside_view": {
+     "2028": 0.352,
+     "2029": 0.385,
+     "2030": 0.379
+    },
+    "equal_weights": {
+     "2028": 0.546,
+     "2029": 0.56,
+     "2030": 0.539
+    }
+   }
+  },
+  "memory_tax_case_p_chips_bind": {
+   "stored": {
+    "2028": 0.929,
+    "2029": 0.906,
+    "2030": 0.839
+   },
+   "held_e_low": {
+    "2028": 0.939,
+    "2029": 0.916,
+    "2030": 0.851
+   },
+   "held_e0": {
+    "2028": 0.937,
+    "2029": 0.914,
+    "2030": 0.849
+   },
+   "held_e_high": {
+    "2028": 0.935,
+    "2029": 0.912,
+    "2030": 0.846
+   },
+   "first_e_low": {
+    "2028": 0.949,
+    "2029": 0.927,
+    "2030": 0.865
+   },
+   "first_e0": {
+    "2028": 0.945,
+    "2029": 0.923,
+    "2030": 0.859
+   },
+   "first_e_high": {
+    "2028": 0.941,
+    "2029": 0.919,
+    "2030": 0.854
+   }
+  },
+  "memory_tax_case_chip_us_p50_gw": {
+   "stored": {
+    "2028": 28.8,
+    "2029": 30.3,
+    "2030": 32.2
+   },
+   "held_e_low": {
+    "2028": 28.2,
+    "2029": 29.7,
+    "2030": 31.5
+   },
+   "held_e0": {
+    "2028": 28.3,
+    "2029": 29.8,
+    "2030": 31.7
+   },
+   "held_e_high": {
+    "2028": 28.4,
+    "2029": 29.9,
+    "2030": 31.8
+   },
+   "first_e_low": {
+    "2028": 27.6,
+    "2029": 29.0,
+    "2030": 30.8
+   },
+   "first_e0": {
+    "2028": 27.8,
+    "2029": 29.3,
+    "2030": 31.1
+   },
+   "first_e_high": {
+    "2028": 28.1,
+    "2029": 29.5,
+    "2030": 31.4
+   }
+  },
+  "base_p_chips_bind": {
+   "2026": 0.056,
+   "2027": 0.712,
+   "2028": 0.924,
+   "2029": 0.9,
+   "2030": 0.832
+  }
+ },
+ "street_fy2028_eps_range": [
+  188.0,
+  230.55
+ ],
+ "checks": {
+  "stored_balance_reproduced": true,
+  "stored_memory_check_reproduced": true,
+  "slip_balance_equals_wp125": true,
+  "e0_matches_the_signals_check": true,
+  "memory_check_failures_by_case": {
+   "hbm_held_lost/e_low": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_held_lost/e0": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_held_lost/e0_price_only": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_held_lost/e_high": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_held_delayed/e_low": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_held_delayed/e0": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_held_delayed/e0_price_only": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_held_delayed/e_high": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_first_lost/e_low": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_first_lost/e0": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_first_lost/e0_price_only": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_first_lost/e_high": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_first_delayed/e_low": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_first_delayed/e0": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_first_delayed/e0_price_only": [
+    "base_case_reproduces_rent_per_bit"
+   ],
+   "hbm_first_delayed/e_high": [
+    "base_case_reproduces_rent_per_bit"
+   ]
+  },
+  "memory_check_failures_only_the_cost_path": true,
+  "price_2028_rises_with_the_slip": true,
+  "price_2028_order_e_low_above_e0_above_e_high": true,
+  "price_2028_hbm_first_above_hbm_held": true,
+  "lost_and_late_share_2028": true,
+  "memory_tax_raises_the_2028_share": true,
+  "inside_view_has_no_low_world": true
+ }
+}

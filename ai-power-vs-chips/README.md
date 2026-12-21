@@ -4754,6 +4754,205 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The 2028 DRAM price response to the chip-tool slip (WP126; 2026-12-21)
+
+Result [E]: WP125 kept the 2027-2028 memory prices on their
+TrendForce-guide paths, so a tool slip that stops the 2028 DRAM adds moved
+no 2028 price and no FY2028 EPS. Here the base 2028 DRAM price responds to
+the smaller 2028 surplus by the signals check's own rule (WP48). At the
+base path's own elasticity (0.382), the 2028 average DRAM price is 0.865
+(HBM held) or 0.921 (HBM first) of the 2027 average, not 0.812. Micron's
+FY2028 EPS goes from $196.54 to $201.24 or $205.29 (inside the Street's
+$188.00-230.55); its FY2029 EPS goes from $151.53 to $179.90-196.85. Its
+base-path return a year at $678.07 with no rent after FY2030 (k0) goes
+from 4.6% (stored) and 5.7-6.6% (WP125) to 7.2-9.55%. That is still
+below the 10% hurdle, and the price at which it clears 10% ($642-672)
+is still below the price. It clears 10% in one setting only: HBM first,
+adds lost and the low elasticity (0.3), at 10.4% (buy level $683). Through
+the memory tax the reconciled 2028 share goes from 56.9% to 57.0-57.2%
+(across e = 0.3-0.5). No stance changes, and no stored number of the call
+moves.
+
+Why [E]: WP125 found that the slip helps Micron at the margin, but it
+noted a low side: the 2027-2028 prices are guide inputs and do not
+respond to supply. The signals check (WP48) already reads the base path
+as a price rule: the fall that clears a 2028 surplus s is s / e at the
+exit (4Q28 on the 2027 average), and the stored path implies e = 0.382.
+This check applies that rule to WP125's smaller surpluses. It also
+follows the higher price into the call: a dearer 2028 DRAM takes more of
+each buyer's money (WS24's memory tax).
+
+The tool [E]: `supply/dram/tool_price_check.py`
+1. runs the memory balance (`supply/dram/build_dram.py`) on its own
+   seeds (100,000 draws) with WP125's slip changes and one more, in
+   memory only: each 2028 quarter's fall of the base standard DRAM path
+   below its 2027 average is scaled by F = 1 - (s_stored - s_case) /
+   (e x X), where X is the base path's exit fall (31.1%) and s the 2028
+   supply over the bits wanted at the P50 (11.9% stored; 8.58% with HBM
+   held; 5.02% with HBM first). At e0 = s_stored / X = 0.382, F = s_case
+   / s_stored. The band is e = 0.3-0.5. F is 0.645 / 0.721 / 0.787 (HBM
+   held) and 0.264 / 0.422 / 0.558 (HBM first) at e = 0.3 / e0 / 0.5.
+   The bear and makers' paths and the HBM prices (yearly contracts,
+   inputs) do not respond, so the four-world result is a low side. The
+   2028 balance does not move (asserted);
+2. runs the memory check (`supply/dram/street_check.py`) on the case's
+   whole balance (the 2027-2028 price path, the WS25 2029-2030 blocks)
+   with the stored cost per bit, as in WP125, and a price-only view (the
+   2027-2028 volumes as stored);
+3. runs the gap model's low chip world and memory_tax case (200,000
+   draws) with the chip inputs' 2028 memory-tax factor (stored 0.989)
+   scaled by the case's first-order factor over the stored one (0.990),
+   and re-weights the reconciliation's blends with the other worlds'
+   stored cells. At a scale of 1 every cell, blend and memory_tax row
+   comes back exactly.
+It writes `supply/dram/out/tool_price_check.json` and `.md` (ASCII) in
+about four minutes. The stored balance and the stored memory check come
+back exactly through the changes.
+
+Results [E], the 2028 base DRAM price at e0 (3Q26 = 1; rent per bit and
+DRAM rent: now = 1; the lost and late cases are the same in 2028):
+
+| Case | 2028 avg / 2027 avg | 2028 avg | 4Q28 | Rent per bit 2028 | DRAM rent 2028 |
+| --- | --- | --- | --- | --- | --- |
+| Model as stored | 0.812 | 0.979 | 0.830 | 1.01 | 1.41 |
+| HBM held | 0.865 | 1.042 | 0.934 | 1.09 | 1.53 |
+| HBM first | 0.921 | 1.109 | 1.046 | 1.18 | 1.62 |
+
+Results [E], 2029-2030 in the WS25 base case at e0 (WP125 without the
+price response in brackets):
+
+| Case | DRAM price 2029 / 2030 | Change 2029 / 2030 | DRAM rent pool 2029 / 2030 |
+| --- | --- | --- | --- |
+| Model as stored | 0.586 / 0.580 | -39.0% / -1.4% | 0.90 / 1.03 |
+| HBM held, adds lost | 0.810 / 0.769 (0.760 / 0.726) | -21.6% / -5.3% | 1.31 / 1.45 |
+| HBM held, adds a year late | 0.760 / 0.620 (0.713 / 0.583) | -26.4% / -18.2% | 1.23 / 1.14 |
+| HBM first, adds lost | 0.879 / 0.820 (0.775 / 0.733) | -20.4% / -6.7% | 1.45 / 1.58 |
+| HBM first, adds a year late | 0.817 / 0.659 (0.719 / 0.585) | -26.0% / -19.2% | 1.35 / 1.25 |
+
+Results [E], Micron at $678.07 and e0 (k0: the buyer's return a year with
+no rent after FY2030; kept: with the FY2030 EPS held; four worlds: the
+memory check's cases weighted by the rent model's world odds; rent share:
+the share of the FY2030 rent that must last for 10%):
+
+| Case | Base EPS FY2028 / FY2029 / FY2030 | Base: k0 / kept | Four worlds: k0 | Rent share (base) | Value at 10%, base k0 |
+| --- | --- | --- | --- | --- | --- |
+| Model as stored | 196.54 / 151.53 / 151.58 | 4.6% / 46.8% | 10.1% | 7.3% | 610 |
+| HBM held, adds lost | 201.24 / 182.80 / 190.67 | 7.95% / 55.9% | 14.8% | 2.2% | 652 |
+| HBM held, adds a year late | 201.24 / 179.90 / 169.15 | 7.2% / 51.6% | 13.6% | 3.4% | 642 |
+| HBM first, adds lost | 205.29 / 196.85 / 202.11 | 9.55% / 58.6% | 16.8% | 0.45% | 672 |
+| HBM first, adds a year late | 205.29 / 192.85 / 178.94 | 8.7% / 54.1% | 14.3% | 1.5% | 661 |
+
+Base k0 at e = 0.3 / e0 / 0.5: HBM held, adds lost 8.3% / 7.95% / 7.55%;
+held, a year late 7.6% / 7.2% / 6.9%; HBM first, adds lost 10.4% / 9.55%
+/ 8.8%; first, a year late 9.5% / 8.7% / 7.9%. WP125 gave 6.45%, 5.7%,
+6.6% and 5.8%. Price only (the 2027-2028 volumes as stored) gives 8.0%,
+7.25%, 9.7% and 8.9%: the price, not the volume, carries the move.
+
+Results [E], the memory-tax channel (2028; the low chip world has 10% of
+the reconciled weight; the memory_tax case runs on our power):
+
+| Case | Chip inputs' factor | Low world chips P50 (global GW) | Reconciled | Outside view | Equal weights | Memory-tax case |
+| --- | --- | --- | --- | --- | --- | --- |
+| Model as stored | 0.989 | 45.77 | 56.9% | 34.9% | 54.2% | 92.9% |
+| HBM held, e0 | 0.973 | 45.03 | 57.0% | 35.1% | 54.4% | 93.7% |
+| HBM first, e0 | 0.955 | 44.23 | 57.1% | 35.2% | 54.7% | 94.5% |
+
+Across the band the reconciled 2028 share is 57.0% (HBM held) and
+57.1-57.2% (HBM first). The base model (92.4%) and the inside view
+(89.8%) have no memory tax and do not move. Reconciled 2029 / 2030 at e0:
+58.5% / 55.1% (HBM held) and 58.6% / 55.3% (HBM first), against 58.4% /
+55.0% as stored.
+
+What it means [I]: with the price response, a tool slip that stops the
+2028 DRAM adds brings Micron near the line on our base path, but not over
+it: k0 is 7.2-9.55% and the buy level at 10% is $642-672, about 1-5%
+below the price. The stance holds (no position). Four points size the result:
+- The move is a price effect. The price-only view gives about the same
+  k0 (8.0% against 7.95% with HBM held, adds lost), so the result does
+  not rest on the 2028 volume.
+- FY2028 EPS moves little ($201-205 against $196.54), because Micron's
+  FY2028 ends in August 2028 and the response grows through 2028 (it is
+  largest at 4Q28). FY2029 carries the move ($179.90-196.85 against
+  $151.53).
+- With the response, Micron needs only a small part of its FY2030 rent
+  to last to clear 10% (0.45-3.4% against 7.3% stored). Its group stays
+  "clears only if the rent lasts", but the margin is thin.
+- The memory tax firms the 2028 lean to chips only a little (reconciled
+  56.9% to 57.0-57.2%), and only through the low chip world. WP124's HBM
+  count (reconciled 2028 56.9% to 58.4%) acts mostly through the other
+  chip worlds. The two are separate tests that we have not run together:
+  read them side by side, not as a sum.
+Signpost: the makers' 2028 DRAM and HBM plans in late January 2027 (row
+141 (a)). If they cut the 2028 DRAM adds and keep HBM growth (HBM first),
+k0 is 8.7-9.55% at e0 against the 10% hurdle: re-test the long then.
+The January guide-sum trigger (about $1,170B) is unchanged.
+
+Checks [E]:
+- `supply/dram/tool_price_check.py` ran in about four minutes and passed
+  its asserts (the stored balance, the stored memory check and the
+  stored low-world cells, blends and memory_tax rows come back exactly;
+  each sharing mode's 2028 balance equals WP125's; e0 is within 0.005 of
+  the signals check's; the 2028 price rises with the slip and falls with
+  e; the memory check fails only its check that ties the cost path to the
+  case, in all 16 runs). Under `rebuild/raw_runner.py` (-O) all 1,560
+  stored numbers equal their raw values rounded once at their stored
+  decimals.
+- Catalog problems 0 (71 assets, 404 files, 58 ledger rows); the rent
+  and audit runs do not change. The summary report has a bullet in the
+  memory section; its PDF has 0 console errors and no phone overflow.
+- On the WP126 exports (main, supply and DB edited; rent and recon as in
+  WP120): the call table bad 0; the DB compare rows same 123, diff 16,
+  bullets same 39, diff 3 (the accepted differences, once the two check
+  rows below have their new counts); chart scan (auto) 65 charts, no
+  number, label or value hit; total scan ok 32, rounding 24, explained
+  33, not a sum 25, by hand 0 (no change); edge scan 1,188 edge shares in
+  73 files (17 more, all in the new output, whose md shows each one it
+  uses as stored) and 218 candidate lines (3 more: the new Micron bullets
+  of the main tab, the supply tab and the report, whose 10% hurdle
+  matches a series of unrelated stored shares, 0.105 and 0.095, by
+  chance); chart edge check 65 charts, 0 findings, 2 acknowledged, 4 on
+  watch.
+- The DB tab's rows for the two checks had old counts: the rebuild
+  check's row gave 120 steps and 100 in dependency order (now 121 and
+  101, from the d475728 record), and the raw-store check's row gave 78
+  files with flags and 215 edge-scan candidates (now 79 and 218). Both
+  rows now match the records and `docgen/gen_db_tab.py`.
+- The checks on d475728 (WP125; row 143 (c)): the rebuild check ran 105
+  lines, 0 failed, and reached a fixed point after 2 passes (121 steps,
+  3 loops, 101 in dependency order). The one file it changed is
+  `catalog/out/catalog.json`: the memory asset's last-commit date moved
+  from 2026-12-20 to 2026-12-21, the commit's own day (stale on its
+  own). The raw-store check ran 101 lines, 0 failed: 104,773 stored
+  numbers compared, 3,559 flags in 79 files, 95 doc candidates (as on
+  11d16b3), 0 chart flags and 0 numbers not rounded once. The records
+  are in `rebuild/out/rebuild_check.*` and `rebuild/out/raw_check.*`.
+- A wording fix before the commit: the new main-tab and report bullets
+  gave the EPS range beside "elasticity 0.3-0.5", but the range is at
+  e0 (0.382). Both now name e0, and the supply subsection says that its
+  numbers are at e0 unless a table or bullet names another elasticity.
+
+Open: (a) the makers' 2028 DRAM and HBM plans in late January 2027 (row
+141 (a)): if a maker cuts its 2028 DRAM adds for want of tools, run this
+check after `supply/dram/tool_slip_check.py` with the share kept; (b) run
+it again after a change to the memory inputs, the memory check or the
+gap model (it is in the run block, after the WP125 line); (c) the
+rebuild check and the raw-store check after this commit (row 120 (a)).
+
+Files: `supply/dram/tool_price_check.py`,
+`supply/dram/out/tool_price_check.json`,
+`supply/dram/out/tool_price_check.md`, `rebuild/out/rebuild_check.json`
+and `.md` and `rebuild/out/raw_check.json` and `.md` (the d475728
+records), `rebuild/out/edge_scan.json` and `.md`,
+`catalog/registry.json` (the memory check asset's paths, record and
+feeds), `catalog/out/`, `docgen/gen_summary_report.py`,
+`report/ai_power_vs_chips_summary.html` and `.pdf`, `README.md` (this
+section, a run-block line and three new rows of the Files table); doc
+supply (a WP126 subsection in the WS25 memory section), main (a bullet
+in the memory makers' section, the 125th change log), DB (dated WP126
+update; the Bottom line's file count; the memory check row's record;
+the counts in the rebuild-check and raw-store-check rows).
+
+
 ### The chip-tool slip through the memory balance to Micron (WP125; 2026-12-21)
 
 Result [E]: if the chip-tool shortage stops every maker's 2028 DRAM wafer
@@ -15817,6 +16016,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/dram/tool_slip_check.py` | WP125 check (2026-12-21): the chip-tool slip through the memory balance to memory rent and Micron. Re-runs the memory balance (WS24 and WS25, 100,000 draws, its own seeds) and the memory check in memory, with every maker's 2028 DRAM wafer adds cut (HBM held or grown first; the adds lost or a year late); the 2028 standard DRAM balance, the 2029-2030 DRAM price, rent per bit and rent pool, Micron's EPS, returns, rent share needed and values at 10% by case, and the split of the four-world move by memory case. Changes no output; feeds no model |
 | `supply/dram/out/tool_slip_check.json` | Output of the WP125 tool-slip check |
 | `supply/dram/out/tool_slip_check.md` | Table of the WP125 tool-slip check (ASCII) |
+| `supply/dram/tool_price_check.py` | WP126 check (2026-12-21): the 2028 DRAM price response to the chip-tool slip. Re-runs the memory balance (WS24 and WS25, 100,000 draws, its own seeds) with WP125's slip cases and the base 2028 DRAM price let respond to the smaller 2028 surplus by the signals check's rule (elasticity 0.3-0.5), the memory check on each case, and the gap model's low chip world and memory_tax case with the memory-tax factor scaled (200,000 draws); the 2028 base price path and DRAM rent, the 2029-2030 DRAM price and rent, Micron's EPS, returns and values at 10% by case and elasticity, and the 2028 call through the memory tax. Changes no output; feeds no model |
+| `supply/dram/out/tool_price_check.json` | Output of the WP126 price-response check |
+| `supply/dram/out/tool_price_check.md` | Table of the WP126 price-response check (ASCII) |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and five neocloud money cases on the chip inputs and the gap model (three for capex cuts and the P10 rent path, WP58; two for deliveries a quarter late, WP90; common random numbers; the script asserts the saved base). Inputs hand-kept (7 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
 | `supply/money/backlog_check.py`, `supply/money/inputs/backlog_inputs.json` | WP59: the five cloud sellers' contracted backlog (RPO) against the capacity our money builds for them under contract: AI backlog, GW sold on full contracts, bookings pace against the 2028 contracted build, and four money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (5 sellers, 6 observations). Output `supply/money/out/backlog_check.json` and `.md` (from WP106 the AI parts are stored with 4 decimals, and the verdict and table show whole $B with one decimal on an edge); feeds no model |
@@ -16118,6 +16320,10 @@ python3 -I supply/hbm/hbm_gap_run.py supply/hbm/out
 # model and the memory check in memory, on their own seeds; reads their outputs, so run it after
 # supply/dram/street_check.py; about 85 seconds; check only, it feeds no model)
 python3 -I supply/dram/tool_slip_check.py supply/dram/out
+# WP126: the 2028 DRAM price response to the chip-tool slip (re-runs the memory model, the memory check and the
+# gap model's low chip world in memory, on their own seeds; reads their outputs, the WP125 check and the signals
+# check, so run it after supply/dram/tool_slip_check.py; about four minutes; check only, it feeds no model)
+python3 -I supply/dram/tool_price_check.py supply/dram/out
 # WP68: the turbine makers against our turbine path (reads the rent inputs and output: run it after the rent script)
 python3 -I supply/power_street/turbine_check.py
 # WP70: the PJM plant owners against our capacity path (reads the rent inputs and output: run it after the rent script)
