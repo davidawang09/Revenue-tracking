@@ -4754,6 +4754,172 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The chip-tool slip through the memory balance to Micron (WP125; 2026-12-21)
+
+Result [E]: if the chip-tool shortage stops every maker's 2028 DRAM wafer
+adds (395k wafers a month at the P50), standard DRAM's 2028 supply over
+the bits wanted falls from 11.9% to 8.6% at the P50 when HBM wafers are
+held (as in WP123 and WP124), or to 5.0% when HBM wafers grow as planned
+out of standard DRAM. The odds of a 2028 shortfall go from 10.9% to 12.8%
+or 29.8%. In 2029 the WS25 base-case DRAM price falls 20.0-26.2%, not
+39.0% (0.713-0.775 against 0.586; 3Q26 = 1). Micron's base-path return a
+year at $678.07 with no rent after FY2030 (k0) goes from 4.6% to
+5.7-6.6%, still below the 10% hurdle, and the price at which it clears
+10% goes from $610 to $624-635, still below the price. Its group stays
+"clears only if the rent lasts". The four-world k0 goes from 10.1% to
+12.8-15.3%, but 68-74% of that rise comes from the makers' case; with
+that case as stored it is 10.9-11.4%. No stance changes, and no stored
+number of the call moves.
+
+Why [E]: WP122 put the chip-tool shortage (parts for the tools' gas flow
+controllers; ASML's warning of a 2027-2028 supply shortfall) on the
+screen as a risk to the 2028 memory adds. WP123 and WP124 showed that a
+slip turns no year of the call: it is a memory-price case. This check
+sizes that case for standard DRAM, memory rent and Micron.
+
+The tool [E]: `supply/dram/tool_slip_check.py`
+1. runs the memory balance (`supply/dram/build_dram.py`, WS24 and WS25)
+   on its own seeds (100,000 draws), with its source changed in memory
+   only (each change must occur once): the 2028 wafer adds of every
+   maker are cut to a share (0 here; 1 = as stored); with HBM held, HBM
+   wafers do not grow in 2028; in the late cases the adds that slip
+   arrive in 2029 in full, after the makers' 2029 deferral rule, and the
+   HBM plan is back on its path; in the slip cases the makers' case keeps
+   its stored demand anchors (2028 supply and 2029 bits sold), because a
+   supply slip is not less demand. The changes move values, not the draw
+   order. The stored case gives `supply/dram/out/dram_balance.json`
+   exactly; "HBM first, adds lost" gives the memory model's own 2028
+   no-adds stress exactly;
+2. runs the memory check (`supply/dram/street_check.py`) on each case's
+   2029-2030 blocks, with the stored cost per bit. The stored case gives
+   `supply/dram/out/street_check.json` and `.md` exactly; in the slip
+   cases only its check that the base case gives the rent model's rent
+   per bit fails (the cost per bit is held at the stored base);
+3. splits the move of the four-world k0 by memory case (the four-world
+   k0 is a weighted mean of the case returns).
+It writes `supply/dram/out/tool_slip_check.json` and `.md` (ASCII) in
+about 85 seconds. The 2027-2028 memory prices are TrendForce-guide paths
+(inputs): they do not respond to supply, so the slip shows in 2028 as a
+balance and in 2029-2030 as a price. FY2028 EPS stays at $196.54 in
+every case.
+
+Results [E], 2028 standard DRAM (the lost and late cases are the same in
+2028; wafers in thousands a month, P50):
+
+| Case | Year-end 2028 wafers | Supply over wanted, P50 (P10 to P90) | Odds of a shortfall | Binds / tight / loose |
+| --- | --- | --- | --- | --- |
+| Model as stored | 2,775 | 11.9% (-0.5% to 24.9%) | 10.9% | 6.1% / 9.4% / 84.6% |
+| HBM held | 2,380 | 8.6% (-1.0% to 19.3%) | 12.8% | 6.0% / 13.6% / 80.4% |
+| HBM first | 2,380 | 5.0% (-7.0% to 17.6%) | 29.8% | 19.8% / 17.8% / 62.5% |
+
+Results [E], 2029-2030 in the WS25 base case (DRAM price 3Q26 = 1; rent
+per bit and rent pool: now = 1; HBM price 2026 = 1):
+
+| Case | DRAM price 2029 / 2030 | Change 2029 | Rent per bit 2029 / 2030 | DRAM rent pool 2029 / 2030 | HBM price 2029 / 2030 |
+| --- | --- | --- | --- | --- | --- |
+| Model as stored | 0.586 / 0.580 | -39.0% | 0.48 / 0.48 | 0.90 / 1.03 | 1.52 / 1.43 |
+| HBM held, adds lost | 0.760 / 0.726 | -21.4% | 0.72 / 0.68 | 1.20 / 1.34 | 1.71 / 1.59 |
+| HBM held, adds a year late | 0.713 / 0.583 | -26.2% | 0.65 / 0.48 | 1.12 / 1.04 | 1.65 / 1.43 |
+| HBM first, adds lost | 0.775 / 0.733 | -20.0% | 0.74 / 0.69 | 1.23 / 1.35 | 1.71 / 1.58 |
+| HBM first, adds a year late | 0.719 / 0.585 | -25.5% | 0.66 / 0.49 | 1.13 / 1.05 | 1.66 / 1.44 |
+
+Results [E], Micron at $678.07 (k0: the buyer's return a year with no
+rent after FY2030; kept: with the FY2030 EPS held; four worlds: the
+memory check's cases weighted by the rent model's world odds; rent
+share: the share of the FY2030 rent that must last for 10%):
+
+| Case | Base EPS FY2029 / FY2030 | Base: k0 / kept | Four worlds: k0 / kept | Rent share (base) | Value at 10%, base: k0 / kept |
+| --- | --- | --- | --- | --- | --- |
+| Model as stored | 151.5 / 151.6 | 4.6% / 46.8% | 10.1% / 55.8% | 7.3% | 610 / 1,544 |
+| HBM held, adds lost | 170.3 / 181.1 | 6.45% / 53.5% | 14.0% / 67.8% | 3.9% | 633 / 1,784 |
+| HBM held, adds a year late | 167.6 / 160.2 | 5.7% / 49.2% | 12.8% / 61.8% | 5.4% | 624 / 1,622 |
+| HBM first, adds lost | 171.9 / 182.7 | 6.6% / 53.9% | 15.3% / 70.6% | 3.7% | 635 / 1,797 |
+| HBM first, adds a year late | 168.1 / 160.8 | 5.8% / 49.3% | 12.85% / 61.9% | 5.4% | 624 / 1,627 |
+
+What it means [I]: a tool slip that stops the 2028 DRAM adds helps
+Micron at the margin, but it does not make the stock clear 10% on our
+base path: k0 stays at 5.7-6.6% and the buy level at 10% stays below the
+price. The stance holds (no position; re-test a long at a January guide
+sum of about $1,170B or more). Three points size the result:
+- A slip of one year is mostly a 2029 event: once the adds arrive, the
+  2030 base price is back near the stored path (0.583-0.585 against
+  0.580). Adds that never come keep 2030 higher (0.726-0.733).
+- The four-world rise leans on the makers' case. That case prices each
+  year off the year before, with its demand held, so a lasting cut
+  compounds: its 2030 price is 2.895 (HBM held) or 3.655 (HBM first)
+  with the adds lost, against 1.428 stored. Treat that lift as the upper
+  side; with the makers' case as stored, the four-world k0 is
+  10.9-11.4%.
+- The result is a low side for 2028: the 2027-2028 prices are guide
+  inputs, so FY2028 EPS does not move. A 2028 price response would add
+  to Micron's FY2028-FY2029 EPS.
+How the makers share the slip matters more for the call than for
+Micron. With HBM held, the 2028 lean to chips firms a little (WP124:
+reconciled 56.9% to 58.4%). With HBM first, the call does not move, but
+standard DRAM is tight (29.8% odds of a 2028 shortfall). Micron's
+base-path k0 is about the same either way (6.45% or 6.6% with the adds
+lost). The signpost stays the makers' 2028 plans in late January 2027
+(row 141 (a)).
+
+Checks [E]:
+- `supply/dram/tool_slip_check.py` ran in about 87 seconds and passed
+  its asserts (the stored balance and the stored memory check come back
+  exactly through the changes; "HBM first, adds lost" equals the stored
+  no-adds stress; a slip lowers 2028 supply and raises the 2029 price).
+  Under `rebuild/raw_runner.py` (-O) all 634 stored numbers equal their
+  raw values rounded once at their stored decimals, and no output of the
+  memory model is left on disk.
+- Catalog problems 0 (71 assets, 401 files, 58 ledger rows); the rent
+  and audit runs do not change. The summary report has a bullet in the
+  memory section and one sentence in the screen bullet; its PDF has 0
+  console errors and no phone overflow.
+- On the WP125 exports (main, supply and DB edited; rent and recon as in
+  WP120): the call table bad 0; the DB compare rows same 123, diff 16,
+  bullets same 39, diff 3 (the accepted differences, once the two check
+  rows below have their new counts); chart scan (auto) 65 charts, no
+  number, label or value hit; total scan ok 32, rounding 24, explained
+  33, not a sum 25, by hand 0 (no change); edge scan 1,171 edge shares in
+  72 files (9 more, all in the new output, whose md shows each one it
+  uses with one decimal, as stored) and 215 candidate lines (1 more: the
+  supply tab's new Micron bullet, whose 10% hurdle matches a series of
+  unrelated stored shares, 0.105 and 0.095, by chance); chart edge check
+  65 charts, 0 findings, 2 acknowledged, 4 on watch.
+- The DB tab's rows for the two checks had old counts: the rebuild
+  check's row gave 118 steps and 98 in dependency order (now 120 and
+  100, from the 11d16b3 record), and the raw-store check's row gave 76
+  files with flags and 211 edge-scan candidates (now 78 and 215; the
+  WP124 scan had found 214). Both rows now match the records and
+  `docgen/gen_db_tab.py`.
+- The checks on 11d16b3 (WP124; row 142 (b)): the rebuild check ran 104
+  lines, 0 failed, and reached a fixed point after 2 passes with no file
+  changed (120 steps, 3 loops, 100 in dependency order). The raw-store
+  check ran 100 lines, 0 failed: 104,139 stored numbers compared, 3,521
+  flags in 78 files, 95 doc candidates (as on 58e8d2a), 0 chart flags
+  and 0 numbers not rounded once. The records are in
+  `rebuild/out/rebuild_check.*` and `rebuild/out/raw_check.*`.
+
+Open: (a) the makers' 2028 DRAM and HBM plans in late January 2027 (row
+141 (a)): if a maker cuts its 2028 DRAM adds for want of tools, run the
+check with the share kept; (b) run it again after a change to the memory
+inputs or the memory check (it is in the run block, after the WP124
+line); (c) the rebuild check and the raw-store check after this commit
+(row 120 (a)).
+
+Files: `supply/dram/tool_slip_check.py`,
+`supply/dram/out/tool_slip_check.json`,
+`supply/dram/out/tool_slip_check.md`, `rebuild/out/rebuild_check.json`
+and `.md` and `rebuild/out/raw_check.json` and `.md` (the 11d16b3
+records), `rebuild/out/edge_scan.json` and `.md`,
+`catalog/registry.json` (the memory check asset's paths, record and
+feeds), `catalog/out/`, `docgen/gen_summary_report.py`,
+`report/ai_power_vs_chips_summary.html` and `.pdf`, `README.md` (this
+section, a run-block line and three new rows of the Files table); doc
+supply (a WP125 subsection in the WS25 memory section), main (a bullet
+in the memory makers' section, the 124th change log), DB (dated WP125
+update; the Bottom line's file count; the counts in the rebuild-check
+and raw-store-check rows).
+
+
 ### The 2028 HBM slip inside the model's own draws (WP124; 2026-12-21)
 
 Result [E]: with no new HBM wafers in 2028 and 12-high stacks kept, the
@@ -15648,6 +15814,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/power_street/out/guide_book.json` | Output of the WP99 check (4 decimals): the grid, ten named points, a variant with no change after 2028, the crossings, the predictive checks and a `display` block (each shown value rounded once; `display.grid` holds the doc chart's rows); WP100: `micron_inside_worlds` (Micron by mode: rule, elasticities used, grid, crossings, largest moves) and `display.micron_modes` |
 | `supply/power_street/out/guide_book.md` | Summary tables of the WP99 check, with the WP100 Micron table by mode |
 | `supply/dram/signals_check.py`, `supply/dram/inputs/memory_signals.json` | WP48 check (2026-12-18): the memory signals of 17-18 December against our path: DRAM bit growth against Micron's low-20% view, the 2028 standard DRAM surplus and the price that clears it at the makers' pace, calendar 2028 revenue and operating profit against the base, server module spot against our contract price, contract cover (7 sources, hand-kept); WP49 (2026-12-18) adds NAND: Micron's NAND bit-growth view against our NAND balance, the 2028 NAND price at the WS24 rule and calendar 2028 NAND revenue against the base (8 sources); WP50 adds Micron's fab dates and capex mix and the November NAND contract fall (10 sources); WP51 adds the NAND makers' capex discipline against our 2028 NAND bit supply growth (11 sources); WP52 adds 3Q26 smartphone production against our 2027 mobile DRAM bit demand (12 sources); changes no model output. Output `supply/dram/out/signals_check.json` and `.md` |
+| `supply/dram/tool_slip_check.py` | WP125 check (2026-12-21): the chip-tool slip through the memory balance to memory rent and Micron. Re-runs the memory balance (WS24 and WS25, 100,000 draws, its own seeds) and the memory check in memory, with every maker's 2028 DRAM wafer adds cut (HBM held or grown first; the adds lost or a year late); the 2028 standard DRAM balance, the 2029-2030 DRAM price, rent per bit and rent pool, Micron's EPS, returns, rent share needed and values at 10% by case, and the split of the four-world move by memory case. Changes no output; feeds no model |
+| `supply/dram/out/tool_slip_check.json` | Output of the WP125 tool-slip check |
+| `supply/dram/out/tool_slip_check.md` | Table of the WP125 tool-slip check (ASCII) |
 | `supply/credit/market_check.py`, `supply/credit/inputs/market_prices.json` | WP22: yields, spreads and CDS of named AI credits against our risk map (34 sources, hand-kept). Output `supply/credit/out/market_check.json` and `.md` |
 | `supply/credit/gpu_rent_check.py`, `supply/credit/inputs/gpu_rent_inputs.json` | WP58: GPU rents against a rented GB300's break-even by funding rate and life (200,000 draws), the buyer's room over our cluster price, and five neocloud money cases on the chip inputs and the gap model (three for capex cuts and the P10 rent path, WP58; two for deliveries a quarter late, WP90; common random numbers; the script asserts the saved base). Inputs hand-kept (7 observations, funding rates, running costs). Output `supply/credit/out/gpu_rent_check.json` and `.md`; feeds no model |
 | `supply/money/backlog_check.py`, `supply/money/inputs/backlog_inputs.json` | WP59: the five cloud sellers' contracted backlog (RPO) against the capacity our money builds for them under contract: AI backlog, GW sold on full contracts, bookings pace against the 2028 contracted build, and four money cases on the chip inputs and the gap model (200,000 draws; common random numbers; the script asserts the saved base). Inputs hand-kept (5 sellers, 6 observations). Output `supply/money/out/backlog_check.json` and `.md` (from WP106 the AI parts are stored with 4 decimals, and the verdict and table show whole $B with one decimal on an edge); feeds no model |
@@ -15945,6 +16114,10 @@ python3 -I supply/hbm/hbm_slip_check.py supply/accelerators/out/plan_2027.json s
 # worlds; reads the WP123 check and the reconciliation, so run it after supply/hbm/hbm_slip_check.py; check only,
 # it feeds no model)
 python3 -I supply/hbm/hbm_gap_run.py supply/hbm/out
+# WP125: the chip-tool slip through the memory balance to memory rent and Micron's return (re-runs the memory
+# model and the memory check in memory, on their own seeds; reads their outputs, so run it after
+# supply/dram/street_check.py; about 85 seconds; check only, it feeds no model)
+python3 -I supply/dram/tool_slip_check.py supply/dram/out
 # WP68: the turbine makers against our turbine path (reads the rent inputs and output: run it after the rent script)
 python3 -I supply/power_street/turbine_check.py
 # WP70: the PJM plant owners against our capacity path (reads the rent inputs and output: run it after the rent script)

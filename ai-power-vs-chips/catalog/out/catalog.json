@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 71,
- "n_files": 398,
+ "n_files": 401,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2377,7 +2377,7 @@
    "title": "Memory makers: the Street's earnings estimates and Micron's share price against our memory path (as of 2026-12-18)",
    "side": "chips",
    "link": "dram, hbm, nand",
-   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion; WP48 (2026-12-18): the memory signals of 17-18 December against the path (DRAM bit growth against Micron's view, the 2028 standard DRAM surplus and price at the makers' pace, server module spot against our contract price, contract cover); WP49 (2026-12-18): NAND against the path (NAND bits sold against Micron's view, the 2027 and 2028 NAND surplus at that pace, the 2028 NAND price at the WS24 rule against our set pace, calendar 2028 NAND revenue against the base); WP50 (2026-12-18): Micron's fab dates and capex mix against our Micron wafer adds, and the November NAND contract fall; WP51 (2026-12-18): the NAND makers' capex discipline (Samsung and SK hynix add little NAND wafer capacity before 2029) against our 2028 NAND bit supply growth; WP52 (2026-12-18): 3Q26 smartphone production against our 2027 mobile DRAM bit demand, and what a deeper mobile fall does to the 2027 standard DRAM balance; WP77 (2026-12-19): the buyer's return a year at the price (678.07; also at 650.00 and 727.00) by case with no rent after fiscal 2030 and with the fiscal 2030 EPS held, by world (the rent model's memory case in each world), the world-weighted return, and k at 10%; WP78 (2026-12-19): entry levels, the value per share at 10% by case (no rent after fiscal 2030 and the fiscal 2030 EPS held) and by world, and their world-weighted mean; WP79 (2026-12-19): the same levels at hurdles of 8-12% a year in the base case",
+   "record": "case (4: base, bear, makers, half) x month (July 2026-December 2030; 2029-2030 from 2026-12-18, WS25) x product (standard DRAM, HBM, NAND): price index, bits, cost per bit; Micron by fiscal quarter and year to fiscal 2030 (revenue, operating profit, EPS); value per share with and without rent after fiscal 2030; SK hynix and Samsung memory by calendar year (KRW); Street estimate (5 sets); price target (6); price view (6); implied normalized EPS over a grid of price, discount rate, multiple and cash conversion; WP48 (2026-12-18): the memory signals of 17-18 December against the path (DRAM bit growth against Micron's view, the 2028 standard DRAM surplus and price at the makers' pace, server module spot against our contract price, contract cover); WP49 (2026-12-18): NAND against the path (NAND bits sold against Micron's view, the 2027 and 2028 NAND surplus at that pace, the 2028 NAND price at the WS24 rule against our set pace, calendar 2028 NAND revenue against the base); WP50 (2026-12-18): Micron's fab dates and capex mix against our Micron wafer adds, and the November NAND contract fall; WP51 (2026-12-18): the NAND makers' capex discipline (Samsung and SK hynix add little NAND wafer capacity before 2029) against our 2028 NAND bit supply growth; WP52 (2026-12-18): 3Q26 smartphone production against our 2027 mobile DRAM bit demand, and what a deeper mobile fall does to the 2027 standard DRAM balance; WP77 (2026-12-19): the buyer's return a year at the price (678.07; also at 650.00 and 727.00) by case with no rent after fiscal 2030 and with the fiscal 2030 EPS held, by world (the rent model's memory case in each world), the world-weighted return, and k at 10%; WP78 (2026-12-19): entry levels, the value per share at 10% by case (no rent after fiscal 2030 and the fiscal 2030 EPS held) and by world, and their world-weighted mean; WP79 (2026-12-19): the same levels at hurdles of 8-12% a year in the base case; WP125 (2026-12-21): the chip-tool slip (no 2028 DRAM wafer adds; HBM wafers held or grown first; the adds lost or a year late) through the memory balance to the 2028 standard DRAM balance, the 2029-2030 DRAM price, rent per bit and rent pool, and Micron's EPS, returns, rent share needed and values at 10% by case",
    "count": [
     "supply/dram/inputs/memory_street.json::micron.street_eps",
     "supply/dram/inputs/memory_street.json::micron.targets",
@@ -2392,7 +2392,10 @@
     "supply/dram/signals_check.py",
     "supply/dram/inputs/memory_signals.json",
     "supply/dram/out/signals_check.json",
-    "supply/dram/out/signals_check.md"
+    "supply/dram/out/signals_check.md",
+    "supply/dram/tool_slip_check.py",
+    "supply/dram/out/tool_slip_check.json",
+    "supply/dram/out/tool_slip_check.md"
    ],
    "source": "Micron's fiscal Q4 2026 release and call, and its fiscal Q1 2027 results as logged on 2026-12-17; broker estimates and targets (Bank of America, Wedbush, RBC, Bernstein, Goldman Sachs, BNP Paribas Exane) and consensus compilations (TIKR) through press pages; the Korean consensus (Money Today); DRAM price views of TrendForce, Bernstein, GF Securities and Omdia through press pages; all as search snippets; WP48: Micron's 17 December call (TrendForce), the server module spot price, Chinese clouds' memory contracts and four chip-side items (Tom's Hardware), pages opened in full; WP49: Micron's NAND view (TrendForce) and Japan SSD prices (Tom's Hardware), pages opened in full; WP50: Micron's UBS remarks of 1 December and the earnings preview of 11 December (TrendForce), pages opened in full; WP51: the Korean NAND capex report of 14 December (TrendForce), page opened in full; WP52: TrendForce's smartphone production release of 17 December, page opened in full",
    "source_type": "company results, broker estimates, press",
@@ -2401,7 +2404,7 @@
    "as_of": "2026-12-18",
    "label": "F2 / E / I",
    "gap": "No estimates feed: consensus and broker numbers are as reported and come from different dates; the share-price move after the 17 December results was not found. Micron's product mix and the Korean makers' mix are the rent model's estimates. Cost per bit is set so that the base case gives the rent model's rent per bit. Net cash is left out of the implied EPS. Since 2026-12-18 fiscal 2029-2030 come from the WS25 memory balance (was the rent model's rule); WS25 has NAND for the base only, so NAND in the other cases is scaled from the base.",
-   "feeds": "reads the WS24 and WS25 memory balance and the rent model; does not feed the gap model; the main tab's memory-check section and position table; the summary report (section 5); the WP48 signals check (with the WP49 NAND part) reads the memory balance and this check and changes no output; the WP77 book check (supply/power_street/book_check.py) reads its returns, (WP78) its entry levels and (WP79) its levels at 8-12%",
+   "feeds": "reads the WS24 and WS25 memory balance and the rent model; does not feed the gap model; the main tab's memory-check section and position table; the summary report (section 5); the WP48 signals check (with the WP49 NAND part) reads the memory balance and this check and changes no output; the WP77 book check (supply/power_street/book_check.py) reads its returns, (WP78) its entry levels and (WP79) its levels at 8-12%; the WP125 tool-slip check (supply/dram/tool_slip_check.py) re-runs the memory balance and this check in memory, on their own seeds, and changes no output",
    "files": [
     {
      "path": "supply/dram/inputs/memory_signals.json",
@@ -2428,16 +2431,28 @@
      "what": null
     },
     {
+     "path": "supply/dram/out/tool_slip_check.json",
+     "what": "Output of the WP125 tool-slip check"
+    },
+    {
+     "path": "supply/dram/out/tool_slip_check.md",
+     "what": "Table of the WP125 tool-slip check (ASCII)"
+    },
+    {
      "path": "supply/dram/signals_check.py",
      "what": null
     },
     {
      "path": "supply/dram/street_check.py",
      "what": null
+    },
+    {
+     "path": "supply/dram/tool_slip_check.py",
+     "what": "WP125 check (2026-12-21): the chip-tool slip through the memory balance to memory rent and Micron. Re-runs the memory balance (WS24 and WS25, 100,000 draws, its own seeds) and the memory check in memory, with every maker's 2028 DRAM wafer adds cut (HBM held or grown first; the adds lost or a year late); the 2028 standard DRAM balance, the 2029-2030 DRAM price, rent per bit and rent pool, Micron's EPS, returns, rent share needed and values at 10% by case, and the split of the four-world move by memory case. Changes no output; feeds no model"
     }
    ],
-   "n_files": 8,
-   "bytes": 169089,
+   "n_files": 11,
+   "bytes": 233230,
    "record_counts": {
     "supply/dram/inputs/memory_street.json::micron.street_eps": 5,
     "supply/dram/inputs/memory_street.json::micron.targets": 6,
@@ -2744,11 +2759,11 @@
     }
    ],
    "n_files": 5,
-   "bytes": 198152,
+   "bytes": 199150,
    "record_counts": {
-    "rebuild/out/rebuild_check.json::steps": 119,
+    "rebuild/out/rebuild_check.json::steps": 120,
     "rebuild/out/rebuild_check.json::loops": 3,
-    "rebuild/out/rebuild_check.json::dependency_order": 99
+    "rebuild/out/rebuild_check.json::dependency_order": 100
    },
    "last_commit": "2026-12-21",
    "access_check": null
@@ -2924,12 +2939,12 @@
     }
    ],
    "n_files": 7,
-   "bytes": 405853,
+   "bytes": 407583,
    "record_counts": {
-    "rebuild/out/raw_check.json::flags_by_file": 76,
+    "rebuild/out/raw_check.json::flags_by_file": 78,
     "rebuild/out/raw_check.json::doc_candidates": 95,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
-    "rebuild/out/edge_scan.json::candidates": 214
+    "rebuild/out/edge_scan.json::candidates": 215
    },
    "last_commit": "2026-12-21",
    "access_check": null
