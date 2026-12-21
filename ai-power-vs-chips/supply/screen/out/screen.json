@@ -460,6 +460,26 @@
    "rent": "Owners of buildings that already have power and fiber (self-storage, telco central offices) and the hosts that fit them out; makers of small, fan-cooled and closed-loop gear. For inference, the premium for a large grid hookup falls a little [I]",
    "covered_by": "Screen only (WP81): sites this small are below the large-load lists of WS11 and the site ledger, so the model does not count them (some may sit in utility base forecasts) [I]",
    "label": "[F] / [E] / [I]"
+  },
+  {
+   "id": "chip_tools",
+   "link": "Chip tools and their parts: lithography scanners, mass flow controllers (MFCs) and other components",
+   "side": "chips",
+   "verdict_2027": "Not a 2027 GW limit. Tool deliveries can slip from January 2027, and MFCs are the most pressing of several short parts: Samsung tests MFC suppliers other than HORIBA across all its processes, SK hynix sent buyers to Japan, and SK hynix moved the first cleanroom at Yongin forward three months, to February 2027 (TrendForce, 21 December 2026) [F]. ASML said in October that its planned capacity, up 30% in 2027 and a targeted 30% more in 2028, falls short of orders in both years; 2028 orders are coming in, and some buyers seek tools for 2029-2030 (TrendForce, 14 October 2026) [F]. 2027 memory output comes mostly from tools already in (M15X, P4): HBM is short of its 2027 need in 25% of draws, and by more than 5% in 10% (WS3) [E]. A slip falls first on standard DRAM, which HBM outbids for wafers; standard DRAM is already short in 2027 in 70% of draws (WS24) [E]",
+   "verdict_2028": "A risk to the 2028 memory adds, not to the AI GW: 25-50% of 2028 wafer growth needs tools installed during 2028 (WS24) [E]. If none came in (the memory model's stress case), standard DRAM would be short in 2028 in 30% of draws, against 11% [E]. HBM has room on our counts: at 12-high stacks, 2028 HBM supply covers 74 GW of chips at the P50 (65 GW at the P10), above every global chip path of the reconciliation (45-59 GW) [E]; that count has the planned 2028 adds in it. With no 2028 adds, the memory model keeps HBM's wafers and cuts standard DRAM, so the room shrinks only if a slip also hits HBM's own steps, such as TSV etch and stacking [I]. HORIBA (about 60% of chip-grade MFCs; MKS about 20%) quotes up to 100 weeks for some models and is booked by chip and tool makers through 2028; its Fukuchiyama plant runs fully from June 2026, and it plans more lines there from 2027 (TrendForce, 4 and 21 December 2026) [F]. ASML's faster scanners of 2027 add customer capacity from 2028 [F]. So the shortage keeps memory tight for longer: it supports the case in which memory rent lasts, the case that Micron's return needs [I]",
+   "rent": "HORIBA and MKS: an MFC is about 2% of a tool's value [F], so buyers pay up for it [I]. ASML: price rises agreed with large customers start in 2027 and show in full from 2028 [F]. Applied Materials, Lam Research and Tokyo Electron booked much of HORIBA's output, while Chinese tool makers wait for MFCs (NAURA holds about RMB 85B of orders it struggles to ship on time) [F]. Memory makers keep high prices for longer [I]",
+   "covered_by": "WS24 memory balance (the 2028 adds and its stress case with no 2028 adds) and WS3 HBM balance; the tools are screen only (WP122)",
+   "label": "[F] / [E] / [I]"
+  },
+  {
+   "id": "us_export_package",
+   "link": "US chip export-control package (AI Overwatch, Chip Security and MATCH Acts): passed by the Senate on 20 December 2026; House vote expected on 21 December",
+   "side": "chips",
+   "verdict_2027": "Not a limit on US sites; it backs our path. Our path has no China sales of US AI chips in 2026-2028 [E], and Nvidia's Q4 FY2027 guide has no China data-center compute [F, secondary]. The package bars Blackwell-class chips to China and other countries of concern for at least 18 months, caps sales of H200-class chips to China at 50% of the US volume of the same chips, and asks for location tracking or inventory checks on advanced chips shipped abroad (TrendForce, 10 and 21 December 2026) [F]. It makes our China case less likely: if China bought 1.5 GW of US chips in 2027 and 2.5 GW in 2028 (P50), chips would be the limit in 77% and 95% of base runs, against 71% and 92% (WS12 case in the audit) [E]. That case was never in the call [I]",
+   "verdict_2028": "Still not a limit on US sites. Checks on chips shipped abroad point the same way as the BIS remote-access rule (WP41: such rules keep more chips at US sites, so chips bind a little less; in its central case 2028 moves from 92% to 91% of base runs), and we do not count them [I]. The MATCH Act asks allies to tighten export controls on chip tools for China (DUV immersion scanners; hybrid and TC bonders) or face US rules, and needs US approval to service tools there; fabs that firms based outside China already run there are exempt for the act's five years [F]. About 20% of ASML's 2026 sales come from China (TrendForce, 21 December 2026, citing Reuters) [F], so fewer China orders can free tool slots for memory fabs elsewhere in 2027-2028 [I]. China can answer through the mineral suspensions that end on 10 and 27 January 2027 (see China's mineral controls) [I]",
+   "rent": "Nvidia loses China upside that its price may count; our path has none [I]. ASML: EUR 5-7B of its China sales could be at stake, and demand elsewhere could offset most of it (AP); up to $8.5B in a worst case, about 10% of its projected 2028 sales (The Wall Street Journal, citing JP Morgan); Tokyo Electron and Nikon could face similar pressure (TrendForce, 21 December 2026) [F]. Chinese tool makers gain share at home over time [I]",
+   "covered_by": "Screen only (WP122): the gap model has no China sales of US chips in 2026-2028; WS12's China case and the BIS rule check (WP41) bound the effect",
+   "label": "[F] / [F, secondary] / [E] / [I]"
   }
  ],
  "sources": [
@@ -501,11 +521,16 @@
   "sa_moratoria",
   "tc_bonder_asmpt",
   "tc_bonder_hanmi",
+  "tf_asml_oct14",
   "tf_eml",
+  "tf_export_dec21",
   "tf_fiber",
   "tf_inp_daqing",
+  "tf_mfc_dec21",
   "tf_mlcc",
   "tf_mlcc_pr",
+  "tf_ndaa_dec10",
+  "tf_tools_dec4",
   "toms_lab_small",
   "toms_sentiment",
   "toms_small_sites",

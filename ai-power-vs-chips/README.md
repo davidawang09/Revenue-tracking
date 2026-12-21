@@ -4754,6 +4754,174 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Chip tools and the US export-control package: two screen rows (WP122; 2026-12-21)
+
+Result [I]: two new links on the chip side; neither is a limit on the AI
+GW. First, chip tools are short: parts for tools, led by mass flow
+controllers (MFCs), can slow the tools that memory makers put in from
+January 2027, and ASML says that its own capacity falls short of orders in
+2027 and 2028. That puts the 2028 memory adds at risk and keeps memory
+tight for longer, but it does not change the chips of the gap model in
+2027 or 2028: 2027 memory comes mostly from tools already in place, and on
+our counts HBM for AI chips keeps room in 2028 (with no 2028 adds, the
+memory model keeps HBM's wafers and cuts standard DRAM). Second, the US
+export-control package (AI Overwatch, Chip Security and MATCH Acts) passed
+the Senate on 20 December; the House takes it up on 21 December (US time).
+It backs our path, which already has no China sales of US AI chips, and it
+makes our China case less likely. We add both to the screen (rows 13 and
+14) and the House vote to the signposts. No model number changes.
+
+Chip tools, what was reported [F] (TrendForce, 21 December 2026, citing
+The Elec and News1): tool deliveries can be disrupted from as early as
+January 2027, and MFCs are the most pressing of the short parts. Samsung
+tests MFC suppliers other than HORIBA across all its processes; SK hynix
+sent buyers to Japan after tool makers warned that they could miss
+delivery dates. SK hynix moved the first cleanroom at Yongin forward
+three months, to February 2027 (our memory inputs already have the first
+Yongin tools in February 2027). Samsung placed KRW 138.4B of tool orders
+with three Korean makers. HORIBA holds about 60% of chip-grade MFCs; the
+large tool makers (Applied Materials, Lam Research, Tokyo Electron)
+booked much of its output. Its Fukuchiyama plant runs fully from June
+2026 and could in time triple its home output; it plans more lines there
+from 2027.
+
+Earlier reports [F] (TrendForce, 4 December 2026, citing ijiwei, Jiemian
+News and ETNews): HORIBA (about 60%) and MKS (about 20%) lead chip-grade
+MFCs; an MFC is about 2% of a tool's value; some HORIBA models take up
+to 100 weeks, with output booked by chip and tool makers through 2028.
+Chinese tool makers hold more than 80 weeks of orders (NAURA about RMB
+85B) but cannot ship them all on time. Lead times for parts of
+deposition tools went from four to ten months (September 2026), and the
+large tool makers are closing supply contracts for 2028. TrendForce, 14
+October 2026 (citing Reuters and ASML's call): ASML said that its
+planned capacity, up 30% in 2027 and a targeted 30% more in 2028, falls
+short of orders in both years; 2028 orders are coming in, and some
+buyers seek tools for 2029-2030. Its price talks with large customers
+are done; the rises start in 2027 and show in full from 2028. Its faster
+EUV scanner of 2027 adds customer capacity from 2028.
+
+Against our memory path [E] (WS24 and WS3 outputs; no new run):
+- 2027: HBM is short of its 2027 need in 25% of draws, and by more than
+  5% in 10%. A slip falls first on standard DRAM, which HBM outbids for
+  wafers; standard DRAM is already short in 70% of 2027 draws.
+- 2028: 25-50% of the 2028 wafer growth needs tools put in during 2028
+  (50-75% is in by the end of 2027). If none came in (the memory model's
+  stress case), standard DRAM would be short in 30% of 2028 draws,
+  against 11%. At 12-high stacks, 2028 HBM supply covers 74 GW of chips
+  at the P50 (65 GW at the P10), above every global chip path of the
+  reconciliation (45-59 GW in 2028). That count has the planned 2028
+  adds in it. With no 2028 adds, the memory model keeps HBM's wafers
+  and cuts standard DRAM, so the room shrinks only if a slip also hits
+  HBM's own steps, such as TSV etch and stacking [I].
+
+The export-control package, what was reported [F] (TrendForce, 10 and
+21 December 2026, citing Bloomberg, Reuters, AP, The Wall Street Journal
+and Korean papers): the AI Overwatch Act bars Blackwell-class chips to
+China and other countries of concern for at least 18 months and caps
+H200-class sales to China at 50% of the US volume of the same chips; the
+Chip Security Act asks for location tracking or inventory checks on
+advanced chips shipped abroad; the MATCH Act asks allies to tighten
+export controls on chip tools for China (DUV immersion scanners; hybrid
+and TC bonders) or face US rules, and needs US approval to service tools
+there; fabs that firms based outside China already run there are exempt
+for the act's five years. The House vote uses a fast-track procedure
+that needs two-thirds. EUR 5-7B of ASML's China sales could be at stake,
+and demand elsewhere could offset most of it (AP); up to $8.5B in a
+worst case, about 10% of its projected 2028 sales (The Wall Street
+Journal, citing JP Morgan); China is about 20% of ASML's 2026 sales
+(Reuters, July). Tokyo Electron and Nikon could face similar pressure.
+
+Against our path [E] (WS12 and WP41 outputs; no new run):
+- Our path has no China sales of US AI chips in 2026-2028; Nvidia's Q4
+  FY2027 guide has no China data-center compute [F, secondary]. If
+  China bought 1.5 GW of US chips in 2027 and 2.5 GW in 2028 (P50; the
+  WS12 China case in the audit), chips would be the limit in 77% and 95%
+  of base runs, against 71% and 92%. The package makes that case less
+  likely; it was never in the call.
+- Checks on chips shipped abroad point the same way as the BIS
+  remote-access rule (WP41: such rules keep more chips at US sites, so
+  chips bind a little less; in its central case 2027 moves from 71% to
+  69% and 2028 from 92% to 91% of base runs). We do not count them.
+
+Reading [I]: the tool row says "not a 2027 GW limit" and "a risk to the
+2028 memory adds, not to the AI GW". It supports the case in which
+memory rent lasts, the case that Micron's return needs (the book's
+"clears only if the rent lasts" group). The stance does not change: no
+position in Micron; we re-test a long at a January guide sum of about
+$1,170B or more. HORIBA, MKS and ASML earn the rent of the tools; the
+large tool makers ship ahead of Chinese makers. The export row says "not
+a limit on US sites". It takes away China upside that Nvidia's price may
+count (our path has none) and cuts ASML's China sales; fewer China
+orders can free tool slots for memory fabs elsewhere. China can answer
+through the mineral suspensions that end on 10 and 27 January 2027.
+
+Doc and record [E]:
+- Supply tab: the two screen rows; a sources paragraph for them; the
+  signposts bullet (the House vote, ASML's and HORIBA's next results,
+  the memory makers' 2028 capex in late January). Two fixes found on
+  the way: the screen table's heading said "Six more links screened"
+  above ten rows (now "Twelve", for twelve rows), and the script note
+  said 33 hand-kept sources (59 before these rows, 64 now).
+- Main tab: a signposts row for the House vote; a sentence in the China
+  bullet; the House vote in "Then, chips and money"; the 121st change
+  log.
+- Summary report: a bullet in the screen block and a CATALYSTS row (the
+  House vote, 21 December, US time).
+- DB tab: the screen row (14 rows, 64 sources, as of 2026-12-21); a
+  dated WP122 update; the raw_check row gave 204 edge-scan candidates
+  (now 211: 207 after the edge scan of the 120th update, and four more
+  for these rows).
+- Registry: the screen asset's record, sources and date.
+
+Checks [E]:
+- `supply/screen/build_screen.py` ran in 84 seconds; the shock ladder
+  (`supply/screen/build_shocks.py`, 179 seconds) does not change.
+- Catalog problems 0 (71 assets, 392 files, 58 ledger rows); the rent
+  and audit runs do not change.
+- On the WP122 exports (main, supply and DB edited; rent and recon as in
+  WP120): the call table bad 0; the DB compare rows same 123, diff 16,
+  bullets same 39, diff 3 (the accepted differences); chart scan (auto)
+  65 charts, 30 changed sources (29 before; the screen), no number,
+  label or value hit; total scan ok 32, rounding 24, explained 33, not
+  a sum 25, by hand 0; edge scan 1,141 edge shares in 69 files and 211
+  candidate lines (207 before; the four new lines are the new rows and
+  bullets, where 92% (0.924) and 30% (0.298) match unrelated stored
+  shares of 0.925, 0.915 and 0.295 by chance); WP41's stored 2028
+  central case is 0.913, not on an edge; chart edge check 65 charts, 0
+  findings, 2 acknowledged, 4 on watch.
+- Rebuild check on 15e0660 (WP120 and WP121) in a worktree: 102 lines
+  run, 0 failed, two passes, a fixed point (44.3 minutes); it changes
+  no file (on 048e4a5 it changed the catalog). Raw-store check on
+  15e0660 in a worktree: 98 lines, 0 failed, 46.2 minutes, 103,504
+  numbers compared, 3,511 flags in 76 files, the same 95 doc candidate
+  lines as on 048e4a5, 0 chart flags, 0 stores not rounded once. Both
+  records are committed with this update (`rebuild/out/`).
+
+Open: (a) fold in the House vote when its outcome is known: the screen
+row's link text, the supply-tab row, the main signposts row, the main
+China bullet, "Then, chips and money", the report's CATALYSTS row and
+screen bullet (row 140 (a)); (b) the rebuild check and the raw-store
+check after this commit (row 120 (a)).
+
+Files: `supply/screen/inputs/screen_inputs.json` (two rows, five
+sources, as of 2026-12-21), `supply/screen/out/screen.json`,
+`supply/screen/out/screen_table.md`, `catalog/registry.json`,
+`catalog/out/`, `docgen/gen_summary_report.py`,
+`report/ai_power_vs_chips_summary.html` and `.pdf`,
+`rebuild/out/edge_scan.json` and `.md`, `rebuild/out/rebuild_check.json`
+and `.md`, `rebuild/out/raw_check.json` and `.md` (runs on 15e0660); doc
+supply (screen rows, sources, signposts, heading, script note), main
+(signposts row, China bullet, "Then, chips and money", the 121st change
+log), DB (screen row, raw_check row, dated WP122 update).
+
+Sources: https://www.trendforce.com/news/2026/12/21/news-samsung-sk-hynix-reportedly-step-in-to-source-mfcs-as-component-shortages-may-delay-chip-tool-deliveries-in-2027/ [F] ;
+https://www.trendforce.com/news/2026/12/04/news-chinese-chip-tool-makers-order-visibility-reportedly-tops-80-weeks-but-parts-shortages-stall-deliveries/ [F] ;
+https://www.trendforce.com/news/2026/10/14/news-asml-warns-of-2027-28-supply-shortfall-despite-planned-30-annual-capacity-hikes-pricing-impact-starts-in-2027/ [F] ;
+https://www.trendforce.com/news/2026/12/10/news-u-s-ndaa-heads-for-house-vote-eyes-18-month-blackwell-ban-on-china-and-tighter-curbs-on-asml/ [F] ;
+https://www.trendforce.com/news/2026/12/21/news-u-s-senate-clears-sweeping-semiconductor-export-control-package-in-surprise-breakthrough-house-vote-expected-monday/ [F] .
+The plain downloads are kept in `data/wp109_sweep16/`, `data/wp123_tf2/`
+and `data/wp123_export/` (not in git).
+
 ### End-seed check: the seed noise at the links' ends (WP121; 2026-12-21)
 
 Result [I]: at the two ends of the links' ranges that the book-links check
