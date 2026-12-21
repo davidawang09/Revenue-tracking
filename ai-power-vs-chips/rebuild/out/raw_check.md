@@ -2,11 +2,11 @@
 
 Each python line of the rebuild record, run on a scratch copy under rebuild/raw_runner.py (the script's own roundings to 1-4 decimals kept at 9 decimals), each JSON output compared leaf by leaf with the stored file.
 
-- Lines run: 98; failed: 0; skipped: 0; 46.8 minutes.
+- Lines run: 98; failed: 0; skipped: 0; 48.7 minutes.
 - Stored numbers compared: 103504; raw value differs by the store's rounding: 62515.
 - Flags (the stored and the raw value round differently at 1-3 fewer decimals): 3511 in 76 files.
 - Text outputs with lines that change under the runner (text built from stored, rounded values): 32 files, 617 lines.
-- Doc candidates (main, supply, rent, recon, db, report, ledger): 94 lines; read each by hand.
+- Doc candidates (main, supply, rent, recon, db, report, ledger): 95 lines; read each by hand.
 - Chart numbers read: 3331; flagged (only a stored value rounds to it): 0.
 - Stored numbers that are not their raw value rounded once (the raw value is more than half a unit away, so the store was built from rounded parts or a rounded value changed a branch): 0 in 0 files.
 
@@ -14,7 +14,7 @@ Each python line of the rebuild record, run on a scratch copy under rebuild/raw_
 
 | Doc | Line | Shows | Raw shows | Stored | Raw | Output and path | Flags on the line |
 |---|---|---|---|---|---|---|---|
-| db | 226 | 1.3 | 1.2 | 1.25 | 1.249880035 | supply/rent/out/rent_balance.json /rent_links[7]/volume_index_p50/2027 | 2 |
+| db | 228 | 1.3 | 1.2 | 1.25 | 1.249880035 | supply/rent/out/rent_balance.json /rent_links[7]/volume_index_p50/2027 | 2 |
 | ledger | 331 | 4.8 | 4.7 | 4.75 | 4.74731948 | supply/accelerators/out/epoch_rollup.json /by_year_vendor/2024/Nvidia/facility_gw_ours | 1 |
 | ledger | 334 | 3 | 2 | 2.5 | 2.4985248294 | supply/power_street/out/vrt_check.json /paths/lead_ai_p90/rent_b/2030 | 1 |
 | ledger | 350 | 1 | 0 | 0.5 | 0.49625625 | supply/accelerators/out/epoch_rollup.json /quarterly_2026/Q3/Amazon/facility_gw_ours | 1 |
@@ -58,6 +58,7 @@ Each python line of the rebuild record, run on a scratch copy under rebuild/raw_
 | report | 1259 | 18 | 17 | 17.5 | 17.478834159 | supply/money/out/lab_payer_check.json /labs/OpenAI/live_gw_p10_p50_p90/2028[0] | 1 |
 | report | 1318 | 17 | 16 | 16.5 | 16.4711456 | supply/power_street/out/ipp_check.json /display/companies/tln/market_value_b | 1 |
 | report | 1460 | 0.81 | 0.80 | 0.805 | 0.80487572 | supply/us_share/out/us_share_balance.json /gap_model_cases/us_share_ws22_ledger_lens[3][2] | 4 |
+| report | 1734 | 2.8 | 2.7 | 2.75 | 2.746824839 | supply/chains/out/chains_balance.json /chips_2027_2028_by_buyer_mean_gw/OpenAI/Oracle | 1 |
 | supply | 42 | 4 | 3 | 3.5 | 3.497935792 | supply/grid/out/grid_balance.json /regions/SERC/2028[1] | 1 |
 | supply | 141 | 18.8 | 18.7 | 18.75 | 18.748994904 | supply/accelerators/out/plan_2027.json /plan_2027/by_vendor/Nvidia/products/R200/facility_gw_p10_p50_p90[1] | 1 |
 | supply | 384 | 4.8 | 4.7 | 4.75 | 4.74731948 | supply/accelerators/out/epoch_rollup.json /by_year_vendor/2024/Nvidia/facility_gw_ours | 1 |

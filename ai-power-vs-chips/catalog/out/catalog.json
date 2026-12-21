@@ -2720,13 +2720,13 @@
     }
    ],
    "n_files": 5,
-   "bytes": 196055,
+   "bytes": 196440,
    "record_counts": {
     "rebuild/out/rebuild_check.json::steps": 118,
     "rebuild/out/rebuild_check.json::loops": 3,
     "rebuild/out/rebuild_check.json::dependency_order": 98
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-21",
    "access_check": null
   },
   {
@@ -2900,14 +2900,14 @@
     }
    ],
    "n_files": 7,
-   "bytes": 382527,
+   "bytes": 383038,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 76,
-    "rebuild/out/raw_check.json::doc_candidates": 94,
+    "rebuild/out/raw_check.json::doc_candidates": 95,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
     "rebuild/out/edge_scan.json::candidates": 204
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-21",
    "access_check": null
   },
   {
@@ -3132,7 +3132,7 @@
    "record_counts": {
     "rebuild/out/pair_links_check.json::rows": 107
    },
-   "last_commit": null,
+   "last_commit": "2026-12-21",
    "access_check": null
   },
   {
@@ -3308,7 +3308,7 @@
     }
    ],
    "n_files": 12,
-   "bytes": 688586,
+   "bytes": 689210,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 75,
     "recon/inputs/outside_reports.json::sources": 60,

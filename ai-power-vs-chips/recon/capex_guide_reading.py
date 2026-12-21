@@ -22,6 +22,10 @@ Prior: the reconciled weights. Two readings [E]:
   most of the power that switches on in 2027 is built or under way [I].
   B (bound): the guide moves chips and power together. Posterior over (world, run) pairs, as in WP97 Part B; the runs carry
   the gap model's link between the chip and power draws (0.3), so a weak guide also means slower power.
+WP120 (2026-12-21): reading B rides on the gap model's chip-power link, so its 2027 result moves with that link. At the
+stored links (0.3) no sum on the grid turns 2027 (the share peaks just under one half); at the ends of the links' ranges
+(rebuild/book_links_check.py) 2027 can turn, and the script then records the turn instead of stopping. The text names the
+link the gap model runs with.
 A joint table adds WP97's 2027 power count to each reading. Runtime: about 7-8 minutes (reading A re-runs the 20 cells for
 each guide sum it reads).
 
@@ -418,7 +422,8 @@ TURNS["s_g 0.05, face, world level only"] = turns(S_CENTRAL, 0.0, world_level=Tr
 TURNS["s_g 0.05, face, at capacity needs no extra capex"] = turns(S_CENTRAL, 0.0, hn=HN_ALT)
 CENTRAL = TURNS["s_g %.2f, face" % S_CENTRAL]
 T28 = CENTRAL["2028"]["turn"]
-assert T28 is not None and CENTRAL["2027"]["turn"] is None
+assert T28 is not None
+T27B = CENTRAL["2027"]["turn"]   # None at the stored links (WP98); other link settings can turn 2027 (WP120)
 # the low end: does any sum down to $800B turn 2027?
 LOW_SCAN = [800.0 + 10.0 * i for i in range(11)]
 P27_LOW = [(g, post(g)[0][1]) for g in LOW_SCAN]
@@ -631,8 +636,8 @@ READINGS = {"central": "A",
                  "draws stay (the method of WP62's money ladder). A January guide changes chip orders within the year, while "
                  "most of the power that switches on in 2027 is built or under way [I].",
             "B": "The guide moves chips and power together: the gap model's runs are read by their chip ranks, so the gap "
-                 "model's link between the chip and power draws (0.3) carries a weak guide into slower power as well. The "
-                 "bound for 'a weak guide slows the power build too'."}
+                 "model's link between the chip and power draws (%s) carries a weak guide into slower power as well. The "
+                 "bound for 'a weak guide slows the power build too'." % ("%g" % GNS["RHO_CP"])}
 OUT = {"basis": {"as_of": DB["as_of"], "inputs": ["recon/inputs/outside_reports.json", "model/results/gap_results_v4.json",
                                                   "model/gap_model_v4.py", "model/chip_inputs_v4.py", "model/results/chip_inputs_v4.json",
                                                   "supply/money/build_money.py", "supply/money/out/money_balance.json",
@@ -751,6 +756,7 @@ for lab, J in (("Reading A", JOINT_A), ("Reading B", JOINT)):
 M.append("")
 open(md_path, "w", encoding="utf-8").write("\n".join(M))
 print("capex_guide_reading: cells checked %d; reading A (central, s_g %.2f, face): 2027 turns to chips at %s or less, 2028 to power at "
-      "%s or more (x0.9 if the guides run 10%% low); reading B: 2028 at %s, 2027 does not turn (%s to %s)" % (
-          len(CHECK), S_CENTRAL, bn(T27A), bn(T28A), bn(T28), pcx(CENTRAL["2027"]["p_range_on_grid"][0]),
-          pcx(CENTRAL["2027"]["p_range_on_grid"][1])))
+      "%s or more (x0.9 if the guides run 10%% low); reading B: 2028 at %s, 2027 %s (%s to %s)" % (
+          len(CHECK), S_CENTRAL, bn(T27A), bn(T28A), bn(T28),
+          "does not turn" if T27B is None else "turns at %s%s" % (bn(T27B), "" if CENTRAL["2027"]["holds_to_grid_end"] else " (crosses back)"),
+          pcx(CENTRAL["2027"]["p_range_on_grid"][0]), pcx(CENTRAL["2027"]["p_range_on_grid"][1])))

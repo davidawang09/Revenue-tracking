@@ -1,4 +1,4 @@
-# Rebuild check (WP102), 2026-12-20
+# Rebuild check (WP102), 2026-12-21
 
 Every python line of the README "How to run" block, run from the repo's own inputs by `rebuild/rebuild_check.py`, with the files each script reads and writes traced. Later passes re-run only the lines whose inputs changed.
 
