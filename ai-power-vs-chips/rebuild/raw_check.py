@@ -1,6 +1,7 @@
 """Raw-store check (WP110): every stored number against its raw value; the doc numbers that may round twice.
 
-Each python line of the rebuild record (rebuild/out/rebuild_check.json) runs, in order, on a scratch copy of
+Each python line of the README run block, as rebuild/rebuild_check.py plans it (the same skip rules and data maps;
+WP124: not the stored rebuild record, which lags one commit), runs, in order, on a scratch copy of
 this folder under rebuild/raw_runner.py, which keeps the script's own roundings to 1-4 decimals at 9 decimals.
 Each JSON file that the line writes is compared, leaf by leaf, with the file as stored in this folder; then the
 copy gets the stored file back, so each script runs on the stored inputs (the raw value of a number is its
@@ -131,7 +132,10 @@ for k, v in maps.items():
         os.unlink(dst)
     os.symlink(os.path.join(data, os.path.relpath(v, "data")), dst)
 base = tree_hashes(copy)
-rec = json.load(open(os.path.join(ROOT, "rebuild", "out", "rebuild_check.json"), encoding="utf-8"))
+sys.path.insert(0, os.path.join(ROOT, "rebuild"))
+import rebuild_check  # noqa: E402  (its plan: the run block's lines with the rebuild check's own skip rules; WP124)
+rec = {"steps": rebuild_check.plan(json.load(open(os.path.join(ROOT, "rebuild", "inputs", "rebuild_inputs.json"),
+                                                  encoding="utf-8")), None, None, maps)}
 
 # 2. each python line under the runner; compare; put the stored files back
 flags, not_once, overlay, runs, text_files, n_leaves, n_raw = [], [], {}, [], defaultdict(int), 0, 0
@@ -364,7 +368,7 @@ res = dict(about="WP110 raw-store check: each stored number against its raw valu
                  "fewer decimals differs from the raw value's; doc candidates are export lines that hold a flag's "
                  "stored rounding beside two numbers of the same object (read each by hand); chart flags are numbers "
                  "in the chart code that only a stored value, and no raw value, rounds to.",
-           record="rebuild/out/rebuild_check.json", minutes=round((time.time() - t_all) / 60, 1),
+           record="README run block (rebuild/rebuild_check.py plan)", minutes=round((time.time() - t_all) / 60, 1),
            lines_run=sum(1 for r in runs if "exit" in r), lines_failed=[r for r in runs if r.get("exit")],
            lines_skipped=[r for r in runs if "skipped" in r], leaves_compared=n_leaves, leaves_raw_differs=n_raw,
            flags=len(flags), flags_by_file={},
@@ -384,7 +388,8 @@ os.makedirs(os.path.join(ROOT, "rebuild", "out"), exist_ok=True)
 with open(os.path.join(ROOT, "rebuild", "out", "raw_check.json"), "w", encoding="utf-8") as fh:
     json.dump(res, fh, indent=1, ensure_ascii=False)
 L = ["# Raw-store check (WP110)", "",
-     "Each python line of the rebuild record, run on a scratch copy under rebuild/raw_runner.py (the script's own "
+     "Each python line of the README run block (as the rebuild check plans it), run on a scratch copy under "
+     "rebuild/raw_runner.py (the script's own "
      "roundings to 1-4 decimals kept at 9 decimals), each JSON output compared leaf by leaf with the stored file.", "",
      "- Lines run: %d; failed: %d; skipped: %d; %.1f minutes." % (res["lines_run"], len(res["lines_failed"]),
                                                                  len(res["lines_skipped"]), res["minutes"]),

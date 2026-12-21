@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 71,
- "n_files": 395,
+ "n_files": 398,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1256,11 +1256,15 @@
    "access": "session",
    "as_of": "2026-12-10",
    "label": "F2 / E",
-   "feeds": "chip model v4 (HBM ceiling 2027); WS4c prices; the 2028 tool-slip check (WP123: three HBM runs against the reconciliation's 2028 chip paths; check only)",
+   "feeds": "chip model v4 (HBM ceiling 2027); WS4c prices; the 2028 tool-slip check (WP123: three HBM runs against the reconciliation's 2028 chip paths; check only); the 2028 HBM slip in the model's own draws (WP124: the chip inputs and the gap model's 20 worlds; check only)",
    "files": [
     {
      "path": "supply/hbm/build_hbm.py",
      "what": "HBM by maker (Monte Carlo): 2026 anchors and bridge, 2027 supply vs need on a shipment basis, responses (pro rata, 8-high, Nvidia first), GW ceilings vs CoWoS, GB per kW, price and cost per GW, 2028 caps"
+    },
+    {
+     "path": "supply/hbm/hbm_gap_run.py",
+     "what": "WP124: the 2028 HBM slip inside the model's own draws (the 2028 HBM count of the three WP123 cases as a third 2028 ceiling in the chip inputs' draws; the gap model's 20 reconciliation worlds; two stack rules)"
     },
     {
      "path": "supply/hbm/hbm_slip_check.py",
@@ -1275,6 +1279,14 @@
      "what": "Output of the HBM script"
     },
     {
+     "path": "supply/hbm/out/hbm_gap_run.json",
+     "what": "Output of the WP124 HBM gap run"
+    },
+    {
+     "path": "supply/hbm/out/hbm_gap_run.md",
+     "what": "Table of the WP124 HBM gap run (ASCII)"
+    },
+    {
      "path": "supply/hbm/out/hbm_slip_check.json",
      "what": "Output of the WP123 HBM slip check"
     },
@@ -1283,12 +1295,12 @@
      "what": "Table of the WP123 HBM slip check (ASCII)"
     }
    ],
-   "n_files": 6,
-   "bytes": 56519,
+   "n_files": 9,
+   "bytes": 101202,
    "record_counts": {
     "supply/hbm/inputs/hbm_inputs.json::makers": 4
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-21",
    "access_check": null
   },
   {
@@ -2732,11 +2744,11 @@
     }
    ],
    "n_files": 5,
-   "bytes": 196795,
+   "bytes": 198152,
    "record_counts": {
-    "rebuild/out/rebuild_check.json::steps": 118,
+    "rebuild/out/rebuild_check.json::steps": 119,
     "rebuild/out/rebuild_check.json::loops": 3,
-    "rebuild/out/rebuild_check.json::dependency_order": 98
+    "rebuild/out/rebuild_check.json::dependency_order": 99
    },
    "last_commit": "2026-12-21",
    "access_check": null
@@ -2904,7 +2916,7 @@
     },
     {
      "path": "rebuild/raw_check.py",
-     "what": "Raw-store check: runs every python line of the rebuild record under `rebuild/raw_runner.py` on a scratch copy (a line that checks the doc runs as it is), compares each JSON output leaf by leaf with the stored file and puts the stored file back; lists the numbers not rounded once, the flags (stored and raw round differently at 1-3 fewer decimals), the changed text outputs, the doc and report lines that may show a flag (`--doc`) and the chart numbers that only a stored value rounds to (`--charts`; numbers that place a mark on the drawing are skipped); its outputs hold no doc text (WP110)"
+     "what": "Raw-store check: runs every python line of the README run block (as the rebuild check plans it; WP124) under `rebuild/raw_runner.py` on a scratch copy (a line that checks the doc runs as it is), compares each JSON output leaf by leaf with the stored file and puts the stored file back; lists the numbers not rounded once, the flags (stored and raw round differently at 1-3 fewer decimals), the changed text outputs, the doc and report lines that may show a flag (`--doc`) and the chart numbers that only a stored value rounds to (`--charts`; numbers that place a mark on the drawing are skipped); its outputs hold no doc text (WP110)"
     },
     {
      "path": "rebuild/raw_runner.py",
@@ -2912,12 +2924,12 @@
     }
    ],
    "n_files": 7,
-   "bytes": 392667,
+   "bytes": 405853,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 76,
     "rebuild/out/raw_check.json::doc_candidates": 95,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
-    "rebuild/out/edge_scan.json::candidates": 211
+    "rebuild/out/edge_scan.json::candidates": 214
    },
    "last_commit": "2026-12-21",
    "access_check": null
@@ -3778,7 +3790,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 135217,
+   "bytes": 135535,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,

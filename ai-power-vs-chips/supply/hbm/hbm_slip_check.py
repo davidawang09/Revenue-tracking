@@ -179,8 +179,9 @@ def main(plan_path, hbm_inputs_path, dram_inputs_path, recon_path, balance_path,
                      "from_cells_6dp": hround(raw0, 6), "from_cells": hround(raw0, 3),
                      "if_high_chip_worlds_at_ours_6dp": hround(raw1, 6),
                      "if_high_chip_worlds_at_ours": hround(raw1, 3)}
-        if hround(raw0, 3) != blends[b]["stored_p_chips_bind"]:
-            sys.exit(f"hbm_slip_check: the {b} blend from the cells ({raw0}) does not give the stored share")
+        # a check of this script's own rounding: an assert, so that the raw-store check (-O) skips it (WP124)
+        assert hround(raw0, 3) == blends[b]["stored_p_chips_bind"], \
+            f"hbm_slip_check: the {b} blend from the cells ({raw0}) does not give the stored share"
 
     out = {
         "as_of": "2026-12-21",

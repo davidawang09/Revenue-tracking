@@ -4754,6 +4754,148 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The 2028 HBM slip inside the model's own draws (WP124; 2026-12-21)
+
+Result [E]: with no new HBM wafers in 2028 and 12-high stacks kept, the
+reconciled 2028 share of runs in which chips are the limit moves from
+56.9% to 58.4%, not to the WP123 bound of 66.1%. The outside view moves
+from 34.9% to 36.5% (bound 47.7%), the inside view from 89.8% to 90.0%
+and the base model (our power, our chips) from 92.4% to 92.6%. With no
+2028 growth of HBM bits at all, the reconciled share is 62.3%. If buyers
+take 8-high stacks on the share of the lever that the chip inputs use for
+2027, the reconciled share stays at 56.9% with no new wafers and is 57.4%
+with no growth. No call changes, and no stored number of the call moves.
+
+Why [E]: WP123 compared the 2028 HBM count with each world's 2028 chip
+path at the P50 and gave only a bound: it let both high chip worlds fall
+to our chip world. The real move depends on the draws in which the count
+is below a world's chips, and on the power in those runs. This check puts
+the count into the model's own draws, as WP64 did for fiber.
+
+The tool [E]: `supply/hbm/hbm_gap_run.py`
+1. runs the WS3 HBM model in the three WP123 cases through the runner of
+   `supply/hbm/hbm_slip_check.py` (the stored case must give the stored
+   balance, and each case's 12-high count must match
+   `hbm_slip_check.json`); it takes the 2028 counts at 12-high stacks kept
+   and at 8-high stacks standard, and the rank link between the 2027
+   12-high ceiling and the 2028 count in the model's own draws (0.793 for
+   the makers' plan, 0.821 with no new wafers, 0.885 with no growth);
+2. runs `model/chip_inputs_v4.py` up to its write, on its own seed (as
+   `supply/money/money_ladder.py` does), and draws a 2028 HBM count in
+   each of its 50,000 draws: score = link x the draw's 2027 HBM score +
+   the rest from new normal draws (seed 20261221), through the case's
+   P10, P50 and P90, as the chip inputs treat the 2027 HBM ceiling;
+3. adds HBM to the 2028 physical ceilings (capacity = the lowest of
+   substrates, logic and HBM) and builds each chip world's 2028 chips as
+   the chip inputs do: ours = the lower of capacity and money; money x1.3;
+   the low world with the memory-tax money; at capacity = capacity. With
+   no 2028 HBM count, the triples and the 2027-2028 link are the stored
+   ones (asserted);
+4. runs the gap model's 20 reconciliation worlds (`model/gap_model_v4.py`
+   up to its grid, as `supply/optics/fiber_gap_run.py` does; 200,000
+   draws). With no 2028 HBM count, all 100 stored cells (2026-2030, at
+   three and six decimals), the four blends and the 2028 world paths come
+   back exactly.
+Two stack rules: 12hi keeps 12-high stacks (the WP123 reading rule);
+lever applies each draw's share of the 8-high lever in 2027 (0.3/0.7/1.0)
+between the 12-high-kept and 8-high-standard counts (8-high stacks hold a
+third less memory per stack). It writes `supply/hbm/out/hbm_gap_run.json`
+and `.md` (ASCII) in about 10 seconds.
+
+Results [E] (2028; "HBM lowest" = share of draws in which the HBM count
+is below the substrate and logic ceilings; paths = P50 of each world's
+2028 global chips, GW: low / ours / money x1.3 / at capacity):
+
+| Case | Rule | HBM count in the draws, P50 | HBM lowest | Paths | Reconciled | Outside view |
+| --- | --- | --- | --- | --- | --- | --- |
+| Model as stored | - | - | - | 45.4 / 45.9 / 55.7 / 59.1 | 56.9% | 34.9% |
+| Makers' plan | 12hi | 74.2 | 5.4% | 45.4 / 45.9 / 55.6 / 58.9 | 57.0% | 35.0% |
+| No new wafers | 12hi | 61.0 | 42.6% | 45.4 / 45.9 / 54.5 / 56.7 | 58.4% | 36.5% |
+| No growth | 12hi | 53.1 | 81.1% | 44.9 / 45.3 / 51.1 / 52.0 | 62.3% | 40.8% |
+| Makers' plan | lever | 95.2 | 0.1% | 45.4 / 45.9 / 55.7 / 59.1 | 56.9% | 34.9% |
+| No new wafers | lever | 78.2 | 3.8% | 45.4 / 45.9 / 55.6 / 58.9 | 56.9% | 35.0% |
+| No growth | lever | 68.1 | 18.6% | 45.4 / 45.9 / 55.3 / 58.2 | 57.4% | 35.5% |
+
+With no new wafers (12hi), the move comes from the at-capacity world
+(0.87 points), the money x1.3 world (0.55), our chip world (0.10) and the
+low world (0.02). 2029-2030 carry the 2028 cut at the model's growth: the
+reconciled share goes from 58.4% to 60.0% (2029) and from 55.0% to 56.4%
+(2030). Those years are an upper bound, because HBM tools put in during
+2028 add bits in 2029.
+
+What it means [I]: the 2028 lean to chips holds and gets a little firmer;
+a tool slip does not turn any year. The count becomes the lowest 2028
+ceiling in 42.6% of draws with no new wafers (5.4% with the makers'
+plan), but the worlds it cuts are the ones with the most chips sold. So
+a slip is a memory-price case (the memory makers keep their pricing power
+for longer), not a case for fewer AI GW. The reading rule of WP123 (+11%
+and +5% against the makers' 2028 plans) stays the signpost; this check
+sizes what a miss would do to the call. The stances do not change.
+
+Checks [E]:
+- `supply/hbm/hbm_gap_run.py` ran in about 10 seconds; under
+  `rebuild/raw_runner.py` (-O) all 592 stored numbers equal their raw
+  values rounded once at their stored decimals.
+- The screen (`supply/screen/build_screen.py`) ran again: only the
+  chip-tool row changed; the shock ladder
+  (`supply/screen/build_shocks.py`) does not change.
+- Catalog problems 0 (71 assets, 398 files, 58 ledger rows); the rent
+  and audit runs do not change.
+- On the WP124 exports (main, supply and DB edited; rent and recon as in
+  WP120): the call table bad 0; the DB compare rows same 123, diff 16,
+  bullets same 39, diff 3 (the accepted differences); chart scan (auto)
+  65 charts, no number, label or value hit; total scan ok 32, rounding
+  24, explained 33, not a sum 25, by hand 0 (no change); edge scan 1,162
+  edge shares (19 more, all in the new output, whose md shows each share
+  with one decimal, rounded once from its raw value) and 214 candidate
+  lines (3 more, each a chance match of a supply-tab reading row, 57%,
+  58% or 55%, with an unrelated 2029 share of the new output); chart edge
+  check 65 charts, 0 findings, 2 acknowledged, 4 on watch; the report PDF
+  has 0 console errors and no phone overflow.
+- Tool fix 1: under the raw runner, the WP123 script
+  (`supply/hbm/hbm_slip_check.py`) stopped at its own check that the
+  blend of the stored cells gives the stored reconciled share. That check
+  compares the script's own rounding, which the runner keeps raw. It is
+  now an assert, as the raw runner asks (-O skips a script's checks of
+  its own rounding). Its outputs do not change; under the runner its 49
+  stored numbers equal their raw values rounded once.
+- Tool fix 2: `rebuild/raw_check.py` took its lines from the stored
+  rebuild record, which lags one commit, so the raw-store run on 58e8d2a
+  left out the WP123 line. It now plans its lines from the README run
+  block with the rebuild check's own rules (`rebuild_check.plan`): 100
+  python lines, the 98 lines of the last run and the WP123 and WP124
+  lines.
+- The checks on 58e8d2a (WP123; row 141 (b)): the rebuild check ran 103
+  lines, 0 failed, and reached a fixed point after 2 passes; the one file
+  it changed is `catalog/out/catalog.json` (the HBM asset's last-commit
+  date, 2026-12-20 to 2026-12-21: the catalog ran before its own commit).
+  The raw-store check ran 98 lines, 0 failed: 103,504 stored numbers
+  compared, 3,511 flags, 95 doc candidates, 0 chart flags and 0 numbers
+  not rounded once (the same counts as the run on 15e0660). The records
+  are in `rebuild/out/rebuild_check.*` and `rebuild/out/raw_check.*`.
+
+Open: (a) the makers' 2028 HBM bit-growth plans in late January 2027
+(row 141 (a)); (b) run the check again after a change to the HBM, chip
+input or gap model inputs, or to the reconciliation weights (it is in the
+run block, after the WP123 check); (c) the rebuild check and the
+raw-store check after this commit (row 120 (a)).
+
+Files: `supply/hbm/hbm_gap_run.py`, `supply/hbm/out/hbm_gap_run.json`,
+`supply/hbm/out/hbm_gap_run.md`, `supply/hbm/hbm_slip_check.py` (the
+share check as an assert), `rebuild/raw_check.py` (lines from the run
+block), `rebuild/out/rebuild_check.json` and `.md` and
+`rebuild/out/raw_check.json` and `.md` (the 58e8d2a records),
+`rebuild/out/edge_scan.json` and `.md`,
+`supply/screen/inputs/screen_inputs.json` (one sentence in the chip-tool
+row), `supply/screen/out/screen.json`, `supply/screen/out/screen_table.md`,
+`catalog/registry.json` (the HBM asset's feeds), `catalog/out/`,
+`docgen/gen_summary_report.py`, `report/ai_power_vs_chips_summary.html`
+and `.pdf`, `README.md` (this section, a run-block line, three new rows
+of the Files table and the raw check's row); doc supply (the HBM 2028
+section: a paragraph and a table; one sentence in the chip-tool row), main
+(the bullet on OpenAI's money, a paragraph beside the fiber result, the
+123rd change log), DB (dated WP124 update).
+
 ### HBM room if the tool shortage stops the 2028 HBM adds (WP123; 2026-12-21)
 
 Result [I]: the chip-tool shortage cannot make HBM the limit on our 2028
@@ -15300,7 +15442,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `rebuild/tie_check.py` | Tie check: runs every python line of the rebuild record in order under `rebuild/tie_watch.py` on a scratch copy and lists every tie point not rounded half-up, with the kept lines and the print-only points apart (WP109) |
 | `rebuild/out/tie_check.json`, `rebuild/out/tie_check.md` | The last tie check: each line's exit and time, the tie points by script and line, the kept lines and the print-only points |
 | `rebuild/raw_runner.py` | Runs one script with its own roundings to 1-4 decimals kept at 9 decimals (round(), hround(), hq() and Decimal.quantize called from the script's own file); whole-number roundings, code read from another file and set values round as usual; run with -O (WP110) |
-| `rebuild/raw_check.py` | Raw-store check: runs every python line of the rebuild record under `rebuild/raw_runner.py` on a scratch copy (a line that checks the doc runs as it is), compares each JSON output leaf by leaf with the stored file and puts the stored file back; lists the numbers not rounded once, the flags (stored and raw round differently at 1-3 fewer decimals), the changed text outputs, the doc and report lines that may show a flag (`--doc`) and the chart numbers that only a stored value rounds to (`--charts`; numbers that place a mark on the drawing are skipped); its outputs hold no doc text (WP110) |
+| `rebuild/raw_check.py` | Raw-store check: runs every python line of the README run block (as the rebuild check plans it; WP124) under `rebuild/raw_runner.py` on a scratch copy (a line that checks the doc runs as it is), compares each JSON output leaf by leaf with the stored file and puts the stored file back; lists the numbers not rounded once, the flags (stored and raw round differently at 1-3 fewer decimals), the changed text outputs, the doc and report lines that may show a flag (`--doc`) and the chart numbers that only a stored value rounds to (`--charts`; numbers that place a mark on the drawing are skipped); its outputs hold no doc text (WP110) |
 | `rebuild/out/raw_check.json`, `rebuild/out/raw_check.md` | The last raw-store check: lines run, numbers compared, numbers not rounded once (by file), flags by file, changed text outputs, doc candidates and chart flags |
 | `rebuild/edge_scan.py` | Edge-share scan: finds every stored share that sits exactly on a whole-percent rounding edge (a three-decimal store ending in 5, such as 0.295) in the repo's JSON outputs, and the tab and report lines that may show one as a whole percent, by three rules (siblings, series, range); a matcher, so each line is read by hand (WP110) |
 | `rebuild/out/edge_scan.json`, `rebuild/out/edge_scan.md` | The last edge-share scan: the edge shares by file and each candidate line (tab or report, line number, rule, file and path); line numbers only, no doc text |
@@ -15409,6 +15551,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/hbm/hbm_slip_check.py` | WP123: HBM room in 2028 if the tool shortage stops the 2028 HBM adds (the HBM model run three times on its own seed: the makers' plan, no new HBM wafers, no growth; the 12-high cap against the reconciliation's 2028 chip paths) |
 | `supply/hbm/out/hbm_slip_check.json` | Output of the WP123 HBM slip check |
 | `supply/hbm/out/hbm_slip_check.md` | Table of the WP123 HBM slip check (ASCII) |
+| `supply/hbm/hbm_gap_run.py` | WP124: the 2028 HBM slip inside the model's own draws (the 2028 HBM count of the three WP123 cases as a third 2028 ceiling in the chip inputs' draws; the gap model's 20 reconciliation worlds; two stack rules) |
+| `supply/hbm/out/hbm_gap_run.json` | Output of the WP124 HBM gap run |
+| `supply/hbm/out/hbm_gap_run.md` | Table of the WP124 HBM gap run (ASCII) |
 | `supply/substrates/inputs/substrate_facts.json` | ABF film, T-glass and substrate-maker facts with sources and dates (workstream 4) |
 | `supply/substrates/run_sensitivity.py` | Workstream 4 sensitivity: 2027 chips under each substrate input change; output `supply/substrates/out/sensitivity.txt` |
 | `supply/logic_wafers/build_logic.py` | Workstream 4b (Monte Carlo): TSMC N3 and N2 starts by month, AI share, lag to shipments, 2026 calibration, 2027 ceiling at the WS2 plan's mix, 2028 ceiling |
@@ -15796,6 +15941,10 @@ python3 -I supply/dram/signals_check.py supply/dram/inputs/memory_signals.json s
 # WP123: HBM room in 2028 if the tool shortage stops the 2028 HBM adds (re-runs the HBM model three times on its own
 # seed; reads the reconciliation, so run it after recon/build_recon.py; check only, it feeds no model)
 python3 -I supply/hbm/hbm_slip_check.py supply/accelerators/out/plan_2027.json supply/hbm/inputs/hbm_inputs.json supply/dram/inputs/dram_inputs.json recon/out/recon.json supply/hbm/out/hbm_balance.json supply/hbm/out
+# WP124: the 2028 HBM slip inside the model's own draws (the chip inputs and the gap model's 20 reconciliation
+# worlds; reads the WP123 check and the reconciliation, so run it after supply/hbm/hbm_slip_check.py; check only,
+# it feeds no model)
+python3 -I supply/hbm/hbm_gap_run.py supply/hbm/out
 # WP68: the turbine makers against our turbine path (reads the rent inputs and output: run it after the rent script)
 python3 -I supply/power_street/turbine_check.py
 # WP70: the PJM plant owners against our capacity path (reads the rent inputs and output: run it after the rent script)
