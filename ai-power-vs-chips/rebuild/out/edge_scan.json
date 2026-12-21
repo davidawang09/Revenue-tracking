@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-20",
+ "as_of": "2026-12-21",
  "about": "Stored shares on a whole-percent rounding edge (three decimals, last digit 5) and the doc lines that may show them as a whole percent (half up, or rounded down as Python's round() does on an even tie); the rule shows one more decimal (WP105, WP110). Three rules find a line: siblings (two other shares of the same object or list within 160 characters), series (three or more members of the share's series in a row, in key order) and range (a P10-P90 range of a stored list of three rising shares, with the edge member shown as a whole percent). A matcher, not a proof: read each line by hand. No doc text is copied here.",
  "docs": [
   {
@@ -24,12 +24,12 @@
   },
   {
    "doc": "db",
-   "lines_read": 428,
+   "lines_read": 432,
    "max_line": null
   },
   {
    "doc": "report",
-   "lines_read": 1931,
+   "lines_read": 1932,
    "max_line": null
   },
   {
@@ -132,7 +132,7 @@
  "candidates": [
   {
    "doc": "db",
-   "line": 63,
+   "line": 65,
    "matches": [
     {
      "rule": "series",
@@ -171,7 +171,7 @@
   },
   {
    "doc": "db",
-   "line": 71,
+   "line": 73,
    "matches": [
     {
      "rule": "range",
@@ -192,7 +192,7 @@
   },
   {
    "doc": "db",
-   "line": 161,
+   "line": 163,
    "matches": [
     {
      "rule": "series",
@@ -209,7 +209,7 @@
   },
   {
    "doc": "db",
-   "line": 235,
+   "line": 237,
    "matches": [
     {
      "rule": "series",
@@ -259,7 +259,7 @@
   },
   {
    "doc": "db",
-   "line": 316,
+   "line": 318,
    "matches": [
     {
      "rule": "series",
@@ -276,7 +276,7 @@
   },
   {
    "doc": "db",
-   "line": 339,
+   "line": 342,
    "matches": [
     {
      "rule": "series",
@@ -363,57 +363,6 @@
   },
   {
    "doc": "db",
-   "line": 340,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 341,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 342,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 343,
    "matches": [
     {
@@ -432,6 +381,57 @@
   {
    "doc": "db",
    "line": 344,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 345,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 346,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 347,
    "matches": [
     {
      "rule": "series",
@@ -481,7 +481,7 @@
   },
   {
    "doc": "db",
-   "line": 384,
+   "line": 388,
    "matches": [
     {
      "rule": "series",
@@ -498,7 +498,7 @@
   },
   {
    "doc": "db",
-   "line": 385,
+   "line": 389,
    "matches": [
     {
      "rule": "series",
@@ -515,7 +515,7 @@
   },
   {
    "doc": "db",
-   "line": 386,
+   "line": 390,
    "matches": [
     {
      "rule": "series",
@@ -532,7 +532,7 @@
   },
   {
    "doc": "db",
-   "line": 387,
+   "line": 391,
    "matches": [
     {
      "rule": "series",

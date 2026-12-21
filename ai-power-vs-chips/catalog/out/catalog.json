@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 68,
- "n_files": 383,
+ "n_assets": 69,
+ "n_files": 386,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2720,7 +2720,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 194915,
+   "bytes": 196055,
    "record_counts": {
     "rebuild/out/rebuild_check.json::steps": 118,
     "rebuild/out/rebuild_check.json::loops": 3,
@@ -3086,6 +3086,51 @@
    "bytes": 217933,
    "record_counts": {
     "rebuild/out/other_links_check.json::rows": 107
+   },
+   "last_commit": "2026-12-20",
+   "access_check": null
+  },
+  {
+   "id": "pair_links_check",
+   "ws": "WP119",
+   "title": "Pair-links check: the gap model and the reconciliation run again with the three links of the link check moved together, on the model's own seed: the chip-power link (stored 0.3) at 0 and 0.7, the year-to-year link (stored 0.7) at 0.5 and 0.9 and the grid-on-site link (stored 0.09) at -0.3 and 0.6, in every combination that the model allows (24 runs; at a chip-power link of 0.7 no weight gives a grid-on-site link of -0.3, so three runs are left out); the numbers of the seed check in each run as the doc shows them, their moves against the seed check's noise, the interaction of two links, and whether each share of the call table stays on the same side of one half",
+   "side": "all",
+   "link": "all",
+   "record": "number (group, label, year: 107 numbers) x run (24: the stored links, six with one link moved, eleven with two and six with three) x (stored value, raw value where the script keeps one, shown value, move; for a GW number also the move of the shown value); per number: the seed noise, holds or not, the largest move with one, two and three links moved and whether it is inside the seed noise, the largest interaction (a two-link move less the sum of its two one-link moves), the lowest and highest value and their runs; per call-table share: whether it stays on one side of one half; per run: the links it implies",
+   "count": [
+    "rebuild/out/pair_links_check.json::rows"
+   ],
+   "paths": [
+    "rebuild/pair_links_check.py",
+    "rebuild/out/pair_links_check.json",
+    "rebuild/out/pair_links_check.md"
+   ],
+   "source": "Our gap model and reconciliation, run from the link check's scratch copy of the model (rebuild/link_check.py: the seed check's four lines and the lines of the three links changed); the run with the stored links gives the stored outputs, and the five runs that move one link as the link check did give the link check's numbers exactly",
+   "source_type": "model output",
+   "host": "none",
+   "access": "open",
+   "as_of": "2026-12-20",
+   "label": "F",
+   "feeds": "the note on the links between the draws (main tab, Method, Model item 10; the summary report's section 8 table of the model's own choices and its notes on numbers and on how to read the call)",
+   "gap": "One seed: no other seed at the moved links. The grid-on-site link keeps its value when the chip-power link moves (as in the link check's held runs), and only the ends of each link's range are used. The four other links (WP118) stay as stored. Only the gap model and the reconciliation run again; the on-time base rates, the simple break-even, the side runs, credit and rent keep the stored links. The check shows how far the links move the numbers together, not which values are right: the links stay set by judgment.",
+   "files": [
+    {
+     "path": "rebuild/out/pair_links_check.json",
+     "what": null
+    },
+    {
+     "path": "rebuild/out/pair_links_check.md",
+     "what": null
+    },
+    {
+     "path": "rebuild/pair_links_check.py",
+     "what": null
+    }
+   ],
+   "n_files": 3,
+   "bytes": 476091,
+   "record_counts": {
+    "rebuild/out/pair_links_check.json::rows": 107
    },
    "last_commit": null,
    "access_check": null

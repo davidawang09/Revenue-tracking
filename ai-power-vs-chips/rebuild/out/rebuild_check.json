@@ -17,8 +17,8 @@
   "lines_run": 102,
   "lines_failed": [],
   "lines_skipped": 16,
-  "minutes": 47.3,
-  "files_hashed": 388,
+  "minutes": 44.4,
+  "files_hashed": 391,
   "dirty_at_start": []
  },
  "changed_files": [
@@ -1154,7 +1154,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.8,
+     "sec": 3.0,
      "changed": []
     }
    ],
@@ -1280,7 +1280,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.3,
+     "sec": 6.4,
      "changed": []
     }
    ],
@@ -1302,7 +1302,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.0,
+     "sec": 6.4,
      "changed": []
     }
    ],
@@ -1324,7 +1324,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.9,
+     "sec": 1.0,
      "changed": []
     }
    ],
@@ -1346,7 +1346,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.6,
+     "sec": 0.7,
      "changed": []
     }
    ],
@@ -1390,7 +1390,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -1444,7 +1444,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 38.2,
+     "sec": 41.8,
      "changed": []
     }
    ],
@@ -1855,7 +1855,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.6,
+     "sec": 0.7,
      "changed": []
     }
    ],
@@ -1879,7 +1879,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.9,
+     "sec": 15.2,
      "changed": []
     }
    ],
@@ -1912,7 +1912,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.4,
+     "sec": 3.9,
      "changed": []
     }
    ],
@@ -1929,12 +1929,12 @@
    ],
    "size_reads": 0,
    "subprocess": [
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3se4oqo/in.json /tmp/tmpd3se4o",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3se4oqo/in.json /tmp/tmpd3se4o",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3se4oqo/in.json /tmp/tmpd3se4o",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3se4oqo/in.json /tmp/tmpd3se4o",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3se4oqo/in.json /tmp/tmpd3se4o",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpd3se4oqo/in.json /tmp/tmpd3se4o"
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmprbk8ulil/in.json /tmp/tmprbk8ul",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmprbk8ulil/in.json /tmp/tmprbk8ul",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmprbk8ulil/in.json /tmp/tmprbk8ul",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmprbk8ulil/in.json /tmp/tmprbk8ul",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmprbk8ulil/in.json /tmp/tmprbk8ul",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmprbk8ulil/in.json /tmp/tmprbk8ul"
    ]
   },
   {
@@ -1945,7 +1945,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.9,
+     "sec": 1.1,
      "changed": []
     }
    ],
@@ -1979,7 +1979,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.8,
+     "sec": 2.0,
      "changed": []
     }
    ],
@@ -2163,7 +2163,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.3,
+     "sec": 3.4,
      "changed": []
     }
    ],
@@ -2207,7 +2207,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 32.1,
+     "sec": 33.2,
      "changed": []
     }
    ],
@@ -2265,7 +2265,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.7,
+     "sec": 0.8,
      "changed": []
     }
    ],
@@ -2289,7 +2289,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.1,
+     "sec": 2.0,
      "changed": []
     }
    ],
@@ -2313,7 +2313,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.5,
+     "sec": 7.2,
      "changed": []
     }
    ],
@@ -2360,7 +2360,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.0,
+     "sec": 0.9,
      "changed": []
     }
    ],
@@ -2382,7 +2382,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 16.7,
+     "sec": 17.9,
      "changed": []
     }
    ],
@@ -2407,7 +2407,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -2431,7 +2431,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.2,
+     "sec": 3.4,
      "changed": []
     }
    ],
@@ -2482,7 +2482,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 72.5,
+     "sec": 81.1,
      "changed": []
     }
    ],
@@ -2526,7 +2526,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 13.9,
+     "sec": 14.5,
      "changed": []
     }
    ],
@@ -2553,7 +2553,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.7,
+     "sec": 3.0,
      "changed": []
     }
    ],
@@ -2586,7 +2586,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.3,
+     "sec": 2.4,
      "changed": []
     }
    ],
@@ -2613,7 +2613,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 23.7,
+     "sec": 26.3,
      "changed": []
     }
    ],
@@ -2641,7 +2641,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 52.0,
+     "sec": 55.5,
      "changed": []
     }
    ],
@@ -2746,7 +2746,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 132.6,
+     "sec": 137.3,
      "changed": []
     }
    ],
@@ -2783,7 +2783,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 50.4,
+     "sec": 53.9,
      "changed": []
     }
    ],
@@ -2892,7 +2892,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 96.3,
+     "sec": 103.2,
      "changed": []
     }
    ],
@@ -2935,7 +2935,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 63.7,
+     "sec": 64.7,
      "changed": []
     }
    ],
@@ -3178,7 +3178,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 81.3,
+     "sec": 83.3,
      "changed": []
     }
    ],
@@ -3218,7 +3218,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 186.9,
+     "sec": 186.1,
      "changed": []
     }
    ],
@@ -3261,7 +3261,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 522.2,
+     "sec": 494.3,
      "changed": []
     }
    ],
@@ -3302,7 +3302,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 83.6,
+     "sec": 79.7,
      "changed": []
     }
    ],
@@ -3341,7 +3341,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 340.3,
+     "sec": 328.4,
      "changed": []
     }
    ],
@@ -3381,7 +3381,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 69.7,
+     "sec": 68.1,
      "changed": []
     }
    ],
@@ -3434,7 +3434,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 5.4,
+     "sec": 5.2,
      "changed": []
     }
    ],
@@ -3495,7 +3495,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.8,
+     "sec": 12.3,
      "changed": []
     }
    ],
@@ -3534,7 +3534,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.1,
+     "sec": 7.0,
      "changed": []
     }
    ],
@@ -3570,7 +3570,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.2,
      "changed": [
       "catalog/out/catalog.json"
      ]
@@ -3661,6 +3661,7 @@
     "rebuild/inputs/rebuild_inputs.json",
     "rebuild/link_check.py",
     "rebuild/ontime_check.py",
+    "rebuild/other_links_check.py",
     "rebuild/out/chart_edge.json",
     "rebuild/out/chart_edge.md",
     "rebuild/out/edge_scan.json",
@@ -3669,6 +3670,8 @@
     "rebuild/out/link_check.md",
     "rebuild/out/ontime_check.json",
     "rebuild/out/ontime_check.md",
+    "rebuild/out/other_links_check.json",
+    "rebuild/out/other_links_check.md",
     "rebuild/out/raw_check.json",
     "rebuild/out/raw_check.md",
     "rebuild/out/rebuild_check.json",
@@ -3826,7 +3829,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.1,
+     "sec": 11.4,
      "changed": []
     }
    ],
@@ -3970,7 +3973,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.6,
+     "sec": 4.3,
      "changed": []
     }
    ],
@@ -4010,7 +4013,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 7.6,
+     "sec": 6.6,
      "changed": []
     }
    ],
@@ -4052,7 +4055,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.0,
+     "sec": 7.6,
      "changed": []
     }
    ],
@@ -4093,7 +4096,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 153.1,
+     "sec": 150.8,
      "changed": []
     }
    ],
@@ -4139,7 +4142,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.3,
+     "sec": 1.4,
      "changed": []
     }
    ],
@@ -4166,7 +4169,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 22.4,
+     "sec": 22.5,
      "changed": []
     }
    ],
@@ -4207,7 +4210,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.1,
+     "sec": 12.0,
      "changed": []
     }
    ],
@@ -4241,7 +4244,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -4330,6 +4333,7 @@
     "rebuild/inputs/rebuild_inputs.json",
     "rebuild/link_check.py",
     "rebuild/ontime_check.py",
+    "rebuild/other_links_check.py",
     "rebuild/out/chart_edge.json",
     "rebuild/out/chart_edge.md",
     "rebuild/out/edge_scan.json",
@@ -4338,6 +4342,8 @@
     "rebuild/out/link_check.md",
     "rebuild/out/ontime_check.json",
     "rebuild/out/ontime_check.md",
+    "rebuild/out/other_links_check.json",
+    "rebuild/out/other_links_check.md",
     "rebuild/out/raw_check.json",
     "rebuild/out/raw_check.md",
     "rebuild/out/rebuild_check.json",
@@ -4705,7 +4711,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 625.8,
+     "sec": 464.0,
      "changed": []
     }
    ],
@@ -4749,7 +4755,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.4,
+     "sec": 1.5,
      "changed": []
     }
    ],
@@ -4789,7 +4795,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -4959,6 +4965,7 @@
     "rebuild/inputs/rebuild_inputs.json",
     "rebuild/link_check.py",
     "rebuild/ontime_check.py",
+    "rebuild/other_links_check.py",
     "rebuild/out/chart_edge.json",
     "rebuild/out/chart_edge.md",
     "rebuild/out/edge_scan.json",
@@ -4967,6 +4974,8 @@
     "rebuild/out/link_check.md",
     "rebuild/out/ontime_check.json",
     "rebuild/out/ontime_check.md",
+    "rebuild/out/other_links_check.json",
+    "rebuild/out/other_links_check.md",
     "rebuild/out/raw_check.json",
     "rebuild/out/raw_check.md",
     "rebuild/out/rebuild_check.json",
@@ -5216,6 +5225,7 @@
     "model/results/gap_results_v4.json",
     "rebuild/out/link_check.json",
     "rebuild/out/ontime_check.json",
+    "rebuild/out/other_links_check.json",
     "rebuild/out/seed_check.json",
     "recon/out/capex_guide_reading.json",
     "recon/out/mix_check.json",
@@ -5286,7 +5296,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],

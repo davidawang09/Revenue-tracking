@@ -138,6 +138,9 @@ _SCR = J("rebuild/out/seed_check.json")["rows"]   # each number on each seed, as
 _OL = J("rebuild/out/other_links_check.json")   # the call at the gap model's other links (rebuild/other_links_check.py; WP118)
 assert all(_OL["reproduces_stored"].values()) and not _OL["stores_not_from_raw"] and not _OL["summary"]["direction_changes"], \
     "the other-links check changed a call or failed: read rebuild/out/other_links_check.md"
+_PL = J("rebuild/out/pair_links_check.json")   # the call with the three links of the link check moved together (rebuild/pair_links_check.py; WP119)
+assert all(_PL["reproduces_stored"].values()) and _PL["reproduces_link_check"]["same"] and not _PL["stores_not_from_raw"] \
+    and not _PL["summary"]["direction_changes"], "the pair-links check changed a call or failed: read rebuild/out/pair_links_check.md"
 _LAB = {"base": "Chips are the limit: base model", "reconciled": "Chips are the limit: outside views weighted in"}
 
 
@@ -166,6 +169,11 @@ def _ol_span(key, year):
     return _span([a["shown"] for a in _row1(_OL["rows"], _LAB[key], year)["at"].values()])
 
 
+def _pl_span(key, year):
+    """A call share over the pair-links runs, as the doc shows it."""
+    return _span([a["shown"] for a in _row1(_PL["rows"], _LAB[key], year)["at"].values()])
+
+
 def _ol_share_move(years):
     """The largest move of a call-table share in the other-links runs, in points, over the given years."""
     return max(max(x["largest_move"].values()) for x in _OL["rows"]
@@ -178,6 +186,9 @@ _LC_SHARE = max(_LC["summary"][k]["move"] for k in _LC["summary"] if k.startswit
 _LC_GW = max(_LC["summary"][k]["move"] for k in _LC["summary"] if k.startswith("largest_move_call_table_gw_"))
 _OL_GW = max(_OL["summary"][f]["largest_move_call_table_gw"]["move"] for f in _OL["families"])
 _ANY_SHARE = max(_LC_SHARE, _ol_share_move(("2026", "2027", "2028", "2029", "2030")))
+_PL_GW = max(_PL["summary"][k]["move"] for k in _PL["summary"] if k.startswith("largest_move_call_table_gw_"))   # as shown
+_PL_SHARE = max(_PL["summary"][k]["move"] for k in _PL["summary"] if k.startswith("largest_move_call_table_share_"))
+_PL_REC = _PL["summary"]["largest_move_reconciled_any_run"]
 _ANY_REC = max(_LC["summary"]["largest_move_reconciled_any_link"],
                max(max(x["largest_move"].values()) for x in _OL["rows"] if x["label"] == _LAB["reconciled"] and x["group"] == "call table"))
 
@@ -980,7 +991,7 @@ def sec_call():
 <li><b>Desk research only.</b> We did no expert calls and no channel checks. Primary research on grid energization dates and on HBM allocations would raise conviction most.</li>
 <li><b>Sections 1 to 7 describe the base case of the model.</b> The rent and credit numbers are conditional on it. After the test against outside reports, that case is the most likely of four, not the only one. The decision page and sections 4 and 6 also give the rent and the credit cost in each of the four worlds.</li>
 <li><b>Labels:</b> {lb('F')} fact from a document that we opened in full {DOT} {lb('F2')} or {lb('Fs')} reported number from a secondary source or from search-result text {DOT} {lb('E')} our estimate {DOT} {lb('I')} inference {DOT} {lb('S')} speculation.</li>
-<li><b>Numbers:</b> each is rounded once, half-up, from its raw value; a share on a rounding edge (0.535) shows one more decimal (53.5%). Rows rounded on their own can miss a total by one unit in the last place. Where a table gives medians (P50), its total is the median of the summed draws, not the sum of the rows’ medians. The model’s draws come from one fixed seed, and the links between them are our judgment. Other seeds move a share in {LDQ}The call in numbers{RDQ} by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less, so read the shares to the whole percent. Other values of the links move the base-model shares by up to {hu(_ANY_SHARE, 1)} points, but no share crosses one half (section 8).</li>
+<li><b>Numbers:</b> each is rounded once, half-up, from its raw value; a share on a rounding edge (0.535) shows one more decimal (53.5%). Rows rounded on their own can miss a total by one unit in the last place. Where a table gives medians (P50), its total is the median of the summed draws, not the sum of the rows’ medians. The model’s draws come from one fixed seed, and the links between them are our judgment. Other seeds move a share in {LDQ}The call in numbers{RDQ} by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less, so read the shares to the whole percent. Other values of the links, alone or together, move the model{RSQ}s shares by up to {hu(max(_ANY_SHARE, _PL_SHARE), 1)} points, but no share crosses one half (section 8).</li>
 </ul>
 </div>
 </section>"""
@@ -3724,6 +3735,11 @@ def sec_solid():
             f"{nw(_lc_range('base 2027'))} {DOT} {nw(_lc_range('reconciled 2027'))}",
             f"{nw(_lc_range('base 2028'))} {DOT} {nw(_lc_range('reconciled 2028'))}",
             f"{hu(_LC_GW, 1)} GW or less"],
+           ["The same three links together (<code>pair_links_check.md</code>)",
+            f"The three links at the ends of those ranges, two or three at a time, in every mix the model allows ({_PL['summary']['runs']} runs)",
+            f"{nw(_pl_span('base', '2027'))} {DOT} {nw(_pl_span('reconciled', '2027'))}",
+            f"{nw(_pl_span('base', '2028'))} {DOT} {nw(_pl_span('reconciled', '2028'))}",
+            f"{hu(_PL_GW, 1)} GW or less"],
            ["The other links (<code>other_links_check.md</code>)",
             f"Year-to-year link of the US share, AI share, provisioning, reuse and non-AI base draws {fam('slow')}, and of chip growth "
             f"{fam('growth')}; the chip weight in the 2029{NDASH}2030 growth score {fam('mix')}; the bridge double count{RSQ}s link with the grid {fam('bridge')}",
@@ -3746,10 +3762,10 @@ def sec_solid():
 <p class="note pre"><b>A</b> {E(gr['A'])} <b>B</b> {E(gr['B'])} <b>C</b> {E(gr['C'])} <b>D</b> {E(gr['D'])}</p>
 {t}
 <h3>The model{RSQ}s own choices against the call</h3>
-<p>The gap model draws from one fixed seed, and the links between its draws are our judgment. We ran the gap model and the reconciliation again with other seeds and links, one change at a time, and read each number of {LDQ}The call in numbers{RDQ} as the doc shows it. The share columns give the chance that chips are the limit, in the base model and with outside views weighted in. In no run does a share cross one half. Each record is in <code>rebuild/out/</code>.</p>
+<p>The gap model draws from one fixed seed, and the links between its draws are our judgment. We ran the gap model and the reconciliation again with other seeds and links, one change at a time and then three links together, and read each number of {LDQ}The call in numbers{RDQ} as the doc shows it. The share columns give the chance that chips are the limit, in the base model and with outside views weighted in. In no run does a share cross one half. Each record is in <code>rebuild/out/</code>.</p>
 {own_t}
 <p><b>Rows at on-time base rates.</b> They come from the site scripts, which run on the same draws. On all {_OC['runs']} runs of the first two tests (ours, ten seeds and twelve link settings), power at on-time base rates shows {_oc_shown('Power switched on', 'mid case', '2027')} GW in 2027 and {_oc_shown('Power switched on', 'mid case', '2028')} GW in 2028 (mid case), and the simple break-even {_oc_be('2027')} GW and {_oc_be('2028')} GW. The chances at on-time base rates move more with the links: chips are the limit in {_oc_range('mid case, 2027')} of runs in 2027 and {_oc_range('mid case, 2028')} in 2028, each on its side of one half (<code>ontime_check.md</code>).</p>
-<p class="note"><b>How to read the call.</b> The seed moves a share by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less: read the shares to the whole percent and the GW medians to about 0.1 GW. The links move the base-model shares by up to {hu(_ANY_SHARE, 1)} points, and the shares with outside views weighted in by {hu(_ANY_REC, 1)} points or less. The other links move the 2027 and 2028 shares by {hu(_ol_share_move(('2027', '2028')), 2)} points or less, inside the seed noise; they move the 2029{NDASH}2030 shares by up to {hu(_ol_share_move(('2029', '2030')), 1)} points.</p>
+<p class="note"><b>How to read the call.</b> The seed moves a share by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less: read the shares to the whole percent and the GW medians to about 0.1 GW. The links move the base-model shares by up to {hu(_ANY_SHARE, 1)} points, and the shares with outside views weighted in by {hu(_ANY_REC, 1)} points or less. Moved together, they move the model{RSQ}s shares (the base model and its own weights) by up to {hu(_PL_SHARE, 1)} points, and the shares with outside views by {hu(_PL_REC, 1)} points or less. The other links move the 2027 and 2028 shares by {hu(_ol_share_move(('2027', '2028')), 2)} points or less, inside the seed noise; they move the 2029{NDASH}2030 shares by up to {hu(_ol_share_move(('2029', '2030')), 1)} points.</p>
 <div class="two">
 <div class="box">
 <h3>Not fixed by any contract or guide yet</h3>

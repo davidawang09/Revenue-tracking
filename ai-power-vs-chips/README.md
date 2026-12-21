@@ -4754,6 +4754,146 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Pair-links check: the three main links moved together (WP119; 2026-12-20)
+
+Result [I]: the chip-power, year-to-year and grid-on-site links of the
+gap model's draws do not turn a share of the call when they move
+together. We ran the gap model and the reconciliation in every mix of
+each link's lower, stored and higher value that the model allows, on the
+model's own seed: 24 runs, of which 6 move one link, 11 move two and 6
+move all three. No share of the call table crosses one half in any run.
+With outside views weighted in, the shares show 45-46% in 2027 (46% as
+stored) and 55-59% in 2028 (57%). The base model shows 65-77% in 2027
+(71%) and 86-99% in 2028 (92%). The GW numbers of the call table move by
+0.4 GW or less as shown, and the chips do not move. No stored number
+changes.
+
+The links [E] (stored value; the values we tried):
+- the chip-power link: 0.3; 0 and 0.7;
+- the year-to-year link: 0.7; 0.5 and 0.9;
+- the grid-on-site link: 0.09 (the square of 0.3); -0.3 and 0.6.
+
+The grid-on-site link keeps its value when the chip-power link moves, as
+in the link check's held runs. At a chip-power link of 0.7 no weight
+gives a grid-on-site link below -0.02 (2 x 0.49 - 1), so the three runs
+with 0.7 and -0.3 are left out (27 - 3 = 24). These are the ends of the
+link check's ranges.
+
+The tool [E]: `rebuild/pair_links_check.py <work_dir> [--jobs N]` uses
+the link check's copy of the gap model and its runner
+(`rebuild/link_check.py`) and the seed check's reader
+(`rebuild/seed_check.py`). The run with the stored links must give the
+stored gap results and reconciliation, and the five runs that move one
+link as the link check did must give the link check's numbers exactly;
+if one does not, or if a store does not round from its raw value, the
+check stops (exit 1). It reads the seed check's 107 numbers as the doc
+shows them and compares each move with the seed check's noise. For each
+run with two links moved, it gives the move less the sum of the two
+one-link moves (the interaction). It writes
+`rebuild/out/pair_links_check.json` and `rebuild/out/pair_links_check.md`.
+The 24 runs took 17 minutes (1,018 s) with `--jobs 2` while two other
+checks ran (the first run: 19 minutes).
+
+Ranges [E] (chips are the limit; shown values over the 24 runs, as stored
+in brackets):
+
+| Share | 2026 | 2027 | 2028 | 2029 | 2030 |
+|---|---|---|---|---|---|
+| Base model | 3-9% (6%) | 65-77% (71%) | 86-99% (92%) | 85-94% (90%) | 79-89% (83%) |
+| Model's own weights | 2-7.5% (4%) | 60-68% (64.5%) | 83-98% (90%) | 83-93% (88%) | 76.5-86% (81%) |
+| Outside views weighted in | 5-9% (6%) | 45-46% (46%) | 55-59% (57%) | 57-60% (58%) | 54-56% (55%) |
+
+GW numbers [E] (shown values over the 24 runs; as stored in brackets):
+power switched on 28.6-28.9 GW in 2027 (28.8) and 39.5-40.0 GW in 2028
+(39.8); usable power 31.9-32.3 GW (32.1) and 41.0-41.6 GW (41.4); the gap
+-3.7 to -3.3 GW (-3.6) and -12.5 to -11.9 GW (-12.2); the chips 28.6 and
+29.1 GW in every run; the break-even at which chips are the limit in half
+the runs 25.9 GW in every run (2027) and 27.9-28.0 GW (27.9, 2028).
+
+How the links add up [I]: two links that act the same way add up. The
+largest moves come from a strong chip-power link with a weak year-to-year
+link, and from no chip-power link with a strong grid-on-site link. At a
+year-to-year link of 0.5, the model's line for the 2028 chips puts its
+full weight (0.99, the cap) on the chip score, to keep their link with
+the 2027 chips at 0.517. With a chip-power link of 0.7, the 2028 chips
+then move with power at 0.69 (0.52 at the stored year-to-year link), and
+the base model shows 99% in 2028, against 97% and 93% with each link
+alone. With no chip-power link and a grid-on-site link of 0.6, it shows
+86% (89% and 88% with each alone). A two-link move differs from the sum
+of its two one-link moves by 2.54 points or less in the model's shares
+and by 0.41 points or less with outside views. The links change the
+spread of the gap, not its middle: the break-evens and the GW medians
+hardly move, while the shares, which count the runs on one side of zero,
+move with the spread.
+
+Reading [I]: the links do not turn the 2027-2028 call, even when two or
+three are wrong together. With outside views weighted in, 2027 stays at
+45-46%, under one half in every run, and moves by less than 1 point; the
+base model stays above one half (65-77%). So the gap between the base
+model (71%) and the reconciled view (46%) in 2027 comes from the outside
+views, not from the links. The links can move the model's shares (the
+base model and its own weights) by up to 8.2 points: 98% against 90% for
+its own weights in 2028. Read those shares as a range, and the shares
+with outside views to the whole percent. No call changes, and the
+conviction does not change.
+
+Not checked: the four other links (WP118) moved with these (alone they
+stay inside the seed noise in 2026-2028); other seeds at these links; the
+on-time base rates, the simple break-even, the side runs, credit and rent
+at these links.
+
+Checks [E]:
+- The pair-links check: the stored links give the stored gap results
+  and reconciliation, and the five one-link runs give the link check's
+  numbers exactly; 0 stores not rounded once; 0 call-table shares cross
+  one half; 1,018 seconds with `--jobs 2`.
+- The first run gave the same numbers, but its tables showed the raw GW
+  moves (for example 28.6 (-0.1) beside 28.8 as stored) and a sign on
+  moves of zero. The re-run shows the difference of the shown values and
+  0.0; all 230 GW cells now equal that difference. The two JSON files
+  differ only in the new keys, the timings and the label of one tie (the
+  largest one-link GW move in 2026-2028: 0.3 GW for power switched on in
+  2028 and for usable power in 2028).
+- Rebuild check on the WP118 commit (0e33b18) in a worktree: 102 lines,
+  0 failed, two passes, a fixed point (44.4 minutes); it changes one
+  file, the catalog: the last-commit date of other_links_check (null to
+  2026-12-20; a commit cannot hold its own date) and the byte count of
+  the rebuild_check asset (194,915 to 195,658), as WP118 copied the
+  rebuild record in after the catalog ran. This commit runs the catalog
+  after the copy.
+- Raw-store check on 0e33b18 in a worktree: 98 lines, 0 failed, 46.8
+  minutes, 103,504 numbers compared, 3,511 flags in 76 files, 94 doc
+  candidate lines (the same 94 as on 980e8c4; one DB-tab line moves down
+  by two), 0 chart flags, 0 stores not rounded once.
+- On the WP119 exports of the five tabs (main and DB edited; supply, rent
+  and recon as in WP118): the call table bad 0; the DB compare rows same
+  121, diff 16, bullets same 37, diff 3 (the accepted differences; the new
+  row and note match the generator); the rent compare has no match only
+  on the two past-date catalyst lines; chart scan (auto) 65 charts, 29
+  changed sources, no number, label or value hit; total scan ok 32,
+  rounding 24, explained 33, not a sum 25, by hand 0; edge scan 1,141
+  edge shares in 69 files and the same 204 candidate lines (DB-tab lines
+  move down by two to four); chart edge check 65 charts, 0 findings, 2
+  acknowledged, 4 on watch.
+- Catalog problems 0 (69 assets, 386 files); the rent and audit runs do
+  not change; the summary report changes only in section 8 (the lead, a
+  new row and the note on how to read the call), the note on numbers and
+  the asset count; the PDF has 0 console errors and no phone overflow.
+
+Open: (a) run the pair-links check again after a change to the gap
+model's draws, inputs or code (row 137 (a)); (b) the rebuild check and
+the raw-store check after this commit (row 120 (a)).
+
+Files: `rebuild/pair_links_check.py`, `rebuild/out/pair_links_check.json`,
+`rebuild/out/pair_links_check.md`, `rebuild/out/rebuild_check.json` and
+`.md`, `rebuild/out/raw_check.json` and `.md`, `rebuild/out/edge_scan.json`
+and `.md` (DB-tab line numbers), `catalog/registry.json` (asset
+pair_links_check), `catalog/out/`, `docgen/gen_summary_report.py`,
+`report/ai_power_vs_chips_summary.html` and `.pdf` (a row in the section 8
+table; the notes on numbers and on how to read the call; 69 assets in 386
+files); doc main (Method, Model item 10; the 119th change log), DB tab
+(bottom line, a dated WP119 update, the pair_links_check row and note).
+
 ### Other-links check: the model's remaining links between draws (WP118; 2026-12-20)
 
 Result [I]: the four links between the gap model's draws that the link
@@ -4878,7 +5018,8 @@ Checks [E]:
 
 Open: (a) run the check again after a change to the gap model's draws,
 inputs or code (row 136 (a)); (b) the rebuild check and the raw-store
-check after this commit (row 120 (a)).
+check after this commit (row 120 (a)); (b) is done on 0e33b18 (see
+WP119).
 
 Files: `rebuild/other_links_check.py`,
 `rebuild/out/other_links_check.json`, `rebuild/out/other_links_check.md`,
@@ -15231,6 +15372,17 @@ outputs exactly, and no share of the call table to cross one half:
 
 ```
 python3 -I rebuild/other_links_check.py <work_dir> --jobs 2
+```
+
+The pair-links check (WP119; about 20 minutes with two jobs; a scratch
+folder outside the repo) runs the gap model and the reconciliation again
+with the chip-power, year-to-year and grid-on-site links moved together,
+two or three at a time. Expect the stored links to give the stored outputs
+exactly, the five one-link runs to give the link check's numbers exactly,
+and no share of the call table to cross one half:
+
+```
+python3 -I rebuild/pair_links_check.py <work_dir> --jobs 2
 ```
 
 The PDFs (PJM utility notes, MISO forecast, ERCOT and PUC filings) are read by

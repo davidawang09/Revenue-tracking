@@ -2,7 +2,7 @@
 
 Each python line of the rebuild record, run on a scratch copy under rebuild/raw_runner.py (the script's own roundings to 1-4 decimals kept at 9 decimals), each JSON output compared leaf by leaf with the stored file.
 
-- Lines run: 98; failed: 0; skipped: 0; 49.6 minutes.
+- Lines run: 98; failed: 0; skipped: 0; 46.8 minutes.
 - Stored numbers compared: 103504; raw value differs by the store's rounding: 62515.
 - Flags (the stored and the raw value round differently at 1-3 fewer decimals): 3511 in 76 files.
 - Text outputs with lines that change under the runner (text built from stored, rounded values): 32 files, 617 lines.
@@ -14,7 +14,7 @@ Each python line of the rebuild record, run on a scratch copy under rebuild/raw_
 
 | Doc | Line | Shows | Raw shows | Stored | Raw | Output and path | Flags on the line |
 |---|---|---|---|---|---|---|---|
-| db | 224 | 1.3 | 1.2 | 1.25 | 1.249880035 | supply/rent/out/rent_balance.json /rent_links[7]/volume_index_p50/2027 | 2 |
+| db | 226 | 1.3 | 1.2 | 1.25 | 1.249880035 | supply/rent/out/rent_balance.json /rent_links[7]/volume_index_p50/2027 | 2 |
 | ledger | 331 | 4.8 | 4.7 | 4.75 | 4.74731948 | supply/accelerators/out/epoch_rollup.json /by_year_vendor/2024/Nvidia/facility_gw_ours | 1 |
 | ledger | 334 | 3 | 2 | 2.5 | 2.4985248294 | supply/power_street/out/vrt_check.json /paths/lead_ai_p90/rent_b/2030 | 1 |
 | ledger | 350 | 1 | 0 | 0.5 | 0.49625625 | supply/accelerators/out/epoch_rollup.json /quarterly_2026/Q3/Amazon/facility_gw_ours | 1 |
