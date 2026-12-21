@@ -1,13 +1,13 @@
 {
  "about": "WP110 raw-store check: each stored number against its raw value (the script's own unrounded result on the stored inputs, rebuild/raw_runner.py); flags are stored numbers whose half-up rounding at 1-3 fewer decimals differs from the raw value's; doc candidates are export lines that hold a flag's stored rounding beside two numbers of the same object (read each by hand); chart flags are numbers in the chart code that only a stored value, and no raw value, rounds to.",
  "record": "README run block (rebuild/rebuild_check.py plan)",
- "minutes": 50.6,
- "lines_run": 101,
+ "minutes": 53.6,
+ "lines_run": 102,
  "lines_failed": [],
  "lines_skipped": [],
- "leaves_compared": 104773,
- "leaves_raw_differs": 63287,
- "flags": 3559,
+ "leaves_compared": 106333,
+ "leaves_raw_differs": 64641,
+ "flags": 3647,
  "flags_by_file": {
   "model/results/gap_results_v4.json": 681,
   "supply/credit/out/credit_balance.json": 437,
@@ -17,6 +17,7 @@
   "supply/rent/out/rent_balance.json": 146,
   "supply/power_street/out/guide_book.json": 118,
   "supply/dram/out/dram_balance.json": 99,
+  "supply/dram/out/tool_price_check.json": 88,
   "supply/chains/out/chains_balance.json": 80,
   "gov/out/ercot_gen_forecast.json": 76,
   "supply/turbines/out/turbines_balance.json": 67,
@@ -106,6 +107,7 @@
   "supply/credit/out/market_check.md": 3,
   "supply/dram/out/signals_check.md": 2,
   "supply/dram/out/street_check.md": 8,
+  "supply/dram/out/tool_price_check.md": 31,
   "supply/dram/out/tool_slip_check.md": 18,
   "supply/grid/out/risks_2029_2030.md": 5,
   "supply/grid/out/room_2029_2030.md": 3,
@@ -137,7 +139,7 @@
  "doc_candidates": [
   {
    "doc": "db",
-   "line": 238,
+   "line": 240,
    "flags": [
     {
      "file": "supply/rent/out/rent_balance.json",
@@ -366,7 +368,7 @@
   },
   {
    "doc": "main",
-   "line": 531,
+   "line": 532,
    "flags": [
     {
      "file": "supply/money/out/lab_payer_check.json",
@@ -385,7 +387,7 @@
   },
   {
    "doc": "main",
-   "line": 567,
+   "line": 568,
    "flags": [
     {
      "file": "supply/power_street/out/ipp_check.json",
@@ -404,7 +406,7 @@
   },
   {
    "doc": "main",
-   "line": 767,
+   "line": 768,
    "flags": [
     {
      "file": "supply/dram/out/street_check.json",
@@ -423,7 +425,7 @@
   },
   {
    "doc": "main",
-   "line": 862,
+   "line": 863,
    "flags": [
     {
      "file": "supply/power_street/out/turbine_check.json",
@@ -442,7 +444,7 @@
   },
   {
    "doc": "main",
-   "line": 1015,
+   "line": 1016,
    "flags": [
     {
      "file": "supply/power_street/out/vrt_check.json",
@@ -461,7 +463,7 @@
   },
   {
    "doc": "main",
-   "line": 1142,
+   "line": 1143,
    "flags": [
     {
      "file": "model/results/gap_results_v4.json",
@@ -480,7 +482,7 @@
   },
   {
    "doc": "main",
-   "line": 1153,
+   "line": 1154,
    "flags": [
     {
      "file": "supply/bridge_to_grid/out/hybrid_check_ercot.json",
@@ -499,7 +501,7 @@
   },
   {
    "doc": "main",
-   "line": 1155,
+   "line": 1156,
    "flags": [
     {
      "file": "supply/power_street/out/turbine_check.json",
@@ -519,7 +521,7 @@
   },
   {
    "doc": "main",
-   "line": 1156,
+   "line": 1157,
    "flags": [
     {
      "file": "model/results/gap_results_v4.json",
@@ -538,7 +540,7 @@
   },
   {
    "doc": "main",
-   "line": 1622,
+   "line": 1623,
    "flags": [
     {
      "file": "model/results/gap_results_v4.json",
@@ -623,7 +625,7 @@
   },
   {
    "doc": "main",
-   "line": 1673,
+   "line": 1674,
    "flags": [
     {
      "file": "supply/transformers/out/transformers_balance.json",
@@ -642,7 +644,7 @@
   },
   {
    "doc": "main",
-   "line": 1674,
+   "line": 1675,
    "flags": [
     {
      "file": "supply/money/out/backlog_check.json",
@@ -872,6 +874,25 @@
      "siblings": [
       "1.6",
       "2.3"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "rent",
+   "line": 226,
+   "flags": [
+    {
+     "file": "supply/dram/out/tool_price_check.json",
+     "path": "/cases/stored/price_2028/avg_2027_vs_3q26_p50",
+     "stored": "1.205",
+     "raw": "1.2047671066199657",
+     "decimals_shown": 2,
+     "shows": "1.21",
+     "raw_shows": "1.20",
+     "siblings": [
+      "0.83",
+      "0.98"
      ]
     }
    ]
@@ -1289,7 +1310,7 @@
   },
   {
    "doc": "report",
-   "line": 1741,
+   "line": 1743,
    "flags": [
     {
      "file": "supply/chains/out/chains_balance.json",
@@ -2209,6 +2230,38 @@
      "siblings": [
       "1.4",
       "1.5"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1871,
+   "flags": [
+    {
+     "file": "supply/dram/out/tool_price_check.json",
+     "path": "/cases/hbm_first_lost/by_elasticity/e0/price_2028/avg_2027_vs_3q26_p50",
+     "stored": "1.205",
+     "raw": "1.2047671066199657",
+     "decimals_shown": 2,
+     "shows": "1.21",
+     "raw_shows": "1.20",
+     "siblings": [
+      "1.18",
+      "1.40"
+     ]
+    },
+    {
+     "file": "supply/dram/out/tool_price_check.json",
+     "path": "/cases/hbm_first_delayed/by_elasticity/e0/price_2028/avg_2027_vs_3q26_p50",
+     "stored": "1.205",
+     "raw": "1.2047671066199657",
+     "decimals_shown": 2,
+     "shows": "1.21",
+     "raw_shows": "1.20",
+     "siblings": [
+      "1.18",
+      "1.40"
      ]
     }
    ]

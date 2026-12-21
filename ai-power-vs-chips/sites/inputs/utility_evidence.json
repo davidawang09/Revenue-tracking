@@ -5,11 +5,11 @@
   "PJM": {
    "kind": "dated",
    "kind_2028": "dated",
-   "note_2028": "The same filings give 2028: the utilities' summer peak rises by 8,157 MW from 2027 to 2028, about 10.9 GW of capacity at the model's peak use of 75%. PJM's review of 2026-12-18 can cut it.",
+   "note_2028": "The same filings give 2028: the utilities' summer peak rises by 8,157 MW from 2027 to 2028, about 10.9 GW of capacity at the model's peak use of 75%. PJM's preview of 2026-12-18 moved the data-center path earlier, not lower; its 2027 load forecast (posted by 2027-01-15) can still cut it.",
    "basis": "summer peak load, MW",
    "document": "Utilities' Large Load Adjustment requests for PJM's 2027 forecast (Load Analysis Subcommittee, 2026-09-29)",
    "text": "Utilities gave PJM their data-center load for 2027 and 2028. Nine filings give numbers by year. Most count only signed service agreements.",
-   "caveat": "AEP is more than half of the 2027 increase. Utilities cut near-term numbers a year ago: PPL cut its 2027 capacity by 75%, and Exelon cut its high-probability list from 19 GW to 12 GW. PJM reviews the requests on 2026-12-18.",
+   "caveat": "AEP is more than half of the 2027 increase. Utilities cut near-term numbers a year ago: PPL cut its 2027 capacity by 75%, and Exelon cut its high-probability list from 19 GW to 12 GW. PJM reviewed the requests on 2026-12-18; its 2027 load forecast (posted by 2027-01-15) gives the numbers that it accepts.",
    "utilities": [
     {
      "name": "Dominion (load-serving entity)",

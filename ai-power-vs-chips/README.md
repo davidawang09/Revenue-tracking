@@ -4754,6 +4754,126 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Stale numbers and past dates after WP108-WP126 (WP127; 2026-12-21)
+
+Result [E]: two shares and three dated texts were out of date, and all
+five are fixed. No call, stance or stored number of the call changes.
+
+- Stale shares (both from the WP109 re-run, commit 5285a21):
+  (1) supply tab, WS21 outside-view checks: "Our 2030 growth is below
+  SemiAnalysis's in 78% of runs" now says 77%
+  (`supply/money/out/money_balance.json`, ws21_2029_2030 /
+  outside_view_checks / p_spend_growth_below_sa / 2030: 0.776 to 0.774);
+  (2) rent tab, fiber makers: "about 47% of the rent of optical modules
+  and lasers" now says about 46.5% (`supply/rent/out/rent_balance.json`,
+  memo / fiber_makers / p50_against_optics_rent_now: 0.468 to 0.465, raw
+  0.464708; the store sits on a rounding edge, so the share shows one
+  more decimal).
+- Past dates: (3) the site ledger's PJM limits said "PJM reviews the
+  requests on 2026-12-18"; (4) its PJM 2028 note said "PJM's review of
+  2026-12-18 can cut it". Both texts are in
+  `sites/inputs/utility_evidence.json`. They now give the result (the
+  preview moved the data-center path earlier, not lower; WORKPLAN row 29
+  (a)) and the next step (PJM's 2027 load forecast, posted by
+  2027-01-15). (5) The trackers table said "(window closes 15 December)"
+  for PJM's 2029/30 auction; it now says "closed"
+  (`supply/trackers/inputs/trackers_inputs.json` and the supply tab).
+- Still ahead and correct today: the House vote on the export-control
+  package (21 December, US time); PJM's 2029/30 auction results (22
+  December); the Texas public meeting on the Abilene draft permits
+  (2026-12-21; look again after it, with row 29 (c)).
+
+How we tested [E]:
+- Base 0ed943b (the commit after WP107 and its rebuild check). To f46e5b6,
+  78 JSON files changed (15 new). Outside the check records
+  (`rebuild/out/rebuild_check.json`, `catalog/out/catalog.json`) each
+  change is a one-step move in the last shown digit, from WP109 (the tie
+  rule) or WP111 (raw run shares).
+- `docgen/stale_scan.py` on the WP126 exports of the five tabs (main to
+  line 1726), the report and the ledger as text: 975 stale renderings and
+  2,005 hits (main 512, supply 775, rent 74, recon 82, db 95, report 360,
+  ledger 107). Filters on the current value, on lines unchanged since
+  WP107, on file words and on sibling values did not separate the hits.
+  63 targeted checks (each changed leaf's old form near its own words)
+  found only other quantities with the same digits.
+- The share leaves whose shown percent moved (341): their whole-percent
+  forms (12 checks) found the two stale shares; their one-decimal forms
+  (124 forms, 211 hits) found only other quantities. `stale_scan.py`
+  keeps forms with three digits or more, so it cannot see "78%".
+- The new `docgen/share_move_scan.py` does this in one run. On the same
+  base and texts it reads 64 changed files (4 new; the check records and
+  the catalog are left out), finds 211 shares whose shown form moved, and
+  lists 279 hits with a score above 0 (750 with score 0 are counted, not
+  listed). The two stale shares are in its top ten (scores 4.0 and 3.0);
+  the other hits with a score of 2 or more are other quantities.
+- Past dates: the WP107 scan (a word of the future within 110 characters
+  of a date of 1-20 December) gave main 23, supply 11, rent 1, recon 2,
+  db 6, report 5 and ledger 23 candidates; one was out of date (4). A
+  second pass (a verb in the present tense in the same clause, and no
+  word of the past) found (3) and (5). The new `docgen/past_date_scan.py`
+  runs both passes: 65 candidates on the texts before the fixes, with all
+  three found.
+- The ledger and the trackers ran again (`sites/site_ledger.py`,
+  `supply/trackers/build_trackers.py`): only the five texts changed. The
+  summary report does not quote them, and it does not change.
+
+Checks [E]:
+- On the WP127 exports (supply, rent, main and DB edited): the call table
+  bad 0; the DB compare rows same 123, diff 16, bullets same 39, diff 3
+  (the accepted differences, with the same ids as in WP126); the rent
+  compare 34 lines (the fiber makers' paragraph is hand text); chart scan
+  (auto) 65 charts, no number, label or value hit; total scan ok 32,
+  rounding 24, explained 33, not a sum 25, by hand 0 (no change); edge
+  scan 1,188 edge shares in 73 files and 218 candidate lines (no change;
+  only the DB tab's line numbers moved, by two); chart edge check 65
+  charts, 0 findings, 2 acknowledged, 4 on watch.
+- Both new scans on the fixed texts: the share-move scan no longer lists
+  the two shares (its only new hits are in the DB tab's WP127 note, which
+  names the old values); the past-date scan gives 63 candidates (future
+  48, present 16) and no longer lists the three texts (the ledger's new
+  PJM 2028 note is still a candidate, for a word of the future near the
+  date, and it is correct).
+- Catalog problems 0 (71 assets, 404 files, 58 ledger rows); the audit
+  does not change.
+- The checks on f46e5b6 (WP126; row 144 (c)): the rebuild check ran 106
+  lines (one more: the WP126 line), 0 failed, and reached a fixed point
+  after 2 passes (122 steps, 3 loops, 102 in dependency order); it
+  changed no file. The raw-store check ran 102 lines, 0 failed: 106,333
+  stored numbers compared, 3,647 flags in 80 files (the new file is the
+  WP126 output), 97 doc candidates (2 more), 0 chart flags and 0 numbers
+  not rounded once. Both new doc candidates are chance matches: the
+  WP126 output stores the base path's 2027 average DRAM price index as
+  1.205 (raw 1.20477), and "1.21" sits on a rent-tab line of quarterly
+  prices and on a supply-tab line of facility-power ratios; the rent tab
+  shows that average as 1.20, as the raw value gives. The records are in
+  `rebuild/out/rebuild_check.*` and `rebuild/out/raw_check.*`, and the
+  DB tab's two check rows now give their counts.
+
+How to run (from `ai-power-vs-chips/`; both write to a scratch folder):
+
+```
+python3 -I docgen/share_move_scan.py <base_commit> <out_stem> main=<main.md>:<max line> supply=<supply.md> rent=<rent.md> recon=<recon.md> db=<db.md> report=report/ai_power_vs_chips_summary.html ledger=report/site_ledger_2027.html
+python3 -I docgen/past_date_scan.py <today YYYY-MM-DD> <days> <out_stem> main=<main.md>:<max line> supply=<supply.md> rent=<rent.md> recon=<recon.md> db=<db.md> report=report/ai_power_vs_chips_summary.html ledger=report/site_ledger_2027.html
+```
+
+Open: (a) look again at the dated items after their day: the House vote,
+PJM's 2029/30 auction (22 December) and the Abilene meeting (with row 29
+(c), from 2026-12-22); (b) run both new scans after each batch of output
+changes, with the commit of the last scan as the base; (c) the rebuild
+check and the raw-store check after this commit (row 120 (a)).
+
+Files: `docgen/share_move_scan.py` and `docgen/past_date_scan.py` (new),
+`sites/inputs/utility_evidence.json`, `sites/out/site_ledger.json`,
+`report/site_ledger_2027.html`,
+`supply/trackers/inputs/trackers_inputs.json`,
+`supply/trackers/out/trackers.json` and `trackers_table.md`,
+`rebuild/out/rebuild_check.json` and `.md` and
+`rebuild/out/raw_check.json` and `.md` (the f46e5b6 records),
+`rebuild/out/edge_scan.json` and `.md`, `catalog/out/`, `README.md` (this
+section and one row of the Files table), `WORKPLAN.md` (row 145); doc
+supply (two cells), rent (one paragraph), main (the 126th change log), DB
+(dated WP127 update; the check rows' counts).
+
 ### The 2028 DRAM price response to the chip-tool slip (WP126; 2026-12-21)
 
 Result [E]: WP125 kept the 2027-2028 memory prices on their
@@ -15841,6 +15961,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/check_call_table.py`, `docgen/stale_scan.py` | Checks of the doc against the outputs, on markdown exports of the tabs: the cells of "The call in numbers" on the main tab ("bad 0" when they match), and the numbers in a tab that match an output value of an earlier commit but not the value now (a list for a hand check; WP66) |
 | `docgen/total_scan.py` | Check of the doc's tables against themselves (WP107), on markdown exports of the tabs and the report's HTML: each total row against the sum of the rows above it as shown (the middle value of a low-mid-high cell), in five classes (ok, rounding, explained, notsum, hand); a "Totals." note or a word in the header, the total row or the text near the table explains a gap; exit 1 while a hand item is left |
 | `docgen/chart_scan.py`, `docgen/charts_manifest.json` | Check of the doc's charts against the outputs (WP103, WP104): the manifest lists every chart and diagram in the doc (tab, widget, embed, title), the repo files its numbers come from and the workstream that last checked it (hand-kept, one chart per line); the scan lists the charts whose sources changed since that check and, with the listed charts' code saved as files, the numbers in a chart that match an old value but not the value now (a list for a hand check); with markdown exports of the tabs, each model version that a chart's caption or code names other than the manifest's "model_version" and the chart's "labels_ok", and each caption it cannot find; with the code saved, each number with decimals in a chart's data that its listed sources do not hold, after the chart's "values_ok" (WP104) |
+| `docgen/share_move_scan.py`, `docgen/past_date_scan.py` | Checks of the doc text (WP127), on markdown exports of the tabs, the report's HTML and the site ledger's HTML; both write to a scratch folder: the stored shares whose shown percent moved since a base commit (inputs included; the check records and the catalog left out) and the lines that may still show the old form, ranked by the words of each share's path; and text that speaks of a past date as if it were still ahead (a word of the future within 110 characters of the date, or a verb in the present tense in the same clause with no word of the past) |
 | `report/` | `ai_power_vs_chips_summary.html` and `ai_power_vs_chips_summary.pdf`: the summary report as of 2026-12-18 (gap model v4.11, with the test against outside reports, the decision page and the views by world). `site_ledger_2027.html`: the evidence for the model's 2027 and 2028 power switched on (grades, utility documents, permits) and the named-site ledger |
 | `model/gap_model_v1.py` | Version 1 (2026-12-06) |
 | `model/gap_model_v2.py` | Version 2 (2026-12-08): SemiAnalysis's Nov 13 chip cut, faster BTM ramp, scenarios with common random numbers |

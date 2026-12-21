@@ -24,7 +24,7 @@
   },
   {
    "doc": "db",
-   "lines_read": 448,
+   "lines_read": 450,
    "max_line": null
   },
   {
@@ -136,7 +136,7 @@
  "candidates": [
   {
    "doc": "db",
-   "line": 77,
+   "line": 79,
    "matches": [
     {
      "rule": "series",
@@ -175,7 +175,7 @@
   },
   {
    "doc": "db",
-   "line": 85,
+   "line": 87,
    "matches": [
     {
      "rule": "range",
@@ -196,7 +196,7 @@
   },
   {
    "doc": "db",
-   "line": 175,
+   "line": 177,
    "matches": [
     {
      "rule": "series",
@@ -213,7 +213,7 @@
   },
   {
    "doc": "db",
-   "line": 249,
+   "line": 251,
    "matches": [
     {
      "rule": "series",
@@ -263,7 +263,7 @@
   },
   {
    "doc": "db",
-   "line": 330,
+   "line": 332,
    "matches": [
     {
      "rule": "series",
@@ -280,7 +280,7 @@
   },
   {
    "doc": "db",
-   "line": 356,
+   "line": 358,
    "matches": [
     {
      "rule": "series",
@@ -367,40 +367,6 @@
   },
   {
    "doc": "db",
-   "line": 357,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 358,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 359,
    "matches": [
     {
@@ -436,6 +402,40 @@
   {
    "doc": "db",
    "line": 361,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 362,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 363,
    "matches": [
     {
      "rule": "series",
@@ -485,40 +485,6 @@
   },
   {
    "doc": "db",
-   "line": 404,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "gov/out/eia_pipeline.json",
-     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
-     "stored": "0.115",
-     "whole_percent": "11%",
-     "how": "rounded down",
-     "rule_shows": "11.5%",
-     "varies": "/by_status",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 405,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "gov/out/eia_pipeline.json",
-     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
-     "stored": "0.115",
-     "whole_percent": "11%",
-     "how": "rounded down",
-     "rule_shows": "11.5%",
-     "varies": "/by_status",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 406,
    "matches": [
     {
@@ -537,6 +503,40 @@
   {
    "doc": "db",
    "line": 407,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "gov/out/eia_pipeline.json",
+     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
+     "stored": "0.115",
+     "whole_percent": "11%",
+     "how": "rounded down",
+     "rule_shows": "11.5%",
+     "varies": "/by_status",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 408,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "gov/out/eia_pipeline.json",
+     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
+     "stored": "0.115",
+     "whole_percent": "11%",
+     "how": "rounded down",
+     "rule_shows": "11.5%",
+     "varies": "/by_status",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 409,
    "matches": [
     {
      "rule": "series",

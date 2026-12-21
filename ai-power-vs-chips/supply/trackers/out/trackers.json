@@ -63,7 +63,7 @@
    "group": "power",
    "date": "2026-12-22",
    "day": 4,
-   "covers": "PJM 2029/30 auction results (window closes 15 December)",
+   "covers": "PJM 2029/30 auction results (window closed 15 December)",
    "label": "E"
   },
   {
@@ -519,7 +519,7 @@
     },
     {
      "date": "2026-12-22",
-     "covers": "PJM 2029/30 auction results (window closes 15 December)",
+     "covers": "PJM 2029/30 auction results (window closed 15 December)",
      "label": "E"
     },
     {
@@ -545,7 +545,7 @@
    "latest": "ERCOT restarted energizations for verified base load on 16 December (stopped since 3 August for loads of 75 MW or more): 208 loads (72.8 GW) qualify as base load, 48.3 GW of it not yet on; the PUC gave no order on 17 December. ERCOT's data-center report (10 December): 429 sites ask for about 177 GW; two-thirds have no end-use customer under contract. PJM 2028/29 cleared at the $325/MW-day cap, 6,831 MW short; the 2029/30 auction window closed 15 December",
    "next": {
     "date": "2026-12-22",
-    "covers": "PJM 2029/30 auction results (window closes 15 December)",
+    "covers": "PJM 2029/30 auction results (window closed 15 December)",
     "label": "E"
    }
   },

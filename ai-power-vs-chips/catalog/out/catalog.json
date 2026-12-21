@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 656515,
+   "bytes": 656797,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -193,7 +193,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 150447,
+   "bytes": 150629,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 22,
     "sites/inputs/onsite_permits.json::rows": 25,
@@ -2774,11 +2774,11 @@
     }
    ],
    "n_files": 5,
-   "bytes": 202540,
+   "bytes": 206215,
    "record_counts": {
-    "rebuild/out/rebuild_check.json::steps": 121,
+    "rebuild/out/rebuild_check.json::steps": 122,
     "rebuild/out/rebuild_check.json::loops": 3,
-    "rebuild/out/rebuild_check.json::dependency_order": 101
+    "rebuild/out/rebuild_check.json::dependency_order": 102
    },
    "last_commit": "2026-12-21",
    "access_check": null
@@ -2954,10 +2954,10 @@
     }
    ],
    "n_files": 7,
-   "bytes": 421413,
+   "bytes": 422984,
    "record_counts": {
-    "rebuild/out/raw_check.json::flags_by_file": 79,
-    "rebuild/out/raw_check.json::doc_candidates": 95,
+    "rebuild/out/raw_check.json::flags_by_file": 80,
+    "rebuild/out/raw_check.json::doc_candidates": 97,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
     "rebuild/out/edge_scan.json::candidates": 218
    },
