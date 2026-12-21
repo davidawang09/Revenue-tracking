@@ -330,13 +330,14 @@
   {
    "id": "ga_ge_sb",
    "item": "Ban on US-bound gallium, germanium, antimony and superhard materials (December 2024)",
-   "status": "Suspended to 2027-01-27 (extended 2026-11-24); the metals stay on the dual-use list",
+   "status": "Suspended to 2027-01-27 (extended 2026-11-24); the metals stay on the dual-use list; in November 2026 the first US-bound gallium since June 2023 shipped (505 kg, about 2% of 2025 US imports)",
    "deadline": "2027-01-27",
    "links": "Gallium: GaN power stages (800 V DC gear, server power), GaAs and InGaAs parts in optics. Germanium: optical fiber (GeCl4), SiGe. Antimony: flame retardants",
-   "our_read": "Small tonnage per GW, but no short-run substitute for gallium and germanium; a ban hits US makers of optics and power parts, not chips made in Taiwan or Korea [I]",
+   "our_read": "Small tonnage per GW, but no short-run substitute for gallium and germanium; a ban hits US makers of optics and power parts, not chips made in Taiwan or Korea; the November shipment shows that licenses can flow, so far at a small volume; planned supply outside China (METLEN 50 t a year by 2028, ATALCO up to 50 t a year) is large next to US imports of about 25 t in 2025, but METLEN says demand is already several times its target [I]",
    "label": "[F, secondary] / [I]",
    "sources": [
-    "mofcom_gagesb"
+    "mofcom_gagesb",
+    "ga_us_nov2026"
    ]
   }
  ],
@@ -497,6 +498,7 @@
   "ferc_imm_denial",
   "ferc_pjm_iras_order",
   "ferc_show_cause",
+  "ga_us_nov2026",
   "gev_yttrium",
   "hanmi_hybrid",
   "kyber_slip",

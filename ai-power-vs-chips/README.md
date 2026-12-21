@@ -4754,6 +4754,67 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### China's first US-bound gallium since June 2023 (WP128; 2026-12-21)
+
+Result [E]: the screen row on China's ban on US-bound gallium, germanium
+and antimony gains a new fact and a supply view. No call, stance or
+stored number of the call changes. The gap model has no input for
+China's mineral controls, and the screen's four moratorium cases, run
+again, give the same numbers.
+
+What we added [F, secondary] (TrendForce, 21 December 2026, citing
+Reuters, China's customs data and the USGS):
+- November 2026: 505 kg of gallium shipped to the US, the first since
+  June 2023. China's gallium exports to all places rose 783% from
+  October, to 7.509 t, the most since December 2025.
+- The 505 kg is about 2% of the some 25 t of gallium metal that the US
+  imported in 2025. Canada and Japan gave half of US gallium metal
+  imports in 2021-2024, China 18% and Germany 16%. Integrated circuits
+  used 73% of US gallium in 2025, optoelectronic devices 26%.
+- Planned supply outside China: METLEN (Greece), 50 t a year by 2028,
+  with demand from possible buyers several times that; ATALCO
+  (Louisiana), up to 50 t a year; Korea Zinc, gallium and germanium in
+  Korea and at a planned refinery in Tennessee.
+
+What it means [I]: licenses for US-bound gallium can now flow, but 505 kg
+is a first shipment, not a supply line. A lapse on 27 January 2027 is a
+little less likely, and its effect does not change: it hits US makers of
+GaN power parts and optics, not chips made in Taiwan or Korea. The
+planned plants are large next to US imports, but METLEN's demand already
+runs at several times its target and buyers outside the US compete for
+the metal. So a lapse in 2027 still has no near-term substitute; new
+supply can ease it from 2028, if the plants come on time.
+
+Where: `supply/screen/inputs/screen_inputs.json` (new source
+`ga_us_nov2026`; the row's status and our read), `supply/screen/out/`
+(screen.json and screen_table.md; text only), the summary report's
+bullet on China's mineral deadlines and its source note
+(`docgen/gen_summary_report.py`; HTML and PDF), and the doc: the supply
+tab's minerals row, signposts and sources, the main tab's signposts row
+and its 127th change log, and the database tab (WP128 update; the
+screen asset now counts 65 sources).
+
+Checks [E]: the screen ran again (80 s); only the row's text and its
+sources changed. The rent model and the audit ran again with no change;
+the catalog has 0 problems (71 assets, 404 files, 58 ledger rows). On
+the WP128 exports: call table 0 bad cells; DB compare rows same 123 /
+diff 16, bullets same 39 / diff 3 (the accepted differences, the same
+19 ids); rent compare 34 lines (no change); total scan ok 32, rounding
+24, explained 33, not a sum 25, by hand 0; chart scan 65 charts, no
+hit; edge scan 1,188 edge shares in 73 files and 218 candidate lines (no
+change; DB lines shift by 2); chart edge 0 findings; share-move scan
+from f1a665b: 0 moves; past-date scan: the same 63 lines. The report
+PDF has 86 pages, as before.
+
+How to run: as WP33 (`python3 -I supply/screen/build_screen.py`), then
+`docgen/gen_summary_report.py` and the PDF, then the catalog, rent,
+catalog and audit.
+
+Open: (a) China's decisions by 10 January 2027 (rare earths) and 27
+January 2027 (gallium, germanium, antimony), and its customs data for
+December (late January); (b) the rebuild and raw-store checks on the
+WP128 commit.
+
 ### Stale numbers and past dates after WP108-WP126 (WP127; 2026-12-21)
 
 Result [E]: two shares and three dated texts were out of date, and all

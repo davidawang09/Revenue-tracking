@@ -136,7 +136,7 @@
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-21",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -200,7 +200,7 @@
     "sites/inputs/utility_evidence.json::cross_checks": 3,
     "sites/inputs/extra_sites.json::sites": 2
    },
-   "last_commit": "2026-12-19",
+   "last_commit": "2026-12-21",
    "access_check": null
   },
   {
@@ -1871,7 +1871,7 @@
     "supply/trackers/out/trackers.json::trackers": 13,
     "supply/trackers/out/trackers.json::calendar": 32
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-21",
    "access_check": null
   },
   {
@@ -3820,12 +3820,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 135535,
+   "bytes": 137871,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
     "supply/screen/out/screen.json::screen": 14,
-    "supply/screen/inputs/screen_inputs.json::_sources": 64
+    "supply/screen/inputs/screen_inputs.json::_sources": 65
    },
    "last_commit": "2026-12-21",
    "access_check": null
