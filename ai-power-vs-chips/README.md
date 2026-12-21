@@ -4754,6 +4754,273 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### End-seed check: the seed noise at the links' ends (WP121; 2026-12-21)
+
+Result [I]: at the two ends of the links' ranges that the book-links check
+uses (WP120), the random draws move the call about as little as they do at
+the stored links. We ran the gap model and the reconciliation with the
+seed check's ten seeds and the model's own seed at both ends: 22 runs. No
+share of the call table crosses one half on any seed. A seed moves a
+call-table share by 0.27 points or less in 2026-2028 (0.27 at the stored
+links) and by 0.30 points or less in 2029-2030 (0.23); with outside views
+weighted in, by 0.16 points or less (0.12) and by 0.21 points or less
+(0.09). A seed moves a GW number of the call table by 0.1 GW or less as
+shown; against the stored numbers, the 22 runs move one by 0.4 GW or less,
+as the pair-links runs do (usable power in 2028 at the wide end: 41.0 GW
+against 41.4 GW). No stored number changes.
+
+The ends [E] (as in WP120):
+- narrow (cp0.7_year0.5): chip-power link 0.7, year-to-year link 0.5,
+  grid-on-site link 0.09 as stored; the base model's highest 2028 share
+  in the pair-links grid (99%) and the narrowest spread of the gap;
+- wide (cp0_go0.6): chip-power link 0, year-to-year link 0.7 as stored,
+  grid-on-site link 0.6; the lowest 2028 share (86%) and one of the
+  widest spreads.
+
+The tool [E]: `rebuild/end_seed_check.py <work_dir> [--jobs N]` uses the
+link check's copy of the gap model and its runner, the seed check's
+seeds, reader and display rules, and the two settings of the book-links
+check, which it takes from the pair-links record. The own seed must give
+the pair-links numbers at both ends exactly, and every store must round
+from its raw value; if not, the check stops (exit 1). It writes
+`rebuild/out/end_seed_check.json` and `rebuild/out/end_seed_check.md`
+(ASCII). The 22 runs took 16 minutes (935 s) with `--jobs 2`, while the
+book-links run used two more cores.
+
+Bands [E] (chips are the limit; shown values over the 24 pair-links runs
+and the 20 seed runs here; the pair-links band in brackets where it
+differs):
+- base model: 2026 3-9%, 2027 65-77%, 2028 85.5-99% (86-99%), 2029
+  85-94%, 2030 79-89%;
+- the model's own weights: 2-7.5%, 60-68%, 83-98%, 83-93%, 76-86%
+  (76.5-86%);
+- outside views weighted in: 5-9%, 45-46%, 55-59%, 57-60%, 54-56%.
+
+Noise [E]: a call-table share's seed move at an end, over its seed noise
+at the stored links, is 0.99 times at the median and 2.40 times at most
+(30 pairs: 15 shares at two ends; the largest is the reconciled 2029
+share at the wide end, 0.21 points against 0.09). Of the 107 numbers, 12
+(narrow) and 20 (wide) move more than their noise at the stored links in
+2026-2028, and 15 and 21 in 2029-2030; 64 of these 68 moves exceed it by
+one unit of the stored value or less (0.1 GW or 0.1 points), the other
+four by 0.2. Of the 37 call-table numbers, 18 show the same value on
+every seed at each end. For 14 call-table numbers the mean of the eleven
+seeds shows another value than the own seed, by one unit in the last
+place shown (for example, the reconciled 2027 share at the narrow end:
+45.5% on the own seed, 45% as the mean).
+
+Reading [I]: the moves of WP119 are the links' moves, not seed noise.
+The links move the model's shares by up to 8.2 points; at the ends, the
+seeds move them by 0.3 points or less, as at the stored links. The call
+holds on every seed at both ends, and the bands widen by half a point at
+most (the 2028 base model and the 2030 own weights, at their lower ends).
+No call changes, and the conviction does not change.
+
+Checks [E]:
+- The end-seed check: the own seed gives the pair-links numbers at both
+  ends exactly; every store rounds once from its raw value; 0 shares of
+  the call table cross one half on any seed; 935 seconds with
+  `--jobs 2`.
+- The doc, report and scan checks of this commit are those of WP120
+  (below).
+
+Open: (a) run the end-seed check again after a change to the gap model's
+draws, inputs or code, or to the pair-links record (row 139 (a)); (b) the
+rebuild check and the raw-store check after this commit (row 120 (a)).
+
+Files: `rebuild/end_seed_check.py` (committed with the WP120 tool, before
+its run), `rebuild/out/end_seed_check.json`, `rebuild/out/end_seed_check.md`,
+`catalog/registry.json` (asset end_seed_check), `catalog/out/`,
+`docgen/gen_summary_report.py`, `report/ai_power_vs_chips_summary.html`
+and `.pdf` (a row in the section 8 table); doc main (Method, Model item
+11; the 120th change log), DB tab (the end_seed_check row and note; the
+dated WP120 and WP121 update).
+
+### Book-links check: credit, rent and the book at the links' ends (WP120; 2026-12-21)
+
+Result [I]: at the two ends of the links' ranges, the call and the book
+do not change; the cost of idle capacity moves with the spread of the
+gap, and so does the guide sum that turns 2028. We ran every line of the
+README run block again at each end, on the model's own seed, in git
+worktrees of commit 5965123: the gap model, the site scripts, credit,
+rent, the name checks, the book, the guide reading and the guide book.
+No name of the book changes its group at a 10% hurdle; the counts that
+clear at 8-12% and the names that hold at every hurdle stay; no return
+moves by more than 0.10 points. The rent pool's P50 moves by $1.6B or
+less. With outside views weighted in, idle capacity costs $71B a year in
+2028 as stored and $64-79B at the ends; the base model's cost is $40B as
+stored and $30-51B at the ends. The January guide sum that turns 2028 to
+power is $1,212B as stored and $1,191-1,359B at the ends.
+
+The ends [E] (as in the pair-links check, WP119):
+- narrow (cp0.7_year0.5): chip-power link 0.7, year-to-year link 0.5,
+  grid-on-site link 0.09 as stored; the base model's highest 2028 share
+  in the pair-links grid (99%) and the narrowest spread of the gap;
+- wide (cp0_go0.6): chip-power link 0, year-to-year link 0.7 as stored,
+  grid-on-site link 0.6; the lowest 2028 share (86%) and one of the
+  widest spreads.
+
+The tool [E]: `rebuild/book_links_check.py <work_dir> [--jobs N]
+[--prepare | --compare] <data folder maps>` makes a git worktree of the
+commit for each end, writes the three links into its gap model (the link
+check's lines, with the values in place) and runs the rebuild check there
+(`rebuild/rebuild_check.py`: every line of the run block, pass after pass
+to a fixed point, so the loops through the labor, memory and money scripts
+settle at the new links). `--compare` reads each worktree against the
+same commit (`git show` in the worktree): the rebuild, the call (the seed
+check's 107 numbers, which must equal the pair-links run's), the call
+table's on-time rows (read as `rebuild/ontime_check.py` reads them), the
+gap's spread, credit, rent, the book, the guide reading and the guide
+book. A failed line is run once more alone for its last error line. It
+writes `rebuild/out/book_links_check.json` and `.md`. The two ends ran
+with `--jobs 2` in 86.4 and 86.6 minutes; the compare takes a second. It
+must run before the next commit, as it reads the pair-links record and
+the on-time reader from this folder and checks that the worktrees are
+at this folder's commit.
+
+A fix it needed [E]: `recon/capex_guide_reading.py` asserted that
+reading B never turns 2027. At the ends it does, so the script now
+records the turn, prints it and names the chip-power link it ran with;
+at the stored links its outputs are byte-identical (commit 5965123,
+before the run).
+
+Rebuild [E]: at each end 101 lines ran in three passes to a fixed point
+(82 files changed at the narrow end, 84 at the wide end; the gap model ran
+twice). Pass 2 re-ran 55 lines: the loop of the money, labor, gap and
+memory scripts and the lines after the gap model that read them; pass 3
+ran 3 lines (labor and the catalog twice) and changed nothing. One line
+failed at both ends, as expected: the summary report's generator (line
+114) stops on its guard for the guide reading ("WP98 text assumes reading
+B turns 2028 but never 2027"), as reading B turns 2027 at the ends. Its
+text is written for the stored links.
+
+The call [E]: at both ends all 107 numbers equal the pair-links run's, so
+the loops do not move the model. On-time rows (mid case; as the doc shows
+them): power at on-time base rates moves by 0.3 GW or less (2028 high
+case at the wide end, 36.6 to 36.3 GW); chips are the limit at on-time
+base rates in 15% of runs in 2027 as stored, 9% (narrow) and 21% (wide),
+and in 70%, 77% and 65% in 2028; the back-test rates move from 8% to 4%
+and 14%, and from 68% to 74.5% and 64%. Each stays on its side of one
+half. The simple break-even moves by 0.1 GW or less (2028, 26.8 to 26.9
+at the narrow end); the break-even at which chips are the limit in half
+the runs is 27.9 GW as stored and 28.0 and 27.9 GW at the ends.
+
+The gap's spread [E] (P10 to P90 width, GW; stored, narrow, wide): 2027
+17.0, 13.3, 22.4; 2028 23.9, 16.1, 31.0; 2030 35.5, 32.8, 42.6.
+
+Credit [E] (expected cost of idle capacity, $B a year; stored, narrow,
+wide; the mean from the six-decimal group means, rounded once):
+- outside views weighted in: 2027 45, 44, 48; 2028 71, 64, 79; 2030 111,
+  97, 123;
+- the base model: 2028 40, 30, 51; 2030 57, 43, 72;
+- the outside views alone 2028: 98.8, 95.0, 103.2; equal weights: 84.7,
+  80.2, 89.8;
+- the chance of more than 20 GW of idle chips at the end of 2028, outside
+  views weighted in: 24%, 21%, 28%; of idle power: 16%, 12%, 19%; at the
+  end of 2030: chips 33.5%, 30%, 36%; power 36.5%, 36%, 37%;
+- at on-time base rates (mid case), the mean idle-chip cost: 2027
+  $61.37B, $60.68B, $62.43B; 2028 $76.65B, $71.52B, $82.15B.
+
+Rent [E]: the pool's P50 in 2028 is $1,176.4B as stored, $1,176.4B and
+$1,176.3B at the ends; with outside views $1,234.3B, $1,234.7B and
+$1,233.8B. The largest move of any year is $1.6B (2030, outside views,
+narrow: $1,185.3B to $1,186.9B). Nvidia's 2028 rent moves from $138.3B
+to $138.7B and $137.9B.
+
+The book [E]: no group changes at 10%; the band counts at 8-12% (5, 4,
+4, 2, 1 clear) and the four names that hold at every hurdle (NRG,
+Micron, Constellation, Vertiv) stay. The largest move of a return is
+0.10 points (Broadcom, weighted over the worlds with the rent kept,
+10.12% to 10.22%, narrow) and 0.07 points at the wide end (to 10.05%).
+Micron's base-path return with no rent after the path moves from 4.58%
+to 4.51% (narrow). Micron's weighted crossing of the 10% hurdle stays at
+$1,174-1,175B of guide sum.
+
+The guide reading [E] (stored; narrow; wide; $B):
+- reading A (the guide moves chips only): 2027 turns to chips at
+  1,033 or less (1,038; 1,017); 2028 turns to power at 1,212 or more
+  (1,359; 1,191); at the world level 1,244 (1,282; 1,227);
+- reading B (a weak guide also slows the power build): 2028 turns at
+  1,227 (1,238, but the share is back above one half by $1,400B;
+  1,184). 2027 does not turn as stored (41% to 49.6% from $800B
+  to $1,500B). At the narrow end chips are the limit in at least half the
+  weighted runs only on the rows from $1,105B to $1,210B (the share
+  peaks at 52.3% at $1,165B); at the wide end at $1,019B or less (62.6%
+  at $800B). 2029 turns at 1,350 (1,423; 1,195), 2030 at 1,172 (1,188;
+  1,152).
+- the guide book: at the narrow end its order check fails (the 2028
+  turn, $1,359B, is above the ample signpost of $1,225B); at the wide end
+  no check fails.
+
+Reading [I]: the links do not move the call, the book or the rent; they
+move the size of the credit loss and the guide sum that turns 2028. Read
+the credit cost of idle capacity in 2028 as $64-79B a year (a stored
+$71B), and the chance of 20 GW of idle chips at the end of 2028 as
+21-28%. The 2027 guide turn moves by $16B or less. The 2028 turn rests on
+the chip-power link: with a strong link the guides must reach about
+$1,360B, and a sum at the ample signpost does not turn 2028. So a
+January guide sum between about $1,190B and $1,360B is not a clear
+signal for 2028. With reading B, 2027 can turn at both ends; with a
+strong link only in a narrow band of sums. No call changes, and the
+conviction does not change.
+
+Not checked: other seeds at these links for the whole run order (the
+end-seed check, WP121, covers the gap model and the reconciliation); the
+four other links (WP118) moved with these; the side runs that are not in
+the run block.
+
+Checks [E]:
+- The book-links check: 2 ends, 3 passes each to a fixed point, 107 of
+  107 call numbers equal to the pair-links runs at both ends, the
+  expected failure of line 114 at both ends, no group or band change;
+  86.4 and 86.6 minutes with `--jobs 2`.
+- Rebuild check on 048e4a5 (WP119) in a worktree: 102 lines, 0 failed,
+  two passes, a fixed point (47.1 minutes); it changes one file, the
+  catalog. Raw-store check on 048e4a5 in a worktree: 98 lines, 0 failed,
+  48.7 minutes, 103,504 numbers compared, 3,511 flags in 76 files, 95 doc
+  candidate lines (the 94 of WP119 and one new: the report's note on how
+  to read the call, where 2.8 points, the largest reconciled move in any
+  pair-links run, matches a chains-balance value of 2.75 by chance), 0
+  chart flags, 0 stores not rounded once. Both records were committed
+  with 5965123.
+- On the WP120 exports of the five tabs (main, recon and DB edited;
+  supply and rent as in WP119): the call table bad 0; the DB compare rows
+  same 123, diff 16, bullets same 39, diff 3 (the accepted differences;
+  the two new rows and notes match the generator; the raw_check row gave
+  94 doc candidates, the record of its run on 048e4a5 gives 95, and the
+  tab now says 95); the rent compare gives the same output as on the
+  WP119 export; chart scan (auto) 65 charts, 29 changed sources, no
+  number, label or value hit; total scan ok 32, rounding 24, explained
+  33, not a sum 25, by hand 0; edge scan 1,141 edge shares in 69 files
+  and 207 candidate lines (204 before; the three new lines give 21-28%
+  for the chance of more than 20 GW of idle chips at the end of 2028, in
+  the main tab's credit bullet and Method item 11 and in the report,
+  where 28% is the wide end's 0.276 and matches an unrelated stored
+  share of 0.285 by chance); chart edge check 65 charts, 0 findings, 2
+  acknowledged, 4 on watch.
+- Catalog problems 0 (71 assets, 392 files); the rent and audit runs do
+  not change; the summary report changes in section 8 (a row in the
+  table of the model's own choices and a paragraph on credit, rent and
+  the book at the links' ends), in section 9 (a sentence on reading B)
+  and in the asset count; the PDF has 0 console errors and no phone
+  overflow.
+
+Open: (a) run the book-links check again after a change to the gap
+model's draws, inputs or code, or to the run block (row 138 (a)); (b) the
+rebuild check and the raw-store check after this commit (row 120 (a)).
+
+Files: `rebuild/book_links_check.py`, `rebuild/out/book_links_check.json`,
+`rebuild/out/book_links_check.md`, `catalog/registry.json` (asset
+book_links_check), `catalog/out/`, `docgen/gen_summary_report.py`,
+`report/ai_power_vs_chips_summary.html` and `.pdf` (section 8: a
+paragraph on credit, rent and the book at the links' ends; section 9: a
+sentence on reading B at the links' ends; 71 assets in 392 files); doc
+main (Method, Model items 10 and 11; credit; the decision page, the
+paragraph on the capex guides and the reading rule; the 120th change
+log), reconciliation (section 6), DB tab (bottom line, a dated WP120 and
+WP121 update, the book_links_check row and note; the raw_check row's
+count of doc lines).
+
 ### Pair-links check: the three main links moved together (WP119; 2026-12-20)
 
 Result [I]: the chip-power, year-to-year and grid-on-site links of the
@@ -15383,6 +15650,30 @@ and no share of the call table to cross one half:
 
 ```
 python3 -I rebuild/pair_links_check.py <work_dir> --jobs 2
+```
+
+The book-links check (WP120; about 87 minutes with two jobs, as each end
+runs the whole block; a scratch folder outside the repo) runs every line of
+this run block again, in git worktrees of the last commit, at the two ends
+of the links' ranges in the pair-links check. It takes the data folder
+maps of the rebuild check. Expect each end's call to equal the pair-links
+run's, no name of the book to change its group at 10%, and the summary
+report's generator to stop at both ends on its guard for the guide reading
+(reading B turns 2027 there); `--compare` redoes the record from the
+worktrees:
+
+```
+python3 -I rebuild/book_links_check.py <work_dir> --jobs 2 <data folder maps>
+```
+
+The end-seed check (WP121; about 16 minutes with two jobs; a scratch
+folder outside the repo) runs the gap model and the reconciliation with
+the seed check's ten seeds at the same two ends. Expect the model's own
+seed to give the pair-links numbers at both ends exactly, and no share of
+the call table to cross one half on any seed:
+
+```
+python3 -I rebuild/end_seed_check.py <work_dir> --jobs 2
 ```
 
 The PDFs (PJM utility notes, MISO forecast, ERCOT and PUC filings) are read by

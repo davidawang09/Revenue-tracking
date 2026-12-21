@@ -23,12 +23,15 @@ through the labor, memory and money scripts settle at the new links. Then it com
 same commit's outputs:
   - the files that changed, and the lines that ran again in later passes;
   - the call: the 107 numbers of the seed check, which equal the pair-links run's if the loops do not move the model;
+  - the call table's on-time rows and break-evens, read as the on-time check reads them (rebuild/ontime_check.py);
   - the spread of the gap (P10 to P90) by year;
   - credit: the expected cost of idle chips and idle power by year, and the orders deferred by world;
   - rent: the pool's P50 by year, in the base and the reconciled views;
   - the book: each name's return with no rent after the path (k0) and with the rent kept (kept), on our path, by
     world and weighted; its group at the 10% hurdle; the group counts at 8-12%;
-  - the guide sums that turn 2027 and 2028, and the guide book's crossings.
+  - the guide sums that turn 2027 and 2028, reading B's 2027 rows at or above one half, and the guide book's
+    crossings and failed checks;
+  - a failed line, run once more alone for its last error line.
 A move is the difference of two stored values. The check does not test other seeds or other links.
 
 Usage (from ai-power-vs-chips/):
@@ -64,6 +67,7 @@ def _load(name, rel):
 PL = _load("pair_links_check", "rebuild/pair_links_check.py")   # the grid of runs (keys, links and k)
 LC = PL.LC                                                       # the lines that the link check patches
 SC = PL.SC                                                       # numbers(): the seed check's 107 numbers
+OC = _load("ontime_check", "rebuild/ontime_check.py")            # read_run(): the call table's on-time rows
 PAIR_REC = "rebuild/out/pair_links_check.json"
 INPUTS = "rebuild/inputs/rebuild_inputs.json"
 MODEL = "model/gap_model_v4.py"
@@ -205,6 +209,21 @@ def compare(s, proj, pair_rows):
                        "gap_model_runs": sum(1 for st in rb["steps"] if st.get("script") == MODEL
                                              for _ in st["runs"]),
                        "reran_in_later_passes": reran}}
+    # a failed line: run it once more alone in the worktree for its last error line (the rebuild record keeps no
+    # error text); a line with a placeholder is not run again
+    failed = []
+    for st in rb["steps"]:
+        bad = [r["pass"] for r in st.get("runs", []) if r.get("exit") not in (0, None)]
+        if not bad:
+            continue
+        again = None
+        if "<" not in st["line"] and st["line"].startswith("python3 "):
+            p = subprocess.run([sys.executable] + st["line"].split()[1:], cwd=proj, capture_output=True, text=True,
+                               encoding="utf-8")
+            err = [ln.strip() for ln in (p.stderr or "").split("\n") if ln.strip()]
+            again = {"exit": p.returncode, "last_error_line": err[-1] if err else None}
+        failed.append({"n": st["n"], "script": st.get("script"), "failed_in_passes": bad, "run_again": again})
+    out["rebuild"]["failed_lines"] = failed
     # the call: the seed check's numbers against the pair-links run
     g0, g1, r0, r1 = head(GAP), now(GAP), head(RECON), now(RECON)
     n0, n1 = SC.numbers(g0, r0), SC.numbers(g1, r1)
@@ -223,6 +242,24 @@ def compare(s, proj, pair_rows):
     out["call"] = {"numbers": len(n1), "equal_to_pair_links": same, "differ": diffs[:20], "moves": call}
     base0 = {str(b["year"]): b for b in g0["base"]}
     base1 = {str(b["year"]): b for b in g1["base"]}
+    # the call table's on-time rows and break-evens, read as the on-time check reads them (rebuild/ontime_check.py):
+    # copies of the four files it reads, named as its run folders name them, in <work_dir>
+    ot = {}
+    for side, read in (("commit", lambda p: git(proj, "show", "HEAD:./" + p)),
+                       ("run", lambda p: open(os.path.join(proj, p), encoding="utf-8").read())):
+        d = os.path.join(os.path.dirname(os.path.dirname(proj)), "ontime_%s_%s" % (s["name"], side))
+        os.makedirs(d, exist_ok=True)
+        for p in ("sites/out/arrival_base_rates.json", "sites/out/site_ledger.json", SC.GAP_OUT, SC.RECON_OUT):
+            with open(os.path.join(d, p.replace("/", "__")), "w", encoding="utf-8") as f:
+                f.write(read(p))
+        ot[side] = OC.read_run(d)
+    (o0, c0_, _), (o1, c1_, _) = ot["commit"], ot["run"]
+    out["ontime"] = {
+        "numbers": {k: {"commit": o0[k]["shown"], "run": o1[k]["shown"], "store": [o0[k]["store"], o1[k]["store"]],
+                        "move": mv(o0[k]["store"], o1[k]["store"], 6)} for k in o1},
+        "cells": {"%s | %s" % rk: [c0_[rk], c1_[rk]] for rk in c1_},
+        "odds_direction_holds": all((o0[k]["store"] - 0.5) * (o1[k]["store"] - 0.5) > 0
+                                    for k in o1 if o1[k]["unit"] == "share")}
     out["gap_p10_p90_width_gw"] = {y: pair(hround(base0[y]["gap"][2] - base0[y]["gap"][0], 1),
                                            hround(base1[y]["gap"][2] - base1[y]["gap"][0], 1), 1) for y in YEARS}
     # credit
@@ -276,7 +313,12 @@ def compare(s, proj, pair_rows):
                     "chips_mean_b": pair(hround(sum(ca["chips_by_group_mean_b"].values()), 6),
                                          hround(sum(cb["chips_by_group_mean_b"].values()), 6), 2),
                     "power_mean_b": pair(hround(sum(ca["power_by_group_mean_b"].values()), 6),
-                                         hround(sum(cb["power_by_group_mean_b"].values()), 6), 2)}
+                                         hround(sum(cb["power_by_group_mean_b"].values()), 6), 2),
+                    # the mean from the six-decimal group means, so that a whole-number view rounds once
+                    "total_mean_from_groups_b": pair(
+                        hround(sum(ca["chips_by_group_mean_b"].values()) + sum(ca["power_by_group_mean_b"].values()), 6),
+                        hround(sum(cb["chips_by_group_mean_b"].values()) + sum(cb["power_by_group_mean_b"].values()), 6),
+                        6)}
         return o
     out["credit"]["sets_expected_cost_b"] = {k: costs(dig(c0, "views", "sets", k), dig(c1, "views", "sets", k))
                                              for k in SETS}
@@ -350,6 +392,9 @@ def compare(s, proj, pair_rows):
         return {"sums_at_or_above_half": runs, "points": len(on), "highest": {"guide_sum_b": top[0], "p": top[1]}}
     out["guide_b_2027_window"] = {"commit": window(q0), "run": window(q1)}
     out["guide_book_crossings_b"] = cross
+    # the guide book's own checks: one asks that the 2027 turn, our modes ($1,055B), the consensus ($1,100B), the 2028
+    # turn and the ample signpost ($1,225B) stay in that order
+    out["guide_book_checks_failed"] = [gb0.get("checks_failed"), gb1.get("checks_failed")]
     # every changed json: how many numbers moved, and the largest moves
     files = []
     for p in changed:
@@ -403,8 +448,17 @@ def write_md(rec):
               "ran %s." % (rr["lines_run"], rr["lines_failed"] or "none", count(rr["passes"], "pass", "passes"),
                            "yes" if rr["fixed_point"] else "no", count(rr["files_changed"], "file", "files"),
                            hfmt(rr["minutes"], 1), TIMES.get(rr["gap_model_runs"], "%d times" % rr["gap_model_runs"])),
+              ] + ["- Failed line %d (`%s`, pass %s): %s" % (
+                  f["n"], f["script"], ", ".join(str(x) for x in f["failed_in_passes"]),
+                  "not run again" if f["run_again"] is None else "run again alone: exit %d, %s" % (
+                      f["run_again"]["exit"], f["run_again"]["last_error_line"] or "no error text"))
+                  for f in rr.get("failed_lines", [])] + [
               "- The call: %d of %d numbers equal the pair-links run." % (
-                  r["result"]["call"]["equal_to_pair_links"], r["result"]["call"]["numbers"]), ""]
+                  r["result"]["call"]["equal_to_pair_links"], r["result"]["call"]["numbers"]),
+              "- On-time rows of the call table, as the doc shows them (commit \u2192 run): " + "; ".join(
+                  "%s: %s \u2192 %s" % (k, a, b) for k, (a, b) in r["result"]["ontime"]["cells"].items())
+              + "; each share at on-time base rates %s on its side of one half." % (
+                  "stays" if r["result"]["ontime"]["odds_direction_holds"] else "does not stay"), ""]
         L += ["| Name | Group (commit \u2192 run) | k0 commit | k0 run | move | kept commit | kept run | move |",
               "|---|---|---|---|---|---|---|---|"]
         for nid, v in r["result"]["book"]["names"].items():
@@ -483,20 +537,41 @@ def write_md(rec):
             return "%s; highest %s%% at $%gB" % (spans or "no sum", pct(w["highest"]["p"], 2), w["highest"]["guide_sum_b"])
         L += ["Reading B, 2027, the stored rows ($800B\u20131,500B) where chips are the limit in at least half of the "
               "weighted runs: commit %s; run %s." % (w_text(win["commit"]), w_text(win["run"])), ""]
+        gbf = r["result"].get("guide_book_checks_failed", [None, None])
+        L += ["The guide book's failed checks (commit \u2192 run): %s \u2192 %s." % tuple(
+            "; ".join(x) if x else "none" for x in gbf), ""]
     open(os.path.join(ROOT, "rebuild/out/book_links_check.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 
 def summarize(runs):
-    lines, any_group = [], False
+    """Per end: the call against the pair-links run, the book (groups, band, the largest move of a return on the base
+    path or weighted over the worlds), the largest move of the rent pool's P50, the failed lines, reading B's 2027
+    (the turn on the central case and the stored rows at or above one half), the guide turns and the guide book's
+    failed checks."""
+    lines, any_group, ends = [], False, {}
     for r in runs:
-        b = r["result"]["book"]
+        res = r["result"]
+        b = res["book"]
         any_group |= bool(b["group_changes"])
-        big = max([(abs(v[m]["move"]), v["name"], m) for v in b["names"].values() for m in ("k0", "kept")])
-        lines.append("%s: %s; the largest move is %s points (%s, %s)." % (
+        big = max([(abs(v[m]["move"]), v["name"], m) for v in b["names"].values()
+                   for m in ("k0", "kept", "weighted_k0", "weighted_kept")])
+        rent = max(abs(v["move"]) for grp in ("pool_p50_b", "pool_reconciled_p50_b") for v in res["rent"][grp].values())
+        e27 = res["guide_b_central"]["2027"]["run"] or {}
+        ends[r["key"]] = {
+            "name": r["name"], "call_equal_to_pair_links": [res["call"]["equal_to_pair_links"], res["call"]["numbers"]],
+            "group_changes": b["group_changes"], "band_changes": b["band_changes"],
+            "largest_return_move": {"points": hround(big[0] * 100, 2), "name": big[1], "measure": big[2]},
+            "rent_pool_largest_move_b": hround(rent, 1),
+            "failed_lines": [f["script"] for f in res["rebuild"].get("failed_lines", [])],
+            "guide_b_2027": {"turn": e27.get("turn"), "holds_to_grid_end": e27.get("holds_to_grid_end"),
+                             "rows_at_or_above_half": res["guide_b_2027_window"]["run"]},
+            "guide_turns": {k: v["run"] for k, v in res["guide"].items()},
+            "guide_book_checks_failed": (res.get("guide_book_checks_failed") or [None, None])[1] or []}
+        lines.append("%s: %s; the largest move of a return is %s points (%s, %s)." % (
             r["key"], ("no name changes its group at 10%" if not b["group_changes"] else
                        "group changes: " + ", ".join(b["group_changes"])),
-            ("%.2f" % hround(big[0] * 100, 2)), big[1], big[2]))
-    return {"any_group_change": any_group, "text": " ".join(lines)}
+            ("%.2f" % hround(big[0] * 100, 2)), big[1], big[2].replace("_", " ")))
+    return {"any_group_change": any_group, "ends": ends, "text": " ".join(lines)}
 
 
 def main():

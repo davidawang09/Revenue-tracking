@@ -141,6 +141,17 @@ assert all(_OL["reproduces_stored"].values()) and not _OL["stores_not_from_raw"]
 _PL = J("rebuild/out/pair_links_check.json")   # the call with the three links of the link check moved together (rebuild/pair_links_check.py; WP119)
 assert all(_PL["reproduces_stored"].values()) and _PL["reproduces_link_check"]["same"] and not _PL["stores_not_from_raw"] \
     and not _PL["summary"]["direction_changes"], "the pair-links check changed a call or failed: read rebuild/out/pair_links_check.md"
+_ESD = J("rebuild/out/end_seed_check.json")   # the call on the seed check's ten seeds at the two ends of the links' ranges (rebuild/end_seed_check.py; WP121)
+assert _ESD["summary"]["reproduces_pair_links"] and not _ESD["summary"]["direction_changes"] \
+    and not _ESD["summary"]["band_direction_changes"], "the end-seed check failed or changed a call: read rebuild/out/end_seed_check.md"
+GB_AMPLE = J("supply/power_street/out/guide_book.json")["display"]["points"]["ample_signpost"]["guide_sum_b"]   # $B
+_BL = J("rebuild/out/book_links_check.json")   # every line of the run order at the two ends: credit, rent and the book (rebuild/book_links_check.py; WP120)
+_BLE = {e["name"]: e for e in _BL["summary"]["ends"].values()}
+_BLR = {r["name"]: r["result"] for r in _BL["runs"]}
+assert set(_BLE) == {"narrow", "wide"} and not _BL["summary"]["any_group_change"] and all(
+    e["call_equal_to_pair_links"][0] == e["call_equal_to_pair_links"][1] and not e["band_changes"]
+    and e["failed_lines"] == ["docgen/gen_summary_report.py"] for e in _BLE.values()), \
+    "the book-links check changed the call, a group or the band, or a line other than this report failed: read rebuild/out/book_links_check.md"
 _LAB = {"base": "Chips are the limit: base model", "reconciled": "Chips are the limit: outside views weighted in"}
 
 
@@ -174,6 +185,12 @@ def _pl_span(key, year):
     return _span([a["shown"] for a in _row1(_PL["rows"], _LAB[key], year)["at"].values()])
 
 
+def _es_span(key, year):
+    """A call share over the end-seed runs (our seed and the ten others at each end), as the doc shows it."""
+    ends = _row1(_ESD["rows"], _LAB[key], year)["ends"].values()
+    return _span([e["own"]["shown"] for e in ends] + [x["shown"] for e in ends for x in e["seeds"].values()])
+
+
 def _ol_share_move(years):
     """The largest move of a call-table share in the other-links runs, in points, over the given years."""
     return max(max(x["largest_move"].values()) for x in _OL["rows"]
@@ -189,6 +206,52 @@ _ANY_SHARE = max(_LC_SHARE, _ol_share_move(("2026", "2027", "2028", "2029", "203
 _PL_GW = max(_PL["summary"][k]["move"] for k in _PL["summary"] if k.startswith("largest_move_call_table_gw_"))   # as shown
 _PL_SHARE = max(_PL["summary"][k]["move"] for k in _PL["summary"] if k.startswith("largest_move_call_table_share_"))
 _PL_REC = _PL["summary"]["largest_move_reconciled_any_run"]
+_SC_OURS = {(x["group"], x["label"], x["year"]): x["ours"]["shown"] for x in _SCR}   # each number at our seed and links, as shown
+_ES_GW = max(abs(float(v["shown"].replace("\u2212", "-")) - float(_SC_OURS[(x["group"], x["label"], x["year"])].replace("\u2212", "-")))
+             for x in _ESD["rows"] if x["group"] == "call table" and x["unit"] == "GW"
+             for e in x["ends"].values() for v in [e["own"], *e["seeds"].values()])   # GW, as shown, against ours (as the other rows)
+
+
+def _bl(path, side="run"):
+    """One number of the book-links record at both ends ([narrow, wide]); side "commit" gives our links (equal at both)."""
+    out = []
+    for n in ("narrow", "wide"):
+        d = _BLR[n]
+        for k in path:
+            d = d[k]
+        out.append(d[side])
+    if side == "commit":
+        assert out[0] == out[1], (path, out)
+        return out[0]
+    return out
+
+
+def _bl_oc(year):
+    """The on-time share (mid case, reconciled chip mix) at the two ends, as the doc shows it: lowest to highest; checked
+    to reach past the on-time check's own range on at least one side, as the text says."""
+    v = [_BLR[n]["ontime"]["numbers"][f"Chips are the limit at on-time base rates (back-test), reconciled chip mix | mid case | {year}"]["run"]
+         for n in ("narrow", "wide")]
+    v = sorted(v, key=lambda x: float(x.rstrip("%")))
+    lo, hi = (float(x.rstrip("%")) for x in _OC["odds_range"][f"mid case, {year}"])
+    assert float(v[0].rstrip("%")) <= lo and float(v[1].rstrip("%")) >= hi and (float(v[0].rstrip("%")) < lo or float(v[1].rstrip("%")) > hi)
+    return v[0].rstrip("%") + "\u2013" + v[1]
+
+
+_BL_RET = max(e["largest_return_move"]["points"] for e in _BLE.values())       # points of a return, base path or weighted
+_BL_RENT = max(e["rent_pool_largest_move_b"] for e in _BLE.values())            # $B, the rent pool's P50
+_BL_C8 = ["credit", "sets_expected_cost_b", "reconciled", "2028", "total_mean_from_groups_b"]   # idle cost, outside views weighted in
+_BL_O8 = ["idle_odds_reconciled", "end_2028 chips above 20 GW"]
+_BL_T = {k: (_BLE["narrow"]["guide_turns"][k], _BLE["wide"]["guide_turns"][k]) for k in ("turn_2027_central", "turn_2028_central")}
+_BL_B27 = {n: _BLE[n]["guide_b_2027"] for n in ("narrow", "wide")}
+_BL_CP = {r["name"]: r["rho_cp"] for r in _BL["runs"]}
+_BL_OCGW = max(abs(float(x["run"]) - float(x["commit"])) for n in ("narrow", "wide")
+               for k, x in _BLR[n]["ontime"]["numbers"].items() if k.startswith("Power switched on"))   # GW, as shown
+_BL_W27 = _BL_B27["narrow"]["rows_at_or_above_half"]
+assert all(b["turn"] is not None for b in _BL_B27.values()) and _BL_B27["wide"]["holds_to_grid_end"] \
+    and not _BL_B27["narrow"]["holds_to_grid_end"] and len(_BL_W27["sums_at_or_above_half"]) == 1 \
+    and _BL_CP["narrow"] > _BL_CP["wide"] == 0, "the WP120 text says reading B turns 2027 at both ends, in one band with a strong link"
+assert _BLE["narrow"]["guide_book_checks_failed"] == ["the turns and our points are in order"] and not _BLE["wide"]["guide_book_checks_failed"] \
+    and _BL_T["turn_2028_central"][0] > GB_AMPLE > _BL_T["turn_2028_central"][1], "the WP120 text says the ample signpost turns 2028 only at the wide end"
 _ANY_REC = max(_LC["summary"]["largest_move_reconciled_any_link"],
                max(max(x["largest_move"].values()) for x in _OL["rows"] if x["label"] == _LAB["reconciled"] and x["group"] == "call table"))
 
@@ -3740,6 +3803,12 @@ def sec_solid():
             f"{nw(_pl_span('base', '2027'))} {DOT} {nw(_pl_span('reconciled', '2027'))}",
             f"{nw(_pl_span('base', '2028'))} {DOT} {nw(_pl_span('reconciled', '2028'))}",
             f"{hu(_PL_GW, 1)} GW or less"],
+           ["Ten seeds at the links\u2019 ends (<code>end_seed_check.md</code>)",
+            f"The ten seeds above at the two mixes of those links that move the 2028 share most: a strong chip{NDASH}power link with a "
+            f"weak year-to-year link, and no chip{NDASH}power link with a strong grid{NDASH}on-site link ({_ESD['summary']['runs']} runs)",
+            f"{nw(_es_span('base', '2027'))} {DOT} {nw(_es_span('reconciled', '2027'))}",
+            f"{nw(_es_span('base', '2028'))} {DOT} {nw(_es_span('reconciled', '2028'))}",
+            f"{hu(_ES_GW, 1)} GW or less"],
            ["The other links (<code>other_links_check.md</code>)",
             f"Year-to-year link of the US share, AI share, provisioning, reuse and non-AI base draws {fam('slow')}, and of chip growth "
             f"{fam('growth')}; the chip weight in the 2029{NDASH}2030 growth score {fam('mix')}; the bridge double count{RSQ}s link with the grid {fam('bridge')}",
@@ -3765,6 +3834,7 @@ def sec_solid():
 <p>The gap model draws from one fixed seed, and the links between its draws are our judgment. We ran the gap model and the reconciliation again with other seeds and links, one change at a time and then three links together, and read each number of {LDQ}The call in numbers{RDQ} as the doc shows it. The share columns give the chance that chips are the limit, in the base model and with outside views weighted in. In no run does a share cross one half. Each record is in <code>rebuild/out/</code>.</p>
 {own_t}
 <p><b>Rows at on-time base rates.</b> They come from the site scripts, which run on the same draws. On all {_OC['runs']} runs of the first two tests (ours, ten seeds and twelve link settings), power at on-time base rates shows {_oc_shown('Power switched on', 'mid case', '2027')} GW in 2027 and {_oc_shown('Power switched on', 'mid case', '2028')} GW in 2028 (mid case), and the simple break-even {_oc_be('2027')} GW and {_oc_be('2028')} GW. The chances at on-time base rates move more with the links: chips are the limit in {_oc_range('mid case, 2027')} of runs in 2027 and {_oc_range('mid case, 2028')} in 2028, each on its side of one half (<code>ontime_check.md</code>).</p>
+<p><b>Credit, rent and the book at the links{RSQ} ends.</b> At the two mixes of the end-seed row we ran every line of the run order again (<code>book_links_check.md</code>). The book does not change: no name changes its group at a 10% hurdle, the counts at 8{NDASH}12% and the names that hold at every hurdle stay, and no return moves by more than {hu(_BL_RET, 2)} points. The rent pool moves by ${hu(_BL_RENT, 1)}B or less. Power at on-time base rates moves by {hu(_BL_OCGW, 1)} GW or less; chips are the limit at on-time base rates in {_bl_oc('2027')} of runs in 2027 and {_bl_oc('2028')} in 2028 (mid case), a wider range than above, but each share stays on its side of one half. Credit moves with the spread of the gap: with outside views weighted in, idle capacity costs ${hu(_bl(_BL_C8, 'commit'))}B a year in 2028 at our links and ${hu(min(_bl(_BL_C8)))}{NDASH}{hu(max(_bl(_BL_C8)))}B at the ends (section 6), and the chance of more than 20 GW of idle chips at the end of 2028 is {pc(_bl(_BL_O8, 'commit'))}, against {pc(min(_bl(_BL_O8))).rstrip('%')}{NDASH}{pc(max(_bl(_BL_O8)))}. The January guides turn 2027 to chips at ${hu(min(_BL_T['turn_2027_central']))}{NDASH}{hu(max(_BL_T['turn_2027_central']))}B or less at the ends (${hu(CGR['turn_2027_central'])}B at our links), but 2028 to power at ${hu(min(_BL_T['turn_2028_central']))}{NDASH}{hu(max(_BL_T['turn_2028_central']))}B or more (${hu(CGR['turn_2028_central'])}B): the 2028 turn rests on the links, and with a strong chip{NDASH}power link a sum at the ample signpost (${hu(GB_AMPLE)}B) no longer turns 2028. If a weak guide also slows the power build, 2027 turns at both ends, with a strong link only in a narrow band of sums (section 9).</p>
 <p class="note"><b>How to read the call.</b> The seed moves a share by {hu(_SC['largest_move_call_table_shares']['max_move'], 2)} points or less: read the shares to the whole percent and the GW medians to about 0.1 GW. The links move the base-model shares by up to {hu(_ANY_SHARE, 1)} points, and the shares with outside views weighted in by {hu(_ANY_REC, 1)} points or less. Moved together, they move the model{RSQ}s shares (the base model and its own weights) by up to {hu(_PL_SHARE, 1)} points, and the shares with outside views by {hu(_PL_REC, 1)} points or less. The other links move the 2027 and 2028 shares by {hu(_ol_share_move(('2027', '2028')), 2)} points or less, inside the seed noise; they move the 2029{NDASH}2030 shares by up to {hu(_ol_share_move(('2029', '2030')), 1)} points.</p>
 <div class="two">
 <div class="box">
@@ -3876,7 +3946,7 @@ def sec_cat():
 {keep(g2)}
 <p class="note aft">Capex is that of Alphabet, Amazon, Meta and Microsoft together. Deliveries are new US data-center capacity in 2027 as JLL, Wood Mackenzie and CBRE count it. Between the thresholds the result does not point to a world. The weights are our judgment after the test.</p>
 <p><b>One reading moves the weights; it does not pick a world</b> {lb('E')}. We measured how far the weights must move (<code>recon/weights_breakeven.py</code>). The odds are linear in the weights. For a 2027 count we used the model’s own runs as the evidence: the {hu(WB['part_b_readings']['runs_per_cell'])} runs of each of the {WB['part_b_readings']['cells_checked']} worlds, re-run and checked against the stored results. 2028 turns to power when the weight on the slow power worlds rises from {pc(_WBA['a_now'])} to {pc(_WB8['a_turn_at_b_now'])}, or with a full-year 2027 count of {hu(_WBT['2028'])} GW or less on our basis ({hu(_WBR[0], 1)}{NDASH}{hu(_WBR[1], 1)} GW for a count error of {pcr(WB['part_b_readings']['s_m'][0], WB['part_b_readings']['s_m'][-1])}). Money alone turns 2028 only if the weight on ample money rises from {pc(_WBA['b_now'])} to {pc(_WB8['b_turn_at_a_now'])}. 2027 turns to chips when the slow weight falls to {pc(_WBA['years']['2027']['a_turn_at_b_now'])}, or at a count of about {hu(_WBT['2027'])} GW. So the 23 GW signpost sits at the model’s own turn for 2028, but one count there moves the weight on the slow power worlds only from {pc(_WBA['a_now'])} to {pc(_WBL['w_slow'])}, and 2028 sits at {pce(_WBL['p_chips_bind']['2028'])}. The reconciled weights expect a count of {hu(_WBD['p10_p50_p90_gw'][1], 1)} GW (P10 {hu(_WBD['p10_p50_p90_gw'][0], 1)}, P90 {hu(_WBD['p10_p50_p90_gw'][2], 1)}), so a count turns one of the two years in {_q(_WBD['p_below_turn_2028'] * 100, 0) + _q(_WBD['p_at_or_above_turn_2027'] * 100, 0)}% of outcomes ({pc(_WBD['p_below_turn_2028'])} below the 2028 turn, {pc(_WBD['p_at_or_above_turn_2027'])} at or above the 2027 turn).</p>
-<p><b>The capex guides can turn a year</b> {lb('E')}. We read the January sum of the four 2027 capex guides (Alphabet, Amazon, Meta and Microsoft) against the model (<code>recon/capex_guide_reading.py</code>). In the money model, their 2027 capex has a correlation of {hu(CGR['link']['rho_zG_z2027'], 2)} with the 2027 money ceiling. In our central reading the guide moves the chips but not the power build, because most of the power that switches on in 2027 is built or under way {lb('I')}. Then a sum of ${hu(_CGT['2027'])}B or less turns 2027 to chips (${hu(_CGE['2027'][0])}{NDASH}{hu(_CGE['2027'][1])}B for a guide error from 3% to 10%), and a sum of ${hu(_CGT['2028'])}B or more turns 2028 to power (${hu(_CGE['2028'][0])}{NDASH}{hu(_CGE['2028'][1])}B). Between the two, neither year turns: at $1,100B, about the consensus for the same four companies, 2027 stays at {pce(_CGW[1100.0]['p_chips_bind']['2027'])} and 2028 is at {pce(_CGW[1100.0]['p_chips_bind']['2028'])}. If a weak guide also slows the power build (our bound), no sum from $800B to $1,500B turns 2027 ({pc(min(_CGB7))} to {pc(max(_CGB7), 1)}), and 2028 turns at ${hu(_CGB8)}B. If the guides run 10% below the year{RSQ}s capex, both turns are 10% lower: ${hu(_CGL['2027'])}B and ${hu(_CGL['2028'])}B. Our weights expect a sum near ${hu(_CGP['p10_p50_p90_b'][1])}B (P10 ${hu(_CGP['p10_p50_p90_b'][0])}B, P90 ${hu(_CGP['p10_p50_p90_b'][2])}B): at or below the 2027 turn in {pc(_CGP['p_at_or_below_turn_2027_a'])} of outcomes and at or above the 2028 turn in {pc(_CGP['p_at_or_above_turn_2028_a'])}. No model number moves.</p>
+<p><b>The capex guides can turn a year</b> {lb('E')}. We read the January sum of the four 2027 capex guides (Alphabet, Amazon, Meta and Microsoft) against the model (<code>recon/capex_guide_reading.py</code>). In the money model, their 2027 capex has a correlation of {hu(CGR['link']['rho_zG_z2027'], 2)} with the 2027 money ceiling. In our central reading the guide moves the chips but not the power build, because most of the power that switches on in 2027 is built or under way {lb('I')}. Then a sum of ${hu(_CGT['2027'])}B or less turns 2027 to chips (${hu(_CGE['2027'][0])}{NDASH}{hu(_CGE['2027'][1])}B for a guide error from 3% to 10%), and a sum of ${hu(_CGT['2028'])}B or more turns 2028 to power (${hu(_CGE['2028'][0])}{NDASH}{hu(_CGE['2028'][1])}B). Between the two, neither year turns: at $1,100B, about the consensus for the same four companies, 2027 stays at {pce(_CGW[1100.0]['p_chips_bind']['2027'])} and 2028 is at {pce(_CGW[1100.0]['p_chips_bind']['2028'])}. If a weak guide also slows the power build (our bound), no sum from $800B to $1,500B turns 2027 ({pc(min(_CGB7))} to {pc(max(_CGB7), 1)}), and 2028 turns at ${hu(_CGB8)}B. That rests on our chip{NDASH}power link ({hu(_LC['stored_links']['rho_cp'], 1)}): at the ends of the links{RSQ} ranges (section 8), reading B turns 2027 too, at ${hu(_BL_B27['wide']['turn'])}B or less with no chip{NDASH}power link, and with a strong link ({hu(_BL_CP['narrow'], 1)}) only on the rows from ${hu(_BL_W27['sums_at_or_above_half'][0][0])}B to ${hu(_BL_W27['sums_at_or_above_half'][0][1])}B, where the share peaks at {pc(_BL_W27['highest']['p'], 1)}. If the guides run 10% below the year{RSQ}s capex, both turns are 10% lower: ${hu(_CGL['2027'])}B and ${hu(_CGL['2028'])}B. Our weights expect a sum near ${hu(_CGP['p10_p50_p90_b'][1])}B (P10 ${hu(_CGP['p10_p50_p90_b'][0])}B, P90 ${hu(_CGP['p10_p50_p90_b'][2])}B): at or below the 2027 turn in {pc(_CGP['p_at_or_below_turn_2027_a'])} of outcomes and at or above the 2028 turn in {pc(_CGP['p_at_or_above_turn_2028_a'])}. No model number moves.</p>
 <h3>All dated events</h3>
 {t}
 <p class="note aft">Each quarter also: GPU rental indices, gross margins at Innolight and Eoptolink, fiber prices and lead times (TrendForce, CRU), the yield on new data-center developments, Census data-center construction (C30) and server imports (FT-900).</p>
