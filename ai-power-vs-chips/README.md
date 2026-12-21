@@ -4754,6 +4754,120 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### HBM room if the tool shortage stops the 2028 HBM adds (WP123; 2026-12-21)
+
+Result [I]: the chip-tool shortage cannot make HBM the limit on our 2028
+chip path. With no new HBM wafers in 2028, the WS3 count at 12-high
+stacks falls from 74.3 GW of chips at the P50 to 61.0 GW, still above our
+2028 path (45.9 GW) in 99.8% of draws. With no 2028 growth of HBM bits at
+all, it is 53.1 GW, above our path in 94.5% of draws. The room shrinks for
+the two high chip worlds of the reconciliation: with no new HBM wafers,
+the count is below the money x1.3 path (55.7 GW) in 17.3% of draws and
+below the at-capacity path (59.1 GW) in 36.7%. A slip can trim only those
+two worlds, so it can only move 2028 further toward chips as the limit:
+the reconciled share from 56.9% to 66.1% at most, and the outside view
+from 34.9% to 47.7% at most. No call changes, and no stored number of the
+call moves.
+
+Why [E]: the chip-tool screen row (WP122) says that the tool shortage is
+a risk to the 2028 memory adds, not to the AI GW, because the 2028 HBM
+count is above every global chip path of the reconciliation (45-59 GW).
+That count has the makers' planned 2028 growth in it: HBM bits up 25%,
+40% and 55% (low, mode, high). This check takes the growth out.
+
+The tool [E]: `supply/hbm/hbm_slip_check.py` runs the WS3 HBM model
+(`supply/hbm/build_hbm.py`; a fresh copy of the module each time, so on
+the model's own seed; 20,000 draws) in three cases. Only the 2028 growth
+of HBM bit supply changes:
+- stored: the makers' plan (1.25/1.4/1.55); the run must give the stored
+  `supply/hbm/out/hbm_balance.json` exactly;
+- no_wafers: no new HBM wafers in 2028; HBM bits grow only by the memory
+  model's bits-per-wafer gain for HBM (WS24 input
+  `hbm.bits_per_wafer_growth_2028`, 1.05/1.15/1.25);
+- no_growth: no 2028 growth of HBM bits (the triangle 1, 1, 1 + 1e-9, so
+  the draw still takes one number per run).
+Every other output of the model must stay the same in each case. The
+check takes the 12-high cap in each draw and compares it with the
+reconciliation's 2028 global chip paths (P50,
+`worlds.paths.chip_global_p50`). It also gives the 2028 HBM bit growth at
+which the cap's P50 equals each path, and two bounds on the 2028 share of
+runs in which chips are the limit: the reconciled and outside-view blends
+from the stored cells (`p_chips_bind_by_world_6dp`), and the same blends
+with the two high chip worlds given our chip world's cells. It writes
+`supply/hbm/out/hbm_slip_check.json` and `.md` (ASCII) and stops (exit 1)
+if the stored case does not give the stored balance, if another output
+moves, or if the blends from the cells do not give the stored shares.
+
+Cases [E] (the 12-high cap, GW of chips: P10 / P50 / P90; the share of
+draws in which the cap is below each 2028 path, at the path's P50: low
+45.4 GW, ours 45.9, money x1.3 55.7, at capacity 59.1):
+
+| Case | 2028 HBM bit growth | Cap, GW | Low | Ours | Money x1.3 | At capacity |
+| --- | --- | --- | --- | --- | --- | --- |
+| stored | 1.25/1.4/1.55 | 65.3 / 74.3 / 84.1 | 0.0% | 0.0% | 0.3% | 1.2% |
+| no_wafers | 1.05/1.15/1.25 | 53.9 / 61.0 / 68.8 | 0.2% | 0.2% | 17.3% | 36.7% |
+| no_growth | 1/1/1 | 47.3 / 53.1 / 59.3 | 4.3% | 5.5% | 70.8% | 89.1% |
+
+Reading rule [I]: the P50 count meets our path only if 2028 HBM bits fall
+13.6% (the low path: 14.5%). It meets the money x1.3 path at +4.9% and
+the at-capacity path at +11.3%. So if the makers' 2028 HBM bit-growth
+plans (Samsung and SK hynix, late January 2027) come in below about +11%,
+the at-capacity world is short of HBM at 12-high stacks at the P50; below
+about +5%, the money x1.3 world is short too. The no_wafers case is
+harsher than a full stop of tool installs in 2028: tools put in by
+end-2027 give 50-75% of the 2028 wafer growth (WS24). At 8-high stacks
+each case has more room.
+
+What it means [I]: a tool slip in 2028 does not move our chip path or the
+base model (92% in 2028). It can cut only the two high chip worlds, the
+worlds with the most chips sold, and the memory makers keep their
+pricing power there.
+That fits the WP122 reading: the shortage supports the case in which
+memory rent lasts. The bounds above give both high worlds our chip
+world's cells; the no_wafers count trims them in 17.3% and 36.7% of draws
+only, so the real move is smaller. The stances do not change: Micron no
+position (re-test a long at a January guide sum of about $1,170B or
+more); Nvidia no position.
+
+Checks [E]:
+- `supply/hbm/hbm_slip_check.py` ran in 0.3 seconds; the stored case
+  gives the stored `supply/hbm/out/hbm_balance.json`, and every other
+  output of the model is the same in each case.
+- `supply/screen/build_screen.py` ran in 79 seconds; the shock ladder
+  (`supply/screen/build_shocks.py`, 187 seconds) does not change.
+- Catalog problems 0 (71 assets, 395 files, 58 ledger rows); the rent
+  and audit runs do not change.
+- On the WP123 exports (main, supply and DB edited; rent and recon as in
+  WP120): the call table bad 0; the DB compare rows same 123, diff 16,
+  bullets same 39, diff 3 (the accepted differences); chart scan (auto)
+  65 charts, 30 changed sources, no number, label or value hit; total
+  scan ok 32, rounding 24, explained 33, not a sum 25, by hand 0; edge
+  scan 1,143 edge shares in 70 files (two in the new output, 5.5% and
+  14.5%, both shown with one more decimal) and 211 candidate lines (no
+  new line: the new output's 5.5% matches a supply line that was
+  already a candidate, by chance); chart edge check 65 charts, 0
+  findings, 2 acknowledged, 4 on watch; the report PDF has 0 console
+  errors and no phone overflow.
+
+Open: (a) the makers' 2028 HBM bit-growth plans in late January 2027
+against +11% and +5% (row 141 (a)); (b) run the check again after a change
+to the HBM inputs or model, the memory model's HBM inputs or the
+reconciliation's 2028 paths (it is in the run block, after the memory
+signals check); (c) the rebuild check and the raw-store check after this
+commit (row 120 (a)).
+
+Files: `supply/hbm/hbm_slip_check.py`, `supply/hbm/out/hbm_slip_check.json`,
+`supply/hbm/out/hbm_slip_check.md`, `supply/screen/inputs/screen_inputs.json`
+(one sentence in the chip-tool row), `supply/screen/out/screen.json`,
+`supply/screen/out/screen_table.md`, `catalog/registry.json` (the HBM
+asset's feeds), `catalog/out/`, `docgen/gen_summary_report.py`,
+`report/ai_power_vs_chips_summary.html` and `.pdf`, `README.md` (this
+section, a run-block line and three rows of the Files table); doc supply
+(the HBM 2028 section: a paragraph, a table, the reading rule, a
+signpost and the script note; one sentence in the chip-tool row), main
+(the HBM row of "Supply inputs", the bullet on OpenAI's money, the
+Micron signposts row, the 122nd change log), DB (dated WP123 update).
+
 ### Chip tools and the US export-control package: two screen rows (WP122; 2026-12-21)
 
 Result [I]: two new links on the chip side; neither is a limit on the AI
@@ -15292,6 +15406,9 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/hbm/build_hbm.py` | HBM by maker (Monte Carlo): 2026 anchors and bridge, 2027 supply vs need on a shipment basis, responses (pro rata, 8-high, Nvidia first), GW ceilings vs CoWoS, GB per kW, price and cost per GW, 2028 caps |
 | `supply/hbm/inputs/hbm_inputs.json` | TrendForce and SemiAnalysis anchors, maker shares, wafers and bits per wafer, 8-high switch, prices, 2028 growth, each with its source and label |
 | `supply/hbm/out/hbm_balance.json` | Output of the HBM script |
+| `supply/hbm/hbm_slip_check.py` | WP123: HBM room in 2028 if the tool shortage stops the 2028 HBM adds (the HBM model run three times on its own seed: the makers' plan, no new HBM wafers, no growth; the 12-high cap against the reconciliation's 2028 chip paths) |
+| `supply/hbm/out/hbm_slip_check.json` | Output of the WP123 HBM slip check |
+| `supply/hbm/out/hbm_slip_check.md` | Table of the WP123 HBM slip check (ASCII) |
 | `supply/substrates/inputs/substrate_facts.json` | ABF film, T-glass and substrate-maker facts with sources and dates (workstream 4) |
 | `supply/substrates/run_sensitivity.py` | Workstream 4 sensitivity: 2027 chips under each substrate input change; output `supply/substrates/out/sensitivity.txt` |
 | `supply/logic_wafers/build_logic.py` | Workstream 4b (Monte Carlo): TSMC N3 and N2 starts by month, AI share, lag to shipments, 2026 calibration, 2027 ceiling at the WS2 plan's mix, 2028 ceiling |
@@ -15676,6 +15793,9 @@ python3 -I catalog/build_catalog.py
 python3 -I supply/dram/street_check.py
 # WP48 memory signals against our path (reads the memory balance, the dram inputs and the street check)
 python3 -I supply/dram/signals_check.py supply/dram/inputs/memory_signals.json supply/dram/out
+# WP123: HBM room in 2028 if the tool shortage stops the 2028 HBM adds (re-runs the HBM model three times on its own
+# seed; reads the reconciliation, so run it after recon/build_recon.py; check only, it feeds no model)
+python3 -I supply/hbm/hbm_slip_check.py supply/accelerators/out/plan_2027.json supply/hbm/inputs/hbm_inputs.json supply/dram/inputs/dram_inputs.json recon/out/recon.json supply/hbm/out/hbm_balance.json supply/hbm/out
 # WP68: the turbine makers against our turbine path (reads the rent inputs and output: run it after the rent script)
 python3 -I supply/power_street/turbine_check.py
 # WP70: the PJM plant owners against our capacity path (reads the rent inputs and output: run it after the rent script)

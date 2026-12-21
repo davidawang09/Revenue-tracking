@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 71,
- "n_files": 392,
+ "n_files": 395,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1256,11 +1256,15 @@
    "access": "session",
    "as_of": "2026-12-10",
    "label": "F2 / E",
-   "feeds": "chip model v4 (HBM ceiling 2027); WS4c prices",
+   "feeds": "chip model v4 (HBM ceiling 2027); WS4c prices; the 2028 tool-slip check (WP123: three HBM runs against the reconciliation's 2028 chip paths; check only)",
    "files": [
     {
      "path": "supply/hbm/build_hbm.py",
      "what": "HBM by maker (Monte Carlo): 2026 anchors and bridge, 2027 supply vs need on a shipment basis, responses (pro rata, 8-high, Nvidia first), GW ceilings vs CoWoS, GB per kW, price and cost per GW, 2028 caps"
+    },
+    {
+     "path": "supply/hbm/hbm_slip_check.py",
+     "what": "WP123: HBM room in 2028 if the tool shortage stops the 2028 HBM adds (the HBM model run three times on its own seed: the makers' plan, no new HBM wafers, no growth; the 12-high cap against the reconciliation's 2028 chip paths)"
     },
     {
      "path": "supply/hbm/inputs/hbm_inputs.json",
@@ -1269,10 +1273,18 @@
     {
      "path": "supply/hbm/out/hbm_balance.json",
      "what": "Output of the HBM script"
+    },
+    {
+     "path": "supply/hbm/out/hbm_slip_check.json",
+     "what": "Output of the WP123 HBM slip check"
+    },
+    {
+     "path": "supply/hbm/out/hbm_slip_check.md",
+     "what": "Table of the WP123 HBM slip check (ASCII)"
     }
    ],
-   "n_files": 3,
-   "bytes": 40368,
+   "n_files": 6,
+   "bytes": 56519,
    "record_counts": {
     "supply/hbm/inputs/hbm_inputs.json::makers": 4
    },
@@ -2900,7 +2912,7 @@
     }
    ],
    "n_files": 7,
-   "bytes": 392192,
+   "bytes": 392667,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 76,
     "rebuild/out/raw_check.json::doc_candidates": 95,
@@ -3766,14 +3778,14 @@
     }
    ],
    "n_files": 4,
-   "bytes": 134791,
+   "bytes": 135217,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
     "supply/screen/out/screen.json::screen": 14,
     "supply/screen/inputs/screen_inputs.json::_sources": 64
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-21",
    "access_check": null
   },
   {

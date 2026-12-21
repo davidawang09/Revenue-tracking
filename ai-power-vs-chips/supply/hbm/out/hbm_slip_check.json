@@ -1,0 +1,106 @@
+{
+ "as_of": "2026-12-21",
+ "about": "WP123: HBM room in 2028 if the chip-tool shortage stops the 2028 HBM adds. The WS3 HBM model is run three times on its own seed; only the 2028 growth of HBM bit supply changes. The 12-high cap on facility GW is compared with the reconciliation's 2028 global chip paths (P50). Model output (E).",
+ "check": {
+  "stored_case_gives_stored_balance": true,
+  "other_outputs_same_in_every_case": true,
+  "draws": 20000
+ },
+ "paths_2028_gw": {
+  "low": 45.4,
+  "ours": 45.9,
+  "money_x1_3": 55.7,
+  "at_capacity": 59.1
+ },
+ "cases": {
+  "stored": {
+   "growth_2028_triangle": [
+    1.25,
+    1.4,
+    1.55
+   ],
+   "about": "The makers' plan as stored: 2028 HBM bit supply grows by the WS3 triangle (E).",
+   "gw_cap_12hi_p10_p50_p90": [
+    65.29,
+    74.29,
+    84.08
+   ],
+   "p_cap_below_path": {
+    "low": 0.0,
+    "ours": 0.0,
+    "money_x1_3": 0.003,
+    "at_capacity": 0.012
+   }
+  },
+  "no_wafers": {
+   "growth_2028_triangle": [
+    1.05,
+    1.15,
+    1.25
+   ],
+   "about": "No new HBM wafers in 2028: HBM bits grow only by the bits-per-wafer gain of the memory model (WS24 input, E).",
+   "gw_cap_12hi_p10_p50_p90": [
+    53.91,
+    61.03,
+    68.84
+   ],
+   "p_cap_below_path": {
+    "low": 0.002,
+    "ours": 0.002,
+    "money_x1_3": 0.173,
+    "at_capacity": 0.367
+   }
+  },
+  "no_growth": {
+   "growth_2028_triangle": [
+    1.0,
+    1.0,
+    1.000000001
+   ],
+   "about": "No 2028 growth of HBM bits at all (the triangle 1, 1, 1 + 1e-9; E).",
+   "gw_cap_12hi_p10_p50_p90": [
+    47.33,
+    53.12,
+    59.34
+   ],
+   "p_cap_below_path": {
+    "low": 0.043,
+    "ours": 0.055,
+    "money_x1_3": 0.708,
+    "at_capacity": 0.891
+   }
+  }
+ },
+ "growth_needed_for_p50_cap_at_path": {
+  "low": -0.145,
+  "ours": -0.136,
+  "money_x1_3": 0.049,
+  "at_capacity": 0.113
+ },
+ "growth_needed_note": "2028 HBM bit growth at which the P50 of the 12-high cap equals each world's 2028 path; the cap scales with the growth in each draw. Stored triangle 1.25/1.4/1.55; the memory model's bits-per-wafer gain alone 1.05/1.15/1.25.",
+ "share_2028_chips_limit": {
+  "reconciled": {
+   "stored_p_chips_bind": 0.569,
+   "from_cells_6dp": 0.568771,
+   "from_cells": 0.569,
+   "if_high_chip_worlds_at_ours_6dp": 0.66097,
+   "if_high_chip_worlds_at_ours": 0.661
+  },
+  "outside_view": {
+   "stored_p_chips_bind": 0.349,
+   "from_cells_6dp": 0.349359,
+   "from_cells": 0.349,
+   "if_high_chip_worlds_at_ours_6dp": 0.476635,
+   "if_high_chip_worlds_at_ours": 0.477
+  }
+ },
+ "share_note": "The 2028 share of runs in which chips are the limit, from the stored cells. The second figure gives the two high chip worlds (money_x1_3, at_capacity) our chip world's cells: an upper bound for a cap that trims those worlds, since a cap above our path trims them less.",
+ "reads": [
+  "supply/accelerators/out/plan_2027.json",
+  "supply/hbm/inputs/hbm_inputs.json",
+  "supply/dram/inputs/dram_inputs.json",
+  "recon/out/recon.json",
+  "supply/hbm/out/hbm_balance.json",
+  "supply/hbm/build_hbm.py"
+ ]
+}
