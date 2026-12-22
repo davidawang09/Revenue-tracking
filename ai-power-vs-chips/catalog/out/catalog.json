@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 656797,
+   "bytes": 656995,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -193,7 +193,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 150629,
+   "bytes": 150685,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 22,
     "sites/inputs/onsite_permits.json::rows": 25,
@@ -2467,7 +2467,7 @@
     }
    ],
    "n_files": 14,
-   "bytes": 351823,
+   "bytes": 360133,
    "record_counts": {
     "supply/dram/inputs/memory_street.json::micron.street_eps": 5,
     "supply/dram/inputs/memory_street.json::micron.targets": 6,
@@ -2780,7 +2780,7 @@
     "rebuild/out/rebuild_check.json::loops": 3,
     "rebuild/out/rebuild_check.json::dependency_order": 103
    },
-   "last_commit": "2026-12-21",
+   "last_commit": "2026-12-22",
    "access_check": null
   },
   {
@@ -2954,14 +2954,14 @@
     }
    ],
    "n_files": 7,
-   "bytes": 437642,
+   "bytes": 438010,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 81,
     "rebuild/out/raw_check.json::doc_candidates": 97,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
     "rebuild/out/edge_scan.json::candidates": 227
    },
-   "last_commit": "2026-12-21",
+   "last_commit": "2026-12-22",
    "access_check": null
   },
   {
@@ -3493,7 +3493,7 @@
     "recon/inputs/outside_reports.json::backtest": 8,
     "recon/inputs/outside_reports.json::revisions": 5
    },
-   "last_commit": "2026-12-21",
+   "last_commit": "2026-12-22",
    "access_check": null
   },
   {
@@ -3852,12 +3852,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 137871,
+   "bytes": 143870,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
     "supply/screen/out/screen.json::screen": 14,
-    "supply/screen/inputs/screen_inputs.json::_sources": 65
+    "supply/screen/inputs/screen_inputs.json::_sources": 69
    },
    "last_commit": "2026-12-21",
    "access_check": null

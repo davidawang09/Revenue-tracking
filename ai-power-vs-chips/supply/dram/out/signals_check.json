@@ -349,6 +349,36 @@
    "state_if_mobile_minus_10pct": "tight"
   }
  },
+ "price_turn": {
+  "_note": "Test 8 (WP131) [E]: an illustration on stored paths; no model input moves. The early-turn path is our bear path with its fall two quarters earlier. Rent per bit is read on the line through our base and bear cases.",
+  "first_falling_quarter_p50": {
+   "standard_dram_base": "1Q28",
+   "standard_dram_bear": "4Q27",
+   "nand_base": "1Q27"
+  },
+  "broker_low_view_first_falling_quarter": {
+   "standard_dram": "2Q27",
+   "nand": "1Q27"
+  },
+  "price_index_2027_average_vs_3q26_p50": {
+   "base": 1.205,
+   "bear": 1.141,
+   "bear_turn_two_quarters_earlier": 1.014
+  },
+  "early_turn_path_2027_vs_3q26": [
+   1.158,
+   1.088,
+   0.968,
+   0.842
+  ],
+  "early_turn_2027_average_vs_base": 0.842,
+  "rent_per_bit_2027_vs_now_p50": {
+   "base": 1.28,
+   "bear": 1.2,
+   "bear_turn_two_quarters_earlier": 1.04
+  },
+  "label": "E"
+ },
  "china_lta": {
   "who": [
    "Alibaba",
@@ -400,6 +430,15 @@
    "label": "F",
    "src": [
     "toms_nvidia_rental"
+   ]
+  },
+  {
+   "id": "hbm_profit_share",
+   "what": "Korean brokers (Yonhap, via TrendForce, 22 December 2026): HBM gives 8.4% of SK hynix's 2026 operating profit (37.3% in 2025) and about 7% of Samsung's (KRW 26.5 trillion of 378 trillion), while standard DRAM gives about KRW 267 trillion of Samsung's; for 2027 two brokers' views of Samsung's profit differ by KRW 144 trillion (472 against 616 trillion), and the lower one has NAND prices falling from the first quarter and standard DRAM prices from the second; UBS (via AASTOCKS) has industry HBM prices up about 90% in 2027, below the 121% from TrendForce that our HBM path uses",
+   "effect": "none on our path; it backs the rent split (standard DRAM carries the 2026-2027 memory rent) and shows a Street split on the timing of the price turn that our base path has by 2028; the UBS price view would lower our 2027 HBM rent and leave the standard DRAM rent [I]",
+   "label": "F, secondary",
+   "src": [
+    "tf_hbm_profit_dec22"
    ]
   }
  ],

@@ -54,6 +54,7 @@ Micron FY2028 EPS in the street check: base 196.5, bear 162.5, makers 250.5; the
 - Samsung: three more Taylor, Texas fabs (up to $133B in all); Fab 1 runs, 2 nm volume targeted for 2027; Fab 2 from 2030; the new fabs have no dates; 2 nm and finer logic, HBM base dies and packaging support: none in 2026-2029; Fab 2 can add base dies from 2030.
 - AST (Broadcom and TOPPAN's Singapore substrate venture): a glass-substrate pilot line of about 15,000 sheets a month targeted for 2027; Phase 2 (larger, higher-layer FC-BGA, thick and glass cores) from TOPPAN's fiscal 2028 (April 2028-March 2029); Phase 1 standard FC-BGA started in December 2026: none on the 2026-2028 substrate ceiling (WS4); Phase 2 adds advanced substrates from 2028-2029.
 - Nvidia (Bloomberg, via Tom's Hardware): multiyear offers to regional cloud partners outside the US to keep ownership of Vera Rubin servers and take about the first $5 per GPU-hour (the partner keeps $5-8; above $8 they split); may extend to some US sites; terms may change: chips, power and the gap do not change; where it applies, Nvidia's revenue per GPU moves from a sale to a rent stream, and Nvidia keeps rent that now goes to the cloud layer.
+- Korean brokers (Yonhap, via TrendForce, 22 December 2026): HBM gives 8.4% of SK hynix's 2026 operating profit (37.3% in 2025) and about 7% of Samsung's (KRW 26.5 trillion of 378 trillion), while standard DRAM gives about KRW 267 trillion of Samsung's; for 2027 two brokers' views of Samsung's profit differ by KRW 144 trillion (472 against 616 trillion), and the lower one has NAND prices falling from the first quarter and standard DRAM prices from the second; UBS (via AASTOCKS) has industry HBM prices up about 90% in 2027, below the 121% from TrendForce that our HBM path uses: none on our path; it backs the rent split (standard DRAM carries the 2026-2027 memory rent) and shows a Street split on the timing of the price turn that our base path has by 2028; the UBS price view would lower our 2027 HBM rent and leave the standard DRAM rent [I].
 
 ## NAND (WP49)
 
@@ -92,6 +93,17 @@ First new Korean or Japanese NAND fab output: 2029. Our NAND bit supply growth a
 Facts [F]: TrendForce (17 Dec 2026): global smartphone production fell to 263 million units in 3Q26, down about 4.5% QoQ and 19.9% YoY, as low-cost memory stock ran out and memory contract prices kept rising; full-year 2026 production 1.06-1.08 billion units; in 2027, pulled-forward purchases and DRAM prices that may keep rising through 1H27 push phone prices up in every segment, and some buyers turn to used phones or keep phones longer
 
 Our 2027 mobile DRAM bit demand [E]: 0.92 / 0.97 / 1.02 of 2026 (P10 / P50 / P90); mobile is 25% of 2026 standard DRAM bits. 2027 standard DRAM balance at P50 [E]: -2.5% in our base, -1.4% if mobile falls 5 points more, -1.0% if mobile falls 10%.
+
+## When the standard DRAM price turns (WP131)
+
+A broker view (via Yonhap and TrendForce, 22 December 2026) [F, secondary] has NAND prices falling from 1Q27 and standard DRAM prices from 2Q27. Ours [E]: the first falling quarter at P50 is 1Q27 for NAND, 1Q28 for standard DRAM in the base case and 4Q27 in the bear case.
+
+| Standard DRAM, 2027 (P50) | Base | Bear | Bear path, turn two quarters earlier |
+|---|---|---|---|
+| Average price against 3Q26 | 1.205 | 1.141 | 1.014 |
+| Rent per bit against now | 1.28 | 1.20 | 1.04 |
+
+The early-turn path is an illustration [E]: our bear path with its fall two quarters earlier (1.158 / 1.088 / 0.968 / 0.842); its 2027 average is 0.842 of the base average. No model input moves.
 
 ## Verdict
 

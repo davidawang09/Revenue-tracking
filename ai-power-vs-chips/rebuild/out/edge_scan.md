@@ -6,35 +6,35 @@ A line counts under the sibling rule when it holds the share's whole percent and
 
 | Doc | Line | Rule | File | Path | Stored | Whole percent | How | The rule shows |
 |---|---|---|---|---|---|---|---|---|
-| db | 85 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
-| db | 85 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
-| db | 85 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
-| db | 93 | range (P90) | supply/credit/out/credit_balance.json | /checks/site_ledger_split/ig4/p10_p50_p90 | 0.545 | 54% | rounded down | 54.5% |
-| db | 183 | series | supply/credit/out/credit_balance.json | /checks/money_shortfall_2028/ig4/p_short | 0.645 | 65% | half up | 64.5% |
-| db | 268 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
-| db | 268 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
-| db | 268 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
-| db | 268 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
-| db | 349 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
-| db | 375 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
-| db | 375 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
-| db | 375 | series | gov/out/nerc_margins.json | /areas/MISO/reference_margin[2] | 0.085 | 8% | rounded down | 8.5% |
-| db | 375 | series | supply/power_street/out/guide_book.json | /points/g1000/names/nvda/worlds/caps_arrives/k0 | 0.085 | 9% | half up | 8.5% |
-| db | 375 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
-| db | 375 | siblings | supply/rent/out/rent_balance.json | /pool/group_share_p50/merchant_gpu/2030 | 0.085 | 9% | half up | 8.5% |
-| db | 376 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
-| db | 377 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
+| db | 87 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
+| db | 87 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
+| db | 87 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
+| db | 95 | range (P90) | supply/credit/out/credit_balance.json | /checks/site_ledger_split/ig4/p10_p50_p90 | 0.545 | 54% | rounded down | 54.5% |
+| db | 185 | series | supply/credit/out/credit_balance.json | /checks/money_shortfall_2028/ig4/p_short | 0.645 | 65% | half up | 64.5% |
+| db | 270 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
+| db | 270 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
+| db | 270 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
+| db | 270 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
+| db | 351 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
+| db | 377 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
+| db | 377 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
+| db | 377 | series | gov/out/nerc_margins.json | /areas/MISO/reference_margin[2] | 0.085 | 8% | rounded down | 8.5% |
+| db | 377 | series | supply/power_street/out/guide_book.json | /points/g1000/names/nvda/worlds/caps_arrives/k0 | 0.085 | 9% | half up | 8.5% |
+| db | 377 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
+| db | 377 | siblings | supply/rent/out/rent_balance.json | /pool/group_share_p50/merchant_gpu/2030 | 0.085 | 9% | half up | 8.5% |
 | db | 378 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
 | db | 379 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
-| db | 380 | series | supply/facility_power/out/facility_power_balance.json | /by_year/2027/families/trn/us_weight_p50 | 0.105 | 10% | rounded down | 10.5% |
-| db | 380 | series | supply/power_street/out/guide_book.json | /grid[22]/names/avgo/p50/kept | 0.105 | 10% | rounded down | 10.5% |
 | db | 380 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
-| db | 380 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
-| db | 423 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
-| db | 424 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
+| db | 381 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
+| db | 382 | series | supply/facility_power/out/facility_power_balance.json | /by_year/2027/families/trn/us_weight_p50 | 0.105 | 10% | rounded down | 10.5% |
+| db | 382 | series | supply/power_street/out/guide_book.json | /grid[22]/names/avgo/p50/kept | 0.105 | 10% | rounded down | 10.5% |
+| db | 382 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
+| db | 382 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
 | db | 425 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
-| db | 426 | series | supply/power_street/out/guide_book.json | /points/g1000/names/nvda/worlds/caps_arrives/k0 | 0.085 | 8% | rounded down | 8.5% |
-| db | 426 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
+| db | 426 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
+| db | 427 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
+| db | 428 | series | supply/power_street/out/guide_book.json | /points/g1000/names/nvda/worlds/caps_arrives/k0 | 0.085 | 8% | rounded down | 8.5% |
+| db | 428 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
 | ledger | 165 | series | supply/bridge_to_grid/out/bridge_balance.json | /gap_model_cases/bridge_slow/base_dc[2][1] | 0.045 | 5% | half up | 4.5% |
 | ledger | 165 | series | supply/bridge_to_grid/out/bridge_balance.json | /gap_model_cases/most_bridges/base_dc[2][1] | 0.055 | 6% | half up | 5.5% |
 | ledger | 166 | siblings | gov/out/ercot_side_run.json | /cases[1]/years/2027/base_runs | 0.715 | 71% | rounded down | 71.5% |
@@ -432,11 +432,11 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | supply | 1456 | series | gov/out/nerc_margins.json | /areas/SERC-Southeast/margin_table2[1] | 0.295 | 30% | half up | 29.5% |
 | supply | 1456 | series | recon/out/two_sided_run.json | /cases[7]/small_sites_fiber/blends/equal_weights/2027 | 0.305 | 30% | rounded down | 30.5% |
 | supply | 1457 | series | model/results/gap_results_v4.json | /vs_v4_7[2]/p_chips_bind[0] | 0.925 | 92% | rounded down | 92.5% |
+| supply | 1457 | series | supply/credit/out/credit_balance.json | /idle_power/2028/cases/lab_chain/by_group/labs/share_of_cash_dollar_weighted | 0.195 | 20% | half up | 19.5% |
 | supply | 1457 | series | supply/grid/out/risks_2029_2030.json | /rows[7]/own_case/2028/base_p | 0.915 | 92% | half up | 91.5% |
 | supply | 1457 | series | supply/grid/out/room_2029_2030.json | /ladders/y2029/points[4]/2028/base_p | 0.915 | 92% | half up | 91.5% |
 | supply | 1457 | series | supply/grid/out/room_2029_2030.json | /ladders/y2029/points[4]/2028/base_p | 0.915 | 91% | rounded down | 91.5% |
 | supply | 1457 | series | supply/grid/out/room_2029_2030.json | /ladders/both/points[4]/2028/base_p | 0.915 | 92% | half up | 91.5% |
-| supply | 1457 | series | supply/grid/out/room_2029_2030.json | /ladders/both/points[4]/2028/base_p | 0.915 | 91% | rounded down | 91.5% |
 | supply | 1486 | siblings | sites/out/arrival_base_rates.json | /cases[0]/2027/p_year/at_capacity | 0.615 | 62% | half up | 61.5% |
 | supply | 1486 | siblings | sites/out/arrival_base_rates.json | /cases[0]/2027/p_year/blend | 0.685 | 69% | half up | 68.5% |
 | supply | 1512 | range (P90) | supply/us_share/out/us_share_balance.json | /ws22_2029_2030/ledger/us_share_ledger_lens/2029 | 0.805 | 80% | rounded down | 80.5% |

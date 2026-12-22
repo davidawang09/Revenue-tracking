@@ -4754,6 +4754,91 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Dated rows of 21 December: the House vote, and when memory prices turn (WP131; 2026-12-22)
+
+Result [F]/[I]: the call does not change. The US House passed the chip
+export-control package 331-0 on 21 December, one day after the Senate.
+The bill now goes to the president. The White House had not said whether
+he will sign it, and it lapses if it is still unsigned when this
+Congress ends on 3 January 2027 (TrendForce, 22 December 2026, citing
+Reuters and Central News Agency) [F, secondary]. Our path has no China
+sales of US AI chips in 2026-2028 [E], so a signature, a veto or a lapse
+leaves the gap model as it is. The reconciled chance that chips are the
+limit stays at 45.8% for 2027 and 56.9% for 2028. No number in the gap
+model, the rent model or the book moved.
+
+What we read on 22 December, and where it went:
+
+| Item | Label | Where it went | Effect |
+|---|---|---|---|
+| House vote 331-0; the president's decision is open to 3 January 2027 | F, secondary | `supply/screen/inputs/screen_inputs.json`, row `us_export_package` (link, 2027 verdict); the report's decision bullet and dated rows; the main tab's signpost row and China bullet | none: our path has no China sales |
+| The tool act's list: advanced bonders, through-silicon-via tools and immersion DUV scanners; fabs in China that foreign firms already run are exempt; China made less than 5% of its critical HBM tools at home in December 2025 | F, secondary | the screen row's 2028 verdict | none: the act bears on China's HBM first [I] |
+| ASML: no change to its production expansion; limits on servicing tools in China could worsen shortages; approval by Congress does not change at once what it may ship | F, secondary | the screen row's 2028 verdict and rent cell | none: the chip-tool row (WP122) and its slip case (WP124) stay as they are |
+| Nvidia stopped shipping several export-compliant chips to China; Chinese buyers committed to more than 2 million Intel AI chips worth $16-22B | F, secondary | the screen row's rent cell | none: our path has no China sales |
+| Korean brokers: HBM gives 8.4% of SK hynix's 2026 operating profit and about 7% of Samsung's; two brokers' 2027 views of Samsung differ by KRW 144 trillion, and the lower one has NAND prices falling from 1Q27 and standard DRAM prices from 2Q27; UBS has HBM prices up about 90% in 2027, against the 121% in our path | F, secondary | `supply/dram/inputs/memory_signals.json` (also-read item `hbm_profit_share`); test 8 in `supply/dram/signals_check.py` | none on our path; test 8 below |
+| Abilene public meeting on the draft air permits (set for 21 December) | - | `sites/inputs/onsite_permits.json`, the ledger's past-dates line, the report's dated row | no report of it in the feeds we read; the permits stay draft |
+
+Test 8, when the standard DRAM price turns [E]. Our NAND path falls from
+1Q27, the same quarter as the lower broker view. Our standard DRAM path
+holds its peak through 2027 and falls from 1Q28 in the base case and
+from 4Q27 in the bear case. The lower broker view turns three quarters
+before our base case and two quarters before our bear case. As an
+illustration, the script moves the bear path's fall two quarters
+earlier (its 4Q27, 1Q28 and 2Q28 values in 2Q27, 3Q27 and 4Q27):
+
+| Standard DRAM, 2027 (P50) | Base | Bear | Bear path, turn two quarters earlier |
+|---|---|---|---|
+| Average price against 3Q26 | 1.205 | 1.141 | 1.014 |
+| Rent per bit against now | 1.28 | 1.20 | 1.04 |
+
+The rent per bit of the early-turn path is read on the line through our
+base and bear cases (P50). It is not a model run, and no model input
+moves. Reading for the book [I]: Micron clears the 10% hurdle only if
+the memory rent lasts, and our stance is no position. An early turn is
+the case in which the rent does not last, so the stance already allows
+for it. The tests for a long stay the January guide sum and the makers'
+late-January plans for 2028 capacity.
+
+Outputs: `supply/screen/out/screen.json` and `screen_table.md` (69
+sources, was 65); `supply/dram/out/signals_check.json` (key
+`price_turn`) and `signals_check.md`; `sites/out/site_ledger.json` and
+`report/site_ledger_2027.html`; the report HTML and PDF (86 pages).
+`supply/screen/build_shocks.py` was re-run and its outputs did not
+change. No new file; the run block is the same.
+
+Checks [E]: the signals check passes its own checks (0 failed), and its
+raw-store run agrees on all 210 numbers. Scans on the doc exports of
+22 December (main rev 1433, supply 924, database 392; rent 308 and
+reconciliation 190 as before): call table, bad 0; total scan ok 32,
+rounding 24, explained 33, not sums 25, hand 0; chart scan 65 charts,
+0 hits; edge scan 1,266 edge shares in 75 files and 227 candidate lines
+(the same lines; supply line 1457 changed only in its match list);
+chart edge scan 0 findings; share-move scan from 247d1ce, 0 moves;
+past-date scan as of 2026-12-22, 94 candidates read by hand: no current
+text still speaks of 21 December as ahead (the rest are dated logs or
+past-tense text). The database tab's screen row was set to 69 sources
+to match the generator; after that the tab differs from the generator
+in the same 19 rows as before. Rent tab compare: 34 lines, the same.
+Catalog: 71 assets, 412 files, 58 ledger rows, 0 problems.
+
+Open: (a) the president's decision on the export package, by 3 January
+2027; (b) the outcome of the Abilene permits; (c) PJM's 2029/30 auction
+results (22 December, after the US market close), EIA-860M for November
+(23 December) and DOE's rules under EO 14421 (24 December); (d) the
+memory makers' late-January results, which test the timing of the price
+turn; (e) the rebuild and raw-store checks on 247d1ce, which were still
+running at this commit. This commit does not change the run block, so
+it starts no new rebuild check.
+
+Sources (pages opened on 2026-12-22):
+https://www.trendforce.com/news/2026/12/22/news-u-s-house-passes-chip-export-bill-taiwans-asic-ai-server-and-foundry-orders-face-potential-shifts/
+https://www.trendforce.com/news/2026/12/21/news-chinas-hbm-push-faces-new-hurdles-as-u-s-senate-backs-match-act-targeting-tc-and-hybrid-bonders/
+https://www.trendforce.com/news/2026/12/22/news-intel-reportedly-secures-up-to-us22b-in-china-ai-chip-commitments-amid-nvidia-shipment-disruptions/
+https://www.trendforce.com/news/2026/12/22/news-hbm-profit-share-at-samsung-and-sk-hynix-reportedly-to-fall-below-10-in-2026-will-2027-mark-a-turning-point/
+https://www.tomshardware.com/tech-industry/semiconductors/asml-and-eu-condemn-new-us-bans-on-chipmaking-equipment-for-china-warn-servicing-curbs-could-worsen-chip-shortages-and-put-ip-at-risk
+The plain downloads are kept in `data/wp131_pages/` and
+`data/wp109_sweep24/` (not in git).
+
 ### Both sides together: the chip-side items and the named power shocks (WP130; 2026-12-21)
 
 Result [E]: 2027 turns on about 1 GW of 2027 power. The chip-side items

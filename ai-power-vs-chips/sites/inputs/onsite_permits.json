@@ -47,7 +47,7 @@
    "permits": [
     "abilene"
    ],
-   "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A final permit was not confirmed. A public meeting on the draft permits is set for 2026-12-21 (check of 2026-12-18).",
+   "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A final permit was not confirmed. A public meeting on the draft permits was set for 2026-12-21; the feeds we read on 2026-12-22 carry no report of it or of a final permit.",
    "cls_2028": "P4",
    "why_2028": "The permit is still a draft (check of 2026-12-18)."
   },
@@ -530,7 +530,7 @@
    "sources": [
     "https://s3.amazonaws.com/s3.documentcloud.org/documents/28574593/air-nsr-airpermits-400428-permits-public-20260811-preliminary-determination-summary-8588007.pdf"
    ],
-   "note": "Primary document read. The draft calculates emissions at 8,760 hours a year for each turbine, thus the plant is permitted as a primary supply. Crusoe said publicly that the turbines are for backup. Check of 2026-12-18: still a draft; a public meeting on the draft permits is set for 2026-12-21 at McMurry University (Texas AI Docket and a notice summary, Fs; https://texasaidocket.com/item/tx-2026-0064/)."
+   "note": "Primary document read. The draft calculates emissions at 8,760 hours a year for each turbine, thus the plant is permitted as a primary supply. Crusoe said publicly that the turbines are for backup. Check of 2026-12-18: still a draft; a public meeting on the draft permits was set for 2026-12-21 at McMurry University (Texas AI Docket and a notice summary, Fs; https://texasaidocket.com/item/tx-2026-0064/)."
   },
   {
    "id": "goodnight",

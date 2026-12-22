@@ -24,7 +24,7 @@
   },
   {
    "doc": "db",
-   "lines_read": 467,
+   "lines_read": 469,
    "max_line": null
   },
   {
@@ -138,7 +138,7 @@
  "candidates": [
   {
    "doc": "db",
-   "line": 85,
+   "line": 87,
    "matches": [
     {
      "rule": "series",
@@ -177,7 +177,7 @@
   },
   {
    "doc": "db",
-   "line": 93,
+   "line": 95,
    "matches": [
     {
      "rule": "range",
@@ -198,7 +198,7 @@
   },
   {
    "doc": "db",
-   "line": 183,
+   "line": 185,
    "matches": [
     {
      "rule": "series",
@@ -215,7 +215,7 @@
   },
   {
    "doc": "db",
-   "line": 268,
+   "line": 270,
    "matches": [
     {
      "rule": "series",
@@ -265,7 +265,7 @@
   },
   {
    "doc": "db",
-   "line": 349,
+   "line": 351,
    "matches": [
     {
      "rule": "series",
@@ -282,7 +282,7 @@
   },
   {
    "doc": "db",
-   "line": 375,
+   "line": 377,
    "matches": [
     {
      "rule": "series",
@@ -369,40 +369,6 @@
   },
   {
    "doc": "db",
-   "line": 376,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 377,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 378,
    "matches": [
     {
@@ -438,6 +404,40 @@
   {
    "doc": "db",
    "line": 380,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 381,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 382,
    "matches": [
     {
      "rule": "series",
@@ -487,40 +487,6 @@
   },
   {
    "doc": "db",
-   "line": 423,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "gov/out/eia_pipeline.json",
-     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
-     "stored": "0.115",
-     "whole_percent": "11%",
-     "how": "rounded down",
-     "rule_shows": "11.5%",
-     "varies": "/by_status",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 424,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "gov/out/eia_pipeline.json",
-     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
-     "stored": "0.115",
-     "whole_percent": "11%",
-     "how": "rounded down",
-     "rule_shows": "11.5%",
-     "varies": "/by_status",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 425,
    "matches": [
     {
@@ -539,6 +505,40 @@
   {
    "doc": "db",
    "line": 426,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "gov/out/eia_pipeline.json",
+     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
+     "stored": "0.115",
+     "whole_percent": "11%",
+     "how": "rounded down",
+     "rule_shows": "11.5%",
+     "varies": "/by_status",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 427,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "gov/out/eia_pipeline.json",
+     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
+     "stored": "0.115",
+     "whole_percent": "11%",
+     "how": "rounded down",
+     "rule_shows": "11.5%",
+     "varies": "/by_status",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 428,
    "matches": [
     {
      "rule": "series",
@@ -7773,6 +7773,17 @@
      "how": "rounded down",
      "rule_shows": "92.5%",
      "varies": "[2]",
+     "run": 3
+    },
+    {
+     "rule": "series",
+     "file": "supply/credit/out/credit_balance.json",
+     "path": "/idle_power/2028/cases/lab_chain/by_group/labs/share_of_cash_dollar_weighted",
+     "stored": "0.195",
+     "whole_percent": "20%",
+     "how": "half up",
+     "rule_shows": "19.5%",
+     "varies": "/lab_chain",
      "run": 3
     },
     {

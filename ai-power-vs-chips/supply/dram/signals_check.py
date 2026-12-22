@@ -1,4 +1,7 @@
 """WP48 (2026-12-18): memory signals of 17-18 December 2026 against our memory path.
+WP131 (2026-12-22) adds test 8: the quarter in which our standard DRAM and NAND price paths first fall,
+against a broker view that has standard DRAM falling from 2Q27, and the 2027 average price and rent per bit
+if our bear path turned two quarters earlier (an illustration; no model input moves).
 WP52 (2026-12-18) adds test 7: 3Q26 smartphone production against our 2027 mobile DRAM bit demand, and how much
 a deeper mobile fall adds to the 2027 standard DRAM surplus.
 WP51 (2026-12-18) adds test 6: the NAND makers' capex discipline (no new Korean or Japanese NAND fab makes wafers
@@ -339,6 +342,43 @@ verdict = [
         100 * ns28_g, 100 * (SH["nand_bit_supply_growth_2028"][0] - 1), 100 * (SH["nand_bit_supply_growth_2028"][2] - 1), 100 * ns27_g, NB["avg_2028_vs_avg_2027"][1]),
 ]
 
+# WP131, test 8: when the standard DRAM price turns. Our paths against the lower of two broker views.
+PQ = DB["prices_6dp"]
+QS = ["4Q26", "1Q27", "2Q27", "3Q27", "4Q27", "1Q28", "2Q28", "3Q28", "4Q28"]
+Y27 = ["1Q27", "2Q27", "3Q27", "4Q27"]
+
+
+def first_fall(path, tol=0.005):
+    for a, b in zip(QS, QS[1:]):
+        if path[b] < path[a] * (1 - tol):
+            return b
+    return None
+
+
+pq_base = PQ["standard_dram_base"]["index_by_quarter_p50"]
+pq_bear = PQ["standard_dram_bear"]["index_by_quarter_p50"]
+pq_nand = PQ["nand_base"]["index_by_quarter_p50"]
+avg27_base = sum(pq_base[q] for q in Y27) / 4
+avg27_bear = sum(pq_bear[q] for q in Y27) / 4
+# The bear path with its turn two quarters earlier: its 4Q27, 1Q28 and 2Q28 values in 2Q27, 3Q27 and 4Q27.
+early27 = [pq_bear["1Q27"], pq_bear["4Q27"], pq_bear["1Q28"], pq_bear["2Q28"]]
+avg27_early = sum(early27) / 4
+RPB27 = DB["for_rent_model"]["rent_per_bit_vs_now"]["standard_dram"]
+rpb_base, rpb_bear = RPB27["base"]["2027"][1], RPB27["bear"]["2027"][1]
+# Rent per bit on the line through our base and bear cases (P50), read at the early-turn average price.
+rpb_early = rpb_bear + (avg27_early - avg27_bear) * (rpb_base - rpb_bear) / (avg27_base - avg27_bear)
+assert r(avg27_base, 3) == DB["for_rent_model"]["price_index_year_average_vs_3q26_p50"]["standard_dram"]["2027"]
+turn_out = {
+    "_note": "Test 8 (WP131) [E]: an illustration on stored paths; no model input moves. The early-turn path is our bear path with its fall two quarters earlier. Rent per bit is read on the line through our base and bear cases.",
+    "first_falling_quarter_p50": {"standard_dram_base": first_fall(pq_base), "standard_dram_bear": first_fall(pq_bear), "nand_base": first_fall(pq_nand)},
+    "broker_low_view_first_falling_quarter": {"standard_dram": "2Q27", "nand": "1Q27"},
+    "price_index_2027_average_vs_3q26_p50": {"base": r(avg27_base, 3), "bear": r(avg27_bear, 3), "bear_turn_two_quarters_earlier": r(avg27_early, 3)},
+    "early_turn_path_2027_vs_3q26": [r(x, 3) for x in early27],
+    "early_turn_2027_average_vs_base": r(avg27_early / avg27_base, 3),
+    "rent_per_bit_2027_vs_now_p50": {"base": rpb_base, "bear": rpb_bear, "bear_turn_two_quarters_earlier": r(rpb_early, 2)},
+    "label": "E",
+}
+
 out = {
     "about": "WP48: memory signals of 17-18 December 2026 against the WS24/WS25 memory path and the WP24 street check. No model input moves.",
     "as_of": MS["as_of"],
@@ -362,6 +402,7 @@ out = {
     "micron_fabs": fabs_out,
     "nand_makers_capex": capex_out,
     "phones": phones_out,
+    "price_turn": turn_out,
     "china_lta": MS["china_lta"],
     "also_read_no_change": MS["also_read_no_change"],
     "verdict": verdict,
@@ -438,6 +479,14 @@ L += ["", "## Phones (WP52)", "",
       "Facts [F]: " + PH["what"], "",
       "Our 2027 mobile DRAM bit demand [E]: {:.2f} / {:.2f} / {:.2f} of 2026 (P10 / P50 / P90); mobile is {:.0f}% of 2026 standard DRAM bits. 2027 standard DRAM balance at P50 [E]: {:+.1f}% in our base, {:+.1f}% if mobile falls 5 points more, {:+.1f}% if mobile falls 10%.".format(
           mob27[0], mob27[1], mob27[2], 100 * mob_share, 100 * bal27, 100 * bal_after(cut5), 100 * bal_after(cut10))]
+L += ["", "## When the standard DRAM price turns (WP131)", "",
+      "A broker view (via Yonhap and TrendForce, 22 December 2026) [F, secondary] has NAND prices falling from 1Q27 and standard DRAM prices from 2Q27. Ours [E]: the first falling quarter at P50 is {} for NAND, {} for standard DRAM in the base case and {} in the bear case.".format(
+          turn_out["first_falling_quarter_p50"]["nand_base"], turn_out["first_falling_quarter_p50"]["standard_dram_base"], turn_out["first_falling_quarter_p50"]["standard_dram_bear"]), "",
+      "| Standard DRAM, 2027 (P50) | Base | Bear | Bear path, turn two quarters earlier |", "|---|---|---|---|",
+      "| Average price against 3Q26 | {:.3f} | {:.3f} | {:.3f} |".format(r(avg27_base, 3), r(avg27_bear, 3), r(avg27_early, 3)),
+      "| Rent per bit against now | {:.2f} | {:.2f} | {:.2f} |".format(rpb_base, rpb_bear, r(rpb_early, 2)), "",
+      "The early-turn path is an illustration [E]: our bear path with its fall two quarters earlier ({}); its 2027 average is {:.3f} of the base average. No model input moves.".format(
+          " / ".join("{:.3f}".format(r(x, 3)) for x in early27), r(avg27_early / avg27_base, 3))]
 L += ["", "## Verdict", ""] + ["- " + v for v in verdict]
 L += ["", "Checks: {} of {} pass.".format(len(checks) - out["checks_failed"], len(checks))]
 with open(os.path.join(OUT, "signals_check.md"), "w") as f:
