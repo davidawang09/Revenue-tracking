@@ -4754,6 +4754,159 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Both sides together: the chip-side items and the named power shocks (WP130; 2026-12-21)
+
+Result [E]: 2027 turns on about 1 GW of 2027 power. The chip-side items
+of WP129 (small sites, fiber, the chip-tool slip with HBM held) lean
+toward chips as the limit; the named power shocks of the shock ladder
+(WP34, WP35, WP42) lean the other way. Run together on the same draws,
+the chip-side items are worth 1.9 GW of 2027 power and 3.0 GW of 2028
+power: the same-year grid cut that takes the reconciled share with every
+chip-side item back to the call (45.8% and 56.9%). The named 2027 cuts
+run from 0.7 GW (the Jupiter slip) to 9.2 GW (full generator cover).
+With every chip-side item, reconciled 2027 stays at or above one half
+with no shock, the Jupiter slip or the PJM 2028 hold, and falls below
+the call in every case that cuts 2.5 GW or more in 2027. The call, its
+stances and every stored number of the call do not change: this is a
+check, not an input.
+
+Why [E]: each side was run before with the other side as stored. WP129
+took reconciled 2027 just past one half (54.4%) with every chip-side
+item; the ladder takes it to 25.5% in the likely PJM case. The question
+is where 2027 and 2028 land when both sides count, and how much power
+the chip-side items are worth.
+
+The tool [E]: `recon/two_sided_run.py`, with its inputs in
+`recon/inputs/two_sided_inputs.json` (hand-kept; the chip side is read
+from `recon/inputs/one_sided_inputs.json`). It runs the gap model up to
+its reconciliation grid (200,000 draws; 20 worlds) and builds WP129's
+chip-side arrays once: fiber's four cases on the stored chips and on the
+chips with the chip-tool slip (chips do not depend on the power path;
+asserted). For each of the twelve cases that the ladder runs in the
+model's draws, it cuts the case's GW from the grid line of its year in
+all five power worlds, with the ladder's own units and grid multipliers,
+and reads three sides: the shock with chips as stored (the ladder's own
+run), with small sites and fiber, and with every chip-side item. Small
+sites are added after the cut and are not cut, because the shocks are
+aimed at large loads. It then finds the even points by halving a
+bracket: the same-year cut at which the reconciled share is one half,
+and the cut that takes the share with the chip-side items back to the
+call. The two Texas cases of the ladder come from a stored WP12 output,
+not from the model's draws, so they are not in the run.
+
+Results [E] (reconciled share of runs in which chips are the limit;
+"base" is our power world with our chip world; cases in the order of
+their 2027 cut):
+
+| Named power shock | Label | Cut 2027 / 2028, GW | Reconciled 2027, shock alone | Reconciled 2027, with every chip-side item | Reconciled 2028, shock alone | Reconciled 2028, with every chip-side item | Base 2027 / 2028, with every chip-side item |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| No shock | - | 0.0 / 0.0 | 45.8% | 54.4% | 56.9% | 63.5% | 77.7% / 94.2% |
+| PJM states hold 2028 hookups to 1-in-10 (WP35) | E | 0.0 / 5.2 | 42.9% | 51.6% | 44.0% | 51.3% | 74.6% / 84.4% |
+| PJM hold + ERCOT pause, 2028 (WP35) | E | 0.0 / 10.0 | 39.9% | 48.8% | 30.6% | 37.5% | 71.4% / 66.4% |
+| Jupiter slips a year | E | 0.7 / 1.2 | 42.1% | 50.8% | 54.5% | 61.2% | 73.8% / 92.8% |
+| Northern Virginia holds new hookups, 2027-2028 (WP42) | E | 1.2 / 2.5 | 38.9% | 47.8% | 51.5% | 58.5% | 70.4% / 90.9% |
+| Rystad: moratoriums into 2028 | F, secondary | 2.5 / 12.0 | 27.6% | 36.4% | 26.0% | 32.5% | 54.9% / 58.3% |
+| Generator cover at half of load (mean) | E | 2.6 / 3.4 | 32.0% | 41.0% | 49.9% | 57.0% | 61.5% / 89.7% |
+| SemiAnalysis moratorium count in 2027 | E | 2.9 / 0.0 | 32.5% | 41.5% | 58.1% | 64.6% | 62.3% / 94.8% |
+| PJM hold + Jupiter + cover at half (WP35) | E | 3.3 / 9.8 | 25.5% | 34.3% | 32.6% | 39.7% | 51.8% / 69.8% |
+| Rystad + Jupiter + cover at half | E | 5.8 / 16.6 | 13.5% | 20.4% | 15.9% | 20.6% | 28.8% / 35.2% |
+| SemiAnalysis count + Jupiter + cover at half | E | 6.2 / 4.6 | 17.0% | 24.7% | 48.6% | 55.7% | 36.5% / 88.6% |
+| Full generator cover (P50) | E | 9.2 / 11.4 | 7.4% | 12.1% | 30.8% | 37.8% | 14.2% / 66.7% |
+
+- Even points (a same-year cut from the grid line in all five power
+  worlds, the ladder's method; a negative cut adds power; the cuts are
+  stored at 2 decimals). 2027: as stored, the share is one half at a
+  cut of -0.9 GW (0.9 GW more power); with every chip-side item at a
+  1.0 GW cut (small sites and fiber only: 1.1 GW). The cut that takes
+  the share with every item back to the call's 45.8% is 1.9 GW (small
+  sites and fiber only: 2.0 GW). 2028: one half at 2.9 GW as stored and
+  at 5.7 GW with every item (5.3 GW); back to the call's 56.9% at 3.0 GW
+  (2.5 GW).
+- With every chip-side item, reconciled 2027 is at or above one half in
+  three cases (no shock, the Jupiter slip, the PJM 2028 hold; none as
+  stored) and below the call in the seven cases that cut 2.5 GW or more
+  in 2027. The Northern Virginia hold (47.8%) and the PJM and ERCOT 2028
+  holds (48.8%) sit between.
+- 2028 is at or above one half in seven cases with every chip-side item
+  (four as stored). The five cases that cut 9.8 GW or more in 2028 keep
+  it below 40%.
+- Small sites and fiber give almost all of the lift. Without the
+  chip-tool slip, reconciled 2027 is 54.6% with no shock and 34.6% in
+  the likely PJM case (54.4% and 34.3% with it), and 2028 is 62.5% and
+  38.8% (63.5% and 39.7%).
+
+What it means [I]:
+- The two sides cancel near the call. The chip-side items are worth
+  about 1.9 GW of 2027 power, and the named 2027 cuts run from 0.7 to
+  9.2 GW (the likely PJM case cuts 3.3 GW). So the call's 46% is a fair
+  center for 2027, and its direction turns on about 1 GW of 2027 power,
+  a few percent of the 28.8 GW that we expect to switch on and inside
+  the error of any count before mid-2027. Conviction on the 2027
+  direction stays low. The first signpost is still the power that
+  switches on in 2027, with the named slips (the Jupiter project,
+  Northern Virginia hookups, generator rules) next to it.
+- 2028 has more room. With every chip-side item it leans to chips unless
+  2028 power shocks pass about 5.7 GW (2.9 GW as stored). The PJM 2028
+  hold alone (5.2 GW) leaves it at 51.3%; the likely PJM case (9.8 GW)
+  takes it to 39.7%.
+- We do not fold either side into the call. The ladder's cases are named
+  stress cases (the combinations add their units, so they are upper
+  bounds) and the chip-tool slip with HBM held is a stress case too.
+  No stance changes.
+
+Where: `recon/two_sided_run.py`, `recon/inputs/two_sided_inputs.json`,
+`recon/out/two_sided_run.json` and `.md` (ASCII); the README run order
+(after `recon/one_sided_run.py`); the reconciliation asset's feeds in
+`catalog/registry.json`; and the doc: the main tab's paragraph after
+"The items not in the call, together (WP129)", its 129th change log,
+section 6 of the reconciliation tab, the summary report's "What flips
+the call", and the database tab (WP130 update).
+
+Checks [E]: the script ran in about four minutes and passed its asserts.
+With no shock and no chip-side item, the 100 stored cells and the four
+blends come back exactly. Each of the twelve cases gives the ladder's
+stored units, cuts, grid multipliers and shares (the base share at 3
+decimals, the inside-view and reconciled shares at 4). With no shock,
+the three readings equal WP129's steps to 6 decimals. Chips do not move
+under any power cut, the chip-side items raise the reconciled share in
+every case in 2027 and 2028, and the share falls as the cut grows at
+every point of the search (53 points for 2027, 52 for 2028). Under the
+raw runner the output's 771 numbers all equal their raw values rounded
+once. The catalog has 71 assets and 412 files (was 408) with 0
+problems. The doc scans after the edits: the call table has 0 bad rows;
+the database tab differs from its generator in the same 19 known rows
+and the rent tab in the same 34 lines; the total scan is unchanged (32
+ok, 24 rounding, 33 explained, 25 not sums, 0 by hand); the chart scan
+reads 65 charts with 0 hits; the edge scan lists 1,266 edge shares in
+75 files (was 1,232 in 74; the 34 new ones are in the new output, which
+shows them at one decimal) and 227 candidate lines (was 226; the new
+one is a chance match: the main tab's 34% for the likely PJM case is a
+stored 0.343, not the 0.335 of an unrelated share); the chart edge
+check has 0 findings; the share-move scan from 17c67ce finds 0 moves;
+the past-date scan, run as of 2026-12-22, lists 73 lines (was 63): the
+ten new ones are lines dated 21 December (the House vote on the
+export-control package and the Texas public meeting on the Abilene
+draft permits), which the next update takes up. The report PDF has 86
+pages. The checks on 17c67ce (WP129; row 147 (c)): the rebuild check
+ran 107 lines, 0 failed, with a fixed point after 2 passes (123 steps,
+103 in dependency order), and changed no file; the raw-store check ran
+103 lines, 0 failed, compared 106,817 stored numbers (3,673 flags in 81
+files; the new file is WP129's output, with 26 flags and no fix), found
+0 not rounded once and 0 chart flags, and lists the same 97 doc
+candidates (two of them gain a match in the new output).
+
+How to run (about four minutes), from `ai-power-vs-chips/`, after
+`recon/one_sided_run.py` and `supply/screen/build_shocks.py`:
+`python3 -I recon/two_sided_run.py recon/inputs/two_sided_inputs.json recon/out`;
+then the catalog chain.
+
+Open: (a) run it again after a change to the chip-side inputs, the
+ladder's units, the gap model or the reconciliation (it is in the run
+block, after the WP129 line); (b) the 2027 power count and the named
+2027 slips (the Jupiter project, Northern Virginia hookups, generator
+rules), which now carry the 2027 direction; (c) the rebuild and
+raw-store checks on the WP130 commit (row 120 (a)).
+
 ### The items not in the call, run together (WP129; 2026-12-21)
 
 Result [E]: the call names sized items that it does not fold in, and all
@@ -16149,6 +16302,10 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `recon/inputs/one_sided_inputs.json` | Hand-kept inputs of the WP129 check: the small-site ranges (with the screen row's text, which the script checks against the screen inputs) and seed, the fiber and tool-slip settings, and the base-rate cases |
 | `recon/out/one_sided_run.json` | Output of the WP129 check |
 | `recon/out/one_sided_run.md` | Table of the WP129 check (ASCII) |
+| `recon/two_sided_run.py` | WP130 check (2026-12-21): both sides together. WP129's chip-side items (small sites, fiber's four cases weighted, the chip-tool slip with HBM held) with each of the twelve named power shocks that the shock ladder runs in the gap model's draws (WP34, WP35, WP42; the ladder's own units and grid multipliers), on the same draws (200,000; the 20 worlds of the reconciliation): for each case the shock with chips as stored, with small sites and fiber, and with every chip-side item; then the even points, the same-year grid cut at which the reconciled share is one half (as stored and with the chip-side items) or back at the call. Checks that the stored cells and blends, the ladder's stored chances and WP129's steps come back exactly. Changes no output; feeds no model |
+| `recon/inputs/two_sided_inputs.json` | Hand-kept inputs of the WP130 check: the ladder cases (in the stored order), the small-site rule under a shock (not cut), and the even-point search (blend, years, bracket and tolerance); the chip side is read from `recon/inputs/one_sided_inputs.json` |
+| `recon/out/two_sided_run.json` | Output of the WP130 check |
+| `recon/out/two_sided_run.md` | Table of the WP130 check (ASCII) |
 | `chain/build_chain.py` | The chip chain, wafers to tokens, 2025-2030 (WP31): wafers for logic, packaging and memory; growth by supplier; chips and HBM by vendor; vendor AI revenue against what buyers fund and the vendors' outlooks; GW by vendor and the US share; US power by region; tokens a month (40,000 draws); WP53 adds the token balance (the demand growth the fleet can absorb by year, even at Google's use level); WP55 adds an outside check of the capacity growth against Epoch AI's data on chips sold; WP56 adds a check of how much of the 2026 count is measured, and of our fill against the vendors' guides; WP57 links the token balance to the money side of the call (the reconciled chance that chips are the limit when money caps chips and when it is ample). From WP105 a whole percent exactly on a rounding edge shows one more decimal in `chain/out/chain_table.md`. Reads the workstream outputs, the gap model and the reconciliation, and feeds nothing back. From WP108 `units_by_vendor_m_6dp` and `growth_realized_6dp` keep six-decimal copies for the doc and the report |
 | `chain/inputs/chain_inputs.json` | Hand-kept inputs of the chain (2026-12-18): 26 sources (TrendForce's 3Q26 ranking of chip designers added in WP51, a cross-check of step 4; ByteDance's token count and the Chinese clouds' 2027 budget shift added in WP52; Tom's Hardware on Huawei's HBM limit added in WP53; Epoch AI's inference capacity and compute additions of chips sold added in WP55; Epoch AI's chip-sales data and the vendors' fourth-quarter guides added in WP56); 2025 references (packages, CoWoS, HBM, revenue); packages per wafer for the parts that WS4b does not cover; HBM per package; vendor revenue (reported, guided, Street, and the fourth-quarter guide check of WP56); tokens per MW by chip class, the use factors and the demand checks |
 | `chain/out/chain.json`, `chain/out/chain_table.md` | Output of the chain: the eight steps by year (P50, with P10-P90 for GW and tokens), the checks against WS2, WS3 and WS4b, and the tables of the main tab's section "Chip chain, 2025-2030" |
@@ -16659,6 +16816,11 @@ python3 -I supply/dram/tool_price_check.py supply/dram/out
 # and sites/out/arrival_base_rates.json, so run it after supply/dram/tool_price_check.py; about a minute; check only,
 # it feeds no model)
 python3 -I recon/one_sided_run.py recon/inputs/one_sided_inputs.json recon/out
+# WP130: both sides together, the chip-side items of WP129 with each named power shock of the shock ladder (re-runs
+# the gap model's head, the fiber test, the HBM model, the chip inputs and the memory model in memory, on their own
+# seeds; reads recon/out/one_sided_run.json and supply/screen/out/shocks.json and checks against them, so run it after
+# recon/one_sided_run.py and supply/screen/build_shocks.py; about four minutes; check only, it feeds no model)
+python3 -I recon/two_sided_run.py recon/inputs/two_sided_inputs.json recon/out
 # WP68: the turbine makers against our turbine path (reads the rent inputs and output: run it after the rent script)
 python3 -I supply/power_street/turbine_check.py
 # WP70: the PJM plant owners against our capacity path (reads the rent inputs and output: run it after the rent script)

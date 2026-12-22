@@ -1,0 +1,2034 @@
+{
+ "as_of": "2026-12-21",
+ "about": "WP130: both sides together. WP129's chip-side items (small sites WP81, fiber WP64, the chip-tool slip with HBM held WP124 and WP126) with each named power shock of the shock ladder (WP34, WP35, WP42) on the same draws of the gap model's 20 reconciliation worlds, and the same-year power cut at which the reconciled share hits one half or the call. A sensitivity: no stored output moves and the call does not change. Model output (E).",
+ "check": {
+  "stored_cells_come_back": 100,
+  "stored_blends_come_back": true,
+  "ladder_chances_come_back": 12,
+  "no_shock_gives_wp129": true,
+  "chip_side_items_raise_every_case": true,
+  "share_falls_as_the_cut_grows": true,
+  "draws_gap_model": 200000,
+  "draws_chip_inputs": 50000,
+  "even_point_runs": {
+   "2027": 53,
+   "2028": 52
+  }
+ },
+ "inputs": {
+  "cases": [
+   "base",
+   "jupiter",
+   "standby_half",
+   "rystad",
+   "sa",
+   "bear_2027",
+   "standby_full",
+   "bear_2028",
+   "pjm_hold",
+   "pjm_hold_likely",
+   "holds_2028",
+   "nova_hold"
+  ],
+  "small_sites_under_shocks": "not_cut",
+  "chip_side_inputs": "recon/inputs/one_sided_inputs.json",
+  "even_points": {
+   "blend": "reconciled",
+   "bracket_gw": [
+    -6.0,
+    15.0
+   ],
+   "tolerance_gw": 0.002,
+   "grid_p50_gw": {
+    "2027": 20.3,
+    "2028": 25.2
+   }
+  }
+ },
+ "the_call_reconciled": {
+  "2027": 0.458,
+  "2028": 0.569
+ },
+ "the_call_reconciled_6dp": {
+  "2027": 0.458175,
+  "2028": 0.568771
+ },
+ "cases": [
+  {
+   "id": "base",
+   "name": "Base (no cut)",
+   "label": "-",
+   "units": {
+    "2027": [],
+    "2028": []
+   },
+   "cut_gw": {
+    "2027": 0.0,
+    "2028": 0.0
+   },
+   "grid_mult": {
+    "2027": 1.0,
+    "2028": 1.0
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.645,
+      "2028": 0.898
+     },
+     "reconciled": {
+      "2027": 0.458,
+      "2028": 0.569
+     },
+     "outside_view": {
+      "2027": 0.309,
+      "2028": 0.349
+     },
+     "equal_weights": {
+      "2027": 0.483,
+      "2028": 0.542
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.64532,
+      "2028": 0.897823
+     },
+     "reconciled": {
+      "2027": 0.458175,
+      "2028": 0.568771
+     },
+     "outside_view": {
+      "2027": 0.308912,
+      "2028": 0.349359
+     },
+     "equal_weights": {
+      "2027": 0.483052,
+      "2028": 0.541876
+     }
+    },
+    "ours_ours": {
+     "2027": 0.712,
+     "2028": 0.924
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.718,
+      "2028": 0.918
+     },
+     "reconciled": {
+      "2027": 0.546,
+      "2028": 0.625
+     },
+     "outside_view": {
+      "2027": 0.404,
+      "2028": 0.414
+     },
+     "equal_weights": {
+      "2027": 0.55,
+      "2028": 0.586
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.71795,
+      "2028": 0.918409
+     },
+     "reconciled": {
+      "2027": 0.546002,
+      "2028": 0.624634
+     },
+     "outside_view": {
+      "2027": 0.40361,
+      "2028": 0.413856
+     },
+     "equal_weights": {
+      "2027": 0.549556,
+      "2028": 0.586107
+     }
+    },
+    "ours_ours": {
+     "2027": 0.777,
+     "2028": 0.94
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.718,
+      "2028": 0.92
+     },
+     "reconciled": {
+      "2027": 0.544,
+      "2028": 0.635
+     },
+     "outside_view": {
+      "2027": 0.4,
+      "2028": 0.425
+     },
+     "equal_weights": {
+      "2027": 0.547,
+      "2028": 0.595
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.717714,
+      "2028": 0.919939
+     },
+     "reconciled": {
+      "2027": 0.543674,
+      "2028": 0.634662
+     },
+     "outside_view": {
+      "2027": 0.399654,
+      "2028": 0.424941
+     },
+     "equal_weights": {
+      "2027": 0.547248,
+      "2028": 0.595131
+     }
+    },
+    "ours_ours": {
+     "2027": 0.777,
+     "2028": 0.942
+    }
+   }
+  },
+  {
+   "id": "jupiter",
+   "name": "Jupiter slips a year",
+   "label": "E",
+   "units": {
+    "2027": [
+     "jupiter"
+    ],
+    "2028": [
+     "jupiter"
+    ]
+   },
+   "cut_gw": {
+    "2027": 0.68,
+    "2028": 1.19
+   },
+   "grid_mult": {
+    "2027": 0.9665,
+    "2028": 0.9528
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.599,
+      "2028": 0.878
+     },
+     "reconciled": {
+      "2027": 0.421,
+      "2028": 0.545
+     },
+     "outside_view": {
+      "2027": 0.281,
+      "2028": 0.33
+     },
+     "equal_weights": {
+      "2027": 0.457,
+      "2028": 0.524
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.598788,
+      "2028": 0.878383
+     },
+     "reconciled": {
+      "2027": 0.420615,
+      "2028": 0.544608
+     },
+     "outside_view": {
+      "2027": 0.280701,
+      "2028": 0.330192
+     },
+     "equal_weights": {
+      "2027": 0.456569,
+      "2028": 0.524429
+     }
+    },
+    "ours_ours": {
+     "2027": 0.667,
+     "2028": 0.907
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.677,
+      "2028": 0.902
+     },
+     "reconciled": {
+      "2027": 0.511,
+      "2028": 0.602
+     },
+     "outside_view": {
+      "2027": 0.374,
+      "2028": 0.393
+     },
+     "equal_weights": {
+      "2027": 0.524,
+      "2028": 0.569
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.67745,
+      "2028": 0.902361
+     },
+     "reconciled": {
+      "2027": 0.510774,
+      "2028": 0.602226
+     },
+     "outside_view": {
+      "2027": 0.373594,
+      "2028": 0.39314
+     },
+     "equal_weights": {
+      "2027": 0.523835,
+      "2028": 0.56939
+     }
+    },
+    "ours_ours": {
+     "2027": 0.738,
+     "2028": 0.927
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.677,
+      "2028": 0.904
+     },
+     "reconciled": {
+      "2027": 0.508,
+      "2028": 0.612
+     },
+     "outside_view": {
+      "2027": 0.37,
+      "2028": 0.404
+     },
+     "equal_weights": {
+      "2027": 0.521,
+      "2028": 0.579
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.677178,
+      "2028": 0.904051
+     },
+     "reconciled": {
+      "2027": 0.508338,
+      "2028": 0.612486
+     },
+     "outside_view": {
+      "2027": 0.369614,
+      "2028": 0.403848
+     },
+     "equal_weights": {
+      "2027": 0.521475,
+      "2028": 0.578564
+     }
+    },
+    "ours_ours": {
+     "2027": 0.738,
+     "2028": 0.928
+    }
+   }
+  },
+  {
+   "id": "standby_half",
+   "name": "Generator cover at half of load (mean)",
+   "label": "E",
+   "units": {
+    "2027": [
+     "standby_half"
+    ],
+    "2028": [
+     "standby_half"
+    ]
+   },
+   "cut_gw": {
+    "2027": 2.6,
+    "2028": 3.4
+   },
+   "grid_mult": {
+    "2027": 0.8719,
+    "2028": 0.8651
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.461,
+      "2028": 0.836
+     },
+     "reconciled": {
+      "2027": 0.32,
+      "2028": 0.499
+     },
+     "outside_view": {
+      "2027": 0.214,
+      "2028": 0.297
+     },
+     "equal_weights": {
+      "2027": 0.386,
+      "2028": 0.492
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.461131,
+      "2028": 0.836332
+     },
+     "reconciled": {
+      "2027": 0.319991,
+      "2028": 0.499362
+     },
+     "outside_view": {
+      "2027": 0.214101,
+      "2028": 0.29727
+     },
+     "equal_weights": {
+      "2027": 0.386333,
+      "2028": 0.492286
+     }
+    },
+    "ours_ours": {
+     "2027": 0.526,
+     "2028": 0.868
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.553,
+      "2028": 0.867
+     },
+     "reconciled": {
+      "2027": 0.413,
+      "2028": 0.56
+     },
+     "outside_view": {
+      "2027": 0.298,
+      "2028": 0.357
+     },
+     "equal_weights": {
+      "2027": 0.453,
+      "2028": 0.538
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.553404,
+      "2028": 0.866562
+     },
+     "reconciled": {
+      "2027": 0.412517,
+      "2028": 0.559595
+     },
+     "outside_view": {
+      "2027": 0.297808,
+      "2028": 0.356914
+     },
+     "equal_weights": {
+      "2027": 0.453268,
+      "2028": 0.53827
+     }
+    },
+    "ours_ours": {
+     "2027": 0.616,
+     "2028": 0.895
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.553,
+      "2028": 0.869
+     },
+     "reconciled": {
+      "2027": 0.41,
+      "2028": 0.57
+     },
+     "outside_view": {
+      "2027": 0.294,
+      "2028": 0.367
+     },
+     "equal_weights": {
+      "2027": 0.451,
+      "2028": 0.548
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.553032,
+      "2028": 0.868724
+     },
+     "reconciled": {
+      "2027": 0.40981,
+      "2028": 0.570114
+     },
+     "outside_view": {
+      "2027": 0.293771,
+      "2028": 0.366885
+     },
+     "equal_weights": {
+      "2027": 0.450768,
+      "2028": 0.547544
+     }
+    },
+    "ours_ours": {
+     "2027": 0.615,
+     "2028": 0.897
+    }
+   }
+  },
+  {
+   "id": "rystad",
+   "name": "Rystad: moratoriums into 2028",
+   "label": "F, secondary",
+   "units": {
+    "2027": [
+     "rystad"
+    ],
+    "2028": [
+     "rystad"
+    ]
+   },
+   "cut_gw": {
+    "2027": 2.5,
+    "2028": 12.0
+   },
+   "grid_mult": {
+    "2027": 0.8768,
+    "2028": 0.5238
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.393,
+      "2028": 0.488
+     },
+     "reconciled": {
+      "2027": 0.276,
+      "2028": 0.26
+     },
+     "outside_view": {
+      "2027": 0.189,
+      "2028": 0.17
+     },
+     "equal_weights": {
+      "2027": 0.356,
+      "2028": 0.332
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.393041,
+      "2028": 0.488377
+     },
+     "reconciled": {
+      "2027": 0.275513,
+      "2028": 0.260402
+     },
+     "outside_view": {
+      "2027": 0.189285,
+      "2028": 0.170238
+     },
+     "equal_weights": {
+      "2027": 0.35562,
+      "2028": 0.331506
+     }
+    },
+    "ours_ours": {
+     "2027": 0.454,
+     "2028": 0.522
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.489,
+      "2028": 0.547
+     },
+     "reconciled": {
+      "2027": 0.367,
+      "2028": 0.317
+     },
+     "outside_view": {
+      "2027": 0.267,
+      "2028": 0.206
+     },
+     "equal_weights": {
+      "2027": 0.421,
+      "2028": 0.372
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.48927,
+      "2028": 0.546953
+     },
+     "reconciled": {
+      "2027": 0.366841,
+      "2028": 0.317479
+     },
+     "outside_view": {
+      "2027": 0.267054,
+      "2028": 0.206373
+     },
+     "equal_weights": {
+      "2027": 0.421058,
+      "2028": 0.371923
+     }
+    },
+    "ours_ours": {
+     "2027": 0.549,
+     "2028": 0.58
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.489,
+      "2028": 0.55
+     },
+     "reconciled": {
+      "2027": 0.364,
+      "2028": 0.325
+     },
+     "outside_view": {
+      "2027": 0.263,
+      "2028": 0.211
+     },
+     "equal_weights": {
+      "2027": 0.419,
+      "2028": 0.379
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.488888,
+      "2028": 0.549942
+     },
+     "reconciled": {
+      "2027": 0.364039,
+      "2028": 0.325277
+     },
+     "outside_view": {
+      "2027": 0.263106,
+      "2028": 0.21145
+     },
+     "equal_weights": {
+      "2027": 0.41852,
+      "2028": 0.378922
+     }
+    },
+    "ours_ours": {
+     "2027": 0.549,
+     "2028": 0.583
+    }
+   }
+  },
+  {
+   "id": "sa",
+   "name": "SemiAnalysis moratorium count in 2027",
+   "label": "E",
+   "units": {
+    "2027": [
+     "sa"
+    ],
+    "2028": []
+   },
+   "cut_gw": {
+    "2027": 2.88,
+    "2028": 0.0
+   },
+   "grid_mult": {
+    "2027": 0.8581,
+    "2028": 1.0
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.469,
+      "2028": 0.906
+     },
+     "reconciled": {
+      "2027": 0.325,
+      "2028": 0.581
+     },
+     "outside_view": {
+      "2027": 0.217,
+      "2028": 0.359
+     },
+     "equal_weights": {
+      "2027": 0.39,
+      "2028": 0.551
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.469221,
+      "2028": 0.90636
+     },
+     "reconciled": {
+      "2027": 0.32529,
+      "2028": 0.580623
+     },
+     "outside_view": {
+      "2027": 0.217036,
+      "2028": 0.359387
+     },
+     "equal_weights": {
+      "2027": 0.389928,
+      "2028": 0.550601
+     }
+    },
+    "ours_ours": {
+     "2027": 0.535,
+     "2028": 0.931
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.561,
+      "2028": 0.926
+     },
+     "reconciled": {
+      "2027": 0.418,
+      "2028": 0.636
+     },
+     "outside_view": {
+      "2027": 0.301,
+      "2028": 0.425
+     },
+     "equal_weights": {
+      "2027": 0.457,
+      "2028": 0.595
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.561062,
+      "2028": 0.925516
+     },
+     "reconciled": {
+      "2027": 0.417758,
+      "2028": 0.635764
+     },
+     "outside_view": {
+      "2027": 0.301265,
+      "2028": 0.424773
+     },
+     "equal_weights": {
+      "2027": 0.456912,
+      "2028": 0.594534
+     }
+    },
+    "ours_ours": {
+     "2027": 0.624,
+     "2028": 0.946
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.561,
+      "2028": 0.927
+     },
+     "reconciled": {
+      "2027": 0.415,
+      "2028": 0.646
+     },
+     "outside_view": {
+      "2027": 0.297,
+      "2028": 0.436
+     },
+     "equal_weights": {
+      "2027": 0.454,
+      "2028": 0.604
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.560715,
+      "2028": 0.926934
+     },
+     "reconciled": {
+      "2027": 0.415078,
+      "2028": 0.645772
+     },
+     "outside_view": {
+      "2027": 0.297225,
+      "2028": 0.436158
+     },
+     "equal_weights": {
+      "2027": 0.454427,
+      "2028": 0.603585
+     }
+    },
+    "ours_ours": {
+     "2027": 0.623,
+     "2028": 0.948
+    }
+   }
+  },
+  {
+   "id": "bear_2027",
+   "name": "SemiAnalysis count + Jupiter + cover at half",
+   "label": "E",
+   "units": {
+    "2027": [
+     "sa",
+     "jupiter",
+     "standby_half"
+    ],
+    "2028": [
+     "jupiter",
+     "standby_half"
+    ]
+   },
+   "cut_gw": {
+    "2027": 6.16,
+    "2028": 4.59
+   },
+   "grid_mult": {
+    "2027": 0.6966,
+    "2028": 0.8179
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.224,
+      "2028": 0.822
+     },
+     "reconciled": {
+      "2027": 0.17,
+      "2028": 0.486
+     },
+     "outside_view": {
+      "2027": 0.136,
+      "2028": 0.288
+     },
+     "equal_weights": {
+      "2027": 0.28,
+      "2028": 0.483
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.223904,
+      "2028": 0.822025
+     },
+     "reconciled": {
+      "2027": 0.170184,
+      "2028": 0.485681
+     },
+     "outside_view": {
+      "2027": 0.136323,
+      "2028": 0.288166
+     },
+     "equal_weights": {
+      "2027": 0.279739,
+      "2028": 0.482712
+     }
+    },
+    "ours_ours": {
+     "2027": 0.266,
+     "2028": 0.855
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.318,
+      "2028": 0.854
+     },
+     "reconciled": {
+      "2027": 0.25,
+      "2028": 0.547
+     },
+     "outside_view": {
+      "2027": 0.194,
+      "2028": 0.347
+     },
+     "equal_weights": {
+      "2027": 0.337,
+      "2028": 0.529
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.317521,
+      "2028": 0.854371
+     },
+     "reconciled": {
+      "2027": 0.249715,
+      "2028": 0.546661
+     },
+     "outside_view": {
+      "2027": 0.193817,
+      "2028": 0.346799
+     },
+     "equal_weights": {
+      "2027": 0.336858,
+      "2028": 0.528999
+     }
+    },
+    "ours_ours": {
+     "2027": 0.365,
+     "2028": 0.884
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.317,
+      "2028": 0.857
+     },
+     "reconciled": {
+      "2027": 0.247,
+      "2028": 0.557
+     },
+     "outside_view": {
+      "2027": 0.19,
+      "2028": 0.357
+     },
+     "equal_weights": {
+      "2027": 0.334,
+      "2028": 0.538
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.317064,
+      "2028": 0.856575
+     },
+     "reconciled": {
+      "2027": 0.246888,
+      "2028": 0.55722
+     },
+     "outside_view": {
+      "2027": 0.190373,
+      "2028": 0.35653
+     },
+     "equal_weights": {
+      "2027": 0.334388,
+      "2028": 0.538279
+     }
+    },
+    "ours_ours": {
+     "2027": 0.365,
+     "2028": 0.886
+    }
+   }
+  },
+  {
+   "id": "standby_full",
+   "name": "Full generator cover (P50)",
+   "label": "E",
+   "units": {
+    "2027": [
+     "standby_full"
+    ],
+    "2028": [
+     "standby_full"
+    ]
+   },
+   "cut_gw": {
+    "2027": 9.2,
+    "2028": 11.4
+   },
+   "grid_mult": {
+    "2027": 0.5468,
+    "2028": 0.5476
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.063,
+      "2028": 0.574
+     },
+     "reconciled": {
+      "2027": 0.074,
+      "2028": 0.308
+     },
+     "outside_view": {
+      "2027": 0.089,
+      "2028": 0.191
+     },
+     "equal_weights": {
+      "2027": 0.19,
+      "2028": 0.363
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.062782,
+      "2028": 0.574281
+     },
+     "reconciled": {
+      "2027": 0.074112,
+      "2028": 0.308093
+     },
+     "outside_view": {
+      "2027": 0.089057,
+      "2028": 0.191052
+     },
+     "equal_weights": {
+      "2027": 0.190334,
+      "2028": 0.362758
+     }
+    },
+    "ours_ours": {
+     "2027": 0.076,
+     "2028": 0.61
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.122,
+      "2028": 0.629
+     },
+     "reconciled": {
+      "2027": 0.123,
+      "2028": 0.369
+     },
+     "outside_view": {
+      "2027": 0.123,
+      "2028": 0.233
+     },
+     "equal_weights": {
+      "2027": 0.233,
+      "2028": 0.406
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.121767,
+      "2028": 0.629453
+     },
+     "reconciled": {
+      "2027": 0.123142,
+      "2028": 0.368843
+     },
+     "outside_view": {
+      "2027": 0.122517,
+      "2028": 0.232638
+     },
+     "equal_weights": {
+      "2027": 0.233374,
+      "2028": 0.406231
+     }
+    },
+    "ours_ours": {
+     "2027": 0.142,
+     "2028": 0.664
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.121,
+      "2028": 0.632
+     },
+     "reconciled": {
+      "2027": 0.121,
+      "2028": 0.378
+     },
+     "outside_view": {
+      "2027": 0.12,
+      "2028": 0.239
+     },
+     "equal_weights": {
+      "2027": 0.231,
+      "2028": 0.414
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.121368,
+      "2028": 0.632498
+     },
+     "reconciled": {
+      "2027": 0.120898,
+      "2028": 0.377798
+     },
+     "outside_view": {
+      "2027": 0.120182,
+      "2028": 0.238823
+     },
+     "equal_weights": {
+      "2027": 0.231322,
+      "2028": 0.414114
+     }
+    },
+    "ours_ours": {
+     "2027": 0.142,
+     "2028": 0.667
+    }
+   }
+  },
+  {
+   "id": "bear_2028",
+   "name": "Rystad + Jupiter + cover at half",
+   "label": "E",
+   "units": {
+    "2027": [
+     "rystad",
+     "jupiter",
+     "standby_half"
+    ],
+    "2028": [
+     "rystad",
+     "jupiter",
+     "standby_half"
+    ]
+   },
+   "cut_gw": {
+    "2027": 5.78,
+    "2028": 16.59
+   },
+   "grid_mult": {
+    "2027": 0.7153,
+    "2028": 0.3417
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.162,
+      "2028": 0.275
+     },
+     "reconciled": {
+      "2027": 0.135,
+      "2028": 0.159
+     },
+     "outside_view": {
+      "2027": 0.121,
+      "2028": 0.132
+     },
+     "equal_weights": {
+      "2027": 0.253,
+      "2028": 0.265
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.162363,
+      "2028": 0.275238
+     },
+     "reconciled": {
+      "2027": 0.134836,
+      "2028": 0.159369
+     },
+     "outside_view": {
+      "2027": 0.121393,
+      "2028": 0.132381
+     },
+     "equal_weights": {
+      "2027": 0.252963,
+      "2028": 0.265476
+     }
+    },
+    "ours_ours": {
+     "2027": 0.195,
+     "2028": 0.295
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.249,
+      "2028": 0.329
+     },
+     "reconciled": {
+      "2027": 0.206,
+      "2028": 0.201
+     },
+     "outside_view": {
+      "2027": 0.171,
+      "2028": 0.156
+     },
+     "equal_weights": {
+      "2027": 0.305,
+      "2028": 0.295
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.249126,
+      "2028": 0.328956
+     },
+     "reconciled": {
+      "2027": 0.206364,
+      "2028": 0.201155
+     },
+     "outside_view": {
+      "2027": 0.170618,
+      "2028": 0.155673
+     },
+     "equal_weights": {
+      "2027": 0.305224,
+      "2028": 0.295371
+     }
+    },
+    "ours_ours": {
+     "2027": 0.288,
+     "2028": 0.35
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.249,
+      "2028": 0.331
+     },
+     "reconciled": {
+      "2027": 0.204,
+      "2028": 0.206
+     },
+     "outside_view": {
+      "2027": 0.167,
+      "2028": 0.159
+     },
+     "equal_weights": {
+      "2027": 0.303,
+      "2028": 0.3
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.248638,
+      "2028": 0.33112
+     },
+     "reconciled": {
+      "2027": 0.203639,
+      "2028": 0.206023
+     },
+     "outside_view": {
+      "2027": 0.167495,
+      "2028": 0.158769
+     },
+     "equal_weights": {
+      "2027": 0.302858,
+      "2028": 0.300299
+     }
+    },
+    "ours_ours": {
+     "2027": 0.288,
+     "2028": 0.352
+    }
+   }
+  },
+  {
+   "id": "pjm_hold",
+   "name": "PJM states hold 2028 hookups to 1-in-10 (WP35)",
+   "label": "E",
+   "units": {
+    "2027": [],
+    "2028": [
+     "pjm_hold"
+    ]
+   },
+   "cut_gw": {
+    "2027": 0.0,
+    "2028": 5.2
+   },
+   "grid_mult": {
+    "2027": 1.0,
+    "2028": 0.7937
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.609,
+      "2028": 0.77
+     },
+     "reconciled": {
+      "2027": 0.429,
+      "2028": 0.44
+     },
+     "outside_view": {
+      "2027": 0.287,
+      "2028": 0.259
+     },
+     "equal_weights": {
+      "2027": 0.463,
+      "2028": 0.451
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.60861,
+      "2028": 0.770393
+     },
+     "reconciled": {
+      "2027": 0.428991,
+      "2028": 0.440404
+     },
+     "outside_view": {
+      "2027": 0.287318,
+      "2028": 0.259333
+     },
+     "equal_weights": {
+      "2027": 0.462537,
+      "2028": 0.451354
+     }
+    },
+    "ours_ours": {
+     "2027": 0.676,
+     "2028": 0.806
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.686,
+      "2028": 0.809
+     },
+     "reconciled": {
+      "2027": 0.519,
+      "2028": 0.503
+     },
+     "outside_view": {
+      "2027": 0.381,
+      "2028": 0.314
+     },
+     "equal_weights": {
+      "2027": 0.53,
+      "2028": 0.498
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.686119,
+      "2028": 0.809432
+     },
+     "reconciled": {
+      "2027": 0.518799,
+      "2028": 0.502774
+     },
+     "outside_view": {
+      "2027": 0.38079,
+      "2028": 0.313872
+     },
+     "equal_weights": {
+      "2027": 0.529795,
+      "2028": 0.497797
+     }
+    },
+    "ours_ours": {
+     "2027": 0.747,
+     "2028": 0.842
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.686,
+      "2028": 0.812
+     },
+     "reconciled": {
+      "2027": 0.516,
+      "2028": 0.513
+     },
+     "outside_view": {
+      "2027": 0.377,
+      "2028": 0.323
+     },
+     "equal_weights": {
+      "2027": 0.527,
+      "2028": 0.507
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.685861,
+      "2028": 0.811745
+     },
+     "reconciled": {
+      "2027": 0.516377,
+      "2028": 0.513157
+     },
+     "outside_view": {
+      "2027": 0.3768,
+      "2028": 0.322669
+     },
+     "equal_weights": {
+      "2027": 0.527436,
+      "2028": 0.506909
+     }
+    },
+    "ours_ours": {
+     "2027": 0.746,
+     "2028": 0.844
+    }
+   }
+  },
+  {
+   "id": "pjm_hold_likely",
+   "name": "PJM hold + Jupiter + cover at half (WP35)",
+   "label": "E",
+   "units": {
+    "2027": [
+     "jupiter",
+     "standby_half"
+    ],
+    "2028": [
+     "pjm_hold",
+     "jupiter",
+     "standby_half"
+    ]
+   },
+   "cut_gw": {
+    "2027": 3.28,
+    "2028": 9.79
+   },
+   "grid_mult": {
+    "2027": 0.8384,
+    "2028": 0.6115
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.362,
+      "2028": 0.605
+     },
+     "reconciled": {
+      "2027": 0.255,
+      "2028": 0.326
+     },
+     "outside_view": {
+      "2027": 0.178,
+      "2028": 0.199
+     },
+     "equal_weights": {
+      "2027": 0.341,
+      "2028": 0.375
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.362205,
+      "2028": 0.605227
+     },
+     "reconciled": {
+      "2027": 0.255375,
+      "2028": 0.326119
+     },
+     "outside_view": {
+      "2027": 0.178145,
+      "2028": 0.199016
+     },
+     "equal_weights": {
+      "2027": 0.341469,
+      "2028": 0.374602
+     }
+    },
+    "ours_ours": {
+     "2027": 0.42,
+     "2028": 0.642
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.46,
+      "2028": 0.659
+     },
+     "reconciled": {
+      "2027": 0.346,
+      "2028": 0.388
+     },
+     "outside_view": {
+      "2027": 0.253,
+      "2028": 0.242
+     },
+     "equal_weights": {
+      "2027": 0.406,
+      "2028": 0.419
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.459543,
+      "2028": 0.659273
+     },
+     "reconciled": {
+      "2027": 0.345522,
+      "2028": 0.387802
+     },
+     "outside_view": {
+      "2027": 0.252593,
+      "2028": 0.242386
+     },
+     "equal_weights": {
+      "2027": 0.405836,
+      "2028": 0.418841
+     }
+    },
+    "ours_ours": {
+     "2027": 0.518,
+     "2028": 0.695
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.459,
+      "2028": 0.662
+     },
+     "reconciled": {
+      "2027": 0.343,
+      "2028": 0.397
+     },
+     "outside_view": {
+      "2027": 0.249,
+      "2028": 0.249
+     },
+     "equal_weights": {
+      "2027": 0.403,
+      "2028": 0.427
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.459111,
+      "2028": 0.662225
+     },
+     "reconciled": {
+      "2027": 0.342696,
+      "2028": 0.397031
+     },
+     "outside_view": {
+      "2027": 0.248728,
+      "2028": 0.248878
+     },
+     "equal_weights": {
+      "2027": 0.403305,
+      "2028": 0.426922
+     }
+    },
+    "ours_ours": {
+     "2027": 0.518,
+     "2028": 0.698
+    }
+   }
+  },
+  {
+   "id": "holds_2028",
+   "name": "PJM hold + ERCOT pause, 2028 (WP35)",
+   "label": "E",
+   "units": {
+    "2027": [],
+    "2028": [
+     "pjm_hold",
+     "ercot_pause"
+    ]
+   },
+   "cut_gw": {
+    "2027": 0.0,
+    "2028": 10.0
+   },
+   "grid_mult": {
+    "2027": 1.0,
+    "2028": 0.6032
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.57,
+      "2028": 0.571
+     },
+     "reconciled": {
+      "2027": 0.399,
+      "2028": 0.306
+     },
+     "outside_view": {
+      "2027": 0.267,
+      "2028": 0.19
+     },
+     "equal_weights": {
+      "2027": 0.442,
+      "2028": 0.361
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.569644,
+      "2028": 0.570609
+     },
+     "reconciled": {
+      "2027": 0.399367,
+      "2028": 0.305577
+     },
+     "outside_view": {
+      "2027": 0.266644,
+      "2028": 0.189542
+     },
+     "equal_weights": {
+      "2027": 0.441884,
+      "2028": 0.36104
+     }
+    },
+    "ours_ours": {
+     "2027": 0.638,
+     "2028": 0.607
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.652,
+      "2028": 0.626
+     },
+     "reconciled": {
+      "2027": 0.491,
+      "2028": 0.366
+     },
+     "outside_view": {
+      "2027": 0.358,
+      "2028": 0.231
+     },
+     "equal_weights": {
+      "2027": 0.51,
+      "2028": 0.404
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.652171,
+      "2028": 0.626004
+     },
+     "reconciled": {
+      "2027": 0.49081,
+      "2028": 0.366052
+     },
+     "outside_view": {
+      "2027": 0.358325,
+      "2028": 0.230637
+     },
+     "equal_weights": {
+      "2027": 0.509624,
+      "2028": 0.404248
+     }
+    },
+    "ours_ours": {
+     "2027": 0.714,
+     "2028": 0.661
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.652,
+      "2028": 0.629
+     },
+     "reconciled": {
+      "2027": 0.488,
+      "2028": 0.375
+     },
+     "outside_view": {
+      "2027": 0.354,
+      "2028": 0.237
+     },
+     "equal_weights": {
+      "2027": 0.507,
+      "2028": 0.412
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.651888,
+      "2028": 0.628975
+     },
+     "reconciled": {
+      "2027": 0.488319,
+      "2028": 0.374869
+     },
+     "outside_view": {
+      "2027": 0.354309,
+      "2028": 0.236683
+     },
+     "equal_weights": {
+      "2027": 0.507231,
+      "2028": 0.412049
+     }
+    },
+    "ours_ours": {
+     "2027": 0.714,
+     "2028": 0.664
+    }
+   }
+  },
+  {
+   "id": "nova_hold",
+   "name": "Northern Virginia holds new hookups, 2027-2028 (WP42)",
+   "label": "E",
+   "units": {
+    "2027": [
+     "nova_hold"
+    ],
+    "2028": [
+     "nova_hold"
+    ]
+   },
+   "cut_gw": {
+    "2027": 1.2,
+    "2028": 2.51
+   },
+   "grid_mult": {
+    "2027": 0.9409,
+    "2028": 0.9005
+   },
+   "stored": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.558,
+      "2028": 0.852
+     },
+     "reconciled": {
+      "2027": 0.389,
+      "2028": 0.515
+     },
+     "outside_view": {
+      "2027": 0.259,
+      "2028": 0.308
+     },
+     "equal_weights": {
+      "2027": 0.435,
+      "2028": 0.504
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.557818,
+      "2028": 0.852126
+     },
+     "reconciled": {
+      "2027": 0.389268,
+      "2028": 0.515388
+     },
+     "outside_view": {
+      "2027": 0.258694,
+      "2028": 0.308472
+     },
+     "equal_weights": {
+      "2027": 0.434619,
+      "2028": 0.503601
+     }
+    },
+    "ours_ours": {
+     "2027": 0.626,
+     "2028": 0.883
+    }
+   },
+   "small_sites_fiber": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.641,
+      "2028": 0.88
+     },
+     "reconciled": {
+      "2027": 0.481,
+      "2028": 0.575
+     },
+     "outside_view": {
+      "2027": 0.349,
+      "2028": 0.369
+     },
+     "equal_weights": {
+      "2027": 0.502,
+      "2028": 0.549
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.641455,
+      "2028": 0.879995
+     },
+     "reconciled": {
+      "2027": 0.480855,
+      "2028": 0.574681
+     },
+     "outside_view": {
+      "2027": 0.349395,
+      "2028": 0.36926
+     },
+     "equal_weights": {
+      "2027": 0.502188,
+      "2028": 0.549213
+     }
+    },
+    "ours_ours": {
+     "2027": 0.704,
+     "2028": 0.907
+    }
+   },
+   "all": {
+    "blends": {
+     "inside_view": {
+      "2027": 0.641,
+      "2028": 0.882
+     },
+     "reconciled": {
+      "2027": 0.478,
+      "2028": 0.585
+     },
+     "outside_view": {
+      "2027": 0.345,
+      "2028": 0.379
+     },
+     "equal_weights": {
+      "2027": 0.5,
+      "2028": 0.558
+     }
+    },
+    "blends_6dp": {
+     "inside_view": {
+      "2027": 0.641129,
+      "2028": 0.881924
+     },
+     "reconciled": {
+      "2027": 0.478325,
+      "2028": 0.585107
+     },
+     "outside_view": {
+      "2027": 0.345394,
+      "2028": 0.379482
+     },
+     "equal_weights": {
+      "2027": 0.499785,
+      "2028": 0.558462
+     }
+    },
+    "ours_ours": {
+     "2027": 0.704,
+     "2028": 0.909
+    }
+   }
+  }
+ ],
+ "even_points_gw": {
+  "2027": {
+   "stored_to_one_half": {
+    "cut_gw": -0.94,
+    "bracket_gw": [
+     -0.9371,
+     -0.9359
+    ],
+    "share_at_bracket": [
+     0.500035,
+     0.499979
+    ],
+    "halvings": 14
+   },
+   "small_sites_fiber_to_one_half": {
+    "cut_gw": 1.07,
+    "bracket_gw": [
+     1.0649,
+     1.0662
+    ],
+    "share_at_bracket": [
+     0.500024,
+     0.499972
+    ],
+    "halvings": 14
+   },
+   "all_to_one_half": {
+    "cut_gw": 1.01,
+    "bracket_gw": [
+     1.0085,
+     1.0098
+    ],
+    "share_at_bracket": [
+     0.500046,
+     0.499991
+    ],
+    "halvings": 14
+   },
+   "small_sites_fiber_to_the_call": {
+    "cut_gw": 2.0,
+    "bracket_gw": [
+     1.9968,
+     1.998
+    ],
+    "share_at_bracket": [
+     0.458176,
+     0.45812
+    ],
+    "halvings": 14
+   },
+   "all_to_the_call": {
+    "cut_gw": 1.94,
+    "bracket_gw": [
+     1.9391,
+     1.9404
+    ],
+    "share_at_bracket": [
+     0.458215,
+     0.458153
+    ],
+    "halvings": 14
+   }
+  },
+  "2028": {
+   "stored_to_one_half": {
+    "cut_gw": 2.92,
+    "bracket_gw": [
+     2.9158,
+     2.9171
+    ],
+    "share_at_bracket": [
+     0.500002,
+     0.499971
+    ],
+    "halvings": 14
+   },
+   "small_sites_fiber_to_one_half": {
+    "cut_gw": 5.3,
+    "bracket_gw": [
+     5.3036,
+     5.3049
+    ],
+    "share_at_bracket": [
+     0.500006,
+     0.499973
+    ],
+    "halvings": 14
+   },
+   "all_to_one_half": {
+    "cut_gw": 5.69,
+    "bracket_gw": [
+     5.6933,
+     5.6946
+    ],
+    "share_at_bracket": [
+     0.50002,
+     0.499986
+    ],
+    "halvings": 14
+   },
+   "small_sites_fiber_to_the_call": {
+    "cut_gw": 2.54,
+    "bracket_gw": [
+     2.5441,
+     2.5453
+    ],
+    "share_at_bracket": [
+     0.568794,
+     0.56876
+    ],
+    "halvings": 14
+   },
+   "all_to_the_call": {
+    "cut_gw": 2.99,
+    "bracket_gw": [
+     2.9901,
+     2.9914
+    ],
+    "share_at_bracket": [
+     0.568791,
+     0.568761
+    ],
+    "halvings": 14
+   }
+  }
+ },
+ "summary": {
+  "2027": {
+   "two_sided_at_or_above_one_half": [
+    "base",
+    "jupiter",
+    "pjm_hold"
+   ],
+   "two_sided_below_the_call": [
+    "standby_half",
+    "rystad",
+    "sa",
+    "bear_2027",
+    "standby_full",
+    "bear_2028",
+    "pjm_hold_likely"
+   ],
+   "stored_at_or_above_one_half": []
+  },
+  "2028": {
+   "two_sided_at_or_above_one_half": [
+    "base",
+    "jupiter",
+    "standby_half",
+    "sa",
+    "bear_2027",
+    "pjm_hold",
+    "nova_hold"
+   ],
+   "two_sided_below_the_call": [
+    "rystad",
+    "bear_2027",
+    "standby_full",
+    "bear_2028",
+    "pjm_hold",
+    "pjm_hold_likely",
+    "holds_2028"
+   ],
+   "stored_at_or_above_one_half": [
+    "base",
+    "jupiter",
+    "sa",
+    "nova_hold"
+   ]
+  }
+ },
+ "notes": {
+  "sides": "'stored' = the shock with chips as stored (the ladder's own run); 'small_sites_fiber' = with small sites and fiber's four cases weighted; 'all' = also with the chip-tool slip with HBM held (a stress case).",
+  "even_points": "A same-year cut from the grid line in all five power worlds (the ladder's method); a negative cut adds grid power. 'x_to_the_call' is the cut that brings side x back to the call's stored reconciled share: what the chip-side items are worth in GW of power that year.",
+  "cases": "The ladder's cases are named stress cases, not central estimates; the combinations add their units (upper bounds). The two Texas cases come from a stored WP12 output and are not run here.",
+  "small_sites": "Small sites are added after the shock and are not cut (the shocks are aimed at large loads); some of them may already sit in WS13's reuse, so the chip-side lift is an upper side."
+ },
+ "reads": [
+  "recon/inputs/two_sided_inputs.json",
+  "recon/inputs/one_sided_inputs.json",
+  "recon/out/one_sided_run.json",
+  "recon/out/recon.json",
+  "recon/inputs/outside_reports.json",
+  "model/gap_model_v4.py",
+  "model/results/gap_results_v4.json",
+  "model/chip_inputs_v4.py",
+  "model/inputs/chip_inputs_v4.json",
+  "model/results/chip_inputs_v4.json",
+  "supply/screen/inputs/screen_inputs.json",
+  "supply/screen/out/screen.json",
+  "supply/screen/out/shocks.json",
+  "supply/standby/out/standby_balance.json",
+  "supply/gas/out/gas_balance.json",
+  "sites/out/texas_freeze_2028.json",
+  "supply/grid/inputs/grid_inputs.json",
+  "supply/optics/fiber_gap_run.py",
+  "supply/optics/inputs/fiber_inputs.json",
+  "supply/optics/out/optics_balance.json",
+  "chain/out/chain.json",
+  "supply/hbm/hbm_slip_check.py",
+  "supply/hbm/build_hbm.py",
+  "supply/hbm/inputs/hbm_inputs.json",
+  "supply/hbm/out/hbm_slip_check.json",
+  "supply/hbm/out/hbm_balance.json",
+  "supply/hbm/out/hbm_gap_run.json",
+  "supply/accelerators/out/plan_2027.json",
+  "supply/dram/tool_price_check.py",
+  "supply/dram/build_dram.py",
+  "supply/dram/inputs/dram_inputs.json",
+  "supply/dram/out/tool_price_check.json"
+ ]
+}

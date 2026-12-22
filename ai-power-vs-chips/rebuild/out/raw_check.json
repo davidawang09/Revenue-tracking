@@ -1,13 +1,13 @@
 {
  "about": "WP110 raw-store check: each stored number against its raw value (the script's own unrounded result on the stored inputs, rebuild/raw_runner.py); flags are stored numbers whose half-up rounding at 1-3 fewer decimals differs from the raw value's; doc candidates are export lines that hold a flag's stored rounding beside two numbers of the same object (read each by hand); chart flags are numbers in the chart code that only a stored value, and no raw value, rounds to.",
  "record": "README run block (rebuild/rebuild_check.py plan)",
- "minutes": 53.3,
- "lines_run": 102,
+ "minutes": 54.9,
+ "lines_run": 103,
  "lines_failed": [],
  "lines_skipped": [],
- "leaves_compared": 106333,
- "leaves_raw_differs": 64641,
- "flags": 3647,
+ "leaves_compared": 106817,
+ "leaves_raw_differs": 64933,
+ "flags": 3673,
  "flags_by_file": {
   "model/results/gap_results_v4.json": 681,
   "supply/credit/out/credit_balance.json": 437,
@@ -40,6 +40,7 @@
   "supply/optics/out/fiber_gap_run.json": 28,
   "gov/out/ercot_gis.json": 27,
   "supply/ai_share/out/ai_share_balance.json": 27,
+  "recon/out/one_sided_run.json": 26,
   "supply/bridge_to_grid/out/bridge_balance.json": 25,
   "model/results/gap_results_v3.json": 23,
   "supply/standby/out/standby_balance.json": 23,
@@ -98,6 +99,7 @@
   "gov/out/eia_pipeline.md": 36,
   "gov/out/nerc_margins.md": 26,
   "recon/out/capex_guide_reading.md": 12,
+  "recon/out/one_sided_run.md": 12,
   "recon/out/scorecard.md": 52,
   "recon/out/weights_breakeven.md": 27,
   "report/ai_power_vs_chips_summary.html": 5,
@@ -139,7 +141,7 @@
  "doc_candidates": [
   {
    "doc": "db",
-   "line": 242,
+   "line": 246,
    "flags": [
     {
      "file": "supply/rent/out/rent_balance.json",
@@ -406,7 +408,7 @@
   },
   {
    "doc": "main",
-   "line": 768,
+   "line": 770,
    "flags": [
     {
      "file": "supply/dram/out/street_check.json",
@@ -425,7 +427,7 @@
   },
   {
    "doc": "main",
-   "line": 863,
+   "line": 865,
    "flags": [
     {
      "file": "supply/power_street/out/turbine_check.json",
@@ -444,7 +446,7 @@
   },
   {
    "doc": "main",
-   "line": 1016,
+   "line": 1018,
    "flags": [
     {
      "file": "supply/power_street/out/vrt_check.json",
@@ -463,7 +465,7 @@
   },
   {
    "doc": "main",
-   "line": 1143,
+   "line": 1145,
    "flags": [
     {
      "file": "model/results/gap_results_v4.json",
@@ -482,7 +484,7 @@
   },
   {
    "doc": "main",
-   "line": 1154,
+   "line": 1156,
    "flags": [
     {
      "file": "supply/bridge_to_grid/out/hybrid_check_ercot.json",
@@ -501,7 +503,7 @@
   },
   {
    "doc": "main",
-   "line": 1156,
+   "line": 1158,
    "flags": [
     {
      "file": "supply/power_street/out/turbine_check.json",
@@ -521,7 +523,7 @@
   },
   {
    "doc": "main",
-   "line": 1157,
+   "line": 1159,
    "flags": [
     {
      "file": "model/results/gap_results_v4.json",
@@ -540,7 +542,7 @@
   },
   {
    "doc": "main",
-   "line": 1623,
+   "line": 1625,
    "flags": [
     {
      "file": "model/results/gap_results_v4.json",
@@ -625,7 +627,7 @@
   },
   {
    "doc": "main",
-   "line": 1674,
+   "line": 1676,
    "flags": [
     {
      "file": "supply/transformers/out/transformers_balance.json",
@@ -644,7 +646,7 @@
   },
   {
    "doc": "main",
-   "line": 1675,
+   "line": 1677,
    "flags": [
     {
      "file": "supply/money/out/backlog_check.json",
@@ -965,6 +967,19 @@
       "0.76",
       "0.93"
      ]
+    },
+    {
+     "file": "recon/out/one_sided_run.json",
+     "path": "/alone/fiber/ours_ours/2029",
+     "stored": "0.855",
+     "raw": "0.854695625",
+     "decimals_shown": 2,
+     "shows": "0.86",
+     "raw_shows": "0.85",
+     "siblings": [
+      "0.76",
+      "0.93"
+     ]
     }
    ]
   },
@@ -1078,7 +1093,7 @@
   },
   {
    "doc": "report",
-   "line": 720,
+   "line": 722,
    "flags": [
     {
      "file": "supply/dram/out/dram_balance.json",
@@ -1097,7 +1112,7 @@
   },
   {
    "doc": "report",
-   "line": 786,
+   "line": 788,
    "flags": [
     {
      "file": "supply/credit/out/debt_by_site.json",
@@ -1129,7 +1144,7 @@
   },
   {
    "doc": "report",
-   "line": 968,
+   "line": 970,
    "flags": [
     {
      "file": "model/results/chip_inputs_v4.json",
@@ -1161,7 +1176,7 @@
   },
   {
    "doc": "report",
-   "line": 1063,
+   "line": 1065,
    "flags": [
     {
      "file": "supply/credit/out/credit_balance.json",
@@ -1180,7 +1195,7 @@
   },
   {
    "doc": "report",
-   "line": 1127,
+   "line": 1129,
    "flags": [
     {
      "file": "supply/accelerators/out/epoch_rollup.json",
@@ -1214,7 +1229,7 @@
   },
   {
    "doc": "report",
-   "line": 1261,
+   "line": 1263,
    "flags": [
     {
      "file": "supply/money/out/lab_payer_check.json",
@@ -1233,7 +1248,7 @@
   },
   {
    "doc": "report",
-   "line": 1320,
+   "line": 1322,
    "flags": [
     {
      "file": "supply/power_street/out/ipp_check.json",
@@ -1252,7 +1267,7 @@
   },
   {
    "doc": "report",
-   "line": 1462,
+   "line": 1464,
    "flags": [
     {
      "file": "supply/us_share/out/us_share_balance.json",
@@ -1305,12 +1320,25 @@
       "0.76",
       "0.93"
      ]
+    },
+    {
+     "file": "recon/out/one_sided_run.json",
+     "path": "/alone/fiber/ours_ours/2029",
+     "stored": "0.855",
+     "raw": "0.854695625",
+     "decimals_shown": 2,
+     "shows": "0.86",
+     "raw_shows": "0.85",
+     "siblings": [
+      "0.76",
+      "0.93"
+     ]
     }
    ]
   },
   {
    "doc": "report",
-   "line": 1743,
+   "line": 1745,
    "flags": [
     {
      "file": "supply/chains/out/chains_balance.json",

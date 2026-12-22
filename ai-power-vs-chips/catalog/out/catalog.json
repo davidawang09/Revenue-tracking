@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 71,
- "n_files": 408,
+ "n_files": 412,
  "assets": [
   {
    "id": "sites_epoch",
@@ -2774,11 +2774,11 @@
     }
    ],
    "n_files": 5,
-   "bytes": 206612,
+   "bytes": 208242,
    "record_counts": {
-    "rebuild/out/rebuild_check.json::steps": 122,
+    "rebuild/out/rebuild_check.json::steps": 123,
     "rebuild/out/rebuild_check.json::loops": 3,
-    "rebuild/out/rebuild_check.json::dependency_order": 102
+    "rebuild/out/rebuild_check.json::dependency_order": 103
    },
    "last_commit": "2026-12-21",
    "access_check": null
@@ -2954,12 +2954,12 @@
     }
    ],
    "n_files": 7,
-   "bytes": 435548,
+   "bytes": 437642,
    "record_counts": {
-    "rebuild/out/raw_check.json::flags_by_file": 80,
+    "rebuild/out/raw_check.json::flags_by_file": 81,
     "rebuild/out/raw_check.json::doc_candidates": 97,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
-    "rebuild/out/edge_scan.json::candidates": 226
+    "rebuild/out/edge_scan.json::candidates": 227
    },
    "last_commit": "2026-12-21",
    "access_check": null
@@ -3400,7 +3400,7 @@
    "as_of": "2026-12-19",
    "label": "F / Fs / E",
    "gap": "Sell-side and most industry figures are read through press reports and search summaries (label Fs), not the reports themselves. The factor that puts each figure on our basis is our estimate, and it is stated with the figure.",
-   "feeds": "the reconciliation (recon/build_recon.py): 22 tests (forecasts and actual counts make the outside median; floors and ceilings are bounds), the calls under four sets of weights, break-even power, the 2025-2026 back-test; the weight test and the reading of a measured 2027 count (recon/weights_breakeven.py, WP97); the reading of the January capex guides (recon/capex_guide_reading.py, WP98); the items not in the call, run together on the gap model's draws (recon/one_sided_run.py, WP129: small sites, fiber and the chip-tool slip; a check, it feeds no model); the doc tab 'Reconciliation with outside reports'; the summary report",
+   "feeds": "the reconciliation (recon/build_recon.py): 22 tests (forecasts and actual counts make the outside median; floors and ceilings are bounds), the calls under four sets of weights, break-even power, the 2025-2026 back-test; the weight test and the reading of a measured 2027 count (recon/weights_breakeven.py, WP97); the reading of the January capex guides (recon/capex_guide_reading.py, WP98); the items not in the call, run together on the gap model's draws (recon/one_sided_run.py, WP129: small sites, fiber and the chip-tool slip; a check, it feeds no model); both sides together, the chip-side items with each named power shock of the shock ladder, and the power cut that offsets them (recon/two_sided_run.py, WP130; a check, it feeds no model); the doc tab 'Reconciliation with outside reports'; the summary report",
    "files": [
     {
      "path": "recon/build_recon.py",
@@ -3417,6 +3417,10 @@
     {
      "path": "recon/inputs/outside_reports.json",
      "what": "Hand-kept database of outside reports (2026-12-19): 60 sources, 73 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it)"
+    },
+    {
+     "path": "recon/inputs/two_sided_inputs.json",
+     "what": "Hand-kept inputs of the WP130 check: the ladder cases (in the stored order), the small-site rule under a shock (not cut), and the even-point search (blend, years, bracket and tolerance); the chip side is read from `recon/inputs/one_sided_inputs.json`"
     },
     {
      "path": "recon/mix_check.py",
@@ -3455,6 +3459,14 @@
      "what": null
     },
     {
+     "path": "recon/out/two_sided_run.json",
+     "what": "Output of the WP130 check"
+    },
+    {
+     "path": "recon/out/two_sided_run.md",
+     "what": "Table of the WP130 check (ASCII)"
+    },
+    {
      "path": "recon/out/weights_breakeven.json",
      "what": null
     },
@@ -3463,12 +3475,16 @@
      "what": null
     },
     {
+     "path": "recon/two_sided_run.py",
+     "what": "WP130 check (2026-12-21): both sides together. WP129's chip-side items (small sites, fiber's four cases weighted, the chip-tool slip with HBM held) with each of the twelve named power shocks that the shock ladder runs in the gap model's draws (WP34, WP35, WP42; the ladder's own units and grid multipliers), on the same draws (200,000; the 20 worlds of the reconciliation): for each case the shock with chips as stored, with small sites and fiber, and with every chip-side item; then the even points, the same-year grid cut at which the reconciled share is one half (as stored and with the chip-side items) or back at the call. Checks that the stored cells and blends, the ladder's stored chances and WP129's steps come back exactly. Changes no output; feeds no model"
+    },
+    {
      "path": "recon/weights_breakeven.py",
      "what": null
     }
    ],
-   "n_files": 16,
-   "bytes": 747734,
+   "n_files": 20,
+   "bytes": 828730,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 75,
     "recon/inputs/outside_reports.json::sources": 60,

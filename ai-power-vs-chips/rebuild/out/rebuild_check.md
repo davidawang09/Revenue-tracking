@@ -2,16 +2,14 @@
 
 Every python line of the README "How to run" block, run from the repo's own inputs by `rebuild/rebuild_check.py`, with the files each script reads and writes traced. Later passes re-run only the lines whose inputs changed.
 
-- Lines: 122; run: 106; skipped: 16; failed: none.
+- Lines: 123; run: 107; skipped: 16; failed: none.
 - Passes: 2. Fixed point: yes.
 - Download folders: data/census_ft900 = data/wp102_ft900; data/epoch = data/epoch_20261215; data/epoch_chips = data/epoch_chips_20261218_s17; data/epoch_imports = data/wp102_epoch_imports; data/gov = data/wp102_gov.
 - Files that differed from the last commit at the start: 0.
 
 ## Files that changed against the tree at the start
 
-| File | Changed by (pass, line, script) | Why (first change) |
-|---|---|---|
-| `catalog/out/catalog.json` | 1, 84, `catalog/build_catalog.py` | stale on its own |
+None: every output that this block makes is current.
 
 ## Lines that read a file before the line that first writes it
 
@@ -22,9 +20,9 @@ In one pass such a line uses the file as it was; the next pass re-runs the line 
 | 47 | `supply/money/build_money.py` | 52 | yes |
 | 50 | `supply/labor/build_labor.py` | 51 | yes |
 | 57 | `sites/site_ledger.py` | 58, 59, 60 | yes |
-| 84 | `catalog/build_catalog.py` | 85, 86, 87, 88, 97, 98, 101, 102, 103, 104, 105, 106, 107, 108, 110, 113 | yes |
+| 84 | `catalog/build_catalog.py` | 85, 86, 87, 88, 97, 98, 101, 102, 104, 105, 106, 107, 108, 109, 111, 114 | yes |
 | 85 | `supply/rent/build_rent.py` | 87, 93 | yes |
-| 96 | `catalog/build_catalog.py` | 97, 98, 101, 102, 103, 104, 105, 106, 107, 108, 110, 113 | yes |
+| 96 | `catalog/build_catalog.py` | 97, 98, 101, 102, 104, 105, 106, 107, 108, 109, 111, 114 | yes |
 
 ## Loops: scripts that read each other's outputs
 
@@ -129,13 +127,14 @@ In one pass such a line uses the file as it was; the next pass re-runs the line 
 93. `supply/optics/fiber_gap_run.py`
 94. `supply/hbm/hbm_slip_check.py`
 95. `supply/hbm/hbm_gap_run.py`
-96. `supply/labor/outside_check.py`
-97. `supply/labor/mechanical_check.py`
-98. `docgen/gen_rent_tab.py`
-99. `docgen/gen_db_tab.py`
-100. `docgen/gen_rent_chart.py`
-101. `docgen/gen_summary_report.py`
-102. `docgen/check_call_table.py`
+96. `recon/one_sided_run.py`
+97. `supply/labor/outside_check.py`
+98. `supply/labor/mechanical_check.py`
+99. `docgen/gen_rent_tab.py`
+100. `docgen/gen_db_tab.py`
+101. `docgen/gen_rent_chart.py`
+102. `docgen/gen_summary_report.py`
+103. `docgen/check_call_table.py`
 
 ## Lines not run
 
@@ -154,6 +153,6 @@ In one pass such a line uses the file as it was; the next pass re-runs the line 
 | 38 | `mkdir -p data/wp87_eia860m && python3 -I -c "import json,sys; [print(v…` | download |
 | 40 | `bash supply/us_share/fetch_epoch_imports.sh data/epoch_imports` | download |
 | 79 | `mkdir -p data/wp91_pjm && curl -sSL -o data/wp91_pjm/eit-request-statu…` | download |
-| 119 | `node docgen/render_report_pdf.js` | PDF render (run it by hand; the PDF holds its creation time) |
-| 121 | `python3 -I docgen/stale_scan.py <base_commit> <tab export.md> <max_lin…` | needs a base commit and tab exports |
-| 122 | `python3 -I docgen/chart_scan.py auto docgen/charts_manifest.json <out.…` | needs git history and the doc's chart code (WP103) |
+| 120 | `node docgen/render_report_pdf.js` | PDF render (run it by hand; the PDF holds its creation time) |
+| 122 | `python3 -I docgen/stale_scan.py <base_commit> <tab export.md> <max_lin…` | needs a base commit and tab exports |
+| 123 | `python3 -I docgen/chart_scan.py auto docgen/charts_manifest.json <out.…` | needs git history and the doc's chart code (WP103) |

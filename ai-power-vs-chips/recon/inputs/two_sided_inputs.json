@@ -1,0 +1,16 @@
+{
+ "_about": "WP130 (2026-12-21): both sides together. The chip-side items of WP129 (small sites, fiber, the chip-tool slip with HBM held; recon/inputs/one_sided_inputs.json) and the named power shocks of the shock ladder (WP34, WP35, WP42; supply/screen/inputs/screen_inputs.json 'shocks') on the same draws of the gap model's 20 reconciliation worlds (recon/two_sided_run.py). Hand-kept. [E] unless a value is labeled otherwise. The call does not read this file.",
+ "chip_side_inputs": "recon/inputs/one_sided_inputs.json",
+ "cases": ["base", "jupiter", "standby_half", "rystad", "sa", "bear_2027", "standby_full", "bear_2028", "pjm_hold", "pjm_hold_likely", "holds_2028", "nova_hold"],
+ "_cases_basis": "Every case that supply/screen/build_shocks.py runs in the gap model's draws, in the order of supply/screen/out/shocks.json, with the same units (GW cut from the grid line in the year) and the same grid multipliers. The two Texas cases of the ladder come from a stored WP12 output, not from these draws, so they are not here. The ladder's cases are named stress cases, not central estimates; the combinations add their units and so are upper bounds (as WP34 says).",
+ "small_sites_under_shocks": "not_cut",
+ "_small_sites_basis": "[E] The shocks cut the grid line (big grid hookups and the generator sets behind them). The small inference sites of WP81 are added after the cut and are not cut, because the moratoriums, hookup holds and generator rules in the ladder are aimed at large loads. If some of them are cut too, the two-sided shares are a little lower.",
+ "even_points": {
+  "blend": "reconciled",
+  "years": ["2027", "2028"],
+  "one_half": 0.5,
+  "bracket_gw": [-6.0, 15.0],
+  "tolerance_gw": 0.002,
+  "_basis": "[E] A same-year cut of GW from the grid line of the gap model's draws in all five power worlds, by the ladder's method (grid multiplier = 1 - cut / the base model's stored P50 grid line of the year); a negative cut adds grid power. The other years are not cut. Targets: one half, and the call (the stored reconciled share of the year, raw, from the stored six-decimal cells). The search halves the bracket until it is narrower than the tolerance and reports the middle of the last bracket."
+ }
+}

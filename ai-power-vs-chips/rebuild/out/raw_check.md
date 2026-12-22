@@ -2,10 +2,10 @@
 
 Each python line of the README run block (as the rebuild check plans it), run on a scratch copy under rebuild/raw_runner.py (the script's own roundings to 1-4 decimals kept at 9 decimals), each JSON output compared leaf by leaf with the stored file.
 
-- Lines run: 102; failed: 0; skipped: 0; 53.3 minutes.
-- Stored numbers compared: 106333; raw value differs by the store's rounding: 64641.
-- Flags (the stored and the raw value round differently at 1-3 fewer decimals): 3647 in 80 files.
-- Text outputs with lines that change under the runner (text built from stored, rounded values): 35 files, 675 lines.
+- Lines run: 103; failed: 0; skipped: 0; 54.9 minutes.
+- Stored numbers compared: 106817; raw value differs by the store's rounding: 64933.
+- Flags (the stored and the raw value round differently at 1-3 fewer decimals): 3673 in 81 files.
+- Text outputs with lines that change under the runner (text built from stored, rounded values): 36 files, 687 lines.
 - Doc candidates (main, supply, rent, recon, db, report, ledger): 97 lines; read each by hand.
 - Chart numbers read: 3331; flagged (only a stored value rounds to it): 0.
 - Stored numbers that are not their raw value rounded once (the raw value is more than half a unit away, so the store was built from rounded parts or a rounded value changed a branch): 0 in 0 files.
@@ -14,7 +14,7 @@ Each python line of the README run block (as the rebuild check plans it), run on
 
 | Doc | Line | Shows | Raw shows | Stored | Raw | Output and path | Flags on the line |
 |---|---|---|---|---|---|---|---|
-| db | 242 | 1.3 | 1.2 | 1.25 | 1.249880035 | supply/rent/out/rent_balance.json /rent_links[7]/volume_index_p50/2027 | 2 |
+| db | 246 | 1.3 | 1.2 | 1.25 | 1.249880035 | supply/rent/out/rent_balance.json /rent_links[7]/volume_index_p50/2027 | 2 |
 | ledger | 331 | 4.8 | 4.7 | 4.75 | 4.74731948 | supply/accelerators/out/epoch_rollup.json /by_year_vendor/2024/Nvidia/facility_gw_ours | 1 |
 | ledger | 334 | 3 | 2 | 2.5 | 2.4985248294 | supply/power_street/out/vrt_check.json /paths/lead_ai_p90/rent_b/2030 | 1 |
 | ledger | 350 | 1 | 0 | 0.5 | 0.49625625 | supply/accelerators/out/epoch_rollup.json /quarterly_2026/Q3/Amazon/facility_gw_ours | 1 |
@@ -26,16 +26,16 @@ Each python line of the README run block (as the rebuild check plans it), run on
 | main | 462 | 2.5 | 2.4 | 2.45 | 2.445697758 | supply/credit/out/debt_by_site.json /instruments[3]/late_at_end_2028_b/low | 2 |
 | main | 532 | 18 | 17 | 17.5 | 17.478834159 | supply/money/out/lab_payer_check.json /labs/OpenAI/live_gw_p10_p50_p90/2028[0] | 1 |
 | main | 568 | 17 | 16 | 16.5 | 16.4711456 | supply/power_street/out/ipp_check.json /display/companies/tln/market_value_b | 1 |
-| main | 768 | 1.15 | 1.14 | 1.145 | 1.1446341463 | supply/dram/out/street_check.json /cost_per_bit_index/hbm/2029 | 1 |
-| main | 863 | -1.3 | -1.2 | -1.25 | -1.249365013 | supply/power_street/out/turbine_check.json /display/siemens_energy/sensitivity_k/price_low | 1 |
-| main | 1016 | 14.7 | 14.6 | 14.65 | 14.649999999 | supply/power_street/out/vrt_check.json /display/r26_b | 1 |
-| main | 1143 | 21 | 20 | 20.5 | 20.458556715 | model/results/gap_results_v4.json /scenarios/nonai_at_2018_2024_pace[0]/energized[2] | 1 |
-| main | 1154 | 5.4 | 5.3 | 5.35 | 5.348284504 | supply/bridge_to_grid/out/hybrid_check_ercot.json /us_flat_rate_extreme/ratio_to_ercot_flow_p50/2028 | 1 |
-| main | 1156 | 2 | 1 | 1.5 | 1.4950571448 | supply/power_street/out/turbine_check.json /display/gev/k_at_10pct/ours_p50 | 1 |
-| main | 1157 | 21 | 20 | 20.5 | 20.458556715 | model/results/gap_results_v4.json /scenarios/nonai_at_2018_2024_pace[0]/energized[2] | 1 |
-| main | 1623 | 1.4 | 1.3 | 1.35 | 1.349987316 | model/results/gap_results_v4.json /scenarios/v4_6_onsite[0]/ob[0] | 6 |
-| main | 1674 | 2 | 1 | 1.5 | 1.456424875 | supply/transformers/out/transformers_balance.json /need/2028/gva/fuel_cell_padmount[0] | 1 |
-| main | 1675 | 2 | 1 | 1.5 | 1.4610162216 | supply/money/out/backlog_check.json /sellers/CoreWeave/gw_booked_per_yr_12m_pace_p10_p50_p90[2] | 1 |
+| main | 770 | 1.15 | 1.14 | 1.145 | 1.1446341463 | supply/dram/out/street_check.json /cost_per_bit_index/hbm/2029 | 1 |
+| main | 865 | -1.3 | -1.2 | -1.25 | -1.249365013 | supply/power_street/out/turbine_check.json /display/siemens_energy/sensitivity_k/price_low | 1 |
+| main | 1018 | 14.7 | 14.6 | 14.65 | 14.649999999 | supply/power_street/out/vrt_check.json /display/r26_b | 1 |
+| main | 1145 | 21 | 20 | 20.5 | 20.458556715 | model/results/gap_results_v4.json /scenarios/nonai_at_2018_2024_pace[0]/energized[2] | 1 |
+| main | 1156 | 5.4 | 5.3 | 5.35 | 5.348284504 | supply/bridge_to_grid/out/hybrid_check_ercot.json /us_flat_rate_extreme/ratio_to_ercot_flow_p50/2028 | 1 |
+| main | 1158 | 2 | 1 | 1.5 | 1.4950571448 | supply/power_street/out/turbine_check.json /display/gev/k_at_10pct/ours_p50 | 1 |
+| main | 1159 | 21 | 20 | 20.5 | 20.458556715 | model/results/gap_results_v4.json /scenarios/nonai_at_2018_2024_pace[0]/energized[2] | 1 |
+| main | 1625 | 1.4 | 1.3 | 1.35 | 1.349987316 | model/results/gap_results_v4.json /scenarios/v4_6_onsite[0]/ob[0] | 6 |
+| main | 1676 | 2 | 1 | 1.5 | 1.456424875 | supply/transformers/out/transformers_balance.json /need/2028/gva/fuel_cell_padmount[0] | 1 |
+| main | 1677 | 2 | 1 | 1.5 | 1.4610162216 | supply/money/out/backlog_check.json /sellers/CoreWeave/gw_booked_per_yr_12m_pace_p10_p50_p90[2] | 1 |
 | rent | 9 | 645 | 644 | 644.5 | 644.49631636 | supply/rent/out/rent_balance.json /worlds/worlds/caps_arrives/pool_b/2029[0] | 1 |
 | rent | 93 | 3.1 | 3.0 | 3.05 | 3.0464084047 | chain/out/chain.json /step3_chips_and_hbm/2026/hbm_in_chips_eb | 1 |
 | rent | 110 | 1.7 | 1.6 | 1.65 | 1.646749975 | supply/ai_share/out/ai_share_balance.json /reuse[4]/total_gw[0] | 3 |
@@ -45,21 +45,21 @@ Each python line of the README run block (as the rebuild check plans it), run on
 | rent | 176 | 10 | 9 | 9.5 | 9.482304151 | model/results/gap_results_v4.json /scenarios/recon_power_17gw_pace[2]/btm_load[2] | 1 |
 | rent | 205 | 3.9 | 3.8 | 3.85 | 3.849796003 | supply/credit/out/credit_balance.json /views/sets/outside_view/idle_power/2029/site_ledger_case_mean_cash_b/ig4 | 1 |
 | rent | 226 | 1.21 | 1.20 | 1.205 | 1.2047671066 | supply/dram/out/tool_price_check.json /cases/stored/price_2028/avg_2027_vs_3q26_p50 | 1 |
-| rent | 229 | 0.81 | 0.80 | 0.805 | 0.80487572 | supply/us_share/out/us_share_balance.json /gap_model_cases/us_share_ws22_ledger_lens[3][2] | 5 |
+| rent | 229 | 0.81 | 0.80 | 0.805 | 0.80487572 | supply/us_share/out/us_share_balance.json /gap_model_cases/us_share_ws22_ledger_lens[3][2] | 6 |
 | rent | 331 | 1 | 0 | 0.5 | 0.495996671 | supply/credit/out/credit_balance.json /views/base_rates/cases/mid/idle_chips_by_holder/2027/other/ebitda_delayed_b[0] | 2 |
 | rent | 369 | 0.65 | 0.64 | 0.645 | 0.644641184 | supply/money/out/money_balance.json /ws21_2029_2030/ai_it_share_p50/2029/Sovereign, enterprise, other | 1 |
 | report | 105 | 1 | 0 | 0.5 | 0.499293379 | model/results/gap_results_v4.json /recon_grid/cells/pace_25gw/ours[1]/mean_idle_power_end | 1 |
 | report | 144 | 4 | 3 | 3.5 | 3.484087204 | supply/rent/out/rent_balance.json /worlds/worlds/caps_arrives/by_link_p50_b/optics/2029 | 1 |
 | report | 236 | 5.0 | 4.9 | 4.95 | 4.9474709345 | chain/out/chain.json /step3_chips_and_hbm/2029/hbm_in_chips_eb | 1 |
-| report | 720 | 2.1 | 2.0 | 2.05 | 2.049997649 | supply/dram/out/dram_balance.json /ws25_2029_2030/nand/bits_sold_index/2030[0] | 1 |
-| report | 786 | 2.5 | 2.4 | 2.45 | 2.445697758 | supply/credit/out/debt_by_site.json /instruments[3]/late_at_end_2028_b/low | 2 |
-| report | 968 | 1.8 | 1.7 | 1.75 | 1.74884068 | model/results/chip_inputs_v4.json /chip27_parts/substrate_parts/sap_growth_p10_p50_p90[1] | 2 |
-| report | 1063 | 2.3 | 2.2 | 2.25 | 2.247625302 | supply/credit/out/credit_balance.json /views/base_rates/cases/base/idle_power/2029/site_ledger_case_mean_cash_b/other | 1 |
-| report | 1127 | 2.2 | 2.1 | 2.15 | 2.1497569 | supply/accelerators/out/epoch_rollup.json /quarterly_2026/Q2/Nvidia/chip_gw | 2 |
-| report | 1261 | 18 | 17 | 17.5 | 17.478834159 | supply/money/out/lab_payer_check.json /labs/OpenAI/live_gw_p10_p50_p90/2028[0] | 1 |
-| report | 1320 | 17 | 16 | 16.5 | 16.4711456 | supply/power_street/out/ipp_check.json /display/companies/tln/market_value_b | 1 |
-| report | 1462 | 0.81 | 0.80 | 0.805 | 0.80487572 | supply/us_share/out/us_share_balance.json /gap_model_cases/us_share_ws22_ledger_lens[3][2] | 4 |
-| report | 1743 | 2.8 | 2.7 | 2.75 | 2.746824839 | supply/chains/out/chains_balance.json /chips_2027_2028_by_buyer_mean_gw/OpenAI/Oracle | 1 |
+| report | 722 | 2.1 | 2.0 | 2.05 | 2.049997649 | supply/dram/out/dram_balance.json /ws25_2029_2030/nand/bits_sold_index/2030[0] | 1 |
+| report | 788 | 2.5 | 2.4 | 2.45 | 2.445697758 | supply/credit/out/debt_by_site.json /instruments[3]/late_at_end_2028_b/low | 2 |
+| report | 970 | 1.8 | 1.7 | 1.75 | 1.74884068 | model/results/chip_inputs_v4.json /chip27_parts/substrate_parts/sap_growth_p10_p50_p90[1] | 2 |
+| report | 1065 | 2.3 | 2.2 | 2.25 | 2.247625302 | supply/credit/out/credit_balance.json /views/base_rates/cases/base/idle_power/2029/site_ledger_case_mean_cash_b/other | 1 |
+| report | 1129 | 2.2 | 2.1 | 2.15 | 2.1497569 | supply/accelerators/out/epoch_rollup.json /quarterly_2026/Q2/Nvidia/chip_gw | 2 |
+| report | 1263 | 18 | 17 | 17.5 | 17.478834159 | supply/money/out/lab_payer_check.json /labs/OpenAI/live_gw_p10_p50_p90/2028[0] | 1 |
+| report | 1322 | 17 | 16 | 16.5 | 16.4711456 | supply/power_street/out/ipp_check.json /display/companies/tln/market_value_b | 1 |
+| report | 1464 | 0.81 | 0.80 | 0.805 | 0.80487572 | supply/us_share/out/us_share_balance.json /gap_model_cases/us_share_ws22_ledger_lens[3][2] | 5 |
+| report | 1745 | 2.8 | 2.7 | 2.75 | 2.746824839 | supply/chains/out/chains_balance.json /chips_2027_2028_by_buyer_mean_gw/OpenAI/Oracle | 1 |
 | supply | 42 | 4 | 3 | 3.5 | 3.497935792 | supply/grid/out/grid_balance.json /regions/SERC/2028[1] | 1 |
 | supply | 141 | 18.8 | 18.7 | 18.75 | 18.748994904 | supply/accelerators/out/plan_2027.json /plan_2027/by_vendor/Nvidia/products/R200/facility_gw_p10_p50_p90[1] | 1 |
 | supply | 406 | 4.8 | 4.7 | 4.75 | 4.74731948 | supply/accelerators/out/epoch_rollup.json /by_year_vendor/2024/Nvidia/facility_gw_ours | 1 |
@@ -147,6 +147,7 @@ Each python line of the README run block (as the rebuild check plans it), run on
 | supply/optics/out/fiber_gap_run.json | 28 |
 | gov/out/ercot_gis.json | 27 |
 | supply/ai_share/out/ai_share_balance.json | 27 |
+| recon/out/one_sided_run.json | 26 |
 | supply/bridge_to_grid/out/bridge_balance.json | 25 |
 | model/results/gap_results_v3.json | 23 |
 | supply/standby/out/standby_balance.json | 23 |
