@@ -492,7 +492,7 @@
    "case": "Rubin 10 per wafer (closer to die physics)",
    "overrides": {
     "packages_per_logic_wafer": {
-     "_note": "Accelerator packages per logic wafer start, as the trackers count them (they run well below textbook die yields: about 8 Blackwell packages per 4nm wafer, against about 20 from die area alone).",
+     "_note": "Accelerator packages per logic wafer start, as the trackers count them. They run at about half of the die-level build (supply/logic_wafers/out/die_build.json): about 8 Blackwell packages per 4nm wafer, against about 31 by die area alone and about 16.5 after fab and packaging yields.",
      "B200/B300": {
       "node": "N4",
       "range": [
@@ -662,7 +662,7 @@
    "case": "all packages per wafer x1.5",
    "overrides": {
     "packages_per_logic_wafer": {
-     "_note": "Accelerator packages per logic wafer start, as the trackers count them (they run well below textbook die yields: about 8 Blackwell packages per 4nm wafer, against about 20 from die area alone).",
+     "_note": "Accelerator packages per logic wafer start, as the trackers count them. They run at about half of the die-level build (supply/logic_wafers/out/die_build.json): about 8 Blackwell packages per 4nm wafer, against about 31 by die area alone and about 16.5 after fab and packaging yields.",
      "B200/B300": {
       "node": "N4",
       "range": [
@@ -829,10 +829,350 @@
    ]
   },
   {
+   "case": "main N3 GPU at die-level 13.3 per wafer",
+   "overrides": {
+    "packages_per_logic_wafer": {
+     "_note": "Accelerator packages per logic wafer start, as the trackers count them. They run at about half of the die-level build (supply/logic_wafers/out/die_build.json): about 8 Blackwell packages per 4nm wafer, against about 31 by die area alone and about 16.5 after fab and packaging yields.",
+     "B200/B300": {
+      "node": "N4",
+      "range": [
+       7.0,
+       8.0,
+       9.5
+      ],
+      "label": "Fs",
+      "basis": "tom_77pct: Morgan Stanley 220k wafers for B200 in 2025; Epoch counts 1.72M B200 in 2025 -> 7.8"
+     },
+     "R200": {
+      "node": "N3",
+      "range": [
+       8.2,
+       13.3,
+       17.9
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~0.7M Rubin from 25% of 437k wafers"
+     },
+     "VR300 (Rubin Ultra)": {
+      "node": "N3",
+      "range": [
+       3.2,
+       6.0,
+       7.0
+      ],
+      "label": "Fs/E",
+      "basis": "tf_rubinultra: dual-die like R200; four dies would halve it"
+     },
+     "TPU v7": {
+      "node": "N3",
+      "range": [
+       12.5,
+       13.7,
+       15.0
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~1.5M TPU v7 from 25% of 437k wafers"
+     },
+     "TPU 8t": {
+      "node": "N3",
+      "range": [
+       10.0,
+       12.5,
+       15.0
+      ],
+      "label": "E",
+      "basis": "TPU v7 as the anchor; larger dies"
+     },
+     "TPU 8i": {
+      "node": "N3",
+      "range": [
+       10.0,
+       12.5,
+       15.0
+      ],
+      "label": "E",
+      "basis": "as TPU 8t"
+     },
+     "Trainium3": {
+      "node": "N3",
+      "range": [
+       15.0,
+       20.0,
+       28.0
+      ],
+      "label": "E",
+      "basis": "Trainium2 ~36 per N5 wafer (Morgan Stanley 30k wafers, Epoch 1.08M units in 2025); Trainium3 has larger dies"
+     },
+     "Trainium4": {
+      "node": "N3 or N2",
+      "range": [
+       8.0,
+       11.0,
+       15.0
+      ],
+      "label": "E",
+      "basis": "288GB HBM, 1.2 kW: a TPU 8 class package; node not public (half the draws on N2)"
+     },
+     "MI355X": {
+      "node": "N3",
+      "range": [
+       40.0,
+       50.0,
+       60.0
+      ],
+      "label": "E",
+      "basis": "only the eight ~110 mm2 XCDs are N3; IODs on N6"
+     },
+     "MI450-series N3 part": {
+      "node": "N3",
+      "range": [
+       25.0,
+       32.0,
+       40.0
+      ],
+      "label": "E",
+      "basis": "AID and MID tiles on N3 (sa_silicon)"
+     },
+     "MI450-series N2 part": {
+      "node": "N2",
+      "range": [
+       22.0,
+       28.0,
+       35.0
+      ],
+      "label": "E",
+      "basis": "XCDs on N2 (sa_silicon)"
+     },
+     "MTIA 400/500": {
+      "node": "N3",
+      "range": [
+       8.0,
+       11.0,
+       15.0
+      ],
+      "label": "E",
+      "basis": "1.2-1.7 kW packages, two large dies"
+     },
+     "Maia 200/300": {
+      "node": "N3",
+      "range": [
+       12.0,
+       16.0,
+       22.0
+      ],
+      "label": "E",
+      "basis": "one large N3 die"
+     },
+     "OpenAI and other XPUs": {
+      "node": "N3",
+      "range": [
+       9.0,
+       12.0,
+       16.0
+      ],
+      "label": "E",
+      "basis": "Broadcom XPUs on N3"
+     },
+     "Other ASICs 2026": {
+      "node": "N3",
+      "range": [
+       9.0,
+       13.0,
+       18.0
+      ],
+      "label": "E",
+      "basis": "MTIA, Maia 200, early OpenAI XPUs (WS2 others_2026)"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    46.9,
+    52.24,
+    58.62
+   ],
+   "p_below_plan": 0.301,
+   "n3_supply_over_need_p50": 1.06,
+   "ceiling_2028_gw_p10_p50_p90": [
+    62.6,
+    72.67,
+    83.71
+   ]
+  },
+  {
+   "case": "all packages per wafer x2 (die-level ratio)",
+   "overrides": {
+    "packages_per_logic_wafer": {
+     "_note": "Accelerator packages per logic wafer start, as the trackers count them. They run at about half of the die-level build (supply/logic_wafers/out/die_build.json): about 8 Blackwell packages per 4nm wafer, against about 31 by die area alone and about 16.5 after fab and packaging yields.",
+     "B200/B300": {
+      "node": "N4",
+      "range": [
+       14.0,
+       16.0,
+       19.0
+      ],
+      "label": "Fs",
+      "basis": "tom_77pct: Morgan Stanley 220k wafers for B200 in 2025; Epoch counts 1.72M B200 in 2025 -> 7.8"
+     },
+     "R200": {
+      "node": "N3",
+      "range": [
+       11.0,
+       12.8,
+       15.0
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~0.7M Rubin from 25% of 437k wafers"
+     },
+     "VR300 (Rubin Ultra)": {
+      "node": "N3",
+      "range": [
+       6.4,
+       12.0,
+       14.0
+      ],
+      "label": "Fs/E",
+      "basis": "tf_rubinultra: dual-die like R200; four dies would halve it"
+     },
+     "TPU v7": {
+      "node": "N3",
+      "range": [
+       25.0,
+       27.4,
+       30.0
+      ],
+      "label": "F",
+      "basis": "sa_silicon: ~1.5M TPU v7 from 25% of 437k wafers"
+     },
+     "TPU 8t": {
+      "node": "N3",
+      "range": [
+       20.0,
+       25.0,
+       30.0
+      ],
+      "label": "E",
+      "basis": "TPU v7 as the anchor; larger dies"
+     },
+     "TPU 8i": {
+      "node": "N3",
+      "range": [
+       20.0,
+       25.0,
+       30.0
+      ],
+      "label": "E",
+      "basis": "as TPU 8t"
+     },
+     "Trainium3": {
+      "node": "N3",
+      "range": [
+       30.0,
+       40.0,
+       56.0
+      ],
+      "label": "E",
+      "basis": "Trainium2 ~36 per N5 wafer (Morgan Stanley 30k wafers, Epoch 1.08M units in 2025); Trainium3 has larger dies"
+     },
+     "Trainium4": {
+      "node": "N3 or N2",
+      "range": [
+       16.0,
+       22.0,
+       30.0
+      ],
+      "label": "E",
+      "basis": "288GB HBM, 1.2 kW: a TPU 8 class package; node not public (half the draws on N2)"
+     },
+     "MI355X": {
+      "node": "N3",
+      "range": [
+       80.0,
+       100.0,
+       120.0
+      ],
+      "label": "E",
+      "basis": "only the eight ~110 mm2 XCDs are N3; IODs on N6"
+     },
+     "MI450-series N3 part": {
+      "node": "N3",
+      "range": [
+       50.0,
+       64.0,
+       80.0
+      ],
+      "label": "E",
+      "basis": "AID and MID tiles on N3 (sa_silicon)"
+     },
+     "MI450-series N2 part": {
+      "node": "N2",
+      "range": [
+       44.0,
+       56.0,
+       70.0
+      ],
+      "label": "E",
+      "basis": "XCDs on N2 (sa_silicon)"
+     },
+     "MTIA 400/500": {
+      "node": "N3",
+      "range": [
+       16.0,
+       22.0,
+       30.0
+      ],
+      "label": "E",
+      "basis": "1.2-1.7 kW packages, two large dies"
+     },
+     "Maia 200/300": {
+      "node": "N3",
+      "range": [
+       24.0,
+       32.0,
+       44.0
+      ],
+      "label": "E",
+      "basis": "one large N3 die"
+     },
+     "OpenAI and other XPUs": {
+      "node": "N3",
+      "range": [
+       18.0,
+       24.0,
+       32.0
+      ],
+      "label": "E",
+      "basis": "Broadcom XPUs on N3"
+     },
+     "Other ASICs 2026": {
+      "node": "N3",
+      "range": [
+       18.0,
+       26.0,
+       36.0
+      ],
+      "label": "E",
+      "basis": "MTIA, Maia 200, early OpenAI XPUs (WS2 others_2026)"
+     }
+    }
+   },
+   "ceiling_2027_gw_p10_p50_p90": [
+    48.41,
+    58.2,
+    70.96
+   ],
+   "p_below_plan": 0.15,
+   "n3_supply_over_need_p50": 1.2,
+   "ceiling_2028_gw_p10_p50_p90": [
+    64.39,
+    80.01,
+    98.6
+   ]
+  },
+  {
    "case": "Rubin Ultra 4-die (3.2 per wafer)",
    "overrides": {
     "packages_per_logic_wafer": {
-     "_note": "Accelerator packages per logic wafer start, as the trackers count them (they run well below textbook die yields: about 8 Blackwell packages per 4nm wafer, against about 20 from die area alone).",
+     "_note": "Accelerator packages per logic wafer start, as the trackers count them. They run at about half of the die-level build (supply/logic_wafers/out/die_build.json): about 8 Blackwell packages per 4nm wafer, against about 31 by die area alone and about 16.5 after fab and packaging yields.",
      "B200/B300": {
       "node": "N4",
       "range": [

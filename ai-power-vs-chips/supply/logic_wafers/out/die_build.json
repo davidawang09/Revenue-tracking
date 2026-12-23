@@ -1,0 +1,241 @@
+{
+ "basis": "die_build.py: geometry, Murphy yield, dies per package and packaging yield, against the tracker's count per wafer bought. Low = largest die, most defects, worst packaging yield.",
+ "wafer_diameter_mm": 300,
+ "families": {
+  "Blackwell (4 nm)": {
+   "dies_per_package": 2,
+   "die_area_mm2_low_mode_high": [
+    814,
+    832,
+    850
+   ],
+   "gross_dies_per_wafer_at_low_mode_high_area": [
+    63.5,
+    61.9,
+    60.3
+   ],
+   "gross_dies_grid_check_at_low_mode_high_area": [
+    66,
+    64,
+    64
+   ],
+   "packages_by_area_alone_mode": 30.9,
+   "fab_yield_murphy_low_mode_high": [
+    0.454,
+    0.575,
+    0.675
+   ],
+   "fab_yield_poisson_check_low_mode_high": [
+    0.427,
+    0.559,
+    0.666
+   ],
+   "good_dies_per_wafer_low_mode_high": [
+    27.4,
+    35.5,
+    42.8
+   ],
+   "packages_after_fab_yield_low_mode_high": [
+    13.7,
+    17.8,
+    21.4
+   ],
+   "packaging_test_yield_low_mode_high": [
+    0.85,
+    0.93,
+    0.97
+   ],
+   "physical_packages_per_wafer_low_mode_high": [
+    11.6,
+    16.5,
+    20.8
+   ],
+   "model_packages_per_wafer_low_mode_high": [
+    7.0,
+    8.0,
+    9.5
+   ],
+   "model_over_physical_at_mode": 0.48,
+   "physical_over_model_at_mode": 2.07,
+   "labels": {
+    "die_area_mm2": "Fs",
+    "dies_per_package": "F",
+    "defect_density_per_cm2": "E",
+    "packaging_test_yield": "E"
+   }
+  },
+  "Main 2027 GPU (3 nm)": {
+   "dies_per_package": 2,
+   "die_area_mm2_low_mode_high": [
+    814,
+    832,
+    850
+   ],
+   "gross_dies_per_wafer_at_low_mode_high_area": [
+    63.5,
+    61.9,
+    60.3
+   ],
+   "gross_dies_grid_check_at_low_mode_high_area": [
+    66,
+    64,
+    64
+   ],
+   "packages_by_area_alone_mode": 30.9,
+   "fab_yield_murphy_low_mode_high": [
+    0.319,
+    0.461,
+    0.581
+   ],
+   "fab_yield_poisson_check_low_mode_high": [
+    0.279,
+    0.435,
+    0.566
+   ],
+   "good_dies_per_wafer_low_mode_high": [
+    19.3,
+    28.5,
+    36.9
+   ],
+   "packages_after_fab_yield_low_mode_high": [
+    9.6,
+    14.3,
+    18.4
+   ],
+   "packaging_test_yield_low_mode_high": [
+    0.85,
+    0.93,
+    0.97
+   ],
+   "physical_packages_per_wafer_low_mode_high": [
+    8.2,
+    13.3,
+    17.9
+   ],
+   "model_packages_per_wafer_low_mode_high": [
+    5.5,
+    6.4,
+    7.5
+   ],
+   "model_over_physical_at_mode": 0.48,
+   "physical_over_model_at_mode": 2.07,
+   "labels": {
+    "die_area_mm2": "E",
+    "dies_per_package": "Fs",
+    "defect_density_per_cm2": "E",
+    "packaging_test_yield": "E"
+   }
+  }
+ },
+ "tracker_2025": {
+  "wafers_bought_k": 535,
+  "wafers_basis": "tom_77pct (a February 2025 projection)",
+  "physical_good_dies_per_wafer_mode": 33.0,
+  "physical_packages_per_wafer_mode": 16.5,
+  "gross_dies_per_wafer_mode": 61.9,
+  "by_lag": [
+   {
+    "lag_months": 0,
+    "units_counted_m": {
+     "H100/H200": 0.689,
+     "H20": 0.575,
+     "B200": 1.719,
+     "B300": 1.501
+    },
+    "dies_counted_m": 7.7,
+    "dies_counted_per_wafer": 14.4,
+    "package_equivalents_per_wafer": 7.2,
+    "share_of_gross_dies": 0.233,
+    "share_of_physical_dies": 0.44,
+    "share_of_gap_closed_by_timing": 0.0
+   },
+   {
+    "lag_months": 3,
+    "units_counted_m": {
+     "H100/H200": 0.376,
+     "H20": 0.178,
+     "B200": 1.547,
+     "B300": 2.494
+    },
+    "dies_counted_m": 8.64,
+    "dies_counted_per_wafer": 16.1,
+    "package_equivalents_per_wafer": 8.1,
+    "share_of_gross_dies": 0.261,
+    "share_of_physical_dies": 0.49,
+    "share_of_gap_closed_by_timing": 0.09
+   },
+   {
+    "lag_months": 4,
+    "units_counted_m": {
+     "H100/H200": 0.307,
+     "H20": 0.125,
+     "B200": 1.476,
+     "B300": 2.867
+    },
+    "dies_counted_m": 9.12,
+    "dies_counted_per_wafer": 17.0,
+    "package_equivalents_per_wafer": 8.5,
+    "share_of_gross_dies": 0.276,
+    "share_of_physical_dies": 0.52,
+    "share_of_gap_closed_by_timing": 0.14
+   },
+   {
+    "lag_months": 6,
+    "units_counted_m": {
+     "H100/H200": 0.17,
+     "H20": 0.017,
+     "B200": 1.335,
+     "B300": 3.613
+    },
+    "dies_counted_m": 10.08,
+    "dies_counted_per_wafer": 18.8,
+    "package_equivalents_per_wafer": 9.4,
+    "share_of_gross_dies": 0.305,
+    "share_of_physical_dies": 0.57,
+    "share_of_gap_closed_by_timing": 0.24
+   },
+   {
+    "lag_months": 8,
+    "units_counted_m": {
+     "H100/H200": 0.135,
+     "H20": 0.006,
+     "B200": 1.194,
+     "B300": 4.202
+    },
+    "dies_counted_m": 10.93,
+    "dies_counted_per_wafer": 20.4,
+    "package_equivalents_per_wafer": 10.2,
+    "share_of_gross_dies": 0.33,
+    "share_of_physical_dies": 0.62,
+    "share_of_gap_closed_by_timing": 0.32
+   }
+  ],
+  "tracker_rows_marked_incomplete": [
+   "Q4 2026 - H100/H200",
+   "Q4 2026 - B200",
+   "Q4 2026 - B300",
+   "Q4 2026 - R200"
+  ],
+  "b200_only": {
+   "units_counted_2025_m": 1.719,
+   "wafers_k": 220,
+   "packages_per_wafer": 7.8,
+   "model_packages_per_wafer_low_mode_high": [
+    7.0,
+    8.0,
+    9.5
+   ]
+  },
+  "model_lag_months_low_mode_high": [
+   3,
+   4,
+   6
+  ]
+ },
+ "reading": [
+  "By die area alone one wafer holds about 31 Blackwell packages (62 gross dies, two per package).",
+  "After fab yield and packaging yield the physical figure is 16.5 packages (11.6 to 20.8).",
+  "The tracker counted 7.2 package equivalents per wafer bought in 2025; with a lag of 4 months, 8.5.",
+  "Timing closes 14% of the gap at a 4-month lag and 32% at 8 months. The rest is not explained by public data: real losses, chips not counted, dies held in stock, or a wafer count that was a projection."
+ ]
+}

@@ -66,6 +66,8 @@ CASES = {
                                                 with_entry('n3_kwpm_anchors', '2027-12', [235, 245, 255])),
     'Rubin 10 per wafer (closer to die physics)': with_entry('packages_per_logic_wafer', 'R200', [8.5, 10, 11.5]),
     'all packages per wafer x1.5': scaled('packages_per_logic_wafer', 1.5),
+    'main N3 GPU at die-level 13.3 per wafer': with_entry('packages_per_logic_wafer', 'R200', [8.2, 13.3, 17.9]),
+    'all packages per wafer x2 (die-level ratio)': scaled('packages_per_logic_wafer', 2.0),
     'Rubin Ultra 4-die (3.2 per wafer)': with_entry('packages_per_logic_wafer', 'VR300 (Rubin Ultra)', [3.0, 3.2, 3.4]),
     'system silicon x1.5': scaled('attach_n3_wafers_per_package', 1.5),
     'system silicon x0.5': scaled('attach_n3_wafers_per_package', 0.5),

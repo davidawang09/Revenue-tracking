@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 71,
- "n_files": 412,
+ "n_files": 416,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1379,8 +1379,24 @@
      "what": "Workstream 4b (Monte Carlo): TSMC N3 and N2 starts by month, AI share, lag to shipments, 2026 calibration, 2027 ceiling at the WS2 plan's mix, 2028 ceiling"
     },
     {
+     "path": "supply/logic_wafers/die_build.py",
+     "what": "WP133 die-level build of the logic-wafer step: gross dies per wafer, fab yield, dies per package, packaging yield, against the packages per wafer in the model and the tracker's count per wafer bought; outputs `supply/logic_wafers/out/die_build.json` and `die_build.md`"
+    },
+    {
+     "path": "supply/logic_wafers/inputs/die_build_inputs.json",
+     "what": "Die areas, dies per package, defect densities, packaging yields and the 2025 wafer counts for the die-level build, each with its source and label"
+    },
+    {
      "path": "supply/logic_wafers/inputs/logic_inputs.json",
      "what": "N3/N2 capacity anchors, AI shares, packages per wafer, system silicon per package, calibration, each with its source and label"
+    },
+    {
+     "path": "supply/logic_wafers/out/die_build.json",
+     "what": null
+    },
+    {
+     "path": "supply/logic_wafers/out/die_build.md",
+     "what": null
     },
     {
      "path": "supply/logic_wafers/out/logic_balance.json",
@@ -1399,8 +1415,8 @@
      "what": "Workstream 4b sensitivity: 2027 and 2028 logic ceilings under one input change at a time; output `supply/logic_wafers/out/sensitivity.txt`"
     }
    ],
-   "n_files": 6,
-   "bytes": 70886,
+   "n_files": 10,
+   "bytes": 105578,
    "record_counts": {
     "supply/logic_wafers/inputs/logic_inputs.json::packages_per_logic_wafer": 16,
     "supply/logic_wafers/inputs/logic_inputs.json::n3_kwpm_anchors": 9
@@ -1871,7 +1887,7 @@
     "supply/trackers/out/trackers.json::trackers": 13,
     "supply/trackers/out/trackers.json::calendar": 31
    },
-   "last_commit": "2026-12-21",
+   "last_commit": "2026-12-23",
    "access_check": null
   },
   {
@@ -1963,7 +1979,7 @@
    "record_counts": {
     "supply/grid/out/grid_balance.json::regions": 7
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-23",
    "access_check": {
     "http_code": "206",
     "checked_utc": "2026-12-13T17:20Z",
@@ -2780,7 +2796,7 @@
     "rebuild/out/rebuild_check.json::loops": 3,
     "rebuild/out/rebuild_check.json::dependency_order": 104
    },
-   "last_commit": "2026-12-22",
+   "last_commit": "2026-12-23",
    "access_check": null
   },
   {
@@ -2835,7 +2851,7 @@
    "record_counts": {
     "docgen/charts_manifest.json::charts": 65
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-23",
    "access_check": null
   },
   {
@@ -2961,7 +2977,7 @@
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
     "rebuild/out/edge_scan.json::candidates": 226
    },
-   "last_commit": "2026-12-22",
+   "last_commit": "2026-12-23",
    "access_check": null
   },
   {
@@ -4016,7 +4032,7 @@
     "supply/power_street/inputs/ipp_street.json::companies": 4,
     "supply/power_street/inputs/ipp_street.json::private_deals": 3
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-23",
    "access_check": null
   },
   {
@@ -4245,7 +4261,7 @@
     "supply/power_street/out/book_check.json::pairs_every_world": 30,
     "supply/power_street/out/book_check.json::checks": 25
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-23",
    "access_check": null
   }
  ],

@@ -1,0 +1,39 @@
+{
+  "_about": "WP133 (2026-12-23): die-level build of the logic-wafer step. One 300 mm wafer -> gross dies (geometry) -> good dies (fab yield) -> packages (dies per package) -> good packages (packaging and test yield). The result is set against the chips a tracker counted per wafer bought. Labels: F = fact from a primary source, Fs = fact from a secondary source, E = our estimate.",
+  "_sources": {
+    "tom_77pct": "Tom's Hardware 2025-02 citing Morgan Stanley (opened again 2026-12-23): Nvidia to consume 535,000 300-mm wafers for AI processors in 2025; the B200 GPU 220,000 wafers; H100, H200, B200 and B300 all use 4nm-class processes and their compute die sizes range from 814 mm2 to 850 mm2. These wafer counts are a projection made in February 2025, not a count after the fact. https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-to-consume-77-percent-of-wafers-used-for-ai-processors-in-2025-report",
+    "epoch_chips": "Epoch AI chip-sales data (CC BY 4.0), file timelines_by_chip.csv, the vintage that data/epoch_chips points to: units by quarter and chip type. One Blackwell unit is one package with two compute dies.",
+    "formula": "Gross dies per wafer, the standard approximation: pi*(d/2)^2/A - pi*d/sqrt(2*A), with d the wafer diameter and A the die area. The grid count (whole dies inside the usable circle, best offset) is the cross-check.",
+    "murphy": "Murphy's yield model: Y = ((1 - exp(-A*D0))/(A*D0))^2, with A the die area in cm2 and D0 the defect density per cm2. The Poisson model exp(-A*D0) is shown as the low check.",
+    "dual_die": "The dual-die source in logic_inputs.json: the 2027 flagship GPU stays a two-die package."
+  },
+  "wafer_diameter_mm": 300,
+  "edge_exclusion_mm": 3,
+  "scribe_mm": 0.1,
+  "die_aspect": {"value": 1.269, "label": "E", "basis": "height over width of a 26 x 33 mm exposure field; the large GPU dies are near that field"},
+  "lag_cases_months": [0, 3, 4, 6, 8],
+  "families": {
+    "Blackwell (4 nm)": {
+      "die_area_mm2": {"range": [814, 832, 850], "label": "Fs", "basis": "tom_77pct: 814-850 mm2; the mode is the midpoint"},
+      "dies_per_package": {"value": 2, "label": "F", "basis": "two compute dies in one package"},
+      "defect_density_per_cm2": {"range": [0.05, 0.07, 0.10], "label": "E", "basis": "a mature 4/5 nm-class process; no maker publishes the value for this die"},
+      "packaging_test_yield": {"range": [0.85, 0.93, 0.97], "label": "E", "basis": "good packages per package started, two dies plus eight memory stacks on one interposer; no maker publishes the value"},
+      "stored_key": "B200/B300"
+    },
+    "Main 2027 GPU (3 nm)": {
+      "die_area_mm2": {"range": [814, 832, 850], "label": "E", "basis": "die size not in our sources; we assume the same die class as Blackwell"},
+      "dies_per_package": {"value": 2, "label": "Fs", "basis": "dual_die: two compute dies in one package"},
+      "defect_density_per_cm2": {"range": [0.07, 0.10, 0.15], "label": "E", "basis": "a 3 nm-class process in the second year of a die this size; higher than the mature 4 nm value"},
+      "packaging_test_yield": {"range": [0.85, 0.93, 0.97], "label": "E", "basis": "as Blackwell"},
+      "stored_key": "R200"
+    }
+  },
+  "tracker_2025": {
+    "wafer_year": 2025,
+    "nvidia_wafers_k": {"value": 535, "label": "Fs", "basis": "tom_77pct (a February 2025 projection)"},
+    "b200_wafers_k": {"value": 220, "label": "Fs", "basis": "tom_77pct (a February 2025 projection)"},
+    "b200_chip_type": "B200",
+    "dies_per_unit_by_chip_type": {"H100/H200": 1, "H20": 1, "B200": 2, "B300": 2},
+    "basis": "Nvidia's 4nm-class AI products in the tracker. H20 uses the Hopper die. Chips the tracker does not count (other 4 nm AI products, samples, spares) are part of the gap."
+  }
+}

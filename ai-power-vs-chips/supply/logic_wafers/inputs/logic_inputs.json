@@ -251,7 +251,7 @@
     "basis": "N3 wafer start to a counted accelerator shipment: fab cycle about 3 months, then CoWoS, test and assembly"
   },
   "packages_per_logic_wafer": {
-    "_note": "Accelerator packages per logic wafer start, as the trackers count them (they run well below textbook die yields: about 8 Blackwell packages per 4nm wafer, against about 20 from die area alone).",
+    "_note": "Accelerator packages per logic wafer start, as the trackers count them. They run at about half of the die-level build (supply/logic_wafers/out/die_build.json): about 8 Blackwell packages per 4nm wafer, against about 31 by die area alone and about 16.5 after fab and packaging yields.",
     "B200/B300": {
       "node": "N4",
       "range": [

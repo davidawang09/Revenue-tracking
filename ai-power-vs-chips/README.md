@@ -4754,6 +4754,118 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Die-level build of the logic-wafer step (WP133; 2026-12-23)
+
+Result [E]/[I]: the call does not change. The model turns logic wafers
+into accelerator packages with ratios that trackers imply (chips counted
+over wafers bought). It had no build from the die. This package adds it.
+For Blackwell on 4 nm, one 300 mm wafer holds 62 gross dies by the
+standard formula (64 by a grid count). Two dies make one package, so die
+area alone gives 31 packages. After a fab yield of 57.5% (Murphy's
+model at 0.07 defects per cm2 [E]) and a packaging and test yield of 93%
+[E], the physical figure is 16.5 good packages per wafer (11.6-20.8).
+The model uses 8.0 (7.0-9.5), which is 0.48 of the die-level figure. The
+same build for the main 2027 GPU on 3 nm gives 13.3 (8.2-17.9) against
+the model's 6.4 (5.5-7.5), which is also 0.48.
+
+What was wrong: the note in `logic_inputs.json` said "about 20 from die
+area alone". Die area alone gives about 31. About 20 is the top of the
+range after yields. The note now gives both figures. No number in the
+model read the note: `logic_balance.json` is the same byte for byte.
+
+The build, one wafer [E unless marked]:
+
+| Step | Blackwell (4 nm) | Main 2027 GPU (3 nm) |
+|---|---|---|
+| Die area, mm2 | 814-850 [Fs] | 814-850 [E: assumed the same class] |
+| Gross dies per wafer, formula | 61.9 (60.3-63.5) | 61.9 (60.3-63.5) |
+| Gross dies per wafer, grid count (check) | 64 (64-66) | 64 (64-66) |
+| Dies per package | 2 [F] | 2 [Fs] |
+| Packages by die area alone | 30.9 | 30.9 |
+| Defects per cm2 | 0.07 (0.05-0.10) | 0.10 (0.07-0.15) |
+| Fab yield, Murphy | 0.575 (0.454-0.675) | 0.461 (0.319-0.581) |
+| Good dies per wafer | 35.5 (27.4-42.8) | 28.5 (19.3-36.9) |
+| Packages after fab yield | 17.8 (13.7-21.4) | 14.3 (9.6-18.4) |
+| Packaging and test yield | 0.93 (0.85-0.97) | 0.93 (0.85-0.97) |
+| Physical packages per wafer | 16.5 (11.6-20.8) | 13.3 (8.2-17.9) |
+| Packages per wafer in the model | 8.0 (7.0-9.5) | 6.4 (5.5-7.5) |
+| Model over physical, modes | 0.48 | 0.48 |
+
+Low means the largest die, the most defects and the worst packaging
+yield together. No maker publishes the defect density or the packaging
+yield for these dies, so both are our estimates.
+
+What a tracker counted per wafer bought [Fs]/[E]. Morgan Stanley's
+projection of February 2025 gave Nvidia 535k wafers for AI processors in
+2025 (4nm-class). Epoch's tracker counts the units. A lag moves the
+counting window: the chips from the wafers of 2025 are counted later.
+
+| Lag, months | Dies counted, M | Package equivalents per wafer | Share of physical | Share of the gap closed |
+|---|---|---|---|---|
+| 0 | 7.7 | 7.2 | 0.44 | 0.0 |
+| 3 | 8.64 | 8.1 | 0.49 | 0.09 |
+| 4 | 9.12 | 8.5 | 0.52 | 0.14 |
+| 6 | 10.08 | 9.4 | 0.57 | 0.24 |
+| 8 | 10.93 | 10.2 | 0.62 | 0.32 |
+
+B200 alone: 1.719M units counted in 2025 on 220k wafers is 7.8 packages
+per wafer, the basis of the model's 8.0. Timing closes 14% of the gap at
+a lag of 4 months (the model's mode) and 32% at 8 months. Public data do
+not explain the rest. It can be real loss (yield below the textbook
+value, good dies lost in a failed package), chips that the tracker does
+not count, dies held in stock, or a wafer count that was too high (it
+was a projection, made before the year).
+
+What it does to the 2027 logic ceiling [E] (`run_sensitivity.py`, two
+new cases; the 22 older cases did not move):
+
+| Case | 2027 ceiling, GW | Chance below the vendors' plan |
+|---|---|---|
+| Base (trackers' ratios) | 46.1 (41.8-50.6) | 85% |
+| Main N3 GPU at the die-level 13.3 per wafer | 52.2 (46.9-58.6) | 30% |
+| All packages per wafer x2 (the die-level ratio) | 58.2 (48.4-71.0) | 15% |
+
+Reading [I]:
+
+- The base keeps the trackers' ratios, for three reasons. The trackers'
+  counts are what shipped. The 6.4 and the 13.7 for the 3 nm parts come
+  from SemiAnalysis's own conversion, and the same source reports that
+  3 nm is sold out. And in 2026 the makers started 1.38 times the AI N3
+  wafers that the counted chips needed, even at the trackers' ratios.
+- The range of the base (41.8-50.6) does not hold this uncertainty. At
+  the die-level conversion for the main GPU the ceiling (52.2 GW) is
+  above the vendors' plan (50.1 GW) and about level with HBM at the
+  planned stack specs (53.1 GW). So the order of logic and HBM in 2027
+  rests on this one conversion. Substrates (45.8 GW) stay below both.
+- The x2 case is an upper bound: several ratios in the model are our
+  estimates and are already near the die-level figure (for example the
+  AMD parts).
+
+Not done: the binding map and the gap model were not run again with the
+die-level conversion. Logic sets the level in 11% of the 2027 runs of
+the binding map, so the effect on the call is small, but it is not
+measured. The doc's change log for this package is owed.
+
+What would settle it: the trackers' counts for the first half of 2027
+against the wafer starts of 2026. If the counted ratio rises toward the
+die-level figure, the gap was timing and stock. If it stays near half,
+the loss is real and the base stands.
+
+Files: `supply/logic_wafers/die_build.py`,
+`supply/logic_wafers/inputs/die_build_inputs.json`,
+`supply/logic_wafers/out/die_build.json` and `die_build.md`;
+`supply/logic_wafers/run_sensitivity.py` (two cases) and its outputs;
+`supply/logic_wafers/inputs/logic_inputs.json` (the note).
+
+Run:
+
+```
+python3 -I supply/logic_wafers/die_build.py data/epoch_chips supply/logic_wafers/inputs/die_build_inputs.json supply/logic_wafers/inputs/logic_inputs.json supply/logic_wafers/out/die_build.json
+python3 -I supply/logic_wafers/run_sensitivity.py
+```
+
+Sources: https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-to-consume-77-percent-of-wafers-used-for-ai-processors-in-2025-report (read again on 23 December 2026); Epoch AI chip-sales data (CC BY 4.0), the vintage in `data/epoch_chips`.
+
 ### PJM's 2029/30 auction result against the rule (WP132; 2026-12-23)
 
 Result [F]/[I]: the call does not change. PJM posted the result of its
@@ -16644,6 +16756,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/logic_wafers/build_logic.py` | Workstream 4b (Monte Carlo): TSMC N3 and N2 starts by month, AI share, lag to shipments, 2026 calibration, 2027 ceiling at the WS2 plan's mix, 2028 ceiling |
 | `supply/logic_wafers/inputs/logic_inputs.json` | N3/N2 capacity anchors, AI shares, packages per wafer, system silicon per package, calibration, each with its source and label |
 | `supply/logic_wafers/run_sensitivity.py` | Workstream 4b sensitivity: 2027 and 2028 logic ceilings under one input change at a time; output `supply/logic_wafers/out/sensitivity.txt` |
+| `supply/logic_wafers/die_build.py` | WP133 die-level build of the logic-wafer step: gross dies per wafer, fab yield, dies per package, packaging yield, against the packages per wafer in the model and the tracker's count per wafer bought; outputs `supply/logic_wafers/out/die_build.json` and `die_build.md` |
+| `supply/logic_wafers/inputs/die_build_inputs.json` | Die areas, dies per package, defect densities, packaging yields and the 2025 wafer counts for the die-level build, each with its source and label |
 | `supply/money/build_money.py` | Workstream 4c (Monte Carlo): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated to 2026 shipments; physical comparison, Nvidia guide check, funding split, tornado, waterfall, capex cases; (2026-12-18) the `vendor_lens` block: the outlooks of Nvidia, Broadcom and AMD against the money that buyers fund, own generator; (WS21) the `ws21_2029_2030` block: 2029-2030 money by buyer, the growth paths that gap model v4.10 reads, tornado, outside-view checks and the Big-5 funding gap |
 | `supply/money/inputs/money_inputs.json` | Capex by buyer 2026-2028, AI-IT shares, platform mix, prices per GW (Nvidia revenue per GW, custom and AMD cost build-up), each with its source and label; (WS21) the `ws21_2029_2030` block: IG cash-flow and capex/OCF paths, growth ranges by buyer, factor loadings and correlations, share, mix and price steps, outside views, cases and sources |
 | `supply/money/out/money_balance.json` | Output of the money script; `for_chip_model` goes into the 'money' block of `model/inputs/chip_inputs_v4.json`; (WS21) `ws21_2029_2030`, whose `gap_model_cases` feed model v4.10; (2026-12-18) `vendor_lens`, which the reconciliation and the report read and the gap model does not |
@@ -16814,6 +16928,7 @@ python3 -I supply/hbm/build_hbm.py supply/accelerators/out/plan_2027.json supply
 # N3/N2 logic wafers (supply chain, workstream 4b); copy the ceilings into the 'logic' block of model/inputs/chip_inputs_v4.json
 python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/epoch_rollup.json supply/logic_wafers/out/logic_balance.json
 python3 -I supply/logic_wafers/run_sensitivity.py
+python3 -I supply/logic_wafers/die_build.py data/epoch_chips supply/logic_wafers/inputs/die_build_inputs.json supply/logic_wafers/inputs/logic_inputs.json supply/logic_wafers/out/die_build.json
 # Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
 python3 -I supply/substrates/run_sensitivity.py
 # On-site power equipment (workstreams 7 and 20): feeds the gap model's onsite_ws7 and onsite_tracker_pace cases and,
