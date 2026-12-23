@@ -30,95 +30,95 @@
    "price_label": "F2",
    "price_age_days": 10,
    "price_stale": true,
-   "k0": 0.1609,
-   "kept": 0.1741,
+   "k0": 0.161,
+   "kept": 0.1743,
    "kept_k": 0.9,
    "range": [
-    0.1609,
-    0.1609
+    0.161,
+    0.161
    ],
    "range_basis": "none at k = 0: the collar locks the rent to May 2030 (after it, our P10-P90 is k = 0.5-1.5)",
    "worlds": {
     "caps_arrives": {
-     "k0": 0.1609,
-     "kept": 0.1741
+     "k0": 0.161,
+     "kept": 0.1743
     },
     "ample_arrives": {
-     "k0": 0.1609,
-     "kept": 0.1741
+     "k0": 0.161,
+     "kept": 0.1743
     },
     "ample_slow": {
-     "k0": 0.1609,
-     "kept": 0.1741
+     "k0": 0.161,
+     "kept": 0.1743
     },
     "caps_slow": {
-     "k0": 0.1609,
-     "kept": 0.1741
+     "k0": 0.161,
+     "kept": 0.1743
     }
    },
    "weighted": {
-    "k0": 0.1609,
-    "kept": 0.1741
+    "k0": 0.161,
+    "kept": 0.1743
    },
    "world_basis": "the same in all four worlds (the rent model's capacity rent)",
    "worst_world": "caps_arrives",
    "worst_label": "the same in all four",
    "best_world": "caps_arrives",
    "best_label": "the same in all four",
-   "k_hurdle": -3.393,
+   "k_hurdle": -3.398,
    "k_scale": "the rent at the cap (our P50 keeps 0.9)",
    "company": null,
    "company_basis": "the check is on the company's own cash-flow guides",
    "construction": "as Constellation",
    "hurt_most": "No world: the rent model gives the capacity rent in all four worlds; the risk is policy (the collar, the backstop)",
-   "next_test": "PJM's 2029/30 auction result, then the 4Q26 results and 2027-2028 guides (WORKPLAN row 88 (a), (c))",
-   "next_test_when": "22 December 2026, after 4 p.m. ET",
-   "next_test_month": "2026-12",
+   "next_test": "the 4Q26 results and 2027-2028 guides (WORKPLAN row 88 (c)); PJM's 2029/30 result of 22 December is read: at the cap, so the lock runs to May 2030 (row 88 (a))",
+   "next_test_when": "February 2027 (date not set)",
+   "next_test_month": "2027-02",
    "stance": "No position on the capacity rent: most of the cash flow is retail power and home services, which the market prices at a higher return (k is not a useful reading)",
    "section": "m3xvjp5kpc2.598498",
    "on_the_line": false,
    "stance_short": "No position on the capacity rent: most of its cash flow is retail power",
-   "test_short": "PJM's 2029/30 result, 22 December",
+   "test_short": "Q4 2026 results, February 2027",
    "lv": {
-    "k0": 155.7263,
-    "kept": 171.284,
+    "k0": 155.8128,
+    "kept": 171.3704,
     "worlds_k0": {
-     "caps_arrives": 155.7263,
-     "ample_arrives": 155.7263,
-     "ample_slow": 155.7263,
-     "caps_slow": 155.7263
+     "caps_arrives": 155.8128,
+     "ample_arrives": 155.8128,
+     "ample_slow": 155.8128,
+     "caps_slow": 155.8128
     },
-    "weighted_k0": 155.7263,
-    "worst_k0": 155.7263,
+    "weighted_k0": 155.8128,
+    "worst_k0": 155.8128,
     "worst_world": "caps_arrives"
    },
    "level_group": "clears",
    "move_pct": {
     "k0": 60.0,
-    "kept": 76.0,
+    "kept": 77.0,
     "weighted_k0": 60.0,
     "worst_k0": 60.0
    },
    "hb": {
     "0.08": {
-     "k0": 197.0508,
-     "kept": 218.1583
+     "k0": 197.142,
+     "kept": 218.2495
     },
     "0.09": {
-     "k0": 173.8179,
-     "kept": 191.7947
+     "k0": 173.9067,
+     "kept": 191.8835
     },
     "0.10": {
-     "k0": 155.7263,
-     "kept": 171.284
+     "k0": 155.8128,
+     "kept": 171.3704
     },
     "0.11": {
-     "k0": 141.2344,
-     "kept": 154.8703
+     "k0": 141.3186,
+     "kept": 154.9545
     },
     "0.12": {
-     "k0": 129.3611,
-     "kept": 141.4365
+     "k0": 129.4431,
+     "kept": 141.5185
     }
    },
    "hb_group": {
@@ -151,10 +151,10 @@
     },
     "0.10": {
      "k0": 60.0,
-     "kept": 76.0
+     "kept": 77.0
     },
     "0.11": {
-     "k0": 45.0,
+     "k0": 46.0,
      "kept": 60.0
     },
     "0.12": {
@@ -177,66 +177,66 @@
    "price_label": "F2",
    "price_age_days": 10,
    "price_stale": true,
-   "k0": 0.1143,
-   "kept": 0.1388,
+   "k0": 0.1145,
+   "kept": 0.1389,
    "kept_k": 0.9,
    "range": [
-    0.1143,
-    0.1143
+    0.1145,
+    0.1145
    ],
    "range_basis": "none at k = 0: the collar locks the rent to May 2030 (after it, our P10-P90 is k = 0.5-1.5)",
    "worlds": {
     "caps_arrives": {
-     "k0": 0.1143,
-     "kept": 0.1388
+     "k0": 0.1145,
+     "kept": 0.1389
     },
     "ample_arrives": {
-     "k0": 0.1143,
-     "kept": 0.1388
+     "k0": 0.1145,
+     "kept": 0.1389
     },
     "ample_slow": {
-     "k0": 0.1143,
-     "kept": 0.1388
+     "k0": 0.1145,
+     "kept": 0.1389
     },
     "caps_slow": {
-     "k0": 0.1143,
-     "kept": 0.1388
+     "k0": 0.1145,
+     "kept": 0.1389
     }
    },
    "weighted": {
-    "k0": 0.1143,
-    "kept": 0.1388
+    "k0": 0.1145,
+    "kept": 0.1389
    },
    "world_basis": "the same in all four worlds (the rent model's capacity rent)",
    "worst_world": "caps_arrives",
    "worst_label": "the same in all four",
    "best_world": "caps_arrives",
    "best_label": "the same in all four",
-   "k_hurdle": -0.477,
+   "k_hurdle": -0.482,
    "k_scale": "the rent at the cap (our P50 keeps 0.9)",
    "company": null,
    "company_basis": "the check is on the company's own cash-flow guides",
    "construction": "as Constellation",
    "hurt_most": "No world: the rent model gives the capacity rent in all four worlds; the risk is policy (the collar, the backstop)",
-   "next_test": "PJM's 2029/30 auction result; FERC's order on the backstop rules; any filing to extend the collar (WORKPLAN row 88 (a))",
-   "next_test_when": "22 December 2026, after 4 p.m. ET",
-   "next_test_month": "2026-12",
+   "next_test": "FERC's order on PJM's backstop rules; any filing to extend the collar; PJM's 2029/30 result of 22 December is read: at the cap, so the lock runs to May 2030 (WORKPLAN row 88 (a))",
+   "next_test_when": "by 29 January 2027 (the date PJM asked for)",
+   "next_test_month": "2027-01",
    "stance": "The variant, and the most exposed: the rent is 41% of its 2027 cash flow; low conviction, no change to the call",
    "section": "m3xvjp5kpc2.598498",
    "on_the_line": false,
    "stance_short": "The variant, and the most exposed; low conviction",
-   "test_short": "PJM's 2029/30 result, 22 December",
+   "test_short": "FERC's order on the backstop, by 29 January 2027",
    "lv": {
-    "k0": 437.8453,
-    "kept": 549.6277,
+    "k0": 438.4664,
+    "kept": 550.2488,
     "worlds_k0": {
-     "caps_arrives": 437.8453,
-     "ample_arrives": 437.8453,
-     "ample_slow": 437.8453,
-     "caps_slow": 437.8453
+     "caps_arrives": 438.4664,
+     "ample_arrives": 438.4664,
+     "ample_slow": 438.4664,
+     "caps_slow": 438.4664
     },
-    "weighted_k0": 437.8453,
-    "worst_k0": 437.8453,
+    "weighted_k0": 438.4664,
+    "worst_k0": 438.4664,
     "worst_world": "caps_arrives"
    },
    "level_group": "clears",
@@ -248,24 +248,24 @@
    },
    "hb": {
     "0.08": {
-     "k0": 560.9492,
-     "kept": 712.6075
+     "k0": 561.6045,
+     "kept": 713.2629
     },
     "0.09": {
-     "k0": 491.7181,
-     "kept": 620.8824
+     "k0": 492.3561,
+     "kept": 621.5203
     },
     "0.10": {
-     "k0": 437.8453,
-     "kept": 549.6277
+     "k0": 438.4664,
+     "kept": 550.2488
     },
     "0.11": {
-     "k0": 394.7249,
-     "kept": 492.6995
+     "k0": 395.3298,
+     "kept": 493.3044
     },
     "0.12": {
-     "k0": 359.4261,
-     "kept": 446.1881
+     "k0": 360.0153,
+     "kept": 446.7774
     }
    },
    "hb_group": {
@@ -474,66 +474,66 @@
    "price_label": "F2",
    "price_age_days": 10,
    "price_stale": true,
-   "k0": 0.1015,
-   "kept": 0.1142,
+   "k0": 0.1016,
+   "kept": 0.1143,
    "kept_k": 0.9,
    "range": [
-    0.1015,
-    0.1015
+    0.1016,
+    0.1016
    ],
    "range_basis": "none at k = 0: the collar locks the rent to May 2030 (after it, our P10-P90 is k = 0.5-1.5)",
    "worlds": {
     "caps_arrives": {
-     "k0": 0.1015,
-     "kept": 0.1142
+     "k0": 0.1016,
+     "kept": 0.1143
     },
     "ample_arrives": {
-     "k0": 0.1015,
-     "kept": 0.1142
+     "k0": 0.1016,
+     "kept": 0.1143
     },
     "ample_slow": {
-     "k0": 0.1015,
-     "kept": 0.1142
+     "k0": 0.1016,
+     "kept": 0.1143
     },
     "caps_slow": {
-     "k0": 0.1015,
-     "kept": 0.1142
+     "k0": 0.1016,
+     "kept": 0.1143
     }
    },
    "weighted": {
-    "k0": 0.1015,
-    "kept": 0.1142
+    "k0": 0.1016,
+    "kept": 0.1143
    },
    "world_basis": "the same in all four worlds (the rent model's capacity rent)",
    "worst_world": "caps_arrives",
    "worst_label": "the same in all four",
    "best_world": "caps_arrives",
    "best_label": "the same in all four",
-   "k_hurdle": -0.103,
+   "k_hurdle": -0.108,
    "k_scale": "the rent at the cap (our P50 keeps 0.9)",
    "company": null,
    "company_basis": "the check is on the company's own cash-flow guides",
    "construction": "as Constellation",
    "hurt_most": "No world: the rent model gives the capacity rent in all four worlds; the risk is policy (the collar, the backstop)",
-   "next_test": "PJM's 2029/30 auction result; FERC's order on the backstop rules; any filing to extend the collar (WORKPLAN row 88 (a))",
-   "next_test_when": "22 December 2026, after 4 p.m. ET",
-   "next_test_month": "2026-12",
+   "next_test": "FERC's order on PJM's backstop rules; any filing to extend the collar; PJM's 2029/30 result of 22 December is read: at the cap, so the lock runs to May 2030 (WORKPLAN row 88 (a))",
+   "next_test_when": "by 29 January 2027 (the date PJM asked for)",
+   "next_test_month": "2027-01",
    "stance": "The variant: the price pays for about none of the rent after the collar, our P50 keeps 0.9 of it; but k is set by policy; low conviction, no change to the call",
    "section": "m3xvjp5kpc2.598498",
    "on_the_line": false,
    "stance_short": "The variant; low conviction",
-   "test_short": "PJM's 2029/30 result, 22 December",
+   "test_short": "FERC's order on the backstop, by 29 January 2027",
    "lv": {
-    "k0": 139.146,
-    "kept": 157.5716,
+    "k0": 139.2483,
+    "kept": 157.674,
     "worlds_k0": {
-     "caps_arrives": 139.146,
-     "ample_arrives": 139.146,
-     "ample_slow": 139.146,
-     "caps_slow": 139.146
+     "caps_arrives": 139.2483,
+     "ample_arrives": 139.2483,
+     "ample_slow": 139.2483,
+     "caps_slow": 139.2483
     },
-    "weighted_k0": 139.146,
-    "worst_k0": 139.146,
+    "weighted_k0": 139.2483,
+    "worst_k0": 139.2483,
     "worst_world": "caps_arrives"
    },
    "level_group": "clears",
@@ -545,24 +545,24 @@
    },
    "hb": {
     "0.08": {
-     "k0": 175.644,
-     "kept": 200.6426
+     "k0": 175.752,
+     "kept": 200.7507
     },
     "0.09": {
-     "k0": 155.1277,
-     "kept": 176.4185
+     "k0": 155.2328,
+     "kept": 176.5237
     },
     "0.10": {
-     "k0": 139.146,
-     "kept": 157.5716
+     "k0": 139.2483,
+     "kept": 157.674
     },
     "0.11": {
-     "k0": 126.3393,
-     "kept": 142.489
+     "k0": 126.439,
+     "kept": 142.5887
     },
     "0.12": {
-     "k0": 115.8427,
-     "kept": 130.1441
+     "k0": 115.9398,
+     "kept": 130.2412
     }
    },
    "hb_group": {
@@ -1103,31 +1103,31 @@
    "worst_label": "the same in all four",
    "best_world": "caps_arrives",
    "best_label": "the same in all four",
-   "k_hurdle": 2.984,
+   "k_hurdle": 2.979,
    "k_scale": "the rent at the cap (our P50 keeps 0.9)",
    "company": null,
    "company_basis": "the check is on the company's own cash-flow guides",
    "construction": "the company's free-cash-flow guides with PJM capacity rent by path to May 2030, then a perpetuity at 1% growth; k = the share of the rent at the cap kept after the collar ends (our P50 keeps 0.9 of it)",
    "hurt_most": "No world: the rent model gives the capacity rent in all four worlds; the risk is policy (the collar, the backstop)",
-   "next_test": "PJM's 2029/30 auction result, then the 4Q26 results and 2027-2028 guides (WORKPLAN row 88 (a), (c))",
-   "next_test_when": "22 December 2026, after 4 p.m. ET",
-   "next_test_month": "2026-12",
+   "next_test": "the 4Q26 results and 2027-2028 guides (WORKPLAN row 88 (c)); PJM's 2029/30 result of 22 December is read: at the cap, so the lock runs to May 2030 (row 88 (a))",
+   "next_test_when": "February 2027 (date not set)",
+   "next_test_month": "2027-02",
    "stance": "No position: the price rests on nuclear contracts, growth and a low required return, not on the capacity rent (k is not a useful reading)",
    "section": "m3xvjp5kpc2.598498",
    "on_the_line": false,
    "stance_short": "No position: the price rests on nuclear contracts",
-   "test_short": "PJM's 2029/30 result, 22 December",
+   "test_short": "Q4 2026 results, February 2027",
    "lv": {
-    "k0": 160.4534,
-    "kept": 185.4204,
+    "k0": 160.5921,
+    "kept": 185.5591,
     "worlds_k0": {
-     "caps_arrives": 160.4534,
-     "ample_arrives": 160.4534,
-     "ample_slow": 160.4534,
-     "caps_slow": 160.4534
+     "caps_arrives": 160.5921,
+     "ample_arrives": 160.5921,
+     "ample_slow": 160.5921,
+     "caps_slow": 160.5921
     },
-    "weighted_k0": 160.4534,
-    "worst_k0": 160.4534,
+    "weighted_k0": 160.5921,
+    "worst_k0": 160.5921,
     "worst_world": "caps_arrives"
    },
    "level_group": "does_not_clear",
@@ -1139,24 +1139,24 @@
    },
    "hb": {
     "0.08": {
-     "k0": 203.4717,
-     "kept": 237.3451
+     "k0": 203.6181,
+     "kept": 237.4915
     },
     "0.09": {
-     "k0": 179.2896,
-     "kept": 208.1389
+     "k0": 179.4321,
+     "kept": 208.2814
     },
     "0.10": {
-     "k0": 160.4534,
-     "kept": 185.4204
+     "k0": 160.5921,
+     "kept": 185.5591
     },
     "0.11": {
-     "k0": 145.3603,
-     "kept": 167.2433
+     "k0": 145.4954,
+     "kept": 167.3784
     },
     "0.12": {
-     "k0": 132.9906,
-     "kept": 152.3692
+     "k0": 133.1222,
+     "kept": 152.5008
     }
    },
    "hb_group": {
@@ -1787,10 +1787,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 0.8,
+    "k0": 0.9,
     "kept": 0.1
    },
-   "max_gap_k0_pct": 3.3
+   "max_gap_k0_pct": 3.4
   },
   {
    "long": "tln",
@@ -1799,10 +1799,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 4.1,
+    "k0": 4.2,
     "kept": 1.3
    },
-   "max_gap_k0_pct": 5.4
+   "max_gap_k0_pct": 5.5
   },
   {
    "long": "tln",
@@ -1811,10 +1811,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 6.4,
+    "k0": 6.5,
     "kept": 6.9
    },
-   "max_gap_k0_pct": 7.5
+   "max_gap_k0_pct": 7.6
   },
   {
    "long": "tln",
@@ -1823,10 +1823,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 4.4,
+    "k0": 4.5,
     "kept": 4.8
    },
-   "max_gap_k0_pct": 4.4
+   "max_gap_k0_pct": 4.5
   },
   {
    "long": "tln",
@@ -1835,10 +1835,10 @@
    "same_layer": false,
    "same_link": false,
    "min_gap_pct": {
-    "k0": 0.5,
+    "k0": 0.6,
     "kept": 1.6
    },
-   "max_gap_k0_pct": 0.5
+   "max_gap_k0_pct": 0.6
   },
   {
    "long": "tln",
@@ -1847,10 +1847,10 @@
    "same_layer": true,
    "same_link": true,
    "min_gap_pct": {
-    "k0": 4.6,
+    "k0": 4.7,
     "kept": 6.1
    },
-   "max_gap_k0_pct": 4.6
+   "max_gap_k0_pct": 4.7
   },
   {
    "long": "tln",
@@ -1859,10 +1859,10 @@
    "same_layer": true,
    "same_link": true,
    "min_gap_pct": {
-    "k0": 1.2,
+    "k0": 1.3,
     "kept": 2.5
    },
-   "max_gap_k0_pct": 1.2
+   "max_gap_k0_pct": 1.3
   },
   {
    "long": "nrg",
@@ -1955,10 +1955,10 @@
    "same_layer": true,
    "same_link": true,
    "min_gap_pct": {
-    "k0": 4.7,
+    "k0": 4.6,
     "kept": 3.5
    },
-   "max_gap_k0_pct": 4.7
+   "max_gap_k0_pct": 4.6
   }
  ],
  "key_pairs": [
@@ -2044,10 +2044,10 @@
     "same_layer": true,
     "same_link": true,
     "min_gap_pct": {
-     "k0": 4.6,
+     "k0": 4.7,
      "kept": 6.1
     },
-    "max_gap_k0_pct": 4.6
+    "max_gap_k0_pct": 4.7
    }
   },
   {
@@ -2245,10 +2245,10 @@
       "kept": 17.4
      }
     },
-    "k_hurdle": -3.39,
+    "k_hurdle": -3.4,
     "k_scale": "the rent at the cap (our P50 keeps 0.9)",
     "company_pct": null,
-    "next_test_when": "22 December 2026, after 4 p.m. ET",
+    "next_test_when": "February 2027 (date not set)",
     "levels": {
      "k0": 156.0,
      "kept": 171.0,
@@ -2263,7 +2263,7 @@
     },
     "move_pct": {
      "k0": 60.0,
-     "kept": 76.0,
+     "kept": 77.0,
      "weighted_k0": 60.0,
      "worst_k0": 60.0
     },
@@ -2286,7 +2286,7 @@
      },
      "0.12": {
       "k0": 129.0,
-      "kept": 141.0
+      "kept": 142.0
      }
     },
     "band_groups": {
@@ -2319,10 +2319,10 @@
      },
      "0.10": {
       "k0": 60.0,
-      "kept": 76.0
+      "kept": 77.0
      },
      "0.11": {
-      "k0": 45.0,
+      "k0": 46.0,
       "kept": 60.0
      },
      "0.12": {
@@ -2346,53 +2346,53 @@
     "currency": "$",
     "price_date": "2026-12-09",
     "price_stale": true,
-    "k0_pct": 11.4,
+    "k0_pct": 11.5,
     "kept_pct": 13.9,
-    "points_from_rent_lasting": 2.5,
+    "points_from_rent_lasting": 2.4,
     "range_pct": [
-     11.4,
-     11.4
+     11.5,
+     11.5
     ],
     "weighted_pct": {
-     "k0": 11.4,
+     "k0": 11.5,
      "kept": 13.9
     },
     "worst_world": "caps_arrives",
     "worst_label": "the same in all four",
     "worst_pct": {
-     "k0": 11.4,
+     "k0": 11.5,
      "kept": 13.9
     },
     "best_world": "caps_arrives",
     "best_label": "the same in all four",
     "best_pct": {
-     "k0": 11.4,
+     "k0": 11.5,
      "kept": 13.9
     },
     "range_locked": true,
     "world_spread_k0_pct": 0.0,
     "worlds_pct": {
      "caps_arrives": {
-      "k0": 11.4,
+      "k0": 11.5,
       "kept": 13.9
      },
      "ample_arrives": {
-      "k0": 11.4,
+      "k0": 11.5,
       "kept": 13.9
      },
      "ample_slow": {
-      "k0": 11.4,
+      "k0": 11.5,
       "kept": 13.9
      },
      "caps_slow": {
-      "k0": 11.4,
+      "k0": 11.5,
       "kept": 13.9
      }
     },
     "k_hurdle": -0.48,
     "k_scale": "the rent at the cap (our P50 keeps 0.9)",
     "company_pct": null,
-    "next_test_when": "22 December 2026, after 4 p.m. ET",
+    "next_test_when": "by 29 January 2027 (the date PJM asked for)",
     "levels": {
      "k0": 438.0,
      "kept": 550.0,
@@ -2413,12 +2413,12 @@
     },
     "band_levels": {
      "0.08": {
-      "k0": 561.0,
+      "k0": 562.0,
       "kept": 713.0
      },
      "0.09": {
       "k0": 492.0,
-      "kept": 621.0
+      "kept": 622.0
      },
      "0.10": {
       "k0": 438.0,
@@ -2429,8 +2429,8 @@
       "kept": 493.0
      },
      "0.12": {
-      "k0": 359.0,
-      "kept": 446.0
+      "k0": 360.0,
+      "kept": 447.0
      }
     },
     "band_groups": {
@@ -2675,10 +2675,10 @@
       "kept": 11.4
      }
     },
-    "k_hurdle": -0.1,
+    "k_hurdle": -0.11,
     "k_scale": "the rent at the cap (our P50 keeps 0.9)",
     "company_pct": null,
-    "next_test_when": "22 December 2026, after 4 p.m. ET",
+    "next_test_when": "by 29 January 2027 (the date PJM asked for)",
     "levels": {
      "k0": 139.0,
      "kept": 158.0,
@@ -2704,7 +2704,7 @@
      },
      "0.09": {
       "k0": 155.0,
-      "kept": 176.0
+      "kept": 177.0
      },
      "0.10": {
       "k0": 139.0,
@@ -2712,7 +2712,7 @@
      },
      "0.11": {
       "k0": 126.0,
-      "kept": 142.0
+      "kept": 143.0
      },
      "0.12": {
       "k0": 116.0,
@@ -3249,18 +3249,18 @@
     "k_hurdle": 2.98,
     "k_scale": "the rent at the cap (our P50 keeps 0.9)",
     "company_pct": null,
-    "next_test_when": "22 December 2026, after 4 p.m. ET",
+    "next_test_when": "February 2027 (date not set)",
     "levels": {
-     "k0": 160.0,
-     "kept": 185.0,
+     "k0": 161.0,
+     "kept": 186.0,
      "worlds_k0": {
-      "caps_arrives": 160.0,
-      "ample_arrives": 160.0,
-      "ample_slow": 160.0,
-      "caps_slow": 160.0
+      "caps_arrives": 161.0,
+      "ample_arrives": 161.0,
+      "ample_slow": 161.0,
+      "caps_slow": 161.0
      },
-     "weighted_k0": 160.0,
-     "worst_k0": 160.0
+     "weighted_k0": 161.0,
+     "worst_k0": 161.0
     },
     "move_pct": {
      "k0": -34.0,
@@ -3270,7 +3270,7 @@
     },
     "band_levels": {
      "0.08": {
-      "k0": 203.0,
+      "k0": 204.0,
       "kept": 237.0
      },
      "0.09": {
@@ -3278,8 +3278,8 @@
       "kept": 208.0
      },
      "0.10": {
-      "k0": 160.0,
-      "kept": 185.0
+      "k0": 161.0,
+      "kept": 186.0
      },
      "0.11": {
       "k0": 145.0,
@@ -3287,7 +3287,7 @@
      },
      "0.12": {
       "k0": 133.0,
-      "kept": 152.0
+      "kept": 153.0
      }
     },
     "band_groups": {

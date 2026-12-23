@@ -44,7 +44,8 @@
   "shortfalls_gw_ucap": [
    {"id": "as_2028_29", "name": "Short by as much as the 2028/29 auction", "label": "E", "s_gw_ucap": "prev"},
    {"id": "s10", "name": "Short by 10 GW", "label": "S", "s_gw_ucap": 10.0},
-   {"id": "s15", "name": "Short by 15 GW", "label": "S", "s_gw_ucap": 15.0}
+   {"id": "s15", "name": "Short by 15 GW", "label": "S", "s_gw_ucap": 15.0},
+   {"id": "result", "name": "The result of 22 December 2026: short by 16,313 MW (PJM Inside Lines)", "label": "F", "s_gw_ucap": 16.313}
   ],
   "hold_cases": [
    {"id": "half_2029", "name": "States hold half of PJM's July-2029 data-center growth", "label": "S", "held_share": {"2029": 0.5, "2030": 0.0, "2031": 0.0}},

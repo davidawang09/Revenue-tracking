@@ -4754,6 +4754,154 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### PJM's 2029/30 auction result against the rule (WP132; 2026-12-23)
+
+Result [F]/[I]: the call does not change. PJM posted the result of its
+2029/30 capacity auction on 22 December 2026. The price cleared at the
+cap ($337.83/MW-day) across PJM's region. The auction and the utilities'
+own capacity plans (FRR) together fell 16,313 MW short of the
+reliability requirement, against 6,831 MW a year before. By the rule
+that we wrote before the result (WP46, WP70), an auction result is a
+signal about holds on new load: only a hold by a state or by PJM cuts
+GW. The reconciled chance that chips are the limit stays at 45.8% for
+2027 and 56.9% for 2028. No number in the gap model or the rent model
+moved. A few plant-owner numbers in the book moved by one unit of their
+last shown digit; the list is below.
+
+What PJM posted [F] (PJM Inside Lines, 22 December 2026, read in full):
+
+| Item | 2029/30 | 2028/29 |
+|---|---|---|
+| Clearing price, $/MW-day | 337.83 (the cap) | 325.00 (the cap) |
+| Cleared in the auction, MW UCAP | 131,466 | - |
+| Utilities' own plans (FRR), MW UCAP | 10,933 | - |
+| Total, MW UCAP | 142,399 | - |
+| Short of the reliability requirement, MW | 16,313 | 6,831 |
+| Reserve margin (target) | 7.1% (20.4%) | 14.4% (20%) |
+| New and uprated plants, MW UCAP | 1,344 | 525 |
+| Supply offered, MW UCAP | 133,534 | 139,595 |
+| Cost of the auction | $16.2B | $16.4B |
+
+PJM said that the supply offered fell mainly because resources moved to
+FRR plans above their obligation, accreditation fell and fewer
+demand-response offers came. It said the cap is "apparently less than
+existing generation can get in bilateral contracts and far less than
+the cost of securing new generation". It proposes a backstop
+procurement in March 2027, if FERC approves, and it is developing a
+non-firm service for new large loads that bring no capacity of their
+own: such loads would disconnect before PJM sheds residential load. PJM
+asked DOE for emergency orders nine times in 2026. The detailed report
+(cleared MW by zone) was not yet posted when we read the page.
+
+How the rule reads the result [E]/[I]:
+
+| Rule | Result | Reading |
+|---|---|---|
+| Price below about $300/MW-day: the 2029 plant-owner rent opens | $337.83 | The rent stays capped; `rent_inputs.json` does not change |
+| More than about 2 GW of new generation: the rent opens, the PJM grid path eases | 1.34 GW | No relief for the PJM part of the grid path |
+| Shortfall of 10-15 GW: the base stands, the risk of a state hold rises | 16.31 GW | Above the band; the states' orders are the signpost |
+
+In our units the shortfall is 17,670 MW of forecast peak, or 3.21 years
+of PJM's data-center growth at our P50 (`room_2029_2030.json`, the new
+row `result`). The same file's payment formula (price x (requirement -
+shortfall) x 365 days) gives $17.6B a year; it counts the FRR MW. PJM's
+own figure, on the MW that cleared in the auction, is $16.2B, level
+with the 2026/27 measure in the rent model ($16.1B).
+
+What bounds the risk [E]: the shock ladder of WP130 already holds the
+cases. A hold of PJM's 2028 hookups (5.2 GW in 2028) takes the
+reconciled 2028 chance to 44.0% (51.3% with every chip-side item). The
+generator-cover case at half cover takes 2027 to 32.0%, for the whole
+US. PJM's answer is a service that connects load but can cut it, so the
+generator-cover cases are the nearer reading [I]. That service is close
+to the curtail-first service that FERC rejected on 9 October 2026, so
+FERC's answer is a signpost.
+
+What changed in the plant-owner check [E]. The check had carried $325
+for 2029/30 as a placeholder. PJM's planning parameters of September
+2026 already gave a cap of $337.83, and the room rule (WP46) used it;
+the check did not. The 2029/30 price is now $337.83 with label F. k
+keeps its $325 scale (`pjm.cap`), so earlier k values keep their
+meaning, and the reading-rule rows stay as written before the result.
+
+| Company | Rent, June 2029 to May 2030 | Return, k = 0 | Return, P50 kept | k at 10% | Buy level |
+|---|---|---|---|---|---|
+| Constellation | +$88M | 6.81% | 7.83% | 2.979 (2.984) | $161 ($160) |
+| Vistra | +$61M | 10.16% (10.15%) | 11.43% (11.42%) | -0.108 (-0.103) | $139 |
+| Talen | +$48M | 11.45% (11.43%) | 13.89% (13.88%) | -0.482 (-0.477) | $438 |
+| NRG | +$32M | 16.10% (16.09%) | 17.43% (17.41%) | -3.398 (-3.393) | $156 |
+
+Values before the result are in brackets. At the doc's precision the
+moves are: Talen's return at k = 0, 11.4% to 11.5%; Constellation's buy
+level, $160 to $161, and its walk-away level, $185 to $186; NRG's k,
+-3.39 to -3.40; Vistra's k, -0.10 to -0.11; and band levels of $1 at
+the 8% and 12% hurdles. No name changes group at any hurdle from 8% to
+12%, and the guide reading (`guide_book.json`) does not change.
+
+Files changed:
+
+- `supply/power_street/inputs/ipp_street.json`: the 2029/30 price, a
+  block `pjm.auction_2029_30`, one signal, one source (31 sources, 7
+  signals).
+- `supply/power_street/ipp_check.py`: reads the block, asserts that its
+  price is the 2029/30 delivery-year price, and writes `result_2029_30`
+  (facts, the lock effect by company, the reading by the rule) and a
+  result section in the md.
+- `supply/power_street/inputs/book_inputs.json`: the next tests of the
+  four plant owners (FERC's order on the backstop; the Q4 results).
+- `supply/grid/inputs/room_2029_2030_inputs.json`: the result as a
+  fourth shortfall row. The run (about 11 minutes) changes no other
+  number of `room_2029_2030.json`.
+- `supply/trackers/inputs/trackers_inputs.json`: as-of 2026-12-23; the
+  grid-rules row holds the result and its two "what would change our
+  view" cells name the next tests.
+- `docgen/gen_summary_report.py`: twelve text places that spoke of the
+  result as ahead; two asserts that tied the levels to the rule's $325
+  row now allow the lock effect of the higher cap ($0-2 a share).
+- `docgen/gen_rent_tab.py`, `docgen/gen_db_tab.py`,
+  `catalog/registry.json`: the texts that named the result as ahead.
+- `docgen/charts_manifest.json`: three charts checked in WP132 (the two
+  signpost charts of the main tab and the release calendar of the
+  supply tab now show the result as done).
+- `rebuild/out/rebuild_check.*` and `raw_check.*`: the records of the
+  checks on commit 247d1ce (WP130), copied in as rows 148 (c) and 149
+  (e) asked. Rebuild check: 108 lines run, 0 failed, a fixed point
+  after 2 passes, 2 files changed (the catalog's commit dates, which
+  lag by one commit, and the report's file count, already right in
+  4eddb3b). Raw-store check: 104 lines, 0 failed, 107,572 stored
+  numbers compared, 3,695 flags in 82 files, 98 doc candidates, 3,331
+  chart numbers read, 0 chart flags, 0 numbers rounded twice. The one
+  new file with flags is `recon/out/two_sided_run.json` (22 flags, no
+  doc value); the one new doc candidate is a chance match.
+
+Checks [E]: `ipp_check.py`, `book_check.py` and `guide_book.py` pass
+their checks. The raw-store run of `ipp_check.py` agrees on all 879
+numbers. The report has 86 pages and no console error.
+Scans on the exports of 23 December (main rev 1482, supply rev 942,
+rent rev 311, database rev 404): call table, 0 bad; total scan, ok 32,
+rounding 24, explained 33, not a sum 25, by hand 0 (as in WP131); chart
+scan, 65 charts, 0 hits; chart edge scan, 0 findings; edge scan, 1,267
+edge shares in 76 files and 226 candidate lines (WP131: 1,266 in 75 and
+227; the new one is Talen's median grid k of -0.635 in
+`ipp_check.json`, a k that no doc line shows, and one main line no
+longer matches by chance); past-date scan as of 2026-12-23, 73
+candidates read, none stale; share-move scan from 4eddb3b, 52 hits
+read, none stale after the fixes; stale-value scan on the plant-owner
+and book outputs, all real hits fixed. Catalog: 71 assets, 412 files,
+58 ledger rows, 0 problems. Database compare: the 19 known ids. Rent
+compare: 34 lines, the same as in WP127. WP132 does not change the run
+block, so no new rebuild check is due before the weekly one.
+
+Not done: PJM's detailed report was not posted, so the cleared MW by
+company are still our estimates. The share prices in the check are
+closes of 7-9 December, from before the result. Two Texas items of
+21-22 December are not read yet (the PUC's approval of a nuclear
+co-location deal; a transmission-cost rule for large loads); they go to
+the next dated row with EIA's November plant list (23 December) and
+DOE's rules (24 December).
+
+Sources: https://insidelines.pjm.com/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply/
+
 ### Dated rows of 21 December: the House vote, and when memory prices turn (WP131; 2026-12-22)
 
 Result [F]/[I]: the call does not change. The US House passed the chip
@@ -16561,8 +16709,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/power_street/inputs/turbine_street.json` | WP68 inputs (hand-kept): prices, shares, cash and cash conversion of GE Vernova and Siemens Energy; reported segment numbers, guides and targets; the 2026-2030 revenue and margin paths with their basis; the company statements of 3 December 2026 and of the 3Q 2026 call of 28 October 2026 (GE Vernova); the backlog-reading settings (WP69); Street estimates; signals (8); 25 sources, each with its label |
 | `supply/power_street/out/turbine_check.json` | Output of the WP68 check: margin and earnings paths by case, k by case, sensitivities and grid, values per share, multiples, signals and checks; the WP69 backlog reading (`backlog_reading`, `display.backlog_reading`); (WP79) `levels_by_hurdle` (the levels at 8-12%) |
 | `supply/power_street/out/turbine_check.md` | Summary tables of the WP68 check and the WP69 backlog reading |
-| `supply/power_street/ipp_check.py` | WP70 check (2026-12-19; no random draws): what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path. Capacity rent by delivery year under the collar (to 31 May 2030) and k x the rent at the cap after it; the companies' free-cash-flow guides with and without the rent; the return at today's price on six paths (k = 0, the rent model's 2030 P10 / P50 / P90 held, the cap held, PJM's uncapped 2028/29 price held); the k that the price pays for at a 10% cost of equity; the value at stake after the collar; a grid; a normal-price test; a reading rule for the 2029/30 result; a private-market cross-check (2026 plant sales per kW); (WP78) the value per share at the 10% hurdle on each path and on each clearing price of the reading rule (entry levels); (WP79) the value per share at 8-12% at k = 0 and on our P50 held (`levels_by_hurdle`), and the list of failed checks taken after every check. Output `supply/power_street/out/ipp_check.json` and `.md`; feeds no model |
-| `supply/power_street/inputs/ipp_street.json` | WP70 inputs (hand-kept): valuation settings, PJM facts (auction results, the uncapped simulation, the backstop trigger, the collar), the four companies (prices, shares, cash-flow guides, cleared MW, contracts, Talen's sold capacity cash), three 2026 plant sales, 6 signals and 30 sources, each with its label |
+| `supply/power_street/ipp_check.py` | WP70 check (2026-12-19; no random draws): what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM capacity path. Capacity rent by delivery year under the collar (to 31 May 2030) and k x the rent at the cap after it; the companies' free-cash-flow guides with and without the rent; the return at today's price on six paths (k = 0, the rent model's 2030 P10 / P50 / P90 held, the cap held, PJM's uncapped 2028/29 price held); the k that the price pays for at a 10% cost of equity; the value at stake after the collar; a grid; a normal-price test; a reading rule for the 2029/30 result and, from WP132, the result itself read against the rule (`result_2029_30`); a private-market cross-check (2026 plant sales per kW); (WP78) the value per share at the 10% hurdle on each path and on each clearing price of the reading rule (entry levels); (WP79) the value per share at 8-12% at k = 0 and on our P50 held (`levels_by_hurdle`), and the list of failed checks taken after every check. Output `supply/power_street/out/ipp_check.json` and `.md`; feeds no model |
+| `supply/power_street/inputs/ipp_street.json` | WP70 inputs (hand-kept): valuation settings, PJM facts (auction results, the uncapped simulation, the backstop trigger, the collar), the four companies (prices, shares, cash-flow guides, cleared MW, contracts, Talen's sold capacity cash), three 2026 plant sales, 7 signals and 31 sources, each with its label; from WP132, the 2029/30 result of 22 December 2026 (block `pjm.auction_2029_30`) |
 | `supply/power_street/out/ipp_check.json` | Output of the WP70 check: paths, returns, k, grid, normal-price test, reading rule, private cross-check, signals, checks and a `display` block; (WP78) `levels_at_hurdle` and the levels in the reading rule; (WP79) `levels_by_hurdle` |
 | `supply/power_street/out/ipp_check.md` | Summary tables of the WP70 check |
 | `supply/power_street/nvda_check.py` | WP71 check (2026-12-19; no random draws): what Nvidia's share price pays for, against our money path and the rent model's merchant-GPU rent. Data-center revenue on eight paths (our money path at P10 / P50 / P90 of funded revenue, the four worlds, Nvidia's 2027 outlook held flat; since WP72 the rent model's own path equals the money path, and a check holds it there); operating margin = normal + the rent model's excess margin; owner cash flow to 2030, then a perpetuity with k x the 2030 excess margin; the return at today's price for k = 0 and 1; the k that the price pays for at a 10% cost of equity; the parts of the price; P/E against the Street's FY2028 EPS; a grid; a reading rule for the Q1 FY2028 guide; (WP78) the value per share at the 10% hurdle on each path at k = 0 and 1, the world-weighted level and the worst world (entry levels); (WP79) the value per share on the money path at 8-12% (`levels_by_hurdle`). Output `supply/power_street/out/nvda_check.json` and `.md`; feeds no model |

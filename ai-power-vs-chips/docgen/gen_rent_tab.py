@@ -135,7 +135,7 @@ fo = {
  'cooling_electrical': "Fixed: the 2027 backlog. Open: orders after idle power builds in 2028.",
  'turbines': "Fixed: the order book (GE Vernova: 122 GW of backlog and slots) [F2]. Open: prices of new slots.",
  'transformers': "Fixed: 4–5 years of orders. Open: new plants in 2027–2029.",
- 'generation_owners': "Fixed: PJM auctions cleared through 2028/29, with the price collar. Open: the 2029/30 auction (15 December 2026).",
+ 'generation_owners': "Fixed: PJM auctions cleared through 2029/30, the last year of the price collar (the result of 22 December 2026 was at the cap). Open: the price after May 2030.",
  'shells': "Fixed: leases signed in 2025–2027. Open: whether each tenant pays.",
  'labor_contractors': "Open: follows site starts."}
 

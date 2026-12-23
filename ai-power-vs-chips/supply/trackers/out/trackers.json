@@ -1,6 +1,6 @@
 {
  "_about": "WS10 (2026-12-11): the series that move a number in the doc, with their next release dates and the levels that would change our view. build_trackers.py fills 'latest' from the repo outputs where it can; the rest is entered here with a label. Dates: F = set by the agency or company (page opened), F2 = from search results, E = our estimate from past timing.",
- "as_of": "2026-12-18",
+ "as_of": "2026-12-23",
  "calendar_end": "2027-03-12",
  "groups": {
   "chips": "Chips and money",
@@ -59,18 +59,10 @@
  ],
  "calendar": [
   {
-   "row": "Grid rules: Texas PUC, ERCOT, PJM, DOE",
-   "group": "power",
-   "date": "2026-12-22",
-   "day": 4,
-   "covers": "PJM 2029/30 auction results (window closed 15 December)",
-   "label": "E"
-  },
-  {
    "row": "EIA-860M and Electric Power Monthly",
    "group": "power",
    "date": "2026-12-23",
-   "day": 5,
+   "day": 0,
    "covers": "November 2026 inventory; October 2026 sales",
    "label": "F"
   },
@@ -78,7 +70,7 @@
    "row": "Grid rules: Texas PUC, ERCOT, PJM, DOE",
    "group": "power",
    "date": "2026-12-24",
-   "day": 6,
+   "day": 1,
    "covers": "DOE rules under EO 14421 (120 days from 26 August)",
    "label": "F"
   },
@@ -86,7 +78,7 @@
    "row": "Census C30: data-center construction",
    "group": "build",
    "date": "2027-01-04",
-   "day": 17,
+   "day": 12,
    "covers": "November 2026",
    "label": "F"
   },
@@ -94,7 +86,7 @@
    "row": "BLS jobs report and JOLTS",
    "group": "build",
    "date": "2027-01-05",
-   "day": 18,
+   "day": 13,
    "covers": "JOLTS, November 2026",
    "label": "E"
   },
@@ -102,7 +94,7 @@
    "row": "Census FT-900: server and part imports",
    "group": "chips",
    "date": "2027-01-07",
-   "day": 20,
+   "day": 15,
    "covers": "November 2026",
    "label": "F"
   },
@@ -110,7 +102,7 @@
    "row": "Census M3: electrical-gear backlog",
    "group": "power",
    "date": "2027-01-07",
-   "day": 20,
+   "day": 15,
    "covers": "November 2026",
    "label": "F"
   },
@@ -118,7 +110,7 @@
    "row": "BLS jobs report and JOLTS",
    "group": "build",
    "date": "2027-01-08",
-   "day": 21,
+   "day": 16,
    "covers": "Jobs report, December 2026",
    "label": "F2"
   },
@@ -126,7 +118,7 @@
    "row": "TSMC monthly revenue",
    "group": "chips",
    "date": "2027-01-10",
-   "day": 23,
+   "day": 18,
    "covers": "December 2026",
    "label": "E"
   },
@@ -134,7 +126,7 @@
    "row": "EIA Short-Term Energy Outlook",
    "group": "power",
    "date": "2027-01-12",
-   "day": 25,
+   "day": 20,
    "covers": "January 2027 STEO",
    "label": "F"
   },
@@ -142,7 +134,7 @@
    "row": "Micron and TSMC quarterly results",
    "group": "chips",
    "date": "2027-01-14",
-   "day": 27,
+   "day": 22,
    "covers": "TSMC Q4 2026 and 2027 guide",
    "label": "E"
   },
@@ -150,7 +142,7 @@
    "row": "EIA-860M and Electric Power Monthly",
    "group": "power",
    "date": "2027-01-26",
-   "day": 39,
+   "day": 34,
    "covers": "December 2026 inventory; November 2026 sales",
    "label": "E"
   },
@@ -158,7 +150,7 @@
    "row": "GE Vernova orders (turbines, grid gear)",
    "group": "power",
    "date": "2027-01-28",
-   "day": 41,
+   "day": 36,
    "covers": "Q4 2026",
    "label": "E"
   },
@@ -166,7 +158,7 @@
    "row": "Hyperscaler results: 2027 capex guides",
    "group": "chips",
    "date": "2027-01-28",
-   "day": 41,
+   "day": 36,
    "covers": "Microsoft and Meta Q4 2026",
    "label": "E"
   },
@@ -174,7 +166,7 @@
    "row": "Grid rules: Texas PUC, ERCOT, PJM, DOE",
    "group": "power",
    "date": "2027-01-29",
-   "day": 42,
+   "day": 37,
    "covers": "ERCOT Batch Zero: last day for withdrawals and cuts (contested cases decided by 31 March)",
    "label": "F"
   },
@@ -182,7 +174,7 @@
    "row": "Census C30: data-center construction",
    "group": "build",
    "date": "2027-02-01",
-   "day": 45,
+   "day": 40,
    "covers": "December 2026",
    "label": "F"
   },
@@ -190,7 +182,7 @@
    "row": "BLS jobs report and JOLTS",
    "group": "build",
    "date": "2027-02-02",
-   "day": 46,
+   "day": 41,
    "covers": "JOLTS, December 2026",
    "label": "E"
   },
@@ -198,7 +190,7 @@
    "row": "Census M3: electrical-gear backlog",
    "group": "power",
    "date": "2027-02-03",
-   "day": 47,
+   "day": 42,
    "covers": "December 2026",
    "label": "F"
   },
@@ -206,7 +198,7 @@
    "row": "Census FT-900: server and part imports",
    "group": "chips",
    "date": "2027-02-04",
-   "day": 48,
+   "day": 43,
    "covers": "December 2026",
    "label": "F"
   },
@@ -214,7 +206,7 @@
    "row": "Hyperscaler results: 2027 capex guides",
    "group": "chips",
    "date": "2027-02-04",
-   "day": 48,
+   "day": 43,
    "covers": "Alphabet and Amazon Q4 2026",
    "label": "E"
   },
@@ -222,7 +214,7 @@
    "row": "BLS jobs report and JOLTS",
    "group": "build",
    "date": "2027-02-05",
-   "day": 49,
+   "day": 44,
    "covers": "Jobs report, January 2027",
    "label": "F2"
   },
@@ -230,7 +222,7 @@
    "row": "EIA Short-Term Energy Outlook",
    "group": "power",
    "date": "2027-02-09",
-   "day": 53,
+   "day": 48,
    "covers": "February 2027 STEO",
    "label": "F"
   },
@@ -238,7 +230,7 @@
    "row": "TSMC monthly revenue",
    "group": "chips",
    "date": "2027-02-10",
-   "day": 54,
+   "day": 49,
    "covers": "January 2027",
    "label": "E"
   },
@@ -246,7 +238,7 @@
    "row": "EIA-860M and Electric Power Monthly",
    "group": "power",
    "date": "2027-02-24",
-   "day": 68,
+   "day": 63,
    "covers": "January 2027 inventory; December 2026 sales",
    "label": "E"
   },
@@ -254,7 +246,7 @@
    "row": "Nvidia results and FY2028 outlook",
    "group": "chips",
    "date": "2027-02-24",
-   "day": 68,
+   "day": 63,
    "covers": "Q4 FY2027",
    "label": "E"
   },
@@ -262,7 +254,7 @@
    "row": "Census C30: data-center construction",
    "group": "build",
    "date": "2027-03-01",
-   "day": 73,
+   "day": 68,
    "covers": "January 2027",
    "label": "F"
   },
@@ -270,7 +262,7 @@
    "row": "Grid rules: Texas PUC, ERCOT, PJM, DOE",
    "group": "power",
    "date": "2027-03-03",
-   "day": 75,
+   "day": 70,
    "covers": "FERC: revised transmission pricing for computational loads (BAAJA, 90 days from 3 December)",
    "label": "F2"
   },
@@ -278,7 +270,7 @@
    "row": "Census M3: electrical-gear backlog",
    "group": "power",
    "date": "2027-03-04",
-   "day": 76,
+   "day": 71,
    "covers": "January 2027",
    "label": "F"
   },
@@ -286,7 +278,7 @@
    "row": "BLS jobs report and JOLTS",
    "group": "build",
    "date": "2027-03-05",
-   "day": 77,
+   "day": 72,
    "covers": "Jobs report, February 2027",
    "label": "E"
   },
@@ -294,7 +286,7 @@
    "row": "Census FT-900: server and part imports",
    "group": "chips",
    "date": "2027-03-09",
-   "day": 81,
+   "day": 76,
    "covers": "January 2027",
    "label": "F"
   },
@@ -302,7 +294,7 @@
    "row": "EIA Short-Term Energy Outlook",
    "group": "power",
    "date": "2027-03-09",
-   "day": 81,
+   "day": 76,
    "covers": "March 2027 STEO",
    "label": "F"
   },
@@ -310,7 +302,7 @@
    "row": "TSMC monthly revenue",
    "group": "chips",
    "date": "2027-03-10",
-   "day": 82,
+   "day": 77,
    "covers": "February 2027",
    "label": "E"
   }
@@ -504,7 +496,7 @@
    "name": "ERCOT Batch Zero and Texas PUC large-load rules; PJM 2029/30 capacity auction; DOE rules under EO 14421; FERC rules under BAAJA",
    "frequency": "events",
    "url": "https://www.ercot.com/services/rq/large-load-integration",
-   "latest_text": "ERCOT restarted energizations for verified base load on 16 December (stopped since 3 August for loads of 75 MW or more): 208 loads (72.8 GW) qualify as base load, 48.3 GW of it not yet on; the PUC gave no order on 17 December. ERCOT's data-center report (10 December): 429 sites ask for about 177 GW; two-thirds have no end-use customer under contract. PJM 2028/29 cleared at the $325/MW-day cap, 6,831 MW short; the 2029/30 auction window closed 15 December",
+   "latest_text": "ERCOT restarted energizations for verified base load on 16 December (stopped since 3 August for loads of 75 MW or more): 208 loads (72.8 GW) qualify as base load, 48.3 GW of it not yet on; the PUC gave no order on 17 December. ERCOT's data-center report (10 December): 429 sites ask for about 177 GW; two-thirds have no end-use customer under contract. PJM 2029/30 cleared at the $337.83/MW-day cap on 22 December, 16,313 MW short of the reliability requirement (6,831 MW short a year before), with 1,344 MW of new and uprated plants",
    "latest_label": "F; F2",
    "releases": [
     {
@@ -519,8 +511,8 @@
     },
     {
      "date": "2026-12-22",
-     "covers": "PJM 2029/30 auction results (window closed 15 December)",
-     "label": "E"
+     "covers": "PJM 2029/30 auction results (posted: at the cap, 16,313 MW short)",
+     "label": "F"
     },
     {
      "date": "2026-12-24",
@@ -538,15 +530,15 @@
      "label": "F2"
     }
    ],
-   "toward_power": "PJM clears at the cap with a larger shortfall; Texas stops hookups again (a new governor takes office on 19 January) or freezes on-site gas permits; DOE blocks imports broadly",
-   "toward_chips": "PJM draws more than about 2 GW of new supply; Batch Zero keeps its schedule (ERCOT restarted energizations on 16 December); DOE exempts units already on order",
+   "toward_power": "A state or PJM holds new large loads after the 16.3 GW shortfall of 22 December; Texas stops hookups again (a new governor takes office on 19 January) or freezes on-site gas permits; DOE blocks imports broadly",
+   "toward_chips": "PJM's backstop procurement (proposed for March 2027) draws new supply; Batch Zero keeps its schedule (ERCOT restarted energizations on 16 December); DOE exempts units already on order",
    "feeds": "Grid path; cases tx_freeze, ercot_pause, hv_gear_binds",
    "label": "F; F2; E",
-   "latest": "ERCOT restarted energizations for verified base load on 16 December (stopped since 3 August for loads of 75 MW or more): 208 loads (72.8 GW) qualify as base load, 48.3 GW of it not yet on; the PUC gave no order on 17 December. ERCOT's data-center report (10 December): 429 sites ask for about 177 GW; two-thirds have no end-use customer under contract. PJM 2028/29 cleared at the $325/MW-day cap, 6,831 MW short; the 2029/30 auction window closed 15 December",
+   "latest": "ERCOT restarted energizations for verified base load on 16 December (stopped since 3 August for loads of 75 MW or more): 208 loads (72.8 GW) qualify as base load, 48.3 GW of it not yet on; the PUC gave no order on 17 December. ERCOT's data-center report (10 December): 429 sites ask for about 177 GW; two-thirds have no end-use customer under contract. PJM 2029/30 cleared at the $337.83/MW-day cap on 22 December, 16,313 MW short of the reliability requirement (6,831 MW short a year before), with 1,344 MW of new and uprated plants",
    "next": {
-    "date": "2026-12-22",
-    "covers": "PJM 2029/30 auction results (window closed 15 December)",
-    "label": "E"
+    "date": "2026-12-24",
+    "covers": "DOE rules under EO 14421 (120 days from 26 August)",
+    "label": "F"
    }
   },
   {

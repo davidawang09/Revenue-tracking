@@ -2,12 +2,12 @@
 
 Inputs: supply/power_street/inputs/ipp_street.json (labels F, F2, E, S there); every number computed here is E. Source: supply/power_street/ipp_check.py. Numbers here are rounded half-up once, from the raw values.
 
-k = the share of the capacity rent at the cap that lasts after the collar ends on 2030-05-31. k = 0: the price returns to normal ($95/MW-day); k = 1: it stays at the cap ($325) for good. The rent model's 2030 multiplier is 0.5 / 0.9 / 1.5 (P10 / P50 / P90); PJM's own run of the 2028/29 auction without the collar cleared at $554.72, which is k = 2.00. Central: cost of equity 10%, growth 1%, tax 25%. The 2029/30 price is $325.00 (S) until the result of 22 December.
+k = the share of the capacity rent at the cap that lasts after the collar ends on 2030-05-31. k = 0: the price returns to normal ($95/MW-day); k = 1: it stays at the cap ($325) for good. The rent model's 2030 multiplier is 0.5 / 0.9 / 1.5 (P10 / P50 / P90); PJM's own run of the 2028/29 auction without the collar cleared at $554.72, which is k = 2.00. Central: cost of equity 10%, growth 1%, tax 25%. The 2029/30 price is $337.83 (F) until the result of 22 December.
 
 ## Result (E)
 
-- The return at today's price if the rent model's P50 holds after the collar (k = 0.9), against a return to normal (k = 0): Constellation 7.8% against 6.8% (+1.0 points); Vistra 11.4% against 10.2% (+1.2 points); Talen 13.9% against 11.4% (+2.5 points); NRG 17.4% against 16.1% (+1.3 points).
-- What each price pays for at a 10% cost of equity: Constellation k = 2.98 (more than the cap held for good; k is not a useful reading); Vistra k = -0.10 (about none of the rent after the collar); Talen k = -0.48 (about none of the rent after the collar); NRG k = -3.39 (below the value with no rent after the collar; k is not a useful reading).
+- The return at today's price if the rent model's P50 holds after the collar (k = 0.9), against a return to normal (k = 0): Constellation 7.8% against 6.8% (+1.0 points); Vistra 11.4% against 10.2% (+1.2 points); Talen 13.9% against 11.5% (+2.4 points); NRG 17.4% against 16.1% (+1.3 points).
+- What each price pays for at a 10% cost of equity: Constellation k = 2.98 (more than the cap held for good; k is not a useful reading); Vistra k = -0.11 (about none of the rent after the collar); Talen k = -0.48 (about none of the rent after the collar); NRG k = -3.40 (below the value with no rent after the collar; k is not a useful reading).
 - Most exposed: Talen. The capacity rent is 41% of its 2027 cash flow, and 33% of its market value rests on the rent after the collar (the value at k = 1 less the value at k = 0).
 - Outside readings: PJM's own uncapped run of 2028/29 means k = 2.0; the 2026 private plant sales mean k of about 0.4 to 1.9 (rough). Both are above the k that the prices of Vistra and Talen pay for.
 
@@ -28,10 +28,10 @@ Together: 46,818 MW reported, 34% of PJM's cleared 2028/29 capacity; capacity re
 |---|---|---|---|---|---|---|
 | Constellation | 6.8% | 7.4% | 7.8% | 7.9% | 8.5% | 9.0% |
 | Vistra | 10.2% | 10.9% | 11.4% | 11.6% | 12.2% | 12.9% |
-| Talen | 11.4% | 12.8% | 13.9% | 14.1% | 15.4% | 16.5% |
+| Talen | 11.5% | 12.8% | 13.9% | 14.1% | 15.4% | 16.5% |
 | NRG | 16.1% | 16.8% | 17.4% | 17.6% | 18.3% | 18.9% |
 
-Grid of returns (growth 0% / 1% / 2%, price +/-7%, variants): Constellation k = 0 5.5% to 8.2%, our P50 6.5% to 9.2%; Vistra k = 0 8.5% to 12.2%, our P50 9.7% to 13.3%; Talen k = 0 9.9% to 14.1%, our P50 12.2% to 16.7%; NRG k = 0 13.9% to 18.4%, our P50 15.2% to 19.8%.
+Grid of returns (growth 0% / 1% / 2%, price +/-7%, variants): Constellation k = 0 5.5% to 8.2%, our P50 6.5% to 9.2%; Vistra k = 0 8.5% to 12.2%, our P50 9.7% to 13.3%; Talen k = 0 9.9% to 14.1%, our P50 12.3% to 16.7%; NRG k = 0 14.0% to 18.4%, our P50 15.3% to 19.8%.
 
 ## Entry levels at 10% (WP78)
 
@@ -39,9 +39,9 @@ The value per share at the hurdle on each path: the price at or below which a bu
 
 | Company | Price | normal after the collar (k = 0) | rent model 2030 P10 held (k = 0.5) | rent model 2030 P50 held (k = 0.9) | cap held for good (k = 1) | rent model 2030 P90 held (k = 1.5) | PJM's uncapped 2028/29 price held (k = 2.00) |
 |---|---|---|---|---|---|---|---|
-| Constellation | $243.23 | $160 | $174 | $185 | $188 | $202 | $216 |
+| Constellation | $243.23 | $161 | $174 | $186 | $188 | $202 | $216 |
 | Vistra | $137.04 | $139 | $149 | $158 | $160 | $170 | $180 |
-| Talen | $378.56 | $438 | $500 | $550 | $562 | $624 | $686 |
+| Talen | $378.56 | $438 | $501 | $550 | $563 | $625 | $687 |
 | NRG | $97.08 | $156 | $164 | $171 | $173 | $182 | $190 |
 
 ## Entry levels by hurdle (WP79)
@@ -50,31 +50,39 @@ The value per share at hurdles of 8-12% a year with no capacity rent after the c
 
 | Company | Price | 8% | 9% | 10% | 11% | 12% |
 |---|---|---|---|---|---|---|
-| Constellation | $243.23 | $203 / $237 | $179 / $208 | $160 / $185 | $145 / $167 | $133 / $152 |
-| Vistra | $137.04 | $176 / $201 | $155 / $176 | $139 / $158 | $126 / $142 | $116 / $130 |
-| Talen | $378.56 | $561 / $713 | $492 / $621 | $438 / $550 | $395 / $493 | $359 / $446 |
-| NRG | $97.08 | $197 / $218 | $174 / $192 | $156 / $171 | $141 / $155 | $129 / $141 |
+| Constellation | $243.23 | $204 / $237 | $179 / $208 | $161 / $186 | $145 / $167 | $133 / $153 |
+| Vistra | $137.04 | $176 / $201 | $155 / $177 | $139 / $158 | $126 / $143 | $116 / $130 |
+| Talen | $378.56 | $562 / $713 | $492 / $622 | $438 / $550 | $395 / $493 | $360 / $447 |
+| NRG | $97.08 | $197 / $218 | $174 / $192 | $156 / $171 | $141 / $155 | $129 / $142 |
 
 ## What the price pays for at a 10% cost of equity
 
 | Company | k | Reading | Steady capacity price ($/MW-day) | Value at stake after the collar (share of market value) | Each $10/MW-day after the collar | AI part of the stake (x 0.64) | Grid k (27 points) | Share of grid points at k >= 0 |
 |---|---|---|---|---|---|---|---|---|
-| Constellation | 2.98 | more than the cap held for good; k is not a useful reading | $781 | 11% | 0.5% | 7% | 0.69 to 5.70 | 100% |
-| Vistra | -0.10 | about none of the rent after the collar | $71 | 15% | 0.6% | 10% | -2.37 to 2.09 | 41% |
+| Constellation | 2.98 | more than the cap held for good; k is not a useful reading | $780 | 11% | 0.5% | 7% | 0.69 to 5.69 | 100% |
+| Vistra | -0.11 | about none of the rent after the collar | $70 | 15% | 0.6% | 10% | -2.37 to 2.08 | 41% |
 | Talen | -0.48 | about none of the rent after the collar | below $0 | 33% | 1.4% | 21% | -1.41 to 0.41 | 9% |
-| NRG | -3.39 | below the value with no rent after the collar; k is not a useful reading | below $0 | 18% | 0.8% | 11% | -4.69 to -1.83 | 0% |
+| NRG | -3.40 | below the value with no rent after the collar; k is not a useful reading | below $0 | 18% | 0.8% | 11% | -4.69 to -1.83 | 0% |
 
 - Constellation (I): Constellation's price rests on its nuclear contracts, its growth outlook and a low required return more than on the capacity rent: at a 10% cost of equity it needs far more than the cap held for good, so k is not a useful reading; read the return on each path.
 - NRG (I): Most of NRG's cash flow is retail power and home services, which the market prices at a higher return than plants: the price is below the value with no capacity rent after the collar, so k is not a useful reading; read the return on each path.
 
 Normal sensitivity (k and the steady price are redefined around each normal):
 
-- Constellation: normal $50: k 2.66, steady price $782, return 6.6% (k = 0) to 7.9% (k = 1), stake 14%; normal $95: k 2.98, steady price $781, return 6.8% (k = 0) to 7.9% (k = 1), stake 11%; normal $140: k 3.46, steady price $781, return 7.0% (k = 0) to 7.9% (k = 1), stake 9%.
-- Vistra: normal $50: k 0.08, steady price $73, return 9.9% (k = 0) to 11.5% (k = 1), stake 18%; normal $95: k -0.10, steady price $71, return 10.2% (k = 0) to 11.6% (k = 1), stake 15%; normal $140: k -0.38, steady price $70, return 10.4% (k = 0) to 11.6% (k = 1), stake 12%.
-- Talen: normal $50: k -0.23, steady price below $0, return 10.9% (k = 0) to 14.1% (k = 1), stake 39%; normal $95: k -0.48, steady price below $0, return 11.4% (k = 0) to 14.1% (k = 1), stake 33%; normal $140: k -0.84, steady price below $0, return 12.0% (k = 0) to 14.1% (k = 1), stake 26%.
-- NRG: normal $50: k -2.67, steady price below $0, return 15.8% (k = 0) to 17.5% (k = 1), stake 21%; normal $95: k -3.39, steady price below $0, return 16.1% (k = 0) to 17.6% (k = 1), stake 18%; normal $140: k -4.47, steady price below $0, return 16.4% (k = 0) to 17.6% (k = 1), stake 14%.
+- Constellation: normal $50: k 2.66, steady price $781, return 6.6% (k = 0) to 7.9% (k = 1), stake 14%; normal $95: k 2.98, steady price $780, return 6.8% (k = 0) to 7.9% (k = 1), stake 11%; normal $140: k 3.46, steady price $780, return 7.0% (k = 0) to 7.9% (k = 1), stake 9%.
+- Vistra: normal $50: k 0.08, steady price $72, return 9.9% (k = 0) to 11.6% (k = 1), stake 18%; normal $95: k -0.11, steady price $70, return 10.2% (k = 0) to 11.6% (k = 1), stake 15%; normal $140: k -0.39, steady price $69, return 10.5% (k = 0) to 11.6% (k = 1), stake 12%.
+- Talen: normal $50: k -0.24, steady price below $0, return 10.9% (k = 0) to 14.1% (k = 1), stake 39%; normal $95: k -0.48, steady price below $0, return 11.5% (k = 0) to 14.1% (k = 1), stake 33%; normal $140: k -0.85, steady price below $0, return 12.0% (k = 0) to 14.2% (k = 1), stake 26%.
+- NRG: normal $50: k -2.67, steady price below $0, return 15.8% (k = 0) to 17.6% (k = 1), stake 21%; normal $95: k -3.40, steady price below $0, return 16.1% (k = 0) to 17.6% (k = 1), stake 18%; normal $140: k -4.48, steady price below $0, return 16.4% (k = 0) to 17.6% (k = 1), stake 14%.
 
-## Reading rule for the 2029/30 result (22 December 2026)
+## The 2029/30 result (PJM, 2026-12-22)
+
+Facts (F): all of PJM cleared at the cap of $337.83/MW-day; the auction is 16.3 GW short of the reliability requirement (6.8 GW a year before, 2.39x); new generation and uprates 1.34 GW (0.52 GW); reserve margin 7.1% against a 20.4% target; supply offered fell by 6.1 GW.
+
+Lock effect (E): the result price is $12.83 above the $325 scale that k uses, so the rent for June 2029 to May 2030 changes by Constellation 88; Vistra 61; Talen 48; NRG 32 ($M, before tax). The returns and levels above already use the result price.
+
+Reading by the rule (I): k after the collar: at the cap: our P50 (0.9) stays. Plant owners' 2029 rent in the rent model: capped. Shortfall: above 10 GW: the risk of a state hold rises.
+
+## Reading rule for the 2029/30 result (written before 22 December 2026; the rows are on the $325 scale)
 
 Lock effect: the rent for June 2029 to May 2030 at the clearing price. Signal effect: k after the collar = our P50 (0.9) x (price - normal) / (cap - normal) (S).
 
@@ -107,12 +115,13 @@ Prices per kW (deal value over nameplate): Constellation's five PJM gas plants (
 
 PJM premium of the all-PJM plants: against Cogentrix (to Vistra; about 56% in PJM) $409 per kW (scaled to a fleet with no PJM plants: $930); against NRG's six plants outside PJM (to LS Power) $320 per kW.
 
-Capacity rent per kW of nameplate: $63.0 a year before tax; to May 2030, worth $159 per kW after tax at the deal date; after the collar, kept for good, $411 per kW. Rough k paid by the private buyers (premium less the rent to May 2030, over the rent after it): against Cogentrix (to Vistra; about 56% in PJM) 0.61 (scaled 1.87); against NRG's six plants outside PJM (to LS Power) 0.39; range 0.39 to 1.87. Rough (I): deal prices are enterprise values for fleets of different age, efficiency and market, and the PJM sale was required by FERC and DOJ (a forced sale may be cheap). The scaled premium divides by the other fleet's share outside PJM (Cogentrix is about 56% PJM). Capacity rent per kW = (cap - normal) x 365 x 0.75 (accredited factor, E); after tax 25%; discounted at 9% from 2026-03-18; the rent after the collar kept for good grows at 1%.
+Capacity rent per kW of nameplate: $63.0 a year before tax; to May 2030, worth $161 per kW after tax at the deal date; after the collar, kept for good, $411 per kW. Rough k paid by the private buyers (premium less the rent to May 2030, over the rent after it): against Cogentrix (to Vistra; about 56% in PJM) 0.60 (scaled 1.87); against NRG's six plants outside PJM (to LS Power) 0.39; range 0.39 to 1.87. Rough (I): deal prices are enterprise values for fleets of different age, efficiency and market, and the PJM sale was required by FERC and DOJ (a forced sale may be cheap). The scaled premium divides by the other fleet's share outside PJM (Cogentrix is about 56% PJM). Capacity rent per kW = (cap - normal) x 365 x 0.75 (accredited factor, E); after tax 25%; discounted at 9% from 2026-03-18; the rent after the collar kept for good grows at 1%.
 
 ## Signals
 
 | Signal | Label | Reading |
 |---|---|---|
+| PJM (22 December 2026): 2029/30 cleared at the cap and 16,313 MW short; the cap is 'apparently less than existing generation can get in bilateral contracts and far less than the cost of securing new generation'; existing plants keep leaving the auction for contracts with new large loads, and supply offered fell by 6,061 MW | F | Contracts above the cap support k at or above our P50 after the collar. The risk the other way is a longer collar or new supply paid for outside the auction (the backstop procurement), which lowers k. |
 | PJM: without the collar, 2028/29 would have cleared at $554.72 ($776.69 in ComEd), on the same offers | F | On PJM's own numbers the uncapped price is about 2x the cap rent (k about 2.0 on a $95 normal). Compare the k that each share price pays for, in the check. |
 | Aurora Energy Research: new generation needs 'significantly more' than the $325 cap to be built (Utility Dive, 15 July 2026) | F | If prices after the collar must pay for new plants, k is above 1. |
 | Jefferies equity analysts expect long-term reforms of the auction 'toward a continuing operating cost model with materially lower prices' (Utility Dive, 15 July 2026) | F | A reform of this kind takes k toward 0; on 19 December 2026 the Vistra and Talen prices paid for about this path at a 10% cost of equity (E). |

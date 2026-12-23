@@ -1,13 +1,13 @@
 {
  "about": "WP110 raw-store check: each stored number against its raw value (the script's own unrounded result on the stored inputs, rebuild/raw_runner.py); flags are stored numbers whose half-up rounding at 1-3 fewer decimals differs from the raw value's; doc candidates are export lines that hold a flag's stored rounding beside two numbers of the same object (read each by hand); chart flags are numbers in the chart code that only a stored value, and no raw value, rounds to.",
  "record": "README run block (rebuild/rebuild_check.py plan)",
- "minutes": 54.9,
- "lines_run": 103,
+ "minutes": 82.5,
+ "lines_run": 104,
  "lines_failed": [],
  "lines_skipped": [],
- "leaves_compared": 106817,
- "leaves_raw_differs": 64933,
- "flags": 3673,
+ "leaves_compared": 107572,
+ "leaves_raw_differs": 65347,
+ "flags": 3695,
  "flags_by_file": {
   "model/results/gap_results_v4.json": 681,
   "supply/credit/out/credit_balance.json": 437,
@@ -45,6 +45,7 @@
   "model/results/gap_results_v3.json": 23,
   "supply/standby/out/standby_balance.json": 23,
   "supply/grid/out/grid_balance.json": 22,
+  "recon/out/two_sided_run.json": 22,
   "supply/racks/out/racks_balance.json": 21,
   "supply/power_street/out/nvda_check.json": 18,
   "supply/us_share/inputs/epoch_imports_extract.json": 17,
@@ -101,8 +102,9 @@
   "recon/out/capex_guide_reading.md": 12,
   "recon/out/one_sided_run.md": 12,
   "recon/out/scorecard.md": 52,
+  "recon/out/two_sided_run.md": 15,
   "recon/out/weights_breakeven.md": 27,
-  "report/ai_power_vs_chips_summary.html": 5,
+  "report/ai_power_vs_chips_summary.html": 6,
   "report/site_ledger_2027.html": 41,
   "supply/binding_map/out/binding_map_table.md": 3,
   "supply/credit/out/gpu_rent_check.md": 10,
@@ -141,7 +143,7 @@
  "doc_candidates": [
   {
    "doc": "db",
-   "line": 246,
+   "line": 259,
    "flags": [
     {
      "file": "supply/rent/out/rent_balance.json",
@@ -262,7 +264,7 @@
   },
   {
    "doc": "main",
-   "line": 86,
+   "line": 99,
    "flags": [
     {
      "file": "supply/rent/out/rent_balance.json",
@@ -281,7 +283,7 @@
   },
   {
    "doc": "main",
-   "line": 159,
+   "line": 177,
    "flags": [
     {
      "file": "chain/out/chain.json",
@@ -300,7 +302,7 @@
   },
   {
    "doc": "main",
-   "line": 311,
+   "line": 366,
    "flags": [
     {
      "file": "supply/bridge_to_grid/out/bridge_balance.json",
@@ -319,7 +321,7 @@
   },
   {
    "doc": "main",
-   "line": 419,
+   "line": 474,
    "flags": [
     {
      "file": "supply/dram/out/dram_balance.json",
@@ -338,7 +340,7 @@
   },
   {
    "doc": "main",
-   "line": 462,
+   "line": 517,
    "flags": [
     {
      "file": "supply/credit/out/debt_by_site.json",
@@ -370,7 +372,7 @@
   },
   {
    "doc": "main",
-   "line": 532,
+   "line": 587,
    "flags": [
     {
      "file": "supply/money/out/lab_payer_check.json",
@@ -389,7 +391,7 @@
   },
   {
    "doc": "main",
-   "line": 568,
+   "line": 623,
    "flags": [
     {
      "file": "supply/power_street/out/ipp_check.json",
@@ -408,7 +410,26 @@
   },
   {
    "doc": "main",
-   "line": 770,
+   "line": 789,
+   "flags": [
+    {
+     "file": "supply/accelerators/out/epoch_rollup.json",
+     "path": "/by_year_vendor/2024/Nvidia/facility_gw_epoch",
+     "stored": "6.25",
+     "raw": "6.246473",
+     "decimals_shown": 1,
+     "shows": "6.3",
+     "raw_shows": "6.2",
+     "siblings": [
+      "2.5",
+      "3.8"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 835,
    "flags": [
     {
      "file": "supply/dram/out/street_check.json",
@@ -427,7 +448,7 @@
   },
   {
    "doc": "main",
-   "line": 865,
+   "line": 930,
    "flags": [
     {
      "file": "supply/power_street/out/turbine_check.json",
@@ -446,7 +467,7 @@
   },
   {
    "doc": "main",
-   "line": 1018,
+   "line": 1093,
    "flags": [
     {
      "file": "supply/power_street/out/vrt_check.json",
@@ -465,7 +486,7 @@
   },
   {
    "doc": "main",
-   "line": 1145,
+   "line": 1223,
    "flags": [
     {
      "file": "model/results/gap_results_v4.json",
@@ -484,7 +505,7 @@
   },
   {
    "doc": "main",
-   "line": 1156,
+   "line": 1237,
    "flags": [
     {
      "file": "supply/bridge_to_grid/out/hybrid_check_ercot.json",
@@ -503,7 +524,7 @@
   },
   {
    "doc": "main",
-   "line": 1158,
+   "line": 1239,
    "flags": [
     {
      "file": "supply/power_street/out/turbine_check.json",
@@ -523,7 +544,7 @@
   },
   {
    "doc": "main",
-   "line": 1159,
+   "line": 1240,
    "flags": [
     {
      "file": "model/results/gap_results_v4.json",
@@ -542,7 +563,7 @@
   },
   {
    "doc": "main",
-   "line": 1625,
+   "line": 1757,
    "flags": [
     {
      "file": "model/results/gap_results_v4.json",
@@ -627,7 +648,7 @@
   },
   {
    "doc": "main",
-   "line": 1676,
+   "line": 1808,
    "flags": [
     {
      "file": "supply/transformers/out/transformers_balance.json",
@@ -646,7 +667,7 @@
   },
   {
    "doc": "main",
-   "line": 1677,
+   "line": 1809,
    "flags": [
     {
      "file": "supply/money/out/backlog_check.json",
@@ -1093,7 +1114,7 @@
   },
   {
    "doc": "report",
-   "line": 722,
+   "line": 724,
    "flags": [
     {
      "file": "supply/dram/out/dram_balance.json",
@@ -1112,7 +1133,7 @@
   },
   {
    "doc": "report",
-   "line": 788,
+   "line": 790,
    "flags": [
     {
      "file": "supply/credit/out/debt_by_site.json",
@@ -1144,7 +1165,7 @@
   },
   {
    "doc": "report",
-   "line": 970,
+   "line": 972,
    "flags": [
     {
      "file": "model/results/chip_inputs_v4.json",
@@ -1176,7 +1197,7 @@
   },
   {
    "doc": "report",
-   "line": 1065,
+   "line": 1067,
    "flags": [
     {
      "file": "supply/credit/out/credit_balance.json",
@@ -1195,7 +1216,7 @@
   },
   {
    "doc": "report",
-   "line": 1129,
+   "line": 1131,
    "flags": [
     {
      "file": "supply/accelerators/out/epoch_rollup.json",
@@ -1229,7 +1250,7 @@
   },
   {
    "doc": "report",
-   "line": 1263,
+   "line": 1265,
    "flags": [
     {
      "file": "supply/money/out/lab_payer_check.json",
@@ -1248,7 +1269,7 @@
   },
   {
    "doc": "report",
-   "line": 1322,
+   "line": 1324,
    "flags": [
     {
      "file": "supply/power_street/out/ipp_check.json",
@@ -1267,7 +1288,7 @@
   },
   {
    "doc": "report",
-   "line": 1464,
+   "line": 1466,
    "flags": [
     {
      "file": "supply/us_share/out/us_share_balance.json",
@@ -1338,7 +1359,7 @@
   },
   {
    "doc": "report",
-   "line": 1745,
+   "line": 1747,
    "flags": [
     {
      "file": "supply/chains/out/chains_balance.json",
@@ -1376,7 +1397,7 @@
   },
   {
    "doc": "supply",
-   "line": 141,
+   "line": 145,
    "flags": [
     {
      "file": "supply/accelerators/out/plan_2027.json",
@@ -1395,7 +1416,7 @@
   },
   {
    "doc": "supply",
-   "line": 406,
+   "line": 413,
    "flags": [
     {
      "file": "supply/accelerators/out/epoch_rollup.json",
@@ -1414,7 +1435,7 @@
   },
   {
    "doc": "supply",
-   "line": 537,
+   "line": 544,
    "flags": [
     {
      "file": "model/results/chip_inputs_v4.json",
@@ -1433,7 +1454,7 @@
   },
   {
    "doc": "supply",
-   "line": 613,
+   "line": 626,
    "flags": [
     {
      "file": "model/results/gap_results_v4.json",
@@ -1452,7 +1473,7 @@
   },
   {
    "doc": "supply",
-   "line": 632,
+   "line": 645,
    "flags": [
     {
      "file": "supply/accelerators/out/epoch_rollup.json",
@@ -1471,7 +1492,7 @@
   },
   {
    "doc": "supply",
-   "line": 647,
+   "line": 660,
    "flags": [
     {
      "file": "supply/racks/out/racks_balance.json",
@@ -1490,7 +1511,7 @@
   },
   {
    "doc": "supply",
-   "line": 756,
+   "line": 769,
    "flags": [
     {
      "file": "supply/rent/out/rent_balance.json",
@@ -1522,7 +1543,7 @@
   },
   {
    "doc": "supply",
-   "line": 880,
+   "line": 893,
    "flags": [
     {
      "file": "model/results/gap_results_v4.json",
@@ -1541,7 +1562,7 @@
   },
   {
    "doc": "supply",
-   "line": 884,
+   "line": 901,
    "flags": [
     {
      "file": "supply/money/out/money_balance.json",
@@ -1560,7 +1581,7 @@
   },
   {
    "doc": "supply",
-   "line": 894,
+   "line": 911,
    "flags": [
     {
      "file": "supply/power_street/out/turbine_check.json",
@@ -1579,7 +1600,7 @@
   },
   {
    "doc": "supply",
-   "line": 895,
+   "line": 912,
    "flags": [
     {
      "file": "supply/money/out/backlog_check.json",
@@ -1611,7 +1632,7 @@
   },
   {
    "doc": "supply",
-   "line": 899,
+   "line": 916,
    "flags": [
     {
      "file": "supply/power_street/out/turbine_check.json",
@@ -1630,7 +1651,7 @@
   },
   {
    "doc": "supply",
-   "line": 900,
+   "line": 917,
    "flags": [
     {
      "file": "supply/accelerators/out/plan_2027.json",
@@ -1649,7 +1670,7 @@
   },
   {
    "doc": "supply",
-   "line": 902,
+   "line": 919,
    "flags": [
     {
      "file": "supply/accelerators/out/plan_2027.json",
@@ -1720,7 +1741,7 @@
   },
   {
    "doc": "supply",
-   "line": 905,
+   "line": 922,
    "flags": [
     {
      "file": "supply/logic_wafers/out/logic_balance.json",
@@ -1739,7 +1760,7 @@
   },
   {
    "doc": "supply",
-   "line": 962,
+   "line": 979,
    "flags": [
     {
      "file": "supply/turbines/out/turbines_balance.json",
@@ -1758,7 +1779,7 @@
   },
   {
    "doc": "supply",
-   "line": 977,
+   "line": 994,
    "flags": [
     {
      "file": "supply/power_street/out/vrt_check.json",
@@ -1777,7 +1798,7 @@
   },
   {
    "doc": "supply",
-   "line": 1007,
+   "line": 1029,
    "flags": [
     {
      "file": "supply/money/out/lab_payer_check.json",
@@ -1796,7 +1817,7 @@
   },
   {
    "doc": "supply",
-   "line": 1159,
+   "line": 1181,
    "flags": [
     {
      "file": "supply/labor/out/labor_balance.json",
@@ -1818,7 +1839,7 @@
   },
   {
    "doc": "supply",
-   "line": 1262,
+   "line": 1284,
    "flags": [
     {
      "file": "model/results/chip_inputs_v4.json",
@@ -1837,7 +1858,7 @@
   },
   {
    "doc": "supply",
-   "line": 1267,
+   "line": 1289,
    "flags": [
     {
      "file": "supply/standby/out/standby_balance.json",
@@ -1856,7 +1877,7 @@
   },
   {
    "doc": "supply",
-   "line": 1270,
+   "line": 1292,
    "flags": [
     {
      "file": "supply/money/out/money_balance.json",
@@ -1875,7 +1896,7 @@
   },
   {
    "doc": "supply",
-   "line": 1280,
+   "line": 1302,
    "flags": [
     {
      "file": "supply/credit/out/debt_by_site.json",
@@ -1894,7 +1915,7 @@
   },
   {
    "doc": "supply",
-   "line": 1281,
+   "line": 1303,
    "flags": [
     {
      "file": "supply/power_street/out/vrt_check.json",
@@ -1913,7 +1934,7 @@
   },
   {
    "doc": "supply",
-   "line": 1283,
+   "line": 1305,
    "flags": [
     {
      "file": "supply/logic_wafers/out/logic_balance.json",
@@ -1973,7 +1994,7 @@
   },
   {
    "doc": "supply",
-   "line": 1324,
+   "line": 1346,
    "flags": [
     {
      "file": "supply/credit/out/credit_balance.json",
@@ -2044,7 +2065,7 @@
   },
   {
    "doc": "supply",
-   "line": 1403,
+   "line": 1430,
    "flags": [
     {
      "file": "supply/credit/out/credit_balance.json",
@@ -2063,7 +2084,7 @@
   },
   {
    "doc": "supply",
-   "line": 1518,
+   "line": 1549,
    "flags": [
     {
      "file": "supply/power_street/out/vrt_check.json",
@@ -2082,7 +2103,7 @@
   },
   {
    "doc": "supply",
-   "line": 1561,
+   "line": 1592,
    "flags": [
     {
      "file": "supply/money/out/money_balance.json",
@@ -2101,7 +2122,7 @@
   },
   {
    "doc": "supply",
-   "line": 1744,
+   "line": 1780,
    "flags": [
     {
      "file": "supply/accelerators/out/plan_2027.json",
@@ -2120,7 +2141,7 @@
   },
   {
    "doc": "supply",
-   "line": 1757,
+   "line": 1793,
    "flags": [
     {
      "file": "supply/accelerators/out/epoch_rollup.json",
@@ -2180,7 +2201,7 @@
   },
   {
    "doc": "supply",
-   "line": 1761,
+   "line": 1797,
    "flags": [
     {
      "file": "supply/accelerators/out/epoch_rollup.json",
@@ -2264,7 +2285,7 @@
   },
   {
    "doc": "supply",
-   "line": 1871,
+   "line": 1907,
    "flags": [
     {
      "file": "supply/dram/out/tool_price_check.json",
@@ -2296,7 +2317,7 @@
   },
   {
    "doc": "supply",
-   "line": 1917,
+   "line": 1953,
    "flags": [
     {
      "file": "supply/dram/out/dram_balance.json",
@@ -2341,7 +2362,7 @@
   },
   {
    "doc": "supply",
-   "line": 1951,
+   "line": 1987,
    "flags": [
     {
      "file": "supply/census_imports/out/arrivals_gw.json",
@@ -2373,7 +2394,7 @@
   },
   {
    "doc": "supply",
-   "line": 2057,
+   "line": 2099,
    "flags": [
     {
      "file": "supply/power_street/out/vrt_check.json",
@@ -2392,7 +2413,7 @@
   },
   {
    "doc": "supply",
-   "line": 2332,
+   "line": 2379,
    "flags": [
     {
      "file": "supply/facility_power/out/facility_power_balance.json",
@@ -2411,7 +2432,7 @@
   },
   {
    "doc": "supply",
-   "line": 2338,
+   "line": 2385,
    "flags": [
     {
      "file": "supply/chains/out/chains_balance.json",
@@ -2430,7 +2451,7 @@
   },
   {
    "doc": "supply",
-   "line": 2445,
+   "line": 2492,
    "flags": [
     {
      "file": "supply/grid/out/grid_balance.json",
@@ -2449,7 +2470,7 @@
   },
   {
    "doc": "supply",
-   "line": 2447,
+   "line": 2494,
    "flags": [
     {
      "file": "supply/grid/out/grid_balance.json",
@@ -2468,7 +2489,7 @@
   },
   {
    "doc": "supply",
-   "line": 2624,
+   "line": 2687,
    "flags": [
     {
      "file": "supply/accelerators/out/epoch_rollup.json",
@@ -2487,7 +2508,7 @@
   },
   {
    "doc": "supply",
-   "line": 2628,
+   "line": 2691,
    "flags": [
     {
      "file": "supply/turbines/out/turbines_balance.json",
@@ -2519,7 +2540,7 @@
   },
   {
    "doc": "supply",
-   "line": 2638,
+   "line": 2701,
    "flags": [
     {
      "file": "supply/credit/out/debt_by_site.json",
@@ -2564,7 +2585,7 @@
   },
   {
    "doc": "supply",
-   "line": 2645,
+   "line": 2708,
    "flags": [
     {
      "file": "supply/credit/out/debt_by_site.json",
@@ -2583,7 +2604,7 @@
   },
   {
    "doc": "supply",
-   "line": 2649,
+   "line": 2712,
    "flags": [
     {
      "file": "supply/rent/out/rent_balance.json",
@@ -2615,7 +2636,7 @@
   },
   {
    "doc": "supply",
-   "line": 2654,
+   "line": 2717,
    "flags": [
     {
      "file": "supply/chains/out/chains_balance.json",
@@ -2634,7 +2655,7 @@
   },
   {
    "doc": "supply",
-   "line": 2657,
+   "line": 2720,
    "flags": [
     {
      "file": "supply/power_street/out/turbine_check.json",
@@ -2653,7 +2674,7 @@
   },
   {
    "doc": "supply",
-   "line": 2748,
+   "line": 2825,
    "flags": [
     {
      "file": "supply/credit/out/credit_balance.json",
@@ -2672,7 +2693,7 @@
   },
   {
    "doc": "supply",
-   "line": 2776,
+   "line": 2853,
    "flags": [
     {
      "file": "supply/rent/out/rent_balance.json",
@@ -2704,7 +2725,7 @@
   },
   {
    "doc": "supply",
-   "line": 2945,
+   "line": 3022,
    "flags": [
     {
      "file": "supply/money/out/money_balance.json",

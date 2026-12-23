@@ -473,6 +473,30 @@ def show(co):
     }
 
 
+# WP132 (2026-12-22): the 2029/30 result against the reading rule. Lock effect: the rent for June 2029 to May 2030
+# at the result price against the $325 placeholder. The rent model's rule reads the shortfall and the new generation.
+A30 = P.get("auction_2029_30")
+RESULT = None
+if A30:
+    assert A30["price"] == P2930_INPUT, "auction_2029_30 price differs from the 2029/30 delivery-year price"
+    _open = P2930_INPUT < 300.0 or A30["new_gen_mw"] > 2000.0
+    _short = A30["short_mw"]
+    RESULT = {
+        "date": A30["date"], "label": A30["label"], "price": P2930_INPUT, "price_minus_cap_scale": r(P2930_INPUT - CAP, 2),
+        "short_gw": r(_short / 1000.0, 1), "short_prior_gw": r(A30["short_prior_mw"] / 1000.0, 1),
+        "short_ratio_to_prior": r(_short / A30["short_prior_mw"], 2),
+        "new_gen_gw": r(A30["new_gen_mw"] / 1000.0, 2), "new_gen_prior_gw": r(A30["new_gen_prior_mw"] / 1000.0, 2),
+        "irm_cleared_pct": r(100 * A30["irm_cleared"], 1), "irm_target_pct": r(100 * A30["irm_target"], 1),
+        "offered_change_gw": r((A30["offered_mw"] - A30["offered_prior_mw"]) / 1000.0, 1),
+        "rent_change_2029_30_m": {co: r(CO[co]["mw_used"] * (P2930_INPUT - CAP) * 365 / 1e6, 0) for co in CO},
+        "rule": {"plant_owner_rent_2029": "open" if _open else "capped",
+                 "shortfall": ("up to about 7 GW: no change" if _short <= 7000.0 else
+                               "above 10 GW: the risk of a state hold rises" if _short >= 10000.0 else
+                               "between 7 and 10 GW: watch"),
+                 "k_after_the_collar": "at the cap: our P50 (%s) stays" % K_OURS["p50"] if P2930_INPUT >= CAP else "below the cap: see the signal rows"},
+    }
+
+
 DISPLAY = {"_about": "Rounded half-up once from the raw values, to the places that the doc and the summary report show.",
            "companies": {co: show(co) for co in CO}, "k_uncapped": r(K_UNCAPPED, 1), "k_ours": K_OURS,
            "together": {"share_of_pjm_cleared_pct": r(100 * mw_rep_total / P["auction_2028_29"]["cleared_mw"], 0),
@@ -507,6 +531,7 @@ OUT = {
                          "per_share": {co: {h_: {p_: r(v, 4) for p_, v in d.items()} for h_, d in HB_LEVELS[co].items()}
                                        for co in CO}},
     "companies": RESULTS, "together": TOGETHER, "private_market": PRIVATE, "signals": S["signals"], "display": DISPLAY,
+    "result_2029_30": RESULT,
     "checks": checks, "checks_failed": failed,
 }
 os.makedirs(os.path.join(ROOT, "supply/power_street/out"), exist_ok=True)
@@ -624,7 +649,21 @@ for co, c in CO.items():
         "normal $%s: k %s, steady price %s, return %s (k = 0) to %s (k = 1), stake %s" % (
             nm, hu(row["k"], 2), money(row["steady_price"]), ip(row["irr_k0"]), ip(row["irr_k1"]), pct(row["stake_share"], 0))
         for nm, row in RAW[co]["normal_sensitivity"].items())))
-L += ["", "## Reading rule for the 2029/30 result (22 December 2026)", "",
+if RESULT:
+    assert RESULT["offered_change_gw"] < 0   # the md line says "fell"
+    L += ["", "## The 2029/30 result (PJM, %s)" % RESULT["date"], "",
+          "Facts (F): all of PJM cleared at the cap of $%s/MW-day; the auction is %s GW short of the reliability requirement (%s GW a year before, %sx); "
+          "new generation and uprates %s GW (%s GW); reserve margin %s%% against a %s%% target; supply offered fell by %s GW." % (
+              hu(RESULT["price"], 2), hu(RESULT["short_gw"], 1), hu(RESULT["short_prior_gw"], 1), hu(RESULT["short_ratio_to_prior"], 2),
+              hu(RESULT["new_gen_gw"], 2), hu(RESULT["new_gen_prior_gw"], 2), hu(RESULT["irm_cleared_pct"], 1), hu(RESULT["irm_target_pct"], 1),
+              hu(-RESULT["offered_change_gw"], 1)), "",
+          "Lock effect (E): the result price is $%s above the $%s scale that k uses, so the rent for June 2029 to May 2030 changes by %s ($M, before tax). "
+          "The returns and levels above already use the result price." % (
+              hu(RESULT["price_minus_cap_scale"], 2), hu(CAP, 0),
+              "; ".join("%s %s" % (CO[co]["name"], hu_c(RESULT["rent_change_2029_30_m"][co])) for co in CO)), "",
+          "Reading by the rule (I): k after the collar: %s. Plant owners' 2029 rent in the rent model: %s. Shortfall: %s." % (
+              RESULT["rule"]["k_after_the_collar"], RESULT["rule"]["plant_owner_rent_2029"], RESULT["rule"]["shortfall"])]
+L += ["", "## Reading rule for the 2029/30 result (written before 22 December 2026; the rows are on the $%s scale)" % hu(CAP, 0), "",
       "Lock effect: the rent for June 2029 to May 2030 at the clearing price. Signal effect: k after the collar = our P50 "
       "(%s) x (price - normal) / (cap - normal) (S)." % K_OURS["p50"], "",
       "| Company | Clearing price | Rent change for 2029/30 ($M, before tax) | Return, k = 0 | Return, our P50 held | "
