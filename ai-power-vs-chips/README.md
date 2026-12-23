@@ -4887,20 +4887,57 @@ AI share of 2 nm and the 2028 split are our estimates. The model may
 count system silicon twice for the main 2027 GPU (0.05 wafer a package
 on top of 6.4 packages a wafer); this is not settled here.
 
-Not done: the doc entries; one run of the binding map and the gap model
-with the die-level conversion (still open from WP133); the rebuild
-check after this run-block change.
+The die-level conversion through the model (one pass; not folded in)
+[E]. `supply/logic_wafers/die_level_gap_run.py` copies the model to a
+temporary tree, sets the logic ceilings of the sensitivity case "main
+N3 GPU at die-level 13.3 per wafer" (52.24 GW (46.9-58.62) in 2027 and
+72.67 GW (62.6-83.71) in 2028) and runs the chip model, the gap model,
+the reconciliation and the binding map again on their own seeds. The
+money, US-share and labor loops are not run again.
+
+| Item | As stored | Main 2027 GPU at die level |
+|---|---|---|
+| World chips 2027, GW | 41.38 (37.0-45.55) | 41.69 (37.04-46.41) |
+| World chips 2028, GW | 46.26 (37.83-54.83) | 46.29 (37.83-55.27) |
+| Logic wafers set US additions, 2027 | 11.1% | 1.1% |
+| Money sets US additions, 2027 | 32.5% | 36.1% |
+| Substrates set US additions, 2027 | 15.8% | 18.4% |
+| Plans, HBM or packaging set them, 2027 | 5.1% | 7.3% |
+| Power sets US additions, 2027 | 35.5% | 37.0% |
+| P(chips are the limit) 2027, base | 71.2% | 69.8% |
+| P(chips are the limit) 2027, reconciled | 45.8% | 43.7% |
+| P(chips are the limit) 2028, base | 92.4% | 92.2% |
+| P(chips are the limit) 2028, reconciled | 56.9% | 54.7% |
+
+The shares of the five links are rounded one by one, so a column can
+add to 99.9%. Reading [I]: with the die-level conversion, logic wafers
+almost never set the level. But 2027 chips rise by only about 0.3 GW,
+because money or substrates then set the level in those runs: the
+money ceiling (43.3 GW at P50) and the substrate ceiling (45.8 GW) are
+both below the stored logic ceiling (46.1 GW). So the call does not
+depend on which conversion is right. The base keeps the counted ratio,
+because that ratio is fitted to the trackers' counts of 2025-2026.
+
+Not done: the money, US-share and labor loops for the die-level case;
+the test of the possible double count of system silicon; the rebuild
+check after the run-block changes of WP133 and WP134 (it runs on this
+commit; the next package records it). The run-block line of the node
+build now stands after the chain build, because the script reads
+`chain/out/chain.json`.
 
 Files: `supply/node_allocation/build_node_allocation.py`,
 `supply/node_allocation/inputs/node_inputs.json`,
 `supply/node_allocation/out/node_allocation.json` and
-`node_allocation.md`; `catalog/registry.json` (asset
+`node_allocation.md`; `supply/logic_wafers/die_level_gap_run.py`,
+`supply/logic_wafers/out/die_level_gap_run.json` and
+`die_level_gap_run.md`; `catalog/registry.json` (asset
 `node_allocation`).
 
 Run:
 
 ```
 python3 -I supply/node_allocation/build_node_allocation.py . supply/node_allocation/out
+python3 -I supply/logic_wafers/die_level_gap_run.py . supply/logic_wafers/out/die_level_gap_run.json
 ```
 
 Sources: https://www.trendforce.com/news/2026/10/15/news-tsmc-3q26-net-profit-surges-68-7-to-record-nt763b-eps-hits-nt29-43-2nm-sales-share-climbs-to-8/ ; https://www.trendforce.com/news/2026/09/07/news-tsmcs-3nm-reportedly-to-overtake-5nm-as-top-revenue-node-in-2h26-output-value-could-top-nt400b/ ; https://newsletter.semianalysis.com/p/apple-tsmc-the-partnership-that-built ; https://epoch.ai/data-insights/nvidia-euv-capacity-share (all four opened on 23 December 2026); search summaries of https://www.techpowerup.com/346835/nvidia-beats-apple-to-become-tsmcs-largest-customer ; https://www.macrumors.com/2026/01/28/nvidia-replaces-apple-as-biggest-tsmc-customer/ ; https://www.macrumors.com/2025/08/28/apple-tsmc-2nm-production-iphone-18/ ; https://counterpointresearch.com/cn/reports/Apple-N2-Position-in-TSMC-Under-Pressure ; https://finance.technews.tw/2026/11/27/nvidias-share-of-tsmcs-cowos-capacity-is-set-to-decrease/ ; https://www.digitalcitizen.life/amd-cowos-demand-could-surge-in-2027-as-epyc-venice-and-mi400-ramp-up/ ; https://www.trendforce.com/news/2025/09/05/news-tsmc-to-implement-a-significant-price-hike/ ; https://www.trendforce.com/news/2026/09/09/news-samsung-taylor-fab-reportedly-fully-booked-for-2nm-before-operations-begin-fab-2-preparations-accelerate/ ; https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp ; the full list is in `node_inputs.json`.
@@ -16909,6 +16946,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/logic_wafers/run_sensitivity.py` | Workstream 4b sensitivity: 2027 and 2028 logic ceilings under one input change at a time; output `supply/logic_wafers/out/sensitivity.txt` |
 | `supply/logic_wafers/die_build.py` | WP133 die-level build of the logic-wafer step: gross dies per wafer, fab yield, dies per package, packaging yield, against the packages per wafer in the model and the tracker's count per wafer bought; outputs `supply/logic_wafers/out/die_build.json` and `die_build.md` |
 | `supply/logic_wafers/inputs/die_build_inputs.json` | Die areas, dies per package, defect densities, packaging yields and the 2025 wafer counts for the die-level build, each with its source and label |
+| `supply/logic_wafers/die_level_gap_run.py` | WP134 one-pass run of the die-level conversion through the model: copies model/, recon/, supply/ and lib/ to a temporary tree, sets the logic ceilings of the die-level sensitivity case, runs the chip model, the gap model, the reconciliation and the binding map again, and sets the results beside the stored base (`out/die_level_gap_run.json` and `.md`); not folded into the call |
 | `supply/node_allocation/build_node_allocation.py` | WP134 wafer capacity by node (2 nm, 3 nm, 5/4 nm) and by customer for 2026-2028, with the chips and power that follow: reads the stored logic, accelerator and chain outputs and `node_inputs.json`; revenue-by-node check, 3 nm need by vendor and by design house (as counted and at die level), Apple and AI at 2 nm, Nvidia at 5/4 nm, the 2028 split, chips and power by vendor, payments and packaging cross-checks, other fabs; outputs `supply/node_allocation/out/node_allocation.json` and `node_allocation.md` |
 | `supply/node_allocation/inputs/node_inputs.json` | New facts for the node-by-customer build, each with its source and label: revenue by node, wafer prices, the 5/4 nm output range, Apple's share and wafer demand, customer payments, Morgan Stanley's 2025 wafer counts and packaging split, the product-to-node map, the design-house map, other fabs |
 | `supply/money/build_money.py` | Workstream 4c (Monte Carlo): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated to 2026 shipments; physical comparison, Nvidia guide check, funding split, tornado, waterfall, capex cases; (2026-12-18) the `vendor_lens` block: the outlooks of Nvidia, Broadcom and AMD against the money that buyers fund, own generator; (WS21) the `ws21_2029_2030` block: 2029-2030 money by buyer, the growth paths that gap model v4.10 reads, tornado, outside-view checks and the Big-5 funding gap |
@@ -17082,7 +17120,6 @@ python3 -I supply/hbm/build_hbm.py supply/accelerators/out/plan_2027.json supply
 python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/epoch_rollup.json supply/logic_wafers/out/logic_balance.json
 python3 -I supply/logic_wafers/run_sensitivity.py
 python3 -I supply/logic_wafers/die_build.py data/epoch_chips supply/logic_wafers/inputs/die_build_inputs.json supply/logic_wafers/inputs/logic_inputs.json supply/logic_wafers/out/die_build.json
-python3 -I supply/node_allocation/build_node_allocation.py . supply/node_allocation/out
 # Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
 python3 -I supply/substrates/run_sensitivity.py
 # On-site power equipment (workstreams 7 and 20): feeds the gap model's onsite_ws7 and onsite_tracker_pace cases and,
@@ -17225,6 +17262,10 @@ python3 -I supply/standby/build_standby.py
 python3 -I supply/gas/build_gas.py
 # Binding map (workstream 0): reads the chip model, the gap model and the WS1-WS9 and WP32 outputs; run after them
 python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out
+# The die-level conversion run once through the model (WP134; about 2 minutes): a temporary copy with the logic ceilings of
+# the die-level sensitivity case, then the chip model, the gap model, the reconciliation and the binding map on their own
+# seeds. It reads the stored outputs of those four: run it after them. It changes no model output
+python3 -I supply/logic_wafers/die_level_gap_run.py . supply/logic_wafers/out/die_level_gap_run.json
 # Screen of more bottlenecks (WP33; about 90 seconds): local moratoriums on the gap model's draws in the 20 worlds, China's
 # mineral deadlines and eight screen rows. It reads the gap results, recon/out/recon.json, sites/out/site_ledger.json and the gas
 # balance: run it after those. It changes no model output
@@ -17269,6 +17310,9 @@ python3 -I supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/
 # and the outputs of WS2, WS3, WS4b, the money script, the memory balance, facility power, grid, US share, the OpenRouter bridge,
 # the rent model and the gap model: run it after those. It changes no model output
 python3 -I chain/build_chain.py
+# Wafer capacity by node and customer (WP134; under a second): reads the logic model, the die-level build, the sensitivity
+# cases, the accelerator plan and the chain: run it after the chain. It changes no model output
+python3 -I supply/node_allocation/build_node_allocation.py . supply/node_allocation/out
 # A PJM backup rule on the standby balance (WP43; under a second): reads the standby model and draws and the chain's
 # regional grid adds; the rent model's set-maker memo reads its output, so run it before the rent script's second run
 python3 -I supply/standby/pjm_backup_check.py supply/standby/inputs/pjm_backup_inputs.json supply/standby/out

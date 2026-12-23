@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 72,
- "n_files": 420,
+ "n_files": 423,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1383,6 +1383,10 @@
      "what": "WP133 die-level build of the logic-wafer step: gross dies per wafer, fab yield, dies per package, packaging yield, against the packages per wafer in the model and the tracker's count per wafer bought; outputs `supply/logic_wafers/out/die_build.json` and `die_build.md`"
     },
     {
+     "path": "supply/logic_wafers/die_level_gap_run.py",
+     "what": "WP134 one-pass run of the die-level conversion through the model: copies model/, recon/, supply/ and lib/ to a temporary tree, sets the logic ceilings of the die-level sensitivity case, runs the chip model, the gap model, the reconciliation and the binding map again, and sets the results beside the stored base (`out/die_level_gap_run.json` and `.md`); not folded into the call"
+    },
+    {
      "path": "supply/logic_wafers/inputs/die_build_inputs.json",
      "what": "Die areas, dies per package, defect densities, packaging yields and the 2025 wafer counts for the die-level build, each with its source and label"
     },
@@ -1396,6 +1400,14 @@
     },
     {
      "path": "supply/logic_wafers/out/die_build.md",
+     "what": null
+    },
+    {
+     "path": "supply/logic_wafers/out/die_level_gap_run.json",
+     "what": null
+    },
+    {
+     "path": "supply/logic_wafers/out/die_level_gap_run.md",
      "what": null
     },
     {
@@ -1415,8 +1427,8 @@
      "what": "Workstream 4b sensitivity: 2027 and 2028 logic ceilings under one input change at a time; output `supply/logic_wafers/out/sensitivity.txt`"
     }
    ],
-   "n_files": 10,
-   "bytes": 105578,
+   "n_files": 13,
+   "bytes": 121179,
    "record_counts": {
     "supply/logic_wafers/inputs/logic_inputs.json::packages_per_logic_wafer": 16,
     "supply/logic_wafers/inputs/logic_inputs.json::n3_kwpm_anchors": 9
@@ -1470,7 +1482,7 @@
     "supply/node_allocation/inputs/node_inputs.json::tracker_products_2026": 15,
     "supply/node_allocation/inputs/node_inputs.json::other_fabs": 3
    },
-   "last_commit": null,
+   "last_commit": "2026-12-23",
    "access_check": null
   },
   {
@@ -3019,12 +3031,12 @@
     }
    ],
    "n_files": 7,
-   "bytes": 438137,
+   "bytes": 444759,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 82,
     "rebuild/out/raw_check.json::doc_candidates": 98,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
-    "rebuild/out/edge_scan.json::candidates": 226
+    "rebuild/out/edge_scan.json::candidates": 228
    },
    "last_commit": "2026-12-23",
    "access_check": null
