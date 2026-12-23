@@ -4919,11 +4919,23 @@ depend on which conversion is right. The base keeps the counted ratio,
 because that ratio is fitted to the trackers' counts of 2025-2026.
 
 Not done: the money, US-share and labor loops for the die-level case;
-the test of the possible double count of system silicon; the rebuild
-check after the run-block changes of WP133 and WP134 (it runs on this
-commit; the next package records it). The run-block line of the node
-build now stands after the chain build, because the script reads
-`chain/out/chain.json`.
+the test of the possible double count of system silicon.
+
+The run block. The line of the node build stands after the chain
+build, because the script reads `chain/out/chain.json`. The rebuild
+check on the commit that added the die-level run (23 December) ran
+111 lines with none failed and reached a fixed point in 2 passes. It
+found two things, and both are fixed. (1) The report page was stale on
+the size of the database (71 assets in 412 files; now 72 in 423), so
+the report was made again. (2) The die-level line stood right after
+the binding map, before 34 lines that write files in the folders that
+the script copies. The four scripts that it runs read none of those
+files (checked on the traces of that run), so no number was wrong.
+The line now stands after the labor checks and before the last
+catalog run. The order test of the rebuild check (`--order`, on the
+traces of that run) finds no line outside a loop that reads a file
+before the line that writes it. The next package stores the record of
+the next full check.
 
 Files: `supply/node_allocation/build_node_allocation.py`,
 `supply/node_allocation/inputs/node_inputs.json`,
@@ -17262,10 +17274,6 @@ python3 -I supply/standby/build_standby.py
 python3 -I supply/gas/build_gas.py
 # Binding map (workstream 0): reads the chip model, the gap model and the WS1-WS9 and WP32 outputs; run after them
 python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out
-# The die-level conversion run once through the model (WP134; about 2 minutes): a temporary copy with the logic ceilings of
-# the die-level sensitivity case, then the chip model, the gap model, the reconciliation and the binding map on their own
-# seeds. It reads the stored outputs of those four: run it after them. It changes no model output
-python3 -I supply/logic_wafers/die_level_gap_run.py . supply/logic_wafers/out/die_level_gap_run.json
 # Screen of more bottlenecks (WP33; about 90 seconds): local moratoriums on the gap model's draws in the 20 worlds, China's
 # mineral deadlines and eight screen rows. It reads the gap results, recon/out/recon.json, sites/out/site_ledger.json and the gas
 # balance: run it after those. It changes no model output
@@ -17389,6 +17397,11 @@ python3 -I supply/power_street/guide_book.py
 # output, the gap results and the rent output
 python3 -I supply/labor/outside_check.py supply/labor/inputs/outside_check_inputs.json supply/labor/out
 python3 -I supply/labor/mechanical_check.py supply/labor/inputs/mechanical_inputs.json supply/labor/out
+# The die-level conversion run once through the model (WP134; about 2 minutes): a temporary copy with the logic ceilings of
+# the die-level sensitivity case, then the chip model, the gap model, the reconciliation and the binding map on their own
+# seeds. It copies the model, recon, supply and lib folders: run it after every line that writes a file there, and before
+# the last catalog run. It changes no model output
+python3 -I supply/logic_wafers/die_level_gap_run.py . supply/logic_wafers/out/die_level_gap_run.json
 # Depth check of 2027-2028: reads the ledger, the gap results, the memory balance and the rent output. Then the catalog a
 # last time: it records the size of every registry file, so it comes after every line that writes one
 python3 -I catalog/build_audit_2027_2028.py
