@@ -1,0 +1,904 @@
+{
+ "basis": "build_node_allocation.py. Shares are estimates: wafers needed = units / packages per wafer plus system silicon, set against the node's capacity. As counted = the logic model's ratios; die level = die_build.json, for Nvidia's two GPU families only.",
+ "capacity_k_wafers": {
+  "N3": {
+   "2026": {
+    "k_wafers_p10_p50_p90": [
+     1851.0,
+     1873.0,
+     1893.0
+    ],
+    "kwpm_december_p50": 185.0,
+    "label": "Fs/E"
+   },
+   "2027": {
+    "k_wafers_p10_p50_p90": [
+     2435.0,
+     2491.0,
+     2543.0
+    ],
+    "kwpm_december_p50": 222.0,
+    "label": "Fs/E"
+   },
+   "2028": {
+    "k_wafers_p10_p50_p90": [
+     2731.0,
+     2857.0,
+     2991.0
+    ],
+    "kwpm_december_p50": 251.0,
+    "label": "Fs/E"
+   }
+  },
+  "N2": {
+   "2026": {
+    "k_wafers_p10_p50_p90": [
+     736.0,
+     766.0,
+     797.0
+    ],
+    "kwpm_december_p50": 94.0,
+    "label": "Fs/E"
+   },
+   "2027": {
+    "k_wafers_p10_p50_p90": [
+     1456.0,
+     1529.0,
+     1591.0
+    ],
+    "kwpm_december_p50": 181.0,
+    "label": "Fs/E"
+   },
+   "2028": {
+    "k_wafers_p10_p50_p90": [
+     2450.0,
+     2684.0,
+     2907.0
+    ],
+    "kwpm_december_p50": 260.0,
+    "label": "Fs/E"
+   }
+  },
+  "N5": {
+   "2026": {
+    "k_wafers_low_mode_high": [
+     1800,
+     2280,
+     2760
+    ],
+    "kwpm_low_mode_high": [
+     150,
+     190,
+     230
+    ],
+    "label": "E"
+   },
+   "2027": {
+    "k_wafers_low_mode_high": [
+     1680,
+     2160,
+     2640
+    ],
+    "kwpm_low_mode_high": [
+     140,
+     180,
+     220
+    ],
+    "label": "E"
+   },
+   "2028": {
+    "k_wafers_low_mode_high": [
+     1440,
+     2040,
+     2640
+    ],
+    "kwpm_low_mode_high": [
+     120,
+     170,
+     220
+    ],
+    "label": "E"
+   }
+  }
+ },
+ "revenue_by_node_check": {
+  "wafer_share_of_revenue": 0.87,
+  "rows": [
+   {
+    "quarter": "2Q26",
+    "node": "N2",
+    "node_share_of_wafer_revenue": 0.03,
+    "node_revenue_busd": 1.05,
+    "implied_kwpm_at_high_mode_low_price": [
+     11.0,
+     12.0,
+     12.0
+    ],
+    "reported_capacity_kwpm": 55,
+    "implied_output_over_reported_capacity": 0.21
+   },
+   {
+    "quarter": "2Q26",
+    "node": "N3",
+    "node_share_of_wafer_revenue": 0.3,
+    "node_revenue_busd": 10.49,
+    "implied_kwpm_at_high_mode_low_price": [
+     130.0,
+     152.0,
+     175.0
+    ],
+    "reported_capacity_kwpm": 150,
+    "revenue_per_wafer_at_reported_starts_kusd": 23.3
+   },
+   {
+    "quarter": "2Q26",
+    "node": "N5",
+    "node_share_of_wafer_revenue": 0.33,
+    "node_revenue_busd": 11.54,
+    "implied_kwpm_at_high_mode_low_price": [
+     145.0,
+     203.0,
+     241.0
+    ]
+   },
+   {
+    "quarter": "3Q26",
+    "node": "N2",
+    "node_share_of_wafer_revenue": 0.08,
+    "node_revenue_busd": 3.25,
+    "implied_kwpm_at_high_mode_low_price": [
+     34.0,
+     36.0,
+     39.0
+    ],
+    "reported_capacity_kwpm": 70,
+    "implied_output_over_reported_capacity": 0.52
+   },
+   {
+    "quarter": "3Q26",
+    "node": "N3",
+    "node_share_of_wafer_revenue": 0.33,
+    "node_revenue_busd": 13.41,
+    "implied_kwpm_at_high_mode_low_price": [
+     166.0,
+     194.0,
+     224.0
+    ],
+    "reported_capacity_kwpm": 165,
+    "revenue_per_wafer_at_reported_starts_kusd": 27.1
+   },
+   {
+    "quarter": "3Q26",
+    "node": "N5",
+    "node_share_of_wafer_revenue": 0.28,
+    "node_revenue_busd": 11.38,
+    "implied_kwpm_at_high_mode_low_price": [
+     143.0,
+     200.0,
+     237.0
+    ]
+   },
+   {
+    "quarter": "3Q26",
+    "node": "N7",
+    "node_share_of_wafer_revenue": 0.1,
+    "node_revenue_busd": 4.06,
+    "implied_kwpm_at_high_mode_low_price": [
+     123.0,
+     135.0,
+     151.0
+    ]
+   }
+  ],
+  "n2_ramp_1h26": {
+   "starts_1h26_implied_by_revenue_k": 144.0,
+   "reported_capacity_1h26_k": 330,
+   "loading": 0.44,
+   "basis": "E: the 2 nm revenue of 2Q26 and 3Q26 at the mode price, read as the starts of 1Q26 and 2Q26"
+  }
+ },
+ "n3": {
+  "2026": {
+   "capacity_k": 1873.0,
+   "ai_k_calendar_year": 1069.0,
+   "ai_share_of_node_pct": 57.1,
+   "ai_k_for_the_years_shipments": 711.0,
+   "smartphones_k": 437,
+   "smartphones_share_pct": 23.3,
+   "pc_and_other_k": 367.0,
+   "pc_and_other_share_pct": 19.6,
+   "need_by_vendor_k": {
+    "Nvidia": 132.0,
+    "Google": 248.0,
+    "Amazon": 70.0,
+    "AMD": 18.0,
+    "Other ASICs": 44.0
+   },
+   "need_total_k": 512.0,
+   "need_share_of_node_pct": {
+    "Nvidia": 7.0,
+    "Google": 13.2,
+    "Amazon": 3.7,
+    "AMD": 1.0,
+    "Other ASICs": 2.3
+   },
+   "need_share_of_ai_need_pct": {
+    "Nvidia": 25.8,
+    "Google": 48.4,
+    "Amazon": 13.7,
+    "AMD": 3.5,
+    "Other ASICs": 8.6
+   },
+   "need_total_share_of_node_pct": 27.3,
+   "need_over_ai_wafers_for_the_years_shipments": 0.72,
+   "nvidia_need_at_die_level_k": 92.0,
+   "nvidia_share_of_node_at_die_level_pct": 4.9,
+   "nvidia_share_of_ai_need_at_die_level_pct": 19.5,
+   "need_total_at_die_level_for_nvidia_k": 472.0,
+   "need_at_die_level_over_ai_wafers": 0.66,
+   "by_calendar_year_starts": {
+    "Nvidia": {
+     "k_wafers_low_high": [
+      356.0,
+      443.0
+     ],
+     "share_of_node_pct_low_high": [
+      19.0,
+      23.6
+     ]
+    },
+    "all AI vendors": {
+     "k_wafers_low_high": [
+      809.0,
+      963.0
+     ],
+     "share_of_node_pct_low_high": [
+      43.2,
+      51.4
+     ]
+    },
+    "ai_wafers_started_in_2026_k_p50": 1069.0,
+    "basis": "E: 2026 need x (1 - 4.3/12) + 2027 need x 0.25 to 0.33"
+   }
+  },
+  "2027": {
+   "capacity_k": 2491.0,
+   "ai_k_calendar_year": 2052.0,
+   "ai_share_of_node_pct": 82.4,
+   "ai_k_for_the_years_shipments": 1752.0,
+   "phones_pc_and_other_k": 439.0,
+   "phones_pc_and_other_share_pct": 17.6,
+   "need_by_vendor_k": {
+    "Nvidia": 1085.0,
+    "Google": 446.0,
+    "Amazon": 203.0,
+    "AMD": 35.0,
+    "Other ASICs": 153.0
+   },
+   "need_total_k": 1922.0,
+   "need_share_of_node_pct": {
+    "Nvidia": 43.6,
+    "Google": 17.9,
+    "Amazon": 8.1,
+    "AMD": 1.4,
+    "Other ASICs": 6.1
+   },
+   "need_share_of_ai_need_pct": {
+    "Nvidia": 56.5,
+    "Google": 23.2,
+    "Amazon": 10.6,
+    "AMD": 1.8,
+    "Other ASICs": 8.0
+   },
+   "need_total_share_of_node_pct": 77.2,
+   "need_over_ai_wafers_for_the_years_shipments": 1.1,
+   "nvidia_need_at_die_level_k": 705.0,
+   "nvidia_share_of_node_at_die_level_pct": 28.3,
+   "nvidia_share_of_ai_need_at_die_level_pct": 45.7,
+   "need_total_at_die_level_for_nvidia_k": 1542.0,
+   "need_at_die_level_over_ai_wafers": 0.88,
+   "logic_model_need_total_k_p50": 1928.0,
+   "logic_model_supply_over_need_p50": 0.89
+  },
+  "2028": {
+   "capacity_k": 2857.0,
+   "ai_k_calendar_year": 2498.0,
+   "ai_share_of_node_pct": 87.4,
+   "ai_k_for_the_years_shipments": 2372.0,
+   "phones_pc_and_other_k": 359.0,
+   "phones_pc_and_other_share_pct": 12.6
+  }
+ },
+ "n3_by_design_house": {
+  "2026": {
+   "k_wafers": {
+    "Nvidia": 132.0,
+    "AMD": 18.0,
+    "Broadcom": 284.0,
+    "Amazon (own design, with Alchip and Marvell)": 70.0,
+    "Microsoft (Maia)": 8.0
+   },
+   "share_of_node_pct": {
+    "Nvidia": 7.0,
+    "AMD": 1.0,
+    "Broadcom": 15.2,
+    "Amazon (own design, with Alchip and Marvell)": 3.7,
+    "Microsoft (Maia)": 0.4
+   },
+   "share_of_ai_need_pct": {
+    "Nvidia": 25.8,
+    "AMD": 3.5,
+    "Broadcom": 55.5,
+    "Amazon (own design, with Alchip and Marvell)": 13.7,
+    "Microsoft (Maia)": 1.6
+   }
+  },
+  "2027": {
+   "k_wafers": {
+    "Nvidia": 1085.0,
+    "AMD": 35.0,
+    "Broadcom": 570.0,
+    "Amazon (own design, with Alchip and Marvell)": 203.0,
+    "Microsoft (Maia)": 29.0
+   },
+   "share_of_node_pct": {
+    "Nvidia": 43.6,
+    "AMD": 1.4,
+    "Broadcom": 22.9,
+    "Amazon (own design, with Alchip and Marvell)": 8.1,
+    "Microsoft (Maia)": 1.2
+   },
+   "share_of_ai_need_pct": {
+    "Nvidia": 56.5,
+    "AMD": 1.8,
+    "Broadcom": 29.7,
+    "Amazon (own design, with Alchip and Marvell)": 10.6,
+    "Microsoft (Maia)": 1.5
+   }
+  }
+ },
+ "n2": {
+  "2026": {
+   "capacity_k": 766.0,
+   "ai_k_for_the_years_shipments": 7.0,
+   "ai_share_pct": 0.9,
+   "apple_k": 368.0,
+   "apple_share_pct": 48.0,
+   "apple_label": "Fs",
+   "apple_share_of_its_own_wafers_pct": 23.6,
+   "apple_ceiling_share_pct": 100.0,
+   "other_phones_pc_cpu_share_pct": 51.1,
+   "nvidia_k": 0,
+   "ai_need_by_vendor_k": {
+    "AMD": 6.0
+   }
+  },
+  "2027": {
+   "capacity_k": 1529.0,
+   "ai_k_for_the_years_shipments": 52.0,
+   "ai_share_pct": 3.4,
+   "apple_k": 593.0,
+   "apple_share_pct": 38.8,
+   "apple_share_pct_low_high": [
+    30.6,
+    46.9
+   ],
+   "apple_label": "E",
+   "apple_ceiling_share_pct": 100.0,
+   "other_phones_pc_cpu_share_pct": 57.8,
+   "nvidia_k": 0,
+   "ai_need_by_vendor_k": {
+    "Amazon": 19.0,
+    "AMD": 32.0
+   }
+  },
+  "2028": {
+   "capacity_k": 2684.0,
+   "ai_k_for_the_years_shipments": 369.0,
+   "ai_share_pct": 13.7,
+   "apple_k": 702.0,
+   "apple_share_pct": 26.2,
+   "apple_share_pct_low_high": [
+    20.9,
+    32.0
+   ],
+   "apple_label": "E",
+   "apple_ceiling_share_pct": 58.1,
+   "other_phones_pc_cpu_share_pct": 60.1,
+   "nvidia_k": 0
+  }
+ },
+ "n5_n4": {
+  "2026": {
+   "capacity_k_mode": 2280,
+   "ai_by_vendor_k_as_counted": {
+    "Nvidia": 735.0,
+    "Google": 8.0,
+    "Amazon": 28.0,
+    "AMD": 2.0
+   },
+   "ai_share_by_vendor_pct_as_counted": {
+    "Nvidia": 32.2,
+    "Google": 0.4,
+    "Amazon": 1.2,
+    "AMD": 0.1
+   },
+   "ai_total_k_as_counted": 774.0,
+   "ai_total_share_pct_as_counted": 34.0,
+   "nvidia_k_at_die_level": 359.0,
+   "nvidia_share_pct_at_die_level": 15.8,
+   "packages_per_wafer_used": {
+    "B200": 8.0,
+    "B300": 8.0,
+    "Nvidia H100/H200": 33.0,
+    "Google TPU v6e": 26.0,
+    "Amazon Trainium2": 35.8,
+    "AMD MI300X": 50,
+    "AMD MI325X": 50
+   }
+  },
+  "2027": {
+   "capacity_k_mode": 2160,
+   "blackwell_packages_m": 2.76,
+   "nvidia_k_as_counted": 345.0,
+   "nvidia_share_pct_as_counted": 16.0,
+   "nvidia_k_at_die_level": 167.0,
+   "nvidia_share_pct_at_die_level": 7.7
+  },
+  "2028": {
+   "capacity_k_mode": 2040,
+   "blackwell_packages_m": 0.56,
+   "nvidia_k_as_counted": 70.0,
+   "nvidia_share_pct_as_counted": 3.5,
+   "nvidia_k_at_die_level": 34.0,
+   "nvidia_share_pct_at_die_level": 1.7
+  }
+ },
+ "ai_wafers_2028_by_vendor": {
+  "basis": "E: plan GW / (the vendor's 2027 facility kW per 3 nm and 2 nm wafer x 1.08)",
+  "kw_per_wafer_2027": {
+   "Nvidia": 19.3,
+   "Google": 21.9,
+   "Amazon": 21.3,
+   "AMD": 54.2,
+   "Other ASICs": 23.7
+  },
+  "by_vendor": {
+   "Nvidia": {
+    "wafers_3nm_2nm_k_low_high": [
+     1410.0,
+     2228.0
+    ],
+    "share_of_ai_need_pct_low_high_plan": [
+     44.8,
+     56.2
+    ]
+   },
+   "Google": {
+    "wafers_3nm_2nm_k_low_high": [
+     787.0,
+     787.0
+    ],
+    "share_of_ai_need_pct_low_high_plan": [
+     25.0,
+     19.9
+    ]
+   },
+   "Amazon": {
+    "wafers_3nm_2nm_k_low_high": [
+     496.0,
+     496.0
+    ],
+    "share_of_ai_need_pct_low_high_plan": [
+     15.8,
+     12.5
+    ]
+   },
+   "AMD": {
+    "wafers_3nm_2nm_k_low_high": [
+     162.0,
+     162.0
+    ],
+    "share_of_ai_need_pct_low_high_plan": [
+     5.2,
+     4.1
+    ]
+   },
+   "Other ASICs": {
+    "wafers_3nm_2nm_k_low_high": [
+     289.0,
+     289.0
+    ],
+    "share_of_ai_need_pct_low_high_plan": [
+     9.2,
+     7.3
+    ]
+   }
+  },
+  "need_total_k_low_high": [
+   3145.0,
+   3963.0
+  ],
+  "ai_wafers_3nm_2nm_k_p10_p50_p90": [
+   2590.0,
+   2744.0,
+   2913.0
+  ],
+  "supply_over_need_low_high_plan": [
+   0.87,
+   0.69
+  ]
+ },
+ "chips_and_power": {
+  "2026": {
+   "basis": "the tracker's count (Epoch), with our fill for the ASICs it does not list",
+   "by_vendor": {
+    "Nvidia": {
+     "packages_m": 6.51,
+     "kw_per_package": 1.43,
+     "chip_gw": 9.28,
+     "facility_gw": 17.63
+    },
+    "Google": {
+     "packages_m": 3.21,
+     "kw_per_package": 0.93,
+     "chip_gw": 2.98,
+     "facility_gw": 5.65
+    },
+    "Amazon": {
+     "packages_m": 1.81,
+     "kw_per_package": 0.59,
+     "chip_gw": 1.06,
+     "facility_gw": 2.02
+    },
+    "AMD": {
+     "packages_m": 0.64,
+     "kw_per_package": 1.47,
+     "chip_gw": 0.94,
+     "facility_gw": 1.78
+    },
+    "Other ASICs": {
+     "packages_m": 0.5,
+     "kw_per_package": 0.9,
+     "chip_gw": 0.45,
+     "facility_gw": 0.86
+    }
+   },
+   "total": {
+    "packages_m": 12.66,
+    "chip_gw": 14.7,
+    "facility_gw": 27.93
+   }
+  },
+  "2027": {
+   "basis": "the vendors' plans, P50 of each; the P50s do not add exactly to the P50 of the total",
+   "by_vendor": {
+    "Nvidia": {
+     "packages_m": 7.86,
+     "kw_per_package": 1.92,
+     "chip_gw": 15.1,
+     "facility_gw": 28.19
+    },
+    "Google": {
+     "packages_m": 5.05,
+     "kw_per_package": 1.04,
+     "chip_gw": 5.24,
+     "facility_gw": 9.77
+    },
+    "Amazon": {
+     "packages_m": 3.11,
+     "kw_per_package": 0.81,
+     "chip_gw": 2.53,
+     "facility_gw": 4.72
+    },
+    "AMD": {
+     "packages_m": 0.94,
+     "kw_per_package": 2.07,
+     "chip_gw": 1.95,
+     "facility_gw": 3.63
+    },
+    "Other ASICs": {
+     "packages_m": 1.68,
+     "kw_per_package": 1.16,
+     "chip_gw": 1.95,
+     "facility_gw": 3.63
+    }
+   },
+   "total": {
+    "packages_m_p10_p50_p90": [
+     17.32,
+     18.72,
+     20.21
+    ],
+    "facility_gw_p10_p50_p90": [
+     46.04,
+     50.07,
+     54.52
+    ]
+   }
+  },
+  "2028": {
+   "basis": "brokers' unit forecasts where we have them, else our estimate; a check, not a plan",
+   "by_vendor": {
+    "Nvidia": {
+     "packages_m_low_high": [
+      6.2,
+      9.8
+     ],
+     "kw_per_package": 2.5,
+     "facility_gw_low_high": [
+      29.5,
+      46.6
+     ]
+    },
+    "Google": {
+     "packages_m_low_high": [
+      7.0,
+      7.0
+     ],
+     "kw_per_package": 1.4,
+     "facility_gw_low_high": [
+      18.6,
+      18.6
+     ]
+    },
+    "Amazon": {
+     "packages_m_low_high": [
+      5.0,
+      5.0
+     ],
+     "kw_per_package": 1.2,
+     "facility_gw_low_high": [
+      11.4,
+      11.4
+     ]
+    },
+    "AMD": {
+     "packages_m_low_high": [
+      2.0,
+      2.0
+     ],
+     "kw_per_package": 2.5,
+     "facility_gw_low_high": [
+      9.5,
+      9.5
+     ]
+    },
+    "Other ASICs": {
+     "packages_m_low_high": [
+      3.0,
+      3.0
+     ],
+     "kw_per_package": 1.3,
+     "facility_gw_low_high": [
+      7.4,
+      7.4
+     ]
+    }
+   },
+   "total": {
+    "packages_m_low_high": [
+     23.2,
+     26.8
+    ],
+    "facility_gw_low_high": [
+     76.4,
+     93.5
+    ]
+   }
+  }
+ },
+ "from_wafers_to_power": {
+  "2026": {
+   "chips_wanted_facility_gw": 27.93,
+   "packages_m": 12.66,
+   "wafer_limit_as_counted_gw": null,
+   "wafer_note": "no limit: the 3 nm AI wafers were 1.38 times the need of the chips counted",
+   "model_ships_world_gw_p10_p50_p90": [
+    27.5,
+    29.7,
+    32.2
+   ],
+   "model_ships_us_gw_p10_p50_p90": [
+    20.4,
+    22.3,
+    24.3
+   ],
+   "us_power_switched_on_gw_p10_p50_p90": [
+    11.6,
+    14.7,
+    18.8
+   ],
+   "us_power_for_ai_gw_p10_p50_p90": [
+    12.4,
+    16.2,
+    21.1
+   ]
+  },
+  "2027": {
+   "chips_wanted_facility_gw_p10_p50_p90": [
+    46.04,
+    50.07,
+    54.52
+   ],
+   "packages_m_p10_p50_p90": [
+    17.32,
+    18.72,
+    20.21
+   ],
+   "wafer_limit_as_counted_gw_p10_p50_p90": [
+    41.77,
+    46.08,
+    50.59
+   ],
+   "wafer_limit_main_gpu_at_die_level_gw_p10_p50_p90": [
+    46.9,
+    52.24,
+    58.62
+   ],
+   "packages_the_wafers_allow_m_as_counted": 17.2,
+   "p_wafer_limit_below_plan_as_counted": 0.848,
+   "p_wafer_limit_below_plan_at_die_level": 0.301,
+   "model_ships_world_gw_p10_p50_p90": [
+    36.3,
+    41.1,
+    46.2
+   ],
+   "model_ships_us_gw_p10_p50_p90": [
+    24.8,
+    28.6,
+    32.7
+   ],
+   "us_power_switched_on_gw_p10_p50_p90": [
+    21.9,
+    28.8,
+    37.4
+   ],
+   "us_power_for_ai_gw_p10_p50_p90": [
+    24.3,
+    32.1,
+    41.8
+   ]
+  },
+  "2028": {
+   "chips_wanted_facility_gw_low_high": [
+    76.4,
+    93.5
+   ],
+   "packages_m_low_high": [
+    23.2,
+    26.8
+   ],
+   "wafer_limit_as_counted_gw_p10_p50_p90": [
+    54.14,
+    61.92,
+    70.31
+   ],
+   "wafer_limit_main_gpu_at_die_level_gw_p10_p50_p90": [
+    62.6,
+    72.67,
+    83.71
+   ],
+   "packages_the_wafers_allow_m_as_counted_low_high_plan": [
+    17.8,
+    18.8
+   ],
+   "model_ships_world_gw_p10_p50_p90": [
+    37.3,
+    45.9,
+    55.2
+   ],
+   "model_ships_us_gw_p10_p50_p90": [
+    23.1,
+    29.1,
+    35.9
+   ],
+   "us_power_switched_on_gw_p10_p50_p90": [
+    29.6,
+    39.8,
+    52.4
+   ],
+   "us_power_for_ai_gw_p10_p50_p90": [
+    30.8,
+    41.4,
+    54.4
+   ]
+  }
+ },
+ "multiplier_chip_to_facility": 1.9,
+ "cross_checks": {
+  "nvidia_payments_2025": {
+   "nvidia_paid_tsmc_2025_busd": 23.2,
+   "tsmc_revenue_2025_implied_busd": 122.1,
+   "packaging_part_busd_low_mode_high": [
+    5.5,
+    6.7,
+    7.9
+   ],
+   "other_wafers_busd_low_mode_high": [
+    2,
+    3,
+    5
+   ],
+   "left_for_ai_wafers_busd_low_mode_high": [
+    10.3,
+    13.5,
+    15.7
+   ],
+   "price_per_ai_wafer_kusd_average_and_b200": [
+    21.2,
+    26.5
+   ],
+   "ai_wafers_the_payment_buys_k_low_mode_high": [
+    387.0,
+    565.0,
+    742.0
+   ],
+   "morgan_stanley_projection_k": 535,
+   "wafers_the_counted_chips_need_at_die_level_k": 233.0,
+   "price_a_wafer_if_only_the_die_level_wafers_were_bought_kusd": 57.8
+  },
+  "packaging_wafers_by_customer_morgan_stanley": {
+   "2026": {
+    "total_k": 1394,
+    "nvidia_share_pct": 53.4,
+    "nvidia_k": 744.0,
+    "amd_k": 130,
+    "amd_share_pct": 9.3,
+    "broadcom_k": 300,
+    "broadcom_share_pct": 21.5,
+    "ours_k": {
+     "Nvidia": 595,
+     "AMD": 105,
+     "Broadcom": 150
+    }
+   },
+   "2027": {
+    "total_k": 2694,
+    "nvidia_share_pct": 45.6,
+    "nvidia_k": 1228.0,
+    "amd_k": 530,
+    "amd_share_pct": 19.7,
+    "broadcom_k": 484,
+    "broadcom_share_pct": 18.0,
+    "ours_k_p50": {
+     "Nvidia": 884.0,
+     "Google": 447.0,
+     "Amazon": 241.0,
+     "AMD": 142.0,
+     "Other ASICs": 199.0
+    },
+    "nvidia_ms_over_ours": 1.39
+   }
+  }
+ },
+ "other_fabs": [
+  {
+   "fab": "Samsung (Taylor, Texas; 2 nm)",
+   "ai_use": "Tesla's AI5 (split with TSMC) and AI6 chips",
+   "capacity": "contract about 16k wafer starts a month at first; talks of about 40k",
+   "timing": "volume in 2H27",
+   "label": "Fs",
+   "source": "samsung",
+   "in_us_buyer_fleet_2026_2028": "small, from late 2027; these chips are for cars, robots and Tesla's own training"
+  },
+  {
+   "fab": "Intel (18A; 14A later)",
+   "ai_use": "Intel's own CPUs; a first outside 18A customer, not named in our sources",
+   "capacity": "not disclosed",
+   "timing": "outside 14A customers in 2028-2029",
+   "label": "Fs",
+   "source": "intel",
+   "in_us_buyer_fleet_2026_2028": "not material for accelerators; Intel's packaging (EMIB-T) is in the packaging model"
+  },
+  {
+   "fab": "SMIC (7 nm class)",
+   "ai_use": "Huawei Ascend and other Chinese accelerators",
+   "capacity": "45k wafers a month at end-2025, 60k in 2026, 80k in 2027 (SemiAnalysis); 18k AI wafers a month at best by 2027 (Morgan Stanley)",
+   "timing": "now",
+   "label": "Fs",
+   "source": "smic",
+   "in_us_buyer_fleet_2026_2028": "none; these chips stay in China"
+  }
+ ]
+}

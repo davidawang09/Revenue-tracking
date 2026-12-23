@@ -1,0 +1,99 @@
+{
+  "_about": "WP134 (2026-12-23): wafer capacity by process node, who uses each node, and the chips and power that follow, 2026-2028. New facts are here; capacity for 3 nm and 2 nm, units, packages per wafer and power per chip come from the stored outputs of the logic, accelerator and chain models. Labels: F = fact from a primary source, Fs = fact from a secondary source, E = our estimate. No foundry publishes capacity or customer shares by node; every share here is an estimate.",
+  "_sources": {
+    "tf_3q26": "TrendForce 2026-10-15 (opened): TSMC 3Q26 revenue US$46.72B, +16.2% on the quarter; wafer revenue by node: 2 nm 8% (3% the quarter before), 3 nm 33%, 5 nm 28%, 7 nm 10%; 7 nm and below 79%. https://www.trendforce.com/news/2026/10/15/news-tsmc-3q26-net-profit-surges-68-7-to-record-nt763b-eps-hits-nt29-43-2nm-sales-share-climbs-to-8/",
+    "tf_n3_sep7": "TrendForce 2026-09-07 (opened): 2Q26 wafer revenue 5 nm 33%, 3 nm 30% (25% in 1Q26); 3 nm starts 150k a month in 1H26 and 180k by early 4Q26; 2 nm plus 3 nm above 400k a month by 2028; A16 for the first HPC customers. https://www.trendforce.com/news/2026/09/07/news-tsmcs-3nm-reportedly-to-overtake-5nm-as-top-revenue-node-in-2h26-output-value-could-top-nt400b/",
+    "sa_apple": "SemiAnalysis, Apple and TSMC, January 2026 (opened, free part): Apple spent $24B at TSMC in 2025, 20% of revenue; Apple's wafer demand 130k a month in 2025 (all nodes); HPC 58% and smartphones 29% of TSMC revenue in 4Q25; advanced packaging 10%+ of revenue in 2025; Nvidia to use more N3 wafers than Apple by 4Q27; Apple's share of N2 (N2 plus A16) falls to 48%, from near 100% at the N3 launch; A16 is built for HPC and phones skip it. https://newsletter.semianalysis.com/p/apple-tsmc-the-partnership-that-built",
+    "sa_silicon": "As in logic_inputs.json: AI just under 60% of N3 output in 2026 and 86% in 2027; 437k smartphone N3 wafers in 2026.",
+    "tpu_customers": "TechPowerUp citing Taiwanese media (search summary): Nvidia 19% of TSMC's 2025 revenue (US$23.2B), up from 12%; Apple 17%, down from 22%. https://www.techpowerup.com/346835/nvidia-beats-apple-to-become-tsmcs-largest-customer",
+    "mr_2026e": "MacRumors 2026-01-28 citing analyst estimates (search summary): Nvidia about $33B (22%) of TSMC's 2026 revenue, Apple about $27B (18%). https://www.macrumors.com/2026/01/28/nvidia-replaces-apple-as-biggest-tsmc-customer/",
+    "tom_77pct": "As in die_build_inputs.json: Morgan Stanley's February 2025 projection for 2025: AI wafers 688k worth $14.57B; Nvidia 535k (77%); B200 220k worth $5.84B; Google 10%, AWS 7%, AMD 3%.",
+    "ms_cowos": "Morgan Stanley via trade press (search summaries): CoWoS demand 1.394M wafers in 2026 and 2.694M in 2027; Nvidia 53.4% in 2026 and 45.6% in 2027; AMD about 130k in 2026 and 530k in 2027 (with server CPUs); Broadcom 300k in 2026 and 484k in 2027 in one report (240k+ in 2026 in another). https://finance.technews.tw/2026/11/27/nvidias-share-of-tsmcs-cowos-capacity-is-set-to-decrease/ https://www.digitalcitizen.life/amd-cowos-demand-could-surge-in-2027-as-epyc-venice-and-mi400-ramp-up/ https://www.kucoin.com/news/flash/morgan-stanley-report-cowos-demand-to-double-by-2027-amd-and-asics-drive-ai-chip-growth",
+    "prices": "Wafer prices (search summaries of TrendForce, Tom's Hardware and DigiTimes reports): 3 nm about $19,500-20,000 before increases; 2 nm about $30,000; A16 about $45,000; 5 nm about $16,000; increases of 5-10% on advanced nodes in 2026 and up to 10% from January 2027. https://www.trendforce.com/news/2025/09/05/news-tsmc-to-implement-a-significant-price-hike/ https://www.tomshardware.com/tech-industry/semiconductors/tsmc-to-reportedly-raise-quotes-on-advanced-process-nodes-by-up-to-10-percent-next-year-to-pay-for-new-fabs",
+    "n2_customers": "Search summaries: Apple took almost half of the first 2 nm capacity (MacRumors, August 2025); Counterpoint (March 2026): Apple may not get enough N2 in 2026 because other customers adopt it sooner; AMD server CPUs and accelerator tiles, Qualcomm and MediaTek phone chips on N2; N2 near 100k a month at end-2026, 120k in a later report. https://www.macrumors.com/2025/08/28/apple-tsmc-2nm-production-iphone-18/ https://counterpointresearch.com/cn/reports/Apple-N2-Position-in-TSMC-Under-Pressure https://www.techpowerup.com/353153/tsmc-to-scale-2-nm-production-to-120-000-wafers-per-month-by-the-end-of-2026",
+    "samsung": "Search summaries (Tom's Hardware, TrendForce 2026-09-09 and 2026-07-13): Samsung's Taylor fab: Tesla's contract about 16,000 wafer starts a month at first, talks of about 40,000; volume in 2H27; the AI5 chip split with TSMC, AI6 at Samsung; 2 nm yield reported at 55-60%. https://www.trendforce.com/news/2026/09/09/news-samsung-taylor-fab-reportedly-fully-booked-for-2nm-before-operations-begin-fab-2-preparations-accelerate/ https://www.trendforce.com/news/2026/07/13/news-samsung-reportedly-completes-tesla-ai5-tape-out-paving-the-way-for-2nm-ramp-at-taylor-fab/",
+    "intel": "Search summaries: Intel 18A in volume, first outside customer signed, volumes not disclosed; outside customers for 14A expected in 2028-2029. https://newsroom.intel.com/intel-foundry/intel-foundry-gathers-customers-partners-outlines-priorities",
+    "smic": "Search summaries: SemiAnalysis: SMIC's 7 nm-and-below capacity 45k wafers a month at end-2025, 60k in 2026, 80k in 2027; Morgan Stanley: 18k AI wafers a month at best by 2027, yield 30% rising to 70%. https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp https://www.tomshardware.com/tech-industry/artificial-intelligence/chinas-chip-champions-ramp-up-production-of-ai-accelerators-at-domestic-fabs-but-hbm-and-fab-production-capacity-are-towering-bottlenecks",
+    "epoch_euv": "Epoch AI data insight (opened): Nvidia's AI chips used 6-9% of world EUV capacity in 2026; its logic-yield range for Nvidia's large dies is 44-93%, counting dies with a defect that are still sold. https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+  },
+  "n5_family_kwpm": {
+    "_note": "5 nm and 4 nm family, wafers a month. No capacity report was found. The 2026 value is output implied by revenue by node and wafer price (revenue_check): about 200k a month at $19k a wafer, about 185k if Nvidia's wafers cost $26.5k. 2027 and 2028 assume slow conversion of tools to 3 nm (our assumption; no source).",
+    "2026": {"range": [150, 190, 230], "label": "E"},
+    "2027": {"range": [140, 180, 220], "label": "E"},
+    "2028": {"range": [120, 170, 220], "label": "E"}
+  },
+  "revenue_check": {
+    "wafer_share_of_revenue": {"value": 0.87, "label": "E", "basis": "sa_apple: advanced packaging 10%+ of revenue; masks and other a few points more"},
+    "quarters": {
+      "2Q26": {"revenue_busd": 40.21, "label": "F (3Q26 revenue over 1.162)", "node_share": {"N2": 0.03, "N3": 0.30, "N5": 0.33}},
+      "3Q26": {"revenue_busd": 46.72, "label": "F", "node_share": {"N2": 0.08, "N3": 0.33, "N5": 0.28, "N7": 0.10}}
+    },
+    "price_per_wafer_kusd": {
+      "N2": {"range": [28, 30, 32], "label": "Fs"},
+      "N3": {"range": [20, 23, 27], "label": "Fs/E", "basis": "about $20k before the 2026 increase; AI parts and rush lots cost more"},
+      "N5": {"range": [16, 19, 26.5], "label": "Fs/E", "basis": "about $16k base; Morgan Stanley's 2025 figures give $26.5k for the B200 wafer"},
+      "N7": {"range": [9, 10, 11], "label": "E"}
+    },
+    "reported_starts_kwpm": {"N3": {"2Q26": 150, "3Q26": 165}, "N2": {"2Q26": 55, "3Q26": 70}, "label": "Fs", "basis": "tf_n3_sep7 and the anchors in logic_inputs.json; 3Q26 is the middle of the 1H26 and early-4Q26 values"}
+  },
+  "starts_basis_2026": {
+    "_note": "A chip that ships in a year uses wafers started some months before. Wafers started in calendar 2026 = the part of the 2026 need started in 2026 plus the part of the 2027 need started before January 2027.",
+    "share_of_2027_need_started_in_2026": {"range": [0.25, 0.29, 0.33], "label": "E", "basis": "4 months of lag: even shipments through 2027 give 0.33; a ramp through the year gives less"}
+  },
+  "n3_smartphone_k_wafers_2026": {"value": 437, "label": "F", "basis": "sa_silicon"},
+  "apple": {
+    "n2_share_at_launch": {"value": 0.48, "label": "Fs", "basis": "sa_apple (SemiAnalysis's model)"},
+    "wafers_kwpm_2025_all_nodes": {"value": 130, "label": "Fs", "basis": "sa_apple"},
+    "share_of_apple_wafers_on_n2": {
+      "_note": "Apple's 2 nm share after 2026 is not published. We hold Apple's total demand at the 2025 level (130k wafers a month on all nodes) and assume the part of it that sits on 2 nm. The 2026 launch year works out at 24% (368k of 1,560k).",
+      "2027": {"range": [0.30, 0.38, 0.46], "label": "E"},
+      "2028": {"range": [0.36, 0.45, 0.55], "label": "E"}
+    },
+    "spend_busd_2025": {"value": 24, "label": "Fs", "basis": "sa_apple"}
+  },
+  "customer_revenue": {
+    "nvidia_2025_busd": {"value": 23.2, "label": "Fs", "basis": "tpu_customers"},
+    "nvidia_2025_share": {"value": 0.19, "label": "Fs", "basis": "tpu_customers"},
+    "apple_2025_share": {"value": 0.17, "label": "Fs", "basis": "tpu_customers (sa_apple says 20%)"},
+    "nvidia_2026e_busd": {"value": 33, "label": "Fs", "basis": "mr_2026e (an estimate from early 2026)"},
+    "apple_2026e_busd": {"value": 27, "label": "Fs", "basis": "mr_2026e"}
+  },
+  "ms_2025": {"nvidia_k_wafers": 535, "ai_total_k_wafers": 688, "ai_total_busd": 14.57, "b200_k_wafers": 220, "b200_busd": 5.84, "tpu_v6_k_wafers": 85, "trainium2_k_wafers": 30, "label": "Fs", "basis": "tom_77pct"},
+  "packaging_share_of_revenue_2025": {"value": 0.10, "label": "Fs", "basis": "sa_apple: 10%+"},
+  "nvidia_other_tsmc_spend_busd_2025": {"range": [2, 3, 5], "label": "E", "basis": "wafers for gaming GPUs, networking chips and CPUs"},
+  "nvidia_share_of_packaging_2025": {"range": [0.45, 0.55, 0.65], "label": "E", "basis": "ms_cowos gives 53.4% of CoWoS for 2026"},
+  "cowos_ms": {
+    "2026": {"total_k": 1394, "nvidia_share": 0.534, "amd_k": 130, "broadcom_k": 300},
+    "2027": {"total_k": 2694, "nvidia_share": 0.456, "amd_k": 530, "broadcom_k": 484},
+    "label": "Fs", "basis": "ms_cowos"
+  },
+  "tracker_products_2026": {
+    "_note": "Where each tracker product of 2026 is made. ppw_key and attach are keys or groups of logic_inputs.json; n5_ppw is packages per 5/4 nm wafer where we have a basis.",
+    "Nvidia B200": {"vendor": "Nvidia", "node": "N4", "ppw_key": "B200/B300", "attach": "nvidia_n4"},
+    "Nvidia B300": {"vendor": "Nvidia", "node": "N4", "ppw_key": "B200/B300", "attach": "nvidia_n4"},
+    "Nvidia H100/H200": {"vendor": "Nvidia", "node": "N4", "single_die": true},
+    "Nvidia R200": {"vendor": "Nvidia", "node": "N3", "ppw_key": "R200", "attach": "nvidia_n3"},
+    "Google TPU v7": {"vendor": "Google", "node": "N3", "ppw_key": "TPU v7", "attach": "google"},
+    "Google TPU v8i": {"vendor": "Google", "node": "N3", "ppw_key": "TPU 8i", "attach": "google"},
+    "Google TPU v6e": {"vendor": "Google", "node": "N4", "n5_ppw_from": ["tpu_v6_k_wafers", "Google TPU v6e"], "attach": "google"},
+    "Amazon Trainium3": {"vendor": "Amazon", "node": "N3", "ppw_key": "Trainium3", "attach": "amazon"},
+    "Amazon Trainium2": {"vendor": "Amazon", "node": "N4", "n5_ppw_from": ["trainium2_k_wafers", "Amazon Trainium2"], "attach": "amazon"},
+    "AMD MI355X": {"vendor": "AMD", "node": "N3", "ppw_key": "MI355X", "attach": "amd"},
+    "AMD MI350X": {"vendor": "AMD", "node": "N3", "ppw_key": "MI355X", "attach": "amd"},
+    "AMD Instinct MI450": {"vendor": "AMD", "node": "N3", "ppw_key": "MI450-series N3 part", "n2_ppw_key": "MI450-series N2 part", "attach": "amd"},
+    "AMD MI300X": {"vendor": "AMD", "node": "N4", "n5_ppw": 50, "attach": "amd", "n5_ppw_label": "E: eight small compute dies a package, as for MI355X in logic_inputs.json"},
+    "AMD MI325X": {"vendor": "AMD", "node": "N4", "n5_ppw": 50, "attach": "amd", "n5_ppw_label": "E: as MI300X"}
+  },
+  "design_house": {
+    "_note": "Who designs the custom chips, for the Broadcom view. Basis: the Other ASICs block of plans_2027.json (MTIA through Broadcom; OpenAI and two more XPU customers at Broadcom). All of Google's TPUs are counted at Broadcom; MediaTek's part (20k packaging wafers booked for 2026, against 300k for Broadcom) is not split out.",
+    "Broadcom": {"vendors": ["Google"], "other_asic_products": ["MTIA 400/500", "OpenAI and other XPUs"]},
+    "Amazon (own design, with Alchip and Marvell)": {"vendors": ["Amazon"], "other_asic_products": []},
+    "Microsoft (Maia)": {"vendors": [], "other_asic_products": ["Maia 200/300"]},
+    "label": "E"
+  },
+  "other_fabs": [
+    {"fab": "Samsung (Taylor, Texas; 2 nm)", "ai_use": "Tesla's AI5 (split with TSMC) and AI6 chips", "capacity": "contract about 16k wafer starts a month at first; talks of about 40k", "timing": "volume in 2H27", "label": "Fs", "source": "samsung", "in_us_buyer_fleet_2026_2028": "small, from late 2027; these chips are for cars, robots and Tesla's own training"},
+    {"fab": "Intel (18A; 14A later)", "ai_use": "Intel's own CPUs; a first outside 18A customer, not named in our sources", "capacity": "not disclosed", "timing": "outside 14A customers in 2028-2029", "label": "Fs", "source": "intel", "in_us_buyer_fleet_2026_2028": "not material for accelerators; Intel's packaging (EMIB-T) is in the packaging model"},
+    {"fab": "SMIC (7 nm class)", "ai_use": "Huawei Ascend and other Chinese accelerators", "capacity": "45k wafers a month at end-2025, 60k in 2026, 80k in 2027 (SemiAnalysis); 18k AI wafers a month at best by 2027 (Morgan Stanley)", "timing": "now", "label": "Fs", "source": "smic", "in_us_buyer_fleet_2026_2028": "none; these chips stay in China"}
+  ]
+}

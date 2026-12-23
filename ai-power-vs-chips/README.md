@@ -4754,6 +4754,157 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Wafer capacity by node and customer, chips and power (WP134; 2026-12-23)
+
+Result [E]/[I]: the call does not change. This package sets out the
+logic row by process node and by customer for 2026 to 2028, and carries
+it through to chips and power. It reads the stored outputs of the logic,
+accelerator and chain models and adds new facts on revenue by node,
+Apple's share, customer payments, packaging by customer and other fabs.
+No model reads it. No foundry publishes capacity or customer shares by
+node, so every share here is an estimate set against published totals.
+
+Capacity (TSMC, thousand wafers a year; the rate is k wafers a month):
+
+| Node | 2026 | 2027 | 2028 | Rate | Label |
+|---|---|---|---|---|---|
+| 2 nm | 766 (736-797) | 1,529 (1,456-1,591) | 2,684 (2,450-2,907) | 94 / 181 / 260 in December | Fs/E |
+| 3 nm | 1,873 (1,851-1,893) | 2,491 (2,435-2,543) | 2,857 (2,731-2,991) | 185 / 222 / 251 in December | Fs/E |
+| 5/4 nm | 2,280 (1,800-2,760) | 2,160 (1,680-2,640) | 2,040 (1,440-2,640) | 190 / 180 / 170, year average | E |
+
+The 3 nm and 2 nm rows are the logic model's (reported capacity). The
+5/4 nm row is new and is the weakest number here: no capacity report
+was found, so it is output implied by revenue by node (33% of wafer
+revenue in 2Q26 and 28% in 3Q26 [F through TrendForce]) and a price of
+$16k to $26.5k a wafer. The same check on 3 nm gives $23.3k and $27.1k
+of revenue for each reported wafer start in 2Q26 and 3Q26, against list
+prices near $20k: the node runs full. On 2 nm, revenue implies 144k
+starts in the first half of 2026 against 330k of reported capacity
+(0.44). The node was in ramp, so the 2026 figure above is capacity and
+output was lower. The A16 node is inside the 2 nm row for 2028.
+
+Who uses each node (share of the node's wafers):
+
+| Node and user | 2026 | 2027 | 2028 |
+|---|---|---|---|
+| 3 nm: AI, wafers started in the year | 57.1% | 82.4% | 87.4% |
+| 3 nm: smartphones | 23.3% [F] | with the next row | with the next row |
+| 3 nm: PCs and other | 19.6% | 17.6% | 12.6% |
+| 2 nm: Apple | 48.0% [Fs] | 38.8% (30.6-46.9%) [E] | 26.2% (20.9-32.0%) [E] |
+| 2 nm: AI accelerators | 0.9% | 3.4% | 13.7% |
+| 2 nm: other phone chips, PC chips, server CPUs | 51.1% | 57.8% | 60.1% |
+| 5/4 nm: Nvidia, as counted | 32.2% | 16.0% | 3.5% |
+| 5/4 nm: Nvidia, at die level | 15.8% | 7.7% | 1.7% |
+
+Nvidia has no 2 nm wafers in 2026 or 2027 in the model: Blackwell is on
+4 nm and the main 2027 GPU is on 3 nm. Reports put its 2028 GPU on the
+A16 node. The AI users of 2 nm in 2027 are AMD (32k wafers) and Amazon
+(19k). Apple's 48% is SemiAnalysis's model figure for the node; trade
+press said that Apple took almost half of the first capacity. After
+2026 Apple's share is our estimate: its total demand held at 130k
+wafers a month on all nodes [Fs], with 38% of that on 2 nm in 2027 and
+45% in 2028 [E]. Even with every Apple wafer on 2 nm, Apple could not
+hold more than 58.1% of the 2028 capacity.
+
+3 nm wafers that the year's AI chips need, as counted (thousand wafers;
+share of the node):
+
+| Vendor | 2026 | 2027 |
+|---|---|---|
+| Nvidia | 132 (7.0%) | 1,085 (43.6%) |
+| Google | 248 (13.2%) | 446 (17.9%) |
+| Amazon | 70 (3.7%) | 203 (8.1%) |
+| AMD | 18 (1.0%) | 35 (1.4%) |
+| Other ASICs | 44 (2.3%) | 153 (6.1%) |
+| Total | 512 (27.3%) | 1,922 (77.2%) |
+| Broadcom's part (Google, Meta, OpenAI, other XPUs) | 284 (15.2%) | 570 (22.9%) |
+| Nvidia at the die-level conversion | 92 (4.9%) | 705 (28.3%) |
+
+Each share is rounded from its own value, so a column can differ from
+its total by 0.1. The 2027 total is the sum of the vendors' P50s; the
+logic model's P50 of the total is 1,928. The 2026 shares look small
+against AI's 57.1% for two reasons. First, a chip uses wafers started
+months before: by wafers started in calendar 2026, Nvidia is at 356k to
+443k (19.0% to 23.6% of the node) [E]. Second, the AI wafers that fed
+2026 were 1.38 times the need of the chips counted. The Broadcom row
+counts all of Google's TPUs at Broadcom; MediaTek's part is not split
+out (20k packaging wafers booked for 2026 against Broadcom's 300k).
+
+2028 [E]: each vendor's plan over its 2027 power per wafer. Nvidia
+needs 1,410k to 2,228k wafers (44.8% of the AI need at its low plan,
+56.2% at its high plan), Google 787k (25.0% or 19.9%), Amazon 496k, AMD
+162k, other ASICs 289k. The total is 3,145k to 3,963k against 2,744k
+(2,590k-2,913k) AI wafers in the model: 0.87 to 0.69 of the need.
+
+Chips and power:
+
+| Item | 2026 | 2027 | 2028 |
+|---|---|---|---|
+| Packages, M (counted; plans; forecasts) | 12.66 | 18.72 (17.32-20.21) | 23.2-26.8 |
+| Facility GW that those chips need | 27.93 | 50.07 (46.04-54.52) | 76.4-93.5 |
+| GW the wafers allow, as counted | no limit | 46.08 (41.77-50.59) | 61.92 (54.14-70.31) |
+| GW the wafers allow, main 2027 GPU at die level | | 52.24 (46.9-58.62) | 72.67 (62.6-83.71) |
+| GW the model ships, world | 29.7 (27.5-32.2) | 41.1 (36.3-46.2) | 45.9 (37.3-55.2) |
+| GW the model ships to US sites | 22.3 (20.4-24.3) | 28.6 (24.8-32.7) | 29.1 (23.1-35.9) |
+| US power switched on in the year, GW | 14.7 (11.6-18.8) | 28.8 (21.9-37.4) | 39.8 (29.6-52.4) |
+
+`node_allocation.md` gives the same by vendor: packages, chip kW a
+package and facility GW. Chip power a package rises from 1.43 kW (2026)
+to 1.92 kW (2027) for Nvidia and from 0.93 kW to 1.04 kW for Google.
+
+Cross-checks [I]:
+
+- Payments. Nvidia paid TSMC $23.2B in 2025 [Fs]. Less packaging and
+  other wafers [E], $13.5B ($10.3B-$15.7B) is left for AI wafers. At
+  Morgan Stanley's 2025 prices ($21.2k to $26.5k a wafer) that buys
+  565k wafers (387k-742k). Morgan Stanley projected 535k. The chips
+  that the tracker counted in 2025 need only 233k at the die-level
+  conversion, which would mean $57.8k a wafer. So the wafers were
+  bought. The gap between the die-level figure and the counted ratio
+  (WP133) sits between the wafer and the counted chip (timing, stock,
+  yield or the count), not in the wafer count.
+- Packaging. Morgan Stanley's packaging wafers for Nvidia in 2027
+  (1,228k, 45.6% of 2,694k) are 1.39 times the wafers that our Nvidia
+  plan needs (884k). Either Nvidia's plan is larger than ours or its
+  packages take more area. For Broadcom they give 484k against our 447k
+  for Google alone. For AMD they give 530k against our 142k; their
+  figure counts server CPUs.
+
+Other fabs. Samsung's Taylor fab (2 nm) holds a contract of about 16k
+wafer starts a month for Tesla's chips, with volume in the second half
+of 2027 [Fs]; that is small and late for the 2026-2028 fleet. Intel's
+18A is in volume for its own CPUs; a first outside customer is signed
+and outside 14A customers are expected in 2028-2029 [Fs]; no
+accelerator volume was found. SMIC's 7 nm-class lines (45k wafers a
+month at end-2025, 60k in 2026, 80k in 2027 [Fs]) serve Chinese
+accelerators that stay in China. So TSMC makes almost all the logic for
+the fleet that US buyers install in these years.
+
+Limits. Capacity and shares rest on TrendForce, SemiAnalysis's free
+pages, trade press and search summaries; TSMC's own pages do not open
+from this environment. The 5/4 nm output, Apple's share after 2026, the
+AI share of 2 nm and the 2028 split are our estimates. The model may
+count system silicon twice for the main 2027 GPU (0.05 wafer a package
+on top of 6.4 packages a wafer); this is not settled here.
+
+Not done: the doc entries; one run of the binding map and the gap model
+with the die-level conversion (still open from WP133); the rebuild
+check after this run-block change.
+
+Files: `supply/node_allocation/build_node_allocation.py`,
+`supply/node_allocation/inputs/node_inputs.json`,
+`supply/node_allocation/out/node_allocation.json` and
+`node_allocation.md`; `catalog/registry.json` (asset
+`node_allocation`).
+
+Run:
+
+```
+python3 -I supply/node_allocation/build_node_allocation.py . supply/node_allocation/out
+```
+
+Sources: https://www.trendforce.com/news/2026/10/15/news-tsmc-3q26-net-profit-surges-68-7-to-record-nt763b-eps-hits-nt29-43-2nm-sales-share-climbs-to-8/ ; https://www.trendforce.com/news/2026/09/07/news-tsmcs-3nm-reportedly-to-overtake-5nm-as-top-revenue-node-in-2h26-output-value-could-top-nt400b/ ; https://newsletter.semianalysis.com/p/apple-tsmc-the-partnership-that-built ; https://epoch.ai/data-insights/nvidia-euv-capacity-share (all four opened on 23 December 2026); search summaries of https://www.techpowerup.com/346835/nvidia-beats-apple-to-become-tsmcs-largest-customer ; https://www.macrumors.com/2026/01/28/nvidia-replaces-apple-as-biggest-tsmc-customer/ ; https://www.macrumors.com/2025/08/28/apple-tsmc-2nm-production-iphone-18/ ; https://counterpointresearch.com/cn/reports/Apple-N2-Position-in-TSMC-Under-Pressure ; https://finance.technews.tw/2026/11/27/nvidias-share-of-tsmcs-cowos-capacity-is-set-to-decrease/ ; https://www.digitalcitizen.life/amd-cowos-demand-could-surge-in-2027-as-epyc-venice-and-mi400-ramp-up/ ; https://www.trendforce.com/news/2025/09/05/news-tsmc-to-implement-a-significant-price-hike/ ; https://www.trendforce.com/news/2026/09/09/news-samsung-taylor-fab-reportedly-fully-booked-for-2nm-before-operations-begin-fab-2-preparations-accelerate/ ; https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp ; the full list is in `node_inputs.json`.
+
 ### Die-level build of the logic-wafer step (WP133; 2026-12-23)
 
 Result [E]/[I]: the call does not change. The model turns logic wafers
@@ -16758,6 +16909,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `supply/logic_wafers/run_sensitivity.py` | Workstream 4b sensitivity: 2027 and 2028 logic ceilings under one input change at a time; output `supply/logic_wafers/out/sensitivity.txt` |
 | `supply/logic_wafers/die_build.py` | WP133 die-level build of the logic-wafer step: gross dies per wafer, fab yield, dies per package, packaging yield, against the packages per wafer in the model and the tracker's count per wafer bought; outputs `supply/logic_wafers/out/die_build.json` and `die_build.md` |
 | `supply/logic_wafers/inputs/die_build_inputs.json` | Die areas, dies per package, defect densities, packaging yields and the 2025 wafer counts for the die-level build, each with its source and label |
+| `supply/node_allocation/build_node_allocation.py` | WP134 wafer capacity by node (2 nm, 3 nm, 5/4 nm) and by customer for 2026-2028, with the chips and power that follow: reads the stored logic, accelerator and chain outputs and `node_inputs.json`; revenue-by-node check, 3 nm need by vendor and by design house (as counted and at die level), Apple and AI at 2 nm, Nvidia at 5/4 nm, the 2028 split, chips and power by vendor, payments and packaging cross-checks, other fabs; outputs `supply/node_allocation/out/node_allocation.json` and `node_allocation.md` |
+| `supply/node_allocation/inputs/node_inputs.json` | New facts for the node-by-customer build, each with its source and label: revenue by node, wafer prices, the 5/4 nm output range, Apple's share and wafer demand, customer payments, Morgan Stanley's 2025 wafer counts and packaging split, the product-to-node map, the design-house map, other fabs |
 | `supply/money/build_money.py` | Workstream 4c (Monte Carlo): buyer capex x AI-IT share x platform mix / IT price per facility GW, calibrated to 2026 shipments; physical comparison, Nvidia guide check, funding split, tornado, waterfall, capex cases; (2026-12-18) the `vendor_lens` block: the outlooks of Nvidia, Broadcom and AMD against the money that buyers fund, own generator; (WS21) the `ws21_2029_2030` block: 2029-2030 money by buyer, the growth paths that gap model v4.10 reads, tornado, outside-view checks and the Big-5 funding gap |
 | `supply/money/inputs/money_inputs.json` | Capex by buyer 2026-2028, AI-IT shares, platform mix, prices per GW (Nvidia revenue per GW, custom and AMD cost build-up), each with its source and label; (WS21) the `ws21_2029_2030` block: IG cash-flow and capex/OCF paths, growth ranges by buyer, factor loadings and correlations, share, mix and price steps, outside views, cases and sources |
 | `supply/money/out/money_balance.json` | Output of the money script; `for_chip_model` goes into the 'money' block of `model/inputs/chip_inputs_v4.json`; (WS21) `ws21_2029_2030`, whose `gap_model_cases` feed model v4.10; (2026-12-18) `vendor_lens`, which the reconciliation and the report read and the gap model does not |
@@ -16929,6 +17082,7 @@ python3 -I supply/hbm/build_hbm.py supply/accelerators/out/plan_2027.json supply
 python3 -I supply/logic_wafers/build_logic.py supply/logic_wafers/inputs/logic_inputs.json supply/accelerators/inputs/plans_2027.json supply/accelerators/out/epoch_rollup.json supply/logic_wafers/out/logic_balance.json
 python3 -I supply/logic_wafers/run_sensitivity.py
 python3 -I supply/logic_wafers/die_build.py data/epoch_chips supply/logic_wafers/inputs/die_build_inputs.json supply/logic_wafers/inputs/logic_inputs.json supply/logic_wafers/out/die_build.json
+python3 -I supply/node_allocation/build_node_allocation.py . supply/node_allocation/out
 # Workstream 4 sensitivity (runs chip_inputs_v4.py once per case)
 python3 -I supply/substrates/run_sensitivity.py
 # On-site power equipment (workstreams 7 and 20): feeds the gap model's onsite_ws7 and onsite_tracker_pace cases and,

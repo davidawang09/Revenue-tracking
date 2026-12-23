@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 71,
- "n_files": 416,
+ "n_assets": 72,
+ "n_files": 420,
  "assets": [
   {
    "id": "sites_epoch",
@@ -1421,7 +1421,56 @@
     "supply/logic_wafers/inputs/logic_inputs.json::packages_per_logic_wafer": 16,
     "supply/logic_wafers/inputs/logic_inputs.json::n3_kwpm_anchors": 9
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-23",
+   "access_check": null
+  },
+  {
+   "id": "node_allocation",
+   "ws": "WP134",
+   "title": "Wafer capacity by node and customer, with the chips and power that follow",
+   "side": "chips",
+   "link": "N3/N2 logic",
+   "record": "node (2 nm, 3 nm, 5/4 nm) x year (2026-2028) x user (Apple, other phone, PC and server chips, AI by vendor and by design house): wafers, share of the node, packages, chip and facility power; revenue by node against wafers; payments and packaging cross-checks; other fabs",
+   "count": [
+    "supply/node_allocation/inputs/node_inputs.json::tracker_products_2026",
+    "supply/node_allocation/inputs/node_inputs.json::other_fabs"
+   ],
+   "paths": [
+    "supply/node_allocation/"
+   ],
+   "source": "TrendForce, SemiAnalysis, Epoch AI, Morgan Stanley through trade press; the stored logic, accelerator and chain outputs",
+   "source_type": "press and research extracts",
+   "host": "www.trendforce.com, newsletter.semianalysis.com, epoch.ai; search summaries for the rest",
+   "access": "snippet",
+   "as_of": "2026-12-23",
+   "label": "F2 / E",
+   "gap": "no foundry publishes capacity or customer shares by node; 5/4 nm output is implied by revenue and price; Apple's share after 2026, the AI share of 2 nm and the 2028 split are our estimates",
+   "feeds": "a view of the logic row by node and customer; no model reads it",
+   "files": [
+    {
+     "path": "supply/node_allocation/build_node_allocation.py",
+     "what": "WP134 wafer capacity by node (2 nm, 3 nm, 5/4 nm) and by customer for 2026-2028, with the chips and power that follow: reads the stored logic, accelerator and chain outputs and `node_inputs.json`; revenue-by-node check, 3 nm need by vendor and by design house (as counted and at die level), Apple and AI at 2 nm, Nvidia at 5/4 nm, the 2028 split, chips and power by vendor, payments and packaging cross-checks, other fabs; outputs `supply/node_allocation/out/node_allocation.json` and `node_allocation.md`"
+    },
+    {
+     "path": "supply/node_allocation/inputs/node_inputs.json",
+     "what": "New facts for the node-by-customer build, each with its source and label: revenue by node, wafer prices, the 5/4 nm output range, Apple's share and wafer demand, customer payments, Morgan Stanley's 2025 wafer counts and packaging split, the product-to-node map, the design-house map, other fabs"
+    },
+    {
+     "path": "supply/node_allocation/out/node_allocation.json",
+     "what": null
+    },
+    {
+     "path": "supply/node_allocation/out/node_allocation.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 85809,
+   "record_counts": {
+    "supply/node_allocation/inputs/node_inputs.json::tracker_products_2026": 15,
+    "supply/node_allocation/inputs/node_inputs.json::other_fabs": 3
+   },
+   "last_commit": null,
    "access_check": null
   },
   {
