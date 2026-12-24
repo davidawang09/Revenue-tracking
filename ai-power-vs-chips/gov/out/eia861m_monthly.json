@@ -1,0 +1,324 @@
+{
+ "_about": "EIA-861M month on month (WP136; gov/eia861m_monthly.py): the file with 2026-10 against the stored reading to 2026-09. MW are average load (MWh / hours), the sum of the states' whole MW, as gov/eia861m_states.py stores them. Preliminary data, not adjusted for weather. No model input reads this file.",
+ "label": "F for EIA's preliminary monthly sales; E for our windows and our reading",
+ "source": {
+  "url": "https://www.eia.gov/electricity/data/eia861m/",
+  "what": "EIA, Form EIA-861M, monthly sales to ultimate customers by state and sector (preliminary). Data to October 2026.",
+  "label": "F"
+ },
+ "files": {
+  "old": {
+   "latest_month": "2026-09",
+   "stored_output": "gov/out/eia861m_states.json"
+  },
+  "new": {
+   "latest_month": "2026-10",
+   "url": "https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx",
+   "downloaded": "2026-12-24"
+  }
+ },
+ "states_read": 51,
+ "us_now": {
+  "window_end": "2026-10",
+  "commercial": {
+   "avg_mw": 177630,
+   "year_before_avg_mw": 170452,
+   "gain_mw": 7178,
+   "gain_gw": 7.18
+  },
+  "industrial_gain_mw": 394,
+  "growth_share_12_months": {
+   "commercial": 0.042,
+   "industrial": 0.003,
+   "residential": 0.024
+  }
+ },
+ "us_stored_reading": {
+  "window_end": "2026-09",
+  "commercial": {
+   "avg_mw": 176864,
+   "year_before_avg_mw": 169909,
+   "gain_mw": 6955,
+   "gain_gw": 6.96
+  }
+ },
+ "windows": [
+  {
+   "window_end": "2025-11",
+   "commercial": {
+    "avg_mw": 170858,
+    "year_before_avg_mw": 164541,
+    "gain_mw": 6317,
+    "gain_gw": 6.32
+   },
+   "industrial_gain_mw": 2339
+  },
+  {
+   "window_end": "2025-12",
+   "commercial": {
+    "avg_mw": 171612,
+    "year_before_avg_mw": 165179,
+    "gain_mw": 6433,
+    "gain_gw": 6.43
+   },
+   "industrial_gain_mw": 2104
+  },
+  {
+   "window_end": "2026-01",
+   "commercial": {
+    "avg_mw": 171752,
+    "year_before_avg_mw": 165970,
+    "gain_mw": 5782,
+    "gain_gw": 5.78
+   },
+   "industrial_gain_mw": 1801
+  },
+  {
+   "window_end": "2026-02",
+   "commercial": {
+    "avg_mw": 172112,
+    "year_before_avg_mw": 166856,
+    "gain_mw": 5256,
+    "gain_gw": 5.26
+   },
+   "industrial_gain_mw": 1250
+  },
+  {
+   "window_end": "2026-03",
+   "commercial": {
+    "avg_mw": 172642,
+    "year_before_avg_mw": 167286,
+    "gain_mw": 5356,
+    "gain_gw": 5.36
+   },
+   "industrial_gain_mw": 1457
+  },
+  {
+   "window_end": "2026-04",
+   "commercial": {
+    "avg_mw": 173240,
+    "year_before_avg_mw": 167766,
+    "gain_mw": 5474,
+    "gain_gw": 5.47
+   },
+   "industrial_gain_mw": 1214
+  },
+  {
+   "window_end": "2026-05",
+   "commercial": {
+    "avg_mw": 173633,
+    "year_before_avg_mw": 168108,
+    "gain_mw": 5525,
+    "gain_gw": 5.53
+   },
+   "industrial_gain_mw": 1363
+  },
+  {
+   "window_end": "2026-06",
+   "commercial": {
+    "avg_mw": 174011,
+    "year_before_avg_mw": 168548,
+    "gain_mw": 5463,
+    "gain_gw": 5.46
+   },
+   "industrial_gain_mw": 1250
+  },
+  {
+   "window_end": "2026-07",
+   "commercial": {
+    "avg_mw": 174613,
+    "year_before_avg_mw": 169200,
+    "gain_mw": 5413,
+    "gain_gw": 5.41
+   },
+   "industrial_gain_mw": 897
+  },
+  {
+   "window_end": "2026-08",
+   "commercial": {
+    "avg_mw": 175448,
+    "year_before_avg_mw": 169506,
+    "gain_mw": 5942,
+    "gain_gw": 5.94
+   },
+   "industrial_gain_mw": 598
+  },
+  {
+   "window_end": "2026-09",
+   "commercial": {
+    "avg_mw": 176864,
+    "year_before_avg_mw": 169909,
+    "gain_mw": 6955,
+    "gain_gw": 6.96
+   },
+   "industrial_gain_mw": 489
+  },
+  {
+   "window_end": "2026-10",
+   "commercial": {
+    "avg_mw": 177630,
+    "year_before_avg_mw": 170452,
+    "gain_mw": 7178,
+    "gain_gw": 7.18
+   },
+   "industrial_gain_mw": 394
+  }
+ ],
+ "newest_month": {
+  "commercial": {
+   "months": [
+    "2026-10"
+   ],
+   "avg_mw": 177938,
+   "year_before_avg_mw": 168921,
+   "gain_mw": 9017,
+   "growth_share": 0.053
+  },
+  "industrial": {
+   "months": [
+    "2026-10"
+   ],
+   "avg_mw": 118805,
+   "year_before_avg_mw": 119408,
+   "gain_mw": -603,
+   "growth_share": -0.005
+  },
+  "residential": {
+   "months": [
+    "2026-10"
+   ],
+   "avg_mw": 149062,
+   "year_before_avg_mw": 144320,
+   "gain_mw": 4742,
+   "growth_share": 0.033
+  }
+ },
+ "newest_three_months": {
+  "commercial": {
+   "months": [
+    "2026-10",
+    "2026-09",
+    "2026-08"
+   ],
+   "avg_mw": 192992,
+   "year_before_avg_mw": 181023,
+   "gain_mw": 11969,
+   "growth_share": 0.066
+  },
+  "industrial": {
+   "months": [
+    "2026-10",
+    "2026-09",
+    "2026-08"
+   ],
+   "avg_mw": 123553,
+   "year_before_avg_mw": 123948,
+   "gain_mw": -395,
+   "growth_share": -0.003
+  },
+  "residential": {
+   "months": [
+    "2026-10",
+    "2026-09",
+    "2026-08"
+   ],
+   "avg_mw": 191776,
+   "year_before_avg_mw": 176481,
+   "gain_mw": 15295,
+   "growth_share": 0.087
+  }
+ },
+ "revisions": {
+  "commercial_cells_changed": 0,
+  "months_with_a_change": [],
+  "net_change_mwh": 0,
+  "gain_to_2026_09_mw": {
+   "old_file": 6955,
+   "new_file": 6955
+  }
+ },
+ "top_states": {
+  "n": 10,
+  "rows": [
+   {
+    "state": "TX",
+    "commercial_gain_mw": 1586,
+    "commercial_gain_mw_a_month_before": 1598,
+    "industrial_gain_mw": -1332
+   },
+   {
+    "state": "OH",
+    "commercial_gain_mw": 983,
+    "commercial_gain_mw_a_month_before": 1005,
+    "industrial_gain_mw": 76
+   },
+   {
+    "state": "AZ",
+    "commercial_gain_mw": 565,
+    "commercial_gain_mw_a_month_before": 519,
+    "industrial_gain_mw": 88
+   },
+   {
+    "state": "VA",
+    "commercial_gain_mw": 497,
+    "commercial_gain_mw_a_month_before": 512,
+    "industrial_gain_mw": -26
+   },
+   {
+    "state": "GA",
+    "commercial_gain_mw": 470,
+    "commercial_gain_mw_a_month_before": 432,
+    "industrial_gain_mw": 20
+   },
+   {
+    "state": "IN",
+    "commercial_gain_mw": 422,
+    "commercial_gain_mw_a_month_before": 423,
+    "industrial_gain_mw": 142
+   },
+   {
+    "state": "NE",
+    "commercial_gain_mw": 332,
+    "commercial_gain_mw_a_month_before": 318,
+    "industrial_gain_mw": 49
+   },
+   {
+    "state": "FL",
+    "commercial_gain_mw": 253,
+    "commercial_gain_mw_a_month_before": 262,
+    "industrial_gain_mw": -55
+   },
+   {
+    "state": "NC",
+    "commercial_gain_mw": 181,
+    "commercial_gain_mw_a_month_before": 164,
+    "industrial_gain_mw": 22
+   },
+   {
+    "state": "MO",
+    "commercial_gain_mw": 173,
+    "commercial_gain_mw_a_month_before": 157,
+    "industrial_gain_mw": 34
+   }
+  ],
+  "sum_commercial_gain_mw": 5462,
+  "share_of_us_gain": 0.761
+ },
+ "reading": {
+  "basis": "[E] The monthly test of the doc (WS10, WS11): a 12-month gain in commercial load of about 8 GW by March 2027 fits 12 GW of 2026 grid hookups; more than 10 GW points to 15 GW or more of hookups (power catches up with chips in 2027); less than 6 GW points to about 9 GW (the government pace: power binds through 2027). The data is raw: no weather adjustment.",
+  "lines_gw": {
+   "toward_power_below": 6.0,
+   "fits_base": 8.0,
+   "toward_grid_catch_up_above": 10.0
+  },
+  "gain_gw": 7.18,
+  "gain_gw_a_month_before": 6.96,
+  "rises_in_the_path": 7,
+  "steps_in_the_path": 11,
+  "verdict": "inside the range: the meters fit the base, and no input moves"
+ },
+ "checks": {
+  "old_file_gives_the_stored_reading": true,
+  "states_sum_to_the_us_gain": true
+ }
+}

@@ -9,7 +9,8 @@ refreshes them); the rest come from supply/trackers/inputs/trackers_inputs.json 
 Usage: python3 -I supply/trackers/build_trackers.py supply/trackers/inputs/trackers_inputs.json supply/trackers/out
 Writes: <out>/trackers.json (trackers, release calendar) and <out>/trackers_table.md (the doc table).
 Reads:  supply/census_imports/out/arrivals_gw.json, supply/turbines/out/turbines_balance.json,
-        gov/out/eia861m_states.json, gov/out/steo_sales.json, supply/transformers/inputs/census_extract.json,
+        gov/out/eia861m_states.json, gov/out/eia861m_monthly.json, gov/out/eia_monthly.json, gov/out/steo_sales.json,
+        supply/transformers/inputs/census_extract.json,
         gov/out/census_dc.json, supply/labor/inputs/labor_inputs.json, supply/labor/out/labor_balance.json.
 """
 import datetime as dt
@@ -73,7 +74,14 @@ def eia860m():
     text += (f". November 2026 inventory: firm plants for the shared grid due by October 2028 {f28['november_list']:.1f} GW "
              f"({f28['october_list']:.1f} GW on the October list); "
              + ("none of the 12-24 month list moved past October 2028" if slip == 0 else f"{slip:.0%} of the 12-24 month list moved past October 2028"))
+    ms = load("gov", "out", "eia861m_monthly.json")   # WP136: the sales file with October against the stored reading
+    c_now, c_old, q3 = ms["us_now"]["commercial"], ms["us_stored_reading"]["commercial"], ms["newest_three_months"]
+    text += (f". October 2026 sales: US commercial load +{c_now['gain_gw']:.2f} GW in the 12 months to October "
+             f"(+{c_old['gain_gw']:.2f} GW to September); in the newest three months commercial sales grew "
+             f"{100 * q3['commercial']['growth_share']:.1f}% on the year and residential sales "
+             f"{100 * q3['residential']['growth_share']:.1f}%, so part of the rise is weather")
     return text, "F; E", {"com_load_growth_gw": [hround(d_prev, 2), hround(d_last, 2)],
+                          "com_load_growth_to_october_2026_gw": c_now["gain_gw"],
                           "grid_gas_planned_gw": [g["2027"]["planned_all_gw"], g["2028"]["planned_all_gw"]],
                           "firm_shared_due_by_october_2028_gw": [f28["october_list"], f28["november_list"]]}
 

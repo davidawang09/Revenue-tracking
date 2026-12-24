@@ -4754,6 +4754,140 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### DOE's proposed rule under EO 14421 and the October meter data (WP136; 2026-12-24)
+
+Result [E]/[I]: the call does not change. This package reads the two releases
+that were still open in the first window of dated tests: DOE's rule under
+EO 14421 and EIA's October 2026 sales by state. No model input moved and no
+world weight moved.
+
+1. DOE's proposed rule [F for the notice; I for the reading]. DOE posted a
+notice of proposed rulemaking on 23 December 2026 ("Securing the United States
+Bulk-Power System", 10 CFR Part 964, 106 pages), one day before the 120-day
+date of the order. What it says:
+
+- It sets up a case-by-case review of transactions. It bans no class of
+  equipment. "Coverage would permit review; it would not itself prohibit the
+  transaction."
+- A covered transaction is a purchase, import, transfer or installation that
+  began after 26 August 2026. It began on the earliest date of a binding
+  written agreement, another enforceable commitment or an irrevocable step.
+  So a contract that was binding by 26 August 2026 is outside the review.
+- A review ends in one of three ways: DOE prohibits the transaction, clears
+  it, or licenses it with conditions (a wind-down or phased compliance is
+  possible). DOE can also act on a defined class of transactions.
+- The notice names no country. It covers a country under a US arms embargo or
+  sanctions regime (22 CFR 126.1), a country that the Secretary of Energy
+  designates, and a person that such a government owns, controls or directs.
+- Transmission at 69 kV or more is in, and local distribution is out. There
+  is no other voltage or capacity limit.
+- Equipment that is already bought or installed is left out; DOE says that it
+  would need a later rule to reach it.
+- DOE did not propose a prohibition without mitigation, mandatory replacement
+  or fixed compliance periods.
+- A review weighs supplier concentration, the supply of substitutes, domestic
+  and allied capacity, lead time, inventory and how hard a replacement is.
+- A closed review gives no safe harbor, and DOE gives no binding advisory
+  opinion.
+- An affected person has 30 days as a rule to answer an initial
+  determination, and a final determination follows within 120 days as a rule.
+- DOE puts the yearly cost for small entities at about $1 million to $439
+  million.
+- Comments run for 60 days after publication in the Federal Register, which
+  DOE intends for 29 December 2026; that is to about 27 February 2027 [E].
+
+Reading [I]. This is the mild side of our test (WS8). A block cannot bite
+before the rule is final, so the 2027 loss in our transformer inputs (half of
+the Chinese-linked supply at a 50% chance) now looks high. A block of a class
+stays possible for 2028. We keep the inputs until the final rule, because the
+stored output bounds the effect: in the draws where 2026 fits, the chance that
+the data-center need passes its largest share of supply is 0.093 in 2027 and
+0.148 in 2028 with no block, against 0.113 and 0.194 with one. The case
+`hv_gear_binds` is not in the base, so no world weight moves. China is on the
+list at 22 CFR 126.1 [I; we did not open that regulation in this run].
+`supply/transformers/inputs/transformers_inputs.json` holds the facts in a new
+record (`lpt_supply.eo14421.proposed_rule_2026_12_23`); no script reads it,
+and the stored output is the same after a re-run.
+
+2. The October meter data [F for the sales; E for the windows and the
+reading]. EIA replaced the EIA-861M sales file on its monthly date; the newest
+month is now October 2026. `gov/eia861m_monthly.py` reads the new file against
+the stored reading to September (`gov/out/eia861m_states.json`). Basis: each
+state's average MW is set to a whole MW (as in the stored script), a US value
+is the exact sum of the 51 states, and a gain is an exact difference. The
+script asserts that the old file gives the stored US values, that both files
+hold 51 states and that the states sum to the US gain.
+
+| US commercial load | To September 2026 | To October 2026 |
+|---|---|---|
+| Average MW, last 12 months | 176,864 | 177,630 |
+| Average MW, the 12 months before | 169,909 | 170,452 |
+| 12-month gain, MW | 6,955 | 7,178 |
+| 12-month gain, GW | 6.96 | 7.18 |
+| Industrial load: 12-month gain, MW | 489 | 394 |
+
+The 12-month gain by window end, in GW: 6.32 (November 2025), 6.43, 5.78,
+5.26, 5.36, 5.47, 5.53, 5.46, 5.41, 5.94, 6.96 (September 2026) and 7.18
+(October). It rose in 7 of the 11 steps. October alone: commercial load 9,017
+MW above October 2025 (growth 0.053), industrial load 603 MW below, and
+residential sales up 0.033. The three months to October: commercial load
+11,969 MW above the year before (0.066), industrial load 395 MW below, and
+residential sales up 0.087. So households grew faster than commercial
+customers, and part of the rise is weather [I]. Over the 12 months, commercial
+sales grew 0.042, residential 0.024 and industrial 0.003. EIA changed none of
+the commercial state-month values of the 36 months to September. Ten states
+hold 5,462 MW of the 7,178 MW (0.761): Texas 1,586, Ohio 983, Arizona 565,
+Virginia 497, Georgia 470, Indiana 422, Nebraska 332, Florida 253, North
+Carolina 181 and Missouri 173.
+
+Reading [E]. The monthly test of the doc: a gain of about 8 GW by March 2027
+fits 12 GW of 2026 grid hookups; more than 10 GW points to 15 GW or more
+(power catches up with chips in 2027); less than 6 GW points to about 9 GW
+(the government pace). 7.18 GW is inside the range, the meters fit the base,
+and no input moves. The data is raw, with no weather adjustment. The stored
+state table, the regional ledger and the hookup lens stay on the September
+data.
+
+3. Housekeeping. The trackers hold both results: the grid-rules row has the
+proposed rule, its publication date (29 December [F]) and the close of
+comments (27 February 2027 [E]), and the EIA row has the October reading
+(`supply/trackers/build_trackers.py` now reads
+`gov/out/eia861m_monthly.json`). The "toward" texts of the EIA row now use the
+doc's test lines (6 and 10 GW; the input said 7). One new chart in the doc's
+supply tab shows the path of the 12-month gain against the three lines (69
+charts in `docgen/charts_manifest.json`), and the release calendar moved to 24
+December. Texts that named 24 December as a date ahead now state the result:
+the signpost row of the summary report, the scheduled-task sentence of the
+database tab, and places in the doc's main and supply tabs. Feed sweep 27 (24
+December) found no other usable item; two new TrendForce items are not read
+(row 154 of WORKPLAN.md). The catalog has 73 assets in 431 files. The run
+block gains two lines (the download of the sales file and
+`gov/eia861m_monthly.py`, after the EIA-860M month-on-month line and before
+the trackers), so the full rebuild check runs on this package's commit.
+Scans on the new exports: the call table has no bad row; the chart scan reads
+69 charts and 2,366 decimal values, with hits only on the three book charts as
+before and no value outside its sources; the edge scan has 1,278 edge shares
+in 79 files and 231 candidate lines (1,277, 78 and 231 before; the new share
+is the October change in industrial load, 0.005 down, which no text shows as
+a percent); the share-move scan finds no move; the past-date scan has 85
+candidates and none that still names the DOE date as a date ahead.
+
+Files: `gov/eia861m_monthly.py`, `gov/inputs/eia861m_monthly.json`,
+`gov/out/eia861m_monthly.json` and `eia861m_monthly.md` (new);
+`supply/trackers/build_trackers.py`, `docgen/gen_summary_report.py`,
+`docgen/gen_db_tab.py` (changed); hand-kept inputs of the trackers and the
+transformer model; the chart manifest and the catalog registry.
+
+```
+mkdir -p data/wp137_eia861m && curl -sSL -o data/wp137_eia861m/sales_revenue.xlsx https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx
+python3 -I gov/eia861m_monthly.py gov/inputs/eia861m_monthly.json gov/out/eia861m_states.json gov/out/eia861m_monthly.json data/gov/eia861m/sales_revenue.xlsx data/wp137_eia861m/sales_revenue.xlsx
+```
+
+Sources:
+https://www.eia.gov/electricity/data/eia861m/ [F] (sales workbook, the copy of 24 December 2026: https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx)
+https://www.energy.gov/newsroom [F]
+https://www.energy.gov/documents/securingtheusbulk-powersystempdf [F] (the notice of proposed rulemaking)
+
 ### EIA's November list, an outside cut of AI server growth, and Texas (WP135; 2026-12-24)
 
 Result [E]/[I]: the call does not change. This package reads the dated releases
@@ -17106,6 +17240,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `gov/eia_region.py` | EIA-860M: planned and recent plants by region, year and technology |
 | `gov/eia_dc.py` | EIA-860M: plants whose names or notes tie them to data centers |
 | `gov/eia861m_states.py` | EIA-861M: load growth by state (average MW, trailing 12 months) |
+| `gov/eia861m_monthly.py` | EIA-861M month on month (WP136): the sales file with October 2026 against the stored reading to September: the 12-month gain in US commercial load for 12 window ends, the newest month and three months by customer class (residential sales as a weather signal), what EIA revised, the 10 states with the largest gains, and the reading against the monthly test |
 | `gov/steo_sales.py` | EIA STEO: retail sales by sector and the implied change in average load |
 | `gov/census_dc.py` | Census C30: data-center construction spending |
 | `gov/pjm_b9b.py` | PJM 2026 load forecast, Table B-9b: large-load adjustments by zone |
@@ -17369,6 +17504,9 @@ python3 -I gov/eia_pipeline.py gov/inputs/eia_pipeline.json gov/out/eia_pipeline
 # EIA-860M month on month (WP135): the November 2026 list against the October list; run after gov/eia_pipeline.py and before the trackers
 mkdir -p data/wp133_eia860m && curl -sSL -o data/wp133_eia860m/november_generator2026.xlsx https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx
 python3 -I gov/eia_monthly.py gov/inputs/eia_monthly.json gov/inputs/eia_pipeline.json gov/out/eia_pipeline.json gov/inputs/doe_held_units.json gov/out/eia_monthly.json data/wp87_eia860m/october_generator2026.xlsx data/wp133_eia860m/november_generator2026.xlsx
+# EIA-861M month on month (WP136): the sales file with October 2026 against the stored reading to September; run after gov/eia861m_states.py and before the trackers. EIA replaces the file each month, so the folder keeps the copy of 24 December 2026
+mkdir -p data/wp137_eia861m && curl -sSL -o data/wp137_eia861m/sales_revenue.xlsx https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx
+python3 -I gov/eia861m_monthly.py gov/inputs/eia861m_monthly.json gov/out/eia861m_states.json gov/out/eia861m_monthly.json data/gov/eia861m/sales_revenue.xlsx data/wp137_eia861m/sales_revenue.xlsx
 # Epoch's chip imports by country (workstream 12 input); the US-share script in Part 2 reads the extract
 bash supply/us_share/fetch_epoch_imports.sh data/epoch_imports
 python3 -I supply/us_share/extract_epoch_imports.py data/epoch_imports/ai_chip_trade_by_country.csv supply/accelerators/out/epoch_rollup.json supply/us_share/inputs/epoch_imports_extract.json

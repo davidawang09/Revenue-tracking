@@ -1,6 +1,6 @@
 # Chart edge check (WP113)
 
-Charts read: 68. Findings: 0 (none). Acknowledged matches (read by hand; the manifest's edge_ok): 2. Charts with a whole-percent formatter and no edge branch, but no edge value in their data now: 4 (watch them when their data change).
+Charts read: 69. Findings: 0 (none). Acknowledged matches (read by hand; the manifest's edge_ok): 2. Charts with a whole-percent formatter and no edge branch, but no edge value in their data now: 4 (watch them when their data change).
 
 | Chart | Tab | Check | Detail |
 |---|---|---|---|

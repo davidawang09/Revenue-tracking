@@ -61,7 +61,24 @@
    "_note": "Executive Order 14421 (2026-08-26): DOE may block foreign bulk-power equipment (focus 69 kV and up: transformers, HV breakers, inverters, storage). DOE rules due 2026-12-24 [Fs]. China's direct share of US transformer imports fell from 27% to ~10% (Prosperous America) [Fs]; WoodMac: data centers used Chinese units to cut lead times [Fs].",
    "p_block": 0.5,
    "china_share_of_lpt_supply": [0.08, 0.03, 0.15],
-   "share_lost_if_blocked": {"2027": 0.5, "2028": 0.8}
+   "share_lost_if_blocked": {"2027": 0.5, "2028": 0.8},
+   "proposed_rule_2026_12_23": {
+    "_note": "No script reads this block. [F] DOE's notice of proposed rulemaking of 23 December 2026 (Securing the United States Bulk-Power System; 10 CFR Part 964; docket DOE-HQ-2026-1123; RIN 1901-AB79), read in full at energy.gov on 24 December 2026.",
+    "status": "Proposed. Publication in the Federal Register is intended for 2026-12-29; comments run for 60 days after publication.",
+    "comments_close_if_published_2026_12_29": "2027-02-27",
+    "what_it_does": "A case-by-case review of covered transactions. A Final Determination prohibits a transaction, clears it, or licenses it with mitigation. Coverage permits review; it does not itself prohibit a transaction.",
+    "covered_transaction": "An acquisition, importation, transfer or installation initiated after 2026-08-26. Initiated: the earliest date of a binding written agreement, another enforceable commitment or an irrevocable step.",
+    "covered_foreign_entity": "A country under a US arms embargo or sanctions regime at 22 CFR 126.1; a country that the Secretary determines acts against US national security or foreign policy; a person owned by, controlled by or subject to the jurisdiction or direction of such a government. The notice names no country.",
+    "scope": "Bulk-power system electric equipment and associated articles. Transmission at 69 kV or more is in and local distribution is out, as in the order; no other fixed voltage or capacity threshold.",
+    "not_proposed": "Prohibition without mitigation, mandatory replacement and fixed compliance periods. Equipment already acquired or installed is left out; a later rulemaking would be needed for it.",
+    "class_action": "The Secretary may act on a defined class of transactions when the record supports each finding for that class.",
+    "no_safe_harbor": "Guidance, a review that is not started and a review that is closed create no safe harbor; there are no binding advisory opinions.",
+    "timing_of_a_review": "An affected person ordinarily has 30 calendar days to answer an Initial Determination; a Final Determination ordinarily follows within 120 calendar days after that period.",
+    "review_factors_include": "Supplier concentration, substitute availability, domestic or allied capacity, lead time, inventory and replacement difficulty.",
+    "small_entity_cost_usd_m_a_year": [1, 439],
+    "reading": "[I] The mild side of our test: no broad block, and contracts that were binding by 2026-08-26 are outside the review. A block cannot bite before the rule is final, so the 2027 loss in this file (half of the Chinese-linked supply, at a 50% chance) now looks high; a block of a class stays possible for 2028. The inputs stay as they are until the final rule. The stored output bounds the effect: P(bind) for data-center buyers is 9.3% in 2027 and 14.8% in 2028 with no block, against 11.3% and 19.4% with one.",
+    "urls": ["https://www.energy.gov/newsroom", "https://www.energy.gov/documents/securingtheusbulk-powersystempdf"]
+   }
   },
   "dc_max_share_of_lpt_supply": [0.35, 0.25, 0.45],
   "dc_max_share_note": "S. The highest share of US LPT supply that data-center-driven buyers (campus substations, BTM frame GSUs, utility upgrades and grid gas for them) can take in a year. Anchor: GE Vernova Electrification data-center orders were ~$6.5B of ~$18-19B 2026 orders to Q3 (~35%, all products, global) [Fs/E]; Siemens Energy data-center backlog ~EUR 15B of EUR 164B group backlog [Fs]."

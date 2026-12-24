@@ -2,7 +2,7 @@
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
  "n_assets": 73,
- "n_files": 427,
+ "n_files": 431,
  "assets": [
   {
    "id": "sites_epoch",
@@ -410,13 +410,18 @@
    "title": "Commercial and industrial load by state, from meters",
    "side": "power",
    "link": "grid power",
-   "record": "state x month (sales MWh, customers, revenue; commercial and industrial)",
+   "record": "state x month (sales MWh, customers, revenue; commercial and industrial); month on month (WP136): window end x 12-month gain in US commercial load (12 windows to October 2026); the newest month and the newest three months by customer class; what EIA revised; the 10 states with the largest gains; the reading against the monthly test",
    "count": [
-    "gov/out/eia861m_states.json::states"
+    "gov/out/eia861m_states.json::states",
+    "gov/out/eia861m_monthly.json::windows"
    ],
    "paths": [
     "gov/eia861m_states.py",
     "gov/out/eia861m_states.json",
+    "gov/eia861m_monthly.py",
+    "gov/inputs/eia861m_monthly.json",
+    "gov/out/eia861m_monthly.json",
+    "gov/out/eia861m_monthly.md",
     "gov/steo_sales.py",
     "gov/out/steo_sales.json"
    ],
@@ -425,13 +430,29 @@
    "host": "www.eia.gov",
    "access": "open",
    "check": "eia_861m",
-   "as_of": "2026-12-12",
+   "as_of": "2026-12-24",
    "label": "F",
    "feeds": "WS11 grid hookups 2026 (meters lens); WS13 non-AI energy balance; trackers",
    "files": [
     {
+     "path": "gov/eia861m_monthly.py",
+     "what": "EIA-861M month on month (WP136): the sales file with October 2026 against the stored reading to September: the 12-month gain in US commercial load for 12 window ends, the newest month and three months by customer class (residential sales as a weather signal), what EIA revised, the 10 states with the largest gains, and the reading against the monthly test"
+    },
+    {
      "path": "gov/eia861m_states.py",
      "what": "EIA-861M: load growth by state (average MW, trailing 12 months)"
+    },
+    {
+     "path": "gov/inputs/eia861m_monthly.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/eia861m_monthly.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/eia861m_monthly.md",
+     "what": null
     },
     {
      "path": "gov/out/eia861m_states.json",
@@ -446,10 +467,11 @@
      "what": "EIA STEO: retail sales by sector and the implied change in average load"
     }
    ],
-   "n_files": 4,
-   "bytes": 25390,
+   "n_files": 8,
+   "bytes": 50698,
    "record_counts": {
-    "gov/out/eia861m_states.json::states": 51
+    "gov/out/eia861m_states.json::states": 51,
+    "gov/out/eia861m_monthly.json::windows": 12
    },
    "last_commit": "2026-12-20",
    "access_check": {
@@ -1831,7 +1853,7 @@
    "host": "www.census.gov, www.energy.gov; search snippets",
    "access": "open",
    "check": "census_ft900",
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-24",
    "label": "F / F2 / E",
    "feeds": "case hv_gear_binds (not in the base)",
    "files": [
@@ -1857,7 +1879,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 60111,
+   "bytes": 63134,
    "record_counts": {
     "supply/transformers/inputs/transformers_inputs.json::plant_additions": 12,
     "supply/transformers/inputs/transformers_inputs.json::ratios": 23
@@ -1975,7 +1997,7 @@
    "source_type": "release calendars",
    "host": "mixed",
    "access": "open",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "label": "F",
    "feeds": "signposts; when to re-run each workstream",
    "files": [
@@ -1997,7 +2019,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 60173,
+   "bytes": 63367,
    "record_counts": {
     "supply/trackers/out/trackers.json::trackers": 13,
     "supply/trackers/out/trackers.json::calendar": 31
@@ -2911,7 +2933,7 @@
     "rebuild/out/rebuild_check.json::loops": 3,
     "rebuild/out/rebuild_check.json::dependency_order": 108
    },
-   "last_commit": "2026-12-23",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -2920,7 +2942,7 @@
    "title": "Chart audit: every chart and diagram in the doc with the repo files its numbers come from and the workstream that last checked it; a scan lists the charts whose sources moved since that check, the numbers in a chart that match an old value, the model versions a chart names other than the current one, and the numbers that no listed source holds; an edge check lists the chart formats and data numbers that show a share on a rounding edge without the edge rule",
    "side": "all",
    "link": "all",
-   "record": "chart (68 charts and diagrams: tab, widget, embed, title, sources, the workstream that last checked it, what the number scan cannot see, the older model versions it names on purpose, the worked-out numbers a hand check traced, and the edge-check matches read by hand as other numbers); per scan: chart x changed source (status, changed numeric leaves), number hits (number, place in the code, file, leaf, old and new value), labels (model versions in the code and the caption, label hits, caption found) and values (numbers read, numbers not in the sources, values_ok entries not needed); per edge check: chart x check (a whole-percent or one-decimal format with no edge branch; a series of a source in the chart data at the whole or one-decimal form of an edge store) with key, number, source leaf, stored value and what the rule shows",
+   "record": "chart (69 charts and diagrams: tab, widget, embed, title, sources, the workstream that last checked it, what the number scan cannot see, the older model versions it names on purpose, the worked-out numbers a hand check traced, and the edge-check matches read by hand as other numbers); per scan: chart x changed source (status, changed numeric leaves), number hits (number, place in the code, file, leaf, old and new value), labels (model versions in the code and the caption, label hits, caption found) and values (numbers read, numbers not in the sources, values_ok entries not needed); per edge check: chart x check (a whole-percent or one-decimal format with no edge branch; a series of a source in the chart data at the whole or one-decimal form of an edge store) with key, number, source leaf, stored value and what the rule shows",
    "count": [
     "docgen/charts_manifest.json::charts"
    ],
@@ -2962,9 +2984,9 @@
     }
    ],
    "n_files": 5,
-   "bytes": 55503,
+   "bytes": 56156,
    "record_counts": {
-    "docgen/charts_manifest.json::charts": 68
+    "docgen/charts_manifest.json::charts": 69
    },
    "last_commit": "2026-12-24",
    "access_check": null
@@ -3085,7 +3107,7 @@
     }
    ],
    "n_files": 7,
-   "bytes": 443837,
+   "bytes": 443874,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 82,
     "rebuild/out/raw_check.json::doc_candidates": 98,

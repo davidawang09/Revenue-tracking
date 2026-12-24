@@ -1,0 +1,15 @@
+{
+  "_note": "Hand-kept. EIA-861M month on month (WP136): the file that holds October 2026 against the stored reading, which ends in September 2026 (gov/out/eia861m_states.json). EIA replaces sales_revenue.xlsx each month, so the download folder keeps the copy of 24 December 2026. Outputs keep totals by state only.",
+  "label": "F for EIA's preliminary monthly sales; E for our windows and our reading",
+  "old": {"vintage": "2026-09", "stored_output": "gov/out/eia861m_states.json"},
+  "new": {"vintage": "2026-10", "url": "https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx", "downloaded": "2026-12-24"},
+  "source": {"url": "https://www.eia.gov/electricity/data/eia861m/", "what": "EIA, Form EIA-861M, monthly sales to ultimate customers by state and sector (preliminary). Data to October 2026.", "label": "F"},
+  "path_windows": 12,
+  "top_states": 10,
+  "reading": {
+    "_basis": "[E] The monthly test of the doc (WS10, WS11): a 12-month gain in commercial load of about 8 GW by March 2027 fits 12 GW of 2026 grid hookups; more than 10 GW points to 15 GW or more of hookups (power catches up with chips in 2027); less than 6 GW points to about 9 GW (the government pace: power binds through 2027). The data is raw: no weather adjustment.",
+    "toward_power_below_gw": 6.0,
+    "fits_base_gw": 8.0,
+    "toward_grid_catch_up_above_gw": 10.0
+  }
+}
