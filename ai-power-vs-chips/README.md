@@ -4920,8 +4920,18 @@ and the manifest records the hand check. The edge scan has 231 candidate lines
 (228 before); the three new lines are other numbers (an outside forecast of
 about 8% and the 27% end of a range), not stored shares on an edge.
 The run block gains one line (`gov/eia_monthly.py`, after the EIA pipeline and
-before the trackers), so the full rebuild check runs on this package's commit;
-its record is stored when it reports.
+before the trackers), so the full rebuild check ran on this package's commit
+(516a191; 62 minutes). It ran 112 of the 129 lines (it skips the install line,
+13 download lines, the PDF render and two scans), none failed, and it reached
+a fixed point in 2 passes. It found one thing. `recon/weights_breakeven.py`
+and `recon/capex_guide_reading.py` print the as-of date of the reconciliation
+database, which moved from 2026-12-19 to 2026-12-23 in this package, and the
+package had not run them again. Only the date line of their four output files
+changed; no number did. Both are re-run, and their files equal the check's
+files. The catalog's last-commit dates changed too, as they do after each
+commit. All 62 cases of a line that reads a file before the line that writes
+it are inside a loop. The record in `rebuild/out` (`rebuild_check.json` and
+`.md`) is now the one of 24 December.
 
 Files: `gov/eia_monthly.py`, `gov/inputs/eia_monthly.json`,
 `gov/out/eia_monthly.json` and `eia_monthly.md` (new); `gov/nerc_margins.py`,

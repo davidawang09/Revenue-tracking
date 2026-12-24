@@ -1,6 +1,6 @@
 # The January capex guides as a reading (WP98)
 
-As of 2026-12-19. Written by recon/capex_guide_reading.py; do not edit by hand. [E] throughout: the weights are our judgment, and this file only measures what one guide sum does to them.
+As of 2026-12-23. Written by recon/capex_guide_reading.py; do not edit by hand. [E] throughout: the weights are our judgment, and this file only measures what one guide sum does to them.
 
 Reading: the sum of the 2027 capex guides of Alphabet, Amazon, Meta and Microsoft (each on the company's own definition; Microsoft's on a calendar year). Guide error s_g = 5% central; the guide is read at face value unless the row says otherwise.
 

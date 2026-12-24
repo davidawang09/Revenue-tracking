@@ -853,7 +853,7 @@
     "gov/out/eia_monthly.json::fate_of_octobers_firm_units": 4,
     "gov/out/eia_monthly.json::checks": 3
    },
-   "last_commit": null,
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -909,7 +909,7 @@
     "gov/out/nerc_margins.json::facts": 23,
     "gov/out/nerc_margins.json::margin_disagreements": 11
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -963,7 +963,7 @@
     "gov/out/pjm_newer_lists.json::cases": 6,
     "gov/out/pjm_newer_lists.json::reading": 6
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -1402,7 +1402,7 @@
     "supply/substrates/inputs/substrate_facts.json::makers": 9,
     "supply/substrates/inputs/substrate_facts.json::materials": 9
    },
-   "last_commit": "2026-12-11",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -1862,7 +1862,7 @@
     "supply/transformers/inputs/transformers_inputs.json::plant_additions": 12,
     "supply/transformers/inputs/transformers_inputs.json::ratios": 23
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-24",
    "access_check": {
     "http_code": "200",
     "checked_utc": "2026-12-13T17:20Z",
@@ -2002,7 +2002,7 @@
     "supply/trackers/out/trackers.json::trackers": 13,
     "supply/trackers/out/trackers.json::calendar": 31
    },
-   "last_commit": "2026-12-23",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -2605,7 +2605,7 @@
     "supply/dram/inputs/memory_street.json::price_views": 6,
     "supply/dram/inputs/memory_street.json::sources": 26
    },
-   "last_commit": "2026-12-22",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -2852,7 +2852,7 @@
     "catalog/out/audit_2027_2028.json::tornado": 79,
     "catalog/out/audit_2027_2028.json::rent_2027_2028.links": 15
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -2878,7 +2878,7 @@
    "source_type": "model output",
    "host": "none",
    "access": "open",
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-24",
    "label": "F",
    "feeds": "the README run order; the stale-output fixes of WP102; the check after each workstream",
    "gap": "A child process's own reads are not traced (only the repo files named in its arguments count), and the catalog's size reads come from the registry, so a script that reads a file it opens by another route could be missed. It checks that the outputs follow the inputs, not that the inputs are right.",
@@ -2905,11 +2905,11 @@
     }
    ],
    "n_files": 5,
-   "bytes": 211441,
+   "bytes": 230363,
    "record_counts": {
-    "rebuild/out/rebuild_check.json::steps": 124,
+    "rebuild/out/rebuild_check.json::steps": 129,
     "rebuild/out/rebuild_check.json::loops": 3,
-    "rebuild/out/rebuild_check.json::dependency_order": 104
+    "rebuild/out/rebuild_check.json::dependency_order": 108
    },
    "last_commit": "2026-12-23",
    "access_check": null
@@ -2966,7 +2966,7 @@
    "record_counts": {
     "docgen/charts_manifest.json::charts": 68
    },
-   "last_commit": "2026-12-23",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -3092,7 +3092,7 @@
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
     "rebuild/out/edge_scan.json::candidates": 231
    },
-   "last_commit": "2026-12-23",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -3624,7 +3624,7 @@
     "recon/inputs/outside_reports.json::backtest": 8,
     "recon/inputs/outside_reports.json::revisions": 5
    },
-   "last_commit": "2026-12-22",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -3990,7 +3990,7 @@
     "supply/screen/out/screen.json::screen": 14,
     "supply/screen/inputs/screen_inputs.json::_sources": 70
    },
-   "last_commit": "2026-12-22",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
@@ -4147,7 +4147,7 @@
     "supply/power_street/inputs/ipp_street.json::companies": 4,
     "supply/power_street/inputs/ipp_street.json::private_deals": 3
    },
-   "last_commit": "2026-12-23",
+   "last_commit": "2026-12-24",
    "access_check": null
   },
   {
