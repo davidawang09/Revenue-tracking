@@ -4754,6 +4754,198 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### EIA's November list, an outside cut of AI server growth, and Texas (WP135; 2026-12-24)
+
+Result [E]/[I]: the call does not change. This package reads the dated releases
+of 17 to 23 December 2026 and stores them. No model input moved and no world
+weight moved. DOE had posted no rules under EO 14421 by 23:39 UTC on 23
+December (they were due on 24 December).
+
+1. The firm plant list holds [F for the lists; E for the reading]. EIA released
+the November 2026 generator inventory (Form EIA-860M) on 23 December.
+`gov/eia_monthly.py` reads it against the October list with the regions,
+groups, status classes and campus tokens of WP87, and asserts that the October
+list reads the same as the stored WP87 output (sheet rows and MW, and each
+window). MW are net summer capacity. "Shared grid" leaves out the named
+data-center campuses (242.1 MW due by October 2027 and 3,738.0 MW in the 12
+months after, the same on both lists). Windows run from November to October.
+WP87's base rates stay on the October lists.
+
+| Firm plant for the shared grid | October list | November list |
+|---|---|---|
+| Due November 2026-October 2027, MW | 6,029.1 | 6,496.2 |
+| Share of it under construction | 0.887 | 0.882 |
+| Due November 2027-October 2028, MW | 12,649.3 | 12,885.2 |
+| Share of it under construction | 0.266 | 0.261 |
+| Due by October 2028 (the two windows), MW | 18,678.4 | 19,381.4 |
+| Share of it under construction | 0.466 | 0.469 |
+| Combined cycle that waits for approval, all dates, MW | 34,865.3 | 35,657.3 |
+| Of it due by October 2028, MW | 6,144.6 | 6,144.6 |
+| Firm retirements planned by October 2027, MW | 8,008.6 | 7,587.1 |
+| Firm retirements planned by October 2028, MW | 17,232.2 | 17,145.7 |
+
+The list due by October 2028 is 19.4 GW against 18.7 GW a month before
+(19,381.4 against 18,678.4 MW: a rise of 3.8%). The share under construction
+rises for the two windows together and falls in each window, because the first
+window, where most plant is under construction, grew more.
+
+| Region | To October 2027: October list | November list | November 2027-October 2028: October list | November list |
+|---|---|---|---|---|
+| PJM | 29.9 | 134.1 | 28.8 | 28.8 |
+| ERCOT | 1,102.5 | 1,142.2 | 2,403.0 | 2,403.0 |
+| MISO | 593.5 | 615.3 | 4,961.7 | 4,962.1 |
+| SERC | 2,520.7 | 2,568.7 | 2,332.3 | 2,567.8 |
+| SPP | 980.6 | 532.6 | 668.0 | 668.0 |
+| WECC | 793.5 | 1,497.5 | 2,255.5 | 2,255.5 |
+| NY/NE | 8.4 | 5.8 | 0.0 | 0.0 |
+| Total | 6,029.1 | 6,496.2 | 12,649.3 | 12,885.2 |
+
+October's firm units one month on: of the 6,029.1 MW due by October 2027, 457.9
+MW started to operate, 4,821.9 MW kept their month, 735.1 MW got a later date
+(0.122 of the MW, by 1.2 months on average, all still inside the window), 10.0
+MW moved earlier, 1.6 MW were canceled and 2.6 MW were not found. Of the
+12,649.3 MW due in the 12 months after, 32.8 MW got a later date and nothing
+moved past October 2028. In the two later windows (to October 2029 and to
+October 2030) every unit of October's list (15,460.1 MW and 10,789.7 MW) kept
+its month; new entries in SERC lift those lists to 15,617.1 MW and 11,201.1 MW.
+
+New firm entries in November: 2,523.1 MW in 50 units, 1,162.7 MW of it due by
+October 2028 (PJM 896.2; SERC 851.9; WECC 702.0; ERCOT 49.6; MISO 23.4; gas
+turbines and engines 1,637.7, combined cycle 792.0, other firm 93.4; none at a
+named campus). Units that started to operate in the month: firm 681.9 MW (457.9
+MW of it was on October's planned list), storage 1,266.1 MW, solar 2,702.0 MW
+and wind 150.0 MW. Of the firm retirements that October's list planned by
+October 2028, 96.5 MW retired in the month and 3,147.5 MW got a later date;
+none moved earlier.
+
+The later lists in the three tight regions did not move: PJM's firm units for
+November 2028-October 2029 are 2,743.0 MW on both lists, all "not started"
+(WP91's 2.74 GW); MISO and SPP hold 18,173.4 MW for November 2028-October 2030,
+3,717.1 MW approved and 14,456.3 MW not started (WP92). The 13 units that DOE's
+emergency orders hold (7,149.5 MW; WP101) are all still on the operating list.
+6,479.5 MW of them carry a planned retirement date on both lists; the date
+moved later for 2,812.5 MW (PJM 760.0; MISO 2,052.5), by 3.0 months on average,
+to dates in 2027, and none moved earlier. [I] That fits orders that are renewed
+in steps of about 90 days.
+
+Reading [E]: inside the range; the firm list holds and no input moves. Our rule
+reads a month toward power if about a third of the 12-24 month list slips past
+October 2028 or if the list shrinks by a tenth, and toward chips if the list
+grows by a twentieth and more of it is under construction. One month is a small
+sample. The next list (December) is due on 26 January 2027.
+
+2. An outside forecaster cuts AI server growth [F for the release; I for the
+reading]. TrendForce cut its forecast of AI server shipments on 23 December
+2026: growth of 28-29% in 2027 and about 8% in 2028, in units, with more cuts
+possible. It names shortages of HBM, CPUs, substrates and MLCCs, and lower
+order visibility at neoclouds after the new export rules. It also puts part of
+the cut on the site side: it says that Texas, Georgia and Wisconsin changed
+political leadership after the midterm elections, a risk to data-center
+deployment in 2028 and perhaps in the second half of 2027, and it expects that
+capacity first meant for Chinese customers goes to US AI firms. Our chip flow
+on the chain basis is 29.7, 41.1 and 45.9 GW for 2026 to 2028: growth of 38%
+and 12% in GW. Units and GW are different measures, and power per server rises,
+so growth in GW above growth in units is what we expect. [I] An outside
+forecaster now has 2028 growth as low as ours, and far below the vendors'
+plans. The release is stored as evidence for and against our 2028 direction in
+the reconciliation database; no figure was added, no weight moved, and it is
+not folded into the call.
+
+3. Texas [F2; I for the readings]. (a) On 17 December the Texas commission
+approved its minimum-billing rule for large loads: a large load pays
+transmission charges on at least 85% of its contracted peak demand for at least
+15 years, from the day that any upgrade built for it is energized, and ERCOT's
+split of transmission costs moves from 4 to 12 coincident peaks. 18 projects
+were disqualified from Batch Zero and 344 remain. We found no order on the
+draft large-load contract. [I] The bill starts when the upgrade is energized,
+not when the load arrives, so the rule raises the cost of a speculative request
+and favors loads with a signed customer. No number moves. (b) On 11 December
+the commission approved a co-location arrangement: 1.2 GW from Vistra's 2.4 GW
+Comanche Peak nuclear plant to Amazon data centers, with a ramp from 100 MW at
+the end of 2027 to 1.2 GW at the end of 2031. Among its six conditions, the
+load curtails within 30 minutes on ERCOT's call, buys no power from the grid
+and relies on on-site backup when the plant is out.
+`supply/power_street/ipp_check.py` sizes it for each $10/MWh of premium over
+the wholesale price: 9.78 TWh a year at full ramp, $97.8M a year, $0.29 a
+share, 2.1% of the midpoint of the 2027 guide, and $8.1M a year at the first
+100 MW. The contract price is not public, and we did not check how much of it
+the guide holds. It is not in the valuation and the levels do not move. [I] The
+backup condition adds demand for on-site generators. (c) ERCOT said that the
+data centers in its large-load queue plan 185 GW of on-site generation: 3% is
+operational and about another 10% is under construction (about 24 GW together,
+in Texas alone). It called the total "still very much an aspirational figure":
+about half is for backup only, and most planned Texas data centers have no
+end-use customer under contract. Our US on-site adds for 2026-2028 are 36.6 GW
+(23.2-53.4), and Cleanview counted 4.9 GW operating and 15.8 GW under
+construction in the US in October 2026. The two statements are stored as
+evidence for and against our on-site pace.
+
+4. Records with no input change. Memory [F]: TrendForce's spot update of 23
+December has the DDR5 2Gx8 chip down 16% since early December and the DDR4 1Gx8
+3200 chip down 3.12% in a week ($39.80 to $38.56); buyers wait; NAND spot shows
+early signs of a bottom (512Gb TLC wafers down 1.48% to $9.236). [I] One more
+sign for the early-turn path of WP131; our path does not move. Substrates [F2]:
+Ibiden says (press reports, through TrendForce) that its existing and planned
+capacity is nearly fully booked through 2035, that it keeps its contracts even
+at four times the price, and that its capacity doubles by 2030 while market
+demand reaches 3.5 times the current level; four new plants after 2030 are paid
+mostly by customer prepayments. [I] By its own numbers the substrate link stays
+tight past 2028; a test for 2029-2030 is open. Transformers [F2]: a Johns
+Hopkins study (Cell Reports Sustainability, as Utility Dive reports it) finds
+enough transformers in 2030 with modest demand growth and a shortfall of nearly
+15% with high growth; other grid equipment is 16% short in the modest case and
+almost 30% short in the high case; copper runs short in 2027. Our model has an
+overall shortage of large power transformers of 17.4% (7.8-26.7%) in 2027 and
+15.8% (1.5-28.5%) in 2028. [I] The study's high-growth case is near our 2028
+median, and its modest case is at our low end. Export rules [F]: the screen row
+for the export package now holds the BIS rule of November 2026 on remote
+access.
+
+5. Housekeeping. The signpost lines of `gov/nerc_margins.py` and
+`gov/pjm_newer_lists.py` named the 2029/30 auction as a future date; they now
+read the result from the stored inputs (1.34 GW of new and uprated plants, 16.3
+GW short of the requirement, and the WP46 rule stays shut). The two scripts
+that read their outputs were re-run with no change. The three diagrams of WP134
+are now live charts in the doc's supply tab, built from the stored outputs (68
+charts in `docgen/charts_manifest.json`). The reconciliation database has 62
+sources (15 read at the publisher), 75 figures, 49 evidence items and 22 tests.
+The past-date scan found texts that still named 23 December as a date ahead.
+They now state the result: one sentence and one signpost row of the summary
+report (`docgen/gen_summary_report.py` now reads `gov/out/eia_monthly.json` for
+that row), one cell of the audit table (`catalog/audit_inputs_2027_2028.json`),
+the scheduled-task sentence of the database tab (`docgen/gen_db_tab.py`), and
+three places in the doc. The chart scan matched three numbers of the scorecard
+chart (14.0, 60.0 and 1400.0) to the old source counts; they are test values,
+and the manifest records the hand check. The edge scan has 231 candidate lines
+(228 before); the three new lines are other numbers (an outside forecast of
+about 8% and the 27% end of a range), not stored shares on an edge.
+The run block gains one line (`gov/eia_monthly.py`, after the EIA pipeline and
+before the trackers), so the full rebuild check runs on this package's commit;
+its record is stored when it reports.
+
+Files: `gov/eia_monthly.py`, `gov/inputs/eia_monthly.json`,
+`gov/out/eia_monthly.json` and `eia_monthly.md` (new); `gov/nerc_margins.py`,
+`gov/pjm_newer_lists.py`, `supply/trackers/build_trackers.py`,
+`supply/power_street/ipp_check.py`, `docgen/gen_summary_report.py`,
+`docgen/gen_db_tab.py` (changed); hand-kept inputs of the trackers, the plant
+owners' check, the memory signals, the substrate facts, the transformer model,
+the screen, the reconciliation database and the audit table; the chart
+manifest and the catalog registry.
+
+```
+python3 -I gov/eia_monthly.py gov/inputs/eia_monthly.json gov/inputs/eia_pipeline.json gov/out/eia_pipeline.json gov/inputs/doe_held_units.json gov/out/eia_monthly.json data/wp87_eia860m/october_generator2026.xlsx data/wp133_eia860m/november_generator2026.xlsx
+```
+
+Sources:
+https://www.eia.gov/electricity/data/eia860m/ [F] (November 2026 workbook: https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx)
+https://www.trendforce.com/presscenter/news/20261223-13370.html [F]
+https://www.utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/ [F2]
+https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/ [F2]
+https://www.utilitydive.com/news/us-could-face-shortfall-of-critical-grid-equipment-by-2030-johns-hopkins-r/886594/ [F2]
+https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december/ [F]
+https://www.trendforce.com/news/2026/12/23/news-ibidens-substrate-capacity-reportedly-nearly-sold-out-through-2035-leaving-no-room-for-chinese-customers/ [F2]
+https://www.energy.gov/newsroom [F] (no rules posted by 23 December)
+
 ### Wafer capacity by node and customer, chips and power (WP134; 2026-12-23)
 
 Result [E]/[I]: the call does not change. This package sets out the
@@ -16839,7 +17031,7 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `docgen/split_parts.py` | Splits a generated tab text into parts that fit in one doc call, and checks that the parts give the text again |
 | `docgen/static/rent_tab_sources.md` | Source list of the first rent run (WS23), reused by the rent-tab script |
 | `docgen/gen_summary_report.py` | The summary report for the investor: one self-contained HTML file (the call, the view for a credit book and for an equity book, the gap by year, the bottlenecks, the rent, memory, credit, the scenarios, the evidence grades, the catalysts, the build history and the conversion factors; from 2026-12-18 a decision page first, and the rent and credit cost in each of the four worlds). The charts are inline SVG. The numbers come from the model outputs (half-up rounding; from WP76 the rent numbers come from `supply/rent/out/rent_balance_raw.json`, so each is rounded once; from WP105 a whole percent exactly on a rounding edge shows one more decimal; from WP106 the credit table's cash charges, the four worlds' deferred orders and the idle-cost chart's tips show one more decimal on an edge, as the doc does, and the backlog table's AI parts and totals show a whole $B with one decimal on an edge; from WP107 a "Numbers" item in "What this report is" states the rounding and totals rule; from WP108 each number rounds once from a raw or six-decimal value, and the chip chain's merged custom-chip row adds raw values); the sentences, the dated releases and the positioning rules are in the script |
-| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-19): 60 sources, 73 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it) |
+| `recon/inputs/outside_reports.json` | Hand-kept database of outside reports (2026-12-23): 62 sources, 75 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 49 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it) |
 | `recon/build_recon.py` | The reconciliation: scores 22 model outputs against the outside figures (forecasts and actual counts make the outside median; floors and ceilings are bounds), blends 20 worlds (5 power paths x 4 chip cases from the gap model) under four sets of weights, finds the break-even power, and writes the back-test and the revision table; no random draws of its own |
 | `recon/mix_check.py`, `recon/out/mix_check.json` | The 2027 mix check (WP30): our grid, hybrid (bridge) and on-site split against Rystad's 2027 shares, PJM's own preview of 2026-12-18 and the 2027 break-even, with a ladder of outside on-site shares; changes no model output |
 | `recon/out/recon.json`, `recon/out/scorecard.md` | Outputs of the reconciliation: the tests with every outside row, the blends, the four worlds, the break-even, the money ladder, the under-construction check, the back-test; the scorecard as a table with one paragraph for each test |
@@ -16917,6 +17109,8 @@ The script stops with exit code 1 if a listed path is missing or a count fails.
 | `gov/inputs/ercot_gis.json` | The links to ERCOT's GIS product page, document list and thirteen monthly workbooks (document IDs), the snapshot months, the slip windows, the room settings and the signposts |
 | `gov/eia_pipeline.py` | EIA-860M generation pipeline by region (October 2024, 2025 and 2026 lists): on-time base rates by technology and status, planned retirements that went ahead, and the firm and storage MW expected in the 12 months to October 2027 and 2028 against our data-center grid adds by region (WP87) |
 | `gov/inputs/eia_pipeline.json` | The links to the EIA-860M page and its three October workbooks, the sheets, the region map, the technology groups, the status classes, the rate thresholds, the storage credit, the two data-center name tokens and the signposts |
+| `gov/eia_monthly.py` | EIA-860M month on month (WP135): the November 2026 list against the October list for the firm MW due for the shared grid by window, region and status, the fate of October's firm units, new entries, units that started, retirements, the later lists in PJM, MISO and SPP, and the units held by DOE's orders; asserts that the October list reads the same as `gov/out/eia_pipeline.json`; writes totals only |
+| `gov/inputs/eia_monthly.json` | The two lists (file name, title check, link and release date), the four windows, the later lists by region and the thresholds of the reading |
 | `gov/nerc_margins.py` | NERC's 2025 Long-Term Reliability Assessment, all 23 area tables and Table 2: reserve-margin room by region for the summers of 2027-2030 against our data-center grid path, with late cases at the EIA-860M rates, ERCOT's large-load curtailment, PJM against its auctions, and a PJM plus MISO hold case on the gap model's own draws (WP88) |
 | `gov/inputs/nerc_margins.json` | The link to NERC's assessment, the years and areas expected, the table heading and row labels, the summary-table page, the margin tolerance and rule, the data-center shares (SPP and NY/NE set here), NERC's MISO data-center figures and ERCOT large-load settings, the late-case and hold-case settings, and 24 quotes from NERC's text, each with its page |
 | `gov/pjm_newer_lists.py` | PJM's newer supply lists (EIA-860M October 2024-2026 planned units, PJM's Expedited Interconnection Track workbook, PJM's queue statistics) against NERC's 2029-2030 PJM shortfall on our data-center path: cases as dated, at WP87's arrival rates, with retirements a year late, and an undated upper bound; totals only, no names (WP91) |
@@ -17162,6 +17356,9 @@ python3 -I gov/ercot_gis.py gov/inputs/ercot_gis.json gov/out/ercot_gis.json dat
 # EIA-860M generation pipeline by region (WP87); run after the grid model and gov/ercot_gis.py
 mkdir -p data/wp87_eia860m && python3 -I -c "import json,sys; [print(v['url']) for v in json.load(open(sys.argv[1]))['vintages']]" gov/inputs/eia_pipeline.json | while read u; do curl -sSL -o "data/wp87_eia860m/$(basename "$u")" "$u"; done
 python3 -I gov/eia_pipeline.py gov/inputs/eia_pipeline.json gov/out/eia_pipeline.json supply/grid/out/grid_balance.json gov/out/ercot_gis.json data/wp87_eia860m/october_generator2024.xlsx data/wp87_eia860m/october_generator2025.xlsx data/wp87_eia860m/october_generator2026.xlsx
+# EIA-860M month on month (WP135): the November 2026 list against the October list; run after gov/eia_pipeline.py and before the trackers
+mkdir -p data/wp133_eia860m && curl -sSL -o data/wp133_eia860m/november_generator2026.xlsx https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx
+python3 -I gov/eia_monthly.py gov/inputs/eia_monthly.json gov/inputs/eia_pipeline.json gov/out/eia_pipeline.json gov/inputs/doe_held_units.json gov/out/eia_monthly.json data/wp87_eia860m/october_generator2026.xlsx data/wp133_eia860m/november_generator2026.xlsx
 # Epoch's chip imports by country (workstream 12 input); the US-share script in Part 2 reads the extract
 bash supply/us_share/fetch_epoch_imports.sh data/epoch_imports
 python3 -I supply/us_share/extract_epoch_imports.py data/epoch_imports/ai_chip_trade_by_country.csv supply/accelerators/out/epoch_rollup.json supply/us_share/inputs/epoch_imports_extract.json

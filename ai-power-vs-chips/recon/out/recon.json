@@ -1,18 +1,18 @@
 {
  "basis": {
-  "as_of": "2026-12-19",
+  "as_of": "2026-12-23",
   "inputs": "recon/inputs/outside_reports.json",
   "gap_results": "model/results/gap_results_v4.json",
   "chip_inputs": "model/results/chip_inputs_v4.json",
   "money": "supply/money/out/money_balance.json",
   "our_basis": "New US facility GW for each calendar year at design peak (IT plus cooling and losses). Chips at 1.9 x chip TDP. IT x 1.2 = facility.",
-  "n_sources": 60,
+  "n_sources": 62,
   "n_figures": 75,
-  "n_evidence_items": 45,
+  "n_evidence_items": 49,
   "n_tests": 22,
   "sources_by_access": {
-   "[F]": 14,
-   "[F, secondary]": 46
+   "[F]": 15,
+   "[F, secondary]": 47
   }
  },
  "tests": [
@@ -2349,6 +2349,12 @@
      "date": "2026-12-01",
      "label": "[F, secondary]",
      "text": "Nomura names its note 'The 2028 cycle for AI chips: supply ramp-up, downward demand revisions, financing concerns'."
+    },
+    {
+     "publisher": "TrendForce (press release)",
+     "date": "2026-12-23",
+     "label": "[F]",
+     "text": "TrendForce cut its forecast of AI server shipments on 23 December 2026: growth of 28-29% in 2027 and about 8% in 2028, in units, with more cuts possible. Our chip flow grows 38% and 12% in GW (29.7, 41.1 and 45.9 GW). It names shortages of HBM, CPUs, substrates and MLCCs, and lower order visibility at neoclouds after the new export rules."
     }
    ],
    "against": [
@@ -2387,6 +2393,12 @@
      "date": "2026-08",
      "label": "[F]",
      "text": "JLL: 'even with 66 gigawatts under construction, we're likely to see vacancy remain near zero through 2028'. Tenants took a record 25 GW in the first half of 2026, double the year before."
+    },
+    {
+     "publisher": "TrendForce (press release)",
+     "date": "2026-12-23",
+     "label": "[F]",
+     "text": "TrendForce puts part of its cut on the site side: Texas, Georgia and Wisconsin changed political leadership after the midterm elections, a risk to data-center deployment in 2028 and perhaps in the second half of 2027. It also expects that capacity first meant for Chinese customers goes to US AI firms."
     }
    ]
   },
@@ -2511,6 +2523,12 @@
      "date": "2026-10",
      "label": "[F, secondary]",
      "text": "Bloom Energy: Q3 2026 revenue $1.24B (+138%); 2026 guide raised to $4.4-4.6B; the Oracle agreement is up to 2.8 GW (1.2 GW contracted and deploying); the factory grows past 5 GW a year."
+    },
+    {
+     "publisher": "ERCOT at the Texas commission's open meeting of 17 December 2026, as reported by Utility Dive",
+     "date": "2026-12-21",
+     "label": "[F, secondary]",
+     "text": "ERCOT (17 December 2026): the data centers in its large-load queue plan 185 GW of on-site generation; 3% of it is operational and about another 10% is under construction (about 24 GW together, in Texas alone)."
     }
    ],
    "against": [
@@ -2531,6 +2549,12 @@
      "date": "2026-10",
      "label": "[F, secondary]",
      "text": "Permitting delays have spread (Cleanview). Frontier (Shackelford County) had 115 MW online in June 2026; its first data-center building is due in August 2027."
+    },
+    {
+     "publisher": "ERCOT at the Texas commission's open meeting of 17 December 2026, as reported by Utility Dive",
+     "date": "2026-12-21",
+     "label": "[F, secondary]",
+     "text": "ERCOT calls the 185 GW 'still very much an aspirational figure': about half of the planned on-site generation is for backup only and would not be available to the grid. Its reports of 10 December found that most planned Texas data centers have no end-use customer under contract."
     }
    ]
   },

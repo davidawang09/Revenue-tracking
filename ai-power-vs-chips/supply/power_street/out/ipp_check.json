@@ -857,6 +857,12 @@
    "what": "In the 12 months to late September 2026 the shares of Vistra, Constellation, NRG and Talen fell 30%, 22%, 41% and 28% (S&P Global, 1 October 2026)",
    "label": "F2",
    "reading": "The fall came while the auctions cleared at the cap, so the market did not price the cap as lasting (I)."
+  },
+  {
+   "id": "tx_coloc_comanche",
+   "what": "Texas commission (11 December 2026): approved a net metering arrangement for 1.2 GW from Vistra's 2.4 GW Comanche Peak nuclear plant to Amazon data centers; the load ramps from 100 MW at the end of 2027 to 1.2 GW at the end of 2031. Among the six conditions: the load curtails within 30 minutes on ERCOT's call; the plant's full output is available to the grid unless the plant is in an outage; the load takes no part in demand-response programs and buys no power from the grid; when the plant is unavailable, the load relies on on-site backup that runs independent of the grid. ERCOT's study found no planning-criteria violations and a negative effect on planning reserve margins (Utility Dive, 22 December 2026)",
+   "label": "F2",
+   "reading": "Texas approves nuclear co-location on the condition that the load brings its own backup and gives the plant back to the grid in an emergency. For Vistra this is contracted nuclear output outside PJM with the regulator's approval; the check sizes it per $10/MWh of premium (contracts approved after the guides). By its ramp it does not move the 2027-2028 cash flow or our levels. The backup condition adds demand for on-site generators (I)."
   }
  ],
  "display": {
@@ -1239,6 +1245,34 @@
     "nrg_plants_to_ls_power": 0.4
    }
   }
+ },
+ "new_contracts": {
+  "vst": [
+   {
+    "id": "comanche_peak_amazon",
+    "what": "Comanche Peak nuclear plant to Amazon data centers (Texas, outside PJM)",
+    "mw": 1200.0,
+    "ramp": [
+     [
+      "2027-12",
+      100.0
+     ],
+     [
+      "2031-12",
+      1200.0
+     ]
+    ],
+    "capacity_factor": 0.93,
+    "twh_a_year_at_full_ramp": 9.78,
+    "usd_m_a_year_per_10_per_mwh_at_full_ramp": 97.8,
+    "usd_a_share_per_10_per_mwh_at_full_ramp": 0.29,
+    "share_of_2027_guide_mid_per_10_per_mwh": 0.0208,
+    "usd_m_a_year_per_10_per_mwh_at_the_first_step": 8.1,
+    "approved": "2026-12-11",
+    "label": "F2; capacity factor E",
+    "basis": "Utility Dive, 22 December 2026: 1.2 GW from the 2.4 GW plant; the campus ramps from 100 MW at the end of 2027 to 1.2 GW at the end of 2031. Capacity factor 0.93 for a US nuclear plant (E). The contract price is not public, so the check sizes the cash per $10/MWh of premium over the wholesale price."
+   }
+  ]
  },
  "result_2029_30": {
   "date": "2026-12-22",

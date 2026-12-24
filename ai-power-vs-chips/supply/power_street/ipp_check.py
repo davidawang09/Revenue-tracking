@@ -508,6 +508,22 @@ DISPLAY = {"_about": "Rounded half-up once from the raw values, to the places th
                        "rough_k": {k_: r(v, 1) for k_, v in k_private.items()},
                        "rough_k_scaled": {k_: r(v, 1) for k_, v in k_private_scaled.items()}}}
 
+# WP135: contracts approved after the guides, sized per $10/MWh of premium over the wholesale price (not in the valuation)
+NEW_CONTRACTS = {}
+for co in S["companies"]:
+    for c in S["companies"][co].get("new_contracts", []):
+        mwh_full = c["mw"] * 8760.0 * c["capacity_factor"]
+        per10_full = mwh_full * 10.0 / 1e6                       # $M a year per $10/MWh at full ramp
+        guide = S["companies"][co]["fcf_guide_b"]["2027"]
+        NEW_CONTRACTS.setdefault(co, []).append({
+            "id": c["id"], "what": c["what"], "mw": c["mw"], "ramp": c["ramp"], "capacity_factor": c["capacity_factor"],
+            "twh_a_year_at_full_ramp": r(mwh_full / 1e6, 2),
+            "usd_m_a_year_per_10_per_mwh_at_full_ramp": r(per10_full, 1),
+            "usd_a_share_per_10_per_mwh_at_full_ramp": r(per10_full / S["companies"][co]["shares_m"]["value"], 2),
+            "share_of_2027_guide_mid_per_10_per_mwh": r(per10_full / ((guide[0] + guide[1]) / 2.0 * 1000.0), 4),
+            "usd_m_a_year_per_10_per_mwh_at_the_first_step": r(c["ramp"][0][1] * 8760.0 * c["capacity_factor"] * 10.0 / 1e6, 1),
+            "approved": c["approved"], "label": c["label"], "basis": c["basis"]})
+
 OUT = {
     "_about": "WP70: what the share prices of Constellation, Vistra, Talen and NRG pay for, against the rent model's PJM "
               "capacity path. Every number here is E (computed); inputs carry their own labels in ipp_street.json.",
@@ -531,6 +547,7 @@ OUT = {
                          "per_share": {co: {h_: {p_: r(v, 4) for p_, v in d.items()} for h_, d in HB_LEVELS[co].items()}
                                        for co in CO}},
     "companies": RESULTS, "together": TOGETHER, "private_market": PRIVATE, "signals": S["signals"], "display": DISPLAY,
+    "new_contracts": NEW_CONTRACTS,
     "result_2029_30": RESULT,
     "checks": checks, "checks_failed": failed,
 }
@@ -705,6 +722,18 @@ L += ["",
       "## Signals", "", "| Signal | Label | Reading |", "|---|---|---|"]
 for sg in S["signals"]:
     L.append("| %s | %s | %s |" % (sg["what"], sg["label"], sg["reading"]))
+if NEW_CONTRACTS:
+    L += ["", "## Contracts approved after the guides (sized per $10/MWh of premium; not in the valuation)", "",
+          "| Company | Contract | MW at full ramp | TWh a year | $M a year per $10/MWh | $ a share | Share of the 2027 guide mid | $M a year at the first step |",
+          "|---|---|---|---|---|---|---|---|"]
+    for co, rows_ in NEW_CONTRACTS.items():
+        for c in rows_:
+            L.append("| %s | %s (approved %s; %s MW at %s to %s MW at %s) | %.0f | %.2f | %.1f | %.2f | %.1f%% | %.1f |" % (
+                S["companies"][co]["name"], c["what"], c["approved"], "%.0f" % c["ramp"][0][1], c["ramp"][0][0], "%.0f" % c["ramp"][-1][1],
+                c["ramp"][-1][0], c["mw"], c["twh_a_year_at_full_ramp"], c["usd_m_a_year_per_10_per_mwh_at_full_ramp"],
+                c["usd_a_share_per_10_per_mwh_at_full_ramp"], r(100.0 * c["share_of_2027_guide_mid_per_10_per_mwh"], 1),
+                c["usd_m_a_year_per_10_per_mwh_at_the_first_step"]))
+    L += ["", "Basis [E]: MW x 8,760 hours x the capacity factor x $10/MWh, before tax. The contract prices are not public."]
 L += ["", "## Limits", "",
       "- The cash-flow guides include energy margins that rose with AI load (higher forward power prices) and nuclear "
       "contract premiums; the check treats all cash flow other than the capacity rent as lasting. If part of it is also "

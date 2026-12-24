@@ -154,5 +154,5 @@ MISO held July peak (our path, MW): 3,562.5 (2030), 3,750 (2031 at the 2030 pace
 ## Signposts
 
 - NERC's 2026 LTRA (about January 2027): PJM's and MISO's margins against their reference levels for 2027-2030; whether PJM's expedited projects and MISO's ERAS projects enter Tier 1; ERCOT's large-load curtailment line.
-- PJM's 2029/30 auction (about 22 December 2026): a third short clear fits NERC's 2029 shortfall; the WP46 rule reads it.
+- PJM's 2029/30 auction (results of 22 December 2026) was a third short clear: 16.3 GW below the requirement, with 1.34 GW of new and uprated plants. It fits NERC's 2029 shortfall, and the WP46 rule stays shut (less than about 2 GW of new plants). Next: PJM's detailed report and the reliability backstop.
 - MISO's ERAS projects: NERC says ERAS adds over 20 GW of summer on-peak capacity by 2030 and about 8.6 GW of winter capacity by 2028-29; if they arrive, MISO's 2030 shortfall goes away.

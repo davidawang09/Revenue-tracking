@@ -1,15 +1,15 @@
 {
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "about": "Stored shares on a whole-percent rounding edge (three decimals, last digit 5) and the doc lines that may show them as a whole percent (half up, or rounded down as Python's round() does on an even tie); the rule shows one more decimal (WP105, WP110). Three rules find a line: siblings (two other shares of the same object or list within 160 characters), series (three or more members of the share's series in a row, in key order) and range (a P10-P90 range of a stored list of three rising shares, with the edge member shown as a whole percent). A matcher, not a proof: read each line by hand. No doc text is copied here.",
  "docs": [
   {
    "doc": "main",
-   "lines_read": 1866,
-   "max_line": 1866
+   "lines_read": 1868,
+   "max_line": 1868
   },
   {
    "doc": "supply",
-   "lines_read": 3430,
+   "lines_read": 3440,
    "max_line": null
   },
   {
@@ -19,12 +19,12 @@
   },
   {
    "doc": "recon",
-   "lines_read": 622,
+   "lines_read": 626,
    "max_line": null
   },
   {
    "doc": "db",
-   "lines_read": 477,
+   "lines_read": 481,
    "max_line": null
   },
   {
@@ -120,15 +120,15 @@
   "supply/us_share/out/us_share_balance.json": 44
  },
  "range_lists_with_an_edge_share": 136,
- "candidate_lines": 228,
+ "candidate_lines": 231,
  "candidate_lines_by_doc": {
   "db": 15,
   "ledger": 7,
-  "main": 59,
-  "recon": 15,
+  "main": 60,
+  "recon": 16,
   "rent": 9,
   "report": 48,
-  "supply": 75
+  "supply": 76
  },
  "candidate_lines_by_rule": {
   "range": 16,
@@ -136,12 +136,12 @@
   "range+siblings": 3,
   "series": 80,
   "series+siblings": 42,
-  "siblings": 86
+  "siblings": 89
  },
  "candidates": [
   {
    "doc": "db",
-   "line": 93,
+   "line": 95,
    "matches": [
     {
      "rule": "series",
@@ -180,7 +180,7 @@
   },
   {
    "doc": "db",
-   "line": 101,
+   "line": 103,
    "matches": [
     {
      "rule": "range",
@@ -201,7 +201,7 @@
   },
   {
    "doc": "db",
-   "line": 191,
+   "line": 193,
    "matches": [
     {
      "rule": "series",
@@ -218,7 +218,7 @@
   },
   {
    "doc": "db",
-   "line": 276,
+   "line": 278,
    "matches": [
     {
      "rule": "series",
@@ -268,7 +268,7 @@
   },
   {
    "doc": "db",
-   "line": 358,
+   "line": 361,
    "matches": [
     {
      "rule": "series",
@@ -285,7 +285,7 @@
   },
   {
    "doc": "db",
-   "line": 384,
+   "line": 387,
    "matches": [
     {
      "rule": "series",
@@ -372,57 +372,6 @@
   },
   {
    "doc": "db",
-   "line": 385,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 386,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 387,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 388,
    "matches": [
     {
@@ -441,6 +390,57 @@
   {
    "doc": "db",
    "line": 389,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 390,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 391,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 392,
    "matches": [
     {
      "rule": "series",
@@ -490,7 +490,7 @@
   },
   {
    "doc": "db",
-   "line": 433,
+   "line": 437,
    "matches": [
     {
      "rule": "series",
@@ -507,7 +507,7 @@
   },
   {
    "doc": "db",
-   "line": 434,
+   "line": 438,
    "matches": [
     {
      "rule": "series",
@@ -524,7 +524,7 @@
   },
   {
    "doc": "db",
-   "line": 435,
+   "line": 439,
    "matches": [
     {
      "rule": "series",
@@ -541,7 +541,7 @@
   },
   {
    "doc": "db",
-   "line": 436,
+   "line": 440,
    "matches": [
     {
      "rule": "series",
@@ -2640,7 +2640,26 @@
   },
   {
    "doc": "main",
-   "line": 810,
+   "line": 727,
+   "matches": [
+    {
+     "rule": "siblings",
+     "file": "supply/chains/out/chains_balance.json",
+     "path": "/views/sets/outside_view/2028/p_oracle_run_rate_above_10pct_ocf",
+     "stored": "0.085",
+     "whole_percent": "8%",
+     "how": "rounded down",
+     "rule_shows": "8.5%",
+     "siblings_on_line": [
+      "12",
+      "38"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 812,
    "matches": [
     {
      "rule": "siblings",
@@ -2659,7 +2678,7 @@
   },
   {
    "doc": "main",
-   "line": 917,
+   "line": 919,
    "matches": [
     {
      "rule": "siblings",
@@ -2691,7 +2710,7 @@
   },
   {
    "doc": "main",
-   "line": 958,
+   "line": 960,
    "matches": [
     {
      "rule": "series",
@@ -2708,7 +2727,7 @@
   },
   {
    "doc": "main",
-   "line": 1034,
+   "line": 1036,
    "matches": [
     {
      "rule": "series",
@@ -2736,7 +2755,7 @@
   },
   {
    "doc": "main",
-   "line": 1085,
+   "line": 1087,
    "matches": [
     {
      "rule": "series",
@@ -2779,7 +2798,7 @@
   },
   {
    "doc": "main",
-   "line": 1122,
+   "line": 1124,
    "matches": [
     {
      "rule": "siblings",
@@ -2798,7 +2817,7 @@
   },
   {
    "doc": "main",
-   "line": 1211,
+   "line": 1213,
    "matches": [
     {
      "rule": "series",
@@ -2925,7 +2944,7 @@
   },
   {
    "doc": "main",
-   "line": 1259,
+   "line": 1261,
    "matches": [
     {
      "rule": "siblings",
@@ -2992,7 +3011,7 @@
   },
   {
    "doc": "main",
-   "line": 1267,
+   "line": 1269,
    "matches": [
     {
      "rule": "siblings",
@@ -3064,7 +3083,7 @@
   },
   {
    "doc": "main",
-   "line": 1292,
+   "line": 1294,
    "matches": [
     {
      "rule": "series",
@@ -3092,7 +3111,7 @@
   },
   {
    "doc": "main",
-   "line": 1330,
+   "line": 1332,
    "matches": [
     {
      "rule": "range",
@@ -3128,7 +3147,7 @@
   },
   {
    "doc": "main",
-   "line": 1367,
+   "line": 1369,
    "matches": [
     {
      "rule": "siblings",
@@ -3147,7 +3166,7 @@
   },
   {
    "doc": "main",
-   "line": 1412,
+   "line": 1414,
    "matches": [
     {
      "rule": "series",
@@ -3164,7 +3183,7 @@
   },
   {
    "doc": "main",
-   "line": 1414,
+   "line": 1416,
    "matches": [
     {
      "rule": "siblings",
@@ -3248,7 +3267,7 @@
   },
   {
    "doc": "main",
-   "line": 1575,
+   "line": 1577,
    "matches": [
     {
      "rule": "siblings",
@@ -3330,7 +3349,7 @@
   },
   {
    "doc": "main",
-   "line": 1585,
+   "line": 1587,
    "matches": [
     {
      "rule": "range",
@@ -3366,7 +3385,7 @@
   },
   {
    "doc": "main",
-   "line": 1628,
+   "line": 1630,
    "matches": [
     {
      "rule": "series",
@@ -3449,7 +3468,7 @@
   },
   {
    "doc": "main",
-   "line": 1641,
+   "line": 1643,
    "matches": [
     {
      "rule": "series",
@@ -3499,7 +3518,7 @@
   },
   {
    "doc": "main",
-   "line": 1682,
+   "line": 1684,
    "matches": [
     {
      "rule": "series",
@@ -3626,7 +3645,7 @@
   },
   {
    "doc": "main",
-   "line": 1814,
+   "line": 1816,
    "matches": [
     {
      "rule": "siblings",
@@ -3658,7 +3677,7 @@
   },
   {
    "doc": "main",
-   "line": 1815,
+   "line": 1817,
    "matches": [
     {
      "rule": "range",
@@ -4119,7 +4138,26 @@
   },
   {
    "doc": "recon",
-   "line": 133,
+   "line": 96,
+   "matches": [
+    {
+     "rule": "siblings",
+     "file": "supply/chains/out/chains_balance.json",
+     "path": "/views/sets/outside_view/2028/p_oracle_run_rate_above_10pct_ocf",
+     "stored": "0.085",
+     "whole_percent": "8%",
+     "how": "rounded down",
+     "rule_shows": "8.5%",
+     "siblings_on_line": [
+      "12",
+      "38"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "recon",
+   "line": 135,
    "matches": [
     {
      "rule": "siblings",
@@ -4138,7 +4176,7 @@
   },
   {
    "doc": "recon",
-   "line": 141,
+   "line": 143,
    "matches": [
     {
      "rule": "series",
@@ -4155,7 +4193,7 @@
   },
   {
    "doc": "recon",
-   "line": 150,
+   "line": 152,
    "matches": [
     {
      "rule": "siblings",
@@ -4174,7 +4212,7 @@
   },
   {
    "doc": "recon",
-   "line": 154,
+   "line": 156,
    "matches": [
     {
      "rule": "siblings",
@@ -4206,7 +4244,7 @@
   },
   {
    "doc": "recon",
-   "line": 190,
+   "line": 192,
    "matches": [
     {
      "rule": "siblings",
@@ -4225,7 +4263,7 @@
   },
   {
    "doc": "recon",
-   "line": 199,
+   "line": 201,
    "matches": [
     {
      "rule": "series",
@@ -4268,7 +4306,7 @@
   },
   {
    "doc": "recon",
-   "line": 218,
+   "line": 220,
    "matches": [
     {
      "rule": "siblings",
@@ -4287,7 +4325,7 @@
   },
   {
    "doc": "recon",
-   "line": 253,
+   "line": 255,
    "matches": [
     {
      "rule": "siblings",
@@ -4306,7 +4344,7 @@
   },
   {
    "doc": "recon",
-   "line": 261,
+   "line": 263,
    "matches": [
     {
      "rule": "siblings",
@@ -4325,7 +4363,7 @@
   },
   {
    "doc": "recon",
-   "line": 265,
+   "line": 267,
    "matches": [
     {
      "rule": "siblings",
@@ -4357,7 +4395,7 @@
   },
   {
    "doc": "recon",
-   "line": 375,
+   "line": 377,
    "matches": [
     {
      "rule": "siblings",
@@ -6847,7 +6885,7 @@
   },
   {
    "doc": "supply",
-   "line": 488,
+   "line": 490,
    "matches": [
     {
      "rule": "range",
@@ -6868,7 +6906,7 @@
   },
   {
    "doc": "supply",
-   "line": 727,
+   "line": 735,
    "matches": [
     {
      "rule": "siblings",
@@ -6887,7 +6925,7 @@
   },
   {
    "doc": "supply",
-   "line": 774,
+   "line": 782,
    "matches": [
     {
      "rule": "series",
@@ -6904,7 +6942,7 @@
   },
   {
    "doc": "supply",
-   "line": 825,
+   "line": 833,
    "matches": [
     {
      "rule": "series",
@@ -6921,7 +6959,7 @@
   },
   {
    "doc": "supply",
-   "line": 831,
+   "line": 839,
    "matches": [
     {
      "rule": "series",
@@ -6938,7 +6976,7 @@
   },
   {
    "doc": "supply",
-   "line": 909,
+   "line": 917,
    "matches": [
     {
      "rule": "siblings",
@@ -6981,7 +7019,7 @@
   },
   {
    "doc": "supply",
-   "line": 911,
+   "line": 919,
    "matches": [
     {
      "rule": "siblings",
@@ -7000,7 +7038,7 @@
   },
   {
    "doc": "supply",
-   "line": 915,
+   "line": 923,
    "matches": [
     {
      "rule": "series",
@@ -7017,7 +7055,7 @@
   },
   {
    "doc": "supply",
-   "line": 988,
+   "line": 996,
    "matches": [
     {
      "rule": "siblings",
@@ -7036,7 +7074,7 @@
   },
   {
    "doc": "supply",
-   "line": 1020,
+   "line": 1028,
    "matches": [
     {
      "rule": "series",
@@ -7163,7 +7201,7 @@
   },
   {
    "doc": "supply",
-   "line": 1209,
+   "line": 1217,
    "matches": [
     {
      "rule": "siblings",
@@ -7195,7 +7233,7 @@
   },
   {
    "doc": "supply",
-   "line": 1223,
+   "line": 1231,
    "matches": [
     {
      "rule": "siblings",
@@ -7266,7 +7304,26 @@
   },
   {
    "doc": "supply",
-   "line": 1281,
+   "line": 1233,
+   "matches": [
+    {
+     "rule": "siblings",
+     "file": "supply/credit/out/credit_balance.json",
+     "path": "/idle_power/2030/cases/shortfall_only/by_group/oracle/share_of_cash_top_quartile",
+     "stored": "0.265",
+     "whole_percent": "27%",
+     "how": "half up",
+     "rule_shows": "26.5%",
+     "siblings_on_line": [
+      "16",
+      "30"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "supply",
+   "line": 1291,
    "matches": [
     {
      "rule": "siblings",
@@ -7337,7 +7394,7 @@
   },
   {
    "doc": "supply",
-   "line": 1287,
+   "line": 1297,
    "matches": [
     {
      "rule": "siblings",
@@ -7369,7 +7426,7 @@
   },
   {
    "doc": "supply",
-   "line": 1376,
+   "line": 1386,
    "matches": [
     {
      "rule": "siblings",
@@ -7401,7 +7458,7 @@
   },
   {
    "doc": "supply",
-   "line": 1387,
+   "line": 1397,
    "matches": [
     {
      "rule": "siblings",
@@ -7485,7 +7542,7 @@
   },
   {
    "doc": "supply",
-   "line": 1436,
+   "line": 1446,
    "matches": [
     {
      "rule": "siblings",
@@ -7660,7 +7717,7 @@
   },
   {
    "doc": "supply",
-   "line": 1438,
+   "line": 1448,
    "matches": [
     {
      "rule": "siblings",
@@ -7744,7 +7801,7 @@
   },
   {
    "doc": "supply",
-   "line": 1494,
+   "line": 1504,
    "matches": [
     {
      "rule": "series",
@@ -7772,7 +7829,7 @@
   },
   {
    "doc": "supply",
-   "line": 1496,
+   "line": 1506,
    "matches": [
     {
      "rule": "range",
@@ -7793,7 +7850,7 @@
   },
   {
    "doc": "supply",
-   "line": 1597,
+   "line": 1607,
    "matches": [
     {
      "rule": "series",
@@ -7810,7 +7867,7 @@
   },
   {
    "doc": "supply",
-   "line": 1604,
+   "line": 1614,
    "matches": [
     {
      "rule": "series",
@@ -7860,19 +7917,8 @@
   },
   {
    "doc": "supply",
-   "line": 1605,
+   "line": 1615,
    "matches": [
-    {
-     "rule": "series",
-     "file": "model/results/gap_results_v4.json",
-     "path": "/vs_v4_7[2]/p_chips_bind[0]",
-     "stored": "0.925",
-     "whole_percent": "92%",
-     "how": "rounded down",
-     "rule_shows": "92.5%",
-     "varies": "[2]",
-     "run": 3
-    },
     {
      "rule": "series",
      "file": "supply/credit/out/credit_balance.json",
@@ -7883,78 +7929,12 @@
      "rule_shows": "19.5%",
      "varies": "/lab_chain",
      "run": 3
-    },
-    {
-     "rule": "series",
-     "file": "supply/grid/out/risks_2029_2030.json",
-     "path": "/rows[7]/own_case/2028/base_p",
-     "stored": "0.915",
-     "whole_percent": "92%",
-     "how": "half up",
-     "rule_shows": "91.5%",
-     "varies": "[7]",
-     "run": 3
-    },
-    {
-     "rule": "series",
-     "file": "supply/grid/out/room_2029_2030.json",
-     "path": "/ladders/y2029/points[4]/2028/base_p",
-     "stored": "0.915",
-     "whole_percent": "92%",
-     "how": "half up",
-     "rule_shows": "91.5%",
-     "varies": "[4]",
-     "run": 3
-    },
-    {
-     "rule": "series",
-     "file": "supply/grid/out/room_2029_2030.json",
-     "path": "/ladders/y2029/points[4]/2028/base_p",
-     "stored": "0.915",
-     "whole_percent": "91%",
-     "how": "rounded down",
-     "rule_shows": "91.5%",
-     "varies": "[4]",
-     "run": 3
-    },
-    {
-     "rule": "series",
-     "file": "supply/grid/out/room_2029_2030.json",
-     "path": "/ladders/both/points[4]/2028/base_p",
-     "stored": "0.915",
-     "whole_percent": "92%",
-     "how": "half up",
-     "rule_shows": "91.5%",
-     "varies": "[4]",
-     "run": 3
-    },
-    {
-     "rule": "series",
-     "file": "supply/grid/out/room_2029_2030.json",
-     "path": "/ladders/both/points[4]/2028/base_p",
-     "stored": "0.915",
-     "whole_percent": "91%",
-     "how": "rounded down",
-     "rule_shows": "91.5%",
-     "varies": "[4]",
-     "run": 3
-    },
-    {
-     "rule": "series",
-     "file": "supply/money/out/money_ladder.json",
-     "path": "/singles/labs_p50/2028/by_power_path/gov_pace",
-     "stored": "0.915",
-     "whole_percent": "91%",
-     "how": "rounded down",
-     "rule_shows": "91.5%",
-     "varies": "/labs_p50",
-     "run": 3
     }
    ]
   },
   {
    "doc": "supply",
-   "line": 1634,
+   "line": 1644,
    "matches": [
     {
      "rule": "siblings",
@@ -7986,7 +7966,7 @@
   },
   {
    "doc": "supply",
-   "line": 1660,
+   "line": 1670,
    "matches": [
     {
      "rule": "range",
@@ -8022,7 +8002,7 @@
   },
   {
    "doc": "supply",
-   "line": 1731,
+   "line": 1741,
    "matches": [
     {
      "rule": "series",
@@ -8050,7 +8030,7 @@
   },
   {
    "doc": "supply",
-   "line": 1732,
+   "line": 1742,
    "matches": [
     {
      "rule": "siblings",
@@ -8108,7 +8088,7 @@
   },
   {
    "doc": "supply",
-   "line": 1740,
+   "line": 1750,
    "matches": [
     {
      "rule": "siblings",
@@ -8127,7 +8107,7 @@
   },
   {
    "doc": "supply",
-   "line": 1844,
+   "line": 1854,
    "matches": [
     {
      "rule": "siblings",
@@ -8159,7 +8139,7 @@
   },
   {
    "doc": "supply",
-   "line": 1914,
+   "line": 1924,
    "matches": [
     {
      "rule": "range",
@@ -8232,7 +8212,7 @@
   },
   {
    "doc": "supply",
-   "line": 1915,
+   "line": 1925,
    "matches": [
     {
      "rule": "siblings",
@@ -8264,7 +8244,7 @@
   },
   {
    "doc": "supply",
-   "line": 1968,
+   "line": 1978,
    "matches": [
     {
      "rule": "series",
@@ -8281,7 +8261,7 @@
   },
   {
    "doc": "supply",
-   "line": 1973,
+   "line": 1983,
    "matches": [
     {
      "rule": "series",
@@ -8298,7 +8278,7 @@
   },
   {
    "doc": "supply",
-   "line": 1975,
+   "line": 1985,
    "matches": [
     {
      "rule": "series",
@@ -8315,7 +8295,7 @@
   },
   {
    "doc": "supply",
-   "line": 1998,
+   "line": 2008,
    "matches": [
     {
      "rule": "siblings",
@@ -8347,7 +8327,7 @@
   },
   {
    "doc": "supply",
-   "line": 2008,
+   "line": 2018,
    "matches": [
     {
      "rule": "siblings",
@@ -8366,7 +8346,7 @@
   },
   {
    "doc": "supply",
-   "line": 2069,
+   "line": 2079,
    "matches": [
     {
      "rule": "range",
@@ -8387,7 +8367,7 @@
   },
   {
    "doc": "supply",
-   "line": 2084,
+   "line": 2094,
    "matches": [
     {
      "rule": "series",
@@ -8404,7 +8384,7 @@
   },
   {
    "doc": "supply",
-   "line": 2085,
+   "line": 2095,
    "matches": [
     {
      "rule": "series",
@@ -8421,7 +8401,7 @@
   },
   {
    "doc": "supply",
-   "line": 2086,
+   "line": 2096,
    "matches": [
     {
      "rule": "series",
@@ -8438,7 +8418,7 @@
   },
   {
    "doc": "supply",
-   "line": 2087,
+   "line": 2097,
    "matches": [
     {
      "rule": "series",
@@ -8609,7 +8589,7 @@
   },
   {
    "doc": "supply",
-   "line": 2088,
+   "line": 2098,
    "matches": [
     {
      "rule": "series",
@@ -8626,7 +8606,7 @@
   },
   {
    "doc": "supply",
-   "line": 2161,
+   "line": 2171,
    "matches": [
     {
      "rule": "series",
@@ -8643,7 +8623,7 @@
   },
   {
    "doc": "supply",
-   "line": 2234,
+   "line": 2244,
    "matches": [
     {
      "rule": "siblings",
@@ -8662,7 +8642,7 @@
   },
   {
    "doc": "supply",
-   "line": 2264,
+   "line": 2274,
    "matches": [
     {
      "rule": "siblings",
@@ -8681,7 +8661,7 @@
   },
   {
    "doc": "supply",
-   "line": 2505,
+   "line": 2515,
    "matches": [
     {
      "rule": "siblings",
@@ -8724,7 +8704,7 @@
   },
   {
    "doc": "supply",
-   "line": 2522,
+   "line": 2532,
    "matches": [
     {
      "rule": "series",
@@ -8752,7 +8732,7 @@
   },
   {
    "doc": "supply",
-   "line": 2524,
+   "line": 2534,
    "matches": [
     {
      "rule": "series",
@@ -8780,7 +8760,7 @@
   },
   {
    "doc": "supply",
-   "line": 2535,
+   "line": 2545,
    "matches": [
     {
      "rule": "siblings",
@@ -8799,7 +8779,7 @@
   },
   {
    "doc": "supply",
-   "line": 2537,
+   "line": 2547,
    "matches": [
     {
      "rule": "series",
@@ -8827,7 +8807,7 @@
   },
   {
    "doc": "supply",
-   "line": 2575,
+   "line": 2585,
    "matches": [
     {
      "rule": "siblings",
@@ -8898,7 +8878,7 @@
   },
   {
    "doc": "supply",
-   "line": 2576,
+   "line": 2586,
    "matches": [
     {
      "rule": "siblings",
@@ -8917,7 +8897,7 @@
   },
   {
    "doc": "supply",
-   "line": 2580,
+   "line": 2590,
    "matches": [
     {
      "rule": "siblings",
@@ -9102,7 +9082,7 @@
   },
   {
    "doc": "supply",
-   "line": 2590,
+   "line": 2600,
    "matches": [
     {
      "rule": "series",
@@ -9119,7 +9099,7 @@
   },
   {
    "doc": "supply",
-   "line": 2667,
+   "line": 2677,
    "matches": [
     {
      "rule": "siblings",
@@ -9164,7 +9144,7 @@
   },
   {
    "doc": "supply",
-   "line": 2669,
+   "line": 2679,
    "matches": [
     {
      "rule": "siblings",
@@ -9235,7 +9215,7 @@
   },
   {
    "doc": "supply",
-   "line": 2697,
+   "line": 2707,
    "matches": [
     {
      "rule": "series",
@@ -9337,7 +9317,7 @@
   },
   {
    "doc": "supply",
-   "line": 2698,
+   "line": 2708,
    "matches": [
     {
      "rule": "series",
@@ -9439,7 +9419,7 @@
   },
   {
    "doc": "supply",
-   "line": 2700,
+   "line": 2710,
    "matches": [
     {
      "rule": "series",
@@ -9541,7 +9521,7 @@
   },
   {
    "doc": "supply",
-   "line": 2704,
+   "line": 2714,
    "matches": [
     {
      "rule": "series",
@@ -9728,7 +9708,7 @@
   },
   {
    "doc": "supply",
-   "line": 2705,
+   "line": 2715,
    "matches": [
     {
      "rule": "siblings",
@@ -9849,7 +9829,7 @@
   },
   {
    "doc": "supply",
-   "line": 2706,
+   "line": 2716,
    "matches": [
     {
      "rule": "series",
@@ -9969,7 +9949,7 @@
   },
   {
    "doc": "supply",
-   "line": 2783,
+   "line": 2793,
    "matches": [
     {
      "rule": "range",
@@ -10005,7 +9985,7 @@
   },
   {
    "doc": "supply",
-   "line": 2940,
+   "line": 2950,
    "matches": [
     {
      "rule": "siblings",
@@ -10035,7 +10015,7 @@
   },
   {
    "doc": "supply",
-   "line": 2959,
+   "line": 2969,
    "matches": [
     {
      "rule": "series",
@@ -10052,7 +10032,7 @@
   },
   {
    "doc": "supply",
-   "line": 2978,
+   "line": 2988,
    "matches": [
     {
      "rule": "range",
@@ -10073,7 +10053,7 @@
   },
   {
    "doc": "supply",
-   "line": 3060,
+   "line": 3070,
    "matches": [
     {
      "rule": "siblings",
@@ -10118,7 +10098,7 @@
   },
   {
    "doc": "supply",
-   "line": 3129,
+   "line": 3139,
    "matches": [
     {
      "rule": "series",
@@ -10234,7 +10214,7 @@
   },
   {
    "doc": "supply",
-   "line": 3144,
+   "line": 3154,
    "matches": [
     {
      "rule": "siblings",
@@ -10305,7 +10285,7 @@
   },
   {
    "doc": "supply",
-   "line": 3248,
+   "line": 3258,
    "matches": [
     {
      "rule": "siblings",
@@ -10324,7 +10304,7 @@
   },
   {
    "doc": "supply",
-   "line": 3308,
+   "line": 3318,
    "matches": [
     {
      "rule": "series",
@@ -10352,7 +10332,7 @@
   },
   {
    "doc": "supply",
-   "line": 3340,
+   "line": 3350,
    "matches": [
     {
      "rule": "series",
@@ -10391,7 +10371,7 @@
   },
   {
    "doc": "supply",
-   "line": 3374,
+   "line": 3384,
    "matches": [
     {
      "rule": "series",

@@ -106,5 +106,9 @@
   {"maker": "Siemens Energy", "site": "Richland, MS", "class": "HV switchgear", "capex_musd": null, "start": "n/d", "capacity": "n/d", "label": "Fs"},
   {"maker": "GE Vernova", "site": "Charleroi, PA", "class": "HV breakers, switchgear", "capex_musd": 138, "start": "n/d", "capacity": "n/d", "label": "Fs"},
   {"maker": "Hyosung with Quanta", "site": "US (JV)", "class": "EHV circuit breakers", "capex_musd": null, "start": "JV formed Jun 2026", "capacity": "n/d", "label": "Fs"}
- ]
+ ],
+ "outside_studies": {
+  "_note": "F2: a journal study as the trade press reports it; we did not read the paper. No script reads this block. Compare it with lpt_balance.overall_shortage_share in the output.",
+  "johns_hopkins_2030": {"what": "Johns Hopkins University study in Cell Reports Sustainability on US supply of transformers and other grid-supporting equipment to 2030", "transformer_shortfall_2030_high_growth": 0.15, "transformer_shortfall_2030_high_growth_as_written": "nearly 15%", "transformers_2030_modest_growth": "enough transformers", "grid_equipment_shortfall_2030_modest_growth": 0.16, "grid_equipment_shortfall_2030_high_growth": 0.30, "grid_equipment_shortfall_2030_high_growth_as_written": "almost 30%", "minerals": "copper runs short in 2027; steel and nickel are the next-tightest by 2030", "lead_times": "transformer lead times of up to two years, four times the level before 2022 (research that the study cites)", "data_center_share_of_us_electricity_2030": [0.09, 0.17], "data_center_share_basis": "EPRI analysis in the study", "maker_in_the_article": "Hitachi: about 30% compound annual growth over the past four years; $1.5B invested with suppliers, and its direct suppliers $2B more", "label": "F2", "date": "2026-12-22", "url": "https://www.utilitydive.com/news/us-could-face-shortfall-of-critical-grid-equipment-by-2030-johns-hopkins-r/886594/"}
+ }
 }

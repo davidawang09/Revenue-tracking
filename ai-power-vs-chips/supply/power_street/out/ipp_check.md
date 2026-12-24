@@ -128,6 +128,15 @@ Capacity rent per kW of nameplate: $63.0 a year before tax; to May 2030, worth $
 | PJM's board started a reliability backstop procurement in January 2026 as a 'transitional measure'; Jefferies estimated that more than 12.5 GW of gas combined-cycle plants could be built to cover the 2028/29 and 2029/30 shortfalls (Utility Dive, 20 January 2026) | F | New supply paid for by large loads lowers the price after the collar; the timing (plants built in 2029-2032) matters more than the size. |
 | FERC: a 'time-limited price collar' for 2028/29 and 2029/30, backed by all 13 governors, the White House council and DOE (PJM Inside Lines) | F | The collar ends after 31 May 2030 unless it is extended again; a third extension is the main risk to k above 0. |
 | In the 12 months to late September 2026 the shares of Vistra, Constellation, NRG and Talen fell 30%, 22%, 41% and 28% (S&P Global, 1 October 2026) | F2 | The fall came while the auctions cleared at the cap, so the market did not price the cap as lasting (I). |
+| Texas commission (11 December 2026): approved a net metering arrangement for 1.2 GW from Vistra's 2.4 GW Comanche Peak nuclear plant to Amazon data centers; the load ramps from 100 MW at the end of 2027 to 1.2 GW at the end of 2031. Among the six conditions: the load curtails within 30 minutes on ERCOT's call; the plant's full output is available to the grid unless the plant is in an outage; the load takes no part in demand-response programs and buys no power from the grid; when the plant is unavailable, the load relies on on-site backup that runs independent of the grid. ERCOT's study found no planning-criteria violations and a negative effect on planning reserve margins (Utility Dive, 22 December 2026) | F2 | Texas approves nuclear co-location on the condition that the load brings its own backup and gives the plant back to the grid in an emergency. For Vistra this is contracted nuclear output outside PJM with the regulator's approval; the check sizes it per $10/MWh of premium (contracts approved after the guides). By its ramp it does not move the 2027-2028 cash flow or our levels. The backup condition adds demand for on-site generators (I). |
+
+## Contracts approved after the guides (sized per $10/MWh of premium; not in the valuation)
+
+| Company | Contract | MW at full ramp | TWh a year | $M a year per $10/MWh | $ a share | Share of the 2027 guide mid | $M a year at the first step |
+|---|---|---|---|---|---|---|---|
+| Vistra | Comanche Peak nuclear plant to Amazon data centers (Texas, outside PJM) (approved 2026-12-11; 100 MW at 2027-12 to 1200 MW at 2031-12) | 1200 | 9.78 | 97.8 | 0.29 | 2.1% | 8.1 |
+
+Basis [E]: MW x 8,760 hours x the capacity factor x $10/MWh, before tax. The contract prices are not public.
 
 ## Limits
 

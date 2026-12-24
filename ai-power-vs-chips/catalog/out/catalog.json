@@ -1,8 +1,8 @@
 {
  "_about": "Hand-kept registry of the data assets behind the US AI power vs chips models. catalog/build_catalog.py checks every path, counts records and writes catalog/out/. Access: 'open' = a plain GET works (see out/access_check.tsv); 'session' = read in a session through search or a page fetch, no script; 'snippet' = search-result text only; 'blocked' = the site refuses automated clients (HTTP 403); 'needs key' = an API key the session does not hold.",
  "generated_from": "catalog/registry.json",
- "n_assets": 72,
- "n_files": 423,
+ "n_assets": 73,
+ "n_files": 427,
  "assets": [
   {
    "id": "sites_epoch",
@@ -773,7 +773,7 @@
    "as_of": "2026-12-19",
    "label": "F / E / I",
    "gap": "Three October lists give two 12-month cohorts and one 12-24 month cohort, so each base rate rests on one or two observations; a thin cell (under 300 MW) falls back to a pooled rate. Combined-cycle plant still waiting for approvals has 0.8 GW of history (12-month cohorts), and none of it arrived. MW are EIA's preliminary net summer estimates, and the windows end in October, not December. Balancing authorities are mapped to our seven regions by hand. Data-center load is set against net summer capacity one for one, and load growth that is not data centers is left out. Units are kept as totals; the workbooks' plant, owner and county names are not copied.",
-   "feeds": "WS11 regional checks (the generation side for 2027-2028: firm and storage MW expected on time against our data-center adds by region); the PJM hold case on the shock ladder; signposts (EIA-860M monthly, next release 23 December 2026); reads the WS11 and WS19 grid balance and the WP86 output and feeds nothing back to the model",
+   "feeds": "WS11 regional checks (the generation side for 2027-2028: firm and storage MW expected on time against our data-center adds by region); the PJM hold case on the shock ladder; signposts (EIA-860M monthly: gov/eia_monthly.py reads each new list against the October list; next release 26 January 2027); reads the WS11 and WS19 grid balance and the WP86 output and feeds nothing back to the model",
    "files": [
     {
      "path": "gov/eia_pipeline.py",
@@ -800,6 +800,60 @@
     "gov/out/eia_pipeline.json::pipeline_2026": 4
    },
    "last_commit": "2026-12-20",
+   "access_check": null
+  },
+  {
+   "id": "gov_eia_monthly",
+   "ws": "gov",
+   "title": "EIA-860M month on month: the November 2026 generator list against the October 2026 list (firm MW due for the shared grid by window, the fate of October's firm units, new entries, retirements, the later lists in PJM, MISO and SPP, and the units held by DOE's orders) (WP135)",
+   "side": "power",
+   "link": "grid power",
+   "record": "list x sheet checks (rows and MW on the Operating, Planned, Retired and Canceled or Postponed sheets); window (November-October, to October 2027, 2028, 2029 and 2030) x list x firm MW (all, shared grid, named campuses) x region x group x status class; October's firm units x window x fate one month on (operating, same month, later, past the window, earlier, canceled, not found); new firm entries x region x group; combined cycle that waits for approval; units that started to operate in the month x group; planned firm retirements x window and their changes; PJM firm units for November 2028-October 2029 and MISO and SPP units for November 2028-October 2030 x status class; held units x region x change of the retirement date; the reading against the signpost; checks (the October list equals the stored pipeline output)",
+   "count": [
+    "gov/out/eia_monthly.json::firm_due",
+    "gov/out/eia_monthly.json::fate_of_octobers_firm_units",
+    "gov/out/eia_monthly.json::checks"
+   ],
+   "paths": [
+    "gov/eia_monthly.py",
+    "gov/inputs/eia_monthly.json",
+    "gov/out/eia_monthly.json",
+    "gov/out/eia_monthly.md"
+   ],
+   "source": "EIA, Preliminary Monthly Electric Generator Inventory (Form EIA-860M), October 2026 and November 2026 workbooks (the November list was released on 23 December 2026); the regions, groups, status classes and campus tokens of WP87; the unit list of WP101",
+   "source_type": "government survey (monthly)",
+   "host": "www.eia.gov",
+   "access": "open",
+   "as_of": "2026-12-23",
+   "label": "F / E",
+   "gap": "One month of change is a small sample: 0.122 of the firm MW due by October 2027 got a later date, all inside the window; 32.8 MW of the next window did too, and nothing moved past October 2028; no unit of the two last windows moved. The reading rule is ours [E]: toward power if about a third of the 12-24 month list slips past October 2028 or the list shrinks by a tenth. MW are EIA's preliminary net summer estimates. The output keeps totals only: no plant, owner or county names. WP87's base rates stay on the October lists. Next: the December list (26 January 2027).",
+   "feeds": "The EIA-860M tracker row; the signpost row of the summary report; the signposts of WP87, WP91, WP92 and WP101 (the firm list for 2027-2028, PJM's list for 2029, the MISO and SPP lists, the held units); reads the WP87 inputs and output and the WP101 unit list and feeds nothing back to the model",
+   "files": [
+    {
+     "path": "gov/eia_monthly.py",
+     "what": "EIA-860M month on month (WP135): the November 2026 list against the October list for the firm MW due for the shared grid by window, region and status, the fate of October's firm units, new entries, units that started, retirements, the later lists in PJM, MISO and SPP, and the units held by DOE's orders; asserts that the October list reads the same as `gov/out/eia_pipeline.json`; writes totals only"
+    },
+    {
+     "path": "gov/inputs/eia_monthly.json",
+     "what": "The two lists (file name, title check, link and release date), the four windows, the later lists by region and the thresholds of the reading"
+    },
+    {
+     "path": "gov/out/eia_monthly.json",
+     "what": null
+    },
+    {
+     "path": "gov/out/eia_monthly.md",
+     "what": null
+    }
+   ],
+   "n_files": 4,
+   "bytes": 42162,
+   "record_counts": {
+    "gov/out/eia_monthly.json::firm_due": 4,
+    "gov/out/eia_monthly.json::fate_of_octobers_firm_units": 4,
+    "gov/out/eia_monthly.json::checks": 3
+   },
+   "last_commit": null,
    "access_check": null
   },
   {
@@ -848,7 +902,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 169817,
+   "bytes": 170577,
    "record_counts": {
     "gov/out/nerc_margins.json::areas": 23,
     "gov/out/nerc_margins.json::regions": 7,
@@ -903,7 +957,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 53209,
+   "bytes": 54148,
    "record_counts": {
     "gov/inputs/pjm_newer_lists.json::eit.requests": 4,
     "gov/out/pjm_newer_lists.json::cases": 6,
@@ -1321,7 +1375,7 @@
    "source_type": "press and research extracts",
    "host": "search snippets",
    "access": "snippet",
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-23",
    "label": "F2 / E",
    "feeds": "chip model v4 (substrate ceiling 2027-2028)",
    "files": [
@@ -1343,9 +1397,9 @@
     }
    ],
    "n_files": 4,
-   "bytes": 13589,
+   "bytes": 14445,
    "record_counts": {
-    "supply/substrates/inputs/substrate_facts.json::makers": 8,
+    "supply/substrates/inputs/substrate_facts.json::makers": 9,
     "supply/substrates/inputs/substrate_facts.json::materials": 9
    },
    "last_commit": "2026-12-11",
@@ -1803,7 +1857,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 58729,
+   "bytes": 60111,
    "record_counts": {
     "supply/transformers/inputs/transformers_inputs.json::plant_additions": 12,
     "supply/transformers/inputs/transformers_inputs.json::ratios": 23
@@ -1943,7 +1997,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 55934,
+   "bytes": 60173,
    "record_counts": {
     "supply/trackers/out/trackers.json::trackers": 13,
     "supply/trackers/out/trackers.json::calendar": 31
@@ -2544,7 +2598,7 @@
     }
    ],
    "n_files": 14,
-   "bytes": 360133,
+   "bytes": 362432,
    "record_counts": {
     "supply/dram/inputs/memory_street.json::micron.street_eps": 5,
     "supply/dram/inputs/memory_street.json::micron.targets": 6,
@@ -2792,7 +2846,7 @@
     }
    ],
    "n_files": 4,
-   "bytes": 171627,
+   "bytes": 171726,
    "record_counts": {
     "catalog/out/audit_2027_2028.json::inputs": 19,
     "catalog/out/audit_2027_2028.json::tornado": 79,
@@ -2866,7 +2920,7 @@
    "title": "Chart audit: every chart and diagram in the doc with the repo files its numbers come from and the workstream that last checked it; a scan lists the charts whose sources moved since that check, the numbers in a chart that match an old value, the model versions a chart names other than the current one, and the numbers that no listed source holds; an edge check lists the chart formats and data numbers that show a share on a rounding edge without the edge rule",
    "side": "all",
    "link": "all",
-   "record": "chart (65 charts and diagrams: tab, widget, embed, title, sources, the workstream that last checked it, what the number scan cannot see, the older model versions it names on purpose, the worked-out numbers a hand check traced, and the edge-check matches read by hand as other numbers); per scan: chart x changed source (status, changed numeric leaves), number hits (number, place in the code, file, leaf, old and new value), labels (model versions in the code and the caption, label hits, caption found) and values (numbers read, numbers not in the sources, values_ok entries not needed); per edge check: chart x check (a whole-percent or one-decimal format with no edge branch; a series of a source in the chart data at the whole or one-decimal form of an edge store) with key, number, source leaf, stored value and what the rule shows",
+   "record": "chart (68 charts and diagrams: tab, widget, embed, title, sources, the workstream that last checked it, what the number scan cannot see, the older model versions it names on purpose, the worked-out numbers a hand check traced, and the edge-check matches read by hand as other numbers); per scan: chart x changed source (status, changed numeric leaves), number hits (number, place in the code, file, leaf, old and new value), labels (model versions in the code and the caption, label hits, caption found) and values (numbers read, numbers not in the sources, values_ok entries not needed); per edge check: chart x check (a whole-percent or one-decimal format with no edge branch; a series of a source in the chart data at the whole or one-decimal form of an edge store) with key, number, source leaf, stored value and what the rule shows",
    "count": [
     "docgen/charts_manifest.json::charts"
    ],
@@ -2881,7 +2935,7 @@
    "source_type": "model output",
    "host": "none",
    "access": "open",
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-24",
    "label": "F",
    "feeds": "the chart check after each workstream whose outputs feed a chart (WORKPLAN rows 121 and 122); WP103 fixed 9 charts and the text beside a tenth; WP104 fixed one chart's model version and one chart's rounding edges, and added the missing sources of six charts; WP113 fixed eight charts for the edge rule (five number formats, 24 data points)",
    "gap": "Each chart's source list is hand-kept (WP103 found two charts mapped to too few files; WP104 six more, with the value check). The number scan finds old numbers only, the label check model versions only, and the value check numbers with no place to come from (a match can be chance): a stale as-of date or another label still needs a read. The checks need inputs from the doc: the code of each listed chart saved as a file, and markdown exports of the tabs. The edge check is a matcher too: a number in a chart's data can equal an edge store's whole or one-decimal form by chance (its two matches in the capex-guide chart are guide sums that the chart does not plot).",
@@ -2908,9 +2962,9 @@
     }
    ],
    "n_files": 5,
-   "bytes": 53218,
+   "bytes": 55503,
    "record_counts": {
-    "docgen/charts_manifest.json::charts": 65
+    "docgen/charts_manifest.json::charts": 68
    },
    "last_commit": "2026-12-23",
    "access_check": null
@@ -3031,12 +3085,12 @@
     }
    ],
    "n_files": 7,
-   "bytes": 444759,
+   "bytes": 443837,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 82,
     "rebuild/out/raw_check.json::doc_candidates": 98,
     "rebuild/out/raw_check.json::not_rounded_once_by_file": 0,
-    "rebuild/out/edge_scan.json::candidates": 228
+    "rebuild/out/edge_scan.json::candidates": 231
    },
    "last_commit": "2026-12-23",
    "access_check": null
@@ -3474,7 +3528,7 @@
    "source_type": "government reports and data, industry research, sell-side research as reported",
    "host": "www.eia.gov; www.energy.gov; www.nerc.com; www.census.gov; www.jll.com; epoch.ai; www.utilitydive.com; about.bnef.com; search snippets",
    "access": "session",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-23",
    "label": "F / Fs / E",
    "gap": "Sell-side and most industry figures are read through press reports and search summaries (label Fs), not the reports themselves. The factor that puts each figure on our basis is our estimate, and it is stated with the figure.",
    "feeds": "the reconciliation (recon/build_recon.py): 22 tests (forecasts and actual counts make the outside median; floors and ceilings are bounds), the calls under four sets of weights, break-even power, the 2025-2026 back-test; the weight test and the reading of a measured 2027 count (recon/weights_breakeven.py, WP97); the reading of the January capex guides (recon/capex_guide_reading.py, WP98); the items not in the call, run together on the gap model's draws (recon/one_sided_run.py, WP129: small sites, fiber and the chip-tool slip; a check, it feeds no model); both sides together, the chip-side items with each named power shock of the shock ladder, and the power cut that offsets them (recon/two_sided_run.py, WP130; a check, it feeds no model); the doc tab 'Reconciliation with outside reports'; the summary report",
@@ -3493,7 +3547,7 @@
     },
     {
      "path": "recon/inputs/outside_reports.json",
-     "what": "Hand-kept database of outside reports (2026-12-19): 60 sources, 73 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 45 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it)"
+     "what": "Hand-kept database of outside reports (2026-12-23): 62 sources, 75 figures on our basis (publisher, date, label, quality grade, kind, value as published, conversion), 49 evidence items, 22 tests with verdicts and conviction, 8 back-test rows, 5 revision paths, the weights of the four views and the texts of the four worlds; the block `mix_2027` (WP30: Rystad's two 2027 shares and PJM count, and a ladder of outside on-site shares; `recon/build_recon.py` does not read it)"
     },
     {
      "path": "recon/inputs/two_sided_inputs.json",
@@ -3561,11 +3615,11 @@
     }
    ],
    "n_files": 20,
-   "bytes": 828730,
+   "bytes": 832968,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 75,
-    "recon/inputs/outside_reports.json::sources": 60,
-    "recon/inputs/outside_reports.json::evidence": 45,
+    "recon/inputs/outside_reports.json::sources": 62,
+    "recon/inputs/outside_reports.json::evidence": 49,
     "recon/inputs/outside_reports.json::tests": 22,
     "recon/inputs/outside_reports.json::backtest": 8,
     "recon/inputs/outside_reports.json::revisions": 5
@@ -3906,7 +3960,7 @@
    "source_type": "press, industry research, model output",
    "host": "search snippets",
    "access": "session",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-23",
    "label": "Fs / E / I",
    "feeds": "the supply tab's WP33 section; the risk list, signposts and thirty-eighth and forty-third change-log entries of the main tab; the summary report",
    "gap": "The share of the moratorium count that was due in 2027 is not known (the cases take all of it, an upper bound); Rystad does not say if its GW are IT or facility power; the China items are a calendar, not a balance. The screen reads the model and feeds nothing back.",
@@ -3929,12 +3983,12 @@
     }
    ],
    "n_files": 4,
-   "bytes": 143870,
+   "bytes": 146035,
    "record_counts": {
     "supply/screen/out/screen.json::moratoria": 8,
     "supply/screen/out/screen.json::china_controls": 3,
     "supply/screen/out/screen.json::screen": 14,
-    "supply/screen/inputs/screen_inputs.json::_sources": 69
+    "supply/screen/inputs/screen_inputs.json::_sources": 70
    },
    "last_commit": "2026-12-22",
    "access_check": null
@@ -4086,10 +4140,10 @@
     }
    ],
    "n_files": 4,
-   "bytes": 126002,
+   "bytes": 134783,
    "record_counts": {
-    "supply/power_street/inputs/ipp_street.json::sources": 31,
-    "supply/power_street/inputs/ipp_street.json::signals": 7,
+    "supply/power_street/inputs/ipp_street.json::sources": 32,
+    "supply/power_street/inputs/ipp_street.json::signals": 8,
     "supply/power_street/inputs/ipp_street.json::companies": 4,
     "supply/power_street/inputs/ipp_street.json::private_deals": 3
    },

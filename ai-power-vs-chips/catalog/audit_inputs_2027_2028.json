@@ -46,7 +46,7 @@
    "cross_check": "Switched-on nameplate: supply lens 10.7 / 20.8 GW (2027 / 2028), project lens 13.6 / 22.9, model 12 / 21; the two lenses are 27% apart in 2027. A tracker pace of 6 / 10 GW is the low outside view. ERCOT's survey of 429 sites (10 Dec 2026) adds a second double count, on-site plant beside a hookup that covers the load: 0.16 / 0.22 GW on the upper side, 0.93 / 1.19 GW at ERCOT's rate on every US grid GW (extreme bound; WP26)",
    "grade": {"2027": "C", "2028": "C"},
    "gap": "The base still uses the assumed path. The lag from delivery to power-on is fitted on 2026 alone (11 months, 8-16). The largest power-side swing in 2027.",
-   "fix": "EIA-860M each month (the December release is due about 24 Dec 2026); maker results in late January 2027 (GE Vernova slots, Caterpillar, Bloom)",
+   "fix": "EIA-860M each month (the November list came on 23 Dec 2026; the December list is due on 26 Jan 2027); maker results in late January 2027 (GE Vernova slots, Caterpillar, Bloom)",
    "cases": ["onsite_ws7", "onsite_tracker_pace", "onsite_outside_views", "sa_like_power", "ob_frontier_like", "all_bridges_move", "bridge_fast", "bridge_slow", "most_bridges", "hybrid_ercot", "hybrid_us_x2", "hybrid_us_flat"]},
   {"id": "ai_share", "name": "AI share of new data-center power", "side": "power", "model_key": "ai_share", "unit": "share of new US data-center power", "assets": ["ws13_ai_share"],
    "counted_from": "Non-AI load growth (conventional servers, storage, network) taken off the total",

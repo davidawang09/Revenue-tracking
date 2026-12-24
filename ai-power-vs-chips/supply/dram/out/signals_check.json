@@ -440,6 +440,15 @@
    "src": [
     "tf_hbm_profit_dec22"
    ]
+  },
+  {
+   "id": "spot_dec23",
+   "what": "TrendForce (23 December 2026): spot prices of DDR5 2Gx8 chips fell 16% between early December and 22 December; the average spot price of mainstream DDR4 1Gx8 3200 chips fell 3.12% in a week, from $39.80 (16 December) to $38.56 (22 December); buyers wait and trading volumes are low; NAND spot shows early signs of a bottom after panic selling (512Gb TLC wafers fell 1.48% in the week, to $9.236)",
+   "effect": "none on our path; DRAM spot keeps falling after the 7 December reading in the spot row above, toward the level where spot meets our 2027 contract price; it is one more sign for the early-turn path of WP131 and not a contract-price fact [I]",
+   "label": "F",
+   "src": [
+    "tf_spot_dec23"
+   ]
   }
  ],
  "verdict": [

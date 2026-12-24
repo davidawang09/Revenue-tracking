@@ -1,6 +1,6 @@
 # Reconciliation with outside reports: scorecard
 
-As of 2026-12-19. 60 sources, 75 outside figures, 22 tests. Written by recon/build_recon.py; do not edit by hand.
+As of 2026-12-23. 62 sources, 75 outside figures, 22 tests. Written by recon/build_recon.py; do not edit by hand.
 
 ## 1. Each headline number against outside reports
 

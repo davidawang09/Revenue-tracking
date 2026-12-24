@@ -1,0 +1,17 @@
+{
+  "_note": "Hand-kept. EIA-860M month on month (WP135): the November 2026 list against the October 2026 list. Sheets, regions, groups, status classes and the campus tokens come from gov/inputs/eia_pipeline.json, so both scripts use one set of rules. Outputs keep totals only: no plant, owner or county names.",
+  "label": "F for the lists (EIA's preliminary monthly inventory); E for our grouping and our reading",
+  "old": {"vintage": "2026-10", "file": "october_generator2026.xlsx", "title_has": "as of October 2026"},
+  "new": {"vintage": "2026-11", "file": "november_generator2026.xlsx", "title_has": "as of November 2026",
+          "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx", "released": "2026-12-23"},
+  "source": {"url": "https://www.eia.gov/electricity/data/eia860m/", "what": "EIA, Preliminary Monthly Electric Generator Inventory (Form EIA-860M). November 2026 data, released 23 December 2026.", "label": "F"},
+  "windows": {"H1": ["Nov 2026 to Oct 2027", 2026, 2027], "H2": ["Nov 2027 to Oct 2028", 2027, 2028], "H3": ["Nov 2028 to Oct 2029", 2028, 2029], "H4": ["Nov 2029 to Oct 2030", 2029, 2030]},
+  "later_lists": {"_basis": "[E] The same windows as gov/pjm_newer_lists.py (PJM, November 2028 to October 2029) and gov/miso_spp_newer_lists.py (MISO and SPP, November 2028 to October 2030).", "pjm": ["H3"], "miso_spp": ["H3", "H4"]},
+  "reading": {
+    "_basis": "[E] The signpost of gov/inputs/eia_pipeline.json: toward power if more than about a third of the 12-24 month firm list moves past October 2028 or the list shrinks; toward chips if the firm MW due by October 2028 holds and more of it is under construction.",
+    "slip_share_toward_power": 0.33,
+    "shrink_share_toward_power": 0.1,
+    "growth_share_toward_chips": 0.05,
+    "building_share_move": 0.02
+  }
+}

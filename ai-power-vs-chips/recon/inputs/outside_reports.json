@@ -1,6 +1,6 @@
 {
  "_about": "Reconciliation with outside reports (2026-12-16). Each outside figure is kept as published, with its source, and is put on our basis with a stated factor. recon/build_recon.py reads this file and the model outputs and writes recon/out/recon.json and recon/out/scorecard.md. Labels: [F] a page or data file we read; [F, secondary] a search summary of a named report (we could not read the report); quality A = primary document read, B = a named report through a summary, C = basis unclear or derived by us. Kind (2026-12-18): forecast or actual (used for the outside range and median), floor (already operating or being built, or a subset of all projects), ceiling (equipment reserved or a supply limit), plan and history (shown, not used). Floors and ceilings are shown as bounds.",
- "as_of": "2026-12-19",
+ "as_of": "2026-12-23",
  "our_basis": "New US facility GW for each calendar year at design peak (IT plus cooling and losses). Chips at 1.9 x chip TDP. IT x 1.2 = facility.",
  "conversions": {
   "it_to_facility": 1.2,
@@ -870,6 +870,26 @@
    "access": "search summary",
    "label": "[F, secondary]",
    "url": "https://www.wartsila.com/usa/media/news/27-10-2026-wartsila-s-interim-report-january-september-2026-3806530"
+  },
+  {
+   "id": "trendforce_2026_12_23",
+   "publisher": "TrendForce (press release)",
+   "title": "2027 AI Server Shipment Growth Forecast Cut to 28-29% Amid Tighter U.S. Export Controls and Component Supply Imbalances",
+   "date": "2026-12-23",
+   "type": "industry research",
+   "access": "page read",
+   "label": "[F]",
+   "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html"
+  },
+  {
+   "id": "ercot_onsite_2026_12",
+   "publisher": "ERCOT at the Texas commission's open meeting of 17 December 2026, as reported by Utility Dive",
+   "title": "Texas to require large loads to pay transmission costs based on 85% of peak demand",
+   "date": "2026-12-21",
+   "type": "trade press",
+   "access": "page read",
+   "label": "[F, secondary]",
+   "url": "https://www.utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/"
   }
  ],
  "datapoints": [
@@ -2366,6 +2386,30 @@
    "side": "against",
    "source": "street_nvda_fy29",
    "text": "For 2028, the Street's Nvidia numbers (about $838B in calendar 2028) need 35% more Nvidia-cluster money than our buyers fund ($601B), and Broadcom's fiscal-2028 projection would take 80% of the custom spend we fund for its buyers. Together they need buyer capex x 1.35 on our 2028 base."
+  },
+  {
+   "test": "direction_2028",
+   "side": "for",
+   "source": "trendforce_2026_12_23",
+   "text": "TrendForce cut its forecast of AI server shipments on 23 December 2026: growth of 28-29% in 2027 and about 8% in 2028, in units, with more cuts possible. Our chip flow grows 38% and 12% in GW (29.7, 41.1 and 45.9 GW). It names shortages of HBM, CPUs, substrates and MLCCs, and lower order visibility at neoclouds after the new export rules."
+  },
+  {
+   "test": "direction_2028",
+   "side": "against",
+   "source": "trendforce_2026_12_23",
+   "text": "TrendForce puts part of its cut on the site side: Texas, Georgia and Wisconsin changed political leadership after the midterm elections, a risk to data-center deployment in 2028 and perhaps in the second half of 2027. It also expects that capacity first meant for Chinese customers goes to US AI firms."
+  },
+  {
+   "test": "onsite_pace",
+   "side": "for",
+   "source": "ercot_onsite_2026_12",
+   "text": "ERCOT (17 December 2026): the data centers in its large-load queue plan 185 GW of on-site generation; 3% of it is operational and about another 10% is under construction (about 24 GW together, in Texas alone)."
+  },
+  {
+   "test": "onsite_pace",
+   "side": "against",
+   "source": "ercot_onsite_2026_12",
+   "text": "ERCOT calls the 185 GW 'still very much an aspirational figure': about half of the planned on-site generation is for backup only and would not be available to the grid. Its reports of 10 December found that most planned Texas data centers have no end-use customer under contract."
   }
  ],
  "tests": [

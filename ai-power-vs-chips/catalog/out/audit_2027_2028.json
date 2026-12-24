@@ -295,7 +295,7 @@
    "evidence": "Opened in full: EIA-860M (sees part of it). Maker statements and trackers mostly through search-result text",
    "cross_check": "Switched-on nameplate: supply lens 10.7 / 20.8 GW (2027 / 2028), project lens 13.6 / 22.9, model 12 / 21; the two lenses are 27% apart in 2027. A tracker pace of 6 / 10 GW is the low outside view. ERCOT's survey of 429 sites (10 Dec 2026) adds a second double count, on-site plant beside a hookup that covers the load: 0.16 / 0.22 GW on the upper side, 0.93 / 1.19 GW at ERCOT's rate on every US grid GW (extreme bound; WP26)",
    "gap": "The base still uses the assumed path. The lag from delivery to power-on is fitted on 2026 alone (11 months, 8-16). The largest power-side swing in 2027.",
-   "fix": "EIA-860M each month (the December release is due about 24 Dec 2026); maker results in late January 2027 (GE Vernova slots, Caterpillar, Bloom)",
+   "fix": "EIA-860M each month (the November list came on 23 Dec 2026; the December list is due on 26 Jan 2027); maker results in late January 2027 (GE Vernova slots, Caterpillar, Bloom)",
    "assets": [
     "ws7_ws20_turbines",
     "ws16_bridge",

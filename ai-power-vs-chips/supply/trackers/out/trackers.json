@@ -63,7 +63,7 @@
    "group": "power",
    "date": "2026-12-23",
    "day": 0,
-   "covers": "November 2026 inventory; October 2026 sales",
+   "covers": "November 2026 inventory (read on 23 December: gov/eia_monthly.py); October 2026 sales (not read yet)",
    "label": "F"
   },
   {
@@ -71,7 +71,7 @@
    "group": "power",
    "date": "2026-12-24",
    "day": 1,
-   "covers": "DOE rules under EO 14421 (120 days from 26 August)",
+   "covers": "DOE rules under EO 14421 (120 days from 26 August; not posted by 23 December)",
    "label": "F"
   },
   {
@@ -496,7 +496,7 @@
    "name": "ERCOT Batch Zero and Texas PUC large-load rules; PJM 2029/30 capacity auction; DOE rules under EO 14421; FERC rules under BAAJA",
    "frequency": "events",
    "url": "https://www.ercot.com/services/rq/large-load-integration",
-   "latest_text": "ERCOT restarted energizations for verified base load on 16 December (stopped since 3 August for loads of 75 MW or more): 208 loads (72.8 GW) qualify as base load, 48.3 GW of it not yet on; the PUC gave no order on 17 December. ERCOT's data-center report (10 December): 429 sites ask for about 177 GW; two-thirds have no end-use customer under contract. PJM 2029/30 cleared at the $337.83/MW-day cap on 22 December, 16,313 MW short of the reliability requirement (6,831 MW short a year before), with 1,344 MW of new and uprated plants",
+   "latest_text": "ERCOT restarted energizations for verified base load on 16 December (stopped since 3 August for loads of 75 MW or more): 208 loads (72.8 GW) qualify as base load, 48.3 GW of it not yet on. On 17 December the Texas commission approved its minimum-billing rule under SB6: a large load pays transmission charges on at least 85% of its contracted peak demand for at least 15 years, from the day that any upgrade built for it is energized, and ERCOT's split of transmission costs moves from 4 to 12 coincident peaks; 18 projects were disqualified from Batch Zero and 344 remain; we found no order on the draft large-load contract. ERCOT's data-center report (10 December): 429 sites ask for about 177 GW; two-thirds have no end-use customer under contract; of the 185 GW of on-site generation that the data centers plan, 3% is operational and about another 10% is under construction, and about half is for backup only. PJM 2029/30 cleared at the $337.83/MW-day cap on 22 December, 16,313 MW short of the reliability requirement (6,831 MW short a year before), with 1,344 MW of new and uprated plants. DOE had posted no rules under EO 14421 by 23 December (due 24 December)",
    "latest_label": "F; F2",
    "releases": [
     {
@@ -506,7 +506,7 @@
     },
     {
      "date": "2026-12-17",
-     "covers": "ERCOT RFI report at the PUC open meeting (target was 10 December)",
+     "covers": "ERCOT RFI report at the PUC open meeting (target was 10 December); the PUC approved its minimum-billing rule (85% of contracted peak for 15 years)",
      "label": "F2"
     },
     {
@@ -516,7 +516,7 @@
     },
     {
      "date": "2026-12-24",
-     "covers": "DOE rules under EO 14421 (120 days from 26 August)",
+     "covers": "DOE rules under EO 14421 (120 days from 26 August; not posted by 23 December)",
      "label": "F"
     },
     {
@@ -534,10 +534,10 @@
    "toward_chips": "PJM's backstop procurement (proposed for March 2027) draws new supply; Batch Zero keeps its schedule (ERCOT restarted energizations on 16 December); DOE exempts units already on order",
    "feeds": "Grid path; cases tx_freeze, ercot_pause, hv_gear_binds",
    "label": "F; F2; E",
-   "latest": "ERCOT restarted energizations for verified base load on 16 December (stopped since 3 August for loads of 75 MW or more): 208 loads (72.8 GW) qualify as base load, 48.3 GW of it not yet on; the PUC gave no order on 17 December. ERCOT's data-center report (10 December): 429 sites ask for about 177 GW; two-thirds have no end-use customer under contract. PJM 2029/30 cleared at the $337.83/MW-day cap on 22 December, 16,313 MW short of the reliability requirement (6,831 MW short a year before), with 1,344 MW of new and uprated plants",
+   "latest": "ERCOT restarted energizations for verified base load on 16 December (stopped since 3 August for loads of 75 MW or more): 208 loads (72.8 GW) qualify as base load, 48.3 GW of it not yet on. On 17 December the Texas commission approved its minimum-billing rule under SB6: a large load pays transmission charges on at least 85% of its contracted peak demand for at least 15 years, from the day that any upgrade built for it is energized, and ERCOT's split of transmission costs moves from 4 to 12 coincident peaks; 18 projects were disqualified from Batch Zero and 344 remain; we found no order on the draft large-load contract. ERCOT's data-center report (10 December): 429 sites ask for about 177 GW; two-thirds have no end-use customer under contract; of the 185 GW of on-site generation that the data centers plan, 3% is operational and about another 10% is under construction, and about half is for backup only. PJM 2029/30 cleared at the $337.83/MW-day cap on 22 December, 16,313 MW short of the reliability requirement (6,831 MW short a year before), with 1,344 MW of new and uprated plants. DOE had posted no rules under EO 14421 by 23 December (due 24 December)",
    "next": {
     "date": "2026-12-24",
-    "covers": "DOE rules under EO 14421 (120 days from 26 August)",
+    "covers": "DOE rules under EO 14421 (120 days from 26 August; not posted by 23 December)",
     "label": "F"
    }
   },
@@ -552,7 +552,7 @@
    "releases": [
     {
      "date": "2026-12-23",
-     "covers": "November 2026 inventory; October 2026 sales",
+     "covers": "November 2026 inventory (read on 23 December: gov/eia_monthly.py); October 2026 sales (not read yet)",
      "label": "F"
     },
     {
@@ -570,7 +570,7 @@
    "toward_chips": "Meter growth passes about 10 GW a year, so the energized-but-idle capacity fills (our base holds); more 2027 gas moves to 'under construction'",
    "feeds": "Gov ledger; WS7; power_at_gov_pace",
    "label": "F; thresholds E",
-   "latest": "October 2026 inventory: grid gas planned 10.7 GW for 2027 (5.0 under construction) and 19.7 GW for 2028 (3.3); we count 6.6 and 10.4. Meters: US commercial load +7.0 GW in the 12 months to September 2026 (+5.9 GW the year before)",
+   "latest": "October 2026 inventory: grid gas planned 10.7 GW for 2027 (5.0 under construction) and 19.7 GW for 2028 (3.3); we count 6.6 and 10.4. Meters: US commercial load +7.0 GW in the 12 months to September 2026 (+5.9 GW the year before). November 2026 inventory: firm plants for the shared grid due by October 2028 19.4 GW (18.7 GW on the October list); none of the 12-24 month list moved past October 2028",
    "latest_label": "F; E",
    "latest_data": {
     "com_load_growth_gw": [
@@ -580,11 +580,15 @@
     "grid_gas_planned_gw": [
      10.74,
      19.7
+    ],
+    "firm_shared_due_by_october_2028_gw": [
+     18.7,
+     19.4
     ]
    },
    "next": {
     "date": "2026-12-23",
-    "covers": "November 2026 inventory; October 2026 sales",
+    "covers": "November 2026 inventory (read on 23 December: gov/eia_monthly.py); October 2026 sales (not read yet)",
     "label": "F"
    }
   },

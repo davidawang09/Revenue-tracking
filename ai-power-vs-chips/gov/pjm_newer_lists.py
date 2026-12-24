@@ -37,6 +37,8 @@ I = json.load(open(inp_p, encoding="utf-8"))
 N = json.load(open(nerc_p, encoding="utf-8"))
 E = json.load(open(eia_p, encoding="utf-8"))
 EI = json.load(open(eia_inp_p, encoding="utf-8"))
+A30 = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "supply", "power_street", "inputs", "ipp_street.json"),
+                     encoding="utf-8"))["pjm"]["auction_2029_30"]   # WP135: the stored result of 22 December 2026
 
 def q(x, nd=1):
     return float(hq(Decimal(str(x)), Decimal(1).scaleb(-nd)))
@@ -280,7 +282,7 @@ out["reading"] = [
     f"[I] PJM's newer lists cut NERC's 2029 shortfall on our P50 path from {gwf(-r29['nerc'])} GW to {gwf(-r29['listed'])} GW as dated and {gwf(-r29['rates'])} GW at WP87's arrival rates ({gwf(-r29['listed_retire_late'])}-{gwf(-r29['rates_retire_late'])} GW if planned retirements run a year late; only {ret_on_time:.0%} of PJM's planned retirements came on time, WP87). At P90 the 2029 shortfall falls from {gwf(-p29['nerc'])} GW to {gwf(-p29['listed'])}-{gwf(-p29['rates'])} GW. PJM is still short from summer 2029 in every dated case, at P50 and P90.",
     f"[I] 2030 stays {gwf(-r30['listed'])}-{gwf(-r30['rates'])} GW short on our P50 path; even all of NERC's later PJM Tier 1 (8.3 GW) and the four expedited projects by 2030 leave {gwf(-r30['all_later_tier1'])} GW short. In 2029 the gap on the newer lists ({gwf(-r29['listed_retire_late'])}-{gwf(-r29['rates'])} GW at P50) is of a size that uprates, orders that keep old plants running (WP43) and slower hookups can close; in 2030 ({gwf(-r30['listed'])}-{gwf(-r30['rates'])} GW) it is not.",
     f"[F] Of EIA's {gwf(h3['firm_shared_mw']/1000.0, 2)} GW of PJM shared-grid firm units dated November 2028 to October 2029, {gwf(h3['firm_shared_new_since_2025_mw']/1000.0, 2)} GW is new on the list since October 2025 and {gwf(h3['firm_shared_on_2025_list_mw']/1000.0, 2)} GW was on the October 2024 and 2025 lists ({gwf(slipped_each_year_mw/1000.0, 2)} GW of it moved a year later on each list). None of it was started in October 2026.",
-    f"[I] For the 2029/30 auction (about 22 December 2026): up to {gwf(new_for_2029_30_gw, 2)} GW of new capacity on these lists could offer ({gwf(h3['firm_shared_mw']/1000.0, 2)} GW of shared-grid firm units on EIA's list and {gwf((eit_gas + eit_sto)/1000.0, 2)} GW of expedited-track capacity rights, most of it batteries). The 2028/29 auction cleared 0.5 GW of new and uprated plants; WP46's rule opens the plant owners' 2029 rent if more than about 2 GW of new generation clears.",
+    f"[F/I] The 2029/30 auction (results of 22 December 2026) cleared {gwf(A30['new_gen_mw']/1000.0, 2)} GW of new and uprated plants, against up to {gwf(new_for_2029_30_gw, 2)} GW of new capacity on these lists that could offer ({gwf(h3['firm_shared_mw']/1000.0, 2)} GW of shared-grid firm units on EIA's list and {gwf((eit_gas + eit_sto)/1000.0, 2)} GW of expedited-track capacity rights, most of it batteries). The 2028/29 auction cleared {gwf(A30['new_gen_prior_mw']/1000.0, 1)} GW. WP46's rule opens the plant owners' 2029 rent only if more than about 2 GW of new generation clears: it stays shut. The auction was {gwf(A30['short_mw']/1000.0, 1)} GW short of the reliability requirement.",
     f"[F] PJM's queue on 18 November 2026: {QS['with_agreements']['projects']} projects with signed agreements ({QS['with_agreements']['gw']} GW), of which {QS['with_agreements']['by_fuel_projects']['natural gas']} gas; {QS['under_study']['projects']} in study ({QS['under_study']['gw']} GW), of which {QS['under_study']['by_fuel_projects']['natural gas']} gas. NERC on PJM's later Tier 1 (page 17): many of these projects 'continue to be slowed or stopped' by local opposition, permitting delays, supply chain challenges or financing.",
     "[I] No model change: the call already treats PJM's 2029-2030 shortfall as a risk case (WP46, WP88), not as base. The newer lists make a PJM hold in 2029 less likely and leave 2030 where it was.",
 ]
@@ -291,7 +293,7 @@ out["basis"] = [
     "[S] The upper bound adds NERC's later PJM Tier 1 (8.3 GW of summer capacity over seven years, page 17) in full by the year; NERC gives no dates and says many of these projects are slowed or stopped.",
 ]
 out["signposts"] = [
-    "PJM's 2029/30 auction (about 22 December 2026): new and uprated plants that clear (WP46 rule: more than about 2 GW opens the plant owners' 2029 rent) and the shortfall against the requirement.",
+    f"PJM's detailed report on the 2029/30 auction and its reliability backstop: which new plants cleared ({gwf(A30['new_gen_mw']/1000.0, 2)} GW of new and uprated plants on 22 December 2026, below the WP46 rule of about 2 GW) and what the backstop buys against the shortfall of {gwf(A30['short_mw']/1000.0, 1)} GW.",
     "EIA-860M November 2026 data (23 December 2026), then monthly: PJM's shared-grid firm units for 2029 move from not started to approved or building, or slip past July 2029. On WP87's cohorts, units still not started within 12 months of their date almost never run on time.",
     "PJM's EIT workbook: more requests approved for 2029-2030, or the four listed move their dates.",
     "NERC's 2026 LTRA (about January 2027): PJM's Tier 1 for 2029-2030 with the expedited projects in it.",

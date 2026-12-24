@@ -67,8 +67,15 @@ def eia860m():
             f"({g['2028']['under_construction_gw']:.1f}); we count {g['2027']['realistic_gw_p10_p50_p90'][1]:.1f} and "
             f"{g['2028']['realistic_gw_p10_p50_p90'][1]:.1f}. Meters: US commercial load +{d_last:.1f} GW in the 12 months "
             f"to September 2026 (+{d_prev:.1f} GW the year before)")
+    mo = load("gov", "out", "eia_monthly.json")   # WP135: the newest monthly list against the October list
+    f28 = mo["reading"]["firm_shared_due_by_october_2028_gw"]
+    slip = mo["reading"]["share_of_the_12_24_month_list_moved_past_october_2028"]
+    text += (f". November 2026 inventory: firm plants for the shared grid due by October 2028 {f28['november_list']:.1f} GW "
+             f"({f28['october_list']:.1f} GW on the October list); "
+             + ("none of the 12-24 month list moved past October 2028" if slip == 0 else f"{slip:.0%} of the 12-24 month list moved past October 2028"))
     return text, "F; E", {"com_load_growth_gw": [hround(d_prev, 2), hround(d_last, 2)],
-                          "grid_gas_planned_gw": [g["2027"]["planned_all_gw"], g["2028"]["planned_all_gw"]]}
+                          "grid_gas_planned_gw": [g["2027"]["planned_all_gw"], g["2028"]["planned_all_gw"]],
+                          "firm_shared_due_by_october_2028_gw": [f28["october_list"], f28["november_list"]]}
 
 
 def steo():

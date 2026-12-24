@@ -1,0 +1,863 @@
+{
+ "about": "EIA-860M month on month: the November 2026 list against the October 2026 list. Totals only. MW = net summer capacity.",
+ "label": "F for the lists (EIA's preliminary monthly inventory); E for our grouping and our reading",
+ "source": {
+  "url": "https://www.eia.gov/electricity/data/eia860m/",
+  "what": "EIA, Preliminary Monthly Electric Generator Inventory (Form EIA-860M). November 2026 data, released 23 December 2026.",
+  "label": "F"
+ },
+ "lists": {
+  "old": {
+   "vintage": "2026-10",
+   "file": "october_generator2026.xlsx",
+   "title_has": "as of October 2026"
+  },
+  "new": {
+   "vintage": "2026-11",
+   "file": "november_generator2026.xlsx",
+   "title_has": "as of November 2026",
+   "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+   "released": "2026-12-23"
+  }
+ },
+ "sheet_rows_and_mw": {
+  "october_list": {
+   "operating": [
+    28552,
+    1421643.1
+   ],
+   "planned": [
+    2325,
+    288484.5
+   ],
+   "retired": [
+    7326,
+    299049.9
+   ],
+   "canceled": [
+    1750,
+    186431.2
+   ]
+  },
+  "november_list": {
+   "operating": [
+    28699,
+    1426241.9
+   ],
+   "planned": [
+    2396,
+    294979.1
+   ],
+   "retired": [
+    7329,
+    299220.0
+   ],
+   "canceled": [
+    1752,
+    186482.8
+   ]
+  }
+ },
+ "repeated_keys_dropped": {
+  "october_list": {
+   "operating": 0,
+   "planned": 0,
+   "retired": 0,
+   "canceled": 0
+  },
+  "november_list": {
+   "operating": 0,
+   "planned": 0,
+   "retired": 0,
+   "canceled": 0
+  }
+ },
+ "firm_due": {
+  "H1": {
+   "window": "Nov 2026 to Oct 2027",
+   "october_list": {
+    "all_firm_mw": 6271.2,
+    "shared_mw": 6029.1,
+    "campus_mw": 242.1,
+    "by_region_mw": {
+     "PJM": 29.9,
+     "ERCOT": 1102.5,
+     "MISO": 593.5,
+     "SERC": 2520.7,
+     "SPP": 980.6,
+     "WECC": 793.5,
+     "NY/NE": 8.4
+    },
+    "by_group_mw": {
+     "gas, combined cycle": 1208.7,
+     "gas, turbines and engines": 4646.0,
+     "nuclear": 0.0,
+     "other firm": 174.4
+    },
+    "by_status_mw": {
+     "build_late": 3546.4,
+     "build_early": 1800.6,
+     "approved": 27.8,
+     "not_started": 654.3
+    },
+    "by_region_and_status_mw": {
+     "PJM": {
+      "build_late": 24.6,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 5.3
+     },
+     "ERCOT": {
+      "build_late": 49.8,
+      "build_early": 923.4,
+      "approved": 9.9,
+      "not_started": 119.4
+     },
+     "MISO": {
+      "build_late": 32.3,
+      "build_early": 18.3,
+      "approved": 17.9,
+      "not_started": 525.0
+     },
+     "SERC": {
+      "build_late": 2094.3,
+      "build_early": 426.4,
+      "approved": 0.0,
+      "not_started": 0.0
+     },
+     "SPP": {
+      "build_late": 810.2,
+      "build_early": 170.4,
+      "approved": 0.0,
+      "not_started": 0.0
+     },
+     "WECC": {
+      "build_late": 531.6,
+      "build_early": 259.1,
+      "approved": 0.0,
+      "not_started": 2.8
+     },
+     "NY/NE": {
+      "build_late": 3.6,
+      "build_early": 3.0,
+      "approved": 0.0,
+      "not_started": 1.8
+     }
+    },
+    "share_building": 0.887
+   },
+   "november_list": {
+    "all_firm_mw": 6738.3,
+    "shared_mw": 6496.2,
+    "campus_mw": 242.1,
+    "by_region_mw": {
+     "PJM": 134.1,
+     "ERCOT": 1142.2,
+     "MISO": 615.3,
+     "SERC": 2568.7,
+     "SPP": 532.6,
+     "WECC": 1497.5,
+     "NY/NE": 5.8
+    },
+    "by_group_mw": {
+     "gas, combined cycle": 1208.7,
+     "gas, turbines and engines": 5089.3,
+     "nuclear": 0.0,
+     "other firm": 198.2
+    },
+    "by_status_mw": {
+     "build_late": 3915.5,
+     "build_early": 1812.6,
+     "approved": 26.2,
+     "not_started": 741.9
+    },
+    "by_region_and_status_mw": {
+     "PJM": {
+      "build_late": 128.8,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 5.3
+     },
+     "ERCOT": {
+      "build_late": 39.9,
+      "build_early": 933.4,
+      "approved": 9.9,
+      "not_started": 159.0
+     },
+     "MISO": {
+      "build_late": 55.7,
+      "build_early": 18.3,
+      "approved": 16.3,
+      "not_started": 525.0
+     },
+     "SERC": {
+      "build_late": 2094.3,
+      "build_early": 426.4,
+      "approved": 0.0,
+      "not_started": 48.0
+     },
+     "SPP": {
+      "build_late": 362.2,
+      "build_early": 170.4,
+      "approved": 0.0,
+      "not_started": 0.0
+     },
+     "WECC": {
+      "build_late": 1233.6,
+      "build_early": 261.1,
+      "approved": 0.0,
+      "not_started": 2.8
+     },
+     "NY/NE": {
+      "build_late": 1.0,
+      "build_early": 3.0,
+      "approved": 0.0,
+      "not_started": 1.8
+     }
+    },
+    "share_building": 0.882
+   }
+  },
+  "H2": {
+   "window": "Nov 2027 to Oct 2028",
+   "october_list": {
+    "all_firm_mw": 16387.3,
+    "shared_mw": 12649.3,
+    "campus_mw": 3738.0,
+    "by_region_mw": {
+     "PJM": 28.8,
+     "ERCOT": 2403.0,
+     "MISO": 4961.7,
+     "SERC": 2332.3,
+     "SPP": 668.0,
+     "WECC": 2255.5,
+     "NY/NE": 0.0
+    },
+    "by_group_mw": {
+     "gas, combined cycle": 4804.6,
+     "gas, turbines and engines": 7626.0,
+     "nuclear": 0.0,
+     "other firm": 218.7
+    },
+    "by_status_mw": {
+     "build_late": 0.0,
+     "build_early": 3364.3,
+     "approved": 646.7,
+     "not_started": 8638.3
+    },
+    "by_region_and_status_mw": {
+     "PJM": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 2.8,
+      "not_started": 26.0
+     },
+     "ERCOT": {
+      "build_late": 0.0,
+      "build_early": 1085.0,
+      "approved": 0.0,
+      "not_started": 1318.0
+     },
+     "MISO": {
+      "build_late": 0.0,
+      "build_early": 1454.8,
+      "approved": 419.1,
+      "not_started": 3087.8
+     },
+     "SERC": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 2332.3
+     },
+     "SPP": {
+      "build_late": 0.0,
+      "build_early": 44.0,
+      "approved": 221.0,
+      "not_started": 403.0
+     },
+     "WECC": {
+      "build_late": 0.0,
+      "build_early": 780.5,
+      "approved": 3.8,
+      "not_started": 1471.2
+     },
+     "NY/NE": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 0.0
+     }
+    },
+    "share_building": 0.266
+   },
+   "november_list": {
+    "all_firm_mw": 16623.2,
+    "shared_mw": 12885.2,
+    "campus_mw": 3738.0,
+    "by_region_mw": {
+     "PJM": 28.8,
+     "ERCOT": 2403.0,
+     "MISO": 4962.1,
+     "SERC": 2567.8,
+     "SPP": 668.0,
+     "WECC": 2255.5,
+     "NY/NE": 0.0
+    },
+    "by_group_mw": {
+     "gas, combined cycle": 4804.6,
+     "gas, turbines and engines": 7861.9,
+     "nuclear": 0.0,
+     "other firm": 218.7
+    },
+    "by_status_mw": {
+     "build_late": 0.0,
+     "build_early": 3364.3,
+     "approved": 647.1,
+     "not_started": 8873.8
+    },
+    "by_region_and_status_mw": {
+     "PJM": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 2.8,
+      "not_started": 26.0
+     },
+     "ERCOT": {
+      "build_late": 0.0,
+      "build_early": 1085.0,
+      "approved": 0.0,
+      "not_started": 1318.0
+     },
+     "MISO": {
+      "build_late": 0.0,
+      "build_early": 1454.8,
+      "approved": 419.5,
+      "not_started": 3087.8
+     },
+     "SERC": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 2567.8
+     },
+     "SPP": {
+      "build_late": 0.0,
+      "build_early": 44.0,
+      "approved": 221.0,
+      "not_started": 403.0
+     },
+     "WECC": {
+      "build_late": 0.0,
+      "build_early": 780.5,
+      "approved": 3.8,
+      "not_started": 1471.2
+     },
+     "NY/NE": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 0.0
+     }
+    },
+    "share_building": 0.261
+   }
+  },
+  "H3": {
+   "window": "Nov 2028 to Oct 2029",
+   "october_list": {
+    "all_firm_mw": 17972.1,
+    "shared_mw": 15460.1,
+    "campus_mw": 2512.0,
+    "by_region_mw": {
+     "PJM": 2743.0,
+     "ERCOT": 1958.2,
+     "MISO": 2657.4,
+     "SERC": 2114.5,
+     "SPP": 5655.4,
+     "WECC": 331.6,
+     "NY/NE": 0.0
+    },
+    "by_group_mw": {
+     "gas, combined cycle": 8738.6,
+     "gas, turbines and engines": 6485.8,
+     "nuclear": 0.0,
+     "other firm": 235.7
+    },
+    "by_status_mw": {
+     "build_late": 0.0,
+     "build_early": 1368.2,
+     "approved": 2651.6,
+     "not_started": 11440.3
+    },
+    "by_region_and_status_mw": {
+     "PJM": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 2743.0
+     },
+     "ERCOT": {
+      "build_late": 0.0,
+      "build_early": 1368.2,
+      "approved": 0.0,
+      "not_started": 590.0
+     },
+     "MISO": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 730.0,
+      "not_started": 1927.4
+     },
+     "SERC": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 2114.5
+     },
+     "SPP": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 1871.6,
+      "not_started": 3783.8
+     },
+     "WECC": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 50.0,
+      "not_started": 281.6
+     },
+     "NY/NE": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 0.0
+     }
+    },
+    "share_building": 0.088
+   },
+   "november_list": {
+    "all_firm_mw": 18129.1,
+    "shared_mw": 15617.1,
+    "campus_mw": 2512.0,
+    "by_region_mw": {
+     "PJM": 2743.0,
+     "ERCOT": 1958.2,
+     "MISO": 2657.4,
+     "SERC": 2271.5,
+     "SPP": 5655.4,
+     "WECC": 331.6,
+     "NY/NE": 0.0
+    },
+    "by_group_mw": {
+     "gas, combined cycle": 8738.6,
+     "gas, turbines and engines": 6572.8,
+     "nuclear": 0.0,
+     "other firm": 305.7
+    },
+    "by_status_mw": {
+     "build_late": 0.0,
+     "build_early": 1438.2,
+     "approved": 2651.6,
+     "not_started": 11527.3
+    },
+    "by_region_and_status_mw": {
+     "PJM": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 2743.0
+     },
+     "ERCOT": {
+      "build_late": 0.0,
+      "build_early": 1368.2,
+      "approved": 0.0,
+      "not_started": 590.0
+     },
+     "MISO": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 730.0,
+      "not_started": 1927.4
+     },
+     "SERC": {
+      "build_late": 0.0,
+      "build_early": 70.0,
+      "approved": 0.0,
+      "not_started": 2201.5
+     },
+     "SPP": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 1871.6,
+      "not_started": 3783.8
+     },
+     "WECC": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 50.0,
+      "not_started": 281.6
+     },
+     "NY/NE": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 0.0
+     }
+    },
+    "share_building": 0.092
+   }
+  },
+  "H4": {
+   "window": "Nov 2029 to Oct 2030",
+   "october_list": {
+    "all_firm_mw": 11417.7,
+    "shared_mw": 10789.7,
+    "campus_mw": 628.0,
+    "by_region_mw": {
+     "PJM": 16.6,
+     "ERCOT": 0.0,
+     "MISO": 7536.9,
+     "SERC": 409.0,
+     "SPP": 2323.7,
+     "WECC": 503.5,
+     "NY/NE": 0.0
+    },
+    "by_group_mw": {
+     "gas, combined cycle": 7603.9,
+     "gas, turbines and engines": 2665.7,
+     "nuclear": 0.0,
+     "other firm": 520.1
+    },
+    "by_status_mw": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 1118.3,
+     "not_started": 9671.4
+    },
+    "by_region_and_status_mw": {
+     "PJM": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 2.8,
+      "not_started": 13.8
+     },
+     "ERCOT": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 0.0
+     },
+     "MISO": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 7536.9
+     },
+     "SERC": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 409.0
+     },
+     "SPP": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 1115.5,
+      "not_started": 1208.2
+     },
+     "WECC": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 503.5
+     },
+     "NY/NE": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 0.0
+     }
+    },
+    "share_building": 0.0
+   },
+   "november_list": {
+    "all_firm_mw": 11829.1,
+    "shared_mw": 11201.1,
+    "campus_mw": 628.0,
+    "by_region_mw": {
+     "PJM": 16.6,
+     "ERCOT": 0.0,
+     "MISO": 7536.9,
+     "SERC": 820.4,
+     "SPP": 2323.7,
+     "WECC": 503.5,
+     "NY/NE": 0.0
+    },
+    "by_group_mw": {
+     "gas, combined cycle": 7603.9,
+     "gas, turbines and engines": 3077.1,
+     "nuclear": 0.0,
+     "other firm": 520.1
+    },
+    "by_status_mw": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 1118.3,
+     "not_started": 10082.8
+    },
+    "by_region_and_status_mw": {
+     "PJM": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 2.8,
+      "not_started": 13.8
+     },
+     "ERCOT": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 0.0
+     },
+     "MISO": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 7536.9
+     },
+     "SERC": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 820.4
+     },
+     "SPP": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 1115.5,
+      "not_started": 1208.2
+     },
+     "WECC": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 503.5
+     },
+     "NY/NE": {
+      "build_late": 0.0,
+      "build_early": 0.0,
+      "approved": 0.0,
+      "not_started": 0.0
+     }
+    },
+    "share_building": 0.0
+   }
+  }
+ },
+ "fate_of_octobers_firm_units": {
+  "H1": {
+   "listed_in_october_mw": 6029.1,
+   "now_operating_mw": 457.9,
+   "same_month_mw": 4821.9,
+   "later_mw": 735.1,
+   "later_and_past_the_window_mw": 0.0,
+   "earlier_mw": 10.0,
+   "canceled_mw": 1.6,
+   "not_found_mw": 2.6,
+   "mw_weighted_months_of_slip": 1.2,
+   "share_past_the_window": 0.0
+  },
+  "H2": {
+   "listed_in_october_mw": 12649.3,
+   "now_operating_mw": 0.0,
+   "same_month_mw": 12616.5,
+   "later_mw": 32.8,
+   "later_and_past_the_window_mw": 0.0,
+   "earlier_mw": 0.0,
+   "canceled_mw": 0.0,
+   "not_found_mw": 0.0,
+   "mw_weighted_months_of_slip": 4.0,
+   "share_past_the_window": 0.0
+  },
+  "H3": {
+   "listed_in_october_mw": 15460.1,
+   "now_operating_mw": 0.0,
+   "same_month_mw": 15460.1,
+   "later_mw": 0.0,
+   "later_and_past_the_window_mw": 0.0,
+   "earlier_mw": 0.0,
+   "canceled_mw": 0.0,
+   "not_found_mw": 0.0,
+   "mw_weighted_months_of_slip": 0.0,
+   "share_past_the_window": 0.0
+  },
+  "H4": {
+   "listed_in_october_mw": 10789.7,
+   "now_operating_mw": 0.0,
+   "same_month_mw": 10789.7,
+   "later_mw": 0.0,
+   "later_and_past_the_window_mw": 0.0,
+   "earlier_mw": 0.0,
+   "canceled_mw": 0.0,
+   "not_found_mw": 0.0,
+   "mw_weighted_months_of_slip": 0.0,
+   "share_past_the_window": 0.0
+  }
+ },
+ "new_firm_entries_in_november": {
+  "firm_mw": 2523.1,
+  "units": 50,
+  "by_group_mw": {
+   "gas, combined cycle": 792.0,
+   "gas, turbines and engines": 1637.7,
+   "nuclear": 0.0,
+   "other firm": 93.4
+  },
+  "by_region_mw": {
+   "PJM": 896.2,
+   "ERCOT": 49.6,
+   "MISO": 23.4,
+   "SERC": 851.9,
+   "SPP": 0.0,
+   "WECC": 702.0,
+   "NY/NE": 0.0
+  },
+  "due_by_october_2028_mw": 1162.7,
+  "campus_mw": 0.0
+ },
+ "combined_cycle_waiting_for_approval_mw": {
+  "october_list": {
+   "all_dates_mw": 34865.3,
+   "due_by_october_2028_mw": 6144.6
+  },
+  "november_list": {
+   "all_dates_mw": 35657.3,
+   "due_by_october_2028_mw": 6144.6
+  }
+ },
+ "started_to_operate_in_the_month": {
+  "by_group_mw": {
+   "gas, combined cycle": 175.0,
+   "gas, turbines and engines": 459.7,
+   "nuclear": 0.0,
+   "other firm": 47.2,
+   "storage": 1266.1,
+   "solar": 2702.0,
+   "wind": 150.0
+  },
+  "firm_mw": 681.9,
+  "of_which_planned_in_october_mw": 457.9
+ },
+ "firm_retirements": {
+  "planned_by_october_2027_mw": {
+   "october_list": 8008.6,
+   "november_list": 7587.1
+  },
+  "planned_by_october_2028_mw": {
+   "october_list": 17232.2,
+   "november_list": 17145.7
+  },
+  "of_octobers_list_to_october_2028": {
+   "retired_in_the_month_mw": 96.5,
+   "date_moved_later_mw": 3147.5,
+   "date_moved_earlier_mw": 0.0,
+   "date_removed_mw": 0.0
+  }
+ },
+ "later_lists": {
+  "pjm_nov_2028_to_oct_2029": {
+   "october_list": {
+    "firm_shared_mw": 2743.0,
+    "by_status_mw": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 0.0,
+     "not_started": 2743.0
+    },
+    "approved_or_building_mw": 0.0
+   },
+   "november_list": {
+    "firm_shared_mw": 2743.0,
+    "by_status_mw": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 0.0,
+     "not_started": 2743.0
+    },
+    "approved_or_building_mw": 0.0
+   }
+  },
+  "miso_spp_nov_2028_to_oct_2030": {
+   "october_list": {
+    "firm_shared_mw": 18173.4,
+    "by_status_mw": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 3717.1,
+     "not_started": 14456.3
+    },
+    "approved_or_building_mw": 3717.1
+   },
+   "november_list": {
+    "firm_shared_mw": 18173.4,
+    "by_status_mw": {
+     "build_late": 0.0,
+     "build_early": 0.0,
+     "approved": 3717.1,
+     "not_started": 14456.3
+    },
+    "approved_or_building_mw": 3717.1
+   }
+  }
+ },
+ "held_units": {
+  "units": 13,
+  "summer_mw": 7149.5,
+  "by_region_mw": {
+   "PJM": 760.0,
+   "MISO": 2822.5,
+   "SERC": 2470.0,
+   "WECC": 1097.0
+  },
+  "still_on_the_november_operating_list_mw": 7149.5,
+  "with_a_planned_retirement_date_mw": {
+   "october_list": 6479.5,
+   "november_list": 6479.5
+  },
+  "date_moved_later_mw": 2812.5,
+  "date_moved_earlier_mw": 0.0,
+  "date_removed_mw": 0.0,
+  "date_added_mw": 0.0,
+  "date_moved_later_by_region_mw": {
+   "PJM": 760.0,
+   "MISO": 2052.5,
+   "SERC": 0.0,
+   "WECC": 0.0
+  },
+  "mw_weighted_months_later": 3.0,
+  "new_dates_first_and_last": [
+   2027,
+   2027
+  ]
+ },
+ "reading": {
+  "firm_shared_due_by_october_2028_gw": {
+   "october_list": 18.7,
+   "november_list": 19.4
+  },
+  "change_share": 0.038,
+  "share_building": {
+   "october_list": 0.466,
+   "november_list": 0.469
+  },
+  "share_of_the_12_24_month_list_moved_past_october_2028": 0.0,
+  "share_of_the_first_window_with_a_later_date": 0.122,
+  "verdict": "inside the range: the firm list holds; no change to the inputs",
+  "basis": "[E] The signpost of gov/inputs/eia_pipeline.json: toward power if more than about a third of the 12-24 month firm list moves past October 2028 or the list shrinks; toward chips if the firm MW due by October 2028 holds and more of it is under construction."
+ },
+ "checks": {
+  "october_sheets_equal_the_pipeline_output": true,
+  "october_windows_equal_the_pipeline_output": true,
+  "fates_add_to_the_listed_mw": true
+ }
+}

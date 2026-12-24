@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-20",
+ "as_of": "2026-12-24",
  "about": "Chart edge check (WP113): charts that round a share on a rounding edge to a whole percent with no edge branch, charts that show four-decimal edge values at one decimal with toFixed, and one-decimal numbers in chart data that equal a four-decimal edge store of the chart's sources (the rule shows two decimals), and whole numbers in chart data that equal a three-decimal edge store (the rule shows one decimal). A matcher, not a proof: read each by hand. No chart text is copied here.",
- "charts_read": 65,
+ "charts_read": 68,
  "charts_without_code": [],
  "findings_by_check": {},
  "findings": [],
