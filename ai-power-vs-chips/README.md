@@ -4863,7 +4863,15 @@ December) found no other usable item; two new TrendForce items are not read
 (row 154 of WORKPLAN.md). The catalog has 73 assets in 431 files. The run
 block gains two lines (the download of the sales file and
 `gov/eia861m_monthly.py`, after the EIA-860M month-on-month line and before
-the trackers), so the full rebuild check runs on this package's commit.
+the trackers), so the full rebuild check ran on this package's commit
+(902bee8; 78 minutes). It ran 113 of the 131 lines (it skips the install line,
+14 download lines, the PDF render and two scans), none failed, and it reached
+a fixed point in 2 passes. It found nothing to fix: the only file that changed
+is `catalog/out/catalog.json`, in one last-commit date, as after each commit.
+All 62 cases of a line that reads a file before the line that writes it are
+inside a loop. The record in `rebuild/out` (`rebuild_check.json` and `.md`) is
+now the one of this run (131 steps, 3 loops, 109 entries in the dependency
+order).
 Scans on the new exports: the call table has no bad row; the chart scan reads
 69 charts and 2,366 decimal values, with hits only on the three book charts as
 before and no value outside its sources; the edge scan has 1,278 edge shares

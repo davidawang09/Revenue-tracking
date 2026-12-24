@@ -473,7 +473,7 @@
     "gov/out/eia861m_states.json::states": 51,
     "gov/out/eia861m_monthly.json::windows": 12
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-24",
    "access_check": {
     "http_code": "206",
     "checked_utc": "2026-12-13T17:20Z",
@@ -2927,11 +2927,11 @@
     }
    ],
    "n_files": 5,
-   "bytes": 230363,
+   "bytes": 229603,
    "record_counts": {
-    "rebuild/out/rebuild_check.json::steps": 129,
+    "rebuild/out/rebuild_check.json::steps": 131,
     "rebuild/out/rebuild_check.json::loops": 3,
-    "rebuild/out/rebuild_check.json::dependency_order": 108
+    "rebuild/out/rebuild_check.json::dependency_order": 109
    },
    "last_commit": "2026-12-24",
    "access_check": null

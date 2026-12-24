@@ -13,12 +13,12 @@
   "export": "main.md",
   "passes": 2,
   "fixed_point": true,
-  "lines": 129,
-  "lines_run": 112,
+  "lines": 131,
+  "lines_run": 113,
   "lines_failed": [],
-  "lines_skipped": 17,
-  "minutes": 61.8,
-  "files_hashed": 437,
+  "lines_skipped": 18,
+  "minutes": 78.4,
+  "files_hashed": 441,
   "dirty_at_start": []
  },
  "changed_files": [
@@ -27,68 +27,9 @@
    "events": [
     {
      "pass": 1,
-     "n": 87,
+     "n": 89,
      "script": "catalog/build_catalog.py",
      "path": "catalog/out/catalog.json",
-     "kind": "cascade",
-     "because": [
-      "recon/out/weights_breakeven.json",
-      "recon/out/weights_breakeven.md"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "recon/out/capex_guide_reading.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 115,
-     "script": "recon/capex_guide_reading.py",
-     "path": "recon/out/capex_guide_reading.json",
-     "kind": "cascade",
-     "because": [
-      "recon/out/weights_breakeven.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "recon/out/capex_guide_reading.md",
-   "events": [
-    {
-     "pass": 1,
-     "n": 115,
-     "script": "recon/capex_guide_reading.py",
-     "path": "recon/out/capex_guide_reading.md",
-     "kind": "cascade",
-     "because": [
-      "recon/out/weights_breakeven.json"
-     ]
-    }
-   ]
-  },
-  {
-   "path": "recon/out/weights_breakeven.json",
-   "events": [
-    {
-     "pass": 1,
-     "n": 86,
-     "script": "recon/weights_breakeven.py",
-     "path": "recon/out/weights_breakeven.json",
-     "kind": "stale on its own",
-     "because": []
-    }
-   ]
-  },
-  {
-   "path": "recon/out/weights_breakeven.md",
-   "events": [
-    {
-     "pass": 1,
-     "n": 86,
-     "script": "recon/weights_breakeven.py",
-     "path": "recon/out/weights_breakeven.md",
      "kind": "stale on its own",
      "because": []
     }
@@ -98,498 +39,498 @@
  "changed_back": [],
  "order_issues": [
   {
-   "n": 50,
+   "n": 52,
    "script": "supply/money/build_money.py",
    "reads": "supply/dram/out/dram_balance.json",
-   "first_written_by": 55,
+   "first_written_by": 57,
    "writer": "supply/dram/build_dram.py",
    "in_loop": true
   },
   {
-   "n": 53,
+   "n": 55,
    "script": "supply/labor/build_labor.py",
    "reads": "model/results/gap_results_v4.json",
-   "first_written_by": 54,
+   "first_written_by": 56,
    "writer": "model/gap_model_v4.py",
    "in_loop": true
   },
   {
-   "n": 60,
+   "n": 62,
    "script": "sites/site_ledger.py",
    "reads": "sites/out/arrival_base_rates.json",
-   "first_written_by": 63,
+   "first_written_by": 65,
    "writer": "sites/arrival_rates.py",
    "in_loop": true
   },
   {
-   "n": 60,
+   "n": 62,
    "script": "sites/site_ledger.py",
    "reads": "sites/out/ontime_backtest.json",
-   "first_written_by": 61,
+   "first_written_by": 63,
    "writer": "sites/ontime_backtest.py",
    "in_loop": true
   },
   {
-   "n": 60,
+   "n": 62,
    "script": "sites/site_ledger.py",
    "reads": "sites/out/texas_freeze_2028.json",
-   "first_written_by": 62,
+   "first_written_by": 64,
    "writer": "sites/texas_freeze.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "catalog/out/audit_2027_2028.json",
-   "first_written_by": 120,
+   "first_written_by": 122,
    "writer": "catalog/build_audit_2027_2028.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "catalog/out/audit_2027_2028.md",
-   "first_written_by": 120,
+   "first_written_by": 122,
    "writer": "catalog/build_audit_2027_2028.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "chain/out/chain.json",
-   "first_written_by": 89,
+   "first_written_by": 91,
    "writer": "chain/build_chain.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "chain/out/chain_table.md",
-   "first_written_by": 89,
+   "first_written_by": 91,
    "writer": "chain/build_chain.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/credit/out/gpu_rent_check.json",
-   "first_written_by": 92,
+   "first_written_by": 94,
    "writer": "supply/credit/gpu_rent_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/credit/out/gpu_rent_check.md",
-   "first_written_by": 92,
+   "first_written_by": 94,
    "writer": "supply/credit/gpu_rent_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/signals_check.json",
-   "first_written_by": 102,
+   "first_written_by": 104,
    "writer": "supply/dram/signals_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/signals_check.md",
-   "first_written_by": 102,
+   "first_written_by": 104,
    "writer": "supply/dram/signals_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/street_check.json",
-   "first_written_by": 101,
+   "first_written_by": 103,
    "writer": "supply/dram/street_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/street_check.md",
-   "first_written_by": 101,
+   "first_written_by": 103,
    "writer": "supply/dram/street_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/tool_price_check.json",
-   "first_written_by": 106,
+   "first_written_by": 108,
    "writer": "supply/dram/tool_price_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/tool_price_check.md",
-   "first_written_by": 106,
+   "first_written_by": 108,
    "writer": "supply/dram/tool_price_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/tool_slip_check.json",
-   "first_written_by": 105,
+   "first_written_by": 107,
    "writer": "supply/dram/tool_slip_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/tool_slip_check.md",
-   "first_written_by": 105,
+   "first_written_by": 107,
    "writer": "supply/dram/tool_slip_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/avgo_check.json",
-   "first_written_by": 112,
+   "first_written_by": 114,
    "writer": "supply/power_street/avgo_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/avgo_check.md",
-   "first_written_by": 112,
+   "first_written_by": 114,
    "writer": "supply/power_street/avgo_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/book_check.json",
-   "first_written_by": 114,
+   "first_written_by": 116,
    "writer": "supply/power_street/book_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/book_check.md",
-   "first_written_by": 114,
+   "first_written_by": 116,
    "writer": "supply/power_street/book_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/guide_book.json",
-   "first_written_by": 116,
+   "first_written_by": 118,
    "writer": "supply/power_street/guide_book.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/guide_book.md",
-   "first_written_by": 116,
+   "first_written_by": 118,
    "writer": "supply/power_street/guide_book.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/ipp_check.json",
-   "first_written_by": 110,
+   "first_written_by": 112,
    "writer": "supply/power_street/ipp_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/ipp_check.md",
-   "first_written_by": 110,
+   "first_written_by": 112,
    "writer": "supply/power_street/ipp_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/nvda_check.json",
-   "first_written_by": 111,
+   "first_written_by": 113,
    "writer": "supply/power_street/nvda_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/nvda_check.md",
-   "first_written_by": 111,
+   "first_written_by": 113,
    "writer": "supply/power_street/nvda_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/turbine_check.json",
-   "first_written_by": 109,
+   "first_written_by": 111,
    "writer": "supply/power_street/turbine_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/turbine_check.md",
-   "first_written_by": 109,
+   "first_written_by": 111,
    "writer": "supply/power_street/turbine_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/vrt_check.json",
-   "first_written_by": 113,
+   "first_written_by": 115,
    "writer": "supply/power_street/vrt_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/vrt_check.md",
-   "first_written_by": 113,
+   "first_written_by": 115,
    "writer": "supply/power_street/vrt_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/rent/out/rent_balance.json",
-   "first_written_by": 88,
+   "first_written_by": 90,
    "writer": "supply/rent/build_rent.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/standby/out/pjm_backup_check.json",
-   "first_written_by": 91,
+   "first_written_by": 93,
    "writer": "supply/standby/pjm_backup_check.py",
    "in_loop": true
   },
   {
-   "n": 87,
+   "n": 89,
    "script": "catalog/build_catalog.py",
    "reads": "supply/standby/out/pjm_backup_check.md",
-   "first_written_by": 91,
+   "first_written_by": 93,
    "writer": "supply/standby/pjm_backup_check.py",
    "in_loop": true
   },
   {
-   "n": 88,
+   "n": 90,
    "script": "supply/rent/build_rent.py",
    "reads": "supply/optics/out/fiber_check.json",
-   "first_written_by": 97,
+   "first_written_by": 99,
    "writer": "supply/optics/fiber_check.py",
    "in_loop": true
   },
   {
-   "n": 88,
+   "n": 90,
    "script": "supply/rent/build_rent.py",
    "reads": "supply/standby/out/pjm_backup_check.json",
-   "first_written_by": 91,
+   "first_written_by": 93,
    "writer": "supply/standby/pjm_backup_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "catalog/out/audit_2027_2028.json",
-   "first_written_by": 120,
+   "first_written_by": 122,
    "writer": "catalog/build_audit_2027_2028.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "catalog/out/audit_2027_2028.md",
-   "first_written_by": 120,
+   "first_written_by": 122,
    "writer": "catalog/build_audit_2027_2028.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/signals_check.json",
-   "first_written_by": 102,
+   "first_written_by": 104,
    "writer": "supply/dram/signals_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/signals_check.md",
-   "first_written_by": 102,
+   "first_written_by": 104,
    "writer": "supply/dram/signals_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/street_check.json",
-   "first_written_by": 101,
+   "first_written_by": 103,
    "writer": "supply/dram/street_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/street_check.md",
-   "first_written_by": 101,
+   "first_written_by": 103,
    "writer": "supply/dram/street_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/tool_price_check.json",
-   "first_written_by": 106,
+   "first_written_by": 108,
    "writer": "supply/dram/tool_price_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/tool_price_check.md",
-   "first_written_by": 106,
+   "first_written_by": 108,
    "writer": "supply/dram/tool_price_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/tool_slip_check.json",
-   "first_written_by": 105,
+   "first_written_by": 107,
    "writer": "supply/dram/tool_slip_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/dram/out/tool_slip_check.md",
-   "first_written_by": 105,
+   "first_written_by": 107,
    "writer": "supply/dram/tool_slip_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/avgo_check.json",
-   "first_written_by": 112,
+   "first_written_by": 114,
    "writer": "supply/power_street/avgo_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/avgo_check.md",
-   "first_written_by": 112,
+   "first_written_by": 114,
    "writer": "supply/power_street/avgo_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/book_check.json",
-   "first_written_by": 114,
+   "first_written_by": 116,
    "writer": "supply/power_street/book_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/book_check.md",
-   "first_written_by": 114,
+   "first_written_by": 116,
    "writer": "supply/power_street/book_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/guide_book.json",
-   "first_written_by": 116,
+   "first_written_by": 118,
    "writer": "supply/power_street/guide_book.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/guide_book.md",
-   "first_written_by": 116,
+   "first_written_by": 118,
    "writer": "supply/power_street/guide_book.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/ipp_check.json",
-   "first_written_by": 110,
+   "first_written_by": 112,
    "writer": "supply/power_street/ipp_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/ipp_check.md",
-   "first_written_by": 110,
+   "first_written_by": 112,
    "writer": "supply/power_street/ipp_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/nvda_check.json",
-   "first_written_by": 111,
+   "first_written_by": 113,
    "writer": "supply/power_street/nvda_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/nvda_check.md",
-   "first_written_by": 111,
+   "first_written_by": 113,
    "writer": "supply/power_street/nvda_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/turbine_check.json",
-   "first_written_by": 109,
+   "first_written_by": 111,
    "writer": "supply/power_street/turbine_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/turbine_check.md",
-   "first_written_by": 109,
+   "first_written_by": 111,
    "writer": "supply/power_street/turbine_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/vrt_check.json",
-   "first_written_by": 113,
+   "first_written_by": 115,
    "writer": "supply/power_street/vrt_check.py",
    "in_loop": true
   },
   {
-   "n": 100,
+   "n": 102,
    "script": "catalog/build_catalog.py",
    "reads": "supply/power_street/out/vrt_check.md",
-   "first_written_by": 113,
+   "first_written_by": 115,
    "writer": "supply/power_street/vrt_check.py",
    "in_loop": true
   }
@@ -1255,6 +1196,7 @@
   "gov/ercot_gis.py",
   "gov/eia_pipeline.py",
   "gov/eia_monthly.py",
+  "gov/eia861m_monthly.py",
   "supply/us_share/extract_epoch_imports.py",
   "supply/ai_share/build_ai_share.py",
   "supply/facility_power/build_facility_power.py",
@@ -1349,7 +1291,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.2,
+     "sec": 3.3,
      "changed": []
     }
    ],
@@ -1475,7 +1417,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.0,
+     "sec": 8.5,
      "changed": []
     }
    ],
@@ -1497,7 +1439,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 7.8,
+     "sec": 7.6,
      "changed": []
     }
    ],
@@ -1519,7 +1461,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.5,
+     "sec": 1.1,
      "changed": []
     }
    ],
@@ -1563,7 +1505,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -1639,7 +1581,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 58.2,
+     "sec": 58.0,
      "changed": []
     }
    ],
@@ -2074,7 +2016,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 18.9,
+     "sec": 19.0,
      "changed": []
     }
    ],
@@ -2107,7 +2049,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -2132,7 +2074,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.9,
+     "sec": 3.8,
      "changed": []
     }
    ],
@@ -2149,12 +2091,12 @@
    ],
    "size_reads": 0,
    "subprocess": [
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1dadr25n/in.json /tmp/tmp1dadr2",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1dadr25n/in.json /tmp/tmp1dadr2",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1dadr25n/in.json /tmp/tmp1dadr2",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1dadr25n/in.json /tmp/tmp1dadr2",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1dadr25n/in.json /tmp/tmp1dadr2",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp1dadr25n/in.json /tmp/tmp1dadr2"
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44"
    ]
   },
   {
@@ -2284,7 +2226,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.6,
+     "sec": 2.0,
      "changed": []
     }
    ],
@@ -2332,7 +2274,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.7,
+     "sec": 2.5,
      "changed": []
     }
    ],
@@ -2383,7 +2325,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.9,
+     "sec": 5.5,
      "changed": []
     }
    ],
@@ -2427,7 +2369,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 39.0,
+     "sec": 41.5,
      "changed": []
     }
    ],
@@ -2462,7 +2404,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 27.8,
+     "sec": 28.5,
      "changed": []
     }
    ],
@@ -2484,19 +2426,51 @@
   },
   {
    "n": 43,
-   "line": "bash supply/us_share/fetch_epoch_imports.sh data/epoch_imports",
+   "line": "mkdir -p data/wp137_eia861m && curl -sSL -o data/wp137_eia861m/sales_revenue.xlsx https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx",
    "skip": "download",
    "runs": []
   },
   {
    "n": 44,
+   "line": "python3 -I gov/eia861m_monthly.py gov/inputs/eia861m_monthly.json gov/out/eia861m_states.json gov/out/eia861m_monthly.json data/gov/eia861m/sales_revenue.xlsx data/wp137_eia861m/sales_revenue.xlsx",
+   "skip": null,
+   "runs": [
+    {
+     "pass": 1,
+     "exit": 0,
+     "sec": 2.1,
+     "changed": []
+    }
+   ],
+   "script": "gov/eia861m_monthly.py",
+   "reads": [
+    "data/wp102_gov/eia861m/sales_revenue.xlsx",
+    "data/wp137_eia861m/sales_revenue.xlsx",
+    "gov/inputs/eia861m_monthly.json",
+    "gov/out/eia861m_states.json"
+   ],
+   "writes": [
+    "gov/out/eia861m_monthly.json",
+    "gov/out/eia861m_monthly.md"
+   ],
+   "size_reads": 0,
+   "subprocess": []
+  },
+  {
+   "n": 45,
+   "line": "bash supply/us_share/fetch_epoch_imports.sh data/epoch_imports",
+   "skip": "download",
+   "runs": []
+  },
+  {
+   "n": 46,
    "line": "python3 -I supply/us_share/extract_epoch_imports.py data/epoch_imports/ai_chip_trade_by_country.csv supply/accelerators/out/epoch_rollup.json supply/us_share/inputs/epoch_imports_extract.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.5,
      "changed": []
     }
    ],
@@ -2512,14 +2486,14 @@
    "subprocess": []
   },
   {
-   "n": 45,
+   "n": 47,
    "line": "python3 -I supply/ai_share/build_ai_share.py supply/ai_share/inputs/ai_share_inputs.json model/results/gap_results_v4_4.json gov/out/gov_ledger.json supply/ai_share/out/ai_share_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.8,
+     "sec": 0.9,
      "changed": []
     }
    ],
@@ -2536,14 +2510,14 @@
    "subprocess": []
   },
   {
-   "n": 46,
+   "n": 48,
    "line": "python3 -I supply/facility_power/build_facility_power.py supply/facility_power/inputs/facility_power_inputs.json supply/accelerators/out/epoch_rollup.json supply/racks/inputs/racks_inputs.json supply/facility_power/out/facility_power_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.3,
+     "sec": 2.5,
      "changed": []
     }
    ],
@@ -2560,14 +2534,14 @@
    "subprocess": []
   },
   {
-   "n": 47,
+   "n": 49,
    "line": "python3 -I supply/bridge_to_grid/build_bridge.py supply/bridge_to_grid/inputs/bridge_inputs.json supply/turbines/out/turbines_balance.json supply/bridge_to_grid/out/bridge_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.7,
+     "sec": 9.1,
      "changed": []
     }
    ],
@@ -2583,7 +2557,7 @@
    "subprocess": []
   },
   {
-   "n": 48,
+   "n": 50,
    "line": "python3 -I supply/bridge_to_grid/check_hybrid_ercot.py supply/bridge_to_grid/inputs/hybrid_check_inputs.json supply/grid/out/grid_balance.json supply/bridge_to_grid/out/bridge_balance.json supply/bridge_to_grid/out/hybrid_check_ercot.json",
    "skip": null,
    "runs": [
@@ -2607,7 +2581,7 @@
    "subprocess": []
   },
   {
-   "n": 49,
+   "n": 51,
    "line": "python3 -I supply/labor/extract_state_customers.py data/gov/eia861m/sales_revenue.xlsx supply/labor/inputs/state_customers.json",
    "skip": null,
    "runs": [
@@ -2629,14 +2603,14 @@
    "subprocess": []
   },
   {
-   "n": 50,
+   "n": 52,
    "line": "python3 -I supply/money/build_money.py supply/money/inputs/money_inputs.json model/results/chip_inputs_v4_1.json supply/hbm/out/hbm_balance.json supply/money/out/money_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 21.6,
+     "sec": 20.6,
      "changed": []
     }
    ],
@@ -2654,14 +2628,14 @@
    "subprocess": []
   },
   {
-   "n": 51,
+   "n": 53,
    "line": "python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json model/inputs/chip_inputs_v4.json model/results/chip_inputs_v4.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -2678,14 +2652,14 @@
    "subprocess": []
   },
   {
-   "n": 52,
+   "n": 54,
    "line": "python3 -I supply/us_share/build_us_share.py supply/us_share/inputs/us_share_inputs.json supply/us_share/inputs/epoch_imports_extract.json supply/us_share/out/us_share_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.6,
+     "sec": 3.8,
      "changed": []
     }
    ],
@@ -2703,7 +2677,7 @@
    "subprocess": []
   },
   {
-   "n": 53,
+   "n": 55,
    "line": "python3 -I supply/labor/build_labor.py supply/labor/inputs/labor_inputs.json supply/labor/out/labor_balance.json",
    "skip": null,
    "runs": [
@@ -2729,14 +2703,14 @@
    "subprocess": []
   },
   {
-   "n": 54,
+   "n": 56,
    "line": "python3 -I model/gap_model_v4.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 95.4,
+     "sec": 95.5,
      "changed": []
     }
    ],
@@ -2773,14 +2747,14 @@
    "subprocess": []
   },
   {
-   "n": 55,
+   "n": 57,
    "line": "python3 -I supply/dram/build_dram.py supply/dram/inputs/dram_inputs.json supply/dram/out/dram_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 16.4,
+     "sec": 17.0,
      "changed": []
     }
    ],
@@ -2800,7 +2774,7 @@
    "subprocess": []
   },
   {
-   "n": 56,
+   "n": 58,
    "line": "python3 -I supply/us_share/bis_check.py supply/us_share/inputs/bis_check_inputs.json supply/us_share/out",
    "skip": null,
    "runs": [
@@ -2833,14 +2807,14 @@
    "subprocess": []
   },
   {
-   "n": 57,
+   "n": 59,
    "line": "python3 -I recon/build_recon.py recon/inputs/outside_reports.json model/results/gap_results_v4.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json recon/out/recon.json recon/out/scorecard.md",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.8,
+     "sec": 2.9,
      "changed": []
     }
    ],
@@ -2860,14 +2834,14 @@
    "subprocess": []
   },
   {
-   "n": 58,
+   "n": 60,
    "line": "python3 -I supply/chains/build_chains.py supply/chains/inputs/chains_inputs.json supply/money/inputs/money_inputs.json supply/money/out/money_balance.json supply/us_share/inputs/us_share_inputs.json model/results/gap_results_v4.json supply/credit/inputs/credit_inputs.json supply/chains/out/chains_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 28.1,
+     "sec": 28.6,
      "changed": []
     }
    ],
@@ -2888,14 +2862,14 @@
    "subprocess": []
   },
   {
-   "n": 59,
+   "n": 61,
    "line": "python3 -I sites/nerc_check.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 65.7,
+     "sec": 64.9,
      "changed": []
     }
    ],
@@ -2927,7 +2901,7 @@
    "subprocess": []
   },
   {
-   "n": 60,
+   "n": 62,
    "line": "python3 -I sites/site_ledger.py data/epoch",
    "skip": null,
    "runs": [
@@ -2968,7 +2942,7 @@
    "subprocess": []
   },
   {
-   "n": 61,
+   "n": 63,
    "line": "python3 -I sites/ontime_backtest.py",
    "skip": null,
    "runs": [
@@ -2993,14 +2967,14 @@
    "subprocess": []
   },
   {
-   "n": 62,
+   "n": 64,
    "line": "python3 -I sites/texas_freeze.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 152.8,
+     "sec": 155.1,
      "changed": []
     }
    ],
@@ -3030,14 +3004,14 @@
    "subprocess": []
   },
   {
-   "n": 63,
+   "n": 65,
    "line": "python3 -I sites/arrival_rates.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 55.3,
+     "sec": 56.8,
      "changed": []
     }
    ],
@@ -3070,7 +3044,7 @@
    "subprocess": []
   },
   {
-   "n": 64,
+   "n": 66,
    "line": "python3 -I sites/site_ledger.py data/epoch",
    "skip": null,
    "runs": [
@@ -3111,7 +3085,7 @@
    "subprocess": []
   },
   {
-   "n": 65,
+   "n": 67,
    "line": "python3 -I recon/mix_check.py",
    "skip": null,
    "runs": [
@@ -3139,14 +3113,14 @@
    "subprocess": []
   },
   {
-   "n": 66,
+   "n": 68,
    "line": "python3 -I gov/ercot_side_run.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 110.6,
+     "sec": 113.1,
      "changed": []
     }
    ],
@@ -3182,14 +3156,14 @@
    "subprocess": []
   },
   {
-   "n": 67,
+   "n": 69,
    "line": "python3 -I supply/credit/build_credit.py supply/credit/inputs/credit_inputs.json model/results/gap_results_v4.json supply/money/out/money_balance.json supply/money/inputs/money_inputs.json supply/credit/out/credit_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 71.9,
+     "sec": 73.9,
      "changed": []
     }
    ],
@@ -3209,7 +3183,7 @@
    "subprocess": []
   },
   {
-   "n": 68,
+   "n": 70,
    "line": "python3 -I supply/credit/debt_by_site.py",
    "skip": null,
    "runs": [
@@ -3237,7 +3211,7 @@
    "subprocess": []
   },
   {
-   "n": 69,
+   "n": 71,
    "line": "python3 -I supply/credit/market_check.py",
    "skip": null,
    "runs": [
@@ -3262,14 +3236,14 @@
    "subprocess": []
   },
   {
-   "n": 70,
+   "n": 72,
    "line": "python3 -I supply/optics/build_optics.py supply/optics/inputs/optics_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/optics/out/optics_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -3286,14 +3260,14 @@
    "subprocess": []
   },
   {
-   "n": 71,
+   "n": 73,
    "line": "python3 -I supply/racks/build_racks.py supply/racks/inputs/racks_inputs.json model/results/chip_inputs_v4.json supply/money/out/money_balance.json supply/racks/out/racks_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -3310,7 +3284,7 @@
    "subprocess": []
   },
   {
-   "n": 72,
+   "n": 74,
    "line": "python3 -I supply/trackers/build_trackers.py supply/trackers/inputs/trackers_inputs.json supply/trackers/out",
    "skip": null,
    "runs": [
@@ -3324,6 +3298,7 @@
    "script": "supply/trackers/build_trackers.py",
    "reads": [
     "gov/out/census_dc.json",
+    "gov/out/eia861m_monthly.json",
     "gov/out/eia861m_states.json",
     "gov/out/eia_monthly.json",
     "gov/out/steo_sales.json",
@@ -3342,7 +3317,7 @@
    "subprocess": []
   },
   {
-   "n": 73,
+   "n": 75,
    "line": "python3 -I supply/standby/build_standby.py",
    "skip": null,
    "runs": [
@@ -3366,7 +3341,7 @@
    "subprocess": []
   },
   {
-   "n": 74,
+   "n": 76,
    "line": "python3 -I supply/gas/build_gas.py",
    "skip": null,
    "runs": [
@@ -3392,7 +3367,7 @@
    "subprocess": []
   },
   {
-   "n": 75,
+   "n": 77,
    "line": "python3 -I supply/binding_map/build_binding_map.py . supply/binding_map/out",
    "skip": null,
    "runs": [
@@ -3426,14 +3401,14 @@
    "subprocess": []
   },
   {
-   "n": 76,
+   "n": 78,
    "line": "python3 -I supply/screen/build_screen.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 91.7,
+     "sec": 92.1,
      "changed": []
     }
    ],
@@ -3466,14 +3441,14 @@
    "subprocess": []
   },
   {
-   "n": 77,
+   "n": 79,
    "line": "python3 -I supply/screen/build_shocks.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 218.1,
+     "sec": 208.6,
      "changed": []
     }
    ],
@@ -3509,14 +3484,14 @@
    "subprocess": []
   },
   {
-   "n": 78,
+   "n": 80,
    "line": "python3 -I supply/grid/room_2029_2030.py supply/grid/inputs/room_2029_2030_inputs.json supply/grid/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 560.8,
+     "sec": 644.0,
      "changed": []
     }
    ],
@@ -3550,14 +3525,14 @@
    "subprocess": []
   },
   {
-   "n": 79,
+   "n": 81,
    "line": "python3 -I supply/grid/valley_link_check.py supply/grid/inputs/valley_link_inputs.json supply/grid/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 86.8,
+     "sec": 104.8,
      "changed": []
     }
    ],
@@ -3589,14 +3564,14 @@
    "subprocess": []
   },
   {
-   "n": 80,
+   "n": 82,
    "line": "python3 -I supply/grid/risks_2029_2030.py supply/grid/inputs/room_2029_2030_inputs.json supply/grid/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 350.9,
+     "sec": 419.3,
      "changed": []
     }
    ],
@@ -3629,14 +3604,14 @@
    "subprocess": []
   },
   {
-   "n": 81,
+   "n": 83,
    "line": "python3 -I gov/nerc_margins.py gov/inputs/nerc_margins.json gov/out/nerc_margins.json data/nerc_ltra_20261218/nerc_ltra_2025.pdf",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 73.1,
+     "sec": 84.3,
      "changed": []
     }
    ],
@@ -3677,20 +3652,20 @@
    ]
   },
   {
-   "n": 82,
+   "n": 84,
    "line": "mkdir -p data/wp91_pjm && curl -sSL -o data/wp91_pjm/eit-request-status.xlsx https://www.pjm.com/-/media/DotCom/planning/services-requests/eit-request-status.xlsx",
    "skip": "download",
    "runs": []
   },
   {
-   "n": 83,
+   "n": 85,
    "line": "python3 -I gov/pjm_newer_lists.py gov/inputs/pjm_newer_lists.json gov/out/pjm_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/wp91_pjm/eit-request-status.xlsx",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.0,
+     "sec": 6.7,
      "changed": []
     }
    ],
@@ -3714,14 +3689,14 @@
    "subprocess": []
   },
   {
-   "n": 84,
+   "n": 86,
    "line": "python3 -I gov/miso_spp_newer_lists.py gov/inputs/miso_spp_newer_lists.json gov/out/miso_spp_newer_lists.json gov/out/nerc_margins.json gov/out/eia_pipeline.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218/nerc_ltra_2025.pdf",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 10.7,
+     "sec": 12.0,
      "changed": []
     }
    ],
@@ -3745,14 +3720,14 @@
    ]
   },
   {
-   "n": 85,
+   "n": 87,
    "line": "python3 -I gov/doe_held_units.py gov/inputs/doe_held_units.json gov/out/doe_held_units.json gov/out/nerc_margins.json gov/out/pjm_newer_lists.json gov/out/miso_spp_newer_lists.json gov/inputs/eia_pipeline.json data/wp87_eia860m data/nerc_ltra_20261218 data/wp101_sweep",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 14.6,
+     "sec": 19.3,
      "changed": []
     }
    ],
@@ -3784,18 +3759,15 @@
    ]
   },
   {
-   "n": 86,
+   "n": 88,
    "line": "python3 -I recon/weights_breakeven.py recon/inputs/outside_reports.json model/results/gap_results_v4.json recon/out/recon.json model/gap_model_v4.py recon/out/weights_breakeven.json recon/out/weights_breakeven.md",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.9,
-     "changed": [
-      "recon/out/weights_breakeven.json",
-      "recon/out/weights_breakeven.md"
-     ]
+     "sec": 11.0,
+     "changed": []
     }
    ],
    "script": "recon/weights_breakeven.py",
@@ -3823,7 +3795,7 @@
    "subprocess": []
   },
   {
-   "n": 87,
+   "n": 89,
    "line": "python3 -I catalog/build_catalog.py",
    "skip": null,
    "runs": [
@@ -3833,16 +3805,6 @@
      "sec": 0.4,
      "changed": [
       "catalog/out/catalog.json"
-     ]
-    },
-    {
-     "pass": 2,
-     "exit": 0,
-     "sec": 0.4,
-     "changed": [],
-     "trigger": [
-      "recon/out/capex_guide_reading.json",
-      "recon/out/capex_guide_reading.md"
      ]
     }
    ],
@@ -3865,6 +3827,7 @@
     "docgen/charts_manifest.json",
     "gov/census_dc.py",
     "gov/doe_held_units.py",
+    "gov/eia861m_monthly.py",
     "gov/eia861m_states.py",
     "gov/eia_dc.py",
     "gov/eia_monthly.py",
@@ -3878,6 +3841,7 @@
     "gov/fetch_gov.sh",
     "gov/gov_ledger.py",
     "gov/inputs/doe_held_units.json",
+    "gov/inputs/eia861m_monthly.json",
     "gov/inputs/eia_monthly.json",
     "gov/inputs/eia_pipeline.json",
     "gov/inputs/ercot_gen_forecast.json",
@@ -3892,6 +3856,8 @@
     "gov/out/census_dc.json",
     "gov/out/doe_held_units.json",
     "gov/out/doe_held_units.md",
+    "gov/out/eia861m_monthly.json",
+    "gov/out/eia861m_monthly.md",
     "gov/out/eia861m_states.json",
     "gov/out/eia_dc_candidates.tsv",
     "gov/out/eia_monthly.json",
@@ -4112,14 +4078,14 @@
    ]
   },
   {
-   "n": 88,
+   "n": 90,
    "line": "python3 -I supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/rent/out/rent_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 13.5,
+     "sec": 16.1,
      "changed": []
     }
    ],
@@ -4146,14 +4112,14 @@
    "subprocess": []
   },
   {
-   "n": 89,
+   "n": 91,
    "line": "python3 -I chain/build_chain.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -4186,14 +4152,14 @@
    "subprocess": []
   },
   {
-   "n": 90,
+   "n": 92,
    "line": "python3 -I supply/node_allocation/build_node_allocation.py . supply/node_allocation/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -4218,14 +4184,14 @@
    "subprocess": []
   },
   {
-   "n": 91,
+   "n": 93,
    "line": "python3 -I supply/standby/pjm_backup_check.py supply/standby/inputs/pjm_backup_inputs.json supply/standby/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
+     "sec": 0.6,
      "changed": []
     }
    ],
@@ -4246,14 +4212,14 @@
    "subprocess": []
   },
   {
-   "n": 92,
+   "n": 94,
    "line": "python3 -I supply/credit/gpu_rent_check.py supply/credit/inputs/gpu_rent_inputs.json supply/credit/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 5.0,
+     "sec": 6.1,
      "changed": []
     }
    ],
@@ -4288,14 +4254,14 @@
    "subprocess": []
   },
   {
-   "n": 93,
+   "n": 95,
    "line": "python3 -I supply/money/backlog_check.py supply/money/inputs/backlog_inputs.json supply/money/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.8,
+     "sec": 6.3,
      "changed": []
     }
    ],
@@ -4328,14 +4294,14 @@
    "subprocess": []
   },
   {
-   "n": 94,
+   "n": 96,
    "line": "python3 -I supply/money/lab_payer_check.py supply/money/inputs/lab_payer_inputs.json supply/money/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 7.8,
+     "sec": 10.1,
      "changed": []
     }
    ],
@@ -4370,14 +4336,14 @@
    "subprocess": []
   },
   {
-   "n": 95,
+   "n": 97,
    "line": "python3 -I supply/money/funding_check.py supply/money/inputs/funding_inputs.json supply/money/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.6,
+     "sec": 11.6,
      "changed": []
     }
    ],
@@ -4411,14 +4377,14 @@
    "subprocess": []
   },
   {
-   "n": 96,
+   "n": 98,
    "line": "python3 -I supply/money/money_ladder.py supply/money/inputs/money_ladder_inputs.json supply/money/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 166.5,
+     "sec": 210.3,
      "changed": []
     }
    ],
@@ -4457,14 +4423,14 @@
    "subprocess": []
   },
   {
-   "n": 97,
+   "n": 99,
    "line": "python3 -I supply/optics/fiber_check.py supply/optics/inputs/fiber_inputs.json supply/optics/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.3,
+     "sec": 1.7,
      "changed": []
     }
    ],
@@ -4484,14 +4450,14 @@
    "subprocess": []
   },
   {
-   "n": 98,
+   "n": 100,
    "line": "python3 -I supply/optics/fiber_gap_run.py supply/optics/inputs/fiber_inputs.json supply/optics/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 23.6,
+     "sec": 28.8,
      "changed": []
     }
    ],
@@ -4525,14 +4491,14 @@
    "subprocess": []
   },
   {
-   "n": 99,
+   "n": 101,
    "line": "python3 -I supply/rent/build_rent.py supply/rent/inputs/rent_inputs.json supply/rent/out/rent_balance.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 14.6,
+     "sec": 15.6,
      "changed": []
     }
    ],
@@ -4559,7 +4525,7 @@
    "subprocess": []
   },
   {
-   "n": 100,
+   "n": 102,
    "line": "python3 -I catalog/build_catalog.py",
    "skip": null,
    "runs": [
@@ -4568,16 +4534,6 @@
      "exit": 0,
      "sec": 0.5,
      "changed": []
-    },
-    {
-     "pass": 2,
-     "exit": 0,
-     "sec": 0.4,
-     "changed": [],
-     "trigger": [
-      "recon/out/capex_guide_reading.json",
-      "recon/out/capex_guide_reading.md"
-     ]
     }
    ],
    "script": "catalog/build_catalog.py",
@@ -4599,6 +4555,7 @@
     "docgen/charts_manifest.json",
     "gov/census_dc.py",
     "gov/doe_held_units.py",
+    "gov/eia861m_monthly.py",
     "gov/eia861m_states.py",
     "gov/eia_dc.py",
     "gov/eia_monthly.py",
@@ -4612,6 +4569,7 @@
     "gov/fetch_gov.sh",
     "gov/gov_ledger.py",
     "gov/inputs/doe_held_units.json",
+    "gov/inputs/eia861m_monthly.json",
     "gov/inputs/eia_monthly.json",
     "gov/inputs/eia_pipeline.json",
     "gov/inputs/ercot_gen_forecast.json",
@@ -4626,6 +4584,8 @@
     "gov/out/census_dc.json",
     "gov/out/doe_held_units.json",
     "gov/out/doe_held_units.md",
+    "gov/out/eia861m_monthly.json",
+    "gov/out/eia861m_monthly.md",
     "gov/out/eia861m_states.json",
     "gov/out/eia_dc_candidates.tsv",
     "gov/out/eia_monthly.json",
@@ -4846,7 +4806,7 @@
    ]
   },
   {
-   "n": 101,
+   "n": 103,
    "line": "python3 -I supply/dram/street_check.py",
    "skip": null,
    "runs": [
@@ -4872,7 +4832,7 @@
    "subprocess": []
   },
   {
-   "n": 102,
+   "n": 104,
    "line": "python3 -I supply/dram/signals_check.py supply/dram/inputs/memory_signals.json supply/dram/out",
    "skip": null,
    "runs": [
@@ -4898,7 +4858,7 @@
    "subprocess": []
   },
   {
-   "n": 103,
+   "n": 105,
    "line": "python3 -I supply/hbm/hbm_slip_check.py supply/accelerators/out/plan_2027.json supply/hbm/inputs/hbm_inputs.json supply/dram/inputs/dram_inputs.json recon/out/recon.json supply/hbm/out/hbm_balance.json supply/hbm/out",
    "skip": null,
    "runs": [
@@ -4926,14 +4886,14 @@
    "subprocess": []
   },
   {
-   "n": 104,
+   "n": 106,
    "line": "python3 -I supply/hbm/hbm_gap_run.py supply/hbm/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 14.5,
+     "sec": 16.7,
      "changed": []
     }
    ],
@@ -4969,14 +4929,14 @@
    "subprocess": []
   },
   {
-   "n": 105,
+   "n": 107,
    "line": "python3 -I supply/dram/tool_slip_check.py supply/dram/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 96.5,
+     "sec": 110.2,
      "changed": []
     }
    ],
@@ -5005,14 +4965,14 @@
    "subprocess": []
   },
   {
-   "n": 106,
+   "n": 108,
    "line": "python3 -I supply/dram/tool_price_check.py supply/dram/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 253.0,
+     "sec": 296.5,
      "changed": []
     }
    ],
@@ -5057,14 +5017,14 @@
    "subprocess": []
   },
   {
-   "n": 107,
+   "n": 109,
    "line": "python3 -I recon/one_sided_run.py recon/inputs/one_sided_inputs.json recon/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 63.9,
+     "sec": 79.6,
      "changed": []
     }
    ],
@@ -5115,14 +5075,14 @@
    "subprocess": []
   },
   {
-   "n": 108,
+   "n": 110,
    "line": "python3 -I recon/two_sided_run.py recon/inputs/two_sided_inputs.json recon/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 257.5,
+     "sec": 785.5,
      "changed": []
     }
    ],
@@ -5180,7 +5140,7 @@
    "subprocess": []
   },
   {
-   "n": 109,
+   "n": 111,
    "line": "python3 -I supply/power_street/turbine_check.py",
    "skip": null,
    "runs": [
@@ -5205,14 +5165,14 @@
    "subprocess": []
   },
   {
-   "n": 110,
+   "n": 112,
    "line": "python3 -I supply/power_street/ipp_check.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.0,
+     "sec": 1.6,
      "changed": []
     }
    ],
@@ -5230,14 +5190,14 @@
    "subprocess": []
   },
   {
-   "n": 111,
+   "n": 113,
    "line": "python3 -I supply/power_street/nvda_check.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -5256,7 +5216,7 @@
    "subprocess": []
   },
   {
-   "n": 112,
+   "n": 114,
    "line": "python3 -I supply/power_street/avgo_check.py",
    "skip": null,
    "runs": [
@@ -5282,7 +5242,7 @@
    "subprocess": []
   },
   {
-   "n": 113,
+   "n": 115,
    "line": "python3 -I supply/power_street/vrt_check.py",
    "skip": null,
    "runs": [
@@ -5308,7 +5268,7 @@
    "subprocess": []
   },
   {
-   "n": 114,
+   "n": 116,
    "line": "python3 -I supply/power_street/book_check.py",
    "skip": null,
    "runs": [
@@ -5338,18 +5298,15 @@
    "subprocess": []
   },
   {
-   "n": 115,
+   "n": 117,
    "line": "python3 -I recon/capex_guide_reading.py . recon/out/capex_guide_reading.json recon/out/capex_guide_reading.md",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 424.6,
-     "changed": [
-      "recon/out/capex_guide_reading.json",
-      "recon/out/capex_guide_reading.md"
-     ]
+     "sec": 535.5,
+     "changed": []
     }
    ],
    "script": "recon/capex_guide_reading.py",
@@ -5385,14 +5342,14 @@
    "subprocess": []
   },
   {
-   "n": 116,
+   "n": 118,
    "line": "python3 -I supply/power_street/guide_book.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.6,
+     "sec": 2.4,
      "changed": []
     }
    ],
@@ -5425,7 +5382,7 @@
    "subprocess": []
   },
   {
-   "n": 117,
+   "n": 119,
    "line": "python3 -I supply/labor/outside_check.py supply/labor/inputs/outside_check_inputs.json supply/labor/out",
    "skip": null,
    "runs": [
@@ -5451,14 +5408,14 @@
    "subprocess": []
   },
   {
-   "n": 118,
+   "n": 120,
    "line": "python3 -I supply/labor/mechanical_check.py supply/labor/inputs/mechanical_inputs.json supply/labor/out",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -5476,14 +5433,14 @@
    "subprocess": []
   },
   {
-   "n": 119,
+   "n": 121,
    "line": "python3 -I supply/logic_wafers/die_level_gap_run.py . supply/logic_wafers/out/die_level_gap_run.json",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 90.5,
+     "sec": 116.2,
      "changed": []
     }
    ],
@@ -5806,7 +5763,7 @@
    ]
   },
   {
-   "n": 120,
+   "n": 122,
    "line": "python3 -I catalog/build_audit_2027_2028.py",
    "skip": null,
    "runs": [
@@ -5836,14 +5793,14 @@
    "subprocess": []
   },
   {
-   "n": 121,
+   "n": 123,
    "line": "python3 -I catalog/build_catalog.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.5,
      "changed": []
     }
    ],
@@ -5866,6 +5823,7 @@
     "docgen/charts_manifest.json",
     "gov/census_dc.py",
     "gov/doe_held_units.py",
+    "gov/eia861m_monthly.py",
     "gov/eia861m_states.py",
     "gov/eia_dc.py",
     "gov/eia_monthly.py",
@@ -5879,6 +5837,7 @@
     "gov/fetch_gov.sh",
     "gov/gov_ledger.py",
     "gov/inputs/doe_held_units.json",
+    "gov/inputs/eia861m_monthly.json",
     "gov/inputs/eia_monthly.json",
     "gov/inputs/eia_pipeline.json",
     "gov/inputs/ercot_gen_forecast.json",
@@ -5893,6 +5852,8 @@
     "gov/out/census_dc.json",
     "gov/out/doe_held_units.json",
     "gov/out/doe_held_units.md",
+    "gov/out/eia861m_monthly.json",
+    "gov/out/eia861m_monthly.md",
     "gov/out/eia861m_states.json",
     "gov/out/eia_dc_candidates.tsv",
     "gov/out/eia_monthly.json",
@@ -6113,7 +6074,7 @@
    ]
   },
   {
-   "n": 122,
+   "n": 124,
    "line": "python3 -I docgen/gen_rent_tab.py <out_dir>",
    "skip": null,
    "runs": [
@@ -6139,7 +6100,7 @@
    "subprocess": []
   },
   {
-   "n": 123,
+   "n": 125,
    "line": "python3 -I docgen/gen_db_tab.py <out_dir>",
    "skip": null,
    "runs": [
@@ -6162,7 +6123,7 @@
    "subprocess": []
   },
   {
-   "n": 124,
+   "n": 126,
    "line": "python3 -I docgen/gen_rent_chart.py <out_dir>",
    "skip": null,
    "runs": [
@@ -6183,14 +6144,14 @@
    "subprocess": []
   },
   {
-   "n": 125,
+   "n": 127,
    "line": "python3 -I docgen/gen_summary_report.py",
    "skip": null,
    "runs": [
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -6281,13 +6242,13 @@
    "subprocess": []
   },
   {
-   "n": 126,
+   "n": 128,
    "line": "node docgen/render_report_pdf.js",
    "skip": "PDF render (run it by hand; the PDF holds its creation time)",
    "runs": []
   },
   {
-   "n": 127,
+   "n": 129,
    "line": "python3 -I docgen/check_call_table.py . <main tab export.md>",
    "skip": null,
    "runs": [
@@ -6311,13 +6272,13 @@
    "subprocess": []
   },
   {
-   "n": 128,
+   "n": 130,
    "line": "python3 -I docgen/stale_scan.py <base_commit> <tab export.md> <max_line> <output.json> ...",
    "skip": "needs a base commit and tab exports",
    "runs": []
   },
   {
-   "n": 129,
+   "n": 131,
    "line": "python3 -I docgen/chart_scan.py auto docgen/charts_manifest.json <out.json> [<code_dir>] [main=<main.md> ...]",
    "skip": "needs git history and the doc's chart code (WP103)",
    "runs": []
