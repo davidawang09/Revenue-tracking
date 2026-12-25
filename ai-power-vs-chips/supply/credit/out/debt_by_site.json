@@ -2772,7 +2772,7 @@
   "basis": "Chips that wait for power lose value at the credit model's depreciation rate (low, mid, high) and earn no rent. The floor takes the chips' value as equal to the late debt (loan-to-value 100%); at a lower loan-to-value the loss in dollars is larger [E]."
  },
  "compare_idle_chip_cost": {
-  "idle_chip_cost_2027_mid_mean_b": 61.37,
+  "idle_chip_cost_2027_mid_mean_b": 61.66,
   "idle_chip_cost_2027_model_power_mean_b": 35.52,
   "named_debt_interest_on_late_2027_mid_b": 0.69,
   "ratio": 0.011,

@@ -35,7 +35,7 @@ Prices are as reported (Fs) or from company releases (F). Yields, default chance
 | Meta (offtaker; CoreWeave borrows) | crwv_ddtl4 | 8.5 | 100% | 10% | 0% | DDTL 4 at SOFR + 225 bp (A3; 30 March 2026); DDTL 4.5 at SOFR + 300 bp (A- Fitch, Baa1 Moody's; 14 December 2026). |
 |  | crwv_ddtl45 | 4.3 | 0% | 50% | 76% |  |
 | Oracle (tenant, for OpenAI) | vantage_frontier | 23.25 | 100% | 10% | 0% | Frontier at about SOFR + 250 bp at launch (no later price found); Jupiter quoted 89-91 cents in September 2026, after its permit and pipeline delays (spread at issue not found). |
-|  | jupiter_loan | 18.0 | 0% | 50% | 100% |  |
+|  | jupiter_loan | 18.0 | 0% | 54% | 100% |  |
 
 ## Oracle: chance that idle-power cash charges pass 10% of operating cash flow [E]
 
@@ -44,7 +44,7 @@ Prices are as reported (Fs) or from company releases (F). Yields, default chance
 | inside_view_base | 7.1% | 21.3% | 29.2% |
 | reconciled | 6.8% | 14.5% | 18.3% |
 | caps_arrives_world | 12.0% | 26.6% | 33.9% |
-| base_rates_mid | 0.7% | 6.3% | 12.5% |
+| base_rates_mid | 0.7% | 6.3% | 12.4% |
 | lab_chain_first | 26.3% | 45.4% | 52.5% |
 
 ## Drift over 2026 [E]

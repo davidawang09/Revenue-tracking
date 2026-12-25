@@ -287,7 +287,7 @@
     4.76
    ],
    "owner_dated_gw": 1.23,
-   "pending_permits_gw": 6.04,
+   "pending_permits_gw": 3.59,
    "note": "The permit and owner figures are nameplate. Load = nameplate / the 2027 overbuild ratio (P50).",
    "ob_2027_p50": 1.402,
    "documented_nameplate_gw": [

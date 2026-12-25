@@ -17,8 +17,8 @@ Fiber cases with every step (reconciled 2027 / 2028): bottom-up, own installs 53
 
 | On-time base-rate reading | Power switched on 2027 / 2028, GW | 2027 as stored | 2027 with every step | 2028 as stored | 2028 with every step |
 | --- | --- | --- | --- | --- | --- |
-| Base rates, mid case | 21.16 / 33.96 | 15.2% | 25.6% | 69.6% | 78.8% |
-| Base rates, back-test rates | 19.67 / 33.14 | 8.4% | 17.0% | 67.6% | 77.1% |
+| Base rates, mid case | 21.08 / 34.01 | 14.8% | 25.2% | 69.9% | 79.0% |
+| Base rates, back-test rates | 19.61 / 33.18 | 8.2% | 16.7% | 67.9% | 77.3% |
 
 Small sites in the draws, GW (P10 / P50 / P90; mean): 2027 0.05 / 0.30 / 1.00 (0.45); 2028 0.15 / 0.50 / 1.50 (0.71).
 Chip-tool slip: the 2028 HBM count is below the substrate and logic ceilings in 42.6% of draws; the low world's memory-tax factor is 0.973 (stored 0.989).

@@ -622,16 +622,16 @@
      "grade_3_4_2027_2028_b": 18.0,
      "after_2028_b": 0.0,
      "unmapped_b": 0.0,
-     "late_mid_2027_b": 2.2,
+     "late_mid_2027_b": 2.87,
      "late_mid_2028_b": 6.8,
-     "late_mid_2027_share_of_2027_due": 0.499,
-     "late_mid_2027_2028_share_of_size": 0.5,
+     "late_mid_2027_share_of_2027_due": 0.651,
+     "late_mid_2027_2028_share_of_size": 0.537,
      "weak_or_later_share_of_size": 1.0,
      "grade_1_share_of_2027_2028_due": 0.0,
-     "late_mid_2027_2028_share_of_due": 0.5
+     "late_mid_2027_2028_share_of_due": 0.537
     }
    ],
-   "late_share_gap_pt": 40.0,
+   "late_share_gap_pt": 43.7,
    "weak_share_gap_pt": 100.0
   }
  ],
@@ -655,7 +655,7 @@
   "base_rates_mid": {
    "2028": 0.007,
    "2029": 0.063,
-   "2030": 0.125
+   "2030": 0.124
   },
   "lab_chain_first": {
    "2028": 0.263,
@@ -663,27 +663,27 @@
    "2030": 0.525
   },
   "idle_chip_cost_2027_b_p10_p50_p90": [
-   1.37,
-   5.64,
-   9.89
+   1.39,
+   5.67,
+   9.92
   ]
  },
  "neoclouds": {
   "group": "Neoclouds and SpaceX/xAI (base-rate mid case, 2027)",
   "economic_carry_b_p10_p50_p90": [
-   4.32,
-   17.87,
-   31.16
+   4.39,
+   17.97,
+   31.25
   ],
   "cash_carry_b_p10_p50_p90": [
-   1.45,
-   6.0,
-   11.04
+   1.47,
+   6.03,
+   11.07
   ],
   "economic_carry_pct_of_capex_p10_p50_p90": [
-   1.47,
-   5.75,
-   10.51
+   1.49,
+   5.77,
+   10.55
   ]
  },
  "drift_2026": {

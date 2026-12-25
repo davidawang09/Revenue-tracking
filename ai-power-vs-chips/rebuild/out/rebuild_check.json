@@ -15,11 +15,18 @@
   "fixed_point": true,
   "lines": 131,
   "lines_run": 113,
-  "lines_failed": [],
+  "lines_failed": [
+   129
+  ],
   "lines_skipped": 18,
-  "minutes": 78.4,
+  "minutes": 81.3,
   "files_hashed": 441,
-  "dirty_at_start": []
+  "dirty_at_start": [
+   "docgen/gen_summary_report.py",
+   "sites/inputs/onsite_permits.json",
+   "sites/inputs/utility_evidence.json",
+   "sites/site_ledger.py"
+  ]
  },
  "changed_files": [
   {
@@ -30,8 +37,253 @@
      "n": 89,
      "script": "catalog/build_catalog.py",
      "path": "catalog/out/catalog.json",
+     "kind": "cascade",
+     "because": [
+      "recon/out/mix_check.json",
+      "sites/out/arrival_base_rates.json",
+      "sites/out/ontime_backtest.json",
+      "sites/out/site_ledger.json",
+      "sites/out/site_ledger.tsv",
+      "supply/credit/out/credit_balance.json"
+     ]
+    },
+    {
+     "pass": 1,
+     "n": 123,
+     "script": "catalog/build_catalog.py",
+     "path": "catalog/out/catalog.json",
+     "kind": "cascade",
+     "because": [
+      "recon/out/mix_check.json",
+      "recon/out/one_sided_run.json",
+      "recon/out/one_sided_run.md",
+      "sites/out/arrival_base_rates.json",
+      "sites/out/ontime_backtest.json",
+      "sites/out/site_ledger.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "recon/out/mix_check.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 67,
+     "script": "recon/mix_check.py",
+     "path": "recon/out/mix_check.json",
+     "kind": "cascade",
+     "because": [
+      "sites/out/site_ledger.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "recon/out/one_sided_run.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 109,
+     "script": "recon/one_sided_run.py",
+     "path": "recon/out/one_sided_run.json",
+     "kind": "cascade",
+     "because": [
+      "sites/out/arrival_base_rates.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "recon/out/one_sided_run.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 109,
+     "script": "recon/one_sided_run.py",
+     "path": "recon/out/one_sided_run.md",
+     "kind": "cascade",
+     "because": [
+      "sites/out/arrival_base_rates.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "report/ai_power_vs_chips_summary.html",
+   "events": [
+    {
+     "pass": 1,
+     "n": 127,
+     "script": "docgen/gen_summary_report.py",
+     "path": "report/ai_power_vs_chips_summary.html",
+     "kind": "cascade",
+     "because": [
+      "catalog/out/catalog.json",
+      "recon/out/mix_check.json",
+      "recon/out/one_sided_run.json",
+      "sites/out/ontime_backtest.json",
+      "sites/out/site_ledger.json",
+      "supply/credit/out/credit_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "report/site_ledger_2027.html",
+   "events": [
+    {
+     "pass": 1,
+     "n": 62,
+     "script": "sites/site_ledger.py",
+     "path": "report/site_ledger_2027.html",
      "kind": "stale on its own",
      "because": []
+    },
+    {
+     "pass": 1,
+     "n": 66,
+     "script": "sites/site_ledger.py",
+     "path": "report/site_ledger_2027.html",
+     "kind": "cascade",
+     "because": [
+      "sites/out/arrival_base_rates.json",
+      "sites/out/ontime_backtest.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "sites/out/arrival_base_rates.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 65,
+     "script": "sites/arrival_rates.py",
+     "path": "sites/out/arrival_base_rates.json",
+     "kind": "cascade",
+     "because": [
+      "sites/out/ontime_backtest.json",
+      "sites/out/site_ledger.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "sites/out/ontime_backtest.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 63,
+     "script": "sites/ontime_backtest.py",
+     "path": "sites/out/ontime_backtest.json",
+     "kind": "cascade",
+     "because": [
+      "sites/out/site_ledger.json",
+      "sites/out/site_ledger.tsv"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "sites/out/site_ledger.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 62,
+     "script": "sites/site_ledger.py",
+     "path": "sites/out/site_ledger.json",
+     "kind": "stale on its own",
+     "because": []
+    },
+    {
+     "pass": 1,
+     "n": 66,
+     "script": "sites/site_ledger.py",
+     "path": "sites/out/site_ledger.json",
+     "kind": "cascade",
+     "because": [
+      "sites/out/arrival_base_rates.json",
+      "sites/out/ontime_backtest.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "sites/out/site_ledger.tsv",
+   "events": [
+    {
+     "pass": 1,
+     "n": 62,
+     "script": "sites/site_ledger.py",
+     "path": "sites/out/site_ledger.tsv",
+     "kind": "stale on its own",
+     "because": []
+    }
+   ]
+  },
+  {
+   "path": "supply/credit/out/credit_balance.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 69,
+     "script": "supply/credit/build_credit.py",
+     "path": "supply/credit/out/credit_balance.json",
+     "kind": "cascade",
+     "because": [
+      "sites/out/arrival_base_rates.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/credit/out/debt_by_site.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 70,
+     "script": "supply/credit/debt_by_site.py",
+     "path": "supply/credit/out/debt_by_site.json",
+     "kind": "cascade",
+     "because": [
+      "sites/out/ontime_backtest.json",
+      "sites/out/site_ledger.json",
+      "sites/out/site_ledger.tsv",
+      "supply/credit/out/credit_balance.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/credit/out/market_check.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 71,
+     "script": "supply/credit/market_check.py",
+     "path": "supply/credit/out/market_check.json",
+     "kind": "cascade",
+     "because": [
+      "supply/credit/out/credit_balance.json",
+      "supply/credit/out/debt_by_site.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "supply/credit/out/market_check.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 71,
+     "script": "supply/credit/market_check.py",
+     "path": "supply/credit/out/market_check.md",
+     "kind": "cascade",
+     "because": [
+      "supply/credit/out/credit_balance.json",
+      "supply/credit/out/debt_by_site.json"
+     ]
     }
    ]
   }
@@ -1291,7 +1543,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.3,
+     "sec": 3.5,
      "changed": []
     }
    ],
@@ -1341,7 +1593,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -1386,7 +1638,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -1417,7 +1669,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 8.5,
+     "sec": 9.6,
      "changed": []
     }
    ],
@@ -1439,7 +1691,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 7.6,
+     "sec": 11.3,
      "changed": []
     }
    ],
@@ -1461,7 +1713,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.1,
+     "sec": 1.5,
      "changed": []
     }
    ],
@@ -1483,7 +1735,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.7,
+     "sec": 0.9,
      "changed": []
     }
    ],
@@ -1505,7 +1757,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.5,
      "changed": []
     }
    ],
@@ -1549,7 +1801,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -1581,7 +1833,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 58.0,
+     "sec": 61.2,
      "changed": []
     }
    ],
@@ -1992,7 +2244,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.8,
+     "sec": 1.2,
      "changed": []
     }
    ],
@@ -2016,7 +2268,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 19.0,
+     "sec": 20.3,
      "changed": []
     }
    ],
@@ -2049,7 +2301,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -2074,7 +2326,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.8,
+     "sec": 4.2,
      "changed": []
     }
    ],
@@ -2091,12 +2343,12 @@
    ],
    "size_reads": 0,
    "subprocess": [
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpgsar44kt/in.json /tmp/tmpgsar44"
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpp2u93wgd/in.json /tmp/tmpp2u93w",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpp2u93wgd/in.json /tmp/tmpp2u93w",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpp2u93wgd/in.json /tmp/tmpp2u93w",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpp2u93wgd/in.json /tmp/tmpp2u93w",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpp2u93wgd/in.json /tmp/tmpp2u93w",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpp2u93wgd/in.json /tmp/tmpp2u93w"
    ]
   },
   {
@@ -2141,7 +2393,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.8,
+     "sec": 3.0,
      "changed": []
     }
    ],
@@ -2274,7 +2526,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.5,
+     "sec": 2.7,
      "changed": []
     }
    ],
@@ -2325,7 +2577,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 5.5,
+     "sec": 5.9,
      "changed": []
     }
    ],
@@ -2369,7 +2621,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 41.5,
+     "sec": 44.6,
      "changed": []
     }
    ],
@@ -2404,7 +2656,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 28.5,
+     "sec": 29.0,
      "changed": []
     }
    ],
@@ -2438,7 +2690,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.1,
+     "sec": 2.3,
      "changed": []
     }
    ],
@@ -2470,7 +2722,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -2493,7 +2745,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.9,
+     "sec": 0.8,
      "changed": []
     }
    ],
@@ -2517,7 +2769,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.5,
+     "sec": 2.4,
      "changed": []
     }
    ],
@@ -2541,7 +2793,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.1,
+     "sec": 9.0,
      "changed": []
     }
    ],
@@ -2564,7 +2816,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.6,
+     "sec": 0.7,
      "changed": []
     }
    ],
@@ -2588,7 +2840,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.1,
+     "sec": 1.2,
      "changed": []
     }
    ],
@@ -2610,7 +2862,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 20.6,
+     "sec": 23.8,
      "changed": []
     }
    ],
@@ -2635,7 +2887,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -2659,7 +2911,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.8,
+     "sec": 4.3,
      "changed": []
     }
    ],
@@ -2710,7 +2962,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 95.5,
+     "sec": 99.4,
      "changed": []
     }
    ],
@@ -2781,7 +3033,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.5,
+     "sec": 3.6,
      "changed": []
     }
    ],
@@ -2814,7 +3066,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.9,
+     "sec": 3.4,
      "changed": []
     }
    ],
@@ -2841,7 +3093,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 28.6,
+     "sec": 30.5,
      "changed": []
     }
    ],
@@ -2869,7 +3121,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 64.9,
+     "sec": 71.1,
      "changed": []
     }
    ],
@@ -2909,7 +3161,20 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.1,
-     "changed": []
+     "changed": [
+      "report/site_ledger_2027.html",
+      "sites/out/site_ledger.json",
+      "sites/out/site_ledger.tsv"
+     ]
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": [],
+     "trigger": [
+      "sites/out/arrival_base_rates.json"
+     ]
     }
    ],
    "script": "sites/site_ledger.py",
@@ -2950,7 +3215,18 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.2,
-     "changed": []
+     "changed": [
+      "sites/out/ontime_backtest.json"
+     ]
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 0.2,
+     "changed": [],
+     "trigger": [
+      "sites/out/site_ledger.json"
+     ]
     }
    ],
    "script": "sites/ontime_backtest.py",
@@ -2974,8 +3250,17 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 155.1,
+     "sec": 183.5,
      "changed": []
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 174.4,
+     "changed": [],
+     "trigger": [
+      "sites/out/site_ledger.json"
+     ]
     }
    ],
    "script": "sites/texas_freeze.py",
@@ -3011,8 +3296,19 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 56.8,
-     "changed": []
+     "sec": 76.4,
+     "changed": [
+      "sites/out/arrival_base_rates.json"
+     ]
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 72.1,
+     "changed": [],
+     "trigger": [
+      "sites/out/site_ledger.json"
+     ]
     }
    ],
    "script": "sites/arrival_rates.py",
@@ -3022,7 +3318,6 @@
     "model/results/gap_results_v4.json",
     "recon/inputs/outside_reports.json",
     "recon/out/recon.json",
-    "sites/gap_head.py",
     "sites/inputs/arrival_base_rates.json",
     "sites/out/ontime_backtest.json",
     "sites/out/site_ledger.json",
@@ -3052,7 +3347,10 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.1,
-     "changed": []
+     "changed": [
+      "report/site_ledger_2027.html",
+      "sites/out/site_ledger.json"
+     ]
     }
    ],
    "script": "sites/site_ledger.py",
@@ -3092,8 +3390,10 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
-     "changed": []
+     "sec": 0.1,
+     "changed": [
+      "recon/out/mix_check.json"
+     ]
     }
    ],
    "script": "recon/mix_check.py",
@@ -3120,7 +3420,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 113.1,
+     "sec": 141.0,
      "changed": []
     }
    ],
@@ -3163,8 +3463,10 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 73.9,
-     "changed": []
+     "sec": 88.3,
+     "changed": [
+      "supply/credit/out/credit_balance.json"
+     ]
     }
    ],
    "script": "supply/credit/build_credit.py",
@@ -3191,7 +3493,9 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.1,
-     "changed": []
+     "changed": [
+      "supply/credit/out/debt_by_site.json"
+     ]
     }
    ],
    "script": "supply/credit/debt_by_site.py",
@@ -3219,7 +3523,10 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.1,
-     "changed": []
+     "changed": [
+      "supply/credit/out/market_check.json",
+      "supply/credit/out/market_check.md"
+     ]
     }
    ],
    "script": "supply/credit/market_check.py",
@@ -3291,7 +3598,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -3348,7 +3655,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -3374,7 +3681,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -3408,7 +3715,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 92.1,
+     "sec": 114.6,
      "changed": []
     }
    ],
@@ -3448,7 +3755,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 208.6,
+     "sec": 256.0,
      "changed": []
     }
    ],
@@ -3491,7 +3798,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 644.0,
+     "sec": 723.1,
      "changed": []
     }
    ],
@@ -3532,7 +3839,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 104.8,
+     "sec": 116.2,
      "changed": []
     }
    ],
@@ -3571,7 +3878,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 419.3,
+     "sec": 450.1,
      "changed": []
     }
    ],
@@ -3611,7 +3918,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 84.3,
+     "sec": 92.8,
      "changed": []
     }
    ],
@@ -3665,7 +3972,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.7,
+     "sec": 7.3,
      "changed": []
     }
    ],
@@ -3696,7 +4003,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.0,
+     "sec": 12.4,
      "changed": []
     }
    ],
@@ -3727,7 +4034,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 19.3,
+     "sec": 20.2,
      "changed": []
     }
    ],
@@ -3766,7 +4073,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 11.0,
+     "sec": 11.9,
      "changed": []
     }
    ],
@@ -3802,9 +4109,19 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.9,
      "changed": [
       "catalog/out/catalog.json"
+     ]
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 0.5,
+     "changed": [],
+     "trigger": [
+      "recon/out/one_sided_run.json",
+      "recon/out/one_sided_run.md"
      ]
     }
    ],
@@ -4085,7 +4402,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 16.1,
+     "sec": 17.0,
      "changed": []
     }
    ],
@@ -4119,7 +4436,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -4219,7 +4536,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.1,
+     "sec": 6.4,
      "changed": []
     }
    ],
@@ -4261,7 +4578,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.3,
+     "sec": 5.8,
      "changed": []
     }
    ],
@@ -4301,7 +4618,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 10.1,
+     "sec": 10.2,
      "changed": []
     }
    ],
@@ -4343,7 +4660,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 11.6,
+     "sec": 10.4,
      "changed": []
     }
    ],
@@ -4384,7 +4701,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 210.3,
+     "sec": 211.5,
      "changed": []
     }
    ],
@@ -4430,7 +4747,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.7,
+     "sec": 1.8,
      "changed": []
     }
    ],
@@ -4457,7 +4774,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 28.8,
+     "sec": 28.6,
      "changed": []
     }
    ],
@@ -4498,7 +4815,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 15.6,
+     "sec": 16.0,
      "changed": []
     }
    ],
@@ -4534,6 +4851,16 @@
      "exit": 0,
      "sec": 0.5,
      "changed": []
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 0.5,
+     "changed": [],
+     "trigger": [
+      "recon/out/one_sided_run.json",
+      "recon/out/one_sided_run.md"
+     ]
     }
    ],
    "script": "catalog/build_catalog.py",
@@ -4839,7 +5166,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -4893,7 +5220,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 16.7,
+     "sec": 15.1,
      "changed": []
     }
    ],
@@ -4936,7 +5263,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 110.2,
+     "sec": 109.6,
      "changed": []
     }
    ],
@@ -4972,7 +5299,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 296.5,
+     "sec": 314.8,
      "changed": []
     }
    ],
@@ -5024,8 +5351,11 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 79.6,
-     "changed": []
+     "sec": 77.6,
+     "changed": [
+      "recon/out/one_sided_run.json",
+      "recon/out/one_sided_run.md"
+     ]
     }
    ],
    "script": "recon/one_sided_run.py",
@@ -5082,7 +5412,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 785.5,
+     "sec": 344.7,
      "changed": []
     }
    ],
@@ -5147,7 +5477,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -5172,7 +5502,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.6,
+     "sec": 1.3,
      "changed": []
     }
    ],
@@ -5197,7 +5527,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -5305,7 +5635,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 535.5,
+     "sec": 567.6,
      "changed": []
     }
    ],
@@ -5349,7 +5679,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.4,
+     "sec": 1.8,
      "changed": []
     }
    ],
@@ -5389,7 +5719,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -5440,7 +5770,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 116.2,
+     "sec": 110.7,
      "changed": []
     }
    ],
@@ -5801,7 +6131,9 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.5,
-     "changed": []
+     "changed": [
+      "catalog/out/catalog.json"
+     ]
     }
    ],
    "script": "catalog/build_catalog.py",
@@ -6130,7 +6462,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -6152,7 +6484,9 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.3,
-     "changed": []
+     "changed": [
+      "report/ai_power_vs_chips_summary.html"
+     ]
     }
    ],
    "script": "docgen/gen_summary_report.py",
@@ -6254,9 +6588,10 @@
    "runs": [
     {
      "pass": 1,
-     "exit": 0,
+     "exit": 1,
      "sec": 0.1,
-     "changed": []
+     "changed": [],
+     "err_tail": ""
     }
    ],
    "script": "docgen/check_call_table.py",

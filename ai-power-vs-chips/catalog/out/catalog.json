@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 656995,
+   "bytes": 660028,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -193,7 +193,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 150685,
+   "bytes": 152752,
    "record_counts": {
     "sites/inputs/onsite_permits.json::permits": 22,
     "sites/inputs/onsite_permits.json::rows": 25,
@@ -237,7 +237,7 @@
     }
    ],
    "n_files": 2,
-   "bytes": 153163,
+   "bytes": 153148,
    "record_counts": {
     "sites/inputs/arrival_base_rates.json::cases": 8,
     "sites/inputs/arrival_base_rates.json::evidence": 7
@@ -285,7 +285,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 101600,
+   "bytes": 101606,
    "record_counts": {
     "sites/inputs/ontime_backtest.json::phases": 27,
     "sites/inputs/ontime_backtest.json::excluded": 13,
@@ -2388,7 +2388,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 437115,
+   "bytes": 437136,
    "record_counts": {
     "supply/credit/inputs/credit_inputs.json::exposures": 12,
     "supply/credit/inputs/credit_inputs.json::groups": 5,
@@ -2437,7 +2437,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 104954,
+   "bytes": 104953,
    "record_counts": {
     "supply/credit/inputs/debt_by_site.json::instruments": 22,
     "supply/credit/inputs/debt_by_site.json::sites": 18,
@@ -2513,7 +2513,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 117384,
+   "bytes": 117390,
    "record_counts": {
     "supply/credit/inputs/market_prices.json::cds": 7,
     "supply/credit/inputs/market_prices.json::bonds": 7,
@@ -3637,7 +3637,7 @@
     }
    ],
    "n_files": 20,
-   "bytes": 832968,
+   "bytes": 832966,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 75,
     "recon/inputs/outside_reports.json::sources": 62,
