@@ -132,7 +132,7 @@
     }
    ],
    "n_files": 26,
-   "bytes": 660028,
+   "bytes": 660016,
    "record_counts": {
     "sites/out/site_detail.json::sites": 79
    },
@@ -651,7 +651,7 @@
     }
    ],
    "n_files": 6,
-   "bytes": 75065,
+   "bytes": 75053,
    "record_counts": {
     "gov/out/ercot_large_load_monthly.json::months": 11,
     "gov/out/ercot_large_load_monthly.json::queue_snapshots": 7,
@@ -2927,7 +2927,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 229612,
+   "bytes": 235232,
    "record_counts": {
     "rebuild/out/rebuild_check.json::steps": 131,
     "rebuild/out/rebuild_check.json::loops": 3,
@@ -3107,7 +3107,7 @@
     }
    ],
    "n_files": 7,
-   "bytes": 442154,
+   "bytes": 442158,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 82,
     "rebuild/out/raw_check.json::doc_candidates": 98,
@@ -3550,7 +3550,7 @@
    "source_type": "government reports and data, industry research, sell-side research as reported",
    "host": "www.eia.gov; www.energy.gov; www.nerc.com; www.census.gov; www.jll.com; epoch.ai; www.utilitydive.com; about.bnef.com; search snippets",
    "access": "session",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-25",
    "label": "F / Fs / E",
    "gap": "Sell-side and most industry figures are read through press reports and search summaries (label Fs), not the reports themselves. The factor that puts each figure on our basis is our estimate, and it is stated with the figure.",
    "feeds": "the reconciliation (recon/build_recon.py): 22 tests (forecasts and actual counts make the outside median; floors and ceilings are bounds), the calls under four sets of weights, break-even power, the 2025-2026 back-test; the weight test and the reading of a measured 2027 count (recon/weights_breakeven.py, WP97); the reading of the January capex guides (recon/capex_guide_reading.py, WP98); the items not in the call, run together on the gap model's draws (recon/one_sided_run.py, WP129: small sites, fiber and the chip-tool slip; a check, it feeds no model); both sides together, the chip-side items with each named power shock of the shock ladder, and the power cut that offsets them (recon/two_sided_run.py, WP130; a check, it feeds no model); the doc tab 'Reconciliation with outside reports'; the summary report",
@@ -3637,7 +3637,7 @@
     }
    ],
    "n_files": 20,
-   "bytes": 832966,
+   "bytes": 836612,
    "record_counts": {
     "recon/inputs/outside_reports.json::datapoints": 75,
     "recon/inputs/outside_reports.json::sources": 62,

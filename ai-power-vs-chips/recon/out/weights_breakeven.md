@@ -1,6 +1,6 @@
 # How far the weights must move, and what a 2027 count does (WP97)
 
-As of 2026-12-23. Written by recon/weights_breakeven.py; do not edit by hand. [E] throughout: the weights are our judgment, and this file only measures them.
+As of 2026-12-25. Written by recon/weights_breakeven.py; do not edit by hand. [E] throughout: the weights are our judgment, and this file only measures them.
 
 ## 1. The weights that turn each year
 

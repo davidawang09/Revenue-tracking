@@ -10,18 +10,38 @@
    "data/gov": "data/wp102_gov",
    "data/census_ft900": "data/wp102_ft900"
   },
-  "export": "main_r1544.md",
+  "export": "main_r1545.md",
   "passes": 2,
   "fixed_point": true,
   "lines": 131,
   "lines_run": 113,
   "lines_failed": [],
   "lines_skipped": 18,
-  "minutes": 76.4,
+  "minutes": 68.9,
   "files_hashed": 441,
   "dirty_at_start": []
  },
  "changed_files": [
+  {
+   "path": "catalog/out/CATALOG.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 89,
+     "script": "catalog/build_catalog.py",
+     "path": "catalog/out/CATALOG.md",
+     "kind": "cascade",
+     "because": [
+      "gov/out/ercot_side_run.json",
+      "recon/out/recon.json",
+      "recon/out/scorecard.md",
+      "recon/out/weights_breakeven.json",
+      "recon/out/weights_breakeven.md",
+      "sites/out/texas_freeze_2028.json"
+     ]
+    }
+   ]
+  },
   {
    "path": "catalog/out/catalog.json",
    "events": [
@@ -30,8 +50,150 @@
      "n": 89,
      "script": "catalog/build_catalog.py",
      "path": "catalog/out/catalog.json",
+     "kind": "cascade",
+     "because": [
+      "gov/out/ercot_side_run.json",
+      "recon/out/recon.json",
+      "recon/out/scorecard.md",
+      "recon/out/weights_breakeven.json",
+      "recon/out/weights_breakeven.md",
+      "sites/out/texas_freeze_2028.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "gov/out/ercot_side_run.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 68,
+     "script": "gov/ercot_side_run.py",
+     "path": "gov/out/ercot_side_run.json",
+     "kind": "cascade",
+     "because": [
+      "recon/out/recon.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "recon/out/capex_guide_reading.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 117,
+     "script": "recon/capex_guide_reading.py",
+     "path": "recon/out/capex_guide_reading.json",
+     "kind": "cascade",
+     "because": [
+      "recon/out/weights_breakeven.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "recon/out/capex_guide_reading.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 117,
+     "script": "recon/capex_guide_reading.py",
+     "path": "recon/out/capex_guide_reading.md",
+     "kind": "cascade",
+     "because": [
+      "recon/out/weights_breakeven.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "recon/out/recon.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 59,
+     "script": "recon/build_recon.py",
+     "path": "recon/out/recon.json",
      "kind": "stale on its own",
      "because": []
+    }
+   ]
+  },
+  {
+   "path": "recon/out/scorecard.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 59,
+     "script": "recon/build_recon.py",
+     "path": "recon/out/scorecard.md",
+     "kind": "stale on its own",
+     "because": []
+    }
+   ]
+  },
+  {
+   "path": "recon/out/weights_breakeven.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 88,
+     "script": "recon/weights_breakeven.py",
+     "path": "recon/out/weights_breakeven.json",
+     "kind": "cascade",
+     "because": [
+      "recon/out/recon.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "recon/out/weights_breakeven.md",
+   "events": [
+    {
+     "pass": 1,
+     "n": 88,
+     "script": "recon/weights_breakeven.py",
+     "path": "recon/out/weights_breakeven.md",
+     "kind": "cascade",
+     "because": [
+      "recon/out/recon.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "report/ai_power_vs_chips_summary.html",
+   "events": [
+    {
+     "pass": 1,
+     "n": 127,
+     "script": "docgen/gen_summary_report.py",
+     "path": "report/ai_power_vs_chips_summary.html",
+     "kind": "cascade",
+     "because": [
+      "catalog/out/catalog.json",
+      "gov/out/ercot_side_run.json",
+      "recon/out/capex_guide_reading.json",
+      "recon/out/recon.json",
+      "recon/out/weights_breakeven.json"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "sites/out/texas_freeze_2028.json",
+   "events": [
+    {
+     "pass": 1,
+     "n": 64,
+     "script": "sites/texas_freeze.py",
+     "path": "sites/out/texas_freeze_2028.json",
+     "kind": "cascade",
+     "because": [
+      "recon/out/recon.json"
+     ]
     }
    ]
   }
@@ -1291,7 +1453,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.1,
+     "sec": 3.5,
      "changed": []
     }
    ],
@@ -1341,7 +1503,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -1386,7 +1548,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -1417,7 +1579,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.6,
+     "sec": 11.0,
      "changed": []
     }
    ],
@@ -1439,7 +1601,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 7.9,
+     "sec": 11.4,
      "changed": []
     }
    ],
@@ -1461,7 +1623,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.2,
+     "sec": 1.4,
      "changed": []
     }
    ],
@@ -1505,7 +1667,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -1549,7 +1711,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -1581,7 +1743,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 57.6,
+     "sec": 68.1,
      "changed": []
     }
    ],
@@ -2016,7 +2178,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 20.9,
+     "sec": 19.7,
      "changed": []
     }
    ],
@@ -2074,7 +2236,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.8,
+     "sec": 4.0,
      "changed": []
     }
    ],
@@ -2091,12 +2253,12 @@
    ],
    "size_reads": 0,
    "subprocess": [
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpphqfybk1/in.json /tmp/tmpphqfyb",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpphqfybk1/in.json /tmp/tmpphqfyb",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpphqfybk1/in.json /tmp/tmpphqfyb",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpphqfybk1/in.json /tmp/tmpphqfyb",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpphqfybk1/in.json /tmp/tmpphqfyb",
-    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmpphqfybk1/in.json /tmp/tmpphqfyb"
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp7dbia82c/in.json /tmp/tmp7dbia8",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp7dbia82c/in.json /tmp/tmp7dbia8",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp7dbia82c/in.json /tmp/tmp7dbia8",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp7dbia82c/in.json /tmp/tmp7dbia8",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp7dbia82c/in.json /tmp/tmp7dbia8",
+    "/usr/local/bin/python3 -I model/chip_inputs_v4.py supply/accelerators/out/plan_2027.json supply/hbm/out/hbm_balance.json /tmp/tmp7dbia82c/in.json /tmp/tmp7dbia8"
    ]
   },
   {
@@ -2170,7 +2332,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
+     "sec": 0.4,
      "changed": []
     }
    ],
@@ -2194,7 +2356,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.6,
+     "sec": 1.7,
      "changed": []
     }
    ],
@@ -2226,7 +2388,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.9,
+     "sec": 0.8,
      "changed": []
     }
    ],
@@ -2274,7 +2436,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.5,
+     "sec": 1.9,
      "changed": []
     }
    ],
@@ -2325,7 +2487,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.9,
+     "sec": 4.3,
      "changed": []
     }
    ],
@@ -2369,7 +2531,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 48.9,
+     "sec": 64.4,
      "changed": []
     }
    ],
@@ -2404,7 +2566,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 40.7,
+     "sec": 39.7,
      "changed": []
     }
    ],
@@ -2438,7 +2600,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.3,
+     "sec": 2.1,
      "changed": []
     }
    ],
@@ -2493,7 +2655,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.2,
+     "sec": 0.8,
      "changed": []
     }
    ],
@@ -2517,7 +2679,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 2.7,
+     "sec": 2.3,
      "changed": []
     }
    ],
@@ -2541,7 +2703,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.5,
+     "sec": 8.5,
      "changed": []
     }
    ],
@@ -2564,7 +2726,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.7,
+     "sec": 0.8,
      "changed": []
     }
    ],
@@ -2610,7 +2772,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 24.3,
+     "sec": 23.7,
      "changed": []
     }
    ],
@@ -2659,7 +2821,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.2,
+     "sec": 3.6,
      "changed": []
     }
    ],
@@ -2710,7 +2872,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 112.4,
+     "sec": 95.4,
      "changed": []
     }
    ],
@@ -2754,7 +2916,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 18.1,
+     "sec": 18.2,
      "changed": []
     }
    ],
@@ -2781,7 +2943,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 3.6,
+     "sec": 4.2,
      "changed": []
     }
    ],
@@ -2814,8 +2976,11 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 4.7,
-     "changed": []
+     "sec": 2.8,
+     "changed": [
+      "recon/out/recon.json",
+      "recon/out/scorecard.md"
+     ]
     }
    ],
    "script": "recon/build_recon.py",
@@ -2841,7 +3006,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 38.1,
+     "sec": 30.3,
      "changed": []
     }
    ],
@@ -2869,7 +3034,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 66.5,
+     "sec": 68.7,
      "changed": []
     }
    ],
@@ -2910,6 +3075,15 @@
      "exit": 0,
      "sec": 0.1,
      "changed": []
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 0.1,
+     "changed": [],
+     "trigger": [
+      "sites/out/texas_freeze_2028.json"
+     ]
     }
    ],
    "script": "sites/site_ledger.py",
@@ -2974,8 +3148,10 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 177.8,
-     "changed": []
+     "sec": 167.8,
+     "changed": [
+      "sites/out/texas_freeze_2028.json"
+     ]
     }
    ],
    "script": "sites/texas_freeze.py",
@@ -3011,7 +3187,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 61.0,
+     "sec": 59.4,
      "changed": []
     }
    ],
@@ -3092,7 +3268,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -3120,8 +3296,10 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 133.6,
-     "changed": []
+     "sec": 124.3,
+     "changed": [
+      "gov/out/ercot_side_run.json"
+     ]
     }
    ],
    "script": "gov/ercot_side_run.py",
@@ -3163,7 +3341,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 86.7,
+     "sec": 81.5,
      "changed": []
     }
    ],
@@ -3324,7 +3502,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -3348,7 +3526,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.3,
+     "sec": 0.2,
      "changed": []
     }
    ],
@@ -3374,7 +3552,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -3408,7 +3586,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 112.2,
+     "sec": 100.4,
      "changed": []
     }
    ],
@@ -3448,7 +3626,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 242.8,
+     "sec": 229.2,
      "changed": []
     }
    ],
@@ -3491,7 +3669,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 714.5,
+     "sec": 601.1,
      "changed": []
     }
    ],
@@ -3532,7 +3710,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 116.9,
+     "sec": 97.1,
      "changed": []
     }
    ],
@@ -3571,7 +3749,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 465.1,
+     "sec": 374.9,
      "changed": []
     }
    ],
@@ -3611,7 +3789,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 104.2,
+     "sec": 80.2,
      "changed": []
     }
    ],
@@ -3665,7 +3843,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.4,
+     "sec": 6.3,
      "changed": []
     }
    ],
@@ -3696,7 +3874,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 17.9,
+     "sec": 13.3,
      "changed": []
     }
    ],
@@ -3727,7 +3905,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 23.4,
+     "sec": 17.1,
      "changed": []
     }
    ],
@@ -3766,8 +3944,11 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 12.7,
-     "changed": []
+     "sec": 9.0,
+     "changed": [
+      "recon/out/weights_breakeven.json",
+      "recon/out/weights_breakeven.md"
+     ]
     }
    ],
    "script": "recon/weights_breakeven.py",
@@ -3802,9 +3983,20 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.5,
+     "sec": 1.1,
      "changed": [
+      "catalog/out/CATALOG.md",
       "catalog/out/catalog.json"
+     ]
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 0.4,
+     "changed": [],
+     "trigger": [
+      "recon/out/capex_guide_reading.json",
+      "recon/out/capex_guide_reading.md"
      ]
     }
    ],
@@ -4085,7 +4277,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 17.0,
+     "sec": 13.5,
      "changed": []
     }
    ],
@@ -4191,7 +4383,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.6,
+     "sec": 0.5,
      "changed": []
     }
    ],
@@ -4219,7 +4411,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.5,
+     "sec": 5.1,
      "changed": []
     }
    ],
@@ -4261,7 +4453,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 6.5,
+     "sec": 5.3,
      "changed": []
     }
    ],
@@ -4301,7 +4493,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 9.9,
+     "sec": 7.7,
      "changed": []
     }
    ],
@@ -4343,7 +4535,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 10.4,
+     "sec": 9.9,
      "changed": []
     }
    ],
@@ -4384,7 +4576,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 210.8,
+     "sec": 182.6,
      "changed": []
     }
    ],
@@ -4430,7 +4622,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.8,
+     "sec": 1.4,
      "changed": []
     }
    ],
@@ -4457,7 +4649,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 29.5,
+     "sec": 27.8,
      "changed": []
     }
    ],
@@ -4498,7 +4690,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 15.9,
+     "sec": 16.8,
      "changed": []
     }
    ],
@@ -4534,6 +4726,16 @@
      "exit": 0,
      "sec": 0.5,
      "changed": []
+    },
+    {
+     "pass": 2,
+     "exit": 0,
+     "sec": 0.4,
+     "changed": [],
+     "trigger": [
+      "recon/out/capex_guide_reading.json",
+      "recon/out/capex_guide_reading.md"
+     ]
     }
    ],
    "script": "catalog/build_catalog.py",
@@ -4839,7 +5041,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.0,
      "changed": []
     }
    ],
@@ -4865,7 +5067,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.4,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -4893,7 +5095,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 16.9,
+     "sec": 16.3,
      "changed": []
     }
    ],
@@ -4936,7 +5138,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 111.8,
+     "sec": 98.0,
      "changed": []
     }
    ],
@@ -4972,7 +5174,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 304.3,
+     "sec": 285.7,
      "changed": []
     }
    ],
@@ -5024,7 +5226,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 78.6,
+     "sec": 66.1,
      "changed": []
     }
    ],
@@ -5082,7 +5284,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 325.9,
+     "sec": 301.3,
      "changed": []
     }
    ],
@@ -5172,7 +5374,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.9,
+     "sec": 1.3,
      "changed": []
     }
    ],
@@ -5197,7 +5399,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.1,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -5249,7 +5451,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -5305,8 +5507,11 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 534.1,
-     "changed": []
+     "sec": 509.2,
+     "changed": [
+      "recon/out/capex_guide_reading.json",
+      "recon/out/capex_guide_reading.md"
+     ]
     }
    ],
    "script": "recon/capex_guide_reading.py",
@@ -5349,7 +5554,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 1.9,
+     "sec": 1.8,
      "changed": []
     }
    ],
@@ -5389,7 +5594,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.0,
+     "sec": 0.1,
      "changed": []
     }
    ],
@@ -5415,7 +5620,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 0.2,
+     "sec": 0.3,
      "changed": []
     }
    ],
@@ -5440,7 +5645,7 @@
     {
      "pass": 1,
      "exit": 0,
-     "sec": 110.4,
+     "sec": 107.9,
      "changed": []
     }
    ],
@@ -6152,7 +6357,9 @@
      "pass": 1,
      "exit": 0,
      "sec": 0.2,
-     "changed": []
+     "changed": [
+      "report/ai_power_vs_chips_summary.html"
+     ]
     }
    ],
    "script": "docgen/gen_summary_report.py",

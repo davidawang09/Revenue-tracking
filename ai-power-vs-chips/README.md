@@ -4754,6 +4754,145 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Goldman's US note: the unit holds; database texts follow the ledger (WP138; 2026-12-25)
+
+Result [E]/[I]: the call does not change and no number moves. A run of the
+scheduled task took the first due row of the work plan, row 36 (a): the unit
+of Goldman Sachs's US note of 24 November 2026 (18, 28 and 52 GW of US
+data-center power added in 2026, 2027 and 2028). On the way it found five
+texts in the reconciliation database that still gave the on-time values of
+before the last package, and corrected them.
+
+1. The unit [F2: the search text of press reports, one batch of three
+searches; we opened no page, and the note itself is not public]. The reports
+say that the note's figures are the maximum electrical load that the
+facilities can support. That is facility power at design peak, our basis. The
+factor of the four `gs_us_*` figures in `recon/inputs/outside_reports.json`
+stays 1.0, their quality stays B, and the outside medians do not move
+(28.0 GW for 2027 and 49.1 GW for 2028). One doubt stays [I]: the project
+database behind the note may count IT load for some sites. That would put
+the note's figures up to 20% higher on our basis (33.6 GW for 2027 and
+62.4 GW for 2028), so the error can only run toward more outside power.
+
+2. What the reports add [F2]. These facts are now in the evidence item of
+the note; the counts of the database do not change (75 figures, 62 sources,
+49 evidence items, 22 tests).
+
+| Item | Value |
+|---|---|
+| US data-center capacity at the end of 2027 | 92 GW (90 GW in the note before) |
+| Additions not yet under construction, 2027 | about 5 GW of 28 GW |
+| Additions not yet under construction, 2028 | about 26 GW of 52 GW |
+| On-time rule applied to the schedules | about 60% over 12 months, about 50% over two years |
+| Scheduled to the third quarter of 2028 | most data centers are under construction |
+| Scheduled after it | less than half of the capacity is at a physical milestone |
+| Gas model: new maximum load against average demand | 28 GW against 18 GW a year (64%) |
+
+Our readings [I]: the note supports 2027 more than 2028, because 82% of its
+2027 additions were under construction and 50% of its 2028 additions. Our
+energy conversion takes 70% of design peak (`conversions.doc_load_factor`),
+against the note's 64%. A lead for row 150 (c): press reports of another
+Goldman note say that states likely to tighten their rules hold about 45% of
+planned US capacity, and that pauses are likely to be short. One address
+carries the date 5 October 2026; the date is not confirmed.
+
+3. The correction [E]. Five hand-kept texts in the same file quote the
+on-time values of the site scripts: the reason of the reconciled weights, and
+the verdict and the "who" text of the 2027 and of the 2028 power test. The
+last package (WP137) moved those values and updated the doc's tabs, but not
+these texts.
+
+| Quoted value | Before | Now |
+|---|---|---|
+| 2027 power at on-time base rates, GW | 21.2 (17.7-23.8) | 21.1 (17.6-23.7) |
+| 2028 power at on-time base rates, GW | 34.0 (28.5-36.6) | 34.0 (28.5-36.7) |
+| 2027 power in grades 1 to 3 of the site ledger, GW | 24.9 | 24.3 |
+
+The stored values are in `sites/out/arrival_base_rates.json` (the mid, low
+and high case: 21.08, 17.58 and 23.72 GW for 2027, and 34.01, 28.53 and
+36.65 GW for 2028, where the raw high value is 36.652) and in
+`sites/out/site_ledger.json` (grades 1 to 3: 7.476 + 8.962 + 7.888 =
+24.326 GW). Four outputs copy the texts and are rebuilt:
+`recon/out/recon.json`, `recon/out/scorecard.md`,
+`sites/out/texas_freeze_2028.json` and `gov/out/ercot_side_run.json`. The
+summary report copies them too, so it showed the old range in its scorecard
+and in the weights text and the new range elsewhere; it is generated again.
+The doc's tabs already had the new values.
+
+4. Why the checks missed it, and the rule from it. The rebuild check compares
+outputs with inputs, and these are input texts. The stale-value scan of the
+last package read the doc's tabs, not the hand-kept inputs. From this
+package on, after a package that moves stored values, `docgen/stale_scan.py`
+also reads the hand-kept inputs that quote them and the registry: give the
+file as the export, a large line limit and a path filter on the outputs that
+moved, and read each flagged text whole. The scan now renders numbers
+half-up, as the doc rounds (`lib/hround.py`); with Python's own rounding a
+stored 36.65 rendered as 36.6, like the 36.58 before it, and the old
+"28.5-36.6" was not found. Test: on the file as it was (base 8bdcde8, the
+on-time and ledger outputs, filter `power_gw|evidence_20(27|28)/grades`) the
+scan gives 14 hits, with all five texts; on the corrected file it gives 3,
+each another quantity (Goldman's global figure for 2028, 21.2 GW, in two
+fields, and the 19.7 GW of a 2026 world). In the registry it gives 3 hits,
+all in the dated rows of the model versions, which stay.
+
+5. Texts in the doc. The main tab has a new dated paragraph and its 137th
+change log, with two tables: the note against the scorecard, and the
+corrected texts. In the reconciliation tab, the note on the unit of
+Goldman's notes now gives the check of 25 December, and the two dates of
+the outside figures say 25 December. The database tab has a dated paragraph
+and the new date in the rows of the outside-reports asset and of the rebuild
+check.
+
+6. Checks. The full rebuild check ran on the corrected inputs, in a worktree
+of e597288 (the second interim commit), before the doc entries: 113 of the
+131 lines ran, none failed, and it reached a fixed point in 2 passes
+(69 minutes). The run changed 11 files: `recon/out/recon.json` and
+`scorecard.md` (stale on their own, because their input text changed),
+`sites/out/texas_freeze_2028.json`, `gov/out/ercot_side_run.json`, the
+weights and capex-guide readings (their date line), the report page and the
+catalog. A leaf-by-leaf compare of the JSON outputs with the commit shows no
+changed number but the file sizes in the catalog: 12 text leaves differ in
+`recon.json`, one text in each of the two test outputs, and one date in each
+reading. The old ranges are gone from every copy. Two places in the report
+look like them and are other things: the dated row of an older model version
+in the catalog table, and the range of the seed test of 20 December
+(21.1-21.2 GW for 2027), which `rebuild/ontime_check.py` wrote before the
+last package (row 155 (i) of WORKPLAN.md). The report PDF was rendered by
+hand and has 87 pages. The catalog has 73 assets in 431 files and no
+problems.
+Scans on the new exports: the call table has no bad row; the database
+compare shows the 19 known rows; the totals scan is as before (ok 37,
+rounding 24, explained 37, not a sum 27); the edge scan has 1,280 edge shares
+in 79 files and 231 candidate lines, as before (its record changes in the
+doc's line numbers only); the past-date scan has 94 candidates, as before;
+the chart scan reads 69 charts and 2,366 decimal values, finds no value
+outside its sources, and has hits only on the three book charts as before.
+In that scan 41 charts read a file that changed since their last check (38
+before); the three more read reconciliation outputs in which no number
+changed. The stale scan on the corrected input gives the 3 hits of item 4.
+Not re-run: `rebuild/ontime_check.py` (row 155 (i)). The rebuild check was
+not run again on this package's commit: it ran on the same inputs, and the
+weekly check from 2026-12-29 covers the committed state.
+
+Files: `recon/inputs/outside_reports.json` (hand-kept); `docgen/stale_scan.py`
+(changed); the outputs that copy the texts under `recon/out`, `sites/out`,
+`gov/out` and `report`; the edge-scan record (line numbers only), the rebuild
+record, the catalog and its registry.
+
+Sources:
+https://blockspace.media/insight/us-data-center-power-forecast/ [F2] (search text)
+https://www.ajot.com/news/goldman-says-us-data-center-boom-through-2028-will-lift-power-and-gas-demand [F2] (search text)
+https://timesofoman.com/article/180566-us-data-centre-power-capacity-likely-to-rise-by-28-gw-in-2027-goldman-sachs [F2] (search text)
+https://magica.com/news/goldman-sachs-ai-data-center-capacity-delays [F2] (search text)
+https://www.goldmansachs.com/insights/articles/us-data-center-power-demand-projected-to-double-by-2027 [F2] (search text)
+https://www.goldmansachs.com/insights/articles/is-there-enough-data-center-capacity-for-ai [F2] (search text)
+https://www.marcus.com/us/en/resources/heard-at-gs/what-is-the-forecast-for-us-data-center-power-demand- [F2] (search text)
+https://cryptobriefing.com/goldman-sachs-us-data-center-power-capacity/ [F2] (search text)
+https://www.publicpower.org/node/31939 [F2] (search text)
+https://finimize.com/content/goldman-thinks-us-data-center-growth-can-power-through-pushback [F2] (search text; the lead on state rules)
+https://investinglive.com/stocks/goldman-sachs-45-of-planned-us-data-centre-capacity-faces-state-pauses-but-likely-short-lived/ [F2] (search text; the lead on state rules)
+https://www.newstribune.com/news/2026/oct/05/goldman-sees-us-data-center-growth-intact-despite-opposition/ [F2] (search text; the lead on state rules)
+
 ### Air permits at 24 December: Jupiter's 2027 step leaves grade 3 (WP137; 2026-12-25)
 
 Result [E]/[I]: the call does not change. A run of the scheduled task looked

@@ -1,6 +1,6 @@
 {
  "basis": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-25",
   "inputs": [
    "recon/inputs/outside_reports.json",
    "model/results/gap_results_v4.json",

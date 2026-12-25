@@ -11,7 +11,17 @@ Every python line of the README "How to run" block, run from the repo's own inpu
 
 | File | Changed by (pass, line, script) | Why (first change) |
 |---|---|---|
-| `catalog/out/catalog.json` | 1, 89, `catalog/build_catalog.py` | stale on its own |
+| `catalog/out/CATALOG.md` | 1, 89, `catalog/build_catalog.py` | cascade: reads `gov/out/ercot_side_run.json`, `recon/out/recon.json`, `recon/out/scorecard.md` |
+| `catalog/out/catalog.json` | 1, 89, `catalog/build_catalog.py` | cascade: reads `gov/out/ercot_side_run.json`, `recon/out/recon.json`, `recon/out/scorecard.md` |
+| `gov/out/ercot_side_run.json` | 1, 68, `gov/ercot_side_run.py` | cascade: reads `recon/out/recon.json` |
+| `recon/out/capex_guide_reading.json` | 1, 117, `recon/capex_guide_reading.py` | cascade: reads `recon/out/weights_breakeven.json` |
+| `recon/out/capex_guide_reading.md` | 1, 117, `recon/capex_guide_reading.py` | cascade: reads `recon/out/weights_breakeven.json` |
+| `recon/out/recon.json` | 1, 59, `recon/build_recon.py` | stale on its own |
+| `recon/out/scorecard.md` | 1, 59, `recon/build_recon.py` | stale on its own |
+| `recon/out/weights_breakeven.json` | 1, 88, `recon/weights_breakeven.py` | cascade: reads `recon/out/recon.json` |
+| `recon/out/weights_breakeven.md` | 1, 88, `recon/weights_breakeven.py` | cascade: reads `recon/out/recon.json` |
+| `report/ai_power_vs_chips_summary.html` | 1, 127, `docgen/gen_summary_report.py` | cascade: reads `catalog/out/catalog.json`, `gov/out/ercot_side_run.json`, `recon/out/capex_guide_reading.json` |
+| `sites/out/texas_freeze_2028.json` | 1, 64, `sites/texas_freeze.py` | cascade: reads `recon/out/recon.json` |
 
 ## Lines that read a file before the line that first writes it
 
