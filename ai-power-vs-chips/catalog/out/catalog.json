@@ -657,7 +657,7 @@
     "gov/out/ercot_large_load_monthly.json::queue_snapshots": 7,
     "gov/out/ercot_side_run.json::cases": 5
    },
-   "last_commit": "2026-12-20",
+   "last_commit": "2026-12-25",
    "access_check": null
   },
   {
