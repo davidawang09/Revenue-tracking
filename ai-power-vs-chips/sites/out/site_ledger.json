@@ -450,15 +450,15 @@
    },
    "3": {
     "grid_gw": 5.503,
-    "onsite_gw": 2.914,
-    "total_gw": 8.417,
-    "share": 0.2923
+    "onsite_gw": 2.385,
+    "total_gw": 7.888,
+    "share": 0.2739
    },
    "4": {
     "grid_gw": 0.204,
-    "onsite_gw": 3.74,
-    "total_gw": 3.944,
-    "share": 0.137
+    "onsite_gw": 4.269,
+    "total_gw": 4.473,
+    "share": 0.1553
    }
   },
   "grid_by_region": {
@@ -621,10 +621,10 @@
    "P4": {
     "text": "The permit is pending or in draft.",
     "grade": 3,
-    "project_list_nameplate_mw": 2706,
-    "share": 0.2106,
-    "load_gw": 1.79,
-    "permits_found_mw": 6035
+    "project_list_nameplate_mw": 1906,
+    "share": 0.1483,
+    "load_gw": 1.261,
+    "permits_found_mw": 3585
    },
    "P5": {
     "text": "No permit record was found, or the row is a fleet at more than one site.",
@@ -635,12 +635,12 @@
     "permits_found_mw": 0
    },
    "P6": {
-    "text": "The owner dates first power after 2027.",
+    "text": "The owner dates first power after 2027, or the permit record leaves no path to a 2027 start.",
     "grade": 4,
-    "project_list_nameplate_mw": 300,
-    "share": 0.0233,
-    "load_gw": 0.198,
-    "permits_found_mw": 250
+    "project_list_nameplate_mw": 1100,
+    "share": 0.0856,
+    "load_gw": 0.728,
+    "permits_found_mw": 2700
    }
   },
   "onsite_rows": [
@@ -655,15 +655,15 @@
     "project": "Oracle/OpenAI Project Jupiter NM (Bloom 2.45 GW)",
     "state": "NM",
     "nameplate_2027_mw": 800,
-    "permit_class": "P4",
-    "why": "New Mexico has not issued the air permit. No decision was found at the check of 2026-12-18, and reports differ on whether the hearing of 2026-12-07 took place."
+    "permit_class": "P6",
+    "why": "New Mexico has not issued the air permit. The department and the developer asked to postpone the public hearing set for 2026-12-07, and no new date or decision was found at the check of 2026-12-24. The owner's plan still says 2027; SemiAnalysis dates first power to 2029. Thus we date first power after 2027, by the rule set on 2026-12-18 (WORKPLAN row 29; was P4)."
    },
    {
     "project": "Crusoe Abilene expansion (~19 LM2500, 933 MW permit)",
     "state": "TX",
     "nameplate_2027_mw": 500,
     "permit_class": "P4",
-    "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A final permit was not confirmed. A public meeting on the draft permits was set for 2026-12-21; the feeds we read on 2026-12-22 carry no report of it or of a final permit."
+    "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A public meeting on the draft permits was set for 2026-12-21, and the comment period closed at the end of it. Requests for a contested-case hearing are on file. No final permit was found at the check of 2026-12-24."
    },
    {
     "project": "Crusoe / Bergen (438 MW firm + 310 MW LOI)",
@@ -761,7 +761,7 @@
     "state": "TX",
     "nameplate_2027_mw": 300,
     "permit_class": "P4",
-    "why": "TCEQ is reviewing the air permit for the gas plant: a public comment period ran from 2026-09-24 to 2026-10-23, and the permit was not among the approvals of November 2026 (Public Citizen). The first phase is 500 to 612 MW of engines. No tenant is named (check of 2026-12-18; was P5)."
+    "why": "TCEQ is reviewing the air permit for the gas plant: a public comment period ran from 2026-09-24 to 2026-10-23, and the permit was not among the approvals of November 2026 (Public Citizen). One trade report expects the decision in mid-January 2027. The first phase is 500 to 612 MW of engines. No tenant is named (check of 2026-12-24; was P5)."
    },
    {
     "project": "Bloom sites outside Jupiter (Oracle firm 1.2 GW, AEP, Nebius 328 MW, Equinix, others)",
@@ -850,7 +850,7 @@
     0.69,
     1.48
    ],
-   "pending_permits_gw": 6.04
+   "pending_permits_gw": 3.59
   },
   "texas": {
    "ercot_grid_gw": 3.8,
@@ -1248,14 +1248,14 @@
     "state": "NM",
     "nameplate_2028_mw": 1400,
     "permit_class_2028": "P4",
-    "why": "The air permit is still pending (check of 2026-12-18)."
+    "why": "The air permit is still pending, and the public hearing has no new date (check of 2026-12-24)."
    },
    {
     "project": "Crusoe Abilene expansion (~19 LM2500, 933 MW permit)",
     "state": "TX",
     "nameplate_2028_mw": 200,
     "permit_class_2028": "P4",
-    "why": "The permit is still a draft (check of 2026-12-18)."
+    "why": "The permit is still a draft (check of 2026-12-24)."
    },
    {
     "project": "Crusoe / Bergen (438 MW firm + 310 MW LOI)",
@@ -1353,7 +1353,7 @@
     "state": "TX",
     "nameplate_2028_mw": 400,
     "permit_class_2028": "P4",
-    "why": "The air permit is pending (public comment period of 2026-09-24 to 2026-10-23; no final permit found at the check of 2026-12-18). No tenant is named (was P5)."
+    "why": "The air permit is pending (public comment period of 2026-09-24 to 2026-10-23; one trade report expects the decision in mid-January 2027; no final permit found at the check of 2026-12-24). No tenant is named (was P5)."
    },
    {
     "project": "Bloom sites outside Jupiter (Oracle firm 1.2 GW, AEP, Nebius 328 MW, Equinix, others)",
@@ -1861,30 +1861,30 @@
    {
     "id": "mid",
     "power_gw": {
-     "2027": 21.16,
-     "2028": 33.96
+     "2027": 21.08,
+     "2028": 34.01
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.163,
-     "reconciled_chip_mix": 0.152
+     "our_chips": 0.159,
+     "reconciled_chip_mix": 0.148
     },
     "chance_chips_limit_2028": {
-     "our_chips": 0.832,
-     "reconciled_chip_mix": 0.696,
-     "chips_at_capacity": 0.469
+     "our_chips": 0.835,
+     "reconciled_chip_mix": 0.699,
+     "chips_at_capacity": 0.472
     },
     "chance_idle_power_end_2028": {
      "our_chips": 0.389,
      "reconciled_chip_mix": 0.313
     },
     "idle_chips_end_2027_gw": [
-     1.5,
-     12.0,
-     21.1
+     1.6,
+     12.1,
+     21.2
     ],
     "idle_chips_end_2028_gw": [
      0.0,
-     4.1,
+     4.2,
      21.7
     ],
     "idle_power_end_2028_gw": [
@@ -1896,26 +1896,26 @@
    {
     "id": "low",
     "power_gw": {
-     "2027": 17.66,
-     "2028": 28.49
+     "2027": 17.58,
+     "2028": 28.53
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.024,
-     "reconciled_chip_mix": 0.023
+     "our_chips": 0.023,
+     "reconciled_chip_mix": 0.022
     },
     "chance_chips_limit_2028": {
-     "our_chips": 0.645,
-     "reconciled_chip_mix": 0.488,
-     "chips_at_capacity": 0.248
+     "our_chips": 0.647,
+     "reconciled_chip_mix": 0.491,
+     "chips_at_capacity": 0.25
     },
     "chance_idle_power_end_2028": {
-     "our_chips": 0.154,
-     "reconciled_chip_mix": 0.116
+     "our_chips": 0.153,
+     "reconciled_chip_mix": 0.115
     },
     "idle_chips_end_2027_gw": [
-     7.3,
-     16.7,
-     25.0
+     7.4,
+     16.8,
+     25.1
     ],
     "idle_chips_end_2028_gw": [
      0.0,
@@ -1925,23 +1925,23 @@
     "idle_power_end_2028_gw": [
      0.0,
      0.0,
-     3.8
+     3.7
     ]
    },
    {
     "id": "high",
     "power_gw": {
-     "2027": 23.8,
-     "2028": 36.58
+     "2027": 23.72,
+     "2028": 36.65
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.355,
-     "reconciled_chip_mix": 0.332
+     "our_chips": 0.35,
+     "reconciled_chip_mix": 0.327
     },
     "chance_chips_limit_2028": {
-     "our_chips": 0.884,
-     "reconciled_chip_mix": 0.767,
-     "chips_at_capacity": 0.565
+     "our_chips": 0.886,
+     "reconciled_chip_mix": 0.769,
+     "chips_at_capacity": 0.568
     },
     "chance_idle_power_end_2028": {
      "our_chips": 0.537,
@@ -1949,7 +1949,7 @@
     },
     "idle_chips_end_2027_gw": [
      0.0,
-     8.6,
+     8.7,
      18.4
     ],
     "idle_chips_end_2028_gw": [
@@ -1959,59 +1959,59 @@
     ],
     "idle_power_end_2028_gw": [
      0.0,
-     1.4,
+     1.5,
      22.8
     ]
    },
    {
     "id": "mid_no_carry_in",
     "power_gw": {
-     "2027": 21.16,
+     "2027": 21.08,
      "2028": 28.61
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.131,
-     "reconciled_chip_mix": 0.122
+     "our_chips": 0.127,
+     "reconciled_chip_mix": 0.118
     },
     "chance_chips_limit_2028": {
      "our_chips": 0.619,
-     "reconciled_chip_mix": 0.463,
-     "chips_at_capacity": 0.226
+     "reconciled_chip_mix": 0.464,
+     "chips_at_capacity": 0.227
     },
     "chance_idle_power_end_2028": {
-     "our_chips": 0.229,
-     "reconciled_chip_mix": 0.176
+     "our_chips": 0.227,
+     "reconciled_chip_mix": 0.175
     },
     "idle_chips_end_2027_gw": [
-     2.3,
+     2.4,
      12.7,
      21.7
     ],
     "idle_chips_end_2028_gw": [
      0.0,
      10.4,
-     26.8
+     26.9
     ],
     "idle_power_end_2028_gw": [
      0.0,
      0.0,
-     8.1
+     8.0
     ]
    },
    {
     "id": "mid_grid_g3_kept",
     "power_gw": {
-     "2027": 23.91,
-     "2028": 33.97
+     "2027": 23.83,
+     "2028": 34.02
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.341,
-     "reconciled_chip_mix": 0.318
+     "our_chips": 0.336,
+     "reconciled_chip_mix": 0.314
     },
     "chance_chips_limit_2028": {
-     "our_chips": 0.817,
-     "reconciled_chip_mix": 0.678,
-     "chips_at_capacity": 0.446
+     "our_chips": 0.82,
+     "reconciled_chip_mix": 0.681,
+     "chips_at_capacity": 0.45
     },
     "chance_idle_power_end_2028": {
      "our_chips": 0.461,
@@ -2019,8 +2019,8 @@
     },
     "idle_chips_end_2027_gw": [
      0.0,
-     8.8,
-     18.5
+     8.9,
+     18.6
     ],
     "idle_chips_end_2028_gw": [
      0.0,
@@ -2036,30 +2036,30 @@
    {
     "id": "mid_slip_to_2029",
     "power_gw": {
-     "2027": 21.16,
-     "2028": 33.96
+     "2027": 21.08,
+     "2028": 34.01
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.163,
-     "reconciled_chip_mix": 0.152
+     "our_chips": 0.159,
+     "reconciled_chip_mix": 0.148
     },
     "chance_chips_limit_2028": {
-     "our_chips": 0.859,
-     "reconciled_chip_mix": 0.731,
-     "chips_at_capacity": 0.513
+     "our_chips": 0.86,
+     "reconciled_chip_mix": 0.733,
+     "chips_at_capacity": 0.516
     },
     "chance_idle_power_end_2028": {
      "our_chips": 0.416,
      "reconciled_chip_mix": 0.337
     },
     "idle_chips_end_2027_gw": [
-     1.5,
-     12.0,
-     21.1
+     1.6,
+     12.1,
+     21.2
     ],
     "idle_chips_end_2028_gw": [
      0.0,
-     3.1,
+     3.2,
      20.9
     ],
     "idle_power_end_2028_gw": [
@@ -2071,30 +2071,30 @@
    {
     "id": "backtest",
     "power_gw": {
-     "2027": 19.67,
-     "2028": 33.14
+     "2027": 19.61,
+     "2028": 33.18
     },
     "chance_chips_limit_2027": {
-     "our_chips": 0.09,
-     "reconciled_chip_mix": 0.084
+     "our_chips": 0.088,
+     "reconciled_chip_mix": 0.082
     },
     "chance_chips_limit_2028": {
-     "our_chips": 0.816,
-     "reconciled_chip_mix": 0.676,
-     "chips_at_capacity": 0.444
+     "our_chips": 0.818,
+     "reconciled_chip_mix": 0.679,
+     "chips_at_capacity": 0.447
     },
     "chance_idle_power_end_2028": {
-     "our_chips": 0.326,
+     "our_chips": 0.325,
      "reconciled_chip_mix": 0.258
     },
     "idle_chips_end_2027_gw": [
-     3.7,
-     13.8,
-     22.6
+     3.8,
+     13.9,
+     22.7
     ],
     "idle_chips_end_2028_gw": [
      0.0,
-     6.5,
+     6.6,
      23.7
     ],
     "idle_power_end_2028_gw": [

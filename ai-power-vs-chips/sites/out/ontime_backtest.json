@@ -506,7 +506,7 @@
   "g3": 0.4,
   "lead_2028_g3_g4": 1.0,
   "g4": 0.28,
-  "carry_in": 0.6963
+  "carry_in": 0.6962
  },
  "variants": {
   "central": {
@@ -519,20 +519,20 @@
     "g3": 0.4,
     "lead_2028_g3_g4": 1.0,
     "g4": 0.28,
-    "carry_in": 0.6963
+    "carry_in": 0.6962
    },
    "power_gw": {
-    "2027": 19.67,
-    "2028": 33.14
+    "2027": 19.61,
+    "2028": 33.18
    },
-   "slip_2027_gw": 9.13,
-   "carry_in_gw": 6.35,
+   "slip_2027_gw": 9.19,
+   "carry_in_gw": 6.4,
    "delivered_by_grade": {
     "2027": {
      "1": 6.45,
      "2": 8.751,
-     "3": 3.367,
-     "4": 1.104
+     "3": 3.155,
+     "4": 1.252
     },
     "2028": {
      "1": 6.054,
@@ -552,20 +552,20 @@
     "g3": 0.4,
     "lead_2028_g3_g4": 1.0,
     "g4": 0.28,
-    "carry_in": 0.7023
+    "carry_in": 0.7022
    },
    "power_gw": {
-    "2027": 18.81,
-    "2028": 32.71
+    "2027": 18.75,
+    "2028": 32.76
    },
-   "slip_2027_gw": 9.99,
-   "carry_in_gw": 7.02,
+   "slip_2027_gw": 10.05,
+   "carry_in_gw": 7.06,
    "delivered_by_grade": {
     "2027": {
      "1": 5.587,
      "2": 8.751,
-     "3": 3.367,
-     "4": 1.104
+     "3": 3.155,
+     "4": 1.252
     },
     "2028": {
      "1": 4.967,
@@ -588,17 +588,17 @@
     "carry_in": 0.696
    },
    "power_gw": {
-    "2027": 19.09,
-    "2028": 32.75
+    "2027": 19.04,
+    "2028": 32.79
    },
-   "slip_2027_gw": 9.71,
-   "carry_in_gw": 6.76,
+   "slip_2027_gw": 9.76,
+   "carry_in_gw": 6.79,
    "delivered_by_grade": {
     "2027": {
      "1": 6.396,
      "2": 8.705,
-     "3": 3.006,
-     "4": 0.986
+     "3": 2.817,
+     "4": 1.118
     },
     "2028": {
      "1": 6.106,
@@ -618,20 +618,20 @@
     "g3": 0.4375,
     "lead_2028_g3_g4": 1.0,
     "g4": 0.3063,
-    "carry_in": 0.6964
+    "carry_in": 0.6963
    },
    "power_gw": {
-    "2027": 20.2,
-    "2028": 33.46
+    "2027": 20.13,
+    "2028": 33.51
    },
-   "slip_2027_gw": 8.6,
-   "carry_in_gw": 5.99,
+   "slip_2027_gw": 8.67,
+   "carry_in_gw": 6.04,
    "delivered_by_grade": {
     "2027": {
      "1": 6.518,
      "2": 8.788,
-     "3": 3.682,
-     "4": 1.208
+     "3": 3.451,
+     "4": 1.37
     },
     "2028": {
      "1": 6.02,
@@ -654,17 +654,17 @@
     "carry_in": 0.6954
    },
    "power_gw": {
-    "2027": 17.6,
-    "2028": 31.81
+    "2027": 17.56,
+    "2028": 31.84
    },
-   "slip_2027_gw": 11.2,
-   "carry_in_gw": 7.79,
+   "slip_2027_gw": 11.24,
+   "carry_in_gw": 7.81,
    "delivered_by_grade": {
     "2027": {
      "1": 6.242,
      "2": 8.566,
-     "3": 2.104,
-     "4": 0.69
+     "3": 1.972,
+     "4": 0.783
     },
     "2028": {
      "1": 6.333,
@@ -684,20 +684,20 @@
     "g3": 0.4,
     "lead_2028_g3_g4": 1.0,
     "g4": 0.28,
-    "carry_in": 0.6963
+    "carry_in": 0.6962
    },
    "power_gw": {
-    "2027": 19.67,
-    "2028": 33.14
+    "2027": 19.61,
+    "2028": 33.18
    },
-   "slip_2027_gw": 9.13,
-   "carry_in_gw": 6.35,
+   "slip_2027_gw": 9.19,
+   "carry_in_gw": 6.4,
    "delivered_by_grade": {
     "2027": {
      "1": 6.45,
      "2": 8.751,
-     "3": 3.367,
-     "4": 1.104
+     "3": 3.155,
+     "4": 1.252
     },
     "2028": {
      "1": 6.054,
@@ -721,17 +721,17 @@
     "carry_in": 0.6967
    },
    "power_gw": {
-    "2027": 20.22,
-    "2028": 33.15
+    "2027": 20.16,
+    "2028": 33.19
    },
-   "slip_2027_gw": 8.58,
-   "carry_in_gw": 5.97,
+   "slip_2027_gw": 8.64,
+   "carry_in_gw": 6.02,
    "delivered_by_grade": {
     "2027": {
      "1": 6.45,
      "2": 8.751,
-     "3": 3.917,
-     "4": 1.104
+     "3": 3.706,
+     "4": 1.252
     },
     "2028": {
      "1": 6.054,
@@ -754,17 +754,17 @@
     "carry_in": 0.7
    },
    "power_gw": {
-    "2027": 19.56,
-    "2028": 33.25
+    "2027": 19.49,
+    "2028": 33.29
    },
-   "slip_2027_gw": 9.24,
-   "carry_in_gw": 6.47,
+   "slip_2027_gw": 9.3,
+   "carry_in_gw": 6.51,
    "delivered_by_grade": {
     "2027": {
      "1": 6.335,
      "2": 8.751,
-     "3": 3.367,
-     "4": 1.104
+     "3": 3.155,
+     "4": 1.252
     },
     "2028": {
      "1": 6.05,
@@ -787,17 +787,17 @@
     "carry_in": 0.6914
    },
    "power_gw": {
-    "2027": 19.82,
-    "2028": 33.0
+    "2027": 19.75,
+    "2028": 33.04
    },
-   "slip_2027_gw": 8.98,
-   "carry_in_gw": 6.21,
+   "slip_2027_gw": 9.04,
+   "carry_in_gw": 6.25,
    "delivered_by_grade": {
     "2027": {
      "1": 6.595,
      "2": 8.751,
-     "3": 3.367,
-     "4": 1.104
+     "3": 3.155,
+     "4": 1.252
     },
     "2028": {
      "1": 6.06,
@@ -840,17 +840,17 @@
  "row36_power": {
   "low": {
    "power_gw": {
-    "2027": 17.66,
-    "2028": 28.49
+    "2027": 17.58,
+    "2028": 28.53
    },
-   "slip_2027_gw": 11.14,
-   "carry_in_gw": 5.57,
+   "slip_2027_gw": 11.22,
+   "carry_in_gw": 5.61,
    "delivered_by_grade": {
     "2027": {
      "1": 5.981,
      "2": 7.948,
-     "3": 2.946,
-     "4": 0.789
+     "3": 2.761,
+     "4": 0.895
     },
     "2028": {
      "1": 5.317,
@@ -862,17 +862,17 @@
   },
   "mid": {
    "power_gw": {
-    "2027": 21.16,
-    "2028": 33.96
+    "2027": 21.08,
+    "2028": 34.01
    },
-   "slip_2027_gw": 7.64,
-   "carry_in_gw": 5.35,
+   "slip_2027_gw": 7.72,
+   "carry_in_gw": 5.4,
    "delivered_by_grade": {
     "2027": {
      "1": 6.728,
      "2": 8.844,
-     "3": 4.209,
-     "4": 1.38
+     "3": 3.944,
+     "4": 1.566
     },
     "2028": {
      "1": 5.981,
@@ -884,17 +884,17 @@
   },
   "high": {
    "power_gw": {
-    "2027": 23.8,
-    "2028": 36.58
+    "2027": 23.72,
+    "2028": 36.65
    },
-   "slip_2027_gw": 5.0,
-   "carry_in_gw": 4.5,
+   "slip_2027_gw": 5.08,
+   "carry_in_gw": 4.57,
    "delivered_by_grade": {
     "2027": {
      "1": 7.476,
      "2": 8.884,
-     "3": 5.471,
-     "4": 1.972
+     "3": 5.127,
+     "4": 2.237
     },
     "2028": {
      "1": 6.646,
@@ -930,9 +930,9 @@
  },
  "limits": [
   "Small sample: 20 grade-1 phases, 3 grade-2 on-site phases and 4 grade-3 phases; no grade-4 phase.",
-  "3 phases are pending at 2026-12-18 and carry a split [E]. With all of them late, or all on time, 2027 power is 19.56 or 19.82 GW (variants pending_all_late and pending_all_on_time).",
+  "3 phases are pending at 2026-12-18 and carry a split [E]. With all of them late, or all on time, 2027 power is 19.49 or 19.75 GW (variants pending_all_late and pending_all_on_time).",
   "The grade-2 on-site sample (Vantage Frontier, Poolside, Project Jupiter) is not like the 2027 grade 2 on-site of the ledger (Williams's plants for Meta; Williams kept its 2026 date at Socrates South) [I].",
-  "The grade-3 sample is on-site plants of new entrants (Fermi, CloudBurst, Joule) and one grid building (Applied Digital, 2025). 65% of the 2027 grade 3 is grid load with no year: with that part at the mid rate, 2027 gets 20.22 GW (variant grid_grade3_at_mid) [I].",
+  "The grade-3 sample is on-site plants of new entrants (Fermi, CloudBurst, Joule) and one grid building (Applied Digital, 2025). 70% of the 2027 grade 3 is grid load with no year: with that part at the mid rate, 2027 gets 20.16 GW (variant grid_grade3_at_mid) [I].",
   "Selection: the list comes from searches of company releases, trackers and news. Projects that dropped out with no notice are not in it, thus the on-time shares can be too high [I].",
   "The 12-month outcome of the 2026 late phases rests on their owners' current dates in 2027 [E]; the two late phases of 2025 both arrived within 12 months [F, secondary]."
  ],

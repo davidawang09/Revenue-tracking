@@ -147,7 +147,7 @@ for cid, nm, st, reg, sup in PHASES:
                      supply=sup, supply_note=s["power"], add={2026: 0.0, 2027: p27, 2028: a28}, date_2027="", end_2028=None,
                      basis="company dates (lab-chain ledger)", exp_2027=s["exp_add_2027_gw"] * 1000.0, np_2027=None,
                      note=("The tracker dates the full campus in 2028." if nm else "The tracker does not list this site."),
-                     permit={"jupiter": "P4"}.get(cid, "")))
+                     permit={"jupiter": PCLS[("Oracle/OpenAI Project Jupiter", "")]["cls"]}.get(cid, "")))
 
 # ---------- 2b. named sites from other public sources ----------
 for s in EXTRA["sites"]:
@@ -863,9 +863,11 @@ if arr_ok:
     jr28 = next((r for r in evidence8["onsite_rows"] if "Project Jupiter" in r["project"]), None)
     jup_txt = (f"<p><b>One named project is already late [F].</b> SemiAnalysis moved the first power of Oracle's Project Jupiter in New Mexico from 2027 to 2029. "
                f"The new gas pipeline (about 400,000 Dth a day) needs a full FERC review, and the change to fuel cells does not remove the need for the gas. "
-               f"The ledger has {n0(jr27['nameplate_2027_mw'])} MW of Jupiter's nameplate in 2027 and {n0(jr28['nameplate_2028_mw'])} MW in 2028, in class {jr28['permit_class_2028']} "
-               f"(the air permit is pending): about {hu(on_p50 * jr27['nameplate_2027_mw'] / np_sum)} GW and {hu(ld8(jr28['nameplate_2028_mw']))} GW of load. "
-               f"At the mid rates, grade 3 keeps half of it. We check Jupiter again from 2026-12-22 (WORKPLAN row 29).</p>") if (jr27 and jr28) else ""
+               f"New Mexico had issued no air permit at our check of 2026-12-24, and the public hearing has no new date. "
+               f"The ledger has {n0(jr27['nameplate_2027_mw'])} MW of Jupiter's nameplate in 2027, in class {jr27['permit_class']} (grade {CLS_GRADE[jr27['permit_class']]}), "
+               f"and {n0(jr28['nameplate_2028_mw'])} MW in 2028, in class {jr28['permit_class_2028']} (grade {CLS_GRADE[jr28['permit_class_2028']]}; the air permit is pending): "
+               f"about {hu(on_p50 * jr27['nameplate_2027_mw'] / np_sum)} GW and {hu(ld8(jr28['nameplate_2028_mw']))} GW of load. "
+               f"At the mid rates, grade 3 keeps half of its load. We check the permit again from 2027-01-20 (WORKPLAN row 155).</p>") if (jr27 and jr28) else ""
     gs_txt = (f"Goldman Sachs already cuts project schedules by its on-time rates, and its US path gives {hu(gs27, 0)} GW in 2027, about the same as our model, "
               f"and {hu(gs28, 0)} GW in 2028, above our {hu(tot8)} GW. Thus a part of grades 3 and 4 is already an estimate of what arrives, not a schedule. ") if (gs27 and gs28) else ""
     MX = ARR["reconciled_power_mix"]
@@ -982,7 +984,7 @@ ul{{margin:6px 0 6px 20px;padding:0}} li{{margin:4px 0}} .foot{{color:#5a6474;fo
 <p>Chips become the limit in 2027 only if power switched on is more than approximately {hu(breakeven)} GW. The model's median is {hu(tot_p50)} GW. If the grid delivers its median ({hu(grid_p50)} GW), on-site plants must supply {hu(BE['onsite_load_needed_gw'])} GW of load. This is {hu(BE['onsite_nameplate_needed_gw'])} GW of nameplate at the overbuild ratio of {hu(ob27, 2)}. Plants with an issued permit, a tenant and a date are {hu(BE['permits_issued_with_tenant_and_date_gw'][0])} to {hu(BE['permits_issued_with_tenant_and_date_gw'][1])} GW (a part of the xAI plant started before 2027). Plants that the owner dates to 2027 are {hu(BE['owner_dated_gw'])} GW. Thus {hu(BE['more_needed_gw'][0])} to {hu(BE['more_needed_gw'][1])} GW more must come from the {hu(BE['pending_permits_gw'])} GW that waits for a permit, or from fleets.</p>{t_sc}
 <p>The model gives a weight of 70% to the base case and 30% to the case with grid hookups at the pace of the government data. With these weights, the chance that chips are the limit in 2027 is {pct(EV['weighted_chance_chips_limit_2027'], 1)}.</p>
 <p>Texas is at least {hu(TX['total_gw'])} GW of the {hu(tot_p50)} GW ({pcs(TX_SHARE_RAW, TX['share'])}): {hu(TX['ercot_grid_gw'])} GW of grid hookups in ERCOT and {hu(TX['onsite_load_gw'])} GW of on-site load at projects in Texas. These rules and decisions can change the number:</p>{rules}
-<p>Dates that can move a number to a different grade: 2027-01-15, PJM posts its 2027 load forecast (its preview of 2026-12-18 moved the data-center path earlier, not lower). 2027-01-19, the new Texas governor takes office. The New Mexico decision on the Project Jupiter permit has no date. Past dates: on 2026-12-16 ERCOT told the Texas utility commission that approvals to energize resume now for verified base loads (filing for the meeting of 2026-12-17); no commission order was found by 2026-12-18. A Texas public meeting on the Abilene draft air permits was set for 2026-12-21; the feeds we read on 2026-12-22 carry no report of it or of a final permit.</p>
+<p>Dates that can move a number to a different grade: 2027-01-15, PJM posts its 2027 load forecast (its preview of 2026-12-18 moved the data-center path earlier, not lower). 2027-01-19, the new Texas governor takes office. The New Mexico decision on the Project Jupiter permit has no date, and its public hearing has no new date (check of 2026-12-24). One trade report expects the Texas decision on the Nexus Hubbard permit in mid-January 2027. Past dates: on 2026-12-16 ERCOT told the Texas utility commission that approvals to energize resume now for verified base loads (filing for the meeting of 2026-12-17); no commission order was found by 2026-12-18. A Texas public meeting on the Abilene draft air permits was set for 2026-12-21; at our check of 2026-12-24 the permits were still drafts, and requests for a contested-case hearing were on file.</p>
 <p><b>The analyst's reading [I].</b> The documents support the grid line. In PJM and ERCOT the dated documents are {hu(min(doc_x))} to {hu(max(doc_x))} times the model's numbers.{nerc_read} The on-site line has support between {hu(otp['btm_load'][1])} GW of load (the pace of the project trackers) and {hu(on_p50)} GW (the model). Thus the evidence supports {hu(otp['total_on'][1])} to {hu(tot_p50)} GW for 2027, and the model's median is at the top of this range. The call that chips are the limit in 2027 needs more than approximately {hu(breakeven)} GW.</p>
 {sec8}
 <h2>8. Named sites against the model, by year</h2>{t_sum}

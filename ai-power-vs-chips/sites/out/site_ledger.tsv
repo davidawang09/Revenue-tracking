@@ -29,7 +29,7 @@ tracked site	Amazon Ridgeland	MS	MISO	Anthropic (Amazon, Google, Fluidstack)	gri
 tracked site	Meta Cheyenne	WY	WECC	Meta	grid		182	67	0	2027-02-15				Epoch AI timeline	
 tracked site	Anthropic Barber Lake	TX	ERCOT	Anthropic (Amazon, Google, Fluidstack)	grid		244	56	0	2027-04-30	281			Epoch AI timeline	
 tracked site	CoreWeave Denton TX	TX	ERCOT	OpenAI and its cloud partners	grid		273	28	0	2027-05-31				Epoch AI timeline	
-tracked site	OpenAI Stargate New Mexico	NM	WECC	OpenAI and its cloud partners	on-site	off-grid site (tracker class)	0	0	2450			800	P4	Epoch AI timeline	
+tracked site	OpenAI Stargate New Mexico	NM	WECC	OpenAI and its cloud partners	on-site	off-grid site (tracker class)	0	0	2450			800	P6	Epoch AI timeline	
 tracked site	Meta Hyperion	LA	MISO	Meta	grid	Entergy	0	0	1508					Epoch AI timeline	
 tracked site	OpenAI Stargate Michigan	MI	MISO	OpenAI and its cloud partners	grid		0	0	1383					Epoch AI timeline	
 tracked site	OpenAI Stargate Wisconsin	WI	MISO	OpenAI and its cloud partners	grid		0	0	1300					Epoch AI timeline	
@@ -79,7 +79,7 @@ tracked site	QTS Richmond 2	VA	PJM	Other	grid	Dominion Energy	50	0	0					Epoch A
 tracked site	Stream Phoenix	AZ	WECC	Other	grid		77	0	0					Epoch AI timeline	
 tracked site	xAI QTS Atlanta	GA	SERC	SpaceX (xAI)	grid		0	0	0					Epoch AI timeline	
 company-dated phase	Stargate Port Washington, WI - first phase	WI	MISO	OpenAI and its cloud partners	grid	grid (WE Energies)	0	650	-650		239			company dates (lab-chain ledger)	The tracker dates the full campus in 2028.
-company-dated phase	Stargate Dona Ana County, NM - first phase	NM	WECC	OpenAI and its cloud partners	on-site	on-site gas and Bloom fuel cells	0	600	-600		0		P4	company dates (lab-chain ledger)	The tracker dates the full campus in 2028.
+company-dated phase	Stargate Dona Ana County, NM - first phase	NM	WECC	OpenAI and its cloud partners	on-site	on-site gas and Bloom fuel cells	0	600	-600		0		P6	company dates (lab-chain ledger)	The tracker dates the full campus in 2028.
 company-dated phase	Stargate Saline Township, MI - first phase	MI	MISO	OpenAI and its cloud partners	grid	grid (DTE, 1.4 GW, 19-year contract)	0	350	-350		175			company dates (lab-chain ledger)	The tracker dates the full campus in 2028.
 company-dated phase	Stargate Milam County, TX - first phase	TX	ERCOT	OpenAI and its cloud partners	on-site	on-site	0	300	-300		441			company dates (lab-chain ledger)	The tracker dates the full campus in 2028.
 company-dated phase	Hawesville, KY	KY	MISO	Anthropic (Amazon, Google, Fluidstack)	grid	grid (about 480 MW at the former smelter)	0	240	240		96			company dates (lab-chain ledger)	The tracker does not list this site.

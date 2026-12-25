@@ -1,13 +1,13 @@
 {
  "_about": "Air permits and siting approvals for on-site power plants at US data centers, with a permit class for every row of the on-site power project list (supply/turbines). Collected by hand on 2026-12-14 for sites/site_ledger.py. Labels: F = primary document read; F2 = secondary report of a primary document; Fs = a tracker or the company; E = estimate; I = inference.",
- "as_of": "2026-12-18",
+ "as_of": "2026-12-24",
  "classes": {
   "P1": "Permit issued. The tenant is known. First power is in 2027 or earlier.",
   "P2": "The owner dates first power to 2027 under a signed customer contract. A final permit was not confirmed.",
   "P3": "Permit issued. No tenant is named, or no first-power date is given.",
   "P4": "The permit is pending or in draft.",
   "P5": "No permit record was found, or the row is a fleet at more than one site.",
-  "P6": "The owner dates first power after 2027."
+  "P6": "The owner dates first power after 2027, or the permit record leaves no path to a 2027 start."
  },
  "classes_2028": {
   "P1": "Permit issued. The tenant is known. First power is in 2028 or earlier.",
@@ -32,13 +32,13 @@
   {
    "row": "Oracle/OpenAI Project Jupiter",
    "part": "",
-   "cls": "P4",
+   "cls": "P6",
    "permits": [
     "jupiter"
    ],
-   "why": "New Mexico has not issued the air permit. No decision was found at the check of 2026-12-18, and reports differ on whether the hearing of 2026-12-07 took place.",
+   "why": "New Mexico has not issued the air permit. The department and the developer asked to postpone the public hearing set for 2026-12-07, and no new date or decision was found at the check of 2026-12-24. The owner's plan still says 2027; SemiAnalysis dates first power to 2029. Thus we date first power after 2027, by the rule set on 2026-12-18 (WORKPLAN row 29; was P4).",
    "cls_2028": "P4",
-   "why_2028": "The air permit is still pending (check of 2026-12-18)."
+   "why_2028": "The air permit is still pending, and the public hearing has no new date (check of 2026-12-24)."
   },
   {
    "row": "Crusoe Abilene expansion",
@@ -47,9 +47,9 @@
    "permits": [
     "abilene"
    ],
-   "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A final permit was not confirmed. A public meeting on the draft permits was set for 2026-12-21; the feeds we read on 2026-12-22 carry no report of it or of a final permit.",
+   "why": "Texas issued a draft permit on 2026-08-11 for 39 turbines and about 1,330 MW. A public meeting on the draft permits was set for 2026-12-21, and the comment period closed at the end of it. Requests for a contested-case hearing are on file. No final permit was found at the check of 2026-12-24.",
    "cls_2028": "P4",
-   "why_2028": "The permit is still a draft (check of 2026-12-18)."
+   "why_2028": "The permit is still a draft (check of 2026-12-24)."
   },
   {
    "row": "Crusoe / Bergen",
@@ -192,9 +192,9 @@
    "permits": [
     "nexus"
    ],
-   "why": "TCEQ is reviewing the air permit for the gas plant: a public comment period ran from 2026-09-24 to 2026-10-23, and the permit was not among the approvals of November 2026 (Public Citizen). The first phase is 500 to 612 MW of engines. No tenant is named (check of 2026-12-18; was P5).",
+   "why": "TCEQ is reviewing the air permit for the gas plant: a public comment period ran from 2026-09-24 to 2026-10-23, and the permit was not among the approvals of November 2026 (Public Citizen). One trade report expects the decision in mid-January 2027. The first phase is 500 to 612 MW of engines. No tenant is named (check of 2026-12-24; was P5).",
    "cls_2028": "P4",
-   "why_2028": "The air permit is pending (public comment period of 2026-09-24 to 2026-10-23; no final permit found at the check of 2026-12-18). No tenant is named (was P5)."
+   "why_2028": "The air permit is pending (public comment period of 2026-09-24 to 2026-10-23; one trade report expects the decision in mid-January 2027; no final permit found at the check of 2026-12-24). No tenant is named (was P5)."
   },
   {
    "row": "Bloom sites outside Jupiter",
@@ -528,9 +528,11 @@
    "cls": "P4",
    "label": "F",
    "sources": [
-    "https://s3.amazonaws.com/s3.documentcloud.org/documents/28574593/air-nsr-airpermits-400428-permits-public-20260811-preliminary-determination-summary-8588007.pdf"
+    "https://s3.amazonaws.com/s3.documentcloud.org/documents/28574593/air-nsr-airpermits-400428-permits-public-20260811-preliminary-determination-summary-8588007.pdf",
+    "https://constructionreviewonline.com/locals-push-back-on-proposed-gas-plant-for-15-billion-stargate-data-center-expansion-in-abilene/",
+    "https://www.planomato.com/en/abilene/p/public-meeting-stargate-plant-air-permits"
    ],
-   "note": "Primary document read. The draft calculates emissions at 8,760 hours a year for each turbine, thus the plant is permitted as a primary supply. Crusoe said publicly that the turbines are for backup. Check of 2026-12-18: still a draft; a public meeting on the draft permits was set for 2026-12-21 at McMurry University (Texas AI Docket and a notice summary, Fs; https://texasaidocket.com/item/tx-2026-0064/)."
+   "note": "Primary document read. The draft calculates emissions at 8,760 hours a year for each turbine, thus the plant is permitted as a primary supply. Crusoe said publicly that the turbines are for backup. Check of 2026-12-18: still a draft; a public meeting on the draft permits was set for 2026-12-21 at McMurry University (Texas AI Docket and a notice summary, Fs; https://texasaidocket.com/item/tx-2026-0064/). Check of 2026-12-24 (search text of local and trade reports, F2): the meeting was set for 6 p.m., and the comment period closed at the end of it; requests for a contested-case hearing are on file; no report of an issued permit was found."
   },
   {
    "id": "goodnight",
@@ -565,14 +567,16 @@
    "nameplate_mw": 2450,
    "equipment": "fuel cells (Bloom), after the gas-turbine applications were withdrawn in April 2026",
    "tenant": "Oracle and OpenAI",
-   "first_power": "2027 (company plan)",
-   "cls": "P4",
+   "first_power": "2027 (company plan); 2029 (SemiAnalysis)",
+   "cls": "P6",
    "label": "F2",
    "sources": [
     "https://www.abqjournal.com/business/hearing-officer-rejects-bid-to-toss-revised-project-jupiter-air-permit/3150570",
-    "https://sourcenm.com/2026/09/17/new-mexico-supreme-court-rejects-2-project-jupiter-challenges-allows-permitting-process-to-resume/"
+    "https://sourcenm.com/2026/09/17/new-mexico-supreme-court-rejects-2-project-jupiter-challenges-allows-permitting-process-to-resume/",
+    "https://www.abqjournal.com/news/project-jupiter-air-permit-faces-new-delay/3157572",
+    "https://www.krwg.org/krwg-news/2026-09-01/nm-supreme-court-denies-request-from-project-jupiter-developers-to-lift-air-quality-permit-stay"
    ],
-   "note": "The hearing officer kept 2026-12-07 as the date of the public hearing. At the check of 2026-12-18, one summary says that the hearing was vacated with no new date, and others do not say whether it took place (Fs). No decision was found. The Deputy Secretary decides. Oracle says that the fuel-cell redesign cuts the permitted emissions by 35%."
+   "note": "The hearing officer kept 2026-12-07 as the date of the public hearing. At the check of 2026-12-18, one summary says that the hearing was vacated with no new date, and others do not say whether it took place (Fs). No decision was found. The Deputy Secretary decides. Oracle says that the fuel-cell redesign cuts the permitted emissions by 35%. Check of 2026-12-24 (search text of news reports, F2): the department and the developer of the microgrid both asked the hearing officer to postpone the public hearing, because of the volume of evidence (Albuquerque Journal; the date of the report and a new hearing date were not found). No decision was found. In its court filing of August 2026 the developer said that it needed a decision by 2026-11-23 (KRWG). The 2027 row of the project list is now in class P6; the 2028 row stays in P4."
   },
   {
    "id": "joule",
@@ -746,9 +750,10 @@
    "sources": [
     "https://www.citizen.org/wp-content/uploads/Summary_-Data-Center-Permits-Issued-by-TCEQ-After-9_21_2026.pdf",
     "https://www.citizen.org/article/public-citizen-comments-to-the-texas-senate-water-agriculture-rural-affairs-committee-regarding-assessing-water-demands-of-energy-intensive-technologies/",
-    "https://baxtel.com/data-center/nexus-hubbard-texas"
+    "https://baxtel.com/data-center/nexus-hubbard-texas",
+    "https://constructionreviewonline.com/nexus-pushes-forward-on-400m-texas-data-center-build-ahead-of-critical-january-air-permit-decision/"
    ],
-   "note": "Public Citizen lists the permit as the largest of three that TCEQ advanced after the stop of 2026-09-21, with a public comment period from 2026-09-24 to 2026-10-23; it was not among the approvals of November 2026. The first phase is 500 to 612 MW; the plan for the full campus is 7.2 GW of on-site gas generation. The buildings are under construction (Baxtel). Check of 2026-12-18 (WORKPLAN row 33 (b))."
+   "note": "Public Citizen lists the permit as the largest of three that TCEQ advanced after the stop of 2026-09-21, with a public comment period from 2026-09-24 to 2026-10-23; it was not among the approvals of November 2026. The first phase is 500 to 612 MW; the plan for the full campus is 7.2 GW of on-site gas generation. The buildings are under construction (Baxtel). Check of 2026-12-18 (WORKPLAN row 33 (b)). Check of 2026-12-24 (search text of a trade report, F2): the 612.9 MW plant awaits a TCEQ decision on the air permit in mid-January 2027; no decision was found."
   }
  ],
  "trackers": [
