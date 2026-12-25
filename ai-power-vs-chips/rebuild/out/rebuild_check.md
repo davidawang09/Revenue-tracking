@@ -1,30 +1,17 @@
-# Rebuild check (WP102), 2026-12-24
+# Rebuild check (WP102), 2026-12-25
 
 Every python line of the README "How to run" block, run from the repo's own inputs by `rebuild/rebuild_check.py`, with the files each script reads and writes traced. Later passes re-run only the lines whose inputs changed.
 
-- Lines: 131; run: 113; skipped: 18; failed: 129.
+- Lines: 131; run: 113; skipped: 18; failed: none.
 - Passes: 2. Fixed point: yes.
 - Download folders: data/census_ft900 = data/wp102_ft900; data/epoch = data/epoch_20261215; data/epoch_chips = data/epoch_chips_20261218_s17; data/epoch_imports = data/wp102_epoch_imports; data/gov = data/wp102_gov.
-- Files that differed from the last commit at the start: 4.
+- Files that differed from the last commit at the start: 0.
 
 ## Files that changed against the tree at the start
 
 | File | Changed by (pass, line, script) | Why (first change) |
 |---|---|---|
-| `catalog/out/catalog.json` | 1, 89, `catalog/build_catalog.py`; 1, 123, `catalog/build_catalog.py` | cascade: reads `recon/out/mix_check.json`, `sites/out/arrival_base_rates.json`, `sites/out/ontime_backtest.json` |
-| `recon/out/mix_check.json` | 1, 67, `recon/mix_check.py` | cascade: reads `sites/out/site_ledger.json` |
-| `recon/out/one_sided_run.json` | 1, 109, `recon/one_sided_run.py` | cascade: reads `sites/out/arrival_base_rates.json` |
-| `recon/out/one_sided_run.md` | 1, 109, `recon/one_sided_run.py` | cascade: reads `sites/out/arrival_base_rates.json` |
-| `report/ai_power_vs_chips_summary.html` | 1, 127, `docgen/gen_summary_report.py` | cascade: reads `catalog/out/catalog.json`, `recon/out/mix_check.json`, `recon/out/one_sided_run.json` |
-| `report/site_ledger_2027.html` | 1, 62, `sites/site_ledger.py`; 1, 66, `sites/site_ledger.py` | stale on its own |
-| `sites/out/arrival_base_rates.json` | 1, 65, `sites/arrival_rates.py` | cascade: reads `sites/out/ontime_backtest.json`, `sites/out/site_ledger.json` |
-| `sites/out/ontime_backtest.json` | 1, 63, `sites/ontime_backtest.py` | cascade: reads `sites/out/site_ledger.json`, `sites/out/site_ledger.tsv` |
-| `sites/out/site_ledger.json` | 1, 62, `sites/site_ledger.py`; 1, 66, `sites/site_ledger.py` | stale on its own |
-| `sites/out/site_ledger.tsv` | 1, 62, `sites/site_ledger.py` | stale on its own |
-| `supply/credit/out/credit_balance.json` | 1, 69, `supply/credit/build_credit.py` | cascade: reads `sites/out/arrival_base_rates.json` |
-| `supply/credit/out/debt_by_site.json` | 1, 70, `supply/credit/debt_by_site.py` | cascade: reads `sites/out/ontime_backtest.json`, `sites/out/site_ledger.json`, `sites/out/site_ledger.tsv` |
-| `supply/credit/out/market_check.json` | 1, 71, `supply/credit/market_check.py` | cascade: reads `supply/credit/out/credit_balance.json`, `supply/credit/out/debt_by_site.json` |
-| `supply/credit/out/market_check.md` | 1, 71, `supply/credit/market_check.py` | cascade: reads `supply/credit/out/credit_balance.json`, `supply/credit/out/debt_by_site.json` |
+| `catalog/out/catalog.json` | 1, 89, `catalog/build_catalog.py` | stale on its own |
 
 ## Lines that read a file before the line that first writes it
 

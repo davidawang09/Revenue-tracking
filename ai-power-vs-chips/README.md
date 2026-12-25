@@ -4884,6 +4884,17 @@ December as a date ahead; the database compare shows the 19 known rows.
 Not re-run: `rebuild/ontime_check.py`, whose record of 20 December holds the
 on-time values of before this step (row 155 of WORKPLAN.md).
 
+The check ran again on this package's commit (2298ab5; 76 minutes). It ran
+113 of the 131 lines (it skips the install line, 14 download lines, the PDF
+render and two scans), none failed, and it reached a fixed point in 2
+passes. It found nothing to fix: the only file that changed is
+`catalog/out/catalog.json`, in one last-commit date, as after each commit.
+All 62 cases of a line that reads a file before the line that writes it are
+inside a loop. The record in `rebuild/out` (`rebuild_check.json` and `.md`)
+is now the one of this run, dated 2026-12-25 (131 steps, 3 loops, 109
+entries in the dependency order); the record of the first run, with its 14
+changed files, is in commit c808b0c.
+
 Files: `sites/inputs/onsite_permits.json`, `sites/inputs/utility_evidence.json`
 (hand-kept); `sites/site_ledger.py`, `docgen/gen_summary_report.py`,
 `docgen/check_call_table.py` (changed); the outputs of the ledger and of its
