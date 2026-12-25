@@ -1,11 +1,11 @@
 {
- "as_of": "2026-12-24",
+ "as_of": "2026-12-25",
  "about": "Stored shares on a whole-percent rounding edge (three decimals, last digit 5) and the doc lines that may show them as a whole percent (half up, or rounded down as Python's round() does on an even tie); the rule shows one more decimal (WP105, WP110). Three rules find a line: siblings (two other shares of the same object or list within 160 characters), series (three or more members of the share's series in a row, in key order) and range (a P10-P90 range of a stored list of three rising shares, with the edge member shown as a whole percent). A matcher, not a proof: read each line by hand. No doc text is copied here.",
  "docs": [
   {
    "doc": "main",
-   "lines_read": 1870,
-   "max_line": 1870
+   "lines_read": 1872,
+   "max_line": 1872
   },
   {
    "doc": "supply",
@@ -24,7 +24,7 @@
   },
   {
    "doc": "db",
-   "lines_read": 483,
+   "lines_read": 485,
    "max_line": null
   },
   {
@@ -38,7 +38,7 @@
    "max_line": null
   }
  ],
- "edge_shares": 1278,
+ "edge_shares": 1280,
  "edge_shares_by_file": {
   "catalog/out/audit_2027_2028.json": 54,
   "catalog/out/bottleneck_ledger.json": 8,
@@ -56,14 +56,14 @@
   "model/results/gap_results_v4.json": 181,
   "recon/out/capex_guide_reading.json": 7,
   "recon/out/mix_check.json": 8,
-  "recon/out/one_sided_run.json": 44,
+  "recon/out/one_sided_run.json": 48,
   "recon/out/recon.json": 69,
   "recon/out/two_sided_run.json": 34,
   "recon/out/weights_breakeven.json": 2,
-  "sites/out/arrival_base_rates.json": 62,
+  "sites/out/arrival_base_rates.json": 63,
   "sites/out/nerc_check.json": 1,
-  "sites/out/ontime_backtest.json": 12,
-  "sites/out/site_ledger.json": 17,
+  "sites/out/ontime_backtest.json": 13,
+  "sites/out/site_ledger.json": 18,
   "sites/out/texas_freeze_2028.json": 4,
   "supply/accelerators/out/epoch_rollup.json": 1,
   "supply/accelerators/out/plan_2027.json": 1,
@@ -73,10 +73,10 @@
   "supply/bridge_to_grid/out/hybrid_check_ercot.json": 6,
   "supply/census_imports/out/arrivals_gw.json": 2,
   "supply/chains/out/chains_balance.json": 75,
-  "supply/credit/out/credit_balance.json": 128,
-  "supply/credit/out/debt_by_site.json": 12,
+  "supply/credit/out/credit_balance.json": 125,
+  "supply/credit/out/debt_by_site.json": 11,
   "supply/credit/out/gpu_rent_check.json": 7,
-  "supply/credit/out/market_check.json": 4,
+  "supply/credit/out/market_check.json": 3,
   "supply/dram/out/dram_balance.json": 34,
   "supply/dram/out/signals_check.json": 7,
   "supply/dram/out/street_check.json": 11,
@@ -124,25 +124,25 @@
  "candidate_lines": 231,
  "candidate_lines_by_doc": {
   "db": 15,
-  "ledger": 7,
-  "main": 60,
-  "recon": 16,
+  "ledger": 6,
+  "main": 61,
+  "recon": 17,
   "rent": 9,
   "report": 48,
-  "supply": 76
+  "supply": 75
  },
  "candidate_lines_by_rule": {
   "range": 16,
   "range+series": 1,
   "range+siblings": 3,
-  "series": 80,
+  "series": 79,
   "series+siblings": 42,
-  "siblings": 89
+  "siblings": 90
  },
  "candidates": [
   {
    "doc": "db",
-   "line": 97,
+   "line": 99,
    "matches": [
     {
      "rule": "series",
@@ -181,7 +181,7 @@
   },
   {
    "doc": "db",
-   "line": 105,
+   "line": 107,
    "matches": [
     {
      "rule": "range",
@@ -202,7 +202,7 @@
   },
   {
    "doc": "db",
-   "line": 195,
+   "line": 197,
    "matches": [
     {
      "rule": "series",
@@ -219,7 +219,7 @@
   },
   {
    "doc": "db",
-   "line": 280,
+   "line": 282,
    "matches": [
     {
      "rule": "series",
@@ -269,7 +269,7 @@
   },
   {
    "doc": "db",
-   "line": 363,
+   "line": 365,
    "matches": [
     {
      "rule": "series",
@@ -286,7 +286,7 @@
   },
   {
    "doc": "db",
-   "line": 389,
+   "line": 391,
    "matches": [
     {
      "rule": "series",
@@ -373,40 +373,6 @@
   },
   {
    "doc": "db",
-   "line": 390,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 391,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "supply/power_street/out/guide_book.json",
-     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
-     "stored": "0.095",
-     "whole_percent": "10%",
-     "how": "half up",
-     "rule_shows": "9.5%",
-     "varies": "/caps_arrives",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 392,
    "matches": [
     {
@@ -442,6 +408,40 @@
   {
    "doc": "db",
    "line": 394,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 395,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "supply/power_street/out/guide_book.json",
+     "path": "/points/turn_2027/names/avgo/worlds/caps_arrives/kept",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "varies": "/caps_arrives",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 396,
    "matches": [
     {
      "rule": "series",
@@ -491,40 +491,6 @@
   },
   {
    "doc": "db",
-   "line": 439,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "gov/out/eia_pipeline.json",
-     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
-     "stored": "0.115",
-     "whole_percent": "11%",
-     "how": "rounded down",
-     "rule_shows": "11.5%",
-     "varies": "/by_status",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
-   "line": 440,
-   "matches": [
-    {
-     "rule": "series",
-     "file": "gov/out/eia_pipeline.json",
-     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
-     "stored": "0.115",
-     "whole_percent": "11%",
-     "how": "rounded down",
-     "rule_shows": "11.5%",
-     "varies": "/by_status",
-     "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "db",
    "line": 441,
    "matches": [
     {
@@ -543,6 +509,40 @@
   {
    "doc": "db",
    "line": 442,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "gov/out/eia_pipeline.json",
+     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
+     "stored": "0.115",
+     "whole_percent": "11%",
+     "how": "rounded down",
+     "rule_shows": "11.5%",
+     "varies": "/by_status",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 443,
+   "matches": [
+    {
+     "rule": "series",
+     "file": "gov/out/eia_pipeline.json",
+     "path": "/fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later",
+     "stored": "0.115",
+     "whole_percent": "11%",
+     "how": "rounded down",
+     "rule_shows": "11.5%",
+     "varies": "/by_status",
+     "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "db",
+   "line": 444,
    "matches": [
     {
      "rule": "series",
@@ -949,24 +949,18 @@
      "rule_shows": "2.5%",
      "varies": "[0]",
      "run": 3
-    }
-   ]
-  },
-  {
-   "doc": "ledger",
-   "line": 552,
-   "matches": [
+    },
     {
      "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[3]/2027/p_counting_stocks/low",
-     "stored": "0.235",
-     "whole_percent": "23%",
-     "how": "rounded down",
-     "rule_shows": "23.5%",
+     "file": "supply/money/out/money_balance.json",
+     "path": "/ws21_2029_2030/ai_it_share_p50/2029/Sovereign, enterprise, other",
+     "stored": "0.645",
+     "whole_percent": "65%",
+     "how": "half up",
+     "rule_shows": "64.5%",
      "siblings_on_line": [
-      "12",
-      "13"
+      "49",
+      "50"
      ]
     }
    ]
@@ -1803,6 +1797,19 @@
     },
     {
      "rule": "siblings",
+     "file": "sites/out/arrival_base_rates.json",
+     "path": "/cases[4]/2027/p_year/money_x1_3",
+     "stored": "0.085",
+     "whole_percent": "8%",
+     "how": "rounded down",
+     "rule_shows": "8.5%",
+     "siblings_on_line": [
+      "12",
+      "13"
+     ]
+    },
+    {
+     "rule": "siblings",
      "file": "supply/chains/out/chains_balance.json",
      "path": "/cases/base/2028/p_oracle_run_rate_above_10pct_ocf",
      "stored": "0.135",
@@ -2154,26 +2161,30 @@
    "line": 393,
    "matches": [
     {
-     "rule": "series",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[7]/2028/p_counting_stocks/money_x1_3",
-     "stored": "0.175",
+     "rule": "siblings",
+     "file": "gov/out/nerc_margins.json",
+     "path": "/areas/SERC-Central/margin_area_table[3]",
+     "stored": "0.185",
      "whole_percent": "18%",
-     "how": "half up",
-     "rule_shows": "17.5%",
-     "varies": "[7]",
-     "run": 3
+     "how": "rounded down",
+     "rule_shows": "18.5%",
+     "siblings_on_line": [
+      "17",
+      "20"
+     ]
     },
     {
-     "rule": "series",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[7]/gap_rows/money_x1_3[2]/p_idle_power_end",
-     "stored": "0.175",
+     "rule": "siblings",
+     "file": "gov/out/nerc_margins.json",
+     "path": "/areas/SERC-Central/margin_table2[3]",
+     "stored": "0.185",
      "whole_percent": "18%",
-     "how": "half up",
-     "rule_shows": "17.5%",
-     "varies": "[7]",
-     "run": 3
+     "how": "rounded down",
+     "rule_shows": "18.5%",
+     "siblings_on_line": [
+      "17",
+      "20"
+     ]
     }
    ]
   },
@@ -2257,6 +2268,25 @@
      "rule_shows": "10.5%",
      "varies": "/0",
      "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "main",
+   "line": 500,
+   "matches": [
+    {
+     "rule": "siblings",
+     "file": "recon/out/one_sided_run.json",
+     "path": "/base_rate_reading/backtest/small_sites/2027",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "siblings_on_line": [
+      "71",
+      "75"
+     ]
     }
    ]
   },
@@ -2660,7 +2690,7 @@
   },
   {
    "doc": "main",
-   "line": 814,
+   "line": 816,
    "matches": [
     {
      "rule": "siblings",
@@ -2679,7 +2709,7 @@
   },
   {
    "doc": "main",
-   "line": 921,
+   "line": 923,
    "matches": [
     {
      "rule": "siblings",
@@ -2711,7 +2741,7 @@
   },
   {
    "doc": "main",
-   "line": 962,
+   "line": 964,
    "matches": [
     {
      "rule": "series",
@@ -2728,7 +2758,7 @@
   },
   {
    "doc": "main",
-   "line": 1038,
+   "line": 1040,
    "matches": [
     {
      "rule": "series",
@@ -2756,7 +2786,7 @@
   },
   {
    "doc": "main",
-   "line": 1089,
+   "line": 1091,
    "matches": [
     {
      "rule": "series",
@@ -2799,7 +2829,7 @@
   },
   {
    "doc": "main",
-   "line": 1126,
+   "line": 1128,
    "matches": [
     {
      "rule": "siblings",
@@ -2818,7 +2848,7 @@
   },
   {
    "doc": "main",
-   "line": 1215,
+   "line": 1217,
    "matches": [
     {
      "rule": "series",
@@ -2945,7 +2975,7 @@
   },
   {
    "doc": "main",
-   "line": 1263,
+   "line": 1265,
    "matches": [
     {
      "rule": "siblings",
@@ -3012,7 +3042,7 @@
   },
   {
    "doc": "main",
-   "line": 1271,
+   "line": 1273,
    "matches": [
     {
      "rule": "siblings",
@@ -3084,7 +3114,7 @@
   },
   {
    "doc": "main",
-   "line": 1296,
+   "line": 1298,
    "matches": [
     {
      "rule": "series",
@@ -3112,7 +3142,7 @@
   },
   {
    "doc": "main",
-   "line": 1334,
+   "line": 1336,
    "matches": [
     {
      "rule": "range",
@@ -3148,7 +3178,7 @@
   },
   {
    "doc": "main",
-   "line": 1371,
+   "line": 1373,
    "matches": [
     {
      "rule": "siblings",
@@ -3167,7 +3197,7 @@
   },
   {
    "doc": "main",
-   "line": 1416,
+   "line": 1418,
    "matches": [
     {
      "rule": "series",
@@ -3184,7 +3214,7 @@
   },
   {
    "doc": "main",
-   "line": 1418,
+   "line": 1420,
    "matches": [
     {
      "rule": "siblings",
@@ -3268,7 +3298,7 @@
   },
   {
    "doc": "main",
-   "line": 1579,
+   "line": 1581,
    "matches": [
     {
      "rule": "siblings",
@@ -3350,7 +3380,7 @@
   },
   {
    "doc": "main",
-   "line": 1589,
+   "line": 1591,
    "matches": [
     {
      "rule": "range",
@@ -3386,7 +3416,7 @@
   },
   {
    "doc": "main",
-   "line": 1632,
+   "line": 1634,
    "matches": [
     {
      "rule": "series",
@@ -3469,7 +3499,7 @@
   },
   {
    "doc": "main",
-   "line": 1645,
+   "line": 1647,
    "matches": [
     {
      "rule": "series",
@@ -3519,7 +3549,7 @@
   },
   {
    "doc": "main",
-   "line": 1686,
+   "line": 1688,
    "matches": [
     {
      "rule": "series",
@@ -3646,7 +3676,7 @@
   },
   {
    "doc": "main",
-   "line": 1818,
+   "line": 1820,
    "matches": [
     {
      "rule": "siblings",
@@ -3678,7 +3708,7 @@
   },
   {
    "doc": "main",
-   "line": 1819,
+   "line": 1821,
    "matches": [
     {
      "rule": "range",
@@ -4422,6 +4452,25 @@
      "siblings_on_line": [
       "14",
       "50"
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "recon",
+   "line": 480,
+   "matches": [
+    {
+     "rule": "siblings",
+     "file": "recon/out/one_sided_run.json",
+     "path": "/base_rate_reading/mid/small_sites/2028",
+     "stored": "0.725",
+     "whole_percent": "72%",
+     "how": "rounded down",
+     "rule_shows": "72.5%",
+     "siblings_on_line": [
+      "17",
+      "83"
      ]
     }
    ]
@@ -5511,6 +5560,19 @@
     },
     {
      "rule": "siblings",
+     "file": "sites/out/arrival_base_rates.json",
+     "path": "/cases[4]/2027/p_year/money_x1_3",
+     "stored": "0.085",
+     "whole_percent": "8%",
+     "how": "rounded down",
+     "rule_shows": "8.5%",
+     "siblings_on_line": [
+      "12",
+      "13"
+     ]
+    },
+    {
+     "rule": "siblings",
      "file": "supply/chains/out/chains_balance.json",
      "path": "/cases/base/2028/p_oracle_run_rate_above_10pct_ocf",
      "stored": "0.135",
@@ -6080,25 +6142,6 @@
   },
   {
    "doc": "report",
-   "line": 515,
-   "matches": [
-    {
-     "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[3]/2027/p_counting_stocks/low",
-     "stored": "0.235",
-     "whole_percent": "24%",
-     "how": "half up",
-     "rule_shows": "23.5%",
-     "siblings_on_line": [
-      "13",
-      "16"
-     ]
-    }
-   ]
-  },
-  {
-   "doc": "report",
    "line": 523,
    "matches": [
     {
@@ -6233,6 +6276,25 @@
      "rule_shows": "10.5%",
      "varies": "/0",
      "run": 3
+    }
+   ]
+  },
+  {
+   "doc": "report",
+   "line": 764,
+   "matches": [
+    {
+     "rule": "siblings",
+     "file": "recon/out/one_sided_run.json",
+     "path": "/base_rate_reading/backtest/small_sites/2027",
+     "stored": "0.095",
+     "whole_percent": "10%",
+     "how": "half up",
+     "rule_shows": "9.5%",
+     "siblings_on_line": [
+      "71",
+      "75"
+     ]
     }
    ]
   },
@@ -7277,6 +7339,19 @@
     },
     {
      "rule": "siblings",
+     "file": "sites/out/arrival_base_rates.json",
+     "path": "/cases[2]/2028/p_counting_stocks/money_x1_3",
+     "stored": "0.065",
+     "whole_percent": "6%",
+     "how": "rounded down",
+     "rule_shows": "6.5%",
+     "siblings_on_line": [
+      "12",
+      "20"
+     ]
+    },
+    {
+     "rule": "siblings",
      "file": "supply/chains/out/chains_balance.json",
      "path": "/cases/openai_money_cut_30pct_no_byoc/2028/site_ledger_shares_idle_weighted/neo",
      "stored": "0.205",
@@ -7454,6 +7529,32 @@
       "13",
       "15"
      ]
+    },
+    {
+     "rule": "siblings",
+     "file": "sites/out/arrival_base_rates.json",
+     "path": "/cases[2]/2028/p_counting_stocks/blend",
+     "stored": "0.115",
+     "whole_percent": "12%",
+     "how": "half up",
+     "rule_shows": "11.5%",
+     "siblings_on_line": [
+      "15",
+      "20"
+     ]
+    },
+    {
+     "rule": "siblings",
+     "file": "sites/out/arrival_base_rates.json",
+     "path": "/cases[4]/2027/p_year/money_x1_3",
+     "stored": "0.085",
+     "whole_percent": "8%",
+     "how": "rounded down",
+     "rule_shows": "8.5%",
+     "siblings_on_line": [
+      "12",
+      "13"
+     ]
     }
    ]
   },
@@ -7490,40 +7591,14 @@
     {
      "rule": "siblings",
      "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[3]/2027/p_counting_stocks/low",
-     "stored": "0.235",
-     "whole_percent": "24%",
+     "path": "/cases[2]/2028/p_counting_stocks/blend",
+     "stored": "0.115",
+     "whole_percent": "12%",
      "how": "half up",
-     "rule_shows": "23.5%",
+     "rule_shows": "11.5%",
      "siblings_on_line": [
-      "12",
-      "15"
-     ]
-    },
-    {
-     "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[3]/2027/p_counting_stocks/low",
-     "stored": "0.235",
-     "whole_percent": "23%",
-     "how": "rounded down",
-     "rule_shows": "23.5%",
-     "siblings_on_line": [
-      "12",
-      "15"
-     ]
-    },
-    {
-     "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[5]/2027/p_counting_stocks/ours",
-     "stored": "0.155",
-     "whole_percent": "15%",
-     "how": "rounded down",
-     "rule_shows": "15.5%",
-     "siblings_on_line": [
-      "12",
-      "23"
+      "15",
+      "20"
      ]
     },
     {
@@ -8110,19 +8185,6 @@
    "doc": "supply",
    "line": 1862,
    "matches": [
-    {
-     "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[4]/2028/p_counting_stocks/at_capacity",
-     "stored": "0.085",
-     "whole_percent": "8%",
-     "how": "rounded down",
-     "rule_shows": "8.5%",
-     "siblings_on_line": [
-      "11",
-      "23"
-     ]
-    },
     {
      "rule": "siblings",
      "file": "supply/credit/out/credit_balance.json",
@@ -8812,19 +8874,6 @@
    "matches": [
     {
      "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[3]/2027/p_counting_stocks/low",
-     "stored": "0.235",
-     "whole_percent": "23%",
-     "how": "rounded down",
-     "rule_shows": "23.5%",
-     "siblings_on_line": [
-      "15",
-      "16"
-     ]
-    },
-    {
-     "rule": "siblings",
      "file": "supply/chains/out/chains_balance.json",
      "path": "/cases/no_relet/2028/site_ledger_shares_idle_weighted/other",
      "stored": "0.155",
@@ -8873,25 +8922,6 @@
      "siblings_on_line": [
       "15",
       "23"
-     ]
-    }
-   ]
-  },
-  {
-   "doc": "supply",
-   "line": 2594,
-   "matches": [
-    {
-     "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[3]/2027/p_counting_stocks/low",
-     "stored": "0.235",
-     "whole_percent": "23%",
-     "how": "rounded down",
-     "rule_shows": "23.5%",
-     "siblings_on_line": [
-      "15",
-      "16"
      ]
     }
    ]
@@ -8950,45 +8980,6 @@
      "siblings_on_line": [
       "21",
       "41"
-     ]
-    },
-    {
-     "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[3]/2027/p_counting_stocks/low",
-     "stored": "0.235",
-     "whole_percent": "23%",
-     "how": "rounded down",
-     "rule_shows": "23.5%",
-     "siblings_on_line": [
-      "12",
-      "16"
-     ]
-    },
-    {
-     "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[4]/2028/p_counting_stocks/at_capacity",
-     "stored": "0.085",
-     "whole_percent": "8%",
-     "how": "rounded down",
-     "rule_shows": "8.5%",
-     "siblings_on_line": [
-      "11",
-      "29"
-     ]
-    },
-    {
-     "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[5]/2027/p_counting_stocks/ours",
-     "stored": "0.155",
-     "whole_percent": "16%",
-     "how": "half up",
-     "rule_shows": "15.5%",
-     "siblings_on_line": [
-      "12",
-      "23"
      ]
     },
     {
@@ -9149,19 +9140,6 @@
    "matches": [
     {
      "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[3]/2028/p_year/at_capacity",
-     "stored": "0.565",
-     "whole_percent": "56%",
-     "how": "rounded down",
-     "rule_shows": "56.5%",
-     "siblings_on_line": [
-      "77",
-      "88"
-     ]
-    },
-    {
-     "rule": "siblings",
      "file": "sites/out/site_ledger.json",
      "path": "/evidence_2028/texas/freeze_cases[2]/chance_chips_limit/chips_at_capacity",
      "stored": "0.555",
@@ -9170,19 +9148,6 @@
      "rule_shows": "55.5%",
      "siblings_on_line": [
       "51",
-      "88"
-     ]
-    },
-    {
-     "rule": "siblings",
-     "file": "sites/out/site_ledger.json",
-     "path": "/on_time_base_rates/cases[3]/chance_chips_limit_2028/chips_at_capacity",
-     "stored": "0.565",
-     "whole_percent": "56%",
-     "how": "rounded down",
-     "rule_shows": "56.5%",
-     "siblings_on_line": [
-      "77",
       "88"
      ]
     },
@@ -9713,19 +9678,6 @@
    "matches": [
     {
      "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[3]/2028/p_year/at_capacity",
-     "stored": "0.565",
-     "whole_percent": "56%",
-     "how": "rounded down",
-     "rule_shows": "56.5%",
-     "siblings_on_line": [
-      "88",
-      "89"
-     ]
-    },
-    {
-     "rule": "siblings",
      "file": "sites/out/site_ledger.json",
      "path": "/evidence_2028/texas/freeze_cases[2]/chance_chips_limit/chips_at_capacity",
      "stored": "0.555",
@@ -9911,15 +9863,27 @@
     {
      "rule": "siblings",
      "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[1]/2028/p_year/money_x1_3",
-     "stored": "0.575",
-     "whole_percent": "57%",
-     "how": "rounded down",
-     "rule_shows": "57.5%",
+     "path": "/cases[1]/2028/p_year/ours",
+     "stored": "0.835",
+     "whole_percent": "84%",
+     "how": "half up",
+     "rule_shows": "83.5%",
      "siblings_on_line": [
       "47",
-      "83",
-      "84"
+      "85"
+     ]
+    },
+    {
+     "rule": "siblings",
+     "file": "sites/out/arrival_base_rates.json",
+     "path": "/cases[1]/2028/p_year/ours",
+     "stored": "0.835",
+     "whole_percent": "83%",
+     "how": "rounded down",
+     "rule_shows": "83.5%",
+     "siblings_on_line": [
+      "47",
+      "85"
      ]
     },
     {
@@ -9988,19 +9952,6 @@
    "doc": "supply",
    "line": 2958,
    "matches": [
-    {
-     "rule": "siblings",
-     "file": "sites/out/arrival_base_rates.json",
-     "path": "/cases[3]/2027/p_counting_stocks/low",
-     "stored": "0.235",
-     "whole_percent": "24%",
-     "how": "half up",
-     "rule_shows": "23.5%",
-     "siblings_on_line": [
-      "12",
-      "13"
-     ]
-    },
     {
      "rule": "series",
      "file": "supply/credit/out/credit_balance.json",

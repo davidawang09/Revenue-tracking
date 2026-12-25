@@ -4754,6 +4754,150 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Air permits at 24 December: Jupiter's 2027 step leaves grade 3 (WP137; 2026-12-25)
+
+Result [E]/[I]: the call does not change. A run of the scheduled task looked
+again for the three air permits that the work plan watches (rows 29 (c) and
+33 (e) of WORKPLAN.md). No state had issued one. For Project Jupiter this
+starts the rule that row 29 (c) set on 18 December: with no New Mexico permit
+after 21 December, its 2027 step (800 MW of nameplate) no longer counts as
+2027 power in the site ledger. No input of the gap model moved, and the base
+is not re-run.
+
+1. The three checks [F2: the search text of press reports; we opened no page
+and read no state record].
+
+| Plant | State of the permit at 24 December 2026 | In the ledger |
+|---|---|---|
+| Abilene expansion (TCEQ; 39 turbines, about 1,330 MW) | Three draft permits. A public meeting was set for 21 December, and the comment period closed at its end. Requests for a contested-case hearing are on file. No final permit was found. | Class P4, grade 3 (no change) |
+| Project Jupiter (New Mexico; fuel cells, 2,450 MW) | No decision was found. The department and the developer asked the hearing officer to postpone the public hearing of 7 December, and no new date was found. In September the developer had said that it needed a decision by 23 November. | 2027: class P4 to P6, grade 3 to grade 4. 2028: class P4, grade 3 (no change) |
+| Nexus Hubbard (TCEQ; 612 MW of engines) | Under review. One trade report expects a decision in mid-January 2027. No tenant is named. | Class P4, grade 3 (no change) |
+
+2. The rule, applied in the ledger [E]. `sites/inputs/onsite_permits.json`
+gives each on-site row a permit class for 2027 and one for 2028. Jupiter's
+2027 class moves from P4 (a permit is pending) to P6, and the text of P6 now
+reads "The owner dates first power after 2027, or the permit record leaves no
+path to a 2027 start." Its 2028 class stays P4. `sites/site_ledger.py` now
+reads the class and the Jupiter text from the input; before, the script held
+that text itself. The row is 800 MW of nameplate and 0.529 GW of 2027 load.
+
+| 2027 power by evidence | Before | After |
+|---|---|---|
+| Grade 3, GW (share of the model's 28.8 GW) | 8.417 (0.2923) | 7.888 (0.2739) |
+| Grade 4, GW (share) | 3.944 (0.137) | 4.473 (0.1553) |
+| On-site load with a pending permit (class P4), GW | 1.79 | 1.261 |
+| On-site load dated after 2027 (class P6), GW | 0.198 | 0.728 |
+| Nameplate of the pending or draft permits found, GW | 6.04 | 3.59 |
+
+Grades 1 and 2 and every 2028 grade are the same. Each value is rounded once
+from the raw value, so the class P6 row moves by 0.530 and the other load
+rows by 0.529. The permits found fall by 2.45 GW, the size of Jupiter's
+application.
+
+3. What moves with it [E]. The ledger feeds the on-time base rates
+(`sites/arrival_rates.py`), their back-test, the credit view at those rates,
+the named debt by site, the market check and the one-sided run. A grade-4
+megawatt arrives on time at a rate of 0.35 at mid rates, against 0.5 for
+grade 3 (0.28 against 0.40 in the back-test). So a little less 2027 power
+arrives, and more of it lands in 2028.
+
+| Figure | Before | After |
+|---|---|---|
+| 2027 power at on-time base rates, GW (low to high) | 21.16 (17.66 to 23.8) | 21.08 (17.58 to 23.72) |
+| 2028 power at on-time base rates, GW (low to high) | 33.96 (28.49 to 36.58) | 34.01 (28.53 to 36.65) |
+| Back-test with named projects, GW: 2027 and 2028 | 19.67 and 33.14 | 19.61 and 33.18 |
+| Chips are the limit, reconciled chip mix, mid rates: 2027 and 2028 | 0.152 and 0.696 | 0.148 and 0.699 |
+| The same at the back-test rates | 0.084 and 0.676 | 0.082 and 0.679 |
+| 2027 slip at mid rates, and the part of it that lands in 2028, GW | 7.64 and 5.35 | 7.72 and 5.4 |
+| Chips that wait for power at the end of 2027, P50, GW (back-test) | 12.0 (13.8) | 12.1 (13.9) |
+| Idle-chip cost at mid rates, mean, $B: 2027 and 2028 | 61.37 and 76.65 | 61.66 and 77.03 |
+| The same at the back-test rates | 67.59 and 87.95 | 67.81 and 88.3 |
+| Named debt that is late in 2027, mid rates, $B (share of the debt due) | 9.44 (0.188) | 10.1 (0.201) |
+| The same at the back-test rates | 11.98 (0.239) | 12.51 (0.249) |
+| Named debt due in 2027 on grade 3 and on grade 4 power, $B | 10.49 and 0.41 | 6.08 and 4.82 |
+| Jupiter's loan: the late part in 2027 and in 2028, mid rates, $B | 2.2 and 6.8 | 2.87 and 6.8 |
+| Interest on the late named debt in 2027, $B (back-test) | 0.65 (0.82) | 0.69 (0.85) |
+| One-sided run with every item, mid rates: 2027 and 2028 | 0.256 and 0.788 | 0.252 and 0.79 |
+| The same at the back-test rates | 0.17 and 0.771 | 0.167 and 0.773 |
+
+No reading changes side: at on-time base rates 2027 stays a power year, and
+2028 leans to chips. The Texas cases (`sites/texas_freeze.py`), the screen,
+the shock ladder and the two-sided run did not change. The 2028 high case is
+stored as 36.65 GW; the script's raw value is 36.652 GW, so the doc shows it
+as 36.7.
+
+4. The model base [E]/[I]. The gap model reads the WS7 project list
+(`supply/turbines/inputs/turbines_inputs.json`), which still holds Jupiter at
+0.8 GW of 2027 nameplate at P50 (0.2 to 1.4) and 1.4 GW in 2028 (0.6 to 2.0).
+We did not change that list: a change re-bases the call, and that is a
+deliberate model step, not part of a release check. Stored tests give the
+effect of taking the 2027 step out, and it is small:
+
+- The gas workstream's test (`supply/gas/out/gas_balance.json`, key
+  `jupiter_slip_test`): the load lost is 0.57 to 0.68 GW in 2027 and 0.97 to
+  1.19 GW in 2028. 2027 power falls from 28.8 GW to 28.1-28.2 GW, against a
+  break-even of 25.1 GW; 2028 power falls from 39.8 GW to 38.6-38.8 GW.
+- The two-sided run (`recon/out/two_sided_run.json`, case "Jupiter slips a
+  year", a cut of 0.68 GW in 2027 and 1.19 GW in 2028): the reconciled chance
+  that chips are the limit is 0.421 in 2027 (0.458 as stored) and 0.545 in
+  2028 (0.569). With every chip-side item it is 0.508 and 0.612 (0.544 and
+  0.635 with no cut).
+- The shock ladder (`supply/screen/out/shocks.json`): the 2027 room to the
+  coin-flip line is 2.2 GW with the slip, against 2.9 GW.
+
+So the slip is reported beside the call and not folded in. Conviction on the
+2027 direction stays low.
+
+5. Texts and conventions. The doc's main tab has a new dated paragraph and
+its 136th change log; 31 places in the main tab, 27 in the supply tab and 18
+in the reconciliation tab now show the new figures, and the database tab has
+a dated paragraph and a new date for the permit asset. From this package on,
+a "(was X)" note beside a figure that moves gives the value that the update
+replaced; a note beside a figure that does not move at the shown precision
+stays. `docgen/check_call_table.py` expects that form in the back-test
+sentence ("(was 19.7 GW)"). In `docgen/gen_summary_report.py`, the
+dated-events row for the permits states the three results, and Jupiter's
+grade text comes from the named-debt output. In `docgen/charts_manifest.json`
+five charts carry the label of this package: the signposts chart, which was
+republished with the permits row, and four charts that read a changed file
+(the credit output or the ledger) but plot none of its changed values.
+
+6. Checks. The full rebuild check ran on the changed inputs, in a worktree of
+8bdcde8 with the four edited files, before the doc edits: 113 of the 131
+lines ran, and it reached a fixed point in 2 passes (81 minutes). One line
+failed, `docgen/check_call_table.py`, because the doc still held the old
+figures; it passes on the new export with no bad row. The run changed 14
+files: the ledger, its readers and the catalog. After the rebuild, the date
+cell of the report's permits row was shortened (text only), and the report
+was generated again by hand. The report PDF has 87 pages (86 before; the
+permits row is longer). The catalog has 73 assets in 431 files and no
+problems.
+Scans on the new exports: the chart scan reads 69 charts and 2,366 decimal
+values and finds no value outside its sources, with hits only on the three
+book charts as before, once the four charts above are marked; the totals scan
+finds no new unexplained total (ok 37, rounding 24, explained 37, not a sum
+27); the edge scan has 1,280 edge shares in 79 files and 231 candidate lines
+(1,278, 79 and 231 before), and no line shows a new edge share as a whole
+percent; the top hits of the share-move scan on current text are other
+figures; the past-date scan has 94 candidates and none that names 21 or 24
+December as a date ahead; the database compare shows the 19 known rows.
+Not re-run: `rebuild/ontime_check.py`, whose record of 20 December holds the
+on-time values of before this step (row 155 of WORKPLAN.md).
+
+Files: `sites/inputs/onsite_permits.json`, `sites/inputs/utility_evidence.json`
+(hand-kept); `sites/site_ledger.py`, `docgen/gen_summary_report.py`,
+`docgen/check_call_table.py` (changed); the outputs of the ledger and of its
+readers under `sites/out`, `supply/credit/out`, `recon/out` and `report`; the
+rebuild record, the chart manifest and the catalog registry.
+
+Sources:
+https://www.abqjournal.com/news/project-jupiter-air-permit-faces-new-delay/3157572 [F2] (search text)
+https://www.krwg.org/krwg-news/2026-09-01/nm-supreme-court-denies-request-from-project-jupiter-developers-to-lift-air-quality-permit-stay [F2] (search text)
+https://sourcenm.com/2026/09/17/new-mexico-supreme-court-rejects-2-project-jupiter-challenges-allows-permitting-process-to-resume/ [F2] (search text)
+https://constructionreviewonline.com/locals-push-back-on-proposed-gas-plant-for-15-billion-stargate-data-center-expansion-in-abilene/ [F2] (search text)
+https://www.planomato.com/en/abilene/p/public-meeting-stargate-plant-air-permits [F2] (search text)
+https://constructionreviewonline.com/nexus-pushes-forward-on-400m-texas-data-center-build-ahead-of-critical-january-air-permit-decision/ [F2] (search text)
+
 ### DOE's proposed rule under EO 14421 and the October meter data (WP136; 2026-12-24)
 
 Result [E]/[I]: the call does not change. This package reads the two releases

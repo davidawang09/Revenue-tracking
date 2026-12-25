@@ -94,7 +94,7 @@ def top_box(root, r, rc, mid, bt, be, rbe):
             'Chips are then the limit in %s of cases in 2027, and still in %s in 2028'
             % (pct(mid['2027']['p_year']['blend']), pct(mid['2028']['p_year']['blend'])),
         'Top: back-test':
-            '2027 power is then %s GW (was 19.65 GW), and chips are the limit in %s of cases'
+            '2027 power is then %s GW (was 19.7 GW), and chips are the limit in %s of cases'
             % (gw_edge(bt['power_gw']['2027']), pct(bt['2027']['p_year']['blend'])),
         'Top: chip side\u2019s share of the 2028 rent pool':
             'it earns %s of the 2028 rent pool in each of the four worlds below' % span_pct(share),

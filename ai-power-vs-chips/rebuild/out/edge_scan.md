@@ -1,40 +1,40 @@
 # Edge-share scan (WP110)
 
-Stored shares on a whole-percent rounding edge: 1278 in 79 files. Candidate doc lines: 231.
+Stored shares on a whole-percent rounding edge: 1280 in 79 files. Candidate doc lines: 231.
 
-A line counts under the sibling rule when it holds the share's whole percent and, within 160 characters, the whole percents of at least two other shares of the same object or list; under the series rule when its percent figures hold 3 or more members of the share's series (the same path with one part varying) in a row, in key order; under the range rule when it shows a P10-P90 range of a stored list of three rising shares (136 such lists hold an edge share) with the edge member shown as a whole percent. By rule: range 16, range+series 1, range+siblings 3, series 80, series+siblings 42, siblings 89. Read each line by hand: a line in a dated change log, or a number that is a different quantity, is not a break of the rule. No doc text is copied here.
+A line counts under the sibling rule when it holds the share's whole percent and, within 160 characters, the whole percents of at least two other shares of the same object or list; under the series rule when its percent figures hold 3 or more members of the share's series (the same path with one part varying) in a row, in key order; under the range rule when it shows a P10-P90 range of a stored list of three rising shares (136 such lists hold an edge share) with the edge member shown as a whole percent. By rule: range 16, range+series 1, range+siblings 3, series 79, series+siblings 42, siblings 90. Read each line by hand: a line in a dated change log, or a number that is a different quantity, is not a break of the rule. No doc text is copied here.
 
 | Doc | Line | Rule | File | Path | Stored | Whole percent | How | The rule shows |
 |---|---|---|---|---|---|---|---|---|
-| db | 97 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
-| db | 97 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
-| db | 97 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
-| db | 105 | range (P90) | supply/credit/out/credit_balance.json | /checks/site_ledger_split/ig4/p10_p50_p90 | 0.545 | 54% | rounded down | 54.5% |
-| db | 195 | series | supply/credit/out/credit_balance.json | /checks/money_shortfall_2028/ig4/p_short | 0.645 | 65% | half up | 64.5% |
-| db | 280 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
-| db | 280 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
-| db | 280 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
-| db | 280 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
-| db | 363 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
-| db | 389 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
-| db | 389 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
-| db | 389 | series | gov/out/nerc_margins.json | /areas/MISO/reference_margin[2] | 0.085 | 8% | rounded down | 8.5% |
-| db | 389 | series | supply/power_street/out/guide_book.json | /points/g1000/names/nvda/worlds/caps_arrives/k0 | 0.085 | 9% | half up | 8.5% |
-| db | 389 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
-| db | 389 | siblings | supply/rent/out/rent_balance.json | /pool/group_share_p50/merchant_gpu/2030 | 0.085 | 9% | half up | 8.5% |
-| db | 390 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
-| db | 391 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
+| db | 99 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
+| db | 99 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
+| db | 99 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
+| db | 107 | range (P90) | supply/credit/out/credit_balance.json | /checks/site_ledger_split/ig4/p10_p50_p90 | 0.545 | 54% | rounded down | 54.5% |
+| db | 197 | series | supply/credit/out/credit_balance.json | /checks/money_shortfall_2028/ig4/p_short | 0.645 | 65% | half up | 64.5% |
+| db | 282 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
+| db | 282 | series | supply/chains/out/chains_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
+| db | 282 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/money_x1_3 | 0.105 | 11% | half up | 10.5% |
+| db | 282 | series | supply/credit/out/credit_balance.json | /views/sets/outside_view/weights/gov_pace/at_capacity | 0.105 | 11% | half up | 10.5% |
+| db | 365 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
+| db | 391 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
+| db | 391 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
+| db | 391 | series | gov/out/nerc_margins.json | /areas/MISO/reference_margin[2] | 0.085 | 8% | rounded down | 8.5% |
+| db | 391 | series | supply/power_street/out/guide_book.json | /points/g1000/names/nvda/worlds/caps_arrives/k0 | 0.085 | 9% | half up | 8.5% |
+| db | 391 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
+| db | 391 | siblings | supply/rent/out/rent_balance.json | /pool/group_share_p50/merchant_gpu/2030 | 0.085 | 9% | half up | 8.5% |
 | db | 392 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
 | db | 393 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
-| db | 394 | series | supply/facility_power/out/facility_power_balance.json | /by_year/2027/families/trn/us_weight_p50 | 0.105 | 10% | rounded down | 10.5% |
-| db | 394 | series | supply/power_street/out/guide_book.json | /grid[22]/names/avgo/p50/kept | 0.105 | 10% | rounded down | 10.5% |
 | db | 394 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
-| db | 394 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
-| db | 439 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
-| db | 440 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
+| db | 395 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
+| db | 396 | series | supply/facility_power/out/facility_power_balance.json | /by_year/2027/families/trn/us_weight_p50 | 0.105 | 10% | rounded down | 10.5% |
+| db | 396 | series | supply/power_street/out/guide_book.json | /grid[22]/names/avgo/p50/kept | 0.105 | 10% | rounded down | 10.5% |
+| db | 396 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
+| db | 396 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 10% | half up | 9.5% |
 | db | 441 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
-| db | 442 | series | supply/power_street/out/guide_book.json | /points/g1000/names/nvda/worlds/caps_arrives/k0 | 0.085 | 8% | rounded down | 8.5% |
-| db | 442 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
+| db | 442 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
+| db | 443 | series | gov/out/eia_pipeline.json | /fate/due_12m_2024_list_two_years_on/by_status/build_late/share/later | 0.115 | 11% | rounded down | 11.5% |
+| db | 444 | series | supply/power_street/out/guide_book.json | /points/g1000/names/nvda/worlds/caps_arrives/k0 | 0.085 | 8% | rounded down | 8.5% |
+| db | 444 | series | supply/power_street/out/guide_book.json | /points/turn_2027/names/avgo/worlds/caps_arrives/kept | 0.095 | 9% | rounded down | 9.5% |
 | ledger | 165 | series | supply/bridge_to_grid/out/bridge_balance.json | /gap_model_cases/bridge_slow/base_dc[2][1] | 0.045 | 5% | half up | 4.5% |
 | ledger | 165 | series | supply/bridge_to_grid/out/bridge_balance.json | /gap_model_cases/most_bridges/base_dc[2][1] | 0.055 | 6% | half up | 5.5% |
 | ledger | 166 | siblings | gov/out/ercot_side_run.json | /cases[1]/years/2027/base_runs | 0.715 | 71% | rounded down | 71.5% |
@@ -48,7 +48,7 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | ledger | 548 | siblings | sites/out/site_ledger.json | /on_time_base_rates/cases[0]/chance_chips_limit_2028/chips_at_capacity | 0.655 | 65% | rounded down | 65.5% |
 | ledger | 549 | siblings | supply/chains/out/chains_balance.json | /views/worlds/caps_slow/2028/site_ledger_shares_idle_weighted/ig4 | 0.475 | 47% | rounded down | 47.5% |
 | ledger | 550 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/ours[0]/p_chips_bind | 0.025 | 2% | rounded down | 2.5% |
-| ledger | 552 | siblings | sites/out/arrival_base_rates.json | /cases[3]/2027/p_counting_stocks/low | 0.235 | 23% | rounded down | 23.5% |
+| ledger | 550 | siblings | supply/money/out/money_balance.json | /ws21_2029_2030/ai_it_share_p50/2029/Sovereign, enterprise, other | 0.645 | 65% | half up | 64.5% |
 | main | 13 | siblings | recon/out/recon.json | /blends_with_linked_sides/rows[1]/p_chips_bind/2027 | 0.455 | 46% | half up | 45.5% |
 | main | 25 | series | model/results/gap_results_v4.json | /scenarios/facility_1_9[4]/p_chips_bind | 0.825 | 83% | half up | 82.5% |
 | main | 25 | series | model/results/gap_results_v4.json | /scenarios/global_mix_for_us[3]/p_chips_bind | 0.895 | 90% | half up | 89.5% |
@@ -101,9 +101,9 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | main | 156 | siblings | gov/out/nerc_margins.json | /areas/NPCC-Québec/margin_area_table[4] | 0.115 | 12% | half up | 11.5% |
 | main | 156 | siblings | gov/out/nerc_margins.json | /areas/NPCC-Québec/margin_table2[4] | 0.115 | 12% | half up | 11.5% |
 | main | 156 | siblings | recon/out/recon.json | /blends_with_linked_sides/rows[4]/joint_weights/pace_25gw/ours | 0.085 | 8% | rounded down | 8.5% |
+| main | 156 | siblings | sites/out/arrival_base_rates.json | /cases[4]/2027/p_year/money_x1_3 | 0.085 | 8% | rounded down | 8.5% |
 | main | 156 | siblings | supply/chains/out/chains_balance.json | /cases/base/2028/p_oracle_run_rate_above_10pct_ocf | 0.135 | 13% | rounded down | 13.5% |
 | main | 156 | siblings | supply/chains/out/chains_balance.json | /views/sets/inside_view/2028/p_oracle_run_rate_above_10pct_ocf | 0.135 | 13% | rounded down | 13.5% |
-| main | 156 | siblings | supply/chains/out/chains_balance.json | /views/sets/reconciled/2028/p_oracle_dedicated_idle_above_1gw | 0.025 | 2% | rounded down | 2.5% |
 | main | 157 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
 | main | 157 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
 | main | 157 | siblings | recon/out/recon.json | /four_worlds/sets/outside_view[2]/p_chips_bind/2029 | 0.085 | 9% | half up | 8.5% |
@@ -116,13 +116,14 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | main | 348 | siblings | supply/chains/out/chains_balance.json | /views/sets/reconciled/weights/pace_17gw/ours | 0.045 | 5% | half up | 4.5% |
 | main | 348 | siblings | supply/credit/out/credit_balance.json | /views/sets/reconciled/weights/sa_like/low | 0.005 | 1% | half up | 0.5% |
 | main | 348 | siblings | supply/credit/out/credit_balance.json | /views/sets/reconciled/weights/pace_17gw/ours | 0.045 | 5% | half up | 4.5% |
-| main | 393 | series | sites/out/arrival_base_rates.json | /cases[7]/2028/p_counting_stocks/money_x1_3 | 0.175 | 18% | half up | 17.5% |
-| main | 393 | series | sites/out/arrival_base_rates.json | /cases[7]/gap_rows/money_x1_3[2]/p_idle_power_end | 0.175 | 18% | half up | 17.5% |
+| main | 393 | siblings | gov/out/nerc_margins.json | /areas/SERC-Central/margin_area_table[3] | 0.185 | 18% | rounded down | 18.5% |
+| main | 393 | siblings | gov/out/nerc_margins.json | /areas/SERC-Central/margin_table2[3] | 0.185 | 18% | rounded down | 18.5% |
 | main | 400 | range (P90) | supply/credit/out/credit_balance.json | /idle_chips/2026/by_holder/neo/share_of_idle | 0.285 | 28% | rounded down | 28.5% |
 | main | 440 | siblings | catalog/out/audit_2027_2028.json | /who_sets_us_additions/base/2027/purchases | 0.055 | 6% | half up | 5.5% |
 | main | 440 | siblings | model/results/gap_results_v4.json | /who_binds/base[1]/purchases | 0.055 | 6% | half up | 5.5% |
 | main | 440 | siblings | supply/credit/out/debt_by_site.json | /totals/by_holder/developer/late_share_of_due/2028/low | 0.345 | 34% | rounded down | 34.5% |
 | main | 456 | series | model/results/gap_results_v4.json | /recon_grid/cells/pace_25gw/ours[1]/p_idle_power_gt/0 | 0.105 | 10% | rounded down | 10.5% |
+| main | 500 | siblings | recon/out/one_sided_run.json | /base_rate_reading/backtest/small_sites/2027 | 0.095 | 10% | half up | 9.5% |
 | main | 506 | siblings | supply/bridge_to_grid/out/bridge_balance.json | /mix_by_year/2027/hs_recips | 0.315 | 32% | half up | 31.5% |
 | main | 506 | siblings | supply/bridge_to_grid/out/bridge_balance.json | /mix_by_year/2027/ms_recips | 0.135 | 14% | half up | 13.5% |
 | main | 546 | siblings | supply/optics/out/fiber_gap_run.json | /cases/bottom_up/own/cells/2029/pace_25gw/money_x1_3 | 0.125 | 12% | rounded down | 12.5% |
@@ -149,71 +150,71 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | main | 723 | series | recon/out/recon.json | /blends/reconciled/end_2030/p_idle_chips_gt_gw/20 | 0.335 | 34% | half up | 33.5% |
 | main | 723 | siblings | recon/out/recon.json | /blends/reconciled/end_2030/p_idle_chips_gt_gw/20 | 0.335 | 34% | half up | 33.5% |
 | main | 727 | siblings | supply/chains/out/chains_balance.json | /views/sets/outside_view/2028/p_oracle_run_rate_above_10pct_ocf | 0.085 | 8% | rounded down | 8.5% |
-| main | 814 | siblings | supply/power_street/out/turbine_check.json | /siemens_energy/paths/ours_p10/margins/gas_services/2030 | 0.195 | 19% | rounded down | 19.5% |
-| main | 921 | siblings | model/results/gap_results_v4.json | /checks/ws12_us_share_p50[2] | 0.695 | 69% | rounded down | 69.5% |
-| main | 921 | siblings | supply/us_share/out/bis_check.json | /base_us_share_p50/2028 | 0.695 | 69% | rounded down | 69.5% |
-| main | 962 | series | gov/out/nerc_margins.json | /areas/SERC-East/margin_table2[3] | 0.315 | 31% | rounded down | 31.5% |
-| main | 1038 | series | supply/rent/out/rent_balance.json | /pool/group_share_p50/foundry_custom/2027 | 0.075 | 8% | half up | 7.5% |
-| main | 1038 | series | supply/rent/out/rent_balance.json | /cases/power_orders_stop_in_2028/group_share_p50/foundry_custom/2027 | 0.075 | 8% | half up | 7.5% |
-| main | 1089 | series | gov/out/nerc_margins.json | /areas/WECC-Basin/reference_margin[0] | 0.135 | 14% | half up | 13.5% |
-| main | 1089 | siblings | supply/rent/out/rent_balance.json | /pool/group_share_p50/merchant_gpu/2030 | 0.085 | 8% | rounded down | 8.5% |
-| main | 1089 | siblings | supply/rent/out/rent_balance.json | /rent_links[3]/share_of_pool_p50/2030 | 0.085 | 8% | rounded down | 8.5% |
-| main | 1126 | siblings | supply/grid/out/risks_2029_2030.json | /offsets[4]/2028/base_p | 0.925 | 92% | rounded down | 92.5% |
-| main | 1215 | series | recon/out/recon.json | /four_worlds/sets/reconciled[2]/p_chips_bind/2026 | 0.035 | 4% | half up | 3.5% |
-| main | 1215 | series | recon/out/recon.json | /four_worlds/sets/reconciled[3]/p_chips_bind/2026 | 0.035 | 4% | half up | 3.5% |
-| main | 1215 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/low[0]/p_chips_bind | 0.025 | 3% | half up | 2.5% |
-| main | 1215 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/low[0]/p_idle_power_end | 0.025 | 3% | half up | 2.5% |
-| main | 1215 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/ours[0]/p_chips_bind | 0.025 | 3% | half up | 2.5% |
-| main | 1215 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/ours[0]/p_idle_power_end | 0.025 | 3% | half up | 2.5% |
-| main | 1263 | siblings | supply/credit/out/credit_balance.json | /idle_power/2030/cases/ig_pullback/by_group/oracle/share_of_cash_top_quartile | 0.125 | 13% | half up | 12.5% |
-| main | 1263 | series | supply/hbm/out/hbm_balance.json | /intensity_and_cost/by_product[9]/content_eb | 0.125 | 13% | half up | 12.5% |
-| main | 1263 | series | supply/hbm/out/hbm_balance.json | /intensity_and_cost/by_product[10]/content_eb | 0.105 | 11% | half up | 10.5% |
-| main | 1263 | siblings | supply/rent/out/rent_balance.json | /pool/group_share_p50/merchant_gpu/2030 | 0.085 | 8% | rounded down | 8.5% |
-| main | 1263 | siblings | supply/rent/out/rent_balance.json | /rent_links[3]/share_of_pool_p50/2030 | 0.085 | 8% | rounded down | 8.5% |
-| main | 1271 | siblings | model/results/gap_results_v4.json | /weighted_v4_9/2027 | 0.645 | 65% | half up | 64.5% |
-| main | 1271 | siblings | recon/out/one_sided_run.json | /alone/tool_slip/blends/inside_view/2027 | 0.645 | 65% | half up | 64.5% |
-| main | 1271 | siblings | recon/out/recon.json | /four_worlds/sets/reconciled[0]/p_chips_bind/2030 | 0.815 | 82% | half up | 81.5% |
-| main | 1271 | siblings | supply/money/out/money_balance.json | /ws21_2029_2030/ai_it_share_p50/2029/SpaceX/xAI | 0.635 | 63% | rounded down | 63.5% |
-| main | 1271 | siblings | supply/money/out/money_balance.json | /ws21_2029_2030/ai_it_share_p50/2029/Sovereign, enterprise, other | 0.645 | 65% | half up | 64.5% |
-| main | 1296 | series | supply/credit/out/credit_balance.json | /idle_chips/2029/p_any_idle_chips_end | 0.195 | 20% | half up | 19.5% |
-| main | 1296 | series | supply/credit/out/credit_balance.json | /views/sets/inside_view/idle_chips/2029/p_any_idle_chips_end | 0.195 | 20% | half up | 19.5% |
-| main | 1334 | range (P90) | supply/us_share/out/us_share_balance.json | /ws22_2029_2030/ledger/us_share_ledger_lens/2029 | 0.805 | 80% | rounded down | 80.5% |
-| main | 1334 | range (P90) | supply/us_share/out/us_share_balance.json | /ws22_2029_2030/cases/ledger_lens/2029 | 0.805 | 80% | rounded down | 80.5% |
-| main | 1371 | siblings | model/results/gap_results_v4.json | /recon_grid/cells/gov_pace/ours[1]/p_idle_chips_gt/20 | 0.025 | 3% | half up | 2.5% |
-| main | 1416 | series | model/results/gap_results_v4.json | /vs_v3[2]/p_chips_bind[0] | 0.825 | 83% | half up | 82.5% |
-| main | 1418 | siblings | recon/out/mix_check.json | /ours/2027/shares/grid_only | 0.705 | 71% | half up | 70.5% |
-| main | 1418 | siblings | recon/out/mix_check.json | /ours/2027/shares/onsite_all | 0.295 | 30% | half up | 29.5% |
-| main | 1418 | siblings | supply/money/out/money_ladder.json | /base/2027/by_power_path/pace_17gw | 0.005 | 1% | half up | 0.5% |
-| main | 1418 | siblings | supply/money/out/money_ladder.json | /singles/bookings_p10/2027/by_power_path/pace_17gw | 0.005 | 1% | half up | 0.5% |
-| main | 1418 | siblings | supply/money/out/money_ladder.json | /singles/fcf_zero_2028/2027/by_power_path/pace_17gw | 0.005 | 1% | half up | 0.5% |
-| main | 1418 | siblings | supply/money/out/money_ladder.json | /singles/bookings_12m/2027/by_power_path/pace_17gw | 0.005 | 1% | half up | 0.5% |
-| main | 1579 | siblings | gov/out/nerc_margins.json | /areas/NPCC-Ontario/reference_margin[4] | 0.195 | 20% | half up | 19.5% |
-| main | 1579 | siblings | recon/out/mix_check.json | /ours/2027/shares/onsite_all | 0.295 | 30% | half up | 29.5% |
-| main | 1579 | siblings | recon/out/mix_check.json | /ours/2027/shares/onsite_all | 0.295 | 29% | rounded down | 29.5% |
-| main | 1579 | siblings | supply/bridge_to_grid/out/bridge_balance.json | /mix_by_year/2028/aeros | 0.195 | 20% | half up | 19.5% |
-| main | 1579 | series | supply/credit/out/credit_balance.json | /idle_power/2028/cases/lab_chain/by_group/labs/share_of_cash_dollar_weighted | 0.195 | 20% | half up | 19.5% |
-| main | 1579 | siblings | supply/transformers/out/transformers_balance.json | /lpt_balance/2028/overall_shortage_share[0] | 0.015 | 1% | rounded down | 1.5% |
-| main | 1589 | range (P10) | supply/optics/out/fiber_check.json | /by_year/2028/bottom_up/share_of_world_output | 0.155 | 15% | rounded down | 15.5% |
-| main | 1589 | range (P90) | supply/optics/out/fiber_check.json | /by_year/2028/bottom_up/share_of_world_output | 0.545 | 55% | half up | 54.5% |
-| main | 1632 | series | model/results/gap_results_v4.json | /vs_v4_7[2]/p_chips_bind[0] | 0.925 | 92% | rounded down | 92.5% |
-| main | 1632 | series | supply/grid/out/risks_2029_2030.json | /rows[7]/own_case/2028/base_p | 0.915 | 92% | half up | 91.5% |
-| main | 1632 | series | supply/grid/out/room_2029_2030.json | /ladders/y2029/points[4]/2028/base_p | 0.915 | 92% | half up | 91.5% |
-| main | 1632 | series | supply/grid/out/room_2029_2030.json | /ladders/y2029/points[4]/2028/base_p | 0.915 | 91% | rounded down | 91.5% |
-| main | 1632 | series | supply/grid/out/room_2029_2030.json | /ladders/both/points[4]/2028/base_p | 0.915 | 92% | half up | 91.5% |
-| main | 1632 | series | supply/grid/out/room_2029_2030.json | /ladders/both/points[4]/2028/base_p | 0.915 | 91% | rounded down | 91.5% |
-| main | 1645 | series | model/results/gap_results_v4.json | /recon_grid/cells/ours/ours[1]/p_idle_chips_gt/20 | 0.015 | 1% | rounded down | 1.5% |
-| main | 1645 | series | model/results/gap_results_v4.json | /recon_grid/cells/ours/money_x1_3[1]/p_idle_power_gt/20 | 0.015 | 1% | rounded down | 1.5% |
-| main | 1645 | series | sites/out/arrival_base_rates.json | /cases[2]/2027/p_counting_stocks/blend | 0.015 | 1% | rounded down | 1.5% |
-| main | 1645 | series | supply/rent/out/rent_balance.json | /rent_links[13]/share_of_pool_p50/2030 | 0.025 | 3% | half up | 2.5% |
-| main | 1686 | series | recon/out/recon.json | /four_worlds/sets/reconciled[2]/p_chips_bind/2026 | 0.035 | 4% | half up | 3.5% |
-| main | 1686 | series | recon/out/recon.json | /four_worlds/sets/reconciled[3]/p_chips_bind/2026 | 0.035 | 4% | half up | 3.5% |
-| main | 1686 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/low[0]/p_chips_bind | 0.025 | 3% | half up | 2.5% |
-| main | 1686 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/low[0]/p_idle_power_end | 0.025 | 3% | half up | 2.5% |
-| main | 1686 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/ours[0]/p_chips_bind | 0.025 | 3% | half up | 2.5% |
-| main | 1686 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/ours[0]/p_idle_power_end | 0.025 | 3% | half up | 2.5% |
-| main | 1818 | siblings | recon/out/one_sided_run.json | /alone/tool_slip/blends/reconciled/2028 | 0.585 | 58% | rounded down | 58.5% |
-| main | 1818 | siblings | recon/out/one_sided_run.json | /alone/tool_slip/blends/reconciled/2030 | 0.565 | 56% | rounded down | 56.5% |
-| main | 1819 | range (P90) | supply/credit/out/credit_balance.json | /idle_chips/2026/by_holder/neo/share_of_idle | 0.285 | 28% | rounded down | 28.5% |
+| main | 816 | siblings | supply/power_street/out/turbine_check.json | /siemens_energy/paths/ours_p10/margins/gas_services/2030 | 0.195 | 19% | rounded down | 19.5% |
+| main | 923 | siblings | model/results/gap_results_v4.json | /checks/ws12_us_share_p50[2] | 0.695 | 69% | rounded down | 69.5% |
+| main | 923 | siblings | supply/us_share/out/bis_check.json | /base_us_share_p50/2028 | 0.695 | 69% | rounded down | 69.5% |
+| main | 964 | series | gov/out/nerc_margins.json | /areas/SERC-East/margin_table2[3] | 0.315 | 31% | rounded down | 31.5% |
+| main | 1040 | series | supply/rent/out/rent_balance.json | /pool/group_share_p50/foundry_custom/2027 | 0.075 | 8% | half up | 7.5% |
+| main | 1040 | series | supply/rent/out/rent_balance.json | /cases/power_orders_stop_in_2028/group_share_p50/foundry_custom/2027 | 0.075 | 8% | half up | 7.5% |
+| main | 1091 | series | gov/out/nerc_margins.json | /areas/WECC-Basin/reference_margin[0] | 0.135 | 14% | half up | 13.5% |
+| main | 1091 | siblings | supply/rent/out/rent_balance.json | /pool/group_share_p50/merchant_gpu/2030 | 0.085 | 8% | rounded down | 8.5% |
+| main | 1091 | siblings | supply/rent/out/rent_balance.json | /rent_links[3]/share_of_pool_p50/2030 | 0.085 | 8% | rounded down | 8.5% |
+| main | 1128 | siblings | supply/grid/out/risks_2029_2030.json | /offsets[4]/2028/base_p | 0.925 | 92% | rounded down | 92.5% |
+| main | 1217 | series | recon/out/recon.json | /four_worlds/sets/reconciled[2]/p_chips_bind/2026 | 0.035 | 4% | half up | 3.5% |
+| main | 1217 | series | recon/out/recon.json | /four_worlds/sets/reconciled[3]/p_chips_bind/2026 | 0.035 | 4% | half up | 3.5% |
+| main | 1217 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/low[0]/p_chips_bind | 0.025 | 3% | half up | 2.5% |
+| main | 1217 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/low[0]/p_idle_power_end | 0.025 | 3% | half up | 2.5% |
+| main | 1217 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/ours[0]/p_chips_bind | 0.025 | 3% | half up | 2.5% |
+| main | 1217 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/ours[0]/p_idle_power_end | 0.025 | 3% | half up | 2.5% |
+| main | 1265 | siblings | supply/credit/out/credit_balance.json | /idle_power/2030/cases/ig_pullback/by_group/oracle/share_of_cash_top_quartile | 0.125 | 13% | half up | 12.5% |
+| main | 1265 | series | supply/hbm/out/hbm_balance.json | /intensity_and_cost/by_product[9]/content_eb | 0.125 | 13% | half up | 12.5% |
+| main | 1265 | series | supply/hbm/out/hbm_balance.json | /intensity_and_cost/by_product[10]/content_eb | 0.105 | 11% | half up | 10.5% |
+| main | 1265 | siblings | supply/rent/out/rent_balance.json | /pool/group_share_p50/merchant_gpu/2030 | 0.085 | 8% | rounded down | 8.5% |
+| main | 1265 | siblings | supply/rent/out/rent_balance.json | /rent_links[3]/share_of_pool_p50/2030 | 0.085 | 8% | rounded down | 8.5% |
+| main | 1273 | siblings | model/results/gap_results_v4.json | /weighted_v4_9/2027 | 0.645 | 65% | half up | 64.5% |
+| main | 1273 | siblings | recon/out/one_sided_run.json | /alone/tool_slip/blends/inside_view/2027 | 0.645 | 65% | half up | 64.5% |
+| main | 1273 | siblings | recon/out/recon.json | /four_worlds/sets/reconciled[0]/p_chips_bind/2030 | 0.815 | 82% | half up | 81.5% |
+| main | 1273 | siblings | supply/money/out/money_balance.json | /ws21_2029_2030/ai_it_share_p50/2029/SpaceX/xAI | 0.635 | 63% | rounded down | 63.5% |
+| main | 1273 | siblings | supply/money/out/money_balance.json | /ws21_2029_2030/ai_it_share_p50/2029/Sovereign, enterprise, other | 0.645 | 65% | half up | 64.5% |
+| main | 1298 | series | supply/credit/out/credit_balance.json | /idle_chips/2029/p_any_idle_chips_end | 0.195 | 20% | half up | 19.5% |
+| main | 1298 | series | supply/credit/out/credit_balance.json | /views/sets/inside_view/idle_chips/2029/p_any_idle_chips_end | 0.195 | 20% | half up | 19.5% |
+| main | 1336 | range (P90) | supply/us_share/out/us_share_balance.json | /ws22_2029_2030/ledger/us_share_ledger_lens/2029 | 0.805 | 80% | rounded down | 80.5% |
+| main | 1336 | range (P90) | supply/us_share/out/us_share_balance.json | /ws22_2029_2030/cases/ledger_lens/2029 | 0.805 | 80% | rounded down | 80.5% |
+| main | 1373 | siblings | model/results/gap_results_v4.json | /recon_grid/cells/gov_pace/ours[1]/p_idle_chips_gt/20 | 0.025 | 3% | half up | 2.5% |
+| main | 1418 | series | model/results/gap_results_v4.json | /vs_v3[2]/p_chips_bind[0] | 0.825 | 83% | half up | 82.5% |
+| main | 1420 | siblings | recon/out/mix_check.json | /ours/2027/shares/grid_only | 0.705 | 71% | half up | 70.5% |
+| main | 1420 | siblings | recon/out/mix_check.json | /ours/2027/shares/onsite_all | 0.295 | 30% | half up | 29.5% |
+| main | 1420 | siblings | supply/money/out/money_ladder.json | /base/2027/by_power_path/pace_17gw | 0.005 | 1% | half up | 0.5% |
+| main | 1420 | siblings | supply/money/out/money_ladder.json | /singles/bookings_p10/2027/by_power_path/pace_17gw | 0.005 | 1% | half up | 0.5% |
+| main | 1420 | siblings | supply/money/out/money_ladder.json | /singles/fcf_zero_2028/2027/by_power_path/pace_17gw | 0.005 | 1% | half up | 0.5% |
+| main | 1420 | siblings | supply/money/out/money_ladder.json | /singles/bookings_12m/2027/by_power_path/pace_17gw | 0.005 | 1% | half up | 0.5% |
+| main | 1581 | siblings | gov/out/nerc_margins.json | /areas/NPCC-Ontario/reference_margin[4] | 0.195 | 20% | half up | 19.5% |
+| main | 1581 | siblings | recon/out/mix_check.json | /ours/2027/shares/onsite_all | 0.295 | 30% | half up | 29.5% |
+| main | 1581 | siblings | recon/out/mix_check.json | /ours/2027/shares/onsite_all | 0.295 | 29% | rounded down | 29.5% |
+| main | 1581 | siblings | supply/bridge_to_grid/out/bridge_balance.json | /mix_by_year/2028/aeros | 0.195 | 20% | half up | 19.5% |
+| main | 1581 | series | supply/credit/out/credit_balance.json | /idle_power/2028/cases/lab_chain/by_group/labs/share_of_cash_dollar_weighted | 0.195 | 20% | half up | 19.5% |
+| main | 1581 | siblings | supply/transformers/out/transformers_balance.json | /lpt_balance/2028/overall_shortage_share[0] | 0.015 | 1% | rounded down | 1.5% |
+| main | 1591 | range (P10) | supply/optics/out/fiber_check.json | /by_year/2028/bottom_up/share_of_world_output | 0.155 | 15% | rounded down | 15.5% |
+| main | 1591 | range (P90) | supply/optics/out/fiber_check.json | /by_year/2028/bottom_up/share_of_world_output | 0.545 | 55% | half up | 54.5% |
+| main | 1634 | series | model/results/gap_results_v4.json | /vs_v4_7[2]/p_chips_bind[0] | 0.925 | 92% | rounded down | 92.5% |
+| main | 1634 | series | supply/grid/out/risks_2029_2030.json | /rows[7]/own_case/2028/base_p | 0.915 | 92% | half up | 91.5% |
+| main | 1634 | series | supply/grid/out/room_2029_2030.json | /ladders/y2029/points[4]/2028/base_p | 0.915 | 92% | half up | 91.5% |
+| main | 1634 | series | supply/grid/out/room_2029_2030.json | /ladders/y2029/points[4]/2028/base_p | 0.915 | 91% | rounded down | 91.5% |
+| main | 1634 | series | supply/grid/out/room_2029_2030.json | /ladders/both/points[4]/2028/base_p | 0.915 | 92% | half up | 91.5% |
+| main | 1634 | series | supply/grid/out/room_2029_2030.json | /ladders/both/points[4]/2028/base_p | 0.915 | 91% | rounded down | 91.5% |
+| main | 1647 | series | model/results/gap_results_v4.json | /recon_grid/cells/ours/ours[1]/p_idle_chips_gt/20 | 0.015 | 1% | rounded down | 1.5% |
+| main | 1647 | series | model/results/gap_results_v4.json | /recon_grid/cells/ours/money_x1_3[1]/p_idle_power_gt/20 | 0.015 | 1% | rounded down | 1.5% |
+| main | 1647 | series | sites/out/arrival_base_rates.json | /cases[2]/2027/p_counting_stocks/blend | 0.015 | 1% | rounded down | 1.5% |
+| main | 1647 | series | supply/rent/out/rent_balance.json | /rent_links[13]/share_of_pool_p50/2030 | 0.025 | 3% | half up | 2.5% |
+| main | 1688 | series | recon/out/recon.json | /four_worlds/sets/reconciled[2]/p_chips_bind/2026 | 0.035 | 4% | half up | 3.5% |
+| main | 1688 | series | recon/out/recon.json | /four_worlds/sets/reconciled[3]/p_chips_bind/2026 | 0.035 | 4% | half up | 3.5% |
+| main | 1688 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/low[0]/p_chips_bind | 0.025 | 3% | half up | 2.5% |
+| main | 1688 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/low[0]/p_idle_power_end | 0.025 | 3% | half up | 2.5% |
+| main | 1688 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/ours[0]/p_chips_bind | 0.025 | 3% | half up | 2.5% |
+| main | 1688 | series | sites/out/arrival_base_rates.json | /cases[2]/gap_rows/ours[0]/p_idle_power_end | 0.025 | 3% | half up | 2.5% |
+| main | 1820 | siblings | recon/out/one_sided_run.json | /alone/tool_slip/blends/reconciled/2028 | 0.585 | 58% | rounded down | 58.5% |
+| main | 1820 | siblings | recon/out/one_sided_run.json | /alone/tool_slip/blends/reconciled/2030 | 0.565 | 56% | rounded down | 56.5% |
+| main | 1821 | range (P90) | supply/credit/out/credit_balance.json | /idle_chips/2026/by_holder/neo/share_of_idle | 0.285 | 28% | rounded down | 28.5% |
 | recon | 14 | siblings | supply/chains/out/chains_balance.json | /views/sets/reconciled/weights/ours/low | 0.035 | 3% | rounded down | 3.5% |
 | recon | 14 | siblings | supply/chains/out/chains_balance.json | /views/sets/reconciled/weights/gov_pace/low | 0.025 | 3% | half up | 2.5% |
 | recon | 14 | siblings | supply/chains/out/chains_balance.json | /views/sets/reconciled/weights/pace_25gw/low | 0.025 | 3% | half up | 2.5% |
@@ -246,6 +247,7 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | recon | 267 | siblings | recon/out/recon.json | /blends_with_linked_sides/rows[1]/p_chips_bind/2027 | 0.455 | 46% | half up | 45.5% |
 | recon | 377 | siblings | recon/out/one_sided_run.json | /steps/small_sites/blends/equal_weights/2030 | 0.535 | 53% | rounded down | 53.5% |
 | recon | 377 | siblings | recon/out/one_sided_run.json | /alone/small_sites/blends/equal_weights/2030 | 0.535 | 53% | rounded down | 53.5% |
+| recon | 480 | siblings | recon/out/one_sided_run.json | /base_rate_reading/mid/small_sites/2028 | 0.725 | 72% | rounded down | 72.5% |
 | rent | 9 | range (P10) | supply/dram/out/dram_balance.json | /demand/standard_demand_growth/2027 | 0.105 | 11% | half up | 10.5% |
 | rent | 17 | range (P90) | supply/credit/out/credit_balance.json | /checks/site_ledger_split/ig4/p10_p50_p90 | 0.545 | 54% | rounded down | 54.5% |
 | rent | 56 | siblings | recon/out/mix_check.json | /ours/2027/shares/grid_only | 0.705 | 71% | half up | 70.5% |
@@ -313,9 +315,9 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | report | 217 | siblings | gov/out/nerc_margins.json | /areas/NPCC-Québec/margin_area_table[4] | 0.115 | 12% | half up | 11.5% |
 | report | 217 | siblings | gov/out/nerc_margins.json | /areas/NPCC-Québec/margin_table2[4] | 0.115 | 12% | half up | 11.5% |
 | report | 217 | siblings | recon/out/recon.json | /blends_with_linked_sides/rows[4]/joint_weights/pace_25gw/ours | 0.085 | 8% | rounded down | 8.5% |
+| report | 217 | siblings | sites/out/arrival_base_rates.json | /cases[4]/2027/p_year/money_x1_3 | 0.085 | 8% | rounded down | 8.5% |
 | report | 217 | siblings | supply/chains/out/chains_balance.json | /cases/base/2028/p_oracle_run_rate_above_10pct_ocf | 0.135 | 13% | rounded down | 13.5% |
 | report | 217 | siblings | supply/chains/out/chains_balance.json | /views/sets/inside_view/2028/p_oracle_run_rate_above_10pct_ocf | 0.135 | 13% | rounded down | 13.5% |
-| report | 217 | siblings | supply/chains/out/chains_balance.json | /views/sets/reconciled/2028/p_oracle_dedicated_idle_above_1gw | 0.025 | 2% | rounded down | 2.5% |
 | report | 219 | series | gov/out/nerc_margins.json | /areas/MISO/margin_area_table[2] | 0.095 | 10% | half up | 9.5% |
 | report | 219 | series | gov/out/nerc_margins.json | /areas/MISO/margin_table2[2] | 0.095 | 10% | half up | 9.5% |
 | report | 219 | siblings | recon/out/recon.json | /four_worlds/sets/outside_view[2]/p_chips_bind/2029 | 0.085 | 9% | half up | 8.5% |
@@ -330,7 +332,6 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | report | 480 | siblings | supply/credit/out/credit_balance.json | /views/base_rates/cases/base/idle_chips_by_holder/2027/labs/share_of_idle[0] | 0.125 | 13% | half up | 12.5% |
 | report | 480 | siblings | supply/credit/out/credit_balance.json | /views/base_rates/cases/base/idle_chips_by_holder/2028/labs/share_of_idle[0] | 0.125 | 13% | half up | 12.5% |
 | report | 499 | siblings | supply/screen/out/shocks.json | /cases[7]/2027/base_p | 0.195 | 19% | rounded down | 19.5% |
-| report | 515 | siblings | sites/out/arrival_base_rates.json | /cases[3]/2027/p_counting_stocks/low | 0.235 | 24% | half up | 23.5% |
 | report | 523 | siblings | recon/out/mix_check.json | /ours/2027/shares/onsite_all | 0.295 | 30% | half up | 29.5% |
 | report | 542 | siblings | supply/chains/out/chains_balance.json | /cases/base/2027/site_ledger_shares_idle_weighted/other | 0.155 | 15% | rounded down | 15.5% |
 | report | 542 | siblings | supply/chains/out/chains_balance.json | /cases/no_byoc/2027/site_ledger_shares_idle_weighted/other | 0.155 | 15% | rounded down | 15.5% |
@@ -340,6 +341,7 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | report | 542 | siblings | supply/chains/out/chains_balance.json | /views/sets/inside_view/2027/site_ledger_shares_idle_weighted/other | 0.155 | 15% | rounded down | 15.5% |
 | report | 674 | siblings | supply/credit/out/debt_by_site.json | /totals/by_holder/developer/late_share_of_due/2028/low | 0.345 | 34% | rounded down | 34.5% |
 | report | 695 | series | model/results/gap_results_v4.json | /recon_grid/cells/pace_25gw/ours[1]/p_idle_power_gt/0 | 0.105 | 10% | rounded down | 10.5% |
+| report | 764 | siblings | recon/out/one_sided_run.json | /base_rate_reading/backtest/small_sites/2027 | 0.095 | 10% | half up | 9.5% |
 | report | 778 | siblings | supply/bridge_to_grid/out/bridge_balance.json | /mix_by_year/2027/hs_recips | 0.315 | 32% | half up | 31.5% |
 | report | 778 | siblings | supply/bridge_to_grid/out/bridge_balance.json | /mix_by_year/2027/ms_recips | 0.135 | 14% | half up | 13.5% |
 | report | 872 | series | supply/logic_wafers/out/die_level_gap_run.json | /case_main_2027_gpu_at_die_level/p_chips_bind_model_weights/2030 | 0.805 | 81% | half up | 80.5% |
@@ -402,6 +404,7 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | supply | 1231 | siblings | catalog/out/audit_2027_2028.json | /who_sets_us_additions/base/2027/purchases | 0.055 | 6% | half up | 5.5% |
 | supply | 1231 | siblings | model/results/gap_results_v4.json | /who_binds/base[1]/purchases | 0.055 | 6% | half up | 5.5% |
 | supply | 1231 | siblings | recon/out/recon.json | /four_worlds/sets/reconciled[3]/p_chips_bind/2026 | 0.035 | 4% | half up | 3.5% |
+| supply | 1231 | siblings | sites/out/arrival_base_rates.json | /cases[2]/2028/p_counting_stocks/money_x1_3 | 0.065 | 6% | rounded down | 6.5% |
 | supply | 1231 | siblings | supply/chains/out/chains_balance.json | /cases/openai_money_cut_30pct_no_byoc/2028/site_ledger_shares_idle_weighted/neo | 0.205 | 20% | rounded down | 20.5% |
 | supply | 1231 | siblings | supply/power_street/out/turbine_check.json | /siemens_energy/paths/ours_p10/margins/gas_services/2030 | 0.195 | 20% | half up | 19.5% |
 | supply | 1233 | siblings | supply/credit/out/credit_balance.json | /idle_power/2030/cases/shortfall_only/by_group/oracle/share_of_cash_top_quartile | 0.265 | 27% | half up | 26.5% |
@@ -414,11 +417,11 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | supply | 1299 | siblings | supply/transformers/out/transformers_balance.json | /lpt_balance_given_2026/2028/grid_share_lost_mean | 0.025 | 2% | rounded down | 2.5% |
 | supply | 1388 | siblings | gov/out/nerc_margins.json | /areas/NPCC-Québec/margin_area_table[4] | 0.115 | 12% | half up | 11.5% |
 | supply | 1388 | siblings | gov/out/nerc_margins.json | /areas/NPCC-Québec/margin_table2[4] | 0.115 | 12% | half up | 11.5% |
+| supply | 1388 | siblings | sites/out/arrival_base_rates.json | /cases[2]/2028/p_counting_stocks/blend | 0.115 | 12% | half up | 11.5% |
+| supply | 1388 | siblings | sites/out/arrival_base_rates.json | /cases[4]/2027/p_year/money_x1_3 | 0.085 | 8% | rounded down | 8.5% |
 | supply | 1399 | siblings | gov/out/nerc_margins.json | /areas/WECC-British Columbia/margin_area_table[2] | 0.195 | 20% | half up | 19.5% |
 | supply | 1399 | siblings | gov/out/nerc_margins.json | /areas/WECC-British Columbia/margin_table2[2] | 0.195 | 20% | half up | 19.5% |
-| supply | 1399 | siblings | sites/out/arrival_base_rates.json | /cases[3]/2027/p_counting_stocks/low | 0.235 | 24% | half up | 23.5% |
-| supply | 1399 | siblings | sites/out/arrival_base_rates.json | /cases[3]/2027/p_counting_stocks/low | 0.235 | 23% | rounded down | 23.5% |
-| supply | 1399 | siblings | sites/out/arrival_base_rates.json | /cases[5]/2027/p_counting_stocks/ours | 0.155 | 15% | rounded down | 15.5% |
+| supply | 1399 | siblings | sites/out/arrival_base_rates.json | /cases[2]/2028/p_counting_stocks/blend | 0.115 | 12% | half up | 11.5% |
 | supply | 1399 | siblings | supply/bridge_to_grid/out/bridge_balance.json | /mix_by_year/2028/aeros | 0.195 | 20% | half up | 19.5% |
 | supply | 1448 | siblings | gov/out/nerc_margins.json | /areas/SERC-Central/margin_area_table[3] | 0.185 | 19% | half up | 18.5% |
 | supply | 1448 | siblings | gov/out/nerc_margins.json | /areas/SERC-Central/margin_table2[3] | 0.185 | 19% | half up | 18.5% |
@@ -452,7 +455,6 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | supply | 1744 | siblings | supply/screen/out/screen.json | /moratoria/stored_chances/2027/inside_view | 0.645 | 65% | half up | 64.5% |
 | supply | 1744 | siblings | supply/screen/out/shocks.json | /stored_chances/2027/inside_view | 0.645 | 65% | half up | 64.5% |
 | supply | 1752 | siblings | supply/money/out/money_balance.json | /ws21_2029_2030/ai_it_share_p50/2029/SpaceX/xAI | 0.635 | 63% | rounded down | 63.5% |
-| supply | 1862 | siblings | sites/out/arrival_base_rates.json | /cases[4]/2028/p_counting_stocks/at_capacity | 0.085 | 8% | rounded down | 8.5% |
 | supply | 1862 | siblings | supply/credit/out/credit_balance.json | /idle_power/2030/cases/base/by_group/oracle/p_cash_above_5pct_ocf | 0.495 | 50% | half up | 49.5% |
 | supply | 1932 | range (P50) | model/results/gap_results_v4.json | /scenarios/ws13_share_only[1]/ai_share | 0.935 | 94% | half up | 93.5% |
 | supply | 1932 | siblings | model/results/gap_results_v4.json | /scenarios/ws13_share_only[3]/ai_share[1] | 0.945 | 95% | half up | 94.5% |
@@ -491,25 +493,21 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | supply | 2553 | siblings | model/results/gap_results_v4.json | /recon_grid/cells/pace_17gw/low[3]/p_idle_chips_gt/20 | 0.915 | 91% | rounded down | 91.5% |
 | supply | 2555 | series | model/results/gap_results_v4.json | /recon_grid/cells/pace_17gw/low[4]/p_idle_chips_gt/0 | 0.995 | 99% | rounded down | 99.5% |
 | supply | 2555 | series | model/results/gap_results_v4.json | /scenarios_v4_3_gap_p_2027_2028/sa_like_power[0][1] | 0.995 | 100% | half up | 99.5% |
-| supply | 2593 | siblings | sites/out/arrival_base_rates.json | /cases[3]/2027/p_counting_stocks/low | 0.235 | 23% | rounded down | 23.5% |
 | supply | 2593 | siblings | supply/chains/out/chains_balance.json | /cases/no_relet/2028/site_ledger_shares_idle_weighted/other | 0.155 | 16% | half up | 15.5% |
 | supply | 2593 | siblings | supply/chains/out/chains_balance.json | /cases/no_relet/2028/site_ledger_shares_idle_weighted/other | 0.155 | 15% | rounded down | 15.5% |
 | supply | 2593 | siblings | supply/chains/out/chains_balance.json | /cases/openai_money_cut_30pct_no_byoc/2028/site_ledger_shares_idle_weighted/neo | 0.205 | 21% | half up | 20.5% |
 | supply | 2593 | siblings | supply/dram/out/dram_balance.json | /general_servers_five_hyperscalers/share_of_capex/2026[1] | 0.185 | 18% | rounded down | 18.5% |
-| supply | 2594 | siblings | sites/out/arrival_base_rates.json | /cases[3]/2027/p_counting_stocks/low | 0.235 | 23% | rounded down | 23.5% |
 | supply | 2598 | siblings | catalog/out/audit_2027_2028.json | /who_sets_us_additions/base/2027/purchases | 0.055 | 5% | rounded down | 5.5% |
 | supply | 2598 | siblings | model/results/gap_results_v4.json | /who_binds/base[1]/purchases | 0.055 | 5% | rounded down | 5.5% |
 | supply | 2598 | siblings | recon/out/mix_check.json | /ours/2027/shares/onsite_all | 0.295 | 29% | rounded down | 29.5% |
 | supply | 2598 | siblings | recon/out/recon.json | /blends/reconciled/end_2030/p_idle_chips_gt_gw/20 | 0.335 | 34% | half up | 33.5% |
-| supply | 2598 | siblings | sites/out/arrival_base_rates.json | /cases[3]/2027/p_counting_stocks/low | 0.235 | 23% | rounded down | 23.5% |
-| supply | 2598 | siblings | sites/out/arrival_base_rates.json | /cases[4]/2028/p_counting_stocks/at_capacity | 0.085 | 8% | rounded down | 8.5% |
+| supply | 2598 | series | supply/credit/out/credit_balance.json | /idle_power/2028/cases/base/by_group/neo/share_of_cash_top_quartile | 0.165 | 16% | rounded down | 16.5% |
+| supply | 2598 | series | supply/credit/out/credit_balance.json | /idle_power/2028/cases/lab_chain/by_group/labs/share_of_cash_dollar_weighted | 0.195 | 20% | half up | 19.5% |
 | supply | 2608 | series | gov/out/nerc_margins.json | /areas/SERC-East/margin_table2[2] | 0.305 | 30% | rounded down | 30.5% |
 | supply | 2685 | siblings | sites/out/texas_freeze_2028.json | /cases[2]/chips_at_capacity_p | 0.555 | 55% | rounded down | 55.5% |
 | supply | 2685 | siblings | supply/logic_wafers/out/die_level_gap_run.json | /case_main_2027_gpu_at_die_level/p_chips_bind_model_weights/2030 | 0.805 | 81% | half up | 80.5% |
 | supply | 2685 | siblings | supply/optics/out/fiber_gap_run.json | /cases/bottom_up/own/cells/2029/gov_pace/low | 0.825 | 83% | half up | 82.5% |
-| supply | 2687 | siblings | sites/out/arrival_base_rates.json | /cases[3]/2028/p_year/at_capacity | 0.565 | 56% | rounded down | 56.5% |
 | supply | 2687 | siblings | sites/out/site_ledger.json | /evidence_2028/texas/freeze_cases[2]/chance_chips_limit/chips_at_capacity | 0.555 | 56% | half up | 55.5% |
-| supply | 2687 | siblings | sites/out/site_ledger.json | /on_time_base_rates/cases[3]/chance_chips_limit_2028/chips_at_capacity | 0.565 | 56% | rounded down | 56.5% |
 | supply | 2687 | siblings | sites/out/texas_freeze_2028.json | /cases[2]/chips_at_capacity_p | 0.555 | 56% | half up | 55.5% |
 | supply | 2687 | siblings | supply/grid/out/room_2029_2030.json | /ladders/y2029/points[1]/2029/base_p | 0.885 | 88% | rounded down | 88.5% |
 | supply | 2715 | series | supply/dram/out/tool_price_check.json | /memory_tax_channel/blends/held_e0/reconciled/2029 | 0.585 | 58% | rounded down | 58.5% |
@@ -536,12 +534,12 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | supply | 2722 | series | supply/dram/out/tool_price_check.json | /memory_tax_channel/blends/held_e0/reconciled/2029 | 0.585 | 58% | rounded down | 58.5% |
 | supply | 2722 | siblings | supply/dram/out/tool_price_check.json | /memory_tax_channel/blends/held_e0/reconciled/2029 | 0.585 | 58% | rounded down | 58.5% |
 | supply | 2722 | series | supply/dram/out/tool_price_check.json | /memory_tax_channel/blends/held_e_high/reconciled/2029 | 0.585 | 58% | rounded down | 58.5% |
-| supply | 2723 | siblings | sites/out/arrival_base_rates.json | /cases[3]/2028/p_year/at_capacity | 0.565 | 56% | rounded down | 56.5% |
 | supply | 2723 | siblings | sites/out/site_ledger.json | /evidence_2028/texas/freeze_cases[2]/chance_chips_limit/chips_at_capacity | 0.555 | 56% | half up | 55.5% |
 | supply | 2723 | siblings | sites/out/site_ledger.json | /evidence_2028/texas/freeze_cases[2]/chance_chips_limit/chips_at_capacity | 0.555 | 55% | rounded down | 55.5% |
 | supply | 2723 | siblings | sites/out/texas_freeze_2028.json | /cases[2]/chips_at_capacity_p | 0.555 | 56% | half up | 55.5% |
 | supply | 2723 | siblings | sites/out/texas_freeze_2028.json | /cases[2]/chips_at_capacity_p | 0.555 | 55% | rounded down | 55.5% |
 | supply | 2723 | series | supply/grid/out/risks_2029_2030.json | /rows[13]/2029/reconciled | 0.555 | 56% | half up | 55.5% |
+| supply | 2723 | siblings | supply/grid/out/risks_2029_2030.json | /rows[13]/2029/reconciled | 0.555 | 56% | half up | 55.5% |
 | supply | 2724 | series | model/results/gap_results_v4.json | /scenarios/jll_mix[1]/ai_share[1] | 0.835 | 84% | half up | 83.5% |
 | supply | 2724 | siblings | model/results/gap_results_v4.json | /weighted_v4_4/2028 | 0.825 | 83% | half up | 82.5% |
 | supply | 2724 | siblings | model/results/gap_results_v4.json | /weighted_v4_2/2029 | 0.855 | 85% | rounded down | 85.5% |
@@ -550,7 +548,6 @@ A line counts under the sibling rule when it holds the share's whole percent and
 | supply | 2724 | siblings | model/results/gap_results_v4.json | /weighted_v4_1/2028 | 0.835 | 83% | rounded down | 83.5% |
 | supply | 2801 | range (P90) | recon/out/recon.json | /chip_ceilings/vendor_lens/years/2027/total/vendor_ai_revenue_growth_p10_p50_p90 | 0.915 | 92% | half up | 91.5% |
 | supply | 2801 | range (P90) | supply/money/out/money_balance.json | /vendor_lens/years/2027/total/vendor_ai_revenue_growth_p10_p50_p90 | 0.915 | 92% | half up | 91.5% |
-| supply | 2958 | siblings | sites/out/arrival_base_rates.json | /cases[3]/2027/p_counting_stocks/low | 0.235 | 24% | half up | 23.5% |
 | supply | 2958 | series | supply/credit/out/credit_balance.json | /idle_power/2029/cases/base/by_group/other/share_of_cash_top_quartile | 0.115 | 12% | half up | 11.5% |
 | supply | 2977 | series | gov/out/nerc_margins.json | /areas/WECC-Basin/reference_margin[0] | 0.135 | 14% | half up | 13.5% |
 | supply | 2996 | range (P10) | supply/credit/out/credit_balance.json | /idle_chips/2026/by_holder/other/share_of_idle | 0.025 | 2% | rounded down | 2.5% |
