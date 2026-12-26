@@ -1,6 +1,6 @@
 {
  "_about": "WP15 (WORKPLAN row 38; 2026-12-18): named AI debt of 2025-2026 (project loans, site bonds, SPV bonds and GPU-backed loans) mapped to the site ledger's power evidence for 2027 and 2028. Each instrument names its site(s). sites/out/site_ledger.tsv gives each site's new power by year (facility MW; a company-dated phase row in 2027 is taken back in 2028, when the tracked site steps by its full amount). supply/credit/debt_by_site.py gives each site-year a grade with the rules of sites/site_ledger.py: a named grid site with a step in the year is grade 1; an on-site plant takes the grade of its permit class (P1 = 1, P2 = 2, P3 and P4 = 3, P5 and P6 = 4); load with no named site takes the grade of its region's utility evidence. Then it applies the on-time base rates of sites/inputs/arrival_base_rates.json. Labels: F = read on the issuer's own page or filing; F2 = search summary or secondary report [F, secondary]; E = our estimate; I = our inference. Hand-kept: edit the text, do not re-dump.",
- "as_of": "2026-12-18",
+ "as_of": "2026-12-26",
  "scope": "Named US instruments of $1B or more that finance one site or one contract, closed or priced from January 2025 to December 2026. Not in scope: corporate bonds of the hyperscalers, Oracle and CoreWeave (they are not tied to one site), equity and preferred equity (SB Energy Milam), converts (Nebius, Cipher), and facilities outside the US (Fluidstack's Macquarie facility starts in Iceland). Applied Digital's proposed $1.49B Delta Forge notes are out because no closing was found.",
  "facility_kw_per_gpu_b300": [
   2.6,
@@ -63,14 +63,14 @@
    ]
   },
   "el_paso": {
-   "text": "Meta El Paso TX (more than 440 MW in 2027; up to 1 GW by 2029)",
+   "text": "Meta El Paso TX (more than 440 MW by the end of 2027; about 780 MW at the 2028 peak; 1 GW in 2029)",
    "region": "WECC",
    "rows": [],
    "override": {
     "years": {
      "2027": 0.44,
-     "2028": 0.035,
-     "after_2028": 0.525
+     "2028": 0.339,
+     "after_2028": 0.221
     },
     "grade_mix": {
      "2027": {
@@ -78,12 +78,29 @@
       "3": 0.514
      },
      "2028": {
-      "1": 1.0
+      "1": 0.103,
+      "2g": 0.897
      }
     }
    },
-   "basis": "El Paso Electric's filing for the 366 MW plant (the Texas PUC approved it in December 2026) puts the campus's demand at more than 440 MW by 2027 and possibly 1 GW by 2029; the plant runs islanded, not tied to El Paso Electric's grid, for a 5-year bridge period, and Meta pays its full cost [F2]. The debt is split by those MW [E]: 2027 = 440 of 1,000 MW; 2028 = the plant's last 35 MW of load in the ledger; after 2028 = the rest. In 2027 the plant gives 214 MW of load in the ledger (P1, grade 1, 49% of 440 MW); the other 226 MW has a filed date but no named supply: WECC load with no named site is grade 3 [E]. The part after 2028 has no named power source.",
-   "sources": ["udive_elpaso", "baxtel_elpaso"]
+   "basis": "El Paso Electric's filing for the 366 MW plant (PUC Docket No. 59076; the Texas PUC approved it in December 2026) puts the campus's demand at more than 440 MW by 2027 and possibly 1 GW by 2029; the plant runs islanded, not tied to El Paso Electric's grid, for a bridge period of up to five years, and Meta pays its full cost [F2]. El Paso Electric's testimony of 2026-04-30 in PUC Docket No. 59690 (read on 2026-12-25) gives its plan for the load past the plant [F]: its 2026 forecast, which holds only large loads with signed contracts or agreements, carries Texas large loads of 296 MW at the 2027 summer peak, 927 MW at the 2028 peak and 1,189 MW from 2029, and puts the data center's requirement at 1 GW (440 MW in its 2025 forecast); its Texas loads-and-resources plan of 2026-01-30 has 53 MW of new large load on the system in 2027, 593 MW in 2028 and 1,159 MW from 2029; with the nine projects selected in its 2025 request for proposals (1,632 MW of nameplate: 375 MW of solar, 645 MW of batteries, and 612 MW of gas dated 2029 and 2030 that is still in contract talks), its Texas system is short of accredited capacity by 120 MW in 2027 and 234 MW in 2028 and has 61 to 118 MW to spare in 2029 to 2031. By the totals of that plan, the plant counts as a system resource from 2029, at 318 MW of accredited capacity (the row of new gas generation that the utility owns) [I]. The debt is split by MW [E]: 2027 = 440 of 1,000 MW; by the 2028 peak = 779 MW (the 927 MW times the data center's 1,000 MW share of the 1,189 MW), so 2028 = 339 MW; after 2028 = the rest, 221 MW, which the same forecast dates 2029. In 2027 the plant gives 214 MW of load in the ledger (P1, grade 1, 49% of 440 MW); the other 226 MW has a document with no 2027 date for it (the Texas plan has only 53 MW of new large load on the system at the 2027 peak): grade 3 [E]. In 2028 the plant gives its last 35 MW of load in the ledger (grade 1), and 304 MW comes from the grid under a utility filing with a year and a signed agreement: grade 2, grid [E].",
+   "plan_shortfall": {
+    "site_mw": 1000,
+    "mw": {
+     "2027": 120,
+     "2028": 234
+    },
+    "position_mw": {
+     "2027": -120,
+     "2028": -234,
+     "2029": 61,
+     "2030": 118,
+     "2031": 91,
+     "2032": -30
+    },
+    "basis": "El Paso Electric's Table EV-4 (Docket No. 59690, testimony of 2026-04-30): the position of its Texas system in MW of accredited capacity, with its updated load forecast and all nine projects selected in its 2025 request for proposals [F]. The Texas system is short by 120 MW in 2027 and by 234 MW in 2028. The stress case takes the year's shortfall off the site's grid load of that year (grade 2, grid) and counts that part as late [E]. site_mw is the data center's requirement in the utility's 2026 forecast."
+   },
+   "sources": ["udive_elpaso", "baxtel_elpaso", "puct_59690_epe"]
   },
   "river_bend": {
    "text": "Hut 8 River Bend, West Feliciana Parish LA (Fluidstack / Anthropic; Google backstop)",
@@ -776,6 +793,7 @@
   "lambda_tlb": "StorageNewsletter, 2026-09-22, Lambda closes $926 million senior secured term loan B facility. https://www.storagenewsletter.com/2026/09/22/lambda-closes-926-million-senior-secured-term-loan-b-facility-backing-gpu-deployment-for-an-investment-grade-customer/",
   "epoch_fin": "Epoch AI, Will financing bottleneck AI compute? https://epoch.ai/gradient-updates/will-financing-bottleneck-ai-compute",
   "udive_elpaso": "Utility Dive, Texas PUC approves El Paso Electric's $500M gas plant to serve Meta data center. https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/",
-  "baxtel_elpaso": "Baxtel, Texas PUC approves 366 MW gas plant for Meta's El Paso data center. https://baxtel.com/news/texas-puc-approves-366mw-gas-plant-for-meta-s-el-paso-data-center"
+  "baxtel_elpaso": "Baxtel, Texas PUC approves 366 MW gas plant for Meta's El Paso data center. https://baxtel.com/news/texas-puc-approves-366mw-gas-plant-for-meta-s-el-paso-data-center",
+  "puct_59690_epe": "Public Utility Commission of Texas, Docket No. 59690, El Paso Electric's application of 2026-04-30 for two solar and battery plants (item 3; pages 1 to 200 read on 2026-12-25): Table 1 of the application, the load-forecast testimony with Exhibits ELS-2 and ELS-4, and the resource-planning testimony with Tables EV-3 and EV-4 and Exhibits EV-3 and EV-4. https://interchange.puc.texas.gov/Documents/59690_3_1636687.PDF and https://interchange.puc.texas.gov/Documents/59690_3_1636688.PDF"
  }
 }

@@ -263,6 +263,43 @@ def summary(b):
     return s
 
 
+def shortfall_case():
+    """Stress case [E]: a utility's own filed capacity shortfall falls on the site's grid load of that year (the grade-2 grid part)."""
+    out = {}
+    for sk, s in D["sites"].items():
+        ps = s.get("plan_shortfall")
+        if not ps:
+            continue
+        se = SITES[sk]; site_mw = float(ps["site_mw"])
+        grid_mw = {y: se["split_raw"].get(str(y), 0.0) * se["gm"][y].get("2g", 0.0) * site_mw for y in YEARS}
+        weak_mw = {y: se["split_raw"].get(str(y), 0.0) * (se["gm"][y].get("3", 0.0) + se["gm"][y].get("4", 0.0)) * site_mw for y in YEARS}
+        weak_late = {y: se["split_raw"].get(str(y), 0.0) * site_mw * sum(se["gm"][y].get(k, 0.0) * (1.0 - rate(k, y, "mid")) for k in ("3", "4"))
+                     for y in YEARS}
+        hit_mw = {y: min(float(ps["mw"].get(str(y), 0.0)), grid_mw[y]) for y in YEARS}
+        rows = []
+        for i in D["instruments"]:
+            w = i["sites"].get(sk)
+            if not w:
+                continue
+            assert "years" not in i, i["id"]
+            b, _ = inst_eval(i); lt = late_of(b)
+            amt = i["size_b"] * w
+            late = {y: lt[y]["mid"] + amt * hit_mw[y] / site_mw * rate("2g", y, "mid") for y in YEARS}
+            due = sum(sum(b[y].values()) for y in YEARS)
+            rows.append(dict(id=i["id"], late_mid_b={str(y): hround(lt[y]["mid"], 2) for y in YEARS},
+                             late_b={str(y): hround(v, 2) for y, v in late.items()},
+                             late_2027_2028_b=hround(sum(late.values()), 2), due_2027_2028_b=hround(due, 2),
+                             late_share_of_2027_2028_due=hround(sum(late.values()) / due, 3),
+                             late_mid_share_of_2027_2028_due=hround(sum(lt[y]["mid"] for y in YEARS) / due, 3)))
+        out[sk] = dict(site_mw=hround(site_mw), plan_position_mw=ps.get("position_mw"), shortfall_mw={str(y): ps["mw"].get(str(y), 0) for y in YEARS},
+                       grid_step_mw={str(y): hround(v) for y, v in grid_mw.items()},
+                       shortfall_on_grid_step_mw={str(y): hround(v) for y, v in hit_mw.items()},
+                       weak_step_mw={str(y): hround(v) for y, v in weak_mw.items()},
+                       weak_step_late_mid_mw={str(y): hround(v) for y, v in weak_late.items()},
+                       instruments=rows, basis=ps["basis"])
+    return out
+
+
 tot = groups["all"]
 top = sorted(inst_out, key=lambda x: -(x["late_b"]["2027"]["mid"] + x["late_b"]["2028"]["mid"]))
 dep = CI["idle_chips"]["dep_rate"]
@@ -307,6 +344,7 @@ OUTD = dict(
                                 named_debt_interest_on_late_2027_mid_b=hround(carry[2027], 2),
                                 ratio=hround(carry[2027] / idle27, 3),
                                 basis="The cost of idle chips (depreciation and financing of all chips that wait, supply/credit/out/credit_balance.json, views.base_rates) against one year of interest on the named debt whose power is late."),
+    utility_plan_shortfall=shortfall_case(),
     cross_checks=dict(fluidstack_sites_named_debt_b=hround(flu, 3), epoch_fluidstack_loans_b=15.2,
                       note=("Epoch AI counts about $15.2B of loans by five companies for the Fluidstack / Anthropic campuses. The named debt at the three "
                             "Fluidstack sites in the ledger is part of it; the rest is at sites the ledger does not hold (for example Hut 8 Beacon Point).")),

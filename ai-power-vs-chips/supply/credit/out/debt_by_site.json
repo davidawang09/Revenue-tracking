@@ -266,7 +266,7 @@
    "basis": null
   },
   "el_paso": {
-   "text": "Meta El Paso TX (more than 440 MW in 2027; up to 1 GW by 2029)",
+   "text": "Meta El Paso TX (more than 440 MW by the end of 2027; about 780 MW at the 2028 peak; 1 GW in 2029)",
    "region": "WECC",
    "rows": [],
    "adds_mw": {
@@ -282,8 +282,8 @@
    "gpu_load_mw": null,
    "split": {
     "2027": 0.44,
-    "2028": 0.035,
-    "after_2028": 0.525
+    "2028": 0.339,
+    "after_2028": 0.221
    },
    "grade_mix": {
     "2027": {
@@ -291,10 +291,11 @@
      "3": 0.514
     },
     "2028": {
-     "1": 1.0
+     "1": 0.103,
+     "2g": 0.897
     }
    },
-   "basis": "El Paso Electric's filing for the 366 MW plant (the Texas PUC approved it in December 2026) puts the campus's demand at more than 440 MW by 2027 and possibly 1 GW by 2029; the plant runs islanded, not tied to El Paso Electric's grid, for a 5-year bridge period, and Meta pays its full cost [F2]. The debt is split by those MW [E]: 2027 = 440 of 1,000 MW; 2028 = the plant's last 35 MW of load in the ledger; after 2028 = the rest. In 2027 the plant gives 214 MW of load in the ledger (P1, grade 1, 49% of 440 MW); the other 226 MW has a filed date but no named supply: WECC load with no named site is grade 3 [E]. The part after 2028 has no named power source."
+   "basis": "El Paso Electric's filing for the 366 MW plant (PUC Docket No. 59076; the Texas PUC approved it in December 2026) puts the campus's demand at more than 440 MW by 2027 and possibly 1 GW by 2029; the plant runs islanded, not tied to El Paso Electric's grid, for a bridge period of up to five years, and Meta pays its full cost [F2]. El Paso Electric's testimony of 2026-04-30 in PUC Docket No. 59690 (read on 2026-12-25) gives its plan for the load past the plant [F]: its 2026 forecast, which holds only large loads with signed contracts or agreements, carries Texas large loads of 296 MW at the 2027 summer peak, 927 MW at the 2028 peak and 1,189 MW from 2029, and puts the data center's requirement at 1 GW (440 MW in its 2025 forecast); its Texas loads-and-resources plan of 2026-01-30 has 53 MW of new large load on the system in 2027, 593 MW in 2028 and 1,159 MW from 2029; with the nine projects selected in its 2025 request for proposals (1,632 MW of nameplate: 375 MW of solar, 645 MW of batteries, and 612 MW of gas dated 2029 and 2030 that is still in contract talks), its Texas system is short of accredited capacity by 120 MW in 2027 and 234 MW in 2028 and has 61 to 118 MW to spare in 2029 to 2031. By the totals of that plan, the plant counts as a system resource from 2029, at 318 MW of accredited capacity (the row of new gas generation that the utility owns) [I]. The debt is split by MW [E]: 2027 = 440 of 1,000 MW; by the 2028 peak = 779 MW (the 927 MW times the data center's 1,000 MW share of the 1,189 MW), so 2028 = 339 MW; after 2028 = the rest, 221 MW, which the same forecast dates 2029. In 2027 the plant gives 214 MW of load in the ledger (P1, grade 1, 49% of 440 MW); the other 226 MW has a document with no 2027 date for it (the Texas plan has only 53 MW of new large load on the system at the 2027 peak): grade 3 [E]. In 2028 the plant gives its last 35 MW of load in the ledger (grade 1), and 304 MW comes from the grid under a utility filing with a year and a signed agreement: grade 2, grid [E]."
   },
   "river_bend": {
    "text": "Hut 8 River Bend, West Feliciana Parish LA (Fluidstack / Anthropic; Google backstop)",
@@ -1040,13 +1041,13 @@
     "grade_4": 0.0
    },
    "y2028_b": {
-    "total": 0.43,
+    "total": 4.2,
     "grade_1": 0.43,
-    "grade_2": 0.0,
+    "grade_2": 3.77,
     "grade_3": 0.0,
     "grade_4": 0.0
    },
-   "after_2028_b": 6.51,
+   "after_2028_b": 2.74,
    "unmapped_b": 0.0,
    "late_b": {
     "2027": {
@@ -1056,14 +1057,14 @@
      "backtest": 2.05
     },
     "2028": {
-     "low": 0.09,
+     "low": 0.46,
      "mid": 0.04,
      "high": 0.0,
      "backtest": 0.04
     }
    },
    "late_at_end_2028_b": {
-    "low": 1.26,
+    "low": 1.64,
     "mid": 0.54,
     "high": 0.1,
     "backtest": 0.66
@@ -2001,13 +2002,13 @@
     "grade_4": 4.82
    },
    "y2028_b": {
-    "total": 75.89,
+    "total": 79.66,
     "grade_1": 62.3,
-    "grade_2": 0.0,
+    "grade_2": 3.77,
     "grade_3": 13.59,
     "grade_4": 0.0
    },
-   "after_2028_b": 6.51,
+   "after_2028_b": 2.74,
    "unmapped_b": 1.93,
    "late_b": {
     "2027": {
@@ -2017,7 +2018,7 @@
      "backtest": 12.51
     },
     "2028": {
-     "low": 22.09,
+     "low": 22.47,
      "mid": 13.03,
      "high": 4.76,
      "backtest": 13.71
@@ -2031,14 +2032,14 @@
      "backtest": 0.249
     },
     "2028": {
-     "low": 0.291,
-     "mid": 0.172,
-     "high": 0.063,
-     "backtest": 0.181
+     "low": 0.282,
+     "mid": 0.164,
+     "high": 0.06,
+     "backtest": 0.172
     }
    },
    "late_at_end_2028_b": {
-    "low": 29.92,
+    "low": 30.3,
     "mid": 16.06,
     "high": 5.21,
     "backtest": 17.51
@@ -2051,7 +2052,7 @@
      "backtest": 15.49
     },
     "2028": {
-     "low": 28.61,
+     "low": 28.99,
      "mid": 20.36,
      "high": 12.91,
      "backtest": 21.13
@@ -2063,7 +2064,7 @@
    },
    "grade_1_share_of_due": {
     "2027": 0.783,
-    "2028": 0.821
+    "2028": 0.782
    },
    "on_or_grade_1_share": 0.8,
    "miso_grade_1_b": {
@@ -2082,13 +2083,13 @@
     "grade_4": 4.41
    },
    "y2028_b": {
-    "total": 75.43,
+    "total": 79.2,
     "grade_1": 61.84,
-    "grade_2": 0.0,
+    "grade_2": 3.77,
     "grade_3": 13.59,
     "grade_4": 0.0
    },
-   "after_2028_b": 6.51,
+   "after_2028_b": 2.74,
    "unmapped_b": 0.0,
    "late_b": {
     "2027": {
@@ -2098,7 +2099,7 @@
      "backtest": 9.07
     },
     "2028": {
-     "low": 22.0,
+     "low": 22.37,
      "mid": 12.98,
      "high": 4.76,
      "backtest": 13.67
@@ -2112,14 +2113,14 @@
      "backtest": 0.239
     },
     "2028": {
-     "low": 0.292,
-     "mid": 0.172,
-     "high": 0.063,
-     "backtest": 0.181
+     "low": 0.282,
+     "mid": 0.164,
+     "high": 0.06,
+     "backtest": 0.173
     }
    },
    "late_at_end_2028_b": {
-    "low": 27.74,
+    "low": 28.12,
     "mid": 15.18,
     "high": 5.08,
     "backtest": 16.42
@@ -2132,7 +2133,7 @@
      "backtest": 12.04
     },
     "2028": {
-     "low": 28.52,
+     "low": 28.9,
      "mid": 20.32,
      "high": 12.91,
      "backtest": 21.09
@@ -2144,7 +2145,7 @@
    },
    "grade_1_share_of_due": {
     "2027": 0.81,
-    "2028": 0.82
+    "2028": 0.781
    },
    "on_or_grade_1_share": 0.797,
    "miso_grade_1_b": {
@@ -2326,13 +2327,13 @@
      "grade_4": 0.0
     },
     "y2028_b": {
-     "total": 27.73,
+     "total": 31.5,
      "grade_1": 27.73,
-     "grade_2": 0.0,
+     "grade_2": 3.77,
      "grade_3": 0.0,
      "grade_4": 0.0
     },
-    "after_2028_b": 6.51,
+    "after_2028_b": 2.74,
     "unmapped_b": 0.0,
     "late_b": {
      "2027": {
@@ -2342,7 +2343,7 @@
       "backtest": 2.05
      },
      "2028": {
-      "low": 5.55,
+      "low": 5.92,
       "mid": 2.77,
       "high": 0.0,
       "backtest": 2.47
@@ -2356,14 +2357,14 @@
       "backtest": 0.375
      },
      "2028": {
-      "low": 0.2,
-      "mid": 0.1,
+      "low": 0.188,
+      "mid": 0.088,
       "high": 0.0,
-      "backtest": 0.089
+      "backtest": 0.078
      }
     },
     "late_at_end_2028_b": {
-     "low": 6.72,
+     "low": 7.1,
      "mid": 3.27,
      "high": 0.1,
      "backtest": 3.09
@@ -2376,7 +2377,7 @@
       "backtest": 2.05
      },
      "2028": {
-      "low": 9.49,
+      "low": 9.87,
       "mid": 7.21,
       "high": 4.93,
       "backtest": 6.96
@@ -2388,7 +2389,7 @@
     },
     "grade_1_share_of_due": {
      "2027": 0.486,
-     "2028": 1.0
+     "2028": 0.88
     },
     "on_or_grade_1_share": 0.765,
     "miso_grade_1_b": {
@@ -2777,6 +2778,57 @@
   "named_debt_interest_on_late_2027_mid_b": 0.69,
   "ratio": 0.011,
   "basis": "The cost of idle chips (depreciation and financing of all chips that wait, supply/credit/out/credit_balance.json, views.base_rates) against one year of interest on the named debt whose power is late."
+ },
+ "utility_plan_shortfall": {
+  "el_paso": {
+   "site_mw": 1000,
+   "plan_position_mw": {
+    "2027": -120,
+    "2028": -234,
+    "2029": 61,
+    "2030": 118,
+    "2031": 91,
+    "2032": -30
+   },
+   "shortfall_mw": {
+    "2027": 120,
+    "2028": 234
+   },
+   "grid_step_mw": {
+    "2027": 0,
+    "2028": 304
+   },
+   "shortfall_on_grid_step_mw": {
+    "2027": 0,
+    "2028": 234
+   },
+   "weak_step_mw": {
+    "2027": 226,
+    "2028": 0
+   },
+   "weak_step_late_mid_mw": {
+    "2027": 113,
+    "2028": 0
+   },
+   "instruments": [
+    {
+     "id": "meta_sopaipilla",
+     "late_mid_b": {
+      "2027": 1.67,
+      "2028": 0.04
+     },
+     "late_b": {
+      "2027": 1.67,
+      "2028": 2.94
+     },
+     "late_2027_2028_b": 4.61,
+     "due_2027_2028_b": 9.66,
+     "late_share_of_2027_2028_due": 0.477,
+     "late_mid_share_of_2027_2028_due": 0.177
+    }
+   ],
+   "basis": "El Paso Electric's Table EV-4 (Docket No. 59690, testimony of 2026-04-30): the position of its Texas system in MW of accredited capacity, with its updated load forecast and all nine projects selected in its 2025 request for proposals [F]. The Texas system is short by 120 MW in 2027 and by 234 MW in 2028. The stress case takes the year's shortfall off the site's grid load of that year (grade 2, grid) and counts that part as late [E]. site_mw is the data center's requirement in the utility's 2026 forecast."
+  }
  },
  "cross_checks": {
   "fluidstack_sites_named_debt_b": 8.183,

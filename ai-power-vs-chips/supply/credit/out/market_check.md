@@ -31,7 +31,7 @@ Prices are as reported (Fs) or from company releases (F). Yields, default chance
 | Pair | Leg | Size ($B) | Grade 1 of 2027-28 due | Late at mid rates, of 2027-28 due | Weak, later or unmapped, of size | Market |
 |---|---|---|---|---|---|---|
 | Meta | meta_beignet | 27.3 | 100% | 10% | 0% | El Paso priced at 7.534% (27 July 2026), about 0.4 points over Hyperion (FT); Hyperion at about 96 cents then. |
-|  | meta_sopaipilla | 12.4 | 52% | 29% | 75% |  |
+|  | meta_sopaipilla | 12.4 | 32% | 18% | 45% |  |
 | Meta (offtaker; CoreWeave borrows) | crwv_ddtl4 | 8.5 | 100% | 10% | 0% | DDTL 4 at SOFR + 225 bp (A3; 30 March 2026); DDTL 4.5 at SOFR + 300 bp (A- Fitch, Baa1 Moody's; 14 December 2026). |
 |  | crwv_ddtl45 | 4.3 | 0% | 50% | 76% |  |
 | Oracle (tenant, for OpenAI) | vantage_frontier | 23.25 | 100% | 10% | 0% | Frontier at about SOFR + 250 bp at launch (no later price found); Jupiter quoted 89-91 cents in September 2026, after its permit and pipeline delays (spread at issue not found). |

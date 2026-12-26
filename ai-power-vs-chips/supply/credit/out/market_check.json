@@ -500,22 +500,22 @@
      "price_in_ledger": "about 7.5%",
      "on_by_end_2026_b": 0.0,
      "due_2027_b": 5.46,
-     "due_2028_b": 0.43,
+     "due_2028_b": 4.2,
      "grade_1_2027_2028_b": 3.08,
      "grade_3_4_2027_2028_b": 2.8,
-     "after_2028_b": 6.51,
+     "after_2028_b": 2.74,
      "unmapped_b": 0.0,
      "late_mid_2027_b": 1.67,
      "late_mid_2028_b": 0.04,
      "late_mid_2027_share_of_2027_due": 0.306,
      "late_mid_2027_2028_share_of_size": 0.138,
-     "weak_or_later_share_of_size": 0.751,
-     "grade_1_share_of_2027_2028_due": 0.523,
-     "late_mid_2027_2028_share_of_due": 0.29
+     "weak_or_later_share_of_size": 0.447,
+     "grade_1_share_of_2027_2028_due": 0.319,
+     "late_mid_2027_2028_share_of_due": 0.177
     }
    ],
-   "late_share_gap_pt": 19.0,
-   "weak_share_gap_pt": 75.1
+   "late_share_gap_pt": 7.7,
+   "weak_share_gap_pt": 44.7
   },
   {
    "id": "pair_coreweave_meta",

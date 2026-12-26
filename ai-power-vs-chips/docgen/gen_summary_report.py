@@ -2772,6 +2772,8 @@ def market_block():
     """Reported credit prices against our power map: pairs with one payer, and the names where stress is already priced."""
     pr = {p["id"]: p for p in MC["pairs"]}
     hy, ep = pr["pair_meta"]["map"]
+    eps = _DS["utility_plan_shortfall"]["el_paso"]["instruments"][0]      # stress case: the utility's own shortfall falls on the site's grid load
+    assert eps["id"] == ep["id"]
     d4, d45 = pr["pair_coreweave_meta"]["map"]
     fr, jp = pr["pair_oracle_sites"]["map"]
     bd = {b["id"]: b for b in MC["bonds"]}
@@ -2785,8 +2787,8 @@ def market_block():
     rows = [
         ["Meta SPV bonds: Hyperion ($27.3B) and El Paso ($12.4B)",
          f"Hyperion 6.581% (A+, October 2025), about 96 cents in late July 2026 ({hu(bd['meta_beignet_jul']['ytm_pct'][0], 1)}% to maturity {lb('E')}). El Paso 7.534% (27 July 2026; later near 96 cents), about 0.4 points over Hyperion (FT)",
-         f"Hyperion: {pc(hy['grade_1_share_of_2027_2028_due'])} of its 2027{NDASH}2028 dollars on grade-1 power, {pc(hy['late_mid_2027_2028_share_of_due'])} late at mid rates. El Paso: {pc(ep['grade_1_share_of_2027_2028_due'])} on grade 1, {pc(ep['late_mid_2027_2028_share_of_due'])} late; ${bn(ep['after_2028_b'])}B funds 2029 load with no named power source",
-         "Priced on Meta’s name. Own Hyperion over El Paso"],
+         f"Hyperion: {pc(hy['grade_1_share_of_2027_2028_due'])} of its 2027{NDASH}2028 dollars on grade-1 power, {pc(hy['late_mid_2027_2028_share_of_due'])} late at mid rates. El Paso: {pc(ep['grade_1_share_of_2027_2028_due'])} on grade 1, {pc(ep['late_mid_2027_2028_share_of_due'])} late ({pc(eps['late_share_of_2027_2028_due'])} if El Paso Electric’s own 2028 capacity shortfall falls on this load); ${bn(ep['after_2028_b'])}B funds load that the utility’s forecast dates 2029",
+         f"Priced on Meta’s name. Hyperion is still the cleaner leg, but the gap in our map is now {hu(l_lo)} points of late share at mid rates, so the edge is small"],
         ["CoreWeave GPU loans against its Meta contract: DDTL 4 ($8.5B) and DDTL 4.5 ($4.3B)",
          "SOFR + 225 bp (A3, 30 March 2026); SOFR + 300 bp (A- Fitch, Baa1 Moody’s; 14 December 2026)",
          f"DDTL 4: grade 1; {pc(d4['late_mid_2027_share_of_2027_due'])} of its 2027 draw late. DDTL 4.5: no utility document dated 2027 at the Dalton site; {pc(d45['late_mid_2027_share_of_2027_due'])} of its 2027 draw (${bn(d45['late_mid_2027_b'])}B) late",

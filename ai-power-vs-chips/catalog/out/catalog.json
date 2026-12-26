@@ -2403,7 +2403,7 @@
    "title": "Named AI debt by site and power evidence (2027-2028)",
    "side": "credit",
    "link": "credit, sites",
-   "record": "instrument (22: size, kind, collateral, holder, price, tenant, backstop, sites, label, sources) x site (18 site keys joined to the site ledger) x year and evidence grade; late debt at the low, mid and high base rates and at the back-test rates; sensitivities (the model's MISO cap, Jupiter's outside date)",
+   "record": "instrument (22: size, kind, collateral, holder, price, tenant, backstop, sites, label, sources) x site (18 site keys joined to the site ledger) x year and evidence grade; late debt at the low, mid and high base rates and at the back-test rates; sensitivities (the model's MISO cap, Jupiter's outside date, El Paso Electric's own capacity shortfall)",
    "count": [
     "supply/credit/inputs/debt_by_site.json::instruments",
     "supply/credit/inputs/debt_by_site.json::sites",
@@ -2414,13 +2414,13 @@
     "supply/credit/inputs/debt_by_site.json",
     "supply/credit/out/debt_by_site.json"
    ],
-   "source": "Issuer releases (TeraWulf, Applied Digital, Galaxy, CoreWeave, Apollo, Lambda) and press (Bloomberg, DatacenterDynamics, Fortune, the FT via The Star, Bisnow, Bank of America newsroom, Utility Dive, Baxtel, Blockspace, StorageNewsletter, Kirkland & Ellis, Pulse 2.0) through search snippets; Epoch AI for the cross-check",
-   "source_type": "issuer releases, press",
-   "host": "search snippets; epoch.ai",
+   "source": "Issuer releases (TeraWulf, Applied Digital, Galaxy, CoreWeave, Apollo, Lambda) and press (Bloomberg, DatacenterDynamics, Fortune, the FT via The Star, Bisnow, Bank of America newsroom, Utility Dive, Baxtel, Blockspace, StorageNewsletter, Kirkland & Ellis, Pulse 2.0) through search snippets; Epoch AI for the cross-check; El Paso Electric's application in Texas PUC Docket No. 59690 (filing read) for the El Paso site",
+   "source_type": "issuer releases, press, utility filing",
+   "host": "search snippets; epoch.ai; interchange.puc.texas.gov",
    "access": "session",
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-26",
    "label": "F / F2 / E / I",
-   "gap": "Sizes are facility sizes at closing, not drawn amounts. The split of a loan across a site's years by MW, the CoreWeave fleet mix, the Dalton load and the El Paso split are estimates [E]. Corporate bonds, converts, equity and facilities outside the US are out of scope. Most terms come from press reports, not loan documents (sec.gov is blocked).",
+   "gap": "Sizes are facility sizes at closing, not drawn amounts. The split of a loan across a site's years by MW, the CoreWeave fleet mix, the Dalton load and the El Paso split are estimates [E]. The El Paso filing is of April 2026, before the approval of the 366 MW plant, and its text layer is OCR; the order in Docket No. 59076 was not read. Corporate bonds, converts, equity and facilities outside the US are out of scope. Most terms come from press reports, not loan documents (sec.gov is blocked).",
    "feeds": "reads the site ledger, the on-time base rates and the credit model's idle-chip cost; does not feed the gap model; the twenty-sixth update and the decision page of the main tab; the supply tab's credit section; the summary report",
    "files": [
     {
@@ -2437,11 +2437,11 @@
     }
    ],
    "n_files": 3,
-   "bytes": 104953,
+   "bytes": 112909,
    "record_counts": {
     "supply/credit/inputs/debt_by_site.json::instruments": 22,
     "supply/credit/inputs/debt_by_site.json::sites": 18,
-    "supply/credit/inputs/debt_by_site.json::sources": 32
+    "supply/credit/inputs/debt_by_site.json::sources": 33
    },
    "last_commit": "2026-12-25",
    "access_check": null
@@ -2513,7 +2513,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 117390,
+   "bytes": 117389,
    "record_counts": {
     "supply/credit/inputs/market_prices.json::cds": 7,
     "supply/credit/inputs/market_prices.json::bonds": 7,
