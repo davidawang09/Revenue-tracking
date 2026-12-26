@@ -100,6 +100,77 @@
     },
     "basis": "El Paso Electric's Table EV-4 (Docket No. 59690, testimony of 2026-04-30): the position of its Texas system in MW of accredited capacity, with its updated load forecast and all nine projects selected in its 2025 request for proposals [F]. The Texas system is short by 120 MW in 2027 and by 234 MW in 2028. The stress case takes the year's shortfall off the site's grid load of that year (grade 2, grid) and counts that part as late [E]. site_mw is the data center's requirement in the utility's 2026 forecast."
    },
+   "utility_plan": {
+    "document": "El Paso Electric's application of 2026-04-30 in Texas PUC Docket No. 59690, pages 1 to 200 (read on 2026-12-25); the plant's own case is Docket No. 59076 (not read)",
+    "label": "F",
+    "data_center_requirement_mw": {
+     "forecast_2025": 440,
+     "forecast_2026": 1000
+    },
+    "texas_large_loads_at_peak_mw": {
+     "2026": 19.78,
+     "2027": 296.37,
+     "2028": 926.53,
+     "2029": 1188.92,
+     "2030": 1188.92
+    },
+    "system_large_loads_at_peak_mw": {
+     "2026": 20,
+     "2027": 364,
+     "2028": 1010,
+     "2029": 1272,
+     "2030": 1272
+    },
+    "system_large_loads_at_peak_mw_forecast_2025": {
+     "2025": 10,
+     "2026": 200,
+     "2027": 362,
+     "2028": 484,
+     "2029": 533,
+     "2030": 533
+    },
+    "system_native_peak_mw": {
+     "2025_actual": 2325,
+     "2026": 2434,
+     "2027": 2880,
+     "2028": 3591,
+     "2029": 3904,
+     "2030": 3949
+    },
+    "texas_plan_new_large_load_mw": {
+     "2026": 34,
+     "2027": 53,
+     "2028": 593,
+     "2029": 1159,
+     "2030": 1159
+    },
+    "texas_position_before_selected_resources_mw": {
+     "2027": -193,
+     "2028": -532,
+     "2029": -650,
+     "2030": -753,
+     "2031": -789
+    },
+    "selected_resources_mw": {
+     "solar": 375,
+     "battery": 645,
+     "gas_2029": 450,
+     "gas_2030": 162,
+     "total": 1632,
+     "in_approval_filings": 700,
+     "in_contract_talks": 932
+    },
+    "selected_resources_groups": [
+     {"group": "in approval filings (Felina, Black Mountain, Copperhead; Dockets No. 59585 and 59690)", "solar": 300, "battery": 400, "gas": 0, "in_service": "2027-2028"},
+     {"group": "first group, in contract talks", "solar": 75, "battery": 210, "gas": 0, "in_service": "2028"},
+     {"group": "second group, in contract talks and subject to further evaluation", "solar": 0, "battery": 35, "gas": 612, "in_service": "2028-2030"}
+    ],
+    "plant_in_system_plan": {
+     "from_year": 2029,
+     "accredited_mw": 318
+    },
+    "notes": "Large loads in the forecast are only loads with signed contracts or agreements [F]. The Texas plan is the loads-and-resources table of 2026-01-30 as updated in the testimony; its position with the selected resources is in plan_shortfall.position_mw. The first year of the 318 MW row is read from the totals of the table, because the text layer shifts that cell [I]. All 612 MW of gas and 320 MW of the solar and batteries were in contract talks at the filing date [F]."
+   },
    "sources": ["udive_elpaso", "baxtel_elpaso", "puct_59690_epe"]
   },
   "river_bend": {

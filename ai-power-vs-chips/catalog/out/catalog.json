@@ -2437,13 +2437,13 @@
     }
    ],
    "n_files": 3,
-   "bytes": 112909,
+   "bytes": 115385,
    "record_counts": {
     "supply/credit/inputs/debt_by_site.json::instruments": 22,
     "supply/credit/inputs/debt_by_site.json::sites": 18,
     "supply/credit/inputs/debt_by_site.json::sources": 33
    },
-   "last_commit": "2026-12-25",
+   "last_commit": "2026-12-26",
    "access_check": null
   },
   {
@@ -2521,7 +2521,7 @@
     "supply/credit/inputs/market_prices.json::sources": 34,
     "supply/credit/inputs/gpu_rent_inputs.json::observed": 7
    },
-   "last_commit": "2026-12-25",
+   "last_commit": "2026-12-26",
    "access_check": null
   },
   {
@@ -3107,7 +3107,7 @@
     }
    ],
    "n_files": 7,
-   "bytes": 442158,
+   "bytes": 444633,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 82,
     "rebuild/out/raw_check.json::doc_candidates": 98,
