@@ -4920,9 +4920,11 @@ numbers. A search of the 79 hand-kept inputs and the registry for the old
 credit read finds it only in the entries of this package and in the pair's
 unchanged price text.
 
-The full rebuild check runs on the second interim commit (a worktree of
-73ae975); it was started before the package's commit, and its record goes into
-a follow-up commit. Not re-run: `rebuild/ontime_check.py` (row 155 (i)).
+The full rebuild check ran on the second interim commit (a worktree of 73ae975)
+and ended after the package's commit: 113 of 131 lines run, 18 skipped by rule,
+none failed, a fixed point in 2 passes, 56 minutes. No file changed against the
+tree at the start. Its record is stored in a follow-up commit. Not re-run:
+`rebuild/ontime_check.py` (row 155 (i)).
 
 Files: `supply/credit/inputs/debt_by_site.json` (hand-kept);
 `supply/credit/debt_by_site.py`, `supply/credit/market_check.py` and
