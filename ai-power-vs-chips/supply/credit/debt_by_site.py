@@ -263,6 +263,57 @@ def summary(b):
     return s
 
 
+def alt_grade_case():
+    """Sensitivity [E]: the late debt of a site's instruments if the site's power evidence had the grade mix of `alt_grade_mix`
+    (the reading before a re-grade). With `owner_plan`, a cross-check of the loan's GPU count against the owner's MW."""
+    out = {}
+    for sk, s in D["sites"].items():
+        am = s.get("alt_grade_mix")
+        if not am:
+            continue
+        se = SITES[sk]
+        rows = []
+        for i in D["instruments"]:
+            w = i["sites"].get(sk)
+            if not w:
+                continue
+            assert "years" not in i and abs(w - 1.0) < 1e-9, i["id"]
+            b0, _ = inst_eval(i); lt0 = late_of(b0)
+            b = empty()
+            for y in YEARS:
+                sh = se["split_raw"].get(str(y), 0.0)
+                if not sh:
+                    continue
+                mix = {k: float(v) for k, v in am[str(y)].items()} if str(y) in am else se["gm"][y]
+                assert abs(sum(mix.values()) - 1.0) < 1e-9 and set(mix) <= set(KEYS), (sk, y, mix)
+                for k, v in mix.items():
+                    b[y][k] += i["size_b"] * sh * v
+            lt = late_of(b)
+            due = sum(sum(b0[y].values()) for y in YEARS)
+            assert abs(due - sum(sum(b[y].values()) for y in YEARS)) < 1e-9 and due > 0, i["id"]
+            rows.append(dict(id=i["id"], due_2027_2028_b=hround(due, 2), late_b=r2(lt), late_now_b=r2(lt0),
+                             late_mid_share_of_2027_2028_due=hround(sum(lt[y]["mid"] for y in YEARS) / due, 3),
+                             late_mid_share_of_2027_2028_due_now=hround(sum(lt0[y]["mid"] for y in YEARS) / due, 3)))
+        o = dict(alt_grade_mix=am, grade_mix_now={str(y): {k: hround(v, 4) for k, v in se["gm"][y].items()} for y in YEARS},
+                 instruments=rows, basis=s["alt_basis"])
+        op = s.get("owner_plan")
+        if op:
+            b1 = op["tracker_building_1"]
+            left = op["tenant_contract_mw"] - op["billing_mw_at_2026_09_30"]
+            it_mw = b1["it_mw"] + left
+            gpus = it_mw * b1["gpus"] / float(b1["it_mw"])
+            o["owner_plan_check"] = dict(left_to_deliver_mw=hround(left), site_it_mw=hround(it_mw),
+                                         it_kw_per_gpu_in_building_1=hround(1000.0 * b1["it_mw"] / b1["gpus"], 2),
+                                         gpus_at_that_density=hround(gpus), loan_gpus=op["loan_gpus"],
+                                         it_kw_per_loan_gpu_in_the_rest=hround(1000.0 * left / op["loan_gpus"], 2),
+                                         ratio_to_loan_gpus=hround(gpus / op["loan_gpus"], 3),
+                                         on_share_by_it_mw=hround(b1["it_mw"] / float(it_mw), 3),
+                                         on_share_in_the_split=hround(se["split_raw"].get("on", 0.0), 3),
+                                         owner_date=op["owner_date"], loan_draws_end=op["loan_draws_end"], label=op["label"])
+        out[sk] = o
+    return out
+
+
 def shortfall_case():
     """Stress case [E]: a utility's own filed capacity shortfall falls on the site's grid load of that year (the grade-2 grid part)."""
     out = {}
@@ -345,6 +396,7 @@ OUTD = dict(
                                 ratio=hround(carry[2027] / idle27, 3),
                                 basis="The cost of idle chips (depreciation and financing of all chips that wait, supply/credit/out/credit_balance.json, views.base_rates) against one year of interest on the named debt whose power is late."),
     utility_plan_shortfall=shortfall_case(),
+    alt_grade_case=alt_grade_case(),
     cross_checks=dict(fluidstack_sites_named_debt_b=hround(flu, 3), epoch_fluidstack_loans_b=15.2,
                       note=("Epoch AI counts about $15.2B of loans by five companies for the Fluidstack / Anthropic campuses. The named debt at the three "
                             "Fluidstack sites in the ledger is part of it; the rest is at sites the ledger does not hold (for example Hut 8 Beacon Point).")),

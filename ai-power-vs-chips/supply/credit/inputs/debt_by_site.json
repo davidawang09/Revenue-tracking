@@ -246,17 +246,63 @@
    ]
   },
   "dalton_meta": {
-   "text": "CoreWeave Dalton GA for Meta (about 60,000 GPUs)",
+   "text": "CoreWeave at Core Scientific's Dalton GA campus, for Meta (59,688 GPUs in reports)",
    "region": "SERC",
    "rows": [
     "CoreWeave Dalton 1 & 2"
    ],
    "unnamed_mw": "gpu_load",
-   "gpus": 60000,
+   "gpus": 59688,
    "years_of_unnamed_load": {
     "2027": 1.0
    },
-   "basis": "Secondary reports tie the facility to about 60,000 GPUs at a Dalton GA data center for Meta [F2]. At 2.6-2.97 kW of facility power per B300-class GPU [E] that is about 0.16-0.18 GW. The ledger's Dalton site is 40 MW (on in 2026). The rest is SERC grid load with no named site, taken in 2027 (the facility closed in December 2026 and draws in stages) [E]: SERC has no utility document with a 2027 date, thus grade 3 [E]."
+   "override": {
+    "grade_mix": {
+     "2027": {
+      "1": 1.0
+     }
+    }
+   },
+   "alt_grade_mix": {
+    "2027": {
+     "3": 1.0
+    }
+   },
+   "alt_basis": "The reading before 2026-12-26 [E]: the 2027 part of the load is SERC grid load with no named site and no utility document dated 2027 (grade 3). It stands if the reports that place the loan's GPUs at Core Scientific's Dalton campus are wrong, or if the rest of Dalton is not the loan's 2027 site.",
+   "owner_plan": {
+    "document": "Core Scientific, results for the third quarter of 2026 (2026-11-05), and press reports on the loan (2026-12); search text",
+    "label": "F2",
+    "owner_leased_mw": 1120,
+    "tenant_contract_mw": 590,
+    "billing_mw_at_2026_09_30": 485,
+    "owner_date": "early 2027",
+    "loan_gpus": 59688,
+    "loan_batches": 3,
+    "loan_batch_gpus_about": 20000,
+    "loan_draws_end": "2027-09-30",
+    "loan_maturity": "2032-12",
+    "tracker_building_1": {
+     "it_mw": 28,
+     "power_mw": 40,
+     "gpus": 12750,
+     "on_since": "2026-02"
+    },
+    "campus_gross_mw": {
+     "in_2024_presentation": 195,
+     "planned": 450
+    },
+    "notes": "F2 = search text of the owner's release and of press reports; not read in full. The owner's figures are critical IT load. The first contract option for this capacity gave operations in the second half of 2026 (release of 2024-10-22; it names no site), so the owner's date may have slipped once already [I]. The owner plans 450 MW of gross capacity at Dalton (195 MW in a 2024 presentation, in search text); no chart or script reads these two figures. Building 1 is also a row of the site `coreweave_fleet` (DDTL 4): the 40 MW counts for both loans [E]. If no GPU of the loan is in building 1, the on share is 0 and all $4.3B is due in 2027; the late share of the dollars due does not change [E]."
+   },
+   "basis": "The closing release of 2026-12-14 names neither the customer nor the site [F2, search text]. Reports name both [F2]: the loan funds 59,688 GB300 GPUs for a data center in Dalton GA under a take-or-pay contract with Meta (DatacenterDynamics); the GPUs arrive in three batches of about 20,000, and Meta's payments for a batch start when Meta accepts it (a report that cites Fitch); draws run to 2027-09-30 and the loan matures in December 2032; one report places the project at Core Scientific's Dalton campus. Core Scientific's release for the third quarter of 2026 (2026-11-05; search text) [F2]: it billed for 485 MW at 2026-09-30; 590 MW is leased to CoreWeave; that build ends in early 2027, when the rest of Dalton is delivered. So about 105 MW of critical IT load is left at Dalton [E: 590 - 485]. The tracker has building 1 on since February 2026 (28 MW of IT load, 40 MW of power, about 12,750 GPUs) [F]. Cross-check [I]: the loan's 59,688 GPUs fit the campus on two readings. In the 105 MW that is left they take 1.76 kW of IT load each (a GB300 rack is near 1.8-2.0 kW per GPU [E]); with building 1 (28 + 105 = 133 MW) they take 2.2 kW each, the tracker's own estimate for building 1. So the GPU count matches the owner's MW; it does not tell if building 1 holds the first batch. The split [E]: at 2.6-2.97 kW of facility power per B300-class GPU the load is about 0.16-0.18 GW; 40 MW is on (the ledger's Dalton site, 2026) and the rest is taken in 2027 (the owner's date and the draw window). The grade [E]: the 2027 part is at a named campus with utility service, under a lease, with the owner's date: grade 1 (site and date), as the ledger grades a named grid site with a dated step. Before 2026-12-26 this part was SERC grid load with no named site (grade 3); `alt_grade_mix` keeps that reading as a sensitivity. The site ledger itself is not changed: it has no 2027 step at Dalton, and SERC's unnamed load keeps its grade.",
+   "sources": [
+    "dcd_ddtl45",
+    "baxtel_ddtl45",
+    "neoteo_ddtl45",
+    "corz_q3_2026",
+    "dcf_corz_dalton",
+    "bw_corz_option_2024",
+    "epoch_dalton"
+   ]
   },
   "iren_childress": {
    "text": "IREN Childress TX (Horizon halls for Microsoft)",
@@ -728,17 +774,17 @@
   {
    "id": "crwv_ddtl45",
    "name": "CoreWeave DDTL 4.5",
-   "borrower": "CoreWeave (special-purpose borrower)",
+   "borrower": "CoreWeave Financing DDTL IV-V, LLC",
    "kind": "GPU-backed loan",
    "collateral": "chips",
    "holder": "neocloud",
    "size_b": 4.3,
    "date": "2026-12-14",
-   "price": "SOFR + 300 bp; A- (Fitch), Baa1 (Moody's)",
+   "price": "SOFR + 300 bp; A- (Fitch), Baa1 (Moody's), A (low) (Morningstar DBRS)",
    "rate_pct": null,
    "spread_bp": 300,
-   "term": "not found",
-   "tenant": "an investment-grade customer (Meta in secondary reports)",
+   "term": "due December 2032; draws to 2027-09-30",
+   "tenant": "an investment-grade customer in the release; Meta in reports (take-or-pay; payments start when Meta accepts a batch)",
    "backstop": "none",
    "sites": {
     "dalton_meta": 1.0
@@ -746,9 +792,11 @@
    "label": "F2",
    "sources": [
     "dcd_ddtl45",
-    "pulse2_ddtl45"
+    "pulse2_ddtl45",
+    "baxtel_ddtl45",
+    "neoteo_ddtl45"
    ],
-   "note": "Morgan Stanley and MUFG. Its second investment-grade facility."
+   "note": "Morgan Stanley and MUFG. Its second investment-grade facility. 59,688 GB300 GPUs in three batches of about 20,000 [F2]."
   },
   {
    "id": "xai_valor",
@@ -858,6 +906,12 @@
   "kirkland_crwv": "Kirkland & Ellis, 2026-08, Kirkland advises CoreWeave on $2.6 billion loan facility. https://www.kirkland.com/news/press-release/2026/08/kirkland-advises-coreweave-on-2-6-b-loan-facility-expanding-financing-flexibility",
   "dcd_ddtl45": "DatacenterDynamics, 2026-12, CoreWeave secures further $4.3 billion credit facility for GPU purchases. https://www.datacenterdynamics.com/en/news/coreweave-secures-further-43-billion-credit-facility-for-gpu-purchases/",
   "pulse2_ddtl45": "Pulse 2.0, 2026-12, CoreWeave closes $4.3 billion investment-grade financing facility. https://pulse2.com/coreweave-closes-4-3-billion-investment-grade-financing-facility-to-expand-ai-cloud-infrastructure/",
+  "baxtel_ddtl45": "Baxtel, 2026-12, CoreWeave closes $4.3 billion loan for Meta-backed GPUs in Georgia (search text). https://baxtel.com/news/coreweave-closes-4-3-billion-loan-for-meta-backed-gpus-in-georgia",
+  "neoteo_ddtl45": "Neoteo, 2026-12, CoreWeave's $4.3 billion loan: borrower, draw window and terms (search text). https://www.neoteo.com/en/coreweaves-43-billion-loan-borrower-draw-window-and-terms",
+  "corz_q3_2026": "Core Scientific, 2026-11-05, Core Scientific announces third quarter 2026 results (Business Wire through Morningstar; search text). https://www.morningstar.com/news/business-wire/20261105707046/core-scientific-announces-third-quarter-2026-results",
+  "dcf_corz_dalton": "Data Center Frontier, 2026, Core Scientific starts work on Texas AI data center campus for AMD (search text: the second phase at Dalton is the last CoreWeave site under construction). https://www.datacenterfrontier.com/machine-learning/article/55421340/core-scientific-starts-work-on-texas-ai-data-center-campus-for-amd",
+  "bw_corz_option_2024": "Core Scientific, 2024-10-22, exercise of the final contract option by CoreWeave for about 120 MW (Business Wire; search text). https://www.businesswire.com/news/home/20241022927349/en",
+  "epoch_dalton": "Epoch AI, data-center tracker, CoreWeave Dalton 1 & 2 (page read 2026-12-26; pull of 2026-12-15). https://epoch.ai/data/ai-data-centers/directory/coreweave-dalton-1-2",
   "apollo_valor": "Apollo, 2026-01, Apollo backs $5.4 billion Valor and xAI data center compute infrastructure transaction with $3.5 billion capital solution. https://www.apollo.com/insights-news/pressreleases/2026/01/apollo-backs-5-4-billion-valor-and-xai-data-center-compute-infrastructure-transaction-with-3-5-billion-capital-solution-3214463",
   "iren_gpu": "Blockspace, IREN closes GPU financing for Microsoft AI contract. https://blockspace.media/insight/iren-closes-gpu-financing-microsoft-ai/",
   "lambda_ddtl": "Lambda, Lambda closes $1 billion senior secured fixed-rate financing. https://lambda.ai/blog/lambda-closes-1-billion-senior-secured-fixed-rate-financing",

@@ -556,26 +556,26 @@
      "id": "crwv_ddtl45",
      "name": "CoreWeave DDTL 4.5",
      "size_b": 4.3,
-     "tenant": "an investment-grade customer (Meta in secondary reports)",
-     "price_in_ledger": "SOFR + 300 bp; A- (Fitch), Baa1 (Moody's)",
+     "tenant": "an investment-grade customer in the release; Meta in reports (take-or-pay; payments start when Meta accepts a batch)",
+     "price_in_ledger": "SOFR + 300 bp; A- (Fitch), Baa1 (Moody's), A (low) (Morningstar DBRS)",
      "on_by_end_2026_b": 1.03,
      "due_2027_b": 3.27,
      "due_2028_b": 0.0,
-     "grade_1_2027_2028_b": 0.0,
-     "grade_3_4_2027_2028_b": 3.27,
+     "grade_1_2027_2028_b": 3.27,
+     "grade_3_4_2027_2028_b": 0.0,
      "after_2028_b": 0.0,
      "unmapped_b": 0.0,
-     "late_mid_2027_b": 1.64,
+     "late_mid_2027_b": 0.33,
      "late_mid_2028_b": 0.0,
-     "late_mid_2027_share_of_2027_due": 0.502,
-     "late_mid_2027_2028_share_of_size": 0.381,
-     "weak_or_later_share_of_size": 0.76,
-     "grade_1_share_of_2027_2028_due": 0.0,
-     "late_mid_2027_2028_share_of_due": 0.502
+     "late_mid_2027_share_of_2027_due": 0.101,
+     "late_mid_2027_2028_share_of_size": 0.077,
+     "weak_or_later_share_of_size": 0.0,
+     "grade_1_share_of_2027_2028_due": 1.0,
+     "late_mid_2027_2028_share_of_due": 0.101
     }
    ],
-   "late_share_gap_pt": 40.1,
-   "weak_share_gap_pt": 76.0
+   "late_share_gap_pt": 0.0,
+   "weak_share_gap_pt": 0.0
   },
   {
    "id": "pair_oracle_sites",

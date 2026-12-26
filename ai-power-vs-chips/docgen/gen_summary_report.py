@@ -1690,12 +1690,13 @@ def street_credit():
     pr = {p["id"]: p for p in MC["pairs"]}
     g_lo = pr["pair_meta"]["market_gap_bp"][0] / 100
     g_hi = pr["pair_coreweave_meta"]["market_gap_bp"][1] / 100
-    l_lo, l_hi = pr["pair_meta"]["late_share_gap_pt"], pr["pair_coreweave_meta"]["late_share_gap_pt"]
-    return f"""<p>{lb('I')} <b>Credit prices the payer, not the power.</b></p>
+    l_lo, l_hi = sorted([pr["pair_meta"]["late_share_gap_pt"], pr["pair_coreweave_meta"]["late_share_gap_pt"]])
+    assert l_hi < 10, "a pair with one payer shows a wide gap again: rewrite this item"
+    return f"""<p>{lb('I')} <b>Credit: no gap is left between price and power in the two pairs with one payer.</b></p>
 <ul class="pts">
-<li>At issue, the leg with weak power evidence cost only {hu(g_lo, 1)}{NDASH}{hu(g_hi, 2)} points more in two pairs with one payer (El Paso over Hyperion for Meta; DDTL 4.5 over DDTL 4 for CoreWeave’s Meta contract). Our map puts {hu(l_lo)}{NDASH}{hu(l_hi)} points more of its 2027{NDASH}2028 dollars late {lb('E')}.</li>
+<li>At issue, the second leg cost {hu(g_lo, 1)}{NDASH}{hu(g_hi, 2)} points more in two pairs with one payer (El Paso over Hyperion for Meta; DDTL 4.5 over DDTL 4 for CoreWeave’s Meta contract). With the evidence of 26 December 2026 (El Paso Electric’s filed plan; the owner’s date for the Dalton campus), our map puts only {hu(l_lo)}{NDASH}{hu(l_hi)} points more of its 2027{NDASH}2028 dollars late {lb('E')}. The wider gap in our earlier map came from our own weak grades for the two sites.</li>
 <li>Where trouble is in the news (Project Jupiter, CoreWeave’s unsecured bonds, Oracle’s CDS), the price already carries it, and power data adds nothing.</li>
-<li>The test is a secondary price for El Paso or DDTL 4.5, and their 2027 power dates. <a href="#market">Section 1</a> sets the prices against our map.</li>
+<li>The test now is a slip: the price of El Paso or DDTL 4.5 if a 2027 power date moves. <a href="#market">Section 1</a> sets the prices against our map.</li>
 </ul>"""
 
 
@@ -2775,24 +2776,28 @@ def market_block():
     eps = _DS["utility_plan_shortfall"]["el_paso"]["instruments"][0]      # stress case: the utility's own shortfall falls on the site's grid load
     assert eps["id"] == ep["id"]
     d4, d45 = pr["pair_coreweave_meta"]["map"]
+    a45 = _DS["alt_grade_case"]["dalton_meta"]["instruments"][0]          # sensitivity: the grade before the re-grade of the Dalton site
+    assert a45["id"] == d45["id"]
     fr, jp = pr["pair_oracle_sites"]["map"]
     bd = {b["id"]: b for b in MC["bonds"]}
     cd = {q["id"]: q for q in MC["cds"]}
     orc, neo, dr = MC["oracle"], MC["neoclouds"], MC["drift_2026"]
     g_lo = pr["pair_meta"]["market_gap_bp"][0] / 100
     g_hi = pr["pair_coreweave_meta"]["market_gap_bp"][1] / 100
-    l_lo, l_hi = pr["pair_meta"]["late_share_gap_pt"], pr["pair_coreweave_meta"]["late_share_gap_pt"]
+    l_meta = pr["pair_meta"]["late_share_gap_pt"]
+    l_lo, l_hi = sorted([l_meta, pr["pair_coreweave_meta"]["late_share_gap_pt"]])
+    assert l_hi < 10, "a pair with one payer shows a wide gap again: rewrite this block"
     o = lambda k: ", ".join(pc(orc[k][y]) for y in ("2028", "2029", "2030"))
     cw = [bd["crwv_975_2031_nov24"]["ytm_pct"][0], bd["crwv_975_2031_late_nov"]["ytm_pct"][0]]
     rows = [
         ["Meta SPV bonds: Hyperion ($27.3B) and El Paso ($12.4B)",
          f"Hyperion 6.581% (A+, October 2025), about 96 cents in late July 2026 ({hu(bd['meta_beignet_jul']['ytm_pct'][0], 1)}% to maturity {lb('E')}). El Paso 7.534% (27 July 2026; later near 96 cents), about 0.4 points over Hyperion (FT)",
          f"Hyperion: {pc(hy['grade_1_share_of_2027_2028_due'])} of its 2027{NDASH}2028 dollars on grade-1 power, {pc(hy['late_mid_2027_2028_share_of_due'])} late at mid rates. El Paso: {pc(ep['grade_1_share_of_2027_2028_due'])} on grade 1, {pc(ep['late_mid_2027_2028_share_of_due'])} late ({pc(eps['late_share_of_2027_2028_due'])} if El Paso Electric’s own 2028 capacity shortfall falls on this load); ${bn(ep['after_2028_b'])}B funds load that the utility’s forecast dates 2029",
-         f"Priced on Meta’s name. Hyperion is still the cleaner leg, but the gap in our map is now {hu(l_lo)} points of late share at mid rates, so the edge is small"],
+         f"Priced on Meta’s name. Hyperion is still the cleaner leg, but the gap in our map is now {hu(l_meta)} points of late share at mid rates, so the edge is small"],
         ["CoreWeave GPU loans against its Meta contract: DDTL 4 ($8.5B) and DDTL 4.5 ($4.3B)",
-         "SOFR + 225 bp (A3, 30 March 2026); SOFR + 300 bp (A- Fitch, Baa1 Moody’s; 14 December 2026)",
-         f"DDTL 4: grade 1; {pc(d4['late_mid_2027_share_of_2027_due'])} of its 2027 draw late. DDTL 4.5: no utility document dated 2027 at the Dalton site; {pc(d45['late_mid_2027_share_of_2027_due'])} of its 2027 draw (${bn(d45['late_mid_2027_b'])}B) late",
-         "75 bp is no more than the sector’s widening in 2026. No premium for power. Prefer DDTL 4"],
+         "SOFR + 225 bp (A3, 30 March 2026); SOFR + 300 bp (A- Fitch, Baa1 Moody’s, A (low) Morningstar DBRS; 14 December 2026; due December 2032)",
+         f"DDTL 4: grade 1; {pc(d4['late_mid_2027_share_of_2027_due'])} of its 2027 draw late. DDTL 4.5: grade 1 since 26 December 2026 (press reports place its GPUs at Core Scientific’s Dalton campus, and the owner dates the rest of that campus early 2027 {lb('Fs')}); {pc(d45['late_mid_2027_share_of_2027_due'])} of its 2027 draw (${bn(d45['late_mid_2027_b'])}B) late, or {pc(a45['late_mid_share_of_2027_2028_due'])} (${bn(a45['late_b']['2027']['mid'])}B) if that campus is not the loan’s 2027 site",
+         "No power gap is left in our map. The 75 bp is no more than the sector’s widening in 2026, and the Moody’s rating is one notch lower (Baa1 against A3). No edge from power data"],
         ["Oracle-tenant site loans: Vantage Frontier ($23.25B) and Project Jupiter ($18B)",
          f"Frontier about SOFR + 250 bp at launch; no later price found. Jupiter 89{NDASH}91 cents (FT, 18 September 2026); one sale near 85. Oracle’s force majeure notice could defer the rent by up to three years",
          f"Frontier: grade 1, {pc(fr['late_mid_2027_2028_share_of_due'])} late. Jupiter: {JUP_GRADE}, {pc(jp['late_mid_2027_2028_share_of_due'])} late (${bn(jp['late_mid_2027_b'] + jp['late_mid_2028_b'])}B); first power in 2029",
@@ -2810,12 +2815,12 @@ def market_block():
               colw=["19%", "31%", "31%", "19%"])
     df = dr["apld_new_issue_ytm_pct"]["apld_df1"]
     return f"""
-<h3 id="market">What the credit market prices, against our map (18 December 2026)</h3>
-<p class="note pre">Conviction: medium on the pattern, low on the size of any mispricing (we have not seen the draw terms or the long-stop dates). Prices are as reported {lb('Fs')}; yields, default chances and shares are ours {lb('E')}. Source: <code>supply/credit/out/market_check.json</code>.</p>
-<p><b>The market prices who pays and news of trouble, not missing power evidence.</b> In the two pairs with prices at issue, the leg with weak power evidence cost only {hu(g_lo, 1)}{NDASH}{hu(g_hi, 2)} points more, while our map puts {hu(l_lo)}{NDASH}{hu(l_hi)} points more of its 2027{NDASH}2028 dollars late. Project Jupiter fell only after its permit and pipeline delays reached the press.</p>
+<h3 id="market">What the credit market prices, against our map (prices of 18 December 2026; map of 26 December 2026)</h3>
+<p class="note pre">Conviction: low on the pattern “the market prices news, not missing power evidence” (it now rests on Project Jupiter alone), and low on the size of any mispricing (we have seen few draw terms and no long-stop date). Prices are as reported {lb('Fs')}; yields, default chances and shares are ours {lb('E')}. Source: <code>supply/credit/out/market_check.json</code>.</p>
+<p><b>Price and power evidence now agree in the two pairs with one payer.</b> At issue, the second leg cost {hu(g_lo, 1)}{NDASH}{hu(g_hi, 2)} points more, and our map now puts only {hu(l_lo)}{NDASH}{hu(l_hi)} points more of its 2027{NDASH}2028 dollars late. The wider gap in our earlier map came from our own weak grades for two sites. Filed and reported evidence has replaced both: El Paso Electric’s plan (El Paso) and the owner’s delivery date (Dalton). One case is left where the market moved on news and not on missing documents: Project Jupiter fell only after its permit and pipeline delays reached the press.</p>
 {t}
 <ul>
-<li><b>What to do.</b> In each pair, own the grade-1 leg for a give-up of {hu(g_lo, 1)}{NDASH}{hu(g_hi, 2)} points. For a new deal with an investment-grade payer on a grade-3 site, ask for draws only against energized halls, rent from financial close, or a long-stop date after the site’s realistic power date.</li>
+<li><b>What to do.</b> No pair trade from power data: the gap in our map is {hu(l_lo)}{NDASH}{hu(l_hi)} points. Before a view on one credit, check its site against the owner’s and the utility’s documents: a default grade for unnamed load overstated the risk at both second legs. In DDTL 4.5 the payer’s payments start only when it accepts each batch of GPUs {lb('Fs')}, so read the acceptance terms. For a new deal with an investment-grade payer on a grade-3 site, ask for draws only against energized halls, rent from financial close, or a long-stop date after the site’s realistic power date.</li>
 <li><b>Two questions for every AI credit.</b> When does the payer’s support start: at close, at energization or at the start of the final hall? (Google’s backstop for TeraWulf’s Kentucky campus starts at the final hall {lb('Fs')}.) When can the payer walk away, and what is the collateral worth then?</li>
 <li><b>The sector premium rose for every site.</b> Applied Digital’s new site notes yield {hu(df[0], 1)}{NDASH}{hu(df[1], 1)}% (December) against 7.0% (June), base rates included {lb('E')}; data-center CMBS spreads widened {hu(dr['sasb_data_center_bp'])} bp from June to October {lb('Fs')}. Grade-1 paper now pays more for the same map risk.</li>
 </ul>"""
