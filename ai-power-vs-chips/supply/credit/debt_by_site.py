@@ -6,7 +6,8 @@ sites/out/site_ledger.json), the on-time base rates (sites/inputs/arrival_base_r
 (supply/credit/out/credit_balance.json). For each instrument it gives the dollars by the year its site's power steps (on by the end of
 2026, 2027, 2028) and by the evidence grade of that power (the rules of sites/site_ledger.py), then the part that is late at the low,
 mid and high base rates, and at the back-test rates of named 2025-2026 projects (sites/out/ontime_backtest.json, case "backtest";
-WORKPLAN row 39). Writes supply/credit/out/debt_by_site.json.
+WORKPLAN row 39). Issues that are priced but have no closing on record (the input's `pending` list) are mapped with the same rules and
+written to the output block `pending`; they are in no total. Writes supply/credit/out/debt_by_site.json.
 
 Run from the project folder: python3 -I supply/credit/debt_by_site.py
 """
@@ -95,8 +96,8 @@ def row_mix(name, site, y):
     raise ValueError("supply of %s: %s" % (name, sup))
 
 
-def site_eval(key):
-    s = D["sites"][key]
+def site_eval(key, src=None):
+    s = (D["sites"] if src is None else src)[key]
     adds = {y: 0.0 for y in (2026, 2027, 2028)}
     mix = {y: {} for y in YEARS}
     for name in s["rows"]:
@@ -161,11 +162,11 @@ def empty():
             "miso_g1": {2027: 0.0, 2028: 0.0}, "outside": {2027: 0.0, 2028: 0.0}}
 
 
-def inst_eval(i):
+def inst_eval(i, sites=None):
     assert abs(sum(i["sites"].values()) - 1.0) < 1e-9, i["id"]
     b = empty(); reg = {}
     for sk, w in i["sites"].items():
-        se = SITES[sk]
+        se = (SITES if sites is None else sites)[sk]
         split = {k: float(v) for k, v in i["years"].items()} if "years" in i else se["split_raw"]
         assert abs(sum(split.values()) - 1.0) < 1e-9, (i["id"], sk, split)
         amt = i["size_b"] * w
@@ -366,6 +367,71 @@ def shortfall_case():
     return out
 
 
+def pending_case():
+    """Priced issues with no closing on record [E]: the same map, reported apart and kept out of every total."""
+    PD = D.get("pending")
+    if not PD or not PD.get("instruments"):
+        return {}
+    assert not set(PD["sites"]) & set(D["sites"]), "a pending site key is also a site key"
+    ps = {k: site_eval(k, PD["sites"]) for k in PD["sites"]}
+    both = dict(SITES); both.update(ps)
+    phases = {x["id"]: x for x in load("sites/out/ontime_backtest.json")["phases"]}
+
+    def size(b):
+        return b["on"] + b["after"] + b["unmapped"] + sum(sum(b[y].values()) for y in YEARS)
+    tot = empty(); add(tot, groups["all"]); pend = empty(); reg = dict(regions); hold = {}
+    rows = []; due27_all = 0.0; late27_builder = 0.0
+    for i in PD["instruments"]:
+        assert len(i["sites"]) == 1, i["id"]
+        sk = list(i["sites"])[0]; s = PD["sites"][sk]
+        b, rg = inst_eval(i, both); lt = late_of(b); cp, cb = coupon(i)
+        add(tot, b); add(pend, b)
+        for k, v in rg.items():
+            reg[k] = reg.get(k, 0.0) + v
+        hold[i["holder"]] = hold.get(i["holder"], 0.0) + i["size_b"]
+        row = dict(id=i["id"], name=i["name"], borrower=i["borrower"], kind=i["kind"], collateral=i["collateral"], holder=i["holder"],
+                   size_b=i["size_b"], date=i["date"], price=i["price"], status=i["status"], closing_expected=i["closing_expected"],
+                   tenant=i["tenant"], backstop=i["backstop"], sites=i["sites"], label=i["label"], coupon_pct=cp, coupon_basis=cb,
+                   **show(b), late_b=r2(lt),
+                   late_at_end_2028_b={c: hround(lt[2027][c] * (1.0 - carry_in[c]) + lt[2028][c], 2) for c in CASES})
+        due27 = sum(b[2027].values()); due27_all += due27
+        if s.get("builder") and due27 > 0:                    # the reading at the on-time record of this kind of builder
+            bb = BT_BUILDER[s["builder"]]; rb = bb["posterior"]["mean"]
+            assert abs(b[2027]["1"] - due27) < 1e-9, (i["id"], "the builder reading needs an all-grade-1 year")
+            own = [phases[x] for x in s.get("builder_phases", [])]
+            assert all(x["grade"] == "1" and x["builder"] == s["builder"] for x in own), sk
+            late27_builder += due27 * (1.0 - rb)
+            row["builder_rate_case"] = dict(builder=s["builder"], grade_1_phases=bb["n"], on_time_rate_posterior=hround(rb, 3),
+                                            late_2027_b=hround(due27 * (1.0 - rb), 2), late_share_of_2027_due=hround(1.0 - rb, 3),
+                                            own_grade_1_phases=len(own), own_on_time=hround(sum(x["on_time"] for x in own), 2),
+                                            basis=s["builder_basis"])
+        nm = [n for n in s["rows"] if ROWS[n]["kind"] == "company-dated phase" and ROWS[n]["expected_2027_mw_after_slips"] not in ("", None)]
+        if nm and len(nm) == len(s["rows"]) and due27 > 0:   # the ledger's own expectation for a phase that the company dates
+            e = sum(float(ROWS[n]["expected_2027_mw_after_slips"]) for n in nm); a = sum(mw(n, 2027) for n in nm)
+            assert 0 < e <= a, sk
+            row["ledger_slip_view"] = dict(plan_2027_mw=hround(a), expected_2027_mw_after_slips=hround(e), on_time_share=hround(e / a, 3),
+                                           late_2027_b=hround(due27 * (1.0 - e / a), 2), late_share_of_2027_due=hround(1.0 - e / a, 3),
+                                           basis=("The site ledger's own expectation for this company-dated phase, from the lab-chain ledger's phase "
+                                                  "date and slip range (sites/out/site_ledger.tsv, expected_2027_mw_after_slips) [E]. The map's "
+                                                  "grade-1 rate is the average of its class; a step dated late in the year has less room."))
+        rows.append(row)
+    base = size(groups["all"]); pt = size(pend)
+    hb = {k: dict(now=hround(size(holders[k]) if k in holders else 0.0, 2), with_pending=hround((size(holders[k]) if k in holders else 0.0) + v, 2))
+          for k, v in hold.items()}
+    return dict(about=PD["about"], rule=PD["rule"],
+                sites={k: {kk: vv for kk, vv in v.items() if kk not in ("split_raw", "gm")} for k, v in ps.items()},
+                instruments=rows,
+                pending_totals=dict(instruments=len(rows), **summary(pend)),
+                with_pending=dict(instruments=len(D["instruments"]) + len(rows), **summary(tot),
+                                  by_region_b={k: hround(v, 2) for k, v in sorted(reg.items(), key=lambda x: -x[1])},
+                                  miso_share_of_total=hround(reg.get("MISO", 0.0) / (base + pt), 3),
+                                  miso_share_of_total_now=hround(regions.get("MISO", 0.0) / base, 3),
+                                  holder_total_b=hb),
+                builder_rate_2027=dict(due_2027_b=hround(due27_all, 2), late_2027_b=hround(late27_builder, 2),
+                                       late_share_of_2027_due=hround(late27_builder / due27_all, 3) if due27_all else None,
+                                       basis="The pending issues' 2027 dollars at the back-test's on-time rate of their kind of builder [E]."))
+
+
 tot = groups["all"]
 top = sorted(inst_out, key=lambda x: -(x["late_b"]["2027"]["mid"] + x["late_b"]["2028"]["mid"]))
 dep = CI["idle_chips"]["dep_rate"]
@@ -412,11 +478,14 @@ OUTD = dict(
                                 basis="The cost of idle chips (depreciation and financing of all chips that wait, supply/credit/out/credit_balance.json, views.base_rates) against one year of interest on the named debt whose power is late."),
     utility_plan_shortfall=shortfall_case(),
     alt_grade_case=alt_grade_case(),
+    pending=pending_case(),
     cross_checks=dict(fluidstack_sites_named_debt_b=hround(flu, 3), epoch_fluidstack_loans_b=15.2,
                       note=("Epoch AI counts about $15.2B of loans by five companies for the Fluidstack / Anthropic campuses. The named debt at the three "
                             "Fluidstack sites in the ledger is part of it; the rest is at sites the ledger does not hold (for example Hut 8 Beacon Point).")),
     checks=dict(instruments=len(inst_out), total_b=hround(sum(i["size_b"] for i in D["instruments"]), 3),
-                buckets_b=hround(tot["on"] + tot["after"] + tot["unmapped"] + sum(sum(tot[y].values()) for y in YEARS), 3)),
+                buckets_b=hround(tot["on"] + tot["after"] + tot["unmapped"] + sum(sum(tot[y].values()) for y in YEARS), 3),
+                pending_instruments=len(D.get("pending", {}).get("instruments", [])),
+                pending_total_b=hround(sum(i["size_b"] for i in D.get("pending", {}).get("instruments", [])), 3)),
 )
 assert abs(OUTD["checks"]["total_b"] - OUTD["checks"]["buckets_b"]) < 1e-3
 os.makedirs(os.path.dirname(P(OUT)), exist_ok=True)
@@ -444,3 +513,11 @@ print("compare", OUTD["compare_idle_chip_cost"])
 print("fluidstack", OUTD["cross_checks"]["fluidstack_sites_named_debt_b"], "| MISO cap", OUTD["miso_model_cap"])
 for k, v in SITES.items():
     print("site", k, v["adds_mw"], v["split"], v["grade_mix"])
+PN = OUTD["pending"]
+if PN:
+    for x in PN["instruments"]:
+        print("pending", x["id"], x["size_b"], "27", x["y2027_b"], "28", x["y2028_b"], "late", x["late_b"], x.get("builder_rate_case", {}).get("late_2027_b"),
+              x.get("ledger_slip_view", {}).get("late_2027_b"))
+    WP_ = PN["with_pending"]
+    print("with pending", WP_["instruments"], WP_["total_b"], "27", WP_["y2027_b"]["total"], "28", WP_["y2028_b"]["total"], "late", WP_["late_b"],
+          "| MISO share", WP_["miso_share_of_total_now"], "->", WP_["miso_share_of_total"], "| regions", WP_["by_region_b"], "| holders", WP_["holder_total_b"])

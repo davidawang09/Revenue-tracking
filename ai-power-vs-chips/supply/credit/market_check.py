@@ -211,13 +211,61 @@ unused = sorted(set(M["sources"]) - used)
 checks.append({"check": "no unused sources", "ok": not unused, "value": unused})
 orc = [q for q in cds_rows if q["obligor"] == "Oracle"]
 checks.append({"check": "Oracle CDS-implied chance rises with the spread", "ok": all(orc[i]["pd_5y_risk_neutral"] <= orc[i + 1]["pd_5y_risk_neutral"] for i in range(len(orc) - 1)), "value": [q["pd_5y_risk_neutral"] for q in orc]})
+# ---------- the two site-note issues of December 2026 (WORKPLAN row 45 (e)) [E] ----------
+# Two issues of one month, one region (MISO) and one grade of power evidence in our map; the payer differs.
+TS = {q["id"]: q for q in M["terms"]}["wulf_ky_subsidy"]
+PEND = {x["id"]: x for x in DB.get("pending", {}).get("instruments", [])}
+wk, ad = BY["wulf_ky"], BY["apld_df1"]
+assert wk["maturity"] == ad["maturity"], "the like-for-like gap needs the same maturity range"
+same = [ytm(wk["price"], wk["coupon_pct"], day(wk["settle"]), day(m)) - ytm(ad["price"], ad["coupon_pct"], day(ad["settle"]), day(m))
+        for m in wk["maturity"]]
+iss = [ytm(wk["price"], TS["issuer_pct"], day(wk["settle"]), day(m)) for m in wk["maturity"]]
+assert abs(TS["issuer_pct"] + TS["tenant_pct"] - wk["coupon_pct"]) < 1e-9, "the coupon split must add to the coupon"
+ten_b = TS["size_b"] * TS["tenant_pct"] / 100.0
+rent_b = TS["lease_revenue_b"] / TS["lease_years"]
+
+
+def pend_map(iid):
+    r = PEND[iid]
+    due = r["y2027_b"]["total"] + r["y2028_b"]["total"]
+    o = {"id": iid, "size_b": r["size_b"], "status": r["status"], "due_2027_b": r["y2027_b"]["total"], "due_2028_b": r["y2028_b"]["total"],
+         "grade_1_share_of_2027_2028_due": r3((r["y2027_b"]["grade_1"] + r["y2028_b"]["grade_1"]) / due),
+         "late_mid_2027_2028_share_of_due": r3((r["late_b"]["2027"]["mid"] + r["late_b"]["2028"]["mid"]) / due),
+         "late_2027_share_at_builder_rate": r.get("builder_rate_case", {}).get("late_share_of_2027_due"),
+         "late_2027_share_at_ledger_slip_view": r.get("ledger_slip_view", {}).get("late_share_of_2027_due")}
+    return o
+
+
+new_issues = {
+    "apld_df1_ytm_pct": ad["ytm_pct"], "wulf_ky_ytm_pct": wk["ytm_pct"],
+    "payer_gap_same_maturity_pt": [r2(min(same)), r2(max(same))],
+    "wulf_ky_issuer_cost_pct": [r2(min(iss)), r2(max(iss))],
+    "wulf_ky_coupon_split_pct": {"issuer": TS["issuer_pct"], "tenant": TS["tenant_pct"]},
+    "wulf_ky_tenant_interest_b_per_year": r3(ten_b),
+    "wulf_ky_avg_lease_revenue_b_per_year": r2(rent_b),
+    "wulf_ky_tenant_interest_share_of_avg_lease_revenue": r3(ten_b / rent_b),
+    "wulf_coupon_pct": {"2025-10 (Lake Mariner)": INS["wulf_compute"]["coupon_pct"], "2026-12 (Kentucky)": wk["coupon_pct"]},
+    "wulf_coupon_change_pt": r2(wk["coupon_pct"] - INS["wulf_compute"]["coupon_pct"]),
+    "map": [pend_map("apld_computeco4"), pend_map("wulf_raylan")] if PEND else [],
+    "basis": ("Yields at the issue price [E]; the settlement dates are the expected closings. The gap compares the two issues at the same "
+              "assumed maturity month. The issuer's cost is the yield of the part of the coupon that TeraWulf bears, at the issue price. "
+              "The tenant's part is set against the lease's average yearly revenue (reported total over its years) [E]. Both issues are "
+              "in the pending list of debt_by_site.json until a closing is on record."),
+}
+if PEND:
+    g1 = [x["grade_1_share_of_2027_2028_due"] for x in new_issues["map"]]
+    checks.append({"check": "the two December site-note issues have the same grade of power evidence in our map", "ok": g1[0] == g1[1], "value": g1})
+checks.append({"check": "TeraWulf's Kentucky issue yields more than Applied Digital's Delta Forge 1 issue at the same maturity", "ok": min(same) > 0,
+               "value": new_issues["payer_gap_same_maturity_pt"]})
+
 
 OUTD = {
     "about": "WP22 market check (WORKPLAN row 45). Market prices are Fs/F as given in the input; yields, default chances, shares and gaps are E.",
     "as_of": M["as_of"], "inputs": [IN, "supply/credit/out/debt_by_site.json", "supply/credit/out/credit_balance.json"],
     "cds_basis": M["cds_basis"], "ytm_basis": M["ytm_basis"],
     "cds": cds_rows, "bonds": bond_rows, "yields": M["yields"], "spreads": M["spreads"], "prices": M["prices"], "terms": M["terms"],
-    "pairs": pairs, "oracle": oracle_map, "neoclouds": neo_map, "drift_2026": drift, "checks": checks,
+    "pairs": pairs, "oracle": oracle_map, "neoclouds": neo_map, "drift_2026": drift, "new_issues_dec_2026": new_issues,
+    "new_issues_as_of": M.get("new_issues_as_of"), "checks": checks,
 }
 with open(P(OUT), "w") as f:
     json.dump(OUTD, f, indent=1, ensure_ascii=False)
@@ -256,6 +304,10 @@ L += ["", "## Drift over 2026 [E]", "",
       f"- Applied Digital new-issue yields: " + "; ".join(f"{k} {rng(v, 2, '%')}" for k, v in drift["apld_new_issue_ytm_pct"].items()) + f"; June to December change {rng(drift['apld_change_jun_to_dec_pt'], 2, ' points')}.",
       f"- CoreWeave 5-year CDS: " + ", ".join(f"{k} {v:,} bp" for k, v in drift["coreweave_cds_bp"].items()) + ".",
       f"- GPU-backed loans, payer gap: {drift['gpu_payer_gap_bp'][0]}-{drift['gpu_payer_gap_bp'][1]} bp between no investment-grade customer and an investment-grade offtaker.",
+      "", f"## The two site-note issues of December 2026 [E] (checked on {M.get('new_issues_as_of')})", "",
+      f"- Yield at issue: Applied Digital, Delta Forge 1 {rng(new_issues['apld_df1_ytm_pct'], 2, '%')}; TeraWulf, Kentucky {rng(new_issues['wulf_ky_ytm_pct'], 2, '%')}; gap at the same maturity {rng(new_issues['payer_gap_same_maturity_pt'], 2, ' points')}.",
+      f"- TeraWulf bears {TS['issuer_pct']} points of the coupon (a cost of {rng(new_issues['wulf_ky_issuer_cost_pct'], 2, '%')} at the issue price); the tenant bears {TS['tenant_pct']} points, ${1000 * new_issues['wulf_ky_tenant_interest_b_per_year']:.0f}M a year, {pct(new_issues['wulf_ky_tenant_interest_share_of_avg_lease_revenue'], 1)} of the lease's average yearly revenue.",
+      f"- TeraWulf coupons: " + "; ".join(f"{k} {v}%" for k, v in new_issues["wulf_coupon_pct"].items()) + f"; change {new_issues['wulf_coupon_change_pt']} points.",
       "", "## Checks", ""]
 for c in checks:
     L.append(f"- {'ok' if c['ok'] else 'FAIL'}: {c['check']} ({c['value']})")

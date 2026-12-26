@@ -2911,6 +2911,406 @@
    }
   }
  },
+ "pending": {
+  "about": "Issues that are priced but have no closing on record at the as_of date. They are mapped with the same rules as the instruments above and reported in the output block `pending`. They are in no total. When a closing is found, move the instrument to `instruments` and its site to `sites` (WORKPLAN row 45 (e)).",
+  "rule": "An instrument enters the totals when a closing is on record. Checked on 2026-12-26 (two search batches): no closing statement for the Delta Forge 1 notes (the release expected the closing on or around 2026-12-11); the Raylan Finance notes are expected to close on 2026-12-28.",
+  "sites": {
+   "delta_forge_1": {
+    "text": "Applied Digital Delta Forge 1, Boyce LA (a high investment-grade US hyperscaler)",
+    "region": "MISO",
+    "rows": [],
+    "adds_mw": {
+     "2026": 0,
+     "2027": 0,
+     "2028": 0
+    },
+    "named_adds_mw": {
+     "2026": 0,
+     "2027": 0,
+     "2028": 0
+    },
+    "gpu_load_mw": null,
+    "split": {
+     "2027": 0.5,
+     "2028": 0.5
+    },
+    "grade_mix": {
+     "2027": {
+      "1": 1.0
+     },
+     "2028": {
+      "1": 1.0
+     }
+    },
+    "basis": "The site ledger does not hold this site. It is a named grid site with the owner's date under a signed lease, which the ledger's rule puts in grade 1 [E]. Facts [F2]: a 15-year lease of about $7.5B for 300 MW of critical IT load in two 150 MW buildings (announced 2026-04-23); 430 MW of utility power from Cleco; first operations around mid-2027; about 430 MW by 2028, the largest single customer load in Cleco's history. Reports say that Cleco plans a 10-year purchase of 370 MW from a plant in Texas and a new 756 MW gas plant for the load [F2]: no filing was read. Region: the ledger puts Louisiana's sites in MISO [E]."
+   },
+   "hawesville": {
+    "text": "TeraWulf Justified Data Campus, Hawesville KY (Anthropic; Google support from the final hall)",
+    "region": "MISO",
+    "rows": [
+     "Hawesville, KY"
+    ],
+    "adds_mw": {
+     "2026": 0,
+     "2027": 240,
+     "2028": 240
+    },
+    "named_adds_mw": {
+     "2026": 0,
+     "2027": 240,
+     "2028": 240
+    },
+    "gpu_load_mw": null,
+    "split": {
+     "2027": 0.5,
+     "2028": 0.5
+    },
+    "grade_mix": {
+     "2027": {
+      "1": 1.0
+     },
+     "2028": {
+      "1": 1.0
+     }
+    },
+    "basis": "Ledger row 'Hawesville, KY', a company-dated phase: 240 MW in 2027 and 240 MW in 2028 at the former smelter, grade 1 by the ledger's rule for a named grid site [E]. Facts found on 2026-12-26 [F2]: the Kentucky Public Service Commission approved a retail electric service agreement for up to 482 MW; Anthropic leases about 401 MW for 20 years (about $19B of contracted revenue); first capacity is due in late 2027 and delivery runs to Q2 2028; construction has started and most of the first building's steel is on site."
+   }
+  },
+  "instruments": [
+   {
+    "id": "apld_computeco4",
+    "name": "APLD ComputeCo 4 senior secured notes (Delta Forge 1)",
+    "borrower": "Applied Digital (APLD ComputeCo 4 LLC)",
+    "kind": "site bonds",
+    "collateral": "site",
+    "holder": "miner / colo",
+    "size_b": 1.49,
+    "date": "2026-12-08 (priced)",
+    "price": "8.5%, issued at 95.607",
+    "status": "priced; the release expected the closing on or around 2026-12-11; no closing statement found by 2026-12-26",
+    "closing_expected": "2026-12-11",
+    "tenant": "a high investment-grade US hyperscaler (one report names Meta)",
+    "backstop": "none found; Applied Digital gives a completion guarantee",
+    "sites": {
+     "delta_forge_1": 1.0
+    },
+    "label": "F2",
+    "coupon_pct": 8.5,
+    "coupon_basis": "given",
+    "total_b": 1.49,
+    "on_by_end_2026_b": 0.0,
+    "y2027_b": {
+     "total": 1.49,
+     "grade_1": 1.49,
+     "grade_2": 0.0,
+     "grade_3": 0.0,
+     "grade_4": 0.0
+    },
+    "y2028_b": {
+     "total": 0.0,
+     "grade_1": 0.0,
+     "grade_2": 0.0,
+     "grade_3": 0.0,
+     "grade_4": 0.0
+    },
+    "after_2028_b": 0.0,
+    "unmapped_b": 0.0,
+    "late_b": {
+     "2027": {
+      "low": 0.3,
+      "mid": 0.15,
+      "high": 0.0,
+      "backtest": 0.2
+     },
+     "2028": {
+      "low": 0.0,
+      "mid": 0.0,
+      "high": 0.0,
+      "backtest": 0.0
+     }
+    },
+    "late_at_end_2028_b": {
+     "low": 0.15,
+     "mid": 0.04,
+     "high": 0.0,
+     "backtest": 0.06
+    },
+    "builder_rate_case": {
+     "builder": "miner_neocloud",
+     "grade_1_phases": 13,
+     "on_time_rate_posterior": 0.733,
+     "late_2027_b": 0.4,
+     "late_share_of_2027_due": 0.267,
+     "own_grade_1_phases": 2,
+     "own_on_time": 2,
+     "basis": "Applied Digital is in the back-test's group of miners and neoclouds [E]."
+    }
+   },
+   {
+    "id": "wulf_raylan",
+    "name": "Raylan Finance senior secured notes (Justified Data Campus)",
+    "borrower": "TeraWulf (Raylan Finance LLC)",
+    "kind": "site bonds",
+    "collateral": "site",
+    "holder": "miner / colo",
+    "size_b": 5.25,
+    "date": "2026-12 (priced)",
+    "price": "10.25%, issued at 97.5",
+    "status": "priced; closing expected on 2026-12-28",
+    "closing_expected": "2026-12-28",
+    "tenant": "Anthropic (20-year lease)",
+    "backstop": "Google credit support that starts on the start date of each lease's final hall; one report says that Google does not guarantee the notes; TeraWulf gives completion guarantees",
+    "sites": {
+     "hawesville": 1.0
+    },
+    "label": "F2",
+    "coupon_pct": 10.25,
+    "coupon_basis": "given",
+    "total_b": 5.25,
+    "on_by_end_2026_b": 0.0,
+    "y2027_b": {
+     "total": 2.63,
+     "grade_1": 2.63,
+     "grade_2": 0.0,
+     "grade_3": 0.0,
+     "grade_4": 0.0
+    },
+    "y2028_b": {
+     "total": 2.63,
+     "grade_1": 2.63,
+     "grade_2": 0.0,
+     "grade_3": 0.0,
+     "grade_4": 0.0
+    },
+    "after_2028_b": 0.0,
+    "unmapped_b": 0.0,
+    "late_b": {
+     "2027": {
+      "low": 0.53,
+      "mid": 0.26,
+      "high": 0.0,
+      "backtest": 0.36
+     },
+     "2028": {
+      "low": 0.53,
+      "mid": 0.26,
+      "high": 0.0,
+      "backtest": 0.23
+     }
+    },
+    "late_at_end_2028_b": {
+     "low": 0.79,
+     "mid": 0.34,
+     "high": 0.0,
+     "backtest": 0.34
+    },
+    "builder_rate_case": {
+     "builder": "miner_neocloud",
+     "grade_1_phases": 13,
+     "on_time_rate_posterior": 0.733,
+     "late_2027_b": 0.7,
+     "late_share_of_2027_due": 0.267,
+     "own_grade_1_phases": 4,
+     "own_on_time": 2.15,
+     "basis": "TeraWulf is in the back-test's group of miners and neoclouds [E]."
+    },
+    "ledger_slip_view": {
+     "plan_2027_mw": 240,
+     "expected_2027_mw_after_slips": 96,
+     "on_time_share": 0.4,
+     "late_2027_b": 1.58,
+     "late_share_of_2027_due": 0.6,
+     "basis": "The site ledger's own expectation for this company-dated phase, from the lab-chain ledger's phase date and slip range (sites/out/site_ledger.tsv, expected_2027_mw_after_slips) [E]. The map's grade-1 rate is the average of its class; a step dated late in the year has less room."
+    }
+   }
+  ],
+  "pending_totals": {
+   "instruments": 2,
+   "total_b": 6.74,
+   "on_by_end_2026_b": 0.0,
+   "y2027_b": {
+    "total": 4.12,
+    "grade_1": 4.12,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "y2028_b": {
+    "total": 2.63,
+    "grade_1": 2.63,
+    "grade_2": 0.0,
+    "grade_3": 0.0,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 0.0,
+   "unmapped_b": 0.0,
+   "late_b": {
+    "2027": {
+     "low": 0.82,
+     "mid": 0.41,
+     "high": 0.0,
+     "backtest": 0.56
+    },
+    "2028": {
+     "low": 0.53,
+     "mid": 0.26,
+     "high": 0.0,
+     "backtest": 0.23
+    }
+   },
+   "late_share_of_due": {
+    "2027": {
+     "low": 0.2,
+     "mid": 0.1,
+     "high": 0.0,
+     "backtest": 0.137
+    },
+    "2028": {
+     "low": 0.2,
+     "mid": 0.1,
+     "high": 0.0,
+     "backtest": 0.089
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 0.94,
+    "mid": 0.39,
+    "high": 0.0,
+    "backtest": 0.41
+   },
+   "late_with_model_miso_cap_b": {
+    "2027": {
+     "low": 1.41,
+     "mid": 1.07,
+     "high": 0.74,
+     "backtest": 1.2
+    },
+    "2028": {
+     "low": 0.9,
+     "mid": 0.69,
+     "high": 0.47,
+     "backtest": 0.67
+    }
+   },
+   "late_mid_with_outside_dates_b": {
+    "2027": 0.41,
+    "2028": 0.26
+   },
+   "grade_1_share_of_due": {
+    "2027": 1.0,
+    "2028": 1.0
+   },
+   "on_or_grade_1_share": 1.0,
+   "miso_grade_1_b": {
+    "2027": 4.12,
+    "2028": 2.63
+   }
+  },
+  "with_pending": {
+   "instruments": 24,
+   "total_b": 171.7,
+   "on_by_end_2026_b": 30.43,
+   "y2027_b": {
+    "total": 54.31,
+    "grade_1": 46.68,
+    "grade_2": 0.0,
+    "grade_3": 2.8,
+    "grade_4": 4.82
+   },
+   "y2028_b": {
+    "total": 82.28,
+    "grade_1": 64.92,
+    "grade_2": 3.77,
+    "grade_3": 13.59,
+    "grade_4": 0.0
+   },
+   "after_2028_b": 2.74,
+   "unmapped_b": 1.93,
+   "late_b": {
+    "2027": {
+     "low": 15.01,
+     "mid": 9.2,
+     "high": 3.39,
+     "backtest": 11.56
+    },
+    "2028": {
+     "low": 22.99,
+     "mid": 13.29,
+     "high": 4.76,
+     "backtest": 13.94
+    }
+   },
+   "late_share_of_due": {
+    "2027": {
+     "low": 0.276,
+     "mid": 0.169,
+     "high": 0.062,
+     "backtest": 0.213
+    },
+    "2028": {
+     "low": 0.279,
+     "mid": 0.161,
+     "high": 0.058,
+     "backtest": 0.169
+    }
+   },
+   "late_at_end_2028_b": {
+    "low": 30.5,
+    "mid": 16.05,
+    "high": 5.1,
+    "backtest": 17.45
+   },
+   "late_with_model_miso_cap_b": {
+    "2027": {
+     "low": 18.36,
+     "mid": 12.97,
+     "high": 7.58,
+     "backtest": 15.17
+    },
+    "2028": {
+     "low": 29.89,
+     "mid": 21.05,
+     "high": 13.39,
+     "backtest": 21.8
+    }
+   },
+   "late_mid_with_outside_dates_b": {
+    "2027": 10.75,
+    "2028": 20.08
+   },
+   "grade_1_share_of_due": {
+    "2027": 0.86,
+    "2028": 0.789
+   },
+   "on_or_grade_1_share": 0.827,
+   "miso_grade_1_b": {
+    "2027": 23.42,
+    "2028": 47.76
+   },
+   "by_region_b": {
+    "MISO": 72.13,
+    "ERCOT": 39.43,
+    "WECC": 30.4,
+    "several": 18.73,
+    "SERC": 7.8,
+    "NY/NE": 3.2
+   },
+   "miso_share_of_total": 0.42,
+   "miso_share_of_total_now": 0.396,
+   "holder_total_b": {
+    "miner / colo": {
+     "now": 15.67,
+     "with_pending": 22.41
+    }
+   }
+  },
+  "builder_rate_2027": {
+   "due_2027_b": 4.12,
+   "late_2027_b": 1.1,
+   "late_share_of_2027_due": 0.267,
+   "basis": "The pending issues' 2027 dollars at the back-test's on-time rate of their kind of builder [E]."
+  }
+ },
  "cross_checks": {
   "fluidstack_sites_named_debt_b": 8.183,
   "epoch_fluidstack_loans_b": 15.2,
@@ -2919,6 +3319,8 @@
  "checks": {
   "instruments": 22,
   "total_b": 164.957,
-  "buckets_b": 164.957
+  "buckets_b": 164.957,
+  "pending_instruments": 2,
+  "pending_total_b": 6.74
  }
 }

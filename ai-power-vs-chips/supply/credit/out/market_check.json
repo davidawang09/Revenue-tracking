@@ -211,7 +211,7 @@
    "name": "APLD ComputeCo 4: 8.500% senior secured notes due 2031, $1.49B (Delta Forge 1; a 'high investment-grade' US hyperscaler tenant)",
    "coupon_pct": 8.5,
    "price": 95.607,
-   "settle": "2026-12-15",
+   "settle": "2026-12-11",
    "maturity": [
     "2031-01-15",
     "2031-12-15"
@@ -219,13 +219,40 @@
    "label": "F",
    "sources": [
     "gnw_apld_df1",
-    "cb_apld_df1"
+    "cb_apld_df1",
+    "sec_apld_df1",
+    "brr_apld_df1"
    ],
    "reported_yield_pct": null,
-   "note": "Issue price; priced 8 December 2026. Lease $7.5B over 15 years for 300 MW; first operations mid-2027; one report names Meta. Not in debt_by_site.json yet (its scope needs a closing).",
+   "note": "Issue price; priced 8 December 2026. The release expected the closing on or around 11 December (the settlement date used here; 15 December before); no closing statement was found by 26 December. The notes fund one 150 MW building at Delta Forge 1 (Boyce, Louisiana) and repay a $300M bridge loan. Lease $7.5B over 15 years for 300 MW; first operations mid-2027; one report names Meta. In the pending list of debt_by_site.json until a closing is found.",
    "ytm_pct": [
     9.63,
-    9.83
+    9.82
+   ]
+  },
+  {
+   "id": "wulf_ky",
+   "name": "Raylan Finance (TeraWulf, Hawesville, Kentucky): 10.250% senior secured notes due 2031, $5.25B (Anthropic lease; Google support from the final hall)",
+   "coupon_pct": 10.25,
+   "price": 97.5,
+   "settle": "2026-12-28",
+   "maturity": [
+    "2031-01-15",
+    "2031-12-15"
+   ],
+   "label": "F",
+   "sources": [
+    "fv_wulf_ky",
+    "pw_wulf_ky",
+    "lw_wulf_ky",
+    "tnw_wulf",
+    "cb_wulf"
+   ],
+   "reported_yield_pct": null,
+   "note": "Issue price (company release, December 2026). The settlement date is the expected closing, 28 December 2026. TeraWulf bears 8.5625 points and Anthropic 1.6875 points of the coupon (terms, wulf_ky_subsidy). In the pending list of debt_by_site.json until the closing.",
+   "ytm_pct": [
+    10.91,
+    11.03
    ]
   },
   {
@@ -314,18 +341,6 @@
     "capacity_elpaso"
    ],
    "note": "Priced on 27 July 2026 at a 7.534% yield, about 287.5 bp over 10-year Treasuries; orders about 1.6 times the deal; about 0.4 percentage points over the Hyperion bonds (Financial Times). Traded near 103 on the first day, later near 96 (date not given)."
-  },
-  {
-   "id": "wulf_ky",
-   "name": "Raylan Finance (TeraWulf, Hawesville, Kentucky) senior secured notes due 2031, $5.25B",
-   "date": "2026-12",
-   "yield_pct": null,
-   "label": "Fs",
-   "sources": [
-    "tnw_wulf",
-    "cb_wulf"
-   ],
-   "note": "TeraWulf pays at most about 8.6%; Anthropic pays any yield above that. Market talk of about 10.25% at a 97.5 issue price is not confirmed. Not in debt_by_site.json yet."
   }
  ],
  "spreads": [
@@ -449,10 +464,17 @@
    "id": "wulf_ky_subsidy",
    "what": "Interest on the Raylan Finance notes (TeraWulf, Kentucky).",
    "date": "2026-12",
-   "effect": "TeraWulf pays at most about 8.6%; Anthropic pays any yield above that.",
+   "effect": "Under a letter agreement TeraWulf bears 8.5625 points and Anthropic 1.6875 points of the 10.250% coupon (the first report: TeraWulf pays at most about 8.6% and Anthropic pays any yield above that).",
+   "issuer_pct": 8.5625,
+   "tenant_pct": 1.6875,
+   "size_b": 5.25,
+   "lease_revenue_b": 19.0,
+   "lease_years": 20,
+   "lease_basis": "About $19B of contracted revenue over 20 years (reports of 6 July 2026) [Fs].",
    "label": "Fs",
    "sources": [
-    "tnw_wulf"
+    "tnw_wulf",
+    "pw_wulf_ky"
    ]
   }
  ],
@@ -707,12 +729,12 @@
    ],
    "apld_df1": [
     9.63,
-    9.83
+    9.82
    ]
   },
   "apld_change_jun_to_dec_pt": [
    2.63,
-   2.83
+   2.82
   ],
   "coreweave_cds_bp": {
    "2026-06 (early)": 452,
@@ -724,6 +746,62 @@
    675
   ]
  },
+ "new_issues_dec_2026": {
+  "apld_df1_ytm_pct": [
+   9.63,
+   9.82
+  ],
+  "wulf_ky_ytm_pct": [
+   10.91,
+   11.03
+  ],
+  "payer_gap_same_maturity_pt": [
+   1.2,
+   1.29
+  ],
+  "wulf_ky_issuer_cost_pct": [
+   9.2,
+   9.32
+  ],
+  "wulf_ky_coupon_split_pct": {
+   "issuer": 8.5625,
+   "tenant": 1.6875
+  },
+  "wulf_ky_tenant_interest_b_per_year": 0.089,
+  "wulf_ky_avg_lease_revenue_b_per_year": 0.95,
+  "wulf_ky_tenant_interest_share_of_avg_lease_revenue": 0.093,
+  "wulf_coupon_pct": {
+   "2025-10 (Lake Mariner)": 7.75,
+   "2026-12 (Kentucky)": 10.25
+  },
+  "wulf_coupon_change_pt": 2.5,
+  "map": [
+   {
+    "id": "apld_computeco4",
+    "size_b": 1.49,
+    "status": "priced; the release expected the closing on or around 2026-12-11; no closing statement found by 2026-12-26",
+    "due_2027_b": 1.49,
+    "due_2028_b": 0.0,
+    "grade_1_share_of_2027_2028_due": 1.0,
+    "late_mid_2027_2028_share_of_due": 0.101,
+    "late_2027_share_at_builder_rate": 0.267,
+    "late_2027_share_at_ledger_slip_view": null
+   },
+   {
+    "id": "wulf_raylan",
+    "size_b": 5.25,
+    "status": "priced; closing expected on 2026-12-28",
+    "due_2027_b": 2.63,
+    "due_2028_b": 2.63,
+    "grade_1_share_of_2027_2028_due": 1.0,
+    "late_mid_2027_2028_share_of_due": 0.099,
+    "late_2027_share_at_builder_rate": 0.267,
+    "late_2027_share_at_ledger_slip_view": 0.6
+   }
+  ],
+  "basis": "Yields at the issue price [E]; the settlement dates are the expected closings. The gap compares the two issues at the same assumed maturity month. The issuer's cost is the yield of the part of the coupon that TeraWulf bears, at the issue price. The tenant's part is set against the lease's average yearly revenue (reported total over its years) [E]. Both issues are in the pending list of debt_by_site.json until a closing is on record."
+ },
+ "new_issues_as_of": "2026-12-26",
  "checks": [
   {
    "check": "crwv_975_2031_late_nov: our yield within 0.5 point of the reported 17.9%",
@@ -776,6 +854,22 @@
     0.257,
     0.266,
     0.274
+   ]
+  },
+  {
+   "check": "the two December site-note issues have the same grade of power evidence in our map",
+   "ok": true,
+   "value": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "check": "TeraWulf's Kentucky issue yields more than Applied Digital's Delta Forge 1 issue at the same maturity",
+   "ok": true,
+   "value": [
+    1.2,
+    1.29
    ]
   }
  ]

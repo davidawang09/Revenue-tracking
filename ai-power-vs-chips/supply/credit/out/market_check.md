@@ -23,7 +23,8 @@ Prices are as reported (Fs) or from company releases (F). Yields, default chance
 | Applied Digital ComputeCo 9.25% senior secured notes due December 2030 (CoreWeave tenant) | 97.0 | 2025-11-20 | 10.01-10.02% |
 | Applied Digital 6.75% senior secured notes due 2031 (an investment-grade hyperscaler tenant, Polaris Forge 2) | 98.0 | 2026-03-20 | 7.18-7.25% |
 | Applied Digital 7.0% senior secured notes due 2031 (CoreWeave tenant, fourth building at Polaris Forge 1) | 100.0 | 2026-06-20 | 7.00% |
-| APLD ComputeCo 4: 8.500% senior secured notes due 2031, $1.49B (Delta Forge 1; a 'high investment-grade' US hyperscaler tenant) | 95.607 | 2026-12-15 | 9.63-9.83% |
+| APLD ComputeCo 4: 8.500% senior secured notes due 2031, $1.49B (Delta Forge 1; a 'high investment-grade' US hyperscaler tenant) | 95.607 | 2026-12-11 | 9.63-9.82% |
+| Raylan Finance (TeraWulf, Hawesville, Kentucky): 10.250% senior secured notes due 2031, $5.25B (Anthropic lease; Google support from the final hall) | 97.5 | 2026-12-28 | 10.91-11.03% |
 | Beignet Investor (Meta Hyperion) 6.581% notes due 2049, A+ | 96.0 | 2026-07-28 | 6.93% |
 
 ## Pairs with one payer: price gap against power-evidence gap
@@ -50,9 +51,15 @@ Prices are as reported (Fs) or from company releases (F). Yields, default chance
 ## Drift over 2026 [E]
 
 - Data-center SASB spread: +33 bp from late June to 16 October; premium over other SASB 6 bp, then 28 bp.
-- Applied Digital new-issue yields: apld_cc1 10.01-10.02%; apld_cc2 7.18-7.25%; apld_cc3 7.00%; apld_df1 9.63-9.83%; June to December change 2.63-2.83 points.
+- Applied Digital new-issue yields: apld_cc1 10.01-10.02%; apld_cc2 7.18-7.25%; apld_cc3 7.00%; apld_df1 9.63-9.82%; June to December change 2.63-2.82 points.
 - CoreWeave 5-year CDS: 2026-06 (early) 452 bp, 2026-07 (late) 855 bp, 2026-11 (late) 1,314 bp.
 - GPU-backed loans, payer gap: 575-675 bp between no investment-grade customer and an investment-grade offtaker.
+
+## The two site-note issues of December 2026 [E] (checked on 2026-12-26)
+
+- Yield at issue: Applied Digital, Delta Forge 1 9.63-9.82%; TeraWulf, Kentucky 10.91-11.03%; gap at the same maturity 1.20-1.29 points.
+- TeraWulf bears 8.5625 points of the coupon (a cost of 9.20-9.32% at the issue price); the tenant bears 1.6875 points, $89M a year, 9.3% of the lease's average yearly revenue.
+- TeraWulf coupons: 2025-10 (Lake Mariner) 7.75%; 2026-12 (Kentucky) 10.25%; change 2.5 points.
 
 ## Checks
 
@@ -64,3 +71,5 @@ Prices are as reported (Fs) or from company releases (F). Yields, default chance
 - ok: every source has an https URL ([])
 - ok: no unused sources ([])
 - ok: Oracle CDS-implied chance rises with the spread ([0.257, 0.266, 0.274])
+- ok: the two December site-note issues have the same grade of power evidence in our map ([1.0, 1.0])
+- ok: TeraWulf's Kentucky issue yields more than Applied Digital's Delta Forge 1 issue at the same maturity ([1.2, 1.29])
