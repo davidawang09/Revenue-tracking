@@ -4754,6 +4754,193 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### The site of CoreWeave's DDTL 4.5: the owner's dated Dalton campus (WP140; 2026-12-26)
+
+Result [E]/[I]: the call does not change and no input of the gap model moves. A
+run of the scheduled task took the next due row of the work plan, row 38 (c):
+the site of CoreWeave's DDTL 4.5 ($4.3B). No CoreWeave or Core Scientific
+statement names that site. Press reports and the owner's own delivery date
+place the loan's GPUs at Core Scientific's campus in Dalton, Georgia. The 2027
+part of the loan moves from grade 3 (grid load with no named site) to grade 1
+(a named campus with the owner's date). In the market check, the gap between
+CoreWeave's two loans falls from 40 points of late share to 0. With Meta's pair
+at 8 points since WP139, no pair with one payer shows a wide gap between price
+and power evidence. Our conviction on the pattern "the market prices news, not
+missing power evidence" goes from medium-low to low; it rests on Project
+Jupiter alone.
+
+1. The sources. Two search batches (six searches), all search text [F2]:
+CoreWeave's closing release of 14 December 2026 and press reports on it; Core
+Scientific's release for the third quarter of 2026 (5 November 2026); a 2024
+release on the last contract option. One page was read [F]: the tracker's page
+for the site (Epoch AI; a plain request to an allowed host). The search limit
+of the row (two batches) is used, so no more searching was done for it.
+
+2. What the sources give (stored in the site entry `dalton_meta` of
+`supply/credit/inputs/debt_by_site.json`, keys `owner_plan` and `basis`, and in
+the instrument `crwv_ddtl45`).
+
+| Item | Value | Label |
+|---|---|---|
+| The release of 14 December | $4.3B (commitment $4.347B); SOFR + 300 bp; due December 2032; no customer and no site named | F2 |
+| Ratings | A- (Fitch), Baa1 (Moody's), A (low) (Morningstar DBRS) | F2 |
+| Borrower | CoreWeave Financing DDTL IV-V, LLC | F2 |
+| What the loan funds (press reports) | 59,688 GB300 GPUs for a data center in Dalton GA, for Meta, take-or-pay | F2 |
+| Batches (a report that cites Fitch) | three, of about 20,000 GPUs; Meta's payments for a batch start when Meta accepts it | F2 |
+| Draw window | to 2027-09-30 | F2 |
+| Site in press reports | Dalton GA; one report: Core Scientific's campus | F2 |
+| Core Scientific, Q3 2026 release | 590 MW of critical IT load leased to CoreWeave; billing for 485 MW at 2026-09-30; the build ends in early 2027, when the rest of Dalton is delivered | F2 |
+| Left to deliver at Dalton | 105 MW of critical IT load (590 - 485) | E |
+| The tracker's page | building 1 on since February 2026: 28 MW of IT load, 40 MW of power, about 12,750 GPUs; no later step | F |
+
+3. The cross-check [I] (key `owner_plan_check` of the output). The loan's
+59,688 GPUs fit the campus on two readings. In the 105 MW that is left they
+take 1.76 kW of IT load each; a GB300 rack is near 1.8 to 2.0 kW for each GPU
+[E]. With building 1 (28 + 105 = 133 MW) they take 2.2 kW each, the tracker's
+own density for building 1; at that density the 133 MW holds 60,563 GPUs, 1.015
+times the loan's count. So the count matches the owner's MW. It does not tell
+if building 1 holds the first batch. The tracker's GPU count for building 1 is
+itself an estimate from power.
+
+4. The grade [E] (site `dalton_meta`, key `override.grade_mix`). Before this
+package, the load past the tracker's 40 MW was SERC grid load with no named
+site and no document dated 2027: grade 3, the default for load that the ledger
+cannot name. It is now load at a named campus that already has utility service
+(building 1 runs there), under a lease, with the owner's date: grade 1, as the
+ledger grades a named grid site with a dated step. The GPU count in the input
+goes from 60,000 to 59,688, so the split moves a little: 0.2402 of the loan is
+on by the end of 2026 (0.2389 before) and 0.7598 is due in 2027. The load is
+167 MW (155 to 177) at 2.6 to 2.97 kW of facility power for each GPU: 40 MW on
+and 127 MW in 2027. The old reading stays in the input (`alt_grade_mix`,
+`alt_basis`).
+
+5. What moves in the outputs [E].
+
+| `supply/credit/out/debt_by_site.json` | Before | Now |
+|---|---|---|
+| DDTL 4.5: due in 2027 ($B) and its grade | 3.27, grade 3 | 3.27, grade 1 |
+| DDTL 4.5: late in 2027, low / mid / high / back-test ($B) | 2.13 / 1.64 / 1.15 / 1.96 | 0.65 / 0.33 / 0.0 / 0.45 |
+| DDTL 4.5: late at the end of 2028, the same four ($B) | 1.06 / 0.49 / 0.11 / 0.6 | 0.33 / 0.1 / 0.0 / 0.14 |
+| All named debt due in 2027: grade 1 / grade 3 / grade 4 ($B) | 39.3 / 6.08 / 4.82 | 42.57 / 2.8 / 4.82 |
+| Grade-1 share of the debt due in 2027 | 0.783 | 0.848 |
+| Late debt of 2027, low / mid / high / back-test ($B) | 15.67 / 10.1 / 4.54 / 12.51 | 14.19 / 8.79 / 3.39 / 10.99 |
+| Late share of the debt due in 2027, the same four | 0.312 / 0.201 / 0.09 / 0.249 | 0.283 / 0.175 / 0.068 / 0.219 |
+| Share of all named debt on power that is on or grade 1 | 0.8 | 0.82 |
+| GPU-backed loans: late in 2027 at mid rates ($B) | 2.77 | 1.46 |
+| GPU-backed loans: grade-1 share of the debt due in 2027 | 0.701 | 0.967 |
+| Neoclouds: due in 2027 on grade 1 / grade 3 ($B) | 7.82 / 3.27 | 11.09 / 0.0 |
+| Neoclouds: late in 2027 at mid rates ($B) | 2.42 | 1.11 |
+| One year of interest on the late debt of 2027, mid / back-test ($B) | 0.69 / 0.85 | 0.6 / 0.75 |
+
+| `supply/credit/out/market_check.json`, CoreWeave's pair | Before | Now |
+|---|---|---|
+| DDTL 4.5: late share of its 2027 dollars at mid rates | 0.502 | 0.101 |
+| DDTL 4.5: weak or later share of size | 0.76 | 0.0 |
+| Gap to DDTL 4 in late share (points) | 40.1 | 0.0 |
+| Gap to DDTL 4 in weak share (points) | 76.0 | 0.0 |
+
+The 2028 numbers do not move. The shares 0.175 and 0.283 are stored values; the
+doc shows 0.175 as 17.5% (a share on a rounding edge shows one more decimal).
+
+6. Two other readings, stored by `supply/credit/debt_by_site.py` in the new
+output block `alt_grade_case`. (a) The old grade: if the reports are wrong, or
+the rest of Dalton is not the loan's 2027 site, $1.63B of the 2027 draw is late
+at mid rates (0.5 of it; $1.96B at the back-test rates), as before this
+package. (b) The builder's own rate (`builder_rate_case`): the owner is a miner
+that converts its sites for a neocloud tenant. In the back-test
+(`sites/out/ontime_backtest.json`) that kind of builder brought 0.656 of 13
+grade-1 phases on in their year and the rest within 12 months; the list holds
+this owner's late delivery to CoreWeave at Denton in 2025. The back-test's
+posterior on-time rate for the kind is 0.733 (the raw share blended with the
+mid rate of 0.9 at the weight of six phases). At that rate $0.87B of the 2027
+draw is late (0.267 of it), against $0.33B (0.101) at the mid grade-1 rate. The
+same rate would apply to the fleet behind DDTL 4, so this reading does not open
+the gap between the two loans again [I].
+
+7. What it means [I]. (a) CoreWeave's pair was the last pair with one payer and
+a wide gap in our map: 40 points of late share for 75 bp of spread. Meta's pair
+went from 19 to 8 points in WP139. Both wide gaps came from our default grade
+for load that the ledger could not name, and both closed when we read the
+owner's or the utility's own documents. The earlier text of the market check
+named this risk ("our map is too harsh on weak evidence"). (b) The 75 bp
+between the two loans has causes that need no power story: the sector widened
+between the two closings (AAA data-center CMBS were about 60 bp wider by
+October 2026 than at the end of 2025 [Fs], a stored price of the market check),
+and the Moody's rating is one notch lower (Baa1 against A3). The row of the
+market check now says that the 75 bp is "close to" the sector's widening; it
+said "no more than", which 75 against about 60 does not show. (c) The advice to
+own DDTL 4 over DDTL 4.5 is withdrawn. Hyperion over El Paso keeps little edge.
+Frontier over Jupiter stands, with the news already in Jupiter's price. (d) A
+term to read at the next filing: Meta's payments for a batch start only when
+Meta accepts it, so a late hall delays the cash that services the loan. The
+summary report says all this in its Street item for credit and in its
+market-check section (`docgen/gen_summary_report.py`);
+`supply/credit/market_check.py` gains two description lines and no logic.
+
+8. Cautions. All new facts but the tracker's page are search text. The link
+between the loan and the campus rests on press reports. The owner's date may
+have moved once already: the 2024 option for the last 120 MW of CoreWeave's
+capacity gave operations in the second half of 2026 (that release names no
+site). If no GPU of the loan is in building 1, the on share is 0 and all $4.3B
+is due in 2027; the late share of the dollars due does not change. The tracker
+lists another firm as a possible user of building 1.
+
+9. Not changed. The site ledger: it has no 2027 step at Dalton, so about 127 MW
+of this load is still inside its unnamed SERC grid load (grade 3). A dated step
+for Dalton is a ledger change for a later package, not for a release check. The
+on-time case, the back-test, the reconciliation, the market prices
+(`supply/credit/inputs/market_prices.json`) and the call.
+
+Checks: the two credit scripts ran three times on the changing input
+(`market_check.py` reports no failed check each time). A leaf-by-leaf compare
+with commit 8d5770b: `debt_by_site.json` has 167 changed, new or removed
+leaves; 44 are the new block `alt_grade_case`, and every other one sits on the
+Dalton site, on DDTL 4.5, in the totals that hold it (all, chips, neoclouds),
+in the order of the list of late loans, in the interest lines or in the
+collateral block. `market_check.json` has 12 changed leaves, all in CoreWeave's
+pair. Catalog chain: 73 assets in 431 files, 58 ledger rows, no problems. The
+report PDF has 87 pages, no phone overflow and no console errors; its text
+changes in seven places, all read (the named-debt sentence of the decision
+page, the row of GPU-backed debt, the three parts of the Street item for
+credit, and the head with the table and the advice of the market-check
+section).
+
+Scans on the new exports: the call table has no bad row; the database compare
+shows the 19 known rows; the totals scan gives ok 39, rounding 24, explained
+38, not a sum 27, as before; the chart scan reads 69 charts and 2,366 decimal
+values, finds no value outside its sources and has hits only on the three book
+charts as before (no chart reads the two credit outputs); the edge scan has
+1,276 edge shares in 79 files (1,278 before: three old shares on an edge left,
+and 0.175 is new) and 231 candidate lines, as before; the past-date scan (26
+December) has 96 candidates (94 before; the new ones are the loan's closing
+date). The share-move scan (base 8d5770b; 22 moved shares) ran before the
+commit: its hits with a score of 1.5 or more outside the change log are the new
+texts, before-values in the dated paragraphs of this update, or look-alike
+numbers. A search of the 79 hand-kept inputs and the registry for the old
+credit read finds it only in the entries of this package and in the pair's
+unchanged price text.
+
+The full rebuild check runs on the second interim commit (a worktree of
+73ae975); it was started before the package's commit, and its record goes into
+a follow-up commit. Not re-run: `rebuild/ontime_check.py` (row 155 (i)).
+
+Files: `supply/credit/inputs/debt_by_site.json` (hand-kept);
+`supply/credit/debt_by_site.py`, `supply/credit/market_check.py` and
+`docgen/gen_summary_report.py` (changed);
+`supply/credit/out/debt_by_site.json`, `supply/credit/out/market_check.json`
+and `.md`; the registry, the catalog, the edge-scan record and the summary
+report.
+
+Sources:
+https://www.datacenterdynamics.com/en/news/coreweave-secures-further-43-billion-credit-facility-for-gpu-purchases/ [F2] (search text)
+https://baxtel.com/news/coreweave-closes-4-3-billion-loan-for-meta-backed-gpus-in-georgia [F2] (search text)
+https://pulse2.com/coreweave-closes-4-3-billion-investment-grade-financing-facility-to-expand-ai-cloud-infrastructure/ [F2] (search text)
+https://www.neoteo.com/en/coreweaves-43-billion-loan-borrower-draw-window-and-terms [F2] (search text)
+https://www.morningstar.com/news/business-wire/20261105707046/core-scientific-announces-third-quarter-2026-results [F2] (search text; the owner's release)
+https://www.datacenterfrontier.com/machine-learning/article/55421340/core-scientific-starts-work-on-texas-ai-data-center-campus-for-amd [F2] (search text)
+https://www.businesswire.com/news/home/20241022927349/en [F2] (search text; the 2024 option)
+https://epoch.ai/data/ai-data-centers/directory/coreweave-dalton-1-2 [F] (page read)
+
 ### El Paso Electric's filed plan dates Meta's load past the plant (WP139; 2026-12-26)
 
 Result [E]/[I]: the call does not change and no input of the gap model

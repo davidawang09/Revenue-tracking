@@ -3107,7 +3107,7 @@
     }
    ],
    "n_files": 7,
-   "bytes": 444633,
+   "bytes": 441744,
    "record_counts": {
     "rebuild/out/raw_check.json::flags_by_file": 82,
     "rebuild/out/raw_check.json::doc_candidates": 98,
