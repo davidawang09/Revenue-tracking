@@ -2437,7 +2437,7 @@
     }
    ],
    "n_files": 3,
-   "bytes": 126856,
+   "bytes": 128963,
    "record_counts": {
     "supply/credit/inputs/debt_by_site.json::instruments": 22,
     "supply/credit/inputs/debt_by_site.json::sites": 18,
@@ -2513,7 +2513,7 @@
     }
    ],
    "n_files": 8,
-   "bytes": 117475,
+   "bytes": 117712,
    "record_counts": {
     "supply/credit/inputs/market_prices.json::cds": 7,
     "supply/credit/inputs/market_prices.json::bonds": 7,

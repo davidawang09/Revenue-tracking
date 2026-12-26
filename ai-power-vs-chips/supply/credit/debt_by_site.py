@@ -47,6 +47,7 @@ CASES = ("low", "mid", "high")
 KEYS = ("1", "2g", "2o", "3", "4")                                        # grade 2 splits into grid (2g) and on-site (2o): their rates differ
 RT = RB["rates"]
 BT = load("sites/out/ontime_backtest.json")["case_rates"]                # back-test rates of named 2025-2026 projects (WORKPLAN row 39)
+BT_BUILDER = load("sites/out/ontime_backtest.json")["grade1_by_builder"]        # grade-1 on-time rates by kind of builder (the same back-test)
 CASES = CASES + ("backtest",)
 PCLS = {2027: {r["project"]: r["permit_class"] for r in LJ["evidence_2027"]["onsite_rows"]},
         2028: {r["project"]: r["permit_class_2028"] for r in LJ["evidence_2028"]["onsite_rows"]}}
@@ -310,6 +311,20 @@ def alt_grade_case():
                                          on_share_by_it_mw=hround(b1["it_mw"] / float(it_mw), 3),
                                          on_share_in_the_split=hround(se["split_raw"].get("on", 0.0), 3),
                                          owner_date=op["owner_date"], loan_draws_end=op["loan_draws_end"], label=op["label"])
+            if op.get("builder"):
+                bb = BT_BUILDER[op["builder"]]
+                rb = bb["posterior"]["mean"]                      # grade-1 phases of this kind of builder that came on in their year
+                rws = []
+                for i in D["instruments"]:
+                    if not i["sites"].get(sk):
+                        continue
+                    b0, _ = inst_eval(i)
+                    g1 = b0[2027]["1"]; due = sum(b0[2027].values())
+                    assert due > 0 and abs(g1 - due) < 1e-9, (i["id"], "the builder reading needs an all-grade-1 year")
+                    rws.append(dict(id=i["id"], late_2027_b=hround(g1 * (1.0 - rb), 2), late_share_of_2027_due=hround(1.0 - rb, 3)))
+                o["builder_rate_case"] = dict(builder=op["builder"], grade_1_phases=bb["n"], on_time_share_raw=hround(bb["share_on_time"], 3),
+                                              late_within_12_months_share_raw=hround(bb["share_late_le_12m"], 3),
+                                              on_time_rate_posterior=hround(rb, 3), instruments=rws, basis=op["builder_basis"])
         out[sk] = o
     return out
 

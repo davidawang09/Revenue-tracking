@@ -2778,6 +2778,8 @@ def market_block():
     d4, d45 = pr["pair_coreweave_meta"]["map"]
     a45 = _DS["alt_grade_case"]["dalton_meta"]["instruments"][0]          # sensitivity: the grade before the re-grade of the Dalton site
     assert a45["id"] == d45["id"]
+    b45 = _DS["alt_grade_case"]["dalton_meta"]["builder_rate_case"]            # the back-test's own rate for this kind of builder
+    assert b45["instruments"][0]["id"] == d45["id"]
     fr, jp = pr["pair_oracle_sites"]["map"]
     bd = {b["id"]: b for b in MC["bonds"]}
     cd = {q["id"]: q for q in MC["cds"]}
@@ -2796,7 +2798,7 @@ def market_block():
          f"Priced on Meta’s name. Hyperion is still the cleaner leg, but the gap in our map is now {hu(l_meta)} points of late share at mid rates, so the edge is small"],
         ["CoreWeave GPU loans against its Meta contract: DDTL 4 ($8.5B) and DDTL 4.5 ($4.3B)",
          "SOFR + 225 bp (A3, 30 March 2026); SOFR + 300 bp (A- Fitch, Baa1 Moody’s, A (low) Morningstar DBRS; 14 December 2026; due December 2032)",
-         f"DDTL 4: grade 1; {pc(d4['late_mid_2027_share_of_2027_due'])} of its 2027 draw late. DDTL 4.5: grade 1 since 26 December 2026 (press reports place its GPUs at Core Scientific’s Dalton campus, and the owner dates the rest of that campus early 2027 {lb('Fs')}); {pc(d45['late_mid_2027_share_of_2027_due'])} of its 2027 draw (${bn(d45['late_mid_2027_b'])}B) late, or {pc(a45['late_mid_share_of_2027_2028_due'])} (${bn(a45['late_b']['2027']['mid'])}B) if that campus is not the loan’s 2027 site",
+         f"DDTL 4: grade 1; {pc(d4['late_mid_2027_share_of_2027_due'])} of its 2027 draw late. DDTL 4.5: grade 1 since 26 December 2026 (press reports place its GPUs at Core Scientific’s Dalton campus, and the owner dates the rest of that campus early 2027 {lb('Fs')}); {pc(d45['late_mid_2027_share_of_2027_due'])} of its 2027 draw (${bn(d45['late_mid_2027_b'])}B) late ({pc(b45['instruments'][0]['late_share_of_2027_due'])} at the back-test rate of miners and neoclouds), or {pc(a45['late_mid_share_of_2027_2028_due'])} (${bn(a45['late_b']['2027']['mid'])}B) if that campus is not the loan’s 2027 site",
          "No power gap is left in our map. The 75 bp is no more than the sector’s widening in 2026, and the Moody’s rating is one notch lower (Baa1 against A3). No edge from power data"],
         ["Oracle-tenant site loans: Vantage Frontier ($23.25B) and Project Jupiter ($18B)",
          f"Frontier about SOFR + 250 bp at launch; no later price found. Jupiter 89{NDASH}91 cents (FT, 18 September 2026); one sale near 85. Oracle’s force majeure notice could defer the rent by up to three years",

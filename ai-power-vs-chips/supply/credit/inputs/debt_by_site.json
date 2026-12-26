@@ -272,6 +272,8 @@
    "owner_plan": {
     "document": "Core Scientific, results for the third quarter of 2026 (2026-11-05), and press reports on the loan (2026-12); search text",
     "label": "F2",
+    "builder": "miner_neocloud",
+    "builder_basis": "The owner is a miner that converts its sites for a neocloud tenant: the builder class miner_neocloud of the back-test (sites/inputs/ontime_backtest.json), which holds this owner's late delivery at Denton TX in 2025 [E].",
     "owner_leased_mw": 1120,
     "tenant_contract_mw": 590,
     "billing_mw_at_2026_09_30": 485,

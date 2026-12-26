@@ -6,6 +6,8 @@ by site and power evidence (supply/credit/out/debt_by_site.json, WP15) and the c
 It computes yields to maturity and CDS-implied 5-year default chances [E], joins each market line to our map, and tests one claim
 on three pairs of instruments with one payer each: at issue, the market's price gap between the two legs was small next to the gap
 in their power evidence. Writes supply/credit/out/market_check.json and supply/credit/out/market_check.md.
+Result since 2026-12-26 (WORKPLAN rows 157 and 158): the claim holds for the Oracle-tenant pair only. In the two pairs with one
+payer the gap in our map is now small too, after better evidence on the second leg's site (El Paso; Dalton).
 
 Run from the project folder: python3 -I supply/credit/market_check.py
 """

@@ -2893,6 +2893,21 @@
     "owner_date": "early 2027",
     "loan_draws_end": "2027-09-30",
     "label": "F2"
+   },
+   "builder_rate_case": {
+    "builder": "miner_neocloud",
+    "grade_1_phases": 13,
+    "on_time_share_raw": 0.656,
+    "late_within_12_months_share_raw": 0.344,
+    "on_time_rate_posterior": 0.733,
+    "instruments": [
+     {
+      "id": "crwv_ddtl45",
+      "late_2027_b": 0.87,
+      "late_share_of_2027_due": 0.267
+     }
+    ],
+    "basis": "The owner is a miner that converts its sites for a neocloud tenant: the builder class miner_neocloud of the back-test (sites/inputs/ontime_backtest.json), which holds this owner's late delivery at Denton TX in 2025 [E]."
    }
   }
  },
