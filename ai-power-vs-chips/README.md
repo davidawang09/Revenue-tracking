@@ -4754,6 +4754,181 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### El Paso Electric's filed plan dates Meta's load past the plant (WP139; 2026-12-26)
+
+Result [E]/[I]: the call does not change and no input of the gap model
+moves. A run of the scheduled task took the first due row of the work plan,
+row 38 (b): El Paso Electric's plan for Meta's load past the 366 MW plant.
+The answer is in a filing of the utility itself. Meta's El Paso notes
+($12.4B) move from "more than half funds load with no named power source" to
+"a utility plan with dates and a capacity gap". In the market check, the gap
+between Meta's two bonds falls from 19 to 8 points of late share, and our
+conviction on the pattern there goes from medium to medium-low.
+
+1. The sources. Two search batches (six searches) gave the press reports of
+the approval of 3 December 2026 [F2]: the plant runs islanded from 2027 for
+up to five years, and the reports give no supply plan past it. One result
+named Docket No. 59690 of the Public Utility Commission of Texas. Its filing
+list was opened by that number (no site search), and pages 1 to 200 of
+El Paso Electric's application of 30 April 2026 were read [F]: the
+application, the load-forecast testimony and the resource-planning
+testimony. The application asks for two solar and battery plants; it holds
+the utility's 2026 load forecast and its Texas capacity plan (the
+loads-and-resources table of 30 January 2026, as the testimony updates it).
+The plant's own case is Docket No. 59076 (named in the testimony); its order
+was not read. Limits: the filing is older than the approval of the plant;
+its text layer is OCR, and two cells of the capacity table were read from
+the row totals.
+
+2. What the utility plans [F] (stored in the site entry `el_paso` of
+`supply/credit/inputs/debt_by_site.json`, keys `utility_plan` and
+`plan_shortfall`).
+
+| MW | 2026 | 2027 | 2028 | 2029 | 2030 |
+|---|---|---|---|---|---|
+| Texas large loads at the system peak, 2026 forecast | 20 | 296 | 927 | 1,189 | 1,189 |
+| Large loads on the whole system, 2026 forecast | 20 | 364 | 1,010 | 1,272 | 1,272 |
+| The same in the 2025 forecast | 200 | 362 | 484 | 533 | 533 |
+| New large load on the Texas capacity plan | 34 | 53 | 593 | 1,159 | 1,159 |
+| Peak demand of the whole system (2,325 in 2025) | 2,434 | 2,880 | 3,591 | 3,904 | 3,949 |
+| Texas position before the selected plants | - | -193 | -532 | -650 | -753 |
+| Texas position with all nine selected plants | - | -120 | -234 | +61 | +118 |
+
+The forecast holds only large loads with signed contracts or agreements. It
+puts the data center's requirement at 1 GW (440 MW in the 2025 forecast).
+The utility asked the market for capacity in 2025 and selected nine projects
+with 1,632 MW of nameplate: 375 MW of solar, 645 MW of batteries and 612 MW
+of gas (450 MW for 2029 and 162 MW for 2030). Projects with 700 MW were in
+approval filings (Dockets No. 59585 and 59690). The other 932 MW, with all
+of the gas, was in contract talks at the filing date. The position with the
+selected plants is +91 MW in 2031 and -30 MW in 2032; before them it is
+-789 MW in 2031.
+
+3. Our readings [I]. (a) The plant is outside the capacity plan in 2027 and
+2028 and inside it from 2029, at 318 MW of accredited capacity (the row of
+new gas generation that the utility owns; its first year is read from the
+totals of the table, because the text layer shifts that cell). So the
+utility plans to end the island after about two years; the approval allows
+up to five. (b) In 2027 the forecast has 296 MW of Texas large load and the
+plan has 53 MW of new large load on the system, so about 243 MW rides on the
+plant; the site ledger gives the plant 214 MW of load in 2027. (c) The risk
+did not go away. The system's peak demand grows from 2,325 MW in 2025 to
+3,904 MW in 2029 (68% more). The plan is short in 2027 and 2028 with every
+selected plant in it, and the surplus of 2029 to 2031 needs 612 MW of gas
+that had no contract. The City of El Paso opposed the plant's case in 2026
+[F2], and the gas plants will need approval cases of their own.
+
+4. The new split of the notes [E] (site `el_paso`, key `override`).
+
+| Part of the $12.4B | Before | Now | Rule |
+|---|---|---|---|
+| Funds 2027 load | 44% | 44% | 440 of 1,000 MW (the plant's case: more than 440 MW by 2027) |
+| Funds 2028 load | 3.5% | 33.9% | 779 MW at the 2028 peak less 440 MW = 339 MW |
+| Funds load after 2028 | 52.5% | 22.1% | the rest, 221 MW, dated 2029 in the forecast |
+
+The 779 MW is the 927 MW of Texas large loads at the 2028 peak times the
+data center's share of the full ramp (1,000 of 1,189 MW). Grades: 2027 does
+not change (214 MW on the plant, grade 1; 226 MW with no dated supply,
+grade 3, because the plan has only 53 MW of new large load on the system at
+the 2027 peak and not all of it is the data center's). In 2028 the plant
+gives its last 35 MW of load in the ledger (grade 1), and 304 MW comes from
+the grid under a utility filing with a year and a signed agreement (grade 2,
+grid).
+
+5. What moves in the outputs [E].
+
+| `supply/credit/out/debt_by_site.json` | Before | Now |
+|---|---|---|
+| El Paso notes due in 2028 ($B) | 0.43 | 4.2 (grade 1 0.43, grade 2 3.77) |
+| El Paso notes after 2028 ($B) | 6.51 | 2.74 |
+| All named debt due in 2028 ($B) | 75.89 | 79.66 |
+| Grade-1 share of the debt due in 2028 | 0.821 | 0.782 |
+| Late share of the debt due in 2028: mid, back-test | 0.172, 0.181 | 0.164, 0.172 |
+| The same: low, high | 0.291, 0.063 | 0.282, 0.06 |
+| Late debt of 2028 at the low rates ($B) | 22.09 | 22.47 |
+| Late debt at mid rates, 2027 and 2028 ($B) | 10.1, 13.03 | 10.1, 13.03 |
+
+| `supply/credit/out/market_check.json`, Meta's pair | Before | Now |
+|---|---|---|
+| El Paso: grade-1 share of its 2027-2028 dollars | 0.523 | 0.319 |
+| El Paso: late share at mid rates | 0.29 | 0.177 |
+| El Paso: weak or later share of size | 0.751 | 0.447 |
+| Gap to Hyperion in late share (points) | 19.0 | 7.7 |
+
+The 2027 numbers do not move, and the share of all named debt on power that
+is on or grade 1 stays 0.8. The mid rate takes grade-2 grid load as on time
+(0.9 in the low case). That is generous for a utility whose own plan is
+short. So `supply/credit/debt_by_site.py` now writes a stress case
+(`utility_plan_shortfall`): the 2028 shortfall of 234 MW falls on the 304 MW
+grid step of that year. Then $2.94B of the notes is late in 2028 and 0.477
+of their 2027-2028 dollars ($4.61B of $9.66B), against 0.177 at mid rates;
+the gap to Hyperion (0.1) is then 38 points. In 2027 the mid rate already
+puts 113 MW of the 226 MW grade-3 step late, about the utility's own 2027
+shortfall of 120 MW.
+
+6. What it means [I]. The filing was public on 30 April 2026 and the notes
+priced on 27 July 2026, so the market could price with it: the 19 points
+were a gap in our map, not in the market's. The pattern of the market check
+(the market prices the payer, not the power) now rests on CoreWeave's pair
+(40 points for 75 bp) and on Jupiter's fall after the news. Hyperion stays
+the cleaner leg, with little edge. The row of the market check in the
+summary report (`docgen/gen_summary_report.py`) says this and gives the
+stress case.
+
+7. Not changed. The site ledger: its western grid evidence stays undated
+(the plan's 53 MW on the system in 2027 is small, and part of it is other
+customers). The permit file's note on the plant. The on-time case, the
+reconciliation and the call.
+
+Checks: the two credit scripts and the report ran on the new input
+(`market_check.py` reports no failed check). A leaf-by-leaf compare with
+commit 848ae9b: `debt_by_site.json` has 40 changed numbers (3 on the site, 5
+on the instrument, 32 in the totals that hold it), 2 changed texts and 28
+new leaves (the stress block and one grade key); `market_check.json` has 7
+changed numbers, all in Meta's pair. The plan data (`utility_plan`) went
+into the input after the first interim commit; the two scripts ran again and
+their outputs did not change. Catalog chain: 73 assets in 431 files, 58
+ledger rows, no problems. The report PDF has 87 pages, no phone overflow and
+no console errors; its page changes in two places (the range of the pairs,
+now 8-40 points, and the row of Meta's pair).
+Scans on the new exports: the call table has no bad row; the database
+compare shows the 19 known rows; the totals scan gives ok 39, rounding 24,
+explained 38, not a sum 27 (ok 37 and explained 37 before: the new tables
+add two right sums and one explained total); the chart scan reads 69 charts
+and 2,366 decimal values, finds no value outside its sources and has hits
+only on the three book charts as before (no chart reads the two credit
+outputs); the edge scan has 1,278 edge shares in 79 files (1,280 before: the
+two old split values of the notes were on an edge) and 231 candidate lines,
+as before; its record changes in line numbers and in look-alike lines; the
+past-date scan (26 December) has 94 candidates, as before. The stale scan
+(the rule of row 156 (d)) on nine hand-kept inputs and the registry finds
+only look-alike numbers, and a search for the old wording finds it only in
+history sections.
+The full rebuild check was started on the first interim commit (f00e5ba) and
+was still running when this section was written; its record follows in a
+later commit. Not re-run: `rebuild/ontime_check.py` (row 155 (i)).
+
+Files: `supply/credit/inputs/debt_by_site.json` (hand-kept);
+`supply/credit/debt_by_site.py` and `docgen/gen_summary_report.py`
+(changed); `supply/credit/out/debt_by_site.json`,
+`supply/credit/out/market_check.json` and `.md`; the registry, the catalog,
+the edge-scan record and the summary report.
+
+Sources:
+https://interchange.puc.texas.gov/Documents/59690_3_1636687.PDF [F] (filing read; pages 1-100 of the application)
+https://interchange.puc.texas.gov/Documents/59690_3_1636688.PDF [F] (filing read; pages 101-200)
+https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59690&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending [F] (the docket's filing list)
+https://www.epelectric.com/el-paso-electric/uploads/59690-epes-copperhead-and-black-mountain-ccn-petition-attachment-a-1.pdf [F2] (search text; it named the docket)
+https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/ [F2] (search text)
+https://www.argusmedia.com/en/news-and-insights/latest-market-news/2810465-meta-funds-el-paso-nat-gas-plant-as-interim-power-fix [F2] (search text)
+https://www.bicmagazine.com/departments/AI-Infrastructure/texas-regulators-approve-el-paso-electrics-mccloud-generation-facility/ [F2] (search text)
+https://baxtel.com/news/texas-puc-approves-366mw-gas-plant-for-meta-s-el-paso-data-center [F2] (search text)
+https://www.texastribune.org/2026/01/26/texas-el-paso-meta-data-center-natural-gas-power-plant/ [F2] (search text)
+https://www.elpasotexas.gov/assets/Press-Releases/2026.06.18-NEWS-RELEASE_City-Opposes-Proposed-McCloud-Generation-CCN-Cites-Deficient-Analysis-and-Risks-to-Ratepayers.pdf [F2] (search text)
+https://www.elpasotexas.gov/assets/Press-Releases/2026.07.07-NEWS-RELEASE_City-Continues-Advocacy-for-Ratepayer-Protections-as-McCloud-Generation-Case-Heads-to-Hearing.pdf [F2] (search text)
+https://newprojectmedia.com/?p=15945 [F2] (search text; the utility's capacity need in New Mexico)
+https://www.epelectric.com/el-paso-electric/uploads/2026_epe_system_expansion_plan_2027-2036.pdf (a lead from search text; not read)
+
 ### Goldman's US note: the unit holds; database texts follow the ledger (WP138; 2026-12-25)
 
 Result [E]/[I]: the call does not change and no number moves. A run of the
