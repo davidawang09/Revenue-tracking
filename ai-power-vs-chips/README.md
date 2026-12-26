@@ -4904,9 +4904,21 @@ past-date scan (26 December) has 94 candidates, as before. The stale scan
 (the rule of row 156 (d)) on nine hand-kept inputs and the registry finds
 only look-alike numbers, and a search for the old wording finds it only in
 history sections.
-The full rebuild check was started on the first interim commit (f00e5ba) and
-was still running when this section was written; its record follows in a
-later commit. Not re-run: `rebuild/ontime_check.py` (row 155 (i)).
+The full rebuild check ran on the first interim commit (a worktree of
+f00e5ba) and ended after the package's commit: 113 of 131 lines run, 18
+skipped by rule, none failed, a fixed point in 2 passes, 79 minutes. One
+file changed, the catalog, in two last-commit dates; no number changed. Its
+record is stored in a follow-up commit. Not re-run:
+`rebuild/ontime_check.py` (row 155 (i)).
+After the package's commit, the share-move scan (base 848ae9b) found one
+more stale share in the doc: the back-test paragraph of the supply tab
+still gave 18% for the late share of the debt due in 2028. It now gives 17%
+(stored 0.172). The scan's other scored hits are look-alike numbers, lines
+of the change log, or before-values in the dated paragraphs of this update.
+The lesson: run `docgen/share_move_scan.py` in every package that moves
+stored shares, before its commit. The scans were run again on the last
+exports after these edits: the call table, the database compare and the
+totals, edge and past-date scans give the same results as above.
 
 Files: `supply/credit/inputs/debt_by_site.json` (hand-kept);
 `supply/credit/debt_by_site.py` and `docgen/gen_summary_report.py`

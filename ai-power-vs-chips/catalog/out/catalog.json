@@ -2900,7 +2900,7 @@
    "source_type": "model output",
    "host": "none",
    "access": "open",
-   "as_of": "2026-12-25",
+   "as_of": "2026-12-26",
    "label": "F",
    "feeds": "the README run order; the stale-output fixes of WP102; the check after each workstream",
    "gap": "A child process's own reads are not traced (only the repo files named in its arguments count), and the catalog's size reads come from the registry, so a script that reads a file it opens by another route could be missed. It checks that the outputs follow the inputs, not that the inputs are right.",
@@ -2927,7 +2927,7 @@
     }
    ],
    "n_files": 5,
-   "bytes": 235232,
+   "bytes": 229602,
    "record_counts": {
     "rebuild/out/rebuild_check.json::steps": 131,
     "rebuild/out/rebuild_check.json::loops": 3,
