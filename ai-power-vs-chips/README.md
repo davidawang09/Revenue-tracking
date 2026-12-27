@@ -4754,6 +4754,223 @@ https://www.nysrc.org/wp-content/uploads/2026/04/NYSRC-LLWG-4-Att.-9-FERC-Denies
 https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9977/20261109%20er27-454-000.pdf [F] .
 The plain downloads are kept in `data/wp35_flex/` (not in git).
 
+### Two priced site-note issues wait for a closing: a pending list in the named-debt map (WP141; 2026-12-26)
+
+Result [E]/[I]: the call does not change and no input of the gap model moves. A
+run of the scheduled task took the next due row of the work plan, row 45 (e):
+fold Applied Digital's Delta Forge 1 notes and TeraWulf's Kentucky notes into
+the named-debt map once a closing is found. Two search batches gave the terms
+of both issues and a closing for neither. The map's rule is that an instrument
+enters the totals when a closing is on record, so the totals stay (22
+instruments, $164.96B) and the base output has no changed leaf. The two issues
+($6.74B) are now in a pending list: mapped with the same rules, reported apart,
+in no total. Both sites are in MISO and both are grade 1 by the ledger's rule.
+The Kentucky notes yield 1.2 to 1.3 points more than the Delta Forge 1 notes
+for the same power grade in our map, so the gap goes with the payer and the
+deal, not with power evidence [I].
+
+1. The sources. Two search batches (six searches), all search text [F2]; no
+page was fetched. They are the two pricing releases (Applied Digital, 8
+December 2026; TeraWulf, December 2026), two law-firm notes on the Kentucky
+notes, and press reports on the two campuses and on the utility's supply for
+the Louisiana site. The search limit of the row (two batches) is used. A later
+run may search once for the closings.
+
+2. What the sources give (stored in the `pending` block of
+`supply/credit/inputs/debt_by_site.json` and in
+`supply/credit/inputs/market_prices.json`).
+
+| Item | Delta Forge 1 notes | Kentucky notes | Label |
+|---|---|---|---|
+| Issuer | APLD ComputeCo 4 LLC (Applied Digital) | Raylan Finance LLC (TeraWulf) | F2 |
+| Size, coupon, price | $1.49B; 8.500%; 95.607; due 2031 | $5.25B; 10.250%; 97.500; due 2031 | F2 |
+| Closing | expected on or around 2026-12-11; no statement found by 2026-12-26 | expected on 2026-12-28 | F2 |
+| What the notes fund | one 150 MW building; repayment of a $300M bridge loan of 2026-11-20 | part of three buildings under the Anthropic lease | F2 |
+| Site | Boyce, Louisiana | Hawesville, Kentucky (a former smelter) | F2 |
+| Tenant | a high investment-grade US hyperscaler (one report names Meta); 15-year lease, about $7.5B, 300 MW of IT load in two buildings | Anthropic; 20-year lease, about $19B, about 401 MW | F2 |
+| Support | a completion guarantee from Applied Digital; three subsidiaries guarantee the notes | completion guarantees from TeraWulf; Google's support starts on the start date of each lease's final hall; one report: Google does not guarantee the notes | F2 |
+| Coupon split | none | TeraWulf 8.5625 points, Anthropic 1.6875 points (a letter agreement) | F2 |
+| Power | 430 MW of utility power from Cleco; reports of a 10-year purchase of 370 MW and a new 756 MW gas plant (no filing read) | a retail electric service agreement for up to 482 MW, approved by the Kentucky commission | F2 |
+| Dates | first operations around mid-2027; about 430 MW by 2028 | first capacity in late 2027; delivery to Q2 2028 | F2 |
+
+3. The rule and the decision [E]. The map holds facility sizes at closing. Its
+input now states the rule (`pending.rule`): an instrument enters the totals
+when a closing is on record. On the day of the check the first issue was 15
+days past its expected closing with no statement found, and the second was two
+days before its expected closing. A missing statement is weak evidence that the
+first issue did not close: issuers often report a closing only in a filing, and
+sec.gov cannot be read from here. So the pending list is a bookkeeping state,
+not a doubt about the deals. `supply/credit/debt_by_site.py` evaluates the
+pending list with the functions of the base map (`pending_case()`) and writes
+the output block `pending`; no base total reads it.
+
+4. The sites in our map [E]. Hawesville is in the site ledger as a
+company-dated phase (240 MW in 2027, 240 MW in 2028; MISO; grid), so the
+dollars of the Kentucky notes split in two equal parts and both years are grade
+1. Delta Forge 1 is not in the ledger. The pending list gives it grade 1 by the
+ledger's rule for a named grid site with an owner's date under a signed lease,
+and the region MISO, where the ledger puts its Louisiana sites. The notes fund
+the first building, so all their dollars are due in 2027.
+
+5. The pending numbers [E] (output block `pending` of
+`supply/credit/out/debt_by_site.json`; $B; the four values are the low, mid and
+high base rates and the back-test rates).
+
+| Item | Delta Forge 1 notes | Kentucky notes | Both |
+|---|---|---|---|
+| Size | 1.49 | 5.25 | 6.74 |
+| Due in 2027 (all grade 1) | 1.49 | 2.63 | 4.12 |
+| Due in 2028 (all grade 1) | 0.0 | 2.63 | 2.63 |
+| Late in 2027, low / mid / high / back-test | 0.3 / 0.15 / 0.0 / 0.2 | 0.53 / 0.26 / 0.0 / 0.36 | 0.82 / 0.41 / 0.0 / 0.56 |
+| Late in 2028, the same four | 0.0 / 0.0 / 0.0 / 0.0 | 0.53 / 0.26 / 0.0 / 0.23 | 0.53 / 0.26 / 0.0 / 0.23 |
+| Late at the end of 2028, the same four | 0.15 / 0.04 / 0.0 / 0.06 | 0.79 / 0.34 / 0.0 / 0.34 | 0.94 / 0.39 / 0.0 / 0.41 |
+| Late in 2027 at the builder's record | 0.4 | 0.7 | 1.1 |
+| Late in 2027 at the ledger's slip view | - | 1.58 | - |
+
+Each value is rounded once from its raw value, so a sum of shown parts can
+differ from the stored total by 0.01: the Kentucky notes split into two parts
+of $2.625B that both show as 2.63, and the low-rate late debt of 2027 is 0.3
+and 0.53 against a total of 0.82.
+
+| The map | In the totals now | With the pending issues |
+|---|---|---|
+| Instruments | 22 | 24 |
+| Total | 164.96 | 171.7 |
+| Due in 2027: all / grade 1 / grade 3 / grade 4 | 50.19 / 42.57 / 2.8 / 4.82 | 54.31 / 46.68 / 2.8 / 4.82 |
+| Due in 2028: all / grade 1 / grade 2 / grade 3 | 79.66 / 62.3 / 3.77 / 13.59 | 82.28 / 64.92 / 3.77 / 13.59 |
+| Late in 2027, low / mid / high / back-test | 14.19 / 8.79 / 3.39 / 10.99 | 15.01 / 9.2 / 3.39 / 11.56 |
+| Late share of the debt due in 2027, the same four | 0.283 / 0.175 / 0.068 / 0.219 | 0.276 / 0.169 / 0.062 / 0.213 |
+| Late in 2028, the same four | 22.47 / 13.03 / 4.76 / 13.71 | 22.99 / 13.29 / 4.76 / 13.94 |
+| Late share of the debt due in 2028, the same four | 0.282 / 0.164 / 0.06 / 0.172 | 0.279 / 0.161 / 0.058 / 0.169 |
+| Late at the end of 2028, the same four | 29.56 / 15.66 / 5.1 / 17.05 | 30.5 / 16.05 / 5.1 / 17.45 |
+| Late in 2027 with the model's MISO cap, the same four | 16.95 / 11.9 / 6.84 / 13.97 | 18.36 / 12.97 / 7.58 / 15.17 |
+| Grade-1 share of the debt due in 2027 / 2028 | 0.848 / 0.782 | 0.86 / 0.789 |
+| Share of the debt on power that is on or grade 1 | 0.82 | 0.827 |
+| MISO: $B; share of the total | 65.39; 0.396 | 72.13; 0.42 |
+| Miners and colocation firms | 15.67 | 22.41 |
+
+The late shares fall a little with the pending issues because all their dollars
+are grade 1. MISO's share of the named debt rises from 0.396 to 0.42. Both
+sites are in MISO, where the map's stored sensitivity lets 82% of the named MW
+arrive (the gap model's regional number): under it $1.07B of the pending 2027
+dollars is late at mid rates (0.41 without it) and $0.69B of the 2028 dollars
+(0.26).
+
+6. Two harder readings for 2027 [E]. (a) The builder's record
+(`builder_rate_case`, `builder_rate_2027`): the back-test's posterior on-time
+rate for miners and neoclouds is 0.733 over 13 grade-1 phases
+(`sites/out/ontime_backtest.json`). At that rate $1.1B of the $4.12B due in
+2027 is late (0.267). Applied Digital's own two grade-1 phases in the back-test
+came on in their year; TeraWulf's four at Lake Mariner score 2.15 of 4. (b) The
+step date (`ledger_slip_view`): the company dates the first 240 MW at
+Hawesville to late 2027, and the site ledger's own expectation after slips is
+96 MW inside the year (0.4). At that view $1.58B of the notes' 2027 half is
+late (0.6). The base map uses class rates and not this view; row 159 (m) keeps
+the difference as an open model step.
+
+7. The prices [E] (`supply/credit/inputs/market_prices.json`; output block
+`new_issues_dec_2026` of `supply/credit/market_check.py`). The price file had
+the Kentucky pricing as market talk; the company's release confirms 10.250% at
+97.500, so the entry moves from the reported yields to the bonds (8 bonds, 39
+sources). The yield at issue is 10.91 to 11.03% for the Kentucky notes and 9.63
+to 9.82% for the Delta Forge 1 notes: 1.2 to 1.29 points apart at the same
+maturity month (the sources give the year 2031 and no month). TeraWulf bears
+8.5625 points of the coupon, a cost of 9.2 to 9.32% at the issue price.
+Anthropic bears 1.6875 points: $0.089B a year, 0.093 of the lease's average
+yearly revenue ($0.95B: the reported $19B over 20 years). TeraWulf's coupon on
+its Lake Mariner notes of October 2025 was 7.75%, 2.5 points less. One stored
+date was an assumption and is corrected: the Delta Forge 1 entry used
+2026-12-15 as its closing date, and the release gives 2026-12-11. The high end
+of its yield moves from 9.83 to 9.82, and the June-to-December change of
+Applied Digital's new-issue yields from 2.63-2.83 to 2.63-2.82 points; the
+shown ranges (9.6-9.8% and 2.6-2.8 points) do not move.
+
+8. What it means [I]. (a) A closing will add $6.74B to the map, all of it in
+MISO and all of it due in 2027 and 2028. (b) Two issues of one month, one
+region and one power grade in our map price 1.2 to 1.3 points apart. The gap
+goes with the payer and the deal: Anthropic, with Google's support only from
+the final hall, against a high investment-grade hyperscaler, in a deal 3.5
+times as large. It is one more case of the market pricing the payer. It does
+not test whether the market misses power evidence, so our conviction on that
+pattern stays low. (c) The tenant bears part of the coupon, so the cost of
+credit for a lab's site passes to the lab: one more sign that money is tight
+for the lab chain. (d) The first Kentucky phase needs care: it is dated late in
+2027, the ledger's slip view expects 0.4 of it inside the year, and the support
+of the stronger payer starts only at the final hall. The summary report says
+this in two bullets of its market-check section
+(`docgen/gen_summary_report.py`).
+
+9. Cautions. All terms are search text; the releases themselves were not read.
+The site ledger does not hold Delta Forge 1, and no filing on Cleco's supply
+was read. The Kentucky split by year follows the ledger's two equal phases; the
+reports give three buildings from late 2027 to Q2 2028, so the 2027 part could
+be nearer one third. The yields use the expected closing dates and an unknown
+maturity month. The lease revenue behind the tenant's share is a reported
+total. One source gives the Kentucky size and the coupon split in other units;
+the company's release and the two law-firm notes agree with each other and are
+used.
+
+10. Not changed. The base map (no leaf of the base output moved), the site
+ledger, the on-time case, the back-test, the reconciliation and the call. Row
+45 (e) stays open in substance: the fold-in of the two issues into the base map
+waits for a closing on record (row 159 (k)).
+
+Checks: the two credit scripts ran twice with the same output, byte for byte
+(one checksum over the three output files in both runs), and the outputs equal
+the committed ones. `market_check.py` reports no failed check (10 checks, two
+of them new). A leaf-by-leaf compare with commit 48956f9: `debt_by_site.json`
+has no changed and no removed leaf and 255 new leaves, all in the block
+`pending` and in `checks`. In `market_check.json` the changed values are the
+Delta Forge 1 closing date with its note and the high end of its yield, the
+same yield in `drift_2026` with the June-to-December change, the text of the
+coupon term with its new fields, the move of the Kentucky entry from `yields`
+to `bonds`, and the new block. Catalog chain: 73 assets in 431 files, 58 ledger
+rows, no problems. The report PDF has 87 pages, no phone overflow and no
+console errors; its text changes in one place, the two bullets of the
+market-check section, both read.
+
+Scans on the new exports: the call table has no bad row; the database compare
+shows the 19 known rows; the totals scan gives ok 39, rounding 24, explained
+38, not a sum 27, as before; the chart scan reads 69 charts and 2,366 decimal
+values, finds no value outside its sources and has hits only on the three book
+charts as before (no chart reads the two credit outputs); the edge scan has
+1,276 edge shares in 79 files and 231 candidate lines, as before (its record
+changes in line numbers only); the share-move scan (base 48956f9) ran before
+the commit and finds no stored share that moved; the past-date scan (27
+December) has 110 candidates (96 on 26 December): the new ones are texts dated
+26 December, which the later scan date brings into its window, the pricing date
+of 8 December and the expected closing of 11 December, which the texts give as
+past events. A search of the exports, the report, the hand-kept inputs and the
+registry for the replaced texts finds them only in dated history and in the
+coupon term's note on the first report.
+
+No full rebuild check in this package: two leaf scripts and the report
+generator changed, and nothing else reads the two credit outputs. The weekly
+rebuild check and `rebuild/ontime_check.py` are due from 2026-12-29 12:00 UTC
+(row 155 (i)).
+
+Files: `supply/credit/inputs/debt_by_site.json` and
+`supply/credit/inputs/market_prices.json` (hand-kept);
+`supply/credit/debt_by_site.py`, `supply/credit/market_check.py` and
+`docgen/gen_summary_report.py` (changed);
+`supply/credit/out/debt_by_site.json`, `supply/credit/out/market_check.json`
+and `.md`; the registry, the catalog, the edge-scan record and the summary
+report.
+
+Sources:
+https://www.globenewswire.com/news-release/2026/12/08/3417805/0/en/index.html [F2] (search text; Applied Digital's pricing release)
+https://www.sec.gov/Archives/edgar/data/0001144879/000149315226055870/ex99-1.htm [F2] (search text; the same release as a filing exhibit)
+https://www.blackridgeresearch.com/news-releases/applied-digital-moves-to-raise-usd-1-49-billion-in-senior-secured-notes-for-150-mw-delta-forge-1-data-center [F2] (search text)
+https://www.opportunitylouisiana.gov/news/central-louisiana-secures-3-6-billion-applied-digital-ai-factory-campus [F2] (search text)
+https://www.datacenterfrontier.com/hyperscale/article/55373280/300-mw-hyperscaler-lease-validates-applied-digitals-ai-infrastructure-financing-model [F2] (search text)
+https://www.datacenterdynamics.com/en/news/cleco-to-construct-756mw-natural-gas-plant-to-serve-applied-digitals-data-center-in-rapides-parish-louisiana-report/ [F2] (search text)
+https://finviz.com/news/434473/terawulf-inc-announces-pricing-of-525-billion-of-senior-secured-notes-to-finance-justified-data-campus [F2] (search text; TeraWulf's pricing release)
+https://www.paulweiss.com/insights/client-news/terawulf-prices-notes-offering-to-finance-kentucky-data-campus [F2] (search text)
+https://www.lw.com/en/news/2026/12/latham-watkins-advises-on-terawulf-inc-senior-secured-notes-offering [F2] (search text)
+https://constructionreviewonline.com/terawulfs-482-mw-justified-data-campus-clears-key-power-hurdle-in-kentucky/2/ [F2] (search text)
+https://www.commercialsearch.com/news/anthropic-to-occupy-401-mw-kentucky-data-center-campus/ [F2] (search text)
+https://www.datacenterdynamics.com/en/news/terawulf-starts-construction-at-kentucky-data-center-campus/ [F2] (search text)
+
 ### The site of CoreWeave's DDTL 4.5: the owner's dated Dalton campus (WP140; 2026-12-26)
 
 Result [E]/[I]: the call does not change and no input of the gap model moves. A
