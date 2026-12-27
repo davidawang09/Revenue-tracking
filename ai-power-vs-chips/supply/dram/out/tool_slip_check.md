@@ -26,20 +26,20 @@ The 2027-2028 memory prices are TrendForce-guide paths (inputs) and do not respo
 | HBM first, adds lost | 0.775 / 0.733 | -20.0% | 0.74 / 0.69 | 1.23 / 1.35 | 1.71 / 1.58 | 2680 |
 | HBM first, adds a year late | 0.719 / 0.585 | -25.5% | 0.66 / 0.49 | 1.13 / 1.05 | 1.66 / 1.44 | 3075 |
 
-## Micron (price 678.07; hurdle 10% a year)
+## Micron (price 760.19; hurdle 10% a year)
 
 | Case | EPS FY2029 / FY2030 (base) | Return, base: k0 / kept | Return, four worlds: k0 / kept | Share of FY2030 rent that must last for 10% (base) | Value at 10%, base: k0 / kept | Group at 10% (base) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Model as stored | 151.5 / 151.6 | 4.6% / 46.8% | 10.1% / 55.8% | 7.3% | 610 / 1544 | only if rent lasts |
-| HBM held, adds lost | 170.3 / 181.1 | 6.45% / 53.5% | 14.0% / 67.8% | 3.9% | 633 / 1784 | only if rent lasts |
-| HBM held, adds a year late | 167.6 / 160.2 | 5.7% / 49.2% | 12.8% / 61.8% | 5.4% | 624 / 1622 | only if rent lasts |
-| HBM first, adds lost | 171.9 / 182.7 | 6.6% / 53.9% | 15.3% / 70.6% | 3.7% | 635 / 1797 | only if rent lasts |
-| HBM first, adds a year late | 168.1 / 160.8 | 5.8% / 49.3% | 12.85% / 61.9% | 5.4% | 624 / 1627 | only if rent lasts |
+| Model as stored | 151.5 / 151.6 | -0.7% / 40.6% | 4.5% / 49.2% | 16.1% | 610 / 1544 | only if rent lasts |
+| HBM held, adds lost | 170.3 / 181.1 | 1.0% / 47.1% | 8.2% / 60.9% | 11.1% | 633 / 1784 | only if rent lasts |
+| HBM held, adds a year late | 167.6 / 160.2 | 0.3% / 42.9% | 7.1% / 55.0% | 13.65% | 624 / 1622 | only if rent lasts |
+| HBM first, adds lost | 171.9 / 182.7 | 1.1% / 47.4% | 9.4% / 63.6% | 10.8% | 635 / 1797 | only if rent lasts |
+| HBM first, adds a year late | 168.1 / 160.8 | 0.4% / 43.0% | 7.1% / 55.1% | 13.55% | 624 / 1627 | only if rent lasts |
 
 k0: the buyer's return a year at the price with no rent after FY2030; kept: with the FY2030 EPS held. Four worlds: the memory check's cases weighted by the rent model's world odds.
 
-Four worlds, k0: the makers' case gives 68% / 72% / 74% / 71% of the move from the stored run (in the case order above). That case prices each year off the year before, so a lasting slip compounds there. With the makers' case as stored, the four-world k0 is 11.35% / 10.9% / 11.4% / 10.9% (stored 10.1%).
+Four worlds, k0: the makers' case gives 69% / 72.5% / 75% / 72% of the move from the stored run (in the case order above). That case prices each year off the year before, so a lasting slip compounds there. With the makers' case as stored, the four-world k0 is 5.6% / 5.2% / 5.7% / 5.2% (stored 4.5%).
 
-By memory case (k0 / kept): stored: base 4.6% / 46.8%, bear -3.9% / 24.7%, makers 29.0% / 92.0%, half -5.9% / 23.9%; hbm_held_lost: base 6.45% / 53.5%, bear -2.3% / 34.8%, makers 38.1% / 114.7%, half -4.4% / 33.95%; hbm_held_delayed: base 5.7% / 49.2%, bear -3.0% / 27.8%, makers 35.7% / 106.2%, half -5.0% / 27.0%; hbm_first_lost: base 6.6% / 53.9%, bear -2.3% / 35.0%, makers 42.2% / 123.5%, half -4.4% / 34.15%; hbm_first_delayed: base 5.8% / 49.3%, bear -3.0% / 28.0%, makers 35.7% / 106.2%, half -5.0% / 27.2%.
+By memory case (k0 / kept): stored: base -0.7% / 40.6%, bear -8.5% / 19.5%, makers 22.15% / 84.0%, half -10.3% / 18.85%; hbm_held_lost: base 1.0% / 47.1%, bear -7.1% / 29.2%, makers 30.9% / 106.0%, half -8.9% / 28.5%; hbm_held_delayed: base 0.3% / 42.9%, bear -7.6% / 22.5%, makers 28.6% / 97.8%, half -9.4% / 21.8%; hbm_first_lost: base 1.1% / 47.4%, bear -7.0% / 29.4%, makers 34.8% / 114.6%, half -8.9% / 28.7%; hbm_first_delayed: base 0.4% / 43.0%, bear -7.6% / 22.6%, makers 28.6% / 97.8%, half -9.5% / 22.0%.
 
 Checks: the stored case gives the stored balance and the stored memory check exactly; in the slip cases the memory check fails no check but its cost-path checks (the cost per bit is held at the stored base, so the case's rent per bit is not the WS25 base's): stored: none; hbm_held_lost: base_case_reproduces_rent_per_bit; hbm_held_delayed: base_case_reproduces_rent_per_bit; hbm_first_lost: base_case_reproduces_rent_per_bit; hbm_first_delayed: base_case_reproduces_rent_per_bit.

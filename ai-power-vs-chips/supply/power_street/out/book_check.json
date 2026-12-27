@@ -1,6 +1,6 @@
 {
  "_about": "WP77 (2026-12-19): one view across the ten names of the market checks: the buyer's return a year at today's price on our map, k = 0 and kept, against a 10% hurdle; by world; pairs that hold in every world. WP78 adds the entry levels (lv: the value per share at the hurdle; move_pct: the price move to each level). WP79 adds the hurdle band (hb: the levels at 8-12%; hb_group: the group at each hurdle). See book_check.py. Returns E (from the check outputs); groups, pairs and stances I.",
- "as_of": "2026-12-19",
+ "as_of": "2026-12-27",
  "hurdle": 0.1,
  "hurdle_basis": "The cost of equity that the Nvidia, Broadcom, Vertiv, plant-owner and memory checks use (10%). The turbine check values the enterprise at a central 9% and also gives k at 10% (WP77). One rate for all ten names: a screen, not each company's cost of capital (I). The plant owners carry debt and NRG is mostly retail power, which the market prices at a higher return.",
  "world_weights": {
@@ -28,7 +28,7 @@
    "currency": "$",
    "price_date": "2026-12-09",
    "price_label": "F2",
-   "price_age_days": 10,
+   "price_age_days": 18,
    "price_stale": true,
    "k0": 0.161,
    "kept": 0.1743,
@@ -175,7 +175,7 @@
    "currency": "$",
    "price_date": "2026-12-09",
    "price_label": "F2",
-   "price_age_days": 10,
+   "price_age_days": 18,
    "price_stale": true,
    "k0": 0.1145,
    "kept": 0.1389,
@@ -322,7 +322,7 @@
    "currency": "EUR ",
    "price_date": "2026-12-11",
    "price_label": "F2",
-   "price_age_days": 8,
+   "price_age_days": 16,
    "price_stale": true,
    "k0": 0.1094,
    "kept": 0.1226,
@@ -472,7 +472,7 @@
    "currency": "$",
    "price_date": "2026-12-09",
    "price_label": "F2",
-   "price_age_days": 10,
+   "price_age_days": 18,
    "price_stale": true,
    "k0": 0.1016,
    "kept": 0.1143,
@@ -619,8 +619,8 @@
    "currency": "$",
    "price_date": "2026-12-15",
    "price_label": "F2",
-   "price_age_days": 4,
-   "price_stale": false,
+   "price_age_days": 12,
+   "price_stale": true,
    "k0": 0.0892,
    "kept": 0.1077,
    "kept_k": 1.0,
@@ -765,61 +765,61 @@
    "layer": "memory makers",
    "rent_link": "memory_dram",
    "group": "only_if_rent_lasts",
-   "price": 678.07,
+   "price": 760.19,
    "currency": "$",
-   "price_date": "2026-12-07",
-   "price_label": "E",
-   "price_age_days": 12,
-   "price_stale": true,
-   "k0": 0.0458,
-   "kept": 0.4683,
+   "price_date": "2026-12-24",
+   "price_label": "F2",
+   "price_age_days": 3,
+   "price_stale": false,
+   "k0": -0.0074,
+   "kept": 0.4064,
    "kept_k": 1.0,
    "range": [
-    -0.0389,
-    0.2898
+    -0.0847,
+    0.2215
    ],
    "range_basis": "the bear case to the makers' case, k = 0 (cases, not quantiles)",
    "worlds": {
     "caps_arrives": {
-     "k0": 0.0458,
-     "kept": 0.4683
+     "k0": -0.0074,
+     "kept": 0.4064
     },
     "ample_arrives": {
-     "k0": 0.2898,
-     "kept": 0.9197
+     "k0": 0.2215,
+     "kept": 0.8399
     },
     "ample_slow": {
-     "k0": 0.0458,
-     "kept": 0.4683
+     "k0": -0.0074,
+     "kept": 0.4064
     },
     "caps_slow": {
-     "k0": -0.0389,
-     "kept": 0.2473
+     "k0": -0.0847,
+     "kept": 0.1948
     }
    },
    "weighted": {
-    "k0": 0.1009,
-    "kept": 0.5577
+    "k0": 0.0446,
+    "kept": 0.4924
    },
    "world_basis": "the rent model's memory case in each world",
    "worst_world": "caps_slow",
    "worst_label": "Money caps chips, power is slow",
    "best_world": "ample_arrives",
    "best_label": "Money is ample, power arrives",
-   "k_hurdle": 0.0734,
+   "k_hurdle": 0.1612,
    "k_scale": "the FY2030 rent (EPS above normal)",
    "company": null,
    "company_basis": "no company view of FY2030 in hand",
    "construction": "our EPS by fiscal year on the memory path to FY2030 (times a cash conversion of 0.875), then a sale at 10x the EPS from FY2031; k = 0: that EPS at normal margins, k = 1: the FY2030 EPS held. The four worlds carry the rent model's memory case (base, the shortage to 2030, the turn in 4Q27)",
    "hurt_most": "Money caps chips and power is slow (the memory turn in 4Q27)",
-   "next_test": "the share price after the 17 December results and the consensus after them (WORKPLAN row 46 (e)); then the FQ2 FY2027 results",
-   "next_test_when": "from 22 December 2026; FQ2 in late March 2027",
-   "next_test_month": "2026-12",
-   "stance": "No position: the price pays for our base with almost no rent after fiscal 2030, so the stock is cheap only if memory rent lasts; each earlier peak reversed in 4-6 quarters",
+   "next_test": "Samsung's and SK hynix's Q4 2026 results (the first-quarter contract prices and the HBM terms); then the FQ2 FY2027 results",
+   "next_test_when": "late January 2027; FQ2 in late March 2027",
+   "next_test_month": "2027-01",
+   "stance": "No position: at this price our base clears 10% a year only if part of the memory rent lasts after fiscal 2030, and so do three of the four worlds; each earlier peak reversed in 4-6 quarters",
    "section": "m3xvjp5kpc2.410750",
    "on_the_line": false,
    "stance_short": "No position",
-   "test_short": "The price after the 17 December results, from 22 December",
+   "test_short": "Samsung's and SK hynix's Q4 results, late January 2027",
    "lv": {
     "k0": 609.5234,
     "kept": 1544.002,
@@ -835,10 +835,10 @@
    },
    "level_group": "only_if_rent_lasts",
    "move_pct": {
-    "k0": -10.0,
-    "kept": 128.0,
-    "weighted_k0": 2.0,
-    "worst_k0": -26.0
+    "k0": -20.0,
+    "kept": 103.0,
+    "weighted_k0": -9.0,
+    "worst_k0": -34.0
    },
    "hb": {
     "0.08": {
@@ -883,24 +883,24 @@
    },
    "hb_move_pct": {
     "0.08": {
-     "k0": -7.0,
-     "kept": 141.0
+     "k0": -17.0,
+     "kept": 115.0
     },
     "0.09": {
-     "k0": -8.0,
-     "kept": 134.0
+     "k0": -18.0,
+     "kept": 109.0
     },
     "0.10": {
-     "k0": -10.0,
-     "kept": 128.0
+     "k0": -20.0,
+     "kept": 103.0
     },
     "0.11": {
-     "k0": -12.0,
-     "kept": 122.0
+     "k0": -21.0,
+     "kept": 98.0
     },
     "0.12": {
-     "k0": -13.0,
-     "kept": 116.0
+     "k0": -23.0,
+     "kept": 92.0
     }
    }
   },
@@ -916,8 +916,8 @@
    "currency": "$",
    "price_date": "2026-12-16",
    "price_label": "E",
-   "price_age_days": 3,
-   "price_stale": false,
+   "price_age_days": 11,
+   "price_stale": true,
    "k0": 0.0704,
    "kept": 0.0912,
    "kept_k": 1.0,
@@ -1066,7 +1066,7 @@
    "currency": "$",
    "price_date": "2026-12-07",
    "price_label": "F2",
-   "price_age_days": 12,
+   "price_age_days": 20,
    "price_stale": true,
    "k0": 0.0681,
    "kept": 0.0783,
@@ -1213,8 +1213,8 @@
    "currency": "$",
    "price_date": "2026-12-18",
    "price_label": "F2",
-   "price_age_days": 1,
-   "price_stale": false,
+   "price_age_days": 9,
+   "price_stale": true,
    "k0": 0.0661,
    "kept": 0.0979,
    "kept_k": 1.0,
@@ -1363,8 +1363,8 @@
    "currency": "$",
    "price_date": "2026-12-16",
    "price_label": "E",
-   "price_age_days": 3,
-   "price_stale": false,
+   "price_age_days": 11,
+   "price_stale": true,
    "k0": 0.0493,
    "kept": 0.0697,
    "kept_k": 1.0,
@@ -2122,8 +2122,11 @@
   "tln",
   "sie",
   "vst",
-  "mu",
-  "ceg"
+  "nvda",
+  "gev",
+  "ceg",
+  "avgo",
+  "vrt"
  ],
  "hurdle_band": {
   "_about": "WP79: the groups at hurdles of 8-12% a year from the two returns (checked against the levels at each hurdle); holds: the group is the same at every hurdle of the band; holds_inner: the same at 9-11%. Groups I; levels E.",
@@ -2775,7 +2778,7 @@
     "price": 119.22,
     "currency": "$",
     "price_date": "2026-12-15",
-    "price_stale": false,
+    "price_stale": true,
     "k0_pct": 8.9,
     "kept_pct": 10.8,
     "points_from_rent_lasting": 1.9,
@@ -2914,57 +2917,57 @@
     "ticker": "MU",
     "name": "Micron",
     "group": "only_if_rent_lasts",
-    "price": 678.07,
+    "price": 760.19,
     "currency": "$",
-    "price_date": "2026-12-07",
-    "price_stale": true,
-    "k0_pct": 4.6,
-    "kept_pct": 46.8,
-    "points_from_rent_lasting": 42.2,
+    "price_date": "2026-12-24",
+    "price_stale": false,
+    "k0_pct": -0.7,
+    "kept_pct": 40.6,
+    "points_from_rent_lasting": 41.3,
     "range_pct": [
-     -3.9,
-     29.0
+     -8.5,
+     22.1
     ],
     "weighted_pct": {
-     "k0": 10.1,
-     "kept": 55.8
+     "k0": 4.5,
+     "kept": 49.2
     },
     "worst_world": "caps_slow",
     "worst_label": "Money caps chips, power is slow",
     "worst_pct": {
-     "k0": -3.9,
-     "kept": 24.7
+     "k0": -8.5,
+     "kept": 19.5
     },
     "best_world": "ample_arrives",
     "best_label": "Money is ample, power arrives",
     "best_pct": {
-     "k0": 29.0,
-     "kept": 92.0
+     "k0": 22.1,
+     "kept": 84.0
     },
     "range_locked": false,
-    "world_spread_k0_pct": 32.9,
+    "world_spread_k0_pct": 30.6,
     "worlds_pct": {
      "caps_arrives": {
-      "k0": 4.6,
-      "kept": 46.8
+      "k0": -0.7,
+      "kept": 40.6
      },
      "ample_arrives": {
-      "k0": 29.0,
-      "kept": 92.0
+      "k0": 22.1,
+      "kept": 84.0
      },
      "ample_slow": {
-      "k0": 4.6,
-      "kept": 46.8
+      "k0": -0.7,
+      "kept": 40.6
      },
      "caps_slow": {
-      "k0": -3.9,
-      "kept": 24.7
+      "k0": -8.5,
+      "kept": 19.5
      }
     },
-    "k_hurdle": 0.07,
+    "k_hurdle": 0.16,
     "k_scale": "the FY2030 rent (EPS above normal)",
     "company_pct": null,
-    "next_test_when": "from 22 December 2026; FQ2 in late March 2027",
+    "next_test_when": "late January 2027; FQ2 in late March 2027",
     "levels": {
      "k0": 610.0,
      "kept": 1544.0,
@@ -2978,10 +2981,10 @@
      "worst_k0": 505.0
     },
     "move_pct": {
-     "k0": -10.0,
-     "kept": 128.0,
-     "weighted_k0": 2.0,
-     "worst_k0": -26.0
+     "k0": -20.0,
+     "kept": 103.0,
+     "weighted_k0": -9.0,
+     "worst_k0": -34.0
     },
     "band_levels": {
      "0.08": {
@@ -3026,29 +3029,29 @@
     },
     "band_move_pct": {
      "0.08": {
-      "k0": -7.0,
-      "kept": 141.0
+      "k0": -17.0,
+      "kept": 115.0
      },
      "0.09": {
-      "k0": -8.0,
-      "kept": 134.0
+      "k0": -18.0,
+      "kept": 109.0
      },
      "0.10": {
-      "k0": -10.0,
-      "kept": 128.0
+      "k0": -20.0,
+      "kept": 103.0
      },
      "0.11": {
-      "k0": -12.0,
-      "kept": 122.0
+      "k0": -21.0,
+      "kept": 98.0
      },
      "0.12": {
-      "k0": -13.0,
-      "kept": 116.0
+      "k0": -23.0,
+      "kept": 92.0
      }
     },
     "weighted_value_pct": {
-     "k0": 11.0,
-     "kept": 60.5
+     "k0": 5.3,
+     "kept": 53.8
     }
    },
    {
@@ -3060,7 +3063,7 @@
     "price": 744.0,
     "currency": "$",
     "price_date": "2026-12-16",
-    "price_stale": false,
+    "price_stale": true,
     "k0_pct": 7.0,
     "kept_pct": 9.1,
     "points_from_rent_lasting": 2.1,
@@ -3346,7 +3349,7 @@
     "price": 391.05,
     "currency": "$",
     "price_date": "2026-12-18",
-    "price_stale": false,
+    "price_stale": true,
     "k0_pct": 6.6,
     "kept_pct": 9.8,
     "points_from_rent_lasting": 3.2,
@@ -3488,7 +3491,7 @@
     "price": 181.0,
     "currency": "$",
     "price_date": "2026-12-16",
-    "price_stale": false,
+    "price_stale": true,
     "k0_pct": 4.9,
     "kept_pct": 7.0,
     "points_from_rent_lasting": 2.1,
@@ -3624,10 +3627,10 @@
   ],
   "side_mean_k0_by_world_pct": {
    "chips": {
-    "caps_arrives": 6.6,
-    "ample_arrives": 15.6,
-    "ample_slow": 6.8,
-    "caps_slow": 3.4
+    "caps_arrives": 4.9,
+    "ample_arrives": 13.3,
+    "ample_slow": 5.0,
+    "caps_slow": 1.9
    },
    "power": {
     "caps_arrives": 9.6,

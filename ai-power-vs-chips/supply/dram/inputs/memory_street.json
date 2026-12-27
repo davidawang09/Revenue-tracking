@@ -1,6 +1,7 @@
 {
   "_about": "WP24 (2026-12-18): what the Street prices for the memory makers, against our memory path (WS24 memory balance and the rent model). Hand-kept: edit the text, do not re-dump. Every figure here is as reported in search results (F2 = F, secondary); no page was opened, and no primary filing was read. Read by supply/dram/street_check.py.",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-27",
+  "as_of_note": "Updated 27 December 2026 (WP142; WORKPLAN row 46 (e)) for Micron: the share price to the close of 24 December, the facts of the 17 December report from the search text of 27 December, and Bank of America's target. The Street's EPS sets, the Korean consensus and the price views are as they were on 18 December: no compiled consensus dated after the results was found in two search batches.",
   "fx_krw_per_usd": 1335,
   "fx_note": "The rate that supply/rent/inputs/rent_inputs.json used to turn reported KRW into USD. Using the same rate to turn the model back into KRW keeps the comparison on the model's own basis.",
   "micron": {
@@ -8,9 +9,12 @@
     "fq4_fy2026": {"months": "June-August 2026", "revenue_b": 54.23, "eps_non_gaap": 33.42, "label": "F2", "src": ["mu_fq4_release", "mu_fq4_call"]},
     "fy2026": {"net_income_non_gaap_b": 86.76, "eps_non_gaap": 75.52, "label": "F2", "src": ["mu_fq4_release", "mfn_fq4"],
       "note": "Diluted shares = 86.76 / 75.52 = 1.1488B."},
-    "fq1_fy2027": {"months": "September-November 2026", "revenue_b": 63.6, "gross_margin": 0.87, "eps_non_gaap": 39.93, "label": "F2", "src": ["repo_readme_fq1"],
-      "note": "Reported 17 December 2026; taken from the README log of that day (search results). Searches on 18 December did not find the release again."},
-    "fq2_fy2027_guide": {"months": "December 2026-February 2027", "revenue_b": 68.0, "range_b": 1.5, "gross_margin": 0.87, "label": "F2", "src": ["repo_readme_fq1"]},
+    "fq1_fy2027": {"months": "September-November 2026", "revenue_b": 63.6, "gross_margin": 0.87, "eps_non_gaap": 39.93, "label": "F2", "src": ["repo_readme_fq1", "stockanalysis_fq1", "newsquawk_fq1", "finviz_fq1_release", "mu_fq1_remarks"],
+      "revenue_reported_b": 63.61, "revenue_year_ago_b": 13.64, "buyback_added_b": 36.0,
+      "consensus_before": {"eps_non_gaap": [38.3, 38.5], "revenue_b": 62.3, "label": "F2", "src": ["cryptobriefing_bofa_1100", "newsquawk_fq1"]},
+      "note": "Reported 17 December 2026 after the close; first taken from the README log of that day (search results). WP142: the search text of 27 December gives the same figures: revenue $63.61B (up 366% from $13.64B a year before) and non-GAAP EPS $39.93, against a consensus before the report of $38.30-38.50 and $62.3B. It also says that the company authorized $36B more of share repurchases (the page that states it was not named). The company's prepared remarks are at mu_fq1_remarks, a link from the search results (not opened)."},
+    "fq2_fy2027_guide": {"months": "December 2026-February 2027", "revenue_b": 68.0, "range_b": 1.5, "gross_margin": 0.87, "eps_non_gaap_range": [42.5, 44.5], "eps_consensus_before": [42.21, 42.25], "label": "F2", "src": ["repo_readme_fq1", "stockanalysis_fq1", "finviz_fq1_release"],
+      "note": "WP142: the EPS guide ($42.50-44.50) and the consensus before it ($42.21-42.25) are from the search text of 27 December (result pages: the release as carried by Finviz, the StockAnalysis report); the text did not say which page states each figure."},
     "street_eps": [
       {"id": "consensus_normalized", "who": "Consensus, normalized (TIKR compilation)", "fy2027": 175.08, "fy2028": 204.72, "fy2030": 131.4, "date": "before 17 December 2026", "label": "F2", "src": ["tikr_ceo_dec17", "tikr_dawson"],
         "note": "Search snippets of the two TIKR pages; the snippet does not say which page carries which figure. Few analysts (four to six) publish fiscal 2029-2030 estimates."},
@@ -23,15 +27,23 @@
       {"id": "rbc", "who": "RBC Capital Markets", "fy2027": 162.91, "fy2027_before": 145.78, "date": "after 30 September 2026", "label": "F2", "src": ["benzinga_mu_fq4"],
         "note": "Target later cut to $1,000 from $1,500."}
     ],
-    "share_price": {"close_2026_12_04": 727.0, "move_2026_12_07": -0.0673, "early_low_2026_12_07": 660.85, "range_after_downgrade": [650.0, 680.0], "label": "F2", "src": ["fool_mu_dec07", "ibtimes_mu_dec07", "tradersunion_mu"],
-      "note": "Bernstein's downgrade on 7 December: -6.73% at the close, about -9% early. The move after the 17 December results was not found."},
+    "share_price": {"close_2026_12_04": 727.0, "move_2026_12_07": -0.0673, "early_low_2026_12_07": 660.85, "range_after_downgrade": [650.0, 680.0],
+      "close_2026_12_17": 859.81, "move_2026_12_17": [0.072, 0.076], "after_hours_2026_12_17": [-0.0785, -0.043], "move_2026_12_18": -0.062,
+      "fall_17_to_23_dec": 88.78, "close_2026_12_24": 760.19, "move_2026_12_24": -0.0141, "after_hours_2026_12_24": 757.34, "week_to_2026_12_24": -0.1159,
+      "closing_high_2026": 1213.56, "below_closing_high_2026_12_24": -0.374, "gain_2026_to_12_24": 1.66,
+      "valuation_prices": {"central_key": "close_2026_12_24", "central_date": "2026-12-24", "central_text": "the close of 24 December 2026",
+        "high_key": "close_2026_12_17", "high_text": "the close of 17 December, before the results",
+        "low_key": "range_after_downgrade", "low_index": 0, "low_text": "the low of the range after the 7 December downgrade",
+        "note": "WP142: street_check.py reads its three prices through these keys: the latest close (central) and the lowest and highest price levels of December 2026 in this file."},
+      "label": "F2", "src": ["fool_mu_dec07", "ibtimes_mu_dec07", "tradersunion_mu", "beinsure_fq1", "stockanalysis_fq1", "cryptobriefing_fq1_fall", "cryptobriefing_fq1_ah", "longbridge_fq1", "financefeeds_dec24", "fwmba_dec24", "investing_mu_hist", "macrotrends_mu"],
+      "note": "Bernstein's downgrade on 7 December: -6.73% at the close, about -9% early. WP142 (search text of 27 December; no page opened): the stock closed at $859.81 on 17 December (up 7.2-7.6% on the day; the results came after the close), fell 4.3-7.85% after hours (the reports differ), closed 6.2% lower on 18 December, and closed at $760.19 on 24 December (a half day; -1.41% on the day), 11.59% below the 17 December close. Three figures of the search text give the same close within $0.50: 859.81 x (1 - 0.1159) = 760.16; (859.81 - 88.78) x (1 - 0.0141) = 760.16; 1,213.56 x (1 - 0.374) = 759.69. One page shows $757.34 at the close: that is the after-hours quote. The 18 December close itself was not found (859.81 x 0.938 = 806.5, E)."},
     "targets": [
       {"who": "Bernstein (Mark Li)", "rating": "Market Perform (from Outperform)", "target": 760, "before": 1300, "date": "2026-12-07", "why": "DRAM and NAND prices peak within 6-12 months, then normalize or fall into 2028; Micron's high share of standard DRAM", "src": ["edgex_bernstein", "cryptobriefing_bernstein"]},
       {"who": "Goldman Sachs", "rating": "Buy (upgrade)", "target": 1100, "date": "2026-12-03", "src": ["cryptobriefing_gs_bern"]},
       {"who": "Wedbush", "rating": "Outperform", "target": 1200, "before": 1400, "date": "late 2026", "src": ["cryptobriefing_wedbush"]},
       {"who": "BNP Paribas Exane", "rating": "Neutral (downgrade)", "target": 775, "date": "November 2026", "src": ["cryptobriefing_gs_bern"]},
       {"who": "RBC", "target": 1000, "before": 1500, "date": "late 2026", "src": ["tikr_rbc_cut"]},
-      {"who": "Bank of America", "rating": "Buy", "target": 1550, "date": "after 30 September 2026", "src": ["proactive_mu"]}
+      {"who": "Bank of America", "rating": "Buy", "target": 1100, "before": 950, "date": "2026-12-18", "why": "raised after the fiscal Q1 results; it had cut the target from 1550 to 950 on 14 December", "earlier_target": 1550, "earlier_date": "after 30 September 2026", "src": ["cryptobriefing_bofa_1100", "proactive_mu"]}
     ]
   },
   "korea": {
@@ -53,6 +65,7 @@
   "valuation": {
     "_note": "What the share price implies (E). Value = remaining FY2027 consensus EPS (less FQ1, already earned) + FY2028 consensus EPS, each times a cash conversion (capex above depreciation takes the rest), discounted, + a multiple on normalized EPS from fiscal 2029, discounted from the end of fiscal 2028. Net cash on the balance sheet is left out, which makes the implied fall smaller than it is.",
     "valuation_date": "2026-12-18",
+    "valuation_date_note": "WP142: the central price is the close of 24 December (share_price.valuation_prices). The valuation date and the three year-settings below stay as of 18 December, six days earlier: the settings are kept at two decimals of a year, and six days are 0.016 of a year. The README section of WP142 gives the measured effect of moving them.",
     "years_to_fy2027_rest_mid": 0.37,
     "years_to_fy2028_mid": 1.2,
     "years_to_fy2028_end": 1.7,
@@ -88,6 +101,19 @@
     "pcgamer_bern": "https://pcgamer.com/hardware/memory/analysts-think-sk-hynixs-dram-and-nand-prices-will-finally-drop-by-the-end-of-2028-but-not-before-a-huge-rise-over-the-next-year/",
     "windowslatest_gf": "https://www.windowslatest.com/2026/11/30/ram-prices-could-be-cut-in-half-in-2028-and-even-hit-pre-ai-pricing-analysts-say/",
     "xenospectrum_gf": "https://xenospectrum.com/en/dram-price-gf-2027-2028-halve/",
-    "digitaltoday_omdia": "https://www.digitaltoday.co.kr/en/view/140181/samsung-electronics-sk-hynix-warn-of-dram-shortage-research-firms-see-prices-falling-from-2028"
+    "digitaltoday_omdia": "https://www.digitaltoday.co.kr/en/view/140181/samsung-electronics-sk-hynix-warn-of-dram-shortage-research-firms-see-prices-falling-from-2028",
+    "stockanalysis_fq1": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+    "newsquawk_fq1": "https://www.newsquawk.com/headlines/micron-technology-inc-mu-q1-2027-usd-adj-eps-3993-exp-3850-revenue-636bln-exp-623bln",
+    "finviz_fq1_release": "https://finviz.com/news/434967/micron-technology-inc-reports-record-results-for-the-first-quarter-of-fiscal-2027",
+    "mu_fq1_remarks": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+    "longbridge_fq1": "https://longbridge.com/news/309105532",
+    "beinsure_fq1": "https://beinsure.com/news/micron-stock-falls-despite-record-earnings/",
+    "cryptobriefing_fq1_fall": "https://cryptobriefing.com/micron-shares-fall-memory-cycle-profits/",
+    "cryptobriefing_fq1_ah": "https://cryptobriefing.com/micron-fiscal-q1-eps-beats-estimates/",
+    "financefeeds_dec24": "https://financefeeds.com/micron-mu-stock-771-thursday-missed-tech-rebound-bull-860-bear-743/",
+    "fwmba_dec24": "https://fourweekmba.com/ai-micron-stock-mu-up-166-percent-in-2026/",
+    "investing_mu_hist": "https://www.investing.com/equities/micron-tech-historical-data",
+    "macrotrends_mu": "https://www.macrotrends.net/stocks/charts/MU/micron-technology/stock-price-history",
+    "cryptobriefing_bofa_1100": "https://cryptobriefing.com/bofa-raises-micron-price-target-1100/"
   }
 }

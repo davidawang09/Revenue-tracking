@@ -643,7 +643,7 @@ OUT = {
               "world the money path of Nvidia and Broadcom moves with WP98's posterior chips, and (WP100) Micron's memory "
               "case moves at the memory model's response to the chip count. Returns, weights, levels, crossings and "
               "chances E. See supply/power_street/guide_book.py.",
-    "as_of": "2026-12-19",
+    "as_of": BK["as_of"],              # WP142: the book check's date (it was set here as 2026-12-19)
     "hurdle": HURDLE,
     "basis": {"reading": "A (central) of recon/capex_guide_reading.py", "p_power_arrives": r4(P_ARR), "w_ample_prior": W_AMPLE0,
               "inputs": ["recon/out/capex_guide_reading.json", "recon/inputs/outside_reports.json", "model/results/chip_inputs_v4.json",

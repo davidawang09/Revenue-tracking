@@ -1,6 +1,6 @@
 {
  "_about": "WP24 (2026-12-18): memory makers, what the Street prices against our memory path; WS25 (2026-12-18) extends it to FY2030 on the WS25 memory balance. See street_check.py. Inputs F2; everything computed E.",
- "as_of": "2026-12-18",
+ "as_of": "2026-12-27",
  "cost_per_bit_index": {
   "dram": {
    "2027": 0.92,
@@ -409,7 +409,13 @@
     66.5,
     68.0,
     69.5
-   ]
+   ],
+   "fq2_fy2027_eps_model": 44.26,
+   "fq2_fy2027_eps_guide": [
+    42.5,
+    44.5
+   ],
+   "fq2_fy2027_eps_model_inside_guide": true
   },
   "street": [
    {
@@ -675,28 +681,28 @@
  "valuation": {
   "prices": [
    650.0,
-   678.07,
-   727.0
+   760.19,
+   859.81
   ],
   "pe_on_fy2028_consensus": [
    3.18,
-   3.31,
-   3.55
+   3.71,
+   4.2
   ],
   "pe_on_fy2028_street_range": [
    2.82,
-   3.87
+   4.57
   ],
   "implied_normalized_eps_from_fy2029": {
-   "central": 47.5,
+   "central": 57.2,
    "low": 32.3,
-   "high": 75.1,
-   "central_basis": "price 678.07 (4 Dec close less the 7 Dec move), 10% a year, 10x, cash conversion 0.875"
+   "high": 95.3,
+   "central_basis": "price 760.19 (the close of 24 December 2026), 10% a year, 10x, cash conversion 0.875"
   },
   "implied_fall_from_fy2028_consensus": {
-   "central": -0.768,
+   "central": -0.721,
    "low": -0.842,
-   "high": -0.633
+   "high": -0.535
   },
   "street_fy2030_vs_fy2028": {
    "normalized": -0.358,
@@ -712,7 +718,136 @@
    "p50": -0.342,
    "p90": 0.322
   },
-  "note": "Our 2029-2030 memory rent comes from the WS25 memory balance (base case, through the rent model); before WS25 it came from the rent model's rule (state loose, commodity): the 'was_rule' values."
+  "note": "Our 2029-2030 memory rent comes from the WS25 memory balance (base case, through the rent model); before WS25 it came from the rent model's rule (state loose, commodity): the 'was_rule' values.",
+  "after_results": {
+   "_note": "WP142 (2026-12-27). Prices are F2 (search text); every ratio here is E. No compiled FY2027-FY2028 consensus dated after the 17 December results was found: fy2027_consensus_bridge is a mechanical bridge (the consensus before the results plus the FQ1 beat and the FQ2 guide mid-point less its consensus, at their mid-points; FQ3-FQ4 and FY2028 unchanged).",
+   "price": 760.19,
+   "price_date": "2026-12-24",
+   "price_before_wp142": 678.07,
+   "price_over_before_wp142": 0.1211,
+   "close_before_results": 859.81,
+   "run_up_7_to_17_dec": 0.268,
+   "first_day_after_results": -0.062,
+   "close_18_dec_e": 806.5,
+   "since_close_before_results": -0.1159,
+   "share_of_run_up_given_back": 0.548,
+   "below_2026_closing_high": -0.3736,
+   "market_value_b": 873.3,
+   "buyback_added_b": 36.0,
+   "buyback_added_over_market_value": 0.0412,
+   "fq1_eps_beat": [
+    1.43,
+    1.63
+   ],
+   "fq1_eps_beat_pct": [
+    0.0371,
+    0.0426
+   ],
+   "fq2_eps_guide_mid": 43.5,
+   "fq2_guide_mid_over_consensus_before": [
+    1.25,
+    1.29
+   ],
+   "fq2_guide_mid_over_consensus_before_pct": [
+    0.0296,
+    0.0306
+   ],
+   "fy2027_consensus_before": 175.08,
+   "fy2027_consensus_bridge": 177.88,
+   "fy2027_consensus_bridge_over_before": 0.016,
+   "our_fy2027_eps_base_over_bridge": 0.0232,
+   "implied_normalized_eps_from_fy2029": {
+    "at_price_before_wp142": 47.5,
+    "at_price": 57.2,
+    "at_price_and_bridge": 56.9,
+    "bridge_effect": -0.28
+   },
+   "implied_fall_from_fy2028_consensus": {
+    "at_price_before_wp142": -0.768,
+    "at_price": -0.721,
+    "at_price_and_bridge": -0.722
+   },
+   "if_valuation_date_moved_to_price_date": {
+    "_note": "WP142. The valuation date and the three year-settings stay as of 2026-12-18; the central price is of 2026-12-24, 6 days later. Each pair is [as stored, with the three settings less 6/365 of a year]. Nothing else in this file uses the second value. E.",
+    "valuation_date": "2026-12-18",
+    "price_date": "2026-12-24",
+    "days": 6,
+    "years": 0.0164,
+    "level_change": 0.00157,
+    "level_base_normal": [
+     609.52,
+     610.48
+    ],
+    "level_base_hold": [
+     1544.0,
+     1546.42
+    ],
+    "return_by_case": {
+     "base": {
+      "normal": [
+       -0.0074,
+       -0.0075
+      ],
+      "hold": [
+       0.4064,
+       0.4093
+      ]
+     },
+     "bear": {
+      "normal": [
+       -0.0847,
+       -0.0853
+      ],
+      "hold": [
+       0.1948,
+       0.1962
+      ]
+     },
+     "makers": {
+      "normal": [
+       0.2215,
+       0.2234
+      ],
+      "hold": [
+       0.8399,
+       0.8467
+      ]
+     },
+     "half": {
+      "normal": [
+       -0.1026,
+       -0.1032
+      ],
+      "hold": [
+       0.1885,
+       0.1897
+      ]
+     }
+    },
+    "return_worlds_weighted_mean": {
+     "normal": [
+      0.0446,
+      0.0451
+     ],
+     "hold": [
+      0.4924,
+      0.4962
+     ]
+    },
+    "max_abs_return_move": {
+     "normal": 0.0019,
+     "hold": 0.0068
+    },
+    "implied_normalized_eps_from_fy2029": [
+     57.2,
+     57.0
+    ],
+    "terminal_eps_at_price_base": [
+     40.1,
+     39.9
+    ]
+   }
+  }
  },
  "fiscal_2029_2030": {
   "_note": "WS25 (2026-12-18). Our Micron EPS for FY2029 (September 2028 - August 2029) and FY2030 from the WS25 memory balance, against the Street's FY2030 and the normalized EPS that the share price implies. E.",
@@ -773,22 +908,22 @@
    "half": 0.663
   },
   "our_fy2030_over_implied_eps": {
-   "base": 3.19,
-   "bear": 1.78,
-   "makers": 8.61,
-   "half": 1.83
+   "base": 2.65,
+   "bear": 1.48,
+   "makers": 7.16,
+   "half": 1.52
   },
   "price_scale_fy2030_for_implied_eps": {
-   "central": 0.504,
+   "central": 0.55,
    "low": 0.431,
-   "high": 0.636,
+   "high": 0.732,
    "basis": "one scale on the base case's FY2030 prices of all three products, bits and cost per bit unchanged"
   },
   "dram_price_fy2030": {
    "base_avg_vs_3q26": 0.565,
-   "at_implied_eps_vs_3q26": 0.285,
-   "at_implied_eps_vs_2027_avg": -0.764,
-   "at_implied_eps_vs_3q26_6dp": 0.284878
+   "at_implied_eps_vs_3q26": 0.311,
+   "at_implied_eps_vs_2027_avg": -0.742,
+   "at_implied_eps_vs_3q26_6dp": 0.310899
   },
   "value_per_share": {
    "normal": {
@@ -839,28 +974,28 @@
   "value_basis": "Our EPS for the rest of FY2027 and FY2028-FY2030 times the cash conversion, discounted, plus the multiple on the EPS from FY2031, discounted from the end of FY2030 (3.7 years). normal: the EPS at normal margins on the case's FY2030 bits (no rent after FY2030). hold: the FY2030 EPS holds. Central: 10%, 10x, 0.875; range over 9-12%, 8-12x, 0.75-1.0. Net cash left out.",
   "share_prices": [
    650.0,
-   678.07,
-   727.0
+   760.19,
+   859.81
   ],
   "terminal_eps_at_price": {
    "base": {
-    "eps_from_fy2031": 28.4,
-    "share_of_fy2030_rent_kept": 0.073
+    "eps_from_fy2031": 40.1,
+    "share_of_fy2030_rent_kept": 0.161
    },
    "bear": {
-    "eps_from_fy2031": 44.9,
-    "share_of_fy2030_rent_kept": 0.384
+    "eps_from_fy2031": 56.6,
+    "share_of_fy2030_rent_kept": 0.566
    },
    "makers": {
-    "eps_from_fy2031": -18.6,
-    "share_of_fy2030_rent_kept": -0.102
+    "eps_from_fy2031": -6.9,
+    "share_of_fy2030_rent_kept": -0.072
    },
    "half": {
-    "eps_from_fy2031": 48.8,
-    "share_of_fy2030_rent_kept": 0.428
+    "eps_from_fy2031": 60.5,
+    "share_of_fy2030_rent_kept": 0.603
    }
   },
-  "terminal_basis": "the EPS from FY2031 at which the case to FY2030 equals the price 678.07 (10%, 10x, 0.875); share kept = (that EPS - EPS at normal margins) / (FY2030 EPS - EPS at normal margins)",
+  "terminal_basis": "the EPS from FY2031 at which the case to FY2030 equals the price 760.19 (10%, 10x, 0.875); share kept = (that EPS - EPS at normal margins) / (FY2030 EPS - EPS at normal margins)",
   "lowest_fy2030_op_margin": {
    "case": "bear",
    "margin": 0.575
@@ -900,164 +1035,165 @@
    }
   },
   "buyer_return_at_price": {
-   "_note": "WP77 (2026-12-19). The buyer's return a year at the price 678.07: the discount rate at which the value from our case (10x, cash conversion 0.875) equals the price. normal = no rent after FY2030 (k = 0); hold = the FY2030 EPS holds (k = 1). The buyer holds to the end of FY2030 and sells at 10x the EPS from FY2031. at_price_range: the same at the 4 Dec close (727.00; lower return) and at the low of the range after the downgrade (650.00; higher return). E.",
+   "_note": "WP77 (2026-12-19). The buyer's return a year at the price 760.19: the discount rate at which the value from our case (10x, cash conversion 0.875) equals the price. normal = no rent after FY2030 (k = 0); hold = the FY2030 EPS holds (k = 1). The buyer holds to the end of FY2030 and sells at 10x the EPS from FY2031. at_price_range: the same at the close of 17 December, before the results (859.81; lower return) and at the low of the range after the 7 December downgrade (650.00; higher return). E.",
    "by_case": {
     "base": {
-     "normal": 0.0458,
-     "hold": 0.4683
+     "normal": -0.0074,
+     "hold": 0.4064
     },
     "bear": {
-     "normal": -0.0389,
-     "hold": 0.2473
+     "normal": -0.0847,
+     "hold": 0.1948
     },
     "makers": {
-     "normal": 0.2898,
-     "hold": 0.9197
+     "normal": 0.2215,
+     "hold": 0.8399
     },
     "half": {
-     "normal": -0.0593,
-     "hold": 0.2392
+     "normal": -0.1026,
+     "hold": 0.1885
     }
    },
    "at_price_range": {
     "base": {
      "normal": [
-      0.0128,
+      -0.0599,
       0.0667
      ],
      "hold": [
-      0.43,
+      0.3443,
       0.4923
      ]
     },
     "bear": {
      "normal": [
-      -0.0673,
+      -0.13,
       -0.0209
      ],
      "hold": [
-      0.2149,
+      0.1423,
       0.2676
      ]
     },
     "makers": {
      "normal": [
-      0.2475,
+      0.1541,
       0.3167
      ],
      "hold": [
-      0.8704,
+      0.7597,
       0.9506
      ]
     },
     "half": {
      "normal": [
-      -0.0861,
+      -0.1456,
       -0.0423
      ],
      "hold": [
-      0.2079,
+      0.1375,
       0.2589
      ]
     }
    },
-   "price": 678.07,
-   "price_basis": "4 Dec close less the 7 Dec move; an old price (the check is as of 2026-12-18)",
+   "price": 760.19,
+   "price_date": "2026-12-24",
+   "price_basis": "the close of 24 December 2026 (WP142; the check is as of 2026-12-27)",
    "by_world": {
     "caps_arrives": {
      "p_world": 0.3575,
      "case": "base",
-     "normal": 0.0458,
-     "hold": 0.4683
+     "normal": -0.0074,
+     "hold": 0.4064
     },
     "ample_arrives": {
      "p_world": 0.2925,
      "case": "makers",
-     "normal": 0.2898,
-     "hold": 0.9197
+     "normal": 0.2215,
+     "hold": 0.8399
     },
     "ample_slow": {
      "p_world": 0.1575,
      "case": "base",
-     "normal": 0.0458,
-     "hold": 0.4683
+     "normal": -0.0074,
+     "hold": 0.4064
     },
     "caps_slow": {
      "p_world": 0.1925,
      "case": "bear",
-     "normal": -0.0389,
-     "hold": 0.2473
+     "normal": -0.0847,
+     "hold": 0.1948
     }
    },
    "worlds_weighted": {
     "normal": {
-     "weighted_mean": 0.1009,
-     "of_weighted_value": 0.1098
+     "weighted_mean": 0.0446,
+     "of_weighted_value": 0.053
     },
     "hold": {
-     "weighted_mean": 0.5577,
-     "of_weighted_value": 0.6047
+     "weighted_mean": 0.4924,
+     "of_weighted_value": 0.5379
     }
    },
    "k_at_10pct": {
-    "base": 0.0734,
-    "bear": 0.3839,
-    "makers": -0.1024,
-    "half": 0.4278
+    "base": 0.1612,
+    "bear": 0.566,
+    "makers": -0.0723,
+    "half": 0.6028
    },
    "display_pct": {
     "_about": "Rounded half-up once from the raw values, to the places that the book check, the doc and the report show.",
     "by_case": {
      "base": {
-      "normal": 4.6,
-      "hold": 46.8
+      "normal": -0.7,
+      "hold": 40.6
      },
      "bear": {
-      "normal": -3.9,
-      "hold": 24.7
+      "normal": -8.5,
+      "hold": 19.5
      },
      "makers": {
-      "normal": 29.0,
-      "hold": 92.0
+      "normal": 22.1,
+      "hold": 84.0
      },
      "half": {
-      "normal": -5.9,
-      "hold": 23.9
+      "normal": -10.3,
+      "hold": 18.9
      }
     },
     "by_world": {
      "caps_arrives": {
-      "normal": 4.6,
-      "hold": 46.8
+      "normal": -0.7,
+      "hold": 40.6
      },
      "ample_arrives": {
-      "normal": 29.0,
-      "hold": 92.0
+      "normal": 22.1,
+      "hold": 84.0
      },
      "ample_slow": {
-      "normal": 4.6,
-      "hold": 46.8
+      "normal": -0.7,
+      "hold": 40.6
      },
      "caps_slow": {
-      "normal": -3.9,
-      "hold": 24.7
+      "normal": -8.5,
+      "hold": 19.5
      }
     },
     "worlds_weighted": {
      "normal": {
-      "weighted_mean": 10.1,
-      "of_weighted_value": 11.0
+      "weighted_mean": 4.5,
+      "of_weighted_value": 5.3
      },
      "hold": {
-      "weighted_mean": 55.8,
-      "of_weighted_value": 60.5
+      "weighted_mean": 49.2,
+      "of_weighted_value": 53.8
      }
     },
     "k_at_10pct": {
-     "base": 0.07,
-     "bear": 0.38,
-     "makers": -0.1,
-     "half": 0.43
+     "base": 0.16,
+     "bear": 0.57,
+     "makers": -0.07,
+     "half": 0.6
     }
    },
    "levels_at_hurdle": {
@@ -1196,7 +1332,10 @@
   }
  },
  "checks": {
+  "wp142_valuation_date_effect_is_small": true,
   "fq2_model_inside_guide_plus_minus_5pct": true,
+  "wp142_fq2_model_eps_within_5pct_of_guide_mid": true,
+  "wp142_price_order_and_date": true,
   "fq1_model_within_10pct_of_reported": true,
   "base_case_reproduces_rent_per_bit": true,
   "cases_ordered_fy2028_eps": true,

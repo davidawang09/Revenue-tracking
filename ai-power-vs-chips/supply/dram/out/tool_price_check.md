@@ -31,15 +31,15 @@ The lost and late cases are the same in 2028.
 | HBM first, adds lost | 0.879 / 0.820 | -20.4% / -6.7% | 0.87 / 0.80 | 1.45 / 1.58 | 2715 | 26% |
 | HBM first, adds a year late | 0.817 / 0.659 | -26.0% / -19.2% | 0.78 / 0.58 | 1.35 / 1.25 | 3110 | 26% |
 
-## Micron at e0 (price 678.07; hurdle 10% a year)
+## Micron at e0 (price 760.19; hurdle 10% a year)
 
 | Case | EPS FY2028 / FY2029 / FY2030 (base) | Return, base: k0 / kept | Return, four worlds: k0 / kept | Value at 10%, base: k0 / kept | Group at 10% (base) |
 | --- | --- | --- | --- | --- | --- |
-| Model as stored | 196.5 / 151.5 / 151.6 | 4.6% / 46.8% | 10.1% / 55.8% | 610 / 1544 | only if rent lasts |
-| HBM held, adds lost | 201.2 / 182.8 / 190.7 | 7.95% / 55.9% | 14.8% / 69.0% | 652 / 1870 | only if rent lasts |
-| HBM held, adds a year late | 201.2 / 179.9 / 169.15 | 7.2% / 51.6% | 13.6% / 63.0% | 642 / 1703 | only if rent lasts |
-| HBM first, adds lost | 205.3 / 196.85 / 202.1 | 9.55% / 58.6% | 16.8% / 73.0% | 672 / 1971 | only if rent lasts |
-| HBM first, adds a year late | 205.3 / 192.85 / 178.9 | 8.7% / 54.1% | 14.3% / 64.3% | 661 / 1790 | only if rent lasts |
+| Model as stored | 196.5 / 151.5 / 151.6 | -0.7% / 40.6% | 4.5% / 49.2% | 610 / 1544 | only if rent lasts |
+| HBM held, adds lost | 201.2 / 182.8 / 190.7 | 2.4% / 49.4% | 8.9% / 62.1% | 652 / 1870 | only if rent lasts |
+| HBM held, adds a year late | 201.2 / 179.9 / 169.15 | 1.7% / 45.2% | 7.8% / 56.2% | 642 / 1703 | only if rent lasts |
+| HBM first, adds lost | 205.3 / 196.85 / 202.1 | 3.9% / 51.9% | 10.8% / 65.9% | 672 / 1971 | only if rent lasts |
+| HBM first, adds a year late | 205.3 / 192.85 / 178.9 | 3.1% / 47.6% | 8.4% / 57.5% | 661 / 1790 | only if rent lasts |
 
 k0: the buyer's return a year at the price with no rent after FY2030; kept: with the FY2030 EPS held. Four worlds: the memory check's cases weighted by the rent model's world odds (only the base case responds here). The Street's FY2028 EPS range is 188.00 to 230.55.
 
@@ -47,10 +47,10 @@ k0: the buyer's return a year at the price with no rent after FY2030; kept: with
 
 | Case | FY2028 EPS: stored / WP125 / WP126 / price only | Base k0: stored / WP125 / WP126 / price only | Base k0 at e = 0.3 / e0 / 0.5 | FY2028 EPS at e = 0.3 / e0 / 0.5 |
 | --- | --- | --- | --- | --- |
-| HBM held, adds lost | 196.5 / 196.5 / 201.2 / 201.5 | 4.6% / 6.45% / 7.95% / 8.0% | 8.3% / 7.95% / 7.55% | 202.5 / 201.2 / 200.0 |
-| HBM held, adds a year late | 196.5 / 196.5 / 201.2 / 201.5 | 4.6% / 5.7% / 7.2% / 7.25% | 7.6% / 7.2% / 6.9% | 202.5 / 201.2 / 200.0 |
-| HBM first, adds lost | 196.5 / 196.5 / 205.3 / 206.8 | 4.6% / 6.6% / 9.55% / 9.7% | 10.4% / 9.55% / 8.8% | 208.0 / 205.3 / 202.9 |
-| HBM first, adds a year late | 196.5 / 196.5 / 205.3 / 206.8 | 4.6% / 5.8% / 8.7% / 8.9% | 9.5% / 8.7% / 7.9% | 208.0 / 205.3 / 202.9 |
+| HBM held, adds lost | 196.5 / 196.5 / 201.2 / 201.5 | -0.7% / 1.0% / 2.4% / 2.4% | 2.7% / 2.4% / 2.0% | 202.5 / 201.2 / 200.0 |
+| HBM held, adds a year late | 196.5 / 196.5 / 201.2 / 201.5 | -0.7% / 0.3% / 1.7% / 1.7% | 2.05% / 1.7% / 1.4% | 202.5 / 201.2 / 200.0 |
+| HBM first, adds lost | 196.5 / 196.5 / 205.3 / 206.8 | -0.7% / 1.1% / 3.9% / 4.0% | 4.65% / 3.9% / 3.2% | 208.0 / 205.3 / 202.9 |
+| HBM first, adds a year late | 196.5 / 196.5 / 205.3 / 206.8 | -0.7% / 0.4% / 3.1% / 3.2% | 3.8% / 3.1% / 2.3% | 208.0 / 205.3 / 202.9 |
 
 Price only: the 2027-2028 volumes as stored (with HBM held, fewer HBM bits are sold in 2028; with HBM first, fewer standard DRAM bits).
 

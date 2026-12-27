@@ -38,7 +38,8 @@ Method
      memory price that gives the implied EPS in FY2030, and the rent model's 2030 memory rent (WS25
      base; was the rule). Value per share from our cases: our EPS to FY2030 (times the cash
      conversion), then 10x either the EPS at normal margins or the FY2030 EPS, on the same grid.
-  6. WP77 (2026-12-19): the buyer's return a year at the price (4 Dec close less the 7 Dec move): the discount
+  6. WP77 (2026-12-19): the buyer's return a year at the price (WP142: the central price that the input file's
+     share_price.valuation_prices names, the latest close; before WP142 the 4 Dec close less the 7 Dec move): the discount
      rate at which the value from our case (central multiple and cash conversion) equals the price, with no
      rent after FY2030 (normal) or with the FY2030 EPS held (hold). It is the return to a buyer who holds to the
      end of FY2030 and then sells at 10x the EPS from FY2031; the other market checks use a perpetuity. By world:
@@ -372,6 +373,10 @@ mu["checks_against_reported"] = {
     "fq2_fy2027_revenue_model_b": b["fiscal_quarters"]["FQ2_FY27"]["revenue_b"],
     "fq2_fy2027_guide_b": [MU["fq2_fy2027_guide"]["revenue_b"] - MU["fq2_fy2027_guide"]["range_b"],
                            MU["fq2_fy2027_guide"]["revenue_b"], MU["fq2_fy2027_guide"]["revenue_b"] + MU["fq2_fy2027_guide"]["range_b"]],
+    # WP142: the EPS guide for FQ2 (search text of 27 December)
+    "fq2_fy2027_eps_model": b["fiscal_quarters"]["FQ2_FY27"]["eps"], "fq2_fy2027_eps_guide": MU["fq2_fy2027_guide"]["eps_non_gaap_range"],
+    "fq2_fy2027_eps_model_inside_guide": (MU["fq2_fy2027_guide"]["eps_non_gaap_range"][0] <= b["fiscal_quarters"]["FQ2_FY27"]["eps"]
+                                          <= MU["fq2_fy2027_guide"]["eps_non_gaap_range"][1]),
 }
 mu["street"] = [{"who": e["who"], **{k: e[k] for k in ("fy2027", "fy2028", "fy2030") if k in e},
                  **({"fy2028_over_fy2027": r(e["fy2028"] / e["fy2027"], 3)} if "fy2027" in e and "fy2028" in e else {})}
@@ -413,8 +418,13 @@ for v in S["price_views"]:
 # ------------------------------------------------------------------ what the share price implies
 VAL = S["valuation"]
 px = MU["share_price"]
-p_after = px["close_2026_12_04"] * (1 + px["move_2026_12_07"])
-prices = [px["range_after_downgrade"][0], p_after, px["close_2026_12_04"]]
+# WP142: the three prices come through the keys of share_price.valuation_prices (low, central = the latest close, high),
+# so that a new price is an input change only. p_after keeps its name: the tool checks and the guide book read it.
+VP = px["valuation_prices"]
+p_after = px[VP["central_key"]]
+prices = [px[VP["low_key"]][VP["low_index"]], p_after, px[VP["high_key"]]]
+assert prices[0] < p_after < prices[2], prices
+p_before_wp142 = px["close_2026_12_04"] * (1 + px["move_2026_12_07"])   # the price of the check before WP142 (678.07)
 rest27 = cons["fy2027"] - fq1["eps_non_gaap"]
 
 
@@ -438,13 +448,65 @@ valuation = {
     "prices": [r(x, 2) for x in prices], "pe_on_fy2028_consensus": [r(x / cons["fy2028"], 2) for x in prices],
     "pe_on_fy2028_street_range": [r(prices[0] / max(st28), 2), r(prices[-1] / min(st28), 2)],
     "implied_normalized_eps_from_fy2029": {"central": r(central, 1), "low": r(min(grid), 1), "high": r(max(grid), 1),
-                                           "central_basis": "price %.2f (4 Dec close less the 7 Dec move), 10%% a year, 10x, cash conversion 0.875" % p_after},
+                                           "central_basis": "price %.2f (%s), 10%% a year, 10x, cash conversion 0.875" % (p_after, VP["central_text"])},
     "implied_fall_from_fy2028_consensus": {"central": r(central / cons["fy2028"] - 1, 3), "low": r(min(grid) / cons["fy2028"] - 1, 3),
                                            "high": r(max(grid) / cons["fy2028"] - 1, 3)},
     "street_fy2030_vs_fy2028": {"normalized": r(cons["fy2030"] / cons["fy2028"] - 1, 3), "gaap": r(gaap["fy2030"] / gaap["fy2028"] - 1, 3)},
     "our_memory_rent_2030_vs_2028_micron_mix": {q: r(v - 1, 3) for q, v in mu_rent_2030.items()},
     "our_memory_rent_2030_vs_2028_was_rule": {"p10": -0.743, "p50": -0.342, "p90": 0.322},
     "note": "Our 2029-2030 memory rent comes from the WS25 memory balance (base case, through the rent model); before WS25 it came from the rent model's rule (state loose, commodity): the 'was_rule' values.",
+}
+
+# ------------------------------------------------------------------ WP142: after the 17 December results
+# The price moves (from the hand-kept closes) and a mechanical bridge for the FY2027 consensus (E): no compiled
+# consensus dated after the results was found. Bridge = the FY2027 consensus before the results + the FQ1 beat + the
+# FQ2 guide mid-point less the FQ2 consensus before it (mid-points); FQ3-FQ4 and FY2028 unchanged.
+G2 = MU["fq2_fy2027_guide"]
+CB1 = fq1["consensus_before"]["eps_non_gaap"]
+beat1 = [fq1["eps_non_gaap"] - CB1[1], fq1["eps_non_gaap"] - CB1[0]]
+g2_mid = sum(G2["eps_non_gaap_range"]) / 2
+excess2 = [g2_mid - G2["eps_consensus_before"][1], g2_mid - G2["eps_consensus_before"][0]]
+bridge27 = cons["fy2027"] + sum(beat1) / 2 + sum(excess2) / 2
+
+
+def implied_eps_rest(price, rate, pe, conv, rest):
+    """implied_eps with the rest-of-FY2027 EPS given (the bridge)."""
+    near = conv * (rest / (1 + rate) ** VAL["years_to_fy2027_rest_mid"] + cons["fy2028"] / (1 + rate) ** VAL["years_to_fy2028_mid"])
+    return (price - near) * (1 + rate) ** VAL["years_to_fy2028_end"] / pe
+
+
+central_bridge = implied_eps_rest(p_after, VAL["discount_rate"][1], VAL["terminal_pe"][1], VAL["cash_conversion"][1],
+                                  bridge27 - fq1["eps_non_gaap"])
+central_before = implied_eps(p_before_wp142, VAL["discount_rate"][1], VAL["terminal_pe"][1], VAL["cash_conversion"][1])
+assert abs(implied_eps_rest(p_after, VAL["discount_rate"][1], VAL["terminal_pe"][1], VAL["cash_conversion"][1], rest27) - central) < 1e-9
+valuation["after_results"] = {
+    "_note": "WP142 (2026-12-27). Prices are F2 (search text); every ratio here is E. No compiled FY2027-FY2028 consensus dated "
+             "after the 17 December results was found: fy2027_consensus_bridge is a mechanical bridge (the consensus before the "
+             "results plus the FQ1 beat and the FQ2 guide mid-point less its consensus, at their mid-points; FQ3-FQ4 and "
+             "FY2028 unchanged).",
+    "price": r(p_after, 2), "price_date": VP["central_date"], "price_before_wp142": r(p_before_wp142, 2),
+    "price_over_before_wp142": r(p_after / p_before_wp142 - 1, 4),
+    "close_before_results": px["close_2026_12_17"],
+    "run_up_7_to_17_dec": r(px["close_2026_12_17"] / p_before_wp142 - 1, 4),
+    "first_day_after_results": px["move_2026_12_18"],
+    "close_18_dec_e": r(px["close_2026_12_17"] * (1 + px["move_2026_12_18"]), 1),
+    "since_close_before_results": r(p_after / px["close_2026_12_17"] - 1, 4),
+    "share_of_run_up_given_back": r((px["close_2026_12_17"] - p_after) / (px["close_2026_12_17"] - p_before_wp142), 3),
+    "below_2026_closing_high": r(p_after / px["closing_high_2026"] - 1, 4),
+    "market_value_b": r(p_after * SHARES, 1),
+    "buyback_added_b": fq1["buyback_added_b"], "buyback_added_over_market_value": r(fq1["buyback_added_b"] / (p_after * SHARES), 4),
+    "fq1_eps_beat": [r(x, 2) for x in beat1], "fq1_eps_beat_pct": [r(x / c, 4) for x, c in zip(beat1, (CB1[1], CB1[0]))],
+    "fq2_eps_guide_mid": r(g2_mid, 2), "fq2_guide_mid_over_consensus_before": [r(x, 2) for x in excess2],
+    "fq2_guide_mid_over_consensus_before_pct": [r(x / c, 4) for x, c in zip(excess2, (G2["eps_consensus_before"][1], G2["eps_consensus_before"][0]))],
+    "fy2027_consensus_before": cons["fy2027"], "fy2027_consensus_bridge": r(bridge27, 2),
+    "fy2027_consensus_bridge_over_before": r(bridge27 / cons["fy2027"] - 1, 4),
+    "our_fy2027_eps_base_over_bridge": r(mu["cases"]["base"]["eps_fy2027_with_actual_fq1"] / bridge27 - 1, 4),
+    "implied_normalized_eps_from_fy2029": {"at_price_before_wp142": r(central_before, 1), "at_price": r(central, 1),
+                                           "at_price_and_bridge": r(central_bridge, 1),
+                                           "bridge_effect": r(central_bridge - central, 2)},
+    "implied_fall_from_fy2028_consensus": {"at_price_before_wp142": r(central_before / cons["fy2028"] - 1, 3),
+                                           "at_price": r(central / cons["fy2028"] - 1, 3),
+                                           "at_price_and_bridge": r(central_bridge / cons["fy2028"] - 1, 3)},
 }
 
 # ------------------------------------------------------------------ fiscal 2029-2030 (WS25): our cases against the price and the Street
@@ -591,11 +653,12 @@ fiscal_2029_2030["buyer_return_at_price"] = {
     "_note": "WP77 (2026-12-19). The buyer's return a year at the price %.2f: the discount rate at which the value from our case "
              "(10x, cash conversion 0.875) equals the price. normal = no rent after FY2030 (k = 0); hold = the FY2030 EPS holds "
              "(k = 1). The buyer holds to the end of FY2030 and sells at 10x the EPS from FY2031. at_price_range: the same at "
-             "the 4 Dec close (%.2f; lower return) and at the low of the range after the downgrade (%.2f; higher return). E." % (
-                 p_after, prices[-1], prices[0]),
+             "%s (%.2f; lower return) and at %s (%.2f; higher return). E." % (
+                 p_after, VP["high_text"], prices[-1], VP["low_text"], prices[0]),
     "by_case": {c: {a: r(IRR[c][a], 4) for a in ("normal", "hold")} for c in CASES},
     "at_price_range": {c: {a: [r(x, 4) for x in IRR_RANGE[c][a]] for a in ("normal", "hold")} for c in CASES},
-    "price": r(p_after, 2), "price_basis": "4 Dec close less the 7 Dec move; an old price (the check is as of %s)" % S["as_of"],
+    "price": r(p_after, 2), "price_date": VP["central_date"],
+    "price_basis": "%s (WP142; the check is as of %s)" % (VP["central_text"], S["as_of"]),
     "by_world": {w: {"p_world": P_WORLD[w], "case": WORLD_CASE[w], "normal": r(IRR[WORLD_CASE[w]]["normal"], 4),
                      "hold": r(IRR[WORLD_CASE[w]]["hold"], 4)} for w in WORLD_CASE},
     "worlds_weighted": {a: {k: r(v, 4) for k, v in d.items()} for a, d in IRR_W.items()},
@@ -627,8 +690,64 @@ fiscal_2029_2030["buyer_return_at_price"] = {
 }
 
 # ------------------------------------------------------------------ checks
+# WP142: the valuation date and the three year-settings stay as of 18 December, while the central price is the close of
+# 24 December. This block measures what moving the settings to the price date would change. Nothing else uses it.
+import datetime as _dt  # noqa: E402
+
+VD_DAYS = (_dt.date(*map(int, VP["central_date"].split("-"))) - _dt.date(*map(int, VAL["valuation_date"].split("-")))).days
+VD_SHIFT = VD_DAYS / 365.0
+_VD_KEYS = ("years_to_fy2027_rest_mid", "years_to_fy2028_mid", "years_to_fy2028_end")
+
+
+def at_price_date(fn):
+    """Run fn with the three year-settings less VD_SHIFT, then put them back."""
+    global T28, T_END30
+    keep = [VAL[k] for k in _VD_KEYS] + [T28, T_END30]
+    try:
+        for k in _VD_KEYS:
+            VAL[k] = VAL[k] - VD_SHIFT
+        T28, T_END30 = VAL["years_to_fy2028_mid"], VAL["years_to_fy2028_end"] + 2
+        return fn()
+    finally:
+        for k, v in zip(_VD_KEYS, keep[:3]):
+            VAL[k] = v
+        T28, T_END30 = keep[3], keep[4]
+
+
+def _vd_run():
+    lev = {c: {a: value_ours(c, *CEN, a) for a in ("normal", "hold")} for c in CASES}
+    irr = {c: {a: irr_ours(c, a) for a in ("normal", "hold")} for c in CASES}
+    wm = {a: sum(P_WORLD[w] * irr[WORLD_CASE[w]][a] for w in WORLD_CASE) for a in ("normal", "hold")}
+    return lev, irr, wm, implied_eps(p_after, *CEN), terminal_eps_at("base", p_after, *CEN)
+
+
+_vl, _vi, _vw, _vimp, _vterm = at_price_date(_vd_run)
+assert abs(value_ours("base", *CEN, "normal") - LEVELS["base"]["normal"]) < 1e-9, "the year-settings are back"
+assert abs(implied_eps(p_after, *CEN) - central) < 1e-9
+VD = {
+    "_note": "WP142. The valuation date and the three year-settings stay as of %s; the central price is of %s, %d days later. "
+             "Each pair is [as stored, with the three settings less %d/365 of a year]. Nothing else in this file uses the "
+             "second value. E." % (VAL["valuation_date"], VP["central_date"], VD_DAYS, VD_DAYS),
+    "valuation_date": VAL["valuation_date"], "price_date": VP["central_date"],
+    "days": VD_DAYS, "years": r(VD_SHIFT, 4),
+    "level_change": r(_vl["base"]["normal"] / LEVELS["base"]["normal"] - 1, 5),
+    "level_base_normal": [r(LEVELS["base"]["normal"], 2), r(_vl["base"]["normal"], 2)],
+    "level_base_hold": [r(LEVELS["base"]["hold"], 2), r(_vl["base"]["hold"], 2)],
+    "return_by_case": {c: {a: [r(IRR[c][a], 4), r(_vi[c][a], 4)] for a in ("normal", "hold")} for c in CASES},
+    "return_worlds_weighted_mean": {a: [r(IRR_W[a]["weighted_mean"], 4), r(_vw[a], 4)] for a in ("normal", "hold")},
+    "max_abs_return_move": {a: r(max(abs(_vi[c][a] - IRR[c][a]) for c in CASES), 4) for a in ("normal", "hold")},
+    "implied_normalized_eps_from_fy2029": [r(central, 1), r(_vimp, 1)],
+    "terminal_eps_at_price_base": [r(TERM["base"], 1), r(_vterm, 1)],
+}
+valuation["after_results"]["if_valuation_date_moved_to_price_date"] = VD
+
 checks = {}
+checks["wp142_valuation_date_effect_is_small"] = (0 <= VD_DAYS <= 14 and abs(VD["level_change"]) < 0.005
+                                                  and VD["max_abs_return_move"]["normal"] < 0.005
+                                                  and VD["max_abs_return_move"]["hold"] < 0.01)
 checks["fq2_model_inside_guide_plus_minus_5pct"] = abs(b["fiscal_quarters"]["FQ2_FY27"]["revenue_b"] / MU["fq2_fy2027_guide"]["revenue_b"] - 1) <= 0.05
+checks["wp142_fq2_model_eps_within_5pct_of_guide_mid"] = abs(b["fiscal_quarters"]["FQ2_FY27"]["eps"] / g2_mid - 1) <= 0.05
+checks["wp142_price_order_and_date"] = prices[0] < p_after < prices[2] and VP["central_date"] <= S["as_of"]
 checks["fq1_model_within_10pct_of_reported"] = abs(b["fiscal_quarters"]["FQ1_FY27"]["revenue_b"] / fq1["revenue_b"] - 1) <= 0.10
 checks["base_case_reproduces_rent_per_bit"] = all(
     abs(((1 - MAKERS["micron"][p]["n"]) * BASE_P[p][y] - K[p][y] * (1 - MAKERS["micron"][p]["m0"]))
@@ -714,6 +833,7 @@ for c, v in kr["cases"].items():
                                                         v["2029"]["combined_with_non_memory_krw_t"][1], v["2030"]["combined_with_non_memory_krw_t"][1], v["2030_over_2028"]))
 L += ["", "Consensus 2027: %s (3Q26 run rate %s)." % (kr["consensus_2027_krw_t"], kr["run_rate_3q26_combined_krw_t"]), "",
       "## What Micron's share price implies", "",
+      "- Prices: %.2f (%s); range %.2f (%s) to %.2f (%s)." % (p_after, VP["central_text"], prices[0], VP["low_text"], prices[2], VP["high_text"]),
       "- P/E on FY2028 consensus: %s." % ", ".join("%.2fx" % x for x in valuation["pe_on_fy2028_consensus"]),
       "- Normalized EPS from FY2029 implied by the price: %s (range %s-%s), %.1f%% from the FY2028 consensus (range %.1f%% to %.1f%%)." % (
           valuation["implied_normalized_eps_from_fy2029"]["central"], valuation["implied_normalized_eps_from_fy2029"]["low"],
@@ -724,6 +844,34 @@ L += ["", "Consensus 2027: %s (3Q26 run rate %s)." % (kr["consensus_2027_krw_t"]
       "- Our memory rent 2030 against 2028 (Micron's mix; WS25 base through the rent model): P10 %.1f%%, P50 %.1f%%, P90 %.1f%% "
       "(was the rule: P10 -74.3%%, P50 -34.2%%, P90 +32.2%%)." % tuple(
           100 * valuation["our_memory_rent_2030_vs_2028_micron_mix"][q] for q in ("p10", "p50", "p90")),
+      ""]
+AR = valuation["after_results"]
+L += ["## After the 17 December results (WP142)", "",
+      "- Price: %.2f on %s, %.1f%% from the price of the check before (%.2f); %.1f%% from the close before the results (%.2f); "
+      "the first day %.1f%%; %.1f%% from the 2026 closing high." % (
+          AR["price"], AR["price_date"], 100 * AR["price_over_before_wp142"], AR["price_before_wp142"], 100 * AR["since_close_before_results"],
+          AR["close_before_results"], 100 * AR["first_day_after_results"], 100 * AR["below_2026_closing_high"]),
+      "- The stock rose %.1f%% from the price of the check before to the close before the results and gave back %.1f%% of that rise." % (
+          100 * AR["run_up_7_to_17_dec"], 100 * AR["share_of_run_up_given_back"]),
+      "- FQ1 EPS beat: %.2f-%.2f; FQ2 EPS guide mid-point %.2f, %.2f-%.2f above the consensus before it; the model's FQ2 EPS %.2f "
+      "against the guide %.2f-%.2f." % (
+          AR["fq1_eps_beat"][0], AR["fq1_eps_beat"][1], AR["fq2_eps_guide_mid"], AR["fq2_guide_mid_over_consensus_before"][0],
+          AR["fq2_guide_mid_over_consensus_before"][1], mu["checks_against_reported"]["fq2_fy2027_eps_model"],
+          mu["checks_against_reported"]["fq2_fy2027_eps_guide"][0], mu["checks_against_reported"]["fq2_fy2027_eps_guide"][1]),
+      "- FY2027 consensus bridge (E; no compiled consensus after the results was found): %.2f against %.2f before (%.1f%%)." % (
+          AR["fy2027_consensus_bridge"], AR["fy2027_consensus_before"], 100 * AR["fy2027_consensus_bridge_over_before"]),
+      "- Implied normalized EPS from FY2029: %.1f at the price of the check before, %.1f at the price, %.1f at the price and the bridge." % (
+          AR["implied_normalized_eps_from_fy2029"]["at_price_before_wp142"], AR["implied_normalized_eps_from_fy2029"]["at_price"],
+          AR["implied_normalized_eps_from_fy2029"]["at_price_and_bridge"]),
+      "- Share repurchases added: $%.0fB, %.1f%% of the market value at the price ($%.1fB)." % (
+          AR["buyback_added_b"], 100 * AR["buyback_added_over_market_value"], AR["market_value_b"]),
+      "- The valuation date and the three year-settings stay as of %s; the price is of %s, %d days later. Moving the "
+      "settings to the price date would lift each level by %.2f%% (the base buy level from %.2f to %.2f) and move the "
+      "buyer's return by %.2f point or less with no rent after FY2030 (base %.2f%% to %.2f%%) and by %.2f point or less "
+      "with the FY2030 EPS held." % (
+          VAL["valuation_date"], VP["central_date"], VD["days"], 100 * VD["level_change"], VD["level_base_normal"][0],
+          VD["level_base_normal"][1], 100 * VD["max_abs_return_move"]["normal"], 100 * VD["return_by_case"]["base"]["normal"][0],
+          100 * VD["return_by_case"]["base"]["normal"][1], 100 * VD["max_abs_return_move"]["hold"]),
       ""]
 F2930 = fiscal_2029_2030
 VPS = F2930["value_per_share"]

@@ -1,6 +1,7 @@
 {
  "_about": "WP77 (2026-12-19): hand-kept inputs of supply/power_street/book_check.py. For each name that a market check covers: where its numbers are, the price date where the check output has none, the world that hurts it most, the next dated test (WORKPLAN rows) and the stance as the main tab's decision page states it (I). Every return, k and range in the book check is read from the check outputs; nothing here is a model number.",
- "as_of": "2026-12-19",
+ "as_of": "2026-12-27",
+ "as_of_note": "WP142 (2026-12-27): Micron's price moved to its close of 24 December (WORKPLAN row 46 (e)). The other nine prices are as they were on 19 December; the book check flags each price that is more than stale_days old at as_of.",
  "hurdle": 0.1,
  "hurdle_basis": "The cost of equity that the Nvidia, Broadcom, Vertiv, plant-owner and memory checks use (10%). The turbine check values the enterprise at a central 9% and also gives k at 10% (WP77). One rate for all ten names: a screen, not each company's cost of capital (I). The plant owners carry debt and NRG is mostly retail power, which the market prices at a higher return.",
  "hurdle_band": [0.08, 0.09, 0.1, 0.11, 0.12],
@@ -96,15 +97,15 @@
    "test_short": "Q4 2026 results, February 2027",
    "section": "m3xvjp5kpc2.598498"},
   {"id": "mu", "layer": "memory makers", "ticker": "MU", "name": "Micron", "check": "memory", "rent_link": "memory_dram", "side": "chips",
-   "price_date": "2026-12-07", "price_label": "E",
-   "price_note": "the 4 December close less the 7 December move, from search text (memory_street.json); an old price: the move after the 17 December results is not in it",
+   "price_date": "2026-12-24", "price_label": "F2",
+   "price_note": "the close of 24 December 2026, from search text (memory_street.json, share_price: three figures of the search text give the same close within $0.50); before WP142: the 4 December close less the 7 December move (678.07, E)",
    "construction": "our EPS by fiscal year on the memory path to FY2030 (times a cash conversion of 0.875), then a sale at 10x the EPS from FY2031; k = 0: that EPS at normal margins, k = 1: the FY2030 EPS held. The four worlds carry the rent model's memory case (base, the shortage to 2030, the turn in 4Q27)",
    "hurt_most": "Money caps chips and power is slow (the memory turn in 4Q27)",
-   "next_test": "the share price after the 17 December results and the consensus after them (WORKPLAN row 46 (e)); then the FQ2 FY2027 results",
-   "next_test_when": "from 22 December 2026; FQ2 in late March 2027", "next_test_month": "2026-12",
-   "stance": "No position: the price pays for our base with almost no rent after fiscal 2030, so the stock is cheap only if memory rent lasts; each earlier peak reversed in 4-6 quarters",
+   "next_test": "Samsung's and SK hynix's Q4 2026 results (the first-quarter contract prices and the HBM terms); then the FQ2 FY2027 results",
+   "next_test_when": "late January 2027; FQ2 in late March 2027", "next_test_month": "2027-01",
+   "stance": "No position: at this price our base clears 10% a year only if part of the memory rent lasts after fiscal 2030, and so do three of the four worlds; each earlier peak reversed in 4-6 quarters",
    "stance_short": "No position",
-   "test_short": "The price after the 17 December results, from 22 December",
+   "test_short": "Samsung's and SK hynix's Q4 results, late January 2027",
    "section": "m3xvjp5kpc2.410750"}
  ]
 }
